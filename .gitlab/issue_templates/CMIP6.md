@@ -1,5 +1,3 @@
-Title including verb
-
 # Issue description
 
 One or two line identifying the problem or work to be done
