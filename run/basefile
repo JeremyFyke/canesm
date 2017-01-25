@@ -17,7 +17,7 @@
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
- if [ 1 -eq 1 ]; then
+ if [ 1 -eq 2 ]; then
    #=#=#=#=# Use when the AGCM is coupled with NEMO via CanCPL
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
@@ -38,7 +38,7 @@
      node3='('`perl -e'$a=16; $b=64; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
    fi
    geometry='{'$node1$node2$node3'}'
- elif [ 1 -eq 2 ]; then
+ elif [ 1 -eq 1 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
    use_nemo=off
@@ -86,7 +86,7 @@
 
 #  * ............................ Condef Parameters ............................
 
- samerun=off
+ samerun=on
  openmp=on
  coupled=on
  parallel_io=off
@@ -257,7 +257,7 @@ cat > Model_Input <<'end_of_data'
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
- em_aerosols=-185001
+ em_aerosols=-1
 
  # The "conc_ozone" parameter determines concentrations which **could** be transient in nature, as follows:
  #
@@ -271,7 +271,7 @@ cat > Model_Input <<'end_of_data'
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
- conc_ozone=-185001
+ conc_ozone=-1
 
  # ghg_scenario is the name of a file containing GHG time series data
  # If ghg_scenario is not set then GHG time series will be generated internally
@@ -295,11 +295,11 @@ cat > Model_Input <<'end_of_data'
  #         = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
  #         =    0     use a default constant value (the value set in radcons4)
  # The default value when ghg_xxx is not set is "0"
- ghg_co2=18500101
- ghg_ch4=18500101
- ghg_n2o=18500101
- ghg_cfc11=18500101
- ghg_cfc12=18500101
+ ghg_co2=-1
+ ghg_ch4=-1
+ ghg_n2o=-1
+ ghg_cfc11=-1
+ ghg_cfc12=-1
 
 # datadest=pollux; datadir=/data/ccrn/r04
 
@@ -333,9 +333,9 @@ cat > Model_Input <<'end_of_data'
  # lndcvr_offset = offset between model year and calendar year (model + offset = calendar)
  # the following line initializes CTEM pools from zero
  # initpool="00000"; lndcvrmod="01850"; lndcvr_offset="00000";
- initpool="-1000"; lndcvrmod="01850"; lndcvr_offset="00000";
+ initpool="-1000"; lndcvrmod="12345"; lndcvr_offset="00000";
 
- ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";  
+ ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";
  lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
 
  # T63 iron mask
@@ -483,12 +483,10 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
  target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
- lakes="gcm3.5_128x64_v5_lake_parameters_v2"; 
+ lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
 # user_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_p02_agcm_ctem_river_routing_salinity_drift_fix";
- cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.2_beta00";
- user_source="";
 
 #  * ............... CPP_I include file definition ....................
 
@@ -502,10 +500,10 @@ cpp1   ---- Various model run-time parameters converted from update
 cpp1        directives
 
 cpp1   ---- Set the use of solar variability.
-#undef with_solvar
+#define with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
-#undef explvol
+#define explvol
 
 cpp1   ---- Set the saving of extra chemical diagnostic fields.
 #      define xtrachem
@@ -711,7 +709,7 @@ cpp1   ----   1 - climatological boundary conditions (12 monthly averages)
 cpp1   ----   2 - climatological boundary conditions (365 daily averages)
 cpp1   ----   3 - multi-year boundary conditions (monthly averages)
 cpp1   ----   4 - multi-year boundary conditions (daily averages)
-#      define coupler_specified_bc 0
+#      define coupler_specified_bc 3
 
 cpp1   ---- If defined, coupler_specified_bc_file must be the name of the file
 cpp1   ---- containing specified boundary conditions read through the coupler.
@@ -719,7 +717,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-!info #define coupler_specified_bc_file amipbc_ar5_128x64_1870_2010m03
+#define coupler_specified_bc_file amipbc_ar5_128x64_1870_2010m03
 !info #define coupler_specified_bc_file td_cfsr-cfsv2-amip_197901_201405_gp_128_64
 cpp1#undef coupler_specified_bc_file ml_iflm1_caspian_orca_td_cfsrv2_128x64_1979m01_2014m05
 
@@ -760,10 +758,7 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 #define use_cancpl
 
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
-#define use_NEMO
-
-cpp1 #define _debug_cpl_driver_
-cpp1 #define _RUNID_ tcpl
+#undef use_NEMO
 
 ##CPP_I_END
 
@@ -784,7 +779,7 @@ cpp1 #define _RUNID_ tcpl
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
-  ntld="    1";   ntlk="    0";   ntwt="    2";   iflm="    1";
+  ntld="    1";   ntlk="    0";   ntwt="    2";   iflm="    0";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
   g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
@@ -1053,11 +1048,12 @@ cpp1 #define _RUNID_ tcpl
 
  # --- CanCPL coupler related parameters ---
  use_cancpl=$use_cancpl
- # cancpl_ver=HEAD
- # ver associated with bcpl05
- cancpl_ver=41d5a716107
+ cancpl_ver=''
  cancpl_repo=''
- build_cpl_opts="-k xlfimp=on "
+ # build_cpl_opts="-k xlfimp=on "
+
+ # Read the coupler restart or not
+ read_cplrs=off
 
  # cpl_rs_abort_if_missing_field = .false. means that the coupler will not abort
  # when it encounters a missing field in the coupler restat file.
@@ -1280,15 +1276,6 @@ cpp1 #define _RUNID_ tcpl
 %c gcmjcl
 %c compile_cgcm
 
-%i gcmjcl.649
-# ONLY temporary for NEMO/LIM2 testing until have lakes included, at which point
-# FLAK is obtained from FLAKROW in code!
-  access LAKEFILE uva_lake_frac_t63_from_jos_aug_2016 na
-
-# relaxation data - NEED TO RATIONALIZE THIS!
-#%i gcmjcl.851
-#.   reanal_sp2ss_protected.cdk
-
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 # New coupler related mods
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
@@ -1297,6 +1284,14 @@ cpp1 #define _RUNID_ tcpl
 if [ -s libcplcom.a ]; then
   cplcom=`pwd`/libcplcom.a
   LOCOMM_ocn="$cplcom $LOCOMM_ocn"
+fi
+
+%i compile_cgcm.20
+if [ "x$use_canom4" = "xon" ]; then
+
+%i compile_cgcm.69
+else
+    $F77 $QSRC $PROF -o AB source.o $HORNEL $LOMODEL_ver $LOCOMM
 fi
 
 %i gcmjcl.25
@@ -1310,7 +1305,7 @@ nproc_c=${nproc_c:=1}
  [ -n "$nnode_def" ] && nnode=$nnode_def
 
 %d gcmjcl.147
-      [ "x$use_nemo" = "xon" ] || access OB ${start}ob
+      [ "x$use_canom4" = "xon" ] && access OB ${start}ob
 
 %d gcmjcl.177
     if [ "x$use_cancpl" = "xon" ]; then
@@ -1344,13 +1339,12 @@ nproc_c=${nproc_c:=1}
         $BUILD_NEMO $nemo_build_opts repo=$nemo_repo ver=$nemo_ver exec=${start}nemo.exe
       fi
     fi
-    if [ "$coupled" = on -a "x$use_nemo" != "xon" ] ; then
-
+    if [ "$coupled" = on -a "x$use_canom4" = "xon" ] ; then
 %d gcmjcl.257
-      [ "x$use_nemo" = "xon" ] || access OB ${start}ob
+      [ "x$use_canom4" = "xon" ] && access OB ${start}ob
 
 %d gcmjcl.285,287
-    if [ "x$use_nemo" != "xon" ]; then
+    if [ "x$use_canom4" = "xon" ]; then
       access OLDOB ${model}ob na
       save OB ${model}ob
       delete OLDOB na
@@ -1399,6 +1393,7 @@ fi ; if [ -s TS_nmf -a "$tsnmf" = yes ] ; then save TS_nmf ${model}ts_nmf ; fi
   cpl_new_rtd=$cpl_new_rtd
   save_cplhist=$save_cplhist
   save_cplhist_tavg=$save_cplhist_tavg
+  read_cplrs="$read_cplrs"
   nemo_repo="$nemo_repo"
   nemo_ver="$nemo_ver"
   nemo_config="$nemo_config"
@@ -1488,7 +1483,7 @@ if [ "x$use_cancpl" = "xon" ]; then
   fi
   : ; . ./cpl_prelude
 fi
-if [ "x$use_nemo" = "xon" ]; then
+if [ "x$use_canom4" != "xon" ]; then
   [ -s LAKES ]  || access LAKES $lakes na
   [ -s TARGET ] || access TARGET $target na
   if [ -n "\$crnt_year" -a -n "\$crnt_monthd" ]; then
@@ -1498,19 +1493,21 @@ if [ "x$use_nemo" = "xon" ]; then
     eval current_year\=\$crnt_year
     eval current_month\=\$crnt_monthd
   fi
-  # nemo_prelude will access NEMO related files and set up namelists etc
-  if [ ! -s nemo_prelude ]; then
-    if [ -z "\$nemo_repo" -o -z "\$nemo_ver" ]; then
-      echo "nemo_repo and nemo_ver must be defined when using NEMO"
-      exit 2
+  if [ "x$use_nemo" = "xon" ]; then
+    # nemo_prelude will access NEMO related files and set up namelists etc
+    if [ ! -s nemo_prelude ]; then
+      if [ -z "\$nemo_repo" -o -z "\$nemo_ver" ]; then
+        echo "nemo_repo and nemo_ver must be defined when using NEMO"
+        exit 2
+      fi
+      gitrip \$nemo_ver nemo_prelude repo=\$nemo_repo
     fi
-    gitrip \$nemo_ver nemo_prelude repo=\$nemo_repo
+    : ; . ./nemo_prelude
   fi
-  : ; . ./nemo_prelude
 else
 
 %i gcmjcl.689
-fi # end 676: if [ "x$use_nemo" = "xon" ]; then
+fi # end if [ "x$use_canom4" != "xon" ]; then
 
 %d gcmjcl.771
     access OLDRS \${model}rs_nmf ed=1 na ; if [ ! -f OLDRS ] ; then  access OLDRS \${model}rs_nmf ; fi ; access OLDTS \${model}ts_nmf ed=1 na ; if [ ! -f OLDTS ] ; then  access OLDTS \${model}ts_nmf na ; fi
@@ -1875,6 +1872,14 @@ C     IF(MOD(KSTEPS, ISRAD).NE.0)              CALL XIT ('GCM', -44)
         tmp_var(:) = " "
         atm_n_send_var =  0
 
+        if ( atm_forcing_from_file ) then
+          !--- AGCM forcing data is being read from a file in the coupler
+
+          !--- Ground cover
+          atm_n_send_var = atm_n_send_var + 1
+          tmp_var(atm_n_send_var) = "GC_atm"
+        endif
+
 !xxx        if ( atm_forcing_from_file ) then
 !xxx          !--- AGCM forcing data is being read from a file in the coupler
 !xxx
@@ -1967,7 +1972,7 @@ C     IF(MOD(KSTEPS, ISRAD).NE.0)              CALL XIT ('GCM', -44)
           tmp_var(atm_n_send_var) = "PMSL_atm"
 #endif
 
-#if defined biogeochem || defined use_NEMO
+#if defined biogeochem || ! defined use_CanOM4
           !--- 10 meter wind
           atm_n_send_var = atm_n_send_var + 1
           tmp_var(atm_n_send_var) = "SWMX_atm"
@@ -1979,7 +1984,7 @@ C     IF(MOD(KSTEPS, ISRAD).NE.0)              CALL XIT ('GCM', -44)
           tmp_var(atm_n_send_var) = "CO2_atm"
 #endif
 
-#if defined use_NEMO
+#ifndef use_CanOM4
           !--- The folowing fields are required for NEMO
           !--- but are not used by the old ocean model (CanOM4)
 
