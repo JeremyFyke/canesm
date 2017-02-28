@@ -5,7 +5,7 @@ runid=cpl_spbc_02
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2003
-stop=2004
+stop=2003:1
 
 pdiag_first_year=2003
 pdiag_chunk_size=24
@@ -16,7 +16,7 @@ jobdefs=jobdefs_`date "+%j%H%M%S"$$`
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
-  months=3
+  months=1
   shortermdir=on
   masterdir=off
   nolist=off
@@ -143,8 +143,8 @@ end_jobdefs
  diag_base=$HOME/PRODUCTION/cpl_spbc_02/cpl_spbc_02_diag
 
 # JOBDESC="${model_base}:m pdiag=${diag_base}:12m mdump:24m:3m mdelete:24m"
-# JOBDESC="${model_base}:m"
-JOBDESC="${model_base}:m pdiag=${diag_base}:12m"
+JOBDESC="${model_base}:m"
+# JOBDESC="${model_base}:m pdiag=${diag_base}:12m"
 
 start_time=(${start//:/ })
 stop_time=(${stop//:/ })
