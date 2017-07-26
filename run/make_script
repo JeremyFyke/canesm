@@ -1,24 +1,39 @@
 #!/bin/bash
 
-runid=ccpl00
-months=3
+runid=amip01_ad07_jclb005
+RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
+RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
+if [ -s "$RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
+ . $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file
+else
+ echo "Sorry, can not continue sue to missing $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file file"
+ exit 1
+fi
+months=1
 
-JOBDESC="ccpl00_base:m rtdiag:12m mdelete:12m"
+diag_base=$HOME/PRODUCTION/amip01_ad07/amip01_ad07_diag
+
+JOBDESC="amip01_ad07_jclb005_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2351
-stop=2400
+start=2003:01
+stop=2003:01
 
-debug=off
+year_rtdiag_start=2003
+nemo_rtdiag_start_year=2003
+
+pdiag_first_year=2003
+pdiag_chunk_size=72
+
+debug=on
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=on
 
-# ma_gcm18_171_ccpl00_init_2350_m12_rs was created from ma_gcm18_171_2350_m12_rs as follows
-#   rstime restart_year=2350 restart_mon=12 iyear=2350 ma_gcm18_171_2002_m12_rs ma_gcm18_171_ccpl00_init_2350_m12_rs
-# ma_gcm18_171_ccpl00_init_2350_m12_cplrs.tar was copied from mc_bcpl07_2350_m12_cplrs.tar
-restart=ma_gcm18_171_ccpl00_init_2350_m12_rs
+# mc_ccpl02-spbc-new-fland-caspian_2002_m12_cplrs.tar  is copied from mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar
+# mc_ccpl02-spbc-new-fland-caspian_2002_m12_an         is copied from mc_ccpl02-new-fland-caspian_2400_m12_an
+restart=mc_amip01_ad07_jclb005_2002_m12_
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -39,20 +54,21 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   shortermdir=off
   masterdir=off
-  nolist=on
-  noprint=on
+  nolist=off
+  noprint=off
   keeprs=on
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
   # The version of the coupler that is used
-  # cancpl_ver=dev_main   # use dev_main for development/bug fix etc
-  cancpl_ver=4391dabba
+  cancpl_ver=ea13cc4a2a
+  # cancpl_repo=/users/tor/acrn/src/coupler_dir/coupler.git
+  # cancpl_repo=$RUNPATH/PRODUCTION/${runid}/coupler_dir/coupler.git
+  cancpl_repo=$RUNPATH/PRODUCTION/${runid}/canesm/CanCPL
 
   # The version of NEMO that is used as well as the location of the NEMO repository
-  # nemo_ver=CanCPL_LIM_dev   # use CanCPL_LIM_dev for development/bug fix etc
-  nemo_ver=78e7a60c8
+  nemo_ver=CanCPL_LIM_dev   # use CanCPL_LIM_dev for development/bug fix etc currently 64a639886f
   nemo_repo=/users/tor/acrn/rls/src/nemo_cancpl_dev/deploy.git
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
@@ -88,7 +104,7 @@ cat >> $jobdefs << end_jobdefs
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
 
-  gcmtime=10800
+  gcmtime=2700
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
@@ -99,7 +115,7 @@ cat >> $jobdefs << end_jobdefs
   # then cccjob will assume you are starting from initial conditions and you
   # must also set samerun and initsp appropriately here
   restart=$restart
-  samerun=off
+  samerun=on
   initsp=off
 
   # Runoff is not read from a file in NEMO
@@ -121,25 +137,35 @@ cat >> $jobdefs << end_jobdefs
   # The only valid values for couple_serial are .true. or .false. (default .false.)
   couple_serial=.true.
 
+  # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
+  # (GT, SIC, SICN) from a file to get a different year from the file
+  # specified_bc_year_offset is added to the current year, as determined by the coupler,
+  # so a negative value will be subtracted
+  specified_bc_year_offset=2002
+
+  # The number of years to add to the kount value found in the restart to make it consistent
+  # with the actual date used when creating the submission job
+  offset_year=2002
+
   # Generate coupler run time diagnostics
-  cpl_rtd=on
+  cpl_rtd=off
 
   # When cpl_new_rtd is on any rtd file found in the coupler restart
   # will be ignored and a new rtd file will be started
-  cpl_new_rtd=on
+  cpl_new_rtd=off
 
   # Coupling related parameters
   coupled=on
   ocnmod="00002"
   icemod="00001"
   # Use a 1 day coupling frequency
-  # ksteps=96
-  # isbeg=96
-  # israd=96
+  ksteps=96
+  isbeg=96
+  israd=96
   # Use a 3 hour coupling frequency
-  ksteps=12
-  isbeg=12
-  israd=12
+  # ksteps=12
+  # isbeg=12
+  # israd=12
   # Use a 1 hour coupling frequency
   # ksteps=4
   # isbeg=4
@@ -152,7 +178,7 @@ cat >> $jobdefs << end_jobdefs
   save_cplhist_tavg=off
 
   # The name of the nemo executable to use (this must be saved on DATAPATH)
-  nemo_exec=dev_ccc_cancpl_orca1_lim.exe_78e7a60c-4078e645
+  nemo_exec=dev_ccc_cancpl_orca1_lim.exe_f83de2ef-c747033d
 
   # nemo_from_rest is used to flag starting nemo from rest rather than a restart
   # If nemo_from_rest = on then nemo_restart must be undefined
@@ -169,10 +195,12 @@ cat >> $jobdefs << end_jobdefs
   nemo_rebuild_rsin=off
 
   # Save NEMO history files to DATAPATH
-  nemo_save_hist=on
+  nemo_save_hist=off
 
   # Dump NEMO history files to cfs
   nemo_dump_hist=off
+  nemo_shortermdir=off
+  nemo_masterdir=off
 
   # Optionally delete NEMO history files from DATAPATH
   nemo_del_hist=off
@@ -187,7 +215,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_del_rs=off
 
   # Generate nemo run time diagnostics
-  nemo_rtd=on
+  nemo_rtd=off
 
   # When nemo_new_rtd is on any rtd file found in the NEMO restart
   # will be ignored and a new rtd file will be started
@@ -198,13 +226,13 @@ cat >> $jobdefs << end_jobdefs
   # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
 
   # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=2351
+  nemo_rtdiag_start_year=$nemo_rtdiag_start_year
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
   # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
-  nemo_nn_closea=0
+  nemo_nn_closea=1
 
   # nemo_steps_in_job is the total number of NEMO time steps to run
   # This number is determined internally and so is not normally set here
@@ -269,13 +297,42 @@ cat >> $jobdefs << end_jobdefs
   # user_source=/users/tor/acrn/rls/src/coupler/run/canesm4.2_ocn_mods
 
   # AGCM run time diags related parameters
-  year_rtdiag_start=2351
-  rtd_diag_deck=rtdiag72.dk
+  year_rtdiag_start=$year_rtdiag_start
+  rtd_diag_deck=rtdiag73.dk
+
+  # When par_mdump_with_del = on then the files that are dumped by par_mdump
+  # will also be deleted from DATAPATH after they are put on cfs
+  par_mdump_with_del=on
 
   # Files to be dumped and deleted by mdump and mdelete
-  mdump_suffix_list='ab cpl.exe cplrs.tar nemors.tar rs'
-  mdelete_suffix_list='gs ss ab an cpl.exe _script cplhist-tavg.nc cplrs.tar nemors.tar rs cplhist.nc'
+  mdump_suffix_list='gs ss tm cplhist.nc'
+  mdelete_suffix_list='gs ss tm ab an cpl.exe _script nemors.tar rs'
   bemach=hadar
+
+  pdiag_dump_hist=off
+  pdiag_dump_diag=off
+  pdiag_rtd_plot_freq=2
+  pdiag_first_year=$pdiag_first_year
+  pdiag_with_rtd=off
+  pdiag_with_dd=off
+  pdiag_with_dp=off
+  pdiag_with_gz=off
+  pdiag_with_cp=off
+  pdiag_with_cplrs=off
+  pdiag_with_cplhist=off
+  pdiag_delete_diag=off
+  pdiag_with_time_series=off
+  pdiag_with_pool=off
+  psdelete_leave_last_pool=off
+  pdiag_transfer_time_series=off
+  pdiag_chunk_size=$pdiag_chunk_size
+  pdiag_first_chunk_size=$pdiag_chunk_size
+  pdiag_front_end=hadar
+  pdiag_besc=on
+  pdiag_gptime=1800
+  pdiag_stime=10
+  diag2ts_delete_time_series=on
+  model_version=gcm18
 
 end_jobdefs
 
