@@ -1,6 +1,6 @@
 #!/bin/bash
 
-runid=amip01_ad07_jclb005
+runid=amip01_ad07_jclb007
 RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
 RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
 if [ -s "$RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
@@ -9,16 +9,16 @@ else
  echo "Sorry, can not continue sue to missing $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file file"
  exit 1
 fi
-months=1
+months=6
 
 diag_base=$HOME/PRODUCTION/amip01_ad07/amip01_ad07_diag
 
-JOBDESC="amip01_ad07_jclb005_base:m"
+JOBDESC="amip01_ad07_jclb007_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2003:01
-stop=2003:01
+stop=2003:06
 
 year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003
@@ -33,7 +33,7 @@ nemo_from_rest=on
 
 # mc_ccpl02-spbc-new-fland-caspian_2002_m12_cplrs.tar  is copied from mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar
 # mc_ccpl02-spbc-new-fland-caspian_2002_m12_an         is copied from mc_ccpl02-new-fland-caspian_2400_m12_an
-restart=mc_amip01_ad07_jclb005_2002_m12_
+restart=mc_amip01_ad07_jclb007_2002_m12_
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -104,7 +104,7 @@ cat >> $jobdefs << end_jobdefs
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
 
-  gcmtime=2700
+  gcmtime=10800
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
