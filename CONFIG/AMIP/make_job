@@ -1,14 +1,8 @@
 #!/bin/bash
 
+. REPLACEMENT_PATH_TO_SOURCE
+
 runid=amip01_ad07_jclb007
-RUNPATH_ROOT=${RUNPATH_ROOT:-"/space/hall2/work/eccc/crd/ccrn"} ; export RUNPATH_ROOT
-RUNPATH="$RUNPATH_ROOT/users/`whoami`" ; export RUNPATH
-if [ -s "$RUNPATH/PRODUCTION/${runid}/generic/env_setup_file" ] ; then
- . $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file
-else
- echo "Sorry, can not continue sue to missing $RUNPATH/PRODUCTION/${runid}/generic/env_setup_file file"
- exit 1
-fi
 months=6
 
 diag_base=$HOME/PRODUCTION/amip01_ad07/amip01_ad07_diag

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-. /space/hall2/work/eccc/crd/ccrn/users/ncs001/PRODUCTION/pac/generic/env_setup_file
+. REPLACEMENT_PATH_TO_SOURCE
 
 hash -r 
 
