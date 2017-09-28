@@ -12,8 +12,8 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2652
-stop=2700
+start=2003
+stop=2004
 
 year_rtdiag_start=2568
 nemo_rtdiag_start_year=2568

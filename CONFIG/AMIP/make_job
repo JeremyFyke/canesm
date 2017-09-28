@@ -11,8 +11,8 @@ JOBDESC="amip01_ad07_jclb007_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2003:01
-stop=2003:06
+start=2003
+stop=2004
 
 year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003

@@ -5,9 +5,13 @@
 
 # Some parameters used in the build. Replacements done by setup-canesm
 RUNID_ROOT=REPLACEMENT_RUNID_ROOT
+# Where the source code was extracted to
 my_canesm=${RUNID_ROOT}/CanESM
-my_cccjob=pac_2651m01_2700m12_job
+# runid, as always
 runid=.
+# The name of the cccjob which is used to get compiling parameters
+# If you modify the dates in the make_job, modify this too.
+my_cccjob=${runid}_2003m01_2004m12_job
 # The true host machine
 hst=. 
 
@@ -42,15 +46,3 @@ build-exe -c ${my_cccjob} canesm_root=${my_canesm}
 
 # How to figure dates?
 #save cpl_main mc_${runid_out}_2651_m01_cpl.exe
-
-# Compile Nemo
-# This doesnt work too well. Currently you have to specify a cancpl_ver,
-# but it should just be the one already checked out on disk in canesm_root.
-
-#build-exe -x -n ${my_cccjob} canesm_root=${my_canesm} \
-#                             nemo_repo=${my_canesm}/CanNEMO \
-#                             cancpl_repo=${my_canesm}/CanCPL \
-#                             nemo_ver=HEAD \
-#                             cancpl_ver=HEAD
-
-# save blah blah
