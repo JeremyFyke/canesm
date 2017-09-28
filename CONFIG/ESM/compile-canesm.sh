@@ -36,16 +36,16 @@ fi
 cd $WRK_DIR
 build-exe -a ${my_cccjob} canesm_root=${my_canesm}
 
-# How to figure dates?
-#save mc_${runid}_2651_m01_ab mc_${runid}_${date_out}_ab
+# How to figure dates? Model year dates make no sense in an exe
+#save mc_${runid}_2003_m01_ab mc_${runid}_${date_out}_ab
 
 # Compile the coupler
 
 cd $WRK_DIR
 build-exe -c ${my_cccjob} canesm_root=${my_canesm}
 
-# How to figure dates?
-#save cpl_main mc_${runid_out}_2651_m01_cpl.exe
+# How to figure dates? Model year dates make no sense in an exe
+#save cpl_main mc_${runid}_2003_m01_cpl.exe
 
 # Compile Nemo
 # This doesnt work too well. Currently you have to specify a cancpl_ver,
