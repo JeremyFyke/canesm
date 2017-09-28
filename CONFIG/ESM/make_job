@@ -12,8 +12,8 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2003
-stop=2004
+start=2652
+stop=2660
 
 year_rtdiag_start=2568
 nemo_rtdiag_start_year=2568
@@ -21,7 +21,7 @@ nemo_rtdiag_start_year=2568
 pdiag_first_year=2003
 pdiag_chunk_size=72
 
-debug=on
+debug=off
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
@@ -104,20 +104,20 @@ cat >> $jobdefs << end_jobdefs
   phys_node=6
 
   # aprun command line
-  cmd_runx='aprun -n 32 -N 16 -S 8 -d 2 -j1 -cc depth env OMP_NUM_THREADS=2 GCM : -n 1 cpl_main : -n 48 -N 16 -cc depth nemo.exe'
+  cmd_runx='aprun -n 32 -N 16 -S 8 -d 2 -j1 -cc depth env OMP_NUM_THREADS=2 GCM : -n 1 cpl_main : -n 72 nemo.exe'
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
   # The version of the coupler that is used
   # This coupler version contains a new river runoff spreadding routine used on O_Runoff prior to sending runoff to NEMO
-  cancpl_ver=fb09d50a
-  cancpl_repo=/space/hall2/work/eccc/crd/ccrn/users/ncs001/PRODUCTION/pac/canesm/CanCPL
+  cancpl_ver=HEAD
+  cancpl_repo=
 
   # The version of NEMO that is used as well as the location of the NEMO repository
-  #nemo_ver=cdd38953   # current tip of CanESM5_XC40V2_conversion branch
-  nemo_ver=f6f05fcc1c55d   # contains modified nemo_postlude for parallel rebuild of NEMO rs and history files
-  nemo_repo=/space/hall2/work/eccc/crd/ccrn/users/ncs001/PRODUCTION/pac/canesm/CanNEMO
+  # We are using the super-repo, which has the correct version of CanNEMO checked out. So use "HEAD"
+  nemo_ver=HEAD
+  nemo_repo=
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
