@@ -27,14 +27,14 @@ if [ -s "$RUNID_ROOT/tools/compile_CanDIAG_${hst}" ] ; then
     cd $RUNPATH/PRODUCTION/${runid}/tools
     # Attempt creating needed program executables under "executables" subdirectory.
     echo $PATH
-    time ./compile_CanDIAG_${hst}
+    time ./compile_CanDIAG_${hst} > compile_log_candiag.txt &
 else
      echo "Missing expected $RUNID_ROOT/tools/compile_CanDIAG_${hst} file!"
 fi
 
 # Compile the AGCM
 cd $WRK_DIR
-build-exe -a ${my_cccjob} canesm_root=${my_canesm}
+build-exe -a ${my_cccjob} canesm_root=${my_canesm} > compile_log_canam.txt &
 
 # How to figure dates? Model year dates make no sense in an exe
 #save mc_${runid}_2003_m01_ab mc_${runid}_${date_out}_ab
@@ -42,8 +42,7 @@ build-exe -a ${my_cccjob} canesm_root=${my_canesm}
 # Compile the coupler
 
 cd $WRK_DIR
-build-exe -c ${my_cccjob} canesm_root=${my_canesm}
+build-exe -c ${my_cccjob} canesm_root=${my_canesm} > compile_log_cancpl.txt &
 
 # How to figure dates? Model year dates make no sense in an exe
 #save cpl_main mc_${runid}_2003_m01_cpl.exe
-
