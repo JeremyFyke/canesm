@@ -1211,9 +1211,9 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_new_rtd=off
 
  # Specify the RTD executables
- nemo_physical_rtd_exe="nemo_physical_rtd_v03c_exe"
+ nemo_physical_rtd_exe="nemo_physical_rtd_xc40_test-v2_exe"
  nemo_carbon_rtd_exe="nemo_carbon-cmoc_rtd_v03c_exe"
- nemo_ice_rtd_exe="nemo_ice_rtd_v03c_exe"
+ nemo_ice_rtd_exe="nemo_ice_rtd_xc40_test-v2_exe"
 
  # Set start year for rtd
  nemo_rtdiag_start_year=1

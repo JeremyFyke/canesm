@@ -263,7 +263,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_del_rs=off
 
   # Generate nemo run time diagnostics
-  nemo_rtd=off
+  nemo_rtd=on
 
   # When nemo_new_rtd is on any rtd file found in the NEMO restart
   # will be ignored and a new rtd file will be started
