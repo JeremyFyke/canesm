@@ -11,7 +11,7 @@ my_canesm=${RUNID_ROOT}/CanESM
 runid=.
 # The name of the cccjob which is used to get compiling parameters
 # If you modify the dates in the make_job, modify this too.
-my_cccjob=${runid}_2003m01_2004m12_job
+my_cccjob=${runid}_2652m01_2560m12_job
 # The true host machine
 hst=. 
 
@@ -27,14 +27,14 @@ if [ -s "$RUNID_ROOT/tools/compile_CanDIAG_${hst}" ] ; then
     cd $RUNPATH/PRODUCTION/${runid}/tools
     # Attempt creating needed program executables under "executables" subdirectory.
     echo $PATH
-    time ./compile_CanDIAG_${hst} > compile_log_candiag.txt &
+    time ./compile_CanDIAG_${hst} 
 else
      echo "Missing expected $RUNID_ROOT/tools/compile_CanDIAG_${hst} file!"
 fi
 
 # Compile the AGCM
 cd $WRK_DIR
-build-exe -a ${my_cccjob} canesm_root=${my_canesm} > compile_log_canam.txt &
+build-exe -a ${my_cccjob} canesm_root=${my_canesm}
 
 # How to figure dates? Model year dates make no sense in an exe
 #save mc_${runid}_2003_m01_ab mc_${runid}_${date_out}_ab
@@ -42,7 +42,7 @@ build-exe -a ${my_cccjob} canesm_root=${my_canesm} > compile_log_canam.txt &
 # Compile the coupler
 
 cd $WRK_DIR
-build-exe -c ${my_cccjob} canesm_root=${my_canesm} > compile_log_cancpl.txt &
+build-exe -c ${my_cccjob} canesm_root=${my_canesm}
 
 # How to figure dates? Model year dates make no sense in an exe
 #save cpl_main mc_${runid}_2003_m01_cpl.exe
@@ -55,7 +55,6 @@ build-exe -x -n ${my_cccjob} canesm_root=${my_canesm} \
                              nemo_repo=${my_canesm}/CanNEMO \
                              cancpl_repo=${my_canesm}/CanCPL \
                              nemo_ver=HEAD \
-                             cancpl_ver=HEAD > compile_log_cannemo.txt &
+                             cancpl_ver=HEAD 
 
-wait
 # save blah blah
