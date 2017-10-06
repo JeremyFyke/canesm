@@ -7,7 +7,7 @@ hash -r
 runid=pac
 months=1
 
-JOBDESC="ccpl03-07b02_xc40v2_base:m"
+JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
 #JOBDESC="ccpl03-07-xc00_base:m rtdiag:12m par_mdump:12m par_mdump_rs:12m"
 
 # Also set ncount below if you want to stop on a given day of the month

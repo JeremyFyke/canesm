@@ -7,7 +7,7 @@ months=6
 
 diag_base=$HOME/PRODUCTION/amip01_ad07/amip01_ad07_diag
 
-JOBDESC="amip01_ad07_jclb007_base:m"
+JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
