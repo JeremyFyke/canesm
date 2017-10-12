@@ -47,7 +47,7 @@ mean that `~/.profile` does not source the CCCma environment (and preferably, sh
 which appears by default in CCCma user accounts MUST be deleted or commented out. You do require access to
 one script (setup-canesm). To get this modify `~/.profile` to include the line:
 
-    export PATH=/home/ncs001/canesm-bin/latest/:$PATH
+    export PATH=/home/ncs001/bin-canesm/latest/:$PATH
 
 (and make sure to log back in or to source ~/.profile). It is suggested that every time you use an account to
 start or continue a run, you first verify that "~/.profile" is clean.
