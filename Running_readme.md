@@ -58,8 +58,10 @@ These steps are mostly the same for CanESM and CanAM AMIP runs, with differences
 runs have only been done on brooks. Runs on hare should work. Runs on the PPPs are not currently supported.
 Everything below assumes you are logged into brooks.
 
-1. Call `setup-canesm` in the directory where you want to setup the run (normally ~/PRODUCTION/runid). Specify
-   at a minimum the runid and version of the code to use, e.g.:
+1. **Call `setup-canesm`**
+
+    In the directory where you want to setup the run (normally ~/PRODUCTION/runid), call `setup-canesm`, specifying
+    at a minimum the runid and version of the code to use, e.g.:
 
         setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
 
@@ -88,16 +90,18 @@ Everything below assumes you are logged into brooks.
              will very likely cause problems (resolving this is an outstanding issue).
 
     CAUTION: you can also specify a branch as a `ver`. This is dangerous to reproducibility, because branches change in time.
-             By using a SHA1 checksum, you are guaranteed to be able to use the exact same code in the future.
+             By using a SHA1 checksum, you are guaranteed to be able to use the exact same code in the future.<br><br>
 
-2. Edit the `make_job` (extracted by `setup-canesm`) and create the job string
+2. **Create the job string**
+
+    Edit the `make_job` (extracted by `setup-canesm`) and create the job string
 
         ./make_job_XXX
 
     This is the same as in the old system. This creates a jobstring which is needed for compilation, and which is ultimately 
-    submitted to start the run. 
+    submitted to start the run. <br><br>
 
-3. Compile the executables.
+3. **Compile the executables**
 
     This is a change from the old system. Executables are currently compiled interactively by the user. `setup-canesm` will have extracted a file called 
   ` compile_XXX` (where XXX is the runid). The user needs to edit this file and insert the name of the jobstring created in step 2 into 
@@ -121,9 +125,10 @@ Everything below assumes you are logged into brooks.
     (but in this case you must complete step 4 beforehand).
 
     NOTE: compilation has changed as we modernize the code and begin to use real makefiles. We are currently in a transition period, but ultimately
-    the new system should be significantly faster and provide more functionality and flexibility for developers. 
+    the new system should be significantly faster and provide more functionality and flexibility for developers. <br><br>
 
-4. Save restarts to RUNPATH
+4. **Save restarts to RUNPATH**
+
     As before, users are responsible for making sure they have the correct restarts saved on RUNPATH for their run. At present there is no
     "hacker job" to setup restarts. All runs are being continued off restarts existing on disk. 
 
@@ -141,15 +146,21 @@ Everything below assumes you are logged into brooks.
     If you are running a coupled model, also setup the nemo restart:
 
         access x mc_${runid_in}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+    <br>
 
-5. Submit the job, as before, e.g.:
+5. **Submit the job**
+
+
+    As before, e.g.:
 
         rsub brooks XXX_2652m01_2656m12_job
 
-    Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. 
+    Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
 
-6. Record the run in the database. Currently this must be done manually, but will be automated in future. Edit the relevant table 
-   [on twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns), starting a new one if required.
+6. **Record the run in the database**
+
+    Currently this must be done manually, but will be automated in future. Edit the relevant table 
+    [on twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns), starting a new one if required.<br><br>
 
 ## Continue an existing run
 
