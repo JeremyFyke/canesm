@@ -42,8 +42,13 @@ ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 - Developing instructions:  [Developing\_readme.md](Developing_readme.md). 
 
+## Reporting issues
+
+If you identify specific bugs or problems in the code, you can report it by creating an [issue](https://gitlab.science.gc.ca/CanESM/CanESM5/issues).
+For feedback on running and development guidelines use the contacts below. System issues should continue to be reported to Fouad.
+
+
 ## Contact
 
-For questions about using the Version Control System: 
-<neil.swart@canada.ca>, <jason.cole@canada.ca> or <larry.solheim@canada.ca>
-            
+For questions about using the Version Control System, and guidelines: 
+<neil.swart@canada.ca>, <jason.cole@canada.ca>, <john.scinocca@canada.ca>
