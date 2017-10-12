@@ -30,7 +30,7 @@ nemo_from_rest=off
 # mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar  is copied from mc_ccpl00_2400_m12_cplrs.tar
 # mc_ccpl02-new-fland-caspian_2400_m12_nemors.tar is copied from mc_ccpl02-2400_m12_nemors.tar
 # mc_ccpl02-new-fland-caspian_2400_m12_an         is copied from mc_ccpl00_2400_m12_an
-restart=mc_pac_2651_m12_rs
+#restart=
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.

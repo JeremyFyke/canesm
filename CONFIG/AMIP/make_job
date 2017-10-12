@@ -5,7 +5,7 @@
 runid=amip01_ad07_jclb007
 months=6
 
-diag_base=$HOME/PRODUCTION/amip01_ad07/amip01_ad07_diag
+#diag_base=
 
 JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
 
@@ -20,14 +20,11 @@ nemo_rtdiag_start_year=2003
 pdiag_first_year=2003
 pdiag_chunk_size=72
 
-debug=on
-
-# nemo_from_rest is used to flag starting nemo from rest rather than a restart
-nemo_from_rest=on
+debug=off
 
 # mc_ccpl02-spbc-new-fland-caspian_2002_m12_cplrs.tar  is copied from mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar
 # mc_ccpl02-spbc-new-fland-caspian_2002_m12_an         is copied from mc_ccpl02-new-fland-caspian_2400_m12_an
-restart=mc_amip01_ad07_jclb007_2002_m12_
+#restart=
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
