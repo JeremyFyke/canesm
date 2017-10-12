@@ -52,6 +52,10 @@ one script (setup-canesm). To get this modify `~/.profile` to include the line:
 (and make sure to log back in or to source ~/.profile). It is suggested that every time you use an account to
 start or continue a run, you first verify that "~/.profile" is clean.
 
+You must also make sure that the account that you are using has its SSH keys added to gitlab. If you get prompted
+for a password during cloning/setup then this has not been done. Follow 
+[these](https://wiki.cmc.ec.gc.ca/wiki/Subscribing_To_Gitlab) instructions to add your keys.
+
 ### Setup a new run
 
 These steps are mostly the same for CanESM and CanAM AMIP runs, with differences noted below. As of writing, 
