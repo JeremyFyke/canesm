@@ -38,9 +38,9 @@ ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 ## Running and modifying CanESM from Version Control
 
-- Running instructions: [README-Running-CanESM-VCS.md](README-Running-CanESM-VCS.md).
+- Running instructions: [Running\_readme.md](Running_readme.md).
 
-- Developing instructions:  [README-Developing-CanESM-VCS.md](README-Developing-CanESM-VCS.md). 
+- Developing instructions:  [Developing\_readme.md](Developing_readme.md). 
 
 ## Contact
 
