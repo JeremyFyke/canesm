@@ -7,18 +7,19 @@ hash -r
 runid=pac
 months=1
 
+# A run with RTD but no diagnostics. To add diagnostics
+# modify JOBDESC to include: basefile_diag:m
 JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
-#JOBDESC="ccpl03-07-xc00_base:m rtdiag:12m par_mdump:12m par_mdump_rs:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2652
+start=2651
 stop=2660
 
-year_rtdiag_start=2568
-nemo_rtdiag_start_year=2568
+year_rtdiag_start=2651
+nemo_rtdiag_start_year=2651
 
-pdiag_first_year=2003
+pdiag_first_year=2651
 pdiag_chunk_size=72
 
 debug=off

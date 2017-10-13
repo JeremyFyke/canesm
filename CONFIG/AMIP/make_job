@@ -5,14 +5,17 @@
 runid=amip01_ad07_jclb007
 months=6
 
-#diag_base=
-
+# A run with RTD but no diagnostics. To add diagnostics
+# modify JOBDESC to include: basefile_diag:m
 JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
+
+# A run with RTD and diagnostics
+#JOBDESC="amip01_ad07_jclb007_base:m basefile_diag:m basefile_rtd:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2003
-stop=2004
+stop=2007
 
 year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003

@@ -9,31 +9,6 @@ NB: This document will be updated as the system is modified.
 
 Last updated: NCS, 2017/10/11
 
-## Quickstarting a run:
-
-If this is your first time read the full instructions below. For quick reference:
-
-1. Go to PRODUCTION/runid and setup, e.g.:
-
-        setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
-        . env_setup_file
-   
-2. Edit the make_job and create the string
-
-        ./make_job_XXX
-
-3. Modify the MODEL_JOB variable and execute the compile script:
-
-        ./compile_XXX
-
-4. Ensure correctly named restarts are saved.
-
-5. Submit the job
-
-        rsub brooks XXX_2652m01_2656m12_job
-
-6. Record the run on [twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns)
-
 ## Setting up a run (full instructions)
 
 ### One-time setup
@@ -47,7 +22,7 @@ mean that `~/.profile` does not source the CCCma environment (and preferably, sh
 which appears by default in CCCma user accounts MUST be deleted or commented out. You do require access to
 one script (setup-canesm). To get this modify `~/.profile` to include the line:
 
-    export PATH=/home/ncs001/bin-canesm/latest/:$PATH
+    export PATH=/home/scrd101/canesm_bin_latest:$PATH
 
 (and make sure to log back in or to source ~/.profile). It is suggested that every time you use an account to
 start or continue a run, you first verify that "~/.profile" is clean.
@@ -65,7 +40,7 @@ Everything below assumes you are logged into brooks.
 1. **Call `setup-canesm`**
 
     In the directory where you want to setup the run (normally ~/PRODUCTION/runid), call `setup-canesm`, specifying
-    at a minimum the runid and version of the code to use, e.g.:
+    at a minimum the runid and version of the code to use, e.g. (CHANGE at least runid!):
 
         setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
 
@@ -100,7 +75,10 @@ Everything below assumes you are logged into brooks.
 
     Edit the `make_job` (extracted by `setup-canesm`) and create the job string
 
-        ./make_job_XXX
+        vi make_job_XXX
+        ...              # Change start and end dates, etc. runid has been set already by setup-canesm
+
+        ./make_job_XXX   # Create the job string by executing the make_job 
 
     This is the same as in the old system. This creates a jobstring which is needed for compilation, and which is ultimately 
     submitted to start the run. <br><br>
@@ -111,7 +89,9 @@ Everything below assumes you are logged into brooks.
   ` compile_XXX` (where XXX is the runid). The user needs to edit this file and insert the name of the jobstring created in step 2 into 
     the variable "MODEL_JOB", e.g.:
 
-        MODEL_JOB=XXX_2652m01_2656m12_job
+        vi compile_XXX      
+
+        MODEL_JOB=XXX_2652m01_2656m12_job  # insert the relevant job name
 
     After this insertion, execute the compile script to do the compilation:
 
@@ -136,19 +116,29 @@ Everything below assumes you are logged into brooks.
     As before, users are responsible for making sure they have the correct restarts saved on RUNPATH for their run. At present there is no
     "hacker job" to setup restarts. All runs are being continued off restarts existing on disk. 
 
-    For example, to copy over restarts from an old run, change the definitions of `runid` and `date` below and execute these lines:
+    For example, to copy over restarts from an old run, change the definitions of `runid` and `date` below and execute the lines below:
+   
+    a. For AMIP runs:
 
-        runid_in=ccpl03-07b02_xc40v2
-        runid_out=XXX
-        date_in=2651_m12
-        date_out=2651_m12
+        runid_in=amip01_ad07b02_xc40   # this is a well established AMIP run
+        runid_out=XXX                  # this is the runid for your run
+        date_in=2002_m12               # input run restart date         
+        date_out=2002_m12              # your run restart date (currently the same)
 
         access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
         access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
         access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
 
-    If you are running a coupled model, also setup the nemo restart:
+    b. For a coupled model:
 
+        runid_in=ccpl03-07b02_xc40v2_2650   # this is a well established ESM run
+        runid_out=XXX                       # this is the runid for your run
+        date_in=2650_m12                    # input run restart date         
+        date_out=2650_m12                   # your run restart date (currently the same)
+
+        access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
+        access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
+        access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
         access x mc_${runid_in}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
     <br>
 
@@ -177,4 +167,29 @@ Everything below assumes you are logged into brooks.
   (as in step 1 above). A quick check is to do `which rsub`. If `rsub` is found, it means that you are not in a clean
   environment. In this case make sure that `~/.profile` is clean, and spawn a new shell with e.g. `ssh brooks`.
 
+
+## Quickstarting a run:
+
+If this is your first time read the full instructions below. For quick reference:
+
+1. Go to PRODUCTION/runid and setup, changing runid e.g.:
+
+        setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
+        . env_setup_file
+   
+2. Edit the make_job and create the string
+
+        ./make_job_XXX
+
+3. Modify the MODEL_JOB variable and execute the compile script:
+
+        ./compile_XXX
+
+4. Ensure correctly named restarts are saved.
+
+5. Submit the job
+
+        rsub brooks XXX_2652m01_2656m12_job
+
+6. Record the run on [twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns)
 
