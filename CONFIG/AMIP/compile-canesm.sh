@@ -1,0 +1,31 @@
+#! /bin/sh
+# Compilation script for CanESM5
+#
+#  *** SETTINGS ***
+#
+# The name of the model job which is used to get compiling parameters
+# This must be set by the user. 
+# 
+MODEL_JOB=
+#
+# Some parameters used in the build. Replacements done by setup-canesm
+# This is the root to the source code for this run. Typically this is
+# configured by setup-canesm. The path is normally at a loction of:
+# $RUNPATH_ROOT/users/$USER/PRODUCTION/RUNID
+RUNID_ROOT=REPLACEMENT_RUNID_ROOT
+
+# *** COMPILATION ***
+#
+# Source the setup file. This should be configured by setup-canesm
+. REPLACEMENT_PATH_TO_SOURCE
+#
+# The order IS important. Diagnostics MUST be compiled first.
+# 1. Compile the diagnostics / programs
+compile-canesm -p $RUNID_ROOT model_job=$MODEL_JOB
+
+# 2. Compile CanAM (with saving executable)
+compile-canesm -as $RUNID_ROOT model_job=$MODEL_JOB
+
+# 3. Compile CanCPL (with saving executable)
+compile-canesm -cs $RUNID_ROOT model_job=$MODEL_JOB
+

@@ -7,7 +7,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- year="yyy"; mon="mm"; days="DDD"; obsday="DDD"; year_offset="${year_offset}"; runid=whatever;
+ year=2673; mon=01; days=JAN; obsday=JAN; year_offset="${year_offset}"; runid=ccpl03-07b02_xc40v2;
  model1="mc_${runid}_${year}_m${mon}_";
  flabel="dc_${runid}_${year}_m${mon}_";
 
@@ -76,16 +76,16 @@ set -a
             p46="     "; p47="     "; p48="     "; p49="     "; p50="     ";
  kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
 
- dtime="1200"; gptime="1200"; stime="600";
- crawork="diag_${runid}";
+ dtime="1800"; gptime="1800"; stime="1800";
+ crawork=ccpl03-07b02_xc40v2_212135670;
 
- username=acrnrml; plunit=dow; plpfn=$flabel;
- user="RML";
+ username=rsk001; plunit=vic; plpfn=$flabel;
+ user=KHARIN;
  lopgm="lopgm";
 
  oldiag="diag4"; 
 
- memory1="200mb"; memory2="200mb"; memory3="200mb";
+ memory1="4096mb"; memory2="4096mb"; memory3="4096mb";
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    2";
  ncx="    2"; ncy="    2";
@@ -94,7 +94,7 @@ set -a
 #  * ............................ Condef Parameters ............................
 
 join=1
-auto=on
+# auto=on
 stat2nd=off
 nextjob=on
 noprint=on
@@ -108,7 +108,7 @@ obsdat=off
 xtradif=on
 colourplots=off
 
-tmpsave=on
+tmpsave=off
 
 splitfiles=on       # switch on the splitting mode.
 #splitfiles_gg=on   # the above switch is equivalent to the following three switches.
@@ -119,33 +119,35 @@ splitfiles=on       # switch on the splitting mode.
 
 # --------------------------------- Compute beta/del and process DATA
 #                                   DESCRIPTION records.
-. delmodinfo.dk
-# --------------------------------- Interpolate model data on pressure
-#                                   levels + PMSL.
-. gpintstat2.dk
-# --------------------------------- Model physics statistics (from gs files).
-. gsstats6.dk
-# --------------------------------- Tracer statistics.
-. xstats5.dk
-# --------------------------------- "xtrachem" diagnostics.
-. xtrachem.dk
-# --------------------------------- "xtraconv" diagnostics.
-. xtraconv2.dk
-# --------------------------------- Snow property diagnostic deck (for ISNOALB).
-. effrdsrbc1.dk
-# --------------------------------- Duo's extra diagnostics.
-#. xtradust_bulk.dk
-. aodpth_volc1.dk
-#. aerorf.dk
-# --------------------------------- COSP diagnostics.
-#. cosp4_daily.dk
-#. cosp4_monthly.dk
-# --------------------------------- Creation of cp file (from cm files)
-#. cmstats2.dk
-# --------------------------------- Creation of tp file (from tm files) 
-# . tmstats.dk
-# . velpot_trop.dk
-# --------------------------------- cleanup
-. cleanall.dk
+# . delmodinfo.dk
+# # --------------------------------- Interpolate model data on pressure
+# #                                   levels + PMSL.
+# . gpintstat2.dk
+# # --------------------------------- Model physics statistics (from gs files).
+# . gsstats7.dk
+# # --------------------------------- Tracer statistics.
+# . xstats5.dk
+# # --------------------------------- "xtrachem" diagnostics.
+# . xtrachem.dk
+# # --------------------------------- "xtraconv" diagnostics.
+# . xtraconv2.dk
+# # --------------------------------- Snow property diagnostic deck (for ISNOALB).
+# . effrdsrbc1.dk
+# # --------------------------------- Duo's extra diagnostics.
+# #. xtradust_bulk.dk
+# . aodpth_volc1.dk
+# #. aerorf.dk
+# # --------------------------------- COSP diagnostics.
+# #. cosp4_daily.dk
+# #. cosp4_monthly.dk
+# # --------------------------------- Creation of cp file (from cm files)
+# #. cmstats2.dk
+# # --------------------------------- Creation of tp file (from tm files) 
+# # . tmstats.dk
+# # . velpot_trop.dk
+# # --------------------------------- cleanup
+# . cleanall.dk
+
+. merged_diag_deck.dk
 
 #end_of_job
