@@ -42,7 +42,7 @@ Everything below assumes you are logged into brooks.
     In the directory where you want to setup the run (normally ~/PRODUCTION/runid), call `setup-canesm`, specifying
     at a minimum the runid and version of the code to use, e.g. (CHANGE at least runid!):
 
-        setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
+        setup-canesm  ver=e327e54a config=AMIP runid=XXX
 
     where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on 
     [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5)); `config=AMIP` (default) OR `config=ESM` for a coupled run
