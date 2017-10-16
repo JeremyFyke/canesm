@@ -15,7 +15,7 @@ JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2003
-stop=2007
+stop=2008
 
 year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003
@@ -48,7 +48,7 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   shortermdir=off
   masterdir=off
-  nolist=off
+  nolist=on
   noprint=off
   keeprs=on
 

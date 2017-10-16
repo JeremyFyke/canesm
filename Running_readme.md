@@ -131,10 +131,10 @@ Everything below assumes you are logged into brooks.
 
     b. For a coupled model:
 
-        runid_in=ccpl03-07b02_xc40v2_2650   # this is a well established ESM run
+        runid_in=ccpl03-07b02_xc40v2        # this is a well established ESM run
         runid_out=XXX                       # this is the runid for your run
-        date_in=2650_m12                    # input run restart date         
-        date_out=2650_m12                   # your run restart date (currently the same)
+        date_in=2651_m12                    # input run restart date         
+        date_out=2651_m12                   # your run restart date (currently the same)
 
         access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
         access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x

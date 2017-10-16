@@ -13,13 +13,13 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2651
+start=2652
 stop=2660
 
-year_rtdiag_start=2651
-nemo_rtdiag_start_year=2651
+year_rtdiag_start=2652
+nemo_rtdiag_start_year=2652
 
-pdiag_first_year=2651
+pdiag_first_year=2652
 pdiag_chunk_size=72
 
 debug=off
@@ -78,7 +78,7 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   shortermdir=off
   masterdir=on
-  nolist=off
+  nolist=on
   noprint=on
   keeprs=on
 
