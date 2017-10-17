@@ -42,6 +42,8 @@ ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 - Developing instructions:  [Developing\_readme.md](Developing_readme.md). 
 
+- Diagnostics instructions: [Diagnostics\_readme.md](Diagnostics_readme.md)
+
 ## Reporting issues
 
 If you identify specific bugs or problems in the code, you can report it by creating an [issue](https://gitlab.science.gc.ca/CanESM/CanESM5/issues).
