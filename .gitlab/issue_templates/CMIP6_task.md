@@ -1,9 +1,9 @@
 # Section 1 
 (must be filled when scheduled - ie before active)
 
-1) managed by: (i.e.person in charge of this issue/task)
-- task goal: (i.e. general reason/goal for performing this task)
-- task definition: 
+a) managed by: (i.e.person in charge of this issue/task)
+b) task goal: (i.e. general reason/goal for performing this task)
+c) task definition: 
 
 	- bulleted list of work to be performed
 	- to ensure that task goal is met 
