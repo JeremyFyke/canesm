@@ -1,7 +1,7 @@
 # Section 1 
 (must be filled when scheduled - ie before active)
 
-* managed by: (i.e.person in charge of this issue/task)
+1) managed by: (i.e.person in charge of this issue/task)
 - task goal: (i.e. general reason/goal for performing this task)
 - task definition: 
 
