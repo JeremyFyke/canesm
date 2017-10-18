@@ -1,9 +1,9 @@
 # Section 1 
 (must be filled when scheduled - ie before active)
 
-a) managed by: (i.e.person in charge of this issue/task)
-b) task goal: (i.e. general reason/goal for performing this task)
-c) task definition: 
+a) managed by: (i.e.person in charge of this issue/task) \cr
+b) task goal: (i.e. general reason/goal for performing this task) \cr
+c) task definition: \cr
 
 	- bulleted list of work to be performed
 	- to ensure that task goal is met 
