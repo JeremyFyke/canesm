@@ -21,7 +21,8 @@ year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003
 
 pdiag_first_year=2003
-pdiag_chunk_size=72
+pdiag_first_chunk_size=72 # 6 years
+pdiag_chunk_size=72 # 6 years
 
 debug=off
 
@@ -41,15 +42,69 @@ for arg in "$@"; do
   esac
 done
 
+runmode=SPBC-AGCM
+case $runmode in
+  NEMO-AGCM-pi) # NEMO coupled with CanAM with forcings fixed at year 1850
+             em_aerosols=-185001
+             conc_ozone=-185001
+             ghg_co2=18500101
+             ghg_ch4=18500101
+             ghg_n2o=18500101
+             ghg_cfc11=18500101
+             ghg_cfc12=18500101
+             lndcvrmod="01850"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_1850
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+             ;;
+  NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             lndcvrmod="12345"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             ;;
+  SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             lndcvrmod="12345"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             ;;
+  *) echo "Invalid runmode = $runmode"
+     exit 1 ;;
+esac
+
 jobdefs=jobdefs_`date "+%j%H%M%S"$$`
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
   shortermdir=off
-  masterdir=off
+  masterdir=on
   nolist=on
-  noprint=off
+  noprint=on
   keeprs=on
 
   # degug = on means keep the temporary execution directory after the program finishes
@@ -61,6 +116,7 @@ cat >> $jobdefs << end_jobdefs
   cancpl_repo=
 
   # The version of NEMO that is used as well as the location of the NEMO repository
+  # We are using the super-repo, which has the correct version of CanNEMO checked out. So use "HEAD"
   nemo_ver=HEAD
   nemo_repo=
 
@@ -319,11 +375,11 @@ cat >> $jobdefs << end_jobdefs
   psdelete_leave_last_pool=off
   pdiag_transfer_time_series=off
   pdiag_chunk_size=$pdiag_chunk_size
-  pdiag_first_chunk_size=$pdiag_chunk_size
+  pdiag_first_chunk_size=$pdiag_first_chunk_size
   pdiag_front_end=hadar
   pdiag_besc=on
   pdiag_gptime=1800
-  pdiag_stime=10
+  pdiag_stime=1800
   diag2ts_delete_time_series=on
   model_version=gcm18
 

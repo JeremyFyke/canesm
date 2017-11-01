@@ -6,7 +6,7 @@
 # The name of the model job which is used to get compiling parameters
 # This must be set by the user. 
 # 
-MODEL_JOB=
+MODEL_JOB=$1
 #
 # Some parameters used in the build. Replacements done by setup-canesm
 # This is the root to the source code for this run. Typically this is

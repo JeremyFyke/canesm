@@ -20,7 +20,8 @@ year_rtdiag_start=2652
 nemo_rtdiag_start_year=2652
 
 pdiag_first_year=2652
-pdiag_chunk_size=72
+pdiag_first_chunk_size=48 # 4 years
+pdiag_chunk_size=60 # 5 years
 
 debug=off
 
@@ -45,9 +46,9 @@ for arg in "$@"; do
   esac
 done
 
-runmode=NEMO-AGCM
+runmode=NEMO-AGCM-pi
 case $runmode in
-  NEMO-AGCM) # NEMO coupled with CanAM
+  NEMO-AGCM-pi) # NEMO coupled with CanAM with forcings fixed at year 1850
              em_aerosols=-185001
              conc_ozone=-185001
              ghg_co2=18500101
@@ -56,8 +57,14 @@ case $runmode in
              ghg_cfc11=18500101
              ghg_cfc12=18500101
              lndcvrmod="01850"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_1850
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
              ;;
-  SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler
+  NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
              em_aerosols=-1
              conc_ozone=-1
              ghg_co2=-1
@@ -66,6 +73,28 @@ case $runmode in
              ghg_cfc11=-1
              ghg_cfc12=-1
              lndcvrmod="12345"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             ;;
+  SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             lndcvrmod="12345"
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
              ;;
   *) echo "Invalid runmode = $runmode"
      exit 1 ;;
@@ -92,13 +121,6 @@ cat >> $jobdefs << end_jobdefs
   ghg_cfc12=$ghg_cfc12
   lndcvrmod=$lndcvrmod
 
-  # Large forcing data files that are broken up into 1 year chuncks
-  oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_1850
-  oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
-  lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
-  vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
-  lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
-
   # MPI configuration changes
   nproc_a=2
   nnode_a=32
@@ -110,8 +132,8 @@ cat >> $jobdefs << end_jobdefs
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
-  # The version of the coupler that is used
-  # This coupler version contains a new river runoff spreadding routine used on O_Runoff prior to sending runoff to NEMO
+  # The version of the coupler that is used. Since we are using the super-repo, which
+  # has the correct version checked out, use "HEAD".
   cancpl_ver=HEAD
   cancpl_repo=
 
@@ -388,7 +410,7 @@ cat >> $jobdefs << end_jobdefs
   psdelete_leave_last_pool=on
   pdiag_transfer_time_series=off
   pdiag_chunk_size=$pdiag_chunk_size
-  pdiag_first_chunk_size=$pdiag_chunk_size
+  pdiag_first_chunk_size=$pdiag_first_chunk_size
   pdiag_front_end=hadar
   pdiag_besc=on
   pdiag_gptime=1800
