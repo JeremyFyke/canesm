@@ -5,7 +5,7 @@
 hash -r 
 
 runid=pac
-months=1
+months=4
 
 # A run with RTD but no diagnostics. To add diagnostics
 # modify JOBDESC to include: basefile_diag:m
@@ -111,16 +111,6 @@ cat >> $jobdefs << end_jobdefs
   noprint=on
   keeprs=on
 
-  # Parameters that change with runmode
-  em_aerosols=$em_aerosols
-  conc_ozone=$conc_ozone
-  ghg_co2=$ghg_co2
-  ghg_ch4=$ghg_ch4
-  ghg_n2o=$ghg_n2o
-  ghg_cfc11=$ghg_cfc11
-  ghg_cfc12=$ghg_cfc12
-  lndcvrmod=$lndcvrmod
-
   # MPI configuration changes
   nproc_a=2
   nnode_a=32
@@ -175,7 +165,7 @@ cat >> $jobdefs << end_jobdefs
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
 
-  gcmtime=3600
+  gcmtime=10800
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
