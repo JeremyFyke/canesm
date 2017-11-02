@@ -107,6 +107,16 @@ cat >> $jobdefs << end_jobdefs
   noprint=on
   keeprs=on
 
+  # Parameters that change with runmode
+  em_aerosols=$em_aerosols
+  conc_ozone=$conc_ozone
+  ghg_co2=$ghg_co2
+  ghg_ch4=$ghg_ch4
+  ghg_n2o=$ghg_n2o
+  ghg_cfc11=$ghg_cfc11
+  ghg_cfc12=$ghg_cfc12
+  lndcvrmod=$lndcvrmod
+
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
