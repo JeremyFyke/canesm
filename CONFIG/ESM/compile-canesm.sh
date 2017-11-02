@@ -7,6 +7,12 @@
 # This must be set by the user. 
 # 
 MODEL_JOB=$1
+
+if [ -z "$1" ]; then
+    echo "You must define MODEL_JOB in the compile script, or pass the job
+          name as the first command line argument"
+    exit 1
+fi
 #
 # Some parameters used in the build. Replacements done by setup-canesm
 # This is the root to the source code for this run. Typically this is
