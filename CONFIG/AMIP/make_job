@@ -116,6 +116,11 @@ cat >> $jobdefs << end_jobdefs
   ghg_cfc11=$ghg_cfc11
   ghg_cfc12=$ghg_cfc12
   lndcvrmod=$lndcvrmod
+  oz_rad_trans=$oz_rad_trans
+  oz_chem_trans=$oz_chem_trans
+  lltrans=$lltrans
+  vtaufile=$vtaufile
+  lndcvr=$lndcvr
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
