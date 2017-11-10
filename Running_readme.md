@@ -116,7 +116,7 @@ Everything below assumes you are logged into brooks.
 
         rsub brooks $MODEL_JOB
 
-    (but in this case you must complete step 4 beforehand). You could alternatively do this as:
+    You could alternatively do this as:
     
         ./compile_XXX XXX_2652m01_2656m12_job ; rsub brooks XXX_2652m01_2656m12_job
     
