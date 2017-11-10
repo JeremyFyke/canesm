@@ -128,6 +128,7 @@ cat > Model_Input <<'end_of_data'
 
   # Alternate path to a directory where .queue/.crawork will be found
   JHOME=''
+  DATAPATH="$RUNPATH";
 
   # Assign variables with the values of HOME and JHOME that have any
   # trailing slash removed, to be used in the following comparison

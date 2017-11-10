@@ -96,7 +96,7 @@
  fullmodsub=on
 
  script=off
- noprint=off
+ noprint=on
  nextjob=on
 
  # Alternate path to a directory where .queue/.crawork will be found
@@ -1052,12 +1052,12 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  openmp=on
  slab=off
  coupled=on
- noprint=off
+ noprint=on
  nolist=off
  acctcom=on
  xmu=off
  pakjob=off
- debug=on
+ debug=off
  noxlfimp=off
  noxlfqinitauto=on
  nextjob=on
