@@ -138,4 +138,3 @@ Everything below assumes you are logged into brooks.
   (as in step 1 above). A quick check is to do `which rsub`. If `rsub` is found, it means that you are not in a clean
   environment. In this case make sure that `~/.profile` is clean, and spawn a new shell with e.g. `ssh brooks`.
 
-
