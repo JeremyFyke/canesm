@@ -59,8 +59,8 @@ Modifying diagnostics
 To modify the diagnostics or to create new diagnostics, first make the changes in the CanDIAG source code
 (following the instructions in [Developing_readme.md](Developing_readme.md) for changes to be contributed back).
 Once the existing decks are modified, or new decks are created in `CanESM5/CanDIAG/diag4/`,
-you must first create a merged diagnostics deck for your run on the XC40. Do this by using the `merge_diag_decks` script,
-following this example:
+you must first create a merged diagnostics deck for your run on the XC40. Do this by creating the `merge_diag_decks`
+script, if it does not already exist, with these lines:
 
     # Define input and output decks
     input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk cleanall.dk"
@@ -76,6 +76,10 @@ here
   - `output_deck` is the merged output deck. (It must be accessible. The default above should be used).
   - `diag_libs` are the source deck location (which may have been modified). This path should not need to be changed.
  
+Modify the `input_decks` line to include new decks (or to remove the existing ones). Execute the script to create 
+the merged deck:
+
+    merge_diag_decks
 
 NB: You must create this merge deck on the XC40, and you must have sourced the run environment (`. env-setup-file`).
 
