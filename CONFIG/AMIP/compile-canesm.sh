@@ -8,7 +8,7 @@
 # 
 MODEL_JOB=$1
 
-if [ -z "$1" ]; then
+if [ -z "$MODEL_JOB" ]; then
     echo "You must define MODEL_JOB in the compile script, or pass the job
           name as the first command line argument"
     exit 1
@@ -27,11 +27,11 @@ RUNID_ROOT=REPLACEMENT_RUNID_ROOT
 #
 # The order IS important. Diagnostics MUST be compiled first.
 # 1. Compile the diagnostics / programs
-compile-canesm -p $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -p $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 # 2. Compile CanAM (with saving executable)
-compile-canesm -as $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -as $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 # 3. Compile CanCPL (with saving executable)
-compile-canesm -cs $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -cs $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
 
