@@ -18,24 +18,23 @@ fi
 # This is the root to the source code for this run. Typically this is
 # configured by setup-canesm. The path is normally at a loction of:
 # $RUNPATH_ROOT/users/$USER/PRODUCTION/RUNID
-RUNID_ROOT=REPLACEMENT_RUNID_ROOT
-
-# *** COMPILATION ***
 #
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
+
+# *** COMPILATION ***
 #
 # The order IS important. Diagnostics MUST be compiled first.
 # 1. Compile the diagnostics / programs
-compile-canesm -p $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
+compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 # 2. Compile CanAM (with saving executable)
-compile-canesm -as $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
+compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 # 3. Compile CanCPL (with saving executable)
-compile-canesm -cs $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 # 4. Compile CanNEMO (with saving executable)
-compile-canesm -ns $RUNID_ROOT model_job=$MODEL_JOB runid=$runid_env
+compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env
 
 
