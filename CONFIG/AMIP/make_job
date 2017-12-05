@@ -362,7 +362,7 @@ cat >> $jobdefs << end_jobdefs
 
   # AGCM run time diags related parameters
   year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag73.dk
+  rtd_diag_deck=rtdiag74.dk
 
   # When par_mdump_with_del = on then the files that are dumped by par_mdump
   # will also be deleted from DATAPATH after they are put on cfs

@@ -374,7 +374,7 @@ cat >> $jobdefs << end_jobdefs
 
   # AGCM run time diags related parameters
   year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag73.dk
+  rtd_diag_deck=rtdiag74.dk
 
   # When par_mdump_leave_last_mon = on and files are deleted after they are dumped
   # the last month of files is not deleted and the month before the first month of
