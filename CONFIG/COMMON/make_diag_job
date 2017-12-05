@@ -220,6 +220,12 @@ cat >> $jobdefs << end_jobdefs
   #       the coupler history files (suffix cplhist.nc) on the front end as well
   xc2ppp_suffix_list='gs ss cplhist.nc'
 
+  # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp_delete_files=on
+ 
+  # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
+  mdelete_suffix_list='gs ss cplhist.nc'
+
   year_offset=0
   ocnmod="00000"
   icemod="00000"
@@ -417,8 +423,11 @@ fi
 # Delete diagnostic files
 DELDIAG=
 
+# Delete history files on ppp after diagnostics are done
+DELHIST="mdelete:${chunk_size}m"
+
 # Create the complete job string
-JOBDESC="$GETHIST $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG"
+JOBDESC="$GETHIST $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
