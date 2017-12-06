@@ -1359,7 +1359,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_ghg_scenario2
 %c init_ozone_scenario
 %c interp_ghg_scenario2
-#%c restart_ctem
+%c restart_ctem
 %c ctem_mpi_putfld
 %c mpi_getcpl2
 %c mpi_putggb2
