@@ -1041,6 +1041,16 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #/ COSP calling frequency
   ISCOSP=4
 
+#/============================================
+#/ Start physical parameters used in the model
+#/ Each should start with "pp_" to indicate it is
+#/ a physical parameter.
+
+ pp_solar_const=1361.0 #/ units = W/m^2
+
+#/ End physical parameters used in the model
+#/============================================
+
 #  * ...................... End Critical Parameters ...........................
 
 ### condef ###
