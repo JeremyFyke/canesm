@@ -1327,6 +1327,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c ghgts2_defs
 %c aerosol_defs
 %c ozone_defs
+%c phys_parm_defs
 %c cosp5
 %c rad_force2
 
@@ -1344,6 +1345,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_aerosol_scenario
 %c init_ghg_scenario2
 %c init_ozone_scenario
+%c init_phys_parm
 %c interp_ghg_scenario2
 %c ctem_mpi_putfld
 %c mpi_getcpl2
