@@ -223,7 +223,8 @@ cat > Model_Input <<'end_of_data'
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
- flak=uva_lake_frac_t63_from_jos_aug_2016
+ flaku=ulake_definition
+ flakr=flakr_zero 
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
@@ -490,7 +491,7 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
- target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
+  target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
@@ -520,7 +521,7 @@ cpp1   ---- In addition, neither should be set if not running
 cpp1   ---- with a lake tile and an abort condition in the
 cpp1   ---- model also checks for this.
 #undef flake
-#undef cslm
+#      define cslm
 
 cpp1   ---- Set the saving of tiled fields passed as input to the coupler.
 #      define save_tiled_fields
@@ -639,7 +640,7 @@ cpp1   ---- Flag for selecting use of the biogeochem option
 cpp1 #      define biogeochem
 
 cpp1   ---- Flag for using the ctem code
-#undef agcm_ctem
+#      define agcm_ctem
 
 cpp1   ---- Flag for using river routing scheme in AGCM
 #      define agcm_river_routing
@@ -797,7 +798,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
-  ntld="    1";   ntlk="    0";   ntwt="    2";   iflm="    1";
+  ntld="    1";   ntlk="    3";   ntwt="    2";   iflm="    1";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
   g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
@@ -937,7 +938,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 # tile names
 
   ilt01=GEN;
-  ikt01=GEN;
+  ikt01=ULK; ikt02=RWT; ikt03=RIC;
   iwt01=WAT; iwt02=SIC;
 
 #/ Commonly used COSP options
@@ -1046,6 +1047,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  myrssti=off
  openmp=on
  slab=off
+ flake=off
  coupled=on
  noprint=on
  nolist=off
@@ -1336,6 +1338,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_ghg_scenario2
 %c init_ozone_scenario
 %c interp_ghg_scenario2
+%c restart_ctem
 %c ctem_mpi_putfld
 %c mpi_getcpl2
 %c mpi_putggb2
