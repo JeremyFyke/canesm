@@ -44,15 +44,16 @@ Everything below assumes you are logged into brooks.
 
     AMIP:
     
-        setup-canesm  ver=3be3649b0 config=AMIP runid=XXX
+        setup-canesm  ver=ABC config=AMIP runid=XXX
 
     Coupled:
     
-        setup-canesm  ver=3be3649b0 config=ESM runid=XXX
+        setup-canesm  ver=ABC config=ESM runid=XXX
         
 
     where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on 
-    [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5)); `config=AMIP` (default) OR `config=ESM` for a coupled run
+    [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm); 
+    `config=AMIP` (default) OR `config=ESM` for a coupled run
     and `runid` is the unqiue runid (usually 3 letters for an official run). Your call to `setup-canesm` will:
     - clone the source code (for ver) to a place called RUNID_ROOT, which is the runtime directory on $RUNPATH.
     - extract an example make_job and basefiles for the user to edit as they need.
