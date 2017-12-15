@@ -26,13 +26,13 @@ fi
 #
 # The order IS important. Diagnostics MUST be compiled first.
 # 1. Compile the diagnostics / programs
-compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > compile-log-candiag 2>&1
+compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
 
 # 2. Compile CanAM (with saving executable)
-compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > compile-log-canam 2>&1 &
+compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
-compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > compile-log-cancpl 2>&1 &
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
 wait
 
