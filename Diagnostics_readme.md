@@ -2,36 +2,10 @@ Diagnostics, pooling and plotting for AGCM
 ====================
 
 Running diagnostics
-------------------------------
+--------------------
 
-Diagnostics are not setup by default, but can be run on xc40 after the model run is finished.
-The script `setup-canesm` will extract a diagnostic basefile (`basefile_diag`) and model make job file
-(`make_job_$runid`) automatically into the local directory. Make a copy of `make_job_$runid`
-
-    cp make_job_$runid make_diag_job_$runid
-
-Edit `make_diag_job_$runid` to make the following 3 changes:
-
-    ...
-    months=1
-    ...
-    JOBDESC="basefile_diag:m"
-    ...
-    fout="${runid}_${range}_diag_job"
-    ...
-    
-You may also need to adjust `start` and `stop` values for the first and last year.
-Create the diagnostics job string by executing the modified make job file:
-
-    make_diag_job_$runid
-
-The diagnostics job string will be saved in `${runid}_${range}_diag_job`.
-
-If you wish to use the default diagnostics, you are now ready to submit the job
-
-    rsub brooks ${runid}_${range}_diag_job
-
-(or `hare` instead of `brooks`). This job will create standard diagnostic files `*_gp` and `*_xp` in $RUNPATH/.
+Use the `make_diag_job` extracted by `setup-canesm`, to construct a diagnostic string 
+(with built in xfer job), and submit this to the relevant ppp.
 
 The default diagnostics includes the following diagnostic decks:
 
@@ -90,21 +64,3 @@ If you are sure that your merged deck is to be used by others, you might move yo
     mv $RUNID_ROOT/CanESM/CCCma_tools/bin_xc_linux64/merged_diag_deck.dk $RUNID_ROOT/CanESM/CanDIAG/diag4
 
 and of course add and commit this change to CanDIAG on your own branch.
-
-
-NB2: Diagnostics are not setup by default because as of yet they cannot be run efficiently. In
-the current system, the diagnostics will be run using a full compute node on the XC40.
-This wastes resources, and is ear-marked for improvement.
-
-Pooling and plotting
-------------------------------
-
-Once diagnostics job is finished, you can do pooling and plotting. 
-
-    cp /home/ccc104/PRODUCTION/rsk001/rsk001_pooling_job ${runid}_pooling_job
-    cp /home/ccc104/PRODUCTION/rsk001/rsk001_pooled_plot_job ${runid}_pooled_plot_job
-    
-Edit the files to modify `runid` with global substitution. The above job strings are set up for
-the standard 2003-2008 period. Submit the pooling job first, and once it is finished, submit the second
-job to produce the usual plotmix/anomaly plots. The plots should appear in user's ~/plots directory
-on a server machine in Victoria.
