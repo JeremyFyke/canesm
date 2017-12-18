@@ -79,7 +79,7 @@ There are conceptual changes in moving from the old system to version control. S
 
         git submodule update --recursive --init --checkout
 
-    Now you are ready to modify the code and proceed. If your already have an established repo, just do the last two steps (checkout and submodule update)
+    Now you are ready to modify the code and proceed. If you already have an established repo, just do the last two steps (checkout and submodule update)
     <br><br>
 
 3. **Checkout named branches**
