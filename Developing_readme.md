@@ -1,5 +1,14 @@
 # Deveveloping CanESM from Version Control
 
+## Latest Updates
+Last updated: NCS, 2017/12/15
+
+New:
+
+- git scripting is introduced to make interacting with the super repo easier. There is no longer any need to
+  interact with the submodules.
+
+## Introduction
 This document describes the basic steps required to modify CanESM5/CanAM source code using Version Control. For more
 information on the system and its rationale see [README.md](README.md) and 
 [Guidelines](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf). Feel free to provide feedback on the
@@ -17,8 +26,6 @@ Specifically, you should be comfortable with the git definitions of: "commit", "
 and "submodules".
 
 NB: This document will be updated as the system is modified.
-
-Last updated: NCS, 2017/10/11
 
 ## Ground rules
 
@@ -66,66 +73,44 @@ There are conceptual changes in moving from the old system to version control. S
     CAUTION: This might fail if you have not setup your ssh keys on gitlab. Follow [these](https://wiki.cmc.ec.gc.ca/wiki/Subscribing_To_Gitlab) instructions.
     At this stage you should checkout the starting point, e.g.:
 
-        git checkout 3be3649b0 
+        git checkout SHA1 
 
-    where the string following `checkout` is the hash (=SHA1=commit) that you want to checkout. Be sure to update the submodules, e.g.:
+    where the string following `checkout` is the hash (=SHA1=commit) or branch that you want to checkout. Be sure to update the submodules, e.g.:
 
         git submodule update --recursive --init --checkout
 
-    Now you are ready to modify the code and proceed.<br><br>
+    Now you are ready to modify the code and proceed. If you already have an established repo, just do the last two steps (checkout and submodule update)
+    <br><br>
 
 3. **Checkout named branches**
 
-    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. For example, to modify only CanAM, I would:
+    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "scheckout":
 
-        # starting in CanESM5 directory / super-repo
-
-        git checkout -b plutos-branch         # checkout super-repo branch
-        cd CanAM                              # cd into CanAM submodule
-        git checkout -b plutos-branch         # checkout submodule branch, usin the same name
-        ...                                   # proceed to modify some code in CanAM
- 
-
-    PRO-TIP: If you are modifying many submodules, you can using the git command `git submodule foreach`. For example, to checkout the branch in
-             each submodule do this:
-
-        git submodule foreach "git checkout -b plutos-branch"
-
-    You can use `git submodule foreach` in a similar manner for the steps below. Note however, you must still repeat all steps at least twice:
-    once the the submodules and once for the super-repo. This might ultimately be hidden beneath convenience scripting, but for now you must 
-    do this explictly. You might also look into defining git aliases for your convenience.
-
-    OPTIONAL compile: 
-        If you are working on the XC40s, at this stage you might check to see if your current changes compile, before proceeding. To do so,
-        go back to your `~/PRODUCTION/runid` directory, and execute the compilation (at least for the components that you have modified.)
-        Follow the prompts provided by `compile-canesm`. In theory re-compilation should be very fast, since makefiles are being used,
-        and only modified code and its dependencies are recompiled. However, if recompilation fails at first, try again, selecting the options
-        to delete the build directories (i.e. rebuild from scratch).<br><br>
+        git scheckout BRANCH-NAME
+    
+    where BRANCH-NAME is the name of your custom branch. You can now go ahead and modify any code you like (in any submodule).<br><br>
 
 4. **Add and commit the changes**
 
+    To add changes in all submodules and the super-repo automatically, use (from the top super-repo level, i.e. CanESM):
+    
+        git sadd
+    
+    you could optionally do custom staging by adding files manually with `git add file`. To commit you can use (from the top level):
 
-    In each submodule and in the super-repo add and commit your changes. For example
+        git scommit -m '"Modifies CanAM - plus desc"'      # Commit this change using the same message in all repos.
+        
+    note here in particular the single quotes around the double quotes. If you do not specify `-m`, you can leave custom commit messages
+    for each repo modified. <br><br>
 
-        cd CanAM                                        # Start in CanAM submodule
-        git add -A                                      # Add all changes in CanAM / you might do a more selective add.
-        git commit -m "Descriptive message on changes"  # The commit in CanAM
-        cd ../                                          # cd to CanESM super repo
-        git add CanAM                                   # Update the super repo to recognize CanAM changes
-        git commit -m "Modifies CanAM - plus desc"      # Commit this change in the super repo. This produces the all important
-                                                        # super-repo commit which will be used to setup future runs.
-<br>
 5. **Push changes back to gitlab** 
 
 
-    Again, for each submodule and in the super-repo. You might combine this with step 4.
-
-        cd CanAM                                        # Starting in CanESM5/CanAM submodule
-        git push origin plutos-branch                   # push CanAM changes to CanAM gitlab repo
-        cd ../                                          # cd to CanESM super repo
-        git push origin plutos-branch                   # push the super repo to CanESM5 gitlab repo. If combining
-                                                        # with step 4, this would be done after commiting in the super repo.
+    Again, from the super-rpeo level, push using:
+    
+        git spush origin BRANCH-NAME
 <br>
+
 6. **Launch a test run from gitlab**
 
     Lauch a test run from scratch using the modified code. To do this use your CanESM5 super repo commit obtained at the end of step 4 
@@ -140,14 +125,16 @@ There are conceptual changes in moving from the old system to version control. S
     On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop. 
 
 <br>
-## NOTES:
 
-- According to the [rules](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf), only one person should be working
-  on a branch at a time. If however you are collaborating on a branch, you must exercise extreme caution. In particular, if
-  another user has updated the branch on gitlab, you will have to very carefully pull their changes, making absolutely sure to
-  update the submodules (and avoiding catastrophe). Specifically, you must do:
+## Merging
+If you need to merge in upstream changes to your branch, you can use `git smerge`. For example, if I want to add the latest develop_canesm
+updates to my branch fancy-test, I would do this:
 
-        git submodule update --remote --merge
+    git sfetch                                     # Fetches latest updates from gitlab, for all submodules.
+    git smerge origin/develop_canesm fancy-test    # merges origin/develop_canesm into fancy-test, across all submodules.
+    
+    
 
-    But it would be prudent to educate yourself further about submodule merges.
+
+
 
