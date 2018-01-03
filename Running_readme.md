@@ -12,6 +12,8 @@ Last updated: NCS, 2017/12/15
 - diagnostics with xfer job can now be run on ppp.
 - compilation scripts have been updated to ask no questions (force recompile) and to be faster
 - compilation scripts produce log files under `.compile-canesm*`
+- CanDIAG does an "incremental compile". Only changed code is compiled. Unchanged code/libraries are linked to 
+  a reference version.
 - setup, compile, and submit a run straight out of VCS in one step using `setup-canesm -a`
 
 ## Introduction
