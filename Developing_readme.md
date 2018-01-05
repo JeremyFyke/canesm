@@ -127,13 +127,14 @@ There are conceptual changes in moving from the old system to version control. S
 <br>
 
 ## Merging
-If you need to merge in upstream changes to your branch, you can use `git smerge`. For example, if I want to add the latest develop_canesm
-updates to my branch fancy-test, I would do this:
+Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
+you can use `git smerge` to help. For example, if I want to add the latest develop_canesm updates to my branch fancy-test, I would do this:
 
     git sfetch                                     # Fetches latest updates from gitlab, for all submodules.
     git smerge origin/develop_canesm fancy-test    # merges origin/develop_canesm into fancy-test, across all submodules.
     
-    
+At this point I would have to resolve any merge conflicts that arose. Then, I could do steps 4-6 above to complete the merge,
+and push my updated branch back to gitlab.
 
 
 
