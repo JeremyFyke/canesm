@@ -129,10 +129,7 @@ cat >> $jobdefs << end_jobdefs
   # MPI configuration changes
   nproc_a=2
   nnode_a=32
-  phys_node=6
-
-  # aprun command line
-  cmd_runx='aprun -n 32 -N 16 -S 8 -d 2 -j1 -cc depth env OMP_NUM_THREADS=2 GCM : -n 1 cpl_main : -n 108 nemo.exe'
+  phys_node=5
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug

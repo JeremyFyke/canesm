@@ -8,7 +8,7 @@
 # 
 MODEL_JOB=$1
 
-if [ -z "$1" ]; then
+if [ -z "$MODEL_JOB" ]; then
     echo "You must define MODEL_JOB in the compile script, or pass the job
           name as the first command line argument"
     exit 1
@@ -18,24 +18,30 @@ fi
 # This is the root to the source code for this run. Typically this is
 # configured by setup-canesm. The path is normally at a loction of:
 # $RUNPATH_ROOT/users/$USER/PRODUCTION/RUNID
-RUNID_ROOT=REPLACEMENT_RUNID_ROOT
-
-# *** COMPILATION ***
 #
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
+
+# *** COMPILATION ***
 #
 # The order IS important. Diagnostics MUST be compiled first.
+
+
 # 1. Compile the diagnostics / programs
-compile-canesm -p $RUNID_ROOT model_job=$MODEL_JOB
+# If CANDIAG_REF_PATH is defined, we first check against this pre-compiled version, and only compile incrementally if anything has changed.
+# If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/cpd107/ref_env/code ; export CANDIAG_REF_PATH
+
+compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
 
 # 2. Compile CanAM (with saving executable)
-compile-canesm -as $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
-compile-canesm -cs $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
 # 4. Compile CanNEMO (with saving executable)
-compile-canesm -ns $RUNID_ROOT model_job=$MODEL_JOB
+compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cannemo-$$.log 2>&1 &
 
+wait
 

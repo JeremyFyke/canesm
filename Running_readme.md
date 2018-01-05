@@ -1,13 +1,29 @@
 # Running CanESM/CanAM from version control
 
+## Latest updates
+
+Last updated: NCS, 2017/12/15
+
+- a fresh shell is no longer required. You can use a single shell and reliably move 
+  between different environments just by sourcing `env_setup_file`
+- Note, you still need to use the correct environment for each run. If you try to rsub a j
+  ob which has a runid that does not match the environment, you will see an abort.
+- code is now being placed on /home/ords (no relevance to most users)
+- diagnostics with xfer job can now be run on ppp.
+- compilation scripts have been updated to ask no questions (force recompile) and to be faster
+- compilation scripts produce log files under `.compile-canesm*`
+- CanDIAG does an "incremental compile". Only changed code is compiled. Unchanged code/libraries are linked to 
+  a reference version.
+- setup, compile, and submit a run straight out of VCS in one step using `setup-canesm -a`
+
+## Introduction
+
 This document describes the basic steps required to run CanESM5/CanAM from Version Control. For
 instructions on how to modify the code see [Developing\_readme.md](Developing_readme.md). For more
 information on the system and its rationale see [README.md](README.md) and 
 [twiki](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf).
 
 NB: This document will be updated as the system is modified.
-
-Last updated: NCS, 2017/10/11
 
 ## Setting up a run (full instructions)
 
@@ -33,14 +49,13 @@ for a password during cloning/setup then this has not been done. Follow
 
 ### Setup a new run
 
-These steps are mostly the same for CanESM and CanAM AMIP runs, with differences noted below. As of writing, 
-runs have only been done on brooks. Runs on hare should work. Runs on the PPPs are not currently supported.
-Everything below assumes you are logged into brooks.
+These steps are mostly the same for CanESM and CanAM AMIP runs, with differences noted below. Setup is done
+on hare or brooks.
 
 1. **Call `setup-canesm`**
 
     In the directory where you want to setup the run (normally ~/PRODUCTION/runid), call `setup-canesm`, specifying
-    at a minimum the runid and version of the code to use, e.g. (CHANGE at least runid!):
+    at a minimum the runid and version of the code to use, e.g. (CHANGE at least runid and ver!):
 
     AMIP:
     
@@ -52,16 +67,17 @@ Everything below assumes you are logged into brooks.
         
 
     where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on 
-    [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm); 
+    [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm, but
+    using a SHA1 is better for reproducibility, since branches change in time); 
     `config=AMIP` (default) OR `config=ESM` for a coupled run
     and `runid` is the unqiue runid (usually 3 letters for an official run). Your call to `setup-canesm` will:
-    - clone the source code (for ver) to a place called RUNID_ROOT, which is the runtime directory on $RUNPATH.
-    - extract an example make_job and basefiles for the user to edit as they need.
+    - clone the source code (for ver) to a place called RUNID_ROOT, now in /home/ords/.
+    - extract an example make_job and basefiles for the user to edit as they need (for both the model and diagnostics).
     - extract a compilation script for the user to compile the source code.
     - create soft links to the `env_setup-file`, and to the CanESM source code in RUNID_ROOT (`CanESM_source_link`) 
     - append an entry to .setup-canesm.log, detailing what you have done.
-
-    for more help and options see:
+    
+    For more help and options see:
 
         setup-canesm -h
 
@@ -72,11 +88,11 @@ Everything below assumes you are logged into brooks.
     If you ever log-off or start up a new terminal, you need to be sure to source this file. This may seem onerous, but
     it is being done to try and ensure that each run in self-contained and repeatable. 
 
-    CAUTION: the environment is particular to one run. To work on another run you should start a clean shell (e.g. `ssh brooks`),
-             and source the correct environment for that run. If you work on run "abc" using the environment for run "def" it
-             will very likely cause problems (resolving this is an outstanding issue).
+    NOTE: you no longer need a clean shell for each run. So long as you source the correct env_setup_file you are good to go.
 
-    CAUTION: you can also specify a branch as a `ver`. This is dangerous to reproducibility, because branches change in time.
+    NOTE: `setup-canesm` will optionally compile, save restarts and submit the job for you (see options -a, -c)
+
+    CAUTION: you can specify a branch as a `ver`. This is somewhat dangerous to reproducibility, because branches change in time.
              By using a SHA1 checksum, you are guaranteed to be able to use the exact same code in the future.<br><br>
 
 2. **Create the job string**
@@ -135,7 +151,5 @@ Everything below assumes you are logged into brooks.
 
   CAUTION:
   One thing to be aware of is that you must ensure you are in the correct environment for your rund. That
-  is, you should start off in a clean shell, and then source the `env_setup_file` for your run 
-  (as in step 1 above). A quick check is to do `which rsub`. If `rsub` is found, it means that you are not in a clean
-  environment. In this case make sure that `~/.profile` is clean, and spawn a new shell with e.g. `ssh brooks`.
+  is, you should source the `env_setup_file` for your run   (as in step 1 above). A quick check is to do `which rsub`. 
 
