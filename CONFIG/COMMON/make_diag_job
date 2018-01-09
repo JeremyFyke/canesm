@@ -143,7 +143,7 @@ with_time_series=1
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=1
+with_pool=0
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers

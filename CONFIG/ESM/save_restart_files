@@ -1,5 +1,5 @@
 #!/bin/sh
-runid_in=ccpl03-07b02_xc40v2        # this is a well established ESM run
+runid_in=esm-init-v2        # this is a well established ESM run
 runid_out=$runid                    # this is the runid for your run
 date_in=2651_m12                    # input run restart date         
 date_out=2651_m12                   # your run restart date (currently the same)

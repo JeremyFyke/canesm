@@ -1165,6 +1165,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
 
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=on
+
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
  nemo_cmoc=off
