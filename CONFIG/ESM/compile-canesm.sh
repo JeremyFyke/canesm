@@ -30,7 +30,7 @@ fi
 # 1. Compile the diagnostics / programs
 # If CANDIAG_REF_PATH is defined, we first check against this pre-compiled version, and only compile incrementally if anything has changed.
 # If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/cpd107/ref_env/code ; export CANDIAG_REF_PATH
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
 
 compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
 
