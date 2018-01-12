@@ -22,14 +22,15 @@
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
-   nemo_jpni=8
-   nemo_jpnj=6
-   nnode_o=48
+   nemo_jpni=12
+   nemo_jpnj=9
+   nnode_o=108
    nproc_c=1
    nnode_c=1
+   phys_node=6
    node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
    node2='('`perl -e'$a= 8; $b=15; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
    if [ $nnode_o -eq 1 ]; then
@@ -37,17 +38,15 @@
    else
      node3='('`perl -e'$a=16; $b=64; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
    fi
-   geometry='{'$node1$node2$node3'}'
+   # geometry='{'$node1$node2$node3'}'
  elif [ 1 -eq 1 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
    use_nemo=off
    use_cancpl=on
-   # nproc_a=4
-   # nnode_a=16
    nproc_a=2
    nnode_a=32
-   phys_node=2
+   phys_node=3
    nproc_o=1
    nnode_o=0
    nproc_c=1
@@ -162,8 +161,8 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+ cmd_runp2=''
  cmd_runp3=''
 
  lopgm=lopgm;
