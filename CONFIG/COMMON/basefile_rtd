@@ -7,8 +7,7 @@ set -a
  runid="ccpl03-07b02_pen_sol";year="2651";year_rtdiag_start="2651";uxxx="mc";uxxx_rtd="sc";crawork="${uxxx_rtd}_${runid}_rtdiag"
 
  CCRNTMP_APRUN=/tmp
- FORT_BUFFERED=TRUE
- FORT_BUFFERCOUNT=127
+ CCRNTMP=/tmp
 
  username="acrnrsk"; user="KHARIN";
  lopgm="lopgm"; stime="1800"; memory1="4096mb";
@@ -17,8 +16,6 @@ set -a
 
  nextjob=on
  noprint=off
-# queue=bexfer
-# noaprun=on
  keep_old_rtdiag=off
 
 #  * ............................. Deck Definition .............................
@@ -26,4 +23,3 @@ set -a
 . rtdiag73.dk
 
 #end_of_job
-
