@@ -5,7 +5,7 @@
 hash -r 
 
 runid=pac
-months=6
+months=12
 
 # A run with RTD but no diagnostics. To add diagnostics
 # modify JOBDESC to include: basefile_diag:m
@@ -129,7 +129,7 @@ cat >> $jobdefs << end_jobdefs
   # MPI configuration changes
   nproc_a=2
   nnode_a=32
-  phys_node=5
+  phys_node=6
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
@@ -244,7 +244,7 @@ cat >> $jobdefs << end_jobdefs
   # isbeg=4
   # israd=4
 
-  float1=off
+  float1=on
 
   # Save coupler history files to DATAPATH
   save_cplhist=on

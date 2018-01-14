@@ -122,6 +122,11 @@ cat >> $jobdefs << end_jobdefs
   vtaufile=$vtaufile
   lndcvr=$lndcvr
 
+  # MPI configuration changes
+  nproc_a=2
+  nnode_a=32
+  phys_node=3
+
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
