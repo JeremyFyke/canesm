@@ -1049,7 +1049,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### condef ###
 
  parc_check=off
- float1=off
+ float1=on
  initsp=off
  myrssti=off
  openmp=on

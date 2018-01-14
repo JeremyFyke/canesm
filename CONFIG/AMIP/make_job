@@ -235,7 +235,7 @@ cat >> $jobdefs << end_jobdefs
   # isbeg=4
   # israd=4
 
-  float1=off
+  float1=on
 
   # Save coupler history files to DATAPATH
   save_cplhist=on
