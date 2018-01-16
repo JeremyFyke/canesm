@@ -781,6 +781,9 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
 
+cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
+#define use_canam_32bit
+
 ##CPP_I_END
 
 # -----------------------------------------------------------
