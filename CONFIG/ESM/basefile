@@ -162,7 +162,7 @@ cat > Model_Input <<'end_of_data'
 
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
  cmd_runp2=': -n 108 nemo.exe'
- cmd_runp3=''
+ cmd_runp3=' '
 
  lopgm=lopgm;
  isoc="    1"; ires="    1";

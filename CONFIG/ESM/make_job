@@ -135,7 +135,7 @@ cat >> $jobdefs << end_jobdefs
   # APRUN command configuration (CanAM - 3 nodes, CanCPL - shared 1 node with CanAM, CanNEMO - 3 nodes)
   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
   cmd_runp2=': -n 108 nemo.exe'
-  cmd_runp3=''
+  cmd_runp3=' '
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
