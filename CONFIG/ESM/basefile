@@ -165,7 +165,7 @@ cat > Model_Input <<'end_of_data'
  cmd_runp3=''
 
  lopgm=lopgm;
- usoc="    1"; ires="    1";
+ isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
@@ -1044,7 +1044,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### condef ###
 
  parc_check=off
- float1=off
+ float1=on
  initsp=off
  myrssti=off
  openmp=on

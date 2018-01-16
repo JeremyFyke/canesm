@@ -5,12 +5,10 @@
 runid=amip01_ad07_jclb007
 months=12
 
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
+# # A model run with RTD
+# JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
+# A model run without RTD
 JOBDESC="amip01_ad07_jclb007_base:m"
-
-# A run with RTD and diagnostics
-#JOBDESC="amip01_ad07_jclb007_base:m basefile_diag:m basefile_rtd:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
@@ -126,6 +124,11 @@ cat >> $jobdefs << end_jobdefs
   nproc_a=2
   nnode_a=32
   phys_node=3
+
+  # APRUN command configuration (CanAM - 3 nodes, CanCPL - shared 1 node with CanAM)
+  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  cmd_runp2=''
+  cmd_runp3=''
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug

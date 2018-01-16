@@ -7,9 +7,10 @@ hash -r
 runid=pac
 months=12
 
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
+# A model run with RTD
 JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
+# # A model run without RTD
+# JOBDESC="ccpl03-07b02_xc40v2_base:m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
@@ -130,6 +131,11 @@ cat >> $jobdefs << end_jobdefs
   nproc_a=2
   nnode_a=32
   phys_node=6
+
+  # APRUN command configuration (CanAM - 3 nodes, CanCPL - shared 1 node with CanAM, CanNEMO - 3 nodes)
+  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  cmd_runp2=': -n 108 nemo.exe'
+  cmd_runp3=''
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug

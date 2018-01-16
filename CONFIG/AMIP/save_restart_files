@@ -1,9 +1,34 @@
 #!/bin/sh
-runid_in=amip01_ad07b02_xc40   # this is a well established AMIP run
-runid_out=$runid               # this is the runid for your run
-date_in=2002_m12               # input run restart date         
-date_out=2002_m12              # your run restart date (currently the same)
+runid_in=amip01_ad07b02_xc40   	# this is a well established AMIP run
+runid_out=$runid               	# this is the runid for your run
+year_in=2002			# input run restart year
+month_in=12                     # input run restart month
+year_out=2002                   # your run restart year
+month_out=12                    # your run restart month
 
-access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
-access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
-access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
+# create a temp dir
+curdir=`pwd`
+tmpdir=$RUNPATH/tmp.restart.$$
+mkdir -p $tmpdir
+cd $tmpdir
+
+# AN file
+access  x mc_${runid_in}_${year_in}_m${month_in}_an
+save    x mc_${runid_out}_${year_out}_m${month_out}_an
+release x
+
+# CPL RS file
+access  x mc_${runid_in}_${year_in}_m${month_in}_cplrs.tar
+save    x mc_${runid_out}_${year_out}_m${month_out}_cplrs.tar
+release x
+
+# AGCM RS file (use rstime to reset kount value)
+access  x mc_${runid_in}_${year_in}_m${month_in}_rs
+iyear=`expr ${year_out} + 1`
+rstime x x2 restart_year=${year_out} iyear=${iyear}
+save   x2 mc_${runid_out}_${year_out}_m${month_out}_rs
+release x x2
+
+# clean up temp dir
+cd $curdir
+rm -rf $tmpdir
