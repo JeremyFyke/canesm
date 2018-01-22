@@ -34,15 +34,41 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_P
 
 echo "Compiling CanDIAG..."
 compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
-echo "Compiling CanDIAG - DONE!"
+status_candiag=$? 
+echo status_candiag=$status_candiag
+if [ $status_candiag -ne 0 ] ; then
+    echo "Compiling CanDIAG - ABORT!"
+    echo "Please check .compile-canesm-candiag-$$.log"
+    exit
+else
+    echo "Compiling CanDIAG - DONE!"
+fi
 
 # 2. Compile CanAM (with saving executable)
 echo "Compiling CanAM..."
-compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
+compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 & pid_canam=$!
 
 # 3. Compile CanCPL (with saving executable)
 echo "Compiling CanCPL..."
-compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 & pid_cancpl=$!
 
-wait
-echo "Compiling ALL - DONE!"
+# retrieve exit status of background processes
+wait $pid_canam ; status_canam=$? 
+wait $pid_cancpl ; status_cancpl=$? 
+
+# check exit status
+echo status_canam=$status_canam
+if [ $status_canam -ne 0 ] ; then
+  echo "Compiling CanAM - ABORT!"
+  echo "Please check .compile-canesm-canam-$$.log"
+fi
+
+echo status_cancpl=$status_cancpl
+if [ $status_cancpl -ne 0 ] ; then
+  echo "Compiling CanCPL - ABORT!"
+  echo "Please check .compile-canesm-cancpl-$$.log"
+fi
+
+if [ $status_canam -eq 0 -a $status_cancpl -eq 0 ] ; then
+  echo "Compiling ALL - DONE!"
+fi
