@@ -381,8 +381,8 @@ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
  # "#define radforce" is defined in the model update section below.
 
  # assign the radiative forcing scenario identifier
- # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA
- RF_SCENARIO=CFMIPA
+ # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA TEST VOL AERORF PAMRF
+ RF_SCENARIO=TEST
  #RF_SCENARIO=AERORF
  #RF_SCENARIO=PAMRF
 
@@ -390,8 +390,8 @@ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
  # to exist for the adjusted radiative forcing case. If trop_idx=0 then
  # instantaneous radiative forcing will be used. If trop_idx<0 then a
  # tropopause height will be generated internally by the model.
- trop_idx=-1  # adjusted radiative forcing
- # trop_idx=0  # instantaneous radiative forcing
+ # trop_idx=-1  # adjusted radiative forcing
+ trop_idx=0  # instantaneous radiative forcing
 
  # start_year_r is the starting year for an IPCC experiment (e.g. 1850)
  # It is used only in certain scenarios, currently SRESA1B SRESA2 and SRESB1
