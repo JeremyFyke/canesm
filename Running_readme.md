@@ -139,6 +139,25 @@ on hare or brooks.
     
     Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
 
+    **TIP**: When debugging AGCM code, it is useful to go directly to the build directory
+    
+        cd /home/ords/crd/ccrn/$USER/$runid/code/build/agcm/build/
+    
+    There should be a makefile created by the compilation script. After modifying your code, you can do the following:
+    
+        release mc_${runid}_${rsyear}_m12_ab    # remove the existing model binary, if it exists
+        make                                    # create a new model binary
+        save mc_${runid}_${rsyear}_m12_ab mc_${runid}_${rsyear}_m12_ab # save the binary in $RUNPATH
+        release mc_${runid}_${rsyear}_m12_ab    # clean up again
+    
+    If only a few subroutines are modified, the compilation process should take much less time. 
+    When testing compilation flags, they can be modified in `makefile` (search for FFLAGS variable).
+    Please note that after changing the compilation flags, a clean recompile may be required:
+    
+        make clean
+        
+    After that, repeate the above steps.
+    
 5. **Record the run in the database**
 
     Currently this must be done manually, but will be automated in future. Edit the relevant table 
