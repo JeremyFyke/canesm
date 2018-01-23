@@ -84,11 +84,17 @@ There are conceptual changes in moving from the old system to version control. S
 
 3. **Checkout named branches**
 
-    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "scheckout":
+    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "sbranch" and "scheckout".
+    If a branch does not exist yet, then do
 
+        git sbranch BRANCH-NAME
         git scheckout BRANCH-NAME
     
-    where BRANCH-NAME is the name of your custom branch. You can now go ahead and modify any code you like (in any submodule).<br><br>
+    where BRANCH-NAME is the name of your custom branch. If the BRANCH-NAME already exists, then do
+    
+        git scheckout BRANCH-NAME
+    
+    You can now go ahead and modify any code you like (in any submodule).<br><br>
 
 4. **Add and commit the changes**
 
