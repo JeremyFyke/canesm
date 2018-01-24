@@ -86,7 +86,11 @@ There are conceptual changes in moving from the old system to version control. S
 
     You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "sbranch" and "scheckout".
     If a branch does not exist yet, then do
+    
+        git scheckout -b BRANCH-NAME 
 
+    if this does not work (we have seen issues in some versions of git used on lxwrk), you might try:
+    
         git sbranch BRANCH-NAME
         git scheckout BRANCH-NAME
     
