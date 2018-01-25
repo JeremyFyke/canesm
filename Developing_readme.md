@@ -1,4 +1,4 @@
-# Deveveloping CanESM from Version Control
+# Developing CanESM from Version Control
 
 ## Latest Updates
 Last updated: NCS, 2017/12/15
