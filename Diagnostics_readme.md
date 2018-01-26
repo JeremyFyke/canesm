@@ -38,7 +38,7 @@ script, if it does not already exist, with these lines:
 
     # Define input and output decks
     input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk cleanall.dk"
-    output_deck="$RUNID_ROOT/CanESM/CCCma_tools/bin_xc_linux64/merged_diag_deck.dk"
+    output_deck="$EXTRA_LIB/merged_diag_deck.dk"
     diag_libs="$CCRNSRC/source/diag4"
 
     # create the merged deck
@@ -61,6 +61,6 @@ At this point, you can submit your job, and these new diagnostics should be done
 
 If you are sure that your merged deck is to be used by others, you might move your merged deck to be the default, with:
 
-    mv $RUNID_ROOT/CanESM/CCCma_tools/bin_xc_linux64/merged_diag_deck.dk $RUNID_ROOT/CanESM/CanDIAG/diag4
+    mv $EXTRA_LIB/merged_diag_deck.dk $CCRNSRC/CanESM/CanDIAG/diag4
 
 and of course add and commit this change to CanDIAG on your own branch.
