@@ -159,10 +159,12 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- cmd_runx='aprun -n 32 -N 16 -S 8 -d 2 -j1 -cc depth env OMP_NUM_THREADS=2 GCM : -n 1 cpl_main : -n 48 -N 16 -cc depth nemo.exe'
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+ cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+ cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
 
+ usoc="    1"; ires="    1";
  lopgm=lopgm;
- isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
@@ -1162,6 +1164,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_carbon = off means use physical ocean only
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
+
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=on
 
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
