@@ -143,7 +143,7 @@ with_time_series=1
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=0
+with_pool=1
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -151,8 +151,8 @@ with_pool=0
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=1
-stop=5
+start=2003:01
+stop=2008:12
 
 # Create variables start_year, start_mon and start_time using info in start
 # start should be processed before stop so that resonable defaults can be used for stop
@@ -218,13 +218,13 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gs ss cplhist.nc'
+  xc2ppp_suffix_list='gs ss tm cplhist.nc'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=on
  
   # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
-  mdelete_suffix_list='gs ss cplhist.nc'
+  mdelete_suffix_list='gs ss tm cplhist.nc'
 
   year_offset=0
   ocnmod="00000"
