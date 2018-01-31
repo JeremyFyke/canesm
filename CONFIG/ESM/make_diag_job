@@ -224,7 +224,7 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_delete_files=on
  
   # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
-  mdelete_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc'
+  mdelete_suffix_list='gs ss cplhist.nc'
 
   year_offset=0
   ocnmod="00000"
