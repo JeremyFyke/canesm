@@ -25,18 +25,23 @@ fi
 # *** COMPILATION ***
 #
 # The order IS important. Diagnostics MUST be compiled first.
+
 # 1. Compile the diagnostics / programs
 # If CANDIAG_REF_PATH is defined, we first check against this pre-compiled version, and only compile incrementally if anything has changed.
 # If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
 
+echo "Compiling CanDIAG..."
 compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
+echo "Compiling CanDIAG - DONE!"
 
 # 2. Compile CanAM (with saving executable)
+echo "Compiling CanAM..."
 compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
+echo "Compiling CanCPL..."
 compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
 wait
-
+echo "Compiling ALL - DONE!"

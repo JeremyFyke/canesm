@@ -31,28 +31,18 @@
    nproc_c=1
    nnode_c=1
    phys_node=6
-   node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   node2='('`perl -e'$a= 8; $b=15; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   if [ $nnode_o -eq 1 ]; then
-     node3='(16,17)'
-   else
-     node3='('`perl -e'$a=16; $b=64; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   fi
-   # geometry='{'$node1$node2$node3'}'
  elif [ 1 -eq 2 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
    use_nemo=off
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
    nnode_o=0
    nproc_c=1
    nnode_c=1
-   node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   node2='('`perl -e'$a= 8; $b=16; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   geometry='{'$node1$node2'}'
+   phys_node=2
  else
    #=#=#=#=# Use when the AGCM is coupled with CanOM
    # NOTE: use_NEMO must not be defined in the CPP_I section
@@ -163,8 +153,8 @@ cat > Model_Input <<'end_of_data'
  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
  cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
 
- usoc="    1"; ires="    1";
  lopgm=lopgm;
+ isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
@@ -1059,8 +1049,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  noxlfqinitauto=on
  nextjob=on
  f90mod=on
- xlf12104=off
- p5lib=on
  plaforce=off
  shortermdir=on
  masterdir=off

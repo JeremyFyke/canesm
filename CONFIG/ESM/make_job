@@ -7,9 +7,8 @@ hash -r
 runid=pac
 months=6
 
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
-JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
+# A model run with post-processing job
+JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean

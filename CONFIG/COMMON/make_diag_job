@@ -3,6 +3,42 @@
 # cccjob template for a diagnostics only job string on PPP2
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Change any or all of the following as required
+
+# Define the history file name prefix (uxxx) and the runid
+uxxx=mc
+runid=job_$$
+
+# start and stop control the length of this job string
+# They are both of the form year:month or just year, where year and month are positive integers
+# With the year:month format, at least one of year or month must be defined.
+#   -if month is missing then it will default to 1 for start and 12 for stop
+#   -if year is missing then it will default to 1 for start and start_year for stop
+# With the year only format, start month will be 1 and stop month will be 12
+start=2003
+stop=2008
+
+# with_rtd = 1 means include creation of agcm run-time diagnostic
+# with_rtd = anything else means do not include agcm run-time diangostic
+with_rtd=1
+
+# with_diag = 0 means include creation of agcm diagnostic
+# with_daig = anything else means do not include agcm diangostic
+with_diag=0
+
+# with_time_series = 1 means include creation of time series files
+# with_time_series = anything else means do not include time series
+with_time_series=0
+
+# with_pool = 1 means include pooling of diagnsotic files
+# with_pool = anything else means do not include pooling
+with_pool=0
+
+# The chunk_size in months (must correspond to an integer number of years)
+chunk_size=12
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -115,12 +151,6 @@ process_date_param(){
 #=#=# END preamble
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-# Change any or all of the following as required
-
-# Define the history file name prefix (uxxx) and the runid
-uxxx=mc
-runid=job_$$
-
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
 # Verify that uxxx contains a reasonable value
@@ -137,35 +167,12 @@ diag_base=basefile_diag
 [ -z "$diag_base" ] && bail "diag_base must be defined and contain the name of a diagnostic base file"
 [ -s $diag_base ]   || bail "diag_base=$diag_base is missing or empty"
 
-# with_time_series = 1 means include creation of time series files
-# with_time_series = anything else means do not include time series
-with_time_series=1
-
-# with_pool = 1 means include pooling of diagnsotic files
-# with_pool = anything else means do not include pooling
-with_pool=0
-
-# start and stop control the length of this job string
-# They are both of the form year:month or just year, where year and month are positive integers
-# With the year:month format, at least one of year or month must be defined.
-#   -if month is missing then it will default to 1 for start and 12 for stop
-#   -if year is missing then it will default to 1 for start and start_year for stop
-# With the year only format, start month will be 1 and stop month will be 12
-start=1
-stop=5
-
 # Create variables start_year, start_mon and start_time using info in start
 # start should be processed before stop so that resonable defaults can be used for stop
 process_date_param start
 
 # Create variables stop_year, stop_mon and stop_time using info in stop
 process_date_param stop
-
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
-
-# months=1 would normally be used here ...but it can be reset if required for special cases
-months=1
 
 samerun=off
 initsp=on
@@ -328,28 +335,6 @@ fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_diag_job"
 
-# Define job descriptions for components of the job string
-
-# Copy history files from the back end to sitestore
-# and save them on ppp1 or ppp2 (whichever machine runs this string)
-GETHIST='xc2ppp:n'
-
-# Dump history files to tape (currently not implimented)
-DUMPHIST=''
-
-# Dump diagnostic files to tape (currently not implimented)
-DUMPDIAG=''
-
-# Create diagnostics files from history files
-CREATEDIAG="${diag_base}:m"
-
-# Create time series files from diagnostic files
-if [ $with_time_series -eq 1 ]; then
-  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
-else
-  TIMESERIES=''
-fi
-
 # Pool diagnostic files
 pool_flist=tmp_pool_flist_$stamp
 dump_list_pool_sv=''
@@ -420,14 +405,47 @@ else
   POOLING=''
 fi
 
+# Define job descriptions for components of the job string
+
+# Copy history files from the back end to sitestore
+# and save them on ppp1 or ppp2 (whichever machine runs this string)
+GETHIST='xc2ppp:n'
+
+# Dump history files to tape (currently not implimented)
+DUMPHIST=''
+
+# Dump diagnostic files to tape (currently not implimented)
+DUMPDIAG=''
+
+# Create diagnostics files from history files
+if [ $with_diag -eq 1 ]; then
+  CREATEDIAG="${diag_base}:m"
+else
+  CREATEDIAG=''
+fi
+
+# Create run-time diagnostics files from history files
+if [ $with_diag -eq 1 ]; then
+  RTDIAG="basefile_rtd:12m"
+else
+  RTDIAG=''
+fi
+
+# Create time series files from diagnostic files
+if [ $with_time_series -eq 1 ]; then
+  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
+else
+  TIMESERIES=''
+fi
+
 # Delete diagnostic files
-DELDIAG=
+DELDIAG=''
 
 # Delete history files on ppp after diagnostics are done
 DELHIST="mdelete:${chunk_size}m"
 
 # Create the complete job string
-JOBDESC="$GETHIST $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
+JOBDESC="$GETHIST $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
