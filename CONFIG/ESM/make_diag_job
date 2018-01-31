@@ -218,13 +218,13 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w 1m_icemod.nc'
+  xc2ppp_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=on
  
   # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
-  mdelete_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w 1m_icemod.nc'
+  mdelete_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc'
 
   year_offset=0
   ocnmod="00000"
