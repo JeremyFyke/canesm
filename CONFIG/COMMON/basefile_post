@@ -12,7 +12,6 @@ set -a
 #  * ............................ Condef Parameters ............................
 
  noprint=on
- bexfer=on
 
 #  * ............................. Deck Definition .............................
 jobname=${runid}_${year}_post; time=$stime ; memory=$memory1
