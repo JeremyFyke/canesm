@@ -18,18 +18,26 @@ runid=job_$$
 start=2003
 stop=2008
 
-# with_rtd = 1 means include creation of agcm run-time diagnostic
-# with_rtd = anything else means do not include agcm run-time diangostic
-with_rtd=1
-rtdiag_start_year=2003
+# with_gethist = 1 means get history files from backend
+# with_gethist = anything else means do not get history files
+with_gethist=1
 
-# with_diag = 0 means include creation of agcm diagnostic
-# with_daig = anything else means do not include agcm diangostic
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=1
+rtdiag_start_year=2003 # set this to the first year of the simulation !!!
+
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
 with_diag=0
 
 # with_time_series = 1 means include creation of time series files
 # with_time_series = anything else means do not include time series
 with_time_series=0
+
+# with_delhist = 1 means delete history files after AGCM diagnostic
+# with_delhist = anything else means do not delete history files
+with_delhist=1
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
@@ -40,6 +48,7 @@ chunk_size=12
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
+
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -426,11 +435,15 @@ else
   TIMESERIES=''
 fi
 
+# Delete history files on ppp after diagnostics are done
+if [ $with_delhist -eq 1 ]; then
+  DELHIST="mdelete:${chunk_size}m"
+else
+  DELHIST=''
+fi
+
 # Delete diagnostic files
 DELDIAG=''
-
-# Delete history files on ppp after diagnostics are done
-DELHIST="mdelete:${chunk_size}m"
 
 # Create the complete job string
 JOBDESC="$GETHIST $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
