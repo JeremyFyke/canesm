@@ -42,7 +42,7 @@ fdiag="${runid}_${year}m01_${year}m12_diag_job"
 
 # submit diagnostic job to FE
 dest=`echo $CMCFEDEST | cut -f2 -d'-'`
-rsub $dest $fdiag
+rsub mdest=$dest $fdiag
 
 # move jobs to post_jobs subdirectory
 postdir=post_jobs

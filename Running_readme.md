@@ -65,12 +65,11 @@ on hare or brooks.
     
         setup-canesm  ver=ABC config=ESM runid=XXX
         
-
     where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on 
     [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm, but
     using a SHA1 is better for reproducibility, since branches change in time); 
     `config=AMIP` (default) OR `config=ESM` for a coupled run
-    and `runid` is the unqiue runid (usually 3 letters for an official run). Your call to `setup-canesm` will:
+    and `runid` is the unique runid (usually 3 letters for an official run). Your call to `setup-canesm` will:
     - clone the source code (for ver) to a place called RUNID_ROOT, now in /home/ords/.
     - extract an example make_job and basefiles for the user to edit as they need (for both the model and diagnostics).
     - extract a compilation script for the user to compile the source code.
@@ -97,7 +96,7 @@ on hare or brooks.
 
 2. **Create the job string**
 
-    Edit the `make_job` (extracted by `setup-canesm`) and create the job string
+    Edit the `make_job_XXX` (extracted by `setup-canesm`) and create the job string
 
         vi make_job_XXX
         ...              # Change start and end dates, etc. runid has been set already by setup-canesm
@@ -107,17 +106,34 @@ on hare or brooks.
     This is the same as in the old system. This creates a jobstring which is needed for compilation, and which is ultimately 
     submitted to start the run. <br><br>
 
-3. **Save restarts to RUNPATH**
+3. **Edit diagnostic make job file**
+
+    Edit the `make_diag_job_XXX` (extracted by `setup-canesm`).
+
+        vi make_job_XXX
+        ...              # Change `rtdiag_start_year`, `with_rtd`, `with_diag`, `with_time_series` and other parameters.
+
+    Set `with_rtd=1` as AGCM run-time diagnostics are typically needed. Don't forget to set the the correct value of
+    the rtdiag_start_year parameter to indicate the first year of the simulation.
+
+    Set `with_diag=1` if you want to run AGCM diagnostics. The diagnostic string will run each year on ppp.
+
+    Set `with_time_series=1` if you want to create 1-year time series. Merging of yearly time series is not supported yet.
+
+    No need to modify the start and stop parameters as they will be substituted automatically.
+ 
+
+4. **Save restarts to RUNPATH**
 
     As before, users are responsible for making sure they have the correct restarts saved on RUNPATH for their run. At present there is no
     "hacker job" to setup restarts. All runs are being continued off restarts existing on disk. `setup-canesm` will extract the script
     `save_restart_files_runid`, which you can execute to save the default restarts (modify as appropriate).<br><br>
 
 
-4. **Compile the executables and submit the job**
+5. **Compile the executables and submit the job**
 
     This is a change from the old system. Executables are currently compiled interactively by the user. `setup-canesm` will have extracted a file called 
-  ` compile_XXX` (where XXX is the runid). Execute the compile script to do the compilation, specifying the model job as the first command line arguement:
+  ` compile_XXX` (where XXX is the runid). Execute the compile script to do the compilation, specifying the model job as the first command line argument:
 
         ./compile_XXX XXX_2652m01_2656m12_job
 
@@ -156,9 +172,9 @@ on hare or brooks.
     
         make clean
         
-    After that, repeate the above steps.
+    After that, repeat the above steps.
     
-5. **Record the run in the database**
+6. **Record the run in the database**
 
     Currently this must be done manually, but will be automated in future. Edit the relevant table 
     [on twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns), starting a new one if required.<br><br>
@@ -169,6 +185,6 @@ on hare or brooks.
   submit this. 
 
   CAUTION:
-  One thing to be aware of is that you must ensure you are in the correct environment for your rund. That
+  One thing to be aware of is that you must ensure you are in the correct environment for your runid. That
   is, you should source the `env_setup_file` for your run   (as in step 1 above). A quick check is to do `which rsub`. 
 

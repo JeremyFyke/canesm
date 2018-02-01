@@ -21,6 +21,7 @@ stop=2008
 # with_rtd = 1 means include creation of agcm run-time diagnostic
 # with_rtd = anything else means do not include agcm run-time diangostic
 with_rtd=1
+rtdiag_start_year=2003
 
 # with_diag = 0 means include creation of agcm diagnostic
 # with_daig = anything else means do not include agcm diangostic
@@ -230,6 +231,10 @@ cat >> $jobdefs << end_jobdefs
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=on
  
+  # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp_keep_file_list=off 
+
   # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
   mdelete_suffix_list='gs ss cplhist.nc'
 
@@ -237,26 +242,9 @@ cat >> $jobdefs << end_jobdefs
   ocnmod="00000"
   icemod="00000"
 
-  year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag68.dk
-  rtd_plot_deck=plot_rtdiag68.dk
-  pdiag_dump_hist=off
-  pdiag_dump_diag=off
-  pdiag_rtd_plot_freq=2
-  pdiag_first_year=$pdiag_first_year
-  pdiag_with_rtd=on
-  pdiag_with_dd=off
-  pdiag_with_dp=off
-  pdiag_delete_diag=on
-  psdelete_leave_last_pool=on
-  pdiag_transfer_time_series=off
-  pdiag_chunk_size=$chunk_size
-  pdiag_first_chunk_size=72
-  pdiag_front_end=hadar
-  pdiag_besc=on
-  pdiag_gptime=3600
-  pdiag_stime=3600
   model_version=gcm18
+
+  year_rtdiag_start=$year_rtdiag_start
 
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
@@ -417,6 +405,13 @@ DUMPHIST=''
 # Dump diagnostic files to tape (currently not implimented)
 DUMPDIAG=''
 
+# Create run-time diagnostics files from history files
+if [ $with_rtd -eq 1 ]; then
+  RTDIAG="basefile_rtd:12m"
+else
+  RTDIAG=''
+fi
+
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
   CREATEDIAG="${diag_base}:m"
@@ -424,15 +419,8 @@ else
   CREATEDIAG=''
 fi
 
-# Create run-time diagnostics files from history files
-if [ $with_diag -eq 1 ]; then
-  RTDIAG="basefile_rtd:12m"
-else
-  RTDIAG=''
-fi
-
 # Create time series files from diagnostic files
-if [ $with_time_series -eq 1 ]; then
+if [ $with_diag -eq 1 -a $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
 else
   TIMESERIES=''

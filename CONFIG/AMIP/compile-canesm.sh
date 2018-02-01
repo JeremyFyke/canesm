@@ -44,4 +44,10 @@ echo "Compiling CanCPL..."
 compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
 wait
+
+# Create symlinks to build directories for CanAM and CanCPL
+ln -s $CCRNSRC/build/agcm/build    build_agcm
+ln -s $CCRNSRC/build/coupler/build build_coupler
+
 echo "Compiling ALL - DONE!"
+echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"
