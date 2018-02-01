@@ -22,8 +22,8 @@
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
    nemo_jpni=12
    nemo_jpnj=9

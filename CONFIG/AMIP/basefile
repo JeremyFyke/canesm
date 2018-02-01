@@ -22,8 +22,8 @@
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
    nemo_jpni=12
    nemo_jpnj=9
@@ -190,7 +190,7 @@ cat > Model_Input <<'end_of_data'
  myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
-coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
 
  pakgcm=pakgcm9
 
