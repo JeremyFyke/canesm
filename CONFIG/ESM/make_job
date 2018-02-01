@@ -140,9 +140,9 @@ cat >> $jobdefs << end_jobdefs
   # nproc_a=2
   # nnode_a=32
   # phys_node=6
-  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  # cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+  # cmd_runp3=' '
 
   # Turn off OpenMP
   # openmp=off
