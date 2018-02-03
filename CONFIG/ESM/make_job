@@ -438,3 +438,5 @@ cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$resta
 
 rm -f $jobdefs
 
+# Reminder to revise year_rtdiag_start
+echo "Do not forget to set 'year_rtdiag_start' in make_diag_job_$runid !!!"
