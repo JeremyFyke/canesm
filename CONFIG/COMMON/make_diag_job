@@ -25,7 +25,7 @@ with_gethist=1
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
 with_rtd=1
-rtdiag_start_year=2003 # set this to the first year of the simulation !!!
+year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
@@ -239,10 +239,10 @@ cat >> $jobdefs << end_jobdefs
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=on
- 
+
   # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
   # to be transfered in ~/.queue directory. The default is =on.
-  xc2ppp_keep_file_list=off 
+  xc2ppp_keep_file_list=off
 
   # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
   mdelete_suffix_list='gs ss cplhist.nc'

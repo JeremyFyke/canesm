@@ -54,4 +54,4 @@ ln -s $CCRNSRC/build/agcm/build    build_agcm
 ln -s $CCRNSRC/build/coupler/build build_coupler
 
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"
+echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"

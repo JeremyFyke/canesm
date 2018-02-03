@@ -114,7 +114,7 @@ on hare or brooks.
         ...              # Change `rtdiag_start_year`, `with_rtd`, `with_diag`, `with_time_series` and other parameters.
 
     Set `with_rtd=1` as AGCM run-time diagnostics are typically needed. Don't forget to set the the correct value of
-    the rtdiag_start_year parameter to indicate the first year of the simulation.
+    the `year_rtdiag_start` parameter to indicate the first year of the simulation.
 
     Set `with_diag=1` if you want to run AGCM diagnostics. The diagnostic string will run each year on ppp.
 
