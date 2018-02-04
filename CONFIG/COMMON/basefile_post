@@ -4,14 +4,15 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid";year="yyyy";
+ runid="runid";year="yyyy";crawork=crawork;
  username="acrnrsk"; user="KHARIN"; nqsprfx=''; nqsext="_${runid}";
 
- lopgm="lopgm"; stime="60"; memory1="4096mb";
+ lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
 
  noprint=on
+ nextjob=on
 
 #  * ............................. Deck Definition .............................
 jobname=${runid}_${year}_post; time=$stime ; memory=$memory1
