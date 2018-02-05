@@ -30,7 +30,10 @@
    nnode_o=108
    nproc_c=1
    nnode_c=1
-   phys_node=6
+   phys_node=5
+   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+   cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
  elif [ 1 -eq 2 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
@@ -43,6 +46,9 @@
    nproc_c=1
    nnode_c=1
    phys_node=2
+   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+   cmd_runp3=''
  else
    #=#=#=#=# Use when the AGCM is coupled with CanOM
    # NOTE: use_NEMO must not be defined in the CPP_I section
@@ -148,10 +154,6 @@ cat > Model_Input <<'end_of_data'
  gcmtime=18000; gcmmem="15000mb";
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
-
- cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
 
  lopgm=lopgm;
  isoc="    1"; ires="    1";

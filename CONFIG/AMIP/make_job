@@ -129,6 +129,14 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
 
+  # MPI configuration changes: 2-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=2
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp3=' '
+
   # MPI configuration changes: 3-node configuration
   # nproc_a=2
   # nnode_a=32
