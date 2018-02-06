@@ -428,7 +428,7 @@ fi
 
 # Delete history files on xc40 after transfer
 if [ $with_delhistBE -eq 1 ]; then
-  DELHISTBE="mdeleteBE:n"
+  DELHISTBE="mdeleteBE:${chunk_size}m"
 else
   DELHISTBE=''
 fi
