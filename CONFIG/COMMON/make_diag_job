@@ -22,6 +22,14 @@ stop=2008
 # with_gethist = anything else means do not get history files
 with_gethist=1
 
+# with_delhistBE = 1 means delete history files from backend
+# with_delhistBE = anything else means do not delete history files from backend
+with_delhistBE=1
+
+# with_gcmpak = 1 means repack history files
+# with_gcmpak = anything else means do not repack history files
+with_gcmpak=1
+
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
 with_rtd=1
@@ -35,9 +43,9 @@ with_diag=0
 # with_time_series = anything else means do not include time series
 with_time_series=0
 
-# with_delhist = 1 means delete history files after AGCM diagnostic
+# with_delhist_fe = 1 means delete history files after AGCM diagnostic on FE
 # with_delhist = anything else means do not delete history files
-with_delhist=1
+with_delhistFE=1
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
@@ -238,14 +246,21 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_suffix_list='gs ss cplhist.nc'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
-  xc2ppp_delete_files=on
+  xc2ppp_delete_files=off
 
   # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
   # to be transfered in ~/.queue directory. The default is =on.
   xc2ppp_keep_file_list=off
 
-  # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
+  # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
+  mdeleteBE_suffix_list='gs ss cplhist.nc'
+  mdeleteBE_bexfer=on # =on to delete files on backend
+  mdelete_leave_last_mon=on # keep the last month on disk
+
+  # mdelete_suffix_list indicates the model file suffixes to removee on frontend after diagnostics are done
   mdelete_suffix_list='gs ss cplhist.nc'
+  mdelete_bexfer=off # =off to delete files on frontend
+  mdelete_leave_last_mon=off # delete full year
 
   year_offset=0
   ocnmod="00000"
@@ -408,11 +423,25 @@ fi
 # and save them on ppp1 or ppp2 (whichever machine runs this string)
 GETHIST='xc2ppp:n'
 
+# Delete history files on xc40 after transfer
+if [ $with_delhistBE -eq 1 ]; then
+  DELHISTBE="mdeleteBE:${chunk_size}m"
+else
+  DELHISTBE=''
+fi
+
 # Dump history files to tape (currently not implimented)
 DUMPHIST=''
 
 # Dump diagnostic files to tape (currently not implimented)
 DUMPDIAG=''
+
+# Repack AGCM history files.
+if [ $with_rtd -eq 1 ]; then
+  GCMPAK="basefile_gcmpak:m"
+else
+  GCMPAK=''
+fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
@@ -436,17 +465,19 @@ else
 fi
 
 # Delete history files on ppp after diagnostics are done
-if [ $with_delhist -eq 1 ]; then
-  DELHIST="mdelete:${chunk_size}m"
+if [ $with_delhistFE -eq 1 ]; then
+  DELHISTFE="mdelete:${chunk_size}m"
 else
-  DELHIST=''
+  DELHISTFE=''
 fi
 
 # Delete diagnostic files
 DELDIAG=''
 
+cccjob --job="mdelete:12m mdeleteBE:12m" --start=1 --stop=5 mdelete_suffix_list='xx yy zz' mdeleteBE_suffix_list='aa bb cc' mdelete_bexfer=off mdeleteBE_bexfer=on
+
 # Create the complete job string
-JOBDESC="$GETHIST $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
+JOBDESC="$GETHIST $DELHISTBE $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
