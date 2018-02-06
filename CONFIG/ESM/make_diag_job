@@ -15,8 +15,8 @@ runid=job_$$
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2003
-stop=2008
+start=2652
+stop=2652
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -37,7 +37,7 @@ with_gcmpak=1
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
 with_rtd=1
-year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+year_rtdiag_start=2652 # set this to the first year of the simulation !!!
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
@@ -478,7 +478,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $DELHISTBE $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
