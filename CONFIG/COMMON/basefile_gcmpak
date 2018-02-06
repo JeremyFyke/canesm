@@ -4,7 +4,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid";year="001";month=01;uxxx="mc";crawork="crawork"
+ runid="runid";year="001";mon=01;uxxx="mc";crawork="crawork";
+ model1="mc_${runid}_${year}_m${mon}_";
 
  username="acrnrsk"; user="KHARIN";
  lopgm="lopgm"; stime="3600"; memory1="4096mb";
