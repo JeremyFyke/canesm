@@ -1,4 +1,4 @@
-# Deveveloping CanESM from Version Control
+# Developing CanESM from Version Control
 
 ## Latest Updates
 Last updated: NCS, 2017/12/15
@@ -84,11 +84,21 @@ There are conceptual changes in moving from the old system to version control. S
 
 3. **Checkout named branches**
 
-    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "scheckout":
+    You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "sbranch" and "scheckout".
+    If a branch does not exist yet, then do
+    
+        git scheckout -b BRANCH-NAME 
 
+    if this does not work (we have seen issues in some versions of git used on lxwrk), you might try:
+    
+        git sbranch BRANCH-NAME
         git scheckout BRANCH-NAME
     
-    where BRANCH-NAME is the name of your custom branch. You can now go ahead and modify any code you like (in any submodule).<br><br>
+    where BRANCH-NAME is the name of your custom branch. If the BRANCH-NAME already exists, then do
+    
+        git scheckout BRANCH-NAME
+    
+    You can now go ahead and modify any code you like (in any submodule).<br><br>
 
 4. **Add and commit the changes**
 
@@ -125,6 +135,14 @@ There are conceptual changes in moving from the old system to version control. S
     On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop. 
 
 <br>
+
+## Deleting old branches
+
+To delete an old, no-longer used branch both locally and remotely use:
+
+    git sdel BRANCH-NAME
+    
+be sure that no-one else is using it though.    
 
 ## Merging
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 

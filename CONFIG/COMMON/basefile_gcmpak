@@ -1,0 +1,22 @@
+#!/bin/bash
+set -a
+. betapath2  # sets path for new package (required until old package is retired)
+
+#  * ........................... Parmsub Parameters ............................
+
+ runid="runid";year="001";mon=01;uxxx="mc";crawork="crawork";
+ model1="mc_${runid}_${year}_m${mon}_";
+
+ username="acrnrsk"; user="KHARIN";
+ lopgm="lopgm"; stime="3600"; memory1="4096mb";
+
+#  * ............................ Condef Parameters ............................
+
+ nextjob=on
+ noprint=on
+
+#  * ............................. Deck Definition .............................
+
+. gcmpak.dk
+
+#end_of_job

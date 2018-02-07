@@ -3,6 +3,11 @@
 # cccjob template for a diagnostics only job string on PPP2
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Change any or all of the following as required
+
+# Define the history file name prefix (uxxx) and the runid
+uxxx=mc
+runid=job_$$
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -10,33 +15,47 @@
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2003
-stop=2008
+start=2652
+stop=2652
+
+# with_gethist = 1 means get history files from backend
+# with_gethist = anything else means do not get history files
+with_gethist=1
+
+# with_delhistBE = 1 means delete history files from backend
+# with_delhistBE = anything else means do not delete history files from backend
+with_delhistBE=1
+
+# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
+# with_delhistFE = anything else means do not delete history files on frontend
+with_delhistFE=0
+
+# with_gcmpak = 1 means repack history files
+# with_gcmpak = anything else means do not repack history files
+with_gcmpak=1
+
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=1
+year_rtdiag_start=2652 # set this to the first year of the simulation !!!
+
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=0
 
 # with_time_series = 1 means include creation of time series files
 # with_time_series = anything else means do not include time series
-with_time_series=1
+with_time_series=0
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
 with_pool=0
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
+chunk_size=12
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
-
-# noprint must be off to avoid the "mail blitz" problem encountered when
-# running batch jobs inside the science network
-# To avoid this problem, the actual job submission (done after this script runs)
-# must also have "log" on the rsub command line
-noprint=on
-# degug = on means keep the temporary execution directory after the program finishes
-debug=off
-
-# iyear is used to determine the starting year for most forcing data
-iyear=2003
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -149,12 +168,6 @@ process_date_param(){
 #=#=# END preamble
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-# Change any or all of the following as required
-
-# Define the history file name prefix (uxxx) and the runid
-uxxx=mc
-runid=job_$$
-
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
 # Verify that uxxx contains a reasonable value
@@ -171,7 +184,6 @@ diag_base=basefile_diag
 [ -z "$diag_base" ] && bail "diag_base must be defined and contain the name of a diagnostic base file"
 [ -s $diag_base ]   || bail "diag_base=$diag_base is missing or empty"
 
-
 # Create variables start_year, start_mon and start_time using info in start
 # start should be processed before stop so that resonable defaults can be used for stop
 process_date_param start
@@ -181,6 +193,16 @@ process_date_param stop
 
 samerun=off
 initsp=on
+# noprint must be off to avoid the "mail blitz" problem encountered when
+# running batch jobs inside the science network
+# To avoid this problem, the actual job submission (done after this script runs)
+# must also have "log" on the rsub command line
+noprint=on
+# degug = on means keep the temporary execution directory after the program finishes
+debug=off
+
+# iyear is used to determine the starting year for most forcing data
+iyear=2003
 
 jobdefs=jobdefs_`date "+%j%H%M%S"$$`
 cat >> $jobdefs << end_jobdefs
@@ -220,38 +242,32 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gs ss cplhist.nc'
+  xc2ppp_suffix_list='gcm inv par cplhist.nc'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
-  xc2ppp_delete_files=on
- 
-  # mdelete_suffix_list indicates the model file suffixes to remove after diagnostics are done (gs and ss)
-  mdelete_suffix_list='gs ss cplhist.nc'
+  xc2ppp_delete_files=off
+
+  # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp_keep_file_list=off
+
+  # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
+  mdeleteBE_suffix_list='gcm inv par rs an ab _script cplhist.nc cplrs.tar nemors.tar cpl.exe'
+  mdeleteBE_bexfer=on # =on to delete files on backend
+  mdeleteBE_leave_last_mon=on # keep the last month on disk
+
+  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteFE_suffix_list='gs ss cplhist.nc'
+  mdeleteFE_bexfer=off # =off to delete files on frontend
+  mdeleteFE_leave_last_mon=off # delete full year
 
   year_offset=0
   ocnmod="00000"
   icemod="00000"
 
-  year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag68.dk
-  rtd_plot_deck=plot_rtdiag68.dk
-  pdiag_dump_hist=off
-  pdiag_dump_diag=off
-  pdiag_rtd_plot_freq=2
-  pdiag_first_year=$pdiag_first_year
-  pdiag_with_rtd=on
-  pdiag_with_dd=off
-  pdiag_with_dp=off
-  pdiag_delete_diag=on
-  psdelete_leave_last_pool=on
-  pdiag_transfer_time_series=off
-  pdiag_chunk_size=$chunk_size
-  pdiag_first_chunk_size=72
-  pdiag_front_end=hadar
-  pdiag_besc=on
-  pdiag_gptime=3600
-  pdiag_stime=3600
   model_version=gcm18
+
+  year_rtdiag_start=$year_rtdiag_start
 
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
@@ -330,28 +346,6 @@ fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_diag_job"
 
-# Define job descriptions for components of the job string
-
-# Copy history files from the back end to sitestore
-# and save them on ppp1 or ppp2 (whichever machine runs this string)
-GETHIST='xc2ppp:n'
-
-# Dump history files to tape (currently not implimented)
-DUMPHIST=''
-
-# Dump diagnostic files to tape (currently not implimented)
-DUMPDIAG=''
-
-# Create diagnostics files from history files
-CREATEDIAG="${diag_base}:m"
-
-# Create time series files from diagnostic files
-if [ $with_time_series -eq 1 ]; then
-  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
-else
-  TIMESERIES=''
-fi
-
 # Pool diagnostic files
 pool_flist=tmp_pool_flist_$stamp
 dump_list_pool_sv=''
@@ -422,14 +416,71 @@ else
   POOLING=''
 fi
 
-# Delete diagnostic files
-DELDIAG=
+# Define job descriptions for components of the job string
+
+# Copy history files from the back end to sitestore
+# and save them on ppp1 or ppp2 (whichever machine runs this string)
+if [ $with_gethist -eq 1 ]; then
+  GETHIST='xc2ppp:n'
+else
+  GETHIST=''
+fi
+
+# Delete history files on xc40 after transfer
+if [ $with_delhistBE -eq 1 ]; then
+  DELHISTBE="mdeleteBE:${chunk_size}m"
+else
+  DELHISTBE=''
+fi
+
+# Dump history files to tape (currently not implimented)
+DUMPHIST=''
+
+# Dump diagnostic files to tape (currently not implimented)
+DUMPDIAG=''
+
+# Repack AGCM history files.
+if [ $with_rtd -eq 1 ]; then
+  GCMPAK="basefile_gcmpak:m"
+else
+  GCMPAK=''
+fi
+
+# Create run-time diagnostics files from history files
+if [ $with_rtd -eq 1 ]; then
+  RTDIAG="basefile_rtd:12m"
+else
+  RTDIAG=''
+fi
+
+# Create diagnostics files from history files
+if [ $with_diag -eq 1 ]; then
+  CREATEDIAG="${diag_base}:m"
+else
+  CREATEDIAG=''
+fi
+
+# Create time series files from diagnostic files
+if [ $with_diag -eq 1 -a $with_time_series -eq 1 ]; then
+  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
+else
+  TIMESERIES=''
+fi
 
 # Delete history files on ppp after diagnostics are done
-DELHIST="mdelete:${chunk_size}m"
+if [ $with_delhistFE -eq 1 ]; then
+  DELHISTFE="mdeleteFE:${chunk_size}m"
+else
+  DELHISTFE=''
+fi
+
+# Delete diagnostic files
+DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHIST"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+echo JOBDESC=$JOBDESC
+
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
