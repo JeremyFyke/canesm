@@ -193,10 +193,18 @@ cat > Model_Input <<'end_of_data'
 # myrfile=ml_iflm1_orca_td_cfsrv2_128x64_1979m01_2014m05
 # myrfile=amipbc_ar5_128x64_1870_2010m03;
 # myrfile=td_cfsr-cfsv2-amip_197901_201405_gp_128_64;
- myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
+# myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
+myrfile=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64;
+myrfile_sicn=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_sicn;
+myrfile_gt=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_gt;
+myrfile_sic=td_orap5-piomas-v1_187001-201612_gp_128_64_sic;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
- coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+# coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+coupler_specified_bc_file=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64;
+coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_sicn;
+coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_gt;
+coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201612_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -739,7 +747,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#      define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+#      define coupler_specified_bc_file td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64
 cpp1#undef coupler_specified_bc_file amipbc_ar5_128x64_1870_2010m03
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
