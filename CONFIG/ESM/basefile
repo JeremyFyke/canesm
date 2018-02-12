@@ -308,7 +308,10 @@ cat > Model_Input <<'end_of_data'
 
  # solvarfile contains time depent values of perturbations to the solar constant
  # broken down into separate values for radiation bands and sub bands
- solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP5 dataset
+ #solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP6 dataset
+ solvarfile=solarforcing-ref-mon_input4MIPs_solar_CMIP_SOLARIS-HEPPA-3-2_gn_18500101-22991231_anom_v1
 
  # The "vtau_scn_mode" parameter determines the nature of the time variations in the stratospheric aerosols.
  #
@@ -1057,6 +1060,16 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #/ COSP calling frequency
   ISCOSP=4
 
+#/============================================
+#/ Start physical parameters used in the model
+#/ Each should start with "pp_" to indicate it is
+#/ a physical parameter.
+
+ pp_solar_const=1360.747 #/ units = W/m^2, PI TSI baseline for CMIP6 solar anomaly
+
+#/ End physical parameters used in the model
+#/============================================
+
 #  * ...................... End Critical Parameters ...........................
 
 ### condef ###
@@ -1343,6 +1356,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c ghgts2_defs
 %c aerosol_defs
 %c ozone_defs
+%c phys_parm_defs
 %c cosp5
 %c rad_force2
 
@@ -1360,6 +1374,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_aerosol_scenario
 %c init_ghg_scenario2
 %c init_ozone_scenario
+%c init_phys_parm
 %c interp_ghg_scenario2
 %c ctem_mpi_putfld
 %c mpi_getcpl2
