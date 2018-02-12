@@ -282,18 +282,12 @@ cat > Model_Input <<'end_of_data'
  #         comments modified to reflect the documentation of how things are done.
  conc_ozone=-185001
 
- # ghg_scenario is the name of a file containing GHG time series data
- # If ghg_scenario is not set then GHG time series will be generated internally
-# ghg_scenario=ipcc4_ghg_a1b_1850-2100
+ # ghg_scenario is the name of a file containing all GHG time series data
+ # for a particular scenario.
+ # If ghg_scenario is not set then GHG time series will be set to a CONSTANT
+ # default value.
+ ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
 
- # ghg_internal_init determines which scenario will be used when GHG time
- # series are initialized internally (when ghg_scenario is undefined or null)
- # ghg_internal_init=0  #=> SRES A1B
- # ghg_internal_init=1  #=> RCP-3PD
- # ghg_internal_init=2  #=> RCP-4.5
- # ghg_internal_init=3  #=> RCP-8.5
- # ghg_internal_init=4  #=> RCP-6.0
- ghg_internal_init=2
 
  # The ghg_xxx parameters determine how the data in ghg_scenario
  # is to be interpolated. ghg_xxx is one of
