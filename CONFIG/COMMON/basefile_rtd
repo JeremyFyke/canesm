@@ -16,7 +16,6 @@ set -a
 
  nextjob=on
  noprint=on
- bexfer=on
  keep_old_rtdiag=off
 
 #  * ............................. Deck Definition .............................
