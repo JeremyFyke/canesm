@@ -47,9 +47,9 @@ cat > Execute_Script <<'end_of_script'
   ice_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_ice_rtd.nc"        
   carnom_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_carbon_rtd.nc"     
   if [ $year -gt ${year_rtdiag_start} ] ; then
-      access nemo_physical_rtd.nc $physical_rtdfile1
-      access nemo_ice_rtd.nc $ice_rtdfile1
-      access nemo_carbon_rtd.nc $carbon_rtdfile1 na
+      access nemo_physical_rtd.nc $physical_rtdfile1 nocp=off ; chmod +w nemo_physical_rtd.nc
+      access nemo_ice_rtd.nc $ice_rtdfile1 nocp=off ; chmod +w nemo_ice_rtd.nc
+      access nemo_carbon_rtd.nc $carbon_rtdfile1 nocp=off na ; [ -s nemo_carbon_rtd.nc ] && chmod +w nemo_carbon_rtd.nc
   fi
 
   # Files which will be deleted below, if keep_old_rtdiag!=on
@@ -84,39 +84,39 @@ cat > Execute_Script <<'end_of_script'
     # Invoke the nemo run time diagnostics
 
   # Month loop
-  for m in 01 02 03 04 05 06 07 08 09 10 11 12 ; do
+  for mon in 01 02 03 04 05 06 07 08 09 10 11 12 ; do
 
                    # Physical run time diagnostics
 
       # Attempt to access the "physical" history files
-      rtd_hist1="mc_${runid}_${year}_m${m}_1m_grid_t.nc"
-      rtd_hist2="mc_${runid}_${year}_m${m}_1m_grid_u.nc"
-      rtd_hist3="mc_${runid}_${year}_m${m}_1m_grid_v.nc"
-      rtd_hist4="mc_${runid}_${year}_m${m}_1m_grid_w.nc"
+      rtd_hist1="mc_${runid}_${year}_m${mon}_1m_grid_t.nc"
+      rtd_hist2="mc_${runid}_${year}_m${mon}_1m_grid_u.nc"
+      rtd_hist3="mc_${runid}_${year}_m${mon}_1m_grid_v.nc"
+      rtd_hist4="mc_${runid}_${year}_m${mon}_1m_grid_w.nc"
       access grid_t $rtd_hist1 na #|| bail "NEMO rdt cannot access $rtd_hist1"
       access grid_u $rtd_hist2 na #|| bail "NEMO rdt cannot access $rtd_hist2"
       access grid_v $rtd_hist3 na #|| bail "NEMO rdt cannot access $rtd_hist3"
       access grid_w $rtd_hist4 na #|| bail "NEMO rdt cannot access $rtd_hist4"
 
       # Create run time diagnostics for physical ocean variables
-      $physical_rtd_exe $year ${m}
+      $physical_rtd_exe $year ${mon}
 
                    # Sea-ice run time diagnostics
       # Access additional annual history files containing PISCES related variables
-      rtd_hist7="mc_${runid}_${year}_m${m}_1m_icemod.nc"
+      rtd_hist7="mc_${runid}_${year}_m${mon}_1m_icemod.nc"
       access icemod $rtd_hist7 na
 
       # Create run time diagnostics for ice variables
-      [ -s icemod ] && $ice_rtd_exe $year ${m}
+      [ -s icemod ] && $ice_rtd_exe $year ${mon}
 
                    # Carbon run time diagnostics
       # Access additional annual history files containing PISCES related variables
-      rtd_hist5="mc_${runid}_${year}_m${m}_1m_ptrc_t.nc"
-      rtd_hist6="mc_${runid}_${year}_m${m}_1m_diad_t.nc"
+      rtd_hist5="mc_${runid}_${year}_m${mon}_1m_ptrc_t.nc"
+      rtd_hist6="mc_${runid}_${year}_m${mon}_1m_diad_t.nc"
       access ptrc_t $rtd_hist5 na 
       access diad_t $rtd_hist6 na
 
-      [ -s ptrc_t ] && [ -s diad_t ] && $carbon_rtd_exe $year ${m}
+      [ -s ptrc_t ] && [ -s diad_t ] && $carbon_rtd_exe $year ${mon}
 
       # Clean up
       release grid_t 
