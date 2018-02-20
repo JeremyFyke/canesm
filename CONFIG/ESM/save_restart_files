@@ -1,10 +1,11 @@
 #!/bin/sh
-runid_in=esm-init-v2        # this is a well established ESM run
-runid_out=$runid                    # this is the runid for your run
-date_in=2651_m12                    # input run restart date         
-date_out=2651_m12                   # your run restart date (currently the same)
+runid_in=va03               # this is a well established ESM run
+runid_out=$runid
+date_in=2809_m12                    # input run restart date         
+date_out=2809_m12                   # your run restart date (currently the same)
 
 access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
 access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
 access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
 access x mc_${runid_in}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+access x mc_${runid_in}_${date_in}_ts; save x mc_${runid_out}_${date_out}_ts ; release x

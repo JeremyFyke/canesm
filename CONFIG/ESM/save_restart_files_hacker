@@ -1,0 +1,36 @@
+#!/bin/sh
+  runid_out=qbv
+  date_out=2651_m12              # your run restart date (currently the same)
+
+  # An existing AGCM restart file
+  rsin=ma_runup_amip01_ad07ctem_cslm_2002_m12_rs
+
+  # An existing AGCM CTEM restart file
+  tsin=ma_runup_amip01_ad07ctem_cslm_2002_m12_ts
+
+  # An existing AGCM AN file
+  anin=ma_runup_amip01_ad07ctem_cslm_2002_m12_an
+
+  # Existing COUPLER and NEMO restart files (new coupler)
+  csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
+nemoin=mc_ccpl03-07b02_xc40v2_2651_m12_nemors.tar
+
+  # The year of the output restart files
+  # Restart files will be created for Dec 31 of $rsyear
+  # This means that the user wants to start the run Jan 1 of $rsyear + 1
+  rsyear=2651
+
+  # iyear is used to determine the current year for certain transient
+  # forcing data in the AGCM. If this is not a transient run then iyear
+  # can probably be ignored here.
+  iyear=`expr $rsyear + 1`
+
+  # Run a program to modify the AGCM restart file
+  rstime $rsin RSOUT iyear=$iyear restart_year=$rsyear
+
+  # Access/save existing restart files
+  access x $anin;   save x mc_${runid_out}_${date_out}_an ;         release x
+  access x $tsin;   save x mc_${runid_out}_${date_out}_ts ;         release x
+  mv RSOUT x    ;   save x mc_${runid_out}_${date_out}_rs ;         release x
+  access x $csin;   save x mc_${runid_out}_${date_out}_cplrs.tar ;  release x
+  access x $nemoin; save x mc_${runid_out}_${date_out}_nemors.tar ; release x

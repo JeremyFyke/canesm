@@ -58,7 +58,7 @@ case $runmode in
              ghg_cfc12=18500101
              lndcvrmod="01850"
 	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_1850
+	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
@@ -74,7 +74,7 @@ case $runmode in
              ghg_cfc12=-1
              lndcvrmod="12345"
 	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
@@ -90,7 +90,7 @@ case $runmode in
              ghg_cfc12=-1
              lndcvrmod="12345"
 	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
@@ -371,7 +371,7 @@ cat >> $jobdefs << end_jobdefs
 
   # AGCM run time diags related parameters
   year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag73.dk
+  rtd_diag_deck=rtdiag74.dk
 
   # When par_mdump_leave_last_mon = on and files are deleted after they are dumped
   # the last month of files is not deleted and the month before the first month of
