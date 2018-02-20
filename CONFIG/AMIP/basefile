@@ -249,9 +249,12 @@ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
   llchem=ipemi_cl_128_64_duemi_orilai_l10;
 
 # lltrans is the name of the transient aerosol emissions forcing data.
+# CMIP6
+  lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1;
+
 # Historic+Future (IPCC) for RCP2.6, RCP4.5 and RCP8.5 (rcp26,rcp45,rcp85 - choose one!):
 # NOTE!!! Use rcp45 for historical runs!!!!
-  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
+#  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
 #  lltrans=emi_ar5_rcp45_1850_2100_128_64;
 
 # Old Historic to 2005(IPCC):
