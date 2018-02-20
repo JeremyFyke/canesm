@@ -244,9 +244,12 @@ cat > Model_Input <<'end_of_data'
   llchem=ipemi_cl_128_64_duemi_orilai_l10;
 
 # lltrans is the name of the transient aerosol emissions forcing data.
+# CMIP6
+  lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1;
+
 # Historic+Future (IPCC) for RCP2.6, RCP4.5 and RCP8.5 (rcp26,rcp45,rcp85 - choose one!):
 # NOTE!!! Use rcp45 for historical runs!!!!
-  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
+#  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
 #  lltrans=emi_ar5_rcp45_1850_2100_128_64;
 
 # Old Historic to 2005(IPCC):
@@ -283,18 +286,12 @@ cat > Model_Input <<'end_of_data'
  #         comments modified to reflect the documentation of how things are done.
  conc_ozone=-185001
 
- # ghg_scenario is the name of a file containing GHG time series data
- # If ghg_scenario is not set then GHG time series will be generated internally
-# ghg_scenario=ipcc4_ghg_a1b_1850-2100
+ # ghg_scenario is the name of a file containing all GHG time series data
+ # for a particular scenario.
+ # If ghg_scenario is not set then GHG time series will be set to a CONSTANT
+ # default value.
+ ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
 
- # ghg_internal_init determines which scenario will be used when GHG time
- # series are initialized internally (when ghg_scenario is undefined or null)
- # ghg_internal_init=0  #=> SRES A1B
- # ghg_internal_init=1  #=> RCP-3PD
- # ghg_internal_init=2  #=> RCP-4.5
- # ghg_internal_init=3  #=> RCP-8.5
- # ghg_internal_init=4  #=> RCP-6.0
- ghg_internal_init=2
 
  # The ghg_xxx parameters determine how the data in ghg_scenario
  # is to be interpolated. ghg_xxx is one of
@@ -315,11 +312,39 @@ cat > Model_Input <<'end_of_data'
 
  # solvarfile contains time depent values of perturbations to the solar constant
  # broken down into separate values for radiation bands and sub bands
- solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP5 dataset
+ #solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP6 dataset
+ solvarfile=solarforcing-ref-mon_input4MIPs_solar_CMIP_SOLARIS-HEPPA-3-2_gn_18500101-22991231_anom_v1
 
- # Volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
-# vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
- vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly
+ # The "vtau_scn_mode" parameter determines the nature of the time variations in the stratospheric aerosols.
+ #
+ # vtau_scn_mode  =   -1     continuously update stratospheric aerosols form data in the file "vtau"
+ #                =  YYYYMM  use a constant value from YYYY/MM in the file "vtau"
+ #                = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "vtau"
+ # The default value when vtau_scn_mode is not set is -1.  This means that the run will die if
+ # the runs extends longer than the available dataset.
+ #vtau_scn_mode=-1
+ vtau_scn_mode=-185001
+
+ # The vtaufile_type parameter defines the "type" of the stratospheric aerosol forcing file.
+ # vtaufile_type = 1 is a dataset that only contains optical thickness at 550 nm
+ #   - for example, sato_volcanic_4_tau_t63_1850_2300_monthly
+ # vtaufile_type = 2 is a dataset that contains optical properties in the CCCma radiation bands
+ # with data on pressure levels
+ #   - for example, cmip_canesm_radiation_185001-201412_v1
+ # NOTE: The value of vtaufile_type and vtaufile must be consistent or the run will crash
+ 
+ vtaufile_type=2
+
+ # Transient volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
+ # vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly
+ # Transient volcanic aerosol optical depths from Vernier (4 lat bands, monthly)
+ # vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
+ # Transient stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
+ # vtaufile=cmip_canesm_radiation_185001-201412_v1
+ # "Control" 1850 stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
+ vtaufile=cmip_canesm_radiation_1850_control_v1
 
  # Tropopause climatology derived from a 5 year t63, 71 level gcm13d run
  tropclim=trop_clim_ms_z_t63_monthly
@@ -355,8 +380,8 @@ cat > Model_Input <<'end_of_data'
  # "#define radforce" is defined in the model update section below.
 
  # assign the radiative forcing scenario identifier
- # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA
- RF_SCENARIO=CFMIPA
+ # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA TEST VOL AERORF PAMRF
+ RF_SCENARIO=TEST
  #RF_SCENARIO=AERORF
  #RF_SCENARIO=PAMRF
 
@@ -364,8 +389,8 @@ cat > Model_Input <<'end_of_data'
  # to exist for the adjusted radiative forcing case. If trop_idx=0 then
  # instantaneous radiative forcing will be used. If trop_idx<0 then a
  # tropopause height will be generated internally by the model.
- trop_idx=-1  # adjusted radiative forcing
- # trop_idx=0  # instantaneous radiative forcing
+ # trop_idx=-1  # adjusted radiative forcing
+ trop_idx=0  # instantaneous radiative forcing
 
  # start_year_r is the starting year for an IPCC experiment (e.g. 1850)
  # It is used only in certain scenarios, currently SRESA1B SRESA2 and SRESB1
@@ -1039,6 +1064,16 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #/ COSP calling frequency
   ISCOSP=4
 
+#/============================================
+#/ Start physical parameters used in the model
+#/ Each should start with "pp_" to indicate it is
+#/ a physical parameter.
+
+ pp_solar_const=1360.747 #/ units = W/m^2, PI TSI baseline for CMIP6 solar anomaly
+
+#/ End physical parameters used in the model
+#/============================================
+
 #  * ...................... End Critical Parameters ...........................
 
 ### condef ###
@@ -1326,6 +1361,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c ghgts2_defs
 %c aerosol_defs
 %c ozone_defs
+%c phys_parm_defs
 %c cosp5
 %c rad_force2
 
@@ -1343,6 +1379,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_aerosol_scenario
 %c init_ghg_scenario2
 %c init_ozone_scenario
+%c init_phys_parm
 %c interp_ghg_scenario2
 %c restart_ctem
 %c ctem_mpi_putfld
