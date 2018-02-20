@@ -211,17 +211,17 @@ cat > Model_Input <<'end_of_data'
  veg=glc2000_1_12x1_12_v2
  soci=mksmksrf_soilcol_global_c090324_cccma
 
- oz=ozclim_zonal
+ oz=ozclim_zonal_cmip6
  oz_chem=randel_ozclim_3d_1980_1999
 
 # oz_rad_trans/oz_chem_trans are the names of the transient ozone concentration data
 # (rcp26,rcp45,rcp85 - choose one!).
 # NOTE!!! Use rcp45 for historical runs!!!!
- oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64
+ oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64
  oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64
 
  ssti=ssti_amip2_360_180
- oxi=iphoxlp
+ oxi=iphoxlp_cmam-961v
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
@@ -409,7 +409,7 @@ cat > Model_Input <<'end_of_data'
 #
     lon="  128";
    lond="  192";
- ioztyp="    4";
+ ioztyp="    6";
 
 # --------------- Coupled Model Parameters -----------------
 #

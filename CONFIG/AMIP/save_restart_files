@@ -1,15 +1,15 @@
 #!/bin/sh
-  runid_out=amip_ctem_cslm_013
+  runid_out=ozone_oxidants
   date_out=2002_m12              # your run restart date (currently the same)
 
 # An existing AGCM restart file
-  rsin=ma_runup_amip_ctem_cslm_011_2002_m12_rs
+  rsin=mc_ozone_oxidants_lakes_2002_m12_rs
 
   # An existing AGCM CTEM restart file
   tsin=ma_runup_amip01_ad07testctem3l_cslm_2002_m12_ts
 
   # An existing AGCM AN file
-  anin=ma_runup_amip01_ad07testctem3l_cslm_2002_m12_an
+  anin=mc_ozone_oxidants_lakes_2002_m12_an
 
   # Existing COUPLER and NEMO restart files (new coupler)
   csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
