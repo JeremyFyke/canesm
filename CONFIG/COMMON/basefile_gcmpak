@@ -1,4 +1,4 @@
-#!/bin/bash
+g#!/bin/bash
 set -a
 . betapath2  # sets path for new package (required until old package is retired)
 
@@ -14,6 +14,7 @@ set -a
 
  nextjob=on
  noprint=on
+ float1=on
 
 #  * ............................. Deck Definition .............................
 
