@@ -121,19 +121,18 @@ There are conceptual changes in moving from the old system to version control. S
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
-
-6. **Create a merge request upon completion** 
-
-    On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop. 
-    <br><br>
-
-7. **Push changes back to gitlab** 
+6. **Push changes back to gitlab** 
 
 
     Again, from the super-rpeo level, push using:
     
         git spush origin BRANCH-NAME
 <br>
+
+7. **Create a merge request upon completion** 
+
+    On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop. 
+    <br><br>
 
 
 ## Deleting old branches
