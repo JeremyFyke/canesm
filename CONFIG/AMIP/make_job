@@ -13,12 +13,9 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 start=2003
 stop=2008
 
-nemo_rtdiag_start_year=2003
 
 debug=off
 
-# mc_ccpl02-spbc-new-fland-caspian_2002_m12_cplrs.tar  is copied from mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar
-# mc_ccpl02-spbc-new-fland-caspian_2002_m12_an         is copied from mc_ccpl02-new-fland-caspian_2400_m12_an
 #restart=
 
 # Any command line args of the form var=val will be added to the current environment.
@@ -218,13 +215,6 @@ cat >> $jobdefs << end_jobdefs
   # with the actual date used when creating the submission job
   offset_year=2002
 
-  # Generate coupler run time diagnostics
-  cpl_rtd=off
-
-  # When cpl_new_rtd is on any rtd file found in the coupler restart
-  # will be ignored and a new rtd file will be started
-  cpl_new_rtd=off
-
   # Coupling related parameters
   coupled=on
   ocnmod="00002"
@@ -285,39 +275,15 @@ cat >> $jobdefs << end_jobdefs
   # Delete the previous nemo restart tar archive from DATAPATH.
   nemo_del_rs=off
 
-  # Generate nemo run time diagnostics
-  nemo_rtd=off
-
-  # When nemo_new_rtd is on any rtd file found in the NEMO restart
-  # will be ignored and a new rtd file will be started
-  nemo_new_rtd=off
-
   # Optionally dump/delete non-NEMO files in nemo_postlude
   # nemo_other_hist_suffix_list='gs ss cplhist.nc'
   # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
-
-  # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=$nemo_rtdiag_start_year
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
   # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
   nemo_nn_closea=1
-
-  # nemo_steps_in_job is the total number of NEMO time steps to run
-  # This number is determined internally and so is not normally set here
-  # but it may be used for debugging (caveat lector)
-  # nemo commonly uses a 1 hour time step
-  # nemo_steps_in_job=6
-  # nemo_steps_in_job=30
-
-  # kfinal is not normally set directly by the user
-  # kfinal=81888492
-  #  6 hours from kount = 85848000 implies kfinal = 85848024  (assuming delt=900)
-  # 30 hours from kount = 85848000 implies kfinal = 85848120  (assuming delt=900)
-  # kfinal=85848024
-  # kfinal=85848120
 
   # output the initial state (nemo_nn_istate = 1) or not (nemo_nn_istate = 0)
   # nemo_nn_istate=1
@@ -342,67 +308,6 @@ cat >> $jobdefs << end_jobdefs
   # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
   nemo_nn_msh=1
 
-  # CICE time step in seconds
-  # cice_dt=900
-
-  # The number of CICE time steps for each call to CICE_Run
-  # cice_npt=24
-
-  # The value of "year_init" in the CICE namelist (0)
-  # cice_year_init=0
-
-  # The value of "runtype" in the CICE namelist (initial or continue)
-  # cice_runtype=initial
-
-  # The value of "ice_ic" in the CICE namelist (none, default, ice ic file name)
-  # cice_ice_ic=none
-
-  # The value of "restart" in the CICE namelist (.true. or .false.)
-  # cice_restart=.false.
-
-  # Change ncount if the job should stop before the end of the month
-  # ncount is the day of the month on which the ocean will stop when using CanOM4
-  # ncount="00002"
-
-  # User supplied ocean source directory when using CanOM4
-  # user_source=/users/tor/acrn/rls/src/coupler/run/canesm4.2_ocn_mods
-
-  # AGCM run time diags related parameters
-  year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag73.dk
-
-  # When par_mdump_with_del = on then the files that are dumped by par_mdump
-  # will also be deleted from DATAPATH after they are put on cfs
-  par_mdump_with_del=on
-
-  # Files to be dumped and deleted by mdump and mdelete
-  mdump_suffix_list='gs ss tm cplhist.nc'
-  mdelete_suffix_list='gs ss tm ab an cpl.exe _script nemors.tar rs'
-  bemach=hadar
-
-  pdiag_dump_hist=off
-  pdiag_dump_diag=off
-  pdiag_rtd_plot_freq=2
-  pdiag_first_year=$pdiag_first_year
-  pdiag_with_rtd=off
-  pdiag_with_dd=off
-  pdiag_with_dp=off
-  pdiag_with_gz=off
-  pdiag_with_cp=off
-  pdiag_with_cplrs=off
-  pdiag_with_cplhist=off
-  pdiag_delete_diag=off
-  pdiag_with_time_series=off
-  pdiag_with_pool=off
-  psdelete_leave_last_pool=off
-  pdiag_transfer_time_series=off
-  pdiag_chunk_size=$pdiag_chunk_size
-  pdiag_first_chunk_size=$pdiag_first_chunk_size
-  pdiag_front_end=hadar
-  pdiag_besc=on
-  pdiag_gptime=1800
-  pdiag_stime=1800
-  diag2ts_delete_time_series=on
   model_version=gcm18
 
 end_jobdefs

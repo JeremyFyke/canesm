@@ -1088,16 +1088,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # When cpl_zero_runoff = on then runoff will zeroed in the coupler before being sent to the ocean
  cpl_zero_runoff=''
 
- # Generate coupler run time diagnostics
- cpl_rtd=on
-
- # When cpl_new_rtd is on any rtd file found in the coupler restart
- # will be ignored and a new rtd file will be started
- cpl_new_rtd=off
-
- # The name of the executable that will create coupler run time diagnostics
- cpl_rtd_exec=''
-
  # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
  # (GT, SIC, SICN) from a file to get a different year from the file
  # specified_bc_year_offset is added to the current year, as determined by the coupler,
@@ -1204,21 +1194,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_ann_cat is depreciated and should be left null
  nemo_ann_cat=''
 
- # Generate nemo run time diagnostics
- nemo_rtd=on
-
- # When nemo_new_rtd is on any rtd file found in the NEMO restart
- # will be ignored and a new rtd file will be started
- nemo_new_rtd=off
-
- # Specify the RTD executables
- nemo_physical_rtd_exe="nemo_physical_rtd_xc40_test-v2_exe"
- nemo_carbon_rtd_exe="nemo_carbon-cmoc_rtd_v03c_exe"
- nemo_ice_rtd_exe="nemo_ice_rtd_xc40_test-v2_exe"
-
- # Set start year for rtd
- nemo_rtdiag_start_year=1
-
  # nemo_steps_in_job is the number of NEMO time steps to run
  # This number is determined internally and so is not normally set here
  # but it may be used for debugging (caveat lector)
@@ -1266,28 +1241,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
-
- # CICE time step in seconds
- # cice_dt=900
-
- # The number of CICE time steps for each call to CICE_Run
- # cice_npt=24
-
- # The value of "year_init" in the CICE namelist (0)
- # cice_year_init=''
-
- # The value of "runtype" in the CICE namelist (initial or continue)
- # cice_runtype=''
-
- # The value of "ice_ic" in the CICE namelist (none, default, ice ic file name)
- # cice_ice_ic=''
-
- # The value of "restart" in the CICE namelist (.true. or .false.)
- # cice_restart=''
 
  # These variables are set when the job string is created
    previous_year=NotSet

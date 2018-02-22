@@ -269,6 +269,12 @@ cat >> $jobdefs << end_jobdefs
 
   year_rtdiag_start=$year_rtdiag_start
 
+  # RTD executables
+  nemo_physical_rtd_exe=nemo_physical_rtd_v03c_ppp.exe
+  nemo_ice_rtd_exe=nemo_ice_rtd_v03c_ppp.exe
+  nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
+  coupler_rtd_exe=cpl_rtd_v01299fc_ppp.exe
+
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
   pool_uxxx=p$ch2
