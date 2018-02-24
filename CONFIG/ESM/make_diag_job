@@ -7,7 +7,7 @@
 
 # Define the history file name prefix (uxxx) and the runid
 uxxx=mc
-runid=pah-106
+runid=abc
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -46,6 +46,7 @@ with_rtd_nemo=1
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
 with_rtd_cpl=1
+coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
