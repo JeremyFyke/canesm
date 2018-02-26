@@ -88,8 +88,8 @@ case $runmode in
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1
+	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
              ;;
   *) echo "Invalid runmode = $runmode"

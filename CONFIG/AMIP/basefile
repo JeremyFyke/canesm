@@ -347,9 +347,9 @@ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
  # Transient volcanic aerosol optical depths from Vernier (4 lat bands, monthly)
  # vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
  # Transient stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
- vtaufile=cmip_canesm_radiation_185001-201412_v1
+ vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1
  # "Control" 1850 stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
- # vtaufile=cmip_canesm_radiation_1850_control_v1
+ # vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 
  # Tropopause climatology derived from a 5 year t63, 71 level gcm13d run
  tropclim=trop_clim_ms_z_t63_monthly

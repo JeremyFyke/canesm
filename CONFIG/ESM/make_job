@@ -60,8 +60,8 @@ case $runmode in
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1
+	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
              ;;
   NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
