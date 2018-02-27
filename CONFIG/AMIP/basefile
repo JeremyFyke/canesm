@@ -22,39 +22,25 @@
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
-   nemo_jpni=8
-   nemo_jpnj=6
-   nnode_o=48
+   nemo_jpni=12
+   nemo_jpnj=9
+   nnode_o=108
    nproc_c=1
    nnode_c=1
-   node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   node2='('`perl -e'$a= 8; $b=15; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   if [ $nnode_o -eq 1 ]; then
-     node3='(16,17)'
-   else
-     node3='('`perl -e'$a=16; $b=64; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   fi
-   geometry='{'$node1$node2$node3'}'
  elif [ 1 -eq 1 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
    use_nemo=off
    use_cancpl=on
-   # nproc_a=4
-   # nnode_a=16
    nproc_a=2
    nnode_a=32
-   phys_node=2
    nproc_o=1
    nnode_o=0
    nproc_c=1
    nnode_c=1
-   # node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   # node2='('`perl -e'$a= 8; $b=16; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   # geometry='{'$node1$node2'}'
  else
    #=#=#=#=# Use when the AGCM is coupled with CanOM
    # NOTE: use_NEMO must not be defined in the CPP_I section
@@ -162,9 +148,17 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp3=''
+#  # 2-node configuration
+#  phys_node=2
+#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp3=''
+
+ # 3-node configuration
+ phys_node=3
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+ cmd_runp2=' '
+ cmd_runp3=' '
 
  lopgm=lopgm;
  isoc="    1"; ires="    1";
@@ -199,10 +193,18 @@ cat > Model_Input <<'end_of_data'
 # myrfile=ml_iflm1_orca_td_cfsrv2_128x64_1979m01_2014m05
 # myrfile=amipbc_ar5_128x64_1870_2010m03;
 # myrfile=td_cfsr-cfsv2-amip_197901_201405_gp_128_64;
- myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
+# myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
+myrfile=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64;
+myrfile_sicn=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_sicn;
+myrfile_gt=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_gt;
+myrfile_sic=td_orap5-piomas-v1_187001-201612_gp_128_64_sic;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
-coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+# coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+coupler_specified_bc_file=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64;
+coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_sicn;
+coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64_gt;
+coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201612_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -771,8 +773,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#      define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
-cpp1#undef coupler_specified_bc_file amipbc_ar5_128x64_1870_2010m03
+#      define coupler_specified_bc_file td_pcmdi-amip-1-1-2-v1_187001-201612_gp_128_64
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -812,6 +813,9 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #undef use_NEMO
+
+cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
+#define use_canam_32bit
 
 ##CPP_I_END
 
@@ -1086,7 +1090,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### condef ###
 
  parc_check=off
- float1=off
+ float1=on
  initsp=off
  myrssti=off
  openmp=on
@@ -1103,8 +1107,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  noxlfqinitauto=on
  nextjob=on
  f90mod=on
- # xlf12104=off
- # p5lib=on
  plaforce=off
  shortermdir=on
  masterdir=off

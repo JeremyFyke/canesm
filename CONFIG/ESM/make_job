@@ -5,23 +5,17 @@
 hash -r 
 
 runid=pac
-months=6
+months=12
 
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
-JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
+# A model run with post-processing on ppp
+JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2652
 stop=2660
 
-year_rtdiag_start=2652
 nemo_rtdiag_start_year=2652
-
-pdiag_first_year=2652
-pdiag_first_chunk_size=48 # 4 years
-pdiag_chunk_size=60 # 5 years
 
 debug=off
 
@@ -126,11 +120,6 @@ cat >> $jobdefs << end_jobdefs
   vtaufile=$vtaufile
   lndcvr=$lndcvr
 
-  # MPI configuration changes
-  nproc_a=2
-  nnode_a=32
-  phys_node=5
-
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
 
@@ -146,6 +135,22 @@ cat >> $jobdefs << end_jobdefs
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
+
+  # MPI configuration changes: 5-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=5
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+
+  # MPI configuration changes: 6-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=6
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  # cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+  # cmd_runp3=' '
 
   # Turn off OpenMP
   # openmp=off
@@ -244,7 +249,7 @@ cat >> $jobdefs << end_jobdefs
   # isbeg=4
   # israd=4
 
-  float1=off
+  float1=on
 
   # Save coupler history files to DATAPATH
   save_cplhist=on
@@ -441,3 +446,5 @@ cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$resta
 
 rm -f $jobdefs
 
+# Reminder to revise year_rtdiag_start
+echo "Do not forget to set 'year_rtdiag_start' in make_diag_job_$runid !!!"

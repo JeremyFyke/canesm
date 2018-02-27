@@ -3,26 +3,17 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=amip01_ad07_jclb007
-months=6
+months=12
 
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
-JOBDESC="amip01_ad07_jclb007_base:m basefile_rtd:12m"
-
-# A run with RTD and diagnostics
-#JOBDESC="amip01_ad07_jclb007_base:m basefile_diag:m basefile_rtd:12m"
+# A model run with post-processing on ppp
+JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2003
 stop=2008
 
-year_rtdiag_start=2003
 nemo_rtdiag_start_year=2003
-
-pdiag_first_year=2003
-pdiag_first_chunk_size=72 # 6 years
-pdiag_chunk_size=72 # 6 years
 
 debug=off
 
@@ -138,6 +129,22 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
 
+  # MPI configuration changes: 2-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=2
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp3=' '
+
+  # MPI configuration changes: 3-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=3
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  # cmd_runp2=' '
+  # cmd_runp3=' '
+
   # Turn off OpenMP
   # openmp=off
   # nproc_a=1
@@ -168,7 +175,7 @@ cat >> $jobdefs << end_jobdefs
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
 
-  gcmtime=10800
+  gcmtime=5400
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
@@ -235,7 +242,7 @@ cat >> $jobdefs << end_jobdefs
   # isbeg=4
   # israd=4
 
-  float1=off
+  float1=on
 
   # Save coupler history files to DATAPATH
   save_cplhist=on
@@ -419,3 +426,5 @@ cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$resta
 
 rm -f $jobdefs
 
+# Reminder to revise year_rtdiag_start
+echo "Do not forget to set 'year_rtdiag_start' in make_diag_job_$runid !!!"
