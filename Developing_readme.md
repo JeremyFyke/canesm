@@ -136,7 +136,6 @@ There are conceptual changes in moving from the old system to version control. S
 
 <br>
 
-<<<<<<< HEAD
 ## Deleting old branches
 
 To delete an old, no-longer used branch both locally and remotely use:
@@ -145,8 +144,6 @@ To delete an old, no-longer used branch both locally and remotely use:
     
 be sure that no-one else is using it though.    
 
-=======
->>>>>>> OZONE_OXIDANTS
 ## Merging
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
 you can use `git smerge` to help. For example, if I want to add the latest develop_canesm updates to my branch fancy-test, I would do this:

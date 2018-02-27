@@ -75,6 +75,6 @@ fi
 
 if [ $status_canam -eq 0 -a $status_cancpl -eq 0 ] ; then
   echo "Compiling ALL - DONE!"
-else
-  echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"
 fi
+
+echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"

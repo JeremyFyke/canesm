@@ -1,0 +1,55 @@
+#!/bin/bash
+set -a
+. betapath2  # sets path for new package (required until old package is retired)
+
+#  * ........................... Parmsub Parameters ............................
+
+ runid="runid";year="yyyy";crawork=crawork;
+ username="acrnrsk"; user="KHARIN"; nqsprfx=''; nqsext="_${runid}";
+
+ lopgm="lopgm"; stime="600"; memory1="4096mb";
+
+#  * ............................ Condef Parameters ............................
+
+ noprint=on
+ nextjob=on
+
+#  * ............................. Deck Definition .............................
+jobname=${runid}_${year}_post; time=$stime ; memory=$memory1
+.   comjcl.cdk
+cat > Execute_Script <<'end_of_script'
+
+# input directory with model and diangostic base/makejob files
+dinp=$HOME/PRODUCTION/$runid/
+cd $dinp
+
+finp=make_diag_job_${runid}
+fout=make_diag_job_${runid}_${year}
+
+# modify some parameters in make_diag_job_${runid}
+cat $finp | sed \
+ -e "s/^start=[0-9]\+/start=$year/" \
+ -e "s/^stop=[0-9]\+/stop=$year/" \
+ -e "s/chunk_size=[0-9]\+/chunk_size=12/" \
+> $fout
+
+# create diagnostic string to be run on front end
+chmod +x $fout
+./$fout
+
+# the resulting diag job is saved in
+fdiag="${runid}_${year}m01_${year}m12_diag_job"
+
+# submit diagnostic job to FE
+dest=`echo $CMCFEDEST | cut -f2 -d'-'`
+rsub mdest=$dest $fdiag
+
+# move jobs to post_jobs subdirectory
+postdir=post_jobs
+mkdir -p $postdir
+mv $fout $fdiag $postdir/.
+
+end_of_script
+
+. endjcl.cdk
+#end_of_job
