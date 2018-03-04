@@ -216,11 +216,13 @@ cat >> $jobdefs << end_jobdefs
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  specified_bc_year_offset=2002
+  #specified_bc_year_offset=2002
+  specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
-  offset_year=2002
+  #offset_year=2002
+  offset_year=1
 
   # Generate coupler run time diagnostics
   cpl_rtd=off

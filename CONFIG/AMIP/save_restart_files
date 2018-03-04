@@ -8,7 +8,7 @@ runid_out=rsk040
 
 year_in=2002                    # input run restart year in rs file
 month_in=12                     # input run restart month
-year_out=1869                   # your run restart year (currently the same)
+year_out=2002                   # your run restart year (currently the same)
 month_out=12                    # your run restart month (currently the same)
 
 # create a temp dir
