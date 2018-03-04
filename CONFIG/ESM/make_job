@@ -54,9 +54,10 @@ case $runmode in
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
-	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_1850
              ;;
   NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
              em_aerosols=-1
@@ -73,6 +74,7 @@ case $runmode in
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -86,9 +88,10 @@ case $runmode in
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
+	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              ;;
   *) echo "Invalid runmode = $runmode"
      exit 1 ;;
@@ -119,6 +122,7 @@ cat >> $jobdefs << end_jobdefs
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
+  emis_co2_file=$emis_co2_file
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
@@ -230,7 +234,7 @@ cat >> $jobdefs << end_jobdefs
 
   # When cpl_new_rtd is on any rtd file found in the coupler restart
   # will be ignored and a new rtd file will be started
-  cpl_new_rtd=on
+  cpl_new_rtd=off
 
   # Coupling related parameters
   coupled=on
@@ -297,7 +301,7 @@ cat >> $jobdefs << end_jobdefs
 
   # When nemo_new_rtd is on any rtd file found in the NEMO restart
   # will be ignored and a new rtd file will be started
-  nemo_new_rtd=on
+  nemo_new_rtd=off
 
   # Optionally dump/delete non-NEMO files in nemo_postlude
   # nemo_other_hist_suffix_list='gs ss cplhist.nc'
@@ -396,8 +400,8 @@ cat >> $jobdefs << end_jobdefs
   par_mdump_rs_suffix_list='rs nemors.tar cplrs.tar'
 
   # Files to be dumped and deleted by mdump and mdelete
-  mdump_suffix_list='gs ss cplhist.nc'
-  mdelete_suffix_list='gs ss ab an cpl.exe _script cplrs.tar nemors.tar rs cplhist.nc'
+  mdump_suffix_list='gs ss tm cplhist.nc'
+  mdelete_suffix_list='gs ss tm ab an cpl.exe _script cplrs.tar nemors.tar rs cplhist.nc'
   bemach=hadar
 
   pdiag_dump_hist=off

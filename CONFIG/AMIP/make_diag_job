@@ -204,7 +204,8 @@ debug=off
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
-jobdefs=jobdefs_`date "+%j%H%M%S"$$`
+stamp=`date "+%j%H%M%S"$$`
+jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
@@ -242,7 +243,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par cplhist.nc'
+  xc2ppp_suffix_list='gcm inv par otm cplhist.nc'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -252,12 +253,12 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par rs an ab _script cplhist.nc cplrs.tar cpl.exe'
+  mdeleteBE_suffix_list='gcm inv par otm rs ts rs_nmf ts_nmf an ab _script cplhist.nc cplrs.tar cpl.exe'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss cplhist.nc'
+  mdeleteFE_suffix_list='gs ss tm cplhist.nc'
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
@@ -286,7 +287,7 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp'
+  spltdiag_suffix_list='gp tp'
 
   # diag2ts_prefix_list=''
   # diag2ts_suffix_list=''
@@ -483,4 +484,4 @@ echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
-rm -f $jobdefs
+rm -f $jobdefs $pool_flist
