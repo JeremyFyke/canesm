@@ -1,6 +1,6 @@
 #!/bin/sh
-rsin=mc_ozone_oxidants_lakes_2002_m12_rs
 anin=mc_ozone_oxidants_lakes_2002_m12_an
+rsin=mc_ozone_oxidants_lakes_2002_m12_rs
 tsin=ma_runup_amip01_ad07testctem3l_cslm_2002_m12_ts
 csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
 
@@ -18,7 +18,7 @@ mkdir -p $tmpdir
 cd $tmpdir
 
 # AN file
-access  x ${rsin}
+access  x ${anin}
 save    x mc_${runid_out}_${year_out}_m${month_out}_an
 release x
 
