@@ -30,7 +30,17 @@ fout=make_diag_job_${runid}_${year}
 cat $finp | sed \
  -e "s/^start=[0-9]\+/start=$year/" \
  -e "s/^stop=[0-9]\+/stop=$year/" \
+ -e "s/^with_gethist=[0-9]\+/with_gethist=1/" \
+ -e "s/^with_delhistBE=[0-9]\+/with_delhistBE=1/" \
+ -e "s/^with_delhistFE=[0-9]\+/with_delhistFE=0/" \
+ -e "s/^with_gcmpak=[0-9]\+/with_gcmpak=1/" \
+ -e "s/^with_rtd=[0-9]\+/with_rtd=1/" \
+ -e "s/^year_rtdiag_start=[0-9]\+/year_rtdiag_start=$year_rtdiag_start/" \
+ -e "s/^with_diag=[0-9]\+/with_diag=1/" \
+ -e "s/^with_time_series=[0-9]\+/with_time_series=0/" \
+ -e "s/^with_pool=[0-9]\+/with_pool=0/" \
  -e "s/chunk_size=[0-9]\+/chunk_size=12/" \
+ -e "s/months=[0-9]\+/months=1/" \
 > $fout
 
 # create diagnostic string to be run on front end
