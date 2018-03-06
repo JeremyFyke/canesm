@@ -15,7 +15,7 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 start=2652
 stop=2660
 
-start_rtdiag=2652 # set this to the first year of the simulation !!!
+year_rtdiag_start=2652 # set this to the first year of the simulation !!!
 
 debug=off
 
@@ -317,7 +317,7 @@ cat >> $jobdefs << end_jobdefs
   # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
 
   # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=$start_rtdiag
+  nemo_rtdiag_start_year=$year_rtdiag_start
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600
@@ -388,7 +388,7 @@ cat >> $jobdefs << end_jobdefs
   # user_source=/users/tor/acrn/rls/src/coupler/run/canesm4.2_ocn_mods
 
   # AGCM run time diags related parameters
-  year_rtdiag_start=$start_rtdiag
+  year_rtdiag_start=$year_rtdiag_start
   rtd_diag_deck=rtdiag74.dk
 
   # When par_mdump_leave_last_mon = on and files are deleted after they are dumped

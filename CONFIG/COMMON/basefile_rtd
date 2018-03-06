@@ -4,10 +4,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="ccpl03-07b02_pen_sol";year="2651";year_rtdiag_start="2651";uxxx="mc";uxxx_rtd="sc";crawork="${uxxx_rtd}_${runid}_rtdiag"
-
-#CCRNTMP_APRUN=/tmp
-#CCRNTMP=/tmp
+ runid="runid";year="yyyy";year_rtdiag_start="yyyy";uxxx="mc";uxxx_rtd="sc";crawork="${uxxx_rtd}_${runid}_rtdiag"
 
  username="acrnrsk"; user="KHARIN";
  lopgm="lopgm"; stime="1800"; memory1="4096mb";

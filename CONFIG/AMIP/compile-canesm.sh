@@ -73,8 +73,4 @@ if [ $status_cancpl -ne 0 ] ; then
   echo "Please check .compile-canesm-cancpl-$$.log and coupler/make-*"
 fi
 
-if [ $status_canam -eq 0 -a $status_cancpl -eq 0 ] ; then
-  echo "Compiling ALL - DONE!"
-fi
-
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"
+echo "Compiling ALL - DONE!"

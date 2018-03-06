@@ -16,7 +16,7 @@ runid=job_$$
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
 start=2652
-stop=2652
+stop=2660
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -253,7 +253,7 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs ts rs_nmf ts_nmf an ab _script cplhist.nc cplrs.tar nemors.tar cpl.exe'
+  mdeleteBE_suffix_list='gcm inv par otm rs ts rs_nmf ts_nmf an ab _script cplhist.nc cplrs.tar cpl.exe nemors.tar'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 

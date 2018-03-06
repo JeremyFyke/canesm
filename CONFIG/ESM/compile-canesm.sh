@@ -56,21 +56,26 @@ echo "Compiling CanNEMO..."
 compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cannemo-$$.log 2>&1 & pid_cannemo=$!
 
 # retrieve exit status of background processes
-wait $pid_canam ; status_canam=$? 
-wait $pid_cancpl ; status_cancpl=$? 
-wait $pid_cannemo ; status_cannemo=$? 
+wait $pid_canam  ; status_canam=$?
+wait $pid_cancpl ; status_cancpl=$?
+wait $pid_cannemo; status_cannemo=$?
+
+# Create symlinks to build directories for CanAM and CanCPL
+rm -f build_agcm build_coupler
+ln -s $CCRNSRC/build/agcm/build    build_agcm
+ln -s $CCRNSRC/build/coupler/build build_coupler
 
 # check exit status
 echo status_canam=$status_canam
 if [ $status_canam -ne 0 ] ; then
   echo "Compiling CanAM - ABORT!"
-  echo "Please check .compile-canesm-canam-$$.log"
+  echo "Please check .compile-canesm-canam-$$.log and build_canam/make-*"
 fi
 
 echo status_cancpl=$status_cancpl
 if [ $status_cancpl -ne 0 ] ; then
   echo "Compiling CanCPL - ABORT!"
-  echo "Please check .compile-canesm-cancpl-$$.log"
+  echo "Please check .compile-canesm-cancpl-$$.log and coupler/make-*"
 fi
 
 echo status_cannemo=$status_cannemo
@@ -79,6 +84,4 @@ if [ $status_cannemo -ne 0 ] ; then
   echo "Please check .compile-canesm-cannemo-$$.log"
 fi
 
-if [ $status_canam -eq 0 -a $status_cancpl -eq 0 -a $status_cannemo -eq 0 ] ; then
-  echo "Compiling ALL - DONE!"
-fi
+echo "Compiling ALL - DONE!"
