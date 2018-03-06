@@ -13,6 +13,7 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 start=2003
 stop=2008
 
+year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 nemo_rtdiag_start_year=2003
 
 debug=off
@@ -431,6 +432,3 @@ fout="${runid}_${range}_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$restart $jobdefs
 
 rm -f $jobdefs
-
-# Reminder to revise year_rtdiag_start
-echo "Do not forget to set 'year_rtdiag_start' in make_diag_job_$runid !!!"
