@@ -224,6 +224,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=off
   noprint=$noprint
   debug=$debug
+  crawork=${runid}_diagjob
 
   gcmtime=10800
   memory1=10000mb

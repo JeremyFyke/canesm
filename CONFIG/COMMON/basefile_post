@@ -40,9 +40,14 @@ chmod +x $fout
 # the resulting diag job is saved in
 fdiag="${runid}_${year}m01_${year}m12_diag_job"
 
+echo "runid", $runid
 # submit diagnostic job to FE
-dest=`echo $CMCFEDEST | cut -f2 -d'-'`
-rsub mdest=$dest $fdiag
+if [ -s "$HOME/.queue/.crawork/${runid}_diagjob_string" ] ; then
+    cat $fdiag >> $HOME/.queue/.crawork/${runid}_diagjob_string
+else
+    dest=`echo $CMCFEDEST | cut -f2 -d'-'`
+    rsub mdest=$dest $fdiag
+fi
 
 # move jobs to post_jobs subdirectory
 postdir=post_jobs
