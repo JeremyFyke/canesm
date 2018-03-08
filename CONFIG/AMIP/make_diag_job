@@ -179,11 +179,6 @@ case $ch2 in
   *) bail "Invalid prefix found in uxxx = $uxxx" ;;
 esac
 
-# The name of a diagnsotic "base" file
-diag_base=basefile_diag
-[ -z "$diag_base" ] && bail "diag_base must be defined and contain the name of a diagnostic base file"
-[ -s $diag_base ]   || bail "diag_base=$diag_base is missing or empty"
-
 # Create variables start_year, start_mon and start_time using info in start
 # start should be processed before stop so that resonable defaults can be used for stop
 process_date_param start
@@ -441,7 +436,8 @@ DUMPHIST=''
 DUMPDIAG=''
 
 # Repack AGCM history files.
-if [ $with_rtd -eq 1 ]; then
+if [ $with_gcmpak -eq 1 ]; then
+  [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
   GCMPAK="basefile_gcmpak:m"
 else
   GCMPAK=''
@@ -449,6 +445,7 @@ fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
+  [ -s basefile_rtd ]   || bail "basefile_rtd is missing or empty"
   RTDIAG="basefile_rtd:12m"
 else
   RTDIAG=''
@@ -456,7 +453,8 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-  CREATEDIAG="${diag_base}:m"
+  [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
+  CREATEDIAG="basefile_diag:m"
 else
   CREATEDIAG=''
 fi

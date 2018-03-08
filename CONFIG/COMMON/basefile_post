@@ -20,8 +20,8 @@ jobname=${runid}_${year}_post; time=$stime ; memory=$memory1
 cat > Execute_Script <<'end_of_script'
 
 # input directory with model and diangostic base/makejob files
-dinp=$HOME/PRODUCTION/$runid/
-cd $dinp
+WRK_DIR=WRK_DIR
+cd $WRK_DIR
 
 finp=make_diag_job_${runid}
 fout=make_diag_job_${runid}_${year}
