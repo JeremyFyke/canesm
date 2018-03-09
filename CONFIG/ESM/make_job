@@ -310,7 +310,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_ln_ctl=.true.
 
   # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
-  nemo_nn_msh=0
+  nemo_nn_msh=1
 
   model_version=gcm18
 
