@@ -42,6 +42,8 @@ year_rtdiag_start=2652 # set this to the first year of the simulation !!!
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=1
+nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst.exe
+nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst.exe
 
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD

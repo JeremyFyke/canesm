@@ -60,12 +60,12 @@ cat > Execute_Script <<'end_of_script'
 
 # Get the RTD executables
   # Access the physical rtd executable
-  physical_rtd_exe=${nemo_physical_rtd_exe:=nemo_physical_rtd_v03c_ppp.exe}
+  physical_rtd_exe=${nemo_physical_rtd_exe:=uncs_nemo_physical_rtd_ppp_flxtst.exe}
   [ -z "$physical_rtd_exe" ] && bail "physical_rtd_exe is not defined."
   [ -s "$physical_rtd_exe" ] || access $physical_rtd_exe $physical_rtd_exe nocp=no
   chmod u+x $physical_rtd_exe
 
-  ice_rtd_exe=${nemo_ice_rtd_exe:=nemo_ice_rtd_v03c_ppp.exe}
+  ice_rtd_exe=${nemo_ice_rtd_exe:=uncs_nemo_ice_rtd_ppp_flxtst.exe}
   [ -z "$ice_rtd_exe" ] && bail "ice_rtd_exe is not defined."
   [ -s "$ice_rtd_exe" ] || access $ice_rtd_exe $ice_rtd_exe nocp=no
   chmod u+x $ice_rtd_exe
