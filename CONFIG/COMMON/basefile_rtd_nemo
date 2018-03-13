@@ -194,12 +194,12 @@ cat >local_defs << 'end_local_defs'
     HOSTID=`hostname | cut -d'.' -f1 `
     case ${HOSTID} in
       cs1*|ppp1*|eccc*-ppp1*) # ppp1
-            rtd_staging_dir=/space/hall1/sitestore/eccc/crd/ccrn/prod/rtd/nemo_rtd
+            rtd_staging_dir=/space/hall1/sitestore/eccc/crd/rtdfiles_nemo
             ;;
       cs2*|ppp2*|eccc*-ppp2*) # ppp2
-            rtd_staging_dir=/space/hall2/sitestore/eccc/crd/ccrn/prod/rtd/nemo_rtd
+            rtd_staging_dir=/space/hall2/sitestore/eccc/crd/rtdfiles_nemo
             ;;
-        *) rtd_staging_dir=/space/hall2/sitestore/eccc/crd/ccrn/prod/rtd/nemo_rtd 
+        *) rtd_staging_dir=/space/hall1/sitestore/eccc/crd/rtdfiles_nemo
             ;;
     esac
 
