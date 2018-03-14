@@ -4,6 +4,16 @@ runid_out=$runid               # this is the runid for your run
 date_in=2002_m12               # input run restart date         
 date_out=2002_m12              # your run restart date (currently the same)
 
-access x mc_${runid_in}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
-access x mc_${runid_in}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
+# create a temp dir
+curdir=`pwd`
+tmpdir=$RUNPATH/tmp.restart.$$
+mkdir -p $tmpdir
+cd $tmpdir
+
+access x mc_${runid_in}_${date_in}_an ;        save x mc_${runid_out}_${date_out}_an ;        release x
+access x mc_${runid_in}_${date_in}_rs ;        save x mc_${runid_out}_${date_out}_rs ;        release x
 access x mc_${runid_in}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
+
+# clean up temp dir
+cd $curdir
+rm -rf $tmpdir

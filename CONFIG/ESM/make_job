@@ -15,12 +15,12 @@ JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
 start=2652
 stop=2660
 
+year_rtdiag_start=2652 # set this to the first year of the simulation !!!
+
 debug=off
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
-
-#restart=
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -51,6 +51,7 @@ case $runmode in
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_1850
              ;;
   NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
              em_aerosols=-1
@@ -67,6 +68,7 @@ case $runmode in
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -83,6 +85,7 @@ case $runmode in
 	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
 	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              ;;
   *) echo "Invalid runmode = $runmode"
      exit 1 ;;
@@ -113,6 +116,7 @@ cat >> $jobdefs << end_jobdefs
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
+  emis_co2_file=$emis_co2_file
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
@@ -213,7 +217,7 @@ cat >> $jobdefs << end_jobdefs
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  # specified_bc_year_offset=0
+  # specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
@@ -283,6 +287,9 @@ cat >> $jobdefs << end_jobdefs
   # nemo_other_hist_suffix_list='gs ss cplhist.nc'
   # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
 
+  # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
+  nemo_rtdiag_start_year=$year_rtdiag_start
+
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
@@ -334,6 +341,3 @@ fout="${runid}_${range}_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$restart $jobdefs
 
 rm -f $jobdefs
-
-# Reminder to revise year_rtdiag_start
-echo "Do not forget to set 'year_rtdiag_start' in make_diag_job_$runid !!!"
