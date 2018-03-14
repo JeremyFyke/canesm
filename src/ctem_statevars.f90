@@ -196,7 +196,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: pstemmass    !<stem mass from previous timestep, is value before fire. used by burntobare subroutine
     real, allocatable, dimension(:,:,:) :: pgleafmass   !<root mass from previous timestep, is value before fire. used by burntobare subroutine
     real, allocatable, dimension(:,:,:) :: fcancmx      !<max. fractional coverage of ctem's pfts, but this can be
-                                                   !<modified by land-use change, and competition between pfts
+                                                        !<modified by land-use change, and competition between pfts
     real, allocatable, dimension(:,:,:) :: ailcg        !<Green LAI for CTEM's pfts
     real, allocatable, dimension(:,:,:) :: ailcgs       !<Green LAI for canopy over snow sub-area
     real, allocatable, dimension(:,:,:) :: fcancs       !<Fraction of canopy over snow for ctem's pfts
@@ -213,7 +213,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: ailcb        !<brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
     real, allocatable, dimension(:,:,:) :: flhrloss     !<fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
     real, allocatable, dimension(:,:,:) :: grwtheff     !<growth efficiency. change in biomass per year per unit max.
-                                                   !<lai (\f$kg c/m^2\f$)/(m2/m2), for use in mortality subroutine
+                                                        !<lai (\f$kg c/m^2\f$)/(m2/m2), for use in mortality subroutine
     real, allocatable, dimension(:,:,:) :: lystmmas     !<stem mass at the end of last year
     real, allocatable, dimension(:,:,:) :: lyrotmas     !<root mass at the end of last year
     real, allocatable, dimension(:,:,:) :: tymaxlai     !<this year's maximum lai
@@ -622,7 +622,7 @@ type veg_gat
     real, allocatable, dimension(:)    :: netrad_gat !(ilg)     !<
     real, allocatable, dimension(:)    :: preacc_gat !(ilg)     !<
     real, allocatable, dimension(:)    :: sdepgat !(ilg)        !<
-!     real, allocatable, dimension(:,:)  :: rgmgat !(ilg,ignd)    !<
+    !real, allocatable, dimension(:,:)  :: rgmgat !(ilg,ignd)    !<
     real, allocatable, dimension(:,:)  :: sandgat !(ilg,ignd)   !<
     real, allocatable, dimension(:,:)  :: claygat !(ilg,ignd)   !<
     real, allocatable, dimension(:,:)  :: orgmgat !(ilg,ignd)   !<
@@ -682,15 +682,15 @@ type ctem_monthly
 
 ! allocated with nlat,nmos,icc/iccp1:
 
-      real, allocatable, dimension(:,:,:)   :: laimaxg_mo    !<
-      real, allocatable, dimension(:,:,:)   :: stemmass_mo   !<
-      real, allocatable, dimension(:,:,:)   :: rootmass_mo   !<
-      real, allocatable, dimension(:,:,:)   :: litrfallveg_mo!<
+      real, allocatable, dimension(:,:,:) :: laimaxg_mo    !<
+      real, allocatable, dimension(:,:,:) :: stemmass_mo   !<
+      real, allocatable, dimension(:,:,:) :: rootmass_mo   !<
+      real, allocatable, dimension(:,:,:) :: litrfallveg_mo!<
       real, allocatable, dimension(:,:,:) :: humiftrsveg_mo!<
-      real, allocatable, dimension(:,:,:)   :: npp_mo        !<
-      real, allocatable, dimension(:,:,:)   :: gpp_mo        !<
-      real, allocatable, dimension(:,:,:)   :: vgbiomas_mo   !<
-      real, allocatable, dimension(:,:,:)   :: autores_mo    !<
+      real, allocatable, dimension(:,:,:) :: npp_mo        !<
+      real, allocatable, dimension(:,:,:) :: gpp_mo        !<
+      real, allocatable, dimension(:,:,:) :: vgbiomas_mo   !<
+      real, allocatable, dimension(:,:,:) :: autores_mo    !<
       real, allocatable, dimension(:,:,:) :: totcmass_mo   !<
       real, allocatable, dimension(:,:,:) :: litrmass_mo   !<
       real, allocatable, dimension(:,:,:) :: soilcmas_mo   !<
@@ -699,22 +699,22 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: soilcres_mo   !<
       real, allocatable, dimension(:,:,:) :: hetrores_mo   !<
       real, allocatable, dimension(:,:,:) :: nbp_mo        !<
-      real, allocatable, dimension(:,:,:) :: emit_co2_mo  !<
-      real, allocatable, dimension(:,:,:) :: emit_co_mo   !<
-      real, allocatable, dimension(:,:,:) :: emit_ch4_mo  !<
-      real, allocatable, dimension(:,:,:) :: emit_nmhc_mo !<
-      real, allocatable, dimension(:,:,:) :: emit_h2_mo   !<
-      real, allocatable, dimension(:,:,:) :: emit_nox_mo  !<
-      real, allocatable, dimension(:,:,:) :: emit_n2o_mo  !<
-      real, allocatable, dimension(:,:,:) :: emit_pm25_mo !<
-      real, allocatable, dimension(:,:,:) :: emit_tpm_mo  !<
-      real, allocatable, dimension(:,:,:) :: emit_tc_mo   !<
-      real, allocatable, dimension(:,:,:) :: emit_oc_mo   !<
-      real, allocatable, dimension(:,:,:) :: emit_bc_mo   !<
-      real, allocatable, dimension(:,:,:) :: burnfrac_mo  !<
-      real, allocatable, dimension(:,:,:) :: bterm_mo     !<
-      real, allocatable, dimension(:,:,:) :: mterm_mo     !<
-      real, allocatable, dimension(:,:,:) :: smfuncveg_mo !<
+      real, allocatable, dimension(:,:,:) :: emit_co2_mo   !<
+      real, allocatable, dimension(:,:,:) :: emit_co_mo    !<
+      real, allocatable, dimension(:,:,:) :: emit_ch4_mo   !<
+      real, allocatable, dimension(:,:,:) :: emit_nmhc_mo  !<
+      real, allocatable, dimension(:,:,:) :: emit_h2_mo    !<
+      real, allocatable, dimension(:,:,:) :: emit_nox_mo   !<
+      real, allocatable, dimension(:,:,:) :: emit_n2o_mo   !<
+      real, allocatable, dimension(:,:,:) :: emit_pm25_mo  !<
+      real, allocatable, dimension(:,:,:) :: emit_tpm_mo   !<
+      real, allocatable, dimension(:,:,:) :: emit_tc_mo    !<
+      real, allocatable, dimension(:,:,:) :: emit_oc_mo    !<
+      real, allocatable, dimension(:,:,:) :: emit_bc_mo    !<
+      real, allocatable, dimension(:,:,:) :: burnfrac_mo   !<
+      real, allocatable, dimension(:,:,:) :: bterm_mo      !<
+      real, allocatable, dimension(:,:,:) :: mterm_mo      !<
+      real, allocatable, dimension(:,:,:) :: smfuncveg_mo  !<
 
 end type ctem_monthly
 

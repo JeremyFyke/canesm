@@ -56,7 +56,7 @@ contains
         logical, pointer :: ctem_on              !< True if this run includes the biogeochemistry parameterizations (CTEM)
         logical, pointer :: dopertileoutput      !< Switch for making extra output files that are at the per tile level
         logical, pointer :: doperpftoutput       !< Switch for making extra output files that are at the per pft level
-        real, pointer, dimension(:,:) :: TSFSGAT !<Ground surface temperature over subarea [K]
+        real, pointer, dimension(:,:) :: TSFSGAT !< Ground surface temperature over subarea [K]
         real, pointer, dimension(:) :: FG        !< Subarea fractional coverage of modelled area - bare ground [ ]
         real, pointer, dimension(:) :: FC        !< Subarea fractional coverage of modelled area - ground under canopy [ ]
         real, pointer, dimension(:) :: FCS       !< Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
@@ -70,7 +70,7 @@ contains
         real, pointer, dimension(:,:,:) :: rmlcsvegrow  !<Leaf respiration rate for CTEM' pfts forcanopy over snow subarea
         real, pointer, dimension(:,:,:) :: rmlcgvegrow  !<Leaf respiration rate for CTEM' pfts forcanopy over ground subarea
 
-        real, pointer, dimension(:,:) :: FAREROT !<Fractional coverage of mosaic tile on modelled area
+        real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
         real, pointer, dimension(:,:) :: CDHROT  !< Surface drag coefficient for heat [ ]
         real, pointer, dimension(:,:) :: CDMROT  !< Surface drag coefficient for momentum [ ]
         real, pointer, dimension(:,:) :: HFSROT  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
@@ -215,51 +215,51 @@ contains
         real, pointer, dimension(:,:) :: GFLXROW !< Heat conduction between soil layers \f$[W m^{-2} ]\f$
         real, pointer, dimension(:,:) :: HTCROW  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
         real, pointer, dimension(:,:) :: QFCROW  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-        real, pointer, dimension(:,:) :: TBARROW !<Temperature of soil layers [K]
-        real, pointer, dimension(:,:) :: THALROW !<Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$
-        real, pointer, dimension(:,:) :: THICROW !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-        real, pointer, dimension(:,:) :: THLQROW !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+        real, pointer, dimension(:,:) :: TBARROW !< Temperature of soil layers [K]
+        real, pointer, dimension(:,:) :: THALROW !< Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$
+        real, pointer, dimension(:,:) :: THICROW !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+        real, pointer, dimension(:,:) :: THLQROW !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
         real, pointer, dimension(:) :: FSSROW    !< Shortwave radiation \f$[W m^{-2} ]\f$
         real, pointer, dimension(:) :: FDLROW    !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
         real, pointer, dimension(:) :: RHOSROW   !< Density of snow \f$[kg m^{-3}]\f$
         real, pointer, dimension(:) :: SNOROW    !< Mass of snow pack \f$[kg m^{-2}]\f$
-        real, pointer, dimension(:) :: TCANROW !< Vegetation canopy temperature [K]
-        real, pointer, dimension(:) :: SCANROW !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-        real, pointer, dimension(:) :: RCANROW !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-        real, pointer, dimension(:) :: TSNOROW !<Snowpack temperature [K]
-        real, pointer, dimension(:) :: TPNDROW !< Temperature of ponded water [K]
-        real, pointer, dimension(:) :: ZPNDROW !< Depth of ponded water [m]
-        real, pointer, dimension(:) :: WSNOROW !<Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+        real, pointer, dimension(:) :: TCANROW   !< Vegetation canopy temperature [K]
+        real, pointer, dimension(:) :: SCANROW   !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
+        real, pointer, dimension(:) :: RCANROW   !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+        real, pointer, dimension(:) :: TSNOROW   !< Snowpack temperature [K]
+        real, pointer, dimension(:) :: TPNDROW   !< Temperature of ponded water [K]
+        real, pointer, dimension(:) :: ZPNDROW   !< Depth of ponded water [m]
+        real, pointer, dimension(:) :: WSNOROW   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
 
-        ctem_on           => c_switch%ctem_on
-        dopertileoutput   => c_switch%dopertileoutput
-        doperpftoutput    => c_switch%doperpftoutput
+        ctem_on         => c_switch%ctem_on
+        dopertileoutput => c_switch%dopertileoutput
+        doperpftoutput  => c_switch%doperpftoutput
         TSFSGAT => class_gat%TSFSGAT
-        FG => class_gat%FG
-        FC => class_gat%FC
-        FGS => class_gat%FGS
-        FCS => class_gat%FCS
-        ailcgrow => vrot%ailcg
-        anvegrow => vrot%anveg
-        rmlvegrow=> vrot%rmlveg
+        FG      => class_gat%FG
+        FC      => class_gat%FC
+        FGS     => class_gat%FGS
+        FCS     => class_gat%FCS
+        ailcgrow    => vrot%ailcg
+        anvegrow    => vrot%anveg
+        rmlvegrow   => vrot%rmlveg
         ancsvegrow  => vrot%ancsveg
         ancgvegrow  => vrot%ancgveg
         rmlcsvegrow => vrot%rmlcsveg
         rmlcgvegrow => vrot%rmlcgveg
 
-        FAREROT=> class_rot%FAREROT
-        CDHROT => class_rot%CDHROT
-        CDMROT => class_rot%CDMROT
-        HFSROT => class_rot%HFSROT
-        TFXROT => class_rot%TFXROT
+        FAREROT => class_rot%FAREROT
+        CDHROT  => class_rot%CDHROT
+        CDMROT  => class_rot%CDMROT
+        HFSROT  => class_rot%HFSROT
+        TFXROT  => class_rot%TFXROT
         QEVPROT => class_rot%QEVPROT
-        QFSROT => class_rot%QFSROT
-        QFXROT => class_rot%QFXROT
-        PETROT => class_rot%PETROT
-        GAROT => class_rot%GAROT
-        EFROT => class_rot%EFROT
-        GTROT => class_rot%GTROT
-        QGROT => class_rot%QGROT
+        QFSROT  => class_rot%QFSROT
+        QFXROT  => class_rot%QFXROT
+        PETROT  => class_rot%PETROT
+        GAROT   => class_rot%GAROT
+        EFROT   => class_rot%EFROT
+        GTROT   => class_rot%GTROT
+        QGROT   => class_rot%QGROT
         ALIRROT => class_rot%ALIRROT
         ALVSROT => class_rot%ALVSROT
         SFCQROT => class_rot%SFCQROT
@@ -290,9 +290,9 @@ contains
         PCPNROT => class_rot%PCPNROT
         QFCFROT => class_rot%QFCFROT
         QFCLROT => class_rot%QFCLROT
-        QFGROT => class_rot%QFGROT
-        QFNROT => class_rot%QFNROT
-        ROFROT => class_rot%ROFROT
+        QFGROT  => class_rot%QFGROT
+        QFNROT  => class_rot%QFNROT
+        ROFROT  => class_rot%ROFROT
         ROFBROT => class_rot%ROFBROT
         ROFCROT => class_rot%ROFCROT
         ROFNROT => class_rot%ROFNROT
@@ -302,47 +302,47 @@ contains
         WTRCROT => class_rot%WTRCROT
         WTRGROT => class_rot%WTRGROT
         WTRSROT => class_rot%WTRSROT
-        DRROT => class_rot%DRROT
+        DRROT   => class_rot%DRROT
         ILMOROT => class_rot%ILMOROT
-        UEROT => class_rot%UEROT
-        HBLROT => class_rot%HBLROT
+        UEROT   => class_rot%UEROT
+        HBLROT  => class_rot%HBLROT
         HMFGROT => class_rot%HMFGROT
         GFLXROT => class_rot%GFLXROT
-        HTCROT => class_rot%HTCROT
-        QFCROT => class_rot%QFCROT
-        TBARROT=> class_rot%TBARROT
-        THICROT=> class_rot%THICROT
-        THLQROT=> class_rot%THLQROT
+        HTCROT  => class_rot%HTCROT
+        QFCROT  => class_rot%QFCROT
+        TBARROT => class_rot%TBARROT
+        THICROT => class_rot%THICROT
+        THLQROT => class_rot%THLQROT
         RHOSROT => class_rot%RHOSROT
         SCANROT => class_rot%SCANROT
         RCANROT => class_rot%RCANROT
-        SNOROT => class_rot%SNOROT
+        SNOROT  => class_rot%SNOROT
         WSNOROT => class_rot%WSNOROT
-        TCANROT=> class_rot%TCANROT
-        TSNOROT=> class_rot%TSNOROT
-        TPNDROT=> class_rot%TPNDROT
-        ZPNDROT=> class_rot%ZPNDROT
+        TCANROT => class_rot%TCANROT
+        TSNOROT => class_rot%TSNOROT
+        TPNDROT => class_rot%TPNDROT
+        ZPNDROT => class_rot%ZPNDROT
         PREROW  => class_rot%PREROW
-        UVROW => class_rot%UVROW
-        TAROW  => class_rot%TAROW
-        QAROW => class_rot%QAROW
+        UVROW   => class_rot%UVROW
+        TAROW   => class_rot%TAROW
+        QAROW   => class_rot%QAROW
         PRESROW => class_rot%PRESROW
-        FSSROW => class_rot%FSSROW
-        FDLROW => class_rot%FDLROW
+        FSSROW  => class_rot%FSSROW
+        FDLROW  => class_rot%FDLROW
         RHOSROW => class_rot%RHOSROW
-        SNOROW => class_rot%SNOROW
-        CDHROW => class_rot%CDHROW
-        CDMROW => class_rot%CDMROW
-        HFSROW => class_rot%HFSROW
-        TFXROW => class_rot%TFXROW
+        SNOROW  => class_rot%SNOROW
+        CDHROW  => class_rot%CDHROW
+        CDMROW  => class_rot%CDMROW
+        HFSROW  => class_rot%HFSROW
+        TFXROW  => class_rot%TFXROW
         QEVPROW => class_rot%QEVPROW
-        QFSROW => class_rot%QFSROW
-        QFXROW => class_rot%QFXROW
-        PETROW => class_rot%PETROW
-        GAROW => class_rot%GAROW
-        EFROW => class_rot%EFROW
-        GTROW => class_rot%GTROW
-        QGROW => class_rot%QGROW
+        QFSROW  => class_rot%QFSROW
+        QFXROW  => class_rot%QFXROW
+        PETROW  => class_rot%PETROW
+        GAROW   => class_rot%GAROW
+        EFROW   => class_rot%EFROW
+        GTROW   => class_rot%GTROW
+        QGROW   => class_rot%QGROW
         ALIRROW => class_rot%ALIRROW
         ALVSROW => class_rot%ALVSROW
         SFCQROW => class_rot%SFCQROW
@@ -373,9 +373,9 @@ contains
         PCPNROW => class_rot%PCPNROW
         QFCFROW => class_rot%QFCFROW
         QFCLROW => class_rot%QFCLROW
-        QFGROW => class_rot%QFGROW
-        QFNROW => class_rot%QFNROW
-        ROFROW => class_rot%ROFROW
+        QFGROW  => class_rot%QFGROW
+        QFNROW  => class_rot%QFNROW
+        ROFROW  => class_rot%ROFROW
         ROFBROW => class_rot%ROFBROW
         ROFCROW => class_rot%ROFCROW
         ROFNROW => class_rot%ROFNROW
@@ -385,14 +385,14 @@ contains
         WTRCROW => class_rot%WTRCROW
         WTRGROW => class_rot%WTRGROW
         WTRSROW => class_rot%WTRSROW
-        DRROW => class_rot%DRROW
+        DRROW   => class_rot%DRROW
         ILMOROW => class_rot%ILMOROW
-        UEROW => class_rot%UEROW
-        HBLROW => class_rot%HBLROW
+        UEROW   => class_rot%UEROW
+        HBLROW  => class_rot%HBLROW
         HMFGROW => class_rot%HMFGROW
         GFLXROW => class_rot%GFLXROW
-        HTCROW => class_rot%HTCROW
-        QFCROW => class_rot%QFCROW
+        HTCROW  => class_rot%HTCROW
+        QFCROW  => class_rot%QFCROW
         TBARROW => class_rot%TBARROW
         THALROW => class_rot%THALROW
         THLQROW => class_rot%THLQROW
@@ -412,74 +412,74 @@ contains
 
         DO 600 I=1,NLTEST
             DO 575 M=1,NMTEST
-                CDHROW(I)=CDHROW(I)+CDHROT(I,M)*FAREROT(I,M)
-                CDMROW(I)=CDMROW(I)+CDMROT(I,M)*FAREROT(I,M)
-                HFSROW(I)=HFSROW(I)+HFSROT(I,M)*FAREROT(I,M)
-                TFXROW(I)=TFXROW(I)+TFXROT(I,M)*FAREROT(I,M)
-                QEVPROW(I)=QEVPROW(I)+QEVPROT(I,M)*FAREROT(I,M)
-                QFSROW(I)=QFSROW(I)+QFSROT(I,M)*FAREROT(I,M)
-                QFXROW(I)=QFXROW(I)+QFXROT(I,M)*FAREROT(I,M)
-                PETROW(I)=PETROW(I)+PETROT(I,M)*FAREROT(I,M)
-                RHOSROW(I)=RHOSROW(I)+RHOSROT(I,M)*FAREROT(I,M)
-                GAROW(I)=GAROW(I)+GAROT(I,M)*FAREROT(I,M)
-                EFROW(I)=EFROW(I)+EFROT(I,M)*FAREROT(I,M)
-                GTROW(I)=GTROW(I)+GTROT(I,M)*FAREROT(I,M)
-                QGROW(I)=QGROW(I)+QGROT(I,M)*FAREROT(I,M)
-                ALVSROW(I)=ALVSROW(I)+ALVSROT(I,M)*FAREROT(I,M)
-                ALIRROW(I)=ALIRROW(I)+ALIRROT(I,M)*FAREROT(I,M)
-                SFCTROW(I)=SFCTROW(I)+SFCTROT(I,M)*FAREROT(I,M)
-                SFCUROW(I)=SFCUROW(I)+SFCUROT(I,M)*FAREROT(I,M)
-                SFCVROW(I)=SFCVROW(I)+SFCVROT(I,M)*FAREROT(I,M)
-                SFCQROW(I)=SFCQROW(I)+SFCQROT(I,M)*FAREROT(I,M)
-                SFRHROW(I)=SFRHROW(I)+SFRHROT(I,M)*FAREROT(I,M)
-                FSNOROW(I)=FSNOROW(I)+FSNOROT(I,M)*FAREROT(I,M)
-                FSGVROW(I)=FSGVROW(I)+FSGVROT(I,M)*FAREROT(I,M)
-                FSGSROW(I)=FSGSROW(I)+FSGSROT(I,M)*FAREROT(I,M)
-                FSGGROW(I)=FSGGROW(I)+FSGGROT(I,M)*FAREROT(I,M)
-                FLGVROW(I)=FLGVROW(I)+FLGVROT(I,M)*FAREROT(I,M)
-                FLGSROW(I)=FLGSROW(I)+FLGSROT(I,M)*FAREROT(I,M)
-                FLGGROW(I)=FLGGROW(I)+FLGGROT(I,M)*FAREROT(I,M)
-                HFSCROW(I)=HFSCROW(I)+HFSCROT(I,M)*FAREROT(I,M)
-                HFSSROW(I)=HFSSROW(I)+HFSSROT(I,M)*FAREROT(I,M)
-                HFSGROW(I)=HFSGROW(I)+HFSGROT(I,M)*FAREROT(I,M)
-                HEVCROW(I)=HEVCROW(I)+HEVCROT(I,M)*FAREROT(I,M)
-                HEVSROW(I)=HEVSROW(I)+HEVSROT(I,M)*FAREROT(I,M)
-                HEVGROW(I)=HEVGROW(I)+HEVGROT(I,M)*FAREROT(I,M)
-                HMFCROW(I)=HMFCROW(I)+HMFCROT(I,M)*FAREROT(I,M)
-                HMFNROW(I)=HMFNROW(I)+HMFNROT(I,M)*FAREROT(I,M)
-                HTCCROW(I)=HTCCROW(I)+HTCCROT(I,M)*FAREROT(I,M)
-                HTCSROW(I)=HTCSROW(I)+HTCSROT(I,M)*FAREROT(I,M)
-                PCFCROW(I)=PCFCROW(I)+PCFCROT(I,M)*FAREROT(I,M)
-                PCLCROW(I)=PCLCROW(I)+PCLCROT(I,M)*FAREROT(I,M)
-                PCPNROW(I)=PCPNROW(I)+PCPNROT(I,M)*FAREROT(I,M)
-                PCPGROW(I)=PCPGROW(I)+PCPGROT(I,M)*FAREROT(I,M)
-                QFGROW(I)=QFGROW(I)+QFGROT(I,M)*FAREROT(I,M)
-                QFNROW(I)=QFNROW(I)+QFNROT(I,M)*FAREROT(I,M)
-                QFCLROW(I)=QFCLROW(I)+QFCLROT(I,M)*FAREROT(I,M)
-                QFCFROW(I)=QFCFROW(I)+QFCFROT(I,M)*FAREROT(I,M)
-                ROFROW(I)=ROFROW(I)+ROFROT(I,M)*FAREROT(I,M)
-                ROFOROW(I)=ROFOROW(I)+ROFOROT(I,M)*FAREROT(I,M)
-                ROFSROW(I)=ROFSROW(I)+ROFSROT(I,M)*FAREROT(I,M)
-                ROFBROW(I)=ROFBROW(I)+ROFBROT(I,M)*FAREROT(I,M)
-                ROFCROW(I)=ROFCROW(I)+ROFCROT(I,M)*FAREROT(I,M)
-                ROFNROW(I)=ROFNROW(I)+ROFNROT(I,M)*FAREROT(I,M)
-                ROVGROW(I)=ROVGROW(I)+ROVGROT(I,M)*FAREROT(I,M)
-                WTRCROW(I)=WTRCROW(I)+WTRCROT(I,M)*FAREROT(I,M)
-                WTRSROW(I)=WTRSROW(I)+WTRSROT(I,M)*FAREROT(I,M)
-                WTRGROW(I)=WTRGROW(I)+WTRGROT(I,M)*FAREROT(I,M)
-                DRROW(I)=DRROW(I)+DRROT(I,M)*FAREROT(I,M)
+                CDHROW(I) = CDHROW(I)+CDHROT(I,M)*FAREROT(I,M)
+                CDMROW(I) = CDMROW(I)+CDMROT(I,M)*FAREROT(I,M)
+                HFSROW(I) = HFSROW(I)+HFSROT(I,M)*FAREROT(I,M)
+                TFXROW(I) = TFXROW(I)+TFXROT(I,M)*FAREROT(I,M)
+                QEVPROW(I)= QEVPROW(I)+QEVPROT(I,M)*FAREROT(I,M)
+                QFSROW(I) = QFSROW(I)+QFSROT(I,M)*FAREROT(I,M)
+                QFXROW(I) = QFXROW(I)+QFXROT(I,M)*FAREROT(I,M)
+                PETROW(I) = PETROW(I)+PETROT(I,M)*FAREROT(I,M)
+                RHOSROW(I)= RHOSROW(I)+RHOSROT(I,M)*FAREROT(I,M)
+                GAROW(I)  = GAROW(I)+GAROT(I,M)*FAREROT(I,M)
+                EFROW(I)  = EFROW(I)+EFROT(I,M)*FAREROT(I,M)
+                GTROW(I)  = GTROW(I)+GTROT(I,M)*FAREROT(I,M)
+                QGROW(I)  = QGROW(I)+QGROT(I,M)*FAREROT(I,M)
+                ALVSROW(I)= ALVSROW(I)+ALVSROT(I,M)*FAREROT(I,M)
+                ALIRROW(I)= ALIRROW(I)+ALIRROT(I,M)*FAREROT(I,M)
+                SFCTROW(I)= SFCTROW(I)+SFCTROT(I,M)*FAREROT(I,M)
+                SFCUROW(I)= SFCUROW(I)+SFCUROT(I,M)*FAREROT(I,M)
+                SFCVROW(I)= SFCVROW(I)+SFCVROT(I,M)*FAREROT(I,M)
+                SFCQROW(I)= SFCQROW(I)+SFCQROT(I,M)*FAREROT(I,M)
+                SFRHROW(I)= SFRHROW(I)+SFRHROT(I,M)*FAREROT(I,M)
+                FSNOROW(I)= FSNOROW(I)+FSNOROT(I,M)*FAREROT(I,M)
+                FSGVROW(I)= FSGVROW(I)+FSGVROT(I,M)*FAREROT(I,M)
+                FSGSROW(I)= FSGSROW(I)+FSGSROT(I,M)*FAREROT(I,M)
+                FSGGROW(I)= FSGGROW(I)+FSGGROT(I,M)*FAREROT(I,M)
+                FLGVROW(I)= FLGVROW(I)+FLGVROT(I,M)*FAREROT(I,M)
+                FLGSROW(I)= FLGSROW(I)+FLGSROT(I,M)*FAREROT(I,M)
+                FLGGROW(I)= FLGGROW(I)+FLGGROT(I,M)*FAREROT(I,M)
+                HFSCROW(I)= HFSCROW(I)+HFSCROT(I,M)*FAREROT(I,M)
+                HFSSROW(I)= HFSSROW(I)+HFSSROT(I,M)*FAREROT(I,M)
+                HFSGROW(I)= HFSGROW(I)+HFSGROT(I,M)*FAREROT(I,M)
+                HEVCROW(I)= HEVCROW(I)+HEVCROT(I,M)*FAREROT(I,M)
+                HEVSROW(I)= HEVSROW(I)+HEVSROT(I,M)*FAREROT(I,M)
+                HEVGROW(I)= HEVGROW(I)+HEVGROT(I,M)*FAREROT(I,M)
+                HMFCROW(I)= HMFCROW(I)+HMFCROT(I,M)*FAREROT(I,M)
+                HMFNROW(I)= HMFNROW(I)+HMFNROT(I,M)*FAREROT(I,M)
+                HTCCROW(I)= HTCCROW(I)+HTCCROT(I,M)*FAREROT(I,M)
+                HTCSROW(I)= HTCSROW(I)+HTCSROT(I,M)*FAREROT(I,M)
+                PCFCROW(I)= PCFCROW(I)+PCFCROT(I,M)*FAREROT(I,M)
+                PCLCROW(I)= PCLCROW(I)+PCLCROT(I,M)*FAREROT(I,M)
+                PCPNROW(I)= PCPNROW(I)+PCPNROT(I,M)*FAREROT(I,M)
+                PCPGROW(I)= PCPGROW(I)+PCPGROT(I,M)*FAREROT(I,M)
+                QFGROW(I) = QFGROW(I)+QFGROT(I,M)*FAREROT(I,M)
+                QFNROW(I) = QFNROW(I)+QFNROT(I,M)*FAREROT(I,M)
+                QFCLROW(I)= QFCLROW(I)+QFCLROT(I,M)*FAREROT(I,M)
+                QFCFROW(I)= QFCFROW(I)+QFCFROT(I,M)*FAREROT(I,M)
+                ROFROW(I) = ROFROW(I)+ROFROT(I,M)*FAREROT(I,M)
+                ROFOROW(I)= ROFOROW(I)+ROFOROT(I,M)*FAREROT(I,M)
+                ROFSROW(I)= ROFSROW(I)+ROFSROT(I,M)*FAREROT(I,M)
+                ROFBROW(I)= ROFBROW(I)+ROFBROT(I,M)*FAREROT(I,M)
+                ROFCROW(I)= ROFCROW(I)+ROFCROT(I,M)*FAREROT(I,M)
+                ROFNROW(I)= ROFNROW(I)+ROFNROT(I,M)*FAREROT(I,M)
+                ROVGROW(I)= ROVGROW(I)+ROVGROT(I,M)*FAREROT(I,M)
+                WTRCROW(I)= WTRCROW(I)+WTRCROT(I,M)*FAREROT(I,M)
+                WTRSROW(I)= WTRSROW(I)+WTRSROT(I,M)*FAREROT(I,M)
+                WTRGROW(I)= WTRGROW(I)+WTRGROT(I,M)*FAREROT(I,M)
+                DRROW(I)  = DRROW(I)+DRROT(I,M)*FAREROT(I,M)
                 !wtableROW(I)=wtableROW(I)+wtableROT(I,M)*FAREROT(I,M)  !FLAG
-                ILMOROW(I)=ILMOROW(I)+ILMOROT(I,M)*FAREROT(I,M)
-                UEROW(I)=UEROW(I)+UEROT(I,M)*FAREROT(I,M)
-                HBLROW(I)=HBLROW(I)+HBLROT(I,M)*FAREROT(I,M)
+                ILMOROW(I)= ILMOROW(I)+ILMOROT(I,M)*FAREROT(I,M)
+                UEROW(I)  = UEROW(I)+UEROT(I,M)*FAREROT(I,M)
+                HBLROW(I) = HBLROW(I)+HBLROT(I,M)*FAREROT(I,M)
                 DO 550 J=1,IGND
-                    HMFGROW(I,J)=HMFGROW(I,J)+HMFGROT(I,M,J)*FAREROT(I,M)
-                    HTCROW(I,J)=HTCROW(I,J)+HTCROT(I,M,J)*FAREROT(I,M)
-                    QFCROW(I,J)=QFCROW(I,J)+QFCROT(I,M,J)*FAREROT(I,M)
-                    GFLXROW(I,J)=GFLXROW(I,J)+GFLXROT(I,M,J)*FAREROT(I,M)
-                    TBARROW(i,j)=TBARROW(i,j) + TBARROT(i,m,j)*FAREROT(i,m)
-                    THLQROW(i,j)=THLQROW(i,j) + THLQROT(i,m,j)*FAREROT(i,m)
-                    THICROW(i,j)=THICROW(i,j) + THICROT(i,m,j)*FAREROT(i,m)
+                    HMFGROW(I,J)= HMFGROW(I,J)+HMFGROT(I,M,J)*FAREROT(I,M)
+                    HTCROW(I,J) = HTCROW(I,J)+HTCROT(I,M,J)*FAREROT(I,M)
+                    QFCROW(I,J) = QFCROW(I,J)+QFCROT(I,M,J)*FAREROT(I,M)
+                    GFLXROW(I,J)= GFLXROW(I,J)+GFLXROT(I,M,J)*FAREROT(I,M)
+                    TBARROW(i,j)= TBARROW(i,j) + TBARROT(i,m,j)*FAREROT(i,m)
+                    THLQROW(i,j)= THLQROW(i,j) + THLQROT(i,m,j)*FAREROT(i,m)
+                    THICROW(i,j)= THICROW(i,j) + THICROT(i,m,j)*FAREROT(i,m)
 550            CONTINUE
 575         CONTINUE
 600     CONTINUE
@@ -736,8 +736,8 @@ contains
     subroutine class_daily_aw(lonLocalIndex,latLocalIndex,iday,nltest,nmtest,sbc,delt,ncount,nday,lastDOY,realyr)
 
         use class_statevars, only : class_rot,resetAccVars
-        use ctem_params, only : ignd
-        use outputManager, only : writeOutput1D,refyr
+        use ctem_params,     only : ignd
+        use outputManager,   only : writeOutput1D,refyr
 
         implicit none
 
@@ -746,8 +746,8 @@ contains
         integer, intent(in) :: iday
         integer, intent(in) :: nltest
         integer, intent(in) :: nmtest
-        real, intent(in) :: sbc
-        real, intent(in) :: delt
+        real,    intent(in) :: sbc
+        real,    intent(in) :: delt
         integer, intent(in) :: ncount
         integer, intent(in) :: nday
         integer, intent(in) :: lastDOY
@@ -794,8 +794,8 @@ contains
         real, allocatable, dimension(:,:) :: QAACC_M
 
         ! pointers
-        integer, pointer, dimension(:) :: altotcntr_d   !<Used to count the number of time steps with the sun above the horizon
-        real, pointer, dimension(:,:) :: FAREROT !<Fractional coverage of mosaic tile on modelled area
+        integer, pointer, dimension(:) :: altotcntr_d   !< Used to count the number of time steps with the sun above the horizon
+        real, pointer, dimension(:,:) :: FAREROT        !< Fractional coverage of mosaic tile on modelled area
         real, pointer, dimension(:,:) :: FSGVROT        !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
         real, pointer, dimension(:,:) :: FSGGROT        !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
         real, pointer, dimension(:,:) :: FSGSROT        !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
@@ -855,36 +855,36 @@ contains
         real, pointer, dimension(:,:) :: FLUTACC_M      !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated)
         real, pointer, dimension(:,:) :: TAACC_M        !< Air temperature at reference height [K] (accumulated)
 
-        FSSROW => class_rot%FSSROW
+        FSSROW  => class_rot%FSSROW
         PREROW  => class_rot%PREROW
         FSVHROW => class_rot%FSVHROW
         FSIHROW => class_rot%FSIHROW
-        FDLROW => class_rot%FDLROW
-        TAROW  => class_rot%TAROW
-        TBARROT=> class_rot%TBARROT
-        THICROT=> class_rot%THICROT
-        THLQROT=> class_rot%THLQROT
-        SNOROT => class_rot%SNOROT
-        HFSROT => class_rot%HFSROT
+        FDLROW  => class_rot%FDLROW
+        TAROW   => class_rot%TAROW
+        TBARROT => class_rot%TBARROT
+        THICROT => class_rot%THICROT
+        THLQROT => class_rot%THLQROT
+        SNOROT  => class_rot%SNOROT
+        HFSROT  => class_rot%HFSROT
         QEVPROT => class_rot%QEVPROT
-        QFSROT => class_rot%QFSROT
-        GTROT => class_rot%GTROT
+        QFSROT  => class_rot%QFSROT
+        GTROT   => class_rot%GTROT
         ALIRROT => class_rot%ALIRROT
         ALVSROT => class_rot%ALVSROT
         FSGGROT => class_rot%FSGGROT
         FSGSROT => class_rot%FSGSROT
         FSGVROT => class_rot%FSGVROT
         HMFNROT => class_rot%HMFNROT
-        ROFROT => class_rot%ROFROT
-        GROROT => class_rot%GROROT
+        ROFROT  => class_rot%ROFROT
+        GROROT  => class_rot%GROROT
         ROFOROT => class_rot%ROFOROT
         RHOSROT => class_rot%RHOSROT
-        TSNOROT=> class_rot%TSNOROT
+        TSNOROT => class_rot%TSNOROT
         WSNOROT => class_rot%WSNOROT
-        TCANROT=> class_rot%TCANROT
+        TCANROT => class_rot%TCANROT
         RCANROT => class_rot%RCANROT
         SCANROT => class_rot%SCANROT
-        FAREROT=> class_rot%FAREROT
+        FAREROT => class_rot%FAREROT
         PREACC_M  => class_rot%PREACC_M
         GTACC_M   => class_rot%GTACC_M
         QEVPACC_M => class_rot%QEVPACC_M
@@ -902,7 +902,7 @@ contains
         RHOSACC_M => class_rot%RHOSACC_M
         TSNOACC_M => class_rot%TSNOACC_M
         WSNOACC_M => class_rot%WSNOACC_M
-!         SNOARE_M => class_rot%SNOARE_M
+!       SNOARE_M  => class_rot%SNOARE_M
         TCANACC_M => class_rot%TCANACC_M
         RCANACC_M => class_rot%RCANACC_M
         SCANACC_M => class_rot%SCANACC_M
@@ -910,12 +910,12 @@ contains
         FSINACC_M => class_rot%FSINACC_M
         FLINACC_M => class_rot%FLINACC_M
         TAACC_M   => class_rot%TAACC_M
-!         UVACC_M  => class_rot%UVACC_M
-!         PRESACC_M => class_rot%PRESACC_M
-!         QAACC_M  => class_rot%QAACC_M
-         ALTOTACC_M => class_rot%ALTOTACC_M
-        EVAPACC_M   => class_rot%EVAPACC_M
-        FLUTACC_M   => class_rot%FLUTACC_M
+!       UVACC_M   => class_rot%UVACC_M
+!       PRESACC_M => class_rot%PRESACC_M
+!       QAACC_M   => class_rot%QAACC_M
+        ALTOTACC_M=> class_rot%ALTOTACC_M
+        EVAPACC_M => class_rot%EVAPACC_M
+        FLUTACC_M => class_rot%FLUTACC_M
         altotcntr_d => class_rot%altotcntr_d
 
         ! Accumulate output data for diurnally averaged fields. Both grid mean and mosaic mean
@@ -928,94 +928,94 @@ contains
                     if (i == 1) altotcntr_d(i)=altotcntr_d(i) + 1 !only count once per gridcell, not per tile
                 end if
 
-                PREACC_M(I,M)=PREACC_M(I,M)+PREROW(I)*DELT
-                GTACC_M(I,M)=GTACC_M(I,M)+GTROT(I,M)
-                QEVPACC_M(I,M)=QEVPACC_M(I,M)+QEVPROT(I,M)
-                EVAPACC_M(I,M)=EVAPACC_M(I,M)+QFSROT(I,M)*DELT
-                HFSACC_M(I,M)=HFSACC_M(I,M)+HFSROT(I,M)
-                HMFNACC_M(I,M)=HMFNACC_M(I,M)+HMFNROT(I,M)
-                ROFACC_M(I,M)=ROFACC_M(I,M)+ROFROT(I,M)*DELT
-                OVRACC_M(I,M)=OVRACC_M(I,M)+ROFOROT(I,M)*DELT
+                PREACC_M(I,M) = PREACC_M(I,M)+PREROW(I)*DELT
+                GTACC_M(I,M)  = GTACC_M(I,M)+GTROT(I,M)
+                QEVPACC_M(I,M)= QEVPACC_M(I,M)+QEVPROT(I,M)
+                EVAPACC_M(I,M)= EVAPACC_M(I,M)+QFSROT(I,M)*DELT
+                HFSACC_M(I,M) = HFSACC_M(I,M)+HFSROT(I,M)
+                HMFNACC_M(I,M)= HMFNACC_M(I,M)+HMFNROT(I,M)
+                ROFACC_M(I,M) = ROFACC_M(I,M)+ROFROT(I,M)*DELT
+                OVRACC_M(I,M) = OVRACC_M(I,M)+ROFOROT(I,M)*DELT
                 !WTBLACC_M(I,M)=WTBLACC_M(I,M)+wtableROT(I,M)  !FLAG fix!
                 do J=1,IGND
-                    TBARACC_M(I,M,J)=TBARACC_M(I,M,J)+TBARROT(I,M,J)
-                    THLQACC_M(I,M,J)=THLQACC_M(I,M,J)+THLQROT(I,M,J)
-                    THICACC_M(I,M,J)=THICACC_M(I,M,J)+THICROT(I,M,J)
+                    TBARACC_M(I,M,J)= TBARACC_M(I,M,J)+TBARROT(I,M,J)
+                    THLQACC_M(I,M,J)= THLQACC_M(I,M,J)+THLQROT(I,M,J)
+                    THICACC_M(I,M,J)= THICACC_M(I,M,J)+THICROT(I,M,J)
                 end do
-                ALVSACC_M(I,M)=ALVSACC_M(I,M)+ALVSROT(I,M)*FSVHROW(I)
-                ALIRACC_M(I,M)=ALIRACC_M(I,M)+ALIRROT(I,M)*FSIHROW(I)
+                ALVSACC_M(I,M)= ALVSACC_M(I,M)+ALVSROT(I,M)*FSVHROW(I)
+                ALIRACC_M(I,M)= ALIRACC_M(I,M)+ALIRROT(I,M)*FSIHROW(I)
                 IF(SNOROT(I,M).GT.0.0) THEN
-                    RHOSACC_M(I,M)=RHOSACC_M(I,M)+RHOSROT(I,M)
-                    TSNOACC_M(I,M)=TSNOACC_M(I,M)+TSNOROT(I,M)
-                    WSNOACC_M(I,M)=WSNOACC_M(I,M)+WSNOROT(I,M)
-!                     SNOARE_M(I,M) = SNOARE_M(I,M) + 1.0 !FLAG What is this??
+                    RHOSACC_M(I,M)= RHOSACC_M(I,M)+RHOSROT(I,M)
+                    TSNOACC_M(I,M)= TSNOACC_M(I,M)+TSNOROT(I,M)
+                    WSNOACC_M(I,M)= WSNOACC_M(I,M)+WSNOROT(I,M)
+!                   SNOARE_M(I,M) = SNOARE_M(I,M) + 1.0 !FLAG What is this??
                 ENDIF
                 IF(TCANROT(I,M).GT.0.5) THEN
                     TCANACC_M(I,M)=TCANACC_M(I,M)+TCANROT(I,M)
 !                 ! CANARE(I)=CANARE(I)+FAREROT(I,M) !FLAG What is this??
                 ENDIF
-                SNOACC_M(I,M)=SNOACC_M(I,M)+SNOROT(I,M)
-                RCANACC_M(I,M)=RCANACC_M(I,M)+RCANROT(I,M)
-                SCANACC_M(I,M)=SCANACC_M(I,M)+SCANROT(I,M)
-                GROACC_M(I,M)=GROACC_M(I,M)+GROROT(I,M)
-                FSINACC_M(I,M)=FSINACC_M(I,M)+FSSROW(I)  !not per tile
-                FLINACC_M(I,M)=FLINACC_M(I,M)+FDLROW(I)  !not per tile
-                FLUTACC_M(I,M)=FLUTACC_M(I,M)+SBC*GTROT(I,M)**4
-                TAACC_M(I,M)=TAACC_M(I,M)+TAROW(I)  !not per tile
-!                UVACC_M(I,M)=UVACC_M(I,M)+UVROW(I)  !not per tile
-!                 PRESACC_M(I,M)=PRESACC_M(I,M)+PRESROW(I)
-!                 QAACC_M(I,M)=QAACC_M(I,M)+QAROW(I)
+                SNOACC_M(I,M) = SNOACC_M(I,M)+SNOROT(I,M)
+                RCANACC_M(I,M)= RCANACC_M(I,M)+RCANROT(I,M)
+                SCANACC_M(I,M)= SCANACC_M(I,M)+SCANROT(I,M)
+                GROACC_M(I,M) = GROACC_M(I,M)+GROROT(I,M)
+                FSINACC_M(I,M)= FSINACC_M(I,M)+FSSROW(I)  !not per tile
+                FLINACC_M(I,M)= FLINACC_M(I,M)+FDLROW(I)  !not per tile
+                FLUTACC_M(I,M)= FLUTACC_M(I,M)+SBC*GTROT(I,M)**4
+                TAACC_M(I,M)  = TAACC_M(I,M)+TAROW(I)  !not per tile
+!               UVACC_M(I,M)  = UVACC_M(I,M)+UVROW(I)  !not per tile
+!               PRESACC_M(I,M)= PRESACC_M(I,M)+PRESROW(I)
+!               QAACC_M(I,M)  = QAACC_M(I,M)+QAROW(I)
 50                 CONTINUE
 75             CONTINUE
 !
         IF(NCOUNT.EQ.NDAY) THEN
 
             allocate(ALIRACC(nltest),ALVSACC(nltest),EVAPACC(nltest),FLINACC(nltest), &
-                FLUTACC(nltest),FSINACC(nltest),GROACC(nltest),GTACC(nltest), &
-                HFSACC(nltest),HMFNACC(nltest),OVRACC(nltest),PREACC(nltest), &
-                PRESACC(nltest),QAACC(nltest),QEVPACC(nltest),RCANACC(nltest), &
-                RHOSACC(nltest),ROFACC(nltest),SCANACC(nltest),SNOACC(nltest), &
-                TAACC(nltest),TCANACC(nltest),TSNOACC(nltest),UVACC(nltest), &
+                FLUTACC(nltest),FSINACC(nltest),GROACC(nltest),GTACC(nltest),         &
+                HFSACC(nltest),HMFNACC(nltest),OVRACC(nltest),PREACC(nltest),         &
+                PRESACC(nltest),QAACC(nltest),QEVPACC(nltest),RCANACC(nltest),        &
+                RHOSACC(nltest),ROFACC(nltest),SCANACC(nltest),SNOACC(nltest),        &
+                TAACC(nltest),TCANACC(nltest),TSNOACC(nltest),UVACC(nltest),          &
                 WSNOACC(nltest),WTBLACC(nltest),ALTOTACC(nltest),TBARACC(nltest,ignd),&
                 THLQACC(nltest,ignd),THICACC(nltest,ignd))
-                ! SNOARE_M,UVACC_M,PRESACC_M,QAACC_M
+                !SNOARE_M,UVACC_M,PRESACC_M,QAACC_M
 
             DO I=1,NLTEST
                 DO M=1,NMTEST
-                    PREACC(I)=PREACC(I)+PREACC_M(I,M)*FAREROT(I,M)
-                    GTACC(I)=GTACC(I)+GTACC_M(I,M)*FAREROT(I,M)
-                    QEVPACC(I)=QEVPACC(I)+QEVPACC_M(I,M)*FAREROT(I,M)
-                    EVAPACC(I)=EVAPACC(I)+EVAPACC_M(I,M)*FAREROT(I,M)
-                    HFSACC(I)=HFSACC(I)+HFSACC_M(I,M)*FAREROT(I,M)
-                    HMFNACC(I)=HMFNACC(I)+HMFNACC_M(I,M)*FAREROT(I,M)
-                    ROFACC(I)=ROFACC(I)+ROFACC_M(I,M)*FAREROT(I,M)
-                    OVRACC(I)=OVRACC(I)+OVRACC_M(I,M)*FAREROT(I,M)
-                    WTBLACC(I)=WTBLACC(I)+WTBLACC_M(I,M)*FAREROT(I,M)
-                    ALTOTACC(I)=ALTOTACC(I) + ALTOTACC_M(I,M)*FAREROT(I,M)
+                    PREACC(I)  = PREACC(I)+PREACC_M(I,M)*FAREROT(I,M)
+                    GTACC(I)   = GTACC(I)+GTACC_M(I,M)*FAREROT(I,M)
+                    QEVPACC(I) = QEVPACC(I)+QEVPACC_M(I,M)*FAREROT(I,M)
+                    EVAPACC(I) = EVAPACC(I)+EVAPACC_M(I,M)*FAREROT(I,M)
+                    HFSACC(I)  = HFSACC(I)+HFSACC_M(I,M)*FAREROT(I,M)
+                    HMFNACC(I) = HMFNACC(I)+HMFNACC_M(I,M)*FAREROT(I,M)
+                    ROFACC(I)  = ROFACC(I)+ROFACC_M(I,M)*FAREROT(I,M)
+                    OVRACC(I)  = OVRACC(I)+OVRACC_M(I,M)*FAREROT(I,M)
+                    WTBLACC(I) = WTBLACC(I)+WTBLACC_M(I,M)*FAREROT(I,M)
+                    ALTOTACC(I)= ALTOTACC(I) + ALTOTACC_M(I,M)*FAREROT(I,M)
                     DO J=1,IGND
-                        TBARACC(I,J)=TBARACC(I,J)+TBARACC_M(I,M,J)*FAREROT(I,M)
-                        THLQACC(I,J)=THLQACC(I,J)+THLQACC_M(I,M,J)*FAREROT(I,M)
-                        THICACC(I,J)=THICACC(I,J)+THICACC_M(I,M,J)*FAREROT(I,M)
+                        TBARACC(I,J)= TBARACC(I,J)+TBARACC_M(I,M,J)*FAREROT(I,M)
+                        THLQACC(I,J)= THLQACC(I,J)+THLQACC_M(I,M,J)*FAREROT(I,M)
+                        THICACC(I,J)= THICACC(I,J)+THICACC_M(I,M,J)*FAREROT(I,M)
                     end do
-                    ALVSACC(I)=ALVSACC(I)+ALVSACC_M(I,M)*FAREROT(I,M)
-                    ALIRACC(I)=ALIRACC(I)+ALIRACC_M(I,M)*FAREROT(I,M)
-                    RHOSACC(I)=RHOSACC(I)+RHOSACC_M(I,M)*FAREROT(I,M)
-                    TSNOACC(I)=TSNOACC(I)+TSNOACC_M(I,M)*FAREROT(I,M)
-                    WSNOACC(I)=WSNOACC(I)+WSNOACC_M(I,M)*FAREROT(I,M)
-                    !SNOARE(I)=SNOARE(I)+FAREROT(I,M)
-                    TCANACC(I)=TCANACC(I)+TCANACC_M(I,M)*FAREROT(I,M)
-                    !CANARE(I)=CANARE(I)+FAREROT(I,M)
-                    SNOACC(I)=SNOACC(I)+SNOACC_M(I,M)*FAREROT(I,M)
-                    RCANACC(I)=RCANACC(I)+RCANACC_M(I,M)*FAREROT(I,M)
-                    SCANACC(I)=SCANACC(I)+SCANACC_M(I,M)*FAREROT(I,M)
-                    GROACC(I)=GROACC(I)+GROACC_M(I,M)*FAREROT(I,M)
-                    FSINACC(I)=FSINACC(I)+FSINACC_M(I,M)*FAREROT(I,M)
-                    FLINACC(I)=FLINACC(I)+FLINACC_M(I,M)*FAREROT(I,M)
-                    FLUTACC(I)=FLUTACC(I)+FLUTACC_M(I,M)*FAREROT(I,M)
-                    TAACC(I)=TAACC(I)+TAACC_M(I,M)*FAREROT(I,M)
-                    !UVACC(I)=UVACC(I)+UVACC_M(I)*FAREROT(I,M)
-                    !PRESACC(I)=PRESACC(I)+PRESROW(I)*FAREROT(I,M)
-                    !QAACC(I)=QAACC(I)+QAROW(I)*FAREROT(I,M)
+                    ALVSACC(I) = ALVSACC(I)+ALVSACC_M(I,M)*FAREROT(I,M)
+                    ALIRACC(I) = ALIRACC(I)+ALIRACC_M(I,M)*FAREROT(I,M)
+                    RHOSACC(I) = RHOSACC(I)+RHOSACC_M(I,M)*FAREROT(I,M)
+                    TSNOACC(I) = TSNOACC(I)+TSNOACC_M(I,M)*FAREROT(I,M)
+                    WSNOACC(I) = WSNOACC(I)+WSNOACC_M(I,M)*FAREROT(I,M)
+                    !SNOARE(I) = SNOARE(I)+FAREROT(I,M)
+                    TCANACC(I) = TCANACC(I)+TCANACC_M(I,M)*FAREROT(I,M)
+                    !CANARE(I) = CANARE(I)+FAREROT(I,M)
+                    SNOACC(I)  = SNOACC(I)+SNOACC_M(I,M)*FAREROT(I,M)
+                    RCANACC(I) = RCANACC(I)+RCANACC_M(I,M)*FAREROT(I,M)
+                    SCANACC(I) = SCANACC(I)+SCANACC_M(I,M)*FAREROT(I,M)
+                    GROACC(I)  = GROACC(I)+GROACC_M(I,M)*FAREROT(I,M)
+                    FSINACC(I) = FSINACC(I)+FSINACC_M(I,M)*FAREROT(I,M)
+                    FLINACC(I) = FLINACC(I)+FLINACC_M(I,M)*FAREROT(I,M)
+                    FLUTACC(I) = FLUTACC(I)+FLUTACC_M(I,M)*FAREROT(I,M)
+                    TAACC(I)   = TAACC(I)+TAACC_M(I,M)*FAREROT(I,M)
+                    !UVACC(I)  = UVACC(I)+UVACC_M(I)*FAREROT(I,M)
+                    !PRESACC(I)= PRESACC(I)+PRESROW(I)*FAREROT(I,M)
+                    !QAACC(I)  = QAACC(I)+QAROW(I)*FAREROT(I,M)
                 end do
             end do
 
@@ -1038,7 +1038,7 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'qh_d'     ,timeStamp,'hfss', [HFSACC(I)/REAL(NDAY)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'qe_d'     ,timeStamp,'hfls', [QEVPACC(I)/REAL(NDAY)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'snm_d' ,timeStamp,'snm', [HMFNACC(I)])
-!                 !                 BEG=FSSTAR+FLSTAR-QH-QE
+!               BEG=FSSTAR+FLSTAR-QH-QE
 
 ! Below are obviously not daily ones but I copy in as a reminder of what likely will be put out daily.
 ! after these writeOutput1D statements is the listed daily file variables. It would be good to do those again
@@ -1355,8 +1355,8 @@ contains
                                 ACTLYR,FTABLE,lastDOY)
                            
         use class_statevars, only : class_out,resetclassmon,class_rot
-        use ctem_params, only : nmon, monthend, nmos, ignd
-        use outputManager, only : writeOutput1D,refyr
+        use ctem_params,     only : nmon, monthend, nmos, ignd
+        use outputManager,   only : writeOutput1D,refyr
 
         implicit none
 
@@ -1369,9 +1369,9 @@ contains
         integer, intent(in) :: lastDOY
         integer, intent(in) :: nltest
         integer, intent(in) :: nmtest
-        real, intent(in) :: SBC  !CLASS common block items,
-        real, intent(in) :: DELT !CLASS common block items,
-        real, intent(in) :: TFREZ !CLASS common block items,
+        real,    intent(in) :: SBC   !CLASS common block items,
+        real,    intent(in) :: DELT  !CLASS common block items,
+        real,    intent(in) :: TFREZ !CLASS common block items,
         real, dimension(:,:), intent(in) :: ACTLYR          ! Active layer depth (m)  !FLAG why arguments?
         real, dimension(:,:), intent(in) :: FTABLE          ! Depth to frozen water table (m)  !FLAG why arguments?
 
@@ -1475,73 +1475,74 @@ contains
         FSIHROW         => class_rot%FSIHROW
         TAROW           => class_rot%TAROW
         PREROW          => class_rot%PREROW
-        ALVSACC_MO        => class_out%ALVSACC_MO
-        ALIRACC_MO        => class_out%ALIRACC_MO
-        FLUTACC_MO        => class_out%FLUTACC_MO
-        FSINACC_MO        => class_out%FSINACC_MO
-        FLINACC_MO        => class_out%FLINACC_MO
-        HFSACC_MO         => class_out%HFSACC_MO
-        QEVPACC_MO        => class_out%QEVPACC_MO
-        SNOACC_MO         => class_out%SNOACC_MO
-        WSNOACC_MO        => class_out%WSNOACC_MO
-        ROFACC_MO         => class_out%ROFACC_MO
-        PREACC_MO         => class_out%PREACC_MO
-        EVAPACC_MO        => class_out%EVAPACC_MO
-        TRANSPACC_MO      => class_out%TRANSPACC_MO
-        TAACC_MO          => class_out%TAACC_MO
-        TBARACC_MO        => class_out%TBARACC_MO
-        THLQACC_MO        => class_out%THLQACC_MO
-        THICACC_MO        => class_out%THICACC_MO
-        ACTLYR_MO         => class_out%ACTLYR_MO
-        FTABLE_MO         => class_out%FTABLE_MO
-        ACTLYR_MIN_MO     => class_out%ACTLYR_MIN_MO
-        FTABLE_MIN_MO     => class_out%FTABLE_MIN_MO
-        ACTLYR_MAX_MO     => class_out%ACTLYR_MAX_MO
-        FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO
-        GROUNDEVAP        => class_out%GROUNDEVAP
-        CANOPYEVAP        => class_out%CANOPYEVAP
-        ALTOTACC_MO       => class_out%ALTOTACC_MO
-        altotcntr_m       => class_out%altotcntr_m
+
+        ALVSACC_MO      => class_out%ALVSACC_MO
+        ALIRACC_MO      => class_out%ALIRACC_MO
+        FLUTACC_MO      => class_out%FLUTACC_MO
+        FSINACC_MO      => class_out%FSINACC_MO
+        FLINACC_MO      => class_out%FLINACC_MO
+        HFSACC_MO       => class_out%HFSACC_MO
+        QEVPACC_MO      => class_out%QEVPACC_MO
+        SNOACC_MO       => class_out%SNOACC_MO
+        WSNOACC_MO      => class_out%WSNOACC_MO
+        ROFACC_MO       => class_out%ROFACC_MO
+        PREACC_MO       => class_out%PREACC_MO
+        EVAPACC_MO      => class_out%EVAPACC_MO
+        TRANSPACC_MO    => class_out%TRANSPACC_MO
+        TAACC_MO        => class_out%TAACC_MO
+        TBARACC_MO      => class_out%TBARACC_MO
+        THLQACC_MO      => class_out%THLQACC_MO
+        THICACC_MO      => class_out%THICACC_MO
+        ACTLYR_MO       => class_out%ACTLYR_MO
+        FTABLE_MO       => class_out%FTABLE_MO
+        ACTLYR_MIN_MO   => class_out%ACTLYR_MIN_MO
+        FTABLE_MIN_MO   => class_out%FTABLE_MIN_MO
+        ACTLYR_MAX_MO   => class_out%ACTLYR_MAX_MO
+        FTABLE_MAX_MO   => class_out%FTABLE_MAX_MO
+        GROUNDEVAP      => class_out%GROUNDEVAP
+        CANOPYEVAP      => class_out%CANOPYEVAP
+        ALTOTACC_MO     => class_out%ALTOTACC_MO
+        altotcntr_m     => class_out%altotcntr_m
 
         ! ------------
 
         !> Accumulate output data for monthly averaged fields for class grid-mean.
         !> for both parallel mode and stand alone mode
 
-        FSSTAR_MO   =0.0
-        FLSTAR_MO   =0.0
-        QH_MO       =0.0
-        QE_MO       =0.0
-        ACTLYR_tmp  =0.0
-        FTABLE_tmp  =0.0
+        FSSTAR_MO   = 0.0
+        FLSTAR_MO   = 0.0
+        QH_MO       = 0.0
+        QE_MO       = 0.0
+        ACTLYR_tmp  = 0.0
+        FTABLE_tmp  = 0.0
 
         i = 1 ! offline nlat is always 1 so this array position is always 1.
         DO 821 M=1,NMTEST
 
-            ! These are presently not being outputted but the code is kept in place if the need arises.
-            !     ALVSACC_MO(I)=ALVSACC_MO(I)+ALVSROT(I,M)*FAREROT(I,M)*FSVHROW(I)
-            !     ALIRACC_MO(I)=ALIRACC_MO(I)+ALIRROT(I,M)*FAREROT(I,M)*FSIHROW(I)
-            FLUTACC_MO(I)=FLUTACC_MO(I)+SBC*GTROT(I,M)**4*FAREROT(I,M)
-            FSINACC_MO(I)=FSINACC_MO(I)+FSSROW(I)*FAREROT(I,M)
-            FLINACC_MO(I)=FLINACC_MO(I)+FDLROW(I)*FAREROT(I,M)
-            HFSACC_MO(I) =HFSACC_MO(I)+HFSROT(I,M)*FAREROT(I,M)
-            QEVPACC_MO(I)=QEVPACC_MO(I)+QEVPROT(I,M)*FAREROT(I,M)
-            SNOACC_MO(I) =SNOACC_MO(I)+SNOROT(I,M)*FAREROT(I,M)
-            TAACC_MO(I)=TAACC_MO(I)+TAROW(I)*FAREROT(I,M)
-            ACTLYR_MO(I) = ACTLYR_MO(I) + ACTLYR(I,M) * FAREROT(I,M)
-            FTABLE_MO(I) = FTABLE_MO(I) + FTABLE(I,M) * FAREROT(I,M)
-            ACTLYR_tmp(I) = ACTLYR_tmp(I) + ACTLYR(I,M) * FAREROT(I,M)
-            FTABLE_tmp(I) = FTABLE_tmp(I) + FTABLE(I,M) * FAREROT(I,M)
-            GROUNDEVAP(I)=GROUNDEVAP(I)+(QFGROT(I,M)+QFNROT(I,M))*FAREROT(I,M)*DELT !ground evap includes both evap and sublimation from snow
-            CANOPYEVAP(I)=CANOPYEVAP(I)+(QFCLROT(I,M)+QFCFROT(I,M))*FAREROT(I,M)*DELT !canopy evap includes both evap and sublimation
+            !These are presently not being outputted but the code is kept in place if the need arises.
+            !ALVSACC_MO(I)= ALVSACC_MO(I)+ALVSROT(I,M)*FAREROT(I,M)*FSVHROW(I)
+            !ALIRACC_MO(I)= ALIRACC_MO(I)+ALIRROT(I,M)*FAREROT(I,M)*FSIHROW(I)
+            FLUTACC_MO(I) = FLUTACC_MO(I)+SBC*GTROT(I,M)**4*FAREROT(I,M)
+            FSINACC_MO(I) = FSINACC_MO(I)+FSSROW(I)*FAREROT(I,M)
+            FLINACC_MO(I) = FLINACC_MO(I)+FDLROW(I)*FAREROT(I,M)
+            HFSACC_MO(I)  = HFSACC_MO(I) +HFSROT(I,M)*FAREROT(I,M)
+            QEVPACC_MO(I) = QEVPACC_MO(I)+QEVPROT(I,M)*FAREROT(I,M)
+            SNOACC_MO(I)  = SNOACC_MO(I) +SNOROT(I,M)*FAREROT(I,M)
+            TAACC_MO(I)   = TAACC_MO(I)  +TAROW(I)*FAREROT(I,M)
+            ACTLYR_MO(I)  = ACTLYR_MO(I) +ACTLYR(I,M) * FAREROT(I,M)
+            FTABLE_MO(I)  = FTABLE_MO(I) +FTABLE(I,M) * FAREROT(I,M)
+            ACTLYR_tmp(I) = ACTLYR_tmp(I)+ACTLYR(I,M) * FAREROT(I,M)
+            FTABLE_tmp(I) = FTABLE_tmp(I)+FTABLE(I,M) * FAREROT(I,M)
+            GROUNDEVAP(I) = GROUNDEVAP(I)+(QFGROT(I,M)+QFNROT(I,M))*FAREROT(I,M)*DELT !ground evap includes both evap and sublimation from snow
+            CANOPYEVAP(I) = CANOPYEVAP(I)+(QFCLROT(I,M)+QFCFROT(I,M))*FAREROT(I,M)*DELT !canopy evap includes both evap and sublimation
 
             IF(SNOROT(I,M).GT.0.0) THEN
                 WSNOACC_MO(I)=WSNOACC_MO(I)+WSNOROT(I,M)*FAREROT(I,M)
             ENDIF
 
-            ROFACC_MO(I) =ROFACC_MO(I)+ROFROT(I,M)*FAREROT(I,M)*DELT
-            PREACC_MO(I) =PREACC_MO(I)+PREROW(I)*FAREROT(I,M)*DELT
-            EVAPACC_MO(I)=EVAPACC_MO(I)+QFSROT(I,M)*FAREROT(I,M)*DELT
+            ROFACC_MO(I) = ROFACC_MO(I)+ROFROT(I,M)*FAREROT(I,M)*DELT
+            PREACC_MO(I) = PREACC_MO(I)+PREROW(I)*FAREROT(I,M)*DELT
+            EVAPACC_MO(I)= EVAPACC_MO(I)+QFSROT(I,M)*FAREROT(I,M)*DELT
 
             IF(FSSROW(I).GT.0.0) THEN
                 ALTOTACC_MO(I)=ALTOTACC_MO(I) + ( (FSSROW(I)-(FSGVROT(I,M)+FSGSROT(I,M)+FSGGROT(I,M))) &
@@ -1550,10 +1551,10 @@ contains
             ENDIF
 
             DO 823 J=1,IGND
-                TBARACC_MO(I,J)=TBARACC_MO(I,J)+TBARROT(I,M,J)*FAREROT(I,M)
-                THLQACC_MO(I,J)=THLQACC_MO(I,J)+THLQROT(I,M,J)*FAREROT(I,M)
-                THICACC_MO(I,J)=THICACC_MO(I,J)+THICROT(I,M,J)*FAREROT(I,M)
-                TRANSPACC_MO(I)=TRANSPACC_MO(I)+QFCROT(I,M,J)*FAREROT(I,M)*DELT
+                TBARACC_MO(I,J)= TBARACC_MO(I,J)+TBARROT(I,M,J)*FAREROT(I,M)
+                THLQACC_MO(I,J)= THLQACC_MO(I,J)+THLQROT(I,M,J)*FAREROT(I,M)
+                THICACC_MO(I,J)= THICACC_MO(I,J)+THICROT(I,M,J)*FAREROT(I,M)
+                TRANSPACC_MO(I)= TRANSPACC_MO(I)+QFCROT(I,M,J)*FAREROT(I,M)*DELT
 823          CONTINUE
 
 821     CONTINUE
@@ -1587,29 +1588,29 @@ contains
                     ALTOTACC_MO(I) = 0.
                 end if
 
-                FLUTACC_MO(I)=FLUTACC_MO(I)/REAL(NDMONTH)
-                FSINACC_MO(I)=FSINACC_MO(I)/REAL(NDMONTH)
-                FLINACC_MO(I)=FLINACC_MO(I)/REAL(NDMONTH)
-                HFSACC_MO(I) =HFSACC_MO(I)/REAL(NDMONTH)
-                QEVPACC_MO(I)=QEVPACC_MO(I)/REAL(NDMONTH)
-                SNOACC_MO(I) =SNOACC_MO(I)/REAL(NDMONTH)
-                WSNOACC_MO(I)=WSNOACC_MO(I)/REAL(NDMONTH)
-                TAACC_MO(I)=TAACC_MO(I)/REAL(NDMONTH)
+                FLUTACC_MO(I)= FLUTACC_MO(I)/REAL(NDMONTH)
+                FSINACC_MO(I)= FSINACC_MO(I)/REAL(NDMONTH)
+                FLINACC_MO(I)= FLINACC_MO(I)/REAL(NDMONTH)
+                HFSACC_MO(I) = HFSACC_MO(I)/REAL(NDMONTH)
+                QEVPACC_MO(I)= QEVPACC_MO(I)/REAL(NDMONTH)
+                SNOACC_MO(I) = SNOACC_MO(I)/REAL(NDMONTH)
+                WSNOACC_MO(I)= WSNOACC_MO(I)/REAL(NDMONTH)
+                TAACC_MO(I)  = TAACC_MO(I)/REAL(NDMONTH)
 
                 ACTLYR_MO(I) = ACTLYR_MO(I)/REAL(NDMONTH)
                 FTABLE_MO(I) = FTABLE_MO(I)/REAL(NDMONTH)
                 ! The accumulated quantities don't change.
                 !ROFACC_MO,PREACC_MO(I),EVAPACC_MO(I),TRANSPACC_MO(I),GROUNDEVAP,CANOPYEVAP
                 DO J=1,IGND
-                    TBARACC_MO(I,J)=TBARACC_MO(I,J)/REAL(NDMONTH)
-                    THLQACC_MO(I,J)=THLQACC_MO(I,J)/REAL(NDMONTH)
-                    THICACC_MO(I,J)=THICACC_MO(I,J)/REAL(NDMONTH)
+                    TBARACC_MO(I,J)= TBARACC_MO(I,J)/REAL(NDMONTH)
+                    THLQACC_MO(I,J)= THLQACC_MO(I,J)/REAL(NDMONTH)
+                    THICACC_MO(I,J)= THICACC_MO(I,J)/REAL(NDMONTH)
                 ENDDO
 
-                FSSTAR_MO=FSINACC_MO(I)*(1.-ALTOTACC_MO(I))
-                FLSTAR_MO=FLINACC_MO(I)-FLUTACC_MO(I)
-                QH_MO=HFSACC_MO(I)
-                QE_MO=QEVPACC_MO(I)
+                FSSTAR_MO= FSINACC_MO(I)*(1.-ALTOTACC_MO(I))
+                FLSTAR_MO= FLINACC_MO(I)-FLUTACC_MO(I)
+                QH_MO= HFSACC_MO(I)
+                QE_MO= QEVPACC_MO(I)
 
                 if (EVAPACC_MO(I) > 0.) then
                     tovere = TRANSPACC_MO(I)/EVAPACC_MO(I)
@@ -1751,29 +1752,30 @@ contains
         FSIHROW         => class_rot%FSIHROW
         TAROW           => class_rot%TAROW
         PREROW          => class_rot%PREROW
-        ALVSACC_YR        => class_out%ALVSACC_YR
-        ALIRACC_YR        => class_out%ALIRACC_YR
-        FLUTACC_YR        => class_out%FLUTACC_YR
-        FSINACC_YR        => class_out%FSINACC_YR
-        FLINACC_YR        => class_out%FLINACC_YR
-        HFSACC_YR         => class_out%HFSACC_YR
-        QEVPACC_YR        => class_out%QEVPACC_YR
-        ROFACC_YR         => class_out%ROFACC_YR
-        PREACC_YR         => class_out%PREACC_YR
-        EVAPACC_YR        => class_out%EVAPACC_YR
-        TRANSPACC_YR      => class_out%TRANSPACC_YR
-        TAACC_YR          => class_out%TAACC_YR
-        ACTLYR_YR         => class_out%ACTLYR_YR
-        FTABLE_YR         => class_out%FTABLE_YR
-        ALTOTACC_YR       => class_out%ALTOTACC_YR
-        altotcntr_yr      => class_out%altotcntr_yr
+
+        ALVSACC_YR      => class_out%ALVSACC_YR
+        ALIRACC_YR      => class_out%ALIRACC_YR
+        FLUTACC_YR      => class_out%FLUTACC_YR
+        FSINACC_YR      => class_out%FSINACC_YR
+        FLINACC_YR      => class_out%FLINACC_YR
+        HFSACC_YR       => class_out%HFSACC_YR
+        QEVPACC_YR      => class_out%QEVPACC_YR
+        ROFACC_YR       => class_out%ROFACC_YR
+        PREACC_YR       => class_out%PREACC_YR
+        EVAPACC_YR      => class_out%EVAPACC_YR
+        TRANSPACC_YR    => class_out%TRANSPACC_YR
+        TAACC_YR        => class_out%TAACC_YR
+        ACTLYR_YR       => class_out%ACTLYR_YR
+        FTABLE_YR       => class_out%FTABLE_YR
+        ALTOTACC_YR     => class_out%ALTOTACC_YR
+        altotcntr_yr    => class_out%altotcntr_yr
 
         !> Accumulate output data for yearly averaged fields for class grid-mean.
         !> for both parallel mode and stand alone mode
-        FSSTAR_YR   =0.0
-        FLSTAR_YR   =0.0
-        QH_YR       =0.0
-        QE_YR       =0.0
+        FSSTAR_YR   = 0.0
+        FLSTAR_YR   = 0.0
+        QH_YR       = 0.0
+        QE_YR       = 0.0
 
         i = 1 ! offline nlat is always 1 so this array position is always 1.
         DO 828 M=1,NMTEST
@@ -1782,15 +1784,15 @@ contains
             !         ALVSACC_YR(I)=ALVSACC_YR(I)+ALVSROT(I,M)*FAREROT(I,M)*FSVHROW(I)
             !         ALIRACC_YR(I)=ALIRACC_YR(I)+ALIRROT(I,M)*FAREROT(I,M)*FSIHROW(I)
 
-            FLUTACC_YR(I)=FLUTACC_YR(I)+SBC*GTROT(I,M)**4*FAREROT(I,M)
-            FSINACC_YR(I)=FSINACC_YR(I)+FSSROW(I)*FAREROT(I,M)
-            FLINACC_YR(I)=FLINACC_YR(I)+FDLROW(I)*FAREROT(I,M)
-            HFSACC_YR(I) =HFSACC_YR(I)+HFSROT(I,M)*FAREROT(I,M)
-            QEVPACC_YR(I)=QEVPACC_YR(I)+QEVPROT(I,M)*FAREROT(I,M)
-            TAACC_YR(I)=TAACC_YR(I)+TAROW(I)*FAREROT(I,M)
-            ROFACC_YR(I) =ROFACC_YR(I)+ROFROT(I,M)*FAREROT(I,M)*DELT
-            PREACC_YR(I) =PREACC_YR(I)+PREROW(I)*FAREROT(I,M)*DELT
-            EVAPACC_YR(I)=EVAPACC_YR(I)+QFSROT(I,M)*FAREROT(I,M)*DELT
+            FLUTACC_YR(I)= FLUTACC_YR(I)+SBC*GTROT(I,M)**4*FAREROT(I,M)
+            FSINACC_YR(I)= FSINACC_YR(I)+FSSROW(I)*FAREROT(I,M)
+            FLINACC_YR(I)= FLINACC_YR(I)+FDLROW(I)*FAREROT(I,M)
+            HFSACC_YR(I) = HFSACC_YR(I)+HFSROT(I,M)*FAREROT(I,M)
+            QEVPACC_YR(I)= QEVPACC_YR(I)+QEVPROT(I,M)*FAREROT(I,M)
+            TAACC_YR(I)  = TAACC_YR(I)+TAROW(I)*FAREROT(I,M)
+            ROFACC_YR(I) = ROFACC_YR(I)+ROFROT(I,M)*FAREROT(I,M)*DELT
+            PREACC_YR(I) = PREACC_YR(I)+PREROW(I)*FAREROT(I,M)*DELT
+            EVAPACC_YR(I)= EVAPACC_YR(I)+QFSROT(I,M)*FAREROT(I,M)*DELT
             DO J = 1,IGND
                 TRANSPACC_YR(I)=TRANSPACC_YR(I)+QFCROT(I,M,J)*FAREROT(I,M)*DELT
             END DO
@@ -1817,16 +1819,16 @@ contains
             !                 ALIRACC_YR(I)=0.0
             !             ENDIF
 
-            FLUTACC_YR(I)=FLUTACC_YR(I)/(REAL(NDAY)*real(lastDOY))
-            FSINACC_YR(I)=FSINACC_YR(I)/(REAL(NDAY)*real(lastDOY))
-            FLINACC_YR(I)=FLINACC_YR(I)/(REAL(NDAY)*real(lastDOY))
-            HFSACC_YR(I) =HFSACC_YR(I)/(REAL(NDAY)*real(lastDOY))
-            QEVPACC_YR(I)=QEVPACC_YR(I)/(REAL(NDAY)*real(lastDOY))
-            ROFACC_YR(I) =ROFACC_YR(I)
-            PREACC_YR(I) =PREACC_YR(I)
-            EVAPACC_YR(I)=EVAPACC_YR(I)
-            TRANSPACC_YR(I)=TRANSPACC_YR(I)
-            TAACC_YR(I)=TAACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            FLUTACC_YR(I)  = FLUTACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            FSINACC_YR(I)  = FSINACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            FLINACC_YR(I)  = FLINACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            HFSACC_YR(I)   = HFSACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            QEVPACC_YR(I)  = QEVPACC_YR(I)/(REAL(NDAY)*real(lastDOY))
+            ROFACC_YR(I)   = ROFACC_YR(I)
+            PREACC_YR(I)   = PREACC_YR(I)
+            EVAPACC_YR(I)  = EVAPACC_YR(I)
+            TRANSPACC_YR(I)= TRANSPACC_YR(I)
+            TAACC_YR(I)    = TAACC_YR(I)/(REAL(NDAY)*real(lastDOY))
 
             ! Albedo is only counted when sun is above horizon so it uses its own counter.
             if (altotcntr_yr(i) > 0) then
@@ -1835,10 +1837,10 @@ contains
                 ALTOTACC_YR(I)= 0.
             end if
 
-            FSSTAR_YR=FSINACC_YR(I)*(1.-ALTOTACC_YR(I))
-            FLSTAR_YR=FLINACC_YR(I)-FLUTACC_YR(I)
-            QH_YR=HFSACC_YR(I)
-            QE_YR=QEVPACC_YR(I)
+            FSSTAR_YR= FSINACC_YR(I)*(1.-ALTOTACC_YR(I))
+            FLSTAR_YR= FLINACC_YR(I)-FLUTACC_YR(I)
+            QH_YR= HFSACC_YR(I)
+            QE_YR= QEVPACC_YR(I)
 
             if (EVAPACC_YR(I) > 0.) then
                 tovere = TRANSPACC_YR(I)/EVAPACC_YR(I)
@@ -1879,9 +1881,9 @@ contains
         ! J. Melton Feb 2016.
 
         use class_statevars, only : class_rot
-        use ctem_statevars,     only :  vrot, c_switch !,resetdaily, ctem_grd ctem_tile,
-        use ctem_params, only : icc,ignd,nmos,iccp1,wtCH4,seed
-        use outputManager, only : writeOutput1D,refyr
+        use ctem_statevars,  only : vrot, c_switch !,resetdaily, ctem_grd ctem_tile,
+        use ctem_params,     only : icc,ignd,nmos,iccp1,wtCH4,seed
+        use outputManager,   only : writeOutput1D,refyr
 
         implicit none
 
@@ -1932,33 +1934,32 @@ contains
         real, pointer, dimension(:,:,:) :: emit_tcrow
         real, pointer, dimension(:,:,:) :: emit_ocrow
         real, pointer, dimension(:,:,:) :: emit_bcrow
-        real, pointer, dimension(:,:) :: burnfracrow
+        real, pointer, dimension(:,:)   :: burnfracrow
         real, pointer, dimension(:,:,:) :: burnvegfrow
         real, pointer, dimension(:,:,:) :: smfuncvegrow
         real, pointer, dimension(:,:,:) :: btermrow
-        real, pointer, dimension(:,:) :: ltermrow
+        real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
-        real, pointer, dimension(:,:) :: lucemcomrow
-        real, pointer, dimension(:,:) :: lucltrinrow
-        real, pointer, dimension(:,:) :: lucsocinrow
-        real, pointer, dimension(:,:) :: ch4wet1row
-        real, pointer, dimension(:,:) :: ch4wet2row
-        real, pointer, dimension(:,:) :: wetfdynrow
-        real, pointer, dimension(:,:) :: ch4dyn1row
-        real, pointer, dimension(:,:) :: ch4dyn2row
-        real, pointer, dimension(:,:) :: ch4soillsrow
+        real, pointer, dimension(:,:)   :: lucemcomrow
+        real, pointer, dimension(:,:)   :: lucltrinrow
+        real, pointer, dimension(:,:)   :: lucsocinrow
+        real, pointer, dimension(:,:)   :: ch4wet1row
+        real, pointer, dimension(:,:)   :: ch4wet2row
+        real, pointer, dimension(:,:)   :: wetfdynrow
+        real, pointer, dimension(:,:)   :: ch4dyn1row
+        real, pointer, dimension(:,:)   :: ch4dyn2row
+        real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
-        real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomas_vegrow 
         real, pointer, dimension(:,:,:) :: stemmassrow
         real, pointer, dimension(:,:,:) :: rootmassrow
-        real, pointer, dimension(:,:,:) :: gleafmasrow        !
-        real, pointer, dimension(:,:,:) :: bleafmasrow        !
-        real, pointer, dimension(:,:) :: gavglairow
+        real, pointer, dimension(:,:,:) :: gleafmasrow       
+        real, pointer, dimension(:,:,:) :: bleafmasrow       
         real, pointer, dimension(:,:,:) :: slairow
         real, pointer, dimension(:,:,:) :: ailcbrow
         real, pointer, dimension(:,:,:) :: flhrlossrow
-        real, pointer, dimension(:,:) :: dstcemls3row
+        real, pointer, dimension(:,:)   :: dstcemls3row
         integer, pointer, dimension(:,:,:) :: lfstatusrow
         real, pointer, dimension(:,:) :: vgbiomasrow
         real, pointer, dimension(:,:) :: gavgltmsrow
@@ -1975,14 +1976,14 @@ contains
         real, pointer, dimension(:,:) :: litresrow
         real, pointer, dimension(:,:) :: socresrow
 
-        real, pointer, dimension(:,:) :: nppmossrow
-        real, pointer, dimension(:,:) :: armossrow
+        real, pointer, dimension(:,:)   :: nppmossrow
+        real, pointer, dimension(:,:)   :: armossrow
         real, pointer, dimension(:,:,:) :: bmasvegrow
         real, pointer, dimension(:,:,:) :: cmasvegcrow
         real, pointer, dimension(:,:,:) :: veghghtrow
         real, pointer, dimension(:,:,:) :: rootdpthrow
-        real, pointer, dimension(:,:) :: rmlrow
-        real, pointer, dimension(:,:) :: rmsrow
+        real, pointer, dimension(:,:)   :: rmlrow
+        real, pointer, dimension(:,:)   :: rmsrow
         real, pointer, dimension(:,:,:) :: tltrleafrow
         real, pointer, dimension(:,:,:) :: tltrstemrow
         real, pointer, dimension(:,:,:) :: tltrrootrow
@@ -1993,7 +1994,7 @@ contains
         real, pointer, dimension(:,:,:) :: afrrootrow
         real, pointer, dimension(:,:,:) :: wtstatusrow
         real, pointer, dimension(:,:,:) :: ltstatusrow
-        real, pointer, dimension(:,:) :: rmrrow
+        real, pointer, dimension(:,:)   :: rmrrow
 
         real, pointer, dimension(:,:,:,:) :: rmatctemrow
         real, pointer, dimension(:,:) :: dstcemlsrow
@@ -2050,14 +2051,14 @@ contains
         real, allocatable, dimension(:) :: wetfdyn_g  !<
         real, allocatable, dimension(:) :: ch4dyn1_g  !<
         real, allocatable, dimension(:) :: ch4dyn2_g  !<
-        real, allocatable, dimension(:) :: ch4soills_g   !<
-        real, allocatable, dimension(:,:) :: afrleaf_g  !<
-        real, allocatable, dimension(:,:) :: afrstem_g  !<
-        real, allocatable, dimension(:,:) :: afrroot_g  !<
-        real, allocatable, dimension(:,:) :: lfstatus_g !<
-        real, allocatable, dimension(:,:) :: rmlvegrow_g!<
-        real, allocatable, dimension(:,:) :: anvegrow_g !<
-        real, allocatable, dimension(:,:) :: rmatctem_g!<
+        real, allocatable, dimension(:) :: ch4soills_g!<
+        real, allocatable, dimension(:,:) :: afrleaf_g   !<
+        real, allocatable, dimension(:,:) :: afrstem_g   !<
+        real, allocatable, dimension(:,:) :: afrroot_g   !<
+        real, allocatable, dimension(:,:) :: lfstatus_g  !<
+        real, allocatable, dimension(:,:) :: rmlvegrow_g !<
+        real, allocatable, dimension(:,:) :: anvegrow_g  !<
+        real, allocatable, dimension(:,:) :: rmatctem_g !<
 
         real, allocatable, dimension(:,:) :: leaflitr_t !<
         real, allocatable, dimension(:,:) :: tltrleaf_t !<
@@ -2184,7 +2185,6 @@ contains
         rmrrow            => vrot%rmr
         gleafmasrow       => vrot%gleafmas
         bleafmasrow       => vrot%bleafmas
-        gavglairow        => vrot%gavglai
         slairow           => vrot%slai
         ailcbrow          => vrot%ailcb
         flhrlossrow       => vrot%flhrloss
@@ -2207,7 +2207,7 @@ contains
                 emit_co2_g (nltest),ch4wet1_g (nltest),ch4wet2_g (nltest),wetfdyn_g (nltest),ch4dyn1_g (nltest),&
                 ch4dyn2_g (nltest),ch4soills_g (nltest),afrleaf_g (nltest,icc),afrstem_g (nltest,icc),&
                 afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc),&
-                rmatctem_g (nltest,ignd) )
+                rmatctem_g (nltest,ignd))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),&
                 ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),&
@@ -2219,18 +2219,19 @@ contains
 
         ! First set the local variables to 0.
         do i=1,nltest
-            gpp_g(i) =0.0 ; npp_g(i) =0.0 ; nep_g(i) =0.0 ; nbp_g(i) =0.0 ; autores_g(i) =0.0
-            hetrores_g(i)=0.0 ; litres_g(i) =0.0 ; socres_g(i) =0.0 ; dstcemls_g(i)=0.0
-            dstcemls3_g(i)=0.0 ; litrfall_g(i)=0.0 ; humiftrs_g(i)=0.0 ; rml_g(i) =0.0
-            rms_g(i) =0.0 ; rmr_g(i) =0.0 ; rg_g(i) =0.0 ; vgbiomas_g(i) =0.0 ; totcmass_g(i) =0.0
-            gavglai_g(i) =0.0 ; gavgltms_g(i) =0.0 ; gavgscms_g(i) =0.0 ; ailcg_g(i)=0.0
-            ailcb_g(i)=0.0 ; tcanoacc_out_g(i) =0.0 ; burnfrac_g(i) =0.0 ; smfuncveg_g(i) =0.0
-            lucemcom_g(i) =0.0 ; lucltrin_g(i) =0.0 ; lucsocin_g(i) =0.0 ; emit_co2_g(i) =0.0
-            leaflitr_g(i)=0.0 ; tltrleaf_g(i)=0.0 ; tltrstem_g(i)=0.0 ; tltrroot_g(i)=0.0
-            gleafmas_g(i)=0.0 ; bleafmas_g(i)=0.0 ; stemmass_g(i)=0.0 ; rootmass_g(i)=0.0
-            litrmass_g(i)=0.0 ; soilcmas_g(i)=0.0 ; veghght_g(i)=0.0 ; rootdpth_g(i)=0.0
-            roottemp_g(i)=0.0 ; slai_g(i)=0.0 ; CH4WET1_G(i) = 0.0 ; CH4WET2_G(i) = 0.0
-            WETFDYN_G(i) = 0.0 ; CH4DYN1_G(i) = 0.0 ; CH4DYN2_G(i) = 0.0 ; ch4soills_g(i) = 0.0
+            gpp_g(i)      =0.0 ; npp_g(i)         =0.0 ; nep_g(i)     =0.0 ; nbp_g(i)      =0.0 
+            hetrores_g(i) =0.0 ; litres_g(i)      =0.0 ; socres_g(i)  =0.0 ; dstcemls_g(i) =0.0
+            dstcemls3_g(i)=0.0 ; litrfall_g(i)    =0.0 ; humiftrs_g(i)=0.0 ; rml_g(i)      =0.0
+            rms_g(i)      =0.0 ; rmr_g(i)         =0.0 ; rg_g(i)      =0.0 ; vgbiomas_g(i) =0.0
+            gavglai_g(i)  =0.0 ; gavgltms_g(i)    =0.0 ; gavgscms_g(i)=0.0 ; ailcg_g(i)    =0.0
+            ailcb_g(i)    =0.0 ; tcanoacc_out_g(i)=0.0 ; burnfrac_g(i)=0.0 ; smfuncveg_g(i)=0.0
+            lucemcom_g(i) =0.0 ; lucltrin_g(i)    =0.0 ; lucsocin_g(i)=0.0 ; emit_co2_g(i) =0.0
+            leaflitr_g(i) =0.0 ; tltrleaf_g(i)    =0.0 ; tltrstem_g(i)=0.0 ; tltrroot_g(i) =0.0
+            gleafmas_g(i) =0.0 ; bleafmas_g(i)    =0.0 ; stemmass_g(i)=0.0 ; rootmass_g(i) =0.0
+            litrmass_g(i) =0.0 ; soilcmas_g(i)    =0.0 ; veghght_g(i) =0.0 ; rootdpth_g(i) =0.0
+            roottemp_g(i) =0.0 ; slai_g(i)        =0.0 ; CH4WET1_G(i) =0.0 ; CH4WET2_G(i)  =0.0
+            WETFDYN_G(i)  =0.0 ; CH4DYN1_G(i)     =0.0 ; CH4DYN2_G(i) =0.0 ; ch4soills_g(i)=0.0
+            autores_g(i)  =0.0 ; totcmass_g(i)    =0.0
 
             do k=1,ignd
                 rmatctem_g(i,k)=0.0
@@ -2242,12 +2243,12 @@ contains
 
             do m = 1, nmtest
                 leaflitr_t(i,m)=0.0 ; tltrleaf_t(i,m)=0.0 ; tltrstem_t(i,m)=0.0
-                tltrroot_t(i,m)=0.0 ; ailcg_t(i,m)=0.0 ; ailcb_t(i,m)=0.0
-                afrleaf_t(i,m)=0.0 ; afrstem_t(i,m)=0.0 ; afrroot_t(i,m)=0.0
-                veghght_t(i,m)=0.0 ; rootdpth_t(i,m)=0.0 ; roottemp_t(i,m)=0.0
-                slai_t(i,m)=0.0 ; gleafmas_t(i,m) = 0.0 ; bleafmas_t(i,m) = 0.0
-                stemmass_t(i,m) = 0.0 ; rootmass_t(i,m) = 0.0 ; litrmass_t(i,m) = 0.0
-                soilcmas_t(i,m) = 0.0 ; emit_co2_t(i,m) = 0.0
+                tltrroot_t(i,m)=0.0 ; ailcg_t(i,m)   =0.0 ; ailcb_t(i,m)   =0.0
+                afrleaf_t(i,m) =0.0 ; afrstem_t(i,m) =0.0 ; afrroot_t(i,m) =0.0
+                veghght_t(i,m) =0.0 ; rootdpth_t(i,m)=0.0 ; roottemp_t(i,m)=0.0
+                slai_t(i,m)    =0.0 ; gleafmas_t(i,m)=0.0 ; bleafmas_t(i,m)=0.0
+                stemmass_t(i,m)=0.0 ; rootmass_t(i,m)=0.0 ; litrmass_t(i,m)=0.0
+                soilcmas_t(i,m)=0.0 ; emit_co2_t(i,m)=0.0 ; laimaxg_t(i,m) =0.0
                 do k=1,ignd
                     rmatctem_t(i,m,k)=0.0
                 enddo
@@ -2258,44 +2259,44 @@ contains
 
         do 10 i = 1,nltest
             do 20 m = 1 , nmtest
-                !   ------convert peatland C fluxes to gC/m2/day for output-----------\
-                nppmossrow(i,m)=nppmossrow(i,m)*1.0377 ! convert to gc/m2.day
-                armossrow(i,m)=armossrow(i,m)*1.0377 ! convert to gc/m2.day
+                !------convert peatland C fluxes to gC/m2/day for output-----------\
+                nppmossrow(i,m)= nppmossrow(i,m)*1.0377 ! convert to gc/m2.day
+                armossrow(i,m) = armossrow(i,m)*1.0377  ! convert to gc/m2.day
 
                 do 30 j=1,icc
                     if (fcancmxrow(i,m,j) .gt.0.0) then
 
-                        gppvegrow(i,m,j)=gppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nppvegrow(i,m,j)=nppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nepvegrow(i,m,j)=nepvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nbpvegrow(i,m,j)=nbpvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        hetroresvegrow(i,m,j)=hetroresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        autoresvegrow(i,m,j)=autoresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        litresvegrow(i,m,j)=litresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        soilcresvegrow(i,m,j)=soilcresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        gppvegrow(i,m,j)= gppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        nppvegrow(i,m,j)= nppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        nepvegrow(i,m,j)= nepvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        nbpvegrow(i,m,j)= nbpvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        hetroresvegrow(i,m,j)= hetroresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        autoresvegrow(i,m,j) = autoresvegrow(i,m,j)*1.0377  ! convert to gc/m2.day
+                        litresvegrow(i,m,j)  = litresvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
+                        soilcresvegrow(i,m,j)= soilcresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
 
                     end if
 
     30          continue ! icc
 
                 !>Now for the bare fraction of the grid cell.
-                hetroresvegrow(i,m,iccp1)=hetroresvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
-                litresvegrow(i,m,iccp1)=litresvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
-                soilcresvegrow(i,m,iccp1)=soilcresvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
-                nepvegrow(i,m,iccp1)=nepvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
-                nbpvegrow(i,m,iccp1)=nbpvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
+                hetroresvegrow(i,m,iccp1)= hetroresvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
+                litresvegrow(i,m,iccp1)  = litresvegrow(i,m,iccp1)*1.0377   ! convert to gc/m2.day
+                soilcresvegrow(i,m,iccp1)= soilcresvegrow(i,m,iccp1)*1.0377 ! convert to gc/m2.day
+                nepvegrow(i,m,iccp1)     = nepvegrow(i,m,iccp1)*1.0377      ! convert to gc/m2.day
+                nbpvegrow(i,m,iccp1)     = nbpvegrow(i,m,iccp1)*1.0377      ! convert to gc/m2.day
 
-                npprow(i,m)     =npprow(i,m)*1.0377 ! convert to gc/m2.day
-                gpprow(i,m)     =gpprow(i,m)*1.0377 ! convert to gc/m2.day
-                neprow(i,m)     =neprow(i,m)*1.0377 ! convert to gc/m2.day
-                nbprow(i,m)     =nbprow(i,m)*1.0377 ! convert to gc/m2.day
-                lucemcomrow(i,m)=lucemcomrow(i,m)*1.0377 ! convert to gc/m2.day
-                lucltrinrow(i,m)=lucltrinrow(i,m)*1.0377 ! convert to gc/m2.day
-                lucsocinrow(i,m)=lucsocinrow(i,m)*1.0377 ! convert to gc/m2.day
-                hetroresrow(i,m)=hetroresrow(i,m)*1.0377 ! convert to gc/m2.day
-                autoresrow(i,m) =autoresrow(i,m)*1.0377  ! convert to gc/m2.day
-                litresrow(i,m)  =litresrow(i,m)*1.0377   ! convert to gc/m2.day
-                socresrow(i,m)  =socresrow(i,m)*1.0377   ! convert to gc/m2.day
+                npprow(i,m)     = npprow(i,m)*1.0377 ! convert to gc/m2.day
+                gpprow(i,m)     = gpprow(i,m)*1.0377 ! convert to gc/m2.day
+                neprow(i,m)     = neprow(i,m)*1.0377 ! convert to gc/m2.day
+                nbprow(i,m)     = nbprow(i,m)*1.0377 ! convert to gc/m2.day
+                lucemcomrow(i,m)= lucemcomrow(i,m)*1.0377 ! convert to gc/m2.day
+                lucltrinrow(i,m)= lucltrinrow(i,m)*1.0377 ! convert to gc/m2.day
+                lucsocinrow(i,m)= lucsocinrow(i,m)*1.0377 ! convert to gc/m2.day
+                hetroresrow(i,m)= hetroresrow(i,m)*1.0377 ! convert to gc/m2.day
+                autoresrow(i,m) = autoresrow(i,m)*1.0377  ! convert to gc/m2.day
+                litresrow(i,m)  = litresrow(i,m)*1.0377   ! convert to gc/m2.day
+                socresrow(i,m)  = socresrow(i,m)*1.0377   ! convert to gc/m2.day
                 ch4wet1row(i,m) = ch4wet1row(i,m)*1.0377 * wtCH4 / 12. ! convert from umolch4/m2/s to gch4/m2.day
                 ch4wet2row(i,m) = ch4wet2row(i,m)*1.0377 * wtCH4 / 12. ! convert from umolch4/m2/s to gch4/m2.day
                 ch4dyn1row(i,m) = ch4dyn1row(i,m)*1.0377 * wtCH4 / 12. ! convert from umolch4/m2/s to gch4/m2.day
@@ -2310,28 +2311,28 @@ contains
             do 70 m=1,nmtest
                 barefrac = 1.0
                 do j=1,icc
-                    barefrac = barefrac - fcancmxrow(i,m,j)
-                    leaflitr_t(i,m)=leaflitr_t(i,m)+leaflitrrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrleaf_t(i,m)=tltrleaf_t(i,m)+tltrleafrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrstem_t(i,m)=tltrstem_t(i,m)+tltrstemrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrroot_t(i,m)=tltrroot_t(i,m)+tltrrootrow(i,m,j)*fcancmxrow(i,m,j)
-                    veghght_t(i,m)=veghght_t(i,m)+veghghtrow(i,m,j)*fcancmxrow(i,m,j)
-                    rootdpth_t(i,m)=rootdpth_t(i,m)+rootdpthrow(i,m,j)*fcancmxrow(i,m,j)
-                    roottemp_t(i,m)=roottemp_t(i,m)+roottemprow(i,m,j)*fcancmxrow(i,m,j)
-                    slai_t(i,m)=slai_t(i,m)+slairow(i,m,j)*fcancmxrow(i,m,j)
-                    afrleaf_t(i,m)=afrleaf_t(i,m)+afrleafrow(i,m,j)*fcancmxrow(i,m,j)
-                    afrstem_t(i,m)=afrstem_t(i,m)+afrstemrow(i,m,j)*fcancmxrow(i,m,j)
-                    afrroot_t(i,m)=afrroot_t(i,m)+afrrootrow(i,m,j)*fcancmxrow(i,m,j)
-                    ailcg_t(i,m)=ailcg_t(i,m)+ailcgrow(i,m,j)*fcancmxrow(i,m,j)
-                    ailcb_t(i,m)=ailcb_t(i,m)+ailcbrow(i,m,j)*fcancmxrow(i,m,j)
+                    barefrac        = barefrac - fcancmxrow(i,m,j)
+                    leaflitr_t(i,m) = leaflitr_t(i,m)+leaflitrrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrleaf_t(i,m) = tltrleaf_t(i,m)+tltrleafrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrstem_t(i,m) = tltrstem_t(i,m)+tltrstemrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrroot_t(i,m) = tltrroot_t(i,m)+tltrrootrow(i,m,j)*fcancmxrow(i,m,j)
+                    veghght_t(i,m)  = veghght_t(i,m)+veghghtrow(i,m,j)*fcancmxrow(i,m,j)
+                    rootdpth_t(i,m) = rootdpth_t(i,m)+rootdpthrow(i,m,j)*fcancmxrow(i,m,j)
+                    roottemp_t(i,m) = roottemp_t(i,m)+roottemprow(i,m,j)*fcancmxrow(i,m,j)
+                    slai_t(i,m)     = slai_t(i,m)+slairow(i,m,j)*fcancmxrow(i,m,j)
+                    afrleaf_t(i,m)  = afrleaf_t(i,m)+afrleafrow(i,m,j)*fcancmxrow(i,m,j)
+                    afrstem_t(i,m)  = afrstem_t(i,m)+afrstemrow(i,m,j)*fcancmxrow(i,m,j)
+                    afrroot_t(i,m)  = afrroot_t(i,m)+afrrootrow(i,m,j)*fcancmxrow(i,m,j)
+                    ailcg_t(i,m)    = ailcg_t(i,m)+ailcgrow(i,m,j)*fcancmxrow(i,m,j)
+                    ailcb_t(i,m)    = ailcb_t(i,m)+ailcbrow(i,m,j)*fcancmxrow(i,m,j)
                     gleafmas_t(i,m) = gleafmas_t(i,m) + gleafmasrow(i,m,j)*fcancmxrow(i,m,j)
                     bleafmas_t(i,m) = bleafmas_t(i,m) + bleafmasrow(i,m,j)*fcancmxrow(i,m,j)
                     stemmass_t(i,m) = stemmass_t(i,m) + stemmassrow(i,m,j)*fcancmxrow(i,m,j)
                     rootmass_t(i,m) = rootmass_t(i,m) + rootmassrow(i,m,j)*fcancmxrow(i,m,j)
                     litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,j)*fcancmxrow(i,m,j)
                     soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,j)*fcancmxrow(i,m,j)
-                    emit_co2_t(i,m) =emit_co2_t(i,m)+ emit_co2row(i,m,j)*fcancmxrow(i,m,j)
-                    smfuncveg_t(i,m) = smfuncveg_t(i,m) + smfuncvegrow(i,m,j)*fcancmxrow(i,m,j)
+                    emit_co2_t(i,m) = emit_co2_t(i,m) + emit_co2row(i,m,j)*fcancmxrow(i,m,j)
+                    smfuncveg_t(i,m)= smfuncveg_t(i,m)+ smfuncvegrow(i,m,j)*fcancmxrow(i,m,j)
 
                     do k=1,ignd
                         rmatctem_t(i,m,k)=rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
@@ -2344,35 +2345,34 @@ contains
 
                 !>Calculation of grid averaged variables
 
-                gpp_g(i) =gpp_g(i) + gpprow(i,m)*FAREROT(i,m)
-                npp_g(i) =npp_g(i) + npprow(i,m)*FAREROT(i,m)
-                nep_g(i) =nep_g(i) + neprow(i,m)*FAREROT(i,m)
-                nbp_g(i) =nbp_g(i) + nbprow(i,m)*FAREROT(i,m)
-                autores_g(i) =autores_g(i) +autoresrow(i,m)*FAREROT(i,m)
-                hetrores_g(i)=hetrores_g(i)+hetroresrow(i,m)*FAREROT(i,m)
-                litres_g(i) =litres_g(i) + litresrow(i,m)*FAREROT(i,m)
-                socres_g(i) =socres_g(i) + socresrow(i,m)*FAREROT(i,m)
-                dstcemls_g(i)=dstcemls_g(i)+dstcemlsrow(i,m)*FAREROT(i,m)
-                dstcemls3_g(i)=dstcemls3_g(i)+dstcemls3row(i,m)*FAREROT(i,m)
-                litrfall_g(i)=litrfall_g(i)+litrfallrow(i,m)*FAREROT(i,m)
-                humiftrs_g(i)=humiftrs_g(i)+humiftrsrow(i,m)*FAREROT(i,m)
-                rml_g(i) =rml_g(i) + rmlrow(i,m)*FAREROT(i,m)
-                rms_g(i) =rms_g(i) + rmsrow(i,m)*FAREROT(i,m)
-                rmr_g(i) =rmr_g(i) + rmrrow(i,m)*FAREROT(i,m)
-                rg_g(i) =rg_g(i) + rgrow(i,m)*FAREROT(i,m)
+                gpp_g(i)      = gpp_g(i) + gpprow(i,m)*FAREROT(i,m)
+                npp_g(i)      = npp_g(i) + npprow(i,m)*FAREROT(i,m)
+                nep_g(i)      = nep_g(i) + neprow(i,m)*FAREROT(i,m)
+                nbp_g(i)      = nbp_g(i) + nbprow(i,m)*FAREROT(i,m)
+                autores_g(i)  = autores_g(i)  + autoresrow(i,m)*FAREROT(i,m)
+                hetrores_g(i) = hetrores_g(i) + hetroresrow(i,m)*FAREROT(i,m)
+                litres_g(i)   = litres_g(i)   + litresrow(i,m)*FAREROT(i,m)
+                socres_g(i)   = socres_g(i)   + socresrow(i,m)*FAREROT(i,m)
+                dstcemls_g(i) = dstcemls_g(i) + dstcemlsrow(i,m)*FAREROT(i,m)
+                dstcemls3_g(i)= dstcemls3_g(i)+ dstcemls3row(i,m)*FAREROT(i,m)
+                litrfall_g(i) = litrfall_g(i) + litrfallrow(i,m)*FAREROT(i,m)
+                humiftrs_g(i) = humiftrs_g(i) + humiftrsrow(i,m)*FAREROT(i,m)
+                rml_g(i)      = rml_g(i) + rmlrow(i,m)*FAREROT(i,m)
+                rms_g(i)      = rms_g(i) + rmsrow(i,m)*FAREROT(i,m)
+                rmr_g(i)      = rmr_g(i) + rmrrow(i,m)*FAREROT(i,m)
+                rg_g(i)       = rg_g(i)  + rgrow(i,m)*FAREROT(i,m)
                 leaflitr_g(i) = leaflitr_g(i) + leaflitr_t(i,m)*FAREROT(i,m)
                 tltrleaf_g(i) = tltrleaf_g(i) + tltrleaf_t(i,m)*FAREROT(i,m)
                 tltrstem_g(i) = tltrstem_g(i) + tltrstem_t(i,m)*FAREROT(i,m)
                 tltrroot_g(i) = tltrroot_g(i) + tltrroot_t(i,m)*FAREROT(i,m)
-                slai_g(i) = slai_g(i) + slai_t(i,m)*FAREROT(i,m)
-                ailcg_g(i)=ailcg_g(i)+ailcg_t(i,m)*FAREROT(i,m)
-                ailcb_g(i)=ailcb_g(i)+ailcb_t(i,m)*FAREROT(i,m)
-                vgbiomas_g(i) =vgbiomas_g(i) + vgbiomasrow(i,m)*FAREROT(i,m)
-                veghght_g(i) = veghght_g(i) + veghght_t(i,m)*FAREROT(i,m)
-                gavglai_g(i) =gavglai_g(i) + gavglairow(i,m)*FAREROT(i,m)
-                gavgltms_g(i) =gavgltms_g(i) + gavgltmsrow(i,m)*FAREROT(i,m)
-                gavgscms_g(i) =gavgscms_g(i) + gavgscmsrow(i,m)*FAREROT(i,m)
-                totcmass_g(i) =vgbiomas_g(i) + gavgltms_g(i) + gavgscms_g(i)
+                slai_g(i)     = slai_g(i)     + slai_t(i,m)*FAREROT(i,m)
+                ailcg_g(i)    = ailcg_g(i)    + ailcg_t(i,m)*FAREROT(i,m)
+                ailcb_g(i)    = ailcb_g(i)    + ailcb_t(i,m)*FAREROT(i,m)
+                vgbiomas_g(i) = vgbiomas_g(i) + vgbiomasrow(i,m)*FAREROT(i,m)
+                veghght_g(i)  = veghght_g(i)  + veghght_t(i,m)*FAREROT(i,m)
+                gavgltms_g(i) = gavgltms_g(i) + gavgltmsrow(i,m)*FAREROT(i,m)
+                gavgscms_g(i) = gavgscms_g(i) + gavgscmsrow(i,m)*FAREROT(i,m)
+                totcmass_g(i) = vgbiomas_g(i) + gavgltms_g(i) + gavgscms_g(i)
                 gleafmas_g(i) = gleafmas_g(i) + gleafmas_t(i,m)*FAREROT(i,m)
                 bleafmas_g(i) = bleafmas_g(i) + bleafmas_t(i,m)*FAREROT(i,m)
                 stemmass_g(i) = stemmass_g(i) + stemmass_t(i,m)*FAREROT(i,m)
@@ -2381,20 +2381,20 @@ contains
                 roottemp_g(i) = roottemp_g(i) + roottemp_t(i,m)*FAREROT(i,m)
                 litrmass_g(i) = litrmass_g(i) + litrmass_t(i,m)*FAREROT(i,m)
                 soilcmas_g(i) = soilcmas_g(i) + soilcmas_t(i,m)*FAREROT(i,m)
-                burnfrac_g(i) =burnfrac_g(i)+ burnfracrow(i,m)*FAREROT(i,m)
-                smfuncveg_g(i) =smfuncveg_g(i)+smfuncveg_t(i,m)*FAREROT(i,m)
-                lucemcom_g(i) =lucemcom_g(i)+lucemcomrow(i,m)*FAREROT(i,m)
-                lucltrin_g(i) =lucltrin_g(i)+lucltrinrow(i,m)*FAREROT(i,m)
-                lucsocin_g(i) =lucsocin_g(i)+lucsocinrow(i,m)*FAREROT(i,m)
-                ch4wet1_g(i) = ch4wet1_g(i) + ch4wet1row(i,m)*farerot(i,m)
-                ch4wet2_g(i) = ch4wet2_g(i) + ch4wet2row(i,m)*farerot(i,m)
-                wetfdyn_g(i) = wetfdyn_g(i) + wetfdynrow(i,m)*farerot(i,m)
-                ch4dyn1_g(i) = ch4dyn1_g(i) + ch4dyn1row(i,m)*farerot(i,m)
-                ch4dyn2_g(i) = ch4dyn2_g(i) + ch4dyn2row(i,m)*farerot(i,m)
-                ch4soills_g(i) = ch4soills_g(i) + ch4soillsrow(i,m)*farerot(i,m)
-                emit_co2_g(i) =emit_co2_g(i)+ emit_co2_t(i,m)*FAREROT(i,m)
-                ! nppmoss_g(i)  = nppmoss_g(i) +nppmossrow(i,m)*FAREROT(i,m)
-                ! armoss_g(i)   = armoss_g(i) + armossrow(i,m)*FAREROT(i,m)
+                burnfrac_g(i) = burnfrac_g(i) + burnfracrow(i,m)*FAREROT(i,m)
+                smfuncveg_g(i)= smfuncveg_g(i)+ smfuncveg_t(i,m)*FAREROT(i,m)
+                lucemcom_g(i) = lucemcom_g(i) + lucemcomrow(i,m)*FAREROT(i,m)
+                lucltrin_g(i) = lucltrin_g(i) + lucltrinrow(i,m)*FAREROT(i,m)
+                lucsocin_g(i) = lucsocin_g(i) + lucsocinrow(i,m)*FAREROT(i,m)
+                ch4wet1_g(i)  = ch4wet1_g(i)  + ch4wet1row(i,m)*farerot(i,m)
+                ch4wet2_g(i)  = ch4wet2_g(i)  + ch4wet2row(i,m)*farerot(i,m)
+                wetfdyn_g(i)  = wetfdyn_g(i)  + wetfdynrow(i,m)*farerot(i,m)
+                ch4dyn1_g(i)  = ch4dyn1_g(i)  + ch4dyn1row(i,m)*farerot(i,m)
+                ch4dyn2_g(i)  = ch4dyn2_g(i)  + ch4dyn2row(i,m)*farerot(i,m)
+                ch4soills_g(i)= ch4soills_g(i)+ ch4soillsrow(i,m)*farerot(i,m)
+                emit_co2_g(i) = emit_co2_g(i) + emit_co2_t(i,m)*FAREROT(i,m)
+                !nppmoss_g(i) = nppmoss_g(i)  + nppmossrow(i,m)*FAREROT(i,m)
+                !armoss_g(i)  = armoss_g(i)   + armossrow(i,m)*FAREROT(i,m)
 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -2417,6 +2417,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_d_g' ,timeStamp,'nbp', [nbp_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_d_g' ,timeStamp,'ra', [autores_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_d_g' ,timeStamp,'rh', [hetrores_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_g' ,timeStamp,'lai', [ailcg_g(i)])
 
     !         hetrores_g(i),
     !litres_g(i),
@@ -2685,18 +2686,17 @@ contains
     !     endif !if write daily
 
         ! Deallocate the grid average and tile average structures
-        deallocate(gpp_g ,npp_g ,nbp_g ,socres_g ,autores_g ,litres_g ,dstcemls3_g ,litrfall_g ,&
-                rml_g ,rms_g ,rg_g ,leaflitr_g ,tltrstem_g ,tltrroot_g ,nep_g ,hetrores_g ,dstcemls_g ,&
-                humiftrs_g ,rmr_g ,tltrleaf_g ,gavgltms_g ,vgbiomas_g ,gavglai_g ,gavgscms_g ,gleafmas_g ,&
-                bleafmas_g ,stemmass_g ,rootmass_g ,litrmass_g ,soilcmas_g ,slai_g ,ailcg_g ,ailcb_g ,veghght_g ,&
-                rootdpth_g ,roottemp_g ,totcmass_g ,tcanoacc_out_g ,burnfrac_g ,smfuncveg_g ,&
-                lucemcom_g ,lucltrin_g ,lucsocin_g ,emit_co2_g ,ch4wet1_g ,ch4wet2_g ,wetfdyn_g ,ch4dyn1_g ,&
-                ch4dyn2_g ,ch4soills_g ,afrleaf_g, afrstem_g,afrroot_g,lfstatus_g,rmlvegrow_g,anvegrow_g,&
-                rmatctem_g)
+        deallocate(gpp_g,npp_g ,nbp_g       ,socres_g   ,autores_g  ,litres_g       ,dstcemls3_g ,litrfall_g ,rmatctem_g, &
+                   rml_g,rms_g ,rg_g        ,leaflitr_g ,tltrstem_g ,tltrroot_g     ,nep_g       ,hetrores_g ,dstcemls_g, &
+                   humiftrs_g  ,rmr_g       ,tltrleaf_g ,gavgltms_g ,vgbiomas_g     ,gavglai_g   ,gavgscms_g ,gleafmas_g, &
+                   bleafmas_g  ,stemmass_g  ,rootmass_g ,litrmass_g ,soilcmas_g     ,slai_g      ,ailcg_g    ,ailcb_g   , &
+                   veghght_g   ,rootdpth_g  ,roottemp_g ,totcmass_g ,tcanoacc_out_g ,burnfrac_g  ,smfuncveg_g,lucemcom_g, &
+                   lucltrin_g  ,lucsocin_g  ,emit_co2_g ,ch4wet1_g  ,ch4wet2_g      ,wetfdyn_g   ,ch4dyn1_g  ,ch4dyn2_g , &
+                   ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g)
 
-        deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t ,ailcb_t ,rmatctem_t ,veghght_t ,&
-                rootdpth_t ,roottemp_t ,slai_t ,afrroot_t ,afrleaf_t ,afrstem_t ,laimaxg_t ,stemmass_t ,&
-                rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t,soilcmas_t ,emit_co2_t ,smfuncveg_t )
+        deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t , &
+                   rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t ,&
+                   rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2939,8 +2939,8 @@ contains
         laimaxg_mo            =>ctem_mo%laimaxg_mo
         stemmass_mo           =>ctem_mo%stemmass_mo
         rootmass_mo           =>ctem_mo%rootmass_mo
-        litrfallveg_mo           =>ctem_mo%litrfallveg_mo
-        humiftrsveg_mo           =>ctem_mo%humiftrsveg_mo
+        litrfallveg_mo        =>ctem_mo%litrfallveg_mo
+        humiftrsveg_mo        =>ctem_mo%humiftrsveg_mo
         npp_mo                =>ctem_mo%npp_mo
         gpp_mo                =>ctem_mo%gpp_mo
         vgbiomas_mo           =>ctem_mo%vgbiomas_mo
