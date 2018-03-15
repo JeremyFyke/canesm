@@ -51,7 +51,7 @@ chmod +x $fout
 # the resulting diag job is saved in
 fdiag="${runid}_${year}m01_${year}m12_diag_job"
 
-echo "runid=$runid"
+echo "runid", $runid
 # submit diagnostic job to FE
 if [ -s "$HOME/.queue/.crawork/${runid}_diagjob_string" ] ; then
   cat $fdiag >> $HOME/.queue/.crawork/${runid}_diagjob_string
