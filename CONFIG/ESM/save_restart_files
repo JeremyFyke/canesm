@@ -1,8 +1,9 @@
 #!/bin/sh
-runid_in=va03               # this is a well established ESM run
-runid_out=$runid
-date_in=2809_m12                    # input run restart date         
-date_out=2809_m12                   # your run restart date (currently the same)
+runid_in_c=pah-057               # this is a well established ESM run
+runid_in_a=canam5_tuning_j07c    # this is a AMIP run using the appropriate boundary conditions
+runid_out=canam5_tuning_j07d
+date_in=2751_m12                    # input run restart date         
+date_out=2751_m12                   # your run restart date (currently the same)
 
 # create a temp dir
 curdir=`pwd`
@@ -10,13 +11,20 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-nemoin=mc_pah-057_2750_nemors.tar
+#!/bin/sh
 
-access x mc_${runid_in}_${date_in}_an ;         save x mc_${runid_out}_${date_out}_an ;         release x
-access x mc_${runid_in}_${date_in}_rs ;         save x mc_${runid_out}_${date_out}_rs ;         release x
-access x mc_${runid_in}_${date_in}_cplrs.tar ;  save x mc_${runid_out}_${date_out}_cplrs.tar ;  release x
-access x mc_$nemoin ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
-access x mc_${runid_in}_${date_in}_ts; save x mc_${runid_out}_${date_out}_ts ; release x
+access x mc_${runid_in_a}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
+access x mc_${runid_in_a}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
+access x mc_${runid_in_a}_${date_in}_ts_nmf; save x mc_${runid_out}_${date_out}_ts ; release x
+access x mc_${runid_in_c}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
+access x mc_${runid_in_c}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+
+## There is no "ts" files for the pah-057 run so we need to get one.
+## Do this by grabbing one from the AMIP runs.  Should work...
+
+#tsin=mc_${runid_in_a}_2750_m12_ts
+#access $tsin $tsin
+
 
 # clean up temp dir
 cd $curdir
