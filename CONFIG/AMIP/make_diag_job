@@ -239,7 +239,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par rs an ab  cplhist.nc cplrs.tar cpl.exe' # otm
+  xc2ppp_suffix_list='gcm inv par rs an ab  cplhist.nc cplrs.tar cpl.exe' # otm ts
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -254,7 +254,7 @@ cat >> $jobdefs << end_jobdefs
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe' # tm
+  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe' # tm ts
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
@@ -458,6 +458,13 @@ else
   RTDIAG=''
 fi
 
+if [ $with_rtd_cpl -eq 1 ]; then
+  RTDIAG_CPL="basefile_rtd_coupler:12m"
+  echo "Doing Coupler RTD"
+else
+  RTDIAG_CPL=''
+fi
+
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
   [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
@@ -484,7 +491,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

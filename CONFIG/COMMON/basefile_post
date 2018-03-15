@@ -42,6 +42,7 @@ cat $finp | sed \
  -e "s/^with_pool\=[0-9]\+/with_pool\=0/" \
  -e "s/^chunk_size\=[0-9]\+/chunk_size\=12/" \
  -e "s/^months\=[0-9]\+/months\=1/" \
+ -e "s/crawork\=.\+/crawork\=${runid}_diagjob/" \
 > $fout
 
 # create diagnostic string to be run on front end

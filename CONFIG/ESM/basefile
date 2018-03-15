@@ -1261,10 +1261,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
 %c gcmjcl
 
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# End new coupler related mods
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
 ### update model ###
 
 %c solvar2

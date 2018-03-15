@@ -250,7 +250,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # otm
+  xc2ppp_suffix_list='gcm inv par rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # otm ts
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -265,7 +265,7 @@ cat >> $jobdefs << end_jobdefs
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # tm
+  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # tm ts
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
@@ -300,7 +300,7 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp'
+  spltdiag_suffix_list='gp' # tp
 
   # diag2ts_prefix_list=''
   # diag2ts_suffix_list=''

@@ -2,8 +2,6 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-hash -r 
-
 runid=runid
 months=6
 

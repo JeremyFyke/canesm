@@ -1257,11 +1257,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### update script ###
 
 %c gcmjcl
-%i gcmjcl.140
-   echo "disabling LOCOMM=$LOCOMM" ; echo "disabling LOMODEL=$LOMODEL" ; LOCOMM=`echo $LOCOMM | sed -e 's/^.*libLOSUB[a-zA-Z_0-9]*\.a//'` ; LOMODEL=''
-%i gcmjcl.182
-   echo "use_cancpl state " ${use_cancpl}
-   echo "Which build-cpl are we using ? " which build-cpl
 
 ### update model ###
 
