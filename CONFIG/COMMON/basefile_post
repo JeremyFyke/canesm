@@ -4,9 +4,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid";year="yyyy";year_rtdiag_start="yyy";crawork=crawork;
- username="acrnrsk"; user="KHARIN"; nqsprfx=''; nqsext="_${runid}";
+ runid="runid"; year="yyyy"; year_rtdiag_start="yyy"; crawork="crawork";
 
+ username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
@@ -21,6 +21,7 @@ cat > Execute_Script <<'end_of_script'
 
 # input directory with model and diangostic base/makejob files
 WRK_DIR=WRK_DIR
+#[ -z "$WRK_DIR" ] && WRK_DIR not defined in make_diag_job ; exit 1
 cd $WRK_DIR
 
 finp=make_diag_job_${runid}
@@ -50,9 +51,14 @@ chmod +x $fout
 # the resulting diag job is saved in
 fdiag="${runid}_${year}m01_${year}m12_diag_job"
 
+echo "runid", $runid
 # submit diagnostic job to FE
-dest=`echo $CMCFEDEST | cut -f2 -d'-'`
-rsub mdest=$dest $fdiag
+if [ -s "$HOME/.queue/.crawork/${runid}_diagjob_string" ] ; then
+  cat $fdiag >> $HOME/.queue/.crawork/${runid}_diagjob_string
+else
+  dest=`echo $CMCFEDEST | cut -f2 -d'-'`
+  rsub mdest=$dest $fdiag
+fi
 
 # move jobs to post_jobs subdirectory
 postdir=post_jobs

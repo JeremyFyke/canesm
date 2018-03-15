@@ -147,10 +147,16 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- # 6-node configuration
- phys_node=3
+#  # 5-node configuration (CanAM: 2 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
+#  phys_node=5
+#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+
+ # 6-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
+ phys_node=6
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=': -n 108 nemo.exe'
+ cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
  cmd_runp3=' '
 
  lopgm=lopgm;
@@ -178,19 +184,6 @@ cat > Model_Input <<'end_of_data'
 
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
-
-# "myrfile" is the name of the multi-year boundary forcing file if running
-# in that mode. One needs to set "myrssti=on" in the gcmjcl condef section
-# AND activate "#define myrssti"!
-# myrfile=ml_iflm1_caspian_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=ml_iflm1_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=amipbc_ar5_128x64_1870_2010m03;
-# myrfile=td_cfsr-cfsv2-amip_197901_201405_gp_128_64;
-# myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
-myrfile=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
-myrfile_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
-myrfile_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
-myrfile_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
 # coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
@@ -766,7 +759,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-!info  define coupler_specified_bc_file td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64
+cpp1#undef coupler_specified_bc_file td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -1133,16 +1126,6 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
  # When cpl_zero_runoff = on then runoff will zeroed in the coupler before being sent to the ocean
  cpl_zero_runoff=''
 
- # Generate coupler run time diagnostics
- cpl_rtd=on
-
- # When cpl_new_rtd is on any rtd file found in the coupler restart
- # will be ignored and a new rtd file will be started
- cpl_new_rtd=off
-
- # The name of the executable that will create coupler run time diagnostics
- cpl_rtd_exec=''
-
  # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
  # (GT, SIC, SICN) from a file to get a different year from the file
  # specified_bc_year_offset is added to the current year, as determined by the coupler,
@@ -1249,21 +1232,6 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
  # nemo_ann_cat is depreciated and should be left null
  nemo_ann_cat=''
 
- # Generate nemo run time diagnostics
- nemo_rtd=on
-
- # When nemo_new_rtd is on any rtd file found in the NEMO restart
- # will be ignored and a new rtd file will be started
- nemo_new_rtd=off
-
- # Specify the RTD executables
- nemo_physical_rtd_exe="nemo_physical_rtd_xc40_test-v2_exe"
- nemo_carbon_rtd_exe="nemo_carbon-cmoc_rtd_v03c_exe"
- nemo_ice_rtd_exe="nemo_ice_rtd_xc40_test-v2_exe"
-
- # Set start year for rtd
- nemo_rtdiag_start_year=1
-
  # nemo_steps_in_job is the number of NEMO time steps to run
  # This number is determined internally and so is not normally set here
  # but it may be used for debugging (caveat lector)
@@ -1315,24 +1283,6 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
-
- # CICE time step in seconds
- # cice_dt=900
-
- # The number of CICE time steps for each call to CICE_Run
- # cice_npt=24
-
- # The value of "year_init" in the CICE namelist (0)
- # cice_year_init=''
-
- # The value of "runtype" in the CICE namelist (initial or continue)
- # cice_runtype=''
-
- # The value of "ice_ic" in the CICE namelist (none, default, ice ic file name)
- # cice_ice_ic=''
-
- # The value of "restart" in the CICE namelist (.true. or .false.)
- # cice_restart=''
 
  # These variables are set when the job string is created
    previous_year=NotSet

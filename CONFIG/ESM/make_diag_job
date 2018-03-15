@@ -7,7 +7,7 @@
 
 # Define the history file name prefix (uxxx) and the runid
 uxxx=mc
-runid=job_$$
+runid=runid
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -38,6 +38,17 @@ with_gcmpak=1
 # with_rtd = anything else means do not include AGCM run-time diangostic
 with_rtd=0
 year_rtdiag_start=2652 # set this to the first year of the simulation !!!
+
+# with_rtd_cpl = 0 means include creation of Coupler RTD
+# with_rtd = anything else means do not include Coupler RTD
+with_rtd_cpl=1
+coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+
+# with_rtd_nemo = 0 means include creation of NEMO RTD
+# with_rtd = anything else means do not include NEMO RTD
+with_rtd_nemo=1
+nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
+nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
@@ -211,6 +222,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=off
   noprint=$noprint
   debug=$debug
+  crawork=${runid}_diagjob
 
   gcmtime=10800
   memory1=10000mb
@@ -238,7 +250,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm cplhist.nc'
+  xc2ppp_suffix_list='gcm inv par otm rs ts an ab  cplhist.nc cplrs.tar cpl.exe'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -248,12 +260,12 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs ts rs_nmf ts_nmf an ab _script cplhist.nc cplrs.tar cpl.exe nemors.tar'
+  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe nemors.tar'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss tm cplhist.nc'
+  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe'
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
@@ -264,6 +276,12 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  # RTD executables
+  nemo_physical_rtd_exe=$nemo_physical_rtd_exe
+  nemo_ice_rtd_exe=$nemo_ice_rtd_exe
+  coupler_rtd_exe=$coupler_rtd_exe
+  nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
 
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
@@ -449,6 +467,20 @@ if [ $with_rtd -eq 1 ]; then
   RTDIAG="basefile_rtd:12m"
 else
   RTDIAG=''
+fi
+
+if [ $with_rtd_nemo -eq 1 ]; then
+  RTDIAG_NEMO="basefile_rtd_nemo:12m"
+  echo "Doing NEMO RTD"
+else
+  RTDIAG_NEMO=''
+fi
+
+if [ $with_rtd_cpl -eq 1 ]; then
+  RTDIAG_CPL="basefile_rtd_coupler:12m"
+  echo "Doing Coupler RTD"
+else
+  RTDIAG_CPL=''
 fi
 
 # Create diagnostics files from history files

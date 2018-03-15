@@ -7,7 +7,7 @@ csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
 runid_out=runid
 
 year_in=2002                    # input run restart year in rs file
-month_in=12                     # input run restart month
+month_in=12                     # input run restart month in rs file
 year_out=2002                   # your run restart year
 month_out=12                    # your run restart month
 
