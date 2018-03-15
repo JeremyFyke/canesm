@@ -16,7 +16,7 @@ runid=runid
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
 start=2652
-stop=2653
+stop=2660
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -250,8 +250,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-   xc2ppp_suffix_list='gcm inv par cplhist.nc mask_.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar cplrs.tar rs' # otm
-  #xc2ppp_suffix_list='1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc'
+  xc2ppp_suffix_list='gcm inv par rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # otm
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -261,12 +260,12 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab _script cplhist.nc cplrs.tar cpl.exe nemors.tar 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc' # otm ts ts_nmf
+  mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # otm ts ts_nmf
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss cplhist.nc 1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar cplrs.tar rs an ab' # tm
+  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc' # tm
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 

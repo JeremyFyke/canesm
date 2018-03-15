@@ -4,7 +4,7 @@
 
 hash -r 
 
-runid=pac
+runid=runid
 months=6
 
 # A model run with post-processing on ppp

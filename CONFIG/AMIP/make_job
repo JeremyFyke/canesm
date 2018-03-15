@@ -2,7 +2,7 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-runid=amip01_ad07_jclb007
+runid=runid
 months=6
 
 # A model run with post-processing on ppp
