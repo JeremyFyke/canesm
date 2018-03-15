@@ -148,13 +148,13 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
-#  # 2-node configuration
+#  # 2-node configuration (AGCM: 2 nodes, CPL - 1 node shared with AGCM)
 #  phys_node=2
 #  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #  cmd_runp3=''
 
- # 3-node configuration
+ # 3-node configuration (AGCM: 3 nodes, CPL - 1 node shared with AGCM)
  phys_node=3
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
  cmd_runp2=' '
@@ -186,17 +186,12 @@ cat > Model_Input <<'end_of_data'
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
-# "myrfile" is the name of the multi-year boundary forcing file if running
-# in that mode. One needs to set "myrssti=on" in the gcmjcl condef section
-# AND activate "#define myrssti"!
-# myrfile=ml_iflm1_caspian_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=ml_iflm1_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=amipbc_ar5_128x64_1870_2010m03;
-# myrfile=td_cfsr-cfsv2-amip_197901_201405_gp_128_64;
- myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
-
 #/ Set variable here again so it is usable in gcmjcl.dk
  coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+# coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+# coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+# coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -740,7 +735,6 @@ cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
 #      define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
-cpp1#undef coupler_specified_bc_file amipbc_ar5_128x64_1870_2010m03
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -1263,11 +1257,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### update script ###
 
 %c gcmjcl
-%i gcmjcl.140
-   echo "disabling LOCOMM=$LOCOMM" ; echo "disabling LOMODEL=$LOMODEL" ; LOCOMM=`echo $LOCOMM | sed -e 's/^.*libLOSUB[a-zA-Z_0-9]*\.a//'` ; LOMODEL=''
-%i gcmjcl.182
-   echo "use_cancpl state " ${use_cancpl}
-   echo "Which build-cpl are we using ? " which build-cpl
 
 ### update model ###
 

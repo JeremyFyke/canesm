@@ -7,7 +7,7 @@
 
 # Define the history file name prefix (uxxx) and the runid
 uxxx=mc
-runid=job_$$
+runid=runid
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -36,16 +36,20 @@ with_gcmpak=1
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=1
+with_rtd=0
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+
+# with_rtd_cpl = 0 means include creation of Coupler RTD
+# with_rtd = anything else means do not include Coupler RTD
+with_rtd_cpl=1
+coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
 
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=0
 nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
 nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
-with_rtd_cpl=1
-coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
@@ -57,10 +61,10 @@ with_time_series=0
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=0
+with_pool=1
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=12
+chunk_size=60
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -187,11 +191,6 @@ case $ch2 in
   *) bail "Invalid prefix found in uxxx = $uxxx" ;;
 esac
 
-# The name of a diagnsotic "base" file
-diag_base=basefile_diag
-[ -z "$diag_base" ] && bail "diag_base must be defined and contain the name of a diagnostic base file"
-[ -s $diag_base ]   || bail "diag_base=$diag_base is missing or empty"
-
 # Create variables start_year, start_mon and start_time using info in start
 # start should be processed before stop so that resonable defaults can be used for stop
 process_date_param start
@@ -212,7 +211,8 @@ debug=off
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
-jobdefs=jobdefs_`date "+%j%H%M%S"$$`
+stamp=`date "+%j%H%M%S"$$`
+jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
@@ -251,7 +251,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par cplhist.nc'
+  xc2ppp_suffix_list='gcm inv par rs+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12' # otm ts+12
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -261,12 +261,12 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par rs an ab _script cplhist.nc cplrs.tar cpl.exe'
+  mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe' # otm ts ts_nmf
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss cplhist.nc'
+  mdeleteFE_suffix_list='gs ss rs an ab  cplhist.nc cplrs.tar cpl.exe' # tm ts
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
@@ -281,8 +281,8 @@ cat >> $jobdefs << end_jobdefs
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
-  nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
   coupler_rtd_exe=$coupler_rtd_exe
+  nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
 
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
@@ -301,7 +301,7 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp'
+  spltdiag_suffix_list='gp' # tp
 
   # diag2ts_prefix_list=''
   # diag2ts_suffix_list=''
@@ -455,7 +455,8 @@ DUMPHIST=''
 DUMPDIAG=''
 
 # Repack AGCM history files.
-if [ $with_rtd -eq 1 ]; then
+if [ $with_gcmpak -eq 1 ]; then
+  [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
   GCMPAK="basefile_gcmpak:m"
 else
   GCMPAK=''
@@ -463,6 +464,7 @@ fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
+  [ -s basefile_rtd ]   || bail "basefile_rtd is missing or empty"
   RTDIAG="basefile_rtd:12m"
 else
   RTDIAG=''
@@ -484,7 +486,8 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-  CREATEDIAG="${diag_base}:m"
+  [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
+  CREATEDIAG="basefile_diag:m"
 else
   CREATEDIAG=''
 fi
@@ -512,4 +515,4 @@ echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
-rm -f $jobdefs
+rm -f $jobdefs $pool_flist

@@ -4,8 +4,8 @@
 #  *** SETTINGS ***
 #
 # The name of the model job which is used to get compiling parameters
-# This must be set by the user. 
-# 
+# This must be set by the user.
+#
 MODEL_JOB=$1
 
 if [ -z "$MODEL_JOB" ]; then
@@ -52,4 +52,4 @@ ln -s $CCRNSRC/build/coupler/build build_coupler
 
 echo "Compiling ALL - DONE!"
 
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-*"
+echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
