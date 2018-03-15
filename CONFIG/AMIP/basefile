@@ -206,21 +206,22 @@ cat > Model_Input <<'end_of_data'
  veg=glc2000_1_12x1_12_v2
  soci=mksmksrf_soilcol_global_c090324_cccma
 
- oz=ozclim_zonal
+ oz=ozclim_zonal_cmip6
  oz_chem=randel_ozclim_3d_1980_1999
 
 # oz_rad_trans/oz_chem_trans are the names of the transient ozone concentration data
 # (rcp26,rcp45,rcp85 - choose one!).
 # NOTE!!! Use rcp45 for historical runs!!!!
- oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64
+ oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64
  oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64
 
  ssti=ssti_amip2_360_180
- oxi=iphoxlp
+ oxi=iphoxlp_cmam-961v
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
- flak=uva_lake_frac_t63_from_jos_aug_2016
+ flaku=ulake_definition4_06_thresh_quadrt_0.5
+ flakr=flakr_zero 
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
@@ -238,9 +239,12 @@ cat > Model_Input <<'end_of_data'
   llchem=ipemi_cl_128_64_duemi_orilai_l10;
 
 # lltrans is the name of the transient aerosol emissions forcing data.
+# CMIP6
+  lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1;
+
 # Historic+Future (IPCC) for RCP2.6, RCP4.5 and RCP8.5 (rcp26,rcp45,rcp85 - choose one!):
 # NOTE!!! Use rcp45 for historical runs!!!!
-  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
+#  lltrans=urks_ar5_rcp45_1850_2100_128_64_int;
 #  lltrans=emi_ar5_rcp45_1850_2100_128_64;
 
 # Old Historic to 2005(IPCC):
@@ -277,18 +281,11 @@ cat > Model_Input <<'end_of_data'
  #         comments modified to reflect the documentation of how things are done.
  conc_ozone=-1
 
- # ghg_scenario is the name of a file containing GHG time series data
- # If ghg_scenario is not set then GHG time series will be generated internally
-# ghg_scenario=ipcc4_ghg_a1b_1850-2100
-
- # ghg_internal_init determines which scenario will be used when GHG time
- # series are initialized internally (when ghg_scenario is undefined or null)
- # ghg_internal_init=0  #=> SRES A1B
- # ghg_internal_init=1  #=> RCP-3PD
- # ghg_internal_init=2  #=> RCP-4.5
- # ghg_internal_init=3  #=> RCP-8.5
- # ghg_internal_init=4  #=> RCP-6.0
- ghg_internal_init=2
+ # ghg_scenario is the name of a file containing all GHG time series data
+ # for a particular scenario.
+ # If ghg_scenario is not set then GHG time series will be set to a CONSTANT
+ # default value.
+ ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
 
  # The ghg_xxx parameters determine how the data in ghg_scenario
  # is to be interpolated. ghg_xxx is one of
@@ -309,11 +306,39 @@ cat > Model_Input <<'end_of_data'
 
  # solvarfile contains time depent values of perturbations to the solar constant
  # broken down into separate values for radiation bands and sub bands
- solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP5 dataset
+ #solvarfile=hist_15g_solar_cmip5_lean_6may09_1850_2300_monthly_anom
+ # CMIP6 dataset
+ solvarfile=solarforcing-ref-mon_input4MIPs_solar_CMIP_SOLARIS-HEPPA-3-2_gn_18500101-22991231_anom_v1
 
- # Volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
-# vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
- vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly
+ # The "vtau_scn_mode" parameter determines the nature of the time variations in the stratospheric aerosols.
+ #
+ # vtau_scn_mode  =   -1     continuously update stratospheric aerosols form data in the file "vtau"
+ #                =  YYYYMM  use a constant value from YYYY/MM in the file "vtau"
+ #                = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "vtau"
+ # The default value when vtau_scn_mode is not set is -1.  This means that the run will die if
+ # the runs extends longer than the available dataset.
+ vtau_scn_mode=-1
+# vtau_scn_mode=200501
+
+ # The vtaufile_type parameter defines the "type" of the stratospheric aerosol forcing file.
+ # vtaufile_type = 1 is a dataset that only contains optical thickness at 550 nm
+ #   - for example, sato_volcanic_4_tau_t63_1850_2300_monthly
+ # vtaufile_type = 2 is a dataset that contains optical properties in the CCCma radiation bands
+ # with data on pressure levels
+ #   - for example, cmip_canesm_radiation_185001-201412_v1
+ # NOTE: The value of vtaufile_type and vtaufile must be consistent or the run will crash
+ 
+ vtaufile_type=2
+
+ # Transient volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
+ # vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly
+ # Transient volcanic aerosol optical depths from Vernier (4 lat bands, monthly)
+ # vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
+ # Transient stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
+ vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1
+ # "Control" 1850 stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
+ # vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 
  # Tropopause climatology derived from a 5 year t63, 71 level gcm13d run
  tropclim=trop_clim_ms_z_t63_monthly
@@ -349,8 +374,8 @@ cat > Model_Input <<'end_of_data'
  # "#define radforce" is defined in the model update section below.
 
  # assign the radiative forcing scenario identifier
- # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA
- RF_SCENARIO=CFMIPA
+ # valid values :: SRESA1B SRESA2 SRESB1 2XCO2 4XCO2 2X4XCO2 CFMIPA TEST VOL AERORF PAMRF
+ RF_SCENARIO=TEST
  #RF_SCENARIO=AERORF
  #RF_SCENARIO=PAMRF
 
@@ -358,8 +383,8 @@ cat > Model_Input <<'end_of_data'
  # to exist for the adjusted radiative forcing case. If trop_idx=0 then
  # instantaneous radiative forcing will be used. If trop_idx<0 then a
  # tropopause height will be generated internally by the model.
- trop_idx=-1  # adjusted radiative forcing
- # trop_idx=0  # instantaneous radiative forcing
+ # trop_idx=-1  # adjusted radiative forcing
+ trop_idx=0  # instantaneous radiative forcing
 
  # start_year_r is the starting year for an IPCC experiment (e.g. 1850)
  # It is used only in certain scenarios, currently SRESA1B SRESA2 and SRESB1
@@ -403,7 +428,7 @@ cat > Model_Input <<'end_of_data'
 #
     lon="  128";
    lond="  192";
- ioztyp="    4";
+ ioztyp="    6";
 
 # --------------- Coupled Model Parameters -----------------
 #
@@ -487,7 +512,8 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
- target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
+# target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
+  target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
@@ -517,7 +543,7 @@ cpp1   ---- In addition, neither should be set if not running
 cpp1   ---- with a lake tile and an abort condition in the
 cpp1   ---- model also checks for this.
 #undef flake
-#undef cslm
+#      define cslm
 
 cpp1   ---- Set the saving of tiled fields passed as input to the coupler.
 #      define save_tiled_fields
@@ -636,7 +662,7 @@ cpp1   ---- Flag for selecting use of the biogeochem option
 cpp1 #      define biogeochem
 
 cpp1   ---- Flag for using the ctem code
-#undef agcm_ctem
+#      define agcm_ctem
 
 cpp1   ---- Flag for using river routing scheme in AGCM
 #      define agcm_river_routing
@@ -794,7 +820,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
-  ntld="    1";   ntlk="    0";   ntwt="    2";   iflm="    1";
+  ntld="    1";   ntlk="    3";   ntwt="    2";   iflm="    1";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
   g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
@@ -934,7 +960,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 # tile names
 
   ilt01=GEN;
-  ikt01=GEN;
+  ikt01=ULK; ikt02=RWT; ikt03=RIC;
   iwt01=WAT; iwt02=SIC;
 
 #/ Commonly used COSP options
@@ -1033,6 +1059,16 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #/ COSP calling frequency
   ISCOSP=4
 
+#/============================================
+#/ Start physical parameters used in the model
+#/ Each should start with "pp_" to indicate it is
+#/ a physical parameter.
+
+ pp_solar_const=1360.747 #/ units = W/m^2, PI TSI baseline for CMIP6 solar anomaly
+
+#/ End physical parameters used in the model
+#/============================================
+
 #  * ...................... End Critical Parameters ...........................
 
 ### condef ###
@@ -1043,6 +1079,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  myrssti=off
  openmp=on
  slab=off
+ flake=off
  coupled=on
  noprint=on
  nolist=off
@@ -1284,6 +1321,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c ghgts2_defs
 %c aerosol_defs
 %c ozone_defs
+%c phys_parm_defs
 %c cosp5
 %c rad_force2
 
@@ -1301,8 +1339,9 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 %c init_aerosol_scenario
 %c init_ghg_scenario2
 %c init_ozone_scenario
+%c init_phys_parm
 %c interp_ghg_scenario2
-#%c restart_ctem
+%c restart_ctem
 %c ctem_mpi_putfld
 %c mpi_getcpl2
 %c mpi_putggb2

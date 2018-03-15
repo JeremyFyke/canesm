@@ -17,6 +17,6 @@ set -a
 
 #  * ............................. Deck Definition .............................
 
-. rtdiag73.dk
+. rtdiag74.dk
 
 #end_of_job
