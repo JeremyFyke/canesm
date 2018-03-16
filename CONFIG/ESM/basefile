@@ -286,7 +286,6 @@ cat > Model_Input <<'end_of_data'
  # default value.
  ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
 
-
  # The ghg_xxx parameters determine how the data in ghg_scenario
  # is to be interpolated. ghg_xxx is one of
  # ghg_co2, ghg_ch4, ghg_n2o, ghg_cfc11, ghg_cfc12, ghg_cfc113, ghg_cfc114

@@ -3,6 +3,8 @@ runid_out=$runid               # this is the runid for your run
 date_in=2002_m12               # input run restart date         
 date_out=2002_m12              # your run restart date (currently the same)
 
+year_out=`echo $date_out | cut -f1 -d'_'`
+
 # create a temp dir
 curdir=`pwd`
 tmpdir=$RUNPATH/tmp.restart.$$
@@ -24,7 +26,8 @@ cd $tmpdir
   # Access/save existing restart files
   access x $anin;   save x mc_${runid_out}_${date_out}_an ;         release x
   access x $tsin;   save x mc_${runid_out}_${date_out}_ts ;         release x
-  access x $rsin;   save x mc_${runid_out}_${date_out}_rs ;         release x
+  access x $rsin;   rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
+                    save y mc_${runid_out}_${date_out}_rs ;         release x y
   access x $csin;   save x mc_${runid_out}_${date_out}_cplrs.tar ;  release x
 
 # clean up temp dir
