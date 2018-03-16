@@ -11,7 +11,7 @@ JOBDESC="${runid}_base:m basefile_post:12m"
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2752
-stop=2752
+stop=2760
 
 year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
