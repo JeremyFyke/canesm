@@ -36,7 +36,7 @@ with_gcmpak=1
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=0
+with_rtd=1
 year_rtdiag_start=2652 # set this to the first year of the simulation !!!
 
 # with_rtd_cpl = 0 means include creation of Coupler RTD
@@ -61,10 +61,10 @@ with_time_series=0
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=1
+with_pool=0
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
+chunk_size=12
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -223,7 +223,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=off
   noprint=$noprint
   debug=$debug
-  crawork=${runid}_diagjob
+  crawork=${runid}_$$
 
   gcmtime=10800
   memory1=10000mb
