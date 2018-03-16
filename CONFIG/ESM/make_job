@@ -232,6 +232,9 @@ cat >> $jobdefs << end_jobdefs
   # with the actual date used when creating the submission job
   # offset_year=1
 
+  # year_rtdiag_start is used in the AGCM run time diagnostic file name
+  year_rtdiag_start=$year_rtdiag_start
+
   # Coupling related parameters
   coupled=on
   ocnmod="00002"

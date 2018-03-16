@@ -6,7 +6,7 @@ runid=runid
 months=6
 
 # A model run with post-processing on ppp
-JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
+JOBDESC="${runid}_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
@@ -230,6 +230,9 @@ cat >> $jobdefs << end_jobdefs
   # with the actual date used when creating the submission job
   # offset_year=2002
   offset_year=1
+
+  # year_rtdiag_start is used in the AGCM run time diagnostic file name
+  year_rtdiag_start=$year_rtdiag_start
 
   # Coupling related parameters
   coupled=on
