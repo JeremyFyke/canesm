@@ -141,7 +141,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_repo=
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
-  nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
+  nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
   # MPI configuration changes: 5-node configuration
   # nproc_a=2
