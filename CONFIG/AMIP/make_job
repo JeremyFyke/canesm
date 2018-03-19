@@ -87,6 +87,8 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
+             lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1
+             vtaufile=cmip_canesm_radiation_185001-201412_v1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
