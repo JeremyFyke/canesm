@@ -2,20 +2,18 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-hash -r 
-
 runid=runid
 months=12
 
 # A model run with post-processing on ppp
-JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_post:12m"
+JOBDESC="${runid}_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2652
-stop=2660
+start=2752
+stop=2760
 
-year_rtdiag_start=2652 # set this to the first year of the simulation !!!
+year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
 debug=off
 
@@ -53,7 +51,6 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
-             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_1850
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -74,7 +71,6 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
-             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -95,7 +91,6 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
-             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -130,7 +125,6 @@ cat >> $jobdefs << end_jobdefs
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
-  emis_co2_file=$emis_co2_file
   ghg_scenario=$ghg_scenario
 
   # degug = on means keep the temporary execution directory after the program finishes
@@ -238,6 +232,9 @@ cat >> $jobdefs << end_jobdefs
   # with the actual date used when creating the submission job
   # offset_year=1
 
+  # year_rtdiag_start is used in the AGCM run time diagnostic file name
+  year_rtdiag_start=$year_rtdiag_start
+
   # Coupling related parameters
   coupled=on
   ocnmod="00002"
@@ -318,7 +315,7 @@ cat >> $jobdefs << end_jobdefs
   # nemo_nn_stock=1
 
   # The number of NEMO time steps between calls to sbc and LIM2 (or CICE)
-  nemo_nn_fsbc=1
+  nemo_nn_fsbc=3
 
   # nemo_nn_ice identifies the ice model
   #   nemo_nn_ice = 0 mean no sea ice
@@ -332,7 +329,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_ln_ctl=.true.
 
   # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
-  nemo_nn_msh=0
+  nemo_nn_msh=1
 
   model_version=gcm18
 

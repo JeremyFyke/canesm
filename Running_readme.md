@@ -165,15 +165,15 @@ on hare or brooks.
         make                                    # create a new model binary
         save mc_${runid}_${rsyear}_m12_ab mc_${runid}_${rsyear}_m12_ab # save the binary in $RUNPATH
         release mc_${runid}_${rsyear}_m12_ab    # clean up again
-    
-    If only a few subroutines are modified, the compilation process should take much less time. 
+
+    If only a few subroutines are modified, the compilation process should take much less time.
     When testing compilation flags, they can be modified in `makefile` (search for FFLAGS variable).
     Please note that after changing the compilation flags, a clean recompile may be required:
-    
+
         make clean
-        
-    After that, repeate the above steps.
-    
+
+    After that, repeat the above steps.
+
 6. **Record the run in the database**
 
     Currently this must be done manually, but will be automated in future. Edit the relevant table

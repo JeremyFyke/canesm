@@ -137,7 +137,7 @@ cat > Model_Input <<'end_of_data'
  RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
  username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
 
- year="yyy"; mon="mm"; year_restart="yyy"; mon_restart="mm";
+ year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
  months=1; kfinal="0000000000";
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
@@ -188,10 +188,10 @@ cat > Model_Input <<'end_of_data'
 
 #/ Set variable here again so it is usable in gcmjcl.dk
 # coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
-coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
-coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
-coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
-coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
+ coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+ coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+ coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+ coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 

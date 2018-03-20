@@ -1,15 +1,9 @@
 #!/bin/sh
-anin=mc_ozone_oxidants_lakes_2002_m12_an
-rsin=mc_ozone_oxidants_lakes_2002_m12_rs
-tsin=ma_runup_amip01_ad07testctem3l_cslm_2002_m12_ts
-csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
+runid_out=$runid               # this is the runid for your run
+date_in=2002_m12               # input run restart date         
+date_out=2002_m12              # your run restart date (currently the same)
 
-runid_out=runid
-
-year_in=2002                    # input run restart year in rs file
-month_in=12                     # input run restart month in rs file
-year_out=2002                   # your run restart year
-month_out=12                    # your run restart month
+year_out=`echo $date_out | cut -f1 -d'_'`
 
 # create a temp dir
 curdir=`pwd`
@@ -17,26 +11,24 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-# AN file
-access  x ${anin}
-save    x mc_${runid_out}_${year_out}_m${month_out}_an
-release x
+# An existing AGCM restart file
+rsin=mc_ozone_oxidants_lakes_2002_m12_rs
 
-# AGCM RS file (use rstime to reset kount value)
-access  x ${rsin}
-rstime  x x2 restart_year=$year_out iyear=`expr $year_out + 1`
-save    x2 mc_${runid_out}_${year_out}_m${month_out}_rs
-release x x2
+# An existing AGCM CTEM restart file
+tsin=ma_runup_amip01_ad07testctem3l_cslm_2002_m12_ts
 
-# AGCM TS file
-access  x ${tsin}
-save    x mc_${runid_out}_${year_out}_m${month_out}_ts
-release x
+# An existing AGCM AN file
+anin=mc_ozone_oxidants_lakes_2002_m12_an
 
-# CPL RS file
-access  x ${csin}
-save    x mc_${runid_out}_${year_out}_m${month_out}_cplrs.tar
-release x
+# Existing COUPLER and NEMO restart files (new coupler)
+csin=mc_ccpl03-07b02_xc40v2_2651_m12_cplrs.tar
+
+# Access/save existing restart files
+access x $anin;   save x mc_${runid_out}_${date_out}_an ;         release x
+access x $tsin;   save x mc_${runid_out}_${date_out}_ts ;         release x
+access x $rsin;   rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
+                  save y mc_${runid_out}_${date_out}_rs ;         release x y
+access x $csin;   save x mc_${runid_out}_${date_out}_cplrs.tar ;  release x
 
 # clean up temp dir
 cd $curdir

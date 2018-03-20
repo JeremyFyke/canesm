@@ -16,7 +16,7 @@ runid=runid
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
 start=2003
-stop=2008
+stop=2003
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -36,8 +36,20 @@ with_gcmpak=1
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=0
+with_rtd=1
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+
+# with_rtd_cpl = 0 means include creation of Coupler RTD
+# with_rtd = anything else means do not include Coupler RTD
+with_rtd_cpl=1
+coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+
+# with_rtd_nemo = 0 means include creation of NEMO RTD
+# with_rtd = anything else means do not include NEMO RTD
+with_rtd_nemo=0
+nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
+nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
+nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_daig = anything else means do not include AGCM diangostic
@@ -49,10 +61,10 @@ with_time_series=0
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=1
+with_pool=0
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
+chunk_size=12
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -211,7 +223,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=off
   noprint=$noprint
   debug=$debug
-  crawork=${runid}_diagjob
+  crawork=${runid}_diagjob_$$
 
   gcmtime=10800
   memory1=10000mb
@@ -239,7 +251,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs ts an ab  cplhist.nc cplrs.tar cpl.exe'
+  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -458,6 +470,20 @@ else
   RTDIAG=''
 fi
 
+if [ $with_rtd_nemo -eq 1 ]; then
+  RTDIAG_NEMO="basefile_rtd_nemo:12m"
+  echo "Doing NEMO RTD"
+else
+  RTDIAG_NEMO=''
+fi
+
+if [ $with_rtd_cpl -eq 1 ]; then
+  RTDIAG_CPL="basefile_rtd_coupler:12m"
+  echo "Doing Coupler RTD"
+else
+  RTDIAG_CPL=''
+fi
+
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
   [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
@@ -484,7 +510,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

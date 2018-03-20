@@ -33,44 +33,23 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_P
 
 echo "Compiling CanDIAG..."
 compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
-status_candiag=$?
-echo status_candiag=$status_candiag
-if [ $status_candiag -ne 0 ] ; then
-    echo "Compiling CanDIAG - ABORT!"
-    echo "Please check .compile-canesm-candiag-$$.log"
-    exit
-else
-    echo "Compiling CanDIAG - DONE!"
-fi
+echo "Compiling CanDIAG - DONE!"
 
 # 2. Compile CanAM (with saving executable)
 echo "Compiling CanAM..."
-compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 & pid_canam=$!
+compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
 echo "Compiling CanCPL..."
-compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 & pid_cancpl=$!
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
-# retrieve exit status of background processes
-wait $pid_canam  ; status_canam=$?
-wait $pid_cancpl ; status_cancpl=$?
+wait
 
 # Create symlinks to build directories for CanAM and CanCPL
 rm -f build_agcm build_coupler
 ln -s $CCRNSRC/build/agcm/build    build_agcm
 ln -s $CCRNSRC/build/coupler/build build_coupler
 
-# check exit status
-echo status_canam=$status_canam
-if [ $status_canam -ne 0 ] ; then
-  echo "Compiling CanAM - ABORT!"
-  echo "Please check .compile-canesm-canam-$$.log and build_canam/make-*"
-fi
-
-echo status_cancpl=$status_cancpl
-if [ $status_cancpl -ne 0 ] ; then
-  echo "Compiling CanCPL - ABORT!"
-  echo "Please check .compile-canesm-cancpl-$$.log and coupler/make-*"
-fi
-
 echo "Compiling ALL - DONE!"
+
+echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
