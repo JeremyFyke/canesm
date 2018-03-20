@@ -11,20 +11,11 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-#!/bin/sh
-
-access x mc_${runid_in_a}_${date_in}_an; save x mc_${runid_out}_${date_out}_an ; release x
-access x mc_${runid_in_a}_${date_in}_rs; save x mc_${runid_out}_${date_out}_rs ; release x
-access x mc_${runid_in_a}_${date_in}_ts_nmf; save x mc_${runid_out}_${date_out}_ts ; release x
-access x mc_${runid_in_c}_${date_in}_cplrs.tar ; save x mc_${runid_out}_${date_out}_cplrs.tar ; release x
+access x mc_${runid_in_a}_${date_in}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
+access x mc_${runid_in_a}_${date_in}_rs         ; save x mc_${runid_out}_${date_out}_rs         ; release x
+access x mc_${runid_in_a}_${date_in}_ts_nmf     ; save x mc_${runid_out}_${date_out}_ts         ; release x
+access x mc_${runid_in_c}_${date_in}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
 access x mc_${runid_in_c}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
-
-## There is no "ts" files for the pah-057 run so we need to get one.
-## Do this by grabbing one from the AMIP runs.  Should work...
-
-#tsin=mc_${runid_in_a}_2750_m12_ts
-#access $tsin $tsin
-
 
 # clean up temp dir
 cd $curdir
