@@ -5,6 +5,8 @@ runid_out=canam5_tuning_j07d
 date_in=2751_m12                    # input run restart date         
 date_out=2751_m12                   # your run restart date (currently the same)
 
+year_out=`echo $date_out | cut -f1 -d'_'`
+
 # create a temp dir
 curdir=`pwd`
 tmpdir=$RUNPATH/tmp.restart.$$
@@ -12,7 +14,8 @@ mkdir -p $tmpdir
 cd $tmpdir
 
 access x mc_${runid_in_a}_${date_in}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
-access x mc_${runid_in_a}_${date_in}_rs         ; save x mc_${runid_out}_${date_out}_rs         ; release x
+access x mc_${runid_in_a}_${date_in}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
+                                                  save y mc_${runid_out}_${date_out}_rs         ; release x y
 access x mc_${runid_in_a}_${date_in}_ts_nmf     ; save x mc_${runid_out}_${date_out}_ts         ; release x
 access x mc_${runid_in_c}_${date_in}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
 access x mc_${runid_in_c}_${date_in}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
