@@ -240,13 +240,13 @@ cat >> $jobdefs << end_jobdefs
   ocnmod="00002"
   icemod="00001"
   # Use a 1 day coupling frequency
-  # ksteps=96
-  # isbeg=96
-  # israd=96
+  ksteps=96
+  isbeg=96
+  israd=96
   # Use a 3 hour coupling frequency
-  ksteps=12
-  isbeg=12
-  israd=96 # set 24-h saving frequency
+  # ksteps=12
+  # isbeg=12
+  # israd=96 # set 24-h saving frequency
   # Use a 1 hour coupling frequency
   # ksteps=4
   # isbeg=4
