@@ -3,7 +3,7 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=runid
-months=6
+months=12
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
