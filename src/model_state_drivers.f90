@@ -3,8 +3,12 @@
 
 module model_state_drivers
 
+
+    ! A. Asaadi - merged with the NSC version 
+    ! March 2018
+
     ! J. Melton
-    ! Nov 2016
+    ! Nov 2017
 
     use fileIOModule
     use generalUtils, only : closeEnough
@@ -221,12 +225,12 @@ contains
         !> Save the longitudes and latitudes over the region of interest for making the
         !! output files.
         totsize = myDomain%cntx * myDomain%cnty
-        allocate(myDomain%latLandCell(totsize),&
-                 myDomain%lonLandCell(totsize),&
-                 myDomain%latLandIndex(totsize),&
-                 myDomain%lonLandIndex(totsize),&
-                 myDomain%latLocalIndex(totsize),&
-                 myDomain%lonLocalIndex(totsize),&
+        allocate(myDomain%latLandCell(totsize),    &
+                 myDomain%lonLandCell(totsize),    &
+                 myDomain%latLandIndex(totsize),   &
+                 myDomain%lonLandIndex(totsize),   &
+                 myDomain%latLocalIndex(totsize),  &
+                 myDomain%lonLocalIndex(totsize),  &
                  myDomain%latUnique(myDomain%cnty),&
                  myDomain%lonUnique(myDomain%cntx))
 
@@ -270,7 +274,7 @@ contains
                 print*,'but that may not be land. Check your input files to be sure'
             end if
         end if
-        
+
         nlat = 1
 
         !> To determine nmos, we use the largest number in the input file variable nmtest
@@ -285,7 +289,8 @@ contains
         ilg = nlat * nmos
 
         !> Lastly, open some files so they are ready
-        rsid = ncOpen(rs_file_to_overwrite, nf90_write)
+
+        rsid = ncOpen(rs_file_to_overwrite, nf90_write) 
 
         if (ctem_on) then
             co2id = ncOpen(CO2File, nf90_nowrite)
@@ -395,9 +400,15 @@ contains
         logical, pointer :: lnduseon
         real, pointer, dimension(:,:,:) :: fcancmxrow           !
         real, pointer, dimension(:,:,:) :: gleafmasrow          !
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
+        real, pointer, dimension(:,:,:) :: gleafmassrow         !
         real, pointer, dimension(:,:,:) :: bleafmasrow          !
         real, pointer, dimension(:,:,:) :: stemmassrow          !
+        real, pointer, dimension(:,:,:) :: stemmassnsrow        !
+        real, pointer, dimension(:,:,:) :: stemmasssrow         !
         real, pointer, dimension(:,:,:) :: rootmassrow          !
+        real, pointer, dimension(:,:,:) :: rootmassnsrow        !
+        real, pointer, dimension(:,:,:) :: rootmasssrow         !
         real, pointer, dimension(:,:,:) :: pstemmassrow         !
         real, pointer, dimension(:,:,:) :: pgleafmassrow        !
         real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
@@ -435,9 +446,15 @@ contains
         lnduseon          => c_switch%lnduseon
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
+        gleafmasnsrow     => vrot%gleafmas_ns
+        gleafmassrow      => vrot%gleafmas_s
         bleafmasrow       => vrot%bleafmas
         stemmassrow       => vrot%stemmass
+        stemmassnsrow     => vrot%stemmass_ns
+        stemmasssrow      => vrot%stemmass_s
         rootmassrow       => vrot%rootmass
+        rootmassnsrow     => vrot%rootmass_ns
+        rootmasssrow      => vrot%rootmass_s
         pstemmassrow      => vrot%pstemmass
         pgleafmassrow     => vrot%pgleafmass
         twarmm            => vrot%twarmm
@@ -652,10 +669,17 @@ contains
             dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
             fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
 
-            gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            stemmassrow = ncGet3DVar(initid, 'stemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            gleafmasrow   = ncGet3DVar(initid, 'gleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            gleafmasnsrow = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            gleafmassrow  = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            bleafmasrow   = ncGet3DVar(initid, 'bleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmassrow   = ncGet3DVar(initid, 'stemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmassnsrow = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmasssrow  = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmassrow   = ncGet3DVar(initid, 'rootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmassnsrow = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmasssrow  = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+
 
             !>If fire and competition are on, save the stemmass and rootmass for use in burntobare subroutine on the first timestep.
             if (dofire .and. PFTCompetition) then
@@ -727,12 +751,18 @@ contains
 
                         do j = 1,icc
                             if (.not. crop(j)) fcancmxrow(i,m,j) = 0.0
-                            gleafmasrow(i,m,j)=0.0
-                            bleafmasrow(i,m,j)=0.0
-                            stemmassrow(i,m,j)=0.0
-                            rootmassrow(i,m,j)=0.0
-                            lfstatusrow(i,m,j)=4
-                            pandaysrow(i,m,j)=0
+                            gleafmasrow(i,m,j)  =0.0
+                            gleafmasnsrow(i,m,j)=0.0
+                            gleafmassrow(i,m,j) =0.0
+                            bleafmasrow(i,m,j)  =0.0
+                            stemmassrow(i,m,j)  =0.0
+                            stemmassnsrow(i,m,j)=0.0
+                            stemmasssrow(i,m,j) =0.0
+                            rootmassrow(i,m,j)  =0.0
+                            rootmassnsrow(i,m,j)=0.0
+                            rootmasssrow(i,m,j) =0.0
+                            lfstatusrow(i,m,j)  =4
+                            pandaysrow(i,m,j)   =0
                         enddo
 
                         lfstatusrow(i,m,1)=2
@@ -794,9 +824,15 @@ contains
         logical, pointer :: lnduseon
         real, pointer, dimension(:,:,:) :: fcancmxrow           !
         real, pointer, dimension(:,:,:) :: gleafmasrow          !
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
+        real, pointer, dimension(:,:,:) :: gleafmassrow         !
         real, pointer, dimension(:,:,:) :: bleafmasrow          !
         real, pointer, dimension(:,:,:) :: stemmassrow          !
+        real, pointer, dimension(:,:,:) :: stemmassnsrow        ! 
+        real, pointer, dimension(:,:,:) :: stemmasssrow         ! 
         real, pointer, dimension(:,:,:) :: rootmassrow          !
+        real, pointer, dimension(:,:,:) :: rootmassnsrow        !
+        real, pointer, dimension(:,:,:) :: rootmasssrow         !
         real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
         real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
         real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
@@ -824,9 +860,15 @@ contains
         lnduseon          => c_switch%lnduseon
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
+        gleafmasnsrow     => vrot%gleafmas_ns
+        gleafmassrow      => vrot%gleafmas_s
         bleafmasrow       => vrot%bleafmas
         stemmassrow       => vrot%stemmass
+        stemmassnsrow     => vrot%stemmass_ns
+        stemmasssrow      => vrot%stemmass_s
         rootmassrow       => vrot%rootmass
+        rootmassnsrow     => vrot%rootmass_ns
+        rootmasssrow      => vrot%rootmass_s
         twarmm            => vrot%twarmm
         tcoldm            => vrot%tcoldm
         gdd5              => vrot%gdd5
@@ -880,9 +922,15 @@ contains
 
             call ncPut3DVar(rsid, 'fcancmx', fcancmxrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'gleafmas', gleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'gleafmas_ns', gleafmasnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'gleafmas_s', gleafmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'bleafmas', bleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'stemmass', stemmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'stemmass_ns', stemmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'stemmass_s', stemmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'rootmass', rootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'rootmass_ns', rootmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'litrmass', litrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'soilcmas', soilcmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'lfstatus', real(lfstatusrow), start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])

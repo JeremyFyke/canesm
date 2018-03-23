@@ -2,7 +2,7 @@
 !! Once the variables are generated, corresponding NetCDF output files are created.
 module xmlManager
     use outputManager,  only : outputDescriptor, outputDescriptors, descriptorCount, &
-                                variant, variants, variantCount
+                               variant, variants, variantCount
     use xmlParser,      only : xml_process
     implicit none
     public :: loadoutputDescriptor

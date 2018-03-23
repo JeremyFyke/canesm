@@ -5,20 +5,20 @@ module outputManager
 
     implicit none
 
-    public :: generateOutputFiles
+    public  :: generateOutputFiles
     private :: generateNetCDFFile
     private :: addVariable
     private :: validGroup
     private :: validTime
     private :: generateFilename
     private :: getDescriptor
-    public :: getIdByKey
+    public  :: getIdByKey
     public  :: createNetCDF
     private :: determineTime
     private :: identityVector
-    public :: writeOutput1D
+    public  :: writeOutput1D
     public  :: closeNCFiles
-    public :: checkForTime
+    public  :: checkForTime
 
     type simulationDomain
         real, dimension(:), allocatable     :: lonLandCell, latLandCell     !< Long/Lat values of only the land cells in our model domain
@@ -63,7 +63,7 @@ module outputManager
     type netcdfVar
         integer         :: ncid
         character(30)   :: key
-        character(350)   :: filename
+        character(350)  :: filename
     end type
 
     integer, parameter  :: maxncVariableNumber = 300        !< Maximum number of netcdf output files to make (can be adjusted)
@@ -86,7 +86,7 @@ contains
 
         implicit none
 
-        integer             :: i
+        integer  :: i
 
         do i = 1, variantCount
             call generateNetCDFFile(variants(i)%nameInCode, variants(i)%timeFrequency,&
@@ -110,7 +110,7 @@ contains
         character(*), intent(in)                :: nameInCode, timeFreq, descriptorLabel, units
         character(*), intent(inout)             :: outputForm
         type(outputDescriptor)                  :: descriptor
-        character(350)                           :: filename = ''
+        character(350)                          :: filename = ''
         logical                                 :: isTimeValid, isGroupValid, fileCreatedOk
         integer                                 :: id
 
@@ -269,8 +269,8 @@ contains
         implicit none
 
         type(outputDescriptor), intent(in)    :: descriptor
-        character(*), intent(in)                :: outputForm
-        character(80)                           :: suffix = ''
+        character(*), intent(in)              :: outputForm
+        character(80)                         :: suffix = ''
 
         select case(trim(outputForm))
             case("pft")
@@ -768,7 +768,6 @@ contains
         allocate(timeWritten(timeIndex))
         timeWritten= ncGetDimValues(ncid, "time", count = (/timeIndex/))
         posTimeWanted = checkForTime(timeIndex,timeWritten,localStamp(1))
-
             if (posTimeWanted == 0) then
             print*,'missing timestep in output file',key,localStamp
                 stop

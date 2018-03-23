@@ -394,17 +394,19 @@ end subroutine initializeLandCover
 !! related carbon emissions. set of rules are followed to determine the fate of carbon that
 !! results from deforestation or replacement of grasslands by crops.
 
-subroutine    luc(         il1,       il2,  nilg,      nol2pfts,    & !1    
-                        grclarea, pfcancmx, nfcancmx,      iday,    & !2    
-                       todfrac,yesfrac,interpol,PFTCompetition,leapnow, & !3
-!    ----------------------- inputs above this line -------------       
-                         gleafmas, bleafmas, stemmass, rootmass,    & !4  
-                         litrmass, soilcmas, vgbiomas, gavgltms,    & !5   
-                         gavgscms,  fcancmx,   fcanmx,              & !6
-!    ----------- updates above this line, outputs below ---------
-                         lucemcom, lucltrin, lucsocin)                !7  
+subroutine    luc(il1,       il2,         nilg,         nol2pfts,     &     
+                  grclarea,  pfcancmx,    nfcancmx,     iday,         &     
+                  todfrac,   yesfrac,interpol,PFTCompetition,leapnow, & 
+!---------------- inputs above this line -----------------------------       
+                  gleafmas,  gleafmas_ns, gleafmas_s,   bleafmas,     &
+                  stemmass,  stemmass_ns, stemmass_s,                 &
+                  rootmass,  rootmass_ns, rootmass_s,                 & 
+                  litrmass,  soilcmas,    vgbiomas,     gavgltms,     &   
+                  gavgscms,  fcancmx,     fcanmx,                     & 
+!---------------- updates above this line, outputs below -------------
+                  lucemcom, lucltrin, lucsocin)                  
 !
-!     ----------------------------------------------------------------
+! ----------------------------------------------------------------
 !
 !     31  Jan 2014  - Moved parameters to global file (ctem_params.f90)
 !     J. Melton
@@ -449,16 +451,22 @@ subroutine    luc(         il1,       il2,  nilg,      nol2pfts,    & !1
       integer bareiord(nilg)    !<bare fraction increases or decreases
       integer lrgstpft(1)       !<
       logical leapnow           !< true if this year is a leap year. Only used if the switch 'leap' is true.
-      logical  interpol         !<if todfrac & yesfrac are provided then interpol must be set to false so that 
+      logical interpol          !<if todfrac & yesfrac are provided then interpol must be set to false so that 
                                 !<this subroutine doesn't do its own interpolation using pfcancmx and nfcancmx 
                                 !<which are year end values
       logical  luctkplc(nilg)   !<
       logical  PFTCompetition   !<true if the competition subroutine is on.
 
       real gleafmas(nilg,icc)   !<green or live leaf mass in kg c/m2, for the 9 pfts
+      real gleafmas_ns(nilg,icc)!<non-structural green or live leaf mass in kg c/m2, for the 9 pfts
+      real gleafmas_s(nilg,icc) !<structural green or live leaf mass in kg c/m2, for the 9 pfts
       real bleafmas(nilg,icc)   !<brown or dead leaf mass in kg c/m2, for the 9 pfts
       real stemmass(nilg,icc)   !<stem biomass in kg c/m2, for the 9 pfts
+      real stemmass_ns(nilg,icc)!<non-structural stem biomass in kg c/m2, for the 9 pfts
+      real stemmass_s(nilg,icc) !<structurla stem biomass in kg c/m2, for the 9 pfts
       real rootmass(nilg,icc)   !<root biomass in kg c/m2, for the 9 pfts
+      real rootmass_ns(nilg,icc)!<non-structural root biomass in kg c/m2, for the 9 pfts 
+      real rootmass_s(nilg,icc) !<structural root biomass in kg c/m2, for the 9 pfts
       real fcancmx(nilg,icc)    !<max. fractional coverages of ctem's 9 pfts.
       real pfcancmx(nilg,icc)   !<previous max. fractional coverages of ctem's 9 pfts.
       real vgbiomas(nilg)       !<grid averaged vegetation biomass, kg c/m2
@@ -863,12 +871,18 @@ subroutine    luc(         il1,       il2,  nilg,      nol2pfts,    & !1
       do 570 j = 1, icc
           if(fraciord(i,j).eq.1)then
             term = fcancmy(i,j)/fcancmx(i,j)
-            gleafmas(i,j)=gleafmas(i,j)*term
-            bleafmas(i,j)=bleafmas(i,j)*term
-            stemmass(i,j)=stemmass(i,j)*term
-            rootmass(i,j)=rootmass(i,j)*term
-            litrmass(i,j)=litrmass(i,j)*term
-            soilcmas(i,j)=soilcmas(i,j)*term
+            gleafmas(i,j)   = gleafmas(i,j)*term
+            gleafmas_ns(i,j)= gleafmas_ns(i,j)*term
+            gleafmas_s(i,j) = gleafmas_s(i,j)*term
+            bleafmas(i,j)   = bleafmas(i,j)*term
+            stemmass(i,j)   = stemmass(i,j)*term
+            stemmass_ns(i,j)= stemmass_ns(i,j)*term
+            stemmass_s(i,j) = stemmass_s(i,j)*term
+            rootmass(i,j)   = rootmass(i,j)*term
+            rootmass_ns(i,j)= rootmass_ns(i,j)*term
+            rootmass_s(i,j) = rootmass_s(i,j)*term
+            litrmass(i,j)   = litrmass(i,j)*term
+            soilcmas(i,j)   = soilcmas(i,j)*term
           endif 
 570   continue
 !>
@@ -996,12 +1010,18 @@ subroutine    luc(         il1,       il2,  nilg,      nol2pfts,    & !1
             litrmass(i,j)=litrmass(i,j)+grdenpap(i)+grdenlit(i)
             soilcmas(i,j)=soilcmas(i,j)+grdenfur(i)+grdensoc(i)
           else
-            gleafmas(i,j)=0.0
-            bleafmas(i,j)=0.0
-            stemmass(i,j)=0.0
-            rootmass(i,j)=0.0
-            litrmass(i,j)=0.0
-            soilcmas(i,j)=0.0
+            gleafmas(i,j)   = 0.0
+            gleafmas_ns(i,j)= 0.0
+            gleafmas_s(i,j) = 0.0
+            bleafmas(i,j)   = 0.0
+            stemmass(i,j)   = 0.0
+            stemmass_ns(i,j)= 0.0
+            stemmass_s(i,j) = 0.0
+            rootmass(i,j)   = 0.0
+            rootmass_ns(i,j)= 0.0
+            rootmass_s(i,j) = 0.0
+            litrmass(i,j)   = 0.0
+            soilcmas(i,j)   = 0.0
           endif
 650   continue
  
@@ -1076,7 +1096,7 @@ subroutine    luc(         il1,       il2,  nilg,      nol2pfts,    & !1
 !>
       do 750 j = 1, icc
           vgbiomas(i)=vgbiomas(i)+fcancmx(i,j)*(gleafmas(i,j)+ &
-                     bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
+                      bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
           gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j)
           gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j)
 750   continue

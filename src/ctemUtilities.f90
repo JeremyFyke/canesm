@@ -28,7 +28,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:)    :: altotacc_gat !(ilg)   !<
     !real, pointer, dimension(:)    :: pregacc_gat !(ilg)    !<
     real, pointer, dimension(:)    :: netrad_gat !(ilg)     !<
-!     real, pointer, dimension(:)    :: preacc_gat !(ilg)     !<
+    !real, pointer, dimension(:)    :: preacc_gat !(ilg)     !<
     real, pointer, dimension(:) :: anmossac_t
     real, pointer, dimension(:) :: rmlmossac_t
     real, pointer, dimension(:) :: gppmossac_t
@@ -66,10 +66,10 @@ subroutine dayEndCTEMPreparation(nml,nday)
     fsinacc_gat       => vgat%fsinacc_gat
     flutacc_gat       => vgat%flutacc_gat
     flinacc_gat       => vgat%flinacc_gat
-!     pregacc_gat       => vgat%pregacc_gat
+    !pregacc_gat       => vgat%pregacc_gat
     altotacc_gat      => vgat%altotacc_gat
     netrad_gat        => vgat%netrad_gat
-!     preacc_gat        => vgat%preacc_gat
+    !preacc_gat        => vgat%preacc_gat
     ipeatlandgat      => vgat%ipeatland
     tbaraccgat_t      => ctem_tile%tbaraccgat_t
     tbarcacc_t        => ctem_tile%tbarcacc_t
@@ -122,17 +122,17 @@ subroutine dayEndCTEMPreparation(nml,nday)
 
         do 831 j=1,ignd
             tbaraccgat_t(i,j)=tbaraccgat_t(i,j)/real(nday)
-            tbarcacc_t(i,j) = tbaraccgat_t(i,j)
+            tbarcacc_t(i,j)  = tbaraccgat_t(i,j)
             tbarcsacc_t(i,j) = tbaraccgat_t(i,j)
-            tbargacc_t(i,j) = tbaraccgat_t(i,j)
+            tbargacc_t(i,j)  = tbaraccgat_t(i,j)
             tbargsacc_t(i,j) = tbaraccgat_t(i,j)
             !
             thliqcacc_t(i,j)=thliqcacc_t(i,j)/real(nday)
             thliqgacc_t(i,j)=thliqgacc_t(i,j)/real(nday)
             thicecacc_t(i,j)=thicecacc_t(i,j)/real(nday)
             thicegacc_t(i,j)=thicegacc_t(i,j)/real(nday) ! EC Jan 31 2017.
-            thliqacc_t(i,j)=thliqacc_t(i,j)/real(nday) ! Assume this replaces YW's thlqaccgat_m.
-            thiceacc_t(i,j)=thiceacc_t(i,j)/real(nday) ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
+            thliqacc_t(i,j) =thliqacc_t(i,j)/real(nday) ! Assume this replaces YW's thlqaccgat_m.
+            thiceacc_t(i,j) =thiceacc_t(i,j)/real(nday) ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
     831 continue
 
         do 832 j = 1, icc
@@ -149,7 +149,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
         if (ipeatlandgat(i) > 0) then
             anmossac_t(i) = anmossac_t(i)/real(nday)
             rmlmossac_t(i)= rmlmossac_t(i)/real(nday)
-            gppmossac_t(i) = gppmossac_t(i)/real(nday)
+            gppmossac_t(i)= gppmossac_t(i)/real(nday)
         endif
 
     end do !nml loop
@@ -265,7 +265,7 @@ subroutine accumulateForCTEM(nml)
     fsinacc_gat       => vgat%fsinacc_gat
     flutacc_gat       => vgat%flutacc_gat
     flinacc_gat       => vgat%flinacc_gat
-    !pregacc_gat       => vgat%pregacc_gat
+    !pregacc_gat      => vgat%pregacc_gat
     altotacc_gat      => vgat%altotacc_gat
     netrad_gat        => vgat%netrad_gat
     preacc_gat        => vgat%preacc_gat
@@ -291,50 +291,50 @@ subroutine accumulateForCTEM(nml)
     taaccgat_t        => ctem_tile%taaccgat_t
     uvaccgat_t        => ctem_tile%uvaccgat_t
     vvaccgat_t        => ctem_tile%vvaccgat_t
-    ancsmoss         => vgat%ancsmoss
-    angsmoss         => vgat%angsmoss
-    ancmoss          => vgat%ancmoss
-    angmoss          => vgat%angmoss
-    rmlcsmoss        => vgat%rmlcsmoss
-    rmlgsmoss        => vgat%rmlgsmoss
-    rmlcmoss         => vgat%rmlcmoss
-    rmlgmoss         => vgat%rmlgmoss
-    FC => class_gat%FC
-    FG => class_gat%FG
+    ancsmoss          => vgat%ancsmoss
+    angsmoss          => vgat%angsmoss
+    ancmoss           => vgat%ancmoss
+    angmoss           => vgat%angmoss
+    rmlcsmoss         => vgat%rmlcsmoss
+    rmlgsmoss         => vgat%rmlgsmoss
+    rmlcmoss          => vgat%rmlcmoss
+    rmlgmoss          => vgat%rmlgmoss
+    FC  => class_gat%FC
+    FG  => class_gat%FG
     FCS => class_gat%FCS
     FGS => class_gat%FGS
     FSIHGAT => class_gat%FSIHGAT
     FSVHGAT => class_gat%FSVHGAT
     ALIRGAT => class_gat%ALIRGAT
     ALVSGAT => class_gat%ALVSGAT
-    FSSROW => class_rot%FSSROW
-    GTGAT => class_gat%GTGAT
-    FDLGAT => class_gat%FDLGAT
-    PREGAT => class_gat%PREGAT
+    FSSROW  => class_rot%FSSROW
+    GTGAT   => class_gat%GTGAT
+    FDLGAT  => class_gat%FDLGAT
+    PREGAT  => class_gat%PREGAT
     FSNOGAT => class_gat%FSNOGAT
-    TCANO => class_gat%TCANO
-    TCANS => class_gat%TCANS
-    TAGAT => class_gat%TAGAT
-    VLGAT => class_gat%VLGAT
-    ULGAT => class_gat%ULGAT
+    TCANO   => class_gat%TCANO
+    TCANS   => class_gat%TCANS
+    TAGAT   => class_gat%TAGAT
+    VLGAT   => class_gat%VLGAT
+    ULGAT   => class_gat%ULGAT
     FSGGGAT => class_gat%FSGGGAT
     TBARGAT => class_gat%TBARGAT
     FSGSGAT => class_gat%FSGSGAT
-    TBARC => class_gat%TBARC
-    TBARG => class_gat%TBARG
-    TBARCS => class_gat%TBARCS
-    TBARGS => class_gat%TBARGS
-    THLIQC => class_gat%THLIQC
-    THLIQG => class_gat%THLIQG
-    THICEC => class_gat%THICEC
-    THICEG => class_gat%THICEG
+    TBARC   => class_gat%TBARC
+    TBARG   => class_gat%TBARG
+    TBARCS  => class_gat%TBARCS
+    TBARGS  => class_gat%TBARGS
+    THLIQC  => class_gat%THLIQC
+    THLIQG  => class_gat%THLIQG
+    THICEC  => class_gat%THICEC
+    THICEG  => class_gat%THICEG
     FSGVGAT => class_gat%FSGVGAT
     THICGAT => class_gat%THICGAT
     THLQGAT => class_gat%THLQGAT
-    ancsveggat        => vgat%ancsveg
-    ancgveggat        => vgat%ancgveg
-    rmlcsveggat       => vgat%rmlcsveg
-    rmlcgveggat       => vgat%rmlcgveg
+    ancsveggat       => vgat%ancsveg
+    ancgveggat       => vgat%ancgveg
+    rmlcsveggat      => vgat%rmlcsveg
+    rmlcgveggat      => vgat%rmlcgveg
     anmossgat        => vgat%anmoss
     rmlmossgat       => vgat%rmlmoss
     gppmossgat       => vgat%gppmoss
@@ -343,16 +343,16 @@ subroutine accumulateForCTEM(nml)
 
         fsinacc_gat(i)=fsinacc_gat(i)+FSSROW(1) ! FLAG! Do this offline only (since all tiles are the same in a gridcell and we run
                                                 ! only one gridcell at a time. JM Feb 42016.
-        flinacc_gat(i)=flinacc_gat(i)+fdlgat(i)
-        flutacc_gat(i)=flutacc_gat(i)+sbc*gtgat(i)**4
-        preacc_gat(i)=preacc_gat(i)+pregat(i)*delt
-!         pregacc_gat(i)=pregacc_gat(i)+pregat(i)*delt
-        fsnowacc_t(i)=fsnowacc_t(i)+fsnogat(i)
-        tcanoaccgat_t(i)=tcanoaccgat_t(i)+tcano(i)
-        tcansacc_t(i)=tcansacc_t(i)+tcans(i)
-        taaccgat_t(i)=taaccgat_t(i)+tagat(i)
-        vvaccgat_t(i)=vvaccgat_t(i)+ vlgat(i)
-        uvaccgat_t(i)=uvaccgat_t(i)+ulgat(i)
+        flinacc_gat(i)= flinacc_gat(i)+fdlgat(i)
+        flutacc_gat(i)= flutacc_gat(i)+sbc*gtgat(i)**4
+        preacc_gat(i) = preacc_gat(i)+pregat(i)*delt
+!       pregacc_gat(i)= pregacc_gat(i)+pregat(i)*delt
+        fsnowacc_t(i) = fsnowacc_t(i)+fsnogat(i)
+        tcanoaccgat_t(i)= tcanoaccgat_t(i)+tcano(i)
+        tcansacc_t(i)= tcansacc_t(i)+tcans(i)
+        taaccgat_t(i)= taaccgat_t(i)+tagat(i)
+        vvaccgat_t(i)= vvaccgat_t(i)+ vlgat(i)
+        uvaccgat_t(i)= uvaccgat_t(i)+ulgat(i)
         if (FSSROW(I) .gt. 0.) then
             altotacc_gat(i) = altotacc_gat(i) + (FSSROW(I)-&
                 &                (FSGVGAT(I)+FSGSGAT(I)+FSGGGAT(I)))&
@@ -361,35 +361,35 @@ subroutine accumulateForCTEM(nml)
         end if
 
         do 710 j=1,ignd
-            tbaraccgat_t(i,j)=tbaraccgat_t(i,j)+tbargat(i,j)
-            tbarcacc_t(i,j)=tbarcacc_t(i,j)+tbarc(i,j)
-            tbarcsacc_t(i,j)=tbarcsacc_t(i,j)+tbarcs(i,j)
-            tbargacc_t(i,j)=tbargacc_t(i,j)+tbarg(i,j)
-            tbargsacc_t(i,j)=tbargsacc_t(i,j)+tbargs(i,j)
-            thliqcacc_t(i,j)=thliqcacc_t(i,j)+thliqc(i,j)
-            thliqgacc_t(i,j)=thliqgacc_t(i,j)+thliqg(i,j)
-            thicecacc_t(i,j)=thicecacc_t(i,j)+thicec(i,j)
+            tbaraccgat_t(i,j)= tbaraccgat_t(i,j)+tbargat(i,j)
+            tbarcacc_t(i,j)  = tbarcacc_t(i,j)+tbarc(i,j)
+            tbarcsacc_t(i,j) = tbarcsacc_t(i,j)+tbarcs(i,j)
+            tbargacc_t(i,j)  = tbargacc_t(i,j)+tbarg(i,j)
+            tbargsacc_t(i,j) = tbargsacc_t(i,j)+tbargs(i,j)
+            thliqcacc_t(i,j) = thliqcacc_t(i,j)+thliqc(i,j)
+            thliqgacc_t(i,j) = thliqgacc_t(i,j)+thliqg(i,j)
+            thicecacc_t(i,j) = thicecacc_t(i,j)+thicec(i,j)
             ! FLAG: Needs to be reviewed. EC Dec 23 2016.
             ! YW's original variables were thlqaccgat_m/thicaccgat_m.
             ! The following 2 variables needs to be passed via ctem to hetres_peat
             ! (otherwise causes a floating exception at line 863 of peatlands_mod).
             thliqacc_t(i,j) = thliqacc_t(i,j) + THLQGAT(i,j) ! Not used elsewhere, so assume replacement for thlqaccgat_m
             thiceacc_t(i,j) = thiceacc_t(i,j) + THICGAT(i,j) ! New.
-            thicegacc_t(i,j)=thicegacc_t(i,j)+thiceg(i,j)    ! EC Jan 31 2017.
+            thicegacc_t(i,j)= thicegacc_t(i,j)+thiceg(i,j)    ! EC Jan 31 2017.
 710                 continue
 
         do 713 j = 1, icc
-            ancsvgac_t(i,j)=ancsvgac_t(i,j)+ancsveggat(i,j)
-            ancgvgac_t(i,j)=ancgvgac_t(i,j)+ancgveggat(i,j)
-            rmlcsvga_t(i,j)=rmlcsvga_t(i,j)+rmlcsveggat(i,j)
-            rmlcgvga_t(i,j)=rmlcgvga_t(i,j)+rmlcgveggat(i,j)
+            ancsvgac_t(i,j)= ancsvgac_t(i,j)+ancsveggat(i,j)
+            ancgvgac_t(i,j)= ancgvgac_t(i,j)+ancgveggat(i,j)
+            rmlcsvga_t(i,j)= rmlcsvga_t(i,j)+rmlcsveggat(i,j)
+            rmlcgvga_t(i,j)= rmlcgvga_t(i,j)+rmlcgveggat(i,j)
 713                 continue
 
         !    -accumulate moss C fluxes to tile level then daily----
         if (ipeatlandgat(i) > 0) then
             anmossgat(i) = fcs(i)*ancsmoss(i)+fgs(i)*angsmoss(i)+fc(i)*ancmoss(i)+fg(i)*angmoss(i)
             rmlmossgat(i)= fcs(i)*rmlcsmoss(i)+fgs(i)*rmlgsmoss(i)+fc(i)*rmlcmoss(i)+fg(i)*rmlgmoss(i)
-            gppmossgat(i) = anmossgat(i) +rmlmossgat(i)
+            gppmossgat(i)= anmossgat(i) +rmlmossgat(i)
 
             anmossac_t(i) = anmossac_t(i)   + anmossgat(i)
             rmlmossac_t(i)= rmlmossac_t(i)  + rmlmossgat(i)
@@ -405,10 +405,10 @@ end subroutine accumulateForCTEM
 !! Also initialize additional variables which are used by CTEM (biogeochemical processes).
 subroutine ctemInit(nltest,nmtest)
 
-    use ctem_params, only : icc,ilg
+    use ctem_params,    only : icc,ilg
     use ctem_statevars, only : vrot,ctem_tile,vgat
     use class_statevars,only : class_rot
-    use generalUtils,        only : findDaylength
+    use generalUtils,   only : findDaylength
 
     implicit none
 
@@ -422,32 +422,34 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: co2i2cgrow
     real, pointer, dimension(:,:,:) :: co2i2csrow
     real, pointer, dimension(:,:,:) :: slairow
-    real, pointer, dimension(:) :: fsnowacc_t
-    real, pointer, dimension(:) :: tcansacc_t
-    real, pointer, dimension(:) :: taaccgat_t
-    real, pointer, dimension(:,:) :: ancsvgac_t
-    real, pointer, dimension(:,:) :: ancgvgac_t
-    real, pointer, dimension(:,:) :: rmlcsvga_t
-    real, pointer, dimension(:,:) :: rmlcgvga_t
-    real, pointer, dimension(:,:)  :: todfrac
-    real, pointer, dimension(:,:) :: tbarcacc_t
-    real, pointer, dimension(:,:) :: tbarcsacc_t
-    real, pointer, dimension(:,:) :: tbargacc_t
-    real, pointer, dimension(:,:) :: tbargsacc_t
-    real, pointer, dimension(:,:) :: thliqcacc_t
-    real, pointer, dimension(:,:) :: thliqgacc_t
-    real, pointer, dimension(:,:) :: thliqacc_t
-    real, pointer, dimension(:,:) :: thiceacc_t  ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
-    real, pointer, dimension(:,:) :: thicecacc_t
-    real, pointer, dimension(:,:) :: thicegacc_t
-    real, pointer, dimension(:,:) :: vgbiomasrow
-    real, pointer, dimension(:,:) :: gavgltmsrow
-    real, pointer, dimension(:,:) :: gavgscmsrow
-    real, pointer, dimension(:,:) :: gavglairow
-    real, pointer, dimension(:,:) :: lucemcomrow
-    real, pointer, dimension(:,:) :: lucltrinrow
-    real, pointer, dimension(:,:) :: lucsocinrow
-    integer, pointer, dimension(:,:,:) :: colddaysrow
+    real, pointer, dimension(:)     :: fsnowacc_t
+    real, pointer, dimension(:)     :: tcansacc_t
+    real, pointer, dimension(:)     :: taaccgat_t
+    real, pointer, dimension(:,:)   :: ancsvgac_t
+    real, pointer, dimension(:,:)   :: ancgvgac_t
+    real, pointer, dimension(:,:)   :: rmlcsvga_t
+    real, pointer, dimension(:,:)   :: rmlcgvga_t
+    real, pointer, dimension(:,:)   :: todfrac
+    real, pointer, dimension(:,:)   :: tbarcacc_t
+    real, pointer, dimension(:,:)   :: tbarcsacc_t
+    real, pointer, dimension(:,:)   :: tbargacc_t
+    real, pointer, dimension(:,:)   :: tbargsacc_t
+    real, pointer, dimension(:,:)   :: thliqcacc_t
+    real, pointer, dimension(:,:)   :: thliqgacc_t
+    real, pointer, dimension(:,:)   :: thliqacc_t
+    real, pointer, dimension(:,:)   :: thiceacc_t  ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
+    real, pointer, dimension(:,:)   :: thicecacc_t
+    real, pointer, dimension(:,:)   :: thicegacc_t
+    real, pointer, dimension(:,:)   :: vgbiomasrow
+    real, pointer, dimension(:,:)   :: vgbiomasnsrow
+    real, pointer, dimension(:,:)   :: vgbiomassrow
+    real, pointer, dimension(:,:)   :: gavgltmsrow
+    real, pointer, dimension(:,:)   :: gavgscmsrow
+    real, pointer, dimension(:,:)   :: gavglairow
+    real, pointer, dimension(:,:)   :: lucemcomrow
+    real, pointer, dimension(:,:)   :: lucltrinrow
+    real, pointer, dimension(:,:)   :: lucsocinrow
+    integer,pointer,dimension(:,:,:) :: colddaysrow
     real, pointer, dimension(:,:,:) :: flhrlossrow
     real, pointer, dimension(:,:,:) :: stmhrlosrow
     real, pointer, dimension(:,:,:) :: rothrlosrow
@@ -457,22 +459,36 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: lyrotmasrow
     integer, pointer, dimension(:,:) :: ipeatlandrow !This is first set in read_from_ctm.
     real, pointer, dimension(:,:,:) :: fcanrot !<
-    real, pointer, dimension(:,:,:) :: gleafmasrow        !
-    real, pointer, dimension(:,:,:) :: bleafmasrow        !
-    real, pointer, dimension(:,:,:) :: stemmassrow        !
-    real, pointer, dimension(:,:,:) :: rootmassrow        !
+    real, pointer, dimension(:,:,:) :: gleafmasrow        
+    real, pointer, dimension(:,:,:) :: gleafmasnsrow      
+    real, pointer, dimension(:,:,:) :: gleafmassrow       
+    real, pointer, dimension(:,:,:) :: bleafmasrow        
+    real, pointer, dimension(:,:,:) :: stemmassrow        
+    real, pointer, dimension(:,:,:) :: stemmassnsrow      
+    real, pointer, dimension(:,:,:) :: stemmasssrow        
+    real, pointer, dimension(:,:,:) :: rootmassrow        
+    real, pointer, dimension(:,:,:) :: rootmassnsrow      
+    real, pointer, dimension(:,:,:) :: rootmasssrow        
     real, pointer, dimension(:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:) :: peatdeprow
-    real, pointer, dimension(:) :: anmossac_t
-    real, pointer, dimension(:) :: rmlmossac_t
-    real, pointer, dimension(:) :: gppmossac_t
-    real, pointer, dimension(:,:) :: litrmsmossrow
-    real, pointer, dimension(:,:) :: Cmossmasrow
-    real, pointer, dimension(:) :: dayl_maxrow
-    real, pointer, dimension(:,:) :: sdeprot    !<Depth to bedrock in the soil profile
-    real, pointer, dimension(:) :: RADJROW      !< Latitude of grid cell (positive north of equator) [rad]
+    real, pointer, dimension(:,:,:) :: lmaxtrow
+    real, pointer, dimension(:,:,:) :: smaxtrow
+    real, pointer, dimension(:,:,:) :: rmaxtrow
+    real, pointer, dimension(:,:,:) :: lygleafmasmaxrow
+    real, pointer, dimension(:,:,:) :: lystemmassmaxrow
+    real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
+    real, pointer, dimension(:,:)   :: peatdeprow
+    real, pointer, dimension(:)     :: anmossac_t
+    real, pointer, dimension(:)     :: rmlmossac_t
+    real, pointer, dimension(:)     :: gppmossac_t
+    real, pointer, dimension(:,:)   :: litrmsmossrow
+    real, pointer, dimension(:,:)   :: Cmossmasrow
+    real, pointer, dimension(:)     :: dayl_maxrow
+    real, pointer, dimension(:,:)   :: sdeprot    !<Depth to bedrock in the soil profile
+    real, pointer, dimension(:)     :: RADJROW    !< Latitude of grid cell (positive north of equator) [rad]
+
+
 
     ipeatlandrow      => vrot%ipeatland
     co2i1cgrow        => vrot%co2i1cg
@@ -499,6 +515,8 @@ subroutine ctemInit(nltest,nmtest)
     thicecacc_t       => ctem_tile%thicecacc_t
     thicegacc_t       => ctem_tile%thicegacc_t
     vgbiomasrow       => vrot%vgbiomas
+    vgbiomasnsrow     => vrot%vgbiomas_ns
+    vgbiomassrow      => vrot%vgbiomas_s
     gavglairow        => vrot%gavglai
     gavgltmsrow       => vrot%gavgltms
     gavgscmsrow       => vrot%gavgscms
@@ -513,11 +531,23 @@ subroutine ctemInit(nltest,nmtest)
     grwtheffrow       => vrot%grwtheff
     lystmmasrow       => vrot%lystmmas
     lyrotmasrow       => vrot%lyrotmas
+    lmaxtrow          => vrot%lmaxt
+    smaxtrow          => vrot%smaxt
+    rmaxtrow          => vrot%rmaxt
+    lygleafmasmaxrow  => vrot%lygleafmasmax
+    lystemmassmaxrow  => vrot%lystemmassmax
+    lyrootmassmaxrow  => vrot%lyrootmassmax 
     fcanrot           => class_rot%fcanrot
     gleafmasrow       => vrot%gleafmas
+    gleafmasnsrow     => vrot%gleafmas_ns
+    gleafmassrow      => vrot%gleafmas_s
     bleafmasrow       => vrot%bleafmas
     stemmassrow       => vrot%stemmass
+    stemmassnsrow     => vrot%stemmass_ns
+    stemmasssrow      => vrot%stemmass_s
     rootmassrow       => vrot%rootmass
+    rootmassnsrow     => vrot%rootmass_ns
+    rootmasssrow      => vrot%rootmass_s
     litrmassrow       => vrot%litrmass
     soilcmasrow       => vrot%soilcmas
     fcancmxrow        => vrot%fcancmx
@@ -534,57 +564,72 @@ subroutine ctemInit(nltest,nmtest)
     ! ------
 
     ! Initialize to zero:
-    co2i1csrow(:,:,:)=0.0     !intercellular co2 concentrations
-    co2i1cgrow(:,:,:)=0.0
-    co2i2csrow(:,:,:)=0.0
-    co2i2cgrow(:,:,:)=0.0
-    slairow(:,:,:)=0.0        !if bio2str is not called we need to initialize this to zero
-    fsnowacc_t(:)=0.0         !daily accu. fraction of snow
-    tcansacc_t(:)=0.0         !daily accu. canopy temp. over snow
-    taaccgat_t(:)=0.0
-    ancsvgac_t(:,:)=0.0    !daily accu. net photosyn. for canopy over snow subarea
-    ancgvgac_t(:,:)=0.0    !daily accu. net photosyn. for canopy over ground subarea
-    rmlcsvga_t(:,:)=0.0    !daily accu. leaf respiration for canopy over snow subarea
-    rmlcgvga_t(:,:)=0.0    !daily accu. leaf respiration for canopy over ground subarea
-    todfrac(:,:)=0.0
-    tbarcacc_t (:,:)=0.0
-    tbarcsacc_t(:,:)=0.0
-    tbargacc_t (:,:)=0.0
-    tbargsacc_t(:,:)=0.0
-    thliqcacc_t(:,:)=0.0
-    thliqgacc_t(:,:)=0.0
-    thliqacc_t(:,:)=0.0
-    thiceacc_t(:,:)=0.0
-    thicecacc_t(:,:)=0.0
-    thicegacc_t(:,:)=0.0
-    vgbiomasrow(:,:)=0.0
-    gavglairow(:,:)=0.0
-    gavgltmsrow(:,:)=0.0
-    gavgscmsrow(:,:)=0.0
-    lucemcomrow(:,:)=0.0      !land use change combustion emission losses
-    lucltrinrow(:,:)=0.0      !land use change inputs to litter pool
-    lucsocinrow(:,:)=0.0      !land use change inputs to soil c pool
-    colddaysrow(:,:,:)=0      !cold days counter for ndl dcd and crops
-    flhrlossrow(:,:,:)=0.0     !fall/harvest loss
-    stmhrlosrow(:,:,:)=0.0     !stem harvest loss for crops
-    rothrlosrow(:,:,:)=0.0     !root death for crops
+    co2i1csrow(:,:,:) =0.0     !intercellular co2 concentrations
+    co2i1cgrow(:,:,:) =0.0
+    co2i2csrow(:,:,:) =0.0
+    co2i2cgrow(:,:,:) =0.0
+    slairow(:,:,:)    =0.0     !if bio2str is not called we need to initialize this to zero
+    fsnowacc_t(:)     =0.0     !daily accu. fraction of snow
+    tcansacc_t(:)     =0.0     !daily accu. canopy temp. over snow
+    taaccgat_t(:)     =0.0
+    ancsvgac_t(:,:)   =0.0     !daily accu. net photosyn. for canopy over snow subarea
+    ancgvgac_t(:,:)   =0.0     !daily accu. net photosyn. for canopy over ground subarea
+    rmlcsvga_t(:,:)   =0.0     !daily accu. leaf respiration for canopy over snow subarea
+    rmlcgvga_t(:,:)   =0.0     !daily accu. leaf respiration for canopy over ground subarea
+    todfrac(:,:)      =0.0
+    tbarcacc_t (:,:)  =0.0
+    tbarcsacc_t(:,:)  =0.0
+    tbargacc_t (:,:)  =0.0
+    tbargsacc_t(:,:)  =0.0
+    thliqcacc_t(:,:)  =0.0
+    thliqgacc_t(:,:)  =0.0
+    thliqacc_t(:,:)   =0.0
+    thiceacc_t(:,:)   =0.0
+    thicecacc_t(:,:)  =0.0
+    thicegacc_t(:,:)  =0.0
+    vgbiomasrow(:,:)  =0.0
+    vgbiomasnsrow(:,:)=0.0
+    vgbiomassrow(:,:) =0.0
+    gavglairow(:,:)   =0.0
+    gavgltmsrow(:,:)  =0.0
+    gavgscmsrow(:,:)  =0.0
+    lucemcomrow(:,:)  =0.0      !land use change combustion emission losses
+    lucltrinrow(:,:)  =0.0      !land use change inputs to litter pool
+    lucsocinrow(:,:)  =0.0      !land use change inputs to soil c pool
+    colddaysrow(:,:,:)=0        !cold days counter for ndl dcd and crops
+    flhrlossrow(:,:,:)=0.0      !fall/harvest loss
+    stmhrlosrow(:,:,:)=0.0      !stem harvest loss for crops
+    rothrlosrow(:,:,:)=0.0      !root death for crops
     tymaxlairow(:,:,:)=0.0
+    lmaxtrow(:,:,:)   =0.0
+    smaxtrow(:,:,:)   =0.0
+    rmaxtrow(:,:,:)   =0.0
+    lygleafmasmaxrow(:,:,:)=0.0
+    lystemmassmaxrow(:,:,:)=0.0
+    lyrootmassmaxrow(:,:,:)=0.0
+
 
     do 115 i = 1,nltest
         do 115 m = 1,nmtest
             do 116 j = 1, icc
-                vgbiomasrow(i,m)=vgbiomasrow(i,m)+fcancmxrow(i,m,j)*&
-                    &        (gleafmasrow(i,m,j)+stemmassrow(i,m,j)+&
-                    &         rootmassrow(i,m,j)+bleafmasrow(i,m,j))
-                gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)*&
-                    &                       litrmassrow(i,m,j)
-                gavgscmsrow(i,m)=gavgscmsrow(i,m)+fcancmxrow(i,m,j)*&
-                    &         soilcmasrow(i,m,j)
-                grwtheffrow(i,m,j)=100.0   !set growth efficiency to some large number
-                                                        !so that no growth related mortality occurs in
-                                                        !first year
-                lystmmasrow(i,m,j)=stemmassrow(i,m,j)
-                lyrotmasrow(i,m,j)=rootmassrow(i,m,j)
+                vgbiomasrow(i,m)  = vgbiomasrow(i,m)+fcancmxrow(i,m,j)*&
+                    &               (gleafmasrow(i,m,j)+stemmassrow(i,m,j)+&
+                    &               rootmassrow(i,m,j)+bleafmasrow(i,m,j))
+                vgbiomasnsrow(i,m)= vgbiomasnsrow(i,m)+fcancmxrow(i,m,j)*&
+     &                              (gleafmasnsrow(i,m,j)+stemmassnsrow(i,m,j)+&
+     &                               rootmassnsrow(i,m,j))
+                vgbiomassrow(i,m) = vgbiomassrow(i,m)+fcancmxrow(i,m,j)*&
+     &                              (gleafmassrow(i,m,j)+stemmasssrow(i,m,j)+&
+     &                              rootmasssrow(i,m,j)+bleafmasrow(i,m,j))
+                gavgltmsrow(i,m)  = gavgltmsrow(i,m)+fcancmxrow(i,m,j)*&
+     &                              litrmassrow(i,m,j)
+                gavgscmsrow(i,m)  = gavgscmsrow(i,m)+fcancmxrow(i,m,j)*&
+     &                              soilcmasrow(i,m,j)
+                grwtheffrow(i,m,j)= 100.0   !set growth efficiency to some large number
+                                            !so that no growth related mortality occurs in
+                                            !first year
+                lystmmasrow(i,m,j)= stemmassrow(i,m,j)
+                lyrotmasrow(i,m,j)= rootmassrow(i,m,j)
 
 116                 continue
 115         continue

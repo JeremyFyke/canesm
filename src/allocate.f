@@ -32,89 +32,121 @@
 !!
 !!
 
-      subroutine allocate(lfstatus,    thliq,    ailcg,     ailcb, 
-     1                         il1,     il2,     sand,     clay,  
-     2                    rmatctem, gleafmas, stemmass, rootmass,
-     4                        sort, nol2pfts, fcancmx, isand,
-c    5 ------------------ inputs above this line ----------------------   
-     6                     afrleaf,  afrstem,  afrroot,
-     7                     wtstatus, ltstatus, THFC, THLW) ! Added missing THFC/THLW, EC Jan 17/2017.
-c    8 ------------------outputs  above this line ---------------------
-
-
-
-C     22  Jul 2015  - The code with rmatctem was not set up for >3 soil layers.
-C     J. Melton       Fixed that and also brought in isand so that the layers of
-C                     bedrock won't have their rmat used.
+      subroutine allocate(lfstatus,    thliq,       ailcg,       
+     1                    ailcb,       il1,         il2,
+     2                    sand,        clay,        rmatctem,
+     3                    gleafmas,    gleafmas_ns, gleafmas_s,
+     4                    stemmass,    stemmass_ns, stemmass_s,
+     5                    rootmass,    rootmass_ns, rootmass_s,
+     6                    sort,        nol2pfts,    fcancmx, 
+     7                    isand,       iday,        radl,
+c    7  ----------------- inputs above this line ----------------------   
+     8                    afrleaf,  afrstem,  afrroot,
+     9                    wtstatus, ltstatus, THFC, THLW) ! Added missing THFC/THLW, EC Jan 17/2017.
+c    10 ------------------outputs  above this line ---------------------
 c
-c     17  Jan 2014  - Moved parameters to global file (ctem_params.f90)
+c     14 June 2017 - Allocation fraction to leaves after summer sosltice
+c     A. Asaadi      is modified for ndl-dcd, bdl-dcd-cold, and C3 grasses. 
+c
+c     22 Jul 2015  - The code with rmatctem was not set up for >3 soil layers.
+c     J. Melton      Fixed that and also brought in isand so that the layers of
+c                    bedrock won't have their rmat used.
+c
+c     17 Jan 2014  - Moved parameters to global file (ctem_params.f90)
 c     J. Melton
 c   
-c     5   Jul 2013  - Fixed bug with initializing the variables. Brought in
-c     J. Melton       the modules for global parameters
+c     5  Jul 2013  - Fixed bug with initializing the variables. Brought in
+c     J. Melton      the modules for global parameters
 c
-c     22  Nov 2012  - Calling this version 1.1 since a fair bit of ctem
-c     V. Arora        subroutines were changed for compatibility with class
-c                     version 3.6 including the capability to run ctem in
-c                     mosaic/tile version along with class.
+c     22 Nov 2012  - Calling this version 1.1 since a fair bit of ctem
+c     V. Arora       subroutines were changed for compatibility with class
+c                    version 3.6 including the capability to run ctem in
+c                    mosaic/tile version along with class.
 c
-c     24  Sep 2012  - Add in checks to prevent calculation of non-present
-c     J. Melton       pfts
+c     24 Sep 2012  - Add in checks to prevent calculation of non-present pfts
+c     J. Melton       
 c
-c     05  May 2003  - This subroutine calculates the allocation fractions
-c     V. Arora        for leaf, stem, and root components for ctem's pfts 
+c     05 May 2003  - This subroutine calculates the allocation fractions
+c     V. Arora       for leaf, stem, and root components for ctem's pfts 
 c
 c     inputs 
 c     icc       - no. of ctem plant function types, currently 9
-c     ignd        - no. of soil layers (currently 3)
+c     ignd      - no. of soil layers (currently 3)
 c     ilg       - no. of grid cells in latitude circle
-c     ican        - number of class pfts
+c     ican      - no. of class pfts
 c
 
-      use ctem_params,        only : eta, kappa, kn, abszero, icc, ilg,
-     1                               ignd, kk, ican, omega, epsilonl,
-     2                               epsilons, epsilonr, caleaf, castem,
-     3                               caroot, consallo, rtsrmin, aldrlfon
+      use ctem_params,     only : eta, pi, kappa, kn, abszero, icc, ilg,
+     1                            ignd, kk, ican, omega, epsilonl,
+     2                            epsilons, epsilonr, caleaf, castem,
+     3                            caroot, consallo, rtsrmin, aldrlfon
 c
       implicit none
-      integer il1 !<input: il1=1
-      integer il2 !<input: il2=ilg
+      integer il1                  !<input: il1=1
+      integer il2                  !<input: il2=ilg
       integer i, j, k
-      integer lfstatus(ilg,icc) !<input: leaf status. an integer indicating if leaves are  
-                                !<in "max. growth", "normal growth", "fall/harvest",
-                                !<or "no leaves" mode. see phenolgy subroutine for more details.
-      integer n, k1,  k2,   m
+      integer iday                 !<day of year
+      integer lfstatus(ilg,icc)    !<input: leaf status. an integer indicating if leaves are  
+                                   !<in "max. growth", "normal growth", "fall/harvest",
+                                   !<or "no leaves" mode. see phenolgy subroutine for more details.
+      integer n, k1, k2, m
 c
       integer sort(icc) !<input: index for correspondence between 9 pfts and the
                         !<12 values in parameters vectors
       integer nol2pfts(ican) !<input: number of level 2 ctem pfts
       integer isand(ilg,ignd)
 c
-      real   ailcg(ilg,icc) !<input: green or live leaf area index
-      real   ailcb(ilg,icc) !<input: brown or dead leaf area index
-      real   thliq(ilg,ignd) !<input: liquid soil moisture content in 3 soil layers
-      real   THLW(ilg,ignd) !<input: wilting point soil moisture content
-      real   THFC(ilg,ignd) !<input: field capacity soil moisture content
-      real   rootmass(ilg,icc) !<input: root mass for each of the 9 ctem pfts, kg c/m2
-      real   rmatctem(ilg,icc,ignd) !<input: fraction of roots in each soil layer for each pft
-      real   gleafmas(ilg,icc) !<input: green or live leaf mass in kg c/m2, for the 9 pfts
-      real   stemmass(ilg,icc) !<input: stem mass for each of the 9 ctem pfts, kg c/m2
-      real   sand(ilg,ignd) !<input: percentage sand
-      real   clay(ilg,ignd) !<input: percentage clay
+      real   ailcg(ilg,icc)        !<input: green or live leaf area index
+      real   ailcb(ilg,icc)        !<input: brown or dead leaf area index
+      real   thliq(ilg,ignd)       !<input: liquid soil moisture content in 3 soil layers
+      real   THLW(ilg,ignd)        !<input: wilting point soil moisture content
+      real   THFC(ilg,ignd)        !<input: field capacity soil moisture content
+      real   rootmass(ilg,icc)     !<input: root mass for each of the 9 ctem pfts, kg c/m2
+      real   rootmass_ns(ilg,icc)  !<input: non-structural root mass for each of the 9 ctem pfts, kg c/m2
+      real   rootmass_s(ilg,icc)   !<input: structural root mass for each of the 9 ctem pfts, kg c/m2
+      real   rmatctem(ilg,icc,ignd)!<input: fraction of roots in each soil layer for each pft
+      real   gleafmas(ilg,icc)     !<input: green or live leaf mass in kg c/m2, for the 9 pfts
+      real   gleafmas_ns(ilg,icc)  !<input: non-structural green or live leaf mass in kg c/m2, for the 9 pfts
+      real   gleafmas_s(ilg,icc)   !<input: structural green or live leaf mass in kg c/m2, for the 9 pfts
+      real   stemmass(ilg,icc)     !<input: stem mass for each of the 9 ctem pfts, kg c/m2
+      real   stemmass_ns(ilg,icc)  !<input: non-structural stem mass for each of the 9 ctem pfts, kg c/m2
+      real   stemmass_s(ilg,icc)   !<input: structural stem mass for each of the 9 ctem pfts, kg c/m2
+      real   sand(ilg,ignd)        !<input: percentage sand
+      real   clay(ilg,ignd)        !<input: percentage clay
+      real   thpor(ilg,ignd)       !<
+      real   psisat(ilg,ignd)      !<
+      real   b(ilg,ignd)           !<
+      real   day                   !<
+      real   theta                 !<
+      real   thetamax_nh           !<
+      real   thetamax_sh           !< 
+      real   decli                 !<
+      real   declimax_nh           !<
+      real   declimax_sh           !<
+      real   term                  !<
+      real   termmax_nh            !<
+      real   termmax_sh            !<
+      real   daylngth(ilg)         !<
+      real   daylngthmax_nh(ilg)   !<
+      real   daylngthmax_sh(ilg)   !<
+      real   radl(ilg)             !<latitude in radians 
+      real   grksat(ilg,ignd)      !<
+      real   fcancmx(ilg,icc)      !<input: max. fractional coverage of ctem's 9 pfts, but this can be
+c                                  !<modified by land-use change, and competition between pfts
+      real   avwiltsm(ilg,icc), 
+     1       afieldsm(ilg,icc)
 c
       real   afrleaf(ilg,icc) !<output: allocation fraction for leaves
       real   afrstem(ilg,icc) !<output: allocation fraction for stem
       real   afrroot(ilg,icc) !<output: allocation fraction for root
-      real   fcancmx(ilg,icc) !<input: max. fractional coverage of ctem's 9 pfts, but this can be
-                              !<modified by land-use change, and competition between pfts
 c
       real  avTHLW(ilg,icc),  aTHFC(ilg,icc),    avthliq(ilg,icc)
       real  wtstatus(ilg,icc) !<output: soil water status (0 dry -> 1 wet)
       real  ltstatus(ilg,icc) !<output: light status
       real  nstatus(ilg,icc)
-      real  wnstatus(ilg,icc),              denom,   mnstrtms(ilg,icc),
-     1                   diff,              term1,               term2,
-     2         aleaf(ilg,icc),     astem(ilg,icc),      aroot(ilg,icc),
+      real  wnstatus(ilg,icc), denom, mnstrtms(ilg,icc),
+     1      diff, term1, term2,
+     2      aleaf(ilg,icc), astem(ilg,icc), aroot(ilg,icc),
      3      tot_rmat_ctem(ilg,icc)
 c
 c
@@ -126,27 +158,27 @@ c     initialize required arrays to 0
 c
       do 140 j = 1,icc
         do 150 i = il1, il2
-          afrleaf(i,j)=0.0    !<allocation fraction for leaves
-          afrstem(i,j)=0.0    !<allocation fraction for stem
-          afrroot(i,j)=0.0    !<allocation fraction for root
+          afrleaf(i,j)= 0.0    !<allocation fraction for leaves
+          afrstem(i,j)= 0.0    !<allocation fraction for stem
+          afrroot(i,j)= 0.0    !<allocation fraction for root
 c
-            aleaf(i,j)=0.0    !<temporary variable
-            astem(i,j)=0.0    !<temporary variable
-            aroot(i,j)=0.0    !<temporary variable
-                              !<averaged over the root zone
-          avTHLW(i,j)=0.0   !<wilting point soil moisture
-          aTHFC(i,j)=0.0   !<field capacity soil moisture
-          avthliq(i,j)=0.0    !<liquid soil moisture content
+          aleaf(i,j)  = 0.0    !<temporary variable
+          astem(i,j)  = 0.0    !<temporary variable
+          aroot(i,j)  = 0.0    !<temporary variable
+                               !<averaged over the root zone
+          avTHLW(i,j) = 0.0    !<wilting point soil moisture
+          aTHFC(i,j)  = 0.0    !<field capacity soil moisture
+          avthliq(i,j)= 0.0    !<liquid soil moisture content
           tot_rmat_ctem(i,j)= 0.0 !<temp var.
 c
-          wtstatus(i,j)=0.0   !<water status
-          ltstatus(i,j)=0.0   !<light status
-           nstatus(i,j)=0.0   !<nitrogen status, if and when we
-c                             !<will have n cycle in the model
-          wnstatus(i,j)=0.0   !<min. of water & n status
+          wtstatus(i,j)= 0.0   !<water status
+          ltstatus(i,j)= 0.0   !<light status
+          nstatus(i,j) = 0.0   !<nitrogen status, if and when we
+c                              !<will have n cycle in the model
+          wnstatus(i,j)= 0.0   !<min. of water & n status
 c
-          mnstrtms(i,j)=0.0   !<min. (stem+root) biomass needed to
-c                             !<support leaves
+          mnstrtms(i,j)= 0.0   !<min. (stem+root) biomass needed to
+c                              !<support leaves
 150     continue                  
 140   continue
 c
@@ -166,14 +198,14 @@ c     ------------------------------------------------------------------
           do 215 n = 1, ignd
            if (isand(i,n) .ne. -3) then !Only for non-bedrock
             avTHLW(i,j) = avTHLW(i,j) + THLW(i,n)*rmatctem(i,j,n)
-            aTHFC(i,j) = aTHFC(i,j) + THFC(i,n)*rmatctem(i,j,n)
-            avthliq(i,j)  = avthliq(i,j) + thliq(i,n)*rmatctem(i,j,n)
+            aTHFC(i,j)  = aTHFC(i,j) + THFC(i,n)*rmatctem(i,j,n)
+            avthliq(i,j)= avthliq(i,j) + thliq(i,n)*rmatctem(i,j,n)
             tot_rmat_ctem(i,j) = tot_rmat_ctem(i,j) + rmatctem(i,j,n)
            end if
 215       continue
           avTHLW(i,j) = avTHLW(i,j) / tot_rmat_ctem(i,j)
-          aTHFC(i,j) = aTHFC(i,j) / tot_rmat_ctem(i,j)
-          avthliq(i,j)  = avthliq(i,j) / tot_rmat_ctem(i,j)
+          aTHFC(i,j)  = aTHFC(i,j) / tot_rmat_ctem(i,j)
+          avthliq(i,j)= avthliq(i,j) / tot_rmat_ctem(i,j)
          end if
 210     continue
 200   continue
@@ -224,8 +256,7 @@ c     ------------------------------------------------------------------
 255    continue
 250   continue
 !>
-!!allocation to roots is determined by min. of water and nitrogen
-!!status
+!!allocation to roots is determined by min. of water and nitrogen status
 !!
       do 380 j = 1,icc
         do 390 i = il1, il2
@@ -302,8 +333,7 @@ c     ------------------------------------------------------------------
 440     continue
 430   continue
 !>
-!!the allocation fractions calculated above are overridden by two
-!!rules. 
+!!the allocation fractions calculated above are overridden by two rules. 
 !!
 !!rule 1 which states that at the time of leaf onset which corresponds 
 !!to leaf status equal to 1, more c is allocated to leaves so 
@@ -321,7 +351,7 @@ c     ------------------------------------------------------------------
        do 505 m = k1, k2
         do 510 i = il1, il2
          if (fcancmx(i,m).gt.0.0) then 
-          if(lfstatus(i,m).eq.1) then
+          if(lfstatus(i,m).eq.1) then !max growth
             aleaf(i,m)=aldrlfon(sort(m))
 !>
 !!for grasses we use the usual allocation even at leaf onset
@@ -338,12 +368,12 @@ c
               term1 = 0.0
               term2 = 0.0
             endif 
-            astem(i,m) = afrstem(i,m) + diff*term1
-            aroot(i,m) = afrroot(i,m) + diff*term2
-            afrleaf(i,m)=aleaf(i,m)
-            afrstem(i,m)=max(0.0,astem(i,m))
-            afrroot(i,m)=max(0.0,aroot(i,m))
-          else if(lfstatus(i,m).eq.3)then
+            astem(i,m)  = afrstem(i,m) + diff*term1
+            aroot(i,m)  = afrroot(i,m) + diff*term2
+            afrleaf(i,m)= aleaf(i,m)
+            afrstem(i,m)= max(0.0,astem(i,m))
+            afrroot(i,m)= max(0.0,aroot(i,m))
+          else if(lfstatus(i,m).eq.3)then !fall/harvest
             aleaf(i,m)=0.0
             diff  = afrleaf(i,m)-aleaf(i,m)
             if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then 

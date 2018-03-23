@@ -11,71 +11,79 @@
 !!leading to the calculation of fluxes in and out of these pools are introduced
 !!in the following sections.
 
-      subroutine     ctem( fcancmx,    fsnow,     sand,      clay,  &
-     &                      il1,       il2,      iday,      radj, &
-     &                       tcano,    tcans,    tbarc,    tbarcs,    &
-     &                       tbarg,   tbargs,       ta,     delzw,&
-     &                     ancsveg,  ancgveg, rmlcsveg,  rmlcgveg,    &
-     &                       zbotw,   thliqc,   thliqg,    deltat,&
-     &                       uwind,    vwind,  lightng,  prbfrhuc, &
-     &                    extnprob,     tbar, &
-     &                    nol2pfts, pfcancmx, nfcancmx,  lnduseon,&
-     &                      thicec, soildpth, spinfast,   todfrac,&
-     &          PFTCompetition, netrad,   precip,   psisat, grclarea, &
-     &                    popdin, dofire,  isand,  &
-     &                   faregat, wetfrac, slopefrac,&
-     &                       bi,     thpor,    thiceg, currlat, &
-     &                   ch4conc,       GRAV,    RHOW,  RHOICE,&
-     &                   leapnow, &
+      subroutine     ctem( fcancmx,  fsnow,      sand,      clay,       &
+     &                     il1,      il2,        iday,      iyear,radj, &
+     &                     tcano,    tcans,      tbarc,     tbarcs,     &
+     &                     tbarg,    tbargs,     ta,        delzw,      &
+     &                     ancsveg,  ancgveg,    rmlcsveg,  rmlcgveg,   &
+     &                     zbotw,    thliqc,     thliqg,    deltat,     &
+     &                     uwind,    vwind,      lightng,   prbfrhuc,   &
+     &                     extnprob, tbar,       nol2pfts,  pfcancmx,   &
+     &                     nfcancmx, lnduseon,   thicec,    soildpth,   &
+     &                     spinfast, todfrac,    PFTCompetition,netrad, &
+     &                     precip,   psisat,     grclarea,  popdin,     &
+     &                     dofire,   isand,      faregat,   wetfrac,    &
+     &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
+     &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
+     &                     leapnow,                                     &
 !
 !    -------------- inputs used by ctem are above this line ---------
 !
-     &                    stemmass, rootmass, litrmass,  gleafmas,&
-     &                    bleafmas, soilcmas,    ailcg,      ailc,&
-     &                       zolnc, rmatctem,    rmatc,     ailcb,&
-     &                    flhrloss,  pandays, lfstatus,  grwtheff,&
-     &                    lystmmas, lyrotmas, tymaxlai,  vgbiomas,&
-     &                    gavgltms, gavgscms, stmhrlos,      slai, &
-     &                     bmasveg, cmasvegc, colddays,  rothrlos,&
-     &                      fcanmx,   alvisc,   alnirc,   gavglai,&
-     &                       tcurm, srpcuryr, dftcuryr,inibioclim,&
-     &                      tmonth, anpcpcur,  anpecur,   gdd5cur,&
-     &                    surmncur, defmncur, srplscur,  defctcur,&
-     &                    geremort, intrmort,   lambda,  &
-     &                    pftexist, twarmm,    tcoldm,       gdd5,&
-     &                     aridity, srplsmon, defctmon,  anndefct,&
-     &                    annsrpls,  annpcp,dry_season_length,&
-     &                    burnvegf, pstemmass, pgleafmass,&
-     &                        npp,       nep, hetrores,   autores,&
-     &                   soilresp,        rm,       rg,       nbp,&
-     &                     litres,    socres,      gpp, dstcemls1,&
-     &                   litrfall,  humiftrs,  veghght,  rootdpth,&
-     &                   litrfallveg,  humtrsvg, &
-     &                        rml,       rms,      rmr,  tltrleaf,&
-     &                   tltrstem,  tltrroot, leaflitr,  roottemp,&
-     &                    afrleaf,   afrstem,  afrroot,  wtstatus,&
-     &                   ltstatus,  burnfrac, smfunc_veg, lucemcom,&
-     &                   lucltrin,  lucsocin,   nppveg,  &
-     &                   dstcemls3, paicgat,  slaicgat,    &
-     &                    emit_co2, emit_co,  emit_ch4, emit_nmhc,&
-     &                    emit_h2,  emit_nox, emit_n2o, emit_pm25,&
-     &                    emit_tpm, emit_tc,  emit_oc,    emit_bc,&
-     &                  bterm_veg,    lterm, mterm_veg,        &
-     &                         cc,       mm,&
-     &                      rmlveg,  rmsveg,   rmrveg,    rgveg,&
-     &                vgbiomas_veg,  gppveg,   nepveg,   nbpveg,&
-     &                  hetrsveg,autoresveg, ltresveg, scresveg,&
-     &                 nml,    ilmos, jlmos,  ch4wet1,  ch4wet2,  &
-     &                 wetfdyn, ch4dyn1, ch4dyn2, ch4soills, &
-     &                 ipeatland, anmoss,rmlmoss,gppmoss, &
-     &                 Cmossmas,litrmsmoss, wtable, &
-     &                    THFC,THLW,thliq,thice,&
-     &                nppmoss,armoss,peatdep)
+     &                    stemmass, stemmass_ns, stemmass_s,            &
+     &                    rootmass, rootmass_ns, rootmass_s,litrmass,   &
+     &                    gleafmas, gleafmas_ns, gleafmas_s,            &
+     &                    bleafmas, soilcmas,    ailcg,     ailc,       &
+     &                    zolnc,    rmatctem,    rmatc,     ailcb,      &
+     &                    flhrloss, pandays,     lfstatus,  grwtheff,   &
+     &                    lystmmas, lyrotmas,    lmaxt,smaxt,rmaxt,     &
+     &                    lygleafmasmax, lystemmassmax, lyrootmassmax,  &
+     &                    tymaxlai, vgbiomas,    vgbiomas_ns,vgbiomas_s,&
+     &                    gavgltms, gavgscms,    stmhrlos,  slai,       &
+     &                    bmasveg,  cmasvegc,    colddays,  rothrlos,   &
+     &                    fcanmx,   alvisc,      alnirc,    gavglai,    &
+     &                    tcurm,    srpcuryr,    dftcuryr,  inibioclim, &
+     &                    tmonth,   anpcpcur,    anpecur,   gdd5cur,    &
+     &                    surmncur, defmncur,    srplscur,  defctcur,   &
+     &                    geremort, intrmort,    lambda,                &
+     &                    pftexist, twarmm,      tcoldm,    gdd5,       &
+     &                    aridity,  srplsmon,    defctmon,  anndefct,   &
+     &                    annsrpls, annpcp,      dry_season_length,     &
+     &                    burnvegf, pstemmass,   pgleafmass,            &
+     &                    leafns2s, stemns2s,    rootns2s,              &
+     &                    re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l,    &
+     &                    npp,      nep,         hetrores,  autores,    &
+     &                    soilresp, rm,          rg,       nbp,         &
+     &                    litres,   socres,      gpp,      dstcemls1,   &
+     &                    litrfall, humiftrs,    veghght,  rootdpth,    &
+     &                    litrfallveg,humtrsvg,  rml,      rms,         &
+     &                    rmr,      tltrleaf,    tltrstem, tltrroot,    &
+     &                    leaflitr, roottemp,    afrleaf,  afrstem,     &
+     &                    afrroot,  wtstatus,    ltstatus, burnfrac,    &
+     &                    smfunc_veg,lucemcom,   lucltrin, lucsocin,    &
+     &                    nppveg,   dstcemls3,   paicgat,  slaicgat,    &
+     &                    emit_co2, emit_co,     emit_ch4, emit_nmhc,   &
+     &                    emit_h2,  emit_nox,    emit_n2o, emit_pm25,   &
+     &                    emit_tpm, emit_tc,     emit_oc,  emit_bc,     &
+     &                    bterm_veg,lterm,       mterm_veg,             &
+     &                    cc,       mm,                                 &
+     &                    rmlveg,   rmsveg,      rmrveg,   rgveg,       &
+     &                    vgbiomas_veg,vgbiomasns_veg,vgbiomass_veg,    &
+     &                    gppveg,   nepveg,      nbpveg,                &
+     &                    hetrsveg,autoresveg,   ltresveg, scresveg,    &
+     &                    nml,ilmos,jlmos,       ch4wet1,  ch4wet2,     &
+     &                    wetfdyn,  ch4dyn1,     ch4dyn2,  ch4soills,   &
+     &                    ipeatland,anmoss,      rmlmoss,  gppmoss,     &
+     &                    Cmossmas, litrmsmoss,  wtable,                &
+     &                    THFC,     THLW,        thliq,    thice,       &
+     &                    nppmoss,  armoss,      peatdep)
 
 !
 !             Canadian Terrestrial Ecosystem Model (CTEM) 
 !             Main Ctem Subroutine Compatible With CLASS 
-
+!
+!     30 Apr 2017   - Add in Non-Structural Carbohydrate (NSC) pools.
+!     A. Asaadi        
+!
 !     14  Mar 2016  - Remove grid cell area calculation to the driver. This will
 !     J. Melton       harmonize this subroutine with the coupled code.
 !
@@ -126,12 +134,15 @@
 !                     fractions. 
 !    -----------------------------------------------------------------
 
-use ctem_params,        only : kk, pi, zero,&
-     &                         kn,iccp1, ican, ilg, nlat,&
+use ctem_params,        only : kk, pi, zero,                    &
+     &                         kn,iccp1, ican, ilg, nlat,       &
      &                         ignd, icc, nmos, l2max, grescoef,&
      &                         humicfac,laimin,laimax,lambdamax,&
      &                         crop,repro_fraction,grescoefmoss,&
-     &                         rmortmoss,humicfacmoss
+     &                         rmortmoss,humicfacmoss,          &
+     &                         Fmax_leaf,min_ns2t_l,gleafmasmax,&
+     &                         Fmax_stem,min_ns2t_s,stemmassmax,&
+     &                         Fmax_root,min_ns2t_r,rootmassmax
 
 use landuse_change,     only : luc
 use competition_scheme, only : bioclim, existence, competition
@@ -142,18 +153,19 @@ use peatlands_mod, only : hetres_peat,peatDayEnd
 implicit none
 
 !
-!     inputs
+!--------------- inputs
 !
-logical, intent(in) :: lnduseon                         !<logical switch to run the land use change subroutine or not.
-logical, intent(in) :: PFTCompetition                   !<logical boolean telling if competition between pfts is on or not
-logical, intent(in) :: dofire                           !<boolean, if true allow fire, if false no fire.
+logical, intent(in) :: lnduseon                         !< logical switch to run the land use change subroutine or not.
+logical, intent(in) :: PFTCompetition                   !< logical boolean telling if competition between pfts is on or not
+logical, intent(in) :: dofire                           !< boolean, if true allow fire, if false no fire.
 logical, intent(in) :: leapnow                          !< true if this year is a leap year. Only used if the switch 'leap' is true.
-integer, intent(in) :: iday                             !<day of year
-integer, intent(in) ::  spinfast                        !<spinup factor for soil carbon whose default value is 1. as this factor increases the
-                                                        !<soil c pool will come into equilibrium faster. reasonable value for spinfast is
-                                                        !<between 5 and 10. when spinfast.ne.1 then the balcar subroutine is not run.
-integer, intent(in) :: il1                              !<il1=1
-integer, intent(in) :: il2                              !<il2=ilg (no. of grid cells in latitude circle)
+integer, intent(in) :: iday                             !< day of year
+integer, intent(in) :: iyear                            !< year of run
+integer, intent(in) :: spinfast                         !< spinup factor for soil carbon whose default value is 1. as this factor increases the
+                                                        !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
+                                                        !< between 5 and 10. when spinfast.ne.1 then the balcar subroutine is not run.
+integer, intent(in) :: il1                              !< il1=1
+integer, intent(in) :: il2                              !< il2=ilg (no. of grid cells in latitude circle)
 integer, dimension(ilg,ignd), intent(in) :: isand       !<
 integer, dimension(ilg), intent(in) :: ipeatland        !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
 real, dimension(ilg), intent(in) :: fsnow               !< fraction of snow simulated by class
@@ -162,7 +174,7 @@ real, dimension(ilg,ignd), intent(in) :: clay           !< percentage clay
 real, dimension(ilg), intent(in) :: radj                !< latitude in radians
 real, dimension(ilg), intent(in) :: tcano               !< canopy temperature for canopy over ground subarea, K
 real, dimension(ilg), intent(in) :: tcans               !< canopy temperature for canopy over snow subarea, K
-real, dimension(ilg,ignd), intent(in) ::  tbar          !<soil temperature, k
+real, dimension(ilg,ignd), intent(in) ::  tbar          !< soil temperature, k
 real, dimension(ilg,ignd), intent(in) :: tbarc          !< soil temperature for canopy over ground subarea, K
 real, dimension(ilg,ignd), intent(in) :: tbarcs         !< soil temperature for canopy over snow subarea
 real, dimension(ilg,ignd), intent(in) :: tbarg          !< soil temperature for ground subarea
@@ -173,15 +185,15 @@ real, dimension(ilg,ignd), intent(in) :: thpor          !< Soil total porosity \
 real, dimension(ilg), intent(in) :: ta                  !< air temp, K
 real, dimension(ilg,ignd), intent(in) :: delzw          !< thicknesses of the soil layers
 real, dimension(ilg,ignd), intent(in) :: zbotw          !< bottom of soil layers
-real, dimension(ilg), intent(in) :: soildpth            !<soil depth (m)
+real, dimension(ilg), intent(in) :: soildpth            !< soil depth (m)
 real, dimension(ilg,ignd), intent(in) :: thliq          !< liquid mois. content of soil layers
 real, dimension(ilg,ignd), intent(in) :: thliqc         !< liquid mois. content of soil layers, for canopy
-                                                        !<over snow and canopy over ground subareas
+                                                        !< over snow and canopy over ground subareas
 real, dimension(ilg,ignd), intent(in) :: thliqg         !< liquid mois. content of soil layers, for ground
-                                                        !<and snow over ground subareas
+                                                        !< and snow over ground subareas
 real, dimension(ilg,ignd), intent(in) :: thice          !< Frozen soil moisture content
 real, dimension(ilg,ignd), intent(in) :: thicec         !< Frozen soil moisture content for canopy
-                                                        !<over snow and canopy over ground subareas
+                                                        !< over snow and canopy over ground subareas
 real, dimension(ilg,ignd), intent(in) :: thiceg         !< Frozen soil moisture content for ground
                                                         !< and snow over ground subareas
 real, intent(in) :: deltat                              !< CTEM timestep in days
@@ -189,20 +201,20 @@ real, dimension(ilg), intent(in) ::  grclarea           !< area of the grid cell
 real, dimension(ilg), intent(in) ::  currlat            !< centre latitude of grid cells in degrees
 real, dimension(ilg), intent(in) :: uwind               !< u wind speed, m/s
 real, dimension(ilg), intent(in) :: vwind               !< v wind speed, m/s
-real, dimension(ilg), intent(in) ::  precip             !<daily precipitation (mm/day)
-real, dimension(ilg), intent(in) ::  netrad             !<daily net radiation (w/m2)
+real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
+real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
 real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
 real, dimension(ilg), intent(in) :: prbfrhuc            !< probability of fire due to human causes
-real, dimension(ilg,icc), intent(in) :: pfcancmx        !<previous year's fractional coverages of pfts
-real, dimension(ilg,icc), intent(in) :: nfcancmx        !<next year's fractional coverages of pfts
+real, dimension(ilg,icc), intent(in) :: pfcancmx        !< previous year's fractional coverages of pfts
+real, dimension(ilg,icc), intent(in) :: nfcancmx        !< next year's fractional coverages of pfts
 real, dimension(ilg), intent(in) ::  faregat            !<
-real, dimension(ilg,icc), intent(in) :: todfrac         !<max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
+real, dimension(ilg,icc), intent(in) :: todfrac         !< max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
 real, dimension(ilg), intent(in) :: ch4conc             !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
 real, dimension(ilg), intent(in) :: wetfrac             !< Prescribed fraction of wetlands in a grid cell
 real, dimension(ilg,8), intent(in) :: slopefrac         !<
-real, intent(in) :: GRAV                                !<Acceleration due to gravity ($m s^{-1} ), (CLASS param) passed in to avoid the common block structure.
-real, intent(in) :: RHOW                                !<Density of water ($kg m^{-3}), (CLASS param) passed in to avoid the common block structure.
-real, intent(in) :: RHOICE                              !<Density of ice ($kg m^{-3}), (CLASS param) passed in to avoid the common block structure.
+real, intent(in) :: GRAV                                !< Acceleration due to gravity ($m s^{-1} ), (CLASS param) passed in to avoid the common block structure.
+real, intent(in) :: RHOW                                !< Density of water ($kg m^{-3}), (CLASS param) passed in to avoid the common block structure.
+real, intent(in) :: RHOICE                              !< Density of ice ($kg m^{-3}), (CLASS param) passed in to avoid the common block structure.
 real, dimension(ilg), intent(in) :: anmoss              !< moss net photoysnthesis -daily averaged C fluxes rates (umol/m2/s)
 real, dimension(ilg), intent(in) :: rmlmoss             !< moss maintainance respiration -daily averaged C fluxes rates (umol/m2/s)
 real, dimension(ilg), intent(in) :: gppmoss             !< moss GPP -daily averaged C fluxes rates (umol/m2/s)
@@ -210,14 +222,14 @@ real, dimension(ilg), intent(in) :: wtable              !< water table (m)
 real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
 !
-!     updates
+!--------------- updates
 !
 logical, intent(inout) :: pftexist(ilg,icc)             !<
-logical, intent(inout) :: inibioclim                    !<switch telling if bioclimatic parameters are being initialized from scratch (false)
-                                                        !<or being initialized from some spun up values(true).
-integer, dimension(ilg,icc), intent(inout) :: pandays   !<days with positive net photosynthesis (an) for use in the phenology subroutine
-integer, dimension(ilg,2), intent(inout) :: colddays    !<cold days counter for tracking days below a certain temperature threshold for ndl dcd and crop pfts.
-integer, dimension(ilg,icc), intent(inout) :: lfstatus  !<leaf phenology status
+logical, intent(inout) :: inibioclim                    !< switch telling if bioclimatic parameters are being initialized from scratch (false)
+                                                        !< or being initialized from some spun up values(true).
+integer, dimension(ilg,icc), intent(inout) :: pandays   !< days with positive net photosynthesis (an) for use in the phenology subroutine
+integer, dimension(ilg,2), intent(inout) :: colddays    !< cold days counter for tracking days below a certain temperature threshold for ndl dcd and crop pfts.
+integer, dimension(ilg,icc), intent(inout) :: lfstatus  !< leaf phenology status
 real, dimension(ilg,icc), intent(inout) :: ancsveg      !< net photosynthetic rate for ctems 9 pfts for canopy over snow subarea
 real, dimension(ilg,icc), intent(inout) :: ancgveg      !< net photosynthetic rate for ctems 9 pfts for canopy over ground subarea
 real, dimension(ilg,icc), intent(inout) :: rmlcsveg     !< leaf respiration rate for ctems 9 pfts forcanopy over snow subarea
@@ -225,101 +237,118 @@ real, dimension(ilg,icc), intent(inout) :: rmlcgveg     !< leaf respiration rate
 real, dimension(ilg), intent(inout) :: extnprob         !< fire extingusinging probability
 real, dimension(ilg,icc), intent(inout) :: fcancmx      !< max. fractional coverage of ctem's 9 pfts, but this can be
                                                         !< modified by land-use change, and competition between pfts
-real, dimension(ilg,ican,ignd), intent(inout) :: rmatc  !<fraction of roots for each of class' 4 pfts in each soil layer
-real, dimension(ilg), intent(inout) :: surmncur         !<number of months with surplus water for current year
-real, dimension(ilg), intent(inout) :: defmncur         !<number of months with water deficit for current year
-real, dimension(ilg), intent(inout) :: tcurm            !<temperature of the current month (c)
-real, dimension(ilg), intent(inout) :: annpcp           !<annual precipitation (mm)
-real, dimension(ilg), intent(inout) :: dry_season_length!<length of the dry season (months)
-real, dimension(ilg), intent(inout) :: twarmm           !<temperature of the warmest month (c)
-real, dimension(ilg), intent(inout) :: tcoldm           !<temperature of the coldest month (c)
-real, dimension(ilg), intent(inout) :: gdd5             !<growing degree days above 5 c
-real, dimension(ilg), intent(inout) :: aridity          !<aridity index, ratio of potential evaporation to precipitation
-real, dimension(ilg), intent(inout) :: srplsmon         !<number of months in a year with surplus water i.e. precipitation more than potential evaporation
-real, dimension(ilg), intent(inout) :: defctmon         !<number of months in a year with water deficit i.e. precipitation less than potential evaporation
-real, dimension(12,ilg), intent(inout) :: tmonth        !<monthly temperatures
-real, dimension(ilg), intent(inout) :: anpcpcur         !<annual precipitation for current year (mm)
-real, dimension(ilg), intent(inout) :: anpecur          !<annual potential evaporation for current year (mm)
-real, dimension(ilg), intent(inout) :: gdd5cur          !<growing degree days above 5 c for current year
-real, dimension(ilg), intent(inout) :: srplscur         !<water surplus for the current month
-real, dimension(ilg), intent(inout) :: defctcur         !<water deficit for the current month
-real, dimension(ilg), intent(inout) :: srpcuryr         !<water surplus for the current year
-real, dimension(ilg), intent(inout) :: dftcuryr         !<water deficit for the current year
-real, dimension(ilg), intent(inout) :: anndefct         !<annual water deficit (mm)
-real, dimension(ilg), intent(inout) :: annsrpls         !<annual water surplus (mm)
-real, dimension(ilg,icc), intent(inout) :: stemmass     !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: rootmass     !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,iccp1), intent(inout) :: litrmass   !<litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: gleafmas     !<green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: bleafmas     !<brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,iccp1), intent(inout) :: soilcmas   !<soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: ailcg        !<green lai for ctem's 9 pfts
-real, dimension(ilg,ican), intent(inout) :: ailc        !<lumped lai for class' 4 pfts
-real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem!<fraction of roots for each of ctem's 9 pfts in each soil layer
-real, dimension(ilg,ican), intent(inout) :: zolnc       !<lumped log of roughness length for class' 4 pfts
-real, dimension(ilg,icc), intent(inout) :: ailcb        !<brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
-real, dimension(ilg), intent(inout) :: vgbiomas         !<grid averaged vegetation biomass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout) :: gavgltms         !<grid averaged litter mass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout) :: gavgscms         !<grid averaged soil c mass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout) :: gavglai          !<grid averaged green leaf area index
-real, dimension(ilg,icc), intent(inout) :: bmasveg      !<total (gleaf + stem + root) biomass for each ctem pft, \f$kg c/m^2\f$
-real, dimension(ilg,ican), intent(inout) :: cmasvegc    !<total canopy mass for each of the 4 class pfts. recall that class requires canopy
-                                                        !<mass as an input, and this is now provided by ctem. \f$kg/m^2\f$.
-real, dimension(ilg,ican), intent(inout) :: fcanmx      !<fractional coverage of class' 4 pfts
-real, dimension(ilg,ican), intent(inout) :: alvisc      !<visible albedo for class' 4 pfts
-real, dimension(ilg,ican), intent(inout) :: alnirc      !<near ir albedo for class' 4 pfts
-real, dimension(ilg,icc), intent(inout) :: pstemmass    !<stem mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(ilg,icc), intent(inout) :: pgleafmass   !<root mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(ilg,icc), intent(inout) :: flhrloss     !<fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: stmhrlos     !<stem harvest loss for crops, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: rothrlos     !<root death as crops are harvested, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: grwtheff     !<growth efficiency. change in biomass per year per unit max. lai (\f$kg c/m^2\f$)/(m2/m2),
-                                                        !<for use in mortality subroutine
-real, dimension(ilg,icc), intent(inout) :: lystmmas     !<stem mass at the end of last year
-real, dimension(ilg,icc), intent(inout) :: lyrotmas     !<root mass at the end of last year
-real, dimension(ilg,icc), intent(inout) :: tymaxlai     !<this year's maximum lai
-real, dimension(ilg,icc), intent(inout) ::  geremort    !<
-real, dimension(ilg,icc), intent(inout) :: intrmort     !<
-real, dimension(ilg,icc), intent(inout) ::  burnvegf    !<per PFT fraction burned of that PFT's area
-real, dimension(ilg), intent(inout) :: popdin           !<population density \f$(people / km^2)\f$
-real, dimension(ilg), intent(inout) :: Cmossmas         !< moss biomass C pool (kgC/m2)
-real, dimension(ilg), intent(inout) :: litrmsmoss       !< moss litter C pool (kgC/m2)
-real, dimension(ilg), intent(inout) :: peatdep          !< peat depth (m)
+real, dimension(ilg,ican,ignd), intent(inout) :: rmatc  !< fraction of roots for each of class' 4 pfts in each soil layer
+real, dimension(ilg), intent(inout) :: surmncur         !< number of months with surplus water for current year
+real, dimension(ilg), intent(inout) :: defmncur         !< number of months with water deficit for current year
+real, dimension(ilg), intent(inout) :: tcurm            !< temperature of the current month (c)
+real, dimension(ilg), intent(inout) :: annpcp           !< annual precipitation (mm)
+real, dimension(ilg), intent(inout) :: dry_season_length!< length of the dry season (months)
+real, dimension(ilg), intent(inout) :: twarmm           !< temperature of the warmest month (c)
+real, dimension(ilg), intent(inout) :: tcoldm           !< temperature of the coldest month (c)
+real, dimension(ilg), intent(inout) :: gdd5             !< growing degree days above 5 c
+real, dimension(ilg), intent(inout) :: aridity          !< aridity index, ratio of potential evaporation to precipitation
+real, dimension(ilg), intent(inout) :: srplsmon         !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
+real, dimension(ilg), intent(inout) :: defctmon         !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
+real, dimension(12,ilg), intent(inout) :: tmonth        !< monthly temperatures
+real, dimension(ilg), intent(inout) :: anpcpcur         !< annual precipitation for current year (mm)
+real, dimension(ilg), intent(inout) :: anpecur          !< annual potential evaporation for current year (mm)
+real, dimension(ilg), intent(inout) :: gdd5cur          !< growing degree days above 5 c for current year
+real, dimension(ilg), intent(inout) :: srplscur         !< water surplus for the current month
+real, dimension(ilg), intent(inout) :: defctcur         !< water deficit for the current month
+real, dimension(ilg), intent(inout) :: srpcuryr         !< water surplus for the current year
+real, dimension(ilg), intent(inout) :: dftcuryr         !< water deficit for the current year
+real, dimension(ilg), intent(inout) :: anndefct         !< annual water deficit (mm)
+real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus (mm)
+real, dimension(ilg,icc), intent(inout)   :: stemmass    !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: stemmass_ns !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: stemmass_s  !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass    !< root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass_ns !< non-structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass_s  !< structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: litrmass    !< litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas_s  !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(out)     :: leafns2s    !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)     :: stemns2s    !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)     :: rootns2s    !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc) :: leafns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$ 
+real, dimension(ilg,icc) :: stemns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
+real, dimension(ilg,icc) :: rootns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
+real, dimension(ilg,icc) :: re_alloc_sr2l(ilg,icc)       !< reallocated nsc from stem and root to leaves during leaf out
+real, dimension(ilg,icc) :: re_alloc_s2l(ilg,icc)        !< reallocated nsc from stem to leaves during leaf out
+real, dimension(ilg,icc) :: re_alloc_r2l(ilg,icc)        !< reallocated nsc from root to leaves during leaf out 
+real, dimension(ilg,icc), intent(inout)   :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: soilcmas    !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ailcg       !< green lai for ctem's 9 pfts
+real, dimension(ilg,ican), intent(inout)  :: ailc        !< lumped lai for class' 4 pfts
+real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem !< fraction of roots for each of ctem's 9 pfts in each soil layer
+real, dimension(ilg,ican), intent(inout)  :: zolnc       !< lumped log of roughness length for class' 4 pfts
+real, dimension(ilg,icc), intent(inout)   :: ailcb       !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
+real, dimension(ilg), intent(inout)       :: vgbiomas    !< grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: vgbiomas_ns !< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: vgbiomas_s  !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavgltms    !< grid averaged litter mass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavgscms    !< grid averaged soil c mass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavglai     !< grid averaged green leaf area index
+real, dimension(ilg,icc), intent(inout)   :: bmasveg     !< total (gleaf + stem + root) biomass for each ctem pft, \f$kg c/m^2\f$
+real, dimension(ilg,ican), intent(inout)  :: cmasvegc    !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
+                                                         !< mass as an input, and this is now provided by ctem. \f$kg/m^2\f$.
+real, dimension(ilg,ican), intent(inout) :: fcanmx       !< fractional coverage of class' 4 pfts
+real, dimension(ilg,ican), intent(inout) :: alvisc       !< visible albedo for class' 4 pfts
+real, dimension(ilg,ican), intent(inout) :: alnirc       !< near ir albedo for class' 4 pfts
+real, dimension(ilg,icc), intent(inout)  :: pstemmass    !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(ilg,icc), intent(inout) :: pgleafmass    !< root mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(ilg,icc), intent(inout) :: flhrloss      !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout) :: stmhrlos      !< stem harvest loss for crops, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout) :: rothrlos      !< root death as crops are harvested, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout) :: grwtheff      !< growth efficiency. change in biomass per year per unit max. lai (\f$kg c/m^2\f$)/(m2/m2),
+                                                         !< for use in mortality subroutine
+real, dimension(ilg,icc), intent(inout) :: lystmmas      !< stem mass at the end of last year
+real, dimension(ilg,icc), intent(inout) :: lyrotmas      !< root mass at the end of last year
+real, dimension(ilg,icc), intent(inout) :: tymaxlai      !< this year's maximum lai
+real, dimension(ilg,icc), intent(inout) ::  geremort     !<
+real, dimension(ilg,icc), intent(inout) :: intrmort      !<
+real, dimension(ilg,icc), intent(inout) ::  burnvegf     !< per PFT fraction burned of that PFT's area
+real, dimension(ilg), intent(inout) :: popdin            !< population density \f$(people / km^2)\f$
+real, dimension(ilg), intent(inout) :: Cmossmas          !< moss biomass C pool (kgC/m2)
+real, dimension(ilg), intent(inout) :: litrmsmoss        !< moss litter C pool (kgC/m2)
+real, dimension(ilg), intent(inout) :: peatdep           !< peat depth (m)
 !
-!   outputs
+!--------------- outputs
 !
 real, dimension(ilg), intent(out) :: ch4soills          !< Methane uptake into the soil column \f$(mg CH_4 m^{-2} s^{-1})\f$
-real, dimension(ilg), intent(out) :: rml                !<leaf maintenance respiration (u-mol co2/m2.sec)
-real, dimension(ilg), intent(out) :: gpp                !<gross primary productivity
-real, dimension(ilg,icc), intent(out) :: slai           !<storage/imaginary lai for phenology purposes
-real, dimension(ilg,icc), intent(out) :: veghght        !<vegetation height (meters)
-real, dimension(ilg,icc), intent(out) :: rootdpth       !<99% soil rooting depth (meters) both veghght & rootdpth can be used as diagnostics
-                                                        !<to see how vegetation grows above and below ground, respectively
-real, dimension(ilg), intent(out) :: npp                !<net primary productivity
-real, dimension(ilg), intent(out) :: nep                !<net ecosystem productivity
-real, dimension(ilg), intent(out) :: hetrores           !<heterotrophic respiration
-real, dimension(ilg), intent(out) :: autores            !<autotrophic respiration
-real, dimension(ilg), intent(out) :: soilresp           !<soil respiration. this includes root respiration and respiration from litter and soil
-                                                        !<carbon pools. note that soilresp is different from socres, which is respiration from the soil c pool.
-real, dimension(ilg), intent(out) :: rm                 !<maintenance respiration
-real, dimension(ilg), intent(out) :: rg                 !<growth respiration
-real, dimension(ilg), intent(out) :: nbp                !<net biome productivity
-real, dimension(ilg), intent(out) :: dstcemls1          !<carbon emission losses due to disturbance (fire at present) from vegetation
-real, dimension(ilg), intent(out) :: litrfall           !<total litter fall (from leaves, stem, and root) due to all causes (mortality, turnover, and disturbance)
-real, dimension(ilg), intent(out) :: humiftrs           !<transfer of humidified litter from litter to soil c pool
-real, dimension(ilg), intent(out) :: lucemcom           !<land use change (luc) related combustion emission losses, u-mol co2/m2.sec
-real, dimension(ilg), intent(out) :: lucltrin           !<luc related inputs to litter pool, u-mol co2/m2.sec
-real, dimension(ilg), intent(out) :: lucsocin           !<luc related inputs to soil c pool, u-mol co2/m2.sec
-real, dimension(ilg), intent(out) :: dstcemls3          !<carbon emission losses due to disturbance (fire at present) from litter pool
-real, dimension(ilg), intent(out) :: rms                !<stem maintenance respiration (u-mol co2/m2.sec)
-real, dimension(ilg), intent(out) :: rmr                !<root maintenance respiration (u-mol co2/m2.sec)
-real, dimension(ilg), intent(out) :: litres             !<litter respiration
-real, dimension(ilg), intent(out) :: socres             !<soil carbon respiration
+real, dimension(ilg), intent(out) :: rml                !< leaf maintenance respiration (u-mol co2/m2.sec)
+real, dimension(ilg), intent(out) :: gpp                !< gross primary productivity
+real, dimension(ilg,icc), intent(out) :: slai           !< storage/imaginary lai for phenology purposes
+real, dimension(ilg,icc), intent(out) :: veghght        !< vegetation height (meters)
+real, dimension(ilg,icc), intent(out) :: rootdpth       !< 99% soil rooting depth (meters) both veghght & rootdpth can be used as diagnostics
+                                                        !< to see how vegetation grows above and below ground, respectively
+real, dimension(ilg), intent(out) :: npp                !< net primary productivity
+real, dimension(ilg), intent(out) :: nep                !< net ecosystem productivity
+real, dimension(ilg), intent(out) :: hetrores           !< heterotrophic respiration
+real, dimension(ilg), intent(out) :: autores            !< autotrophic respiration
+real, dimension(ilg), intent(out) :: soilresp           !< soil respiration. this includes root respiration and respiration from litter and soil
+                                                        !< carbon pools. note that soilresp is different from socres, which is respiration from the soil c pool.
+real, dimension(ilg), intent(out) :: rm                 !< maintenance respiration
+real, dimension(ilg), intent(out) :: rg                 !< growth respiration
+real, dimension(ilg), intent(out) :: nbp                !< net biome productivity
+real, dimension(ilg), intent(out) :: dstcemls1          !< carbon emission losses due to disturbance (fire at present) from vegetation
+real, dimension(ilg), intent(out) :: litrfall           !< total litter fall (from leaves, stem, and root) due to all causes (mortality, turnover, and disturbance)
+real, dimension(ilg), intent(out) :: humiftrs           !< transfer of humidified litter from litter to soil c pool
+real, dimension(ilg), intent(out) :: lucemcom           !< land use change (luc) related combustion emission losses, u-mol co2/m2.sec
+real, dimension(ilg), intent(out) :: lucltrin           !< luc related inputs to litter pool, u-mol co2/m2.sec
+real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
+real, dimension(ilg), intent(out) :: dstcemls3          !< carbon emission losses due to disturbance (fire at present) from litter pool
+real, dimension(ilg), intent(out) :: rms                !< stem maintenance respiration (u-mol co2/m2.sec)
+real, dimension(ilg), intent(out) :: rmr                !< root maintenance respiration (u-mol co2/m2.sec)
+real, dimension(ilg), intent(out) :: litres             !< litter respiration
+real, dimension(ilg), intent(out) :: socres             !< soil carbon respiration
 real, dimension(ilg,icc), intent(out) :: rmsveg         !<
 real, dimension(ilg,icc), intent(out) :: rmrveg         !<
 real, dimension(ilg,icc), intent(out) :: rmlveg         !<
 real, dimension(ilg,icc), intent(out) :: gppveg         !<
-real, dimension(ilg,icc), intent(out) :: nppveg         !<npp for individual pfts,  u-mol co2/m2.sec
+real, dimension(ilg,icc), intent(out) :: nppveg         !< npp for individual pfts,  u-mol co2/m2.sec
 real, dimension(ilg,icc), intent(out) :: rgveg          !<
 real, dimension(ilg,iccp1), intent(out) :: nepveg       !<
 real, dimension(ilg,iccp1), intent(out) :: nbpveg       !<
@@ -329,22 +358,22 @@ real, dimension(ilg,iccp1), intent(out) :: hetrsveg     !<
 real, dimension(ilg,iccp1), intent(out) :: humtrsvg     !<
 real, dimension(ilg,icc), intent(out) :: autoresveg     !<
 real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
-real, dimension(ilg,icc), intent(out) :: roottemp       !<root temperature, k
-real, dimension(ilg,icc), intent(out) :: emit_co2       !<carbon dioxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_co        !<carbon monoxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_ch4       !<methane emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nmhc      !<non-methane hydrocarbons emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_h2        !<hydrogen gas emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nox       !<nitrogen oxides emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_n2o       !<nitrous oxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_pm25      !<particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tpm       !<total particulate matter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tc        !<total carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_oc        !<organic carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_bc        !<black carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: bterm_veg      !<biomass term for fire probabilty calc
-real, dimension(ilg), intent(out) :: lterm              !<lightning term for fire probabilty calc
-real, dimension(ilg,icc), intent(out) :: mterm_veg      !<moisture term for fire probabilty calc
+real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
+real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
+real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
+real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
 real, dimension(ilg), intent(out) :: ch4wet1            !<
 real, dimension(ilg), intent(out) :: ch4wet2            !<
 real, dimension(ilg), intent(out) :: wetfdyn            !<
@@ -353,27 +382,27 @@ real, dimension(ilg), intent(out) :: ch4dyn2            !<
 real, dimension(ilg,icc), intent(out) :: cc             !<
 real, dimension(ilg,icc), intent(out) :: mm             !<
 real, dimension(ilg,icc), intent(out) :: lambda         !<
-real, dimension(ilg,icc), intent(out) :: afrleaf        !<allocation fraction for leaves
-real, dimension(ilg,icc), intent(out) :: afrstem        !<allocation fraction for stem
-real, dimension(ilg,icc), intent(out) :: afrroot        !<allocation fraction for root
-real, dimension(ilg,icc), intent(out) :: wtstatus       !<soil water status used for calculating allocation fractions
-real, dimension(ilg,icc), intent(out) :: ltstatus       !<light status used for calculating allocation fractions
-real, dimension(ilg), intent(out) :: burnfrac           !<areal fraction burned due to fire for every grid cell (%)
-real, dimension(ilg,icc), intent(out) :: leaflitr       !<leaf litter fall rate (u-mol co2/m2.sec). this leaf litter does not
-                                                        !<include litter generated due to mortality/fire
-real, dimension(ilg,icc), intent(out) :: smfunc_veg     !<soil moisture dependence on fire spread rate
-real, dimension(ilg,icc), intent(out) :: tltrleaf       !<total leaf litter fall rate (u-mol co2/m2.sec)
-real, dimension(ilg,icc), intent(out) :: tltrstem       !<total stem litter fall rate (u-mol co2/m2.sec)
-real, dimension(ilg,icc), intent(out) :: tltrroot       !<total root litter fall rate (u-mol co2/m2.sec)
+real, dimension(ilg,icc), intent(out) :: afrleaf        !< allocation fraction for leaves
+real, dimension(ilg,icc), intent(out) :: afrstem        !< allocation fraction for stem
+real, dimension(ilg,icc), intent(out) :: afrroot        !< allocation fraction for root
+real, dimension(ilg,icc), intent(out) :: wtstatus       !< soil water status used for calculating allocation fractions
+real, dimension(ilg,icc), intent(out) :: ltstatus       !< light status used for calculating allocation fractions
+real, dimension(ilg), intent(out) :: burnfrac           !< areal fraction burned due to fire for every grid cell (%)
+real, dimension(ilg,icc), intent(out) :: leaflitr       !< leaf litter fall rate (u-mol co2/m2.sec). this leaf litter does not
+                                                        !< include litter generated due to mortality/fire
+real, dimension(ilg,icc), intent(out)  :: smfunc_veg    !< soil moisture dependence on fire spread rate
+real, dimension(ilg,icc), intent(out)  :: tltrleaf      !< total leaf litter fall rate (u-mol co2/m2.sec)
+real, dimension(ilg,icc), intent(out)  :: tltrstem      !< total stem litter fall rate (u-mol co2/m2.sec)
+real, dimension(ilg,icc), intent(out)  :: tltrroot      !< total root litter fall rate (u-mol co2/m2.sec)
 real, dimension(ilg,ican), intent(out) :: paicgat       !<
 real, dimension(ilg,ican), intent(out) :: slaicgat      !<
-real, dimension(ilg,icc), intent(out) :: vgbiomas_veg   !<
-real, dimension(ilg), intent(out) :: armoss             !<autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
-real, dimension(ilg), intent(out) :: nppmoss            !<net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg,icc), intent(out)  :: vgbiomas_veg  !<
+real, dimension(ilg,icc), intent(out)  :: vgbiomasns_veg!<
+real, dimension(ilg,icc), intent(out)  :: vgbiomass_veg !<
+real, dimension(ilg), intent(out)      :: armoss             !<autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg), intent(out)      :: nppmoss            !<net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
 
-! ---------------------------------------------
-! Local variables:
-
+!--------------- Local variables:
 integer i
 integer j
 integer k
@@ -388,37 +417,43 @@ integer nml
 integer ilmos(ilg)
 integer jlmos(ilg)
 !
-real fare_cmp(nlat,icc)      !<
-real nppveg_cmp(nlat,icc)    !<
-real geremort_cmp(nlat,icc)  !<
-real intrmort_cmp(nlat,icc)  !<
-real gleafmas_cmp(nlat,icc)  !<
-real bleafmas_cmp(nlat,icc)  !<
-real stemmass_cmp(nlat,icc)  !<
-real rootmass_cmp(nlat,icc)  !<
-real litrmass_cmp(nlat,iccp1)!<
-real soilcmas_cmp(nlat,iccp1)!<
-real lambda_cmp(nlat,icc)    !<
-real bmasveg_cmp(nlat,icc)   !<
-real burnvegf_cmp(nlat,icc)  !<
-real add2allo_cmp(nlat,icc)  !<
-real cc_cmp(nlat,icc)        !<
-real mm_cmp(nlat,icc)        !<
-real fcanmx_cmp(nlat,ican)   !<
-real vgbiomas_cmp(nlat)      !<
-real grclarea_cmp(nlat)      !<
-real gavgltms_cmp(nlat)      !<
-real gavgscms_cmp(nlat)      !<
-real yesfrac_mos(nlat,icc)   !<
-real todfrac_cmp(nlat)       !<
-real pfcancmx_cmp(nlat,icc)  !<
-real nfcancmx_cmp(nlat,icc)  !<
-real pstemmass_cmp(nlat,icc) !<
-real pgleafmass_cmp(nlat,icc)!<
-real surmncur_cmp(nlat) !<
-real defmncur_cmp(nlat) !<
+real fare_cmp(nlat,icc)        !<
+real nppveg_cmp(nlat,icc)      !<
+real geremort_cmp(nlat,icc)    !<
+real intrmort_cmp(nlat,icc)    !<
+real gleafmas_cmp(nlat,icc)    !<
+real gleafmas_ns_cmp(nlat,icc) !<
+real gleafmas_s_cmp(nlat,icc)  !<
+real bleafmas_cmp(nlat,icc)    !<
+real stemmass_cmp(nlat,icc)    !<
+real stemmass_ns_cmp(nlat,icc) !< 
+real stemmass_s_cmp(nlat,icc)  !< 
+real rootmass_cmp(nlat,icc)    !<
+real rootmass_ns_cmp(nlat,icc) !<
+real rootmass_s_cmp(nlat,icc)  !<
+real litrmass_cmp(nlat,iccp1)  !<
+real soilcmas_cmp(nlat,iccp1)  !<
+real lambda_cmp(nlat,icc)      !<
+real bmasveg_cmp(nlat,icc)     !<
+real burnvegf_cmp(nlat,icc)    !<
+real add2allo_cmp(nlat,icc)    !<
+real cc_cmp(nlat,icc)          !<
+real mm_cmp(nlat,icc)          !<
+real fcanmx_cmp(nlat,ican)     !<
+real vgbiomas_cmp(nlat)        !<
+real grclarea_cmp(nlat)        !<
+real gavgltms_cmp(nlat)        !<
+real gavgscms_cmp(nlat)        !<
+real yesfrac_mos(nlat,icc)     !<
+real todfrac_cmp(nlat)         !<
+real pfcancmx_cmp(nlat,icc)    !<
+real nfcancmx_cmp(nlat,icc)    !<
+real pstemmass_cmp(nlat,icc)   !<
+real pgleafmass_cmp(nlat,icc)  !<
+real surmncur_cmp(nlat)        !<
+real defmncur_cmp(nlat)        !<
 logical pftexist_cmp(nlat,icc) !<
-real netradrow(nlat,nmos)   !<
+real netradrow(nlat,nmos)      !<
 real ta_cmp(nlat)       !<
 real precip_cmp(nlat)   !<
 real netrad_cmp(nlat)   !<
@@ -445,67 +480,76 @@ real lucemcom_cmp(nlat) !<
 real lucltrin_cmp(nlat) !<
 real lucsocin_cmp(nlat) !<
 !
-real gppcsveg(ilg,icc)   !<
-real gppcgveg(ilg,icc)   !<
+real gppcsveg(ilg,icc)     !<
+real gppcgveg(ilg,icc)     !<
 real yesfrac_comp(ilg,icc) !<
-real galtcels(ilg) !<
-real dstcemls2(ilg)!<
-real fc(ilg)  !<
-real fg(ilg)  !<
-real fcs(ilg) !<
-real fgs(ilg) !<
-real fcans(ilg,ican) !<
-real fcan(ilg,ican)  !<
-real term        !<
-real pglfmass(ilg,icc)  !<
-real pblfmass(ilg,icc)  !<
-real pstemass(ilg,icc)  !<
-real protmass(ilg,icc)  !<
-real plitmass(ilg,iccp1)!<
-real psocmass(ilg,iccp1)!<
-real pvgbioms(ilg)      !<
-real pgavltms(ilg)      !<
-real pgavscms(ilg)      !<
-real fcancs(ilg,icc)   !<
-real fcanc(ilg,icc)    !<
-real rmscgveg(ilg,icc) !<
-real rmscsveg(ilg,icc) !<
-real rmrcgveg(ilg,icc) !<
-real rmrcsveg(ilg,icc) !<
-real anveg(ilg,icc)    !<
-real rmveg(ilg,icc)    !<
-real rttempcs(ilg,icc) !<
-real rttempcg(ilg,icc) !<
-real pheanveg(ilg,icc) !<
-real pancsveg(ilg,icc) !<
-real pancgveg(ilg,icc) !<
-real ltrsvgcs(ilg,icc)   !<
-real ltrsvgcg(ilg,icc)   !<
-real scrsvgcs(ilg,icc)   !<
-real scrsvgcg(ilg,icc)   !<
-real ltrsbrg(ilg)        !<
-real scrsbrg(ilg)        !<
-real ltrsbrgs(ilg)       !<
-real scrsbrgs(ilg)       !<
-real soilrsvg(ilg,iccp1) !<
-real ltrestep(ilg,iccp1) !<
-real screstep(ilg,iccp1) !<
-real hutrstep(ilg,iccp1) !<
-!
-real tbarccs(ilg,ignd) !<
-real rootlitr(ilg,icc) !<
-real stemlitr(ilg,icc) !<
-real nppvgstp(ilg,icc) !<
-real rmlvgstp(ilg,icc) !<
-real rmsvgstp(ilg,icc) !<
-real rmrvgstp(ilg,icc) !<
-real gppvgstp(ilg,icc) !<
-real ntchlveg(ilg,icc) !<
-real ntchsveg(ilg,icc) !<
-real ntchrveg(ilg,icc) !<
-real stemltrm(ilg,icc) !<
-real rootltrm(ilg,icc) !<
-real glealtrm(ilg,icc) !<
+real galtcels(ilg)         !<
+real dstcemls2(ilg)        !<
+real fc(ilg)               !<
+real fg(ilg)               !<
+real fcs(ilg)              !<
+real fgs(ilg)              !<
+real fcans(ilg,ican)       !<
+real fcan(ilg,ican)        !<
+real term                  !<
+real pglfmass(ilg,icc)     !<
+real pblfmass(ilg,icc)     !<
+real pstemass(ilg,icc)     !<
+real protmass(ilg,icc)     !<
+real plitmass(ilg,iccp1)   !<
+real psocmass(ilg,iccp1)   !<
+real pvgbioms(ilg)         !<
+real pgavltms(ilg)         !<
+real pgavscms(ilg)         !<
+real fcancs(ilg,icc)       !<
+real fcanc(ilg,icc)        !<
+real rmscgveg(ilg,icc)     !<
+real rmscsveg(ilg,icc)     !<
+real rmrcgveg(ilg,icc)     !<
+real rmrcsveg(ilg,icc)     !<
+real anveg(ilg,icc)        !<
+real rmveg(ilg,icc)        !<
+real rttempcs(ilg,icc)     !<
+real rttempcg(ilg,icc)     !<
+real pheanveg(ilg,icc)     !<
+real pancsveg(ilg,icc)     !<
+real pancgveg(ilg,icc)     !<
+real ltrsvgcs(ilg,icc)     !<
+real ltrsvgcg(ilg,icc)     !<
+real scrsvgcs(ilg,icc)     !<
+real scrsvgcg(ilg,icc)     !<
+real ltrsbrg(ilg)          !<
+real scrsbrg(ilg)          !<
+real ltrsbrgs(ilg)         !<
+real scrsbrgs(ilg)         !<
+real soilrsvg(ilg,iccp1)   !<
+real ltrestep(ilg,iccp1)   !<
+real screstep(ilg,iccp1)   !<
+real hutrstep(ilg,iccp1)   !<
+real tbarccs(ilg,ignd)     !<
+real rootlitr(ilg,icc)     !<
+real rootlitr_ns(ilg,icc)  !<
+real rootlitr_s(ilg,icc)   !<
+real stemlitr(ilg,icc)     !<
+real stemlitr_ns(ilg,icc)  !<
+real stemlitr_s(ilg,icc)   !<
+real nppvgstp(ilg,icc)     !<
+real rmlvgstp(ilg,icc)     !<
+real rmsvgstp(ilg,icc)     !<
+real rmrvgstp(ilg,icc)     !<
+real gppvgstp(ilg,icc)     !<
+real ntchlveg(ilg,icc)     !<
+real ntchsveg(ilg,icc)     !<
+real ntchrveg(ilg,icc)     !<
+real stemltrm(ilg,icc)     !<
+real stemltrm_ns(ilg,icc)  !<
+real stemltrm_s(ilg,icc)   !<
+real rootltrm(ilg,icc)     !<
+real rootltrm_ns(ilg,icc)  !<
+real rootltrm_s(ilg,icc)   !<
+real glealtrm(ilg,icc)     !<
+real glealtrm_ns(ilg,icc)  !<
+real glealtrm_s(ilg,icc)   !<
 real stemltdt(ilg,icc)  !<
 real rootltdt(ilg,icc)  !<
 real glfltrdt(ilg,icc)  !<
@@ -534,7 +578,16 @@ real plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
 real nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
 real socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
 real hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
+real ns2t_l_ratio       !<ratio of non-structural to total leaf pools
+real ns2t_s_ratio       !<ratio of non-structural to total stem pools
+real ns2t_r_ratio       !<ratio of non-structural to total root pools
+real deficit
+real lygleafmasmax(ilg,icc) !< last year maximum of the gleafmas
+real lystemmassmax(ilg,icc) !< last year maximum of the stemmass
+real lyrootmassmax(ilg,icc) !< last year maximum of the rootmass
+real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 
+!write(*,*)'iday =',iday,'-----------------------'
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
@@ -550,9 +603,9 @@ real hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2
 icount=0
 do 95 j = 1, ican
   do 96 m = 1, nol2pfts(j)
-    n = (j-1)*l2max + m
+    n      = (j-1)*l2max + m
     icount = icount + 1
-    sort(icount)=n
+    sort(icount)= n
 96    continue
 95   continue
 
@@ -618,13 +671,15 @@ if (PFTCompetition) then
            enddo
          enddo
 
-         call luc(    il1,      il2,   ilg,  nol2pfts, &
-     &                  grclarea, pfcancmx, nfcancmx,     iday,&
-     &            todfrac,yesfrac_comp,.true.,PFTCompetition,leapnow,&
-     &                  gleafmas, bleafmas, stemmass, rootmass,&
-     &                  litrmass, soilcmas, vgbiomas, gavgltms,&
-     &                  gavgscms,  fcancmx,   fcanmx,&
-     &                  lucemcom, lucltrin, lucsocin)
+         call luc(il1,      il2,      ilg,      nol2pfts,              &
+     &            grclarea, pfcancmx, nfcancmx, iday,                  &
+     &            todfrac,  yesfrac_comp,.true.,PFTCompetition,leapnow,&
+     &            gleafmas, gleafmas_ns,        gleafmas_s,bleafmas,   &
+     &            stemmass, stemmass_ns,        stemmass_s,            &
+     &            rootmass, rootmass_ns,        rootmass_s,            &
+     &            litrmass, soilcmas,           vgbiomas,   gavgltms,  &
+     &            gavgscms, fcancmx,            fcanmx,                &
+     &            lucemcom, lucltrin, lucsocin)
         endif !lnduseon
 
 !   else ! onetile_perPFT is True
@@ -762,13 +817,15 @@ if (PFTCompetition) then
 !            enddo
 !          enddo
 !
-!          call luc(il1,      nlat,     nlat,     nol2pfts, &
-!      &           grclarea_cmp,    pfcancmx_cmp, nfcancmx_cmp,     iday,&
-!      &           todfrac_cmp,  yesfrac_mos,   .true., PFTCompetition, leapnow,&
-!      &           gleafmas_cmp, bleafmas_cmp, stemmass_cmp, rootmass_cmp,&
-!      &           litrmass_cmp, soilcmas_cmp, vgbiomas_cmp, gavgltms_cmp,&
-!      &           gavgscms_cmp,     fare_cmp,   fcanmx_cmp,&
-!      &           lucemcom_cmp, lucltrin_cmp, lucsocin_cmp)
+!          call luc(il1,            nlat,            nlat,           nol2pfts,        &
+!      &           grclarea_cmp,    pfcancmx_cmp,    nfcancmx_cmp,   iday,            &
+!      &           todfrac_cmp,     yesfrac_mos,     .true., PFTCompetition, leapnow, &
+!      &           gleafmas_cmp,    gleafmas_ns_cmp, gleafmas_s_cmp, bleafmas_cmp,    &
+!      &           stemmass_cmp,    stemmass_ns_cmp, stemmass_s_cmp, rootmass_cmp,    &
+!      &           rootmass_ns_cmp, rootmass_s_cmp,                                   &
+!      &           litrmass_cmp,    soilcmas_cmp,    vgbiomas_cmp,   gavgltms_cmp,    &
+!      &           gavgscms_cmp,    fare_cmp,        fcanmx_cmp,                      &
+!      &           lucemcom_cmp,    lucltrin_cmp,    lucsocin_cmp)
 !
 !         endif !lnduseon check
 ! !>
@@ -825,43 +882,43 @@ if (PFTCompetition) then
 !>initialize required arrays to zero
 !>
 do 100 i = il1, il2
-    rms(i) = 0.0         !<grid ave. stem maintenance respiration
-    rmr(i) = 0.0         !<grid ave. root maintenance respiration
-    rml(i) = 0.0         !<grid ave. leaf maintenance respiration
-    rm(i) = 0.0          !<grid ave. total maintenance respiration
-    rg(i) = 0.0          !<grid ave. growth respiration
-    npp(i) = 0.0         !<grid ave. net primary productivity
-    gpp(i) = 0.0         !<grid ave. gross primary productivity
-    nep(i)=0.0           !<grid ave. net ecosystem productivity
-    nbp(i)=0.0           !<grid ave. net biome productivity
-    litres(i)=0.0        !<grid ave. litter respiration
-    socres(i)=0.0        !<grid ave. soil carbon respiration
-    hetrores(i)=0.0      !<grid ave. heterotrophic respiration
-    autores(i)=0.0       !<grid ave. autotrophic respiration
-    soilresp(i)=0.0      !<grid ave. soil respiration
-    humiftrs(i)=0.0      !<grid ave. humification rate
-    dstcemls1(i)=0.0     !<grid ave. carbon emission losses due to disturbance, vegetation
-    dstcemls2(i)=0.0     !<grid ave. carbon emission losses due to disturbance, total
-    dstcemls3(i)=0.0     !<grid ave. carbon emission losses due to disturbance, litter
-    galtcels(i)=0.0      !<grid ave. litter fire emission losses (redundant, same as dstcemls3)
-    fc(i)=0.0            !<fraction of canopy over ground subarea
-    fcs(i)=0.0           !<fraction of canopy over snow subarea
-    fg(i)=0.0            !<fraction of bare ground subarea
-    fgs(i)=0.0           !<fraction of snow over ground subarea
-    tbarccs(i,1)=0.0     !<avg. soil temperature over canopy over snow
-    tbarccs(i,2)=0.0     !<and canopy over ground subareas.
-    tbarccs(i,3)=0.0     !<over bare fraction of the grid cell
-    screstep(i,iccp1)=0.0  !<soil c respiration in \f$kg c/m^2\f$ over the time step
-    ltrestep(i,iccp1)=0.0  !<litter c respiration in \f$kg c/m^2\f$ over the time step
-    soilrsvg(i,iccp1)=0.0  !<soil respiration over the bare fraction
-    humtrsvg(i,iccp1)=0.0  !<humified rate the bare fraction
-    ltresveg(i,iccp1)=0.0  !<litter respiration rate over bare fraction
-    scresveg(i,iccp1)=0.0  !<soil c respiration rate over bare fraction
-    hetrsveg(i,iccp1)=0.0  !<heterotrophic resp. rate over bare fraction
-    nbpveg(i,iccp1) = 0.0  !<net biome productity for bare fraction
-    nepveg(i,iccp1) = 0.0  !<net ecosystem productity for bare fraction
-    !        expnbaln(i)=0.0        !amount of c related to spatial expansion !Not used JM Jun 2014
-    repro_cost_g(i)=0.0    !<amount of C for production of reproductive tissues
+    rms(i) = 0.0            !<grid ave. stem maintenance respiration
+    rmr(i) = 0.0            !<grid ave. root maintenance respiration
+    rml(i) = 0.0            !<grid ave. leaf maintenance respiration
+    rm(i)  = 0.0            !<grid ave. total maintenance respiration
+    rg(i)  = 0.0            !<grid ave. growth respiration
+    npp(i) = 0.0            !<grid ave. net primary productivity
+    gpp(i) = 0.0            !<grid ave. gross primary productivity
+    nep(i) = 0.0            !<grid ave. net ecosystem productivity
+    nbp(i) = 0.0            !<grid ave. net biome productivity
+    litres(i)   = 0.0       !<grid ave. litter respiration
+    socres(i)   = 0.0       !<grid ave. soil carbon respiration
+    hetrores(i) = 0.0       !<grid ave. heterotrophic respiration
+    autores(i)  = 0.0       !<grid ave. autotrophic respiration
+    soilresp(i) = 0.0       !<grid ave. soil respiration
+    humiftrs(i) = 0.0       !<grid ave. humification rate
+    dstcemls1(i)= 0.0       !<grid ave. carbon emission losses due to disturbance, vegetation
+    dstcemls2(i)= 0.0       !<grid ave. carbon emission losses due to disturbance, total
+    dstcemls3(i)= 0.0       !<grid ave. carbon emission losses due to disturbance, litter
+    galtcels(i) = 0.0       !<grid ave. litter fire emission losses (redundant, same as dstcemls3)
+    fc(i)       = 0.0       !<fraction of canopy over ground subarea
+    fcs(i)      = 0.0       !<fraction of canopy over snow subarea
+    fg(i)       = 0.0       !<fraction of bare ground subarea
+    fgs(i)      = 0.0       !<fraction of snow over ground subarea
+    tbarccs(i,1)= 0.0       !<avg. soil temperature over canopy over snow
+    tbarccs(i,2)= 0.0       !<and canopy over ground subareas.
+    tbarccs(i,3)= 0.0       !<over bare fraction of the grid cell
+    screstep(i,iccp1)= 0.0  !<soil c respiration in \f$kg c/m^2\f$ over the time step
+    ltrestep(i,iccp1)= 0.0  !<litter c respiration in \f$kg c/m^2\f$ over the time step
+    soilrsvg(i,iccp1)= 0.0  !<soil respiration over the bare fraction
+    humtrsvg(i,iccp1)= 0.0  !<humified rate the bare fraction
+    ltresveg(i,iccp1)= 0.0  !<litter respiration rate over bare fraction
+    scresveg(i,iccp1)= 0.0  !<soil c respiration rate over bare fraction
+    hetrsveg(i,iccp1)= 0.0  !<heterotrophic resp. rate over bare fraction
+    nbpveg(i,iccp1)  = 0.0  !<net biome productity for bare fraction
+    nepveg(i,iccp1)  = 0.0  !<net ecosystem productity for bare fraction
+   !expnbaln(i)      = 0.0  !<amount of c related to spatial expansion !Not used JM Jun 2014
+    repro_cost_g(i)= 0.0    !<amount of C for production of reproductive tissues
 100   continue 
 !
 do 110 j = 1,icc
@@ -871,16 +928,16 @@ do 110 j = 1,icc
         rmsveg(i,j)=0.0    !<stem maintenance resp. rate for each pft
         rmrveg(i,j)=0.0    !<root maintenance resp. rate for each pft
         rmlveg(i,j)=0.0    !<leaf maintenance resp. rate for each pft
-        rmveg(i,j)=0.0    !<total maintenance resp. rate for each pft
-        rgveg(i,j)=0.0    !<growth resp. rate for each pft
-        anveg(i,j)=0.0    !<net photosynthesis rate for each pft
+        rmveg(i,j) =0.0    !<total maintenance resp. rate for each pft
+        rgveg(i,j) =0.0    !<growth resp. rate for each pft
+        anveg(i,j) =0.0    !<net photosynthesis rate for each pft
         pheanveg(i,j)=0.0  !<net photosynthesis rate, for phenology purposes
         pancsveg(i,j)=0.0  !<net photosynthesis rate, canopy over snow subarea, for phenology purposes
         pancgveg(i,j)=0.0  !<net photosynthesis rate, canopy over ground subarea, for phenology purposes
-        gppveg(i,j)=0.0    !<gross primary productity for each pft
-        nppveg(i,j)=0.0    !<net primary productity for each pft
-        nbpveg(i,j)=0.0    !<net biome productity for each pft
-        nepveg(i,j)=0.0    !<net ecosystem productity for each pft
+        gppveg(i,j)  =0.0  !<gross primary productity for each pft
+        nppveg(i,j)  =0.0  !<net primary productity for each pft
+        nbpveg(i,j)  =0.0  !<net biome productity for each pft
+        nepveg(i,j)  =0.0  !<net ecosystem productity for each pft
         ltresveg(i,j)=0.0  !<litter respiration rate for each pft
         scresveg(i,j)=0.0  !<soil c respiration rate for each pft
         hetrsveg(i,j)=0.0  !<heterotrophic resp. rate for each pft
@@ -893,6 +950,9 @@ do 110 j = 1,icc
         roottemp(i,j)=0.0  !<root temperature
         nppvgstp(i,j)=0.0  !<npp (\f$kg c/m^2\f$) sequestered over the model time step
         gppvgstp(i,j)=0.0  !<gpp (\f$kg c/m^2\f$) sequestered over the model time step
+        leafns2s_stp(i,j)=0.0 !<flux from non-structural to structural leaf pool (\f$u-mol c/m^2.sec\f$) 
+        stemns2s_stp(i,j)=0.0 !<flux from non-structural to structural stem pool (\f$u-mol c/m^2.sec\f$)
+        rootns2s_stp(i,j)=0.0 !<flux from non-structural to structural root pool (\f$u-mol c/m^2.sec\f$)
         rmlvgstp(i,j)=0.0  !<leaf maintenance resp. (\f$kg c/m^2\f$) respired over the model time step
         rmsvgstp(i,j)=0.0  !<stem maintenance resp. (\f$kg c/m^2\f$) respired  over the model time step
         rmrvgstp(i,j)=0.0  !<root maintenance resp. (\f$kg c/m^2\f$) respired over the model time step
@@ -904,10 +964,12 @@ do 110 j = 1,icc
         tltrleaf(i,j)=0.0  !<total leaf litter
         tltrstem(i,j)=0.0  !<total stem litter
         tltrroot(i,j)=0.0  !<total root litter
-        vgbiomas_veg(i,j)=0.0 !<vegetation biomass for each pft
-        lambda(i,j)=0.0    !< Used to determine the colonization rate
-        reprocost(i,j) = 0.0 !< cost of producing reproductive tissues
-    !          expbalvg(i,j)=0.0  !amount of c related to spatial expansion !Not used JM Jun 2014
+        vgbiomas_veg(i,j)  =0.0 !<vegetation biomass for each pft
+        vgbiomasns_veg(i,j)=0.0 !<non-structural vegetation biomass for each pft
+        vgbiomass_veg(i,j) =0.0 !<structural vegetation biomass for each pft
+        lambda(i,j)        =0.0 !<Used to determine the colonization rate
+        reprocost(i,j)     =0.0 !<cost of producing reproductive tissues
+    !   expbalvg(i,j)      =0.0 !amount of c related to spatial expansion !Not used JM Jun 2014
 120     continue
 110   continue
 !>
@@ -917,45 +979,47 @@ do 110 j = 1,icc
 !!
 do 130 j = 1, icc
     do 140 i = il1, il2
-        pglfmass(i,j)=gleafmas(i,j)    !<green leaf mass from last time step
-        pblfmass(i,j)=bleafmas(i,j)    !<brown leaf mass from last time step
-        pstemass(i,j)=stemmass(i,j)    !<stem mass from last time step
-        protmass(i,j)=rootmass(i,j)    !<root mass from last time step
-        plitmass(i,j)=litrmass(i,j)    !<litter mass from last time step
-        psocmass(i,j)=soilcmas(i,j)    !<soil c mass from last time step
+        pglfmass(i,j)= gleafmas(i,j)    !<green leaf mass from last time step
+        pblfmass(i,j)= bleafmas(i,j)    !<brown leaf mass from last time step
+        pstemass(i,j)= stemmass(i,j)    !<stem mass from last time step
+        protmass(i,j)= rootmass(i,j)    !<root mass from last time step
+        plitmass(i,j)= litrmass(i,j)    !<litter mass from last time step
+        psocmass(i,j)= soilcmas(i,j)    !<soil c mass from last time step
 140     continue
 130   continue
 !
 do 145 i = il1, il2
-    pvgbioms(i)=vgbiomas(i)          !<vegetation biomass from last time step
-    vgbiomas(i)= 0.0
-    pgavltms(i)=gavgltms(i)          !<litter mass from last time step
-    gavgltms(i)=0.0
-    pgavscms(i)=gavgscms(i)          !<soil c mass from last time step
-    gavgscms(i)=0.0
-    litrfall(i)=0.0                  !<combined total litter fall rate
-    gavglai (i)=0.0                  !<grid averaged green lai
-    plitmass(i,iccp1)=litrmass(i,iccp1)  !<litter mass over bare fraction
-    psocmass(i,iccp1)=soilcmas(i,iccp1)  !<soil c mass over bare fraction
+    pvgbioms(i)   = vgbiomas(i)           !<vegetation biomass from last time step
+    vgbiomas(i)   = 0.0
+    vgbiomas_ns(i)= 0.0
+    vgbiomas_s(i) = 0.0
+    pgavltms(i)   = gavgltms(i)           !<litter mass from last time step
+    gavgltms(i)   = 0.0
+    pgavscms(i)   = gavgscms(i)           !<soil c mass from last time step
+    gavgscms(i)   = 0.0
+    litrfall(i)   = 0.0                   !<combined total litter fall rate
+    gavglai (i)   = 0.0                   !<grid averaged green lai
+    plitmass(i,iccp1)= litrmass(i,iccp1)  !<litter mass over bare fraction
+    psocmass(i,iccp1)= soilcmas(i,iccp1)  !<soil c mass over bare fraction
 
-    pCmossmas(i)  = Cmossmas(i)
-    plitrmsmoss(i)= litrmsmoss(i)
-    litrfallmoss(i) = 0.0
-    litresmoss(i)   = 0.0
-    socres_peat(i)    = 0.0
-    resoxic(i)    = 0.0
-    resanoxic(i)  = 0.0
-    ltrestepmoss(i) = 0.0
+    pCmossmas(i)   = Cmossmas(i)
+    plitrmsmoss(i) = litrmsmoss(i)
+    litrfallmoss(i)= 0.0
+    litresmoss(i)  = 0.0
+    socres_peat(i) = 0.0
+    resoxic(i)     = 0.0
+    resanoxic(i)   = 0.0
+    ltrestepmoss(i)= 0.0
     humstepmoss(i) = 0.0
-    nppmosstep(i) = 0.0
-    rgmoss(i)     = 0.0
-    hutrstep_g(i) = 0.0
-    nppmoss(i)    = 0.0
-    armoss(i)     = 0.0
+    nppmosstep(i)  = 0.0
+    rgmoss(i)      = 0.0
+    hutrstep_g(i)  = 0.0
+    nppmoss(i)     = 0.0
+    armoss(i)      = 0.0
 
 145   continue
 
-!     ------------------------------------------------------------------
+!-------------------------------------------------------------------------
 
 !>Initialization ends
 
@@ -965,17 +1029,17 @@ do 150 j = 1, icc
     do 160 i = il1, il2
         fcancs(i,j) = fcancmx(i,j)*fsnow(i)
         fcanc(i,j)  = fcancmx(i,j)*(1.-fsnow(i))
-        fcs(i) = fcs(i) + fcancs(i,j)
-        fc(i)  = fc(i)  + fcanc(i,j)
+        fcs(i)      = fcs(i) + fcancs(i,j)
+        fc(i)       = fc(i)  + fcanc(i,j)
 160     continue 
 150   continue 
 
 do 170 i = il1, il2
     fgs(i)=(1.0-fcs(i)-fc(i))*fsnow(i)
-    fg(i)=(1.0-fcs(i)-fc(i))*(1.0-fsnow(i))
-170   continue
+    fg(i) =(1.0-fcs(i)-fc(i))*(1.0-fsnow(i))
+170 continue
 
-!     ------------------------------------------------------------------
+!-------------------------------------------------------------------------
 !>
 !>Autotrophic respiration
 !!
@@ -986,15 +1050,16 @@ do 170 i = il1, il2
 !!separately because stem temperature (for which we use canopy
 !!temperature as a surrogate) can be different for these two subareas.
 !!
-!!Find maintenance respiration for canopy over snow sub-area in umol co2/m2/sec
+!!Find maintenance respiration (stem & root) for canopy over snow sub-area 
+!!in umol co2/m2/sec
 !!
-call   mainres (fcancs,      fcs,     stemmass,   rootmass,       &
-     &                  il1, il2, leapnow, &
-     &                    ta,       tbarcs,   rmatctem,&
-     &                  sort, nol2pfts,        isand,&
-     &              rmscsveg, rmrcsveg,     rttempcs)
+call   mainres (fcancs,   fcs,      stemmass, rootmass, &
+     &          il1,      il2,      leapnow,            &
+     &          ta,       tbarcs,   rmatctem,           &
+     &          sort,     nol2pfts, isand,              &
+     &          rmscsveg, rmrcsveg, rttempcs)
 
-!>Find maintenance respiration for canopy over ground sub-area
+!>Find maintenance respiration (stem & root) for canopy over ground sub-area
 
 call   mainres ( fcanc,       fc,     stemmass,   rootmass,       &
      &                   il1, il2, leapnow, &
@@ -1009,24 +1074,24 @@ call   mainres ( fcanc,       fc,     stemmass,   rootmass,       &
 do 180 j = 1, icc
   do 190 i = il1, il2
 
-    gppcsveg(i,j)=ancsveg(i,j)+rmlcsveg(i,j)
-    gppcgveg(i,j)=ancgveg(i,j)+rmlcgveg(i,j)
+    gppcsveg(i,j)= ancsveg(i,j)+rmlcsveg(i,j)
+    gppcgveg(i,j)= ancgveg(i,j)+rmlcgveg(i,j)
 !
     if (lfstatus(i,j).eq.4) then
-        rmlcgveg(i,j)=0.0
-        rmlcsveg(i,j)=0.0
-        pancsveg(i,j)=ancsveg(i,j)   !< to be used for phenology
-        pancgveg(i,j)=ancgveg(i,j)   !< purposes
-        ancsveg(i,j)=0.0
-        ancgveg(i,j)=0.0
+        rmlcgveg(i,j)= 0.0
+        rmlcsveg(i,j)= 0.0
+        pancsveg(i,j)= ancsveg(i,j)   !< to be used for phenology
+        pancgveg(i,j)= ancgveg(i,j)   !< purposes
+        ancsveg(i,j) = 0.0
+        ancgveg(i,j) = 0.0
     else
-        pancsveg(i,j)=ancsveg(i,j)   !< to be used for phenology
-        pancgveg(i,j)=ancgveg(i,j)   !< purposes
+        pancsveg(i,j)= ancsveg(i,j)   !< to be used for phenology
+        pancgveg(i,j)= ancgveg(i,j)   !< purposes
         if(slai(i,j).gt.ailcg(i,j))then
-            term=((1.0/kn(sort(j)))*(1.0-exp(-kn(sort(j))*ailcg(i,j))) &
-    &          /(1.0/kn(sort(j)))*(1.0-exp(-kn(sort(j))* slai(i,j))))
-            rmlcgveg(i,j)=rmlcgveg(i,j)*term
-            rmlcsveg(i,j)=rmlcsveg(i,j)*term
+            term= ((1.0/kn(sort(j)))*(1.0-exp(-kn(sort(j))*ailcg(i,j))) &
+    &             /(1.0/kn(sort(j)))*(1.0-exp(-kn(sort(j))* slai(i,j))))
+            rmlcgveg(i,j)= rmlcgveg(i,j)*term
+            rmlcsveg(i,j)= rmlcsveg(i,j)*term
         endif
     endif
 190     continue
@@ -1039,23 +1104,23 @@ do 270 j = 1, icc
     do 280 i = il1, il2
         if( (fcanc(i,j)+fcancs(i,j)).gt.zero) then
             rmsveg(i,j)= (fcanc(i,j)*rmscgveg(i,j) + &
-        &        fcancs(i,j)*rmscsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+        &                 fcancs(i,j)*rmscsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
             rmrveg(i,j)= (fcanc(i,j)*rmrcgveg(i,j) + &
-        &        fcancs(i,j)*rmrcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+        &                 fcancs(i,j)*rmrcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
             rmlveg(i,j)= (fcanc(i,j)*rmlcgveg(i,j) + &
-        &        fcancs(i,j)*rmlcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
-            anveg(i,j)= (fcanc(i,j)*ancgveg(i,j) + &
-        &        fcancs(i,j)*ancsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+        &                 fcancs(i,j)*rmlcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+            anveg(i,j) = (fcanc(i,j)*ancgveg(i,j) + &
+        &                 fcancs(i,j)*ancsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
             gppveg(i,j)= (fcanc(i,j)*gppcgveg(i,j) + &
-        &        fcancs(i,j)*gppcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
-            pheanveg(i,j)= (fcanc(i,j)*pancgveg(i,j) + &
-        &        fcancs(i,j)*pancsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+        &                 fcancs(i,j)*gppcsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+          pheanveg(i,j)= (fcanc(i,j)*pancgveg(i,j) + &
+        &                 fcancs(i,j)*pancsveg(i,j)) / ( fcanc(i,j) + fcancs(i,j))
         else
-            rmsveg(i,j)= 0.0
-            rmrveg(i,j)= 0.0
-            rmlveg(i,j)= 0.0
-            anveg(i,j)= 0.0
-            gppveg(i,j)= 0.0
+            rmsveg(i,j)  = 0.0
+            rmrveg(i,j)  = 0.0
+            rmlveg(i,j)  = 0.0
+            anveg(i,j)   = 0.0
+            gppveg(i,j)  = 0.0
             pheanveg(i,j)= 0.0
         endif
 
@@ -1088,15 +1153,15 @@ do 300 j = 1, icc
 
 do 320 j = 1,icc
   do 330 i = il1, il2
-    rml(i)=rml(i)+fcancmx(i,j)*rmlveg(i,j)
-    rms(i)=rms(i)+fcancmx(i,j)*rmsveg(i,j)
-    rmr(i)=rmr(i)+fcancmx(i,j)*rmrveg(i,j)
-    rm(i) =rm(i)+fcancmx(i,j)*rmveg(i,j)
-    rg(i) =rg(i)+fcancmx(i,j)*rgveg(i,j)
-    npp(i)=npp(i)+fcancmx(i,j)*nppveg(i,j)
-    gpp(i)=gpp(i)+fcancmx(i,j)*gppveg(i,j)
-    autores(i)=rg(i)+rm(i)
-    autoresveg(i,j)=rmveg(i,j) + rgveg(i,j)
+    rml(i)= rml(i)+ fcancmx(i,j)*rmlveg(i,j)
+    rms(i)= rms(i)+ fcancmx(i,j)*rmsveg(i,j)
+    rmr(i)= rmr(i)+ fcancmx(i,j)*rmrveg(i,j)
+    rm(i) = rm(i) + fcancmx(i,j)*rmveg(i,j)
+    rg(i) = rg(i) + fcancmx(i,j)*rgveg(i,j)
+    npp(i)= npp(i)+ fcancmx(i,j)*nppveg(i,j)
+    gpp(i)= gpp(i)+ fcancmx(i,j)*gppveg(i,j)
+    autores(i)     = rg(i)+rm(i)
+    autoresveg(i,j)= rmveg(i,j) + rgveg(i,j)
 330     continue
 320   continue
 !
@@ -1104,14 +1169,14 @@ do 320 j = 1,icc
 do 335 i = il1, il2
     if (ipeatland(i) > 0) then
         rgmoss(i) = anmoss(i)*grescoefmoss
-        rml(i)= rml(i) + rmlmoss(i)
-        rm(i) = rm(i)  + rmlmoss(i)
-        rg(i) = rg(i)  + rgmoss (i)
+        rml(i)    = rml(i) + rmlmoss(i)
+        rm(i)     = rm(i)  + rmlmoss(i)
+        rg(i)     = rg(i)  + rgmoss (i)
         armoss(i) = rmlmoss(i) + rgmoss(i)
-        nppmoss(i) = anmoss(i) - rgmoss(i)
-        npp(i)= npp(i) + nppmoss (i)
-        gpp(i)= gpp(i) + gppmoss(i)
-        autores(i) = autores(i) + armoss(i)
+        nppmoss(i)= anmoss(i) - rgmoss(i)
+        npp(i)    = npp(i) + nppmoss (i)
+        gpp(i)    = gpp(i) + gppmoss(i)
+        autores(i)= autores(i) + armoss(i)
     endif
 335   continue       
 !
@@ -1124,46 +1189,45 @@ do 335 i = il1, il2
 !! Find heterotrophic respiration rates (umol co2/m2/sec) for canopy
 !! over snow subarea
 
-call    hetresv ( fcancs,      fcs, litrmass, soilcmas,&
-     &                      delzw, thpor, il1,&
-     &                      il2,   tbarcs, psisat, bi,  thliqc,&
-     &                     rttempcs,    zbotw,     sort,&
-     &                     isand, thicec, ipeatland, &
-     &                 ltrsvgcs, scrsvgcs)
+call  hetresv ( fcancs,   fcs,    litrmass, soilcmas, &
+     &          delzw,    thpor,  il1,                &
+     &          il2,      tbarcs, psisat,   bi,thliqc,&
+     &          rttempcs, zbotw,  sort,               &
+     &          isand,    thicec, ipeatland,          &
+     &          ltrsvgcs, scrsvgcs)
 
 !>
 !! Find heterotrophic respiration rates for canopy over ground subarea
 
-call    hetresv ( fcanc,      fc, litrmass, soilcmas,&
-     &                      delzw, thpor, il1,&
-     &                      il2,   tbarc, psisat, bi,  thliqc,&
-     &                     rttempcg,    zbotw,     sort,&
-     &                     isand, thicec,ipeatland, &
-     &                 ltrsvgcg, scrsvgcg)
+call  hetresv ( fcanc,    fc,    litrmass, soilcmas, &
+     &          delzw,    thpor, il1,      il2,      &
+     &          tbarc,    psisat,bi,       thliqc,   &
+     &          rttempcg, zbotw, sort,               &
+     &          isand,    thicec,ipeatland,          &
+     &          ltrsvgcg, scrsvgcg)
 !>
 !! Find heterotrophic respiration rates from bare ground subarea
 
-call  hetresg  (litrmass, soilcmas,   delzw,  thpor, &
-     &                      il1,  il2, tbarg, psisat, bi,&
-     &                   thliqg,      zbotw, thiceg,   &
-     &                       fg,        0, isand,&
-     &                   ltrsbrg,  scrsbrg)
+call  hetresg (litrmass, soilcmas,  delzw,  thpor,&
+     &         il1,      il2,tbarg, psisat, bi,   &
+     &         thliqg,   zbotw,     thiceg,       &
+     &         fg,       0,         isand,        &
+     &         ltrsbrg,  scrsbrg)
 !>
 !! Find heterotrophic respiration rates from snow over ground subarea
 
-call  hetresg  (litrmass, soilcmas,    delzw, thpor, &
-     &                      il1, il2,  tbargs, psisat, bi,  &
-     &                   thliqg,      zbotw,  thiceg, &
-     &                      fgs,        1,&
-     &                     isand,&
-     &                   ltrsbrgs, scrsbrgs)
+call  hetresg (litrmass, soilcmas, delzw,  thpor,&
+     &         il1, il2, tbargs,   psisat, bi,   &
+     &         thliqg,   zbotw,    thiceg,       &
+     &         fgs,      1,        isand,        &
+     &         ltrsbrgs, scrsbrgs)
 
 !>
 !! When peatlands are simulated find the peat heterotrophic respiration
 
 call  hetres_peat(il1,il2,ipeatland,isand,litrmsmoss,peatdep, wtable, &
-        &   tbar, thliq,thice, thpor,bi,zbotw, delzw,psisat,  &
-        &    litresmoss, socres_peat, resoxic, resanoxic)
+        &         tbar, thliq,thice, thpor,bi,zbotw, delzw,psisat,  &
+        &         litresmoss, socres_peat, resoxic, resanoxic)
 
 !>
 !!Find vegetation averaged litter and soil c respiration rates
@@ -1173,17 +1237,17 @@ do 340 j = 1, icc
   do 350 i = il1, il2
     if( (fcanc(i,j)+fcancs(i,j)).gt.zero) then
         ltresveg(i,j)= (fcanc(i,j)*ltrsvgcg(i,j) + &
-    &        fcancs(i,j)*ltrsvgcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+    &                   fcancs(i,j)*ltrsvgcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
         scresveg(i,j)= (fcanc(i,j)*scrsvgcg(i,j) + &
-    &        fcancs(i,j)*scrsvgcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
-        hetrsveg(i,j) =  ltresveg(i,j) + scresveg(i,j)
+    &                   fcancs(i,j)*scrsvgcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+        hetrsveg(i,j)=  ltresveg(i,j) + scresveg(i,j)
 
     else
         ltresveg(i,j)= 0.0
         scresveg(i,j)= 0.0
         hetrsveg(i,j)= 0.0
     endif
-    nepveg(i,j)=nppveg(i,j)-hetrsveg(i,j)
+    nepveg(i,j)= nppveg(i,j)-hetrsveg(i,j)
 
 350     continue 
 340   continue 
@@ -1194,26 +1258,26 @@ do 340 j = 1, icc
 do 355 i = il1, il2
     if( (fg(i)+fgs(i)).gt.zero) then
             ltresveg(i,iccp1)= (fg(i)*ltrsbrg(i) + &
-        &      fgs(i)*ltrsbrgs(i)) / ( fg(i) + fgs(i) )
+        &                       fgs(i)*ltrsbrgs(i)) / ( fg(i) + fgs(i) )
             scresveg(i,iccp1)= (fg(i)*scrsbrg(i) + &
-        &      fgs(i)*scrsbrgs(i)) / ( fg(i) + fgs(i) )
-            hetrsveg(i,iccp1) =  ltresveg(i,iccp1) + scresveg(i,iccp1)
-            nepveg(i,iccp1)=0.-hetrsveg(i,iccp1)
+        &                       fgs(i)*scrsbrgs(i)) / ( fg(i) + fgs(i) )
+            hetrsveg(i,iccp1)= ltresveg(i,iccp1) + scresveg(i,iccp1)
+            nepveg(i,iccp1)  = 0.-hetrsveg(i,iccp1)
     else
             ltresveg(i,iccp1)= 0.0
             scresveg(i,iccp1)= 0.0
             hetrsveg(i,iccp1)= 0.0
     endif
-355   continue
+355 continue
 !>
 !!Find grid averaged litter and soil c respiration rates
 !!
 do 360 j = 1,icc
   do 370 i = il1, il2
-    litres(i)=litres(i)+fcancmx(i,j)*ltresveg(i,j)
-    socres(i)=socres(i)+fcancmx(i,j)*scresveg(i,j)
-370     continue
-360   continue
+     litres(i)=litres(i)+fcancmx(i,j)*ltresveg(i,j)
+     socres(i)=socres(i)+fcancmx(i,j)*scresveg(i,j)
+370  continue
+360  continue
 !>
 !!    add moss and peat soil respiration to the grid
 !!    In loop 360/370 we have aggregated across all pfts for litres and socres, In loop 380 we add
@@ -1306,12 +1370,12 @@ do 470 j = 1,icc
 ! 
               litrfallmoss(i)= Cmossmas(i)*rmortmoss/365*deltat !kgC/m2/day(dt)
               ltrestepmoss(i)= litresmoss(i)*(1.0/963.62)*deltat   !kgC/m2/dt
-              nppmosstep(i)= nppmoss(i)*(1.0/963.62)*deltat    !kgC/m2/dt
-              socrestep(i) = socres(i)*(1.0/963.62)*deltat     !kgC/m2/dt
-              soilresp(i)  = soilresp(i)*(1.0/963.62)*deltat   !kgC/m2/dt
-              humstepmoss(i)= humicfacmoss * ltrestepmoss(i)        !kgC/m2/dt
-              hutrstep_g(i)= hutrstep_g(i) + humstepmoss(i)     !kgC/m2/dt
-              humiftrs(i)  = humiftrs(i)+humstepmoss(i)*(963.62/deltat)!umol/m2/s
+              nppmosstep(i)  = nppmoss(i)*(1.0/963.62)*deltat    !kgC/m2/dt
+              socrestep(i)   = socres(i)*(1.0/963.62)*deltat     !kgC/m2/dt
+              soilresp(i)    = soilresp(i)*(1.0/963.62)*deltat   !kgC/m2/dt
+              humstepmoss(i) = humicfacmoss * ltrestepmoss(i)        !kgC/m2/dt
+              hutrstep_g(i)  = hutrstep_g(i) + humstepmoss(i)     !kgC/m2/dt
+              humiftrs(i)    = humiftrs(i)+humstepmoss(i)*(963.62/deltat)!umol/m2/s
           endif
 490   continue
 !     ------------------------------------------------------------------
@@ -1321,30 +1385,30 @@ do 470 j = 1,icc
 !     ------------------------------------------------------------------
 
 !>Find CH4 wetland area (if not prescribed) and emissions:
-    call  wetland_methane (hetrores, il1, il2, ta, wetfrac,&
-     &                        npp, tbar, thliqg, currlat,&  !FLAG consider making this thliqc? JM Aug 2016.
-     &                     sand,  slopefrac, &
-     &                  ch4wet1,    ch4wet2,    wetfdyn,&
-     &                  ch4dyn1,    ch4dyn2)
+    call  wetland_methane (hetrores, il1,  il2,ta, wetfrac,&
+     &                     npp,      tbar, thliqg, currlat,&  !FLAG consider making this thliqc? JM Aug 2016.
+     &                     sand,     slopefrac,            &
+     &                     ch4wet1,  ch4wet2,      wetfdyn,&
+     &                     ch4dyn1,  ch4dyn2)
 
 !> Calculate the methane that is oxidized by the soil sink
     call soil_ch4uptake(il1,il2,tbar,thpor,bi,thliqg, &
-     &                     thicec,psisat,GRAV,fcan, &
-     &                     wetfdyn,wetfrac,isand,RHOW, &
-     &                     RHOICE,ch4conc,ch4soills)
+     &                  thicec,psisat,GRAV,fcan,      &
+     &                  wetfdyn,wetfrac,isand,RHOW,   &
+     &                  RHOICE,ch4conc,ch4soills)
 
 !    -------------------------------------------------------------------
 
 !>Estimate allocation fractions for leaf, stem, and root components.
 
-       call allocate (lfstatus,   thliqc,    ailcg,     ailcb,&
-     &                     il1, il2,     sand,     clay,  &
-     &                    rmatctem,   gleafmas, stemmass, rootmass,     &
-     &                       sort,    nol2pfts,  fcancmx, isand, &
-     &                     afrleaf,  afrstem,  afrroot, &
-     &                     wtstatus, ltstatus, THFC, THLW) ! Added missing THFC/THLW, EC Jan 17,2017.
-
-
+       call allocate (lfstatus,   thliqc,      ailcg,       ailcb,     &
+     &                il1,        il2,         sand,        clay,      &
+     &                rmatctem,   gleafmas,    gleafmas_ns, gleafmas_s,&
+     &                stemmass,   stemmass_ns, stemmass_s,  rootmass,  &
+     &                rootmass_ns,rootmass_s,  sort,        nol2pfts,  &
+     &                fcancmx,    isand,       iday,        radj,      &
+     &                afrleaf,    afrstem,     afrroot,                &
+     &                wtstatus,   ltstatus,    THFC,        THLW) ! Added missing THFC/THLW, EC Jan 17,2017.
 !>
 !!
 !!Estimate fraction of npp that is to be used for horizontal
@@ -1409,7 +1473,7 @@ endif !PFTCompetition
 
 !         Not in use. We now use a constant reproductive cost as the prior formulation
 !         produces perturbations that do not allow closing of the C balance. JM Jun 2014.
-!          nppvgstp(i,j)=nppveg(i,j)*(1.0/963.62)*deltat*(1.-lambda(i,j))
+!         nppvgstp(i,j)=nppveg(i,j)*(1.0/963.62)*deltat*(1.-lambda(i,j))
 !     &                  + add2allo(i,j)
           nppvgstp(i,j)=(nppveg(i,j)-reprocost(i,j))*(1.0/963.62)*deltat
 !
@@ -1417,15 +1481,15 @@ endif !PFTCompetition
 !         Not in use. JM Jun 2014
 !         expbalvg(i,j)=-1.0*nppveg(i,j)*deltat*lambda(i,j)+ add2allo(i,j)*(963.62/1.0)
 !        
-          rmlvgstp(i,j)=rmlveg(i,j)*(1.0/963.62)*deltat
-          rmsvgstp(i,j)=rmsveg(i,j)*(1.0/963.62)*deltat
-          rmrvgstp(i,j)=rmrveg(i,j)*(1.0/963.62)*deltat
+          rmlvgstp(i,j)= rmlveg(i,j)*(1.0/963.62)*deltat
+          rmsvgstp(i,j)= rmsveg(i,j)*(1.0/963.62)*deltat
+          rmrvgstp(i,j)= rmrveg(i,j)*(1.0/963.62)*deltat
 !
           if(lfstatus(i,j).ne.4)then
             if(nppvgstp(i,j).gt.0.0) then
-              ntchlveg(i,j)=afrleaf(i,j)*nppvgstp(i,j)
-              ntchsveg(i,j)=afrstem(i,j)*nppvgstp(i,j)
-              ntchrveg(i,j)=afrroot(i,j)*nppvgstp(i,j)
+              ntchlveg(i,j)= afrleaf(i,j)*nppvgstp(i,j)
+              ntchsveg(i,j)= afrstem(i,j)*nppvgstp(i,j)
+              ntchrveg(i,j)= afrroot(i,j)*nppvgstp(i,j)
             else
               ntchlveg(i,j)=-rmlvgstp(i,j)+afrleaf(i,j)*gppvgstp(i,j)
               ntchsveg(i,j)=-rmsvgstp(i,j)+afrstem(i,j)*gppvgstp(i,j)
@@ -1438,17 +1502,132 @@ endif !PFTCompetition
             ntchlveg(i,j)=-rmlvgstp(i,j) 
             ntchsveg(i,j)=-rmsvgstp(i,j)
             ntchrveg(i,j)=-rmrvgstp(i,j)
-!>
-!>since no real leaves are on, make allocation fractions equal to zero.
-!>
-            afrleaf(i,j)=0.0
-            afrstem(i,j)=0.0
-            afrroot(i,j)=0.0
+!>                                                                                                                   
+!>since no real leaves are on, make allocation fractions equal to zero.                                              
+!>                                                                                                                  
+            afrleaf(i,j)= 0.0
+            afrstem(i,j)= 0.0
+            afrroot(i,j)= 0.0
           endif
 !
-          gleafmas(i,j)=gleafmas(i,j)+ntchlveg(i,j)
-          stemmass(i,j)=stemmass(i,j)+ntchsveg(i,j)
-          rootmass(i,j)=rootmass(i,j)+ntchrveg(i,j)
+!>Ratio of the nonstructural leaf pool to its approximate maximum during normal growth mode 
+!>
+          if (mod(iday,365).eq.1) then
+             lygleafmasmax(i,j)= lmaxt(i,j)
+             lystemmassmax(i,j)= smaxt(i,j)
+             lyrootmassmax(i,j)= rmaxt(i,j)
+             lmaxt(i,j) = 0.
+             smaxt(i,j) = 0.
+             rmaxt(i,j) = 0.
+          endif
+          if(gleafmas(i,j).gt.lmaxt(i,j)) then
+             lmaxt(i,j) = gleafmas(i,j)
+          endif
+          if(stemmass(i,j).gt.smaxt(i,j)) then
+             smaxt(i,j) = stemmass(i,j)
+          endif
+          if(rootmass(i,j).gt.rmaxt(i,j)) then
+             rmaxt(i,j) = rootmass(i,j)
+          endif
+!
+          if(lygleafmasmax(i,j).eq.0.) then
+             ns2t_l_ratio= gleafmas_ns(i,j)/gleafmasmax(sort(j))   
+          else
+             ns2t_l_ratio= gleafmas_ns(i,j)/lygleafmasmax(i,j)
+          endif
+          if(lystemmassmax(i,j).eq.0. .and. j.lt.8) then !there is no stem for grasses
+             ns2t_s_ratio= stemmass_ns(i,j)/stemmassmax(sort(j))
+          elseif(lystemmassmax(i,j).eq.0. .and. j.ge.8) then
+             ns2t_s_ratio= 0.0
+          else
+             ns2t_s_ratio= stemmass_ns(i,j)/lystemmassmax(i,j)
+          endif
+          if(lyrootmassmax(i,j).eq.0.) then                                            
+             ns2t_r_ratio= rootmass_ns(i,j)/rootmassmax(sort(j))
+          else
+             ns2t_r_ratio= rootmass_ns(i,j)/lyrootmassmax(i,j)
+          endif
+!
+!>Carbon flux from non-structural to structural pools 
+!>
+          leafns2s_stp(i,j)= 0.0
+          stemns2s_stp(i,j)= 0.0
+          rootns2s_stp(i,j)= 0.0
+
+          if (lfstatus(i,j).ne.4 .and. nppvgstp(i,j).gt.0.0 ) then 
+             leafns2s_stp(i,j) = Fmax_leaf(sort(j))*ntchlveg(i,j)*max(0.,ns2t_l_ratio-min_ns2t_l(sort(j)))
+             stemns2s_stp(i,j) = Fmax_stem(sort(j))*ntchsveg(i,j)*max(0.,ns2t_s_ratio-min_ns2t_s(sort(j)))
+             rootns2s_stp(i,j) = Fmax_root(sort(j))*ntchrveg(i,j)*max(0.,ns2t_r_ratio-min_ns2t_r(sort(j)))
+          endif
+!
+!Converting to u-mol c/m^2.day
+          leafns2s(i,j) = leafns2s_stp(i,j)*963.62
+          stemns2s(i,j) = stemns2s_stp(i,j)*963.62
+          rootns2s(i,j) = rootns2s_stp(i,j)*963.62
+!
+!Updating pools
+          gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
+          stemmass(i,j) = stemmass(i,j) + ntchsveg(i,j)
+          rootmass(i,j) = rootmass(i,j) + ntchrveg(i,j)
+
+!>Preventing negative pools for two situations that happens during positive
+!>and negative net change. This does not happen very frequently.
+
+          if(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and.     &
+&            leafns2s_stp(i,j).eq.0.0 .and. ntchlveg(i,j).lt.0.0 ) then
+
+             gleafmas_ns(i,j) = gleafmas_ns(i,j)
+             gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
+
+          elseif(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and. &
+&            leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j).gt.0.0 ) then
+
+             leafns2s_stp(i,j)= ntchlveg(i,j)
+             gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j)+ ntchlveg(i,j) 
+             gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j) 
+          else
+             gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j)+ ntchlveg(i,j) 
+             gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j) 
+          endif
+!
+          if(stemmass_ns(i,j)-stemns2s_stp(i,j)+ntchsveg(i,j).lt.0.0 .and.     & 
+&            stemns2s_stp(i,j).eq.0.0 .and. ntchsveg(i,j).lt.0.0 ) then
+
+             stemmass_ns(i,j) = stemmass_ns(i,j)
+             stemmass_s(i,j)  = stemmass_s(i,j) + ntchsveg(i,j)
+
+          elseif(stemmass_ns(i,j)-stemns2s_stp(i,j)+ntchsveg(i,j).lt.0.0 .and. &
+&            stemns2s_stp(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
+
+             stemns2s_stp(i,j)= ntchsveg(i,j)
+             stemmass_ns(i,j) = stemmass_ns(i,j)- stemns2s_stp(i,j)+ ntchsveg(i,j)
+             stemmass_s(i,j)  = stemmass_s(i,j) + stemns2s_stp(i,j)
+          else
+             stemmass_ns(i,j) = stemmass_ns(i,j)- stemns2s_stp(i,j)+ ntchsveg(i,j)
+             stemmass_s(i,j)  = stemmass_s(i,j) + stemns2s_stp(i,j)
+          endif
+!
+          if(rootmass_ns(i,j)-rootns2s_stp(i,j)+ntchrveg(i,j).lt.0.0 .and.     &
+&            rootns2s_stp(i,j).eq.0.0 .and. ntchrveg(i,j).lt.0.0 ) then
+
+             rootmass_ns(i,j) = rootmass_ns(i,j)
+             rootmass_s(i,j)  = rootmass_s(i,j) + ntchrveg(i,j)
+
+          elseif(rootmass_ns(i,j)-rootns2s_stp(i,j)+ntchrveg(i,j).lt.0.0 .and. &
+&            rootns2s_stp(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
+
+             rootns2s_stp(i,j)= ntchrveg(i,j)
+             rootmass_ns(i,j) = rootmass_ns(i,j)- rootns2s_stp(i,j)+ ntchrveg(i,j)
+             rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
+          else
+             rootmass_ns(i,j) = rootmass_ns(i,j)- rootns2s_stp(i,j)+ ntchrveg(i,j)
+             rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
+          endif
+!
+!Converting  u-mol c/m^2.day
+          leafns2s(i,j) = leafns2s_stp(i,j)*963.62
+          stemns2s(i,j) = stemns2s_stp(i,j)*963.62
+          rootns2s(i,j) = rootns2s_stp(i,j)*963.62
 !
           if(gleafmas(i,j).lt.0.0)then
             write(6,1900)'gleafmas lt zero at i=',i,' for pft=',j,''   
@@ -1460,6 +1639,16 @@ endif !PFTCompetition
 1900        format(a23,i4,a10,i2,a1)
 1902        format(a11,i4)
             call xit ('ctem',-6)
+          elseif(gleafmas_ns(i,j).lt.0.0)then
+            write(6,1900)'gleafmas_ns lt zero at i=',i,') for pft=',j,')'
+            write(6,1901)'ntchlveg = ',ntchlveg(i,j)
+            write(6,1901)'leafns2s_stp= ',leafns2s_stp(i,j)
+            write(6,1901)'gleafmas_ns = ',gleafmas_ns(i,j)
+            call xit ('ctem',-61)
+          elseif(gleafmas_s(i,j).lt.0.0)then                                          
+            write(6,1900)'gleafmas_s lt zero at i=',i,') for pft=',j,')'                         
+            write(6,1901)'gleafmas_s = ',gleafmas_s(i,j)                                            
+            call xit ('ctem',-62)                                                                   
           endif
 !
           if(stemmass(i,j).lt.0.0)then
@@ -1474,28 +1663,50 @@ endif !PFTCompetition
             write(6,1901)'rmscgveg = ',rmscgveg(i,j)
 1901        format(a11,f12.8)
             call xit ('ctem',-7)
+          elseif(stemmass_ns(i,j).lt.0.0)then
+            write(6,1900)'stemmass_ns lt zero at i=(',i,') for pft=',j,')'
+            write(6,1901)'stemmass_ns = ',stemmass_ns(i,j)
+            call xit ('ctem',-71)
+          elseif(stemmass_s(i,j).lt.0.0)then
+            write(6,1900)'stemmass_s lt zero at i=(',i,') for pft=',j,')'
+            write(6,1901)'stemmass_s = ',stemmass_s(i,j)
+            call xit ('ctem',-72)
           endif
 !
           if(rootmass(i,j).lt.0.0)then
             write(6,1900)'rootmass lt zero at i=(',i,') for pft=',j,')' 
             write(6,1901)'rootmass = ',rootmass(i,j)
             call xit ('ctem',-8)
+          elseif(rootmass_ns(i,j).lt.0.0)then
+            write(6,1900)'rootmass_ns lt zero at i=(',i,') for pft=',j,')'
+            write(6,1901)'rootmass_ns = ',rootmass_ns(i,j)
+            call xit ('ctem',-81)
+          elseif(rootmass_s(i,j).lt.0.0)then
+            write(6,1900)'rootmass_s lt zero at i=(',i,') for pft=',j,')'
+            write(6,1901)'rootmass_s = ',rootmass_s(i,j)
+            call xit ('ctem',-82)
           endif
 !>
 !!convert net change in leaf, stem, and root biomass into 
 !!u-mol co2/m2.sec for use in balcar subroutine
 !!         
-          ntchlveg(i,j)=ntchlveg(i,j)*(963.62/deltat)         
-          ntchsveg(i,j)=ntchsveg(i,j)*(963.62/deltat)         
-          ntchrveg(i,j)=ntchrveg(i,j)*(963.62/deltat)         
+          ntchlveg(i,j) = ntchlveg(i,j)*(963.62/deltat)         
+          ntchsveg(i,j) = ntchsveg(i,j)*(963.62/deltat)         
+          ntchrveg(i,j) = ntchrveg(i,j)*(963.62/deltat)         
 !>
 !!to avoid over/underflow problems set gleafmas, stemmass, and
 !!rootmass to zero if they get too small
 !!
-          if(bleafmas(i,j).lt.zero) bleafmas(i,j)=0.0
-          if(gleafmas(i,j).lt.zero) gleafmas(i,j)=0.0
-          if(stemmass(i,j).lt.zero) stemmass(i,j)=0.0
-          if(rootmass(i,j).lt.zero) rootmass(i,j)=0.0
+          if (bleafmas(i,j).lt.zero)    bleafmas(i,j)   = 0.0
+          if (gleafmas(i,j).lt.zero)    gleafmas(i,j)   = 0.0
+          if (gleafmas_ns(i,j).lt.zero) gleafmas_ns(i,j)= 0.0
+          if (gleafmas_s(i,j).lt.zero)  gleafmas_s(i,j) = 0.0
+          if (stemmass(i,j).lt.zero)    stemmass(i,j)   = 0.0
+          if (stemmass_ns(i,j).lt.zero) stemmass_ns(i,j)= 0.0
+          if (stemmass_s(i,j).lt.zero)  stemmass_s(i,j) = 0.0
+          if (rootmass(i,j).lt.zero)    rootmass(i,j)   = 0.0
+          if (rootmass_ns(i,j).lt.zero) rootmass_ns(i,j)= 0.0
+          if (rootmass_s(i,j).lt.zero)  rootmass_s(i,j) = 0.0
 !
 610     continue
 600   continue
@@ -1528,7 +1739,7 @@ do 650 j = 1, icc
   do 660 i = il1, il2
     if( (fcanc(i,j)+fcancs(i,j)).gt.zero) then
         roottemp(i,j)= (fcanc(i,j)*rttempcg(i,j) + &
-    &        fcancs(i,j)*rttempcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
+    &                   fcancs(i,j)*rttempcs(i,j)) / ( fcanc(i,j) + fcancs(i,j))
     else
         roottemp(i,j)= rttempcg(i,j)
     endif
@@ -1539,7 +1750,7 @@ do 680 j = 1, ignd
   do 690 i = il1, il2
     if( (fc(i)+fcs(i)).gt.zero) then
         tbarccs(i,j)= (fc(i)*tbarc(i,j) + &
-&        fcs(i)*tbarcs(i,j)) / ( fc(i) + fcs(i))
+&                      fcs(i)*tbarcs(i,j)) / ( fc(i) + fcs(i))
     else
         tbarccs(i,j)= tbar(i,j)
     endif

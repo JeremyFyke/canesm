@@ -11,10 +11,15 @@
      7      sandrow,     clayrow,     orgmrow,
      8      anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucgrd,
      a      extnprobgrd, pfcancmxrow,  nfcancmxrow,
-     b      stemmassrow, rootmassrow, litrmassrow,  gleafmasrow,
+     b      stemmassrow, stemmassnsrow,stemmasssrow,rootmassrow, 
+     +      rootmassnsrow, rootmasssrow,litrmassrow,  gleafmasrow,
+     +      gleafmasnsrow, gleafmassrow,
      c      bleafmasrow, soilcmasrow, ailcbrow,     flhrlossrow,
      d      pandaysrow,  lfstatusrow, grwtheffrow,  lystmmasrow,
-     e      lyrotmasrow, tymaxlairow, vgbiomasrow,  gavgltmsrow,
+     e      lyrotmasrow, lmaxtrow,    smaxtrow,     rmaxtrow,  
+     +      lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,   
+     +      tymaxlairow, vgbiomasrow, vgbiomasnsrow,
+     +      vgbiomassrow,gavgltmsrow,
      f      stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,
      g      alvsctmrow,  alirctmrow,  gavglairow,   npprow,
      h      neprow,      hetroresrow, autoresrow,   soilresprow,
@@ -28,13 +33,14 @@
      o      burnfracrow, smfuncvegrow, lucemcomrow,  lucltrinrow,
      p      lucsocinrow, nppvegrow,   dstcemls3row,
      q      farerow,     gavgscmsrow,
-     &      rmlvegaccrow, rmsvegrow,  rmrvegrow,    rgvegrow,
-     &      vgbiomas_vegrow,gppvegrow,nepvegrow,
-     &      fcanrow,      pftexistrow,
-     &      emit_co2row,  emit_corow, emit_ch4row,  emit_nmhcrow,
-     &      emit_h2row,   emit_noxrow,emit_n2orow,  emit_pm25row,
-     &      emit_tpmrow,  emit_tcrow, emit_ocrow,   emit_bcrow,
-     &      btermrow,     ltermrow,   mtermrow,
+     &      rmlvegaccrow,rmsvegrow,  rmrvegrow,    rgvegrow,
+     &      vgbiomas_vegrow,vgbiomasns_vegrow,vgbiomass_vegrow,
+     +      gppvegrow,   nepvegrow,
+     &      fcanrow,     pftexistrow,
+     &      emit_co2row, emit_corow, emit_ch4row,  emit_nmhcrow,
+     &      emit_h2row,  emit_noxrow,emit_n2orow,  emit_pm25row,
+     &      emit_tpmrow, emit_tcrow, emit_ocrow,   emit_bcrow,
+     &      btermrow,    ltermrow,   mtermrow,
      &      nbpvegrow,   hetroresvegrow, autoresvegrow,litresvegrow,
      &      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow,
      &      ch4wet1row, ch4wet2row, wetfdynrow, ch4dyn1row,
@@ -42,6 +48,8 @@
      &      twarmmrow,    tcoldmrow,     gdd5row,
      1      aridityrow, srplsmonrow,  defctmonrow, anndefctrow,
      2      annsrplsrow,   annpcprow,  dry_season_lengthrow,
+     +      leafns2srow,  stemns2srow,  rootns2srow,
+     &      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,
      3      anmossrow, rmlmossrow, gppmossrow, armossrow,
      4      nppmossrow,peatdeprow,litrmsmossrow,Cmossmasrow,
      5      dmossrow, ipeatlandrow,pddrow,!thlqaccrow_m,thicaccrow_m,
@@ -57,10 +65,16 @@ c --
      2      sandgat,     claygat,     orgmgat,
      3      anveggat,    rmlveggat,   tbaraccgat_m, prbfrhucgat,
      5      extnprobgat, pfcancmxgat,  nfcancmxgat,
-     6      stemmassgat, rootmassgat, litrmassgat,  gleafmasgat,
+     6      stemmassgat, stemmassgat_ns, stemmassgat_s,  
+     +      rootmassgat, rootmassgat_ns, rootmassgat_s, 
+     +      litrmassgat,  gleafmasgat,
+     +      gleafmasgat_ns,gleafmasgat_s,
      7      bleafmasgat, soilcmasgat, ailcbgat,     flhrlossgat,
      8      pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,
-     9      lyrotmasgat, tymaxlaigat, vgbiomasgat,  gavgltmsgat,
+     9      lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,
+     +      lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,
+     +      tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,
+     +      vgbiomasgat_s,            gavgltmsgat,
      a      stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,
      b      alvsctmgat,  alirctmgat,  gavglaigat,   nppgat,
      c      nepgat,      hetroresgat, autoresgat,   soilrespgat,
@@ -74,8 +88,9 @@ c --
      j      burnfracgat, smfuncveggat, lucemcomgat,  lucltringat,
      k      lucsocingat, nppveggat,   dstcemls3gat,
      l      faregat,     gavgscmsgat,
-     &      rmlvegaccgat, rmsveggat,  rmrveggat,    rgveggat,
-     &      vgbiomas_veggat,gppveggat,nepveggat,
+     &      rmlvegaccgat,rmsveggat,   rmrveggat,    rgveggat,
+     &      vgbiomas_veggat,vgbiomasns_veggat, vgbiomass_veggat,  
+     &      gppveggat,   nepveggat,
      &      fcangat,      pftexistgat,
      &      emit_co2gat,  emit_cogat, emit_ch4gat,  emit_nmhcgat,
      &      emit_h2gat,   emit_noxgat,emit_n2ogat,  emit_pm25gat,
@@ -83,12 +98,13 @@ c --
      &      btermgat,     ltermgat,   mtermgat,
      &      nbpveggat, hetroresveggat, autoresveggat,litresveggat,
      &      soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat,
-
      &      ch4wet1gat, ch4wet2gat, wetfdyngat, ch4dyn1gat,
      &      ch4dyn2gat, ch4soillsgat,
      &      twarmmgat,    tcoldmgat,     gdd5gat,
      1      ariditygat, srplsmongat,  defctmongat, anndefctgat,
      2      annsrplsgat,   annpcpgat,  dry_season_lengthgat,
+     &      leafns2sgat,  stemns2sgat, rootns2sgat,
+     &      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,
      3      anmossgat, rmlmossgat, gppmossgat,armossgat,
      4      nppmossgat,peatdepgat,litrmsmossgat,Cmossmasgat,
      5      dmossgat,ipeatlandgat,pddgat)!,thlqaccgat_m,thicaccgat_m)
@@ -140,12 +156,15 @@ c
 c
       real  prbfrhucgrd(nlat),       extnprobgrd(nlat),
      1      tbaraccrow_m(nlat,nmos,ignd),
-     2      pfcancmxrow(nlat,nmos,icc), nfcancmxrow(nlat,nmos,icc),
-     3      stemmassrow(nlat,nmos,icc), rootmassrow(nlat,nmos,icc),
+     2      pfcancmxrow(nlat,nmos,icc),  nfcancmxrow(nlat,nmos,icc),
+     3      stemmassrow(nlat,nmos,icc),  stemmassnsrow(nlat,nmos,icc),  
+     &      stemmasssrow(nlat,nmos,icc), rootmassrow(nlat,nmos,icc),
+     &      rootmassnsrow(nlat,nmos,icc),rootmasssrow(nlat,nmos,icc),
      &      pstemmassrow(nlat,nmos,icc), pgleafmassrow(nlat,nmos,icc),
      4      litrmassrow(nlat,nmos,iccp1),gleafmasrow(nlat,nmos,icc),
-     5      bleafmasrow(nlat,nmos,icc), soilcmasrow(nlat,nmos,iccp1),
-     6      ailcbrow(nlat,nmos,icc),    flhrlossrow(nlat,nmos,icc)
+     &      gleafmasnsrow(nlat,nmos,icc),gleafmassrow(nlat,nmos,icc),
+     5      bleafmasrow(nlat,nmos,icc),  soilcmasrow(nlat,nmos,iccp1),
+     6      ailcbrow(nlat,nmos,icc),     flhrlossrow(nlat,nmos,icc)
 c
       integer  pandaysrow(nlat,nmos,icc), lfstatusrow(nlat,nmos,icc),
      1         colddaysrow(nlat,nmos,2)
@@ -153,8 +172,14 @@ c
       logical pftexistrow(nlat,nmos,icc)
 c
       real  grwtheffrow(nlat,nmos,icc),  lystmmasrow(nlat,nmos,icc),
-     9      lyrotmasrow(nlat,nmos,icc),  tymaxlairow(nlat,nmos,icc),
-     a      vgbiomasrow(nlat,nmos),      gavgltmsrow(nlat,nmos),
+     9      lyrotmasrow(nlat,nmos,icc),  lmaxtrow(nlat,nmos,icc),
+     +      smaxtrow(nlat,nmos,icc),     rmaxtrow(nlat,nmos,icc),
+     +      lygleafmasmaxrow(nlat,nmos,icc),
+     +      lystemmassmaxrow(nlat,nmos,icc),
+     +      lyrootmassmaxrow(nlat,nmos,icc),
+     +      tymaxlairow(nlat,nmos,icc),
+     a      vgbiomasrow(nlat,nmos),      vgbiomasnsrow(nlat,nmos),      
+     +      vgbiomassrow(nlat,nmos),     gavgltmsrow(nlat,nmos),
      b      stmhrlosrow(nlat,nmos,icc),  bmasvegrow(nlat,nmos,icc),
      c      rothrlosrow(nlat,nmos,icc),
      d      alvsctmrow(nlat,nmos,ican),  alirctmrow(nlat,nmos,ican),
@@ -198,12 +223,18 @@ c
       real rmlvegaccrow(nlat,nmos,icc),  rmsvegrow(nlat,nmos,icc),
      1      rmrvegrow(nlat,nmos,icc),    rgvegrow(nlat,nmos,icc)
 c
-      real vgbiomas_vegrow(nlat,nmos,icc)
+      real  vgbiomas_vegrow(nlat,nmos,icc),
+     1      vgbiomasns_vegrow(nlat,nmos,icc),
+     2      vgbiomass_vegrow(nlat,nmos,icc)
 c
       real gppvegrow(nlat,nmos,icc),    nepvegrow(nlat,nmos,iccp1),
      1      nbpvegrow(nlat,nmos,iccp1),hetroresvegrow(nlat,nmos,iccp1),
      2      autoresvegrow(nlat,nmos,icc),litresvegrow(nlat,nmos,iccp1),
-     3      soilcresvegrow(nlat,nmos,iccp1)
+     3     soilcresvegrow(nlat,nmos,iccp1),leafns2srow(nlat,nmos,iccp1),
+     4      stemns2srow(nlat,nmos,iccp1), rootns2srow(nlat,nmos,iccp1),
+     5      re_alloc_s2lrow(nlat,nmos,iccp1),
+     6      re_alloc_r2lrow(nlat,nmos,iccp1), 
+     7      re_alloc_sr2lrow(nlat,nmos,iccp1)
 c
       real  fcancmxgat(ilg,icc),        rmatcgat(ilg,ican,ignd),
      1      zolncgat(ilg,ican),         paicgat(ilg,ican),
@@ -229,9 +260,12 @@ c
       real  prbfrhucgat(ilg),           extnprobgat(ilg),
      1      tbaraccgat_m(ilg,ignd),
      2      pfcancmxgat(ilg,icc),       nfcancmxgat(ilg,icc),
-     3      stemmassgat(ilg,icc),       rootmassgat(ilg,icc),  
+     3      stemmassgat(ilg,icc),       stemmassgat_ns(ilg,icc),     
+     &      stemmassgat_s(ilg,icc),     rootmassgat(ilg,icc),
+     &      rootmassgat_ns(ilg,icc),    rootmassgat_s(ilg,icc),  
      &      pstemmassgat(ilg,icc),      pgleafmassgat(ilg,icc),  
      4      litrmassgat(ilg,iccp1),     gleafmasgat(ilg,icc),
+     &      gleafmasgat_ns(ilg,icc),    gleafmasgat_s(ilg,icc),
      5      bleafmasgat(ilg,icc),       soilcmasgat(ilg,iccp1),
      6      ailcbgat(ilg,icc),          flhrlossgat(ilg,icc)
 c
@@ -241,8 +275,13 @@ c
       logical pftexistgat(ilg,icc)
 c
       real  grwtheffgat(ilg,icc),       lystmmasgat(ilg,icc),
-     9      lyrotmasgat(ilg,icc),       tymaxlaigat(ilg,icc),
-     a      vgbiomasgat(ilg),           gavgltmsgat(ilg),
+     9      lyrotmasgat(ilg,icc),       lmaxtgat(ilg,icc),
+     +      smaxtgat(ilg,icc),          rmaxtgat(ilg,icc),
+     +      lygleafmasmaxgat(ilg,icc),  lystemmassmaxgat(ilg,icc),
+     +      lyrootmassmaxgat(ilg,icc),       
+     +      tymaxlaigat(ilg,icc),
+     a      vgbiomasgat(ilg),           vgbiomasgat_ns(ilg),           
+     +      vgbiomasgat_s(ilg),         gavgltmsgat(ilg),
      b      stmhrlosgat(ilg,icc),       bmasveggat(ilg,icc),
      c      rothrlosgat(ilg,icc),       alvsctmgat(ilg,ican),
      d      alirctmgat(ilg,ican),       gavglaigat(ilg)
@@ -284,12 +323,18 @@ c
       real rmlvegaccgat(ilg,icc),     rmsveggat(ilg,icc),
      1      rmrveggat(ilg,icc),       rgveggat(ilg,icc)
 c
-      real vgbiomas_veggat(ilg,icc)
+      real  vgbiomas_veggat(ilg,icc),
+     1      vgbiomasns_veggat(ilg,icc),
+     2      vgbiomass_veggat(ilg,icc)
 c
-      real gppveggat(ilg,icc),        nepveggat(ilg,iccp1),
-     1     nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1),
-     2      autoresveggat(ilg,icc),litresveggat(ilg,iccp1),
-     3      soilcresveggat(ilg,iccp1)
+      real  gppveggat(ilg,icc),       nepveggat(ilg,iccp1),
+     1      nbpveggat(ilg,iccp1),     hetroresveggat(ilg,iccp1),
+     2      autoresveggat(ilg,icc),   litresveggat(ilg,iccp1),
+     3      soilcresveggat(ilg,iccp1),leafns2sgat(ilg,iccp1),
+     4      stemns2sgat(ilg,iccp1),   rootns2sgat(ilg,iccp1),
+     5      re_alloc_s2lgat(ilg,iccp1),
+     6      re_alloc_r2lgat(ilg,iccp1),
+     7      re_alloc_sr2lgat(ilg,iccp1)
 
 c   Methane related variables
        real  ch4wet1row(nlat,nmos),         ch4wet1gat(ilg),
@@ -299,15 +344,15 @@ c   Methane related variables
      6       ch4dyn2row(nlat,nmos),         ch4dyn2gat(ilg),
      7       ch4soillsrow(nlat,nmos),      ch4soillsgat(ilg)
 
-       real twarmmrow(nlat,nmos),             twarmmgat(ilg),
-     1       tcoldmrow(nlat,nmos),            tcoldmgat(ilg),
-     2       gdd5row(nlat,nmos),              gdd5gat(ilg),
-     3       aridityrow(nlat,nmos),           ariditygat(ilg),
-     4       srplsmonrow(nlat,nmos),          srplsmongat(ilg),
-     5       defctmonrow(nlat,nmos),          defctmongat(ilg),
-     6       anndefctrow(nlat,nmos),          anndefctgat(ilg),
-     7       annsrplsrow(nlat,nmos),          annsrplsgat(ilg),
-     8       annpcprow(nlat,nmos),            annpcpgat(ilg),
+       real  twarmmrow(nlat,nmos),          twarmmgat(ilg),
+     1       tcoldmrow(nlat,nmos),          tcoldmgat(ilg),
+     2       gdd5row(nlat,nmos),            gdd5gat(ilg),
+     3       aridityrow(nlat,nmos),         ariditygat(ilg),
+     4       srplsmonrow(nlat,nmos),        srplsmongat(ilg),
+     5       defctmonrow(nlat,nmos),        defctmongat(ilg),
+     6       anndefctrow(nlat,nmos),        anndefctgat(ilg),
+     7       annsrplsrow(nlat,nmos),        annsrplsgat(ilg),
+     8       annpcprow(nlat,nmos),          annpcpgat(ilg),
      9       dry_season_lengthrow(nlat,nmos),
      +       dry_season_lengthgat(ilg)
 
@@ -340,6 +385,8 @@ c----------------------------------------------------------------------
           prbfrhucgrd(ilmos(k))             = prbfrhucgat(k)
           extnprobgrd(ilmos(k))             = extnprobgat(k)
           vgbiomasrow(ilmos(k),jlmos(k))    = vgbiomasgat(k)
+          vgbiomasnsrow(ilmos(k),jlmos(k))  = vgbiomasgat_ns(k)
+          vgbiomassrow(ilmos(k),jlmos(k))   = vgbiomasgat_s(k)
           gavgltmsrow(ilmos(k),jlmos(k))    = gavgltmsgat(k)
           gavglairow(ilmos(k),jlmos(k))     = gavglaigat(k)
           npprow(ilmos(k),jlmos(k))         = nppgat(k)
@@ -409,11 +456,16 @@ c
           nfcancmxrow(ilmos(k),jlmos(k),l)  = nfcancmxgat(k,l)
           fcancmxrow(ilmos(k),jlmos(k),l)   = fcancmxgat(k,l)
           stemmassrow(ilmos(k),jlmos(k),l)  = stemmassgat(k,l)
+          stemmassnsrow(ilmos(k),jlmos(k),l)= stemmassgat_ns(k,l)
+          stemmasssrow(ilmos(k),jlmos(k),l) = stemmassgat_s(k,l)
           rootmassrow(ilmos(k),jlmos(k),l)  = rootmassgat(k,l)
-          pstemmassrow(ilmos(k),jlmos(k),l)  = pstemmassgat(k,l)
-          pgleafmassrow(ilmos(k),jlmos(k),l)  = pgleafmassgat(k,l)
+          rootmassnsrow(ilmos(k),jlmos(k),l)= rootmassgat_ns(k,l)
+          rootmasssrow(ilmos(k),jlmos(k),l) = rootmassgat_s(k,l)
+          pstemmassrow(ilmos(k),jlmos(k),l) = pstemmassgat(k,l)
+          pgleafmassrow(ilmos(k),jlmos(k),l)= pgleafmassgat(k,l)
           gleafmasrow(ilmos(k),jlmos(k),l)  = gleafmasgat(k,l)
-          pgleafmassrow(ilmos(k),jlmos(k),l)  = pgleafmassgat(k,l)
+          gleafmasnsrow(ilmos(k),jlmos(k),l)= gleafmasgat_ns(k,l)
+          gleafmassrow(ilmos(k),jlmos(k),l) = gleafmasgat_s(k,l)
           bleafmasrow(ilmos(k),jlmos(k),l)  = bleafmasgat(k,l)
           ailcbrow(ilmos(k),jlmos(k),l)     = ailcbgat(k,l)   
           flhrlossrow(ilmos(k),jlmos(k),l)  = flhrlossgat(k,l)
@@ -422,6 +474,12 @@ c
           grwtheffrow(ilmos(k),jlmos(k),l)  = grwtheffgat(k,l)
           lystmmasrow(ilmos(k),jlmos(k),l)  = lystmmasgat(k,l)
           lyrotmasrow(ilmos(k),jlmos(k),l)  = lyrotmasgat(k,l)
+          lmaxtrow(ilmos(k),jlmos(k),l)     = lmaxtgat(k,l)
+          smaxtrow(ilmos(k),jlmos(k),l)     = smaxtgat(k,l)
+          rmaxtrow(ilmos(k),jlmos(k),l)     = rmaxtgat(k,l)
+          lygleafmasmaxrow(ilmos(k),jlmos(k),l)= lygleafmasmaxgat(k,l)
+          lystemmassmaxrow(ilmos(k),jlmos(k),l)= lystemmassmaxgat(k,l)
+          lyrootmassmaxrow(ilmos(k),jlmos(k),l)= lyrootmassmaxgat(k,l)
           tymaxlairow(ilmos(k),jlmos(k),l)  = tymaxlaigat(k,l)
           stmhrlosrow(ilmos(k),jlmos(k),l)  = stmhrlosgat(k,l)
           bmasvegrow(ilmos(k),jlmos(k),l)   = bmasveggat(k,l)
@@ -444,7 +502,15 @@ c
           rmrvegrow(ilmos(k),jlmos(k),l)    = rmrveggat(k,l)
           rgvegrow(ilmos(k),jlmos(k),l)     = rgveggat(k,l)
           gppvegrow(ilmos(k),jlmos(k),l)    = gppveggat(k,l)
+          leafns2srow(ilmos(k),jlmos(k),l)  = leafns2sgat(k,l)
+          stemns2srow(ilmos(k),jlmos(k),l)  = stemns2sgat(k,l)
+          rootns2srow(ilmos(k),jlmos(k),l)  = rootns2sgat(k,l)
+          re_alloc_s2lrow(ilmos(k),jlmos(k),l)  = re_alloc_s2lgat(k,l)
+          re_alloc_r2lrow(ilmos(k),jlmos(k),l)  = re_alloc_r2lgat(k,l)
+          re_alloc_sr2lrow(ilmos(k),jlmos(k),l) = re_alloc_sr2lgat(k,l)
           vgbiomas_vegrow(ilmos(k),jlmos(k),l)=vgbiomas_veggat(k,l)
+          vgbiomasns_vegrow(ilmos(k),jlmos(k),l)=vgbiomasns_veggat(k,l)
+          vgbiomass_vegrow(ilmos(k),jlmos(k),l) =vgbiomass_veggat(k,l)
           autoresvegrow(ilmos(k),jlmos(k),l) = autoresveggat(k,l)
           pftexistrow(ilmos(k),jlmos(k),l)=pftexistgat(k,l)
           ancsvegrow(ilmos(k),jlmos(k),l)=ancsveggat(k,l)

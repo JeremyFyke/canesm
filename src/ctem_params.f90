@@ -26,8 +26,9 @@ public :: prepareGlobalParams
 
 ! Constants
 
-real, parameter :: zero     = 1.0e-20
-real, parameter :: abszero  = 1e-12     !<this one is for runclassctem.f and allocate.f
+real, parameter :: zero     = 1.0e-35 
+real, parameter :: abszero  = 1e-12     !<this one is for runclassctem.f and allocate.f 
+
 real, parameter :: pi       = 3.1415926535898d0
 real, parameter :: earthrad = 6371.22   !<radius of earth, km
 real, parameter :: km2tom2  = 1.0e+06   !<changes from \f$km^2\f$ to \f$m^2\f$
@@ -149,6 +150,19 @@ real, dimension(:), allocatable :: laimin           !< Minimum lai below which a
 real, dimension(:), allocatable :: laimax           !< Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
 real :: lambdamax                       !< Max. fraction of npp that is allocated for reproduction/colonization
 real :: repro_fraction                  !< Fraction of NPP that is used to create reproductive tissues
+
+! non-structural carbon parameters: ----------
+
+real, dimension(:), allocatable :: Fmax_leaf        !> Maximum flux from leaf nsc pool to leaf structural pool.
+real, dimension(:), allocatable :: Fmax_stem        !> Maximum flux from stem nsc pool to stem structural pool.
+real, dimension(:), allocatable :: Fmax_root        !> Maximum flux from root nsc pool to root structural pool.  
+real, dimension(:), allocatable :: min_ns2t_l       !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016). 
+real, dimension(:), allocatable :: min_ns2t_s       !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
+real, dimension(:), allocatable :: min_ns2t_r       !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
+real, dimension(:), allocatable :: gleafmasmax      !> Leaf pool's max for each PFT estimated from model values during normal growth mode. 
+real, dimension(:), allocatable :: stemmassmax      !> Stem pool's max for each PFT estimated from model values during normal growth mode. 
+real, dimension(:), allocatable :: rootmassmax      !> Root pool's max for each PFT estimated from model values during normal growth mode.
+real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period. 
 
 ! disturbance parameters: ------------
 
@@ -490,7 +504,17 @@ subroutine allocateParamsCTEM()
             vmax(kk),&
             inico2i(kk),&
             chi(kk),&
-            rmlcoeff(kk))
+            rmlcoeff(kk),&
+            Fmax_leaf(kk),&
+            Fmax_stem(kk),&
+            Fmax_root(kk),&
+            min_ns2t_l(kk),&
+            min_ns2t_s(kk),&            
+            min_ns2t_r(kk),&
+            gleafmasmax(kk),&
+            stemmassmax(kk),&
+            rootmassmax(kk),&
+            re_alloc(kk))
 
 end subroutine allocateParamsCTEM
 !!@}
@@ -688,7 +712,19 @@ subroutine readin_params
         chi,&
         rmlcoeff,&
         gamma_w,&
-        gamma_m
+        gamma_m,&
+        Fmax_leaf,&
+        Fmax_stem,&
+        Fmax_root,&
+        min_ns2t_l,&
+        min_ns2t_s,&
+        min_ns2t_r,&
+        gleafmasmax,&
+        stemmassmax,&
+        rootmassmax,&
+        re_alloc
+
+
 
     ! ----------
 

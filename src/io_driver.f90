@@ -24,9 +24,9 @@ contains
     subroutine class_hh_w(lonLocalIndex,latLocalIndex,nltest,nmtest,ncount,nday,iday,realyr,SBC,TFREZ)
 
         use class_statevars, only : class_rot,class_gat,initRowVars
-        use ctem_statevars, only : c_switch,vrot
-        use ctem_params, only : ignd,icc
-        use outputManager, only : writeOutput1D,refyr
+        use ctem_statevars, only  : c_switch,vrot
+        use ctem_params, only     : ignd,icc
+        use outputManager, only   : writeOutput1D,refyr
 
         implicit none
 
@@ -38,8 +38,8 @@ contains
         integer, intent(in) :: nday
         integer, intent(in) :: iday
         integer, intent(in) :: realyr
-        real, intent(in) :: SBC  !CLASS common block items,
-        real, intent(in) :: TFREZ !CLASS common block items,
+        real, intent(in)    :: SBC   !CLASS common block items,
+        real, intent(in)    :: TFREZ !CLASS common block items,
 
 
         ! local variables
@@ -231,14 +231,14 @@ contains
         real, pointer, dimension(:) :: ZPNDROW   !< Depth of ponded water [m]
         real, pointer, dimension(:) :: WSNOROW   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
 
-        ctem_on         => c_switch%ctem_on
-        dopertileoutput => c_switch%dopertileoutput
-        doperpftoutput  => c_switch%doperpftoutput
-        TSFSGAT => class_gat%TSFSGAT
-        FG      => class_gat%FG
-        FC      => class_gat%FC
-        FGS     => class_gat%FGS
-        FCS     => class_gat%FCS
+        ctem_on           => c_switch%ctem_on
+        dopertileoutput   => c_switch%dopertileoutput
+        doperpftoutput    => c_switch%doperpftoutput
+        TSFSGAT     => class_gat%TSFSGAT
+        FG          => class_gat%FG
+        FC          => class_gat%FC
+        FGS         => class_gat%FGS
+        FCS         => class_gat%FCS
         ailcgrow    => vrot%ailcg
         anvegrow    => vrot%anveg
         rmlvegrow   => vrot%rmlveg
@@ -1666,11 +1666,11 @@ contains
     !! The pointer to the annual data structures (in class_statevars) keeps the data between calls.
 
     subroutine class_annual_aw(lonLocalIndex,latLocalIndex,IDAY,realyr,NCOUNT,NDAY,SBC,DELT, &
-                                nltest,nmtest,ACTLYR,FTABLE,lastDOY)
+                               nltest,nmtest,ACTLYR,FTABLE,lastDOY)
 
-        use class_statevars,     only : class_out,resetclassyr,class_rot
-        use ctem_params, only : nmon, monthend, nmos, ignd
-        use outputManager, only : writeOutput1D,refyr
+        use class_statevars, only : class_out,resetclassyr,class_rot
+        use ctem_params,     only : nmon, monthend, nmos, ignd
+        use outputManager,   only : writeOutput1D,refyr
 
         implicit none
 
@@ -1683,18 +1683,18 @@ contains
         integer, intent(in) :: nltest
         integer, intent(in) :: nmtest
         integer, intent(in) :: lastDOY
-        real, intent(in) :: SBC
-        real, intent(in) :: DELT
+        real, intent(in)    :: SBC
+        real, intent(in)    :: DELT
         real, dimension(:,:), intent(in) :: ACTLYR          ! Active layer depth (m)
         real, dimension(:,:), intent(in) :: FTABLE          ! Depth to frozen water table (m)
 
         ! pointers
-        real, dimension(:), pointer :: FSSROW
-        real, dimension(:), pointer :: FDLROW
-        real, dimension(:), pointer :: FSVHROW
-        real, dimension(:), pointer :: FSIHROW
-        real, dimension(:), pointer :: TAROW
-        real, dimension(:), pointer :: PREROW
+        real, dimension(:), pointer   :: FSSROW
+        real, dimension(:), pointer   :: FDLROW
+        real, dimension(:), pointer   :: FSVHROW
+        real, dimension(:), pointer   :: FSIHROW
+        real, dimension(:), pointer   :: TAROW
+        real, dimension(:), pointer   :: PREROW
         real, dimension(:,:), pointer :: ALVSROT
         real, dimension(:,:), pointer :: FAREROT
         real, dimension(:,:), pointer :: ALIRROT
@@ -1752,7 +1752,6 @@ contains
         FSIHROW         => class_rot%FSIHROW
         TAROW           => class_rot%TAROW
         PREROW          => class_rot%PREROW
-
         ALVSACC_YR      => class_out%ALVSACC_YR
         ALIRACC_YR      => class_out%ALIRACC_YR
         FLUTACC_YR      => class_out%FLUTACC_YR
@@ -1906,10 +1905,16 @@ contains
         logical, pointer :: doperpftoutput
         logical, pointer :: dopertileoutput
 
-        real, pointer, dimension(:,:) :: FAREROT !<Fractional coverage of mosaic tile on modelled area
+        real, pointer, dimension(:,:)   :: FAREROT !<Fractional coverage of mosaic tile on modelled area
 
         real, pointer, dimension(:,:,:) :: fcancmxrow
         real, pointer, dimension(:,:,:) :: gppvegrow
+        real, pointer, dimension(:,:,:) :: leafns2srow
+        real, pointer, dimension(:,:,:) :: stemns2srow
+        real, pointer, dimension(:,:,:) :: rootns2srow
+        real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
         real, pointer, dimension(:,:,:) :: nepvegrow
         real, pointer, dimension(:,:,:) :: nbpvegrow
         real, pointer, dimension(:,:,:) :: nppvegrow
@@ -1951,30 +1956,40 @@ contains
         real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
-        real, pointer, dimension(:,:,:) :: vgbiomas_vegrow 
+        real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
         real, pointer, dimension(:,:,:) :: stemmassrow
+        real, pointer, dimension(:,:,:) :: stemmassnsrow 
+        real, pointer, dimension(:,:,:) :: stemmasssrow 
         real, pointer, dimension(:,:,:) :: rootmassrow
-        real, pointer, dimension(:,:,:) :: gleafmasrow       
-        real, pointer, dimension(:,:,:) :: bleafmasrow       
+        real, pointer, dimension(:,:,:) :: rootmassnsrow
+        real, pointer, dimension(:,:,:) :: rootmasssrow
+        real, pointer, dimension(:,:,:) :: gleafmasrow
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow
+        real, pointer, dimension(:,:,:) :: gleafmassrow
+        real, pointer, dimension(:,:,:) :: bleafmasrow
         real, pointer, dimension(:,:,:) :: slairow
         real, pointer, dimension(:,:,:) :: ailcbrow
         real, pointer, dimension(:,:,:) :: flhrlossrow
         real, pointer, dimension(:,:)   :: dstcemls3row
         integer, pointer, dimension(:,:,:) :: lfstatusrow
-        real, pointer, dimension(:,:) :: vgbiomasrow
-        real, pointer, dimension(:,:) :: gavgltmsrow
-        real, pointer, dimension(:,:) :: gavgscmsrow
+        real, pointer, dimension(:,:)   :: vgbiomasrow
+        real, pointer, dimension(:,:)   :: vgbiomasnsrow
+        real, pointer, dimension(:,:)   :: vgbiomassrow
+        real, pointer, dimension(:,:)   :: gavgltmsrow
+        real, pointer, dimension(:,:)   :: gavgscmsrow
 
-        real, pointer, dimension(:,:) :: npprow
-        real, pointer, dimension(:,:) :: neprow
-        real, pointer, dimension(:,:) :: nbprow
-        real, pointer, dimension(:,:) :: gpprow
-        real, pointer, dimension(:,:) :: hetroresrow
-        real, pointer, dimension(:,:) :: autoresrow
-        real, pointer, dimension(:,:) :: soilcresprow
-        real, pointer, dimension(:,:) :: rgrow
-        real, pointer, dimension(:,:) :: litresrow
-        real, pointer, dimension(:,:) :: socresrow
+        real, pointer, dimension(:,:)   :: npprow
+        real, pointer, dimension(:,:)   :: neprow
+        real, pointer, dimension(:,:)   :: nbprow
+        real, pointer, dimension(:,:)   :: gpprow
+        real, pointer, dimension(:,:)   :: hetroresrow
+        real, pointer, dimension(:,:)   :: autoresrow
+        real, pointer, dimension(:,:)   :: soilcresprow
+        real, pointer, dimension(:,:)   :: rgrow
+        real, pointer, dimension(:,:)   :: litresrow
+        real, pointer, dimension(:,:)   :: socresrow
 
         real, pointer, dimension(:,:)   :: nppmossrow
         real, pointer, dimension(:,:)   :: armossrow
@@ -1997,92 +2012,120 @@ contains
         real, pointer, dimension(:,:)   :: rmrrow
 
         real, pointer, dimension(:,:,:,:) :: rmatctemrow
-        real, pointer, dimension(:,:) :: dstcemlsrow
-        real, pointer, dimension(:,:) :: litrfallrow
-        real, pointer, dimension(:,:) :: humiftrsrow
+        real, pointer, dimension(:,:)   :: dstcemlsrow
+        real, pointer, dimension(:,:)   :: litrfallrow
+        real, pointer, dimension(:,:)   :: humiftrsrow
 
         ! local vars
-        real, allocatable, dimension(:) :: gpp_g      !<
-        real, allocatable, dimension(:) :: npp_g      !<
-        real, allocatable, dimension(:) :: nbp_g      !<
-        real, allocatable, dimension(:) :: socres_g   !<
-        real, allocatable, dimension(:) :: autores_g  !<
-        real, allocatable, dimension(:) :: litres_g   !<
-        real, allocatable, dimension(:) :: dstcemls3_g!<
-        real, allocatable, dimension(:) :: litrfall_g !<
-        real, allocatable, dimension(:) :: rml_g      !<
-        real, allocatable, dimension(:) :: rms_g      !<
-        real, allocatable, dimension(:) :: rg_g       !<
-        real, allocatable, dimension(:) :: leaflitr_g !<
-        real, allocatable, dimension(:) :: tltrstem_g !<
-        real, allocatable, dimension(:) :: tltrroot_g !<
-        real, allocatable, dimension(:) :: nep_g      !<
-        real, allocatable, dimension(:) :: hetrores_g !<
-        real, allocatable, dimension(:) :: dstcemls_g !<
-        real, allocatable, dimension(:) :: humiftrs_g !<
-        real, allocatable, dimension(:) :: rmr_g      !<
-        real, allocatable, dimension(:) :: tltrleaf_g !<
-        real, allocatable, dimension(:) :: gavgltms_g !<
-        real, allocatable, dimension(:) :: vgbiomas_g !<
-        real, allocatable, dimension(:) :: gavglai_g  !<
-        real, allocatable, dimension(:) :: gavgscms_g !<
-        real, allocatable, dimension(:) :: gleafmas_g !<
-        real, allocatable, dimension(:) :: bleafmas_g !<
-        real, allocatable, dimension(:) :: stemmass_g !<
-        real, allocatable, dimension(:) :: rootmass_g !<
-        real, allocatable, dimension(:) :: litrmass_g !<
-        real, allocatable, dimension(:) :: soilcmas_g !<
-        real, allocatable, dimension(:) :: slai_g     !<
-        real, allocatable, dimension(:) :: ailcg_g    !<
-        real, allocatable, dimension(:) :: ailcb_g    !<
-        real, allocatable, dimension(:) :: veghght_g  !<
-        real, allocatable, dimension(:) :: rootdpth_g !<
-        real, allocatable, dimension(:) :: roottemp_g !<
-        real, allocatable, dimension(:) :: totcmass_g !<
-        real, allocatable, dimension(:) :: tcanoacc_out_g!<
-        real, allocatable, dimension(:) :: burnfrac_g !<
-        real, allocatable, dimension(:) :: smfuncveg_g!<
-        real, allocatable, dimension(:) :: lucemcom_g !<
-        real, allocatable, dimension(:) :: lucltrin_g !<
-        real, allocatable, dimension(:) :: lucsocin_g !<
-        real, allocatable, dimension(:) :: emit_co2_g !<
-        real, allocatable, dimension(:) :: ch4wet1_g  !<
-        real, allocatable, dimension(:) :: ch4wet2_g  !<
-        real, allocatable, dimension(:) :: wetfdyn_g  !<
-        real, allocatable, dimension(:) :: ch4dyn1_g  !<
-        real, allocatable, dimension(:) :: ch4dyn2_g  !<
-        real, allocatable, dimension(:) :: ch4soills_g!<
-        real, allocatable, dimension(:,:) :: afrleaf_g   !<
-        real, allocatable, dimension(:,:) :: afrstem_g   !<
-        real, allocatable, dimension(:,:) :: afrroot_g   !<
-        real, allocatable, dimension(:,:) :: lfstatus_g  !<
-        real, allocatable, dimension(:,:) :: rmlvegrow_g !<
-        real, allocatable, dimension(:,:) :: anvegrow_g  !<
-        real, allocatable, dimension(:,:) :: rmatctem_g !<
+        real, allocatable, dimension(:) :: gpp_g           !<
+        real, allocatable, dimension(:) :: npp_g           !<
+        real, allocatable, dimension(:) :: nbp_g           !<
+        real, allocatable, dimension(:) :: socres_g        !<
+        real, allocatable, dimension(:) :: autores_g       !<
+        real, allocatable, dimension(:) :: litres_g        !<
+        real, allocatable, dimension(:) :: dstcemls3_g     !<
+        real, allocatable, dimension(:) :: litrfall_g      !<
+        real, allocatable, dimension(:) :: rml_g           !<
+        real, allocatable, dimension(:) :: rms_g           !<
+        real, allocatable, dimension(:) :: rg_g            !<
+        real, allocatable, dimension(:) :: leaflitr_g      !<
+        real, allocatable, dimension(:) :: tltrstem_g      !<
+        real, allocatable, dimension(:) :: tltrroot_g      !<
+        real, allocatable, dimension(:) :: nep_g           !<
+        real, allocatable, dimension(:) :: hetrores_g      !<
+        real, allocatable, dimension(:) :: dstcemls_g      !<
+        real, allocatable, dimension(:) :: humiftrs_g      !<
+        real, allocatable, dimension(:) :: rmr_g           !<
+        real, allocatable, dimension(:) :: tltrleaf_g      !<
+        real, allocatable, dimension(:) :: gavgltms_g      !<
+        real, allocatable, dimension(:) :: vgbiomas_g      !<
+        real, allocatable, dimension(:) :: vgbiomas_ns_g   !<
+        real, allocatable, dimension(:) :: vgbiomas_s_g    !<
+        real, allocatable, dimension(:) :: gavgscms_g      !<
+        real, allocatable, dimension(:) :: leafns2s_g      !<
+        real, allocatable, dimension(:) :: stemns2s_g      !<
+        real, allocatable, dimension(:) :: rootns2s_g      !<
+        real, allocatable, dimension(:) :: re_alloc_s2l_g  !<
+        real, allocatable, dimension(:) :: re_alloc_r2l_g  !<   
+        real, allocatable, dimension(:) :: re_alloc_sr2l_g !<  
+        real, allocatable, dimension(:) :: gleafmas_g      !<
+        real, allocatable, dimension(:) :: gleafmas_ns_g   !<
+        real, allocatable, dimension(:) :: gleafmas_s_g    !<
+        real, allocatable, dimension(:) :: bleafmas_g      !<
+        real, allocatable, dimension(:) :: stemmass_g      !<
+        real, allocatable, dimension(:) :: stemmass_ns_g   !<
+        real, allocatable, dimension(:) :: stemmass_s_g    !<
+        real, allocatable, dimension(:) :: rootmass_g      !<
+        real, allocatable, dimension(:) :: rootmass_ns_g   !<
+        real, allocatable, dimension(:) :: rootmass_s_g    !<
+        real, allocatable, dimension(:) :: litrmass_g      !<
+        real, allocatable, dimension(:) :: soilcmas_g      !<
+        real, allocatable, dimension(:) :: slai_g          !<
+        real, allocatable, dimension(:) :: ailcg_g         !<
+        real, allocatable, dimension(:) :: ailcb_g         !<
+        real, allocatable, dimension(:) :: veghght_g       !<
+        real, allocatable, dimension(:) :: rootdpth_g      !<
+        real, allocatable, dimension(:) :: roottemp_g      !<
+        real, allocatable, dimension(:) :: totcmass_g      !<
+        real, allocatable, dimension(:) :: tcanoacc_out_g  !<
+        real, allocatable, dimension(:) :: burnfrac_g      !<
+        real, allocatable, dimension(:) :: smfuncveg_g     !<
+        real, allocatable, dimension(:) :: lucemcom_g      !<
+        real, allocatable, dimension(:) :: lucltrin_g      !<
+        real, allocatable, dimension(:) :: lucsocin_g      !<
+        real, allocatable, dimension(:) :: emit_co2_g      !<
+        real, allocatable, dimension(:) :: ch4wet1_g       !<
+        real, allocatable, dimension(:) :: ch4wet2_g       !<
+        real, allocatable, dimension(:) :: wetfdyn_g       !<
+        real, allocatable, dimension(:) :: ch4dyn1_g       !<
+        real, allocatable, dimension(:) :: ch4dyn2_g       !<
+        real, allocatable, dimension(:) :: ch4soills_g     !<
+        real, allocatable, dimension(:,:) :: afrleaf_g     !<
+        real, allocatable, dimension(:,:) :: afrstem_g     !<
+        real, allocatable, dimension(:,:) :: afrroot_g     !<
+        real, allocatable, dimension(:,:) :: lfstatus_g    !<
+        real, allocatable, dimension(:,:) :: rmlvegrow_g   !<
+        real, allocatable, dimension(:,:) :: anvegrow_g    !<
+        real, allocatable, dimension(:,:) :: rmatctem_g    !<
+        real, allocatable, dimension(:,:) :: leaflitr_t    !<
+        real, allocatable, dimension(:,:) :: tltrleaf_t    !<
+        real, allocatable, dimension(:,:) :: tltrstem_t    !<
+        real, allocatable, dimension(:,:) :: tltrroot_t    !<
+        real, allocatable, dimension(:,:) :: ailcg_t       !<
+        real, allocatable, dimension(:,:) :: ailcb_t       !<
+        real, allocatable, dimension(:,:,:) :: rmatctem_t  !< nlat,nmos,ignd
+        real, allocatable, dimension(:,:) :: veghght_t     !<
+        real, allocatable, dimension(:,:) :: rootdpth_t    !<
+        real, allocatable, dimension(:,:) :: roottemp_t    !<
+        real, allocatable, dimension(:,:) :: slai_t        !<
+        real, allocatable, dimension(:,:) :: afrroot_t     !<
+        real, allocatable, dimension(:,:) :: afrleaf_t     !<
+        real, allocatable, dimension(:,:) :: afrstem_t     !<
+        real, allocatable, dimension(:,:) :: laimaxg_t     !<
+        real, allocatable, dimension(:,:) :: stemmass_t    !<
+        real, allocatable, dimension(:,:) :: stemmass_ns_t !<
+        real, allocatable, dimension(:,:) :: stemmass_s_t  !< 
+        real, allocatable, dimension(:,:) :: rootmass_t    !<
+        real, allocatable, dimension(:,:) :: rootmass_ns_t !<
+        real, allocatable, dimension(:,:) :: rootmass_s_t  !<
+        real, allocatable, dimension(:,:) :: litrmass_t    !<
+        real, allocatable, dimension(:,:) :: gleafmas_t    !<
+        real, allocatable, dimension(:,:) :: gleafmas_ns_t !<
+        real, allocatable, dimension(:,:) :: gleafmas_s_t  !<
+        real, allocatable, dimension(:,:) :: bleafmas_t    !<
+        real, allocatable, dimension(:,:) :: soilcmas_t    !<
+        real, allocatable, dimension(:,:) :: emit_co2_t    !<
+        real, allocatable, dimension(:,:) :: smfuncveg_t   !<
+        real, allocatable, dimension(:,:) :: vgbiomas_t    !<
+        real, allocatable, dimension(:,:) :: vgbiomas_ns_t !<
+        real, allocatable, dimension(:,:) :: vgbiomas_s_t  !<
+        real, allocatable, dimension(:,:) :: leafns2s_t      !<
+        real, allocatable, dimension(:,:) :: stemns2s_t      !<
+        real, allocatable, dimension(:,:) :: rootns2s_t      !<
+        real, allocatable, dimension(:,:) :: re_alloc_s2l_t  !<
+        real, allocatable, dimension(:,:) :: re_alloc_r2l_t  !<
+        real, allocatable, dimension(:,:) :: re_alloc_sr2l_t !<
 
-        real, allocatable, dimension(:,:) :: leaflitr_t !<
-        real, allocatable, dimension(:,:) :: tltrleaf_t !<
-        real, allocatable, dimension(:,:) :: tltrstem_t !<
-        real, allocatable, dimension(:,:) :: tltrroot_t !<
-        real, allocatable, dimension(:,:) :: ailcg_t    !<
-        real, allocatable, dimension(:,:) :: ailcb_t    !<
-        real, allocatable, dimension(:,:,:) :: rmatctem_t !< nlat,nmos,ignd
-        real, allocatable, dimension(:,:) :: veghght_t  !<
-        real, allocatable, dimension(:,:) :: rootdpth_t !<
-        real, allocatable, dimension(:,:) :: roottemp_t !<
-        real, allocatable, dimension(:,:) :: slai_t     !<
-        real, allocatable, dimension(:,:) :: afrroot_t  !<
-        real, allocatable, dimension(:,:) :: afrleaf_t  !<
-        real, allocatable, dimension(:,:) :: afrstem_t  !<
-        real, allocatable, dimension(:,:) :: laimaxg_t  !<
-        real, allocatable, dimension(:,:) :: stemmass_t !<
-        real, allocatable, dimension(:,:) :: rootmass_t !<
-        real, allocatable, dimension(:,:) :: litrmass_t !<
-        real, allocatable, dimension(:,:) :: gleafmas_t !<
-        real, allocatable, dimension(:,:) :: bleafmas_t !<
-        real, allocatable, dimension(:,:) :: soilcmas_t !<
-        real, allocatable, dimension(:,:) :: emit_co2_t !<
-        real, allocatable, dimension(:,:) :: smfuncveg_t!<
 
         integer :: i,m,j,nt,k
         real :: barefrac
@@ -2101,6 +2144,12 @@ contains
 
         fcancmxrow        => vrot%fcancmx
         gppvegrow         => vrot%gppveg
+        leafns2srow       => vrot%leafns2s
+        stemns2srow       => vrot%stemns2s
+        rootns2srow       => vrot%rootns2s
+        re_alloc_s2lrow   => vrot%re_alloc_s2l
+        re_alloc_r2lrow   => vrot%re_alloc_r2l
+        re_alloc_sr2lrow  => vrot%re_alloc_sr2l
         nepvegrow         => vrot%nepveg
         nbpvegrow         => vrot%nbpveg
         nppvegrow         => vrot%nppveg
@@ -2143,8 +2192,14 @@ contains
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
         vgbiomas_vegrow   => vrot%vgbiomas_veg
+        vgbiomasns_vegrow => vrot%vgbiomasns_veg
+        vgbiomass_vegrow  => vrot%vgbiomass_veg
         stemmassrow       => vrot%stemmass
+        stemmassnsrow     => vrot%stemmass_ns
+        stemmasssrow      => vrot%stemmass_s
         rootmassrow       => vrot%rootmass
+        rootmassnsrow     => vrot%rootmass_ns
+        rootmasssrow      => vrot%rootmass_s
         flhrlossrow       => vrot%flhrloss
         dstcemls3row      => vrot%dstcemls3
         lfstatusrow       => vrot%lfstatus
@@ -2160,12 +2215,12 @@ contains
         litresrow         => vrot%litres
         socresrow         => vrot%socres
         vgbiomasrow       => vrot%vgbiomas
+        vgbiomasnsrow     => vrot%vgbiomas_ns
+        vgbiomassrow      => vrot%vgbiomas_s
         gavgltmsrow       => vrot%gavgltms
         gavgscmsrow       => vrot%gavgscms
-
-        nppmossrow         => vrot%nppmoss
-        armossrow          => vrot%armoss
-
+        nppmossrow        => vrot%nppmoss
+        armossrow         => vrot%armoss
         bmasvegrow        => vrot%bmasveg
         cmasvegcrow       => vrot%cmasvegc
         veghghtrow        => vrot%veghght
@@ -2184,6 +2239,8 @@ contains
         ltstatusrow       => vrot%ltstatus
         rmrrow            => vrot%rmr
         gleafmasrow       => vrot%gleafmas
+        gleafmasnsrow     => vrot%gleafmas_ns
+        gleafmassrow      => vrot%gleafmas_s
         bleafmasrow       => vrot%bleafmas
         slairow           => vrot%slai
         ailcbrow          => vrot%ailcb
@@ -2194,27 +2251,36 @@ contains
         humiftrsrow       => vrot%humiftrs
 
         ! Allocate the grid average and tile average structures
-        allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),&
-                autores_g (nltest),litres_g (nltest),dstcemls3_g (nltest),litrfall_g (nltest),&
-                rml_g (nltest),rms_g (nltest),rg_g (nltest),leaflitr_g (nltest),tltrstem_g (nltest),&
-                tltrroot_g (nltest),nep_g (nltest),hetrores_g (nltest),dstcemls_g (nltest),&
-                humiftrs_g (nltest),rmr_g (nltest),tltrleaf_g (nltest),gavgltms_g (nltest),&
-                vgbiomas_g (nltest),gavglai_g (nltest),gavgscms_g (nltest),gleafmas_g (nltest),&
-                bleafmas_g (nltest),stemmass_g (nltest),rootmass_g (nltest),litrmass_g (nltest),&
-                soilcmas_g (nltest),slai_g (nltest),ailcg_g (nltest),ailcb_g (nltest),veghght_g (nltest),&
-                rootdpth_g (nltest),roottemp_g (nltest),totcmass_g (nltest),tcanoacc_out_g (nltest),&
-                burnfrac_g (nltest),smfuncveg_g (nltest),lucemcom_g (nltest),lucltrin_g (nltest),lucsocin_g (nltest),&
-                emit_co2_g (nltest),ch4wet1_g (nltest),ch4wet2_g (nltest),wetfdyn_g (nltest),ch4dyn1_g (nltest),&
-                ch4dyn2_g (nltest),ch4soills_g (nltest),afrleaf_g (nltest,icc),afrstem_g (nltest,icc),&
-                afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc),&
-                rmatctem_g (nltest,ignd))
+        allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
+                 autores_g (nltest),litres_g (nltest),dstcemls3_g (nltest),litrfall_g (nltest),       &
+                 rml_g (nltest),rms_g (nltest),rg_g (nltest),leaflitr_g (nltest),tltrstem_g (nltest), &
+                 tltrroot_g (nltest),nep_g (nltest),hetrores_g (nltest),dstcemls_g (nltest),          &
+                 humiftrs_g (nltest),rmr_g (nltest),tltrleaf_g (nltest),gavgltms_g (nltest),          &
+                 vgbiomas_g (nltest),vgbiomas_ns_g (nltest),vgbiomas_s_g (nltest),                    &
+                 gavgscms_g (nltest),gleafmas_g (nltest),                                             &
+                 gleafmas_ns_g (nltest),gleafmas_s_g (nltest),                                        &
+                 bleafmas_g (nltest),stemmass_g (nltest),stemmass_ns_g (nltest),stemmass_s_g (nltest),&
+                 rootmass_g (nltest),rootmass_ns_g (nltest),rootmass_s_g (nltest),litrmass_g (nltest),&
+                 soilcmas_g (nltest),slai_g (nltest),ailcg_g (nltest),ailcb_g (nltest),veghght_g (nltest),            &
+                 rootdpth_g (nltest),roottemp_g (nltest),totcmass_g (nltest),tcanoacc_out_g (nltest),                 &
+                 burnfrac_g (nltest),smfuncveg_g (nltest),lucemcom_g (nltest),lucltrin_g (nltest),lucsocin_g (nltest),&
+                 emit_co2_g (nltest),ch4wet1_g (nltest),ch4wet2_g (nltest),wetfdyn_g (nltest),ch4dyn1_g (nltest),     &
+                 ch4dyn2_g (nltest),ch4soills_g (nltest),afrleaf_g (nltest,icc),afrstem_g (nltest,icc),               &
+                 afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc),      &
+                 rmatctem_g (nltest,ignd),leafns2s_g (nltest),stemns2s_g (nltest),rootns2s_g (nltest),                &
+                 re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest))
 
-        allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),&
-                ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),&
-                rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t (nltest,nmtest),&
-                afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t (nltest,nmtest),stemmass_t (nltest,nmtest),&
-                rootmass_t (nltest,nmtest),litrmass_t (nltest,nmtest),gleafmas_t (nltest,nmtest),bleafmas_t(nltest,nmtest),&
-                soilcmas_t (nltest,nmtest),emit_co2_t (nltest,nmtest),smfuncveg_t (nltest,nmtest) )
+        allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),    &
+                ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),       &
+                rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t (nltest,nmtest),          &
+                afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t(nltest,nmtest),stemmass_t (nltest,nmtest),                                  &
+                stemmass_ns_t (nltest,nmtest),stemmass_s_t (nltest,nmtest),vgbiomas_t (nltest,nmtest),                           &
+                vgbiomas_ns_t (nltest,nmtest),vgbiomas_s_t (nltest,nmtest),                                                      &
+                rootmass_t (nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest),&
+                gleafmas_t (nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest), &
+                soilcmas_t (nltest,nmtest),emit_co2_t (nltest,nmtest),smfuncveg_t (nltest,nmtest),                               &
+                leafns2s_t (nltest,nmtest),stemns2s_t (nltest,nmtest),rootns2s_t (nltest,nmtest),                                &
+                re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2223,15 +2289,19 @@ contains
             hetrores_g(i) =0.0 ; litres_g(i)      =0.0 ; socres_g(i)  =0.0 ; dstcemls_g(i) =0.0
             dstcemls3_g(i)=0.0 ; litrfall_g(i)    =0.0 ; humiftrs_g(i)=0.0 ; rml_g(i)      =0.0
             rms_g(i)      =0.0 ; rmr_g(i)         =0.0 ; rg_g(i)      =0.0 ; vgbiomas_g(i) =0.0
-            gavglai_g(i)  =0.0 ; gavgltms_g(i)    =0.0 ; gavgscms_g(i)=0.0 ; ailcg_g(i)    =0.0
+            vgbiomas_ns_g(i)=0.0 ;                       vgbiomas_s_g(i) =0.0
+            gavgltms_g(i) =0.0 ; gavgscms_g(i)=0.0     ; ailcg_g(i)    =0.0
             ailcb_g(i)    =0.0 ; tcanoacc_out_g(i)=0.0 ; burnfrac_g(i)=0.0 ; smfuncveg_g(i)=0.0
             lucemcom_g(i) =0.0 ; lucltrin_g(i)    =0.0 ; lucsocin_g(i)=0.0 ; emit_co2_g(i) =0.0
             leaflitr_g(i) =0.0 ; tltrleaf_g(i)    =0.0 ; tltrstem_g(i)=0.0 ; tltrroot_g(i) =0.0
             gleafmas_g(i) =0.0 ; bleafmas_g(i)    =0.0 ; stemmass_g(i)=0.0 ; rootmass_g(i) =0.0
+            gleafmas_ns_g(i)=0.0 ; gleafmas_s_g(i)=0.0 ; stemmass_ns_g(i)=0.0 ; stemmass_s_g(i)=0.0
+            rootmass_ns_g(i)=0.0 ; rootmass_s_g(i)=0.0 ; leafns2s_g(i)=0.0 ; stemns2s_g(i)= 0.0 
+            rootns2s_g(i) =0.0 ; re_alloc_s2l_g(i)= 0.0 ; re_alloc_r2l_g(i)= 0.0 ; re_alloc_sr2l_g(i)= 0.0
             litrmass_g(i) =0.0 ; soilcmas_g(i)    =0.0 ; veghght_g(i) =0.0 ; rootdpth_g(i) =0.0
             roottemp_g(i) =0.0 ; slai_g(i)        =0.0 ; CH4WET1_G(i) =0.0 ; CH4WET2_G(i)  =0.0
             WETFDYN_G(i)  =0.0 ; CH4DYN1_G(i)     =0.0 ; CH4DYN2_G(i) =0.0 ; ch4soills_g(i)=0.0
-            autores_g(i)  =0.0 ; totcmass_g(i)    =0.0
+            autores_g(i)  =0.0 ; totcmass_g(i)    =0.0 ;
 
             do k=1,ignd
                 rmatctem_g(i,k)=0.0
@@ -2249,6 +2319,11 @@ contains
                 slai_t(i,m)    =0.0 ; gleafmas_t(i,m)=0.0 ; bleafmas_t(i,m)=0.0
                 stemmass_t(i,m)=0.0 ; rootmass_t(i,m)=0.0 ; litrmass_t(i,m)=0.0
                 soilcmas_t(i,m)=0.0 ; emit_co2_t(i,m)=0.0 ; laimaxg_t(i,m) =0.0
+                gleafmas_ns_t(i,m)=0.0 ; gleafmas_s_t(i,m)=0.0
+                stemmass_ns_t(i,m)=0.0 ; stemmass_s_t(i,m)=0.0
+                rootmass_ns_t(i,m)=0.0 ; rootmass_s_t(i,m)=0.0
+                leafns2s_t(i,m)     = 0.0; stemns2s_t(i,m)    = 0.0; rootns2s_t(i,m)      = 0.0
+                re_alloc_s2l_t(i,m) = 0.0; re_alloc_r2l_t(i,m)= 0.0; re_alloc_sr2l_t(i,m) = 0.0
                 do k=1,ignd
                     rmatctem_t(i,m,k)=0.0
                 enddo
@@ -2266,10 +2341,13 @@ contains
                 do 30 j=1,icc
                     if (fcancmxrow(i,m,j) .gt.0.0) then
 
-                        gppvegrow(i,m,j)= gppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nppvegrow(i,m,j)= nppvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nepvegrow(i,m,j)= nepvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
-                        nbpvegrow(i,m,j)= nbpvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        gppvegrow(i,m,j)  = gppvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
+                        leafns2srow(i,m,j)= leafns2srow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        stemns2srow(i,m,j)= stemns2srow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        rootns2srow(i,m,j)= rootns2srow(i,m,j)*1.0377 ! convert to gc/m2.day
+                        nppvegrow(i,m,j)  = nppvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
+                        nepvegrow(i,m,j)  = nepvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
+                        nbpvegrow(i,m,j)  = nbpvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
                         hetroresvegrow(i,m,j)= hetroresvegrow(i,m,j)*1.0377 ! convert to gc/m2.day
                         autoresvegrow(i,m,j) = autoresvegrow(i,m,j)*1.0377  ! convert to gc/m2.day
                         litresvegrow(i,m,j)  = litresvegrow(i,m,j)*1.0377   ! convert to gc/m2.day
@@ -2286,10 +2364,10 @@ contains
                 nepvegrow(i,m,iccp1)     = nepvegrow(i,m,iccp1)*1.0377      ! convert to gc/m2.day
                 nbpvegrow(i,m,iccp1)     = nbpvegrow(i,m,iccp1)*1.0377      ! convert to gc/m2.day
 
-                npprow(i,m)     = npprow(i,m)*1.0377 ! convert to gc/m2.day
-                gpprow(i,m)     = gpprow(i,m)*1.0377 ! convert to gc/m2.day
-                neprow(i,m)     = neprow(i,m)*1.0377 ! convert to gc/m2.day
-                nbprow(i,m)     = nbprow(i,m)*1.0377 ! convert to gc/m2.day
+                npprow(i,m)     = npprow(i,m)*1.0377      ! convert to gc/m2.day
+                gpprow(i,m)     = gpprow(i,m)*1.0377      ! convert to gc/m2.day
+                neprow(i,m)     = neprow(i,m)*1.0377      ! convert to gc/m2.day
+                nbprow(i,m)     = nbprow(i,m)*1.0377      ! convert to gc/m2.day
                 lucemcomrow(i,m)= lucemcomrow(i,m)*1.0377 ! convert to gc/m2.day
                 lucltrinrow(i,m)= lucltrinrow(i,m)*1.0377 ! convert to gc/m2.day
                 lucsocinrow(i,m)= lucsocinrow(i,m)*1.0377 ! convert to gc/m2.day
@@ -2311,31 +2389,46 @@ contains
             do 70 m=1,nmtest
                 barefrac = 1.0
                 do j=1,icc
-                    barefrac        = barefrac - fcancmxrow(i,m,j)
-                    leaflitr_t(i,m) = leaflitr_t(i,m)+leaflitrrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrleaf_t(i,m) = tltrleaf_t(i,m)+tltrleafrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrstem_t(i,m) = tltrstem_t(i,m)+tltrstemrow(i,m,j)*fcancmxrow(i,m,j)
-                    tltrroot_t(i,m) = tltrroot_t(i,m)+tltrrootrow(i,m,j)*fcancmxrow(i,m,j)
-                    veghght_t(i,m)  = veghght_t(i,m)+veghghtrow(i,m,j)*fcancmxrow(i,m,j)
-                    rootdpth_t(i,m) = rootdpth_t(i,m)+rootdpthrow(i,m,j)*fcancmxrow(i,m,j)
-                    roottemp_t(i,m) = roottemp_t(i,m)+roottemprow(i,m,j)*fcancmxrow(i,m,j)
-                    slai_t(i,m)     = slai_t(i,m)+slairow(i,m,j)*fcancmxrow(i,m,j)
-                    afrleaf_t(i,m)  = afrleaf_t(i,m)+afrleafrow(i,m,j)*fcancmxrow(i,m,j)
-                    afrstem_t(i,m)  = afrstem_t(i,m)+afrstemrow(i,m,j)*fcancmxrow(i,m,j)
-                    afrroot_t(i,m)  = afrroot_t(i,m)+afrrootrow(i,m,j)*fcancmxrow(i,m,j)
-                    ailcg_t(i,m)    = ailcg_t(i,m)+ailcgrow(i,m,j)*fcancmxrow(i,m,j)
-                    ailcb_t(i,m)    = ailcb_t(i,m)+ailcbrow(i,m,j)*fcancmxrow(i,m,j)
-                    gleafmas_t(i,m) = gleafmas_t(i,m) + gleafmasrow(i,m,j)*fcancmxrow(i,m,j)
-                    bleafmas_t(i,m) = bleafmas_t(i,m) + bleafmasrow(i,m,j)*fcancmxrow(i,m,j)
-                    stemmass_t(i,m) = stemmass_t(i,m) + stemmassrow(i,m,j)*fcancmxrow(i,m,j)
-                    rootmass_t(i,m) = rootmass_t(i,m) + rootmassrow(i,m,j)*fcancmxrow(i,m,j)
-                    litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,j)*fcancmxrow(i,m,j)
-                    soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,j)*fcancmxrow(i,m,j)
-                    emit_co2_t(i,m) = emit_co2_t(i,m) + emit_co2row(i,m,j)*fcancmxrow(i,m,j)
-                    smfuncveg_t(i,m)= smfuncveg_t(i,m)+ smfuncvegrow(i,m,j)*fcancmxrow(i,m,j)
+                    barefrac           = barefrac - fcancmxrow(i,m,j)
+                    leaflitr_t(i,m)    = leaflitr_t(i,m)+ leaflitrrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrleaf_t(i,m)    = tltrleaf_t(i,m)+ tltrleafrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrstem_t(i,m)    = tltrstem_t(i,m)+ tltrstemrow(i,m,j)*fcancmxrow(i,m,j)
+                    tltrroot_t(i,m)    = tltrroot_t(i,m)+ tltrrootrow(i,m,j)*fcancmxrow(i,m,j)
+                    veghght_t(i,m)     = veghght_t(i,m) + veghghtrow(i,m,j)*fcancmxrow(i,m,j)
+                    rootdpth_t(i,m)    = rootdpth_t(i,m)+ rootdpthrow(i,m,j)*fcancmxrow(i,m,j)
+                    roottemp_t(i,m)    = roottemp_t(i,m)+ roottemprow(i,m,j)*fcancmxrow(i,m,j)
+                    slai_t(i,m)        = slai_t(i,m)    + slairow(i,m,j)*fcancmxrow(i,m,j)
+                    afrleaf_t(i,m)     = afrleaf_t(i,m) + afrleafrow(i,m,j)*fcancmxrow(i,m,j)
+                    afrstem_t(i,m)     = afrstem_t(i,m) + afrstemrow(i,m,j)*fcancmxrow(i,m,j)
+                    afrroot_t(i,m)     = afrroot_t(i,m) + afrrootrow(i,m,j)*fcancmxrow(i,m,j)
+                    ailcg_t(i,m)       = ailcg_t(i,m)   + ailcgrow(i,m,j)*fcancmxrow(i,m,j)
+                    ailcb_t(i,m)       = ailcb_t(i,m)   + ailcbrow(i,m,j)*fcancmxrow(i,m,j)
+                    leafns2s_t(i,m)     = leafns2s_t(i,m)     + leafns2srow(i,m,j)  *fcancmxrow(i,m,j)
+                    stemns2s_t(i,m)     = stemns2s_t(i,m)     + stemns2srow(i,m,j)  *fcancmxrow(i,m,j)
+                    rootns2s_t(i,m)     = rootns2s_t(i,m)     + rootns2srow(i,m,j)  *fcancmxrow(i,m,j)
+                    re_alloc_s2l_t(i,m) = re_alloc_s2l_t(i,m) + re_alloc_s2lrow(i,m,j) *fcancmxrow(i,m,j)
+                    re_alloc_r2l_t(i,m) = re_alloc_r2l_t(i,m) + re_alloc_r2lrow(i,m,j) *fcancmxrow(i,m,j) 
+                    re_alloc_sr2l_t(i,m)= re_alloc_sr2l_t(i,m)+ re_alloc_sr2lrow(i,m,j)*fcancmxrow(i,m,j) 
+                    gleafmas_t(i,m)    = gleafmas_t(i,m)    + gleafmasrow(i,m,j)  *fcancmxrow(i,m,j)
+                    gleafmas_ns_t(i,m) = gleafmas_ns_t(i,m) + gleafmasnsrow(i,m,j)*fcancmxrow(i,m,j)
+                    gleafmas_s_t(i,m)  = gleafmas_s_t(i,m)  + gleafmassrow(i,m,j) *fcancmxrow(i,m,j)
+                    vgbiomas_t(i,m)    = vgbiomas_t(i,m)    + vgbiomas_vegrow(i,m,j)  *fcancmxrow(i,m,j)
+                    vgbiomas_ns_t(i,m) = vgbiomas_ns_t(i,m) + vgbiomasns_vegrow(i,m,j)*fcancmxrow(i,m,j)
+                    vgbiomas_s_t(i,m)  = vgbiomas_s_t(i,m)  + vgbiomass_vegrow(i,m,j) *fcancmxrow(i,m,j)
+                    bleafmas_t(i,m)    = bleafmas_t(i,m)    + bleafmasrow(i,m,j)*fcancmxrow(i,m,j)
+                    stemmass_t(i,m)    = stemmass_t(i,m)    + stemmassrow(i,m,j)*fcancmxrow(i,m,j)
+                    stemmass_ns_t(i,m) = stemmass_ns_t(i,m) + stemmassnsrow(i,m,j)*fcancmxrow(i,m,j)
+                    stemmass_s_t(i,m)  = stemmass_s_t(i,m)  + stemmasssrow(i,m,j) *fcancmxrow(i,m,j)
+                    rootmass_t(i,m)    = rootmass_t(i,m)    + rootmassrow(i,m,j)*fcancmxrow(i,m,j)
+                    rootmass_ns_t(i,m) = rootmass_ns_t(i,m) + rootmassnsrow(i,m,j)*fcancmxrow(i,m,j)
+                    rootmass_s_t(i,m)  = rootmass_s_t(i,m)  + rootmasssrow(i,m,j) *fcancmxrow(i,m,j)
+                    litrmass_t(i,m)    = litrmass_t(i,m)    + litrmassrow(i,m,j)*fcancmxrow(i,m,j)
+                    soilcmas_t(i,m)    = soilcmas_t(i,m)    + soilcmasrow(i,m,j)*fcancmxrow(i,m,j)
+                    emit_co2_t(i,m)    = emit_co2_t(i,m)    + emit_co2row(i,m,j)*fcancmxrow(i,m,j)
+                    smfuncveg_t(i,m)   = smfuncveg_t(i,m)   + smfuncvegrow(i,m,j)*fcancmxrow(i,m,j)
 
                     do k=1,ignd
-                        rmatctem_t(i,m,k)=rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
+                        rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
                     enddo
                 enddo !icc
 
@@ -2368,33 +2461,47 @@ contains
                 slai_g(i)     = slai_g(i)     + slai_t(i,m)*FAREROT(i,m)
                 ailcg_g(i)    = ailcg_g(i)    + ailcg_t(i,m)*FAREROT(i,m)
                 ailcb_g(i)    = ailcb_g(i)    + ailcb_t(i,m)*FAREROT(i,m)
-                vgbiomas_g(i) = vgbiomas_g(i) + vgbiomasrow(i,m)*FAREROT(i,m)
-                veghght_g(i)  = veghght_g(i)  + veghght_t(i,m)*FAREROT(i,m)
-                gavgltms_g(i) = gavgltms_g(i) + gavgltmsrow(i,m)*FAREROT(i,m)
-                gavgscms_g(i) = gavgscms_g(i) + gavgscmsrow(i,m)*FAREROT(i,m)
-                totcmass_g(i) = vgbiomas_g(i) + gavgltms_g(i) + gavgscms_g(i)
-                gleafmas_g(i) = gleafmas_g(i) + gleafmas_t(i,m)*FAREROT(i,m)
-                bleafmas_g(i) = bleafmas_g(i) + bleafmas_t(i,m)*FAREROT(i,m)
-                stemmass_g(i) = stemmass_g(i) + stemmass_t(i,m)*FAREROT(i,m)
-                rootmass_g(i) = rootmass_g(i) + rootmass_t(i,m)*FAREROT(i,m)
-                rootdpth_g(i) = rootdpth_g(i) + rootdpth_t(i,m)*FAREROT(i,m)
-                roottemp_g(i) = roottemp_g(i) + roottemp_t(i,m)*FAREROT(i,m)
-                litrmass_g(i) = litrmass_g(i) + litrmass_t(i,m)*FAREROT(i,m)
-                soilcmas_g(i) = soilcmas_g(i) + soilcmas_t(i,m)*FAREROT(i,m)
-                burnfrac_g(i) = burnfrac_g(i) + burnfracrow(i,m)*FAREROT(i,m)
-                smfuncveg_g(i)= smfuncveg_g(i)+ smfuncveg_t(i,m)*FAREROT(i,m)
-                lucemcom_g(i) = lucemcom_g(i) + lucemcomrow(i,m)*FAREROT(i,m)
-                lucltrin_g(i) = lucltrin_g(i) + lucltrinrow(i,m)*FAREROT(i,m)
-                lucsocin_g(i) = lucsocin_g(i) + lucsocinrow(i,m)*FAREROT(i,m)
-                ch4wet1_g(i)  = ch4wet1_g(i)  + ch4wet1row(i,m)*farerot(i,m)
-                ch4wet2_g(i)  = ch4wet2_g(i)  + ch4wet2row(i,m)*farerot(i,m)
-                wetfdyn_g(i)  = wetfdyn_g(i)  + wetfdynrow(i,m)*farerot(i,m)
-                ch4dyn1_g(i)  = ch4dyn1_g(i)  + ch4dyn1row(i,m)*farerot(i,m)
-                ch4dyn2_g(i)  = ch4dyn2_g(i)  + ch4dyn2row(i,m)*farerot(i,m)
-                ch4soills_g(i)= ch4soills_g(i)+ ch4soillsrow(i,m)*farerot(i,m)
-                emit_co2_g(i) = emit_co2_g(i) + emit_co2_t(i,m)*FAREROT(i,m)
-                !nppmoss_g(i) = nppmoss_g(i)  + nppmossrow(i,m)*FAREROT(i,m)
-                !armoss_g(i)  = armoss_g(i)   + armossrow(i,m)*FAREROT(i,m)
+                vgbiomas_g(i)    = vgbiomas_g(i)     + vgbiomasrow(i,m)*FAREROT(i,m)
+                vgbiomas_ns_g(i) = vgbiomas_ns_g(i)  + vgbiomasnsrow(i,m)*FAREROT(i,m)
+                vgbiomas_s_g(i)  = vgbiomas_s_g(i)   + vgbiomassrow(i,m)*FAREROT(i,m)
+                veghght_g(i)     = veghght_g(i)      + veghght_t(i,m)*FAREROT(i,m)
+                gavgltms_g(i)    = gavgltms_g(i)     + gavgltmsrow(i,m)*FAREROT(i,m)
+                gavgscms_g(i)    = gavgscms_g(i)     + gavgscmsrow(i,m)*FAREROT(i,m)
+                totcmass_g(i)    = vgbiomas_g(i)     + gavgltms_g(i) + gavgscms_g(i)
+                leafns2s_g(i)     = leafns2s_g(i)     + leafns2s_t(i,m)   *FAREROT(i,m)
+                stemns2s_g(i)     = stemns2s_g(i)     + stemns2s_t(i,m)   *FAREROT(i,m)
+                rootns2s_g(i)     = rootns2s_g(i)     + rootns2s_t(i,m)   *FAREROT(i,m)
+                re_alloc_s2l_g(i) = re_alloc_s2l_g(i) + re_alloc_s2l_t(i,m) *FAREROT(i,m)
+                re_alloc_r2l_g(i) = re_alloc_r2l_g(i) + re_alloc_r2l_t(i,m) *FAREROT(i,m)
+                re_alloc_sr2l_g(i)= re_alloc_sr2l_g(i)+ re_alloc_sr2l_t(i,m)*FAREROT(i,m)
+                gleafmas_g(i)    = gleafmas_g(i)     + gleafmas_t(i,m)*FAREROT(i,m)
+                gleafmas_ns_g(i) = gleafmas_ns_g(i)  + gleafmas_ns_t(i,m)*FAREROT(i,m)
+                gleafmas_s_g(i)  = gleafmas_s_g(i)   + gleafmas_s_t(i,m) *FAREROT(i,m)
+                bleafmas_g(i)    = bleafmas_g(i)     + bleafmas_t(i,m)*FAREROT(i,m)
+                stemmass_g(i)    = stemmass_g(i)     + stemmass_t(i,m)*FAREROT(i,m)
+                stemmass_ns_g(i) = stemmass_ns_g(i)  + stemmass_ns_t(i,m)*FAREROT(i,m)
+                stemmass_s_g(i)  = stemmass_s_g(i)   + stemmass_s_t(i,m)*FAREROT(i,m)
+                rootmass_g(i)    = rootmass_g(i)     + rootmass_t(i,m)*FAREROT(i,m)
+                rootmass_ns_g(i) = rootmass_ns_g(i)  + rootmass_ns_t(i,m)*FAREROT(i,m)
+                rootmass_s_g(i)  = rootmass_s_g(i)   + rootmass_s_t(i,m)*FAREROT(i,m)
+                rootdpth_g(i)    = rootdpth_g(i) + rootdpth_t(i,m)*FAREROT(i,m)
+                roottemp_g(i)    = roottemp_g(i) + roottemp_t(i,m)*FAREROT(i,m)
+                litrmass_g(i)    = litrmass_g(i) + litrmass_t(i,m)*FAREROT(i,m)
+                soilcmas_g(i)    = soilcmas_g(i) + soilcmas_t(i,m)*FAREROT(i,m)
+                burnfrac_g(i)    = burnfrac_g(i) + burnfracrow(i,m)*FAREROT(i,m)
+                smfuncveg_g(i)   = smfuncveg_g(i)+ smfuncveg_t(i,m)*FAREROT(i,m)
+                lucemcom_g(i)    = lucemcom_g(i) + lucemcomrow(i,m)*FAREROT(i,m)
+                lucltrin_g(i)    = lucltrin_g(i) + lucltrinrow(i,m)*FAREROT(i,m)
+                lucsocin_g(i)    = lucsocin_g(i) + lucsocinrow(i,m)*FAREROT(i,m)
+                ch4wet1_g(i)     = ch4wet1_g(i)  + ch4wet1row(i,m)*farerot(i,m)
+                ch4wet2_g(i)     = ch4wet2_g(i)  + ch4wet2row(i,m)*farerot(i,m)
+                wetfdyn_g(i)     = wetfdyn_g(i)  + wetfdynrow(i,m)*farerot(i,m)
+                ch4dyn1_g(i)     = ch4dyn1_g(i)  + ch4dyn1row(i,m)*farerot(i,m)
+                ch4dyn2_g(i)     = ch4dyn2_g(i)  + ch4dyn2row(i,m)*farerot(i,m)
+                ch4soills_g(i)   = ch4soills_g(i)+ ch4soillsrow(i,m)*farerot(i,m)
+                emit_co2_g(i)    = emit_co2_g(i) + emit_co2_t(i,m)*FAREROT(i,m)
+                !nppmoss_g(i)    = nppmoss_g(i)  + nppmossrow(i,m)*FAREROT(i,m)
+                !armoss_g(i)     = armoss_g(i)   + armossrow(i,m)*FAREROT(i,m)
 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -2412,48 +2519,73 @@ contains
         !>Write grid average values
 
         call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_d_g' ,timeStamp,'gpp', [gpp_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_d_g' ,timeStamp,'leafns2s', [leafns2s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_d_g' ,timeStamp,'stemns2s', [stemns2s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_d_g' ,timeStamp,'rootns2s', [rootns2s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_d_g' ,timeStamp,'realloc_s2l', [re_alloc_s2l_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_d_g' ,timeStamp,'realloc_r2l', [re_alloc_r2l_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_d_g' ,timeStamp,'realloc_sr2l', [re_alloc_sr2l_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_d_g' ,timeStamp,'npp', [npp_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_d_g' ,timeStamp,'nep', [nep_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_d_g' ,timeStamp,'nbp', [nbp_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_d_g' ,timeStamp,'ra', [autores_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_d_g' ,timeStamp,'rh', [hetrores_g(i)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_g' ,timeStamp,'lai', [ailcg_g(i)])
-
-    !         hetrores_g(i),
-    !litres_g(i),
-    !socres_g(i), &
-    !         (dstcemls_g(i)+dstcemls3_g(i)), &
-    !         litrfall_g(i),
-    !humiftrs_g(i),' GRDAV'
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_d_g',timeStamp,'cLeaf',[gleafmas_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_d_g',timeStamp,'cLeaf_ns',[gleafmas_ns_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_d_g',timeStamp,'cLeaf_s',[gleafmas_s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d_g',timeStamp,'cStem',[stemmass_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_d_g',timeStamp,'cStem_ns',[stemmass_ns_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_d_g',timeStamp,'cStem_s',[stemmass_s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d_g',timeStamp,'cRoot',[rootmass_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_d_g',timeStamp,'cRoot_ns',[rootmass_ns_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_d_g',timeStamp,'cRoot_s',[rootmass_s_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_g',timeStamp,'lai',[ailcg_g(i)])
 
         if (doperpftoutput) then
-
-    !                     !>File: .CT01D
-    !                     write(72,8200)iday,realyr,gppvegrow(i,m,j),nppvegrow(i,m,j), &
-    !                     nepvegrow(i,m,j),nbpvegrow(i,m,j),autoresvegrow(i,m,j), &
-    !                     hetroresvegrow(i,m,j),litresvegrow(i,m,j),soilcresvegrow(i,m,j), &
-    !                     (dstcemlsrow(i,m)+dstcemls3row(i,m)), &   ! FLAG at present dstcemls are only per tile values
-    !                     litrfallrow(i,m),humiftrsrow(i,m), & ! same with litrfall and humiftrs.
-    !                     ' TILE ',m,' PFT ',j,' FRAC ',fcancmxrow(i,m,j)
-    !                 !>File: .CT01D
-    !                 write(72,8200)iday,realyr,0.0,0.0, &
-    !                 nepvegrow(i,m,iccp1),nbpvegrow(i,m,iccp1),0.0, &
-    !                 hetroresvegrow(i,m,iccp1),litresvegrow(i,m,iccp1),soilcresvegrow(i,m,iccp1), &
-    !                 (dstcemlsrow(i,m)+dstcemls3row(i,m)), &   ! FLAG at present dstcemls are only per tile values
-    !                 litrfallrow(i,m),humiftrsrow(i,m), & ! same with litrfall and humiftrs.
-    !                 ' TILE ',m,' PFT ',iccp1,' FRAC ',barefrac
-
+!           do m=1,nmtest
+            if (nmtest > 1) then
+                print*,'Per PFT and per tile outputs together not implemented yet'
+            else
+                m = 1
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_d',timeStamp,'cLeaf',[gleafmasrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_ns_d',timeStamp,'cLeaf_ns',[gleafmasnsrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_s_d',timeStamp,'cLeaf_s',[gleafmassrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_ns_d',timeStamp,'cStem_ns',[stemmassnsrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_s_d',timeStamp,'cStem_s',[stemmasssrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_ns_d',timeStamp,'cRoot_ns',[rootmassnsrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_s_d',timeStamp,'cRoot_s',[rootmasssrow(i,m,:)])   
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_d',timeStamp,'leafns2s',[leafns2srow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_d',timeStamp,'stemns2s',[stemns2srow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_d',timeStamp,'rootns2s',[rootns2srow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_d',timeStamp,'realloc_s2l',[re_alloc_s2lrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_d',timeStamp,'realloc_r2l',[re_alloc_r2lrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_d',timeStamp,'realloc_sr2l',[re_alloc_sr2lrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
+            endif
+!           enddo 
         end if
 
         if (dopertileoutput) then
-    !                 !>File: .CT01D
-    !                 write(72,8200)iday,realyr,gpprow(i,m),npprow(i,m), &
-    !                 neprow(i,m),nbprow(i,m),autoresrow(i,m), &
-    !                 hetroresrow(i,m),litresrow(i,m),socresrow(i,m), &
-    !                 (dstcemlsrow(i,m)+dstcemls3row(i,m)), &
-    !                 litrfallrow(i,m),humiftrsrow(i,m), &
-    !                 ' TILE ',m,' OF ',nmtest,' TFRAC ',FAREROT(i,m)
-
+            if (nmtest > 1) then        
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_d_t',timeStamp,'cLeaf',[gleafmas_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_d_t',timeStamp,'cLeaf_ns',[gleafmas_ns_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_d_t',timeStamp,'cLeaf_s',[gleafmas_s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d_t',timeStamp,'cStem',[stemmass_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_d_t',timeStamp,'cStem_ns',[stemmass_ns_T(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_d_t',timeStamp,'cStem_s',[stemmass_s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d_t',timeStamp,'cRoot',[rootmass_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_d_t',timeStamp,'cRoot_ns',[rootmass_ns_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_d_t',timeStamp,'cRoot_s',[rootmass_s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_t',timeStamp,'leafns2s',[leafns2s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_t',timeStamp,'stemns2s',[stemns2s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_t',timeStamp,'rootns2s',[rootns2s_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_t',timeStamp,'realloc_s2l',[re_alloc_s2l_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_t',timeStamp,'realloc_r2l',[re_alloc_r2l_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_t',timeStamp,'realloc_sr2l',[re_alloc_sr2l_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_t',timeStamp,'lai',[ailcg_t(i,:)])
+            endif
         end if
 
 
@@ -2688,15 +2820,21 @@ contains
         ! Deallocate the grid average and tile average structures
         deallocate(gpp_g,npp_g ,nbp_g       ,socres_g   ,autores_g  ,litres_g       ,dstcemls3_g ,litrfall_g ,rmatctem_g, &
                    rml_g,rms_g ,rg_g        ,leaflitr_g ,tltrstem_g ,tltrroot_g     ,nep_g       ,hetrores_g ,dstcemls_g, &
-                   humiftrs_g  ,rmr_g       ,tltrleaf_g ,gavgltms_g ,vgbiomas_g     ,gavglai_g   ,gavgscms_g ,gleafmas_g, &
+                   humiftrs_g  ,rmr_g       ,tltrleaf_g ,gavgltms_g ,vgbiomas_g     ,gavgscms_g ,gleafmas_g, &
                    bleafmas_g  ,stemmass_g  ,rootmass_g ,litrmass_g ,soilcmas_g     ,slai_g      ,ailcg_g    ,ailcb_g   , &
                    veghght_g   ,rootdpth_g  ,roottemp_g ,totcmass_g ,tcanoacc_out_g ,burnfrac_g  ,smfuncveg_g,lucemcom_g, &
                    lucltrin_g  ,lucsocin_g  ,emit_co2_g ,ch4wet1_g  ,ch4wet2_g      ,wetfdyn_g   ,ch4dyn1_g  ,ch4dyn2_g , &
-                   ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g)
+                   ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g,             &
+                   vgbiomas_ns_g, vgbiomas_s_g, gleafmas_ns_g ,gleafmas_s_g, stemmass_ns_g ,stemmass_s_g,                 &
+                   rootmass_ns_g, rootmass_s_g, leafns2s_g, stemns2s_g, rootns2s_g, re_alloc_s2l_g,re_alloc_r2l_g,        &
+                   re_alloc_sr2l_g)
 
-        deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t , &
-                   rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t ,&
-                   rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t)
+        deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
+                   rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
+                   rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t,              &
+                   vgbiomas_ns_t, vgbiomas_s_t, gleafmas_ns_t ,gleafmas_s_t, stemmass_ns_t ,stemmass_s_t,         &
+                   rootmass_ns_t, rootmass_s_t, leafns2s_t, stemns2s_t, rootns2s_t, re_alloc_s2l_t,re_alloc_r2l_t,&
+                   re_alloc_sr2l_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2742,13 +2880,28 @@ contains
 
         real, pointer, dimension(:,:,:) :: fcancmxrow
         real, pointer, dimension(:,:,:) :: laimaxg_mo
+        real, pointer, dimension(:,:,:) :: gleafmas_mo
+        real, pointer, dimension(:,:,:) :: gleafmasns_mo
+        real, pointer, dimension(:,:,:) :: gleafmass_mo
         real, pointer, dimension(:,:,:) :: stemmass_mo
+        real, pointer, dimension(:,:,:) :: stemmassns_mo
+        real, pointer, dimension(:,:,:) :: stemmasss_mo
         real, pointer, dimension(:,:,:) :: rootmass_mo
+        real, pointer, dimension(:,:,:) :: rootmassns_mo
+        real, pointer, dimension(:,:,:) :: rootmasss_mo
         real, pointer, dimension(:,:,:) :: litrfallveg_mo
         real, pointer, dimension(:,:,:) :: humiftrsveg_mo
         real, pointer, dimension(:,:,:) :: npp_mo
         real, pointer, dimension(:,:,:) :: gpp_mo
+        real, pointer, dimension(:,:,:) :: leafns2s_mo
+        real, pointer, dimension(:,:,:) :: stemns2s_mo
+        real, pointer, dimension(:,:,:) :: rootns2s_mo
+        real, pointer, dimension(:,:,:) :: re_alloc_s2l_mo
+        real, pointer, dimension(:,:,:) :: re_alloc_r2l_mo
+        real, pointer, dimension(:,:,:) :: re_alloc_sr2l_mo
         real, pointer, dimension(:,:,:) :: vgbiomas_mo
+        real, pointer, dimension(:,:,:) :: vgbiomasns_mo
+        real, pointer, dimension(:,:,:) :: vgbiomass_mo
         real, pointer, dimension(:,:,:) :: autores_mo
         real, pointer, dimension(:,:,:) :: totcmass_mo
         real, pointer, dimension(:,:,:) :: litrmass_mo
@@ -2776,13 +2929,28 @@ contains
         real, pointer, dimension(:,:,:) :: smfuncveg_mo
 
         real, pointer, dimension(:,:) :: laimaxg_mo_t
+        real, pointer, dimension(:,:) :: gleafmas_mo_t
+        real, pointer, dimension(:,:) :: gleafmasns_mo_t
+        real, pointer, dimension(:,:) :: gleafmass_mo_t
         real, pointer, dimension(:,:) :: stemmass_mo_t
+        real, pointer, dimension(:,:) :: stemmassns_mo_t
+        real, pointer, dimension(:,:) :: stemmasss_mo_t
         real, pointer, dimension(:,:) :: rootmass_mo_t
+        real, pointer, dimension(:,:) :: rootmassns_mo_t
+        real, pointer, dimension(:,:) :: rootmasss_mo_t
         real, pointer, dimension(:,:) :: litrfall_mo_t
         real, pointer, dimension(:,:) :: humiftrs_mo_t
         real, pointer, dimension(:,:) :: npp_mo_t
         real, pointer, dimension(:,:) :: gpp_mo_t
+        real, pointer, dimension(:,:) :: leafns2s_mo_t
+        real, pointer, dimension(:,:) :: stemns2s_mo_t
+        real, pointer, dimension(:,:) :: rootns2s_mo_t
+        real, pointer, dimension(:,:) :: re_alloc_s2l_mo_t
+        real, pointer, dimension(:,:) :: re_alloc_r2l_mo_t
+        real, pointer, dimension(:,:) :: re_alloc_sr2l_mo_t
         real, pointer, dimension(:,:) :: vgbiomas_mo_t
+        real, pointer, dimension(:,:) :: vgbiomasns_mo_t
+        real, pointer, dimension(:,:) :: vgbiomass_mo_t
         real, pointer, dimension(:,:) :: autores_mo_t
         real, pointer, dimension(:,:) :: totcmass_mo_t
         real, pointer, dimension(:,:) :: litrmass_mo_t
@@ -2822,6 +2990,12 @@ contains
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
+        real, pointer, dimension(:,:,:) :: leafns2srow
+        real, pointer, dimension(:,:,:) :: stemns2srow
+        real, pointer, dimension(:,:,:) :: rootns2srow
+        real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
         real, pointer, dimension(:,:,:) :: nepvegrow
         real, pointer, dimension(:,:,:) :: nbpvegrow
         real, pointer, dimension(:,:,:) :: nppvegrow
@@ -2846,40 +3020,62 @@ contains
         real, pointer, dimension(:,:,:) :: emit_tcrow
         real, pointer, dimension(:,:,:) :: emit_ocrow
         real, pointer, dimension(:,:,:) :: emit_bcrow
-        real, pointer, dimension(:,:) :: burnfracrow
+        real, pointer, dimension(:,:)   :: burnfracrow
         real, pointer, dimension(:,:,:) :: burnvegfrow
         real, pointer, dimension(:,:,:) :: smfuncvegrow
         real, pointer, dimension(:,:,:) :: btermrow
-        real, pointer, dimension(:,:) :: ltermrow
+        real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
-        real, pointer, dimension(:,:) :: lucemcomrow
-        real, pointer, dimension(:,:) :: lucltrinrow
-        real, pointer, dimension(:,:) :: lucsocinrow
-        real, pointer, dimension(:,:) :: ch4wet1row
-        real, pointer, dimension(:,:) :: ch4wet2row
-        real, pointer, dimension(:,:) :: wetfdynrow
-        real, pointer, dimension(:,:) :: ch4dyn1row
-        real, pointer, dimension(:,:) :: ch4dyn2row
-        real, pointer, dimension(:,:) :: ch4soillsrow
+        real, pointer, dimension(:,:)   :: lucemcomrow
+        real, pointer, dimension(:,:)   :: lucltrinrow
+        real, pointer, dimension(:,:)   :: lucsocinrow
+        real, pointer, dimension(:,:)   :: ch4wet1row
+        real, pointer, dimension(:,:)   :: ch4wet2row
+        real, pointer, dimension(:,:)   :: wetfdynrow
+        real, pointer, dimension(:,:)   :: ch4dyn1row
+        real, pointer, dimension(:,:)   :: ch4dyn2row
+        real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
+        real, pointer, dimension(:,:,:) :: gleafmasrow
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow
+        real, pointer, dimension(:,:,:) :: gleafmassrow
         real, pointer, dimension(:,:,:) :: stemmassrow
+        real, pointer, dimension(:,:,:) :: stemmassnsrow
+        real, pointer, dimension(:,:,:) :: stemmasssrow
         real, pointer, dimension(:,:,:) :: rootmassrow
+        real, pointer, dimension(:,:,:) :: rootmassnsrow
+        real, pointer, dimension(:,:,:) :: rootmasssrow
         real, pointer, dimension(:,:,:) :: litrfallvegrow
         real, pointer, dimension(:,:,:) :: humiftrsvegrow
-        real, pointer, dimension(:,:) ::uvaccrow_m
-        real, pointer, dimension(:,:) ::vvaccrow_m
+        real, pointer, dimension(:,:)   :: uvaccrow_m
+        real, pointer, dimension(:,:)   :: vvaccrow_m
 
         real, pointer, dimension(:) :: laimaxg_mo_g
+        real, pointer, dimension(:) :: gleafmas_mo_g
+        real, pointer, dimension(:) :: gleafmasns_mo_g
+        real, pointer, dimension(:) :: gleafmass_mo_g
         real, pointer, dimension(:) :: stemmass_mo_g
+        real, pointer, dimension(:) :: stemmassns_mo_g
+        real, pointer, dimension(:) :: stemmasss_mo_g
         real, pointer, dimension(:) :: rootmass_mo_g
+        real, pointer, dimension(:) :: rootmassns_mo_g
+        real, pointer, dimension(:) :: rootmasss_mo_g
         real, pointer, dimension(:) :: litrmass_mo_g
         real, pointer, dimension(:) :: soilcmas_mo_g
         real, pointer, dimension(:) :: litrfall_mo_g
         real, pointer, dimension(:) :: humiftrs_mo_g
         real, pointer, dimension(:) :: npp_mo_g
         real, pointer, dimension(:) :: gpp_mo_g
+        real, pointer, dimension(:) :: leafns2s_mo_g
+        real, pointer, dimension(:) :: stemns2s_mo_g
+        real, pointer, dimension(:) :: rootns2s_mo_g
+        real, pointer, dimension(:) :: re_alloc_s2l_mo_g
+        real, pointer, dimension(:) :: re_alloc_r2l_mo_g
+        real, pointer, dimension(:) :: re_alloc_sr2l_mo_g
         real, pointer, dimension(:) :: nep_mo_g
         real, pointer, dimension(:) :: nbp_mo_g
         real, pointer, dimension(:) :: hetrores_mo_g
@@ -2887,6 +3083,8 @@ contains
         real, pointer, dimension(:) :: litres_mo_g
         real, pointer, dimension(:) :: soilcres_mo_g
         real, pointer, dimension(:) :: vgbiomas_mo_g
+        real, pointer, dimension(:) :: vgbiomasns_mo_g
+        real, pointer, dimension(:) :: vgbiomass_mo_g
         real, pointer, dimension(:) :: totcmass_mo_g
         real, pointer, dimension(:) :: emit_co2_mo_g
         real, pointer, dimension(:) :: emit_co_mo_g
@@ -2936,48 +3134,78 @@ contains
 
         pftexistrow           => vrot%pftexist
         fcancmxrow            => vrot%fcancmx
-        laimaxg_mo            =>ctem_mo%laimaxg_mo
-        stemmass_mo           =>ctem_mo%stemmass_mo
-        rootmass_mo           =>ctem_mo%rootmass_mo
-        litrfallveg_mo        =>ctem_mo%litrfallveg_mo
-        humiftrsveg_mo        =>ctem_mo%humiftrsveg_mo
-        npp_mo                =>ctem_mo%npp_mo
-        gpp_mo                =>ctem_mo%gpp_mo
-        vgbiomas_mo           =>ctem_mo%vgbiomas_mo
-        autores_mo            =>ctem_mo%autores_mo
-        totcmass_mo           =>ctem_mo%totcmass_mo
-        litrmass_mo           =>ctem_mo%litrmass_mo
-        soilcmas_mo           =>ctem_mo%soilcmas_mo
-        nep_mo                =>ctem_mo%nep_mo
-        litres_mo             =>ctem_mo%litres_mo
-        soilcres_mo           =>ctem_mo%soilcres_mo
-        hetrores_mo           =>ctem_mo%hetrores_mo
-        nbp_mo                =>ctem_mo%nbp_mo
-        emit_co2_mo           =>ctem_mo%emit_co2_mo
-        emit_co_mo            =>ctem_mo%emit_co_mo
-        emit_ch4_mo           =>ctem_mo%emit_ch4_mo
-        emit_nmhc_mo          =>ctem_mo%emit_nmhc_mo
-        emit_h2_mo            =>ctem_mo%emit_h2_mo
-        emit_nox_mo           =>ctem_mo%emit_nox_mo
-        emit_n2o_mo           =>ctem_mo%emit_n2o_mo
-        emit_pm25_mo          =>ctem_mo%emit_pm25_mo
-        emit_tpm_mo           =>ctem_mo%emit_tpm_mo
-        emit_tc_mo            =>ctem_mo%emit_tc_mo
-        emit_oc_mo            =>ctem_mo%emit_oc_mo
-        emit_bc_mo            =>ctem_mo%emit_bc_mo
-        bterm_mo              =>ctem_mo%bterm_mo
-        mterm_mo              =>ctem_mo%mterm_mo
-        burnfrac_mo           =>ctem_mo%burnfrac_mo
-        smfuncveg_mo          =>ctem_mo%smfuncveg_mo
+        laimaxg_mo            => ctem_mo%laimaxg_mo
+        gleafmas_mo           => ctem_mo%gleafmas_mo
+        gleafmasns_mo         => ctem_mo%gleafmasns_mo
+        gleafmass_mo          => ctem_mo%gleafmass_mo
+        stemmass_mo           => ctem_mo%stemmass_mo
+        stemmassns_mo         => ctem_mo%stemmassns_mo
+        stemmasss_mo          => ctem_mo%stemmasss_mo
+        rootmass_mo           => ctem_mo%rootmass_mo
+        rootmassns_mo         => ctem_mo%rootmassns_mo
+        rootmasss_mo          => ctem_mo%rootmasss_mo
+        litrfallveg_mo        => ctem_mo%litrfallveg_mo
+        humiftrsveg_mo        => ctem_mo%humiftrsveg_mo
+        npp_mo                => ctem_mo%npp_mo
+        gpp_mo                => ctem_mo%gpp_mo
+        leafns2s_mo           => ctem_mo%leafns2s_mo
+        stemns2s_mo           => ctem_mo%stemns2s_mo
+        rootns2s_mo           => ctem_mo%rootns2s_mo
+        re_alloc_s2l_mo       => ctem_mo%re_alloc_s2l_mo
+        re_alloc_r2l_mo       => ctem_mo%re_alloc_r2l_mo
+        re_alloc_sr2l_mo      => ctem_mo%re_alloc_sr2l_mo
+        vgbiomas_mo           => ctem_mo%vgbiomas_mo
+        vgbiomasns_mo         => ctem_mo%vgbiomasns_mo
+        vgbiomass_mo          => ctem_mo%vgbiomass_mo
+        autores_mo            => ctem_mo%autores_mo
+        totcmass_mo           => ctem_mo%totcmass_mo
+        litrmass_mo           => ctem_mo%litrmass_mo
+        soilcmas_mo           => ctem_mo%soilcmas_mo
+        nep_mo                => ctem_mo%nep_mo
+        litres_mo             => ctem_mo%litres_mo
+        soilcres_mo           => ctem_mo%soilcres_mo
+        hetrores_mo           => ctem_mo%hetrores_mo
+        nbp_mo                => ctem_mo%nbp_mo
+        emit_co2_mo           => ctem_mo%emit_co2_mo
+        emit_co_mo            => ctem_mo%emit_co_mo
+        emit_ch4_mo           => ctem_mo%emit_ch4_mo
+        emit_nmhc_mo          => ctem_mo%emit_nmhc_mo
+        emit_h2_mo            => ctem_mo%emit_h2_mo
+        emit_nox_mo           => ctem_mo%emit_nox_mo
+        emit_n2o_mo           => ctem_mo%emit_n2o_mo
+        emit_pm25_mo          => ctem_mo%emit_pm25_mo
+        emit_tpm_mo           => ctem_mo%emit_tpm_mo
+        emit_tc_mo            => ctem_mo%emit_tc_mo
+        emit_oc_mo            => ctem_mo%emit_oc_mo
+        emit_bc_mo            => ctem_mo%emit_bc_mo
+        bterm_mo              => ctem_mo%bterm_mo
+        mterm_mo              => ctem_mo%mterm_mo
+        burnfrac_mo           => ctem_mo%burnfrac_mo
+        smfuncveg_mo          => ctem_mo%smfuncveg_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
+        gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
+        gleafmasns_mo_t       =>ctem_tile_mo%gleafmasns_mo_t
+        gleafmass_mo_t        =>ctem_tile_mo%gleafmass_mo_t
         stemmass_mo_t         =>ctem_tile_mo%stemmass_mo_t
+        stemmassns_mo_t       =>ctem_tile_mo%stemmassns_mo_t
+        stemmasss_mo_t        =>ctem_tile_mo%stemmasss_mo_t
         rootmass_mo_t         =>ctem_tile_mo%rootmass_mo_t
+        rootmassns_mo_t       =>ctem_tile_mo%rootmassns_mo_t
+        rootmasss_mo_t        =>ctem_tile_mo%rootmasss_mo_t
         litrfall_mo_t         =>ctem_tile_mo%litrfall_mo_t
         humiftrs_mo_t         =>ctem_tile_mo%humiftrs_mo_t
         npp_mo_t              =>ctem_tile_mo%npp_mo_t
         gpp_mo_t              =>ctem_tile_mo%gpp_mo_t
+        leafns2s_mo_t         =>ctem_tile_mo%leafns2s_mo_t
+        stemns2s_mo_t         =>ctem_tile_mo%stemns2s_mo_t
+        rootns2s_mo_t         =>ctem_tile_mo%rootns2s_mo_t
+        re_alloc_s2l_mo_t     =>ctem_tile_mo%re_alloc_s2l_mo_t
+        re_alloc_r2l_mo_t     =>ctem_tile_mo%re_alloc_r2l_mo_t
+        re_alloc_sr2l_mo_t    =>ctem_tile_mo%re_alloc_sr2l_mo_t
         vgbiomas_mo_t         =>ctem_tile_mo%vgbiomas_mo_t
+        vgbiomasns_mo_t       =>ctem_tile_mo%vgbiomasns_mo_t
+        vgbiomass_mo_t        =>ctem_tile_mo%vgbiomass_mo_t
         autores_mo_t          =>ctem_tile_mo%autores_mo_t
         totcmass_mo_t         =>ctem_tile_mo%totcmass_mo_t
         litrmass_mo_t         =>ctem_tile_mo%litrmass_mo_t
@@ -3016,6 +3244,12 @@ contains
         wind_mo_t             =>ctem_tile_mo%wind_mo_t
 
         gppvegrow         => vrot%gppveg
+        leafns2srow       => vrot%leafns2s
+        stemns2srow       => vrot%stemns2s
+        rootns2srow       => vrot%rootns2s
+        re_alloc_s2lrow   => vrot%re_alloc_s2l
+        re_alloc_r2lrow   => vrot%re_alloc_r2l
+        re_alloc_sr2lrow  => vrot%re_alloc_sr2l
         nepvegrow         => vrot%nepveg
         nbpvegrow         => vrot%nbpveg
         nppvegrow         => vrot%nppveg
@@ -3058,22 +3292,44 @@ contains
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
         vgbiomas_vegrow   => vrot%vgbiomas_veg
+        vgbiomasns_vegrow => vrot%vgbiomasns_veg
+        vgbiomass_vegrow  => vrot%vgbiomass_veg
+        gleafmasrow       => vrot%gleafmas
+        gleafmasnsrow     => vrot%gleafmas_ns
+        gleafmassrow      => vrot%gleafmas_s
         stemmassrow       => vrot%stemmass
+        stemmassnsrow     => vrot%stemmass_ns
+        stemmasssrow      => vrot%stemmass_s
         rootmassrow       => vrot%rootmass
+        rootmassnsrow     => vrot%rootmass_ns
+        rootmasssrow      => vrot%rootmass_s
         uvaccrow_m        => vrot%uvaccrow_m
         vvaccrow_m        => vrot%vvaccrow_m
         litrfallvegrow    => vrot%litrfallveg
         humiftrsvegrow    => vrot%humiftrsveg
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
+        gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
+        gleafmasns_mo_g     =>ctem_grd_mo%gleafmasns_mo_g
+        gleafmass_mo_g      =>ctem_grd_mo%gleafmass_mo_g
         stemmass_mo_g       =>ctem_grd_mo%stemmass_mo_g
+        stemmassns_mo_g     =>ctem_grd_mo%stemmassns_mo_g
+        stemmasss_mo_g      =>ctem_grd_mo%stemmasss_mo_g
         rootmass_mo_g       =>ctem_grd_mo%rootmass_mo_g
+        rootmassns_mo_g     =>ctem_grd_mo%rootmassns_mo_g
+        rootmasss_mo_g      =>ctem_grd_mo%rootmasss_mo_g
         litrmass_mo_g       =>ctem_grd_mo%litrmass_mo_g
         soilcmas_mo_g       =>ctem_grd_mo%soilcmas_mo_g
         litrfall_mo_g       =>ctem_grd_mo%litrfall_mo_g
         humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g
         npp_mo_g            =>ctem_grd_mo%npp_mo_g
         gpp_mo_g            =>ctem_grd_mo%gpp_mo_g
+        leafns2s_mo_g       =>ctem_grd_mo%leafns2s_mo_g
+        stemns2s_mo_g       =>ctem_grd_mo%stemns2s_mo_g
+        rootns2s_mo_g       =>ctem_grd_mo%rootns2s_mo_g
+        re_alloc_s2l_mo_g   =>ctem_grd_mo%re_alloc_s2l_mo_g
+        re_alloc_r2l_mo_g   =>ctem_grd_mo%re_alloc_r2l_mo_g
+        re_alloc_sr2l_mo_g  =>ctem_grd_mo%re_alloc_sr2l_mo_g
         nep_mo_g            =>ctem_grd_mo%nep_mo_g
         nbp_mo_g            =>ctem_grd_mo%nbp_mo_g
         hetrores_mo_g       =>ctem_grd_mo%hetrores_mo_g
@@ -3081,6 +3337,8 @@ contains
         litres_mo_g         =>ctem_grd_mo%litres_mo_g
         soilcres_mo_g       =>ctem_grd_mo%soilcres_mo_g
         vgbiomas_mo_g       =>ctem_grd_mo%vgbiomas_mo_g
+        vgbiomasns_mo_g     =>ctem_grd_mo%vgbiomasns_mo_g
+        vgbiomass_mo_g      =>ctem_grd_mo%vgbiomass_mo_g
         totcmass_mo_g       =>ctem_grd_mo%totcmass_mo_g
         emit_co2_mo_g       =>ctem_grd_mo%emit_co2_mo_g
         emit_co_mo_g        =>ctem_grd_mo%emit_co_mo_g
@@ -3122,54 +3380,59 @@ contains
                     laimaxg_mo(i,m,j)=ailcgrow(i,m,j)
                 end if
 
-                npp_mo(i,m,j)=npp_mo(i,m,j)+nppvegrow(i,m,j)
-                gpp_mo(i,m,j)=gpp_mo(i,m,j)+gppvegrow(i,m,j)
-                nep_mo(i,m,j)=nep_mo(i,m,j)+nepvegrow(i,m,j)
-                nbp_mo(i,m,j)=nbp_mo(i,m,j)+nbpvegrow(i,m,j)
-                hetrores_mo(i,m,j)=hetrores_mo(i,m,j)+hetroresvegrow(i,m,j)
-                autores_mo(i,m,j) =autores_mo(i,m,j)+autoresvegrow(i,m,j)
-                litres_mo(i,m,j)  =litres_mo(i,m,j) +litresvegrow(i,m,j)
-                soilcres_mo(i,m,j) =soilcres_mo(i,m,j) +soilcresvegrow(i,m,j)
-                emit_co2_mo(i,m,j)=emit_co2_mo(i,m,j)+emit_co2row(i,m,j)
-                emit_co_mo(i,m,j) =emit_co_mo(i,m,j)+emit_corow(i,m,j)
-                emit_ch4_mo(i,m,j) =emit_ch4_mo(i,m,j)+emit_ch4row(i,m,j)
-                emit_nmhc_mo(i,m,j)=emit_nmhc_mo(i,m,j)+emit_nmhcrow(i,m,j)
-                emit_h2_mo(i,m,j) =emit_h2_mo(i,m,j)+emit_h2row(i,m,j)
-                emit_nox_mo(i,m,j) =emit_nox_mo(i,m,j)+emit_noxrow(i,m,j)
-                emit_n2o_mo(i,m,j) =emit_n2o_mo(i,m,j)+emit_n2orow(i,m,j)
-                emit_pm25_mo(i,m,j)=emit_pm25_mo(i,m,j)+emit_pm25row(i,m,j)
-                emit_tpm_mo(i,m,j) =emit_tpm_mo(i,m,j)+emit_tpmrow(i,m,j)
-                emit_tc_mo(i,m,j) =emit_tc_mo(i,m,j)+emit_tcrow(i,m,j)
-                emit_oc_mo(i,m,j) =emit_oc_mo(i,m,j)+emit_ocrow(i,m,j)
-                emit_bc_mo(i,m,j) =emit_bc_mo(i,m,j)+emit_bcrow(i,m,j)
-                bterm_mo(i,m,j) = bterm_mo(i,m,j) + btermrow(i,m,j)
-                mterm_mo(i,m,j) = mterm_mo(i,m,j) + mtermrow(i,m,j)
-                burnfrac_mo(i,m,j) =burnfrac_mo(i,m,j)+burnvegfrow(i,m,j)
-                smfuncveg_mo(i,m,j) =smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j)
-                litrfallveg_mo(i,m,j) = litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
-                humiftrsveg_mo(i,m,j) = humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
-
+                npp_mo(i,m,j)      = npp_mo(i,m,j)+nppvegrow(i,m,j)
+                gpp_mo(i,m,j)      = gpp_mo(i,m,j)+gppvegrow(i,m,j)
+                leafns2s_mo(i,m,j)     = leafns2s_mo(i,m,j)+leafns2srow(i,m,j)
+                stemns2s_mo(i,m,j)     = stemns2s_mo(i,m,j)+stemns2srow(i,m,j)
+                rootns2s_mo(i,m,j)     = rootns2s_mo(i,m,j)+rootns2srow(i,m,j)
+                re_alloc_s2l_mo(i,m,j) = re_alloc_s2l_mo(i,m,j)+re_alloc_s2lrow(i,m,j)
+                re_alloc_r2l_mo(i,m,j) = re_alloc_r2l_mo(i,m,j)+re_alloc_r2lrow(i,m,j)
+                re_alloc_sr2l_mo(i,m,j)= re_alloc_sr2l_mo(i,m,j)+re_alloc_sr2lrow(i,m,j)
+                nep_mo(i,m,j)      = nep_mo(i,m,j)+nepvegrow(i,m,j)
+                nbp_mo(i,m,j)      = nbp_mo(i,m,j)+nbpvegrow(i,m,j)
+                hetrores_mo(i,m,j) = hetrores_mo(i,m,j)+hetroresvegrow(i,m,j)
+                autores_mo(i,m,j)  = autores_mo(i,m,j)+autoresvegrow(i,m,j)
+                litres_mo(i,m,j)   = litres_mo(i,m,j) +litresvegrow(i,m,j)
+                soilcres_mo(i,m,j) = soilcres_mo(i,m,j) +soilcresvegrow(i,m,j)
+                emit_co2_mo(i,m,j) = emit_co2_mo(i,m,j)+emit_co2row(i,m,j)
+                emit_co_mo(i,m,j)  = emit_co_mo(i,m,j)+emit_corow(i,m,j)
+                emit_ch4_mo(i,m,j) = emit_ch4_mo(i,m,j)+emit_ch4row(i,m,j)
+                emit_nmhc_mo(i,m,j)= emit_nmhc_mo(i,m,j)+emit_nmhcrow(i,m,j)
+                emit_h2_mo(i,m,j)  = emit_h2_mo(i,m,j)+emit_h2row(i,m,j)
+                emit_nox_mo(i,m,j) = emit_nox_mo(i,m,j)+emit_noxrow(i,m,j)
+                emit_n2o_mo(i,m,j) = emit_n2o_mo(i,m,j)+emit_n2orow(i,m,j)
+                emit_pm25_mo(i,m,j)= emit_pm25_mo(i,m,j)+emit_pm25row(i,m,j)
+                emit_tpm_mo(i,m,j) = emit_tpm_mo(i,m,j)+emit_tpmrow(i,m,j)
+                emit_tc_mo(i,m,j)  = emit_tc_mo(i,m,j)+emit_tcrow(i,m,j)
+                emit_oc_mo(i,m,j)  = emit_oc_mo(i,m,j)+emit_ocrow(i,m,j)
+                emit_bc_mo(i,m,j)  = emit_bc_mo(i,m,j)+emit_bcrow(i,m,j)
+                bterm_mo(i,m,j)    = bterm_mo(i,m,j) + btermrow(i,m,j)
+                mterm_mo(i,m,j)    = mterm_mo(i,m,j) + mtermrow(i,m,j)
+                burnfrac_mo(i,m,j) = burnfrac_mo(i,m,j)+burnvegfrow(i,m,j)
+                smfuncveg_mo(i,m,j)= smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j)
+                litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
+                humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
             end do !j
 
             !> Also do the bare ground
-            nep_mo(i,m,iccp1)=nep_mo(i,m,iccp1)+nepvegrow(i,m,iccp1)
-            nbp_mo(i,m,iccp1)=nbp_mo(i,m,iccp1)+nbpvegrow(i,m,iccp1)
-            hetrores_mo(i,m,iccp1)=hetrores_mo(i,m,iccp1)+hetroresvegrow(i,m,iccp1)
-            litres_mo(i,m,iccp1)  =litres_mo(i,m,iccp1)+litresvegrow(i,m,iccp1)
-            soilcres_mo(i,m,iccp1) =soilcres_mo(i,m,iccp1) +soilcresvegrow(i,m,iccp1)
+            nep_mo(i,m,iccp1)     = nep_mo(i,m,iccp1)+nepvegrow(i,m,iccp1)
+            nbp_mo(i,m,iccp1)     = nbp_mo(i,m,iccp1)+nbpvegrow(i,m,iccp1)
+            hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1)+hetroresvegrow(i,m,iccp1)
+            litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)+litresvegrow(i,m,iccp1)
+            soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) +soilcresvegrow(i,m,iccp1)
 
             !> Accumulate monthly outputs at the per tile level.
-            luc_emc_mo_t(i,m) =luc_emc_mo_t(i,m)+lucemcomrow(i,m)
-            lucsocin_mo_t(i,m) =lucsocin_mo_t(i,m)+lucsocinrow(i,m)
-            lucltrin_mo_t(i,m) =lucltrin_mo_t(i,m)+lucltrinrow(i,m)
-            ch4wet1_mo_t(i,m) = ch4wet1_mo_t(i,m) + ch4wet1row(i,m)
-            ch4wet2_mo_t(i,m) = ch4wet2_mo_t(i,m) + ch4wet2row(i,m)
-            wetfdyn_mo_t(i,m) = wetfdyn_mo_t(i,m) + wetfdynrow(i,m)
-            ch4dyn1_mo_t(i,m) = ch4dyn1_mo_t(i,m) + ch4dyn1row(i,m)
-            ch4dyn2_mo_t(i,m) = ch4dyn2_mo_t(i,m) + ch4dyn2row(i,m)
+            luc_emc_mo_t(i,m)   = luc_emc_mo_t(i,m)+lucemcomrow(i,m)
+            lucsocin_mo_t(i,m)  = lucsocin_mo_t(i,m)+lucsocinrow(i,m)
+            lucltrin_mo_t(i,m)  = lucltrin_mo_t(i,m)+lucltrinrow(i,m)
+            ch4wet1_mo_t(i,m)   = ch4wet1_mo_t(i,m) + ch4wet1row(i,m)
+            ch4wet2_mo_t(i,m)   = ch4wet2_mo_t(i,m) + ch4wet2row(i,m)
+            wetfdyn_mo_t(i,m)   = wetfdyn_mo_t(i,m) + wetfdynrow(i,m)
+            ch4dyn1_mo_t(i,m)   = ch4dyn1_mo_t(i,m) + ch4dyn1row(i,m)
+            ch4dyn2_mo_t(i,m)   = ch4dyn2_mo_t(i,m) + ch4dyn2row(i,m)
             ch4soills_mo_t(i,m) = ch4soills_mo_t(i,m) + ch4soillsrow(i,m)
-            lterm_mo_t(i,m) = lterm_mo_t(i,m) + ltermrow(i,m)
-            !wind_mo_t(i,m) = wind_mo_t(i,m) + (sqrt(uvaccrow_m(i,m)**2.0 + vvaccrow_m(i,m)**2.0))*3.6 !>take mean wind speed and convert to km/h
+            lterm_mo_t(i,m)     = lterm_mo_t(i,m) + ltermrow(i,m)
+            !wind_mo_t(i,m)     = wind_mo_t(i,m) + (sqrt(uvaccrow_m(i,m)**2.0 + vvaccrow_m(i,m)**2.0))*3.6 !>take mean wind speed and convert to km/h
 
     863     continue ! m
 
@@ -3183,12 +3446,21 @@ contains
 
                     do 867 j=1,icc
 
-                        vgbiomas_mo(i,m,j)=vgbiomas_vegrow(i,m,j)
-                        litrmass_mo(i,m,j)=litrmassrow(i,m,j)
-                        soilcmas_mo(i,m,j)=soilcmasrow(i,m,j)
-                        stemmass_mo(i,m,j)=stemmassrow(i,m,j)
-                        rootmass_mo(i,m,j)=rootmassrow(i,m,j)
-                        totcmass_mo(i,m,j)=vgbiomas_vegrow(i,m,j) + litrmassrow(i,m,j) + soilcmasrow(i,m,j)
+                        vgbiomas_mo(i,m,j)  = vgbiomas_vegrow(i,m,j)
+                        vgbiomasns_mo(i,m,j)= vgbiomasns_vegrow(i,m,j)
+                        vgbiomass_mo(i,m,j) = vgbiomass_vegrow(i,m,j)
+                        litrmass_mo(i,m,j)  = litrmassrow(i,m,j)
+                        soilcmas_mo(i,m,j)  = soilcmasrow(i,m,j)
+                        gleafmas_mo(i,m,j)  = gleafmasrow(i,m,j)
+                        gleafmasns_mo(i,m,j)= gleafmasnsrow(i,m,j)
+                        gleafmass_mo(i,m,j) = gleafmassrow(i,m,j)
+                        stemmass_mo(i,m,j)  = stemmassrow(i,m,j)
+                        stemmassns_mo(i,m,j)= stemmassnsrow(i,m,j)
+                        stemmasss_mo(i,m,j) = stemmasssrow(i,m,j)
+                        rootmass_mo(i,m,j)  = rootmassrow(i,m,j)
+                        rootmassns_mo(i,m,j)= rootmassnsrow(i,m,j)
+                        rootmasss_mo(i,m,j) = rootmasssrow(i,m,j)
+                        totcmass_mo(i,m,j)  = vgbiomas_vegrow(i,m,j) + litrmassrow(i,m,j) + soilcmasrow(i,m,j)
 
     867                 continue
 
@@ -3201,13 +3473,22 @@ contains
 
                     !> Now find the per tile values:
                     do j=1,icc
-                        vgbiomas_mo_t(i,m)=vgbiomas_mo_t(i,m)+vgbiomas_mo(i,m,j)*fcancmxrow(i,m,j)
-                        litrmass_mo_t(i,m)=litrmass_mo_t(i,m)+litrmass_mo(i,m,j)*fcancmxrow(i,m,j)
-                        soilcmas_mo_t(i,m)=soilcmas_mo_t(i,m)+soilcmas_mo(i,m,j)*fcancmxrow(i,m,j)
-                        stemmass_mo_t(i,m)=stemmass_mo_t(i,m)+stemmass_mo(i,m,j)*fcancmxrow(i,m,j)
-                        rootmass_mo_t(i,m)=rootmass_mo_t(i,m)+rootmass_mo(i,m,j)*fcancmxrow(i,m,j)
-                        totcmass_mo_t(i,m)=totcmass_mo_t(i,m)+totcmass_mo(i,m,j)*fcancmxrow(i,m,j)
-                        barefrac=barefrac-fcancmxrow(i,m,j)
+                        vgbiomas_mo_t(i,m)  = vgbiomas_mo_t(i,m)   + vgbiomas_mo(i,m,j)*fcancmxrow(i,m,j)
+                        vgbiomasns_mo_t(i,m)= vgbiomasns_mo_t(i,m) + vgbiomasns_mo(i,m,j)*fcancmxrow(i,m,j)
+                        vgbiomass_mo_t(i,m) = vgbiomass_mo_t(i,m)  + vgbiomass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        litrmass_mo_t(i,m)  = litrmass_mo_t(i,m)   + litrmass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        soilcmas_mo_t(i,m)  = soilcmas_mo_t(i,m)   + soilcmas_mo(i,m,j)*fcancmxrow(i,m,j)
+                        gleafmas_mo_t(i,m)  = gleafmas_mo_t(i,m)   + gleafmas_mo(i,m,j)*fcancmxrow(i,m,j)
+                        gleafmasns_mo_t(i,m)= gleafmasns_mo_t(i,m) + gleafmasns_mo(i,m,j)*fcancmxrow(i,m,j)
+                        gleafmass_mo_t(i,m) = gleafmass_mo_t(i,m)  + gleafmass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        stemmass_mo_t(i,m)  = stemmass_mo_t(i,m)   + stemmass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        stemmassns_mo_t(i,m)= stemmassns_mo_t(i,m) + stemmassns_mo(i,m,j)*fcancmxrow(i,m,j)
+                        stemmasss_mo_t(i,m) = stemmasss_mo_t(i,m)  + stemmasss_mo(i,m,j)*fcancmxrow(i,m,j)
+                        rootmass_mo_t(i,m)  = rootmass_mo_t(i,m)   + rootmass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        rootmassns_mo_t(i,m)= rootmassns_mo_t(i,m) + rootmassns_mo(i,m,j)*fcancmxrow(i,m,j)
+                        rootmasss_mo_t(i,m) = rootmasss_mo_t(i,m)  + rootmasss_mo(i,m,j)*fcancmxrow(i,m,j)
+                        totcmass_mo_t(i,m)  = totcmass_mo_t(i,m)   + totcmass_mo(i,m,j)*fcancmxrow(i,m,j)
+                        barefrac            = barefrac-fcancmxrow(i,m,j)
                     end do
 
                     !>Also add in the bare fraction contributions.
@@ -3216,12 +3497,21 @@ contains
                     totcmass_mo_t(i,m)=totcmass_mo_t(i,m)+(litrmass_mo(i,m,iccp1)+soilcmas_mo(i,m,iccp1))*barefrac
 
                     !> Now find the gridcell level values:
-                    vgbiomas_mo_g(i)=vgbiomas_mo_g(i)+vgbiomas_mo_t(i,m)*FAREROT(i,m)
-                    litrmass_mo_g(i)=litrmass_mo_g(i)+litrmass_mo_t(i,m)*FAREROT(i,m)
-                    soilcmas_mo_g(i)=soilcmas_mo_g(i)+soilcmas_mo_t(i,m)*FAREROT(i,m)
-                    stemmass_mo_g(i)=stemmass_mo_g(i)+stemmass_mo_t(i,m)*FAREROT(i,m)
-                    rootmass_mo_g(i)=rootmass_mo_g(i)+rootmass_mo_t(i,m)*FAREROT(i,m)
-                    totcmass_mo_g(i)=totcmass_mo_g(i)+totcmass_mo_t(i,m)*FAREROT(i,m)
+                    vgbiomas_mo_g(i)  = vgbiomas_mo_g(i)  + vgbiomas_mo_t(i,m)*FAREROT(i,m)
+                    vgbiomasns_mo_g(i)= vgbiomasns_mo_g(i)+ vgbiomasns_mo_t(i,m)*FAREROT(i,m)
+                    vgbiomass_mo_g(i) = vgbiomass_mo_g(i) + vgbiomass_mo_t(i,m)*FAREROT(i,m)
+                    litrmass_mo_g(i)  = litrmass_mo_g(i)  + litrmass_mo_t(i,m)*FAREROT(i,m)
+                    soilcmas_mo_g(i)  = soilcmas_mo_g(i)  + soilcmas_mo_t(i,m)*FAREROT(i,m)
+                    gleafmas_mo_g(i)  = gleafmas_mo_g(i)  + gleafmas_mo_t(i,m)*FAREROT(i,m)
+                    gleafmasns_mo_g(i)= gleafmasns_mo_g(i)+ gleafmasns_mo_t(i,m)*FAREROT(i,m)
+                    gleafmass_mo_g(i) = gleafmass_mo_g(i) + gleafmass_mo_t(i,m)*FAREROT(i,m)
+                    stemmass_mo_g(i)  = stemmass_mo_g(i)  + stemmass_mo_t(i,m)*FAREROT(i,m)
+                    stemmassns_mo_g(i)= stemmassns_mo_g(i)+ stemmassns_mo_t(i,m)*FAREROT(i,m)
+                    stemmasss_mo_g(i) = stemmasss_mo_g(i) + stemmasss_mo_t(i,m)*FAREROT(i,m)
+                    rootmass_mo_g(i)  = rootmass_mo_g(i)  + rootmass_mo_t(i,m)*FAREROT(i,m)
+                    rootmassns_mo_g(i)= rootmassns_mo_g(i)+ rootmassns_mo_t(i,m)*FAREROT(i,m)
+                    rootmasss_mo_g(i) = rootmasss_mo_g(i) + rootmasss_mo_t(i,m)*FAREROT(i,m) 
+                    totcmass_mo_g(i)  = totcmass_mo_g(i)  + totcmass_mo_t(i,m)*FAREROT(i,m)
 
     866             continue  !nmtest loop.
 
@@ -3250,82 +3540,94 @@ contains
                     do j=1,icc
 
                         !> Find the monthly outputs at the per tile level from the outputs at the per PFT level
-                        npp_mo_t(i,m)=npp_mo_t(i,m)+npp_mo(i,m,j)*fcancmxrow(i,m,j)
-                        gpp_mo_t(i,m)=gpp_mo_t(i,m)+gpp_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nep_mo_t(i,m)=nep_mo_t(i,m)+nep_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nbp_mo_t(i,m)=nbp_mo_t(i,m)+nbp_mo(i,m,j)*fcancmxrow(i,m,j)
-                        hetrores_mo_t(i,m)=hetrores_mo_t(i,m)+hetrores_mo(i,m,j)*fcancmxrow(i,m,j)
-                        autores_mo_t(i,m) =autores_mo_t(i,m)+autores_mo(i,m,j)*fcancmxrow(i,m,j)
-                        litres_mo_t(i,m)  =litres_mo_t(i,m) +litres_mo(i,m,j)*fcancmxrow(i,m,j)
-                        soilcres_mo_t(i,m) =soilcres_mo_t(i,m) +soilcres_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_co2_mo_t(i,m)=emit_co2_mo_t(i,m)+emit_co2_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_co_mo_t(i,m) =emit_co_mo_t(i,m)+emit_co_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_ch4_mo_t(i,m) =emit_ch4_mo_t(i,m)+emit_ch4_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_nmhc_mo_t(i,m)=emit_nmhc_mo_t(i,m)+emit_nmhc_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_h2_mo_t(i,m) =emit_h2_mo_t(i,m)+emit_h2_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_nox_mo_t(i,m) =emit_nox_mo_t(i,m)+emit_nox_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_n2o_mo_t(i,m) =emit_n2o_mo_t(i,m)+emit_n2o_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_pm25_mo_t(i,m)=emit_pm25_mo_t(i,m)+emit_pm25_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_tpm_mo_t(i,m) =emit_tpm_mo_t(i,m)+emit_tpm_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_tc_mo_t(i,m) =emit_tc_mo_t(i,m)+emit_tc_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_oc_mo_t(i,m) =emit_oc_mo_t(i,m)+emit_oc_mo(i,m,j)*fcancmxrow(i,m,j)
-                        emit_bc_mo_t(i,m) =emit_bc_mo_t(i,m)+emit_bc_mo(i,m,j)*fcancmxrow(i,m,j)
-                        bterm_mo_t(i,m) =bterm_mo_t(i,m)+bterm_mo(i,m,j)*fcancmxrow(i,m,j)
-                        mterm_mo_t(i,m) =mterm_mo_t(i,m)+mterm_mo(i,m,j)*fcancmxrow(i,m,j)
-                        smfuncveg_mo_t(i,m) =smfuncveg_mo_t(i,m)+smfuncveg_mo(i,m,j)*fcancmxrow(i,m,j)
-                        burnfrac_mo_t(i,m) =burnfrac_mo_t(i,m)+burnfrac_mo(i,m,j)*fcancmxrow(i,m,j)
-                        laimaxg_mo_t(i,m)=laimaxg_mo_t(i,m)+laimaxg_mo(i,m,j)*fcancmxrow(i,m,j)
-                        litrfall_mo_t(i,m)=litrfall_mo_t(i,m)+litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
-                        humiftrs_mo_t(i,m)=humiftrs_mo_t(i,m)+humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
-                        barefrac=barefrac-fcancmxrow(i,m,j)
+                        npp_mo_t(i,m)          = npp_mo_t(i,m)+ npp_mo(i,m,j)*fcancmxrow(i,m,j)
+                        gpp_mo_t(i,m)          = gpp_mo_t(i,m)+ gpp_mo(i,m,j)*fcancmxrow(i,m,j)
+                        leafns2s_mo_t(i,m)     = leafns2s_mo_t(i,m)+ leafns2s_mo(i,m,j)*fcancmxrow(i,m,j)
+                        stemns2s_mo_t(i,m)     = stemns2s_mo_t(i,m)+ stemns2s_mo(i,m,j)*fcancmxrow(i,m,j)
+                        rootns2s_mo_t(i,m)     = rootns2s_mo_t(i,m)+ rootns2s_mo(i,m,j)*fcancmxrow(i,m,j)
+                        re_alloc_s2l_mo_t(i,m) = re_alloc_s2l_mo_t(i,m) + re_alloc_s2l_mo(i,m,j)*fcancmxrow(i,m,j)
+                        re_alloc_r2l_mo_t(i,m) = re_alloc_r2l_mo_t(i,m) + re_alloc_r2l_mo(i,m,j)*fcancmxrow(i,m,j)
+                        re_alloc_sr2l_mo_t(i,m)= re_alloc_sr2l_mo_t(i,m)+ re_alloc_sr2l_mo(i,m,j)*fcancmxrow(i,m,j)
+                        nep_mo_t(i,m)          = nep_mo_t(i,m)+ nep_mo(i,m,j)*fcancmxrow(i,m,j)
+                        nbp_mo_t(i,m)          = nbp_mo_t(i,m)+ nbp_mo(i,m,j)*fcancmxrow(i,m,j)
+                        hetrores_mo_t(i,m)     = hetrores_mo_t(i,m)+ hetrores_mo(i,m,j)*fcancmxrow(i,m,j)
+                        autores_mo_t(i,m)      = autores_mo_t(i,m) + autores_mo(i,m,j)*fcancmxrow(i,m,j)
+                        litres_mo_t(i,m)       = litres_mo_t(i,m)  + litres_mo(i,m,j)*fcancmxrow(i,m,j)
+                        soilcres_mo_t(i,m)     = soilcres_mo_t(i,m)+ soilcres_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_co2_mo_t(i,m)     = emit_co2_mo_t(i,m)+ emit_co2_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_co_mo_t(i,m)      = emit_co_mo_t(i,m) + emit_co_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_ch4_mo_t(i,m)     = emit_ch4_mo_t(i,m)+ emit_ch4_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_nmhc_mo_t(i,m)    = emit_nmhc_mo_t(i,m)+ emit_nmhc_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_h2_mo_t(i,m)      = emit_h2_mo_t(i,m) + emit_h2_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_nox_mo_t(i,m)     = emit_nox_mo_t(i,m)+ emit_nox_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_n2o_mo_t(i,m)     = emit_n2o_mo_t(i,m)+ emit_n2o_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_pm25_mo_t(i,m)    = emit_pm25_mo_t(i,m)+emit_pm25_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_tpm_mo_t(i,m)     = emit_tpm_mo_t(i,m)+ emit_tpm_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_tc_mo_t(i,m)      = emit_tc_mo_t(i,m) + emit_tc_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_oc_mo_t(i,m)      = emit_oc_mo_t(i,m) + emit_oc_mo(i,m,j)*fcancmxrow(i,m,j)
+                        emit_bc_mo_t(i,m)      = emit_bc_mo_t(i,m) + emit_bc_mo(i,m,j)*fcancmxrow(i,m,j)
+                        bterm_mo_t(i,m)        = bterm_mo_t(i,m)   + bterm_mo(i,m,j)*fcancmxrow(i,m,j)
+                        mterm_mo_t(i,m)        = mterm_mo_t(i,m)   + mterm_mo(i,m,j)*fcancmxrow(i,m,j)
+                        smfuncveg_mo_t(i,m)    = smfuncveg_mo_t(i,m)+smfuncveg_mo(i,m,j)*fcancmxrow(i,m,j)
+                        burnfrac_mo_t(i,m)     = burnfrac_mo_t(i,m)+ burnfrac_mo(i,m,j)*fcancmxrow(i,m,j)
+                        laimaxg_mo_t(i,m)      = laimaxg_mo_t(i,m) + laimaxg_mo(i,m,j)*fcancmxrow(i,m,j)
+                        litrfall_mo_t(i,m)     = litrfall_mo_t(i,m)+ litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
+                        humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
+                        barefrac               = barefrac- fcancmxrow(i,m,j)
 
                     end do !j
 
-                    nep_mo_t(i,m)=nep_mo_t(i,m)+nep_mo(i,m,iccp1)*barefrac
-                    nbp_mo_t(i,m)=nbp_mo_t(i,m)+nbp_mo(i,m,iccp1)*barefrac
-                    hetrores_mo_t(i,m)=hetrores_mo_t(i,m)+hetrores_mo(i,m,iccp1)*barefrac
-                    litres_mo_t(i,m)  =litres_mo_t(i,m) +litres_mo(i,m,iccp1)*barefrac
-                    soilcres_mo_t(i,m)=soilcres_mo_t(i,m)+soilcres_mo(i,m,iccp1)*barefrac
-                    humiftrs_mo_t(i,m)=humiftrs_mo_t(i,m)+humiftrsveg_mo(i,m,iccp1)*barefrac
+                    nep_mo_t(i,m)     = nep_mo_t(i,m)     + nep_mo(i,m,iccp1)*barefrac
+                    nbp_mo_t(i,m)     = nbp_mo_t(i,m)     + nbp_mo(i,m,iccp1)*barefrac
+                    hetrores_mo_t(i,m)= hetrores_mo_t(i,m)+ hetrores_mo(i,m,iccp1)*barefrac
+                    litres_mo_t(i,m)  = litres_mo_t(i,m)  + litres_mo(i,m,iccp1)*barefrac
+                    soilcres_mo_t(i,m)= soilcres_mo_t(i,m)+ soilcres_mo(i,m,iccp1)*barefrac
+                    humiftrs_mo_t(i,m)= humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,iccp1)*barefrac
 
                     !> Find the monthly outputs at the per grid cell level from the outputs at the per tile level
-                    npp_mo_g(i)=npp_mo_g(i)+npp_mo_t(i,m)*FAREROT(i,m)
-                    gpp_mo_g(i)=gpp_mo_g(i)+gpp_mo_t(i,m)*FAREROT(i,m)
-                    nep_mo_g(i)=nep_mo_g(i)+nep_mo_t(i,m)*FAREROT(i,m)
-                    nbp_mo_g(i)=nbp_mo_g(i)+nbp_mo_t(i,m)*FAREROT(i,m)
-                    hetrores_mo_g(i)=hetrores_mo_g(i)+hetrores_mo_t(i,m)*FAREROT(i,m)
-                    autores_mo_g(i) =autores_mo_g(i) +autores_mo_t(i,m)*FAREROT(i,m)
-                    litres_mo_g(i)  =litres_mo_g(i) +litres_mo_t(i,m)*FAREROT(i,m)
-                    soilcres_mo_g(i) =soilcres_mo_g(i)+ soilcres_mo_t(i,m)*FAREROT(i,m)
-                    laimaxg_mo_g(i)=laimaxg_mo_g(i)+laimaxg_mo_t(i,m)*FAREROT(i,m)
-                    emit_co2_mo_g(i)=emit_co2_mo_g(i)+emit_co2_mo_t(i,m)*FAREROT(i,m)
-                    emit_co_mo_g(i) =emit_co_mo_g(i)+emit_co_mo_t(i,m)*FAREROT(i,m)
-                    emit_ch4_mo_g(i) =emit_ch4_mo_g(i)+emit_ch4_mo_t(i,m)*FAREROT(i,m)
-                    emit_nmhc_mo_g(i)=emit_nmhc_mo_g(i)+emit_nmhc_mo_t(i,m)*FAREROT(i,m)
-                    emit_h2_mo_g(i) =emit_h2_mo_g(i)+emit_h2_mo_t(i,m)*FAREROT(i,m)
-                    emit_nox_mo_g(i) =emit_nox_mo_g(i)+emit_nox_mo_t(i,m)*FAREROT(i,m)
-                    emit_n2o_mo_g(i) =emit_n2o_mo_g(i)+emit_n2o_mo_t(i,m)*FAREROT(i,m)
-                    emit_pm25_mo_g(i) =emit_pm25_mo_g(i)+emit_pm25_mo_t(i,m)*FAREROT(i,m)
-                    emit_tpm_mo_g(i) =emit_tpm_mo_g(i)+emit_tpm_mo_t(i,m)*FAREROT(i,m)
-                    emit_tc_mo_g(i) =emit_tc_mo_g(i)+emit_tc_mo_t(i,m)*FAREROT(i,m)
-                    emit_oc_mo_g(i) =emit_oc_mo_g(i)+emit_oc_mo_t(i,m)*FAREROT(i,m)
-                    emit_bc_mo_g(i) =emit_bc_mo_g(i)+emit_bc_mo_t(i,m)*FAREROT(i,m)
-                    burnfrac_mo_g(i)=burnfrac_mo_g(i)+burnfrac_mo_t(i,m)*FAREROT(i,m)
-                    luc_emc_mo_g(i) =luc_emc_mo_g(i)+luc_emc_mo_t(i,m)*FAREROT(i,m)
-                    lucsocin_mo_g(i) =lucsocin_mo_g(i)+lucsocin_mo_t(i,m)*FAREROT(i,m)
-                    lucltrin_mo_g(i) =lucltrin_mo_g(i)+lucltrin_mo_t(i,m)*FAREROT(i,m)
-                    ch4wet1_mo_g(i) = ch4wet1_mo_g(i) +ch4wet1_mo_t(i,m)*FAREROT(i,m)
-                    ch4wet2_mo_g(i) = ch4wet2_mo_g(i)+ch4wet2_mo_t(i,m)*FAREROT(i,m)
-                    wetfdyn_mo_g(i) = wetfdyn_mo_g(i)+wetfdyn_mo_t(i,m)*FAREROT(i,m)
-                    ch4dyn1_mo_g(i) = ch4dyn1_mo_g(i)+ch4dyn1_mo_t(i,m)*FAREROT(i,m)
-                    ch4dyn2_mo_g(i) = ch4dyn2_mo_g(i)+ch4dyn2_mo_t(i,m)*FAREROT(i,m)
-                    ch4soills_mo_g(i) = ch4soills_mo_g(i)+ch4soills_mo_t(i,m)*FAREROT(i,m)
-                    smfuncveg_mo_g(i)=smfuncveg_mo_g(i)+smfuncveg_mo_t(i,m)*FAREROT(i,m)
-                    bterm_mo_g(i) =bterm_mo_g(i)+bterm_mo_t(i,m)*FAREROT(i,m)
-                    lterm_mo_g(i) =lterm_mo_g(i)+lterm_mo_t(i,m)*FAREROT(i,m)
-                    mterm_mo_g(i) =mterm_mo_g(i)+mterm_mo_t(i,m)*FAREROT(i,m)
-                    litrfall_mo_g(i)=litrfall_mo_g(i)+litrfall_mo_t(i,m)*FAREROT(i,m)
-                    humiftrs_mo_g(i)=humiftrs_mo_g(i)+humiftrs_mo_t(i,m)*FAREROT(i,m)
+                    npp_mo_g(i)          = npp_mo_g(i)          + npp_mo_t(i,m)*FAREROT(i,m)
+                    gpp_mo_g(i)          = gpp_mo_g(i)          + gpp_mo_t(i,m)*FAREROT(i,m)
+                    leafns2s_mo_g(i)     = leafns2s_mo_g(i)     + leafns2s_mo_t(i,m)*FAREROT(i,m)
+                    stemns2s_mo_g(i)     = stemns2s_mo_g(i)     + stemns2s_mo_t(i,m)*FAREROT(i,m)
+                    rootns2s_mo_g(i)     = rootns2s_mo_g(i)     + rootns2s_mo_t(i,m)*FAREROT(i,m)
+                    re_alloc_s2l_mo_g(i) = re_alloc_s2l_mo_g(i) + re_alloc_s2l_mo_t(i,m)*FAREROT(i,m)
+                    re_alloc_r2l_mo_g(i) = re_alloc_r2l_mo_g(i) + re_alloc_r2l_mo_t(i,m)*FAREROT(i,m)
+                    re_alloc_sr2l_mo_g(i)= re_alloc_sr2l_mo_g(i)+ re_alloc_sr2l_mo_t(i,m)*FAREROT(i,m)
+                    nep_mo_g(i)          = nep_mo_g(i)+ nep_mo_t(i,m)*FAREROT(i,m)
+                    nbp_mo_g(i)          = nbp_mo_g(i)+ nbp_mo_t(i,m)*FAREROT(i,m)
+                    hetrores_mo_g(i)     = hetrores_mo_g(i) + hetrores_mo_t(i,m)*FAREROT(i,m)
+                    autores_mo_g(i)      = autores_mo_g(i)  + autores_mo_t(i,m)*FAREROT(i,m)
+                    litres_mo_g(i)       = litres_mo_g(i)   + litres_mo_t(i,m)*FAREROT(i,m)
+                    soilcres_mo_g(i)     = soilcres_mo_g(i) + soilcres_mo_t(i,m)*FAREROT(i,m)
+                    laimaxg_mo_g(i)      = laimaxg_mo_g(i)  + laimaxg_mo_t(i,m)*FAREROT(i,m)
+                    emit_co2_mo_g(i)     = emit_co2_mo_g(i) + emit_co2_mo_t(i,m)*FAREROT(i,m)
+                    emit_co_mo_g(i)      = emit_co_mo_g(i)  + emit_co_mo_t(i,m)*FAREROT(i,m)
+                    emit_ch4_mo_g(i)     = emit_ch4_mo_g(i) + emit_ch4_mo_t(i,m)*FAREROT(i,m)
+                    emit_nmhc_mo_g(i)    = emit_nmhc_mo_g(i)+ emit_nmhc_mo_t(i,m)*FAREROT(i,m)
+                    emit_h2_mo_g(i)      = emit_h2_mo_g(i)  + emit_h2_mo_t(i,m)*FAREROT(i,m)
+                    emit_nox_mo_g(i)     = emit_nox_mo_g(i) + emit_nox_mo_t(i,m)*FAREROT(i,m)
+                    emit_n2o_mo_g(i)     = emit_n2o_mo_g(i) + emit_n2o_mo_t(i,m)*FAREROT(i,m)
+                    emit_pm25_mo_g(i)    = emit_pm25_mo_g(i)+ emit_pm25_mo_t(i,m)*FAREROT(i,m)
+                    emit_tpm_mo_g(i)     = emit_tpm_mo_g(i) + emit_tpm_mo_t(i,m)*FAREROT(i,m)
+                    emit_tc_mo_g(i)      = emit_tc_mo_g(i)  + emit_tc_mo_t(i,m)*FAREROT(i,m)
+                    emit_oc_mo_g(i)      = emit_oc_mo_g(i)  + emit_oc_mo_t(i,m)*FAREROT(i,m)
+                    emit_bc_mo_g(i)      = emit_bc_mo_g(i)  + emit_bc_mo_t(i,m)*FAREROT(i,m)
+                    burnfrac_mo_g(i)     = burnfrac_mo_g(i) + burnfrac_mo_t(i,m)*FAREROT(i,m)
+                    luc_emc_mo_g(i)      = luc_emc_mo_g(i)  + luc_emc_mo_t(i,m)*FAREROT(i,m)
+                    lucsocin_mo_g(i)     = lucsocin_mo_g(i) + lucsocin_mo_t(i,m)*FAREROT(i,m)
+                    lucltrin_mo_g(i)     = lucltrin_mo_g(i) + lucltrin_mo_t(i,m)*FAREROT(i,m)
+                    ch4wet1_mo_g(i)      = ch4wet1_mo_g(i)  + ch4wet1_mo_t(i,m)*FAREROT(i,m)
+                    ch4wet2_mo_g(i)      = ch4wet2_mo_g(i)  + ch4wet2_mo_t(i,m)*FAREROT(i,m)
+                    wetfdyn_mo_g(i)      = wetfdyn_mo_g(i)  + wetfdyn_mo_t(i,m)*FAREROT(i,m)
+                    ch4dyn1_mo_g(i)      = ch4dyn1_mo_g(i)  + ch4dyn1_mo_t(i,m)*FAREROT(i,m)
+                    ch4dyn2_mo_g(i)      = ch4dyn2_mo_g(i)  + ch4dyn2_mo_t(i,m)*FAREROT(i,m)
+                    ch4soills_mo_g(i)    = ch4soills_mo_g(i)+ ch4soills_mo_t(i,m)*FAREROT(i,m)
+                    smfuncveg_mo_g(i)    = smfuncveg_mo_g(i)+ smfuncveg_mo_t(i,m)*FAREROT(i,m)
+                    bterm_mo_g(i)        = bterm_mo_g(i)    + bterm_mo_t(i,m)*FAREROT(i,m)
+                    lterm_mo_g(i)        = lterm_mo_g(i)    + lterm_mo_t(i,m)*FAREROT(i,m)
+                    mterm_mo_g(i)        = mterm_mo_g(i)    + mterm_mo_t(i,m)*FAREROT(i,m)
+                    litrfall_mo_g(i)     = litrfall_mo_g(i) + litrfall_mo_t(i,m)*FAREROT(i,m)
+                    humiftrs_mo_g(i)     = humiftrs_mo_g(i) + humiftrs_mo_t(i,m)*FAREROT(i,m)
 
     900             continue
 
@@ -3337,10 +3639,26 @@ contains
 
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_mo_g' ,timeStamp,'lai', [laimaxg_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_g',timeStamp,'cVeg',[vgbiomas_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_mo_g',timeStamp,'cLeaf',[gleafmas_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_mo_g',timeStamp,'cLeaf_ns',[gleafmasns_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_mo_g',timeStamp,'cLeaf_s',[gleafmass_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_mo_g',timeStamp,'cStem',[stemmass_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_mo_g',timeStamp,'cStem_ns',[stemmassns_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_mo_g',timeStamp,'cStem_s',[stemmasss_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_mo_g',timeStamp,'cRoot',[rootmass_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_mo_g',timeStamp,'cRoot_ns',[rootmassns_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_mo_g',timeStamp,'cRoot_s',[rootmasss_mo_g(i)])
+
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[litrmass_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[soilcmas_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_mo_g'     ,timeStamp,'npp',[npp_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_mo_g'     ,timeStamp,'gpp',[gpp_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_mo_g',timeStamp,'leafns2s',[leafns2s_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_mo_g',timeStamp,'stemns2s',[stemns2s_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_mo_g',timeStamp,'rootns2s',[rootns2s_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_mo_g',timeStamp,'realloc_s2l',[re_alloc_s2l_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_mo_g',timeStamp,'realloc_r2l',[re_alloc_r2l_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_mo_g',timeStamp,'realloc_sr2l',[re_alloc_sr2l_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_mo_g'     ,timeStamp,'nep',[nep_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_mo_g'     ,timeStamp,'nbp',[nbp_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_mo_g',timeStamp,'rh',[hetrores_mo_g(i)])
@@ -3389,10 +3707,26 @@ contains
                         m = 1
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_mo' ,timeStamp,'lai', [laimaxg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo',timeStamp,'cVeg',[vgbiomas_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_mo',timeStamp,'cLeaf',[gleafmas_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_mo',timeStamp,'cLeaf_ns',[gleafmasns_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_mo',timeStamp,'cLeaf_s',[gleafmass_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_mo',timeStamp,'cStem',[stemmass_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_mo',timeStamp,'cStem_ns',[stemmassns_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_mo',timeStamp,'cStem_s',[stemmasss_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_mo',timeStamp,'cRoot',[rootmass_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_mo',timeStamp,'cRoot_ns',[rootmassns_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_mo',timeStamp,'cRoot_s',[rootmasss_mo(i,m,:)])
+
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo',timeStamp,'cLitter',[litrmass_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo',timeStamp,'cSoil',[soilcmas_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_mo'     ,timeStamp,'npp',[npp_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_mo'     ,timeStamp,'gpp',[gpp_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_mo',timeStamp,'leafns2s',[leafns2s_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_mo',timeStamp,'stemns2s',[stemns2s_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_mo',timeStamp,'rootns2s',[rootns2s_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_mo' ,timeStamp,'realloc_s2l',[re_alloc_s2l_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_mo' ,timeStamp,'realloc_r2l',[re_alloc_r2l_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_mo',timeStamp,'realloc_sr2l',[re_alloc_sr2l_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_mo'     ,timeStamp,'nep',[nep_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_mo'     ,timeStamp,'nbp',[nbp_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_mo',timeStamp,'rh',[hetrores_mo(i,m,:)])
@@ -3415,10 +3749,25 @@ contains
                     if (nmtest > 1) then
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_mo_t' ,timeStamp,'lai', [laimaxg_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_t',timeStamp,'cVeg',[vgbiomas_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_mo_t',timeStamp,'cLeaf',[gleafmas_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_mo_t',timeStamp,'cLeaf_ns',[gleafmasns_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_mo_t',timeStamp,'cLeaf_s',[gleafmass_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_mo_t',timeStamp,'cStem',[stemmass_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_mo_t',timeStamp,'cStem_ns',[stemmassns_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_mo_t',timeStamp,'cStem_s',[stemmasss_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_mo_t',timeStamp,'cRoot',[rootmass_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_mo_t',timeStamp,'cRoot_ns',[rootmassns_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_mo_t',timeStamp,'cRoot_s',[rootmasss_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_t',timeStamp,'cLitter',[litrmass_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_t',timeStamp,'cSoil',[soilcmas_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_mo_t'     ,timeStamp,'npp',[npp_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_mo_t'     ,timeStamp,'gpp',[gpp_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_mo_t',timeStamp,'leafns2s',[leafns2s_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_mo_t',timeStamp,'stemns2s',[stemns2s_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_mo_t',timeStamp,'rootns2s',[rootns2s_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_mo_t' ,timeStamp,'realloc_s2l',[re_alloc_s2l_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_mo_t' ,timeStamp,'realloc_r2l',[re_alloc_r2l_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_mo_t',timeStamp,'realloc_sr2l',[re_alloc_sr2l_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_mo_t'     ,timeStamp,'nep',[nep_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_mo_t'     ,timeStamp,'nbp',[nbp_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_mo_t',timeStamp,'rh',[hetrores_mo_t(i,:)])
@@ -3464,10 +3813,10 @@ contains
     subroutine ctem_annual_aw(lonLocalIndex,latLocalIndex,iday,realyr,nltest,nmtest,lastDOY)
 
         use class_statevars, only : class_rot
-        use ctem_statevars,     only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
-                                        resetyearend
-        use ctem_params, only : icc,iccp1,seed
-        use outputManager, only : writeOutput1D,refyr
+        use ctem_statevars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
+                                    resetyearend
+        use ctem_params, only     : icc,iccp1,seed
+        use outputManager, only   : writeOutput1D,refyr
 
         implicit none
 
@@ -3490,11 +3839,26 @@ contains
         real, pointer, dimension(:,:) :: FAREROT !<Fractional coverage of mosaic tile on modelled area
 
         real, pointer, dimension(:,:,:) :: laimaxg_yr
+        real, pointer, dimension(:,:,:) :: gleafmas_yr
+        real, pointer, dimension(:,:,:) :: gleafmasns_yr
+        real, pointer, dimension(:,:,:) :: gleafmass_yr
         real, pointer, dimension(:,:,:) :: stemmass_yr
+        real, pointer, dimension(:,:,:) :: stemmassns_yr
+        real, pointer, dimension(:,:,:) :: stemmasss_yr
         real, pointer, dimension(:,:,:) :: rootmass_yr
+        real, pointer, dimension(:,:,:) :: rootmassns_yr
+        real, pointer, dimension(:,:,:) :: rootmasss_yr
         real, pointer, dimension(:,:,:) :: npp_yr
         real, pointer, dimension(:,:,:) :: gpp_yr
+        real, pointer, dimension(:,:,:) :: leafns2s_yr
+        real, pointer, dimension(:,:,:) :: stemns2s_yr
+        real, pointer, dimension(:,:,:) :: rootns2s_yr
+        real, pointer, dimension(:,:,:) :: re_alloc_s2l_yr
+        real, pointer, dimension(:,:,:) :: re_alloc_r2l_yr
+        real, pointer, dimension(:,:,:) :: re_alloc_sr2l_yr
         real, pointer, dimension(:,:,:) :: vgbiomas_yr
+        real, pointer, dimension(:,:,:) :: vgbiomasns_yr
+        real, pointer, dimension(:,:,:) :: vgbiomass_yr
         real, pointer, dimension(:,:,:) :: autores_yr
         real, pointer, dimension(:,:,:) :: totcmass_yr
         real, pointer, dimension(:,:,:) :: litrmass_yr
@@ -3523,11 +3887,26 @@ contains
         real, pointer, dimension(:,:,:) :: veghght_yr
 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
+        real, pointer, dimension(:,:) :: gleafmas_yr_t
+        real, pointer, dimension(:,:) :: gleafmasns_yr_t
+        real, pointer, dimension(:,:) :: gleafmass_yr_t
         real, pointer, dimension(:,:) :: stemmass_yr_t
+        real, pointer, dimension(:,:) :: stemmassns_yr_t
+        real, pointer, dimension(:,:) :: stemmasss_yr_t
         real, pointer, dimension(:,:) :: rootmass_yr_t
+        real, pointer, dimension(:,:) :: rootmassns_yr_t
+        real, pointer, dimension(:,:) :: rootmasss_yr_t
         real, pointer, dimension(:,:) :: npp_yr_t
         real, pointer, dimension(:,:) :: gpp_yr_t
+        real, pointer, dimension(:,:) :: leafns2s_yr_t
+        real, pointer, dimension(:,:) :: stemns2s_yr_t
+        real, pointer, dimension(:,:) :: rootns2s_yr_t
+        real, pointer, dimension(:,:) :: re_alloc_s2l_yr_t
+        real, pointer, dimension(:,:) :: re_alloc_r2l_yr_t
+        real, pointer, dimension(:,:) :: re_alloc_sr2l_yr_t
         real, pointer, dimension(:,:) :: vgbiomas_yr_t
+        real, pointer, dimension(:,:) :: vgbiomasns_yr_t
+        real, pointer, dimension(:,:) :: vgbiomass_yr_t
         real, pointer, dimension(:,:) :: autores_yr_t
         real, pointer, dimension(:,:) :: totcmass_yr_t
         real, pointer, dimension(:,:) :: litrmass_yr_t
@@ -3569,6 +3948,12 @@ contains
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
+        real, pointer, dimension(:,:,:) :: leafns2srow
+        real, pointer, dimension(:,:,:) :: stemns2srow
+        real, pointer, dimension(:,:,:) :: rootns2srow
+        real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+        real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
         real, pointer, dimension(:,:,:) :: nepvegrow
         real, pointer, dimension(:,:,:) :: nbpvegrow
         real, pointer, dimension(:,:,:) :: nppvegrow
@@ -3593,38 +3978,60 @@ contains
         real, pointer, dimension(:,:,:) :: emit_tcrow
         real, pointer, dimension(:,:,:) :: emit_ocrow
         real, pointer, dimension(:,:,:) :: emit_bcrow
-        real, pointer, dimension(:,:) :: burnfracrow
+        real, pointer, dimension(:,:)   :: burnfracrow
         real, pointer, dimension(:,:,:) :: burnvegfrow
         real, pointer, dimension(:,:,:) :: smfuncvegrow
         real, pointer, dimension(:,:,:) :: btermrow
-        real, pointer, dimension(:,:) :: ltermrow
+        real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
-        real, pointer, dimension(:,:) :: lucemcomrow
-        real, pointer, dimension(:,:) :: lucltrinrow
-        real, pointer, dimension(:,:) :: lucsocinrow
-        real, pointer, dimension(:,:) :: ch4wet1row
-        real, pointer, dimension(:,:) :: ch4wet2row
-        real, pointer, dimension(:,:) :: wetfdynrow
-        real, pointer, dimension(:,:) :: ch4dyn1row
-        real, pointer, dimension(:,:) :: ch4dyn2row
-        real, pointer, dimension(:,:) :: ch4soillsrow
+        real, pointer, dimension(:,:)   :: lucemcomrow
+        real, pointer, dimension(:,:)   :: lucltrinrow
+        real, pointer, dimension(:,:)   :: lucsocinrow
+        real, pointer, dimension(:,:)   :: ch4wet1row
+        real, pointer, dimension(:,:)   :: ch4wet2row
+        real, pointer, dimension(:,:)   :: wetfdynrow
+        real, pointer, dimension(:,:)   :: ch4dyn1row
+        real, pointer, dimension(:,:)   :: ch4dyn2row
+        real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+        real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
+        real, pointer, dimension(:,:,:) :: gleafmasrow
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow
+        real, pointer, dimension(:,:,:) :: gleafmassrow
         real, pointer, dimension(:,:,:) :: stemmassrow
+        real, pointer, dimension(:,:,:) :: stemmassnsrow
+        real, pointer, dimension(:,:,:) :: stemmasssrow
         real, pointer, dimension(:,:,:) :: rootmassrow
+        real, pointer, dimension(:,:,:) :: rootmassnsrow
+        real, pointer, dimension(:,:,:) :: rootmasssrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
         real, pointer, dimension(:,:,:) :: veghghtrow
 
         real, pointer, dimension(:,:) :: peatdeprow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
+        real, pointer, dimension(:) :: gleafmas_yr_g
+        real, pointer, dimension(:) :: gleafmasns_yr_g
+        real, pointer, dimension(:) :: gleafmass_yr_g
         real, pointer, dimension(:) :: stemmass_yr_g
+        real, pointer, dimension(:) :: stemmassns_yr_g
+        real, pointer, dimension(:) :: stemmasss_yr_g
         real, pointer, dimension(:) :: rootmass_yr_g
+        real, pointer, dimension(:) :: rootmassns_yr_g
+        real, pointer, dimension(:) :: rootmasss_yr_g
         real, pointer, dimension(:) :: litrmass_yr_g
         real, pointer, dimension(:) :: soilcmas_yr_g
         real, pointer, dimension(:) :: npp_yr_g
         real, pointer, dimension(:) :: gpp_yr_g
+        real, pointer, dimension(:) :: leafns2s_yr_g
+        real, pointer, dimension(:) :: stemns2s_yr_g
+        real, pointer, dimension(:) :: rootns2s_yr_g
+        real, pointer, dimension(:) :: re_alloc_s2l_yr_g
+        real, pointer, dimension(:) :: re_alloc_r2l_yr_g
+        real, pointer, dimension(:) :: re_alloc_sr2l_yr_g
         real, pointer, dimension(:) :: nep_yr_g
         real, pointer, dimension(:) :: nbp_yr_g
         real, pointer, dimension(:) :: hetrores_yr_g
@@ -3632,6 +4039,8 @@ contains
         real, pointer, dimension(:) :: litres_yr_g
         real, pointer, dimension(:) :: soilcres_yr_g
         real, pointer, dimension(:) :: vgbiomas_yr_g
+        real, pointer, dimension(:) :: vgbiomasns_yr_g
+        real, pointer, dimension(:) :: vgbiomass_yr_g
         real, pointer, dimension(:) :: totcmass_yr_g
         real, pointer, dimension(:) :: emit_co2_yr_g
         real, pointer, dimension(:) :: emit_co_yr_g
@@ -3680,11 +4089,26 @@ contains
         FAREROT => class_rot%FAREROT
 
         laimaxg_yr          =>ctem_yr%laimaxg_yr
+        gleafmas_yr         =>ctem_yr%gleafmas_yr
+        gleafmasns_yr       =>ctem_yr%gleafmasns_yr
+        gleafmass_yr        =>ctem_yr%gleafmass_yr
         stemmass_yr         =>ctem_yr%stemmass_yr
+        stemmassns_yr       =>ctem_yr%stemmassns_yr
+        stemmasss_yr        =>ctem_yr%stemmasss_yr
         rootmass_yr         =>ctem_yr%rootmass_yr
+        rootmassns_yr       =>ctem_yr%rootmassns_yr
+        rootmasss_yr        =>ctem_yr%rootmasss_yr
         npp_yr              =>ctem_yr%npp_yr
         gpp_yr              =>ctem_yr%gpp_yr
+        leafns2s_yr         =>ctem_yr%leafns2s_yr
+        stemns2s_yr         =>ctem_yr%stemns2s_yr
+        rootns2s_yr         =>ctem_yr%rootns2s_yr
+        re_alloc_s2l_yr     =>ctem_yr%re_alloc_s2l_yr
+        re_alloc_r2l_yr     =>ctem_yr%re_alloc_r2l_yr
+        re_alloc_sr2l_yr    =>ctem_yr%re_alloc_sr2l_yr
         vgbiomas_yr         =>ctem_yr%vgbiomas_yr
+        vgbiomasns_yr       =>ctem_yr%vgbiomasns_yr
+        vgbiomass_yr        =>ctem_yr%vgbiomass_yr
         autores_yr          =>ctem_yr%autores_yr
         totcmass_yr         =>ctem_yr%totcmass_yr
         litrmass_yr         =>ctem_yr%litrmass_yr
@@ -3712,53 +4136,74 @@ contains
         smfuncveg_yr        =>ctem_yr%smfuncveg_yr
         veghght_yr          =>ctem_yr%veghght_yr
 
-        laimaxg_yr_t          =>ctem_tile_yr%laimaxg_yr_t
-        stemmass_yr_t         =>ctem_tile_yr%stemmass_yr_t
-        rootmass_yr_t         =>ctem_tile_yr%rootmass_yr_t
-        npp_yr_t              =>ctem_tile_yr%npp_yr_t
-        gpp_yr_t              =>ctem_tile_yr%gpp_yr_t
-        vgbiomas_yr_t         =>ctem_tile_yr%vgbiomas_yr_t
-        autores_yr_t          =>ctem_tile_yr%autores_yr_t
-        totcmass_yr_t         =>ctem_tile_yr%totcmass_yr_t
-        litrmass_yr_t         =>ctem_tile_yr%litrmass_yr_t
-        soilcmas_yr_t         =>ctem_tile_yr%soilcmas_yr_t
-        nep_yr_t              =>ctem_tile_yr%nep_yr_t
-        litres_yr_t           =>ctem_tile_yr%litres_yr_t
-        soilcres_yr_t         =>ctem_tile_yr%soilcres_yr_t
-        hetrores_yr_t         =>ctem_tile_yr%hetrores_yr_t
-        nbp_yr_t              =>ctem_tile_yr%nbp_yr_t
-        emit_co2_yr_t         =>ctem_tile_yr%emit_co2_yr_t
-        emit_co_yr_t          =>ctem_tile_yr%emit_co_yr_t
-        emit_ch4_yr_t         =>ctem_tile_yr%emit_ch4_yr_t
-        emit_nmhc_yr_t        =>ctem_tile_yr%emit_nmhc_yr_t
-        emit_h2_yr_t          =>ctem_tile_yr%emit_h2_yr_t
-        emit_nox_yr_t         =>ctem_tile_yr%emit_nox_yr_t
-        emit_n2o_yr_t         =>ctem_tile_yr%emit_n2o_yr_t
-        emit_pm25_yr_t        =>ctem_tile_yr%emit_pm25_yr_t
-        emit_tpm_yr_t         =>ctem_tile_yr%emit_tpm_yr_t
-        emit_tc_yr_t          =>ctem_tile_yr%emit_tc_yr_t
-        emit_oc_yr_t          =>ctem_tile_yr%emit_oc_yr_t
-        emit_bc_yr_t          =>ctem_tile_yr%emit_bc_yr_t
-        burnfrac_yr_t         =>ctem_tile_yr%burnfrac_yr_t
-        smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t
-        bterm_yr_t            =>ctem_tile_yr%bterm_yr_t
-        luc_emc_yr_t          =>ctem_tile_yr%luc_emc_yr_t
-        lterm_yr_t            =>ctem_tile_yr%lterm_yr_t
-        lucsocin_yr_t         =>ctem_tile_yr%lucsocin_yr_t
-        mterm_yr_t            =>ctem_tile_yr%mterm_yr_t
-        lucltrin_yr_t         =>ctem_tile_yr%lucltrin_yr_t
-        ch4wet1_yr_t          =>ctem_tile_yr%ch4wet1_yr_t
-        ch4wet2_yr_t          =>ctem_tile_yr%ch4wet2_yr_t
-        wetfdyn_yr_t          =>ctem_tile_yr%wetfdyn_yr_t
-        ch4dyn1_yr_t          =>ctem_tile_yr%ch4dyn1_yr_t
-        ch4dyn2_yr_t          =>ctem_tile_yr%ch4dyn2_yr_t
-        ch4soills_yr_t        =>ctem_tile_yr%ch4soills_yr_t
-        veghght_yr_t          =>ctem_tile_yr%veghght_yr_t
-        peatdep_yr_t          =>ctem_tile_yr%peatdep_yr_t
+        laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
+        gleafmas_yr_t       =>ctem_tile_yr%gleafmas_yr_t
+        gleafmasns_yr_t     =>ctem_tile_yr%gleafmasns_yr_t
+        gleafmass_yr_t      =>ctem_tile_yr%gleafmass_yr_t
+        stemmass_yr_t       =>ctem_tile_yr%stemmass_yr_t
+        stemmassns_yr_t     =>ctem_tile_yr%stemmassns_yr_t
+        stemmasss_yr_t      =>ctem_tile_yr%stemmasss_yr_t
+        rootmass_yr_t       =>ctem_tile_yr%rootmass_yr_t
+        rootmassns_yr_t     =>ctem_tile_yr%rootmassns_yr_t
+        rootmasss_yr_t      =>ctem_tile_yr%rootmasss_yr_t
+        npp_yr_t            =>ctem_tile_yr%npp_yr_t
+        gpp_yr_t            =>ctem_tile_yr%gpp_yr_t
+        leafns2s_yr_t       =>ctem_tile_yr%leafns2s_yr_t
+        stemns2s_yr_t       =>ctem_tile_yr%stemns2s_yr_t
+        rootns2s_yr_t       =>ctem_tile_yr%rootns2s_yr_t
+        re_alloc_s2l_yr_t   =>ctem_tile_yr%re_alloc_s2l_yr_t
+        re_alloc_r2l_yr_t   =>ctem_tile_yr%re_alloc_r2l_yr_t
+        re_alloc_sr2l_yr_t  =>ctem_tile_yr%re_alloc_sr2l_yr_t
+        vgbiomas_yr_t       =>ctem_tile_yr%vgbiomas_yr_t
+        vgbiomasns_yr_t     =>ctem_tile_yr%vgbiomasns_yr_t
+        vgbiomass_yr_t      =>ctem_tile_yr%vgbiomass_yr_t
+        autores_yr_t        =>ctem_tile_yr%autores_yr_t
+        totcmass_yr_t       =>ctem_tile_yr%totcmass_yr_t
+        litrmass_yr_t       =>ctem_tile_yr%litrmass_yr_t
+        soilcmas_yr_t       =>ctem_tile_yr%soilcmas_yr_t
+        nep_yr_t            =>ctem_tile_yr%nep_yr_t
+        litres_yr_t         =>ctem_tile_yr%litres_yr_t
+        soilcres_yr_t       =>ctem_tile_yr%soilcres_yr_t
+        hetrores_yr_t       =>ctem_tile_yr%hetrores_yr_t
+        nbp_yr_t            =>ctem_tile_yr%nbp_yr_t
+        emit_co2_yr_t       =>ctem_tile_yr%emit_co2_yr_t
+        emit_co_yr_t        =>ctem_tile_yr%emit_co_yr_t
+        emit_ch4_yr_t       =>ctem_tile_yr%emit_ch4_yr_t
+        emit_nmhc_yr_t      =>ctem_tile_yr%emit_nmhc_yr_t
+        emit_h2_yr_t        =>ctem_tile_yr%emit_h2_yr_t
+        emit_nox_yr_t       =>ctem_tile_yr%emit_nox_yr_t
+        emit_n2o_yr_t       =>ctem_tile_yr%emit_n2o_yr_t
+        emit_pm25_yr_t      =>ctem_tile_yr%emit_pm25_yr_t
+        emit_tpm_yr_t       =>ctem_tile_yr%emit_tpm_yr_t
+        emit_tc_yr_t        =>ctem_tile_yr%emit_tc_yr_t
+        emit_oc_yr_t        =>ctem_tile_yr%emit_oc_yr_t
+        emit_bc_yr_t        =>ctem_tile_yr%emit_bc_yr_t
+        burnfrac_yr_t       =>ctem_tile_yr%burnfrac_yr_t
+        smfuncveg_yr_t      =>ctem_tile_yr%smfuncveg_yr_t
+        bterm_yr_t          =>ctem_tile_yr%bterm_yr_t
+        luc_emc_yr_t        =>ctem_tile_yr%luc_emc_yr_t
+        lterm_yr_t          =>ctem_tile_yr%lterm_yr_t
+        lucsocin_yr_t       =>ctem_tile_yr%lucsocin_yr_t
+        mterm_yr_t          =>ctem_tile_yr%mterm_yr_t
+        lucltrin_yr_t       =>ctem_tile_yr%lucltrin_yr_t
+        ch4wet1_yr_t        =>ctem_tile_yr%ch4wet1_yr_t
+        ch4wet2_yr_t        =>ctem_tile_yr%ch4wet2_yr_t
+        wetfdyn_yr_t        =>ctem_tile_yr%wetfdyn_yr_t
+        ch4dyn1_yr_t        =>ctem_tile_yr%ch4dyn1_yr_t
+        ch4dyn2_yr_t        =>ctem_tile_yr%ch4dyn2_yr_t
+        ch4soills_yr_t      =>ctem_tile_yr%ch4soills_yr_t
+        veghght_yr_t        =>ctem_tile_yr%veghght_yr_t
+        peatdep_yr_t        =>ctem_tile_yr%peatdep_yr_t
 
 
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
+        leafns2srow       => vrot%leafns2s
+        stemns2srow       => vrot%stemns2s
+        rootns2srow       => vrot%rootns2s
+        re_alloc_s2lrow   => vrot%re_alloc_s2l
+        re_alloc_r2lrow   => vrot%re_alloc_r2l
+        re_alloc_sr2lrow  => vrot%re_alloc_sr2l
         nepvegrow         => vrot%nepveg
         nbpvegrow         => vrot%nbpveg
         nppvegrow         => vrot%nppveg
@@ -3801,56 +4246,80 @@ contains
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
         vgbiomas_vegrow   => vrot%vgbiomas_veg
+        vgbiomasns_vegrow => vrot%vgbiomasns_veg
+        vgbiomass_vegrow  => vrot%vgbiomass_veg
+        gleafmasrow       => vrot%gleafmas
+        gleafmasnsrow     => vrot%gleafmas_ns
+        gleafmassrow      => vrot%gleafmas_s
         stemmassrow       => vrot%stemmass
+        stemmassnsrow     => vrot%stemmass_ns
+        stemmasssrow      => vrot%stemmass_s
         rootmassrow       => vrot%rootmass
+        rootmassnsrow     => vrot%rootmass_ns
+        rootmasssrow      => vrot%rootmass_s
         fcancmxrow        => vrot%fcancmx
         veghghtrow        => vrot%veghght
 
-        peatdeprow            => vrot%peatdep
+        peatdeprow        => vrot%peatdep
 
-        laimaxg_yr_g          =>ctem_grd_yr%laimaxg_yr_g
-        stemmass_yr_g         =>ctem_grd_yr%stemmass_yr_g
-        rootmass_yr_g         =>ctem_grd_yr%rootmass_yr_g
-        litrmass_yr_g         =>ctem_grd_yr%litrmass_yr_g
-        soilcmas_yr_g         =>ctem_grd_yr%soilcmas_yr_g
-        npp_yr_g              =>ctem_grd_yr%npp_yr_g
-        gpp_yr_g              =>ctem_grd_yr%gpp_yr_g
-        nep_yr_g              =>ctem_grd_yr%nep_yr_g
-        nbp_yr_g              =>ctem_grd_yr%nbp_yr_g
-        hetrores_yr_g         =>ctem_grd_yr%hetrores_yr_g
-        autores_yr_g          =>ctem_grd_yr%autores_yr_g
-        litres_yr_g           =>ctem_grd_yr%litres_yr_g
-        soilcres_yr_g         =>ctem_grd_yr%soilcres_yr_g
-        vgbiomas_yr_g         =>ctem_grd_yr%vgbiomas_yr_g
-        totcmass_yr_g         =>ctem_grd_yr%totcmass_yr_g
-        emit_co2_yr_g         =>ctem_grd_yr%emit_co2_yr_g
-        emit_co_yr_g          =>ctem_grd_yr%emit_co_yr_g
-        emit_ch4_yr_g         =>ctem_grd_yr%emit_ch4_yr_g
-        emit_nmhc_yr_g        =>ctem_grd_yr%emit_nmhc_yr_g
-        emit_h2_yr_g          =>ctem_grd_yr%emit_h2_yr_g
-        emit_nox_yr_g         =>ctem_grd_yr%emit_nox_yr_g
-        emit_n2o_yr_g         =>ctem_grd_yr%emit_n2o_yr_g
-        emit_pm25_yr_g        =>ctem_grd_yr%emit_pm25_yr_g
-        emit_tpm_yr_g         =>ctem_grd_yr%emit_tpm_yr_g
-        emit_tc_yr_g          =>ctem_grd_yr%emit_tc_yr_g
-        emit_oc_yr_g          =>ctem_grd_yr%emit_oc_yr_g
-        emit_bc_yr_g          =>ctem_grd_yr%emit_bc_yr_g
-        smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g
-        luc_emc_yr_g          =>ctem_grd_yr%luc_emc_yr_g
-        lucltrin_yr_g         =>ctem_grd_yr%lucltrin_yr_g
-        lucsocin_yr_g         =>ctem_grd_yr%lucsocin_yr_g
-        burnfrac_yr_g         =>ctem_grd_yr%burnfrac_yr_g
-        bterm_yr_g            =>ctem_grd_yr%bterm_yr_g
-        lterm_yr_g            =>ctem_grd_yr%lterm_yr_g
-        mterm_yr_g            =>ctem_grd_yr%mterm_yr_g
-        ch4wet1_yr_g          =>ctem_grd_yr%ch4wet1_yr_g
-        ch4wet2_yr_g          =>ctem_grd_yr%ch4wet2_yr_g
-        wetfdyn_yr_g          =>ctem_grd_yr%wetfdyn_yr_g
-        ch4dyn1_yr_g          =>ctem_grd_yr%ch4dyn1_yr_g
-        ch4dyn2_yr_g          =>ctem_grd_yr%ch4dyn2_yr_g
-        ch4soills_yr_g        =>ctem_grd_yr%ch4soills_yr_g
-        veghght_yr_g          =>ctem_grd_yr%veghght_yr_g
-        peatdep_yr_g          =>ctem_grd_yr%peatdep_yr_g
+        laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
+        gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
+        gleafmasns_yr_g     =>ctem_grd_yr%gleafmasns_yr_g
+        gleafmass_yr_g      =>ctem_grd_yr%gleafmass_yr_g
+        stemmass_yr_g       =>ctem_grd_yr%stemmass_yr_g
+        stemmassns_yr_g     =>ctem_grd_yr%stemmassns_yr_g
+        stemmasss_yr_g      =>ctem_grd_yr%stemmasss_yr_g
+        rootmass_yr_g       =>ctem_grd_yr%rootmass_yr_g
+        rootmassns_yr_g     =>ctem_grd_yr%rootmassns_yr_g
+        rootmasss_yr_g      =>ctem_grd_yr%rootmasss_yr_g
+        litrmass_yr_g       =>ctem_grd_yr%litrmass_yr_g
+        soilcmas_yr_g       =>ctem_grd_yr%soilcmas_yr_g
+        npp_yr_g            =>ctem_grd_yr%npp_yr_g
+        gpp_yr_g            =>ctem_grd_yr%gpp_yr_g
+        leafns2s_yr_g       =>ctem_grd_yr%leafns2s_yr_g
+        stemns2s_yr_g       =>ctem_grd_yr%stemns2s_yr_g
+        rootns2s_yr_g       =>ctem_grd_yr%rootns2s_yr_g
+        re_alloc_s2l_yr_g   =>ctem_grd_yr%re_alloc_s2l_yr_g
+        re_alloc_r2l_yr_g   =>ctem_grd_yr%re_alloc_r2l_yr_g
+        re_alloc_sr2l_yr_g  =>ctem_grd_yr%re_alloc_sr2l_yr_g
+        nep_yr_g            =>ctem_grd_yr%nep_yr_g
+        nbp_yr_g            =>ctem_grd_yr%nbp_yr_g
+        hetrores_yr_g       =>ctem_grd_yr%hetrores_yr_g
+        autores_yr_g        =>ctem_grd_yr%autores_yr_g
+        litres_yr_g         =>ctem_grd_yr%litres_yr_g
+        soilcres_yr_g       =>ctem_grd_yr%soilcres_yr_g
+        vgbiomas_yr_g       =>ctem_grd_yr%vgbiomas_yr_g
+        vgbiomasns_yr_g     =>ctem_grd_yr%vgbiomasns_yr_g
+        vgbiomass_yr_g      =>ctem_grd_yr%vgbiomass_yr_g
+        totcmass_yr_g       =>ctem_grd_yr%totcmass_yr_g
+        emit_co2_yr_g       =>ctem_grd_yr%emit_co2_yr_g
+        emit_co_yr_g        =>ctem_grd_yr%emit_co_yr_g
+        emit_ch4_yr_g       =>ctem_grd_yr%emit_ch4_yr_g
+        emit_nmhc_yr_g      =>ctem_grd_yr%emit_nmhc_yr_g
+        emit_h2_yr_g        =>ctem_grd_yr%emit_h2_yr_g
+        emit_nox_yr_g       =>ctem_grd_yr%emit_nox_yr_g
+        emit_n2o_yr_g       =>ctem_grd_yr%emit_n2o_yr_g
+        emit_pm25_yr_g      =>ctem_grd_yr%emit_pm25_yr_g
+        emit_tpm_yr_g       =>ctem_grd_yr%emit_tpm_yr_g
+        emit_tc_yr_g        =>ctem_grd_yr%emit_tc_yr_g
+        emit_oc_yr_g        =>ctem_grd_yr%emit_oc_yr_g
+        emit_bc_yr_g        =>ctem_grd_yr%emit_bc_yr_g
+        smfuncveg_yr_g      =>ctem_grd_yr%smfuncveg_yr_g
+        luc_emc_yr_g        =>ctem_grd_yr%luc_emc_yr_g
+        lucltrin_yr_g       =>ctem_grd_yr%lucltrin_yr_g
+        lucsocin_yr_g       =>ctem_grd_yr%lucsocin_yr_g
+        burnfrac_yr_g       =>ctem_grd_yr%burnfrac_yr_g
+        bterm_yr_g          =>ctem_grd_yr%bterm_yr_g
+        lterm_yr_g          =>ctem_grd_yr%lterm_yr_g
+        mterm_yr_g          =>ctem_grd_yr%mterm_yr_g
+        ch4wet1_yr_g        =>ctem_grd_yr%ch4wet1_yr_g
+        ch4wet2_yr_g        =>ctem_grd_yr%ch4wet2_yr_g
+        wetfdyn_yr_g        =>ctem_grd_yr%wetfdyn_yr_g
+        ch4dyn1_yr_g        =>ctem_grd_yr%ch4dyn1_yr_g
+        ch4dyn2_yr_g        =>ctem_grd_yr%ch4dyn2_yr_g
+        ch4soills_yr_g      =>ctem_grd_yr%ch4soills_yr_g
+        veghght_yr_g        =>ctem_grd_yr%veghght_yr_g
+        peatdep_yr_g        =>ctem_grd_yr%peatdep_yr_g
         !------------
 
         !> Accumulate yearly outputs
@@ -3865,31 +4334,37 @@ contains
                     laimaxg_yr(i,m,j)=ailcgrow(i,m,j)
                 end if
 
-                npp_yr(i,m,j)=npp_yr(i,m,j)+nppvegrow(i,m,j)
-                gpp_yr(i,m,j)=gpp_yr(i,m,j)+gppvegrow(i,m,j)
-                nep_yr(i,m,j)=nep_yr(i,m,j)+nepvegrow(i,m,j)
-                nbp_yr(i,m,j)=nbp_yr(i,m,j)+nbpvegrow(i,m,j)
-                emit_co2_yr(i,m,j)=emit_co2_yr(i,m,j)+emit_co2row(i,m,j)
-                emit_co_yr(i,m,j)=emit_co_yr(i,m,j)+emit_corow(i,m,j)
-                emit_ch4_yr(i,m,j)=emit_ch4_yr(i,m,j)+emit_ch4row(i,m,j)
-                emit_nmhc_yr(i,m,j)=emit_nmhc_yr(i,m,j)+emit_nmhcrow(i,m,j)
-                emit_h2_yr(i,m,j)=emit_h2_yr(i,m,j)+emit_h2row(i,m,j)
-                emit_nox_yr(i,m,j)=emit_nox_yr(i,m,j)+emit_noxrow(i,m,j)
-                emit_n2o_yr(i,m,j)=emit_n2o_yr(i,m,j)+emit_n2orow(i,m,j)
-                emit_pm25_yr(i,m,j)=emit_pm25_yr(i,m,j)+emit_pm25row(i,m,j)
-                emit_tpm_yr(i,m,j)=emit_tpm_yr(i,m,j)+emit_tpmrow(i,m,j)
-                emit_tc_yr(i,m,j)=emit_tc_yr(i,m,j)+emit_tcrow(i,m,j)
-                emit_oc_yr(i,m,j)=emit_oc_yr(i,m,j)+emit_ocrow(i,m,j)
-                emit_bc_yr(i,m,j)=emit_bc_yr(i,m,j)+emit_bcrow(i,m,j)
+                npp_yr(i,m,j)= npp_yr(i,m,j)+nppvegrow(i,m,j)
+                gpp_yr(i,m,j)= gpp_yr(i,m,j)+gppvegrow(i,m,j)
+                leafns2s_yr(i,m,j)     = leafns2s_yr(i,m,j)     + leafns2srow(i,m,j)
+                stemns2s_yr(i,m,j)     = stemns2s_yr(i,m,j)     + stemns2srow(i,m,j)
+                rootns2s_yr(i,m,j)     = rootns2s_yr(i,m,j)     + rootns2srow(i,m,j)
+                re_alloc_s2l_yr(i,m,j) = re_alloc_s2l_yr(i,m,j) + re_alloc_s2lrow(i,m,j)
+                re_alloc_r2l_yr(i,m,j) = re_alloc_r2l_yr(i,m,j) + re_alloc_r2lrow(i,m,j)
+                re_alloc_sr2l_yr(i,m,j)= re_alloc_sr2l_yr(i,m,j)+ re_alloc_sr2lrow(i,m,j)
+                nep_yr(i,m,j) = nep_yr(i,m,j)+nepvegrow(i,m,j)
+                nbp_yr(i,m,j) = nbp_yr(i,m,j)+nbpvegrow(i,m,j)
+                emit_co2_yr(i,m,j) = emit_co2_yr(i,m,j)+emit_co2row(i,m,j)
+                emit_co_yr(i,m,j)  = emit_co_yr(i,m,j)+emit_corow(i,m,j)
+                emit_ch4_yr(i,m,j) = emit_ch4_yr(i,m,j)+emit_ch4row(i,m,j)
+                emit_nmhc_yr(i,m,j)= emit_nmhc_yr(i,m,j)+emit_nmhcrow(i,m,j)
+                emit_h2_yr(i,m,j)  = emit_h2_yr(i,m,j)+emit_h2row(i,m,j)
+                emit_nox_yr(i,m,j) = emit_nox_yr(i,m,j)+emit_noxrow(i,m,j)
+                emit_n2o_yr(i,m,j) = emit_n2o_yr(i,m,j)+emit_n2orow(i,m,j)
+                emit_pm25_yr(i,m,j)= emit_pm25_yr(i,m,j)+emit_pm25row(i,m,j)
+                emit_tpm_yr(i,m,j) = emit_tpm_yr(i,m,j)+emit_tpmrow(i,m,j)
+                emit_tc_yr(i,m,j)  = emit_tc_yr(i,m,j)+emit_tcrow(i,m,j)
+                emit_oc_yr(i,m,j)  = emit_oc_yr(i,m,j)+emit_ocrow(i,m,j)
+                emit_bc_yr(i,m,j)  = emit_bc_yr(i,m,j)+emit_bcrow(i,m,j)
 
-                bterm_yr(i,m,j)=bterm_yr(i,m,j)+(btermrow(i,m,j)*(1./real(lastDOY)))
-                mterm_yr(i,m,j)=mterm_yr(i,m,j)+(mtermrow(i,m,j)*(1./real(lastDOY)))
-                smfuncveg_yr(i,m,j)=smfuncveg_yr(i,m,j)+(smfuncvegrow(i,m,j) * (1./real(lastDOY)))
-                hetrores_yr(i,m,j)=hetrores_yr(i,m,j)+hetroresvegrow(i,m,j)
-                autores_yr(i,m,j)=autores_yr(i,m,j)+autoresvegrow(i,m,j)
-                litres_yr(i,m,j)=litres_yr(i,m,j)+litresvegrow(i,m,j)
-                soilcres_yr(i,m,j)=soilcres_yr(i,m,j)+soilcresvegrow(i,m,j)
-                burnfrac_yr(i,m,j)=burnfrac_yr(i,m,j)+burnvegfrow(i,m,j)
+                bterm_yr(i,m,j)= bterm_yr(i,m,j)+(btermrow(i,m,j)*(1./real(lastDOY)))
+                mterm_yr(i,m,j)= mterm_yr(i,m,j)+(mtermrow(i,m,j)*(1./real(lastDOY)))
+                smfuncveg_yr(i,m,j)= smfuncveg_yr(i,m,j)+(smfuncvegrow(i,m,j) * (1./real(lastDOY)))
+                hetrores_yr(i,m,j) = hetrores_yr(i,m,j)+hetroresvegrow(i,m,j)
+                autores_yr(i,m,j)  = autores_yr(i,m,j)+autoresvegrow(i,m,j)
+                litres_yr(i,m,j)   = litres_yr(i,m,j)+litresvegrow(i,m,j)
+                soilcres_yr(i,m,j) = soilcres_yr(i,m,j)+soilcresvegrow(i,m,j)
+                burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j)+burnvegfrow(i,m,j)
 
     884         continue
 
@@ -3904,15 +4379,15 @@ contains
 
 
         !> Accumulate the variables at the per tile level
-        lterm_yr_t(i,m)=lterm_yr_t(i,m)+(ltermrow(i,m)*(1./real(lastDOY)))
-        wetfdyn_yr_t(i,m) = wetfdyn_yr_t(i,m)+(wetfdynrow(i,m)*(1./real(lastDOY)))
-        luc_emc_yr_t(i,m)=luc_emc_yr_t(i,m)+lucemcomrow(i,m)
-        lucsocin_yr_t(i,m)=lucsocin_yr_t(i,m)+lucsocinrow(i,m)
-        lucltrin_yr_t(i,m)=lucltrin_yr_t(i,m)+lucltrinrow(i,m)
-        ch4wet1_yr_t(i,m) = ch4wet1_yr_t(i,m)+ch4wet1row(i,m)
-        ch4wet2_yr_t(i,m) = ch4wet2_yr_t(i,m)+ch4wet2row(i,m)
-        ch4dyn1_yr_t(i,m) = ch4dyn1_yr_t(i,m)+ch4dyn1row(i,m)
-        ch4dyn2_yr_t(i,m) = ch4dyn2_yr_t(i,m)+ch4dyn2row(i,m)
+        lterm_yr_t(i,m)     = lterm_yr_t(i,m)+(ltermrow(i,m)*(1./real(lastDOY)))
+        wetfdyn_yr_t(i,m)   = wetfdyn_yr_t(i,m)+(wetfdynrow(i,m)*(1./real(lastDOY)))
+        luc_emc_yr_t(i,m)   = luc_emc_yr_t(i,m)+lucemcomrow(i,m)
+        lucsocin_yr_t(i,m)  = lucsocin_yr_t(i,m)+lucsocinrow(i,m)
+        lucltrin_yr_t(i,m)  = lucltrin_yr_t(i,m)+lucltrinrow(i,m)
+        ch4wet1_yr_t(i,m)   = ch4wet1_yr_t(i,m)+ch4wet1row(i,m)
+        ch4wet2_yr_t(i,m)   = ch4wet2_yr_t(i,m)+ch4wet2row(i,m)
+        ch4dyn1_yr_t(i,m)   = ch4dyn1_yr_t(i,m)+ch4dyn1row(i,m)
+        ch4dyn2_yr_t(i,m)   = ch4dyn2_yr_t(i,m)+ch4dyn2row(i,m)
         ch4soills_yr_t(i,m) = ch4soills_yr_t(i,m)+ch4soillsrow(i,m)
 
     883     continue ! m
@@ -3924,21 +4399,30 @@ contains
                 do 925 j=1,icc
 
                     !> The pools are looked at just at the end of the year.
-                    stemmass_yr(i,m,j)=stemmassrow(i,m,j)
-                    rootmass_yr(i,m,j)=rootmassrow(i,m,j)
-                    litrmass_yr(i,m,j)=litrmassrow(i,m,j)
-                    soilcmas_yr(i,m,j)=soilcmasrow(i,m,j)
-                    vgbiomas_yr(i,m,j)=vgbiomas_vegrow(i,m,j)
-                    totcmass_yr(i,m,j)=vgbiomas_yr(i,m,j)+litrmass_yr(i,m,j)+soilcmas_yr(i,m,j)
-                    veghght_yr(i,m,j)=veghghtrow(i,m,j)
+                    gleafmas_yr(i,m,j)  = gleafmasrow(i,m,j)
+                    gleafmasns_yr(i,m,j)= gleafmasnsrow(i,m,j)
+                    gleafmass_yr(i,m,j) = gleafmassrow(i,m,j)
+                    stemmass_yr(i,m,j)  = stemmassrow(i,m,j)
+                    stemmassns_yr(i,m,j)= stemmassnsrow(i,m,j)
+                    stemmasss_yr(i,m,j) = stemmasssrow(i,m,j)
+                    rootmass_yr(i,m,j)  = rootmassrow(i,m,j)
+                    rootmassns_yr(i,m,j)= rootmassnsrow(i,m,j)
+                    rootmasss_yr(i,m,j) = rootmasssrow(i,m,j)
+                    litrmass_yr(i,m,j)  = litrmassrow(i,m,j)
+                    soilcmas_yr(i,m,j)  = soilcmasrow(i,m,j)
+                    vgbiomas_yr(i,m,j)  = vgbiomas_vegrow(i,m,j)
+                    vgbiomasns_yr(i,m,j)= vgbiomasns_vegrow(i,m,j)
+                    vgbiomass_yr(i,m,j) = vgbiomass_vegrow(i,m,j)
+                    totcmass_yr(i,m,j)  = vgbiomas_yr(i,m,j)+litrmass_yr(i,m,j)+soilcmas_yr(i,m,j)
+                    veghght_yr(i,m,j)   = veghghtrow(i,m,j)
 
     925             continue
 
 
-                peatdep_yr_g(i)=peatdep_yr_g(i)+peatdep_yr_t(i,m)*farerot(i,m)    !YW September 04, 2015
-                litrmass_yr(i,m,iccp1)=litrmassrow(i,m,iccp1)
-                soilcmas_yr(i,m,iccp1)=soilcmasrow(i,m,iccp1)
-                totcmass_yr(i,m,iccp1)=litrmassrow(i,m,iccp1) + soilcmasrow(i,m,iccp1)
+                peatdep_yr_g(i)= peatdep_yr_g(i)+peatdep_yr_t(i,m)*farerot(i,m)    !YW September 04, 2015
+                litrmass_yr(i,m,iccp1)= litrmassrow(i,m,iccp1)
+                soilcmas_yr(i,m,iccp1)= soilcmasrow(i,m,iccp1)
+                totcmass_yr(i,m,iccp1)= litrmassrow(i,m,iccp1) + soilcmasrow(i,m,iccp1)
 
 
                 barefrac=1.0
@@ -3946,95 +4430,125 @@ contains
                 !> Add values to the per tile vars
                 do j=1,icc
 
-                    laimaxg_yr_t(i,m)=laimaxg_yr_t(i,m)+ laimaxg_yr(i,m,j)*fcancmxrow(i,m,j)
-                    stemmass_yr_t(i,m)=stemmass_yr_t(i,m)+stemmass_yr(i,m,j)*fcancmxrow(i,m,j)
-                    rootmass_yr_t(i,m)=rootmass_yr_t(i,m)+rootmass_yr(i,m,j)*fcancmxrow(i,m,j)
-                    litrmass_yr_t(i,m)=litrmass_yr_t(i,m)+litrmass_yr(i,m,j)*fcancmxrow(i,m,j)
-                    soilcmas_yr_t(i,m)=soilcmas_yr_t(i,m)+soilcmas_yr(i,m,j)*fcancmxrow(i,m,j)
-                    vgbiomas_yr_t(i,m)=vgbiomas_yr_t(i,m)+vgbiomas_yr(i,m,j)*fcancmxrow(i,m,j)
-                    totcmass_yr_t(i,m)=totcmass_yr_t(i,m)+totcmass_yr(i,m,j)*fcancmxrow(i,m,j)
-                    npp_yr_t(i,m)=npp_yr_t(i,m)+npp_yr(i,m,j)*fcancmxrow(i,m,j)
-                    gpp_yr_t(i,m)=gpp_yr_t(i,m)+gpp_yr(i,m,j)*fcancmxrow(i,m,j)
-                    nep_yr_t(i,m)=nep_yr_t(i,m)+nep_yr(i,m,j)*fcancmxrow(i,m,j)
-                    nbp_yr_t(i,m)=nbp_yr_t(i,m)+nbp_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_co2_yr_t(i,m)=emit_co2_yr_t(i,m)+emit_co2_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_co_yr_t(i,m)=emit_co_yr_t(i,m)+emit_co_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_ch4_yr_t(i,m)=emit_ch4_yr_t(i,m)+emit_ch4_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_nmhc_yr_t(i,m)=emit_nmhc_yr_t(i,m)+emit_nmhc_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_h2_yr_t(i,m)=emit_h2_yr_t(i,m)+emit_h2_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_nox_yr_t(i,m)=emit_nox_yr_t(i,m)+emit_nox_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_n2o_yr_t(i,m)=emit_n2o_yr_t(i,m)+emit_n2o_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_pm25_yr_t(i,m)=emit_pm25_yr_t(i,m)+emit_pm25_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_tpm_yr_t(i,m)=emit_tpm_yr_t(i,m)+emit_tpm_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_tc_yr_t(i,m)=emit_tc_yr_t(i,m)+emit_tc_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_oc_yr_t(i,m)=emit_oc_yr_t(i,m)+emit_oc_yr(i,m,j)*fcancmxrow(i,m,j)
-                    emit_bc_yr_t(i,m)=emit_bc_yr_t(i,m)+emit_bc_yr(i,m,j)*fcancmxrow(i,m,j)
-                    bterm_yr_t(i,m)=bterm_yr_t(i,m)+bterm_yr(i,m,j)*fcancmxrow(i,m,j)
-                    mterm_yr_t(i,m)=mterm_yr_t(i,m)+mterm_yr(i,m,j)*fcancmxrow(i,m,j)
-                    smfuncveg_yr_t(i,m)=smfuncveg_yr_t(i,m)+smfuncveg_yr(i,m,j)*fcancmxrow(i,m,j)
-                    hetrores_yr_t(i,m)=hetrores_yr_t(i,m)+hetrores_yr(i,m,j)*fcancmxrow(i,m,j)
-                    autores_yr_t(i,m) =autores_yr_t(i,m) +autores_yr(i,m,j)*fcancmxrow(i,m,j)
-                    litres_yr_t(i,m)  =litres_yr_t(i,m)  +litres_yr(i,m,j)*fcancmxrow(i,m,j)
-                    soilcres_yr_t(i,m) =soilcres_yr_t(i,m) +soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
-                    burnfrac_yr_t(i,m)=burnfrac_yr_t(i,m)+burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
-                    veghght_yr_t(i,m) = veghght_yr_t(i,m)+veghght_yr(i,m,j)*fcancmxrow(i,m,j)
+                    laimaxg_yr_t(i,m)   = laimaxg_yr_t(i,m)   + laimaxg_yr(i,m,j)*fcancmxrow(i,m,j)
+                    gleafmas_yr_t(i,m)  = gleafmas_yr_t(i,m)  + gleafmas_yr(i,m,j)*fcancmxrow(i,m,j)
+                    gleafmasns_yr_t(i,m)= gleafmasns_yr_t(i,m)+ gleafmasns_yr(i,m,j)*fcancmxrow(i,m,j)
+                    gleafmass_yr_t(i,m) = gleafmass_yr_t(i,m) + gleafmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    stemmass_yr_t(i,m)  = stemmass_yr_t(i,m)  + stemmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    stemmassns_yr_t(i,m)= stemmassns_yr_t(i,m)+ stemmassns_yr(i,m,j)*fcancmxrow(i,m,j)
+                    stemmasss_yr_t(i,m) = stemmasss_yr_t(i,m) + stemmasss_yr(i,m,j)*fcancmxrow(i,m,j)
+                    rootmass_yr_t(i,m)  = rootmass_yr_t(i,m)  + rootmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    rootmassns_yr_t(i,m)= rootmassns_yr_t(i,m)+ rootmassns_yr(i,m,j)*fcancmxrow(i,m,j)
+                    rootmasss_yr_t(i,m) = rootmasss_yr_t(i,m) + rootmasss_yr(i,m,j)*fcancmxrow(i,m,j)
+                    litrmass_yr_t(i,m)  = litrmass_yr_t(i,m)  + litrmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    soilcmas_yr_t(i,m)  = soilcmas_yr_t(i,m)  + soilcmas_yr(i,m,j)*fcancmxrow(i,m,j)
+                    vgbiomas_yr_t(i,m)  = vgbiomas_yr_t(i,m)  + vgbiomas_yr(i,m,j)*fcancmxrow(i,m,j)
+                    vgbiomasns_yr_t(i,m)= vgbiomasns_yr_t(i,m)+ vgbiomasns_yr(i,m,j)*fcancmxrow(i,m,j)
+                    vgbiomass_yr_t(i,m) = vgbiomass_yr_t(i,m) + vgbiomass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    totcmass_yr_t(i,m)  = totcmass_yr_t(i,m)  + totcmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    npp_yr_t(i,m)       = npp_yr_t(i,m)+ npp_yr(i,m,j)*fcancmxrow(i,m,j)
+                    gpp_yr_t(i,m)       = gpp_yr_t(i,m)+ gpp_yr(i,m,j)*fcancmxrow(i,m,j)
+                    leafns2s_yr_t(i,m)     = leafns2s_yr_t(i,m)     + leafns2s_yr(i,m,j)*fcancmxrow(i,m,j)
+                    stemns2s_yr_t(i,m)     = stemns2s_yr_t(i,m)     + stemns2s_yr(i,m,j)*fcancmxrow(i,m,j)
+                    rootns2s_yr_t(i,m)     = rootns2s_yr_t(i,m)     + rootns2s_yr(i,m,j)*fcancmxrow(i,m,j)
+                    re_alloc_s2l_yr_t(i,m) = re_alloc_s2l_yr_t(i,m) + re_alloc_s2l_yr(i,m,j)*fcancmxrow(i,m,j)
+                    re_alloc_r2l_yr_t(i,m) = re_alloc_r2l_yr_t(i,m) + re_alloc_r2l_yr(i,m,j)*fcancmxrow(i,m,j)
+                    re_alloc_sr2l_yr_t(i,m)= re_alloc_sr2l_yr_t(i,m)+ re_alloc_sr2l_yr(i,m,j)*fcancmxrow(i,m,j)
+                    nep_yr_t(i,m)       = nep_yr_t(i,m)+ nep_yr(i,m,j)*fcancmxrow(i,m,j)
+                    nbp_yr_t(i,m)       = nbp_yr_t(i,m)+ nbp_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_co2_yr_t(i,m)  = emit_co2_yr_t(i,m) + emit_co2_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_co_yr_t(i,m)   = emit_co_yr_t(i,m)  + emit_co_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_ch4_yr_t(i,m)  = emit_ch4_yr_t(i,m) + emit_ch4_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_nmhc_yr_t(i,m) = emit_nmhc_yr_t(i,m)+ emit_nmhc_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_h2_yr_t(i,m)   = emit_h2_yr_t(i,m)  + emit_h2_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_nox_yr_t(i,m)  = emit_nox_yr_t(i,m) + emit_nox_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_n2o_yr_t(i,m)  = emit_n2o_yr_t(i,m) + emit_n2o_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_pm25_yr_t(i,m) = emit_pm25_yr_t(i,m)+ emit_pm25_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_tpm_yr_t(i,m)  = emit_tpm_yr_t(i,m) + emit_tpm_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_tc_yr_t(i,m)   = emit_tc_yr_t(i,m)  + emit_tc_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_oc_yr_t(i,m)   = emit_oc_yr_t(i,m)  + emit_oc_yr(i,m,j)*fcancmxrow(i,m,j)
+                    emit_bc_yr_t(i,m)   = emit_bc_yr_t(i,m)  + emit_bc_yr(i,m,j)*fcancmxrow(i,m,j)
+                    bterm_yr_t(i,m)     = bterm_yr_t(i,m)    + bterm_yr(i,m,j)*fcancmxrow(i,m,j)
+                    mterm_yr_t(i,m)     = mterm_yr_t(i,m)    + mterm_yr(i,m,j)*fcancmxrow(i,m,j)
+                    smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m)+ smfuncveg_yr(i,m,j)*fcancmxrow(i,m,j)
+                    hetrores_yr_t(i,m)  = hetrores_yr_t(i,m) + hetrores_yr(i,m,j)*fcancmxrow(i,m,j)
+                    autores_yr_t(i,m)   = autores_yr_t(i,m)  + autores_yr(i,m,j)*fcancmxrow(i,m,j)
+                    litres_yr_t(i,m)    = litres_yr_t(i,m)   + litres_yr(i,m,j)*fcancmxrow(i,m,j)
+                    soilcres_yr_t(i,m)  = soilcres_yr_t(i,m) + soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
+                    burnfrac_yr_t(i,m)  = burnfrac_yr_t(i,m) + burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
+                    veghght_yr_t(i,m)   = veghght_yr_t(i,m)  + veghght_yr(i,m,j)*fcancmxrow(i,m,j)
 
                     barefrac=barefrac-fcancmxrow(i,m,j)
 
                 end do !j
 
-                litrmass_yr_t(i,m)=litrmass_yr_t(i,m)+litrmass_yr(i,m,iccp1)*barefrac
-                soilcmas_yr_t(i,m)=soilcmas_yr_t(i,m)+soilcmas_yr(i,m,iccp1)*barefrac
-                hetrores_yr_t(i,m)=hetrores_yr_t(i,m)+hetrores_yr(i,m,iccp1)*barefrac
-                litres_yr_t(i,m)  =litres_yr_t(i,m)  +litres_yr(i,m,iccp1)*barefrac
-                soilcres_yr_t(i,m)=soilcres_yr_t(i,m)+soilcres_yr(i,m,iccp1)*barefrac
-                nep_yr_t(i,m)=nep_yr_t(i,m)+nep_yr(i,m,iccp1)*barefrac
-                nbp_yr_t(i,m)=nbp_yr_t(i,m)+nbp_yr(i,m,iccp1)*barefrac
-                totcmass_yr_t(i,m) = totcmass_yr_t(i,m)+(litrmass_yr(i,m,iccp1) + soilcmas_yr(i,m,iccp1))*barefrac
+                litrmass_yr_t(i,m)= litrmass_yr_t(i,m)+ litrmass_yr(i,m,iccp1)*barefrac
+                soilcmas_yr_t(i,m)= soilcmas_yr_t(i,m)+ soilcmas_yr(i,m,iccp1)*barefrac
+                hetrores_yr_t(i,m)= hetrores_yr_t(i,m)+ hetrores_yr(i,m,iccp1)*barefrac
+                litres_yr_t(i,m)  = litres_yr_t(i,m)  + litres_yr(i,m,iccp1)*barefrac
+                soilcres_yr_t(i,m)= soilcres_yr_t(i,m)+ soilcres_yr(i,m,iccp1)*barefrac
+                nep_yr_t(i,m)     = nep_yr_t(i,m)     + nep_yr(i,m,iccp1)*barefrac
+                nbp_yr_t(i,m)     = nbp_yr_t(i,m)     + nbp_yr(i,m,iccp1)*barefrac
+                totcmass_yr_t(i,m)= totcmass_yr_t(i,m)+ (litrmass_yr(i,m,iccp1) + soilcmas_yr(i,m,iccp1))*barefrac
 
                 !> Add values to the per gridcell vars
-                laimaxg_yr_g(i)=laimaxg_yr_g(i)+ laimaxg_yr_t(i,m)*FAREROT(i,m)
-                stemmass_yr_g(i)=stemmass_yr_g(i)+stemmass_yr_t(i,m)*FAREROT(i,m)
-                rootmass_yr_g(i)=rootmass_yr_g(i)+rootmass_yr_t(i,m)*FAREROT(i,m)
-                litrmass_yr_g(i)=litrmass_yr_g(i)+litrmass_yr_t(i,m)*FAREROT(i,m)
-                soilcmas_yr_g(i)=soilcmas_yr_g(i)+soilcmas_yr_t(i,m)*FAREROT(i,m)
-                vgbiomas_yr_g(i)=vgbiomas_yr_g(i)+vgbiomas_yr_t(i,m)*FAREROT(i,m)
-                totcmass_yr_g(i)=totcmass_yr_g(i)+totcmass_yr_t(i,m)*FAREROT(i,m)
-                npp_yr_g(i)=npp_yr_g(i)+npp_yr_t(i,m)*FAREROT(i,m)
-                gpp_yr_g(i)=gpp_yr_g(i)+gpp_yr_t(i,m)*FAREROT(i,m)
-                nep_yr_g(i)=nep_yr_g(i)+nep_yr_t(i,m)*FAREROT(i,m)
-                nbp_yr_g(i)=nbp_yr_g(i)+nbp_yr_t(i,m)*FAREROT(i,m)
-                emit_co2_yr_g(i)=emit_co2_yr_g(i)+emit_co2_yr_t(i,m)*FAREROT(i,m)
-                emit_co_yr_g(i)=emit_co_yr_g(i)+emit_co_yr_t(i,m)*FAREROT(i,m)
-                emit_ch4_yr_g(i)=emit_ch4_yr_g(i)+emit_ch4_yr_t(i,m)*FAREROT(i,m)
-                emit_nmhc_yr_g(i)=emit_nmhc_yr_g(i)+emit_nmhc_yr_t(i,m)*FAREROT(i,m)
-                emit_h2_yr_g(i)=emit_h2_yr_g(i)+emit_h2_yr_t(i,m)*FAREROT(i,m)
-                emit_nox_yr_g(i)=emit_nox_yr_g(i)+emit_nox_yr_t(i,m)*FAREROT(i,m)
-                emit_n2o_yr_g(i)=emit_n2o_yr_g(i)+emit_n2o_yr_t(i,m)*FAREROT(i,m)
-                emit_pm25_yr_g(i)=emit_pm25_yr_g(i)+emit_pm25_yr_t(i,m)*FAREROT(i,m)
-                emit_tpm_yr_g(i)=emit_tpm_yr_g(i)+emit_tpm_yr_t(i,m)*FAREROT(i,m)
-                emit_tc_yr_g(i)=emit_tc_yr_g(i)+emit_tc_yr_t(i,m)*FAREROT(i,m)
-                emit_oc_yr_g(i)=emit_oc_yr_g(i)+emit_oc_yr_t(i,m)*FAREROT(i,m)
-                emit_bc_yr_g(i)=emit_bc_yr_g(i)+emit_bc_yr_t(i,m)*FAREROT(i,m)
-                hetrores_yr_g(i)=hetrores_yr_g(i)+hetrores_yr_t(i,m)*FAREROT(i,m)
-                autores_yr_g(i) =autores_yr_g(i) +autores_yr_t(i,m)*FAREROT(i,m)
-                litres_yr_g(i)  =litres_yr_g(i)  +litres_yr_t(i,m)*FAREROT(i,m)
-                soilcres_yr_g(i) =soilcres_yr_g(i) +soilcres_yr_t(i,m)*FAREROT(i,m)
-                burnfrac_yr_g(i)=burnfrac_yr_g(i)+burnfrac_yr_t(i,m)*FAREROT(i,m)
-                smfuncveg_yr_g(i)=smfuncveg_yr_g(i)+smfuncveg_yr_t(i,m)*FAREROT(i,m)
-                bterm_yr_g(i)=bterm_yr_g(i)+bterm_yr_t(i,m)*FAREROT(i,m)
-                lterm_yr_g(i)=lterm_yr_g(i)+lterm_yr_t(i,m)*FAREROT(i,m)
-                mterm_yr_g(i)=mterm_yr_g(i)+mterm_yr_t(i,m)*FAREROT(i,m)
-                luc_emc_yr_g(i)=luc_emc_yr_g(i)+luc_emc_yr_t(i,m)*FAREROT(i,m)
-                lucsocin_yr_g(i)=lucsocin_yr_g(i)+lucsocin_yr_t(i,m)*FAREROT(i,m)
-                lucltrin_yr_g(i)=lucltrin_yr_g(i)+lucltrin_yr_t(i,m)*FAREROT(i,m)
-                ch4wet1_yr_g(i) = ch4wet1_yr_g(i)+ch4wet1_yr_t(i,m)*FAREROT(i,m)
-                ch4wet2_yr_g(i) = ch4wet2_yr_g(i)+ch4wet2_yr_t(i,m)*FAREROT(i,m)
-                wetfdyn_yr_g(i) = wetfdyn_yr_g(i)+wetfdyn_yr_t(i,m)*FAREROT(i,m)
-                ch4dyn1_yr_g(i) = ch4dyn1_yr_g(i)+ch4dyn1_yr_t(i,m)*FAREROT(i,m)
-                ch4dyn2_yr_g(i) = ch4dyn2_yr_g(i)+ch4dyn2_yr_t(i,m)*FAREROT(i,m)
-                ch4soills_yr_g(i) = ch4soills_yr_g(i)+ch4soills_yr_t(i,m)*FAREROT(i,m)
-                veghght_yr_g(i) = veghght_yr_g(i) + veghght_yr_t(i,m)*FAREROT(i,m)
+                laimaxg_yr_g(i)   = laimaxg_yr_g(i)   + laimaxg_yr_t(i,m)*FAREROT(i,m)
+                gleafmas_yr_g(i)  = gleafmas_yr_g(i)  + gleafmas_yr_t(i,m)*FAREROT(i,m)
+                gleafmasns_yr_g(i)= gleafmasns_yr_g(i)+ gleafmasns_yr_t(i,m)*FAREROT(i,m)
+                gleafmass_yr_g(i) = gleafmass_yr_g(i) + gleafmass_yr_t(i,m)*FAREROT(i,m)
+                stemmass_yr_g(i)  = stemmass_yr_g(i)  + stemmass_yr_t(i,m)*FAREROT(i,m)
+                stemmassns_yr_g(i)= stemmassns_yr_g(i)+ stemmassns_yr_t(i,m)*FAREROT(i,m)
+                stemmasss_yr_g(i) = stemmasss_yr_g(i) + stemmasss_yr_t(i,m)*FAREROT(i,m)
+                rootmass_yr_g(i)  = rootmass_yr_g(i)  + rootmass_yr_t(i,m)*FAREROT(i,m)
+                rootmassns_yr_g(i)= rootmassns_yr_g(i)+ rootmassns_yr_t(i,m)*FAREROT(i,m)
+                rootmasss_yr_g(i) = rootmasss_yr_g(i) + rootmasss_yr_t(i,m)*FAREROT(i,m)
+                litrmass_yr_g(i)  = litrmass_yr_g(i)  + litrmass_yr_t(i,m)*FAREROT(i,m)
+                soilcmas_yr_g(i)  = soilcmas_yr_g(i)  + soilcmas_yr_t(i,m)*FAREROT(i,m)
+                vgbiomas_yr_g(i)  = vgbiomas_yr_g(i)  + vgbiomas_yr_t(i,m)*FAREROT(i,m)
+                vgbiomasns_yr_g(i)= vgbiomasns_yr_g(i)+ vgbiomasns_yr_t(i,m)*FAREROT(i,m)
+                vgbiomass_yr_g(i) = vgbiomass_yr_g(i) + vgbiomass_yr_t(i,m)*FAREROT(i,m)
+                totcmass_yr_g(i)  = totcmass_yr_g(i)  + totcmass_yr_t(i,m)*FAREROT(i,m)
+                npp_yr_g(i)       = npp_yr_g(i)+ npp_yr_t(i,m)*FAREROT(i,m)
+                gpp_yr_g(i)       = gpp_yr_g(i)+ gpp_yr_t(i,m)*FAREROT(i,m)
+                leafns2s_yr_g(i)     = leafns2s_yr_g(i)     + leafns2s_yr_t(i,m)*FAREROT(i,m)
+                stemns2s_yr_g(i)     = stemns2s_yr_g(i)     + stemns2s_yr_t(i,m)*FAREROT(i,m)
+                rootns2s_yr_g(i)     = rootns2s_yr_g(i)     + rootns2s_yr_t(i,m)*FAREROT(i,m)
+                re_alloc_s2l_yr_g(i) = re_alloc_s2l_yr_g(i) + re_alloc_s2l_yr_t(i,m)*FAREROT(i,m)
+                re_alloc_r2l_yr_g(i) = re_alloc_r2l_yr_g(i) + re_alloc_r2l_yr_t(i,m)*FAREROT(i,m)
+                re_alloc_sr2l_yr_g(i)= re_alloc_sr2l_yr_g(i)+ re_alloc_sr2l_yr_t(i,m)*FAREROT(i,m)
+                nep_yr_g(i)       = nep_yr_g(i)      + nep_yr_t(i,m)*FAREROT(i,m)
+                nbp_yr_g(i)       = nbp_yr_g(i)      + nbp_yr_t(i,m)*FAREROT(i,m)
+                emit_co2_yr_g(i)  = emit_co2_yr_g(i) + emit_co2_yr_t(i,m)*FAREROT(i,m)
+                emit_co_yr_g(i)   = emit_co_yr_g(i)  + emit_co_yr_t(i,m)*FAREROT(i,m)
+                emit_ch4_yr_g(i)  = emit_ch4_yr_g(i) + emit_ch4_yr_t(i,m)*FAREROT(i,m)
+                emit_nmhc_yr_g(i) = emit_nmhc_yr_g(i)+ emit_nmhc_yr_t(i,m)*FAREROT(i,m)
+                emit_h2_yr_g(i)   = emit_h2_yr_g(i)  + emit_h2_yr_t(i,m)*FAREROT(i,m)
+                emit_nox_yr_g(i)  = emit_nox_yr_g(i) + emit_nox_yr_t(i,m)*FAREROT(i,m)
+                emit_n2o_yr_g(i)  = emit_n2o_yr_g(i) + emit_n2o_yr_t(i,m)*FAREROT(i,m)
+                emit_pm25_yr_g(i) = emit_pm25_yr_g(i)+ emit_pm25_yr_t(i,m)*FAREROT(i,m)
+                emit_tpm_yr_g(i)  = emit_tpm_yr_g(i) + emit_tpm_yr_t(i,m)*FAREROT(i,m)
+                emit_tc_yr_g(i)   = emit_tc_yr_g(i)  + emit_tc_yr_t(i,m)*FAREROT(i,m)
+                emit_oc_yr_g(i)   = emit_oc_yr_g(i)  + emit_oc_yr_t(i,m)*FAREROT(i,m)
+                emit_bc_yr_g(i)   = emit_bc_yr_g(i)  + emit_bc_yr_t(i,m)*FAREROT(i,m)
+                hetrores_yr_g(i)  = hetrores_yr_g(i) + hetrores_yr_t(i,m)*FAREROT(i,m)
+                autores_yr_g(i)   = autores_yr_g(i)  + autores_yr_t(i,m)*FAREROT(i,m)
+                litres_yr_g(i)    = litres_yr_g(i)   + litres_yr_t(i,m)*FAREROT(i,m)
+                soilcres_yr_g(i)  = soilcres_yr_g(i) + soilcres_yr_t(i,m)*FAREROT(i,m)
+                burnfrac_yr_g(i)  = burnfrac_yr_g(i) + burnfrac_yr_t(i,m)*FAREROT(i,m)
+                smfuncveg_yr_g(i) = smfuncveg_yr_g(i)+ smfuncveg_yr_t(i,m)*FAREROT(i,m)
+                bterm_yr_g(i)     = bterm_yr_g(i)    + bterm_yr_t(i,m)*FAREROT(i,m)
+                lterm_yr_g(i)     = lterm_yr_g(i)    + lterm_yr_t(i,m)*FAREROT(i,m)
+                mterm_yr_g(i)     = mterm_yr_g(i)    + mterm_yr_t(i,m)*FAREROT(i,m)
+                luc_emc_yr_g(i)   = luc_emc_yr_g(i)  + luc_emc_yr_t(i,m)*FAREROT(i,m)
+                lucsocin_yr_g(i)  = lucsocin_yr_g(i) + lucsocin_yr_t(i,m)*FAREROT(i,m)
+                lucltrin_yr_g(i)  = lucltrin_yr_g(i) + lucltrin_yr_t(i,m)*FAREROT(i,m)
+                ch4wet1_yr_g(i)   = ch4wet1_yr_g(i)  + ch4wet1_yr_t(i,m)*FAREROT(i,m)
+                ch4wet2_yr_g(i)   = ch4wet2_yr_g(i)  + ch4wet2_yr_t(i,m)*FAREROT(i,m)
+                wetfdyn_yr_g(i)   = wetfdyn_yr_g(i)  + wetfdyn_yr_t(i,m)*FAREROT(i,m)
+                ch4dyn1_yr_g(i)   = ch4dyn1_yr_g(i)  + ch4dyn1_yr_t(i,m)*FAREROT(i,m)
+                ch4dyn2_yr_g(i)   = ch4dyn2_yr_g(i)  + ch4dyn2_yr_t(i,m)*FAREROT(i,m)
+                ch4soills_yr_g(i) = ch4soills_yr_g(i)+ ch4soills_yr_t(i,m)*FAREROT(i,m)
+                veghght_yr_g(i)   = veghght_yr_g(i)  + veghght_yr_t(i,m)*FAREROT(i,m)
 
     900         continue !m
 
@@ -4046,13 +4560,26 @@ contains
             !> First write out the per gridcell values
             call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_yr_g' ,timeStamp,'lai', [laimaxg_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_g',timeStamp,'cVeg',[vgbiomas_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_yr_g',timeStamp,'cLeaf',[gleafmas_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_yr_g',timeStamp,'cLeaf_ns',[gleafmasns_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr_g',timeStamp,'cLeaf_s',[gleafmass_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_yr_g',timeStamp,'cStem',[stemmass_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_yr_g',timeStamp,'cStem_ns',[stemmassns_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_yr_g',timeStamp,'cStem_s',[stemmasss_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_yr_g',timeStamp,'cRoot',[rootmass_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_yr_g',timeStamp,'cRoot_ns',[rootmassns_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_yr_g',timeStamp,'cRoot_s',[rootmasss_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_g',timeStamp,'cLitter',[litrmass_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_g',timeStamp,'cSoil',[soilcmas_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'totcmass_yr_g',timeStamp,'cLand',[totcmass_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_yr_g'     ,timeStamp,'npp',[npp_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_yr_g'     ,timeStamp,'gpp',[gpp_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_yr_g'     ,timeStamp,'leafns2s',[leafns2s_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_yr_g'     ,timeStamp,'stemns2s',[stemns2s_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_yr_g'     ,timeStamp,'rootns2s',[rootns2s_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_yr_g' ,timeStamp,'realloc_s2l',[re_alloc_s2l_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_yr_g' ,timeStamp,'realloc_r2l',[re_alloc_r2l_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_yr_g',timeStamp,'realloc_sr2l',[re_alloc_sr2l_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_yr_g'     ,timeStamp,'nep',[nep_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_yr_g'     ,timeStamp,'nbp',[nbp_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_yr_g',timeStamp,'rh',[hetrores_yr_g(i)])
@@ -4099,13 +4626,26 @@ contains
 
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_yr' ,timeStamp,'lai', [laimaxg_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr',timeStamp,'cVeg',[vgbiomas_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_yr',timeStamp,'cLeaf',[gleafmas_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_yr',timeStamp,'cLeaf_ns',[gleafmasns_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr',timeStamp,'cLeaf_s',[gleafmass_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_yr',timeStamp,'cStem',[stemmass_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_yr',timeStamp,'cStem_ns',[stemmassns_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_yr',timeStamp,'cStem_s',[stemmasss_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_yr',timeStamp,'cRoot',[rootmass_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_yr',timeStamp,'cRoot_ns',[rootmassns_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_yr',timeStamp,'cRoot_s',[rootmasss_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr',timeStamp,'cLitter',[litrmass_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr',timeStamp,'cSoil',[soilcmas_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'totcmass_yr',timeStamp,'cLand',[totcmass_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_yr'     ,timeStamp,'npp',[npp_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_yr'     ,timeStamp,'gpp',[gpp_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_yr',timeStamp,'leafns2s',[leafns2s_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_yr',timeStamp,'stemns2s',[stemns2s_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_yr',timeStamp,'rootns2s',[rootns2s_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_yr',timeStamp,'realloc_s2l',[re_alloc_s2l_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_yr',timeStamp,'realloc_r2l',[re_alloc_r2l_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_yr',timeStamp,'realloc_sr2l',[re_alloc_sr2l_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_yr'     ,timeStamp,'nep',[nep_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_yr'     ,timeStamp,'nbp',[nbp_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_yr',timeStamp,'rh',[hetrores_yr(i,m,:)])
@@ -4133,13 +4673,26 @@ contains
                     !> Write out the per tile values
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_yr_t' ,timeStamp,'lai', [laimaxg_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_t',timeStamp,'cVeg',[vgbiomas_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_yr_t',timeStamp,'cLeaf',[gleafmas_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_yr_t',timeStamp,'cLeaf_ns',[gleafmasns_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr_t',timeStamp,'cLeaf_s',[gleafmass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_yr_t',timeStamp,'cStem',[stemmass_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmassns_yr_t',timeStamp,'cStem_ns',[stemmassns_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_yr_t',timeStamp,'cStem_s',[stemmasss_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_yr_t',timeStamp,'cRoot',[rootmass_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_yr_t',timeStamp,'cRoot_ns',[rootmassns_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_yr_t',timeStamp,'cRoot_s',[rootmasss_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_t',timeStamp,'cLitter',[litrmass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_t',timeStamp,'cSoil',[soilcmas_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'totcmass_yr_t',timeStamp,'cLand',[totcmass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_yr_t'     ,timeStamp,'npp',[npp_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_yr_t'     ,timeStamp,'gpp',[gpp_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_yr_t',timeStamp,'leafns2s',[leafns2s_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_yr_t',timeStamp,'stemns2s',[stemns2s_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_yr_t',timeStamp,'rootns2s',[rootns2s_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_yr_t',timeStamp,'realloc_s2l',[re_alloc_s2l_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_yr_t',timeStamp,'realloc_r2l',[re_alloc_r2l_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_yr_t',timeStamp,'realloc_sr2l',[re_alloc_sr2l_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nep_yr_t'     ,timeStamp,'nep',[nep_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_yr_t'     ,timeStamp,'nbp',[nbp_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_yr_t',timeStamp,'rh',[hetrores_yr_t(i,:)])
