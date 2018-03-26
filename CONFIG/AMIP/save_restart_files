@@ -8,6 +8,8 @@ date_in_c=2002_m12               # input run restart date for coupler and NEMO
 runid_out=canam5_tuning_j09a
 date_out=2002_m12                # your run restart date
 
+float1="off"                    # set it on if running in 32-bit
+
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
 
@@ -17,12 +19,24 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
+if [ "$float1" = 'on' ] ; then FLTEXTNSN='_float1' ; else FLTEXTNSN=' ' ; fi
+
 access x mc_${runid_in_a}_${date_in_a}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
 access x mc_${runid_in_a}_${date_in_a}_rs         ; save x mc_${runid_out}_${date_out}_rs         ; release x
 access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime2 x y restart_year=$year_out iyear=`expr $year_out + 1`
+                                                    separmc${FLTEXTNSN} x rs parm parc
                                                     save y mc_${runid_out}_${date_out}_rs         ; release x y
 access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
+
+# save PAR records
+
+# ATTENTION: for now they are taken from the restart file but we need
+# to fix and derive them from model string!!
+cat parm parc > par
+echo "C*RELABL
+C*                      0" | ccc relabl par par.1 ; mv par.1 par
+save    par  ${pfx_out}_${runid_out}_${year_out}_m${month_out}_par
 
 # clean up temp dir
 cd $curdir
