@@ -9,14 +9,6 @@
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
- RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
-
- modver=gcm18
- gcmparm=gcmparm ; stime=900 ; memory1=1000mb
- lopgm=lopgm; oldiag=diag4;
-
  if [ 1 -eq 2 ]; then
    #=#=#=#=# Use when the AGCM is coupled with NEMO via CanCPL
    # NOTE: use_NEMO must be defined in the CPP_I section
@@ -71,83 +63,6 @@
    fi
  fi
 
- gcm_inpfls_extra=gcm_inpfls_extra
-
-#  * ............................ Condef Parameters ............................
-
- samerun=off
- openmp=on
- coupled=on
- parallel_io=off
- fullmodsub=on
-
- script=off
- noprint=on
- nextjob=on
-
- # Alternate path to a directory where .queue/.crawork will be found
- JHOME=''
-
- # Assign variables with the values of HOME and JHOME that have any
- # trailing slash removed, to be used in the following comparison
- jhomenoslash=`echo $JHOME|sed 's/\/$//'`
- homenoslash=`echo $HOME|sed 's/\/$//'`
- # If JHOME is set and not equal to HOME then JHOME is in use
- if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-   # Allow optional reset of DATAPATH/RUNPATH
-   JHOME_DATA=''
-   DATAPATH=${JHOME_DATA:=$DATAPATH}
-   RUNPATH=${JHOME_DATA:=$RUNPATH}
- fi
-
-#  * ............................. Deck Definition .............................
-
-# NOTE: Changes to multisub.cdk are required to pass nnode_c and nproc_c
-#       to gcmjcl from gcmsub
-
- . gcmsub.dk
-
-cat > Model_Input <<'end_of_data'
-
-### gcmparm ###
-
-### parmsub ###
-
- . betapath2  # sets path for beta test version of new diagnostics package
-
-  # Alternate path to a directory where .queue/.crawork will be found
-  JHOME=''
-  DATAPATH="$RUNPATH";
-
-  # Assign variables with the values of HOME and JHOME that have any
-  # trailing slash removed, to be used in the following comparison
-  jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-  homenoslash=`echo $HOME|sed 's/\/$//'`
-  # If JHOME is set and not equal to HOME then JHOME is in use
-  if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-    # Allow optional reset of DATAPATH/RUNPATH
-    JHOME_DATA=''
-    DATAPATH=${JHOME_DATA:=$DATAPATH}
-    RUNPATH=${JHOME_DATA:=$RUNPATH}
-  fi
-
-#  * ........................... Parmsub Parameters ...........................
-
- runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
- RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
-
- year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
- months=1; kfinal="0000000000";
- model=${prefix}_${year}_m${mon}_;
- start=${prefix}_${year_restart}_m${mon_restart}_;
- job="$runid"; run="${RUNID}_${year}_M${mon}";
-
- initime=3601;  initmem="25000mb";
- gcmtime=18000; gcmmem="15000mb";
-
- iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
-
 #  # 2-node configuration (AGCM: 2 nodes, CPL - 1 node shared with AGCM)
 #  phys_node=2
 #  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
@@ -160,7 +75,31 @@ cat > Model_Input <<'end_of_data'
  cmd_runp2=' '
  cmd_runp3=' '
 
- lopgm=lopgm;
+ # Number of MPI tasks
+ nnodex=33
+ # Number of OpenMP threads per MPI task
+ #nprocx=1
+ # Number of physical nodes to map the job to
+ phys_nodex=3
+
+ runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
+ RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
+ username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="_${runid}";
+ 
+ year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
+ months=1; kfinal="0000000000";
+ model=${prefix}_${year}_m${mon}_;
+ start=${prefix}_${year_restart}_m${mon_restart}_;
+ job="$runid"; run="${RUNID}_${year}_M${mon}";
+
+ initime=3601;  initmem="25000mb";
+ gcmtime=18000; gcmmem="15000mb";
+
+ iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
+
+ modver=gcm18
+ lopgm=lopgm; oldiag=diag4; gcmparm=gcmparm
+
  isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
@@ -525,6 +464,7 @@ couplermod="00000";
 # To turn carbon on/off def/undef biogeochem and coupler_ctem
 # NOTE ######################################################
 
+cat >&2 <<end_of_cpp_i
 ##CPP_I_START
 
 cpp1   ---- Various model run-time parameters converted from update
@@ -805,9 +745,9 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 #define use_canam_32bit
 
 ##CPP_I_END
+end_of_cpp_i
 
 # -----------------------------------------------------------
-
 
 #  * .................... Begin Critical Parameters ...........................
 ##PARC
@@ -1074,31 +1014,6 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 
 #  * ...................... End Critical Parameters ...........................
 
-### condef ###
-
- parc_check=off
- float1=on
- initsp=off
- myrssti=off
- openmp=on
- slab=off
- flake=off
- coupled=on
- noprint=on
- nolist=off
- acctcom=on
- xmu=off
- pakjob=off
- debug=off
- noxlfimp=off
- noxlfqinitauto=on
- nextjob=on
- f90mod=on
- plaforce=off
- shortermdir=on
- masterdir=off
- keeprs=off
-
  # --- CanCPL coupler related parameters ---
  use_cancpl=$use_cancpl
  cancpl_ver=''
@@ -1294,65 +1209,38 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
   run_stop_month=NotSet
 
 
-### update script ###
+ gcm_inpfls_extra=gcm_inpfls_extra
 
-%c gcmjcl
+#  * ............................ Condef Parameters ............................
 
-### update model ###
+ nextjob=on
+ samerun=off
+ parallel_io=off
+ parc_check=off
+ float1=on
+ initsp=off
+ myrssti=off
+ openmp=on
+ slab=off
+ flake=off
+ coupled=on
+ noprint=on
+ nolist=off
+ script=off
+ acctcom=on
+ xmu=off
+ pakjob=off
+ debug=off
+ noxlfimp=off
+ noxlfqinitauto=on
+ f90mod=on
+ plaforce=off
+ keeprs=off
 
-%c duparm1_mod
-%c cnevdt_mod
-%c cnparm_mod
-%c cnparmb_mod
-%c cnparmt_mod
-%c coadat_mod
-%c compar_mod
-%c fpdef_mod
-%c mbnds_mod
-%c rdmod_mod
-%c scparm_mod
-%c sdcode_mod
-%c sdemi_mod
-%c sdparm_mod
-%c sdphys_mod
-%c sdpio_mod
-%c sdtblf_mod
-%c sdtmp_mod
-%c solvar2
-%c msizes
-%c psizes_19
-%c ghgts2_defs
-%c aerosol_defs
-%c ozone_defs
-%c phys_parm_defs
-%c cosp5
-%c rad_force2
+ rundiag=on # on to submit diagnostic job from gcmrun.dk
 
-%c gcm18
-%c core18p
-%c core15di
-%c physici
-%c rstarth
-%c dyncal4d
-%c sfcproc2
-%c spec_fwd_xfer2
-%c spec_bwd_xfer2
-%c wrap_gather
-%c trinfo10
-%c init_aerosol_scenario
-%c init_ghg_scenario2
-%c init_ozone_scenario
-%c init_phys_parm
-%c interp_ghg_scenario2
-%c restart_ctem
-%c ctem_mpi_putfld
-%c mpi_getcpl2
-%c mpi_putggb2
+#  * ............................. Deck Definition .............................
 
-### update sub ###
-
-end_of_data
-
- . endjcl.cdk
+. gcmrun.dk
 
 #end_of_job
