@@ -1,4 +1,6 @@
 #!/bin/sh
+set -e
+
 runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
 
