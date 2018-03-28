@@ -123,14 +123,7 @@ on hare or brooks.
     No need to modify the start and stop parameters as they will be substituted automatically.
 
 
-4. **Save restarts to RUNPATH**
-
-    As before, users are responsible for making sure they have the correct restarts saved on RUNPATH for their run. At present there is no
-    "hacker job" to setup restarts. All runs are being continued off restarts existing on disk. `setup-canesm` will extract the script
-    `save_restart_files_runid`, which you can execute to save the default restarts (modify as appropriate).<br><br>
-
-
-5. **Compile the executables and submit the job**
+4. **Compile the executables and submit the job**
 
     This is a change from the old system. Executables are currently compiled interactively by the user. `setup-canesm` will have extracted a file called
   ` compile_XXX` (where XXX is the runid). Execute the compile script to do the compilation, specifying the model job as the first command line argument:
@@ -144,16 +137,6 @@ on hare or brooks.
 
     NOTE: compilation has changed as we modernize the code and begin to use real makefiles. We are currently in a transition period, but ultimately
     the new system should be significantly faster and provide more functionality and flexibility for developers. <br><br>
-
-    If you want the job to be submitted automatically after compilation finishes, add to the bottom of you compile script:
-
-        rsub brooks $MODEL_JOB
-
-    You could alternatively do this as:
-
-        ./compile_XXX XXX_2652m01_2656m12_job ; rsub brooks XXX_2652m01_2656m12_job
-
-    Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
 
     **TIP**: When debugging AGCM code, it is useful to go directly to the build directory
 
@@ -174,7 +157,28 @@ on hare or brooks.
 
     After that, repeat the above steps.
 
-6. **Record the run in the database**
+5. **Save restarts to RUNPATH**
+
+    `setup-canesm` will extract the script `save_restart_files_XXX`, which you can execute to save the default restarts (modify as appropriate).
+
+        save_restart_files_XXX
+
+    As before, users are responsible for making sure they have the correct restarts saved on RUNPATH for their run. 
+    The save_restart_file script now contains the hacker job to reset the count value in the restart file to correspond to model year.
+    All runs are being continued off restarts existing on disk. <br><br>
+
+
+6. Submit the job.
+
+        rsub brooks $MODEL_JOB
+
+    If you want to submit the job to be submitted automatically after compilation finishes, do the following:
+
+        ./compile_XXX XXX_2652m01_2656m12_job ; ./save_restart_files_XXX ; rsub brooks XXX_2652m01_2656m12_job
+
+    Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
+
+7. **Record the run in the database**
 
     Currently this must be done manually, but will be automated in future. Edit the relevant table
     [on twiki](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/CanESM5DevRuns), starting a new one if required.<br><br>
