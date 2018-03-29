@@ -16,7 +16,7 @@ runid=runid
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
 start=2652
-stop=2660
+stop=2652
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -36,7 +36,7 @@ with_gcmpak=1
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=0
+with_rtd=1
 year_rtdiag_start=2652 # set this to the first year of the simulation !!!
 
 # with_rtd_cpl = 0 means include creation of Coupler RTD
@@ -61,10 +61,10 @@ with_time_series=0
 
 # with_pool = 1 means include pooling of diagnsotic files
 # with_pool = anything else means do not include pooling
-with_pool=1
+with_pool=0
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
+chunk_size=12
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -223,7 +223,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=off
   noprint=$noprint
   debug=$debug
-  crawork=${runid}_diagjob
+  crawork=${runid}_diagjob_$$
 
   gcmtime=10800
   memory1=10000mb
@@ -251,7 +251,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mask_.nc nemors.tar+12'
+  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar+12'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -261,12 +261,12 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc mask_.nc nemors.tar 1m_ptrc_t.nc 1m_diad_t.nc'
+  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc mesh_mask.nc nemors.tar 1m_ptrc_t.nc 1m_diad_t.nc'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mask_.nc'
+  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mesh_mask.nc'
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 

@@ -532,7 +532,7 @@ cpp1   ---- Set the use of solar variability.
 #undef with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
-#undef explvol
+#      define explvol
 
 cpp1   ---- Set the (possible) use of modeling inland lakes.
 cpp1   ---- These two choices are mutually exclusive and

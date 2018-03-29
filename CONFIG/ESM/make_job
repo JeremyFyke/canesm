@@ -3,7 +3,7 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=runid
-months=6
+months=12
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
@@ -11,7 +11,7 @@ JOBDESC="${runid}_base:m basefile_post:12m"
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
 start=2752
-stop=2752
+stop=2760
 
 year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
@@ -220,7 +220,7 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.true.
+  couple_serial=.false.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
@@ -240,13 +240,13 @@ cat >> $jobdefs << end_jobdefs
   ocnmod="00002"
   icemod="00001"
   # Use a 1 day coupling frequency
-  # ksteps=96
-  # isbeg=96
-  # israd=96
+  ksteps=96
+  isbeg=96
+  israd=96
   # Use a 3 hour coupling frequency
-  ksteps=12
-  isbeg=12
-  israd=12
+  # ksteps=12
+  # isbeg=12
+  # israd=96 # set 24-h saving frequency
   # Use a 1 hour coupling frequency
   # ksteps=4
   # isbeg=4
