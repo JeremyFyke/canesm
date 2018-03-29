@@ -657,7 +657,7 @@ cpp1   ---- Select operating mode(s) for the coupler
 #undef coupler_debug
 
 cpp1   ---- Flag for selecting use of the biogeochem option
-cpp1 #      define biogeochem
+#      define biogeochem
 
 cpp1   ---- Flag for using the ctem code
 #      define agcm_ctem
@@ -1181,7 +1181,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nemo_carbon = off means use physical ocean only
  # nemo_carbon = on  means include PISCES
- nemo_carbon=off
+ nemo_carbon=on
 
  # nemo_trc = off means no passive tracers
  # nemo_trc = on  means include passive tracers (TOP).
@@ -1189,7 +1189,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
- nemo_cmoc=off
+ nemo_cmoc=on
 
  # nemo_pisces_offline = off means use online model
  # nemo_pisces_offline = on  means use offline model with prescribed velocities
@@ -1216,7 +1216,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'

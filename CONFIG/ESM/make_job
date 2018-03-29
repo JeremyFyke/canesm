@@ -315,7 +315,7 @@ cat >> $jobdefs << end_jobdefs
   # nemo_nn_stock=1
 
   # The number of NEMO time steps between calls to sbc and LIM2 (or CICE)
-  nemo_nn_fsbc=3
+  nemo_nn_fsbc=1
 
   # nemo_nn_ice identifies the ice model
   #   nemo_nn_ice = 0 mean no sea ice
