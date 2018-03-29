@@ -4,16 +4,20 @@
 !!The turnover of stem and root components is modelled via their PFT-dependent specified lifetimes. The litter generation (\f$kg\,C\,m^{-2}\f$ \f$day^{-1}\f$) associated with turnover of stem (\f$D_\mathrm{S}\f$) and root (\f$D_\mathrm{R}\f$) components is calculated based on the amount of biomass in the respective components (\f$C_\mathrm{S}, C_\mathrm{R}\f$; \f$kg\,C\,m^{-2}\f$) and their respective turnover timescales (\f$\tau_\mathrm{S}\f$ and \f$\tau_\mathrm{R}\f$; \f$yr\f$; see also ctem_params.f90) as
 !!\f[ \label{citod} D_{i} = C_{i}\left[1 - \exp\left(-\frac{1}{365\,\tau_{i}}\right)\right],\quad i = S, R.\f]
 !!
-      subroutine turnover (stemmass, rootmass,  lfstatus,    ailcg,
-     1                          il1,      il2,   leapnow,
-     2                         sort, nol2pfts,  fcancmx,
-c    3 ------------------ inputs above this line ----------------------   
+      subroutine turnover (stemmass, stemmass_ns, stemmass_s, 
+     1                     rootmass, rootmass_ns, rootmass_s,
+     2                     lfstatus, ailcg, il1,  il2,leapnow,
+     3                     sort,     nol2pfts,    fcancmx,
+c    & ------------------- inputs above this line -----------   
      4                     stmhrlos, rothrlos,
-c    5 ----------- inputs which are updated above this line -----------
-     6                     stemlitr, rootlitr)
-c    7 ------------------outputs above this line ----------------------
+c    5 ------------------- inputs updated above this line ---
+     6                     stemlitr, stemlitr_ns, stemlitr_s,
+     7                     rootlitr, rootlitr_ns, rootlitr_s)
+c    8 ------------------- outputs above this line ----------
 c
-c               
+c     28 Mar 2017   - Add in non-structural and structural pools.
+c     A. Asaadi               
+c
 c     17  Jan 2014  - Moved parameters to global file (ctem_params.f90)
 c     J. Melton
 c
@@ -44,25 +48,41 @@ c
       integer n
       integer m
       integer k1,  k2
-      logical :: leapnow     !< true if this year is a leap year. Only used if the switch 'leap' is true.
+      logical :: leapnow        !<true if this year is a leap year. Only used if the switch 'leap' is true.
 c
-      integer sort(icc)      !<index for correspondence between 9 ctem pfts and size 12 of parameter vectors
-      integer nol2pfts(ican) !<number of level 2 ctem pfts
+      integer sort(icc)         !<index for correspondence between 9 ctem pfts and size 12 of parameter vectors
+      integer nol2pfts(ican)    !<number of level 2 ctem pfts
 c
-      real stemmass(ilg,icc) !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-      real rootmass(ilg,icc) !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-      real ailcg(ilg,icc)    !<green or live lai
-      real fcancmx(ilg,icc)  !<max. fractional coverage of ctem's 9 pfts, but this can be modified by 
-                             !<land-use change, and competition between pfts
+      real stemmass(ilg,icc)    !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real stemmass_ns(ilg,icc) !<non-structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real stemmass_s(ilg,icc)  !<structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass(ilg,icc)    !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass_ns(ilg,icc) !<non-structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass_s(ilg,icc)  !<structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real ailcg(ilg,icc)       !<green or live lai
+      real fcancmx(ilg,icc)     !<max. fractional coverage of ctem's 9 pfts, but this can be modified by 
+                                !<land-use change, and competition between pfts
 c
-      real stemlitr(ilg,icc) !<stem litter \f$(kg c/m^2)\f$
-      real rootlitr(ilg,icc) !<root litter \f$(kg c/m^2)\f$
-      real nrmlsmlr(ilg,icc) !<stem litter from normal turnover
-      real nrmlrtlr(ilg,icc) !<root litter from normal turnover
-      real rothrlos(ilg,icc) !<root death for crops. when in "harvest" mode for crops, root is assumed
-                             !<to die in a similar way as stem is harvested.
-      real stmhrlos(ilg,icc) !<stem harvest loss for crops. when in "harvest" mode for crops, stem is 
-                             !<also assumed to be harvested and this generates litter.
+      real stemlitr(ilg,icc)    !<stem litter \f$(kg c/m^2)\f$
+      real stemlitr_ns(ilg,icc) !<non-structural stem litter \f$(kg c/m^2)\f$
+      real stemlitr_s(ilg,icc)  !<structural stem litter \f$(kg c/m^2)\f$
+      real rootlitr(ilg,icc)    !<root litter \f$(kg c/m^2)\f$
+      real rootlitr_ns(ilg,icc) !<non-structural root litter \f$(kg c/m^2)\f$
+      real rootlitr_s(ilg,icc)  !<structural root litter \f$(kg c/m^2)\f$
+      real nrmlsmlr(ilg,icc)    !<stem litter from normal turnover
+      real nrmlsmlr_ns(ilg,icc) !<non-structural stem litter from normal turnover
+      real nrmlsmlr_s(ilg,icc)  !<structural stem litter from normal turnover
+      real nrmlrtlr(ilg,icc)    !<root litter from normal turnover
+      real nrmlrtlr_ns(ilg,icc) !<non-structural root litter from normal turnover
+      real nrmlrtlr_s(ilg,icc)  !<structural root litter from normal turnover
+      real rothrlos(ilg,icc)    !<root death for crops. when in "harvest" mode for crops, root is assumed
+                                !<to die in a similar way as stem is harvested.
+      real rothrlos_ns(ilg,icc) !<non-structural root death for crops.
+      real rothrlos_s(ilg,icc)  !<structural root death for crops. 
+      real stmhrlos(ilg,icc)    !<stem harvest loss for crops. when in "harvest" mode for crops, stem is 
+                                !<also assumed to be harvested and this generates litter.
+      real stmhrlos_ns(ilg,icc) !<non-structural stem harvest loss for crops.
+      real stmhrlos_s(ilg,icc)  !<structural stem harvest loss for crops.
 !>
 !!------------------------------------------------------------------
 !!Constants and parameters are located in ctem_params.f90
@@ -72,10 +92,18 @@ c
 !!
       do 140 j = 1,icc
         do 150 i = il1, il2
-          stemlitr(i,j)=0.0
-          rootlitr(i,j)=0.0
-          nrmlsmlr(i,j)=0.0          
-          nrmlrtlr(i,j)=0.0          
+          stemlitr(i,j)   =0.0
+          stemlitr_ns(i,j)=0.0
+          stemlitr_s(i,j) =0.0
+          rootlitr(i,j)   =0.0
+          rootlitr_ns(i,j)=0.0
+          rootlitr_s(i,j) =0.0
+          nrmlsmlr(i,j)   =0.0
+          nrmlsmlr_ns(i,j)=0.0
+          nrmlsmlr_s(i,j) =0.0          
+          nrmlrtlr(i,j)   =0.0
+          nrmlrtlr_ns(i,j)=0.0
+          nrmlrtlr_s(i,j) =0.0
 150     continue                  
 140   continue
 !>
@@ -93,22 +121,38 @@ c
         if(stemlife(n).gt.zero)then
 
          if (leapnow) then 
-          nrmlsmlr(i,j)=stemmass(i,j)*
-     &                  (1.0-exp(-1.0/(366.0*stemlife(n))))  
+          nrmlsmlr(i,j)   =stemmass(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*stemlife(n))))  
+          nrmlsmlr_ns(i,j)=stemmass_ns(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*stemlife(n))))
+          nrmlsmlr_s(i,j) =stemmass_s(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*stemlife(n))))
          else 
-          nrmlsmlr(i,j)=stemmass(i,j)*
-     &                  (1.0-exp(-1.0/(365.0*stemlife(n))))  
+          nrmlsmlr(i,j)   =stemmass(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*stemlife(n))))  
+          nrmlsmlr_ns(i,j)=stemmass_ns(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*stemlife(n))))
+          nrmlsmlr_s(i,j) =stemmass_s(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*stemlife(n))))
          endif 
 
         endif
 
         if(rootlife(n).gt.zero)then
          if (leapnow) then 
-          nrmlrtlr(i,j)=rootmass(i,j)*
-     &                  (1.0-exp(-1.0/(366.0*rootlife(n))))  
+          nrmlrtlr(i,j)   =rootmass(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*rootlife(n))))  
+          nrmlrtlr_ns(i,j)=rootmass_ns(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*rootlife(n))))
+          nrmlrtlr_s(i,j) =rootmass_s(i,j)*
+     &                     (1.0-exp(-1.0/(366.0*rootlife(n))))
          else 
-          nrmlrtlr(i,j)=rootmass(i,j)*
-     &                  (1.0-exp(-1.0/(365.0*rootlife(n))))  
+          nrmlrtlr(i,j)   =rootmass(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*rootlife(n))))  
+          nrmlrtlr_ns(i,j)=rootmass_ns(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*rootlife(n))))
+          nrmlrtlr_s(i,j) =rootmass_s(i,j)*
+     &                     (1.0-exp(-1.0/(365.0*rootlife(n))))
          endif 
         endif
        endif
@@ -137,24 +181,52 @@ c
               stmhrlos(i,m)=stemmass(i,m)*(1.0/stmhrspn)
             endif
 c
-            if(lfstatus(i,m).eq.3.and.rothrlos(i,m).le.zero.and.
-     &      rootmass(i,m).gt.zero)then          
-              rothrlos(i,m)=rootmass(i,m)*(1.0/stmhrspn)   
+            if (stemmass(i,m).ne.0.0)then
+                stmhrlos_ns(i,m)=(stemmass_ns(i,m)/stemmass(i,m))*
+     &                            stmhrlos(i,m)
+                stmhrlos_s(i,m) =(stemmass_s(i,m)/stemmass(i,m))*
+     &                            stmhrlos(i,m)
+            else
+                stmhrlos_ns(i,m)= 0.0
+                stmhrlos_s(i,m) = 0.0
             endif
 c
-            if(stemmass(i,m).le.zero.or.lfstatus(i,m).eq.1.or.
-     &      lfstatus(i,m).eq.2)then
-              stmhrlos(i,m)=0.0
+            if (lfstatus(i,m).eq.3.and.rothrlos(i,m).le.zero.and.
+     &          rootmass(i,m).gt.zero)then
+                rothrlos(i,m)   =rootmass(i,m)*(1.0/stmhrspn)
             endif
 c
-            if(rootmass(i,m).le.zero.or.lfstatus(i,m).eq.1.or.
-     &      lfstatus(i,m).eq.2)then
-              rothrlos(i,m)=0.0
+            if (rootmass(i,m).ne.0.0)then
+                rothrlos_ns(i,m)=(rootmass_ns(i,m)/rootmass(i,m))*
+     &                            rothrlos(i,m)
+                rothrlos_s(i,m) =(rootmass_s(i,m)/rootmass(i,m))*
+     &                            rothrlos(i,m)
+           else
+                rothrlos_ns(i,m)= 0.0
+                rothrlos_s(i,m) = 0.0
+           endif
+
+            if (stemmass(i,m).le.zero.or.lfstatus(i,m).eq.1.or.
+     &          lfstatus(i,m).eq.2)then
+                stmhrlos(i,m)   = 0.0
+                stmhrlos_ns(i,m)= 0.0
+                stmhrlos_s(i,m) = 0.0
+            endif
+c
+            if (rootmass(i,m).le.zero.or.lfstatus(i,m).eq.1.or.
+     &          lfstatus(i,m).eq.2)then
+                rothrlos(i,m)   = 0.0
+                rothrlos_ns(i,m)= 0.0
+                rothrlos_s(i,m) = 0.0
             endif
 c
           else
-            stmhrlos(i,m)=0.0
-            rothrlos(i,m)=0.0
+                stmhrlos(i,m)   = 0.0
+                stmhrlos_ns(i,m)= 0.0
+                stmhrlos_s(i,m) = 0.0
+                rothrlos(i,m)   = 0.0
+                rothrlos_ns(i,m)= 0.0
+                rothrlos_s(i,m) = 0.0
           endif
          endif
 260     continue
@@ -166,8 +238,12 @@ c
       do 350 j = 1, icc
         do 360 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-          stemlitr(i,j)=nrmlsmlr(i,j)+stmhrlos(i,j)
-          rootlitr(i,j)=nrmlrtlr(i,j)+rothrlos(i,j)
+          stemlitr(i,j)   = nrmlsmlr(i,j)   + stmhrlos(i,j)
+          stemlitr_ns(i,j)= nrmlsmlr_ns(i,j)+ stmhrlos_ns(i,j)
+          stemlitr_s(i,j) = nrmlsmlr_s(i,j) + stmhrlos_s(i,j)
+          rootlitr(i,j)   = nrmlrtlr(i,j)   + rothrlos(i,j)
+          rootlitr_ns(i,j)= nrmlrtlr_ns(i,j)+ rothrlos_ns(i,j)
+          rootlitr_s(i,j) = nrmlrtlr_s(i,j) + rothrlos_s(i,j)
          endif
 360     continue
 350   continue

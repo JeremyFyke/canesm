@@ -40,10 +40,10 @@
      5                    rootmass,    rootmass_ns, rootmass_s,
      6                    sort,        nol2pfts,    fcancmx, 
      7                    isand,       iday,        radl,
-c    7  ----------------- inputs above this line ----------------------   
+c    & ------------------ inputs above this line ----------------------   
      8                    afrleaf,  afrstem,  afrroot,
      9                    wtstatus, ltstatus, THFC, THLW) ! Added missing THFC/THLW, EC Jan 17/2017.
-c    10 ------------------outputs  above this line ---------------------
+c    & ------------------ outputs  above this line ---------------------
 c
 c     14 June 2017 - Allocation fraction to leaves after summer sosltice
 c     A. Asaadi      is modified for ndl-dcd, bdl-dcd-cold, and C3 grasses. 
@@ -76,10 +76,10 @@ c     ilg       - no. of grid cells in latitude circle
 c     ican      - no. of class pfts
 c
 
-      use ctem_params,     only : eta, pi, kappa, kn, abszero, icc, ilg,
-     1                            ignd, kk, ican, omega, epsilonl,
-     2                            epsilons, epsilonr, caleaf, castem,
-     3                            caroot, consallo, rtsrmin, aldrlfon
+      use ctem_params,      only : eta, pi,kappa, kn, abszero, icc, ilg,
+     1                             ignd, kk,ican, omega, epsilonl,
+     2                             epsilons, epsilonr, caleaf, castem,
+     3                             caroot, consallo, rtsrmin, aldrlfon
 c
       implicit none
       integer il1                  !<input: il1=1
@@ -412,7 +412,7 @@ c         find min. stem+root biomass needed to support the green leaf
 c         biomass.
           mnstrtms(i,j)=eta(n)*(gleafmas(i,j)**kappa(n))
 c
-          if( (stemmass(i,j)+rootmass(i,j)).lt.mnstrtms(i,j)) then   
+          if( (stemmass_s(i,j)+rootmass_s(i,j)).lt.mnstrtms(i,j)) then   
             if( (afrstem(i,j)+afrroot(i,j)).gt.abszero ) then
               aleaf(i,j)=min(0.05,afrleaf(i,j))
               diff  = afrleaf(i,j)-aleaf(i,j)
@@ -454,6 +454,92 @@ c
          endif
 542     continue
 541   continue
+
+
+!>
+!Reducing allocation fraction to leaf after summer solstice for ndl-dcd, bdl-dcd-cold, and grasses.
+!This is part of our model improvement to obtain an earlier leafout similar to observation.
+!                                                                       
+      day=real(iday)
+      do 543 i = il1, il2  !find day length using day of year and latitude.
+         theta = 0.2163108 + 2.0*atan(0.9671396*tan(0.0086*(day-186.0)))
+         thetamax_nh = 0.2163108 + 2.0*atan(0.9671396* 
+     &                                   tan(0.0086*(172-186.0)))
+         thetamax_sh = 0.2163108 + 2.0*atan(0.9671396*
+     &                                   tan(0.0086*(356-186.0)))
+         decli       = asin(0.39795*cos(theta))    !solar declination
+         declimax_nh = asin(0.39795*cos(thetamax_nh)) 
+         declimax_sh = asin(0.39795*cos(thetamax_sh))
+         term      = (sin(radl(i))*sin(decli))/(cos(radl(i))*cos(decli))
+         term      = max(-1.0,min(term,1.0))
+         termmax_nh= (sin(radl(i))*sin(declimax_nh))/ 
+     &                                (cos(radl(i))*cos(declimax_nh))
+         termmax_sh= (sin(radl(i))*sin(declimax_sh))/
+     &                                (cos(radl(i))*cos(declimax_sh))
+         termmax_nh= max(-1.0,min(termmax_nh,1.0))
+         termmax_sh= max(-1.0,min(termmax_sh,1.0))
+
+         daylngth(i)      = 24.0-(24.0/pi)*acos(term)
+         daylngthmax_nh(i)= 24.0-(24.0/pi)*acos(termmax_nh)
+         daylngthmax_sh(i)= 24.0-(24.0/pi)*acos(termmax_sh)
+
+         do 544 j = 1, icc
+            if( (ailcg(i,j).gt.0.0) .and. (j.eq.2 .or. j.eq.4
+     &          .or. j.eq.8)) then !for ndl-dcd,bdl-dcd-cold, and C3 grasses.
+
+             aleaf(i,j) = afrleaf(i,j)
+c            astem(i,j) = afrstem(i,j)
+c            aroot(i,j) = afrroot(i,j)
+
+             if( iday.ge.172 .and. radl(i).gt.0. .and.       !---Northern hemisphere, after summer solstice 
+     &           lfstatus(i,j).ne.4 ) then
+                   if (daylngth(i).gt.daylngthmax_nh(i))then
+                      daylngthmax_nh(i)=daylngth(i)
+                   endif
+
+                   aleaf(i,j)= afrleaf(i,j)*
+     &                   min(1.0,(daylngth(i)/(daylngth(i)+
+     &                   (daylngthmax_nh(i)-daylngth(i))*
+     &                   0.5*(tanh(20.*(radl(i)-0.698131))+1.)))**20)
+
+             elseif( (iday.ge.356 .or. iday.le.172) .and.    !---Southern hemisphere, after summer solstice 
+     &               radl(i).lt.0..and. lfstatus(i,j).ne. 4) then  
+
+                   if (daylngth(i).gt.daylngthmax_sh(i))then
+                      daylngthmax_sh(i)=daylngth(i)
+                   endif
+                   aleaf(i,j)= afrleaf(i,j)*
+     &                   min(1.0,(daylngth(i)/(daylngth(i)+
+     &                   (daylngthmax_sh(i)-daylngth(i))*
+     &                   0.5*(tanh(20.*(-radl(i)-0.698131))+1.)))**20)
+
+             endif !north/south solstice
+
+             diff  = afrleaf(i,j) - aleaf(i,j)
+             if (afrleaf(i,j).lt.1.0) then 
+               if((afrstem(i,j)+afrroot(i,j)).gt.abszero) then
+                 term1 = afrstem(i,j) /(afrstem(i,j)+afrroot(i,j))
+                 term2 = afrroot(i,j) /(afrstem(i,j)+afrroot(i,j))
+               else
+                 term1 = 0.0
+                 term2 = 0.0
+               endif
+               astem(i,j)  = afrstem(i,j) + diff*term1
+               aroot(i,j)  = afrroot(i,j) + diff*term2
+             else
+               astem(i,j)  = afrstem(i,j) + diff*0.5
+               aroot(i,j)  = afrroot(i,j) + diff*0.5
+             endif
+
+!      write(*,*)iday,lfstatus(i,j),afrleaf(i,j),aleaf(i,j) 
+             afrstem(i,j)= astem(i,j)
+             afrroot(i,j)= aroot(i,j)
+             afrleaf(i,j)= aleaf(i,j)
+
+            endif !dcd-trees      
+544      continue       
+543   continue
+
 !>
 !!finally check if all allocation fractions are positive and check
 !!again they all add to one.
@@ -462,10 +548,10 @@ c
         do 560 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then 
           if( (afrleaf(i,j).lt.0.0).or.(afrstem(i,j).lt.0.0).or.
-     &    (afrroot(i,j).lt.0.0))then
+     &        (afrroot(i,j).lt.0.0))then
            write(6,2200) i,j
 2200       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions 
-     & negative') 
+     &              negative') 
            write(6,2100)afrleaf(i,j),afrstem(i,j),afrroot(i,j)
 2100       format(' aleaf = ',f12.9,' astem = ',f12.9,' aroot = ',f12.9)
            call xit('allocate',-3)

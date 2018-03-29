@@ -372,7 +372,7 @@ real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted 
 real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
 real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
 real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
-real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
+real, dimension(ilg),     intent(out) :: lterm          !< lightning term for fire probabilty calc
 real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
 real, dimension(ilg), intent(out) :: ch4wet1            !<
 real, dimension(ilg), intent(out) :: ch4wet2            !<
@@ -603,7 +603,7 @@ real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 icount=0
 do 95 j = 1, ican
   do 96 m = 1, nol2pfts(j)
-    n      = (j-1)*l2max + m
+    n = (j-1)*l2max + m
     icount = icount + 1
     sort(icount)= n
 96    continue
@@ -1139,7 +1139,7 @@ do 270 j = 1, icc
 !>
 do 300 j = 1, icc
   do 310 i = il1, il2
-    if( nppveg(i,j).gt.zero ) then
+    if( nppveg(i,j).gt.zero .and. lfstatus(i,j).ne.4 ) then
         rgveg(i,j)=grescoef(sort(j))*nppveg(i,j)
     else
         rgveg(i,j)=0.0
@@ -1400,7 +1400,7 @@ do 470 j = 1,icc
 !    -------------------------------------------------------------------
 
 !>Estimate allocation fractions for leaf, stem, and root components.
-
+      
        call allocate (lfstatus,   thliqc,      ailcg,       ailcb,     &
      &                il1,        il2,         sand,        clay,      &
      &                rmatctem,   gleafmas,    gleafmas_ns, gleafmas_s,&
@@ -1760,72 +1760,60 @@ do 680 j = 1, ignd
 !!Call the phenology subroutine, which determines the leaf growth
 !!status, calculates leaf litter, and converts green grass into brown.
 !!
-
-call phenolgy(gleafmas, bleafmas, &
-     &                         il1,      il2,  leapnow,tbarccs,&
-     &                      thliqc,     THLW,     THFC,       ta,&
-     &                    pheanveg,     iday,     radj, roottemp,&
-     &                    rmatctem, stemmass, rootmass,     sort,&
-     &                    nol2pfts,  fcancmx,  isand, &
-     &                    flhrloss, leaflitr, lfstatus,  pandays,&
-     &                    colddays,thicec)
+call phenolgy(gleafmas, gleafmas_ns, gleafmas_s, bleafmas,  &
+     &        il1,      il2,         leapnow,    tbarccs,   &
+     &        thliqc,   THLW,        THFC,       ta,        &
+     &        pheanveg, iday,        radj,       roottemp,  &
+     &        rmatctem, stemmass,    stemmass_ns,stemmass_s,&
+     &        rootmass, rootmass_ns, rootmass_s, sort,      &
+     &        nol2pfts, fcancmx,     isand,                 &
+     &        flhrloss, leaflitr,    lfstatus,   pandays,   &
+     &        colddays, thicec,      re_alloc_s2l,          &
+     &        re_alloc_r2l,          re_alloc_sr2l)
 !
 !    -------------------------------------------------------------------
 !>
 !!while leaf litter is calculated in the phenology subroutine, stem
 !!and root turnover is calculated in the turnover subroutine.
 !!
-call turnover (stemmass, rootmass,  lfstatus,    ailcg,&
-     &                          il1,      il2,   leapnow,&
-     &                         sort, nol2pfts,  fcancmx,&
-     &                     stmhrlos, rothrlos,&
-     &                     stemlitr, rootlitr)
-
-!>Update green leaf biomass for trees and crops and brown leaf biomass for grasses
-
-k1=0
-do 700 j = 1, ican
-    if(j.eq.1) then
-        k1 = k1 + 1
-    else
-        k1 = k1 + nol2pfts(j-1)
-    endif
-    k2 = k1 + nol2pfts(j) - 1
-    do 705 m = k1, k2
-        do 710 i = il1, il2
-
-            if(j.le.3)then    ! trees and crops
-                gleafmas(i,m)=gleafmas(i,m)-leaflitr(i,m)
-                if( gleafmas(i,m).lt.0.0) then
-                    leaflitr(i,m)=leaflitr(i,m)+gleafmas(i,m)
-                    gleafmas(i,m)=0.0
-                endif
-            else              ! grasses
-                bleafmas(i,m)=bleafmas(i,m)-leaflitr(i,m)
-                if( bleafmas(i,m).lt.0.0) then
-                    leaflitr(i,m)=leaflitr(i,m)+bleafmas(i,m)
-                    bleafmas(i,m)=0.0
-                endif
-            endif
-
-710     continue
-705    continue
-700   continue
+call turnover (stemmass, stemmass_ns, stemmass_s, &
+     &         rootmass, rootmass_ns, rootmass_s, &
+     &         lfstatus, ailcg, il1,  il2,leapnow,&
+     &         sort,     nol2pfts,    fcancmx,    &
+     &         stmhrlos, rothrlos,                &
+     &         stemlitr, stemlitr_ns, stemlitr_s, &
+     &         rootlitr, rootlitr_ns,rootlitr_s)
 
 !>Update stem and root biomass for litter deductions
 
 do 780 j = 1, icc
   do 790 i = il1, il2
-    stemmass(i,j)=stemmass(i,j)-stemlitr(i,j)
-    if( stemmass(i,j).lt.0.0) then
-        stemlitr(i,j)=stemlitr(i,j)+stemmass(i,j)
-        stemmass(i,j)=0.0
+    stemmass(i,j)   = stemmass(i,j)   - stemlitr(i,j)
+    stemmass_ns(i,j)= stemmass_ns(i,j)- stemlitr_ns(i,j)
+    stemmass_s(i,j) = stemmass_s(i,j) - stemlitr_s(i,j)
+!
+    if(stemmass(i,j).lt.0.0 .or. stemmass_ns(i,j).lt.0.0 .or.&
+&      stemmass_s(i,j).lt.0.0) then
+       stemlitr(i,j)   = stemlitr(i,j)+stemmass(i,j)
+       stemmass(i,j)   = 0.0
+       stemlitr_ns(i,j)= stemlitr_ns(i,j)+stemmass_ns(i,j)
+       stemmass_ns(i,j)= 0.0
+       stemlitr_s(i,j) = stemlitr_s(i,j)+stemmass_s(i,j)
+       stemmass_s(i,j) = 0.0
     endif
-
-    rootmass(i,j)=rootmass(i,j)-rootlitr(i,j)
-    if( rootmass(i,j).lt.0.0) then
-        rootlitr(i,j)=rootlitr(i,j)+rootmass(i,j)
-        rootmass(i,j)=0.0
+!
+    rootmass(i,j)   = rootmass(i,j)   - rootlitr(i,j)
+    rootmass_ns(i,j)= rootmass_ns(i,j)- rootlitr_ns(i,j)
+    rootmass_s(i,j) = rootmass_s(i,j) - rootlitr_s(i,j)
+!
+    if(rootmass(i,j).lt.0.0 .or. rootmass_ns(i,j).lt.0.0 .or.&
+&      rootmass_s(i,j).lt.0.0) then
+       rootlitr(i,j)   = rootlitr(i,j)+rootmass(i,j)
+       rootlitr_ns(i,j)= rootlitr_ns(i,j)+rootmass_ns(i,j)
+       rootlitr_s(i,j) = rootlitr_s(i,j)+rootmass_s(i,j)
+       rootmass(i,j)   = 0.0
+       rootmass_ns(i,j)= 0.0
+       rootmass_s(i,j) = 0.0
     endif
 790     continue
 780   continue
@@ -1850,12 +1838,14 @@ do 800 j = 1, icc
 !!set maxage >0 in ctem_params.f90 to switch on mortality due to age and
 !!reduced growth. Mortality is linked to the competition parameterization and generates bare fraction.
 !!
-Call       mortalty (stemmass, rootmass,        ailcg, gleafmas,&
-     &                     bleafmas,      il1, il2, leapnow, &
-     &                         iday,     sort,  fcancmx,  &
-     &                     lystmmas,     lyrotmas, tymaxlai,&
-     &                     grwtheff, stemltrm,     rootltrm, glealtrm,&
-     &                     geremort, intrmort)
+Call       mortalty (stemmass,    stemmass_ns,  stemmass_s,  rootmass,   &
+     &               rootmass_ns, rootmass_s,   ailcg,       gleafmas,   &
+     &               gleafmas_ns, gleafmas_s,   bleafmas,    il1, il2,   &
+     &               leapnow,     iday,         sort,        fcancmx,    &
+     &               lystmmas,    lyrotmas,     tymaxlai,    grwtheff,   &
+     &               stemltrm,    stemltrm_ns,  stemltrm_s,  rootltrm,   &
+     &               rootltrm_ns, rootltrm_s,   glealtrm,    glealtrm_ns,&
+     &               glealtrm_s,  geremort, intrmort)
 !>
 !>Update leaf, stem, and root biomass pools to take into loss due to mortality, and put the 
 !!litter into the litter pool. the mortality for green grasses doesn't generate litter, instead they turn brown.
@@ -1871,18 +1861,28 @@ Call       mortalty (stemmass, rootmass,        ailcg, gleafmas,&
        do 835 m = k1, k2
         do 840 i = il1, il2
 !
-          stemmass(i,m)=stemmass(i,m)-stemltrm(i,m)
-          rootmass(i,m)=rootmass(i,m)-rootltrm(i,m)
-          litrmass(i,m)=litrmass(i,m)+stemltrm(i,m)+rootltrm(i,m)  
+          stemmass(i,m)   = stemmass(i,m)   - stemltrm(i,m)
+          stemmass_ns(i,m)= stemmass_ns(i,m)- stemltrm_ns(i,m)
+          stemmass_s(i,m) = stemmass_s(i,m) - stemltrm_s(i,m)
+          rootmass(i,m)   = rootmass(i,m)   - rootltrm(i,m)
+          rootmass_ns(i,m)= rootmass_ns(i,m)- rootltrm_ns(i,m)
+          rootmass_s(i,m) = rootmass_s(i,m) - rootltrm_s(i,m)
+          litrmass(i,m)   = litrmass(i,m) + stemltrm(i,m) + rootltrm(i,m)  
 !
           if(j.eq.4)then    ! grasses
-            gleafmas(i,m)=gleafmas(i,m)-glealtrm(i,m)
-            bleafmas(i,m)=bleafmas(i,m)+glealtrm(i,m)
-            glealtrm(i,m)=0.0
+            gleafmas(i,m)   = gleafmas(i,m)-glealtrm(i,m)
+            gleafmas_ns(i,m)= gleafmas_ns(i,m)-glealtrm_ns(i,m)
+            gleafmas_s(i,m) = gleafmas_s(i,m)-glealtrm_s(i,m)
+            bleafmas(i,m)   = bleafmas(i,m)+glealtrm(i,m)
+            glealtrm(i,m)   = 0.0
+            glealtrm_ns(i,m)= 0.0
+            glealtrm_s(i,m) = 0.0
           else              ! trees and crops
-            gleafmas(i,m)=gleafmas(i,m)-glealtrm(i,m)
+            gleafmas(i,m)   = gleafmas(i,m)-glealtrm(i,m)
+            gleafmas_ns(i,m)= gleafmas_ns(i,m)-glealtrm_ns(i,m)
+            gleafmas_s(i,m) = gleafmas_s(i,m)-glealtrm_s(i,m)
           endif
-          litrmass(i,m)=litrmass(i,m)+glealtrm(i,m)
+          litrmass(i,m)   = litrmass(i,m) + glealtrm(i,m)
 !
 840     continue
 835    continue 
@@ -1899,24 +1899,26 @@ Call       mortalty (stemmass, rootmass,        ailcg, gleafmas,&
 !!spatial scale is 1 hectare = 10,000 m2. the disturbance subroutine may be stopped from simulating 
 !!any fire by specifying fire extingushing probability equal to 1.
 !!
-call disturb (stemmass, rootmass, gleafmas, bleafmas,&
-     &                      thliqc,    THLW,      THFC,    uwind,&
-     &                       vwind,  lightng,  fcancmx, litrmass,&
-     &                    prbfrhuc, rmatctem, extnprob, &
-     &                         il1,      il2,     sort, nol2pfts,&
-     &                    grclarea,   thicec,   popdin, lucemcom,&
-     &                      dofire,  currlat,     iday, fsnow,&
-     &                       isand,  &
-!    in above, out below 
-     &                    stemltdt, rootltdt, glfltrdt, blfltrdt,&
-     &                    glcaemls, rtcaemls, stcaemls,&
-     &                    blcaemls, ltrcemls, burnfrac,smfunc_veg,&
-     &                    emit_co2, emit_co,  emit_ch4, emit_nmhc,&
-     &                    emit_h2,  emit_nox, emit_n2o, emit_pm25,&
-     &                    emit_tpm, emit_tc,  emit_oc,  emit_bc,&
-     &                    burnvegf, bterm_veg,mterm_veg,  lterm,&
-     &                    pstemmass, pgleafmass )  
-    
+call disturb (stemmass,   stemmass_ns,   stemmass_s,   &
+              rootmass,   rootmass_ns,   rootmass_s,   &
+              gleafmas,   gleafmas_ns,   gleafmas_s,   &
+              bleafmas,   thliqc,THLW,   THFC,uwind,   &
+              vwind,lightng,fcancmx,     litrmass,     &
+              prbfrhuc,   rmatctem,      extnprob,     &
+              il1,il2,    sort,          nol2pfts,     &
+              grclarea,   thicec,popdin, lucemcom,     &
+              dofire,     currlat,       iday,fsnow,   &
+              isand,                                   &
+!------------ inputs above, outputs below -------------- 
+              stemltdt,  rootltdt, glfltrdt, blfltrdt, &
+              glcaemls,  rtcaemls, stcaemls,           &
+              blcaemls,  ltrcemls, burnfrac,smfunc_veg,&
+              emit_co2,  emit_co,  emit_ch4, emit_nmhc,&
+              emit_h2,   emit_nox, emit_n2o, emit_pm25,&
+              emit_tpm,  emit_tc,  emit_oc,  emit_bc,  &
+              burnvegf,  bterm_veg,mterm_veg,lterm,    &
+              pstemmass, pgleafmass)  
+
 !    ------------------------------------------------------------------
 !>
 !>Calculate nbp (net biome production) for each pft by taking into account
@@ -1929,14 +1931,14 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
 !!
       do 1000 i = il1, il2
         do 1010 j = 1, icc
-          dscemlv1(i,j)=glcaemls(i,j) + blcaemls(i,j) + stcaemls(i,j) +&
-     &                  rtcaemls(i,j) 
-          dscemlv2(i,j)=glcaemls(i,j) + blcaemls(i,j) + stcaemls(i,j) +&
-     &                  rtcaemls(i,j) + ltrcemls(i,j)
+          dscemlv1(i,j)= glcaemls(i,j) + blcaemls(i,j) + stcaemls(i,j) +&
+     &                   rtcaemls(i,j) 
+          dscemlv2(i,j)= glcaemls(i,j) + blcaemls(i,j) + stcaemls(i,j) +&
+     &                   rtcaemls(i,j) + ltrcemls(i,j)
 
 !         convert \f$kg c/m^2\f$ emitted in one day into u mol co2/m2.sec before
 !         subtracting emission losses from nep. 
-          nbpveg(i,j)  =nepveg(i,j)   - dscemlv2(i,j)*(963.62/deltat)
+          nbpveg(i,j)  = nepveg(i,j)   - dscemlv2(i,j)*(963.62/deltat)
 
 1010    continue
 
@@ -1951,24 +1953,24 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
 !!
       do 1030 j = 1,icc
         do 1040 i = il1, il2
-          dstcemls1(i)=dstcemls1(i) +&
-     &     fcancmx(i,j)*dscemlv1(i,j)*(963.62/deltat)
-          dstcemls2(i)=dstcemls2(i) +&
-     &     fcancmx(i,j)*dscemlv2(i,j)*(963.62/deltat)
-          galtcels(i)=galtcels(i) +&
-     &     fcancmx(i,j)*ltrcemls(i,j)*(963.62/deltat)
-          glcaemls(i,j)=glcaemls(i,j)*(963.62/deltat)
-          blcaemls(i,j)=blcaemls(i,j)*(963.62/deltat)
-          stcaemls(i,j)=stcaemls(i,j)*(963.62/deltat)
-          rtcaemls(i,j)=rtcaemls(i,j)*(963.62/deltat)
-          ltrcemls(i,j)=ltrcemls(i,j)*(963.62/deltat)
+          dstcemls1(i) = dstcemls1(i) + &
+     &                   fcancmx(i,j)*dscemlv1(i,j)*(963.62/deltat)
+          dstcemls2(i) = dstcemls2(i) + &
+     &                   fcancmx(i,j)*dscemlv2(i,j)*(963.62/deltat)
+          galtcels(i)  = galtcels(i)  + &
+     &                   fcancmx(i,j)*ltrcemls(i,j)*(963.62/deltat)
+          glcaemls(i,j)= glcaemls(i,j)*(963.62/deltat)
+          blcaemls(i,j)= blcaemls(i,j)*(963.62/deltat)
+          stcaemls(i,j)= stcaemls(i,j)*(963.62/deltat)
+          rtcaemls(i,j)= rtcaemls(i,j)*(963.62/deltat)
+          ltrcemls(i,j)= ltrcemls(i,j)*(963.62/deltat)
 1040    continue
 1030  continue
 !
 
       do 1041 i = il1, il2
-        nbp(i)=nep(i)-dstcemls2(i)
-        dstcemls3(i)=dstcemls2(i)-dstcemls1(i)
+        nbp(i)      = nep(i)-dstcemls2(i)
+        dstcemls3(i)= dstcemls2(i)-dstcemls1(i)
 1041  continue
 !>
 !!calculate total litter fall from each component (leaves, stem, and root) from all causes (normal
@@ -1978,16 +1980,16 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
         do 1060 i = il1, il2
 !>    
 !>units here are \f$kg c/m^2 .day\f$
-         tltrleaf(i,j)=leaflitr(i,j)+glealtrm(i,j)+glfltrdt(i,j)+&
-     &                 blfltrdt(i,j)
-         tltrstem(i,j)=stemlitr(i,j)+stemltrm(i,j)+stemltdt(i,j)
-         tltrroot(i,j)=rootlitr(i,j)+rootltrm(i,j)+rootltdt(i,j)
+         tltrleaf(i,j)= leaflitr(i,j)+glealtrm(i,j)+glfltrdt(i,j)+&
+     &                  blfltrdt(i,j)
+         tltrstem(i,j)= stemlitr(i,j)+stemltrm(i,j)+stemltdt(i,j)
+         tltrroot(i,j)= rootlitr(i,j)+rootltrm(i,j)+rootltdt(i,j)
 !>       
 !>convert units to u-mol co2/m2.sec
-         leaflitr(i,j)=leaflitr(i,j)*(963.62/deltat)
-         tltrleaf(i,j)=tltrleaf(i,j)*(963.62/deltat)
-         tltrstem(i,j)=tltrstem(i,j)*(963.62/deltat)
-         tltrroot(i,j)=tltrroot(i,j)*(963.62/deltat)
+         leaflitr(i,j)= leaflitr(i,j)*(963.62/deltat)
+         tltrleaf(i,j)= tltrleaf(i,j)*(963.62/deltat)
+         tltrstem(i,j)= tltrstem(i,j)*(963.62/deltat)
+         tltrroot(i,j)= tltrroot(i,j)*(963.62/deltat)
 1060    continue
 1050  continue
 !>
@@ -1995,8 +1997,12 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
 !>
       do 1100 j = 1, icc
         do 1110 i = il1, il2
-          vgbiomas(i)=vgbiomas(i)+fcancmx(i,j)*(gleafmas(i,j)+&
-     &     bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
+          vgbiomas(i)      = vgbiomas(i)   + fcancmx(i,j)    * (gleafmas(i,j)   +&
+     &                       bleafmas(i,j) + stemmass(i,j)   + rootmass(i,j))
+          vgbiomas_ns(i)   = vgbiomas_ns(i)+ fcancmx(i,j)    * (gleafmas_ns(i,j)+&
+     &                       stemmass_ns(i,j)+ rootmass_ns(i,j))
+          vgbiomas_s(i)    = vgbiomas_s(i) + fcancmx(i,j)    * (gleafmas_s(i,j) +&
+     &                       bleafmas(i,j) + stemmass_s(i,j) + rootmass_s(i,j))
           litrfall(i)=litrfall(i)+fcancmx(i,j)*(tltrleaf(i,j)+&
      &     tltrstem(i,j)+tltrroot(i,j))
           ! store the per PFT litterfall for outputting.
@@ -2008,8 +2014,10 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
           !else
              !Peatland soil C is calculated from peat depth (peatdep) in the peatland
           endif
-          vgbiomas_veg(i,j)=gleafmas(i,j)+&
-     &     bleafmas(i,j)+stemmass(i,j)+rootmass(i,j) !vegetation biomass for each pft
+!vegetation biomass for each pft
+          vgbiomas_veg(i,j)  = gleafmas(i,j)   + bleafmas(i,j)   + stemmass(i,j)   + rootmass(i,j) 
+          vgbiomasns_veg(i,j)= gleafmas_ns(i,j)+ stemmass_ns(i,j)+ rootmass_ns(i,j)
+          vgbiomass_veg(i,j) = gleafmas_s(i,j) + bleafmas(i,j)   + stemmass_s(i,j) + rootmass_s(i,j)
 1110    continue
 1100  continue
 !
@@ -2042,37 +2050,38 @@ call disturb (stemmass, rootmass, gleafmas, bleafmas,&
 !!that C in leaves, stem, root, litter and soil C pool balances within a certain tolerance.
 !!
 if(spinfast.eq.1)then
-        call  balcar(gleafmas, stemmass, rootmass,  bleafmas,&
-&                    litrmass, soilcmas, ntchlveg,  ntchsveg,&
-&                    ntchrveg, tltrleaf, tltrstem,  tltrroot,&
-&                    glcaemls, blcaemls, stcaemls,  rtcaemls,&
-&                    ltrcemls, ltresveg, scresveg,  humtrsvg,&
-&                    pglfmass, pblfmass, pstemass,  protmass,&
-&                    plitmass, psocmass, vgbiomas,  reprocost,&
-&                    pvgbioms, gavgltms, pgavltms,  gavgscms,&
-&                    pgavscms, galtcels, repro_cost_g,&
-&                         npp,  autores, hetrores,       gpp,&
-&                         nep,   litres,   socres, dstcemls1,&
-&                         nbp, litrfall, humiftrs,&
-&                         il1,       il2, &
-&             ipeatland, Cmossmas, pCmossmas, &
-&             nppmosstep, litrfallmoss, litrmsmoss,plitrmsmoss, &
-&             ltrestepmoss,humstepmoss)
-
+        call  balcar(gleafmas,   gleafmas_ns,   gleafmas_s,     &
+&                    stemmass,   stemmass_ns,   stemmass_s,     &
+&                    rootmass,   rootmass_ns,   rootmass_s,     &
+&                    bleafmas,                                  &
+&                    litrmass,   soilcmas, ntchlveg,  ntchsveg, &
+&                    ntchrveg,   tltrleaf, tltrstem,  tltrroot, &
+&                    glcaemls,   blcaemls, stcaemls,  rtcaemls, &
+&                    ltrcemls,   ltresveg, scresveg,  humtrsvg, &
+&                    pglfmass,   pblfmass, pstemass,  protmass, &
+&                    plitmass,   psocmass, vgbiomas,  reprocost,&
+&                    pvgbioms,   gavgltms, pgavltms,  gavgscms, &
+&                    pgavscms,   galtcels, repro_cost_g,        &
+&                    npp,        autores,  hetrores,  gpp,      &
+&                    nep,        litres,   socres,    dstcemls1,&
+&                    nbp,        litrfall, humiftrs,  il1,il2,  &
+&                    re_alloc_s2l,re_alloc_r2l,re_alloc_sr2l,   & 
+&                    ipeatland,  Cmossmas, pCmossmas,           &
+&                    nppmosstep, litrfallmoss,       litrmsmoss,&
+&                    plitrmsmoss,ltrestepmoss,humstepmoss)
 endif
 
 !     -----------------------------------------------------------------
 !>
 !>Finally find vegetation structural attributes which can be passed to the land surface scheme using leaf, stem, and root biomass. 
 !>
-call bio2str( gleafmas, bleafmas, stemmass, rootmass,&
-     &                            il1,      il2, fcancmx,    zbotw,&
-     &                          delzw, nol2pfts,  soildpth,&
-     &                          ailcg,    ailcb,     ailc,    zolnc,&
-     &                          rmatc, rmatctem,     slai,  bmasveg,&
-     &                       cmasvegc,  veghght, rootdpth,   alvisc,&
-     &                         alnirc,  paicgat,  slaicgat,ipeatland )
-
+call bio2str( gleafmas,    gleafmas_ns, gleafmas_s, bleafmas, &
+     &        stemmass,    stemmass_ns, stemmass_s, rootmass, &
+     &        rootmass_ns, rootmass_s,  il1,il2,    fcancmx,  &
+     &        zbotw,delzw, nol2pfts,    soildpth,   ailcg,    &
+     &        ailcb,ailc,  zolnc,rmatc, rmatctem,   slai,     &
+     &        bmasveg,     cmasvegc,    veghght,    rootdpth, &
+     &        alvisc,alnirc,paicgat,    slaicgat,   ipeatland )
 !>
 !>Calculation of gavglai is moved from loop 1100 to here since ailcg is updated by bio2str
 !>

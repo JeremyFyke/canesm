@@ -2,22 +2,22 @@
 C! Performs initial 'gather' operation on CTEM variables for consistency
 !! with physics variables gather operations.
 !!
-      subroutine ctemg1(  gleafmasgat,  bleafmasgat,  stemmassgat,
-     a                    rootmassgat,   fcancmxgat,      zbtwgat,
-     b                        dlzwgat,      sdepgat,     ailcggat,
-     c           ailcbgat,    ailcgat,     zolncgat,     rmatcgat,
-     d        rmatctemgat,    slaigat,   bmasveggat,  cmasvegcgat,
-     e         veghghtgat,rootdpthgat,   alvsctmgat,   alirctmgat,
-     f            paicgat,   slaicgat,   faregat,    ipeatlandgat,
-     g              ilmos,      jlmos,       iwmos,         jwmos,
-     h                nml,
-     i        gleafmasrow,bleafmasrow, stemmassrow,   rootmassrow,
-     j         fcancmxrow,    zbtwrow,     dlzwrow,       sdeprow,
-     k           ailcgrow,   ailcbrow,     ailcrow,      zolncrow,
-     l           rmatcrow,rmatctemrow,     slairow,    bmasvegrow,
-     m        cmasvegcrow, veghghtrow, rootdpthrow,    alvsctmrow,
-     n         alirctmrow,    paicrow,    slaicrow,  FAREROT,
-     o         ipeatlandrow)
+      subroutine ctemg1(gleafmasgat,  bleafmasgat,   stemmassgat,
+     a          rootmassgat,  fcancmxgat,  zbtwgat,
+     b          dlzwgat,      sdepgat,     ailcggat,
+     c          ailcbgat,     ailcgat,     zolncgat,   rmatcgat,
+     d          rmatctemgat,  slaigat,     bmasveggat, cmasvegcgat,
+     e          veghghtgat,   rootdpthgat, alvsctmgat, alirctmgat,
+     f          paicgat,      slaicgat,    faregat,    ipeatlandgat,
+     g          ilmos,        jlmos,       iwmos,      jwmos,
+     h          nml,
+     i          gleafmasrow,  bleafmasrow, stemmassrow,   rootmassrow,
+     j          fcancmxrow,   zbtwrow,     dlzwrow,       sdeprow,
+     k          ailcgrow,     ailcbrow,    ailcrow,       zolncrow,
+     l          rmatcrow,     rmatctemrow, slairow,       bmasvegrow,
+     m          cmasvegcrow,  veghghtrow,  rootdpthrow,   alvsctmrow,
+     n          alirctmrow,   paicrow,     slaicrow,      FAREROT,
+     o          ipeatlandrow)
 
 c
 c     22  Jul 2013  - Add in module for parameters

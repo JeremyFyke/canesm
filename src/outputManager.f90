@@ -768,6 +768,7 @@ contains
         allocate(timeWritten(timeIndex))
         timeWritten= ncGetDimValues(ncid, "time", count = (/timeIndex/))
         posTimeWanted = checkForTime(timeIndex,timeWritten,localStamp(1))
+ 
             if (posTimeWanted == 0) then
             print*,'missing timestep in output file',key,localStamp
                 stop

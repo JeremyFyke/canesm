@@ -16,23 +16,25 @@ contains
 !!@{
 !> Calculates whether fire occurs, burned area, amount of C emitted and litter generated
 
-subroutine disturb (stemmass, rootmass, gleafmas, bleafmas, &
-                            thliq,   THLW,  THFC,    uwind, &
-                            vwind,  lightng,  fcancmx, litrmass, &    
-                         prbfrhuc, rmatctem, extnprob,   &
-                              il1,      il2,     sort, nol2pfts, &
-                         grclarea,    thice,   popdin, lucemcom, &
-                           dofire,   currlat,   iday,  fsnow,    &
-                            isand,                               &
-!     ------------------ inputs above this line ----------------------          
-                         stemltdt, rootltdt, glfltrdt, blfltrdt, &
-                         glcaemls, rtcaemls, stcaemls, & 
-                         blcaemls, ltrcemls, burnfrac, smfunc_veg, &
-                         emit_co2, emit_co,  emit_ch4, emit_nmhc, &
-                         emit_h2,  emit_nox, emit_n2o, emit_pm25, &
-                         emit_tpm, emit_tc,  emit_oc,  emit_bc, &
-                         burnvegf, bterm_veg, mterm_veg,    lterm, &
-                         pstemmass, pgleafmass )  
+subroutine disturb (stemmass,  stemmass_ns,      stemmass_s,   &
+                    rootmass,  rootmass_ns,      rootmass_s,   &
+                    gleafmas,  gleafmas_ns,      gleafmas_s,   &
+                    bleafmas,  thliq,THLW,       THFC,uwind,   &
+                    vwind,     lightng,fcancmx,  litrmass,     &    
+                    prbfrhuc,  rmatctem,         extnprob,     &
+                    il1,il2,   sort,             nol2pfts,     &
+                    grclarea,  thice,popdin,     lucemcom,     &
+                    dofire,    currlat,iday,     fsnow,        &
+                    isand,                                     &
+!------------------ inputs above this line ---------------------          
+                    stemltdt,  rootltdt,  glfltrdt, blfltrdt,  &
+                    glcaemls,  rtcaemls,  stcaemls,            & 
+                    blcaemls,  ltrcemls,  burnfrac, smfunc_veg,&
+                    emit_co2,  emit_co,   emit_ch4, emit_nmhc, &
+                    emit_h2,   emit_nox,  emit_n2o, emit_pm25, &
+                    emit_tpm,  emit_tc,   emit_oc,  emit_bc,   &
+                    burnvegf,  bterm_veg, mterm_veg,lterm,     &
+                    pstemmass, pgleafmass)  
 !     ------------------outputs above this line ----------------------
 !
 
@@ -97,43 +99,61 @@ integer :: iday
 logical :: dofire !<boolean, if true allow fire, if false no fire.
 logical :: fire(ilg) !<fire occuring
 
-real :: stemmass(ilg,icc)  !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real :: rootmass(ilg,icc)  !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real :: gleafmas(ilg,icc)  !<green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real :: bleafmas(ilg,icc)  !<brown leaf mass
-real :: thliq(ilg,ignd)    !<liquid soil moisture content
-real :: THLW(ilg,ignd)   !<wilting point soil moisture content
-real :: THFC(ilg,ignd)  !<field capacity soil moisture content
-real :: uwind(ilg)         !<wind speed, \f$m/s\f$
-real :: vwind(ilg)         !<wind speed, \f$m/s\f$
-real :: fcancmx(ilg,icc)   !<fractional coverages of ctem's 9 pfts
-real :: lightng(ilg)       !<total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
-                           !<to ground lightning is some fixed fraction of total lightning.
-real :: litrmass(ilg,iccp1)!<litter mass for each of the 9 pfts
-real :: prbfrhuc(ilg)      !<probability of fire due to human causes
-real :: extnprob(ilg)      !<fire extinguishing probability
+real :: stemmass(ilg,icc)    !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: stemmass_ns(ilg,icc) !<non-structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: stemmass_s(ilg,icc)  !<structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: rootmass(ilg,icc)    !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: rootmass_ns(ilg,icc) !<non-structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: rootmass_s(ilg,icc)  !<structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: gleafmas(ilg,icc)    !<green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: gleafmas_ns(ilg,icc) !<non-structural green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: gleafmas_s(ilg,icc)  !<structural green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real :: bleafmas(ilg,icc)    !<brown leaf mass
+real :: thliq(ilg,ignd)      !<liquid soil moisture content
+real :: THLW(ilg,ignd)       !<wilting point soil moisture content
+real :: THFC(ilg,ignd)       !<field capacity soil moisture content
+real :: uwind(ilg)           !<wind speed, \f$m/s\f$
+real :: vwind(ilg)           !<wind speed, \f$m/s\f$
+real :: fcancmx(ilg,icc)     !<fractional coverages of ctem's 9 pfts
+real :: lightng(ilg)         !<total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
+                             !<to ground lightning is some fixed fraction of total lightning.
+real :: litrmass(ilg,iccp1)  !<litter mass for each of the 9 pfts
+real :: prbfrhuc(ilg)        !<probability of fire due to human causes
+real :: extnprob(ilg)        !<fire extinguishing probability
 real :: rmatctem(ilg,icc,ignd) !<fraction of roots in each soil layer for each pft
-real :: thice(ilg,ignd)   !<frozen soil moisture content over canopy fraction
-real :: popdin(ilg)       !<population density \f$(people / km^2)\f$
-real :: lucemcom(ilg)     !<land use change (luc) related combustion emission losses, \f$u-mol co2/m2.sec\f$
-real :: tmpprob(ilg)      !<
-real :: currlat(ilg)      !<
-real :: fsnow(ilg)        !<fraction of snow simulated by class
+real :: thice(ilg,ignd)      !<frozen soil moisture content over canopy fraction
+real :: popdin(ilg)          !<population density \f$(people / km^2)\f$
+real :: lucemcom(ilg)        !<land use change (luc) related combustion emission losses, \f$u-mol co2/m2.sec\f$
+real :: tmpprob(ilg)         !<
+real :: currlat(ilg)         !<
+real :: fsnow(ilg)           !<fraction of snow simulated by class
 
-real :: stemltdt(ilg,icc) !<stem litter generated due to disturbance \f$(kg c/m^2)\f$
-real :: rootltdt(ilg,icc) !<root litter generated due to disturbance \f$(kg c/m^2)\f$
-real :: glfltrdt(ilg,icc) !<green leaf litter generated due to disturbance \f$(kg c/m^2)\f$
-real :: burnarea(ilg)     !<total area burned, \f$km^2\f$
+real :: stemltdt(ilg,icc)    !<stem litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: stemltdt_ns(ilg,icc) !<non-structural stem litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: stemltdt_s(ilg,icc)  !<structural stem litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: rootltdt(ilg,icc)    !<root litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: rootltdt_ns(ilg,icc) !<non-structural root litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: rootltdt_s(ilg,icc)  !<structural root litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: glfltrdt(ilg,icc)    !<green leaf litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: glfltrdt_ns(ilg,icc) !<non-structural green leaf litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: glfltrdt_S(ilg,icc)  !<structural green leaf litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: burnarea(ilg)        !<total area burned, \f$km^2\f$
 
 !     note the following c burned will be converted to a trace gas 
 !     emission or aerosol on the basis of emission factors.
-real :: glcaemls(ilg,icc) !<green leaf carbon emission losses, \f$kg c/m^2\f$
-real :: rtcaemls(ilg,icc) !<root carbon emission losses, \f$kg c/m^2\f$
-real :: stcaemls(ilg,icc) !<stem carbon emission losses, \f$kg c/m^2\f$
-real :: ltrcemls(ilg,icc) !<litter carbon emission losses, \f$kg c/m^2\f$
-real :: blfltrdt(ilg,icc) !<brown leaf litter generated due to disturbance \f$(kg c/m^2)\f$
-real :: blcaemls(ilg,icc) !<brown leaf carbon emission losses, \f$kg c/m^2\f$
-real :: burnfrac(ilg)     !<total areal fraction burned, (%)
+real :: glcaemls(ilg,icc)    !<green leaf carbon emission losses, \f$kg c/m^2\f$
+real :: glcaemls_ns(ilg,icc) !<non-structural green leaf carbon emission losses, \f$kg c/m^2\f$
+real :: glcaemls_s(ilg,icc)  !<structural green leaf carbon emission losses, \f$kg c/m^2\f$
+real :: rtcaemls(ilg,icc)    !<root carbon emission losses, \f$kg c/m^2\f$
+real :: rtcaemls_ns(ilg,icc) !<non-structural root carbon emission losses, \f$kg c/m^2\f$
+real :: rtcaemls_s(ilg,icc)  !<structural root carbon emission losses, \f$kg c/m^2\f$
+real :: stcaemls(ilg,icc)    !<stem carbon emission losses, \f$kg c/m^2\f$
+real :: stcaemls_ns(ilg,icc) !<stem carbon emission losses, \f$kg c/m^2\f$
+real :: stcaemls_s(ilg,icc)  !<stem carbon emission losses, \f$kg c/m^2\f$
+real :: ltrcemls(ilg,icc)    !<litter carbon emission losses, \f$kg c/m^2\f$
+real :: blfltrdt(ilg,icc)    !<brown leaf litter generated due to disturbance \f$(kg c/m^2)\f$
+real :: blcaemls(ilg,icc)    !<brown leaf carbon emission losses, \f$kg c/m^2\f$
+real :: burnfrac(ilg)        !<total areal fraction burned, (%)
 
 !     emitted compounds from biomass burning in g of compound
 real :: emit_co2(ilg,icc) !<carbon dioxide
@@ -213,41 +233,53 @@ real :: soilterm_veg, duffterm_veg, betmsprd_veg, betmsprd_duff      ! temporary
 
       do 140 j = 1,icc
         do 150 i = il1, il2
-          stemltdt(i,j)=0.0
-          rootltdt(i,j)=0.0     
-          glfltrdt(i,j)=0.0
-          blfltrdt(i,j)=0.0
-          biomass(i,j)=0.0      
-          drgtstrs(i,j)=0.0
-          glcaemls(i,j)=0.0     
-          blcaemls(i,j)=0.0
-          stcaemls(i,j)=0.0
-          rtcaemls(i,j)=0.0
-          ltrcemls(i,j)=0.0
+          stemltdt(i,j)   =0.0
+          stemltdt_ns(i,j)=0.0
+          stemltdt_s(i,j) =0.0
+          rootltdt(i,j)   =0.0     
+          rootltdt_ns(i,j)=0.0
+          rootltdt_s(i,j) =0.0
+          glfltrdt(i,j)   =0.0
+          glfltrdt_ns(i,j)=0.0
+          glfltrdt_s(i,j) =0.0
+          blfltrdt(i,j)   =0.0
+          biomass(i,j)    =0.0      
+          drgtstrs(i,j)   =0.0
+          glcaemls(i,j)   =0.0
+          glcaemls_ns(i,j)=0.0
+          glcaemls_s(i,j) =0.0     
+          blcaemls(i,j)   =0.0
+          stcaemls(i,j)   =0.0
+          stcaemls_ns(i,j)=0.0
+          stcaemls_s(i,j) =0.0
+          rtcaemls(i,j)   =0.0
+          rtcaemls_ns(i,j)=0.0
+          rtcaemls_s(i,j) =0.0
+          ltrcemls(i,j)   =0.0
 
           emit_co2(i,j) = 0.0
-          emit_co(i,j) = 0.0
+          emit_co(i,j)  = 0.0
           emit_ch4(i,j) = 0.0
-          emit_nmhc(i,j) = 0.0
-          emit_h2(i,j) = 0.0
+          emit_nmhc(i,j)= 0.0
+          emit_h2(i,j)  = 0.0
           emit_nox(i,j) = 0.0
           emit_n2o(i,j) = 0.0
-          emit_pm25(i,j) = 0.0
+          emit_pm25(i,j)= 0.0
           emit_tpm(i,j) = 0.0
-          emit_tc(i,j) = 0.0
-          emit_oc(i,j) = 0.0
-          emit_bc(i,j) = 0.0
-          burnvegf(i,j)=0.0
+          emit_tc(i,j)  = 0.0
+          emit_oc(i,j)  = 0.0
+          emit_bc(i,j)  = 0.0
+          burnvegf(i,j) =0.0
 
-          bterm_veg(i,j)=0.0
-          mterm_veg(i,j)=0.0
-          probfire_veg(i,j)=0.0
-          fire_veg(i,j)=.false.
+          bterm_veg(i,j)    =0.0
+          mterm_veg(i,j)    =0.0
+          probfire_veg(i,j) =0.0
+          fire_veg(i,j)     =.false.
           duff_frac_veg(i,j)=0.0
-          smfunc_veg(i,j)=0.0  
-          sprdrate_veg(i,j)=0.0      
-          arbn1day_veg(i,j)=0.0    
-          burnarea_veg(i,j)=0.0     
+          smfunc_veg(i,j)   =0.0  
+          sprdrate_veg(i,j) =0.0      
+          arbn1day_veg(i,j) =0.0    
+          burnarea_veg(i,j) =0.0     
 150     continue                  
 140   continue
 
@@ -261,23 +293,23 @@ real :: soilterm_veg, duffterm_veg, betmsprd_veg, betmsprd_duff      ! temporary
         
         avgbmass(i)=0.0         
         avgdryns(i)=0.0         
-        fcsum(i)=0.0            
+        fcsum(i)   =0.0            
         c2glgtng(i)=0.0         
         betalght(i)=0.0         
-        y(i)=0.0                
-        lterm(i)=0.0            
-        fire(i)=.false.         
+        y(i)       =0.0                
+        lterm(i)   =0.0            
+        fire(i)    =.false.         
         burnarea(i)=0.0         
         burnfrac(i)=0.0         
         betmsprd(i)=0.0         
-        smfunc(i)=0.0           
-        wind(i)=0.0             
-        wndfunc(i)=0.0          
+        smfunc(i)  =0.0           
+        wind(i)    =0.0             
+        wndfunc(i) =0.0          
         sprdrate(i)=0.0         
-        lbratio(i)=0.0          
+        lbratio(i) =0.0          
         arbn1day(i)=0.0         
         areamult(i)=0.0         
-        vegarea(i)=0.0          
+        vegarea(i) =0.0          
         surface_duff_f(i)=0.0   
 
 180   continue
@@ -605,25 +637,44 @@ real :: soilterm_veg, duffterm_veg, betmsprd_veg, betmsprd_duff      ! temporary
 
             !>Set aside these pre-disturbance stem and root masses for use
             !>in burntobare subroutine.
-            pstemmass(i,j)=stemmass(i,j)
+            pstemmass(i,j) =stemmass(i,j)
             pgleafmass(i,j)=gleafmas(i,j)
 
-            glfltrdt(i,j)= frltrglf(n) *gleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            blfltrdt(i,j)= frltrblf(n) *bleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            stemltdt(i,j)= frltrstm(n) *stemmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            rootltdt(i,j)= frltrrt(n)  *rootmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            glcaemls(i,j)= frco2glf(n) *gleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            blcaemls(i,j)= frco2blf(n) *bleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            stcaemls(i,j)= frco2stm(n) *stemmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            rtcaemls(i,j)= frco2rt(n)  *rootmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
-            ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            glfltrdt(i,j)   = frltrglf(n) *gleafmas(i,j)   *(burnarea_veg(i,j) /pftareab(i,j))
+            glfltrdt_ns(i,j)= frltrglf(n) *gleafmas_ns(i,j)*(burnarea_veg(i,j) /pftareab(i,j)) 
+            glfltrdt_s(i,j) = frltrglf(n) *gleafmas_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            blfltrdt(i,j)   = frltrblf(n) *bleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stemltdt(i,j)   = frltrstm(n) *stemmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stemltdt_ns(i,j)= frltrstm(n) *stemmass_ns(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stemltdt_s(i,j) = frltrstm(n) *stemmass_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rootltdt(i,j)   = frltrrt(n)  *rootmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rootltdt_ns(i,j)= frltrrt(n)  *rootmass_ns(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rootltdt_s(i,j) = frltrrt(n)  *rootmass_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            glcaemls(i,j)   = frco2glf(n) *gleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            glcaemls_ns(i,j)= frco2glf(n) *gleafmas_ns(i,j)*(burnarea_veg(i,j) /pftareab(i,j))
+            glcaemls_s(i,j) = frco2glf(n) *gleafmas_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            blcaemls(i,j)   = frco2blf(n) *bleafmas(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stcaemls(i,j)   = frco2stm(n) *stemmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stcaemls_ns(i,j)= frco2stm(n) *stemmass_ns(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            stcaemls_s(i,j) = frco2stm(n) *stemmass_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rtcaemls(i,j)   = frco2rt(n)  *rootmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rtcaemls_ns(i,j)= frco2rt(n)  *rootmass_ns(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            rtcaemls_s(i,j) = frco2rt(n)  *rootmass_s(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
+            ltrcemls(i,j)   = frltrbrn(n) *litrmass(i,j) *(burnarea_veg(i,j) /pftareab(i,j))
 
 !>Update the pools:
-            gleafmas(i,j)=gleafmas(i,j) - glfltrdt(i,j) - glcaemls(i,j)
-            bleafmas(i,j)=bleafmas(i,j) - blfltrdt(i,j) - blcaemls(i,j)
-            stemmass(i,j)=stemmass(i,j) - stemltdt(i,j) - stcaemls(i,j)
-            rootmass(i,j)=rootmass(i,j) - rootltdt(i,j) - rtcaemls(i,j)
-            litrmass(i,j)=litrmass(i,j) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) + rootltdt(i,j) - ltrcemls(i,j)
+            gleafmas(i,j)   = gleafmas(i,j)   - glfltrdt(i,j)   - glcaemls(i,j)
+            gleafmas_ns(i,j)= gleafmas_ns(i,j)- glfltrdt_ns(i,j)- glcaemls_ns(i,j)
+            gleafmas_s(i,j) = gleafmas_s(i,j) - glfltrdt_s(i,j) - glcaemls_s(i,j)
+            bleafmas(i,j)   = bleafmas(i,j)   - blfltrdt(i,j)   - blcaemls(i,j)
+            stemmass(i,j)   = stemmass(i,j)   - stemltdt(i,j)   - stcaemls(i,j)
+            stemmass_ns(i,j)= stemmass_ns(i,j)- stemltdt_ns(i,j)- stcaemls_ns(i,j)
+            stemmass_s(i,j) = stemmass_s(i,j) - stemltdt_s(i,j) - stcaemls_s(i,j)
+            rootmass(i,j)   = rootmass(i,j)   - rootltdt(i,j)   - rtcaemls(i,j)
+            rootmass_ns(i,j)= rootmass_ns(i,j)- rootltdt_ns(i,j)- rtcaemls_ns(i,j)
+            rootmass_s(i,j) = rootmass_s(i,j) - rootltdt_s(i,j) - rtcaemls_s(i,j)
+            litrmass(i,j)   = litrmass(i,j)   + glfltrdt(i,j)   + blfltrdt(i,j) + &
+                              stemltdt(i,j)   + rootltdt(i,j)   - ltrcemls(i,j)
 
 !>Output the burned area per PFT (the units here are burned fraction of each PFTs area. So
 !>if a PFT has 50% gridcell cover and 50% of that burns it will have a burnvegf of 0.5 (which
@@ -666,18 +717,18 @@ real :: soilterm_veg, duffterm_veg, betmsprd_veg, betmsprd_duff      ! temporary
 
 !>Convert the dom to emissions/aerosols using emissions factors units: \f$g species / m^2\f$
 
-           emit_co2(i,j)  = emif_co2(n) * tot_emit_dom
-           emit_co(i,j)   = emif_co(n)  * tot_emit_dom
-           emit_ch4(i,j)  = emif_ch4(n) * tot_emit_dom
+           emit_co2(i,j)  = emif_co2(n)  * tot_emit_dom
+           emit_co(i,j)   = emif_co(n)   * tot_emit_dom
+           emit_ch4(i,j)  = emif_ch4(n)  * tot_emit_dom
            emit_nmhc(i,j) = emif_nmhc(n) * tot_emit_dom
-           emit_h2(i,j)   = emif_h2(n) * tot_emit_dom
-           emit_nox(i,j)  = emif_nox(n) * tot_emit_dom
-           emit_n2o(i,j)  = emif_n2o(n) * tot_emit_dom
+           emit_h2(i,j)   = emif_h2(n)   * tot_emit_dom
+           emit_nox(i,j)  = emif_nox(n)  * tot_emit_dom
+           emit_n2o(i,j)  = emif_n2o(n)  * tot_emit_dom
            emit_pm25(i,j) = emif_pm25(n) * tot_emit_dom
-           emit_tpm(i,j)  = emif_tpm(n) * tot_emit_dom
-           emit_tc(i,j)   = emif_tc(n) * tot_emit_dom
-           emit_oc(i,j)   = emif_oc(n) * tot_emit_dom
-           emit_bc(i,j)   = emif_bc(n) * tot_emit_dom
+           emit_tpm(i,j)  = emif_tpm(n)  * tot_emit_dom
+           emit_tc(i,j)   = emif_tc(n)   * tot_emit_dom
+           emit_oc(i,j)   = emif_oc(n)   * tot_emit_dom
+           emit_bc(i,j)   = emif_bc(n)   * tot_emit_dom
 
 630     continue
 620   continue
@@ -698,9 +749,9 @@ end subroutine disturb
 !! areas and increase bare fraction. And while we are doing this
 !! also run a small check to make sure grid averaged quantities do not get messed up.
 
-subroutine burntobare(il1, il2, nilg, sort,pvgbioms,pgavltms,pgavscms,fcancmx, burnvegf, stemmass, &
-                      rootmass, gleafmas, bleafmas, litrmass, soilcmas, pstemmass, pgleafmass,&
-                      nppveg)
+subroutine burntobare(il1,il2,nilg,sort,pvgbioms,pgavltms,pgavscms,fcancmx,burnvegf,stemmass,      &
+                      stemmass_ns,stemmass_s,rootmass,rootmass_ns, rootmass_s,gleafmas,gleafmas_ns,&
+                      gleafmas_s,bleafmas,litrmass,soilcmas,pstemmass,pgleafmass,nppveg)
 
 !     J. Melton. Mar 26 2014  - Create subroutine
 
@@ -718,11 +769,17 @@ real, dimension(nilg), intent(in) :: pvgbioms           !< initial veg biomass
 real, dimension(nilg), intent(in) :: pgavltms           !< initial litter mass
 real, dimension(nilg), intent(in) :: pgavscms           !< initial soil c mass
 real, dimension(nilg,icc), intent(inout) :: fcancmx     !< initial fractions of the ctem pfts
-real, dimension(nilg,icc), intent(in) :: burnvegf       !< per PFT fraction burned of that PFTs area
+real, dimension(nilg,icc), intent(in)    :: burnvegf    !< per PFT fraction burned of that PFTs area
 real, dimension(nilg,icc), intent(inout) :: gleafmas    !< green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(nilg,icc), intent(inout) :: gleafmas_ns !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$ 
+real, dimension(nilg,icc), intent(inout) :: gleafmas_s  !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$ 
 real, dimension(nilg,icc), intent(inout) :: bleafmas    !< brown leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(nilg,icc), intent(inout) :: stemmass    !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(nilg,icc), intent(inout) :: stemmass_ns !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(nilg,icc), intent(inout) :: stemmass_s  !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(nilg,icc), intent(inout) :: rootmass    !< roots carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(nilg,icc), intent(inout) :: rootmass_ns !< non-structural roots carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(nilg,icc), intent(inout) :: rootmass_s  !< structural roots carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(nilg,icc), intent(inout) :: nppveg      !< npp for individual pfts,  \f$u-mol co_2/m^2.sec\f$
 real, dimension(nilg,iccp1), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
 real, dimension(nilg,iccp1), intent(inout) :: litrmass  !< litter carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
@@ -749,13 +806,13 @@ real :: frac_chang                            !< pftfracb - pftfraca
 !> Do some initializations
 do 10 i = il1, il2
         shifts_occur(i) = .false.
-        pbarefra(i)=1.0
-        barefrac(i)=1.0
+        pbarefra(i)     =1.0
+        barefrac(i)     =1.0
         vgbiomas_temp(i)=0.0
         gavgltms_temp(i)=0.0
         gavgscms_temp(i)=0.0
-        litr_lost(i)=0.0
-        soilc_lost(i)=0.0
+        litr_lost(i)    =0.0
+        soilc_lost(i)   =0.0
 10  continue
 !>
 !>  Account for disturbance creation of bare ground. This occurs with relatively low
@@ -767,21 +824,14 @@ do 10 i = il1, il2
             if(.not. crop(j))then  
 
               n = sort(j)
-
-              pbarefra(i)=pbarefra(i)-fcancmx(i,j)
-              pftfracb(i,j)=fcancmx(i,j)
-
-              pftfraca(i,j) = max(seed,fcancmx(i,j) - burnvegf(i,j) * standreplace(n))
-
+              pbarefra(i)  = pbarefra(i)-fcancmx(i,j)
+              pftfracb(i,j)= fcancmx(i,j)
+              pftfraca(i,j)= max(seed,fcancmx(i,j) - burnvegf(i,j) * standreplace(n))
               fcancmx(i,j) = pftfraca(i,j)
-
-              barefrac(i)=barefrac(i)-fcancmx(i,j)
-
+              barefrac(i)  = barefrac(i)-fcancmx(i,j)
             else  !crops
-
-              pbarefra(i)=pbarefra(i)-fcancmx(i,j)
-              barefrac(i)=barefrac(i)-fcancmx(i,j)
-
+              pbarefra(i)  = pbarefra(i)-fcancmx(i,j)
+              barefrac(i)  = barefrac(i)-fcancmx(i,j)
             endif
 
 25      continue
@@ -825,19 +875,25 @@ do 10 i = il1, il2
             end if
 
             term = pftfracb(i,j)/pftfraca(i,j)
-            gleafmas(i,j)=gleafmas(i,j)*term
-            bleafmas(i,j)=bleafmas(i,j)*term
-            stemmass(i,j)=stemmass(i,j)*term
-            rootmass(i,j)=rootmass(i,j)*term
-            nppveg(i,j)  =nppveg(i,j)*term
+            gleafmas(i,j)   = gleafmas(i,j)*term
+            gleafmas_ns(i,j)= gleafmas_ns(i,j)*term 
+            gleafmas_s(i,j) = gleafmas_s(i,j) *term 
+            bleafmas(i,j)   = bleafmas(i,j)*term
+            stemmass(i,j)   = stemmass(i,j)*term
+            stemmass_ns(i,j)= stemmass_ns(i,j)*term
+            stemmass_s(i,j) = stemmass_s(i,j)*term
+            rootmass(i,j)   = rootmass(i,j)*term
+            rootmass_ns(i,j)= rootmass_ns(i,j)*term
+            rootmass_s(i,j) = rootmass_s(i,j)*term
+            nppveg(i,j)     = nppveg(i,j)*term
 !>
 !>Soil and litter carbon are treated such that we actually transfer the carbon
 !>to the bare fraction since it would remain in place as a location was devegetated
 !>In doing so we do not adjust the litter or soilc density on the 
 !>remaining vegetated fraction. But we do adjust it on the bare fraction to ensure
 !>our carbon balance works out.
-            frac_chang = pftfracb(i,j) - pftfraca(i,j)
-            litr_lost(i)= litr_lost(i) + litrmass(i,j) * frac_chang
+            frac_chang   = pftfracb(i,j) - pftfraca(i,j)
+            litr_lost(i) = litr_lost(i)  + litrmass(i,j) * frac_chang
             soilc_lost(i)= soilc_lost(i) + soilcmas(i,j) * frac_chang
 
         ! else  
@@ -874,16 +930,16 @@ do 10 i = il1, il2
 
        do 250 j = 1, icc
 
-          vgbiomas_temp(i)=vgbiomas_temp(i)+fcancmx(i,j)*(gleafmas(i,j)+&
-          bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
-          gavgltms_temp(i)=gavgltms_temp(i)+fcancmx(i,j)*litrmass(i,j)
-          gavgscms_temp(i)=gavgscms_temp(i)+fcancmx(i,j)*soilcmas(i,j)
+          vgbiomas_temp(i)= vgbiomas_temp(i)+fcancmx(i,j)*(gleafmas(i,j)+&
+                            bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
+          gavgltms_temp(i)= gavgltms_temp(i)+fcancmx(i,j)*litrmass(i,j)
+          gavgscms_temp(i)= gavgscms_temp(i)+fcancmx(i,j)*soilcmas(i,j)
 
 250    continue
 
         !>then add the bare ground in.
-        gavgltms_temp(i)=gavgltms_temp(i)+ barefrac(i)*litrmass(i,iccp1)
-        gavgscms_temp(i)=gavgscms_temp(i)+ barefrac(i)*soilcmas(i,iccp1)
+        gavgltms_temp(i)= gavgltms_temp(i)+ barefrac(i)*litrmass(i,iccp1)
+        gavgscms_temp(i)= gavgscms_temp(i)+ barefrac(i)*soilcmas(i,iccp1)
 
         if(abs(vgbiomas_temp(i)-pvgbioms(i)).gt.tolrance)then
           write(6,*)'grid averaged biomass densities do not balance'

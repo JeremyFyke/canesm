@@ -4,7 +4,9 @@
 !!unless mentioned all pools are in kg c/m2
 !!unless mentioned all fluxes are in units of u-mol co2/m2.sec
 !!
-       subroutine  balcar (gleafmas, stemmass, rootmass, bleafmas,      
+       subroutine  balcar (gleafmas, gleafmas_ns, gleafmas_s, stemmass, 
+     &                     stemmass_ns, stemmass_s, rootmass, 
+     &                     rootmass_ns, rootmass_s, bleafmas,      
      1                     litrmass, soilcmas, ntchlveg, ntchsveg,
      2                     ntchrveg, tltrleaf, tltrstem, tltrroot,
      3                     glcaemls, blcaemls, stcaemls, rtcaemls,
@@ -13,15 +15,16 @@
      6                     plitmass, psocmass, vgbiomas, repro_cost,
      7                     pvgbioms, gavgltms, pgavltms, gavgscms,
      8                     pgavscms, galtcels, repro_cost_g,
-     9                          npp,  autores, hetrores,      gpp,
-     a                          nep,   litres,   socres, dstcemls,
-     b                          nbp, litrfall, humiftrs,
-     c                          il1,      il2,
-     1                          ipeatland, Cmossmas, pCmossmas,
-     2              nppmosstep, litrfallmoss, litrmsmoss,plitrmsmoss,
-     3              ltrestepmoss,humicmosstep)
+     9                     npp,      autores,  hetrores, gpp,
+     a                     nep,      litres,   socres,   dstcemls,
+     b                     nbp,      litrfall, humiftrs,
+     c                     il1,      il2,      re_alloc_s2l,
+     d                     re_alloc_r2l,       re_alloc_sr2l,
+     1                     ipeatland,Cmossmas, pCmossmas,
+     2                     nppmosstep,litrfallmoss,litrmsmoss,
+     3                     plitrmsmoss,ltrestepmoss,humicmosstep)
 
-c     -----------------------------------------------------------------      
+c--------------------------------------------------------------------------      
 c
 c     22  Nov 2012  - calling this version 1.1 since a fair bit of ctem
 c     V. Arora        subroutines were changed for compatibility with class
@@ -44,9 +47,19 @@ c
       integer il2 !<other variables: il2=ilg
       integer i, j, k
 c
-      real stemmass(ilg,icc)  !<pools (after being updated): stem mass for each of the 9 ctem pfts
-      real rootmass(ilg,icc)  !<pools (after being updated): root mass for each of the 9 ctem pfts
-      real gleafmas(ilg,icc)  !<pools (after being updated): green leaf mass for each of the 9 ctem pfts
+      real stemmass(ilg,icc)     !<pools (after being updated): stem mass for each of the 9 ctem pfts
+      real stemmass_ns(ilg,icc)  !<pools (after being updated): non-structural stem mass for each of the 9 ctem pfts
+      real stemmass_s(ilg,icc)   !<pools (after being updated): structural stem mass for each of the 9 ctem pfts
+      real rootmass(ilg,icc)     !<pools (after being updated): root mass for each of the 9 ctem pfts
+      real rootmass_ns(ilg,icc)  !<pools (after being updated): non-structural root mass for each of the 9 ctem pfts
+      real rootmass_s(ilg,icc)   !<pools (after being updated): structural root mass for each of the 9 ctem pfts
+      real gleafmas(ilg,icc)     !<pools (after being updated): green leaf mass for each of the 9 ctem pfts
+      real gleafmas_ns(ilg,icc)  !<pools (after being updated): non-structural green leaf mass for each of the 9 ctem pfts
+      real gleafmas_s(ilg,icc)   !<pools (after being updated): structural green leaf mass for each of the 9 ctem pfts
+      real re_alloc_sr2l(ilg,icc)!<amount of nsc reallocated from stem and root to leaves during leaf out
+      real re_alloc_s2l(ilg,icc) !<amount of nsc reallocated from stem to leaves during leaf out
+      real re_alloc_r2l(ilg,icc) !<amount of nsc reallocated from root to leaves during leaf out 
+c
       real bleafmas(ilg,icc)  !<pools (after being updated): brown leaf mass for each of the 9 ctem pfts
       real litrmass(ilg,iccp1)!<pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell
       real soilcmas(ilg,iccp1)!<pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell
@@ -103,65 +116,126 @@ c
 c
       real diff1  !<
       real diff2  !<
+      real diff3  !<
 c
       if(icc.ne.12)                            call xit('balcar',-1)  !increase to 12 for peatlands
 c
 !>
 !!to check c budget we go through each pool for each vegetation type.
 !!
-!!green and brown leaves
+!!----------green and brown leaves
 !!
       do 100 j = 1, icc
         do 110 i = il1, il2
-          diff1=(gleafmas(i,j)+bleafmas(i,j)- pglfmass(i,j)-
-     &     pblfmass(i,j))
-          diff2=(ntchlveg(i,j)- tltrleaf(i,j)- glcaemls(i,j)- 
-     &     blcaemls(i,j))*(deltat/963.62)
+          diff1=(gleafmas(i,j)+bleafmas(i,j)-pglfmass(i,j)-
+     &           pblfmass(i,j))
+          diff2=(ntchlveg(i,j)-tltrleaf(i,j)-glcaemls(i,j)- 
+     &           blcaemls(i,j))*(deltat/963.62) + 
+     &           re_alloc_sr2l(i,j)*1.e-3   
+          diff3=gleafmas_ns(i,j)+gleafmas_s(i,j)-gleafmas(i,j)
+c 
           if((abs(diff1-diff2)).gt.tolrance)then
             write(6,2000)i,j,abs(diff1-diff2),tolrance
 2000        format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater    
      & than our tolerance of ',f12.6,' for leaves')  
+            write(6,*)'re_alloc_sr2l(',i,',',j,')  =',re_alloc_sr2l(i,j)
+            write(6,*)'gleafmas(',i,',',j,')   =',gleafmas(i,j)
+            write(6,*)'pglfmass(',i,',',j,')   =',pglfmass(i,j)
+            write(6,*)'ntchlveg(',i,',',j,')   =',ntchlveg(i,j)
+            write(6,*)'diff3 = ',diff3
             call xit('balcar',-2)
           endif
-c         endif
+c
+          if((abs(diff3)).gt.tolrance)then
+            write(6,*)'Sum of non-structural and structural leaf masses'
+            write(6,*)'not equal to total gleafmas.'
+            write(6,*)'diff 3 =', diff3
+            write(6,*)'gleafmas(',i,',',j,')   =',gleafmas(i,j)
+            write(6,*)'gleafmas_ns(',i,',',j,')=',gleafmas_ns(i,j)
+            write(6,*)'gleafmas_s(',i,',',j,') =',gleafmas_s(i,j)
+            write(6,*)'gleafmas_s+ns(',i,',',j,') =',
+     &                 gleafmas_s(i,j)+gleafmas_ns(i,j)
+            write(6,1000)i,j,abs(diff3),tolrance
+1000        format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater
+     & than our tolerance of ',f12.6,' for leaves')
+            call xit('balcar',-21)
+          endif
+c
 110     continue
 100   continue     
 !>
-!!stem
+!!----------stem
 !!
       do 150 j = 1, icc
         do 160 i = il1, il2
-          diff1=stemmass(i,j) - pstemass(i,j)
-          diff2=(ntchsveg(i,j)- tltrstem(i,j)- 
-     &     stcaemls(i,j))*(deltat/963.62)
-          if((abs(diff1-diff2)).gt.tolrance)then
+          diff1= stemmass(i,j) - pstemass(i,j)
+          diff2= (ntchsveg(i,j)- tltrstem(i,j)- 
+     &           stcaemls(i,j))*(deltat/963.62)-
+     &           re_alloc_s2l(i,j)*1.e-3
+          diff3= stemmass_ns(i,j)+stemmass_s(i,j)-stemmass(i,j)
+c 
+         if((abs(diff1-diff2)).gt.tolrance)then
             write(6,2001)i,j,abs(diff1-diff2),tolrance
 2001        format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater
      & than our tolerance of ',f12.6,' for stem')
             call xit('balcar',-3)
           endif
-c         endif
+c
+          if((abs(diff3)).gt.tolrance)then
+            write(6,*)'Sum of non-structural and structural stem masses'
+            write(6,*)'not equal to total stemmass.'
+            write(6,*)'diff 3 =', diff3
+            write(6,*)'stemmass(',i,',',j,')   =',stemmass(i,j)
+            write(6,*)'stemmass_ns(',i,',',j,')=',stemmass_ns(i,j)
+            write(6,*)'stemmass_s(',i,',',j,') =',stemmass_s(i,j)
+            write(6,*)'stemmass_ns+s(',i,',',j,') =',
+     &                 stemmass_ns(i,j)+stemmass_s(i,j)
+            write(6,1001)i,j,abs(diff3),tolrance
+ 1001       format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater
+     & than our tolerance of ',f12.6,' for stem')
+            call xit('balcar',-31)
+          endif
+c
 160     continue
 150   continue    
 !>
-!!root
+!!----------root
 !!
       do 200 j = 1, icc
         do 210 i = il1, il2
-          diff1=rootmass(i,j) - protmass(i,j)
-          diff2=(ntchrveg(i,j)- tltrroot(i,j)- 
-     &     rtcaemls(i,j))*(deltat/963.62)
+          diff1= rootmass(i,j) - protmass(i,j)
+          diff2=(ntchrveg(i,j) - tltrroot(i,j)- 
+     &           rtcaemls(i,j))*(deltat/963.62)-
+     &           re_alloc_r2l(i,j)*1.e-3 
+          diff3= rootmass_ns(i,j)+rootmass_s(i,j)-rootmass(i,j)
+c
           if((abs(diff1-diff2)).gt.tolrance)then
             write(6,2002)i,j,abs(diff1-diff2),tolrance
 2002        format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater
      & than our tolerance of ',f12.6,' for root')
             call xit('balcar',-4)
           endif
-c         endif
+c
+          if((abs(diff3)).gt.tolrance)then
+            write(6,*)'Sum of non-structural and structural root masses'
+            write(6,*)'not equal to total rootmass.'
+            write(6,*)'diff 3 =', diff3
+            write(6,*)'rootmass(',i,',',j,')   =',rootmass(i,j)
+            write(6,*)'rootmass_ns(',i,',',j,')=',rootmass_ns(i,j)
+            write(6,*)'rootmass_s(',i,',',j,') =',rootmass_s(i,j)
+            write(6,*)'rootmass_ns+s(',i,',',j,') =',
+     &                 rootmass_ns(i,j)+rootmass_s(i,j)
+            write(6,1002)i,j,abs(diff3),tolrance
+ 1002       format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater 
+     & than our tolerance of ',f12.6,' for root')
+            call xit('balcar',-41)
+          endif
+
+
 210     continue
 200   continue    
 !>
-!!litter over all pfts
+!!----------litter over all pfts
 !!
       do 250 j = 1, icc
         do 260 i = il1, il2
@@ -179,7 +253,7 @@ c         endif
 260     continue
 250   continue    
 !>
-!!litter over the bare fraction
+!!----------litter over the bare fraction
 !!
         do 280 i = il1, il2
            if (ipeatland(i)==0) then !Over the non-peatland areas.
@@ -193,7 +267,7 @@ c         endif
            endif
 280     continue
 !>
-!!soil carbon over the bare fraction
+!!----------soil carbon over the bare fraction
 !!
       do 300 j = 1, icc+1
         do 310 i = il1, il2
@@ -253,7 +327,7 @@ c         endif
 !>
 !!grid averaged fluxes must also balance
 !!
-!!vegetation biomass
+!!----------vegetation biomass
 !!
       do 350 i = il1, il2
         diff1=vgbiomas(i)-pvgbioms(i)
@@ -277,7 +351,7 @@ c         endif
         endif
 350   continue
 !>
-!!litter
+!!----------litter
 !!
       do 380 i = il1, il2
         diff1=gavgltms(i)-pgavltms(i)
@@ -300,7 +374,7 @@ c         endif
         endif
 380   continue
 !>
-!!soil carbon
+!!----------soil carbon
 !!
       do 390 i = il1, il2
         diff1=gavgscms(i)-pgavscms(i)

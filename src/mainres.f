@@ -41,12 +41,12 @@
 !!\f]
 !!
 
-      subroutine mainres (  fcan,      fct,     stemmass,   rootmass, 
-     1                       il1, il2, leapnow,
-     2                       tcan,         tbar,   rmatctem,
-     3                      sort, nol2pfts,        isand,
-c    -------------- inputs above this line, outputs below ----------
-     4                      rmsveg, rmrveg,     roottemp)
+      subroutine mainres (fcan,      fct,     stemmass,   rootmass, 
+     1                    il1,       il2,     leapnow,    tcan,
+     2                    tbar,      rmatctem,
+     3                    sort,      nol2pfts,            isand,
+c    -------------------- inputs above this line, outputs below ----------
+     4                    rmsveg,    rmrveg,  roottemp)
 c
 c     20  sep. 2001 - this subroutine calculates maintenance respiration,
 c     V. Arora        over a given sub-area, for stem and root components.

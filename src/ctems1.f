@@ -3,19 +3,19 @@
 !!
       subroutine ctems1 (gleafmasrow,  bleafmasrow,  stemmassrow,
      1      rootmassrow,
-     1      fcancmxrow,  zbtwrow,   dlzwrow,  sdeprow,   ailcgrow,
-     1      ailcbrow,    ailcrow,  zolncrow, rmatcrow,rmatctemrow,
-     2       slairow, bmasvegrow,         cmasvegcrow, veghghtrow,
-     4      rootdpthrow,  alvsctmrow,  alirctmrow,
-     5      paicrow,        slaicrow,
-     6      ilmos,             jlmos,       iwmos,          jwmos,
-     7      nml, 
-     8      gleafmasgat,  bleafmasgat,  stemmassgat,  rootmassgat,  
-     9      fcancmxgat       ,zbtwgat,      dlzwgat,      sdepgat,
-     a        ailcggat,      ailcbgat,      ailcgat,     zolncgat,
-     a        rmatcgat,   rmatctemgat,      slaigat,   bmasveggat,
-     b     cmasvegcgat,    veghghtgat,  rootdpthgat,   alvsctmgat,
-     c      alirctmgat,       paicgat,     slaicgat )
+     2      fcancmxrow,  zbtwrow,   dlzwrow,  sdeprow,   ailcgrow,
+     3      ailcbrow,    ailcrow,   zolncrow, rmatcrow,rmatctemrow,
+     4      slairow,     bmasvegrow,cmasvegcrow, veghghtrow,
+     5      rootdpthrow, alvsctmrow,alirctmrow,
+     6      paicrow,     slaicrow,
+     7      ilmos,       jlmos,     iwmos,          jwmos,
+     8      nml, 
+     9      gleafmasgat, bleafmasgat,  stemmassgat,  rootmassgat,  
+     a      fcancmxgat,  zbtwgat,      dlzwgat,      sdepgat,
+     b      ailcggat,    ailcbgat,     ailcgat,     zolncgat,
+     c      rmatcgat,    rmatctemgat,  slaigat,   bmasveggat,
+     d      cmasvegcgat, veghghtgat,   rootdpthgat,   alvsctmgat,
+     e      alirctmgat,       paicgat,     slaicgat )
 c
 c     22  Jul 2013  - Add in module for parameters
 C     J. Melton

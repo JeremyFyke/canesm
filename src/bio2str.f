@@ -41,16 +41,21 @@
 !!The rooting depth \f$d_R\f$ is checked to ensure it does not exceed the soil depth. If so, \f$d_R\f$ is set to the soil depth and \f$\iota\f$ is recalculated as \f$\iota = 4.605/d_R\f$ (see Eq. \ref{rootterm1} for derivation of 4.605 term). The new value of \f$\iota\f$ is used to determine the root distribution profile adjusted to the shallower depth. Finally, the root distribution profile is used to calculate fraction of roots in each of the model's soil layers.
 !!
 !!
-      subroutine    bio2str( gleafmas, bleafmas, stemmass, rootmass,                        
-     1                            il1,      il2,  fcancmx,    zbotw,
-     2                          delzw, nol2pfts,  soildpth,
-c    4--------------- inputs above this line, outputs below --------
-     5                          ailcg,    ailcb,     ailc,    zolnc,
-     6                          rmatc, rmatctem,     slai,  bmasveg,
-     7                       cmasvegc,  veghght, rootdpth,   alvisc,
-     8                         alnirc,     paic,    slaic,ipeatland)
+      subroutine    bio2str( gleafmas, gleafmas_ns, gleafmas_s,bleafmas, 
+     +                       stemmass, stemmass_ns, stemmass_s,  
+     +                       rootmass, rootmass_ns, rootmass_s,                       
+     1                       il1,      il2,fcancmx, zbotw,
+     2                       delzw,    nol2pfts,    soildpth,
+c--------------------------- inputs above this line, outputs below --------
+     3                       ailcg,    ailcb,       ailc,    zolnc,
+     4                       rmatc,    rmatctem,    slai,    bmasveg,
+     5                       cmasvegc, veghght,     rootdpth,alvisc,
+     6                       alnirc,   paic,slaic,  ipeatland)
 c
 c     ----------------------------------------------------------------
+c
+c     26 June 2017  - add in non-structural pools.
+c     A. Asaadi
 c
 c     2   Jul 2013  - Integreated ctem_params module
 c     J. Melton       
@@ -109,9 +114,15 @@ c
       logical deeproots
         
       real gleafmas(ilg,icc)     !<input: green or live leaf mass in kg c/m2, for the 9 pfts
+      real gleafmas_ns(ilg,icc)  !<input: non-structural green or live leaf mass in kg c/m2, for the 9 pfts 
+      real gleafmas_s(ilg,icc)   !<input: structural green or live leaf mass in kg c/m2, for the 9 pfts
       real bleafmas(ilg,icc)     !<input: brown or dead leaf mass in kg c/m2, for the 9 pfts
       real stemmass(ilg,icc)     !<input: stem biomass in kg c/m2, for the 9 pfts
+      real stemmass_ns(ilg,icc)  !<input: non-structural stem mass for each of the 9 ctem pfts, kg c/m2
+      real stemmass_s(ilg,icc)   !<input: structural stem mass for each of the 9 ctem pfts, kg c/m2
       real rootmass(ilg,icc)     !<input: root biomass in kg c/m2, for the 9 pfts
+      real rootmass_ns(ilg,icc)  !<input: non-structural root mass for each of the 9 ctem pfts, kg c/m2
+      real rootmass_s(ilg,icc)   !<input: structural root mass for each of the 9 ctem pfts, kg c/m2
       real ailcg(ilg,icc)        !<output: green lai for ctem's 9 pfts
       real ailcb(ilg,icc)        !<output: brown lai for ctem's 9 pfts. for now we assume only grasses can have brown leaves.
       real ailc(ilg,ican)        !<output: lai to be used by class
@@ -175,8 +186,8 @@ c
       do 30 j = 1,icc
         do 40 k = 1,ignd
           do 50 i = il1,il2
-            rmatctem(i,j,k)=0.0
-            etmp(i,j,k)    =0.0
+            rmatctem(i,j,k)= 0.0
+            etmp(i,j,k)    = 0.0
 50        continue
 40      continue
 30    continue
@@ -184,7 +195,7 @@ c
       do 31 j = 1,ican
         do 41 k = 1,ignd
           do 51 i = il1,il2
-            rmatc(i,j,k)=0.0
+            rmatc(i,j,k)= 0.0
 51        continue
 41      continue
 31    continue
@@ -200,14 +211,14 @@ c
 c
       do 60 j = 1,ican
         do 70 i =  il1, il2
-          ailc(i,j)=0.0
-          saic(i,j)=0.0
-          paic(i,j)=0.0
-          slaic(i,j)=0.0
-          zolnc(i,j)=0.0
+          ailc(i,j)    =0.0
+          saic(i,j)    =0.0
+          paic(i,j)    =0.0
+          slaic(i,j)   =0.0
+          zolnc(i,j)   =0.0
           averough(i,j)=0.0
-          alvisc(i,j)=0.0
-          alnirc(i,j)=0.0
+          alvisc(i,j)  =0.0
+          alnirc(i,j)  =0.0
           cmasvegc(i,j)=0.0
           sfcancmx(i,j)=0.0    ! sum of fcancmxs
 
@@ -218,16 +229,16 @@ c
         sla(j)=0.0
         do 90 i =  il1, il2
           usealpha(i,j)=alpha(sort(j))
-          useb(i,j)=0.0
-          ailcg(i,j)=0.0
-          ailcb(i,j)=0.0
-          veghght(i,j)=0.0
+          useb(i,j)    =0.0
+          ailcg(i,j)   =0.0
+          ailcb(i,j)   =0.0
+          veghght(i,j) =0.0
           lnrghlth(i,j)=0.0
-          a(i,j)=0.0
-          slai(i,j)=0.0
-          sai(i,j)=0.0
-          bmasveg(i,j)=0.0
-          pai(i,j)=0.0
+          a(i,j)       =0.0
+          slai(i,j)    =0.0
+          sai(i,j)     =0.0
+          bmasveg(i,j) =0.0
+          pai(i,j)     =0.0
 90      continue
 80    continue
 !>
@@ -255,9 +266,9 @@ c
       do 150 j = 1,icc
         do 160 i = il1,il2
          if (fcancmx(i,j).gt.0.0) then
-          ailcg(i,j)=sla(j)*gleafmas(i,j)
-          ailcb(i,j)=sla(j)*bleafmas(i,j)*fracbofg
-          sai(i,j)=0.55*(1.0-exp(-0.175*stemmass(i,j))) !stem area index
+          ailcg(i,j)= sla(j)*gleafmas(i,j)
+          ailcb(i,j)= sla(j)*bleafmas(i,j)*fracbofg
+          sai(i,j)  = 0.55*(1.0-exp(-0.175*stemmass(i,j))) !stem area index
 !>plant area index is sum of green and brown leaf area indices
 !!and stem area index
           pai(i,j)=ailcg(i,j)+ailcb(i,j)+sai(i,j)
@@ -293,11 +304,11 @@ c
         k2c = k1c + nol2pfts(j) - 1
         do 210 m = k1c, k2c
           do 220 i = il1, il2
-            sfcancmx(i,j)=sfcancmx(i,j)+fcancmx(i,m)
-            ailc(i,j)=ailc(i,j)+(fcancmx(i,m)*(ailcg(i,m)+ailcb(i,m)))
-            saic(i,j)=saic(i,j)+(fcancmx(i,m)*sai(i,m))
-            paic(i,j)=paic(i,j)+(fcancmx(i,m)*pai(i,m))
-            slaic(i,j)=slaic(i,j)+(fcancmx(i,m)*slai(i,m))
+            sfcancmx(i,j)= sfcancmx(i,j)+fcancmx(i,m)
+            ailc(i,j) = ailc(i,j)+(fcancmx(i,m)*(ailcg(i,m)+ailcb(i,m)))
+            saic(i,j) = saic(i,j)+(fcancmx(i,m)*sai(i,m))
+            paic(i,j) = paic(i,j)+(fcancmx(i,m)*pai(i,m))
+            slaic(i,j)= slaic(i,j)+(fcancmx(i,m)*slai(i,m))
 220       continue
 210     continue
 200   continue
@@ -307,15 +318,15 @@ c
         do 240 i = il1, il2
 c
           if(sfcancmx(i,j).gt.abszero)then
-             ailc(i,j)=ailc(i,j)/sfcancmx(i,j)
-             saic(i,j)=saic(i,j)/sfcancmx(i,j)
-             paic(i,j)=paic(i,j)/sfcancmx(i,j)
-             slaic(i,j)=slaic(i,j)/sfcancmx(i,j)
+             ailc(i,j) = ailc(i,j)/sfcancmx(i,j)
+             saic(i,j) = saic(i,j)/sfcancmx(i,j)
+             paic(i,j) = paic(i,j)/sfcancmx(i,j)
+             slaic(i,j)= slaic(i,j)/sfcancmx(i,j)
           else
-             ailc(i,j)=0.0
-             saic(i,j)=0.0
-             paic(i,j)=0.0
-             slaic(i,j)=0.0
+             ailc(i,j) = 0.0
+             saic(i,j) = 0.0
+             paic(i,j) = 0.0
+             slaic(i,j)= 0.0
           endif
 !>for crops and grasses set the minimum lai to a small number, other
 !!wise class will never run tsolvc and thus phtsyn and ctem will not
@@ -360,12 +371,12 @@ c
           do 270 i = il1, il2
 c          
           if (j.le.2) then                            ! trees
-           veghght(i,m)=10.0*stemmass(i,m)**0.385
-           veghght(i,m)=min(veghght(i,m),45.0)
+           veghght(i,m)= 10.0*stemmass(i,m)**0.385
+           veghght(i,m)= min(veghght(i,m),45.0)
           else if (j.eq.3) then                       ! crops
-           veghght(i,m)=1.0*(stemmass(i,m)+gleafmas(i,m))**0.385
+           veghght(i,m)= 1.0*(stemmass(i,m)+gleafmas(i,m))**0.385
           else if (j.eq.4) then                       ! grasses
-           veghght(i,m)=3.5*(gleafmas(i,m)+fracbofg*bleafmas(i,m))**0.50   
+           veghght(i,m)= 3.5*(gleafmas(i,m)+fracbofg*bleafmas(i,m))**0.50   
           endif
           lnrghlth(i,m)= log(0.10 * max(veghght(i,m),0.10))
 c
@@ -400,7 +411,7 @@ c
         k2c = k1c + nol2pfts(j) - 1
         do 310 m = k1c, k2c
           do 320 i = il1, il2
-            averough(i,j)=averough(i,j)+(fcancmx(i,m)*lnrghlth(i,m))
+            averough(i,j)= averough(i,j)+(fcancmx(i,m)*lnrghlth(i,m))
 320       continue
 310     continue
 300   continue
@@ -409,11 +420,11 @@ c
         do 340 i = il1, il2
 c
           if(sfcancmx(i,j).gt.abszero)then
-             averough(i,j)=averough(i,j)/sfcancmx(i,j)
+             averough(i,j)= averough(i,j)/sfcancmx(i,j)
           else
-            averough(i,j)=-4.605
+            averough(i,j) = -4.605
           endif
-          zolnc(i,j)=averough(i,j)
+          zolnc(i,j)= averough(i,j)
 c
 340     continue
 330   continue
@@ -452,7 +463,7 @@ c         for hydraulic redistrubution
           do 390 i = il1, il2
 c
             useb(i,m)=b(m)
-            usealpha(i,m)=alpha(sort(m))
+            usealpha(i,m) = alpha(sort(m))
             rootdpth(i,m) = (4.605*(rootmass(i,m)**alpha(sort(m))))/b(m)
 !>
 !!if estimated rooting depth is greater than soil depth, or
@@ -465,18 +476,18 @@ c
             if(rootdpth(i,m).gt.min(soildpth(i),zbotw(i,ignd),
      1                                mxrtdpth(sort(m))))then
               rootdpth(i,m) = min(soildpth(i),zbotw(i,ignd),
-     1                                  mxrtdpth(sort(m)))
+     1                            mxrtdpth(sort(m)))
               if(rootdpth(i,m).le.abszero)then
-                a(i,m)=100.0
+                a(i,m)= 100.0
               else
-                a(i,m)=4.605/rootdpth(i,m)
+                a(i,m)= 4.605/rootdpth(i,m)
               endif
             else
             
               if(rootmass(i,m).le.abszero)then
-                a(i,m)=100.0
+                a(i,m)= 100.0
               else
-                a(i,m)=useb(i,m)/(rootmass(i,m)**usealpha(i,m))
+                a(i,m)= useb(i,m)/(rootmass(i,m)**usealpha(i,m))
               endif
             endif
 c
@@ -497,7 +508,7 @@ c
 
            if(zroot.le.zbotw(i,1))then
 !!if rootdepth is shallower than the bottom of the first layer
-            rmatctem(i,j,1)=1.0
+            rmatctem(i,j,1) =1.0
             do 414 k=2,ignd
              rmatctem(i,j,k)=0.0
 414         continue
@@ -607,7 +618,7 @@ c
       do 500 j = 1, icc
         do 510 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-          slai(i,j)=((stemmass(i,j)+rootmass(i,j))/eta(sort(j)))
+          slai(i,j)=((stemmass_s(i,j)+rootmass_s(i,j))/eta(sort(j)))
      &     **(1./kappa(sort(j)))
           slai(i,j)=(prcnslai(sort(j))/100.0)*sla(j)*slai(i,j)
 !>

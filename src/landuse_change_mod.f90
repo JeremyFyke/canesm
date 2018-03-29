@@ -48,7 +48,7 @@ subroutine initializeLandCover
 !
 
 use ctem_params,        only : nmos,nlat,icc,ican,icp1,seed,crop,numcrops,minbare,&
-                                modelpft,l2max,nol2pfts
+                               modelpft,l2max,nol2pfts
 use ctem_statevars,     only : c_switch,vrot
 use class_statevars,    only : class_rot
 
@@ -406,7 +406,7 @@ subroutine    luc(il1,       il2,         nilg,         nol2pfts,     &
 !---------------- updates above this line, outputs below -------------
                   lucemcom, lucltrin, lucsocin)                  
 !
-! ----------------------------------------------------------------
+!     ----------------------------------------------------------------
 !
 !     31  Jan 2014  - Moved parameters to global file (ctem_params.f90)
 !     J. Melton
@@ -430,7 +430,7 @@ subroutine    luc(il1,       il2,         nilg,         nol2pfts,     &
 !     ----------------------------------------------------------------
 !     inputs
 !
-!     icc       - no of pfts for use by ctem, currently 9
+!     icc         - no of pfts for use by ctem, currently 9
 !     ican        - no of pfts for use by class, currently 4
 !     ----------------------------------------------------------------    
       use ctem_params,        only : icc, ican, zero, km2tom2, iccp1, &

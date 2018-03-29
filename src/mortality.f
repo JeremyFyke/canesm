@@ -25,15 +25,20 @@
 !!The annual mortality rates for \f$m_{intr}\f$, \f$m_{ge}\f$ and \f$m_{bioclim}\f$ are converted to daily rates and applied at the daily time step of the model, while \f$m_{dist}\f$ is calculated by the fire module of the model based on daily area burned for each PFT as summarized in Appendix \ref{fire}. In practice, the \f$\frac{\mathrm{d}f_\alpha}{\mathrm{d}t}=-m_{dist,\alpha}f_\alpha\f$ term of Eq. (\ref{compact}) is implemented right after area burnt is calculated.
 !!
 !!
-      subroutine mortalty (stemmass, rootmass,    ailcg, gleafmas,
-     1                     bleafmas,     il1,  il2, leapnow,
-     2                     iday, sort,  fcancmx,
-c    + ------------------ inputs above this line ----------------------   
-     4                     lystmmas, lyrotmas, tymaxlai, grwtheff,
-c    + -------------- inputs updated above this line ------------------
-     5                     stemltrm, rootltrm, glealtrm, geremort,
-     6                     intrmort)
-c    + ------------------outputs above this line ----------------------
+      subroutine mortalty (stemmass,    stemmass_ns, stemmass_s,
+     &                     rootmass,    rootmass_ns, rootmass_s,
+     &                     ailcg,       gleafmas,
+     &                     gleafmas_ns, gleafmas_s,
+     1                     bleafmas,    il1,il2,     leapnow,
+     2                     iday,        sort,        fcancmx,
+c    + ------------------- inputs above this line ----------------------   
+     4                     lystmmas,    lyrotmas, tymaxlai, grwtheff,
+c    + ------------------- inputs updated above this line --------------
+     5                     stemltrm,    stemltrm_ns, stemltrm_s,
+     &                     rootltrm,    rootltrm_ns, rootltrm_s,   
+     &                     glealtrm,    glealtrm_ns, 
+     6                     glealtrm_s,  geremort, intrmort)
+c    + ------------------- outputs above this line ---------------------
 c
 c     17  Jan 2014  - Moved parameters to global file (ctem_params.f90)
 c     J. Melton
@@ -49,8 +54,7 @@ c     V. Arora        from leaves, stem, and root components after
 c                     vegetation dies due to reduced growth efficiency
 c                     or due to aging (the intrinsic mortality)  
 c
-c     inputs 
-c
+c-----inputs 
 c     icc       - no. of ctem plant function types, currently 8
 c     ilg       - no. of grid cells in latitude circle
 c
@@ -68,22 +72,34 @@ c
       logical leapnow   !< true if this year is a leap year. Only used if the switch 'leap' is true.
       integer sort(icc) !<index for correspondence between ctem 9 pfts and size 12 of parameters vectors
 c
-      real stemmass(ilg,icc) !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-      real rootmass(ilg,icc) !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-      real gleafmas(ilg,icc) !<green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-      real ailcg(ilg,icc)    !<green or live lai
-      real grwtheff(ilg,icc) !<growth efficiency. change in biomass per year per unit max. lai (g c/m2)/(m2/m2)
-      real lystmmas(ilg,icc) !<stem mass at the end of last year
-      real lyrotmas(ilg,icc) !<root mass at the end of last year
-      real tymaxlai(ilg,icc) !<this year's maximum lai
-      real bleafmas(ilg,icc) !<brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real stemmass(ilg,icc)    !<stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real stemmass_ns(ilg,icc) !<non-structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real stemmass_s(ilg,icc)  !<structural stem mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass(ilg,icc)    !<root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass_ns(ilg,icc) !<non-structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real rootmass_s(ilg,icc)  !<structural root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real gleafmas(ilg,icc)    !<green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real gleafmas_ns(ilg,icc) !<non-structural green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real gleafmas_s(ilg,icc)  !<structural green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+      real ailcg(ilg,icc)       !<green or live lai
+      real grwtheff(ilg,icc)    !<growth efficiency. change in biomass per year per unit max. lai (g c/m2)/(m2/m2)
+      real lystmmas(ilg,icc)    !<stem mass at the end of last year
+      real lyrotmas(ilg,icc)    !<root mass at the end of last year
+      real tymaxlai(ilg,icc)    !<this year's maximum lai
+      real bleafmas(ilg,icc)    !<brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 c
-      real stemltrm(ilg,icc) !<stem litter generated due to mortality \f$(kg c/m^2)\f$
-      real rootltrm(ilg,icc) !<root litter generated due to mortality \f$(kg c/m^2)\f$
-      real glealtrm(ilg,icc) !<green leaf litter generated due to mortality \f$(kg c/m^2)\f$
-      real geremort(ilg,icc) !<growth efficiency related mortality (1/day)
-      real intrmort(ilg,icc) !<intrinsic mortality (1/day)
-      real fcancmx(ilg,icc)  !<
+      real stemltrm(ilg,icc)    !<stem litter generated due to mortality \f$(kg c/m^2)\f$
+      real stemltrm_ns(ilg,icc) !<non-structural stem litter generated due to mortality \f$(kg c/m^2)\f$
+      real stemltrm_s(ilg,icc)  !<structural stem litter generated due to mortality \f$(kg c/m^2)\f$
+      real rootltrm(ilg,icc)    !<root litter generated due to mortality \f$(kg c/m^2)\f$
+      real rootltrm_ns(ilg,icc) !<non-structural root litter generated due to mortality \f$(kg c/m^2)\f$
+      real rootltrm_s(ilg,icc)  !<structural root litter generated due to mortality \f$(kg c/m^2)\f$
+      real glealtrm(ilg,icc)    !<green leaf litter generated due to mortality \f$(kg c/m^2)\f$
+      real glealtrm_ns(ilg,icc) !<non-structural green leaf litter generated due to mortality \f$(kg c/m^2)\f$
+      real glealtrm_s(ilg,icc)  !<structural green leaf litter generated due to mortality \f$(kg c/m^2)\f$
+      real geremort(ilg,icc)    !<growth efficiency related mortality (1/day)
+      real intrmort(ilg,icc)    !<intrinsic mortality (1/day)
+      real fcancmx(ilg,icc)     !<
 !>
 !!------------------------------------------------------------------
 !!Constants and parameters are located in ctem_params.f90
@@ -93,11 +109,17 @@ c
 !!
       do 140 j = 1,icc
         do 150 i = il1, il2
-          stemltrm(i,j)=0.0    
-          rootltrm(i,j)=0.0   
-          glealtrm(i,j)=0.0   
-          geremort(i,j)=0.0    
-          intrmort(i,j)=0.0  
+          stemltrm(i,j)   = 0.0
+          stemltrm_ns(i,j)= 0.0
+          stemltrm_s(i,j) = 0.0
+          rootltrm(i,j)   = 0.0   
+          rootltrm_ns(i,j)= 0.0
+          rootltrm_s(i,j) = 0.0
+          glealtrm(i,j)   = 0.0   
+          glealtrm_ns(i,j)= 0.0
+          glealtrm_s(i,j) = 0.0
+          geremort(i,j)   = 0.0    
+          intrmort(i,j)   = 0.0  
 150     continue                  
 140   continue
 !>
@@ -182,12 +204,24 @@ c
       do 300 j = 1, icc
         do 310 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-          stemltrm(i,j)=stemmass(i,j)*
-     &    ( 1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))) )
-          rootltrm(i,j)=rootmass(i,j)*
-     &    ( 1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))) )
-          glealtrm(i,j)=gleafmas(i,j)*
-     &    ( 1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))) )
+          stemltrm(i,j)   =stemmass(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          stemltrm_ns(i,j)=stemmass_ns(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          stemltrm_s(i,j) =stemmass_s(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          rootltrm(i,j)   =rootmass(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          rootltrm_ns(i,j)=rootmass_ns(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          rootltrm_s(i,j) =rootmass_s(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          glealtrm(i,j)   =gleafmas(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          glealtrm_ns(i,j)=gleafmas_ns(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
+          glealtrm_s(i,j) =gleafmas_s(i,j)*
+     &                     (1.0-exp(-1.0*(geremort(i,j)+intrmort(i,j))))
          endif
 310     continue
 300   continue
