@@ -78,7 +78,7 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=off
+ parallel_io=on
 
  script=off
  noprint=on
@@ -641,7 +641,7 @@ cpp1   ---- Set the saving of results for extra PLA output.
 #undef x09
 
 #undef timers
-#undef parallel_io
+#define parallel_io
 
 cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96v5

@@ -78,7 +78,7 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=off
+ parallel_io=on
  fullmodsub=on
 
  script=off
