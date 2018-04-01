@@ -78,8 +78,7 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=on # write model output in separate files for each task
- tmp_io=on # write model output to /tmp
+ parallel_io=on # on, write model output in separate files for each task
 
  script=off
  noprint=on
@@ -643,7 +642,6 @@ cpp1   ---- Set the saving of results for extra PLA output.
 
 #undef timers
 #define parallel_io
-#define tmp_io
 
 cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96v5

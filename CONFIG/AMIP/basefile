@@ -78,7 +78,7 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=on
+ parallel_io=on # on, write model output in separate files for each task
  fullmodsub=on
 
  script=off
