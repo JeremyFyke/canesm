@@ -18,6 +18,11 @@ runid=runid
 start=2003
 stop=2003
 
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=1
+year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
 with_gethist=1
@@ -33,11 +38,6 @@ with_delhistFE=0
 # with_gcmpak = 1 means repack history files
 # with_gcmpak = anything else means do not repack history files
 with_gcmpak=1
-
-# with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=1
-year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
