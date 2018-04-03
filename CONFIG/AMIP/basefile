@@ -148,13 +148,13 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
-#  # 2-node configuration (AGCM: 2 nodes, CPL - 1 node shared with AGCM)
+#  # 2-node configuration (CanAM: 2 nodes, CanCPL - 1 node shared with AGCM)
 #  phys_node=2
 #  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #  cmd_runp3=''
 
- # 3-node configuration (AGCM: 3 nodes, CPL - 1 node shared with AGCM)
+ # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
  phys_node=3
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
  cmd_runp2=' '
