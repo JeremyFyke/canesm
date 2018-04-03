@@ -211,7 +211,7 @@ debug=off
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
-stamp=`date "+%Y%m%d%H"$$`
+stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=pooljob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs

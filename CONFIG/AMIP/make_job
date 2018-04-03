@@ -95,7 +95,8 @@ case $runmode in
      exit 1 ;;
 esac
 
-jobdefs=jobdefs_`date "+%j%H%M%S"$$`
+stamp=`date "+%j%H%M%S"$$`
+jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
