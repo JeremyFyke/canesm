@@ -106,6 +106,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=on
   noprint=on
   keeprs=on
+  float1=off
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -251,8 +252,6 @@ cat >> $jobdefs << end_jobdefs
   # ksteps=4
   # isbeg=4
   # israd=4
-
-  float1=off
 
   # Save coupler history files to DATAPATH
   save_cplhist=on

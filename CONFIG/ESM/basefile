@@ -78,7 +78,6 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=on # on, write model output in separate files for each task
 
  script=off
  noprint=on
@@ -1079,6 +1078,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  slab=off
  flake=off
  coupled=on
+ parallel_io=on # on, write model output in separate files for each task
  noprint=on
  nolist=off
  acctcom=on
