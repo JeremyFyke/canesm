@@ -78,10 +78,8 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=on # on, write model output in separate files for each task
- ramdisk_io=on # on, write model output to /tmp/ and then to copy it to CCRNTMP
- fullmodsub=on
 
+ fullmodsub=on
  script=off
  noprint=on
  nextjob=on
@@ -645,7 +643,6 @@ cpp1   ---- Set the saving of results for extra PLA output.
 
 #undef timers
 #define parallel_io
-#define ramdisk_io
 
 cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96v5
@@ -1086,6 +1083,7 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
  slab=off
  flake=off
  coupled=on
+ parallel_io=on # on, write model output in separate files for each task
  noprint=on
  nolist=off
  acctcom=on
