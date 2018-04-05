@@ -109,7 +109,7 @@ cat >> $jobdefs << end_jobdefs
   nolist=on
   noprint=on
   keeprs=on
-  float1=off
+  float1=on
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
