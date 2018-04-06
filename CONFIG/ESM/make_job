@@ -173,13 +173,6 @@ cat >> $jobdefs << end_jobdefs
   #  node2='(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31)'
   #  node3='(32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80)'
 
-  # Use 1 NEMO tile for entire domain
-  # nemo_jpni=1
-  # nemo_jpnj=1
-  # nemo_jpnij=1
-  # nnode_o=1
-  # node3='(16,17)'
-
   # Reset NEMO domain shape
   # nemo_jpni=6
   # nemo_jpnj=8
@@ -279,41 +272,11 @@ cat >> $jobdefs << end_jobdefs
   # Save NEMO history files to DATAPATH
   nemo_save_hist=on
 
-  # Dump NEMO history files to cfs
-  nemo_dump_hist=off
-  nemo_shortermdir=off
-  nemo_masterdir=on
-
-  # Optionally delete NEMO history files from DATAPATH
-  nemo_del_hist=off
-
-  # Save NEMO restart files to DATAPATH
-  nemo_save_rs=on
-
-  # Dump NEMO restart archives to cfs
-  nemo_dump_rs=off
-
-  # Delete the previous nemo restart tar archive from DATAPATH.
-  nemo_del_rs=off
-
-  # Optionally dump/delete non-NEMO files in nemo_postlude
-  # nemo_other_hist_suffix_list='gs ss cplhist.nc'
-  # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
-
-  # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=$year_rtdiag_start
-
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
   # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
   nemo_nn_closea=1
-
-  # output the initial state (nemo_nn_istate = 1) or not (nemo_nn_istate = 0)
-  # nemo_nn_istate=1
-
-  # time steps between creation of NEMO restart files (modulo referenced to 1)
-  # nemo_nn_stock=1
 
   # The number of NEMO time steps between calls to sbc and LIM2 (or CICE)
   nemo_nn_fsbc=1
