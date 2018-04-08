@@ -15,7 +15,11 @@ stop=2760
 
 year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
-debug=off
+debug=off # =on means keep the temporary execution directory after the program finishes
+nolist=on # =on means not to save fortran code?
+noprint=on # =on means not to save any output in ~/.queue/
+keeprs=on # =on means to save restart files every month
+float1=on # =on means to run AGCM in 32-bit
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
@@ -100,16 +104,17 @@ esac
 
 stamp=`date "+%j%H%M%S"$$`
 jobdefs=jobdefs_$stamp
+modljob_sfx=modljob_${TRUEHOST}_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=on
-  nolist=on
-  noprint=on
-  keeprs=on
-  float1=on
+  nolist=$nolist
+  noprint=$noprint
+  keeprs=$keeprs
+  float1=$float1
+  debug=$debug
+  crawork=${runid}_${modljob_sfx}
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -128,9 +133,6 @@ cat >> $jobdefs << end_jobdefs
   vtaufile=$vtaufile
   lndcvr=$lndcvr
   ghg_scenario=$ghg_scenario
-
-  # degug = on means keep the temporary execution directory after the program finishes
-  debug=$debug
 
   # The version of the coupler that is used. Since we are using the super-repo, which
   # has the correct version checked out, use "HEAD".

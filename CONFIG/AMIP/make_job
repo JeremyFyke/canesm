@@ -15,7 +15,10 @@ stop=2008
 
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
-debug=off
+debug=off # =on means keep the temporary execution directory after the program finishes
+noprint=on # =on means not to save any output in ~/.queue/
+keeprs=on # =on means to save restart files every month
+float1=on # =on means to run AGCM in 32-bit
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -97,16 +100,16 @@ esac
 
 stamp=`date "+%j%H%M%S"$$`
 jobdefs=jobdefs_$stamp
+modljob_sfx=modljob_${TRUEHOST}_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=on
-  nolist=on
-  noprint=on
-  keeprs=on
-  float1=on
+  noprint=$noprint
+  keeprs=$keeprs
+  float1=$float1
+  debug=$debug
+  crawork=${runid}_${modljob_sfx}
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -125,9 +128,6 @@ cat >> $jobdefs << end_jobdefs
   vtaufile=$vtaufile
   lndcvr=$lndcvr
   ghg_scenario=$ghg_scenario
-
-  # degug = on means keep the temporary execution directory after the program finishes
-  debug=$debug
 
   # The version of the coupler that is used. Since we are using the super-repo, which
   # has the correct version checked out, use "HEAD".
