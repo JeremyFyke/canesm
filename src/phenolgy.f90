@@ -551,6 +551,7 @@ do 270 i = il1, il2
 !>
 !!if in "max growth" mode
 !!------------------------
+
 !>Reallocating non-structural carbon from stem and root ns pools (for dcd trees and grasses) 
 !>during early spring (max. growth mode) in order to push out leaf faster following 
 !>observation. For grasses, stemmass is equal to zero thus a different loop is used.
@@ -641,7 +642,6 @@ do 270 i = il1, il2
 
 292     continue
 291   continue
-
 !------------------------------------------------------------------
 !!if mode hasn't been checked and we are in "max. growth" mode, then 
 !!check if we are above pft-dependent lai threshold. if lai is more
@@ -827,19 +827,23 @@ do 270 i = il1, il2
           if( ailcg(i,j).gt.zero.and.&
      &    ((daylngth(i).lt.11.0.and.roottemp(i,j).lt.(11.15+273.16))&
      &    .or. roottemp(i,4).lt.(roothrsh+273.16)) )then
-            lfstatus(i,j)=3         ! go into "leaf fall" mode
-            chkmode(i,j)=1
-            flhrloss(i,j)=gleafmas(i,j)*(1.0/flhrspan(2))
+            lfstatus(i,j)= 3            ! go into "leaf fall" mode
+            chkmode(i,j) = 1
+            flhrloss(i,j)   = gleafmas(i,j)*(1.0/flhrspan(2))
+            flhrloss_ns(i,j)= gleafmas_ns(i,j)*(1.0/flhrspan(2))
+            flhrloss_s(i,j) = gleafmas_s(i,j)*(1.0/flhrspan(2))
           else if(ailcg(i,j).gt.zero.and.ailcg(i,j).lt.lfthrs(i,j))then
-            lfstatus(i,j)=1         ! switch to "max. growth" mode
-            chkmode(i,j)=1
+            lfstatus(i,j)= 1            ! switch to "max. growth" mode
+            chkmode(i,j) = 1
           else if(ailcg(i,j).le.zero) then
-            lfstatus(i,j)=4         ! switch to "no leaves" mode
-            chkmode(i,j)=1
-            pandays(i,j)=0
-            flhrloss(i,j)=0.0
+            lfstatus(i,j)   = 4         ! switch to "no leaves" mode
+            chkmode(i,j)    = 1
+            pandays(i,j)    = 0
+            flhrloss(i,j)   = 0.0
+            flhrloss_ns(i,j)= 0.0
+            flhrloss_s(i,j) = 0.0
           else
-            lfstatus(i,j)=2         ! stay in "normal growth" mode
+            lfstatus(i,j)=2             ! stay in "normal growth" mode
             chkmode(i,j)=1
           endif
 
@@ -1278,10 +1282,9 @@ do 410 i = il1, il2
 !!we use a lower value for lwrthrsh before summer solstice which includes leafout period in srping.
 !!This helps to get a more prominent shifting of the seasonal LAI at the leafout period.                                                         
 !                                                                                                                                                
-      if (j.eq.4 & !.and. lfstatus(i,j).eq.1                                                                                                       
+      if (j.eq.4 & !.and. lfstatus(i,j).eq.1 
           .and. ((iday.le.172 .and.radl(i).gt.0).or. &
-          (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !before summer solstice                                         
-
+          (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !before summer solstice 
            lwrtemp=lwrthrsh(n)-4.0
       else
            lwrtemp=lwrthrsh(n)
@@ -1332,19 +1335,17 @@ do 410 i = il1, il2
         n = sort(j)
          do 630 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then 
-          gleafmas(i,j)    = gleafmas(i,j)-nrmlloss(i,j)-drgtloss(i,j)-coldloss(i,j)
+           gleafmas(i,j)   = gleafmas(i,j)-nrmlloss(i,j)-drgtloss(i,j)-coldloss(i,j)
            gleafmas_ns(i,j)= gleafmas_ns(i,j)-nrmlloss_ns(i,j)-drgtloss_ns(i,j)-coldloss_ns(i,j)
            gleafmas_s(i,j) = gleafmas_s(i,j)-nrmlloss_s(i,j)-drgtloss_s(i,j)-coldloss_s(i,j)
 
-          if( gleafmas(i,j).lt.0.0) then
-            bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+  &
-     &                      coldloss(i,j)+gleafmas(i,j)
-            gleafmas(i,j)   =0.0
-            gleafmas_ns(i,j)=0.0
-            gleafmas_s(i,j) =0.0
+          if(gleafmas(i,j).lt.0.0) then
+            bleafmas(i,j)   = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+gleafmas(i,j)
+            gleafmas(i,j)   = 0.0
+            gleafmas_ns(i,j)= 0.0
+            gleafmas_s(i,j) = 0.0
           else
-            bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+  &
-     &                      coldloss(i,j)
+            bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)
           endif
           nrmlloss(i,j)   = 0.0
           nrmlloss_ns(i,j)= 0.0
@@ -1406,12 +1407,9 @@ do 410 i = il1, il2
       do 650 j = 1, icc
         do 660 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then 
-          leaflitr(i,j)   = nrmlloss(i,j)+drgtloss(i,j)+       &
-     &                      coldloss(i,j)+flhrloss(i,j)
-          leaflitr_ns(i,j)= nrmlloss_ns(i,j)+drgtloss_ns(i,j)+ &
-     &                      coldloss_ns(i,j)+flhrloss_ns(i,j)
-          leaflitr_s(i,j) = nrmlloss_s(i,j)+drgtloss_s(i,j)+   &
-     &                      coldloss_s(i,j)+flhrloss_s(i,j)
+          leaflitr(i,j)   = nrmlloss(i,j)   + drgtloss(i,j)   + coldloss(i,j)   + flhrloss(i,j)
+          leaflitr_ns(i,j)= nrmlloss_ns(i,j)+ drgtloss_ns(i,j)+ coldloss_ns(i,j)+ flhrloss_ns(i,j)
+          leaflitr_s(i,j) = nrmlloss_s(i,j) + drgtloss_s(i,j) + coldloss_s(i,j) + flhrloss_s(i,j)
          endif
 660     continue
 650   continue
@@ -1435,12 +1433,10 @@ do 410 i = il1, il2
           do 710 i = il1, il2
 
             if(j.le.3)then    ! trees and crops           
-               gleafmas(i,m)   =gleafmas(i,m)-leaflitr(i,m)
-               gleafmas_ns(i,m)=gleafmas_ns(i,m)-leaflitr_ns(i,m)
-               gleafmas_s(i,m) =gleafmas_s(i,m)-leaflitr_s(i,m)
-               if(gleafmas(i,m)   .lt. 0.0  .or. & 
-     &            gleafmas_ns(i,m).lt. 0.0  .or. &
-     &            gleafmas_s(i,m) .lt. 0.0) then
+               gleafmas(i,m)   = gleafmas(i,m)-leaflitr(i,m)
+               gleafmas_ns(i,m)= gleafmas_ns(i,m)-leaflitr_ns(i,m)
+               gleafmas_s(i,m) = gleafmas_s(i,m)-leaflitr_s(i,m)
+               if(gleafmas(i,m).lt.0.0 .or. gleafmas_ns(i,m).lt.0.0 .or. gleafmas_s(i,m).lt.0.0) then
 
                   write(*,*)'gleafmas _ns _s becoming -ve +++++++'
                   leaflitr(i,m)   = leaflitr(i,m)+gleafmas(i,m)
@@ -1461,7 +1457,6 @@ do 410 i = il1, il2
 710       continue
 705     continue
 700   continue
-
       return
       end
 

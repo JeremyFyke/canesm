@@ -77,10 +77,10 @@
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep)
 
-!
-!             Canadian Terrestrial Ecosystem Model (CTEM) 
-!             Main Ctem Subroutine Compatible With CLASS 
-!
+!------------------------------------------------------------------------
+!            Canadian Terrestrial Ecosystem Model (CTEM) 
+!            Main Ctem Subroutine Compatible With CLASS 
+!------------------------------------------------------------------------
 !     30 Apr 2017   - Add in Non-Structural Carbohydrate (NSC) pools.
 !     A. Asaadi        
 !
@@ -550,20 +550,20 @@ real rootltrm_s(ilg,icc)   !<
 real glealtrm(ilg,icc)     !<
 real glealtrm_ns(ilg,icc)  !<
 real glealtrm_s(ilg,icc)   !<
-real stemltdt(ilg,icc)  !<
-real rootltdt(ilg,icc)  !<
-real glfltrdt(ilg,icc)  !<
-real blfltrdt(ilg,icc)  !<
-real glcaemls(ilg,icc)  !<
-real blcaemls(ilg,icc)  !<
-real rtcaemls(ilg,icc)  !<
-real stcaemls(ilg,icc)  !<
-real ltrcemls(ilg,icc)  !<
-real dscemlv1(ilg,icc)  !<
-real dscemlv2(ilg,icc)  !<
-real add2allo(ilg,icc)  !<
-real reprocost(ilg,icc) !<
-real repro_cost_g(ilg)  !<
+real stemltdt(ilg,icc)     !<
+real rootltdt(ilg,icc)     !<
+real glfltrdt(ilg,icc)     !<
+real blfltrdt(ilg,icc)     !<
+real glcaemls(ilg,icc)     !<
+real blcaemls(ilg,icc)     !<
+real rtcaemls(ilg,icc)     !<
+real stcaemls(ilg,icc)     !<
+real ltrcemls(ilg,icc)     !<
+real dscemlv1(ilg,icc)     !<
+real dscemlv2(ilg,icc)     !<
+real add2allo(ilg,icc)     !<
+real reprocost(ilg,icc)    !<
+real repro_cost_g(ilg)     !<
 real lambdaalt !<
 real rgmoss(ilg)        !< moss growth respiration ($\mu mol CO2 m^{-2} s^{-1}$)
 real litresmoss(ilg)    !< moss litter respiration ($\mu mol CO2 m^{-2} s^{-1}$)
@@ -578,9 +578,9 @@ real plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
 real nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
 real socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
 real hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
-real ns2t_l_ratio       !<ratio of non-structural to total leaf pools
-real ns2t_s_ratio       !<ratio of non-structural to total stem pools
-real ns2t_r_ratio       !<ratio of non-structural to total root pools
+real ns2t_l_ratio       !< ratio of non-structural to total leaf pools
+real ns2t_s_ratio       !< ratio of non-structural to total stem pools
+real ns2t_r_ratio       !< ratio of non-structural to total root pools
 real deficit
 real lygleafmasmax(ilg,icc) !< last year maximum of the gleafmas
 real lystemmassmax(ilg,icc) !< last year maximum of the stemmass
@@ -1565,6 +1565,7 @@ endif !PFTCompetition
           stemns2s(i,j) = stemns2s_stp(i,j)*963.62
           rootns2s(i,j) = rootns2s_stp(i,j)*963.62
 !
+
 !Updating pools
           gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
           stemmass(i,j) = stemmass(i,j) + ntchsveg(i,j)
@@ -1850,6 +1851,7 @@ Call       mortalty (stemmass,    stemmass_ns,  stemmass_s,  rootmass,   &
 !>Update leaf, stem, and root biomass pools to take into loss due to mortality, and put the 
 !!litter into the litter pool. the mortality for green grasses doesn't generate litter, instead they turn brown.
 !!
+
       k1=0
       do 830 j = 1, ican 
        if(j.eq.1) then
