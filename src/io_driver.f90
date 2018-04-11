@@ -1031,11 +1031,8 @@ contains
                     ALTOTACC(I)=0.
                 end if
                 FSSTAR=FSINACC(I)/real(nday)*(1.-ALTOTACC(I))
-write(*,*)'1----------------in io_driver'
-write(*,*) lonLocalIndex,latLocalIndex,timeStamp,FSSTAR
+
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'fsstar_d' ,timeStamp,'rss', [FSSTAR])
-write(*,*)'2----------------in io_driver'
-write(*,*) lonLocalIndex,latLocalIndex,timeStamp,FSSTAR
 
                 FLSTAR=(FLINACC(I)-FLUTACC(I))/REAL(NDAY)
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'flstar_d' ,timeStamp,'rls', [FLSTAR])
