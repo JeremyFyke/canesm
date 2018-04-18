@@ -26,7 +26,7 @@ public :: prepareGlobalParams
 
 ! Constants
 
-real, parameter :: zero     = 1.0e-35 
+real, parameter :: zero     = 1.0e-20
 real, parameter :: abszero  = 1e-12     !<this one is for runclassctem.f and allocate.f 
 
 real, parameter :: pi       = 3.1415926535898d0

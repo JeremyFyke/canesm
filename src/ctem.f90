@@ -1575,14 +1575,18 @@ endif !PFTCompetition
 !>and negative net change. This does not happen very frequently.
 
           if(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and.     &
-&            leafns2s_stp(i,j).eq.0.0 .and. ntchlveg(i,j).lt.0.0 ) then
-
-             gleafmas_ns(i,j) = gleafmas_ns(i,j)
-             gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
-
+             leafns2s_stp(i,j).eq.0.0 .and. ntchlveg(i,j).lt.0.0 ) then
+             if ((gleafmas_s(i,j) + ntchlveg(i,j)).ge.0.0) then
+                gleafmas_ns(i,j) = gleafmas_ns(i,j)
+                gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
+             elseif ((gleafmas_s(i,j)+ntchlveg(i,j)).lt.0.0 .and. abs(ntchlveg(i,j)).lt.zero) then
+                gleafmas(i,j)    = gleafmas(i,j)- ntchlveg(i,j)
+                ntchlveg(i,j)    = 0.0
+                gleafmas_ns(i,j) = gleafmas_ns(i,j)
+                gleafmas_s(i,j)  = gleafmas_s(i,j)
+             endif
           elseif(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and. &
-&            leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j).gt.0.0 ) then
-
+             leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j).gt.0.0 ) then
              leafns2s_stp(i,j)= ntchlveg(i,j)
              gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j)+ ntchlveg(i,j) 
              gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j) 
@@ -1592,14 +1596,18 @@ endif !PFTCompetition
           endif
 !
           if(stemmass_ns(i,j)-stemns2s_stp(i,j)+ntchsveg(i,j).lt.0.0 .and.     & 
-&            stemns2s_stp(i,j).eq.0.0 .and. ntchsveg(i,j).lt.0.0 ) then
-
-             stemmass_ns(i,j) = stemmass_ns(i,j)
-             stemmass_s(i,j)  = stemmass_s(i,j) + ntchsveg(i,j)
-
+             stemns2s_stp(i,j).eq.0.0 .and. ntchsveg(i,j).lt.0.0 ) then
+             if ((stemmass_s(i,j) + ntchsveg(i,j)).ge.0.0) then
+                stemmass_ns(i,j) = stemmass_ns(i,j)
+                stemmass_s(i,j)  = stemmass_s(i,j) + ntchsveg(i,j)
+             elseif ((stemmass_s(i,j)+ntchsveg(i,j)).lt.0.0 .and. abs(ntchsveg(i,j)).lt.zero) then
+                stemmass(i,j)    = stemmass(i,j)- ntchsveg(i,j)
+                ntchsveg(i,j)    = 0.0
+                stemmass_ns(i,j) = stemmass_ns(i,j)
+                stemmass_s(i,j)  = stemmass_s(i,j)
+             endif
           elseif(stemmass_ns(i,j)-stemns2s_stp(i,j)+ntchsveg(i,j).lt.0.0 .and. &
 &            stemns2s_stp(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
-
              stemns2s_stp(i,j)= ntchsveg(i,j)
              stemmass_ns(i,j) = stemmass_ns(i,j)- stemns2s_stp(i,j)+ ntchsveg(i,j)
              stemmass_s(i,j)  = stemmass_s(i,j) + stemns2s_stp(i,j)
@@ -1609,14 +1617,18 @@ endif !PFTCompetition
           endif
 !
           if(rootmass_ns(i,j)-rootns2s_stp(i,j)+ntchrveg(i,j).lt.0.0 .and.     &
-&            rootns2s_stp(i,j).eq.0.0 .and. ntchrveg(i,j).lt.0.0 ) then
-
-             rootmass_ns(i,j) = rootmass_ns(i,j)
-             rootmass_s(i,j)  = rootmass_s(i,j) + ntchrveg(i,j)
-
+             rootns2s_stp(i,j).eq.0.0 .and. ntchrveg(i,j).lt.0.0 ) then
+             if ((rootmass_s(i,j) + ntchrveg(i,j)).ge.0.0) then
+                rootmass_ns(i,j) = rootmass_ns(i,j)
+                rootmass_s(i,j)  = rootmass_s(i,j) + ntchrveg(i,j)
+             elseif ((rootmass_s(i,j)+ntchrveg(i,j)).lt.0.0 .and. abs(ntchrveg(i,j)).lt.zero) then
+                rootmass(i,j)    = rootmass(i,j)- ntchrveg(i,j)
+                ntchrveg(i,j)    = 0.0
+                rootmass_ns(i,j) = rootmass_ns(i,j)
+                rootmass_s(i,j)  = rootmass_s(i,j)
+             endif
           elseif(rootmass_ns(i,j)-rootns2s_stp(i,j)+ntchrveg(i,j).lt.0.0 .and. &
-&            rootns2s_stp(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
-
+             rootns2s_stp(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
              rootns2s_stp(i,j)= ntchrveg(i,j)
              rootmass_ns(i,j) = rootmass_ns(i,j)- rootns2s_stp(i,j)+ ntchrveg(i,j)
              rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
