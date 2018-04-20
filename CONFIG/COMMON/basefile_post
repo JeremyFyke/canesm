@@ -47,7 +47,12 @@ if [ -s "$HOME/.queue/.crawork/${runid}_diagjob_string" ] ; then
   cat $fdiag >> $HOME/.queue/.crawork/${runid}_diagjob_string
 else
   dest=`echo $CMCFEDEST | cut -f2 -d'-'`
-  rsub mdest=$dest $fdiag
+  # check if host is avialble
+  if ping -c 1 -W 1 "$dest" ; then
+    rsub mdest=$dest $fdiag
+  else    
+    cp $fdiag $HOME/.queue/.crawork/${runid}_diagjob_string
+  fi
 fi
 
 # move jobs to post_jobs subdirectory

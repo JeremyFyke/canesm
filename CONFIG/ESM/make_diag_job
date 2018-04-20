@@ -18,6 +18,14 @@ runid=runid
 start=2752
 stop=2752
 
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=1
+year_rtdiag_start=2752 # set this to the first year of the simulation !!!
+
+# The chunk_size in months (must correspond to an integer number of years)
+chunk_size=12
+
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
 with_gethist=1
@@ -34,29 +42,6 @@ with_delhistFE=0
 # with_gcmpak = anything else means do not repack history files
 with_gcmpak=1
 
-# with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=1
-year_rtdiag_start=2752 # set this to the first year of the simulation !!!
-
-# with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
-with_diag=1
-
-# with_time_series = 1 means include creation of time series files
-# with_time_series = anything else means do not include time series
-with_time_series=0
-
-# with_pool = 1 means include pooling of diagnsotic files
-# with_pool = anything else means do not include pooling
-with_pool=0
-
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=12
-
-# months=1 would normally be used here ...but it can be reset if required for special cases
-months=1
-
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
 with_rtd_cpl=1
@@ -71,6 +56,21 @@ with_rtd_nemo=1
 nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
 nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
+
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=1
+
+# with_time_series = 1 means include creation of time series files
+# with_time_series = anything else means do not include time series
+with_time_series=0
+
+# with_pool = 1 means include pooling of diagnsotic files
+# with_pool = anything else means do not include pooling
+with_pool=0
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -201,29 +201,24 @@ process_date_param start
 # Create variables stop_year, stop_mon and stop_time using info in stop
 process_date_param stop
 
-samerun=off
-initsp=on
 # noprint must be off to avoid the "mail blitz" problem encountered when
 # running batch jobs inside the science network
 # To avoid this problem, the actual job submission (done after this script runs)
 # must also have "log" on the rsub command line
 noprint=on
-# degug = on means keep the temporary execution directory after the program finishes
+# debug = on means keep the temporary execution directory after the program finishes
 debug=off
 
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
 stamp=`date "+%j%H%M%S"$$`
+diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=off
-  cfsuser=$(whoami)
-  nolist=off
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
