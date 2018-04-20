@@ -219,7 +219,7 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.true.
+  couple_serial=.false.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
