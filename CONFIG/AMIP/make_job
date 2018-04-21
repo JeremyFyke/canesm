@@ -15,10 +15,10 @@ stop=2008
 
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
-debug=off # =on means keep the temporary execution directory after the program finishes
+debug=off  # =on means keep the temporary execution directory after the program finishes
 noprint=on # =on means not to save any output in ~/.queue/
-keeprs=on # =on means to save restart files every month
-float1=on # =on means to run AGCM in 32-bit
+keeprs=on  # =on means to save restart files every month
+float1=on  # =on means to run AGCM in 32-bit
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
