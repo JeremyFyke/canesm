@@ -23,6 +23,10 @@ stop=2008
 with_rtd=0
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=0
+
 # The chunk_size in months (must correspond to an integer number of years)
 chunk_size=60
 
@@ -56,10 +60,6 @@ with_rtd_nemo=0
 nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
 nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
-
-# with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
-with_diag=0
 
 # with_time_series = 1 means include creation of time series files
 # with_time_series = anything else means do not include time series
