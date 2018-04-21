@@ -799,6 +799,9 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #undef use_NEMO
 
+cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
+cpp1#undef use_canam_32bit
+
 ##CPP_I_END
 
 # -----------------------------------------------------------
@@ -1184,6 +1187,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
 
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=off
+
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
  nemo_cmoc=off
@@ -1213,7 +1220,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'
@@ -1272,7 +1279,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
@@ -1296,24 +1303,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
 ### update model ###
 
-%c duparm1_mod
-%c cnevdt_mod
-%c cnparm_mod
-%c cnparmb_mod
-%c cnparmt_mod
-%c coadat_mod
-%c compar_mod
-%c fpdef_mod
-%c mbnds_mod
-%c rdmod_mod
-%c scparm_mod
-%c sdcode_mod
-%c sdemi_mod
-%c sdparm_mod
-%c sdphys_mod
-%c sdpio_mod
-%c sdtblf_mod
-%c sdtmp_mod
 %c solvar2
 %c msizes
 %c psizes_19
