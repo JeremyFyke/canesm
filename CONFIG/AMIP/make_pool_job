@@ -47,6 +47,9 @@ with_gcmpak=0
 with_rtd_cpl=0
 coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
 
+# with_rbld_nemo=1 means to rebuild the nemo tiles
+with_rbld_nemo=0
+
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=0
@@ -472,6 +475,13 @@ else
   RTDIAG_NEMO=''
 fi
 
+if [ $with_rbld_nemo -eq 1 ]; then
+  RBLD_NEMO="basefile_nemo_rbld:m"
+  echo "Doing REBUILD of NEMO tiles"
+else
+  RBLD_NEMO=''
+fi
+
 if [ $with_rtd_cpl -eq 1 ]; then
   RTDIAG_CPL="basefile_rtd_coupler:12m"
   echo "Doing Coupler RTD"
@@ -505,7 +515,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

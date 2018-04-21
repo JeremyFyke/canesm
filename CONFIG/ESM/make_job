@@ -16,7 +16,6 @@ stop=2760
 year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
 debug=off  # =on means keep the temporary execution directory after the program finishes
-nolist=on  # =on means not to save fortran code?
 noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
 float1=off # =on means to run AGCM in 32-bit
@@ -109,7 +108,6 @@ cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
-  nolist=$nolist
   noprint=$noprint
   keeprs=$keeprs
   float1=$float1
