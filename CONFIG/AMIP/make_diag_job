@@ -65,7 +65,7 @@ nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 # with_time_series = anything else means do not include time series
 with_time_series=0
 
-# with_pool = 1 means include pooling of diagnsotic files
+# with_pool = 1 means include pooling of diagnostic files
 # with_pool = anything else means do not include pooling
 with_pool=0
 
