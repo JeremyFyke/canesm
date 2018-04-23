@@ -152,6 +152,10 @@ cat >> $jobdefs << end_jobdefs
 #   phys_node=5
 #   nproc_a=2
 #   nnode_a=32
+#   nproc_o=1
+#   nnode_o=108
+#   nproc_c=1
+#   nnode_c=1
 #   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #   cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
@@ -164,6 +168,10 @@ cat >> $jobdefs << end_jobdefs
 #   phys_node=6
 #   nproc_a=2
 #   nnode_a=32
+#   nproc_o=1
+#   nnode_o=108
+#   nproc_c=1
+#   nnode_c=1
 #   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
 #   cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
 #   cmd_runp3=' '
@@ -176,6 +184,10 @@ cat >> $jobdefs << end_jobdefs
   phys_node=9
   nproc_a=2
   nnode_a=32
+  nproc_o=1
+  nnode_o=216
+  nproc_c=1
+  nnode_c=1
   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
   cmd_runp2=': -n 216 -N 36 -d 1 -cc none ./nemo.exe '
   cmd_runp3=' '
@@ -183,12 +195,6 @@ cat >> $jobdefs << end_jobdefs
   nemo_jpni=18
   nemo_jpnj=12
   nemo_jpnij=216
-
-  # SK: do we need these?
-  nproc_o=1
-  nnode_o=216
-  nproc_c=1
-  nnode_c=1
 
   # Remove the imprecice compiler option
   # noxlfimp=on

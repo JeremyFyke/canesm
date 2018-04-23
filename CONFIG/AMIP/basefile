@@ -21,19 +21,6 @@
  use_nemo=off
  use_cancpl=on
 
- # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
- phys_node=3
- nproc_a=2
- nnode_a=32
- cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=' '
- cmd_runp3=' '
-
- nproc_o=1
- nnode_o=0
- nproc_c=1
- nnode_c=1
-
  gcm_inpfls_extra=gcm_inpfls_extra
 
 #  * ............................ Condef Parameters ............................
@@ -109,6 +96,18 @@ cat > Model_Input <<'end_of_data'
  gcmtime=18000; gcmmem="15000mb";
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
+
+ # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
+ phys_node=3
+ nproc_a=2
+ nnode_a=32
+ nproc_o=1
+ nnode_o=0
+ nproc_c=1
+ nnode_c=1
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+ cmd_runp2=' '
+ cmd_runp3=' '
 
  lopgm=lopgm;
  isoc="    1"; ires="    1";
