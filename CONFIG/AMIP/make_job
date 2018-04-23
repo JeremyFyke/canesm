@@ -20,6 +20,8 @@ noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
 float1=on  # =on means to run AGCM in 32-bit
 
+gcmtime=5400 # AGCM run time
+
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
 # All command line args that are not of the form var=val are ignored.
@@ -110,6 +112,7 @@ cat >> $jobdefs << end_jobdefs
   float1=$float1
   debug=$debug
   crawork=${runid}_${modljob_sfx}
+  gcmtime=$gcmtime
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -142,46 +145,33 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
-  # MPI configuration changes: 2-node configuration
-  # nproc_a=2
-  # nnode_a=32
-  # phys_node=2
-  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp3=' '
+#   # MPI configuration changes: 2-node configuration
+#   phys_node=2
+#   nproc_a=2
+#   nnode_a=32
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#   cmd_runp3=' '
 
   # MPI configuration changes: 3-node configuration
-  # nproc_a=2
-  # nnode_a=32
-  # phys_node=3
-  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-  # cmd_runp2=' '
-  # cmd_runp3=' '
+  phys_node=3
+  nproc_a=2
+  nnode_a=32
+  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  cmd_runp2=' '
+  cmd_runp3=' '
 
-  # Turn off OpenMP
-  # openmp=off
-  # nproc_a=1
-
-  # Use 2 OpenMP threads in the agcm
-  # nproc_a=2
-
-  # Use 32 MPI tasks
-  #  nnode_a=32
-  #  node1='(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)'
-  #  node2='(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31)'
-  #  node3='(32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80)'
-
-  # Reset NEMO domain shape
-  # nemo_jpni=6
-  # nemo_jpnj=8
+  # SK: do we need these?
+  nproc_o=1
+  nnode_o=0
+  nproc_c=1
+  nnode_c=1
 
   # Remove the imprecice compiler option
   # noxlfimp=on
 
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
-
-  gcmtime=5400
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
