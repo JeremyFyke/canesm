@@ -20,7 +20,7 @@ noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
 float1=on  # =on means to run AGCM in 32-bit
 
-gcmtime=10800 # AGCM run time
+gcmtime=7200 # AGCM run time
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
