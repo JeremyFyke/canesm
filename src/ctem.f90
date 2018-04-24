@@ -81,6 +81,9 @@
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
 !            Main Ctem Subroutine Compatible With CLASS 
 !------------------------------------------------------------------------
+!     19 Feb 2018   - Start adding in the nitrogen cycle.
+!     A. Asaadi 
+!
 !     30 Apr 2017   - Add in Non-Structural Carbohydrate (NSC) pools.
 !     A. Asaadi        
 !
@@ -221,6 +224,8 @@ real, dimension(ilg), intent(in) :: gppmoss             !< moss GPP -daily avera
 real, dimension(ilg), intent(in) :: wtable              !< water table (m)
 real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
+
+real, dimension(ilg) :: bnfg !<grid-averaged biological nitrogen fixation (natural+anthropogenic)
 !
 !--------------- updates
 !
@@ -262,16 +267,25 @@ real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus 
 real, dimension(ilg,icc), intent(inout)   :: stemmass    !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: stemmass_ns !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: stemmass_s  !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)   :: nstemmass_ns!< non-structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$ 
+!real, dimension(ilg,icc), intent(inout)   :: nstemmass_s !< structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass    !< root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass_ns !< non-structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass_s  !< structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)   :: nrootmass_ns!< non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+!real, dimension(ilg,icc), intent(inout)   :: nrootmass_s !< structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 real, dimension(ilg,iccp1), intent(inout) :: litrmass    !< litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: gleafmas_s  !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)   :: ngleafmas_ns!< non-structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+!real, dimension(ilg,icc), intent(inout)   :: ngleafmas_s !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 real, dimension(ilg,icc), intent(out)     :: leafns2s    !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s    !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: rootns2s    !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)     :: nleafns2s   !< nitrogen flux from non-structural to structural leaf pool, \f$g n/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)     :: nstemns2s   !< nitrogen flux from non-structural to structural stem pool, \f$g n/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)     :: nrootns2s   !< nitrogen flux from non-structural to structural root pool, \f$g n/m^2.day\f$
 real, dimension(ilg,icc) :: leafns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$ 
 real, dimension(ilg,icc) :: stemns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
 real, dimension(ilg,icc) :: rootns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
@@ -2105,14 +2119,22 @@ do j = 1, icc
     enddo
 enddo
 
-!     -----------------------------------------------------------------
-!>
-!> At the end of the day update the degree days for moss photosynthesis and the peat bottom layer depth
-!>
+!--------------------------------------------------------------------------------
+!> At the end of the day update the degree days for moss photosynthesis and the
+!> peat bottom layer depth
 call peatDayEnd(il2)
 
-!     -----------------------------------------------------------------
-!
-      return
-      end
+
+!>===============================================================================
+!!At this stage we have all required fluxes in u-mol co2/m2.sec and updated pools 
+!!(in \f$kg c/m^2\f$) from CTEM's Carbon Cycle. Now we call the n_processes 
+!!subroutine to start including Nitrogen Cycle processes.
+
+call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
+     &           THLW, fcancmx, bnfg)
+
+!================================================================================
+
+return
+end
 

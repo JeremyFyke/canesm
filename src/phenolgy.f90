@@ -204,8 +204,8 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
       real ailcg(ilg,icc)         !<green lai
       real ailcb(ilg,icc)         !<brown lai
 
-      real THFC(ilg,ignd)      !<field capacity soil moisture content both calculated in allocate subroutine
-      real THLW(ilg,ignd)       !<wilting point soil moisture content
+      real THFC(ilg,ignd)         !<field capacity soil moisture content both calculated in allocate subroutine
+      real THLW(ilg,ignd)         !<wilting point soil moisture content
       real day                    !<
       real radl(ilg)              !<latitude in radians
       real theta                  !<
