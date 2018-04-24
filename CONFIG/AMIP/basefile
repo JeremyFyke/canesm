@@ -17,59 +17,9 @@
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
- if [ 1 -eq 2 ]; then
-   #=#=#=#=# Use when the AGCM is coupled with NEMO via CanCPL
-   # NOTE: use_NEMO must be defined in the CPP_I section
-   use_nemo=on
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nemo_jpni=12
-   nemo_jpnj=9
-   nnode_o=108
-   nproc_c=1
-   nnode_c=1
- elif [ 1 -eq 1 ]; then
-   #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nnode_o=0
-   nproc_c=1
-   nnode_c=1
- else
-   #=#=#=#=# Use when the AGCM is coupled with CanOM
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
-
-   nproc_a=4
-   nnode_a=16
-   nproc_o=32
-   nnode_o=1
-   nproc_c=1
-   if [ 1 -eq 1 ]; then
-     # These values of nnode_c and geometry are required to run with the new coupler
-     nnode_c=1
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16,17)}'
-
-     # use_cancpl = on means couple via CanCPL
-     # NOTE: The preprocessor token use_cancpl must be defined in the CPP_I section
-     use_cancpl=on
-
-   else
-     # These values for nnode_c and geometry are required to run with old coupler
-     nnode_c=0
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16)}'
-
-     # use_cancpl = off means use the old coupler
-     # NOTE: The preprocessor token use_cancpl must not be defined in the CPP_I section
-     use_cancpl=off
-   fi
- fi
+ # NOTE: use_NEMO must not be defined in the CPP_I section
+ use_nemo=off
+ use_cancpl=on
 
  gcm_inpfls_extra=gcm_inpfls_extra
 
@@ -78,9 +28,8 @@
  samerun=off
  openmp=on
  coupled=on
- parallel_io=on # on, write model output in separate files for each task
- fullmodsub=on
 
+ fullmodsub=on
  script=off
  noprint=on
  nextjob=on
@@ -148,14 +97,14 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
-#  # 2-node configuration (CanAM: 2 nodes, CanCPL - 1 node shared with AGCM)
-#  phys_node=2
-#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp3=''
-
  # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
  phys_node=3
+ nproc_a=2
+ nnode_a=32
+ nproc_o=1
+ nnode_o=0
+ nproc_c=1
+ nnode_c=1
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
  cmd_runp2=' '
  cmd_runp3=' '
@@ -512,7 +461,6 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
-# target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
   target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
@@ -801,6 +749,9 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #undef use_NEMO
 
+cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
+cpp1#undef use_canam_32bit
+
 ##CPP_I_END
 
 # -----------------------------------------------------------
@@ -1081,6 +1032,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  slab=off
  flake=off
  coupled=on
+ parallel_io=on # on, write model output in separate files for each task
  noprint=on
  nolist=off
  acctcom=on
@@ -1185,6 +1137,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
 
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=off
+
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
  nemo_cmoc=off
@@ -1214,7 +1170,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'
@@ -1273,7 +1229,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
@@ -1297,24 +1253,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
 ### update model ###
 
-%c duparm1_mod
-%c cnevdt_mod
-%c cnparm_mod
-%c cnparmb_mod
-%c cnparmt_mod
-%c coadat_mod
-%c compar_mod
-%c fpdef_mod
-%c mbnds_mod
-%c rdmod_mod
-%c scparm_mod
-%c sdcode_mod
-%c sdemi_mod
-%c sdparm_mod
-%c sdphys_mod
-%c sdpio_mod
-%c sdtblf_mod
-%c sdtmp_mod
 %c solvar2
 %c msizes
 %c psizes_19

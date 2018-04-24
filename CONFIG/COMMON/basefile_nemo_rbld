@@ -165,6 +165,8 @@ cat > Execute_Script <<'end_of_script'
   # Create the tar archive for the nemors and save it.
   release rebuild_nemo.exe $rbnl_file
   tar -cf ${inrs}.tar *
+  # preserve time stamp from restart.nc
+  touch -r ${runid}_${end_step}_restart.nc $fnpatt ${inrs}.tar
   save ${inrs}.tar ${inrs}.tar || bail "Could not save ${indir}.tar"
   cd $wrkdir
   rm -rf $inrs
@@ -200,6 +202,9 @@ cat >local_defs << 'end_local_defs'
         # Do the rbld
         [ -s rebuild_nemo.exe ] && ./rebuild_nemo.exe || bail "rebuild_nemo.exe not available"
         [ -s ${pfx}.nc ] || bail "Failed to rebuild file ${pfx}.nc"
+	
+	# preserve time stamp from tiles
+	touch -r $fnpatt ${pfx}.nc
 
         # remove individual tiles after rbld
         rm -f ${pfx}_[0-9][0-9][0-9][0-9].nc

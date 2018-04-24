@@ -23,6 +23,10 @@ stop=2003
 with_rtd=1
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=1
+
 # The chunk_size in months (must correspond to an integer number of years)
 chunk_size=12
 
@@ -47,6 +51,9 @@ with_gcmpak=1
 with_rtd_cpl=1
 coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
 
+# with_rbld_nemo=1 means to rebuild the nemo tiles
+with_rbld_nemo=0
+
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=0
@@ -54,15 +61,11 @@ nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
 nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
-# with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
-with_diag=1
-
 # with_time_series = 1 means include creation of time series files
 # with_time_series = anything else means do not include time series
 with_time_series=0
 
-# with_pool = 1 means include pooling of diagnsotic files
+# with_pool = 1 means include pooling of diagnostic files
 # with_pool = anything else means do not include pooling
 with_pool=0
 
@@ -198,14 +201,12 @@ process_date_param start
 # Create variables stop_year, stop_mon and stop_time using info in stop
 process_date_param stop
 
-samerun=off
-initsp=on
 # noprint must be off to avoid the "mail blitz" problem encountered when
 # running batch jobs inside the science network
 # To avoid this problem, the actual job submission (done after this script runs)
 # must also have "log" on the rsub command line
 noprint=on
-# degug = on means keep the temporary execution directory after the program finishes
+# debug = on means keep the temporary execution directory after the program finishes
 debug=off
 
 # iyear is used to determine the starting year for most forcing data
@@ -218,10 +219,6 @@ cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=off
-  cfsuser=$(whoami)
-  nolist=off
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
@@ -478,6 +475,13 @@ else
   RTDIAG_NEMO=''
 fi
 
+if [ $with_rbld_nemo -eq 1 ]; then
+  RBLD_NEMO="basefile_nemo_rbld:m"
+  echo "Doing REBUILD of NEMO tiles"
+else
+  RBLD_NEMO=''
+fi
+
 if [ $with_rtd_cpl -eq 1 ]; then
   RTDIAG_CPL="basefile_rtd_coupler:12m"
   echo "Doing Coupler RTD"
@@ -511,7 +515,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
