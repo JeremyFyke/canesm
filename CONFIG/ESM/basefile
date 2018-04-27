@@ -1212,7 +1212,7 @@ cpp1#undef use_canam_32bit
  nemo_nn_closea=0
 
  # The index of the first NEMO time step
- nemo_nn_it000=''
+ nemo_nn_it000='1'
 
  # nemo_nn_ice identifies the ice model used in NEMO
  #   nemo_nn_ice = 0 mean no sea ice
