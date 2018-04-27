@@ -6,7 +6,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}";
- nemo_jpnij=108;
+ nemo_jpnij="nnn";
 
  username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
