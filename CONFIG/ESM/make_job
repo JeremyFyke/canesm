@@ -164,37 +164,37 @@ cat >> $jobdefs << end_jobdefs
 #   nemo_jpnj=9
 #   nemo_jpnij=108
 
-#   # MPI configuration changes: 6-node configuration
-#   phys_node=6
-#   nproc_a=2
-#   nnode_a=32
-#   nproc_o=1
-#   nnode_o=108
-#   nproc_c=1
-#   nnode_c=1
-#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-#   cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
-#   cmd_runp3=' '
-#   # NEMO domain shape
-#   nemo_jpni=12
-#   nemo_jpnj=9
-#   nemo_jpnij=108
-
-  # MPI configuration changes: 9-node configuration
-  phys_node=9
+  # MPI configuration changes: 6-node configuration
+  phys_node=6
   nproc_a=2
   nnode_a=32
   nproc_o=1
-  nnode_o=216
+  nnode_o=108
   nproc_c=1
   nnode_c=1
   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-  cmd_runp2=': -n 216 -N 36 -d 1 -cc none ./nemo.exe '
+  cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
   cmd_runp3=' '
   # NEMO domain shape
-  nemo_jpni=18
-  nemo_jpnj=12
-  nemo_jpnij=216
+  nemo_jpni=12
+  nemo_jpnj=9
+  nemo_jpnij=108
+
+#   # MPI configuration changes: 9-node configuration
+#   phys_node=9
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=216
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+#   cmd_runp2=': -n 216 -N 36 -d 1 -cc none ./nemo.exe '
+#   cmd_runp3=' '
+#   # NEMO domain shape
+#   nemo_jpni=18
+#   nemo_jpnj=12
+#   nemo_jpnij=216
 
   # Remove the imprecice compiler option
   # noxlfimp=on
