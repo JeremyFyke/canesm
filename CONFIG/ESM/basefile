@@ -135,10 +135,10 @@ cat > Model_Input <<'end_of_data'
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
-#  coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
-#  coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
-#  coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
-#  coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
+# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+# coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+# coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+# coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -1212,7 +1212,7 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
  nemo_nn_closea=0
 
  # The index of the first NEMO time step
- nemo_nn_it000=''
+ nemo_nn_it000='1'
 
  # nemo_nn_ice identifies the ice model used in NEMO
  #   nemo_nn_ice = 0 mean no sea ice
