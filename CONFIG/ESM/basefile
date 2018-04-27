@@ -135,7 +135,6 @@ cat > Model_Input <<'end_of_data'
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
- coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
 # coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
 # coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
 # coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
