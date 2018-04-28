@@ -148,7 +148,7 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
-#   # MPI configuration changes: 5-node configuration
+#   # MPI configuration changes: 5-node configuration - 2 AGCM/Coupler + 3 NEMO
 #   phys_node=5
 #   nproc_a=2
 #   nnode_a=32
@@ -164,7 +164,7 @@ cat >> $jobdefs << end_jobdefs
 #   nemo_jpnj=9
 #   nemo_jpnij=108
 
-#   # MPI configuration changes: 6-node configuration
+#   # MPI configuration changes: 6-node configuration - 3 AGCM/Coupler + 3 NEMO
 #   phys_node=6
 #   nproc_a=2
 #   nnode_a=32
@@ -180,7 +180,7 @@ cat >> $jobdefs << end_jobdefs
 #   nemo_jpnj=9
 #   nemo_jpnij=108
 
-  # MPI configuration changes: 7-node configuration
+  # MPI configuration changes: 7-node configuration - 3 AGCM/Coupler + 4 NEMO
   phys_node=7
   nproc_a=2
   nnode_a=32
@@ -196,7 +196,23 @@ cat >> $jobdefs << end_jobdefs
   nemo_jpnj=12
   nemo_jpnij=144
 
-#   # MPI configuration changes: 9-node configuration
+#   # MPI configuration changes: 8-node configuration - 3 AGCM/Coupler + 5 NEMO
+#   phys_node=8
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=144
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+#   cmd_runp2=': -n 180 -N 36 -d 1 -cc none ./nemo.exe '
+#   cmd_runp3=' '
+#   # NEMO domain shape
+#   nemo_jpni=15
+#   nemo_jpnj=12
+#   nemo_jpnij=180
+
+#   # MPI configuration changes: 9-node configuration - 3 AGCM/Coupler + 6 NEMO
 #   phys_node=9
 #   nproc_a=2
 #   nnode_a=32
