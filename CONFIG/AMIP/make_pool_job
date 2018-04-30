@@ -1,0 +1,523 @@
+#!/bin/bash
+#
+# cccjob template for a diagnostics only job string on PPP2
+#
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Change any or all of the following as required
+
+# Define the history file name prefix (uxxx) and the runid
+uxxx=mc
+runid=runid
+
+# start and stop control the length of this job string
+# They are both of the form year:month or just year, where year and month are positive integers
+# With the year:month format, at least one of year or month must be defined.
+#   -if month is missing then it will default to 1 for start and 12 for stop
+#   -if year is missing then it will default to 1 for start and start_year for stop
+# With the year only format, start month will be 1 and stop month will be 12
+start=2004
+stop=2008
+
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=0
+year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=0
+
+# The chunk_size in months (must correspond to an integer number of years)
+chunk_size=60
+
+# with_gethist = 1 means get history files from backend
+# with_gethist = anything else means do not get history files
+with_gethist=0
+
+# with_delhistBE = 1 means delete history files from backend
+# with_delhistBE = anything else means do not delete history files from backend
+with_delhistBE=0
+
+# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
+# with_delhistFE = anything else means do not delete history files on frontend
+with_delhistFE=0
+
+# with_gcmpak = 1 means repack history files
+# with_gcmpak = anything else means do not repack history files
+with_gcmpak=0
+
+# with_rtd_cpl = 0 means include creation of Coupler RTD
+# with_rtd = anything else means do not include Coupler RTD
+with_rtd_cpl=0
+coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+
+# with_rbld_nemo=1 means to rebuild the nemo tiles
+with_rbld_nemo=0
+
+# with_rtd_nemo = 0 means include creation of NEMO RTD
+# with_rtd = anything else means do not include NEMO RTD
+with_rtd_nemo=0
+nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
+nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
+nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
+
+# with_time_series = 1 means include creation of time series files
+# with_time_series = anything else means do not include time series
+with_time_series=0
+
+# with_pool = 1 means include pooling of diagnostic files
+# with_pool = anything else means do not include pooling
+with_pool=1
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
+
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+#=#=# BEGIN preamble...do not modify
+# Internal definitions
+Runame=$(basename $0)
+# Error exit with message (executed as a simple command)
+bail(){
+  echo $(date)" --- *EE* ${Runame}: $*"
+  exit 1
+}
+# Issue a warning but do not exit
+warn(){
+  echo $(date)" --- *WW* ${Runame}: $*"
+}
+# Emmit an infomational message
+info(){
+  echo $(date)" --- *II* ${Runame}: $*"
+}
+# A pattern to match a string of the form INT:INT (INT a positive integer or zero)
+patt1='^[0-9][0-9]*:[0-9][0-9]*$'
+# A pattern to match a single positive integer or zero
+patt2='^[0-9][0-9]*$'
+# Process start or stop parameters (both will contain year:month values)
+process_date_param(){
+  local pnam pval pyear pmon dyear dmon
+  local -a Aval
+  # Process a date parameter (currently only start or stop are recognized)
+  [ -z "$1" ] && bail "${FUNCNAME[0]} $*
+ *EE* ${FUNCNAME[0]} requires a variable name on the command line whose value is of the form year:month, or just year"
+  # Verify that the parameter name is valid and set a default year and month
+  # for each name specified, to be used when the year or month info is missing.
+  # Note that the default stop year depends on the start year and so the start
+  # parameter should be processed before the stop parameter.
+  case $1 in
+    start) dyear=1; dmon=1  ;;             # Expected parameter name
+     stop) dyear=${start_year:-1}; dmon=12 # Expected parameter name
+           # If start_year is not defined then let the user know
+           [ -z "$start_year" ] &&
+           info "${FUNCNAME[0]}:
+ *II* ${FUNCNAME[0]}: Normally stop is defined after start is defined.
+ *II* ${FUNCNAME[0]}: You are currently defining stop before start is defined.
+ *II* ${FUNCNAME[0]}: Setting default stop year to $dyear"
+           ;;
+    *) bail "${FUNCNAME[0]}: Invalid parameter name -->$1<--" ;;
+  esac
+  pnam=$1
+  eval pval=\$$1
+  [ -z "$pval" ] && bail "${FUNCNAME[0]}: $pnam must be defined and not null"
+  local msg_comm="$pnam should be of the form year:month, or just year, where month and year are positive integers."
+
+  if [[ $pval =~ ":" ]]; then
+    # Split on colon
+    Aval=(${pval//:/ })
+    if [ ${#Aval[*]} == 0 ]; then
+      # The array is empty (ie just a single colon in pval)
+      bail "${FUNCNAME[0]}: Invalid value for ${pnam}=$pval missing year and month $msg_comm"
+    elif [ ${#Aval[*]} == 1 ]; then
+      # Only 1 element in Aval, meaning the single colon is either the first or last character
+      if [[ ${pval:0:1} = ":" ]]; then
+        # The colon is the first character (year is missing and month is present)
+        # Assume the default, that is set above, for year
+        pyear=$dyear
+        pmon=${Aval[0]}
+        warn "${FUNCNAME[0]}: $pnam is missing a value for year. $msg_comm Using $pnam year=$pyear $pnam month=$pmon"
+      else
+        # The colon is the last character (year is present but month is missing)
+        # Assume the default, that is set above, for month
+        pyear=${Aval[0]}
+        pmon=$dmon
+        warn "${FUNCNAME[0]}: $pnam is missing a value for month. $msg_comm Using $pnam year=$pyear $pnam month=$pmon"
+      fi
+    else
+      # At least 2 elements in Aval
+      pyear=${Aval[0]:-$dyear}
+      pmon=${Aval[1]:-$dmon}
+    fi
+  elif [[ $pval =~ $patt2 ]]; then
+    # The parameter value is a positive integer or zero
+    # Assume it is the year and set month to the default value defined above
+    pyear=$pval
+    pmon=$dmon
+    # warn "${FUNCNAME[0]}: ${pnam}=$pval is a single integer. Using $pnam year=$pyear $pnam month=$pmon"
+  else
+    bail "${FUNCNAME[0]}: Invalid value for ${pnam}=$pval  ...$msg_comm"
+  fi
+  # At this point the local variables pyear and pmon should be defined with
+  # values consistent with the value of the user supplied parameter name.
+  # Verify that pyear and pmon are integers with reasonable values
+  [[ $pyear =~ $patt2 ]] ||
+      bail "Invalid ${pnam}=$pval ...The year is not a positive integer or zero. $msg_comm"
+  [[ $pyear < 0 ]] &&
+      bail "Invalid ${pnam}=$pval ...The year is less that zero. $msg_comm"
+  [[ $pmon  =~ $patt2 ]] ||
+      bail "Invalid ${pnam}=$pval ...The month is not a positive integer. $msg_comm"
+  [ $pmon -lt 1 -o $pmon -gt 12 ]  &&
+    bail "Invalid ${pnam}=${pval} ...month=$pmon is out of range. $msg_comm"
+
+  # Format local year and month values
+  printf -v pyear "%3.3d" $pyear
+  printf -v pmon  "%2.2d" $pmon
+
+  # Define global variables ${pnam}_year, ${pnam}_mon and ${pnam}_time for use elsewhere
+  eval ${pnam}_year=$pyear
+  eval ${pnam}_mon=$pmon
+  Aval[0]=$pyear
+  Aval[1]=$pmon
+  eval ${pnam}_time=\(${Aval[@]}\)
+  eval echo \"${FUNCNAME[0]}: ${pnam}_year=\$pyear  ${pnam}_mon=\$pmon\"
+}
+#=#=# END preamble
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+# The job created here uses the second character from uxxx to determine the type of
+# pooling and/or the prefix for diagnostic and time series files
+# Verify that uxxx contains a reasonable value
+[ -z "$uxxx" ] && bail "uxxx must be defined"
+ch2=$(echo $uxxx|awk '{print substr($1,2,1)}' -)
+[ -z "$ch2" ] && bail "Invalid uxxx = $uxxx"
+case $ch2 in
+  a|m|c|r|d|f) ;; # These are valid
+  *) bail "Invalid prefix found in uxxx = $uxxx" ;;
+esac
+
+# Create variables start_year, start_mon and start_time using info in start
+# start should be processed before stop so that resonable defaults can be used for stop
+process_date_param start
+
+# Create variables stop_year, stop_mon and stop_time using info in stop
+process_date_param stop
+
+# noprint must be off to avoid the "mail blitz" problem encountered when
+# running batch jobs inside the science network
+# To avoid this problem, the actual job submission (done after this script runs)
+# must also have "log" on the rsub command line
+noprint=on
+# debug = on means keep the temporary execution directory after the program finishes
+debug=off
+
+# iyear is used to determine the starting year for most forcing data
+iyear=2003
+
+stamp=`date "+%j%H%M%S"$$`
+diagjob_sfx=pooljob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
+jobdefs=jobdefs_$stamp
+cat >> $jobdefs << end_jobdefs
+  uxxx=$uxxx
+  runid=$runid
+  months=$months
+  noprint=$noprint
+  debug=$debug
+  crawork=${runid}_${diagjob_sfx}
+
+  gcmtime=10800
+  memory1=10000mb
+  memory2=10000mb
+  memory3=10000mb
+
+  # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
+
+  # Define a year/month range that is specific to xc2ppp
+  # Files to be transferred will fall within this year/month range (inclusive of end points)
+  # These variables may differ from (start/stop)_(year/month) that are defined above but in this context
+  # they should be the same
+  xc2ppp_start_year=$start_year
+  xc2ppp_start_month=$start_mon
+  xc2ppp_stop_year=$stop_year
+  xc2ppp_stop_month=$stop_mon
+
+  # The prefix used during creation of the list of file names that are to be transferred
+  xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
+
+  # xc2ppp_suffix_list will contain a white space separated list of file name suffixes and is used
+  # by xc2ppp during creation of the list of file names that are to be transferred
+  # File names are of the form: ${pfx}_${runid}_${year}_m${month}_$sfx where
+  # the prefix pfx is the value of xc2ppp_uxxx, if set. If not then pfx is the value of uxxx, if set.
+  # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
+  # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
+  #       the coupler history files (suffix cplhist.nc) on the front end as well
+  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12'
+
+  # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp_delete_files=off
+
+  # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp_keep_file_list=off
+
+  # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
+  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe'
+  mdeleteBE_bexfer=on # =on to delete files on backend
+  mdeleteBE_leave_last_mon=on # keep the last month on disk
+
+  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe'
+  mdeleteFE_bexfer=off # =off to delete files on frontend
+  mdeleteFE_leave_last_mon=off # delete full year
+
+  year_offset=0
+  ocnmod="00000"
+  icemod="00000"
+
+  model_version=gcm18
+
+  year_rtdiag_start=$year_rtdiag_start
+
+  # RTD executables
+  nemo_physical_rtd_exe=$nemo_physical_rtd_exe
+  nemo_ice_rtd_exe=$nemo_ice_rtd_exe
+  coupler_rtd_exe=$coupler_rtd_exe
+  nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
+
+  # Pooling/time series realted variables
+  diag_uxxx=d$ch2
+  pool_uxxx=p$ch2
+
+  # These variables are used to determine if and where spltdiag will copy
+  # time series files to a remote machine
+  # spltdiag_trans = on|off ...on means transfer time series to the remote machine
+  spltdiag_trans=off
+  # spltdiag_remserver is the name of the remote host used when spltdiag_trans = on
+  # spltdiag_remserver=''
+  # spltdiag_remdir is the name of an existing directory on the remote host into which
+  # the time series files will be copied when spltdiag_trans = on
+  # spltdiag_remdir=''
+
+  # Allow user to define a list of specific variables (ie superlabels) that will
+  # limit the number of files that spltdiag creates
+  # spltdiag_vars=''
+  spltdiag_suffix_list='gp tp'
+
+  # diag2ts_prefix_list=''
+  # diag2ts_suffix_list=''
+  diag2ts_load_diag=off
+  diag2ts_delete_diag=off
+  diag2ts_transfer_time_series=off
+  # diag2ts_transfer_all_dd=''
+  # diag2ts_CCRNTMP=''
+  # diag2ts_RUNPATH=''
+  # diag2ts_RMTRUNPATH=''
+  # diag2ts_remusr=''
+  # diag2ts_remserver=''
+  # diag2ts_rem_save=''
+  diag2ts_with_gztsdiag=off
+  # diag2ts_gztsdiag_deck1=''
+  # diag2ts_gztsdiag_deck2=''
+  diag2ts_with_gz=off
+  diag2ts_with_cp=off
+  diag2ts_with_dd=off
+  diag2ts_with_dp=off
+  diag2ts_with_ds=off
+  diag2ts_with_dsd=off
+  diag2ts_gssave=off
+  diag2ts_with_cfmip=off
+  diag2ts_with_dcosp=off
+  diag2ts_with_mcosp=off
+  # diag2ts_with_lsarc
+  diag2ts_delete_time_series=off
+  diag2ts_dump_time_series=off
+  # diag2ts_one_job_per_suffix
+
+  # These variables are used by the [ca]pool alias
+  load_diag=off
+  dump_diag=off
+  delete_diag=off
+  # pdiag_dump_pool=off
+  dump_pooled=off
+  # pdiag_delete_pool=off
+  delete_pooled=off
+  psdelete_leave_last_pool=off
+  transfer_pooled=off
+  # pool_RMTRUNPATH=${RMTRUNPATH:=''}
+  # pool_CCRNTMP=${CCRNTMP:-''}
+  # pool_RUNPATH=${RUNPATH:-''}
+  pool_with_cp=off
+end_jobdefs
+
+# Define the name of the file to contain the output job string
+printf -v date1 "%3.3dm%2.2d" ${start_time[0]:-1} ${start_time[1]:-1}
+printf -v date2 "%3.3dm%2.2d" ${stop_time[0]:-1} ${stop_time[1]:-12}
+if [[ ${#start_time[@]} -gt 2 ]]; then
+  [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
+fi
+if [[ ${#stop_time[@]} -gt 2 ]]; then
+  [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
+fi
+range="${date1}_${date2}"
+fout="${runid}_${range}_pool_job"
+
+# Pool diagnostic files
+pool_flist=tmp_pool_flist_$stamp
+dump_list_pool_sv=''
+dump_list_pool_arclabel=''
+dump_list_pool_rmdskcpy=''
+if [ $with_pool -eq 1 ]; then
+  # Determine chunk size in years to use with [ca]pool, which
+  # will only accept a pooling interval in years
+  # This implies that chunk_size (in months) must correspond
+  # to an integer number of years
+  chunk_size_ok=`echo $chunk_size|awk '{if($1%12==0){print "1"}else{print "0"}}' -`
+  [ $chunk_size_ok -eq 0 ] &&
+      bail "Chunk size $chunk_size months must be an integer number of years."
+  chunk_size_y=`echo $chunk_size|awk '{printf "%d",$1/12}' -`
+  if [ $chunk_size_y -gt 1 ]; then
+    POOLING=`echo "${ch2}pool:${chunk_size_y}y"|sed 's/ //g'`
+  else
+    # The ?pool alias will not allow a pooling interval of 1 year or less
+    first_djf_on_disk=1
+    if [ $first_djf_on_disk -eq 1 ]; then
+      # The first DJF should be on disk ... pool all seasons
+      POOLING="pool_sea:DMJS pool_ann:${chunk_size}m"
+      rm -f $pool_flist
+      cat <<EOF >$pool_flist
+p${ch2}_${runid}_${start_year}_djf_gp
+p${ch2}_${runid}_${start_year}_djf_xp
+p${ch2}_${runid}_${start_year}_jja_gp
+p${ch2}_${runid}_${start_year}_jja_xp
+p${ch2}_${runid}_${start_year}_mam_gp
+p${ch2}_${runid}_${start_year}_mam_xp
+p${ch2}_${runid}_${start_year}_son_gp
+p${ch2}_${runid}_${start_year}_son_xp
+p${ch2}_${runid}_${start_year}_ann_gp
+p${ch2}_${runid}_${start_year}_ann_xp
+EOF
+    else
+      # Assume the first DJF is not on disk
+      POOLING="pool_sea:MJS pool_ann:${chunk_size}m"
+      rm -f $pool_flist
+      cat <<EOF >$pool_flist
+p${ch2}_${runid}_${start_year}_jja_gp
+p${ch2}_${runid}_${start_year}_jja_xp
+p${ch2}_${runid}_${start_year}_mam_gp
+p${ch2}_${runid}_${start_year}_mam_xp
+p${ch2}_${runid}_${start_year}_son_gp
+p${ch2}_${runid}_${start_year}_son_xp
+p${ch2}_${runid}_${start_year}_ann_gp
+p${ch2}_${runid}_${start_year}_ann_xp
+EOF
+    fi
+    # DUMPOOL="dump_list_pool=${pool_flist}:${chunk_size}m"
+    DUMPOOL=''
+    dump_list_pool_arclabel="p${ch2}_${runid}_${chunk_ym_range}_pooled"
+    echo "  dump_list_pool_arclabel=$dump_list_pool_arclabel" >> $jobdefs
+    # Ensure that the copy of the pooled files on the cfs disk buffer
+    # gets deleted as soon as it has been written to tape
+    dump_list_pool_rmdskcpy=on
+    echo "  dump_list_pool_rmdskcpy=$dump_list_pool_rmdskcpy" >> $jobdefs
+
+    # DELPOOL="del_list_pool=${pool_flist}:${chunk_size}m"
+    DELPOOL=''
+    POOLING="$POOLING $DUMPOOL $DELPOOL"
+    # pool_uxxx must be set explicitly for the case of pooling 1 year or less
+    pool_uxxx="p$ch2"
+    echo "  pool_uxxx=$pool_uxxx" >> $jobdefs
+  fi
+else
+  POOLING=''
+fi
+
+# Define job descriptions for components of the job string
+
+# Copy history files from the back end to sitestore
+# and save them on ppp1 or ppp2 (whichever machine runs this string)
+if [ $with_gethist -eq 1 ]; then
+  GETHIST='xc2ppp:n'
+else
+  GETHIST=''
+fi
+
+# Delete history files on xc40 after transfer
+if [ $with_delhistBE -eq 1 ]; then
+  DELHISTBE="mdeleteBE:${chunk_size}m"
+else
+  DELHISTBE=''
+fi
+
+# Dump history files to tape (currently not implimented)
+DUMPHIST=''
+
+# Dump diagnostic files to tape (currently not implimented)
+DUMPDIAG=''
+
+# Repack AGCM history files.
+if [ $with_gcmpak -eq 1 ]; then
+  [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
+  GCMPAK="basefile_gcmpak:m"
+else
+  GCMPAK=''
+fi
+
+# Create run-time diagnostics files from history files
+if [ $with_rtd -eq 1 ]; then
+  [ -s basefile_rtd ]   || bail "basefile_rtd is missing or empty"
+  RTDIAG="basefile_rtd:12m"
+else
+  RTDIAG=''
+fi
+
+if [ $with_rtd_nemo -eq 1 ]; then
+  RTDIAG_NEMO="basefile_rtd_nemo:12m"
+  echo "Doing NEMO RTD"
+else
+  RTDIAG_NEMO=''
+fi
+
+if [ $with_rbld_nemo -eq 1 ]; then
+  RBLD_NEMO="basefile_nemo_rbld:m"
+  echo "Doing REBUILD of NEMO tiles"
+else
+  RBLD_NEMO=''
+fi
+
+if [ $with_rtd_cpl -eq 1 ]; then
+  RTDIAG_CPL="basefile_rtd_coupler:12m"
+  echo "Doing Coupler RTD"
+else
+  RTDIAG_CPL=''
+fi
+
+# Create diagnostics files from history files
+if [ $with_diag -eq 1 ]; then
+  [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
+  CREATEDIAG="basefile_diag:m"
+else
+  CREATEDIAG=''
+fi
+
+# Create time series files from diagnostic files
+if [ $with_diag -eq 1 -a $with_time_series -eq 1 ]; then
+  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
+else
+  TIMESERIES=''
+fi
+
+# Delete history files on ppp after diagnostics are done
+if [ $with_delhistFE -eq 1 ]; then
+  DELHISTFE="mdeleteFE:${chunk_size}m"
+else
+  DELHISTFE=''
+fi
+
+# Delete diagnostic files
+DELDIAG=''
+
+# Create the complete job string
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+echo JOBDESC=$JOBDESC
+
+cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
+
+rm -f $jobdefs $pool_flist
