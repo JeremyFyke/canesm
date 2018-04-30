@@ -347,9 +347,8 @@ cat > Model_Input <<'end_of_data'
  #        = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
  #        =    0   turn it off
  #
- # em_xxx_offset = offset between model year and calendar year (model + offset = calendar)
  emis_co2_file="co2_nolu_rcp45_1850-2100_128x64_mm"
- em_co2="       0";    em_co2_offset="00000";
+ em_co2="       0";
 
  # initpool     = 0               initialize pools from zero
  #              = year            initialize pools from that year from file on disk
