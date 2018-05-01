@@ -729,15 +729,15 @@ contains
 
             else if (PFTCompetition .and. .not. inibioclim) then ! set them to zero
 
-                twarmm=0.0
-                tcoldm=0.0
-                gdd5=0.0
-                aridity=0.0
+                twarmm  =0.0
+                tcoldm  =0.0
+                gdd5    =0.0
+                aridity =0.0
                 srplsmon=0.0
                 defctmon=0.0
                 anndefct=0.0
                 annsrpls=0.0
-                annpcp=0.0
+                annpcp  =0.0
                 dry_season_length = 0.0
 
             endif
@@ -751,6 +751,7 @@ contains
 
                         do j = 1,icc
                             if (.not. crop(j)) fcancmxrow(i,m,j) = 0.0
+
                             gleafmasrow(i,m,j)  =0.0
                             gleafmasnsrow(i,m,j)=0.0
                             gleafmassrow(i,m,j) =0.0

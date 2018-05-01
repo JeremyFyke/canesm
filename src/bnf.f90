@@ -3,35 +3,34 @@
 !!Biological Nitrogen Fixation Subroutine
 !!
 !!This subroutine calculates natural and anthropogenic biological nitrogen fixation (BNF) 
-!!as a function of soil temperature and moisture: \f$BNF=coeff*f(Tsoil)*soilw\f$ (in g.N/m2.s 
-!!; m2 of gridcell area) where \f$soilw=(thliqg-THLW)/(THFC-THLW)\f$ and 
+!!defined as a function of soil temperature and moisture: \f$BNF=coeff*f(Tsoil)*soilw\f$ 
+!!(in g.N/m2.s; m2 of gridcell area) where \f$soilw=(thliqg-THLW)/(THFC-THLW)\f$ and 
 !!\f$f(Tsoil)=Q10**(0.1*(T-25))\f$. Q10=2 and T indicates soil temperature in degree celsius, 
-!!relative to 25C so that every 10C above 25 doubles fTsoil and every 10C below that makes fTsoil half.
+!!relative to 25 C so that every 10 C above 25 doubles fTsoil and every 10 C below that makes fTsoil half.
 !!Field capacity and wilting point soil moisture contents are calculated in the allocate.f subroutine.
-!!Wilting point corresponds to matric potential of 150 m.
-!!field capacity corresponds to hydarulic conductivity of 0.10 mm/day -> 1.157x1e-09 m/s
+!!Wilting point corresponds to matric potential of 150 m. Field capacity corresponds to hydarulic 
+!!conductivity of 0.10 mm/day -> 1.157x1e-09 m/s
 
 
 
-subroutine bnf(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
-!------------- inputs above this line
-     &         bnfg)
-!------------- outputs above this line 
+subroutine bnfix(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
+!--------------- inputs above this line
+                 bnf)
+!--------------- outputs above this line 
 !
 !
 !
 !********************************************************************************************
-!     10  Jan 2018   -This subroutine calculates natural and anthropogenic BNF.
-!     A. Asaadi   
+! 10 Jan. 2018 --- A. Asaadi   
 
 
 use ctem_params, only : ilg,ignd,icc 
 
 implicit none
 
-!ignd: Number of soil layers (currently 3)
-!icc : Number ctem plant function types, currently 9
-!ilg : Number grid cells in latitude circle
+!ignd: Number of soil layers
+!icc : Number of ctem PFTs, currently 9
+!ilg : Number of grid cells in each latitude circle
 
 !----- inputs
 
@@ -56,84 +55,93 @@ real, dimension(ilg,ignd) :: soilw           !<soil wetness: soilw=(thliq-THLW)/
 real, dimension(ilg)      :: soilwavg        !<soilw averaged over soil layers above bnfdpth
 real, dimension(ilg)      :: fcancmx_crop    !<fractional coverage of crops in each grid cell
 real, dimension(ilg)      :: fcancmx_noncrop !<fractional coverage of non-crop pfts in each grid cell
-real, dimension(ilg)      :: bnfg_anthrop    !<anthropogenic (unnatural) biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)  
-real, dimension(ilg)      :: bnfg_natural    !<natural biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc)  :: bnf_anthrop     !<anthropogenic (unnatural) biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)  
+real, dimension(ilg,icc)  :: bnf_natural     !<natural biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)
 
-integer, dimension(ignd) :: nslavg           !< number of soil layers used to calculate avg. soil wetness and temperature
-integer i,j
+integer, dimension(ignd)  :: nslavg          !< number of soil layers used to calculate avg. soil wetness and temperature
+integer i,j,k
 
 !----- outputs
-
-real, dimension(ilg),intent(out) :: bnfg !<biological nitrogen fixation (natural+anthropogenic) in each grid cell (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc),intent(out)  :: bnf  !<biological nitrogen fixation (natural+anthropogenic) in each grid cell (g.N/m2.s; m2 of gridcell area)
 
 
 !----- parameters
 real, parameter :: bnfdpth = 0.2        !<max possible depth (m) for biological nitrogen fixation
-real, parameter :: alpha_a = 4.3638E-7  !<coeff. to be used in anthropogenic bnf; alpha_a is relative to 25 C
-real, parameter :: alpha_n = 6.9690E-8  !<coeff. to be used in natural bnf; alpha_n is relative to 25 C
+real, parameter :: alpha_a = 4.3638E-7  !<coeff. used in anthropogenic bnf; alpha_a is relative to 25 C
+real, parameter :: alpha_n = 6.9690E-8  !<coeff. used in natural bnf; alpha_n is relative to 25 C
 
-!-----------------------------------------------------------------------------------------------------------------------
-!-----initialize required arrays to 0 
+!----- 
 
 do 10 i = il1, il2
-    bnfg_anthrop(i)    = 0.0
-    bnfg_natural(i)    = 0.0
+ do 11 j= 1, icc
+    bnf_anthrop(i,j)   = 0.0
+    bnf_natural(i,j)   = 0.0
+11 continue
     soilwavg(i)        = 0.0
     fTsoilavg(i)       = 0.0
     fcancmx_crop(i)    = 0.0
     fcancmx_noncrop(i) = 0.0
     nslavg(i)          = 0
-do 11 j = 1, ignd
-    soilw(i,j)  = 0.0
-    fTsoil(i,j) = 0.0
-11 continue
+ do 12 k = 1, ignd
+    soilw(i,k)  = 0.0
+    fTsoil(i,k) = 0.0
+12 continue
 10 continue
 
 !crop-covered and non-crop-covered fractions
-do 20 j=1, icc
-do 21 i=il1, il2
+do 20 i=il1, il2
      fcancmx_crop(i)   = fcancmx(i,6)+fcancmx(i,7)
      fcancmx_noncrop(i)= 1.0-fcancmx_crop(i)
-21 continue
 20 continue
 
-!find number of soil layers to be averaged over for soilw and tbar
-do 30 j = 1, ignd
-do 31 i = il1, il2
-    if (bnfdpth.gt.zbotw(i,j) .and. bnfdpth.lt.zbotw(i,j+1)) then
-        nslavg(i)= j
+
+!No. of soil layers to be averaged over for soilw and tbar
+do 30 k = 1, ignd-1
+ do 31 i = il1, il2
+    if (bnfdpth.gt.zbotw(i,k) .and. bnfdpth.lt.zbotw(i,k+1)) then
+        nslavg(i)= k
     endif
 31 continue
 30 continue
 
-!calculate soil wetness and temperature averaged over layers above bnfdpth
+!soil wetness and temperature averaged over layers above bnfdpth
 do 40 i = il1, il2
-do 41 j = 1,nslavg(i) !NOTE: unlike this case, for CLASS-CTEM parallel programming, traditionally we use i loops inside the j ones
-     if (isand(i,j).ne.-4 .and. isand(i,j).ne.-3) then !exclude glacier & bedrock
-        soilw(i,j) = (thliqg(i,j)-THLW(i,j))/(THFC(i,j)-THLW(i,j)) 
-        soilw(i,j) = max(0.,min(1., soilw(i,j)))
-        !>f(Tsoil) = Q10**(0.1*(T-25))
-        fTsoil(i,j)= 2.**(0.1*(tbar(i,j)-273.16-25.)) 
-        soilwavg(i) = soilwavg(i) + soilw(i,j)
-        fTsoilavg(i)= fTsoilavg(i)+ fTsoil(i,j)
+ do 41 k = 1,nslavg(i) !Note that unlike here, for CLASS-CTEM parallel programming, traditionally we use i loops inside the j ones
+     if (isand(i,k).ne.-4 .and. isand(i,k).ne.-3) then !exclude glacier & bedrock
+        soilw(i,k)  = (thliqg(i,k)-THLW(i,k))/(THFC(i,k)-THLW(i,k)) 
+        soilw(i,k)  = max(0.,min(1., soilw(i,k)))
+        !>f(Tsoil) is equal to Q10**(0.1*(T-25))
+        fTsoil(i,k) = 2.**(0.1*(tbar(i,k)-273.16-25.)) 
+        soilwavg(i) = soilwavg(i) + soilw(i,k)
+        fTsoilavg(i)= fTsoilavg(i)+ fTsoil(i,k)
      endif
 41 continue
 40 continue
+
 do 42 i = il1, il2
    soilwavg(i) = soilwavg(i)/nslavg(i)
    fTsoilavg(i)= fTsoilavg(i)/nslavg(i)
 42 continue
 
 !
-!>Natural and non-natural (i.e., anthropogenic) bnf; bnf = coeff*f(Tsoil)*f(soilw) 
-do 60 i = il1, il2
-    bnfg_anthrop(i)= fcancmx_crop(i)*alpha_a*fTsoilavg(i)*soilwavg(i)     !bnf(non-natural) in g.N/m2.s; (m2 of gridcell area)
-    bnfg_natural(i)= fcancmx_noncrop(i)*alpha_n*fTsoilavg(i)*soilwavg(i)  !bnf(natural) in g.N/m2.s; (m2 of gridcell area)
-    bnfg(i)        = bnfg_anthrop(i) + bnfg_natural(i)
+!>Natural and non-natural (i.e., anthropogenic) bnf [BNF = coeff.*f(Tsoil)*f(soilw)] 
+!Note that bnf is only a function of soil wetness and temperature and not a pft dependent variable.
+!Here j is only used to follow the same coding notation as used for other variables in making 
+!grid/tile averages etc.
+ 
+do 60 i =il1, il2
+ do 61 j=1, icc
+
+    bnf_anthrop(i,j)= fcancmx_crop(i)*alpha_a*fTsoilavg(i)*soilwavg(i)     !bnf(non-natural) in g.N/m2.s; (m2 of gridcell area)
+    bnf_natural(i,j)= fcancmx_noncrop(i)*alpha_n*fTsoilavg(i)*soilwavg(i)  !bnf(natural) in g.N/m2.s; (m2 of gridcell area)
+    bnf(i,j) = bnf_anthrop(i,j) + bnf_natural(i,j)
+
+61 continue
 60 continue
 
 !--- 
-!write(*,120) iday,iyear,bnfg_anthrop(1),bnfg_natural(1),bnfg(1)
+!write(*,120) iday,iyear,bnf_anthrop(1,1),bnf_natural(1,1),bnf(1,1)
 !120 format(1x,2(i4,1x),3(f14.12,1x))
+
 
 end

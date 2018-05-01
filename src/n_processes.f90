@@ -8,7 +8,7 @@
 subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, &
                        fcancmx, &
 !--------------------- inputs are above this line
-     &                  bnfg)
+     &                  bnf)
 !--------------------- outputs are above this line 
 !
 !
@@ -42,23 +42,13 @@ real, dimension(ilg,ignd), intent(in) :: zbotw     !<input: bottom of soil layer
 real, dimension(ilg,icc)              :: fcancmx   !<max. fractional coverage of ctem's 9 pfts, but this can be
                                                    !<modified by land-use change, and competition between pfts.
 !----- outputs
-
-real, dimension(ilg),intent(out) :: bnfg !<biological nitrogen fixation in each grid cell (g.N/m2.s)
+real, dimension(ilg,icc), intent(inout) :: bnf       !<biological nitrogen fixation in each grid cell (g.N/m2.s)
 
 
 !***************************************************************************************************************
 
 
-call bnf(il1,il2,thliqg,zbotw,tbar,isand,iday,iyear,THFC,THLW,fcancmx,bnfg)
-
-
-
-
-
-
-
-
-
+call bnfix(il1,il2,thliqg,zbotw,tbar,isand,iday,iyear,THFC,THLW,fcancmx,bnf)
 
 
 

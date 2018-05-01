@@ -75,7 +75,7 @@
      &                    ipeatland,anmoss,      rmlmoss,  gppmoss,     &
      &                    Cmossmas, litrmsmoss,  wtable,                &
      &                    THFC,     THLW,        thliq,    thice,       &
-     &                    nppmoss,  armoss,      peatdep)
+     &                    nppmoss,  armoss,      peatdep,  bnf)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -170,14 +170,14 @@ integer, intent(in) :: spinfast                         !< spinup factor for soi
 integer, intent(in) :: il1                              !< il1=1
 integer, intent(in) :: il2                              !< il2=ilg (no. of grid cells in latitude circle)
 integer, dimension(ilg,ignd), intent(in) :: isand       !<
-integer, dimension(ilg), intent(in) :: ipeatland        !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
-real, dimension(ilg), intent(in) :: fsnow               !< fraction of snow simulated by class
+integer, dimension(ilg), intent(in)   :: ipeatland      !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
+real, dimension(ilg), intent(in)      :: fsnow          !< fraction of snow simulated by class
 real, dimension(ilg,ignd), intent(in) :: sand           !< percentage sand
 real, dimension(ilg,ignd), intent(in) :: clay           !< percentage clay
-real, dimension(ilg), intent(in) :: radj                !< latitude in radians
-real, dimension(ilg), intent(in) :: tcano               !< canopy temperature for canopy over ground subarea, K
-real, dimension(ilg), intent(in) :: tcans               !< canopy temperature for canopy over snow subarea, K
-real, dimension(ilg,ignd), intent(in) ::  tbar          !< soil temperature, k
+real, dimension(ilg), intent(in)      :: radj           !< latitude in radians
+real, dimension(ilg), intent(in)      :: tcano          !< canopy temperature for canopy over ground subarea, K
+real, dimension(ilg), intent(in)      :: tcans          !< canopy temperature for canopy over snow subarea, K
+real, dimension(ilg,ignd), intent(in) :: tbar           !< soil temperature, k
 real, dimension(ilg,ignd), intent(in) :: tbarc          !< soil temperature for canopy over ground subarea, K
 real, dimension(ilg,ignd), intent(in) :: tbarcs         !< soil temperature for canopy over snow subarea
 real, dimension(ilg,ignd), intent(in) :: tbarg          !< soil temperature for ground subarea
@@ -185,10 +185,10 @@ real, dimension(ilg,ignd), intent(in) :: tbargs         !< soil temperature for 
 real, dimension(ilg,ignd), intent(in) :: psisat         !< Saturated soil matric potential (m)
 real, dimension(ilg,ignd), intent(in) :: bi             !< Brooks and Corey/Clapp and Hornberger b term
 real, dimension(ilg,ignd), intent(in) :: thpor          !< Soil total porosity \f$(cm^3 cm^{-3})\f$ - daily average
-real, dimension(ilg), intent(in) :: ta                  !< air temp, K
+real, dimension(ilg), intent(in)      :: ta             !< air temp, K
 real, dimension(ilg,ignd), intent(in) :: delzw          !< thicknesses of the soil layers
 real, dimension(ilg,ignd), intent(in) :: zbotw          !< bottom of soil layers
-real, dimension(ilg), intent(in) :: soildpth            !< soil depth (m)
+real, dimension(ilg), intent(in)      :: soildpth       !< soil depth (m)
 real, dimension(ilg,ignd), intent(in) :: thliq          !< liquid mois. content of soil layers
 real, dimension(ilg,ignd), intent(in) :: thliqc         !< liquid mois. content of soil layers, for canopy
                                                         !< over snow and canopy over ground subareas
@@ -200,17 +200,17 @@ real, dimension(ilg,ignd), intent(in) :: thicec         !< Frozen soil moisture 
 real, dimension(ilg,ignd), intent(in) :: thiceg         !< Frozen soil moisture content for ground
                                                         !< and snow over ground subareas
 real, intent(in) :: deltat                              !< CTEM timestep in days
-real, dimension(ilg), intent(in) ::  grclarea           !< area of the grid cell, \f$km^2\f$
-real, dimension(ilg), intent(in) ::  currlat            !< centre latitude of grid cells in degrees
+real, dimension(ilg), intent(in) :: grclarea            !< area of the grid cell, \f$km^2\f$
+real, dimension(ilg), intent(in) :: currlat             !< centre latitude of grid cells in degrees
 real, dimension(ilg), intent(in) :: uwind               !< u wind speed, m/s
 real, dimension(ilg), intent(in) :: vwind               !< v wind speed, m/s
-real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
-real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
+real, dimension(ilg), intent(in) :: precip              !< daily precipitation (mm/day)
+real, dimension(ilg), intent(in) :: netrad              !< daily net radiation (w/m2)
 real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
 real, dimension(ilg), intent(in) :: prbfrhuc            !< probability of fire due to human causes
 real, dimension(ilg,icc), intent(in) :: pfcancmx        !< previous year's fractional coverages of pfts
 real, dimension(ilg,icc), intent(in) :: nfcancmx        !< next year's fractional coverages of pfts
-real, dimension(ilg), intent(in) ::  faregat            !<
+real, dimension(ilg), intent(in)     :: faregat         !<
 real, dimension(ilg,icc), intent(in) :: todfrac         !< max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
 real, dimension(ilg), intent(in) :: ch4conc             !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
 real, dimension(ilg), intent(in) :: wetfrac             !< Prescribed fraction of wetlands in a grid cell
@@ -224,8 +224,6 @@ real, dimension(ilg), intent(in) :: gppmoss             !< moss GPP -daily avera
 real, dimension(ilg), intent(in) :: wtable              !< water table (m)
 real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
-
-real, dimension(ilg) :: bnfg !<grid-averaged biological nitrogen fixation (natural+anthropogenic)
 !
 !--------------- updates
 !
@@ -264,70 +262,70 @@ real, dimension(ilg), intent(inout) :: srpcuryr         !< water surplus for the
 real, dimension(ilg), intent(inout) :: dftcuryr         !< water deficit for the current year
 real, dimension(ilg), intent(inout) :: anndefct         !< annual water deficit (mm)
 real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus (mm)
-real, dimension(ilg,icc), intent(inout)   :: stemmass    !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: stemmass_ns !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: stemmass_s  !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)   :: nstemmass_ns!< non-structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$ 
-!real, dimension(ilg,icc), intent(inout)   :: nstemmass_s !< structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: rootmass    !< root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: rootmass_ns !< non-structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: rootmass_s  !< structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)   :: nrootmass_ns!< non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-!real, dimension(ilg,icc), intent(inout)   :: nrootmass_s !< structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-real, dimension(ilg,iccp1), intent(inout) :: litrmass    !< litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: gleafmas_s  !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)   :: ngleafmas_ns!< non-structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-!real, dimension(ilg,icc), intent(inout)   :: ngleafmas_s !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-real, dimension(ilg,icc), intent(out)     :: leafns2s    !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
-real, dimension(ilg,icc), intent(out)     :: stemns2s    !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
-real, dimension(ilg,icc), intent(out)     :: rootns2s    !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)     :: nleafns2s   !< nitrogen flux from non-structural to structural leaf pool, \f$g n/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)     :: nstemns2s   !< nitrogen flux from non-structural to structural stem pool, \f$g n/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)     :: nrootns2s   !< nitrogen flux from non-structural to structural root pool, \f$g n/m^2.day\f$
-real, dimension(ilg,icc) :: leafns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$ 
-real, dimension(ilg,icc) :: stemns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
-real, dimension(ilg,icc) :: rootns2s_stp                 !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
-real, dimension(ilg,icc) :: re_alloc_sr2l(ilg,icc)       !< reallocated nsc from stem and root to leaves during leaf out
-real, dimension(ilg,icc) :: re_alloc_s2l(ilg,icc)        !< reallocated nsc from stem to leaves during leaf out
-real, dimension(ilg,icc) :: re_alloc_r2l(ilg,icc)        !< reallocated nsc from root to leaves during leaf out 
-real, dimension(ilg,icc), intent(inout)   :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-real, dimension(ilg,iccp1), intent(inout) :: soilcmas    !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: ailcg       !< green lai for ctem's 9 pfts
-real, dimension(ilg,ican), intent(inout)  :: ailc        !< lumped lai for class' 4 pfts
-real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem !< fraction of roots for each of ctem's 9 pfts in each soil layer
-real, dimension(ilg,ican), intent(inout)  :: zolnc       !< lumped log of roughness length for class' 4 pfts
-real, dimension(ilg,icc), intent(inout)   :: ailcb       !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
-real, dimension(ilg), intent(inout)       :: vgbiomas    !< grid averaged vegetation biomass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout)       :: vgbiomas_ns !< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout)       :: vgbiomas_s  !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout)       :: gavgltms    !< grid averaged litter mass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout)       :: gavgscms    !< grid averaged soil c mass, \f$kg c/m^2\f$
-real, dimension(ilg), intent(inout)       :: gavglai     !< grid averaged green leaf area index
-real, dimension(ilg,icc), intent(inout)   :: bmasveg     !< total (gleaf + stem + root) biomass for each ctem pft, \f$kg c/m^2\f$
-real, dimension(ilg,ican), intent(inout)  :: cmasvegc    !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
-                                                         !< mass as an input, and this is now provided by ctem. \f$kg/m^2\f$.
-real, dimension(ilg,ican), intent(inout) :: fcanmx       !< fractional coverage of class' 4 pfts
-real, dimension(ilg,ican), intent(inout) :: alvisc       !< visible albedo for class' 4 pfts
-real, dimension(ilg,ican), intent(inout) :: alnirc       !< near ir albedo for class' 4 pfts
-real, dimension(ilg,icc), intent(inout)  :: pstemmass    !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(ilg,icc), intent(inout) :: pgleafmass    !< root mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(ilg,icc), intent(inout) :: flhrloss      !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: stmhrlos      !< stem harvest loss for crops, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: rothrlos      !< root death as crops are harvested, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout) :: grwtheff      !< growth efficiency. change in biomass per year per unit max. lai (\f$kg c/m^2\f$)/(m2/m2),
-                                                         !< for use in mortality subroutine
-real, dimension(ilg,icc), intent(inout) :: lystmmas      !< stem mass at the end of last year
-real, dimension(ilg,icc), intent(inout) :: lyrotmas      !< root mass at the end of last year
-real, dimension(ilg,icc), intent(inout) :: tymaxlai      !< this year's maximum lai
-real, dimension(ilg,icc), intent(inout) ::  geremort     !<
-real, dimension(ilg,icc), intent(inout) :: intrmort      !<
-real, dimension(ilg,icc), intent(inout) ::  burnvegf     !< per PFT fraction burned of that PFT's area
-real, dimension(ilg), intent(inout) :: popdin            !< population density \f$(people / km^2)\f$
-real, dimension(ilg), intent(inout) :: Cmossmas          !< moss biomass C pool (kgC/m2)
-real, dimension(ilg), intent(inout) :: litrmsmoss        !< moss litter C pool (kgC/m2)
-real, dimension(ilg), intent(inout) :: peatdep           !< peat depth (m)
+real, dimension(ilg,icc), intent(inout)   :: stemmass     !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: stemmass_ns  !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: stemmass_s   !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)  :: nstemmass_ns !< non-structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$ 
+!real, dimension(ilg,icc), intent(inout)  :: nstemmass_s  !< structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass     !< root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass_ns  !< non-structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rootmass_s   !< structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)  :: nrootmass_ns !< non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+!real, dimension(ilg,icc), intent(inout)  :: nrootmass_s  !< structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: litrmass     !< litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas     !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns  !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+!real, dimension(ilg,icc), intent(inout)  :: ngleafmas_ns !< non-structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+!real, dimension(ilg,icc), intent(inout)  :: ngleafmas_s  !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)     :: rootns2s     !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)    :: nleafns2s    !< nitrogen flux from non-structural to structural leaf pool, \f$g n/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)    :: nstemns2s    !< nitrogen flux from non-structural to structural stem pool, \f$g n/m^2.day\f$
+!real, dimension(ilg,icc), intent(out)    :: nrootns2s    !< nitrogen flux from non-structural to structural root pool, \f$g n/m^2.day\f$
+real, dimension(ilg,icc) :: leafns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$ 
+real, dimension(ilg,icc) :: stemns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
+real, dimension(ilg,icc) :: rootns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
+real, dimension(ilg,icc) :: re_alloc_sr2l(ilg,icc)        !< reallocated nsc from stem and root to leaves during leaf out
+real, dimension(ilg,icc) :: re_alloc_s2l(ilg,icc)         !< reallocated nsc from stem to leaves during leaf out
+real, dimension(ilg,icc) :: re_alloc_r2l(ilg,icc)         !< reallocated nsc from root to leaves during leaf out 
+real, dimension(ilg,icc), intent(inout)   :: bleafmas     !< brown leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: soilcmas     !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ailcg        !< green lai for ctem's 9 pfts
+real, dimension(ilg,ican), intent(inout)  :: ailc         !< lumped lai for class' 4 pfts
+real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem  !< fraction of roots for each of ctem's 9 pfts in each soil layer
+real, dimension(ilg,ican), intent(inout)  :: zolnc        !< lumped log of roughness length for class' 4 pfts
+real, dimension(ilg,icc), intent(inout)   :: ailcb        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
+real, dimension(ilg), intent(inout)       :: vgbiomas     !< grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: vgbiomas_ns  !< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: vgbiomas_s   !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavgltms     !< grid averaged litter mass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavgscms     !< grid averaged soil c mass, \f$kg c/m^2\f$
+real, dimension(ilg), intent(inout)       :: gavglai      !< grid averaged green leaf area index
+real, dimension(ilg,icc), intent(inout)   :: bmasveg      !< total (gleaf + stem + root) biomass for each ctem pft, \f$kg c/m^2\f$
+real, dimension(ilg,ican), intent(inout)  :: cmasvegc     !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
+                                                          !< mass as an input, and this is now provided by ctem. \f$kg/m^2\f$.
+real, dimension(ilg,ican), intent(inout)  :: fcanmx       !< fractional coverage of class' 4 pfts
+real, dimension(ilg,ican), intent(inout)  :: alvisc       !< visible albedo for class' 4 pfts
+real, dimension(ilg,ican), intent(inout)  :: alnirc       !< near ir albedo for class' 4 pfts
+real, dimension(ilg,icc), intent(inout)   :: pstemmass    !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(ilg,icc), intent(inout)   :: pgleafmass   !< root mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(ilg,icc), intent(inout)   :: flhrloss     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: stmhrlos     !< stem harvest loss for crops, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: rothrlos     !< root death as crops are harvested, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: grwtheff     !< growth efficiency. change in biomass per year per unit max. lai (\f$kg c/m^2\f$)/(m2/m2),
+                                                          !< for use in mortality subroutine
+real, dimension(ilg,icc), intent(inout)   :: lystmmas     !< stem mass at the end of last year
+real, dimension(ilg,icc), intent(inout)   :: lyrotmas     !< root mass at the end of last year
+real, dimension(ilg,icc), intent(inout)   :: tymaxlai     !< this year's maximum lai
+real, dimension(ilg,icc), intent(inout)   :: geremort     !<
+real, dimension(ilg,icc), intent(inout)   :: intrmort     !<
+real, dimension(ilg,icc), intent(inout)   :: burnvegf     !< per PFT fraction burned of that PFT's area
+real, dimension(ilg), intent(inout)       :: popdin       !< population density \f$(people / km^2)\f$
+real, dimension(ilg), intent(inout)       :: Cmossmas     !< moss biomass C pool (kgC/m2)
+real, dimension(ilg), intent(inout)       :: litrmsmoss   !< moss litter C pool (kgC/m2)
+real, dimension(ilg), intent(inout)       :: peatdep      !< peat depth (m)
 !
 !--------------- outputs
 !
@@ -413,8 +411,9 @@ real, dimension(ilg,ican), intent(out) :: slaicgat      !<
 real, dimension(ilg,icc), intent(out)  :: vgbiomas_veg  !<
 real, dimension(ilg,icc), intent(out)  :: vgbiomasns_veg!<
 real, dimension(ilg,icc), intent(out)  :: vgbiomass_veg !<
-real, dimension(ilg), intent(out)      :: armoss             !<autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
-real, dimension(ilg), intent(out)      :: nppmoss            !<net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg), intent(out)      :: armoss        !< autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg), intent(out)      :: nppmoss       !< net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg,icc), intent(out)  :: bnf           !< biological nitrogen fixation (natural+anthropogenic) 
 
 !--------------- Local variables:
 integer i
@@ -1412,7 +1411,6 @@ do 470 j = 1,icc
      &                  RHOICE,ch4conc,ch4soills)
 
 !    -------------------------------------------------------------------
-
 !>Estimate allocation fractions for leaf, stem, and root components.
       
        call allocate (lfstatus,   thliqc,      ailcg,       ailcb,     &
@@ -1856,7 +1854,6 @@ do 800 j = 1, icc
 &                       *deltat
 810     continue
 800   continue
-
 !    ------------------------------------------------------------------
 !>
 !>Call the mortaliy subroutine which calculates mortality due to reduced growth and aging. exogenous mortality due to fire and other
@@ -2077,6 +2074,7 @@ call disturb (stemmass,   stemmass_ns,   stemmass_s,   &
 !!and updated sizes of all pools (in \f$kg c/m^2\f$). Now we call the balcar subroutine and make sure 
 !!that C in leaves, stem, root, litter and soil C pool balances within a certain tolerance.
 !!
+
 if(spinfast.eq.1)then
         call  balcar(gleafmas,   gleafmas_ns,   gleafmas_s,     &
 &                    stemmass,   stemmass_ns,   stemmass_s,     &
@@ -2131,7 +2129,7 @@ call peatDayEnd(il2)
 !!subroutine to start including Nitrogen Cycle processes.
 
 call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-     &           THLW, fcancmx, bnfg)
+                 THLW, fcancmx, bnf)
 
 !================================================================================
 

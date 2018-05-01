@@ -52,7 +52,7 @@ C! Performs subsequent 'gather' operation on CTEM variables for consistency
      &      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,
      2      anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
-     5      ipeatlandgat, pddgat,
+     5      ipeatlandgat, pddgat,bnfgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -104,7 +104,7 @@ c
      &      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
-     5      ipeatlandrow,pddrow)
+     5      ipeatlandrow,pddrow,bnfrow)
 !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
@@ -229,7 +229,7 @@ c
      3      soilcresveggat(ilg,iccp1), leafns2sgat(ilg,iccp1),
      4      stemns2sgat(ilg,iccp1),    rootns2sgat(ilg,iccp1),
      5      re_alloc_s2lgat(ilg,iccp1),re_alloc_r2lgat(ilg,iccp1), 
-     6      re_alloc_sr2lgat(ilg,iccp1) 
+     6      re_alloc_sr2lgat(ilg,iccp1),bnfgat(ilg,iccp1) 
 c
       real  fcancmxrow(nlat,nmos,icc),   rmatcrow(nlat,nmos,ican,ignd),
      1      zolncrow(nlat,nmos,ican),    paicrow(nlat,nmos,ican),
@@ -331,7 +331,7 @@ c
      3     soilcresvegrow(nlat,nmos,iccp1), leafns2srow(nlat,nmos,icc),
      4     stemns2srow(nlat,nmos,icc),  rootns2srow(nlat,nmos,icc),
      5    re_alloc_s2lrow(nlat,nmos,icc),re_alloc_r2lrow(nlat,nmos,icc), 
-     6     re_alloc_sr2lrow(nlat,nmos,icc)
+     6     re_alloc_sr2lrow(nlat,nmos,icc),bnfrow(nlat,nmos,icc)
 
 c   Methane related variables
         real slopefracrow(nlat,nmos,8),      slopefracgat(ilg,8),
@@ -413,6 +413,7 @@ c----------------------------------------------------------------------
           dstcemls3gat(k) = dstcemls3row(ilmos(k),jlmos(k))
           faregat(k)      = farerow(ilmos(k),jlmos(k))
           gavgscmsgat(k)  = gavgscmsrow(ilmos(k),jlmos(k))
+
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
           end do
@@ -515,11 +516,12 @@ c
           re_alloc_s2lgat(k,l)  = re_alloc_s2lrow(ilmos(k),jlmos(k),l)
           re_alloc_r2lgat(k,l)  = re_alloc_r2lrow(ilmos(k),jlmos(k),l)
           re_alloc_sr2lgat(k,l) = re_alloc_sr2lrow(ilmos(k),jlmos(k),l)
-          autoresveggat(k,l)= autoresvegrow(ilmos(k),jlmos(k),l)
+          autoresveggat(k,l)    = autoresvegrow(ilmos(k),jlmos(k),l)
           vgbiomas_veggat(k,l)  = vgbiomas_vegrow(ilmos(k),jlmos(k),l)
           vgbiomasns_veggat(k,l)= vgbiomasns_vegrow(ilmos(k),jlmos(k),l)
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
-          pftexistgat(k,l) = pftexistrow(ilmos(k),jlmos(k),l)
+          pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
+          bnfgat(k,l)           = bnfrow(ilmos(k),jlmos(k),l)
 
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)  
@@ -552,7 +554,7 @@ c
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)
        do 106 k=1,nml
-          colddaysgat(k,l)=colddaysrow(ilmos(k),jlmos(k),l)
+          colddaysgat(k,l)= colddaysrow(ilmos(k),jlmos(k),l)
 106   continue
 c
       do 201 l=1,ican
@@ -569,9 +571,9 @@ c
 c
       do 250 l=1,ignd
        do 250 k=1,nml
-          sandgat(k,l) = sandrow(ilmos(k),jlmos(k),l)
-          claygat(k,l) = clayrow(ilmos(k),jlmos(k),l)
-          orgmgat(k,l) = orgmrow(ilmos(k),jlmos(k),l)
+          sandgat(k,l)      = sandrow(ilmos(k),jlmos(k),l)
+          claygat(k,l)      = clayrow(ilmos(k),jlmos(k),l)
+          orgmgat(k,l)      = orgmrow(ilmos(k),jlmos(k),l)
           tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l)
           !thlqaccgat_m(k,l) = thlqaccrow_m(ilmos(k),jlmos(k),l)
           !thicaccgat_m(k,l) = thicaccrow_m(ilmos(k),jlmos(k),l)
@@ -591,17 +593,17 @@ c
 c
       do 300 k=1,nml 
         ! If peatlands are not present these just gather regardless.
-          anmossgat(k) =  anmossrow(ilmos(k),jlmos(k))
-          rmlmossgat(k) = rmlmossrow(ilmos(k),jlmos(k))
-          gppmossgat(k) = gppmossrow(ilmos(k),jlmos(k))
-          armossgat(k) =  armossrow(ilmos(k),jlmos(k))
-          nppmossgat(k) = nppmossrow(ilmos(k),jlmos(k))
+          anmossgat(k)     =  anmossrow(ilmos(k),jlmos(k))
+          rmlmossgat(k)    = rmlmossrow(ilmos(k),jlmos(k))
+          gppmossgat(k)    = gppmossrow(ilmos(k),jlmos(k))
+          armossgat(k)     =  armossrow(ilmos(k),jlmos(k))
+          nppmossgat(k)    = nppmossrow(ilmos(k),jlmos(k))
           peatdepgat(k)    =  peatdeprow(ilmos(k),jlmos(k))
           litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
-          Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k)) 
-          dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
-          ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
-          pddgat(k)   = pddrow(ilmos(k),jlmos(k))
+          Cmossmasgat(k)   = Cmossmasrow(ilmos(k),jlmos(k)) 
+          dmossgat(k)      = dmossrow(ilmos(k),jlmos(k))
+          ipeatlandgat(k)  = ipeatlandrow(ilmos(k),jlmos(k))
+          pddgat(k)        = pddrow(ilmos(k),jlmos(k))
 300   continue
 
       return
