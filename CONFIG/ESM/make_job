@@ -201,7 +201,7 @@ cat >> $jobdefs << end_jobdefs
 #   nproc_a=2
 #   nnode_a=32
 #   nproc_o=1
-#   nnode_o=144
+#   nnode_o=180
 #   nproc_c=1
 #   nnode_c=1
 #   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
