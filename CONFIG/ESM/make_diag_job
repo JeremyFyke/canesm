@@ -72,6 +72,9 @@ with_pool=0
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
 
+# total number of NEMO tiles
+nemo_jpnij=108
+
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
 # Internal definitions
@@ -275,6 +278,8 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  nemo_jpnij=$nemo_jpnij
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe

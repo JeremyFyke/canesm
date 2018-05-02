@@ -6,6 +6,7 @@ set -a
 
  runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}";
+ nemo_jpnij="nnn";
 
  username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
@@ -19,7 +20,7 @@ set -a
  nemo_save_hist=1
  nemo_carbon=1
  nemo_trc=1
- jpnij=108
+ jpnij=$nemo_jpnij
 
 #  * ............................. Deck Definition .............................
 jobname=${runid}_${year}_${mon}_rbld-nemo; time=$stime ; memory=$memory1
