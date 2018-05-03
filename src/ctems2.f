@@ -52,7 +52,9 @@
      &      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,
      3      anmossrow, rmlmossrow, gppmossrow, armossrow,
      4      nppmossrow,peatdeprow,litrmsmossrow,Cmossmasrow,
-     5      dmossrow, ipeatlandrow,pddrow,bnfrow,  !thlqaccrow_m,thicaccrow_m,
+     5      dmossrow, ipeatlandrow,pddrow,bnfrow,bnfvegrow,
+     6      bnf_anthroprow, bnfveg_anthroprow, bnf_naturalrow,
+     7      bnfveg_naturalrow,
 c --
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -107,7 +109,9 @@ c --
      &      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,
      3      anmossgat, rmlmossgat, gppmossgat,armossgat,
      4      nppmossgat,peatdepgat,litrmsmossgat,Cmossmasgat,
-     5      dmossgat,ipeatlandgat,pddgat,bnfgat)!,thlqaccgat_m,thicaccgat_m)
+     5      dmossgat,ipeatlandgat,pddgat, bnfgat, bnfveggat,
+     6      bnf_anthropgat, bnfveg_anthropgat, bnf_naturalgat, 
+     7      bnfveg_naturalgat)
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -204,7 +208,10 @@ c
      e      burnfracrow(nlat,nmos),      smfuncvegrow(nlat,nmos,icc),
      f      lucemcomrow(nlat,nmos),       lucltrinrow(nlat,nmos),
      g      lucsocinrow(nlat,nmos),       nppvegrow(nlat,nmos,icc),
-     h      dstcemls3row(nlat,nmos)
+     h      dstcemls3row(nlat,nmos),      bnfrow(nlat,nmos),
+     i      bnfvegrow(nlat,nmos,icc),     bnf_anthroprow(nlat,nmos),
+     j      bnfveg_anthroprow(nlat,nmos,icc),bnf_naturalrow(nlat,nmos),
+     k      bnfveg_naturalrow(nlat,nmos,icc)
 c
 c     fire variables
 c
@@ -228,13 +235,13 @@ c
      2      vgbiomass_vegrow(nlat,nmos,icc)
 c
       real gppvegrow(nlat,nmos,icc),    nepvegrow(nlat,nmos,iccp1),
-     1      nbpvegrow(nlat,nmos,iccp1),hetroresvegrow(nlat,nmos,iccp1),
-     2      autoresvegrow(nlat,nmos,icc),litresvegrow(nlat,nmos,iccp1),
+     1     nbpvegrow(nlat,nmos,iccp1),hetroresvegrow(nlat,nmos,iccp1),
+     2     autoresvegrow(nlat,nmos,icc),litresvegrow(nlat,nmos,iccp1),
      3     soilcresvegrow(nlat,nmos,iccp1),leafns2srow(nlat,nmos,iccp1),
-     4      stemns2srow(nlat,nmos,iccp1), rootns2srow(nlat,nmos,iccp1),
-     5      re_alloc_s2lrow(nlat,nmos,iccp1),
-     6      re_alloc_r2lrow(nlat,nmos,iccp1), 
-     7      re_alloc_sr2lrow(nlat,nmos,iccp1),bnfrow(nlat,nmos,iccp1)
+     4     stemns2srow(nlat,nmos,iccp1), rootns2srow(nlat,nmos,iccp1),
+     5     re_alloc_s2lrow(nlat,nmos,iccp1),
+     6     re_alloc_r2lrow(nlat,nmos,iccp1), 
+     7     re_alloc_sr2lrow(nlat,nmos,iccp1)
 c
       real  fcancmxgat(ilg,icc),        rmatcgat(ilg,ican,ignd),
      1      zolncgat(ilg,ican),         paicgat(ilg,ican),
@@ -304,7 +311,9 @@ c
      e      burnfracgat(ilg),          smfuncveggat(ilg,icc),
      f      lucemcomgat(ilg),          lucltringat(ilg),
      g      lucsocingat(ilg),          nppveggat(ilg,icc),
-     h      dstcemls3gat(ilg)
+     h      dstcemls3gat(ilg), bnfgat(ilg),bnfveggat(ilg,icc),
+     i      bnf_anthropgat(ilg),bnfveg_anthropgat(ilg,icc),
+     j      bnf_naturalgat(ilg),bnfveg_naturalgat(ilg,icc)
 c
 c      fire variables
        real emit_co2gat(ilg,icc),      emit_cogat(ilg,icc), 
@@ -334,7 +343,7 @@ c
      4      stemns2sgat(ilg,iccp1),   rootns2sgat(ilg,iccp1),
      5      re_alloc_s2lgat(ilg,iccp1),
      6      re_alloc_r2lgat(ilg,iccp1),
-     7      re_alloc_sr2lgat(ilg,iccp1),bnfgat(ilg,iccp1)
+     7      re_alloc_sr2lgat(ilg,iccp1)
 
 c   Methane related variables
        real  ch4wet1row(nlat,nmos),         ch4wet1gat(ilg),
@@ -435,6 +444,10 @@ c----------------------------------------------------------------------
           dry_season_lengthrow(ilmos(k),jlmos(k)) =
      1                           dry_season_lengthgat(k)
 
+          bnfrow(ilmos(k),jlmos(k))        = bnfgat(k)
+          bnf_anthroprow(ilmos(k),jlmos(k))= bnf_anthropgat(k)
+          bnf_naturalrow(ilmos(k),jlmos(k))= bnf_naturalgat(k)
+
 c
 100   continue
 c
@@ -518,7 +531,9 @@ c
           rmlcsvegrow(ilmos(k),jlmos(k),l)= rmlcsveggat(k,l)
           rmlcgvegrow(ilmos(k),jlmos(k),l)= rmlcgveggat(k,l)
           litrfallvegrow(ilmos(k),jlmos(k),l) = litrfallveggat(k,l)
-          bnfrow(ilmos(k),jlmos(k),l)     = bnfgat(k,l)
+          bnfvegrow(ilmos(k),jlmos(k),l)        = bnfveggat(k,l)
+          bnfveg_anthroprow(ilmos(k),jlmos(k),l)= bnfveg_anthropgat(k,l)
+          bnfveg_naturalrow(ilmos(k),jlmos(k),l)= bnfveg_naturalgat(k,l)
 
 c         fire variables
           emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)

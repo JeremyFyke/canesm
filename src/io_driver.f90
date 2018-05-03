@@ -2016,8 +2016,12 @@ contains
         real, pointer, dimension(:,:)   :: litrfallrow
         real, pointer, dimension(:,:)   :: humiftrsrow
 
-        real, pointer, dimension(:,:,:)   :: bnfrow
-
+        real, pointer, dimension(:,:)   :: bnfrow
+        real, pointer, dimension(:,:)   :: bnf_anthroprow
+        real, pointer, dimension(:,:)   :: bnf_naturalrow
+        real, pointer, dimension(:,:,:) :: bnfvegrow
+        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
+        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         ! local vars
         real, allocatable, dimension(:) :: gpp_g           !<
@@ -2091,6 +2095,9 @@ contains
         real, allocatable, dimension(:,:) :: anvegrow_g    !<
         real, allocatable, dimension(:,:) :: rmatctem_g    !<
         real, allocatable, dimension(:)   :: bnf_g         !<
+        real, allocatable, dimension(:)   :: bnf_anthrop_g !< 
+        real, allocatable, dimension(:)   :: bnf_natural_g !< 
+
         real, allocatable, dimension(:,:) :: leaflitr_t    !<
         real, allocatable, dimension(:,:) :: tltrleaf_t    !<
         real, allocatable, dimension(:,:) :: tltrstem_t    !<
@@ -2130,6 +2137,8 @@ contains
         real, allocatable, dimension(:,:) :: re_alloc_r2l_t  !<
         real, allocatable, dimension(:,:) :: re_alloc_sr2l_t !<
         real, allocatable, dimension(:,:) :: bnf_t           !<
+        real, allocatable, dimension(:,:) :: bnf_anthrop_t   !<
+        real, allocatable, dimension(:,:) :: bnf_natural_t   !<
 
         integer :: i,m,j,nt,k
         real :: barefrac
@@ -2253,6 +2262,11 @@ contains
         litrfallrow       => vrot%litrfall
         humiftrsrow       => vrot%humiftrs
         bnfrow            => vrot%bnf
+        bnf_anthroprow    => vrot%bnf_anthrop
+        bnf_naturalrow    => vrot%bnf_natural
+        bnfvegrow         => vrot%bnfveg
+        bnfveg_anthroprow => vrot%bnfveg_anthrop
+        bnfveg_naturalrow => vrot%bnfveg_natural
 
         ! Allocate the grid average and tile average structures
         allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
@@ -2272,7 +2286,8 @@ contains
                  ch4dyn2_g (nltest),ch4soills_g (nltest),afrleaf_g (nltest,icc),afrstem_g (nltest,icc),               &
                  afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc),      &
                  rmatctem_g (nltest,ignd),leafns2s_g (nltest),stemns2s_g (nltest),rootns2s_g (nltest),                &
-                 re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest),bnf_g (nltest))
+                 re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest),bnf_g (nltest),                &
+                 bnf_anthrop_g (nltest),bnf_natural_g (nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),     &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),       &
@@ -2284,7 +2299,8 @@ contains
                  gleafmas_t (nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest), &
                  soilcmas_t (nltest,nmtest),emit_co2_t (nltest,nmtest),smfuncveg_t (nltest,nmtest),                               &
                  leafns2s_t (nltest,nmtest),stemns2s_t (nltest,nmtest),rootns2s_t (nltest,nmtest),                                &
-                 re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest),bnf_t(nltest,nmtest))
+                 re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest),bnf_t(nltest,nmtest), &
+                 bnf_anthrop_t (nltest,nmtest),bnf_natural_t (nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2305,6 +2321,7 @@ contains
             litrmass_g(i)   =0.0 ; soilcmas_g(i)    =0.0 ; veghght_g(i)    =0.0 ; rootdpth_g(i)  =0.0
             roottemp_g(i)   =0.0 ; slai_g(i)        =0.0 ; CH4WET1_G(i)    =0.0 ; CH4WET2_G(i)   =0.0
             WETFDYN_G(i)    =0.0 ; CH4DYN1_G(i)     =0.0 ; CH4DYN2_G(i)    =0.0 ; autores_g(i)   =0.0
+            bnf_anthrop_g(i)=0.0 ; bnf_natural_g(i) =0.0
 
             do k=1,ignd
                 rmatctem_g(i,k)=0.0
@@ -2326,7 +2343,7 @@ contains
                 stemmass_ns_t(i,m)=0.0  ; stemmass_s_t(i,m)  =0.0 ; re_alloc_r2l_t(i,m) =0.0
                 rootmass_ns_t(i,m)=0.0  ; rootmass_s_t(i,m)  =0.0 ; re_alloc_sr2l_t(i,m)=0.0
                 leafns2s_t(i,m)   =0.0  ; stemns2s_t(i,m)    =0.0 ; rootns2s_t(i,m)     =0.0
-                bnf_t(i,m)        =0.0                
+                bnf_t(i,m)        =0.0  ; bnf_anthrop_t(i,m) =0.0 ; bnf_natural_t(i,m)  =0.0              
 
                 do k=1,ignd
                     rmatctem_t(i,m,k)=0.0
@@ -2430,7 +2447,10 @@ contains
                     soilcmas_t(i,m)    = soilcmas_t(i,m)    + soilcmasrow(i,m,j)  *fcancmxrow(i,m,j)
                     emit_co2_t(i,m)    = emit_co2_t(i,m)    + emit_co2row(i,m,j)  *fcancmxrow(i,m,j)
                     smfuncveg_t(i,m)   = smfuncveg_t(i,m)   + smfuncvegrow(i,m,j) *fcancmxrow(i,m,j)
-                    bnf_t(i,m)         = bnf_t(i,m)         + bnfrow(i,m,j)         *fcancmxrow(i,m,j)
+                    bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,j)        *fcancmxrow(i,m,j)
+                    bnf_anthrop_t(i,m) = bnf_anthrop_t(i,m) + bnfveg_anthroprow(i,m,j)*fcancmxrow(i,m,j)
+                    bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfveg_naturalrow(i,m,j)*fcancmxrow(i,m,j)
+
 
                     do k=1,ignd
                         rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
@@ -2507,7 +2527,9 @@ contains
                 emit_co2_g(i)    = emit_co2_g(i) + emit_co2_t(i,m)  *FAREROT(i,m)
                 !nppmoss_g(i)    = nppmoss_g(i)  + nppmossrow(i,m)  *FAREROT(i,m)
                 !armoss_g(i)     = armoss_g(i)   + armossrow(i,m)   *FAREROT(i,m)
-                bnf_g(i)         = bnf_g(i)      + bnf_t(i,m)       *FAREROT(i,m)
+                bnf_g(i)         = bnf_g(i)        + bnf_t(i,m)        *FAREROT(i,m)
+                bnf_anthrop_g(i) = bnf_anthrop_g(i)+ bnf_anthrop_t(i,m)*FAREROT(i,m)
+                bnf_natural_g(i) = bnf_natural_g(i)+ bnf_natural_t(i,m)*FAREROT(i,m)
 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -2547,6 +2569,8 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_d_g',timeStamp,'cRoot_s',[rootmass_s_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_g',timeStamp,'lai',[ailcg_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d_g' ,timeStamp,'bnf', [bnf_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_g' ,timeStamp,'bnf_anthrop', [bnf_anthrop_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_g' ,timeStamp,'bnf_natural', [bnf_natural_g(i)])
 
         if (doperpftoutput) then
 !           do m=1,nmtest
@@ -2570,7 +2594,9 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_d',timeStamp,'realloc_r2l',[re_alloc_r2lrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_d',timeStamp,'realloc_sr2l',[re_alloc_sr2lrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d',timeStamp,'bnf',[bnfrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d',timeStamp,'bnf',[bnfvegrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d',timeStamp,'bnf_anthrop',[bnfveg_anthroprow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d',timeStamp,'bnf_natural',[bnfveg_naturalrow(i,m,:)])
             endif
 !           enddo 
         end if
@@ -2594,6 +2620,8 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_t',timeStamp,'realloc_sr2l',[re_alloc_sr2l_t(i,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_t',timeStamp,'lai',[ailcg_t(i,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d_t',timeStamp,'bnf',[bnf_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_t',timeStamp,'bnf_anthrop',[bnf_anthrop_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_t',timeStamp,'bnf_natural',[bnf_natural_t(i,:)])
             endif
         end if
 
@@ -2607,14 +2635,14 @@ contains
                    ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g,             &
                    vgbiomas_ns_g, vgbiomas_s_g, gleafmas_ns_g ,gleafmas_s_g, stemmass_ns_g ,stemmass_s_g,                 &
                    rootmass_ns_g, rootmass_s_g, leafns2s_g, stemns2s_g, rootns2s_g, re_alloc_s2l_g,re_alloc_r2l_g,        &
-                   re_alloc_sr2l_g,bnf_g)
+                   re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
                    rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t,             &
                    vgbiomas_ns_t, vgbiomas_s_t, gleafmas_ns_t ,gleafmas_s_t, stemmass_ns_t ,stemmass_s_t,         &
                    rootmass_ns_t, rootmass_s_t, leafns2s_t, stemns2s_t, rootns2s_t, re_alloc_s2l_t,re_alloc_r2l_t,&
-                   re_alloc_sr2l_t,bnf_t)
+                   re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2708,6 +2736,8 @@ contains
         real, pointer, dimension(:,:,:) :: burnfrac_mo
         real, pointer, dimension(:,:,:) :: smfuncveg_mo
         real, pointer, dimension(:,:,:) :: bnf_mo
+        real, pointer, dimension(:,:,:) :: bnf_anthrop_mo
+        real, pointer, dimension(:,:,:) :: bnf_natural_mo
 
         real, pointer, dimension(:,:) :: laimaxg_mo_t
         real, pointer, dimension(:,:) :: gleafmas_mo_t
@@ -2769,6 +2799,8 @@ contains
         real, pointer, dimension(:,:) :: ch4soills_mo_t
         real, pointer, dimension(:,:) :: wind_mo_t
         real, pointer, dimension(:,:) :: bnf_mo_t
+        real, pointer, dimension(:,:) :: bnf_anthrop_mo_t
+        real, pointer, dimension(:,:) :: bnf_natural_mo_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -2835,7 +2867,9 @@ contains
         real, pointer, dimension(:,:,:) :: humiftrsvegrow
         real, pointer, dimension(:,:)   :: uvaccrow_m
         real, pointer, dimension(:,:)   :: vvaccrow_m
-        real, pointer, dimension(:,:,:) :: bnfrow
+        real, pointer, dimension(:,:,:) :: bnfvegrow
+        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
+        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         real, pointer, dimension(:) :: laimaxg_mo_g
         real, pointer, dimension(:) :: gleafmas_mo_g
@@ -2896,6 +2930,8 @@ contains
         real, pointer, dimension(:) :: ch4dyn2_mo_g
         real, pointer, dimension(:) :: ch4soills_mo_g
         real, pointer, dimension(:) :: bnf_mo_g
+        real, pointer, dimension(:) :: bnf_anthrop_mo_g
+        real, pointer, dimension(:) :: bnf_natural_mo_g
 
         ! local
         integer :: i,m,j,nt
@@ -2967,6 +3003,8 @@ contains
         burnfrac_mo           => ctem_mo%burnfrac_mo
         smfuncveg_mo          => ctem_mo%smfuncveg_mo
         bnf_mo                => ctem_mo%bnf_mo
+        bnf_anthrop_mo        => ctem_mo%bnf_anthrop_mo
+        bnf_natural_mo        => ctem_mo%bnf_natural_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
         gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
@@ -3028,6 +3066,8 @@ contains
         ch4soills_mo_t        =>ctem_tile_mo%ch4soills_mo_t
         wind_mo_t             =>ctem_tile_mo%wind_mo_t
         bnf_mo_t              =>ctem_tile_mo%bnf_mo_t
+        bnf_anthrop_mo_t      =>ctem_tile_mo%bnf_anthrop_mo_t
+        bnf_natural_mo_t      =>ctem_tile_mo%bnf_natural_mo_t
 
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
@@ -3093,7 +3133,9 @@ contains
         vvaccrow_m        => vrot%vvaccrow_m
         litrfallvegrow    => vrot%litrfallveg
         humiftrsvegrow    => vrot%humiftrsveg
-        bnfrow            => vrot%bnf
+        bnfvegrow         => vrot%bnfveg
+        bnfveg_anthroprow => vrot%bnfveg_anthrop
+        bnfveg_naturalrow => vrot%bnfveg_natural
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
         gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
@@ -3154,6 +3196,8 @@ contains
         ch4dyn2_mo_g        =>ctem_grd_mo%ch4dyn2_mo_g
         ch4soills_mo_g      =>ctem_grd_mo%ch4soills_mo_g
         bnf_mo_g            =>ctem_grd_mo%bnf_mo_g
+        bnf_anthrop_mo_g    =>ctem_grd_mo%bnf_anthrop_mo_g
+        bnf_natural_mo_g    =>ctem_grd_mo%bnf_natural_mo_g
 
         !> ------------
 
@@ -3200,7 +3244,10 @@ contains
                 smfuncveg_mo(i,m,j)= smfuncveg_mo(i,m,j)+ smfuncvegrow(i,m,j)
                 litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
-                bnf_mo(i,m,j)      = bnf_mo(i,m,j) + bnfrow(i,m,j)
+                bnf_mo(i,m,j)        = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
+                bnf_anthrop_mo(i,m,j)= bnf_anthrop_mo(i,m,j) + bnfveg_anthroprow(i,m,j)
+                bnf_natural_mo(i,m,j)= bnf_natural_mo(i,m,j) + bnfveg_naturalrow(i,m,j)
+
             end do !j
 
             !> Also do the bare ground
@@ -3363,7 +3410,9 @@ contains
                         litrfall_mo_t(i,m)     = litrfall_mo_t(i,m)+ litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         barefrac               = barefrac- fcancmxrow(i,m,j)
-                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)     + bnf_mo(i,m,j)        *fcancmxrow(i,m,j)
+                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)        + bnf_mo(i,m,j)        *fcancmxrow(i,m,j)
+                        bnf_anthrop_mo_t(i,m)  = bnf_anthrop_mo_t(i,m)+ bnf_anthrop_mo(i,m,j)*fcancmxrow(i,m,j)
+                        bnf_natural_mo_t(i,m)  = bnf_natural_mo_t(i,m)+ bnf_natural_mo(i,m,j)*fcancmxrow(i,m,j)
 
                     end do !j
 
@@ -3418,7 +3467,10 @@ contains
                     mterm_mo_g(i)        = mterm_mo_g(i)    + mterm_mo_t(i,m)*FAREROT(i,m)
                     litrfall_mo_g(i)     = litrfall_mo_g(i) + litrfall_mo_t(i,m)*FAREROT(i,m)
                     humiftrs_mo_g(i)     = humiftrs_mo_g(i) + humiftrs_mo_t(i,m)*FAREROT(i,m)
-                    bnf_mo_g(i)          = bnf_mo_g(i)      + bnf_mo_t(i,m)     *FAREROT(i,m)
+                    bnf_mo_g(i)          = bnf_mo_g(i)        + bnf_mo_t(i,m)        *FAREROT(i,m)
+                    bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i)+ bnf_anthrop_mo_t(i,m)*FAREROT(i,m)
+                    bnf_natural_mo_g(i)  = bnf_natural_mo_g(i)+ bnf_natural_mo_t(i,m)*FAREROT(i,m)
+
     900             continue
 
                 imonth=nt
@@ -3462,6 +3514,8 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_g' ,timeStamp,'wetlandFrac',[wetfdyn_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_mo_g' ,timeStamp,'soilCH4cons',[ch4soills_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo_g',timeStamp,'bnf',[bnf_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo_g',timeStamp,'bnf_anthrop',[bnf_anthrop_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo_g',timeStamp,'bnf_natural',[bnf_natural_mo_g(i)])
 
                 do m=1,nmtest
                     sumfare = 0.0
@@ -3527,6 +3581,9 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_mo' ,timeStamp,'fVegLitter',[litrfallveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo',timeStamp,'bnf',[bnf_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo',timeStamp,'bnf_anthrop',[bnf_anthrop_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo',timeStamp,'bnf_natural',[bnf_natural_mo(i,m,:)])
+
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo' ,timeStamp,'fFire',[emit_co2_mo(i,m,:)])
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_mo' ,timeStamp,'burntFractionAll',[burnfrac_mo(i,m,:)*100.])
@@ -3573,6 +3630,8 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_t' ,timeStamp,'wetlandFrac',[wetfdyn_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_mo_t' ,timeStamp,'soilCH4cons',[ch4soills_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo_t',timeStamp,'bnf',[bnf_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo_t',timeStamp,'bnf_anthrop',[bnf_anthrop_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo_t',timeStamp,'bnf_natural',[bnf_natural_mo_t(i,:)])
 
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo_t' ,timeStamp,'fFire',[emit_co2_mo_t(i,:)])
@@ -3679,6 +3738,8 @@ contains
         real, pointer, dimension(:,:,:) :: burnfrac_yr
         real, pointer, dimension(:,:,:) :: veghght_yr
         real, pointer, dimension(:,:,:) :: bnf_yr
+        real, pointer, dimension(:,:,:) :: bnf_anthrop_yr
+        real, pointer, dimension(:,:,:) :: bnf_natural_yr
 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
         real, pointer, dimension(:,:) :: gleafmas_yr_t
@@ -3739,6 +3800,8 @@ contains
         real, pointer, dimension(:,:) :: veghght_yr_t
         real, pointer, dimension(:,:) :: peatdep_yr_t
         real, pointer, dimension(:,:) :: bnf_yr_t
+        real, pointer, dimension(:,:) :: bnf_anthrop_yr_t
+        real, pointer, dimension(:,:) :: bnf_natural_yr_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -3803,8 +3866,10 @@ contains
         real, pointer, dimension(:,:,:) :: rootmasssrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
         real, pointer, dimension(:,:,:) :: veghghtrow
-        real, pointer, dimension(:,:,:) :: bnfrow
         real, pointer, dimension(:,:)   :: peatdeprow
+        real, pointer, dimension(:,:,:) :: bnfvegrow
+        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
+        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -3865,6 +3930,8 @@ contains
         real, pointer, dimension(:) :: veghght_yr_g
         real, pointer, dimension(:) :: peatdep_yr_g
         real, pointer, dimension(:) :: bnf_yr_g
+        real, pointer, dimension(:) :: bnf_anthrop_yr_g
+        real, pointer, dimension(:) :: bnf_natural_yr_g
 
         ! local
         integer :: i,m,j,nt
@@ -3931,6 +3998,8 @@ contains
         smfuncveg_yr        =>ctem_yr%smfuncveg_yr
         veghght_yr          =>ctem_yr%veghght_yr
         bnf_yr              =>ctem_yr%bnf_yr
+        bnf_anthrop_yr      =>ctem_yr%bnf_anthrop_yr
+        bnf_natural_yr      =>ctem_yr%bnf_natural_yr
 
         laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
         gleafmas_yr_t       =>ctem_tile_yr%gleafmas_yr_t
@@ -3991,6 +4060,8 @@ contains
         veghght_yr_t        =>ctem_tile_yr%veghght_yr_t
         peatdep_yr_t        =>ctem_tile_yr%peatdep_yr_t
         bnf_yr_t            =>ctem_tile_yr%bnf_yr_t
+        bnf_anthrop_yr_t    =>ctem_tile_yr%bnf_anthrop_yr_t
+        bnf_natural_yr_t    =>ctem_tile_yr%bnf_natural_yr_t
 
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
@@ -4056,7 +4127,9 @@ contains
         fcancmxrow        => vrot%fcancmx
         veghghtrow        => vrot%veghght
         peatdeprow        => vrot%peatdep
-        bnfrow            => vrot%bnf
+        bnfvegrow         => vrot%bnfveg
+        bnfveg_anthroprow => vrot%bnfveg_anthrop
+        bnfveg_naturalrow => vrot%bnfveg_natural
 
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
         gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
@@ -4117,6 +4190,9 @@ contains
         veghght_yr_g        =>ctem_grd_yr%veghght_yr_g
         peatdep_yr_g        =>ctem_grd_yr%peatdep_yr_g
         bnf_yr_g            =>ctem_grd_yr%bnf_yr_g
+        bnf_anthrop_yr_g    =>ctem_grd_yr%bnf_anthrop_yr_g
+        bnf_natural_yr_g    =>ctem_grd_yr%bnf_natural_yr_g
+
         !------------
 
         !> Accumulate yearly outputs
@@ -4131,8 +4207,8 @@ contains
                     laimaxg_yr(i,m,j)=ailcgrow(i,m,j)
                 end if
 
-                npp_yr(i,m,j)          = npp_yr(i,m,j)+nppvegrow(i,m,j)
-                gpp_yr(i,m,j)          = gpp_yr(i,m,j)+gppvegrow(i,m,j)
+                npp_yr(i,m,j)          = npp_yr(i,m,j) + nppvegrow(i,m,j)
+                gpp_yr(i,m,j)          = gpp_yr(i,m,j) + gppvegrow(i,m,j)
                 leafns2s_yr(i,m,j)     = leafns2s_yr(i,m,j)     + leafns2srow(i,m,j)
                 stemns2s_yr(i,m,j)     = stemns2s_yr(i,m,j)     + stemns2srow(i,m,j)
                 rootns2s_yr(i,m,j)     = rootns2s_yr(i,m,j)     + rootns2srow(i,m,j)
@@ -4162,31 +4238,33 @@ contains
                 litres_yr(i,m,j)   = litres_yr(i,m,j)   + litresvegrow(i,m,j)
                 soilcres_yr(i,m,j) = soilcres_yr(i,m,j) + soilcresvegrow(i,m,j)
                 burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
-                bnf_yr(i,m,j)      = bnf_yr(i,m,j)      + bnfrow(i,m,j)
+                bnf_yr(i,m,j)        = bnf_yr(i,m,j)        + bnfvegrow(i,m,j)
+                bnf_anthrop_yr(i,m,j)= bnf_anthrop_yr(i,m,j)+ bnfveg_anthroprow(i,m,j)
+                bnf_natural_yr(i,m,j)= bnf_natural_yr(i,m,j)+ bnfveg_naturalrow(i,m,j)
 
     884         continue
 
         !>   Also do the bare fraction amounts
-        hetrores_yr(i,m,iccp1)=hetrores_yr(i,m,iccp1)+hetroresvegrow(i,m,iccp1)
-        litres_yr(i,m,iccp1)=litres_yr(i,m,iccp1)+litresvegrow(i,m,iccp1)
-        soilcres_yr(i,m,iccp1)=soilcres_yr(i,m,iccp1)+soilcresvegrow(i,m,iccp1)
-        nep_yr(i,m,iccp1)=nep_yr(i,m,iccp1)+nepvegrow(i,m,iccp1)
-        nbp_yr(i,m,iccp1)=nbp_yr(i,m,iccp1)+nbpvegrow(i,m,iccp1)
+        hetrores_yr(i,m,iccp1)= hetrores_yr(i,m,iccp1)+ hetroresvegrow(i,m,iccp1)
+        litres_yr(i,m,iccp1)  = litres_yr(i,m,iccp1)  + litresvegrow(i,m,iccp1)
+        soilcres_yr(i,m,iccp1)= soilcres_yr(i,m,iccp1)+ soilcresvegrow(i,m,iccp1)
+        nep_yr(i,m,iccp1)     = nep_yr(i,m,iccp1) + nepvegrow(i,m,iccp1)
+        nbp_yr(i,m,iccp1)     = nbp_yr(i,m,iccp1) + nbpvegrow(i,m,iccp1)
 
         peatdep_yr_t(i,m)=peatdeprow(i,m)      !YW September 04, 2015
 
 
         !> Accumulate the variables at the per tile level
-        lterm_yr_t(i,m)     = lterm_yr_t(i,m)+(ltermrow(i,m)*(1./real(lastDOY)))
-        wetfdyn_yr_t(i,m)   = wetfdyn_yr_t(i,m)+(wetfdynrow(i,m)*(1./real(lastDOY)))
-        luc_emc_yr_t(i,m)   = luc_emc_yr_t(i,m)+lucemcomrow(i,m)
-        lucsocin_yr_t(i,m)  = lucsocin_yr_t(i,m)+lucsocinrow(i,m)
-        lucltrin_yr_t(i,m)  = lucltrin_yr_t(i,m)+lucltrinrow(i,m)
-        ch4wet1_yr_t(i,m)   = ch4wet1_yr_t(i,m)+ch4wet1row(i,m)
-        ch4wet2_yr_t(i,m)   = ch4wet2_yr_t(i,m)+ch4wet2row(i,m)
-        ch4dyn1_yr_t(i,m)   = ch4dyn1_yr_t(i,m)+ch4dyn1row(i,m)
-        ch4dyn2_yr_t(i,m)   = ch4dyn2_yr_t(i,m)+ch4dyn2row(i,m)
-        ch4soills_yr_t(i,m) = ch4soills_yr_t(i,m)+ch4soillsrow(i,m)
+        lterm_yr_t(i,m)     = lterm_yr_t(i,m)    + (ltermrow(i,m)*(1./real(lastDOY)))
+        wetfdyn_yr_t(i,m)   = wetfdyn_yr_t(i,m)  + (wetfdynrow(i,m)*(1./real(lastDOY)))
+        luc_emc_yr_t(i,m)   = luc_emc_yr_t(i,m)  + lucemcomrow(i,m)
+        lucsocin_yr_t(i,m)  = lucsocin_yr_t(i,m) + lucsocinrow(i,m)
+        lucltrin_yr_t(i,m)  = lucltrin_yr_t(i,m) + lucltrinrow(i,m)
+        ch4wet1_yr_t(i,m)   = ch4wet1_yr_t(i,m)  + ch4wet1row(i,m)
+        ch4wet2_yr_t(i,m)   = ch4wet2_yr_t(i,m)  + ch4wet2row(i,m)
+        ch4dyn1_yr_t(i,m)   = ch4dyn1_yr_t(i,m)  + ch4dyn1row(i,m)
+        ch4dyn2_yr_t(i,m)   = ch4dyn2_yr_t(i,m)  + ch4dyn2row(i,m)
+        ch4soills_yr_t(i,m) = ch4soills_yr_t(i,m)+ ch4soillsrow(i,m)
 
     883     continue ! m
 
@@ -4275,7 +4353,10 @@ contains
                     soilcres_yr_t(i,m)  = soilcres_yr_t(i,m) + soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
                     burnfrac_yr_t(i,m)  = burnfrac_yr_t(i,m) + burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
                     veghght_yr_t(i,m)   = veghght_yr_t(i,m)  + veghght_yr(i,m,j)*fcancmxrow(i,m,j)
-                    bnf_yr_t(i,m)       = bnf_yr_t(i,m)      + bnf_yr(i,m,j)*fcancmxrow(i,m,j)
+                    bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,j)        *fcancmxrow(i,m,j)
+                    bnf_anthrop_yr_t(i,m)= bnf_anthrop_yr_t(i,m)+ bnf_anthrop_yr(i,m,j)*fcancmxrow(i,m,j)
+                    bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,j)*fcancmxrow(i,m,j)
+
                     barefrac=barefrac-fcancmxrow(i,m,j)
 
                 end do !j
@@ -4347,7 +4428,9 @@ contains
                 ch4dyn2_yr_g(i)   = ch4dyn2_yr_g(i)  + ch4dyn2_yr_t(i,m)*FAREROT(i,m)
                 ch4soills_yr_g(i) = ch4soills_yr_g(i)+ ch4soills_yr_t(i,m)*FAREROT(i,m)
                 veghght_yr_g(i)   = veghght_yr_g(i)  + veghght_yr_t(i,m)*FAREROT(i,m)
-                bnf_yr_g(i)       = bnf_yr_g(i)      + bnf_yr_t(i,m)*FAREROT(i,m)
+                bnf_yr_g(i)        = bnf_yr_g(i)        + bnf_yr_t(i,m)        *FAREROT(i,m)
+                bnf_anthrop_yr_g(i)= bnf_anthrop_yr_g(i)+ bnf_anthrop_yr_t(i,m)*FAREROT(i,m)
+                bnf_natural_yr_g(i)= bnf_natural_yr_g(i)+ bnf_natural_yr_t(i,m)*FAREROT(i,m)
 
     900         continue !m
 
@@ -4391,6 +4474,8 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_yr_g' ,timeStamp,'wetlandFrac',[wetfdyn_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_yr_g' ,timeStamp,'soilCH4cons',[ch4soills_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr_g',timeStamp,'bnf',[bnf_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr_g',timeStamp,'bnf_anthrop',[bnf_anthrop_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr_g',timeStamp,'bnf_natural',[bnf_natural_yr_g(i)])
 
             do m=1,nmtest
                 sumfare = 0.0
@@ -4454,6 +4539,8 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[soilcres_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr',timeStamp,'bnf',[bnf_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr',timeStamp,'bnf_anthrop',[bnf_anthrop_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr',timeStamp,'bnf_natural',[bnf_natural_yr(i,m,:)])
 
                     if (dofire .or. lnduseon) then
 
@@ -4506,6 +4593,8 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_yr_t' ,timeStamp,'wetlandFrac',[wetfdyn_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_yr_t' ,timeStamp,'soilCH4cons',[ch4soills_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr_t',timeStamp,'bnf',[bnf_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr_t',timeStamp,'bnf_anthrop',[bnf_anthrop_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr_t',timeStamp,'bnf_natural',[bnf_natural_yr_t(i,:)])
 
                     if (dofire .or. lnduseon) then
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_yr_t' ,timeStamp,'fFire',[emit_co2_yr_t(i,:)])

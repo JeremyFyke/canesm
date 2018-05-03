@@ -69,13 +69,15 @@
      &                    rmlveg,   rmsveg,      rmrveg,   rgveg,       &
      &                    vgbiomas_veg,vgbiomasns_veg,vgbiomass_veg,    &
      &                    gppveg,   nepveg,      nbpveg,                &
-     &                    hetrsveg,autoresveg,   ltresveg, scresveg,    &
+     &                    hetrsveg, autoresveg,  ltresveg, scresveg,    &
      &                    nml,ilmos,jlmos,       ch4wet1,  ch4wet2,     &
      &                    wetfdyn,  ch4dyn1,     ch4dyn2,  ch4soills,   &
      &                    ipeatland,anmoss,      rmlmoss,  gppmoss,     &
      &                    Cmossmas, litrmsmoss,  wtable,                &
      &                    THFC,     THLW,        thliq,    thice,       &
-     &                    nppmoss,  armoss,      peatdep,  bnf)
+     &                    nppmoss,  armoss,      peatdep,  bnf,         &
+     &                    bnf_anthrop, bnf_natural, bnfveg,             &
+     &                    bnfveg_anthrop, bnfveg_natural)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -399,7 +401,7 @@ real, dimension(ilg,icc), intent(out) :: afrstem        !< allocation fraction f
 real, dimension(ilg,icc), intent(out) :: afrroot        !< allocation fraction for root
 real, dimension(ilg,icc), intent(out) :: wtstatus       !< soil water status used for calculating allocation fractions
 real, dimension(ilg,icc), intent(out) :: ltstatus       !< light status used for calculating allocation fractions
-real, dimension(ilg), intent(out) :: burnfrac           !< areal fraction burned due to fire for every grid cell (%)
+real, dimension(ilg), intent(out)     :: burnfrac       !< areal fraction burned due to fire for every grid cell (%)
 real, dimension(ilg,icc), intent(out) :: leaflitr       !< leaf litter fall rate (u-mol co2/m2.sec). this leaf litter does not
                                                         !< include litter generated due to mortality/fire
 real, dimension(ilg,icc), intent(out)  :: smfunc_veg    !< soil moisture dependence on fire spread rate
@@ -413,7 +415,15 @@ real, dimension(ilg,icc), intent(out)  :: vgbiomasns_veg!<
 real, dimension(ilg,icc), intent(out)  :: vgbiomass_veg !<
 real, dimension(ilg), intent(out)      :: armoss        !< autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
 real, dimension(ilg), intent(out)      :: nppmoss       !< net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
-real, dimension(ilg,icc), intent(out)  :: bnf           !< biological nitrogen fixation (natural+anthropogenic) 
+
+!--- Variables related to nitrogen cycle
+
+real, dimension(ilg),intent(out)      :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (g.N/m2.s)                                                  
+real, dimension(ilg),intent(out)      :: bnf_natural    !<grid avg. natural biological nitrogen fixation (g.N/m2.s)                                                        
+real, dimension(ilg),intent(out)      :: bnf            !<grid avg. total biological nitrogen fixation (natural+anthropogenic; g.N/m2.s)
+real, dimension(ilg,icc),intent(out)  :: bnfveg_anthrop !<anthropogenic biological nitrogen fixation for individual pfts (g.N/m2.s)
+real, dimension(ilg,icc),intent(out)  :: bnfveg_natural !<natural biological nitrogen fixation for individual pfts (g.N/m2.s)
+real, dimension(ilg,icc),intent(out)  :: bnfveg         !<total biological nitrogen fixation for individual pfts (natural+anthropogenic; g.N/m2.s)
 
 !--------------- Local variables:
 integer i
@@ -2129,7 +2139,8 @@ call peatDayEnd(il2)
 !!subroutine to start including Nitrogen Cycle processes.
 
 call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-                 THLW, fcancmx, bnf)
+                 THLW, fcancmx, bnf, bnf_natural, bnf_anthrop,bnfveg,bnfveg_anthrop,bnfveg_natural)
+
 
 !================================================================================
 

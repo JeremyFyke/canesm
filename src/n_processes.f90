@@ -5,10 +5,9 @@
 !!All Nitrogen Cycle subroutines will be called here.
 
 
-subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, &
-                       fcancmx, &
+subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
 !--------------------- inputs are above this line
-     &                  bnf)
+                       bnf,bnf_anthrop,bnf_natural,bnfveg,bnfveg_anthrop,bnfveg_natural)
 !--------------------- outputs are above this line 
 !
 !
@@ -39,19 +38,21 @@ real, dimension(ilg,ignd)             :: THFC      !<input: field capacity soil 
 real, dimension(ilg,ignd)             :: THLW      !<input: wilting point soil moisture content
 real, dimension(ilg,ignd), intent(in) :: thliqg    !<input: liquid soil moisture content in 3 soil layers
 real, dimension(ilg,ignd), intent(in) :: zbotw     !<input: bottom of soil layers
-real, dimension(ilg,icc)              :: fcancmx   !<max. fractional coverage of ctem's 9 pfts, but this can be
+real, dimension(ilg,icc), intent(in)  :: fcancmx   !<max. fractional coverage of ctem's 9 pfts, but this can be
                                                    !<modified by land-use change, and competition between pfts.
 !----- outputs
-real, dimension(ilg,icc), intent(inout) :: bnf       !<biological nitrogen fixation in each grid cell (g.N/m2.s)
-
+real, dimension(ilg),intent(out)     :: bnf_anthrop     !<grid avg. anthropogenic bnf (g.N/m2.s)
+real, dimension(ilg),intent(out)     :: bnf_natural     !<grid avg. natural bnf (g.N/m2.s)
+real, dimension(ilg),intent(out)     :: bnf             !<grid avg. total bnf (natural+anthropogenic; g.N/m2.s)
+real, dimension(ilg,icc),intent(out) :: bnfveg_anthrop  !<anthropogenic (non-natural) bnf for individual pfts (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc),intent(out) :: bnfveg_natural  !<natural bnf for individual pfts (g.N/m2.s; m2 of gridcell area) 
+real, dimension(ilg,icc),intent(out) :: bnfveg          !<total bnf (natural+anthropogenic) for individual pfts (g.N/m2.s; m2 of gridcell are
 
 !***************************************************************************************************************
 
 
-call bnfix(il1,il2,thliqg,zbotw,tbar,isand,iday,iyear,THFC,THLW,fcancmx,bnf)
 
-
-
+call bnfix(il1,il2,thliqg,zbotw,tbar,isand,iday,iyear,THFC,THLW,fcancmx,bnf,bnf_anthrop,bnf_natural,bnfveg,bnfveg_anthrop,bnfveg_natural)
 
 
 

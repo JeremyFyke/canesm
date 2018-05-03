@@ -15,7 +15,7 @@
 
 subroutine bnfix(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
 !--------------- inputs above this line
-                 bnf)
+                 bnf,bnf_anthrop,bnf_natural,bnfveg,bnfveg_anthrop,bnfveg_natural)
 !--------------- outputs above this line 
 !
 !
@@ -40,7 +40,7 @@ integer, intent(in) :: iday                        !<day of year
 integer, intent(in) :: iyear                       !<year of run
 integer, intent(in), dimension(ilg,ignd) :: isand  !<flag for bedrock or ice in a soil layer 
 
-real, dimension(ilg,icc)              :: fcancmx   !<max. fractional coverage of ctem's 9 pfts, but this can be                              
+real, dimension(ilg,icc),intent(in)   :: fcancmx   !<max. fractional coverage of ctem's 9 pfts, but this can be 
                                                    !<modified by land-use change, and competition between pft
 real, dimension(ilg,ignd), intent(in) :: tbar      !<soil temperature, k
 real, dimension(ilg,ignd)             :: THFC      !<input: field capacity soil moisture content
@@ -49,20 +49,22 @@ real, dimension(ilg,ignd), intent(in) :: thliqg    !<input: liquid soil moisture
 real, dimension(ilg,ignd), intent(in) :: zbotw     !<input: bottom of soil layers
 
 !-----
+integer i,j,k
+integer, dimension(ignd)  :: nslavg          !< number of soil layers used to calculate avg. soil wetness and temperature
 real, dimension(ilg,ignd) :: fTsoil          !<function of soil temperature: f(Tsoil)=Q10**(0.1*(T-25)) where Q10=2, T is soil temperature in C
 real, dimension(ilg)      :: fTsoilavg       !<fTsoil averaged over soil layers above bnfdpth
 real, dimension(ilg,ignd) :: soilw           !<soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
 real, dimension(ilg)      :: soilwavg        !<soilw averaged over soil layers above bnfdpth
 real, dimension(ilg)      :: fcancmx_crop    !<fractional coverage of crops in each grid cell
 real, dimension(ilg)      :: fcancmx_noncrop !<fractional coverage of non-crop pfts in each grid cell
-real, dimension(ilg,icc)  :: bnf_anthrop     !<anthropogenic (unnatural) biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)  
-real, dimension(ilg,icc)  :: bnf_natural     !<natural biological nitrogen fixation in each grid cell (g.N/m2.s; m2 of gridcell area)
-
-integer, dimension(ignd)  :: nslavg          !< number of soil layers used to calculate avg. soil wetness and temperature
-integer i,j,k
 
 !----- outputs
-real, dimension(ilg,icc),intent(out)  :: bnf  !<biological nitrogen fixation (natural+anthropogenic) in each grid cell (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc),intent(out) :: bnfveg_anthrop  !<anthropogenic (non-natural) bnf for individual pfts (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc),intent(out) :: bnfveg_natural  !<natural bnf for individual pfts (g.N/m2.s; m2 of gridcell area)
+real, dimension(ilg,icc),intent(out) :: bnfveg          !<total bnf (natural+anthropogenic) for individual pfts (g.N/m2.s; m2 of gridcell area) 
+real, dimension(ilg),intent(out)     :: bnf_anthrop     !<grid avg. anthropogenic bnf (g.N/m2.s)  
+real, dimension(ilg),intent(out)     :: bnf_natural     !<grid avg. natural bnf (g.N/m2.s)
+real, dimension(ilg),intent(out)     :: bnf             !<grid avg. total bnf (natural+anthropogenic; g.N/m2.s)
 
 
 !----- parameters
@@ -74,9 +76,13 @@ real, parameter :: alpha_n = 6.9690E-8  !<coeff. used in natural bnf; alpha_n is
 
 do 10 i = il1, il2
  do 11 j= 1, icc
-    bnf_anthrop(i,j)   = 0.0
-    bnf_natural(i,j)   = 0.0
+    bnfveg_anthrop(i,j)= 0.0
+    bnfveg_natural(i,j)= 0.0
+    bnfveg(i,j)        = 0.0
 11 continue
+    bnf_anthrop(i)     = 0.0
+    bnf_natural(i)     = 0.0
+    bnf(i)             = 0.0
     soilwavg(i)        = 0.0
     fTsoilavg(i)       = 0.0
     fcancmx_crop(i)    = 0.0
@@ -125,23 +131,30 @@ do 42 i = il1, il2
 
 !
 !>Natural and non-natural (i.e., anthropogenic) bnf [BNF = coeff.*f(Tsoil)*f(soilw)] 
-!Note that bnf is only a function of soil wetness and temperature and not a pft dependent variable.
-!Here j is only used to follow the same coding notation as used for other variables in making 
-!grid/tile averages etc.
- 
-do 60 i =il1, il2
- do 61 j=1, icc
 
-    bnf_anthrop(i,j)= fcancmx_crop(i)*alpha_a*fTsoilavg(i)*soilwavg(i)     !bnf(non-natural) in g.N/m2.s; (m2 of gridcell area)
-    bnf_natural(i,j)= fcancmx_noncrop(i)*alpha_n*fTsoilavg(i)*soilwavg(i)  !bnf(natural) in g.N/m2.s; (m2 of gridcell area)
-    bnf(i,j) = bnf_anthrop(i,j) + bnf_natural(i,j)
-
+do 60 j=1, icc
+ do 61 i =il1, il2
+    bnfveg_anthrop(i,j)= fcancmx_crop(i)*alpha_a*fTsoilavg(i)*soilwavg(i)     !bnf(non-natural) in g.N/m2.s; (m2 of gridcell area)
+    bnfveg_natural(i,j)= fcancmx_noncrop(i)*alpha_n*fTsoilavg(i)*soilwavg(i)  !bnf(natural) in g.N/m2.s; (m2 of gridcell area)
+    bnfveg(i,j) = bnfveg_anthrop(i,j) + bnfveg_natural(i,j)
 61 continue
 60 continue
 
 !--- 
-!write(*,120) iday,iyear,bnf_anthrop(1,1),bnf_natural(1,1),bnf(1,1)
+!write(*,120) iday,iyear,bnfveg_anthrop(1,1),bnfveg_natural(1,1),bnfveg(1,1)
 !120 format(1x,2(i4,1x),3(f14.12,1x))
+
+!>Calculate grid/tile-averaged rates
+
+do 70 j = 1,icc
+  do 71 i = il1, il2 
+
+    bnf_anthrop(i)= bnf_anthrop(i) + fcancmx(i,j)*bnfveg_anthrop(i,j)
+    bnf_natural(i)= bnf_natural(i) + fcancmx(i,j)*bnfveg_natural(i,j)
+    bnf(i)        = bnf(i)         + fcancmx(i,j)*bnfveg(i,j)
+
+71 continue
+70 continue
 
 
 end

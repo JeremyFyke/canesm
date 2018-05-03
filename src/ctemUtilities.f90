@@ -487,7 +487,6 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:)     :: dayl_maxrow
     real, pointer, dimension(:,:)   :: sdeprot    !<Depth to bedrock in the soil profile
     real, pointer, dimension(:)     :: RADJROW    !< Latitude of grid cell (positive north of equator) [rad]
-!    real, pointer, dimension(:,:)   :: bnfrow
 
     ipeatlandrow      => vrot%ipeatland
     co2i1cgrow        => vrot%co2i1cg
@@ -557,7 +556,6 @@ subroutine ctemInit(nltest,nmtest)
     litrmsmossrow     => vrot%litrmsmoss
     Cmossmasrow       => vrot%Cmossmas
     dayl_maxrow       => vrot%dayl_max
-!    bnfrow            => vrot%bnf
     sdeprot           => class_rot%sdeprot
     RADJROW           => class_rot%RADJROW
 
@@ -607,7 +605,6 @@ subroutine ctemInit(nltest,nmtest)
     lygleafmasmaxrow(:,:,:)=0.0
     lystemmassmaxrow(:,:,:)=0.0
     lyrootmassmaxrow(:,:,:)=0.0
-!    bnfrow(:,:)       =0.0
 
     do 115 i = 1,nltest
         do 115 m = 1,nmtest
