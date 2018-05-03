@@ -45,7 +45,7 @@ cat > Execute_Script <<'end_of_script'
 
   physical_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_physical_rtd.nc"  
   ice_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_ice_rtd.nc"        
-  carnom_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_carbon_rtd.nc"     
+  carbon_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_nemo_carbon_rtd.nc"     
   if [ $year -gt ${year_rtdiag_start} ] ; then
       access nemo_physical_rtd.nc $physical_rtdfile1 nocp=off ; chmod +w nemo_physical_rtd.nc
       access nemo_ice_rtd.nc $ice_rtdfile1 nocp=off ; chmod +w nemo_ice_rtd.nc
@@ -141,11 +141,12 @@ cat > Execute_Script <<'end_of_script'
 #   Move RTD files for stasing back to Victoria
     rtd_staging nemo_physical_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_physical_rtd.nc
     rtd_staging nemo_ice_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_ice_rtd.nc
+    rtd_staging nemo_carbon_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_carbon_rtd.nc
 
   # Save new RTD files.
     save nemo_physical_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_physical_rtd.nc
     save nemo_ice_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_ice_rtd.nc
-    # save nemo_carbon_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_carbon_rtd.nc
+    save nemo_carbon_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_nemo_carbon_rtd.nc
 
 # ************************************ delete older rtd files
     if [ "$keep_old_rtdiag" != "on" ] ; then 

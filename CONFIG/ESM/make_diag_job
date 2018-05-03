@@ -15,8 +15,20 @@ runid=runid
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2652
-stop=2652
+start=2752
+stop=2752
+
+# with_rtd = 1 means include creation of AGCM run-time diagnostic
+# with_rtd = anything else means do not include AGCM run-time diangostic
+with_rtd=1
+year_rtdiag_start=2752 # set this to the first year of the simulation !!!
+
+# with_diag = 0 means include creation of AGCM diagnostic
+# with_daig = anything else means do not include AGCM diangostic
+with_diag=0
+
+# The chunk_size in months (must correspond to an integer number of years)
+chunk_size=12
 
 # with_gethist = 1 means get history files from backend
 # with_gethist = anything else means do not get history files
@@ -34,15 +46,13 @@ with_delhistFE=0
 # with_gcmpak = anything else means do not repack history files
 with_gcmpak=1
 
-# with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diangostic
-with_rtd=1
-year_rtdiag_start=2652 # set this to the first year of the simulation !!!
-
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
 with_rtd_cpl=1
 coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+
+# with_rbld_nemo=1 means to rebuild the nemo tiles
+with_rbld_nemo=1
 
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
@@ -51,23 +61,19 @@ nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
 nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
-# with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
-with_diag=1
-
 # with_time_series = 1 means include creation of time series files
 # with_time_series = anything else means do not include time series
 with_time_series=0
 
-# with_pool = 1 means include pooling of diagnsotic files
+# with_pool = 1 means include pooling of diagnostic files
 # with_pool = anything else means do not include pooling
 with_pool=0
 
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=12
-
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
+
+# total number of NEMO tiles
+nemo_jpnij=108
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -198,32 +204,27 @@ process_date_param start
 # Create variables stop_year, stop_mon and stop_time using info in stop
 process_date_param stop
 
-samerun=off
-initsp=on
 # noprint must be off to avoid the "mail blitz" problem encountered when
 # running batch jobs inside the science network
 # To avoid this problem, the actual job submission (done after this script runs)
 # must also have "log" on the rsub command line
 noprint=on
-# degug = on means keep the temporary execution directory after the program finishes
+# debug = on means keep the temporary execution directory after the program finishes
 debug=off
 
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
 stamp=`date "+%j%H%M%S"$$`
+diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=off
-  cfsuser=$(whoami)
-  nolist=off
   noprint=$noprint
   debug=$debug
-  crawork=${runid}_diagjob_$$
+  crawork=${runid}_${diagjob_sfx}
 
   gcmtime=10800
   memory1=10000mb
@@ -251,7 +252,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc mesh_mask.nc nemors.tar+12'
+  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t nemors'
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -261,7 +262,7 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc mesh_mask.nc nemors.tar'
+  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod mesh_mask nemors 1m_ptrc_t 1m_diad_t'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
@@ -277,6 +278,8 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  nemo_jpnij=$nemo_jpnij
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
@@ -477,6 +480,13 @@ else
   RTDIAG_NEMO=''
 fi
 
+if [ $with_rbld_nemo -eq 1 ]; then
+  RBLD_NEMO="basefile_nemo_rbld:m"
+  echo "Doing REBUILD of NEMO tiles"
+else
+  RBLD_NEMO=''
+fi
+
 if [ $with_rtd_cpl -eq 1 ]; then
   RTDIAG_CPL="basefile_rtd_coupler:12m"
   echo "Doing Coupler RTD"
@@ -510,7 +520,7 @@ fi
 DELDIAG=''
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

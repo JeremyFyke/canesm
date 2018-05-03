@@ -9,78 +9,30 @@
 
 #  * ........................... Parmsub Parameters ............................
 
- if [ 1 -eq 2 ]; then
-   #=#=#=#=# Use when the AGCM is coupled with NEMO via CanCPL
-   # NOTE: use_NEMO must be defined in the CPP_I section
-   use_nemo=on
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nemo_jpni=12
-   nemo_jpnj=9
-   nnode_o=108
-   nproc_c=1
-   nnode_c=1
- elif [ 1 -eq 1 ]; then
-   #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nnode_o=0
-   nproc_c=1
-   nnode_c=1
- else
-   #=#=#=#=# Use when the AGCM is coupled with CanOM
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
+ runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
+ RUNID=CTEST5;
+ username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
 
-   nproc_a=4
-   nnode_a=16
-   nproc_o=32
-   nnode_o=1
-   nproc_c=1
-   if [ 1 -eq 1 ]; then
-     # These values of nnode_c and geometry are required to run with the new coupler
-     nnode_c=1
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16,17)}'
+ modver=gcm18
+ gcmparm=gcmparm ; stime=900 ; memory1=1000mb
+ lopgm=lopgm; oldiag=diag4;
 
-     # use_cancpl = on means couple via CanCPL
-     # NOTE: The preprocessor token use_cancpl must be defined in the CPP_I section
-     use_cancpl=on
+ # NOTE: use_NEMO must not be defined in the CPP_I section
+ use_nemo=off
+ use_cancpl=on
 
-   else
-     # These values for nnode_c and geometry are required to run with old coupler
-     nnode_c=0
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16)}'
+ gcm_inpfls_extra=gcm_inpfls_extra
 
-     # use_cancpl = off means use the old coupler
-     # NOTE: The preprocessor token use_cancpl must not be defined in the CPP_I section
-     use_cancpl=off
-   fi
- fi
+#  * ............................ Condef Parameters ............................
 
-#  # 2-node configuration (AGCM: 2 nodes, CPL - 1 node shared with AGCM)
-#  phys_node=2
-#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp3=''
+ samerun=off
+ openmp=on
+ coupled=on
 
- # 3-node configuration (AGCM: 3 nodes, CPL - 1 node shared with AGCM)
- phys_node=3
- cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=' '
- cmd_runp3=' '
-
- # Number of MPI tasks
- nnodex=33
- # Number of OpenMP threads per MPI task
- #nprocx=1
- # Number of physical nodes to map the job to
- phys_nodex=3
+ fullmodsub=on
+ script=off
+ noprint=on
+ nextjob=on
 
  runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
  RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
@@ -99,6 +51,23 @@
 
  modver=gcm18
  lopgm=lopgm; oldiag=diag4; gcmparm=gcmparm
+
+ # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
+ phys_node=3
+ nproc_a=2
+ nnode_a=32
+ nproc_o=1
+ nnode_o=0
+ nproc_c=1
+ nnode_c=1
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+ cmd_runp2=' '
+ cmd_runp3=' '
+
+ # Number of MPI tasks
+ nnodex=33
+ # Number of physical nodes to map the job to
+ phys_nodex=3
 
  isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
@@ -451,7 +420,6 @@ couplermod="00000";
 # target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
-# target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
   target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
@@ -583,7 +551,7 @@ cpp1   ---- Set the saving of results for extra PLA output.
 #undef x09
 
 #undef timers
-#undef parallel_io
+#define parallel_io
 
 cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96v5
@@ -1103,6 +1071,10 @@ end_of_cpp_i
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
 
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=off
+
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
  nemo_cmoc=off
@@ -1132,7 +1104,7 @@ end_of_cpp_i
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'
@@ -1191,7 +1163,7 @@ end_of_cpp_i
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
