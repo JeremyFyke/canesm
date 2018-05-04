@@ -49,9 +49,6 @@
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- modver=gcm18
- lopgm=lopgm; oldiag=diag4; gcmparm=gcmparm
-
  # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
  phys_node=3
  nproc_a=2
@@ -95,7 +92,6 @@
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
 #/ Set variable here again so it is usable in gcmjcl.dk
-# coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
  coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
  coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
  coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
@@ -717,6 +713,7 @@ end_of_cpp_i
 
 # -----------------------------------------------------------
 
+
 #  * .................... Begin Critical Parameters ...........................
 ##PARC
 
@@ -1187,7 +1184,6 @@ end_of_cpp_i
 
  nextjob=on
  samerun=off
- parallel_io=off
  parc_check=off
  float1=on
  initsp=off
@@ -1196,9 +1192,9 @@ end_of_cpp_i
  slab=off
  flake=off
  coupled=on
+ parallel_io=on # on, write model output in separate files for each task
  noprint=on
  nolist=off
- script=off
  acctcom=on
  xmu=off
  pakjob=off
@@ -1208,8 +1204,6 @@ end_of_cpp_i
  f90mod=on
  plaforce=off
  keeprs=off
-
- rundiag=on # on to submit diagnostic job from gcmrun.dk
 
 #  * ............................. Deck Definition .............................
 
