@@ -9,9 +9,9 @@
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
- RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
+ runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
+ RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
+ username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="_${runid}";
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
@@ -23,21 +23,6 @@
 
  gcm_inpfls_extra=gcm_inpfls_extra
 
-#  * ............................ Condef Parameters ............................
-
- samerun=off
- openmp=on
- coupled=on
-
- fullmodsub=on
- script=off
- noprint=on
- nextjob=on
-
- runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
- RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="_${runid}";
- 
  year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
  months=1; kfinal="0000000000";
  model=${prefix}_${year}_m${mon}_;
