@@ -9,9 +9,9 @@
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
- RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
+ runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
+ RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
+ username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
