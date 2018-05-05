@@ -19,6 +19,7 @@ debug=off  # =on means keep the temporary execution directory after the program 
 noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
 float1=on  # =on means to run AGCM in 32-bit
+parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
 
 gcmtime=7200 # AGCM run time
 
@@ -113,6 +114,7 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   keeprs=$keeprs
   float1=$float1
+  parallel_io=$parallel_io
   debug=$debug
   crawork=${runid}_${modljob_sfx}
   gcmtime=$gcmtime

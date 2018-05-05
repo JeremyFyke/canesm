@@ -11,7 +11,7 @@
 
  runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
  RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
+ username=acrnrml; user=LAZARE; nqsprfx="${prefix}"; nqsext="_${runid}";
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
