@@ -7,7 +7,7 @@ set -a
  runid="runid"; year="yyyy"; mon="mm";uxxx="mc"; crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}_";
 
- username="username"; user="USER"; nqsprfx="gcmpak_${runid}"; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
  lopgm="lopgm"; stime="3600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................

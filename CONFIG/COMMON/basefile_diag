@@ -11,7 +11,7 @@ set -a
  model1="mc_${runid}_${year}_m${mon}_";
  flabel="dc_${runid}_${year}_m${mon}_";
 
- username="username"; user="USER"; nqsprfx="diag_${runid}"; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
  dtime="3600"; gptime="3600"; stime="3600";
  memory1="4096mb"; memory2="4096mb"; memory3="4096mb";
 
