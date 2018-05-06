@@ -3,7 +3,9 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=runid
-months=12
+months=12 # number of months to run in a single job submission
+#months_run=1 # number of months to save in model files: =1 save monthly model files
+months_chunk=$months # number of months to save in model files: =$months save all months in a single file
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
@@ -108,6 +110,7 @@ cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
+  months_run=$months_run
   noprint=$noprint
   keeprs=$keeprs
   float1=$float1
