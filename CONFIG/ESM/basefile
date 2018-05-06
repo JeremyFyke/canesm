@@ -47,9 +47,9 @@
  cmd_runp3=' '
 
  # Number of MPI tasks
- nnodex=33
+ nnodex=141
  # Number of physical nodes to map the job to
- phys_nodex=3
+ phys_nodex=$phys_node
 
  isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
