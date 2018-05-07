@@ -15,6 +15,7 @@ set -a
  nextjob=on
  noprint=on
  float1=on
+ parallel_io=on
 
 #  * ............................. Deck Definition .............................
 
