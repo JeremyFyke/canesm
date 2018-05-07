@@ -4,8 +4,8 @@
 
 runid=runid
 months=12 # number of months to run in a single job submission
-months_run=1 # number of months to save in model files: =1 save monthly model files
-#months_run=$months # number of months to save in model files: =$months save all months in a single file
+months_run=1 # number of months to run in a single execution: =1 execute for each month
+#months_run=$months # number of months to run in single execution: =$months execute once for all all months
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
