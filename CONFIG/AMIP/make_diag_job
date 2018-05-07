@@ -49,7 +49,7 @@ with_gcmpak=1
 # with_rtd_cpl = 0 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
 with_rtd_cpl=1
-coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+coupler_rtd_exe=cpl_rtd_v-473b09dc-parallel_ppp.exe
 
 # with_rbld_nemo=1 means to rebuild the nemo tiles
 with_rbld_nemo=0
@@ -57,8 +57,8 @@ with_rbld_nemo=0
 # with_rtd_nemo = 0 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=0
-nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
-nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
+nemo_physical_rtd_exe=nemo_physical_rtd_v-cf2456f_ppp.exe
+nemo_ice_rtd_exe=nemo_ice_rtd_v-cf2456f_ppp.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
 # with_time_series = 1 means include creation of time series files
