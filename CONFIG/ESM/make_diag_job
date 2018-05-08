@@ -75,10 +75,17 @@ months=1
 # number of months to run in a single execution:
 # =1 execute for each month
 # =12 execute once for all 12 months
-months_run=1 
+months_run=1
 
 # months for restart files
 months_rs=`expr 13 - $months_run`
+
+# months for GCM files
+if [ $months_run -eq 1 ] ; then
+  months_gcm=""
+else
+  months_gcm=`expr 13 - $months_run`
+fi
 
 # total number of NEMO tiles
 nemo_jpnij=108
@@ -469,7 +476,7 @@ DUMPDIAG=''
 # Repack AGCM history files.
 if [ $with_gcmpak -eq 1 ]; then
   [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
-  GCMPAK="basefile_gcmpak:${months_run}m"
+  GCMPAK="basefile_gcmpak:${months_gcm}m"
 else
   GCMPAK=''
 fi
