@@ -30,7 +30,7 @@ fout=make_diag_job_${runid}_${year}
 cat $finp | sed \
  -e "s/^start\=[0-9]\+/start\=$year/" \
  -e "s/^stop\=[0-9]\+/stop\=$year/" \
- -e "s/^months_run\=[0-9]\+/months_run\=$months_run/" \
+ -e "s/^months_run_gcm\=[0-9]\+/months_run_gcm\=$months_run/" \
  -e "s/^year_rtdiag_start\=[0-9]\+/year_rtdiag_start\=$year_rtdiag_start/" \
  -e "s/^nemo_jpnij\=[0-9]\+/nemo_jpnij\=$nemo_jpnij/" \
  -e "s/crawork\=.\+/crawork\=${runid}_diagjob/" \
