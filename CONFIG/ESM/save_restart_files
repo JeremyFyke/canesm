@@ -36,7 +36,7 @@ access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${dat
 access x mc_${runid_in_c}-cmoc_${date_in_c}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
 
 # extract PARM/PARC from model job
-xtrct_parmc $MODEL_JOB
+xtrct_parmc $curdir/$MODEL_JOB
 cat PARM PARC > PARMC
 save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
