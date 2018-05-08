@@ -72,6 +72,14 @@ with_pool=0
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
 
+# number of months to run in a single execution:
+# =1 execute for each month
+# =12 execute once for all 12 months
+months_run=1 
+
+# months for restart files
+months_rs=`expr 13 - $months_run`
+
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
 # Internal definitions
@@ -219,6 +227,7 @@ cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
+  months_run=$months_run
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
@@ -249,7 +258,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs_nmf+12 ts_nmf+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12'
+  xc2ppp_suffix_list="gcm inv par otm rs_nmf+${months_rs} ts_nmf+${months_rs} an+${months_rs} ab+${months_rs}  cplhist.nc cplrs+${months_rs} cpl.exe+${months_rs}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -455,7 +464,7 @@ DUMPDIAG=''
 # Repack AGCM history files.
 if [ $with_gcmpak -eq 1 ]; then
   [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
-  GCMPAK="basefile_gcmpak:m"
+  GCMPAK="basefile_gcmpak:${months_run}m"
 else
   GCMPAK=''
 fi

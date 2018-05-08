@@ -7,11 +7,12 @@
  set -a
  . betapath2   # sets path for beta test version of new diagnostics package
 
+### parmsub ###
+
 #  * ........................... Parmsub Parameters ............................
 
  runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
  RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
@@ -28,6 +29,8 @@
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
  job="$runid"; run="${RUNID}_${year}_M${mon}";
+
+ username="acrnxxx"; user="XXX"; nqsprfx='${model}'; nqsext="_${runid}";
 
  initime=1801;  initmem="15000mb";
  gcmtime=18000; gcmmem="15000mb";
@@ -964,6 +967,8 @@ end_of_cpp_i
 
 #  * ...................... End Critical Parameters ...........................
 
+###
+
  # --- CanCPL coupler related parameters ---
  use_cancpl=$use_cancpl
  cancpl_ver=''
@@ -1165,6 +1170,8 @@ end_of_cpp_i
 
  gcm_inpfls_extra=gcm_inpfls_extra
 
+### condef ###
+
 #  * ............................ Condef Parameters ............................
 
  nextjob=on
@@ -1189,6 +1196,8 @@ end_of_cpp_i
  f90mod=on
  plaforce=off
  keeprs=off
+
+###
 
 #  * ............................. Deck Definition .............................
 

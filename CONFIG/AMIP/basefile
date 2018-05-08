@@ -7,11 +7,12 @@
  set -a
  . betapath2   # sets path for beta test version of new diagnostics package
 
+### parmsub ###
+
 #  * ........................... Parmsub Parameters ............................
 
  runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
  RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
@@ -28,6 +29,8 @@
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
  job="$runid"; run="${RUNID}_${year}_M${mon}";
+
+ username="acrnxxx"; user="XXX"; nqsprfx='${model}'; nqsext="_${runid}";
 
  initime=3601;  initmem="25000mb";
  gcmtime=18000; gcmmem="15000mb";

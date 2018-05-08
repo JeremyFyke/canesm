@@ -1,6 +1,15 @@
 #!/bin/sh
 set -e
 
+MODEL_JOB=$1
+
+if [ -z "$MODEL_JOB" ]; then
+  echo "You must define MODEL_JOB in the compile script, or pass the
+  job name as the first command line argument.
+  The job file is needed to create PARM/PARC file."
+  exit 1
+fi
+
 runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
 
@@ -20,19 +29,16 @@ mkdir -p $tmpdir
 cd $tmpdir
 
 access x mc_${runid_in_a}_${date_in_a}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
-
-access x mc_${runid_in_a}_${date_in_a}_rs
-rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
-save y mc_${runid_out}_${date_out}_rs
-
-# extract PARM/PARC from RS file for now. In future it will be extracted from the model string
-echo "C*SELECT.  STEP         0 999999999    1         0    0 NAME PARM PARC" | ccc select x parm parc
-cat parm parc > parmc
-save parmc mc_${runid_out}_${date_out}_par
-release x y parmc
-
+access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
+                                                    save y mc_${runid_out}_${date_out}_rs         ; release x y
 access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
+
+# extract PARM/PARC from model job
+xtrct_parmc $MODEL_JOB
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
 
 # clean up temp dir
 cd $curdir
