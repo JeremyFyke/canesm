@@ -504,7 +504,7 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-  RBLD_NEMO="basefile_nemo_rbld:m"
+  RBLD_NEMO="basefile_nemo_rbld:${months_pack}"
   echo "Doing REBUILD of NEMO tiles"
 else
   RBLD_NEMO=''
