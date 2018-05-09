@@ -416,7 +416,7 @@ couplermod="00000";
 # To turn carbon on/off def/undef biogeochem and coupler_ctem
 # NOTE ######################################################
 
-cat >&2 <<end_of_cpp_i
+cpp_i_start='
 ##CPP_I_START
 
 cpp1   ---- Various model run-time parameters converted from update
@@ -697,7 +697,7 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 #define use_canam_32bit
 
 ##CPP_I_END
-end_of_cpp_i
+'
 
 # -----------------------------------------------------------
 

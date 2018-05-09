@@ -5,7 +5,7 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid="runid"; year="yyyy"; mon="mm";uxxx="mc"; months_run_gcm="mm"; 
- kfinal="0000000000";delt="    900.0"
+ delt="    900.0";
  crawork="crawork";
 
  username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
