@@ -81,10 +81,17 @@ months_run_gcm=12
 months_rs=`expr 13 - $months_run_gcm`
 
 # months for GCM files
-if [ $months_run -eq 1 ] ; then
+if [ $months_run_gcm -eq 1 ] ; then
   months_gcm=""
 else
   months_gcm=`expr 13 - $months_run_gcm`
+fi
+
+# frequency for GCMPAK
+if [ $months_run_gcm -eq 1 ] ; then
+  months_pack="m"
+else
+  months_pack="a"
 fi
 
 # total number of NEMO tiles
@@ -476,7 +483,7 @@ DUMPDIAG=''
 # Repack AGCM history files.
 if [ $with_gcmpak -eq 1 ]; then
   [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
-  GCMPAK="basefile_gcmpak:${months_gcm}m"
+  GCMPAK="basefile_gcmpak:${months_pack}"
 else
   GCMPAK=''
 fi
