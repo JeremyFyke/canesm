@@ -1197,12 +1197,6 @@ end_of_cpp_i
  plaforce=off
  keeprs=off
 
-### update script ###
-
-### update model ###
-
-### update sub ###
-
 #  * ............................. Deck Definition .............................
 
 . gcmrun.dk
