@@ -98,6 +98,9 @@ else
   months_pack="a"
 fi
 
+# float1=on  for 32-bit AGCM, float1=off for 64-bit AGCM
+float1=on
+
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
 # Internal definitions
@@ -302,6 +305,8 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  float1=$float1
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe

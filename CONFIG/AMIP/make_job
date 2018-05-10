@@ -23,7 +23,7 @@ keeprs=on  # =on means to save restart files every month
 float1=on  # =on means to run AGCM in 32-bit
 parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
 
-gcmtime=5400 # AGCM run time
+gcmtime=4800 # AGCM run time
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.

@@ -98,6 +98,9 @@ else
   months_pack="a"
 fi
 
+# float1=on  for 32-bit AGCM, float1=off for 64-bit AGCM
+float1=on
+
 # total number of NEMO tiles
 nemo_jpnij=108
 
@@ -305,6 +308,8 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  float1=$float1
 
   nemo_jpnij=$nemo_jpnij
 
