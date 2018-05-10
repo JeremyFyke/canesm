@@ -22,6 +22,15 @@ fi
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
 
+# Determine float1 value
+eval `grep "^ *float1=" $MODEL_JOB | head -1`
+if [ "$float1" = "on" ] ; then
+  flag32bit="b"
+else
+  flag32bit=""
+fi
+echo float1=$float1 flag32bit=$flag32bit
+
 # *** COMPILATION ***
 #
 # The order IS important. Diagnostics MUST be compiled first.
@@ -37,7 +46,7 @@ echo "Compiling CanDIAG - DONE!"
 
 # 2. Compile CanAM (with saving executable)
 echo "Compiling CanAM..."
-compile-canesm -as $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
+compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
 echo "Compiling CanCPL..."
