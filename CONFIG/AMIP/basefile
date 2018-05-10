@@ -416,7 +416,7 @@ couplermod="00000";
 # To turn carbon on/off def/undef biogeochem and coupler_ctem
 # NOTE ######################################################
 
-cpp_i_start='
+cat >&2 <<end_of_cpp_i
 ##CPP_I_START
 
 cpp1   ---- Various model run-time parameters converted from update
@@ -697,7 +697,7 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 cpp#undef use_canam_32bit
 
 ##CPP_I_END
-'
+end_of_cpp_i
 
 # -----------------------------------------------------------
 
@@ -1197,7 +1197,11 @@ cpp#undef use_canam_32bit
  plaforce=off
  keeprs=off
 
-###
+### update script ###
+
+### update model ###
+
+### update sub ###
 
 #  * ............................. Deck Definition .............................
 
