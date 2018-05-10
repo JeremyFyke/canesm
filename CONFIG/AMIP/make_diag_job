@@ -81,14 +81,14 @@ months_run_gcm=12
 if [ $months_run_gcm -eq 1 ] ; then
   months_rs="+12"
 else
-  months_rs="+`expr 13 - $months_run_gcm`"
+  months_rs="+1"
 fi
 
 # months for GCM files
 if [ $months_run_gcm -eq 1 ] ; then
   months_gcm=""
 else
-  months_gcm="+`expr 13 - $months_run_gcm`"
+  months_gcm="+1"
 fi
 
 # frequency for GCMPAK
