@@ -78,13 +78,17 @@ months=1
 months_run_gcm=12
 
 # months for restart files
-months_rs=`expr 13 - $months_run_gcm`
+if [ $months_run_gcm -eq 1 ] ; then
+  months_rs="+12"
+else
+  months_rs="+`expr 13 - $months_run_gcm`"
+fi
 
 # months for GCM files
 if [ $months_run_gcm -eq 1 ] ; then
   months_gcm=""
 else
-  months_gcm=`expr 13 - $months_run_gcm`
+  months_gcm="+`expr 13 - $months_run_gcm`"
 fi
 
 # frequency for GCMPAK
@@ -272,7 +276,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list="gcm+${months_gcm} inv+${months_gcm} par+${months_gcm} otm+${months_gcm} rs_nmf+${months_rs} ts_nmf+${months_rs} an+${months_rs} ab+${months_rs}  cplhist.nc+${months_gcm} cplrs+${months_rs} cpl.exe+${months_rs}"
+  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_gcm} otm${months_gcm} rs_nmf${months_rs} ts_nmf${months_rs} an${months_rs} ab${months_rs}  cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -499,7 +503,7 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-  RBLD_NEMO="basefile_nemo_rbld:m"
+  RBLD_NEMO="basefile_nemo_rbld:${months_pack}"
   echo "Doing REBUILD of NEMO tiles"
 else
   RBLD_NEMO=''
