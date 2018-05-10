@@ -694,7 +694,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
 
 cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
-cpp1#undef use_canam_32bit
+#define use_canam_32bit
 
 ##CPP_I_END
 end_of_cpp_i
@@ -1177,7 +1177,7 @@ end_of_cpp_i
  nextjob=on
  samerun=off
  parc_check=off
- float1=off
+ float1=on
  initsp=off
  myrssti=off
  openmp=on

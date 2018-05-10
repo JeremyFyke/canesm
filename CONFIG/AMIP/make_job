@@ -20,7 +20,7 @@ year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 debug=off  # =on means keep the temporary execution directory after the program finishes
 noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
-float1=off # =on means to run AGCM in 32-bit
+float1=on # =on means to run AGCM in 32-bit
 parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
 
 gcmtime=10800 # AGCM run time
