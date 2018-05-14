@@ -1882,7 +1882,7 @@ contains
 
         use class_statevars, only : class_rot
         use ctem_statevars,  only : vrot, c_switch !,resetdaily, ctem_grd ctem_tile,
-        use ctem_params,     only : icc,ignd,nmos,iccp1,wtCH4,seed
+        use ctem_params,     only : icc,ignd,nmos,iccp1,wtCH4,seed,pftlist
         use outputManager,   only : writeOutput1D,refyr
 
         implicit none
@@ -2020,8 +2020,6 @@ contains
         real, pointer, dimension(:,:)   :: bnf_anthroprow
         real, pointer, dimension(:,:)   :: bnf_naturalrow
         real, pointer, dimension(:,:,:) :: bnfvegrow
-        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
-        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         ! local vars
         real, allocatable, dimension(:) :: gpp_g           !<
@@ -2144,6 +2142,8 @@ contains
         real :: barefrac
         real :: sumfare
         real, dimension(1) :: timeStamp
+        character(8) :: pftkind
+
 
         ! point pointers
 
@@ -2265,8 +2265,6 @@ contains
         bnf_anthroprow    => vrot%bnf_anthrop
         bnf_naturalrow    => vrot%bnf_natural
         bnfvegrow         => vrot%bnfveg
-        bnfveg_anthroprow => vrot%bnfveg_anthrop
-        bnfveg_naturalrow => vrot%bnfveg_natural
 
         ! Allocate the grid average and tile average structures
         allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
@@ -2447,19 +2445,31 @@ contains
                     soilcmas_t(i,m)    = soilcmas_t(i,m)    + soilcmasrow(i,m,j)  *fcancmxrow(i,m,j)
                     emit_co2_t(i,m)    = emit_co2_t(i,m)    + emit_co2row(i,m,j)  *fcancmxrow(i,m,j)
                     smfuncveg_t(i,m)   = smfuncveg_t(i,m)   + smfuncvegrow(i,m,j) *fcancmxrow(i,m,j)
-                    bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,j)        *fcancmxrow(i,m,j)
-                    bnf_anthrop_t(i,m) = bnf_anthrop_t(i,m) + bnfveg_anthroprow(i,m,j)*fcancmxrow(i,m,j)
-                    bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfveg_naturalrow(i,m,j)*fcancmxrow(i,m,j)
 
+                    bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                     
+                    pftkind = pftlist(j)
+                    if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
+                       bnf_anthrop_t(i,m) = bnf_anthrop_t(i,m) + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                  
+                    else                                                                                             
+                       bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                  
+                    endif  
 
                     do k=1,ignd
                         rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
                     enddo
                 enddo !icc
 
+                !bnf_t(i,m)         = bnfrow(i,m)
+                !bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
+                !bnf_natural_t(i,m) = bnf_naturalrow(i,m)
+
+
                 !>Do the bare ground also:
                 litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,iccp1)*barefrac
                 soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,iccp1)*barefrac
+                bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,iccp1)*barefrac
+                bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfvegrow(i,m,iccp1)*barefrac
+
 
                 !>Calculation of grid averaged variables
 
@@ -2572,6 +2582,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_g' ,timeStamp,'bnf_anthrop', [bnf_anthrop_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_g' ,timeStamp,'bnf_natural', [bnf_natural_g(i)])
 
+
         if (doperpftoutput) then
 !           do m=1,nmtest
             if (nmtest > 1) then
@@ -2595,8 +2606,6 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_d',timeStamp,'realloc_sr2l',[re_alloc_sr2lrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d',timeStamp,'bnf',[bnfvegrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d',timeStamp,'bnf_anthrop',[bnfveg_anthroprow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d',timeStamp,'bnf_natural',[bnfveg_naturalrow(i,m,:)])
             endif
 !           enddo 
         end if
@@ -2662,7 +2671,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                     resetmonthend,ctem_mo
-        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed
+        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed,pftlist
         use outputManager,   only : writeOutput1D,refyr
 
         implicit none
@@ -2867,9 +2876,10 @@ contains
         real, pointer, dimension(:,:,:) :: humiftrsvegrow
         real, pointer, dimension(:,:)   :: uvaccrow_m
         real, pointer, dimension(:,:)   :: vvaccrow_m
+        real, pointer, dimension(:,:)   :: bnfrow
+        real, pointer, dimension(:,:)   :: bnf_anthroprow
+        real, pointer, dimension(:,:)   :: bnf_naturalrow
         real, pointer, dimension(:,:,:) :: bnfvegrow
-        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
-        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         real, pointer, dimension(:) :: laimaxg_mo_g
         real, pointer, dimension(:) :: gleafmas_mo_g
@@ -2941,6 +2951,8 @@ contains
         integer :: imonth
         real, dimension(1) :: timeStamp
         real, dimension(icc) :: pftExist
+        character(8) :: pftkind
+
 
         ! point pointers
 
@@ -3133,9 +3145,10 @@ contains
         vvaccrow_m        => vrot%vvaccrow_m
         litrfallvegrow    => vrot%litrfallveg
         humiftrsvegrow    => vrot%humiftrsveg
+        bnfrow            => vrot%bnf
+        bnf_anthroprow    => vrot%bnf_anthrop
+        bnf_naturalrow    => vrot%bnf_natural
         bnfvegrow         => vrot%bnfveg
-        bnfveg_anthroprow => vrot%bnfveg_anthrop
-        bnfveg_naturalrow => vrot%bnfveg_natural
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
         gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
@@ -3244,9 +3257,14 @@ contains
                 smfuncveg_mo(i,m,j)= smfuncveg_mo(i,m,j)+ smfuncvegrow(i,m,j)
                 litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
-                bnf_mo(i,m,j)        = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
-                bnf_anthrop_mo(i,m,j)= bnf_anthrop_mo(i,m,j) + bnfveg_anthroprow(i,m,j)
-                bnf_natural_mo(i,m,j)= bnf_natural_mo(i,m,j) + bnfveg_naturalrow(i,m,j)
+                
+                bnf_mo(i,m,j)      = bnf_mo(i,m,j)      + bnfvegrow(i,m,j)
+                pftkind = pftlist(j)
+                if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
+                    bnf_anthrop_mo(i,m,j) = bnf_anthrop_mo(i,m,j) + bnfvegrow(i,m,j)
+                else
+                    bnf_natural_mo(i,m,j) = bnf_natural_mo(i,m,j) + bnfvegrow(i,m,j)
+                endif
 
             end do !j
 
@@ -3256,6 +3274,9 @@ contains
             hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1)+hetroresvegrow(i,m,iccp1)
             litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)+litresvegrow(i,m,iccp1)
             soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) +soilcresvegrow(i,m,iccp1)
+
+            bnf_mo(i,m,iccp1)        = bnf_mo(i,m,iccp1)         + bnfvegrow(i,m,iccp1)
+            bnf_natural_mo(i,m,iccp1)= bnf_natural_mo(i,m,iccp1) + bnfvegrow(i,m,iccp1)
 
             !> Accumulate monthly outputs at the per tile level.
             luc_emc_mo_t(i,m)   = luc_emc_mo_t(i,m)+lucemcomrow(i,m)
@@ -3410,11 +3431,16 @@ contains
                         litrfall_mo_t(i,m)     = litrfall_mo_t(i,m)+ litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         barefrac               = barefrac- fcancmxrow(i,m,j)
-                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)        + bnf_mo(i,m,j)        *fcancmxrow(i,m,j)
-                        bnf_anthrop_mo_t(i,m)  = bnf_anthrop_mo_t(i,m)+ bnf_anthrop_mo(i,m,j)*fcancmxrow(i,m,j)
-                        bnf_natural_mo_t(i,m)  = bnf_natural_mo_t(i,m)+ bnf_natural_mo(i,m,j)*fcancmxrow(i,m,j)
+
+                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)         + bnf_mo(i,m,j)*fcancmxrow(i,m,j) 
+                        bnf_anthrop_mo_t(i,m)  = bnf_anthrop_mo_t(i,m) + bnf_anthrop_mo(i,m,j)*fcancmxrow(i,m,j)
+                        bnf_natural_mo_t(i,m)  = bnf_natural_mo_t(i,m) + bnf_natural_mo(i,m,j)*fcancmxrow(i,m,j)
 
                     end do !j
+
+                    !bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnfrow(i,m)
+                    !bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
+                    !bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
 
                     nep_mo_t(i,m)     = nep_mo_t(i,m)     + nep_mo(i,m,iccp1)        *barefrac
                     nbp_mo_t(i,m)     = nbp_mo_t(i,m)     + nbp_mo(i,m,iccp1)        *barefrac
@@ -3422,6 +3448,10 @@ contains
                     litres_mo_t(i,m)  = litres_mo_t(i,m)  + litres_mo(i,m,iccp1)     *barefrac
                     soilcres_mo_t(i,m)= soilcres_mo_t(i,m)+ soilcres_mo(i,m,iccp1)   *barefrac
                     humiftrs_mo_t(i,m)= humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,iccp1)*barefrac
+                    bnf_mo_t(i,m)        = bnf_mo_t(i,m)        + bnf_mo(i,m,iccp1)        *barefrac
+                    bnf_natural_mo_t(i,m)= bnf_natural_mo_t(i,m)+ bnf_natural_mo(i,m,iccp1)*barefrac
+
+
 
                     !> Find the monthly outputs at the per grid cell level from the outputs at the per tile level
                     npp_mo_g(i)          = npp_mo_g(i)          + npp_mo_t(i,m)     *FAREROT(i,m)
@@ -3472,6 +3502,7 @@ contains
                     bnf_natural_mo_g(i)  = bnf_natural_mo_g(i)+ bnf_natural_mo_t(i,m)*FAREROT(i,m)
 
     900             continue
+
 
                 imonth=nt
 
@@ -3581,8 +3612,6 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_mo' ,timeStamp,'fVegLitter',[litrfallveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo',timeStamp,'bnf',[bnf_mo(i,m,:)])
-                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo',timeStamp,'bnf_anthrop',[bnf_anthrop_mo(i,m,:)])
-                        call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo',timeStamp,'bnf_natural',[bnf_natural_mo(i,m,:)])
 
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo' ,timeStamp,'fFire',[emit_co2_mo(i,m,:)])
@@ -3667,7 +3696,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
                                     resetyearend
-        use ctem_params, only     : icc,iccp1,seed
+        use ctem_params, only     : icc,iccp1,seed,pftlist
         use outputManager, only   : writeOutput1D,refyr
 
         implicit none
@@ -3867,9 +3896,10 @@ contains
         real, pointer, dimension(:,:,:) :: fcancmxrow
         real, pointer, dimension(:,:,:) :: veghghtrow
         real, pointer, dimension(:,:)   :: peatdeprow
+        real, pointer, dimension(:,:)   :: bnfrow
+        real, pointer, dimension(:,:)   :: bnf_anthroprow
+        real, pointer, dimension(:,:)   :: bnf_naturalrow
         real, pointer, dimension(:,:,:) :: bnfvegrow
-        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
-        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -3939,6 +3969,7 @@ contains
         real    :: sumfare
         real, dimension(1)   :: timeStamp
         real, dimension(icc) :: pftExist
+        character(8) :: pftkind
 
         ! point pointers
 
@@ -4127,9 +4158,10 @@ contains
         fcancmxrow        => vrot%fcancmx
         veghghtrow        => vrot%veghght
         peatdeprow        => vrot%peatdep
+        bnfrow            => vrot%bnf
+        bnf_anthroprow    => vrot%bnf_anthrop
+        bnf_naturalrow    => vrot%bnf_natural
         bnfvegrow         => vrot%bnfveg
-        bnfveg_anthroprow => vrot%bnfveg_anthrop
-        bnfveg_naturalrow => vrot%bnfveg_natural
 
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
         gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
@@ -4238,9 +4270,14 @@ contains
                 litres_yr(i,m,j)   = litres_yr(i,m,j)   + litresvegrow(i,m,j)
                 soilcres_yr(i,m,j) = soilcres_yr(i,m,j) + soilcresvegrow(i,m,j)
                 burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
-                bnf_yr(i,m,j)        = bnf_yr(i,m,j)        + bnfvegrow(i,m,j)
-                bnf_anthrop_yr(i,m,j)= bnf_anthrop_yr(i,m,j)+ bnfveg_anthroprow(i,m,j)
-                bnf_natural_yr(i,m,j)= bnf_natural_yr(i,m,j)+ bnfveg_naturalrow(i,m,j)
+
+                bnf_yr(i,m,j)      = bnf_yr(i,m,j)      + bnfvegrow(i,m,j)
+                pftkind = pftlist(j)
+                if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
+                  bnf_anthrop_yr(i,m,j)= bnf_anthrop_yr(i,m,j)+ bnfvegrow(i,m,j)                                     
+                else                                                                                                 
+                  bnf_natural_yr(i,m,j)= bnf_natural_yr(i,m,j)+ bnfvegrow(i,m,j)                                     
+                endif  
 
     884         continue
 
@@ -4250,6 +4287,9 @@ contains
         soilcres_yr(i,m,iccp1)= soilcres_yr(i,m,iccp1)+ soilcresvegrow(i,m,iccp1)
         nep_yr(i,m,iccp1)     = nep_yr(i,m,iccp1) + nepvegrow(i,m,iccp1)
         nbp_yr(i,m,iccp1)     = nbp_yr(i,m,iccp1) + nbpvegrow(i,m,iccp1)
+
+        bnf_yr(i,m,iccp1)        = bnf_yr(i,m,iccp1)        + bnfvegrow(i,m,iccp1)
+        bnf_natural_yr(i,m,iccp1)= bnf_natural_yr(i,m,iccp1)+ bnfvegrow(i,m,iccp1)
 
         peatdep_yr_t(i,m)=peatdeprow(i,m)      !YW September 04, 2015
 
@@ -4353,14 +4393,19 @@ contains
                     soilcres_yr_t(i,m)  = soilcres_yr_t(i,m) + soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
                     burnfrac_yr_t(i,m)  = burnfrac_yr_t(i,m) + burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
                     veghght_yr_t(i,m)   = veghght_yr_t(i,m)  + veghght_yr(i,m,j)*fcancmxrow(i,m,j)
-                    bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,j)        *fcancmxrow(i,m,j)
-                    bnf_anthrop_yr_t(i,m)= bnf_anthrop_yr_t(i,m)+ bnf_anthrop_yr(i,m,j)*fcancmxrow(i,m,j)
-                    bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,j)*fcancmxrow(i,m,j)
-
                     barefrac=barefrac-fcancmxrow(i,m,j)
 
-                end do !j
+                    bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,j)        *fcancmxrow(i,m,j)
+                    bnf_anthrop_yr_t(i,m)= bnf_anthrop_yr_t(i,m)+ bnf_anthrop_yr(i,m,j)*fcancmxrow(i,m,j)
+                    bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,j)*fcancmxrow(i,m,j) 
 
+                end do !j
+                
+                !bnf_yr_t(i,m)         = bnf_yr_t(i,m)         + bnfrow(i,m)
+                !bnf_anthrop_yr_t(i,m) = bnf_anthrop_yr_t(i,m) + bnf_anthroprow(i,m)
+                !bnf_natural_yr_t(i,m) = bnf_natural_yr_t(i,m) + bnf_naturalrow(i,m)
+
+                !> Do the bare fraction too
                 litrmass_yr_t(i,m)= litrmass_yr_t(i,m)+ litrmass_yr(i,m,iccp1)*barefrac
                 soilcmas_yr_t(i,m)= soilcmas_yr_t(i,m)+ soilcmas_yr(i,m,iccp1)*barefrac
                 hetrores_yr_t(i,m)= hetrores_yr_t(i,m)+ hetrores_yr(i,m,iccp1)*barefrac
@@ -4369,6 +4414,8 @@ contains
                 nep_yr_t(i,m)     = nep_yr_t(i,m)     + nep_yr(i,m,iccp1)*barefrac
                 nbp_yr_t(i,m)     = nbp_yr_t(i,m)     + nbp_yr(i,m,iccp1)*barefrac
                 totcmass_yr_t(i,m)= totcmass_yr_t(i,m)+ (litrmass_yr(i,m,iccp1) + soilcmas_yr(i,m,iccp1))*barefrac
+                bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,iccp1)        *barefrac
+                bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,iccp1)*barefrac
 
                 !> Add values to the per gridcell vars
                 laimaxg_yr_g(i)   = laimaxg_yr_g(i)   + laimaxg_yr_t(i,m)*FAREROT(i,m)
@@ -4539,8 +4586,6 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[soilcres_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr',timeStamp,'bnf',[bnf_yr(i,m,:)])
-                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr',timeStamp,'bnf_anthrop',[bnf_anthrop_yr(i,m,:)])
-                    call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr',timeStamp,'bnf_natural',[bnf_natural_yr(i,m,:)])
 
                     if (dofire .or. lnduseon) then
 

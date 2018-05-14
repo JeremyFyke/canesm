@@ -53,7 +53,7 @@
      2      anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
-     6      bnfveg_anthropgat,bnf_naturalgat,bnfveg_naturalgat,
+     6      bnf_naturalgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -106,7 +106,7 @@ c
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
-     6      bnfveg_anthroprow,bnf_naturalrow,bnfveg_naturalrow)
+     6      bnf_naturalrow)
 !    7      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
@@ -204,9 +204,8 @@ c
      f      lucemcomgat(ilg),           lucltringat(ilg),
      g      lucsocingat(ilg),           nppveggat(ilg,icc),
      h      dstcemls3gat(ilg),          bnfgat(ilg), 
-     i      bnfveggat(ilg,icc),         bnf_anthropgat(ilg),
-     j      bnfveg_anthropgat(ilg,icc), bnf_naturalgat(ilg),
-     k      bnfveg_naturalgat(ilg,icc)
+     i      bnfveggat(ilg,iccp1),       bnf_anthropgat(ilg),
+     j      bnf_naturalgat(ilg)
 c
 c      fire emission variables
        real emit_co2gat(ilg,icc),  emit_cogat(ilg,icc), 
@@ -307,9 +306,8 @@ c
      f      lucemcomrow(nlat,nmos),          lucltrinrow(nlat,nmos),
      g      lucsocinrow(nlat,nmos),          nppvegrow(nlat,nmos,icc),
      h      dstcemls3row(nlat,nmos),         bnfrow(nlat,nmos),
-     i      bnfvegrow(nlat,nmos,icc),        bnf_anthroprow(nlat,nmos),
-     j      bnfveg_anthroprow(nlat,nmos,icc),bnf_naturalrow(nlat,nmos),
-     k      bnfveg_naturalrow(nlat,nmos,icc)
+     i      bnfvegrow(nlat,nmos,iccp1),      bnf_anthroprow(nlat,nmos),
+     j      bnf_naturalrow(nlat,nmos)
 c
 c     fire variables
       real emit_co2row(nlat,nmos,icc),  emit_corow(nlat,nmos,icc), 
@@ -533,8 +531,6 @@ c
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
           pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
           bnfveggat(k,l)        = bnfvegrow(ilmos(k),jlmos(k),l)
-          bnfveg_anthropgat(k,l)= bnfveg_anthroprow(ilmos(k),jlmos(k),l)
-          bnfveg_naturalgat(k,l)= bnfveg_naturalrow(ilmos(k),jlmos(k),l)
 
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)  

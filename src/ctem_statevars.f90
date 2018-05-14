@@ -280,9 +280,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: anveg        !<net photosynthesis rate for each pft
     real, allocatable, dimension(:,:,:) :: rmlveg       !<leaf maintenance resp. rate for each pft
 
-    real, allocatable, dimension(:,:,:) :: bnfveg_anthrop  !<anthropogenic biological nitrogen fixation for individual pfts(\f$g N/m^2s\f$)
-    real, allocatable, dimension(:,:,:) :: bnfveg_natural  !<natural biological nitrogen fixation for individual pfts (\f$g N/m^2s\f$) 
-    real, allocatable, dimension(:,:,:) :: bnfveg          !<total biological nitrogen fixation for individual pfts (\f$g N/m^2s\f$) 
+    real, allocatable, dimension(:,:,:) :: bnfveg       !<biological nitrogen fixation for individual pfts (\f$g N/m^2day\f$) 
 
 ! allocated with nlat,nmos:   
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
@@ -360,9 +358,9 @@ type veg_rot
     real, allocatable, dimension(:,:) :: peatdep
     real, allocatable, dimension(:,:) :: pdd
 
-    real, allocatable, dimension(:,:) :: bnf_anthrop   !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m^2s\f$)       
-    real, allocatable, dimension(:,:) :: bnf_natural   !<grid avg. natural biological nitrogen fixation (\f$g N/m^2s\f$)            
-    real, allocatable, dimension(:,:) :: bnf           !<grid avg. total biological nitrogen fixation (\f$g N/m^2s\f$)
+    real, allocatable, dimension(:,:) :: bnf_anthrop   !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)       
+    real, allocatable, dimension(:,:) :: bnf_natural   !<grid avg. natural biological nitrogen fixation (\f$g N/m^2day\f$)            
+    real, allocatable, dimension(:,:) :: bnf           !<grid avg. total biological nitrogen fixation (\f$g N/m^2day\f$)
 
 !allocated with nlat,nmos,ican:     
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
@@ -563,18 +561,16 @@ type veg_gat
                                                   !<all causes (mortality, turnover, and disturbance)
     real, allocatable, dimension(:) :: humiftrs   !<transfer of humidified litter from litter to soil c pool
 
-    real, allocatable, dimension(:) :: bnf_anthrop  !<anthropogenic bnf (\f$g N/m^2s\f$)       
-    real, allocatable, dimension(:) :: bnf_natural  !<natural bnf (\f$g N/m^2s\f$)            
-    real, allocatable, dimension(:) :: bnf          !<total bnf (\f$g N/m^2s\f$)
+    real, allocatable, dimension(:) :: bnf_anthrop  !<anthropogenic bnf (\f$g N/m^2day\f$)       
+    real, allocatable, dimension(:) :: bnf_natural  !<natural bnf (\f$g N/m^2day\f$)            
+    real, allocatable, dimension(:) :: bnf          !<total bnf (\f$g N/m^2day\f$)
 
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
                                                     !<OR net ecosystem productity for each pft
 
-    real, allocatable, dimension(:,:) :: bnfveg_anthrop  !<anthropogenic bnf for individual pfts(\f$g N/m^2s\f$)       
-    real, allocatable, dimension(:,:) :: bnfveg_natural  !<natural bnf for individual pfts (\f$g N/m^2s\f$)            
-    real, allocatable, dimension(:,:) :: bnfveg          !<total bnf for individual pfts (\f$g N/m^2s\f$)
+    real, allocatable, dimension(:,:) :: bnfveg     !<total bnf for individual pfts (\f$g N/m^2day\f$)
 
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
@@ -1273,9 +1269,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%lygleafmasmax(nlat,nmos,icc),&
          vrot%lystemmassmax(nlat,nmos,icc),&
          vrot%lyrootmassmax(nlat,nmos,icc),&
-         vrot%bnfveg(nlat,nmos,icc),&
-         vrot%bnfveg_anthrop(nlat,nmos,icc),&
-         vrot%bnfveg_natural(nlat,nmos,icc),&
+         vrot%bnfveg(nlat,nmos,iccp1),&
 
 ! allocated with nlat,nmos:   
          vrot%gavglai (nlat,nmos),&
@@ -1597,9 +1591,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%lygleafmasmax(ilg,icc),&
          vgat%lystemmassmax(ilg,icc),&
          vgat%lyrootmassmax(ilg,icc),&
-         vgat%bnfveg(ilg,icc),&
-         vgat%bnfveg_anthrop (ilg,icc),&
-         vgat%bnfveg_natural (ilg,icc),&
+         vgat%bnfveg(ilg,iccp1),&
 
 ! allocated with ilg, ican:
          vgat%zolnc (ilg,ican),&
@@ -1711,9 +1703,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%bterm_mo (nlat,nmos,icc),&
          ctem_mo%mterm_mo (nlat,nmos,icc),&
          ctem_mo%smfuncveg_mo (nlat,nmos,icc),&
-         ctem_mo%bnf_mo (nlat,nmos,icc),&
+         ctem_mo%bnf_mo (nlat,nmos,iccp1),&
          ctem_mo%bnf_anthrop_mo (nlat,nmos,icc),&
-         ctem_mo%bnf_natural_mo (nlat,nmos,icc),&
+         ctem_mo%bnf_natural_mo (nlat,nmos,iccp1),&
 
          ctem_grd_mo%laimaxg_mo_g (nlat),&
          ctem_grd_mo%gleafmas_mo_g (nlat),&
@@ -1887,9 +1879,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%burnfrac_yr (nlat,nmos,icc),&
          ctem_yr%smfuncveg_yr (nlat,nmos,icc),&
          ctem_yr%veghght_yr (nlat,nmos,icc),&
-         ctem_yr%bnf_yr (nlat,nmos,icc),&
+         ctem_yr%bnf_yr (nlat,nmos,iccp1),&
          ctem_yr%bnf_anthrop_yr (nlat,nmos,icc),&
-         ctem_yr%bnf_natural_yr (nlat,nmos,icc),&
+         ctem_yr%bnf_natural_yr (nlat,nmos,iccp1),&
 
          ctem_grd_yr%laimaxg_yr_g (nlat),&
          ctem_grd_yr%gleafmas_yr_g (nlat),&
@@ -2179,8 +2171,6 @@ integer :: j,k,l,m
             vrot%re_alloc_r2l(j,k,l)   = 0.0
             vrot%re_alloc_sr2l(j,k,l)  = 0.0
             vrot%bnfveg(j,k,l)         = 0.0
-            vrot%bnfveg_anthrop(j,k,l) = 0.0
-            vrot%bnfveg_natural(j,k,l) = 0.0
 
                 do m = 1, ignd
                     vrot%rmatctem(j,k,l,m) = 0.0

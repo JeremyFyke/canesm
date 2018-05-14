@@ -1137,8 +1137,6 @@ contains
         real, pointer, dimension(:,:) :: dry_season_lengthrow
 
         real, pointer, dimension(:,:,:) :: bnfvegrow
-        real, pointer, dimension(:,:,:) :: bnfveg_anthroprow
-        real, pointer, dimension(:,:,:) :: bnfveg_naturalrow
         real, pointer, dimension(:,:)   :: bnfrow
         real, pointer, dimension(:,:)   :: bnf_anthroprow
         real, pointer, dimension(:,:)   :: bnf_naturalrow
@@ -1328,8 +1326,6 @@ contains
         real, pointer, dimension(:)   :: dry_season_lengthgat
 
         real, pointer, dimension(:,:) :: bnfveggat
-        real, pointer, dimension(:,:) :: bnfveg_anthropgat
-        real, pointer, dimension(:,:) :: bnfveg_naturalgat
         real, pointer, dimension(:)   :: bnfgat
         real, pointer, dimension(:)   :: bnf_anthropgat
         real, pointer, dimension(:)   :: bnf_naturalgat
@@ -2448,11 +2444,9 @@ contains
         pddrow           => vrot%pdd
 
         bnfrow            => vrot%bnf
-        bnf_anthroprow    => vrot%bnf
-        bnf_naturalrow    => vrot%bnf
+        bnf_anthroprow    => vrot%bnf_anthrop
+        bnf_naturalrow    => vrot%bnf_natural
         bnfvegrow         => vrot%bnfveg
-        bnfveg_anthroprow => vrot%bnfveg_anthrop
-        bnfveg_naturalrow => vrot%bnfveg_natural
 
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -2691,8 +2685,6 @@ contains
         bnf_anthropgat    => vgat%bnf_anthrop
         bnf_naturalgat    => vgat%bnf_natural
         bnfveggat         => vgat%bnfveg
-        bnfveg_anthropgat => vgat%bnfveg_anthrop
-        bnfveg_naturalgat => vgat%bnfveg_natural
 
         ! grid-averaged (CLASS vars)
 
@@ -3337,7 +3329,7 @@ contains
                     anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
-                    bnfveg_anthropgat, bnf_naturalgat, bnfveg_naturalgat,    &
+                    bnf_naturalgat,                                          &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3390,7 +3382,7 @@ contains
                     anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
-                    bnfveg_anthroprow, bnf_naturalrow, bnfveg_naturalrow)
+                    bnf_naturalrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3615,8 +3607,7 @@ contains
                         &       Cmossmasgat,   litrmsmossgat, wtablegat,                &
                         &       THFCGAT,       THLWGAT,       thliqacc_t,   thiceacc_t, &
                         &       nppmossgat,    armossgat,     peatdepgat,   bnfgat,     &
-                        &       bnf_anthropgat, bnf_naturalgat, bnfveggat,              &
-                        &       bnfveg_anthropgat, bnfveg_naturalgat)
+                        &       bnf_anthropgat, bnf_naturalgat, bnfveggat)
 
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
@@ -3795,8 +3786,8 @@ contains
                 &       re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,    &
                 &       anmossrow,rmlmossrow,gppmossrow, armossrow, nppmossrow,&
                 &       peatdeprow,litrmsmossrow,Cmossmasrow,dmossrow,         &
-                &       ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, & 
-                &       bnfveg_anthroprow, bnf_naturalrow, bnfveg_naturalrow,    &
+                &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
+                &       bnf_anthroprow, bnf_naturalrow,                        &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3851,7 +3842,7 @@ contains
                 &       anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,  &
                 &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
                 &       ipeatlandgat,pddgat, bnfgat, bnfveggat, bnf_anthropgat,&
-                &       bnfveg_anthropgat, bnf_naturalgat, bnfveg_naturalgat) 
+                &       bnf_naturalgat) 
 
             if(ncount.eq.nday) then
 
