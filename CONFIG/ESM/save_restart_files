@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
+runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
 
 runid_in_c=pah-057               # this is a well established ESM run
