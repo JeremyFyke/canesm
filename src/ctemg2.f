@@ -530,7 +530,6 @@ c
           vgbiomasns_veggat(k,l)= vgbiomasns_vegrow(ilmos(k),jlmos(k),l)
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
           pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
-          bnfveggat(k,l)        = bnfvegrow(ilmos(k),jlmos(k),l)
 
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)  
@@ -558,6 +557,7 @@ c
           soilcresveggat(k,l)= soilcresvegrow(ilmos(k),jlmos(k),l)
           nepveggat(k,l)     = nepvegrow(ilmos(k),jlmos(k),l)
           nbpveggat(k,l)     = nbpvegrow(ilmos(k),jlmos(k),l)
+          bnfveggat(k,l)     = bnfvegrow(ilmos(k),jlmos(k),l)
 
 102   continue
 c

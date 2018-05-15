@@ -2446,29 +2446,20 @@ contains
                     emit_co2_t(i,m)    = emit_co2_t(i,m)    + emit_co2row(i,m,j)  *fcancmxrow(i,m,j)
                     smfuncveg_t(i,m)   = smfuncveg_t(i,m)   + smfuncvegrow(i,m,j) *fcancmxrow(i,m,j)
 
-                    bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                     
-                    pftkind = pftlist(j)
-                    if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
-                       bnf_anthrop_t(i,m) = bnf_anthrop_t(i,m) + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                  
-                    else                                                                                             
-                       bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfvegrow(i,m,j)*fcancmxrow(i,m,j)                  
-                    endif  
-
                     do k=1,ignd
                         rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
                     enddo
+
                 enddo !icc
 
-                !bnf_t(i,m)         = bnfrow(i,m)
-                !bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
-                !bnf_natural_t(i,m) = bnf_naturalrow(i,m)
+                bnf_t(i,m)         = bnfrow(i,m)
+                bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
+                bnf_natural_t(i,m) = bnf_naturalrow(i,m)
 
 
                 !>Do the bare ground also:
                 litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,iccp1)*barefrac
                 soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,iccp1)*barefrac
-                bnf_t(i,m)         = bnf_t(i,m)         + bnfvegrow(i,m,iccp1)*barefrac
-                bnf_natural_t(i,m) = bnf_natural_t(i,m) + bnfvegrow(i,m,iccp1)*barefrac
 
 
                 !>Calculation of grid averaged variables
@@ -3259,36 +3250,33 @@ contains
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
                 
                 bnf_mo(i,m,j)      = bnf_mo(i,m,j)      + bnfvegrow(i,m,j)
-                pftkind = pftlist(j)
-                if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
-                    bnf_anthrop_mo(i,m,j) = bnf_anthrop_mo(i,m,j) + bnfvegrow(i,m,j)
-                else
-                    bnf_natural_mo(i,m,j) = bnf_natural_mo(i,m,j) + bnfvegrow(i,m,j)
-                endif
 
             end do !j
 
-            !> Also do the bare ground
-            nep_mo(i,m,iccp1)     = nep_mo(i,m,iccp1)+nepvegrow(i,m,iccp1)
-            nbp_mo(i,m,iccp1)     = nbp_mo(i,m,iccp1)+nbpvegrow(i,m,iccp1)
-            hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1)+hetroresvegrow(i,m,iccp1)
-            litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)+litresvegrow(i,m,iccp1)
-            soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) +soilcresvegrow(i,m,iccp1)
+            bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnfrow(i,m)
+            bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
+            bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
 
-            bnf_mo(i,m,iccp1)        = bnf_mo(i,m,iccp1)         + bnfvegrow(i,m,iccp1)
-            bnf_natural_mo(i,m,iccp1)= bnf_natural_mo(i,m,iccp1) + bnfvegrow(i,m,iccp1)
+            !> Also do the bare ground
+            nep_mo(i,m,iccp1)     = nep_mo(i,m,iccp1)      + nepvegrow(i,m,iccp1)
+            nbp_mo(i,m,iccp1)     = nbp_mo(i,m,iccp1)      + nbpvegrow(i,m,iccp1)
+            hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1) + hetroresvegrow(i,m,iccp1)
+            litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)   + litresvegrow(i,m,iccp1)
+            soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) + soilcresvegrow(i,m,iccp1)
+            bnf_mo(i,m,iccp1)     = bnf_mo(i,m,iccp1)      + bnfvegrow(i,m,iccp1)
+
 
             !> Accumulate monthly outputs at the per tile level.
-            luc_emc_mo_t(i,m)   = luc_emc_mo_t(i,m)+lucemcomrow(i,m)
-            lucsocin_mo_t(i,m)  = lucsocin_mo_t(i,m)+lucsocinrow(i,m)
-            lucltrin_mo_t(i,m)  = lucltrin_mo_t(i,m)+lucltrinrow(i,m)
+            luc_emc_mo_t(i,m)   = luc_emc_mo_t(i,m) + lucemcomrow(i,m)
+            lucsocin_mo_t(i,m)  = lucsocin_mo_t(i,m)+ lucsocinrow(i,m)
+            lucltrin_mo_t(i,m)  = lucltrin_mo_t(i,m)+ lucltrinrow(i,m)
             ch4wet1_mo_t(i,m)   = ch4wet1_mo_t(i,m) + ch4wet1row(i,m)
             ch4wet2_mo_t(i,m)   = ch4wet2_mo_t(i,m) + ch4wet2row(i,m)
             wetfdyn_mo_t(i,m)   = wetfdyn_mo_t(i,m) + wetfdynrow(i,m)
             ch4dyn1_mo_t(i,m)   = ch4dyn1_mo_t(i,m) + ch4dyn1row(i,m)
             ch4dyn2_mo_t(i,m)   = ch4dyn2_mo_t(i,m) + ch4dyn2row(i,m)
             ch4soills_mo_t(i,m) = ch4soills_mo_t(i,m) + ch4soillsrow(i,m)
-            lterm_mo_t(i,m)     = lterm_mo_t(i,m) + ltermrow(i,m)
+            lterm_mo_t(i,m)     = lterm_mo_t(i,m)   + ltermrow(i,m)
             !wind_mo_t(i,m)     = wind_mo_t(i,m) + (sqrt(uvaccrow_m(i,m)**2.0 + vvaccrow_m(i,m)**2.0))*3.6 !>take mean wind speed and convert to km/h
 
     863     continue ! m
@@ -3432,15 +3420,9 @@ contains
                         humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         barefrac               = barefrac- fcancmxrow(i,m,j)
 
-                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)         + bnf_mo(i,m,j)*fcancmxrow(i,m,j) 
-                        bnf_anthrop_mo_t(i,m)  = bnf_anthrop_mo_t(i,m) + bnf_anthrop_mo(i,m,j)*fcancmxrow(i,m,j)
-                        bnf_natural_mo_t(i,m)  = bnf_natural_mo_t(i,m) + bnf_natural_mo(i,m,j)*fcancmxrow(i,m,j)
-
                     end do !j
 
-                    !bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnfrow(i,m)
-                    !bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
-                    !bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
+
 
                     nep_mo_t(i,m)     = nep_mo_t(i,m)     + nep_mo(i,m,iccp1)        *barefrac
                     nbp_mo_t(i,m)     = nbp_mo_t(i,m)     + nbp_mo(i,m,iccp1)        *barefrac
@@ -3448,9 +3430,6 @@ contains
                     litres_mo_t(i,m)  = litres_mo_t(i,m)  + litres_mo(i,m,iccp1)     *barefrac
                     soilcres_mo_t(i,m)= soilcres_mo_t(i,m)+ soilcres_mo(i,m,iccp1)   *barefrac
                     humiftrs_mo_t(i,m)= humiftrs_mo_t(i,m)+ humiftrsveg_mo(i,m,iccp1)*barefrac
-                    bnf_mo_t(i,m)        = bnf_mo_t(i,m)        + bnf_mo(i,m,iccp1)        *barefrac
-                    bnf_natural_mo_t(i,m)= bnf_natural_mo_t(i,m)+ bnf_natural_mo(i,m,iccp1)*barefrac
-
 
 
                     !> Find the monthly outputs at the per grid cell level from the outputs at the per tile level
@@ -4271,15 +4250,13 @@ contains
                 soilcres_yr(i,m,j) = soilcres_yr(i,m,j) + soilcresvegrow(i,m,j)
                 burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
 
-                bnf_yr(i,m,j)      = bnf_yr(i,m,j)      + bnfvegrow(i,m,j)
-                pftkind = pftlist(j)
-                if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then
-                  bnf_anthrop_yr(i,m,j)= bnf_anthrop_yr(i,m,j)+ bnfvegrow(i,m,j)                                     
-                else                                                                                                 
-                  bnf_natural_yr(i,m,j)= bnf_natural_yr(i,m,j)+ bnfvegrow(i,m,j)                                     
-                endif  
-
     884         continue
+
+
+            bnf_yr_t(i,m)         = bnf_yr_t(i,m)         + bnfrow(i,m)
+            bnf_anthrop_yr_t(i,m) = bnf_anthrop_yr_t(i,m) + bnf_anthroprow(i,m)
+            bnf_natural_yr_t(i,m) = bnf_natural_yr_t(i,m) + bnf_naturalrow(i,m)
+
 
         !>   Also do the bare fraction amounts
         hetrores_yr(i,m,iccp1)= hetrores_yr(i,m,iccp1)+ hetroresvegrow(i,m,iccp1)
@@ -4288,10 +4265,7 @@ contains
         nep_yr(i,m,iccp1)     = nep_yr(i,m,iccp1) + nepvegrow(i,m,iccp1)
         nbp_yr(i,m,iccp1)     = nbp_yr(i,m,iccp1) + nbpvegrow(i,m,iccp1)
 
-        bnf_yr(i,m,iccp1)        = bnf_yr(i,m,iccp1)        + bnfvegrow(i,m,iccp1)
-        bnf_natural_yr(i,m,iccp1)= bnf_natural_yr(i,m,iccp1)+ bnfvegrow(i,m,iccp1)
-
-        peatdep_yr_t(i,m)=peatdeprow(i,m)      !YW September 04, 2015
+        peatdep_yr_t(i,m) = peatdeprow(i,m) !YW September 04, 2015
 
 
         !> Accumulate the variables at the per tile level
@@ -4393,17 +4367,10 @@ contains
                     soilcres_yr_t(i,m)  = soilcres_yr_t(i,m) + soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
                     burnfrac_yr_t(i,m)  = burnfrac_yr_t(i,m) + burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
                     veghght_yr_t(i,m)   = veghght_yr_t(i,m)  + veghght_yr(i,m,j)*fcancmxrow(i,m,j)
-                    barefrac=barefrac-fcancmxrow(i,m,j)
-
-                    bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,j)        *fcancmxrow(i,m,j)
-                    bnf_anthrop_yr_t(i,m)= bnf_anthrop_yr_t(i,m)+ bnf_anthrop_yr(i,m,j)*fcancmxrow(i,m,j)
-                    bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,j)*fcancmxrow(i,m,j) 
+                    barefrac = barefrac-fcancmxrow(i,m,j)
 
                 end do !j
                 
-                !bnf_yr_t(i,m)         = bnf_yr_t(i,m)         + bnfrow(i,m)
-                !bnf_anthrop_yr_t(i,m) = bnf_anthrop_yr_t(i,m) + bnf_anthroprow(i,m)
-                !bnf_natural_yr_t(i,m) = bnf_natural_yr_t(i,m) + bnf_naturalrow(i,m)
 
                 !> Do the bare fraction too
                 litrmass_yr_t(i,m)= litrmass_yr_t(i,m)+ litrmass_yr(i,m,iccp1)*barefrac
@@ -4414,8 +4381,7 @@ contains
                 nep_yr_t(i,m)     = nep_yr_t(i,m)     + nep_yr(i,m,iccp1)*barefrac
                 nbp_yr_t(i,m)     = nbp_yr_t(i,m)     + nbp_yr(i,m,iccp1)*barefrac
                 totcmass_yr_t(i,m)= totcmass_yr_t(i,m)+ (litrmass_yr(i,m,iccp1) + soilcmas_yr(i,m,iccp1))*barefrac
-                bnf_yr_t(i,m)        = bnf_yr_t(i,m)        + bnf_yr(i,m,iccp1)        *barefrac
-                bnf_natural_yr_t(i,m)= bnf_natural_yr_t(i,m)+ bnf_natural_yr(i,m,iccp1)*barefrac
+
 
                 !> Add values to the per gridcell vars
                 laimaxg_yr_g(i)   = laimaxg_yr_g(i)   + laimaxg_yr_t(i,m)*FAREROT(i,m)

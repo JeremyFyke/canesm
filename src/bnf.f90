@@ -159,10 +159,15 @@ do 80 i = il1, il2
 !write(*,120) iday,iyear,bnfveg_anthrop(1,1),bnfveg_natural(1,1),bnfveg(1,1)
 !120 format(1x,2(i4,1x),3(f14.12,1x)) 
 
-
-
-
-
+!write(*,*)'++++++++++++++++++ iday = ',iday
+!write(*,*)'bnf(1)         = ',bnf(1)
+!write(*,*)'bnf_anthrop(1) = ',bnf_anthrop(1)
+!write(*,*)'bnf_natural(1) = ',bnf_natural(1)
+!write(*,*)'soilwavg(1)    = ',soilwavg(1)
+!write(*,*)'fTsoilavg(1)   = ',fTsoilavg(1)
+!write(*,*)'barefrac(1)    = ',barefrac(1)
+!write(*,*)'bnfveg(1,10)   = ',bnfveg(1,10)
+!write(*,*)'bnfveg(1,4)    = ',bnfveg(1,4)
 
 
 

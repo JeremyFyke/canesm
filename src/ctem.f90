@@ -417,10 +417,10 @@ real, dimension(ilg), intent(out)      :: nppmoss       !< net primary productio
 
 !--- Variables related to nitrogen cycle
 
-real, dimension(ilg),intent(out)      :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (g N/m2 day)                        
-real, dimension(ilg),intent(out)      :: bnf_natural    !<grid avg. natural biological nitrogen fixation (g N/m2 day)
-real, dimension(ilg),intent(out)      :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; g N/m2 day)
-real, dimension(ilg,icc),intent(out)  :: bnfveg         !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
+real, dimension(ilg),intent(out)       :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (g N/m2 day)                        
+real, dimension(ilg),intent(out)       :: bnf_natural    !<grid avg. natural biological nitrogen fixation (g N/m2 day)
+real, dimension(ilg),intent(out)       :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; g N/m2 day)
+real, dimension(ilg,iccp1),intent(out) :: bnfveg         !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
 
 !--------------- Local variables:
 integer i
@@ -2136,7 +2136,7 @@ call peatDayEnd(il2)
 !!subroutine to start including Nitrogen Cycle processes.
 
 call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-                 THLW, fcancmx, bnf, bnf_natural, bnf_anthrop,bnfveg)
+                 THLW, fcancmx, bnf, bnf_anthrop, bnf_natural,bnfveg)
 
 
 !================================================================================

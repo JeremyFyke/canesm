@@ -2170,7 +2170,6 @@ integer :: j,k,l,m
             vrot%re_alloc_s2l(j,k,l)   = 0.0
             vrot%re_alloc_r2l(j,k,l)   = 0.0
             vrot%re_alloc_sr2l(j,k,l)  = 0.0
-            vrot%bnfveg(j,k,l)         = 0.0
 
                 do m = 1, ignd
                     vrot%rmatctem(j,k,l,m) = 0.0
@@ -2187,6 +2186,7 @@ integer :: j,k,l,m
                 vrot%nepveg(j,k,l)      = 0.0
                 vrot%nbpveg(j,k,l)      = 0.0
                 vrot%humiftrsveg(j,k,l) = 0.
+                vrot%bnfveg(j,k,l)      = 0.0
             end do !iccp1
 
    end do !nmos
@@ -2419,6 +2419,9 @@ do i=1,nltest
         ctem_mo%litres_mo(i,m,iccp1)=0.0
         ctem_mo%soilcres_mo(i,m,iccp1)=0.0
         ctem_mo%humiftrsveg_mo(i,m,iccp1)=0.0
+        ctem_mo%bnf_mo(i,m,iccp1)          =0.0
+        ctem_mo%bnf_natural_mo(i,m,iccp1)  =0.0
+
 
     end do !nmtest
 end do ! nltest
@@ -2633,6 +2636,8 @@ do i=1,nltest
         ctem_yr%litrmass_yr(i,m,iccp1)=0.0
         ctem_yr%soilcmas_yr(i,m,iccp1)=0.0
         ctem_yr%totcmass_yr(i,m,iccp1)=0.0
+        ctem_yr%bnf_yr(i,m,iccp1)     =0.0
+        ctem_yr%bnf_natural_yr(i,m,iccp1)=0.0
 
     end do !nmtest
 end do ! nltest
