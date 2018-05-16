@@ -28,18 +28,36 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
+# extract PARM/PARC from model job
+xtrct_parmc $curdir/$MODEL_JOB
+
+# extract value of delt
+eval `grep delt parc_out`
+delt=`echo $delt | tr -d ' '`
+echo delt=$delt
+
+# extract value of months_run
+eval `grep months_run parm_out`
+months_run=`echo $months_run | tr -d ' '`
+echo months_run=$months_run
+
+# adjust output restart date for months_run
+mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
+echo mon_out=$mon_out
+date_out=`echo $date_out | sed "s/m12/m$mon_out/"`
+echo date_out
+
+# save PARMC
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
+
 access x mc_${runid_in_a}_${date_in_a}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
-access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
+access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
                                                     save y mc_${runid_out}_${date_out}_rs         ; release x y
 access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
 access x mc_${runid_in_c}-cmoc_${date_in_c}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
-
-# extract PARM/PARC from model job
-xtrct_parmc $curdir/$MODEL_JOB
-cat PARM PARC > PARMC
-save PARMC mc_${runid_out}_${date_out}_par
-release PARMC
 
 # clean up temp dir
 cd $curdir
