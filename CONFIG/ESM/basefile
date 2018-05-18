@@ -1167,6 +1167,11 @@ cpp1#undef use_canam_32bit
  nemo_ln_rnf_emp=.true.
  nemo_runoff_core_monthly=''
 
+ # Set default nemo nemelist parameters for on-the-fly diagnostics
+ nemo_ln_diaptr=.true.
+ nemo_ln_diaznl=.false.
+ nemo_nn_fwri=24
+
  nemo_1y_suffix_list=''
  nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
