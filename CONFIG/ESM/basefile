@@ -1172,6 +1172,8 @@ cpp1#undef use_canam_32bit
  nemo_ln_diaznl=.false.
  nemo_nn_fwri=24
 
+ nemo_hist_file_suffix_list=''
+
  nemo_1y_suffix_list=''
  nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
