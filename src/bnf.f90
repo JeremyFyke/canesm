@@ -65,8 +65,8 @@ real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (nat
 
 !----- parameters
 real, parameter :: bnfdpth = 0.2       !<max possible depth (m) for biological nitrogen fixation
-real, parameter :: alpha_a = 3.159E-2  !<coeff. used in anthropogenic bnf; alpha_a is relative to 25 C
-real, parameter :: alpha_n = 5.044E-3  !<coeff. used in natural bnf; alpha_n is relative to 25 C
+real, parameter :: alpha_a = 2.934E-2  !3.159E-2  !<coeff. used in anthropogenic bnf; alpha_a is relative to 25 C
+real, parameter :: alpha_n = 4.685E-3  !5.044E-3  !<coeff. used in natural bnf; alpha_n is relative to 25 C
 
 !----- 
 

@@ -841,6 +841,7 @@ contains
         integer, pointer :: fixedYearLUC  !<Set the year to use for land cover if lnduseon is false. If set to -9999,
                                 !<we use the PFT distribution found in the initialization file. Any other year
                                 !<we search for that year in the LUCFile
+        integer, pointer :: fixedYearFER !<Set the year to use for fertilizer if fertilizeron is false.
         integer, pointer :: fixedYearOBSWETF !< set the year to use for observed wetland fraction if transientOBSWETF is false.
 
         integer, pointer :: idisp    !< if idisp=0, vegetation displacement heights are ignored,
@@ -933,15 +934,18 @@ contains
 !
         ! Model switches:
         logical, pointer :: ctem_on
+        logical, pointer :: Ncycle_on
         logical, pointer :: dofire
         logical, pointer :: PFTCompetition
         logical, pointer :: start_bare
         logical, pointer :: lnduseon
+        logical, pointer :: fertilizeron
         logical, pointer :: transientCO2
         logical, pointer :: transientCH4
         logical, pointer :: transientPOPD
         logical, pointer :: transientLGHT
         logical, pointer :: transientOBSWETF
+        logical, pointer :: transientFER
         logical, pointer :: inibioclim
         logical, pointer :: leap
         logical, pointer :: domonthoutput
@@ -1031,19 +1035,19 @@ contains
         real, pointer, dimension(:,:,:) :: emit_tcrow
         real, pointer, dimension(:,:,:) :: emit_ocrow
         real, pointer, dimension(:,:,:) :: emit_bcrow
-        real, pointer, dimension(:,:) :: burnfracrow
+        real, pointer, dimension(:,:)   :: burnfracrow
         real, pointer, dimension(:,:,:) :: burnvegfrow
         real, pointer, dimension(:,:,:) :: smfuncvegrow
-        real, pointer, dimension(:,:) :: popdinrow
+        real, pointer, dimension(:,:)   :: popdinrow
+        real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:,:) :: btermrow
-        real, pointer, dimension(:,:) :: ltermrow
+        real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
-
-        real, pointer, dimension(:,:) :: extnprobrow
-        real, pointer, dimension(:,:) :: prbfrhucrow
-        real, pointer, dimension(:) :: dayl_maxrow
-        real, pointer, dimension(:) :: daylrow
-        real, pointer, dimension(:) :: grclarea
+        real, pointer, dimension(:,:)   :: extnprobrow
+        real, pointer, dimension(:,:)   :: prbfrhucrow
+        real, pointer, dimension(:)     :: dayl_maxrow
+        real, pointer, dimension(:)     :: daylrow
+        real, pointer, dimension(:)     :: grclarea
 
         real, pointer, dimension(:,:,:) :: bmasvegrow
         real, pointer, dimension(:,:,:) :: cmasvegcrow
@@ -1225,6 +1229,7 @@ contains
         real, pointer, dimension(:,:) :: burnvegfgat
         real, pointer, dimension(:,:) :: smfuncveggat
         real, pointer, dimension(:)   :: popdingat
+        real, pointer, dimension(:)   :: nfertilgat
         real, pointer, dimension(:,:) :: btermgat
         real, pointer, dimension(:)   :: ltermgat
         real, pointer, dimension(:,:) :: mtermgat
@@ -2212,15 +2217,19 @@ contains
         ! Point CTEM pointers
 
         ctem_on           => c_switch%ctem_on
+        Ncycle_on         => c_switch%Ncycle_on
         dofire            => c_switch%dofire
         PFTCompetition    => c_switch%PFTCompetition
         start_bare        => c_switch%start_bare
         lnduseon          => c_switch%lnduseon
+        fertilizeron      => c_switch%fertilizeron
+        transientFER      => c_switch%transientFER
         transientCO2      => c_switch%transientCO2
         transientCH4      => c_switch%transientCH4
         transientPOPD     => c_switch%transientPOPD
         transientLGHT     => c_switch%transientLGHT
         fixedYearLUC      => c_switch%fixedYearLUC
+        fixedYearFER      => c_switch%fixedYearFER
         transientOBSWETF  => c_switch%transientOBSWETF
         fixedYearOBSWETF  => c_switch%fixedYearOBSWETF
         inibioclim        => c_switch%inibioclim
@@ -2337,6 +2346,7 @@ contains
         burnvegfrow       => vrot%burnvegf
         smfuncvegrow      => vrot%smfuncveg
         popdinrow         => vrot%popdin
+        nfertilrow        => vrot%nfertil
         btermrow          => vrot%bterm
         ltermrow          => vrot%lterm
         mtermrow          => vrot%mterm
@@ -2548,6 +2558,7 @@ contains
         burnfracgat       => vgat%burnfrac
         burnvegfgat       => vgat%burnvegf
         popdingat         => vgat%popdin
+        nfertilgat        => vgat%nfertil
         smfuncveggat      => vgat%smfuncveg
         btermgat          => vgat%bterm
         ltermgat          => vgat%lterm
@@ -2852,7 +2863,13 @@ contains
             !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
             !! and assign the CLASS PFTs as they are not read in when ctem_on.
             call initializeLandCover
+
+            if (Ncycle_on) then  !> Read in the inputs for a run with Nitrogen cycle component turned on
+               if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput('NCYCLE',longitude,latitude) ! Fertilizer
+            endif
+
         end if
+
 
         !> Read in the meteorological forcing data to a suite of arrays
         call getMet(longitude,latitude,nday,delt)
@@ -2924,120 +2941,6 @@ contains
         !ctem initializations.
         if (ctem_on) then
             call ctemInit(nltest,nmtest)
-!
-!             do 110 i=1,nltest
-!                 do 110 m=1,nmtest
-!                     do 111 j = 1, icc
-!                         co2i1csrow(i,m,j)=0.0     !intercellular co2 concentrations
-!                         co2i1cgrow(i,m,j)=0.0
-!                         co2i2csrow(i,m,j)=0.0
-!                         co2i2cgrow(i,m,j)=0.0
-!                         slairow(i,m,j)=0.0        !if bio2str is not called we need to initialize this to zero
-! 111             continue
-! 110         continue
-!
-!             do 123 i =1, ilg
-!                 fsnowacc_t(i)=0.0         !daily accu. fraction of snow
-!                 tcansacc_t(i)=0.0         !daily accu. canopy temp. over snow
-!                 taaccgat_t(i)=0.0
-!
-!                 do 128 j = 1, icc
-!                     ancsvgac_t(i,j)=0.0    !daily accu. net photosyn. for canopy over snow subarea
-!                     ancgvgac_t(i,j)=0.0    !daily accu. net photosyn. for canopy over ground subarea
-!                     rmlcsvga_t(i,j)=0.0    !daily accu. leaf respiration for canopy over snow subarea
-!                     rmlcgvga_t(i,j)=0.0    !daily accu. leaf respiration for canopy over ground subarea
-!                     todfrac(i,j)=0.0
-! 128             continue
-!
-!                 do 112 j = 1,ignd       !soil temperature and moisture over different subareas
-!                     tbarcacc_t (i,j)=0.0
-!                     tbarcsacc_t(i,j)=0.0
-!                     tbargacc_t (i,j)=0.0
-!                     tbargsacc_t(i,j)=0.0
-!                     thliqcacc_t(i,j)=0.0
-!                     thliqgacc_t(i,j)=0.0
-!                     thliqacc_t(i,j)=0.0
-!                     thiceacc_t(i,j)=0.0  ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
-!                     thicecacc_t(i,j)=0.0
-!                     thicegacc_t(i,j)=0.0
-! 112             continue
-! 123         continue
-!
-!             ! with fcancmx calculated above and initialized values of all ctem pools,
-!             ! find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
-!             ! also initialize additional variables which are used by ctem.
-!
-!             do 115 i = 1,nltest
-!                 do 115 m = 1,nmtest
-!                     vgbiomasrow(i,m)=0.0
-!                     gavglairow(i,m)=0.0
-!                     gavgltmsrow(i,m)=0.0
-!                     gavgscmsrow(i,m)=0.0
-!                     lucemcomrow(i,m)=0.0      !land use change combustion emission losses
-!                     lucltrinrow(i,m)=0.0      !land use change inputs to litter pool
-!                     lucsocinrow(i,m)=0.0      !land use change inputs to soil c pool
-!                     colddaysrow(i,m,1)=0      !cold days counter for ndl dcd
-!                     colddaysrow(i,m,2)=0      !cold days counter for crops
-!
-!                     do 116 j = 1, icc
-!                         vgbiomasrow(i,m)=vgbiomasrow(i,m)+fcancmxrow(i,m,j)*&
-!                             &        (gleafmasrow(i,m,j)+stemmassrow(i,m,j)+&
-!                             &         rootmassrow(i,m,j)+bleafmasrow(i,m,j))
-!                         gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)*&
-!                             &                       litrmassrow(i,m,j)
-!                         gavgscmsrow(i,m)=gavgscmsrow(i,m)+fcancmxrow(i,m,j)*&
-!                             &         soilcmasrow(i,m,j)
-!                         grwtheffrow(i,m,j)=100.0   !set growth efficiency to some large number
-!                                                               !so that no growth related mortality occurs in
-!                                                               !first year
-!                         flhrlossrow(i,m,j)=0.0     !fall/harvest loss
-!                         stmhrlosrow(i,m,j)=0.0     !stem harvest loss for crops
-!                         rothrlosrow(i,m,j)=0.0     !root death for crops
-!                         lystmmasrow(i,m,j)=stemmassrow(i,m,j)
-!                         lyrotmasrow(i,m,j)=rootmassrow(i,m,j)
-!                         tymaxlairow(i,m,j)=0.0
-!
-! 116                 continue
-! 115         continue
-!
-!             do 117 i = 1,nltest
-!                 do 117 m = 1,nmtest
-!                     if (ipeatlandrow(i,m)==0) then ! NON-peatland tile
-!                         gavgltmsrow(i,m)=gavgltmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
-!                              fcanrot(i,m,2)-fcanrot(i,m,3)-&
-!                              fcanrot(i,m,4))*litrmassrow(i,m,icc+1)
-!                        gavgscmsrow(i,m)=gavgscmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
-!                              fcanrot(i,m,2)-fcanrot(i,m,3)-&
-!                              fcanrot(i,m,4))*soilcmasrow(i,m,icc+1)
-!                     else !peatland tile
-!                         gavgltmsrow(i,m)= gavgltmsrow(i,m)+litrmsmossrow(i,m)
-!                         peatdeprow(i,m) = sdeprot(i,m) !the peatdepth is set to the soil depth
-!                         ! The soil carbon on the peatland tiles is assigned based on depth. This
-!                         ! is the same relation as found in decp subroutine.
-!                         gavgscmsrow(i,m) = 0.487*(4056.6*peatdeprow(i,m)**2+&
-!                                    72067.0*peatdeprow(i,m))/1000
-!                        vgbiomasrow(i,m)=vgbiomasrow(i,m)+Cmossmasrow(i,m)
-!                     endif
-! 117         continue
-!
-!             !    Also initialize the accumulators for moss daily C fluxes.
-!             !    FLAG perhaps move? JM.
-!             !
-!             !    Moved out of 117 loop and ipeatlandrow > 0 block where only 1 to nltest
-!             !    elements were actually initialized since the loop is really for row
-!             !    variables. Initialization is now done on all elements, which shouldn't be
-!             !    a problem. EC - Feb 16, 2016.
-!
-!             anmossac_t  = 0.0
-!             rmlmossac_t = 0.0
-!             gppmossac_t = 0.0
-!
-!                 !write(6,6990) 'peatdeprow=', peatdeprow
-!                 !write(6,6990) 'gavgscms=', gavgscmsrow
-!                 !write(6,6990) 'vgbiomas=', vgbiomasrow
-!                 !6990   format(A15,12f6.2)
-!             !    ----------------------------YW March 25, 2015 --------------------/
-!
 
             CALL GATPREP(ILMOS,JLMOS,IWMOS,JWMOS,&
                 &        NML,NMW,GCROW,FAREROT,MIDROT,&
@@ -3173,6 +3076,7 @@ contains
                              ! the same as this years.
                             nfcancmxrow=pfcancmxrow
                         end if
+                        if (Ncycle_on) call updateInput('NCYCLE',iyear)
 
                         ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
                         pddrow=0
@@ -3329,7 +3233,7 @@ contains
                     anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
-                    bnf_naturalgat,                                          &
+                    bnf_naturalgat, nfertilgat,                              &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3382,7 +3286,7 @@ contains
                     anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
-                    bnf_naturalrow)
+                    bnf_naturalrow, nfertilrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3553,7 +3457,7 @@ contains
                         &       faregat,       wetfrac_presgat,          slopefracgat,  &
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
-                        &       leapnow,                                                &
+                        &       leapnow,       Ncycle_on,   nfertilgat,                 &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &
@@ -3854,918 +3758,7 @@ contains
                 endif  ! if(ctem_on)
             end if !ncount eq nday
 
-!                     do 705 i = 1, nml
-!
-!                         fsinacc_gat(i)=0.
-!                         flinacc_gat(i)=0.
-!                         flutacc_gat(i)=0.
-!                         preacc_gat(i)=0.
-! !                         pregacc_gat(i)=0.
-!                         fsnowacc_t(i)=0.0
-!                         tcanoaccgat_t(i)=0.0
-!                         tcansacc_t(i)=0.0
-!                         taaccgat_t(i)=0.0
-!                         altotacc_gat(i) = 0.0
-!                         altotcount_ctm(i)=0
-!
-!                         do 715 j=1,ignd
-!                             tbarcacc_t(i,j)=0.0
-!                             tbarcsacc_t(i,j)=0.0
-!                             tbargacc_t(i,j)=0.0
-!                             tbargsacc_t(i,j)=0.0
-!                             thliqcacc_t(i,j)=0.0
-!                             thliqgacc_t(i,j)=0.0
-!                             thliqacc_t(i,j)=0.0
-!                             thiceacc_t(i,j)=0.0  ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
-!                             thicecacc_t(i,j)=0.0
-!                             thicegacc_t(i,j)=0.0
-! 715                     continue
-!
-!                         do 716 j = 1, icc
-!                             ancsvgac_t(i,j)=0.0
-!                             ancgvgac_t(i,j)=0.0
-!                             rmlcsvga_t(i,j)=0.0
-!                             rmlcgvga_t(i,j)=0.0
-! 716                     continue
-! 705                 continue
-!                 endif  ! if(ctem_on)
-!             end if !ncount eq nday
 
-
-!             !  fc,fg,fcs and fgs are one_dimensional in class subroutines
-!             !  the transformations here to grid_cell mean fc_g,fg_g,fcs_g and fgs_g
-!             !  are only applicable when nltest=1 (e.g., one grid cell)
-!             !
-!             do i=1,nltest
-!                 fc_g(i)=0.0
-!                 fg_g(i)=0.0
-!                 fcs_g(i)=0.0
-!                 fgs_g(i)=0.0
-!                 do m=1,nmtest
-!                     fc_g(i)=fc_g(i)+fc(m)
-!                     fg_g(i)=fg_g(i)+fg(m)
-!                     fcs_g(i)=fcs_g(i)+fcs(m)
-!                     fgs_g(i)=fgs_g(i)+fgs(m)
-!                 enddo
-!             enddo
-
-!             ! Find the active layer depth and depth to the frozen water table.
-!             ! FLAG move to daily calcs.
-!             ACTLYR=0.0
-!             FTABLE=0.0
-!             DO 440 J=1,IGND
-!                 DO I = 1, NLTEST
-!                     DO M = 1,NMTEST
-!                         IF(ABS(TBARROT(I,M,J)-TFREZ).LT.0.0001) THEN
-!                             IF(ISNDROT(I,M,J).GT.-3) THEN
-!                                 ACTLYR(I,M)=ACTLYR(I,M)+(THLQROT(I,M,J)/(THLQROT(I,M,J)+&
-!                                     &               THICROT(I,M,J)))*DLZWROT(I,M,J)
-!                                 !ELSEIF(ISNDGAT(1,J).EQ.-3) THEN
-!                                 !    ACTLYR=ACTLYR+DELZ(J)
-!                             ENDIF
-!                         ELSEIF(TBARROT(I,M,J).GT.TFREZ) THEN
-!                             ACTLYR(I,M)=ACTLYR(I,M)+DELZ(J)
-!                         ENDIF
-!                         IF(ABS(TBARROT(I,M,J)-TFREZ).LT.0.0001) THEN
-!                             IF(ISNDROT(I,M,J).GT.-3) THEN
-!                                 FTABLE(I,M)=FTABLE(I,M)+(THICROT(I,M,J)/(THLQROT(I,M,J)+&
-!                                     &              THICROT(I,M,J)-THMROT(I,M,J)))*DLZWROT(I,M,J)
-!                                 !ELSE
-!                                 !    FTABLE=FTABLE+DELZ(J)
-!                             ENDIF
-!                         ELSEIF(TBARROT(I,M,J).LT.TFREZ) THEN
-!                             FTABLE(I,M)=FTABLE(I,M)+DELZ(J)
-!                         ENDIF
-!                     END DO
-!                 END DO
-! 440         CONTINUE
-
-
-!      IF ((LEAPNOW .AND. IDAY.GE.183 .AND. IDAY.LE.244) .OR.
-!     &    (.not. LEAPNOW .AND. IDAY.GE.182 .AND. IDAY.LE.243)) THEN
-            !          ALAVG=ALAVG+ACTLYR
-            !          NAL=NAL+1
-            !          IF(ACTLYR.GT.ALMAX) ALMAX=ACTLYR
-            !      ENDIF
-
-!      IF ((LEAPNOW .AND. IDAY.GE.1 .AND. IDAY.LE.60) .OR.
-!     &    (.not. LEAPNOW .AND. IDAY.GE.1 .AND. IDAY.LE.59)) THEN
-            !          FTAVG=FTAVG+FTABLE
-            !          NFT=NFT+1
-            !          IF(FTABLE.GT.FTMAX) FTMAX=FTABLE
-            !      ENDIF
-
-!             if (dohhoutput) then ! stand alone mode, include half-hourly output for CLASS & CTEM
-!
-!                 DO 450 I=1,NLTEST
-!
-!                     !       initialization of various grid-averaged variables
-!                     call resetgridavg(nltest)
-!
-!                     DO 425 M=1,NMTEST
-!                         IF(FSSROW(I).GT.0.0) THEN
-!                             ALTOT=(FSSROW(I)-(FSGVROT(I,M)+FSGSROT(I,M)&
-!                                 &              +FSGGROT(I,M)))/FSSROW(I)
-!                         ELSE
-!                             ALTOT=0.0
-!                         ENDIF
-!                         FSSTAR=FSSROW(I)*(1.0-ALTOT)
-!                         FLSTAR=FDLROW(I)-SBC*GTROT(I,M)**4
-!                         QH=HFSROT(I,M)
-!                         QE=QEVPROT(I,M)
-!                         !          BEG=FSSTAR+FLSTAR-QH-QE !(commented out in runclass.fieldsite)
-!                         BEG=GFLXGAT(1,1)  !FLAG!
-!                         !          USTARBS=UVROW(1)*SQRT(CDMROT(I,M)) !FLAG (commented out in runclass.fieldsite)
-!                         SNOMLT=HMFNROT(I,M)
-!                         IF(RHOSROT(I,M).GT.0.0) THEN
-!                             ZSN=SNOROT(I,M)/RHOSROT(I,M)
-!                         ELSE
-!                             ZSN=0.0
-!                         ENDIF
-!                         IF(TCANROT(I,M).GT.0.01) THEN
-!                             TCN=TCANROT(I,M)-TFREZ
-!                         ELSE
-!                             TCN=0.0
-!                         ENDIF
-!                         TSURF=FCS(I)*TSFSGAT(I,1)+FGS(I)*TSFSGAT(I,2)+&
-!                             &           FC(I)*TSFSGAT(I,3)+FG(I)*TSFSGAT(I,4)
-!                         !          IF(FSSROW(I).GT.0.0 .AND. (FCS(I)+FC(I)).GT.0.0) THEN
-!                         !          IF(FSSROW(I).GT.0.0) THEN
-!                         NFS=NFS+1
-!                         ITA=NINT(TAROW(I)-TFREZ)
-!                         ITCAN=NINT(TCN)
-!                         ITAC=NINT(TACGAT(I)-TFREZ)
-!                         ITSCR=NINT(SFCTGAT(I)-TFREZ)
-!                         ITS=NINT(TSURF-TFREZ)
-!                         !              ITD=ITS-ITA
-!                         ITD=ITCAN-ITA
-!                         ITD2=ITCAN-ITSCR
-!                         ITD3=ITCAN-ITAC
-!                         ITD4=ITAC-ITA
-!                         !          ENDIF
-!                         IF(FC(I).GT.0.1 .AND. RC(I).GT.1.0E5) NDRY=NDRY+1
-!                         !           IF((ITCAN-ITA).GE.10) THEN
-!                         !               WRITE(6,6070) IHOUR,IMIN,IDAY,IYEAR,FSSTAR,FLSTAR,QH,QE,
-!                         !      1                      BEG,TAROW(I)-TFREZ,TCN,TCN-(TAROW(I)-TFREZ),
-!                         !      2                      PAICAN(I),FSVF(I),UVROW(I),RC(I)
-!                         ! 6070          FORMAT(2X,2I2,I4,I5,9F6.1,F6.3,F6.1,F8.1)
-!                         !           ENDIF
-!                         !
-!                         IF(TSNOROT(I,M).GT.0.01) THEN
-!                             TSN=TSNOROT(I,M)-TFREZ
-!                         ELSE
-!                             TSN=0.0
-!                         ENDIF
-!                         IF(TPNDROT(I,M).GT.0.01) THEN
-!                             TPN=TPNDROT(I,M)-TFREZ
-!                         ELSE
-!                             TPN=0.0
-!                         ENDIF
-!                         GTOUT=GTROT(I,M)-TFREZ
-!                         EVAPSUM=QFCFROT(I,M)+QFCLROT(I,M)+QFNROT(I,M)+QFGROT(I,M)+&
-!                             &                   QFCROT(I,M,1)+QFCROT(I,M,2)+QFCROT(I,M,3)
-!
-!                         ! start writing output
-!
-!                         if ((iyear .ge. jhhsty) .and. (iyear .le. jhhendy)) then
-!                             if ((iday .ge. jhhstd) .and. (iday .le. jhhendd)) then
-!
-!                                 WRITE(64,6400) IHOUR,IMIN,IDAY,IYEAR,FSSTAR,FLSTAR,QH,QE,&
-!                                     &                   SNOMLT,BEG,GTOUT,SNOROT(I,M),RHOSROT(I,M),&
-!                                     &                   WSNOROT(I,M),ALTOT,ROFROT(I,M),&
-!                                     &                   TPN,ZPNDROT(I,M),CDHROT(I,M),CDMROT(I,M),&
-!                                     &                   SFCUROT(I,M),SFCVROT(I,M),UVROW(I),' TILE ',m
-!                                 IF(IGND.GT.3) THEN
-!                                     write(66,6601) ihour,imin,iday,iyear,(TBARROT(i,m,j)-&
-!                                         &                 tfrez,THLQROT(i,m,j),THICROT(i,m,j),j=1,IGND),&
-!                                         &                 (GFLXROT(i,m,j),j=1,IGND),' TILE ',m
-!                                 end if
-!
-!                                 write(65,6500) ihour,imin,iday,iyear,(TBARROT(i,m,j)-&
-!                                     &                   tfrez,THLQROT(i,m,j),THICROT(i,m,j),j=1,3),&
-!                                     &                  tcn,RCANROT(i,m),SCANROT(i,m),tsn,zsn,&
-!                                     &                   TCN-(TAROW(I)-TFREZ),TCANO(I)-TFREZ,&
-!                                     &                   TACGAT(I)-TFREZ,' TILE ',m
-!                                 !
-!                                 WRITE(67,6700) IHOUR,IMIN,IDAY,IYEAR,&
-!                                     &                   TROFROT(I,M),TROOROT(I,M),TROSROT(I,M),&
-!                                     &                   TROBROT(I,M),ROFROT(I,M),ROFOROT(I,M),&
-!                                     &                   ROFSROT(I,M),ROFBROT(I,M),&
-!                                     &                   FCS(M),FGS(M),FC(M),FG(M),' TILE ',M
-!                                 WRITE(68,6800) IHOUR,IMIN,IDAY,IYEAR,&
-!                                     &                   FSGVROT(I,M),FSGSROT(I,M),FSGGROT(I,M),&
-!                                     &                   FLGVROT(I,M),FLGSROT(I,M),FLGGROT(I,M),&
-!                                     &                   HFSCROT(I,M),HFSSROT(I,M),HFSGROT(I,M),&
-!                                     &                   HEVCROT(I,M),HEVSROT(I,M),HEVGROT(I,M),&
-!                                     &                   HMFCROT(I,M),HMFNROT(I,M),&
-!                                     &                   (HMFGROT(I,M,J),J=1,3),&
-!                                     &                   HTCCROT(I,M),HTCSROT(I,M),&
-!                                     &                   (HTCROT(I,M,J),J=1,3),' TILE ',M
-!                                 WRITE(69,6900) IHOUR,IMIN,IDAY,IYEAR,&
-!                                     &                   PCFCROT(I,M),PCLCROT(I,M),PCPNROT(I,M),&
-!                                     &                   PCPGROT(I,M),QFCFROT(I,M),QFCLROT(I,M),&
-!                                     &                   QFNROT(I,M),QFGROT(I,M),(QFCROT(I,M,J),J=1,3),&
-!                                     &                   ROFCROT(I,M),ROFNROT(I,M),ROFOROT(I,M),&
-!                                     &                   ROFROT(I,M),WTRCROT(I,M),WTRSROT(I,M),&
-!                                     &                   WTRGROT(I,M),' TILE ',M
-!                             endif
-!                         endif ! half hourly output loop.
-!                         !
-!                         ! Write half-hourly CTEM results to file *.CT01H
-!                         !
-!                         ! Net photosynthetic rates and leaf maintenance respiration for
-!                         ! each pft. however, if ctem_on then physyn subroutine
-!                         ! is using storage lai while actual lai is zero. if actual lai is
-!                         ! zero then we make anveg and rmlveg zero as well because these
-!                         ! are imaginary just like storage lai. note that anveg and rmlveg
-!                         ! are not passed to ctem. rather ancsveg, ancgveg, rmlcsveg, and
-!                         ! rmlcgveg are passed.
-!                         !
-!                         if (ctem_on) then
-!
-!                             do 760 j = 1,icc
-!                                 if(ailcgrow(i,m,j).le.0.0) then
-!                                     anvegrow(i,m,j)=0.0
-!                                     rmlvegrow(i,m,j)=0.0
-!                                 else
-!                                     anvegrow(i,m,j)=ancsvegrow(i,m,j)*FSNOROT(i,m) +&
-!                                         &                          ancgvegrow(i,m,j)*(1. - FSNOROT(i,m))
-!                                     rmlvegrow(i,m,j)=rmlcsvegrow(i,m,j)*FSNOROT(i,m) +&
-!                                         &                         rmlcgvegrow(i,m,j)*(1. - FSNOROT(i,m))
-!                                 endif
-! 760                         continue
-!
-!                             if ((iyear .ge. jhhsty) .and. (iyear .le. jhhendy)) then
-!                                 if ((iday .ge. jhhstd) .and. (iday .le. jhhendd)) then
-!
-!                                     write(71,7200)ihour,imin,iday,iyear,(anvegrow(i,m,j),&
-!                                         &                    j=1,icc),(rmlvegrow(i,m,j),j=1,icc),&
-!                                         &                    ' TILE ',m
-!                                 endif
-!                             end if
-!
-!                             do j = 1,icc
-!                                 anvegrow_g(i,j)=anvegrow_g(i,j)+anvegrow(i,m,j)&
-!                                     &                                        *FAREROT(i,m)
-!                                 rmlvegrow_g(i,j)=rmlvegrow_g(i,j)+rmlvegrow(i,m,j)&
-!                                     &                                         *FAREROT(i,m)
-!                             enddo
-!                         endif   ! ctem_on
-!
-! 7200      format(1x,i2,1x,i2,i5,i5,12f11.3,12f11.3,2(a6,i2))
-!
-!                         fsstar_g(i)    =fsstar_g(i) + fsstar*FAREROT(i,m)
-!                         flstar_g(i)    =flstar_g(i) + flstar*FAREROT(i,m)
-!                         qh_g(i)        =qh_g(i)     + qh*FAREROT(i,m)
-!                         qe_g(i)        =qe_g(i)     + qe*FAREROT(i,m)
-!                         snomlt_g(i)    =snomlt_g(i) + snomlt*FAREROT(i,m)
-!                         beg_g(i)       =beg_g(i)    + beg*FAREROT(i,m)
-!                         gtout_g(i)     =gtout_g(i)  + gtout*FAREROT(i,m)
-!                         tcn_g(i)       =tcn_g(i)    + tcn*FAREROT(i,m)
-!                         tsn_g(i)       =tsn_g(i)    + tsn*FAREROT(i,m)
-!                         zsn_g(i)       =zsn_g(i)    + zsn*FAREROT(i,m)
-!                         altot_g(i)     =altot_g(i)  + altot*FAREROT(i,m)
-!                         tpn_g(i)       =tpn_g(i)    + tpn*FAREROT(i,m)
-!
-!                         do j=1,ignd
-!                             TBARROT_g(i,j)=TBARROT_g(i,j) + TBARROT(i,m,j)*FAREROT(i,m)
-!                             THLQROT_g(i,j)=THLQROT_g(i,j) + THLQROT(i,m,j)*FAREROT(i,m)
-!                             THICROT_g(i,j)=THICROT_g(i,j) + THICROT(i,m,j)*FAREROT(i,m)
-!                             GFLXROT_g(i,j)=GFLXROT_g(i,j) + GFLXROT(i,m,j)*FAREROT(i,m)
-!                             HMFGROT_g(i,j)=HMFGROT_g(i,j) + HMFGROT(i,m,j)*FAREROT(i,m)
-!                             HTCROT_g(i,j)=HTCROT_g(i,j) + HTCROT(i,m,j)*FAREROT(i,m)
-!                             QFCROT_g(i,j)=QFCROT_g(i,j) + QFCROT(i,m,j)*FAREROT(i,m)
-!                         enddo
-!
-!                         ZPNDROT_g(i)=ZPNDROT_g(i) + ZPNDROT(i,m)*FAREROT(i,m)
-!                         RHOSROT_g(i)=RHOSROT_g(i) + RHOSROT(i,m)*FAREROT(i,m)
-!                         WSNOROT_g(i)=WSNOROT_g(i) + WSNOROT(i,m)*FAREROT(i,m)
-!                         RCANROT_g(i)=RCANROT_g(i) + RCANROT(i,m)*FAREROT(i,m)
-!                         SCANROT_g(i)=SCANROT_g(i) + SCANROT(i,m)*FAREROT(i,m)
-!                         TROFROT_g(i)=TROFROT_g(i) + TROFROT(i,m)*FAREROT(i,m)
-!                         TROOROT_g(i)=TROOROT_g(i) + TROOROT(i,m)*FAREROT(i,m)
-!                         TROSROT_g(i)=TROSROT_g(i) + TROSROT(i,m)*FAREROT(i,m)
-!                         TROBROT_g(i)=TROBROT_g(i) + TROBROT(i,m)*FAREROT(i,m)
-!                         ROFOROT_g(i)=ROFOROT_g(i) + ROFOROT(i,m)*FAREROT(i,m)
-!                         ROFSROT_g(i)=ROFSROT_g(i) + ROFSROT(i,m)*FAREROT(i,m)
-!                         ROFBROT_g(i)=ROFBROT_g(i) + ROFBROT(i,m)*FAREROT(i,m)
-!                         FSGVROT_g(i)=FSGVROT_g(i) + FSGVROT(i,m)*FAREROT(i,m)
-!                         FSGSROT_g(i)=FSGSROT_g(i) + FSGSROT(i,m)*FAREROT(i,m)
-!                         FSGGROT_g(i)=FSGGROT_g(i) + FSGGROT(i,m)*FAREROT(i,m)
-!                         FLGVROT_g(i)=FLGVROT_g(i) + FLGVROT(i,m)*FAREROT(i,m)
-!                         FLGSROT_g(i)=FLGSROT_g(i) + FLGSROT(i,m)*FAREROT(i,m)
-!                         FLGGROT_g(i)=FLGGROT_g(i) + FLGGROT(i,m)*FAREROT(i,m)
-!                         HFSCROT_g(i)=HFSCROT_g(i) + HFSCROT(i,m)*FAREROT(i,m)
-!                         HFSSROT_g(i)=HFSSROT_g(i) + HFSSROT(i,m)*FAREROT(i,m)
-!                         HFSGROT_g(i)=HFSGROT_g(i) + HFSGROT(i,m)*FAREROT(i,m)
-!                         HEVCROT_g(i)=HEVCROT_g(i) + HEVCROT(i,m)*FAREROT(i,m)
-!                         HEVSROT_g(i)=HEVSROT_g(i) + HEVSROT(i,m)*FAREROT(i,m)
-!                         HEVGROT_g(i)=HEVGROT_g(i) + HEVGROT(i,m)*FAREROT(i,m)
-!                         HMFCROT_g(i)=HMFCROT_g(i) + HMFCROT(i,m)*FAREROT(i,m)
-!                         HMFNROT_g(i)=HMFNROT_g(i) + HMFNROT(i,m)*FAREROT(i,m)
-!                         HTCCROT_g(i)=HTCCROT_g(i) + HTCCROT(i,m)*FAREROT(i,m)
-!                         HTCSROT_g(i)=HTCSROT_g(i) + HTCSROT(i,m)*FAREROT(i,m)
-!                         PCFCROT_g(i)=PCFCROT_g(i) + PCFCROT(i,m)*FAREROT(i,m)
-!                         PCLCROT_g(i)=PCLCROT_g(i) + PCLCROT(i,m)*FAREROT(i,m)
-!                         PCPNROT_g(i)=PCPNROT_g(i) + PCPNROT(i,m)*FAREROT(i,m)
-!                         PCPGROT_g(i)=PCPGROT_g(i) + PCPGROT(i,m)*FAREROT(i,m)
-!                         QFCFROT_g(i)=QFCFROT_g(i) + QFCFROT(i,m)*FAREROT(i,m)
-!                         QFCLROT_g(i)=QFCLROT_g(i) + QFCLROT(i,m)*FAREROT(i,m)
-!                         ROFCROT_g(i)=ROFCROT_g(i) + ROFCROT(i,m)*FAREROT(i,m)
-!                         ROFNROT_g(i)=ROFNROT_g(i) + ROFNROT(i,m)*FAREROT(i,m)
-!                         WTRCROT_g(i)=WTRCROT_g(i) + WTRCROT(i,m)*FAREROT(i,m)
-!                         WTRSROT_g(i)=WTRSROT_g(i) + WTRSROT(i,m)*FAREROT(i,m)
-!                         WTRGROT_g(i)=WTRGROT_g(i) + WTRGROT(i,m)*FAREROT(i,m)
-!                         QFNROT_g(i) =QFNROT_g(i) + QFNROT(i,m)*FAREROT(i,m)
-!                         QFGROT_g(i) =QFGROT_g(i) + QFGROT(i,m)*FAREROT(i,m)
-!                         ROFROT_g(i) =ROFROT_g(i) + ROFROT(i,m)*FAREROT(i,m)
-!                         SNOROT_g(i) =SNOROT_g(i) + SNOROT(i,m)*FAREROT(i,m)
-!                         CDHROT_g(i) =CDHROT_g(i) + CDHROT(i,m)*FAREROT(i,m)
-!                         CDMROT_g(i) =CDMROT_g(i) + CDMROT(i,m)*FAREROT(i,m)
-!                         SFCUROT_g(i) =SFCUROT_g(i) + SFCUROT(i,m)*FAREROT(i,m)
-!                         SFCVROT_g(i) =SFCVROT_g(i) + SFCVROT(i,m)*FAREROT(i,m)
-!                         ACTLYR_g(i) = ACTLYR_g(i) + ACTLYR(i,m) * FAREROT(i,m)
-!                         FTABLE_g(i) = FTABLE_g(i) + FTABLE(i,m) * FAREROT(i,m)
-!
-! 425                 CONTINUE
-!
-!                     if ((iyear .ge. jhhsty) .and. (iyear .le. jhhendy)) then
-!                         if ((iday .ge. jhhstd) .and. (iday .le. jhhendd)) then
-!
-!                             IF (CTEM_ON) THEN
-!                                 WRITE(711,7200)IHOUR,IMIN,IDAY,IYEAR,(ANVEGROW_G(I,J),&
-!                                     &                 J=1,ICC),(RMLVEGROW_G(I,J),J=1,ICC)
-!                             ENDIF !CTEM_ON
-!
-!                             WRITE(641,6400) IHOUR,IMIN,IDAY,IYEAR,FSSTAR_G(i),FLSTAR_G(i),&
-!                                 &                  QH_G(i),QE_G(i),SNOMLT_G(i),BEG_G(i),GTOUT_G(i),&
-!                                 &                  SNOROT_G(I),RHOSROT_G(I),WSNOROT_G(I),&
-!                                 &                  ALTOT_G(i),ROFROT_G(I),TPN_G(i),ZPNDROT_G(I),&
-!                                 &                  CDHROT_G(I),CDMROT_G(I),SFCUROT_G(I),&
-!                                 &                  SFCVROT_G(I),UVROW(I)
-!                             WRITE(651,6500) IHOUR,IMIN,IDAY,IYEAR,(TBARROT_G(I,J)-&
-!                                 &                   TFREZ,THLQROT_G(I,J),THICROT_G(I,J),J=1,3),&
-!                                 &                   TCN_G(i),RCANROT_G(I),SCANROT_G(I),TSN_G(i),&
-!                                 &                   ZSN_G(i),TCN_G(i)-(TAROW(I)-TFREZ),&
-!                                 &                   TCANO(I)-TFREZ,TACGAT(I)-TFREZ
-!
-!                             IF(IGND.GT.3) THEN
-!                                 WRITE(661,6601) IHOUR,IMIN,IDAY,IYEAR,(TBARROT_G(I,J)-&
-!                                     &                   TFREZ,THLQROT_G(I,J),THICROT_G(I,J),J=1,IGND),&
-!                                     &                   (GFLXROT_G(I,J),J=1,IGND)
-!                             ELSE
-!                                 WRITE(661,6600) IHOUR,IMIN,IDAY,FSSROW(I),FDLROW(I),PREROW(I),&
-!                                     &                   TAROW(I)-TFREZ,UVROW(I),PRESROW(I),QAROW(I)
-!                             ENDIF
-!
-!                             WRITE(671,6700) IHOUR,IMIN,IDAY,IYEAR,&
-!                                 &                   TROFROT_G(I),TROOROT_G(I),TROSROT_G(I),&
-!                                 &                   TROBROT_G(I),ROFROT_G(I),ROFOROT_G(I),&
-!                                 &                   ROFSROT_G(I),ROFBROT_G(I),&
-!                                 &                   FCS_G(I),FGS_G(I),FC_G(I),FG_G(I)
-!                             WRITE(681,6800) IHOUR,IMIN,IDAY,IYEAR,&
-!                                 &                   FSGVROT_G(I),FSGSROT_G(I),FSGGROT_G(I),&
-!                                 &                   FLGVROT_G(I),FLGSROT_G(I),FLGGROT_G(I),&
-!                                 &                   HFSCROT_G(I),HFSSROT_G(I),HFSGROT_G(I),&
-!                                 &                   HEVCROT_G(I),HEVSROT_G(I),HEVGROT_G(I),&
-!                                 &                   HMFCROT_G(I),HMFNROT_G(I),&
-!                                 &                   (HMFGROT_G(I,J),J=1,3),&
-!                                 &                   HTCCROT_G(I),HTCSROT_G(I),&
-!                                 &                   (HTCROT_G(I,J),J=1,3)
-!                             WRITE(691,6900) IHOUR,IMIN,IDAY,IYEAR,&
-!                                 &                   PCFCROT_G(I),PCLCROT_G(I),PCPNROT_G(I),&
-!                                 &                   PCPGROT_G(I),QFCFROT_G(I),QFCLROT_G(I),&
-!                                 &                   QFNROT_G(I),QFGROT_G(I),(QFCROT_G(I,J),J=1,3),&
-!                                 &                   ROFCROT_G(I),ROFNROT_G(I),ROFOROT_G(I),&
-!                                 &                   ROFROT_G(I),WTRCROT_G(I),WTRSROT_G(I),&
-!                                 &                   WTRGROT_G(I)
-!                         endif
-!                     ENDIF ! if write half-hourly
-!
-! 450             CONTINUE
-!
-!             endif ! dohhoutput
-!
-!             !     * CALCULATE GRID CELL AVERAGE DIAGNOSTIC FIELDS.
-!
-!             if(dohhoutput) then !or dodayoutput???          ! stand alone mode, includes diagnostic fields
-!
-!                 DO 525 I=1,NLTEST
-!                     CDHROW(I)=0.
-!                     CDMROW(I)=0.
-!                     HFSROW(I)=0.
-!                     TFXROW(I)=0.
-!                     QEVPROW(I)=0.
-!                     QFSROW(I)=0.
-!                     QFXROW(I)=0.
-!                     PETROW(I)=0.
-!                     GAROW(I)=0.
-!                     EFROW(I)=0.
-!                     GTROW(I)=0.
-!                     QGROW(I)=0.
-!                     ALVSROW(I)=0.
-!                     ALIRROW(I)=0.
-!                     SFCTROW(I)=0.
-!                     SFCUROW(I)=0.
-!                     SFCVROW(I)=0.
-!                     SFCQROW(I)=0.
-!                     SFRHROW(I)=0.
-!                     FSNOROW(I)=0.
-!                     FSGVROW(I)=0.
-!                     FSGSROW(I)=0.
-!                     FSGGROW(I)=0.
-!                     FLGVROW(I)=0.
-!                     FLGSROW(I)=0.
-!                     FLGGROW(I)=0.
-!                     HFSCROW(I)=0.
-!                     HFSSROW(I)=0.
-!                     HFSGROW(I)=0.
-!                     HEVCROW(I)=0.
-!                     HEVSROW(I)=0.
-!                     HEVGROW(I)=0.
-!                     HMFCROW(I)=0.
-!                     HMFNROW(I)=0.
-!                     HTCCROW(I)=0.
-!                     HTCSROW(I)=0.
-!                     PCFCROW(I)=0.
-!                     PCLCROW(I)=0.
-!                     PCPNROW(I)=0.
-!                     PCPGROW(I)=0.
-!                     QFGROW(I)=0.
-!                     QFNROW(I)=0.
-!                     QFCLROW(I)=0.
-!                     QFCFROW(I)=0.
-!                     ROFROW(I)=0.
-!                     ROFOROW(I)=0.
-!                     ROFSROW(I)=0.
-!                     ROFBROW(I)=0.
-!                     ROFCROW(I)=0.
-!                     ROFNROW(I)=0.
-!                     ROVGROW(I)=0.
-!                     WTRCROW(I)=0.
-!                     WTRSROW(I)=0.
-!                     WTRGROW(I)=0.
-!                     DRROW(I)=0.
-!                     wtableROW(I)=0.
-!                     ILMOROW(I)=0.
-!                     UEROW(I)=0.
-!                     HBLROW(I)=0.
-!                     G12GRD(I)= 0.       !YW March 27, 2015
-!                     G23GRD(I)= 0.       !YW March 27, 2015
-!                     DO 500 J=1,IGND
-!                         HMFGROW(I,J)=0.
-!                         HTCROW(I,J)=0.
-!                         QFCROW(I,J)=0.
-!                         GFLXROW(I,J)=0.
-! 500                 CONTINUE
-! 525             CONTINUE
-!
-!                 DO 600 I=1,NLTEST
-!                     DO 575 M=1,NMTEST
-!                         CDHROW(I)=CDHROW(I)+CDHROT(I,M)*FAREROT(I,M)
-!                         CDMROW(I)=CDMROW(I)+CDMROT(I,M)*FAREROT(I,M)
-!                         HFSROW(I)=HFSROW(I)+HFSROT(I,M)*FAREROT(I,M)
-!                         TFXROW(I)=TFXROW(I)+TFXROT(I,M)*FAREROT(I,M)
-!                         QEVPROW(I)=QEVPROW(I)+QEVPROT(I,M)*FAREROT(I,M)
-!                         QFSROW(I)=QFSROW(I)+QFSROT(I,M)*FAREROT(I,M)
-!                         QFXROW(I)=QFXROW(I)+QFXROT(I,M)*FAREROT(I,M)
-!                         PETROW(I)=PETROW(I)+PETROT(I,M)*FAREROT(I,M)
-!                         GAROW(I)=GAROW(I)+GAROT(I,M)*FAREROT(I,M)
-!                         EFROW(I)=EFROW(I)+EFROT(I,M)*FAREROT(I,M)
-!                         GTROW(I)=GTROW(I)+GTROT(I,M)*FAREROT(I,M)
-!                         QGROW(I)=QGROW(I)+QGROT(I,M)*FAREROT(I,M)
-!                         ALVSROW(I)=ALVSROW(I)+ALVSROT(I,M)*FAREROT(I,M)
-!                         ALIRROW(I)=ALIRROW(I)+ALIRROT(I,M)*FAREROT(I,M)
-!                         SFCTROW(I)=SFCTROW(I)+SFCTROT(I,M)*FAREROT(I,M)
-!                         SFCUROW(I)=SFCUROW(I)+SFCUROT(I,M)*FAREROT(I,M)
-!                         SFCVROW(I)=SFCVROW(I)+SFCVROT(I,M)*FAREROT(I,M)
-!                         SFCQROW(I)=SFCQROW(I)+SFCQROT(I,M)*FAREROT(I,M)
-!                         SFRHROW(I)=SFRHROW(I)+SFRHROT(I,M)*FAREROT(I,M)
-!                         FSNOROW(I)=FSNOROW(I)+FSNOROT(I,M)*FAREROT(I,M)
-!                         FSGVROW(I)=FSGVROW(I)+FSGVROT(I,M)*FAREROT(I,M)
-!                         FSGSROW(I)=FSGSROW(I)+FSGSROT(I,M)*FAREROT(I,M)
-!                         FSGGROW(I)=FSGGROW(I)+FSGGROT(I,M)*FAREROT(I,M)
-!                         FLGVROW(I)=FLGVROW(I)+FLGVROT(I,M)*FAREROT(I,M)
-!                         FLGSROW(I)=FLGSROW(I)+FLGSROT(I,M)*FAREROT(I,M)
-!                         FLGGROW(I)=FLGGROW(I)+FLGGROT(I,M)*FAREROT(I,M)
-!                         HFSCROW(I)=HFSCROW(I)+HFSCROT(I,M)*FAREROT(I,M)
-!                         HFSSROW(I)=HFSSROW(I)+HFSSROT(I,M)*FAREROT(I,M)
-!                         HFSGROW(I)=HFSGROW(I)+HFSGROT(I,M)*FAREROT(I,M)
-!                         HEVCROW(I)=HEVCROW(I)+HEVCROT(I,M)*FAREROT(I,M)
-!                         HEVSROW(I)=HEVSROW(I)+HEVSROT(I,M)*FAREROT(I,M)
-!                         HEVGROW(I)=HEVGROW(I)+HEVGROT(I,M)*FAREROT(I,M)
-!                         HMFCROW(I)=HMFCROW(I)+HMFCROT(I,M)*FAREROT(I,M)
-!                         HMFNROW(I)=HMFNROW(I)+HMFNROT(I,M)*FAREROT(I,M)
-!                         HTCCROW(I)=HTCCROW(I)+HTCCROT(I,M)*FAREROT(I,M)
-!                         HTCSROW(I)=HTCSROW(I)+HTCSROT(I,M)*FAREROT(I,M)
-!                         PCFCROW(I)=PCFCROW(I)+PCFCROT(I,M)*FAREROT(I,M)
-!                         PCLCROW(I)=PCLCROW(I)+PCLCROT(I,M)*FAREROT(I,M)
-!                         PCPNROW(I)=PCPNROW(I)+PCPNROT(I,M)*FAREROT(I,M)
-!                         PCPGROW(I)=PCPGROW(I)+PCPGROT(I,M)*FAREROT(I,M)
-!                         QFGROW(I)=QFGROW(I)+QFGROT(I,M)*FAREROT(I,M)
-!                         QFNROW(I)=QFNROW(I)+QFNROT(I,M)*FAREROT(I,M)
-!                         QFCLROW(I)=QFCLROW(I)+QFCLROT(I,M)*FAREROT(I,M)
-!                         QFCFROW(I)=QFCFROW(I)+QFCFROT(I,M)*FAREROT(I,M)
-!                         ROFROW(I)=ROFROW(I)+ROFROT(I,M)*FAREROT(I,M)
-!                         ROFOROW(I)=ROFOROW(I)+ROFOROT(I,M)*FAREROT(I,M)
-!                         ROFSROW(I)=ROFSROW(I)+ROFSROT(I,M)*FAREROT(I,M)
-!                         ROFBROW(I)=ROFBROW(I)+ROFBROT(I,M)*FAREROT(I,M)
-!                         ROFCROW(I)=ROFCROW(I)+ROFCROT(I,M)*FAREROT(I,M)
-!                         ROFNROW(I)=ROFNROW(I)+ROFNROT(I,M)*FAREROT(I,M)
-!                         ROVGROW(I)=ROVGROW(I)+ROVGROT(I,M)*FAREROT(I,M)
-!                         WTRCROW(I)=WTRCROW(I)+WTRCROT(I,M)*FAREROT(I,M)
-!                         WTRSROW(I)=WTRSROW(I)+WTRSROT(I,M)*FAREROT(I,M)
-!                         WTRGROW(I)=WTRGROW(I)+WTRGROT(I,M)*FAREROT(I,M)
-!                         DRROW(I)=DRROW(I)+DRROT(I,M)*FAREROT(I,M)
-!                         wtableROW(I)=wtableROW(I)+wtableROT(I,M)*FAREROT(I,M)
-!                         ILMOROW(I)=ILMOROW(I)+ILMOROT(I,M)*FAREROT(I,M)
-!                         UEROW(I)=UEROW(I)+UEROT(I,M)*FAREROT(I,M)
-!                         HBLROW(I)=HBLROW(I)+HBLROT(I,M)*FAREROT(I,M)
-!                         G12GRD(I)=G12C(I)*FC(I)+G12G(I)*FG(I)+G12CS(I)*FCS(I)+&
-!                         G12GS(I)*FGS(I)     !YW March 27, 2015
-!                         G23GRD(I)=G23C(I)*FC(I)+G23G(I)*FG(I)+G23CS(I)*FCS(I)+&
-!                         G23GS(I)*FGS(I)     !YW March 27, 2015
-!                         DO 550 J=1,IGND
-!                             HMFGROW(I,J)=HMFGROW(I,J)+HMFGROT(I,M,J)*FAREROT(I,M)
-!                             HTCROW(I,J)=HTCROW(I,J)+HTCROT(I,M,J)*FAREROT(I,M)
-!                             QFCROW(I,J)=QFCROW(I,J)+QFCROT(I,M,J)*FAREROT(I,M)
-!                             GFLXROW(I,J)=GFLXROW(I,J)+GFLXROT(I,M,J)*FAREROT(I,M)
-! 550                     CONTINUE
-! 575                 CONTINUE
-! 600             CONTINUE
-!
-!             endif ! dodayoutput, for diagnostic fields
-!
-!             if(dodayoutput) then ! stand alone mode, includes daily output for class
-!
-!                 !     * ACCUMULATE OUTPUT DATA FOR DIURNALLY AVERAGED FIELDS. BOTH GRID
-!                 !       MEAN AND MOSAIC MEAN
-!                 !
-!                 DO 675 I=1,NLTEST
-!
-!                     IF (FSSROW(I) .gt. 0.) then
-!                         ALTOTACC(I)=ALTOTACC(I) + (FSSROW(I)-(FSGVROW(I)&
-!                             &                   +FSGSROW(I)+FSGGROW(I)))/FSSROW(I)
-!                         altotcntr_d(i)=altotcntr_d(i) + 1
-!                     END IF
-!
-!                     DO 650 M=1,NMTEST
-!                         PREACC(I)=PREACC(I)+PREROW(I)*FAREROT(I,M)*DELT
-!                         GTACC(I)=GTACC(I)+GTROT(I,M)*FAREROT(I,M)
-!                         QEVPACC(I)=QEVPACC(I)+QEVPROT(I,M)*FAREROT(I,M)
-!                         EVAPACC(I)=EVAPACC(I)+QFSROT(I,M)*FAREROT(I,M)*DELT
-!                         HFSACC(I)=HFSACC(I)+HFSROT(I,M)*FAREROT(I,M)
-!                         HMFNACC(I)=HMFNACC(I)+HMFNROT(I,M)*FAREROT(I,M)
-!                         ROFACC(I)=ROFACC(I)+ROFROT(I,M)*FAREROT(I,M)*DELT
-!                         OVRACC(I)=OVRACC(I)+ROFOROT(I,M)*FAREROT(I,M)*DELT
-!                         WTBLACC(I)=WTBLACC(I)+wtableROT(I,M)*FAREROT(I,M)
-!                         IF (FSSROW(I) .gt. 0.) then
-!                             ALTOTACC(I)=ALTOTACC(I) + (FSSROW(I)-(FSGVROW(I)&
-!                                         +FSGSROW(I)+FSGGROW(I)))/FSSROW(I)
-!                         END IF
-!                         DO 625 J=1,IGND
-!                             TBARACC(I,J)=TBARACC(I,J)+TBARROT(I,M,J)*FAREROT(I,M)
-!                             THLQACC(I,J)=THLQACC(I,J)+THLQROT(I,M,J)*FAREROT(I,M)
-!                             THICACC(I,J)=THICACC(I,J)+THICROT(I,M,J)*FAREROT(I,M)
-!                             THALACC(I,J)=THALACC(I,J)+(THLQROT(I,M,J)+THICROT(I,M,J))&
-!                                 &                    *FAREROT(I,M)
-! 625                     CONTINUE
-!                         ALVSACC(I)=ALVSACC(I)+ALVSROT(I,M)*FAREROT(I,M)*FSVHROW(I)
-!                         ALIRACC(I)=ALIRACC(I)+ALIRROT(I,M)*FAREROT(I,M)*FSIHROW(I)
-!                         IF(SNOROT(I,M).GT.0.0) THEN
-!                             RHOSACC(I)=RHOSACC(I)+RHOSROT(I,M)*FAREROT(I,M)
-!                             TSNOACC(I)=TSNOACC(I)+TSNOROT(I,M)*FAREROT(I,M)
-!                             WSNOACC(I)=WSNOACC(I)+WSNOROT(I,M)*FAREROT(I,M)
-!                             SNOARE(I)=SNOARE(I)+FAREROT(I,M)
-!                         ENDIF
-!                         IF(TCANROT(I,M).GT.0.5) THEN
-!                             TCANACC(I)=TCANACC(I)+TCANROT(I,M)*FAREROT(I,M)
-!                             CANARE(I)=CANARE(I)+FAREROT(I,M)
-!                         ENDIF
-!                         SNOACC(I)=SNOACC(I)+SNOROT(I,M)*FAREROT(I,M)
-!                         RCANACC(I)=RCANACC(I)+RCANROT(I,M)*FAREROT(I,M)
-!                         SCANACC(I)=SCANACC(I)+SCANROT(I,M)*FAREROT(I,M)
-!                         GROACC(I)=GROACC(I)+GROROT(I,M)*FAREROT(I,M)
-!                         FSINACC(I)=FSINACC(I)+FSSROW(I)*FAREROT(I,M)
-!                         FLINACC(I)=FLINACC(I)+FDLROW(I)*FAREROT(I,M)
-!                         FLUTACC(I)=FLUTACC(I)+SBC*GTROT(I,M)**4*FAREROT(I,M)
-!                         TAACC(I)=TAACC(I)+TAROW(I)*FAREROT(I,M)
-!                         UVACC(I)=UVACC(I)+UVROW(I)*FAREROT(I,M)
-!                         PRESACC(I)=PRESACC(I)+PRESROW(I)*FAREROT(I,M)
-!                         QAACC(I)=QAACC(I)+QAROW(I)*FAREROT(I,M)
-!                         G12ACC(I)=G12ACC(I)+G12GRD(I)*FAREROT(I,M)  !YW March 23, 2015
-!                         G23ACC(I)=G23ACC(I)+G23GRD(I)*FAREROT(I,M)  !YW March 23, 2015
-! 650                 CONTINUE
-! 675             CONTINUE
-!
-!                 ! * CALCULATE AND PRINT DAILY AVERAGES.
-!
-!                 IF(NCOUNT.EQ.NDAY) THEN
-!
-!                     DO 800 I=1,NLTEST
-!                         PREACC(I)=PREACC(I)
-!                         GTACC(I)=GTACC(I)/REAL(NDAY)
-!                         QEVPACC(I)=QEVPACC(I)/REAL(NDAY)
-!                         EVAPACC(I)=EVAPACC(I)
-!                         HFSACC(I)=HFSACC(I)/REAL(NDAY)
-!                         HMFNACC(I)=HMFNACC(I)/REAL(NDAY)
-!                         ROFACC(I)=ROFACC(I)
-!                         OVRACC(I)=OVRACC(I)
-!                         WTBLACC(I)=WTBLACC(I)/REAL(NDAY)
-!                         DO 725 J=1,IGND
-!                             TBARACC(I,J)=TBARACC(I,J)/REAL(NDAY)
-!                             THLQACC(I,J)=THLQACC(I,J)/REAL(NDAY)
-!                             THICACC(I,J)=THICACC(I,J)/REAL(NDAY)
-!                             THALACC(I,J)=THALACC(I,J)/REAL(NDAY)
-! 725                     CONTINUE
-!                         IF(FSINACC(I).GT.0.0) THEN
-!                             ALVSACC(I)=ALVSACC(I)/(FSINACC(I)*0.5)
-!                             ALIRACC(I)=ALIRACC(I)/(FSINACC(I)*0.5)
-!                         ELSE
-!                             ALVSACC(I)=0.0
-!                             ALIRACC(I)=0.0
-!                         ENDIF
-!                         IF(SNOARE(I).GT.0.0) THEN
-!                             RHOSACC(I)=RHOSACC(I)/SNOARE(I)
-!                             TSNOACC(I)=TSNOACC(I)/SNOARE(I)
-!                             WSNOACC(I)=WSNOACC(I)/SNOARE(I)
-!                         ENDIF
-!                         IF(CANARE(I).GT.0.0) THEN
-!                             TCANACC(I)=TCANACC(I)/CANARE(I)
-!                         ENDIF
-!                         SNOACC(I)=SNOACC(I)/REAL(NDAY)
-!                         RCANACC(I)=RCANACC(I)/REAL(NDAY)
-!                         SCANACC(I)=SCANACC(I)/REAL(NDAY)
-!                         GROACC(I)=GROACC(I)/REAL(NDAY)
-!                         FSINACC(I)=FSINACC(I)/REAL(NDAY)
-!                         FLINACC(I)=FLINACC(I)/REAL(NDAY)
-!                         FLUTACC(I)=FLUTACC(I)/REAL(NDAY)
-!                         TAACC(I)=TAACC(I)/REAL(NDAY)
-!                         UVACC(I)=UVACC(I)/REAL(NDAY)
-!                         PRESACC(I)=PRESACC(I)/REAL(NDAY)
-!                         QAACC(I)=QAACC(I)/REAL(NDAY)
-!                         if (altotcntr_d(i) > 0) then
-!                             ALTOTACC(I)=ALTOTACC(I)/REAL(altotcntr_d(i))
-!                         else
-!                             ALTOTACC(I)=0.
-!                         end if
-!                         FSSTAR=FSINACC(I)*(1.-ALTOTACC(I))
-!                         FLSTAR=FLINACC(I)-FLUTACC(I)
-!                         QH=HFSACC(I)
-!                         QE=QEVPACC(I)
-!                         BEG=FSSTAR+FLSTAR-QH-QE
-!                         SNOMLT=HMFNACC(I)
-!                         IF(RHOSACC(I).GT.0.0) THEN
-!                             ZSN=SNOACC(I)/RHOSACC(I)
-!                         ELSE
-!                             ZSN=0.0
-!                         ENDIF
-!                         IF(TCANACC(I).GT.0.01) THEN
-!                             TCN=TCANACC(I)-TFREZ
-!                         ELSE
-!                             TCN=0.0
-!                         ENDIF
-!                         IF(TSNOACC(I).GT.0.01) THEN
-!                             TSN=TSNOACC(I)-TFREZ
-!                         ELSE
-!                             TSN=0.0
-!                         ENDIF
-!                         GTOUT=GTACC(I)-TFREZ
-!
-!                         if ((iyear .ge. jdsty) .and. (iyear .le. jdendy)) then
-!                             if ((iday .ge. jdstd) .and. (iday .le. jdendd)) then
-!
-!                                 WRITE(61,6100) IDAY,IYEAR,FSSTAR,FLSTAR,QH,QE,SNOMLT,&
-!                                     &                       BEG,GTOUT,SNOACC(I),RHOSACC(I),&
-!                                     &                       WSNOACC(I),ALTOTACC(I),ROFACC(I),CUMSNO
-!                                 IF(IGND.GT.3) THEN
-!                                     WRITE(62,6201) IDAY,IYEAR,(TBARACC(I,J)-TFREZ,&
-!                                         &                       THLQACC(I,J),THICACC(I,J),J=1,IGND),&
-!                                         &                       ACTLYR_G(I),FTABLE_g(I)
-!                                 ELSE
-!                                     WRITE(62,6200) IDAY,IYEAR,(TBARACC(I,J)-TFREZ,& !                                         &                       THLQACC(I,J),THICACC(I,J),J=1,3),&
-!                                         &                       TCN,RCANACC(I),SCANACC(I),TSN,ZSN,&
-!                                         &                       ACTLYR_G(I),FTABLE_g(I)
-!                                 ENDIF
-!                                 WRITE(63,6300) IDAY,IYEAR,FSINACC(I),FLINACC(I),&
-!                                     &                       TAACC(I)-TFREZ,UVACC(I),PRESACC(I),&
-!                                     &                       QAACC(I),PREACC(I),EVAPACC(I)
-!
-!                             endif
-!                         ENDIF
-!
-!                         !    ----peatland output-----------------------------------------------\
-!
-!                         write(99,6999)  IDAY,IYEAR,WTBLACC(i), ZSN,PREACC(i),EVAPACC(i),ROFACC(i),g12acc(i),g23acc(i)
-! 6999    format(1X,I4,I5,10f12.3)
-!                         !    ----YW March 23, 2015 --------------------------------------------/
-!
-!                         !* RESET ACCUMULATOR ARRAYS.
-!
-!                         PREACC(I)=0.
-!                         GTACC(I)=0.
-!                         QEVPACC(I)=0.
-!                         HFSACC(I)=0.
-!                         HMFNACC(I)=0.
-!                         ROFACC(I)=0.
-!                         SNOACC(I)=0.
-!                         CANARE(I)=0.
-!                         SNOARE(I)=0.
-!                         OVRACC(I)=0.
-!                         WTBLACC(I)=0.
-!                         DO 750 J=1,IGND
-!                             TBARACC(I,J)=0.
-!                             THLQACC(I,J)=0.
-!                             THICACC(I,J)=0.
-!                             THALACC(I,J)=0.
-! 750                     CONTINUE
-!                         ALVSACC(I)=0.
-!                         ALIRACC(I)=0.
-!                         RHOSACC(I)=0.
-!                         TSNOACC(I)=0.
-!                         WSNOACC(I)=0.
-!                         TCANACC(I)=0.
-!                         RCANACC(I)=0.
-!                         SCANACC(I)=0.
-!                         GROACC(I)=0.
-!                         FSINACC(I)=0.
-!                         FLINACC(I)=0.
-!                         TAACC(I)=0.
-!                         UVACC(I)=0.
-!                         PRESACC(I)=0.
-!                         QAACC(I)=0.
-!                         ALTOTACC(I) = 0.
-!                         EVAPACC(I)=0.
-!                         FLUTACC(I)=0.
-! 800                 CONTINUE
-!
-!                 ENDIF ! IF(NCOUNT.EQ.NDAY)
-!
-!                 !     CALCULATE AND PRINT MOSAIC DAILY AVERAGES.
-!
-!                 !       start -> FLAG JM
-!                 DO 676 I=1,NLTEST
-!                     DO 658 M=1,NMTEST
-!                         PREACC_M(I,M)=PREACC_M(I,M)+PREROW(I)*DELT
-!                         GTACC_M(I,M)=GTACC_M(I,M)+GTROT(I,M)
-!                         QEVPACC_M(I,M)=QEVPACC_M(I,M)+QEVPROT(I,M)
-!                         EVAPACC_M(I,M)=EVAPACC_M(I,M)+QFSROT(I,M)*DELT
-!                         HFSACC_M(I,M)=HFSACC_M(I,M)+HFSROT(I,M)
-!                         HMFNACC_M(I,M)=HMFNACC_M(I,M)+HMFNROT(I,M)
-!                         ROFACC_M(I,M)=ROFACC_M(I,M)+ROFROT(I,M)*DELT
-!                         OVRACC_M(I,M)=OVRACC_M(I,M)+ROFOROT(I,M)*DELT
-!                         WTBLACC_M(I,M)=WTBLACC_M(I,M)+wtableROT(I,M)
-!                         DO 626 J=1,IGND
-!                             TBARACC_M(I,M,J)=TBARACC_M(I,M,J)+TBARROT(I,M,J)
-!                             THLQACC_M(I,M,J)=THLQACC_M(I,M,J)+THLQROT(I,M,J)
-!                             THICACC_M(I,M,J)=THICACC_M(I,M,J)+THICROT(I,M,J)
-!                             THALACC_M(I,M,J)=THALACC_M(I,M,J)+(THLQROT(I,M,J)+THICROT(I,M,J))
-! 626                     CONTINUE
-!                         ALVSACC_M(I,M)=ALVSACC_M(I,M)+ALVSROT(I,M)*FSVHROW(I)
-!                         ALIRACC_M(I,M)=ALIRACC_M(I,M)+ALIRROT(I,M)*FSIHROW(I)
-!                         IF(SNOROT(I,M).GT.0.0) THEN
-!                             RHOSACC_M(I,M)=RHOSACC_M(I,M)+RHOSROT(I,M)
-!                             TSNOACC_M(I,M)=TSNOACC_M(I,M)+TSNOROT(I,M)
-!                             WSNOACC_M(I,M)=WSNOACC_M(I,M)+WSNOROT(I,M)
-!                             SNOARE_M(I,M) = SNOARE_M(I,M) + 1.0 !FLAG test.
-!                         ENDIF
-!                         IF(TCANROT(I,M).GT.0.5) THEN
-!                             TCANACC_M(I,M)=TCANACC_M(I,M)+TCANROT(I,M)
-!                         !              CANARE(I)=CANARE(I)+FAREROT(I,M)
-!                         ENDIF
-!                         SNOACC_M(I,M)=SNOACC_M(I,M)+SNOROT(I,M)
-!                         RCANACC_M(I,M)=RCANACC_M(I,M)+RCANROT(I,M)
-!                         SCANACC_M(I,M)=SCANACC_M(I,M)+SCANROT(I,M)
-!                         GROACC_M(I,M)=GROACC_M(I,M)+GROROT(I,M)
-!                         IF (FSSROW(I) .gt. 0.) THEN ! we will reuse the altotcntr_d counter values so don't need to do again.
-!                             ALTOTACC_M(I,M)=ALTOTACC_M(I,M) + (FSSROW(I)-&
-!                                 &                    (FSGVROT(I,M)+FSGSROT(I,M)+&
-!                                 &                     FSGGROT(I,M)))/FSSROW(I)
-!                         END IF
-!                         FSINACC_M(I,M)=FSINACC_M(I,M)+FSSROW(I)
-!                         FLINACC_M(I,M)=FLINACC_M(I,M)+FDLROW(I)
-!                         FLUTACC_M(I,M)=FLUTACC_M(I,M)+SBC*GTROT(I,M)**4
-!                         TAACC_M(I,M)=TAACC_M(I,M)+TAROW(I)
-!                         UVACC_M(I,M)=UVACC_M(I,M)+UVROW(I)
-!                         PRESACC_M(I,M)=PRESACC_M(I,M)+PRESROW(I)
-!                         QAACC_M(I,M)=QAACC_M(I,M)+QAROW(I)
-! 658                 CONTINUE
-! 676             CONTINUE
-!
-!                 !CALCULATE AND PRINT DAILY AVERAGES.
-!
-!                 IF(NCOUNT.EQ.NDAY) THEN
-!
-!                     DO 808 I=1,NLTEST
-!                         DO 809 M=1,NMTEST
-!                             PREACC_M(I,M)=PREACC_M(I,M)     !became [kg m-2 day-1] instead of [kg m-2 s-1]
-!                             GTACC_M(I,M)=GTACC_M(I,M)/REAL(NDAY)
-!                             QEVPACC_M(I,M)=QEVPACC_M(I,M)/REAL(NDAY)
-!                             EVAPACC_M(I,M)=EVAPACC_M(I,M)   !became [kg m-2 day-1] instead of [kg m-2 s-1]
-!                             HFSACC_M(I,M)=HFSACC_M(I,M)/REAL(NDAY)
-!                             HMFNACC_M(I,M)=HMFNACC_M(I,M)/REAL(NDAY)
-!                             ROFACC_M(I,M)=ROFACC_M(I,M)   !became [kg m-2 day-1] instead of [kg m-2 s-1
-!                             OVRACC_M(I,M)=OVRACC_M(I,M)   !became [kg m-2 day-1] instead of [kg m-2 s-1]
-!                             WTBLACC_M(I,M)=WTBLACC_M(I,M)/REAL(NDAY)
-!                             DO 726 J=1,IGND
-!                                 TBARACC_M(I,M,J)=TBARACC_M(I,M,J)/REAL(NDAY)
-!                                 THLQACC_M(I,M,J)=THLQACC_M(I,M,J)/REAL(NDAY)
-!                                 THICACC_M(I,M,J)=THICACC_M(I,M,J)/REAL(NDAY)
-!                                 THALACC_M(I,M,J)=THALACC_M(I,M,J)/REAL(NDAY)
-! 726                         CONTINUE
-!
-!                             IF(FSINACC_M(I,M).GT.0.0) THEN
-!                                 ALVSACC_M(I,M)=ALVSACC_M(I,M)/(FSINACC_M(I,M)*0.5)
-!                                 ALIRACC_M(I,M)=ALIRACC_M(I,M)/(FSINACC_M(I,M)*0.5)
-!                             ELSE
-!                                 ALVSACC_M(I,M)=0.0
-!                                 ALIRACC_M(I,M)=0.0
-!                             ENDIF
-!
-!                             SNOACC_M(I,M)=SNOACC_M(I,M)/REAL(NDAY)
-!                             if (SNOARE_M(I,M) .GT. 0.) THEN
-!                                 RHOSACC_M(I,M)=RHOSACC_M(I,M)/SNOARE_M(I,M)
-!                                 TSNOACC_M(I,M)=TSNOACC_M(I,M)/SNOARE_M(I,M)
-!                                 WSNOACC_M(I,M)=WSNOACC_M(I,M)/SNOARE_M(I,M)
-!                             END IF
-!                             TCANACC_M(I,M)=TCANACC_M(I,M)/REAL(NDAY)
-!                             RCANACC_M(I,M)=RCANACC_M(I,M)/REAL(NDAY)
-!                             SCANACC_M(I,M)=SCANACC_M(I,M)/REAL(NDAY)
-!                             GROACC_M(I,M)=GROACC_M(I,M)/REAL(NDAY)
-!                             FSINACC_M(I,M)=FSINACC_M(I,M)/REAL(NDAY)
-!                             FLINACC_M(I,M)=FLINACC_M(I,M)/REAL(NDAY)
-!                             FLUTACC_M(I,M)=FLUTACC_M(I,M)/REAL(NDAY)
-!                             TAACC_M(I,M)=TAACC_M(I,M)/REAL(NDAY)
-!                             UVACC_M(I,M)=UVACC_M(I,M)/REAL(NDAY)
-!                             PRESACC_M(I,M)=PRESACC_M(I,M)/REAL(NDAY)
-!                             QAACC_M(I,M)=QAACC_M(I,M)/REAL(NDAY)
-!                             if (altotcntr_d(i) > 0) then ! altotcntr_d(i) could be 0
-!                                 ALTOTACC_M(I,M)=ALTOTACC_M(I,M)/REAL(altotcntr_d(i))
-!                             else
-!                                 ALTOTACC_M(I,M)=0.
-!                             endif
-!                             FSSTAR=FSINACC_M(I,M)*(1.-ALTOTACC_M(I,M))
-!                             FLSTAR=FLINACC_M(I,M)-FLUTACC_M(I,M)
-!                             QH=HFSACC_M(I,M)
-!                             QE=QEVPACC_M(I,M)
-!                             QEVPACC_M_SAVE(I,M)=QEVPACC_M(I,M)   !FLAG! What is the point of this? JM Apr 12015
-!                             BEG=FSSTAR+FLSTAR-QH-QE
-!                             SNOMLT=HMFNACC_M(I,M)
-!
-!                             IF(RHOSACC_M(I,M).GT.0.0) THEN
-!                                 ZSN=SNOACC_M(I,M)/RHOSACC_M(I,M)
-!                             ELSE
-!                                 ZSN=0.0
-!                             ENDIF
-!
-!                             IF(TCANACC_M(I,M).GT.0.01) THEN
-!                                 TCN=TCANACC_M(I,M)-TFREZ
-!                             ELSE
-!                                 TCN=0.0
-!                             ENDIF
-!
-!                             IF(TSNOACC_M(I,M).GT.0.01) THEN
-!                                 TSN=TSNOACC_M(I,M)-TFREZ
-!                             ELSE
-!                                 TSN=0.0
-!                             ENDIF
-!
-!                             GTOUT=GTACC_M(I,M)-TFREZ
-!
-!                             if ((iyear .ge. jdsty) .and. (iyear .le. jdendy)) then
-!                                 if ((iday .ge. jdstd) .and. (iday .le. jdendd)) then
-!                                     !
-!                                     !         WRITE TO OUTPUT FILES
-!                                     !
-!                                     WRITE(611,6100) IDAY,IYEAR,FSSTAR,FLSTAR,QH,QE,SNOMLT,&
-!                                         &                    BEG,GTOUT,SNOACC_M(I,M),RHOSACC_M(I,M),&
-!                                         &                    WSNOACC_M(I,M),ALTOTACC_M(I,M),ROFACC_M(I,M),&
-!                                         &                    CUMSNO,' TILE ',M
-!                                     IF(IGND.GT.3) THEN
-!                                         WRITE(621,6201) IDAY,IYEAR,(TBARACC_M(I,M,J)-TFREZ,&
-!                                             &                  THLQACC_M(I,M,J),THICACC_M(I,M,J),J=1,IGND)&
-!                                             &                  ,ACTLYR(I,M), FTABLE(I,M),' TILE ',M
-!                                     ELSE
-!                                         WRITE(621,6200) IDAY,IYEAR,(TBARACC_M(I,M,J)-TFREZ,&
-!                                             &                  THLQACC_M(I,M,J),THICACC_M(I,M,J),J=1,3),&
-!                                             &                  TCN,RCANACC_M(I,M),SCANACC_M(I,M),TSN,ZSN,&
-!                                             &                  ' TILE ',M
-!                                     ENDIF
-!                                     WRITE(631,6300) IDAY,IYEAR,FSINACC_M(I,M),FLINACC_M(I,M),&
-!                                         &                  TAACC_M(I,M)-TFREZ,UVACC_M(I,M),PRESACC_M(I,M),&
-!                                         &                  QAACC_M(I,M),PREACC_M(I,M),EVAPACC_M(I,M),&
-!                                         &                  ' TILE ',M
-!                                 endif
-!                             ENDIF ! IF write daily
-!
-!                             ! INITIALIZATION FOR MOSAIC TILE AND GRID VARIABLES
-!
-!                             call resetclassaccum(nltest,nmtest)
-!
-! 809                     CONTINUE
-! 808                 CONTINUE
-!                 ENDIF ! IF(NCOUNT.EQ.NDAY)
-!             ENDIF !  IFdodayoutput
 
             !=======================================================================
 
@@ -4809,8 +3802,8 @@ contains
                 if (dodayoutput .and.&
                    (runyr >= jdsty).and. &
                    (runyr <=jdendy) .and. &
-                   (iday   >= jdstd).and.&
-                   (iday   <= jdendd)) call ctem_daily_aw(lonLocalIndex,latLocalIndex,nltest,&
+                   (iday  >= jdstd).and.&
+                   (iday  <= jdendd)) call ctem_daily_aw(lonLocalIndex,latLocalIndex,nltest,&
                                                          nmtest,iday,ncount,nday,&
                                                          runyr,grclarea,ipeatlandrow)
 

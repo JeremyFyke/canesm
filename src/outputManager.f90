@@ -218,6 +218,8 @@ contains
                 validGroup = .true.
             elseif (c_switch%lnduseon .and. trim(descriptor%group) == "land") then
                 validGroup = .true.
+            elseif (c_switch%Ncycle_on .and. c_switch%fertilizeron .and. trim(descriptor%group) == "fer") then
+                validGroup = .true.
             elseif ((c_switch%lnduseon .or. c_switch%dofire) .and. trim(descriptor%group) == "land+fire") then
                 validGroup = .true.
             elseif (c_switch%PFTCompetition .and. trim(descriptor%group) == "PFTCompetition") then

@@ -19,7 +19,8 @@ public :: resetMosaicAccum
 !>switches for running the model, read from the joboptions file
 type ctem_switches
 
-    logical :: ctem_on          !<True if this run includes the biogeochemistry parameterizations (CTEM)
+    logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
+    logical :: Ncycle_on        !< True if this run includes Nitrogen Cycle processes 
     integer :: metLoop          !< no. of times the meteorological data is to be looped over. this
                                 !< option is useful to equilibrate CTEM's C pools
     logical :: leap             !< set to true if the meteorological file includes leap years
@@ -29,11 +30,11 @@ type ctem_switches
     integer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
     integer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
 
-    logical :: transientCO2     !<use \f$CO_2\f$ time series, if false, fixedYearCO2 is used
+    logical :: transientCO2     !< use \f$CO_2\f$ time series, if false, fixedYearCO2 is used
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
-    logical :: transientCH4     !<use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
+    logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
     character(350) :: CH4File   !< Location of the netcdf file containing atmospheric \f$CH_4\f$ values
     integer :: fixedYearCH4     !< set the year to use for atmospheric \f$CH_4\f$ if transientCH4 is false. (ppmv)
 
@@ -61,6 +62,11 @@ type ctem_switches
     integer :: fixedYearLUC     !<Set the year to use for land cover if lnduseon is false. If set to -9999,
                                 !<we use the PFT distribution found in the initialization file. Any other year
                                 !<we search for that year in the LUCFile
+
+    logical :: fertilizeron     !<If true then fertilizer is read in from FERFile and changes annually 
+    character(350) :: FERFile   !<Location of the netcdf file containing fertilizer information
+    integer :: fixedYearFER     !<Set the year to use for fertilizer if fertilizeron is false.
+    logical :: transientFER     !< use fertilizertime series, if false, fixedYearFER is used 
 
     logical :: transientOBSWETF    !< use observed wetland fraction time series, otherwise use fixedYearOBSWETF
     character(350) :: OBSWETFFile  !< Location of the netcdf file containing observed wetland fraction
@@ -294,6 +300,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: gavgscms              !<grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: burnfrac              !<areal fraction burned due to fire for every grid cell (%)
     real, allocatable, dimension(:,:) :: popdin                !<population density \f$(people / km^2)\f$
+    real, allocatable, dimension(:,:) :: nfertil               !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:,:) :: lterm                 !<lightning term for fire probabilty calc
     real, allocatable, dimension(:,:) :: extnprob              !<fire extingusinging probability
     real, allocatable, dimension(:,:) :: prbfrhuc              !<probability of fire due to human causes
@@ -499,6 +506,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: burnvegf   !<per PFT fraction burned of that PFT's area
     real, allocatable, dimension(:,:) :: smfuncveg  !<
     real, allocatable, dimension(:)   :: popdin     !<population density (people / \f$km^2\f$)
+    real, allocatable, dimension(:)   :: nfertil    !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:,:) :: bterm      !<biomass term for fire probabilty calc
     real, allocatable, dimension(:)   :: lterm      !<lightning term for fire probabilty calc
     real, allocatable, dimension(:,:) :: mterm      !<moisture term for fire probabilty calc
@@ -1283,6 +1291,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%gavgscms(nlat,nmos),&
          vrot%burnfrac(nlat,nmos),&
          vrot%popdin  (nlat,nmos),&
+         vrot%nfertil (nlat,nmos),&
          vrot%lterm   (nlat,nmos),&
          vrot%extnprob(nlat,nmos),&
          vrot%prbfrhuc(nlat,nmos),&
@@ -1430,6 +1439,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%rmr (ilg),&
          vgat%burnfrac (ilg),&
          vgat%popdin (ilg),&
+         vgat%nfertil (ilg),&
          vgat%extnprob (ilg),&
          vgat%prbfrhuc (ilg),&
          vgat%dayl_max (ilg),&

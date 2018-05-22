@@ -34,9 +34,11 @@ module model_state_drivers
     real, dimension(:), allocatable :: LGHTTime             !< The time from the lightning density file (usually months)
     real, dimension(:), allocatable :: LGHTFromFile         !< The array of lightning density from the LGHTFile
     integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
+    integer, dimension(:), allocatable :: FERTime           !< The time from the FER file  
     real, dimension(:,:), allocatable :: LUCFromFile        !< The array of LUC from the LUCFile
-    real, dimension(:), allocatable :: OBSWETFTime       !< The time from the observed wetland distribution file
-    real, dimension(:), allocatable :: OBSWETFFromFile    !< The array of observed wetland distribution from the OBSWETFFile
+    real, dimension(:), allocatable :: FERFromFile          !< The array of FER from the FERFile
+    real, dimension(:), allocatable :: OBSWETFTime          !< The time from the observed wetland distribution file
+    real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
     real, dimension(:), allocatable :: metTime              !< The time from the Met file
     real, dimension(:), allocatable :: metFss               !< Incoming shortwave radiation from metFile \f$[W m^{-2} ]\f$
@@ -61,6 +63,7 @@ module model_state_drivers
     integer :: popid                                !> netcdf file id for the population density input file
     integer :: lghtid                               !> netcdf file id for the lightning density input file
     integer :: lucid                                !> netcdf file id for the land use change input file
+    integer :: ferid                                !> netcdf file id for the fertilizer input file 
     integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
 
     real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
@@ -95,6 +98,7 @@ contains
         character(350), pointer          :: POPDFile
         character(350), pointer          :: LGHTFile
         character(350), pointer          :: LUCFile
+        character(350), pointer          :: FERFile
         character(350), pointer          :: OBSWETFFile
         character(350), pointer          :: metFileFss
         character(350), pointer          :: metFileFdl
@@ -104,11 +108,15 @@ contains
         character(350), pointer          :: metFileUv
         character(350), pointer          :: metFilePres
         logical, pointer                 :: ctem_on
+        logical, pointer                 :: Ncycle_on
         logical, pointer                 :: dofire
         logical, pointer                 :: lnduseon
+        logical, pointer                 :: fertilizeron
         integer, pointer                 :: fixedYearLUC
         logical, pointer                 :: transientOBSWETF
         integer, pointer                 :: fixedYearOBSWETF
+        integer, pointer                 :: fixedYearFER
+
 
         ! Local vars
         integer, allocatable, dimension(:,:) :: mask
@@ -127,12 +135,16 @@ contains
         POPDFile                => c_switch%POPDFile
         LGHTFile                => c_switch%LGHTFile
         LUCFile                 => c_switch%LUCFile
+        FERFile                 => c_switch%FERFile
         OBSWETFFile             => c_switch%OBSWETFFile
         ctem_on                 => c_switch%ctem_on
+        Ncycle_on               => c_switch%Ncycle_on
         dofire                  => c_switch%dofire
         lnduseon                => c_switch%lnduseon
+        fertilizeron            => c_switch%fertilizeron
         transientOBSWETF        => c_switch%transientOBSWETF
         fixedYearLUC            => c_switch%fixedYearLUC
+        fixedYearFER            => c_switch%fixedYearFER
         fixedYearOBSWETF        => c_switch%fixedYearOBSWETF
         metFileFss              => c_switch%metFileFss
         metFileFdl              => c_switch%metFileFdl
@@ -305,6 +317,9 @@ contains
             if (transientOBSWETF .or. (fixedYearOBSWETF .ne. -9999)) then
                 obswetid = ncOpen(OBSWETFFile, nf90_nowrite)
             end if
+            if (fertilizeron .or. (fixedYearFER .ne. -9999)) then
+                ferid = ncOpen(FERFile, nf90_nowrite)
+            end if
         end if
 
         !> Open the meteorological forcing files
@@ -393,11 +408,13 @@ contains
 
         real, pointer, dimension(:,:)   :: TBASROT !<
         logical, pointer :: ctem_on
+        logical, pointer :: Ncycle_on
         logical, pointer :: dofire
         logical, pointer :: PFTCompetition
         logical, pointer :: inibioclim
         logical, pointer :: start_bare
         logical, pointer :: lnduseon
+        logical, pointer :: fertilizeron
         real, pointer, dimension(:,:,:) :: fcancmxrow           !
         real, pointer, dimension(:,:,:) :: gleafmasrow          !
         real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
@@ -439,11 +456,13 @@ contains
 
         ! point pointers:
         ctem_on           => c_switch%ctem_on
+        Ncycle_on         => c_switch%Ncycle_on
         dofire            => c_switch%dofire
         PFTCompetition    => c_switch%PFTCompetition
         inibioclim        => c_switch%inibioclim
         start_bare        => c_switch%start_bare
         lnduseon          => c_switch%lnduseon
+        fertilizeron      => c_switch%fertilizeron
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -821,8 +840,10 @@ contains
         real, pointer, dimension(:,:)   :: GROROT
 
         logical, pointer :: ctem_on
+        logical, pointer :: Ncycle_on
         logical, pointer :: PFTCompetition
         logical, pointer :: lnduseon
+        logical, pointer :: fertilizeron
         real, pointer, dimension(:,:,:) :: fcancmxrow           !
         real, pointer, dimension(:,:,:) :: gleafmasrow          !
         real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
@@ -857,8 +878,10 @@ contains
 
         ! point pointers:
         ctem_on           => c_switch%ctem_on
+        Ncycle_on         => c_switch%Ncycle_on
         PFTCompetition    => c_switch%PFTCompetition
         lnduseon          => c_switch%lnduseon
+        fertilizeron      => c_switch%fertilizeron
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -974,10 +997,10 @@ contains
 
 
         use fileIOModule
-        use generalUtils, only : parseTimeStamp
+        use generalUtils,   only : parseTimeStamp
         use ctem_statevars, only : c_switch,vrot
-        use ctem_params, only : icc,nmos
-        use outputManager, only : checkForTime
+        use ctem_params,    only : icc,nmos
+        use outputManager,  only : checkForTime
 
         implicit none
 
@@ -988,6 +1011,7 @@ contains
         integer :: lonloc,latloc
         integer :: i,arrindex,m,numPFTsinFile,d
         real, dimension(:), allocatable :: fileTime
+        logical, pointer :: Ncycle_on
         logical, pointer :: transientCO2
         integer, pointer :: fixedYearCO2
         logical, pointer :: transientCH4
@@ -998,14 +1022,18 @@ contains
         integer, pointer :: fixedYearLGHT
         logical, pointer :: lnduseon
         integer, pointer :: fixedYearLUC
+        logical, pointer :: fertilizeron
+        integer, pointer :: fixedYearFER
+        logical, pointer :: transientFER
         logical, pointer :: transientOBSWETF
         integer, pointer :: fixedYearOBSWETF
 
         real, dimension(5) :: dateTime
         real :: startLGHTTime,startWETTime
-        real, pointer, dimension(:,:) :: co2concrow
-        real, pointer, dimension(:,:) :: ch4concrow
-        real, pointer, dimension(:,:) :: popdinrow
+        real, pointer, dimension(:,:)   :: co2concrow
+        real, pointer, dimension(:,:)   :: ch4concrow
+        real, pointer, dimension(:,:)   :: popdinrow
+        real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
 
         transientCO2    => c_switch%transientCO2
@@ -1019,10 +1047,15 @@ contains
         transientOBSWETF=> c_switch%transientOBSWETF
         fixedYearOBSWETF=> c_switch%fixedYearOBSWETF
         lnduseon        => c_switch%lnduseon
+        Ncycle_on       => c_switch%Ncycle_on
         fixedYearLUC    => c_switch%fixedYearLUC
+        fertilizeron    => c_switch%fertilizeron
+        fixedYearFER    => c_switch%fixedYearFER
+        transientFER    => c_switch%transientFER
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
+        nfertilrow      => vrot%nfertil
         fcancmxrow      => vrot%fcancmx
 
         select case (trim(inputRequested))
@@ -1206,6 +1239,37 @@ contains
 
             end if
 
+        case ('NCYCLE') ! Nitrogen Cycle
+ 
+           if (fertilizeron) then  ! Fertilizer 
+              lengthOfFile = ncGetDimLen(ferid, 'time')
+              allocate(fileTime(lengthOfFile))
+              allocate(FERTime(lengthOfFile))
+              fileTime = ncGet1DVar(ferid, 'time', start = [1], count = [lengthOfFile])
+
+              !Parse these into just years (expected format is "day as %Y%m%d.%f")
+              do i = 1, lengthOfFile
+                dateTime = parseTimeStamp(fileTime(i))
+                FERTime(i) = int(dateTime(1)) ! Rewrite putting in only the year 
+              end do
+              lonloc = closestCell(ferid,'lon',longitude)
+              latloc = closestCell(ferid,'lat',latitude)
+
+              if (transientFER) then
+                 !We read in the whole FER times series and store it.  
+                 allocate(FERFromFile(lengthOfFile))
+                 FERFromFile = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+              else
+                 !Find the requested year in the file.
+                 arrindex = checkForTime(lengthOfFile,real(FERTime),real(fixedYearFER))
+                 if (arrindex == 0) stop('getInput says: The FER file does not contain requested year')
+                 ! We read in only the suggested year
+                 i = 1 ! offline nlat is always 1 so just set 
+                 nfertilrow(:,i) = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,arrindex], count = [1,1,1]) 
+              endif 
+           endif ! for fertilizeron
+
+
         case ('OBSWETF') ! Observed wetland fractions
 
             lengthOfFile = ncGetDimLen(obswetid, 'time')
@@ -1284,24 +1348,33 @@ contains
         integer, intent(in), optional :: dom            ! day of month
         integer :: arrindex,lengthTime,i,m
         real :: LGHTTimeNow,OBSWTimeNow
-        real, pointer, dimension(:,:) :: co2concrow
-        real, pointer, dimension(:,:) :: ch4concrow
-        real, pointer, dimension(:,:) :: popdinrow
+        real, pointer, dimension(:,:)   :: co2concrow
+        real, pointer, dimension(:,:)   :: ch4concrow
+        real, pointer, dimension(:,:)   :: popdinrow
+        real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:,:) :: nfcancmxrow
-        real, pointer, dimension(:) :: lightng       !<total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
-                                                     !<to ground lightning is some fixed fraction of total lightning.
+        real, pointer, dimension(:)     :: lightng    !<total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
+                                                      !<to ground lightning is some fixed fraction of total lightning.
         real, pointer, dimension(:) :: wetfrac_presgat
         logical, pointer :: transientLGHT
         integer, pointer :: fixedYearLGHT
         logical, pointer :: transientOBSWETF
+        logical, pointer :: transientFER
+        logical, pointer :: Ncycle_on
+        logical, pointer :: fertilizeron
+
 
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
+        nfertilrow      => vrot%nfertil
         nfcancmxrow     => vrot%nfcancmx
         transientLGHT   => c_switch%transientLGHT
         fixedYearLGHT   => c_switch%fixedYearLGHT
         transientOBSWETF=> c_switch%transientOBSWETF
+        transientFER    => c_switch%transientFER
+        fertilizeron    => c_switch%fertilizeron
+        Ncycle_on       => c_switch%Ncycle_on
         lightng         => vgat%lightng
         wetfrac_presgat => vgat%wetfrac_pres
 
@@ -1344,6 +1417,17 @@ contains
             m = 1 ! FLAG this is set up only for 1 tile at PRESENT! JM
             if (nmos > 1) stop('updateInput for LUC only set up for 1 tile at present')
             nfcancmxrow(i,m,:) = LUCFromFile(arrindex,:)
+
+        case ('NCYCLE') ! Nitrogen Cycle
+
+            if (fertilizeron .and. transientFER) then ! Fertilizer 
+                lengthTime = size(FERTime)
+                ! Find the requested year in the file.
+                arrindex = checkForTime(lengthTime,real(FERTime),real(iyear))
+                i = 1 ! offline nlat is always 1 so just set
+                !nfertilrow(i,:) = FERFromFile(arrindex)
+                nfertilrow(:,i) = FERFromFile(arrindex)
+           endif
 
        case('LGHT')
 
@@ -1647,7 +1731,9 @@ contains
         if (allocated(LGHTTime))      deallocate(LGHTTime)
         if (allocated(LGHTFromFile))  deallocate(LGHTFromFile)
         if (allocated(LUCTime))       deallocate(LUCTime)
+        if (allocated(FERTime))       deallocate(FERTime)
         if (allocated(LUCFromFile))   deallocate(LUCFromFile)
+        if (allocated(FERFromFile))   deallocate(FERFromFile)
         deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
     end subroutine deallocInput

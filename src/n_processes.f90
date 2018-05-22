@@ -7,7 +7,7 @@
 
 
 subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, & 
-                       iyear, THFC, THLW, fcancmx,                 &
+                       iyear, THFC, THLW, fcancmx, nfertil,        &
                        !--- inputs above this line
                        bnf,bnf_anthrop,bnf_natural,bnfveg)
                        !--- outputs above this line 
@@ -40,6 +40,7 @@ real,dimension(ilg,icc),intent(in)     :: fcancmx !<max. fractional coverage of 
                                                   !<modified by land-use change, and competition between pfts.
 real,dimension(ilg,ignd)               :: THFC    !<input: field capacity soil moisture content 
 real,dimension(ilg,ignd)               :: THLW    !<input: wilting point soil moisture content 
+real,dimension(ilg),intent(in)         :: nfertil !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 
 !----- outputs
 real,dimension(ilg),intent(out)        :: bnf_anthrop !<grid avg. anthropogenic bnf (g N/m2 day)
@@ -57,6 +58,11 @@ call bnfix(il1,  il2,  thliqg,  zbotw, tbar, isand, iday, iyear, &
 
 
 
+
+if (iday.eq.365) then
+write(*,*)'in n_processes.f90---------------------'
+write(*,*) iyear, nfertil(:)
+endif
 
 
 

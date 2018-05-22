@@ -25,7 +25,7 @@
      &                     dofire,   isand,      faregat,   wetfrac,    &
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,                                     &
+     &                     leapnow,  Ncycle_on,  nfertil,               &
 !
 !    -------------- inputs used by ctem are above this line ---------
 !
@@ -160,6 +160,8 @@ implicit none
 !--------------- inputs
 !
 logical, intent(in) :: lnduseon                         !< logical switch to run the land use change subroutine or not.
+logical, intent(in) :: Ncycle_on                        !< logical switch to run the nitrogen cycle subroutines or not.
+
 logical, intent(in) :: PFTCompetition                   !< logical boolean telling if competition between pfts is on or not
 logical, intent(in) :: dofire                           !< boolean, if true allow fire, if false no fire.
 logical, intent(in) :: leapnow                          !< true if this year is a leap year. Only used if the switch 'leap' is true.
@@ -324,6 +326,7 @@ real, dimension(ilg,icc), intent(inout)   :: geremort     !<
 real, dimension(ilg,icc), intent(inout)   :: intrmort     !<
 real, dimension(ilg,icc), intent(inout)   :: burnvegf     !< per PFT fraction burned of that PFT's area
 real, dimension(ilg), intent(inout)       :: popdin       !< population density \f$(people / km^2)\f$
+real, dimension(ilg), intent(inout)       :: nfertil      !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
 real, dimension(ilg), intent(inout)       :: Cmossmas     !< moss biomass C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: litrmsmoss   !< moss litter C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: peatdep      !< peat depth (m)
@@ -2135,10 +2138,15 @@ call peatDayEnd(il2)
 !!(in \f$kg c/m^2\f$) from CTEM's Carbon Cycle. Now we call the n_processes 
 !!subroutine to start including Nitrogen Cycle processes.
 
-call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-                 THLW, fcancmx, bnf, bnf_anthrop, bnf_natural,bnfveg)
+if (Ncycle_on) then
 
+   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
+                    THLW, fcancmx, nfertil, bnf, bnf_anthrop, bnf_natural, bnfveg)
+endif
 
+!if (iday.eq.365) then
+!write(*,*) iyear, nfertil(:)
+!endif
 !================================================================================
 
 return

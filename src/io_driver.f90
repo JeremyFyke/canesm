@@ -54,6 +54,7 @@ contains
 
         ! pointers
         logical, pointer :: ctem_on              !< True if this run includes the biogeochemistry parameterizations (CTEM)
+        logical, pointer :: Ncycle_on            !< True if this run includes Nitrogen Cycle processes
         logical, pointer :: dopertileoutput      !< Switch for making extra output files that are at the per tile level
         logical, pointer :: doperpftoutput       !< Switch for making extra output files that are at the per pft level
         real, pointer, dimension(:,:) :: TSFSGAT !< Ground surface temperature over subarea [K]
@@ -232,6 +233,7 @@ contains
         real, pointer, dimension(:) :: WSNOROW   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
 
         ctem_on           => c_switch%ctem_on
+        Ncycle_on         => c_switch%Ncycle_on
         dopertileoutput   => c_switch%dopertileoutput
         doperpftoutput    => c_switch%doperpftoutput
         TSFSGAT     => class_gat%TSFSGAT
