@@ -51,6 +51,16 @@ with_gcmpak=1
 with_rtd_cpl=1
 coupler_rtd_exe=cpl_rtd_v-473b09dc-parallel_ppp.exe
 
+# nemo_ar6_diag = on is default which is overwritten
+# by the value passed by basefile_post
+nemo_ar6_diag=on
+
+if [ ${nemo_ar6_diag} = on ] ; then
+   xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_t_ar6 1m_grid_u 1m_grid_u_ar6 1m_grid_v 1m_grid_v_ar6 1m_grid_w 1m_grid_w_ar6 1m_icemod 1m_scalar_ar6.nc 1m_ptrc_t 1m_diad_t 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr nemors'
+   mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_t_ar6 1m_grid_u 1m_grid_u_ar6 1m_grid_v 1m_grid_v_ar6 1m_grid_w 1m_grid_w_ar6 1m_icemod 1m_scalar_ar6.nc 1m_ptrc_t 1m_diad_t 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr mesh_mask nemors'
+   mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_t_ar6 1m_grid_u.nc 1m_grid_u_ar6 1m_grid_v.nc 1m_grid_v_ar6 1m_grid_w.nc 1m_grid_w_ar6 1m_icemod.nc 1m_scalar_ar6.nc 1m_ptrc_t 1m_diad_t 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr nemors.tar mesh_mask.nc'
+fi
+
 # with_rbld_nemo=1 means to rebuild the nemo tiles
 with_rbld_nemo=1
 
@@ -249,7 +259,8 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t nemors'
+  xc2ppp_suffix_list="$xc2ppp_suffix_list"
+  xc2ppp_suffix_list=${xc2ppp_suffix_list:="gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t nemors"}
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -259,12 +270,14 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod mesh_mask nemors 1m_ptrc_t 1m_diad_t'
+  mdeleteBE_suffix_list="$mdeleteBE_suffix_list"
+  mdeleteBE_suffix_list=${mdeleteBE_suffix_list:="gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod mesh_mask nemors 1m_ptrc_t 1m_diad_t"}
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mesh_mask.nc'
+  mdeleteFE_suffix_list="$mdeleteFE_suffix_list"
+  mdeleteFE_suffix_list=${mdeleteFE_suffix_list:="gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mesh_mask.nc"}
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
