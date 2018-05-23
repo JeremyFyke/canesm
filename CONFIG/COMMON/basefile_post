@@ -34,6 +34,10 @@ cat $finp | sed \
  -e "s/crawork\=.\+/crawork\=${runid}_diagjob/" \
 > $fout
 
+# Pass the value of nemo_ar6_diag into make_diag_job
+nemo_ar6_diag=$nemo_ar6_diag
+sed -i "s/nemo_ar6_diag\=.*/nemo_ar6_diag\=${nemo_ar6_diag}/" $fout
+
 # create diagnostic string to be run on front end
 chmod +x $fout
 ./$fout
