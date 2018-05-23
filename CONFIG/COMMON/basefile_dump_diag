@@ -64,7 +64,7 @@ rm -f tmp_dump_file_list
 cd $WRK_DIR
 
 # dump using hpcarchive
-hpcarchive -v -g -p crd_cccma -a $this_archive -c $this_archive
+hpcarchive -k -v -g -p crd_cccma -a $this_archive -c $this_archive
 
 rm -rf $this_archive
 

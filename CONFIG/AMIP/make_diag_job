@@ -38,10 +38,6 @@ with_gethist=1
 # with_delhistBE = anything else means do not delete history files from backend
 with_delhistBE=1
 
-# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
-# with_delhistFE = anything else means do not delete history files on frontend
-with_delhistFE=0
-
 # with_gcmpak = 1 means repack history files
 # with_gcmpak = anything else means do not repack history files
 with_gcmpak=1
@@ -73,9 +69,17 @@ with_pool=0
 # with_dump_hist=0 mean no dumping
 with_dump_hist=0
 
+# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
+# with_delhistFE = anything else means do not delete history files on frontend
+with_delhistFE=0
+
 # with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
 # with_dump_diag=0 mean no dumping
 with_dump_diag=0
+
+# with_deldiag = 1 means delete history files after AGCM diagnostic on frontend
+# with_deldiag = anything else means do not delete history files on frontend
+with_deldiag=0
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -319,6 +323,11 @@ cat >> $jobdefs << end_jobdefs
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_diag_file_suffix_list='gp xp tp'
+
+  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteDIAG_prefix_list='dc'
+  mdeleteDIAG_suffix_list='gp xp tp'
+  mdeleteDIAG_leave_last_mon=off # delete full year
 
   year_offset=0
   ocnmod="00000"
@@ -585,8 +594,12 @@ else
   DELHISTFE=''
 fi
 
-# Delete diagnostic files
-DELDIAG=''
+# Delete diagnostic files on ppp after dumping is done
+if [ $with_deldiag -eq 1 ]; then
+  DELDIAG="mdeleteDIAG:${chunk_size}m"
+else
+  DELDIAG=''
+fi
 
 # Create the complete job string
 JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
