@@ -60,10 +60,6 @@ cat > Execute_Script <<'end_of_script'
   start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
   stop_date=`echo $year $mon $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
 
-  # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
-  nemo_hist_file_suffix_list=${nemo_hist_file_suffix_list:="icemod grid_T grid_U grid_V grid_W ptrc_T diad_T"}
-  nemo_hist_file_freq_list=${nemo_hist_file_freq_list:="1m 1m 1m 1m 1m 1m 1m"}
-
   # Get bash arrays with the freq and suffix list
   nemo_hist_file_suffix_list_array=($nemo_hist_file_suffix_list)
   nemo_hist_file_freq_list_array=($nemo_hist_file_freq_list)
@@ -187,16 +183,17 @@ cat >local_defs << 'end_local_defs'
   rebuild_nemo_tiles(){
      # Function to rebuild NEMO tiles, for files matching
      # the pattern in $pfx. The number of tiles is specified
-     # as $jpnij. It is assumed the rebuild_nemo.exe is locally
+     # as $ndomain. It is assumed the rebuild_nemo.exe is locally
      # available. 
     
      fnpatt=${pfx}_0000.nc
+     ndomain=`ls -l ${pfx}_[0-9]*.nc |wc -l`
      if [ -s "$fnpatt" ]; then
         # Create a namelist file for use with this rebuild
         rbnl_file=nam_rebuild
         echo "&nam_rebuild"           > $rbnl_file
         echo "    filebase='${pfx}'" >> $rbnl_file
-        echo "    ndomain=$jpnij"    >> $rbnl_file
+        echo "    ndomain=$ndomain"  >> $rbnl_file
         echo "/"                     >> $rbnl_file
 
         # Do the rbld
