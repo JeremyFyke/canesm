@@ -60,6 +60,10 @@ cat > Execute_Script <<'end_of_script'
   start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
   stop_date=`echo $year $mon $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
 
+  # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
+  nemo_hist_file_suffix_list=''
+  nemo_hist_file_freq_list=''
+
   # Get bash arrays with the freq and suffix list
   nemo_hist_file_suffix_list_array=($nemo_hist_file_suffix_list)
   nemo_hist_file_freq_list_array=($nemo_hist_file_freq_list)
