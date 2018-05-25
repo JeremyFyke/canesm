@@ -1168,9 +1168,9 @@ cpp1#undef use_canam_32bit
  nemo_runoff_core_monthly=''
 
  # Set default nemo nemelist parameters for on-the-fly diagnostics
- nemo_ln_diaptr=.true.
- nemo_ln_diaznl=.false.
- nemo_nn_fwri=24
+ nemo_ln_diaptr=''
+ nemo_ln_diaznl=''
+ nemo_nn_fwri=''
 
  nemo_hist_file_suffix_list=''
 
