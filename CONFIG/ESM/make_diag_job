@@ -518,14 +518,14 @@ else
   DELHISTBE=''
 fi
 
-# Dump history files to tape (currently not implimented)
+# Dump history files to tape
 if [ $with_dump_hist -eq 1 ]; then
   DUMPHIST='basefile_dump_hist:1m'
 else
   DUMPHIST=''
 fi
 
-# Dump diagnostic files to tape (currently not implimented)
+# Dump diagnostic files to tape
 if [ $with_dump_diag -eq 1 ]; then
   DUMPDIAG='basefile_dump_diag:12m'
 else
