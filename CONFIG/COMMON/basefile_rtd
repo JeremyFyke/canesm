@@ -13,7 +13,7 @@ set -a
 
  nextjob=on
  noprint=on
- keep_old_rtdiag=off
+ keep_old_rtdiag=on
 
 #  * ............................. Deck Definition .............................
 
