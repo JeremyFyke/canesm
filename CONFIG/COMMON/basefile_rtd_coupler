@@ -43,7 +43,7 @@ cat > Execute_Script <<'end_of_script'
 # below will automatically append to them. 
   coupler_rtdfile1="sc_${runid}_${year_rtdiag_start}_${yearm1}_coupler_rtd.nc"  
   if [ $year -gt ${year_rtdiag_start} ] ; then
-      access coupler_rtd.nc $coupler_rtdfile1 nocp=off ; chmod +w coupler_rtd.nc
+      access coupler_rtd_old.nc $coupler_rtdfile1 nocp=off ; cp coupler_rtd_old.nc coupler_rtd.nc ; chmod +w coupler_rtd.nc
   fi
 
   # Files which will be deleted below, if keep_old_rtdiag!=on
@@ -54,21 +54,20 @@ cat > Execute_Script <<'end_of_script'
   # Access the physical rtd executable
   coupler_rtd_exe=${coupler_rtd_exe:=cpl_rtd_v01299fc_ppp.exe}
   [ -z "$coupler_rtd_exe" ] && bail "physical_rtd_exe is not defined."
-  [ -s "$coupler_rtd_exe" ] || access $coupler_rtd_exe $coupler_rtd_exe nocp=no
-  chmod u+x $coupler_rtd_exe
+  [ -s "$coupler_rtd_exe" ] || access $coupler_rtd_exe $coupler_rtd_exe
 
-  ######## Compute the diagnostics #######
+  ######## Compute the rt diagnostics #######
   # Month loop
   for mon in 01 02 03 04 05 06 07 08 09 10 11 12; do
 
-                   # Physical run time diagnostics
+                   # Coupler run time diagnostics
 
-      # Attempt to access the "physical" history files
+      # Attempt to access the "coupler" history files
       rtd_hist1="mc_${runid}_${year}_m${mon}_cplhist.nc"
       access cplhist $rtd_hist1 na #|| bail "Coupler rdt cannot access $rtd_hist1"
 
-      # Create run time diagnostics for physical ocean variables
-      $coupler_rtd_exe $year ${mon}
+      # Create run time diagnostics for coupler variables
+      $coupler_rtd_exe ${year} ${mon}
 
       # Clean up
       release cplhist
@@ -79,7 +78,7 @@ cat > Execute_Script <<'end_of_script'
 #   Modify attributes
     [ -s coupler_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${coupler_rtd_exe}\n" coupler_rtd.nc
 
-#   Move RTD files for stasing back to Victoria
+#   Move RTD files for staging back to Victoria
     rtd_staging coupler_rtd.nc sc_${runid}_${year_rtdiag_start}_${year}_coupler_rtd.nc
 
   # Save new RTD files.
@@ -88,7 +87,7 @@ cat > Execute_Script <<'end_of_script'
 # ************************************ delete older rtd files
     if [ "$keep_old_rtdiag" != "on" ] ; then 
       release old oldi oldc
-      access  old $coupler_rtdfileo na nocp 
+      access  old $coupler_rtdfileo na
       set +e
       delete old na
       set -e
