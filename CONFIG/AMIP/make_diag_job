@@ -67,11 +67,11 @@ with_pool=0
 
 # with_dump_hist=1 means dump files specified in dump_file_suffix_list to tape
 # with_dump_hist=0 mean no dumping
-with_dump_hist=0
+with_dump_hist=1
 
 # with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
 # with_delhistFE = anything else means do not delete history files on frontend
-with_delhistFE=0
+with_delhistFE=1
 
 # with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
 # with_dump_diag=0 mean no dumping
@@ -585,7 +585,7 @@ else
 fi
 
 # Create time series files from diagnostic files
-if [ $with_diag -eq 1 -a $with_time_series -eq 1 ]; then
+if [ $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
 else
   TIMESERIES=''
