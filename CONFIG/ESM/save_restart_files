@@ -21,13 +21,18 @@ user_in_c=cpd103
 runid_out=pah-150
 date_out=2751_m12                # your run restart date
 
-# modify DATAPATH_DB to search for restart files in local databases.
 DATAPATH_DB1=$DATAPATH_DB
-if [ "$runid_in_a" != "$runid_out" ] ; then
-  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$DATAPATH_DB1"
+
+# modify DATAPATH_DB to search for restart files in system-wide database on ppp
+DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
+echo $DATAPATH_DB1
+
+# modify DATAPATH_DB to search for restart files in local databases.
+if [ "$runid_in_a" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db ] ; then
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$DATAPATH_DB1"
 fi
-if [ "$runid_in_c" != "$runid_out" ] ; then
-  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+if [ "$runid_in_c" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db ] ; then
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
 fi
 echo DATAPATH_DB1=$DATAPATH_DB1
 

@@ -71,7 +71,7 @@ with_dump_hist=1
 
 # with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
 # with_delhistFE = anything else means do not delete history files on frontend
-with_delhistFE=1
+with_delhistFE=0
 
 # with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
 # with_dump_diag=0 mean no dumping
