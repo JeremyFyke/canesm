@@ -24,7 +24,7 @@ access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$yea
                                                     save y mc_${runid_out}_${date_out}_rs         ; release x y
 access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
-access x mc_${runid_in_c}_${date_in_c}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+access x mc_${runid_in_c}-cmoc_${date_in_c}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
 
 # clean up temp dir
 cd $curdir
