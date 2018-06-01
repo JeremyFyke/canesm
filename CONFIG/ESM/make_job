@@ -270,6 +270,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_ln_diaznl=$nemo_ln_diaznl
   nemo_nn_fwri=$nemo_nn_fwri
   nemo_hist_file_suffix_list="${nemo_hist_file_suffix_list}"
+  nemo_ar6_diag=${nemo_ar6_diag}
 
   # nemo_from_rest is used to flag starting nemo from rest rather than a restart
   # If nemo_from_rest = on then nemo_restart must be undefined

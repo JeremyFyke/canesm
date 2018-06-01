@@ -1171,6 +1171,7 @@ cpp1#undef use_canam_32bit
  nemo_ln_diaptr=''
  nemo_ln_diaznl=''
  nemo_nn_fwri=''
+ nemo_ar6_diag=''
 
  nemo_hist_file_suffix_list=''
 
