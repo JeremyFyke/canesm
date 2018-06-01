@@ -64,6 +64,12 @@ if [ ${nemo_ar6_diag} = on ] ; then
    nemo_hist_file_freq_list='1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d'
 fi
 
+xc2ppp_suffix_list=${xc2ppp_suffix_list:="gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t nemors"}
+mdeleteBE_suffix_list=${mdeleteBE_suffix_list:="gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod mesh_mask nemors 1m_ptrc_t 1m_diad_t"}
+mdeleteFE_suffix_list=${mdeleteFE_suffix_list:="gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mesh_mask.nc"}
+nemo_hist_file_suffix_list=${nemo_hist_file_suffix_list:="icemod grid_T grid_U grid_V grid_W ptrc_T diad_T"}
+nemo_hist_file_freq_list=${nemo_hist_file_freq_list:="1m 1m 1m 1m 1m 1m 1m"}
+
 # with_rbld_nemo=1 means to rebuild the nemo tiles
 with_rbld_nemo=1
 
@@ -263,7 +269,6 @@ cat >> $jobdefs << end_jobdefs
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
   xc2ppp_suffix_list="$xc2ppp_suffix_list"
-  xc2ppp_suffix_list=${xc2ppp_suffix_list:="gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs+12 cpl.exe+12  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t nemors"}
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -274,21 +279,17 @@ cat >> $jobdefs << end_jobdefs
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list="$mdeleteBE_suffix_list"
-  mdeleteBE_suffix_list=${mdeleteBE_suffix_list:="gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs cpl.exe  1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod mesh_mask nemors 1m_ptrc_t 1m_diad_t"}
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
   mdeleteFE_suffix_list="$mdeleteFE_suffix_list"
-  mdeleteFE_suffix_list=${mdeleteFE_suffix_list:="gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe  1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc nemors.tar mesh_mask.nc"}
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
   # Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
   nemo_hist_file_suffix_list="${nemo_hist_file_suffix_list}"
-  nemo_hist_file_suffix_list=${nemo_hist_file_suffix_list:="icemod grid_T grid_U grid_V grid_W ptrc_T diad_T"}
   nemo_hist_file_freq_list="${nemo_hist_file_freq_list}"
-  nemo_hist_file_freq_list=${nemo_hist_file_freq_list:="1m 1m 1m 1m 1m 1m 1m"}
 
   year_offset=0
   ocnmod="00000"
