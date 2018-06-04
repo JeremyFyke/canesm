@@ -19,12 +19,12 @@ start=2752
 stop=2752
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diangostic
+# with_rtd = anything else means do not include AGCM run-time diagnostic
 with_rtd=1
 year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
 # with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
+# with_daig = anything else means do not include AGCM diagnostic
 with_diag=0
 
 # The chunk_size in months (must correspond to an integer number of years)
@@ -67,7 +67,7 @@ with_pool=0
 
 # with_dump_hist=1 means dump files specified in dump_file_suffix_list to tape
 # with_dump_hist=0 mean no dumping
-with_dump_hist=1
+with_dump_hist=0
 
 # with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
 # with_delhistFE = anything else means do not delete history files on frontend
@@ -80,6 +80,10 @@ with_dump_diag=0
 # with_deldiag = 1 means delete history files after AGCM diagnostic on frontend
 # with_deldiag = anything else means do not delete history files on frontend
 with_deldiag=0
+
+# with_postdiag = 1 means delete history files after AGCM diagnostic on frontend
+# with_postdiag = anything else means do not delete history files on frontend
+with_postdiag=1
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -614,8 +618,15 @@ else
   DELDIAG=''
 fi
 
+# Delete diagnostic files on ppp after dumping is done
+if [ $with_postdiag -eq 1 ]; then
+  POSTDIAG="basefile_post_diag:12m"
+else
+  POSTDIAG=''
+fi
+
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $POSTDIAG"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

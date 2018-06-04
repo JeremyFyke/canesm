@@ -20,7 +20,7 @@ jobname=${runid}_${year}_post; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 
-# input directory with model and diangostic base/makejob files
+# input directory with model and diagnostic base/makejob files
 WRK_DIR=WRK_DIR
 cd $WRK_DIR
 
