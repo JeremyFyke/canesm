@@ -14,11 +14,11 @@ set -a
 
  noprint=on
  nextjob=on
- debug=on
+ debug=off
 
 
 #  * ............................. Deck Definition .............................
-jobname=dump; time=$stime ; memory=$memory1
+jobname=mc_dump; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Dumps files to HPNLS using hpcarchive
