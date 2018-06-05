@@ -8,7 +8,7 @@ set -a
  delt="    900.0";
  crawork="crawork";
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx="${runid}_"; nqsext="_${year}_m${mon}";
  lopgm="lopgm"; stime="7200"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................

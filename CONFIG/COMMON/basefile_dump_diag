@@ -7,7 +7,7 @@ set -a
  runid="runid"; year="yyyy"; crawork="crawork";
  diag_uxxx="dc";model1="${diag_uxxx}_${runid}_${year}"; dump_diag_file_suffix_list="" ; 
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx="${runid}_"; nqsext="_${year}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
@@ -18,7 +18,7 @@ set -a
 
 
 #  * ............................. Deck Definition .............................
-jobname=${model1}_dump; time=$stime ; memory=$memory1
+jobname=dump_diag; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Dumps files to HPNLS using hpcarchive
