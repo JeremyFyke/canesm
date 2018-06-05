@@ -81,9 +81,9 @@ with_dump_diag=0
 # with_deldiag = anything else means do not delete history files on frontend
 with_deldiag=0
 
-# with_postdiag = 1 means delete history files after AGCM diagnostic on frontend
-# with_postdiag = anything else means do not delete history files on frontend
-with_postdiag=0
+# with_dumppost = 1 means delete history files after AGCM diagnostic on frontend
+# with_dumppost = anything else means do not delete history files on frontend
+with_dumppost=0
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -610,14 +610,14 @@ else
 fi
 
 # Delete diagnostic files on ppp after dumping is done
-if [ $with_postdiag -eq 1 ]; then
-  POSTDIAG="basefile_post_diag:12m"
+if [ $with_dumppost -eq 1 ]; then
+  DUMPPOST="basefile_dump_post:12m"
 else
-  POSTDIAG=''
+  DUMPPOST=''
 fi
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $POSTDIAG"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
