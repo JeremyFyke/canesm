@@ -273,7 +273,7 @@ debug=off
 iyear=2003
 
 stamp=`date "+%j%H%M%S"$$`
-diagjob_sfx=postjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
+diagjob_sfx=dumpjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
@@ -445,7 +445,7 @@ if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
 range="${date1}_${date2}"
-fout="${runid}_${range}_post_job"
+fout="${runid}_${range}_dump_job"
 
 # Pool diagnostic files
 pool_flist=tmp_pool_flist_$stamp
