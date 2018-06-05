@@ -30,7 +30,7 @@
  start=${prefix}_${year_restart}_m${mon_restart}_;
  job="$runid"; run="${RUNID}_${year}_M${mon}";
 
- username="acrnxxx"; user="XXX"; nqsprfx="${runid}_"; nqsext="_${year}_${mon}";
+ username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="";
 
  initime=3601;  initmem="25000mb";
  gcmtime=18000; gcmmem="15000mb";

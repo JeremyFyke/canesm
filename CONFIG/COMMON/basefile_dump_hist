@@ -7,7 +7,7 @@ set -a
  runid="runid"; year="yyyy"; mon="mm"; crawork="crawork";
  uxxx="mc";model1="${uxxx}_${runid}_${year}_m${mon}"; dump_hist_file_suffix_list="" ; 
 
- username="username"; user="USER"; nqsprfx="${runid}_"; nqsext="_${year}_m${mon}";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................

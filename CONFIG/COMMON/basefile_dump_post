@@ -6,7 +6,7 @@ set -a
 
 runid="runid"; year="yyyy"; crawork="crawork";
 
- username="username"; user="USER"; nqsprfx="${runid}_"; nqsext="_${year}";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
@@ -15,7 +15,7 @@ runid="runid"; year="yyyy"; crawork="crawork";
  nextjob=on
 
 #  * ............................. Deck Definition .............................
-jobname=dump_post; time=$stime ; memory=$memory1
+jobname=dump-post; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 
