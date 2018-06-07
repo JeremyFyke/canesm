@@ -8,6 +8,10 @@ set -a
  delt="    900.0";
  crawork="crawork";
 
+ phys_nodex=1
+ nnodex=1
+ nprocx=12
+
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
  lopgm="lopgm"; stime="7200"; memory1="4096mb";
 

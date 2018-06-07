@@ -24,7 +24,7 @@ with_rtd=1
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
 # with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diagnostic
+# with_diag = anything else means do not include AGCM diagnostic
 with_diag=1
 
 # The chunk_size in months (must correspond to an integer number of years)
@@ -65,12 +65,18 @@ with_time_series=0
 # with_pool = anything else means do not include pooling
 with_pool=0
 
-# with_dump_hist=1 means dump files specified in dump_file_suffix_list to tape
-# with_dump_hist=0 mean no dumping
+# with_dump_parallel = 1 means activate parallel dumping files after AGCM diagnostic on frontend
+# with_dump_parallel = anything else means serial dumping within the same diagnostic string
+with_dump_parallel=1
+
+# with_dump_hist = 1 means dump files specified in dump_file_suffix_list to tape
+# with_dump_hist =  anything else mean no dumping
+# set to 0 if with_dump_parallel=1 since dumping will be controlled by make_dump_job
 with_dump_hist=0
 
 # with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
 # with_delhistFE = anything else means do not delete history files on frontend
+# set to 0 if with_dump_parallel=1 since deleting after dumping will be controlled by make_dump_job
 with_delhistFE=0
 
 # with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
@@ -80,10 +86,6 @@ with_dump_diag=0
 # with_deldiag = 1 means delete history files after AGCM diagnostic on frontend
 # with_deldiag = anything else means do not delete history files on frontend
 with_deldiag=0
-
-# with_dumppost = 1 means delete history files after AGCM diagnostic on frontend
-# with_dumppost = anything else means do not delete history files on frontend
-with_dumppost=1
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
@@ -280,11 +282,6 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
-
-  gcmtime=10800
-  memory1=10000mb
-  memory2=10000mb
-  memory3=10000mb
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -610,7 +607,7 @@ else
 fi
 
 # Delete diagnostic files on ppp after dumping is done
-if [ $with_dumppost -eq 1 ]; then
+if [ $with_dump_parallel -eq 1 ]; then
   DUMPPOST="basefile_dump_post:12m"
 else
   DUMPPOST=''
