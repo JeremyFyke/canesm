@@ -348,7 +348,7 @@ cat > Model_Input <<'end_of_data'
  #        =    0   turn it off
  #
  emis_co2_file="co2_nolu_rcp45_1850-2100_128x64_mm"
- em_co2="       0";
+ em_co2="-185001";
 
  # initpool     = 0               initialize pools from zero
  #              = year            initialize pools from that year from file on disk
@@ -683,11 +683,11 @@ cpp1   ---- annual mean. NOTE! **NOT** to be run with "specified_co2"!!
 cpp1   ---- NOTE! For this option, or for "free_co2", one must "deke" the
 cpp1   ----       the conservation constants for CO2 if starting from a
 cpp1   ----       "specified_co2" restart!!!!!!!!!!!!!!!
-#undef specified_anncycle_co2_lowlev
+#      define specified_anncycle_co2_lowlev
 
 cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
-#      define specified_co2
+#undef specified_co2
 
 cpp1   ---- Flag for using decoupled radiation (ie GHG constant) in full
 cpp1   ---- carbon cycle model
