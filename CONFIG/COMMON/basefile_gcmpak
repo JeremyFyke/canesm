@@ -13,7 +13,7 @@ set -a
  nprocx=12
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
- lopgm="lopgm"; stime="7200"; memory1="4096mb";
+ lopgm="lopgm"; stime="7200"; memory1="64000mb";
 
 #  * ............................ Condef Parameters ............................
 
