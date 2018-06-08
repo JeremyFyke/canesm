@@ -11,7 +11,7 @@ set -a
  phys_nodex=1
  nnodex=1
  nprocx=$months_run_gcm
- memory_npoc=`expr $nprocx \* 5000`
+ memory_nproc=`expr $nprocx \* 5000`
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
  lopgm="lopgm"; stime="7200"; memory1="${memory_nproc}mb";
