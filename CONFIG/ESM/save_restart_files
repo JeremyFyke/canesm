@@ -29,10 +29,16 @@ echo $DATAPATH_DB1
 
 # modify DATAPATH_DB to search for restart files in local databases.
 if [ "$runid_in_a" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db ] ; then
-  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$DATAPATH_DB1"
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$DATAPATH_DB1"
+  if [ -s $SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db ] ; then
+    DATAPATH_DB1="$SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db$DATAPATH_DB1"
+  fi
 fi
 if [ "$runid_in_c" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db ] ; then
-  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+  if [ -s $SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db ] ; then
+    DATAPATH_DB1="$SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+  fi
 fi
 echo DATAPATH_DB1=$DATAPATH_DB1
 
