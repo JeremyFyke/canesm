@@ -7,7 +7,7 @@ input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtra
 diag_libs="$CCRNSRC/source/diag4"
 
 # output deck name
-output_deck="$RUNID_ROOT/CanESM/CanDIAG/diag4/merged_diag_deck.dk"
+output_deck="$CCRNSRC/CanESM/CanDIAG/diag4/merged_diag_deck.dk"
 
 # create the merged deck
 merge_diag_decks -f -o ${output_deck} -l ${diag_libs} ${input_decks}

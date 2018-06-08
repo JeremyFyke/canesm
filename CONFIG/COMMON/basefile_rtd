@@ -6,8 +6,8 @@ set -a
 
  runid="runid"; year="yyyy"; year_rtdiag_start="yyyy"; uxxx="mc"; uxxx_rtd="sc"; crawork="crawork";
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
- lopgm="lopgm"; stime="3600"; memory1="4096mb";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
+ lopgm="lopgm"; stime="3600"; memory1="8192mb";
 
 #  * ............................ Condef Parameters ............................
 

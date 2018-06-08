@@ -1,14 +1,46 @@
 #!/bin/sh
 set -e
 
+MODEL_JOB=$1
+
+if [ -z "$MODEL_JOB" ]; then
+  echo "You must define MODEL_JOB in the compile script, or pass the
+  job name as the first command line argument.
+  The job file is needed to create PARM/PARC file."
+  exit 1
+fi
+
 runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
+user_in_a=ccc102
 
 runid_in_c=canam5_tuning_j09a    # this is a well established ESM run
 date_in_c=2002_m12               # input run restart date for coupler and NEMO
+user_in_c=ccc102
 
 runid_out=canam5_tuning_j09a
 date_out=2002_m12                # your run restart date
+
+DATAPATH_DB1=$DATAPATH_DB
+
+# modify DATAPATH_DB to search for restart files in system-wide database on ppp
+DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
+echo $DATAPATH_DB1
+
+# modify DATAPATH_DB to search for restart files in local databases.
+if [ "$runid_in_a" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db ] ; then
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db:$DATAPATH_DB1"
+  if [ -s $SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db ] ; then
+    DATAPATH_DB1="$SITESTORE_ROOT/ccrn/users/${user_in_a}/${runid_in_a}/datapath_local.db$DATAPATH_DB1"
+  fi
+fi
+if [ "$runid_in_c" != "$runid_out" -a -s /space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db ] ; then
+  DATAPATH_DB1="/space/hall1/work/eccc/crd/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+  if [ -s $SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db ] ; then
+    DATAPATH_DB1="$SITESTORE_ROOT/ccrn/users/${user_in_c}/${runid_in_c}/datapath_local.db:$DATAPATH_DB1"
+  fi
+fi
+echo DATAPATH_DB1=$DATAPATH_DB1
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
@@ -19,12 +51,53 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-access x mc_${runid_in_a}_${date_in_a}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
-access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
-                                                    save y mc_${runid_out}_${date_out}_rs         ; release x y
-access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
-access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
+# set a trap to remove $tmpdir on exit
+trap "cleanup" 0 1 2 3 6 15
+cleanup()
+{
+  echo "Caught Signal ... cleaning up."
+  rm -rf $tmpdir
+  echo "Done cleanup ... quitting."
+  exit 1
+}
 
-# clean up temp dir
-cd $curdir
-rm -rf $tmpdir
+# extract PARM/PARC from model job
+xtrct_parmc $curdir/$MODEL_JOB
+
+# extract value of delt
+eval `grep delt parc_out`
+delt=`echo $delt | tr -d ' '`
+echo delt=$delt
+
+# extract value of months_run
+eval `grep months_run parm_out`
+months_run=`echo $months_run | tr -d ' '`
+echo months_run=$months_run
+
+# adjust output restart date for months_run
+mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
+echo mon_out=$mon_out
+date_out=`echo $date_out | sed "s/m12/m$mon_out/"`
+echo date_out
+
+# save PARMC
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
+save x mc_${runid_out}_${date_out}_an
+release x
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs
+rstime x y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+save y mc_${runid_out}_${date_out}_rs
+release x y
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts
+save x mc_${runid_out}_${date_out}_ts
+release x
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar
+save x mc_${runid_out}_${date_out}_cplrs.tar
+release x

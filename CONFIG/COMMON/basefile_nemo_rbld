@@ -4,11 +4,12 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; crawork="crawork";
+ runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; months_run_gcm="mm"; 
+ crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}";
  nemo_jpnij="nnn";
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_${mon}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
@@ -23,7 +24,7 @@ set -a
  jpnij=$nemo_jpnij
 
 #  * ............................. Deck Definition .............................
-jobname=${runid}_${year}_${mon}_rbld-nemo; time=$stime ; memory=$memory1
+jobname=rbld-nemo; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Rebuild NEMO tiles on PPP. NCS, April 2018.
@@ -41,7 +42,8 @@ cat > Execute_Script <<'end_of_script'
   start_day=1
 
   # Determine the number of days in the last month of the run
-  case $mon in
+  monlast=`expr $mon + $months_run_gcm - 1`
+  case $monlast in
     1|01) stop_day=31 ;;
     2|02) stop_day=28 ;;
     3|03) stop_day=31 ;;
@@ -59,7 +61,7 @@ cat > Execute_Script <<'end_of_script'
 
   # First and last calendar date YYYYMMDD determined from user input start/stop
   start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
-  stop_date=`echo $year $mon $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  stop_date=`echo $year $monlast $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
 
   # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
   nemo_hist_file_suffix_list=${nemo_hist_file_suffix_list:="icemod grid_T grid_U grid_V grid_W ptrc_T diad_T"}

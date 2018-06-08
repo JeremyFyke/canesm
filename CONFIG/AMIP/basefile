@@ -7,11 +7,12 @@
  set -a
  . betapath2   # sets path for beta test version of new diagnostics package
 
+### parmsub ###
+
 #  * ........................... Parmsub Parameters ............................
 
- runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
- RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
+ runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
+ RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
@@ -23,74 +24,13 @@
 
  gcm_inpfls_extra=gcm_inpfls_extra
 
-#  * ............................ Condef Parameters ............................
-
- samerun=off
- openmp=on
- coupled=on
-
- fullmodsub=on
- script=off
- noprint=on
- nextjob=on
-
- # Alternate path to a directory where .queue/.crawork will be found
- JHOME=''
-
- # Assign variables with the values of HOME and JHOME that have any
- # trailing slash removed, to be used in the following comparison
- jhomenoslash=`echo $JHOME|sed 's/\/$//'`
- homenoslash=`echo $HOME|sed 's/\/$//'`
- # If JHOME is set and not equal to HOME then JHOME is in use
- if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-   # Allow optional reset of DATAPATH/RUNPATH
-   JHOME_DATA=''
-   DATAPATH=${JHOME_DATA:=$DATAPATH}
-   RUNPATH=${JHOME_DATA:=$RUNPATH}
- fi
-
-#  * ............................. Deck Definition .............................
-
-# NOTE: Changes to multisub.cdk are required to pass nnode_c and nproc_c
-#       to gcmjcl from gcmsub
-
- . gcmsub.dk
-
-cat > Model_Input <<'end_of_data'
-
-### gcmparm ###
-
-### parmsub ###
-
- . betapath2  # sets path for beta test version of new diagnostics package
-
-  # Alternate path to a directory where .queue/.crawork will be found
-  JHOME=''
-  DATAPATH="$RUNPATH";
-
-  # Assign variables with the values of HOME and JHOME that have any
-  # trailing slash removed, to be used in the following comparison
-  jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-  homenoslash=`echo $HOME|sed 's/\/$//'`
-  # If JHOME is set and not equal to HOME then JHOME is in use
-  if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-    # Allow optional reset of DATAPATH/RUNPATH
-    JHOME_DATA=''
-    DATAPATH=${JHOME_DATA:=$DATAPATH}
-    RUNPATH=${JHOME_DATA:=$RUNPATH}
-  fi
-
-#  * ........................... Parmsub Parameters ...........................
-
- runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
- RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
-
  year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
- months=1; kfinal="0000000000";
+ months=1; months_run=1;kfinal="0000000000";
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
  job="$runid"; run="${RUNID}_${year}_M${mon}";
+
+ username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="";
 
  initime=3601;  initmem="25000mb";
  gcmtime=18000; gcmmem="15000mb";
@@ -109,7 +49,11 @@ cat > Model_Input <<'end_of_data'
  cmd_runp2=' '
  cmd_runp3=' '
 
- lopgm=lopgm;
+ # Number of MPI tasks
+ nnodex=33
+ # Number of physical nodes to map the job to
+ phys_nodex=$phys_node
+
  isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
@@ -135,12 +79,11 @@ cat > Model_Input <<'end_of_data'
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
-#/ Set variable here again so it is usable in gcmjcl.dk
- coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
-# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
-# coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
-# coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
-# coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
+# AMIP BC files - make sure it is consistent with coupler_specified_bc_file CPP flag below!
+ coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+ coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+ coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+ coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -170,7 +113,7 @@ cat > Model_Input <<'end_of_data'
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
  flaku=ulake_definition4_06_thresh_quadrt_0.5
- flakr=flakr_zero 
+ flakr=flakr_zero
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
@@ -277,7 +220,7 @@ cat > Model_Input <<'end_of_data'
  # with data on pressure levels
  #   - for example, cmip_canesm_radiation_185001-201412_v1
  # NOTE: The value of vtaufile_type and vtaufile must be consistent or the run will crash
- 
+
  vtaufile_type=2
 
  # Transient volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
@@ -458,10 +401,10 @@ couplermod="00000";
  flux2="mc_t63_zero2_flux_year";
 
 #target="uva_128_64_river_parameters_v6";
-# target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
+# target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
-  target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
+ target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
@@ -473,6 +416,7 @@ couplermod="00000";
 # To turn carbon on/off def/undef biogeochem and coupler_ctem
 # NOTE ######################################################
 
+cat >&2 <<end_of_cpp_i
 ##CPP_I_START
 
 cpp1   ---- Various model run-time parameters converted from update
@@ -708,7 +652,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#      define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+#      define coupler_specified_bc_file td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -750,9 +694,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #undef use_NEMO
 
 cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
-cpp1#undef use_canam_32bit
+#define use_canam_32bit
 
 ##CPP_I_END
+end_of_cpp_i
 
 # -----------------------------------------------------------
 
@@ -1022,31 +967,7 @@ cpp1#undef use_canam_32bit
 
 #  * ...................... End Critical Parameters ...........................
 
-### condef ###
-
- parc_check=off
- float1=off
- initsp=off
- myrssti=off
- openmp=on
- slab=off
- flake=off
- coupled=on
- parallel_io=on # on, write model output in separate files for each task
- noprint=on
- nolist=off
- acctcom=on
- xmu=off
- pakjob=off
- debug=off
- noxlfimp=off
- noxlfqinitauto=on
- nextjob=on
- f90mod=on
- plaforce=off
- shortermdir=on
- masterdir=off
- keeprs=off
+###
 
  # --- CanCPL coupler related parameters ---
  use_cancpl=$use_cancpl
@@ -1247,47 +1168,39 @@ cpp1#undef use_canam_32bit
   run_stop_month=NotSet
 
 
-### update script ###
+ gcm_inpfls_extra=gcm_inpfls_extra
 
-%c gcmjcl
+### condef ###
 
-### update model ###
+#  * ............................ Condef Parameters ............................
 
-%c solvar2
-%c msizes
-%c psizes_19
-%c ghgts2_defs
-%c aerosol_defs
-%c ozone_defs
-%c phys_parm_defs
-%c cosp5
-%c rad_force2
+ nextjob=on
+ samerun=off
+ parc_check=off
+ float1=on
+ initsp=off
+ myrssti=off
+ openmp=on
+ slab=off
+ flake=off
+ coupled=on
+ parallel_io=on # on, write model output in separate files for each task
+ noprint=on
+ nolist=off
+ acctcom=on
+ xmu=off
+ pakjob=off
+ debug=off
+ noxlfimp=off
+ noxlfqinitauto=on
+ f90mod=on
+ plaforce=off
+ keeprs=off
 
-%c gcm18
-%c core18p
-%c core15di
-%c physici
-%c rstarth
-%c dyncal4d
-%c sfcproc2
-%c spec_fwd_xfer2
-%c spec_bwd_xfer2
-%c wrap_gather
-%c trinfo10
-%c init_aerosol_scenario
-%c init_ghg_scenario2
-%c init_ozone_scenario
-%c init_phys_parm
-%c interp_ghg_scenario2
-%c restart_ctem
-%c ctem_mpi_putfld
-%c mpi_getcpl2
-%c mpi_putggb2
+###
 
-### update sub ###
+#  * ............................. Deck Definition .............................
 
-end_of_data
-
- . endjcl.cdk
+. gcmrun.dk
 
 #end_of_job
