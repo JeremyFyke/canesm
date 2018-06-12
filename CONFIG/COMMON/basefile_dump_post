@@ -4,7 +4,7 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
-runid="runid"; year="yyyy"; crawork="crawork";
+ runid="runid"; year="yyyy"; months_run="mm"; crawork="crawork";
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
@@ -30,6 +30,7 @@ fout=make_dump_job_${runid}_${year}
 cat $finp | sed \
  -e "s/^start\=[0-9]\+/start\=$year/" \
  -e "s/^stop\=[0-9]\+/stop\=$year/" \
+ -e "s/^months_run_gcm\=[0-9]\+/months_run_gcm\=$months_run/" \
  -e "s/crawork\=.\+/crawork\=${runid}_dumpjob_ppp1_1441651448390/" \
 > $fout
 

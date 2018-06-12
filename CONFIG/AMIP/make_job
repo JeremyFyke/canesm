@@ -25,6 +25,22 @@ parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #defin
 
 gcmtime=6000 # AGCM run time
 
+# Check consistency of $year_rtdiag_start vs $start
+if [ $year_rtdiag_start -gt $start ] ; then
+  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > start=$start"
+  echo "Please correct year_rtdiag_start and try again."
+  exit 1
+fi
+if [ $year_rtdiag_start -ne $start ] ; then
+  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start=$start !!!"
+  read -p "Do you want to continue? y/[n] " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+    echo "Abort."
+    exit 1
+  fi
+fi
+
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
 # All command line args that are not of the form var=val are ignored.
