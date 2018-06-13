@@ -15,13 +15,14 @@ runid=runid
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2752
-stop=2752
+start=3001
+stop=3001
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diagnostic
 with_rtd=1
-year_rtdiag_start=2752 # set this to the first year of the simulation !!!
+year_rtdiag_start=3001 # set this to the first year of the simulation !!!
+xtrachem=on
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_diag = anything else means do not include AGCM diagnostic
@@ -282,6 +283,7 @@ cat >> $jobdefs << end_jobdefs
   runid=$runid
   months=$months
   months_run_gcm=$months_run_gcm
+  xtrachem=$xtrachem
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
