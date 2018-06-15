@@ -683,7 +683,7 @@ cpp1   ---- annual mean. NOTE! **NOT** to be run with "specified_co2"!!
 cpp1   ---- NOTE! For this option, or for "free_co2", one must "deke" the
 cpp1   ----       the conservation constants for CO2 if starting from a
 cpp1   ----       "specified_co2" restart!!!!!!!!!!!!!!!
-#      define specified_anncycle_co2_lowlev
+#undef specified_anncycle_co2_lowlev
 
 cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
