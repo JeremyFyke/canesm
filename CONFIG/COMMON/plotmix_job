@@ -8,6 +8,7 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid=runid; run="pc_${runid}_2004m01_2008m12"; days="JJA"; obsday="JJA";
+ flabel="${run}_${days}_";
 
  resol="128_64";
  erafile=pd_era_int_200309_200808_jja_;
@@ -73,6 +74,7 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid=runid; run="pc_${runid}_2004m01_2008m12"; days="DJF"; obsday="DJF";
+ flabel="${run}_${days}_";
 
  resol="128_64";
  erafile=pd_era_int_200309_200808_djf_;
@@ -138,6 +140,7 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid=runid; run="pc_${runid}_2004m01_2008m12"; days="SON"; obsday="SON";
+ flabel="${run}_${days}_";
 
  resol="128_64";
  erafile=pd_era_int_200309_200808_son_;
@@ -203,6 +206,7 @@ set -a
 #  * ........................... Parmsub Parameters ............................
 
  runid=runid; run="pc_${runid}_2004m01_2008m12"; days="MAM"; obsday="MAM";
+ flabel="${run}_${days}_";
 
  resol="128_64";
  erafile=pd_era_int_200309_200808_mam_;
