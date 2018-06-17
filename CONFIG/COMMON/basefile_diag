@@ -131,7 +131,7 @@ splitfiles=on       # switch on the splitting mode.
 # # --------------------------------- Snow property diagnostic deck (for ISNOALB).
 # . effrdsrbc1.dk
 # # --------------------------------- Duo's extra diagnostics.
-# #. xtradust_bulk.dk
+# . xtradust_bulk.dk
 # . aodpth_volc1.dk
 # #. aerorf.dk
 # # --------------------------------- COSP diagnostics.
