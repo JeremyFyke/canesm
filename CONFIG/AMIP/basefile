@@ -464,7 +464,7 @@ cpp1   ---- Set the saving of results for aerosol optical calculations.
 #      define aodpth
 
 cpp1   ---- Set the saving of diagnostics for updated dust emission scheme.
-#undef xtradust
+#      define xtradust
 
 #if defined xtradust || defined aodpth
 cpp1 ---- Include extra chemical diagnostic code in AGCM for consistency
