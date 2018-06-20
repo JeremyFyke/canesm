@@ -12,11 +12,9 @@ fi
 
 runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
-user_in_a=ccc102
 
 runid_in_c=canam5_tuning_j09a    # this is a well established ESM run
 date_in_c=2002_m12               # input run restart date for coupler and NEMO
-user_in_c=ccc102
 
 runid_out=canam5_tuning_j09a
 date_out=2002_m12                # your run restart date
