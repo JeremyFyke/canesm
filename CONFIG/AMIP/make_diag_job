@@ -22,6 +22,7 @@ stop=2003
 # with_rtd = anything else means do not include AGCM run-time diagnostic
 with_rtd=1
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+xtrachem=on
 
 # with_diag = 0 means include creation of AGCM diagnostic
 # with_diag = anything else means do not include AGCM diagnostic
@@ -279,6 +280,7 @@ cat >> $jobdefs << end_jobdefs
   runid=$runid
   months=$months
   months_run_gcm=$months_run_gcm
+  xtrachem=$xtrachem
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}

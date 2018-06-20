@@ -12,10 +12,10 @@ JOBDESC="${runid}_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=3001
-stop=3010
+start=3201
+stop=3210
 
-year_rtdiag_start=3001 # set this to the first year of the simulation !!!
+year_rtdiag_start=3201 # set this to the first year of the simulation !!!
 
 debug=off  # =on means keep the temporary execution directory after the program finishes
 noprint=on # =on means not to save any output in ~/.queue/
@@ -27,6 +27,23 @@ gcmtime=6000 # AGCM run time
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
+
+# Check consistency of $year_rtdiag_start vs $start
+start_year=`echo $start | cut -f1 -d':'`
+if [ $year_rtdiag_start -gt $start_year ] ; then
+  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > start=$start"
+  echo "Please correct year_rtdiag_start and try again."
+  exit 1
+fi
+if [ $year_rtdiag_start -ne $start_year ] ; then
+  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start=$start !!!"
+  read -p "Do you want to continue? y/[n] " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+    echo "Abort."
+    exit 1
+  fi
+fi
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
