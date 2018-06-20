@@ -11,15 +11,15 @@ if [ -z "$MODEL_JOB" ]; then
 fi
 
 runid_in_a=rsk134-2    		# this is a AMIP run using the appropriate boundary conditions
-date_in_a=3100_m01              # input run restart date for AGCM
+date_in_a=3200_m01              # input run restart date for AGCM
 user_in_a=ccc104
 
 runid_in_c=rsk134-2             # this is a well established ESM run
-date_in_c=3100_m01              # input run restart date for coupler and NEMO
+date_in_c=3200_m01              # input run restart date for coupler and NEMO
 user_in_c=ccc104
 
 runid_out=runid
-date_out=3100_m01                # your run restart date
+date_out=3200_m01                # your run restart date
 
 DATAPATH_DB1=$DATAPATH_DB
 

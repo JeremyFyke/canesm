@@ -15,13 +15,13 @@ runid=runid
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=3101
-stop=3101
+start=3201
+stop=3201
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
 # with_rtd = anything else means do not include AGCM run-time diagnostic
 with_rtd=1
-year_rtdiag_start=3101 # set this to the first year of the simulation !!!
+year_rtdiag_start=3201 # set this to the first year of the simulation !!!
 xtrachem=on
 
 # with_diag = 0 means include creation of AGCM diagnostic
