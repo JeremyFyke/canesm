@@ -25,7 +25,7 @@
      &                     dofire,   isand,      faregat,   wetfrac,    &
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,  Ncycle_on,  nfertil,               &
+     &                     leapnow,  Ncycle_on,  nfertil,   ndeposit,   &
 !
 !    -------------- inputs used by ctem are above this line ---------
 !
@@ -327,6 +327,7 @@ real, dimension(ilg,icc), intent(inout)   :: intrmort     !<
 real, dimension(ilg,icc), intent(inout)   :: burnvegf     !< per PFT fraction burned of that PFT's area
 real, dimension(ilg), intent(inout)       :: popdin       !< population density \f$(people / km^2)\f$
 real, dimension(ilg), intent(inout)       :: nfertil      !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
+real, dimension(ilg), intent(inout)       :: ndeposit     !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$ 
 real, dimension(ilg), intent(inout)       :: Cmossmas     !< moss biomass C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: litrmsmoss   !< moss litter C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: peatdep      !< peat depth (m)
@@ -2141,11 +2142,11 @@ call peatDayEnd(il2)
 if (Ncycle_on) then
 
    call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-                    THLW, fcancmx, nfertil, bnf, bnf_anthrop, bnf_natural, bnfveg)
+                    THLW, fcancmx, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg)
 endif
 
 !if (iday.eq.365) then
-!write(*,*) iyear, nfertil(:)
+! write(*,*) iyear, ndeposit(:)
 !endif
 !================================================================================
 

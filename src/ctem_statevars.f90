@@ -68,6 +68,11 @@ type ctem_switches
     integer :: fixedYearFER     !<Set the year to use for fertilizer if fertilizeron is false.
     logical :: transientFER     !< use fertilizertime series, if false, fixedYearFER is used 
 
+    logical :: depositionon     !<If true then deposition is read in from DEPFile and changes annually
+    character(350) :: DEPFile   !<Location of the netcdf file containing deposition information
+    integer :: fixedYearDEP     !<Set the year to use for deposition if depositionon is false.
+    logical :: transientDEP     !< use depositiontime series, if false, fixedYearDEP is used 
+
     logical :: transientOBSWETF    !< use observed wetland fraction time series, otherwise use fixedYearOBSWETF
     character(350) :: OBSWETFFile  !< Location of the netcdf file containing observed wetland fraction
     integer :: fixedYearOBSWETF    !< set the year to use for observed wetland fraction if transientOBSWETF is false.
@@ -301,8 +306,9 @@ type veg_rot
     real, allocatable, dimension(:,:) :: burnfrac              !<areal fraction burned due to fire for every grid cell (%)
     real, allocatable, dimension(:,:) :: popdin                !<population density \f$(people / km^2)\f$
     real, allocatable, dimension(:,:) :: nfertil               !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
+    real, allocatable, dimension(:,:) :: ndeposit              !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: lterm                 !<lightning term for fire probabilty calc
-    real, allocatable, dimension(:,:) :: extnprob              !<fire extingusinging probability
+    real, allocatable, dimension(:,:) :: extnprob              !<fire extingushing probability
     real, allocatable, dimension(:,:) :: prbfrhuc              !<probability of fire due to human causes
     real, allocatable, dimension(:,:) :: rml                   !<leaf maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: rms                   !<stem maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -507,14 +513,15 @@ type veg_gat
     real, allocatable, dimension(:,:) :: smfuncveg  !<
     real, allocatable, dimension(:)   :: popdin     !<population density (people / \f$km^2\f$)
     real, allocatable, dimension(:)   :: nfertil    !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
+    real, allocatable, dimension(:)   :: ndeposit   !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: bterm      !<biomass term for fire probabilty calc
     real, allocatable, dimension(:)   :: lterm      !<lightning term for fire probabilty calc
     real, allocatable, dimension(:,:) :: mterm      !<moisture term for fire probabilty calc
 
-    real, allocatable, dimension(:)     :: extnprob   !<fire extingusinging probability
-    real, allocatable, dimension(:)     :: prbfrhuc   !<probability of fire due to human causes
-    real, allocatable, dimension(:)     :: dayl_max   !< maximum daylength for that location (hours)
-    real, allocatable, dimension(:)     :: dayl       !< daylength for that location (hours)
+    real, allocatable, dimension(:)   :: extnprob   !<fire extingusinging probability
+    real, allocatable, dimension(:)   :: prbfrhuc   !<probability of fire due to human causes
+    real, allocatable, dimension(:)   :: dayl_max   !< maximum daylength for that location (hours)
+    real, allocatable, dimension(:)   :: dayl       !< daylength for that location (hours)
 
     real, allocatable, dimension(:,:) :: bmasveg    !<total (gleaf + stem + root) biomass for each ctem pft, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: cmasvegc   !<total canopy mass for each of the 4 class pfts. recall that
@@ -1292,6 +1299,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%burnfrac(nlat,nmos),&
          vrot%popdin  (nlat,nmos),&
          vrot%nfertil (nlat,nmos),&
+         vrot%ndeposit (nlat,nmos),&
          vrot%lterm   (nlat,nmos),&
          vrot%extnprob(nlat,nmos),&
          vrot%prbfrhuc(nlat,nmos),&
@@ -1440,6 +1448,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%burnfrac (ilg),&
          vgat%popdin (ilg),&
          vgat%nfertil (ilg),&
+         vgat%ndeposit (ilg),&
          vgat%extnprob (ilg),&
          vgat%prbfrhuc (ilg),&
          vgat%dayl_max (ilg),&

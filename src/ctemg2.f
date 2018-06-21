@@ -53,7 +53,7 @@
      2      anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
-     6      bnf_naturalgat, nfertilgat,
+     6      bnf_naturalgat, nfertilgat, ndepositgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -106,7 +106,7 @@ c
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
-     6      bnf_naturalrow, nfertilrow)
+     6      bnf_naturalrow, nfertilrow, ndepositrow)
 !    7      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
@@ -205,7 +205,8 @@ c
      g      lucsocingat(ilg),           nppveggat(ilg,icc),
      h      dstcemls3gat(ilg),          bnfgat(ilg), 
      i      bnfveggat(ilg,iccp1),       bnf_anthropgat(ilg),
-     j      bnf_naturalgat(ilg),        nfertilgat(ilg)
+     j      bnf_naturalgat(ilg),        nfertilgat(ilg),
+     k      ndepositgat(ilg)
 c
 c      fire emission variables
        real emit_co2gat(ilg,icc),  emit_cogat(ilg,icc), 
@@ -307,7 +308,8 @@ c
      g      lucsocinrow(nlat,nmos),          nppvegrow(nlat,nmos,icc),
      h      dstcemls3row(nlat,nmos),         bnfrow(nlat,nmos),
      i      bnfvegrow(nlat,nmos,iccp1),      bnf_anthroprow(nlat,nmos),
-     j      bnf_naturalrow(nlat,nmos),       nfertilrow(nlat,nmos)
+     j      bnf_naturalrow(nlat,nmos),       nfertilrow(nlat,nmos),
+     k      ndepositrow(nlat,nmos)
 c
 c     fire variables
       real emit_co2row(nlat,nmos,icc),  emit_corow(nlat,nmos,icc), 
@@ -423,6 +425,7 @@ c----------------------------------------------------------------------
           bnf_anthropgat(k)= bnf_anthroprow(ilmos(k),jlmos(k))
           bnf_naturalgat(k)= bnf_naturalrow(ilmos(k),jlmos(k))
           nfertilgat(k)    = nfertilrow(ilmos(k),jlmos(k))
+          ndepositgat(k)   = ndepositrow(ilmos(k),jlmos(k))
 
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)

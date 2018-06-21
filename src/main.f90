@@ -1040,6 +1040,7 @@ contains
         real, pointer, dimension(:,:,:) :: smfuncvegrow
         real, pointer, dimension(:,:)   :: popdinrow
         real, pointer, dimension(:,:)   :: nfertilrow
+        real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: btermrow
         real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
@@ -1230,6 +1231,7 @@ contains
         real, pointer, dimension(:,:) :: smfuncveggat
         real, pointer, dimension(:)   :: popdingat
         real, pointer, dimension(:)   :: nfertilgat
+        real, pointer, dimension(:)   :: ndepositgat
         real, pointer, dimension(:,:) :: btermgat
         real, pointer, dimension(:)   :: ltermgat
         real, pointer, dimension(:,:) :: mtermgat
@@ -2347,6 +2349,7 @@ contains
         smfuncvegrow      => vrot%smfuncveg
         popdinrow         => vrot%popdin
         nfertilrow        => vrot%nfertil
+        ndepositrow       => vrot%ndeposit
         btermrow          => vrot%bterm
         ltermrow          => vrot%lterm
         mtermrow          => vrot%mterm
@@ -2559,6 +2562,7 @@ contains
         burnvegfgat       => vgat%burnvegf
         popdingat         => vgat%popdin
         nfertilgat        => vgat%nfertil
+        ndepositgat       => vgat%ndeposit
         smfuncveggat      => vgat%smfuncveg
         btermgat          => vgat%bterm
         ltermgat          => vgat%lterm
@@ -3233,7 +3237,7 @@ contains
                     anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
-                    bnf_naturalgat, nfertilgat,                              &
+                    bnf_naturalgat, nfertilgat, ndepositgat,                 &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3286,7 +3290,7 @@ contains
                     anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
-                    bnf_naturalrow, nfertilrow)
+                    bnf_naturalrow, nfertilrow, ndepositrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3457,7 +3461,7 @@ contains
                         &       faregat,       wetfrac_presgat,          slopefracgat,  &
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
-                        &       leapnow,       Ncycle_on,   nfertilgat,                 &
+                        &       leapnow,       Ncycle_on,   nfertilgat,  ndepositgat,   &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &

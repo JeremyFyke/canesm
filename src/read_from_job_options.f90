@@ -33,6 +33,7 @@ contains
         integer, pointer :: readMetEndYear
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
+        logical, pointer :: depositionon
         integer, pointer :: spinfast
         logical, pointer :: transientCO2
         character(:), pointer :: CO2File
@@ -49,9 +50,12 @@ contains
         character(:), pointer :: LGHTFile
         character(:), pointer :: LUCFile
         character(:), pointer :: FERFile
+        character(:), pointer :: DEPFile
         integer, pointer :: fixedYearLUC
         integer, pointer :: fixedYearFER
         logical, pointer :: transientFER
+        integer, pointer :: fixedYearDEP
+        logical, pointer :: transientDEP
         logical, pointer :: transientOBSWETF
         character(:), pointer :: OBSWETFFile
         integer, pointer :: fixedYearOBSWETF
@@ -100,13 +104,13 @@ contains
         integer, pointer :: jhhendy !< simulation year (iyear) to stop writing the half-hourly output
         integer, pointer :: jdsty   !< simulation year (iyear) to start writing the daily output
         integer, pointer :: jdendy  !< simulation year (iyear) to stop writing the daily output
-        integer, pointer :: jmosty    !< Year to start writing out the monthly output files. If you want to write monthly outputs right
+        integer, pointer :: jmosty  !< Year to start writing out the monthly output files. If you want to write monthly outputs right
         logical, pointer :: doperpftoutput    !< Switch for making extra output files that are at the per PFT level
-        logical, pointer :: dopertileoutput    !< Switch for making extra output files that are at the per tile level
-        logical, pointer :: domonthoutput    !< Switch for making monthly output files (annual are always outputted)
-        logical, pointer :: dodayoutput    !< Switch for making daily output files (annual are always outputted)
-        logical, pointer :: dohhoutput    !< Switch for making half hourly output files (annual are always outputted)
-        character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
+        logical, pointer :: dopertileoutput   !< Switch for making extra output files that are at the per tile level
+        logical, pointer :: domonthoutput     !< Switch for making monthly output files (annual are always outputted)
+        logical, pointer :: dodayoutput       !< Switch for making daily output files (annual are always outputted)
+        logical, pointer :: dohhoutput        !< Switch for making half hourly output files (annual are always outputted)
+        character(:), pointer :: Comment      !< Comment about the run that will be written to the output netcdfs
 
         character(350) :: jobfile
         character(350) :: argbuff
@@ -136,9 +140,13 @@ contains
         LUCFile, &
         fixedYearLUC, &
         fertilizeron, &
-        FERFile, &
+        FERFile,      &
         fixedYearFER, &
         transientFER, &
+        depositionon, &
+        DEPFile,      &
+        fixedYearDEP, &
+        transientDEP, &
         PFTCompetition, &
         inibioclim, &
         start_bare, &
@@ -201,10 +209,13 @@ contains
         Ncycle_on       => c_switch%Ncycle_on
         lnduseon        => c_switch%lnduseon
         fertilizeron    => c_switch%fertilizeron
+        depositionon    => c_switch%depositionon
         LUCFile         => c_switch%LUCFile
         FERFile         => c_switch%FERFile
+        DEPFile         => c_switch%DEPFile
         fixedYearLUC    => c_switch%fixedYearLUC
         fixedYearFER    => c_switch%fixedYearFER
+        fixedYearDEP    => c_switch%fixedYearDEP
         spinfast        => c_switch%spinfast
         transientCO2    => c_switch%transientCO2
         CO2File         => c_switch%CO2File
@@ -221,6 +232,7 @@ contains
         LGHTFile        => c_switch%LGHTFile
         transientOBSWETF=> c_switch%transientOBSWETF
         transientFER    => c_switch%transientFER
+        transientDEP    => c_switch%transientDEP
         OBSWETFFile     => c_switch%OBSWETFFile
         fixedYearOBSWETF=> c_switch%fixedYearOBSWETF
         PFTCompetition  => c_switch%PFTCompetition

@@ -26,17 +26,19 @@ module model_state_drivers
     private :: closestCell
 
     integer, dimension(:), allocatable :: CO2Time           !< The time (years) from the CO2File
-    real, dimension(:), allocatable :: CO2FromFile          !< The array of CO2 values (ppm) from the CO2File
+    real,    dimension(:), allocatable :: CO2FromFile       !< The array of CO2 values (ppm) from the CO2File
     integer, dimension(:), allocatable :: CH4Time           !< The time (years) from the CH4File
-    real, dimension(:), allocatable :: CH4FromFile          !< The array of CH4 values (ppm) from the CH4File
+    real,    dimension(:), allocatable :: CH4FromFile       !< The array of CH4 values (ppm) from the CH4File
     integer, dimension(:), allocatable :: POPDTime          !< The time (years) from the population density file
-    real, dimension(:), allocatable :: POPDFromFile         !< The array of CH4 values (ppm) from the POPDFile
-    real, dimension(:), allocatable :: LGHTTime             !< The time from the lightning density file (usually months)
-    real, dimension(:), allocatable :: LGHTFromFile         !< The array of lightning density from the LGHTFile
+    real,    dimension(:), allocatable :: POPDFromFile      !< The array of CH4 values (ppm) from the POPDFile
+    real,    dimension(:), allocatable :: LGHTTime          !< The time from the lightning density file (usually months)
+    real,    dimension(:), allocatable :: LGHTFromFile      !< The array of lightning density from the LGHTFile
     integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
     integer, dimension(:), allocatable :: FERTime           !< The time from the FER file  
-    real, dimension(:,:), allocatable :: LUCFromFile        !< The array of LUC from the LUCFile
+    integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
+    real, dimension(:,:),  allocatable :: LUCFromFile       !< The array of LUC from the LUCFile
     real, dimension(:), allocatable :: FERFromFile          !< The array of FER from the FERFile
+    real, dimension(:), allocatable :: DEPFromFile          !< The array of DEP from the DEPFile 
     real, dimension(:), allocatable :: OBSWETFTime          !< The time from the observed wetland distribution file
     real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
@@ -64,6 +66,7 @@ module model_state_drivers
     integer :: lghtid                               !> netcdf file id for the lightning density input file
     integer :: lucid                                !> netcdf file id for the land use change input file
     integer :: ferid                                !> netcdf file id for the fertilizer input file 
+    integer :: depid                                !> netcdf file id for the deposition input file 
     integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
 
     real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
@@ -84,9 +87,9 @@ contains
         ! J. Melton
         ! Feb 2017
 
-        use ctem_statevars,     only : c_switch
-        use ctem_params, only : nmos,nlat,ignd,ilg  ! These are set in this subroutine!
-        use outputManager, only : myDomain
+        use ctem_statevars, only : c_switch
+        use ctem_params,    only : nmos,nlat,ignd,ilg  ! These are set in this subroutine!
+        use outputManager,  only : myDomain
 
         implicit none
 
@@ -99,6 +102,7 @@ contains
         character(350), pointer          :: LGHTFile
         character(350), pointer          :: LUCFile
         character(350), pointer          :: FERFile
+        character(350), pointer          :: DEPFile
         character(350), pointer          :: OBSWETFFile
         character(350), pointer          :: metFileFss
         character(350), pointer          :: metFileFdl
@@ -112,11 +116,12 @@ contains
         logical, pointer                 :: dofire
         logical, pointer                 :: lnduseon
         logical, pointer                 :: fertilizeron
+        logical, pointer                 :: depositionon
         integer, pointer                 :: fixedYearLUC
         logical, pointer                 :: transientOBSWETF
         integer, pointer                 :: fixedYearOBSWETF
         integer, pointer                 :: fixedYearFER
-
+        integer, pointer                 :: fixedYearDEP
 
         ! Local vars
         integer, allocatable, dimension(:,:) :: mask
@@ -136,15 +141,18 @@ contains
         LGHTFile                => c_switch%LGHTFile
         LUCFile                 => c_switch%LUCFile
         FERFile                 => c_switch%FERFile
+        DEPFile                 => c_switch%DEPFile
         OBSWETFFile             => c_switch%OBSWETFFile
         ctem_on                 => c_switch%ctem_on
         Ncycle_on               => c_switch%Ncycle_on
         dofire                  => c_switch%dofire
         lnduseon                => c_switch%lnduseon
         fertilizeron            => c_switch%fertilizeron
+        depositionon            => c_switch%depositionon
         transientOBSWETF        => c_switch%transientOBSWETF
         fixedYearLUC            => c_switch%fixedYearLUC
         fixedYearFER            => c_switch%fixedYearFER
+        fixedYearDEP            => c_switch%fixedYearDEP
         fixedYearOBSWETF        => c_switch%fixedYearOBSWETF
         metFileFss              => c_switch%metFileFss
         metFileFdl              => c_switch%metFileFdl
@@ -253,7 +261,7 @@ contains
         !! the 'Mask' variable is all land (but we don't run over Antarctica).
         allocate(mask(myDomain%cntx, myDomain%cnty))
         mask = ncGet2DVar(initid, 'GC', start = [myDomain%srtx, myDomain%srty],&
-                          count = [myDomain%cntx, myDomain%cnty],format = [myDomain%cntx, myDomain%cnty])
+               count = [myDomain%cntx, myDomain%cnty],format = [myDomain%cntx, myDomain%cnty])
 
         myDomain%LandCellCount = 0
         do i = 1, myDomain%cntx
@@ -320,6 +328,9 @@ contains
             if (fertilizeron .or. (fixedYearFER .ne. -9999)) then
                 ferid = ncOpen(FERFile, nf90_nowrite)
             end if
+            if (depositionon .or. (fixedYearDEP .ne. -9999)) then
+                depid = ncOpen(DEPFile, nf90_nowrite)
+            end if
         end if
 
         !> Open the meteorological forcing files
@@ -383,8 +394,8 @@ contains
         real, pointer, dimension(:,:,:) :: TBARROT
         real, pointer, dimension(:,:,:) :: THLQROT
         real, pointer, dimension(:,:,:) :: THICROT
-        real, pointer, dimension(:)   :: DELZ
-        real, pointer, dimension(:)   :: ZBOT
+        real, pointer, dimension(:)     :: DELZ
+        real, pointer, dimension(:)     :: ZBOT
         real, pointer, dimension(:,:)   :: TCANROT
         real, pointer, dimension(:,:)   :: TSNOROT
         real, pointer, dimension(:,:)   :: TPNDROT
@@ -415,29 +426,30 @@ contains
         logical, pointer :: start_bare
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
-        real, pointer, dimension(:,:,:) :: fcancmxrow           !
-        real, pointer, dimension(:,:,:) :: gleafmasrow          !
-        real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
-        real, pointer, dimension(:,:,:) :: gleafmassrow         !
-        real, pointer, dimension(:,:,:) :: bleafmasrow          !
-        real, pointer, dimension(:,:,:) :: stemmassrow          !
-        real, pointer, dimension(:,:,:) :: stemmassnsrow        !
-        real, pointer, dimension(:,:,:) :: stemmasssrow         !
-        real, pointer, dimension(:,:,:) :: rootmassrow          !
-        real, pointer, dimension(:,:,:) :: rootmassnsrow        !
-        real, pointer, dimension(:,:,:) :: rootmasssrow         !
-        real, pointer, dimension(:,:,:) :: pstemmassrow         !
-        real, pointer, dimension(:,:,:) :: pgleafmassrow        !
-        real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
-        real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
-        real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
-        real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
-        real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
-        real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
-        real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
-        real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
-        real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
-        real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
+        logical, pointer :: depositionon
+        real, pointer, dimension(:,:,:) :: fcancmxrow        !
+        real, pointer, dimension(:,:,:) :: gleafmasrow       !
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow     !
+        real, pointer, dimension(:,:,:) :: gleafmassrow      !
+        real, pointer, dimension(:,:,:) :: bleafmasrow       !
+        real, pointer, dimension(:,:,:) :: stemmassrow       !
+        real, pointer, dimension(:,:,:) :: stemmassnsrow     !
+        real, pointer, dimension(:,:,:) :: stemmasssrow      !
+        real, pointer, dimension(:,:,:) :: rootmassrow       !
+        real, pointer, dimension(:,:,:) :: rootmassnsrow     !
+        real, pointer, dimension(:,:,:) :: rootmasssrow      !
+        real, pointer, dimension(:,:,:) :: pstemmassrow      !
+        real, pointer, dimension(:,:,:) :: pgleafmassrow     !
+        real, pointer, dimension(:,:)   :: twarmm            !< temperature of the warmest month (c)
+        real, pointer, dimension(:,:)   :: tcoldm            !< temperature of the coldest month (c)
+        real, pointer, dimension(:,:)   :: gdd5              !< growing degree days above 5 c
+        real, pointer, dimension(:,:)   :: aridity           !< aridity index, ratio of potential evaporation to precipitation
+        real, pointer, dimension(:,:)   :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
+        real, pointer, dimension(:,:)   :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
+        real, pointer, dimension(:,:)   :: anndefct          !< annual water deficit (mm)
+        real, pointer, dimension(:,:)   :: annsrpls          !< annual water surplus (mm)
+        real, pointer, dimension(:,:)   :: annpcp            !< annual precipitation (mm)
+        real, pointer, dimension(:,:)   :: dry_season_length !< length of dry season (months)
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
         integer, pointer, dimension(:,:,:) :: lfstatusrow
@@ -447,7 +459,7 @@ contains
         real, pointer, dimension(:,:) :: Cmossmas          !<C in moss biomass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: dmoss             !<depth of living moss (m)
-        real, pointer, dimension(:) :: grclarea            !<area of the grid cell, \f$km^2\f$
+        real, pointer, dimension(:)   :: grclarea          !<area of the grid cell, \f$km^2\f$
 
         ! local variables
 
@@ -463,6 +475,7 @@ contains
         start_bare        => c_switch%start_bare
         lnduseon          => c_switch%lnduseon
         fertilizeron      => c_switch%fertilizeron
+        depositionon      => c_switch%depositionon
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -844,6 +857,7 @@ contains
         logical, pointer :: PFTCompetition
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
+        logical, pointer :: depositionon
         real, pointer, dimension(:,:,:) :: fcancmxrow           !
         real, pointer, dimension(:,:,:) :: gleafmasrow          !
         real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
@@ -882,6 +896,7 @@ contains
         PFTCompetition    => c_switch%PFTCompetition
         lnduseon          => c_switch%lnduseon
         fertilizeron      => c_switch%fertilizeron
+        depositionon      => c_switch%depositionon
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -1025,6 +1040,10 @@ contains
         logical, pointer :: fertilizeron
         integer, pointer :: fixedYearFER
         logical, pointer :: transientFER
+        logical, pointer :: depositionon
+        integer, pointer :: fixedYearDEP
+        logical, pointer :: transientDEP
+
         logical, pointer :: transientOBSWETF
         integer, pointer :: fixedYearOBSWETF
 
@@ -1034,6 +1053,7 @@ contains
         real, pointer, dimension(:,:)   :: ch4concrow
         real, pointer, dimension(:,:)   :: popdinrow
         real, pointer, dimension(:,:)   :: nfertilrow
+        real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
 
         transientCO2    => c_switch%transientCO2
@@ -1052,10 +1072,14 @@ contains
         fertilizeron    => c_switch%fertilizeron
         fixedYearFER    => c_switch%fixedYearFER
         transientFER    => c_switch%transientFER
+        depositionon    => c_switch%depositionon
+        fixedYearDEP    => c_switch%fixedYearDEP
+        transientDEP    => c_switch%transientDEP
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
         nfertilrow      => vrot%nfertil
+        ndepositrow     => vrot%ndeposit
         fcancmxrow      => vrot%fcancmx
 
         select case (trim(inputRequested))
@@ -1267,7 +1291,35 @@ contains
                  i = 1 ! offline nlat is always 1 so just set 
                  nfertilrow(:,i) = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,arrindex], count = [1,1,1]) 
               endif 
+deallocate(fileTime)
            endif ! for fertilizeron
+
+           if (depositionon) then  ! Deposition
+              lengthOfFile = ncGetDimLen(depid, 'time')
+              allocate(fileTime(lengthOfFile))
+              allocate(DEPTime(lengthOfFile))
+              fileTime = ncGet1DVar(depid, 'time', start = [1], count = [lengthOfFile])
+              !Parse these into just years (expected format is "day as %Y%m%d.%f")
+              do i = 1, lengthOfFile
+                dateTime = parseTimeStamp(fileTime(i))
+                DEPTime(i) = int(dateTime(1)) ! Rewrite putting in only the year
+              end do
+              lonloc = closestCell(depid,'lon',longitude)
+              latloc = closestCell(depid,'lat',latitude)
+
+              if (transientDEP) then
+                 !We read in the whole DEP times series and store it.
+                 allocate(DEPFromFile(lengthOfFile))
+                 DEPFromFile = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+              else
+                 !Find the requested year in the file.
+                 arrindex = checkForTime(lengthOfFile,real(DEPTime),real(fixedYearDEP))
+                 if (arrindex == 0) stop('getInput says: The DEP file does not contain requested year')
+                 ! We read in only the suggested year 
+                 i = 1 ! offline nlat is always 1 so just set
+                 ndepositrow(:,i) = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,arrindex], count = [1,1,1])
+              endif
+           endif ! for depositionon
 
 
         case ('OBSWETF') ! Observed wetland fractions
@@ -1352,6 +1404,7 @@ contains
         real, pointer, dimension(:,:)   :: ch4concrow
         real, pointer, dimension(:,:)   :: popdinrow
         real, pointer, dimension(:,:)   :: nfertilrow
+        real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: nfcancmxrow
         real, pointer, dimension(:)     :: lightng    !<total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
                                                       !<to ground lightning is some fixed fraction of total lightning.
@@ -1360,20 +1413,25 @@ contains
         integer, pointer :: fixedYearLGHT
         logical, pointer :: transientOBSWETF
         logical, pointer :: transientFER
+        logical, pointer :: transientDEP
         logical, pointer :: Ncycle_on
         logical, pointer :: fertilizeron
+        logical, pointer :: depositionon
 
 
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
         nfertilrow      => vrot%nfertil
+        ndepositrow     => vrot%ndeposit
         nfcancmxrow     => vrot%nfcancmx
         transientLGHT   => c_switch%transientLGHT
         fixedYearLGHT   => c_switch%fixedYearLGHT
         transientOBSWETF=> c_switch%transientOBSWETF
         transientFER    => c_switch%transientFER
         fertilizeron    => c_switch%fertilizeron
+        transientDEP    => c_switch%transientDEP
+        depositionon    => c_switch%depositionon
         Ncycle_on       => c_switch%Ncycle_on
         lightng         => vgat%lightng
         wetfrac_presgat => vgat%wetfrac_pres
@@ -1427,7 +1485,14 @@ contains
                 i = 1 ! offline nlat is always 1 so just set
                 !nfertilrow(i,:) = FERFromFile(arrindex)
                 nfertilrow(:,i) = FERFromFile(arrindex)
-           endif
+            endif
+            if (depositionon .and. transientDEP) then ! Deposition
+                lengthTime = size(DEPTime)
+                ! Find the requested year in the file.
+                arrindex = checkForTime(lengthTime,real(DEPTime),real(iyear))
+                i = 1 ! offline nlat is always 1 so just set
+                ndepositrow(:,i) = DEPFromFile(arrindex)
+            endif
 
        case('LGHT')
 
@@ -1640,12 +1705,12 @@ contains
         real, dimension(5) :: theTime
         real :: dayfrac, month, dom, minute
 
-        FSSROW => class_rot%FSSROW
-        FDLROW => class_rot%FDLROW
-        PREROW => class_rot%PREROW
-        TAROW => class_rot%TAROW
-        QAROW => class_rot%QAROW
-        UVROW => class_rot%UVROW
+        FSSROW  => class_rot%FSSROW
+        FDLROW  => class_rot%FDLROW
+        PREROW  => class_rot%PREROW
+        TAROW   => class_rot%TAROW
+        QAROW   => class_rot%QAROW
+        UVROW   => class_rot%UVROW
         PRESROW => class_rot%PRESROW
 
         metDone = .false.
@@ -1655,9 +1720,9 @@ contains
 
         iyear = int(theTime(1))
         month = theTime(2)
-        dom = theTime(3)
+        dom   = theTime(3)
         dayfrac = theTime(4)
-        iday = int(theTime(5))
+        iday  = int(theTime(5))
 
         !> The dayfrac can then be parsed to give the hour and minute.
         numsteps = nint(dayfrac * 24. / (delt / 3600.))
@@ -1732,8 +1797,10 @@ contains
         if (allocated(LGHTFromFile))  deallocate(LGHTFromFile)
         if (allocated(LUCTime))       deallocate(LUCTime)
         if (allocated(FERTime))       deallocate(FERTime)
+        if (allocated(DEPTime))       deallocate(DEPTime)
         if (allocated(LUCFromFile))   deallocate(LUCFromFile)
         if (allocated(FERFromFile))   deallocate(FERFromFile)
+        if (allocated(DEPFromFile))   deallocate(DEPFromFile)
         deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
     end subroutine deallocInput
