@@ -131,7 +131,7 @@ months_pack="-${months_run_gcm}m"
 float1=on
 
 # total number of NEMO tiles
-nemo_jpnij=108
+nemo_jpnij=144
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
