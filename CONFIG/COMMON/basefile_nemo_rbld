@@ -42,7 +42,13 @@ cat > Execute_Script <<'end_of_script'
   start_day=1
 
   # Determine the number of days in the last month of the run
-  monlast=`expr $mon + $months_run_gcm - 1`
+  monlast=`echo $mon $months_run | awk '{printf "%02d",$1+$2-1}'`
+  if [ $monlast -gt 12 ] ; then
+    monlast=`echo $monlast | awk '{printf "%02d",$1-12}'`
+    yearlast=`echo $year | awk '{printf "%04d",$1+1}'`
+  else
+    yearlast=$year
+  fi
   case $monlast in
     1|01) stop_day=31 ;;
     2|02) stop_day=28 ;;
@@ -140,8 +146,9 @@ cat > Execute_Script <<'end_of_script'
   # Rebuild the restart files. These will be tarred below and saved alltogether, as
   # is custom for NEMO rs' historically.
 
-  # Access the restart directory, and cd into it.           
-  inrs=${model1}_nemors          
+  # Access the restart directory, and cd into it.
+  modellast="mc_${runid}_${yearlast}_m${monlast}";
+  inrs=${modellast}_nemors
   access $inrs $inrs nocp=off
   dir_del_list+=" $inrs"
   cd $inrs

@@ -97,19 +97,7 @@ months=1
 months_run_gcm=12
 
 # months for restart files
-if [ $months_run_gcm -eq 1 ] ; then
-  months_rs="+12"
-elif [ $months_run_gcm -eq 2 ] ; then
-  months_rs="+11"
-elif [ $months_run_gcm -eq 3 ] ; then
-  months_rs="+10"
-elif [ $months_run_gcm -eq 4 ] ; then
-  months_rs="+9"
-elif [ $months_run_gcm -eq 6 ] ; then
-  months_rs="+7"
-elif [ $months_run_gcm -eq 12 ] ; then
-  months_rs="+1"
-fi
+months_rs="+12"
 
 # months for GCM files
 if [ $months_run_gcm -eq 1 ] ; then
