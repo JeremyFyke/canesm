@@ -108,7 +108,7 @@
  oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64
 
  ssti=ssti_amip2_360_180
- oxi=iphoxlp_cmam-961v
+ oxi=iphoxlp_cmam-961v_128_64
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
@@ -128,7 +128,7 @@
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
 # llchem=ipemi_cl_128_64_duemi_orilai;
-  llchem=ipemi_cl_128_64_duemi_orilai_l10;
+  llchem=ipemi_cl_128_64_duemi_orilai_l10_suz0;
 
 # lltrans is the name of the transient aerosol emissions forcing data.
 # CMIP6
@@ -257,7 +257,8 @@
  initpool="-1000"; lndcvrmod="12345"; lndcvr_offset="00000";
 
  ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";
- lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
+# lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
+ lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016";
 
  # T63 iron mask
  ironmask="uwl_t63_ironmask_256x192l40_10_levels_only"
@@ -463,7 +464,7 @@ cpp1   ---- Set the saving of results for aerosol optical calculations.
 #      define aodpth
 
 cpp1   ---- Set the saving of diagnostics for updated dust emission scheme.
-#undef xtradust
+#      define xtradust
 
 #if defined xtradust || defined aodpth
 cpp1 ---- Include extra chemical diagnostic code in AGCM for consistency
