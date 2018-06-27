@@ -60,8 +60,8 @@ echo months_run=$months_run
 # adjust output restart date for months_run
 mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
 echo mon_out=$mon_out
-date_out=`echo $date_out | sed "s/m12/m$mon_out/"`
-echo date_out
+date_out=`echo $date_out | sed "s/_m[01][0-9]/_m$mon_out/"`
+echo date_out=$date_out
 
 # save PARMC
 cat PARM PARC > PARMC
@@ -84,3 +84,5 @@ release x
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar
 save x mc_${runid_out}_${date_out}_cplrs.tar
 release x
+
+cd $curdir

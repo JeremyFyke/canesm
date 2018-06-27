@@ -42,11 +42,11 @@
  nproc_a=2
  nnode_a=32
  nproc_o=1
- nnode_o=108
+ nnode_o=144
  nproc_c=1
  nnode_c=1
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
- cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+ cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./nemo.exe '
  cmd_runp3=' '
 
  # Number of MPI tasks
