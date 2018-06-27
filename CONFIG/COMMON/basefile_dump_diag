@@ -15,6 +15,7 @@ set -a
  noprint=on
  nextjob=on
  debug=off
+ shortermdir=off
 
 
 #  * ............................. Deck Definition .............................
@@ -64,7 +65,13 @@ rm -f tmp_dump_file_list
 cd $WRK_DIR
 
 # dump using hpcarchive
-hpcarchive -k -v -g -p crd_cccma -a $this_archive -c $this_archive
+if [ "$shortermdir" = "on" ] ; then
+  hpcarchive_project=crd_short_term
+else
+  hpcarchive_project=crd_cccma
+fi
+
+hpcarchive -k -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
 
 rm -rf $this_archive
 
