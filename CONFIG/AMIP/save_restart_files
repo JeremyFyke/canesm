@@ -60,7 +60,7 @@ echo months_run=$months_run
 # adjust output restart date for months_run
 par_mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
 echo par_mon_out=$par_mon_out
-par_date_out=`echo $par_date_out | sed "s/_m[01][0-9]/_m$par_mon_out/"`
+par_date_out=`echo $date_out | sed "s/_m[01][0-9]/_m$par_mon_out/"`
 echo par_date_out=$par_date_out
 
 # save PARMC
