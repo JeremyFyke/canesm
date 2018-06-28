@@ -298,7 +298,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_gcm} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                       otm${months_gcm} ts_nmf${months_rs} \
                       cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
                       1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
