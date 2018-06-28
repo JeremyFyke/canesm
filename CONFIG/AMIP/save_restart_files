@@ -52,20 +52,9 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# extract value of months_run
-eval `grep months_run parm_out`
-months_run=`echo $months_run | tr -d ' '`
-echo months_run=$months_run
-
-# adjust output restart date for months_run
-par_mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
-echo par_mon_out=$par_mon_out
-par_date_out=`echo $date_out | sed "s/_m[01][0-9]/_m$par_mon_out/"`
-echo par_date_out=$par_date_out
-
 # save PARMC
 cat PARM PARC > PARMC
-save PARMC mc_${runid_out}_${par_date_out}_par
+save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
