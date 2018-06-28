@@ -42,7 +42,7 @@ cat > Execute_Script <<'end_of_script'
   start_day=1
 
   # Determine the number of days in the last month of the run
-  monlast=`echo $mon $months_run | awk '{printf "%02d",$1+$2-1}'`
+  monlast=`echo $mon $months_run_gcm | awk '{printf "%02d",$1+$2-1}'`
   if [ $monlast -gt 12 ] ; then
     monlast=`echo $monlast | awk '{printf "%02d",$1-12}'`
     yearlast=`echo $year | awk '{printf "%04d",$1+1}'`
