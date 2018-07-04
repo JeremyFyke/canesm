@@ -377,10 +377,9 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp tp'
 
-  # diag2ts_prefix_list=''
-  # diag2ts_suffix_list=''
+  diag2ts_prefix_list='dc'
+  diag2ts_suffix_list='gp tp'
   diag2ts_load_diag=off
   diag2ts_delete_diag=off
   diag2ts_transfer_time_series=off
