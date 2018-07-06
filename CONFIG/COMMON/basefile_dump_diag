@@ -8,7 +8,7 @@ set -a
  diag_uxxx="dc";model1="${diag_uxxx}_${runid}_${year}"; dump_diag_file_suffix_list="" ; 
 
  username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}";
- lopgm="lopgm"; stime="1800"; memory1="4096mb";
+ lopgm="lopgm"; stime="3600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
 
