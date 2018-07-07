@@ -67,6 +67,7 @@ case $runmode in
              vtau_scn_mode=-185001
              lndcvrmod="01850"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
@@ -87,6 +88,7 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
@@ -95,6 +97,27 @@ case $runmode in
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
+             ;;
+  NEMO-AGCM-hist_CMIP5) # NEMO coupled with CanAM with CMIP5 time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             vtau_scn_mode=-1
+             lndcvrmod="12345"
+             vtaufile_type=1
+	     ioztyp='"    4"'
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             # Scalar time-series input  files
+             ghg_scenario=cmip5_ghg_rcp45_v1
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -107,6 +130,7 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
@@ -147,6 +171,7 @@ cat >> $jobdefs << end_jobdefs
   vtau_scn_mode=$vtau_scn_mode
   lndcvrmod=$lndcvrmod
   vtaufile_type=$vtaufile_type
+  ioztyp=$ioztyp
   oz_rad_trans=$oz_rad_trans
   oz_chem_trans=$oz_chem_trans
   lltrans=$lltrans
