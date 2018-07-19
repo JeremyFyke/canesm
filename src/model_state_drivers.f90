@@ -454,12 +454,15 @@ contains
         real, pointer, dimension(:,:,:) :: soilcmasrow
         integer, pointer, dimension(:,:,:) :: lfstatusrow
         integer, pointer, dimension(:,:,:) :: pandaysrow
-        real, pointer, dimension(:,:,:) :: slopefrac
-        integer, pointer, dimension(:,:) :: ipeatlandrow   !<Peatland switch: 0 = not a peatland, 1= bog, 2 = fen
-        real, pointer, dimension(:,:) :: Cmossmas          !<C in moss biomass, \f$kg C/m^2\f$
-        real, pointer, dimension(:,:) :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
-        real, pointer, dimension(:,:) :: dmoss             !<depth of living moss (m)
-        real, pointer, dimension(:)   :: grclarea          !<area of the grid cell, \f$km^2\f$
+        real, pointer, dimension(:,:,:)    :: slopefrac
+        integer, pointer, dimension(:,:)   :: ipeatlandrow   !<Peatland switch: 0 = not a peatland, 1= bog, 2 = fen
+        real, pointer, dimension(:,:)   :: Cmossmas          !<C in moss biomass, \f$kg C/m^2\f$
+        real, pointer, dimension(:,:)   :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
+        real, pointer, dimension(:,:)   :: dmoss             !<depth of living moss (m)
+        real, pointer, dimension(:)     :: grclarea          !<area of the grid cell, \f$km^2\f$
+
+        real, pointer, dimension(:,:,:) :: nh4_massrow
+
 
         ! local variables
 
@@ -508,6 +511,7 @@ contains
         Cmossmas          => vrot%Cmossmas
         litrmsmoss        => vrot%litrmsmoss
         dmoss             => vrot%dmoss
+        nh4_massrow       => vrot%nh4_mass
 
         grclarea          => vgat%grclarea
 
@@ -732,6 +736,9 @@ contains
             lfstatusrow = ncGet3DVar(initid, 'lfstatus', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
             pandaysrow = ncGet3DVar(initid, 'pandays', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
 
+            nh4_massrow = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+
+
             if (PFTCompetition .and. inibioclim) then  !read in the bioclimatic parameters
 
                 twarmm(:,1) = ncGet1DVar(initid, 'twarmm', start = [lonIndex, latIndex], count = [1, 1])!, format = [nlat])
@@ -784,25 +791,26 @@ contains
                         do j = 1,icc
                             if (.not. crop(j)) fcancmxrow(i,m,j) = 0.0
 
-                            gleafmasrow(i,m,j)  =0.0
-                            gleafmasnsrow(i,m,j)=0.0
-                            gleafmassrow(i,m,j) =0.0
-                            bleafmasrow(i,m,j)  =0.0
-                            stemmassrow(i,m,j)  =0.0
-                            stemmassnsrow(i,m,j)=0.0
-                            stemmasssrow(i,m,j) =0.0
-                            rootmassrow(i,m,j)  =0.0
-                            rootmassnsrow(i,m,j)=0.0
-                            rootmasssrow(i,m,j) =0.0
-                            lfstatusrow(i,m,j)  =4
-                            pandaysrow(i,m,j)   =0
+                            gleafmasrow(i,m,j)  = 0.0
+                            gleafmasnsrow(i,m,j)= 0.0
+                            gleafmassrow(i,m,j) = 0.0
+                            bleafmasrow(i,m,j)  = 0.0
+                            stemmassrow(i,m,j)  = 0.0
+                            stemmassnsrow(i,m,j)= 0.0
+                            stemmasssrow(i,m,j) = 0.0
+                            rootmassrow(i,m,j)  = 0.0
+                            rootmassnsrow(i,m,j)= 0.0
+                            rootmasssrow(i,m,j) = 0.0
+                            lfstatusrow(i,m,j)  = 4
+                            pandaysrow(i,m,j)   = 0
                         enddo
 
                         lfstatusrow(i,m,1)=2
 
                         do j = 1,iccp1
-                            litrmassrow(i,m,j)=0.0
-                            soilcmasrow(i,m,j)=0.0
+                            litrmassrow(i,m,j)= 0.0
+                            soilcmasrow(i,m,j)= 0.0
+                            nh4_massrow(i,m,j)= 0.0
                         enddo
                     end do ! nmtest
                 enddo !nltest
@@ -828,7 +836,7 @@ contains
 
         use ctem_statevars,     only : c_switch,vrot
         use class_statevars,    only : class_rot
-        use ctem_params,        only : icc,nmos,ignd,icp1,modelpft
+        use ctem_params,        only : icc,iccp1,nmos,ignd,icp1,modelpft
 
         implicit none
 
@@ -887,6 +895,9 @@ contains
         real, pointer, dimension(:,:) :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: dmoss             !<depth of living moss (m)
 
+        real, pointer, dimension(:,:,:) :: nh4_massrow
+
+
         ! local variables
         real, parameter :: TFREZ = 273.16
 
@@ -925,6 +936,8 @@ contains
         Cmossmas          => vrot%Cmossmas
         litrmsmoss        => vrot%litrmsmoss
         dmoss             => vrot%dmoss
+        nh4_massrow       => vrot%nh4_mass
+
         FCANROT           => class_rot%FCANROT
         FAREROT           => class_rot%FAREROT
         TBARROT           => class_rot%TBARROT
@@ -970,13 +983,14 @@ contains
             call ncPut3DVar(rsid, 'rootmass', rootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'rootmass_ns', rootmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-            call ncPut3DVar(rsid, 'litrmass', litrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-            call ncPut3DVar(rsid, 'soilcmas', soilcmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+            call ncPut3DVar(rsid, 'litrmass', litrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+            call ncPut3DVar(rsid, 'soilcmas', soilcmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
             call ncPut3DVar(rsid, 'lfstatus', real(lfstatusrow), start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut3DVar(rsid, 'pandays', real(pandaysrow), start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
             call ncPut2DVar(rsid, 'Cmossmas', Cmossmas, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut2DVar(rsid, 'litrmsmoss', litrmsmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut2DVar(rsid, 'dmoss', dmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
+            call ncPut3DVar(rsid, 'nh4_mass', nh4_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
 
             if (PFTCompetition) then
 
@@ -1291,7 +1305,7 @@ contains
                  i = 1 ! offline nlat is always 1 so just set 
                  nfertilrow(:,i) = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,arrindex], count = [1,1,1]) 
               endif 
-deallocate(fileTime)
+           deallocate(fileTime)
            endif ! for fertilizeron
 
            if (depositionon) then  ! Deposition

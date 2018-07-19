@@ -1959,6 +1959,7 @@ contains
         real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
+        real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -2067,6 +2068,7 @@ contains
         real, allocatable, dimension(:) :: rootmass_s_g    !<
         real, allocatable, dimension(:) :: litrmass_g      !<
         real, allocatable, dimension(:) :: soilcmas_g      !<
+        real, allocatable, dimension(:) :: nh4_mass_g      !< 
         real, allocatable, dimension(:) :: slai_g          !<
         real, allocatable, dimension(:) :: ailcg_g         !<
         real, allocatable, dimension(:) :: ailcb_g         !<
@@ -2125,6 +2127,7 @@ contains
         real, allocatable, dimension(:,:) :: gleafmas_s_t  !<
         real, allocatable, dimension(:,:) :: bleafmas_t    !<
         real, allocatable, dimension(:,:) :: soilcmas_t    !<
+        real, allocatable, dimension(:,:) :: nh4_mass_t    !<
         real, allocatable, dimension(:,:) :: emit_co2_t    !<
         real, allocatable, dimension(:,:) :: smfuncveg_t   !<
         real, allocatable, dimension(:,:) :: vgbiomas_t    !<
@@ -2206,6 +2209,7 @@ contains
         ch4soillsrow      => vrot%ch4_soills
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
+        nh4_massrow       => vrot%nh4_mass
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
         vgbiomass_vegrow  => vrot%vgbiomass_veg
@@ -2287,7 +2291,7 @@ contains
                  afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc),      &
                  rmatctem_g (nltest,ignd),leafns2s_g (nltest),stemns2s_g (nltest),rootns2s_g (nltest),                &
                  re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest),bnf_g (nltest),                &
-                 bnf_anthrop_g (nltest),bnf_natural_g (nltest))
+                 bnf_anthrop_g (nltest),bnf_natural_g (nltest), nh4_mass_g (nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),     &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),       &
@@ -2300,7 +2304,7 @@ contains
                  soilcmas_t (nltest,nmtest),emit_co2_t (nltest,nmtest),smfuncveg_t (nltest,nmtest),                               &
                  leafns2s_t (nltest,nmtest),stemns2s_t (nltest,nmtest),rootns2s_t (nltest,nmtest),                                &
                  re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest),bnf_t(nltest,nmtest), &
-                 bnf_anthrop_t (nltest,nmtest),bnf_natural_t (nltest,nmtest))
+                 bnf_anthrop_t (nltest,nmtest),bnf_natural_t (nltest,nmtest), nh4_mass_t (nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2321,7 +2325,7 @@ contains
             litrmass_g(i)   =0.0 ; soilcmas_g(i)    =0.0 ; veghght_g(i)    =0.0 ; rootdpth_g(i)  =0.0
             roottemp_g(i)   =0.0 ; slai_g(i)        =0.0 ; CH4WET1_G(i)    =0.0 ; CH4WET2_G(i)   =0.0
             WETFDYN_G(i)    =0.0 ; CH4DYN1_G(i)     =0.0 ; CH4DYN2_G(i)    =0.0 ; autores_g(i)   =0.0
-            bnf_anthrop_g(i)=0.0 ; bnf_natural_g(i) =0.0
+            bnf_anthrop_g(i)=0.0 ; bnf_natural_g(i) =0.0 ; nh4_mass_g(i)   =0.0
 
             do k=1,ignd
                 rmatctem_g(i,k)=0.0
@@ -2344,6 +2348,7 @@ contains
                 rootmass_ns_t(i,m)=0.0  ; rootmass_s_t(i,m)  =0.0 ; re_alloc_sr2l_t(i,m)=0.0
                 leafns2s_t(i,m)   =0.0  ; stemns2s_t(i,m)    =0.0 ; rootns2s_t(i,m)     =0.0
                 bnf_t(i,m)        =0.0  ; bnf_anthrop_t(i,m) =0.0 ; bnf_natural_t(i,m)  =0.0              
+                nh4_mass_t(i,m)   =0.0
 
                 do k=1,ignd
                     rmatctem_t(i,m,k)=0.0
@@ -2447,6 +2452,7 @@ contains
                     soilcmas_t(i,m)    = soilcmas_t(i,m)    + soilcmasrow(i,m,j)  *fcancmxrow(i,m,j)
                     emit_co2_t(i,m)    = emit_co2_t(i,m)    + emit_co2row(i,m,j)  *fcancmxrow(i,m,j)
                     smfuncveg_t(i,m)   = smfuncveg_t(i,m)   + smfuncvegrow(i,m,j) *fcancmxrow(i,m,j)
+                    nh4_mass_t(i,m)    = nh4_mass_t(i,m)    + nh4_massrow(i,m,j)  *fcancmxrow(i,m,j)
 
                     do k=1,ignd
                         rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
@@ -2462,7 +2468,7 @@ contains
                 !>Do the bare ground also:
                 litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,iccp1)*barefrac
                 soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,iccp1)*barefrac
-
+                nh4_mass_t(i,m) = nh4_mass_t(i,m) + nh4_massrow(i,m,iccp1)*barefrac
 
                 !>Calculation of grid averaged variables
 
@@ -2533,6 +2539,7 @@ contains
                 bnf_g(i)         = bnf_g(i)        + bnf_t(i,m)        *FAREROT(i,m)
                 bnf_anthrop_g(i) = bnf_anthrop_g(i)+ bnf_anthrop_t(i,m)*FAREROT(i,m)
                 bnf_natural_g(i) = bnf_natural_g(i)+ bnf_natural_t(i,m)*FAREROT(i,m)
+                nh4_mass_g(i)    = nh4_mass_g(i) + nh4_mass_t(i,m)  *FAREROT(i,m)
 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -2637,14 +2644,14 @@ contains
                    ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g,             &
                    vgbiomas_ns_g, vgbiomas_s_g, gleafmas_ns_g ,gleafmas_s_g, stemmass_ns_g ,stemmass_s_g,                 &
                    rootmass_ns_g, rootmass_s_g, leafns2s_g, stemns2s_g, rootns2s_g, re_alloc_s2l_g,re_alloc_r2l_g,        &
-                   re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g)
+                   re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g, nh4_mass_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
                    rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t,             &
                    vgbiomas_ns_t, vgbiomas_s_t, gleafmas_ns_t ,gleafmas_s_t, stemmass_ns_t ,stemmass_s_t,         &
                    rootmass_ns_t, rootmass_s_t, leafns2s_t, stemns2s_t, rootns2s_t, re_alloc_s2l_t,re_alloc_r2l_t,&
-                   re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t)
+                   re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t, nh4_mass_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2716,6 +2723,7 @@ contains
         real, pointer, dimension(:,:,:) :: totcmass_mo
         real, pointer, dimension(:,:,:) :: litrmass_mo
         real, pointer, dimension(:,:,:) :: soilcmas_mo
+        real, pointer, dimension(:,:,:) :: nh4_mass_mo
         real, pointer, dimension(:,:,:) :: nep_mo
         real, pointer, dimension(:,:,:) :: litres_mo
         real, pointer, dimension(:,:,:) :: soilcres_mo
@@ -2768,6 +2776,7 @@ contains
         real, pointer, dimension(:,:) :: totcmass_mo_t
         real, pointer, dimension(:,:) :: litrmass_mo_t
         real, pointer, dimension(:,:) :: soilcmas_mo_t
+        real, pointer, dimension(:,:) :: nh4_mass_mo_t
         real, pointer, dimension(:,:) :: nep_mo_t
         real, pointer, dimension(:,:) :: litres_mo_t
         real, pointer, dimension(:,:) :: soilcres_mo_t
@@ -2853,6 +2862,7 @@ contains
         real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
+        real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -2886,6 +2896,7 @@ contains
         real, pointer, dimension(:) :: rootmasss_mo_g
         real, pointer, dimension(:) :: litrmass_mo_g
         real, pointer, dimension(:) :: soilcmas_mo_g
+        real, pointer, dimension(:) :: nh4_mass_mo_g
         real, pointer, dimension(:) :: litrfall_mo_g
         real, pointer, dimension(:) :: humiftrs_mo_g
         real, pointer, dimension(:) :: npp_mo_g
@@ -2986,6 +2997,7 @@ contains
         totcmass_mo           => ctem_mo%totcmass_mo
         litrmass_mo           => ctem_mo%litrmass_mo
         soilcmas_mo           => ctem_mo%soilcmas_mo
+        nh4_mass_mo           => ctem_mo%nh4_mass_mo
         nep_mo                => ctem_mo%nep_mo
         litres_mo             => ctem_mo%litres_mo
         soilcres_mo           => ctem_mo%soilcres_mo
@@ -3038,6 +3050,7 @@ contains
         totcmass_mo_t         =>ctem_tile_mo%totcmass_mo_t
         litrmass_mo_t         =>ctem_tile_mo%litrmass_mo_t
         soilcmas_mo_t         =>ctem_tile_mo%soilcmas_mo_t
+        nh4_mass_mo_t         =>ctem_tile_mo%nh4_mass_mo_t
         nep_mo_t              =>ctem_tile_mo%nep_mo_t
         litres_mo_t           =>ctem_tile_mo%litres_mo_t
         soilcres_mo_t         =>ctem_tile_mo%soilcres_mo_t
@@ -3122,6 +3135,7 @@ contains
         ch4soillsrow      => vrot%ch4_soills
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
+        nh4_massrow       => vrot%nh4_mass
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
         vgbiomass_vegrow  => vrot%vgbiomass_veg
@@ -3155,6 +3169,7 @@ contains
         rootmasss_mo_g      =>ctem_grd_mo%rootmasss_mo_g
         litrmass_mo_g       =>ctem_grd_mo%litrmass_mo_g
         soilcmas_mo_g       =>ctem_grd_mo%soilcmas_mo_g
+        nh4_mass_mo_g       =>ctem_grd_mo%nh4_mass_mo_g
         litrfall_mo_g       =>ctem_grd_mo%litrfall_mo_g
         humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g
         npp_mo_g            =>ctem_grd_mo%npp_mo_g
@@ -3308,6 +3323,7 @@ contains
                         rootmassns_mo(i,m,j)= rootmassnsrow(i,m,j)
                         rootmasss_mo(i,m,j) = rootmasssrow(i,m,j)
                         totcmass_mo(i,m,j)  = vgbiomas_vegrow(i,m,j) + litrmassrow(i,m,j) + soilcmasrow(i,m,j)
+                        nh4_mass_mo(i,m,j)  = nh4_massrow(i,m,j)
 
     867                 continue
 
@@ -3315,6 +3331,7 @@ contains
                     litrmass_mo(i,m,iccp1)= litrmassrow(i,m,iccp1)
                     soilcmas_mo(i,m,iccp1)= soilcmasrow(i,m,iccp1)
                     totcmass_mo(i,m,iccp1)= soilcmasrow(i,m,iccp1) + litrmassrow(i,m,iccp1)
+                    nh4_mass_mo(i,m,iccp1)= nh4_massrow(i,m,iccp1)
 
                     barefrac=1.0
 
@@ -3336,12 +3353,14 @@ contains
                         rootmasss_mo_t(i,m) = rootmasss_mo_t(i,m)  + rootmasss_mo(i,m,j) *fcancmxrow(i,m,j)
                         totcmass_mo_t(i,m)  = totcmass_mo_t(i,m)   + totcmass_mo(i,m,j)  *fcancmxrow(i,m,j)
                         barefrac            = barefrac-fcancmxrow(i,m,j)
+                        nh4_mass_mo_t(i,m)  = nh4_mass_mo_t(i,m)   + nh4_mass_mo(i,m,j)  *fcancmxrow(i,m,j)
                     end do
 
                     !>Also add in the bare fraction contributions.
                     litrmass_mo_t(i,m)= litrmass_mo_t(i,m)+litrmass_mo(i,m,iccp1)*barefrac
                     soilcmas_mo_t(i,m)= soilcmas_mo_t(i,m)+soilcmas_mo(i,m,iccp1)*barefrac
                     totcmass_mo_t(i,m)= totcmass_mo_t(i,m)+(litrmass_mo(i,m,iccp1)+soilcmas_mo(i,m,iccp1))*barefrac
+                    nh4_mass_mo_t(i,m)= nh4_mass_mo_t(i,m)+nh4_mass_mo(i,m,iccp1)*barefrac
 
                     !> Now find the gridcell level values:
                     vgbiomas_mo_g(i)  = vgbiomas_mo_g(i)  + vgbiomas_mo_t(i,m)  *FAREROT(i,m)
@@ -3359,6 +3378,7 @@ contains
                     rootmassns_mo_g(i)= rootmassns_mo_g(i)+ rootmassns_mo_t(i,m)*FAREROT(i,m)
                     rootmasss_mo_g(i) = rootmasss_mo_g(i) + rootmasss_mo_t(i,m) *FAREROT(i,m) 
                     totcmass_mo_g(i)  = totcmass_mo_g(i)  + totcmass_mo_t(i,m)  *FAREROT(i,m)
+                    nh4_mass_mo_g(i)  = nh4_mass_mo_g(i)  + nh4_mass_mo_t(i,m)  *FAREROT(i,m)
 
     866             continue  !nmtest loop.
 
@@ -3502,7 +3522,6 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_mo_g',timeStamp,'cRoot',[rootmass_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmassns_mo_g',timeStamp,'cRoot_ns',[rootmassns_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_mo_g',timeStamp,'cRoot_s',[rootmasss_mo_g(i)])
-
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[litrmass_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[soilcmas_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_mo_g'     ,timeStamp,'npp',[npp_mo_g(i)])
@@ -3528,6 +3547,7 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo_g',timeStamp,'bnf',[bnf_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo_g',timeStamp,'bnf_anthrop',[bnf_anthrop_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo_g',timeStamp,'bnf_natural',[bnf_natural_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo_g',timeStamp,'nh4',[nh4_mass_mo_g(i)])
 
                 do m=1,nmtest
                     sumfare = 0.0
@@ -3593,6 +3613,7 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_mo' ,timeStamp,'fVegLitter',[litrfallveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo',timeStamp,'bnf',[bnf_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo',timeStamp,'nh4',[nh4_mass_mo(i,m,:)])
 
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo' ,timeStamp,'fFire',[emit_co2_mo(i,m,:)])
@@ -3642,6 +3663,7 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo_t',timeStamp,'bnf',[bnf_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_mo_t',timeStamp,'bnf_anthrop',[bnf_anthrop_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_mo_t',timeStamp,'bnf_natural',[bnf_natural_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo_t',timeStamp,'nh4',[nh4_mass_mo_t(i,:)])
 
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo_t' ,timeStamp,'fFire',[emit_co2_mo_t(i,:)])
@@ -3725,6 +3747,7 @@ contains
         real, pointer, dimension(:,:,:) :: totcmass_yr
         real, pointer, dimension(:,:,:) :: litrmass_yr
         real, pointer, dimension(:,:,:) :: soilcmas_yr
+        real, pointer, dimension(:,:,:) :: nh4_mass_yr
         real, pointer, dimension(:,:,:) :: nep_yr
         real, pointer, dimension(:,:,:) :: litres_yr
         real, pointer, dimension(:,:,:) :: soilcres_yr
@@ -3776,6 +3799,7 @@ contains
         real, pointer, dimension(:,:) :: totcmass_yr_t
         real, pointer, dimension(:,:) :: litrmass_yr_t
         real, pointer, dimension(:,:) :: soilcmas_yr_t
+        real, pointer, dimension(:,:) :: nh4_mass_yr_t
         real, pointer, dimension(:,:) :: nep_yr_t
         real, pointer, dimension(:,:) :: litres_yr_t
         real, pointer, dimension(:,:) :: soilcres_yr_t
@@ -3862,6 +3886,7 @@ contains
         real, pointer, dimension(:,:)   :: ch4soillsrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
+        real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -3894,6 +3919,7 @@ contains
         real, pointer, dimension(:) :: rootmasss_yr_g
         real, pointer, dimension(:) :: litrmass_yr_g
         real, pointer, dimension(:) :: soilcmas_yr_g
+        real, pointer, dimension(:) :: nh4_mass_yr_g
         real, pointer, dimension(:) :: npp_yr_g
         real, pointer, dimension(:) :: gpp_yr_g
         real, pointer, dimension(:) :: leafns2s_yr_g
@@ -3987,6 +4013,7 @@ contains
         totcmass_yr         =>ctem_yr%totcmass_yr
         litrmass_yr         =>ctem_yr%litrmass_yr
         soilcmas_yr         =>ctem_yr%soilcmas_yr
+        nh4_mass_yr         =>ctem_yr%nh4_mass_yr
         nep_yr              =>ctem_yr%nep_yr
         litres_yr           =>ctem_yr%litres_yr
         soilcres_yr         =>ctem_yr%soilcres_yr
@@ -4038,6 +4065,7 @@ contains
         totcmass_yr_t       =>ctem_tile_yr%totcmass_yr_t
         litrmass_yr_t       =>ctem_tile_yr%litrmass_yr_t
         soilcmas_yr_t       =>ctem_tile_yr%soilcmas_yr_t
+        nh4_mass_yr_t       =>ctem_tile_yr%nh4_mass_yr_t
         nep_yr_t            =>ctem_tile_yr%nep_yr_t
         litres_yr_t         =>ctem_tile_yr%litres_yr_t
         soilcres_yr_t       =>ctem_tile_yr%soilcres_yr_t
@@ -4124,6 +4152,7 @@ contains
         ch4soillsrow      => vrot%ch4_soills
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
+        nh4_massrow       => vrot%nh4_mass
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
         vgbiomass_vegrow  => vrot%vgbiomass_veg
@@ -4156,6 +4185,7 @@ contains
         rootmasss_yr_g      =>ctem_grd_yr%rootmasss_yr_g
         litrmass_yr_g       =>ctem_grd_yr%litrmass_yr_g
         soilcmas_yr_g       =>ctem_grd_yr%soilcmas_yr_g
+        nh4_mass_yr_g       =>ctem_grd_yr%nh4_mass_yr_g
         npp_yr_g            =>ctem_grd_yr%npp_yr_g
         gpp_yr_g            =>ctem_grd_yr%gpp_yr_g
         leafns2s_yr_g       =>ctem_grd_yr%leafns2s_yr_g
@@ -4307,6 +4337,7 @@ contains
                     vgbiomass_yr(i,m,j) = vgbiomass_vegrow(i,m,j)
                     totcmass_yr(i,m,j)  = vgbiomas_yr(i,m,j)+litrmass_yr(i,m,j)+soilcmas_yr(i,m,j)
                     veghght_yr(i,m,j)   = veghghtrow(i,m,j)
+                    nh4_mass_yr(i,m,j)  = nh4_massrow(i,m,j)
 
     925             continue
 
@@ -4315,7 +4346,7 @@ contains
                 litrmass_yr(i,m,iccp1)= litrmassrow(i,m,iccp1)
                 soilcmas_yr(i,m,iccp1)= soilcmasrow(i,m,iccp1)
                 totcmass_yr(i,m,iccp1)= litrmassrow(i,m,iccp1) + soilcmasrow(i,m,iccp1)
-
+                nh4_mass_yr(i,m,iccp1)= nh4_massrow(i,m,iccp1)
 
                 barefrac=1.0
 
@@ -4334,6 +4365,7 @@ contains
                     rootmasss_yr_t(i,m) = rootmasss_yr_t(i,m) + rootmasss_yr(i,m,j)*fcancmxrow(i,m,j)
                     litrmass_yr_t(i,m)  = litrmass_yr_t(i,m)  + litrmass_yr(i,m,j)*fcancmxrow(i,m,j)
                     soilcmas_yr_t(i,m)  = soilcmas_yr_t(i,m)  + soilcmas_yr(i,m,j)*fcancmxrow(i,m,j)
+                    nh4_mass_yr_t(i,m)  = nh4_mass_yr_t(i,m)  + nh4_mass_yr(i,m,j)*fcancmxrow(i,m,j)
                     vgbiomas_yr_t(i,m)  = vgbiomas_yr_t(i,m)  + vgbiomas_yr(i,m,j)*fcancmxrow(i,m,j)
                     vgbiomasns_yr_t(i,m)= vgbiomasns_yr_t(i,m)+ vgbiomasns_yr(i,m,j)*fcancmxrow(i,m,j)
                     vgbiomass_yr_t(i,m) = vgbiomass_yr_t(i,m) + vgbiomass_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -4377,6 +4409,7 @@ contains
                 !> Do the bare fraction too
                 litrmass_yr_t(i,m)= litrmass_yr_t(i,m)+ litrmass_yr(i,m,iccp1)*barefrac
                 soilcmas_yr_t(i,m)= soilcmas_yr_t(i,m)+ soilcmas_yr(i,m,iccp1)*barefrac
+                nh4_mass_yr_t(i,m)= nh4_mass_yr_t(i,m)+ nh4_mass_yr(i,m,iccp1)*barefrac
                 hetrores_yr_t(i,m)= hetrores_yr_t(i,m)+ hetrores_yr(i,m,iccp1)*barefrac
                 litres_yr_t(i,m)  = litres_yr_t(i,m)  + litres_yr(i,m,iccp1)*barefrac
                 soilcres_yr_t(i,m)= soilcres_yr_t(i,m)+ soilcres_yr(i,m,iccp1)*barefrac
@@ -4398,6 +4431,7 @@ contains
                 rootmasss_yr_g(i) = rootmasss_yr_g(i) + rootmasss_yr_t(i,m)*FAREROT(i,m)
                 litrmass_yr_g(i)  = litrmass_yr_g(i)  + litrmass_yr_t(i,m)*FAREROT(i,m)
                 soilcmas_yr_g(i)  = soilcmas_yr_g(i)  + soilcmas_yr_t(i,m)*FAREROT(i,m)
+                nh4_mass_yr_g(i)  = nh4_mass_yr_g(i)  + nh4_mass_yr_t(i,m)*FAREROT(i,m)
                 vgbiomas_yr_g(i)  = vgbiomas_yr_g(i)  + vgbiomas_yr_t(i,m)*FAREROT(i,m)
                 vgbiomasns_yr_g(i)= vgbiomasns_yr_g(i)+ vgbiomasns_yr_t(i,m)*FAREROT(i,m)
                 vgbiomass_yr_g(i) = vgbiomass_yr_g(i) + vgbiomass_yr_t(i,m)*FAREROT(i,m)
@@ -4491,6 +4525,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr_g',timeStamp,'bnf',[bnf_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr_g',timeStamp,'bnf_anthrop',[bnf_anthrop_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr_g',timeStamp,'bnf_natural',[bnf_natural_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr_g',timeStamp,'nh4',[nh4_mass_yr_g(i)])
 
             do m=1,nmtest
                 sumfare = 0.0
@@ -4554,6 +4589,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[soilcres_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr',timeStamp,'bnf',[bnf_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr',timeStamp,'nh4',[nh4_mass_yr(i,m,:)])
 
                     if (dofire .or. lnduseon) then
 
@@ -4608,6 +4644,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr_t',timeStamp,'bnf',[bnf_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr_t',timeStamp,'bnf_anthrop',[bnf_anthrop_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_yr_t',timeStamp,'bnf_natural',[bnf_natural_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr_t',timeStamp,'nh4',[nh4_mass_yr_t(i,:)])
 
                     if (dofire .or. lnduseon) then
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_yr_t' ,timeStamp,'fFire',[emit_co2_yr_t(i,:)])

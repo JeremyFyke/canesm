@@ -1019,6 +1019,7 @@ contains
         real, pointer, dimension(:,:,:,:) :: rmatctemrow
         real, pointer, dimension(:,:,:) :: litrmassrow
         real, pointer, dimension(:,:,:) :: soilcmasrow
+        real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -1210,6 +1211,7 @@ contains
         real, pointer, dimension(:,:,:) :: rmatctemgat
         real, pointer, dimension(:,:) :: litrmassgat
         real, pointer, dimension(:,:) :: soilcmasgat
+        real, pointer, dimension(:,:) :: nh4_massgat
         real, pointer, dimension(:,:) :: vgbiomas_veggat
         real, pointer, dimension(:,:) :: vgbiomasns_veggat
         real, pointer, dimension(:,:) :: vgbiomass_veggat
@@ -2328,6 +2330,7 @@ contains
         rmatctemrow       => vrot%rmatctem
         litrmassrow       => vrot%litrmass
         soilcmasrow       => vrot%soilcmas
+        nh4_massrow       => vrot%nh4_mass
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
         vgbiomass_vegrow  => vrot%vgbiomass_veg
@@ -2522,6 +2525,7 @@ contains
         rmatctemgat       => vgat%rmatctem
         litrmassgat       => vgat%litrmass
         soilcmasgat       => vgat%soilcmas
+        nh4_massgat       => vgat%nh4_mass
         vgbiomas_veggat   => vgat%vgbiomas_veg
         vgbiomasns_veggat => vgat%vgbiomasns_veg
         vgbiomass_veggat  => vgat%vgbiomass_veg
@@ -3237,7 +3241,7 @@ contains
                     anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
-                    bnf_naturalgat, nfertilgat, ndepositgat,                 &
+                    bnf_naturalgat, nfertilgat, ndepositgat, nh4_massgat,    &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3290,7 +3294,7 @@ contains
                     anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
-                    bnf_naturalrow, nfertilrow, ndepositrow)
+                    bnf_naturalrow, nfertilrow, ndepositrow, nh4_massrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3515,7 +3519,7 @@ contains
                         &       Cmossmasgat,   litrmsmossgat, wtablegat,                &
                         &       THFCGAT,       THLWGAT,       thliqacc_t,   thiceacc_t, &
                         &       nppmossgat,    armossgat,     peatdepgat,   bnfgat,     &
-                        &       bnf_anthropgat, bnf_naturalgat, bnfveggat)
+                        &       bnf_anthropgat, bnf_naturalgat, bnfveggat, nh4_massgat)
 
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
@@ -3695,7 +3699,7 @@ contains
                 &       anmossrow,rmlmossrow,gppmossrow, armossrow, nppmossrow,&
                 &       peatdeprow,litrmsmossrow,Cmossmasrow,dmossrow,         &
                 &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
-                &       bnf_anthroprow, bnf_naturalrow,                        &
+                &       bnf_anthroprow, bnf_naturalrow, nh4_massrow,           &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3750,7 +3754,7 @@ contains
                 &       anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,  &
                 &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
                 &       ipeatlandgat,pddgat, bnfgat, bnfveggat, bnf_anthropgat,&
-                &       bnf_naturalgat) 
+                &       bnf_naturalgat, nh4_massgat) 
 
             if(ncount.eq.nday) then
 

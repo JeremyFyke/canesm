@@ -562,8 +562,8 @@ do 270 i = il1, il2
      &      fcancmx(i,j).gt.0.0) then
 
          !for now, we use the following condition to allow reallocation only before 
-         !summer solstice and to get rid of the reallocation which took place during
-         !the fall season when lfstatus=1. This model bug needs to get fixed in future.
+         !summer solstice and aviod it on occasions in the fall season when lfstatus=1. 
+         !This model bug (lfstatus=1 in fall) might need to be fixed in future.
          if((radl(i).gt.0. .and. iday.lt.172 ) .or. &
      &      (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172))) then
 

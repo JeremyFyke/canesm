@@ -53,7 +53,7 @@
      2      anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
-     6      bnf_naturalgat, nfertilgat, ndepositgat,
+     6      bnf_naturalgat, nfertilgat, ndepositgat, nh4_massgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -106,7 +106,7 @@ c
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
-     6      bnf_naturalrow, nfertilrow, ndepositrow)
+     6      bnf_naturalrow, nfertilrow, ndepositrow, nh4_massrow)
 !    7      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
@@ -203,10 +203,7 @@ c
      e      burnfracgat(ilg),           smfuncveggat(ilg,icc),
      f      lucemcomgat(ilg),           lucltringat(ilg),
      g      lucsocingat(ilg),           nppveggat(ilg,icc),
-     h      dstcemls3gat(ilg),          bnfgat(ilg), 
-     i      bnfveggat(ilg,iccp1),       bnf_anthropgat(ilg),
-     j      bnf_naturalgat(ilg),        nfertilgat(ilg),
-     k      ndepositgat(ilg)
+     h      dstcemls3gat(ilg)
 c
 c      fire emission variables
        real emit_co2gat(ilg,icc),  emit_cogat(ilg,icc), 
@@ -306,12 +303,9 @@ c
      e      burnfracrow(nlat,nmos),         smfuncvegrow(nlat,nmos,icc),
      f      lucemcomrow(nlat,nmos),          lucltrinrow(nlat,nmos),
      g      lucsocinrow(nlat,nmos),          nppvegrow(nlat,nmos,icc),
-     h      dstcemls3row(nlat,nmos),         bnfrow(nlat,nmos),
-     i      bnfvegrow(nlat,nmos,iccp1),      bnf_anthroprow(nlat,nmos),
-     j      bnf_naturalrow(nlat,nmos),       nfertilrow(nlat,nmos),
-     k      ndepositrow(nlat,nmos)
+     h      dstcemls3row(nlat,nmos)
 c
-c     fire variables
+c--- Fire variables
       real emit_co2row(nlat,nmos,icc),  emit_corow(nlat,nmos,icc), 
      1     emit_ch4row(nlat,nmos,icc),  emit_nmhcrow(nlat,nmos,icc),
      2     emit_h2row(nlat,nmos,icc),   emit_noxrow(nlat,nmos,icc),
@@ -341,7 +335,7 @@ c
      5    re_alloc_s2lrow(nlat,nmos,icc),re_alloc_r2lrow(nlat,nmos,icc), 
      6     re_alloc_sr2lrow(nlat,nmos,icc)
 
-c   Methane related variables
+c--- Methane related variables
         real slopefracrow(nlat,nmos,8),    slopefracgat(ilg,8),
      2       ch4wet1row(nlat,nmos),        ch4wet1gat(ilg),
      3       ch4wet2row(nlat,nmos),        ch4wet2gat(ilg),
@@ -363,7 +357,7 @@ c   Methane related variables
      9       dry_season_lengthrow(nlat,nmos),
      +       dry_season_lengthgat(ilg)
 
-c    --peatland variables
+c--- Peatland variables
       real     anmossrow(nlat,nmos),     anmossgat(ilg),
      1         rmlmossrow(nlat,nmos),    rmlmossgat(ilg),
      2         gppmossrow(nlat,nmos),    gppmossgat(ilg),
@@ -377,6 +371,17 @@ c    --peatland variables
 !    1         thicaccrow_m(nlat,nmos,ignd), thicaccgat_m(ilg,ignd),
      2         pddrow(nlat,nmos), pddgat(ilg)
       integer  ipeatlandgat(ilg),ipeatlandrow(nlat,nmos)
+
+c--- Nitrogen related variables
+      real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
+     1     bnf_naturalgat(ilg), nfertilgat(ilg), ndepositgat(ilg),
+     2     nh4_massgat(ilg,iccp1),
+     3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
+     4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
+     5     nfertilrow(nlat,nmos), ndepositrow(nlat,nmos),
+     6     nh4_massrow(nlat,nmos,iccp1)
+
+
 
 
 c----------------------------------------------------------------------
@@ -562,6 +567,7 @@ c
           nepveggat(k,l)     = nepvegrow(ilmos(k),jlmos(k),l)
           nbpveggat(k,l)     = nbpvegrow(ilmos(k),jlmos(k),l)
           bnfveggat(k,l)     = bnfvegrow(ilmos(k),jlmos(k),l)
+          nh4_massgat(k,l)   = nh4_massrow(ilmos(k),jlmos(k),l)
 
 102   continue
 c

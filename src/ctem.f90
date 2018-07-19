@@ -76,7 +76,7 @@
      &                    Cmossmas, litrmsmoss,  wtable,                &
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep,  bnf,         &
-     &                    bnf_anthrop, bnf_natural, bnfveg)
+     &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -281,6 +281,9 @@ real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns  !< non-structural gree
 real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 !real, dimension(ilg,icc), intent(inout)  :: ngleafmas_ns !< non-structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 !real, dimension(ilg,icc), intent(inout)  :: ngleafmas_s  !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
+
+real, dimension(ilg,iccp1), intent(inout) :: nh4_mass     !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+
 real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: rootns2s     !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
@@ -657,28 +660,28 @@ if (PFTCompetition) then
 !!year inibioclim is set to true and the climatological means
 !!are used from the first year.
 !!
-        call existence(iday,            1,         il2, ilg,&
-     &                     sort,     nol2pfts,        &
-     &                   twarmm,   tcoldm,     gdd5,  aridity,&
-     &                   srplsmon, defctmon, anndefct, annsrpls,&
-     &                   annpcp, pftexist, dry_season_length )
+        call existence(iday,     1,        il2,      ilg,     &
+     &                 sort,     nol2pfts,                    &
+     &                 twarmm,   tcoldm,   gdd5,     aridity, &
+     &                 srplsmon, defctmon, anndefct, annsrpls,&
+     &                 annpcp,   pftexist, dry_season_length )
 !>
 !!Call competition subroutine which on the basis of previous day's
 !!npp estimates changes in fractional coverage of pfts
 !!
-       call competition (iday,     1,        il2,      ilg,&
-     &                    nol2pfts, nppveg,   dofire, leapnow,&
-     &                    pftexist, geremort, intrmort,&
-     &                    gleafmas, bleafmas, stemmass, rootmass,&
-     &                    litrmass, soilcmas, grclarea,   lambda,&
-     &                    burnvegf, sort,  pstemmass, &
-     &                    pgleafmass,&
-!    ------------------- inputs above this line -------------------
-     &                    fcancmx,   fcanmx, vgbiomas, gavgltms,&
-     &                    gavgscms, bmasveg,  &
-!    ------------------- updates above this line ------------------
-     &                    add2allo,      cc,      mm)
-!    ------------------- outputs above this line ------------------
+       call competition (iday,      1,        il2,      ilg,     &
+     &                   nol2pfts,  nppveg,   dofire,   leapnow, &
+     &                   pftexist,  geremort, intrmort,          &
+     &                   gleafmas,  bleafmas, stemmass, rootmass,&
+     &                   litrmass,  soilcmas, grclarea, lambda,  &
+     &                   burnvegf,  sort,     pstemmass,         &
+     &                   pgleafmass,                             &
+!    ------------------ inputs above this line -------------------
+     &                   fcancmx,   fcanmx,   vgbiomas, gavgltms,&
+     &                   gavgscms,  bmasveg,                     &
+!    ------------------ updates above this line ------------------
+     &                   add2allo,  cc,      mm)
+!    ------------------ outputs above this line ------------------
 !
         end if ! inibioclim
 
@@ -2134,20 +2137,21 @@ enddo
 call peatDayEnd(il2)
 
 
-!>===============================================================================
-!!At this stage we have all required fluxes in u-mol co2/m2.sec and updated pools 
-!!(in \f$kg c/m^2\f$) from CTEM's Carbon Cycle. Now we call the n_processes 
-!!subroutine to start including Nitrogen Cycle processes.
+!>====================================================================================================
+!!Now that the model has passed all the caculations, processes, fluxes, and pools associated with the 
+!!Carbon cycle, the "n_processes" subroutine is called to start off the entire Nitrogen cycle.
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, &
-                    THLW, fcancmx, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg)
+   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, lfstatus, THFC, THLW, fcancmx, &
+                    nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
 endif
+
 
 !if (iday.eq.365) then
 ! write(*,*) iyear, ndeposit(:)
 !endif
+
 !================================================================================
 
 return

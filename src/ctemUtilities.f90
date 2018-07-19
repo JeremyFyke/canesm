@@ -471,6 +471,7 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: rootmasssrow        
     real, pointer, dimension(:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:) :: soilcmasrow
+    real, pointer, dimension(:,:,:) :: nh4_massrow
     real, pointer, dimension(:,:,:) :: fcancmxrow
     real, pointer, dimension(:,:,:) :: lmaxtrow
     real, pointer, dimension(:,:,:) :: smaxtrow
@@ -548,6 +549,7 @@ subroutine ctemInit(nltest,nmtest)
     rootmasssrow      => vrot%rootmass_s
     litrmassrow       => vrot%litrmass
     soilcmasrow       => vrot%soilcmas
+    nh4_massrow       => vrot%nh4_mass
     fcancmxrow        => vrot%fcancmx
     peatdeprow        => vrot%peatdep
     anmossac_t        => ctem_tile%anmossac_t
@@ -634,20 +636,20 @@ subroutine ctemInit(nltest,nmtest)
     do 117 i = 1,nltest
         do 117 m = 1,nmtest
             if (ipeatlandrow(i,m)==0) then ! NON-peatland tile
-                gavgltmsrow(i,m)=gavgltmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
-                        fcanrot(i,m,2)-fcanrot(i,m,3)-&
-                        fcanrot(i,m,4))*litrmassrow(i,m,icc+1)
-                gavgscmsrow(i,m)=gavgscmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
-                        fcanrot(i,m,2)-fcanrot(i,m,3)-&
-                        fcanrot(i,m,4))*soilcmasrow(i,m,icc+1)
+                gavgltmsrow(i,m)= gavgltmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
+                                  fcanrot(i,m,2)-fcanrot(i,m,3)-        &
+                                  fcanrot(i,m,4))*litrmassrow(i,m,icc+1)
+                gavgscmsrow(i,m)= gavgscmsrow(i,m)+ (1.0-fcanrot(i,m,1)-&
+                                  fcanrot(i,m,2)-fcanrot(i,m,3)-        &
+                                  fcanrot(i,m,4))*soilcmasrow(i,m,icc+1)
             else !peatland tile
                 gavgltmsrow(i,m)= gavgltmsrow(i,m)+litrmsmossrow(i,m)
                 peatdeprow(i,m) = sdeprot(i,m) !the peatdepth is set to the soil depth
                 ! The soil carbon on the peatland tiles is assigned based on depth. This
                 ! is the same relation as found in decp subroutine.
                 gavgscmsrow(i,m) = 0.487*(4056.6*peatdeprow(i,m)**2+&
-                            72067.0*peatdeprow(i,m))/1000
-                vgbiomasrow(i,m)=vgbiomasrow(i,m)+Cmossmasrow(i,m)
+                                   72067.0*peatdeprow(i,m))/1000
+                vgbiomasrow(i,m)= vgbiomasrow(i,m)+Cmossmasrow(i,m)
             endif
 117         continue
 
