@@ -25,9 +25,10 @@
      &                     dofire,   isand,      faregat,   wetfrac,    &
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,  Ncycle_on,  nfertil,   ndeposit,   &
+     &                     leapnow,  Ncycle_on,  nfertil,start_fert_day,&
+     &                     end_fert_day, ndeposit,                      &
 !
-!    -------------- inputs used by ctem are above this line ---------
+!    -------------- inputs used by ctem are above this line ----------
 !
      &                    stemmass, stemmass_ns, stemmass_s,            &
      &                    rootmass, rootmass_ns, rootmass_s,litrmass,   &
@@ -321,19 +322,21 @@ real, dimension(ilg,icc), intent(inout)   :: flhrloss     !< fall or harvest los
 real, dimension(ilg,icc), intent(inout)   :: stmhrlos     !< stem harvest loss for crops, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rothrlos     !< root death as crops are harvested, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: grwtheff     !< growth efficiency. change in biomass per year per unit max. lai (\f$kg c/m^2\f$)/(m2/m2),
-                                                          !< for use in mortality subroutine
-real, dimension(ilg,icc), intent(inout)   :: lystmmas     !< stem mass at the end of last year
-real, dimension(ilg,icc), intent(inout)   :: lyrotmas     !< root mass at the end of last year
-real, dimension(ilg,icc), intent(inout)   :: tymaxlai     !< this year's maximum lai
-real, dimension(ilg,icc), intent(inout)   :: geremort     !<
-real, dimension(ilg,icc), intent(inout)   :: intrmort     !<
-real, dimension(ilg,icc), intent(inout)   :: burnvegf     !< per PFT fraction burned of that PFT's area
-real, dimension(ilg), intent(inout)       :: popdin       !< population density \f$(people / km^2)\f$
-real, dimension(ilg), intent(inout)       :: nfertil      !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
-real, dimension(ilg), intent(inout)       :: ndeposit     !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$ 
-real, dimension(ilg), intent(inout)       :: Cmossmas     !< moss biomass C pool (kgC/m2)
-real, dimension(ilg), intent(inout)       :: litrmsmoss   !< moss litter C pool (kgC/m2)
-real, dimension(ilg), intent(inout)       :: peatdep      !< peat depth (m)
+                                                            !< for use in mortality subroutine
+real, dimension(ilg,icc), intent(inout)   :: lystmmas       !< stem mass at the end of last year
+real, dimension(ilg,icc), intent(inout)   :: lyrotmas       !< root mass at the end of last year
+real, dimension(ilg,icc), intent(inout)   :: tymaxlai       !< this year's maximum lai
+real, dimension(ilg,icc), intent(inout)   :: geremort       !<
+real, dimension(ilg,icc), intent(inout)   :: intrmort       !<
+real, dimension(ilg,icc), intent(inout)   :: burnvegf       !< per PFT fraction burned of that PFT's area
+real, dimension(ilg), intent(inout)       :: popdin         !< population density \f$(people / km^2)\f$
+real, dimension(ilg), intent(inout)       :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
+integer ,dimension(ilg), intent(inout)    :: start_fert_day !< start day of applying fertilizer
+integer, dimension(ilg), intent(inout)    :: end_fert_day   !< end day of applying fertilizer
+real, dimension(ilg), intent(inout)       :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$ 
+real, dimension(ilg), intent(inout)       :: Cmossmas       !< moss biomass C pool (kgC/m2)
+real, dimension(ilg), intent(inout)       :: litrmsmoss     !< moss litter C pool (kgC/m2)
+real, dimension(ilg), intent(inout)       :: peatdep        !< peat depth (m)
 !
 !--------------- outputs
 !
@@ -609,12 +612,14 @@ real ns2t_l_ratio       !< ratio of non-structural to total leaf pools
 real ns2t_s_ratio       !< ratio of non-structural to total stem pools
 real ns2t_r_ratio       !< ratio of non-structural to total root pools
 real deficit
+real daylngth(ilg)      !< day length as a function of latitude 
 real lygleafmasmax(ilg,icc) !< last year maximum of the gleafmas
 real lystemmassmax(ilg,icc) !< last year maximum of the stemmass
 real lyrootmassmax(ilg,icc) !< last year maximum of the rootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 
-!write(*,*)'iday =',iday,'-----------------------'
+
+write(*,*)'iday =',iday,'-----------------------'
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
@@ -1434,7 +1439,7 @@ do 470 j = 1,icc
      &                rootmass_ns,rootmass_s,  sort,        nol2pfts,  &
      &                fcancmx,    isand,       iday,        radj,      &
      &                afrleaf,    afrstem,     afrroot,                &
-     &                wtstatus,   ltstatus,    THFC,        THLW) ! Added missing THFC/THLW, EC Jan 17,2017.
+     &                wtstatus,   ltstatus,    THFC,        THLW, daylngth) ! Added missing THFC/THLW, EC Jan 17,2017.
 !>
 !!
 !!Estimate fraction of npp that is to be used for horizontal
@@ -2143,9 +2148,19 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, lfstatus, THFC, THLW, fcancmx, &
-                    nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+!write(*,*) 'ctem---------------in'
+!write(*,*) 'start_day= ',start_fert_day
+!write(*,*) 'end_day= ',end_fert_day
+
+   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
+                    nfertil, ndeposit, start_fert_day, end_fert_day, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+
 endif
+
+
+!write(*,*) 'ctem---------------out'
+!write(*,*) 'start_day=',start_fert_day
+!write(*,*) 'end_day= ',end_fert_day
 
 
 !if (iday.eq.365) then

@@ -5,7 +5,7 @@
 !! manages the run and the coupling between CLASS and CTEM, calls subroutines
 !! that aggregate and write outputs, and closes the run for this grid cell.
 
-!A. Asaadi - merging with the NSC version                                                                                                                 
+!A. Asaadi - merging with the NSC version  
 !March 2018
 
 
@@ -78,6 +78,8 @@ contains
         integer :: metTimeIndex        !< Counter used to move through the meteorological input arrays
         logical :: metDone             !< Logical switch when the end of the stored meteorological array is reached.
         integer :: runyr               !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
+        integer :: start_fert_day !(ilg) 
+        integer :: end_fert_day   !(ilg) 
 
         INTEGER NLTEST  !<Number of grid cells being modelled for this run
         INTEGER NMTEST  !<Number of mosaic tiles per grid cell being modelled for this run
@@ -931,6 +933,7 @@ contains
         real, pointer, dimension(:)    :: faregat !(ilg)   ! the ROT is FAREROT
         real, pointer, dimension(:,:)  :: FTABLE !(NLAT,NMOS) !,ALAVG,ALMAX,FTAVG,FTMAX
         real, pointer, dimension(:,:)  :: ACTLYR !(NLAT,NMOS)
+
 !
         ! Model switches:
         logical, pointer :: ctem_on
@@ -1601,6 +1604,7 @@ contains
         !
         !===================== CTEM ==============================================\
 
+        write(*,*)'------------------------ 111'
         ! Point the CLASS pointers
 
         ILMOS    => class_gat%ILMOS
@@ -2844,6 +2848,8 @@ contains
         wetfrac_presgat(:) = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
                                     !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                                     !! wetland extent is used instead of the prescribed.
+        start_fert_day= 0 !start day of applying fertilizer                                                                                   
+        end_fert_day  = 0 !end day of applying fertilizer
 
         !> The grid-average height for the momentum diagnostic variables, ZDMROW, and for the
         !> energy diagnostic variables, ZDHROW, are hard-coded to the standard anemometer
@@ -3465,7 +3471,8 @@ contains
                         &       faregat,       wetfrac_presgat,          slopefracgat,  &
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
-                        &       leapnow,       Ncycle_on,   nfertilgat,  ndepositgat,   &
+                        &       leapnow,       Ncycle_on,   nfertilgat,  start_fert_day,&
+                        &       end_fert_day,  ndepositgat,                             &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &

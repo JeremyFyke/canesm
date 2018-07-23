@@ -62,7 +62,7 @@
      7                    isand,       iday,        radl,
 c    & ------------------ inputs above this line ----------------------   
      8                    afrleaf,  afrstem,  afrroot,
-     9                    wtstatus, ltstatus, THFC, THLW)
+     9                    wtstatus, ltstatus, THFC, THLW, daylngth)
 c    & ------------------ outputs  above this line ---------------------
 c
 c     14 June 2017 - Allocation fraction to leaves after summer sosltice

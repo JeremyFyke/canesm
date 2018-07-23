@@ -45,10 +45,14 @@ else
 	COMPILER = gfortran
 	# Serial Include Flags
 	#IFLAGS = -I/home/rjm/Public/NETCDF/include -J$(ODIR)
-	IFLAGS = -I/usr/include -J$(ODIR)
+	#IFLAGS = -I/usr/include -J$(ODIR)
+        IFLAGS = -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -J$(ODIR)
 	# Serial Library Flags
 	#LFLAGS = -L/home/rjm/Public/NETCDF/lib -lnetcdff -L/home/rjm/Public/NETCDF/lib -fPIC -lnetcdf -lnetcdf -L/home/rjm/Public/NETCDF/lib
-	LFLAGS = -lnetcdff
+	#LFLAGS = -lnetcdff
+        #LFLAGS = -lnetcdff -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib -fPIC -lnetcdf -lnetcdf -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib
+        LFLAGS = -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib -lnetcdff -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib -fPIC -lnetcdf -lnetcdf -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib
+
 	# Additional flags
 	LFLAGS += -O3 -g -ldl -lz -lm -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow  -fbounds-check #-Wall -Wextra
 endif
