@@ -96,34 +96,25 @@ months=1
 # months_run_gcm=12 execute GCM once for all 12 months
 months_run_gcm=12
 
-# months for restart files
-if [ $months_run_gcm -eq 1 ] ; then
-  months_rs="+12"
-elif [ $months_run_gcm -eq 2 ] ; then
-  months_rs="+11"
-elif [ $months_run_gcm -eq 3 ] ; then
-  months_rs="+10"
-elif [ $months_run_gcm -eq 4 ] ; then
-  months_rs="+9"
-elif [ $months_run_gcm -eq 6 ] ; then
-  months_rs="+7"
-elif [ $months_run_gcm -eq 12 ] ; then
-  months_rs="+1"
-fi
-
-# months for GCM files
+# months for GCM and restart files 
 if [ $months_run_gcm -eq 1 ] ; then
   months_gcm="+1,2,3,4,5,6,7,8,9,10,11,12"
+  months_rs="+1,2,3,4,5,6,7,8,9,10,11,12"
 elif [ $months_run_gcm -eq 2 ] ; then
   months_gcm="+1,3,5,7,9,11"
+  months_rs="+2,4,6,8,10,12"
 elif [ $months_run_gcm -eq 3 ] ; then
   months_gcm="+1,4,7,10"
+  months_rs="+3,6,9,12"
 elif [ $months_run_gcm -eq 4 ] ; then
   months_gcm="+1,5,9"
+  months_rs="+4,8,12"
 elif [ $months_run_gcm -eq 6 ] ; then
   months_gcm="+1,7"
+  months_rs="+6,12"
 elif [ $months_run_gcm -eq 12 ] ; then
   months_gcm="+1"
+  months_rs="+12"
 fi
 
 # frequency for GCMPAK
@@ -309,10 +300,10 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_gcm} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                       otm${months_gcm} ts_nmf${months_rs} \
                       cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                      1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_gcm}"
+                      1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -341,7 +332,7 @@ cat >> $jobdefs << end_jobdefs
   dump_hist_file_suffix_list='gs ss rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                               tm ts_nmf${months_rs} \
                               cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                              1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_gcm}'
+                              1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_rs}'
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_diag_file_suffix_list='gp xp tp'
@@ -386,10 +377,9 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp tp'
 
-  # diag2ts_prefix_list=''
-  # diag2ts_suffix_list=''
+  diag2ts_prefix_list='dc'
+  diag2ts_suffix_list='gp tp'
   diag2ts_load_diag=off
   diag2ts_delete_diag=off
   diag2ts_transfer_time_series=off
