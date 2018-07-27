@@ -17,7 +17,7 @@ runid_in_c=rsk134-2             # this is a well established ESM run
 date_in_c=3200_m01              # input run restart date for coupler and NEMO
 
 runid_out=runid
-date_out=3200_m01                # your run restart date
+date_out=3200_m12                # your run restart date
 
 DATAPATH_DB1=$DATAPATH_DB
 
@@ -52,17 +52,6 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# extract value of months_run
-eval `grep months_run parm_out`
-months_run=`echo $months_run | tr -d ' '`
-echo months_run=$months_run
-
-# adjust output restart date for months_run
-mon_out=`echo $months_run | awk '{printf "%02d",13-$1}'`
-echo mon_out=$mon_out
-date_out=`echo $date_out | sed "s/_m[01][0-9]/_m$mon_out/"`
-echo date_out=$date_out
-
 # save PARMC
 cat PARM PARC > PARMC
 save PARMC mc_${runid_out}_${date_out}_par
@@ -85,8 +74,8 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=
 save x mc_${runid_out}_${date_out}_cplrs
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off
-save x mc_${runid_out}_${date_out}_nemors
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar
+save x mc_${runid_out}_${date_out}_nemors.tar
 release x
 
 cd $curdir

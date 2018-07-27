@@ -80,7 +80,7 @@
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
 # AMIP BC files - make sure it is consistent with coupler_specified_bc_file CPP flag below!
-# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+# coupler_specified_bc_file=coupler_specified_bc_file;
 # coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
 # coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
 # coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
@@ -653,7 +653,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-cpp1#undef coupler_specified_bc_file td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64
+cpp1#undef coupler_specified_bc_file coupler_specified_bc_file
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
