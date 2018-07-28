@@ -437,6 +437,10 @@ cpp1   ---- with a lake tile and an abort condition in the
 cpp1   ---- model also checks for this.
 #undef flake
 #      define cslm
+#if defined cslm
+cpp1   ---- Set the saving of CSLM individual layer temperatures.
+#      define save_cslm_level_temperatures
+#endif
 
 cpp1   ---- Set the saving of tiled fields passed as input to the coupler.
 #      define save_tiled_fields
