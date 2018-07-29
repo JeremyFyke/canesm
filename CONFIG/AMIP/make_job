@@ -72,7 +72,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -92,7 +92,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -112,7 +112,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
