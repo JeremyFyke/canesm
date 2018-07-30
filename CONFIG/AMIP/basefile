@@ -98,9 +98,6 @@
  veg=glc2000_1_12x1_12_v2
  soci=mksmksrf_soilcol_global_c090324_cccma
 
- oz=ozclim_zonal_cmip6
- oz_chem=randel_ozclim_3d_1980_1999
-
 # oz_rad_trans/oz_chem_trans are the names of the transient ozone concentration data
 # (rcp26,rcp45,rcp85 - choose one!).
 # NOTE!!! Use rcp45 for historical runs!!!!
