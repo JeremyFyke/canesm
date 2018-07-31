@@ -4,17 +4,24 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; mon="mm";uxxx="mc"; crawork="crawork";
- model1="mc_${runid}_${year}_m${mon}_";
+ runid="runid"; year="yyyy"; mon="mm";uxxx="mc"; months_run_gcm="mm"; 
+ delt="    900.0";
+ crawork="crawork";
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
- lopgm="lopgm"; stime="3600"; memory1="4096mb";
+ phys_nodex=1
+ nnodex=1
+ nprocx=$months_run_gcm
+ memory_nproc=`expr $nprocx \* 6000`
+
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
+ lopgm="lopgm"; stime="7200"; memory1="${memory_nproc}mb";
 
 #  * ............................ Condef Parameters ............................
 
  nextjob=on
  noprint=on
- float1=off
+ float1=on
+ parallel_io=on
 
 #  * ............................. Deck Definition .............................
 

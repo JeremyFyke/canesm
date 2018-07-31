@@ -1,0 +1,82 @@
+#!/bin/bash
+set -a
+. betapath2  # sets path for new package (required until old package is retired)
+
+#  * ........................... Parmsub Parameters ............................
+
+ runid="runid"; year="yyyy"; mon="mm"; crawork="crawork";
+ uxxx="mc";model1="${uxxx}_${runid}_${year}_m${mon}"; dump_hist_file_suffix_list="" ; 
+
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_m${mon}";
+ lopgm="lopgm"; stime="3600"; memory1="4096mb";
+
+#  * ............................ Condef Parameters ............................
+
+ noprint=on
+ nextjob=on
+ debug=off
+ shortermdir=on
+
+
+#  * ............................. Deck Definition .............................
+jobname=mc_dump; time=$stime ; memory=$memory1
+.   comjcl.cdk
+cat > Execute_Script <<'end_of_script'
+# Dumps files to HPNLS using hpcarchive
+# NCS, 04 2018
+
+# Files match those using the "model1" pattern from above, with suffix appended.
+now=`date -u +%Y%j%H%M`
+this_archive=${model1}_$now
+
+# Go to CCRNTMP, and make up the archive
+#cd $CCRNTMP
+WRK_DIR=`pwd`
+
+[ -d $this_archive ] && { echo "Archive $this_archive appears to exist!" ; exit 1 ; }
+mkdir $this_archive
+
+# Change into the archive dir
+cd $this_archive
+
+# dump_hist_file_suffix_list defines a list of suffixes to be dumped.
+
+# These are used by "make_file_name_list" to make the list of files.
+[ -z "${dump_hist_file_suffix_list}" ] && { echo "dump_hist_file_suffix_list must not be empty when dump=on" ; exit 1 ; }
+export suffix_list="${dump_hist_file_suffix_list}"
+export prefix_list=$uxxx
+export runid
+
+touch tmp_dump_file_list
+make_file_name_list --start=$year:$mon --stop=$year:$mon tmp_dump_file_list
+[ -s tmp_dump_file_list ] || { echo "ERROR in dumping: could not make tmp_dump_file_list" ; exit 1 ; }
+
+# The list has been created. Now source it and parse the files
+. tmp_dump_file_list
+
+# Get hard copies of all these files into a directory which we can dump
+for i in `seq $join`; do 
+    nam=file$i ; 
+    access ${!nam} ${!nam} nocp=off
+done
+rm -f .*_Link
+rm -f tmp_dump_file_list
+
+cd $WRK_DIR
+
+# dump using hpcarchive
+if [ "$shortermdir" = "on" ] ; then
+  hpcarchive_project=crd_short_term
+else
+  hpcarchive_project=crd_cccma
+fi
+
+hpcarchive -k -v -g -p $hpcarchive_project -a $this_archive -c $this_archive
+
+rm -rf $this_archive
+
+end_of_script
+  
+
+. endjcl.cdk
+#end_of_job

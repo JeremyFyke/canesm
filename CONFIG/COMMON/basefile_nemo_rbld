@@ -4,10 +4,12 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; crawork="crawork";
+ runid="runid"; year="yyyy"; mon="mm"; year_rtdiag_start="yyyy"; months_run_gcm="mm"; 
+ crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}";
+ nemo_jpnij="nnn";
 
- username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
+ username="username"; user="USER"; nqsprfx=""; nqsext="_${runid}_${year}_${mon}";
  lopgm="lopgm"; stime="600"; memory1="4096mb";
 
 #  * ............................ Condef Parameters ............................
@@ -19,10 +21,10 @@ set -a
  nemo_save_hist=1
  nemo_carbon=1
  nemo_trc=1
- jpnij=108
+ jpnij=$nemo_jpnij
 
 #  * ............................. Deck Definition .............................
-jobname=${runid}_${year}_${mon}_rbld-nemo; time=$stime ; memory=$memory1
+jobname=rbld-nemo; time=$stime ; memory=$memory1
 .   comjcl.cdk
 cat > Execute_Script <<'end_of_script'
 # Rebuild NEMO tiles on PPP. NCS, April 2018.
@@ -40,7 +42,14 @@ cat > Execute_Script <<'end_of_script'
   start_day=1
 
   # Determine the number of days in the last month of the run
-  case $mon in
+  monlast=`echo $mon $months_run_gcm | awk '{printf "%02d",$1+$2-1}'`
+  if [ $monlast -gt 12 ] ; then
+    monlast=`echo $monlast | awk '{printf "%02d",$1-12}'`
+    yearlast=`echo $year | awk '{printf "%04d",$1+1}'`
+  else
+    yearlast=$year
+  fi
+  case $monlast in
     1|01) stop_day=31 ;;
     2|02) stop_day=28 ;;
     3|03) stop_day=31 ;;
@@ -58,7 +67,7 @@ cat > Execute_Script <<'end_of_script'
 
   # First and last calendar date YYYYMMDD determined from user input start/stop
   start_date=`echo $year $mon $start_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
-  stop_date=`echo $year $mon $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
+  stop_date=`echo $year $monlast $stop_day|awk '{printf "%4.4d%2.2d%2.2d",$1,$2,$3}' -`
 
   # History file suffix and frequency lists. Must be the same lengths. I.E. repeat filenames for multiple freq.
   nemo_hist_file_suffix_list=''
@@ -137,8 +146,9 @@ cat > Execute_Script <<'end_of_script'
   # Rebuild the restart files. These will be tarred below and saved alltogether, as
   # is custom for NEMO rs' historically.
 
-  # Access the restart directory, and cd into it.           
-  inrs=${model1}_nemors          
+  # Access the restart directory, and cd into it.
+  modellast="mc_${runid}_${yearlast}_m${monlast}";
+  inrs=${modellast}_nemors
   access $inrs $inrs nocp=off
   dir_del_list+=" $inrs"
   cd $inrs

@@ -3,7 +3,9 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=runid
-months=12
+months=12 # number of months to run in a single job submission
+#months_run=1 # number of months to run in a single execution: =1 execute for each month
+months_run=$months # number of months to run in single execution: =$months execute once for all months
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
@@ -18,9 +20,27 @@ year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 debug=off  # =on means keep the temporary execution directory after the program finishes
 noprint=on # =on means not to save any output in ~/.queue/
 keeprs=on  # =on means to save restart files every month
-float1=off # =on means to run AGCM in 32-bit
+float1=on  # =on means to run AGCM in 32-bit
+parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
 
-gcmtime=10800 # AGCM run time
+gcmtime=6000 # AGCM run time
+
+# Check consistency of $year_rtdiag_start vs $start
+start_year=`echo $start | cut -f1 -d':'`
+if [ $year_rtdiag_start -gt $start_year ] ; then
+  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > start=$start"
+  echo "Please correct year_rtdiag_start and try again."
+  exit 1
+fi
+if [ $year_rtdiag_start -ne $start_year ] ; then
+  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start=$start !!!"
+  read -p "Do you want to continue? y/[n] " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+    echo "Abort."
+    exit 1
+  fi
+fi
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -47,12 +67,13 @@ case $runmode in
              vtau_scn_mode=-185001
              lndcvrmod="01850"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -67,14 +88,36 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
+             ;;
+  NEMO-AGCM-hist_CMIP5) # NEMO coupled with CanAM with CMIP5 time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             vtau_scn_mode=-1
+             lndcvrmod="12345"
+             vtaufile_type=1
+	     ioztyp='"    4"'
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             # Scalar time-series input  files
+             ghg_scenario=cmip5_ghg_rcp45_v1
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -87,12 +130,13 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -107,9 +151,11 @@ cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
+  months_run=$months_run
   noprint=$noprint
   keeprs=$keeprs
   float1=$float1
+  parallel_io=$parallel_io
   debug=$debug
   crawork=${runid}_${modljob_sfx}
   gcmtime=$gcmtime
@@ -125,6 +171,7 @@ cat >> $jobdefs << end_jobdefs
   vtau_scn_mode=$vtau_scn_mode
   lndcvrmod=$lndcvrmod
   vtaufile_type=$vtaufile_type
+  ioztyp=$ioztyp
   oz_rad_trans=$oz_rad_trans
   oz_chem_trans=$oz_chem_trans
   lltrans=$lltrans

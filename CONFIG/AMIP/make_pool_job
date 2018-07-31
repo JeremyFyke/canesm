@@ -19,12 +19,13 @@ start=2004
 stop=2008
 
 # with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diangostic
+# with_rtd = anything else means do not include AGCM run-time diagnostic
 with_rtd=0
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
+xtrachem=on
 
-# with_diag = 0 means include creation of AGCM diagnostic
-# with_daig = anything else means do not include AGCM diangostic
+# with_diag = 1 means include creation of AGCM diagnostic
+# with_diag = anything else means do not include AGCM diagnostic
 with_diag=0
 
 # The chunk_size in months (must correspond to an integer number of years)
@@ -38,27 +39,23 @@ with_gethist=0
 # with_delhistBE = anything else means do not delete history files from backend
 with_delhistBE=0
 
-# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
-# with_delhistFE = anything else means do not delete history files on frontend
-with_delhistFE=0
-
 # with_gcmpak = 1 means repack history files
 # with_gcmpak = anything else means do not repack history files
 with_gcmpak=0
 
-# with_rtd_cpl = 0 means include creation of Coupler RTD
+# with_rtd_cpl = 1 means include creation of Coupler RTD
 # with_rtd = anything else means do not include Coupler RTD
 with_rtd_cpl=0
-coupler_rtd_exe=cpl_rtd_vd6ae23b_ppp.exe
+coupler_rtd_exe=cpl_rtd_v-473b09dc-parallel_ppp.exe
 
 # with_rbld_nemo=1 means to rebuild the nemo tiles
 with_rbld_nemo=0
 
-# with_rtd_nemo = 0 means include creation of NEMO RTD
+# with_rtd_nemo = 1 means include creation of NEMO RTD
 # with_rtd = anything else means do not include NEMO RTD
 with_rtd_nemo=0
-nemo_physical_rtd_exe=uncs_nemo_physical_rtd_ppp_flxtst2.exe
-nemo_ice_rtd_exe=uncs_nemo_ice_rtd_ppp_flxtst2.exe
+nemo_physical_rtd_exe=nemo_physical_rtd_v-cf2456f_ppp.exe
+nemo_ice_rtd_exe=nemo_ice_rtd_v-cf2456f_ppp.exe
 nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
 
 # with_time_series = 1 means include creation of time series files
@@ -69,8 +66,60 @@ with_time_series=0
 # with_pool = anything else means do not include pooling
 with_pool=1
 
+# with_dump_parallel = 1 means activate parallel dumping files after AGCM diagnostic on frontend
+# with_dump_parallel = anything else means serial dumping within the same diagnostic string
+with_dump_parallel=0
+
+# with_dump_hist = 1 means dump files specified in dump_file_suffix_list to tape
+# with_dump_hist =  anything else mean no dumping
+with_dump_hist=0
+
+# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
+# with_delhistFE = anything else means do not delete history files on frontend
+with_delhistFE=0
+
+# with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
+# with_dump_diag=0 mean no dumping
+with_dump_diag=0
+
+# with_deldiag = 1 means delete history files after AGCM diagnostic on frontend
+# with_deldiag = anything else means do not delete history files on frontend
+with_deldiag=0
+
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
+
+# number of months to run in a single execution:
+# months_run_gcm=1 execute GCM for each month
+# months_run_gcm=12 execute GCM once for all 12 months
+months_run_gcm=12
+
+# months for GCM and restart files 
+if [ $months_run_gcm -eq 1 ] ; then
+  months_gcm="+1,2,3,4,5,6,7,8,9,10,11,12"
+  months_rs="+1,2,3,4,5,6,7,8,9,10,11,12"
+elif [ $months_run_gcm -eq 2 ] ; then
+  months_gcm="+1,3,5,7,9,11"
+  months_rs="+2,4,6,8,10,12"
+elif [ $months_run_gcm -eq 3 ] ; then
+  months_gcm="+1,4,7,10"
+  months_rs="+3,6,9,12"
+elif [ $months_run_gcm -eq 4 ] ; then
+  months_gcm="+1,5,9"
+  months_rs="+4,8,12"
+elif [ $months_run_gcm -eq 6 ] ; then
+  months_gcm="+1,7"
+  months_rs="+6,12"
+elif [ $months_run_gcm -eq 12 ] ; then
+  months_gcm="+1"
+  months_rs="+12"
+fi
+
+# frequency for GCMPAK
+months_pack="-${months_run_gcm}m"
+
+# float1=on  for 32-bit AGCM, float1=off for 64-bit AGCM
+float1=on
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -219,14 +268,11 @@ cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
+  months_run_gcm=$months_run_gcm
+  xtrachem=$xtrachem
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
-
-  gcmtime=10800
-  memory1=10000mb
-  memory2=10000mb
-  memory3=10000mb
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -249,7 +295,9 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list='gcm inv par otm rs+12 ts+12 an+12 ab+12  cplhist.nc cplrs.tar+12 cpl.exe+12'
+  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                      otm${months_gcm} ts_nmf${months_rs} \
+                      cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -259,14 +307,31 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par otm rs rs_nmf ts ts_nmf an ab _script  cplhist.nc cplrs.tar cpl.exe'
+  mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab \
+                         otm ts ts_nmf \
+                         cplhist.nc cplrs cplrs.tar cpl.exe'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss tm rs ts an ab  cplhist.nc cplrs.tar cpl.exe'
+  mdeleteFE_suffix_list='gs ss rs rs_nmf an ab \
+                         tm ts ts_nmf \
+                         cplhist.nc cplrs cplrs.tar cpl.exe'
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
+
+  # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  dump_hist_file_suffix_list='gs ss rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                              tm ts_nmf${months_rs} \
+                              cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}'
+
+  # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  dump_diag_file_suffix_list='gp xp tp'
+
+  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteDIAG_prefix_list='dc'
+  mdeleteDIAG_suffix_list='gp xp tp'
+  mdeleteDIAG_leave_last_mon=off # delete full year
 
   year_offset=0
   ocnmod="00000"
@@ -275,6 +340,8 @@ cat >> $jobdefs << end_jobdefs
   model_version=gcm18
 
   year_rtdiag_start=$year_rtdiag_start
+
+  float1=$float1
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
@@ -299,10 +366,9 @@ cat >> $jobdefs << end_jobdefs
   # Allow user to define a list of specific variables (ie superlabels) that will
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
-  spltdiag_suffix_list='gp tp'
 
-  # diag2ts_prefix_list=''
-  # diag2ts_suffix_list=''
+  diag2ts_prefix_list='dc'
+  diag2ts_suffix_list='gp tp'
   diag2ts_load_diag=off
   diag2ts_delete_diag=off
   diag2ts_transfer_time_series=off
@@ -446,16 +512,24 @@ else
   DELHISTBE=''
 fi
 
-# Dump history files to tape (currently not implimented)
-DUMPHIST=''
+# Dump history files to tape
+if [ $with_dump_hist -eq 1 ]; then
+  DUMPHIST='basefile_dump_hist:1m'
+else
+  DUMPHIST=''
+fi
 
-# Dump diagnostic files to tape (currently not implimented)
-DUMPDIAG=''
+# Dump diagnostic files to tape
+if [ $with_dump_diag -eq 1 ]; then
+  DUMPDIAG='basefile_dump_diag:12m'
+else
+  DUMPDIAG=''
+fi
 
 # Repack AGCM history files.
 if [ $with_gcmpak -eq 1 ]; then
   [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
-  GCMPAK="basefile_gcmpak:m"
+  GCMPAK="basefile_gcmpak:${months_pack}"
 else
   GCMPAK=''
 fi
@@ -464,11 +538,13 @@ fi
 if [ $with_rtd -eq 1 ]; then
   [ -s basefile_rtd ]   || bail "basefile_rtd is missing or empty"
   RTDIAG="basefile_rtd:12m"
+  echo "Doing AGCM RTD"
 else
   RTDIAG=''
 fi
 
 if [ $with_rtd_nemo -eq 1 ]; then
+  [ -s basefile_rtd_nemo ]   || bail "basefile_rtd_nemo is missing or empty"
   RTDIAG_NEMO="basefile_rtd_nemo:12m"
   echo "Doing NEMO RTD"
 else
@@ -476,13 +552,15 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-  RBLD_NEMO="basefile_nemo_rbld:m"
+  [ -s basefile_nemo_rbld ]   || bail "basefile_nemo_rbld is missing or empty"
+  RBLD_NEMO="basefile_nemo_rbld:${months_pack}"
   echo "Doing REBUILD of NEMO tiles"
 else
   RBLD_NEMO=''
 fi
 
 if [ $with_rtd_cpl -eq 1 ]; then
+  [ -s basefile_rtd_coupler ]   || bail "basefile_rtd_coupler is missing or empty"
   RTDIAG_CPL="basefile_rtd_coupler:12m"
   echo "Doing Coupler RTD"
 else
@@ -498,7 +576,7 @@ else
 fi
 
 # Create time series files from diagnostic files
-if [ $with_diag -eq 1 -a $with_time_series -eq 1 ]; then
+if [ $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
 else
   TIMESERIES=''
@@ -511,11 +589,22 @@ else
   DELHISTFE=''
 fi
 
-# Delete diagnostic files
-DELDIAG=''
+# Delete diagnostic files on ppp after dumping is done
+if [ $with_deldiag -eq 1 ]; then
+  DELDIAG="mdeleteDIAG:${chunk_size}m"
+else
+  DELDIAG=''
+fi
+
+# Delete diagnostic files on ppp after dumping is done
+if [ $with_dump_parallel -eq 1 ]; then
+  DUMPPOST="basefile_dump_post:12m"
+else
+  DUMPPOST=''
+fi
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
