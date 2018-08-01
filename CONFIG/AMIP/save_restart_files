@@ -1,13 +1,13 @@
 #!/bin/sh
 set -e
 
-runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
+runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
 
-runid_in_c=canam5_tuning_j09a    # this is a well established ESM run
-date_in_c=2002_m12               # input run restart date for coupler and NEMO
+runid_in_c=ccpl03-07b02_xc40v2   # this is a well established ESM run
+date_in_c=2651_m12               # input run restart date for coupler and NEMO
 
-runid_out=canam5_tuning_j09a
+runid_out=lakes_02
 date_out=2002_m12                # your run restart date
 
 # extract year from date_out
