@@ -1,4 +1,3 @@
-#!/bin/bash
 #
 # cccjob template for a diagnostics only job string on PPP2
 #
@@ -117,9 +116,56 @@ elif [ $months_run_gcm -eq 12 ] ; then
   months_rs="+12"
 fi
 
-# nemo_ar6_diag = on is default which is overwritten
+# nemo_ar6_diag = on is default which can be overwritten
 # by the value passed by basefile_post
 nemo_ar6_diag=on
+
+# xc2ppp_suffix_list will contain a white space separated list of file name suffixes and is used
+# by xc2ppp during creation of the list of file names that are to be transferred
+# File names are of the form: ${pfx}_${runid}_${year}_m${month}_$sfx where
+# the prefix pfx is the value of xc2ppp_uxxx, if set. If not then pfx is the value of uxxx, if set.
+# If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
+# NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
+#       the coupler history files (suffix cplhist.nc) on the front end as well
+xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                    otm${months_gcm} ts_nmf${months_rs} \
+                    cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
+                    1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
+
+# mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
+mdeleteBE_suffix_list="gcm inv par rs rs_nmf an ab \
+                       otm ts ts_nmf \
+                       cplhist.nc cplrs cplrs.tar cpl.exe \
+                       1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t mesh_mask nemors nemors.tar"
+
+# mdeleteFE_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+mdeleteFE_suffix_list="gs ss rs rs_nmf an ab \
+                       tm ts ts_nmf \
+                       cplhist.nc cplrs cplrs.tar cpl.exe \
+                       1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar"
+
+# This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+dump_hist_file_suffix_list="gs ss rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                            tm ts_nmf${months_rs} \
+                            cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
+                            1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_rs}"
+
+# Append CMIP6 related suffixes
+if [ ${nemo_ar6_diag} = on ] ; then
+
+   xc2ppp_suffix_list="${xc2ppp_suffix_list} 1m_grid_t_ar6${months_gcm} 1m_grid_t_trd${months_gcm} 1m_grid_u_ar6${months_gcm} 1m_grid_v_ar6${months_gcm} 1m_grid_w_ar6${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6${months_gcm} 1d_grid_u_ar6${months_gcm} 1d_grid_v_ar6${months_gcm} 1d_icemod${months_gcm} 1d_diaptr${months_gcm}"
+
+   mdeleteBE_suffix_list="${mdeleteBE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
+
+   mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
+
+   dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_t_trd.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm}"
+
+   # Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
+   nemo_hist_file_suffix_list='grid_T grid_T_ar6 grid_T_trd grid_U grid_U_ar6 grid_V grid_V_ar6 grid_W grid_W_ar6 icemod ptrc_T diad_T grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr'
+   nemo_hist_file_freq_list='1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d'
+
+fi
 
 # frequency for GCMPAK
 months_pack="-${months_run_gcm}m"
@@ -304,14 +350,7 @@ cat >> $jobdefs << end_jobdefs
   # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
   # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
   #       the coupler history files (suffix cplhist.nc) on the front end as well
-
-  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                      otm${months_gcm} ts_nmf${months_rs} \
-                      cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                      1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
-  if [ ${nemo_ar6_diag} = on ] ; then
-     xc2ppp_suffix_list="${xc2ppp_suffix_list} 1m_grid_t_ar6${months_gcm} 1m_grid_t_trd${months_gcm} 1m_grid_u_ar6${months_gcm} 1m_grid_v_ar6${months_gcm} 1m_grid_w_ar6${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6${months_gcm} 1d_grid_u_ar6${months_gcm} 1d_grid_v_ar6${months_gcm} 1d_icemod${months_gcm} 1d_diaptr${months_gcm}"
-  fi
+  xc2ppp_suffix_list="${xc2ppp_suffix_list}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -320,45 +359,22 @@ cat >> $jobdefs << end_jobdefs
   # to be transfered in ~/.queue directory. The default is =on.
   xc2ppp_keep_file_list=off
 
+  # Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
+  nemo_hist_file_suffix_list="${nemo_hist_file_suffix_list}"
+  nemo_hist_file_freq_list="${nemo_hist_file_freq_list}"
+
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-
-  mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab \
-                         otm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t mesh_mask nemors nemors.tar'
-  if [ ${nemo_ar6_diag} = on ] ; then
-     mdeleteBE_suffix_list="${mdeleteBE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
-  fi
-
+  mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
-  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-
-  # Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
-   if [ ${nemo_ar6_diag} = on ] ; then
-      nemo_hist_file_suffix_list='grid_T grid_T_ar6 grid_T_trd grid_U grid_U_ar6 grid_V grid_V_ar6 grid_W grid_W_ar6 icemod ptrc_T diad_T grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr'
-      nemo_hist_file_freq_list='1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d'
-   fi
-
-  mdeleteFE_suffix_list='gs ss rs rs_nmf an ab \
-                         tm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar'
-  if [ ${nemo_ar6_diag} = on ] ; then
-     mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
-  fi
+  # mdeleteFE_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteFE_suffix_list="${mdeleteFE_suffix_list}"
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-  dump_hist_file_suffix_list='gs ss rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                              tm ts_nmf${months_rs} \
-                              cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                              1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_rs}'
-  if [ ${nemo_ar6_diag} = on ] ; then
-     dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_t_trd.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm}"
-  fi
+  dump_hist_file_suffix_list="${dump_hist_file_suffix_list}"
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_diag_file_suffix_list='gp xp tp'
