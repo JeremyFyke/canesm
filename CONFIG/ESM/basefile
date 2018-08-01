@@ -146,11 +146,8 @@
  #
  # em_aerosols =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
  #             = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
- #             =    0     use AEROCOMM data which has repeated annual cycle
  # NOTE!!! For now, there must be a consistency between this switch and the cpp directive
- #         "transient_aerosol_emissions" in the CPP_I section. That is, for em_aerosols=0,
- #         one must use "#undef transient_aerosol_emissions" and alternatively otherwise,
- #         "#def transient_aerosol_emissions". There is a consistency check done in the
+ #         "transient_aerosol_emissions" in the CPP_I section. There is a consistency check done in the
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
@@ -160,11 +157,8 @@
  #
  # conc_ozone  =   -1     continuously update ozone concentrations form data in the file "oztrans"
  #             = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "oztrans"
- #             =    0     use the data in the file "ozclim_zonal", which has repeated annual cycle
  # NOTE!!! For now, there must be a consistency between this switch and the cpp directive
- #         "transient_ozone_concentrations" in the CPP_I section. That is, for conc_ozone=0,
- #         one must use "#undef transient_ozone_concentrations" and alternatively otherwise,
- #         "#def transient_ozone_concentrations". There is a consistency check done in the
+ #         "transient_ozone_concentrations" in the CPP_I section. There is a consistency check done in the
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
@@ -609,7 +603,6 @@ cpp1   ---- Flag to set 1% per year increase of CO2
 cpp1   ---- transient aerosols switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "em_aerosols" as noted in the comments in that section.
-#undef transient_aerosol_emissions
 #if defined emists || defined histemi
 cpp1   ---- Include transient_aerosol_emissions model specific code in AGCM
 #      define transient_aerosol_emissions
@@ -619,7 +612,6 @@ cpp1   ---- Include transient_aerosol_emissions model specific code in AGCM
 cpp1   ---- transient ozone switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "conc_ozone" as noted in the comments in that section.
-#undef transient_ozone_concentrations
 #if defined histoz
 cpp1   ---- Include transient_ozone_concentrations model specific code in AGCM
 #      define transient_ozone_concentrations
