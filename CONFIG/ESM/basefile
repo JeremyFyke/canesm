@@ -22,37 +22,25 @@
    # NOTE: use_NEMO must be defined in the CPP_I section
    use_nemo=on
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
    nemo_jpni=12
    nemo_jpnj=9
    nnode_o=108
    nproc_c=1
    nnode_c=1
-   phys_node=6
-   node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   node2='('`perl -e'$a= 8; $b=15; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   if [ $nnode_o -eq 1 ]; then
-     node3='(16,17)'
-   else
-     node3='('`perl -e'$a=16; $b=64; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   fi
-   # geometry='{'$node1$node2$node3'}'
  elif [ 1 -eq 2 ]; then
    #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
    # NOTE: use_NEMO must not be defined in the CPP_I section
    use_nemo=off
    use_cancpl=on
-   nproc_a=4
-   nnode_a=16
+   nproc_a=2
+   nnode_a=32
    nproc_o=1
    nnode_o=0
    nproc_c=1
    nnode_c=1
-   node1='('`perl -e'$a= 0; $b= 7; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   node2='('`perl -e'$a= 8; $b=16; for($a..$b){if($_<$b){printf "%d,",$_}else{printf "%d",$_}}'`')'
-   geometry='{'$node1$node2'}'
  else
    #=#=#=#=# Use when the AGCM is coupled with CanOM
    # NOTE: use_NEMO must not be defined in the CPP_I section
@@ -148,7 +136,7 @@ cat > Model_Input <<'end_of_data'
  RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
  username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
 
- year="yyy"; mon="mm"; year_restart="yyy"; mon_restart="mm";
+ year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
  months=1; kfinal="0000000000";
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
@@ -159,12 +147,20 @@ cat > Model_Input <<'end_of_data'
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
- cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
- cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+#  # 5-node configuration (CanAM: 2 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
+#  phys_node=5
+#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#  cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
 
- usoc="    1"; ires="    1";
+ # 6-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM, CanNEMO: 3 nodes)
+ phys_node=6
+ cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+ cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+ cmd_runp3=' '
+
  lopgm=lopgm;
+ isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
  issp="   24"; isgg="   24"; israd="   12"; isbeg="   12";
@@ -189,14 +185,12 @@ cat > Model_Input <<'end_of_data'
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
-# "myrfile" is the name of the multi-year boundary forcing file if running
-# in that mode. One needs to set "myrssti=on" in the gcmjcl condef section
-# AND activate "#define myrssti"!
-# myrfile=ml_iflm1_caspian_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=ml_iflm1_orca_td_cfsrv2_128x64_1979m01_2014m05
-# myrfile=amipbc_ar5_128x64_1870_2010m03;
-# myrfile=td_cfsr-cfsv2-amip_197901_201405_gp_128_64;
- myrfile=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64;
+#/ Set variable here again so it is usable in gcmjcl.dk
+ coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
+# coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+# coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+# coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -292,7 +286,6 @@ cat > Model_Input <<'end_of_data'
  # default value.
  ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
 
-
  # The ghg_xxx parameters determine how the data in ghg_scenario
  # is to be interpolated. ghg_xxx is one of
  # ghg_co2, ghg_ch4, ghg_n2o, ghg_cfc11, ghg_cfc12, ghg_cfc113, ghg_cfc114
@@ -342,9 +335,9 @@ cat > Model_Input <<'end_of_data'
  # Transient volcanic aerosol optical depths from Vernier (4 lat bands, monthly)
  # vtaufile=ver_sol_2011_volcanic_tau_t63_1985_2022_monthly
  # Transient stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
- # vtaufile=cmip_canesm_radiation_185001-201412_v1
+ # vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1
  # "Control" 1850 stratospheric aerosol optical properties from ETHZ (latitude, 70 levels, monthly)
- vtaufile=cmip_canesm_radiation_1850_control_v1
+ vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 
  # Tropopause climatology derived from a 5 year t63, 71 level gcm13d run
  tropclim=trop_clim_ms_z_t63_monthly
@@ -354,9 +347,8 @@ cat > Model_Input <<'end_of_data'
  #        = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
  #        =    0   turn it off
  #
- # em_xxx_offset = offset between model year and calendar year (model + offset = calendar)
  emis_co2_file="co2_nolu_rcp45_1850-2100_128x64_mm"
- em_co2="       0";    em_co2_offset="00000";
+ em_co2="-185001";
 
  # initpool     = 0               initialize pools from zero
  #              = year            initialize pools from that year from file on disk
@@ -539,7 +531,7 @@ cpp1   ---- Set the use of solar variability.
 #undef with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
-#undef explvol
+#      define explvol
 
 cpp1   ---- Set the (possible) use of modeling inland lakes.
 cpp1   ---- These two choices are mutually exclusive and
@@ -664,7 +656,7 @@ cpp1   ---- Select operating mode(s) for the coupler
 #undef coupler_debug
 
 cpp1   ---- Flag for selecting use of the biogeochem option
-cpp1 #      define biogeochem
+#      define biogeochem
 
 cpp1   ---- Flag for using the ctem code
 #      define agcm_ctem
@@ -695,7 +687,7 @@ cpp1   ----       "specified_co2" restart!!!!!!!!!!!!!!!
 
 cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
-#      define specified_co2
+#undef specified_co2
 
 cpp1   ---- Flag for using decoupled radiation (ie GHG constant) in full
 cpp1   ---- carbon cycle model
@@ -765,7 +757,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-!info #define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+cpp1#undef coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -1096,8 +1088,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  noxlfqinitauto=on
  nextjob=on
  f90mod=on
- xlf12104=off
- p5lib=on
  plaforce=off
  shortermdir=on
  masterdir=off
@@ -1130,16 +1120,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # When cpl_zero_runoff = on then runoff will zeroed in the coupler before being sent to the ocean
  cpl_zero_runoff=''
-
- # Generate coupler run time diagnostics
- cpl_rtd=on
-
- # When cpl_new_rtd is on any rtd file found in the coupler restart
- # will be ignored and a new rtd file will be started
- cpl_new_rtd=off
-
- # The name of the executable that will create coupler run time diagnostics
- cpl_rtd_exec=''
 
  # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
  # (GT, SIC, SICN) from a file to get a different year from the file
@@ -1200,7 +1180,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nemo_carbon = off means use physical ocean only
  # nemo_carbon = on  means include PISCES
- nemo_carbon=off
+ nemo_carbon=on
 
  # nemo_trc = off means no passive tracers
  # nemo_trc = on  means include passive tracers (TOP).
@@ -1208,7 +1188,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
- nemo_cmoc=off
+ nemo_cmoc=on
 
  # nemo_pisces_offline = off means use online model
  # nemo_pisces_offline = on  means use offline model with prescribed velocities
@@ -1235,7 +1215,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'
@@ -1246,21 +1226,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # Concatenate nemo history files yearly
  # nemo_ann_cat is depreciated and should be left null
  nemo_ann_cat=''
-
- # Generate nemo run time diagnostics
- nemo_rtd=on
-
- # When nemo_new_rtd is on any rtd file found in the NEMO restart
- # will be ignored and a new rtd file will be started
- nemo_new_rtd=off
-
- # Specify the RTD executables
- nemo_physical_rtd_exe="nemo_physical_rtd_xc40_test-v2_exe"
- nemo_carbon_rtd_exe="nemo_carbon-cmoc_rtd_v03c_exe"
- nemo_ice_rtd_exe="nemo_ice_rtd_xc40_test-v2_exe"
-
- # Set start year for rtd
- nemo_rtdiag_start_year=1
 
  # nemo_steps_in_job is the number of NEMO time steps to run
  # This number is determined internally and so is not normally set here
@@ -1309,28 +1274,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
-
- # CICE time step in seconds
- # cice_dt=900
-
- # The number of CICE time steps for each call to CICE_Run
- # cice_npt=24
-
- # The value of "year_init" in the CICE namelist (0)
- # cice_year_init=''
-
- # The value of "runtype" in the CICE namelist (initial or continue)
- # cice_runtype=''
-
- # The value of "ice_ic" in the CICE namelist (none, default, ice ic file name)
- # cice_ice_ic=''
-
- # The value of "restart" in the CICE namelist (.true. or .false.)
- # cice_restart=''
 
  # These variables are set when the job string is created
    previous_year=NotSet
@@ -1348,10 +1295,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 ### update script ###
 
 %c gcmjcl
-
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# End new coupler related mods
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 ### update model ###
 

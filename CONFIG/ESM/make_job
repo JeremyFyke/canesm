@@ -2,37 +2,23 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-hash -r 
+runid=runid
+months=12
 
-runid=pac
-months=6
-
-# A run with RTD but no diagnostics. To add diagnostics
-# modify JOBDESC to include: basefile_diag:m
-JOBDESC="ccpl03-07b02_xc40v2_base:m basefile_rtd:12m"
+# A model run with post-processing on ppp
+JOBDESC="${runid}_base:m basefile_post:12m"
 
 # Also set ncount below if you want to stop on a given day of the month
 # and you are using the old coupler/NCOM based ocean
-start=2652
-stop=2660
+start=2752
+stop=2760
 
-year_rtdiag_start=2652
-nemo_rtdiag_start_year=2652
-
-pdiag_first_year=2652
-pdiag_first_chunk_size=48 # 4 years
-pdiag_chunk_size=60 # 5 years
+year_rtdiag_start=2752 # set this to the first year of the simulation !!!
 
 debug=off
 
 # nemo_from_rest is used to flag starting nemo from rest rather than a restart
 nemo_from_rest=off
-
-# mc_ccpl02-new-fland-caspian_2400_m12_rs is created from ma_gcm18_171_new_caspian_2002_m12_rs by changing the year to 2400
-# mc_ccpl02-new-fland-caspian_2400_m12_cplrs.tar  is copied from mc_ccpl00_2400_m12_cplrs.tar
-# mc_ccpl02-new-fland-caspian_2400_m12_nemors.tar is copied from mc_ccpl02-2400_m12_nemors.tar
-# mc_ccpl02-new-fland-caspian_2400_m12_an         is copied from mc_ccpl00_2400_m12_an
-#restart=
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -56,13 +42,18 @@ case $runmode in
              ghg_n2o=18500101
              ghg_cfc11=18500101
              ghg_cfc12=18500101
+             vtau_scn_mode=-185001
              lndcvrmod="01850"
+             vtaufile_type=2
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_1850
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_1850
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
+	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+             emis_co2_file=zero_emissions
+             # Scalar time-series input  files
+             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
   NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
              em_aerosols=-1
@@ -72,13 +63,18 @@ case $runmode in
              ghg_n2o=-1
              ghg_cfc11=-1
              ghg_cfc12=-1
+             vtau_scn_mode=-1
              lndcvrmod="12345"
+             vtaufile_type=2
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
+	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
+             # Scalar time-series input  files
+             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -88,13 +84,18 @@ case $runmode in
              ghg_n2o=-1
              ghg_cfc11=-1
              ghg_cfc12=-1
+             vtau_scn_mode=-1
              lndcvrmod="12345"
+             vtaufile_type=2
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
+	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
+             # Scalar time-series input  files
+             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
   *) echo "Invalid runmode = $runmode"
      exit 1 ;;
@@ -119,17 +120,16 @@ cat >> $jobdefs << end_jobdefs
   ghg_n2o=$ghg_n2o
   ghg_cfc11=$ghg_cfc11
   ghg_cfc12=$ghg_cfc12
+  vtau_scn_mode=$vtau_scn_mode
   lndcvrmod=$lndcvrmod
+  vtaufile_type=$vtaufile_type
   oz_rad_trans=$oz_rad_trans
   oz_chem_trans=$oz_chem_trans
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
-
-  # MPI configuration changes
-  nproc_a=2
-  nnode_a=32
-  phys_node=5
+  emis_co2_file=$emis_co2_file
+  ghg_scenario=$ghg_scenario
 
   # degug = on means keep the temporary execution directory after the program finishes
   debug=$debug
@@ -145,7 +145,23 @@ cat >> $jobdefs << end_jobdefs
   nemo_repo=
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
-  nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
+  nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
+
+  # MPI configuration changes: 5-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=5
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+  # cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+
+  # MPI configuration changes: 6-node configuration
+  # nproc_a=2
+  # nnode_a=32
+  # phys_node=6
+  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  # cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+  # cmd_runp3=' '
 
   # Turn off OpenMP
   # openmp=off
@@ -208,37 +224,33 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.true.
+  couple_serial=.false.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  # specified_bc_year_offset=0
+  # specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
   # offset_year=1
 
-  # Generate coupler run time diagnostics
-  cpl_rtd=off
-
-  # When cpl_new_rtd is on any rtd file found in the coupler restart
-  # will be ignored and a new rtd file will be started
-  cpl_new_rtd=on
+  # year_rtdiag_start is used in the AGCM run time diagnostic file name
+  year_rtdiag_start=$year_rtdiag_start
 
   # Coupling related parameters
   coupled=on
   ocnmod="00002"
   icemod="00001"
   # Use a 1 day coupling frequency
-  # ksteps=96
-  # isbeg=96
-  # israd=96
+  ksteps=96
+  isbeg=96
+  israd=96
   # Use a 3 hour coupling frequency
-  ksteps=12
-  isbeg=12
-  israd=12
+  # ksteps=12
+  # isbeg=12
+  # israd=96 # set 24-h saving frequency
   # Use a 1 hour coupling frequency
   # ksteps=4
   # isbeg=4
@@ -287,39 +299,18 @@ cat >> $jobdefs << end_jobdefs
   # Delete the previous nemo restart tar archive from DATAPATH.
   nemo_del_rs=off
 
-  # Generate nemo run time diagnostics
-  nemo_rtd=on
-
-  # When nemo_new_rtd is on any rtd file found in the NEMO restart
-  # will be ignored and a new rtd file will be started
-  nemo_new_rtd=on
-
   # Optionally dump/delete non-NEMO files in nemo_postlude
   # nemo_other_hist_suffix_list='gs ss cplhist.nc'
   # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
 
   # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=$nemo_rtdiag_start_year
+  nemo_rtdiag_start_year=$year_rtdiag_start
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
   # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
   nemo_nn_closea=1
-
-  # nemo_steps_in_job is the total number of NEMO time steps to run
-  # This number is determined internally and so is not normally set here
-  # but it may be used for debugging (caveat lector)
-  # nemo commonly uses a 1 hour time step
-  # nemo_steps_in_job=6
-  # nemo_steps_in_job=30
-
-  # kfinal is not normally set directly by the user
-  # kfinal=81888492
-  #  6 hours from kount = 85848000 implies kfinal = 85848024  (assuming delt=900)
-  # 30 hours from kount = 85848000 implies kfinal = 85848120  (assuming delt=900)
-  # kfinal=85848024
-  # kfinal=85848120
 
   # output the initial state (nemo_nn_istate = 1) or not (nemo_nn_istate = 0)
   # nemo_nn_istate=1
@@ -342,82 +333,8 @@ cat >> $jobdefs << end_jobdefs
   nemo_ln_ctl=.true.
 
   # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
-  nemo_nn_msh=0
+  nemo_nn_msh=1
 
-  # CICE time step in seconds
-  # cice_dt=900
-
-  # The number of CICE time steps for each call to CICE_Run
-  # cice_npt=24
-
-  # The value of "year_init" in the CICE namelist (0)
-  # cice_year_init=0
-
-  # The value of "runtype" in the CICE namelist (initial or continue)
-  # cice_runtype=initial
-
-  # The value of "ice_ic" in the CICE namelist (none, default, ice ic file name)
-  # cice_ice_ic=none
-
-  # The value of "restart" in the CICE namelist (.true. or .false.)
-  # cice_restart=.false.
-
-  # Change ncount if the job should stop before the end of the month
-  # ncount is the day of the month on which the ocean will stop when using CanOM4
-  # ncount="00002"
-
-  # User supplied ocean source directory when using CanOM4
-  # user_source=/users/tor/acrn/rls/src/coupler/run/canesm4.2_ocn_mods
-
-  # AGCM run time diags related parameters
-  year_rtdiag_start=$year_rtdiag_start
-  rtd_diag_deck=rtdiag74.dk
-
-  # When par_mdump_leave_last_mon = on and files are deleted after they are dumped
-  # the last month of files is not deleted and the month before the first month of
-  # files is deleted (ie the delete is shifted back 1 month)
-  par_mdump_rs_leave_last_mon=on
-  par_mdump_leave_last_mon=off
-
-  # When par_mdump_with_del = on then the files that are dumped by par_mdump
-  # will also be deleted from DATAPATH after they are put on cfs
-  par_mdump_with_del=on
-
-  # When par_mdump_rs_with_del = on then the files that are dumped by par_mdump_rs
-  # will also be deleted from DATAPATH after they are put on cfs
-  par_mdump_rs_with_del=on
-
-  # Use a separate list for restart files which will not be deleted after writing to cfs
-  par_mdump_rs_suffix_list='rs nemors.tar cplrs.tar'
-
-  # Files to be dumped and deleted by mdump and mdelete
-  mdump_suffix_list='gs ss cplhist.nc'
-  mdelete_suffix_list='gs ss ab an cpl.exe _script cplrs.tar nemors.tar rs cplhist.nc'
-  bemach=hadar
-
-  pdiag_dump_hist=off
-  pdiag_dump_diag=off
-  pdiag_rtd_plot_freq=2
-  pdiag_first_year=$pdiag_first_year
-  pdiag_with_rtd=off
-  pdiag_with_dd=off
-  pdiag_with_dp=off
-  pdiag_with_gz=off
-  pdiag_with_cp=off
-  pdiag_with_cplrs=on
-  pdiag_with_cplhist=on
-  pdiag_delete_diag=on
-  pdiag_with_time_series=on
-  pdiag_with_pool=on
-  psdelete_leave_last_pool=on
-  pdiag_transfer_time_series=off
-  pdiag_chunk_size=$pdiag_chunk_size
-  pdiag_first_chunk_size=$pdiag_first_chunk_size
-  pdiag_front_end=hadar
-  pdiag_besc=on
-  pdiag_gptime=1800
-  pdiag_stime=1800
-  diag2ts_delete_time_series=on
   model_version=gcm18
 
 end_jobdefs
@@ -440,4 +357,3 @@ fout="${runid}_${range}_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$restart $jobdefs
 
 rm -f $jobdefs
-

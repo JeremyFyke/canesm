@@ -7,9 +7,16 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- year=2673; mon=01; days=JAN; obsday=JAN; year_offset="${year_offset}"; runid=ccpl03-07b02_xc40v2;
+ year="yyyy"; mon="mm"; days=JAN; obsday=JAN; year_offset="${year_offset}"; runid="runid"; crawork="crawork";
  model1="mc_${runid}_${year}_m${mon}_";
  flabel="dc_${runid}_${year}_m${mon}_";
+
+ username="username"; user="USER"; nqsprfx=''; nqsext="_${runid}";
+ dtime="3600"; gptime="3600"; stime="3600";
+ memory1="4096mb"; memory2="4096mb"; memory3="4096mb";
+
+ plunit=vic; plpfn=$flabel;
+ oldiag="diag4";
 
  resol="128_64";
  obsfile="obs_sfc_${resol}";
@@ -32,9 +39,9 @@ set -a
 
 # tracer names
 
-  it01=LWC;  it02=IWC;  it03=BCO;  it04=BCY;  it05=OCO;  
-  it06=OCY;  it07=SSA;  it08=SSC;  it09=DUA;  it10=DUC;  
-  it11=DMS;  it12=SO2;  it13=SO4;  it14=HPO;  it15=H2O;  
+  it01=LWC;  it02=IWC;  it03=BCO;  it04=BCY;  it05=OCO;
+  it06=OCY;  it07=SSA;  it08=SSC;  it09=DUA;  it10=DUC;
+  it11=DMS;  it12=SO2;  it13=SO4;  it14=HPO;  it15=H2O;
   it16=CO2;
 
 # tracer reference values (default=0 for all tracers)
@@ -51,7 +58,7 @@ set -a
   xref10=2.79e-05   #   DUC
   xref11=2.91e-10   #   DMS
   xref12=5.72e-09   #   SO2
-  xref13=1.41e-09   #   SO4 
+  xref13=1.41e-09   #   SO4
   xref14=0.0        #   HPO
   xref15=0.0        #   H2O
   xref16=0.0        #   CO2
@@ -76,16 +83,6 @@ set -a
             p46="     "; p47="     "; p48="     "; p49="     "; p50="     ";
  kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
 
- dtime="1800"; gptime="1800"; stime="1800";
- crawork=ccpl03-07b02_xc40v2_212135670;
-
- username=rsk001; plunit=vic; plpfn=$flabel;
- user=KHARIN;
- lopgm="lopgm";
-
- oldiag="diag4"; 
-
- memory1="4096mb"; memory2="4096mb"; memory3="4096mb";
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    2";
  ncx="    2"; ncy="    2";
@@ -142,7 +139,7 @@ splitfiles=on       # switch on the splitting mode.
 # #. cosp4_monthly.dk
 # # --------------------------------- Creation of cp file (from cm files)
 # #. cmstats2.dk
-# # --------------------------------- Creation of tp file (from tm files) 
+# # --------------------------------- Creation of tp file (from tm files)
 # # . tmstats.dk
 # # . velpot_trop.dk
 # # --------------------------------- cleanup

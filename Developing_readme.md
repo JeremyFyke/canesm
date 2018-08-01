@@ -85,7 +85,7 @@ There are conceptual changes in moving from the old system to version control. S
 3. **Checkout named branches**
 
     You must checkout a new branch in the super repo, and in each submodule that you plan to modify. This is now done automatically using "sbranch" and "scheckout".
-    If a branch does not exist yet, then do
+    If a branch does not exist yet, then do (**from the super-repo level**):
     
         git scheckout -b BRANCH-NAME 
 
@@ -113,15 +113,7 @@ There are conceptual changes in moving from the old system to version control. S
     note here in particular the single quotes around the double quotes. If you do not specify `-m`, you can leave custom commit messages
     for each repo modified. <br><br>
 
-5. **Push changes back to gitlab** 
-
-
-    Again, from the super-rpeo level, push using:
-    
-        git spush origin BRANCH-NAME
-<br>
-
-6. **Launch a test run from gitlab**
+5. **Launch a test run from gitlab**
 
     Lauch a test run from scratch using the modified code. To do this use your CanESM5 super repo commit obtained at the end of step 4 
     (you can use `git log` to look though recent commits, or look in the gitlab history to determine which commit you want to test).
@@ -129,14 +121,20 @@ There are conceptual changes in moving from the old system to version control. S
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
+6. **Push changes back to gitlab** 
+
+
+    Again, from the super-rpeo level, push using:
+    
+        git spush origin BRANCH-NAME
+<br>
 
 7. **Create a merge request upon completion** 
 
     On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop. 
+    <br><br>
 
-<br>
 
-<<<<<<< HEAD
 ## Deleting old branches
 
 To delete an old, no-longer used branch both locally and remotely use:
@@ -145,8 +143,6 @@ To delete an old, no-longer used branch both locally and remotely use:
     
 be sure that no-one else is using it though.    
 
-=======
->>>>>>> OZONE_OXIDANTS
 ## Merging
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
 you can use `git smerge` to help. For example, if I want to add the latest develop_canesm updates to my branch fancy-test, I would do this:
