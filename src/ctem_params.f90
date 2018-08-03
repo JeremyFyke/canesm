@@ -164,6 +164,10 @@ real, dimension(:), allocatable :: stemmassmax      !> Stem pool's max for each 
 real, dimension(:), allocatable :: rootmassmax      !> Root pool's max for each PFT estimated from model values during normal growth mode.
 real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period. 
 
+! nitrogen cycle parameters: ----------
+
+
+
 ! disturbance parameters: ------------
 
 real, dimension(2) :: bmasthrs_fire !< min. and max. vegetation biomass thresholds to initiate fire, \f$kg c/m^2\f$

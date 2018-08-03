@@ -57,10 +57,10 @@ real,dimension(ilg,ignd) :: soilw            !<soil wetness: soilw=(thliq-THLW)/
 character(8) :: pftkind
 
 !----- outputs
-real,intent(out),dimension(ilg,iccp1) :: bnfveg       !<total bnf (natural+anthropogenic) for individual pfts (g N/m2 day; m2 of green veg.) 
-real,intent(out),dimension(ilg)       :: bnf_anthrop  !<grid avg. anthropogenic bnf (g.N/m2.day)  
-real,intent(out),dimension(ilg)       :: bnf_natural  !<grid avg. natural bnf (g.N/m2.day)
-real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (natural+anthropogenic; g.N/m2.day)
+real,intent(out),dimension(ilg,iccp1) :: bnfveg       !<total bnf (natural+anthropogenic) for individual pfts (g N/m2 day; per m2 of PFT and bare area) 
+real,intent(out),dimension(ilg)       :: bnf_anthrop  !<grid avg. anthropogenic bnf (g.N/m2.day), per m2 grid cell area 
+real,intent(out),dimension(ilg)       :: bnf_natural  !<grid avg. natural bnf (g.N/m2.day), per m2 grid cell area 
+real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (natural+anthropogenic; g.N/m2.day), per m2 grid cell area 
 
 
 !----- parameters

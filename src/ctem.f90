@@ -25,8 +25,7 @@
      &                     dofire,   isand,      faregat,   wetfrac,    &
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,  Ncycle_on,  nfertil,start_fert_day,&
-     &                     end_fert_day, ndeposit,                      &
+     &                     leapnow,  Ncycle_on,  nfertil,ndeposit,      &
 !
 !    -------------- inputs used by ctem are above this line ----------
 !
@@ -331,8 +330,6 @@ real, dimension(ilg,icc), intent(inout)   :: intrmort       !<
 real, dimension(ilg,icc), intent(inout)   :: burnvegf       !< per PFT fraction burned of that PFT's area
 real, dimension(ilg), intent(inout)       :: popdin         !< population density \f$(people / km^2)\f$
 real, dimension(ilg), intent(inout)       :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
-integer ,dimension(ilg), intent(inout)    :: start_fert_day !< start day of applying fertilizer
-integer, dimension(ilg), intent(inout)    :: end_fert_day   !< end day of applying fertilizer
 real, dimension(ilg), intent(inout)       :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$ 
 real, dimension(ilg), intent(inout)       :: Cmossmas       !< moss biomass C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: litrmsmoss     !< moss litter C pool (kgC/m2)
@@ -619,7 +616,7 @@ real lyrootmassmax(ilg,icc) !< last year maximum of the rootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 
 
-write(*,*)'iday =',iday,'-----------------------'
+!write(*,*)'iday =',iday,'-----------------------'
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
@@ -2148,19 +2145,10 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-!write(*,*) 'ctem---------------in'
-!write(*,*) 'start_day= ',start_fert_day
-!write(*,*) 'end_day= ',end_fert_day
-
    call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-                    nfertil, ndeposit, start_fert_day, end_fert_day, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+                    nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
 
 endif
-
-
-!write(*,*) 'ctem---------------out'
-!write(*,*) 'start_day=',start_fert_day
-!write(*,*) 'end_day= ',end_fert_day
 
 
 !if (iday.eq.365) then

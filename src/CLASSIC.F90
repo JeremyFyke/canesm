@@ -96,8 +96,7 @@ contains
         call alloc_class_vars()
         call alloc_ctem_vars()
 
-blocks = myDomain%LandCellCount / size + 1          ! The number of processing blocks
-
+        blocks = myDomain%LandCellCount / size + 1          ! The number of processing blocks
         remainder = mod(myDomain%LandCellCount, size)       ! The number of cells for the last block
 
         do i = 1, blocks - 1                    ! Go through every block except for the last one
@@ -106,8 +105,8 @@ blocks = myDomain%LandCellCount / size + 1          ! The number of processing b
                                 myDomain%lonLocalIndex(cell),myDomain%latLocalIndex(cell)
             call main_driver(myDomain%lonLandCell(cell),myDomain%latLandCell(cell),myDomain%lonLandIndex(cell),myDomain%latLandIndex(cell),&
                              myDomain%lonLocalIndex(cell),myDomain%latLocalIndex(cell))
-         enddo
-         
+        enddo
+
         cell = (blocks - 1) * size + rank + 1   ! In the last block, process only the existing cells (NEEDS BETTER DESCRIPTION)
 
         if (rank < remainder) print*,'final in process',cell,myDomain%lonLandCell(cell),myDomain%latLandCell(cell),&
@@ -120,9 +119,9 @@ blocks = myDomain%LandCellCount / size + 1          ! The number of processing b
     !------------------
 
     subroutine initializeParallelEnvironment
-      implicit none
-      size=1
-      rank=0
+        implicit none
+        size=1
+        rank=0
 #if PARALLEL
         call MPI_INIT(ierr)
         time = MPI_WTIME()

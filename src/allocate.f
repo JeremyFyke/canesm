@@ -502,7 +502,7 @@ c
          daylngth(i)      = 24.0-(24.0/pi)*acos(term)
          daylngthmax_nh(i)= 24.0-(24.0/pi)*acos(termmax_nh)
          daylngthmax_sh(i)= 24.0-(24.0/pi)*acos(termmax_sh)
-
+         
          do 544 j = 1, icc
             if( (ailcg(i,j).gt.0.0) .and. (j.eq.2 .or. j.eq.4
      &          .or. j.eq.8)) then !for ndl-dcd,bdl-dcd-cold, and C3 grasses.

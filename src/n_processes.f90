@@ -9,7 +9,6 @@
 subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, & 
                        lfstatus, THFC, THLW, fcancmx, nfertil, ndeposit,  &
 !-------------------- inputs above this line
-                       start_fert_day, end_fert_day,  &
 !-------------------- variables updated above this line 
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
 !-------------------- outputs above this line 
@@ -63,81 +62,86 @@ real,dimension(ilg),intent(in)         :: ndeposit    !<nitrogen deposition \f$(
 real,dimension(ilg),intent(out)        :: bnf_anthrop !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
 real,dimension(ilg),intent(out)        :: bnf_natural !<grid avg. natural biological nitrogen fixation (\f$g N/m2 day\f$)
 real,dimension(ilg),intent(out)        :: bnf         !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$) 
-real,dimension(ilg,icc),intent(out)    :: bnfveg      !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
-real,dimension(ilg,iccp1), intent(out) :: nh4_mass   !<ammonium mass for each of the 9 ctem pfts + bare (\f$g N/m^2\f$) 
+real,dimension(ilg,iccp1),intent(out)  :: bnfveg      !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nh4_mass    !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$) 
 
 !----- variables updated
-integer,dimension(ilg),intent(inout)      :: start_fert_day !<start day of applying fertilizer
-integer,dimension(ilg),intent(inout)      :: end_fert_day   !<end day of applying fertilizer 
+
+!----- local variables
+integer,dimension(ilg) :: start_fert_day !<start day of applying fertilizer
+integer,dimension(ilg) :: end_fert_day   !<end day of applying fertilizer
+real,dimension(ilg)    :: nh4_mass_g     !<grid average NH4 pool, used only for checking in/out-fluxes on N to/from the pool.
+real,dimension(ilg)    :: barefrac       !<bare fraction of each grid cell
+
 
 !***************************************************************************************************************
+barefrac(:)   = 1.0
+nh4_mass_g(:) = 0.0
 
-!biological nitrogen fixation
+!--- Biological Nitrogen Fixation (BNF)
 
 call bnfix(il1,  il2,  thliqg,  zbotw, tbar, isand, iday, iyear, &
            THFC, THLW, fcancmx, bnf,   bnf_anthrop, bnf_natural, &
            bnfveg)
 
-!start and end date for applying fertilizer
+ 
 
-do 09 i = il1, il2
-  if (start_fert_day(i).eq.0) then
-     start_fert_day(i)= 365 !because of the "min" below
-  endif
-  if (daylngth(i).gt.14) then
-    start_fert_day(i) = int(min(real(iday),real(start_fert_day(i)))) !first DOY with daylength > 13h
-    end_fert_day(i)   = int(max(real(iday),real(end_fert_day(i))))   !last  DOY with daylenth > 13h
-    write(*,*)'start_fert_day = ',start_fert_day(i)
-    write(*,*)'end_fert_day = ',end_fert_day(i)
-  endif
-09 continue
+!---Updating nh4_mass for BNF, Fertilizer, and Deposition
 
-!---Updating nh4_mass for fertilizer and deposition
+do 01 j = 1, icc
+   do 02 i = il1, il2
+    pftkind = pftlist(j)
+    !---BNF
+     nh4_mass(i,j) = nh4_mass(i,j) + bnfveg(i,j) 
+     
+    !---Fertilizer 
+     start_fert_day(i)= 80
+     end_fert_day(i)  = 265
+     
+     !Non-tropical: fertilizer will be applied during spring and autumn equinoxes for > 30 degrees N/S
+     if ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. radj(i).gt.pi/6. .and. &
+                     iday.ge.start_fert_day(i) .and. iday.lt.end_fert_day(i)) then !Northern hemisphere
+      
+       nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/abs(end_fert_day(i)-start_fert_day(i))
 
-do 10 j = 1, icc
-   do 11 i = il1, il2
-       pftkind = pftlist(j)
+     elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. radj(i).lt.-pi/6. .and. &
+                     (iday.ge.end_fert_day(i) .or. iday.lt.start_fert_day(i))) then !Southern hemisphere
+       
+       nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/abs(end_fert_day(i)-start_fert_day(i))
 
-    !Non-tropical: fertilizer is applied during abs(end_fert_day(i)-start_fert_day(i))
-     if ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. start_fert_day(i).ne.365 .and. &
-                    iday.ge.start_fert_day(i) .and. iday.lt.end_fert_day(i) .and.                &
-                    (end_fert_day(i)-start_fert_day(i)).ne.0 .and. abs(radj(i)).gt.pi/6.) then
-
-       nh4_mass(i,j) = nh4_mass(i,j) + 0.5*nfertil(i)/abs(end_fert_day(i)-start_fert_day(i))
-       write(*,*)'growing season = ',(end_fert_day(i)-start_fert_day(i))
-
-    !for tropics: fertilizer is applied all year round
+     !for tropics: fertilizer is applied all year round
      elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. abs(radj(i)).le. pi/6.) then
-       nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/365.
+ 
+        nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/365.
+ 
      endif
 
+    !---Deposition
+     nh4_mass(i,j) = nh4_mass(i,j) + ndeposit(i)/365.
 
-!!!    nh4_mass(i,j) = nh4_mass(i,j) + ndeposit(i)/365.
-
-    ! just to test the outflux from nh4_mass
-!!!    nh4_mass(i,j)=nh4_mass(i,j) - nh4_mass(i,j)*(1/1000.)
+    !---just to test the outflux from nh4_mass
+!    nh4_mass(i,j)=nh4_mass(i,j) - nh4_mass(i,j)*(1/1000.)
 
 
-11 continue
-10 continue
+02 continue
+01 continue
 
 !--- Do the bare ground, too.
 !pftkind = 'bare    '
-do 12 i = il1, il2
-!!!    nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + ndeposit(i)/365.
-!!!    nh4_mass(i,iccp1) = nh4_mass(i,iccp1) - nh4_mass(i,iccp1)*(1/1000.)
-write(*,*)'nh4_mass , nfertil= ',nh4_mass(i,6)+nh4_mass(i,7),nfertil(i)
-12 continue
+do 03 i = il1, il2
+   nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + bnfveg(i,iccp1) + ndeposit(i)/365.
+   
+   do 04 j = 1, icc
+      nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
+      barefrac(i)   = barefrac(i)-fcancmx(i,j)
+04 continue
+    nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
 
 
-! if abs(lat) > 30
-!    if ddaylength >= 13 hrs and doy < June 21
-!       then start_fert_day=iday
-!    end if
-!    if ddaylength <= 13 hrs and doy > June 21
-!       then end_fert_day=iday
-!    end if
-!endif
+!write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !checking fertilizer influx
+!write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !checking bnf/deposition influx
+
+03  continue
 
 
 
