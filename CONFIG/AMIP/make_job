@@ -3,7 +3,9 @@
 . REPLACEMENT_PATH_TO_SOURCE
 
 runid=runid
-months=12
+months=12 # number of months to run in a single job submission
+#months_run=1 # number of months to run in a single execution: =1 execute for each month
+months_run=$months # number of months to run in single execution: =$months execute once for all months
 
 # A model run with post-processing on ppp
 JOBDESC="${runid}_base:m basefile_post:12m"
@@ -15,7 +17,30 @@ stop=2008
 
 year_rtdiag_start=2003 # set this to the first year of the simulation !!!
 
-debug=off
+debug=off  # =on means keep the temporary execution directory after the program finishes
+noprint=on # =on means not to save any output in ~/.queue/
+keeprs=on  # =on means to save restart files every month
+float1=on  # =on means to run AGCM in 32-bit
+parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
+
+gcmtime=6000 # AGCM run time
+
+# Check consistency of $year_rtdiag_start vs $start
+start_year=`echo $start | cut -f1 -d':'`
+if [ $year_rtdiag_start -gt $start_year ] ; then
+  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > start=$start"
+  echo "Please correct year_rtdiag_start and try again."
+  exit 1
+fi
+if [ $year_rtdiag_start -ne $start_year ] ; then
+  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start=$start !!!"
+  read -p "Do you want to continue? y/[n] " -n 1 -r
+  echo
+  if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
+    echo "Abort."
+    exit 1
+  fi
+fi
 
 # Any command line args of the form var=val will be added to the current environment.
 # These values will override that of any of the variables that are set above.
@@ -42,12 +67,13 @@ case $runmode in
              vtau_scn_mode=-185001
              lndcvrmod="01850"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_1850
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -62,14 +88,36 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
+             ;;
+  NEMO-AGCM-hist_CMIP5) # NEMO coupled with CanAM with CMIP5 time evolving forcings
+             em_aerosols=-1
+             conc_ozone=-1
+             ghg_co2=-1
+             ghg_ch4=-1
+             ghg_n2o=-1
+             ghg_cfc11=-1
+             ghg_cfc12=-1
+             vtau_scn_mode=-1
+             lndcvrmod="12345"
+             vtaufile_type=1
+	     ioztyp='"    4"'
+	     # Large forcing data files that are broken up into 1 year chunks
+	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
+	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
+	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
+	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
+	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+             # Scalar time-series input  files
+             ghg_scenario=cmip5_ghg_rcp45_v1
              ;;
   SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
              em_aerosols=-1
@@ -82,18 +130,13 @@ case $runmode in
              vtau_scn_mode=-1
              lndcvrmod="12345"
              vtaufile_type=2
+	     ioztyp='"    6"'
 	     # Large forcing data files that are broken up into 1 year chunks
 	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-<<<<<<< HEAD
-             lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1
-             vtaufile=cmip_canesm_radiation_185001-201412_v1
-
-=======
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
->>>>>>> origin/Surface_anthropogenic_emissions_in_AGCM
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -101,16 +144,21 @@ case $runmode in
      exit 1 ;;
 esac
 
-jobdefs=jobdefs_`date "+%j%H%M%S"$$`
+stamp=`date "+%j%H%M%S"$$`
+jobdefs=jobdefs_$stamp
+modljob_sfx=modljob_${TRUEHOST}_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=mc
   runid=$runid
   months=$months
-  shortermdir=off
-  masterdir=on
-  nolist=on
-  noprint=on
-  keeprs=on
+  months_run=$months_run
+  noprint=$noprint
+  keeprs=$keeprs
+  float1=$float1
+  parallel_io=$parallel_io
+  debug=$debug
+  crawork=${runid}_${modljob_sfx}
+  gcmtime=$gcmtime
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -123,15 +171,13 @@ cat >> $jobdefs << end_jobdefs
   vtau_scn_mode=$vtau_scn_mode
   lndcvrmod=$lndcvrmod
   vtaufile_type=$vtaufile_type
+  ioztyp=$ioztyp
   oz_rad_trans=$oz_rad_trans
   oz_chem_trans=$oz_chem_trans
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
   ghg_scenario=$ghg_scenario
-
-  # degug = on means keep the temporary execution directory after the program finishes
-  debug=$debug
 
   # The version of the coupler that is used. Since we are using the super-repo, which
   # has the correct version checked out, use "HEAD".
@@ -144,55 +190,37 @@ cat >> $jobdefs << end_jobdefs
   nemo_repo=
 
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
-  nemo_config=CCC_CANCPL_ORCA1_LIM   # NEMO ORCA1 physical ocean with LIM2 ice
+  nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
-  # MPI configuration changes: 2-node configuration
-  # nproc_a=2
-  # nnode_a=32
-  # phys_node=2
-  # cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-  # cmd_runp3=' '
+#   # MPI configuration changes: 2-node configuration
+#   phys_node=2
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=0
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
+#   cmd_runp3=' '
 
   # MPI configuration changes: 3-node configuration
-  # nproc_a=2
-  # nnode_a=32
-  # phys_node=3
-  # cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-  # cmd_runp2=' '
-  # cmd_runp3=' '
-
-  # Turn off OpenMP
-  # openmp=off
-  # nproc_a=1
-
-  # Use 2 OpenMP threads in the agcm
-  # nproc_a=2
-
-  # Use 32 MPI tasks
-  #  nnode_a=32
-  #  node1='(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15)'
-  #  node2='(16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31)'
-  #  node3='(32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80)'
-
-  # Use 1 NEMO tile for entire domain
-  # nemo_jpni=1
-  # nemo_jpnj=1
-  # nemo_jpnij=1
-  # nnode_o=1
-  # node3='(16,17)'
-
-  # Reset NEMO domain shape
-  # nemo_jpni=6
-  # nemo_jpnj=8
+  phys_node=3
+  nproc_a=2
+  nnode_a=32
+  nproc_o=1
+  nnode_o=0
+  nproc_c=1
+  nnode_c=1
+  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+  cmd_runp2=' '
+  cmd_runp3=' '
 
   # Remove the imprecice compiler option
   # noxlfimp=on
 
   # Initialize automatic arrays with NaNs
   # noxlfqinitauto=off
-
-  gcmtime=10800
 
   # This will set or not set the imprecise xlf compiler option for the coupler library only
   # Be sure to set xlfimp = on for production runs
@@ -257,14 +285,12 @@ cat >> $jobdefs << end_jobdefs
   # isbeg=4
   # israd=4
 
-  float1=off
-
   # Save coupler history files to DATAPATH
   save_cplhist=on
   save_cplhist_tavg=off
 
   # The name of the nemo executable to use (this must be saved on DATAPATH)
-  nemo_exec=dev_ccc_cancpl_orca1_lim.exe_f83de2ef-c747033d
+  nemo_exec=mc_pac_2651_m12_nemo.exe
 
   # nemo_from_rest is used to flag starting nemo from rest rather than a restart
   # If nemo_from_rest = on then nemo_restart must be undefined
@@ -283,41 +309,11 @@ cat >> $jobdefs << end_jobdefs
   # Save NEMO history files to DATAPATH
   nemo_save_hist=off
 
-  # Dump NEMO history files to cfs
-  nemo_dump_hist=off
-  nemo_shortermdir=off
-  nemo_masterdir=off
-
-  # Optionally delete NEMO history files from DATAPATH
-  nemo_del_hist=off
-
-  # Save NEMO restart files to DATAPATH
-  nemo_save_rs=on
-
-  # Dump NEMO restart archives to cfs
-  nemo_dump_rs=off
-
-  # Delete the previous nemo restart tar archive from DATAPATH.
-  nemo_del_rs=off
-
-  # Optionally dump/delete non-NEMO files in nemo_postlude
-  # nemo_other_hist_suffix_list='gs ss cplhist.nc'
-  # nemo_other_rs_suffix_list='rs cplrs.nc cpl_stats cplhist.nc'
-
-  # nemo_rtdiag_start_year is used in the nemo run time diagnostic file name
-  nemo_rtdiag_start_year=$year_rtdiag_start
-
   # NEMO time step in seconds
   nemo_rn_rdt=3600
 
   # remove (nemo_nn_closea = 0) or keep (nemo_nn_closea = 1) closed seas and lakes (ORCA)
   nemo_nn_closea=1
-
-  # output the initial state (nemo_nn_istate = 1) or not (nemo_nn_istate = 0)
-  # nemo_nn_istate=1
-
-  # time steps between creation of NEMO restart files (modulo referenced to 1)
-  # nemo_nn_stock=1
 
   # The number of NEMO time steps between calls to sbc and LIM2 (or CICE)
   nemo_nn_fsbc=1

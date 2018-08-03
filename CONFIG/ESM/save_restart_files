@@ -1,14 +1,29 @@
 #!/bin/sh
 set -e
 
-runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
-date_in_a=2002_m12               # input run restart date for AGCM
+MODEL_JOB=$1
 
-runid_in_c=pah-057               # this is a well established ESM run
-date_in_c=2751_m12               # input run restart date for coupler and NEMO
+if [ -z "$MODEL_JOB" ]; then
+  echo "You must define MODEL_JOB in the compile script, or pass the
+  job name as the first command line argument.
+  The job file is needed to create PARM/PARC file."
+  exit 1
+fi
 
-runid_out=canam5_tuning_j09a
-date_out=2751_m12                   # your run restart date
+runid_in_a=rsk134-2    		# this is a AMIP run using the appropriate boundary conditions
+date_in_a=3200_m01              # input run restart date for AGCM
+
+runid_in_c=rsk134-2             # this is a well established ESM run
+date_in_c=3200_m01              # input run restart date for coupler and NEMO
+
+runid_out=runid
+date_out=3200_m12                # your run restart date
+
+DATAPATH_DB1=$DATAPATH_DB
+
+# modify DATAPATH_DB to search for restart files in system-wide database on ppp
+DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
+echo $DATAPATH_DB1
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
@@ -19,13 +34,48 @@ tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-access x mc_${runid_in_a}_${date_in_a}_an         ; save x mc_${runid_out}_${date_out}_an         ; release x
-access x mc_${runid_in_a}_${date_in_a}_rs         ; rstime x y restart_year=$year_out iyear=`expr $year_out + 1`
-                                                    save y mc_${runid_out}_${date_out}_rs         ; release x y
-access x mc_${runid_in_a}_${date_in_a}_ts         ; save x mc_${runid_out}_${date_out}_ts         ; release x
-access x mc_${runid_in_c}_${date_in_c}_cplrs.tar  ; save x mc_${runid_out}_${date_out}_cplrs.tar  ; release x
-access x mc_${runid_in_c}-cmoc_${date_in_c}_nemors.tar ; save x mc_${runid_out}_${date_out}_nemors.tar ; release x
+# set a trap to remove $tmpdir on exit
+trap "cleanup" 0 1 2 3 6 15
+cleanup()
+{
+  echo "Caught Signal ... cleaning up."
+  rm -rf $tmpdir
+  echo "Done cleanup ... quitting."
+  exit 1
+}
 
-# clean up temp dir
+# extract PARM/PARC from model job
+xtrct_parmc $curdir/$MODEL_JOB
+
+# extract value of delt
+eval `grep delt parc_out`
+delt=`echo $delt | tr -d ' '`
+echo delt=$delt
+
+# save PARMC
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
+save x mc_${runid_out}_${date_out}_an
+release x
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
+rstime_float1 x y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+save y mc_${runid_out}_${date_out}_rs_nmf
+release x y
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
+save x mc_${runid_out}_${date_out}_ts_nmf
+release x
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
+save x mc_${runid_out}_${date_out}_cplrs
+release x
+
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar
+save x mc_${runid_out}_${date_out}_nemors.tar
+release x
+
 cd $curdir
-rm -rf $tmpdir

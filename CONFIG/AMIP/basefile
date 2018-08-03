@@ -7,160 +7,53 @@
  set -a
  . betapath2   # sets path for beta test version of new diagnostics package
 
+### parmsub ###
+
 #  * ........................... Parmsub Parameters ............................
 
- runid=ctest5; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=ctest5;
- RUNID=CTEST5;
- username=acrnrml; user=LAZARE; nqsprfx=''; nqsext="_${runid}";
+ runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
+ RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
 
  modver=gcm18
  gcmparm=gcmparm ; stime=900 ; memory1=1000mb
  lopgm=lopgm; oldiag=diag4;
 
- if [ 1 -eq 2 ]; then
-   #=#=#=#=# Use when the AGCM is coupled with NEMO via CanCPL
-   # NOTE: use_NEMO must be defined in the CPP_I section
-   use_nemo=on
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nemo_jpni=12
-   nemo_jpnj=9
-   nnode_o=108
-   nproc_c=1
-   nnode_c=1
- elif [ 1 -eq 1 ]; then
-   #=#=#=#=# Use when the AGCM is coupled but atm boundary conditions are read from a file
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
-   use_cancpl=on
-   nproc_a=2
-   nnode_a=32
-   nproc_o=1
-   nnode_o=0
-   nproc_c=1
-   nnode_c=1
- else
-   #=#=#=#=# Use when the AGCM is coupled with CanOM
-   # NOTE: use_NEMO must not be defined in the CPP_I section
-   use_nemo=off
-
-   nproc_a=4
-   nnode_a=16
-   nproc_o=32
-   nnode_o=1
-   nproc_c=1
-   if [ 1 -eq 1 ]; then
-     # These values of nnode_c and geometry are required to run with the new coupler
-     nnode_c=1
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16,17)}'
-
-     # use_cancpl = on means couple via CanCPL
-     # NOTE: The preprocessor token use_cancpl must be defined in the CPP_I section
-     use_cancpl=on
-
-   else
-     # These values for nnode_c and geometry are required to run with old coupler
-     nnode_c=0
-     geometry='{(0,1,2,3,4,5,6,7)(8,9,10,11,12,13,14,15)(16)}'
-
-     # use_cancpl = off means use the old coupler
-     # NOTE: The preprocessor token use_cancpl must not be defined in the CPP_I section
-     use_cancpl=off
-   fi
- fi
+ # NOTE: use_NEMO must not be defined in the CPP_I section
+ use_nemo=off
+ use_cancpl=on
 
  gcm_inpfls_extra=gcm_inpfls_extra
 
-#  * ............................ Condef Parameters ............................
-
- samerun=off
- openmp=on
- coupled=on
- parallel_io=off
- fullmodsub=on
-
- script=off
- noprint=on
- nextjob=on
-
- # Alternate path to a directory where .queue/.crawork will be found
- JHOME=''
-
- # Assign variables with the values of HOME and JHOME that have any
- # trailing slash removed, to be used in the following comparison
- jhomenoslash=`echo $JHOME|sed 's/\/$//'`
- homenoslash=`echo $HOME|sed 's/\/$//'`
- # If JHOME is set and not equal to HOME then JHOME is in use
- if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-   # Allow optional reset of DATAPATH/RUNPATH
-   JHOME_DATA=''
-   DATAPATH=${JHOME_DATA:=$DATAPATH}
-   RUNPATH=${JHOME_DATA:=$RUNPATH}
- fi
-
-#  * ............................. Deck Definition .............................
-
-# NOTE: Changes to multisub.cdk are required to pass nnode_c and nproc_c
-#       to gcmjcl from gcmsub
-
- . gcmsub.dk
-
-cat > Model_Input <<'end_of_data'
-
-### gcmparm ###
-
-### parmsub ###
-
- . betapath2  # sets path for beta test version of new diagnostics package
-
-  # Alternate path to a directory where .queue/.crawork will be found
-  JHOME=''
-  DATAPATH="$RUNPATH";
-
-  # Assign variables with the values of HOME and JHOME that have any
-  # trailing slash removed, to be used in the following comparison
-  jhomenoslash=`echo $JHOME|sed 's/\/$//'`
-  homenoslash=`echo $HOME|sed 's/\/$//'`
-  # If JHOME is set and not equal to HOME then JHOME is in use
-  if [ -n "$JHOME" -a x"$jhomenoslash" != x"$homenoslash" ]; then
-    # Allow optional reset of DATAPATH/RUNPATH
-    JHOME_DATA=''
-    DATAPATH=${JHOME_DATA:=$DATAPATH}
-    RUNPATH=${JHOME_DATA:=$RUNPATH}
-  fi
-
-#  * ........................... Parmsub Parameters ...........................
-
- runid=job000; uxxx=mc; prefix="${uxxx}_${runid}"; crawork=${runid}_job;
- RUNID=`echo "${runid}"|tr '[a-z]' '[A-Z]'`;
- username="acrnxxx"; user="XXX"; nqsprfx=''; nqsext="_${runid}";
-
  year="yyyy"; mon="mm"; year_restart="yyyy"; mon_restart="mm";
- months=1; kfinal="0000000000";
+ months=1; months_run=1;kfinal="0000000000";
  model=${prefix}_${year}_m${mon}_;
  start=${prefix}_${year_restart}_m${mon_restart}_;
  job="$runid"; run="${RUNID}_${year}_M${mon}";
+
+ username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="";
 
  initime=3601;  initmem="25000mb";
  gcmtime=18000; gcmmem="15000mb";
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
-#  # 2-node configuration (AGCM: 2 nodes, CPL - 1 node shared with AGCM)
-#  phys_node=2
-#  cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#  cmd_runp3=''
-
- # 3-node configuration (AGCM: 3 nodes, CPL - 1 node shared with AGCM)
+ # 3-node configuration (CanAM: 3 nodes, CanCPL - 1 node shared with AGCM)
  phys_node=3
+ nproc_a=2
+ nnode_a=32
+ nproc_o=1
+ nnode_o=0
+ nproc_c=1
+ nnode_c=1
  cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
  cmd_runp2=' '
  cmd_runp3=' '
 
- lopgm=lopgm;
+ # Number of MPI tasks
+ nnodex=33
+ # Number of physical nodes to map the job to
+ phys_nodex=$phys_node
+
  isoc="    1"; ires="    1";
  ifdiff="    0"; isen="    1";
 
@@ -186,12 +79,11 @@ cat > Model_Input <<'end_of_data'
  # Residual climatology
  resid=pa_gcm17_mix18_64bit_2004m01_2008m12_res;
 
-#/ Set variable here again so it is usable in gcmjcl.dk
- coupler_specified_bc_file=td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
-# coupler_specified_bc_file=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64;
-# coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
-# coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
-# coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
+# AMIP BC files - make sure it is consistent with coupler_specified_bc_file CPP flag below!
+ coupler_specified_bc_file=coupler_specified_bc_file;
+ coupler_specified_bc_file_sicn=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_sicn;
+ coupler_specified_bc_file_gt=td_pcmdi-amip-1-1-3-v1_187001-201706_gp_128_64_gt;
+ coupler_specified_bc_file_sic=td_orap5-piomas-v1_187001-201706_gp_128_64_sic;
 
  pakgcm=pakgcm9
 
@@ -216,7 +108,7 @@ cat > Model_Input <<'end_of_data'
  oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64
 
  ssti=ssti_amip2_360_180
- oxi=iphoxlp_cmam-961v
+ oxi=iphoxlp_cmam-961v_128_64
  mtnfile=opt_phis_t63
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
@@ -236,7 +128,7 @@ cat > Model_Input <<'end_of_data'
 # llchem is the name of the non-transient aerosol emissions forcing data.
 # llchem=ipemi_cl_128_64;
 # llchem=ipemi_cl_128_64_duemi_orilai;
-  llchem=ipemi_cl_128_64_duemi_orilai_l10;
+  llchem=ipemi_cl_128_64_duemi_orilai_l10_suz0;
 
 # lltrans is the name of the transient aerosol emissions forcing data.
 # CMIP6
@@ -328,7 +220,7 @@ cat > Model_Input <<'end_of_data'
  # with data on pressure levels
  #   - for example, cmip_canesm_radiation_185001-201412_v1
  # NOTE: The value of vtaufile_type and vtaufile must be consistent or the run will crash
- 
+
  vtaufile_type=2
 
  # Transient volcanic aerosol optical depths from Sato et al (4 lat bands, monthly)
@@ -364,7 +256,8 @@ cat > Model_Input <<'end_of_data'
  initpool="-1000"; lndcvrmod="12345"; lndcvr_offset="00000";
 
  ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";
- lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
+# lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
+ lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016";
 
  # T63 iron mask
  ironmask="uwl_t63_ironmask_256x192l40_10_levels_only"
@@ -508,11 +401,10 @@ couplermod="00000";
  flux2="mc_t63_zero2_flux_year";
 
 #target="uva_128_64_river_parameters_v6";
-# target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"; 
+# target="uva_river_parameters_128_64_aug_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_nov_2016_for_cmip6_canesm_runs"
 # target="uva_river_parameters_128_64_dec_2016_for_cmip6_canesm_runs"
-# target="uva_river_parameters_128_64_feb_2017_for_cmip6_canesm_runs_with_caspian_no_inland_lakes"
-  target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
+ target="uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian";
  lakes="gcm3.5_128x64_v5_lake_parameters_v2";
 
 # cgcm_source="/users/tor/acrn/src/source/lsocn/CanESM4.3_cmip6_start";
@@ -524,6 +416,7 @@ couplermod="00000";
 # To turn carbon on/off def/undef biogeochem and coupler_ctem
 # NOTE ######################################################
 
+cat >&2 <<end_of_cpp_i
 ##CPP_I_START
 
 cpp1   ---- Various model run-time parameters converted from update
@@ -570,7 +463,7 @@ cpp1   ---- Set the saving of results for aerosol optical calculations.
 #      define aodpth
 
 cpp1   ---- Set the saving of diagnostics for updated dust emission scheme.
-#undef xtradust
+#      define xtradust
 
 #if defined xtradust || defined aodpth
 cpp1 ---- Include extra chemical diagnostic code in AGCM for consistency
@@ -642,7 +535,7 @@ cpp1   ---- Set the saving of results for extra PLA output.
 #undef x09
 
 #undef timers
-#undef parallel_io
+#define parallel_io
 
 cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96v5
@@ -759,7 +652,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#      define coupler_specified_bc_file td_pcmdi-amip-1-1-1-inf9_187001-201606_gp_128_64
+#      define coupler_specified_bc_file coupler_specified_bc_file
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -800,7 +693,11 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 #undef use_NEMO
 
+cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
+#define use_canam_32bit
+
 ##CPP_I_END
+end_of_cpp_i
 
 # -----------------------------------------------------------
 
@@ -1070,30 +967,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
 #  * ...................... End Critical Parameters ...........................
 
-### condef ###
-
- parc_check=off
- float1=off
- initsp=off
- myrssti=off
- openmp=on
- slab=off
- flake=off
- coupled=on
- noprint=on
- nolist=off
- acctcom=on
- xmu=off
- pakjob=off
- debug=off
- noxlfimp=off
- noxlfqinitauto=on
- nextjob=on
- f90mod=on
- plaforce=off
- shortermdir=on
- masterdir=off
- keeprs=off
+###
 
  # --- CanCPL coupler related parameters ---
  use_cancpl=$use_cancpl
@@ -1184,6 +1058,10 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  # nemo_carbon = on  means include PISCES
  nemo_carbon=off
 
+ # nemo_trc = off means no passive tracers
+ # nemo_trc = on  means include passive tracers (TOP).
+ nemo_trc=off
+
  # nemo_cmoc = off means use PISCES
  # nemo_cmoc = on means use CMOC
  nemo_cmoc=off
@@ -1213,7 +1091,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
  nemo_runoff_core_monthly=''
 
  nemo_1y_suffix_list=''
- nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W'
+ nemo_1m_suffix_list='icemod grid_T grid_U grid_V grid_W diad_T ptrc_T'
  nemo_1d_suffix_list=''
  nemo_5d_suffix_list=''
  nemo_3h_suffix_list='xxx'
@@ -1272,7 +1150,7 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
  # nn_fsbc is the number of NEMO time steps between each call to the surface
  # boundary condition routines (including the sea ice model)
- nemo_nn_fsbc=24
+ nemo_nn_fsbc=3
 
  # nemo_nn_msh  determines if NEMO will create (=1) a mesh file or not (=0)
  nemo_nn_msh=1
@@ -1290,65 +1168,39 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
   run_stop_month=NotSet
 
 
-### update script ###
+ gcm_inpfls_extra=gcm_inpfls_extra
 
-%c gcmjcl
+### condef ###
 
-### update model ###
+#  * ............................ Condef Parameters ............................
 
-%c duparm1_mod
-%c cnevdt_mod
-%c cnparm_mod
-%c cnparmb_mod
-%c cnparmt_mod
-%c coadat_mod
-%c compar_mod
-%c fpdef_mod
-%c mbnds_mod
-%c rdmod_mod
-%c scparm_mod
-%c sdcode_mod
-%c sdemi_mod
-%c sdparm_mod
-%c sdphys_mod
-%c sdpio_mod
-%c sdtblf_mod
-%c sdtmp_mod
-%c solvar2
-%c msizes
-%c psizes_19
-%c ghgts2_defs
-%c aerosol_defs
-%c ozone_defs
-%c phys_parm_defs
-%c cosp5
-%c rad_force2
+ nextjob=on
+ samerun=off
+ parc_check=off
+ float1=on
+ initsp=off
+ myrssti=off
+ openmp=on
+ slab=off
+ flake=off
+ coupled=on
+ parallel_io=on # on, write model output in separate files for each task
+ noprint=on
+ nolist=off
+ acctcom=on
+ xmu=off
+ pakjob=off
+ debug=off
+ noxlfimp=off
+ noxlfqinitauto=on
+ f90mod=on
+ plaforce=off
+ keeprs=off
 
-%c gcm18
-%c core18p
-%c core15di
-%c physici
-%c rstarth
-%c dyncal4d
-%c sfcproc2
-%c spec_fwd_xfer2
-%c spec_bwd_xfer2
-%c wrap_gather
-%c trinfo10
-%c init_aerosol_scenario
-%c init_ghg_scenario2
-%c init_ozone_scenario
-%c init_phys_parm
-%c interp_ghg_scenario2
-%c restart_ctem
-%c ctem_mpi_putfld
-%c mpi_getcpl2
-%c mpi_putggb2
+###
 
-### update sub ###
+#  * ............................. Deck Definition .............................
 
-end_of_data
-
- . endjcl.cdk
+. gcmrun.dk
 
 #end_of_job
