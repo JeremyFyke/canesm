@@ -150,6 +150,10 @@ dump_hist_file_suffix_list="gs ss rs_nmf${months_rs} an${months_rs} ab${months_r
                             cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
                             1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_rs}"
 
+# Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
+nemo_hist_file_suffix_list="grid_T grid_U grid_V grid_W icemod ptrc_T diad_T"
+nemo_hist_file_freq_list="1m 1m 1m 1m 1m 1m 1m"
+
 # Append CMIP6 related suffixes
 if [ ${nemo_ar6_diag} = on ] ; then
 
@@ -161,9 +165,8 @@ if [ ${nemo_ar6_diag} = on ] ; then
 
    dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_t_trd.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm}"
 
-   # Nemo history file suffix and frequency lists for rebuild. Must be the same lengths. I.E. repeat filenames for multiple freq.
-   nemo_hist_file_suffix_list='grid_T grid_T_ar6 grid_T_trd grid_U grid_U_ar6 grid_V grid_V_ar6 grid_W grid_W_ar6 icemod ptrc_T diad_T grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr'
-   nemo_hist_file_freq_list='1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d'
+   nemo_hist_file_suffix_list="${nemo_hist_file_suffix_list} grid_T_ar6 grid_T_trd grid_U_ar6 grid_V_ar6 grid_W_ar6 grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr"
+   nemo_hist_file_freq_list="${nemo_hist_file_freq_list} 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d"
 
 fi
 
@@ -328,6 +331,7 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
+  nemo_ar6_diag=${nemo_ar6_diag}
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
