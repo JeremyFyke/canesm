@@ -582,7 +582,7 @@ cpp1   ----       "specified_co2" restart!!!!!!!!!!!!!!!
 
 cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
-#undef specified_co2
+#      define specified_co2
 
 cpp1   ---- Flag for using decoupled radiation (ie GHG constant) in full
 cpp1   ---- carbon cycle model
