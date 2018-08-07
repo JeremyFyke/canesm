@@ -77,6 +77,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
+             emis_co2_file=zero_emissions
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -98,6 +99,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -140,6 +142,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -180,6 +183,7 @@ cat >> $jobdefs << end_jobdefs
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
+  emis_co2_file=$emis_co2_file
   ghg_scenario=$ghg_scenario
 
   # The version of the coupler that is used. Since we are using the super-repo, which
