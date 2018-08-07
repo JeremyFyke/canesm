@@ -17,7 +17,7 @@ runid_in_c=qbt-034             # this is a well established ESM run
 date_in_c=3650_m01              # input run restart date for coupler and NEMO
 
 runid_out=runid
-date_out=3200_m12                # your run restart date
+date_out=3650_m12                # your run restart date
 
 DATAPATH_DB1=$DATAPATH_DB
 
