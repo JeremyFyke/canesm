@@ -74,7 +74,7 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=
 save x mc_${runid_out}_${date_out}_cplrs
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
 save x mc_${runid_out}_${date_out}_nemors.tar
 release x
 
