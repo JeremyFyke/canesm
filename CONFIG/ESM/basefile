@@ -249,7 +249,7 @@
 
  ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";
 # lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
- lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016";
+ lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017";
 
  # T63 iron mask
  ironmask="uwl_t63_ironmask_256x192l40_10_levels_only"
@@ -616,12 +616,6 @@ cpp1   ----       "conc_ozone" as noted in the comments in that section.
 cpp1   ---- Include transient_ozone_concentrations model specific code in AGCM
 #      define transient_ozone_concentrations
 #endif
-
-cpp1   ---- Select whether specified aerosol loading or not ***through coupler***
-#undef coupler_aerosols
-
-cpp1   ---- Select greenhouse gas code for coupler
-#undef coupler_ghg
 
 #      define cfc11_effective
 #ifdef cfc11_effective
