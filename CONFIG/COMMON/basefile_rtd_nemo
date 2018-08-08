@@ -92,7 +92,7 @@ cat > Execute_Script <<'end_of_script'
       access grid_u $rtd_hist2 na #|| bail "NEMO rdt cannot access $rtd_hist2"
       access grid_v $rtd_hist3 na #|| bail "NEMO rdt cannot access $rtd_hist3"
       access grid_w $rtd_hist4 na #|| bail "NEMO rdt cannot access $rtd_hist4"
-      access orca_mesh_mask $rtd_hist5
+      access orca_mesh_mask $rtd_hist5 na
 
       # Create run time diagnostics for physical ocean variables
       $physical_rtd_exe ${year} ${mon}
