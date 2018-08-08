@@ -161,7 +161,7 @@ if [ ${nemo_ar6_diag} = on ] ; then
 
    mdeleteBE_suffix_list="${mdeleteBE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
 
-   mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
+   mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6.nc 1m_grid_t_trd.nc 1m_grid_u_ar6.nc 1m_grid_v_ar6.nc 1m_grid_w_ar6.nc 1m_scalar_ar6.nc 1d_grid_t_ar6.nc 1d_grid_u_ar6.nc 1d_grid_v_ar6.nc 1d_icemod.nc 1d_diaptr.nc"
 
    dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_t_trd.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm}"
 
