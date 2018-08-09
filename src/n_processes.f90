@@ -138,15 +138,20 @@ do 03 i = il1, il2
     nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
 
 
-!write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !checking fertilizer influx
-!write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !checking bnf/deposition influx
+!write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !to check fertilizer influx
+!write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !to check bnf/deposition influx
 
 03  continue
 
 
 
+!--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
+!call volatil(il1,  il2,  thliqg,  zbotw, tbar, isand, iday, iyear, &
+!           THFC, THLW, fcancmx, bnf,   bnf_anthrop, bnf_natural, &
+!           bnfveg)
+    
 
-
+    
 
 
 !if (iday.eq.365) then

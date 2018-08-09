@@ -22,7 +22,7 @@ subroutine bnfix(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, 
 ! 08 May 2018: A. Asaadi   
 
 
-use ctem_params, only : ilg,ignd,icc,pftlist,iccp1
+use ctem_params, only : ilg,ignd,icc,pftlist,iccp1,bnfdpth,alpha_a,alpha_n
 
 implicit none
 
@@ -61,12 +61,6 @@ real,intent(out),dimension(ilg,iccp1) :: bnfveg       !<total bnf (natural+anthr
 real,intent(out),dimension(ilg)       :: bnf_anthrop  !<grid avg. anthropogenic bnf (g.N/m2.day), per m2 grid cell area 
 real,intent(out),dimension(ilg)       :: bnf_natural  !<grid avg. natural bnf (g.N/m2.day), per m2 grid cell area 
 real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (natural+anthropogenic; g.N/m2.day), per m2 grid cell area 
-
-
-!----- parameters
-real, parameter :: bnfdpth = 0.2       !<max possible depth (m) for biological nitrogen fixation
-real, parameter :: alpha_a = 2.934E-2  !3.159E-2  !<coeff. used in anthropogenic bnf; alpha_a is relative to 25 C
-real, parameter :: alpha_n = 4.685E-3  !5.044E-3  !<coeff. used in natural bnf; alpha_n is relative to 25 C
 
 !----- 
 

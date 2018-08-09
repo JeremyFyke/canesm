@@ -165,7 +165,9 @@ real, dimension(:), allocatable :: rootmassmax      !> Root pool's max for each 
 real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period. 
 
 ! nitrogen cycle parameters: ----------
-
+real, parameter :: bnfdpth = 0.2       !<maximum depth (m) of occurance for the biological nitrogen fixation (BNF)
+real, parameter :: alpha_a = 2.934E-2  !<coeff. for anthropogenic BNF
+real, parameter :: alpha_n = 4.685E-3  !<coeff. for natural BNF
 
 
 ! disturbance parameters: ------------
