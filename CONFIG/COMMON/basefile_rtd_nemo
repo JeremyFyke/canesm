@@ -119,14 +119,14 @@ cat > Execute_Script <<'end_of_script'
       [ -s ptrc_t ] && [ -s diad_t ] && $nemo_carbon_rtd_exe ${year} ${mon}
 
       # Clean up
-#       release grid_t 
-#       release grid_u
-#       release grid_v
-#       release grid_w
-#       release icemod
-#       release ptrc_t
-#       release diad_t
-#       release orca_mesh_mask
+      release grid_t 
+      release grid_u
+      release grid_v
+      release grid_w
+      release icemod
+      release ptrc_t
+      release diad_t
+      release orca_mesh_mask
 
    done
    # month loop end   
