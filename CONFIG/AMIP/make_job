@@ -2,28 +2,11 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-runid=runid
-months=12 # number of months to run in a single job submission
-#months_run=1 # number of months to run in a single execution: =1 execute for each month
-months_run=$months # number of months to run in single execution: =$months execute once for all months
+# Source the config file
+. canesm.cfg
 
 # A model run with post-processing on ppp
-JOBDESC="${runid}_base:m basefile_post:12m"
-
-# Also set ncount below if you want to stop on a given day of the month
-# and you are using the old coupler/NCOM based ocean
-start=2003
-stop=2008
-
-year_rtdiag_start=2003 # set this to the first year of the simulation !!!
-
-debug=off  # =on means keep the temporary execution directory after the program finishes
-noprint=on # =on means not to save any output in ~/.queue/
-keeprs=on  # =on means to save restart files every month
-float1=on  # =on means to run AGCM in 32-bit
-parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
-
-gcmtime=6000 # AGCM run time
+JOBDESC="basefile_pah-7001:m basefile_post:12m"
 
 # Check consistency of $year_rtdiag_start vs $start
 start_year=`echo $start | cut -f1 -d':'`
@@ -54,7 +37,7 @@ for arg in "$@"; do
   esac
 done
 
-runmode=SPBC-AGCM
+
 case $runmode in
   NEMO-AGCM-pi) # NEMO coupled with CanAM with forcings fixed at year 1850
              em_aerosols=-185001
@@ -74,6 +57,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
+             emis_co2_file=zero_emissions
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -95,6 +79,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -137,6 +122,7 @@ case $runmode in
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
 	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
              ;;
@@ -177,6 +163,7 @@ cat >> $jobdefs << end_jobdefs
   lltrans=$lltrans
   vtaufile=$vtaufile
   lndcvr=$lndcvr
+  emis_co2_file=$emis_co2_file
   ghg_scenario=$ghg_scenario
 
   # The version of the coupler that is used. Since we are using the super-repo, which
@@ -192,29 +179,85 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
-#   # MPI configuration changes: 2-node configuration
-#   phys_node=2
+#   # MPI configuration changes: 5-node configuration - 2 AGCM/Coupler + 3 NEMO
+#   phys_node=5
 #   nproc_a=2
 #   nnode_a=32
 #   nproc_o=1
-#   nnode_o=0
+#   nnode_o=108
 #   nproc_c=1
 #   nnode_c=1
 #   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#   cmd_runp3=' '
+#   cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
+#   # NEMO domain shape
+#   nemo_jpni=12
+#   nemo_jpnj=9
+#   nemo_jpnij=108
 
-  # MPI configuration changes: 3-node configuration
-  phys_node=3
+#   # MPI configuration changes: 6-node configuration - 3 AGCM/Coupler + 3 NEMO
+#   phys_node=6
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=108
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+#   cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
+#   cmd_runp3=' '
+#   # NEMO domain shape
+#   nemo_jpni=12
+#   nemo_jpnj=9
+#   nemo_jpnij=108
+
+  # MPI configuration changes: 7-node configuration - 3 AGCM/Coupler + 4 NEMO
+  phys_node=7
   nproc_a=2
   nnode_a=32
   nproc_o=1
-  nnode_o=0
+  nnode_o=144
   nproc_c=1
   nnode_c=1
   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-  cmd_runp2=' '
+  cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./nemo.exe '
   cmd_runp3=' '
+  # NEMO domain shape
+  nemo_jpni=12
+  nemo_jpnj=12
+  nemo_jpnij=144
+
+#   # MPI configuration changes: 8-node configuration - 3 AGCM/Coupler + 5 NEMO
+#   phys_node=8
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=180
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+#   cmd_runp2=': -n 180 -N 36 -d 1 -cc none ./nemo.exe '
+#   cmd_runp3=' '
+#   # NEMO domain shape
+#   nemo_jpni=15
+#   nemo_jpnj=12
+#   nemo_jpnij=180
+
+#   # MPI configuration changes: 9-node configuration - 3 AGCM/Coupler + 6 NEMO
+#   phys_node=9
+#   nproc_a=2
+#   nnode_a=32
+#   nproc_o=1
+#   nnode_o=216
+#   nproc_c=1
+#   nnode_c=1
+#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
+#   cmd_runp2=': -n 216 -N 36 -d 1 -cc none ./nemo.exe '
+#   cmd_runp3=' '
+#   # NEMO domain shape
+#   nemo_jpni=18
+#   nemo_jpnj=12
+#   nemo_jpnij=216
 
   # Remove the imprecice compiler option
   # noxlfimp=on
@@ -251,19 +294,17 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.true.
+  couple_serial=.false.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  # specified_bc_year_offset=2002
-  specified_bc_year_offset=1
+  # specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
-  # offset_year=2002
-  offset_year=1
+  # offset_year=1
 
   # year_rtdiag_start is used in the AGCM run time diagnostic file name
   year_rtdiag_start=$year_rtdiag_start
@@ -307,7 +348,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_rebuild_rsin=off
 
   # Save NEMO history files to DATAPATH
-  nemo_save_hist=off
+  nemo_save_hist=on
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600

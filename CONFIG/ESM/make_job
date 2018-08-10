@@ -2,31 +2,11 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
-runid=runid
-months=12 # number of months to run in a single job submission
-#months_run=1 # number of months to run in a single execution: =1 execute for each month
-months_run=$months # number of months to run in single execution: =$months execute once for all months
+# Source the config file
+. canesm.cfg
 
 # A model run with post-processing on ppp
-JOBDESC="${runid}_base:m basefile_post:12m"
-
-# Also set ncount below if you want to stop on a given day of the month
-# and you are using the old coupler/NCOM based ocean
-start=3686
-stop=3700
-
-year_rtdiag_start=3686 # set this to the first year of the simulation !!!
-
-debug=off  # =on means keep the temporary execution directory after the program finishes
-noprint=on # =on means not to save any output in ~/.queue/
-keeprs=on  # =on means to save restart files every month
-float1=on  # =on means to run AGCM in 32-bit
-parallel_io=on  # =on means to use parallel I/O for AGCM model files. Set #define parallel_io CPP flag in basefile!
-
-gcmtime=7200 # AGCM run time
-
-# nemo_from_rest is used to flag starting nemo from rest rather than a restart
-nemo_from_rest=off
+JOBDESC="basefile_pah-7001:m basefile_post:12m"
 
 # Check consistency of $year_rtdiag_start vs $start
 start_year=`echo $start | cut -f1 -d':'`
@@ -57,7 +37,7 @@ for arg in "$@"; do
   esac
 done
 
-runmode=NEMO-AGCM-pi
+
 case $runmode in
   NEMO-AGCM-pi) # NEMO coupled with CanAM with forcings fixed at year 1850
              em_aerosols=-185001

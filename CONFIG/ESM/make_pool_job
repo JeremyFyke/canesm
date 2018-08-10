@@ -3,11 +3,14 @@
 # cccjob template for a diagnostics only job string on PPP2
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# Source the config file
+
+. canesm.cfg
+
 # Change any or all of the following as required
 
-# Define the history file name prefix (uxxx) and the runid
+# Define the history file name prefix (uxxx)
 uxxx=mc
-runid=runid
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -15,84 +18,8 @@ runid=runid
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2004
-stop=2008
-
-# with_rtd = 1 means include creation of AGCM run-time diagnostic
-# with_rtd = anything else means do not include AGCM run-time diagnostic
-with_rtd=0
-year_rtdiag_start=2003 # set this to the first year of the simulation !!!
-xtrachem=on
-
-# with_diag = 1 means include creation of AGCM diagnostic
-# with_diag = anything else means do not include AGCM diagnostic
-with_diag=0
-
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=60
-
-# with_gethist = 1 means get history files from backend
-# with_gethist = anything else means do not get history files
-with_gethist=0
-
-# with_delhistBE = 1 means delete history files from backend
-# with_delhistBE = anything else means do not delete history files from backend
-with_delhistBE=0
-
-# with_gcmpak = 1 means repack history files
-# with_gcmpak = anything else means do not repack history files
-with_gcmpak=0
-
-# with_rtd_cpl = 1 means include creation of Coupler RTD
-# with_rtd = anything else means do not include Coupler RTD
-with_rtd_cpl=0
-coupler_rtd_exe=cpl_rtd_v-473b09dc-parallel_ppp.exe
-
-# with_rbld_nemo=1 means to rebuild the nemo tiles
-with_rbld_nemo=0
-
-# with_rtd_nemo = 1 means include creation of NEMO RTD
-# with_rtd = anything else means do not include NEMO RTD
-with_rtd_nemo=0
-nemo_physical_rtd_exe=nemo_physical_rtd_v-cf2456f_ppp.exe
-nemo_ice_rtd_exe=nemo_ice_rtd_v-cf2456f_ppp.exe
-nemo_carbon_rtd_exe=nemo_carbon-cmoc_rtd_v03c_ppp.exe
-
-# with_time_series = 1 means include creation of time series files
-# with_time_series = anything else means do not include time series
-with_time_series=0
-
-# with_pool = 1 means include pooling of diagnostic files
-# with_pool = anything else means do not include pooling
-with_pool=1
-
-# with_dump_parallel = 1 means activate parallel dumping files after AGCM diagnostic on frontend
-# with_dump_parallel = anything else means serial dumping within the same diagnostic string
-with_dump_parallel=0
-
-# with_dump_hist = 1 means dump files specified in dump_file_suffix_list to tape
-# with_dump_hist =  anything else mean no dumping
-with_dump_hist=0
-
-# with_delhistFE = 1 means delete history files after AGCM diagnostic on frontend
-# with_delhistFE = anything else means do not delete history files on frontend
-with_delhistFE=0
-
-# with_dump_diag=1 means dump files specified in dump_file_suffix_list to tape
-# with_dump_diag=0 mean no dumping
-with_dump_diag=0
-
-# with_deldiag = 1 means delete history files after AGCM diagnostic on frontend
-# with_deldiag = anything else means do not delete history files on frontend
-with_deldiag=0
-
-# months=1 would normally be used here ...but it can be reset if required for special cases
-months=1
-
-# number of months to run in a single execution:
-# months_run_gcm=1 execute GCM for each month
-# months_run_gcm=12 execute GCM once for all 12 months
-months_run_gcm=12
+start=3201
+stop=3201
 
 # months for GCM and restart files 
 if [ $months_run_gcm -eq 1 ] ; then
@@ -114,6 +41,9 @@ elif [ $months_run_gcm -eq 12 ] ; then
   months_gcm="+1"
   months_rs="+12"
 fi
+
+# Months for which to execute NEMO RTD
+nemo_rtd_mons=`echo $months_gcm | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
 
 # frequency for GCMPAK
 months_pack="-${months_run_gcm}m"
@@ -357,6 +287,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
   coupler_rtd_exe=$coupler_rtd_exe
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
+  nemo_rtd_mons=$nemo_rtd_mons
 
   # Pooling/time series realted variables
   diag_uxxx=d$ch2
@@ -613,7 +544,7 @@ else
 fi
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $DUMPPOST"
+JOBDESC="$POOLING"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
