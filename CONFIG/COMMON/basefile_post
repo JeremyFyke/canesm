@@ -38,25 +38,32 @@ cat $finp | sed \
  -e "s/crawork\=.\+/crawork\=${runid}_diagjob/" \
 > $fout
 
-# create diagnostic string to be run on front end
+# create diag string to be run on front end
 chmod +x $fout
 ./$fout
 
 # the resulting diag job is saved in
 fdiag="${runid}_${year}m01_${year}m12_diag_job"
 
-echo "runid", $runid
-# submit diagnostic job to FE
+# checks if the job is being updated
+ntrymax=10
+for n in `seq 1 1 $ntrymax` ; do
+  if [ -f "$HOME/.queue/.crawork/.${runid}_diagjob_string_updtng" ] ; then
+    sleep 5
+  else
+    break
+  fi
+  if [ $n -eq $ntrymax ] ; then
+    abort='abort'
+    exit 1
+  fi
+done
+# submit diag job to FE
 if [ -s "$HOME/.queue/.crawork/${runid}_diagjob_string" ] ; then
   cat $fdiag >> $HOME/.queue/.crawork/${runid}_diagjob_string
 else
   dest=`echo $CMCFEDEST | cut -f2 -d'-'`
-  # check if host is avialble
-  if ping -c 1 -W 1 "$dest" ; then
-    rsub mdest=$dest $fdiag
-  else    
-    cp $fdiag $HOME/.queue/.crawork/${runid}_diagjob_string
-  fi
+  rsub mdest=$dest $fdiag
 fi
 
 # move jobs to post_jobs subdirectory

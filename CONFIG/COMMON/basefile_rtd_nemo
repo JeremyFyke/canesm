@@ -73,9 +73,6 @@ cat > Execute_Script <<'end_of_script'
   [ -s "$carbon_rtd_exe" ] || access $carbon_rtd_exe $carbon_rtd_exe
 
   ######## Compute the diagnostics #######
-    # File containing grid information
-    orca_grid_info=nemo3.4.1_orca1_mesh_mask_ngr.nc
-    [ -s orca_mesh_mask ] || access orca_mesh_mask $orca_grid_info 
 
     # Invoke the nemo run time diagnostics
 
@@ -89,10 +86,13 @@ cat > Execute_Script <<'end_of_script'
       rtd_hist2="mc_${runid}_${year}_m${mon}_1m_grid_u.nc"
       rtd_hist3="mc_${runid}_${year}_m${mon}_1m_grid_v.nc"
       rtd_hist4="mc_${runid}_${year}_m${mon}_1m_grid_w.nc"
+      rtd_hist5="mc_${runid}_${year}_m${mon}_mesh_mask.nc"
+
       access grid_t $rtd_hist1 na #|| bail "NEMO rdt cannot access $rtd_hist1"
       access grid_u $rtd_hist2 na #|| bail "NEMO rdt cannot access $rtd_hist2"
       access grid_v $rtd_hist3 na #|| bail "NEMO rdt cannot access $rtd_hist3"
       access grid_w $rtd_hist4 na #|| bail "NEMO rdt cannot access $rtd_hist4"
+      access orca_mesh_mask $rtd_hist5 na
 
       # Create run time diagnostics for physical ocean variables
       $physical_rtd_exe ${year} ${mon}
@@ -122,6 +122,7 @@ cat > Execute_Script <<'end_of_script'
       release icemod
       release ptrc_t
       release diad_t
+      release orca_mesh_mask
 
    done
    # month loop end   
