@@ -306,7 +306,6 @@
 #ex     ntld   = number of land  tiles in CLASS
 #ex     ntlk   = number of lake  tiles in CLASS
 #ex     ntwt   = number of water tiles in CLASS
-#ex     iflm   = integer switch to control fractional land mask (iflm=1 -> on)
 #
 #       nnode_a is defined before gcmsub at the top of this script
 #
@@ -405,7 +404,7 @@ couplermod="00000";
 #  * ............... CPP_I include file definition ....................
 
 # NOTE ######################################################
-# To turn carbon on/off def/undef biogeochem and coupler_ctem
+# To turn carbon on/off def/undef biogeochem and agcm_ctem
 # NOTE ######################################################
 
 cat >&2 <<end_of_cpp_i
@@ -559,7 +558,7 @@ cpp1   ---- Check to see if either of the above options are set to run in
 cpp1   ---- carbon cycle mode. If so, set the "carbon" flag
 
 #undef carbon
-#if defined biogeochem || defined coupler_ctem || defined agcm_ctem
+#if defined biogeochem || defined agcm_ctem
 cpp1   ---- Include carbon model specific code in AGCM
 #      define carbon
 
@@ -704,7 +703,7 @@ end_of_cpp_i
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
-  ntld="    1";   ntlk="    3";   ntwt="    2";   iflm="    1";
+  ntld="    1";   ntlk="    3";   ntwt="    2";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
   g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
