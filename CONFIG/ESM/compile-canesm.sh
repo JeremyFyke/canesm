@@ -62,6 +62,7 @@ wait
 rm -f build_agcm build_coupler
 ln -s $CCRNSRC/build/agcm/build    build_agcm
 ln -s $CCRNSRC/build/coupler/build build_coupler
+ln -s $CCRNSRC/build/nemo build_nemo
 
 echo "Compiling ALL - DONE!"
 
