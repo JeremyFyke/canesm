@@ -56,7 +56,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
 	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_1850
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
              emis_co2_file=zero_emissions
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
@@ -78,7 +78,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
              emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
@@ -121,7 +121,7 @@ case $runmode in
 	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
 	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
 	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016_\$year
+	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
              emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
              # Scalar time-series input  files
              ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
@@ -179,85 +179,29 @@ cat >> $jobdefs << end_jobdefs
   # nemo_config identifies a particular configuration (e.g. CCC_CANCPL_ORCA1_LIM_CMOC)
   nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC   # NEMO ORCA1 physical ocean with LIM2 ice
 
-#   # MPI configuration changes: 5-node configuration - 2 AGCM/Coupler + 3 NEMO
-#   phys_node=5
+#   # MPI configuration changes: 2-node configuration
+#   phys_node=2
 #   nproc_a=2
 #   nnode_a=32
 #   nproc_o=1
-#   nnode_o=108
+#   nnode_o=0
 #   nproc_c=1
 #   nnode_c=1
 #   cmd_runp1='PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
 #   cmd_runp2=': -n 17 -N 17 -S 9 -d 2 -j 1 -cc depth env OMP_NUM_THREADS=2 ./gcmcpl_script '
-#   cmd_runp3=': -n 108 -N 36 -d 1 -cc none ./nemo.exe'
-#   # NEMO domain shape
-#   nemo_jpni=12
-#   nemo_jpnj=9
-#   nemo_jpnij=108
-
-#   # MPI configuration changes: 6-node configuration - 3 AGCM/Coupler + 3 NEMO
-#   phys_node=6
-#   nproc_a=2
-#   nnode_a=32
-#   nproc_o=1
-#   nnode_o=108
-#   nproc_c=1
-#   nnode_c=1
-#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-#   cmd_runp2=': -n 108 -N 36 -d 1 -cc none ./nemo.exe '
 #   cmd_runp3=' '
-#   # NEMO domain shape
-#   nemo_jpni=12
-#   nemo_jpnj=9
-#   nemo_jpnij=108
 
-  # MPI configuration changes: 7-node configuration - 3 AGCM/Coupler + 4 NEMO
-  phys_node=7
+  # MPI configuration changes: 3-node configuration
+  phys_node=3
   nproc_a=2
   nnode_a=32
   nproc_o=1
-  nnode_o=144
+  nnode_o=0
   nproc_c=1
   nnode_c=1
   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-  cmd_runp2=': -n 144 -N 36 -d 1 -cc none ./nemo.exe '
+  cmd_runp2=' '
   cmd_runp3=' '
-  # NEMO domain shape
-  nemo_jpni=12
-  nemo_jpnj=12
-  nemo_jpnij=144
-
-#   # MPI configuration changes: 8-node configuration - 3 AGCM/Coupler + 5 NEMO
-#   phys_node=8
-#   nproc_a=2
-#   nnode_a=32
-#   nproc_o=1
-#   nnode_o=180
-#   nproc_c=1
-#   nnode_c=1
-#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-#   cmd_runp2=': -n 180 -N 36 -d 1 -cc none ./nemo.exe '
-#   cmd_runp3=' '
-#   # NEMO domain shape
-#   nemo_jpni=15
-#   nemo_jpnj=12
-#   nemo_jpnij=180
-
-#   # MPI configuration changes: 9-node configuration - 3 AGCM/Coupler + 6 NEMO
-#   phys_node=9
-#   nproc_a=2
-#   nnode_a=32
-#   nproc_o=1
-#   nnode_o=216
-#   nproc_c=1
-#   nnode_c=1
-#   cmd_runp1='PMI_NO_FORK=1 aprun -n 33 -N 11 -d 3 -j 1 -cc depth env OMP_NUM_THREADS=3 ./gcmcpl_script '
-#   cmd_runp2=': -n 216 -N 36 -d 1 -cc none ./nemo.exe '
-#   cmd_runp3=' '
-#   # NEMO domain shape
-#   nemo_jpni=18
-#   nemo_jpnj=12
-#   nemo_jpnij=216
 
   # Remove the imprecice compiler option
   # noxlfimp=on
@@ -348,7 +292,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_rebuild_rsin=off
 
   # Save NEMO history files to DATAPATH
-  nemo_save_hist=on
+  nemo_save_hist=off
 
   # NEMO time step in seconds
   nemo_rn_rdt=3600

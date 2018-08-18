@@ -32,8 +32,8 @@
 
  username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="";
 
- initime=3601;  initmem="25000mb";
- gcmtime=18000; gcmmem="15000mb";
+ initime=1801;  initmem="15000mb";
+ gcmtime=10800; gcmmem="15000mb";
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
