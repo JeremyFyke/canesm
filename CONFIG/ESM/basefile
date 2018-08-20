@@ -257,7 +257,7 @@
 
  ctem_an="uvalsml_t63_ctem_an_file_with_wetlands";
 # lndcvr="uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64";
- lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_dec_2016";
+ lndcvr="uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017";
 
  # T63 iron mask
  ironmask="uwl_t63_ironmask_256x192l40_10_levels_only"
