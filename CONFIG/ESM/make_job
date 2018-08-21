@@ -6,7 +6,7 @@
 . canesm.cfg
 
 # A model run with post-processing on ppp
-JOBDESC="${runid}_base:m basefile_post:12m"
+JOBDESC="${runid}_base:m canesm_post:12m"
 
 # Check consistency of $year_rtdiag_start vs $start
 start_year=`echo $start | cut -f1 -d':'`
