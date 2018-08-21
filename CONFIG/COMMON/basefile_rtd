@@ -14,7 +14,8 @@ set -a
  nextjob=on
  noprint=on
  keep_old_rtdiag=off
- xtrachem=on
+ rtd_xtrachem=on
+ rtd_ssvars=off
 
 #  * ............................. Deck Definition .............................
 

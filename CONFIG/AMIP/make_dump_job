@@ -202,7 +202,8 @@ cat >> $jobdefs << end_jobdefs
   runid=$runid
   months=$months
   months_run_gcm=$months_run_gcm
-  xtrachem=$xtrachem
+  rtd_xtrachem=$rtd_xtrachem
+  rtd_ssvars=$rtd_ssvars
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
@@ -230,8 +231,7 @@ cat >> $jobdefs << end_jobdefs
   #       the coupler history files (suffix cplhist.nc) on the front end as well
   xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                       otm${months_gcm} ts_nmf${months_rs} \
-                      cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                      1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
+                      cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}"
 
   # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp_delete_files=off
@@ -243,24 +243,21 @@ cat >> $jobdefs << end_jobdefs
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list='gcm inv par rs rs_nmf an ab \
                          otm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t mesh_mask nemors nemors.tar'
+                         cplhist.nc cplrs cplrs.tar cpl.exe'
   mdeleteBE_bexfer=on # =on to delete files on backend
   mdeleteBE_leave_last_mon=on # keep the last month on disk
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
   mdeleteFE_suffix_list='gs ss rs rs_nmf an ab \
                          tm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar'
+                         cplhist.nc cplrs cplrs.tar cpl.exe'
   mdeleteFE_bexfer=off # =off to delete files on frontend
   mdeleteFE_leave_last_mon=off # delete full year
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_hist_file_suffix_list='gs ss rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                               tm ts_nmf${months_rs} \
-                              cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                              1m_grid_t.nc${months_gcm} 1m_grid_u.nc${months_gcm} 1m_grid_v.nc${months_gcm} 1m_grid_w.nc${months_gcm} 1m_icemod.nc${months_gcm} 1m_ptrc_t.nc${months_gcm} 1m_diad_t.nc${months_gcm} mesh_mask.nc${months_gcm} nemors.tar${months_rs}'
+                              cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}'
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_diag_file_suffix_list='gp xp tp'
