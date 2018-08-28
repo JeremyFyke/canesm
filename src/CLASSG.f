@@ -14,44 +14,43 @@ C!
      6                  HGTDGAT,ACVDGAT,ACIDGAT,TSFSGAT,WSNOGAT,
      7                  THPGAT, THRGAT, THMGAT, BIGAT,  PSISGAT,
      8                  GRKSGAT,THRAGAT,HCPSGAT,TCSGAT, IGDRGAT,
-     9                   THFCGAT,THLWGAT,PSIWGAT,DLZWGAT,ZBTWGAT,
-     A                   VMODGAT,ZSNLGAT,ZPLGGAT,ZPLSGAT,TACGAT, 
-     B                   QACGAT, DRNGAT, XSLPGAT,GRKFGAT,WFSFGAT,
-     C                   WFCIGAT,ALGWVGAT,ALGWNGAT,ALGDVGAT,
-     D                   ALGDNGAT,ASVDGAT,ASIDGAT,AGVDGAT,
-     E                   AGIDGAT,ISNDGAT,RADJGAT,ZBLDGAT,Z0ORGAT,       
-     F                   ZRFMGAT,ZRFHGAT,ZDMGAT, ZDHGAT, FSVHGAT,       
-     G                   FSIHGAT,FSDBGAT,FSFBGAT,FSSBGAT,CSZGAT,        
-     H                   FSGGAT, FLGGAT, FDLGAT, ULGAT,  VLGAT,         
-     I                   TAGAT,  QAGAT,  PRESGAT,PREGAT, PADRGAT,       
-     J                   VPDGAT, TADPGAT,RHOAGAT,RPCPGAT,TRPCGAT,       
-     K                   SPCPGAT,TSPCGAT,RHSIGAT,FCLOGAT,DLONGAT,       
-     L                   GGEOGAT,GUSTGAT,REFGAT, BCSNGAT,DEPBGAT,       
-     M                   ILMOS,JLMOS,
-     N                   NML,NL,NT,NM,ILG,IG,IC,ICP1,NBS,               
-     O                   TBARROT,THLQROT,THICROT,TPNDROT,ZPNDROT,       
-     P                   TBASROT,ALBSROT,TSNOROT,RHOSROT,SNOROT,        
-     Q                   TCANROT,RCANROT,SCANROT,GROROT, CMAIROT,       
-     R                   FCANROT,LNZ0ROT,ALVCROT,ALICROT,PAMXROT,       
-     S                   PAMNROT,CMASROT,ROOTROT,RSMNROT,QA50ROT,       
-     T                   VPDAROT,VPDBROT,PSGAROT,PSGBROT,PAIDROT,       
-     U                   HGTDROT,ACVDROT,ACIDROT,TSFSROT,WSNOROT,       
-     V                   THPROT, THRROT, THMROT, BIROT,  PSISROT,       
-     W                   GRKSROT,THRAROT,HCPSROT,TCSROT, IGDRROT,       
-     X                   THFCROT,THLWROT,PSIWROT,DLZWROT,ZBTWROT,
-     Y                   VMODL,  ZSNLROT,ZPLGROT,ZPLSROT,TACROT, 
-     Z                   QACROT, DRNROT, XSLPROT,GRKFROT,WFSFROT,
-     +                   WFCIROT,ALGWVROT,ALGWNROT,ALGDVROT,
-     +                   ALGDNROT,ASVDROT,ASIDROT,AGVDROT,    
-     +                   AGIDROT,ISNDROT,RADJ   ,ZBLDROW,Z0ORROW,       
+     9                  THFCGAT,THLWGAT,PSIWGAT,DLZWGAT,ZBTWGAT,
+     A                  VMODGAT,ZSNLGAT,ZPLGGAT,ZPLSGAT,TACGAT, 
+     B                  QACGAT, DRNGAT, XSLPGAT,GRKFGAT,WFSFGAT,
+     C                  WFCIGAT,ALGWVGAT,ALGWNGAT,ALGDVGAT,
+     D                  ALGDNGAT,ASVDGAT,ASIDGAT,AGVDGAT,
+     E                  AGIDGAT,ISNDGAT,RADJGAT,ZBLDGAT,Z0ORGAT,       
+     F                  ZRFMGAT,ZRFHGAT,ZDMGAT, ZDHGAT, FSVHGAT,       
+     G                  FSIHGAT,FSDBGAT,FSFBGAT,FSSBGAT,CSZGAT,        
+     H                  FSGGAT, FLGGAT, FDLGAT, ULGAT,  VLGAT,         
+     I                  TAGAT,  QAGAT,  PRESGAT,PREGAT, PADRGAT,       
+     J                  VPDGAT, TADPGAT,RHOAGAT,RPCPGAT,TRPCGAT,       
+     K                  SPCPGAT,TSPCGAT,RHSIGAT,FCLOGAT,DLONGAT,       
+     L                  GGEOGAT,GUSTGAT,REFGAT, BCSNGAT,DEPBGAT,
+     M                  ILMOS,JLMOS,
+     N                  NML,NL,NT,NM,ILG,IG,IC,ICP1,NBS,               
+     O                  TBARROT,THLQROT,THICROT,TPNDROT,ZPNDROT,       
+     P                  TBASROT,ALBSROT,TSNOROT,RHOSROT,SNOROT,        
+     Q                  TCANROT,RCANROT,SCANROT,GROROT, CMAIROT,       
+     R                  FCANROT,LNZ0ROT,ALVCROT,ALICROT,PAMXROT,       
+     S                  PAMNROT,CMASROT,ROOTROT,RSMNROT,QA50ROT,       
+     T                  VPDAROT,VPDBROT,PSGAROT,PSGBROT,PAIDROT,       
+     U                  HGTDROT,ACVDROT,ACIDROT,TSFSROT,WSNOROT,       
+     V                  THPROT, THRROT, THMROT, BIROT,  PSISROT,       
+     W                  GRKSROT,THRAROT,HCPSROT,TCSROT, IGDRROT,       
+     X                  THFCROT,THLWROT,PSIWROT,DLZWROT,ZBTWROT,
+     Y                  VMODL,  ZSNLROT,ZPLGROT,ZPLSROT,TACROT, 
+     Z                  QACROT, DRNROT, XSLPROT,GRKFROT,WFSFROT,
+     +                  WFCIROT,ALGWVROT,ALGWNROT,ALGDVROT,
+     +                  ALGDNROT,ASVDROT,ASIDROT,AGVDROT,    
+     +                  AGIDROT,ISNDROT,RADJ   ,ZBLDROW,Z0ORROW,       
      +                  ZRFMROW,ZRFHROW,ZDMROW, ZDHROW, FSVHROW,
-     +                   FSIHROW,FSDBROL,FSFBROL,FSSBROL,CSZROW,        
-     +                   FSGROL, FLGROL, FDLROL, ULROW,  VLROW,         
+     +                  FSIHROW,FSDBROL,FSFBROL,FSSBROL,CSZROW,        
+     +                  FSGROL, FLGROL, FDLROL, ULROW,  VLROW,         
      +                  TAROW,  QAROW,  PRESROW,PREROW, PADRROW,
      +                  VPDROW, TADPROW,RHOAROW,RPCPROW,TRPCROW,
      +                  SPCPROW,TSPCROW,RHSIROW,FCLOROW,DLONROW,
      +                  GGEOROW,GUSTROL,REFROT, BCSNROT,DEPBROW)
-
 C                                                                       
 C     * DEC 23/16 - M.LAZARE.  PROMOTE DIMENSIONS OF WSNOROT,ASVDROT,
 C     *                        ASIDROT TO NLAT,NMOS (FOR LAKE MODEL)
@@ -114,7 +113,7 @@ C
                                 !!under vegetation \f$[m^3 m^{-3}]\f$
       REAL TPNDROT(NL,NT)   !<Temperature of ponded water [K]    
       REAL ZPNDROT(NL,NT)   !<Depth of ponded water on surface [m]
-      REAL TBASROT(NL,NT)   !<Temperature of bedrock in third soil layer [K]
+      REAL TBASROT(NL,NT)       !<Temperature of bedrock in third soil layer [K]
       REAL ALBSROT(NL,NM)   !<Snow albedo [ ]
       REAL TSNOROT(NL,NM)   !<Snowpack temperature [K]
       REAL RHOSROT(NL,NM)   !<Density of snow \f$[kg m^{-3}]\f$
@@ -419,7 +418,7 @@ C----------------------------------------------------------------------
           GUSTGAT(K)=GUSTROL(ILMOS(K))                                  
           RADJGAT(K)=RADJ   (ILMOS(K))
           VMODGAT(K)=VMODL  (ILMOS(K))
-          DEPBGAT(K)=DEPBROW(ILMOS(K))                                  
+          DEPBGAT(K)=DEPBROW(ILMOS(K))
   100 CONTINUE
 C
       DO 250 L=1,IG

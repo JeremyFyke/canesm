@@ -207,7 +207,8 @@ contains
         real, pointer, dimension(:) :: GTBS    !<
         real, pointer, dimension(:) :: SFCUBS  !<
         real, pointer, dimension(:) :: SFCVBS  !<
-        real, pointer, dimension(:) :: USTARBS !<
+        real, pointer, dimension(:) :: USTARBS    !<Friction velocity for CCCma black carbon scheme  \f$[m s^{-1} ]\f$
+        real, pointer, dimension(:) :: USTARBS_GA !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
         real, pointer, dimension(:) :: TCSNOW  !<
         real, pointer, dimension(:) :: GSNOW   !<
         real, pointer, dimension(:) :: ALIRGAT !<Diagnosed total near-infrared albedo of land surface [ ]
@@ -984,8 +985,8 @@ contains
         real, pointer, dimension(:,:,:) :: ailcgsrow
         real, pointer, dimension(:,:,:) :: fcancsrow
         real, pointer, dimension(:,:,:) :: fcancrow
-        real, pointer, dimension(:,:) :: co2concrow
-        real, pointer, dimension(:,:) :: ch4concrow
+        real, pointer, dimension(:,:)   :: co2concrow
+        real, pointer, dimension(:,:)   :: ch4concrow
         real, pointer, dimension(:,:,:) :: co2i1cgrow
         real, pointer, dimension(:,:,:) :: co2i1csrow
         real, pointer, dimension(:,:,:) :: co2i2cgrow
@@ -996,7 +997,7 @@ contains
         real, pointer, dimension(:,:,:) :: rmlcgvegrow
         real, pointer, dimension(:,:,:) :: slairow
         real, pointer, dimension(:,:,:) :: ailcbrow
-        real, pointer, dimension(:,:) :: canresrow
+        real, pointer, dimension(:,:)   :: canresrow
         real, pointer, dimension(:,:,:) :: flhrlossrow
 
         real, pointer, dimension(:,:,:) :: grwtheffrow
@@ -1009,12 +1010,12 @@ contains
         real, pointer, dimension(:,:,:) :: lystemmassmaxrow
         real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
         real, pointer, dimension(:,:,:) :: tymaxlairow
-        real, pointer, dimension(:,:) :: vgbiomasrow
-        real, pointer, dimension(:,:) :: vgbiomasnsrow
-        real, pointer, dimension(:,:) :: vgbiomassrow
+        real, pointer, dimension(:,:)   :: vgbiomasrow
+        real, pointer, dimension(:,:)   :: vgbiomasnsrow
+        real, pointer, dimension(:,:)   :: vgbiomassrow
 
-        real, pointer, dimension(:,:) :: gavgltmsrow
-        real, pointer, dimension(:,:) :: gavgscmsrow
+        real, pointer, dimension(:,:)   :: gavgltmsrow
+        real, pointer, dimension(:,:)   :: gavgscmsrow
         real, pointer, dimension(:,:,:) :: stmhrlosrow
         real, pointer, dimension(:,:,:,:) :: rmatcrow
         real, pointer, dimension(:,:,:,:) :: rmatctemrow
@@ -1041,6 +1042,7 @@ contains
         real, pointer, dimension(:,:,:) :: burnvegfrow
         real, pointer, dimension(:,:,:) :: smfuncvegrow
         real, pointer, dimension(:,:)   :: popdinrow
+        real, pointer, dimension(:,:)   :: soilPHrow
         real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: btermrow
@@ -1056,8 +1058,8 @@ contains
         real, pointer, dimension(:,:,:) :: cmasvegcrow
         real, pointer, dimension(:,:,:) :: veghghtrow
         real, pointer, dimension(:,:,:) :: rootdpthrow
-        real, pointer, dimension(:,:) :: rmlrow
-        real, pointer, dimension(:,:) :: rmsrow
+        real, pointer, dimension(:,:)   :: rmlrow
+        real, pointer, dimension(:,:)   :: rmsrow
         real, pointer, dimension(:,:,:) :: tltrleafrow
         real, pointer, dimension(:,:,:) :: tltrstemrow
         real, pointer, dimension(:,:,:) :: tltrrootrow
@@ -1068,15 +1070,15 @@ contains
         real, pointer, dimension(:,:,:) :: afrrootrow
         real, pointer, dimension(:,:,:) :: wtstatusrow
         real, pointer, dimension(:,:,:) :: ltstatusrow
-        real, pointer, dimension(:,:) :: rmrrow
+        real, pointer, dimension(:,:)   :: rmrrow
 
         real, pointer, dimension(:,:,:) :: slopefracrow
-        real, pointer, dimension(:,:) :: ch4wet1row
-        real, pointer, dimension(:,:) :: ch4wet2row
-        real, pointer, dimension(:,:) :: wetfdynrow
-        real, pointer, dimension(:,:) :: ch4dyn1row
-        real, pointer, dimension(:,:) :: ch4dyn2row
-        real, pointer, dimension(:,:) :: ch4soillsrow
+        real, pointer, dimension(:,:)   :: ch4wet1row
+        real, pointer, dimension(:,:)   :: ch4wet2row
+        real, pointer, dimension(:,:)   :: wetfdynrow
+        real, pointer, dimension(:,:)   :: ch4dyn1row
+        real, pointer, dimension(:,:)   :: ch4dyn2row
+        real, pointer, dimension(:,:)   :: ch4soillsrow
 
         real, pointer, dimension(:,:) :: peatdeprow
         real, pointer, dimension(:,:) :: lucemcomrow
@@ -1128,6 +1130,7 @@ contains
         real, pointer, dimension(:,:,:) :: alirctmrow
         real, pointer, dimension(:,:)   :: cfluxcgrow
         real, pointer, dimension(:,:)   :: cfluxcsrow
+        real, pointer, dimension(:,:)   :: CFLUX_GArow
         real, pointer, dimension(:,:)   :: dstcemls3row
         real, pointer, dimension(:,:,:) :: anvegrow
         real, pointer, dimension(:,:,:) :: rmlvegrow
@@ -1233,6 +1236,7 @@ contains
         real, pointer, dimension(:,:) :: burnvegfgat
         real, pointer, dimension(:,:) :: smfuncveggat
         real, pointer, dimension(:)   :: popdingat
+        real, pointer, dimension(:)   :: soilPHgat
         real, pointer, dimension(:)   :: nfertilgat
         real, pointer, dimension(:)   :: ndepositgat
         real, pointer, dimension(:,:) :: btermgat
@@ -1320,6 +1324,7 @@ contains
         real, pointer, dimension(:,:) :: alirctmgat
         real, pointer, dimension(:)   :: cfluxcggat
         real, pointer, dimension(:)   :: cfluxcsgat
+        real, pointer, dimension(:)   :: CFLUX_GAgat
         real, pointer, dimension(:)   :: dstcemls3gat
         real, pointer, dimension(:,:) :: anveggat
         real, pointer, dimension(:,:) :: rmlveggat
@@ -1422,7 +1427,9 @@ contains
         real, pointer, dimension(:,:) :: ancgvgac_t
         real, pointer, dimension(:,:) :: rmlcsvga_t
         real, pointer, dimension(:,:) :: rmlcgvga_t
-
+        real, pointer, dimension(:)   :: CFLUX_GAacc_t
+        real, pointer, dimension(:)   :: USTARBS_GAacc_t
+        
         !     -----------------------
         !     Grid-averaged variables (denoted with an ending of "_g")
 
@@ -1686,6 +1693,7 @@ contains
         SFCUBS   => class_gat%SFCUBS
         SFCVBS   => class_gat%SFCVBS
         USTARBS  => class_gat%USTARBS
+        USTARBS_GA => class_gat%USTARBS_GA
         TCSNOW   => class_gat%TCSNOW
         GSNOW    => class_gat%GSNOW
         ALIRGAT  => class_gat%ALIRGAT
@@ -1921,7 +1929,7 @@ contains
         TRSNOWG  => class_gat%TRSNOWG
         TSFSGAT  => class_gat%TSFSGAT
         ITCTGAT  => class_gat%ITCTGAT
-
+        
 !         ALIRACC => class_rot%ALIRACC
 !         ALVSACC => class_rot%ALVSACC
 !         EVAPACC => class_rot%EVAPACC
@@ -2302,7 +2310,7 @@ contains
         co2i1csrow        => vrot%co2i1cs
         co2i2cgrow        => vrot%co2i2cg
         co2i2csrow        => vrot%co2i2cs
-        ancsvegrow        => vrot%ancsveg
+        ancsvegrow        => vrot%ancsveg   
         ancgvegrow        => vrot%ancgveg
         rmlcsvegrow       => vrot%rmlcsveg
         rmlcgvegrow       => vrot%rmlcgveg
@@ -2352,6 +2360,7 @@ contains
         burnvegfrow       => vrot%burnvegf
         smfuncvegrow      => vrot%smfuncveg
         popdinrow         => vrot%popdin
+        soilPHrow         => vrot%soilPH
         nfertilrow        => vrot%nfertil
         ndepositrow       => vrot%ndeposit
         btermrow          => vrot%bterm
@@ -2432,6 +2441,7 @@ contains
         alirctmrow        => vrot%alirctm
         cfluxcgrow        => vrot%cfluxcg
         cfluxcsrow        => vrot%cfluxcs
+        CFLUX_GArow       => vrot%CFLUX_GA
         dstcemls3row      => vrot%dstcemls3
         anvegrow          => vrot%anveg
         rmlvegrow         => vrot%rmlveg
@@ -2449,16 +2459,16 @@ contains
         annsrplsrow       => vrot%annsrpls
         annpcprow         => vrot%annpcp
         dry_season_lengthrow => vrot%dry_season_length
-        ipeatlandrow     => vrot%ipeatland
-        anmossrow        => vrot%anmoss
-        rmlmossrow       => vrot%rmlmoss
-        gppmossrow       => vrot%gppmoss
-        nppmossrow       => vrot%nppmoss
-        armossrow        => vrot%armoss
-        litrmsmossrow    => vrot%litrmsmoss
-        Cmossmasrow      => vrot%Cmossmas
-        dmossrow         => vrot%dmoss
-        pddrow           => vrot%pdd
+        ipeatlandrow      => vrot%ipeatland
+        anmossrow         => vrot%anmoss
+        rmlmossrow        => vrot%rmlmoss
+        gppmossrow        => vrot%gppmoss
+        nppmossrow        => vrot%nppmoss
+        armossrow         => vrot%armoss
+        litrmsmossrow     => vrot%litrmsmoss
+        Cmossmasrow       => vrot%Cmossmas
+        dmossrow          => vrot%dmoss
+        pddrow            => vrot%pdd
 
         bnfrow            => vrot%bnf
         bnf_anthroprow    => vrot%bnf_anthrop
@@ -2566,6 +2576,7 @@ contains
         burnfracgat       => vgat%burnfrac
         burnvegfgat       => vgat%burnvegf
         popdingat         => vgat%popdin
+        soilPHgat         => vgat%soilPH
         nfertilgat        => vgat%nfertil
         ndepositgat       => vgat%ndeposit
         smfuncveggat      => vgat%smfuncveg
@@ -2647,6 +2658,8 @@ contains
         alirctmgat        => vgat%alirctm
         cfluxcggat        => vgat%cfluxcg
         cfluxcsgat        => vgat%cfluxcs
+        CFLUX_GAgat       => vgat%CFLUX_GA
+        USTARBS_GA        => vgat%USTARBS_GA
         dstcemls3gat      => vgat%dstcemls3
         anveggat          => vgat%anveg
         rmlveggat         => vgat%rmlveg
@@ -2810,7 +2823,9 @@ contains
         anmossac_t        => ctem_tile%anmossac_t
         rmlmossac_t       => ctem_tile%rmlmossac_t
         gppmossac_t       => ctem_tile%gppmossac_t
-
+        CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+        USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+        
         !    =================================================================================
 
         !> NLTEST and NMTEST are the number of grid cells and the number of mosaic tiles per grid cell for this test run, respectively.
@@ -2863,6 +2878,7 @@ contains
         if (ctem_on) then
             call getInput('CO2') ! CO2 atmospheric concentration
             call getInput('CH4') ! CH4 atmospheric concentration
+            
             if (dofire) call getInput('POPD',longitude,latitude) ! Population density
             if (dofire) call getInput('LGHT',longitude,latitude) ! Cloud-to-ground lightning frequency
             if (transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) call getInput('OBSWETF',longitude,latitude) ! Observed wetland distribution
@@ -2870,6 +2886,7 @@ contains
 
             !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
             !! and assign the CLASS PFTs as they are not read in when ctem_on.
+
             call initializeLandCover
 
             if (Ncycle_on) then  !> Read in the inputs for a run with Nitrogen cycle component turned on
@@ -2901,16 +2918,16 @@ contains
 !
 !                 TPNDROT(I,M)=TPNDROT(I,M)+TFREZ
 !                 TBASROT(I,M)=TBARROT(I,M,IGND)
-                CMAIROT(I,M)=0.
-                WSNOROT(I,M)=0.
-                ZSNLROT(I,M)=0.10
-                TSFSROT(I,M,1)=TFREZ
-                TSFSROT(I,M,2)=TFREZ
+                CMAIROT(I,M)  = 0.
+                WSNOROT(I,M)  = 0.
+                ZSNLROT(I,M)  = 0.10
+                TSFSROT(I,M,1)= TFREZ
+                TSFSROT(I,M,2)= TFREZ
 
-                TSFSROT(I,M,3)=TBARROT(I,M,1)
-                TSFSROT(I,M,4)=TBARROT(I,M,1)
-                TACROT (I,M)=TCANROT(I,M)
-                QACROT (I,M)=0.5E-2
+                TSFSROT(I,M,3)= TBARROT(I,M,1)
+                TSFSROT(I,M,4)= TBARROT(I,M,1)
+                TACROT (I,M)  = TCANROT(I,M)
+                QACROT (I,M)  = 0.5E-2
 
                 DO 75 K=1,6
                     DO 75 L=1,50
@@ -3168,7 +3185,7 @@ contains
                   TAROW,  QAROW,  PRESROW,PREROW, PADRROW,&
                   VPDROW, TADPROW,RHOAROW,RPCPROW,TRPCROW,&
                   SPCPROW,TSPCROW,RHSIROW,FCLOROW,DLONROW,&
-                  GGEOROW,GUSTROL,REFROT, BCSNROT,DEPBROW )
+                  GGEOROW,GUSTROL,REFROT, BCSNROT,DEPBROW)
 
             !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF CLASSG
             !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -3196,7 +3213,9 @@ contains
                     ailcgsgat,   fcancsgat,   fcancgat,     rmatctemgat,   &
                     co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat,    &
                     co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat,    &
-                    cfluxcsgat,  ancsveggat,  ancgveggat,   rmlcsveggat,   &
+                    cfluxcsgat,                                            & 
+                    ancsveggat,   ancgveggat,    &
+                    rmlcsveggat,                                           &
                     rmlcgveggat, canresgat,   sdepgat,      ch4concgat,    &
                     sandgat,     claygat,     orgmgat,                     &
                     anveggat,    rmlveggat,   tbaraccgat_t,prbfrhucgat,    &
@@ -3241,7 +3260,8 @@ contains
                     anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
-                    bnf_naturalgat, nfertilgat, ndepositgat, nh4_massgat,    &
+                    bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,      &
+                    nh4_massgat,                                             &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3249,7 +3269,9 @@ contains
                     ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,     &
                     co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,      &
                     co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,      &
-                    cfluxcsrow,  ancsvegrow,  ancgvegrow,   rmlcsvegrow,     &
+                    cfluxcsrow,                                              & 
+                    ancsvegrow,   ancgvegrow,      &
+                    rmlcsvegrow,                                             &
                     rmlcgvegrow, canresrow,   SDEPROT,      ch4concrow,      &
                     SANDROT,     CLAYROT,     ORGMROT,                       &
                     anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucrow,     &
@@ -3294,7 +3316,8 @@ contains
                     anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
-                    bnf_naturalrow, nfertilrow, ndepositrow, nh4_massrow)
+                    bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,      &
+                    nh4_massrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3348,42 +3371,43 @@ contains
 
             !> CLASST calls the subroutines associated with the surface energy balance calculations
 
-            CALL CLASST     (TBARC,  TBARG,  TBARCS, TBARGS, THLIQC, THLIQG,&
-                    THICEC, THICEG, HCPC,   HCPG,   TCTOPC, TCBOTC, TCTOPG, TCBOTG,&
-                    GZEROC, GZEROG, GZROCS, GZROGS, G12C,   G12G,   G12CS,  G12GS,&
-                    G23C,   G23G,   G23CS,  G23GS,  QFREZC, QFREZG, QMELTC, QMELTG,&
-                    EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS, TCANO,  TCANS,&
-                    RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP,  CHCAPS, TPONDC, TPONDG,&
-                    TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS,&
-                    ITCTGAT,CDHGAT, CDMGAT, HFSGAT, TFXGAT, QEVPGAT,QFSGAT,&
-                    PETGAT, GAGAT,  EFGAT,  GTGAT,  QGGAT,&
-                    SFCTGAT,SFCUGAT,SFCVGAT,SFCQGAT,SFRHGAT,&
-                    GTBS,   SFCUBS, SFCVBS, USTARBS,&
-                    FSGVGAT,FSGSGAT,FSGGGAT,FLGVGAT,FLGSGAT,FLGGGAT,&
+            CALL CLASST     (TBARC,  TBARG,  TBARCS, TBARGS, THLIQC, THLIQG,        &
+                    THICEC, THICEG, HCPC,   HCPG,   TCTOPC, TCBOTC, TCTOPG, TCBOTG, &
+                    GZEROC, GZEROG, GZROCS, GZROGS, G12C,   G12G,   G12CS,  G12GS,  &
+                    G23C,   G23G,   G23CS,  G23GS,  QFREZC, QFREZG, QMELTC, QMELTG, &
+                    EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS, TCANO,  TCANS,  &
+                    RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP,  CHCAPS, TPONDC, TPONDG, &
+                    TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
+                    ITCTGAT,CDHGAT, CDMGAT, HFSGAT, TFXGAT, QEVPGAT,QFSGAT,         &
+                    PETGAT, GAGAT,  EFGAT,  GTGAT,  QGGAT,                          &
+                    SFCTGAT,SFCUGAT,SFCVGAT,SFCQGAT,SFRHGAT,                        &
+                    GTBS,   SFCUBS, SFCVBS, USTARBS,USTARBS_GA,                     &
+                    FSGVGAT,FSGSGAT,FSGGGAT,FLGVGAT,FLGSGAT,FLGGGAT,                &
                     HFSCGAT,HFSSGAT,HFSGGAT,HEVCGAT,HEVSGAT,HEVGGAT,HMFCGAT,HMFNGAT,&
                     HTCCGAT,HTCSGAT,HTCGAT, QFCFGAT,QFCLGAT,DRGAT,wtableGAT,ILMOGAT,&
-                    UEGAT,  HBLGAT, TACGAT, QACGAT, ZRFMGAT,ZRFHGAT,ZDMGAT, ZDHGAT,&
-                    VPDGAT, TADPGAT,RHOAGAT,FSVHGAT,FSIHGAT,FDLGAT, ULGAT,  VLGAT,&
-                    TAGAT,  QAGAT,  PADRGAT,FC,     FG,     FCS,    FGS,    RBCOEF,&
-                    FSVF,   FSVFS,  PRESGAT,VMODGAT,ALVSCN, ALIRCN, ALVSG,  ALIRG,&
-                    ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC, ALIRGC, ALVSSC, ALIRSC,&
+                    UEGAT,  HBLGAT, TACGAT, QACGAT, ZRFMGAT,ZRFHGAT,ZDMGAT, ZDHGAT, &
+                    VPDGAT, TADPGAT,RHOAGAT,FSVHGAT,FSIHGAT,FDLGAT, ULGAT,  VLGAT,  &
+                    TAGAT,  QAGAT,  PADRGAT,FC,     FG,     FCS,    FGS,    RBCOEF, &
+                    FSVF,   FSVFS,  PRESGAT,VMODGAT,ALVSCN, ALIRCN, ALVSG,  ALIRG,  &
+                    ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC, ALIRGC, ALVSSC, ALIRSC, &
                     TRVSCN, TRIRCN, TRVSCS, TRIRCS, RC,     RCS,    WTRGGAT,QLWOGAT,&
-                    FRAINC, FSNOWC, FRAICS, FSNOCS, CMASSC, CMASCS, DISP,   DISPS,&
-                    ZOMLNC, ZOELNC, ZOMLNG, ZOELNG, ZOMLCS, ZOELCS, ZOMLNS, ZOELNS,&
+                    FRAINC, FSNOWC, FRAICS, FSNOCS, CMASSC, CMASCS, DISP,   DISPS,  &
+                    ZOMLNC, ZOELNC, ZOMLNG, ZOELNG, ZOMLCS, ZOELCS, ZOMLNS, ZOELNS, &
                     TBARGAT,THLQGAT,THICGAT,TPNDGAT,ZPNDGAT,TBASGAT,TCANGAT,TSNOGAT,&
                     ZSNOW,  RHOSGAT,WSNOGAT,THPGAT, THRGAT, THMGAT, THFCGAT,THLWGAT,&
-                    TRSNOWC,TRSNOWG,ALSNO,  FSSBGAT, FROOT, FROOTS,&
+                    TRSNOWC,TRSNOWG,ALSNO,  FSSBGAT, FROOT, FROOTS,                 &
                     RADJGAT,PREGAT, HCPSGAT,TCSGAT, TSFSGAT,DELZ,   DLZWGAT,ZBTWGAT,&
-                    FTEMP,  FVAP,   RIB,    ISNDGAT,&
-                    AILCGGAT,  AILCGSGAT, FCANCGAT,FCANCSGAT,CO2CONCGAT,CO2I1CGGAT,&
-                    CO2I1CSGAT,CO2I2CGGAT,CO2I2CSGAT,CSZGAT,XDIFFUSGAT,SLAIGAT,ICC,&
-                    ctem_on,RMATCTEMGAT,FCANCMXGAT,L2MAX,  NOL2PFTS,CFLUXCGGAT,&
-                    CFLUXCSGAT,ANCSVEGGAT,ANCGVEGGAT,RMLCSVEGGAT,RMLCGVEGGAT,&
-                    TCSNOW,GSNOW,ITC,ITCG,ITG,    ILG,    1,NML,  JLAT,N, ICAN,&
-                    IGND,   IZREF,  ISLFD,  NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI,&
-                    NBS,    ISNOALB,daylgat, dayl_maxgat,&
-                    ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss,&
-                    rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,&
+                    FTEMP,  FVAP,   RIB,    ISNDGAT,                                &
+                    AILCGGAT,  AILCGSGAT, FCANCGAT,FCANCSGAT,CO2CONCGAT,CO2I1CGGAT, &
+                    CO2I1CSGAT,CO2I2CGGAT,CO2I2CSGAT,CSZGAT,XDIFFUSGAT,SLAIGAT,ICC, &
+                    ctem_on,RMATCTEMGAT,FCANCMXGAT,L2MAX,  NOL2PFTS,CFLUXCGGAT,     &
+                    CFLUXCSGAT, CFLUX_GAgat,                                        &
+                    ANCSVEGGAT,ANCGVEGGAT,RMLCSVEGGAT,RMLCGVEGGAT,                  &
+                    TCSNOW,GSNOW,ITC,ITCG,ITG,    ILG,    1,NML,  JLAT,N, ICAN,     &
+                    IGND,   IZREF,  ISLFD,  NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI, &
+                    NBS,    ISNOALB,daylgat, dayl_maxgat,                           &
+                    ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss,             &
+                    rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,                          &
                     Cmossmasgat,   dmossgat,  iday, pddgat)
 
             !-----------------------------------------------------------------------
@@ -3420,7 +3444,7 @@ contains
                     IWF,    ILG,    1,      NML,    N,&
                     JLAT,   ICAN,   IGND,   IGND+1, IGND+2,&
                     NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI )
-
+ 
             !========================================================================
 
             !> CLASSZ completes the energy and water balance checks for the current time step
@@ -3439,15 +3463,14 @@ contains
                     1,      NML,    ILG,    IGND,   N    )
 
             if (ctem_on) then
-
                 !> Accumulate variables not already accumulated but which are required by CTEM.
-                call accumulateForCTEM(nml)
-
+               call accumulateForCTEM(nml)
+ 
                 if(ncount.eq.nday) then
-
+               
                     ! Find daily averages of accumulated variables for CTEM
                     call dayEndCTEMPreparation(nml,nday)
-
+               
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
                     call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,       &
@@ -3465,7 +3488,8 @@ contains
                         &       faregat,       wetfrac_presgat,          slopefracgat,  &
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
-                        &       leapnow,       Ncycle_on,   nfertilgat,  ndepositgat,   &
+                        &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,   &
+                        &       USTARBS_GAacc_t, nfertilgat, ndepositgat,               & 
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &
@@ -3521,7 +3545,6 @@ contains
                         &       nppmossgat,    armossgat,     peatdepgat,   bnfgat,     &
                         &       bnf_anthropgat, bnf_naturalgat, bnfveggat, nh4_massgat)
 
-
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
 !                         if (taaccgat_t(i)>tfrez)           then
@@ -3544,25 +3567,25 @@ contains
                         end do
                     end do
 
-                endif  ! if(ncount.eq.nday)
+                 endif  ! if(ncount.eq.nday)
+
             endif  ! if(ctem_on)
 
             !> CLASSS performs the scatter operation, scattering the variables from
             !>the long vectors of mosaic tiles back onto the configuration of mosaic tiles within grid cells.
 
-            CALL CLASSS (TBARROT,THLQROT,THICROT,TSFSROT,TPNDROT,&
+            CALL CLASSS (TBARROT,THLQROT,THICROT,TSFSROT,TPNDROT,     &
                 &             ZPNDROT,TBASROT,ALBSROT,TSNOROT,RHOSROT,&
-                &             SNOROT, GTROT, TCANROT,RCANROT,SCANROT,&
+                &             SNOROT, GTROT, TCANROT,RCANROT,SCANROT, &
                 &             GROROT, CMAIROT,TACROT, QACROT, WSNOROT,&
                 &             REFROT, BCSNROT,EMISROT,SALBROT,CSALROT,&
-                &             ILMOS,JLMOS,NML,NLAT,NTLD,NMOS,&
-                &             ILG,IGND,ICAN,ICAN+1,NBS,&
+                &             ILMOS,JLMOS,NML,NLAT,NTLD,NMOS,         &
+                &             ILG,IGND,ICAN,ICAN+1,NBS,               &
                 &             TBARGAT,THLQGAT,THICGAT,TSFSGAT,TPNDGAT,&
                 &             ZPNDGAT,TBASGAT,ALBSGAT,TSNOGAT,RHOSGAT,&
-                &             SNOGAT, GTGAT, TCANGAT,RCANGAT,SCANGAT,&
+                &             SNOGAT, GTGAT, TCANGAT,RCANGAT,SCANGAT, &
                 &             GROGAT, CMAIGAT,TACGAT, QACGAT, WSNOGAT,&
                 &             REFGAT, BCSNGAT,EMISGAT,SALBGAT,CSALGAT)
-
             !
             !    * SCATTER OPERATION ON DIAGNOSTIC VARIABLES SPLIT OUT OF
             !    * CLASSS FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -3652,7 +3675,9 @@ contains
                 &       ailcgsrow,    fcancsrow,    fcancrow,     rmatctemrow,&
                 &       co2concrow,   co2i1cgrow,   co2i1csrow,   co2i2cgrow, &
                 &       co2i2csrow,   xdiffus,      slairow,      cfluxcgrow, &
-                &       cfluxcsrow,   ancsvegrow,   ancgvegrow,   rmlcsvegrow,&
+                &       cfluxcsrow,                                           &
+                &       ancsvegrow,   ancgvegrow, &
+                &       rmlcsvegrow,&
                 &       rmlcgvegrow,  canresrow,    SDEPROT,      ch4concrow, &
                 &       SANDROT,      CLAYROT,      ORGMROT,                  &
                 &       anvegrow,     rmlvegrow,    tbaraccrow_m, prbfrhucrow,&
@@ -3700,6 +3725,7 @@ contains
                 &       peatdeprow,litrmsmossrow,Cmossmasrow,dmossrow,         &
                 &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
                 &       bnf_anthroprow, bnf_naturalrow, nh4_massrow,           &
+                &       soilPHrow,                                             &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3707,7 +3733,9 @@ contains
                 &       ailcgsgat,   fcancsgat,   fcancgat,     rmatctemgat,   &
                 &       co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat,    &
                 &       co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat,    &
-                &       cfluxcsgat,  ancsveggat,  ancgveggat,   rmlcsveggat,   &
+                &       cfluxcsgat,                                            &
+                &       ancsveggat,   ancgveggat,    &
+                &       rmlcsveggat,                                           &
                 &       rmlcgveggat, canresgat,   sdepgat,      ch4concgat,    &
                 &       sandgat,     claygat,     orgmgat,                     &
                 &       anveggat,    rmlveggat,   tbaraccgat_t, prbfrhucgat,   &
@@ -3754,7 +3782,7 @@ contains
                 &       anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,  &
                 &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
                 &       ipeatlandgat,pddgat, bnfgat, bnfveggat, bnf_anthropgat,&
-                &       bnf_naturalgat, nh4_massgat) 
+                &       bnf_naturalgat, nh4_massgat, soilPHgat) 
 
             if(ncount.eq.nday) then
 

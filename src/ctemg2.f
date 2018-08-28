@@ -8,7 +8,9 @@
      2      ailcgsgat,   fcancsgat,   fcancgat,     rmatctemgat,
      3      co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat, 
      4      co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat, 
-     5      cfluxcsgat,  ancsveggat,  ancgveggat,   rmlcsveggat,
+     5      cfluxcsgat,  
+     +      ancsveggat,  ancgveggat,
+     +      rmlcsveggat,
      6      rmlcgveggat, canresgat,   sdepgat,      ch4concgat,
      7      sandgat,     claygat,     orgmgat,
      8      anveggat,    rmlveggat,   tbaraccgat_m, prbfrhucgat,
@@ -53,7 +55,8 @@
      2      anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
-     6      bnf_naturalgat, nfertilgat, ndepositgat, nh4_massgat,
+     6      bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,
+     7      nh4_massgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -61,7 +64,9 @@ c
      w      ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,
      x      co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,
      y      co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,
-     z      cfluxcsrow,  ancsvegrow,  ancgvegrow,   rmlcsvegrow,
+     z      cfluxcsrow,     
+     +      ancsvegrow,   ancgvegrow,
+     +      rmlcsvegrow,
      1      rmlcgvegrow, canresrow,   sdeprow,      ch4concrow,
      2      sandrow,     clayrow,     orgmrow,
      3      anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucrow,
@@ -106,8 +111,9 @@ c
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
-     6      bnf_naturalrow, nfertilrow, ndepositrow, nh4_massrow)
-!    7      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
+     6      bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,
+     7      nh4_massrow)
+!    8      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
@@ -145,7 +151,8 @@ c
      7      co2i1csgat(ilg,icc),      co2i2cggat(ilg,icc),
      8      co2i2csgat(ilg,icc),      xdiffusgat(ilg),
      9      slaigat(ilg,icc),         cfluxcggat(ilg),
-     a      cfluxcsgat(ilg),          ancsveggat(ilg,icc),
+     a      cfluxcsgat(ilg),         
+     +      ancsveggat(ilg,icc),
      b      ancgveggat(ilg,icc),      rmlcsveggat(ilg,icc),
      c      rmlcgveggat(ilg,icc),     canresgat(ilg),
      d      sdepgat(ilg),             ch4concgat(ilg)
@@ -243,7 +250,8 @@ c
      7      co2i1csrow(nlat,nmos,icc),   co2i2cgrow(nlat,nmos,icc),
      8      co2i2csrow(nlat,nmos,icc),   xdiffus(nlat),
      9      slairow(nlat,nmos,icc),      cfluxcgrow(nlat,nmos),
-     a      cfluxcsrow(nlat,nmos),       ancsvegrow(nlat,nmos,icc),
+     a      cfluxcsrow(nlat,nmos),      
+     +      ancsvegrow(nlat,nmos,icc),
      b      ancgvegrow(nlat,nmos,icc),   rmlcsvegrow(nlat,nmos,icc),
      c      rmlcgvegrow(nlat,nmos,icc),  canresrow(nlat,nmos),
      d      sdeprow(nlat,nmos),          ch4concrow(nlat,nmos)
@@ -374,17 +382,16 @@ c--- Peatland variables
 
 c--- Nitrogen related variables
       real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
-     1     bnf_naturalgat(ilg), nfertilgat(ilg), ndepositgat(ilg),
-     2     nh4_massgat(ilg,iccp1),
+     1     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
+     2     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
-     5     nfertilrow(nlat,nmos), ndepositrow(nlat,nmos),
-     6     nh4_massrow(nlat,nmos,iccp1)
-
-
+     5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
+     6     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
+
       do 100 k=1,nml
           sdepgat(k)      = sdeprow(ilmos(k),jlmos(k))
           co2concgat(k)   = co2concrow(ilmos(k),jlmos(k))
@@ -429,6 +436,7 @@ c----------------------------------------------------------------------
           bnfgat(k)        = bnfrow(ilmos(k),jlmos(k))
           bnf_anthropgat(k)= bnf_anthroprow(ilmos(k),jlmos(k))
           bnf_naturalgat(k)= bnf_naturalrow(ilmos(k),jlmos(k))
+          soilPHgat(k)     = soilPHrow(ilmos(k),jlmos(k))
           nfertilgat(k)    = nfertilrow(ilmos(k),jlmos(k))
           ndepositgat(k)   = ndepositrow(ilmos(k),jlmos(k))
 
@@ -593,7 +601,7 @@ c
           sandgat(k,l)      = sandrow(ilmos(k),jlmos(k),l)
           claygat(k,l)      = clayrow(ilmos(k),jlmos(k),l)
           orgmgat(k,l)      = orgmrow(ilmos(k),jlmos(k),l)
-          tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l)
+!          tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l) !AA: it turns out this is a bug 
           !thlqaccgat_m(k,l) = thlqaccrow_m(ilmos(k),jlmos(k),l)
           !thicaccgat_m(k,l) = thicaccrow_m(ilmos(k),jlmos(k),l)
 250   continue

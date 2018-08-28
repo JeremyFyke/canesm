@@ -9,36 +9,31 @@
      4   EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS, TCANO,  TCANS,  
      5   RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP,  CHCAPS, TPONDC, TPONDG,  
      6   TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS,
-     7   ITERCT, CDH,    CDM,    QSENS,  TFLUX,  QEVAP,  EVAP,          
-     8   EVPPOT, ACOND,  EVAPB,  GT,     QG, 
-     9   ST,     SU,     SV,     SQ,     SRH,
-     A   GTBS, SFCUBS, SFCVBS, USTARBS,                                 
-     B   FSGV,   FSGS,   FSGG,   FLGV,   FLGS,   FLGG,   
-     C   HFSC,   HFSS,   HFSG,   HEVC,   HEVS,   HEVG,   HMFC,   HMFN, 
-     D   HTCC,   HTCS,   HTC,    QFCF,   QFCL,   DRAG,   WTABLE, ILMO,    
-     E   UE,     HBL,    TAC,    QAC,    ZREFM,  ZREFH,  ZDIAGM, ZDIAGH, 
-     F   VPD,    TADP,   RHOAIR, QSWINV, QSWINI, QLWIN,  UWIND,  VWIND,   
-     G   TA,     QA,     PADRY,  FC,     FG,     FCS,    FGS,    RBCOEF,     
-     H   FSVF,   FSVFS,  PRESSG, VMOD,   ALVSCN, ALIRCN, ALVSG,  ALIRG,  
-     I   ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC, ALIRGC, ALVSSC, ALIRSC,
-     J   TRVSCN, TRIRCN, TRVSCS, TRIRCS, RC,     RCS,    WTRG,   QLWAVG,
-     K   FRAINC, FSNOWC, FRAICS, FSNOCS, CMASSC, CMASCS, DISP,   DISPS,  
-     L   ZOMLNC, ZOELNC, ZOMLNG, ZOELNG, ZOMLCS, ZOELCS, ZOMLNS, ZOELNS, 
-     M   TBAR,   THLIQ,  THICE,  TPOND,  ZPOND,  TBASE,  TCAN,   TSNOW,  
-     N   ZSNOW,  RHOSNO, WSNOW,  THPOR,  THLRET, THLMIN, THFC,   THLW,
-     O   TRSNOWC, TRSNOWG, ALSNO, FSSB,  FROOT,  FROOTS,
-     P   RADJ,   PCPR,   HCPS,   TCS,    TSFSAV, DELZ,   DELZW,  ZBOTW,  
-     Q   FTEMP,  FVAP,   RIB,   
-     R   ISAND,
-     S   AILCG,          AILCGS,         FCANC,          FCANCS,
-     T   CO2CONC,        CO2I1CG,        CO2I1CS,        CO2I2CG,
-     U   CO2I2CS,        COSZS,          XDIFFUS,        SLAI,
-     V   ICTEM,          ctem_on,       RMATCTEM,       FCANCMX,
-     W   L2MAX,          NOL2PFTS,       CFLUXCG,        CFLUXCS,
-     X   ANCSVEG,        ANCGVEG,        RMLCSVEG,       RMLCGVEG,
-     Y   TCSNOW, GSNOW,                                                 
-     Z   ITC,    ITCG,   ITG,    ILG,    IL1,IL2,JL,N,   IC,     
-     +   IG,     IZREF,  ISLFD,  NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI,
+     7   ITERCT, CDH,    CDM,    QSENS,  TFLUX,  QEVAP,  EVAP,   EVPPOT,          
+     8   ACOND,  EVAPB,  GT,     QG,     ST,     SU,     SV,     SQ,
+     9   SRH,    GTBS,   SFCUBS, SFCVBS, USTARBS,USTARBS_GA,     FSGV,
+     +   FSGS,   FSGG,
+     A   FLGV,   FLGS,   FLGG,   HFSC,   HFSS,   HFSG,   HEVC,   HEVS,
+     B   HEVG,   HMFC,   HMFN,   HTCC,   HTCS,   HTC,    QFCF,   QFCL,
+     C   DRAG,   WTABLE, ILMO,   UE,     HBL,    TAC,    QAC,    ZREFM,
+     D   ZREFH,  ZDIAGM, ZDIAGH, VPD,    TADP,   RHOAIR, QSWINV, QSWINI,
+     E   QLWIN,  UWIND,  VWIND,  TA,     QA,     PADRY,  FC,     FG,
+     F   FCS,    FGS,    RBCOEF, FSVF,   FSVFS,  PRESSG, VMOD,   ALVSCN,
+     G   ALIRCN, ALVSG,  ALIRG,  ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC,
+     H   ALIRGC, ALVSSC, ALIRSC, TRVSCN, TRIRCN, TRVSCS, TRIRCS, RC,
+     I   RCS,    WTRG,   QLWAVG, FRAINC, FSNOWC, FRAICS, FSNOCS, CMASSC,
+     J   CMASCS, DISP,   DISPS,  ZOMLNC, ZOELNC, ZOMLNG, ZOELNG, ZOMLCS,
+     K   ZOELCS, ZOMLNS, ZOELNS, TBAR,   THLIQ,  THICE,  TPOND,  ZPOND,
+     L   TBASE,  TCAN,   TSNOW,  ZSNOW,  RHOSNO, WSNOW,  THPOR,  THLRET,
+     M   THLMIN, THFC,   THLW,   TRSNOWC,TRSNOWG,ALSNO,  FSSB,   FROOT,
+     N   FROOTS, RADJ,   PCPR,   HCPS,   TCS,    TSFSAV, DELZ,   DELZW,
+     O   ZBOTW,  FTEMP,  FVAP,   RIB,    ISAND,  AILCG,  AILCGS, FCANC,
+     P   FCANCS, CO2CONC,CO2I1CG,CO2I1CS,CO2I2CG,CO2I2CS,COSZS, XDIFFUS,
+     Q   SLAI,   ICTEM,  ctem_on, RMATCTEM, FCANCMX, L2MAX, NOL2PFTS,
+     R   CFLUXCG, CFLUXCS, CFLUX_GA,
+     +   ANCSVEG, ANCGVEG, RMLCSVEG,
+     S   RMLCGVEG, TCSNOW, GSNOW, ITC, ITCG, ITG, ILG, IL1, IL2, JL, N,
+     T   IC,IG, IZREF, ISLFD, NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI,
      +   NBS, ISNOALB,DAYL, DAYL_MAX,
      1   ipeatland, ancsmoss,angsmoss, ancmoss, angmoss,
      2   rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,Cmossmas, dmoss,
@@ -332,6 +327,7 @@ C
 
       REAL UE    (ILG)  !<Friction velocity of air \f$[m s^{-1} ]\f$
       REAL USTARBS(ILG) !<Friction velocity for CCCma black carbon scheme  \f$[m s^{-1} ]\f$
+      REAL USTARBS_GA(ILG) !<grid average friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
       REAL WSNOCS(ILG)  !<Liquid water content of snow pack under vegetation \f$[kg m^{-2} ]\f$
       REAL WSNOGS(ILG)  !<Liquid water content of snow pack in bare areas \f$[kg m^{-2} ]\f$
       REAL WTABLE(ILG)  !<Depth of water table in soil [m]
@@ -457,6 +453,7 @@ C
 
       REAL CFLUXCG(ILG)
       REAL CFLUXCS(ILG)
+      REAL CFLUX_GA(ILG) !<grid averaged CFLUX
 C
       INTEGER ICTEM               !< 8 (CTEM's PLANT FUNCTIONAL TYPES)
       LOGICAL ctem_on             !< TRUE GIVES COUPLING TO CTEM
@@ -715,6 +712,7 @@ C
 !!efficiency parameter EVAPB is calculated as the ratio of the actual evapotranspiration to the potential
 !!evapotranspiration.
 !!
+      
       DO 50 I=IL1,IL2                                                            
           VA(I)=MAX(VMIN,VMOD(I)) 
           FCOR(I)=2.0*7.29E-5*SIN(RADJ(I))
@@ -723,8 +721,11 @@ C     * CHECK DEPTH OF PONDED WATER FOR UNPHYSICAL VALUES.
 C
           IF(ZPOND(I).LT.1.0E-8) ZPOND(I)=0.0
           QG(I)=0.0
+          
+          CFLUX_GA(I)= 0.0
    50 CONTINUE
-C
+
+C     
 C     * CHECK LIQUID AND FROZEN SOIL MOISTURE CONTENTS FOR SMALL
 C     * ABERRATIONS CAUSED BY PACKING/UNPACKING.
 C       
@@ -753,6 +754,7 @@ C
           ENDIF
    60 CONTINUE                                                        
 C
+
       IF (ctem_on) THEN
 C
 C       * INITIALIZE VARIABLES ESTIMATED BY THE PHOTOSYNTHESIS SUBROUTINE
@@ -767,7 +769,7 @@ C
             rmlgsmoss(i) = 0.0
             rmlcmoss(i)  = 0.0
             rmlgmoss(i)  = 0.0
-
+            
             DO 65 J=1,ICTEM
                 ANCSVEG(I,J)=0.0
                 ANCGVEG(I,J)=0.0
@@ -775,7 +777,7 @@ C
                 RMLCGVEG(I,J)=0.0
    65   CONTINUE
       ENDIF
-C
+C     
 C     * PREPARATION.
 C
       CALL  TPREP     (THLIQC, THLIQG, THICEC, THICEG, TBARC,  TBARG,
@@ -807,7 +809,6 @@ C     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
 C     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND 
 C     * SNOW OVER BARE SOIL) AND NUMBER OF LAND ICE PIXELS FOR 
 C     * CALCULATIONS IN CLASST/CLASSW.
-
       NLANDC =0
       NLANDCS=0
       NLANDG =0
@@ -871,6 +872,7 @@ C
      1                FCS,ZSNOW,TSNOW,TCSNOW,
      2                ILG,IL1,IL2,JL      )
           ISNOW=1
+
           CALL TSOLVC(ISNOW,FCS,
      1                QSWX,QSWNC,QSWNG,QLWX,QLWOC,QLWOG,QTRANS,
      2                QSENSX,QSENSC,QSENSG,QEVAPX,QEVAPC,QEVAPG,EVAPCS,
@@ -897,7 +899,11 @@ C
      M                ctem_on,SLAI,FCANCMX,L2MAX,
      N                NOL2PFTS,CFLUXCS,ANCSVEG,RMLCSVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
-     2                 ancsmoss,rmlcsmoss,iday,pdd)
+     2                ancsmoss,rmlcsmoss,iday,pdd)
+          
+          DO 110 I=IL1,IL2
+            CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FCS(I)
+  110     CONTINUE
 
           CALL TSPOST(GSNOWC,TSNOCS,WSNOCS,RHOSCS,QMELTC,
      1                GZROCS,TSNBOT,HTCS,HMFN,
@@ -1020,7 +1026,8 @@ C
               ENDIF
   175     CONTINUE
       ENDIF                                                               
-C
+
+C     
 C     * CALCULATIONS FOR SNOW-COVERED GROUND.
 C
       IF(NLANDGS.GT.0)                                              THEN
@@ -1063,6 +1070,7 @@ C
      1                FGS,ZSNOW,TSNOW,TCSNOW,
      2                ILG,IL1,IL2,JL      )
           ISNOW=1 
+         
           CALL TSOLVE(ISNOW,FGS,
      1                QSWX,QLWX,QTRANS,QSENSX,QEVAPX,EVAPGS,
      2                TSURX,QSURX,GSNOWG,QMELTG,CDHX,CDMX,RIBX,CFLUX,
@@ -1080,6 +1088,12 @@ C
      C                LZZ0,LZZ0T,FM,FH,ITER,NITER,JEVAP,KF,
      1                ipeatland,co2conc,pressg,coszs,Cmossmas,dmoss,
      2                angsmoss,rmlgsmoss, iday, DAYL,pdd)
+
+          DO 120 I=IL1,IL2
+            CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FGS(I)
+  120     CONTINUE
+  
+          
 c     
           CALL TSPOST(GSNOWG,TSNOGS,WSNOGS,RHOSGS,QMELTG,
      1                GZROGS,TSNBOT,HTCS,HMFN,
@@ -1225,7 +1239,7 @@ C
      1                GCONST,CPHCHG,IWATER, 
      2                TBAR,TCTOPC,TCBOTC,
      +                FC,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
-     3                ISAND,ILG,IL1,IL2,JL,IG                      )    
+     3                ISAND,ILG,IL1,IL2,JL,IG)    
           ISNOW=0
 
           CALL TSOLVC(ISNOW,FC,
@@ -1256,6 +1270,9 @@ C
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      N                ancmoss,rmlcmoss, iday, pdd)
 
+          DO 130 I=IL1,IL2
+            CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FC(I)
+  130     CONTINUE
 
           CALL TNPOST(TBARC,G12C,G23C,TPONDC,GZEROC,QFREZC,GCONST,
      1                GCOEFF,TBAR,TCTOPC,TCBOTC,HCPC,ZPOND,TSURX,
@@ -1407,6 +1424,7 @@ C
      +                FG,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
      3                ISAND,ILG,IL1,IL2,JL,IG                      )    
           ISNOW=0
+
           CALL TSOLVE(ISNOW,FG,
      1                QSWX,QLWX,QTRANS,QSENSX,QEVAPX,EVAPG,
      2                TSURX,QSURX,GZEROG,QFREZG,CDHX,CDMX,RIBX,CFLUX,
@@ -1424,6 +1442,10 @@ C
      C                LZZ0,LZZ0T,FM,FH,ITER,NITER,JEVAP,KF,
      1                ipeatland,co2conc,pressg,coszs,Cmossmas,dmoss,
      3                angmoss,rmlgmoss, iday,DAYL,pdd)
+
+          DO 140 I=IL1,IL2
+             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FG(I)
+  140     CONTINUE
 C
           CALL TNPOST(TBARG,G12G,G23G,TPONDG,GZEROG,QFREZG,GCONST,
      1                GCOEFF,TBAR,TCTOPG,TCBOTG,HCPG,ZPOND,TSURX,
@@ -1542,6 +1564,8 @@ C
               TAC(I)=TA(I)
               QAC(I)=QA(I)
           ENDIF
+          USTARBS_GA(I)=VA(I)*SQRT(CDM(I))
+!          write(*,*)'in CLASST 6, end-----USTARBS_GA(I)= ',USTARBS_GA(I) 
   500 CONTINUE
 
 C                                                         

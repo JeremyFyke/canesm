@@ -105,7 +105,8 @@ type class_gather
     real, allocatable, dimension(:) :: GTBS    !<
     real, allocatable, dimension(:) :: SFCUBS  !<
     real, allocatable, dimension(:) :: SFCVBS  !<
-    real, allocatable, dimension(:) :: USTARBS !<
+    real, allocatable, dimension(:) :: USTARBS    !<Friction velocity for CCCma black carbon scheme  \f$[m s^{-1} ]\f$
+    real, allocatable, dimension(:) :: USTARBS_GA !<Friction velocity for nitrogen volatilization scheme  \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:) :: TCSNOW  !<
     real, allocatable, dimension(:) :: GSNOW   !<
     real, allocatable, dimension(:) :: ALIRGAT !<Diagnosed total near-infrared albedo of land surface [ ]
@@ -623,7 +624,7 @@ type class_rotated
     real, allocatable, dimension(:,:) :: WTRGROT !<
     real, allocatable, dimension(:,:) :: WTRSROT !<
     real, allocatable, dimension(:,:) :: SFRHROT !<
-    real, allocatable, dimension(:,:) :: wtableROT !<
+    real, allocatable, dimension(:,:) :: wtableROT   !<
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
     integer, allocatable, dimension(:,:,:) :: ISNDROT !<
@@ -907,6 +908,7 @@ allocate(class_gat% ILMOS   (ilg),&
          class_gat%SFCUBS(ilg),&
          class_gat%SFCVBS(ilg),&
          class_gat%USTARBS(ilg),&
+         class_gat%USTARBS_GA(ilg),&
          class_gat%TCSNOW(ilg),&
          class_gat%GSNOW(ilg),&
          class_gat%ALIRGAT(ilg),&
@@ -1757,7 +1759,7 @@ DO I=1,NLTEST
         class_rot%THLQACC_M(I,M,J)=0.
         class_rot%THICACC_M(I,M,J)=0.
         class_rot%THALACC_M(I,M,J)=0.
-        class_rot%tbaraccrow_m(i,m,j)  = 0.0
+        class_rot%tbaraccrow_m(i,m,j)= 0.0
 
     end do
   end do

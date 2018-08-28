@@ -7,15 +7,15 @@
       SUBROUTINE CLASSS (TBARROT,THLQROT,THICROT,TSFSROT,TPNDROT,       
      1                   ZPNDROT,TBASROT,ALBSROT,TSNOROT,RHOSROT,       
      2                   SNOROT, GTROT,  TCANROT,RCANROT,SCANROT,       
-     3                  GROROT, CMAIROT,TACROT, QACROT, WSNOROT,
-     4                   REFROT, BCSNROT,EMISROT,SALBROT,CSALROT,       
+     3                   GROROT, CMAIROT,TACROT, QACROT, WSNOROT,
+     4                   REFROT, BCSNROT,EMISROT,SALBROT,CSALROT,
      5                   ILMOS,JLMOS,                                   
      6                   NML,NL,NT,NM,ILG,IG,IC,ICP1,NBS,               
      7                   TBARGAT,THLQGAT,THICGAT,TSFSGAT,TPNDGAT,       
      8                   ZPNDGAT,TBASGAT,ALBSGAT,TSNOGAT,RHOSGAT,       
      9                   SNOGAT, GTGAT,  TCANGAT,RCANGAT,SCANGAT,       
      A                   GROGAT, CMAIGAT,TACGAT, QACGAT, WSNOGAT,       
-     B                   REFGAT, BCSNGAT,EMISGAT,SALBGAT,CSALGAT)       
+     B                   REFGAT, BCSNGAT,EMISGAT,SALBGAT,CSALGAT)
 C                                                                       
 C     * DEC 23/16 - M.LAZARE.  PROMOTE DIMENSIONS OF WSNOROT TO
 C     *                        NLAT,NMOS (FOR LAKE MODEL)
@@ -93,10 +93,10 @@ C
 C
       REAL    SALBGAT(ILG,NBS) !<All-sky albedo  [  ]
       REAL    CSALGAT(ILG,NBS) !< Clear-sky albedo  [  ]
-      REAL    TBARGAT(ILG,IG) !<Temperature of soil layers [K]
-      REAL    THLQGAT(ILG,IG) !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-      REAL    THICGAT(ILG,IG) !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-      REAL    TSFSGAT(ILG,4) !<Ground surface temperature over subarea [K]
+      REAL    TBARGAT(ILG,IG)  !<Temperature of soil layers [K]
+      REAL    THLQGAT(ILG,IG)  !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+      REAL    THICGAT(ILG,IG)  !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+      REAL    TSFSGAT(ILG,4)   !<Ground surface temperature over subarea [K]
       REAL    TPNDGAT(ILG) !<Temperature of ponded water [K]
       REAL    ZPNDGAT(ILG) !<Depth of ponded water on surface [m]
       REAL    TBASGAT(ILG) !<Temperature of bedrock in third soil layer [K]
@@ -142,7 +142,6 @@ C----------------------------------------------------------------------
           REFROT (ILMOS(K),JLMOS(K))=REFGAT (K)                         
           BCSNROT(ILMOS(K),JLMOS(K))=BCSNGAT(K)                         
           EMISROT(ILMOS(K),JLMOS(K))=EMISGAT(K)      
-
 !>
 !!The prognostic variables are scattered from the long, gathered arrays (collapsing the latitude and mosaic
 !!dimensions into one) back onto the original arrays using the pointer vectors generated in GATPREP.

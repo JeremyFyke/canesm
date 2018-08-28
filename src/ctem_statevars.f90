@@ -305,6 +305,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: gavgscms              !<grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: burnfrac              !<areal fraction burned due to fire for every grid cell (%)
     real, allocatable, dimension(:,:) :: popdin                !<population density \f$(people / km^2)\f$
+    real, allocatable, dimension(:,:) :: soilPH                !<soil PH
     real, allocatable, dimension(:,:) :: nfertil               !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:,:) :: ndeposit              !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: lterm                 !<lightning term for fire probabilty calc
@@ -341,6 +342,8 @@ type veg_rot
     real, allocatable, dimension(:,:) :: humiftrs              !<transfer of humidified litter from litter to soil c pool
     real, allocatable, dimension(:,:) :: cfluxcg               !<
     real, allocatable, dimension(:,:) :: cfluxcs               !<
+    real, allocatable, dimension(:,:) :: CFLUX_GA              !<boundary layer aerodynamic conductance (\f$[m s^{-1} ]\f$)
+    
     real, allocatable, dimension(:,:) :: dstcemls3             !<carbon emission losses due to disturbance (fire at present) from litter pool
     real, allocatable, dimension(:,:) :: tcanrs                !<
     real, allocatable, dimension(:,:) :: tsnors                !<
@@ -514,6 +517,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: burnvegf   !<per PFT fraction burned of that PFT's area
     real, allocatable, dimension(:,:) :: smfuncveg  !<
     real, allocatable, dimension(:)   :: popdin     !<population density (people / \f$km^2\f$)
+    real, allocatable, dimension(:)   :: soilPH     !<soil PH
     real, allocatable, dimension(:)   :: nfertil    !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:)   :: ndeposit   !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: bterm      !<biomass term for fire probabilty calc
@@ -633,6 +637,8 @@ type veg_gat
     real, allocatable, dimension(:,:) :: alirctm  !<
     real, allocatable, dimension(:)   :: cfluxcg  !<
     real, allocatable, dimension(:)   :: cfluxcs  !<
+    real, allocatable, dimension(:)   :: CFLUX_GA !<Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
+    real, allocatable, dimension(:)   :: USTARBS_GA !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:)   :: dstcemls3!<carbon emission losses due to disturbance (fire at present) from litter pool
     real, allocatable, dimension(:,:) :: anveg    !<net photosynthesis rate for each pft
     real, allocatable, dimension(:,:) :: rmlveg   !<leaf maintenance resp. rate for each pft
@@ -698,7 +704,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: lystemmassmax !< last year maximum of the stemmass
     real, allocatable, dimension(:,:) :: lyrootmassmax !< last year maximum of the rootmass 
     real, allocatable, dimension(:,:) :: lmaxt, smaxt, rmaxt !used as temporary variables 
-
+    
 end type veg_gat
 
 type (veg_gat), save, target :: vgat
@@ -710,6 +716,8 @@ type ctem_tile_level
 !   Tile-level variables (denoted by an ending of "_t")
 
       real, allocatable, dimension(:) :: fsnowacc_t       !<
+      real, allocatable, dimension(:) :: CFLUX_GAacc_t    !<daily accu. boundary layer aerodynamic conductance \f$[m s^{-1} ]\f$
+      real, allocatable, dimension(:) :: USTARBS_GAacc_t  !<daily accu. friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$  
       real, allocatable, dimension(:) :: tcansacc_t       !<
       real, allocatable, dimension(:) :: tcanoaccgat_t    !<
       real, allocatable, dimension(:) :: taaccgat_t       !<
@@ -1306,6 +1314,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%gavgscms(nlat,nmos),&
          vrot%burnfrac(nlat,nmos),&
          vrot%popdin  (nlat,nmos),&
+         vrot%soilPH (nlat,nmos),&
          vrot%nfertil (nlat,nmos),&
          vrot%ndeposit (nlat,nmos),&
          vrot%lterm   (nlat,nmos),&
@@ -1339,6 +1348,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%humiftrs(nlat,nmos),&
          vrot%cfluxcg (nlat,nmos),&
          vrot%cfluxcs (nlat,nmos),&
+         vrot%CFLUX_GA (nlat,nmos),&
          vrot%dstcemls3 (nlat,nmos),&
          vrot%tcanrs  (nlat,nmos),&
          vrot%tsnors  (nlat,nmos),&
@@ -1456,6 +1466,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%rmr (ilg),&
          vgat%burnfrac (ilg),&
          vgat%popdin (ilg),&
+         vgat%soilPH (ilg),&
          vgat%nfertil (ilg),&
          vgat%ndeposit (ilg),&
          vgat%extnprob (ilg),&
@@ -1475,6 +1486,8 @@ allocate(vgat%grclarea(ilg),&
          vgat%dry_season_length (ilg),&
          vgat%cfluxcg (ilg),&
          vgat%cfluxcs (ilg),&
+         vgat%CFLUX_GA (ilg),&
+         vgat%USTARBS_GA (ilg),&
          vgat%dstcemls3 (ilg),&
          vgat%tcurm (ilg),&
          vgat%srpcuryr (ilg),&
@@ -1646,7 +1659,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%sandgat(ilg,ignd),&
          vgat%claygat(ilg,ignd),&
          vgat%orgmgat(ilg,ignd),&
-
+         
 ! allocated with ilg, ican, ignd:
          vgat%rmatc (ilg,ican,ignd),&
 
@@ -1660,6 +1673,8 @@ allocate(vgat%grclarea(ilg),&
 
 ! allocated with ilg
          ctem_tile%fsnowacc_t (ilg),&
+         ctem_tile%CFLUX_GAacc_t (ilg),&
+         ctem_tile%USTARBS_GAacc_t (ilg),&
          ctem_tile%tcansacc_t (ilg),&
          ctem_tile%tcanoaccgat_t (ilg),&
          ctem_tile%taaccgat_t (ilg),&
@@ -2090,6 +2105,7 @@ integer :: j,k,l,m
         vrot%lterm(j,k)            = 0.0
         vrot%cfluxcg(j,k)          = 0.0
         vrot%cfluxcs(j,k)          = 0.0
+        vrot%CFLUX_GA(j,k)         = 0.0
         vrot%ch4wet1(j,k)          = 0.0
         vrot%ch4wet2(j,k)          = 0.0
         vrot%wetfdyn(j,k)          = 0.0
@@ -2700,6 +2716,8 @@ subroutine resetMosaicAccum()
         vgat%flutacc_gat(:)=0.
         vgat%preacc_gat(:) =0.
         ctem_tile%fsnowacc_t(:)   =0.0
+        ctem_tile%CFLUX_GAacc_t(:)  =0.0
+        ctem_tile%USTARBS_GAacc_t(:)=0.0
         ctem_tile%tcanoaccgat_t(:)=0.0
         ctem_tile%tcansacc_t(:)   =0.0
         ctem_tile%taaccgat_t(:)   =0.0

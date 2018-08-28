@@ -25,7 +25,8 @@
      &                     dofire,   isand,      faregat,   wetfrac,    &
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,  Ncycle_on,  nfertil,ndeposit,      &
+     &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,     &
+     &                     USTARBS_GA, nfertil,  ndeposit,              &
 !
 !    -------------- inputs used by ctem are above this line ----------
 !
@@ -227,6 +228,8 @@ real, dimension(ilg), intent(in) :: gppmoss             !< moss GPP -daily avera
 real, dimension(ilg), intent(in) :: wtable              !< water table (m)
 real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
+real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+real, dimension(ilg), intent(in)      :: USTARBS_GA     !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$ 
 !
 !--------------- updates
 !
@@ -330,7 +333,8 @@ real, dimension(ilg,icc), intent(inout)   :: intrmort       !<
 real, dimension(ilg,icc), intent(inout)   :: burnvegf       !< per PFT fraction burned of that PFT's area
 real, dimension(ilg), intent(inout)       :: popdin         !< population density \f$(people / km^2)\f$
 real, dimension(ilg), intent(inout)       :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
-real, dimension(ilg), intent(inout)       :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$ 
+real, dimension(ilg), intent(inout)       :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+real, dimension(ilg), intent(in)          :: soilPH         !< soil PH
 real, dimension(ilg), intent(inout)       :: Cmossmas       !< moss biomass C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: litrmsmoss     !< moss litter C pool (kgC/m2)
 real, dimension(ilg), intent(inout)       :: peatdep        !< peat depth (m)
@@ -2146,8 +2150,7 @@ call peatDayEnd(il2)
 if (Ncycle_on) then
 
    call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-                    nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
-
+        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
 endif
 
 

@@ -1117,7 +1117,8 @@ C     * IF NO CONDENSATION EXISTS, RECALCULATE).
 C
         IF(ITC.EQ.1) THEN
 C
-        DO 475 I=IL1,IL2
+         DO 475 I=IL1,IL2
+
             IF (FI(I).GT.0. .AND. ITER(I).EQ.1)                THEN
                 XEVAP(I)=RBINV(I)
                 QAC(I)=(QCAN(I)*XEVAP(I)+QZERO(I)*RAGINV(I)+

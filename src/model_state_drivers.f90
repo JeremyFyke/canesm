@@ -488,7 +488,7 @@ contains
         real, pointer, dimension(:)     :: grclarea          !<area of the grid cell, \f$km^2\f$
 
         real, pointer, dimension(:,:,:) :: nh4_massrow
-
+        real, pointer, dimension(:,:)   :: soilPHrow
 
         ! local variables
 
@@ -538,7 +538,8 @@ contains
         litrmsmoss        => vrot%litrmsmoss
         dmoss             => vrot%dmoss
         nh4_massrow       => vrot%nh4_mass
-
+        soilPHrow         => vrot%soilPH
+        
         grclarea          => vgat%grclarea
 
         FCANROT           => class_rot%FCANROT
@@ -761,9 +762,10 @@ contains
             soilcmasrow = ncGet3DVar(initid, 'soilcmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
             lfstatusrow = ncGet3DVar(initid, 'lfstatus', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
             pandaysrow = ncGet3DVar(initid, 'pandays', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-
-            nh4_massrow = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-
+            if (Ncycle_on) then
+               nh4_massrow = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+               soilPHrow   = ncGet2DVar(initid, 'soilPH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+            endif
 
             if (PFTCompetition .and. inibioclim) then  !read in the bioclimatic parameters
 
@@ -836,9 +838,12 @@ contains
                         do j = 1,iccp1
                             litrmassrow(i,m,j)= 0.0
                             soilcmasrow(i,m,j)= 0.0
-                            nh4_massrow(i,m,j)= 0.0
+                            if (Ncycle_on) then
+                               nh4_massrow(i,m,j)= 0.0
+                            endif
                         enddo
                     end do ! nmtest
+                     
                 enddo !nltest
 
             end if !if (PFTCompetition .and. start_bare)
@@ -995,7 +1000,7 @@ contains
         call ncPut2DVar(rsid, 'ALBS', ALBSROT, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
         call ncPut2DVar(rsid, 'RHOS', RHOSROT, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
         call ncPut2DVar(rsid, 'GRO', GROROT, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
-
+        
         if (ctem_on) then
 
             call ncPut3DVar(rsid, 'fcancmx', fcancmxrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
@@ -1092,6 +1097,7 @@ contains
         real, pointer, dimension(:,:)   :: co2concrow
         real, pointer, dimension(:,:)   :: ch4concrow
         real, pointer, dimension(:,:)   :: popdinrow
+!        real, pointer, dimension(:,:)   :: soilPHrow
         real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
@@ -1118,6 +1124,7 @@ contains
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
+!        soilPHrow       => vrot%soilPH
         nfertilrow      => vrot%nfertil
         ndepositrow     => vrot%ndeposit
         fcancmxrow      => vrot%fcancmx
@@ -1525,7 +1532,6 @@ contains
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthTime,real(FERTime),real(iyear))
                 i = 1 ! offline nlat is always 1 so just set
-                !nfertilrow(i,:) = FERFromFile(arrindex)
                 nfertilrow(:,i) = FERFromFile(arrindex)
             endif
             if (depositionon .and. transientDEP) then ! Deposition

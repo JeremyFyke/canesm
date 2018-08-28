@@ -32,12 +32,12 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:) :: anmossac_t
     real, pointer, dimension(:) :: rmlmossac_t
     real, pointer, dimension(:) :: gppmossac_t
-    real, pointer, dimension(:) :: fsnowacc_t       !<
-    real, pointer, dimension(:) :: tcansacc_t       !<
-    real, pointer, dimension(:) :: tcanoaccgat_t    !<
-    real, pointer, dimension(:) :: taaccgat_t       !<
-    real, pointer, dimension(:) :: uvaccgat_t       !<
-    real, pointer, dimension(:) :: vvaccgat_t       !<
+    real, pointer, dimension(:) :: fsnowacc_t    !<
+    real, pointer, dimension(:) :: tcansacc_t    !<
+    real, pointer, dimension(:) :: tcanoaccgat_t !<
+    real, pointer, dimension(:) :: taaccgat_t    !<
+    real, pointer, dimension(:) :: uvaccgat_t    !<
+    real, pointer, dimension(:) :: vvaccgat_t    !<
     real, pointer, dimension(:,:) :: tbaraccgat_t!<
     real, pointer, dimension(:,:) :: tbarcacc_t  !<
     real, pointer, dimension(:,:) :: tbarcsacc_t !<
@@ -53,6 +53,8 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:,:) :: ancgvgac_t
     real, pointer, dimension(:,:) :: rmlcsvga_t
     real, pointer, dimension(:,:) :: rmlcgvga_t
+    real, pointer, dimension(:)   :: CFLUX_GAacc_t   !< Daily accu. aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+    real, pointer, dimension(:)   :: USTARBS_GAacc_t !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$ 
     integer, pointer, dimension(:) :: ipeatlandgat
 
     integer :: i,j
@@ -92,8 +94,9 @@ subroutine dayEndCTEMPreparation(nml,nday)
     taaccgat_t        => ctem_tile%taaccgat_t
     uvaccgat_t        => ctem_tile%uvaccgat_t
     vvaccgat_t        => ctem_tile%vvaccgat_t
-
-
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    
     do i=1,nml
 
         !net radiation and precipitation estimates for ctem's bioclim
@@ -110,36 +113,38 @@ subroutine dayEndCTEMPreparation(nml,nday)
             altotacc_gat(i)=0.
         end if
 
-        fsstar_gat=fsinacc_gat(i)*(1.-altotacc_gat(i))
-        flstar_gat=flinacc_gat(i)-flutacc_gat(i)
-        netrad_gat(i)=fsstar_gat+flstar_gat
-        !preacc_gat(i)=pregacc_gat(i)
+        fsstar_gat   = fsinacc_gat(i)*(1.-altotacc_gat(i))
+        flstar_gat   = flinacc_gat(i)-flutacc_gat(i)
+        netrad_gat(i)= fsstar_gat+flstar_gat
+        !preacc_gat(i)= pregacc_gat(i)
 
-        fsnowacc_t(i)=fsnowacc_t(i)/real(nday)
-        tcanoaccgat_t(i)=tcanoaccgat_t(i)/real(nday)
-        tcansacc_t(i)=tcansacc_t(i)/real(nday)
-        taaccgat_t(i)=taaccgat_t(i)/real(nday)
-
+        fsnowacc_t(i)   = fsnowacc_t(i)/real(nday)
+        tcanoaccgat_t(i)= tcanoaccgat_t(i)/real(nday)
+        tcansacc_t(i)   = tcansacc_t(i)/real(nday)
+        taaccgat_t(i)   = taaccgat_t(i)/real(nday)
+        CFLUX_GAacc_t(i)  = CFLUX_GAacc_t(i)/real(nday)
+        USTARBS_GAacc_t(i)= USTARBS_GAacc_t(i)/real(nday)
+        
         do 831 j=1,ignd
-            tbaraccgat_t(i,j)=tbaraccgat_t(i,j)/real(nday)
+            tbaraccgat_t(i,j)= tbaraccgat_t(i,j)/real(nday)
             tbarcacc_t(i,j)  = tbaraccgat_t(i,j)
             tbarcsacc_t(i,j) = tbaraccgat_t(i,j)
             tbargacc_t(i,j)  = tbaraccgat_t(i,j)
             tbargsacc_t(i,j) = tbaraccgat_t(i,j)
             !
-            thliqcacc_t(i,j)=thliqcacc_t(i,j)/real(nday)
-            thliqgacc_t(i,j)=thliqgacc_t(i,j)/real(nday)
-            thicecacc_t(i,j)=thicecacc_t(i,j)/real(nday)
-            thicegacc_t(i,j)=thicegacc_t(i,j)/real(nday) ! EC Jan 31 2017.
-            thliqacc_t(i,j) =thliqacc_t(i,j)/real(nday) ! Assume this replaces YW's thlqaccgat_m.
-            thiceacc_t(i,j) =thiceacc_t(i,j)/real(nday) ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
+            thliqcacc_t(i,j)= thliqcacc_t(i,j)/real(nday)
+            thliqgacc_t(i,j)= thliqgacc_t(i,j)/real(nday)
+            thicecacc_t(i,j)= thicecacc_t(i,j)/real(nday)
+            thicegacc_t(i,j)= thicegacc_t(i,j)/real(nday) ! EC Jan 31 2017.
+            thliqacc_t(i,j) = thliqacc_t(i,j)/real(nday) ! Assume this replaces YW's thlqaccgat_m.
+            thiceacc_t(i,j) = thiceacc_t(i,j)/real(nday) ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
     831 continue
 
         do 832 j = 1, icc
-            ancsvgac_t(i,j)=ancsvgac_t(i,j)/real(nday)
-            ancgvgac_t(i,j)=ancgvgac_t(i,j)/real(nday)
-            rmlcsvga_t(i,j)=rmlcsvga_t(i,j)/real(nday)
-            rmlcgvga_t(i,j)=rmlcgvga_t(i,j)/real(nday)
+            ancsvgac_t(i,j)= ancsvgac_t(i,j)/real(nday)
+            ancgvgac_t(i,j)= ancgvgac_t(i,j)/real(nday)
+            rmlcsvga_t(i,j)= rmlcsvga_t(i,j)/real(nday)
+            rmlcgvga_t(i,j)= rmlcgvga_t(i,j)/real(nday)
     832 continue
 
         !     -daily average moss C fluxes for ctem.f-------------------\
@@ -176,8 +181,8 @@ subroutine accumulateForCTEM(nml)
     COMMON /CLASS1/ DELT
     COMMON /CLASS2/ SBC
 
-    real, pointer, dimension(:) :: FSIHGAT !<Near-infrared radiation incident on horizontal surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FSVHGAT !<Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:) :: FSIHGAT   !<Near-infrared radiation incident on horizontal surface \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:) :: FSVHGAT   !<Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
     real, pointer, dimension(:) :: ancsmoss
     real, pointer, dimension(:) :: angsmoss
     real, pointer, dimension(:) :: ancmoss
@@ -186,30 +191,32 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:) :: rmlgsmoss
     real, pointer, dimension(:) :: rmlcmoss
     real, pointer, dimension(:) :: rmlgmoss
-    real, pointer, dimension(:) :: ALIRGAT !<Diagnosed total near-infrared albedo of land surface [ ]
-    real, pointer, dimension(:) :: ALVSGAT !<Diagnosed total visible albedo of land surface [ ]
-    real, pointer, dimension(:) :: FSSROW  !< Shortwave radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: GTGAT   !<Diagnosed effective surface black-body temperature [K]
-    real, pointer, dimension(:) :: FDLGAT  !<Downwelling longwave radiation at bottom of atmosphere (i.e. incident on modelled land surface elements \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: PREGAT  !<Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: FSNOGAT !<Diagnosed fractional snow coverage [ ]
-    real, pointer, dimension(:) :: TCANO   !<
-    real, pointer, dimension(:) :: TCANS   !<
-    real, pointer, dimension(:) :: TAGAT   !<Air temperature at reference height [K]
-    real, pointer, dimension(:) :: VLGAT   !<Meridional component of wind velocity \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: ULGAT   !<Zonal component of wind velocity \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: FSGGGAT !<Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:) :: ALIRGAT   !<Diagnosed total near-infrared albedo of land surface [ ]
+    real, pointer, dimension(:) :: ALVSGAT   !<Diagnosed total visible albedo of land surface [ ]
+    real, pointer, dimension(:) :: FSSROW    !< Shortwave radiation \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:) :: GTGAT     !<Diagnosed effective surface black-body temperature [K]
+    real, pointer, dimension(:) :: FDLGAT    !<Downwelling longwave radiation at bottom of atmosphere (i.e. incident on modelled land surface elements \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:) :: PREGAT    !<Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
+    real, pointer, dimension(:) :: FSNOGAT   !<Diagnosed fractional snow coverage [ ]
+    real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m s^{-1} ]\f$)
+    real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$    
+    real, pointer, dimension(:) :: TCANO     !<
+    real, pointer, dimension(:) :: TCANS     !<
+    real, pointer, dimension(:) :: TAGAT     !<Air temperature at reference height [K]
+    real, pointer, dimension(:) :: VLGAT     !<Meridional component of wind velocity \f$[m s^{-1} ]\f$
+    real, pointer, dimension(:) :: ULGAT     !<Zonal component of wind velocity \f$[m s^{-1} ]\f$
+    real, pointer, dimension(:) :: FSGGGAT   !<Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
     real, pointer, dimension(:,:) :: TBARGAT !<Temperature of soil layers [K]
-    real, pointer, dimension(:) :: FSGSGAT !<Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: TBARC  !<
-    real, pointer, dimension(:,:) :: TBARG  !<
-    real, pointer, dimension(:,:) :: TBARCS !<
-    real, pointer, dimension(:,:) :: TBARGS !<
-    real, pointer, dimension(:,:) :: THLIQC !<
-    real, pointer, dimension(:,:) :: THLIQG !<
-    real, pointer, dimension(:,:) :: THICEC !<
-    real, pointer, dimension(:,:) :: THICEG !<
-    real, pointer, dimension(:) :: FSGVGAT !<Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:)   :: FSGSGAT !<Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
+    real, pointer, dimension(:,:) :: TBARC   !<
+    real, pointer, dimension(:,:) :: TBARG   !<
+    real, pointer, dimension(:,:) :: TBARCS  !<
+    real, pointer, dimension(:,:) :: TBARGS  !<
+    real, pointer, dimension(:,:) :: THLIQC  !<
+    real, pointer, dimension(:,:) :: THLIQG  !<
+    real, pointer, dimension(:,:) :: THICEC  !<
+    real, pointer, dimension(:,:) :: THICEG  !<
+    real, pointer, dimension(:) :: FSGVGAT   !<Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
     real, pointer, dimension(:,:) :: THICGAT !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, pointer, dimension(:,:) :: THLQGAT !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, pointer, dimension(:,:) :: ancsveggat
@@ -231,30 +238,32 @@ subroutine accumulateForCTEM(nml)
     !real, pointer, dimension(:)    :: pregacc_gat !(ilg)    !<
     real, pointer, dimension(:)    :: netrad_gat !(ilg)     !<
     real, pointer, dimension(:)    :: preacc_gat !(ilg)     !<
-    real, pointer, dimension(:) :: anmossac_t
-    real, pointer, dimension(:) :: rmlmossac_t
-    real, pointer, dimension(:) :: gppmossac_t
-    real, pointer, dimension(:) :: fsnowacc_t       !<
-    real, pointer, dimension(:) :: tcansacc_t       !<
-    real, pointer, dimension(:) :: tcanoaccgat_t    !<
-    real, pointer, dimension(:) :: taaccgat_t       !<
-    real, pointer, dimension(:) :: uvaccgat_t       !<
-    real, pointer, dimension(:) :: vvaccgat_t       !<
-    real, pointer, dimension(:,:) :: tbaraccgat_t!<
-    real, pointer, dimension(:,:) :: tbarcacc_t  !<
-    real, pointer, dimension(:,:) :: tbarcsacc_t !<
-    real, pointer, dimension(:,:) :: tbargacc_t  !<
-    real, pointer, dimension(:,:) :: tbargsacc_t !<
-    real, pointer, dimension(:,:) :: thliqcacc_t !<
-    real, pointer, dimension(:,:) :: thliqgacc_t !<
-    real, pointer, dimension(:,:) :: thliqacc_t  !<
-    real, pointer, dimension(:,:) :: thicecacc_t !<
-    real, pointer, dimension(:,:) :: thicegacc_t !<
-    real, pointer, dimension(:,:) :: thiceacc_t  !< Added in place of YW's thicaccgat_m. EC Dec 23 2016.
-    real, pointer, dimension(:,:) :: ancsvgac_t
-    real, pointer, dimension(:,:) :: ancgvgac_t
-    real, pointer, dimension(:,:) :: rmlcsvga_t
-    real, pointer, dimension(:,:) :: rmlcgvga_t
+    real, pointer, dimension(:)    :: anmossac_t
+    real, pointer, dimension(:)    :: rmlmossac_t
+    real, pointer, dimension(:)    :: gppmossac_t
+    real, pointer, dimension(:)    :: fsnowacc_t     !<
+    real, pointer, dimension(:)    :: tcansacc_t     !<
+    real, pointer, dimension(:)    :: tcanoaccgat_t  !<
+    real, pointer, dimension(:)    :: taaccgat_t     !<
+    real, pointer, dimension(:)    :: uvaccgat_t     !<
+    real, pointer, dimension(:)    :: vvaccgat_t     !<
+    real, pointer, dimension(:,:)  :: tbaraccgat_t   !<
+    real, pointer, dimension(:,:)  :: tbarcacc_t     !<
+    real, pointer, dimension(:,:)  :: tbarcsacc_t    !<
+    real, pointer, dimension(:,:)  :: tbargacc_t     !<
+    real, pointer, dimension(:,:)  :: tbargsacc_t    !<
+    real, pointer, dimension(:,:)  :: thliqcacc_t    !<
+    real, pointer, dimension(:,:)  :: thliqgacc_t    !<
+    real, pointer, dimension(:,:)  :: thliqacc_t     !<
+    real, pointer, dimension(:,:)  :: thicecacc_t    !<
+    real, pointer, dimension(:,:)  :: thicegacc_t    !<
+    real, pointer, dimension(:,:)  :: thiceacc_t     !< Added in place of YW's thicaccgat_m. EC Dec 23 2016.
+    real, pointer, dimension(:,:)  :: ancsvgac_t
+    real, pointer, dimension(:,:)  :: ancgvgac_t
+    real, pointer, dimension(:,:)  :: rmlcsvga_t
+    real, pointer, dimension(:,:)  :: rmlcgvga_t
+    real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m s^{-1} ]\f$
+    real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m s^{-1} ]\f$
     integer, pointer, dimension(:) :: ipeatlandgat
 
 
@@ -299,10 +308,12 @@ subroutine accumulateForCTEM(nml)
     rmlgsmoss         => vgat%rmlgsmoss
     rmlcmoss          => vgat%rmlcmoss
     rmlgmoss          => vgat%rmlgmoss
-    FC  => class_gat%FC
-    FG  => class_gat%FG
-    FCS => class_gat%FCS
-    FGS => class_gat%FGS
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    FC      => class_gat%FC
+    FG      => class_gat%FG
+    FCS     => class_gat%FCS
+    FGS     => class_gat%FGS
     FSIHGAT => class_gat%FSIHGAT
     FSVHGAT => class_gat%FSVHGAT
     ALIRGAT => class_gat%ALIRGAT
@@ -331,58 +342,62 @@ subroutine accumulateForCTEM(nml)
     FSGVGAT => class_gat%FSGVGAT
     THICGAT => class_gat%THICGAT
     THLQGAT => class_gat%THLQGAT
-    ancsveggat       => vgat%ancsveg
-    ancgveggat       => vgat%ancgveg
-    rmlcsveggat      => vgat%rmlcsveg
-    rmlcgveggat      => vgat%rmlcgveg
-    anmossgat        => vgat%anmoss
-    rmlmossgat       => vgat%rmlmoss
-    gppmossgat       => vgat%gppmoss
-
+    CFLUX_GAgat	  => vgat%CFLUX_GA
+    USTARBS_GA    => vgat%USTARBS_GA
+    ancsveggat    => vgat%ancsveg
+    ancgveggat    => vgat%ancgveg
+    rmlcsveggat   => vgat%rmlcsveg
+    rmlcgveggat   => vgat%rmlcgveg
+    anmossgat     => vgat%anmoss
+    rmlmossgat    => vgat%rmlmoss
+    gppmossgat    => vgat%gppmoss
+    
     do i = 1, nml
 
-        fsinacc_gat(i)=fsinacc_gat(i)+FSSROW(1) ! FLAG! Do this offline only (since all tiles are the same in a gridcell and we run
+        fsinacc_gat(i)= fsinacc_gat(i)+FSSROW(1) ! FLAG! Do this offline only (since all tiles are the same in a gridcell and we run
                                                 ! only one gridcell at a time. JM Feb 42016.
-        flinacc_gat(i)= flinacc_gat(i)+fdlgat(i)
-        flutacc_gat(i)= flutacc_gat(i)+sbc*gtgat(i)**4
-        preacc_gat(i) = preacc_gat(i)+pregat(i)*delt
-!       pregacc_gat(i)= pregacc_gat(i)+pregat(i)*delt
-        fsnowacc_t(i) = fsnowacc_t(i)+fsnogat(i)
-        tcanoaccgat_t(i)= tcanoaccgat_t(i)+tcano(i)
-        tcansacc_t(i)= tcansacc_t(i)+tcans(i)
-        taaccgat_t(i)= taaccgat_t(i)+tagat(i)
-        vvaccgat_t(i)= vvaccgat_t(i)+ vlgat(i)
-        uvaccgat_t(i)= uvaccgat_t(i)+ulgat(i)
+        flinacc_gat(i)  = flinacc_gat(i)+ fdlgat(i)
+        flutacc_gat(i)  = flutacc_gat(i)+ sbc*gtgat(i)**4
+        preacc_gat(i)   = preacc_gat(i) + pregat(i)*delt
+!       pregacc_gat(i)   = pregacc_gat(i)+ pregat(i)*delt
+        fsnowacc_t(i)   = fsnowacc_t(i) + fsnogat(i)
+        tcanoaccgat_t(i)= tcanoaccgat_t(i)+ tcano(i)
+        tcansacc_t(i)   = tcansacc_t(i)+ tcans(i)
+        taaccgat_t(i)   = taaccgat_t(i)+ tagat(i)
+        vvaccgat_t(i)   = vvaccgat_t(i)+ vlgat(i)
+        uvaccgat_t(i)   = uvaccgat_t(i)+ ulgat(i)
+        CFLUX_GAacc_t(i)  = CFLUX_GAacc_t(i)  + CFLUX_GAgat(i)
+        USTARBS_GAacc_t(i)= USTARBS_GAacc_t(i)+ USTARBS_GA(i)
         if (FSSROW(I) .gt. 0.) then
             altotacc_gat(i) = altotacc_gat(i) + (FSSROW(I)-&
-                &                (FSGVGAT(I)+FSGSGAT(I)+FSGGGAT(I)))&
-                &                /FSSROW(I)
+                &             (FSGVGAT(I)+FSGSGAT(I)+FSGGGAT(I)))&
+                &              /FSSROW(I)
             altotcount_ctm = altotcount_ctm + 1
         end if
 
         do 710 j=1,ignd
-            tbaraccgat_t(i,j)= tbaraccgat_t(i,j)+tbargat(i,j)
-            tbarcacc_t(i,j)  = tbarcacc_t(i,j)+tbarc(i,j)
-            tbarcsacc_t(i,j) = tbarcsacc_t(i,j)+tbarcs(i,j)
-            tbargacc_t(i,j)  = tbargacc_t(i,j)+tbarg(i,j)
-            tbargsacc_t(i,j) = tbargsacc_t(i,j)+tbargs(i,j)
-            thliqcacc_t(i,j) = thliqcacc_t(i,j)+thliqc(i,j)
-            thliqgacc_t(i,j) = thliqgacc_t(i,j)+thliqg(i,j)
-            thicecacc_t(i,j) = thicecacc_t(i,j)+thicec(i,j)
+            tbaraccgat_t(i,j)= tbaraccgat_t(i,j)+ tbargat(i,j)
+            tbarcacc_t(i,j)  = tbarcacc_t(i,j)  + tbarc(i,j)
+            tbarcsacc_t(i,j) = tbarcsacc_t(i,j) + tbarcs(i,j)
+            tbargacc_t(i,j)  = tbargacc_t(i,j)  + tbarg(i,j)
+            tbargsacc_t(i,j) = tbargsacc_t(i,j) + tbargs(i,j)
+            thliqcacc_t(i,j) = thliqcacc_t(i,j) + thliqc(i,j)
+            thliqgacc_t(i,j) = thliqgacc_t(i,j) + thliqg(i,j)
+            thicecacc_t(i,j) = thicecacc_t(i,j) + thicec(i,j)
             ! FLAG: Needs to be reviewed. EC Dec 23 2016.
             ! YW's original variables were thlqaccgat_m/thicaccgat_m.
             ! The following 2 variables needs to be passed via ctem to hetres_peat
             ! (otherwise causes a floating exception at line 863 of peatlands_mod).
             thliqacc_t(i,j) = thliqacc_t(i,j) + THLQGAT(i,j) ! Not used elsewhere, so assume replacement for thlqaccgat_m
             thiceacc_t(i,j) = thiceacc_t(i,j) + THICGAT(i,j) ! New.
-            thicegacc_t(i,j)= thicegacc_t(i,j)+thiceg(i,j)    ! EC Jan 31 2017.
+            thicegacc_t(i,j)= thicegacc_t(i,j)+ thiceg(i,j)  ! EC Jan 31 2017.
 710                 continue
-
+            
         do 713 j = 1, icc
-            ancsvgac_t(i,j)= ancsvgac_t(i,j)+ancsveggat(i,j)
-            ancgvgac_t(i,j)= ancgvgac_t(i,j)+ancgveggat(i,j)
-            rmlcsvga_t(i,j)= rmlcsvga_t(i,j)+rmlcsveggat(i,j)
-            rmlcgvga_t(i,j)= rmlcgvga_t(i,j)+rmlcgveggat(i,j)
+            ancsvgac_t(i,j)= ancsvgac_t(i,j)+ ancsveggat(i,j)
+            ancgvgac_t(i,j)= ancgvgac_t(i,j)+ ancgveggat(i,j)
+            rmlcsvga_t(i,j)= rmlcsvga_t(i,j)+ rmlcsveggat(i,j)
+            rmlcgvga_t(i,j)= rmlcgvga_t(i,j)+ rmlcgveggat(i,j)
 713                 continue
 
         !    -accumulate moss C fluxes to tile level then daily----
@@ -423,6 +438,8 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: co2i2csrow
     real, pointer, dimension(:,:,:) :: slairow
     real, pointer, dimension(:)     :: fsnowacc_t
+    real, pointer, dimension(:)     :: CFLUX_GAacc_t
+    real, pointer, dimension(:)     :: USTARBS_GAacc_t
     real, pointer, dimension(:)     :: tcansacc_t
     real, pointer, dimension(:)     :: taaccgat_t
     real, pointer, dimension(:,:)   :: ancsvgac_t
@@ -496,6 +513,8 @@ subroutine ctemInit(nltest,nmtest)
     co2i2csrow        => vrot%co2i2cs
     slairow           => vrot%slai
     fsnowacc_t        => ctem_tile%fsnowacc_t
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
     tcansacc_t        => ctem_tile%tcansacc_t
     taaccgat_t        => ctem_tile%taaccgat_t
     ancsvgac_t        => ctem_tile%ancsvgac_t
@@ -570,6 +589,8 @@ subroutine ctemInit(nltest,nmtest)
     co2i2cgrow(:,:,:) =0.0
     slairow(:,:,:)    =0.0     !if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:)     =0.0     !daily accu. fraction of snow
+    CFLUX_GAacc_t(:)  =0.0     !daily accu. boundary layer aerodynamic conductance \f$[m s^{-1} ]\f$
+    USTARBS_GAacc_t(:)=0.0     !daily accu. friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
     tcansacc_t(:)     =0.0     !daily accu. canopy temp. over snow
     taaccgat_t(:)     =0.0
     ancsvgac_t(:,:)   =0.0     !daily accu. net photosyn. for canopy over snow subarea

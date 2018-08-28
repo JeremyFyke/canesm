@@ -6,8 +6,8 @@
 
 
 
-subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, & 
-                       lfstatus, THFC, THLW, fcancmx, nfertil, ndeposit,  &
+subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, & 
+                       THFC, THLW, fcancmx, CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit,        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
@@ -54,9 +54,12 @@ real,dimension(ilg,ignd),intent(in)    :: zbotw       !<input: bottom of soil la
 real,dimension(ilg,icc),intent(in)     :: fcancmx     !<max. fractional coverage of ctem's 9 pfts, but this can be
                                                       !<modified by land-use change, and competition between pfts.
 real,dimension(ilg,ignd)               :: THFC        !<input: field capacity soil moisture content 
-real,dimension(ilg,ignd)               :: THLW        !<input: wilting point soil moisture content 
+real,dimension(ilg,ignd)               :: THLW        !<input: wilting point soil moisture content
+real,dimension(ilg)                    :: soilPH      !<soil PH
 real,dimension(ilg),intent(in)         :: nfertil     !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 real,dimension(ilg),intent(in)         :: ndeposit    !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+real,dimension(ilg)                    :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+real,dimension(ilg)                    :: USTARBS_GA  !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 
 !----- outputs
 real,dimension(ilg),intent(out)        :: bnf_anthrop !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
@@ -141,17 +144,16 @@ do 03 i = il1, il2
 !write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !to check fertilizer influx
 !write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !to check bnf/deposition influx
 
+!write(*,*)'iday, nh4_mass_g= ',iday,nh4_mass_g(i)
+    
 03  continue
 
 
 
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
-!call volatil(il1,  il2,  thliqg,  zbotw, tbar, isand, iday, iyear, &
-!           THFC, THLW, fcancmx, bnf,   bnf_anthrop, bnf_natural, &
-!           bnfveg)
+call volatilnh3(il1,  il2, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass)
     
-
-    
+!write(*,*)'in n_processes, CFLUX_GA= ',CFLUX_GA(:)
 
 
 !if (iday.eq.365) then
