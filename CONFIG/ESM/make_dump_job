@@ -453,15 +453,15 @@ else
   DELHISTBE=''
 fi
 
-# Dump history files to tape
-if [ $with_dump_hist -eq 1 ]; then
+# Dump history files to tape (parallel job to diagnostic string)
+if [ $with_dump_hist -eq 1 -a $with_dump_parallel -eq 1 ]; then
   DUMPHIST='canesm_dump_hist:1m'
 else
   DUMPHIST=''
 fi
 
-# Dump diagnostic files to tape
-if [ $with_dump_diag -eq 1 ]; then
+# Dump diagnostic files to tape (parallel job to diagnostic string)
+if [ $with_dump_diag -eq 1 -a $with_dump_parallel -eq 1 ]; then
   DUMPDIAG='canesm_dump_diag:12m'
 else
   DUMPDIAG=''
@@ -523,21 +523,21 @@ else
   TIMESERIES=''
 fi
 
-# Delete history files on ppp after diagnostics are done
-if [ $with_delhistFE -eq 1 ]; then
+# Delete history files on ppp after diagnostics are done (parallel job to diagnostic string)
+if [ $with_delhistFE -eq 1 -a $with_dump_parallel -eq 1 ]; then
   DELHISTFE="mdeleteFE:${chunk_size}m"
 else
   DELHISTFE=''
 fi
 
-# Delete diagnostic files on ppp after dumping is done
-if [ $with_deldiag -eq 1 ]; then
+# Delete diagnostic files on ppp after dumping is done (parallel job to diagnostic string)
+if [ $with_deldiag -eq 1 -a $with_dump_parallel -eq 1 ]; then
   DELDIAG="mdeleteDIAG:${chunk_size}m"
 else
   DELDIAG=''
 fi
 
-# Delete diagnostic files on ppp after dumping is done
+# Dump/delete files on ppp in a parallel job
 if [ $with_dump_parallel -eq 1 ]; then
   DUMPPOST="canesm_dump_post:12m"
 else
@@ -545,7 +545,7 @@ else
 fi
 
 # Create the complete job string
-JOBDESC="$DELHISTFE $DUMPPOST"
+JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
