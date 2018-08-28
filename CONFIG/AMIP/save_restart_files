@@ -74,6 +74,7 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar
 save x mc_${runid_out}_${date_out}_cplrs.tar
 release x
 
-save $curdir/PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm nocp=off
+cp -p $curdir/PHYS_PARM_${runid_out} .
+save PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
