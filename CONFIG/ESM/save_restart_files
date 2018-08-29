@@ -78,6 +78,7 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp
 save x mc_${runid_out}_${date_out}_nemors
 release x
 
-save $curdir/PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_PHYS_PARM
+cp -p $curdir/PHYS_PARM_${runid_out} .
+save PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
