@@ -152,13 +152,13 @@ dump_hist_file_suffix_list="gs ss rs_nmf${months_rs} an${months_rs} ab${months_r
 # Append CMIP6 related suffixes
 if [ ${nemo_ar6_diag} = on ] ; then
 
-   xc2ppp_suffix_list="${xc2ppp_suffix_list} 1m_grid_t_ar6${months_gcm} 1m_grid_t_trd${months_gcm} 1m_grid_u_ar6${months_gcm} 1m_grid_v_ar6${months_gcm} 1m_grid_w_ar6${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6${months_gcm} 1d_grid_u_ar6${months_gcm} 1d_grid_v_ar6${months_gcm} 1d_icemod${months_gcm} 1d_diaptr${months_gcm}"
+   xc2ppp_suffix_list="${xc2ppp_suffix_list} 1m_grid_t_ar6${months_gcm} 1m_grid_u_ar6${months_gcm} 1m_grid_v_ar6${months_gcm} 1m_grid_w_ar6${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6${months_gcm} 1d_grid_u_ar6${months_gcm} 1d_grid_v_ar6${months_gcm} 1d_icemod${months_gcm} 1d_diaptr${months_gcm} 1y_grid_t_ar6${months_gcm}"
 
-   mdeleteBE_suffix_list="${mdeleteBE_suffix_list} 1m_grid_t_ar6 1m_grid_t_trd 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr"
+   mdeleteBE_suffix_list="${mdeleteBE_suffix_list} 1m_grid_t_ar6 1m_grid_u_ar6 1m_grid_v_ar6 1m_grid_w_ar6 1m_scalar_ar6.nc 1d_grid_t_ar6 1d_grid_u_ar6 1d_grid_v_ar6 1d_icemod 1d_diaptr 1y_grid_t_ar6"
 
-   mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6.nc 1m_grid_t_trd.nc 1m_grid_u_ar6.nc 1m_grid_v_ar6.nc 1m_grid_w_ar6.nc 1m_scalar_ar6.nc 1d_grid_t_ar6.nc 1d_grid_u_ar6.nc 1d_grid_v_ar6.nc 1d_icemod.nc 1d_diaptr.nc"
+   mdeleteFE_suffix_list="${mdeleteFE_suffix_list} 1m_grid_t_ar6.nc 1m_grid_u_ar6.nc 1m_grid_v_ar6.nc 1m_grid_w_ar6.nc 1m_scalar_ar6.nc 1d_grid_t_ar6.nc 1d_grid_u_ar6.nc 1d_grid_v_ar6.nc 1d_icemod.nc 1d_diaptr.nc 1y_grid_t_ar6.nc"
 
-   dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_t_trd.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm}"
+   dump_hist_file_suffix_list="${dump_hist_file_suffix_list} 1m_grid_t_ar6.nc${months_gcm} 1m_grid_u_ar6.nc${months_gcm} 1m_grid_v_ar6.nc${months_gcm} 1m_grid_w_ar6.nc${months_gcm} 1m_scalar_ar6.nc${months_gcm} 1d_grid_t_ar6.nc${months_gcm} 1d_grid_u_ar6.nc${months_gcm} 1d_grid_v_ar6.nc${months_gcm} 1d_icemod.nc${months_gcm} 1d_diaptr.nc${months_gcm} 1y_grid_t_ar6.nc${months_gcm}"
 
 fi
 
