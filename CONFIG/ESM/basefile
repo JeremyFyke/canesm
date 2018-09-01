@@ -33,7 +33,7 @@
  username="acrnxxx"; user="XXX"; nqsprfx="${model}"; nqsext="";
 
  initime=1801;  initmem="15000mb";
- gcmtime=18000; gcmmem="15000mb";
+ gcmtime=10800; gcmmem="15000mb";
 
  iyear=" 1850"; iday="  001"; gmt=" 0.00"; incd="    1";
 
@@ -364,8 +364,7 @@ couplermod="00000";
    atmsteps="  86400";
    ocnsteps="  86400";
 #
-   ksteps="   96";
-#     ksteps="   96" = 86400/900 = 96
+   ksteps\="$isbeg";
    loop=1;
 
 # -----------------------------------------------------------

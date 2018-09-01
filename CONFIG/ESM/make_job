@@ -145,6 +145,7 @@ cat >> $jobdefs << end_jobdefs
   debug=$debug
   crawork=${runid}_${modljob_sfx}
   gcmtime=$gcmtime
+  delt=$delt
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -313,18 +314,19 @@ cat >> $jobdefs << end_jobdefs
   coupled=on
   ocnmod="00002"
   icemod="00001"
-  # Use a 1 day coupling frequency
-  ksteps=96
-  isbeg=96
-  israd=96
-  # Use a 3 hour coupling frequency
-  # ksteps=12
-  # isbeg=12
-  # israd=96 # set 24-h saving frequency
-  # Use a 1 hour coupling frequency
-  # ksteps=4
-  # isbeg=4
-  # israd=4
+
+  # Coupling frequency
+  isbeg=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+  # isbeg=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+  # isbeg=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
+
+  # derive other frequency indices based on delt
+  israd=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # accumulated fields
+  issp=`echo  6 $delt | awk '{printf "%d",$1*3600/$2}'` # spectral fields
+  isgg=`echo  6 $delt | awk '{printf "%d",$1*3600/$2}'` # gridded progn. fields
+  istr=`echo 6 $delt | awk '{printf "%d",$1*3600/$2}'` # tracers
+  icsw=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # S/W rad. computations
+  iclw=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # L/W rad. computations
 
   # Save coupler history files to DATAPATH
   save_cplhist=on

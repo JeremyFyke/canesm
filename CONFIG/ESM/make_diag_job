@@ -207,6 +207,7 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
+  delt=$delt
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
