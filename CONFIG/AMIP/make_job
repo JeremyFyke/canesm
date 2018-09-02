@@ -261,8 +261,13 @@ cat >> $jobdefs << end_jobdefs
 
   # Coupling frequency
   isbeg=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+  ksteps=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+
   # isbeg=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+  # ksteps=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+
   # isbeg=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
+  # ksteps=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
 
   # derive other frequency indices based on delt
   israd=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # accumulated fields
