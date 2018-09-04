@@ -239,17 +239,17 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.false.
+  couple_serial=.true.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  # specified_bc_year_offset=1
+  specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
-  # offset_year=1
+  offset_year=1
 
   # year_rtdiag_start is used in the AGCM run time diagnostic file name
   year_rtdiag_start=$year_rtdiag_start
