@@ -21,7 +21,10 @@ uxxx=mc
 start=3201
 stop=3201
 
-# months for GCM and restart files 
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
+
+# months for GCM and restart files
 if [ $months_run_gcm -eq 1 ] ; then
   months_gcm="+1,2,3,4,5,6,7,8,9,10,11,12"
   months_rs="+1,2,3,4,5,6,7,8,9,10,11,12"
