@@ -18,8 +18,12 @@ uxxx=mc
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=3201
-stop=3201
+start=2004
+stop=2008
+
+# with_pool = 1 means include pooling of diagnostic files
+# with_pool = anything else means do not include pooling
+with_pool=1
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
