@@ -58,12 +58,6 @@ nemo_rtd_mons=`echo $months_gcm | sed 's/+//' | tr ',' ' ' | xargs printf "%02d 
 # frequency for GCMPAK
 months_pack="-${months_run_gcm}m"
 
-# float1=on  for 32-bit AGCM, float1=off for 64-bit AGCM
-float1=on
-
-# total number of NEMO tiles
-nemo_jpnij=144
-
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
 # Internal definitions
