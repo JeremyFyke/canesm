@@ -316,13 +316,16 @@ cat >> $jobdefs << end_jobdefs
   icemod="00001"
 
   # Coupling frequency
-  isbeg=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
-  ksteps=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+  # # 24-hr
+  # isbeg=`echo  24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+  # ksteps=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
 
-  # isbeg=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
-  # ksteps=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+  # 3-hr
+  isbeg=`echo  3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+  ksteps=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
 
-  # isbeg=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
+  # # 1-hr
+  # isbeg=`echo  1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
   # ksteps=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
 
   # derive other frequency indices based on delt
