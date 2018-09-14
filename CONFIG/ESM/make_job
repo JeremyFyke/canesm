@@ -37,99 +37,6 @@ for arg in "$@"; do
   esac
 done
 
-
-case $runmode in
-  NEMO-AGCM-pi) # NEMO coupled with CanAM with forcings fixed at year 1850
-             em_aerosols=-185001
-             conc_ozone=-185001
-             ghg_co2=18500101
-             ghg_ch4=18500101
-             ghg_n2o=18500101
-             ghg_cfc11=18500101
-             ghg_cfc12=18500101
-             vtau_scn_mode=-185001
-             lndcvrmod="01850"
-             vtaufile_type=2
-	     ioztyp='"    6"'
-	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_1850
-	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_1850
-	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_1850
-	     vtaufile=cmip_canesm_radiation_1850_control_v3.0.1
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
-             emis_co2_file=zero_emissions
-             # Scalar time-series input  files
-             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
-             ;;
-  NEMO-AGCM-hist) # NEMO coupled with CanAM with time evolving forcings
-             em_aerosols=-1
-             conc_ozone=-1
-             ghg_co2=-1
-             ghg_ch4=-1
-             ghg_n2o=-1
-             ghg_cfc11=-1
-             ghg_cfc12=-1
-             vtau_scn_mode=-1
-             lndcvrmod="12345"
-             vtaufile_type=2
-	     ioztyp='"    6"'
-	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
-	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
-	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
-             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
-             # Scalar time-series input  files
-             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
-             ;;
-  NEMO-AGCM-hist_CMIP5) # NEMO coupled with CanAM with CMIP5 time evolving forcings
-             em_aerosols=-1
-             conc_ozone=-1
-             ghg_co2=-1
-             ghg_ch4=-1
-             ghg_n2o=-1
-             ghg_cfc11=-1
-             ghg_cfc12=-1
-             vtau_scn_mode=-1
-             lndcvrmod="12345"
-             vtaufile_type=1
-	     ioztyp='"    4"'
-	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=rcp45_ozone_rad_1850_2100_monthly_128_64_\$year
-	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=urks_ar5_rcp45_1850_2100_128_64_int_\$year
-	     vtaufile=sato_volcanic_4_tau_t63_1850_2300_monthly_\$year
-	     lndcvr=uvalsml_luh_av1_1850_2100_rcp45_land_cover_crops_linear_128_64_\$year
-             # Scalar time-series input  files
-             ghg_scenario=cmip5_ghg_rcp45_v1
-             ;;
-  SPBC-AGCM) # Read CanAM boundary conditions from a file in the coupler with time evolving forcings
-             em_aerosols=-1
-             conc_ozone=-1
-             ghg_co2=-1
-             ghg_ch4=-1
-             ghg_n2o=-1
-             ghg_cfc11=-1
-             ghg_cfc12=-1
-             vtau_scn_mode=-1
-             lndcvrmod="12345"
-             vtaufile_type=2
-	     ioztyp='"    6"'
-	     # Large forcing data files that are broken up into 1 year chunks
-	     oz_rad_trans=cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\$year
-	     oz_chem_trans=rcp45_ozone_chem_1850_2100_monthly_128_64_\$year
-	     lltrans=input4mips_emissions_cmip_175001_201412_128_64_v1_\$year
-	     vtaufile=cmip_canesm_radiation_185001-201412_v3.0.1_\$year
-	     lndcvr=uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\$year
-             emis_co2_file=co2_nolu_rcp45_1850-2100_128x64_mm_\$year
-             # Scalar time-series input  files
-             ghg_scenario=mole_fraction_in_air_input4MIPs_GHGConcentrations_CMIP_UoM-CMIP-1-2-0_gr1-GMNHSH_0000-2014_v1
-             ;;
-  *) echo "Invalid runmode = $runmode"
-     exit 1 ;;
-esac
-
 stamp=`date "+%j%H%M%S"$$`
 jobdefs=jobdefs_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
@@ -146,6 +53,9 @@ cat >> $jobdefs << end_jobdefs
   crawork=${runid}_${modljob_sfx}
   gcmtime=$gcmtime
   delt=$delt
+
+  # cpp defs file
+  cppdefs_file=$cppdefs_file
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
