@@ -18,10 +18,20 @@ uxxx=mc
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=3201
-stop=3201
+start=2003
+stop=2003
 
-# months for GCM and restart files 
+# The chunk_size in months (must correspond to an integer number of years)
+chunk_size=12
+
+# with_pool = 1 means include pooling of diagnostic files
+# with_pool = 0 means do not include pooling
+with_pool=0
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
+
+# months for GCM and restart files
 if [ $months_run_gcm -eq 1 ] ; then
   months_gcm="+1,2,3,4,5,6,7,8,9,10,11,12"
   months_rs="+1,2,3,4,5,6,7,8,9,10,11,12"
@@ -47,12 +57,6 @@ nemo_rtd_mons=`echo $months_gcm | sed 's/+//' | tr ',' ' ' | xargs printf "%02d 
 
 # frequency for GCMPAK
 months_pack="-${months_run_gcm}m"
-
-# float1=on  for 32-bit AGCM, float1=off for 64-bit AGCM
-float1=on
-
-# total number of NEMO tiles
-nemo_jpnij=144
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -207,6 +211,7 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
+  delt=$delt
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -465,7 +470,6 @@ fi
 
 # Repack AGCM history files.
 if [ $with_gcmpak -eq 1 ]; then
-#  [ -s basefile_gcmpak ]   || bail "basefile_gcmpak is missing or empty"
   GCMPAK="canesm_gcmpak:${months_pack}"
 else
   GCMPAK=''
@@ -473,7 +477,6 @@ fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
-#  [ -s basefile_rtd ]   || bail "basefile_rtd is missing or empty"
   RTDIAG="canesm_rtd:12m"
   echo "Doing AGCM RTD"
 else
@@ -481,7 +484,6 @@ else
 fi
 
 if [ $with_rtd_nemo -eq 1 ]; then
-#  [ -s basefile_rtd_nemo ]   || bail "basefile_rtd_nemo is missing or empty"
   RTDIAG_NEMO="canesm_rtd_nemo:12m"
   echo "Doing NEMO RTD"
 else
@@ -489,7 +491,6 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-#  [ -s basefile_nemo_rbld ]   || bail "basefile_nemo_rbld is missing or empty"
   RBLD_NEMO="canesm_nemo_rbld:${months_pack}"
   echo "Doing REBUILD of NEMO tiles"
 else
@@ -497,7 +498,6 @@ else
 fi
 
 if [ $with_rtd_cpl -eq 1 ]; then
-#  [ -s basefile_rtd_coupler ]   || bail "basefile_rtd_coupler is missing or empty"
   RTDIAG_CPL="canesm_rtd_coupler:12m"
   echo "Doing Coupler RTD"
 else
@@ -506,7 +506,6 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-#  [ -s basefile_diag ]  || bail "diag_base=$diag_base is missing or empty"
   CREATEDIAG="canesm_diag:m"
 else
   CREATEDIAG=''

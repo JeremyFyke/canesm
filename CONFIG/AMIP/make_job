@@ -6,7 +6,7 @@
 . canesm.cfg
 
 # A model run with post-processing on ppp
-JOBDESC="${runid}_base:m canesm_post:12m"
+JOBDESC="${runid}_base:m"
 
 # Check consistency of $year_rtdiag_start vs $start
 start_year=`echo $start | cut -f1 -d':'`
@@ -145,6 +145,7 @@ cat >> $jobdefs << end_jobdefs
   debug=$debug
   crawork=${runid}_${modljob_sfx}
   gcmtime=$gcmtime
+  delt=$delt
 
   # Parameters that change with runmode
   em_aerosols=$em_aerosols
@@ -238,17 +239,17 @@ cat >> $jobdefs << end_jobdefs
   # couple_serial = .true. means couple in serial mode (the agcm runs then the ocean runs)
   # This should never be set unless debugging requires serial mode
   # The only valid values for couple_serial are .true. or .false. (default .false.)
-  couple_serial=.false.
+  couple_serial=.true.
 
   # A value to add to the year (coupler time) when reading AGCM specified boundary conditions
   # (GT, SIC, SICN) from a file to get a different year from the file
   # specified_bc_year_offset is added to the current year, as determined by the coupler,
   # so a negative value will be subtracted
-  # specified_bc_year_offset=1
+  specified_bc_year_offset=1
 
   # The number of years to add to the kount value found in the restart to make it consistent
   # with the actual date used when creating the submission job
-  # offset_year=1
+  offset_year=1
 
   # year_rtdiag_start is used in the AGCM run time diagnostic file name
   year_rtdiag_start=$year_rtdiag_start
@@ -257,18 +258,24 @@ cat >> $jobdefs << end_jobdefs
   coupled=on
   ocnmod="00002"
   icemod="00001"
-  # Use a 1 day coupling frequency
-  ksteps=96
-  isbeg=96
-  israd=96
-  # Use a 3 hour coupling frequency
-  # ksteps=12
-  # isbeg=12
-  # israd=96 # set 24-h saving frequency
-  # Use a 1 hour coupling frequency
-  # ksteps=4
-  # isbeg=4
-  # israd=4
+
+  # Coupling frequency
+  isbeg=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+  ksteps=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 day (24 hr) coupling frequency
+
+  # isbeg=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+  # ksteps=`echo 3 $delt | awk '{printf "%d",$1*3600/$2}'` # 3 hr coupling frequency
+
+  # isbeg=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
+  # ksteps=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # 1 hr coupling frequency
+
+  # derive other frequency indices based on delt
+  israd=`echo 24 $delt | awk '{printf "%d",$1*3600/$2}'` # accumulated fields
+  issp=`echo  6 $delt | awk '{printf "%d",$1*3600/$2}'` # spectral fields
+  isgg=`echo  6 $delt | awk '{printf "%d",$1*3600/$2}'` # gridded progn. fields
+  istr=`echo 6 $delt | awk '{printf "%d",$1*3600/$2}'` # tracers
+  icsw=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # S/W rad. computations
+  iclw=`echo 1 $delt | awk '{printf "%d",$1*3600/$2}'` # L/W rad. computations
 
   # Save coupler history files to DATAPATH
   save_cplhist=on
