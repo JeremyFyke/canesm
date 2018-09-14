@@ -77,7 +77,8 @@
      &                    Cmossmas, litrmsmoss,  wtable,                &
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep,  bnf,         &
-     &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+     &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass,   &
+     &                    no3_mass)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -286,6 +287,7 @@ real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green le
 !real, dimension(ilg,icc), intent(inout)  :: ngleafmas_s  !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 
 real, dimension(ilg,iccp1), intent(inout) :: nh4_mass     !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: no3_mass     !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
 
 real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
@@ -2150,7 +2152,7 @@ call peatDayEnd(il2)
 if (Ncycle_on) then
 
    call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass)
 endif
 
 

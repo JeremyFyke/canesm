@@ -56,7 +56,7 @@
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
      6      bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,
-     7      nh4_massgat,
+     7      nh4_massgat, no3_massgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -112,7 +112,7 @@ c
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
      6      bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,
-     7      nh4_massrow)
+     7      nh4_massrow, no3_massrow)
 !    8      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
 
 
@@ -384,10 +384,12 @@ c--- Nitrogen related variables
       real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
      1     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
      2     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
+     +     no3_massgat(ilg,iccp1),
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
-     6     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1)
+     6     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1),
+     7     no3_massrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
@@ -576,7 +578,8 @@ c
           nbpveggat(k,l)     = nbpvegrow(ilmos(k),jlmos(k),l)
           bnfveggat(k,l)     = bnfvegrow(ilmos(k),jlmos(k),l)
           nh4_massgat(k,l)   = nh4_massrow(ilmos(k),jlmos(k),l)
-
+          no3_massgat(k,l)   = no3_massrow(ilmos(k),jlmos(k),l)
+          
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)

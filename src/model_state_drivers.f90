@@ -487,7 +487,8 @@ contains
         real, pointer, dimension(:,:)   :: dmoss             !<depth of living moss (m)
         real, pointer, dimension(:)     :: grclarea          !<area of the grid cell, \f$km^2\f$
 
-        real, pointer, dimension(:,:,:) :: nh4_massrow
+        real, pointer, dimension(:,:,:) :: nh4_massrow       !<ammonium pool (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: no3_massrow       !<nitrate pool (\f$g N/m^2\f$)
         real, pointer, dimension(:,:)   :: soilPHrow
 
         ! local variables
@@ -538,6 +539,7 @@ contains
         litrmsmoss        => vrot%litrmsmoss
         dmoss             => vrot%dmoss
         nh4_massrow       => vrot%nh4_mass
+        no3_massrow       => vrot%no3_mass
         soilPHrow         => vrot%soilPH
         
         grclarea          => vgat%grclarea
@@ -764,6 +766,7 @@ contains
             pandaysrow = ncGet3DVar(initid, 'pandays', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
             if (Ncycle_on) then
                nh4_massrow = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+               no3_massrow = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
                soilPHrow   = ncGet2DVar(initid, 'soilPH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
             endif
 
@@ -840,6 +843,7 @@ contains
                             soilcmasrow(i,m,j)= 0.0
                             if (Ncycle_on) then
                                nh4_massrow(i,m,j)= 0.0
+                               no3_massrow(i,m,j)= 0.0
                             endif
                         enddo
                     end do ! nmtest
@@ -926,8 +930,8 @@ contains
         real, pointer, dimension(:,:) :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: dmoss             !<depth of living moss (m)
 
-        real, pointer, dimension(:,:,:) :: nh4_massrow
-
+        real, pointer, dimension(:,:,:) :: nh4_massrow     !<ammonium pool (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: no3_massrow     !<nitrate pool (\f$g N/m^2\f$)
 
         ! local variables
         real, parameter :: TFREZ = 273.16
@@ -968,6 +972,7 @@ contains
         litrmsmoss        => vrot%litrmsmoss
         dmoss             => vrot%dmoss
         nh4_massrow       => vrot%nh4_mass
+        no3_massrow       => vrot%no3_mass
 
         FCANROT           => class_rot%FCANROT
         FAREROT           => class_rot%FAREROT
@@ -1022,6 +1027,7 @@ contains
             call ncPut2DVar(rsid, 'litrmsmoss', litrmsmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut2DVar(rsid, 'dmoss', dmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut3DVar(rsid, 'nh4_mass', nh4_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+            call ncPut3DVar(rsid, 'no3_mass', no3_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
 
             if (PFTCompetition) then
 

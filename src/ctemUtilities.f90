@@ -489,6 +489,7 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:) :: nh4_massrow
+    real, pointer, dimension(:,:,:) :: no3_massrow
     real, pointer, dimension(:,:,:) :: fcancmxrow
     real, pointer, dimension(:,:,:) :: lmaxtrow
     real, pointer, dimension(:,:,:) :: smaxtrow
@@ -569,6 +570,7 @@ subroutine ctemInit(nltest,nmtest)
     litrmassrow       => vrot%litrmass
     soilcmasrow       => vrot%soilcmas
     nh4_massrow       => vrot%nh4_mass
+    no3_massrow       => vrot%no3_mass
     fcancmxrow        => vrot%fcancmx
     peatdeprow        => vrot%peatdep
     anmossac_t        => ctem_tile%anmossac_t

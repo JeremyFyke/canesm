@@ -2,7 +2,7 @@
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Nitrogen Cycle Subroutine
 !!
-!!This subroutine includes and calls all the processes and parts of the code related to the Nitrogen cycle.
+!!This subroutine includes/calls all the processes/subroutines related to the Nitrogen cycle.
 
 
 
@@ -10,7 +10,7 @@ subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, 
                        THFC, THLW, fcancmx, CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit,        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
-                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass)
+                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass)
 !-------------------- outputs above this line 
 !
 !----------------------------------------------------------------------
@@ -67,19 +67,22 @@ real,dimension(ilg),intent(out)        :: bnf_natural !<grid avg. natural biolog
 real,dimension(ilg),intent(out)        :: bnf         !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$) 
 real,dimension(ilg,iccp1),intent(out)  :: bnfveg      !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: nh4_mass    !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$) 
+real,dimension(ilg,iccp1),intent(out)  :: no3_mass    !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- variables updated
 
 !----- local variables
 integer,dimension(ilg) :: start_fert_day !<start day of applying fertilizer
 integer,dimension(ilg) :: end_fert_day   !<end day of applying fertilizer
-real,dimension(ilg)    :: nh4_mass_g     !<grid average NH4 pool, used only for checking in/out-fluxes on N to/from the pool.
+real,dimension(ilg)    :: nh4_mass_g     !<grid average NH4 pool, used only for checking in/out-fluxes of N to/from the pool.
+real,dimension(ilg)    :: no3_mass_g     !<grid average NO3 pool, used only for checking in/out-fluxes of N to/from the pool.
 real,dimension(ilg)    :: barefrac       !<bare fraction of each grid cell
 
 
 !***************************************************************************************************************
 barefrac(:)   = 1.0
 nh4_mass_g(:) = 0.0
+no3_mass_g(:) = 0.0
 
 !--- Biological Nitrogen Fixation (BNF)
 
@@ -120,8 +123,9 @@ do 01 j = 1, icc
      endif
 
     !---Deposition
-     nh4_mass(i,j) = nh4_mass(i,j) + ndeposit(i)/365.
-
+     nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
+     no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
+     
     !---just to test the outflux from nh4_mass
 !    nh4_mass(i,j)=nh4_mass(i,j) - nh4_mass(i,j)*(1/1000.)
 
@@ -132,19 +136,23 @@ do 01 j = 1, icc
 !--- Do the bare ground, too.
 !pftkind = 'bare    '
 do 03 i = il1, il2
-   nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + bnfveg(i,iccp1) + ndeposit(i)/365.
+   nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + bnfveg(i,iccp1) + 0.5*ndeposit(i)/365.
+   no3_mass(i,iccp1) = no3_mass(i,iccp1) + 0.5*ndeposit(i)/365.
    
    do 04 j = 1, icc
       nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
+      no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
       barefrac(i)   = barefrac(i)-fcancmx(i,j)
 04 continue
     nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
-
+    no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
+    
 
 !write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !to check fertilizer influx
 !write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !to check bnf/deposition influx
-
 !write(*,*)'iday, nh4_mass_g= ',iday,nh4_mass_g(i)
+
+!write(*,*)'iday, no3_mass_g, ndeposit= ',iday,no3_mass_g(i),sum(no3_mass(i,1:9)*fcancmx(i,1:9))+no3_mass(i,10)*barefrac(i) !to check deposition influx
     
 03  continue
 
