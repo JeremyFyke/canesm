@@ -5,15 +5,15 @@
 # Source the config file
 . canesm.cfg
 
-# Check consistency of $year_rtdiag_start vs $start
-start_year=`echo $start | cut -f1 -d':'`
-if [ $year_rtdiag_start -gt $start_year ] ; then
-  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > start=$start"
+# Check consistency of $year_rtdiag_start vs $year_start
+year_start1=`echo $year_start | cut -f1 -d':'`
+if [ $year_rtdiag_start -gt $year_start1 ] ; then
+  echo "ERROR: year_rtdiag_start=$year_rtdiag_start > year_start=$year_start"
   echo "Please correct year_rtdiag_start and try again."
   exit 1
 fi
-if [ $year_rtdiag_start -ne $start_year ] ; then
-  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start=$start !!!"
+if [ $year_rtdiag_start -ne $year_start1 ] ; then
+  echo "WARNING: year_rtdiag_start=$year_rtdiag_start != year_start=$year_start !!!"
   read -p "Do you want to continue? y/[n] " -n 1 -r
   echo
   if [[ ! $REPLY =~ ^[Yy]$ ]] ; then
@@ -22,8 +22,8 @@ if [ $year_rtdiag_start -ne $start_year ] ; then
   fi
 fi
 
-start_time=(${start//:/ })
-stop_time=(${stop//:/ })
+start_time=(${year_start//:/ })
+stop_time=(${year_stop//:/ })
 printf -v date1 "%3.3dm%2.2d" ${start_time[0]:-1} ${start_time[1]:-1}
 printf -v date2 "%3.3dm%2.2d" ${stop_time[0]:-1} ${stop_time[1]:-12}
 if [[ ${#start_time[@]} -gt 2 ]]; then
@@ -40,4 +40,8 @@ stamp=`date "+%j%H%M%S"$$`
 jobdefs=jobdefs_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
-cccjob --out=$fout --job="canesm_cgcm:m" --start=$start --stop=$stop crawork=${runid}_${modljob_sfx} canesm.cfg
+# Create jobdefs file with all variable definitions
+cat canesm.cfg | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]=[^ ]' > $jobdefs
+
+cccjob --out=$fout --job="canesm_cgcm:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
+rm -f $jobdefs
