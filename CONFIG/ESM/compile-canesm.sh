@@ -29,7 +29,7 @@ if [ "$float1" = "on" ] ; then
 else
   flag32bit=""
 fi
-echo float1=$float1 flag32bit=$flag32bit
+#echo float1=$float1 flag32bit=$flag32bit
 
 # *** COMPILATION ***
 #
@@ -59,10 +59,10 @@ compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .
 wait
 
 # Create symlinks to build directories for CanAM and CanCPL
-rm -f build_agcm build_coupler
+rm -f build_agcm build_coupler build_nemo
 ln -s $CCRNSRC/build/agcm/build    build_agcm
 ln -s $CCRNSRC/build/coupler/build build_coupler
-ln -s $CCRNSRC/build/nemo build_nemo
+ln -s $CCRNSRC/build/nemo          build_nemo
 
 echo "Compiling ALL - DONE!"
 

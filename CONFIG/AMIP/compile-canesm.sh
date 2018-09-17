@@ -23,13 +23,13 @@ fi
 . REPLACEMENT_PATH_TO_SOURCE
 
 # Determine float1 value
-eval `grep "^ *float1=" $MODEL_JOB | head -1`
+eval `grep -m 1 "^ *float1=" $MODEL_JOB`
 if [ "$float1" = "on" ] ; then
   flag32bit="b"
 else
   flag32bit=""
 fi
-echo float1=$float1 flag32bit=$flag32bit
+#echo float1=$float1 flag32bit=$flag32bit
 
 # *** COMPILATION ***
 #
