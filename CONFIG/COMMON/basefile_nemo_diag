@@ -108,7 +108,7 @@ cat > Execute_Script <<'end_of_script'
 ######################################
 # Time mean (1d_diaptr -> 1m_diaptr) #
 ######################################
-  [ -L 1d_diaptr_${fmon} ] && cdo monmean 1d_diaptr_${fmon} 1m_diaptr_${fmon}.nc
+  [ -L 1d_diaptr_${fmon} ] && cdo -b F64 monmean 1d_diaptr_${fmon} 1m_diaptr_${fmon}.nc
 
 # Remove attributes FillValue & missing_value
   [ -s mfo.nc ] && chmod u+w mfo.nc || bail "mfo.nc does not exist"
