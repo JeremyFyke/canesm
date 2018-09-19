@@ -308,7 +308,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
   nemo_rtd_mons=$nemo_rtd_mons
 
-  # Pooling/time series realted variables
+  # Pooling/time series related variables
   diag_uxxx=d$ch2
   pool_uxxx=p$ch2
 
@@ -384,76 +384,6 @@ fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_diag_job"
 
-# Pool diagnostic files
-pool_flist=tmp_pool_flist_$stamp
-dump_list_pool_sv=''
-dump_list_pool_arclabel=''
-dump_list_pool_rmdskcpy=''
-if [ $with_pool -eq 1 ]; then
-  # Determine chunk size in years to use with [ca]pool, which
-  # will only accept a pooling interval in years
-  # This implies that chunk_size (in months) must correspond
-  # to an integer number of years
-  chunk_size_ok=`echo $chunk_size|awk '{if($1%12==0){print "1"}else{print "0"}}' -`
-  [ $chunk_size_ok -eq 0 ] &&
-      bail "Chunk size $chunk_size months must be an integer number of years."
-  chunk_size_y=`echo $chunk_size|awk '{printf "%d",$1/12}' -`
-  if [ $chunk_size_y -gt 1 ]; then
-    POOLING=`echo "${ch2}pool:${chunk_size_y}y"|sed 's/ //g'`
-  else
-    # The ?pool alias will not allow a pooling interval of 1 year or less
-    first_djf_on_disk=1
-    if [ $first_djf_on_disk -eq 1 ]; then
-      # The first DJF should be on disk ... pool all seasons
-      POOLING="pool_sea:DMJS pool_ann:${chunk_size}m"
-      rm -f $pool_flist
-      cat <<EOF >$pool_flist
-p${ch2}_${runid}_${start_year}_djf_gp
-p${ch2}_${runid}_${start_year}_djf_xp
-p${ch2}_${runid}_${start_year}_jja_gp
-p${ch2}_${runid}_${start_year}_jja_xp
-p${ch2}_${runid}_${start_year}_mam_gp
-p${ch2}_${runid}_${start_year}_mam_xp
-p${ch2}_${runid}_${start_year}_son_gp
-p${ch2}_${runid}_${start_year}_son_xp
-p${ch2}_${runid}_${start_year}_ann_gp
-p${ch2}_${runid}_${start_year}_ann_xp
-EOF
-    else
-      # Assume the first DJF is not on disk
-      POOLING="pool_sea:MJS pool_ann:${chunk_size}m"
-      rm -f $pool_flist
-      cat <<EOF >$pool_flist
-p${ch2}_${runid}_${start_year}_jja_gp
-p${ch2}_${runid}_${start_year}_jja_xp
-p${ch2}_${runid}_${start_year}_mam_gp
-p${ch2}_${runid}_${start_year}_mam_xp
-p${ch2}_${runid}_${start_year}_son_gp
-p${ch2}_${runid}_${start_year}_son_xp
-p${ch2}_${runid}_${start_year}_ann_gp
-p${ch2}_${runid}_${start_year}_ann_xp
-EOF
-    fi
-    # DUMPOOL="dump_list_pool=${pool_flist}:${chunk_size}m"
-    DUMPOOL=''
-    dump_list_pool_arclabel="p${ch2}_${runid}_${chunk_ym_range}_pooled"
-    echo "  dump_list_pool_arclabel=$dump_list_pool_arclabel" >> $jobdefs
-    # Ensure that the copy of the pooled files on the cfs disk buffer
-    # gets deleted as soon as it has been written to tape
-    dump_list_pool_rmdskcpy=on
-    echo "  dump_list_pool_rmdskcpy=$dump_list_pool_rmdskcpy" >> $jobdefs
-
-    # DELPOOL="del_list_pool=${pool_flist}:${chunk_size}m"
-    DELPOOL=''
-    POOLING="$POOLING $DUMPOOL $DELPOOL"
-    # pool_uxxx must be set explicitly for the case of pooling 1 year or less
-    pool_uxxx="p$ch2"
-    echo "  pool_uxxx=$pool_uxxx" >> $jobdefs
-  fi
-else
-  POOLING=''
-fi
-
 # Define job descriptions for components of the job string
 
 # Copy history files from the back end to sitestore
@@ -475,20 +405,6 @@ if [ $with_delhistBE -eq 1 ]; then
   DELHISTBE="mdeleteBE:${chunk_size}m"
 else
   DELHISTBE=''
-fi
-
-# Dump history files to tape (serial job in diagnostic string)
-if [ $with_dump_hist -eq 1 -a $with_dump_parallel -ne 1 ]; then
-  DUMPHIST='dump_hist:1m'
-else
-  DUMPHIST=''
-fi
-
-# Dump diagnostic files to tape (serial job in diagnostic string)
-if [ $with_dump_diag -eq 1 -a $with_dump_parallel -ne 1 ]; then
-  DUMPDIAG='canesm_dump_diag:12m'
-else
-  DUMPDIAG=''
 fi
 
 # Repack AGCM history files.
@@ -541,29 +457,15 @@ else
   TIMESERIES=''
 fi
 
-# Delete history files on ppp after diagnostics are done (serial job in diagnostic string)
-if [ $with_delhistFE -eq 1 -a $with_dump_parallel -ne 1 ]; then
-  DELHISTFE="mdeleteFE:${chunk_size}m"
-else
-  DELHISTFE=''
-fi
-
-# Delete diagnostic files on ppp after dumping is done (serial job in diagnostic string)
-if [ $with_deldiag -eq 1 -a $with_dump_parallel -ne 1 ]; then
-  DELDIAG="mdeleteDIAG:${chunk_size}m"
-else
-  DELDIAG=''
-fi
-
 # Dump/delete files on ppp in a parallel job
-if [ $with_dump_parallel -eq 1 ]; then
+if [ $with_dump_hist -eq 1 -o $with_dump_diag -eq 1 ]; then
   DUMPPOST="canesm_dump_post:12m"
 else
   DUMPPOST=''
 fi
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DUMPHIST $CREATEDIAG $TIMESERIES $POOLING $DUMPDIAG $DELDIAG $DELHISTFE $DELHISTBE $DUMPPOST"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs

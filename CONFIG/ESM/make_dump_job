@@ -24,10 +24,6 @@ stop=3201
 # The chunk_size in months (must correspond to an integer number of years)
 chunk_size=12
 
-# with_pool = 1 means include pooling of diagnostic files
-# with_pool = 0 means do not include pooling
-with_pool=0
-
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
 
@@ -51,12 +47,6 @@ elif [ $months_run_gcm -eq 12 ] ; then
   months_gcm="+1"
   months_rs="+12"
 fi
-
-# Months for which to execute NEMO RTD
-nemo_rtd_mons=`echo $months_gcm | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
-
-# frequency for GCMPAK
-months_pack="-${months_run_gcm}m"
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -213,77 +203,6 @@ cat >> $jobdefs << end_jobdefs
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
-  delt=$delt
-  year_rtdiag_start=$year_rtdiag_start
-  float1=$float1
-  nemo_jpnij=$nemo_jpnij
-
-  # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
-
-  # Define a year/month range that is specific to xc2ppp
-  # Files to be transferred will fall within this year/month range (inclusive of end points)
-  # These variables may differ from (start/stop)_(year/month) that are defined above but in this context
-  # they should be the same
-  xc2ppp_start_year=$start_year
-  xc2ppp_start_month=$start_mon
-  xc2ppp_stop_year=$stop_year
-  xc2ppp_stop_month=$stop_mon
-
-  xc2ppp1st_start_year=$start_year_m1
-  xc2ppp1st_start_month=$start_mon
-  xc2ppp1st_stop_year=$start_year_m1
-  xc2ppp1st_stop_month=$stop_mon
-
-  # The prefix used during creation of the list of file names that are to be transferred
-  xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
-
-  # xc2ppp_suffix_list will contain a white space separated list of file name suffixes and is used
-  # by xc2ppp during creation of the list of file names that are to be transferred
-  # File names are of the form: ${pfx}_${runid}_${year}_m${month}_$sfx where
-  # the prefix pfx is the value of xc2ppp_uxxx, if set. If not then pfx is the value of uxxx, if set.
-  # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
-  # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
-  #       the coupler history files (suffix cplhist.nc) on the front end as well
-  xc2ppp_suffix_list="gcm${months_gcm} inv${months_gcm} par${months_rs} phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                      otm${months_gcm} ts_nmf${months_rs} \
-                      cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs} \
-                      1m_grid_t${months_gcm} 1m_grid_u${months_gcm} 1m_grid_v${months_gcm} 1m_grid_w${months_gcm} 1m_icemod${months_gcm} 1m_ptrc_t${months_gcm} 1m_diad_t${months_gcm} mesh_mask${months_gcm} nemors${months_rs}"
-
-  # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
-  xc2ppp_delete_files=off
-
-  # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
-  # to be transfered in ~/.queue directory. The default is =on.
-  xc2ppp_keep_file_list=off
-
-  # list of files to transfer before the very 1st year of the run (initial restart files, etc.)
-  xc2ppp1st_suffix_list="phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                         ts_nmf${months_rs} \
-                         cplrs${months_rs} cpl.exe${months_rs} \
-                         nemors${months_rs}"
-
-  # xc2ppp1st_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
-  xc2ppp1st_delete_files=off
-
-  # xc2ppp1st_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
-  # to be transfered in ~/.queue directory. The default is =on.
-  xc2ppp1st_keep_file_list=off
-
-  # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
-  mdeleteBE_suffix_list='gcm inv par phys_parm rs rs_nmf an ab \
-                         otm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t 1m_grid_u 1m_grid_v 1m_grid_w 1m_icemod 1m_ptrc_t 1m_diad_t mesh_mask nemors nemors.tar'
-  mdeleteBE_bexfer=on # =on to delete files on backend
-  mdeleteBE_leave_last_mon=on # keep the last month on disk
-
-  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss phys_parm rs rs_nmf an ab \
-                         tm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe \
-                         1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar'
-  mdeleteFE_bexfer=off # =off to delete files on frontend
-  mdeleteFE_leave_last_mon=off # delete full year
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   dump_hist_file_suffix_list='gs ss phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
@@ -295,81 +214,18 @@ cat >> $jobdefs << end_jobdefs
   dump_diag_file_suffix_list='gp xp tp'
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
+  mdeleteFE_suffix_list='gs ss phys_parm rs rs_nmf an ab \
+                         tm ts ts_nmf \
+                         cplhist.nc cplrs cplrs.tar cpl.exe \
+                         1m_grid_t.nc 1m_grid_u.nc 1m_grid_v.nc 1m_grid_w.nc 1m_icemod.nc 1m_ptrc_t.nc 1m_diad_t.nc mesh_mask.nc nemors.tar'
+  mdeleteFE_bexfer=off # =off to delete files on frontend
+  mdeleteFE_leave_last_mon=off # delete full year
+
+  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
   mdeleteDIAG_prefix_list='dc'
   mdeleteDIAG_suffix_list='gp xp tp'
   mdeleteDIAG_leave_last_mon=off # delete full year
 
-  year_offset=0
-
-  # RTD executables
-  nemo_physical_rtd_exe=$nemo_physical_rtd_exe
-  nemo_ice_rtd_exe=$nemo_ice_rtd_exe
-  coupler_rtd_exe=$coupler_rtd_exe
-  nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
-  nemo_rtd_mons=$nemo_rtd_mons
-
-  # Pooling/time series realted variables
-  diag_uxxx=d$ch2
-  pool_uxxx=p$ch2
-
-  # These variables are used to determine if and where spltdiag will copy
-  # time series files to a remote machine
-  # spltdiag_trans = on|off ...on means transfer time series to the remote machine
-  spltdiag_trans=off
-  # spltdiag_remserver is the name of the remote host used when spltdiag_trans = on
-  # spltdiag_remserver=''
-  # spltdiag_remdir is the name of an existing directory on the remote host into which
-  # the time series files will be copied when spltdiag_trans = on
-  # spltdiag_remdir=''
-
-  # Allow user to define a list of specific variables (ie superlabels) that will
-  # limit the number of files that spltdiag creates
-  # spltdiag_vars=''
-
-  diag2ts_prefix_list='dc'
-  diag2ts_suffix_list='gp tp'
-  diag2ts_load_diag=off
-  diag2ts_delete_diag=off
-  diag2ts_transfer_time_series=off
-  # diag2ts_transfer_all_dd=''
-  # diag2ts_CCRNTMP=''
-  # diag2ts_RUNPATH=''
-  # diag2ts_RMTRUNPATH=''
-  # diag2ts_remusr=''
-  # diag2ts_remserver=''
-  # diag2ts_rem_save=''
-  diag2ts_with_gztsdiag=off
-  # diag2ts_gztsdiag_deck1=''
-  # diag2ts_gztsdiag_deck2=''
-  diag2ts_with_gz=off
-  diag2ts_with_cp=off
-  diag2ts_with_dd=off
-  diag2ts_with_dp=off
-  diag2ts_with_ds=off
-  diag2ts_with_dsd=off
-  diag2ts_gssave=off
-  diag2ts_with_cfmip=off
-  diag2ts_with_dcosp=off
-  diag2ts_with_mcosp=off
-  # diag2ts_with_lsarc
-  diag2ts_delete_time_series=off
-  diag2ts_dump_time_series=off
-  # diag2ts_one_job_per_suffix
-
-  # These variables are used by the [ca]pool alias
-  load_diag=off
-  dump_diag=off
-  delete_diag=off
-  # pdiag_dump_pool=off
-  dump_pooled=off
-  # pdiag_delete_pool=off
-  delete_pooled=off
-  psdelete_leave_last_pool=off
-  transfer_pooled=off
-  # pool_RMTRUNPATH=${RMTRUNPATH:=''}
-  # pool_CCRNTMP=${CCRNTMP:-''}
-  # pool_RUNPATH=${RUNPATH:-''}
-  pool_with_cp=off
 end_jobdefs
 
 # Define the name of the file to contain the output job string
@@ -384,182 +240,32 @@ fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_dump_job"
 
-# Pool diagnostic files
-pool_flist=tmp_pool_flist_$stamp
-dump_list_pool_sv=''
-dump_list_pool_arclabel=''
-dump_list_pool_rmdskcpy=''
-if [ $with_pool -eq 1 ]; then
-  # Determine chunk size in years to use with [ca]pool, which
-  # will only accept a pooling interval in years
-  # This implies that chunk_size (in months) must correspond
-  # to an integer number of years
-  chunk_size_ok=`echo $chunk_size|awk '{if($1%12==0){print "1"}else{print "0"}}' -`
-  [ $chunk_size_ok -eq 0 ] &&
-      bail "Chunk size $chunk_size months must be an integer number of years."
-  chunk_size_y=`echo $chunk_size|awk '{printf "%d",$1/12}' -`
-  if [ $chunk_size_y -gt 1 ]; then
-    POOLING=`echo "${ch2}pool:${chunk_size_y}y"|sed 's/ //g'`
-  else
-    # The ?pool alias will not allow a pooling interval of 1 year or less
-    first_djf_on_disk=1
-    if [ $first_djf_on_disk -eq 1 ]; then
-      # The first DJF should be on disk ... pool all seasons
-      POOLING="pool_sea:DMJS pool_ann:${chunk_size}m"
-      rm -f $pool_flist
-      cat <<EOF >$pool_flist
-p${ch2}_${runid}_${start_year}_djf_gp
-p${ch2}_${runid}_${start_year}_djf_xp
-p${ch2}_${runid}_${start_year}_jja_gp
-p${ch2}_${runid}_${start_year}_jja_xp
-p${ch2}_${runid}_${start_year}_mam_gp
-p${ch2}_${runid}_${start_year}_mam_xp
-p${ch2}_${runid}_${start_year}_son_gp
-p${ch2}_${runid}_${start_year}_son_xp
-p${ch2}_${runid}_${start_year}_ann_gp
-p${ch2}_${runid}_${start_year}_ann_xp
-EOF
-    else
-      # Assume the first DJF is not on disk
-      POOLING="pool_sea:MJS pool_ann:${chunk_size}m"
-      rm -f $pool_flist
-      cat <<EOF >$pool_flist
-p${ch2}_${runid}_${start_year}_jja_gp
-p${ch2}_${runid}_${start_year}_jja_xp
-p${ch2}_${runid}_${start_year}_mam_gp
-p${ch2}_${runid}_${start_year}_mam_xp
-p${ch2}_${runid}_${start_year}_son_gp
-p${ch2}_${runid}_${start_year}_son_xp
-p${ch2}_${runid}_${start_year}_ann_gp
-p${ch2}_${runid}_${start_year}_ann_xp
-EOF
-    fi
-    # DUMPOOL="dump_list_pool=${pool_flist}:${chunk_size}m"
-    DUMPOOL=''
-    dump_list_pool_arclabel="p${ch2}_${runid}_${chunk_ym_range}_pooled"
-    echo "  dump_list_pool_arclabel=$dump_list_pool_arclabel" >> $jobdefs
-    # Ensure that the copy of the pooled files on the cfs disk buffer
-    # gets deleted as soon as it has been written to tape
-    dump_list_pool_rmdskcpy=on
-    echo "  dump_list_pool_rmdskcpy=$dump_list_pool_rmdskcpy" >> $jobdefs
-
-    # DELPOOL="del_list_pool=${pool_flist}:${chunk_size}m"
-    DELPOOL=''
-    POOLING="$POOLING $DUMPOOL $DELPOOL"
-    # pool_uxxx must be set explicitly for the case of pooling 1 year or less
-    pool_uxxx="p$ch2"
-    echo "  pool_uxxx=$pool_uxxx" >> $jobdefs
-  fi
-else
-  POOLING=''
-fi
-
-# Define job descriptions for components of the job string
-
-# Copy history files from the back end to sitestore
-# and save them on ppp1 or ppp2 (whichever machine runs this string)
-if [ $with_gethist -eq 1 ]; then
-  if [ $year -eq $year_rtdiag_start ] ; then
-    # transfer additional restart files before the very 1st year
-    # (controlled by xc2ppp1st_* variables)
-    GETHIST='xc2ppp1st:n xc2ppp:n'
-  else
-    GETHIST='xc2ppp:n'
-  fi
-else
-  GETHIST=''
-fi
-
-# Delete history files on xc40 after transfer
-if [ $with_delhistBE -eq 1 ]; then
-  DELHISTBE="mdeleteBE:${chunk_size}m"
-else
-  DELHISTBE=''
-fi
-
-# Dump history files to tape (parallel job to diagnostic string)
-if [ $with_dump_hist -eq 1 -a $with_dump_parallel -eq 1 ]; then
-  DUMPHIST='dump_hist:1m'
+# Dump history files to tape
+if [ $with_dump_hist -eq 1 ]; then
+  DUMPHIST='canesm_dump_hist:1m'
 else
   DUMPHIST=''
 fi
 
-# Dump diagnostic files to tape (parallel job to diagnostic string)
-if [ $with_dump_diag -eq 1 -a $with_dump_parallel -eq 1 ]; then
-  DUMPDIAG='canesm_dump_diag:12m'
+# Dump diagnostic files to tape
+if [ $with_dump_diag -eq 1 ]; then
+  DUMPDIAG='canesm_dump_diag:${chunk_size}m'
 else
   DUMPDIAG=''
 fi
 
-# Repack AGCM history files.
-if [ $with_gcmpak -eq 1 ]; then
-  GCMPAK="canesm_gcmpak:${months_pack}"
-else
-  GCMPAK=''
-fi
-
-# Create run-time diagnostics files from history files
-if [ $with_rtd -eq 1 ]; then
-  RTDIAG="canesm_rtd_agcm:12m"
-  echo "Doing AGCM RTD"
-else
-  RTDIAG=''
-fi
-
-if [ $with_rtd_nemo -eq 1 ]; then
-  RTDIAG_NEMO="canesm_rtd_nemo:12m"
-  echo "Doing NEMO RTD"
-else
-  RTDIAG_NEMO=''
-fi
-
-if [ $with_rbld_nemo -eq 1 ]; then
-  RBLD_NEMO="canesm_nemo_rbld:${months_pack}"
-  echo "Doing REBUILD of NEMO tiles"
-else
-  RBLD_NEMO=''
-fi
-
-if [ $with_rtd_cpl -eq 1 ]; then
-  RTDIAG_CPL="canesm_rtd_coupler:12m"
-  echo "Doing Coupler RTD"
-else
-  RTDIAG_CPL=''
-fi
-
-# Create diagnostics files from history files
-if [ $with_diag -eq 1 ]; then
-  CREATEDIAG="canesm_diag:m"
-else
-  CREATEDIAG=''
-fi
-
-# Create time series files from diagnostic files
-if [ $with_time_series -eq 1 ]; then
-  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
-else
-  TIMESERIES=''
-fi
-
-# Delete history files on ppp after diagnostics are done (parallel job to diagnostic string)
-if [ $with_delhistFE -eq 1 -a $with_dump_parallel -eq 1 ]; then
+# Delete history files on ppp after diagnostics are done
+if [ $with_delhistFE -eq 1 ]; then
   DELHISTFE="mdeleteFE:${chunk_size}m"
 else
   DELHISTFE=''
 fi
 
-# Delete diagnostic files on ppp after dumping is done (parallel job to diagnostic string)
-if [ $with_deldiag -eq 1 -a $with_dump_parallel -eq 1 ]; then
+# Delete diagnostic files on ppp after dumping is done
+if [ $with_deldiag -eq 1 ]; then
   DELDIAG="mdeleteDIAG:${chunk_size}m"
 else
   DELDIAG=''
-fi
-
-# Dump/delete files on ppp in a parallel job
-if [ $with_dump_parallel -eq 1 ]; then
-  DUMPPOST="canesm_dump_post:12m"
-else
-  DUMPPOST=''
 fi
 
 # Create the complete job string
