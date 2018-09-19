@@ -185,9 +185,6 @@ noprint=on
 # debug = on means keep the temporary execution directory after the program finishes
 debug=off
 
-# iyear is used to determine the starting year for most forcing data
-iyear=2003
-
 start_year_m1=`expr $start_year - 1`
 
 stamp=`date "+%j%H%M%S"$$`
@@ -198,19 +195,22 @@ cat >> $jobdefs << end_jobdefs
   runid=$runid
   months=$months
   months_run_gcm=$months_run_gcm
-  rtd_xtrachem=$rtd_xtrachem
-  rtd_ssvars=$rtd_ssvars
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-  dump_hist_file_suffix_list='gs ss phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+  canesm_dump_hist_suffix_list='gs ss phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
                               tm ts_nmf${months_rs} \
                               cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}'
 
+  # This is a list of files which will get dumped from sitestore to tape using hpcarchive before the very 1st year.
+  canesm_dump_hist1st_suffix_list='phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                              ts_nmf${months_rs} \
+                              cplrs${months_rs} cpl.exe${months_rs}'
+
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-  dump_diag_file_suffix_list='gp xp tp'
+  canesm_dump_diag_file_suffix_list='gp xp tp'
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
   mdeleteFE_suffix_list='gs ss phys_parm rs rs_nmf an ab \
@@ -240,7 +240,12 @@ fout="${runid}_${range}_dump_job"
 
 # Dump history files to tape
 if [ $with_dump_hist -eq 1 ]; then
-  DUMPHIST='canesm_dump_hist:1m'
+  if [ $start -eq $year_rtdiag_start ] ; then
+    # dump additional files before the very 1st year
+    DUMPHIST='canesm_dump_hist1st:n canesm_dump_hist:1m'
+  else
+    DUMPHIST='canesm_dump_hist:1m'
+  fi
 else
   DUMPHIST=''
 fi
