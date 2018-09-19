@@ -198,6 +198,8 @@ debug=off
 # iyear is used to determine the starting year for most forcing data
 iyear=2003
 
+start_year_m1=`expr $start_year - 1`
+
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
@@ -212,6 +214,9 @@ cat >> $jobdefs << end_jobdefs
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
   delt=$delt
+  year_rtdiag_start=$year_rtdiag_start
+  float1=$float1
+  nemo_jpnij=$nemo_jpnij
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -223,6 +228,11 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_start_month=$start_mon
   xc2ppp_stop_year=$stop_year
   xc2ppp_stop_month=$stop_mon
+
+  xc2ppp1st_start_year=$start_year_m1
+  xc2ppp1st_start_month=$start_mon
+  xc2ppp1st_stop_year=$start_year_m1
+  xc2ppp1st_stop_month=$stop_mon
 
   # The prefix used during creation of the list of file names that are to be transferred
   xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
@@ -245,6 +255,19 @@ cat >> $jobdefs << end_jobdefs
   # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
   # to be transfered in ~/.queue directory. The default is =on.
   xc2ppp_keep_file_list=off
+
+  # list of files to transfer before the very 1st year of the run (initial restart files, etc.)
+  xc2ppp1st_suffix_list="phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
+                         ts_nmf${months_rs} \
+                         cplrs${months_rs} cpl.exe${months_rs} \
+                         nemors${months_rs}"
+
+  # xc2ppp1st_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp1st_delete_files=off
+
+  # xc2ppp1st_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp1st_keep_file_list=off
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list='gcm inv par phys_parm rs rs_nmf an ab \
@@ -277,16 +300,6 @@ cat >> $jobdefs << end_jobdefs
   mdeleteDIAG_leave_last_mon=off # delete full year
 
   year_offset=0
-  ocnmod="00000"
-  icemod="00000"
-
-  model_version=gcm18
-
-  year_rtdiag_start=$year_rtdiag_start
-
-  float1=$float1
-
-  nemo_jpnij=$nemo_jpnij
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
@@ -446,7 +459,13 @@ fi
 # Copy history files from the back end to sitestore
 # and save them on ppp1 or ppp2 (whichever machine runs this string)
 if [ $with_gethist -eq 1 ]; then
-  GETHIST='xc2ppp:n'
+  if [ $year -eq $year_rtdiag_start ] ; then
+    # transfer additional restart files before the very 1st year
+    # (controlled by xc2ppp1st_* variables)
+    GETHIST='xc2ppp1st:n xc2ppp:n'
+  else
+    GETHIST='xc2ppp:n'
+  fi
 else
   GETHIST=''
 fi
@@ -460,7 +479,7 @@ fi
 
 # Dump history files to tape (serial job in diagnostic string)
 if [ $with_dump_hist -eq 1 -a $with_dump_parallel -ne 1 ]; then
-  DUMPHIST='canesm_dump_hist:1m'
+  DUMPHIST='dump_hist:1m'
 else
   DUMPHIST=''
 fi
@@ -481,7 +500,7 @@ fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
-  RTDIAG="canesm_rtd:12m"
+  RTDIAG="canesm_rtd_agcm:12m"
   echo "Doing AGCM RTD"
 else
   RTDIAG=''

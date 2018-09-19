@@ -212,6 +212,9 @@ cat >> $jobdefs << end_jobdefs
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
   delt=$delt
+  year_rtdiag_start=$year_rtdiag_start
+  float1=$float1
+  nemo_jpnij=$nemo_jpnij
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -273,16 +276,6 @@ cat >> $jobdefs << end_jobdefs
   mdeleteDIAG_leave_last_mon=off # delete full year
 
   year_offset=0
-  ocnmod="00000"
-  icemod="00000"
-
-  model_version=gcm18
-
-  year_rtdiag_start=$year_rtdiag_start
-
-  float1=$float1
-
-  nemo_jpnij=$nemo_jpnij
 
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
@@ -477,7 +470,7 @@ fi
 
 # Create run-time diagnostics files from history files
 if [ $with_rtd -eq 1 ]; then
-  RTDIAG="canesm_rtd:12m"
+  RTDIAG="canesm_rtd_agcm:12m"
   echo "Doing AGCM RTD"
 else
   RTDIAG=''
