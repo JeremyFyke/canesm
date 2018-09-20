@@ -33,7 +33,6 @@ set -a
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    3";
  ncx="    2"; ncy="    2";
- delt="    0900.";
 
  plunit="vic"; plpfn="${run}_jja_";
  username=username; user=USER;
@@ -100,7 +99,6 @@ set -a
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    3";
  ncx="    2"; ncy="    2";
- delt="    0900.";
 
  plunit="vic"; plpfn="${run}_djf_";
  username=username; user=USER;
@@ -167,7 +165,6 @@ set -a
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    3";
  ncx="    2"; ncy="    2";
- delt="    0900.";
 
  plunit="vic"; plpfn="${run}_son_";
  username=username; user=USER;
@@ -234,7 +231,6 @@ set -a
  lrt="   63"; lmt="   63"; typ="    2";
  lon="  128"; lat="   64"; npg="    3";
  ncx="    2"; ncy="    2";
- delt="    0900.";
 
  plunit="vic"; plpfn="${run}_mam_";
  username=username; user=USER;
