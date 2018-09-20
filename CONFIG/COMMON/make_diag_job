@@ -48,6 +48,19 @@ elif [ $months_run_gcm -eq 12 ] ; then
   months_rs="+12"
 fi
 
+# Months for which to execute NEMO RTD
+nemo_rtd_mons=`echo $months_gcm | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
+
+# frequency for GCMPAK
+months_pack="-${months_run_gcm}m"
+
+#==========================================================================================
+# Variables coming in from canesm.cfg, modified here
+#==========================================================================================
+
+xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
+xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
+
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
 # Internal definitions
@@ -177,53 +190,132 @@ process_date_param start
 # Create variables stop_year, stop_mon and stop_time using info in stop
 process_date_param stop
 
-# noprint must be off to avoid the "mail blitz" problem encountered when
-# running batch jobs inside the science network
-# To avoid this problem, the actual job submission (done after this script runs)
-# must also have "log" on the rsub command line
-noprint=on
-# debug = on means keep the temporary execution directory after the program finishes
-debug=off
-
+# Year of the restart files for the first year
 start_year_m1=`expr $start_year - 1`
 
 stamp=`date "+%j%H%M%S"$$`
-diagjob_sfx=dumpjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
+diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
 jobdefs=jobdefs_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
   months_run_gcm=$months_run_gcm
+  rtd_xtrachem=$rtd_xtrachem
+  rtd_ssvars=$rtd_ssvars
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
+  delt=$delt
+  year_rtdiag_start=$year_rtdiag_start
+  float1=$float1
+  nemo_jpnij=$nemo_jpnij
 
-  # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-  canesm_dump_hist_suffix_list='gs ss phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                              tm ts_nmf${months_rs} \
-                              cplhist.nc${months_gcm} cplrs${months_rs} cpl.exe${months_rs}'
+  # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
-  # This is a list of files which will get dumped from sitestore to tape using hpcarchive before the very 1st year.
-  canesm_dump_hist1st_suffix_list='phys_parm${months_rs} rs${months_rs} an${months_rs} ab${months_rs} \
-                              ts${months_rs} \
-                              cplrs.tar${months_rs} cpl.exe${months_rs}'
+  # Define a year/month range that is specific to xc2ppp
+  # Files to be transferred will fall within this year/month range (inclusive of end points)
+  # These variables may differ from (start/stop)_(year/month) that are defined above but in this context
+  # they should be the same
+  xc2ppp_start_year=$start_year
+  xc2ppp_start_month=$start_mon
+  xc2ppp_stop_year=$stop_year
+  xc2ppp_stop_month=$stop_mon
 
-  # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-  canesm_dump_diag_file_suffix_list='gp xp tp'
+  xc2ppp1st_start_year=$start_year_m1
+  xc2ppp1st_start_month=$start_mon
+  xc2ppp1st_stop_year=$start_year_m1
+  xc2ppp1st_stop_month=$stop_mon
 
-  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list='gs ss phys_parm rs rs_nmf an ab \
-                         tm ts ts_nmf \
-                         cplhist.nc cplrs cplrs.tar cpl.exe'
-  mdeleteFE_bexfer=off # =off to delete files on frontend
-  mdeleteFE_leave_last_mon=off # delete full year
+  # The prefix used during creation of the list of file names that are to be transferred
+  xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
 
-  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteDIAG_prefix_list='dc'
-  mdeleteDIAG_suffix_list='gp xp tp'
-  mdeleteDIAG_leave_last_mon=off # delete full year
+  # xc2ppp_suffix_list will contain a white space separated list of file name suffixes and is used
+  # by xc2ppp during creation of the list of file names that are to be transferred
+  # File names are of the form: ${pfx}_${runid}_${year}_m${month}_$sfx where
+  # the prefix pfx is the value of xc2ppp_uxxx, if set. If not then pfx is the value of uxxx, if set.
+  # If uxxx is also not set then pfx is the first 3 characters of the invoking users name.
+  # NOTE: The AGCM diagnostics only require gs and ss files but it is sometimes desirable to have
+  #       the coupler history files (suffix cplhist.nc) on the front end as well
+  xc2ppp_suffix_list="${xc2ppp_suffix_list}"
 
+  # xc2ppp_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp_delete_files="${xc2ppp_delete_files}"
+
+  # xc2ppp_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp_keep_file_list="${xc2ppp_keep_file_list}"
+
+  # list of files to transfer before the very 1st year of the run (initial restart files, etc.)
+  xc2ppp1st_suffix_list="${xc2ppp1st_suffix_list}"
+
+  # xc2ppp1st_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp1st_delete_files="${xc2ppp1st_delete_files}"
+
+  # xc2ppp1st_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # to be transfered in ~/.queue directory. The default is =on.
+  xc2ppp1st_keep_file_list="${xc2ppp1st_keep_file_list}"
+
+  # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
+  mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
+  mdeleteBE_bexfer="${mdeleteBE_bexfer}" # =off to delete files on frontend, =on to delete files on backend
+  mdeleteBE_leave_last_mon="${mdeleteBE_leave_last_mon}" # =off to delete full year, =on to leave last month from previous year
+
+  year_offset=0
+
+  # RTD executables
+  nemo_physical_rtd_exe=$nemo_physical_rtd_exe
+  nemo_ice_rtd_exe=$nemo_ice_rtd_exe
+  coupler_rtd_exe=$coupler_rtd_exe
+  nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
+  nemo_rtd_mons=$nemo_rtd_mons
+
+  # Time series related variables
+  diag_uxxx=d$ch2
+
+  # These variables are used to determine if and where spltdiag will copy
+  # time series files to a remote machine
+  # spltdiag_trans = on|off ...on means transfer time series to the remote machine
+  spltdiag_trans=off
+  # spltdiag_remserver is the name of the remote host used when spltdiag_trans = on
+  # spltdiag_remserver=''
+  # spltdiag_remdir is the name of an existing directory on the remote host into which
+  # the time series files will be copied when spltdiag_trans = on
+  # spltdiag_remdir=''
+
+  # Allow user to define a list of specific variables (ie superlabels) that will
+  # limit the number of files that spltdiag creates
+  # spltdiag_vars=''
+
+  diag2ts_prefix_list='dc'
+  diag2ts_suffix_list='gp tp'
+  diag2ts_load_diag=off
+  diag2ts_delete_diag=off
+  diag2ts_transfer_time_series=off
+  # diag2ts_transfer_all_dd=''
+  # diag2ts_CCRNTMP=''
+  # diag2ts_RUNPATH=''
+  # diag2ts_RMTRUNPATH=''
+  # diag2ts_remusr=''
+  # diag2ts_remserver=''
+  # diag2ts_rem_save=''
+  diag2ts_with_gztsdiag=off
+  # diag2ts_gztsdiag_deck1=''
+  # diag2ts_gztsdiag_deck2=''
+  diag2ts_with_gz=off
+  diag2ts_with_cp=off
+  diag2ts_with_dd=off
+  diag2ts_with_dp=off
+  diag2ts_with_ds=off
+  diag2ts_with_dsd=off
+  diag2ts_gssave=off
+  diag2ts_with_cfmip=off
+  diag2ts_with_dcosp=off
+  diag2ts_with_mcosp=off
+  # diag2ts_with_lsarc
+  diag2ts_delete_time_series=off
+  diag2ts_dump_time_series=off
+  # diag2ts_one_job_per_suffix
 end_jobdefs
 
 # Define the name of the file to contain the output job string
@@ -236,45 +328,92 @@ if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
 range="${date1}_${date2}"
-fout="${runid}_${range}_dump_job"
+fout="${runid}_${range}_diag_job"
 
-# Dump history files to tape
-if [ $with_dump_hist -eq 1 ]; then
+# Define job descriptions for components of the job string
+
+# Copy history files from the back end to sitestore
+# and save them on ppp1 or ppp2 (whichever machine runs this string)
+if [ $with_gethist -eq 1 ]; then
   if [ $start -eq $year_rtdiag_start ] ; then
-    # dump additional files before the very 1st year
-    DUMPHIST='canesm_dump_hist1st:n canesm_dump_hist:1m'
+    # transfer additional restart files before the very 1st year
+    # (controlled by xc2ppp1st_* variables)
+    GETHIST='xc2ppp1st:n xc2ppp:n'
   else
-    DUMPHIST='canesm_dump_hist:1m'
+    GETHIST='xc2ppp:n'
   fi
 else
-  DUMPHIST=''
+  GETHIST=''
 fi
 
-# Dump diagnostic files to tape
-if [ $with_dump_diag -eq 1 ]; then
-  DUMPDIAG='canesm_dump_diag:${chunk_size}m'
+# Delete history files on xc40 after transfer
+if [ $with_delhistBE -eq 1 ]; then
+  DELHISTBE="mdeleteBE:${chunk_size}m"
 else
-  DUMPDIAG=''
+  DELHISTBE=''
 fi
 
-# Delete history files on ppp after diagnostics are done
-if [ $with_delhistFE -eq 1 ]; then
-  DELHISTFE="mdeleteFE:${chunk_size}m"
+# Repack AGCM history files.
+if [ $with_gcmpak -eq 1 ]; then
+  GCMPAK="canesm_gcmpak:${months_pack}"
 else
-  DELHISTFE=''
+  GCMPAK=''
 fi
 
-# Delete diagnostic files on ppp after dumping is done
-if [ $with_deldiag -eq 1 ]; then
-  DELDIAG="mdeleteDIAG:${chunk_size}m"
+# Create run-time diagnostics files from history files
+if [ $with_rtd -eq 1 ]; then
+  RTDIAG="canesm_rtd_agcm:12m"
+  echo "Doing AGCM RTD"
 else
-  DELDIAG=''
+  RTDIAG=''
+fi
+
+if [ $with_rtd_nemo -eq 1 ]; then
+  RTDIAG_NEMO="canesm_rtd_nemo:12m"
+  echo "Doing NEMO RTD"
+else
+  RTDIAG_NEMO=''
+fi
+
+if [ $with_rbld_nemo -eq 1 ]; then
+  RBLD_NEMO="canesm_nemo_rbld:${months_pack}"
+  echo "Doing REBUILD of NEMO tiles"
+else
+  RBLD_NEMO=''
+fi
+
+if [ $with_rtd_cpl -eq 1 ]; then
+  RTDIAG_CPL="canesm_rtd_coupler:12m"
+  echo "Doing Coupler RTD"
+else
+  RTDIAG_CPL=''
+fi
+
+# Create diagnostics files from history files
+if [ $with_diag -eq 1 ]; then
+  CREATEDIAG="canesm_diag:m"
+else
+  CREATEDIAG=''
+fi
+
+# Create time series files from diagnostic files
+if [ $with_time_series -eq 1 ]; then
+  TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
+else
+  TIMESERIES=''
+fi
+
+# Dump/delete files on ppp in a parallel job
+if [ $with_dump_hist -eq 1 -o $with_dump_diag -eq 1 ]; then
+  DUMPPOST="canesm_dump_post:12m"
+else
+  DUMPPOST=''
 fi
 
 # Create the complete job string
-JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
-rm -f $jobdefs $pool_flist
+rm -f $jobdefs

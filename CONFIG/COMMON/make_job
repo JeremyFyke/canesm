@@ -43,5 +43,5 @@ modljob_sfx=modljob_${TRUEHOST}_$stamp
 # Create jobdefs file with all variable definitions
 cat canesm.cfg | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]=[^ ]' > $jobdefs
 
-cccjob --out=$fout --job="canesm_cgcm:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
+cccjob --out=$fout --job="${model_basefile}:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
