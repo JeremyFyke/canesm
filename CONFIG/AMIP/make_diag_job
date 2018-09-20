@@ -256,9 +256,9 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list=off
 
   # list of files to transfer before the very 1st year of the run (initial restart files, etc.)
-  xc2ppp1st_suffix_list="phys_parm${months_rs} rs_nmf${months_rs} an${months_rs} ab${months_rs} \
-                      ts_nmf${months_rs} \
-                      cplrs${months_rs} cpl.exe${months_rs}"
+  xc2ppp1st_suffix_list="phys_parm${months_rs} rs${months_rs} an${months_rs} ab${months_rs} \
+                      ts${months_rs} \
+                      cplrs.tar${months_rs} cpl.exe${months_rs}"
 
   # xc2ppp1st_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
   xc2ppp1st_delete_files=off
@@ -384,7 +384,7 @@ fout="${runid}_${range}_diag_job"
 # Copy history files from the back end to sitestore
 # and save them on ppp1 or ppp2 (whichever machine runs this string)
 if [ $with_gethist -eq 1 ]; then
-  if [ $year -eq $year_rtdiag_start ] ; then
+  if [ $start -eq $year_rtdiag_start ] ; then
     # transfer additional restart files before the very 1st year
     # (controlled by xc2ppp1st_* variables)
     GETHIST='xc2ppp1st:n xc2ppp:n'
