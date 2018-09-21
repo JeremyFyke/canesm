@@ -10,13 +10,13 @@ if [ -z "$MODEL_JOB" ]; then
   exit 1
 fi
 
-runid_in_a=canam5_tuning_j09a    # this is a AMIP run using the appropriate boundary conditions
+runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM
 
-runid_in_c=canam5_tuning_j09a    # this is a well established ESM run
-date_in_c=2002_m12               # input run restart date for coupler and NEMO
+runid_in_c=ccpl03-07b02_xc40v2   # this is a well established ESM run
+date_in_c=2651_m12               # input run restart date for coupler and NEMO
 
-runid_out=canam5_tuning_j09a
+runid_out=lakes_02
 date_out=2002_m12                # your run restart date
 
 DATAPATH_DB1=$DATAPATH_DB
@@ -73,5 +73,8 @@ release x
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs.tar
 save x mc_${runid_out}_${date_out}_cplrs.tar
 release x
+
+cp -p $curdir/PHYS_PARM_${runid_out} .
+save PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm
 
 cd $curdir

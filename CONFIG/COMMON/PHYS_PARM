@@ -1,0 +1,4 @@
+&phys_parm
+   pp_solar_const = 1360.747
+   pp_rdm_num_pert = 0
+/
