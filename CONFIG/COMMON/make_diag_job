@@ -382,6 +382,14 @@ else
   RBLD_NEMO=''
 fi
 
+if [ $nemo_ar6_diag -eq 1 ]; then   
+  [ -s basefile_nemo_diag ]   || bail "basefile_nemo_diag is missing or empty"   
+  DIAG_NEMO="basefile_nemo_diag:12m"   
+  echo "Doing NEMO DIAG" 
+else   
+  DIAG_NEMO='' 
+fi 
+
 if [ $with_rtd_cpl -eq 1 ]; then
   RTDIAG_CPL="canesm_rtd_coupler:12m"
   echo "Doing Coupler RTD"
@@ -411,7 +419,7 @@ else
 fi
 
 # Create the complete job string
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
