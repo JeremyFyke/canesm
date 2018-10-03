@@ -383,8 +383,7 @@ else
 fi
 
 if [ $nemo_ar6_diag -eq 1 ]; then   
-  [ -s basefile_nemo_diag ]   || bail "basefile_nemo_diag is missing or empty"   
-  DIAG_NEMO="basefile_nemo_diag:12m"   
+  DIAG_NEMO="canesm_nemodiag:12m"   
   echo "Doing NEMO DIAG" 
 else   
   DIAG_NEMO='' 
