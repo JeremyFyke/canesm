@@ -263,6 +263,17 @@ cat >> $jobdefs << end_jobdefs
 
   year_offset=0
 
+  # NEMO rebuilding
+  canesm_nemo_rbld_year=$start_year
+  canesm_nemo_rbld_save_hist=1
+  
+  # In the first year, rebuild only the nemors
+  canesm_nemo_rbld1st_year=$start_year_m1
+  canesm_nemo_rbld1st_save_hist=0
+
+  nemo_rbld_hist_file_suffix_list="$nemo_rbld_hist_file_suffix_list"
+  nemo_rbld_hist_file_freq_list="$nemo_rbld_hist_file_freq_list"
+
   # RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
@@ -376,8 +387,13 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-  RBLD_NEMO="canesm_nemo_rbld:${months_pack}"
-  echo "Doing REBUILD of NEMO tiles"
+  if [ $start -eq $year_rtdiag_start ] ; then
+    # Rebuild additional restart files before the very 1st year
+    # (controlled by canesm_nemo_rbld1st_* variables)
+    RBLD_NEMO="canesm_nemo_rbld1st:n canesm_nemo_rbld:${months_pack}"
+  else
+    RBLD_NEMO="canesm_nemo_rbld:${months_pack}"
+  fi
 else
   RBLD_NEMO=''
 fi
