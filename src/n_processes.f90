@@ -10,7 +10,7 @@ subroutine n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, 
                        THFC, THLW, fcancmx, CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit,        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
-                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass)
+                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass,nitrif,nitrifveg)
 !-------------------- outputs above this line 
 !
 !----------------------------------------------------------------------
@@ -68,6 +68,8 @@ real,dimension(ilg),intent(out)        :: bnf         !<grid avg. biological nit
 real,dimension(ilg,iccp1),intent(out)  :: bnfveg      !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: nh4_mass    !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$) 
 real,dimension(ilg,iccp1),intent(out)  :: no3_mass    !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nitrifveg   !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: nitrif      !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
 
 !----- variables updated
 
@@ -133,7 +135,7 @@ do 01 j = 1, icc
 02 continue
 01 continue
 
-!--- Do the bare ground, too.
+!--- Do the bare ground as well as grid averaged pools
 !pftkind = 'bare    '
 do 03 i = il1, il2
    nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + bnfveg(i,iccp1) + 0.5*ndeposit(i)/365.
@@ -162,6 +164,10 @@ do 03 i = il1, il2
 call volatilnh3(il1,  il2, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass)
     
 !write(*,*)'in n_processes, CFLUX_GA= ',CFLUX_GA(:)
+
+
+!--- Nitrification
+call nitrific(il1, il2, zbotw, tbar, thliqg, THFC, fcancmx, nh4_mass, no3_mass, nitrif, nitrifveg)
 
 
 !if (iday.eq.365) then

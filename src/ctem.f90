@@ -78,7 +78,7 @@
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep,  bnf,         &
      &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass,   &
-     &                    no3_mass)
+     &                    no3_mass, nitrif, nitrifveg)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -434,6 +434,8 @@ real, dimension(ilg),intent(out)       :: bnf_anthrop    !<grid avg. anthropogen
 real, dimension(ilg),intent(out)       :: bnf_natural    !<grid avg. natural biological nitrogen fixation (g N/m2 day)
 real, dimension(ilg),intent(out)       :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; g N/m2 day)
 real, dimension(ilg,iccp1),intent(out) :: bnfveg         !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
+real, dimension(ilg,iccp1),intent(out) :: nitrifveg      !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real, dimension(ilg),intent(out)       :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -2152,7 +2154,7 @@ call peatDayEnd(il2)
 if (Ncycle_on) then
 
    call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass)
+        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass, nitrif, nitrifveg)
 endif
 
 

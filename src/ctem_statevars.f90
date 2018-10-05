@@ -292,7 +292,8 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: rmlveg       !<leaf maintenance resp. rate for each pft
 
     real, allocatable, dimension(:,:,:) :: bnfveg       !<biological nitrogen fixation for individual pfts (\f$g N/m^2day\f$) 
-
+    real, allocatable, dimension(:,:,:) :: nitrifveg    !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+    
 ! allocated with nlat,nmos:   
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
     real, allocatable, dimension(:,:) :: co2conc               !<ATMOS. CO2 CONC. IN PPM
@@ -377,7 +378,8 @@ type veg_rot
     real, allocatable, dimension(:,:) :: bnf_anthrop   !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)       
     real, allocatable, dimension(:,:) :: bnf_natural   !<grid avg. natural biological nitrogen fixation (\f$g N/m^2day\f$)            
     real, allocatable, dimension(:,:) :: bnf           !<grid avg. total biological nitrogen fixation (\f$g N/m^2day\f$)
-
+    real, allocatable, dimension(:,:) :: nitrif        !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+    
 !allocated with nlat,nmos,ican:     
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
     real, allocatable, dimension(:,:,:) :: ailc        !<lumped lai for class' 4 pfts
@@ -410,7 +412,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: humiftrsveg !<
     real, allocatable, dimension(:,:,:) :: nh4_mass    !<ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: no3_mass    !<nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-
+    
 ! allocated with nlat,nmos,{some number}: 
     integer, allocatable, dimension(:,:,:):: colddays   !<cold days counter for tracking days below a certain
                                                         !<temperature threshold for ndl dcd and crop pfts.
@@ -502,7 +504,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: vgbiomass_veg  !<structural vegetation biomass for each pft 
     real, allocatable, dimension(:,:) :: nh4_mass   !<ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: no3_mass   !<nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-
+    
     real, allocatable, dimension(:,:) :: emit_co2   !<carbon dioxide
     real, allocatable, dimension(:,:) :: emit_co    !<carbon monoxide
     real, allocatable, dimension(:,:) :: emit_ch4   !<methane
@@ -586,15 +588,17 @@ type veg_gat
 
     real, allocatable, dimension(:) :: bnf_anthrop  !<anthropogenic bnf (\f$g N/m^2day\f$)       
     real, allocatable, dimension(:) :: bnf_natural  !<natural bnf (\f$g N/m^2day\f$)            
-    real, allocatable, dimension(:) :: bnf          !<total bnf (\f$g N/m^2day\f$)
-
+    real, allocatable, dimension(:) :: bnf          !<total grid avg. bnf (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:) :: nitrif       !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+    
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
                                                     !<OR net ecosystem productity for each pft
 
     real, allocatable, dimension(:,:) :: bnfveg     !<total bnf for individual pfts (\f$g N/m^2day\f$)
-
+    real, allocatable, dimension(:,:) :: nitrifveg  !<nitrification for individual PFTs + bareground (\f$g N/m^2 day\f$)
+    
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
     real, allocatable, dimension(:) :: anmoss     !<net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -757,7 +761,8 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: bnf_t           !< 
       real, allocatable, dimension(:,:) :: bnf_anthrop_t   !<
       real, allocatable, dimension(:,:) :: bnf_natural_t   !< 
-
+      real, allocatable, dimension(:,:) :: nitrif_t        !<
+      
 end type ctem_tile_level
 
 type (ctem_tile_level), save, target :: ctem_tile
@@ -822,7 +827,8 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: re_alloc_sr2l_mo !<
       real, allocatable, dimension(:,:,:) :: bnf_mo           !<
       real, allocatable, dimension(:,:,:) :: bnf_anthrop_mo   !< 
-      real, allocatable, dimension(:,:,:) :: bnf_natural_mo   !< 
+      real, allocatable, dimension(:,:,:) :: bnf_natural_mo   !<
+      real, allocatable, dimension(:,:,:) :: nitrif_mo        !<
 end type ctem_monthly
 
 type (ctem_monthly), save, target :: ctem_mo
@@ -897,7 +903,7 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: bnf_mo_g           !<
     real, allocatable, dimension(:) :: bnf_anthrop_mo_g   !< 
     real, allocatable, dimension(:) :: bnf_natural_mo_g   !<
-
+    real, allocatable, dimension(:) :: nitrif_mo_g        !<
 end type ctem_gridavg_monthly
 
 type (ctem_gridavg_monthly), save, target :: ctem_grd_mo
@@ -974,7 +980,7 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: bnf_mo_t           !< 
       real, allocatable, dimension(:,:) :: bnf_anthrop_mo_t   !< 
       real, allocatable, dimension(:,:) :: bnf_natural_mo_t   !< 
-
+      real, allocatable, dimension(:,:) :: nitrif_mo_t        !<
 end type ctem_tileavg_monthly
 
 type (ctem_tileavg_monthly), save, target :: ctem_tile_mo
@@ -1040,7 +1046,8 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: veghght_yr     !<
       real, allocatable, dimension(:,:,:) :: bnf_yr         !<
       real, allocatable, dimension(:,:,:) :: bnf_anthrop_yr !< 
-      real, allocatable, dimension(:,:,:) :: bnf_natural_yr !< 
+      real, allocatable, dimension(:,:,:) :: bnf_natural_yr !<
+      real, allocatable, dimension(:,:,:) :: nitrif_yr      !<
 
 end type ctem_annual
 
@@ -1117,7 +1124,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: bnf_yr_g         !<
     real, allocatable, dimension(:) :: bnf_anthrop_yr_g !<
     real, allocatable, dimension(:) :: bnf_natural_yr_g !<
-
+    real, allocatable, dimension(:) :: nitrif_yr_g      !<
 end type ctem_gridavg_annual
 
 type (ctem_gridavg_annual), save, target :: ctem_grd_yr
@@ -1193,7 +1200,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: bnf_yr_t         !<
       real, allocatable, dimension(:,:) :: bnf_anthrop_yr_t !< 
       real, allocatable, dimension(:,:) :: bnf_natural_yr_t !< 
-
+      real, allocatable, dimension(:,:) :: nitrif_yr_t      !<
 end type ctem_tileavg_annual
 
 type (ctem_tileavg_annual), save, target :: ctem_tile_yr
@@ -1309,7 +1316,8 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%lystemmassmax(nlat,nmos,icc),&
          vrot%lyrootmassmax(nlat,nmos,icc),&
          vrot%bnfveg(nlat,nmos,iccp1),&
-
+         vrot%nitrifveg(nlat,nmos,iccp1),&
+         
 ! allocated with nlat,nmos:   
          vrot%gavglai (nlat,nmos),&
          vrot%co2conc (nlat,nmos),&
@@ -1390,7 +1398,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%bnf_natural(nlat,nmos),&
          vgat%FTABLE(nlat,nmos),&
          vgat%ACTLYR(nlat,nmos),&
-
+         vrot%nitrif(nlat,nmos),&
 
 ! allocated with nlat,nmos,ican:     
          vrot%zolnc(nlat,nmos,ican),&
@@ -1540,7 +1548,8 @@ allocate(vgat%grclarea(ilg),&
          vgat%bnf (ilg),&
          vgat%bnf_anthrop (ilg),&
          vgat%bnf_natural (ilg),&
-
+         vgat%nitrif (ilg),&
+         
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
          vgat%gleafmas_ns (ilg,icc),&
@@ -1642,7 +1651,8 @@ allocate(vgat%grclarea(ilg),&
          vgat%lystemmassmax(ilg,icc),&
          vgat%lyrootmassmax(ilg,icc),&
          vgat%bnfveg(ilg,iccp1),&
-
+         vgat%nitrifveg(ilg,iccp1),&
+         
 ! allocated with ilg, ican:
          vgat%zolnc (ilg,ican),&
          vgat%ailc (ilg,ican),&
@@ -1762,7 +1772,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%bnf_mo (nlat,nmos,iccp1),&
          ctem_mo%bnf_anthrop_mo (nlat,nmos,icc),&
          ctem_mo%bnf_natural_mo (nlat,nmos,iccp1),&
-
+         ctem_mo%nitrif_mo (nlat,nmos,iccp1),&
+         
          ctem_grd_mo%laimaxg_mo_g (nlat),&
          ctem_grd_mo%gleafmas_mo_g (nlat),&
          ctem_grd_mo%gleafmasns_mo_g (nlat),&
@@ -1826,7 +1837,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%bnf_mo_g (nlat),&
          ctem_grd_mo%bnf_anthrop_mo_g (nlat),&
          ctem_grd_mo%bnf_natural_mo_g (nlat),&
-
+         ctem_grd_mo%nitrif_mo_g (nlat),&
+         
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmasns_mo_t (nlat,nmos),&
@@ -1891,7 +1903,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%bnf_mo_t (nlat,nmos),&
          ctem_tile_mo%bnf_anthrop_mo_t (nlat,nmos),&
          ctem_tile_mo%bnf_natural_mo_t (nlat,nmos),&
-
+         ctem_tile_mo%nitrif_mo_t (nlat,nmos),&
+         
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
          ctem_yr%gleafmasns_yr (nlat,nmos,icc),&
@@ -1944,7 +1957,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%bnf_yr (nlat,nmos,iccp1),&
          ctem_yr%bnf_anthrop_yr (nlat,nmos,icc),&
          ctem_yr%bnf_natural_yr (nlat,nmos,iccp1),&
-
+         ctem_yr%nitrif_yr (nlat,nmos,iccp1),&
+         
          ctem_grd_yr%laimaxg_yr_g (nlat),&
          ctem_grd_yr%gleafmas_yr_g (nlat),&
          ctem_grd_yr%gleafmasns_yr_g (nlat),&
@@ -2008,7 +2022,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%bnf_yr_g (nlat),&
          ctem_grd_yr%bnf_anthrop_yr_g (nlat),&
          ctem_grd_yr%bnf_natural_yr_g (nlat),&
-
+         ctem_grd_yr%nitrif_yr_g (nlat),&
+         
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmasns_yr_t (nlat,nmos),&
@@ -2071,8 +2086,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%peatdep_yr_t (nlat,nmos),&
          ctem_tile_yr%bnf_yr_t (nlat,nmos),&
          ctem_tile_yr%bnf_anthrop_yr_t (nlat,nmos),&
-         ctem_tile_yr%bnf_natural_yr_t (nlat,nmos))
-
+         ctem_tile_yr%bnf_natural_yr_t (nlat,nmos),&
+         ctem_tile_yr%nitrif_yr_t (nlat,nmos))
 end subroutine alloc_ctem_vars
 !!@}
 
@@ -2139,7 +2154,8 @@ integer :: j,k,l,m
         vrot%bnf(j,k)               = 0.0
         vrot%bnf_anthrop(j,k)       = 0.0
         vrot%bnf_natural(j,k)       = 0.0
-
+        vrot%nitrif(j,k)            = 0.0
+        
         do l=1,ican
             vrot%ZOLNC(j,k,l)        = 0.0
             vrot%AILC(j,k,l)         = 0.0
@@ -2254,6 +2270,7 @@ integer :: j,k,l,m
                 vrot%nbpveg(j,k,l)      = 0.0
                 vrot%humiftrsveg(j,k,l) = 0.
                 vrot%bnfveg(j,k,l)      = 0.0
+                vrot%nitrifveg(j,k,l)   = 0.0
                 vrot%nh4_mass(j,k,l)    = 0.0
                 vrot%no3_mass(j,k,l)    = 0.0
             end do !iccp1
@@ -2398,7 +2415,8 @@ do i=1,nltest
     ctem_grd_mo%bnf_mo_g(i)        =0.0
     ctem_grd_mo%bnf_anthrop_mo_g(i)=0.0
     ctem_grd_mo%bnf_natural_mo_g(i)=0.0
-
+    ctem_grd_mo%nitrif_mo_g(i)     =0.0
+    
     do m = 1,nmtest
         ! Tile avg
         ctem_tile_mo%laimaxg_mo_t(i,m) =0.0
@@ -2448,7 +2466,8 @@ do i=1,nltest
         ctem_tile_mo%bnf_mo_t(i,m)         =0.0
         ctem_tile_mo%bnf_anthrop_mo_t(i,m) =0.0
         ctem_tile_mo%bnf_natural_mo_t(i,m) =0.0
-
+        ctem_tile_mo%nitrif_mo_t(i,m)      =0.0
+        
         do j=1,icc
             ! per pft
             ctem_mo%laimaxg_mo(i,m,j) =0.0
@@ -2487,7 +2506,7 @@ do i=1,nltest
             ctem_mo%bnf_mo(i,m,j)          =0.0
             ctem_mo%bnf_anthrop_mo(i,m,j)  =0.0
             ctem_mo%bnf_natural_mo(i,m,j)  =0.0
-
+            ctem_mo%nitrif_mo(i,m,j)       =0.0
         end do
 
         ctem_mo%nep_mo(i,m,iccp1)=0.0
@@ -2498,7 +2517,7 @@ do i=1,nltest
         ctem_mo%humiftrsveg_mo(i,m,iccp1)=0.0
         ctem_mo%bnf_mo(i,m,iccp1)          =0.0
         ctem_mo%bnf_natural_mo(i,m,iccp1)  =0.0
-
+        ctem_mo%nitrif_mo(i,m,iccp1)       =0.0
 
     end do !nmtest
 end do ! nltest
@@ -2587,7 +2606,8 @@ do i=1,nltest
     ctem_grd_yr%bnf_yr_g(i)        =0.0
     ctem_grd_yr%bnf_anthrop_yr_g(i)=0.0
     ctem_grd_yr%bnf_natural_yr_g(i)=0.0
-
+    ctem_grd_yr%nitrif_yr_g(i)     =0.0
+    
     do m = 1,nmtest
         ! Tile avg
         ctem_tile_yr%laimaxg_yr_t(i,m)   =0.0
@@ -2653,7 +2673,8 @@ do i=1,nltest
         ctem_tile_yr%bnf_yr_t(i,m)        =0.0
         ctem_tile_yr%bnf_anthrop_yr_t(i,m)=0.0
         ctem_tile_yr%bnf_natural_yr_t(i,m)=0.0
-
+        ctem_tile_yr%nitrif_yr_t(i,m)     =0.0
+        
         do j=1,icc
             ! per pft
             ctem_yr%laimaxg_yr(i,m,j)   =0.0
@@ -2708,7 +2729,8 @@ do i=1,nltest
             ctem_yr%bnf_yr(i,m,j)        =0.0
             ctem_yr%bnf_anthrop_yr(i,m,j)=0.0
             ctem_yr%bnf_natural_yr(i,m,j)=0.0
-
+            ctem_yr%nitrif_yr(i,m,j)     =0.0
+            
         end do
 
         ctem_yr%hetrores_yr(i,m,iccp1)=0.0
@@ -2719,10 +2741,11 @@ do i=1,nltest
         ctem_yr%litrmass_yr(i,m,iccp1)=0.0
         ctem_yr%soilcmas_yr(i,m,iccp1)=0.0
         ctem_yr%totcmass_yr(i,m,iccp1)=0.0
-        ctem_yr%bnf_yr(i,m,iccp1)     =0.0
+        ctem_yr%bnf_yr(i,m,iccp1)        =0.0
         ctem_yr%bnf_natural_yr(i,m,iccp1)=0.0
-        ctem_yr%nh4_mass_yr(i,m,iccp1)=0.0
-        ctem_yr%no3_mass_yr(i,m,iccp1)=0.0
+        ctem_yr%nitrif_yr(i,m,iccp1)     =0.0
+        ctem_yr%nh4_mass_yr(i,m,iccp1)   =0.0
+        ctem_yr%no3_mass_yr(i,m,iccp1)   =0.0
 
     end do !nmtest
 end do ! nltest

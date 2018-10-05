@@ -56,7 +56,7 @@
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
      6      bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,
-     7      nh4_massgat, no3_massgat,
+     7      nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -112,8 +112,7 @@ c
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
      6      bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,
-     7      nh4_massrow, no3_massrow)
-!    8      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow)
+     7      nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow)
 
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
@@ -384,12 +383,14 @@ c--- Nitrogen related variables
       real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
      1     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
      2     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
-     +     no3_massgat(ilg,iccp1),
+     +     no3_massgat(ilg,iccp1), nitrifgat(ilg),
+     +     nitrifveggat(ilg,iccp1),
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
      6     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1),
-     7     no3_massrow(nlat,nmos,iccp1)
+     7     no3_massrow(nlat,nmos,iccp1),nitrifrow(nlat,nmos),
+     8     nitrifvegrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
@@ -441,7 +442,8 @@ c----------------------------------------------------------------------
           soilPHgat(k)     = soilPHrow(ilmos(k),jlmos(k))
           nfertilgat(k)    = nfertilrow(ilmos(k),jlmos(k))
           ndepositgat(k)   = ndepositrow(ilmos(k),jlmos(k))
-
+          nitrifgat(k)     = nitrifrow(ilmos(k),jlmos(k))
+          
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
           end do
@@ -579,7 +581,7 @@ c
           bnfveggat(k,l)     = bnfvegrow(ilmos(k),jlmos(k),l)
           nh4_massgat(k,l)   = nh4_massrow(ilmos(k),jlmos(k),l)
           no3_massgat(k,l)   = no3_massrow(ilmos(k),jlmos(k),l)
-          
+          nitrifveggat(k,l)  = nitrifvegrow(ilmos(k),jlmos(k),l)
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)
@@ -604,7 +606,7 @@ c
           sandgat(k,l)      = sandrow(ilmos(k),jlmos(k),l)
           claygat(k,l)      = clayrow(ilmos(k),jlmos(k),l)
           orgmgat(k,l)      = orgmrow(ilmos(k),jlmos(k),l)
-!          tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l) !AA: it turns out this is a bug 
+          tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l)
           !thlqaccgat_m(k,l) = thlqaccrow_m(ilmos(k),jlmos(k),l)
           !thicaccgat_m(k,l) = thicaccrow_m(ilmos(k),jlmos(k),l)
 250   continue

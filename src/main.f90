@@ -1151,7 +1151,9 @@ contains
         real, pointer, dimension(:,:)   :: bnfrow
         real, pointer, dimension(:,:)   :: bnf_anthroprow
         real, pointer, dimension(:,:)   :: bnf_naturalrow
-
+        real, pointer, dimension(:,:,:) :: nitrifvegrow
+        real, pointer, dimension(:,:)   :: nitrifrow
+        
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
 
@@ -1346,7 +1348,9 @@ contains
         real, pointer, dimension(:)   :: bnfgat
         real, pointer, dimension(:)   :: bnf_anthropgat
         real, pointer, dimension(:)   :: bnf_naturalgat
-
+        real, pointer, dimension(:,:) :: nitrifveggat
+        real, pointer, dimension(:)   :: nitrifgat
+        
         real, pointer, dimension(:) :: tcurm
         real, pointer, dimension(:) :: srpcuryr
         real, pointer, dimension(:) :: dftcuryr
@@ -2477,8 +2481,9 @@ contains
         bnf_anthroprow    => vrot%bnf_anthrop
         bnf_naturalrow    => vrot%bnf_natural
         bnfvegrow         => vrot%bnfveg
-
-
+        nitrifrow         => vrot%nitrif
+        nitrifvegrow      => vrot%nitrifveg
+        
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
 
@@ -2722,7 +2727,9 @@ contains
         bnf_anthropgat    => vgat%bnf_anthrop
         bnf_naturalgat    => vgat%bnf_natural
         bnfveggat         => vgat%bnfveg
-
+        nitrifgat          => vgat%nitrif
+        nitrifveggat       => vgat%nitrifveg
+        
         ! grid-averaged (CLASS vars)
 
 !         WSNOROT_g         => ctem_grd%WSNOROT_g
@@ -3218,7 +3225,7 @@ contains
                     co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat,    &
                     co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat,    &
                     cfluxcsgat,                                            & 
-                    ancsveggat,   ancgveggat,    &
+                    ancsveggat,   ancgveggat,                              &
                     rmlcsveggat,                                           &
                     rmlcgveggat, canresgat,   sdepgat,      ch4concgat,    &
                     sandgat,     claygat,     orgmgat,                     &
@@ -3265,7 +3272,7 @@ contains
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
                     bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,      &
-                    nh4_massgat, no3_massgat,                                &
+                    nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,       &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3321,7 +3328,7 @@ contains
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
                     bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,      &
-                    nh4_massrow, no3_massrow)
+                    nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3548,7 +3555,7 @@ contains
                         &       THFCGAT,       THLWGAT,       thliqacc_t,   thiceacc_t, &
                         &       nppmossgat,    armossgat,     peatdepgat,   bnfgat,     &
                         &       bnf_anthropgat, bnf_naturalgat, bnfveggat, nh4_massgat, &
-                        &       no3_massgat)
+                        &       no3_massgat, nitrifgat, nitrifveggat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3680,9 +3687,7 @@ contains
                 &       ailcgsrow,    fcancsrow,    fcancrow,     rmatctemrow,&
                 &       co2concrow,   co2i1cgrow,   co2i1csrow,   co2i2cgrow, &
                 &       co2i2csrow,   xdiffus,      slairow,      cfluxcgrow, &
-                &       cfluxcsrow,                                           &
-                &       ancsvegrow,   ancgvegrow, &
-                &       rmlcsvegrow,&
+                &       cfluxcsrow,   ancsvegrow,   ancgvegrow,   rmlcsvegrow,&
                 &       rmlcgvegrow,  canresrow,    SDEPROT,      ch4concrow, &
                 &       SANDROT,      CLAYROT,      ORGMROT,                  &
                 &       anvegrow,     rmlvegrow,    tbaraccrow_m, prbfrhucrow,&
@@ -3730,7 +3735,7 @@ contains
                 &       peatdeprow,litrmsmossrow,Cmossmasrow,dmossrow,         &
                 &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
                 &       bnf_anthroprow, bnf_naturalrow, nh4_massrow,           &
-                &       no3_massrow, soilPHrow,                                &
+                &       no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,       &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3787,7 +3792,8 @@ contains
                 &       anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,  &
                 &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
                 &       ipeatlandgat,pddgat, bnfgat, bnfveggat, bnf_anthropgat,&
-                &       bnf_naturalgat, nh4_massgat, no3_massgat, soilPHgat) 
+                &       bnf_naturalgat, nh4_massgat, no3_massgat, nitrifgat,   &
+                &       nitrifveggat, soilPHgat) 
 
             if(ncount.eq.nday) then
 

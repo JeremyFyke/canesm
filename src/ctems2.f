@@ -56,7 +56,7 @@
      4      nppmossrow,peatdeprow,litrmsmossrow,Cmossmasrow,
      5      dmossrow, ipeatlandrow,pddrow,bnfrow,bnfvegrow,
      6      bnf_anthroprow, bnf_naturalrow, nh4_massrow,
-     7      no3_massrow, soilPHrow,
+     7      no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,
 c --
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -115,7 +115,7 @@ c --
      4      nppmossgat,peatdepgat,litrmsmossgat,Cmossmasgat,
      5      dmossgat,ipeatlandgat,pddgat, bnfgat, bnfveggat,
      6      bnf_anthropgat, bnf_naturalgat, nh4_massgat,
-     7      no3_massgat, soilPHgat)
+     7      no3_massgat, nitrifgat, nitrifveggat, soilPHgat)
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -386,11 +386,14 @@ c--- Peatland variables
 c--- Nitrogen related variables
       real     bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
      1         bnf_naturalgat(ilg), nh4_massgat(ilg,iccp1),
-     2         no3_massgat(ilg,iccp1), soilPHgat(ilg),
+     2         no3_massgat(ilg,iccp1), nitrifgat(ilg),
+     +         nitrifveggat(ilg,iccp1),
+     +         soilPHgat(ilg),
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), 
      5         nh4_massrow(nlat,nmos,iccp1),
-     6         no3_massrow(nlat,nmos,iccp1),  soilPHrow(nlat,nmos) 
+     6         no3_massrow(nlat,nmos,iccp1), nitrifrow(nlat,nmos),
+     7         nitrifvegrow(nlat,nmos,iccp1), soilPHrow(nlat,nmos) 
 
 
 c----------------------------------------------------------------------
@@ -459,6 +462,7 @@ c----------------------------------------------------------------------
           bnf_anthroprow(ilmos(k),jlmos(k))= bnf_anthropgat(k)
           bnf_naturalrow(ilmos(k),jlmos(k))= bnf_naturalgat(k)
           soilPHrow(ilmos(k),jlmos(k))     = soilPHgat(k)
+          nitrifrow(ilmos(k),jlmos(k))     = nitrifgat(k)
 c
 100   continue
 c
@@ -573,6 +577,7 @@ c
           bnfvegrow(ilmos(k),jlmos(k),l)      = bnfveggat(k,l)
           nh4_massrow(ilmos(k),jlmos(k),l)    = nh4_massgat(k,l)
           no3_massrow(ilmos(k),jlmos(k),l)    = no3_massgat(k,l)
+          nitrifvegrow(ilmos(k),jlmos(k),l)   = nitrifveggat(k,l)
           
 102   continue
 c

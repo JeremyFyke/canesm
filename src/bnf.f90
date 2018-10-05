@@ -94,8 +94,8 @@ do 20 i=il1, il2
 !No. of soil layers to be averaged over for soilw and tbar
 do 30 k = 1, ignd-1
  do 31 i = il1, il2
-    if (bnfdpth.gt.zbotw(i,k) .and. bnfdpth.lt.zbotw(i,k+1)) then
-        nslavg(i)= k
+    if (bnfdpth.gt.zbotw(i,k) .and. bnfdpth.le.zbotw(i,k+1)) then
+       nslavg(i)= k
     endif
 31 continue
 30 continue

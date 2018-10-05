@@ -170,6 +170,9 @@ real, parameter :: alpha_a    = 2.934E-2  !<coeff. for anthropogenic BNF
 real, parameter :: alpha_n    = 4.685E-3  !<coeff. for natural BNF
 real, parameter :: nvol_coeff = 1.        !<coeff. for nitrogen volatilization
 real, parameter :: nh3atm     = 3.E-7     !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
+real, parameter :: mu_nit     = 0.003     !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: topt_nit   = 20        !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
+real, parameter :: nitdpth    = 0.5       !<maximum depth (m) of occurance for the nitrification
 
 ! disturbance parameters: ------------
 
