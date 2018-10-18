@@ -399,9 +399,9 @@ else
 fi
 
 if [ $nemo_ar6_diag -eq 1 ]; then   
-  DIAG_NEMO="canesm_nemodiag:12m"   
-  echo "Doing NEMO DIAG" 
-else   
+  #DIAG_NEMO="canesm_nemodiag:12m"   
+  DIAG_NEMO='' 
+ else   
   DIAG_NEMO='' 
 fi 
 
