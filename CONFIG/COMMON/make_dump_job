@@ -53,7 +53,7 @@ fi
 #==========================================================================================
 
 canesm_dump_hist_suffix_list=`echo $canesm_dump_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
-canesm_dump_hist1st_suffix_list=`echo $canesm_dump_hist1st_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
+canesm_dump_hist1st_suffix_list=`echo $canesm_dump_hist1st_suffix_list | sed "s/+months_rs/+12/g;s/+months_gcm/+12/g"`
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify

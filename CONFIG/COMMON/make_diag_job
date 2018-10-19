@@ -59,7 +59,7 @@ months_pack="-${months_run_gcm}m"
 #==========================================================================================
 
 xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
-xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gcm/${months_gcm}/g"`
+xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+12/g;s/+months_gcm/+12/g"`
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -266,7 +266,7 @@ cat >> $jobdefs << end_jobdefs
   # NEMO rebuilding
   canesm_nemo_rbld_year=$start_year
   canesm_nemo_rbld_save_hist=1
-  
+
   # In the first year, rebuild only the nemors
   canesm_nemo_rbld1st_year=$start_year_m1
   canesm_nemo_rbld1st_save_hist=0
