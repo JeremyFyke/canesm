@@ -98,9 +98,6 @@
  veg=glc2000_1_12x1_12_v2
  soci=mksmksrf_soilcol_global_c090324_cccma
 
- oz=ozclim_zonal_cmip6
- oz_chem=randel_ozclim_3d_1980_1999
-
 # oz_rad_trans/oz_chem_trans are the names of the transient ozone concentration data
 # (rcp26,rcp45,rcp85 - choose one!).
 # NOTE!!! Use rcp45 for historical runs!!!!
@@ -113,7 +110,7 @@
  spfilt=hoskfilt_r_12_n61_t63_tst
  maskfile=t63_to_orca1_fland_caspian
  flaku=ulake_definition4_06_thresh_quadrt_0.5_noant
- flakr=flakr_zero 
+ flakr=flakr_zero
  subfle=etopo5_gau_020_opt_200_129_64
  albtable=nasa_albedo_lookup_table_v3
  snow_rt_lut=snow_rt_lut2
@@ -149,11 +146,8 @@
  #
  # em_aerosols =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
  #             = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
- #             =    0     use AEROCOMM data which has repeated annual cycle
  # NOTE!!! For now, there must be a consistency between this switch and the cpp directive
- #         "transient_aerosol_emissions" in the CPP_I section. That is, for em_aerosols=0,
- #         one must use "#undef transient_aerosol_emissions" and alternatively otherwise,
- #         "#def transient_aerosol_emissions". There is a consistency check done in the
+ #         "transient_aerosol_emissions" in the CPP_I section. There is a consistency check done in the
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
@@ -163,11 +157,8 @@
  #
  # conc_ozone  =   -1     continuously update ozone concentrations form data in the file "oztrans"
  #             = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "oztrans"
- #             =    0     use the data in the file "ozclim_zonal", which has repeated annual cycle
  # NOTE!!! For now, there must be a consistency between this switch and the cpp directive
- #         "transient_ozone_concentrations" in the CPP_I section. That is, for conc_ozone=0,
- #         one must use "#undef transient_ozone_concentrations" and alternatively otherwise,
- #         "#def transient_ozone_concentrations". There is a consistency check done in the
+ #         "transient_ozone_concentrations" in the CPP_I section. There is a consistency check done in the
  #         AGCM driver to ensure that this does not slip under the radar. Once the
  #         methodology is in place, the direct cpp directive will be removed and these
  #         comments modified to reflect the documentation of how things are done.
@@ -314,7 +305,6 @@
 #ex     ntld   = number of land  tiles in CLASS
 #ex     ntlk   = number of lake  tiles in CLASS
 #ex     ntwt   = number of water tiles in CLASS
-#ex     iflm   = integer switch to control fractional land mask (iflm=1 -> on)
 #
 #       nnode_a is defined before gcmsub at the top of this script
 #
@@ -413,7 +403,7 @@ couplermod="00000";
 #  * ............... CPP_I include file definition ....................
 
 # NOTE ######################################################
-# To turn carbon on/off def/undef biogeochem and coupler_ctem
+# To turn carbon on/off def/undef biogeochem and agcm_ctem
 # NOTE ######################################################
 
 cat >&2 <<end_of_cpp_i
@@ -436,6 +426,10 @@ cpp1   ---- with a lake tile and an abort condition in the
 cpp1   ---- model also checks for this.
 #undef flake
 #      define cslm
+#if defined cslm
+cpp1   ---- Set the saving of CSLM individual layer temperatures.
+#      define save_cslm_level_temperatures
+#endif
 
 cpp1   ---- Set the saving of tiled fields passed as input to the coupler.
 #      define save_tiled_fields
@@ -563,7 +557,7 @@ cpp1   ---- Check to see if either of the above options are set to run in
 cpp1   ---- carbon cycle mode. If so, set the "carbon" flag
 
 #undef carbon
-#if defined biogeochem || defined coupler_ctem || defined agcm_ctem
+#if defined biogeochem || defined agcm_ctem
 cpp1   ---- Include carbon model specific code in AGCM
 #      define carbon
 
@@ -607,7 +601,6 @@ cpp1   ---- Flag to set 1% per year increase of CO2
 cpp1   ---- transient aerosols switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "em_aerosols" as noted in the comments in that section.
-#undef transient_aerosol_emissions
 #if defined emists || defined histemi
 cpp1   ---- Include transient_aerosol_emissions model specific code in AGCM
 #      define transient_aerosol_emissions
@@ -617,17 +610,10 @@ cpp1   ---- Include transient_aerosol_emissions model specific code in AGCM
 cpp1   ---- transient ozone switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "conc_ozone" as noted in the comments in that section.
-#undef transient_ozone_concentrations
 #if defined histoz
 cpp1   ---- Include transient_ozone_concentrations model specific code in AGCM
 #      define transient_ozone_concentrations
 #endif
-
-cpp1   ---- Select whether specified aerosol loading or not ***through coupler***
-#undef coupler_aerosols
-
-cpp1   ---- Select greenhouse gas code for coupler
-#undef coupler_ghg
 
 #      define cfc11_effective
 #ifdef cfc11_effective
@@ -716,7 +702,7 @@ end_of_cpp_i
   coord=" ET15"     ;   plid="      50.0";
   moist=" QHYB"     ; itrvar="QHYB"      ;
 
-  ntld="    1";   ntlk="    3";   ntwt="    2";   iflm="    1";
+  ntld="    1";   ntlk="    3";   ntwt="    2";
 
   g01="-0108"; g02="-0144"; g03="-0190"; g04="-0250"; g05="-0327";
   g06="-0426"; g07="-0550"; g08="-0708"; g09="-0904"; g10="   11";
