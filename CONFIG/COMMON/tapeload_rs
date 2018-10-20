@@ -1,0 +1,89 @@
+#!/bin/sh
+# load files from tape and save them for a new runid / year
+set -e
+
+MODEL_JOB=$1
+if [ -z "$MODEL_JOB" ]; then
+  echo "You must define MODEL_JOB in the compile script, or pass the
+  job name as the first command line argument.
+  The job file is needed to create PARM/PARC file."
+  exit 1
+fi
+
+runid_in=rc1-pictrl-midyr   # Source runid, with data on tape, to be used as rs
+date_in=4499_m12            # Source run date     
+
+runid_out=mtest-029         # Runid of you run  
+date_out=4499_m12           # your run restart date
+
+# extract year from date_out
+year_out=`echo $date_out | cut -f1 -d'_'`
+
+# create a temp dir not to interfere with files in local directory
+curdir=`pwd`
+tmpdir=$RUNPATH/tmp.restart.$$
+mkdir -p $tmpdir
+echo "moving to $tmpdir"
+cd $tmpdir
+
+# set a trap to remove $tmpdir on exit
+trap "cleanup" 0 1 2 3 6 15
+cleanup()
+{
+  echo "Caught Signal ... cleaning up."
+  rm -rf $tmpdir
+  echo "Done cleanup ... quitting."
+  exit 1
+}
+
+# extract PARM/PARC from model job
+xtrct_parmc $curdir/$MODEL_JOB
+
+# extract value of delt
+eval `grep delt parc_out`
+delt=`echo $delt | tr -d ' '`
+echo delt=$delt
+
+# save PARMC
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
+
+# Retrieve tape archive
+hpcarchive -p crd_short_term -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
+# hpcarchive -p crd_short_term -U -b -r -xf "mc_${runid_in}_${date_in}_nemors" & 
+# hpcarchive -p crd_short_term -U -b -r -xf "mc_${runid_in_a}_${date_in_a}_rs_nmf" &
+# hpcarchive -p crd_short_term -U -b -r -xf "mc_${runid_in}_${date_in}_ts_nmf" &
+# hpcarchive -p crd_short_term -U -b -r -xf "mc_${runid_in}_${date_in}_cplrs" &
+wait
+
+# Modifying RS file date and save
+rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+save y mc_${runid_out}_${date_out}_rs_nmf
+
+# Untar the ocean restart and save
+mkdir mc_${runid_out}_${date_out}_nemors
+cd mc_${runid_out}_${date_out}_nemors
+mv ../mc_${runid_in}_${date_in}_nemors.tar .
+tar -xvf mc_${runid_in}_${date_in}_nemors.tar
+release mc_${runid_in}_${date_in}_nemors.tar
+cd ../
+save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+
+# Deal with the coupler restart
+mkdir mc_${runid_out}_${date_out}_cplrs
+mv cplrs* mc_${runid_out}_${date_out}_cplrs/
+mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/
+save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
+
+# Save other restarts
+save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
+save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
+
+cp -p $curdir/PHYS_PARM_${runid_out} .
+save PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm
+
+release *
+
+cd $curdir
+rm -rf $tmpdir
