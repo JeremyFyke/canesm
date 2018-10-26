@@ -2,8 +2,13 @@
 
 . REPLACEMENT_PATH_TO_SOURCE
 
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# config file
+canesm_cfg_file=canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
 # Source the config file
-. canesm.cfg
+. ${canesm_cfg_file}
 
 # Check consistency of $year_rtdiag_start vs $year_start
 year_start1=`echo $year_start | cut -f1 -d':'`
@@ -41,7 +46,7 @@ jobdefs=jobdefs_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
 # Create jobdefs file with all variable definitions
-cat canesm.cfg | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]=[^ ]' > $jobdefs
+cat ${canesm_cfg_file} | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]=[^ ]' > $jobdefs
 
 cccjob --out=$fout --job="${model_basefile}:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs

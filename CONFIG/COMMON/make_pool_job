@@ -3,14 +3,14 @@
 # cccjob template for a diagnostics only job string on PPP2
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# Source the config file
+# config file
+canesm_cfg_file=canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-. canesm.cfg
+# Source the config file
+. ${canesm_cfg_file}
 
 # Change any or all of the following as required
-
-# Define the history file name prefix (uxxx)
-uxxx=mc
 
 # start and stop control the length of this job string
 # They are both of the form year:month or just year, where year and month are positive integers
@@ -22,7 +22,7 @@ start=2004
 stop=2008
 
 # The chunk_size in months (must correspond to an integer number of years)
-chunk_size=`echo $start $stop |awk '{printf "%d",($2-$1+1)*12}'`
+chunk_size=`echo $start $stop | awk '{printf "%d",($2-$1+1)*12}'`
 
 # with_pool = 1 means include pooling of diagnostic files
 # with_pool = 0 means do not include pooling
@@ -30,6 +30,8 @@ with_pool=1
 
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
+months_gcm=$months_run # keep months_run value as months_gcm (needed for gcmpak.dk)
+months_run=1
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -167,7 +169,8 @@ cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
   months=$months
-  months_run_gcm=$months_run_gcm
+  months_run=$months_run
+  months_gcm=$months_gcm
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
