@@ -346,11 +346,10 @@ fi
 if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
-range="${date1}_${date2}"
-
-fout="${runid}_${range}_job"
 
 # Create the job
+range="${date1}_${date2}"
+fout="${runid}_${range}_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop --restart=$restart $jobdefs
 
 rm -f $jobdefs

@@ -352,8 +352,6 @@ fi
 if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
-range="${date1}_${date2}"
-fout="${runid}_${range}_diag_job"
 
 # Define job descriptions for components of the job string
 
@@ -447,10 +445,13 @@ else
   DUMPPOST=''
 fi
 
-# Create the complete job string
+# Job description
 JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
+# Create the complete job string
+range="${date1}_${date2}"
+fout="${runid}_${range}_diag_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
