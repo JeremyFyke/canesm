@@ -2137,7 +2137,7 @@ call bio2str( gleafmas,    gleafmas_ns, gleafmas_s, bleafmas, &
 !>
 do j = 1, icc
     do i = il1, il2
-        gavglai (i)=gavglai (i)+fcancmx(i,j)*ailcg(i,j)
+       gavglai (i)=gavglai (i)+fcancmx(i,j)*ailcg(i,j)
     enddo
 enddo
 
@@ -2153,8 +2153,10 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-        CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass, nitrif, nitrifveg)
+   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
+                    delzw, sort, ipeatland, CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, &
+                    bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass, nitrif, nitrifveg)
+   
 endif
 
 

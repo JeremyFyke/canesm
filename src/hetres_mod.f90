@@ -17,12 +17,12 @@ contains
 !!@{
 !>Heterotrophic respiration subroutine for bare ground fraction
 
-subroutine hetresg (litrmass, soilcmas, delzw,  thpor, &
-                    il1,      il2,     tbar,  psisat, b, &
-                    thliq,    zbotw,   thiceg, &
-                    frac,    isnow,      isand, &
+subroutine hetresg (litrmass, soilcmas, delzw,  thpor,    &
+                    il1,      il2,      tbar,   psisat,b, &
+                    thliq,    zbotw,    thiceg,           &
+                    frac,     isnow,    isand,            &
 !    -------------- inputs above this line, outputs below -------------
-                      litres,   socres)
+                    litres,   socres)
 
 !               Canadian Terrestrial Ecosystem Model (CTEM)
 !           Heterotrophic Respiration Subroutine For Bare Fraction
@@ -274,16 +274,16 @@ end subroutine hetresg
 !!@{
 !>Heterotrophic Respiration Subroutine For Vegetated Fraction
 
-subroutine hetresv ( fcan,      fct, litrmass, soilcmas, &
-                      delzw,  thpor, il1, &
-                      il2,     tbar,   psisat, b, thliq,  &
-                     roottemp,    zbotw,     sort, &
-                     isand, thicec, ipeatland, &
+subroutine hetresv ( fcan,    fct,   litrmass, soilcmas, &
+                     delzw,   thpor, il1,                &
+                     il2,     tbar,  psisat,b, thliq,    &
+                     roottemp,zbotw, sort,               &
+                     isand,   thicec,ipeatland,          &
 !    -------------- inputs above this line, outputs below -------------
-                    ltresveg, scresveg)
+                     ltresveg,scresveg)
 
-!               Canadian Terrestrial Ecosystem Model (CTEM)
-!           Heterotrophic Respiration Subtoutine For Vegetated Fraction
+!     Canadian Terrestrial Ecosystem Model (CTEM)
+!     Heterotrophic Respiration Subtoutine For Vegetated Fraction
 
 !     16  oct. 2001 - this subroutine calculates heterotrophic respiration
 !     V. Arora        for a given sub-area, from litter and soil carbon
@@ -319,9 +319,9 @@ subroutine hetresv ( fcan,      fct, litrmass, soilcmas, &
       integer il1       !<il1=1
       integer il2       !<il2=ilg
       integer i, j, k
-      integer sort(icc) !<index for correspondence between 9 pfts and 12 values in the parameters vectors
+      integer sort(icc)       !<index for correspondence between 9 pfts and 12 values in the parameters vectors
       integer isand(ilg,ignd) !<
-      integer  ipeatland(ilg) !<
+      integer ipeatland(ilg)  !<
 
       real fcan(ilg,icc)      !<fractional coverage of ctem's 9 pfts
       real fct(ilg)           !<sum of all fcan, fcan & fct are not used at this time but could be used at some later stage
@@ -453,7 +453,7 @@ do 130 i = il1, il2
           if(isand(i,j).eq.-3.or.isand(i,j).eq.-4)then
             scmotrm (i,j)=0.2
             psi (i,j) = 10000.0 ! set to large number so that
-                               ! ltrmoscl becomes 0.2
+                                ! ltrmoscl becomes 0.2
           else ! i.e., sand.ne.-3 or -4
 
 !           FLAG- check on this as I had to change a fair amount what YW had, JM. Sep 21 2016.
@@ -496,8 +496,8 @@ do 130 i = il1, il2
         do 290 i = il1, il2
          if (fcan(i,j) .gt. 0.) then
 
-          socmoscl(i,j) = sum(scmotrm(i,:)*fracarb(i,j,:)) / sum(fracarb(i,j,:))
-          socmoscl(i,j)=max(0.2,min(1.0,socmoscl(i,j)))
+          socmoscl(i,j)= sum(scmotrm(i,:)*fracarb(i,j,:)) / sum(fracarb(i,j,:))
+          socmoscl(i,j)= max(0.2,min(1.0,socmoscl(i,j)))
 
          endif
 290     continue

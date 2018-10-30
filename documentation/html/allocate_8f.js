@@ -1,4 +1,4 @@
 var allocate_8f =
 [
-    [ "allocate", "allocate_8f.html#aa4327082169256da29b83bf41b489db6", null ]
+    [ "allocate", "allocate_8f.html#ab055f3d026de57939bd2f40fed6eea73", null ]
 ];

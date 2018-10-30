@@ -273,6 +273,7 @@ var structclass__statevars_1_1class__gather =
     [ "uegat", "structclass__statevars_1_1class__gather.html#a5dc087d0e4bf2ba5725c2eb07e9f3307", null ],
     [ "ulgat", "structclass__statevars_1_1class__gather.html#a1bd48471ec3ad55463c5f879a728e7fe", null ],
     [ "ustarbs", "structclass__statevars_1_1class__gather.html#acb61a1b424ed3d3a2021e23027948b2c", null ],
+    [ "ustarbs_ga", "structclass__statevars_1_1class__gather.html#af7a50f4cdbf9c5090b36f41f71482cea", null ],
     [ "vlgat", "structclass__statevars_1_1class__gather.html#accc075c755d67344f26c0b3f10cca326", null ],
     [ "vmodgat", "structclass__statevars_1_1class__gather.html#ade53ea26bee6b96c09e7a0f45e3a9664", null ],
     [ "vpdagat", "structclass__statevars_1_1class__gather.html#abdad617b6125244cc95172180b51be78", null ],

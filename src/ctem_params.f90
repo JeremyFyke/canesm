@@ -173,6 +173,8 @@ real, parameter :: nh3atm     = 3.E-7     !<concentration of NH3 in the free atm
 real, parameter :: mu_nit     = 0.003     !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_nit   = 20        !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
 real, parameter :: nitdpth    = 0.5       !<maximum depth (m) of occurance for the nitrification
+real, parameter :: mu_no_nit  = 0.02      !<coeff. for nitrification-induced NO loss
+real, parameter :: mu_n2o_nit = 0.15      !<coeff. for nitrification-induced N2O loss
 
 ! disturbance parameters: ------------
 

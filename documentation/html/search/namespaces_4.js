@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['peatlands_5fmod',['peatlands_mod',['../namespacepeatlands__mod.html',1,'']]]
+  ['heterotrophic_5frespiration',['heterotrophic_respiration',['../namespaceheterotrophic__respiration.html',1,'']]]
 ];

@@ -4,7 +4,7 @@
 !!
 !!This subroutine calculates natural and anthropogenic biological nitrogen fixation (BNF) 
 !!defined as a function of soil temperature and moisture: \f$BNF=coeff*f(Tsoil)*soilw\f$ 
-!!(in g.N/m2.s; m2 of gridcell area) where \f$soilw=(thliqg-THLW)/(THFC-THLW)\f$ and 
+!!(in g.N/m2.s; m2 of gridcell area) where \f$soilw=(thliq-THLW)/(THFC-THLW)\f$ and 
 !!\f$f(Tsoil)=Q10**(0.1*(T-25))\f$. Q10=2 and T indicates soil temperature in degree celsius, 
 !!relative to 25 C so that every 10 C above 25 doubles fTsoil and every 10 C below that makes fTsoil half.
 !!Field capacity and wilting point soil moisture contents are calculated in the allocate.f subroutine.
@@ -13,7 +13,7 @@
 
 
 
-subroutine bnfix(il1, il2, thliqg, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
+subroutine bnfix(il1, il2, thliq, zbotw, tbar, isand, iday, iyear, THFC, THLW, fcancmx, &
                  !--- inputs above this line
                  bnf,bnf_anthrop,bnf_natural,bnfveg)
                  !--- outputs above this line 
@@ -32,28 +32,28 @@ implicit none
 
 !----- inputs
 
-integer,intent(in) :: il1                         !<il1=1
-integer,intent(in) :: il2                         !<il2=ilg (no. of grid cells in latitude circle)
-integer,intent(in) :: iday                        !<day of year
-integer,intent(in) :: iyear                       !<year of run
-integer,intent(in),dimension(ilg,ignd) :: isand   !<flag for bedrock or ice in a soil layer 
-real,intent(in),dimension(ilg,icc)     :: fcancmx !<max. fractional coverage of ctem's 9 pfts, but this can be  
-                                                  !<modified by land-use change, and competition between pft
-real,intent(in),dimension(ilg,ignd)    :: tbar    !<soil temperature, k
-real,intent(in),dimension(ilg,ignd)    :: thliqg  !<input: liquid soil moisture content in 3 soil layers
-real,intent(in),dimension(ilg,ignd)    :: zbotw   !<input: bottom of soil layers
-real,dimension(ilg,ignd)               :: THFC    !<input: field capacity soil moisture content
-real,dimension(ilg,ignd)               :: THLW    !<input: wilting point soil moisture content 
+integer,intent(in) :: il1              !<il1=1
+integer,intent(in) :: il2              !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in) :: iday             !<day of year
+integer,intent(in) :: iyear            !<year of run
+integer,dimension(ilg,ignd) :: isand   !<flag for bedrock or ice in a soil layer 
+real,dimension(ilg,icc)     :: fcancmx !<max. fractional coverage of ctem's 9 pfts, but this can be  
+                                       !<modified by land-use change, and competition between pft
+real,dimension(ilg,ignd) :: tbar       !<soil temperature, k
+real,dimension(ilg,ignd) :: thliq      !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$ 
+real,dimension(ilg,ignd) :: zbotw      !<bottom of soil layers
+real,dimension(ilg,ignd) :: THFC       !<field capacity soil moisture content
+real,dimension(ilg,ignd) :: THLW       !<wilting point soil moisture content 
 
 !---
 integer i,j,k
-integer,dimension(ignd)  :: nslavg           !<number of soil layers used to calculate avg. soil wetness and temperature
-real,dimension(ilg)      :: fTsoilavg        !<fTsoil averaged over soil layers above bnfdpth
-real,dimension(ilg)      :: soilwavg         !<soilw averaged over soil layers above bnfdpth 
-real,dimension(ilg)      :: barefrac         !<bare fraction of grid cell
-real,dimension(ilg,ignd) :: fTsoil           !<function of soil temperature: f(Tsoil)=Q10**(0.1*(T-25)) 
-                                             !<where Q10=2 and T is soil temperature in C
-real,dimension(ilg,ignd) :: soilw            !<soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
+integer,dimension(ignd)  :: ntsl           !<number of upper soil layers used to calculate avg. soil wetness and temperature
+real,dimension(ilg)      :: fTsoilavg      !<fTsoil averaged over soil layers above bnfdpth
+real,dimension(ilg)      :: soilwavg       !<soilw averaged over soil layers above bnfdpth 
+real,dimension(ilg)      :: barefrac       !<bare fraction of grid cell
+real,dimension(ilg,ignd) :: fTsoil         !<function of soil temperature: f(Tsoil)=Q10**(0.1*(T-25)) 
+                                           !<where Q10=2 and T is soil temperature in C
+real,dimension(ilg,ignd) :: soilw          !<soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
 character(8) :: pftkind
 
 !----- outputs
@@ -75,7 +75,7 @@ do 10 i = il1, il2
     fTsoilavg(i)   = 0.0
     !fcancmx_crop(i)    = 0.0
     !fcancmx_noncrop(i) = 0.0
-    nslavg(i)      = 0
+    ntsl(i)      = 0
     barefrac(i)    = 1.0
  do 12 k = 1, ignd
     soilw(i,k)  = 0.0
@@ -83,7 +83,7 @@ do 10 i = il1, il2
 12 continue
 10 continue
 
-!bare fraction of grid cell
+!bare fraction of each grid cell
 do 20 i=il1, il2
  do 21 j = 1, icc
      barefrac(i) = barefrac(i)-fcancmx(i,j)
@@ -91,20 +91,20 @@ do 20 i=il1, il2
 20 continue
 
 
-!No. of soil layers to be averaged over for soilw and tbar
+!# of upper soil layers needed to calculate average soilw and tbar
 do 30 k = 1, ignd-1
  do 31 i = il1, il2
     if (bnfdpth.gt.zbotw(i,k) .and. bnfdpth.le.zbotw(i,k+1)) then
-       nslavg(i)= k
+       ntsl(i)= k
     endif
 31 continue
 30 continue
 
 !soil wetness and temperature averaged over layers above bnfdpth
 do 40 i = il1, il2
- do 41 k = 1,nslavg(i) !Note that unlike here, for CLASS-CTEM parallel programming, traditionally we use i loops inside the j ones
+ do 41 k = 1,ntsl(i) !Note that unlike here, for CLASS-CTEM parallel programming, traditionally we use i loops inside the j ones
      if (isand(i,k).ne.-4 .and. isand(i,k).ne.-3) then !exclude glacier & bedrock
-        soilw(i,k)  = (thliqg(i,k)-THLW(i,k))/(THFC(i,k)-THLW(i,k)) 
+        soilw(i,k)  = (thliq(i,k)-THLW(i,k))/(THFC(i,k)-THLW(i,k)) 
         soilw(i,k)  = max(0.,min(1., soilw(i,k)))
         fTsoil(i,k) = 2.**(0.1*(tbar(i,k)-273.16-25.)) 
         soilwavg(i) = soilwavg(i) + soilw(i,k)
@@ -114,8 +114,8 @@ do 40 i = il1, il2
 40 continue
 
 do 42 i = il1, il2
-   soilwavg(i) = soilwavg(i)/nslavg(i)
-   fTsoilavg(i)= fTsoilavg(i)/nslavg(i)
+   soilwavg(i) = soilwavg(i)/ntsl(i)
+   fTsoilavg(i)= fTsoilavg(i)/ntsl(i)
 42 continue
 !--- BNF = coeff.*f(Tsoil)*f(soilw) 
 do 60 j=1, iccp1
