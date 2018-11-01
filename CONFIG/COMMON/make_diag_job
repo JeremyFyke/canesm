@@ -295,6 +295,14 @@ cat >> $jobdefs << end_jobdefs
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
   nemo_rtd_mons=$nemo_rtd_mons
 
+  # nemoval diag settings
+  with_nemoval_diag=$with_nemoval_diag
+  nemoval_repeat_period=$nemoval_repeat_period
+  nemoval_avg_period=$nemoval_avg_period
+  nemoval_res=$nemoval_res
+  nemoval_root=$nemoval_root
+  nemoval_pltyml=$nemoval_pltyml
+
   # Time series related variables
   diag_uxxx=d$ch2
 
