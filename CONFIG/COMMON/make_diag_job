@@ -293,7 +293,7 @@ cat >> $jobdefs << end_jobdefs
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
   coupler_rtd_exe=$coupler_rtd_exe
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
-  nemo_rtd_mons=$nemo_rtd_mons
+  nemo_rtd_mons="$nemo_rtd_mons"
 
   # Time series related variables
   diag_uxxx=d$ch2
