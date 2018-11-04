@@ -10,11 +10,21 @@ cpp1   ---- Set the saving of extra convective diagnostic fields.
 cpp1   ---- Set the saving of extra cloud microphysics diagnostic fields.
 #undef xtrals
 
-cpp1   ---- Set the use of COSP
-#undef use_cosp
+cpp1   ---- Set saving of radiative flux profiles (all and clear-sky, up and down)
+cpp1   ---- Note that it will also save flux profiles for diagnostics radiative
+cpp1   ---- forcing calculations as well if "radforce" defined.
+#undef rad_flux_profs
 
 cpp1   ---- Set the calculation and saving of radiative forcing fields
 #undef radforce
+
+cpp1   ---- If radiative forcing being computed the flux profiles are needed.
+#if defined radforce
+#define rad_flux_profs
+#endif
+
+cpp1   ---- Set the use of COSP
+#undef use_cosp
 
 cpp1   ---- Set the saving of results for aerosol optical calculations.
 #define aodpth
