@@ -40,10 +40,12 @@ cd $tmpdir
 trap "cleanup" 0 1 2 3 6 15
 cleanup()
 {
+  exit_status=$?
+  echo exit_status=$exit_status
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
-  exit 1
+  exit $exit_status
 }
 
 # extract PARM/PARC from model job
