@@ -22,6 +22,8 @@ fi
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
 
+# Source experiment.cfg which includes options which may alter compile options
+
 # Determine float1 value
 eval `grep "^ *float1=" $MODEL_JOB | head -1`
 if [ "$float1" = "on" ] ; then
@@ -54,7 +56,10 @@ compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .
 
 # 4. Compile CanNEMO (with saving executable)
 echo "Compiling CanNEMO..."
-compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cannemo-$$.log 2>&1 &
+compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC \
+    nemo_add_cpp_keys=$nemo_add_cpp_keys \
+    nemo_del_cpp_keys=$nemo_del_cpp_keys \
+    > .compile-canesm-cannemo-$$.log 2>&1 &
 
 wait
 
