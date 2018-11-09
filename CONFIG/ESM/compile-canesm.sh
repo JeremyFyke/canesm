@@ -22,7 +22,8 @@ fi
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
 
-# Source experiment.cfg which includes options which may alter compile options
+# Source canesm.cfg which includes options that may alter compile options
+. canesm.cfg
 
 # Determine float1 value
 eval `grep "^ *float1=" $MODEL_JOB | head -1`
