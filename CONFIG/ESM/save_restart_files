@@ -10,6 +10,20 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# derive year_rtdiag_start and month_rtdiag_start
+start_rtdiag_time=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_time[0]:-1}
+month_rtdiag_start=${start_rtdiag_time[1]:-1}
+
+# derive date_out from year_rtdiag_start/month_rtdiag_start
+if [ $month_rtdiag_start -eq 1 ] ; then
+  year_out=`expr $year_rtdiag_start - 1`
+  month_out=12
+else
+  year_out=$year_rtdiag_start
+  month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
+fi
+
 MODEL_JOB=$1
 
 if [ -z "$MODEL_JOB" ]; then
@@ -26,7 +40,7 @@ runid_in_c=canesm-5.0.rc2.0.1   # this is a well established ESM run
 date_in_c=4499_m12              # input run restart date for coupler and NEMO
 
 runid_out=canesm-5.0.rc2.0.1
-date_out=4499_m12               # your run restart date
+date_out=${year_out}_m${month_out} # your run restart date
 
 DATAPATH_DB1=$DATAPATH_DB
 
