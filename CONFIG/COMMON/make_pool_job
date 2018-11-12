@@ -184,12 +184,6 @@ else
 fi
 echo start_year_rs=$start_year_rs start_mon_rs=$start_mon_rs
 
-# Months for which to execute NEMO RTD
-nemo_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
-
-# frequency for GCMPAK
-months_pack="-${months_run}m"
-
 # months=1 would normally be used here ...but it can be reset if required for special cases
 months=1
 months_gcm=$months_run # keep months_run value as months_gcm (needed for gcmpak.dk)
