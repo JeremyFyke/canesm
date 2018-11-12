@@ -26,7 +26,7 @@ year_rtdiag_start=${start_rtdiag_list[0]:-1}
 month_rtdiag_start=${start_rtdiag_list[1]:-1}
 
 # Check consistency of $year_rtdiag_start vs $start_time
-if [ $year_rtdiag_start -ne $start_year -a $month_rtdiag_start -ne $start_month ] ; then
+if [ $year_rtdiag_start -ne $start_year -o $month_rtdiag_start -ne $start_month ] ; then
   echo "WARNING: year_rtdiag_start=$year_rtdiag_start != start_year=$start_year or/and month_rtdiag_start=$month_rtdiag_start != start_month=$start_month !!!"
   read -p "Do you want to continue? y/[n] " -n 1 -r
   echo

@@ -36,6 +36,13 @@ echo $DATAPATH_DB1
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
+month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+if [ $month_out -eq 12 ] ; then
+  iyear=`expr $year_out + 1`
+else
+  iyear=$year_out
+fi
+echo year_out=$year_out month_out=$month_out iyear=$iyear
 
 # create a temp dir not to interfere with files in local directory
 curdir=`pwd`
@@ -73,7 +80,7 @@ save x ${uxxx}_${runid_out}_${date_out}_an
 release x
 
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_rs_nmf
-rstime_float1 x y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
 save y ${uxxx}_${runid_out}_${date_out}_rs_nmf
 release x y
 
