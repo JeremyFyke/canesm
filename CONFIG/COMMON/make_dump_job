@@ -118,8 +118,8 @@ process_date_param(){
     bail "Invalid ${pnam}=${pval} ...month=$pmon is out of range. $msg_comm"
 
   # Format local year and month values
-  printf -v pyear "%3.3d" $pyear
-  printf -v pmon  "%2.2d" $pmon
+  pyear=`echo $pyear | awk '{printf "%d",$1}'`
+  pmon=`echo $pmon | awk '{printf "%02d",$1}'`
 
   # Define global variables ${pnam}_year, ${pnam}_mon and ${pnam}_time for use elsewhere
   eval ${pnam}_year=$pyear
@@ -233,8 +233,8 @@ cat >> $jobdefs << end_jobdefs
 end_jobdefs
 
 # Define the name of the file to contain the output job string
-printf -v date1 "%3.3dm%2.2d" ${start_time[0]:-1} ${start_time[1]:-1}
-printf -v date2 "%3.3dm%2.2d" ${stop_time[0]:-1} ${stop_time[1]:-12}
+date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
+date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
 if [[ ${#start_time[@]} -gt 2 ]]; then
   [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
 fi

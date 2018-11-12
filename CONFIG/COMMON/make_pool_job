@@ -130,8 +130,8 @@ process_date_param(){
     bail "Invalid ${pnam}=${pval} ...month=$pmon is out of range. $msg_comm"
 
   # Format local year and month values
-  printf -v pyear "%3.3d" $pyear
-  printf -v pmon  "%2.2d" $pmon
+  pyear=`echo $pyear | awk '{printf "%d",$1}'`
+  pmon=`echo $pmon | awk '{printf "%02d",$1}'`
 
   # Define global variables ${pnam}_year, ${pnam}_mon and ${pnam}_time for use elsewhere
   eval ${pnam}_year=$pyear
@@ -144,6 +144,64 @@ process_date_param(){
 #=#=# END preamble
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
+# Create variables start_year, start_mon and start_time using info in start
+# start should be processed before stop so that resonable defaults can be used for stop
+process_date_param start
+echo start_year=$start_year start_mon=$start_mon
+
+# Create variables stop_year, stop_mon and stop_time using info in stop
+process_date_param stop
+echo stop_year=$stop_year stop_mon=$stop_mon
+
+# The chunk_size in months (must correspond to an integer number of years)
+if [ $start_mon -eq 1 ] ; then
+  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1+1)*12}'`
+else
+  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1)*12}'`
+fi
+echo chunk_size=$chunk_size
+
+# months for GCM and restart files
+last_month=`expr $start_mon + 11` # last month in a year
+end_month=`expr $start_mon + $months_run - 1` # last month in $months_run chunk
+inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
+months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+
+echo months_run=$months_run
+echo months_gs=$months_gs
+echo months_rs=$months_rs
+echo months_ab=$months_ab
+
+# Year of the restart files for the first year
+if [ $start_mon -eq 1 ] ;then
+  start_year_rs=`expr $start_year - 1`
+  start_mon_rs=12
+else
+  start_year_rs=$start_year
+  start_mon_rs=`echo $start_mon | awk '{printf "%02d",$1-1}'`
+fi
+echo start_year_rs=$start_year_rs start_mon_rs=$start_mon_rs
+
+# Months for which to execute NEMO RTD
+nemo_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
+
+# frequency for GCMPAK
+months_pack="-${months_run}m"
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
+months_gcm=$months_run # keep months_run value as months_gcm (needed for gcmpak.dk)
+months_run=1 # reset months_run to 1
+
+#==========================================================================================
+# Variables coming in from ${canesm_cfg_file}, modified here
+#==========================================================================================
+
+xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
+xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
 # Verify that uxxx contains a reasonable value
@@ -154,13 +212,6 @@ case $ch2 in
   a|m|c|r|d|f) ;; # These are valid
   *) bail "Invalid prefix found in uxxx = $uxxx" ;;
 esac
-
-# Create variables start_year, start_mon and start_time using info in start
-# start should be processed before stop so that resonable defaults can be used for stop
-process_date_param start
-
-# Create variables stop_year, stop_mon and stop_time using info in stop
-process_date_param stop
 
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=pooljob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
@@ -191,8 +242,8 @@ cat >> $jobdefs << end_jobdefs
 end_jobdefs
 
 # Define the name of the file to contain the output job string
-printf -v date1 "%3.3dm%2.2d" ${start_time[0]:-1} ${start_time[1]:-1}
-printf -v date2 "%3.3dm%2.2d" ${stop_time[0]:-1} ${stop_time[1]:-12}
+date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
+date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
 if [[ ${#start_time[@]} -gt 2 ]]; then
   [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
 fi
