@@ -180,6 +180,9 @@ echo start_year_rs=$start_year_rs start_mon_rs=$start_mon_rs
 # Months for which to execute NEMO RTD
 nemo_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
 
+# Months for which to execute Coupler RTD
+coupler_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
+
 # frequency for GCMPAK
 months_pack="-${months_run}m"
 
@@ -281,18 +284,20 @@ cat >> $jobdefs << end_jobdefs
   canesm_nemo_rbld_save_hist=1
 
   # In the first year, rebuild only the nemors
-  canesm_nemo_rbld1st_year=$start_year_m1
   canesm_nemo_rbld1st_save_hist=0
 
   nemo_rbld_hist_file_suffix_list="$nemo_rbld_hist_file_suffix_list"
   nemo_rbld_hist_file_freq_list="$nemo_rbld_hist_file_freq_list"
 
-  # RTD executables
+  # NEMO RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
-  coupler_rtd_exe=$coupler_rtd_exe
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
   nemo_rtd_mons="$nemo_rtd_mons"
+
+  # Coupler RTD executables
+  coupler_rtd_exe=$coupler_rtd_exe
+  coupler_rtd_mons="$coupler_rtd_mons"
 
   # Time series related variables
   diag_uxxx=d$ch2
