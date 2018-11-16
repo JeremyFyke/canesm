@@ -36,6 +36,7 @@ cpp1   ---- Use new snow albedo paramterization (defined) or CLASS 3.6 parameter
 
 cpp1   ---- Use PAM aerosol model.
 #undef pla
+#undef pam
 #if defined pla
 cpp1   ---- Use aerosol and cloud droplet forcing data set.
 #undef pfrc
@@ -76,7 +77,7 @@ cpp1   ---- Select operating mode(s) for the coupler
 #undef coupler_debug
 
 cpp1   ---- Flag for selecting use of the biogeochem option
-cpp1#undef biogeochem
+#define biogeochem
 
 cpp1   ---- Flag for using the ctem code
 #define agcm_ctem
@@ -169,7 +170,7 @@ cpp1   ----   1 - climatological boundary conditions (12 monthly averages)
 cpp1   ----   2 - climatological boundary conditions (365 daily averages)
 cpp1   ----   3 - multi-year boundary conditions (monthly averages)
 cpp1   ----   4 - multi-year boundary conditions (daily averages)
-#define coupler_specified_bc 3
+#define coupler_specified_bc 0
 
 cpp1   ---- If defined, coupler_specified_bc_file must be the name of the file
 cpp1   ---- containing specified boundary conditions read through the coupler.
@@ -177,7 +178,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#define coupler_specified_bc_file coupler_specified_bc_file
+cpp1#undef coupler_specified_bc_file coupler_specified_bc_file
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -216,11 +217,10 @@ cpp1   --- If use_cancpl is defined then use the CanCPL coupler
 #define use_cancpl
 
 cpp1   --- If use_NEMO is defined then the ocean model is NEMO
-#undef use_NEMO
+#define use_NEMO
 
 cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 #define use_canam_32bit
 
 cpp1   ---- Set the use of relaxation/nudging
-#define relax
-
+#undef relax
