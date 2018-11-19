@@ -413,8 +413,7 @@ else
 fi
 
 if [ $nemo_ar6_diag -eq 1 ]; then
-  #DIAG_NEMO="canesm_nemodiag:12m"
-  DIAG_NEMO=''
+  DIAG_NEMO="canesm_nemo_diag:12m"
  else
   DIAG_NEMO=''
 fi
