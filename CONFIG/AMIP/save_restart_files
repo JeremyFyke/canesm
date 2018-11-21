@@ -80,3 +80,7 @@ cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
