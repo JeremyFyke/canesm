@@ -50,3 +50,7 @@ cat ${canesm_cfg_file} | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]
 
 cccjob --out=$fout --job="${model_basefile}:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
