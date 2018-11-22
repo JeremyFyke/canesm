@@ -288,3 +288,7 @@ echo JOBDESC=$JOBDESC
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-dump-job-string-${range} canesm.cfg make_dump_job_${runid}
