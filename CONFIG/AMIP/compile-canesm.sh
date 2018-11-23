@@ -33,7 +33,7 @@ canesm_cfg_file=canesm.cfg
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
-[ $? -eq 1 ] && exit 1
+[ $? -ne 0 ] && exit 1
 
 # Determine float1 value
 eval `grep -m 1 "^ *float1=" $MODEL_JOB`

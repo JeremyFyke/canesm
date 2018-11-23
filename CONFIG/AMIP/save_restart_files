@@ -15,7 +15,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-[ $? -eq 1 ] && exit 1
+[ $? -ne 0 ] && exit 1
 
 runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
 date_in_a=2002_m12               # input run restart date for AGCM

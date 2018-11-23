@@ -15,7 +15,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-[ $? -eq 1 ] && exit 1
+[ $? -ne 0 ] && exit 1
 
 runid_in_a=canesm-5.0.rc2.0.1
 date_in_a=4499_m12

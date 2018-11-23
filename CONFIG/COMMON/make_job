@@ -13,7 +13,7 @@ canesm_cfg_file=canesm.cfg
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
-[ $? -eq 1 ] && exit 1
+[ $? -ne 0 ] && exit 1
 
 # Check consistency of $year_rtdiag_start vs $year_start
 year_start1=`echo $year_start | cut -f1 -d':'`
