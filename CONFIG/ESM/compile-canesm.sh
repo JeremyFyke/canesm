@@ -30,6 +30,10 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid compile canesm.cfg compile_${runid}
+
 # Determine float1 value
 eval `grep "^ *float1=" $MODEL_JOB | head -1`
 if [ "$float1" = "on" ] ; then
@@ -76,6 +80,3 @@ echo "Compiling ALL - DONE!"
 
 echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
 
-# Run code checking and update logs
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid compile canesm.cfg compile_${runid}

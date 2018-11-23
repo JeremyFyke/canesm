@@ -10,6 +10,10 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
+
 # Check consistency of $year_rtdiag_start vs $year_start
 year_start1=`echo $year_start | cut -f1 -d':'`
 if [ $year_rtdiag_start -gt $year_start1 ] ; then
@@ -51,6 +55,3 @@ cat ${canesm_cfg_file} | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]
 cccjob --out=$fout --job="${model_basefile}:m" --start=$year_start --stop=$year_stop crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
 
-# Run code checking and update logs
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
