@@ -10,11 +10,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=canesm-5.0.rc2.0.1
-date_in_a=4499_m12
+runid_in_a=rc2-pictrl
+date_in_a=4900_m12
 
-runid_in_c=canesm-5.0.rc2.0.1   # this is a well established ESM run
-date_in_c=4499_m12              # input run restart date for coupler and NEMO
+runid_in_c=rc2-pictrl	# this is a well established ESM run
+date_in_c=4900_m12	# input run restart date for coupler and NEMO
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
