@@ -458,6 +458,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-diag-job-string-${range} canesm.cfg make_diag_job_${runid}
+[ $? -eq 1 ] && exit 1
 
 # Create the complete job string
 JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"

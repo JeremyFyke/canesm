@@ -16,6 +16,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
+[ $? -eq 1 ] && exit 1
 
 runid_in=rc1-pictrl-midyr   # Source runid, with data on tape, to be used as rs
 date_in=4499_m12            # Source run date     

@@ -284,6 +284,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${range} canesm.cfg make_dump_job_${runid}
+[ $? -eq 1 ] && exit 1
 
 # Create the complete job string
 JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG"
