@@ -229,6 +229,17 @@ cat >> $jobdefs << end_jobdefs
   float1=$float1
   nemo_jpnij=$nemo_jpnij
 
+  # Diagnostics options
+  gssave=$gssave
+  spsave=$spsave
+  gpxsave=$gpxsave
+  nocleanup=$nocleanup
+  daily_cmip6_tiers=$daily_cmip6_tiers
+  issp=$issp
+  isgg=$isgg
+  israd=$israd
+  isbeg=$isbeg
+
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
   # Define a year/month range that is specific to xc2ppp

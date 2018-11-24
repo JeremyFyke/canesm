@@ -106,8 +106,8 @@ env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs 
 save x ${uxxx}_${runid_out}_${date_out}_cplrs
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_nemors.tar
-save x ${uxxx}_${runid_out}_${date_out}_nemors.tar
+env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_nemors nocp=off
+save x ${uxxx}_${runid_out}_${date_out}_nemors
 release x
 
 cp -p $curdir/PHYS_PARM_${runid_out} .

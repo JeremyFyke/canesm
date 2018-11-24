@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # list of input decks
-input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip5.dk cleanall.dk"
+input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk cleanall.dk"
 
 # where to search for input decks
 diag_libs="$CCRNSRC/CanESM/CanDIAG/diag4"
