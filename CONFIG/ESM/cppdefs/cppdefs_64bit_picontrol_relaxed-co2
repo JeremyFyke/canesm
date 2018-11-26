@@ -5,7 +5,7 @@ cpp1   ---- Set the use of solar variability.
 #undef with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
-#      define explvol
+#define explvol
 
 cpp1   ---- Set the (possible) use of modeling inland lakes.
 cpp1   ---- These two choices are mutually exclusive and
@@ -14,44 +14,14 @@ cpp1   ---- In addition, neither should be set if not running
 cpp1   ---- with a lake tile and an abort condition in the
 cpp1   ---- model also checks for this.
 #undef flake
-#      define cslm
+#define cslm
 
-cpp1   ---- Set the saving of tiled fields passed as input to the coupler.
-#      define save_tiled_fields
-
-cpp1   ---- Set the saving of extra chemical diagnostic fields.
-#      define xtrachem
-
-cpp1   ---- Set the saving of extra convective diagnostic fields.
-#      define xtraconv
-
-cpp1   ---- Set the saving of extra cloud microphysics diagnostic fields.
-#undef xtrals
-
-cpp1   ---- Set the use of McICA and or COSP
-#undef use_cosp
-#      define use_mcica
-
-cpp1   ---- Set the calculation and saving of radiative forcing fields
-#undef radforce
-
-cpp1   ---- Set the use of relaxation/nudging
-#undef relax
-
-cpp1   ---- Set the saving of results for aerosol optical calculations.
-#      define aodpth
-
-cpp1   ---- Set the saving of diagnostics for updated dust emission scheme.
-#      define xtradust
-
-#if defined xtradust || defined aodpth
-cpp1 ---- Include extra chemical diagnostic code in AGCM for consistency
-#      define xtrachem
-#endif
+cpp1   ---- Set the use of McICA
+#define use_mcica
 
 cpp1   ---- Set the choice for surface albedo calculation (NOTE:
 cpp1        mutually exclusive!).
-#      define salbtable
+#define salbtable
 #undef salbform1
 
 cpp1   ---- Set the use of AMIP vs climatological boundary layer
@@ -62,12 +32,11 @@ cpp1   ---- Set the saving of fields with date/time stamps.
 #undef isavdts
 
 cpp1   ---- Use new snow albedo paramterization (defined) or CLASS 3.6 parameterization (undef)
-#      define isnoalb
-
-#undef xtrasulf
+#define isnoalb
 
 cpp1   ---- Use PAM aerosol model.
 #undef pla
+#undef pam
 #if defined pla
 cpp1   ---- Use aerosol and cloud droplet forcing data set.
 #undef pfrc
@@ -87,31 +56,9 @@ cpp1   ---- Set the saving of results for extra PLA output.
 #undef xtrapla2
 #endif
 
-#undef tprhs
-#undef qprhs
-#undef uprhs
-#undef vprhs
-#undef xprhs
-
-#undef tprhsc
-#undef qprhsc
-#undef uprhsc
-#undef vprhsc
-#undef xprhsc
-
 #undef rcm
 #undef mam
 #undef mamchem
-
-#undef x01
-#undef x02
-#undef x03
-#undef x04
-#undef x05
-#undef x06
-#undef x07
-#undef x08
-#undef x09
 
 #undef timers
 #define parallel_io
@@ -121,22 +68,22 @@ cpp1   ---- Select one (only) of the following for model resolution.
 #undef model192x96l29_3x3v2
 #undef model256x192l29
 #undef model256x192l33v1
-#      define model256x192l40v1
+#define model256x192l40v1
 #undef model256x192l45v1
 
 cpp1   ---- Select operating mode(s) for the coupler
-#      define coupler_cgcm
+#define coupler_cgcm
 #undef coupler_sa
 #undef coupler_debug
 
 cpp1   ---- Flag for selecting use of the biogeochem option
-#      define biogeochem
+#define biogeochem
 
 cpp1   ---- Flag for using the ctem code
-#      define agcm_ctem
+#define agcm_ctem
 
 cpp1   ---- Flag for using river routing scheme in AGCM
-#      define agcm_river_routing
+#define agcm_river_routing
 
 cpp1   ---- Check to see if either of the above options are set to run in
 cpp1   ---- carbon cycle mode. If so, set the "carbon" flag
@@ -144,12 +91,12 @@ cpp1   ---- carbon cycle mode. If so, set the "carbon" flag
 #undef carbon
 #if defined biogeochem || defined coupler_ctem || defined agcm_ctem
 cpp1   ---- Include carbon model specific code in AGCM
-#      define carbon
+#define carbon
 
 cpp1   ---- Flag for using cmoc cholorophyll for solar heating (defined)
 cpp1   ---- or not. If cmoc is not defined, then the observed chlorophyll
 cpp1   ---- will be used (read from file).
-#      define bio_cmoc_chl_solar_heating
+#define bio_cmoc_chl_solar_heating
 
 cpp1   ---- Flag for running free-co2 but specifying CO2 in lowest level (only)
 cpp1   ---- based on specified CO2 concentrations and a correction for the
@@ -157,7 +104,7 @@ cpp1   ---- annual mean. NOTE! **NOT** to be run with "specified_co2"!!
 cpp1   ---- NOTE! For this option, or for "free_co2", one must "deke" the
 cpp1   ----       the conservation constants for CO2 if starting from a
 cpp1   ----       "specified_co2" restart!!!!!!!!!!!!!!!
-#      define specified_anncycle_co2_lowlev
+#define specified_anncycle_co2_lowlev
 
 cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
@@ -182,24 +129,24 @@ cpp1   ---- Flag to set 1% per year increase of CO2
 #undef co2_1ppy
 
 #undef histemi
-#      define emists
+#define emists
 cpp1   ---- transient aerosols switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "em_aerosols" as noted in the comments in that section.
 #undef transient_aerosol_emissions
 #if defined emists || defined histemi
 cpp1   ---- Include transient_aerosol_emissions model specific code in AGCM
-#      define transient_aerosol_emissions
+#define transient_aerosol_emissions
 #endif
 
-#      define histoz
+#define histoz
 cpp1   ---- transient ozone switch.
 cpp1   ---- NOTE! There must be consistency with the above parmsub variable
 cpp1   ----       "conc_ozone" as noted in the comments in that section.
 #undef transient_ozone_concentrations
 #if defined histoz
 cpp1   ---- Include transient_ozone_concentrations model specific code in AGCM
-#      define transient_ozone_concentrations
+#define transient_ozone_concentrations
 #endif
 
 cpp1   ---- Select whether specified aerosol loading or not ***through coupler***
@@ -208,7 +155,7 @@ cpp1   ---- Select whether specified aerosol loading or not ***through coupler**
 cpp1   ---- Select greenhouse gas code for coupler
 #undef coupler_ghg
 
-#      define cfc11_effective
+#define cfc11_effective
 #ifdef cfc11_effective
 cpp1   ---- Use "effective" CFC11 concentrations that are representative of
 cpp1   ---- a combination of CFC11 and a number of other GHGs whose effects
@@ -223,7 +170,7 @@ cpp1   ----   1 - climatological boundary conditions (12 monthly averages)
 cpp1   ----   2 - climatological boundary conditions (365 daily averages)
 cpp1   ----   3 - multi-year boundary conditions (monthly averages)
 cpp1   ----   4 - multi-year boundary conditions (daily averages)
-#      define coupler_specified_bc 0
+#define coupler_specified_bc 0
 
 cpp1   ---- If defined, coupler_specified_bc_file must be the name of the file
 cpp1   ---- containing specified boundary conditions read through the coupler.
@@ -274,3 +221,6 @@ cpp1   --- If use_NEMO is defined then the ocean model is NEMO
 
 cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 #undef use_canam_32bit
+
+cpp1   ---- Set the use of relaxation/nudging
+#undef relax
