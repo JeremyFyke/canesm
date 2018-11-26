@@ -357,7 +357,7 @@ Functions/Subroutines</h2></td></tr>
 <p><img class="formulaInl" alt="$T''(0) = [T'(\Delta z) - T'(0)]/\Delta z$" src="form_1187.png"/></p>
 <p>where <img class="formulaInl" alt="$\Delta z$" src="form_77.png"/> is a depth interval, and</p>
 <p><img class="formulaInl" alt="$G(z) = - \lambda(z)T'(z)$" src="form_1188.png"/> where <img class="formulaInl" alt="$\lambda$" src="form_1189.png"/> represents the thermal conductivity, an expression for <img class="formulaInl" alt="$T_p$" src="form_1186.png"/> can be derived:</p>
-<p><img class="formulaInl" alt="$T_p = [G(0)/ \lambda(0) – G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} – G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) – T_{1P}$" src="form_1661.png"/></p>
+<p><img class="formulaInl" alt="$T_p = [G(0)/ \lambda(0) – G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} – G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) – T_{1P}$" src="form_1710.png"/></p>
 <p>The temperature TBARPR of the first soil layer over the subarea in question can then be obtained by disaggregating the ponded water temperature from the lumped layer temperature using the respective heat capacities of the ponded water and the soil layer. (The heat capacity of the soil is determined as the weighted average of HCP over the permeable thickness DELZW, and the heat capacity of rock, HCPSND, over the impermeable thickness, DELZ-DELZW.) Both the ponded water temperature and the soil layer temperature are converted to C. Lastly, if there is ponded water on the surface (IWATER = 1) and QFREZG, the surface energy available for phase change of water, is positive (indicating an energy source), or if there is snow on the ground (IWATER = 2) and QFREZG is negative (indicating an energy sink), or if there is no liquid or frozen water on the surface (IWATER = 0), QFREZG is added to the heat flux into the ground, GZERO, and then reset to zero.</p>
 <p>In loop 200, the subarea soil layer temperatures TBARPR are set for the remaining soil layers. In all cases the temperature of the layer is set to that for the modelled area, TBAR, converted to C, except in the case of the third soil layer if the standard three-layer configuration is being modelled (with a very thick third soil layer of 3.75 m). In this case TBARPR and the layer heat capacity HCP are considered to apply to the permeable depth DELZW of the layer, and the bedrock temperature TBASE and the rock heat capacity HCPSND apply to the remainder, DELZ-DELZW. The disaggregation of TBARPR from TBAR and TBASE is carried out on this basis. TBARPR for this layer is also converted to C.</p>
 
@@ -369,7 +369,7 @@ Functions/Subroutines</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="TNPOST_8f.html">TNPOST.f</a></li>
-    <li class="footer">Generated on Thu Oct 11 2018 12:51:36 for CLASSIC by
+    <li class="footer">Generated on Tue Oct 30 2018 13:03:51 for CLASSIC by
     <a href="http://www.doxygen.org/index.html">
     <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.8.9.1 </li>
   </ul>

@@ -133,7 +133,7 @@
 \form#132:$[kg m^{-3}]$
 \form#133:$\Delta W_{f,i}$
 \form#134:$W_{f,c}$
-\form#135:$\Delta W_{f,i} = (W_{f,max} ÃÂ¢ÃÂÃÂ W_{f,c} ) [1 ÃÂ¢ÃÂÃÂ exp(-S_{int} /W_{f,max} )]$
+\form#135:$\Delta W_{f,i} = (W_{f,max} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ W_{f,c} ) [1 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ exp(-S_{int} /W_{f,max} )]$
 \form#136:$S_{int}$
 \form#137:$W_{f,u}$
 \form#138:$W_{f,u} = {W_{f,c} + \Delta W_{f,i} } exp (-U \Delta t)$
@@ -179,7 +179,7 @@
 \form#178:$\alpha_c$
 \form#179:$\chi = exp[-c\Lambda_p]$
 \form#180:$\alpha_T$
-\form#181:$\alpha_T = (1 ÃÂ¢ÃÂÃÂ \chi) \alpha_c + \chi \tau_c \alpha_0$
+\form#181:$\alpha_T = (1 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \chi) \alpha_c + \chi \tau_c \alpha_0$
 \form#182:$alpha_0$
 \form#183:$r_c$
 \form#184:$r_{c,u}$
@@ -293,9 +293,9 @@
 \form#292:$q_a$
 \form#293:$e_a = q_a p /[0.622 + 0.378 q_a ]$
 \form#294:$T_f$
-\form#295:$e_{a,sat} = 611.0 exp[17.269*(T_a ÃÂ¢ÃÂÃÂ T_f)/(T_a ÃÂ¢ÃÂÃÂ 35.86)]$
+\form#295:$e_{a,sat} = 611.0 exp[17.269*(T_a ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f)/(T_a ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 35.86)]$
 \form#296:$T_a \geq T_f$
-\form#297:$e_{a,sat} = 611.0 exp[21.874 (T_a ÃÂ¢ÃÂÃÂ T_f)/(T_a ÃÂ¢ÃÂÃÂ 7.66)]$
+\form#297:$e_{a,sat} = 611.0 exp[21.874 (T_a ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f)/(T_a ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 7.66)]$
 \form#298:$T_a < T_f$
 \form#299:$p_{dry}$
 \form#300:$\rho_a = p_{dry} / R_d T_a + e_a / R_v T_a$
@@ -327,24 +327,24 @@
 \form#326:$T_{a,v}$
 \form#327:$T_{a,v} = T_{a,pot} [1 + 0.61 q_a ]$
 \form#328:$Ri_B$
-\form#329:$Ri_B = [T_0 ÃÂ¢ÃÂÃÂ T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
+\form#329:$Ri_B = [T_0 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
 \form#330:$T_0$
-\form#331:$[T_0 ÃÂ¢ÃÂÃÂ T_{a,v} ]$
+\form#331:$[T_0 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_{a,v} ]$
 \form#332:$z_{ref}$
 \form#333:$C_{DN}$
-\form#334:$C_{DN} = k^2 /[ln(z_{ref} ) ÃÂ¢ÃÂÃÂ ln(z_0 )]^2$
+\form#334:$C_{DN} = k^2 /[ln(z_{ref} ) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ ln(z_0 )]^2$
 \form#335:$z_0$
 \form#336:$ln(z_0 )$
 \form#337:$v_{a,c}$
-\form#338:$kv(z)/v_* = ln[(z ÃÂ¢ÃÂÃÂ d)/z_0 ]$
+\form#338:$kv(z)/v_* = ln[(z ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ d)/z_0 ]$
 \form#339:$v_*$
-\form#340:$v_{a,c} = v_a [ln(H ÃÂ¢ÃÂÃÂ d) ÃÂ¢ÃÂÃÂ ln(z_0 )]/[ln(z_{ref} ) ÃÂ¢ÃÂÃÂ ln(z_0 )]$
+\form#340:$v_{a,c} = v_a [ln(H ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ d) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ ln(z_0 )]/[ln(z_{ref} ) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ ln(z_0 )]$
 \form#341:$10z_0$
 \form#342:\[ \begin{tabular} { | l | l | c | c | c | c | } \hline & & CS & GS & C & G \\ \hline CWCALC & Freezing/thawing of liquid/frozen water on canopy & YES & & YES & \\ \hline TNPREP & Set coefficients for temperature calculations in soil & YES & YES & YES & YES \\ \hline TSPREP & Set coefficients for temperature calculations of snow & YES & YES & & \\ \hline TSOLVC & Calculate components of canopy energy balance & YES & & YES & \\ \hline TSOLVE & Calculate components of ground or snow energy balance & & YES & & YES \\ \hline TSPOST & Heat conduction in snow pack & YES & YES & & \\ \hline TNPOST & Heat conduction in soil & YES & YES & YES & YES \\ \hline \end{tabular} \]
 \form#343:$C_{DM}$
 \form#344:$C_{DH}$
 \form#345:$E_p$
-\form#346:$E_p = \rho_a C_{DH} v_a [q_{0,sat} ÃÂ¢ÃÂÃÂ q_a ]$
+\form#346:$E_p = \rho_a C_{DH} v_a [q_{0,sat} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ q_a ]$
 \form#347:$\rho_a$
 \form#348:$q_{0,sat}$
 \form#349:$q_{ac,sat}$
@@ -352,8 +352,8 @@
 \form#351:$q_{ac,sat} = w_{ac,sat} /[1 + w_{ac,sat} ]$
 \form#352:$e_{ac,sat}$
 \form#353:$w_{ac,sat} = 0.622 e_{ac,sat} /(p_{dry} )$
-\form#354:\[e_{sat} = 611.0 exp[17.269(T ÃÂ¢ÃÂÃÂ T_f )/(T ÃÂ¢ÃÂÃÂ 35.86)] T \geq T_f \]
-\form#355:\[e_{sat} = 611.0 exp[21.874(T ÃÂ¢ÃÂÃÂ T_f )/(T ÃÂ¢ÃÂÃÂ 7.66)] T < T_f \]
+\form#354:\[e_{sat} = 611.0 exp[17.269(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f )/(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 35.86)] T \geq T_f \]
+\form#355:\[e_{sat} = 611.0 exp[21.874(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f )/(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 7.66)] T < T_f \]
 \form#356:$T_{0,eff}$
 \form#357:$L\uparrow = \sigma T_{0,eff}^4$
 \form#358:$L\uparrow$
@@ -408,18 +408,18 @@
 \form#407:$[m] (z_p)$
 \form#408:$\Delta [(c_c W_c + c_w W_{l,c} + c_i W_{f,c} )T_c ] / \Delta t$
 \form#409:$\Delta [(C_i W_s /\rho_i + C_w W_{l,s} / \rho_w )T_s ]/ \Delta t $
-\form#410:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z ÃÂ¢ÃÂÃÂ \Delta z_w )]T_j }/ \Delta t$
+\form#410:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \Delta z_w )]T_j }/ \Delta t$
 \form#411:$C_w z_p T_p$
 \form#412:$\Delta[W_{l,c} + W_{f,c}]$
 \form#413:$\Delta[W_s + W_{l,s}]$
 \form#414:$\Delta [(\theta_l \rho_w + \theta_f \rho_i ) \Delta z_w + z_p \rho_w ]$
-\form#415:$K_{*,c} + L_{*,c} ÃÂ¢ÃÂÃÂ Q_{H,c} ÃÂ¢ÃÂÃÂ Q_{E,c} ÃÂ¢ÃÂÃÂ Q_{M,c} + Q_{I,c}$
-\form#416:$K_{*,s} + L_{*,s} ÃÂ¢ÃÂÃÂ Q_{H,s} ÃÂ¢ÃÂÃÂ Q_{E,s} ÃÂ¢ÃÂÃÂ Q_{M,s} + Q_{I,s}$
-\form#417:$K_{*,g} + L_{*,g} ÃÂ¢ÃÂÃÂ Q_{H,g} ÃÂ¢ÃÂÃÂ Q_{E,g} ÃÂ¢ÃÂÃÂ Q_{M,1} + Q_{I,1}$
+\form#415:$K_{*,c} + L_{*,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{H,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{E,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{M,c} + Q_{I,c}$
+\form#416:$K_{*,s} + L_{*,s} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{H,s} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{E,s} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{M,s} + Q_{I,s}$
+\form#417:$K_{*,g} + L_{*,g} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{H,g} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{E,g} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_{M,1} + Q_{I,1}$
 \form#418:$- Q_{M,j} + Q_{I,j}$
-\form#419:$P_{l,c} + P_{f,c} ÃÂ¢ÃÂÃÂ E_{l,c} ÃÂ¢ÃÂÃÂ E_{f,c} ÃÂ¢ÃÂÃÂ R_c + A_c$
-\form#420:$P_s ÃÂ¢ÃÂÃÂ E_s ÃÂ¢ÃÂÃÂ R_s + A_s$
-\form#421:$P_g ÃÂ¢ÃÂÃÂ E_g ÃÂ¢ÃÂÃÂ R_g + A_g - E_c$
+\form#419:$P_{l,c} + P_{f,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ E_{l,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ E_{f,c} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ R_c + A_c$
+\form#420:$P_s ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ E_s ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ R_s + A_s$
+\form#421:$P_g ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ E_g ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ R_g + A_g - E_c$
 \form#422:$K_*$
 \form#423:$L_*$
 \form#424:$Q_H$
@@ -735,13 +735,13 @@
 \form#734:$[m] (\Psi_{sat})$
 \form#735:$[m s^{-1}] (K_{sat})$
 \form#736:$[m] (\Delta_{zg,w})$
-\form#737:$f_{ice} = [1.0 ÃÂ¢ÃÂÃÂ min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
+\form#737:$f_{ice} = [1.0 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
 \form#738:$F(z) = K(z) [-b \Psi(z)/\theta_l(z) \times d\theta_l / dz + 1]$
 \form#739:$\Psi(z)$
 \form#740:$K(z) = K_{sat} (\theta_l/\theta_p)^{(2b + 3)}$
 \form#741:$\Psi(z) = \Psi_{sat} (\theta_l/\theta_p)^{(-b )}$
 \form#742:$K$
-\form#743:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 ÃÂ¢ÃÂÃÂ 1/(2b + 3)]^{(2b + 3)}$
+\form#743:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 1/(2b + 3)]^{(2b + 3)}$
 \form#744:$K(z)$
 \form#745:$d(\theta_l)/dz$
 \form#746:$K_{sat,bnd}$
@@ -754,9 +754,9 @@
 \form#753:$[m^3 m^{-3}] (theta_{l,min})$
 \form#754:$[ ] (f_{inf})$
 \form#755:$f_{ice}$
-\form#756:$f_{ice} = [1.0 ÃÂ¢ÃÂÃÂ min(1.0, \theta_i / \theta_p )]^2$
+\form#756:$f_{ice} = [1.0 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ min(1.0, \theta_i / \theta_p )]^2$
 \form#757:$\theta_i$
-\form#758:$f_{inf} ( \theta_p ÃÂ¢ÃÂÃÂ \theta_i)$
+\form#758:$f_{inf} ( \theta_p ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_i)$
 \form#759:$f_{inf}$
 \form#760:$K(z) = K_{sat} ( \theta_l / \theta_p)^{(2b + 3)}$
 \form#761:$\Psi_f = b[\Psi_{inf} K_{inf} - \Psi(z) K(z)]/[K_{inf} (b+3)]$
@@ -813,7 +813,7 @@
 \form#812:$[m] (\Delta z)$
 \form#813:$\lambda(z)$
 \form#814:$G(z) = \lambda(z) dT(z)/dz$
-\form#815:$G_j = 2 \lambda_i (T_{j-1} ÃÂ¢ÃÂÃÂ T_j) / (\Delta z_{j-1} + \Delta z_j)$
+\form#815:$G_j = 2 \lambda_i (T_{j-1} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_j) / (\Delta z_{j-1} + \Delta z_j)$
 \form#816:$G_j$
 \form#817:$T_j$
 \form#818:$\Delta z_j$
@@ -822,7 +822,7 @@
 \form#821:$T(\Delta z)$
 \form#822:$G(\Delta z)$
 \form#823:$T(\Delta z) = T(0) - (\Delta z/ 2 \lambda_i)[G(0) + G(\Delta z)]$
-\form#824:$T(\Delta z_3) = T(0) ÃÂ¢ÃÂÃÂ {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
+\form#824:$T(\Delta z_3) = T(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
 \form#825:$T_{av}(\Delta z)$
 \form#826:$T(0) = T_{av}(\Delta z_1) + (\Delta z_1/ 3\lambda_i) [G(0) + 1/2 G(\Delta z_1)]$
 \form#827:$I_j$
@@ -1188,7 +1188,7 @@
 \form#1187:$T''(0) = [T'(\Delta z) - T'(0)]/\Delta z$
 \form#1188:$G(z) = - \lambda(z)T'(z)$
 \form#1189:$\lambda$
-\form#1190:$T_p = [G(0)/ \lambda(0) ÃÂ¢ÃÂÃÂ G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} ÃÂ¢ÃÂÃÂ G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) ÃÂ¢ÃÂÃÂ T_{1P}$
+\form#1190:$T_p = [G(0)/ \lambda(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_{1P}$
 \form#1191:$[J kg^{-1}]$
 \form#1192:$[W m^{-1} K^{-1}] (\lambda_t)$
 \form#1193:$[W m^{-1} K^{-1}] (\lambda_b)$
@@ -1214,20 +1214,20 @@
 \form#1213:$[W m^{-1} K^{-1}] (\theta_s)$
 \form#1214:$[m] (\Delta z_w)$
 \form#1215:$[m] (z_{b,w})$
-\form#1216:$\beta = 0.25 [1 ÃÂ¢ÃÂÃÂ cos(\theta_l \pi / \theta_{fc})]^2$
+\form#1216:$\beta = 0.25 [1 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ cos(\theta_l \pi / \theta_{fc})]^2$
 \form#1217:$\theta_{fc}$
 \form#1218:$C_g = C_w \theta_l + C_i \theta_i + C_m(1 - \theta_p)$
 \form#1219:$C_m$
 \form#1220:$C_s = C_i [\rho_s /\rho_i ] + C_w w_s /[\rho_w z_s]$
 \form#1221:$\lambda_s$
-\form#1222:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 ÃÂ¢ÃÂÃÂ 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
+\form#1222:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
 \form#1223:$\theta_l + \theta_i = \theta_p$
 \form#1224:$\theta_l + \theta_i = \theta_{ret}$
 \form#1225:$\theta_l + \theta_i$
 \form#1226:$z_{wt} = z_{b,w} - \Delta z_w [(\theta_l + \theta_i - \theta_{ret})/(\theta_p - \theta_{ret})]$
 \form#1227:$\Delta z_w$
 \form#1228:$\lambda_r$
-\form#1229:$\lambda = [ \lambda_{sat} ÃÂ¢ÃÂÃÂ \lambda_{dry} ] \lambda_r + \lambda_{dry}$
+\form#1229:$\lambda = [ \lambda_{sat} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \lambda_{dry} ] \lambda_r + \lambda_{dry}$
 \form#1230:$S_r$
 \form#1231:$\lambda_r = \kappa S_r/[1 + (\kappa-1) S_r ]$
 \form#1232:$\kappa = 4.0$
@@ -1423,26 +1423,26 @@
 \form#1422:$[s^{-1}]$
 \form#1423:$[m^{3} m^{-3}]$
 \form#1424:$T(0)_v = T(0) [1 + 0.61 q(0)]$
-\form#1425:$\beta = [q(0) ÃÂ¢ÃÂÃÂ q_a]/[q(0)_{sat} - q_a]$
+\form#1425:$\beta = [q(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ q_a]/[q(0)_{sat} - q_a]$
 \form#1426:$w(0)_{sat}$
 \form#1427:$q(0)_{sat} = w(0)_{sat}/[1 + w(0)_{sat}]$
 \form#1428:$e(0)_{sat}$
 \form#1429:$w(0)_{sat} = 0.622 e(0)_{sat}/(p_{dry})$
-\form#1430:$e_{sat} = 611.0 exp[17.269 (T ÃÂ¢ÃÂÃÂ T_f)/(T ÃÂ¢ÃÂÃÂ 35.86)] T \geq T_f$
-\form#1431:$e_{sat} = 611.0 exp[21.874 (T ÃÂ¢ÃÂÃÂ T_f)/(T ÃÂ¢ÃÂÃÂ 7.66)] T < T_f$
+\form#1430:$e_{sat} = 611.0 exp[17.269 (T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f)/(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 35.86)] T \geq T_f$
+\form#1431:$e_{sat} = 611.0 exp[21.874 (T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_f)/(T ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 7.66)] T < T_f$
 \form#1432:$q(0) > q_a$
-\form#1433:$K_* + L_* - Q_H ÃÂ¢ÃÂÃÂ Q_E ÃÂ¢ÃÂÃÂ G(0) = 0$
+\form#1433:$K_* + L_* - Q_H ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ Q_E ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ G(0) = 0$
 \form#1434:$L \uparrow$
 \form#1435:$L \uparrow = \sigma T(0)^4$
-\form#1436:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) ÃÂ¢ÃÂÃÂ T_{a,pot}]$
+\form#1436:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_{a,pot}]$
 \form#1437:$\epsilon_0$
 \form#1438:$T(0) < T_{a,pot}$
-\form#1439:$E(0) = \rho_a C_{DH} v_a [Q(0) ÃÂ¢ÃÂÃÂ q_a]$
-\form#1440:$x_{n+1} = x_n ÃÂ¢ÃÂÃÂ f(x_n)/f'(x_n)$
+\form#1439:$E(0) = \rho_a C_{DH} v_a [Q(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ q_a]$
+\form#1440:$x_{n+1} = x_n ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ f(x_n)/f'(x_n)$
 \form#1441:$f(x_n)$
 \form#1442:$d( L \uparrow )/dT = -4 \sigma T(0)^3$
-\form#1443:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) ÃÂ¢ÃÂÃÂ T_{a,pot}] d(C_{DH} v_a)/dT}$
-\form#1444:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) ÃÂ¢ÃÂÃÂ q_a] d(C_{DH} v_a)/dT}$
+\form#1443:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ T_{a,pot}] d(C_{DH} v_a)/dT}$
+\form#1444:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ q_a] d(C_{DH} v_a)/dT}$
 \form#1445:$50 W m^{-2}$
 \form#1446:$[W m^{-2}] (G(\Delta z_s))$
 \form#1447:$[K/C] (T_s)$
@@ -1488,16 +1488,16 @@
 \form#1487:$z_f$
 \form#1488:$F_{inf} = r$
 \form#1489:$t_p$
-\form#1490:$z_f = \Psi_f /[r/K_{inf} ÃÂ¢ÃÂÃÂ 1]$
+\form#1490:$z_f = \Psi_f /[r/K_{inf} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ 1]$
 \form#1491:$t_p r$
-\form#1492:$z_f (\theta_{inf} ÃÂ¢ÃÂÃÂ \theta_l)$
+\form#1492:$z_f (\theta_{inf} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_l)$
 \form#1493:$\theta_{inf}$
-\form#1494:$t_p = z_f (\theta_{inf} ÃÂ¢ÃÂÃÂ \theta_l)/r$
+\form#1494:$t_p = z_f (\theta_{inf} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_l)/r$
 \form#1495:$K_{inf} < R$
-\form#1496:$t_p = [z_f [\theta_{inf}(z_f) ÃÂ¢ÃÂÃÂ \theta_l(z_f)] + w_{adj}]/r$
+\form#1496:$t_p = [z_f [\theta_{inf}(z_f) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_l(z_f)] + w_{adj}]/r$
 \form#1497:$w_{adj}$
 \form#1498:$LZF-1$
-\form#1499:$w_{adj} = \Sigma[(\theta_{inf. i} ÃÂ¢ÃÂÃÂ \theta_{l,i} ) ÃÂ¢ÃÂÃÂ (\theta_{inf} (z_f) ÃÂ¢ÃÂÃÂ \theta_l (z_f))] \Delta z_{g,w}$
+\form#1499:$w_{adj} = \Sigma[(\theta_{inf. i} ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_{l,i} ) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ (\theta_{inf} (z_f) ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ \theta_l (z_f))] \Delta z_{g,w}$
 \form#1500:$i=1$
 \form#1501:$[m] (\Psi_f)$
 \form#1502:$[m s^{-1}] (K)$
@@ -1526,25 +1526,25 @@
 \form#1525:$BNF=coeff*f(Tsoil)*soilw$
 \form#1526:$soilw=(thliqg-THLW)/(THFC-THLW)$
 \form#1527:$f(Tsoil)=Q10**(0.1*(T-25))$
-\form#1528:$\Delta W_{f,i} = (W_{f,max} Ã¢ÂÂ W_{f,c} ) [1 Ã¢ÂÂ exp(-S_{int} /W_{f,max} )]$
-\form#1529:$\alpha_T = (1 Ã¢ÂÂ \chi) \alpha_c + \chi \tau_c \alpha_0$
-\form#1530:$e_{a,sat} = 611.0 exp[17.269*(T_a Ã¢ÂÂ T_f)/(T_a Ã¢ÂÂ 35.86)]$
-\form#1531:$e_{a,sat} = 611.0 exp[21.874 (T_a Ã¢ÂÂ T_f)/(T_a Ã¢ÂÂ 7.66)]$
-\form#1532:$Ri_B = [T_0 Ã¢ÂÂ T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
-\form#1533:$[T_0 Ã¢ÂÂ T_{a,v} ]$
-\form#1534:$C_{DN} = k^2 /[ln(z_{ref} ) Ã¢ÂÂ ln(z_0 )]^2$
-\form#1535:$kv(z)/v_* = ln[(z Ã¢ÂÂ d)/z_0 ]$
-\form#1536:$v_{a,c} = v_a [ln(H Ã¢ÂÂ d) Ã¢ÂÂ ln(z_0 )]/[ln(z_{ref} ) Ã¢ÂÂ ln(z_0 )]$
-\form#1537:$E_p = \rho_a C_{DH} v_a [q_{0,sat} Ã¢ÂÂ q_a ]$
-\form#1538:\[e_{sat} = 611.0 exp[17.269(T Ã¢ÂÂ T_f )/(T Ã¢ÂÂ 35.86)] T \geq T_f \]
-\form#1539:\[e_{sat} = 611.0 exp[21.874(T Ã¢ÂÂ T_f )/(T Ã¢ÂÂ 7.66)] T < T_f \]
-\form#1540:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z Ã¢ÂÂ \Delta z_w )]T_j }/ \Delta t$
-\form#1541:$K_{*,c} + L_{*,c} Ã¢ÂÂ Q_{H,c} Ã¢ÂÂ Q_{E,c} Ã¢ÂÂ Q_{M,c} + Q_{I,c}$
-\form#1542:$K_{*,s} + L_{*,s} Ã¢ÂÂ Q_{H,s} Ã¢ÂÂ Q_{E,s} Ã¢ÂÂ Q_{M,s} + Q_{I,s}$
-\form#1543:$K_{*,g} + L_{*,g} Ã¢ÂÂ Q_{H,g} Ã¢ÂÂ Q_{E,g} Ã¢ÂÂ Q_{M,1} + Q_{I,1}$
-\form#1544:$P_{l,c} + P_{f,c} Ã¢ÂÂ E_{l,c} Ã¢ÂÂ E_{f,c} Ã¢ÂÂ R_c + A_c$
-\form#1545:$P_s Ã¢ÂÂ E_s Ã¢ÂÂ R_s + A_s$
-\form#1546:$P_g Ã¢ÂÂ E_g Ã¢ÂÂ R_g + A_g - E_c$
+\form#1528:$\Delta W_{f,i} = (W_{f,max} ÃÂ¢ÃÂÃÂ W_{f,c} ) [1 ÃÂ¢ÃÂÃÂ exp(-S_{int} /W_{f,max} )]$
+\form#1529:$\alpha_T = (1 ÃÂ¢ÃÂÃÂ \chi) \alpha_c + \chi \tau_c \alpha_0$
+\form#1530:$e_{a,sat} = 611.0 exp[17.269*(T_a ÃÂ¢ÃÂÃÂ T_f)/(T_a ÃÂ¢ÃÂÃÂ 35.86)]$
+\form#1531:$e_{a,sat} = 611.0 exp[21.874 (T_a ÃÂ¢ÃÂÃÂ T_f)/(T_a ÃÂ¢ÃÂÃÂ 7.66)]$
+\form#1532:$Ri_B = [T_0 ÃÂ¢ÃÂÃÂ T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
+\form#1533:$[T_0 ÃÂ¢ÃÂÃÂ T_{a,v} ]$
+\form#1534:$C_{DN} = k^2 /[ln(z_{ref} ) ÃÂ¢ÃÂÃÂ ln(z_0 )]^2$
+\form#1535:$kv(z)/v_* = ln[(z ÃÂ¢ÃÂÃÂ d)/z_0 ]$
+\form#1536:$v_{a,c} = v_a [ln(H ÃÂ¢ÃÂÃÂ d) ÃÂ¢ÃÂÃÂ ln(z_0 )]/[ln(z_{ref} ) ÃÂ¢ÃÂÃÂ ln(z_0 )]$
+\form#1537:$E_p = \rho_a C_{DH} v_a [q_{0,sat} ÃÂ¢ÃÂÃÂ q_a ]$
+\form#1538:\[e_{sat} = 611.0 exp[17.269(T ÃÂ¢ÃÂÃÂ T_f )/(T ÃÂ¢ÃÂÃÂ 35.86)] T \geq T_f \]
+\form#1539:\[e_{sat} = 611.0 exp[21.874(T ÃÂ¢ÃÂÃÂ T_f )/(T ÃÂ¢ÃÂÃÂ 7.66)] T < T_f \]
+\form#1540:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z ÃÂ¢ÃÂÃÂ \Delta z_w )]T_j }/ \Delta t$
+\form#1541:$K_{*,c} + L_{*,c} ÃÂ¢ÃÂÃÂ Q_{H,c} ÃÂ¢ÃÂÃÂ Q_{E,c} ÃÂ¢ÃÂÃÂ Q_{M,c} + Q_{I,c}$
+\form#1542:$K_{*,s} + L_{*,s} ÃÂ¢ÃÂÃÂ Q_{H,s} ÃÂ¢ÃÂÃÂ Q_{E,s} ÃÂ¢ÃÂÃÂ Q_{M,s} + Q_{I,s}$
+\form#1543:$K_{*,g} + L_{*,g} ÃÂ¢ÃÂÃÂ Q_{H,g} ÃÂ¢ÃÂÃÂ Q_{E,g} ÃÂ¢ÃÂÃÂ Q_{M,1} + Q_{I,1}$
+\form#1544:$P_{l,c} + P_{f,c} ÃÂ¢ÃÂÃÂ E_{l,c} ÃÂ¢ÃÂÃÂ E_{f,c} ÃÂ¢ÃÂÃÂ R_c + A_c$
+\form#1545:$P_s ÃÂ¢ÃÂÃÂ E_s ÃÂ¢ÃÂÃÂ R_s + A_s$
+\form#1546:$P_g ÃÂ¢ÃÂÃÂ E_g ÃÂ¢ÃÂÃÂ R_g + A_g - E_c$
 \form#1547:$(g N m^{-2} cropland yr^{-1}$
 \form#1548:$(g N m^{-2} yr^{-1}$
 \form#1549:$kg c/m^2.day$
@@ -1552,12 +1552,12 @@
 \form#1551:$g N/m^2 day$
 \form#1552:$g N/m^2$
 \form#1553:$g c/m^2$
-\form#1554:$f_{ice} = [1.0 Ã¢ÂÂ min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
-\form#1555:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 Ã¢ÂÂ 1/(2b + 3)]^{(2b + 3)}$
-\form#1556:$f_{ice} = [1.0 Ã¢ÂÂ min(1.0, \theta_i / \theta_p )]^2$
-\form#1557:$f_{inf} ( \theta_p Ã¢ÂÂ \theta_i)$
-\form#1558:$G_j = 2 \lambda_i (T_{j-1} Ã¢ÂÂ T_j) / (\Delta z_{j-1} + \Delta z_j)$
-\form#1559:$T(\Delta z_3) = T(0) Ã¢ÂÂ {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
+\form#1554:$f_{ice} = [1.0 ÃÂ¢ÃÂÃÂ min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
+\form#1555:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 ÃÂ¢ÃÂÃÂ 1/(2b + 3)]^{(2b + 3)}$
+\form#1556:$f_{ice} = [1.0 ÃÂ¢ÃÂÃÂ min(1.0, \theta_i / \theta_p )]^2$
+\form#1557:$f_{inf} ( \theta_p ÃÂ¢ÃÂÃÂ \theta_i)$
+\form#1558:$G_j = 2 \lambda_i (T_{j-1} ÃÂ¢ÃÂÃÂ T_j) / (\Delta z_{j-1} + \Delta z_j)$
+\form#1559:$T(\Delta z_3) = T(0) ÃÂ¢ÃÂÃÂ {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
 \form#1560:$f_{nit,T}(T)$
 \form#1561:$f_{nit,sw}(w_s)$
 \form#1562:$Nitrifveg=mu_{nit}*f_{nit,sw}(w_s)*f_{nit,T}(T)*nh4_mass(i,j)$
@@ -1565,19 +1565,19 @@
 \form#1564:$f_{nit,T}(T)=Q10**((T-T_{opt,nit})/10)$
 \form#1565:$Q_{10,nit}$
 \form#1566:$T_{opt,nit}$
-\form#1567:$T_p = [G(0)/ \lambda(0) Ã¢ÂÂ G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} Ã¢ÂÂ G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) Ã¢ÂÂ T_{1P}$
-\form#1568:$\beta = 0.25 [1 Ã¢ÂÂ cos(\theta_l \pi / \theta_{fc})]^2$
-\form#1569:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 Ã¢ÂÂ 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
-\form#1570:$\lambda = [ \lambda_{sat} Ã¢ÂÂ \lambda_{dry} ] \lambda_r + \lambda_{dry}$
-\form#1571:$\beta = [q(0) Ã¢ÂÂ q_a]/[q(0)_{sat} - q_a]$
-\form#1572:$e_{sat} = 611.0 exp[17.269 (T Ã¢ÂÂ T_f)/(T Ã¢ÂÂ 35.86)] T \geq T_f$
-\form#1573:$e_{sat} = 611.0 exp[21.874 (T Ã¢ÂÂ T_f)/(T Ã¢ÂÂ 7.66)] T < T_f$
-\form#1574:$K_* + L_* - Q_H Ã¢ÂÂ Q_E Ã¢ÂÂ G(0) = 0$
-\form#1575:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) Ã¢ÂÂ T_{a,pot}]$
-\form#1576:$E(0) = \rho_a C_{DH} v_a [Q(0) Ã¢ÂÂ q_a]$
-\form#1577:$x_{n+1} = x_n Ã¢ÂÂ f(x_n)/f'(x_n)$
-\form#1578:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) Ã¢ÂÂ T_{a,pot}] d(C_{DH} v_a)/dT}$
-\form#1579:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) Ã¢ÂÂ q_a] d(C_{DH} v_a)/dT}$
+\form#1567:$T_p = [G(0)/ \lambda(0) ÃÂ¢ÃÂÃÂ G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} ÃÂ¢ÃÂÃÂ G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) ÃÂ¢ÃÂÃÂ T_{1P}$
+\form#1568:$\beta = 0.25 [1 ÃÂ¢ÃÂÃÂ cos(\theta_l \pi / \theta_{fc})]^2$
+\form#1569:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 ÃÂ¢ÃÂÃÂ 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
+\form#1570:$\lambda = [ \lambda_{sat} ÃÂ¢ÃÂÃÂ \lambda_{dry} ] \lambda_r + \lambda_{dry}$
+\form#1571:$\beta = [q(0) ÃÂ¢ÃÂÃÂ q_a]/[q(0)_{sat} - q_a]$
+\form#1572:$e_{sat} = 611.0 exp[17.269 (T ÃÂ¢ÃÂÃÂ T_f)/(T ÃÂ¢ÃÂÃÂ 35.86)] T \geq T_f$
+\form#1573:$e_{sat} = 611.0 exp[21.874 (T ÃÂ¢ÃÂÃÂ T_f)/(T ÃÂ¢ÃÂÃÂ 7.66)] T < T_f$
+\form#1574:$K_* + L_* - Q_H ÃÂ¢ÃÂÃÂ Q_E ÃÂ¢ÃÂÃÂ G(0) = 0$
+\form#1575:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) ÃÂ¢ÃÂÃÂ T_{a,pot}]$
+\form#1576:$E(0) = \rho_a C_{DH} v_a [Q(0) ÃÂ¢ÃÂÃÂ q_a]$
+\form#1577:$x_{n+1} = x_n ÃÂ¢ÃÂÃÂ f(x_n)/f'(x_n)$
+\form#1578:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) ÃÂ¢ÃÂÃÂ T_{a,pot}] d(C_{DH} v_a)/dT}$
+\form#1579:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) ÃÂ¢ÃÂÃÂ q_a] d(C_{DH} v_a)/dT}$
 \form#1580:$nvol(i,j)=K_b(\chi-NH3atm)$
 \form#1581:$K_b=1/(r_a+r_b)$
 \form#1582:$r_a (sm^{-1})$
@@ -1586,94 +1586,143 @@
 \form#1585:$r_b=6.2*(ustar^-0.67)$
 \form#1586:$\chi=NH_{3L}*10^{1477.7/T-1.69}$
 \form#1587:$NH_{3L}=TAN/(1+10^{0.09018+2729.92/T-PH})$
-\form#1588:$z_f = \Psi_f /[r/K_{inf} Ã¢ÂÂ 1]$
-\form#1589:$z_f (\theta_{inf} Ã¢ÂÂ \theta_l)$
-\form#1590:$t_p = z_f (\theta_{inf} Ã¢ÂÂ \theta_l)/r$
-\form#1591:$t_p = [z_f [\theta_{inf}(z_f) Ã¢ÂÂ \theta_l(z_f)] + w_{adj}]/r$
-\form#1592:$w_{adj} = \Sigma[(\theta_{inf. i} Ã¢ÂÂ \theta_{l,i} ) Ã¢ÂÂ (\theta_{inf} (z_f) Ã¢ÂÂ \theta_l (z_f))] \Delta z_{g,w}$
-\form#1593:$\Delta W_{f,i} = (W_{f,max} â W_{f,c} ) [1 â exp(-S_{int} /W_{f,max} )]$
-\form#1594:$\alpha_T = (1 â \chi) \alpha_c + \chi \tau_c \alpha_0$
-\form#1595:$e_{a,sat} = 611.0 exp[17.269*(T_a â T_f)/(T_a â 35.86)]$
-\form#1596:$e_{a,sat} = 611.0 exp[21.874 (T_a â T_f)/(T_a â 7.66)]$
-\form#1597:$Ri_B = [T_0 â T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
-\form#1598:$[T_0 â T_{a,v} ]$
-\form#1599:$C_{DN} = k^2 /[ln(z_{ref} ) â ln(z_0 )]^2$
-\form#1600:$kv(z)/v_* = ln[(z â d)/z_0 ]$
-\form#1601:$v_{a,c} = v_a [ln(H â d) â ln(z_0 )]/[ln(z_{ref} ) â ln(z_0 )]$
-\form#1602:$E_p = \rho_a C_{DH} v_a [q_{0,sat} â q_a ]$
-\form#1603:\[e_{sat} = 611.0 exp[17.269(T â T_f )/(T â 35.86)] T \geq T_f \]
-\form#1604:\[e_{sat} = 611.0 exp[21.874(T â T_f )/(T â 7.66)] T < T_f \]
-\form#1605:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z â \Delta z_w )]T_j }/ \Delta t$
-\form#1606:$K_{*,c} + L_{*,c} â Q_{H,c} â Q_{E,c} â Q_{M,c} + Q_{I,c}$
-\form#1607:$K_{*,s} + L_{*,s} â Q_{H,s} â Q_{E,s} â Q_{M,s} + Q_{I,s}$
-\form#1608:$K_{*,g} + L_{*,g} â Q_{H,g} â Q_{E,g} â Q_{M,1} + Q_{I,1}$
-\form#1609:$P_{l,c} + P_{f,c} â E_{l,c} â E_{f,c} â R_c + A_c$
-\form#1610:$P_s â E_s â R_s + A_s$
-\form#1611:$P_g â E_g â R_g + A_g - E_c$
-\form#1612:$f_{ice} = [1.0 â min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
-\form#1613:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 â 1/(2b + 3)]^{(2b + 3)}$
-\form#1614:$f_{ice} = [1.0 â min(1.0, \theta_i / \theta_p )]^2$
-\form#1615:$f_{inf} ( \theta_p â \theta_i)$
-\form#1616:$G_j = 2 \lambda_i (T_{j-1} â T_j) / (\Delta z_{j-1} + \Delta z_j)$
-\form#1617:$T(\Delta z_3) = T(0) â {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
-\form#1618:$T_p = [G(0)/ \lambda(0) â G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} â G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) â T_{1P}$
-\form#1619:$\beta = 0.25 [1 â cos(\theta_l \pi / \theta_{fc})]^2$
-\form#1620:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 â 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
-\form#1621:$\lambda = [ \lambda_{sat} â \lambda_{dry} ] \lambda_r + \lambda_{dry}$
-\form#1622:$\beta = [q(0) â q_a]/[q(0)_{sat} - q_a]$
-\form#1623:$e_{sat} = 611.0 exp[17.269 (T â T_f)/(T â 35.86)] T \geq T_f$
-\form#1624:$e_{sat} = 611.0 exp[21.874 (T â T_f)/(T â 7.66)] T < T_f$
-\form#1625:$K_* + L_* - Q_H â Q_E â G(0) = 0$
-\form#1626:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) â T_{a,pot}]$
-\form#1627:$E(0) = \rho_a C_{DH} v_a [Q(0) â q_a]$
-\form#1628:$x_{n+1} = x_n â f(x_n)/f'(x_n)$
-\form#1629:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) â T_{a,pot}] d(C_{DH} v_a)/dT}$
-\form#1630:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) â q_a] d(C_{DH} v_a)/dT}$
-\form#1631:$z_f = \Psi_f /[r/K_{inf} â 1]$
-\form#1632:$z_f (\theta_{inf} â \theta_l)$
-\form#1633:$t_p = z_f (\theta_{inf} â \theta_l)/r$
-\form#1634:$t_p = [z_f [\theta_{inf}(z_f) â \theta_l(z_f)] + w_{adj}]/r$
-\form#1635:$w_{adj} = \Sigma[(\theta_{inf. i} â \theta_{l,i} ) â (\theta_{inf} (z_f) â \theta_l (z_f))] \Delta z_{g,w}$
-\form#1636:$\Delta W_{f,i} = (W_{f,max} – W_{f,c} ) [1 – exp(-S_{int} /W_{f,max} )]$
-\form#1637:$\alpha_T = (1 – \chi) \alpha_c + \chi \tau_c \alpha_0$
-\form#1638:$e_{a,sat} = 611.0 exp[17.269*(T_a – T_f)/(T_a – 35.86)]$
-\form#1639:$e_{a,sat} = 611.0 exp[21.874 (T_a – T_f)/(T_a – 7.66)]$
-\form#1640:$Ri_B = [T_0 – T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
-\form#1641:$[T_0 – T_{a,v} ]$
-\form#1642:$C_{DN} = k^2 /[ln(z_{ref} ) – ln(z_0 )]^2$
-\form#1643:$kv(z)/v_* = ln[(z – d)/z_0 ]$
-\form#1644:$v_{a,c} = v_a [ln(H – d) – ln(z_0 )]/[ln(z_{ref} ) – ln(z_0 )]$
-\form#1645:$E_p = \rho_a C_{DH} v_a [q_{0,sat} – q_a ]$
-\form#1646:\[e_{sat} = 611.0 exp[17.269(T – T_f )/(T – 35.86)] T \geq T_f \]
-\form#1647:\[e_{sat} = 611.0 exp[21.874(T – T_f )/(T – 7.66)] T < T_f \]
-\form#1648:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z – \Delta z_w )]T_j }/ \Delta t$
-\form#1649:$K_{*,c} + L_{*,c} – Q_{H,c} – Q_{E,c} – Q_{M,c} + Q_{I,c}$
-\form#1650:$K_{*,s} + L_{*,s} – Q_{H,s} – Q_{E,s} – Q_{M,s} + Q_{I,s}$
-\form#1651:$K_{*,g} + L_{*,g} – Q_{H,g} – Q_{E,g} – Q_{M,1} + Q_{I,1}$
-\form#1652:$P_{l,c} + P_{f,c} – E_{l,c} – E_{f,c} – R_c + A_c$
-\form#1653:$P_s – E_s – R_s + A_s$
-\form#1654:$P_g – E_g – R_g + A_g - E_c$
-\form#1655:$f_{ice} = [1.0 – min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
-\form#1656:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 – 1/(2b + 3)]^{(2b + 3)}$
-\form#1657:$f_{ice} = [1.0 – min(1.0, \theta_i / \theta_p )]^2$
-\form#1658:$f_{inf} ( \theta_p – \theta_i)$
-\form#1659:$G_j = 2 \lambda_i (T_{j-1} – T_j) / (\Delta z_{j-1} + \Delta z_j)$
-\form#1660:$T(\Delta z_3) = T(0) – {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
-\form#1661:$T_p = [G(0)/ \lambda(0) – G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} – G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) – T_{1P}$
-\form#1662:$\beta = 0.25 [1 – cos(\theta_l \pi / \theta_{fc})]^2$
-\form#1663:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 – 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
-\form#1664:$\lambda = [ \lambda_{sat} – \lambda_{dry} ] \lambda_r + \lambda_{dry}$
-\form#1665:$\beta = [q(0) – q_a]/[q(0)_{sat} - q_a]$
-\form#1666:$e_{sat} = 611.0 exp[17.269 (T – T_f)/(T – 35.86)] T \geq T_f$
-\form#1667:$e_{sat} = 611.0 exp[21.874 (T – T_f)/(T – 7.66)] T < T_f$
-\form#1668:$K_* + L_* - Q_H – Q_E – G(0) = 0$
-\form#1669:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) – T_{a,pot}]$
-\form#1670:$E(0) = \rho_a C_{DH} v_a [Q(0) – q_a]$
-\form#1671:$x_{n+1} = x_n – f(x_n)/f'(x_n)$
-\form#1672:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) – T_{a,pot}] d(C_{DH} v_a)/dT}$
-\form#1673:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) – q_a] d(C_{DH} v_a)/dT}$
-\form#1674:$z_f = \Psi_f /[r/K_{inf} – 1]$
-\form#1675:$z_f (\theta_{inf} – \theta_l)$
-\form#1676:$t_p = z_f (\theta_{inf} – \theta_l)/r$
-\form#1677:$t_p = [z_f [\theta_{inf}(z_f) – \theta_l(z_f)] + w_{adj}]/r$
-\form#1678:$w_{adj} = \Sigma[(\theta_{inf. i} – \theta_{l,i} ) – (\theta_{inf} (z_f) – \theta_l (z_f))] \Delta z_{g,w}$
+\form#1588:$z_f = \Psi_f /[r/K_{inf} ÃÂ¢ÃÂÃÂ 1]$
+\form#1589:$z_f (\theta_{inf} ÃÂ¢ÃÂÃÂ \theta_l)$
+\form#1590:$t_p = z_f (\theta_{inf} ÃÂ¢ÃÂÃÂ \theta_l)/r$
+\form#1591:$t_p = [z_f [\theta_{inf}(z_f) ÃÂ¢ÃÂÃÂ \theta_l(z_f)] + w_{adj}]/r$
+\form#1592:$w_{adj} = \Sigma[(\theta_{inf. i} ÃÂ¢ÃÂÃÂ \theta_{l,i} ) ÃÂ¢ÃÂÃÂ (\theta_{inf} (z_f) ÃÂ¢ÃÂÃÂ \theta_l (z_f))] \Delta z_{g,w}$
+\form#1593:$\Delta W_{f,i} = (W_{f,max} Ã¢ÂÂ W_{f,c} ) [1 Ã¢ÂÂ exp(-S_{int} /W_{f,max} )]$
+\form#1594:$\alpha_T = (1 Ã¢ÂÂ \chi) \alpha_c + \chi \tau_c \alpha_0$
+\form#1595:$e_{a,sat} = 611.0 exp[17.269*(T_a Ã¢ÂÂ T_f)/(T_a Ã¢ÂÂ 35.86)]$
+\form#1596:$e_{a,sat} = 611.0 exp[21.874 (T_a Ã¢ÂÂ T_f)/(T_a Ã¢ÂÂ 7.66)]$
+\form#1597:$Ri_B = [T_0 Ã¢ÂÂ T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
+\form#1598:$[T_0 Ã¢ÂÂ T_{a,v} ]$
+\form#1599:$C_{DN} = k^2 /[ln(z_{ref} ) Ã¢ÂÂ ln(z_0 )]^2$
+\form#1600:$kv(z)/v_* = ln[(z Ã¢ÂÂ d)/z_0 ]$
+\form#1601:$v_{a,c} = v_a [ln(H Ã¢ÂÂ d) Ã¢ÂÂ ln(z_0 )]/[ln(z_{ref} ) Ã¢ÂÂ ln(z_0 )]$
+\form#1602:$E_p = \rho_a C_{DH} v_a [q_{0,sat} Ã¢ÂÂ q_a ]$
+\form#1603:\[e_{sat} = 611.0 exp[17.269(T Ã¢ÂÂ T_f )/(T Ã¢ÂÂ 35.86)] T \geq T_f \]
+\form#1604:\[e_{sat} = 611.0 exp[21.874(T Ã¢ÂÂ T_f )/(T Ã¢ÂÂ 7.66)] T < T_f \]
+\form#1605:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z Ã¢ÂÂ \Delta z_w )]T_j }/ \Delta t$
+\form#1606:$K_{*,c} + L_{*,c} Ã¢ÂÂ Q_{H,c} Ã¢ÂÂ Q_{E,c} Ã¢ÂÂ Q_{M,c} + Q_{I,c}$
+\form#1607:$K_{*,s} + L_{*,s} Ã¢ÂÂ Q_{H,s} Ã¢ÂÂ Q_{E,s} Ã¢ÂÂ Q_{M,s} + Q_{I,s}$
+\form#1608:$K_{*,g} + L_{*,g} Ã¢ÂÂ Q_{H,g} Ã¢ÂÂ Q_{E,g} Ã¢ÂÂ Q_{M,1} + Q_{I,1}$
+\form#1609:$P_{l,c} + P_{f,c} Ã¢ÂÂ E_{l,c} Ã¢ÂÂ E_{f,c} Ã¢ÂÂ R_c + A_c$
+\form#1610:$P_s Ã¢ÂÂ E_s Ã¢ÂÂ R_s + A_s$
+\form#1611:$P_g Ã¢ÂÂ E_g Ã¢ÂÂ R_g + A_g - E_c$
+\form#1612:$f_{ice} = [1.0 Ã¢ÂÂ min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
+\form#1613:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 Ã¢ÂÂ 1/(2b + 3)]^{(2b + 3)}$
+\form#1614:$f_{ice} = [1.0 Ã¢ÂÂ min(1.0, \theta_i / \theta_p )]^2$
+\form#1615:$f_{inf} ( \theta_p Ã¢ÂÂ \theta_i)$
+\form#1616:$G_j = 2 \lambda_i (T_{j-1} Ã¢ÂÂ T_j) / (\Delta z_{j-1} + \Delta z_j)$
+\form#1617:$T(\Delta z_3) = T(0) Ã¢ÂÂ {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
+\form#1618:$T_p = [G(0)/ \lambda(0) Ã¢ÂÂ G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} Ã¢ÂÂ G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) Ã¢ÂÂ T_{1P}$
+\form#1619:$\beta = 0.25 [1 Ã¢ÂÂ cos(\theta_l \pi / \theta_{fc})]^2$
+\form#1620:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 Ã¢ÂÂ 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
+\form#1621:$\lambda = [ \lambda_{sat} Ã¢ÂÂ \lambda_{dry} ] \lambda_r + \lambda_{dry}$
+\form#1622:$\beta = [q(0) Ã¢ÂÂ q_a]/[q(0)_{sat} - q_a]$
+\form#1623:$e_{sat} = 611.0 exp[17.269 (T Ã¢ÂÂ T_f)/(T Ã¢ÂÂ 35.86)] T \geq T_f$
+\form#1624:$e_{sat} = 611.0 exp[21.874 (T Ã¢ÂÂ T_f)/(T Ã¢ÂÂ 7.66)] T < T_f$
+\form#1625:$K_* + L_* - Q_H Ã¢ÂÂ Q_E Ã¢ÂÂ G(0) = 0$
+\form#1626:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) Ã¢ÂÂ T_{a,pot}]$
+\form#1627:$E(0) = \rho_a C_{DH} v_a [Q(0) Ã¢ÂÂ q_a]$
+\form#1628:$x_{n+1} = x_n Ã¢ÂÂ f(x_n)/f'(x_n)$
+\form#1629:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) Ã¢ÂÂ T_{a,pot}] d(C_{DH} v_a)/dT}$
+\form#1630:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) Ã¢ÂÂ q_a] d(C_{DH} v_a)/dT}$
+\form#1631:$z_f = \Psi_f /[r/K_{inf} Ã¢ÂÂ 1]$
+\form#1632:$z_f (\theta_{inf} Ã¢ÂÂ \theta_l)$
+\form#1633:$t_p = z_f (\theta_{inf} Ã¢ÂÂ \theta_l)/r$
+\form#1634:$t_p = [z_f [\theta_{inf}(z_f) Ã¢ÂÂ \theta_l(z_f)] + w_{adj}]/r$
+\form#1635:$w_{adj} = \Sigma[(\theta_{inf. i} Ã¢ÂÂ \theta_{l,i} ) Ã¢ÂÂ (\theta_{inf} (z_f) Ã¢ÂÂ \theta_l (z_f))] \Delta z_{g,w}$
+\form#1636:$\Delta W_{f,i} = (W_{f,max} â W_{f,c} ) [1 â exp(-S_{int} /W_{f,max} )]$
+\form#1637:$\alpha_T = (1 â \chi) \alpha_c + \chi \tau_c \alpha_0$
+\form#1638:$e_{a,sat} = 611.0 exp[17.269*(T_a â T_f)/(T_a â 35.86)]$
+\form#1639:$e_{a,sat} = 611.0 exp[21.874 (T_a â T_f)/(T_a â 7.66)]$
+\form#1640:$Ri_B = [T_0 â T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
+\form#1641:$[T_0 â T_{a,v} ]$
+\form#1642:$C_{DN} = k^2 /[ln(z_{ref} ) â ln(z_0 )]^2$
+\form#1643:$kv(z)/v_* = ln[(z â d)/z_0 ]$
+\form#1644:$v_{a,c} = v_a [ln(H â d) â ln(z_0 )]/[ln(z_{ref} ) â ln(z_0 )]$
+\form#1645:$E_p = \rho_a C_{DH} v_a [q_{0,sat} â q_a ]$
+\form#1646:\[e_{sat} = 611.0 exp[17.269(T â T_f )/(T â 35.86)] T \geq T_f \]
+\form#1647:\[e_{sat} = 611.0 exp[21.874(T â T_f )/(T â 7.66)] T < T_f \]
+\form#1648:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z â \Delta z_w )]T_j }/ \Delta t$
+\form#1649:$K_{*,c} + L_{*,c} â Q_{H,c} â Q_{E,c} â Q_{M,c} + Q_{I,c}$
+\form#1650:$K_{*,s} + L_{*,s} â Q_{H,s} â Q_{E,s} â Q_{M,s} + Q_{I,s}$
+\form#1651:$K_{*,g} + L_{*,g} â Q_{H,g} â Q_{E,g} â Q_{M,1} + Q_{I,1}$
+\form#1652:$P_{l,c} + P_{f,c} â E_{l,c} â E_{f,c} â R_c + A_c$
+\form#1653:$P_s â E_s â R_s + A_s$
+\form#1654:$P_g â E_g â R_g + A_g - E_c$
+\form#1655:$f_{ice} = [1.0 â min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
+\form#1656:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 â 1/(2b + 3)]^{(2b + 3)}$
+\form#1657:$f_{ice} = [1.0 â min(1.0, \theta_i / \theta_p )]^2$
+\form#1658:$f_{inf} ( \theta_p â \theta_i)$
+\form#1659:$G_j = 2 \lambda_i (T_{j-1} â T_j) / (\Delta z_{j-1} + \Delta z_j)$
+\form#1660:$T(\Delta z_3) = T(0) â {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
+\form#1661:$T_p = [G(0)/ \lambda(0) â G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} â G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) â T_{1P}$
+\form#1662:$\beta = 0.25 [1 â cos(\theta_l \pi / \theta_{fc})]^2$
+\form#1663:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 â 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
+\form#1664:$\lambda = [ \lambda_{sat} â \lambda_{dry} ] \lambda_r + \lambda_{dry}$
+\form#1665:$\beta = [q(0) â q_a]/[q(0)_{sat} - q_a]$
+\form#1666:$e_{sat} = 611.0 exp[17.269 (T â T_f)/(T â 35.86)] T \geq T_f$
+\form#1667:$e_{sat} = 611.0 exp[21.874 (T â T_f)/(T â 7.66)] T < T_f$
+\form#1668:$K_* + L_* - Q_H â Q_E â G(0) = 0$
+\form#1669:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) â T_{a,pot}]$
+\form#1670:$E(0) = \rho_a C_{DH} v_a [Q(0) â q_a]$
+\form#1671:$x_{n+1} = x_n â f(x_n)/f'(x_n)$
+\form#1672:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) â T_{a,pot}] d(C_{DH} v_a)/dT}$
+\form#1673:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) â q_a] d(C_{DH} v_a)/dT}$
+\form#1674:$z_f = \Psi_f /[r/K_{inf} â 1]$
+\form#1675:$z_f (\theta_{inf} â \theta_l)$
+\form#1676:$t_p = z_f (\theta_{inf} â \theta_l)/r$
+\form#1677:$t_p = [z_f [\theta_{inf}(z_f) â \theta_l(z_f)] + w_{adj}]/r$
+\form#1678:$w_{adj} = \Sigma[(\theta_{inf. i} â \theta_{l,i} ) â (\theta_{inf} (z_f) â \theta_l (z_f))] \Delta z_{g,w}$
+\form#1679:$soilw=(thliq-THLW)/(THFC-THLW)$
+\form#1680:$\Delta W_{f,i} = (W_{f,max} – W_{f,c} ) [1 – exp(-S_{int} /W_{f,max} )]$
+\form#1681:$\alpha_T = (1 – \chi) \alpha_c + \chi \tau_c \alpha_0$
+\form#1682:$e_{a,sat} = 611.0 exp[17.269*(T_a – T_f)/(T_a – 35.86)]$
+\form#1683:$e_{a,sat} = 611.0 exp[21.874 (T_a – T_f)/(T_a – 7.66)]$
+\form#1684:$Ri_B = [T_0 – T_{a,v} ] (-g z_{ref} )/(T_{a,v} v_a^2 )$
+\form#1685:$[T_0 – T_{a,v} ]$
+\form#1686:$C_{DN} = k^2 /[ln(z_{ref} ) – ln(z_0 )]^2$
+\form#1687:$kv(z)/v_* = ln[(z – d)/z_0 ]$
+\form#1688:$v_{a,c} = v_a [ln(H – d) – ln(z_0 )]/[ln(z_{ref} ) – ln(z_0 )]$
+\form#1689:$E_p = \rho_a C_{DH} v_a [q_{0,sat} – q_a ]$
+\form#1690:\[e_{sat} = 611.0 exp[17.269(T – T_f )/(T – 35.86)] T \geq T_f \]
+\form#1691:\[e_{sat} = 611.0 exp[21.874(T – T_f )/(T – 7.66)] T < T_f \]
+\form#1692:$\Delta {[(C_w \theta_l + C_i \theta_f + C_g \theta_g ) \Delta z_w + C_b (\Delta z – \Delta z_w )]T_j }/ \Delta t$
+\form#1693:$K_{*,c} + L_{*,c} – Q_{H,c} – Q_{E,c} – Q_{M,c} + Q_{I,c}$
+\form#1694:$K_{*,s} + L_{*,s} – Q_{H,s} – Q_{E,s} – Q_{M,s} + Q_{I,s}$
+\form#1695:$K_{*,g} + L_{*,g} – Q_{H,g} – Q_{E,g} – Q_{M,1} + Q_{I,1}$
+\form#1696:$P_{l,c} + P_{f,c} – E_{l,c} – E_{f,c} – R_c + A_c$
+\form#1697:$P_s – E_s – R_s + A_s$
+\form#1698:$P_g – E_g – R_g + A_g - E_c$
+\form#1699:$f_{ice} = [1.0 – min((\theta_p - \theta_{l,min} )/\theta_p , \theta_i / \theta_p )]^2$
+\form#1700:$F(z_b ) = K_{sat} \times min{1, (\theta_l /\theta_p )/[1 – 1/(2b + 3)]^{(2b + 3)}$
+\form#1701:$f_{ice} = [1.0 – min(1.0, \theta_i / \theta_p )]^2$
+\form#1702:$f_{inf} ( \theta_p – \theta_i)$
+\form#1703:$G_j = 2 \lambda_i (T_{j-1} – T_j) / (\Delta z_{j-1} + \Delta z_j)$
+\form#1704:$T(\Delta z_3) = T(0) – {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$
+\form#1705:$Nitrifveg(i,j)=mu_{nit}*f_{nit,sw}(i)*f_{nit,T}(i,j)*nh4_mass(i,j)$
+\form#1706:$f_{nit,T}(i,j)$
+\form#1707:$f_{nit,sw}(i)$
+\form#1708:$nh4_mass(i,j)$
+\form#1709:$f__fnit_t{nit,sw}(w_s)$
+\form#1710:$T_p = [G(0)/ \lambda(0) – G(\Delta z_{1p})/ \lambda(\Delta z_{1p})] [\Delta z_p^2 - \Delta z_{1p}^2]/ 6 \Delta z_{1p} – G(0) [\Delta z_p - \Delta z_{1p}]/ 2 \lambda(0) – T_{1P}$
+\form#1711:$\beta = 0.25 [1 – cos(\theta_l \pi / \theta_{fc})]^2$
+\form#1712:$\lambda_s = 3.233 x 10^{-6} \rho_s^2 – 1.01 x 10^{-3} \rho_s + 0.138 \rho_s \geq 156.0 $
+\form#1713:$\lambda = [ \lambda_{sat} – \lambda_{dry} ] \lambda_r + \lambda_{dry}$
+\form#1714:$\beta = [q(0) – q_a]/[q(0)_{sat} - q_a]$
+\form#1715:$e_{sat} = 611.0 exp[17.269 (T – T_f)/(T – 35.86)] T \geq T_f$
+\form#1716:$e_{sat} = 611.0 exp[21.874 (T – T_f)/(T – 7.66)] T < T_f$
+\form#1717:$K_* + L_* - Q_H – Q_E – G(0) = 0$
+\form#1718:$Q_H = [\rho_a c_p C_{DH} v_a + \epsilon_0] [T(0) – T_{a,pot}]$
+\form#1719:$E(0) = \rho_a C_{DH} v_a [Q(0) – q_a]$
+\form#1720:$x_{n+1} = x_n – f(x_n)/f'(x_n)$
+\form#1721:$d(Q_H)/dT = \rho_a c_p {C_{DH} v_a + [T(0) – T_{a,pot}] d(C_{DH} v_a)/dT}$
+\form#1722:$d(Q_E)/dT = L_v \rho_a{C_{DH} v_a dq(0)/dT+ [q(0) – q_a] d(C_{DH} v_a)/dT}$
+\form#1723:$z_f = \Psi_f /[r/K_{inf} – 1]$
+\form#1724:$z_f (\theta_{inf} – \theta_l)$
+\form#1725:$t_p = z_f (\theta_{inf} – \theta_l)/r$
+\form#1726:$t_p = [z_f [\theta_{inf}(z_f) – \theta_l(z_f)] + w_{adj}]/r$
+\form#1727:$w_{adj} = \Sigma[(\theta_{inf. i} – \theta_{l,i} ) – (\theta_{inf} (z_f) – \theta_l (z_f))] \Delta z_{g,w}$

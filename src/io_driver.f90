@@ -2076,6 +2076,16 @@ contains
         real, pointer, dimension(:,:,:) :: bnfvegrow
         real, pointer, dimension(:,:)   :: nitrifrow
         real, pointer, dimension(:,:,:) :: nitrifvegrow
+        real, pointer, dimension(:,:)   :: no_nitdenitrow
+        real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2_denitrow
+        real, pointer, dimension(:,:,:) :: n2_denitvegrow
+        real, pointer, dimension(:,:)   :: nvolrow
+        real, pointer, dimension(:,:,:) :: nvolvegrow
+        real, pointer, dimension(:,:)   :: nleachrow
+        real, pointer, dimension(:,:,:) :: nleachvegrow
         
         ! local vars
         real, allocatable, dimension(:) :: gpp_g           !<
@@ -2154,6 +2164,11 @@ contains
         real, allocatable, dimension(:)   :: bnf_anthrop_g !< 
         real, allocatable, dimension(:)   :: bnf_natural_g !< 
         real, allocatable, dimension(:)   :: nitrif_g      !<
+        real, allocatable, dimension(:)   :: no_nitdenit_g !<
+        real, allocatable, dimension(:)   :: n2o_nitdenit_g!<
+        real, allocatable, dimension(:)   :: n2_denit_g    !<
+        real, allocatable, dimension(:)   :: nvol_g        !<
+        real, allocatable, dimension(:)   :: nleach_g      !<
         
         real, allocatable, dimension(:,:) :: leaflitr_t    !<
         real, allocatable, dimension(:,:) :: tltrleaf_t    !<
@@ -2199,6 +2214,11 @@ contains
         real, allocatable, dimension(:,:) :: bnf_anthrop_t   !<
         real, allocatable, dimension(:,:) :: bnf_natural_t   !<
         real, allocatable, dimension(:,:) :: nitrif_t        !<
+        real, allocatable, dimension(:,:) :: no_nitdenit_t   !<
+        real, allocatable, dimension(:,:) :: n2o_nitdenit_t  !<
+        real, allocatable, dimension(:,:) :: n2_denit_t      !<
+        real, allocatable, dimension(:,:) :: nvol_t          !<
+        real, allocatable, dimension(:,:) :: nleach_t        !<
         
         integer :: i,m,j,nt,k
         real :: barefrac
@@ -2331,7 +2351,17 @@ contains
         bnfvegrow         => vrot%bnfveg
         nitrifrow         => vrot%nitrif
 	nitrifvegrow      => vrot%nitrifveg
-        
+        no_nitdenitrow    => vrot%no_nitdenit
+        no_nitdenitvegrow => vrot%no_nitdenitveg
+        n2o_nitdenitrow   => vrot%n2o_nitdenit
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+        n2_denitrow       => vrot%n2_denit
+	n2_denitvegrow    => vrot%n2_denitveg
+	nvolrow           => vrot%nvol
+	nvolvegrow        => vrot%nvolveg
+        nleachrow         => vrot%nleach
+        nleachvegrow      => vrot%nleachveg
+ 
         ! Allocate the grid average and tile average structures
         allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
                  autores_g (nltest),litres_g (nltest),dstcemls3_g (nltest),litrfall_g (nltest),       &
@@ -2352,21 +2382,23 @@ contains
                  rmatctem_g (nltest,ignd),leafns2s_g (nltest),stemns2s_g (nltest),rootns2s_g (nltest),                &
                  re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest),bnf_g (nltest),                &
                  bnf_anthrop_g (nltest),bnf_natural_g (nltest), nh4_mass_g (nltest), no3_mass_g (nltest),             &
-                 nitrif_g(nltest))
+                 nitrif_g(nltest), no_nitdenit_g(nltest), n2o_nitdenit_g(nltest), n2_denit_g(nltest), nvol_g(nltest), &
+                 nleach_g(nltest))
 
-        allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest),        &
-                 ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest),          &
-                 rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t (nltest,nmtest),             &
-                 afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t(nltest,nmtest),stemmass_t (nltest,nmtest),            &
-                 stemmass_ns_t (nltest,nmtest),stemmass_s_t (nltest,nmtest),vgbiomas_t (nltest,nmtest),                              &
-                 vgbiomas_ns_t (nltest,nmtest),vgbiomas_s_t (nltest,nmtest),                                                         &
-                 rootmass_t (nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest),   &
-                 gleafmas_t (nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest),    &
-                 soilcmas_t (nltest,nmtest),emit_co2_t (nltest,nmtest),smfuncveg_t (nltest,nmtest),                                  &
-                 leafns2s_t (nltest,nmtest),stemns2s_t (nltest,nmtest),rootns2s_t (nltest,nmtest),                                   &
-                 re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest),bnf_t(nltest,nmtest),    &
-                 bnf_anthrop_t (nltest,nmtest),bnf_natural_t (nltest,nmtest), nh4_mass_t (nltest,nmtest), no3_mass_t (nltest,nmtest),&
-                 nitrif_t(nltest,nmtest))
+        allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
+                 ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
+                 rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t(nltest,nmtest),           &
+                 afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t(nltest,nmtest),stemmass_t(nltest,nmtest),          &
+                 stemmass_ns_t(nltest,nmtest),stemmass_s_t(nltest,nmtest),vgbiomas_t(nltest,nmtest),                              &
+                 vgbiomas_ns_t(nltest,nmtest),vgbiomas_s_t(nltest,nmtest),                                                        &
+                 rootmass_t(nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest), &
+                 gleafmas_t(nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest),  &
+                 soilcmas_t(nltest,nmtest),emit_co2_t(nltest,nmtest),smfuncveg_t (nltest,nmtest),                                 &
+                 leafns2s_t(nltest,nmtest),stemns2s_t(nltest,nmtest),rootns2s_t (nltest,nmtest),                                  &
+                 re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest),bnf_t(nltest,nmtest), &
+                 bnf_anthrop_t(nltest,nmtest),bnf_natural_t(nltest,nmtest),nh4_mass_t(nltest,nmtest),no3_mass_t(nltest,nmtest),   &
+                 nitrif_t(nltest,nmtest), no_nitdenit_t(nltest,nmtest), n2o_nitdenit_t(nltest,nmtest), n2_denit_t(nltest,nmtest), &
+                 nvol_t(nltest,nmtest), nleach_t(nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2388,7 +2420,8 @@ contains
             roottemp_g(i)   =0.0 ; slai_g(i)        =0.0 ; CH4WET1_G(i)    =0.0 ; CH4WET2_G(i)   =0.0
             WETFDYN_G(i)    =0.0 ; CH4DYN1_G(i)     =0.0 ; CH4DYN2_G(i)    =0.0 ; autores_g(i)   =0.0
             bnf_anthrop_g(i)=0.0 ; bnf_natural_g(i) =0.0 ; nh4_mass_g(i)   =0.0 ; no3_mass_g(i)  =0.0
-            nitrif_g(i)     =0.0
+            nitrif_g(i)     =0.0 ; no_nitdenit_g(i) =0.0 ; n2o_nitdenit_g(i)=0.0; n2_denit_g(i)  =0.0
+            nvol_g(i)       =0.0 ; nleach_g(i)      =0.0
 
             do k=1,ignd
                 rmatctem_g(i,k)=0.0
@@ -2411,8 +2444,10 @@ contains
                 rootmass_ns_t(i,m)=0.0  ; rootmass_s_t(i,m)  =0.0 ; re_alloc_sr2l_t(i,m)=0.0
                 leafns2s_t(i,m)   =0.0  ; stemns2s_t(i,m)    =0.0 ; rootns2s_t(i,m)     =0.0
                 bnf_t(i,m)        =0.0  ; bnf_anthrop_t(i,m) =0.0 ; bnf_natural_t(i,m)  =0.0              
-                nh4_mass_t(i,m)   =0.0  ; no3_mass_t(i,m)    =0.0 ; nitrif_t(i,m)       =0.0 
-
+                nh4_mass_t(i,m)   =0.0  ; no3_mass_t(i,m)    =0.0 ; nitrif_t(i,m)       =0.0
+                no_nitdenit_t(i,m)=0.0  ; n2o_nitdenit_t(i,m)=0.0 ; n2_denit_t(i,m)     =0.0 
+                nvol_t(i,m)       =0.0  ; nleach_t(i,m)      =0.0
+                
                 do k=1,ignd
                     rmatctem_t(i,m,k)=0.0
                 enddo
@@ -2528,14 +2563,24 @@ contains
                 bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
                 bnf_natural_t(i,m) = bnf_naturalrow(i,m)
                 nitrif_t(i,m)      = nitrifrow(i,m)
-
+                no_nitdenit_t(i,m) = no_nitdenitrow(i,m)
+                n2o_nitdenit_t(i,m)= n2o_nitdenitrow(i,m)
+                n2_denit_t(i,m)    = n2_denitrow(i,m)
+                nvol_t(i,m)        = nvolrow(i,m)
+                nleach_t(i,m)      = nleachrow(i,m)
+                
                 !>Do the bare ground also:
                 litrmass_t(i,m) = litrmass_t(i,m) + litrmassrow(i,m,iccp1) *barefrac
                 soilcmas_t(i,m) = soilcmas_t(i,m) + soilcmasrow(i,m,iccp1) *barefrac
-                nh4_mass_t(i,m) = nh4_mass_t(i,m) + nh4_massrow(i,m,iccp1) *barefrac
-                no3_mass_t(i,m) = no3_mass_t(i,m) + no3_massrow(i,m,iccp1) *barefrac
-                bnf_t(i,m)      = bnf_t(i,m)      + bnfvegrow(i,m,iccp1)   *barefrac
-                nitrif_t(i,m)   = nitrif_t(i,m)   + nitrifvegrow(i,m,iccp1)*barefrac
+                nh4_mass_t(i,m)     = nh4_mass_t(i,m)    + nh4_massrow(i,m,iccp1) *barefrac
+                no3_mass_t(i,m)     = no3_mass_t(i,m)    + no3_massrow(i,m,iccp1) *barefrac
+                bnf_t(i,m)          = bnf_t(i,m)         + bnfvegrow(i,m,iccp1)   *barefrac
+                nitrif_t(i,m)       = nitrif_t(i,m)      + nitrifvegrow(i,m,iccp1)*barefrac
+                no_nitdenit_t(i,m)  = no_nitdenit_t(i,m) + no_nitdenitvegrow(i,m,iccp1)*barefrac
+		n2o_nitdenit_t(i,m) = n2o_nitdenit_t(i,m)+ n2o_nitdenitvegrow(i,m,iccp1)*barefrac
+                n2_denit_t(i,m)     = n2_denit_t(i,m)    + n2_denitvegrow(i,m,iccp1)*barefrac
+                nvol_t(i,m)         = nvol_t(i,m)        + nvolvegrow(i,m,iccp1)*barefrac
+                nleach_t(i,m)       = nleach_t(i,m)      + nleachvegrow(i,m,iccp1)*barefrac
                 
                 !>Calculation of grid averaged variables
 
@@ -2609,6 +2654,11 @@ contains
                 nh4_mass_g(i)    = nh4_mass_g(i)   + nh4_mass_t(i,m)   *FAREROT(i,m)
                 no3_mass_g(i)    = no3_mass_g(i)   + no3_mass_t(i,m)   *FAREROT(i,m)
                 nitrif_g(i)      = nitrif_g(i)     + nitrif_t(i,m)     *FAREROT(i,m)
+                no_nitdenit_g(i) = no_nitdenit_g(i) + no_nitdenit_t(i,m)*FAREROT(i,m)
+                n2o_nitdenit_g(i)= n2o_nitdenit_g(i)+ n2o_nitdenit_t(i,m)*FAREROT(i,m)
+                n2_denit_g(i)    = n2_denit_g(i)   + n2_denit_t(i,m)*FAREROT(i,m)
+                nvol_g(i)        = nvol_g(i)       + nvol_t(i,m)*FAREROT(i,m)
+                nleach_g(i)      = nleach_g(i)     + nleach_t(i,m)*FAREROT(i,m)
                 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -2651,7 +2701,12 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_g' ,timeStamp,'bnf_anthrop', [bnf_anthrop_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_g' ,timeStamp,'bnf_natural', [bnf_natural_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_d_g' ,timeStamp,'nitrif', [nitrif_g(i)])
-
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_d_g' ,timeStamp,'no', [no_nitdenit_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_d_g' ,timeStamp,'n2o', [n2o_nitdenit_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_d_g' ,timeStamp,'n2', [n2_denit_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_d_g' ,timeStamp,'nvol', [nvol_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_d_g' ,timeStamp,'nleach', [nleach_g(i)])
+        
         if (doperpftoutput) then
 !           do m=1,nmtest
             if (nmtest > 1) then
@@ -2676,6 +2731,12 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d',timeStamp,'bnf',[bnfvegrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_d',timeStamp,'nitrif',[nitrifvegrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_d',timeStamp,'no',[no_nitdenitvegrow(i,m,:)])
+		call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_d',timeStamp,'n2o',[n2o_nitdenitvegrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_d',timeStamp,'n2',[n2_denitvegrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_d',timeStamp,'nvol',[nvolvegrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_d',timeStamp,'nleach',[nleachvegrow(i,m,:)])
+                
             endif
 !           enddo 
         end if
@@ -2702,6 +2763,11 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_t',timeStamp,'bnf_anthrop',[bnf_anthrop_t(i,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_t',timeStamp,'bnf_natural',[bnf_natural_t(i,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_d_t',timeStamp,'nitrif',[nitrif_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_d_t',timeStamp,'no',[no_nitdenit_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_d_t',timeStamp,'n2o',[n2o_nitdenit_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_d_t',timeStamp,'n2',[n2_denit_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_d_t',timeStamp,'nvol',[nvol_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_d_t',timeStamp,'nleach',[nleach_t(i,:)])
             endif
         end if
 
@@ -2715,14 +2781,16 @@ contains
                    ch4soills_g ,afrleaf_g   ,afrstem_g  ,afrroot_g  ,lfstatus_g     ,rmlvegrow_g ,anvegrow_g,             &
                    vgbiomas_ns_g, vgbiomas_s_g, gleafmas_ns_g ,gleafmas_s_g, stemmass_ns_g ,stemmass_s_g,                 &
                    rootmass_ns_g, rootmass_s_g, leafns2s_g, stemns2s_g, rootns2s_g, re_alloc_s2l_g,re_alloc_r2l_g,        &
-                   re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g, nh4_mass_g, no3_mass_g, nitrif_g)
+                   re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g, nh4_mass_g, no3_mass_g, nitrif_g, no_nitdenit_g, &
+                   n2o_nitdenit_g, n2_denit_g, nvol_g, nleach_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
                    rootmass_t ,litrmass_t ,gleafmas_t ,bleafmas_t ,soilcmas_t,emit_co2_t,smfuncveg_t,             &
                    vgbiomas_ns_t, vgbiomas_s_t, gleafmas_ns_t ,gleafmas_s_t, stemmass_ns_t ,stemmass_s_t,         &
                    rootmass_ns_t, rootmass_s_t, leafns2s_t, stemns2s_t, rootns2s_t, re_alloc_s2l_t,re_alloc_r2l_t,&
-                   re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t, nh4_mass_t, no3_mass_t, nitrif_t)
+                   re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t, nh4_mass_t, no3_mass_t, nitrif_t,        &
+                   no_nitdenit_t, n2o_nitdenit_t, n2_denit_t, nvol_t, nleach_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2821,6 +2889,11 @@ contains
         real, pointer, dimension(:,:,:) :: bnf_anthrop_mo
         real, pointer, dimension(:,:,:) :: bnf_natural_mo
         real, pointer, dimension(:,:,:) :: nitrif_mo
+        real, pointer, dimension(:,:,:) :: no_nitdenit_mo
+        real, pointer, dimension(:,:,:) :: n2o_nitdenit_mo
+        real, pointer, dimension(:,:,:) :: n2_denit_mo
+        real, pointer, dimension(:,:,:) :: nvol_mo
+        real, pointer, dimension(:,:,:) :: nleach_mo
         
         real, pointer, dimension(:,:) :: laimaxg_mo_t
         real, pointer, dimension(:,:) :: gleafmas_mo_t
@@ -2887,6 +2960,11 @@ contains
         real, pointer, dimension(:,:) :: bnf_anthrop_mo_t
         real, pointer, dimension(:,:) :: bnf_natural_mo_t
         real, pointer, dimension(:,:) :: nitrif_mo_t
+        real, pointer, dimension(:,:) :: no_nitdenit_mo_t
+        real, pointer, dimension(:,:) :: n2o_nitdenit_mo_t
+        real, pointer, dimension(:,:) :: n2_denit_mo_t
+        real, pointer, dimension(:,:) :: nvol_mo_t
+        real, pointer, dimension(:,:) :: nleach_mo_t
         
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -2961,6 +3039,16 @@ contains
         real, pointer, dimension(:,:,:) :: bnfvegrow
         real, pointer, dimension(:,:)   :: nitrifrow
         real, pointer, dimension(:,:,:) :: nitrifvegrow
+        real, pointer, dimension(:,:)   :: no_nitdenitrow
+        real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2_denitrow
+        real, pointer, dimension(:,:,:) :: n2_denitvegrow
+        real, pointer, dimension(:,:)   :: nvolrow
+        real, pointer, dimension(:,:,:) :: nvolvegrow
+        real, pointer, dimension(:,:)   :: nleachrow
+	real, pointer, dimension(:,:,:) :: nleachvegrow
         
         real, pointer, dimension(:) :: laimaxg_mo_g
         real, pointer, dimension(:) :: gleafmas_mo_g
@@ -3026,6 +3114,11 @@ contains
         real, pointer, dimension(:) :: bnf_anthrop_mo_g
         real, pointer, dimension(:) :: bnf_natural_mo_g
         real, pointer, dimension(:) :: nitrif_mo_g
+        real, pointer, dimension(:) :: no_nitdenit_mo_g
+        real, pointer, dimension(:) :: n2o_nitdenit_mo_g
+        real, pointer, dimension(:) :: n2_denit_mo_g
+        real, pointer, dimension(:) :: nvol_mo_g
+        real, pointer, dimension(:) :: nleach_mo_g
         
         ! local
         integer :: i,m,j,nt
@@ -3104,6 +3197,11 @@ contains
         bnf_anthrop_mo        => ctem_mo%bnf_anthrop_mo
         bnf_natural_mo        => ctem_mo%bnf_natural_mo
         nitrif_mo             => ctem_mo%nitrif_mo
+        no_nitdenit_mo        => ctem_mo%no_nitdenit_mo
+        n2o_nitdenit_mo       => ctem_mo%n2o_nitdenit_mo
+        n2_denit_mo           => ctem_mo%n2_denit_mo
+        nvol_mo               => ctem_mo%nvol_mo
+        nleach_mo             => ctem_mo%nleach_mo
         
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
         gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
@@ -3170,6 +3268,11 @@ contains
         bnf_anthrop_mo_t      =>ctem_tile_mo%bnf_anthrop_mo_t
         bnf_natural_mo_t      =>ctem_tile_mo%bnf_natural_mo_t
         nitrif_mo_t           =>ctem_tile_mo%nitrif_mo_t
+        no_nitdenit_mo_t      =>ctem_tile_mo%no_nitdenit_mo_t
+        n2o_nitdenit_mo_t     =>ctem_tile_mo%n2o_nitdenit_mo_t
+        n2_denit_mo_t         =>ctem_tile_mo%n2_denit_mo_t
+        nvol_mo_t             =>ctem_tile_mo%nvol_mo_t
+        nleach_mo_t           =>ctem_tile_mo%nleach_mo_t
         
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
@@ -3243,6 +3346,16 @@ contains
         bnfvegrow         => vrot%bnfveg
         nitrifrow         => vrot%nitrif
         nitrifvegrow      => vrot%nitrifveg
+        no_nitdenitrow    => vrot%no_nitdenit
+        no_nitdenitvegrow => vrot%no_nitdenitveg
+        n2o_nitdenitrow   => vrot%n2o_nitdenit
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+        n2_denitrow       => vrot%n2_denit
+        n2_denitvegrow    => vrot%n2_denitveg
+        nvolrow           => vrot%nvol
+        nvolvegrow        => vrot%nvolveg
+        nleachrow         => vrot%nleach
+	nleachvegrow      => vrot%nleachveg
         
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
         gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
@@ -3308,6 +3421,11 @@ contains
         bnf_anthrop_mo_g    =>ctem_grd_mo%bnf_anthrop_mo_g
         bnf_natural_mo_g    =>ctem_grd_mo%bnf_natural_mo_g
         nitrif_mo_g         =>ctem_grd_mo%nitrif_mo_g
+        no_nitdenit_mo_g    =>ctem_grd_mo%no_nitdenit_mo_g
+        n2o_nitdenit_mo_g   =>ctem_grd_mo%n2o_nitdenit_mo_g
+        n2_denit_mo_g       =>ctem_grd_mo%n2_denit_mo_g
+        nvol_mo_g           =>ctem_grd_mo%nvol_mo_g
+        nleach_mo_g         =>ctem_grd_mo%nleach_mo_g
         
         !> ------------
 
@@ -3355,15 +3473,24 @@ contains
                 litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
                 
-                bnf_mo(i,m,j)      = bnf_mo(i,m,j)      + bnfvegrow(i,m,j)
-                nitrif_mo(i,m,j)   = nitrif_mo(i,m,j)   + nitrifvegrow(i,m,j)
-
+                bnf_mo(i,m,j)          = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
+                nitrif_mo(i,m,j)       = nitrif_mo(i,m,j)      + nitrifvegrow(i,m,j)
+                no_nitdenit_mo(i,m,j)  = no_nitdenit_mo(i,m,j) + no_nitdenitvegrow(i,m,j)
+                n2o_nitdenit_mo(i,m,j) = n2o_nitdenit_mo(i,m,j)+ n2o_nitdenitvegrow(i,m,j)
+                n2_denit_mo(i,m,j)     = n2_denit_mo(i,m,j)    + n2_denitvegrow(i,m,j)
+                nvol_mo(i,m,j)         = nvol_mo(i,m,j)        + nvolvegrow(i,m,j)
+                nleach_mo(i,m,j)       = nleach_mo(i,m,j)      + nleachvegrow(i,m,j)
             end do !j
 
             bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnfrow(i,m)
             bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
             bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
             nitrif_mo_t(i,m)      = nitrif_mo_t(i,m)      + nitrifrow(i,m)
+	    no_nitdenit_mo_t(i,m) = no_nitdenit_mo_t(i,m) + no_nitdenitrow(i,m)
+            n2o_nitdenit_mo_t(i,m)= n2o_nitdenit_mo_t(i,m)+ n2o_nitdenitrow(i,m)
+            n2_denit_mo_t(i,m)    = n2_denit_mo_t(i,m)    + n2_denitrow(i,m)
+            nvol_mo_t(i,m)        = nvol_mo_t(i,m)        + nvolrow(i,m)
+            nleach_mo_t(i,m)      = nleach_mo_t(i,m)      + nleachrow(i,m)
             
             !> Also do the bare ground
             nep_mo(i,m,iccp1)     = nep_mo(i,m,iccp1)      + nepvegrow(i,m,iccp1)
@@ -3371,9 +3498,14 @@ contains
             hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1) + hetroresvegrow(i,m,iccp1)
             litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)   + litresvegrow(i,m,iccp1)
             soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) + soilcresvegrow(i,m,iccp1)
-            bnf_mo(i,m,iccp1)     = bnf_mo(i,m,iccp1)      + bnfvegrow(i,m,iccp1)
-            nitrif_mo(i,m,iccp1)  = nitrif_mo(i,m,iccp1)   + nitrifvegrow(i,m,iccp1)
-
+            bnf_mo(i,m,iccp1)         = bnf_mo(i,m,iccp1)         + bnfvegrow(i,m,iccp1)
+            nitrif_mo(i,m,iccp1)      = nitrif_mo(i,m,iccp1)      + nitrifvegrow(i,m,iccp1)
+            no_nitdenit_mo(i,m,iccp1) = no_nitdenit_mo(i,m,iccp1) + no_nitdenitvegrow(i,m,iccp1)
+            n2o_nitdenit_mo(i,m,iccp1)= n2o_nitdenit_mo(i,m,iccp1)+ n2o_nitdenitvegrow(i,m,iccp1)
+            n2_denit_mo(i,m,iccp1)    = n2_denit_mo(i,m,iccp1)    + n2_denitvegrow(i,m,iccp1)
+            nvol_mo(i,m,iccp1)        = nvol_mo(i,m,iccp1)        + nvolvegrow(i,m,iccp1)
+            nleach_mo(i,m,iccp1)      = nleach_mo(i,m,iccp1)      + nleachvegrow(i,m,iccp1)
+            
             !> Accumulate monthly outputs at the per tile level.
             luc_emc_mo_t(i,m)   = luc_emc_mo_t(i,m) + lucemcomrow(i,m)
             lucsocin_mo_t(i,m)  = lucsocin_mo_t(i,m)+ lucsocinrow(i,m)
@@ -3594,10 +3726,15 @@ contains
                     mterm_mo_g(i)        = mterm_mo_g(i)    + mterm_mo_t(i,m)*FAREROT(i,m)
                     litrfall_mo_g(i)     = litrfall_mo_g(i) + litrfall_mo_t(i,m)*FAREROT(i,m)
                     humiftrs_mo_g(i)     = humiftrs_mo_g(i) + humiftrs_mo_t(i,m)*FAREROT(i,m)
-                    bnf_mo_g(i)          = bnf_mo_g(i)        + bnf_mo_t(i,m)        *FAREROT(i,m)
-                    bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i)+ bnf_anthrop_mo_t(i,m)*FAREROT(i,m)
-                    bnf_natural_mo_g(i)  = bnf_natural_mo_g(i)+ bnf_natural_mo_t(i,m)*FAREROT(i,m)
-                    nitrif_mo_g(i)       = nitrif_mo_g(i)     + nitrif_mo_t(i,m)     *FAREROT(i,m)
+                    bnf_mo_g(i)          = bnf_mo_g(i)         + bnf_mo_t(i,m)        *FAREROT(i,m)
+                    bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i) + bnf_anthrop_mo_t(i,m)*FAREROT(i,m)
+                    bnf_natural_mo_g(i)  = bnf_natural_mo_g(i) + bnf_natural_mo_t(i,m)*FAREROT(i,m)
+                    nitrif_mo_g(i)       = nitrif_mo_g(i)      + nitrif_mo_t(i,m)     *FAREROT(i,m)
+                    no_nitdenit_mo_g(i)  = no_nitdenit_mo_g(i) + no_nitdenit_mo_t(i,m)*FAREROT(i,m)
+                    n2o_nitdenit_mo_g(i) = n2o_nitdenit_mo_g(i)+ n2o_nitdenit_mo_t(i,m)*FAREROT(i,m)
+                    n2_denit_mo_g(i)     = n2_denit_mo_g(i)    + n2_denit_mo_t(i,m)   *FAREROT(i,m)
+                    nvol_mo_g(i)         = nvol_mo_g(i)        + nvol_mo_t(i,m)       *FAREROT(i,m)
+                    nleach_mo_g(i)       = nleach_mo_g(i)      + nleach_mo_t(i,m)     *FAREROT(i,m)
                     
     900             continue
 
@@ -3647,7 +3784,12 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo_g',timeStamp,'nh4',[nh4_mass_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_mo_g',timeStamp,'no3',[no3_mass_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_mo_g',timeStamp,'nitrif',[nitrif_mo_g(i)])
-
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_mo_g',timeStamp,'no',[no_nitdenit_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_mo_g',timeStamp,'n2o',[n2o_nitdenit_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_mo_g',timeStamp,'n2',[n2_denit_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo_g',timeStamp,'nvol',[nvol_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo_g',timeStamp,'nleach',[nleach_mo_g(i)])
+                
                 do m=1,nmtest
                     sumfare = 0.0
                     do j=1,icc
@@ -3715,7 +3857,12 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo',timeStamp,'nh4',[nh4_mass_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_mo',timeStamp,'no3',[no3_mass_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_mo',timeStamp,'nitrif',[nitrif_mo(i,m,:)])
-
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_mo',timeStamp,'no',[no_nitdenit_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_mo',timeStamp,'n2o',[n2o_nitdenit_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_mo',timeStamp,'n2',[n2_denit_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo',timeStamp,'nvol',[nvol_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo',timeStamp,'nleach',[nleach_mo(i,m,:)])
+                        
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo' ,timeStamp,'fFire',[emit_co2_mo(i,m,:)])
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_mo' ,timeStamp,'burntFractionAll',[burnfrac_mo(i,m,:)])
@@ -3767,7 +3914,12 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo_t',timeStamp,'nh4',[nh4_mass_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_mo_t',timeStamp,'no3',[no3_mass_mo_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_mo_t',timeStamp,'nitrif',[nitrif_mo_t(i,:)])
-
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_mo_t',timeStamp,'no',[no_nitdenit_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_mo_t',timeStamp,'n2o',[n2o_nitdenit_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_mo_t',timeStamp,'n2',[n2_denit_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo_t',timeStamp,'nvol',[nvol_mo_t(i,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo_t',timeStamp,'nleach',[nleach_mo_t(i,:)])
+                        
                         if (dofire .or. lnduseon) then
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo_t' ,timeStamp,'fFire',[emit_co2_mo_t(i,:)])
                             call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_mo_t' ,timeStamp,'burntFractionAll',[burnfrac_mo_t(i,:)])
@@ -3878,7 +4030,12 @@ contains
         real, pointer, dimension(:,:,:) :: bnf_anthrop_yr
         real, pointer, dimension(:,:,:) :: bnf_natural_yr
         real, pointer, dimension(:,:,:) :: nitrif_yr
-        
+        real, pointer, dimension(:,:,:) :: no_nitdenit_yr
+	real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
+        real, pointer, dimension(:,:,:) :: n2_denit_yr
+        real, pointer, dimension(:,:,:) :: nvol_yr
+        real, pointer, dimension(:,:,:) :: nleach_yr
+ 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
         real, pointer, dimension(:,:) :: gleafmas_yr_t
         real, pointer, dimension(:,:) :: gleafmasns_yr_t
@@ -3943,6 +4100,11 @@ contains
         real, pointer, dimension(:,:) :: bnf_anthrop_yr_t
         real, pointer, dimension(:,:) :: bnf_natural_yr_t
         real, pointer, dimension(:,:) :: nitrif_yr_t
+        real, pointer, dimension(:,:) :: no_nitdenit_yr_t
+        real, pointer, dimension(:,:) :: n2o_nitdenit_yr_t
+        real, pointer, dimension(:,:) :: n2_denit_yr_t
+        real, pointer, dimension(:,:) :: nvol_yr_t
+        real, pointer, dimension(:,:) :: nleach_yr_t
         
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -4016,6 +4178,16 @@ contains
         real, pointer, dimension(:,:,:) :: bnfvegrow
         real, pointer, dimension(:,:)   :: nitrifrow
 	real, pointer, dimension(:,:,:) :: nitrifvegrow
+        real, pointer, dimension(:,:)   :: no_nitdenitrow
+        real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+        real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+        real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2_denitrow
+        real, pointer, dimension(:,:,:) :: n2_denitvegrow
+        real, pointer, dimension(:,:)   :: nvolrow
+        real, pointer, dimension(:,:,:) :: nvolvegrow
+        real, pointer, dimension(:,:)   :: nleachrow
+        real, pointer, dimension(:,:,:) :: nleachvegrow
         
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -4081,6 +4253,11 @@ contains
         real, pointer, dimension(:) :: bnf_anthrop_yr_g
         real, pointer, dimension(:) :: bnf_natural_yr_g
         real, pointer, dimension(:) :: nitrif_yr_g
+        real, pointer, dimension(:) :: no_nitdenit_yr_g
+        real, pointer, dimension(:) :: n2o_nitdenit_yr_g
+        real, pointer, dimension(:) :: n2_denit_yr_g
+        real, pointer, dimension(:) :: nvol_yr_g
+        real, pointer, dimension(:) :: nleach_yr_g
         
         ! local
         integer :: i,m,j,nt
@@ -4153,6 +4330,11 @@ contains
         bnf_anthrop_yr      =>ctem_yr%bnf_anthrop_yr
         bnf_natural_yr      =>ctem_yr%bnf_natural_yr
         nitrif_yr           =>ctem_yr%nitrif_yr
+        no_nitdenit_yr      =>ctem_yr%no_nitdenit_yr
+        n2o_nitdenit_yr     =>ctem_yr%n2o_nitdenit_yr
+        n2_denit_yr         =>ctem_yr%n2_denit_yr
+        nvol_yr             =>ctem_yr%nvol_yr
+        nleach_yr           =>ctem_yr%nleach_yr
         
         laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
         gleafmas_yr_t       =>ctem_tile_yr%gleafmas_yr_t
@@ -4218,6 +4400,11 @@ contains
         bnf_anthrop_yr_t    =>ctem_tile_yr%bnf_anthrop_yr_t
         bnf_natural_yr_t    =>ctem_tile_yr%bnf_natural_yr_t
         nitrif_yr_t         =>ctem_tile_yr%nitrif_yr_t
+        no_nitdenit_yr_t    =>ctem_tile_yr%no_nitdenit_yr_t
+        n2o_nitdenit_yr_t   =>ctem_tile_yr%n2o_nitdenit_yr_t
+        n2_denit_yr_t       =>ctem_tile_yr%n2_denit_yr_t
+        nvol_yr_t           =>ctem_tile_yr%nvol_yr_t
+        nleach_yr_t         =>ctem_tile_yr%nleach_yr_t
         
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
@@ -4291,6 +4478,16 @@ contains
         bnfvegrow         => vrot%bnfveg
         nitrifrow         => vrot%nitrif
         nitrifvegrow      => vrot%nitrifveg
+        no_nitdenitrow    => vrot%no_nitdenit
+        no_nitdenitvegrow => vrot%no_nitdenitveg
+        n2o_nitdenitrow   => vrot%n2o_nitdenit
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+        n2_denitrow       => vrot%n2_denit
+        n2_denitvegrow    => vrot%n2_denitveg
+        nvolrow           => vrot%nvol
+        nvolvegrow        => vrot%nvolveg
+        nleachrow         => vrot%nleach
+	nleachvegrow      => vrot%nleachveg
         
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
         gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
@@ -4356,6 +4553,11 @@ contains
         bnf_anthrop_yr_g    =>ctem_grd_yr%bnf_anthrop_yr_g
         bnf_natural_yr_g    =>ctem_grd_yr%bnf_natural_yr_g
         nitrif_yr_g         =>ctem_grd_yr%nitrif_yr_g
+        no_nitdenit_yr_g    =>ctem_grd_yr%no_nitdenit_yr_g
+        n2o_nitdenit_yr_g   =>ctem_grd_yr%n2o_nitdenit_yr_g
+        n2_denit_yr_g       =>ctem_grd_yr%n2_denit_yr_g
+        nvol_yr_g           =>ctem_grd_yr%nvol_yr_g
+        nleach_yr_g         =>ctem_grd_yr%nleach_yr_g
         
         !------------
 
@@ -4410,7 +4612,12 @@ contains
             bnf_anthrop_yr_t(i,m) = bnf_anthrop_yr_t(i,m) + bnf_anthroprow(i,m)
             bnf_natural_yr_t(i,m) = bnf_natural_yr_t(i,m) + bnf_naturalrow(i,m)
             nitrif_yr_t(i,m)      = nitrif_yr_t(i,m)      + nitrifrow(i,m)
-
+            no_nitdenit_yr_t(i,m) = no_nitdenit_yr_t(i,m) + no_nitdenitrow(i,m)
+            n2o_nitdenit_yr_t(i,m)= n2o_nitdenit_yr_t(i,m)+ n2o_nitdenitrow(i,m)
+            n2_denit_yr_t(i,m)    = n2_denit_yr_t(i,m)    + n2_denitrow(i,m)
+            nvol_yr_t(i,m)        = nvol_yr_t(i,m)        + nvolrow(i,m)
+            nleach_yr_t(i,m)      = nleach_yr_t(i,m)      + nleachrow(i,m)
+            
         !>   Also do the bare fraction amounts
         hetrores_yr(i,m,iccp1)= hetrores_yr(i,m,iccp1)+ hetroresvegrow(i,m,iccp1)
         litres_yr(i,m,iccp1)  = litres_yr(i,m,iccp1)  + litresvegrow(i,m,iccp1)
@@ -4603,10 +4810,15 @@ contains
                 ch4dyn2_yr_g(i)   = ch4dyn2_yr_g(i)  + ch4dyn2_yr_t(i,m)*FAREROT(i,m)
                 ch4soills_yr_g(i) = ch4soills_yr_g(i)+ ch4soills_yr_t(i,m)*FAREROT(i,m)
                 veghght_yr_g(i)   = veghght_yr_g(i)  + veghght_yr_t(i,m)*FAREROT(i,m)
-                bnf_yr_g(i)        = bnf_yr_g(i)        + bnf_yr_t(i,m)        *FAREROT(i,m)
-                bnf_anthrop_yr_g(i)= bnf_anthrop_yr_g(i)+ bnf_anthrop_yr_t(i,m)*FAREROT(i,m)
-                bnf_natural_yr_g(i)= bnf_natural_yr_g(i)+ bnf_natural_yr_t(i,m)*FAREROT(i,m)
-                nitrif_yr_g(i)     = nitrif_yr_g(i)     + nitrif_yr_t(i,m)     *FAREROT(i,m)
+                bnf_yr_g(i)         = bnf_yr_g(i)         + bnf_yr_t(i,m)        *FAREROT(i,m)
+                bnf_anthrop_yr_g(i) = bnf_anthrop_yr_g(i) + bnf_anthrop_yr_t(i,m)*FAREROT(i,m)
+                bnf_natural_yr_g(i) = bnf_natural_yr_g(i) + bnf_natural_yr_t(i,m)*FAREROT(i,m)
+                nitrif_yr_g(i)      = nitrif_yr_g(i)      + nitrif_yr_t(i,m)     *FAREROT(i,m)
+                no_nitdenit_yr_g(i) = no_nitdenit_yr_g(i) + no_nitdenit_yr_t(i,m)*FAREROT(i,m)
+                n2o_nitdenit_yr_g(i)= n2o_nitdenit_yr_g(i)+ n2o_nitdenit_yr_t(i,m)*FAREROT(i,m)
+                n2_denit_yr_g(i)    = n2_denit_yr_g(i)    + n2_denit_yr_t(i,m)   *FAREROT(i,m)
+                nvol_yr_g(i)        = nvol_yr_g(i)        + nvol_yr_t(i,m)       *FAREROT(i,m)
+                nleach_yr_g(i)      = nleach_yr_g(i)      + nleach_yr_t(i,m)     *FAREROT(i,m)
                 
     900         continue !m
 
@@ -4655,6 +4867,11 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr_g',timeStamp,'nh4',[nh4_mass_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_yr_g',timeStamp,'no3',[no3_mass_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr_g',timeStamp,'nitrif',[nitrif_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_yr_g',timeStamp,'no',[no_nitdenit_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_yr_g',timeStamp,'n2o',[n2o_nitdenit_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_yr_g',timeStamp,'n2',[n2_denit_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_yr_g',timeStamp,'nvol',[nvol_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr_g',timeStamp,'nleach',[nleach_yr_g(i)])
             
             do m=1,nmtest
                 sumfare = 0.0
@@ -4721,7 +4938,12 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr',timeStamp,'nh4',[nh4_mass_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_yr',timeStamp,'no3',[no3_mass_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr',timeStamp,'nitrif',[nitrif_yr(i,m,:)])
-
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_yr',timeStamp,'no',[no_nitdenit_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_yr',timeStamp,'n2o',[n2o_nitdenit_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_yr',timeStamp,'n2',[n2_denit_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_yr',timeStamp,'nvol',[nvol_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr',timeStamp,'nleach',[nleach_yr(i,m,:)])
+                    
                     if (dofire .or. lnduseon) then
 
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_yr' ,timeStamp,'fFire',[emit_co2_yr(i,m,:)])
@@ -4778,7 +5000,12 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr_t',timeStamp,'nh4',[nh4_mass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_yr_t',timeStamp,'no3',[no3_mass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr_t',timeStamp,'nitrif',[nitrif_yr_t(i,:)])
-
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_yr_t',timeStamp,'no',[no_nitdenit_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_nitdenit_yr_t',timeStamp,'n2o',[n2o_nitdenit_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_yr_t',timeStamp,'n2',[n2_denit_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_yr_t',timeStamp,'nvol',[nvol_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr_t',timeStamp,'nleach',[nleach_yr_t(i,:)])
+                    
                     if (dofire .or. lnduseon) then
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_yr_t' ,timeStamp,'fFire',[emit_co2_yr_t(i,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_yr_t' ,timeStamp,'burntFractionAll',[burnfrac_yr_t(i,:)])

@@ -57,7 +57,10 @@
      5      dmossrow, ipeatlandrow,pddrow,bnfrow,bnfvegrow,
      6      bnf_anthroprow, bnf_naturalrow, nh4_massrow,
      7      no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,
-c --
+     8      no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,
+     9      n2o_nitdenitvegrow, n2_denitrow, n2_denitvegrow,
+     +      nvolrow, nvolvegrow, nleachrow, nleachvegrow,
+c--
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
      v      ailcgat,     ailcggat,    cmasvegcgat,  slaicgat,
@@ -115,7 +118,10 @@ c --
      4      nppmossgat,peatdepgat,litrmsmossgat,Cmossmasgat,
      5      dmossgat,ipeatlandgat,pddgat, bnfgat, bnfveggat,
      6      bnf_anthropgat, bnf_naturalgat, nh4_massgat,
-     7      no3_massgat, nitrifgat, nitrifveggat, soilPHgat)
+     7      no3_massgat, nitrifgat, nitrifveggat, soilPHgat,
+     8      no_nitdenitgat, no_nitdenitveggat, n2o_nitdenitgat,
+     9      n2o_nitdenitveggat, n2_denitgat, n2_denitveggat,
+     +      nvolgat, nvolveggat, nleachgat, nleachveggat)
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -387,13 +393,23 @@ c--- Nitrogen related variables
       real     bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
      1         bnf_naturalgat(ilg), nh4_massgat(ilg,iccp1),
      2         no3_massgat(ilg,iccp1), nitrifgat(ilg),
-     +         nitrifveggat(ilg,iccp1),
-     +         soilPHgat(ilg),
+     +         nitrifveggat(ilg,iccp1),no_nitdenitgat(ilg),
+     +         no_nitdenitveggat(ilg,iccp1), n2o_nitdenitgat(ilg),
+     +         n2o_nitdenitveggat(ilg,iccp1), n2_denitgat(ilg),
+     +         n2_denitveggat(ilg,iccp1), soilPHgat(ilg),
+     +         nvolgat(ilg), nvolveggat(ilg,iccp1),
+     +         nleachgat(ilg), nleachveggat(ilg,iccp1), 
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), 
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), 
      5         nh4_massrow(nlat,nmos,iccp1),
      6         no3_massrow(nlat,nmos,iccp1), nitrifrow(nlat,nmos),
-     7         nitrifvegrow(nlat,nmos,iccp1), soilPHrow(nlat,nmos) 
+     7         nitrifvegrow(nlat,nmos,iccp1), soilPHrow(nlat,nmos),
+     8         no_nitdenitrow(nlat,nmos),nvolrow(nlat,nmos),
+     9         no_nitdenitvegrow(nlat,nmos,iccp1),
+     +         n2o_nitdenitrow(nlat,nmos),nvolvegrow(nlat,nmos,iccp1),
+     +         n2o_nitdenitvegrow(nlat,nmos,iccp1),
+     +         n2_denitrow(nlat,nmos), n2_denitvegrow(nlat,nmos,iccp1),
+     +         nleachrow(nlat,nmos), nleachvegrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
@@ -458,11 +474,16 @@ c----------------------------------------------------------------------
           dry_season_lengthrow(ilmos(k),jlmos(k)) =
      1                           dry_season_lengthgat(k)
 
-          bnfrow(ilmos(k),jlmos(k))        = bnfgat(k)
-          bnf_anthroprow(ilmos(k),jlmos(k))= bnf_anthropgat(k)
-          bnf_naturalrow(ilmos(k),jlmos(k))= bnf_naturalgat(k)
-          soilPHrow(ilmos(k),jlmos(k))     = soilPHgat(k)
-          nitrifrow(ilmos(k),jlmos(k))     = nitrifgat(k)
+          bnfrow(ilmos(k),jlmos(k))         = bnfgat(k)
+          bnf_anthroprow(ilmos(k),jlmos(k)) = bnf_anthropgat(k)
+          bnf_naturalrow(ilmos(k),jlmos(k)) = bnf_naturalgat(k)
+          soilPHrow(ilmos(k),jlmos(k))      = soilPHgat(k)
+          nitrifrow(ilmos(k),jlmos(k))      = nitrifgat(k)
+          no_nitdenitrow(ilmos(k),jlmos(k)) = no_nitdenitgat(k)
+          n2o_nitdenitrow(ilmos(k),jlmos(k))= n2o_nitdenitgat(k)
+          n2_denitrow(ilmos(k),jlmos(k))    = n2_denitgat(k)
+          nvolrow(ilmos(k),jlmos(k))        = nvolgat(k)
+          nleachrow(ilmos(k),jlmos(k))      = nleachgat(k)
 c
 100   continue
 c
@@ -578,6 +599,11 @@ c
           nh4_massrow(ilmos(k),jlmos(k),l)    = nh4_massgat(k,l)
           no3_massrow(ilmos(k),jlmos(k),l)    = no3_massgat(k,l)
           nitrifvegrow(ilmos(k),jlmos(k),l)   = nitrifveggat(k,l)
+        no_nitdenitvegrow(ilmos(k),jlmos(k),l)= no_nitdenitveggat(k,l)
+        n2o_nitdenitvegrow(ilmos(k),jlmos(k),l)= n2o_nitdenitveggat(k,l)
+          n2_denitvegrow(ilmos(k),jlmos(k),l) = n2_denitveggat(k,l)
+          nvolvegrow(ilmos(k),jlmos(k),l)     = nvolveggat(k,l)
+          nleachvegrow(ilmos(k),jlmos(k),l)     = nleachveggat(k,l)
           
 102   continue
 c

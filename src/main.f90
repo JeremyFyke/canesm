@@ -1132,6 +1132,7 @@ contains
         real, pointer, dimension(:,:)   :: cfluxcgrow
         real, pointer, dimension(:,:)   :: cfluxcsrow
         real, pointer, dimension(:,:)   :: CFLUX_GArow
+!        real, pointer, dimension(:,:)   :: ROFBrow
         real, pointer, dimension(:,:)   :: dstcemls3row
         real, pointer, dimension(:,:,:) :: anvegrow
         real, pointer, dimension(:,:,:) :: rmlvegrow
@@ -1153,6 +1154,16 @@ contains
         real, pointer, dimension(:,:)   :: bnf_naturalrow
         real, pointer, dimension(:,:,:) :: nitrifvegrow
         real, pointer, dimension(:,:)   :: nitrifrow
+        real, pointer, dimension(:,:)   :: no_nitdenitrow
+        real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+      	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+        real, pointer, dimension(:,:)   :: n2_denitrow
+        real, pointer, dimension(:,:,:) :: n2_denitvegrow
+        real, pointer, dimension(:,:)   :: nvolrow
+        real, pointer, dimension(:,:,:) :: nvolvegrow
+        real, pointer, dimension(:,:)   :: nleachrow
+        real, pointer, dimension(:,:,:) :: nleachvegrow
         
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1329,6 +1340,7 @@ contains
         real, pointer, dimension(:)   :: cfluxcggat
         real, pointer, dimension(:)   :: cfluxcsgat
         real, pointer, dimension(:)   :: CFLUX_GAgat
+!!!        real, pointer, dimension(:)   :: ROFBGAT
         real, pointer, dimension(:)   :: dstcemls3gat
         real, pointer, dimension(:,:) :: anveggat
         real, pointer, dimension(:,:) :: rmlveggat
@@ -1350,6 +1362,16 @@ contains
         real, pointer, dimension(:)   :: bnf_naturalgat
         real, pointer, dimension(:,:) :: nitrifveggat
         real, pointer, dimension(:)   :: nitrifgat
+        real, pointer, dimension(:)   :: no_nitdenitgat
+	real, pointer, dimension(:,:) :: no_nitdenitveggat
+        real, pointer, dimension(:)   :: n2o_nitdenitgat
+	real, pointer, dimension(:,:) :: n2o_nitdenitveggat
+        real, pointer, dimension(:)   :: n2_denitgat
+        real, pointer, dimension(:,:) :: n2_denitveggat
+        real, pointer, dimension(:)   :: nvolgat
+        real, pointer, dimension(:,:) :: nvolveggat
+        real, pointer, dimension(:)   :: nleachgat
+        real, pointer, dimension(:,:) :: nleachveggat
         
         real, pointer, dimension(:) :: tcurm
         real, pointer, dimension(:) :: srpcuryr
@@ -1435,6 +1457,7 @@ contains
         real, pointer, dimension(:,:) :: rmlcgvga_t
         real, pointer, dimension(:)   :: CFLUX_GAacc_t
         real, pointer, dimension(:)   :: USTARBS_GAacc_t
+        real, pointer, dimension(:)   :: ROFBacc_t
         
         !     -----------------------
         !     Grid-averaged variables (denoted with an ending of "_g")
@@ -2449,6 +2472,7 @@ contains
         cfluxcgrow        => vrot%cfluxcg
         cfluxcsrow        => vrot%cfluxcs
         CFLUX_GArow       => vrot%CFLUX_GA
+!        ROFBrow           => vrot%ROFB
         dstcemls3row      => vrot%dstcemls3
         anvegrow          => vrot%anveg
         rmlvegrow         => vrot%rmlveg
@@ -2483,6 +2507,16 @@ contains
         bnfvegrow         => vrot%bnfveg
         nitrifrow         => vrot%nitrif
         nitrifvegrow      => vrot%nitrifveg
+        no_nitdenitrow    => vrot%no_nitdenit
+        no_nitdenitvegrow => vrot%no_nitdenitveg
+        n2o_nitdenitrow   => vrot%n2o_nitdenit
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+        n2_denitrow       => vrot%n2_denit
+        n2_denitvegrow    => vrot%n2_denitveg
+        nvolrow           => vrot%nvol
+        nvolvegrow        => vrot%nvolveg
+        nleachrow         => vrot%nleach
+        nleachvegrow      => vrot%nleachveg
         
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
@@ -2669,6 +2703,7 @@ contains
         cfluxcsgat        => vgat%cfluxcs
         CFLUX_GAgat       => vgat%CFLUX_GA
         USTARBS_GA        => vgat%USTARBS_GA
+        ROFBGAT           => vgat%ROFB
         dstcemls3gat      => vgat%dstcemls3
         anveggat          => vgat%anveg
         rmlveggat         => vgat%rmlveg
@@ -2727,8 +2762,18 @@ contains
         bnf_anthropgat    => vgat%bnf_anthrop
         bnf_naturalgat    => vgat%bnf_natural
         bnfveggat         => vgat%bnfveg
-        nitrifgat          => vgat%nitrif
-        nitrifveggat       => vgat%nitrifveg
+        nitrifgat         => vgat%nitrif
+        nitrifveggat      => vgat%nitrifveg
+        no_nitdenitgat    => vgat%no_nitdenit
+        no_nitdenitveggat => vgat%no_nitdenitveg
+        n2o_nitdenitgat   => vgat%n2o_nitdenit
+	n2o_nitdenitveggat=> vgat%n2o_nitdenitveg
+        n2_denitgat       => vgat%n2_denit
+        n2_denitveggat    => vgat%n2_denitveg
+        nvolgat           => vgat%nvol
+        nvolveggat        => vgat%nvolveg
+        nleachgat         => vgat%nleach
+        nleachveggat      => vgat%nleachveg
         
         ! grid-averaged (CLASS vars)
 
@@ -2836,6 +2881,7 @@ contains
         gppmossac_t       => ctem_tile%gppmossac_t
         CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
         USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+        ROFBacc_t         => ctem_tile%ROFBacc_t
         
         !    =================================================================================
 
@@ -3273,6 +3319,9 @@ contains
                     ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
                     bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,      &
                     nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,       &
+                    no_nitdenitgat, no_nitdenitveggat, n2o_nitdenitgat,      &
+                    n2o_nitdenitveggat, n2_denitgat, n2_denitveggat,         &
+                    nvolgat, nvolveggat, nleachgat, nleachveggat,            &
         !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3281,7 +3330,7 @@ contains
                     co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,      &
                     co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,      &
                     cfluxcsrow,                                              & 
-                    ancsvegrow,   ancgvegrow,      &
+                    ancsvegrow,   ancgvegrow,                                &
                     rmlcsvegrow,                                             &
                     rmlcgvegrow, canresrow,   SDEPROT,      ch4concrow,      &
                     SANDROT,     CLAYROT,     ORGMROT,                       &
@@ -3328,7 +3377,10 @@ contains
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
                     bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,      &
-                    nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow)
+                    nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow,       &
+                    no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,      &
+                    n2o_nitdenitvegrow, n2_denitrow, n2_denitvegrow, nvolrow,&
+                    nvolvegrow, nleachrow, nleachvegrow)
             !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
@@ -3455,7 +3507,7 @@ contains
                     IWF,    ILG,    1,      NML,    N,&
                     JLAT,   ICAN,   IGND,   IGND+1, IGND+2,&
                     NLANDCS,NLANDGS,NLANDC, NLANDG, NLANDI )
- 
+
             !========================================================================
 
             !> CLASSZ completes the energy and water balance checks for the current time step
@@ -3500,7 +3552,7 @@ contains
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
                         &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,   &
-                        &       USTARBS_GAacc_t, nfertilgat, ndepositgat,               & 
+                        &       USTARBS_GAacc_t, nfertilgat, ndepositgat, ROFBacc_t,    & 
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &
@@ -3555,7 +3607,10 @@ contains
                         &       THFCGAT,       THLWGAT,       thliqacc_t,   thiceacc_t, &
                         &       nppmossgat,    armossgat,     peatdepgat,   bnfgat,     &
                         &       bnf_anthropgat, bnf_naturalgat, bnfveggat, nh4_massgat, &
-                        &       no3_massgat, nitrifgat, nitrifveggat)
+                        &       no3_massgat, nitrifgat, nitrifveggat, no_nitdenitgat,   &
+                        &       no_nitdenitveggat, n2o_nitdenitgat, n2o_nitdenitveggat, &
+                        &       n2_denitgat, n2_denitveggat, nvolgat, nvolveggat,       &
+                        &       nleachgat, nleachveggat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3736,6 +3791,9 @@ contains
                 &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
                 &       bnf_anthroprow, bnf_naturalrow, nh4_massrow,           &
                 &       no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,       &
+                &       no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,    &
+                &       n2o_nitdenitvegrow, n2_denitrow, n2_denitvegrow,       &
+                &       nvolrow, nvolvegrow, nleachrow, nleachvegrow,          &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3793,7 +3851,10 @@ contains
                 &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
                 &       ipeatlandgat,pddgat, bnfgat, bnfveggat, bnf_anthropgat,&
                 &       bnf_naturalgat, nh4_massgat, no3_massgat, nitrifgat,   &
-                &       nitrifveggat, soilPHgat) 
+                &       nitrifveggat, soilPHgat, no_nitdenitgat,               &
+                &       no_nitdenitveggat, n2o_nitdenitgat, n2o_nitdenitveggat,&
+                &       n2_denitgat, n2_denitveggat, nvolgat, nvolveggat,      &
+                &       nleachgat, nleachveggat) 
 
             if(ncount.eq.nday) then
 

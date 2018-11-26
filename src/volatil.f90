@@ -17,16 +17,17 @@
 
 
 
-subroutine volatilnh3(il1, il2, tbar, CFLUX_GA, USTARBS_GA, soilPH, &
+subroutine volatilnh3(il1, il2, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, &
                 !--- input variables above this line
-                      nh4_mass)
+                      nh4_mass, &
                 !--- variables updated above this line 
-!
+                      nvolveg, nvol)
+                !--- output variables above this line!
 !-------------------------------------------------
 ! 27 Aug 2018: A. Asaadi   
 
 
-use ctem_params, only : ilg, ignd, icc, pftlist, iccp1, nh3atm, nvol_coeff
+use ctem_params, only : ilg, ignd, icc, pftlist, iccp1, nh3atm, nvol_coeff, ntolerance
 
 implicit none
 
@@ -39,24 +40,36 @@ implicit none
 integer,intent(in)   :: il1              !<il1=1
 integer,intent(in)   :: il2              !<il2=ilg (no. of grid cells in latitude circle)
 real,dimension(ilg,ignd)  :: tbar        !<soil temperature, k
+real,dimension(ilg,icc)   :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
 real,dimension(ilg)       :: soilPH      !<soil PH at its first 4.5 cm layer, should be multiplied by 0.1
 real,dimension(ilg)       :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real,dimension(ilg)       :: USTARBS_GA  !<friction velocity \f$[m s^{-1} ]\f$ 
 
-!----- variables updated
-real,dimension(ilg,iccp1),intent(inout)  :: nh4_mass    !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
+!----- outputs/variables updated
+real,dimension(ilg,iccp1),intent(inout) :: nh4_mass  !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(out)   :: nvolveg   !<nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
+real,dimension(ilg),intent(out)         :: nvol      !<grid avg. nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
 
 !----- local variables 
-real,dimension(ilg,iccp1)  :: nh3l   !<concentration of NH3 at the soil surface (\f$g N m^{-3}\f$)
-real,dimension(ilg,iccp1)  :: chi    !<concentration of NH3 at the soil/plant-air interface (\f$g N m^{-3}\f$)
-real,dimension(ilg,iccp1)  :: nvol   !<nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
-real,dimension(ilg)        :: rb     !<resistance of the laminar boundary layer (\f$sm^-1\f$)
-real,dimension(ilg)        :: ra     !<aerodynamic resistance of the turbulent boundary layer (\f$sm^-1\f$)
+real,dimension(ilg,iccp1)  :: nh3l        !<concentration of NH3 at the soil surface (\f$g N m^{-3}\f$)
+real,dimension(ilg,iccp1)  :: chi         !<concentration of NH3 at the soil/plant-air interface (\f$g N m^{-3}\f$)
+real,dimension(ilg)        :: rb          !<resistance of the laminar boundary layer (\f$sm^-1\f$)
+real,dimension(ilg)        :: ra          !<aerodynamic resistance of the turbulent boundary layer (\f$sm^-1\f$)
+real,dimension(ilg)        :: barefrac    !<bare fraction of grid cell
+real,dimension(ilg,iccp1)  :: nh4_mass_in !<incoming ammonium (NH4+) pool before getting updated (\f$g N/m^2\f$)
 integer i,j
 
 !-----
-nvol(:,:)= 0.0
+do 80 i = il1, il2
+   barefrac(i)= 1.0
+   nvol(i)    = 0.0
+ do 90 j= 1, iccp1
+     nvolveg(i,j)    = 0.0
+     nh4_mass_in(i,j)= 0.0
+90 continue
+80 continue
 
+     
 do 100 j= 1, iccp1
    do 110 i = il1, il2
       rb(i)= 6.2*USTARBS_GA(i)**(-0.67)
@@ -65,25 +78,43 @@ do 100 j= 1, iccp1
       chi(i,j)  = nh3l(i,j)*10.**((1477.7/tbar(i,1))-1.69)      
       
       if (ra(i)+rb(i).gt.0.0) then
-         nvol(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
-         nvol(i,j) = max(nvol(i,j),0.)
+         nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
+         nvolveg(i,j) = max(nvolveg(i,j),0.)
       else
-         nvol(i,j) = 0.0
+         nvolveg(i,j) = 0.0
       endif
-         
-!-----Updating ammonium pool
-      nh4_mass(i,j) = nh4_mass(i,j) - nvol(i,j)
+
+      !-----Updating ammonium pool
+      nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
+      nh4_mass(i,j)   = nh4_mass(i,j) - nvolveg(i,j)
       
-!     write(*,*)'nvol, nh4mass, %nvol/nh4mass= ',nvol(i,j),nh4_mass(i,j),100.*nvol(i,j)/nh4_mass(i,j)
+!     write(*,*)'nvolveg, nh4mass, %nvolveg/nh4mass= ',nvolveg(i,j),nh4_mass(i,j),100.*nvolveg(i,j)/nh4_mass(i,j)
 
       if (nh4_mass(i,j) .lt. 0.0) then
           write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
           write(*,*)'nh4_mass = ',nh4_mass(i,j)
           call xit ('volatil',-100)
       endif
+
+      !---checking the mass conservation
+      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)-nvolveg(i,j)).gt.ntolerance) then
+           write(*,*)'imbalance in ammonium pool within the volatilization &
+                      subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+      endif
+      
      
 110 continue
 100 continue
 
-   
+
+!--- grid avg. volatilization
+do 120 i = il1, il2
+    do 130 j= 1, icc
+       nvol(i)    = nvol(i) + nvolveg(i,j)*fcancmx(i,j)
+       barefrac(i)= barefrac(i)- fcancmx(i,j)
+130 continue
+       nvol(i)= nvol(i) + nvolveg(i,iccp1)*barefrac(i)
+120 continue
+
+      
 end

@@ -36,7 +36,7 @@ c
 c     27  May 2003  - this subroutine checks if the various c fluxes
 c     V. Arora        between the different pools balance properly to
 c                     make sure that conservation of mass is achieved
-c                     with in a specified tolerance.
+c                     within a specified tolerance.
 c
       use ctem_params,        only : tolrance, icc, ilg, deltat,iccp1
 c

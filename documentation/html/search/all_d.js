@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['n_5fprocesses',['n_processes',['../n__processes_8f90.html#a26ed4561809b328a2df8099eab702551',1,'n_processes.f90']]],
+  ['n_5fprocesses',['n_processes',['../n__processes_8f90.html#ab189363208df5c0cd1e6f30046f4992b',1,'n_processes.f90']]],
   ['n_5fprocesses_2ef90',['n_processes.f90',['../n__processes_8f90.html',1,'']]],
   ['nbp',['nbp',['../structctem__statevars_1_1veg__rot.html#aa30c8da63cfcbd31b3ab76f43983e7e9',1,'ctem_statevars::veg_rot::nbp()'],['../structctem__statevars_1_1veg__gat.html#a1f1b1b1b3cdc359416b8c6b0fe021a5b',1,'ctem_statevars::veg_gat::nbp()']]],
   ['nbpveg',['nbpveg',['../structctem__statevars_1_1veg__rot.html#a9dedd91b3c3052ae9bbba7d9e4e609f2',1,'ctem_statevars::veg_rot::nbpveg()'],['../structctem__statevars_1_1veg__gat.html#aeea0970f5288e4b7bfced83715d5b8e5',1,'ctem_statevars::veg_gat::nbpveg()']]],
@@ -36,8 +36,9 @@ var searchData=
   ['nfertil',['nfertil',['../structctem__statevars_1_1veg__rot.html#ae592b636d1e2937aacea2344e46da194',1,'ctem_statevars::veg_rot::nfertil()'],['../structctem__statevars_1_1veg__gat.html#a0927ff59942afba3c4e6ba83cbea9976',1,'ctem_statevars::veg_gat::nfertil()']]],
   ['nh4_5fmass',['nh4_mass',['../structctem__statevars_1_1veg__rot.html#a85681ba6e6f9e84269d0800f1b4e37c9',1,'ctem_statevars::veg_rot::nh4_mass()'],['../structctem__statevars_1_1veg__gat.html#acc2d4f5fc246b5fffc2a568a29c402db',1,'ctem_statevars::veg_gat::nh4_mass()']]],
   ['nitrif',['nitrif',['../structctem__statevars_1_1veg__rot.html#a74f80c5e6e53c22b7522a48f51121c81',1,'ctem_statevars::veg_rot::nitrif()'],['../structctem__statevars_1_1veg__gat.html#adaf02fde6292a28ab0bf7d61afc64431',1,'ctem_statevars::veg_gat::nitrif()']]],
-  ['nitrific',['nitrific',['../nitrification_8f90.html#a9a7201bcee3152d9f1eff7e8b5e10c1f',1,'nitrification.f90']]],
+  ['nitrific',['nitrific',['../nitrification_8f90.html#a88c3eaec583a13880ee30ec1ce1738f7',1,'nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor,THFC, fcancmx, delzw, sort, isand, ipeatland,:&#160;nitrification.f90'],['../nitrification__ali__old_8f90.html#ad9ad435e1dbc10cfa2dce38af62a7452',1,'nitrific(il1, il2, zbotw, tbar, thliqg, THFC, fcancmx,fc, fcs, fg, fgs, fracarbg, fracarbgs,fracarbcg, fracarbcs,:&#160;nitrification_ali_old.f90']]],
   ['nitrification_2ef90',['nitrification.f90',['../nitrification_8f90.html',1,'']]],
+  ['nitrification_5fali_5fold_2ef90',['nitrification_ali_old.f90',['../nitrification__ali__old_8f90.html',1,'']]],
   ['nitrifveg',['nitrifveg',['../structctem__statevars_1_1veg__rot.html#adf036e0aa21d943758db8d3a6cb15b73',1,'ctem_statevars::veg_rot::nitrifveg()'],['../structctem__statevars_1_1veg__gat.html#abe6ff08a1bee74d3efee3009ad41e92b',1,'ctem_statevars::veg_gat::nitrifveg()']]],
   ['nlat',['nlat',['../namespacectem__params.html#a1ec48278b053d539920e6226a28bd5de',1,'ctem_params']]],
   ['nmon',['nmon',['../namespacectem__params.html#a7d9aa770be284cd553a5356105ce73fb',1,'ctem_params']]],

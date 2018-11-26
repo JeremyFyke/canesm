@@ -471,14 +471,14 @@ Functions/Subroutines</h2></td></tr>
 <p>In the 150 loop the heat fluxes between the ice layers are calculated for the optional multiple-layer configuration, in which the standard third layer, normally with a thickness of 3.75 m, can be subdivided into smaller layers and extended to a greater depth if desired. (The heat fluxes at the ice surface, and between the first and second and the second and third layers, were already calculated in the CLASST subroutines.) The remaining fluxes are calculated by using a simple linearization of the soil temperature profile. The expression for the ground heat flux at a depth z, G(z), which depends on the thermal conductivity <img class="formulaInl" alt="$\lambda(z)$" src="form_813.png"/> and the temperature gradient, is written as:</p>
 <p><img class="formulaInl" alt="$G(z) = \lambda(z) dT(z)/dz$" src="form_814.png"/></p>
 <p>The linearized form is thus:</p>
-<p><img class="formulaInl" alt="$G_j = 2 \lambda_i (T_{j-1} – T_j) / (\Delta z_{j-1} + \Delta z_j)$" src="form_1659.png"/></p>
+<p><img class="formulaInl" alt="$G_j = 2 \lambda_i (T_{j-1} – T_j) / (\Delta z_{j-1} + \Delta z_j)$" src="form_1703.png"/></p>
 <p>where <img class="formulaInl" alt="$G_j$" src="form_816.png"/> is the heat flux at the top of layer j, <img class="formulaInl" alt="$T_j$" src="form_817.png"/> and <img class="formulaInl" alt="$\Delta z_j$" src="form_818.png"/> refer to the temperature and thickness of the layer, and <img class="formulaInl" alt="$\lambda_i$" src="form_819.png"/> is the thermal conductivity of ice.</p>
 <p>In the 200 loop a value is assigned to the temperature at the bottom of the ice profile, TBOT, and the temperatures for the first three ice layers are stepped ahead. If the standard three-layer configuration is being used, TBOT is obtained by making use of the assumption (see documentation for subroutine TNPREP) that the variation of temperature T with depth z within each soil layer can be modelled using a quadratic equation:</p>
 <p><img class="formulaInl" alt="$T(z) = 1/2 a z^2 + b z +c$" src="form_820.png"/></p>
 <p>It can be shown that the temperature at the bottom of a given soil layer, <img class="formulaInl" alt="$T(\Delta z)$" src="form_821.png"/>, is related to the temperature at the top of the layer T(0) and the heat fluxes at the top and bottom of the layer, G(0) and <img class="formulaInl" alt="$G(\Delta z)$" src="form_822.png"/>, as follows:</p>
 <p><img class="formulaInl" alt="$T(\Delta z) = T(0) - (\Delta z/ 2 \lambda_i)[G(0) + G(\Delta z)]$" src="form_823.png"/></p>
 <p>Making use of the continuity requirement that the heat flux and temperature at the bottom of a given layer must be equal to the heat flux and temperature at the top of the layer beneath it, an expression for the temperature at the bottom of the third ice layer can be obtained as a function of the temperature at the surface and the fluxes between the ice layers:</p>
-<p><img class="formulaInl" alt="$T(\Delta z_3) = T(0) – {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$" src="form_1660.png"/></p>
+<p><img class="formulaInl" alt="$T(\Delta z_3) = T(0) – {G(\Delta z_2) [\Delta z_3 + \Delta z_2] + G(\Delta z_1) [\Delta z_2 + \Delta z_1] + G(0) \Delta z_{21}} / 2 \lambda_i$" src="form_1704.png"/></p>
 <p>The surface temperature T(0) is obtained by integrating the equation for T(z) to obtain an expression for the average layer temperature <img class="formulaInl" alt="$T_{av}(\Delta z)$" src="form_825.png"/>, and then inverting this to solve for T(0):</p>
 <p><img class="formulaInl" alt="$T(0) = T_{av}(\Delta z_1) + (\Delta z_1/ 3\lambda_i) [G(0) + 1/2 G(\Delta z_1)]$" src="form_826.png"/></p>
 <p>The third layer temperature is then updated using the geothermal flux GGEO. If the optional multiple- layer configuration is used, TBOT is simply set to the temperature of the lowest layer. In either the standard or the multiple-layer case, the first three layer temperatures are updated using the heat fluxes at the surface, between the first and second layers and between the second and third layers, which were determined in the CLASST subroutines. Finally, the latter fluxes are assigned to the appropriate levels in the diagnostic GFLUX vector.</p>
@@ -499,7 +499,7 @@ Functions/Subroutines</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="ICEBAL_8f.html">ICEBAL.f</a></li>
-    <li class="footer">Generated on Thu Oct 11 2018 12:51:36 for CLASSIC by
+    <li class="footer">Generated on Tue Oct 30 2018 13:03:51 for CLASSIC by
     <a href="http://www.doxygen.org/index.html">
     <img class="footer" src="doxygen.png" alt="doxygen"/></a> 1.8.9.1 </li>
   </ul>

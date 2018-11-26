@@ -26,7 +26,7 @@
      &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
      &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,     &
-     &                     USTARBS_GA, nfertil,  ndeposit,              &
+     &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,       &
 !
 !    -------------- inputs used by ctem are above this line ----------
 !
@@ -78,7 +78,10 @@
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep,  bnf,         &
      &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass,   &
-     &                    no3_mass, nitrif, nitrifveg)
+     &                    no3_mass, nitrif, nitrifveg, no_nitdenit,     &
+     &                    no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg,&
+     &                    n2_denit, n2_denitveg, nvol, nvolveg, nleach, &
+     &                    nleachveg)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM) 
@@ -154,7 +157,7 @@ use landuse_change,     only : luc
 use competition_scheme, only : bioclim, existence, competition
 use disturbance_scheme, only : disturb
 use heterotrophic_respiration, only : hetresg, hetresv
-use peatlands_mod, only : hetres_peat,peatDayEnd
+use peatlands_mod,      only : hetres_peat,peatDayEnd
 
 implicit none
 
@@ -231,6 +234,7 @@ real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
 real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$ 
+real, dimension(ilg), intent(in)      :: ROFB           !<Base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
 !
 !--------------- updates
 !
@@ -288,6 +292,10 @@ real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green le
 
 real, dimension(ilg,iccp1), intent(inout) :: nh4_mass     !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
 real, dimension(ilg,iccp1), intent(inout) :: no3_mass     !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+real,dimension(ilg)                       :: nh4_mass_g   !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$) 
+real,dimension(ilg)                       :: no3_mass_g   !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
+
+
 
 real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
@@ -436,6 +444,16 @@ real, dimension(ilg),intent(out)       :: bnf            !<grid avg. biological 
 real, dimension(ilg,iccp1),intent(out) :: bnfveg         !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
 real, dimension(ilg,iccp1),intent(out) :: nitrifveg      !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real, dimension(ilg),intent(out)       :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real, dimension(ilg),intent(out)       :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground 
+real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg    !< N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + baregroun
+real,dimension(ilg,iccp1),intent(out)  :: nvolveg        !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$) 
+real,dimension(ilg),intent(out)        :: nvol           !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -2153,9 +2171,12 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, THFC, THLW, fcancmx, &
-                    delzw, sort, ipeatland, CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, &
-                    bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass, nitrif, nitrifveg)
+   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, &
+                    daylngth, lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB,&
+                    CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop,    &
+                    bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g,      &
+                    nvol, nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nitdenit,     &
+                    no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit, n2_denitveg)
    
 endif
 

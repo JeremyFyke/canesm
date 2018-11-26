@@ -53,8 +53,9 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:,:) :: ancgvgac_t
     real, pointer, dimension(:,:) :: rmlcsvga_t
     real, pointer, dimension(:,:) :: rmlcgvga_t
-    real, pointer, dimension(:)   :: CFLUX_GAacc_t   !< Daily accu. aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
-    real, pointer, dimension(:)   :: USTARBS_GAacc_t !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$ 
+    real, pointer, dimension(:)   :: CFLUX_GAacc_t   !< Daily accu. aerodynamic conductance (\f$[m day^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+    real, pointer, dimension(:)   :: USTARBS_GAacc_t !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    real, pointer, dimension(:)   :: ROFBacc_t       !< Daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
     integer, pointer, dimension(:) :: ipeatlandgat
 
     integer :: i,j
@@ -96,6 +97,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
     vvaccgat_t        => ctem_tile%vvaccgat_t
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
     
     do i=1,nml
 
@@ -124,6 +126,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
         taaccgat_t(i)   = taaccgat_t(i)/real(nday)
         CFLUX_GAacc_t(i)  = CFLUX_GAacc_t(i)/real(nday)
         USTARBS_GAacc_t(i)= USTARBS_GAacc_t(i)/real(nday)
+        ROFBacc_t(i)      = ROFBacc_t(i)/real(nday)
         
         do 831 j=1,ignd
             tbaraccgat_t(i,j)= tbaraccgat_t(i,j)/real(nday)
@@ -198,8 +201,9 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:) :: FDLGAT    !<Downwelling longwave radiation at bottom of atmosphere (i.e. incident on modelled land surface elements \f$[W m^{-2} ]\f$
     real, pointer, dimension(:) :: PREGAT    !<Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
     real, pointer, dimension(:) :: FSNOGAT   !<Diagnosed fractional snow coverage [ ]
-    real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m s^{-1} ]\f$)
-    real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$    
+    real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m day^{-1} ]\f$)
+    real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
     real, pointer, dimension(:) :: TCANO     !<
     real, pointer, dimension(:) :: TCANS     !<
     real, pointer, dimension(:) :: TAGAT     !<Air temperature at reference height [K]
@@ -262,8 +266,9 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:,:)  :: ancgvgac_t
     real, pointer, dimension(:,:)  :: rmlcsvga_t
     real, pointer, dimension(:,:)  :: rmlcgvga_t
-    real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m s^{-1} ]\f$
+    real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m day^{-1} ]\f$
+    real, pointer, dimension(:)    :: ROFBacc_t       !< daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
     integer, pointer, dimension(:) :: ipeatlandgat
 
 
@@ -310,6 +315,7 @@ subroutine accumulateForCTEM(nml)
     rmlgmoss          => vgat%rmlgmoss
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
     FC      => class_gat%FC
     FG      => class_gat%FG
     FCS     => class_gat%FCS
@@ -344,6 +350,7 @@ subroutine accumulateForCTEM(nml)
     THLQGAT => class_gat%THLQGAT
     CFLUX_GAgat	  => vgat%CFLUX_GA
     USTARBS_GA    => vgat%USTARBS_GA
+    ROFBGAT       => vgat%ROFB
     ancsveggat    => vgat%ancsveg
     ancgveggat    => vgat%ancgveg
     rmlcsveggat   => vgat%rmlcsveg
@@ -368,6 +375,8 @@ subroutine accumulateForCTEM(nml)
         uvaccgat_t(i)   = uvaccgat_t(i)+ ulgat(i)
         CFLUX_GAacc_t(i)  = CFLUX_GAacc_t(i)  + CFLUX_GAgat(i)
         USTARBS_GAacc_t(i)= USTARBS_GAacc_t(i)+ USTARBS_GA(i)
+        ROFBacc_t(i)    = ROFBacc_t(i) + ROFBGAT(i)
+
         if (FSSROW(I) .gt. 0.) then
             altotacc_gat(i) = altotacc_gat(i) + (FSSROW(I)-&
                 &             (FSGVGAT(I)+FSGSGAT(I)+FSGGGAT(I)))&
@@ -440,6 +449,7 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:)     :: fsnowacc_t
     real, pointer, dimension(:)     :: CFLUX_GAacc_t
     real, pointer, dimension(:)     :: USTARBS_GAacc_t
+    real, pointer, dimension(:)     :: ROFBacc_t
     real, pointer, dimension(:)     :: tcansacc_t
     real, pointer, dimension(:)     :: taaccgat_t
     real, pointer, dimension(:,:)   :: ancsvgac_t
@@ -516,6 +526,7 @@ subroutine ctemInit(nltest,nmtest)
     fsnowacc_t        => ctem_tile%fsnowacc_t
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
     tcansacc_t        => ctem_tile%tcansacc_t
     taaccgat_t        => ctem_tile%taaccgat_t
     ancsvgac_t        => ctem_tile%ancsvgac_t
@@ -591,8 +602,9 @@ subroutine ctemInit(nltest,nmtest)
     co2i2cgrow(:,:,:) =0.0
     slairow(:,:,:)    =0.0     !if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:)     =0.0     !daily accu. fraction of snow
-    CFLUX_GAacc_t(:)  =0.0     !daily accu. boundary layer aerodynamic conductance \f$[m s^{-1} ]\f$
-    USTARBS_GAacc_t(:)=0.0     !daily accu. friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
+    CFLUX_GAacc_t(:)  =0.0     !daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    USTARBS_GAacc_t(:)=0.0     !daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    ROFBacc_t(:)      =0.0     !daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$      
     tcansacc_t(:)     =0.0     !daily accu. canopy temp. over snow
     taaccgat_t(:)     =0.0
     ancsvgac_t(:,:)   =0.0     !daily accu. net photosyn. for canopy over snow subarea

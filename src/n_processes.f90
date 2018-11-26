@@ -7,11 +7,13 @@
 
 
 subroutine n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, & 
-                       THFC, THLW, fcancmx, delzw, sort, ipeatland, CFLUX_GA, USTARBS_GA, soilPH,                &
+                       THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, soilPH,          &
                        nfertil, ndeposit,                                                                        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
-                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass,no3_mass,nitrif,nitrifveg)
+                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,  &
+                       nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit, &
+                       n2o_nitdenitveg, n2_denit, n2_denitveg)
 !-------------------- outputs above this line 
 !
 !----------------------------------------------------------------------
@@ -19,7 +21,7 @@ subroutine n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, 
 
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, pi
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, pi, fertstd, fertend
 
 !use ctem_statevars, only : c_switch
 
@@ -48,7 +50,7 @@ integer,dimension(ilg,icc),intent(in)  :: lfstatus    !<integer indicating leaf 
                                                       !<2 - normal growth, when npp is allocated to leaves, stem, and root
                                                       !<3 - fall for dcd trees/harvest for crops, when allocation to leaves is zero.
                                                       !<4 - no leaves
-real,dimension(ilg)         :: radj         !<latitude in radians
+real,dimension(ilg),intent(in) :: radj      !<latitude in radians
 real,dimension(ilg),intent(in) :: daylngth  !<day length as a function of latitude 
 real,dimension(ilg,ignd)     :: tbar        !<soil temperature, k
 real,dimension(ilg,ignd)     :: thliq       !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
@@ -64,140 +66,204 @@ real,dimension(ilg),intent(in)         :: nfertil     !<nitrogen fertilizer \f$(
 real,dimension(ilg),intent(in)         :: ndeposit    !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 real,dimension(ilg)                    :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real,dimension(ilg)                    :: USTARBS_GA  !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
-!real,dimension(ilg,icc),intent(in)     :: fcan        !<fractional coverage of ctem's 9 pfts
+real, dimension(ilg)                   :: ROFB        !<Base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
 integer,dimension(icc),intent(in)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real,dimension(ilg,ignd),intent(in)    :: delzw       !<thicknesses of the soil layers
 
 !----- outputs
-real,dimension(ilg),intent(out)        :: bnf_anthrop !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
-real,dimension(ilg),intent(out)        :: bnf_natural !<grid avg. natural biological nitrogen fixation (\f$g N/m2 day\f$)
-real,dimension(ilg),intent(out)        :: bnf         !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$) 
-real,dimension(ilg,iccp1),intent(out)  :: bnfveg      !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nh4_mass    !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$) 
-real,dimension(ilg,iccp1),intent(out)  :: no3_mass    !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nitrifveg   !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: nitrif      !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+
+real,dimension(ilg),intent(out)        :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
+real,dimension(ilg),intent(out)        :: bnf_natural    !<grid avg. natural biological nitrogen fixation (\f$g N/m2 day\f$)
+real,dimension(ilg),intent(out)        :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$) 
+real,dimension(ilg,iccp1),intent(out)  :: bnfveg         !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nh4_mass       !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$) 
+real,dimension(ilg,iccp1),intent(out)  :: no3_mass       !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,dimension(ilg),intent(out)        :: nh4_mass_g     !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
+real,dimension(ilg),intent(out)        :: no3_mass_g     !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nitrifveg      !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss from denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg    !<N2 loss from denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg,iccp1),intent(out)  :: nvolveg        !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nvol           !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+
 
 !----- variables updated
 
 !----- local variables
-integer,dimension(ilg) :: start_fert_day !<start day of applying fertilizer
-integer,dimension(ilg) :: end_fert_day   !<end day of applying fertilizer
-real,dimension(ilg)    :: nh4_mass_g     !<grid average NH4 pool, used only for checking in/out-fluxes of N to/from the pool.
-real,dimension(ilg)    :: no3_mass_g     !<grid average NO3 pool, used only for checking in/out-fluxes of N to/from the pool.
-real,dimension(ilg)    :: barefrac       !<bare fraction of each grid cell
-real,dimension(ilg)    :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
-real,dimension(ilg)    :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: pnh4_mass_g    !<previous grid average NH4 pool coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pno3_mass_g    !<previous grid average NO3 pool coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: barefrac       !<bare fraction of each grid cell
+real,dimension(ilg)       :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: solctempavg    !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
+real,dimension(ilg,iccp1) :: pno3_mass      !<previous nitrate pool before being updated (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: pnh4_mass      !<previous ammonium pool before being updated (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: denitveg       !<total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg)       :: denit          !<grid avg. total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: appl_fert      !<applied nitrogen fertilizer \f$(g N /m^2 cropland day\f$
+real,dimension(ilg)       :: appl_fert_g    !<grid avg. applied nitrogen fertilizer \f$(g N /m^2 day\f$
 
 
 !***************************************************************************************************************
-barefrac(:)   = 1.0
-nh4_mass_g(:) = 0.0
-no3_mass_g(:) = 0.0
+do 80 i= il1, il2
+   barefrac(i)   = 1.0
+   nh4_mass_g(i) = 0.0
+   no3_mass_g(i) = 0.0
+   pnh4_mass_g(i)= 0.0
+   pno3_mass_g(i)= 0.0
+   appl_fert_g(i)= 0.0
+   do 90 j= 1, iccp1
+      appl_fert(i,j)= 0.0
+90 continue
+80 continue
 
-!--- Biological Nitrogen Fixation (BNF)
 
-call bnfix(il1,  il2,  thliq,  zbotw, tbar, isand, iday, iyear, &
-           THFC, THLW, fcancmx, bnf,   bnf_anthrop, bnf_natural, &
-           bnfveg)
+!!Store Nitrogen pools to check the conservation of mass within balnit.f90,
+!!knowing initial sizes of all pools and final sizes at the end of this subroutine.
+!
+do 100 j = 1, iccp1
+    do 110 i = il1, il2
+       pno3_mass(i,j) = no3_mass(i,j)  !<nitrate mass before being updated
+       pnh4_mass(i,j) = nh4_mass(i,j)  !<ammonium mass before being updated
+110 continue
+100 continue
 
- 
-
-!---Updating nh4_mass for BNF, Fertilizer, and Deposition
-
-do 10 j = 1, icc
-   do 20 i = il1, il2
-    pftkind = pftlist(j)
-    !---BNF
-     nh4_mass(i,j) = nh4_mass(i,j) + bnfveg(i,j) 
-     
-    !---Fertilizer 
-     start_fert_day(i)= 80
-     end_fert_day(i)  = 265
-     
-     !Non-tropical: fertilizer will be applied during spring and autumn equinoxes for > 30 degrees N/S
-     if ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. radj(i).gt.pi/6. .and. &
-                     iday.ge.start_fert_day(i) .and. iday.lt.end_fert_day(i)) then !Northern hemisphere
-      
-       nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/abs(end_fert_day(i)-start_fert_day(i))
-
-     elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. radj(i).lt.-pi/6. .and. &
-                     (iday.ge.end_fert_day(i) .or. iday.lt.start_fert_day(i))) then !Southern hemisphere
+!--- Calculate and store grid average of the initial pools
        
-       nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/abs(end_fert_day(i)-start_fert_day(i))
+do 120 i = il1, il2
+    do 130 j = 1, icc
+       pnh4_mass_g(i) = pnh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
+       pno3_mass_g(i) = pno3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
+       barefrac(i)   = barefrac(i)-fcancmx(i,j)
+130 continue
+       pnh4_mass_g(i) = pnh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
+       pno3_mass_g(i) = pno3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
+       
+120 continue
 
-     !for tropics: fertilizer is applied all year round
-     elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. abs(radj(i)).le. pi/6.) then
+
+!--- Biological Nitrogen Fixation (BNF) influx into nh4_mass pool
+
+     call bnfix(il1,  il2, thliq,  zbotw, tbar, isand, delzw, iday, iyear, &
+                sort, THFC, THLW, fcancmx, nh4_mass, bnf, bnf_anthrop,      &
+                bnf_natural, bnfveg)
+
  
-        nh4_mass(i,j) = nh4_mass(i,j) + nfertil(i)/365.
- 
-     endif
+!--- Fertilizer influx to nh4_mass pool as well as nitrogen deposition influx
+!--- into nh4_mass and no3_mass pools
 
-    !---Deposition
-     nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
-     no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
-     
-    !---just to test the outflux from nh4_mass
-!    nh4_mass(i,j)=nh4_mass(i,j) - nh4_mass(i,j)*(1/1000.)
+     do 140 j = 1, icc
+        do 150 i = il1, il2
+         pftkind = pftlist(j)
+!
+         !---Fertilizer
+!         
+         !Non-tropical: fertilizer will be applied during spring and autumn equinoxes for > 30 degrees N/S
+!            if (fcancmx(i,j).gt.0.0) then         
+               !Northern hemisphere
+               if (pftkind == 'CropC3  ' .and. radj(i).gt.pi/6. .and. &
+                       iday.ge.fertstd .and. iday.lt.fertend) then
+                  appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
+                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
+               elseif (pftkind == 'CropC4  ' .and. radj(i).gt.pi/6. .and. &
+                       iday.ge.fertstd .and. iday.lt.fertend) then
+                  appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
+                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
-20 continue
-10 continue
+               !Southern hemisphere
+               elseif (pftkind == 'CropC3  ' .and. radj(i).lt.-pi/6. .and. &
+        	       (iday.ge.fertend .or. iday.lt.fertstd)) then
+                  appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
+                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
-!--- Do the bare ground as well as grid averaged pools
-!pftkind = 'bare    '
-do 30 i = il1, il2
-   nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + bnfveg(i,iccp1) + 0.5*ndeposit(i)/365.
-   no3_mass(i,iccp1) = no3_mass(i,iccp1) + 0.5*ndeposit(i)/365.
-   
-   do 40 j = 1, icc
-      nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
-      no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
-      barefrac(i)   = barefrac(i)-fcancmx(i,j)
-40 continue
-    nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
-    no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
-    
+               elseif (pftkind == 'CropC4  ' .and. radj(i).lt.-pi/6. .and. &
+                       (iday.ge.fertend .or. iday.lt.fertstd)) then
+                  appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
+                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
-!write(*,*)'iday, nh4_mass_g, nfertil= ',iday,nh4_mass_g(i),(nh4_mass(i,6)*fcancmx(i,6)+nh4_mass(i,7)*fcancmx(i,7))         !to check fertilizer influx
-!write(*,*)'iday, nh4_mass_g, bnf/ndeposit= ',iday,nh4_mass_g(i),sum(nh4_mass(i,1:9)*fcancmx(i,1:9))+nh4_mass(i,10)*barefrac(i) !to check bnf/deposition influx
-!write(*,*)'iday, nh4_mass_g= ',iday,nh4_mass_g(i)
+          !Tropical: fertilizer is applied all year round
+               elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. abs(radj(i)).le. pi/6.) then
+                  appl_fert(i,j)= nfertil(i)/365. 
+                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
-!write(*,*)'iday, no3_mass_g, ndeposit= ',iday,no3_mass_g(i),sum(no3_mass(i,1:9)*fcancmx(i,1:9))+no3_mass(i,10)*barefrac(i) !to check deposition influx
-    
-30  continue
+               endif
+!            endif !for fcancmx
 
+         appl_fert_g(i)= appl_fert_g(i) + appl_fert(i,j)*fcancmx(i,j)        !grid avg. daily applied fertilizer
+               
+         !---Deposition
 
+             nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
+             no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
+
+150     continue
+140  continue
+
+!--- do the bare ground, too
+     do 160 i = il1, il2
+         nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + 0.5*ndeposit(i)/365.
+         no3_mass(i,iccp1) = no3_mass(i,iccp1) + 0.5*ndeposit(i)/365.
+160  continue
 
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
-call volatilnh3(il1,  il2, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass)
-    
-!write(*,*)'in n_processes, CFLUX_GA= ',CFLUX_GA(:)
 
+     call volatilnh3(il1, il2, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass, nvolveg, nvol)
+    
 
 !--- Nitrification
-call nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, THFC, fcancmx, delzw, sort, &
-              isand, ipeatland, nh4_mass, no3_mass, nitrif, nitrifveg, no_nit, n2o_nit)
 
-
-!do  i = il1, il2
-!    write(*,*) 'in n_processes: no_nit,n2o_nit,nitrif= ',no_nit(i),n2o_nit(i),nitrif(i)
-!enddo
-
+     call nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, THFC, fcancmx, delzw, sort, &
+                   isand, ipeatland, nh4_mass, no3_mass, solctempavg, nitrif, nitrifveg,   &
+                   no_nit, no_nitveg, n2o_nit, n2o_nitveg)
 
 
 !--- Denitrification
+     
+     call denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg, &
+                     no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_nitdenit,         &
+                     no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg,  n2_denit, n2_denitveg, &
+                     denitveg, denit)
+
+!--- Leaching
+
+     call leaching(il1, il2, fcancmx, ROFB, no3_mass, nleachveg, nleach)
 
 
 
 
 
+     
+!--- Calculate grid averaged pools                                                                                                           
+     do 170 i = il1, il2
+       do 180 j = 1, icc
+          nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
+          no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
+180    continue
+       nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
+       no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
+170  continue
 
 
-!if (iday.eq.365) then
-! write(*,*)'in n_processes.f90---------------------'
-! write(*,*) iyear, ndeposit(:)
-!endif
+     
+
+!>--- At this stage we have all required N fluxes and updated sizes of all pools.
+!Now we call the balnit subroutine to make sure that N in leaves, stem, root,
+!litter, soil organic nitrogen, ammonium, and nitrate pools balances within
+!a certain tolerance.
+
+     call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass, nh4_mass_g, &
+                 pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, nleachveg, nleach, nvolveg, nvol, nitrifveg,   &
+                 nitrif, denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit)
 
 
 end
