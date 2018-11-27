@@ -10,6 +10,16 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# derive year_start and month_start
+start_list=(${start_time//:/ })
+start_year=${start_list[0]:-1}
+start_month=${start_list[1]:-1}
+
+# derive year_stop and month_stop
+stop_list=(${stop_time//:/ })
+stop_year=${stop_list[0]:-1}
+stop_month=${stop_list[1]:-12}
+
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_time[0]:-1}
