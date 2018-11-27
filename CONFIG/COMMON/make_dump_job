@@ -275,6 +275,11 @@ else
   DELDIAG=''
 fi
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-dump-job-string-${range} canesm.cfg make_dump_job_${runid}
+[ $? -ne 0 ] && exit 1
+
 # Job description
 JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG"
 echo JOBDESC=$JOBDESC
@@ -285,3 +290,4 @@ fout="${runid}_${range}_dump_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
+

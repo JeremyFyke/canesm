@@ -22,8 +22,18 @@ fi
 # Source the setup file. This should be configured by setup-canesm
 . REPLACEMENT_PATH_TO_SOURCE
 
-# Source canesm.cfg which includes options that may alter compile options
-. canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# config file
+canesm_cfg_file=canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+
+# Source the config file
+. ${canesm_cfg_file}
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid compile canesm.cfg compile_${runid}
+[ $? -ne 0 ] && exit 1
 
 # Determine float1 value
 eval `grep "^ *float1=" $MODEL_JOB | head -1`
@@ -44,16 +54,16 @@ fi
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
 
 echo "Compiling CanDIAG..."
-compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
+compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
 echo "Compiling CanDIAG - DONE!"
 
 # 2. Compile CanAM (with saving executable)
 echo "Compiling CanAM..."
-compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
+compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
 
 # 3. Compile CanCPL (with saving executable)
 echo "Compiling CanCPL..."
-compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
+compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
 
 # 4. Compile CanNEMO (with saving executable)
 echo "Compiling CanNEMO..."
@@ -62,6 +72,7 @@ nemo_opts=''
 [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys"
 compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $nemo_opts $CCRNSRC \
     > .compile-canesm-cannemo-$$.log 2>&1 &
+
 
 wait
 
@@ -74,3 +85,4 @@ ln -s $CCRNSRC/build/nemo          build_nemo
 echo "Compiling ALL - DONE!"
 
 echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
+

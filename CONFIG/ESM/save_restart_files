@@ -43,6 +43,11 @@ if [ -z "$MODEL_JOB" ]; then
   exit 1
 fi
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
+[ $? -ne 0 ] && exit 1
+
 DATAPATH_DB1=$DATAPATH_DB
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
@@ -114,3 +119,4 @@ cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
+
