@@ -36,6 +36,7 @@ cpp1   ---- Use new snow albedo paramterization (defined) or CLASS 3.6 parameter
 
 cpp1   ---- Use PAM aerosol model.
 #undef pla
+#undef pam
 #if defined pla
 cpp1   ---- Use aerosol and cloud droplet forcing data set.
 #undef pfrc
@@ -223,4 +224,3 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 
 cpp1   ---- Set the use of relaxation/nudging
 #undef relax
-

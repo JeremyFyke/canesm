@@ -10,6 +10,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# derive year_rtdiag_start and month_rtdiag_start
+start_rtdiag_time=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_time[0]:-1}
+month_rtdiag_start=${start_rtdiag_time[1]:-1}
+
 # Change any or all of the following as required
 
 # start and stop control the length of this job string
@@ -20,61 +25,6 @@ canesm_cfg_file=canesm.cfg
 # With the year only format, start month will be 1 and stop month will be 12
 start=2003
 stop=2003
-
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=`echo $start $stop | awk '{printf "%d",($2-$1+1)*12}'`
-
-# months for GCM and restart files
-if [ $months_run -eq 1 ] ; then
-  months_gs="+1,2,3,4,5,6,7,8,9,10,11,12"
-  months_rs="+1,2,3,4,5,6,7,8,9,10,11,12"
-elif [ $months_run -eq 2 ] ; then
-  months_gs="+1,3,5,7,9,11"
-  months_rs="+2,4,6,8,10,12"
-elif [ $months_run -eq 3 ] ; then
-  months_gs="+1,4,7,10"
-  months_rs="+3,6,9,12"
-elif [ $months_run -eq 4 ] ; then
-  months_gs="+1,5,9"
-  months_rs="+4,8,12"
-elif [ $months_run -eq 6 ] ; then
-  months_gs="+1,7"
-  months_rs="+6,12"
-elif [ $months_run -eq 12 ] ; then
-  months_gs="+1"
-  months_rs="+12"
-fi
-if [ $months_inv -eq 1 ] ; then
-  months_ab="+1,2,3,4,5,6,7,8,9,10,11,12"
-elif [ $months_inv -eq 2 ] ; then
-  months_ab="+2,4,6,8,10,12"
-elif [ $months_inv -eq 3 ] ; then
-  months_ab="+3,6,9,12"
-elif [ $months_inv -eq 4 ] ; then
-  months_ab="+4,8,12"
-elif [ $months_inv -eq 6 ] ; then
-  months_ab="+6,12"
-elif [ $months_inv -eq 12 ] ; then
-  months_ab="+12"
-fi
-
-# Months for which to execute NEMO RTD
-nemo_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
-
-# frequency for GCMPAK
-months_pack="-${months_run}m"
-
-# months=1 would normally be used here ...but it can be reset if required for special cases
-months=1
-months_gcm=$months_run # keep months_run value as months_gcm (needed for gcmpak.dk)
-months_run=1 # reset months_run to 1
-
-#==========================================================================================
-# Variables coming in from ${canesm_cfg_file}, modified here
-#==========================================================================================
-
-xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
-xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+12/g;s/+months_gs/+12/g;s/+months_ab/+12/g"`
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -173,8 +123,8 @@ process_date_param(){
     bail "Invalid ${pnam}=${pval} ...month=$pmon is out of range. $msg_comm"
 
   # Format local year and month values
-  printf -v pyear "%3.3d" $pyear
-  printf -v pmon  "%2.2d" $pmon
+  pyear=`echo $pyear | awk '{printf "%d",$1}'`
+  pmon=`echo $pmon | awk '{printf "%02d",$1}'`
 
   # Define global variables ${pnam}_year, ${pnam}_mon and ${pnam}_time for use elsewhere
   eval ${pnam}_year=$pyear
@@ -187,6 +137,67 @@ process_date_param(){
 #=#=# END preamble
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
+# Create variables start_year, start_mon and start_time using info in start
+# start should be processed before stop so that resonable defaults can be used for stop
+process_date_param start
+echo start_year=$start_year start_mon=$start_mon
+
+# Create variables stop_year, stop_mon and stop_time using info in stop
+process_date_param stop
+echo stop_year=$stop_year stop_mon=$stop_mon
+
+# The chunk_size in months (must correspond to an integer number of years)
+if [ $start_mon -eq 1 ] ; then
+  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1+1)*12}'`
+else
+  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1)*12}'`
+fi
+echo chunk_size=$chunk_size
+
+# months for GCM and restart files
+last_month=`expr $start_mon + 11` # last month in a year
+end_month=`expr $start_mon + $months_run - 1` # last month in $months_run chunk
+inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
+months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+
+echo months_run=$months_run
+echo months_gs=$months_gs
+echo months_rs=$months_rs
+echo months_ab=$months_ab
+
+# Year of the restart files for the first year
+if [ $start_mon -eq 1 ] ;then
+  start_year_rs=`expr $start_year - 1`
+  start_mon_rs=12
+else
+  start_year_rs=$start_year
+  start_mon_rs=`echo $start_mon | awk '{printf "%02d",$1-1}'`
+fi
+echo start_year_rs=$start_year_rs start_mon_rs=$start_mon_rs
+
+# Months for which to execute NEMO RTD
+nemo_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
+
+# Months for which to execute Coupler RTD
+coupler_rtd_mons=`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
+
+# frequency for GCMPAK
+months_pack="-${months_run}m"
+
+# months=1 would normally be used here ...but it can be reset if required for special cases
+months=1
+months_gcm=$months_run # keep months_run value as months_gcm (needed for gcmpak.dk)
+months_run=1 # reset months_run to 1
+
+#==========================================================================================
+# Variables coming in from ${canesm_cfg_file}, modified here
+#==========================================================================================
+
+xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
+xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
 # Verify that uxxx contains a reasonable value
@@ -197,16 +208,6 @@ case $ch2 in
   a|m|c|r|d|f) ;; # These are valid
   *) bail "Invalid prefix found in uxxx = $uxxx" ;;
 esac
-
-# Create variables start_year, start_mon and start_time using info in start
-# start should be processed before stop so that resonable defaults can be used for stop
-process_date_param start
-
-# Create variables stop_year, stop_mon and stop_time using info in stop
-process_date_param stop
-
-# Year of the restart files for the first year
-start_year_m1=`expr $start_year - 1`
 
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
@@ -224,6 +225,7 @@ cat >> $jobdefs << end_jobdefs
   crawork=${runid}_${diagjob_sfx}
   delt=$delt
   year_rtdiag_start=$year_rtdiag_start
+  month_rtdiag_start=$month_rtdiag_start
   float1=$float1
   nemo_jpnij=$nemo_jpnij
 
@@ -238,10 +240,10 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_stop_year=$stop_year
   xc2ppp_stop_month=$stop_mon
 
-  xc2ppp1st_start_year=$start_year_m1
-  xc2ppp1st_start_month=$start_mon
-  xc2ppp1st_stop_year=$start_year_m1
-  xc2ppp1st_stop_month=$stop_mon
+  xc2ppp1st_start_year=$start_year_rs
+  xc2ppp1st_start_month=$start_mon_rs
+  xc2ppp1st_stop_year=$start_year_rs
+  xc2ppp1st_stop_month=$start_mon_rs
 
   # The prefix used during creation of the list of file names that are to be transferred
   xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
@@ -282,18 +284,20 @@ cat >> $jobdefs << end_jobdefs
   canesm_nemo_rbld_save_hist=1
 
   # In the first year, rebuild only the nemors
-  canesm_nemo_rbld1st_year=$start_year_m1
   canesm_nemo_rbld1st_save_hist=0
 
   nemo_rbld_hist_file_suffix_list="$nemo_rbld_hist_file_suffix_list"
   nemo_rbld_hist_file_freq_list="$nemo_rbld_hist_file_freq_list"
 
-  # RTD executables
+  # NEMO RTD executables
   nemo_physical_rtd_exe=$nemo_physical_rtd_exe
   nemo_ice_rtd_exe=$nemo_ice_rtd_exe
-  coupler_rtd_exe=$coupler_rtd_exe
   nemo_carbon_rtd_exe=$nemo_carbon_rtd_exe
-  nemo_rtd_mons=$nemo_rtd_mons
+  nemo_rtd_mons="$nemo_rtd_mons"
+
+  # Coupler RTD executables
+  coupler_rtd_exe=$coupler_rtd_exe
+  coupler_rtd_mons="$coupler_rtd_mons"
 
   # nemoval diag settings
   with_nemoval_diag=$with_nemoval_diag
@@ -352,23 +356,21 @@ cat >> $jobdefs << end_jobdefs
 end_jobdefs
 
 # Define the name of the file to contain the output job string
-printf -v date1 "%3.3dm%2.2d" ${start_time[0]:-1} ${start_time[1]:-1}
-printf -v date2 "%3.3dm%2.2d" ${stop_time[0]:-1} ${stop_time[1]:-12}
+date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
+date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
 if [[ ${#start_time[@]} -gt 2 ]]; then
   [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
 fi
 if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
-range="${date1}_${date2}"
-fout="${runid}_${range}_diag_job"
 
 # Define job descriptions for components of the job string
 
 # Copy history files from the back end to sitestore
 # and save them on ppp1 or ppp2 (whichever machine runs this string)
 if [ $with_gethist -eq 1 ]; then
-  if [ $start -eq $year_rtdiag_start ] ; then
+  if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # transfer additional restart files before the very 1st year
     # (controlled by xc2ppp1st_* variables)
     GETHIST='xc2ppp1st:n xc2ppp:n'
@@ -409,7 +411,7 @@ else
 fi
 
 if [ $with_rbld_nemo -eq 1 ]; then
-  if [ $start -eq $year_rtdiag_start ] ; then
+  if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # Rebuild additional restart files before the very 1st year
     # (controlled by canesm_nemo_rbld1st_* variables)
     RBLD_NEMO="canesm_nemo_rbld1st:n canesm_nemo_rbld:${months_pack}"
@@ -460,10 +462,13 @@ fi
 strict_check $flgs $runid create-diag-job-string-${range} canesm.cfg make_diag_job_${runid}
 [ $? -ne 0 ] && exit 1
 
-# Create the complete job string
+# Job description
 JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
+# Create the complete job string
+range="${date1}_${date2}"
+fout="${runid}_${range}_diag_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
