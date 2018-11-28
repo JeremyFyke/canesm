@@ -68,7 +68,7 @@ information on the system and its rationale see the Notes section below, the [RE
 
     Lauch a test run from scratch using the modified code. To do this use your CanESM5 super repo commit obtained at the end of step 4 
     (you can use `git log` to look though recent commits, or look in the gitlab history to determine which commit you want to test).
-    Follow the instructions in [README-Running-CanESM-VCS.md](README-Running-CanESM-VCS.md). 
+    Follow the instructions in [README-Running-CanESM-VCS.md](Running_README.md). 
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
