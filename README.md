@@ -36,7 +36,7 @@ This CanESM5 repository is referred to as the *super-repo*. There are six direct
  
 The first five directories (CanAM, CanDIAG, CanCPL, CanNEMO and CCCma_tools) are git *submodules*. That means each of these directories is an independent git repository,
 and is tracked by git in the super-repo. The code in each submodule and the super-repo must be treated as separate repositories, as described in the development instructions below. 
-The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a verion of the 
+The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a version of the 
 ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 ## Running and modifying CanESM from Version Control
