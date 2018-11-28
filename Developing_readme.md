@@ -1,18 +1,13 @@
 # Developing CanESM from Version Control
 
 ## Latest Updates
-Last updated: NCS, 2017/12/15
+Last updated: NCS, 2018/11/28
 
-New:
-
-- git scripting is introduced to make interacting with the super repo easier. There is no longer any need to
-  interact with the submodules.
 
 ## Introduction
 This document describes the basic steps required to modify CanESM5/CanAM source code using Version Control. For more
 information on the system and its rationale see [README.md](README.md) and 
-[Guidelines](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf). Feel free to provide feedback on the
-guidelines and rules. 
+[Guidelines](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf). 
 
 The version control system is based on git. If you know nothing about git you should educate yourself first. 
 These resources may help:
@@ -25,7 +20,6 @@ These resources may help:
 Specifically, you should be comfortable with the git definitions of: "commit", "SHA1", "branch", "checked out", "staging", "commiting",
 and "submodules".
 
-NB: This document will be updated as the system is modified.
 
 ## Ground rules
 
@@ -121,6 +115,7 @@ There are conceptual changes in moving from the old system to version control. S
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
+       
 6. **Push changes back to gitlab** 
 
 
@@ -150,8 +145,8 @@ you can use `git smerge` to help. For example, if I want to add the latest devel
     git sfetch                                     # Fetches latest updates from gitlab, for all submodules.
     git smerge origin/develop_canesm fancy-test    # merges origin/develop_canesm into fancy-test, across all submodules.
     
-At this point I would have to resolve any merge conflicts that arose. Then, I could do steps 4-6 above to complete the merge,
-and push my updated branch back to gitlab.
+At this point you have to resolve any merge conflicts that arose. Then, do steps 4-6 above to complete the merge,
+and push the updated branch back to gitlab, and test the final result straight off gitlab.
 
 
 
