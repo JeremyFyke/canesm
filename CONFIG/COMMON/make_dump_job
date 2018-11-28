@@ -271,7 +271,7 @@ fi
 
 # Dump diagnostic files to tape
 if [ $with_dump_diag -eq 1 ]; then
-  DUMPDIAG='canesm_dump_diag:${chunk_size}m'
+  DUMPDIAG="canesm_dump_diag:${chunk_size}m"
 else
   DUMPDIAG=''
 fi
