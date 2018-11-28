@@ -1,9 +1,12 @@
 # CanESM: The Canadian Earth System Model
 
-*Developed at the Canadian Centre for Climate Modelling and Analysis*
+CanESM is a fully coupled Earth System Model, developed at the *[Canadian Centre for Climate Modelling and Analysis](https://ec.gc.ca/ccmac-cccma/)*, 
+Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC).
 
-This respository includes all the source code, utilities and scripts required to compile and run CanESM5 and to do diagnostics (excluding 3rd party dependencies such as NetCDF).
-The *official* version of the code is on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), which includes 
+This respository includes all the source code, utilities and scripts used to compile and run CanESM5 and to do diagnostics on ECCCs High Performance Computers
+(see disclaimer regarding usage below; excludes 3rd party dependencies such as NetCDF).
+
+The version of the code on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), includes 
 [issue tracking](https://gitlab.science.gc.ca/CanESM/CanESM5/issues) and a [wiki](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/home). This is only available from within 
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
 
