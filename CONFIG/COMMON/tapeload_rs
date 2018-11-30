@@ -18,8 +18,8 @@ fi
 strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
 [ $? -ne 0 ] && exit 1 
 
-runid_in=rc1-pictrl-midyr   # Source runid, with data on tape, to be used as rs
-date_in=4499_m12            # Source run date     
+runid_in=rc3-pictrl   # Source runid, with data on tape, to be used as rs
+date_in=5001_m12            # Source run date     
 
 runid_out=mtest-029         # Runid of you run  
 date_out=4499_m12           # your run restart date
