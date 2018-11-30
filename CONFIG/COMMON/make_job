@@ -10,6 +10,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
+[ $? -ne 0 ] && exit 1
+
 # derive year_start and month_start
 start_list=(${start_time//:/ })
 start_year=${start_list[0]:-1}
@@ -57,3 +62,4 @@ cat ${canesm_cfg_file} | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]
 
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
+

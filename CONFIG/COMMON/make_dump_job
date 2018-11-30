@@ -10,6 +10,21 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# derive year_start and month_start
+start_list=(${start_time//:/ })
+start_year=${start_list[0]:-1}
+start_month=${start_list[1]:-1}
+
+# derive year_stop and month_stop
+stop_list=(${stop_time//:/ })
+stop_year=${stop_list[0]:-1}
+stop_month=${stop_list[1]:-12}
+
+# derive year_rtdiag_start and month_rtdiag_start
+start_rtdiag_time=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_time[0]:-1}
+month_rtdiag_start=${start_rtdiag_time[1]:-1}
+
 # Change any or all of the following as required
 
 # start and stop control the length of this job string
@@ -275,6 +290,11 @@ else
   DELDIAG=''
 fi
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-dump-job-string-${range} canesm.cfg make_dump_job_${runid}
+[ $? -ne 0 ] && exit 1
+
 # Job description
 JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG"
 echo JOBDESC=$JOBDESC
@@ -285,3 +305,4 @@ fout="${runid}_${range}_dump_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
+

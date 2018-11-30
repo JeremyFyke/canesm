@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 #
 # save restart files script
 #
@@ -9,6 +10,12 @@ canesm_cfg_file=canesm.cfg
 
 # Source the config file
 . ${canesm_cfg_file}
+
+runid_in_a=rc2-pictrl
+date_in_a=4900_m12
+
+runid_in_c=rc2-pictrl	# this is a well established ESM run
+date_in_c=4900_m12	# input run restart date for coupler and NEMO
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
@@ -24,6 +31,9 @@ else
   month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
 fi
 
+runid_out=canesm-5.0.rc2.0.1
+date_out=${year_out}_m${month_out} # your run restart date
+
 MODEL_JOB=$1
 
 if [ -z "$MODEL_JOB" ]; then
@@ -33,17 +43,12 @@ if [ -z "$MODEL_JOB" ]; then
   exit 1
 fi
 
-runid_in_a=canesm-5.0.rc2.0.1
-date_in_a=4499_m12
-
-runid_in_c=canesm-5.0.rc2.0.1   # this is a well established ESM run
-date_in_c=4499_m12              # input run restart date for coupler and NEMO
-
-runid_out=canesm-5.0.rc2.0.1
-date_out=${year_out}_m${month_out} # your run restart date
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
+[ $? -ne 0 ] && exit 1
 
 DATAPATH_DB1=$DATAPATH_DB
-
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
 echo $DATAPATH_DB1
@@ -114,3 +119,4 @@ cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
+

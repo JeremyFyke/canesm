@@ -2,13 +2,21 @@
 # load files from tape and save them for a new runid / year
 set -e
 
+. canesm.cfg
+
 MODEL_JOB=$1
+
 if [ -z "$MODEL_JOB" ]; then
   echo "You must define MODEL_JOB in the compile script, or pass the
   job name as the first command line argument.
   The job file is needed to create PARM/PARC file."
   exit 1
 fi
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
+[ $? -ne 0 ] && exit 1 
 
 runid_in=rc1-pictrl-midyr   # Source runid, with data on tape, to be used as rs
 date_in=4499_m12            # Source run date     
@@ -87,3 +95,4 @@ release *
 
 cd $curdir
 rm -rf $tmpdir
+
