@@ -29,7 +29,7 @@
      &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,       &
 !
 !    -------------- inputs used by ctem are above this line ----------
-!
+!        
      &                    stemmass, stemmass_ns, stemmass_s,            &
      &                    rootmass, rootmass_ns, rootmass_s,litrmass,   &
      &                    gleafmas, gleafmas_ns, gleafmas_s,            &
@@ -643,6 +643,8 @@ real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 
 
 !write(*,*)'iday =',iday,'-----------------------'
+!write(*,*)'pfancmx =',(pfcancmx(1,J),J=1,icc)
+!write(*,*)'nfancmx =',(nfcancmx(1,J),J=1,icc)
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
