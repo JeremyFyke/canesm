@@ -1,13 +1,16 @@
 #!/bin/sh
 
 # list of input decks
-input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk cleanall.dk"
+input_decks="delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk cleanall.dk"
 
 # where to search for input decks
-diag_libs="$CCRNSRC/source/diag4"
+diag_libs="$CCRNSRC/CanESM/CanDIAG/diag4"
 
 # output deck name
 output_deck="$CCRNSRC/CanESM/CanDIAG/diag4/merged_diag_deck.dk"
 
 # create the merged deck
 merge_diag_decks -f -o ${output_deck} -l ${diag_libs} ${input_decks}
+
+# add executable flag
+chmod +x ${output_deck}

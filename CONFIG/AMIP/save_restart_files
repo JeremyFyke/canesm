@@ -1,7 +1,38 @@
-#!/bin/sh
+#!/bin/bash
 set -e
+#
+# save restart files script
+#
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# config file
+canesm_cfg_file=canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-. canesm.cfg
+# Source the config file
+. ${canesm_cfg_file}
+
+runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
+date_in_a=2002_m12               # input run restart date for AGCM
+
+runid_in_c=ccpl03-07b02_xc40v2   # this is a well established ESM run
+date_in_c=2651_m12               # input run restart date for coupler and NEMO
+
+# derive year_rtdiag_start and month_rtdiag_start
+start_rtdiag_time=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_time[0]:-1}
+month_rtdiag_start=${start_rtdiag_time[1]:-1}
+
+# derive date_out from year_rtdiag_start/month_rtdiag_start
+if [ $month_rtdiag_start -eq 1 ] ; then
+  year_out=`expr $year_rtdiag_start - 1`
+  month_out=12
+else
+  year_out=$year_rtdiag_start
+  month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
+fi
+
+runid_out=lakes_02
+date_out=${year_out}_m${month_out} # your run restart date
 
 MODEL_JOB=$1
 
@@ -12,23 +43,25 @@ if [ -z "$MODEL_JOB" ]; then
   exit 1
 fi
 
-runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
-date_in_a=2002_m12               # input run restart date for AGCM
-
-runid_in_c=ccpl03-07b02_xc40v2   # this is a well established ESM run
-date_in_c=2651_m12               # input run restart date for coupler and NEMO
-
-runid_out=lakes_02
-date_out=2002_m12                # your run restart date
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
+[ $? -ne 0 ] && exit 1
 
 DATAPATH_DB1=$DATAPATH_DB
-
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
 echo $DATAPATH_DB1
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
+month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+if [ $month_out -eq 12 ] ; then
+  iyear=`expr $year_out + 1`
+else
+  iyear=$year_out
+fi
+echo year_out=$year_out month_out=$month_out iyear=$iyear
 
 # create a temp dir not to interfere with files in local directory
 curdir=`pwd`
@@ -40,10 +73,12 @@ cd $tmpdir
 trap "cleanup" 0 1 2 3 6 15
 cleanup()
 {
+  exit_status=$?
+  echo exit_status=$exit_status
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
-  exit 1
+  exit $exit_status
 }
 
 # extract PARM/PARC from model job
@@ -64,7 +99,7 @@ save x ${uxxx}_${runid_out}_${date_out}_an
 release x
 
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_rs
-rstime x y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+rstime x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
 save y ${uxxx}_${runid_out}_${date_out}_rs
 release x y
 
@@ -80,3 +115,4 @@ cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
 
 cd $curdir
+
