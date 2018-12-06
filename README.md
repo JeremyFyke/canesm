@@ -1,9 +1,12 @@
 # CanESM: The Canadian Earth System Model
 
-*Developed at the Canadian Centre for Climate Modelling and Analysis*
+CanESM is a fully coupled Earth System Model, developed at the *[Canadian Centre for Climate Modelling and Analysis](https://ec.gc.ca/ccmac-cccma/)*, 
+Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC).
 
-This respository includes all the source code, utilities and scripts required to compile and run CanESM5 and to do diagnostics (excluding 3rd party dependencies such as NetCDF).
-The *official* version of the code is on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), which includes 
+This respository includes all the source code, utilities and scripts used to compile and run CanESM5 and to do diagnostics on ECCCs High Performance Computers
+(see disclaimer regarding usage below; excludes 3rd party dependencies such as NetCDF).
+
+The version of the code on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), includes 
 [issue tracking](https://gitlab.science.gc.ca/CanESM/CanESM5/issues) and a [wiki](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/home). This is only available from within 
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
 
@@ -33,7 +36,7 @@ This CanESM5 repository is referred to as the *super-repo*. There are six direct
  
 The first five directories (CanAM, CanDIAG, CanCPL, CanNEMO and CCCma_tools) are git *submodules*. That means each of these directories is an independent git repository,
 and is tracked by git in the super-repo. The code in each submodule and the super-repo must be treated as separate repositories, as described in the development instructions below. 
-The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a verion of the 
+The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a version of the 
 ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 ## Running and modifying CanESM from Version Control
