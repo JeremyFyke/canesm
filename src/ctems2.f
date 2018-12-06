@@ -6,9 +6,7 @@
      2      ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,
      3      co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,
      4      co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,
-     5      cfluxcsrow,
-     +      ancsvegrow,   ancgvegrow,
-     +      rmlcsvegrow,
+     5      cfluxcsrow,  ancsvegrow,  ancgvegrow,   rmlcsvegrow,
      6      rmlcgvegrow, canresrow,   sdeprow,      ch4concrow,
      7      sandrow,     clayrow,     orgmrow,
      8      anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucgrd,
@@ -45,8 +43,7 @@
      &      btermrow,    ltermrow,   mtermrow,
      &      nbpvegrow,   hetroresvegrow, autoresvegrow,litresvegrow,
      &      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow,
-     &      ch4wet1row, ch4wet2row, wetfdynrow, ch4dyn1row,
-     &      ch4dyn2row,ch4soillsrow,
+     &      ch4WetSpecrow, wetfdynrow, ch4WetDynrow, ch4soillsrow,
      &      twarmmrow,    tcoldmrow,     gdd5row,
      1      aridityrow, srplsmonrow,  defctmonrow, anndefctrow,
      2      annsrplsrow,   annpcprow,  dry_season_lengthrow,
@@ -54,7 +51,8 @@
      &      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,
      3      anmossrow, rmlmossrow, gppmossrow, armossrow,
      4      nppmossrow,peatdeprow,litrmsmossrow,Cmossmasrow,
-     5      dmossrow, ipeatlandrow,pddrow,bnfrow,bnfvegrow,
+     5      dmossrow, ipeatlandrow,pddrow,wetfrac_presrow,!thlqaccrow_m,thicaccrow_m,
+     +      bnfrow,bnfvegrow,
      6      bnf_anthroprow, bnf_naturalrow, nh4_massrow,
      7      no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,
      8      no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,
@@ -65,11 +63,9 @@ c--
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
      v      ailcgat,     ailcggat,    cmasvegcgat,  slaicgat,
      w      ailcgsgat,   fcancsgat,   fcancgat,     rmatctemgat,
-     x      co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat, 
-     y      co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat, 
-     z      cfluxcsgat,
-     +      ancsveggat,  ancgveggat,
-     +      rmlcsveggat,
+     x      co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat,
+     y      co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat,
+     z      cfluxcsgat,  ancsveggat,  ancgveggat,   rmlcsveggat,
      1      rmlcgveggat, canresgat,   sdepgat,      ch4concgat,
      2      sandgat,     claygat,     orgmgat,
      3      anveggat,    rmlveggat,   tbaraccgat_m, prbfrhucgat,
@@ -107,8 +103,7 @@ c--
      &      btermgat,     ltermgat,   mtermgat,
      &      nbpveggat, hetroresveggat, autoresveggat,litresveggat,
      &      soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat,
-     &      ch4wet1gat, ch4wet2gat, wetfdyngat, ch4dyn1gat,
-     &      ch4dyn2gat, ch4soillsgat,
+     &      ch4WetSpecgat, wetfdyngat, ch4WetDyngat, ch4soillsgat,
      &      twarmmgat,    tcoldmgat,     gdd5gat,
      1      ariditygat, srplsmongat,  defctmongat, anndefctgat,
      2      annsrplsgat,   annpcpgat,  dry_season_lengthgat,
@@ -116,13 +111,13 @@ c--
      &      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,
      3      anmossgat, rmlmossgat, gppmossgat,armossgat,
      4      nppmossgat,peatdepgat,litrmsmossgat,Cmossmasgat,
-     5      dmossgat,ipeatlandgat,pddgat, bnfgat, bnfveggat,
+     5      dmossgat,ipeatlandgat,pddgat,wetfrac_presgat,!thlqaccgat_m,thicaccgat_m)
+     +      bnfgat, bnfveggat,
      6      bnf_anthropgat, bnf_naturalgat, nh4_massgat,
      7      no3_massgat, nitrifgat, nitrifveggat, soilPHgat,
      8      no_nitdenitgat, no_nitdenitveggat, n2o_nitdenitgat,
      9      n2o_nitdenitveggat, n2_denitgat, n2_denitveggat,
      +      nvolgat, nvolveggat, nleachgat, nleachveggat)
-
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
 c
@@ -131,7 +126,7 @@ c     J. Melton
 
 c      August 4, 2009 scatter operation on CTEM variables.
 c      Rong Li
-c 
+c
       use ctem_params,        only : nlat, nmos, ilg, ignd, ican, icp1,
      1                               icc,iccp1
 
@@ -157,14 +152,13 @@ c
      7      co2i1csrow(nlat,nmos,icc),  co2i2cgrow(nlat,nmos,icc),
      8      co2i2csrow(nlat,nmos,icc),  xdiffus(nlat),
      9      slairow(nlat,nmos,icc),     cfluxcgrow(nlat,nmos),
-     a      cfluxcsrow(nlat,nmos),      
-     +      ancsvegrow(nlat,nmos,icc),
+     a      cfluxcsrow(nlat,nmos),      ancsvegrow(nlat,nmos,icc),
      b      ancgvegrow(nlat,nmos,icc),  rmlcsvegrow(nlat,nmos,icc),
      c      rmlcgvegrow(nlat,nmos,icc), canresrow(nlat,nmos),
      d      sdeprow(nlat,nmos),         fcanrow(nlat,nmos,icp1),
-     e      ch4concrow(nlat,nmos)
+     e      ch4concrow(nlat,nmos),      wetfrac_presrow(nlat,nmos)
 c
-      real    sandrow(nlat,nmos,ignd),  clayrow(nlat,nmos,ignd), 
+      real    sandrow(nlat,nmos,ignd),  clayrow(nlat,nmos,ignd),
      1        orgmrow(nlat,nmos,ignd)
 c
       real  anvegrow(nlat,nmos,icc),    rmlvegrow(nlat,nmos,icc)
@@ -223,7 +217,7 @@ c
 c
 c     fire variables
 c
-      real emit_co2row(nlat,nmos,icc),    emit_corow(nlat,nmos,icc), 
+      real emit_co2row(nlat,nmos,icc),    emit_corow(nlat,nmos,icc),
      1     emit_ch4row(nlat,nmos,icc),    emit_nmhcrow(nlat,nmos,icc),
      2     emit_h2row(nlat,nmos,icc),     emit_noxrow(nlat,nmos,icc),
      3     emit_n2orow(nlat,nmos,icc),    emit_pm25row(nlat,nmos,icc),
@@ -266,9 +260,9 @@ c
      b      ancgveggat(ilg,icc),        rmlcsveggat(ilg,icc),
      c      rmlcgveggat(ilg,icc),       canresgat(ilg),
      d      sdepgat(ilg),               fcangat(ilg,icp1),
-     e      ch4concgat(ilg)
+     e      ch4concgat(ilg),            wetfrac_presgat(ilg)
 c
-      real    sandgat(ilg,ignd),        claygat(ilg,ignd), 
+      real    sandgat(ilg,ignd),        claygat(ilg,ignd),
      1        orgmgat(ilg,ignd)
 c
       real  anveggat(ilg,icc),          rmlveggat(ilg,icc)
@@ -322,8 +316,8 @@ c
      g      lucsocingat(ilg),          nppveggat(ilg,icc),
      h      dstcemls3gat(ilg)
 c
-c--- Fire variables
-       real emit_co2gat(ilg,icc),      emit_cogat(ilg,icc), 
+c      fire variables
+       real emit_co2gat(ilg,icc),      emit_cogat(ilg,icc),
      1      emit_ch4gat(ilg,icc),      emit_nmhcgat(ilg,icc),
      2      emit_h2gat(ilg,icc),       emit_noxgat(ilg,icc),
      3      emit_n2ogat(ilg,icc),      emit_pm25gat(ilg,icc),
@@ -333,8 +327,8 @@ c--- Fire variables
      7      ltermgat(ilg),             mtermgat(ilg,icc)
 
 c
-      real  faregat(ilg) 
-      real  gavgscmsgat(ilg)  
+      real  faregat(ilg)
+      real  gavgscmsgat(ilg)
 c
       real rmlvegaccgat(ilg,icc),     rmsveggat(ilg,icc),
      1      rmrveggat(ilg,icc),       rgveggat(ilg,icc)
@@ -352,12 +346,10 @@ c
      6      re_alloc_r2lgat(ilg,iccp1),
      7      re_alloc_sr2lgat(ilg,iccp1)
 
-c--- Methane related variables
-       real  ch4wet1row(nlat,nmos),         ch4wet1gat(ilg),
-     3       ch4wet2row(nlat,nmos),         ch4wet2gat(ilg),
+c   Methane related variables
+       real  ch4WetSpecrow(nlat,nmos),         ch4WetSpecgat(ilg),
      4       wetfdynrow(nlat,nmos),         wetfdyngat(ilg),
-     5       ch4dyn1row(nlat,nmos),         ch4dyn1gat(ilg),
-     6       ch4dyn2row(nlat,nmos),         ch4dyn2gat(ilg),
+     5       ch4WetDynrow(nlat,nmos),         ch4WetDyngat(ilg),
      7       ch4soillsrow(nlat,nmos),      ch4soillsgat(ilg)
 
        real  twarmmrow(nlat,nmos),          twarmmgat(ilg),
@@ -386,7 +378,7 @@ c--- Peatland variables
 !    9         thlqaccrow_m(nlat,nmos,ignd), thlqaccgat_m(ilg,ignd),
 !    1         thicaccrow_m(nlat,nmos,ignd), thicaccgat_m(ilg,ignd),
      2         pddrow(nlat,nmos), pddgat(ilg)
-     
+
       integer  ipeatlandrow(nlat,nmos), ipeatlandgat(ilg)
 
 c--- Nitrogen related variables
@@ -420,7 +412,7 @@ c----------------------------------------------------------------------
           cfluxcgrow(ilmos(k),jlmos(k))     = cfluxcggat(k)
           cfluxcsrow(ilmos(k),jlmos(k))     = cfluxcsgat(k)
           canresrow(ilmos(k),jlmos(k))      = canresgat(k)
-          xdiffus(ilmos(k))                 = xdiffusgat(k) 
+          xdiffus(ilmos(k))                 = xdiffusgat(k)
           prbfrhucgrd(ilmos(k))             = prbfrhucgat(k)
           extnprobgrd(ilmos(k))             = extnprobgat(k)
           vgbiomasrow(ilmos(k),jlmos(k))    = vgbiomasgat(k)
@@ -453,14 +445,13 @@ c----------------------------------------------------------------------
           dstcemls3row(ilmos(k),jlmos(k))   = dstcemls3gat(k)
           farerow(ilmos(k),jlmos(k))        = faregat(k)
           gavgscmsrow(ilmos(k),jlmos(k))    = gavgscmsgat(k)
-!         wetfracrow(ilmos(k))              = wetfracgat(k)
-!         slopefrac_row(ilmos(k))            = slopefrac_gat(k)
-          ch4wet1row(ilmos(k),jlmos(k))     = ch4wet1gat(k)
-          ch4wet2row(ilmos(k),jlmos(k))     = ch4wet2gat(k)
+!          wetfracrow(ilmos(k))              = wetfracgat(k)
+!          slopefrac_row(ilmos(k))            = slopefrac_gat(k)
+          ch4WetSpecrow(ilmos(k),jlmos(k))     = ch4WetSpecgat(k)
           wetfdynrow(ilmos(k),jlmos(k))     = wetfdyngat(k)
-          ch4dyn1row(ilmos(k),jlmos(k))     = ch4dyn1gat(k)
-          ch4dyn2row(ilmos(k),jlmos(k))     = ch4dyn2gat(k)
+          ch4WetDynrow(ilmos(k),jlmos(k))     = ch4WetDyngat(k)
           ch4soillsrow(ilmos(k),jlmos(k))   = ch4soillsgat(k)
+          wetfrac_presrow(ilmos(k),jlmos(k))= wetfrac_presgat(k)
 
           twarmmrow(ilmos(k),jlmos(k))   = twarmmgat(k)
           tcoldmrow(ilmos(k),jlmos(k))   = tcoldmgat(k)
@@ -492,15 +483,15 @@ c
           smfuncvegrow(ilmos(k),jlmos(k),l) = smfuncveggat(k,l)
           mtermrow(ilmos(k),jlmos(k),l)     = mtermgat(k,l)
           btermrow(ilmos(k),jlmos(k),l)     = btermgat(k,l)
-          ailcgrow(ilmos(k),jlmos(k),l)     = ailcggat(k,l)   
+          ailcgrow(ilmos(k),jlmos(k),l)     = ailcggat(k,l)
           ailcgsrow(ilmos(k),jlmos(k),l)    = ailcgsgat(k,l)
-          co2i1cgrow(ilmos(k),jlmos(k),l)   = co2i1cggat(k,l) 
-          co2i1csrow(ilmos(k),jlmos(k),l)   = co2i1csgat(k,l) 
-          co2i2cgrow(ilmos(k),jlmos(k),l)   = co2i2cggat(k,l) 
-          co2i2csrow(ilmos(k),jlmos(k),l)   = co2i2csgat(k,l) 
-          slairow(ilmos(k),jlmos(k),l)      = slaigat(k,l) 
-          anvegrow(ilmos(k),jlmos(k),l)     = anveggat(k,l) 
-          rmlvegrow(ilmos(k),jlmos(k),l)    = rmlveggat(k,l) 
+          co2i1cgrow(ilmos(k),jlmos(k),l)   = co2i1cggat(k,l)
+          co2i1csrow(ilmos(k),jlmos(k),l)   = co2i1csgat(k,l)
+          co2i2cgrow(ilmos(k),jlmos(k),l)   = co2i2cggat(k,l)
+          co2i2csrow(ilmos(k),jlmos(k),l)   = co2i2csgat(k,l)
+          slairow(ilmos(k),jlmos(k),l)      = slaigat(k,l)
+          anvegrow(ilmos(k),jlmos(k),l)     = anveggat(k,l)
+          rmlvegrow(ilmos(k),jlmos(k),l)    = rmlveggat(k,l)
           pfcancmxrow(ilmos(k),jlmos(k),l)  = pfcancmxgat(k,l)
           nfcancmxrow(ilmos(k),jlmos(k),l)  = nfcancmxgat(k,l)
           fcancmxrow(ilmos(k),jlmos(k),l)   = fcancmxgat(k,l)
@@ -516,7 +507,7 @@ c
           gleafmasnsrow(ilmos(k),jlmos(k),l)= gleafmasgat_ns(k,l)
           gleafmassrow(ilmos(k),jlmos(k),l) = gleafmasgat_s(k,l)
           bleafmasrow(ilmos(k),jlmos(k),l)  = bleafmasgat(k,l)
-          ailcbrow(ilmos(k),jlmos(k),l)     = ailcbgat(k,l)   
+          ailcbrow(ilmos(k),jlmos(k),l)     = ailcbgat(k,l)
           flhrlossrow(ilmos(k),jlmos(k),l)  = flhrlossgat(k,l)
           pandaysrow(ilmos(k),jlmos(k),l)   = pandaysgat(k,l)
           lfstatusrow(ilmos(k),jlmos(k),l)  = lfstatusgat(k,l)
@@ -570,7 +561,7 @@ c
 
 c         fire variables
           emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)
-          emit_corow(ilmos(k),jlmos(k),l)     = emit_cogat(k,l) 
+          emit_corow(ilmos(k),jlmos(k),l)     = emit_cogat(k,l)
           emit_ch4row(ilmos(k),jlmos(k),l)    = emit_ch4gat(k,l)
           emit_nmhcrow(ilmos(k),jlmos(k),l)   = emit_nmhcgat(k,l)
           emit_h2row(ilmos(k),jlmos(k),l)     = emit_h2gat(k,l)
@@ -645,16 +636,16 @@ c
           rmatcrow(ilmos(k),jlmos(k),l,m) = rmatcgat(k,l,m)
 290   continue
 c
- 
+
 c     this class variable is scattered here, but it gathered in classg,
 c     not in ctemg2. jm jan 8 2013.
       do 300 l=1,icp1
        do 300 k=1,nml
-          fcanrow(ilmos(k),jlmos(k),l)     = fcangat(k,l)  
+          fcanrow(ilmos(k),jlmos(k),l)     = fcangat(k,l)
 300   continue
 
 c    scatter peatland variables----------------------------------------\
-      do 400 k=1,nml 
+      do 400 k=1,nml
           anmossrow(ilmos(k),jlmos(k)) = anmossgat(k)
           rmlmossrow(ilmos(k),jlmos(k))= rmlmossgat(k)
           gppmossrow(ilmos(k),jlmos(k))= gppmossgat(k)

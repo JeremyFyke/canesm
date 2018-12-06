@@ -1,7 +1,7 @@
 var searchData=
 [
   ['sandrot',['sandrot',['../structclass__statevars_1_1class__rotated.html#aaaa772e313129c032d03051ffc8072a3',1,'class_statevars::class_rotated']]],
-  ['scanacc',['scanacc',['../structclass__statevars_1_1class__rotated.html#a28f8597b119fcdd76a3fb196963f17bc',1,'class_statevars::class_rotated']]],
+  ['scanacc_5fm',['scanacc_m',['../structclass__statevars_1_1class__rotated.html#a8ce805eec010681808d2388361fbf926',1,'class_statevars::class_rotated']]],
   ['scangat',['scangat',['../structclass__statevars_1_1class__gather.html#aacd8b7a137f569cc620532a63e5d365f',1,'class_statevars::class_gather']]],
   ['scanrot',['scanrot',['../structclass__statevars_1_1class__rotated.html#aed7d131b46c6b2b1772af4dffd7bbb80',1,'class_statevars::class_rotated']]],
   ['scanrow',['scanrow',['../structclass__statevars_1_1class__rotated.html#a9baa15201445877debe84d736220578d',1,'class_statevars::class_rotated']]],
@@ -24,21 +24,28 @@ var searchData=
   ['sn',['sn',['../namespacectem__params.html#a478c3f8f68226a64ab8060bab1c395ed',1,'ctem_params']]],
   ['sninfl',['sninfl',['../SNINFL_8f.html#a40705488cafaec0ed712b2b926c1d67d',1,'SNINFL.f']]],
   ['sninfl_2ef',['SNINFL.f',['../SNINFL_8f.html',1,'']]],
-  ['snoacc',['snoacc',['../structclass__statevars_1_1class__rotated.html#a97fec96f5d1646dac0c8e6ff17a7dcf6',1,'class_statevars::class_rotated']]],
+  ['snoacc_5fm',['snoacc_m',['../structclass__statevars_1_1class__rotated.html#a4e55b45f1994154314f3234190e92a2b',1,'class_statevars::class_rotated']]],
+  ['snoacc_5fmo',['snoacc_mo',['../structclass__statevars_1_1class__moyr__output.html#a26e45acf6862ee71699ebde40a66e4ae',1,'class_statevars::class_moyr_output']]],
   ['snoadd',['snoadd',['../SNOADD_8f.html#af7d261f12e703bc9bfc7bd0a543d51ae',1,'SNOADD.f']]],
   ['snoadd_2ef',['SNOADD.f',['../SNOADD_8f.html',1,'']]],
   ['snoalba',['snoalba',['../SNOALBA_8f.html#a414a4eaf6a7d196c40633aa1c1ab2159',1,'SNOALBA.f']]],
   ['snoalba_2ef',['SNOALBA.f',['../SNOALBA_8f.html',1,'']]],
+  ['snoalbw_2ef',['SNOALBW.f',['../SNOALBW_8f.html',1,'']]],
   ['snogat',['snogat',['../structclass__statevars_1_1class__gather.html#a64a99a1ae0e2677911aa3c974a87ca1b',1,'class_statevars::class_gather']]],
   ['snorot',['snorot',['../structclass__statevars_1_1class__rotated.html#a292b30d0c4c6a3cbac2c619a9f66250b',1,'class_statevars::class_rotated']]],
   ['snorow',['snorow',['../structclass__statevars_1_1class__rotated.html#a69a8a05dfec0e658af6a984766e2ad8e',1,'class_statevars::class_rotated']]],
   ['snovap',['snovap',['../SNOVAP_8f.html#a64f8b35d4ad3e8ced53867425e4500d3',1,'SNOVAP.f']]],
   ['snovap_2ef',['SNOVAP.f',['../SNOVAP_8f.html',1,'']]],
+  ['snow_5falbval_2ef',['SNOW_ALBVAL.f',['../SNOW__ALBVAL_8f.html',1,'']]],
+  ['snow_5ftranval_2ef',['SNOW_TRANVAL.f',['../SNOW__TRANVAL_8f.html',1,'']]],
   ['socres',['socres',['../structctem__statevars_1_1veg__rot.html#a3f598f54757f46f491e8b9a290f39cfe',1,'ctem_statevars::veg_rot::socres()'],['../structctem__statevars_1_1veg__gat.html#a9fc2d363fee91ddf65599a0e909347d0',1,'ctem_statevars::veg_gat::socres()']]],
   ['soil_5fch4uptake',['soil_ch4uptake',['../soil__ch4uptake_8f90.html#aebefbb01731046a17391218333b28448',1,'soil_ch4uptake.f90']]],
   ['soil_5fch4uptake_2ef90',['soil_ch4uptake.f90',['../soil__ch4uptake_8f90.html',1,'']]],
   ['soilcmas',['soilcmas',['../structctem__statevars_1_1veg__rot.html#a0e94ebd2be54df84253bfa5ddf0fc5d1',1,'ctem_statevars::veg_rot::soilcmas()'],['../structctem__statevars_1_1veg__gat.html#acaa6becbd5fb7f590ff9cda9f43baa12',1,'ctem_statevars::veg_gat::soilcmas()']]],
+<<<<<<< HEAD
   ['soilph',['soilph',['../structctem__statevars_1_1veg__rot.html#a24dc937813a906ff24880fe27bde7190',1,'ctem_statevars::veg_rot::soilph()'],['../structctem__statevars_1_1veg__gat.html#a293f774a539edfef1f232a17c8ad4745',1,'ctem_statevars::veg_gat::soilph()']]],
+=======
+>>>>>>> origin/develop
   ['soilw_5fthrshe',['soilw_thrshe',['../namespacectem__params.html#adfd72c895e5b156dfa2bab6d694ab849',1,'ctem_params']]],
   ['soilw_5fthrshn',['soilw_thrshn',['../namespacectem__params.html#ab4795b61fccde1fc82638b5f8b9624aa',1,'ctem_params']]],
   ['soilw_5fthrshs',['soilw_thrshs',['../namespacectem__params.html#ae3cc62b58531c7d353cc8baac1c1fd6a',1,'ctem_params']]],
@@ -51,12 +58,18 @@ var searchData=
   ['srplsmon',['srplsmon',['../structctem__statevars_1_1veg__rot.html#a9347babce6ccb6ed3aef3ddd157890cd',1,'ctem_statevars::veg_rot::srplsmon()'],['../structctem__statevars_1_1veg__gat.html#afe1bebb7494fe1a26c90e0aeb78f9057',1,'ctem_statevars::veg_gat::srplsmon()']]],
   ['standreplace',['standreplace',['../namespacectem__params.html#a41f2e128301d78ef4e5da41f931676d1',1,'ctem_params']]],
   ['start_5fbare',['start_bare',['../structctem__statevars_1_1ctem__switches.html#a03e1c96d2bd2c171fa6573ebe3bab7ef',1,'ctem_statevars::ctem_switches']]],
+<<<<<<< HEAD
   ['startfunc',['startfunc',['../namespacexmlmanager.html#af90878b3254068d4c21a361aaa81ed6c',1,'xmlmanager']]],
   ['stemlife',['stemlife',['../namespacectem__params.html#a6ab7b206a8a58cd277427c9f1f03cf56',1,'ctem_params']]],
   ['stemmass',['stemmass',['../structctem__statevars_1_1veg__rot.html#ac9545d9728428a476c5610c881bfe39f',1,'ctem_statevars::veg_rot::stemmass()'],['../structctem__statevars_1_1veg__gat.html#a4cf22e19ec4bc215b27c608da8cb0d9e',1,'ctem_statevars::veg_gat::stemmass()']]],
   ['stemmass_5fns',['stemmass_ns',['../structctem__statevars_1_1veg__rot.html#a417eeb8e083c4d300394826267d8cb1c',1,'ctem_statevars::veg_rot::stemmass_ns()'],['../structctem__statevars_1_1veg__gat.html#accbdc778619c6be4f7ba5e943f3aaaee',1,'ctem_statevars::veg_gat::stemmass_ns()']]],
   ['stemmass_5fs',['stemmass_s',['../structctem__statevars_1_1veg__rot.html#a12ab4e6e04b66e91752e15293daab16d',1,'ctem_statevars::veg_rot::stemmass_s()'],['../structctem__statevars_1_1veg__gat.html#a6cc6b3ce772525b9feb5d7953225155e',1,'ctem_statevars::veg_gat::stemmass_s()']]],
   ['stemns2s',['stemns2s',['../structctem__statevars_1_1veg__rot.html#aec87757531d4cfdb73c94103ed82218c',1,'ctem_statevars::veg_rot::stemns2s()'],['../structctem__statevars_1_1veg__gat.html#ac0668fc5a57bc254a2edd40e35ee0078',1,'ctem_statevars::veg_gat::stemns2s()']]],
+=======
+  ['startfunc',['startfunc',['../xmlManager_8f90.html#af90878b3254068d4c21a361aaa81ed6c',1,'xmlmanager']]],
+  ['stemlife',['stemlife',['../namespacectem__params.html#a6ab7b206a8a58cd277427c9f1f03cf56',1,'ctem_params']]],
+  ['stemmass',['stemmass',['../structctem__statevars_1_1veg__rot.html#ac9545d9728428a476c5610c881bfe39f',1,'ctem_statevars::veg_rot::stemmass()'],['../structctem__statevars_1_1veg__gat.html#a4cf22e19ec4bc215b27c608da8cb0d9e',1,'ctem_statevars::veg_gat::stemmass()']]],
+>>>>>>> origin/develop
   ['stepinterpolation',['stepinterpolation',['../namespacemetdisaggmodule.html#a711dcd9dae047f30760b7dfb17de9467',1,'metdisaggmodule']]],
   ['stmhrlos',['stmhrlos',['../structctem__statevars_1_1veg__rot.html#a3a37a95087eb2b7e97a0bbb294104067',1,'ctem_statevars::veg_rot::stmhrlos()'],['../structctem__statevars_1_1veg__gat.html#af5fb179faddbf6c47296ae0873adbe47',1,'ctem_statevars::veg_gat::stmhrlos()']]],
   ['stmhrspn',['stmhrspn',['../namespacectem__params.html#ae5c80ee006ea823900274412778709cf',1,'ctem_params']]],

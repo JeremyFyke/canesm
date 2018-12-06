@@ -1,3 +1,4 @@
+!>\file
 !>Central module for all heterotrophic respiration-related operations
 module heterotrophic_respiration
 
@@ -687,5 +688,5 @@ end subroutine hetresv
 !!\f[ NEP = G_{canopy} - R_\mathrm{m} - R_\mathrm{g} - R_\mathrm{h}. \f]
 !!
 
-
+!>\file
 end module heterotrophic_respiration

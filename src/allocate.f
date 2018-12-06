@@ -1,5 +1,6 @@
 !>\file
 !! Performs allocation of carbon gained by photosynthesis into plant structural pools
+!!@author Vivek Arora, Joe Melton
 !!
 !!Positive NPP is allocated daily to the leaf, stem and root components, which generally causes their respective
 !!biomass to increase, although the biomass may also decrease depending on the autotrophic respiration flux of a
@@ -23,8 +24,11 @@
 !!
 !!The light status, \f$L\f$, is parametrized as a function of LAI and nitrogen extinction
 !!coefficient, \f$k_\mathrm{n}\f$ (PFT-dependent; see also ctem_params.f90), as for trees and crops:
+!!
 !!\f[ L = \exp(-k_\mathrm{n} LAI) ;\hspace{10pt}[Eqn 2]\f]
+!!
 !! and for grasses:
+!!
 !!\f[ L = \max\left(0,1-\frac{LAI}{4.5}\right).  \hspace{10pt}[Eqn 3]\f]
 !!
 !!For PFTs with a stem component (i.e. tree and crop PFTs), the fractions of positive NPP
@@ -51,6 +55,24 @@
 !!\f[ a_{fR}=\frac{\epsilon_\mathrm{R}+\omega_\mathrm{a}(1-W)}{1+\omega_\mathrm{a}(1+L-W)}. \hspace{10pt}[Eqn 8]\f]
 !!
 !!The above equations (4-8) ensure that the allocation fractions add up to one (\f$a_{fL} + a_{fR} + a_{fS} = 1\f$).
+!!
+!!The dynamic allocation fractions are superseded under three conditions. First, during the leaf
+!!onset for crops and deciduous trees, all carbon must be allocated to leaves (\f$a_{fL} = 1\f$,
+!!\f$a_{fS} = a_{fR} = 0\f$). Second, the proportion of stem plus root biomasses to leaf biomass
+!!must satisfy the relationship:
+!!\f[ C_\mathrm{S} + C_\mathrm{R} = \eta C_\mathrm{L}^{\kappa}, \hspace{10pt}[Eqn 9]\f]
+!!
+!!where \f$C_\mathrm{S}\f$, \f$C_\mathrm{R}\f$ and \f$C_\mathrm{L}\f$ are the carbon in the stem,
+!!root and leaves, respectively. The parameter \f$\eta\f$ is PFT-specific (see also ctem_params.f90)
+!!and parameter \f$\kappa\f$ has a value of 1.6 for trees and crops and 1.2 for grasses. Both parameters
+!!are based on the Frankfurt Biosphere Model (FBM) Ludeke et al. (1994) \cite Ludeke1994-px. This constraint (Eq. 9) is based
+!!on the physical requirement of sufficient stem and root tissues to support a given leaf biomass. As
+!!grasses have no stem component, Eq. 9 determines their root to shoot ratio (i.e. the ratio of
+!!belowground to aboveground biomass). The final condition ensures that a minimum realistic root
+!!to shoot ratio is maintained for all PFTs (\f${lr}_{min}\f$, see also ctem_params.f90). Root mass
+!!is required for nutrient and water uptake and support for the aboveground biomass. If the minimum
+!!root to shoot ratio is not being maintained, carbon is allocated preferentially to roots.
+!!
 !!
       subroutine allocate(lfstatus,    thliq,       ailcg,       
      1                    ailcb,       il1,         il2,
@@ -89,7 +111,7 @@ c
 c     05 May 2003  - This subroutine calculates the allocation fractions
 c     V. Arora       for leaf, stem, and root components for ctem's pfts 
 c
-c     inputs 
+c     inputs
 c     icc       - no. of ctem plant function types, currently 9
 c     ignd      - no. of soil layers (currently 3)
 c     ilg       - no. of grid cells in latitude circle
@@ -159,14 +181,16 @@ c
       real   afrleaf(ilg,icc) !<output: allocation fraction for leaves
       real   afrstem(ilg,icc) !<output: allocation fraction for stem
       real   afrroot(ilg,icc) !<output: allocation fraction for root
+      real   fcancmx(ilg,icc) !<input: max. fractional coverage of ctem's 9 pfts, but this can be
+                              !<modified by land-use change, and competition between pfts
 c
       real  avTHLW(ilg,icc),  aTHFC(ilg,icc),    avthliq(ilg,icc)
       real  wtstatus(ilg,icc) !<output: soil water status (0 dry -> 1 wet)
       real  ltstatus(ilg,icc) !<output: light status
       real  nstatus(ilg,icc)
-      real  wnstatus(ilg,icc), denom, mnstrtms(ilg,icc),
-     1      diff, term1, term2,
-     2      aleaf(ilg,icc), astem(ilg,icc), aroot(ilg,icc),
+      real  wnstatus(ilg,icc),              denom,   mnstrtms(ilg,icc),
+     1                   diff,              term1,               term2,
+     2         aleaf(ilg,icc),     astem(ilg,icc),      aroot(ilg,icc),
      3      tot_rmat_ctem(ilg,icc)
 c
 c
@@ -178,35 +202,35 @@ c     initialize required arrays to 0
 c
       do 140 j = 1,icc
         do 150 i = il1, il2
-          afrleaf(i,j)= 0.0    !<allocation fraction for leaves
-          afrstem(i,j)= 0.0    !<allocation fraction for stem
-          afrroot(i,j)= 0.0    !<allocation fraction for root
+          afrleaf(i,j)=0.0    !<allocation fraction for leaves
+          afrstem(i,j)=0.0    !<allocation fraction for stem
+          afrroot(i,j)=0.0    !<allocation fraction for root
 c
-          aleaf(i,j)  = 0.0    !<temporary variable
-          astem(i,j)  = 0.0    !<temporary variable
-          aroot(i,j)  = 0.0    !<temporary variable
-                               !<averaged over the root zone
-          avTHLW(i,j) = 0.0    !<wilting point soil moisture
-          aTHFC(i,j)  = 0.0    !<field capacity soil moisture
-          avthliq(i,j)= 0.0    !<liquid soil moisture content
+            aleaf(i,j)=0.0    !<temporary variable
+            astem(i,j)=0.0    !<temporary variable
+            aroot(i,j)=0.0    !<temporary variable
+                              !<averaged over the root zone
+          avTHLW(i,j)=0.0   !<wilting point soil moisture
+          aTHFC(i,j)=0.0   !<field capacity soil moisture
+          avthliq(i,j)=0.0    !<liquid soil moisture content
           tot_rmat_ctem(i,j)= 0.0 !<temp var.
 c
-          wtstatus(i,j)= 0.0   !<water status
-          ltstatus(i,j)= 0.0   !<light status
-          nstatus(i,j) = 0.0   !<nitrogen status, if and when we
-c                              !<will have n cycle in the model
-          wnstatus(i,j)= 0.0   !<min. of water & n status
+          wtstatus(i,j)=0.0   !<water status
+          ltstatus(i,j)=0.0   !<light status
+           nstatus(i,j)=0.0   !<nitrogen status, if and when we
+c                             !<will have n cycle in the model
+          wnstatus(i,j)=0.0   !<min. of water & n status
 c
-          mnstrtms(i,j)= 0.0   !<min. (stem+root) biomass needed to
-c                              !<support leaves
-150     continue                  
+          mnstrtms(i,j)=0.0   !<min. (stem+root) biomass needed to
+c                             !<support leaves
+150     continue
 140   continue
 c
-c     initialization ends    
+c     initialization ends
 c
 c     ------------------------------------------------------------------
 !>
-!!Calculate liquid soil moisture content, and wilting and field capacity 
+!!Calculate liquid soil moisture content, and wilting and field capacity
 !!soil moisture contents averaged over the root zone. note that while
 !!the soil moisture content is same under the entire gcm grid cell,
 !!soil moisture averaged over the rooting depth is different for each
@@ -214,7 +238,7 @@ c     ------------------------------------------------------------------
 !!
       do 200 j = 1, icc
         do 210 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
+         if (fcancmx(i,j).gt.0.0) then
           do 215 n = 1, ignd
            if (isand(i,n) .ne. -3) then !Only for non-bedrock
             avTHLW(i,j) = avTHLW(i,j) + THLW(i,n)*rmatctem(i,j,n)
@@ -231,7 +255,7 @@ c     ------------------------------------------------------------------
 200   continue
 
 !>
-!!Using liquid soil moisture content together with wilting and field 
+!!Using liquid soil moisture content together with wilting and field
 !!capacity soil moisture contents averaged over the root zone, find
 !!soil water status.
 !!
@@ -248,12 +272,12 @@ c     ------------------------------------------------------------------
           else
             wtstatus(i,j)=1.0
           endif
-         endif                
+         endif
 240     continue
 230   continue
 !>
 !!Calculate light status as a function of lai and light extinction
-!!parameter. for now set nitrogen status equal to 1, which means 
+!!parameter. for now set nitrogen status equal to 1, which means
 !!nitrogen is non-limiting.
 !!
       k1=0
@@ -272,7 +296,7 @@ c     ------------------------------------------------------------------
             ltstatus(i,m)=exp(-kn(sort(m))*ailcg(i,m))
           endif
           nstatus(i,m) =1.0
-260     continue 
+260     continue
 255    continue
 250   continue
 !>
@@ -280,7 +304,7 @@ c     ------------------------------------------------------------------
 !!
       do 380 j = 1,icc
         do 390 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
+         if (fcancmx(i,j).gt.0.0) then
           wnstatus(i,j)=min(nstatus(i,j),wtstatus(i,j))
          endif
 390     continue
@@ -289,7 +313,7 @@ c     ------------------------------------------------------------------
 !!now that we know water, light, and nitrogen status we can find
 !!allocation fractions for leaves, stem, and root components. note
 !!that allocation formulae for grasses are different from those
-!!for trees and crops, since there is no stem component in grasses. 
+!!for trees and crops, since there is no stem component in grasses.
 !!
       k1=0
       do 400 j = 1, ican
@@ -303,17 +327,17 @@ c     ------------------------------------------------------------------
         do 410 i = il1, il2
           n = sort(m)
           if(j.le.3)then           !trees and crops
-            denom = 1.0 + (omega(n)*( 2.0-ltstatus(i,m)-wnstatus(i,m) ))    
+            denom = 1.0 + (omega(n)*( 2.0-ltstatus(i,m)-wnstatus(i,m) ))
             afrstem(i,m)=( epsilons(n)+omega(n)*(1.0-ltstatus(i,m)) )/
-     &                     denom  
+     &                     denom
             afrroot(i,m)=( epsilonr(n)+omega(n)*(1.0-wnstatus(i,m)) )/
-     &                     denom  
-            afrleaf(i,m)=  epsilonl(n)/denom 
+     &                     denom
+            afrleaf(i,m)=  epsilonl(n)/denom
           else if (j.eq.4) then     !grasses
             denom = 1.0 + (omega(n)*( 1.0+ltstatus(i,m)-wnstatus(i,m) ))
-            afrleaf(i,m)=( epsilonl(n) + omega(n)*ltstatus(i,m) ) /denom  
+            afrleaf(i,m)=( epsilonl(n) + omega(n)*ltstatus(i,m) ) /denom
             afrroot(i,m)=( epsilonr(n)+omega(n)*(1.0-wnstatus(i,m)) )/
-     &                     denom  
+     &                     denom
             afrstem(i,m)= 0.0
           endif
 410     continue
@@ -326,7 +350,7 @@ c     ------------------------------------------------------------------
       if(consallo)then
         do 420 j = 1, icc
           do 421 i = il1, il2
-           if (fcancmx(i,j).gt.0.0) then 
+           if (fcancmx(i,j).gt.0.0) then
             afrleaf(i,j)=caleaf(sort(j))
             afrstem(i,j)=castem(sort(j))
             afrroot(i,j)=caroot(sort(j))
@@ -340,10 +364,10 @@ c     ------------------------------------------------------------------
 
 
       do 430 j = 1, icc
-        do 440 i = il1, il2 
+        do 440 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-          if(abs(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j)-1.0).gt.abszero) 
-     &    then  
+          if(abs(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j)-1.0).gt.abszero)
+     &    then
            write(6,2000) i,j,(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j))
 2000       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions
      &not adding to one. sum  = ',e12.7)
@@ -353,11 +377,12 @@ c     ------------------------------------------------------------------
 440     continue
 430   continue
 !>
-!!the allocation fractions calculated above are overridden by two rules. 
+!!the allocation fractions calculated above are overridden by two
+!!rules.
 !!
-!!rule 1 which states that at the time of leaf onset which corresponds 
-!!to leaf status equal to 1, more c is allocated to leaves so 
-!!that they can grow asap. in addition when leaf status is 
+!!rule 1 which states that at the time of leaf onset which corresponds
+!!to leaf status equal to 1, more c is allocated to leaves so
+!!that they can grow asap. in addition when leaf status is
 !!"fall/harvest" then nothing is allocated to leaves.
 !!
       k1=0
@@ -370,8 +395,8 @@ c     ------------------------------------------------------------------
        k2 = k1 + nol2pfts(j) - 1
        do 505 m = k1, k2
         do 510 i = il1, il2
-         if (fcancmx(i,m).gt.0.0) then 
-          if(lfstatus(i,m).eq.1) then !max growth
+         if (fcancmx(i,m).gt.0.0) then
+          if(lfstatus(i,m).eq.1) then
             aleaf(i,m)=aldrlfon(sort(m))
 !>
 !!for grasses we use the usual allocation even at leaf onset
@@ -381,28 +406,28 @@ c     ------------------------------------------------------------------
             endif
 c
             diff  = afrleaf(i,m)-aleaf(i,m)
-            if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then 
+            if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then
               term1 = afrstem(i,m)/(afrstem(i,m)+afrroot(i,m))
               term2 = afrroot(i,m)/(afrstem(i,m)+afrroot(i,m))
             else
               term1 = 0.0
               term2 = 0.0
-            endif 
-            astem(i,m)  = afrstem(i,m) + diff*term1
-            aroot(i,m)  = afrroot(i,m) + diff*term2
-            afrleaf(i,m)= aleaf(i,m)
-            afrstem(i,m)= max(0.0,astem(i,m))
-            afrroot(i,m)= max(0.0,aroot(i,m))
-          else if(lfstatus(i,m).eq.3)then !fall/harvest
+            endif
+            astem(i,m) = afrstem(i,m) + diff*term1
+            aroot(i,m) = afrroot(i,m) + diff*term2
+            afrleaf(i,m)=aleaf(i,m)
+            afrstem(i,m)=max(0.0,astem(i,m))
+            afrroot(i,m)=max(0.0,aroot(i,m))
+          else if(lfstatus(i,m).eq.3)then
             aleaf(i,m)=0.0
             diff  = afrleaf(i,m)-aleaf(i,m)
-            if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then 
+            if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then
               term1 = afrstem(i,m)/(afrstem(i,m)+afrroot(i,m))
               term2 = afrroot(i,m)/(afrstem(i,m)+afrroot(i,m))
             else
               term1 = 0.0
               term2 = 0.0
-            endif 
+            endif
             astem(i,m) = afrstem(i,m) + diff*term1
             aroot(i,m) = afrroot(i,m) + diff*term2
             afrleaf(i,m)=aleaf(i,m)
@@ -415,24 +440,24 @@ c
 500   continue
 
 !>
-!!rule 2 overrides rule 1 above and makes sure that we do not allow the 
-!!amount of leaves on trees and crops (i.e. pfts 1 to 7) to exceed 
-!!an amount such that the remaining woody biomass cannot support. 
-!!if this happens, allocation to leaves is reduced and most npp 
-!!is allocated to stem and roots, in a proportion based on calculated 
-!!afrstem and afrroot. for grasses this rule essentially constrains 
-!!the root:shoot ratio, meaning that the model grasses can't have 
+!!rule 2 overrides rule 1 above and makes sure that we do not allow the
+!!amount of leaves on trees and crops (i.e. pfts 1 to 7) to exceed
+!!an amount such that the remaining woody biomass cannot support.
+!!if this happens, allocation to leaves is reduced and most npp
+!!is allocated to stem and roots, in a proportion based on calculated
+!!afrstem and afrroot. for grasses this rule essentially constrains
+!!the root:shoot ratio, meaning that the model grasses can't have
 !!lots of leaves without having a reasonable amount of roots.
 !!
       do 530 j = 1, icc
         n=sort(j)
         do 540 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
-c         find min. stem+root biomass needed to support the green leaf 
+         if (fcancmx(i,j).gt.0.0) then
+c         find min. stem+root biomass needed to support the green leaf
 c         biomass.
           mnstrtms(i,j)=eta(n)*(gleafmas(i,j)**kappa(n))
 c
-          if( (stemmass_s(i,j)+rootmass_s(i,j)).lt.mnstrtms(i,j)) then   
+          if( (stemmass(i,j)+rootmass(i,j)).lt.mnstrtms(i,j)) then
             if( (afrstem(i,j)+afrroot(i,j)).gt.abszero ) then
               aleaf(i,j)=min(0.05,afrleaf(i,j))
               diff  = afrleaf(i,j)-aleaf(i,j)
@@ -461,10 +486,10 @@ c
       do 541 j = 1, icc
         n=sort(j)
         do 542 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
+         if (fcancmx(i,j).gt.0.0) then
           if( (stemmass(i,j)+gleafmas(i,j)).gt.0.05)then
             if( (rootmass(i,j)/(stemmass(i,j)+gleafmas(i,j))).
-     &      lt.rtsrmin(n) ) then  
+     &      lt.rtsrmin(n) ) then
               astem(i,j)=min(0.05,afrstem(i,j))
               diff = afrstem(i,j)-astem(i,j)
               afrstem(i,j)=afrstem(i,j)-diff
@@ -566,12 +591,12 @@ c            aroot(i,j) = afrroot(i,j)
 !!
       do 550 j = 1, icc
         do 560 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
+         if (fcancmx(i,j).gt.0.0) then
           if( (afrleaf(i,j).lt.0.0).or.(afrstem(i,j).lt.0.0).or.
      &        (afrroot(i,j).lt.0.0))then
            write(6,2200) i,j
-2200       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions 
-     &              negative') 
+2200       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions
+     & negative')
            write(6,2100)afrleaf(i,j),afrstem(i,j),afrroot(i,j)
 2100       format(' aleaf = ',f12.9,' astem = ',f12.9,' aroot = ',f12.9)
            call xit('allocate',-3)
@@ -582,9 +607,9 @@ c            aroot(i,j) = afrroot(i,j)
 c
       do 580 j = 1, icc
         do 590 i = il1, il2
-         if (fcancmx(i,j).gt.0.0) then 
-          if(abs(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j)-1.0).gt.abszero) 
-     &    then  
+         if (fcancmx(i,j).gt.0.0) then
+          if(abs(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j)-1.0).gt.abszero)
+     &    then
            write(6,2300) i,j,(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j))
 2300       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions
      &not adding to one. sum  = ',f12.7)
@@ -596,4 +621,3 @@ c
 c
       return
       end
-

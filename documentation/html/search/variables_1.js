@@ -7,12 +7,18 @@ var searchData=
   ['bioclimrt',['bioclimrt',['../namespacectem__params.html#a6b5937d5ed79accdf5415c1ab6e1bc48',1,'ctem_params']]],
   ['bleafmas',['bleafmas',['../structctem__statevars_1_1veg__rot.html#a9c9f85a3e1d9255d0d9c7e13c733b05b',1,'ctem_statevars::veg_rot::bleafmas()'],['../structctem__statevars_1_1veg__gat.html#a0adf3e8544766c0c2b1aa5bf5a35f166',1,'ctem_statevars::veg_gat::bleafmas()']]],
   ['bmasthrs',['bmasthrs',['../namespacectem__params.html#a49b01c9f504b799a16e1aa9224c1011f',1,'ctem_params']]],
+<<<<<<< HEAD
   ['bmasveg',['bmasveg',['../structctem__statevars_1_1veg__rot.html#ae0675746c2a15212d1c79d72ecc9e54d',1,'ctem_statevars::veg_rot::bmasveg()'],['../structctem__statevars_1_1veg__gat.html#a7c2a10c4526ca44bf403eaba254d892d',1,'ctem_statevars::veg_gat::bmasveg()']]],
   ['bmoss',['bmoss',['../namespacectem__params.html#a23ae1a2b2657682100b05a0a5554f36f',1,'ctem_params']]],
   ['bnf',['bnf',['../structctem__statevars_1_1veg__rot.html#afa708b80252e25bb9f3318db82244f01',1,'ctem_statevars::veg_rot::bnf()'],['../structctem__statevars_1_1veg__gat.html#a3e19e64fa7577fd4376bd620245d8443',1,'ctem_statevars::veg_gat::bnf()']]],
   ['bnf_5fanthrop',['bnf_anthrop',['../structctem__statevars_1_1veg__rot.html#a7234a7c13b9a9e1db4171151f489d9ba',1,'ctem_statevars::veg_rot::bnf_anthrop()'],['../structctem__statevars_1_1veg__gat.html#a4cd1626a87c97b3f3e447ccfedef4ee9',1,'ctem_statevars::veg_gat::bnf_anthrop()']]],
   ['bnf_5fnatural',['bnf_natural',['../structctem__statevars_1_1veg__rot.html#ad1a31a70ee3f3555938555690d00ab8f',1,'ctem_statevars::veg_rot::bnf_natural()'],['../structctem__statevars_1_1veg__gat.html#a9887a95cfc5fbbdafa7c90a3ff06443c',1,'ctem_statevars::veg_gat::bnf_natural()']]],
   ['bnfveg',['bnfveg',['../structctem__statevars_1_1veg__rot.html#a1421d83c9cf222d2192718ac8927318b',1,'ctem_statevars::veg_rot::bnfveg()'],['../structctem__statevars_1_1veg__gat.html#a7367d7055bc30b9ff3d6cac1f3b376da',1,'ctem_statevars::veg_gat::bnfveg()']]],
+=======
+  ['bmasthrs_5ffire',['bmasthrs_fire',['../namespacectem__params.html#a62e7197e6f7c9c31dc86998dc8c9ebf2',1,'ctem_params']]],
+  ['bmasveg',['bmasveg',['../structctem__statevars_1_1veg__rot.html#ae0675746c2a15212d1c79d72ecc9e54d',1,'ctem_statevars::veg_rot::bmasveg()'],['../structctem__statevars_1_1veg__gat.html#a7c2a10c4526ca44bf403eaba254d892d',1,'ctem_statevars::veg_gat::bmasveg()']]],
+  ['bmoss',['bmoss',['../namespacectem__params.html#a23ae1a2b2657682100b05a0a5554f36f',1,'ctem_params']]],
+>>>>>>> origin/develop
   ['bsratelt',['bsratelt',['../namespacectem__params.html#a86508a3d766b05968fd6868894630b41',1,'ctem_params']]],
   ['bsratelt_5fg',['bsratelt_g',['../namespacectem__params.html#af429d00148e673d58d18e9d3a419ee66',1,'ctem_params']]],
   ['bsrateltms',['bsrateltms',['../namespacectem__params.html#aba3dc779db095e9a91c71fa765ce42c5',1,'ctem_params']]],

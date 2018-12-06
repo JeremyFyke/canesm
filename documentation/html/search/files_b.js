@@ -1,5 +1,6 @@
 var searchData=
 [
+<<<<<<< HEAD
   ['tfreez_2ef',['TFREEZ.f',['../TFREEZ_8f.html',1,'']]],
   ['tmcalc_2ef',['TMCALC.f',['../TMCALC_8f.html',1,'']]],
   ['tmelt_2ef',['TMELT.f',['../TMELT_8f.html',1,'']]],
@@ -12,4 +13,10 @@ var searchData=
   ['tsprep_2ef',['TSPREP.f',['../TSPREP_8f.html',1,'']]],
   ['turnover_2ef',['turnover.f',['../turnover_8f.html',1,'']]],
   ['twcalc_2ef',['TWCALC.f',['../TWCALC_8f.html',1,'']]]
+=======
+  ['peatlands_5fmod_2ef90',['peatlands_mod.f90',['../peatlands__mod_8f90.html',1,'']]],
+  ['phenolgy_2ef90',['phenolgy.f90',['../phenolgy_8f90.html',1,'']]],
+  ['phtsyn3_2ef',['PHTSYN3.f',['../PHTSYN3_8f.html',1,'']]],
+  ['prepareoutputs_2ef90',['prepareOutputs.f90',['../prepareOutputs_8f90.html',1,'']]]
+>>>>>>> origin/develop
 ];

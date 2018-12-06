@@ -6,11 +6,9 @@ var structctem__statevars_1_1ctem__gridavg__monthly =
     [ "bnf_natural_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a11ababb5561fba43da85d95062d56f36", null ],
     [ "bterm_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a5e535b8247c7b99df2257a5af98d45ec", null ],
     [ "burnfrac_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#af3b8681ab580351938fcc8274641d3ce", null ],
-    [ "ch4dyn1_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a656766c932754093878af3fbbb25a28c", null ],
-    [ "ch4dyn2_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a9eb9b6649323fc2f0a1b341c655e551c", null ],
     [ "ch4soills_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a37626703e60feea0e35c5b9312825ef7", null ],
-    [ "ch4wet1_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a2157a1f6aa3a8e84bd94776133ff43a4", null ],
-    [ "ch4wet2_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#aa20f28827b0823e33a27ed8080efd0e6", null ],
+    [ "ch4wetdyn_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a33ae1f2b93eb3bc0d0b6f6f60dba0278", null ],
+    [ "ch4wetspec_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a63d2e5aa234d96d7bebba5c78aa64d53", null ],
     [ "emit_bc_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#adb19a87136c1bfdb966749fa0db1ab27", null ],
     [ "emit_ch4_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a3f526e8bf1cb04ec9f55cadef44000a8", null ],
     [ "emit_co2_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#ae5b37437cba63a7ea52c7957ab183d81", null ],
@@ -61,7 +59,12 @@ var structctem__statevars_1_1ctem__gridavg__monthly =
     [ "stemns2s_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#abba34d357db75d4035ab3b10433e483c", null ],
     [ "totcmass_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#ad5975823406210db60cbe05d111215d2", null ],
     [ "vgbiomas_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#aeef22f174c428abff053f979c8002eb7", null ],
+<<<<<<< HEAD
     [ "vgbiomasns_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a935cad1376ba036748178394d6b7ca67", null ],
     [ "vgbiomass_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#ae73b61d39f5b79b75c88c6c2cfdf69c1", null ],
     [ "wetfdyn_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a2edef4fc7635c7c418d80fc1b80eb5c5", null ]
+=======
+    [ "wetfdyn_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a2edef4fc7635c7c418d80fc1b80eb5c5", null ],
+    [ "wetfpres_mo_g", "structctem__statevars_1_1ctem__gridavg__monthly.html#a2132f1983e9d6eac68567c7435936b91", null ]
+>>>>>>> origin/develop
 ];

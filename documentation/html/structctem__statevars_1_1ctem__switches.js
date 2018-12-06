@@ -12,8 +12,11 @@ var structctem__statevars_1_1ctem__switches =
     [ "domonthoutput", "structctem__statevars_1_1ctem__switches.html#a34dbd55de80592ffc606195bfa8fc404", null ],
     [ "doperpftoutput", "structctem__statevars_1_1ctem__switches.html#a1b6607120fb9c5497adbab9c8730f5b4", null ],
     [ "dopertileoutput", "structctem__statevars_1_1ctem__switches.html#a1924e505ca103581172e57bf31e6d19b", null ],
+<<<<<<< HEAD
     [ "ferfile", "structctem__statevars_1_1ctem__switches.html#afb74df3a9e25602404d285f9bbd1e557", null ],
     [ "fertilizeron", "structctem__statevars_1_1ctem__switches.html#af03b23b4ab07386c26d8d42733b7e060", null ],
+=======
+>>>>>>> origin/develop
     [ "fixedyearch4", "structctem__statevars_1_1ctem__switches.html#a81bf465daf84c60c67fdf5d310511488", null ],
     [ "fixedyearco2", "structctem__statevars_1_1ctem__switches.html#af9b1e426ffdf1f8951e52ff53ea924e8", null ],
     [ "fixedyeardep", "structctem__statevars_1_1ctem__switches.html#a3fdbf1c11e925203561452869e6b4ae7", null ],
@@ -59,7 +62,10 @@ var structctem__statevars_1_1ctem__switches =
     [ "metfileta", "structctem__statevars_1_1ctem__switches.html#ac32662b75a1da0551a14a4eb2b1a70e5", null ],
     [ "metfileuv", "structctem__statevars_1_1ctem__switches.html#aae7bb2719700aa8516d0a16721cfbb2a", null ],
     [ "metloop", "structctem__statevars_1_1ctem__switches.html#a8d13c95bba617f2740e2f24d51a0b8dd", null ],
+<<<<<<< HEAD
     [ "ncycle_on", "structctem__statevars_1_1ctem__switches.html#a33a6138c6c2f4f9c21ced75795e7eef5", null ],
+=======
+>>>>>>> origin/develop
     [ "obswetffile", "structctem__statevars_1_1ctem__switches.html#a5a40baa01f76ac4a97405e8b4ad2c6b8", null ],
     [ "output_directory", "structctem__statevars_1_1ctem__switches.html#a19fc3088ccacb9ad6be0033d211478fa", null ],
     [ "pftcompetition", "structctem__statevars_1_1ctem__switches.html#aec15022cfcf98cfecd98da2f2f6a6b68", null ],

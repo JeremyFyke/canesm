@@ -1,5 +1,9 @@
 var searchData=
 [
+<<<<<<< HEAD
+=======
+  ['l2max',['l2max',['../namespacectem__params.html#a7fb1effc3cb34b617a53f8a1105352af',1,'ctem_params']]],
+>>>>>>> origin/develop
   ['laimax',['laimax',['../namespacectem__params.html#a5f1d357569ec65010a0af2cc4867c1b3',1,'ctem_params']]],
   ['laimin',['laimin',['../namespacectem__params.html#aa5921437e997678010428577c648b01a',1,'ctem_params']]],
   ['lambda',['lambda',['../structctem__statevars_1_1veg__gat.html#abbccacdea04d42346d27951d422a7ddb',1,'ctem_statevars::veg_gat']]],
@@ -35,9 +39,14 @@ var searchData=
   ['lucltrin',['lucltrin',['../structctem__statevars_1_1veg__rot.html#abe065c997626550175c3b098914840b4',1,'ctem_statevars::veg_rot::lucltrin()'],['../structctem__statevars_1_1veg__gat.html#aa3d9e02c11f4d41d8199b352c45815c5',1,'ctem_statevars::veg_gat::lucltrin()']]],
   ['lucsocin',['lucsocin',['../structctem__statevars_1_1veg__rot.html#a8abbde4c483ab277f0cb371586f7e2dc',1,'ctem_statevars::veg_rot::lucsocin()'],['../structctem__statevars_1_1veg__gat.html#a9945abd11d50ee3284a31c7f5e637515',1,'ctem_statevars::veg_gat::lucsocin()']]],
   ['luctime',['luctime',['../namespacemodel__state__drivers.html#a6d4759e399c36757f852b4648ce8e14d',1,'model_state_drivers']]],
+<<<<<<< HEAD
   ['lwrthrsh',['lwrthrsh',['../namespacectem__params.html#ab6e405d354d6183b13fd4653971907ba',1,'ctem_params']]],
   ['lygleafmasmax',['lygleafmasmax',['../structctem__statevars_1_1veg__rot.html#a5e704ee621e3e7b9bb52cd4de9868856',1,'ctem_statevars::veg_rot::lygleafmasmax()'],['../structctem__statevars_1_1veg__gat.html#a8b1f975ae5b7bd04af001674ae78adfe',1,'ctem_statevars::veg_gat::lygleafmasmax()']]],
   ['lyrootmassmax',['lyrootmassmax',['../structctem__statevars_1_1veg__rot.html#ad5332d38f6bd01a42accbf0770f02f4b',1,'ctem_statevars::veg_rot::lyrootmassmax()'],['../structctem__statevars_1_1veg__gat.html#a2da885f3a04c5a5ca5ae5cee50fbe722',1,'ctem_statevars::veg_gat::lyrootmassmax()']]],
+=======
+  ['lwrlthrs',['lwrlthrs',['../namespacectem__params.html#a4e6ad236fa1a30bbc7841a03cce0fb37',1,'ctem_params']]],
+  ['lwrthrsh',['lwrthrsh',['../namespacectem__params.html#ab6e405d354d6183b13fd4653971907ba',1,'ctem_params']]],
+>>>>>>> origin/develop
   ['lyrotmas',['lyrotmas',['../structctem__statevars_1_1veg__rot.html#ae95794630e8c0ce681bb7f35985b38b9',1,'ctem_statevars::veg_rot::lyrotmas()'],['../structctem__statevars_1_1veg__gat.html#a73c08c1c116bed7223b8f606e5c2fe11',1,'ctem_statevars::veg_gat::lyrotmas()']]],
   ['lystemmassmax',['lystemmassmax',['../structctem__statevars_1_1veg__rot.html#ad63128f796a27efc3556fb84044adb75',1,'ctem_statevars::veg_rot::lystemmassmax()'],['../structctem__statevars_1_1veg__gat.html#a7ed80e9d931de29710671c04bc667bd5',1,'ctem_statevars::veg_gat::lystemmassmax()']]],
   ['lystmmas',['lystmmas',['../structctem__statevars_1_1veg__rot.html#a8e533f301001b882a885e65d4495baae',1,'ctem_statevars::veg_rot::lystmmas()'],['../structctem__statevars_1_1veg__gat.html#ab9e0ed17b680c8c61acc7c5bfe2bca53',1,'ctem_statevars::veg_gat::lystmmas()']]]

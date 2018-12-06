@@ -6,7 +6,11 @@ var searchData=
   ['snoalba',['snoalba',['../SNOALBA_8f.html#a414a4eaf6a7d196c40633aa1c1ab2159',1,'SNOALBA.f']]],
   ['snovap',['snovap',['../SNOVAP_8f.html#a64f8b35d4ad3e8ced53867425e4500d3',1,'SNOVAP.f']]],
   ['soil_5fch4uptake',['soil_ch4uptake',['../soil__ch4uptake_8f90.html#aebefbb01731046a17391218333b28448',1,'soil_ch4uptake.f90']]],
+<<<<<<< HEAD
   ['startfunc',['startfunc',['../namespacexmlmanager.html#af90878b3254068d4c21a361aaa81ed6c',1,'xmlmanager']]],
+=======
+  ['startfunc',['startfunc',['../xmlManager_8f90.html#af90878b3254068d4c21a361aaa81ed6c',1,'xmlmanager']]],
+>>>>>>> origin/develop
   ['stepinterpolation',['stepinterpolation',['../namespacemetdisaggmodule.html#a711dcd9dae047f30760b7dfb17de9467',1,'metdisaggmodule']]],
   ['subcan',['subcan',['../SUBCAN_8f.html#a7821b148b27a4db899e0cdf8ece2379a',1,'SUBCAN.f']]]
 ];

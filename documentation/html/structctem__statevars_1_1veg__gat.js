@@ -1,6 +1,5 @@
 var structctem__statevars_1_1veg__gat =
 [
-    [ "actlyr", "structctem__statevars_1_1veg__gat.html#a45bd2d0c4ba48ef40227bf70bbfc556e", null ],
     [ "afrleaf", "structctem__statevars_1_1veg__gat.html#aa78bfdc1d005c92664ed2fafb724ef67", null ],
     [ "afrroot", "structctem__statevars_1_1veg__gat.html#a761d02e761e0451993829ecbfaca4250", null ],
     [ "afrstem", "structctem__statevars_1_1veg__gat.html#a194883b004cfcfd925d7e7c2688b29c5", null ],
@@ -45,10 +44,8 @@ var structctem__statevars_1_1veg__gat =
     [ "cfluxcs", "structctem__statevars_1_1veg__gat.html#aefbe93397c0e2866eb3ec46c302b082c", null ],
     [ "ch4_soills", "structctem__statevars_1_1veg__gat.html#a5da13376de8ebf44de19c03fffc63e68", null ],
     [ "ch4conc", "structctem__statevars_1_1veg__gat.html#a58c9eb2d0e44eff8d71e04633e2dc9f8", null ],
-    [ "ch4dyn1", "structctem__statevars_1_1veg__gat.html#a9ec9833a16dbbb2b7465272da6924d9b", null ],
-    [ "ch4dyn2", "structctem__statevars_1_1veg__gat.html#a79a2527c12e709fb46b03a7b167511c9", null ],
-    [ "ch4wet1", "structctem__statevars_1_1veg__gat.html#ac99ca0240b54241d3045dbfbd46e83c9", null ],
-    [ "ch4wet2", "structctem__statevars_1_1veg__gat.html#a5e88723e69339ab0ce00db365184e9c4", null ],
+    [ "ch4wetdyn", "structctem__statevars_1_1veg__gat.html#aa4c353f22594c98e578f28c1f0df5ebc", null ],
+    [ "ch4wetspec", "structctem__statevars_1_1veg__gat.html#a07464c09ccfb4d1323f2ce7dba72f41b", null ],
     [ "claygat", "structctem__statevars_1_1veg__gat.html#aa7ab1f608d304144a3f434404564e45a", null ],
     [ "cmasvegc", "structctem__statevars_1_1veg__gat.html#ae45c14d17078cba9bf543985573739bc", null ],
     [ "cmossmas", "structctem__statevars_1_1veg__gat.html#a7520bff40a0b797b63e8b56405a7571a", null ],
@@ -89,7 +86,6 @@ var structctem__statevars_1_1veg__gat =
     [ "flinacc_gat", "structctem__statevars_1_1veg__gat.html#ae25c7106e8650af2956ecc35c6961a2c", null ],
     [ "flutacc_gat", "structctem__statevars_1_1veg__gat.html#acd757b45b4ae7400f63db7925beb0a3e", null ],
     [ "fsinacc_gat", "structctem__statevars_1_1veg__gat.html#abcde675be23dd7f4816f7e33a80d9341", null ],
-    [ "ftable", "structctem__statevars_1_1veg__gat.html#abefa110277276bf76a9120f526fe4ce9", null ],
     [ "gavglai", "structctem__statevars_1_1veg__gat.html#ac1dd257ff4997aaa914c15bde7110ce9", null ],
     [ "gavgltms", "structctem__statevars_1_1veg__gat.html#a191a120cb8571265716e71f6b943f547", null ],
     [ "gavgscms", "structctem__statevars_1_1veg__gat.html#a33e9dd968fe676f019aa910c99118d99", null ],

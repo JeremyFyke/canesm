@@ -8,9 +8,7 @@
      2      ailcgsgat,   fcancsgat,   fcancgat,     rmatctemgat,
      3      co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat, 
      4      co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat, 
-     5      cfluxcsgat,  
-     +      ancsveggat,  ancgveggat,
-     +      rmlcsveggat,
+     5      cfluxcsgat,  ancsveggat,  ancgveggat,   rmlcsveggat,
      6      rmlcgveggat, canresgat,   sdepgat,      ch4concgat,
      7      sandgat,     claygat,     orgmgat,
      8      anveggat,    rmlveggat,   tbaraccgat_m, prbfrhucgat,
@@ -45,8 +43,8 @@
      &      btermgat,     ltermgat,   mtermgat,daylgat,dayl_maxgat,
      &      nbpveggat, hetroresveggat, autoresveggat,litresveggat,
      &      soilcresveggat,burnvegfgat, pstemmassgat, pgleafmassgat,
-     &      ch4wet1gat, ch4wet2gat, slopefracgat,
-     &       wetfdyngat, ch4dyn1gat, ch4dyn2gat, ch4soillsgat,
+     &      ch4WetSpecgat, slopefracgat,
+     &       wetfdyngat, ch4WetDyngat, ch4soillsgat,
      &      twarmmgat,    tcoldmgat,     gdd5gat,
      1      ariditygat, srplsmongat,  defctmongat, anndefctgat,
      2      annsrplsgat,   annpcpgat,  dry_season_lengthgat,
@@ -67,9 +65,7 @@ c
      w      ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,
      x      co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,
      y      co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,
-     z      cfluxcsrow,     
-     +      ancsvegrow,   ancgvegrow,
-     +      rmlcsvegrow,
+     z      cfluxcsrow,  ancsvegrow,  ancgvegrow,   rmlcsvegrow,
      1      rmlcgvegrow, canresrow,   sdeprow,      ch4concrow,
      2      sandrow,     clayrow,     orgmrow,
      3      anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucrow,
@@ -104,8 +100,8 @@ c
      &      btermrow,     ltermrow,   mtermrow, daylrow,dayl_maxrow,
      &      nbpvegrow,   hetroresvegrow, autoresvegrow,litresvegrow,
      &      soilcresvegrow, burnvegfrow, pstemmassrow,pgleafmassrow,
-     &      ch4wet1row, ch4wet2row, slopefracrow,
-     &      wetfdynrow, ch4dyn1row, ch4dyn2row, ch4soillsrow,
+     &      ch4WetSpecrow, slopefracrow,
+     &      wetfdynrow, ch4WetDynrow, ch4soillsrow,
      &      twarmmrow,    tcoldmrow,     gdd5row,
      1      aridityrow, srplsmonrow,  defctmonrow, anndefctrow,
      2      annsrplsrow,   annpcprow,  dry_season_lengthrow,
@@ -156,8 +152,7 @@ c
      7      co2i1csgat(ilg,icc),      co2i2cggat(ilg,icc),
      8      co2i2csgat(ilg,icc),      xdiffusgat(ilg),
      9      slaigat(ilg,icc),         cfluxcggat(ilg),
-     a      cfluxcsgat(ilg),         
-     +      ancsveggat(ilg,icc),
+     a      cfluxcsgat(ilg),          ancsveggat(ilg,icc),
      b      ancgveggat(ilg,icc),      rmlcsveggat(ilg,icc),
      c      rmlcgveggat(ilg,icc),     canresgat(ilg),
      d      sdepgat(ilg),             ch4concgat(ilg)
@@ -255,8 +250,7 @@ c
      7      co2i1csrow(nlat,nmos,icc),   co2i2cgrow(nlat,nmos,icc),
      8      co2i2csrow(nlat,nmos,icc),   xdiffus(nlat),
      9      slairow(nlat,nmos,icc),      cfluxcgrow(nlat,nmos),
-     a      cfluxcsrow(nlat,nmos),      
-     +      ancsvegrow(nlat,nmos,icc),
+     a      cfluxcsrow(nlat,nmos),       ancsvegrow(nlat,nmos,icc),
      b      ancgvegrow(nlat,nmos,icc),   rmlcsvegrow(nlat,nmos,icc),
      c      rmlcgvegrow(nlat,nmos,icc),  canresrow(nlat,nmos),
      d      sdeprow(nlat,nmos),          ch4concrow(nlat,nmos)
@@ -298,24 +292,24 @@ c
      d      alvsctmrow(nlat,nmos,ican),    alirctmrow(nlat,nmos,ican),
      e      gavglairow(nlat,nmos)
 c
-      real  npprow(nlat,nmos),               neprow(nlat,nmos),
-     1      hetroresrow(nlat,nmos),          autoresrow(nlat,nmos),
-     2      soilresprow(nlat,nmos),          rmrow(nlat,nmos),
+      real  npprow(nlat,nmos),             neprow(nlat,nmos),
+     1      hetroresrow(nlat,nmos),        autoresrow(nlat,nmos),
+     2      soilresprow(nlat,nmos),        rmrow(nlat,nmos),
      2      rgrow(nlat,nmos),
-     3      nbprow(nlat,nmos),               litresrow(nlat,nmos),
-     4      socresrow(nlat,nmos),            gpprow(nlat,nmos),
-     5      dstcemlsrow(nlat,nmos),          litrfallrow(nlat,nmos),
-     6      humiftrsrow(nlat,nmos),          veghghtrow(nlat,nmos,icc),
-     7      rootdpthrow(nlat,nmos,icc),      rmlrow(nlat,nmos),
-     8      rmsrow(nlat,nmos),               rmrrow(nlat,nmos),
-     9      tltrleafrow(nlat,nmos,icc),      tltrstemrow(nlat,nmos,icc),
-     a      tltrrootrow(nlat,nmos,icc),      leaflitrrow(nlat,nmos,icc),
-     b      roottemprow(nlat,nmos,icc),      afrleafrow(nlat,nmos,icc),
-     c      afrstemrow(nlat,nmos,icc),       afrrootrow(nlat,nmos,icc),
-     d      wtstatusrow(nlat,nmos,icc),      ltstatusrow(nlat,nmos,icc),
-     e      burnfracrow(nlat,nmos),         smfuncvegrow(nlat,nmos,icc),
-     f      lucemcomrow(nlat,nmos),          lucltrinrow(nlat,nmos),
-     g      lucsocinrow(nlat,nmos),          nppvegrow(nlat,nmos,icc),
+     3      nbprow(nlat,nmos),             litresrow(nlat,nmos),
+     4      socresrow(nlat,nmos),          gpprow(nlat,nmos),
+     5      dstcemlsrow(nlat,nmos),        litrfallrow(nlat,nmos),
+     6      humiftrsrow(nlat,nmos),        veghghtrow(nlat,nmos,icc),
+     7      rootdpthrow(nlat,nmos,icc),    rmlrow(nlat,nmos),
+     8      rmsrow(nlat,nmos),             rmrrow(nlat,nmos),
+     9      tltrleafrow(nlat,nmos,icc),    tltrstemrow(nlat,nmos,icc),
+     a      tltrrootrow(nlat,nmos,icc),    leaflitrrow(nlat,nmos,icc),
+     b      roottemprow(nlat,nmos,icc),    afrleafrow(nlat,nmos,icc),
+     c      afrstemrow(nlat,nmos,icc),     afrrootrow(nlat,nmos,icc),
+     d      wtstatusrow(nlat,nmos,icc),    ltstatusrow(nlat,nmos,icc),
+     e      burnfracrow(nlat,nmos),       smfuncvegrow(nlat,nmos,icc),
+     f      lucemcomrow(nlat,nmos),        lucltrinrow(nlat,nmos),
+     g      lucsocinrow(nlat,nmos),        nppvegrow(nlat,nmos,icc),
      h      dstcemls3row(nlat,nmos)
 c
 c--- Fire variables
@@ -348,13 +342,11 @@ c
      5    re_alloc_s2lrow(nlat,nmos,icc),re_alloc_r2lrow(nlat,nmos,icc), 
      6     re_alloc_sr2lrow(nlat,nmos,icc)
 
-c--- Methane related variables
-        real slopefracrow(nlat,nmos,8),    slopefracgat(ilg,8),
-     2       ch4wet1row(nlat,nmos),        ch4wet1gat(ilg),
-     3       ch4wet2row(nlat,nmos),        ch4wet2gat(ilg),
-     4       wetfdynrow(nlat,nmos),        wetfdyngat(ilg),
-     5       ch4dyn1row(nlat,nmos),        ch4dyn1gat(ilg),
-     6       ch4dyn2row(nlat,nmos),        ch4dyn2gat(ilg),
+c   Methane related variables
+        real slopefracrow(nlat,nmos,8),      slopefracgat(ilg,8),
+     2       ch4WetSpecrow(nlat,nmos),         ch4WetSpecgat(ilg),
+     4       wetfdynrow(nlat,nmos),         wetfdyngat(ilg),
+     5       ch4WetDynrow(nlat,nmos),         ch4WetDyngat(ilg),
      7       ch4soillsrow(nlat,nmos),      ch4soillsgat(ilg)
 
 
@@ -410,7 +402,6 @@ c--- Nitrogen related variables
 
 
 c----------------------------------------------------------------------
-
       do 100 k=1,nml
           sdepgat(k)      = sdeprow(ilmos(k),jlmos(k))
           co2concgat(k)   = co2concrow(ilmos(k),jlmos(k))
@@ -468,11 +459,9 @@ c----------------------------------------------------------------------
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
           end do
-          ch4wet1gat(k)   = ch4wet1row(ilmos(k),jlmos(k))
-          ch4wet2gat(k)   = ch4wet2row(ilmos(k),jlmos(k))
+          ch4WetSpecgat(k)   = ch4WetSpecrow(ilmos(k),jlmos(k))
           wetfdyngat(k)   = wetfdynrow(ilmos(k),jlmos(k))
-          ch4dyn1gat(k)   = ch4dyn1row(ilmos(k),jlmos(k))
-          ch4dyn2gat(k)   = ch4dyn2row(ilmos(k),jlmos(k))
+          ch4WetDyngat(k)   = ch4WetDynrow(ilmos(k),jlmos(k))
           ch4soillsgat(k) = ch4soillsrow(ilmos(k),jlmos(k))
 
           twarmmgat(k)    = twarmmrow(ilmos(k),jlmos(k))

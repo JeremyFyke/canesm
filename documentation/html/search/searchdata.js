@@ -2,11 +2,17 @@ var indexSectionsWithContent =
 {
   0: "abcdefghijklmnopqrstuvwxz",
   1: "cnosvx",
+<<<<<<< HEAD
   2: "cdfghilmoprx",
   3: "abcdgimnopstvwx",
   4: "abcdefghilmnprstuvwxz",
+=======
+  2: "cdhlmpr",
+  3: "abcdfghilmoprstwx",
+  4: "abcdefghilmnprstuwxz",
+>>>>>>> origin/develop
   5: "abcdefghijklmnopqrstuvwxz",
-  6: "bt"
+  6: "abchmopr"
 };
 
 var indexSectionNames =

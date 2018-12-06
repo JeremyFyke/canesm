@@ -1,6 +1,6 @@
 !> Main model driver for CLASSIC in stand-alone mode using specified boundary
 !! conditions and atmospheric forcing.
-!!
+!!@author D. Verseghy, V. Arora, J. Melton, E. Chan
 !! This driver program initializes the run, reads in CLASSIC input files,
 !! manages the run and the coupling between CLASS and CTEM, calls subroutines
 !! that aggregate and write outputs, and closes the run for this grid cell.
@@ -58,10 +58,11 @@ contains
                                         ctem_tile,resetMosaicAccum
         use class_statevars,     only : class_gat,class_rot,resetAccVars,&
                                         resetclassmon,resetclassyr,initDiagnosticVars
-        use io_driver,           only : class_monthly_aw,ctem_annual_aw,ctem_monthly_aw,&
+        use prepareOutputs,      only : class_monthly_aw,ctem_annual_aw,ctem_monthly_aw,&
                                         ctem_daily_aw,class_annual_aw,class_hh_w,class_daily_aw
         use model_state_drivers, only : read_initialstate,write_restart
-        use generalUtils,        only : findDaylength,findLeapYears,run_model,findCloudiness
+        use generalUtils,        only : findDaylength,findLeapYears,run_model,findCloudiness,&
+                                        findPermafrostVars,initRandomSeed
         use model_state_drivers, only : getInput,updateInput,deallocInput,getMet,updateMet
         use ctemUtilities,       only : dayEndCTEMPreparation,accumulateForCTEM,ctemInit
         use metDisaggModule,     only : disaggMet
@@ -468,35 +469,6 @@ contains
 
         ! These will be allocated the dimension: 'nlat'
 
-        !real, pointer, dimension(:) :: ALIRACC !<Diagnosed total near-infrared albedo of land surface [ ]
-!         real, pointer, dimension(:) :: ALVSACC !<Diagnosed total visible albedo of land surface [ ]
-!         real, pointer, dimension(:) :: EVAPACC !<Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: FLINACC !<Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: FLUTACC !<Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: FSINACC !<Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: GROACC  !<Vegetation growth index [ ]
-!         real, pointer, dimension(:) :: GTACC   !<Diagnosed effective surface black-body temperature [K]
-!         real, pointer, dimension(:) :: HFSACC  !<Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: HMFNACC !<Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: OVRACC  !<Overland flow from top of soil column \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: PREACC  !<Surface precipitation rate \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: PRESACC !<Surface air pressure [Pa]
-!         real, pointer, dimension(:) :: QAACC   !<Specific humidity at reference height \f$[kg kg^{-1} ]\f$
-!         real, pointer, dimension(:) :: QEVPACC !<Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-!         real, pointer, dimension(:) :: RCANACC !<Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: RHOSACC !<Density of snow \f$[kg m^{-3} ]\f$
-!         real, pointer, dimension(:) :: ROFACC  !<Total runoff from soil \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: SCANACC !<Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: SNOACC  !<Mass of snow pack \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: TAACC   !<Air temperature at reference height [K]
-!         real, pointer, dimension(:) :: TCANACC !<Vegetation canopy temperature [K]
-!         real, pointer, dimension(:) :: TSNOACC !<Snowpack temperature [K]
-!         real, pointer, dimension(:) :: UVACC   !<Wind speed \f$[m s^{-1} ]\f$
-!         real, pointer, dimension(:) :: WSNOACC !<Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-!         real, pointer, dimension(:) :: WTBLACC !<Depth of water table in soil [m]
-        !real, pointer, dimension(:) :: ALTOTACC!<Broadband albedo [-]
-        real, pointer, dimension(:) :: CANARE  !<
-        real, pointer, dimension(:) :: SNOARE  !<
         real, pointer, dimension(:) :: CSZROW  !<Cosine of solar zenith angle [ ]
         real, pointer, dimension(:) :: DLONROW !<
         real, pointer, dimension(:) :: DLATROW !<
@@ -540,65 +512,7 @@ contains
         real, pointer, dimension(:) :: FLGROL  !<
         real, pointer, dimension(:) :: GUSTROL !<
         real, pointer, dimension(:) :: DEPBROW !<
-!         real, pointer, dimension(:) :: ALIRROW !<
-!         real, pointer, dimension(:) :: ALVSROW !<
-        !real, pointer, dimension(:) :: CDHROW  !<
-        !real, pointer, dimension(:) :: CDMROW  !<
-!         real, pointer, dimension(:) :: DRROW   !<
-        !real, pointer, dimension(:) :: EFROW   !<
-!         real, pointer, dimension(:) :: FLGGROW !<
-!         real, pointer, dimension(:) :: FLGSROW !<
-!         real, pointer, dimension(:) :: FLGVROW !<
-!         real, pointer, dimension(:) :: FSGGROW !<
-!         real, pointer, dimension(:) :: FSGSROW !<
-!         real, pointer, dimension(:) :: FSGVROW !<
-!         real, pointer, dimension(:) :: FSNOROW !<
-        !real, pointer, dimension(:) :: GAROW   !<
-        !real, pointer, dimension(:) :: GTROW   !<
-!         real, pointer, dimension(:) :: HBLROW  !<
-!         real, pointer, dimension(:) :: HEVCROW !<
-!         real, pointer, dimension(:) :: HEVGROW !<
-!         real, pointer, dimension(:) :: HEVSROW !<
-        !real, pointer, dimension(:) :: HFSROW  !<
-!         real, pointer, dimension(:) :: HFSGROW !<
-!         real, pointer, dimension(:) :: HFSCROW !<
-!         real, pointer, dimension(:) :: HFSSROW !<
-!         real, pointer, dimension(:) :: HMFCROW !<
-!         real, pointer, dimension(:) :: HMFNROW !<
-!         real, pointer, dimension(:) :: HTCCROW !<
-!         real, pointer, dimension(:) :: HTCSROW !<
-!         real, pointer, dimension(:) :: ILMOROW !<
-!         real, pointer, dimension(:) :: PCFCROW !<
-!         real, pointer, dimension(:) :: PCLCROW !<
-!         real, pointer, dimension(:) :: PCPGROW !<
-!         real, pointer, dimension(:) :: PCPNROW !<
-        !real, pointer, dimension(:) :: PETROW  !<
-        !real, pointer, dimension(:) :: QEVPROW !<
-!         real, pointer, dimension(:) :: QFCFROW !<
-!         real, pointer, dimension(:) :: QFCLROW !<
-!         real, pointer, dimension(:) :: QFGROW  !<
-!         real, pointer, dimension(:) :: QFNROW  !<
-        !real, pointer, dimension(:) :: QFSROW  !<
-        !real, pointer, dimension(:) :: QFXROW  !<
-        !real, pointer, dimension(:) :: QGROW   !<
-!         real, pointer, dimension(:) :: ROFROW  !<
-!         real, pointer, dimension(:) :: ROFBROW !<
-!         real, pointer, dimension(:) :: ROFCROW !<
-!         real, pointer, dimension(:) :: ROFNROW !<
-!         real, pointer, dimension(:) :: ROFOROW !<
-!         real, pointer, dimension(:) :: ROFSROW !<
-!         real, pointer, dimension(:) :: ROVGROW !<
-!         real, pointer, dimension(:) :: SFCQROW !<
-!         real, pointer, dimension(:) :: SFCTROW !<
-!         real, pointer, dimension(:) :: SFCUROW !<
-!         real, pointer, dimension(:) :: SFCVROW !<
-        !real, pointer, dimension(:) :: TFXROW  !<
-!         real, pointer, dimension(:) :: UEROW   !<
         real, pointer, dimension(:) :: WTABROW !<  FLAG make so only one of WTABROW and wtableROW ! JM.
-!         real, pointer, dimension(:) :: WTRCROW !<
-!         real, pointer, dimension(:) :: WTRGROW !<
-!         real, pointer, dimension(:) :: WTRSROW !<
-!         real, pointer, dimension(:) :: SFRHROW !<
         real, pointer, dimension(:) :: wtableROW !<Depth of water table in soil [m]
 
         ! These will be allocated the dimension: 'nlat,nmos'
@@ -716,7 +630,7 @@ contains
         real, pointer, dimension(:,:,:) :: THICROT !<
         real, pointer, dimension(:,:,:) :: THLQROT !<
         real, pointer, dimension(:,:,:) :: BIROT   !<
-        real, pointer, dimension(:,:,:) :: DLZWROT !<
+        real, pointer, dimension(:,:,:) :: DLZWROT !<Permeable thickness of soil layer [m]
         real, pointer, dimension(:,:,:) :: GRKSROT !<
         real, pointer, dimension(:,:,:) :: HCPSROT !<
         real, pointer, dimension(:,:,:) :: SANDROT !<Percentage sand content of soil
@@ -726,7 +640,7 @@ contains
         real, pointer, dimension(:,:,:) :: PSIWROT !<
         real, pointer, dimension(:,:,:) :: TCSROT  !<
         real, pointer, dimension(:,:,:) :: THFCROT !<
-        real, pointer, dimension(:,:,:) :: THMROT  !<
+        real, pointer, dimension(:,:,:) :: THMROT  !<Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
         real, pointer, dimension(:,:,:) :: THPROT  !<
         real, pointer, dimension(:,:,:) :: THRROT  !<
         real, pointer, dimension(:,:,:) :: THRAROT !<
@@ -767,17 +681,6 @@ contains
         real, pointer, dimension(:,:) :: FSDBROL  !<
         real, pointer, dimension(:,:) :: FSFBROL  !<
         real, pointer, dimension(:,:) :: FSSBROL  !<
-
-        ! These will be allocated the dimension: 'nlat,ignd'
-
-        !real, pointer, dimension(:,:) :: TBARACC !<Temperature of soil layers [K]
-        !real, pointer, dimension(:,:) :: THALACC !<Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$
-        !real, pointer, dimension(:,:) :: THICACC !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-        !real, pointer, dimension(:,:) :: THLQACC !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-!         real, pointer, dimension(:,:) :: GFLXROW !<
-! !         real, pointer, dimension(:,:) :: HMFGROW !<
-!         real, pointer, dimension(:,:) :: HTCROW  !<
-!         real, pointer, dimension(:,:) :: QFCROW  !<
 
         ! These will be allocated the dimension: 'nlat,nmos,6,50'
         integer, pointer, dimension(:,:,:,:) :: ITCTROT !<
@@ -834,10 +737,10 @@ contains
         integer, pointer :: jhhendd !< day of the year to stop writing the half-hourly output
         integer, pointer :: jdstd   !< day of the year to start writing the daily output
         integer, pointer :: jdendd  !< day of the year to stop writing the daily output
-        integer, pointer :: jhhsty  !< simulation year (iyear) to start writing the half-hourly output
-        integer, pointer :: jhhendy !< simulation year (iyear) to stop writing the half-hourly output
-        integer, pointer :: jdsty   !< simulation year (iyear) to start writing the daily output
-        integer, pointer :: jdendy  !< simulation year (iyear) to stop writing the daily output
+        integer, pointer :: jhhsty  !< simulation year (runyr) to start writing the half-hourly output
+        integer, pointer :: jhhendy !< simulation year (runyr) to stop writing the half-hourly output
+        integer, pointer :: jdsty   !< simulation year (runyr) to start writing the daily output
+        integer, pointer :: jdendy  !< simulation year (runyr) to stop writing the daily output
         integer, pointer :: jmosty    !< Year to start writing out the monthly output files. If you want to write monthly outputs right
         integer, pointer :: fixedYearLUC  !<Set the year to use for land cover if lnduseon is false. If set to -9999,
                                 !<we use the PFT distribution found in the initialization file. Any other year
@@ -930,9 +833,6 @@ contains
         real, pointer, dimension(:,:)  :: orgmgat !(ilg,ignd)
         real, pointer, dimension(:)    :: xdiffusgat !(ilg) ! the corresponding ROW is CLASS's XDIFFUS
         real, pointer, dimension(:)    :: faregat !(ilg)   ! the ROT is FAREROT
-        real, pointer, dimension(:,:)  :: FTABLE !(NLAT,NMOS) !,ALAVG,ALMAX,FTAVG,FTMAX
-        real, pointer, dimension(:,:)  :: ACTLYR !(NLAT,NMOS)
-
 !
         ! Model switches:
         logical, pointer :: ctem_on
@@ -1074,12 +974,11 @@ contains
         real, pointer, dimension(:,:)   :: rmrrow
 
         real, pointer, dimension(:,:,:) :: slopefracrow
-        real, pointer, dimension(:,:)   :: ch4wet1row
-        real, pointer, dimension(:,:)   :: ch4wet2row
-        real, pointer, dimension(:,:)   :: wetfdynrow
-        real, pointer, dimension(:,:)   :: ch4dyn1row
-        real, pointer, dimension(:,:)   :: ch4dyn2row
-        real, pointer, dimension(:,:)   :: ch4soillsrow
+        real, pointer, dimension(:,:) :: wetfrac_presrow
+        real, pointer, dimension(:,:) :: ch4WetSpecrow
+        real, pointer, dimension(:,:) :: wetfdynrow
+        real, pointer, dimension(:,:) :: ch4WetDynrow
+        real, pointer, dimension(:,:) :: ch4soillsrow
 
         real, pointer, dimension(:,:) :: peatdeprow
         real, pointer, dimension(:,:) :: lucemcomrow
@@ -1282,13 +1181,11 @@ contains
         real, pointer, dimension(:)   :: rmrgat
 
         real, pointer, dimension(:,:) :: slopefracgat
-        real, pointer, dimension(:)   :: wetfrac_presgat
-        real, pointer, dimension(:)   :: ch4wet1gat
-        real, pointer, dimension(:)   :: ch4wet2gat
-        real, pointer, dimension(:)   :: wetfdyngat
-        real, pointer, dimension(:)   :: ch4dyn1gat
-        real, pointer, dimension(:)   :: ch4dyn2gat
-        real, pointer, dimension(:)   :: ch4soillsgat
+        real, pointer, dimension(:) :: wetfrac_presgat
+        real, pointer, dimension(:) :: ch4WetSpecgat
+        real, pointer, dimension(:) :: wetfdyngat
+        real, pointer, dimension(:) :: ch4WetDyngat
+        real, pointer, dimension(:) :: ch4soillsgat
 
         real, pointer, dimension(:) :: lucemcomgat
         real, pointer, dimension(:) :: lucltringat
@@ -1390,42 +1287,6 @@ contains
         real, pointer, dimension(:,:) :: lambdagat
         real, pointer, dimension(:,:) :: ccgat
         real, pointer, dimension(:,:) :: mmgat
-!         integer, pointer, dimension(:) :: altotcntr_d
-
-        ! Mosaic level:
-
-!         real, pointer, dimension(:,:) :: PREACC_M
-!         real, pointer, dimension(:,:) :: GTACC_M
-!         real, pointer, dimension(:,:) :: QEVPACC_M
-!         real, pointer, dimension(:,:) :: HFSACC_M
-!         real, pointer, dimension(:,:) :: HMFNACC_M
-!         real, pointer, dimension(:,:) :: ROFACC_M
-!         real, pointer, dimension(:,:) :: SNOACC_M
-!         real, pointer, dimension(:,:) :: OVRACC_M
-!         real, pointer, dimension(:,:) :: WTBLACC_M
-!         real, pointer, dimension(:,:,:) :: TBARACC_M
-!         real, pointer, dimension(:,:,:) :: THLQACC_M
-!         real, pointer, dimension(:,:,:) :: THICACC_M
-!         real, pointer, dimension(:,:,:) :: THALACC_M
-!         real, pointer, dimension(:,:) :: ALVSACC_M
-!         real, pointer, dimension(:,:) :: ALIRACC_M
-!         real, pointer, dimension(:,:) :: RHOSACC_M
-!         real, pointer, dimension(:,:) :: TSNOACC_M
-!         real, pointer, dimension(:,:) :: WSNOACC_M
-!         real, pointer, dimension(:,:) :: SNOARE_M
-!         real, pointer, dimension(:,:) :: TCANACC_M
-!         real, pointer, dimension(:,:) :: RCANACC_M
-!         real, pointer, dimension(:,:) :: SCANACC_M
-!         real, pointer, dimension(:,:) :: GROACC_M
-!         real, pointer, dimension(:,:) :: FSINACC_M
-!         real, pointer, dimension(:,:) :: FLINACC_M
-!         real, pointer, dimension(:,:) :: TAACC_M
-!         real, pointer, dimension(:,:) :: UVACC_M
-!         real, pointer, dimension(:,:) :: PRESACC_M
-!         real, pointer, dimension(:,:) :: QAACC_M
-!         real, pointer, dimension(:,:) :: ALTOTACC_M
-!         real, pointer, dimension(:,:) :: EVAPACC_M
-!         real, pointer, dimension(:,:) :: FLUTACC_M
 
         !      Outputs
 
@@ -1455,102 +1316,9 @@ contains
         real, pointer, dimension(:,:) :: ancgvgac_t
         real, pointer, dimension(:,:) :: rmlcsvga_t
         real, pointer, dimension(:,:) :: rmlcgvga_t
-        real, pointer, dimension(:)   :: CFLUX_GAacc_t
-        real, pointer, dimension(:)   :: USTARBS_GAacc_t
-        real, pointer, dimension(:)   :: ROFBacc_t
-        
-        !     -----------------------
-        !     Grid-averaged variables (denoted with an ending of "_g")
 
-!         real, pointer, dimension(:) ::  fsstar_g
-!         real, pointer, dimension(:) ::  flstar_g
-!         real, pointer, dimension(:) ::  qh_g
-!         real, pointer, dimension(:) ::  qe_g
-!         real, pointer, dimension(:) ::  snomlt_g
-!         real, pointer, dimension(:) ::  beg_g
-!         real, pointer, dimension(:) ::  gtout_g
-!         real, pointer, dimension(:) ::  tpn_g
-!         real, pointer, dimension(:) ::  altot_g
-!         real, pointer, dimension(:) ::  tcn_g
-!         real, pointer, dimension(:) ::  tsn_g
-!         real, pointer, dimension(:) ::  zsn_g
-!
-!         real, pointer, dimension(:) :: WSNOROT_g
-!         real, pointer, dimension(:) :: ROFSROT_g
-!         real, pointer, dimension(:) :: SNOROT_g
-!         real, pointer, dimension(:) :: RHOSROT_g
-!         real, pointer, dimension(:) :: ROFROT_g
-!         real, pointer, dimension(:) :: ZPNDROT_g
-!         real, pointer, dimension(:) :: RCANROT_g
-!         real, pointer, dimension(:) :: SCANROT_g
-!         real, pointer, dimension(:) :: TROFROT_g
-!         real, pointer, dimension(:) :: TROOROT_g
-!         real, pointer, dimension(:) :: TROBROT_g
-!         real, pointer, dimension(:) :: ROFOROT_g
-!         real, pointer, dimension(:) :: ROFBROT_g
-!         real, pointer, dimension(:) :: TROSROT_g
-!         real, pointer, dimension(:) :: FSGVROT_g
-!         real, pointer, dimension(:) :: FSGSROT_g
-!         real, pointer, dimension(:) :: FLGVROT_g
-!         real, pointer, dimension(:) :: FLGSROT_g
-!         real, pointer, dimension(:) :: HFSCROT_g
-!         real, pointer, dimension(:) :: HFSSROT_g
-!         real, pointer, dimension(:) :: HEVCROT_g
-!         real, pointer, dimension(:) :: HEVSROT_g
-!         real, pointer, dimension(:) :: HMFCROT_g
-!         real, pointer, dimension(:) :: HMFNROT_g
-!         real, pointer, dimension(:) :: HTCSROT_g
-!         real, pointer, dimension(:) :: HTCCROT_g
-!         real, pointer, dimension(:) :: FSGGROT_g
-!         real, pointer, dimension(:) :: FLGGROT_g
-!         real, pointer, dimension(:) :: HFSGROT_g
-!         real, pointer, dimension(:) :: HEVGROT_g
-!         real, pointer, dimension(:) :: CDHROT_g
-!         real, pointer, dimension(:) :: CDMROT_g
-!         real, pointer, dimension(:) :: SFCUROT_g
-!         real, pointer, dimension(:) :: SFCVROT_g
-!         real, pointer, dimension(:) :: ACTLYR_g
-!         real, pointer, dimension(:) :: FTABLE_g
-!         real, pointer, dimension(:) :: fc_g
-!         real, pointer, dimension(:) :: fg_g
-!         real, pointer, dimension(:) :: fcs_g
-!         real, pointer, dimension(:) :: fgs_g
-!         real, pointer, dimension(:) :: PCFCROT_g
-!         real, pointer, dimension(:) :: PCLCROT_g
-!         real, pointer, dimension(:) :: PCPGROT_g
-!         real, pointer, dimension(:) :: QFCFROT_g
-!         real, pointer, dimension(:) :: QFGROT_g
-!         real, pointer, dimension(:,:) :: QFCROT_g
-!         real, pointer, dimension(:) :: ROFCROT_g
-!         real, pointer, dimension(:) :: ROFNROT_g
-!         real, pointer, dimension(:) :: WTRSROT_g
-!         real, pointer, dimension(:) :: WTRGROT_g
-!         real, pointer, dimension(:) :: PCPNROT_g
-!         real, pointer, dimension(:) :: QFCLROT_g
-!         real, pointer, dimension(:) :: QFNROT_g
-!         real, pointer, dimension(:) :: WTRCROT_g
-!         real, pointer, dimension(:,:) :: rmlvegrow_g
-!         real, pointer, dimension(:,:) :: anvegrow_g
-!         real, pointer, dimension(:,:) :: HMFGROT_g
-!         real, pointer, dimension(:,:) :: HTCROT_g
-!         real, pointer, dimension(:,:) :: TBARROT_g
-!         real, pointer, dimension(:,:) :: THLQROT_g
-!         real, pointer, dimension(:,:) :: THICROT_g
-!         real, pointer, dimension(:,:) :: GFLXROT_g
-
-        ! Model Switches (rarely changed ones only! The rest are in joboptions file):
-
-        !logical, parameter :: obslght = .false.  ! if true the observed lightning will be used. False means you will use the
-                                               ! lightning climatology from the CTM file. This was brought in for FireMIP runs.
-
-        ! If you intend to have LUC BETWEEN tiles then set this to true:
-        !logical, parameter ::  onetile_perPFT = .False. ! NOTE: This is usually not the behaviour desired unless you are
-                                                     ! running with one PFT on each tile and want them to PFTCompetition for space
-                                                     ! across tiles. In general keep this as False. JM Feb 2016.
-        !
         !============= CTEM array declaration done =============================/
-        !
-        !=======================================================================
+
         !     * PHYSICAL CONSTANTS.
         !     * PARAMETERS IN THE FOLLOWING COMMON BLOCKS ARE NORMALLY DEFINED
         !     * WITHIN THE GCM.
@@ -1788,207 +1556,178 @@ contains
         WTRGGAT  => class_gat%WTRGGAT
         WTRSGAT  => class_gat%WTRSGAT
         wtableGAT => class_gat%wtableGAT
-        QLWOGAT  => class_gat%QLWOGAT
-        SFRHGAT  => class_gat%SFRHGAT
-        FTEMP    => class_gat%FTEMP
-        FVAP     => class_gat%FVAP
-        RIB      => class_gat%RIB
-        FC       => class_gat%FC
-        FG       => class_gat%FG
-        FCS      => class_gat%FCS
-        FGS      => class_gat%FGS
-        RBCOEF   => class_gat%RBCOEF
-        ZSNOW    => class_gat%ZSNOW
-        FSVF     => class_gat%FSVF
-        FSVFS    => class_gat%FSVFS
-        ALVSCN   => class_gat%ALVSCN
-        ALIRCN   => class_gat%ALIRCN
-        ALVSG    => class_gat%ALVSG
-        ALIRG    => class_gat%ALIRG
-        ALVSCS   => class_gat%ALVSCS
-        ALIRCS   => class_gat%ALIRCS
-        ALVSSN   => class_gat%ALVSSN
-        ALIRSN   => class_gat%ALIRSN
-        ALVSGC   => class_gat%ALVSGC
-        ALIRGC   => class_gat%ALIRGC
-        ALVSSC   => class_gat%ALVSSC
-        ALIRSC   => class_gat%ALIRSC
-        TRVSCN   => class_gat%TRVSCN
-        TRIRCN   => class_gat%TRIRCN
-        TRVSCS   => class_gat%TRVSCS
-        TRIRCS   => class_gat%TRIRCS
-        RC       => class_gat%RC
-        RCS      => class_gat%RCS
-        FRAINC   => class_gat%FRAINC
-        FSNOWC   => class_gat%FSNOWC
-        FRAICS   => class_gat%FRAICS
-        FSNOCS   => class_gat%FSNOCS
-        CMASSC   => class_gat%CMASSC
-        CMASCS   => class_gat%CMASCS
-        DISP     => class_gat%DISP
-        DISPS    => class_gat%DISPS
-        ZOMLNC   => class_gat%ZOMLNC
-        ZOELNC   => class_gat%ZOELNC
-        ZOMLNG   => class_gat%ZOMLNG
-        ZOELNG   => class_gat%ZOELNG
-        ZOMLCS   => class_gat%ZOMLCS
-        ZOELCS   => class_gat%ZOELCS
-        ZOMLNS   => class_gat%ZOMLNS
-        ZOELNS   => class_gat%ZOELNS
-        TRSNOWC  => class_gat%TRSNOWC
-        CHCAP    => class_gat%CHCAP
-        CHCAPS   => class_gat%CHCAPS
-        GZEROC   => class_gat%GZEROC
-        GZEROG   => class_gat%GZEROG
-        GZROCS   => class_gat%GZROCS
-        GZROGS   => class_gat%GZROGS
-        G12C     => class_gat%G12C
-        G12G     => class_gat%G12G
-        G12CS    => class_gat%G12CS
-        G12GS    => class_gat%G12GS
-        G23C     => class_gat%G23C
-        G23G     => class_gat%G23G
-        G23CS    => class_gat%G23CS
-        G23GS    => class_gat%G23GS
-        QFREZC   => class_gat%QFREZC
-        QFREZG   => class_gat%QFREZG
-        QMELTC   => class_gat%QMELTC
-        QMELTG   => class_gat%QMELTG
-        EVAPC    => class_gat%EVAPC
-        EVAPCG   => class_gat%EVAPCG
-        EVAPG    => class_gat%EVAPG
-        EVAPCS   => class_gat%EVAPCS
-        EVPCSG   => class_gat%EVPCSG
-        EVAPGS   => class_gat%EVAPGS
-        TCANO    => class_gat%TCANO
-        TCANS    => class_gat%TCANS
-        RAICAN   => class_gat%RAICAN
-        SNOCAN   => class_gat%SNOCAN
-        RAICNS   => class_gat%RAICNS
-        SNOCNS   => class_gat%SNOCNS
-        CWLCAP   => class_gat%CWLCAP
-        CWFCAP   => class_gat%CWFCAP
-        CWLCPS   => class_gat%CWLCPS
-        CWFCPS   => class_gat%CWFCPS
-        TSNOCS   => class_gat%TSNOCS
-        TSNOGS   => class_gat%TSNOGS
-        RHOSCS   => class_gat%RHOSCS
-        RHOSGS   => class_gat%RHOSGS
-        WSNOCS   => class_gat%WSNOCS
-        WSNOGS   => class_gat%WSNOGS
-        TPONDC   => class_gat%TPONDC
-        TPONDG   => class_gat%TPONDG
-        TPNDCS   => class_gat%TPNDCS
-        TPNDGS   => class_gat%TPNDGS
-        ZPLMCS   => class_gat%ZPLMCS
-        ZPLMGS   => class_gat%ZPLMGS
-        ZPLIMC   => class_gat%ZPLIMC
-        ZPLIMG   => class_gat%ZPLIMG
-        CTVSTP   => class_gat%CTVSTP
-        CTSSTP   => class_gat%CTSSTP
-        CT1STP   => class_gat%CT1STP
-        CT2STP   => class_gat%CT2STP
-        CT3STP   => class_gat%CT3STP
-        WTVSTP   => class_gat%WTVSTP
-        WTSSTP   => class_gat%WTSSTP
-        WTGSTP   => class_gat%WTGSTP
-        ISNDGAT  => class_gat%ISNDGAT
-        TBARGAT  => class_gat%TBARGAT
-        THICGAT  => class_gat%THICGAT
-        THLQGAT  => class_gat%THLQGAT
-        BIGAT    => class_gat%BIGAT
-        DLZWGAT  => class_gat%DLZWGAT
-        GRKSGAT  => class_gat%GRKSGAT
-        HCPSGAT  => class_gat%HCPSGAT
-        PSISGAT  => class_gat%PSISGAT
-        PSIWGAT  => class_gat%PSIWGAT
-        TCSGAT   => class_gat%TCSGAT
-        THFCGAT  => class_gat%THFCGAT
-        THMGAT   => class_gat%THMGAT
-        THPGAT   => class_gat%THPGAT
-        THRGAT   => class_gat%THRGAT
-        THRAGAT  => class_gat%THRAGAT
-        ZBTWGAT  => class_gat%ZBTWGAT
-        THLWGAT  => class_gat%THLWGAT
-        GFLXGAT  => class_gat%GFLXGAT
-        HMFGGAT  => class_gat%HMFGGAT
-        HTCGAT   => class_gat%HTCGAT
-        QFCGAT   => class_gat%QFCGAT
-        TBARC    => class_gat%TBARC
-        TBARG    => class_gat%TBARG
-        TBARCS   => class_gat%TBARCS
-        TBARGS   => class_gat%TBARGS
-        THLIQC   => class_gat%THLIQC
-        THLIQG   => class_gat%THLIQG
-        THICEC   => class_gat%THICEC
-        THICEG   => class_gat%THICEG
-        FROOT    => class_gat%FROOT
-        HCPC     => class_gat%HCPC
-        HCPG     => class_gat%HCPG
-        FROOTS   => class_gat%FROOTS
-        TCTOPC   => class_gat%TCTOPC
-        TCBOTC   => class_gat%TCBOTC
-        TCTOPG   => class_gat%TCTOPG
-        TCBOTG   => class_gat%TCBOTG
-        ACIDGAT  => class_gat%ACIDGAT
-        ACVDGAT  => class_gat%ACVDGAT
-        CMASGAT  => class_gat%CMASGAT
-        HGTDGAT  => class_gat%HGTDGAT
-        PAIDGAT  => class_gat%PAIDGAT
-        PAMNGAT  => class_gat%PAMNGAT
-        PAMXGAT  => class_gat%PAMXGAT
-        PSGAGAT  => class_gat%PSGAGAT
-        PSGBGAT  => class_gat%PSGBGAT
-        QA50GAT  => class_gat%QA50GAT
-        ROOTGAT  => class_gat%ROOTGAT
-        RSMNGAT  => class_gat%RSMNGAT
-        VPDAGAT  => class_gat%VPDAGAT
-        VPDBGAT  => class_gat%VPDBGAT
-        ALICGAT  => class_gat%ALICGAT
-        ALVCGAT  => class_gat%ALVCGAT
-        FCANGAT  => class_gat%FCANGAT
-        LNZ0GAT  => class_gat%LNZ0GAT
-        FSDBGAT  => class_gat%FSDBGAT
-        FSFBGAT  => class_gat%FSFBGAT
-        FSSBGAT  => class_gat%FSSBGAT
-        SALBGAT  => class_gat%SALBGAT
-        CSALGAT  => class_gat%CSALGAT
-        ALTG     => class_gat%ALTG
-        ALSNO    => class_gat%ALSNO
-        TRSNOWG  => class_gat%TRSNOWG
-        TSFSGAT  => class_gat%TSFSGAT
-        ITCTGAT  => class_gat%ITCTGAT
-        
-!         ALIRACC => class_rot%ALIRACC
-!         ALVSACC => class_rot%ALVSACC
-!         EVAPACC => class_rot%EVAPACC
-!         FLINACC => class_rot%FLINACC
-!         FLUTACC => class_rot%FLUTACC
-!         FSINACC => class_rot%FSINACC
-!         GROACC  => class_rot%GROACC
-!         GTACC   => class_rot%GTACC
-!         HFSACC  => class_rot%HFSACC
-!         HMFNACC => class_rot%HMFNACC
-!         OVRACC  => class_rot%OVRACC
-!         PREACC  => class_rot%PREACC
-!         PRESACC => class_rot%PRESACC
-!         QAACC   => class_rot%QAACC
-!         QEVPACC => class_rot%QEVPACC
-!         RCANACC => class_rot%RCANACC
-!         RHOSACC => class_rot%RHOSACC
-!         ROFACC  => class_rot%ROFACC
-!         SCANACC => class_rot%SCANACC
-!         SNOACC  => class_rot%SNOACC
-!         TAACC   => class_rot%TAACC
-!         TCANACC => class_rot%TCANACC
-!         TSNOACC => class_rot%TSNOACC
-!         UVACC   => class_rot%UVACC
-!         WSNOACC => class_rot%WSNOACC
-!         WTBLACC => class_rot%WTBLACC
-        !ALTOTACC => class_rot%ALTOTACC
-        CANARE  => class_rot%CANARE
-        SNOARE  => class_rot%SNOARE
-        CSZROW  => class_rot%CSZROW
+        QLWOGAT => class_gat%QLWOGAT
+        SFRHGAT => class_gat%SFRHGAT
+        FTEMP => class_gat%FTEMP
+        FVAP => class_gat%FVAP
+        RIB => class_gat%RIB
+        FC => class_gat%FC
+        FG => class_gat%FG
+        FCS => class_gat%FCS
+        FGS => class_gat%FGS
+        RBCOEF => class_gat%RBCOEF
+        ZSNOW => class_gat%ZSNOW
+        FSVF => class_gat%FSVF
+        FSVFS => class_gat%FSVFS
+        ALVSCN => class_gat%ALVSCN
+        ALIRCN => class_gat%ALIRCN
+        ALVSG => class_gat%ALVSG
+        ALIRG => class_gat%ALIRG
+        ALVSCS => class_gat%ALVSCS
+        ALIRCS => class_gat%ALIRCS
+        ALVSSN => class_gat%ALVSSN
+        ALIRSN => class_gat%ALIRSN
+        ALVSGC => class_gat%ALVSGC
+        ALIRGC => class_gat%ALIRGC
+        ALVSSC => class_gat%ALVSSC
+        ALIRSC => class_gat%ALIRSC
+        TRVSCN => class_gat%TRVSCN
+        TRIRCN => class_gat%TRIRCN
+        TRVSCS => class_gat%TRVSCS
+        TRIRCS => class_gat%TRIRCS
+        RC => class_gat%RC
+        RCS => class_gat%RCS
+        FRAINC => class_gat%FRAINC
+        FSNOWC => class_gat%FSNOWC
+        FRAICS => class_gat%FRAICS
+        FSNOCS => class_gat%FSNOCS
+        CMASSC => class_gat%CMASSC
+        CMASCS => class_gat%CMASCS
+        DISP => class_gat%DISP
+        DISPS => class_gat%DISPS
+        ZOMLNC => class_gat%ZOMLNC
+        ZOELNC => class_gat%ZOELNC
+        ZOMLNG => class_gat%ZOMLNG
+        ZOELNG => class_gat%ZOELNG
+        ZOMLCS => class_gat%ZOMLCS
+        ZOELCS => class_gat%ZOELCS
+        ZOMLNS => class_gat%ZOMLNS
+        ZOELNS => class_gat%ZOELNS
+        TRSNOWC => class_gat%TRSNOWC
+        CHCAP => class_gat%CHCAP
+        CHCAPS => class_gat%CHCAPS
+        GZEROC => class_gat%GZEROC
+        GZEROG => class_gat%GZEROG
+        GZROCS => class_gat%GZROCS
+        GZROGS => class_gat%GZROGS
+        G12C => class_gat%G12C
+        G12G => class_gat%G12G
+        G12CS => class_gat%G12CS
+        G12GS => class_gat%G12GS
+        G23C => class_gat%G23C
+        G23G => class_gat%G23G
+        G23CS => class_gat%G23CS
+        G23GS => class_gat%G23GS
+        QFREZC => class_gat%QFREZC
+        QFREZG => class_gat%QFREZG
+        QMELTC => class_gat%QMELTC
+        QMELTG => class_gat%QMELTG
+        EVAPC => class_gat%EVAPC
+        EVAPCG => class_gat%EVAPCG
+        EVAPG => class_gat%EVAPG
+        EVAPCS => class_gat%EVAPCS
+        EVPCSG => class_gat%EVPCSG
+        EVAPGS => class_gat%EVAPGS
+        TCANO => class_gat%TCANO
+        TCANS => class_gat%TCANS
+        RAICAN => class_gat%RAICAN
+        SNOCAN => class_gat%SNOCAN
+        RAICNS => class_gat%RAICNS
+        SNOCNS => class_gat%SNOCNS
+        CWLCAP => class_gat%CWLCAP
+        CWFCAP => class_gat%CWFCAP
+        CWLCPS => class_gat%CWLCPS
+        CWFCPS => class_gat%CWFCPS
+        TSNOCS => class_gat%TSNOCS
+        TSNOGS => class_gat%TSNOGS
+        RHOSCS => class_gat%RHOSCS
+        RHOSGS => class_gat%RHOSGS
+        WSNOCS => class_gat%WSNOCS
+        WSNOGS => class_gat%WSNOGS
+        TPONDC => class_gat%TPONDC
+        TPONDG => class_gat%TPONDG
+        TPNDCS => class_gat%TPNDCS
+        TPNDGS => class_gat%TPNDGS
+        ZPLMCS => class_gat%ZPLMCS
+        ZPLMGS => class_gat%ZPLMGS
+        ZPLIMC => class_gat%ZPLIMC
+        ZPLIMG => class_gat%ZPLIMG
+        CTVSTP => class_gat%CTVSTP
+        CTSSTP => class_gat%CTSSTP
+        CT1STP => class_gat%CT1STP
+        CT2STP => class_gat%CT2STP
+        CT3STP => class_gat%CT3STP
+        WTVSTP => class_gat%WTVSTP
+        WTSSTP => class_gat%WTSSTP
+        WTGSTP => class_gat%WTGSTP
+        ISNDGAT => class_gat%ISNDGAT
+        TBARGAT => class_gat%TBARGAT
+        THICGAT => class_gat%THICGAT
+        THLQGAT => class_gat%THLQGAT
+        BIGAT => class_gat%BIGAT
+        DLZWGAT => class_gat%DLZWGAT
+        GRKSGAT => class_gat%GRKSGAT
+        HCPSGAT => class_gat%HCPSGAT
+        PSISGAT => class_gat%PSISGAT
+        PSIWGAT => class_gat%PSIWGAT
+        TCSGAT => class_gat%TCSGAT
+        THFCGAT => class_gat%THFCGAT
+        THMGAT => class_gat%THMGAT
+        THPGAT => class_gat%THPGAT
+        THRGAT => class_gat%THRGAT
+        THRAGAT => class_gat%THRAGAT
+        ZBTWGAT => class_gat%ZBTWGAT
+        THLWGAT => class_gat%THLWGAT
+        GFLXGAT => class_gat%GFLXGAT
+        HMFGGAT => class_gat%HMFGGAT
+        HTCGAT => class_gat%HTCGAT
+        QFCGAT => class_gat%QFCGAT
+        TBARC => class_gat%TBARC
+        TBARG => class_gat%TBARG
+        TBARCS => class_gat%TBARCS
+        TBARGS => class_gat%TBARGS
+        THLIQC => class_gat%THLIQC
+        THLIQG => class_gat%THLIQG
+        THICEC => class_gat%THICEC
+        THICEG => class_gat%THICEG
+        FROOT => class_gat%FROOT
+        HCPC => class_gat%HCPC
+        HCPG => class_gat%HCPG
+        FROOTS => class_gat%FROOTS
+        TCTOPC => class_gat%TCTOPC
+        TCBOTC => class_gat%TCBOTC
+        TCTOPG => class_gat%TCTOPG
+        TCBOTG => class_gat%TCBOTG
+        ACIDGAT => class_gat%ACIDGAT
+        ACVDGAT => class_gat%ACVDGAT
+        CMASGAT => class_gat%CMASGAT
+        HGTDGAT => class_gat%HGTDGAT
+        PAIDGAT => class_gat%PAIDGAT
+        PAMNGAT => class_gat%PAMNGAT
+        PAMXGAT => class_gat%PAMXGAT
+        PSGAGAT => class_gat%PSGAGAT
+        PSGBGAT => class_gat%PSGBGAT
+        QA50GAT => class_gat%QA50GAT
+        ROOTGAT => class_gat%ROOTGAT
+        RSMNGAT => class_gat%RSMNGAT
+        VPDAGAT => class_gat%VPDAGAT
+        VPDBGAT => class_gat%VPDBGAT
+        ALICGAT => class_gat%ALICGAT
+        ALVCGAT => class_gat%ALVCGAT
+        FCANGAT => class_gat%FCANGAT
+        LNZ0GAT => class_gat%LNZ0GAT
+        FSDBGAT => class_gat%FSDBGAT
+        FSFBGAT => class_gat%FSFBGAT
+        FSSBGAT => class_gat%FSSBGAT
+        SALBGAT => class_gat%SALBGAT
+        CSALGAT => class_gat%CSALGAT
+        ALTG => class_gat%ALTG
+        ALSNO => class_gat%ALSNO
+        TRSNOWG => class_gat%TRSNOWG
+        TSFSGAT => class_gat%TSFSGAT
+        ITCTGAT => class_gat%ITCTGAT
+
+        CSZROW => class_rot%CSZROW
         DLONROW => class_rot%DLONROW
         DLATROW => class_rot%DLATROW
         FCLOROW => class_rot%FCLOROW
@@ -2031,65 +1770,7 @@ contains
         FLGROL  => class_rot%FLGROL
         GUSTROL => class_rot%GUSTROL
         DEPBROW => class_rot%DEPBROW
-        !ALIRROW  => class_rot%ALIRROW
-        !ALVSROW  => class_rot%ALVSROW
-        !CDHROW   => class_rot%CDHROW
-        !CDMROW   => class_rot%CDMROW
-        !DRROW    => class_rot%DRROW
-        !EFROW    => class_rot%EFROW
-!        FLGGROW  => class_rot%FLGGROW
-!        FLGSROW  => class_rot%FLGSROW
-!        FLGVROW  => class_rot%FLGVROW
-!        FSGGROW  => class_rot%FSGGROW
-!        FSGSROW  => class_rot%FSGSROW
-!        FSGVROW  => class_rot%FSGVROW
-!        FSNOROW  => class_rot%FSNOROW
-        !GAROW => class_rot%GAROW
-        !GTROW => class_rot%GTROW
-!         HBLROW => class_rot%HBLROW
-!         HEVCROW => class_rot%HEVCROW
-!         HEVGROW => class_rot%HEVGROW
-!         HEVSROW => class_rot%HEVSROW
-        !HFSROW => class_rot%HFSROW
-!         HFSCROW => class_rot%HFSCROW
-!         HFSGROW => class_rot%HFSGROW
-!         HFSSROW => class_rot%HFSSROW
-!         HMFCROW => class_rot%HMFCROW
-!         HMFNROW => class_rot%HMFNROW
-!         HTCCROW => class_rot%HTCCROW
-!         HTCSROW => class_rot%HTCSROW
-!         ILMOROW => class_rot%ILMOROW
-!         PCFCROW => class_rot%PCFCROW
-!         PCLCROW => class_rot%PCLCROW
-!         PCPGROW => class_rot%PCPGROW
-!         PCPNROW => class_rot%PCPNROW
-        !PETROW => class_rot%PETROW
-        !QEVPROW => class_rot%QEVPROW
-!         QFCFROW => class_rot%QFCFROW
-!         QFCLROW => class_rot%QFCLROW
-!         QFGROW => class_rot%QFGROW
-!         QFNROW => class_rot%QFNROW
-        !QFSROW => class_rot%QFSROW
-        !QFXROW => class_rot%QFXROW
-        !QGROW => class_rot%QGROW
-!         ROFROW => class_rot%ROFROW
-!         ROFBROW => class_rot%ROFBROW
-!         ROFCROW => class_rot%ROFCROW
-!         ROFNROW => class_rot%ROFNROW
-!         ROFOROW => class_rot%ROFOROW
-!         ROFSROW => class_rot%ROFSROW
-!         ROVGROW => class_rot%ROVGROW
-!         SFCQROW => class_rot%SFCQROW
-!         SFCTROW => class_rot%SFCTROW
-!         SFCUROW => class_rot%SFCUROW
-!         SFCVROW => class_rot%SFCVROW
-        !TFXROW => class_rot%TFXROW
-!         UEROW => class_rot%UEROW
         WTABROW => class_rot%WTABROW  !FLAG
-!         WTRCROW => class_rot%WTRCROW
-!         WTRGROW => class_rot%WTRGROW
-!         WTRSROW => class_rot%WTRSROW
-!         SFRHROW => class_rot%SFRHROW
         wtableROW => class_rot%wtableROW  !FLAG
         IGDRROT  => class_rot%IGDRROT
         MIDROT   => class_rot%MIDROT
@@ -2197,64 +1878,56 @@ contains
         WTRSROT  => class_rot%WTRSROT
         SFRHROT  => class_rot%SFRHROT
         wtableROT => class_rot%wtableROT
-        ISNDROT  => class_rot%ISNDROT
-        TBARROT  => class_rot%TBARROT
-        THICROT  => class_rot%THICROT
-        THLQROT  => class_rot%THLQROT
-        BIROT    => class_rot%BIROT
-        DLZWROT  => class_rot%DLZWROT
-        GRKSROT  => class_rot%GRKSROT
-        HCPSROT  => class_rot%HCPSROT
-        SANDROT  => class_rot%SANDROT
-        CLAYROT  => class_rot%CLAYROT
-        ORGMROT  => class_rot%ORGMROT
-        PSISROT  => class_rot%PSISROT
-        PSIWROT  => class_rot%PSIWROT
-        TCSROT   => class_rot%TCSROT
-        THFCROT  => class_rot%THFCROT
-        THMROT   => class_rot%THMROT
-        THPROT   => class_rot%THPROT
-        THRROT   => class_rot%THRROT
-        THRAROT  => class_rot%THRAROT
-        ZBTWROT  => class_rot%ZBTWROT
-        THLWROT  => class_rot%THLWROT
-        GFLXROT  => class_rot%GFLXROT
-        HMFGROT  => class_rot%HMFGROT
-        HTCROT   => class_rot%HTCROT
-        QFCROT   => class_rot%QFCROT
-        ACIDROT  => class_rot%ACIDROT
-        ACVDROT  => class_rot%ACVDROT
-        CMASROT  => class_rot%CMASROT
-        HGTDROT  => class_rot%HGTDROT
-        PAIDROT  => class_rot%PAIDROT
-        PAMNROT  => class_rot%PAMNROT
-        PAMXROT  => class_rot%PAMXROT
-        PSGAROT  => class_rot%PSGAROT
-        PSGBROT  => class_rot%PSGBROT
-        QA50ROT  => class_rot%QA50ROT
-        ROOTROT  => class_rot%ROOTROT
-        RSMNROT  => class_rot%RSMNROT
-        VPDAROT  => class_rot%VPDAROT
-        VPDBROT  => class_rot%VPDBROT
-        ALICROT  => class_rot%ALICROT
-        ALVCROT  => class_rot%ALVCROT
-        FCANROT  => class_rot%FCANROT
-        LNZ0ROT  => class_rot%LNZ0ROT
-        SALBROT  => class_rot%SALBROT
-        CSALROT  => class_rot%CSALROT
-        FSDBROL  => class_rot%FSDBROL
-        FSFBROL  => class_rot%FSFBROL
-        FSSBROL  => class_rot%FSSBROL
-!         TBARACC => class_rot%TBARACC
-!         THALACC => class_rot%THALACC
-!         THICACC => class_rot%THICACC
-!         THLQACC => class_rot%THLQACC
-!         GFLXROW => class_rot%GFLXROW
-! !         HMFGROW => class_rot%HMFGROW
-!         HTCROW => class_rot%HTCROW
-!         QFCROW => class_rot%QFCROW
-        ITCTROT  => class_rot%ITCTROT
-        TSFSROT  => class_rot%TSFSROT
+        ISNDROT => class_rot%ISNDROT
+        TBARROT => class_rot%TBARROT
+        THICROT => class_rot%THICROT
+        THLQROT => class_rot%THLQROT
+        BIROT => class_rot%BIROT
+        DLZWROT => class_rot%DLZWROT
+        GRKSROT => class_rot%GRKSROT
+        HCPSROT => class_rot%HCPSROT
+        SANDROT => class_rot%SANDROT
+        CLAYROT => class_rot%CLAYROT
+        ORGMROT => class_rot%ORGMROT
+        PSISROT => class_rot%PSISROT
+        PSIWROT => class_rot%PSIWROT
+        TCSROT => class_rot%TCSROT
+        THFCROT => class_rot%THFCROT
+        THMROT => class_rot%THMROT
+        THPROT => class_rot%THPROT
+        THRROT => class_rot%THRROT
+        THRAROT => class_rot%THRAROT
+        ZBTWROT => class_rot%ZBTWROT
+        THLWROT => class_rot%THLWROT
+        GFLXROT => class_rot%GFLXROT
+        HMFGROT => class_rot%HMFGROT
+        HTCROT => class_rot%HTCROT
+        QFCROT => class_rot%QFCROT
+        ACIDROT => class_rot%ACIDROT
+        ACVDROT => class_rot%ACVDROT
+        CMASROT => class_rot%CMASROT
+        HGTDROT => class_rot%HGTDROT
+        PAIDROT => class_rot%PAIDROT
+        PAMNROT => class_rot%PAMNROT
+        PAMXROT => class_rot%PAMXROT
+        PSGAROT => class_rot%PSGAROT
+        PSGBROT => class_rot%PSGBROT
+        QA50ROT => class_rot%QA50ROT
+        ROOTROT => class_rot%ROOTROT
+        RSMNROT => class_rot%RSMNROT
+        VPDAROT => class_rot%VPDAROT
+        VPDBROT => class_rot%VPDBROT
+        ALICROT => class_rot%ALICROT
+        ALVCROT => class_rot%ALVCROT
+        FCANROT => class_rot%FCANROT
+        LNZ0ROT => class_rot%LNZ0ROT
+        SALBROT => class_rot%SALBROT
+        CSALROT => class_rot%CSALROT
+        FSDBROL => class_rot%FSDBROL
+        FSFBROL => class_rot%FSFBROL
+        FSSBROL => class_rot%FSSBROL
+        ITCTROT => class_rot%ITCTROT
+        TSFSROT => class_rot%TSFSROT
 
         ! Point CTEM pointers
 
@@ -2347,7 +2020,9 @@ contains
         ailcbrow          => vrot%ailcb
         canresrow         => vrot%canres
         flhrlossrow       => vrot%flhrloss
+
         qevpacc_m_save    => vrot%qevpacc_m_save
+
         grwtheffrow       => vrot%grwtheff
         lystmmasrow       => vrot%lystmmas
         lyrotmasrow       => vrot%lyrotmas
@@ -2417,17 +2092,19 @@ contains
         wtstatusrow       => vrot%wtstatus
         ltstatusrow       => vrot%ltstatus
         rmrrow            => vrot%rmr
+
         slopefracrow      => vrot%slopefrac
-        ch4wet1row        => vrot%ch4wet1
-        ch4wet2row        => vrot%ch4wet2
+        wetfrac_presrow   => vrot%wetfrac_pres
+        ch4WetSpecrow        => vrot%ch4WetSpec
         wetfdynrow        => vrot%wetfdyn
-        ch4dyn1row        => vrot%ch4dyn1
-        ch4dyn2row        => vrot%ch4dyn2
+        ch4WetDynrow        => vrot%ch4WetDyn
         ch4soillsrow      => vrot%ch4_soills
+
         peatdeprow        => vrot%peatdep
         lucemcomrow       => vrot%lucemcom
         lucltrinrow       => vrot%lucltrin
         lucsocinrow       => vrot%lucsocin
+
         npprow            => vrot%npp
         neprow            => vrot%nep
         nbprow            => vrot%nbp
@@ -2442,6 +2119,7 @@ contains
         dstcemlsrow       => vrot%dstcemls
         litrfallrow       => vrot%litrfall
         humiftrsrow       => vrot%humiftrs
+
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
         stemns2srow       => vrot%stemns2s
@@ -2462,6 +2140,7 @@ contains
         rgvegrow          => vrot%rgveg
         litrfallvegrow    => vrot%litrfallveg
         humiftrsvegrow    => vrot%humiftrsveg
+
         rothrlosrow       => vrot%rothrlos
         pfcancmxrow       => vrot%pfcancmx
         nfcancmxrow       => vrot%nfcancmx
@@ -2476,6 +2155,7 @@ contains
         dstcemls3row      => vrot%dstcemls3
         anvegrow          => vrot%anveg
         rmlvegrow         => vrot%rmlveg
+
         pftexistrow       => vrot%pftexist
         colddaysrow       => vrot%colddays
         lfstatusrow       => vrot%lfstatus
@@ -2490,16 +2170,17 @@ contains
         annsrplsrow       => vrot%annsrpls
         annpcprow         => vrot%annpcp
         dry_season_lengthrow => vrot%dry_season_length
-        ipeatlandrow      => vrot%ipeatland
-        anmossrow         => vrot%anmoss
-        rmlmossrow        => vrot%rmlmoss
-        gppmossrow        => vrot%gppmoss
-        nppmossrow        => vrot%nppmoss
-        armossrow         => vrot%armoss
-        litrmsmossrow     => vrot%litrmsmoss
-        Cmossmasrow       => vrot%Cmossmas
-        dmossrow          => vrot%dmoss
-        pddrow            => vrot%pdd
+
+        ipeatlandrow     => vrot%ipeatland
+        anmossrow        => vrot%anmoss
+        rmlmossrow       => vrot%rmlmoss
+        gppmossrow       => vrot%gppmoss
+        nppmossrow       => vrot%nppmoss
+        armossrow        => vrot%armoss
+        litrmsmossrow    => vrot%litrmsmoss
+        Cmossmasrow      => vrot%Cmossmas
+        dmossrow         => vrot%dmoss
+        pddrow           => vrot%pdd
 
         bnfrow            => vrot%bnf
         bnf_anthroprow    => vrot%bnf_anthrop
@@ -2558,6 +2239,7 @@ contains
         ailcbgat          => vgat%ailcb
         canresgat         => vgat%canres
         flhrlossgat       => vgat%flhrloss
+
         grwtheffgat       => vgat%grwtheff
         lystmmasgat       => vgat%lystmmas
         lyrotmasgat       => vgat%lyrotmas
@@ -2590,19 +2272,17 @@ contains
         fsinacc_gat       => vgat%fsinacc_gat
         flutacc_gat       => vgat%flutacc_gat
         flinacc_gat       => vgat%flinacc_gat
-!       pregacc_gat       => vgat%pregacc_gat
+!         pregacc_gat       => vgat%pregacc_gat
         altotacc_gat      => vgat%altotacc_gat
         netrad_gat        => vgat%netrad_gat
         preacc_gat        => vgat%preacc_gat
         sdepgat           => vgat%sdepgat
-!       rgmgat            => vgat%rgmgat
+!         rgmgat            => vgat%rgmgat
         sandgat           => vgat%sandgat
         claygat           => vgat%claygat
         orgmgat           => vgat%orgmgat
         xdiffusgat        => vgat%xdiffusgat
         faregat           => vgat%faregat
-        FTABLE            => vgat%FTABLE
-        ACTLYR            => vgat%ACTLYR
 
         emit_co2gat       => vgat%emit_co2
         emit_cogat        => vgat%emit_co
@@ -2649,17 +2329,18 @@ contains
         wtstatusgat       => vgat%wtstatus
         ltstatusgat       => vgat%ltstatus
         rmrgat            => vgat%rmr
+
         slopefracgat      => vgat%slopefrac
-        ch4wet1gat        => vgat%ch4wet1
-        ch4wet2gat        => vgat%ch4wet2
+        ch4WetSpecgat        => vgat%ch4WetSpec
         wetfdyngat        => vgat%wetfdyn
         wetfrac_presgat   => vgat%wetfrac_pres
-        ch4dyn1gat        => vgat%ch4dyn1
-        ch4dyn2gat        => vgat%ch4dyn2
+        ch4WetDyngat        => vgat%ch4WetDyn
         ch4soillsgat      => vgat%ch4_soills
+
         lucemcomgat       => vgat%lucemcom
         lucltringat       => vgat%lucltrin
         lucsocingat       => vgat%lucsocin
+
         nppgat            => vgat%npp
         nepgat            => vgat%nep
         nbpgat            => vgat%nbp
@@ -2680,6 +2361,7 @@ contains
         dstcemlsgat       => vgat%dstcemls
         litrfallgat       => vgat%litrfall
         humiftrsgat       => vgat%humiftrs
+
         gppveggat         => vgat%gppveg
         nepveggat         => vgat%nepveg
         nbpveggat         => vgat%nbpveg
@@ -2692,6 +2374,7 @@ contains
         rmsveggat         => vgat%rmsveg
         rmrveggat         => vgat%rmrveg
         rgveggat          => vgat%rgveg
+
         rothrlosgat       => vgat%rothrlos
         pfcancmxgat       => vgat%pfcancmx
         nfcancmxgat       => vgat%nfcancmx
@@ -2729,34 +2412,37 @@ contains
         defmncur          => vgat%defmncur
         srplscur          => vgat%srplscur
         defctcur          => vgat%defctcur
+
         geremortgat       => vgat%geremort
         intrmortgat       => vgat%intrmort
         lambdagat         => vgat%lambda
         ccgat             => vgat%cc
         mmgat             => vgat%mm
+
         pftexistgat       => vgat%pftexist
         colddaysgat       => vgat%colddays
         lfstatusgat       => vgat%lfstatus
         pandaysgat        => vgat%pandays
-        ipeatlandgat      => vgat%ipeatland
-        peatdepgat        => vgat%peatdep
-        anmossgat         => vgat%anmoss
-        rmlmossgat        => vgat%rmlmoss
-        gppmossgat        => vgat%gppmoss
-        nppmossgat        => vgat%nppmoss
-        armossgat         => vgat%armoss
-        litrmsmossgat     => vgat%litrmsmoss
-        Cmossmasgat       => vgat%Cmossmas
-        dmossgat          => vgat%dmoss
-        pddgat            => vgat%pdd
-        ancsmoss          => vgat%ancsmoss
-        angsmoss          => vgat%angsmoss
-        ancmoss           => vgat%ancmoss
-        angmoss           => vgat%angmoss
-        rmlcsmoss         => vgat%rmlcsmoss
-        rmlgsmoss         => vgat%rmlgsmoss
-        rmlcmoss          => vgat%rmlcmoss
-        rmlgmoss          => vgat%rmlgmoss
+
+        ipeatlandgat     => vgat%ipeatland
+        peatdepgat       => vgat%peatdep
+        anmossgat        => vgat%anmoss
+        rmlmossgat       => vgat%rmlmoss
+        gppmossgat       => vgat%gppmoss
+        nppmossgat       => vgat%nppmoss
+        armossgat        => vgat%armoss
+        litrmsmossgat    => vgat%litrmsmoss
+        Cmossmasgat      => vgat%Cmossmas
+        dmossgat         => vgat%dmoss
+        pddgat           => vgat%pdd
+        ancsmoss         => vgat%ancsmoss
+        angsmoss         => vgat%angsmoss
+        ancmoss          => vgat%ancmoss
+        angmoss          => vgat%angmoss
+        rmlcsmoss        => vgat%rmlcsmoss
+        rmlgsmoss        => vgat%rmlgsmoss
+        rmlcmoss         => vgat%rmlcmoss
+        rmlgmoss         => vgat%rmlgmoss
 
         bnfgat            => vgat%bnf
         bnf_anthropgat    => vgat%bnf_anthrop
@@ -2774,84 +2460,6 @@ contains
         nvolveggat        => vgat%nvolveg
         nleachgat         => vgat%nleach
         nleachveggat      => vgat%nleachveg
-        
-        ! grid-averaged (CLASS vars)
-
-!         WSNOROT_g         => ctem_grd%WSNOROT_g
-!         ROFSROT_g         => ctem_grd%ROFSROT_g
-!         SNOROT_g          => ctem_grd%SNOROT_g
-!         RHOSROT_g         => ctem_grd%RHOSROT_g
-!         ROFROT_g          => ctem_grd%ROFROT_g
-!         ZPNDROT_g         => ctem_grd%ZPNDROT_g
-!         RCANROT_g         => ctem_grd%RCANROT_g
-!         SCANROT_g         => ctem_grd%SCANROT_g
-!         TROFROT_g         => ctem_grd%TROFROT_g
-!         TROOROT_g         => ctem_grd%TROOROT_g
-!         TROBROT_g         => ctem_grd%TROBROT_g
-!         ROFOROT_g         => ctem_grd%ROFOROT_g
-!         ROFBROT_g         => ctem_grd%ROFBROT_g
-!         TROSROT_g         => ctem_grd%TROSROT_g
-!         FSGVROT_g         => ctem_grd%FSGVROT_g
-!         FSGSROT_g         => ctem_grd%FSGSROT_g
-!         FLGVROT_g         => ctem_grd%FLGVROT_g
-!         FLGSROT_g         => ctem_grd%FLGSROT_g
-!         HFSCROT_g         => ctem_grd%HFSCROT_g
-!         HFSSROT_g         => ctem_grd%HFSSROT_g
-!         HEVCROT_g         => ctem_grd%HEVCROT_g
-!         HEVSROT_g         => ctem_grd%HEVSROT_g
-!         HMFCROT_g         => ctem_grd%HMFCROT_g
-!         HMFNROT_g         => ctem_grd%HMFNROT_g
-!         HTCSROT_g         => ctem_grd%HTCSROT_g
-!         HTCCROT_g         => ctem_grd%HTCCROT_g
-!         FSGGROT_g         => ctem_grd%FSGGROT_g
-!         FLGGROT_g         => ctem_grd%FLGGROT_g
-!         HFSGROT_g         => ctem_grd%HFSGROT_g
-!         HEVGROT_g         => ctem_grd%HEVGROT_g
-!         CDHROT_g          => ctem_grd%CDHROT_g
-!         CDMROT_g          => ctem_grd%CDMROT_g
-!         SFCUROT_g         => ctem_grd%SFCUROT_g
-!         SFCVROT_g         => ctem_grd%SFCVROT_g
-!         ACTLYR_g          => ctem_grd%ACTLYR_g
-!         FTABLE_g          => ctem_grd%FTABLE_g
-!         fc_g              => ctem_grd%fc_g
-!         fg_g              => ctem_grd%fg_g
-!         fcs_g             => ctem_grd%fcs_g
-!         fgs_g             => ctem_grd%fgs_g
-!         PCFCROT_g         => ctem_grd%PCFCROT_g
-!         PCLCROT_g         => ctem_grd%PCLCROT_g
-!         PCPGROT_g         => ctem_grd%PCPGROT_g
-!         QFCFROT_g         => ctem_grd%QFCFROT_g
-!         QFGROT_g          => ctem_grd%QFGROT_g
-!         QFCROT_g          => ctem_grd%QFCROT_g
-!         ROFCROT_g         => ctem_grd%ROFCROT_g
-!         ROFNROT_g         => ctem_grd%ROFNROT_g
-!         WTRSROT_g         => ctem_grd%WTRSROT_g
-!         WTRGROT_g         => ctem_grd%WTRGROT_g
-!         PCPNROT_g         => ctem_grd%PCPNROT_g
-!         QFCLROT_g         => ctem_grd%QFCLROT_g
-!         QFNROT_g          => ctem_grd%QFNROT_g
-!         WTRCROT_g         => ctem_grd%WTRCROT_g
-!         rmlvegrow_g       => ctem_grd%rmlvegrow_g
-!         anvegrow_g        => ctem_grd%anvegrow_g
-!         HMFGROT_g         => ctem_grd%HMFGROT_g
-!         HTCROT_g          => ctem_grd%HTCROT_g
-!         TBARROT_g         => ctem_grd%TBARROT_g
-!         THLQROT_g         => ctem_grd%THLQROT_g
-!         THICROT_g         => ctem_grd%THICROT_g
-!         GFLXROT_g         => ctem_grd%GFLXROT_g
-!
-!         fsstar_g         => ctem_grd%fsstar_g
-!         flstar_g         => ctem_grd%flstar_g
-!         qh_g             => ctem_grd%qh_g
-!         qe_g             => ctem_grd%qe_g
-!         snomlt_g         => ctem_grd%snomlt_g
-!         beg_g            => ctem_grd%beg_g
-!         gtout_g          => ctem_grd%gtout_g
-!         tpn_g            => ctem_grd%tpn_g
-!         altot_g          => ctem_grd%altot_g
-!         tcn_g            => ctem_grd%tcn_g
-!         tsn_g            => ctem_grd%tsn_g
-!         zsn_g            => ctem_grd%zsn_g
 
         ! mosaic level variables (CLASS):
 
@@ -2917,6 +2525,7 @@ contains
         wetfrac_presgat(:) = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
                                     !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                                     !! wetland extent is used instead of the prescribed.
+
         !> The grid-average height for the momentum diagnostic variables, ZDMROW, and for the
         !> energy diagnostic variables, ZDHROW, are hard-coded to the standard anemometer
         !> height of 10 m and to the screen height of 2 m respectively.
@@ -2935,7 +2544,6 @@ contains
         if (ctem_on) then
             call getInput('CO2') ! CO2 atmospheric concentration
             call getInput('CH4') ! CH4 atmospheric concentration
-            
             if (dofire) call getInput('POPD',longitude,latitude) ! Population density
             if (dofire) call getInput('LGHT',longitude,latitude) ! Cloud-to-ground lightning frequency
             if (transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) call getInput('OBSWETF',longitude,latitude) ! Observed wetland distribution
@@ -2943,7 +2551,6 @@ contains
 
             !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
             !! and assign the CLASS PFTs as they are not read in when ctem_on.
-
             call initializeLandCover
 
             if (Ncycle_on) then  !> Read in the inputs for a run with Nitrogen cycle component turned on
@@ -2952,53 +2559,16 @@ contains
 
         end if
 
-
         !> Read in the meteorological forcing data to a suite of arrays
         call getMet(longitude,latitude,nday,delt)
+        
+        !> In preparation for the use of the random number generator by disaggMet,
+        !! we need to provide a seed to allow repeatable results. 
+        call initRandomSeed()
 
         !> Now disaggregate the meteorological forcing to the right timestep
         !! for this model run (if needed; this is checked for in the subroutine)
         call disaggMet(longitude, latitude, delt)
-
-        !> Complete some initial set up work:
-        !> In the 100 and 150 loops, further initial calculations are done. The limiting snow
-        !> depth, ZSNL, is assigned its operational value of 0.10 m.
-
-        DO 100 I=1,NLTEST
-            DO 100 M=1,NMTEST
-
-!                 DO J=1,IGND
-!                     TBARROT(I,M,J)=TBARROT(I,M,J)+TFREZ
-!                 ENDDO
-!                 TSNOROT(I,M)=TSNOROT(I,M)+TFREZ
-!                 TCANROT(I,M)=TCANROT(I,M)+TFREZ
-!
-!                 TPNDROT(I,M)=TPNDROT(I,M)+TFREZ
-!                 TBASROT(I,M)=TBARROT(I,M,IGND)
-                CMAIROT(I,M)  = 0.
-                WSNOROT(I,M)  = 0.
-                ZSNLROT(I,M)  = 0.10
-                TSFSROT(I,M,1)= TFREZ
-                TSFSROT(I,M,2)= TFREZ
-
-                TSFSROT(I,M,3)= TBARROT(I,M,1)
-                TSFSROT(I,M,4)= TBARROT(I,M,1)
-                TACROT (I,M)  = TCANROT(I,M)
-                QACROT (I,M)  = 0.5E-2
-
-                DO 75 K=1,6
-                    DO 75 L=1,50
-                        ITCTROT(I,M,K,L)=0
-75              CONTINUE
-100     CONTINUE
-
-!         altotcount_ctm(:)=0
-!         fsinacc_gat(:)=0.
-!         flinacc_gat(:)=0.
-!         flutacc_gat(:)=0.
-!         preacc_gat(:)=0.
-!         pregacc_gat(:)=0.
-!         altotacc_gat(:)=0.
 
         ! Initialize accumulated array for monthly & yearly outputs
         call resetclassmon(nltest)
@@ -3067,14 +2637,6 @@ contains
                 rootdpthgat,alvsctmgat,alirctmgat,&
                 paicgat,    slaicgat)
 
-!             ! Find the maximum daylength at this location for day 172 = June 21st - summer solstice.
-!             do i = 1, nltest
-!                 if (radjrow(1) > 0.) then
-!                     dayl_maxrow(i) = findDaylength(172.0, radjrow(1)) !following rest of code, radjrow is always given index of 1 offline.
-!                 else ! S. Hemi so do N.Hemi winter solstice Dec 21
-!                     dayl_maxrow(i) = findDaylength(355.0, radjrow(1)) !following rest of code, radjrow is always given index of 1 offline.
-!                 end if
-!             end do
         endif   ! if (ctem_on)
 
         !     ctem initial preparation done
@@ -3133,11 +2695,11 @@ contains
                 daylrow(:) = findDaylength(real(iday), radjrow(1)) !following rest of code, radjrow is always given index of 1 offline.
 
                 ! Update the lightning if fire is on and transientLGHT is true
-                if (dofire .and. ctem_on) call updateInput('LGHT',iyear,imonth=imonth,iday=iday,dom=DOM)
+                if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth=imonth,iday=iday,dom=DOM)
 
                 ! Update the wetland fractions if we are using read-in wetland fractions
                 if ((transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) .and. ctem_on) then
-                    call updateInput('OBSWETF',iyear,imonth=imonth,iday=iday,dom=DOM)
+                    call updateInput('OBSWETF',runyr,imonth=imonth,iday=iday,dom=DOM)
                 end if
 
                 !Check if this is the first day of the year
@@ -3149,11 +2711,11 @@ contains
                     ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
                     if (ctem_on) then
 
-                        if (transientCO2) call updateInput('CO2',iyear)
-                        if (transientCH4) call updateInput('CH4',iyear)
-                        if (dofire .and. transientPOPD) call updateInput('POPD',iyear)
+                        if (transientCO2) call updateInput('CO2',runyr)
+                        if (transientCH4) call updateInput('CH4',runyr)
+                        if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
                         if (lnduseon) then
-                            call updateInput('LUC',iyear)
+                            call updateInput('LUC',runyr)
                         else ! If landuse change is not on, then set the next years landcover to be
                              ! the same as this years.
                             nfcancmxrow=pfcancmxrow
@@ -3307,81 +2869,77 @@ contains
                     btermgat,    ltermgat,   mtermgat, daylgat,dayl_maxgat,  &
                     nbpveggat,    hetroresveggat, autoresveggat,litresveggat,&
                     soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat,&
-                    ch4wet1gat,  ch4wet2gat,  slopefracgat,                  &
-                    wetfdyngat,  ch4dyn1gat,  ch4dyn2gat, ch4soillsgat,      &
-                    twarmmgat,   tcoldmgat,     gdd5gat,                     &
-                    ariditygat,  srplsmongat,  defctmongat, anndefctgat,     &
-                    annsrplsgat, annpcpgat,  dry_season_lengthgat,           &
+                    ch4WetSpecgat, slopefracgat,&
+                    wetfdyngat, ch4WetDyngat,  ch4soillsgat,&
+                    twarmmgat,    tcoldmgat,     gdd5gat,&
+                    ariditygat, srplsmongat,  defctmongat, anndefctgat,&
+                    annsrplsgat,   annpcpgat,  dry_season_lengthgat,&
                     leafns2sgat, stemns2sgat, rootns2sgat,                   &
                     re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,      &
-                    anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,    &
-                    litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
-                    ipeatlandgat, pddgat, bnfgat,bnfveggat, bnf_anthropgat,  &
+                    anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,&
+                    litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,& !thlqaccgat_m,&
+                    ipeatlandgat,pddgat, bnfgat,bnfveggat, bnf_anthropgat,   &
                     bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,      &
                     nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,       &
                     no_nitdenitgat, no_nitdenitveggat, n2o_nitdenitgat,      &
                     n2o_nitdenitveggat, n2_denitgat, n2_denitveggat,         &
                     nvolgat, nvolveggat, nleachgat, nleachveggat,            &
-        !           thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
-                    ilmos,       jlmos,       iwmos,        jwmos,           &
-                    nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
-                    ailcrow,     ailcgrow,    cmasvegcrow,  slaicrow,        &
-                    ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,     &
-                    co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,      &
-                    co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,      &
-                    cfluxcsrow,                                              & 
-                    ancsvegrow,   ancgvegrow,                                &
-                    rmlcsvegrow,                                             &
-                    rmlcgvegrow, canresrow,   SDEPROT,      ch4concrow,      &
-                    SANDROT,     CLAYROT,     ORGMROT,                       &
-                    anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucrow,     &
-                    extnprobrow, pfcancmxrow,  nfcancmxrow,                  &
-                    stemmassrow, stemmassnsrow,stemmasssrow,rootmassrow,     &
-                    rootmassnsrow, rootmasssrow, litrmassrow, gleafmasrow,   &
-                    gleafmasnsrow, gleafmassrow,                             &
-                    bleafmasrow, soilcmasrow, ailcbrow,     flhrlossrow,     &
-                    pandaysrow,  lfstatusrow, grwtheffrow,  lystmmasrow,     &
+        !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
+                    ilmos,       jlmos,       iwmos,        jwmos,&
+                    nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,&
+                    ailcrow,     ailcgrow,    cmasvegcrow,  slaicrow,&
+                    ailcgsrow,   fcancsrow,   fcancrow,     rmatctemrow,&
+                    co2concrow,  co2i1cgrow,  co2i1csrow,   co2i2cgrow,&
+                    co2i2csrow,  xdiffus,     slairow,      cfluxcgrow,&
+                    cfluxcsrow,  ancsvegrow,  ancgvegrow,   rmlcsvegrow,&
+                    rmlcgvegrow, canresrow,   SDEPROT,      ch4concrow,&
+                    SANDROT,     CLAYROT,     ORGMROT,&
+                    anvegrow,    rmlvegrow,   tbaraccrow_m, prbfrhucrow,&
+                    extnprobrow, pfcancmxrow,  nfcancmxrow,&
+                    stemmassrow, stemmassnsrow,stemmasssrow, rootmassrow, &
+                    rootmassnsrow, rootmasssrow,litrmassrow,  gleafmasrow,&
+                    gleafmasnsrow, gleafmassrow,bleafmasrow, soilcmasrow, &
+                    ailcbrow,    flhrlossrow,&
+                    pandaysrow,  lfstatusrow, grwtheffrow,  lystmmasrow,&
                     lyrotmasrow, lmaxtrow,    smaxtrow,     rmaxtrow,        &
                     lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,      &
                     tymaxlairow, vgbiomasrow, vgbiomasnsrow,vgbiomassrow,    &
-                    gavgltmsrow,                                             &
-                    stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,     &
-                    alvsctmrow,  alirctmrow,  gavglairow,   npprow,          &
-                    neprow,      hetroresrow, autoresrow,   soilcresprow,    &
-                    rmrow,       rgrow,       nbprow,       litresrow,       &
-                    socresrow,   gpprow,      dstcemlsrow,  litrfallrow,     &
-                    humiftrsrow, veghghtrow,  rootdpthrow,  rmlrow,          &
-                    rmsrow,      rmrrow,      tltrleafrow,  tltrstemrow,     &
-                    tltrrootrow, leaflitrrow, roottemprow,  afrleafrow,      &
-                    afrstemrow,  afrrootrow,  wtstatusrow,  ltstatusrow,     &
-                    burnfracrow, smfuncvegrow,lucemcomrow,  lucltrinrow,     &
-                    lucsocinrow, nppvegrow,   dstcemls3row, popdinrow,       &
-                    FAREROT,     gavgscmsrow, rmlvegaccrow, pftexistrow,     &
-                    rmsvegrow,   rmrvegrow,   rgvegrow,     vgbiomas_vegrow, &
-                    vgbiomasns_vegrow,        vgbiomass_vegrow,              &
-                    gppvegrow,   nepvegrow,                                  &
-                    emit_co2row,  emit_corow, emit_ch4row,  emit_nmhcrow,    &
-                    emit_h2row,   emit_noxrow,emit_n2orow,  emit_pm25row,    &
-                    emit_tpmrow,  emit_tcrow, emit_ocrow,   emit_bcrow,      &
+                    gavgltmsrow,&
+                    stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,&
+                    alvsctmrow,  alirctmrow,  gavglairow,   npprow,&
+                    neprow,      hetroresrow, autoresrow,   soilcresprow,&
+                    rmrow,       rgrow,       nbprow,       litresrow,&
+                    socresrow,   gpprow,      dstcemlsrow,  litrfallrow,&
+                    humiftrsrow, veghghtrow,  rootdpthrow,  rmlrow,&
+                    rmsrow,      rmrrow,      tltrleafrow,  tltrstemrow,&
+                    tltrrootrow, leaflitrrow, roottemprow,  afrleafrow,&
+                    afrstemrow,  afrrootrow,  wtstatusrow,  ltstatusrow,&
+                    burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow,&
+                    lucsocinrow, nppvegrow,   dstcemls3row, popdinrow,&
+                    FAREROT,     gavgscmsrow, rmlvegaccrow, pftexistrow,&
+                    rmsvegrow,   rmrvegrow,   rgvegrow,    vgbiomas_vegrow,&
+                    gppvegrow,   nepvegrow,   &
+                    emit_co2row,  emit_corow, emit_ch4row,  emit_nmhcrow,&
+                    emit_h2row,   emit_noxrow,emit_n2orow,  emit_pm25row,&
+                    emit_tpmrow,  emit_tcrow, emit_ocrow,   emit_bcrow,&
                     btermrow,     ltermrow,   mtermrow, daylrow, dayl_maxrow,&
                     nbpvegrow,    hetroresvegrow, autoresvegrow,litresvegrow,&
                     soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow,&
-                    ch4wet1row,   ch4wet2row, slopefracrow,                  &
-                    wetfdynrow,   ch4dyn1row, ch4dyn2row, ch4soillsrow,      &
-                    twarmmrow,    tcoldmrow,  gdd5row,                       &
-                    aridityrow,   srplsmonrow,defctmonrow, anndefctrow,      &
-                    annsrplsrow,  annpcprow,  dry_season_lengthrow,          &
+                    ch4WetSpecrow, slopefracrow,&
+                    wetfdynrow, ch4WetDynrow, ch4soillsrow,&
+                    twarmmrow,    tcoldmrow,     gdd5row,&
+                    aridityrow, srplsmonrow,  defctmonrow, anndefctrow,&
+                    annsrplsrow,   annpcprow,  dry_season_lengthrow,&
                     leafns2srow, stemns2srow, rootns2srow,                   &
                     re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,      &
-                    anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,    &
-                    litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
-                    ipeatlandrow, pddrow, bnfrow, bnfvegrow, bnf_anthroprow, &
+                    anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,&
+                    litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,&
+                    ipeatlandrow,pddrow, bnfrow, bnfvegrow, bnf_anthroprow,  &
                     bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,      &
                     nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow,       &
                     no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,      &
                     n2o_nitdenitvegrow, n2_denitrow, n2_denitvegrow, nvolrow,&
                     nvolvegrow, nleachrow, nleachvegrow)
-            !    5      thlqaccrow_m,thicaccrow_m,ipeatlandrow,pddrow) this line commented out.
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3526,14 +3084,15 @@ contains
                     1,      NML,    ILG,    IGND,   N    )
 
             if (ctem_on) then
+
                 !> Accumulate variables not already accumulated but which are required by CTEM.
-               call accumulateForCTEM(nml)
- 
+                call accumulateForCTEM(nml)
+
                 if(ncount.eq.nday) then
-               
+
                     ! Find daily averages of accumulated variables for CTEM
                     call dayEndCTEMPreparation(nml,nday)
-               
+
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
                     call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,       &
@@ -3599,9 +3158,8 @@ contains
                         &       vgbiomas_veggat,vgbiomasns_veggat,vgbiomass_veggat,     &
                         &       gppveggat,     nepveggat,     nbpveggat,                &
                         &       hetroresveggat,autoresveggat, litresveggat,             &
-                        &       soilcresveggat,nml,ilmos,     jlmos,        ch4wet1gat, &
-                        &       ch4wet2gat,    wetfdyngat,    ch4dyn1gat,   ch4dyn2gat, &
-                        &       ch4soillsgat,                                           &
+                        &       soilcresveggat,nml,ilmos,     jlmos,     ch4WetSpecgat, &
+                        &       wetfdyngat,    ch4WetDyngat,  ch4soillsgat,             &
                         &       ipeatlandgat,  anmossac_t,    rmlmossac_t,  gppmossac_t,&
                         &       Cmossmasgat,   litrmsmossgat, wtablegat,                &
                         &       THFCGAT,       THLWGAT,       thliqacc_t,   thiceacc_t, &
@@ -3634,8 +3192,7 @@ contains
                         end do
                     end do
 
-                 endif  ! if(ncount.eq.nday)
-
+                endif  ! if(ncount.eq.nday)
             endif  ! if(ctem_on)
 
             !> CLASSS performs the scatter operation, scattering the variables from
@@ -3653,6 +3210,7 @@ contains
                 &             SNOGAT, GTGAT, TCANGAT,RCANGAT,SCANGAT, &
                 &             GROGAT, CMAIGAT,TACGAT, QACGAT, WSNOGAT,&
                 &             REFGAT, BCSNGAT,EMISGAT,SALBGAT,CSALGAT)
+
             !
             !    * SCATTER OPERATION ON DIAGNOSTIC VARIABLES SPLIT OUT OF
             !    * CLASSS FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -3779,8 +3337,7 @@ contains
                 &       btermrow,    ltermrow,     mtermrow,                  &
                 &       nbpvegrow,   hetroresvegrow,autoresvegrow,litresvegrow,&
                 &       soilcresvegrow,burnvegfrow,pstemmassrow, pgleafmassrow,&
-                &       ch4wet1row,  ch4wet2row,                               &
-                &       wetfdynrow,  ch4dyn1row,   ch4dyn2row,   ch4soillsrow, &
+                &       ch4WetSpecrow, wetfdynrow, ch4WetDynrow, ch4soillsrow, &
                 &       twarmmrow,   tcoldmrow,    gdd5row,                    &
                 &       aridityrow,  srplsmonrow,  defctmonrow,  anndefctrow,  &
                 &       annsrplsrow, annpcprow,    dry_season_lengthrow,       &
@@ -3788,7 +3345,7 @@ contains
                 &       re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,    &
                 &       anmossrow,rmlmossrow,gppmossrow, armossrow, nppmossrow,&
                 &       peatdeprow,litrmsmossrow,Cmossmasrow,dmossrow,         &
-                &       ipeatlandrow, pddrow, bnfrow, bnfvegrow,               & 
+                &       ipeatlandrow, pddrow, wetfrac_presrow,bnfrow,bnfvegrow,& 
                 &       bnf_anthroprow, bnf_naturalrow, nh4_massrow,           &
                 &       no3_massrow, nitrifrow, nitrifvegrow, soilPHrow,       &
                 &       no_nitdenitrow, no_nitdenitvegrow, n2o_nitdenitrow,    &
@@ -3840,8 +3397,7 @@ contains
                 &       btermgat,     ltermgat,   mtermgat,                    &
                 &       nbpveggat, hetroresveggat, autoresveggat,litresveggat, &
                 &       soilcresveggat, burnvegfgat,pstemmassgat,pgleafmassgat,&
-                &       ch4wet1gat,   ch4wet2gat,                              &
-                &       wetfdyngat,   ch4dyn1gat, ch4dyn2gat,ch4soillsgat,     &
+                &       ch4WetSpecgat, wetfdyngat, ch4WetDyngat,ch4soillsgat,  &
                 &       twarmmgat,    tcoldmgat,  gdd5gat,                     &
                 &       ariditygat,   srplsmongat,defctmongat, anndefctgat,    &
                 &       annsrplsgat,  annpcpgat,  dry_season_lengthgat,        &
@@ -3854,7 +3410,10 @@ contains
                 &       nitrifveggat, soilPHgat, no_nitdenitgat,               &
                 &       no_nitdenitveggat, n2o_nitdenitgat, n2o_nitdenitveggat,&
                 &       n2_denitgat, n2_denitveggat, nvolgat, nvolveggat,      &
-                &       nleachgat, nleachveggat) 
+                &       nleachgat, nleachveggat,                               &
+                &       anmossgat, rmlmossgat, gppmossgat,armossgat,nppmossgat,&
+                &       peatdepgat, litrmsmossgat, Cmossmasgat,dmossgat,       &
+                        ipeatlandgat,pddgat,wetfrac_presgat) 
 
             if(ncount.eq.nday) then
 
@@ -3864,9 +3423,12 @@ contains
                 if (ctem_on) then
                     call resetMosaicAccum
                 endif  ! if(ctem_on)
+
+                ! Determine the active layer depth and depth to the frozen water table.
+                ! This only occurs once per day since they don't change rapidly.
+                call findPermafrostVars(nmtest,nltest,tfrez)
+
             end if !ncount eq nday
-
-
 
             !=======================================================================
 
@@ -3884,7 +3446,7 @@ contains
                (runyr <= jdendy) .and. &
                (iday  >= jdstd)  .and. &
                (iday  <= jdendd))  call class_daily_aw(lonLocalIndex,latLocalIndex,&
-                                                         iday,nltest,nmtest,sbc,delt,&
+                                                         iday,nltest,nmtest,sbc,&
                                                          ncount,nday,lastDOY,runyr,TFREZ)
 
             DO NT=1,NMON
@@ -3897,12 +3459,12 @@ contains
             ! Monthly physics outputs
             if (domonthoutput .and. (runyr >= jmosty)) call class_monthly_aw(lonLocalIndex,&
                                                             latLocalIndex,IDAY,runyr,NCOUNT,&
-                                                            NDAY,SBC,DELT,nltest,nmtest,TFREZ,&
-                                                            ACTLYR,FTABLE,lastDOY)
+                                                            NDAY,SBC,nltest,nmtest,TFREZ,&
+                                                            lastDOY)
 
             ! Annual physics outputs
-            call class_annual_aw(lonLocalIndex,latLocalIndex,IDAY,runyr,NCOUNT,NDAY,SBC,DELT,&
-               &                       nltest,nmtest,ACTLYR,FTABLE,lastDOY)
+            call class_annual_aw(lonLocalIndex,latLocalIndex,IDAY,runyr,NCOUNT,NDAY,SBC,&
+               &                       nltest,nmtest,lastDOY)
 
             if (ctem_on .and. (ncount.eq.nday)) then
 

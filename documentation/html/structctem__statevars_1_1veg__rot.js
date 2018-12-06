@@ -35,10 +35,8 @@ var structctem__statevars_1_1veg__rot =
     [ "cfluxcs", "structctem__statevars_1_1veg__rot.html#a0823301275d2c66c951ab3e973ae8e7e", null ],
     [ "ch4_soills", "structctem__statevars_1_1veg__rot.html#a8de72cb08a3000f51e2b31026d01fcd9", null ],
     [ "ch4conc", "structctem__statevars_1_1veg__rot.html#a2c853539b26afc80e7c2089f54f602ef", null ],
-    [ "ch4dyn1", "structctem__statevars_1_1veg__rot.html#a46f7b352b6f9ba0d1c05b60d0504814e", null ],
-    [ "ch4dyn2", "structctem__statevars_1_1veg__rot.html#ad7566d1d8daf1cac25336cf43a391520", null ],
-    [ "ch4wet1", "structctem__statevars_1_1veg__rot.html#ad5eded7b29c9ef90559fc027f9f02e4b", null ],
-    [ "ch4wet2", "structctem__statevars_1_1veg__rot.html#a0261920e3fafa54faf4fae34aafb395a", null ],
+    [ "ch4wetdyn", "structctem__statevars_1_1veg__rot.html#a4f10d0243a625423e919cf597797cd3c", null ],
+    [ "ch4wetspec", "structctem__statevars_1_1veg__rot.html#a324714e2317319c6041c965aa8559613", null ],
     [ "cmasvegc", "structctem__statevars_1_1veg__rot.html#aac98594f6b9caf07b57c6c771e18781c", null ],
     [ "cmossmas", "structctem__statevars_1_1veg__rot.html#aa413583134fc502a00517af5e6fb39f2", null ],
     [ "co2conc", "structctem__statevars_1_1veg__rot.html#a7b10a76c4325beafbae62c559a973bd1", null ],
@@ -195,6 +193,10 @@ var structctem__statevars_1_1veg__rot =
     [ "vgbiomass_veg", "structctem__statevars_1_1veg__rot.html#a07d5facca34a397b085d3ccdb9df74e7", null ],
     [ "vvaccrow_m", "structctem__statevars_1_1veg__rot.html#a5b97ba02a8fa2447fdebe17aeb4073c2", null ],
     [ "wetfdyn", "structctem__statevars_1_1veg__rot.html#afa5ada8ecceab568acbfce2b743b421f", null ],
+<<<<<<< HEAD
+=======
+    [ "wetfrac_pres", "structctem__statevars_1_1veg__rot.html#acedc9fb797b5b3bca3b1f26a4f7c25da", null ],
+>>>>>>> origin/develop
     [ "wtstatus", "structctem__statevars_1_1veg__rot.html#a135c354c64556e3470cd2c92ee1772b3", null ],
     [ "zolnc", "structctem__statevars_1_1veg__rot.html#a429181968be41375bc24fa3a467e40d8", null ]
 ];

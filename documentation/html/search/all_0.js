@@ -1,10 +1,18 @@
 var searchData=
 [
   ['a',['a',['../namespacectem__params.html#a8822a85e4e8060308fbdb71f7983e926',1,'ctem_params']]],
+<<<<<<< HEAD
   ['abar',['abar',['../namespacectem__params.html#aee38f59c9334867871cb51cc8d637e0c',1,'ctem_params']]],
   ['abszero',['abszero',['../namespacectem__params.html#ac207816bca09bac9b87c4e17ba7dfee1',1,'ctem_params']]],
   ['accumulateforctem',['accumulateforctem',['../namespacectemutilities.html#a8f6b8eb65cf8ddc532e100c8595193f1',1,'ctemutilities']]],
+=======
+  ['abandoncell',['abandoncell',['../generalUtils_8f90.html#afa44642b1117d4309ceee18d8984f0c0',1,'generalutils']]],
+  ['abar',['abar',['../namespacectem__params.html#aee38f59c9334867871cb51cc8d637e0c',1,'ctem_params']]],
+  ['abszero',['abszero',['../namespacectem__params.html#ac207816bca09bac9b87c4e17ba7dfee1',1,'ctem_params']]],
+  ['accumulateforctem',['accumulateforctem',['../ctemUtilities_8f90.html#a8f6b8eb65cf8ddc532e100c8595193f1',1,'ctemutilities']]],
+>>>>>>> origin/develop
   ['acidgat',['acidgat',['../structclass__statevars_1_1class__gather.html#abaed10e79cc08627ee52b26c74305720',1,'class_statevars::class_gather']]],
+  ['actlyr',['actlyr',['../structclass__statevars_1_1class__rotated.html#ad8a01437993556cd096386d02b10301d',1,'class_statevars::class_rotated']]],
   ['acvdgat',['acvdgat',['../structclass__statevars_1_1class__gather.html#aa3cc6089e9f0e4b0bbc32c1d23dbd05a',1,'class_statevars::class_gather']]],
   ['afrleaf',['afrleaf',['../structctem__statevars_1_1veg__rot.html#a6940a2c87afbfb988b72f1b553407535',1,'ctem_statevars::veg_rot::afrleaf()'],['../structctem__statevars_1_1veg__gat.html#aa78bfdc1d005c92664ed2fafb724ef67',1,'ctem_statevars::veg_gat::afrleaf()']]],
   ['afrroot',['afrroot',['../structctem__statevars_1_1veg__rot.html#ad71980a0eef734d58d49b053ee1fa14e',1,'ctem_statevars::veg_rot::afrroot()'],['../structctem__statevars_1_1veg__gat.html#a761d02e761e0451993829ecbfaca4250',1,'ctem_statevars::veg_gat::afrroot()']]],
@@ -22,19 +30,28 @@ var searchData=
   ['algdgat',['algdgat',['../structclass__statevars_1_1class__gather.html#a342220d2d2293119542fb0b7810c6b86',1,'class_statevars::class_gather']]],
   ['algwgat',['algwgat',['../structclass__statevars_1_1class__gather.html#af8869de17265b7272148ba369a172ede',1,'class_statevars::class_gather']]],
   ['alicgat',['alicgat',['../structclass__statevars_1_1class__gather.html#ac590cd83a8fadd37463f3fba7745ce76',1,'class_statevars::class_gather']]],
-  ['aliracc',['aliracc',['../structclass__statevars_1_1class__rotated.html#aff7084092cd45a13e9580c2f2aa2e247',1,'class_statevars::class_rotated']]],
+  ['aliracc_5fm',['aliracc_m',['../structclass__statevars_1_1class__rotated.html#a8aef87eb2a958e9fa7129f203a69a8af',1,'class_statevars::class_rotated']]],
+  ['aliracc_5fmo',['aliracc_mo',['../structclass__statevars_1_1class__moyr__output.html#a7a3b47580904b57a000dc85ad78e8900',1,'class_statevars::class_moyr_output']]],
+  ['aliracc_5fyr',['aliracc_yr',['../structclass__statevars_1_1class__moyr__output.html#ad617a361f22b8f1c794f809336198062',1,'class_statevars::class_moyr_output']]],
   ['alirgat',['alirgat',['../structclass__statevars_1_1class__gather.html#a6ee7fdd052115bbd672064b8db1359f1',1,'class_statevars::class_gather']]],
   ['alllatvalues',['alllatvalues',['../structoutputmanager_1_1simulationdomain.html#ad4eee8dd18e83bf5fbd665233dfb6ab3',1,'outputmanager::simulationdomain']]],
   ['alloc_5fclass_5fvars',['alloc_class_vars',['../namespaceclass__statevars.html#af3df7783fb08f2c4545e7af92fabe110',1,'class_statevars']]],
   ['alloc_5fctem_5fvars',['alloc_ctem_vars',['../namespacectem__statevars.html#ad342e3a360b7b12a40b1c80a251d95b9',1,'ctem_statevars']]],
+<<<<<<< HEAD
   ['allocate',['allocate',['../allocate_8f.html#ab055f3d026de57939bd2f40fed6eea73',1,'allocate.f']]],
+=======
+  ['allocate',['allocate',['../allocate_8f.html#ac0ca89fb52b50245b0c781a7dadb2d71',1,'allocate.f']]],
+>>>>>>> origin/develop
   ['allocate_2ef',['allocate.f',['../allocate_8f.html',1,'']]],
   ['allocateparamsctem',['allocateparamsctem',['../namespacectem__params.html#a8083b349135a8d359cb9abcd4bdbbaa9',1,'ctem_params']]],
   ['alpha',['alpha',['../namespacectem__params.html#aed309554096b833540768d707b593909',1,'ctem_params']]],
   ['alpha_5fhetres',['alpha_hetres',['../namespacectem__params.html#a403de9621ddedbe9dcc984bb874e8298',1,'ctem_params']]],
   ['alpha_5fmoss',['alpha_moss',['../namespacectem__params.html#ae90073ba7316ac9a569f0a8a97dd81d9',1,'ctem_params']]],
   ['alpha_5fphtsyn',['alpha_phtsyn',['../namespacectem__params.html#a7725a706b34dcc7d981195a0687e1fc1',1,'ctem_params']]],
+<<<<<<< HEAD
   ['altotacc',['altotacc',['../structclass__statevars_1_1class__rotated.html#ab9dcd5edc833f51c3cc9fc096b5797d1',1,'class_statevars::class_rotated']]],
+=======
+>>>>>>> origin/develop
   ['altotacc_5fm',['altotacc_m',['../structclass__statevars_1_1class__rotated.html#a07ae9d3041a6f1392b9df661d283d532',1,'class_statevars::class_rotated']]],
   ['altotacc_5fmo',['altotacc_mo',['../structclass__statevars_1_1class__moyr__output.html#a6614841f589b4658192d49676cc092cb',1,'class_statevars::class_moyr_output']]],
   ['altotacc_5fyr',['altotacc_yr',['../structclass__statevars_1_1class__moyr__output.html#addd8904d5436316eb407f18c112ed81c',1,'class_statevars::class_moyr_output']]],
@@ -42,7 +59,9 @@ var searchData=
   ['altotcntr_5fm',['altotcntr_m',['../structclass__statevars_1_1class__moyr__output.html#a97179965b945c4e5524fc9e9472cbaaa',1,'class_statevars::class_moyr_output']]],
   ['altotcntr_5fyr',['altotcntr_yr',['../structclass__statevars_1_1class__moyr__output.html#aad666807ce2433282a267b0c126e983a',1,'class_statevars::class_moyr_output']]],
   ['alvcgat',['alvcgat',['../structclass__statevars_1_1class__gather.html#aa9fed752453e3c78867551faa109dd7e',1,'class_statevars::class_gather']]],
-  ['alvsacc',['alvsacc',['../structclass__statevars_1_1class__rotated.html#a02c201e4d35760ce8eef9d2df5530d33',1,'class_statevars::class_rotated']]],
+  ['alvsacc_5fm',['alvsacc_m',['../structclass__statevars_1_1class__rotated.html#a1afe607cafcecac954309cdd005fb139',1,'class_statevars::class_rotated']]],
+  ['alvsacc_5fmo',['alvsacc_mo',['../structclass__statevars_1_1class__moyr__output.html#adf0c21be8fa90e864f734bb1efa685a9',1,'class_statevars::class_moyr_output']]],
+  ['alvsacc_5fyr',['alvsacc_yr',['../structclass__statevars_1_1class__moyr__output.html#ab92f145cc4b7eea99bb7323e413df694',1,'class_statevars::class_moyr_output']]],
   ['alvsgat',['alvsgat',['../structclass__statevars_1_1class__gather.html#a7b237361faf86c2c6b76dc1f8d3055dd',1,'class_statevars::class_gather']]],
   ['ancgveg',['ancgveg',['../structctem__statevars_1_1veg__rot.html#ac650e4cdd83740ac7ff27189ad342013',1,'ctem_statevars::veg_rot::ancgveg()'],['../structctem__statevars_1_1veg__gat.html#a46d22af43c838443e5effee35058f3be',1,'ctem_statevars::veg_gat::ancgveg()']]],
   ['ancmoss',['ancmoss',['../structctem__statevars_1_1veg__gat.html#a6e0e481b9a68829da7ef78b1b6846092',1,'ctem_statevars::veg_gat']]],
@@ -63,8 +82,14 @@ var searchData=
   ['aridity',['aridity',['../structctem__statevars_1_1veg__rot.html#aa2ff00c1f7a232377ab9908bf5bab3d7',1,'ctem_statevars::veg_rot::aridity()'],['../structctem__statevars_1_1veg__gat.html#a15e5cd9b1f6b98a935cf5b32b27d3538',1,'ctem_statevars::veg_gat::aridity()']]],
   ['aridlmt',['aridlmt',['../namespacectem__params.html#ab0dad0f3ee565459b76215b005276e1d',1,'ctem_params']]],
   ['armoss',['armoss',['../structctem__statevars_1_1veg__gat.html#a0a2e08422cb7d609b4eeb3c4520caa1a',1,'ctem_statevars::veg_gat']]],
+  ['ascii_20to_20netcdf_20met_20file_20loader',['ASCII to NetCDF met file loader',['../asciiMet.html',1,'']]],
   ['asidgat',['asidgat',['../structclass__statevars_1_1class__gather.html#a7c067d0c4bcd12e1821c92ac3024ceb5',1,'class_statevars::class_gather']]],
   ['asvdgat',['asvdgat',['../structclass__statevars_1_1class__gather.html#aa29fa806f7494d7c30c39d13cd1f7f72',1,'class_statevars::class_gather']]],
   ['autores',['autores',['../structctem__statevars_1_1veg__rot.html#a1a3c3f41e3e841614160c5e421ac67e5',1,'ctem_statevars::veg_rot::autores()'],['../structctem__statevars_1_1veg__gat.html#a942674b2acacfdfd954be4c89db0a0a5',1,'ctem_statevars::veg_gat::autores()']]],
+<<<<<<< HEAD
   ['avertmas',['avertmas',['../namespacectem__params.html#ac6abaf788bc2c1da5e65ed850ba66e06',1,'ctem_params']]]
+=======
+  ['avertmas',['avertmas',['../namespacectem__params.html#ac6abaf788bc2c1da5e65ed850ba66e06',1,'ctem_params']]],
+  ['additional_20inputs_20depending_20on_20model_20configuration',['Additional inputs depending on model configuration',['../CTEMaddInputs.html',1,'index']]]
+>>>>>>> origin/develop
 ];

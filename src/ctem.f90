@@ -71,8 +71,8 @@
      &                    vgbiomas_veg,vgbiomasns_veg,vgbiomass_veg,    &
      &                    gppveg,   nepveg,      nbpveg,                &
      &                    hetrsveg, autoresveg,  ltresveg, scresveg,    &
-     &                    nml,ilmos,jlmos,       ch4wet1,  ch4wet2,     &
-     &                    wetfdyn,  ch4dyn1,     ch4dyn2,  ch4soills,   &
+     &                    nml,ilmos,jlmos,       ch4WetSpec,            &
+     &                    wetfdyn,  ch4WetDyn,   ch4soills,             &
      &                    ipeatland,anmoss,      rmlmoss,  gppmoss,     &
      &                    Cmossmas, litrmsmoss,  wtable,                &
      &                    THFC,     THLW,        thliq,    thice,       &
@@ -392,27 +392,25 @@ real, dimension(ilg,iccp1), intent(out) :: hetrsveg     !<
 real, dimension(ilg,iccp1), intent(out) :: humtrsvg     !<
 real, dimension(ilg,icc), intent(out) :: autoresveg     !<
 real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
-real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
-real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
-real, dimension(ilg),     intent(out) :: lterm          !< lightning term for fire probabilty calc
-real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
-real, dimension(ilg), intent(out) :: ch4wet1            !<
-real, dimension(ilg), intent(out) :: ch4wet2            !<
+real, dimension(ilg,icc), intent(out) :: roottemp       !<root temperature, k
+real, dimension(ilg,icc), intent(out) :: emit_co2       !<carbon dioxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_co        !<carbon monoxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_ch4       !<methane emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nmhc      !<non-methane hydrocarbons emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_h2        !<hydrogen gas emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nox       !<nitrogen oxides emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_n2o       !<nitrous oxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_pm25      !<particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tpm       !<total particulate matter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tc        !<total carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_oc        !<organic carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_bc        !<black carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: bterm_veg      !<biomass term for fire probabilty calc
+real, dimension(ilg), intent(out) :: lterm              !<lightning term for fire probabilty calc
+real, dimension(ilg,icc), intent(out) :: mterm_veg      !<moisture term for fire probabilty calc
+real, dimension(ilg), intent(out) :: ch4WetSpec            !<
 real, dimension(ilg), intent(out) :: wetfdyn            !<
-real, dimension(ilg), intent(out) :: ch4dyn1            !<
-real, dimension(ilg), intent(out) :: ch4dyn2            !<
+real, dimension(ilg), intent(out) :: ch4WetDyn            !<
 real, dimension(ilg,icc), intent(out) :: cc             !<
 real, dimension(ilg,icc), intent(out) :: mm             !<
 real, dimension(ilg,icc), intent(out) :: lambda         !<
@@ -1036,12 +1034,12 @@ do 110 j = 1,icc
 !!
 do 130 j = 1, icc
     do 140 i = il1, il2
-        pglfmass(i,j)= gleafmas(i,j)    !<green leaf mass from last time step
-        pblfmass(i,j)= bleafmas(i,j)    !<brown leaf mass from last time step
-        pstemass(i,j)= stemmass(i,j)    !<stem mass from last time step
-        protmass(i,j)= rootmass(i,j)    !<root mass from last time step
-        plitmass(i,j)= litrmass(i,j)    !<litter mass from last time step
-        psocmass(i,j)= soilcmas(i,j)    !<soil c mass from last time step
+        pglfmass(i,j)=gleafmas(i,j)    !<green leaf mass from last time step
+        pblfmass(i,j)=bleafmas(i,j)    !<brown leaf mass from last time step
+        pstemass(i,j)=stemmass(i,j)    !<stem mass from last time step
+        protmass(i,j)=rootmass(i,j)    !<root mass from last time step
+        plitmass(i,j)=litrmass(i,j)    !<litter mass from last time step
+        psocmass(i,j)=soilcmas(i,j)    !<soil c mass from last time step
 140     continue
 130   continue
 !
@@ -1096,7 +1094,7 @@ do 170 i = il1, il2
     fg(i) =(1.0-fcs(i)-fc(i))*(1.0-fsnow(i))
 170 continue
 
-!-------------------------------------------------------------------------
+!     ------------------------------------------------------------------
 !>
 !>Autotrophic respiration
 !!
@@ -1442,11 +1440,10 @@ do 470 j = 1,icc
 !     ------------------------------------------------------------------
 
 !>Find CH4 wetland area (if not prescribed) and emissions:
-    call  wetland_methane (hetrores, il1,  il2,ta, wetfrac,&
-     &                     npp,      tbar, thliqg, currlat,&  !FLAG consider making this thliqc? JM Aug 2016.
-     &                     sand,     slopefrac,            &
-     &                     ch4wet1,  ch4wet2,      wetfdyn,&
-     &                     ch4dyn1,  ch4dyn2)
+    call  wetland_methane (hetrores, il1, il2, ta, wetfrac,&
+     &                     thliqg, currlat,&  !FLAG consider making this thliqc? JM Aug 2016.
+     &                     sand,  slopefrac, &
+     &                  ch4WetSpec,    wetfdyn, ch4WetDyn)
 
 !> Calculate the methane that is oxidized by the soil sink
     call soil_ch4uptake(il1,il2,tbar,thpor,bi,thliqg, &
@@ -1455,6 +1452,7 @@ do 470 j = 1,icc
      &                  RHOICE,ch4conc,ch4soills)
 
 !    -------------------------------------------------------------------
+
 !>Estimate allocation fractions for leaf, stem, and root components.
       
        call allocate (lfstatus,   thliqc,      ailcg,       ailcb,     &
@@ -1898,6 +1896,7 @@ do 800 j = 1, icc
 &                       *deltat
 810     continue
 800   continue
+
 !    ------------------------------------------------------------------
 !>
 !>Call the mortaliy subroutine which calculates mortality due to reduced growth and aging. exogenous mortality due to fire and other
@@ -1918,7 +1917,6 @@ Call       mortalty (stemmass,    stemmass_ns,  stemmass_s,  rootmass,   &
 !>Update leaf, stem, and root biomass pools to take into loss due to mortality, and put the 
 !!litter into the litter pool. the mortality for green grasses doesn't generate litter, instead they turn brown.
 !!
-
       k1=0
       do 830 j = 1, ican 
        if(j.eq.1) then

@@ -1,4 +1,9 @@
+!>\file
 !>Central module for all netcdf output file operations
+!!
+!>@author
+!> Joe Melton and Ed Wisernig
+
 module outputManager
 
     use ctem_statevars, only : c_switch
@@ -20,6 +25,7 @@ module outputManager
     public  :: closeNCFiles
     public  :: checkForTime
 
+    !> Stores geographic information about the total domain and the region to be simulated
     type simulationDomain
         real, dimension(:), allocatable     :: lonLandCell, latLandCell     !< Long/Lat values of only the land cells in our model domain
         integer, dimension(:), allocatable  :: lonLandIndex, latLandIndex   !< Indexes of only the land cells in our model domain for our resolution
@@ -36,7 +42,7 @@ module outputManager
 
     type(simulationDomain) :: myDomain
 
-    !> This data structure is used to set up the output netcdf files.
+    !> Used to set up the output netcdf files.
     type outputDescriptor
         character(80)   :: group                = ''
         character(30)   :: shortName            = ''
@@ -71,10 +77,10 @@ module outputManager
 
     integer :: variableCount = 0, descriptorCount = 0, variantCount = 0 !< Initializes the counter variables
 
-    integer         :: refyr = 1850                     !< Time reference for netcdf output files
-    character(30)   :: timestart = "days since 1850-01-01 00:00" !< Time reference for netcdf output files
-    real   :: fill_value = 1.E38             !< Default fill value for missing values in netcdf output files
-    real, dimension(:), allocatable :: timeVect  !< Array of the timesteps in days since refyr for this model run and output file
+    integer         :: refyr = 1850                              !< Default time reference for netcdf output files
+    character(30)   :: timestart = "days since 1850-01-01 00:00" !< Default time reference for netcdf output files
+    real   :: fill_value = 1.E38                                 !< Default fill value for missing values in netcdf output files
+    real, dimension(:), allocatable :: timeVect                  !< Array of the timesteps in days since refyr for this model run and output file
 
 contains
 
@@ -239,7 +245,7 @@ contains
 
     !>\ingroup output_validTime
     !>@{
-    !> Determines wether the current variable matches the project configuration
+    !> Determines whether the current variable matches the project configuration
     logical function validTime(timeFreq, descriptor)
 
         implicit none
@@ -295,7 +301,7 @@ contains
 
     !>\ingroup output_getDescriptor
     !>@{
-    !> Retrieve a variable descriptor based on a given key (e.g. shortName)
+    !> Retrieves a variable descriptor based on a given key (e.g. shortName)
     type (outputDescriptor) function getDescriptor(key)
 
         implicit none
@@ -317,7 +323,7 @@ contains
 
     !>\ingroup output_getIdByKey
     !>@{
-    !> Find the id of the variable with the following key
+    !> Finds the id of the variable with the following key
     integer function getIdByKey(key)
 
         implicit none
@@ -337,7 +343,7 @@ contains
 
     !>\ingroup output_createNetCDF
     !>@{
-    ! Create the output netcdf files
+    !> Creates the output netcdf files
     subroutine createNetCDF(fileName, id, outputForm, descriptor, timeFreq, units, nameInCode)
 
         use fileIOModule
@@ -525,6 +531,20 @@ contains
         !call ncPutAtt(ncid,varid,'_DeflateLevel',intvalues=1)
         call ncPutAtt(ncid,nf90_global,'Comment',c_switch%Comment)
 
+        ! The following are needed by our in-house plotting software
+        call ncPutAtt(ncid,varid,'modeling_realm',charvalues='land')
+        call ncPutAtt(ncid,varid,'realization',charvalues='1')
+        select case(trim(timeFreq))
+            case("annually")
+              call ncPutAtt(ncid,varid,'frequency',charvalues='yr')
+            case("monthly")
+              call ncPutAtt(ncid,varid,'frequency',charvalues='mon')
+            case("daily")
+              call ncPutAtt(ncid,varid,'frequency',charvalues='day')
+            case("halfhourly")
+              call ncPutAtt(ncid,varid,'frequency',charvalues='hh')
+        end select
+
         call ncEndDef(ncid)
 
     end subroutine createNetCDF
@@ -533,7 +553,7 @@ contains
     !---------------------------------------------------------------------------------------
     !>\ingroup output_determineTime
     !>@{
-    !> Determine the time vector for this run. This implictly
+    !> Determines the time vector for this run. This implictly
     !! assumes that leap year meteorological forcing is used for runs with metLoop = 1, otherwise
     !! the timing of the leap years will be off in the output files.
     subroutine determineTime(timeFreq)
@@ -687,7 +707,7 @@ contains
 
                 ! Sanity check on jhhsty and jhhendy
                 if ((readMetStartYear + totyrs - 1) < jhhsty .or. readMetStartYear > jhhendy) then
-                    print*,'**addTime says: Check your daily output file start and end points, they are outside the range of this run'
+                    print*,'**addTime says: Check your half hourly output file start and end points, they are outside the range of this run'
                     stop
                 end if
 
@@ -739,7 +759,7 @@ contains
 
     !>\ingroup output_writeOutput1D
     !>@{
-    ! Write model outputs to already created netcdf files
+    !> Write model outputs to already created netcdf files
     subroutine writeOutput1D(lonLocalIndex,latLocalIndex,key,timeStamp,label,data,specStart)
 
         use fileIOModule
@@ -773,7 +793,6 @@ contains
             print*, 'Possible reasons include '// trim(key) // ' not in xml file so no netcdf created'
             print*, 'or mismatch between xml group and model switch for this key. Model run will continue'
             print*, 'without writing this variable.'
-            !stop
             return
         end if
 
@@ -813,7 +832,7 @@ contains
 
     !>\ingroup output_checkForTime
     !>@{
-    ! Find if a time period is already in the timeIndex of the file
+    !> Find if a time period is already in the timeIndex of the file
     integer function checkForTime(timeIndex,timeWritten,timeStamp)
 
         implicit none
@@ -836,7 +855,7 @@ contains
 
     !>\ingroup output_closeNCFiles
     !>@{
-    ! Close all output netcdfs or just a select file
+    !> Close all output netcdfs or just a select file
     subroutine closeNCFiles(incid)
 
         use fileIOModule
@@ -874,5 +893,5 @@ contains
     !---------------------------------------------------------------------------------------
 
 !>\namespace output
-
+!>\file
 end module outputManager

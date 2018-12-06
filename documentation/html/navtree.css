@@ -94,8 +94,16 @@
 }
 
 .ui-resizable-e {
+<<<<<<< HEAD
   background:url("splitbar.png") repeat scroll right center transparent;
   cursor:e-resize;
+=======
+  background-image:url("splitbar.png");
+  background-size:100%;
+  background-repeat:no-repeat;
+  background-attachment: scroll;
+  cursor:ew-resize;
+>>>>>>> origin/develop
   height:100%;
   right:0;
   top:0;
@@ -116,7 +124,7 @@
 #nav-tree {
   background-image:url('nav_h.png');
   background-repeat:repeat-x;
-  background-color: #F9FAFC;
+  background-color: #F4FBF4;
   -webkit-overflow-scrolling : touch; /* iOS 5+ */
 }
 

@@ -4,7 +4,10 @@ var namespaces =
     [ "competition_scheme", "namespacecompetition__scheme.html", null ],
     [ "ctem_params", "namespacectem__params.html", null ],
     [ "ctem_statevars", "namespacectem__statevars.html", null ],
+<<<<<<< HEAD
     [ "ctemutilities", "namespacectemutilities.html", null ],
+=======
+>>>>>>> origin/develop
     [ "disturbance_scheme", "namespacedisturbance__scheme.html", null ],
     [ "fileiomodule", "namespacefileiomodule.html", null ],
     [ "generalutils", "namespacegeneralutils.html", null ],
@@ -14,8 +17,14 @@ var namespaces =
     [ "main", "namespacemain.html", null ],
     [ "metdisaggmodule", "namespacemetdisaggmodule.html", null ],
     [ "model_state_drivers", "namespacemodel__state__drivers.html", null ],
+<<<<<<< HEAD
     [ "outputmanager", "namespaceoutputmanager.html", null ],
     [ "peatlands_mod", "namespacepeatlands__mod.html", null ],
     [ "readjobopts", "namespacereadjobopts.html", null ],
     [ "xmlmanager", "namespacexmlmanager.html", null ]
+=======
+    [ "peatlands_mod", "namespacepeatlands__mod.html", null ],
+    [ "prepareoutputs", "namespaceprepareoutputs.html", null ],
+    [ "readjobopts", "namespacereadjobopts.html", null ]
+>>>>>>> origin/develop
 ];
