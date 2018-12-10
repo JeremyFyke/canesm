@@ -11,11 +11,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=ozone_oxidants_lakes_noant    # this is a AMIP run using the appropriate boundary conditions
-date_in_a=2002_m12               # input run restart date for AGCM
+runid_in_a=ozone_oxidants_lakes_noant	# this is a AMIP run using the appropriate boundary conditions
+date_in_a=2002_m12		# input run restart date for AGCM
 
-runid_in_c=ccpl03-07b02_xc40v2   # this is a well established ESM run
-date_in_c=2651_m12               # input run restart date for coupler and NEMO
+runid_in_c=canesm-5.0.rc3	# this is a well established ESM run
+date_in_c=5000_m12		# input run restart date for coupler and NEMO
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
@@ -78,6 +78,12 @@ cleanup()
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
+  if [ $exit_status -ne 0 ] ; then
+    echo "ERROR in the save_restart_files script!!!"
+    echo "Please verify input restart files are accessible:"
+    echo "CanAM:  mc_${$runid_in_a}_${date_in_a}"
+    echo "CanCPL: mc_${$runid_in_c}_${date_in_c}"
+  fi
   exit $exit_status
 }
 
@@ -107,8 +113,8 @@ env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_ts
 save x ${uxxx}_${runid_out}_${date_out}_ts
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs.tar
-save x ${uxxx}_${runid_out}_${date_out}_cplrs.tar
+env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs nocp=off
+save x ${uxxx}_${runid_out}_${date_out}_cplrs
 release x
 
 cp -p $curdir/PHYS_PARM_${runid_out} .
