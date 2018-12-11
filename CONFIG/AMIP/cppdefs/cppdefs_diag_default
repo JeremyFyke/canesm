@@ -42,17 +42,22 @@ cpp1   ---- Extra diagnostics related to sulfates
 
 cpp1   ---- Diagnostics to save the "right-hand side" tendencies
 
+cpp1 - Save the total tendency
 #undef tprhs
 #undef qprhs
 #undef uprhs
 #undef vprhs
 #undef xprhs
 
+cpp1 - Save the component tendencies
 #undef tprhsc
 #undef qprhsc
 #undef uprhsc
 #undef vprhsc
 #undef xprhsc
+
+cpp1 - Save the dynamic tendencies (t,q,u and v)
+#undef dynrhs
 
 cpp1   ---- Saving of select arrays
 
