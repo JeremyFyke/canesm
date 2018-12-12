@@ -1,0 +1,38 @@
+============================
+ zip_perf  Test Log
+============================
+Filesize: 67108864
+Compression Level: 6
+Buffer size == 128KB
+	Uncompressed Write Time: 0.03s
+	Uncompressed Write Throughput: 1936.64MB/s
+	Compression Ratio: 0.00113678
+	Compressed Write Time: 1.11s
+	Compressed Write Throughput: 57.86MB/s
+	Compression Time: 1.09358s
+Buffer size == 256KB
+	Uncompressed Write Time: 0.03s
+	Uncompressed Write Throughput: 2083.12MB/s
+	Compression Ratio: 0.00105667
+	Compressed Write Time: 1.13s
+	Compressed Write Throughput: 56.68MB/s
+	Compression Time: 1.12751s
+Buffer size == 512KB
+	Uncompressed Write Time: 0.03s
+	Uncompressed Write Throughput: 2102.84MB/s
+	Compression Ratio: 0.0010128
+	Compressed Write Time: 1.13s
+	Compressed Write Throughput: 56.51MB/s
+	Compression Time: 1.13152s
+Buffer size == 1MB
+	Uncompressed Write Time: 0.03s
+	Uncompressed Write Throughput: 2357.99MB/s
+	Compression Ratio: 0.000990868
+	Compressed Write Time: 1.16s
+	Compressed Write Throughput: 55.28MB/s
+	Compression Time: 1.1572s
+4.49user 0.19system 0:04.69elapsed 99%CPU (0avgtext+0avgdata 6092maxresident)k
+552inputs+528696outputs (2major+30246minor)pagefaults 0swaps
+
+Finished testing zip_perf 
+============================

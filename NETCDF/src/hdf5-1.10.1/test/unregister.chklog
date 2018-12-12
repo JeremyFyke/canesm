@@ -1,0 +1,10 @@
+============================
+ unregister  Test Log
+============================
+Testing Unregistering filter                                           PASSED
+All filter unregistration tests passed.
+0.05user 0.01system 0:00.06elapsed 103%CPU (0avgtext+0avgdata 13328maxresident)k
+24inputs+1848outputs (1major+4303minor)pagefaults 0swaps
+
+Finished testing unregister 
+============================

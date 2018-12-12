@@ -88,7 +88,7 @@ c
      g      rmsrow,      rmrrow,      tltrleafrow,  tltrstemrow,
      h      tltrrootrow, leaflitrrow, roottemprow,  afrleafrow,
      i      afrstemrow,  afrrootrow,  wtstatusrow,  ltstatusrow,
-     j      burnfracrow, smfuncvegrow, lucemcomrow,  lucltrinrow,
+     j      burnfracrow, smfuncvegrow,lucemcomrow,  lucltrinrow,
      k      lucsocinrow, nppvegrow,   dstcemls3row, popdinrow,
      l      farerow,     gavgscmsrow, rmlvegaccrow, pftexistrow,
      &      rmsvegrow,   rmrvegrow,   rgvegrow,   vgbiomas_vegrow,
@@ -343,10 +343,10 @@ c
      6     re_alloc_sr2lrow(nlat,nmos,icc)
 
 c   Methane related variables
-        real slopefracrow(nlat,nmos,8),      slopefracgat(ilg,8),
-     2       ch4WetSpecrow(nlat,nmos),         ch4WetSpecgat(ilg),
-     4       wetfdynrow(nlat,nmos),         wetfdyngat(ilg),
-     5       ch4WetDynrow(nlat,nmos),         ch4WetDyngat(ilg),
+        real slopefracrow(nlat,nmos,8),    slopefracgat(ilg,8),
+     2       ch4WetSpecrow(nlat,nmos),     ch4WetSpecgat(ilg),
+     4       wetfdynrow(nlat,nmos),        wetfdyngat(ilg),
+     5       ch4WetDynrow(nlat,nmos),      ch4WetDyngat(ilg),
      7       ch4soillsrow(nlat,nmos),      ch4soillsgat(ilg)
 
 
@@ -459,10 +459,10 @@ c----------------------------------------------------------------------
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
           end do
-          ch4WetSpecgat(k)   = ch4WetSpecrow(ilmos(k),jlmos(k))
-          wetfdyngat(k)   = wetfdynrow(ilmos(k),jlmos(k))
+          ch4WetSpecgat(k)  = ch4WetSpecrow(ilmos(k),jlmos(k))
+          wetfdyngat(k)     = wetfdynrow(ilmos(k),jlmos(k))
           ch4WetDyngat(k)   = ch4WetDynrow(ilmos(k),jlmos(k))
-          ch4soillsgat(k) = ch4soillsrow(ilmos(k),jlmos(k))
+          ch4soillsgat(k)   = ch4soillsrow(ilmos(k),jlmos(k))
 
           twarmmgat(k)    = twarmmrow(ilmos(k),jlmos(k))
           tcoldmgat(k)    = tcoldmrow(ilmos(k),jlmos(k))

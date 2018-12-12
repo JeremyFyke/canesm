@@ -1,0 +1,9 @@
+ 
+ *** Testing fill values.
+ 
+  testing nf_open_mem
+ 
+ 
+  FILE = f03tst_open_mem.nc is         6398  bytes
+ 
+ *** SUCCESS!

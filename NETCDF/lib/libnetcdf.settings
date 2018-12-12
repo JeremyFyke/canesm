@@ -1,0 +1,37 @@
+# NetCDF C Configuration Summary
+==============================
+
+# General
+-------
+NetCDF Version:		4.5.0
+Configured On:		Mon Jul 23 10:48:37 PDT 2018
+Host System:		x86_64-pc-linux-gnu
+Build Directory: 	/HOME/raa/CLASSCTEM_netcdf/NETCDF/src/netcdf-c-4.5.0
+Install Prefix:         /HOME/raa/CLASSCTEM_netcdf/NETCDF
+
+# Compiling Options
+-----------------
+C Compiler:		/usr/bin/gcc
+CFLAGS:			-I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp
+CPPFLAGS:		
+LDFLAGS:		-L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib -fPIC
+AM_CFLAGS:		
+AM_CPPFLAGS:		
+AM_LDFLAGS:		
+Shared Library:		yes
+Static Library:		yes
+Extra libraries:	-lhdf5_hl -lhdf5 -ldl -lm -lz -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib
+
+# Features
+--------
+NetCDF-2 API:		yes
+HDF4 Support:		no
+NetCDF-4 API:		yes
+NC-4 Parallel Support:	no
+PNetCDF Support:	no
+DAP2 Support:		no
+DAP4 Support:		no
+Diskless Support:	yes
+MMap Support:		no
+JNA Support:		no
+CDF5 Support:		no

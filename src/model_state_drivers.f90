@@ -34,13 +34,13 @@ module model_state_drivers
     real,    dimension(:), allocatable :: LGHTTime          !< The time from the lightning density file (usually months)
     real,    dimension(:), allocatable :: LGHTFromFile      !< The array of lightning density from the LGHTFile
     integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
-    integer, dimension(:), allocatable :: FERTime           !< The time from the FER file  
-    integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
     real, dimension(:,:),  allocatable :: LUCFromFile       !< The array of LUC from the LUCFile
-    real, dimension(:), allocatable :: FERFromFile          !< The array of FER from the FERFile
-    real, dimension(:), allocatable :: DEPFromFile          !< The array of DEP from the DEPFile 
-    real, dimension(:), allocatable :: OBSWETFTime          !< The time from the observed wetland distribution file
-    real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
+    integer, dimension(:), allocatable :: FERTime           !< The time from the FER file  
+    real,    dimension(:), allocatable :: FERFromFile       !< The array of FER from the FERFile
+    integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
+    real,    dimension(:), allocatable :: DEPFromFile       !< The array of DEP from the DEPFile 
+    real,    dimension(:), allocatable :: OBSWETFTime       !< The time from the observed wetland distribution file
+    real,    dimension(:), allocatable :: OBSWETFFromFile   !< The array of observed wetland distribution from the OBSWETFFile
 
     real, dimension(:), allocatable :: metTime              !< The time from the Met file
     real, dimension(:), allocatable :: metFss               !< Incoming shortwave radiation from metFile \f$[W m^{-2} ]\f$
@@ -320,8 +320,7 @@ contains
         ilg = nlat * nmos
 
         !> Lastly, open some files so they are ready
-
-        rsid = ncOpen(rs_file_to_overwrite, nf90_write) 
+        rsid = ncOpen(rs_file_to_overwrite, nf90_write)
 
         if (ctem_on) then
             co2id = ncOpen(CO2File, nf90_nowrite)
@@ -405,7 +404,7 @@ contains
         real, pointer, dimension(:,:,:) :: PAMXROT
         real, pointer, dimension(:,:,:) :: LNZ0ROT
         real, pointer, dimension(:,:,:) :: CMASROT
-        real, pointer, dimension(:,:) :: CMAIROT !<
+        real, pointer, dimension(:,:)   :: CMAIROT !<
         real, pointer, dimension(:,:,:) :: ROOTROT
         real, pointer, dimension(:,:)   :: DRNROT
         real, pointer, dimension(:,:)   :: SDEPROT
@@ -413,7 +412,7 @@ contains
         real, pointer, dimension(:,:)   :: GRKFROT
         real, pointer, dimension(:,:)   :: WFSFROT
         real, pointer, dimension(:,:)   :: WFCIROT
-        integer, pointer, dimension(:,:)   :: MIDROT
+        integer, pointer, dimension(:,:):: MIDROT
         real, pointer, dimension(:,:)   :: WSNOROT !<
         real, pointer, dimension(:,:,:) :: SANDROT
         real, pointer, dimension(:,:,:) :: CLAYROT
@@ -444,10 +443,10 @@ contains
         real, pointer, dimension(:)     :: GGEOROW !<Geothermal heat flux at bottom of soil profile \f$[W m^{-2} ]\f$
         real, pointer, dimension(:,:)   :: SOCIROT
         real, pointer, dimension(:,:)   :: TBASROT !<
-        real, pointer, dimension(:,:) :: ZSNLROT !< Limiting snow depth (m)
-        real, pointer, dimension(:,:,:)  :: TSFSROT !<Ground surface temperature over subarea [K]
-        real, pointer, dimension(:,:) :: TACROT  !<Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
-        real, pointer, dimension(:,:) :: QACROT  !<Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
+        real, pointer, dimension(:,:)   :: ZSNLROT !< Limiting snow depth (m)
+        real, pointer, dimension(:,:,:) :: TSFSROT !<Ground surface temperature over subarea [K]
+        real, pointer, dimension(:,:)   :: TACROT  !<Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
+        real, pointer, dimension(:,:)   :: QACROT  !<Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
         integer, pointer, dimension(:,:,:,:) :: ITCTROT !<Counter of number of iterations required to solve surface energy balance for the elements of the four subareas
         logical, pointer :: ctem_on
         logical, pointer :: Ncycle_on
@@ -630,8 +629,8 @@ contains
 
     !> GCROW, the GCM surface descriptor variable.  For land surfaces (including inland water) it has a value of -1.
 
-        GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex, latIndex], count = [1, 1])
-        DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+        GCROW   = ncGet1DVar(initid, 'GC',   start = [lonIndex, latIndex], count = [1, 1])
+        DRNROT  = ncGet2DVar(initid, 'DRN',  start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
@@ -645,11 +644,11 @@ contains
         ZPNDROT = ncGet2DVar(initid, 'ZPND', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         RCANROT = ncGet2DVar(initid, 'RCAN', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         SCANROT = ncGet2DVar(initid, 'SCAN', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
-        SNOROT = ncGet2DVar(initid, 'SNO', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+        SNOROT  = ncGet2DVar(initid, 'SNO',  start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         ALBSROT = ncGet2DVar(initid, 'ALBS', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
         RHOSROT = ncGet2DVar(initid, 'RHOS', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
-        GROROT = ncGet2DVar(initid, 'GRO', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
-        MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format=[nlat, nmos])
+        GROROT  = ncGet2DVar(initid, 'GRO',  start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+        MIDROT  = ncGet2DVar(initid, 'MID',  start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format=[nlat, nmos])
         LNZ0ROT = ncGet3DVar(initid, 'LNZ0', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icp1, nmos], format = [nlat, nmos, icp1])
         ALVCROT = ncGet3DVar(initid, 'ALVC', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icp1, nmos], format = [nlat, nmos, icp1])
         ALICROT = ncGet3DVar(initid, 'ALIC', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icp1, nmos], format = [nlat, nmos, icp1])
@@ -669,8 +668,8 @@ contains
         TBARROT = ncGet3DVar(initid, 'TBAR', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, nmos], format = [nlat, nmos, ignd])
         THLQROT = ncGet3DVar(initid, 'THLQ', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, nmos], format = [nlat, nmos, ignd])
         THICROT = ncGet3DVar(initid, 'THIC', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, nmos], format = [nlat, nmos, ignd])
-        ZBOT = reshape(ncGet3DVar(initid, 'ZBOT', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, 1], format = [1, 1, ignd]), [ignd])
-        DELZ = reshape(ncGet3DVar(initid, 'DELZ', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, 1], format = [1, 1, ignd]), [ignd])
+        ZBOT    = reshape(ncGet3DVar(initid, 'ZBOT', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, 1], format = [1, 1, ignd]), [ignd])
+        DELZ    = reshape(ncGet3DVar(initid, 'DELZ', start = [lonIndex, latIndex, 1, 1], count = [1, 1, ignd, 1], format = [1, 1, ignd]), [ignd])
         ipeatlandrow = ncGet2DVar(initid, 'ipeatland', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
 
         if (.not. ctem_on) then
@@ -1108,7 +1107,7 @@ contains
         real, pointer, dimension(:,:)   :: co2concrow
         real, pointer, dimension(:,:)   :: ch4concrow
         real, pointer, dimension(:,:)   :: popdinrow
-!        real, pointer, dimension(:,:)   :: soilPHrow
+!       real, pointer, dimension(:,:)   :: soilPHrow
         real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:)   :: ndepositrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
@@ -1135,7 +1134,7 @@ contains
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
-!        soilPHrow       => vrot%soilPH
+!       soilPHrow       => vrot%soilPH
         nfertilrow      => vrot%nfertil
         ndepositrow     => vrot%ndeposit
         fcancmxrow      => vrot%fcancmx
@@ -1559,14 +1558,14 @@ contains
             if (fertilizeron .and. transientFER) then ! Fertilizer 
                 lengthTime = size(FERTime)
                 ! Find the requested year in the file.
-                arrindex = checkForTime(lengthTime,real(FERTime),real(iyear))
+                arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
                 i = 1 ! offline nlat is always 1 so just set
                 nfertilrow(:,i) = FERFromFile(arrindex)
             endif
             if (depositionon .and. transientDEP) then ! Deposition
                 lengthTime = size(DEPTime)
                 ! Find the requested year in the file.
-                arrindex = checkForTime(lengthTime,real(DEPTime),real(iyear))
+                arrindex = checkForTime(lengthTime,real(DEPTime),real(yearNeeded))
                 i = 1 ! offline nlat is always 1 so just set
                 ndepositrow(:,i) = DEPFromFile(arrindex)
             endif
@@ -1875,13 +1874,14 @@ contains
         if (allocated(LGHTTime))      deallocate(LGHTTime)
         if (allocated(LGHTFromFile))  deallocate(LGHTFromFile)
         if (allocated(LUCTime))       deallocate(LUCTime)
-        if (allocated(FERTime))       deallocate(FERTime)
-        if (allocated(DEPTime))       deallocate(DEPTime)
         if (allocated(LUCFromFile))   deallocate(LUCFromFile)
-        if (allocated(OBSWETFTime)) deallocate(OBSWETFTime)
-        if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
+        if (allocated(FERTime))       deallocate(FERTime)
         if (allocated(FERFromFile))   deallocate(FERFromFile)
+        if (allocated(DEPTime))       deallocate(DEPTime)
         if (allocated(DEPFromFile))   deallocate(DEPFromFile)
+        if (allocated(OBSWETFTime))   deallocate(OBSWETFTime)
+        if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
+
         deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
     end subroutine deallocInput

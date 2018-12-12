@@ -1,0 +1,28 @@
+============================
+ dangle  Test Log
+============================
+Testing dangling objects with weak file close:
+Testing     dangling dataset IDs                                       PASSED
+Testing     dangling group IDs                                         PASSED
+Testing     dangling named datatype IDs                                PASSED
+Testing     dangling named datatype ID used by dataset                 PASSED
+Testing     dangling attribute IDs                                     PASSED
+Testing dangling objects with semi file close:
+Testing     dangling dataset IDs                                       PASSED
+Testing     dangling group IDs                                         PASSED
+Testing     dangling named datatype IDs                                PASSED
+Testing     dangling named datatype ID used by dataset                 PASSED
+Testing     dangling attribute IDs                                     PASSED
+Testing dangling objects with strong file close:
+Testing     dangling dataset IDs                                       PASSED
+Testing     dangling group IDs                                         PASSED
+Testing     dangling named datatype IDs                                PASSED
+Testing     dangling named datatype ID used by dataset                 PASSED
+Testing     dangling attribute IDs                                     PASSED
+Testing force dangling IDs to close, from API routines                 PASSED
+All dangling ID tests passed.
+0.13user 0.00system 0:00.13elapsed 100%CPU (0avgtext+0avgdata 6984maxresident)k
+40inputs+128outputs (1major+2291minor)pagefaults 0swaps
+
+Finished testing dangle 
+============================

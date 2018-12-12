@@ -341,7 +341,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: socres                !<soil carbon respiration
     real, allocatable, dimension(:,:) :: dstcemls              !<carbon emission losses due to disturbance, mainly fire
     real, allocatable, dimension(:,:) :: litrfall              !<total litter fall (from leaves, stem, and root) due to
-                                                        !<all causes (mortality, turnover, and disturbance)
+                                                               !<all causes (mortality, turnover, and disturbance)
     real, allocatable, dimension(:,:) :: humiftrs              !<transfer of humidified litter from litter to soil c pool
     real, allocatable, dimension(:,:) :: cfluxcg               !<
     real, allocatable, dimension(:,:) :: cfluxcs               !<
@@ -422,10 +422,10 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: no3_mass    !<nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     
 ! allocated with nlat,nmos,{some number}: 
-    integer, allocatable, dimension(:,:,:):: colddays          !<cold days counter for tracking days below a certain
-                                                        !<temperature threshold for ndl dcd and crop pfts.
-    real, allocatable, dimension(:,:,:)  :: slopefrac   !<prescribed fraction of wetlands based on slope
-                                                        !<only(0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope thresholds)
+    integer, allocatable, dimension(:,:,:):: colddays  !<cold days counter for tracking days below a certain
+                                                       !<temperature threshold for ndl dcd and crop pfts.
+    real, allocatable, dimension(:,:,:)  :: slopefrac  !<prescribed fraction of wetlands based on slope
+                                                       !<only(0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope thresholds)
 
 ! allocated with nlat:
     real, allocatable, dimension(:)    :: dayl_max       !< maximum daylength for that location (hours)
@@ -563,14 +563,14 @@ type veg_gat
     real, allocatable, dimension(:,:) :: ltstatus   !<light status used for calculating allocation fractions
     real, allocatable, dimension(:)   :: rmr        !<root maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
 
-    real, allocatable, dimension(:,:) :: slopefrac      !<prescribed fraction of wetlands based on slope
-                                                        !<only(0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope thresholds)
-    real, allocatable, dimension(:)    :: wetfrac_pres  !<Prescribed fraction of wetlands in a grid cell
-    real, allocatable, dimension(:)    :: ch4WetSpec       !<methane flux from wetlands calculated using hetrores (\f$\mu mol CH_4 m^{-2} s^{-1}\f$)
-    real, allocatable, dimension(:)    :: wetfdyn       !<dynamic wetland fraction
-    real, allocatable, dimension(:)    :: ch4WetDyn       !<methane flux from wetlands calculated using hetrores
-                                                        !<and wetfdyn,(\f$\mu mol CH_4 m^{-2} s^{-1}\f$)
-    real, allocatable, dimension(:)    :: ch4_soills    !<Methane uptake into the soil column (\f$mg CH_4 m^{-2} s^{-1}\f$)
+    real, allocatable, dimension(:,:) :: slopefrac     !<prescribed fraction of wetlands based on slope
+                                                       !<only(0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope thresholds)
+    real, allocatable, dimension(:)    :: wetfrac_pres !<Prescribed fraction of wetlands in a grid cell
+    real, allocatable, dimension(:)    :: ch4WetSpec   !<methane flux from wetlands calculated using hetrores (\f$\mu mol CH_4 m^{-2} s^{-1}\f$)
+    real, allocatable, dimension(:)    :: wetfdyn      !<dynamic wetland fraction
+    real, allocatable, dimension(:)    :: ch4WetDyn    !<methane flux from wetlands calculated using hetrores
+                                                       !<and wetfdyn,(\f$\mu mol CH_4 m^{-2} s^{-1}\f$)
+    real, allocatable, dimension(:)    :: ch4_soills   !<Methane uptake into the soil column (\f$mg CH_4 m^{-2} s^{-1}\f$)
 
     real, allocatable, dimension(:) :: lucemcom   !<land use change (luc) related combustion emission losses,(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:) :: lucltrin   !<luc related inputs to litter pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -915,6 +915,7 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: mterm_mo_g      !<
     real, allocatable, dimension(:) :: ch4WetSpec_mo_g !<
     real, allocatable, dimension(:) :: wetfdyn_mo_g    !<
+    real, allocatable, dimension(:) :: wetfpres_mo_g   !<
     real, allocatable, dimension(:) :: ch4WetDyn_mo_g  !<
     real, allocatable, dimension(:) :: ch4soills_mo_g  !<
     real, allocatable, dimension(:) :: leafns2s_mo_g      !<    
@@ -992,9 +993,9 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: lucsocin_mo_t   !<
       real, allocatable, dimension(:,:) :: mterm_mo_t      !<
       real, allocatable, dimension(:,:) :: lucltrin_mo_t   !<
-      real, allocatable, dimension(:,:) :: ch4WetSpec_mo_t  !<
+      real, allocatable, dimension(:,:) :: ch4WetSpec_mo_t !<
       real, allocatable, dimension(:,:) :: wetfdyn_mo_t    !<
-      real, allocatable, dimension(:,:) :: wetfpres_mo_t  !<
+      real, allocatable, dimension(:,:) :: wetfpres_mo_t   !<
       real, allocatable, dimension(:,:) :: ch4WetDyn_mo_t  !<
       real, allocatable, dimension(:,:) :: ch4soills_mo_t  !<
       real, allocatable, dimension(:,:) :: wind_mo_t       !<
@@ -1149,7 +1150,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: bterm_yr_g      !<
     real, allocatable, dimension(:) :: lterm_yr_g      !<
     real, allocatable, dimension(:) :: mterm_yr_g      !<
-    real, allocatable, dimension(:) :: ch4WetSpec_yr_g  !<
+    real, allocatable, dimension(:) :: ch4WetSpec_yr_g !<
     real, allocatable, dimension(:) :: wetfdyn_yr_g    !<
     real, allocatable, dimension(:) :: ch4WetDyn_yr_g  !<
     real, allocatable, dimension(:) :: ch4soills_yr_g  !<
@@ -1228,7 +1229,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: lucsocin_yr_t   !<
       real, allocatable, dimension(:,:) :: mterm_yr_t      !<
       real, allocatable, dimension(:,:) :: lucltrin_yr_t   !<
-      real, allocatable, dimension(:,:) :: ch4WetSpec_yr_t  !<
+      real, allocatable, dimension(:,:) :: ch4WetSpec_yr_t !<
       real, allocatable, dimension(:,:) :: wetfdyn_yr_t    !<
       real, allocatable, dimension(:,:) :: ch4WetDyn_yr_t  !<
       real, allocatable, dimension(:,:) :: ch4soills_yr_t  !<
@@ -1443,8 +1444,6 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%bnf(nlat,nmos),&
          vrot%bnf_anthrop(nlat,nmos),&
          vrot%bnf_natural(nlat,nmos),&
-         vgat%FTABLE(nlat,nmos),&
-         vgat%ACTLYR(nlat,nmos),&
          vrot%nitrif(nlat,nmos),&
          vrot%no_nitdenit(nlat,nmos),&
          vrot%n2o_nitdenit(nlat,nmos),&
@@ -1510,7 +1509,6 @@ allocate(vgat%grclarea(ilg),&
          vgat%ch4WetSpec (ilg),&
          vgat%wetfdyn (ilg),&
          vgat%ch4WetDyn (ilg),&
-
          vgat%ch4_soills (ilg),&
          vgat%lucemcom (ilg),&
          vgat%lucltrin (ilg),&
@@ -2095,7 +2093,6 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%ch4WetSpec_yr_g (nlat),&
          ctem_grd_yr%wetfdyn_yr_g (nlat),&
          ctem_grd_yr%ch4WetDyn_yr_g (nlat),&
-
          ctem_grd_yr%ch4soills_yr_g (nlat),&
          ctem_grd_yr%veghght_yr_g (nlat),&
          ctem_grd_yr%peatdep_yr_g (nlat),&
@@ -2505,10 +2502,10 @@ do i=1,nltest
     ctem_grd_mo%bterm_mo_g(i)    =0.0
     ctem_grd_mo%lterm_mo_g(i)    =0.0
     ctem_grd_mo%mterm_mo_g(i)    =0.0
-    ctem_grd_mo%ch4WetSpec_mo_g(i)  =0.0
+    ctem_grd_mo%ch4WetSpec_mo_g(i)=0.0
     ctem_grd_mo%wetfdyn_mo_g(i)  =0.0
     ctem_grd_mo%wetfpres_mo_g(i) =0.0
-    ctem_grd_mo%ch4WetDyn_mo_g(i =0.0
+    ctem_grd_mo%ch4WetDyn_mo_g(i)=0.0
     ctem_grd_mo%ch4soills_mo_g(i)=0.0
     ctem_grd_mo%bnf_mo_g(i)         =0.0
     ctem_grd_mo%bnf_anthrop_mo_g(i) =0.0
@@ -2559,12 +2556,12 @@ do i=1,nltest
         ctem_tile_mo%bterm_mo_t(i,m)    =0.0
         ctem_tile_mo%lterm_mo_t(i,m)    =0.0
         ctem_tile_mo%mterm_mo_t(i,m)    =0.0
-        ctem_tile_mo%ch4WetSpec_mo_t(i,m)  =0.0
+        ctem_tile_mo%ch4WetSpec_mo_t(i,m)=0.0
         ctem_tile_mo%wetfdyn_mo_t(i,m)  =0.0
-        ctem_tile_mo%wetfpres_mo_t(i,m)  =0.0
-        ctem_tile_mo%ch4WetDyn_mo_t(i,m)  =0.0
-        ctem_tile_mo%ch4soills_mo_t(i,m)  =0.0
-        ctem_tile_mo%wind_mo_t(i,m) = 0.0
+        ctem_tile_mo%wetfpres_mo_t(i,m) =0.0
+        ctem_tile_mo%ch4WetDyn_mo_t(i,m)=0.0
+        ctem_tile_mo%ch4soills_mo_t(i,m)=0.0
+        ctem_tile_mo%wind_mo_t(i,m)     = 0.0
         ctem_tile_mo%bnf_mo_t(i,m)         =0.0
         ctem_tile_mo%bnf_anthrop_mo_t(i,m) =0.0
         ctem_tile_mo%bnf_natural_mo_t(i,m) =0.0
@@ -2785,7 +2782,7 @@ do i=1,nltest
         ctem_tile_yr%mterm_yr_t(i,m)     =0.0
         ctem_tile_yr%ch4WetSpec_yr_t(i,m)=0.0
         ctem_tile_yr%wetfdyn_yr_t(i,m)   =0.0
-        ctem_tile_yr%ch4WetDyn_yr_t(i,m)  =0.0
+        ctem_tile_yr%ch4WetDyn_yr_t(i,m) =0.0
         ctem_tile_yr%ch4soills_yr_t(i,m) =0.0
         ctem_tile_yr%peatdep_yr_t(i,m)   =0.0
         ctem_tile_yr%bnf_yr_t(i,m)         =0.0

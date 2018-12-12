@@ -1,0 +1,11 @@
+============================
+ cache_logging  Test Log
+============================
+Testing basic metadata cache logging functionality.
+Testing metadata cache log api calls                                   PASSED
+All Metadata Cache Logging tests passed.
+0.03user 0.01system 0:00.04elapsed 102%CPU (0avgtext+0avgdata 6508maxresident)k
+24inputs+784outputs (1major+2158minor)pagefaults 0swaps
+
+Finished testing cache_logging 
+============================

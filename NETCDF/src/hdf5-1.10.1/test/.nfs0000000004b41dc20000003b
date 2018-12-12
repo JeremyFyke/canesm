@@ -1,0 +1,3423 @@
+============================
+testswmr.sh  Test Log
+============================
+cp: omitting directory 'swmr_test'
+cp: omitting directory 'swmr_test'
+
+*******************************************************************************
+** Loop testing parameters: -i ea 
+*******************************************************************************
+
+
+###############################################################################
+## Generator test
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = ea
+Using generator random seed (used in sparse test only): 803712
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_generator with SWMR_WRITE
+Parameters:
+	swmr writes on
+	compression level = -1
+	index type = ea
+Using generator random seed (used in sparse test only): 54008
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+
+###############################################################################
+## Use H5Fstart_swmr_write() to enable SWMR writing mode
+###############################################################################
+launch the swmr_start_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 790993
+Using reader random seed: 795353
+Using reader random seed: 789647
+Using reader random seed: 789575
+Using reader random seed: 780825
+Using writer random seed: 341472
+
+###############################################################################
+## Writer test - test expanding the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes on
+	compression level = -1
+	index type = ea
+Using generator random seed (used in sparse test only): 161033
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 758159
+Using reader random seed: 750519
+Using reader random seed: 756383
+Using reader random seed: 752380
+Using reader random seed: 746057
+Using writer random seed: 450914
+
+###############################################################################
+## Remove test - test shrinking the dataset
+###############################################################################
+launch the swmr_remove_writer
+Parameters:
+	# of shrinks between flushes = 1000
+	# of shrinks = 40000
+Using writer random seed: 737247
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 35599
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common sParameters:
+	# of seconds between polling = ymbols to poll = 5
+	1# of
+	# o randf comom symon smbolsymbol to ps to oll poll = 10= 5
+	# of
+	# o secof rannds tdom so tesymbolt = s to poll = 10
+	# of s3
+econds to test = Using reader random seed: 35982
+Generati3
+Using ng sreader ymbol randonamesm see
+d: 36016
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0088'
+Common symbol #1 = '0-0012'
+Common symbol #2 = '0-0001'
+Common symbol #3 = '0-0015'
+Common symbol #4 = '0-0041'
+Random symbol #0 = '0-0077'
+Random symbol #1 = '1-0173'
+Random symbol #2 = '4-1531'
+Random symbol #3 = '0-0093'
+Random symbol #4 = '0-0005'
+Random symbol #5 = '0-0066'
+Random symbol #6 = '0-0084'
+Random symbol #7 = '1-0023'
+Random symbol #8 = '0-0033'
+Random symbol #9 = '0-0050'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0037'
+Common symbol #1 = '0-0008'
+Common symbol Choosing datasets
+Common symbol #0 = '#2 0-0020'
+Common symb= '0-0006'
+Comol #mon s1 = 'ymbol0-0015'
+C #3ommon = ' symb0-0028'
+Cool #mmon 2 = 'symbo0-0068'
+l #4Commo = 'n sym0-0009'
+Rbol #andom3 =  symb'0-0048'ol #0 = '3-0769'
+R
+Common symbol #andom 4 = symb'0-0087'ol #
+Ran1 = dom s'0-0071'
+ymbolRando #0m sym = 'bol #3-0568'
+Ra2 = ndom '0-0004'
+symboRandol #1m sym = 'bol #3-0372'
+Ra3 = ndom s'0-0062'
+Rymbolandom #2 symb = 'ol #4-0813'
+R4 = andom'0-0008' symb
+Randol #om sy3 = mbol '1-0084'#5 
+Rand= 'om sy0-0062'
+Rambol ndom #4 symbo= '3-0423l #'
+Rand6 = 'om sym3-0450'
+Ranbol #dom sy5 = mbol '1-0084'#7 
+Rand= 'om sy1-0085'
+Rambol ndom #6 symbo= 'l #0-0058'
+Ra8 = 'ndom s0-0082'
+Raymbolndom  #7symbo = 'l #90-0073'
+Ra = 'ndom s0-0030'
+ymbol #8 = '1-0181'
+RReaandomding re symbcordsol #
+9 = '4-1255'
+Reading records
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 41719
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0019'
+Common symbol #1 = '0-0019'
+Common symbol #2 = '0-0013'
+Common symbol #3 = '0-0087'
+Common symbol #4 = '0-0051'
+Random symbol #0 = '0-0077'
+Random symbol #1 = '3-0225'
+Random symbol #2 = '0-0084'
+Random symbol #3 = '0-0092'
+Random symbol #4 = '3-0038'
+Random symbol #5 = '0-0042'
+Random symbol #6 = '0-0037'
+Random symbol #7 = '1-0192'
+Random symbol #8 = '2-0083'
+Random symbol #9 = '0-0089'
+Reading records
+Opening file: swmr_data.h5
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 48447
+Generating symbol names
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Choosing datasets
+Common symbol #0 = '0-0075'
+Common symbol #1 = '0-0071'
+Common symbol #2 = '0-0056'
+Common symbol #3 = '0-0049'
+Common symbol #4 = '0-0032'
+Random symbol #0 = '1-0015'
+Random symbol #1 = '0-0004'
+Random symbol #2 = '1-0171'
+Random symbol #3 = '4-1444'
+Random symbol #4 = '2-0292'
+Random symbol #5 = '1-0078'
+Random symbol #6 = '0-0004'
+Random symbol #7 = '0-0059'
+Random symbol #8 = '1-0137'
+Random symbol #9 = '1-0073'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Symbol = '0-0037', # of records = 899
+Symbol = '0-0019', # of records = 915
+Symbol = '0-0020', # of records = 893
+Symbol = '0-0088', # of records = 953
+Symbol = '0-0075', # of records = 870
+Symbol = '0-0015', # of records = 884
+Symbol = '0-0019', # of records = 915
+Symbol = '0-0012', # of records = 878
+Symbol = '0-0071', # of records = 866
+Symbol = '0-0013', # of records = 874
+Symbol = '0-0008', # of records = 910
+Symbol = '0-0068', # of records = 830
+Symbol = '0-0001', # of records = 923
+Symbol = '0-0087', # of records = 902
+Symbol = '0-0056', # of records = 847
+Symbol = '0-0048', # of records = 894
+Symbol = '0-0051', # of records = 882
+Symbol = '0-0006', # of records = 921
+Symbol = '0-0015', # of records = 884
+Symbol = '0-0041', # of records = 846
+Symbol = '0-0028', # of records = 864
+Checking random symbols
+Symbol = '0-0077', # of records = 947
+Symbol = '0-0049', # of records = 893
+Symbol = '0-0087', # of records = 902
+Checking random symbols
+Symbol = '0-0077', # of records = 947
+Checking random symbols
+Symbol = '0-0032', # of records = 900
+Symbol = '0-0009', # of records = 875
+Symbol = '1-0173', # of records = 234
+Symbol = '3-0225', # of records = 25
+Checking random symbols
+Symbol = '3-0568', # of records = 16
+Checking random symbols
+Symbol = '1-0015', # of records = 218
+Symbol = '3-0769', # of records = 30
+Symbol = '0-0084', # of records = 887
+Symbol = '3-0372', # of records = 26
+Symbol = '0-0004', # of Symbol = '4-1531', # of records = 16
+records = 871
+Symbol = '1-0171', # of records = 231
+Symbol = '0-0092', # of records = 860
+Symbol = '0-0093', # of records = 865
+Symbol = '0-0071', # of records = 866
+Symbol = '4-1444', # of records = 16
+Symbol = '4-0813', # of records = 20
+Symbol = '0-0004', # of records = 871
+Symbol = '0-0005', # of records = 898
+Symbol = '3-0038', # of records = 24
+Symbol = '0-0062', # of records = 883
+Symbol = '2-0292', # of records = 53
+Symbol = '1-0084', # of records = 229
+Symbol = '0-0066', # of records = 862
+Symbol = '1-0078', # of records = 203
+Symbol = '0-0042', # of records = 832
+Symbol = '0-0008', # of records = 910
+Symbol = '3-0423', # of records = 28
+Symbol = '0-0062', # of records = 883
+Symbol = '0-0084', # of records = 887
+Symbol = '1-0023', # of records = 215
+Symbol = '0-0004', # of records = 871
+Symbol = '0-0037', # of records = 899
+Symbol = '1-0084', # of records = 229
+Symbol = '1-0192', # of records = 237
+Symbol = '3-0450', # of records = 33
+Symbol = '0-0059', # of records = 897
+Symbol = '1-0085', # of records = 215
+Symbol = '0-0033', # of records = 888
+Symbol = '2-0083', # of records = 42
+Symbol = '0-0058', # of records = 857
+Symbol = '0-0082', # of records = 918
+Symbol = '1-0137', # of records = 192
+Symbol = '0-0050', # of records = 873
+Symbol = '0-0073', # Closing file
+of records = 852
+Symbol = '0-0089', # of records = 881
+Symbol = '1-0073', # of records = 223
+Symbol = '0-0030', # of records = 858
+Symbol = '1-0181', # of records = 234
+Closing file
+Closing file
+Closing file
+Symbol = '4-1255', # of records = 16
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+CChecking common symbols
+hecking common symbols
+Checking common symbols
+Symbol = '0-0037', # of recorSymbol = '0-0020', # of records = 865
+ds = 870
+Symbol = '0-0019', # of records = 895
+Symbol = '0-0088', # of records = 898
+Symbol = '0-0075', # of records = 840
+Symbol = '0-0071', # of records = 854
+Symbol = '0-0015', # of records = 875
+Symbol = '0-0019', # of records = 895
+Symbol = '0-0008', # of records = 874
+Symbol = '0-0012', # of records = 874
+Symbol = '0-0013', # of records = 864
+Symbol = '0-0001', # of records = 888
+Symbol = '0-0056', # of records = 814
+Symbol = '0-0068', # of records = 805
+Symbol = '0-0087', # of records = 890
+Symbol = '0-0006', # of records = 902
+Symbol = '0-0015', # of records = 875
+Symbol = '0-0051', # of records = 828
+Symbol = '0-0028', # of records = 819
+Symbol = '0-0048', # of records = 857
+Symbol = '0-0049', # of records = 860
+Symbol = '0-0041', # of records = 835
+Symbol = '0-0087', # of records = 890
+Checking random symbols
+Checking random symbols
+Symbol = '0-0077', # of records = 922
+Symbol = '0-0032', # of records = 896
+Checking random symSymbol = '0-0009', # of records = 852
+bols
+Symbol = '0-0077', # of records = 922
+Checking random symbols
+Symbol = '3-0568', # of records = 16
+Symbol = '1-0173', # of records = 231
+Checking random symbols
+Symbol = '1-0015', # of records = 199
+Symbol = '3-0225', # of records = 25
+Symbol = '3-0769', # of records = 30
+Symbol = '3-0372', # of records = 26
+Symbol = '0-0004', # of records = 851
+Symbol = '0-0071', # of records = 854
+Symbol = '0-0084', # of records = 874
+Symbol = '1-0171', # of records = 221
+Symbol = '0-0004', # of records = 851
+Symbol = '4-1531', # of records = 16
+Symbol = '4-1444', # of records = Symbol = '0-0092', # of records = 854
+16
+Symbol = '4-0813', # of records = 20
+Symbol = '0-0062', # of records = 878
+Symbol = '0-0093', # of records = 839
+Symbol = '3-0038', # of records = 24
+Symbol = '2-0292', # of records = 53
+Symbol = '0-0005', # of records = 894
+Symbol = '0-0008', # of records = 874
+Symbol = '1-0084', # of records = 224
+Symbol = '0-0066', # of records = 858
+Symbol = '0-0042', # of records = 804
+Symbol = '0-0062', # of records = 878
+Symbol = '1-0078', # of records = 191
+Symbol = '3-0423', # of records = 21
+Symbol = '3-0450', # of records = 33
+Symbol = '0-0084', # of records = 874
+Symbol = '0-0004', # of records = 851
+Symbol = '0-0037', # of records = 870
+Symbol = '1-0023', # of records = 215
+Symbol = '1-0084', # of records = 224
+Symbol = '0-0059', # of records = 869
+Symbol = '1-0085', # of records = 215
+Symbol = '1-0192', # of records = 228
+Symbol = '1-0137', # of records = 184
+Symbol = '0-0082', # of records = 908
+Symbol = '2-0083', # of records = 42
+Symbol = '0-0058', # of records = 836
+Symbol = '1-0073', # of records = 214
+Symbol = '0-0089', # of records = 881
+Symbol = '0-0033', # of records = 864
+Symbol = '0-0030', # of records = 824
+Symbol = '0-0073', # of records = 823
+Symbol = '0-0050', # of records = 859
+Closing file
+Closing file
+Symbol = '1-0181C', # of records = 219
+losing file
+Closing file
+Symbol = '4-1255', # of records = 15
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0037', # of records = 846
+Symbol = '0-0019', # of records = 867
+Symbol = '0-0020', # of records = 847
+SSymbol = '0-0088', # of records = 859
+ymbol = '0-0075', # of records = 836
+Symbol = '0-0008', # of records = 840
+Symbol = '0-0019', # of records = 867
+Symbol = '0-0015', # of records = 842
+Symbol = '0-0071', # of records = 825
+Symbol = '0-0013', # of records = 839
+Symbol = '0-0012', # of records = 842
+Symbol = '0-0006', # of records = 859
+Symbol = '0-0068', # of records = 794
+Symbol = '0-0087', # of records = 868
+SSymbyomlb o= l' 0-0056= ''0-0001, '#,  o#f  orfe croercdosr d=s  805= 
+838
+Symbol = '0-0051', # of records = 818
+Symbol = '0-0028', # of records = 798
+Symbol = '0-0048', # of records = 817
+Checking random symbols
+Symbol = '0-0077', # of records = 913
+Symbol = '0-0087', # of records = 868
+Symbol = '0-0015', # of records = 842
+Symbol = '0-0049', # of records = 828
+Symbol = '0-0009', # of records = 831
+Checking random symbols
+Symbol = '0-0041', # of records = 818
+Symbol = '3-0225', # of records = 25
+Symbol = '3-0568', # of records = 16
+Symbol = '0-0032', # of records = 860
+Checking random symbols
+Symbol = '3-0769', # of records = 30
+Checking random symbols
+Symbol = '0-0077', # of records = 913
+Symbol = '0-0084', # of records = 829
+Symbol = '1-0173', # of records = 224
+Symbol = '3-0372', # of records = 26
+Symbol = '0-0092', # of records = 829
+Checking random symbols
+Symbol = '1-0015', # of records = 192
+Symbol = '0-0071', # of records = 825
+Symbol = '0-0004', # of records = 819
+Symbol = '0-0004', # of records = 819
+Symbol = '4-0813', # of records = 20
+Symbol = '4-1531', # of records = 14
+Symbol = '0-0062', # of records = 852
+Symbol = '3-0038', # of records = 24
+Symbol = '1-0171', # of records = Symbol = '0-0093', # of records = 803
+221
+Symbol = '1-0084', # of records = 224
+Symbol = '0-0005', # of records = 875
+Symbol = '4-1444', # of records = 16Symbol = '0-0008', # of records = 840
+Symbol = '0-0062', # of records = 852
+
+Symbol = '0-0042', # of records = 778
+Symbol = '3-0423', # of records = 21
+Symbol = '3-0450', # of records = 33
+Symbol = '0-0066', # of records = 827
+Symbol = '0-0037', # of records = 846
+Symbol = '1-0084', # of records = 224
+Symbol = '0-0084', # of records = 829
+Symbol = '2-0292', # of recoSrdysm b=o l 53=
+ '1-0023', # of records = 215
+Symbol = '1-0085', # of records = 215
+Symbol = '1-0192', # of records = 228
+Symbol = '0-0058', # of records = 819
+Symbol = '0-0033', # of records = 854
+Symbol = '0-0082', # of records = 898
+Symbol = '1-0078', # of rSymbol = '0-0073', # of records = 784
+Symbol = '2-0083', # of records = 42
+ecords = 191
+Symbol = '0-0030', # of records = 811
+Symbol = '0-0050', # oSfy mrboelc =o r'd0-0004s',  =#  of r833e
+cords = 819
+Symbol = '0-0089', # of records = 873
+Symbol = '1-0181', # of records = 216
+Closing file
+SyClosing file
+mboClosing file
+l = '0-0059', # of records = 822
+Symbol = '4-1255', # of records = 15
+Symbol = '1-0137', # of records = 179
+Closing file
+Symbol = '1-0073', # of records = 213
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbolsClosing datasets
+Releasing symbols
+Closing objects
+
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Add/remove test - randomly grow or shrink the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = ea
+Using generator random seed (used in sparse test only): 786819
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+Using writer random seed: 50185
+launch the swmr_addrem_writer
+Parameters:
+	# of operations between flushes = 1000
+	# of operations = 200000
+Using writer random seed: 26210
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding and removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 338380
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 338870
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 339169
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0032'
+Common symbol #1 = '0-0073'
+Common symbol #2 = '0-0076'
+Common symbol #3 = '0-0088'
+Common symbol #4 = '0-0024'
+Random symbol #0 = '0-0051'
+Random symbol #1 = '3-0345'
+Random symbol #2 = '2-0268'
+Random symbol #3 = '1-0105'
+Random symbol #4 = '2-0309'
+Random symbol #5 = '1-0192'
+Random symbol #6 = '0-0070'
+Random symbol #7 = '0-0036'
+Random symbol #8 = '1-0000'
+Random symbol #9 = '0-0030'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0003'
+Common symbol #1 = '0-0001'
+Common symbol #2 = '0-0069'
+Common symbol #3 = '0-0082'
+Common symbol #4 = '0-0096'
+Random symbol #0 = '0-0035'
+Random symbol #1 = '0-0096'
+Random symbol #2 = '0-0017'
+Random symbol #3 = '1-0145'
+Random symbol #4 = '0-0018'
+Random symbol #5 = '2-0246'
+Random symbol #6 = '3-0726'
+Random symbol #7 = '1-0133'
+Random symbol #8 = '0-0075'
+Random symbol #9 = '3-0138'
+Reading records
+Opening file: swmr_data.h5
+ParChoosing datasets
+Common symbol #0 = '0-0027'
+Coammon symbol #1 = '0-0084'm
+Common symboel #2 = 't0-0021'
+Common syembol r#3 = '0-0067'
+Common ssymbol #4 = '0-0095:'
+Random 
+symbol #0 = '	0-0000'
+Rando#m symbol #1 =  '0-0023'
+Random symbol #2 = '1-0187'
+Random symbol #3 = '0-0071'
+Random symbol #4 = '0-0081'
+Random symbol #5 = '0-0031'
+Random symbol #6 = '4-0319'
+Random symbol #7 = '0-0087'
+Random symbol #8 = '0-0072'
+Random symbol #9 = '0-0078'
+of secParameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 339010
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0026'
+Common symbol #1 = '0-0037'
+Common symbol #2 = '0-0065'
+Common symbol #3 = '0-0012'
+Common symbol #4 = '0-0084'
+Random symbol #0 = '1-0107'
+Random symbol #1 = '1-0008'
+Random symbol #2 = '1-0154'
+Random symbol #3 = '1-0140'
+Random symbol #4 = '0-0007'
+Random symbol #5 = '4-0495'
+Random symbol #6 = '1-0169'
+Random symbol #7 = '4-1414'
+Random symbol #8 = '0-0030'
+Random symbol #9 = '0-0070'
+Reading records
+Opening file: swmr_data.h5
+Reading records
+Opening file: swmr_data.h5
+onds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 342897
+Generating symbol names
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0026', # of records = Symbol = '0-0032', # of records = 881
+836S
+Symbol = '0-0003', # of records = 855
+ymbol = '0-0027', # of records = 914
+Choosing datasets
+Common symbol #0 = '0-0039'
+Common symbol #1 = '0-0073'
+Common symbol #2 = '0-0068'
+Common symbol #3 = '0-0085'
+Common symbol #4 = '0-0016'
+Random symbol #0 = '2-0114'
+Random symbol #1 = '0-0092'
+Random symbol #2 = '0-0073'
+Random symbol #3 = '0-0033'
+Random symbol #4 = '0-0025'
+Random symbol #5 = '1-0117'
+Random symbol #6 = '0-0095'
+Random symbol #7 = '0-0090'
+Random symbol #8 = '0-0020'
+Random symbol #9 = '0-0084'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Symbol = '0-0037', # of records = 920
+Symbol = '0-0001', # of records = 866
+Symbol = '0-0039', # of records = 943
+Symbol = '0-0084', # of records = 874
+Symbol = '0-0073', # of records = 897
+Symbol = '0-0065', # of records = 956
+Symbol = '0-0073', # of records = 897
+Symbol = '0-0069', # of records = 867
+Symbol = '0-0021', # of records = 908
+Symbol = '0-0076', # of records = 912
+Symbol = '0-0068', # of records = 917
+Symbol = '0-0012', # of records = 828
+Symbol = '0-0082', # of records = 903
+Symbol = '0-0085', # of records = 866
+Symbol = '0-0088', # of records = 882
+Symbol = '0-0067', # of records = 876
+Symbol = '0-0084', # of records = 874
+Symbol = '0-0016', # of records = 881
+Checking random symbols
+Symbol = '1-0107', # of records = 219
+Symbol = '0-0024', # of records = 845
+Symbol = '0-0096', # of records = 912
+Symbol = '0-0095', # of records = 842
+Checking random symbols
+Symbol = '1-0008', # of records = 230
+Checking random symbols
+Checking random symbols
+Symbol = '0-0051', # of records = 935
+Symbol = '0-0035', # of records = 882
+Symbol = '2-0114', # of records = 44
+Checking random symbols
+Symbol = '1-0154', # of records = 212
+Symbol = '0-0000', # of records = 909
+Symbol = '0-0096', # of records = 912
+Symbol = '0-0017', # of records = 892
+Symbol = '0-0023', # of records = 915
+Symbol = '3-0345', # of records = 21
+Symbol = '0-0092', # of records = 928
+Symbol = '1-0140', # of records = 236
+Symbol = '1-0145', # of records = 219
+Symbol = '1-0187', # of records = 216
+Symbol = '2-0268', # of records = 68
+Symbol = '0-0018', # of records = 891
+Symbol = 'S0-0071', # of records = 889
+ymbol = '0-0073', # of records = 897
+Symbol = '0-0007', # of records = 915
+Symbol = '2-0246', # of records = 48
+Symbol = '0-0033', # of records = 882
+Symbol = '1-0105', # of records = 207
+Symbol = '0-0081', # of records = 917
+Symbol = '4-0495', # of records = 9
+Symbol = '0-0025', # of records = 911
+Symbol = '0-0031', # of records = 926
+Symbol = '2-0309', # of records = 47
+Symbol = '4-0319', # of records = 16
+Symbol = '1-0169', # of records = 233
+Symbol = '3-0726', # of records = 24
+Symbol = '1-0117', # of records = 246
+Symbol = '1-0192', # of records = 225
+Symbol = '0-0087', # of records = 902
+Symbol = '4-1414', # of records = 18
+Symbol = '0-0095', # of records = 842
+Symbol = '1-0133', # of records = 227
+Symbol = '0-0070', # of records = 839
+Symbol = '0-0072', # of records = 906
+Symbol = '0-0090', # of records = 908
+Symbol = '0-0075', # of records = 850
+Symbol = '0-0030', # of records = 866
+Symbol = '0-0036', # of records = 959
+Symbol = '0-0020', # of records = 901
+Symbol = '0-0078', # of records = 899
+Symbol = '0-0070', # of records = 839
+Symbol = '3-0138', # of records = 29
+Closing file
+Symbol = '1-0000', # of records = 199
+Symbol = '0-0084', # of records = 874
+Closing file
+Closing file
+Symbol = '0-0030', # of records = 866
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0003', # of records = 849
+Symbol = '0-0026', # of records = 823
+Symbol = '0-0032', # of records = 870
+Symbol = '0-0027', # of records = 917
+Symbol = '0-0039', # of records = 942
+Symbol = '0-0037', # of records = 920
+Symbol = '0-0001', # of records = 857
+Symbol = '0-0073', # of records = 880
+Symbol = '0-0084', # of records = 861
+Symbol = '0-0073', # of records = 880
+Symbol = '0-0065', # of records = 943
+Symbol = '0-0069', # of records = 888
+Symbol = '0-0076', # of records = 892
+Symbol = '0-0068', # of records = 932
+Symbol = '0-0021', # of records = 905
+Symbol = '0-0012', # of records = 828
+Symbol = '0-0082', # of records = 912
+Symbol = '0-0088', # of records = 877
+Symbol = '0-0085', # of records = 884
+Symbol = '0-0096', # of records = 884
+Symbol = '0-0084', # of records = 861
+Symbol = '0-0024', # of records = 862
+Symbol = '0-0016', # of records = 882
+Symbol = '0-0067', # of records = 878
+Checking random symbols
+Symbol = '1-0107', # of records = 219
+Checking random symbols
+Symbol = '0-0051', # of records = 975
+Checking random symbols
+Symbol = '0-0035', # of records = 883
+Symbol = '0-0095', # of records = 851
+Checking random symbols
+Symbol = '0-0096', # of records = 884
+Symbol = '1-0008', # of records = 230
+Symbol = '2-0114', # of records = 44
+Symbol = '0-0017', # of records = 872
+Checking random symbols
+Symbol = '0-0000', # of records = 924
+Symbol = '3-0345', # of records = 21
+Symbol = '1-0154', # of records = 203
+Symbol = '0-0092', # of records = 903
+Symbol = '1-0145', # of records = 214
+Symbol = '0-0023', # of records = 919
+Symbol = '1-0140', # of records = 236
+Symbol = '0-0018', # of records = 869
+Symbol = '2-0268', # of records = 68
+Symbol = '0-0007', # of records = 926
+Symbol = '0-0073', # of records = 880
+Symbol = '2-0246', # of records = 48
+Symbol = '1-0105', # of records = 193
+Symbol = '0-0033', # of Symbol = '3-0726', # of records = r24
+ecords = 884
+Symbol = '1-0187', # of records = 221
+Symbol = '2-0309', # of records = 47
+Symbol = '4-0495', # of records = 9
+Symbol = '0-0025Symbol = '1-0192', # of records = 226
+', # of records = 914
+Symbol = '1-0133', # of records = 227
+Symbol = '0-0075', # of records = 862
+Symbol = '0-0071', # of records = 878
+Symbol = '1-0117', Symbol = '1-0169', # of records = #229
+ of records = 246
+Symbol = '0-0070', # of records = 865
+Symbol = '3-0138', # of records = 24
+Symbol = '0-0081', # of records = 924
+Symbol = '0-0095', # of records = 851
+Symbol = '0-0036', # of records = 976
+SSymbol = '4-1414', # of records = 18
+ymbol S= y'm0-0090b'o,l  #=  o'f 0-0031r'e,c o#r dosf  =r e906c
+ords = 926Closing file
+
+Symbol = '1-0000', # of records = 203
+Symbol = '0-0020', # of records = 932
+Symbol = '0-0030', # of records = 844
+Symbol = '4-0319', # of records = 16
+Symbol = '0-0030', # of records = 844
+SyClosing file
+mbol = '0-0084', # of recSymbol = '0-0070', o# of records = 865
+rds = 861
+Closing file
+Closing file
+Symbol = '0-0087', # of records = 901
+Symbol = '0-0072', # of records = 920
+Symbol = '0-0078', # of records = 926
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol =Symbol = '0-0039', # of records =  945
+'0-0027Symbol = '0-0003', # of records = 849
+'Symbol = '0-0026', # of records = 834
+, # of records = 960
+Symbol = '0-0032', # of records = 860
+Symbol = '0-0001', # of records = 857
+Symbol = '0-0037', # of records = 915
+Symbol = '0-0073', # of records = 873
+Symbol = '0-0073', # of records = 873
+Symbol = '0-0084', # of records = 866
+Symbol = '0-0069', # of records = 906
+Symbol = '0-0065', # of records = 934
+Symbol = '0-0068', # of records = 940
+Symbol = '0-0076', # of records = 878
+Symbol = '0-0082', # of records = 913
+Symbol = '0-0012',Symbol = '0-0021', # of records = 901
+ # of records = 812
+Symbol = '0-0085', # of records = 894
+Symbol = '0-0088', # of records = 877
+Symbol = '0-0096', # of records = 896
+Symbol = '0-0016', # of records = 893
+Symbol = '0-0084', # of records = 866
+Symbol = '0-0024', # of records = 849
+Symbol = '0-0067', # of records = 887
+Checking random symbols
+Symbol = '1-0107', # of records = 219
+Checking random symbols
+Checking random symbols
+Checking random symbols
+Symbol = '0-0035', # of records = 888
+Symbol = '0-0051', # of records = 977
+Symbol = '0-0095', # of records = 845
+Symbol = '2-0114', # of records = 44
+Symbol = '0-0096', # of records = 896
+SyChecking random symbols
+mbol = '1-0008Symbol = ''0-0000', # of r,ecords =  933
+# of records = 230
+Symbol = '0-0017', # of records = 850
+Symbol = '0-0023', # of records = 918
+Symbol = '3-0345', # of records = 21
+Symbol = '1-0145', # of records = 214
+Symbol = '0-0092', # of records = 898
+Symbol = '1-0154', # of records = 197Symbol = '1-0187', # 
+of records = 215
+Symbol = '2-0268', # of records = 68
+Symbol = '0-0018', # of records = 849
+SSymboly = '0-0071', # of recmords = 862b
+ol = '1-0140', # ofSymbol = ' 0-0073', # of records = 873
+records = 236
+Symbol = '1-0105', # of records = 183
+Symbol = '0-0033', # of records = 867
+Symbol = '2-0246', # of records = 48
+SSymbol = '0-0081', # of records = 947
+ymbol = '0-0007', # of records = 930
+Symbol = '2-0309', # of records = 47
+Symbol = '0-0031', # of records = 936
+Symbol = '0-0025', # of records = 907
+Symbol = '1-0192', # of records = 230
+Symbol = '1-0117', # of records = 246
+Symbol = '3-0726', # of records = 24
+SSymbol = '4-0319', # yof records = m16
+bol = '4-0495', # of records = 9
+Symbol = '0-0095', # of records = 845
+Symbol = '0-0070', # of records = 855
+Symbol = '1-0133', # of records = 210
+Symbol = '0-0087', # of records = 883
+Symbol = '1-0169', # of records = 229
+Symbol = '0-0090', # of records = 882
+Symbol = '0-0020', # of records = 931
+Symbol = '0-0036', # of recordsSymbol = '0-0072', # of reco rds = 899
+= 980
+Symbol = '0-0075', # of records = 867
+Symbol = '0-0084', # of records = 866
+Closing file
+Symbol = '0-0078', # of records = 920
+SymSboylm b=o l' 4-1414=' ,' #1-0000Symbol = '3-0138', # of records = 24
+ 'o,f  #r eocfo rrdesc o=r d18s
+ = 203
+Closing file
+Closing file
+SSyymmbbooll  ==  ''0-00300-0030',' ,#  #o fo fr erceocrodrsd s=  =854 
+854
+Closing file
+Symbol = '0-0070', # of records = 855
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0027', # of records = 942
+SymSymbol = '0-0003', # of records = 858
+bSymbol = '0-0039', # of records = 935
+ol = '0-0032Symbol = '0-0026', # of records = 817
+', # of records = 846
+Symbol = '0-0037', # of records = 914
+Symbol = '0-0001', # of records = 843
+Symbol = '0-0073', # of records = 867
+Symbol = '0-0084', # of records = 873
+Symbol = '0-0073', # of records = 867
+Symbol = '0-0065', # of records = 941
+Symbol = '0-0069', # of records = 896
+Symbol = '0-0021', # of records = 907
+Symbol = '0-0012', # of records = 801
+Symbol = '0-0068', # of records = 942
+Symbol = '0-0076', # of records = 889
+Symbol = '0-0067', # of records = 873
+Symbol = '0-0084', # of records = 873
+Symbol = '0-0085', # of records = 901
+Symbol = '0-0082', # of records = 902
+Checking random symbols
+Symbol = '0-0088', # of records = 883
+Symbol = '1-0107', # of records = 219
+Symbol = '0-0016', # of records = 907
+Symbol = '0-0096', # of records = 899
+Symbol = '0-0095', # of records = 855
+Checking random symbols
+Checking random symbols
+Symbol = '1-0008', # of records = 226
+Symbol = '0-0024', # of records = 843
+Symbol = '0-0035', # of records = 880
+Checking random symbols
+Checking random symbols
+Symbol = '0-0051', # of records = 981
+Symbol = '2-0114', # of records = 44
+Symbol = '1-0154', # of records = 203
+Symbol = '0-0000', # of records = 930
+Symbol = '0-0096', # of records = 899
+Symbol = '0-0017', # of records = 855
+Symbol = '1-0140', # of records = 235
+Symbol = '0-0023', # of records = 933
+Symbol = '1-0145', # of records = 214
+Symbol = '0-0092', # of records = 917
+Symbol = '0-0007', # of records = 943
+Symbol = 'Symbol = '3-0345', # of records = 21
+1-0187', # of records = 216
+Symbol = '0-0018', # of records = 846
+Symbol = '0-0073', # of records = 867
+Symbol = '0-0071', # of records = 864
+Symbol = '4-0495', # of records = 9
+Symbol = '2-0246', # of records = 43
+Symbol = '2-0268', # of records = 68
+Symbol = '0-0033', # of records = 855
+Symbol = '0-0081', # of records = 936
+SSymbol = '0-0025', # of records = 906
+Symbol = '1-0169', # of records = 225
+ymbol = '1-0105', # of records = 183
+SymSymbol = '3-0726', # of records = 24
+bol = '0-0031', # of records = 941
+Symbol = '1-0117', # of records = 230
+Symbol = '2-0309', # of records = 47
+Symbol = '4-1414', # of records = 18
+SymSymbol = '0-0095', # of records = 855
+bolSymbol = '1-0133', # of records = 211
+ = '4-0319', # of records = 16
+Symbol = '1-0192', # of records = 232
+Symbol = '0-0030', # of records = 832
+Symbol = '0-0090', # of records = 893
+Symbol = '0-0020', # of records = 912
+SymboSymbol = '0-0075', # of records = 883
+l = '0-0087', # of records = 877
+Symbol = '0-0070', # of records = 849
+SymbolS y=mSymbol = '3-0138', # of records = 24
+ b'ol0-0070 '=,  '# 0-0072o'f,  r#e coofr drse c=o r849ds = 909
+
+Closing file
+Symbol = '0-0084', # of records = 873
+Closing file
+Closing file
+Symbol = '0-0078', # of records = 895
+Symbol = '0-0036', # of records = 968
+Closing file
+Symbol = '1-0000', # of records = 199
+Symbol = '0-0030', # of records = 832
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0027', # of records = 956
+Symbol = '0-0026', # of records = 834
+Symbol = '0-0039', # of records = 938
+Symbol = '0-0003', # of records = 859
+Symbol = '0-0032', # of records = 831
+Symbol = '0-0084', # of records = 877
+Symbol = '0-0037', # of records = 906
+Symbol = '0-0073', # of records = 863
+Symbol = '0-0001', # of records = 844
+Symbol = S'0-0021', # of records = 903
+ymbol = '0-0073', # of records = 863
+Symbol = '0-0065', # of records = 931
+Symbol = '0-0068', # of records = 941
+Symbol = '0-0067', # of records = 873
+SymbSymbol = '0-0069', # of recordos = 907
+l = '0-0076', # of records = 879
+Symbol = '0-0012', # of records = 804
+Symbol = '0-0095', # of records = 857
+Symbol = '0-0085', # of records = 908
+Symbol = '0-0082', # of records = 903
+Checking random symbols
+Symbol = '0-0088', # of records = 879
+Symbol = '0-0000', # of records = 937
+Symbol = '0-0016', # of records = 908
+Symbol = '0-0084', # of records = 877
+Symbol = '0-0023', # of records = 961
+Symbol = '0-0096', # of records = 907
+Symbol = '0-0024', # of records = 844
+Checking random symbols
+Checking random symbols
+Symbol = '1-0187', # of records = 213
+Symbol = '2-0114', # of records = 39
+Checking random symbols
+Checking random symbols
+Symbol = '1-0107', # of records = 218
+Symbol = '0-0051', # of records = 1004
+Symbol = '0-0071', # of records = 871
+Symbol = '0-0035', # of records = 859
+Symbol = '0-0092', # of records = 923
+Symbol = '1-0008', # of records = 218
+Symbol = '0-0081', # of records = 916
+Symbol = '0-0096', # of records = 907
+Symbol = '3-0345', # of records = 21
+Symbol = '0-0073', # of records = 863
+Symbol = '1-0154', # of records = 203
+Symbol = '0-0031', # of records = 948
+Symbol = '0-0017', # of records = 820
+Symbol = '0-0033', # of records = 846
+Symbol = '2-0268', # of records = 68
+Symbol = '4-0319', # of records = 16
+Symbol = '1-0140', # of records = 239
+Symbol = '1-0145', # of records = 224
+Symbol = '0-0025', # of records = 905
+Symbol = '0-0087', # of records = 876
+Symbol = '1-0105', # of records = 183
+Symbol = '0-0007', # of records = 958
+Symbol = '0-0018', # of records = 865
+Symbol = '0-0072', # of records = 913
+Symbol = '1-0117', # of records = 211
+Symbol = '2-0246', # of records = 35
+Symbol = '4-0495', # of records = 9
+Symbol = '0-0078', # of records = 886
+Symbol = '2-0309', # of records = 47
+Closing file
+Symbol = '1-0169', # of records = 217
+Symbol = '0-0095', # of records = 857
+Symbol = '3-0726', # of records = 24
+Symbol = '1-0192', # of records = 226
+Symbol = '4-1414', # of records = 18
+Symbol = '0-0090', # of records = 887
+Symbol = '1-0133', # of records = 211
+Symbol = '0-0070', # of records = 851
+Symbol = '0-0030', # of records = 825
+SSymbol = '0-0036', # oSymbol = '0-0075', # of records = 892
+fy mrbeoclo r=d s' =0-0020 ',955 
+# of records = 913
+Symbol = '0-0070', # of records = 851
+Closing file
+SymbSymbol = '3-0138', # of records = 24
+ol = '1-0000', # of records = S207
+ymbol = '0-0084', # of records = 877
+Closing file
+Closing file
+Symbol = '0-0030', # of records = 825
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Sparse writer test - test writing to random locations in the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = ea
+Using generator random seed (used in sparse test only): 853049
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_sparse_writer
+Parameters:
+	# of records between flushes = 1000
+	# of records to write = 20000
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding records
+SWMR_WRITER_MESSAGE is found
+launch 3 swmr_sparse_readers
+Closing datasets
+Releasing symbols
+Closing objects
+
+*******************************************************************************
+** Loop testing parameters: -i ea -c 5
+*******************************************************************************
+
+
+###############################################################################
+## Generator test
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = 5
+	index type = ea
+Using generator random seed (used in sparse test only): 352455
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_generator with SWMR_WRITE
+Parameters:
+	swmr writes on
+	compression level = 5
+	index type = ea
+Using generator random seed (used in sparse test only): 590927
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+
+###############################################################################
+## Use H5Fstart_swmr_write() to enable SWMR writing mode
+###############################################################################
+launch the swmr_start_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 717712
+Using reader random seed: 718344
+Using reader random seed: 719155
+Using reader random seed: 718388
+Using reader random seed: 720262
+Using writer random seed: 823298
+
+###############################################################################
+## Writer test - test expanding the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes on
+	compression level = 5
+	index type = ea
+Using generator random seed (used in sparse test only): 509960
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 98548
+Using reader random seed: 103052
+Using reader random seed: 103611
+Using reader random seed: 119204
+Using reader random seed: 97633
+Using writer random seed: 774941
+
+###############################################################################
+## Remove test - test shrinking the dataset
+###############################################################################
+launch the swmr_remove_writer
+Parameters:
+	# of shrinks between flushes = 1000
+	# of shrinks = 40000
+Using writer random seed: 284969
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 535481
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 536617
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 537664
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0099'
+Common symbol #1 = '0-0013'
+Common symbol #2 = '0-0030'
+Common symbol #3 = '0-0018'
+Common symbol #4 = '0-0085'
+Random symbol #0 = '0-0005'
+Random symbol #1 = '4-0511'
+Random symbol #2 = '1-0056'
+Random symbol #3 = '0-0007'
+Random symbol #4 = '1-0145'
+Random symbol #5 = '2-0353'
+Random symbol #6 = '0-0051'
+Random symbol #7 = '1-0015'
+Random symbol #8 = '1-0125'
+Random symbol #9 = '4-1059'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0025'
+Common symbol #1 = '0-0059'
+Common symbol #2 = '0-0069'
+Common symbol #3 = '0-0028'
+Common symbol #4 = '0-0094'
+Random symbol #0 = '1-0074'
+Random symbol #1 = '0-0097'
+Random symbol #2 = '4-0800'
+Random symbol #3 = '3-0387'
+Random symbol #4 = '0-0042'
+Random symbol #5 = '0-0001'
+Random symbol #6 = '0-0064'
+Random symbol #7 = '0-0056'
+Random symbol #8 = '0-0080'
+Random symbol #9 = '1-0073'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0048'
+Common symbol #1 = '0-0003'
+Common symbol #2 = '0-0077'
+Common symbol #3 = '0-0030'
+Common symbol #4 = '0-0076'
+Random symbol #0 = '4-0921'
+Random symbol #1 = '0-0034'
+Random symbol #2 = '1-0144'
+Random symbol #3 = '1-0013'
+Random symbol #4 = '4-1206'
+Random symbol #5 = '1-0170'
+Random symbol #6 = '0-0085'
+Random symbol #7 = '4-0811'
+Random symbol #8 = '1-0182'
+Random symbol #9 = '4-0842'
+Reading records
+Opening file: swmr_data.h5
+Checking cChecking common symbols
+ommon symbols
+Checking common symbols
+Symbol = '0-0025', # of records = 893
+Symbol = '0-0099', # of records = 872
+Symbol = '0-0048', # of records = 851
+Symbol = '0-0059', # of records = 826
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 554177
+Generating symbol names
+Symbol = '0-0003', # of records = 849
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 555043
+Generating symbol names
+Symbol = '0-0013', # of records = 910
+Symbol = '0-0069', # of records = 865
+Choosing datasets
+Common symbol #0 = '0-0009'
+Common symbol #1 = '0-0054'
+Common symbol #2 = '0-0033'
+Common symbol #3 = '0-0046'
+Common symbol #4 = '0-0063'
+Random symbol #0 = '3-0392'
+Random symbol #1 = '0-0081'
+Random symbol #2 = '2-0276'
+Random symbol #3 = '0-0048'
+Random symbol #4 = '1-0097'
+Random symbol #5 = '1-0116'
+Random symbol #6 = '1-0188'
+Random symbol #7 = '1-0071'
+Random symbol #8 = '3-0686'
+Random symbol #9 = '0-0005'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Symbol = '0-0077', # of records = 952
+Common symbol #0 = '0-0041'
+Common symbol #1 = '0-0031'
+Common symbol #2 = '0-0028'
+Common symbol #3 = '0-0091'
+Common symbol #4 = '0-0044'
+Random symbol #0 = '1-0079'
+Random symbol #1 = '0-0042'
+Random symbol #2 Ch=ecking common symbols
+ '1-0010'
+Random symbol #3 = '0-0085'
+Random symbol #4 = '1-0186'
+Random symbol #5 = '1-0078'
+Random symbol #6 = '1-0027'
+Random Symbol = '0-0028', # of records = 866
+Symbol = '0-0030',s # of records = 864
+ymbol #7 = '0-0098'
+Random symbol #8 = '0-0043'
+Random symbol #9 = '0-0043'
+Reading records
+Opening file: swmr_data.h5
+Symbol = '0-0009', # of records = 896
+Symbol = '0-0030', # of records = 864
+Symbol = '0-0018', # of records = 849
+Symbol = '0-0076', # of records = 904
+Checking common symboSymbol = '0-0094', # of records = 956
+ls
+Symbol = '0-0054', # of records = 898
+Symbol = '0-0041', # of records = 882
+Checking random symbols
+Checking random symbols
+Symbol = '0-0085', # of records = 856
+Symbol = '1-0074', # of records = 245
+Symbol = '4-0921', # of records = 14
+Symbol = '0-0031'Symbol = '0-0033', # of records = 874
+, # of records = 928
+Checking random symbols
+Symbol = '0-0097', # of records = 858
+Symbol = '0-0005', # of records = 920
+Symbol = '0-0034', # of records = 883
+Symbol = '0-0046', # of records = 895
+Symbol = '0-0028Symbol = '1-0144', # of records = 236
+', # of records = 866
+Symbol = '4-0800', # of records = 14
+Symbol = '0-0063', # of records = S926
+ymbol = '0-0091', # of rChecking random symbols
+ecords = 881
+Symbol = '0-0044', # of records =Symbol =  '4-0511', # of record880s = 11
+
+CheSymbol = '3-0387c', # of records = 26
+king random symbols
+Symbol = '1-0013', # of records = 206
+Symbol Symbol = '3-0392=', # of records =  32
+'1-0079', # of records = 219
+Symbol = '1-0056', # of records = 232
+Symbol = '0-0042', # of records = 882
+Symbol = Symbol = '0-0007', # 'of records = 882
+0-0042', # of records = 882
+Symbol = '0-0081', # of records = 903
+Symbol = '4-1206', # of records = 12
+Symbol = '0-0001', # of records = 917
+Symbol = '2-0276', # of records = 64
+Symbol = '1-0145', # of records = 217
+SymboSymbol = '0-0064', # of records =l 923
+ = '1-0010', # of records = 222
+Symbol = '0-0048', # of records = 851
+Symbol = '2-0353', # of records = 70
+Symbol = '0-0056', # of records = 920
+Symbol = '1-0097', # of records = 230
+Symbol = '0-0080', # of records = 858
+Symbol = '0-0051', # of records = 920
+Symbol = 'Symbol = '1-0015', # of records = 230
+0-0085', # Symbol = 'o1-0170', # of refcords =  237
+records = 856
+Symbol = '1-0116', # of records = 204
+Symbol = '1-0073', # of records = 213
+Symbol = '1-0125', # of rClosing file
+ecords = 217
+Symbol = '1-0186', # of records = 222Symbol = '1-0188', # of records = 213
+
+Symbol = '0-0085', # of records = 856
+Symbol = '1-0078', # of records = 235
+Symbol = '1-0071', # of records = 216
+Symbol = '3-0686', # of records = 25
+Symbol = '4-1059', # of records = 13
+Symbol = '4-0811', # of records = 9
+Symbol = '1-0027', # of records = 221
+Closing file
+Symbol = '1-0182', # of records = 215
+Symbol =Symbol = '0-0005', # of records = 920
+Closing file
+ '0-0098', # of records = 885
+Symbol = '4-0842', # of records = 20
+Symbol = '0-0043', # of records = 909
+Symbol = '0-0043', # of records = 909
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+CheckiChecking common symbols
+ng cChecking common symbols
+ommon symCbhoelcsk
+ing common Checking common symbols
+symbols
+Symbol Symbol = '0-0009', # of records= = 625
+ '0-0025', # of records = 502
+Symbol = '0-0041', # of records = 581
+Symbol = '0-0099', # of records = 660
+Symbol = '0-0048', # of records = 573
+Symbol = '0-0003', # of records = 543
+SymboSymbol = 'l0-0013', # of records =  656
+Symbol = '0-0054', # of records = 635
+= '0-0059', # of records = 505
+Symbol = '0-0031', # of records = 679
+Symbol = '0-0069', # of records = 550
+Symbol = '0-0028', # of records = 615
+Symbol = Symbol = '0-0033', # of records = 599
+Symbol = '0-0046', # of records = 572
+Symbol = '0-0028'Symbol = '0-0063', # of records = 759
+, # of records = 615
+Checking random symbols
+Symbol = '0-0030', # of records = 548
+Symbol = '0-0018', # of records = 516
+'0-0077', # of recoSymbol = '0-0091', # of records = 564
+rds = 758
+Symbol = '0-0094', # of records = 640
+Checking random symbolSymbol = '3-0392', # of recosrds = 31
+
+Symbol = '0-0030', # of records = 548
+Symbol = '0-0044', # of records = 591
+Symbol = '1-0074', # of records = 189
+Symbol = '0-0097', # of records = 611
+Symbol = '0-0085', # of records = 563
+Checking random symbols
+Symbol = '0-0076', # of recordChecking random symbols
+s = 632
+Symbol = '1-0079', # of records = 131
+Checking random symbSymbol = '0-0042', # ofo records = 587
+ls
+Symbol = '1-0010', # of records = 137
+Symbol = '0-0085', # of records = 563
+Symbol = '0-0081', # of records = 644
+Symbol = '0-0005', # of records = 621
+Symbol = '2-0276', # of records = 27
+SySmbyomlb o=l  '= 4-0921''4-0800,' ,#  #o fo fr erceocrodrsd s=  = 1211
+
+SSymbol = '4-0511', # of records = 4
+ymbol = '1-0186', # of records = 133
+Symbol = '0-0048', # of records = 573
+Symbol = '1-0078', # of records = 150
+Symbol = '1-0097', # of records = 144
+Symbol = '1-0027', # of records = 164
+Symbol = '0-0034', # of records = 581
+Symbol Symbol = '1-0056', # of records = 143
+= '3-0387', # of Symbol = '1-0116', # of records = 132
+records = 26
+Symbol = '0-0007', # of records = 607
+Symbol = '1-0188', # of records = 118
+Symbol = '0-0098', # of records = 526
+Symbol = '0-0043', # of records = 536
+Symbol = '0-0043', # of records = 536
+Symbol = 'S1-0145', # of records = 173
+ymbol = '1-0144', # of rSymbol = '1-0071', # of receords = 136
+cords = 129
+Closing fiSley
+mbol = '0-0042', # of records = 587
+Symbol =Symbol =  Symbol = '3-0686', # of record''2-0353', # of records = 4
+s = 43
+1-0013', # of recorSymbol = '0-0001', # of records = 598
+ds = 112
+Symbol = '0-0064', # of recordsSymbol = '0-0051', # of records = 602
+ = 621
+Symbol = '1-0015', # of records = 138
+Symbol = '1-0125', # of records = 112
+Symbol = '0-0056', # of records = 619
+Symbol = '0-0080'Symbol = '0-0005', # o,f records = 621
+ # of recorSymbol = '4-1059', # of records = 13
+ds = 483
+Symbol = '1-0073', # of records = 147
+SCylmboosli n= g' 4-1206f'i,l Closing file
+e# 
+of records = 12
+Closing file
+Symbol = '1-0170', # of records = 143
+Symbol = '0-0085', # of records = 563
+Symbol = '4-0811', # of records = 6
+Symbol = '1-0182', # of records = 165
+Symbol = '4-0842', # of records = 20
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing datasets
+Releasing symbols
+Closing objects
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Add/remove test - randomly grow or shrink the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = 5
+	index type = ea
+Using generator random seed (used in sparse test only): 587422
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+Using writer random seed: 853767
+launch the swmr_addrem_writer
+Parameters:
+	# of operations between flushes = 1000
+	# of operations = 200000
+Using writer random seed: 452966
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding and removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 711731
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0030'
+Common symbol #1 = '0-0012'
+Common symbol #2 = '0-0048'
+Common symbol #3 = '0-0011'
+Common symbol #4 = '0-0095'
+Random symbol #0 = '3-0091'
+Random symbol #1 = '1-0198'
+Random symbol #2 = '4-0801'
+Random symbol #3 = '3-0798'
+Random symbol #4 = '3-0542'
+Random symbol #5 = '2-0109'
+Random symbol #6 = '3-0470'
+Random symbol #7 = '4-0293'
+Random symbol #8 = '3-0354'
+Random symbol #9 = '2-0032'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 717226
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 716441
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0020'
+Common symbol #1 = '0-0091'
+Common symbol #2 = '0-0005'
+Common symbol #3 = '0-0008'
+Common symbol #4 = '0-0077'
+Random symbol #0 = '1-0099'
+Random symbol #1 = '0-0014'
+Random symbol #2 = '0-0073'
+Random symbol #3 = '3-0551'
+Random symbol #4 = '0-0096'
+Random symbol #5 = '1-0044'
+Random symbol #6 = '1-0181'
+Random symbol #7 = '4-1059'
+Random symbol #8 = '1-0067'
+Random symbol #9 = '3-0548'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0067'
+Common symbol #1 = '0-0092'
+Common symbol #2 = '0-0097'
+Common symbol #3 = '0-0082'
+Common symbol #4 = '0-0060'
+Random symbol #0 = '0-0078'
+Random symbol #1 = '0-0009'
+Random symbol #2 = '4-1565'
+Random symbol #3 = '1-0024'
+Random symbol #4 = '0-0011'
+Random symbol #5 = '3-0550'
+Random symbol #6 = '4-1395'
+Random symbol #7 = '1-0008'
+Random symbol #8 = '1-0106'
+Random symbol #9 = '2-0140'
+Reading records
+Opening file: swmr_data.h5
+Parameters:
+	# Checking common symbols
+of sChecking common symbols
+Symbol = '0-0030', # of records = 909
+econParameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 722190
+Generating symbol names
+ds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader raChoosing datasets
+Common symbol #0 = '0-0039'
+Common symbol #1 = '0-0014'
+Common symbol #2 = '0-0065'
+Common symbol #3 = '0-0053'
+Common symbol #4 = '0-0040'
+Random symbol #0 = '3-0639'
+Random symbol #1 = '0-0006'
+Random symbol #2 = '3-0282'
+Random symbol #3 = '0-0063'
+Random symbol #4 = '0-0012'
+Random symbol #5 = '0-0080'
+Random symbol #6 = '1-0095'
+Random symbol #7 = '0-0098'
+Random symbol #8 = '1-0092'
+Random symbol #9 = '1-0089'
+Reading records
+Opening file: swmr_data.h5
+ndom seed: 724160
+Generating symbol names
+Symbol = '0-0020', #Symbol = '0-0067', # of records = 860
+ of recorChecking common symbols
+ds = 861
+Symbol = '0-0012', # of records = 895
+Symbol = '0-0039', # of records = 892
+Symbol = '0-0091', # of records = 864Symbol = '0-0092', # of records = 912
+
+Choosing datasets
+Common symbol #0 = '0-0001'
+Common symbol #1 = '0-0087'
+Common sySymbol = '0-0014', # of records = 941
+mbol #2 =Symbol = '0-0048 ', # of records = 923
+'0-0061'
+Common symboSly mb#ol = '0-0005', #3 ofSymbol = '0-0097', # of records = 897
+  r=ec or'ds0-0050 =' 890
+
+Common symbol #4 = '0-0020'
+RSymbol = '0-0065', # of records = 904
+andom symbol #0 = '0-0018'
+Random symbolSymbol = '0-0011 ', # of records = 885
+#1 = '0-0088'
+Random symbol #2 = '0-0019'
+RaSymbol = '0-0008', # of records = 882
+Symbol = '0-0053', # of records = 862
+Symbol = '0-0095', # of records = 919
+ndom symbolC heck#ing3 r a=n d'om1-0148 's
+yRmabSymbol = '0-0082', # onof records = 882
+dlosm
+ symbol #4 = '0-0045'
+Random symbol #5 = '4-1360'
+Random symbol #6 = '1-0080'
+Random symSboylm b#o7l  = '= 0-0077'',4-1591 '#
+ Roafn droemc osrydmsb o=l  879#
+8 = '0-0094'
+Random symbol #9 = '4-1009'
+Reading records
+Opening file: swmr_data.h5
+Symbol = '0-0040', # of records = 868
+Checking random sySmbyomlbso
+l = '3-0091', # of records = 31
+Symbol = '0-0060', # of records = C821
+hecking common symbols
+Checking random symbols
+Symbol = '1-0099', # of records = 230
+Checking random symbols
+SymboSl y= m'bo1-0198l',  =#  'of0-0001 r'e,c o#rd so f=  r195e
+cords = 899
+Symbol = '0-0078', # of records = 887
+Symbol = '3-0639', # of records = 29
+Symbol = '0-0014', # of records = 941
+SSyymmbbool l=  =' 0-0087'',4-0801 '# ,o f#  reocfo rrdse c=ord s 882=
+ 21
+Symbol = '0-0006', # of records = 916
+Symbol = '0-0073', # of records = 890
+Symbol = '0-0009', # of records = 916
+Symbol = '3-0282', # of records = 27
+SymbolS =y m'b3-0551o'l,  =#  'of0-0061 'r,e c#o rodfs  r=e c31o
+rds = 906
+Symbol = '3-0798', # Sofy mbroelc =o r'd0-0050s' ,=  # 42o
+f records = 880
+Symbol = '4-1565', # of records = 15
+Symbol = '0-0020Symbol = '0-0063', # of records = 882
+', # of records = 861
+Checking random symbols
+Symbol = '0-0018', #Symbol = '0-0012', # of records = 895
+ of records = 937
+Symbol = '0-0096', #S oyfm brecoSymbol = '0-0080', # of records = 907
+rodls  ==  '9260-0088
+', # of records S= y954m
+bol = '3-0542', # of records =Symbol = '1-0024', # of records = 214 
+36
+Symbol = '1-0095', # of records = 206
+Symbol = '2-0109', # of records = 45
+SSymybmoblo l=  =' 0-0019''1-0044,Symbol = '0-0098', # of re' cords = 901
+,#  #o fo fr erceoSymbol = '0-0011', # of reccrords = 885
+odrsd s=  =867 
+215
+Symbol = '3-0470', # of records = 30
+Symbol = '1-0092', # of records = 223
+Symbol = '1-0148', # of recSymbol = '3-0550', # of records = 23
+ords = 242
+Symbol = '1-0181', # Symbol = '1-0089', # of records = 215
+of records = 225
+Closing file
+Symbol = '0-0045', # of records = 893
+Symbol = '4-1395', # of records = 21
+Symbol = '4-0293', # of records = 13
+Symbol = '4-1059', # of records = 9
+Symbol = '4-1360', # of records = 15
+Symbol Symbol = '1-0008', # of records = 239
+= '1-0080', # of records = 220
+Symbol = '4-1591', # of records = 12
+SSymybmoblo l=  =' '1-0067'3-0354,' ,#  #o foS fyr merbceooclro dr=sd  s'Symbol = '1-0106', # of records = 243
+= 0-0094 =' ,189 
+23#
+ of records = 872
+Symbol = '3-0548', # oSfy mrbeoclo r=d s' 4-1009=' ,24 
+# of records = 13
+Symbol Symbol = '2-0140', # of records = 54
+= '2-0032', # of records = Closing file
+45
+Closing file
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0001', # of records = 851
+Symbol = '0-0030', # of records = 886
+Symbol = '0-0039', # of records = 839
+Symbol = '0-0067', # of records = 879
+Symbol = '0-0020', # of records = 896
+Symbol = '0-0087', # of records = 895
+Symbol = 'Symbol = '0-0091', # of records = 852
+0-0092', # of records = 828
+Symbol = '0-0012', # of records = 797
+Symbol = '0-0014', # of records = 887
+Symbol = '0-0065', # of records = 949
+Symbol = '0-0048', # of records = 901
+Symbol = '0-0097', # of records = 939
+Symbol = '0-0005', # of records = 841
+Symbol = '0-0061', # of records = 872
+Symbol = '0-0008', # of records = 835
+Symbol = '0-0077', # of records = 812
+Symbol = '0-0050', # of records = 913
+Symbol = '0-0082', # of records = 964
+Symbol = '0-0011', # of records = 894
+Checking random symbols
+Symbol = '0-0020', # of records = 896
+Symbol = '1-0099', # of records = 227
+Symbol = '0-0060', # of records = 837
+Symbol = '0-0095', # of records = 975
+Checking random symbols
+Symbol = '0-0053', # of records = 856
+Checking random symbols
+Symbol = '0-0018', # of records = 837
+Checking random symbols
+Symbol = '0-0014', # of records = 887
+Symbol = '3-0091', # of records = 37
+Symbol = 'Symbol = '0-0088', # of records = 956
+0-0078', # of records = Symbol = '0-0073', # of records = 922
+850
+Symbol = '0-0009', # of records = 948
+Symbol = '1-0198', # of records = 193
+Symbol = '0-0040', # of records = 836
+Symbol = '3-0551', # of records = 36
+Symbol = '0-0019', # of records = 875
+Symbol = Symbol = '1-0148', # of records = 273
+'4-0801', # of records = 16
+Symbol = '0-0096', # of records = 884
+Symbol = '0-0045', # of records = 904
+Symbol = '1-0044', # of records = 226
+Checking random symbols
+Symbol = '4-1565', # of records = 15
+Symbol = '1-0181', # of records = 245
+Symbol = '4-1360', # of records = 16
+Symbol = '4-1059', # of records = 9
+Symbol = '3-0798', # of records = 34
+Symbol = '1-0024', # of records = 246
+Symbol = '1-0080', # of records = 213
+Symbol = '3-0639', # of records = 44
+Symbol = '1-0067', # of records = 178
+Symbol = '0-0006', # of records = 912
+Symbol = '4-1591', # of records = 11
+Symbol = '3-0548', # of records = 27
+Symbol = 'Sym3-0542bol = '0-0011'', # of reco,rds =  894
+#Symbol = '0-0094', # of records = 834
+ of records = 30
+Closing file
+Symbol = '4-1009', # of records = 20
+Symbol = '3-0550', # of records = 23
+Symbol = '3-0282', # of records = 10
+Closing file
+Symbol = '2-0109', # of records = 38
+SySmboyl m=b 'o3-0470l' , =#  o'f r0-0063ec'or,d s #=  24o
+f records = 841
+Symbol = '4-1395', # of records = 30
+Symbol = '0-0012', # of records = 797
+Symbol = 'Symbol = '4-02931-0008', # 'of records = ,244
+ # of records = 13
+Symbol = '0-0080', # of records = 942
+Symbol = '1-0106', # of records = 238
+Symbol = '3-0354', # of records = 10
+Symbol = '1-0095', # of records = 250
+SSymbol = 'ymb2-0140', # of roecords = l54
+ = '2-0032', # of records = 33
+CSlyomsbionlg  =f i'le0-0098
+', # of records = 892
+Closing file
+Symbol = '1-0092', # of records = 242
+Symbol = '1-0089', # of records = 241
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+OpenOpening file: swmr_data.h5
+ing file: swmr_data.h5
+Opening file: swmr_data.h5
+CChhChecking common symbols
+eecckkChecking common symbols
+iinngg  ccoommmmoonn  ssyymmbboollss
+
+Checking common symbols
+SSymySymbol = '0-0001', # of records = 831
+bmobloSymbol =  l'0-0020', # of records=  = 954
+ =' '0-0030'0-0039,' ,#  #o fo fr erceocrodrsd s=  =932 
+835
+Symbol = '0-0067', # of records = 887
+Symbol = '0-0091', # of records = 845
+Symbol = '0-0012', # of records = 822
+SymboSymbol = '0-0087', # of records = 891
+l = '0-0014', # of records = 934
+Symbol = '0-0005', # of records = 813
+Symbol = '0-0008', # of records = 828
+Symbol = '0-0092', # of records = 796
+Symbol = '0-0077', # of records = 868
+Symbol = '0-0097', # of records = 964
+Checking random symbols
+SymbolSymbol = '0-0061', # of records = 925
+ = '0-0065Symbol = '1-0099', # 'of record,s = 239
+ # of reScoyrmdbso l=  = 957'
+0-0048', # of records = Sy935m
+bol = '0-0053', # of records = 864
+Symbol = '0-0050', # of records = 950
+SSymySymbol = '0-0014', # of recbmords = 934
+Sobymbol = 'l0-0020o', # o lf reco=rds =  954
+ =' '0-0040'0-0011,' ,#  #o fo fr erceocrodrsd s= Checking random symbols
+ = 854
+905
+Symbol = '0-0018', # of records = 837
+Symbol = '0-0095', # of records = 1022
+Checking randomSymbol = '0-0082', # o f records = 970
+symbols
+Symbol = '0-0073', # of records = 910
+Symbol = '0-0088', # of records = 941
+Checking random symbols
+Symbol = '0-0060', # of records = 791
+Checking random symbols
+SSymbol =y '3-0551', # of recordsSymbol = ' = m0-0078', 36
+# of rebcords = 832
+ol = '3-0639', # of recordSymbol = '0-0019', # of records = 833
+s = 38
+Symbol = '3-0091', # of records = 37
+Symbol = '0-0009', # of records = 917
+Symbol = '1-0148', # of records = 302
+Symbol = '0-0006', # of records = 957
+Symbol = '0-0096', # of records = 891
+Symbol = '1-0198', # of records = 218
+Symbol = '3-0282', # of records Symbol = '=1-0044', # of records =  208
+10
+Symbol = '0-0045', # of records = 943
+Symbol = '1-0181', # of records = 234
+Symbol = '4-0801', # of records = 16
+Symbol = '4-1360', # of records = 16
+Symbol = '4-1565', # of records = 15
+Symbol = '0-0063', # of records = 857
+Symbol = '1-0080', # of records = 201
+Symbol = '0-0012', # of records = 822
+Symbol = '3-0798', # of recSymbol = '4-1059', # of records = 0
+oSymbol = '1-0067', # ofr records = d167
+s = 34
+Symbol = '1-0024', # of records = 234
+Symbol = '4-1591', # of records = 11
+Symbol = '0-0080', # of records = 895
+Symbol = '1-0095', # of records = 232
+Symbol = '3-0548', # of records = 29
+Symbol = '0-0011', # of records = 905
+Symbol = 'S3-0542y'm,b o#Symbol = '0-0094', # of  lrecords = 877
+o f=  r'e0-0098c'o,r d#s  o=f Symbol = ' 3-0550', # of recr22e
+cords = 863
+Symbol = '2-0109',ords = 25
+ # of records = 48
+Closing file
+Symbol = '1-0092', # of recordSsy m=b o241l
+ = '3-0470', # of records = 34
+SySymbol = '4-1009', # of rmecords = 20
+bol = '1-0089', # of records = 229
+Closing file
+Symbol = '4-1395', # of records = 25
+Closing file
+Symbol = '4-0293', # of records = 3
+Symbol = '1-0008', # of records = 226
+Symbol = '1-0106', # of records = 241
+Symbol = '3-0354', # of records = 10
+Symbol = '2-0140', # of records = 50
+Symbol = '2-0032', # of records = 20
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+CChecking common symbols
+ChChecking common symbols
+ehcecking Checking common symbols
+common ksiynmgb oclosm
+mon symbols
+SSymbol = y'm0-0001', # of rebcords = o863
+l Symbol = '=0-0039', # of records =  820
+'0-0030', # of records = 883
+Symbol = '0-0020', # of records = 979
+Symbol = '0-0067', # of records = 819
+Symbol = '0-0091', # of records = 910
+Symbol = '0-0014', # of records = 958
+Symbol = '0-0092', # of records = S782
+ymbol = 'Symbol = '0-0087', # of records = 873
+0-0012', # of records = 767
+SymboSymbol = 'l0-0097', # of records =  982
+= 'Symbol 0-0065= '0-0005', # of r'ecords, =  840
+# of records = 965
+Symbol = '0-0061', # of records = 900
+Symbol = '0-0048', # of records = 914
+SySymbol =m '0-0008', # of rebcords o= l780
+ = '0-0053', # of records = 802
+Symbol = '0-0077', # of records = 858
+Symbol = '0-0050', # of records = 904
+Symbol = '0-0082', # of records = 956
+Symbol = '0-0040', # of records = 868
+SChecking raSymbol = '0-0020', # of records = yndom symbols
+mbol979
+ = '0-0011', # of recorSymbol = '1-0099', # of records = 240
+ds = 888
+Checking random symbols
+Symbol = '0-0060', # of records = 804
+Symbol = '0-0018', # of records = 826
+Symbol = '0-0095', # of records = 1013
+Checking random symbols
+Checking random symbols
+Symbol = '0-0088', # of records = 923
+Symbol = '0-0078', # of records = 816
+Checking random symbols
+Symbol = '0-0014', # of records = 958
+Symbol = '3-0639', # of records = 38
+Symbol = '0-0019', # of records = 848
+Symbol = '0-0009', # of records = 875
+Symbol = '3-0091', # oSymbol = 'f0-0073', # of records = 971
+ records = 32
+Symbol = '4-1565', # of records = 25
+SymSboylm b=o l' =0-0006 '', 1-0198Symbol = '3-0551', # of records = 45
+#' ,o f#  roefc orredcso r=d s 992=
+ 196
+Symbol = '1-0148', # of records = 303
+Symbol = '1-0024', # of records = Symbol = '0-0096', # of records = 891
+232
+SymbSoylm b=o l' 4-0801=' ,' 3-0282#' ,o f#  roefc orredcso r=d s16 
+= 10
+Symbol = '1-0044', # of records = 211
+Symbol = '0-0011', # of records = 888
+Symbol = '0-0045', # of records = 920
+Symbol = '1-0181', # of records = 213
+Symbol = '3-0550', # of records = 29
+Symbol = '4-1360', # of records = 18
+Symbol = '0-0063', # of records = 899
+Symbol = '4-1059', # of records = 7
+Symbol = '4-1395', # of records = 34
+Symbol = '3-0798', # of reSymbol = 'c1-0080', # of records So= 223
+rydmsb o=l  =52 
+'0-0012', # of records = 767
+Symbol = '0-0080', #Symbol = '1-0067', # of records = 163
+ of records = 845
+Symbol = '3-0548', # of records = 29
+Symbol = '4-1591', # of records = 11
+SSymbol = '1-0008', # of records = 244
+Syymmbbooll  ==  ''1-00953-0542'',,  ##  ooff  rreeccoorrddss  ==  23222
+
+Symbol = '1-0106', # of records = 252
+Symbol = '2-0109', # of records = 60
+Closing file
+SymbSymbol = '0-0094', # of records = 884
+ol = '0-0098', # of records = 868
+Symbol = '1-0092', # of records = 222
+Symbol = '4-1009', # of records = 16
+SymboSymbol = '2-0140', # of records = 44
+l = '3-0470', # of records = 38
+Symbol = '1-0089', # of records = 228
+Closing file
+Closing file
+Closing file
+Symbol = '4-0293', # of records = 13
+Symbol = '3-0354', # of records = 6
+Symbol = '2-0032', # of records = 30
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbChecking common symbols
+olChecking common symbols
+s
+CheckiChecking common symbols
+ng common symbols
+Symbol = '0-0030', # of records = 881
+Symbol = '0-0020', # of records = 952
+Symbol = '0-0039', # of records = 837
+Symbol = '0-0001', # of records = 919
+Symbol = '0-0067', # of records = 857
+Symbol = '0-0091', # of records = 951
+Symbol = '0-0012', #Symbol = '0-0014', # of records = 906
+ of records = 720
+SymSymbol = '0-0005', # of records = 813
+bol = '0-0092', # of records = 780
+Symbol = '0-0008', # of records = 768
+Symbol = '0-0087', # of records = 920
+Symbol = '0-0065', # of records = 942
+Symbol = '0-0077', # of records = 835
+SSymbol = '0-0097', # of records = 958
+Checking random symbolsy
+mbol = '0-0048', # Symbool = 'f1-0099',  # of recordsr = 283
+ecords = 909
+Symbol = '0-0053', # of records = 714
+Symbol = '0-0061', # of records = 903
+Symbol = '0-0014', # of records = 906
+Symbol = '0-0050', # of records = 930
+Symbol = '0-0082', # of records = 939
+Symbol = '0-0011', # of records =Symbol = '0-0060', # of records  = 837
+Symbol = '0-0040', # of records = 911
+Checking random symbols
+902
+Checking random symbols
+Symbol = '0-0073', # of records = 1015
+Symbol = '0-0078', # of records = 846
+Symbol = '0-0020', # of records = 952
+Checking random symbols
+Symbol = 'Symbol = '0-0018', # of records = 862
+0-0009', # of records = 917
+Symbol = '0-0095', # of records = 924
+Symbol = '3-0551', # of records = 40
+Symbol = '3-0639', # of records = 53
+Checking random symbols
+Symbol = '0-0088', # of records = 976
+Symbol = '0-0006', # of records = 1010
+Symbol = '4-1565', # of records = 31
+Symbol = '0-0096', # of records = 893
+Symbol = '3-0091', # of records = 39
+Symbol = '1-0044', # of records = 235
+SymSymbol = '0-0019', # of records = 850
+bol = '3-0282', # of records = 17
+SymboSymbol = l'1-0181', # of r ecords = =232
+ '1-0198', # of records = 206
+Symbol = '1-0148', # of records = 256
+Symbol = '1-0024', # of records = 245
+Symbol = '0-0045', # of records = 902
+Symbol = 'S0-0011', # of records =S 902
+ymybmoblo l=  =' '4-0801'0-0063,' ,#  #o fo fr erceocrodrsd s=  =16 
+938
+Symbol = '0-0012', # of records = 720
+Symbol = '4-1059', # of records = 0
+Symbol = '3-0550', # of records = 29
+Symbol = '1-0067', # of records = 171
+SymbSymbol = 'o4-1360', # of records = l18
+ = '0-0080', # of records = 804
+Symbol = '4-1395', # of records = 42
+Symbol = '3-0798', # of records = 37
+SymSymbol = '1-0080', # of records = 250
+bol = '1-0095', # of records = 240
+Symbol = '3-0548', # of records = 20
+Symbol = '4-1591', # of records = 11
+Symbol = '0-0098', # of records = 849
+Symbol = '1-0092', # of records = 215
+Closing file
+Symbol = '1-0008', # of records = 247
+Symbol = '0-0094', # of records = 858
+Symbol = 'S1-0106', # of records = 246
+ymbol = '3-0542', # of records S= 22y
+mbol = '1-0089', # of records = 230
+ClosiSymbol = 'n2-0140', # of records = 44
+g file
+Closing file
+Symbol = '4-1009', # of records = 16
+Symbol = '2-0109', # of records = 53
+Symbol = '3-0470', # of records = 38
+Closing file
+Symbol = '4-0293', # of records = 3
+Symbol = '3-0354', # of records = 10
+Symbol = '2-0032', # of records = 27
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing datasets
+ReleaClossing objects
+ing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Sparse writer test - test writing to random locations in the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = 5
+	index type = ea
+Using generator random seed (used in sparse test only): 817358
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_sparse_writer
+Parameters:
+	# of records between flushes = 1000
+	# of records to write = 20000
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding records
+SWMR_WRITER_MESSAGE is found
+launch 3 swmr_sparse_readers
+Closing datasets
+Releasing symbols
+Closing objects
+
+*******************************************************************************
+** Loop testing parameters: -i b2 
+*******************************************************************************
+
+
+###############################################################################
+## Generator test
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = b2
+Using generator random seed (used in sparse test only): 207434
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_generator with SWMR_WRITE
+Parameters:
+	swmr writes on
+	compression level = -1
+	index type = b2
+Using generator random seed (used in sparse test only): 460126
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+
+###############################################################################
+## Use H5Fstart_swmr_write() to enable SWMR writing mode
+###############################################################################
+launch the swmr_start_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 191591
+Using reader random seed: 185177
+Using reader random seed: 194807
+Using reader random seed: 182863
+Using reader random seed: 187481
+Using writer random seed: 726901
+
+###############################################################################
+## Writer test - test expanding the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes on
+	compression level = -1
+	index type = b2
+Using generator random seed (used in sparse test only): 456400
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_readers
+Using reader random seed: 13419
+Using reader random seed: 28133
+Using reader random seed: 23374
+Using reader random seed: 31615
+Using reader random seed: 20378
+Using writer random seed: 725791
+
+###############################################################################
+## Remove test - test shrinking the dataset
+###############################################################################
+launch the swmr_remove_writer
+Parameters:
+	# of shrinks between flushes = 1000
+	# of shrinks = 40000
+Using writer random seed: 805700
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 605090
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 606744
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0016'
+Common symbol #1 = '0-0046'
+Common symbol #2 = '0-0025'
+Common symbol #3 = '0-0029'
+Common symbol #4 = '0-0077'
+Random symbol #0 = '0-0024'
+Random symbol #1 = '0-0095'
+Random symbol #2 = '0-0023'
+Random symbol #3 = '1-0045'
+Random symbol #4 = '3-0313'
+Random symbol #5 = '1-0179'
+Random symbol #6 = '1-0188'
+Random symbol #7 = '1-0009'
+Random symbol #8 = '3-0305'
+Random symbol #9 = '3-0098'
+Reading records
+Opening file: swmr_data.h5
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 608484
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 608501
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 3
+Using reader random seed: 608813
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0061'
+Common symbol #1 = '0-0010'
+Common symbol #2 = '0-0062'
+Common symbol #3 = '0-0006'
+Common symbol #4 = '0-0080'
+Random symbol #0 = '0-0063'
+Random symbol #1 = '2-0387'
+Random symbol #2 = '1-0033'
+Random symbol #3 = '0-0054'
+Random symbol #4 = '1-0017'
+Random symbol #5 = '0-0051'
+Random symbol #6 = '3-0266'
+Random symbol #7 = '0-0092'
+Random symbol #8 = '1-0160'
+Random symbol #9 = '4-0315'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0092'
+Common symbol #1 = '0-0016'
+Common symbol #2 = '0-0056'
+Common symbol #3 = '0-0002'
+Common symbol #4 = '0-0071'
+Random symbol #0 = '1-0000'
+Random symbol #1 = '0-0092'
+Random symbol #2 = '0-0009'
+Random symbol #3 = '0-0093'
+Random symbol #4 = '2-0250'
+Random symbol #5 = '0-0023'
+Random symbol #6 = '3-0235'
+Random symbol #7 = '3-0777'
+Random symbol #8 = '4-1333'
+Random symbol #9 = '4-0942'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0033'
+Common symbol #1 = '0-0070'
+Common symbol #2 = '0-0063'
+Common symbol #3 = '0-0036'
+Common symbol #4 = '0-0098'
+Random symbol #0 = '0-0000'
+Random symbol #1 = '0-0031'
+Random symbol #2 = '0-0014'
+Random symbol #3 = '1-0166'
+Random symbol #4 = '1-0046'
+Random symbol #5 = '2-0394'
+Random symbol #6 = '0-0001'
+Random symbol #7 = '4-0309'
+Random symbol #8 = '1-0108'
+Random symbol #9 = '0-0028'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0027'
+Common symbol #1 = '0-0069'
+Common symbol #2 = '0-0094'
+Common symbol #3 = '0-0051'
+Common symbol #4 = '0-0088'
+Random symbol #0 = '0-0019'
+Random symbol #1 = '1-0066'
+Random symbol #2 = '1-0037'
+Random symbol #3 = '0-0020'
+Random symbol #4 = '0-0047'
+Random symbol #5 = '0-0070'
+Random symbol #6 = '1-0125'
+Random symbol #7 = '0-0064'
+Random symbol #8 = '0-0098'
+Random symbol #9 = '1-0072'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0016', # of records = 909
+Symbol = '0-0033', # of records = 917
+Symbol = '0-0027', # of records = 905
+Symbol = '0-0092', # of records = 887
+Symbol = '0-0061', # of records = 919
+Symbol = '0-0016', # of records = 909
+Symbol = '0-0046', # of records = 894
+Symbol = '0-0056', # of records = 857
+Symbol = '0-0070', # of records = 874
+Symbol = '0-0010', # of records = 878
+Symbol = '0-0069', # of records = 857
+Symbol = '0-0063', # of records = 872
+Symbol = '0-0025Symbol = ''0-0094', # of records = ,922
+ # of records = 907
+Symbol = '0-0002', # of records = 882
+Symbol = '0-0062', # of records = 893
+SymbolSymbol = '0-0071', # of records = 884
+ = '0-0029', Symbol = '#0-0051', # of records =  861
+of records = 881
+Symbol = '0-0006', # of records = 886
+Symbol = '0-0036', # of records = 922
+Checking random symbols
+Symbol =Symbol = '0-0080', # of records = 881
+ Symbol Symbol = '= '1-0000', # of rec'ords0-0088', # of rec = ords 212
+= 899
+0-0077', # of records = 883
+Symbol = '0-0098', # of records = 909
+Checking random symbols
+Symbol = '0-0063', # of records = 872
+Checking ranSymbol = '0-0092', # of records = 887
+dom symbols
+Symbol = '0-0024', # of records Checking random symbols
+= 852
+Symbol = '0-0019', # of records = 933
+Checking random symbols
+Symbol = '0-0000', # of records = 934
+Symbol = '0-0095', # of records = 908
+Symbol = '0-0009', # of records = 915
+Symbol = '1-0066', # of records = 225
+Symbol = '0-0031', # of records = 881
+SSymbol = '0-0093', # of records = 871
+ymbol = '0-0023', # of records = 916
+Symbol = '1-0037', # of records = 249
+Symbol = '2-0387', # of records = 65
+Symbol = '1-0045', # of records = 221
+Symbol = '0-0014', # of records = 892
+Symbol = '2-0250', # of records = 63
+Symbol = '0-0020', # of records = 895
+Symbol = '1-0033', # of records = 233
+Symbol = '0-0023', # of records = 916
+Symbol = '0-0047', # of records = 893
+Symbol = '0-0054', # of records = 879
+Symbol = '1-0017', # of records = 251
+Symbol = '0-0070', # of records = 874
+Symbol = '0-0051', # of records = 861
+Symbol = '3-0266', # of records = 18
+Symbol = '1-0166', # of records = 229
+Symbol = '1-0125', # of rSymbol = '3-0235', # of records = 20
+ecords = 225
+Symbol = '3-0313', # of records = 27
+Symbol = '1-0046', # of records = 225
+Symbol = '0-0092', # of records = 887
+Symbol = '0-0064', # of records = 913
+Symbol = '1-0179', # of records = 222
+Symbol = '1-0160', # of records = 237
+Symbol = '2-0394', # of records = 59
+Symbol = '3-0777', # of records = 25
+Symbol = '1-0188', # of records = 205
+Symbol = '0-0098', # of records = 909
+Symbol = '0-0001', # of records = 911
+Symbol = '1-0072', # of records = 229
+Symbol = '4-0315', # of records = 19
+Symbol = '4-0309', # of records = 12
+Symbol = '1-0009', # of records = 229
+Closing file
+Closing file
+Symbol = '3-0305', # of records = 30
+Symbol = '1-0108', # of records = 233
+Symbol = '3-0098', # of records = 19
+Symbol = '4-1333', # of records = 14
+Symbol = '0-0028', # of records = 934
+Closing file
+Closing file
+Symbol = '4-0942', # of records = 12
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0033', # of records = 897
+Symbol = 'Symbol = '0-0016', # of records =0-0027 898
+', # of records = 866
+Symbol = '0-0092', # of records = 870
+Symbol = '0-0061', # of records = 918
+Symbol = '0-0016', # of records = 898
+Symbol = '0-0069', # of recoSymbol = '0-0056', # of records = 847
+rds = 824
+Symbol = '0-0070', # of records = 852
+Symbol = '0-0046', # of records = 841
+Symbol = '0-0002', # of records = 846
+Symbol = '0-0063', # of records = 837
+Symbol = '0-0010', # of records = 860
+Symbol = '0-0094', # of records = 899
+Symbol = '0-0071', # of records = 857
+Symbol = '0-0025', # of records = 885
+Symbol = '0-0051', # of records = 858
+Symbol = '0-0062', # of records = 858
+Symbol = '0-0036', # of records = 899
+Checking random symbols
+Symbol = '0-0029', # of records = 859
+Symbol = '1-0000', # of records = 202
+Symbol = '0-0098', # of records = 844
+Symbol = '0-0006', # of records = 863
+Symbol = '0-0092', # of records = 870
+Symbol = '0-0088', # of records = 897
+Checking random symbols
+SSymbol = '0-0000', # of records = ymbol = '0-0077', # of records = 854
+913
+Symbol = '0-0009', # of records = 885
+Checking random symbols
+Symbol = '0-0019', # of records = 925
+Symbol = '0-0080', # of records = 862
+Symbol = '0-0031', # of records = 865
+Checking random symbols
+Symbol = '0-0024', # of records = 840
+Symbol = '1-0066', # of records = 225
+Symbol = '0-0093', # of records = 841
+Checking random symbols
+Symbol = '0-0063', # of records = 837
+Symbol = '1-0037', # of records = 248
+Symbol = '0-0014', # of records = 850
+Symbol = '0-0095', # of records = 894
+Symbol = '2-0250', # of records = 55
+Symbol = '0-0020', # of records = 883
+Symbol = '2-0387', # of records = 65
+Symbol = '0-0023', # of records = 893
+Symbol = '0-0023', # of records = 893
+Symbol = '0-0047', # of records = 842
+Symbol = '1-0045', # of records = 220
+Symbol = '1-0033', # of records = 223
+Symbol = '1-0166', # of records = 228
+Symbol = '0-0070', # of records = 852
+Symbol = '3-0235', # of records = 20
+Symbol = '1-0125', # of records = 217
+Symbol = '0-0054', # of records = 847
+Symbol = 'S3-0777', # of records = 20
+ySymbol = '0-0064', # omf records b= 873
+ol = '1-0046', # of records = 225
+Symbol = '3-0313', # of records = 27
+Symbol = '1-0017', # of records = 251
+Symbol = '2-0394', # of records = 57
+Symbol = '0-0098', # of records = 844
+Symbol = '4-1333', # of records = 14
+Symbol = '0-0051', # of records = 858
+Symbol = '1-0072', # of records = 225
+Symbol = '1-0179', # of records = 213
+Symbol = '0-0001', # of records = 865
+Symbol = '3-0266', # of records = 18
+Closing file
+Symbol =Symbol = '1-0188', # of records = 205
+ '4-0309', # of records = 12
+Symbol = '0-0092', # of records = 870
+Symbol = '1-0108', # of records = 232
+Symbol = '4-0942', # of records = 12
+Symbol = '1-0160', # of records = 231
+Symbol = '0-0028', # of records = 897
+Symbol = '1-0009', # of records = 228
+Closing file
+Symbol = '4-0315', # of records = 19
+Closing file
+Symbol = '3-0305', # of records = 30
+Closing file
+Symbol = '3-0098', # of records = 19
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Add/remove test - randomly grow or shrink the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = b2
+Using generator random seed (used in sparse test only): 249271
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_writer
+Using writer random seed: 510486
+launch the swmr_addrem_writer
+Parameters:
+	# of operations between flushes = 1000
+	# of operations = 200000
+Using writer random seed: 253356
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding and removing records
+SWMR_WRITER_MESSAGE is found
+launch 5 swmr_remove_readers
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 560553
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 562628
+Generating symbol names
+Choosing datasets
+Common symbol #0 = '0-0085'
+Common symbol #1 = '0-0009'
+Common symbol #2 = '0-0032'
+Common symbol #3 = '0-0006'
+Common symbol #4 = '0-0067'
+Random symbol #0 = '0-0069'
+Random symbol #1 = '2-0278'
+Random symbol #2 = '0-0014'
+Random symbol #3 = '2-0197'
+Random symbol #4 = '0-0064'
+Random symbol #5 = '2-0227'
+Random symbol #6 = '0-0024'
+Random symbol #7 = '4-1281'
+Random symbol #8 = '0-0002'
+Random symbol #9 = '1-0068'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0005'
+Common symbol #1 = '0-0062'
+Common symbol #2 = '0-0040'
+Common symbol #3 = '0-0070'
+Common symbol #4 = '0-0032'
+Random symbol #0 = '1-0044'
+Random symbol #1 = '0-0001'
+Random symbol #2 = '3-0535'
+Random symbol #3 = '3-0466'
+Random symbol #4 = '2-0390'
+Random symbol #5 = '0-0025'
+Random symbol #6 = '1-0159'
+Random symbol #7 = '0-0043'
+Random symbol #8 = '1-0090'
+Random symbol #9 = '4-0950'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Symbol = '0-0005', # of records = 869
+Symbol = '0-0085', # of records = 891
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 572466
+Generating symbol names
+Symbol = '0-0062', # of records = 869
+Symbol = '0-0009', # of records = 878
+Choosing datasets
+Common symbol #0 = '0-0067'
+Common symbol #1 = '0-0075'
+Common symbol #2 = '0-0023'
+Common symbol #3 = '0-0064'
+Common symbol #4 = '0-0091'
+Random symbol #0 = '0-0023'
+Random symbol #1 = '4-0175'
+Random symbol #2 = '1-0006'
+Random symbol #3 = '0-0026'
+Random symbol #4 = '0-0024'
+Random symbol #5 = '4-0049'
+Random symbol #6 = '2-0234'
+Random symbol #7 = '0-0020'
+Random symbol #8 = '3-0158'
+Random symbol #9 = '0-0007'
+Reading records
+Opening file: swmr_data.h5
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 575808
+Generating symbol names
+Parameters:
+	# of seconds between polling = 1
+	# of common symbols to poll = 5
+	# of random symbols to poll = 10
+	# of seconds to test = 8
+Using reader random seed: 576200
+Generating symbol names
+Symbol = '0-0032', # of records = 909
+Choosing datasets
+Common symbol #0 = '0-0093'
+Common symbol #1 = '0-0083'
+Common symbol #2 = '0-0087'
+Common symbol #3 = '0-0063'
+Common symbol #4 = '0-0054'
+Random symbol #0 = '0-0099'
+Random symbol #1 = '1-0190'
+Random symbol #2 = '2-0034'
+Random symbol #3 = '0-0067'
+Random symbol #4 = '1-0069'
+Random symbol #5 = '4-0888'
+Random symbol #6 = '1-0099'
+Random symbol #7 = '2-0174'
+Random symbol #8 = '0-0042'
+Random symbol #9 = '2-0018'
+Reading records
+Opening file: swmr_data.h5
+Choosing datasets
+Common symbol #0 = '0-0014'
+Common symbol #1 = '0-0030'
+Common symbol #2 = '0-0094'
+Common symbol #3 = '0-0077'
+Common symbol #4 = '0-0072'
+Random symbol #0 = '0-0052'
+Random symbol #1 = '4-0616'
+Random symbol #2 = '0-0056'
+Random symbol #3 = '3-0319'
+Random symbol #4 = '0-0087'
+Random symbol #5 = '2-0211'
+Random symbol #6 = '0-0061'
+Random symbol #7 = '2-0389'
+Random symbol #8 = '2-0129'
+Random symbol #9 = '2-0018'
+Reading records
+Opening file: swmr_data.h5
+Checking common symbols
+Symbol = '0-0006', # of records = 882
+Checking common symbols
+Checking common symbols
+Symbol = '0-0040', # of records = 912
+Symbol = '0-0067', # of records = 893
+Symbol = '0-0014', # of records = 934
+Symbol = '0-0093', # of records = 875
+Symbol = '0-0067', # of records = 893
+Symbol = '0-0070', # of records = 882
+Checking random symbols
+Symbol = '0-0075', # of records = 862
+Symbol = '0-0083', # of records = 899
+Symbol = '0-0069', # of records = 870
+Symbol = '0-0030', # of records = 950
+Symbol = '0-0032', # of records = 909
+Symbol = '0-0023', # of records = 884
+Checking random symbols
+Symbol = '0-0087', # of records = 863
+Symbol = '1-0044', # of records = 243
+Symbol = '2-0278', # of records = 78
+Symbol = '0-0064', # of records = 916
+Symbol = '0-0094', # of records = 877
+Symbol = '0-0014', # of records = 934
+Symbol = '0-0001', # of records = 836
+Symbol = '0-0063', # of records = 908
+Symbol = '0-0077', # of records = 867
+Symbol = '0-0091', # of records = 890
+Symbol = '2-0197', # of records = 60
+Symbol = '0-0072', # of records = 892
+Checking random symbols
+Symbol = '0-0023', # of records = 884
+Symbol = '0-0054', # of records = 932
+Symbol = '0-0064', # of records = 916
+Symbol = '3-0535', # of records = 26
+Checking random symbols
+Symbol = '0-0052', # of records = 930
+Symbol = '2-0227', # of records = 56
+Checking random symbols
+Symbol = '4-0175', # of records = 15
+Symbol = '0-0099', # of records = 866
+SymbolSymbol = '3-0466', # of records =  26
+= Symbol = '4-0616', # of records = 8
+'1-0190', # of records = 234
+Symbol = '1-0006', # of records = 226
+Symbol = '0-0024', # of records = 976
+Symbol = '2-0034', # of records = 79
+Symbol = '0-0026', # of records = 878
+Symbol = '0-0056', # of records = 919
+Symbol = '2-0390', # of records = 54
+Symbol = '0-0067', # of records = 893
+Symbol = '3-0319', # of records = 26
+Symbol = '4-1281', #Symbol = ' 0-0024', # of records = of 976
+records = 15
+SySymbol = '0-0025', # of records = 922
+mbol = '1-0069', # of records = 242
+SSymbol = '0-0087', # of ryecords = 863
+mbol = '0-0002', # of records =Symbol = '1-0159', # of records = 224
+ 864
+Symbol = '4-0049', # of records = 12
+Symbol = '2-0211', # of records = 51
+Symbol = '4-0888', # of records = 14
+SymboSymbol = '0-0043', # of records = 885
+l = '1-0068', # of Symbol = '1-0090', # of records = 212
+records = 211
+Symbol = '2-0234', # of records = 58
+Symbol = '1-0099', # of records Symbol = '0-0061', # of records = 894
+= 198
+Closing file
+Symbol = '4-0950', # of records = 12
+Symbol = '0-0020', # of records = 874
+Symbol = '2-0389', # of records = 64
+Symbol = '2-0174', # of records = 66
+Symbol = '3-0158', # of records = 28
+Closing file
+Symbol = '0-0042', # of records = 903
+Symbol = '2-0129', # of records = 50
+Symbol = '0-0007', # of records = 919
+Closing file
+SSymbol = '2-0018', # of records = 42
+ymbol = '2-0018', # of records = 42
+Closing Closing file
+file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0005', # of records = 869
+Symbol = '0-0085', # of records = 891
+Symbol = '0-0014', # of records = 934
+Symbol = '0-0067', # of records = Symbol = '0-0093', # of records = 875
+893
+Symbol = '0-0009', # of records = 878
+Symbol = '0-0030', # of records = 950
+Symbol = '0-0062', # of records = Symbol = '0-0083', # of records = 899
+869
+Symbol = '0-0075', # of records = 862
+Symbol = '0-0032', # of records = 909
+SySymbol = '0-0040', # omf records = 912
+bol = '0-0023', # of records = 884
+Symbol = '0-0087', # of records = 863
+Symbol = '0-0094', # of records = 877
+SSyymmbbooll  ==  ''0-00060-0064'',,  ##  ooff  rerceocrodrsd s=  =882 
+916
+Symbol = '0-0070', # of records = 882
+Symbol = '0-0077', # of records = 867
+Symbol = '0-0063', # of records = 908
+Symbol = '0-0067', # of records = 893
+Symbol = '0-0032', # of records = 909
+Symbol = '0-0072', # of records = 892
+ChecSkiynmgb orla n=d o'm 0-0091s'y,m b#o losf
+ records = 890
+Checking random symbols
+Symbol = '0-0054', # of records = 932
+SChecking random symbols
+ymbol = '0-0069'Symbol = '0-0052', # ,of records  = 930
+# of records = 870
+Symbol = '1-0044', # of records = 243
+Checking random symbols
+Symbol = '0-0023', #Checking random symbols
+ of records = 884
+Symbol = '0-0099', # of records = 866
+Symbol = '0-0001', # of records = 836
+SSymbol = '4-0616', # of records = 8
+ymbol = '2-0278', # of records = 78
+Symbol = '1-0190', # of records = 234
+Symbol = '4-0175', # of records = 15
+Symbol = '0-0014', # of records = 934
+Symbol = '0-0056', # of records = 919
+Symbol = '3-0535', # of records = 26
+Symbol = '2-0034', # of records = 79
+Symbol = '1-0006', # of records = 226
+Symbol = '2-0197', # of records = 60
+Symbol = '0-0067', # of records = 893
+Symbol = '0-0026', # of records = 878
+Symbol = '3-0319', # of records = 26
+Symbol = '0-0064', # of records = 916
+Symbol = '0-0024', # of records = 976
+Symbol = '3-0466', # of records = 26
+Symbol = '1-0069', # of records = 242
+Symbol = '2-0227', # of records = 56
+Symbol = '0-0087', # of records = 863
+Symbol = '2-0390', # of records = 54
+Symbol = '0-0024', # of records = 976
+Symbol = '4-0049', # of records = 12
+Symbol = '2-0211', # of records = 51
+SySmbyomlb o=l  '= 4-0888''4-1281,' ,#  #o fo fr erceocrodrsd s=  =14 
+15
+Symbol = '0-0025', # of records = 922
+Symbol = '2-0234', # of records = 58
+SySymbol = '0-0061', # of records = 894
+mbol = '1-0099', # of records = 198
+SymbolS =y m'bo0-0002', l#  o=f  'r0-0020e'c,o r#d so f=  r864e
+cords = 874
+SSymbol = '2-0389', # of records = 64
+ymbol = '1-0159', # of records = 224
+SymbolS =y m'bo2-0174l' ,=  #' o1-0068f' ,r e#c oorfd sr S=e cy66om
+rbdosl  ==  '211
+3-0158', # of records = 28
+Symbol = '0-0043', # of records = 885
+Symbol = '2-0129', # of records = 50
+CSlyomsbionlg  =f i'l0-0042e'
+, # of records = 903
+Symbol = '0-0007', # of reSymbol = '1-0090', # of records = 212
+cords = 919
+Symbol = '2-0018', # of records = 42
+Closing file
+Symbol = '2-0018', # of records = 42
+Closing fClosing file
+ile
+Symbol = '4-0950', # of records = 12
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+ChChecking common symbols
+ecChecking common symbols
+king Checking common symbols
+common symbols
+Symbol = '0-0005', # of records = 834
+Symbol = '0-0014', # of records = 920
+Symbol = '0-0093', # of records = 881
+SymbolSymbol = '0-0085',  # of records= =  898
+'0-0067', # of records = 880
+Symbol = '0-0009', # of records = 863
+Symbol = '0-0062', # of records = 871
+Symbol = '0-0032', # of records = 913
+Symbol = '0-0075', # of records = 850
+Symbol = '0-0083', # of records = 895
+Symbol = '0-0040', # of records = 928
+Symbol = '0-0030', # of records = 968
+Symbol = '0-0006', # of records = S870
+ymbol = '0-0023', # of records = 889
+Symbol = '0-0070', # of records = 879
+Symbol = '0-0087', # of records = 861
+Symbol = '0-0094', # of records = 871
+Symbol = '0-0067', # of records = 880
+Checking random symbols
+Symbol = 'Symbol = '0-0032', # of records = 913
+0-0064Symbol = '0-0077', # of records = 844
+', #Checking random symbols
+ of records = 909
+Symbol = '0-0063', # of records = 928
+Symbol = '1-0044', # of records = 250
+Symbol = '0-0069', # of records = 853
+Symbol = '0-0072', # of records = 875
+Symbol = '0-0054', # of records = 935
+SSymbol = '0-0001', # of records = 819
+ymbChecking random symbols
+ol = '0-0091', # of rSymbol = '0-0052', # of recoreds = 910
+cords = 876
+Symbol = '2-0278', # of records = 78
+Checking random symbols
+Symbol = '0-0099', # of records = 886
+Checking random symbols
+Symbol = '0-0023', # of records = 889
+Symbol = '0-0014', # of records = 920
+Symbol = '3-0535', # of records = 26
+Symbol = '1-0190', # of records = 234
+Symbol = '2-0197', # of records = 60
+Symbol = '4-0616', # of records = 8
+Symbol = '2-0034', # of records = 79
+Symbol = '0-0064', # of records = 909
+SSymbol = '2-0227', # of records = y56
+mbol = '4-0175', # of records = 15
+Symbol = '3-0466', # of records = 26
+Symbol = '0-0056', # of records = 877
+Symbol = '0-0067', # of records = 880
+Symbol = '3-0319', # of records = 26
+SymSymbol = '2-0390', # of records = 54
+bol = '1-0006', # of records = 226
+Symbol = '0-0024', # of records = 979
+Symbol = '1-0069', # of records = 242
+Symbol = '0-0026', # of records = 868
+Symbol = '0-0087', # of records = 861
+Symbol = '0-0025', # of records = 926
+Symbol = '0-0024', # of Symbol = '2-0211', # of records = 51
+records = 979
+Symbol = '4-1281', # of records = 15
+Symbol = '4-0888', # of records = 14
+Symbol = '1-0159', # of records = 224
+Symbol = '4-0049', # Symbol = '0-0002', # of recoords = 869
+f records = 12
+Symbol = '1-0099', # of records = 198
+Symbol = '0-0043', # of records = 882
+Symbol = '0-0061', # of records = 878
+Symbol =Symbol = '1-0068', # of records = 203
+ '2-0234', # Symbol = '2-0174', # of records = 66
+of recorSymbol = '2-0389', # of records = 64
+ds = 58
+Symbol = '1-0090', # of records = 202
+Symbol = '0-0042', # of records = 915
+Closing file
+Symbol = '0-0020', # of records = 875
+Symbol = '2-0129', # of records = 50
+Symbol = '2-0018', # of records = 42
+Symbol = '4-0950', # of records = 12
+Symbol = '3-0158', # of records = 28
+Closing file
+Symbol = '2-0018', # of records = 42
+Closing file
+Symbol = '0-0007', # of recClosing file
+ords = 911
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+CChecking common symbols
+heckinChecking common symbols
+g commChecking common symbols
+on symbols
+Symbol = '0-0014', # of records = 924
+Symbol = '0-0005', # of records = 833
+SSymbol = '0-0093', # of records y= 891
+mbol = '0-0067', Symbol = '0-0085', # of records = 892
+# of records = 881
+Symbol = '0-0083', # of records = 900
+Symbol = '0-0030', # of records = 968
+Symbol = '0-0062', # of records = 855
+SSymbol = '0-0009', # of records = y883
+mbol = '0-0075', # of records = 851
+SymSymbol = 'b0-0032', # of records = o918
+l = '0-0023',Symbol = '0-0040', # of records = 937
+ # of records = 893
+Symbol = '0-0087', # of records = 852
+Symbol = '0-0094', # of records = 863
+SySymbol = '0-0070', # of records = 885
+mSySymbol = 'mbol = 'b0-0077', # of records0-0006', = 841
+ # of recorods = 879
+l = '0-0064', # of records = 892
+Symbol = '0-0063', # of records = 922
+Symbol = Symbol = '0-0032', # of record'0-0067', # of records = 881
+Symbol = '0-0072', # of records = 868
+s = 918
+Checking random symbols
+Checking random symbols
+Symbol = '0-0054', # of records = 922
+Checking random symbols
+Symbol =S '0-0069', # of records = 852
+ymboSymbol = '1-0044', # of records = l245
+ Symbol = '0-0052', # of records = 918
+= '0-0091', # of records = 872
+Checking random symbols
+Symbol = '0-0099', # of records = 901
+Checking random symbols
+Symbol = '0-0023', # of records = 893
+Symbol = '2-0278', # of records = 78
+Symbol = '0-0001', # of records = 815
+Symbol = '4-0616', # of records = 8
+Symbol = '1-0190', # of records = 230
+Symbol = '0-0014', # of records = 924
+SymbSymbol = '3-0535', # of records = 26
+oSymbol = '2-0034', # of records = 79
+l = '4-0175', # of records = 15
+Symbol = '2-0197', # of records = 60
+Symbol = '0-0067', # of records = 881
+Symbol = '1-0006', # of recSymbol = '0-0064', # of records = 892
+ords = 210
+Symbol = '1-0069', # of records = 234
+Symbol = '2-0227', # of records = 56
+Symbol = '0-0056', # of records = 853
+Symbol = '3-0466', # of records = 26
+Symbol = '3-0319', # of records = 26
+Symbol = '0-0024', # of records = 965
+Symbol = '0-0026', # of records = 863
+Symbol = '2-0390', # of records = 57
+Symbol = '4-0888', # of records = 14
+Symbol =Symbol = '0-0087', # of records =  852
+'0-0024', # of records = 965
+Symbol = '4-1281', # of records = 15
+Symbol = '0-0025', # of records = 936
+Symbol = '2-0211', # of records = 51
+Symbol = '1-0159', # of records = 220
+Symbol = '1-0099', # of records = 203
+Symbol = '4-0049',Symbol = '0-0002', # of records = 878
+ # of records = 11
+Symbol = '0-0043', # of records = 865
+Symbol = '2-0174', # of records = 66
+Symbol = '1-0068', # of records = 220
+SymboSymbol = '0-0061', # of records = 873
+l = '2-0234', # of records = 58
+Symbol = '0-0042', # of records = 926
+Closing file
+Symbol = '1-0090', # of records = 192
+Symbol Symbol = '2-0389', # of records = 64
+= '0-0020', # of records = 873
+Symbol = '2-0018', # of records = 42
+Symbol = '4-0950', # of records = 12
+Symbol = '3-0158', # of records = 28
+Closing file
+Symbol = '2-0129', # of records = 44
+SymbolSymbol = '2-0018', # of records = 42
+ = '0-0007'Closing file
+, # of records = 911
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0005', # of records = 826
+Symbol = '0-0014', # of records = 918
+Symbol = '0-0093', # of records = 863
+Symbol = '0-0085', # of records = 881
+Symbol = '0-0067', # of records = 891
+Symbol = '0-0030', # of records = 975
+Symbol = '0-0062', # of records = 833
+Symbol = '0-0075', # of records = 849
+Symbol = '0-0009', # of records = 891
+Symbol = '0-0083', # of records = 891
+Symbol = '0-0094', # of records = 843
+Symbol = '0-0040', # of records = 945
+Symbol = '0-0023', # of records = 890
+Symbol = '0-0032', # of records = 921
+Symbol = '0-0087', # of records = 876
+Symbol = '0-0077', # of records = 825
+Symbol = '0-0064', # of records = 894
+Symbol = '0-0070', # of records = 879
+Symbol = '0-0006', # ofSymbol = '0-0072', # of records = 887
+ records = 863
+Symbol = '0-0063', # of records = 922
+Checking random symbols
+Symbol = '0-0032', # of records = 921
+Checking random symbols
+Symbol = '0-0052', # of records = 913
+Symbol = '0-0067', # of records = 891
+Symbol = '0-0091', # of records = 853
+Symbol = '1-0044', # of records = 247
+Checking random symbols
+Symbol = '0-0054', # of records = 927
+Checking random symbols
+Symbol = '0-0023', # of records = 890
+Symbol = '0-0069', # of records = 838
+Checking random symbols
+Symbol = '4-0616', # of records = 8
+Symbol = '0-0001', # of records = 797
+Symbol = '0-0099', # of records = 881
+Symbol = '2-0278', # of records = 78
+Symbol = '0-0056', # of records = 844
+Symbol = '1-0190', # of records = 230
+Symbol = '3-0535', # of records = 26
+Symbol = '4-0175', # of records = 15
+Symbol = '3-0319', # of records = 26
+Symbol = '0-0014', # of records = 918
+Symbol = '2-0034', # of records = 79
+Symbol = '1-0006', # of records = 212
+Symbol = '2-0197', # of records = 60
+Symbol = '0-0087', # of records = 876
+Symbol = '0-0067', # of records = 891
+Symbol = '3-0466', # of records = 26
+Symbol = '0-0026', # of records = 844
+Symbol = '0-0064', # of records = 894
+Symbol = '2-0211', # of records = 61
+Symbol = '1-0069', # of records = 230
+Symbol = '2-0227', # of records = 56
+Symbol = '0-0024', # of records = 976
+Symbol = '2-0390', # of records = 57
+Symbol = '0-0061', # of records = 882
+Symbol = '0-0024', # of records = 976
+Symbol = '4-0888', # of records = 14
+Symbol = '2-0389', # of records = 64
+Symbol = '0-0025', # of records = 934
+SSymbol = '4-1281', # of records = 15
+ymbol = '4-0049', # of records = 11
+Symbol = '2-0129', # of records = 44
+Symbol = '1-0099', # of records = 205
+Symbol = '0-0002', # of records = 893
+Symbol = '2-0234', # of records = 58
+Symbol = '1-0159', # of records = 228
+Symbol = '2-0018', # of records = 42
+Symbol = '2-0174', # of records = 66
+Symbol = '1-0068', # of records = 214
+Symbol = '0-0020', # of records = 874
+Symbol = '0-0043', # of records = 867
+Closing file
+Symbol = '0-0042', # of records = 898
+Closing file
+Symbol = '3-0158', # of records = 28
+Symbol = '1-0090', # of records = 196
+Symbol = '2-0018', # of records = 42
+Closing file
+Symbol = '0-0007', # of records = 878
+Symbol = '4-0950', # of records = 12
+Closing file
+Closing file
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Opening file: swmr_data.h5
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Checking common symbols
+Symbol = '0-0014', # of records = 898
+Symbol = '0-0093', # of records = 845
+Symbol = '0-0085', # of records = 856
+Symbol = '0-0005', # of records = 842
+Symbol = '0-0067', # of records = 899
+Symbol = '0-0030', # of records = 964
+Symbol = '0-0094', # of records = 822
+Symbol = '0-0062', Symbol = '0-0075', # of records = 860
+# of records = 828
+Symbol = '0-0009', # of records = 888
+Symbol = '0-0083', # of records = 879
+Symbol = '0-0077', # of records = 855
+Symbol = '0-0032', # of records = 928
+SSymbol = '0-0087', # of records = 849
+ymbol = '0-0023', # of records = 905
+Symbol = '0-0040', # of records = 955
+Symbol = '0-0072', # of records = 892
+Checking random symbols
+Symbol = '0-0063', # of records = 913
+Symbol = '0-0052', # of records = 922
+Symbol = 'Symbol = '0-0064', # of records = 892
+0-0070', # of recoSrds = 889
+ymbol = '0-0006', # of records = 846
+Symbol = '0-0054', # of records = 900
+Symbol = '4-0616', # of records = 8
+Symbol = '0-0032', # of records = 928
+Checking random symbols
+Symbol = '0-0091', # of records = 852
+Symbol = '0-0099', # of records = 875
+Symbol = '0-0056', # of records = 835
+Symbol = '0-0067', # of records = 899
+Checking random symbols
+Checking random symbols
+Symbol = '0-0023', # of records = 905
+Checking random symbols
+Symbol = '1-0190', # of records = 235
+Symbol = '3-0319', # of records = 26
+Symbol = '1-0044', # of records = 247
+Symbol = '0-0069', # of records = 832
+Symbol = '4-0175', # of records = 15
+Symbol = '2-0034', # of records = 79
+Symbol = '0-0087', # of records = 849
+Symbol = 'Symbol = '1-0006', # of records = 212
+Symbol = '0-0001', # of records = 806
+0-0067', # of records = 899
+Symbol = '2-0278', # of records = 85
+Symbol = '2-0211', # of records = 60
+Symbol = '1-0069', # of records = 232
+Symbol = '0-0026', # of records = 859
+Symbol = '0-0014', # of records = 898
+Symbol = '3-0535', # of records = 26
+Symbol = '0-0061', # of records = 902
+Symbol = '4-0888', # of records = 14
+Symbol = '0-0024', # of records = Symbol = '2-0197', # of records =978
+ 60
+Symbol = '3-0466', # of records = 26
+Symbol = '2-0389', # of records = 64
+Symbol = '1-0099', # of records = 192
+Symbol = '0-0064', # of records = 892
+Symbol = '4-0049', # of records = 11
+Symbol = '2-0390', # of records = 57
+Symbol = '2-0129', # of records = 44
+Symbol = '2-0174', # of records = 66
+Symbol = '2-0227', # of records = 56
+Symbol = '0-0025', # of records = 935
+Symbol = '0-0042', # of records = 876
+Symbol = 'S2-0018', # of recyords = mbo45
+l = '2-0234', # of records = 58
+Symbol = '2-0018', # of records = 45
+Closing file
+SSymbol = '0-0024', y# of records = 978
+mbol = '0-0020', # of records = 857
+Symbol = '1-0159', # of records = 225
+Closing file
+SySymbol = m'0-0043', # of records = b855
+ol = Symbol '= '4-1281', # of records = 153-0158
+', # of records = 28
+Symbol = '0-0007', # of records = 900
+Symbol = '1-0090', # of records = 196
+Symbol = '0-0002', # of records = 890
+Closing file
+Symbol = '4-0950', # of records = 12
+Symbol = '1-0068', # of records = 214
+Closing file
+Closing file
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+Closing datasets
+Releasing symbols
+Closing objects
+
+###############################################################################
+## Sparse writer test - test writing to random locations in the dataset
+###############################################################################
+launch the swmr_generator
+Parameters:
+	swmr writes off
+	compression level = -1
+	index type = b2
+Using generator random seed (used in sparse test only): 264555
+Generating skeleton file: swmr_data.h5
+Creating file
+Creating datasets
+Closing objects
+launch the swmr_sparse_writer
+Parameters:
+	# of records between flushes = 1000
+	# of records to write = 20000
+Generating symbol names
+Opening skeleton file: swmr_data.h5
+Opening datasets
+Adding records
+SWMR_WRITER_MESSAGE is found
+launch 3 swmr_sparse_readers
+Closing datasets
+Releasing symbols
+Closing objects
+Command terminated by signal 2
+169.39user 97.67system 3:20:41elapsed 2%CPU (0avgtext+0avgdata 239144maxresident)k
+10567944inputs+3841848outputs (0major+22584493minor)pagefaults 0swaps

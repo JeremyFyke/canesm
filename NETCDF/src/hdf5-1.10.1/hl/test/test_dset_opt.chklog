@@ -1,0 +1,13 @@
+============================
+ test_dset_opt  Test Log
+============================
+Testing basic functionality of H5DOwrite_chunk                         PASSED
+Testing skipping compression filter for H5DOwrite_chunk                PASSED
+Testing skipping compression filters but keep two other filters        PASSED
+Testing data conversion for H5DOwrite_chunk                            PASSED
+Testing invalid parameters for H5DOwrite_chunk                         PASSED
+0.01user 0.00system 0:00.01elapsed 100%CPU (0avgtext+0avgdata 7924maxresident)k
+64inputs+32outputs (1major+2465minor)pagefaults 0swaps
+
+Finished testing test_dset_opt 
+============================

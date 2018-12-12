@@ -1,0 +1,12 @@
+============================
+testlibinfo.sh  Test Log
+============================
+Check file ../src/.libs/libhdf5.so.101                                 PASSED
+Check file ../src/.libs/libhdf5.a                                      PASSED
+Check file testhdf5                                                    -SKIP-
+No error encountered
+0.15user 0.01system 0:00.16elapsed 102%CPU (0avgtext+0avgdata 3236maxresident)k
+2304inputs+0outputs (7major+2524minor)pagefaults 0swaps
+
+Finished testing testlibinfo.sh 
+============================

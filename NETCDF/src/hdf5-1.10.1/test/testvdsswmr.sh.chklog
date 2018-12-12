@@ -1,0 +1,28 @@
+============================
+testvdsswmr.sh  Test Log
+============================
+cp: -r not specified; omitting directory 'vds_swmr_test'
+
+###############################################################################
+## Basic VDS SWMR test - writing to a tiled plane
+###############################################################################
+launch the generator
+launch the 6 SWMR VDS writers (1 per source)
+launch 5 SWMR readers
+SWMR writer exited successfully
+SWMR reader exited successfully
+SWMR reader exited successfully
+SWMR reader exited successfully
+SWMR reader exited successfully
+SWMR writer exited successfully
+SWMR writer exited successfully
+SWMR reader exiteSdW MsRu cwcreistsefru lelxyi
+ted successfully
+SWMR writer exited successfully
+SWMR writer exited successfully
+VDS SWMR tests passed.
+76.64user 13.33system 0:25.14elapsed 357%CPU (0avgtext+0avgdata 10596maxresident)k
+288inputs+288outputs (1major+4673421minor)pagefaults 0swaps
+
+Finished testing testvdsswmr.sh 
+============================

@@ -1,0 +1,194 @@
+1) git remote show origin
+
+        shows where the origin is and the remote branches and how the local branches
+        tie into the remote branches
+
+  Fetch URL: acrngit@lxwrk2.cccma.ec.gc.ca:/home/git/CCCma_GIT_SOURCE/CTEM/CLASS3.6_CTEM
+  Push  URL: acrngit@lxwrk2.cccma.ec.gc.ca:/home/git/CCCma_GIT_SOURCE/CTEM/CLASS3.6_CTEM
+  HEAD branch: master
+  Remote branches:
+    develop                                  tracked
+    master                                   tracked
+    peatland                                 tracked
+    peatland_ec                              tracked
+    refs/remotes/origin/working              stale (use 'git remote prune' to remove)
+    refs/remotes/origin/yuanqiao_corrections stale (use 'git remote prune' to remove)
+    refs/remotes/origin/yw2.0.5              stale (use 'git remote prune' to remove)
+    release_dev                              tracked
+    release_dev_fire_Vivek                   tracked
+  Local branches configured for 'git pull':
+    develop                merges with remote develop
+    master                 merges with remote master
+    release_dev            merges with remote release_dev
+    release_dev_fire_Vivek merges with remote release_dev_fire_Vivek
+    yuanqiao_corrections   merges with remote yuanqiao_corrections
+  Local refs configured for 'git push':
+    develop                pushes to develop                (up to date)
+    master                 pushes to master                 (up to date)
+    release_dev            pushes to release_dev            (up to date)
+    release_dev_fire_Vivek pushes to release_dev_fire_Vivek (up to date)
+
+1.1) git remote -v 
+
+     shows only the location of remote e.g
+
+  Fetch URL: acrngit@lxwrk2.cccma.ec.gc.ca:/home/git/CCCma_GIT_SOURCE/CTEM/CLASS3.6_CTEM
+  Push  URL: acrngit@lxwrk2.cccma.ec.gc.ca:/home/git/CCCma_GIT_SOURCE/CTEM/CLASS3.6_CTEM
+
+2) git remote set-url origin  acrngit@lxwrk2.cccma.ec.gc.ca:/home/git/CCCma_GIT_SOURCE/CTEM/CLASS3.6_CTEM
+
+        to change remote origin, in this case we switched from lxsrv3 to lxwrk2
+
+3) git pull
+
+        to make things consistent between local and remote branches before e.g. pulling branches
+
+4) git checkout -b <new_branch> origin/<new_branch> 
+
+        to check out a <new_branch> that's on remote origin but you don't have it yet
+
+
+4.1) git checkout -b <your-new-branch-name>
+
+        to pull a branch from which ever branch you are in with a new name so that
+        you can branch out
+
+5) git push -u origin <your-new_branch-name>
+
+        once you have made changes to <your-new_branch-name> you can push it to remote
+        so that Joe can see your changes and merge them as needed
+
+
+6) git branch
+
+        to see which branch you are in
+
+
+7) If you made minor changes to code while in a branch and want to switch branches (which can't
+   be done with committing change) without committing changes you can "stash" you changes
+
+   git stash save 'comment to go with that stash'
+   git stash list (this will list all current stashes, as shown below)
+ 
+stash@{0}: On methane_work: changed to ignd=3
+stash@{1}: WIP on master: af9e0f4 Now the netcdf processing program is compatible with the changes to model outputs
+stash@{2}: WIP on master: 163a7f9 fixing the extra directory issue. oops.
+
+   You can use to delete old stashes or apply a given stash to the current branch
+  
+   git stash apply 'stash@{0}'
+
+   The following applies the stash and then removes it as well (I think)
+
+   git stash pop 'stash@{0}'
+
+ 
+8) git remote add gc_gitlab git@gitlab.science.gc.ca:CLASSIC_development/CLASSIC.git
+
+   to add gitlab to which Joe has switched
+
+
+
+9) git checkout -b <newbranch> v1.0
+
+   checkout a new beanch from a tag
+   don't name the branch same as the tag name because otheriwse git gets confused occasionally
+
+
+10) delete a local branch
+
+git branch -d local_branch_name
+
+
+11) remove all local tags get new tags from remote
+
+ git tag -l | xargs git tag -d && git fetch -t
+
+12) "git pull --all" may not pull all the tags. To get tags do "git fetch --tags". Even then
+     the older tags may not be removed. So use 11) to get rid of older tags and get new ones
+
+
+13) git tag -n5
+    to see small message associated with each tag
+
+14a) git clone --recursive git@gitlab.science.gc.ca:CanESM/CanAM.git
+14b) To get a remote branch
+
+git branch -r
+  origin/CanESM5
+  origin/CanESM5_XC40_conversion
+  origin/CanESM5_b02_lakes
+  origin/HEAD -> origin/master
+  origin/develop
+  origin/master
+
+git fetch origin CanESM5_b02_lakes
+git checkout CanESM5_b02_lakes
+
+
+15) git branch -a
+    
+    shows all local and remote branches
+
+16) git diff --name-only master ver2.1.2.1
+
+    only show the names of files that differ between two branches
+
+
+17) git push gc_gitlab master
+
+    push your master branch to remote
+
+
+18) To merge two branches
+
+    git checkout master (assuming we want changes to be merged into master)
+    git merge ver2.1.2.1 (where ver2.1.2.1 is the branch I want to merge into master)
+
+
+19) git remote prune gc_gitlab
+
+remove stale branches which do not exist on gc_gitlab
+
+use "git remote show gc_gitlab" to see which branches are stale
+
+
+20) git branch -r
+    to see all remote branches on origin
+
+21) git pull a specific branch from origin - do this only when you are in a brach which you want to pull.
+    git pull origin netcdf_io - this will only work if you are in netcdf_io branch.
+
+
+22) to dump the changes made to the current branch
+    git checkout .
+
+
+23) make a branch called netcdf_io for the new version of the CLASS-CTEM model
+    cd ~
+    git clone git@gitlab.science.gc.ca:CLASSIC_development/CLASSIC.git CALSSCTEM_netcdf
+    cd CLASSCTEM_netcdf
+    git checkout -b netcdf_io origin/netcdf_io
+
+
+24) While making changes to CanAM for CMIP6 git asked me to do tje following
+
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly:
+
+    git config --global user.name "Your Name"
+    git config --global user.email you@example.com
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+So I did
+
+git config --global user.name "Vivek Arora (CBN101 account)"
+git commit --amend --reset-author
+
+
+and this will make sure that my commits appear as done by Vivek Arora rather than the confusing cbn101
+

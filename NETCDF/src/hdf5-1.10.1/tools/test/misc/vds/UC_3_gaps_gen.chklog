@@ -1,0 +1,8 @@
+============================
+ UC_3_gaps_gen  Test Log
+============================
+0.01user 0.00system 0:00.01elapsed 84%CPU (0avgtext+0avgdata 6636maxresident)k
+48inputs+32outputs (0major+2261minor)pagefaults 0swaps
+
+Finished testing UC_3_gaps_gen 
+============================

@@ -1,0 +1,27 @@
+============================
+Fortran API:  tstlite  Test Log
+============================
+ Make/Read datasets (1D)                                                 PASSED
+ Make/Read datasets (2D)                                                 PASSED
+ Make/Read datasets (3D)                                                 PASSED
+ Make/Read datasets (4D)                                                 PASSED
+ Make/Read datasets (5D)                                                 PASSED
+ Make/Read datasets (6D)                                                 PASSED
+ Make/Read datasets (7D)                                                 PASSED
+ Make/Read datasets (integer)                                            PASSED
+ Make/Read datasets (float)                                              PASSED
+ Make/Read datasets (double)                                             PASSED
+ Make/Read datasets (string)                                             PASSED
+ Make/Read datasets (vl)                                                 PASSED
+ Test h5ltpath_valid_f                                                   PASSED
+ Get dataset dimensions/info                                             PASSED
+ Set/Get attributes int                                                  PASSED
+ Set/Get attributes float                                                PASSED
+ Set/Get attributes double                                               PASSED
+ Set/Get attributes string                                               PASSED
+ Get attribute rank/info                                                 PASSED
+0.01user 0.01system 0:00.03elapsed 71%CPU (0avgtext+0avgdata 8972maxresident)k
+128inputs+248outputs (1major+2655minor)pagefaults 0swaps
+
+Finished testing tstlite 
+============================

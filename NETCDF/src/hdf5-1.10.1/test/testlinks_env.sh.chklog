@@ -1,0 +1,14 @@
+============================
+testlinks_env.sh  Test Log
+============================
+Testing external link with HDF5_EXT_PREFIX
+env HDF5_EXT_PREFIX=.:tmp  /HOME/raa/CLASSCTEM_netcdf/NETCDF/src/hdf5-1.10.1/test/links_env
+Testing external links via environment variable                        PASSED
+Testing external links via environment variable (w/new group format)   PASSED
+All external Link (HDF5_EXT_PREFIX) tests passed.
+Test for HDF5_EXT_PREFIX PASSED
+0.01user 0.01system 0:00.02elapsed 100%CPU (0avgtext+0avgdata 7696maxresident)k
+24inputs+40outputs (1major+2822minor)pagefaults 0swaps
+
+Finished testing testlinks_env.sh 
+============================

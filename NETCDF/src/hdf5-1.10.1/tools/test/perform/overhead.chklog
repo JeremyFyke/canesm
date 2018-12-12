@@ -1,0 +1,15 @@
+============================
+ overhead  Test Log
+============================
+Style   Bytes/Chunk
+-----   -----------
+forward   41.320
+reverse   43.416
+inward    70.664
+outward   41.320
+random    53.896
+0.03user 0.03system 0:00.06elapsed 101%CPU (0avgtext+0avgdata 7436maxresident)k
+48inputs+560outputs (0major+2440minor)pagefaults 0swaps
+
+Finished testing overhead 
+============================

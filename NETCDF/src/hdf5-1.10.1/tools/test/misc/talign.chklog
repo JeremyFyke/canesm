@@ -1,0 +1,9 @@
+============================
+ talign  Test Log
+============================
+Testing alignment in compound datatypes                                PASSED
+0.00user 0.00system 0:00.02elapsed 77%CPU (0avgtext+0avgdata 7456maxresident)k
+48inputs+8outputs (0major+3133minor)pagefaults 0swaps
+
+Finished testing talign 
+============================

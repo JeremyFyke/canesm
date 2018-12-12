@@ -1,0 +1,15 @@
+============================
+testh5lsvds.sh  Test Log
+============================
+Testing ../../src/h5ls/h5ls -w80 -v -S 1_vds.h5                        PASSED
+Testing ../../src/h5ls/h5ls -w80 -v -S 2_vds.h5                        PASSED
+Testing ../../src/h5ls/h5ls -w80 -v -S 3_1_vds.h5                      PASSED
+Testing ../../src/h5ls/h5ls -w80 -v -S 3_2_vds.h5                      PASSED
+Testing ../../src/h5ls/h5ls -w80 -v -S 4_vds.h5                        PASSED
+Testing ../../src/h5ls/h5ls -w80 -v -S 5_vds.h5                        PASSED
+All h5ls tests passed.
+0.35user 0.11system 0:00.37elapsed 126%CPU (0avgtext+0avgdata 8228maxresident)k
+64inputs+608outputs (0major+79845minor)pagefaults 0swaps
+
+Finished testing testh5lsvds.sh 
+============================

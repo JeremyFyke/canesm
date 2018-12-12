@@ -1,0 +1,8 @@
+============================
+Fortran API:  fflush1  Test Log
+============================
+0.01user 0.00system 0:00.02elapsed 72%CPU (0avgtext+0avgdata 7084maxresident)k
+88inputs+8outputs (1major+2146minor)pagefaults 0swaps
+
+Finished testing fflush1 
+============================

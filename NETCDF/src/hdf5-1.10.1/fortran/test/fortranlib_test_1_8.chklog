@@ -1,0 +1,61 @@
+============================
+Fortran API:  fortranlib_test_1_8  Test Log
+============================
+                        ==========================                            
+                               FORTRAN 1.8 tests 
+                        ==========================                            
+ FORTRANLIB_TEST is linked with HDF5 Library version 1.* release   1
+
+ Testing with new file format:
+  - Tests INT attributes on both datasets and groups                            PASSED 
+  - Testing with shared attributes:
+   - Testing INT attributes on both datasets and groups                         PASSED 
+   - Testing storing attribute with "null" dataspace                            PASSED 
+   - Testing storing lots of attributes                                         PASSED 
+   - Testing creating objects with attribute creation order                     PASSED 
+   - Testing compact storage on objects with attribute creation order           PASSED 
+   - Testing querying attribute info by index                                   PASSED 
+   - Testing deleting attribute by index                                        PASSED 
+    - Testing Creating Attributes By Name w/o Creation Order Index
+    - Testing Creating Attributes By Name w/Creation Order Index
+   - Testing creating attributes by name                                        PASSED 
+   - Testing renaming shared attributes in "compact" & "dense" storage          PASSED 
+   - Testing deleting shared attributes in "compact" & "dense" storage          PASSED 
+  - Testing without shared attributes:
+   - Testing INT attributes on both datasets and groups                         PASSED 
+   - Testing storing attribute with "null" dataspace                            PASSED 
+   - Testing storing lots of attributes                                         PASSED 
+   - Testing creating objects with attribute creation order                     PASSED 
+   - Testing compact storage on objects with attribute creation order           PASSED 
+   - Testing querying attribute info by index                                   PASSED 
+   - Testing deleting attribute by index                                        PASSED 
+    - Testing Creating Attributes By Name w/o Creation Order Index
+    - Testing Creating Attributes By Name w/Creation Order Index
+   - Testing creating attributes by name                                        PASSED 
+ Testing with old file format:
+  - Tests INT attributes on both datasets and groups                            PASSED 
+ Testing attributes                                                             PASSED 
+ Testing building a file with assorted links                                    PASSED 
+ Testing links are correct and building assorted links                          PASSED 
+ Testing create group with creation order indices, test querying group info     PASSED 
+ Testing disabling tracking timestamps for an object                            PASSED 
+ Testing moving and renaming links preserves their properties                   PASSED 
+ Testing deleting links by index                                                PASSED 
+ Testing link creation property lists                                           PASSED 
+ Testing object copy                                                            PASSED 
+ Testing adding links to a group follow proper "lifecycle"                      PASSED 
+ Testing groups                                                                 PASSED 
+ Testing object interface                                                       PASSED 
+ Testing data transform                                                         PASSED 
+ Testing dataspace encoding and decoding                                        PASSED 
+ Testing scaleoffset filter                                                     PASSED 
+ Testing basic generic property list class creation functionality               PASSED 
+
+                   ============================================  
+                    FORTRAN tests completed with    0 error(s) ! 
+                   ============================================  
+0.18user 0.00system 0:00.21elapsed 89%CPU (0avgtext+0avgdata 11364maxresident)k
+296inputs+1056outputs (1major+3190minor)pagefaults 0swaps
+
+Finished testing fortranlib_test_1_8 
+============================

@@ -1,0 +1,8 @@
+============================
+ UC_5_stride_gen  Test Log
+============================
+0.01user 0.00system 0:00.01elapsed 100%CPU (0avgtext+0avgdata 6808maxresident)k
+48inputs+64outputs (0major+2310minor)pagefaults 0swaps
+
+Finished testing UC_5_stride_gen 
+============================

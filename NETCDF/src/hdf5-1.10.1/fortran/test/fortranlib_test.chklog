@@ -1,0 +1,47 @@
+============================
+Fortran API:  fortranlib_test  Test Log
+============================
+                        ==========================                            
+                               FORTRAN tests 
+                        ==========================                            
+ FORTRANLIB_TEST is linked with HDF5 Library version 1.* release   1
+
+ Mounting test                                                                  PASSED 
+ Reopen test                                                                    PASSED 
+ File open/close test                                                           PASSED 
+ File free space test                                                           PASSED 
+ Dataset test                                                                   PASSED 
+ Extendible dataset test                                                        PASSED 
+ Dataset offset with user block                                                 PASSED 
+ Basic dataspace test                                                           PASSED 
+ Reference to object test                                                       PASSED 
+ Reference to dataset region test                                               PASSED 
+ Basic selection test                                                           PASSED 
+ Hyperslab selection test                                                       PASSED 
+ Element selection test                                                         PASSED 
+ Element selection functions test                                               PASSED 
+ Selection combinations test                                                    PASSED 
+ Selection bounds test                                                          PASSED 
+ Basic datatype test                                                            PASSED 
+ Compound datatype test                                                         PASSED 
+ Enum datatype test                                                             PASSED 
+ Derived float datatype test                                                    PASSED 
+ External dataset test                                                          PASSED 
+ Multi file driver test                                                         PASSED 
+ Dataset chunk cache configuration                                              PASSED 
+ Attribute test                                                                 PASSED 
+ Identifier test                                                                PASSED 
+ Filters test                                                                   PASSED 
+ SZIP filter test                                                              --SKIP--
+ Group test                                                                     PASSED 
+ Error test                                                                     PASSED 
+ VL test                                                                        PASSED 
+
+                   ============================================  
+                    FORTRAN tests completed with    0 error(s) ! 
+                   ============================================  
+0.02user 0.00system 0:00.04elapsed 75%CPU (0avgtext+0avgdata 9248maxresident)k
+3088inputs+336outputs (12major+6372minor)pagefaults 0swaps
+
+Finished testing fortranlib_test 
+============================

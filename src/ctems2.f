@@ -347,9 +347,9 @@ c
      7      re_alloc_sr2lgat(ilg,iccp1)
 
 c   Methane related variables
-       real  ch4WetSpecrow(nlat,nmos),         ch4WetSpecgat(ilg),
-     4       wetfdynrow(nlat,nmos),         wetfdyngat(ilg),
-     5       ch4WetDynrow(nlat,nmos),         ch4WetDyngat(ilg),
+       real  ch4WetSpecrow(nlat,nmos),     ch4WetSpecgat(ilg),
+     4       wetfdynrow(nlat,nmos),        wetfdyngat(ilg),
+     5       ch4WetDynrow(nlat,nmos),      ch4WetDyngat(ilg),
      7       ch4soillsrow(nlat,nmos),      ch4soillsgat(ilg)
 
        real  twarmmrow(nlat,nmos),          twarmmgat(ilg),
@@ -445,11 +445,11 @@ c----------------------------------------------------------------------
           dstcemls3row(ilmos(k),jlmos(k))   = dstcemls3gat(k)
           farerow(ilmos(k),jlmos(k))        = faregat(k)
           gavgscmsrow(ilmos(k),jlmos(k))    = gavgscmsgat(k)
-!          wetfracrow(ilmos(k))              = wetfracgat(k)
-!          slopefrac_row(ilmos(k))            = slopefrac_gat(k)
-          ch4WetSpecrow(ilmos(k),jlmos(k))     = ch4WetSpecgat(k)
+!          wetfracrow(ilmos(k))             = wetfracgat(k)
+!          slopefrac_row(ilmos(k))          = slopefrac_gat(k)
+          ch4WetSpecrow(ilmos(k),jlmos(k))  = ch4WetSpecgat(k)
           wetfdynrow(ilmos(k),jlmos(k))     = wetfdyngat(k)
-          ch4WetDynrow(ilmos(k),jlmos(k))     = ch4WetDyngat(k)
+          ch4WetDynrow(ilmos(k),jlmos(k))   = ch4WetDyngat(k)
           ch4soillsrow(ilmos(k),jlmos(k))   = ch4soillsgat(k)
           wetfrac_presrow(ilmos(k),jlmos(k))= wetfrac_presgat(k)
 

@@ -1,0 +1,26 @@
+#!/bin/bash
+
+export CCCPARALLEL=false
+export NETCDFDIR=$HOME/Public/NETCDF
+
+export PATH=${NETCDFDIR}/bin:${PATH}
+
+export NUMCORE=${NUMCORE-$(( $(egrep ^processor /proc/cpuinfo | wc -l) - 2 ))}
+
+export CC=mpicc.openmpi
+export CPPFLAGS=
+export CFLAGS="-I${NETCDFDIR}/include -fopenmp"
+export CXX=mpiCC.openmpi
+export CXXFLAGS="${CFLAGS}"
+export FC=mpif90.openmpi
+export FCFLAGS="-I${NETCDFDIR}/include"
+export FFLAGS="$FCFLAGS"
+export F77=mpif77.openmpi
+export LIBS="-L${NETCDFDIR}/lib"
+export LDFLAGS="-L${NETCDFDIR}/lib -fPIC"
+export LD_LIBRARY_PATH="${NETCDFDIR}/lib}"
+
+for i in zlib-1.2.11 hdf5-1.10.1 netcdf-c-4.5.0 netcdf-fortran-4.4.4
+do
+    (cd src/$i ; time ./dobuildsrc && make install) || break
+done

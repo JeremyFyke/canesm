@@ -1,0 +1,57 @@
+============================
+ h5perf_serial  Test Log
+============================
+HDF5 Library: Version 1.10.1
+==== Parameters ====
+IO API=posix hdf5 
+Number of iterations=1
+Dataset size=100 200 
+Transfer buffer size=10 20 
+Page Aggregation Disabled
+Dimension access order=1 2 
+HDF5 data storage method=Contiguous
+HDF5 file driver=sec2
+Env HDF5_PREFIX=not set
+==== End of Parameters ====
+
+Transfer Buffer Size (bytes): 200
+File Size(MB): 0.02
+        IO API = POSIX
+            Write (1 iteration(s)):
+                Maximum Throughput:   9.61 MB/s
+                Average Throughput:   9.61 MB/s
+                Minimum Throughput:   9.61 MB/s
+            Write Open-Close (1 iteration(s)):
+                Maximum Throughput:   9.43 MB/s
+                Average Throughput:   9.43 MB/s
+                Minimum Throughput:   9.43 MB/s
+            Read (1 iteration(s)):
+                Maximum Throughput:  23.17 MB/s
+                Average Throughput:  23.17 MB/s
+                Minimum Throughput:  23.17 MB/s
+            Read Open-Close (1 iteration(s)):
+                Maximum Throughput:  23.03 MB/s
+                Average Throughput:  23.03 MB/s
+                Minimum Throughput:  23.03 MB/s
+        IO API = HDF5
+            Write (1 iteration(s)):
+                Maximum Throughput:  27.96 MB/s
+                Average Throughput:  27.96 MB/s
+                Minimum Throughput:  27.96 MB/s
+            Write Open-Close (1 iteration(s)):
+                Maximum Throughput:   7.17 MB/s
+                Average Throughput:   7.17 MB/s
+                Minimum Throughput:   7.17 MB/s
+            Read (1 iteration(s)):
+                Maximum Throughput:  53.12 MB/s
+                Average Throughput:  53.12 MB/s
+                Minimum Throughput:  53.12 MB/s
+            Read Open-Close (1 iteration(s)):
+                Maximum Throughput:  24.74 MB/s
+                Average Throughput:  24.74 MB/s
+                Minimum Throughput:  24.74 MB/s
+0.00user 0.00system 0:00.04elapsed 17%CPU (0avgtext+0avgdata 4736maxresident)k
+8424inputs+88outputs (38major+442minor)pagefaults 0swaps
+
+Finished testing h5perf_serial 
+============================

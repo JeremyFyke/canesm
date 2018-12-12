@@ -1,0 +1,12 @@
+============================
+Fortran API:  tstimage  Test Log
+============================
+ Make/Read image 8bit                                                    PASSED
+ Make/Read image 24bit                                                   PASSED
+ Make palette                                                            PASSED
+ Link/Unlink palette                                                     PASSED
+0.01user 0.00system 0:00.02elapsed 90%CPU (0avgtext+0avgdata 11580maxresident)k
+56inputs+792outputs (1major+3167minor)pagefaults 0swaps
+
+Finished testing tstimage 
+============================

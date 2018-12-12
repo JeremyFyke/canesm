@@ -1,0 +1,8 @@
+============================
+ h5clear_gentest  Test Log
+============================
+0.01user 0.00system 0:00.02elapsed 95%CPU (0avgtext+0avgdata 10096maxresident)k
+40inputs+96outputs (0major+3045minor)pagefaults 0swaps
+
+Finished testing h5clear_gentest 
+============================

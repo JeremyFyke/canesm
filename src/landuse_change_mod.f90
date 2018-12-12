@@ -236,7 +236,7 @@ subroutine    luc(il1,       il2,         nilg,         nol2pfts,     &
       integer bareiord(nilg)    !<bare fraction increases or decreases
       integer lrgstpft(1)       !<
       logical leapnow           !< true if this year is a leap year. Only used if the switch 'leap' is true.
-      logical  interpol         !<if todfrac & yesfrac are provided then interpol must be set to false so that
+      logical interpol          !<if todfrac & yesfrac are provided then interpol must be set to false so that
                                 !<this subroutine doesn't do its own interpolation using pfcancmx and nfcancmx
                                 !<which are year end values
       logical  luctkplc(nilg)   !<

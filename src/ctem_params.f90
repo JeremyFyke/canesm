@@ -26,14 +26,14 @@ public :: prepareGlobalParams
 
 ! Constants
 
-real, parameter :: zero     = 1.0e-20
-real, parameter :: abszero  = 1e-12     !<this one is for runclassctem.f and allocate.f 
+real, parameter :: zero      = 1.0e-20
+real, parameter :: abszero   = 1e-12      !<this one is for runclassctem.f and allocate.f 
 
-real, parameter :: pi       = 3.1415926535898d0
-real, parameter :: earthrad = 6371.22   !<radius of earth, km
-real, parameter :: km2tom2  = 1.0e+06   !<changes from \f$km^2\f$ to \f$m^2\f$
-real, parameter :: deltat   = 1.0       !<CTEM's time step in days
-real, parameter :: convertkgC = 1.201e-8 !< Converts from umolCO2/m2/s to kgC/m2/s
+real, parameter :: pi        = 3.1415926535898d0
+real, parameter :: earthrad  = 6371.22    !<radius of earth, km
+real, parameter :: km2tom2   = 1.0e+06    !<changes from \f$km^2\f$ to \f$m^2\f$
+real, parameter :: deltat    = 1.0        !<CTEM's time step in days
+real, parameter :: convertkgC= 1.201e-8 !< Converts from umolCO2/m2/s to kgC/m2/s
 
 ! These month arrays are possibly overwritten in runclassctem due to leap years.
 integer, dimension(12) :: monthdays = [ 31,28,31,30,31,30,31,31,30,31,30,31 ] !< days in each month

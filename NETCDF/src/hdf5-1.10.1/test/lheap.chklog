@@ -1,0 +1,12 @@
+============================
+ lheap  Test Log
+============================
+Testing local heap write                                               PASSED
+Testing local heap read                                                PASSED
+Testing opening pre-created file with non-default sizes                PASSED
+All local heap tests passed.
+0.01user 0.00system 0:00.03elapsed 61%CPU (0avgtext+0avgdata 7072maxresident)k
+32inputs+8outputs (1major+2336minor)pagefaults 0swaps
+
+Finished testing lheap 
+============================

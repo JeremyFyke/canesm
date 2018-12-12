@@ -17,14 +17,14 @@ contains
 !!@{
 !> Calculates bioclimatic parameters required to determine existance of PFTs
 
-subroutine  bioclim (   iday,        ta,   precip,   netrad, &
-                              il1,       il2,      nilg,  leapnow, &
-                            tcurm,  srpcuryr, dftcuryr,  inibioclim, &
-                           tmonth,  anpcpcur,  anpecur,   gdd5cur, &
-                         surmncur,  defmncur, srplscur,  defctcur, &
-                           twarmm,    tcoldm,     gdd5,  aridity, &
-                         srplsmon,  defctmon, anndefct, annsrpls, &
-                           annpcp,  dry_season_length)
+subroutine  bioclim (iday,     ta,       precip,   netrad,     &
+                     il1,      il2,      nilg,     leapnow,    &
+                     tcurm,    srpcuryr, dftcuryr, inibioclim, &
+                     tmonth,   anpcpcur, anpecur,  gdd5cur,    &
+                     surmncur, defmncur, srplscur, defctcur,   &
+                     twarmm,   tcoldm,   gdd5,     aridity,    &
+                     srplsmon, defctmon, anndefct, annsrpls,   &
+                     annpcp,   dry_season_length)    
 
 !
 !     10  Jun 2014  - Add in new dry_season_length variable
@@ -133,18 +133,18 @@ real, parameter :: factor=exp(-1.0/eftime) !<faster to calculate this only at co
           allocate(dry_season_length_curyr(nilg))
 
         do 100 i = il1, il2
-          gdd5cur(i)=0.0    !< gdd5 for the current year
-          anpcpcur(i)=0.0   !< annual precip. for the current year
-          anpecur(i)=0.0    !< annual potential evap for the current year
-          aridcur(i)=100.0  !< aridity index for the current year
-          surmncur(i)=0.    !< months with surplus water for current year
-          defmncur(i)=0.    !< months with water deficit for current year
-          srpcuryr(i)=0.0   !< current year's water surplus
-          dftcuryr(i)=0.0   !< current year's water deficit
-          tcurm(i)=0.0      !< temperature of current month
-          srplscur(i)=0.0   !< current month's water surplus
-          defctcur(i)=0.0   !< current month's water deficit
-          dry_season_length_curyr(i) = 0.   !<current year's maximum dry month length
+          gdd5cur(i) =0.0    !< gdd5 for the current year
+          anpcpcur(i)=0.0    !< annual precip. for the current year
+          anpecur(i) =0.0    !< annual potential evap for the current year
+          aridcur(i) =100.0  !< aridity index for the current year
+          surmncur(i)=0.     !< months with surplus water for current year
+          defmncur(i)=0.     !< months with water deficit for current year
+          srpcuryr(i)=0.0    !< current year's water surplus
+          dftcuryr(i)=0.0    !< current year's water deficit
+          tcurm(i)   =0.0    !< temperature of current month
+          srplscur(i)=0.0    !< current month's water surplus
+          defctcur(i)=0.0    !< current month's water deficit
+          dry_season_length_curyr(i) = 0.   !<current year's maximum dry month length  
 
          do month = 1,12
           tmonth(month,i)=0.0
@@ -264,8 +264,7 @@ real, parameter :: factor=exp(-1.0/eftime) !<faster to calculate this only at co
               tccuryr(i)=minval(tmonth(:,i))
 270       continue
 !>
-!!Update long term moving average of bioclimatic parameters in an
-!!e-folding sense
+!!Update long term moving average of bioclimatic parameters in an e-folding sense
           if(.not. inibioclim)then
             do i = il1, il2
                 twarmm(i)=twcuryr(i)
@@ -311,11 +310,11 @@ end subroutine bioclim
 !!@{
 !> Determines if a PFT can exist in a grid cell based on climatic conditions
 
-subroutine  existence(  iday,       il1,      il2,      nilg, &
-                             sort,  nol2pfts,                 &
-                           twarmm,    tcoldm,     gdd5,  aridity, &
-                         srplsmon,  defctmon, anndefct, annsrpls, &
-                           annpcp,pftexist,dry_season_length)
+subroutine  existence(  iday,     il1,      il2,      nilg,    &
+                        sort,     nol2pfts,                    &
+                        twarmm,   tcoldm,   gdd5,     aridity, &
+                        srplsmon, defctmon, anndefct, annsrpls,&
+                        annpcp,   pftexist, dry_season_length)
 
 !
 !     12  Jun 2014  - Broadleaf cold deciduous now have a tcolmin constraint
@@ -560,10 +559,10 @@ real, dimension(nilg,iccp1), intent(inout) :: litrmass  !< litter mass for each 
 real, dimension(nilg,iccp1), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2
 real, dimension(nilg,icc), intent(inout)   :: fcancmx   !< fractional coverage of ctem's 9 pfts
 real, dimension(nilg,ican), intent(inout)  :: fcanmx    !< fractional coverage of class' 4 pfts
-real, dimension(nilg),     intent(inout) :: vgbiomas    !< grid averaged vegetation biomass, kg c/m2
-real, dimension(nilg),     intent(inout) :: gavgltms    !< grid averaged litter mass, kg c/m2
-real, dimension(nilg),     intent(inout) :: gavgscms    !< grid averaged soil c mass, kg c/m2
-real, dimension(nilg,icc), intent(out) :: add2allo      !< npp kg c/m2.day that is used for expansion and
+real, dimension(nilg),     intent(inout)   :: vgbiomas  !< grid averaged vegetation biomass, kg c/m2
+real, dimension(nilg),     intent(inout)   :: gavgltms  !< grid averaged litter mass, kg c/m2
+real, dimension(nilg),     intent(inout)   :: gavgscms  !< grid averaged soil c mass, kg c/m2
+real, dimension(nilg,icc), intent(out)     :: add2allo  !< npp kg c/m2.day that is used for expansion and
                                                         !< subsequently allocated to leaves, stem, and root via
                                                         !< the allocation part of the model.
 real, dimension(nilg,icc), intent(out) :: colrate       !< colonization rate (1/day)
@@ -594,7 +593,7 @@ real, dimension(nilg,icc-numcrops) :: c1
 real, dimension(nilg,icc-numcrops) :: m1
 real, dimension(nilg,icc-numcrops) :: term2, term3, term4, colterm, deathterm
 real, dimension(nilg,icc-numcrops) :: delfrac
-real, dimension(nilg) :: cropfrac, vegfrac
+real, dimension(nilg)     :: cropfrac, vegfrac
 real, dimension(nilg,icc) :: chngfrac
 real, dimension(nilg,icc) :: expnterm, mortterm
 real, dimension(nilg,icc) :: pglfmass
@@ -602,7 +601,7 @@ real, dimension(nilg,icc) :: pblfmass
 real, dimension(nilg,icc) :: protmass
 real, dimension(nilg,icc) :: pstmmass
 real, dimension(nilg,icc) :: pfcancmx
-real, dimension(nilg) :: mincfrac
+real, dimension(nilg)     :: mincfrac
 real, dimension(nilg,icc) :: pbiomasvg, biomasvg
 real, dimension(nilg,icc) :: putaside
 real, dimension(nilg,icc) :: nppvegar
@@ -610,11 +609,11 @@ real, dimension(nilg,iccp1) :: pltrmass
 real, dimension(nilg,iccp1) :: psocmass
 real, dimension(nilg,iccp1) :: deadmass
 real, dimension(nilg,iccp1) :: pdeadmas
-real, dimension(nilg) :: barefrac
-real, dimension(nilg,icc) :: usebmsvg
-real, dimension(nilg,iccp1) ::ownsolc, ownlitr
-real, dimension(nilg,icc) :: baresolc
-real, dimension(nilg,icc) :: barelitr, baresoilc
+real, dimension(nilg)       :: barefrac
+real, dimension(nilg,icc)   :: usebmsvg
+real, dimension(nilg,iccp1) :: ownsolc, ownlitr
+real, dimension(nilg,icc)   :: baresolc
+real, dimension(nilg,icc)   :: barelitr, baresoilc
 real, dimension(nilg,iccp1) :: incrlitr, incrsolc
 real, dimension(nilg) :: pvgbioms
 real, dimension(nilg) :: pgavltms
@@ -697,9 +696,9 @@ logical, parameter :: boer  =.false. !< modified form of lv eqns with f missing 
           psocmass(i,j)=soilcmas(i,j)
           pfcancmx(i,j)=fcancmx(i,j)
 
-          colrate(i,j)=0.0         ! colonization rate
-          mortrate(i,j)=0.0        ! mortality rate
-          mrtboclm(i,j)=0.0 ! mortality rate if long-term bioclimatic
+          colrate(i,j) =0.0 ! colonization rate
+          mortrate(i,j)=0.0 ! mortality rate
+          mrtboclm(i,j)=0.0 ! mortality rate if long-term bioclimatic 
 !                           ! conditions become unfavourable
           usenppvg(i,j) =0.0
           chngfrac(i,j) =0.0
@@ -1318,23 +1317,23 @@ do 300 j = k, k+numgrass-1
        if (.not. crop(j)) then
         do 831 i = il1, il2
 
-          biomasvg(i,j)=fcancmx(i,j)* &
-           (gleafmas(i,j)+bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
-          pbiomasvg(i,j)=pfcancmx(i,j)* &
-           (pglfmass(i,j)+pblfmass(i,j)+protmass(i,j)+pstmmass(i,j))
+          biomasvg(i,j) = fcancmx(i,j)* & 
+                          (gleafmas(i,j)+bleafmas(i,j)+stemmass(i,j)+rootmass(i,j)) 
+          pbiomasvg(i,j)= pfcancmx(i,j)* & 
+                          (pglfmass(i,j)+pblfmass(i,j)+protmass(i,j)+pstmmass(i,j)) 
 
 !         part of npp that we will use later for allocation
-          putaside(i,j)=add2allo(i,j)*fcancmx(i,j)
+          putaside(i,j)= add2allo(i,j)*fcancmx(i,j) 
 
           gavgputa(i)  = gavgputa(i) + putaside(i,j)
 
 !         litter added to bare
-          barelitr(i,j)=grsumlit(i)*fcancmx(i,j)
-          ownlitr(i,j)=incrlitr(i,j)
+          barelitr(i,j)= grsumlit(i)*fcancmx(i,j) 
+          ownlitr(i,j) = incrlitr(i,j) 
 
 !         soil c added to bare
-          baresolc(i,j)=grsumsoc(i)*fcancmx(i,j)
-          ownsolc(i,j)=incrsolc(i,j)
+          baresolc(i,j)= grsumsoc(i)*fcancmx(i,j) 
+          ownsolc(i,j) = incrsolc(i,j) 
 
           add2dead(i) = add2dead(i) + barelitr(i,j) + baresolc(i,j)
 

@@ -1,0 +1,4920 @@
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Thu Nov  2 13:27:47 PDT 2017
+=== ztest62889.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest62889.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest62889.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest62889.c
+
+Checking for shared library support...
+=== ztest62889.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest62889.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest62889.so ztest62889.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest62889.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest62889.c
+Checking for size_t... Yes.
+
+
+=== ztest62889.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest62889.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest62889 ztest62889.c
+Checking for strerror... Yes.
+
+=== ztest62889.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking for unistd.h... Yes.
+
+=== ztest62889.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking for stdarg.h... Yes.
+
+=== ztest62889.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest62889.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest62889 ztest62889.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest62889.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest62889.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest62889.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS =
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Fri Nov  3 06:37:10 PDT 2017
+=== ztest25238.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest25238.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest25238.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest25238.c
+
+Checking for shared library support...
+=== ztest25238.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest25238.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest25238.so ztest25238.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest25238.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest25238.c
+Checking for size_t... Yes.
+
+
+=== ztest25238.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest25238.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest25238 ztest25238.c
+Checking for strerror... Yes.
+
+=== ztest25238.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking for unistd.h... Yes.
+
+=== ztest25238.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking for stdarg.h... Yes.
+
+=== ztest25238.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest25238.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest25238 ztest25238.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest25238.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest25238.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest25238.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS =
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Fri Nov  3 06:51:09 PDT 2017
+=== ztest101873.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest101873.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest101873.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest101873.c
+
+Checking for shared library support...
+=== ztest101873.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest101873.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest101873.so ztest101873.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest101873.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest101873.c
+Checking for size_t... Yes.
+
+
+=== ztest101873.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest101873.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest101873 ztest101873.c
+Checking for strerror... Yes.
+
+=== ztest101873.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking for unistd.h... Yes.
+
+=== ztest101873.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking for stdarg.h... Yes.
+
+=== ztest101873.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest101873.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest101873 ztest101873.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest101873.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest101873.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest101873.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS =
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Fri Nov  3 07:04:32 PDT 2017
+=== ztest49691.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest49691.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest49691.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest49691.c
+
+Checking for shared library support...
+=== ztest49691.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest49691.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest49691.so ztest49691.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest49691.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest49691.c
+Checking for size_t... Yes.
+
+
+=== ztest49691.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest49691.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest49691 ztest49691.c
+Checking for strerror... Yes.
+
+=== ztest49691.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking for unistd.h... Yes.
+
+=== ztest49691.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking for stdarg.h... Yes.
+
+=== ztest49691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest49691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest49691 ztest49691.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest49691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest49691.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest49691.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS =
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Tue Nov  7 12:33:25 PST 2017
+=== ztest139331.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest139331.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest139331.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest139331.c
+
+Checking for shared library support...
+=== ztest139331.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest139331.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest139331.so ztest139331.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest139331.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest139331.c
+Checking for size_t... Yes.
+
+
+=== ztest139331.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest139331.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest139331 ztest139331.c
+Checking for strerror... Yes.
+
+=== ztest139331.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking for unistd.h... Yes.
+
+=== ztest139331.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking for stdarg.h... Yes.
+
+=== ztest139331.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest139331.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest139331 ztest139331.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest139331.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest139331.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest139331.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Tue Nov  7 12:36:02 PST 2017
+=== ztest1639.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest1639.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest1639.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest1639.c
+
+Checking for shared library support...
+=== ztest1639.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest1639.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest1639.so ztest1639.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest1639.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest1639.c
+Checking for size_t... Yes.
+
+
+=== ztest1639.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest1639.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest1639 ztest1639.c
+Checking for strerror... Yes.
+
+=== ztest1639.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking for unistd.h... Yes.
+
+=== ztest1639.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking for stdarg.h... Yes.
+
+=== ztest1639.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest1639.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest1639 ztest1639.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest1639.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest1639.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1639.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Tue Nov  7 14:29:36 PST 2017
+=== ztest128009.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest128009.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest128009.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest128009.c
+
+Checking for shared library support...
+=== ztest128009.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest128009.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest128009.so ztest128009.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest128009.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest128009.c
+Checking for size_t... Yes.
+
+
+=== ztest128009.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest128009.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest128009 ztest128009.c
+Checking for strerror... Yes.
+
+=== ztest128009.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking for unistd.h... Yes.
+
+=== ztest128009.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking for stdarg.h... Yes.
+
+=== ztest128009.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest128009.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest128009 ztest128009.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest128009.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest128009.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest128009.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Tue Nov  7 14:53:39 PST 2017
+=== ztest61770.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest61770.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest61770.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest61770.c
+
+Checking for shared library support...
+=== ztest61770.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest61770.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest61770.so ztest61770.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest61770.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest61770.c
+Checking for size_t... Yes.
+
+
+=== ztest61770.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest61770.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest61770 ztest61770.c
+Checking for strerror... Yes.
+
+=== ztest61770.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking for unistd.h... Yes.
+
+=== ztest61770.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking for stdarg.h... Yes.
+
+=== ztest61770.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest61770.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest61770 ztest61770.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest61770.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest61770.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest61770.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Tue Nov  7 15:31:49 PST 2017
+=== ztest17936.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest17936.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest17936.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest17936.c
+
+Checking for shared library support...
+=== ztest17936.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest17936.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest17936.so ztest17936.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest17936.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest17936.c
+Checking for size_t... Yes.
+
+
+=== ztest17936.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest17936.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest17936 ztest17936.c
+Checking for strerror... Yes.
+
+=== ztest17936.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking for unistd.h... Yes.
+
+=== ztest17936.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking for stdarg.h... Yes.
+
+=== ztest17936.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest17936.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest17936 ztest17936.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest17936.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest17936.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest17936.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Thu Nov  9 11:53:45 PST 2017
+=== ztest33691.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest33691.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest33691.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest33691.c
+
+Checking for shared library support...
+=== ztest33691.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest33691.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest33691.so ztest33691.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest33691.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest33691.c
+Checking for size_t... Yes.
+
+
+=== ztest33691.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest33691.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest33691 ztest33691.c
+Checking for strerror... Yes.
+
+=== ztest33691.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking for unistd.h... Yes.
+
+=== ztest33691.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking for stdarg.h... Yes.
+
+=== ztest33691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest33691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest33691 ztest33691.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest33691.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest33691.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest33691.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Thu Nov  9 12:02:31 PST 2017
+=== ztest110046.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest110046.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest110046.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest110046.c
+
+Checking for shared library support...
+=== ztest110046.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest110046.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest110046.so ztest110046.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest110046.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest110046.c
+Checking for size_t... Yes.
+
+
+=== ztest110046.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest110046.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest110046 ztest110046.c
+Checking for strerror... Yes.
+
+=== ztest110046.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking for unistd.h... Yes.
+
+=== ztest110046.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking for stdarg.h... Yes.
+
+=== ztest110046.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest110046.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest110046 ztest110046.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest110046.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest110046.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest110046.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Thu Nov  9 12:06:37 PST 2017
+=== ztest35706.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest35706.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest35706.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest35706.c
+
+Checking for shared library support...
+=== ztest35706.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest35706.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest35706.so ztest35706.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest35706.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest35706.c
+Checking for size_t... Yes.
+
+
+=== ztest35706.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest35706.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest35706 ztest35706.c
+Checking for strerror... Yes.
+
+=== ztest35706.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking for unistd.h... Yes.
+
+=== ztest35706.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking for stdarg.h... Yes.
+
+=== ztest35706.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest35706.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest35706 ztest35706.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest35706.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest35706.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest35706.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/mberkley/aux/local_src/CDO
+Thu Nov  9 12:09:11 PST 2017
+=== ztest74481.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest74481.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest74481.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest74481.c
+
+Checking for shared library support...
+=== ztest74481.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest74481.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest74481.so ztest74481.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest74481.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp ztest74481.c
+Checking for size_t... Yes.
+
+
+=== ztest74481.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest74481.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest74481 ztest74481.c
+Checking for strerror... Yes.
+
+=== ztest74481.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking for unistd.h... Yes.
+
+=== ztest74481.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking for stdarg.h... Yes.
+
+=== ztest74481.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest74481.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest74481 ztest74481.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest74481.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest74481.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest74481.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 10:03:27 PST 2017
+=== ztest3433.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest3433.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest3433.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest3433.c
+
+Checking for shared library support...
+=== ztest3433.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest3433.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest3433.so ztest3433.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest3433.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest3433.c
+Checking for size_t... Yes.
+
+
+=== ztest3433.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest3433.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest3433 ztest3433.c
+Checking for strerror... Yes.
+
+=== ztest3433.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking for unistd.h... Yes.
+
+=== ztest3433.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking for stdarg.h... Yes.
+
+=== ztest3433.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest3433.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest3433 ztest3433.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest3433.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest3433.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3433.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 10:04:36 PST 2017
+=== ztest21203.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest21203.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest21203.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest21203.c
+
+Checking for shared library support...
+=== ztest21203.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest21203.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest21203.so ztest21203.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest21203.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest21203.c
+Checking for size_t... Yes.
+
+
+=== ztest21203.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest21203.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest21203 ztest21203.c
+Checking for strerror... Yes.
+
+=== ztest21203.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking for unistd.h... Yes.
+
+=== ztest21203.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking for stdarg.h... Yes.
+
+=== ztest21203.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest21203.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest21203 ztest21203.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest21203.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest21203.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest21203.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 10:05:58 PST 2017
+=== ztest1558.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest1558.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest1558.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest1558.c
+
+Checking for shared library support...
+=== ztest1558.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest1558.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest1558.so ztest1558.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest1558.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest1558.c
+Checking for size_t... Yes.
+
+
+=== ztest1558.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest1558.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest1558 ztest1558.c
+Checking for strerror... Yes.
+
+=== ztest1558.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking for unistd.h... Yes.
+
+=== ztest1558.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking for stdarg.h... Yes.
+
+=== ztest1558.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest1558.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest1558 ztest1558.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest1558.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest1558.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest1558.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 10:08:19 PST 2017
+=== ztest15428.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest15428.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest15428.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest15428.c
+
+Checking for shared library support...
+=== ztest15428.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest15428.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest15428.so ztest15428.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest15428.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest15428.c
+Checking for size_t... Yes.
+
+
+=== ztest15428.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest15428.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest15428 ztest15428.c
+Checking for strerror... Yes.
+
+=== ztest15428.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking for unistd.h... Yes.
+
+=== ztest15428.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking for stdarg.h... Yes.
+
+=== ztest15428.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest15428.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest15428 ztest15428.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest15428.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest15428.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest15428.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 10:48:20 PST 2017
+=== ztest31569.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest31569.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest31569.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest31569.c
+
+Checking for shared library support...
+=== ztest31569.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest31569.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest31569.so ztest31569.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest31569.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest31569.c
+Checking for size_t... Yes.
+
+
+=== ztest31569.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest31569.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest31569 ztest31569.c
+Checking for strerror... Yes.
+
+=== ztest31569.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking for unistd.h... Yes.
+
+=== ztest31569.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking for stdarg.h... Yes.
+
+=== ztest31569.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest31569.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest31569 ztest31569.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest31569.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest31569.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31569.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:16:31 PST 2017
+=== ztest13516.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest13516.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest13516.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest13516.c
+
+Checking for shared library support...
+=== ztest13516.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest13516.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest13516.so ztest13516.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest13516.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest13516.c
+Checking for size_t... Yes.
+
+
+=== ztest13516.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest13516.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest13516 ztest13516.c
+Checking for strerror... Yes.
+
+=== ztest13516.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking for unistd.h... Yes.
+
+=== ztest13516.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking for stdarg.h... Yes.
+
+=== ztest13516.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest13516.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest13516 ztest13516.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest13516.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest13516.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13516.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:17:03 PST 2017
+=== ztest24512.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest24512.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest24512.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest24512.c
+
+Checking for shared library support...
+=== ztest24512.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest24512.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest24512.so ztest24512.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest24512.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest24512.c
+Checking for size_t... Yes.
+
+
+=== ztest24512.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest24512.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest24512 ztest24512.c
+Checking for strerror... Yes.
+
+=== ztest24512.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking for unistd.h... Yes.
+
+=== ztest24512.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking for stdarg.h... Yes.
+
+=== ztest24512.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest24512.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest24512 ztest24512.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest24512.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest24512.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest24512.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:17:51 PST 2017
+=== ztest3343.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest3343.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest3343.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest3343.c
+
+Checking for shared library support...
+=== ztest3343.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest3343.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest3343.so ztest3343.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest3343.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest3343.c
+Checking for size_t... Yes.
+
+
+=== ztest3343.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest3343.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest3343 ztest3343.c
+Checking for strerror... Yes.
+
+=== ztest3343.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking for unistd.h... Yes.
+
+=== ztest3343.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking for stdarg.h... Yes.
+
+=== ztest3343.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest3343.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest3343 ztest3343.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest3343.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest3343.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest3343.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:18:59 PST 2017
+=== ztest9166.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest9166.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest9166.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest9166.c
+
+Checking for shared library support...
+=== ztest9166.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest9166.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest9166.so ztest9166.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest9166.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest9166.c
+Checking for size_t... Yes.
+
+
+=== ztest9166.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest9166.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest9166 ztest9166.c
+Checking for strerror... Yes.
+
+=== ztest9166.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking for unistd.h... Yes.
+
+=== ztest9166.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking for stdarg.h... Yes.
+
+=== ztest9166.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest9166.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest9166 ztest9166.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest9166.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest9166.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest9166.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:20:22 PST 2017
+=== ztest14856.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest14856.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest14856.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest14856.c
+
+Checking for shared library support...
+=== ztest14856.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest14856.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest14856.so ztest14856.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest14856.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest14856.c
+Checking for size_t... Yes.
+
+
+=== ztest14856.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest14856.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest14856 ztest14856.c
+Checking for strerror... Yes.
+
+=== ztest14856.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking for unistd.h... Yes.
+
+=== ztest14856.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking for stdarg.h... Yes.
+
+=== ztest14856.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest14856.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest14856 ztest14856.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest14856.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest14856.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest14856.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:24:45 PST 2017
+=== ztest20072.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest20072.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest20072.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest20072.c
+
+Checking for shared library support...
+=== ztest20072.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest20072.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest20072.so ztest20072.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest20072.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest20072.c
+Checking for size_t... Yes.
+
+
+=== ztest20072.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest20072.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest20072 ztest20072.c
+Checking for strerror... Yes.
+
+=== ztest20072.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking for unistd.h... Yes.
+
+=== ztest20072.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking for stdarg.h... Yes.
+
+=== ztest20072.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest20072.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest20072 ztest20072.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest20072.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest20072.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest20072.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:27:56 PST 2017
+=== ztest26896.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest26896.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest26896.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest26896.c
+
+Checking for shared library support...
+=== ztest26896.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest26896.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest26896.so ztest26896.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest26896.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest26896.c
+Checking for size_t... Yes.
+
+
+=== ztest26896.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest26896.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest26896 ztest26896.c
+Checking for strerror... Yes.
+
+=== ztest26896.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking for unistd.h... Yes.
+
+=== ztest26896.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking for stdarg.h... Yes.
+
+=== ztest26896.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest26896.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest26896 ztest26896.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest26896.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest26896.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest26896.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:29:01 PST 2017
+=== ztest31361.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest31361.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest31361.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest31361.c
+
+Checking for shared library support...
+=== ztest31361.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest31361.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest31361.so ztest31361.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest31361.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest31361.c
+Checking for size_t... Yes.
+
+
+=== ztest31361.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest31361.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest31361 ztest31361.c
+Checking for strerror... Yes.
+
+=== ztest31361.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking for unistd.h... Yes.
+
+=== ztest31361.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking for stdarg.h... Yes.
+
+=== ztest31361.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest31361.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest31361 ztest31361.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest31361.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest31361.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest31361.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 11:38:07 PST 2017
+=== ztest4031.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest4031.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest4031.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest4031.c
+
+Checking for shared library support...
+=== ztest4031.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest4031.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest4031.so ztest4031.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest4031.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest4031.c
+Checking for size_t... Yes.
+
+
+=== ztest4031.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest4031.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest4031 ztest4031.c
+Checking for strerror... Yes.
+
+=== ztest4031.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking for unistd.h... Yes.
+
+=== ztest4031.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking for stdarg.h... Yes.
+
+=== ztest4031.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest4031.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest4031 ztest4031.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest4031.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest4031.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest4031.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/mberkley/aux/local_src/CDO
+Mon Nov 27 12:02:51 PST 2017
+=== ztest23526.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -c ztest23526.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest23526.c ===
+int foo() { return 0; }
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest23526.c
+
+Checking for shared library support...
+=== ztest23526.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+mpicc.openmpi -w -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC ztest23526.c
+mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -o ztest23526.so ztest23526.o
+Building shared library libz.so.1.2.11 with mpicc.openmpi.
+
+=== ztest23526.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp ztest23526.c
+Checking for size_t... Yes.
+
+
+=== ztest23526.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest23526.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+mpicc.openmpi -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest23526 ztest23526.c
+Checking for strerror... Yes.
+
+=== ztest23526.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking for unistd.h... Yes.
+
+=== ztest23526.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking for stdarg.h... Yes.
+
+=== ztest23526.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest23526.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest23526 ztest23526.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest23526.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest23526.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+mpicc.openmpi -c -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest23526.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = mpicc.openmpi
+CFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = mpicc.openmpi -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/mberkley/aux/local_src/CDO/lib -fPIC
+LDSHARED = mpicc.openmpi -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/mberkley/aux/local_src/CDO/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/mberkley/aux/local_src/CDO
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/home/rjm/Public/NETCDF
+Wed Nov 29 09:43:35 PST 2017
+=== ztest13062.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest13062.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest13062.c ===
+int foo() { return 0; }
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp ztest13062.c
+
+Checking for shared library support...
+=== ztest13062.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/home/rjm/Public/NETCDF/include -fopenmp -fPIC ztest13062.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/home/rjm/Public/NETCDF/include -fopenmp -fPIC -o ztest13062.so ztest13062.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest13062.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp ztest13062.c
+Checking for size_t... Yes.
+
+
+=== ztest13062.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest13062.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest13062 ztest13062.c
+Checking for strerror... Yes.
+
+=== ztest13062.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking for unistd.h... Yes.
+
+=== ztest13062.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking for stdarg.h... Yes.
+
+=== ztest13062.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest13062.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest13062 ztest13062.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest13062.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest13062.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest13062.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/home/rjm/Public/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/home/rjm/Public/NETCDF/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/home/rjm/Public/NETCDF/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /home/rjm/Public/NETCDF
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+
+--------------------
+./configure --prefix=/HOME/raa/CLASSCTEM_netcdf/NETCDF
+Mon Jul 23 10:44:14 PDT 2018
+=== ztest27583.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -c ztest27583.c
+... using gcc
+
+Checking for obsessive-compulsive compiler options...
+=== ztest27583.c ===
+int foo() { return 0; }
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp ztest27583.c
+
+Checking for shared library support...
+=== ztest27583.c ===
+extern int getchar();
+int hello() {return getchar();}
+===
+gcc -w -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -fPIC ztest27583.c
+gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -fPIC -o ztest27583.so ztest27583.o
+Building shared library libz.so.1.2.11 with gcc.
+
+=== ztest27583.c ===
+#include <stdio.h>
+#include <stdlib.h>
+size_t dummy = 0;
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp ztest27583.c
+Checking for size_t... Yes.
+
+
+=== ztest27583.c ===
+#include <sys/types.h>
+off64_t dummy = 0;
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+
+=== ztest27583.c ===
+#include <string.h>
+#include <errno.h>
+int main() { return strlen(strerror(errno)); }
+===
+gcc -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest27583 ztest27583.c
+Checking for strerror... Yes.
+
+=== ztest27583.c ===
+#include <unistd.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking for unistd.h... Yes.
+
+=== ztest27583.c ===
+#include <stdarg.h>
+int main() { return 0; }
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking for stdarg.h... Yes.
+
+=== ztest27583.c ===
+#include <stdio.h>
+#include <stdarg.h>
+#include "zconf.h"
+int main()
+{
+#ifndef STDC
+  choke me
+#endif
+  return 0;
+}
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+
+=== ztest27583.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return 0;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -o ztest27583 ztest27583.c
+Checking for vsnprintf() in stdio.h... Yes.
+
+=== ztest27583.c ===
+#include <stdio.h>
+#include <stdarg.h>
+int mytest(const char *fmt, ...)
+{
+  int n;
+  char buf[20];
+  va_list ap;
+  va_start(ap, fmt);
+  n = vsnprintf(buf, sizeof(buf), fmt, ap);
+  va_end(ap);
+  return n;
+}
+int main()
+{
+  return (mytest("Hello%d\n", 1));
+}
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking for return value of vsnprintf()... Yes.
+
+=== ztest27583.c ===
+#define ZLIB_INTERNAL __attribute__((visibility ("hidden")))
+int ZLIB_INTERNAL foo;
+int main()
+{
+  return 0;
+}
+===
+gcc -c -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 ztest27583.c
+Checking for attribute(visibility) support... Yes.
+
+ALL = static shared all64
+AR = ar
+ARFLAGS = rc
+CC = gcc
+CFLAGS = -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+CPP = gcc -E
+EXE =
+LDCONFIG = ldconfig
+LDFLAGS = -L/HOME/raa/CLASSCTEM_netcdf/NETCDF/lib -fPIC
+LDSHARED = gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+LDSHAREDLIBC = -lc
+OBJC = $(OBJZ) $(OBJG)
+PIC_OBJC = $(PIC_OBJZ) $(PIC_OBJG)
+RANLIB = ranlib
+SFLAGS = -I/HOME/raa/CLASSCTEM_netcdf/NETCDF/include -fopenmp -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+SHAREDLIB = libz.so
+SHAREDLIBM = libz.so.1
+SHAREDLIBV = libz.so.1.2.11
+STATICLIB = libz.a
+TEST = all teststatic testshared test64
+VER = 1.2.11
+Z_U4 =
+SRCDIR =
+exec_prefix = ${prefix}
+includedir = ${prefix}/include
+libdir = ${exec_prefix}/lib
+mandir = ${prefix}/share/man
+prefix = /HOME/raa/CLASSCTEM_netcdf/NETCDF
+sharedlibdir = ${libdir}
+uname = Linux
+--------------------
+
+

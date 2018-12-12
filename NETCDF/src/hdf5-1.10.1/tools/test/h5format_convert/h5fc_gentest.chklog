@@ -1,0 +1,8 @@
+============================
+ h5fc_gentest  Test Log
+============================
+0.03user 0.01system 0:00.04elapsed 97%CPU (0avgtext+0avgdata 7280maxresident)k
+56inputs+664outputs (1major+2359minor)pagefaults 0swaps
+
+Finished testing h5fc_gentest 
+============================

@@ -1,0 +1,8 @@
+============================
+ h5importtest  Test Log
+============================
+0.01user 0.00system 0:00.01elapsed 92%CPU (0avgtext+0avgdata 3464maxresident)k
+40inputs+56outputs (0major+1777minor)pagefaults 0swaps
+
+Finished testing h5importtest 
+============================

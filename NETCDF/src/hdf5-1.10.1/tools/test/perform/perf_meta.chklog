@@ -1,0 +1,23 @@
+============================
+ perf_meta  Test Log
+============================
+		Performance result of metadata for datasets and attributes
+
+1.  Create 8 attributes for each of 16 existing datasets
+	H5Dopen2:		avg=0.000021s;	max=0.000035s;	min=0.000018s
+	H5Dclose:		avg=0.000004s;	max=0.000009s;	min=0.000003s
+	H5A(create & close):	avg=0.000010s;	max=0.000035s;	min=0.000007s
+2.  Create 8 attributes for each of 16 new datasets
+	H5Dcreate2:		avg=0.000025s;	max=0.000035s;	min=0.000021s
+	H5Dclose:		avg=0.000001s;	max=0.000002s;	min=0.000001s
+	H5A(create & close):	avg=0.000007s;	max=0.000013s;	min=0.000005s
+3.  Create 2 attributes for each of 16 existing datasets for 4 times
+	H5Dopen2:		avg=0.000031s;	max=0.000042s;	min=0.000027s
+	H5Dclose:		avg=0.000006s;	max=0.000010s;	min=0.000005s
+	H5A(create & close):	avg=0.000021s;	max=0.000029s;	min=0.000015s
+All metadata performance tests passed.
+0.02user 0.01system 0:00.03elapsed 88%CPU (0avgtext+0avgdata 7752maxresident)k
+96inputs+904outputs (1major+2565minor)pagefaults 0swaps
+
+Finished testing perf_meta 
+============================

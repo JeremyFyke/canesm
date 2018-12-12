@@ -1,0 +1,8 @@
+============================
+ h5diffgentest  Test Log
+============================
+0.22user 0.10system 0:00.32elapsed 99%CPU (0avgtext+0avgdata 138428maxresident)k
+200inputs+5080outputs (1major+72538minor)pagefaults 0swaps
+
+Finished testing h5diffgentest 
+============================

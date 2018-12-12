@@ -1,0 +1,12 @@
+============================
+ mtime  Test Log
+============================
+Testing modification time messages                                     PASSED
+Testing accessing old modification time messages                       PASSED
+Testing accessing new modification time messages                       PASSED
+All modification time tests passed.
+0.00user 0.00system 0:00.02elapsed 73%CPU (0avgtext+0avgdata 6648maxresident)k
+32inputs+8outputs (1major+2249minor)pagefaults 0swaps
+
+Finished testing mtime 
+============================

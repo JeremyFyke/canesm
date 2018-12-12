@@ -1,0 +1,16 @@
+============================
+Fortran API:  tsttable  Test Log
+============================
+Make table                                                               PASSED
+Read/Write field by name                                                 PASSED
+Read/Write field by index                                                PASSED
+Insert field                                                             PASSED
+Delete field                                                             PASSED
+Get table info                                                           PASSED
+Get fields info                                                          PASSED
+Testing H5TBread_table_f and H5TBmake_table_f (F2003)                    PASSED
+0.02user 0.00system 0:00.03elapsed 91%CPU (0avgtext+0avgdata 9872maxresident)k
+80inputs+32outputs (1major+6792minor)pagefaults 0swaps
+
+Finished testing tsttable 
+============================

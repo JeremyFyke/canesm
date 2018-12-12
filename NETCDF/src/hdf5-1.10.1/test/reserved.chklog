@@ -1,0 +1,9 @@
+============================
+ reserved  Test Log
+============================
+ -SKIP-
+0.01user 0.00system 0:00.01elapsed 110%CPU (0avgtext+0avgdata 3440maxresident)k
+16inputs+0outputs (0major+1797minor)pagefaults 0swaps
+
+Finished testing reserved 
+============================

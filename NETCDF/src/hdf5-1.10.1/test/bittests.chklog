@@ -1,0 +1,17 @@
+============================
+ bittests  Test Log
+============================
+Testing bit search operations                                          PASSED
+Testing bit set operations                                             PASSED
+Testing bit clear operations                                           PASSED
+Testing bit copy operations                                            PASSED
+Testing bit shift operations                                           PASSED
+Testing bit increment operations                                       PASSED
+Testing bit decrement operations                                       PASSED
+Testing bit negate operations                                          PASSED
+All bit tests passed.
+0.10user 0.00system 0:00.11elapsed 99%CPU (0avgtext+0avgdata 5280maxresident)k
+24inputs+0outputs (1major+1939minor)pagefaults 0swaps
+
+Finished testing bittests 
+============================

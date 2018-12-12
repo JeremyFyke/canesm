@@ -629,8 +629,8 @@ type class_rotated
 
     ! allocated with nlat,nmos,ignd:
     real, allocatable, dimension(:,:,:) :: TBARACC_M        !<Temperature of soil layers [K] (accumulated for means)
-    real, allocatable, dimension(:,:,:) :: THLQACC_M        !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated for means)
-    real, allocatable, dimension(:,:,:) :: THICACC_M        !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated for means)
+    real, allocatable, dimension(:,:,:) :: THLQACC_M        !<Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated for means)
+    real, allocatable, dimension(:,:,:) :: THICACC_M        !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated for means)
     real, allocatable, dimension(:,:,:) :: tbaraccrow_m     !<Temperature of soil layers [K] (accumulated for CTEM)
 
 
@@ -1673,7 +1673,7 @@ DO I=1,NLTEST
         class_rot%TBARACC_M(I,M,J)=0.
         class_rot%THLQACC_M(I,M,J)=0.
         class_rot%THICACC_M(I,M,J)=0.
-        class_rot%tbaraccrow_m(i,m,j)  = 0.0
+        class_rot%tbaraccrow_m(i,m,j)= 0.0
 
     end do
   end do

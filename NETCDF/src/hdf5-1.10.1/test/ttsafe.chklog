@@ -1,0 +1,20 @@
+============================
+ ttsafe  Test Log
+============================
+Most thread-safety tests skipped because THREADSAFE not enabled
+
+For help use: /HOME/raa/CLASSCTEM_netcdf/NETCDF/src/hdf5-1.10.1/test/.libs/ttsafe -help
+Linked with hdf5 version 1.10 release 1
+Testing  -- library threadsafe status (is_threadsafe) 
+
+
+All tests were successful. 
+
+
+Cleaning Up temp files...
+
+0.01user 0.00system 0:00.01elapsed 88%CPU (0avgtext+0avgdata 5308maxresident)k
+16inputs+0outputs (0major+1933minor)pagefaults 0swaps
+
+Finished testing ttsafe 
+============================

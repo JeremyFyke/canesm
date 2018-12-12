@@ -1,0 +1,61 @@
+============================
+ big  Test Log
+============================
+Testing big file with the SEC2 Driver 
+Testing Extra large dataset write(4GB)                                 PASSED
+#000 0x0000000005800aab                                                PASSED
+#001 0x000000001c1409e8                                                PASSED
+#002 0x0000000025528f76                                                PASSED
+#003 0x00000000384c5816                                                PASSED
+#004 0x000000001952dad6                                                PASSED
+#005 0x0000000010fb1a0a                                                PASSED
+#006 0x00000000275fa3b6                                                PASSED
+#007 0x00000000086397cc                                                PASSED
+#008 0x00000000332d8f91                                                PASSED
+#009 0x000000000ad5d234                                                PASSED
+#010 0x000000002c158487                                                PASSED
+#011 0x00000000272eafa3                                                PASSED
+#012 0x0000000020ba69a6                                                PASSED
+#013 0x0000000006314d7c                                                PASSED
+#014 0x000000000cbf1038                                                PASSED
+#015 0x000000001dbb1926                                                PASSED
+#016 0x000000003f0c3270                                                PASSED
+#017 0x000000001de04272                                                PASSED
+#018 0x000000002686f5f0                                                PASSED
+#019 0x00000000383eb447                                                PASSED
+#020 0x000000002faa8abc                                                PASSED
+#021 0x000000001c1c6928                                                PASSED
+#022 0x00000000210ace60                                                PASSED
+#023 0x00000000220f9205                                                PASSED
+#024 0x000000003d3f3482                                                PASSED
+#025 0x000000000a3bb495                                                PASSED
+#026 0x0000000024cf6c96                                                PASSED
+#027 0x00000000097f4d1e                                                PASSED
+#028 0x000000002fdbd680                                                PASSED
+#029 0x000000000967100c                                                PASSED
+#030 0x0000000039465d22                                                PASSED
+#031 0x000000003a86fd40                                                PASSED
+#032 0x000000003d9e9bc2                                                PASSED
+#033 0x0000000023561b80                                                PASSED
+#034 0x0000000034b8676e                                                PASSED
+#035 0x000000001e549165                                                PASSED
+#036 0x00000000209eed80                                                PASSED
+#037 0x0000000036cc075c                                                PASSED
+#038 0x000000002f74fca4                                                PASSED
+#039 0x000000003bc43fa0                                                PASSED
+#040 0x00000000308d96b6                                                PASSED
+#041 0x0000000007ac9f3d                                                PASSED
+#042 0x000000003bc74f00                                                PASSED
+#043 0x00000000204f2298                                                PASSED
+#044 0x000000000f460554                                                PASSED
+#045 0x0000000029c5c754                                                PASSED
+#046 0x0000000014c96d96                                                PASSED
+#047 0x000000000248956c                                                PASSED
+#048 0x00000000140f7645                                                PASSED
+#049 0x00000000066cdc98                                                PASSED
+Test passed with the SEC2 Driver.
+0.01user 0.01system 0:00.02elapsed 88%CPU (0avgtext+0avgdata 6860maxresident)k
+24inputs+6856outputs (1major+2255minor)pagefaults 0swaps
+
+Finished testing big 
+============================

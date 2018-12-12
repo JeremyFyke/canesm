@@ -173,8 +173,6 @@ c
       real   daylngthmax_sh(ilg)   !<
       real   radl(ilg)             !<latitude in radians 
       real   grksat(ilg,ignd)      !<
-      real   fcancmx(ilg,icc)      !<input: max. fractional coverage of ctem's 9 pfts, but this can be
-c                                  !<modified by land-use change, and competition between pfts
       real   avwiltsm(ilg,icc), 
      1       afieldsm(ilg,icc)
 c
@@ -188,9 +186,9 @@ c
       real  wtstatus(ilg,icc) !<output: soil water status (0 dry -> 1 wet)
       real  ltstatus(ilg,icc) !<output: light status
       real  nstatus(ilg,icc)
-      real  wnstatus(ilg,icc),              denom,   mnstrtms(ilg,icc),
-     1                   diff,              term1,               term2,
-     2         aleaf(ilg,icc),     astem(ilg,icc),      aroot(ilg,icc),
+      real  wnstatus(ilg,icc), denom,          mnstrtms(ilg,icc),
+     1      diff,              term1,          term2,
+     2      aleaf(ilg,icc),    astem(ilg,icc), aroot(ilg,icc),
      3      tot_rmat_ctem(ilg,icc)
 c
 c
@@ -202,28 +200,28 @@ c     initialize required arrays to 0
 c
       do 140 j = 1,icc
         do 150 i = il1, il2
-          afrleaf(i,j)=0.0    !<allocation fraction for leaves
-          afrstem(i,j)=0.0    !<allocation fraction for stem
-          afrroot(i,j)=0.0    !<allocation fraction for root
+          afrleaf(i,j)= 0.0    !<allocation fraction for leaves
+          afrstem(i,j)= 0.0    !<allocation fraction for stem
+          afrroot(i,j)= 0.0    !<allocation fraction for root
 c
-            aleaf(i,j)=0.0    !<temporary variable
-            astem(i,j)=0.0    !<temporary variable
-            aroot(i,j)=0.0    !<temporary variable
-                              !<averaged over the root zone
-          avTHLW(i,j)=0.0   !<wilting point soil moisture
-          aTHFC(i,j)=0.0   !<field capacity soil moisture
-          avthliq(i,j)=0.0    !<liquid soil moisture content
+          aleaf(i,j)  = 0.0    !<temporary variable
+          astem(i,j)  = 0.0    !<temporary variable
+          aroot(i,j)  = 0.0    !<temporary variable
+                               !<averaged over the root zone
+          avTHLW(i,j) = 0.0    !<wilting point soil moisture
+          aTHFC(i,j)  = 0.0    !<field capacity soil moisture
+          avthliq(i,j)= 0.0    !<liquid soil moisture content
           tot_rmat_ctem(i,j)= 0.0 !<temp var.
 c
-          wtstatus(i,j)=0.0   !<water status
-          ltstatus(i,j)=0.0   !<light status
-           nstatus(i,j)=0.0   !<nitrogen status, if and when we
-c                             !<will have n cycle in the model
-          wnstatus(i,j)=0.0   !<min. of water & n status
+          wtstatus(i,j)= 0.0   !<water status
+          ltstatus(i,j)= 0.0   !<light status
+          nstatus(i,j) = 0.0   !<nitrogen status, if and when we
+c                              !<will have n cycle in the model
+          wnstatus(i,j)= 0.0   !<min. of water & n status
 c
-          mnstrtms(i,j)=0.0   !<min. (stem+root) biomass needed to
-c                             !<support leaves
-150     continue
+          mnstrtms(i,j)= 0.0   !<min. (stem+root) biomass needed to
+c                              !<support leaves
+150     continue                  
 140   continue
 c
 c     initialization ends
@@ -377,8 +375,7 @@ c     ------------------------------------------------------------------
 440     continue
 430   continue
 !>
-!!the allocation fractions calculated above are overridden by two
-!!rules.
+!!the allocation fractions calculated above are overridden by two rules. 
 !!
 !!rule 1 which states that at the time of leaf onset which corresponds
 !!to leaf status equal to 1, more c is allocated to leaves so
@@ -413,12 +410,12 @@ c
               term1 = 0.0
               term2 = 0.0
             endif
-            astem(i,m) = afrstem(i,m) + diff*term1
-            aroot(i,m) = afrroot(i,m) + diff*term2
-            afrleaf(i,m)=aleaf(i,m)
-            afrstem(i,m)=max(0.0,astem(i,m))
-            afrroot(i,m)=max(0.0,aroot(i,m))
-          else if(lfstatus(i,m).eq.3)then
+            astem(i,m)  = afrstem(i,m) + diff*term1
+            aroot(i,m)  = afrroot(i,m) + diff*term2
+            afrleaf(i,m)= aleaf(i,m)
+            afrstem(i,m)= max(0.0,astem(i,m))
+            afrroot(i,m)= max(0.0,aroot(i,m))
+          else if(lfstatus(i,m).eq.3)then !fall/harvest
             aleaf(i,m)=0.0
             diff  = afrleaf(i,m)-aleaf(i,m)
             if((afrstem(i,m)+afrroot(i,m)).gt.abszero)then
@@ -457,7 +454,7 @@ c         find min. stem+root biomass needed to support the green leaf
 c         biomass.
           mnstrtms(i,j)=eta(n)*(gleafmas(i,j)**kappa(n))
 c
-          if( (stemmass(i,j)+rootmass(i,j)).lt.mnstrtms(i,j)) then
+          if( (stemmass_s(i,j)+rootmass_s(i,j)).lt.mnstrtms(i,j)) then   
             if( (afrstem(i,j)+afrroot(i,j)).gt.abszero ) then
               aleaf(i,j)=min(0.05,afrleaf(i,j))
               diff  = afrleaf(i,j)-aleaf(i,j)
@@ -595,8 +592,8 @@ c            aroot(i,j) = afrroot(i,j)
           if( (afrleaf(i,j).lt.0.0).or.(afrstem(i,j).lt.0.0).or.
      &        (afrroot(i,j).lt.0.0))then
            write(6,2200) i,j
-2200       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions
-     & negative')
+2200       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions 
+     &              negative') 
            write(6,2100)afrleaf(i,j),afrstem(i,j),afrroot(i,j)
 2100       format(' aleaf = ',f12.9,' astem = ',f12.9,' aroot = ',f12.9)
            call xit('allocate',-3)

@@ -392,25 +392,25 @@ real, dimension(ilg,iccp1), intent(out) :: hetrsveg     !<
 real, dimension(ilg,iccp1), intent(out) :: humtrsvg     !<
 real, dimension(ilg,icc), intent(out) :: autoresveg     !<
 real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
-real, dimension(ilg,icc), intent(out) :: roottemp       !<root temperature, k
-real, dimension(ilg,icc), intent(out) :: emit_co2       !<carbon dioxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_co        !<carbon monoxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_ch4       !<methane emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nmhc      !<non-methane hydrocarbons emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_h2        !<hydrogen gas emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_nox       !<nitrogen oxides emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_n2o       !<nitrous oxide emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_pm25      !<particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tpm       !<total particulate matter emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_tc        !<total carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_oc        !<organic carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: emit_bc        !<black carbon emitted from biomass burning in g of compound
-real, dimension(ilg,icc), intent(out) :: bterm_veg      !<biomass term for fire probabilty calc
-real, dimension(ilg), intent(out) :: lterm              !<lightning term for fire probabilty calc
-real, dimension(ilg,icc), intent(out) :: mterm_veg      !<moisture term for fire probabilty calc
-real, dimension(ilg), intent(out) :: ch4WetSpec            !<
-real, dimension(ilg), intent(out) :: wetfdyn            !<
-real, dimension(ilg), intent(out) :: ch4WetDyn            !<
+real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
+real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
+real, dimension(ilg),     intent(out) :: lterm          !< lightning term for fire probabilty calc
+real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
+real, dimension(ilg),     intent(out) :: ch4WetSpec     !<
+real, dimension(ilg),     intent(out) :: wetfdyn        !<
+real, dimension(ilg),     intent(out) :: ch4WetDyn      !<
 real, dimension(ilg,icc), intent(out) :: cc             !<
 real, dimension(ilg,icc), intent(out) :: mm             !<
 real, dimension(ilg,icc), intent(out) :: lambda         !<
@@ -641,8 +641,6 @@ real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
 
 
 !write(*,*)'iday =',iday,'-----------------------'
-!write(*,*)'pfancmx =',(pfcancmx(1,J),J=1,icc)
-!write(*,*)'nfancmx =',(nfcancmx(1,J),J=1,icc)
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
@@ -1440,10 +1438,10 @@ do 470 j = 1,icc
 !     ------------------------------------------------------------------
 
 !>Find CH4 wetland area (if not prescribed) and emissions:
-    call  wetland_methane (hetrores, il1, il2, ta, wetfrac,&
-     &                     thliqg, currlat,&  !FLAG consider making this thliqc? JM Aug 2016.
-     &                     sand,  slopefrac, &
-     &                  ch4WetSpec,    wetfdyn, ch4WetDyn)
+    call  wetland_methane (hetrores,   il1,il2,   ta, wetfrac,&
+     &                     thliqg,     currlat,               & !FLAG consider making this thliqc? JM Aug 2016.
+     &                     sand,       slopefrac,             &
+     &                     ch4WetSpec, wetfdyn,   ch4WetDyn)
 
 !> Calculate the methane that is oxidized by the soil sink
     call soil_ch4uptake(il1,il2,tbar,thpor,bi,thliqg, &

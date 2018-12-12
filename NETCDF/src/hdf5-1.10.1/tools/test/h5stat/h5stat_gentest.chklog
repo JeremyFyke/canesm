@@ -1,0 +1,8 @@
+============================
+ h5stat_gentest  Test Log
+============================
+0.95user 0.03system 0:00.99elapsed 99%CPU (0avgtext+0avgdata 22992maxresident)k
+48inputs+12472outputs (0major+6369minor)pagefaults 0swaps
+
+Finished testing h5stat_gentest 
+============================
