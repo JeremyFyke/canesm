@@ -63,10 +63,10 @@ on hare or brooks.
     `setup-canesm` will extract the script `save_restart_files_XXX`, which you can execute to save the default restarts (or modify as appropriate to save 
     restarts from another run on disk for use in the current run).
 
-        save_restart_files_XXX
+        save_restart_files_XXX XXX_2652m01_2656m12_job
 
     The save_restart_file script contains a hacker job to reset the count value in the restart file to correspond to model year.
-    Alternatively, use the `tapeload_rs` script to load restart files for a given runid/year off tape. <br><br>
+    Alternatively, use the `tapeload_rs` script to load restart files for a given runid/year off tape. The jobstring is provided as an argument. <br><br>
 
 
 5. **Submit the job.**
