@@ -2180,7 +2180,7 @@ endif
 
 
 !if (iday.eq.365) then
-! write(*,*) iyear, ndeposit(:)
+! write(*,*)'in ctem, after n_processes:', iyear, ndeposit(:)
 !endif
 
 !================================================================================

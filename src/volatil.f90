@@ -79,7 +79,8 @@ do 100 j= 1, iccp1
       
       if (ra(i)+rb(i).gt.0.0) then
          nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
-         nvolveg(i,j) = max(nvolveg(i,j),0.)
+!         nvolveg(i,j) = max(nvolveg(i,j),0.)
+         nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j)) !prevents negative flux and negative nh4 pool
       else
          nvolveg(i,j) = 0.0
       endif
@@ -87,7 +88,6 @@ do 100 j= 1, iccp1
       !-----Updating ammonium pool
       nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
       nh4_mass(i,j)   = nh4_mass(i,j) - nvolveg(i,j)
-      
 !     write(*,*)'nvolveg, nh4mass, %nvolveg/nh4mass= ',nvolveg(i,j),nh4_mass(i,j),100.*nvolveg(i,j)/nh4_mass(i,j)
 
       if (nh4_mass(i,j) .lt. 0.0) then

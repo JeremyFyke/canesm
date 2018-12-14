@@ -212,7 +212,7 @@ do 290 j= 1, iccp1
 
       nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
       nh4_mass(i,j) = nh4_mass(i,j) + bnfveg(i,j)
-
+      
       if (nh4_mass(i,j) .lt. 0.0) then
           write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
           write(*,*)'nh4_mass = ',nh4_mass(i,j)

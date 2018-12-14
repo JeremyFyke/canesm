@@ -1367,6 +1367,7 @@ contains
                  !We read in the whole DEP times series and store it.
                  allocate(DEPFromFile(lengthOfFile))
                  DEPFromFile = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+                 if (DEPFromFile(1).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               else
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(DEPTime),real(fixedYearDEP))
@@ -1374,6 +1375,7 @@ contains
                  ! We read in only the suggested year 
                  i = 1 ! offline nlat is always 1 so just set
                  ndepositrow(:,i) = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,arrindex], count = [1,1,1])
+                 if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               endif
            endif ! for depositionon
 

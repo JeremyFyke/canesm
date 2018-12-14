@@ -200,7 +200,7 @@ do 120 i = il1, il2
 !            endif !for fcancmx
 
          appl_fert_g(i)= appl_fert_g(i) + appl_fert(i,j)*fcancmx(i,j)        !grid avg. daily applied fertilizer
-               
+
          !---Deposition
 
              nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.

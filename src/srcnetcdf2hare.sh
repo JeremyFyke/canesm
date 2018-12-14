@@ -5,8 +5,8 @@
 # DON'T transfer the joboption file.
 
 
-#scp *.f* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
-#scp *.F* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
+scp *.f* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
+scp *.F* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
 
 
 
@@ -14,10 +14,10 @@
 
 
 
-scp /HOME/raa/CLASSCTEM_netcdf_runs/initializationfiles/rsFile_nsc_plus_n_GLOBAL_in_11_Dec_2018.nc raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
-scp /HOME/raa/CLASSCTEM_netcdf_runs/initializationfiles/rsFile_nsc_plus_n_GLOBAL_out_11_Dec_2018.nc raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
-ssh raa001@sci-eccc-in.science.gc.ca 'cd CLASSCTEM_netcdf ; scp *.nc hare:/space/hall1/work/eccc/crd/ccrn/users/raa001/outputs'
-ssh raa001@sci-eccc-in.science.gc.ca 'cd CLASSCTEM_netcdf; rm *.nc'
+#scp /HOME/raa/CLASSCTEM_netcdf_runs/initializationfiles/rsFile_nsc_plus_n_GLOBAL_in_12_Dec_2018.nc raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
+#scp /HOME/raa/CLASSCTEM_netcdf_runs/initializationfiles/rsFile_nsc_plus_n_GLOBAL_out_12_Dec_2018.nc raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
+#ssh raa001@sci-eccc-in.science.gc.ca 'cd CLASSCTEM_netcdf ; scp *.nc hare:/space/hall1/work/eccc/crd/ccrn/users/raa001/outputs'
+#ssh raa001@sci-eccc-in.science.gc.ca 'cd CLASSCTEM_netcdf; rm *.nc'
 
 
 

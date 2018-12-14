@@ -3097,6 +3097,8 @@ contains
 
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
+
+                    
                     call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,       &
                         &       1,nml,         iday,        iyear,       radjgat,       &
                         &       tcanoaccgat_t, tcansacc_t,  tbarcacc_t,  tbarcsacc_t,   &
