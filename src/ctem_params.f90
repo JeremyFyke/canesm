@@ -181,7 +181,7 @@ real, parameter :: mu_no_denit = 0.15      !<coeff. for NO loss through denitrif
 real, parameter :: mu_n2o_denit= 0.05      !<coeff. for N2O loss through denitrification
 real, parameter :: denitswthrsh= 0.6       !<soil wetness onset threshold for denitrification
 real, parameter :: ntolerance  = 1.E-4     !<our tolerance for balancing N budget in g N/m2
-real, parameter :: nleach_coeff= 0.1       !<coeff. for nitrogen leaching
+real, parameter :: nleach_coeff= 1.E2      !<coeff. for nitrogen leaching
 
 
 ! disturbance parameters: ------------
