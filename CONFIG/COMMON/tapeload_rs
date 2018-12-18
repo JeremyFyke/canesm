@@ -1,8 +1,21 @@
 #!/bin/sh
-# load files from tape and save them for a new runid / year
 set -e
+#
+# load files from tape and save them for a new runid / year
+#
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+# config file
+canesm_cfg_file=canesm.cfg
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-. canesm.cfg
+# Source the config file
+. ${canesm_cfg_file}
+
+runid_in=rc3-pictrl   # Source runid, with data on tape, to be used as rs
+date_in=5001_m12            # Source run date     
+
+runid_out=mtest-029         # Runid of you run  
+date_out=4499_m12           # your run restart date
 
 MODEL_JOB=$1
 
@@ -18,12 +31,6 @@ fi
 strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
 [ $? -ne 0 ] && exit 1 
 
-runid_in=rc3-pictrl   # Source runid, with data on tape, to be used as rs
-date_in=5001_m12            # Source run date     
-
-runid_out=mtest-029         # Runid of you run  
-date_out=4499_m12           # your run restart date
-
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
 
@@ -31,17 +38,21 @@ year_out=`echo $date_out | cut -f1 -d'_'`
 curdir=`pwd`
 tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
-echo "moving to $tmpdir"
 cd $tmpdir
 
 # set a trap to remove $tmpdir on exit
 trap "cleanup" 0 1 2 3 6 15
 cleanup()
 {
+  exit_status=$?
+  echo exit_status=$exit_status
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
-  exit 1
+  if [ $exit_status -ne 0 ] ; then
+    echo "*** ERROR in the tapeload_rs script!!! ***"
+  fi
+  exit $exit_status
 }
 
 # extract PARM/PARC from model job
@@ -91,8 +102,5 @@ save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} mc_${runid_out}_${date_out}_phys_parm
 
-release *
-
 cd $curdir
-rm -rf $tmpdir
 
