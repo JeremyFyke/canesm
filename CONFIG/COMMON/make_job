@@ -50,7 +50,7 @@ if [[ ${#stop_list[@]} -gt 2 ]]; then
   [ -n  "${stop_list[2]}" ] && printf -v d2 "d%2.2d" ${stop_list[2]}  && date2+="$d2"
 fi
 range="${date1}_${date2}"
-fout="${runid}_${range}_job"
+fout="${runid}_${range}_${TRUEHOST}_job"
 
 # Create the job
 stamp=`date "+%j%H%M%S"$$`

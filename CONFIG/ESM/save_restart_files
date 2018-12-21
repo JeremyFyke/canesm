@@ -78,6 +78,12 @@ cleanup()
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
+  if [ $exit_status -ne 0 ] ; then
+    echo "*** ERROR in the save_restart_files script!!! ***"
+    echo "Please verify input restart files are accessible:"
+    echo "CanAM: mc_${runid_in_a}_${date_in_a}"
+    echo "CanCPL/CanNEMO: mc_${runid_in_c}_${date_in_c}"
+  fi
   exit $exit_status
 }
 
