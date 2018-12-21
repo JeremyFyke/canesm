@@ -328,6 +328,7 @@ cat >> $jobdefs << end_jobdefs
   nemoval_pltyml=$nemoval_pltyml
 
   # Time series related variables
+  nemo_timeseries=$nemo_timeseries
   diag_uxxx=d$ch2
 
   diag2ts_prefix_list=$diag2ts_prefix_list
