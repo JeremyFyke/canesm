@@ -10,6 +10,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-pool-jobstring canesm.cfg make_pool_job_${runid}
+[ $? -ne 0 ] && exit 1
+
 # derive year_start and month_start
 start_list=(${start_time//:/ })
 start_year=${start_list[0]:-1}
