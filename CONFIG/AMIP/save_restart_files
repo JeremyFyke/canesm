@@ -128,5 +128,8 @@ release x
 cp -p $curdir/PHYS_PARM_${runid_out} .
 save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
 
+cp -p $curdir/INLINE_DIAG_NL_${runid_out} .
+save INLINE_DIAG_NL_${runid_out} ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
+
 cd $curdir
 
