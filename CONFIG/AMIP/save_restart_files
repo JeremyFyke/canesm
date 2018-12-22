@@ -17,6 +17,10 @@ date_in_a=2002_m12		# input run restart date for AGCM
 runid_in_c=canesm-5.0.rc3	# this is a well established ESM run
 date_in_c=5000_m12		# input run restart date for coupler and NEMO
 
+# optional local database to access files from another run on the same machine:
+# edit user name of the input runid.
+#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/cpd103/$runid_in_a/datapath_local.db
+
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_time[0]:-1}
@@ -49,6 +53,10 @@ strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
 [ $? -ne 0 ] && exit 1
 
 DATAPATH_DB1=$DATAPATH_DB
+# append optional local database from another run
+if [ -n "$DATAPATH_DB_OPT" ] ; then
+  DATAPATH_DB1="$DATAPATH_DB1:$DATAPATH_DB_OPT"
+fi
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
 echo $DATAPATH_DB1
