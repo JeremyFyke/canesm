@@ -32,7 +32,7 @@ canesm_cfg_file=canesm.cfg
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid compile canesm.cfg compile_${runid}
+strict_check $flgs $runid compile canesm.cfg compile_${runid} cppdefs_*
 [ $? -ne 0 ] && exit 1
 
 # Determine float1 value
