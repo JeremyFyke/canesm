@@ -12,7 +12,8 @@ subroutine n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, 
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,  &
-                       nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit, &
+                       nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg, &
+                       no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,  &
                        n2o_nitdenitveg, n2_denit, n2_denitveg)
 !-------------------- outputs above this line 
 !
@@ -66,7 +67,7 @@ real,dimension(ilg),intent(in)         :: nfertil     !<nitrogen fertilizer \f$(
 real,dimension(ilg),intent(in)         :: ndeposit    !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 real,dimension(ilg)                    :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real,dimension(ilg)                    :: USTARBS_GA  !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
-real, dimension(ilg)                   :: ROFB        !<Base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
+real, dimension(ilg)                   :: ROFB        !<Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
 integer,dimension(icc),intent(in)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real,dimension(ilg,ignd),intent(in)    :: delzw       !<thicknesses of the soil layers
 
@@ -82,8 +83,16 @@ real,dimension(ilg),intent(out)        :: nh4_mass_g     !<grid average NH4 pool
 real,dimension(ilg),intent(out)        :: no3_mass_g     !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1),intent(out)  :: nitrifveg      !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg),intent(out)        :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: no_denit       !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_denitveg    !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
 real,dimension(ilg),intent(out)        :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: n2o_denit      !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_denitveg   !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss from denitrification (\f$g N/m^2 day\f$)
@@ -100,15 +109,11 @@ real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen le
 real,dimension(ilg)       :: pnh4_mass_g    !<previous grid average NH4 pool coming into n_processes (\f$g N/m^2\f$)
 real,dimension(ilg)       :: pno3_mass_g    !<previous grid average NO3 pool coming into n_processes (\f$g N/m^2\f$)
 real,dimension(ilg)       :: barefrac       !<bare fraction of each grid cell
-real,dimension(ilg)       :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: solctempavg    !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
 real,dimension(ilg,iccp1) :: pno3_mass      !<previous nitrate pool before being updated (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: pnh4_mass      !<previous ammonium pool before being updated (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: denitveg       !<total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg)       :: denit          !<grid avg. total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: appl_fert      !<applied nitrogen fertilizer \f$(g N /m^2 cropland day\f$
 real,dimension(ilg)       :: appl_fert_g    !<grid avg. applied nitrogen fertilizer \f$(g N /m^2 day\f$
 
@@ -229,9 +234,10 @@ do 120 i = il1, il2
 
 !--- Denitrification
      
-     call denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg, &
-                     no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_nitdenit,         &
-                     no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg,  n2_denit, n2_denitveg, &
+     call denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg,  &
+                     no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_denit, no_denitveg,&
+                     n2o_denit, n2o_denitveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit,     &
+                     n2o_nitdenitveg,  n2_denit, n2_denitveg, &
                      denitveg, denit)
 
 !--- Leaching

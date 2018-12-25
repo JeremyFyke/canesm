@@ -78,8 +78,10 @@
      &                    THFC,     THLW,        thliq,    thice,       &
      &                    nppmoss,  armoss,      peatdep,  bnf,         &
      &                    bnf_anthrop, bnf_natural, bnfveg, nh4_mass,   &
-     &                    no3_mass, nitrif, nitrifveg, no_nitdenit,     &
-     &                    no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg,&
+     &                    no3_mass, nitrif, nitrifveg,no_nit, no_nitveg,&
+     &                    no_denit, no_denitveg, no_nitdenit,           &
+     &                    no_nitdenitveg, n2o_nit, n2o_nitveg,n2o_denit,&
+     &                    n2o_denitveg, n2o_nitdenit, n2o_nitdenitveg,  &
      &                    n2_denit, n2_denitveg, nvol, nvolveg, nleach, &
      &                    nleachveg)
 
@@ -234,7 +236,7 @@ real, dimension(ilg,ignd), intent(in) :: THFC           !<
 real, dimension(ilg,ignd), intent(in) :: THLW           !<
 real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$ 
-real, dimension(ilg), intent(in)      :: ROFB           !<Base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
+real, dimension(ilg), intent(in)      :: ROFB           !<Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
 !
 !--------------- updates
 !
@@ -442,8 +444,16 @@ real, dimension(ilg),intent(out)       :: bnf            !<grid avg. biological 
 real, dimension(ilg,iccp1),intent(out) :: bnfveg         !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
 real, dimension(ilg,iccp1),intent(out) :: nitrifveg      !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real, dimension(ilg),intent(out)       :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: no_denit       !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: no_denitveg    !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
 real, dimension(ilg),intent(out)       :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg),intent(out)        :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: n2o_denit      !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(out)  :: n2o_denitveg   !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground 
 real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
@@ -2169,12 +2179,13 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, &
-                    daylngth, lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB,&
-                    CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop,    &
-                    bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g,      &
-                    nvol, nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nitdenit,     &
-                    no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit, n2_denitveg)
+   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj,   &
+                    daylngth, lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB,  &
+                    CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop,      &
+                    bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g,        &
+                    nvol, nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nit, no_nitveg, &
+                    no_denit, no_denitveg, no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg,&
+                    n2o_denit, n2o_denitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit, n2_denitveg)
    
 endif
 

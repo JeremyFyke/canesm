@@ -208,7 +208,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:) :: FSNOGAT   !<Diagnosed fractional snow coverage [ ]
     real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m day^{-1} ]\f$)
     real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
+    real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
     real, pointer, dimension(:) :: TCANO     !<
     real, pointer, dimension(:) :: TCANS     !<
     real, pointer, dimension(:) :: TAGAT     !<Air temperature at reference height [K]
@@ -273,7 +273,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:,:)  :: rmlcgvga_t
     real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
     real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m day^{-1} ]\f$
-    real, pointer, dimension(:)    :: ROFBacc_t       !< daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
+    real, pointer, dimension(:)    :: ROFBacc_t       !< daily avg. base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
     integer, pointer, dimension(:) :: ipeatlandgat
 
 

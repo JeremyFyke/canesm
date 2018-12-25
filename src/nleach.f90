@@ -32,7 +32,7 @@ implicit none
 integer,intent(in)      :: il1     !<il1=1
 integer,intent(in)      :: il2     !<il2=ilg (no. of grid cells in latitude circle)
 real,dimension(ilg,icc) :: fcancmx !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg)     :: ROFB    !<base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
+real,dimension(ilg)     :: ROFB    !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
 
 !----- outputs/variables updated
 real,dimension(ilg,iccp1),intent(inout) :: no3_mass  !<nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -61,7 +61,7 @@ do 110 j= 1, iccp1
 do 130 j= 1, iccp1
    do 140 i = il1, il2
       
-      nleachveg(i,j) = nleach_coeff*ROFB(i)*no3_mass(i,j)
+      nleachveg(i,j) = nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
       nleachveg(i,j) = max(nleachveg(i,j),0.)
 
       !-----Updating nitrate pool

@@ -27,10 +27,11 @@
 
 
 subroutine denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg, &
-                      no_nit, no_nitveg, n2o_nit, n2o_nitveg, &
+                      no_nit, no_nitveg, n2o_nit, n2o_nitveg,                                &
                  !--- input variables above this line
-                      no3_mass,        &
-                 !--- variables updated above this line 
+                      no3_mass,                                                              &
+                 !--- variables updated above this line
+                      no_denit, no_denitveg, n2o_denit, n2o_denitveg,                        &     
                       no_nitdenit, no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit,  &
                       n2_denitveg, denitveg, denit)
                  !--- output variables above this line
@@ -72,6 +73,10 @@ real,intent(out),dimension(ilg)       :: n2o_nitdenit    !<grid avg. total N2O l
 real,intent(out),dimension(ilg,iccp1) :: n2o_nitdenitveg !<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,intent(out),dimension(ilg,iccp1) :: denitveg        !<denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground 
 real,intent(out),dimension(ilg)       :: denit           !<grid avg. denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: no_denit        !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,iccp1) :: no_denitveg     !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
+real,intent(out),dimension(ilg)       :: n2o_denit       !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg    !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
 
 
 !----- variables updated
@@ -83,13 +88,9 @@ integer,dimension(ignd)   :: ntsl         !<number of upper soil layers to be av
 real,dimension(ilg,iccp1) :: fdenit_t     !<function of avg. (over the soil layers above nitdenitdpth) soil temperature: fdenit(T)=Q10**((T-22.5)/10)
 real,dimension(ilg)       :: fdenit_sw    !<function of avg. (over the soil layers above nitdenitdpth) soil water content
 real,dimension(ilg)       :: barefrac     !<bare fraction of each grid cell
-real,dimension(ilg,iccp1) :: no_denitveg  !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: n2o_denitveg !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: solctempavg  !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
 real,dimension(ilg,ignd)  :: soilw        !<soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
 real,dimension(ilg)       :: soilwavg     !<soilw averaged over soil layers above nitdenitdpth
-real,dimension(ilg)       :: no_denit     !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: n2o_denit    !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: no3_mass_in  !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
 
 !-----
