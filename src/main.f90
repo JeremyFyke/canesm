@@ -746,6 +746,7 @@ contains
                                 !<we use the PFT distribution found in the initialization file. Any other year
                                 !<we search for that year in the LUCFile
         integer, pointer :: fixedYearFER !<Set the year to use for fertilizer if fertilizeron is false.
+        integer, pointer :: fixedYearDEP !<Set the year to use for deposition if depositionon is false.
         integer, pointer :: fixedYearOBSWETF !< set the year to use for observed wetland fraction if transientOBSWETF is false.
 
         integer, pointer :: idisp    !< if idisp=0, vegetation displacement heights are ignored,
@@ -842,12 +843,14 @@ contains
         logical, pointer :: start_bare
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
+        logical, pointer :: depositionon
         logical, pointer :: transientCO2
         logical, pointer :: transientCH4
         logical, pointer :: transientPOPD
         logical, pointer :: transientLGHT
         logical, pointer :: transientOBSWETF
         logical, pointer :: transientFER
+        logical, pointer :: transientDEP
         logical, pointer :: inibioclim
         logical, pointer :: leap
         logical, pointer :: domonthoutput
@@ -1959,12 +1962,15 @@ contains
         lnduseon          => c_switch%lnduseon
         fertilizeron      => c_switch%fertilizeron
         transientFER      => c_switch%transientFER
+        depositionon      => c_switch%depositionon
+        transientDEP      => c_switch%transientDEP
         transientCO2      => c_switch%transientCO2
         transientCH4      => c_switch%transientCH4
         transientPOPD     => c_switch%transientPOPD
         transientLGHT     => c_switch%transientLGHT
         fixedYearLUC      => c_switch%fixedYearLUC
         fixedYearFER      => c_switch%fixedYearFER
+        fixedYearDEP      => c_switch%fixedYearDEP
         transientOBSWETF  => c_switch%transientOBSWETF
         fixedYearOBSWETF  => c_switch%fixedYearOBSWETF
         inibioclim        => c_switch%inibioclim
@@ -2589,7 +2595,8 @@ contains
             call initializeLandCover
 
             if (Ncycle_on) then  !> Read in the inputs for a run with Nitrogen cycle component turned on
-               if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput('NCYCLE',longitude,latitude) ! Fertilizer
+               if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput('FER',longitude,latitude) ! Fertilizer
+               if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput('DEP',longitude,latitude) ! Deposition
             endif
 
         end if
@@ -2755,8 +2762,10 @@ contains
                              ! the same as this years.
                             nfcancmxrow=pfcancmxrow
                         end if
-                        if (Ncycle_on) call updateInput('NCYCLE',iyear)
-
+                        if (Ncycle_on) then 
+                           if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
+                           if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
+                        endif
                         ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
                         pddrow=0
 

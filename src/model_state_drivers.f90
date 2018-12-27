@@ -1319,9 +1319,9 @@ contains
 
             end if
 
-        case ('NCYCLE') ! Nitrogen Cycle
+        case ('FER') ! Nitrogen Fertilizer
  
-           if (fertilizeron) then  ! Fertilizer 
+           if (fertilizeron) then 
               lengthOfFile = ncGetDimLen(ferid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(FERTime(lengthOfFile))
@@ -1348,8 +1348,10 @@ contains
                  nfertilrow(:,i) = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,arrindex], count = [1,1,1]) 
               endif 
            deallocate(fileTime)
-           endif ! for fertilizeron
+           endif
 
+        case ('DEP') ! Nitrogen Deposition 
+           
            if (depositionon) then  ! Deposition
               lengthOfFile = ncGetDimLen(depid, 'time')
               allocate(fileTime(lengthOfFile))
@@ -1377,8 +1379,7 @@ contains
                  ndepositrow(:,i) = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,arrindex], count = [1,1,1])
                  if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               endif
-           endif ! for depositionon
-
+           endif
 
         case ('OBSWETF') ! Observed wetland fractions
 
@@ -1555,15 +1556,18 @@ contains
               nfcancmxrow(i,m,:) = LUCFromFile(:,arrindex)
             end if
 
-        case ('NCYCLE') ! Nitrogen Cycle
+        case ('FER') ! Nitrogen Fertilizer
 
-            if (fertilizeron .and. transientFER) then ! Fertilizer 
+            if (fertilizeron .and. transientFER) then  
                 lengthTime = size(FERTime)
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
                 i = 1 ! offline nlat is always 1 so just set
                 nfertilrow(:,i) = FERFromFile(arrindex)
             endif
+             
+	case ('DEP') ! Nitrogen Deposition
+             
             if (depositionon .and. transientDEP) then ! Deposition
                 lengthTime = size(DEPTime)
                 ! Find the requested year in the file.
