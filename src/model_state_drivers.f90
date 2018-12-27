@@ -76,9 +76,11 @@ module model_state_drivers
     integer :: lghtid                               !> netcdf file id for the lightning density input file
     character(80) :: lghtVarName                    !> Name of variable in file
     integer :: lucid                                !> netcdf file id for the land use change input file
-    integer :: ferid                                !> netcdf file id for the fertilizer input file 
-    integer :: depid                                !> netcdf file id for the deposition input file 
     character(80) :: lucVarName                     !> Name of variable in file
+    integer :: ferid                                !> netcdf file id for the fertilizer input file
+    character(80) :: ferVarName                     !> Name of variable in file
+    integer :: depid                                !> netcdf file id for the deposition input file
+    character(80) :: depVarName                     !> Name of variable in file
     integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
     character(80) :: obswetVarName                  !> Name of variable in file
 
@@ -342,10 +344,12 @@ contains
                 obswetVarName = ncGetVarName(obswetid)
             end if
             if (fertilizeron .or. (fixedYearFER .ne. -9999)) then
-                ferid = ncOpen(FERFile, nf90_nowrite)
+               ferid = ncOpen(FERFile, nf90_nowrite)
+               ferVarName = ncGetVarName(ferid)
             end if
             if (depositionon .or. (fixedYearDEP .ne. -9999)) then
-                depid = ncOpen(DEPFile, nf90_nowrite)
+               depid = ncOpen(DEPFile, nf90_nowrite)
+               depVarName = ncGetVarName(depid)
             end if
         end if
 
@@ -1321,10 +1325,11 @@ contains
 
         case ('FER') ! Nitrogen Fertilizer
  
-           if (fertilizeron) then 
+!           if (fertilizeron) then 
               lengthOfFile = ncGetDimLen(ferid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(FERTime(lengthOfFile))
+              
               fileTime = ncGet1DVar(ferid, 'time', start = [1], count = [lengthOfFile])
 
               !Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1335,27 +1340,28 @@ contains
               lonloc = closestCell(ferid,'lon',longitude)
               latloc = closestCell(ferid,'lat',latitude)
 
-              if (transientFER) then
+              if (fertilizeron .and. transientFER) then
                  !We read in the whole FER times series and store it.  
                  allocate(FERFromFile(lengthOfFile))
-                 FERFromFile = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+                 FERFromFile = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
               else
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(FERTime),real(fixedYearFER))
                  if (arrindex == 0) stop ('getInput says: The FER file does not contain requested year')
                  ! We read in only the suggested year
                  i = 1 ! offline nlat is always 1 so just set 
-                 nfertilrow(:,i) = ncGet1DVar(ferid, 'fer', start = [lonloc,latloc,arrindex], count = [1,1,1]) 
+                 nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1]) 
               endif 
-           deallocate(fileTime)
-           endif
+!           deallocate(fileTime)
+!           endif
 
         case ('DEP') ! Nitrogen Deposition 
            
-           if (depositionon) then  ! Deposition
+!           if (depositionon) then  ! Deposition
               lengthOfFile = ncGetDimLen(depid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(DEPTime(lengthOfFile))
+              
               fileTime = ncGet1DVar(depid, 'time', start = [1], count = [lengthOfFile])
               !Parse these into just years (expected format is "day as %Y%m%d.%f")
               do i = 1, lengthOfFile
@@ -1365,21 +1371,23 @@ contains
               lonloc = closestCell(depid,'lon',longitude)
               latloc = closestCell(depid,'lat',latitude)
 
-              if (transientDEP) then
+              if (depositionon .and. transientDEP) then
                  !We read in the whole DEP times series and store it.
                  allocate(DEPFromFile(lengthOfFile))
-                 DEPFromFile = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+                 DEPFromFile = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
                  if (DEPFromFile(1).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               else
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(DEPTime),real(fixedYearDEP))
                  if (arrindex == 0) stop ('getInput says: The DEP file does not contain requested year')
+                 
                  ! We read in only the suggested year 
                  i = 1 ! offline nlat is always 1 so just set
-                 ndepositrow(:,i) = ncGet1DVar(depid, 'dep', start = [lonloc,latloc,arrindex], count = [1,1,1])
+                 ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
                  if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               endif
-           endif
+!              deallocate(fileTime)
+!           endif
 
         case ('OBSWETF') ! Observed wetland fractions
 

@@ -210,7 +210,7 @@ do 120 i = il1, il2
 
              nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
              no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
-
+             
 150     continue
 140  continue
 
