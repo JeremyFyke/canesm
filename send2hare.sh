@@ -5,12 +5,12 @@
 # DON'T transfer the joboption file.
 
 
-scp *.f* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
-scp *.F* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
+scp src/*.f* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
+scp src/*.F* raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/src
 
 
 
-#scp ../Makefile raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
+#scp Makefile raa001@sci-eccc-in.science.gc.ca:/home/raa001/CLASSCTEM_netcdf/.
 
 
 
