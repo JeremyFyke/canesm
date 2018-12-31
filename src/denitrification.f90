@@ -169,7 +169,7 @@ do 190 i = il1, il2
       no_denitveg(i,j) = mu_no_denit*denitveg(i,j)                         !NO loss
       n2o_denitveg(i,j)= mu_n2o_denit*denitveg(i,j)                        !N2O loss
       n2_denitveg(i,j) = denitveg(i,j)-no_denitveg(i,j)-n2o_denitveg(i,j)  !net N2 loss through denitrifcation
-       
+
       denit(i)     = denit(i)    + denitveg(i,j)    *fcancmx(i,j)   !grid avg. total denitrification
       no_denit(i)  = no_denit(i) + no_denitveg(i,j) *fcancmx(i,j)   !grid avg. NO loss through denitrification
       n2o_denit(i) = n2o_denit(i)+ n2o_denitveg(i,j)*fcancmx(i,j)   !grid avg. N2O loss through denitrification
@@ -209,7 +209,7 @@ do 220 j= 1, iccp1
       
       no3_mass_in(i,j)= no3_mass(i,j) !for checking the balance
       no3_mass(i,j)   = no3_mass(i,j) - denitveg(i,j)
-     
+
       if (no3_mass(i,j) .lt. 0.0) then
           write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
           write(*,*)'no3_mass = ',no3_mass(i,j)

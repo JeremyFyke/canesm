@@ -2516,7 +2516,7 @@ contains
                 no_nitdenit_t(i,m)  = no_nitdenit_t(i,m) + no_nitdenitvegrow(i,m,iccp1) *barefrac
                 n2o_nit_t(i,m)      = n2o_nit_t(i,m)     + n2o_nitvegrow(i,m,iccp1)     *barefrac
                 n2o_denit_t(i,m)    = n2o_denit_t(i,m)   + n2o_denitvegrow(i,m,iccp1)   *barefrac
-		            n2o_nitdenit_t(i,m) = n2o_nitdenit_t(i,m)+ n2o_nitdenitvegrow(i,m,iccp1)*barefrac
+		n2o_nitdenit_t(i,m) = n2o_nitdenit_t(i,m)+ n2o_nitdenitvegrow(i,m,iccp1)*barefrac
                 n2_denit_t(i,m)     = n2_denit_t(i,m)    + n2_denitvegrow(i,m,iccp1)    *barefrac
                 nvol_t(i,m)         = nvol_t(i,m)        + nvolvegrow(i,m,iccp1)        *barefrac
                 nleach_t(i,m)       = nleach_t(i,m)      + nleachvegrow(i,m,iccp1)      *barefrac

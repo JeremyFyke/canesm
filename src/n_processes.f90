@@ -130,8 +130,7 @@ do 80 i= il1, il2
       appl_fert(i,j)= 0.0
 90 continue
 80 continue
-
-
+      
 !!Store Nitrogen pools to check the conservation of mass within balnit.f90,
 !!knowing initial sizes of all pools and final sizes at the end of this subroutine.
 !
@@ -148,18 +147,17 @@ do 120 i = il1, il2
     do 130 j = 1, icc
        pnh4_mass_g(i) = pnh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
        pno3_mass_g(i) = pno3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
-       barefrac(i)   = barefrac(i)-fcancmx(i,j)
+       barefrac(i)    = barefrac(i)-fcancmx(i,j)
 130 continue
        pnh4_mass_g(i) = pnh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
        pno3_mass_g(i) = pno3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
-       
 120 continue
 
 
 !--- Biological Nitrogen Fixation (BNF) influx into nh4_mass pool
 
      call bnfix(il1,  il2, thliq,  zbotw, tbar, isand, delzw, iday, iyear, &
-                sort, THFC, THLW, fcancmx, nh4_mass, bnf, bnf_anthrop,      &
+                sort, THFC, THLW, fcancmx, nh4_mass, bnf, bnf_anthrop,     &
                 bnf_natural, bnfveg)
 
  
@@ -207,7 +205,6 @@ do 120 i = il1, il2
          appl_fert_g(i)= appl_fert_g(i) + appl_fert(i,j)*fcancmx(i,j)        !grid avg. daily applied fertilizer
 
          !---Deposition
-
              nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
              no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
              
@@ -220,6 +217,7 @@ do 120 i = il1, il2
          no3_mass(i,iccp1) = no3_mass(i,iccp1) + 0.5*ndeposit(i)/365.
 160  continue
 
+         
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
 
      call volatilnh3(il1, il2, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass, nvolveg, nvol)
@@ -231,29 +229,25 @@ do 120 i = il1, il2
                    isand, ipeatland, nh4_mass, no3_mass, solctempavg, nitrif, nitrifveg,   &
                    no_nit, no_nitveg, n2o_nit, n2o_nitveg)
 
-
 !--- Denitrification
      
      call denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg,  &
                      no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_denit, no_denitveg,&
                      n2o_denit, n2o_denitveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit,     &
-                     n2o_nitdenitveg,  n2_denit, n2_denitveg, &
-                     denitveg, denit)
+                     n2o_nitdenitveg,  n2_denit, n2_denitveg, denitveg, denit)
 
 !--- Leaching
-
-     call leaching(il1, il2, fcancmx, ROFB, no3_mass, nleachveg, nleach)
-
-
-
-
-
      
-!--- Calculate grid averaged pools                                                                                                           
+     call leaching(il1, il2, fcancmx, ROFB, no3_mass, nleachveg, nleach)
+     
+!--- Calculate grid averaged pools
+     
      do 170 i = il1, il2
+        barefrac(i)   = 1.0
        do 180 j = 1, icc
           nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,j)*fcancmx(i,j)
           no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,j)*fcancmx(i,j)
+          barefrac(i)   = barefrac(i)-fcancmx(i,j)
 180    continue
        nh4_mass_g(i) = nh4_mass_g(i)+ nh4_mass(i,iccp1)*barefrac(i)
        no3_mass_g(i) = no3_mass_g(i)+ no3_mass(i,iccp1)*barefrac(i)
@@ -270,6 +264,5 @@ do 120 i = il1, il2
      call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass, nh4_mass_g, &
                  pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, nleachveg, nleach, nvolveg, nvol, nitrifveg,   &
                  nitrif, denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit)
-
 
 end
