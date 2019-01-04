@@ -224,9 +224,7 @@ contains
                 validGroup = .true.
             elseif (c_switch%lnduseon .and. trim(descriptor%group) == "land") then
                 validGroup = .true.
-            elseif (c_switch%Ncycle_on .and. c_switch%fertilizeron .and. trim(descriptor%group) == "ctem") then
-                validGroup = .true.
-            elseif (c_switch%Ncycle_on .and. c_switch%depositionon .and. trim(descriptor%group) == "ctem") then
+            elseif (c_switch%Ncycle_on .and. trim(descriptor%group) == "ncycle") then
                 validGroup = .true.
             elseif ((c_switch%lnduseon .or. c_switch%dofire) .and. trim(descriptor%group) == "land_fire") then
                 validGroup = .true.
