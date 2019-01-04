@@ -175,11 +175,11 @@ real, parameter :: topt_nit    = 20        !<optimum temperature for nitrificati
 real, parameter :: nitdenitdpth= 0.5       !<maximum depth (m) of occurance of nitrification and denitrification
 real, parameter :: mu_no_nit   = 0.09      !<coeff. for nitrification-induced NO loss
 real, parameter :: mu_n2o_nit  = 0.03      !<coeff. for nitrification-induced N2O loss
-real, parameter :: mu_denit    = 0.05 !0.03      !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: mu_denit    = 0.03      !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_denit  = 22.5      !<optimum temperature for denitrification in degree C, following Li et al. (2000)
 real, parameter :: mu_no_denit = 0.15      !<coeff. for NO loss through denitrification
 real, parameter :: mu_n2o_denit= 0.05      !<coeff. for N2O loss through denitrification
-real, parameter :: denitswthrsh= 0.6       !<soil wetness onset threshold for denitrification
+real, parameter :: denitswthrsh= 0.2 !0.6       !<soil wetness onset threshold for denitrification.
 real, parameter :: ntolerance  = 1.E-4     !<our tolerance for balancing N budget in g N/m2
 real, parameter :: nleach_coeff= 0.01      !<coeff. for nitrogen leaching
 

@@ -15,11 +15,11 @@
 
 
 
-subroutine bnfix(il1, il2, thliq, zbotw, tbar, isand, delzw, &
-                 iday, iyear, sort, THFC, THLW, fcancmx,     &
-                 !--- inputs above this line
-                 nh4_mass,                                   &
-                 !--- variables updated above this line
+subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, delzw,&
+                 iday, iyear, sort, THFC, THLW, fcancmx,              &
+                 !--- inputs above this line                          !
+                 nh4_mass,                                            &
+                 !--- variables updated above this line               !
                  bnf,bnf_anthrop,bnf_natural,bnfveg)
                  !--- outputs above this line 
 !
@@ -41,6 +41,7 @@ integer,intent(in) :: il1              !<il1=1
 integer,intent(in) :: il2              !<il2=ilg (no. of grid cells in latitude circle)
 integer,intent(in) :: iday             !<day of year
 integer,intent(in) :: iyear            !<year of run
+integer,intent(in) :: spinfast         !<spinup factor for soil carbon & nitrogen pools.
 integer,dimension(icc)      :: sort    !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 integer,dimension(ilg,ignd) :: isand   !<flag for bedrock or ice in a soil layer 
 real,dimension(ilg,icc)     :: fcancmx !<max. fractional coverage of ctem's 9 pfts
@@ -211,7 +212,7 @@ do 290 j= 1, iccp1
    do 300 i = il1, il2
 
       nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
-      nh4_mass(i,j) = nh4_mass(i,j) + bnfveg(i,j)
+      nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast)*bnfveg(i,j)
       
       if (nh4_mass(i,j) .lt. 0.0) then
           write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
@@ -220,7 +221,7 @@ do 290 j= 1, iccp1
       endif
 
       !---checking the mass conservation
-      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)+bnfveg(i,j)).gt.ntolerance) then
+      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)+real(spinfast)*bnfveg(i,j)).gt.ntolerance) then
             write(*,*)'imbalance in ammonium pool within the bnf &
                        subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
       endif

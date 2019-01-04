@@ -6,8 +6,8 @@
 
 
 
-subroutine n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth, lfstatus, & 
-                       THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, soilPH,          &
+subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth, &
+                       lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, soilPH,&
                        nfertil, ndeposit,                                                                        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line 
@@ -44,8 +44,9 @@ integer,intent(in) :: il1                             !<il1=1
 integer,intent(in) :: il2                             !<il2=ilg (no. of grid cells in latitude circle)
 integer,intent(in) :: iday                            !<day of year
 integer,intent(in) :: iyear                           !<year of run
+integer,intent(in) :: spinfast                        !<spinup factor for soil carbon & nitrogen pools.
 integer,dimension(ilg),intent(in)      :: ipeatland   !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
-integer,dimension(ilg,ignd),intent(in) :: isand       !<flag for bedrock or ice in a soil layer 
+integer,dimension(ilg,ignd),intent(in) :: isand       !<flag for bedrock or ice in a soil layer
 integer,dimension(ilg,icc),intent(in)  :: lfstatus    !<integer indicating leaf status or mode 
                                                       !<1 - max. growth or onset, when all npp is allocated to leaves
                                                       !<2 - normal growth, when npp is allocated to leaves, stem, and root
@@ -156,90 +157,92 @@ do 120 i = il1, il2
 
 !--- Biological Nitrogen Fixation (BNF) influx into nh4_mass pool
 
-     call bnfix(il1,  il2, thliq,  zbotw, tbar, isand, delzw, iday, iyear, &
-                sort, THFC, THLW, fcancmx, nh4_mass, bnf, bnf_anthrop,     &
-                bnf_natural, bnfveg)
+     call bnfix(il1,  il2, spinfast, thliq,  zbotw, tbar, isand, delzw, iday, iyear, sort, &
+                THFC, THLW, fcancmx, nh4_mass, bnf, bnf_anthrop, bnf_natural, bnfveg)
 
  
-!--- Fertilizer influx to nh4_mass pool as well as nitrogen deposition influx
-!--- into nh4_mass and no3_mass pools
+!--- Fertilizer influx to nh4_mass pool ONLY and nitrogen deposition influx
+!--- into BOTH nh4_mass and no3_mass pools
 
      do 140 j = 1, icc
         do 150 i = il1, il2
          pftkind = pftlist(j)
 !
          !---Fertilizer
-!         
          !Non-tropical: fertilizer will be applied during spring and autumn equinoxes for > 30 degrees N/S
 !            if (fcancmx(i,j).gt.0.0) then         
                !Northern hemisphere
                if (pftkind == 'CropC3  ' .and. radj(i).gt.pi/6. .and. &
-                       iday.ge.fertstd .and. iday.lt.fertend) then
+                   iday.ge.fertstd .and. iday.lt.fertend) then
+                  
                   appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
-                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
                elseif (pftkind == 'CropC4  ' .and. radj(i).gt.pi/6. .and. &
                        iday.ge.fertstd .and. iday.lt.fertend) then
+                  
                   appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
-                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
                !Southern hemisphere
                elseif (pftkind == 'CropC3  ' .and. radj(i).lt.-pi/6. .and. &
-        	       (iday.ge.fertend .or. iday.lt.fertstd)) then
+                       (iday.ge.fertend .or. iday.lt.fertstd)) then
+                  
                   appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
-                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
                elseif (pftkind == 'CropC4  ' .and. radj(i).lt.-pi/6. .and. &
-                       (iday.ge.fertend .or. iday.lt.fertstd)) then
+                      (iday.ge.fertend .or. iday.lt.fertstd)) then
+                  
                   appl_fert(i,j)= nfertil(i)/abs(fertend-fertstd)
-                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
 
-          !Tropical: fertilizer is applied all year round
+               !Tropics: fertilizer is applied all year round
                elseif ((pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') .and. abs(radj(i)).le. pi/6.) then
-                  appl_fert(i,j)= nfertil(i)/365. 
-                  nh4_mass(i,j) = nh4_mass(i,j) + appl_fert(i,j)
-
+                  
+                  appl_fert(i,j)= nfertil(i)/365.
+                  
                endif
 !            endif !for fcancmx
+               
+             appl_fert_g(i)= appl_fert_g(i) + appl_fert(i,j)*fcancmx(i,j)        !grid avg. daily applied fertilizer
 
-         appl_fert_g(i)= appl_fert_g(i) + appl_fert(i,j)*fcancmx(i,j)        !grid avg. daily applied fertilizer
-
-         !---Deposition
-             nh4_mass(i,j) = nh4_mass(i,j) + 0.5*ndeposit(i)/365.
-             no3_mass(i,j) = no3_mass(i,j) + 0.5*ndeposit(i)/365.
+             
+             !---Upodating NH4+ & NO3- pools for frtilizer and deposition
+             
+             nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast)*appl_fert(i,j)
+             nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast)*0.5*ndeposit(i)/365.
+             no3_mass(i,j) = no3_mass(i,j) + real(spinfast)*0.5*ndeposit(i)/365.
              
 150     continue
 140  continue
 
 !--- do the bare ground, too
      do 160 i = il1, il2
-         nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + 0.5*ndeposit(i)/365.
-         no3_mass(i,iccp1) = no3_mass(i,iccp1) + 0.5*ndeposit(i)/365.
+         nh4_mass(i,iccp1) = nh4_mass(i,iccp1) + real(spinfast)*0.5*ndeposit(i)/365.
+         no3_mass(i,iccp1) = no3_mass(i,iccp1) + real(spinfast)*0.5*ndeposit(i)/365.
 160  continue
 
          
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
 
-     call volatilnh3(il1, il2, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass, nvolveg, nvol)
+     call volatilnh3(il1, il2, spinfast, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, nh4_mass, nvolveg, nvol)
     
 
 !--- Nitrification
 
-     call nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, THFC, fcancmx, delzw, sort, &
-                   isand, ipeatland, nh4_mass, no3_mass, solctempavg, nitrif, nitrifveg,   &
-                   no_nit, no_nitveg, n2o_nit, n2o_nitveg)
+     call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC, fcancmx, delzw, sort, &
+                   isand, ipeatland, nh4_mass, no3_mass, solctempavg, nitrif, nitrifveg, no_nit,     &
+                   no_nitveg, n2o_nit, n2o_nitveg)
 
 !--- Denitrification
+   
+     call denitrific(il1, il2, spinfast, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg,&
+                     no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_denit, no_denitveg,        &
+                     n2o_denit, n2o_denitveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit,             &
+                     n2o_nitdenitveg, n2_denit, n2_denitveg, denitveg, denit)     
      
-     call denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg,  &
-                     no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_denit, no_denitveg,&
-                     n2o_denit, n2o_denitveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit,     &
-                     n2o_nitdenitveg,  n2_denit, n2_denitveg, denitveg, denit)
-
 !--- Leaching
      
-     call leaching(il1, il2, fcancmx, ROFB, no3_mass, nleachveg, nleach)
-     
+    call leaching(il1, il2, spinfast, fcancmx, ROFB, no3_mass, nleachveg, nleach)
+
+    
 !--- Calculate grid averaged pools
      
      do 170 i = il1, il2
@@ -254,15 +257,16 @@ do 120 i = il1, il2
 170  continue
 
 
-     
+!>--- At this stage we have all required N fluxes and updated sizes of all pools. Now we call the balnit subroutine to make sure
+!that N in leaves, stem, root, litter, soil organic nitrogen, ammonium, and nitrate pools balances within a certain tolerance.
 
-!>--- At this stage we have all required N fluxes and updated sizes of all pools.
-!Now we call the balnit subroutine to make sure that N in leaves, stem, root,
-!litter, soil organic nitrogen, ammonium, and nitrate pools balances within
-!a certain tolerance.
+if (spinfast.eq.1) then  
 
-     call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass, nh4_mass_g, &
-                 pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, nleachveg, nleach, nvolveg, nvol, nitrifveg,   &
-                 nitrif, denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit)
+   call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,      &
+       nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,&
+       nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit, no_nitveg, no_nit,   &
+       n2o_nitveg, n2o_nit)
+endif
+       
 
 end

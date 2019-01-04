@@ -24,12 +24,12 @@
 
 
 
-subroutine nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor,   &
-                    THFC, fcancmx, delzw, sort, isand, ipeatland, &
-               !--- input variables above this line
-                    nh4_mass, no3_mass,                           &
-               !--- variables updated above this line 
-                    solctempavg, nitrif, nitrifveg, no_nit,       &
+subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor,&
+                    THFC, fcancmx, delzw, sort, isand, ipeatland,        &
+               !--- input variables above this line                      !
+                    nh4_mass, no3_mass,                                  &
+               !--- variables updated above this line                    !
+                    solctempavg, nitrif, nitrifveg, no_nit,              &
                     no_nitveg, n2o_nit, n2o_nitveg)
                !--- output variables above this line
 !-------------------------------------------------
@@ -49,6 +49,7 @@ implicit none
 !----- inputs
 integer,intent(in)            :: il1         !<il1=1
 integer,intent(in)            :: il2         !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)            :: spinfast    !<spinup factor for soil carbon & nitrogen pools.
 integer,dimension(icc)        :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 integer,dimension(ilg)        :: ipeatland   !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
 integer,dimension(ilg,ignd)   :: isand       !<flag for bedrock or ice in a soil layer
@@ -87,6 +88,7 @@ real,dimension(ilg,ignd)  :: psi         !<matric potential
 real,dimension(ilg,ignd)  :: psisat      !<saturation matric potential
 real,dimension(ilg,ignd)  :: b           !<parameter b of clapp and hornberger
 real,dimension(ilg,iccp1) :: no3_mass_in !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: nh4_mass_in !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1,ignd):: fracarb !<fraction of carbon in each soil layer for individual pfts + bare ground
 real :: zcarbon
 real :: zcarb_g
@@ -113,6 +115,7 @@ do 110 i = il1, il2
            solctempavg(i,j) = 0.0
            tempq10s(i,j)    = 0.0
            no3_mass_in(i,j) = 0.0
+           nh4_mass_in(i,j) = 0.0
         do 121 k= 1, ignd
             fracarb(i,j,k)= 0.0 
 121     continue   
@@ -245,8 +248,9 @@ do 240 i = il1, il2
 do 260 j= 1, iccp1
    do 270 i = il1, il2
       no3_mass_in(i,j)= no3_mass(i,j) !to check the balance
-      nh4_mass(i,j)   = nh4_mass(i,j) - nitrifveg(i,j) - no_nitveg(i,j) - n2o_nitveg(i,j)
-      no3_mass(i,j)   = no3_mass(i,j) + nitrifveg(i,j)
+      nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
+      nh4_mass(i,j)   = nh4_mass(i,j) - real(spinfast)*(nitrifveg(i,j)+no_nitveg(i,j)+n2o_nitveg(i,j))
+      no3_mass(i,j)   = no3_mass(i,j) + real(spinfast)*nitrifveg(i,j)
       
       if (nh4_mass(i,j) .lt. 0.0) then
           write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
@@ -260,11 +264,14 @@ do 260 j= 1, iccp1
       endif
 
       !---checking the mass conservation
-      if (abs(no3_mass_in(i,j)-no3_mass(i,j)+nitrifveg(i,j)).gt.ntolerance) then
-            write(*,*)'imbalance in nitrate pool within the nitrification &
+      if (abs(no3_mass_in(i,j)-no3_mass(i,j)+real(spinfast)*nitrifveg(i,j)).gt.ntolerance) then
+            write(*,*)'imbalance in nitrate pool in nitrification &
                        subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-      endif
-
+      elseif (abs(nh4_mass_in(i,j)-nh4_mass(i,j)-real(spinfast)*(nitrifveg(i,j)+&
+              no_nitveg(i,j)+n2o_nitveg(i,j))).gt.ntolerance) then   
+            write(*,*)'imbalance in ammonium pool in nitrification &
+                       subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+      endif   
 270   continue
 260   continue
 

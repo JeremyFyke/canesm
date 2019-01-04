@@ -174,9 +174,9 @@ logical, intent(in) :: dofire                           !< boolean, if true allo
 logical, intent(in) :: leapnow                          !< true if this year is a leap year. Only used if the switch 'leap' is true.
 integer, intent(in) :: iday                             !< day of year
 integer, intent(in) :: iyear                            !< year of run
-integer, intent(in) :: spinfast                         !< spinup factor for soil carbon whose default value is 1. as this factor increases the
-                                                        !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
-                                                        !< between 5 and 10. when spinfast.ne.1 then the balcar subroutine is not run.
+integer, intent(in) :: spinfast                         !< spinup factor for soil carbon & nitrogen whose default value is 1. as this factor increases the
+                                                        !< soil c & n pools will come into equilibrium faster. reasonable value for spinfast is
+                                                        !< between 5 and 10. when spinfast.ne.1 then the balcar & balnitro subroutines are not run.
 integer, intent(in) :: il1                              !< il1=1
 integer, intent(in) :: il2                              !< il2=ilg (no. of grid cells in latitude circle)
 integer, dimension(ilg,ignd), intent(in) :: isand       !<
@@ -2179,12 +2179,12 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1, il2, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj,   &
-                    daylngth, lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB,  &
-                    CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop,      &
-                    bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g,        &
-                    nvol, nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nit, no_nitveg, &
-                    no_denit, no_denitveg, no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg,&
+   call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, &
+                    daylngth, lfstatus, THFC, THLW, fcancmx, delzw, sort, ipeatland, ROFB,          &
+                    CFLUX_GA, USTARBS_GA, soilPH, nfertil, ndeposit, bnf, bnf_anthrop,              &
+                    bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g,                &
+                    nvol, nvolveg, nleach, nleachveg, nitrif, nitrifveg, no_nit, no_nitveg,         &
+                    no_denit, no_denitveg, no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg,        &
                     n2o_denit, n2o_denitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit, n2_denitveg)
    
 endif

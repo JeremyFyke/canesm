@@ -17,7 +17,7 @@
 
 
 
-subroutine volatilnh3(il1, il2, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, &
+subroutine volatilnh3(il1, il2, spinfast, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH, &
                 !--- input variables above this line
                       nh4_mass, &
                 !--- variables updated above this line 
@@ -37,8 +37,9 @@ implicit none
 
 !----- inputs
 
-integer,intent(in)   :: il1              !<il1=1
-integer,intent(in)   :: il2              !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)        :: il1         !<il1=1
+integer,intent(in)        :: il2         !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)        :: spinfast    !<spinup factor for soil carbon & nitrogen pools
 real,dimension(ilg,ignd)  :: tbar        !<soil temperature, k
 real,dimension(ilg,icc)   :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
 real,dimension(ilg)       :: soilPH      !<soil PH at its first 4.5 cm layer, should be multiplied by 0.1
@@ -79,7 +80,6 @@ do 100 j= 1, iccp1
       
       if (ra(i)+rb(i).gt.0.0) then
          nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
-!         nvolveg(i,j) = max(nvolveg(i,j),0.)
          nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j)) !prevents negative flux and negative nh4 pool
       else
          nvolveg(i,j) = 0.0
@@ -87,7 +87,7 @@ do 100 j= 1, iccp1
 
       !-----Updating ammonium pool
       nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
-      nh4_mass(i,j)   = nh4_mass(i,j) - nvolveg(i,j)
+      nh4_mass(i,j)   = nh4_mass(i,j) - real(spinfast)*nvolveg(i,j)
 !     write(*,*)'nvolveg, nh4mass, %nvolveg/nh4mass= ',nvolveg(i,j),nh4_mass(i,j),100.*nvolveg(i,j)/nh4_mass(i,j)
 
       if (nh4_mass(i,j) .lt. 0.0) then
@@ -97,7 +97,7 @@ do 100 j= 1, iccp1
       endif
 
       !---checking the mass conservation
-      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)-nvolveg(i,j)).gt.ntolerance) then
+      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)-real(spinfast)*nvolveg(i,j)).gt.ntolerance) then
            write(*,*)'imbalance in ammonium pool within the volatilization &
                       subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
       endif

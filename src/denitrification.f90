@@ -5,7 +5,7 @@
 !!Denitrification has been formulated as \f$Denitveg(i,j)=mu_{denit}*f_{denit,sw}(i)*f_{denit,T}(i,j)*no3_mass(i,j)\f$.
 !!Other studies (e.g., Lin et al. (2000) [Modelling a global biogeochemical nitrogen cycle...,Ecological Modelling, p89-110],
 !!and Huang et al. (2011) [Analysis of nitrogen controls on carbon and water exchanges...,Ecological Modelling, p3743-3760])
-!!have been also used considered similar approach although with different forms of functions.
+!!have been also used a similar approach though with different forms of functions.
 !!Here, (\f$f_{denit,T}(i,j)\f$) is a Q10 temperature function, (\f$f_{denit,sw}(i)\f$) is a function of soil water content,
 !!and \f$no3_mass(i,j)\f$ is available nitrate concentration (i.e., NO3- pool).
 
@@ -26,15 +26,16 @@
 
 
 
-subroutine denitrific(il1, il2, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW, solctempavg, &
-                      no_nit, no_nitveg, n2o_nit, n2o_nitveg,                                &
-                 !--- input variables above this line
-                      no3_mass,                                                              &
-                 !--- variables updated above this line
-                      no_denit, no_denitveg, n2o_denit, n2o_denitveg,                        &     
-                      no_nitdenit, no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit,  &
+subroutine denitrific(il1, il2, spinfast, zbotw, isand, fcancmx, tbar, thliq, THFC, THLW,&
+                      solctempavg, no_nit, no_nitveg, n2o_nit, n2o_nitveg,               &
+                 !--- input variables above this line                                    !
+                      no3_mass,                                                          &
+                 !--- variables updated above this line                                  !
+                      no_denit, no_denitveg, n2o_denit, n2o_denitveg, no_nitdenit,       &
+                      no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit,           &
                       n2_denitveg, denitveg, denit)
                  !--- output variables above this line
+
 !-------------------------------------------------
 ! 06 Nov. 2018: A. Asaadi   
 
@@ -51,6 +52,7 @@ implicit none
 !----- inputs
 integer,intent(in)                   :: il1       !<il1=1
 integer,intent(in)                   :: il2       !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)                   :: spinfast  !<spinup factor for soil carbon & nitrogen pools.
 integer,dimension(ilg,ignd)          :: isand     !<flag for bedrock or ice in a soil layer
 integer,dimension(icc)               :: sort      !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real,dimension(ilg,ignd)             :: tbar      !<soil temperature, k
@@ -137,8 +139,8 @@ do 130 k = 1,ignd-1
 !--- Temperature function averaged over the soil layers above nitdenitdpth
 !      
 !Same soil depth (nitdenitdpth) has been used in both nitrification and
-!denitrification; therefore, solctempavg already calculated in nitrification
-!will be used here.
+!denitrification; therefore, solctempavg which is already calculated in
+!nitrification will be used here.
 
 do 150 j= 1,iccp1
    do 160 i = il1, il2
@@ -184,10 +186,10 @@ do 190 i = il1, il2
       n2o_denitveg(i,iccp1)= mu_n2o_denit*denitveg(i,iccp1)
       n2_denitveg(i,iccp1) = denitveg(i,iccp1)- no_denitveg(i,iccp1)- n2o_denitveg(i,iccp1) !subtracting NO & N2O losses
       
-      denit(i)     = denit(i)    + denitveg(i,iccp1)*barefrac(i)        
-      no_denit(i)  = no_denit(i) + no_denitveg(i,iccp1)*barefrac(i)     
+      denit(i)     = denit(i)    + denitveg(i,iccp1)    *barefrac(i)        
+      no_denit(i)  = no_denit(i) + no_denitveg(i,iccp1) *barefrac(i)     
       n2o_denit(i) = n2o_denit(i)+ n2o_denitveg(i,iccp1)*barefrac(i)
-      n2_denit(i)  = n2_denit(i) + n2_denitveg(i,iccp1)*barefrac(i)
+      n2_denit(i)  = n2_denit(i) + n2_denitveg(i,iccp1) *barefrac(i)
       
 190   continue
 
@@ -208,8 +210,8 @@ do 220 j= 1, iccp1
    do 230 i = il1, il2
       
       no3_mass_in(i,j)= no3_mass(i,j) !for checking the balance
-      no3_mass(i,j)   = no3_mass(i,j) - denitveg(i,j)
-
+      no3_mass(i,j)   = no3_mass(i,j) - real(spinfast)*denitveg(i,j)
+      
       if (no3_mass(i,j) .lt. 0.0) then
           write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
           write(*,*)'no3_mass = ',no3_mass(i,j)
@@ -217,7 +219,7 @@ do 220 j= 1, iccp1
       endif
        
       !---checking the mass conservation
-      if (abs(no3_mass_in(i,j)-no3_mass(i,j)-denitveg(i,j)).gt.ntolerance) then
+      if (abs(no3_mass_in(i,j)-no3_mass(i,j)-real(spinfast)*denitveg(i,j)).gt.ntolerance) then
             write(*,*)'imbalance in nitrate pool within the denitrification &
                        subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
       endif
