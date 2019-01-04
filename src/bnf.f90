@@ -37,23 +37,21 @@ implicit none
 !ilg : Number of grid cells in each latitude circle
 
 !----- inputs
-integer,intent(in) :: il1              !<il1=1
-integer,intent(in) :: il2              !<il2=ilg (no. of grid cells in latitude circle)
-integer,intent(in) :: iday             !<day of year
-integer,intent(in) :: iyear            !<year of run
-integer,intent(in) :: spinfast         !<spinup factor for soil carbon & nitrogen pools.
-integer,dimension(icc)      :: sort    !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-integer,dimension(ilg,ignd) :: isand   !<flag for bedrock or ice in a soil layer 
-real,dimension(ilg,icc)     :: fcancmx !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg,ignd)    :: tbar    !<soil temperature, k
-real,dimension(ilg,ignd)    :: thliq   !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$ 
-real,dimension(ilg,ignd)    :: zbotw   !<bottom of soil layers
-real,dimension(ilg,ignd)    :: THFC    !<field capacity soil moisture content
-real,dimension(ilg,ignd)    :: THLW    !<wilting point soil moisture content 
-real,dimension(ilg,ignd)    :: delzw   !<thicknesses of the soil layers
-
-!----- variables updated
-real,dimension(ilg,iccp1),intent(inout) :: nh4_mass   !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
+integer,intent(in) :: il1               !<il1=1
+integer,intent(in) :: il2               !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in) :: iday              !<day of year
+integer,intent(in) :: iyear             !<year of run
+integer,intent(in) :: spinfast          !<spinup factor for soil carbon & nitrogen pools.
+integer,dimension(icc)      :: sort     !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+integer,dimension(ilg,ignd) :: isand    !<flag for bedrock or ice in a soil layer 
+real,dimension(ilg,icc)     :: fcancmx  !<max. fractional coverage of ctem's 9 pfts
+real,dimension(ilg,ignd)    :: tbar     !<soil temperature, k
+real,dimension(ilg,ignd)    :: thliq    !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$ 
+real,dimension(ilg,ignd)    :: zbotw    !<bottom of soil layers
+real,dimension(ilg,ignd)    :: THFC     !<field capacity soil moisture content
+real,dimension(ilg,ignd)    :: THLW     !<wilting point soil moisture content 
+real,dimension(ilg,ignd)    :: delzw    !<thicknesses of the soil layers
+real,dimension(ilg,iccp1)   :: nh4_mass !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
 real,intent(out),dimension(ilg,iccp1) :: bnfveg       !<total bnf (natural+anthropogenic) for individual pfts (g N/m2 day; per m2 of PFT and bare area)
@@ -69,6 +67,7 @@ real,dimension(ilg)      :: barefrac       !<bare fraction of grid cell
 real,dimension(ilg,iccp1):: fbnf_t         !<function of soil temperature: fbnf_t=2**(0.1*(T-25)) where soil temperature in C
 real,dimension(ilg,ignd) :: fbnf_sw        !<soil wetness: fbnf_sw = (thliq-THLW)/(THFC-THLW)
 real,dimension(ilg,iccp1):: nh4_mass_in    !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1):: nh4_mass_out   !<outgoing ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1):: solctempavg    !<soil carbon pool temperature (K) averaged over the soil layers above bnfdpth
 real,dimension(ilg,iccp1,ignd):: fracarb   !<fraction of carbon in each soil layer for individual pfts + bare ground
 real :: zcarbon
@@ -92,6 +91,7 @@ do 100 i = il1, il2
     do 110 j= 1, iccp1
        bnfveg(i,j)      = 0.0
        nh4_mass_in(i,j) = 0.0
+       nh4_mass_out(i,j)= 0.0
        solctempavg(i,j) = 0.0
        fbnf_t(i,j)      = 0.0
        do 111 k= 1, ignd
@@ -206,26 +206,27 @@ do 280 i = il1, il2
 !    500 format(1x,2(i4,1x),3(f14.12,1x))
 280 continue
 
-!---Updating ammonium pool
+!---checking the mass conservation
 
 do 290 j= 1, iccp1
    do 300 i = il1, il2
-
-      nh4_mass_in(i,j)= nh4_mass(i,j) !to check the balance
-      nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast)*bnfveg(i,j)
       
-      if (nh4_mass(i,j) .lt. 0.0) then
-          write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
-          write(*,*)'nh4_mass = ',nh4_mass(i,j)
-          call xit ('biological nitrogen fixation',-200)
-      endif
+      if (spinfast.eq.1) then
+          nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
+          nh4_mass_out(i,j) = nh4_mass(i,j) + bnfveg(i,j)
+      
+          if (nh4_mass_out(i,j) .lt. 0.0) then
+              write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
+              write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
+              call xit ('biological nitrogen fixation',-200)
+          endif
 
-      !---checking the mass conservation
-      if (abs(nh4_mass_in(i,j)-nh4_mass(i,j)+real(spinfast)*bnfveg(i,j)).gt.ntolerance) then
-            write(*,*)'imbalance in ammonium pool within the bnf &
-                       subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-      endif
-
+          if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)+bnfveg(i,j)).gt.ntolerance) then
+              write(*,*)'imbalance in ammonium pool within the bnf &
+                         subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+          endif
+       endif
+       
 300   continue
 290   continue
     
