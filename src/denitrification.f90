@@ -212,12 +212,12 @@ do 220 j= 1, iccp1
          no3_mass_out(i,j)= no3_mass(i,j) - denitveg(i,j)
 
          if (no3_mass_out(i,j) .lt. 0.0) then
-             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
+             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
              write(*,*)'no3_mass = ',no3_mass(i,j)
-             call xit ('nitrification',-200)
+             call xit ('denitrification',-200)
          endif
 
-         if (abs(no3_mass_in(i,j)-no3_mass(i,j)-real(spinfast)*denitveg(i,j)).gt.ntolerance) then
+         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-denitveg(i,j)).gt.ntolerance) then
                write(*,*)'imbalance in nitrate pool within the denitrification &
                           subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
          endif

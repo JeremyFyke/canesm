@@ -107,6 +107,7 @@ real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen le
 !----- variables updated
 
 !----- local variables
+real :: temp1,temp2
 real,dimension(ilg)       :: pnh4_mass_g    !<previous grid average NH4 pool coming into n_processes (\f$g N/m^2\f$)
 real,dimension(ilg)       :: pno3_mass_g    !<previous grid average NO3 pool coming into n_processes (\f$g N/m^2\f$)
 real,dimension(ilg)       :: barefrac       !<bare fraction of each grid cell
@@ -120,6 +121,8 @@ real,dimension(ilg)       :: appl_fert_g    !<grid avg. applied nitrogen fertili
 
 
 !***************************************************************************************************************
+temp1 = 0.0
+temp2 = 0.0
 do 80 i= il1, il2
    barefrac(i)   = 1.0
    nh4_mass_g(i) = 0.0
@@ -211,13 +214,52 @@ do 120 i = il1, il2
     
 do 160 j= 1, iccp1
    do 170 i = il1, il2
-
-      nh4_mass(i,j)= nh4_mass(i,j) + real(spinfast)*(appl_fert(i,j) + (0.5*ndeposit(i)/365.) +    &
-                                                      bnfveg(i,j) - nvolveg(i,j) - nitrifveg(i,j) -&
-                                                      no_nitveg(i,j) - n2o_nitveg(i,j))
       
+      nh4_mass(i,j)= nh4_mass(i,j) + real(spinfast)*(appl_fert(i,j) + (0.5*ndeposit(i)/365.) + &
+                                                     bnfveg(i,j)    - nvolveg(i,j)           - &
+                                                     nitrifveg(i,j) - no_nitveg(i,j)         - &
+                                                     n2o_nitveg(i,j))
+                                                     
       no3_mass(i,j)= no3_mass(i,j) + real(spinfast)*((0.5*ndeposit(i)/365.) + nitrifveg(i,j) -&
                                                       denitveg(i,j) - nleachveg(i,j))
+
+
+      if (nh4_mass(i,j).lt.0.0) then
+         
+         write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
+         write(*,*)'nh4_mass(i,j)        = ',nh4_mass(i,j)
+         write(*,*)'appl_fert(i,j)       = ',appl_fert(i,j)
+         write(*,*)'0.5*ndeposit(i)/365  = ',0.5*ndeposit(i)/365.
+         write(*,*)'bnfveg(i,j)          = ',bnfveg(i,j)
+         write(*,*)'nvolveg(i,j)         = ',nvolveg(i,j)
+         write(*,*)'nitrifveg(i,j)       = ',nitrifveg(i,j)
+         write(*,*)'no_nitveg(i,j)       = ',no_nitveg(i,j)
+         write(*,*)'n2o_nitveg(i,j)      = ',n2o_nitveg(i,j)
+         
+         temp1  = nvolveg(i,j) + nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j)
+         nvolveg(i,j)   = nvolveg(i,j)   - nvolveg(i,j)   *abs(nh4_mass(i,j))/temp1
+         nitrifveg(i,j) = nitrifveg(i,j) - nitrifveg(i,j) *abs(nh4_mass(i,j))/temp1
+         no_nitveg(i,j) = no_nitveg(i,j) - no_nitveg(i,j) *abs(nh4_mass(i,j))/temp1
+         n2o_nitveg(i,j)= n2o_nitveg(i,j)- n2o_nitveg(i,j)*abs(nh4_mass(i,j))/temp1
+         
+         nh4_mass(i,j)  = nh4_mass(i,j) + real(spinfast)*(appl_fert(i,j) + (0.5*ndeposit(i)/365.) + &
+                                                          bnfveg(i,j)    - temp1
+      elseif (no3_mass(i,j).lt.0.0) then
+         
+         write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
+         write(*,*)'no3_mass(i,j)        = ',no3_mass(i,j)
+         write(*,*)'0.5*ndeposit(i)/365. = ',0.5*ndeposit(i)/365.
+         write(*,*)'nitrifveg(i,j)       = ',nitrifveg(i,j)
+         write(*,*)'denitveg(i,j)        = ',denitveg(i,j)
+         write(*,*)'nleachveg(i,j)       = ',nleachveg(i,j)
+
+         temp2  = denitveg(i,j) + nleachveg(i,j)
+         denitveg(i,j)  = denitveg(i,j) - denitveg(i,j) *abs(no3_mass(i,j))/temp2
+         nleachveg(i,j) = nleachveg(i,j)- nleachveg(i,j)*abs(no3_mass(i,j))/temp2
+         
+         no3_mass(i,j)  = no3_mass(i,j) + real(spinfast)*((0.5*ndeposit(i)/365.) + nitrifveg(i,j) - temp2)
+
+      endif
 
 170 continue
 160 continue
