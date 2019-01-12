@@ -44,7 +44,7 @@
      &      nbpveggat, hetroresveggat, autoresveggat,litresveggat,
      &      soilcresveggat,burnvegfgat, pstemmassgat, pgleafmassgat,
      &      ch4WetSpecgat, slopefracgat,
-     &       wetfdyngat, ch4WetDyngat, ch4soillsgat,
+     &      wetfdyngat, ch4WetDyngat, ch4soillsgat,
      &      twarmmgat,    tcoldmgat,     gdd5gat,
      1      ariditygat, srplsmongat,  defctmongat, anndefctgat,
      2      annsrplsgat,   annpcpgat,  dry_season_lengthgat,
@@ -60,7 +60,7 @@
      +      n2o_nitveggat, n2o_denitgat, n2o_denitveggat,
      +      n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,
      +      n2_denitveggat, nvolgat, nvolveggat, nleachgat,
-     +      nleachveggat,
+     +      nleachveggat, appl_fertgat, ndep_ammgat, ndep_nitgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -120,7 +120,7 @@ c
      +      n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,
      +      n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,
      +      n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,
-     +      nleachvegrow)
+     +      nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow)
 
 
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
@@ -397,7 +397,8 @@ c--- Nitrogen related variables
      +     n2o_nitdenitveggat(ilg,iccp1),n2_denitgat(ilg),
      +     n2_denitveggat(ilg,iccp1),nvolgat(ilg),
      +     nvolveggat(ilg,iccp1),nleachgat(ilg),
-     +     nleachveggat(ilg,iccp1),
+     +     nleachveggat(ilg,iccp1), appl_fertgat(ilg,iccp1),
+     +     ndep_ammgat(ilg,iccp1), ndep_nitgat(ilg,iccp1), 
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
@@ -413,7 +414,8 @@ c--- Nitrogen related variables
      +     n2o_nitdenitvegrow(nlat,nmos,iccp1),n2_denitrow(nlat,nmos),
      +     n2_denitvegrow(nlat,nmos,iccp1),nvolrow(nlat,nmos),
      +     nvolvegrow(nlat,nmos,iccp1),nleachrow(nlat,nmos),
-     +     nleachvegrow(nlat,nmos,iccp1)
+     +     nleachvegrow(nlat,nmos,iccp1), appl_fertrow(nlat,nmos,iccp1),
+     +     ndep_ammrow(nlat,nmos,iccp1),ndep_nitrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
@@ -617,10 +619,13 @@ c
           n2o_nitveggat(k,l)    = n2o_nitvegrow(ilmos(k),jlmos(k),l)
           n2o_denitveggat(k,l)  = n2o_denitvegrow(ilmos(k),jlmos(k),l)
         n2o_nitdenitveggat(k,l)= n2o_nitdenitvegrow(ilmos(k),jlmos(k),l)
-          n2_denitveggat(k,l)  = n2_denitvegrow(ilmos(k),jlmos(k),l)
-          nvolveggat(k,l)      = nvolvegrow(ilmos(k),jlmos(k),l)
-          nleachveggat(k,l)    = nleachvegrow(ilmos(k),jlmos(k),l)
-
+          n2_denitveggat(k,l)   = n2_denitvegrow(ilmos(k),jlmos(k),l)
+          nvolveggat(k,l)       = nvolvegrow(ilmos(k),jlmos(k),l)
+          nleachveggat(k,l)     = nleachvegrow(ilmos(k),jlmos(k),l)
+          appl_fertgat(k,l)     = appl_fertrow(ilmos(k),jlmos(k),l)
+          ndep_ammgat(k,l)      = ndep_ammrow(ilmos(k),jlmos(k),l)
+          ndep_nitgat(k,l)      = ndep_nitrow(ilmos(k),jlmos(k),l)
+          
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)

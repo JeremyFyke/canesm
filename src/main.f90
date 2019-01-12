@@ -1064,7 +1064,7 @@ contains
         real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitrow
         real, pointer, dimension(:,:,:) :: n2o_nitvegrow
-	      real, pointer, dimension(:,:)   :: n2o_denitrow
+        real, pointer, dimension(:,:)   :: n2o_denitrow
         real, pointer, dimension(:,:,:) :: n2o_denitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitdenitrow
       	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
@@ -1074,7 +1074,10 @@ contains
         real, pointer, dimension(:,:,:) :: nvolvegrow
         real, pointer, dimension(:,:)   :: nleachrow
         real, pointer, dimension(:,:,:) :: nleachvegrow
-
+        real, pointer, dimension(:,:,:) :: appl_fertrow
+        real, pointer, dimension(:,:,:) :: ndep_ammrow
+        real, pointer, dimension(:,:,:) :: ndep_nitrow
+        
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
 
@@ -1273,33 +1276,35 @@ contains
         real, pointer, dimension(:)   :: no_nitgat
         real, pointer, dimension(:,:) :: no_nitveggat
         real, pointer, dimension(:)   :: no_denitgat
-	      real, pointer, dimension(:,:) :: no_denitveggat
+        real, pointer, dimension(:,:) :: no_denitveggat
         real, pointer, dimension(:)   :: no_nitdenitgat
-	      real, pointer, dimension(:,:) :: no_nitdenitveggat
+        real, pointer, dimension(:,:) :: no_nitdenitveggat
         real, pointer, dimension(:)   :: n2o_nitgat
         real, pointer, dimension(:,:) :: n2o_nitveggat
-	      real, pointer, dimension(:)   :: n2o_denitgat
+        real, pointer, dimension(:)   :: n2o_denitgat
         real, pointer, dimension(:,:) :: n2o_denitveggat
         real, pointer, dimension(:)   :: n2o_nitdenitgat
-	      real, pointer, dimension(:,:) :: n2o_nitdenitveggat
+        real, pointer, dimension(:,:) :: n2o_nitdenitveggat
         real, pointer, dimension(:)   :: n2_denitgat
         real, pointer, dimension(:,:) :: n2_denitveggat
         real, pointer, dimension(:)   :: nvolgat
         real, pointer, dimension(:,:) :: nvolveggat
         real, pointer, dimension(:)   :: nleachgat
         real, pointer, dimension(:,:) :: nleachveggat
-
-        real, pointer, dimension(:) :: tcurm
-        real, pointer, dimension(:) :: srpcuryr
-        real, pointer, dimension(:) :: dftcuryr
+        real, pointer, dimension(:,:) :: appl_fertgat
+        real, pointer, dimension(:,:) :: ndep_ammgat
+        real, pointer, dimension(:,:) :: ndep_nitgat
+        real, pointer, dimension(:)   :: tcurm
+        real, pointer, dimension(:)   :: srpcuryr
+        real, pointer, dimension(:)   :: dftcuryr
         real, pointer, dimension(:,:) :: tmonth
-        real, pointer, dimension(:) :: anpcpcur
-        real, pointer, dimension(:) :: anpecur
-        real, pointer, dimension(:) :: gdd5cur
-        real, pointer, dimension(:) :: surmncur
-        real, pointer, dimension(:) :: defmncur
-        real, pointer, dimension(:) :: srplscur
-        real, pointer, dimension(:) :: defctcur
+        real, pointer, dimension(:)   :: anpcpcur
+        real, pointer, dimension(:)   :: anpecur
+        real, pointer, dimension(:)   :: gdd5cur
+        real, pointer, dimension(:)   :: surmncur
+        real, pointer, dimension(:)   :: defmncur
+        real, pointer, dimension(:)   :: srplscur
+        real, pointer, dimension(:)   :: defctcur
 
         real, pointer, dimension(:,:) :: geremortgat
         real, pointer, dimension(:,:) :: intrmortgat
@@ -2221,18 +2226,20 @@ contains
         no_nitdenitrow    => vrot%no_nitdenit
         no_nitdenitvegrow => vrot%no_nitdenitveg
         n2o_nitrow        => vrot%n2o_nit
-	      n2o_nitvegrow     => vrot%n2o_nitveg
+        n2o_nitvegrow     => vrot%n2o_nitveg
         n2o_denitrow      => vrot%n2o_denit
-	      n2o_denitvegrow   => vrot%n2o_denitveg
+        n2o_denitvegrow   => vrot%n2o_denitveg
         n2o_nitdenitrow   => vrot%n2o_nitdenit
-	      n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+        n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
         n2_denitrow       => vrot%n2_denit
         n2_denitvegrow    => vrot%n2_denitveg
         nvolrow           => vrot%nvol
         nvolvegrow        => vrot%nvolveg
         nleachrow         => vrot%nleach
         nleachvegrow      => vrot%nleachveg
-
+        appl_fertrow      => vrot%appl_fert
+        ndep_ammrow       => vrot%ndep_amm
+        ndep_nitrow       => vrot%ndep_nit
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
 
@@ -2486,22 +2493,25 @@ contains
         no_nitgat         => vgat%no_nit
         no_nitveggat      => vgat%no_nitveg
         no_denitgat       => vgat%no_denit
-	      no_denitveggat    => vgat%no_denitveg
+        no_denitveggat    => vgat%no_denitveg
         no_nitdenitgat    => vgat%no_nitdenit
         no_nitdenitveggat => vgat%no_nitdenitveg
         n2o_nitgat        => vgat%n2o_nit
         n2o_nitveggat     => vgat%n2o_nitveg
-	      n2o_denitgat      => vgat%n2o_denit
+        n2o_denitgat      => vgat%n2o_denit
         n2o_denitveggat   => vgat%n2o_denitveg
         n2o_nitdenitgat   => vgat%n2o_nitdenit
-	      n2o_nitdenitveggat=> vgat%n2o_nitdenitveg
+        n2o_nitdenitveggat=> vgat%n2o_nitdenitveg
         n2_denitgat       => vgat%n2_denit
         n2_denitveggat    => vgat%n2_denitveg
         nvolgat           => vgat%nvol
         nvolveggat        => vgat%nvolveg
         nleachgat         => vgat%nleach
         nleachveggat      => vgat%nleachveg
-
+        appl_fertgat      => vgat%appl_fert
+        ndep_ammgat       => vgat%ndep_amm
+        ndep_nitgat       => vgat%ndep_nit
+        
         ! mosaic level variables (CLASS):
 
         fsnowacc_t        => ctem_tile%fsnowacc_t
@@ -2928,7 +2938,7 @@ contains
                     n2o_nitveggat, n2o_denitgat, n2o_denitveggat,            &
                     n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,        &
                     n2_denitveggat, nvolgat, nvolveggat, nleachgat,          &
-                    nleachveggat,                                            &
+                    nleachveggat, appl_fertgat, ndep_ammgat, ndep_nitgat,    &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -2988,7 +2998,7 @@ contains
                     n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,            &
                     n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,        &
                     n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,          &
-                    nleachvegrow)
+                    nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3220,10 +3230,10 @@ contains
                         &       no_nitveggat,  no_denitgat,   no_denitveggat,           &
                         &       no_nitdenitgat,no_nitdenitveggat,n2o_nitgat,            &
                         &       n2o_nitveggat, n2o_denitgat,  n2o_denitveggat,          &
-                        &       n2o_nitdenitgat, n2o_nitdenitveggat,                    &
-                        &       n2_denitgat, n2_denitveggat, nvolgat, nvolveggat,       &
-                        &       nleachgat, nleachveggat)
-
+                        &       n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,       &
+                        &       n2_denitveggat,nvolgat,       nvolveggat,  nleachgat,   &
+                        &       nleachveggat,  appl_fertgat,  ndep_ammgat, ndep_nitgat)
+                    
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
 !                         if (taaccgat_t(i)>tfrez)           then
@@ -3407,7 +3417,7 @@ contains
                 &       n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,          &
                 &       n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,      &
                 &       n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,        &
-                &       nleachvegrow,                                          &
+                &       nleachvegrow, appl_fertrow,ndep_ammrow, ndep_nitrow,   &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3416,7 +3426,7 @@ contains
                 &       co2concgat,  co2i1cggat,  co2i1csgat,   co2i2cggat,    &
                 &       co2i2csgat,  xdiffusgat,  slaigat,      cfluxcggat,    &
                 &       cfluxcsgat,                                            &
-                &       ancsveggat,   ancgveggat,    &
+                &       ancsveggat,   ancgveggat,                              &
                 &       rmlcsveggat,                                           &
                 &       rmlcgveggat, canresgat,   sdepgat,      ch4concgat,    &
                 &       sandgat,     claygat,     orgmgat,                     &
@@ -3470,8 +3480,9 @@ contains
                 &       no_nitdenitveggat, n2o_nitgat, n2o_nitveggat,          &
                 &       n2o_denitgat, n2o_denitveggat,  n2o_nitdenitgat,       &
                 &       n2o_nitdenitveggat, n2_denitgat, n2_denitveggat,       &
-                &       nvolgat, nvolveggat, nleachgat, nleachveggat)
-
+                &       nvolgat, nvolveggat, nleachgat, nleachveggat,          &
+                &       appl_fertgat, ndep_ammgat, ndep_nitgat)
+            
             if(ncount.eq.nday) then
 
                 DOM=DOM + 1 !increment the day of month counter

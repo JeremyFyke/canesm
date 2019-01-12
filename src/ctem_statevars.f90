@@ -302,7 +302,10 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: n2_denitveg     !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:,:) :: nvolveg         !<nitrogen volatilization (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:,:) :: nleachveg       !<nitrogen leaching (\f$g N/m^2 day\f$) for individual PFTs + bareground
-
+    real, allocatable, dimension(:,:,:) :: appl_fert       !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
+    real, allocatable, dimension(:,:,:) :: ndep_amm        !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+    real, allocatable, dimension(:,:,:) :: ndep_nit        !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+    
 ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
     real, allocatable, dimension(:,:) :: co2conc               !<ATMOS. CO2 CONC. IN PPM
@@ -395,7 +398,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: n2_denit      !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nvol          !<grid avg. volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nleach        !<grid avg. leaching from no3_mass (i.e., nitrate) pool (\f$g N/m^2 day\f$)
-
+    
 !allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
     real, allocatable, dimension(:,:,:) :: ailc        !<lumped lai for class' 4 pfts
@@ -613,7 +616,7 @@ type veg_gat
     real, allocatable, dimension(:) :: n2_denit     !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nvol         !<grid avg. volatilization loss from ammonium pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nleach       !<grid avg. leaching from nitrate pool (\f$g N/m^2 day\f$)
-
+    
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
@@ -630,7 +633,10 @@ type veg_gat
     real, allocatable, dimension(:,:) :: n2_denitveg     !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:) :: nvolveg         !<volatilization loss from ammonium pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:) :: nleachveg       !<leaching from nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-
+    real, allocatable, dimension(:,:) :: appl_fert       !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
+    real, allocatable, dimension(:,:) :: ndep_amm        !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+    real, allocatable, dimension(:,:) :: ndep_nit        !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+    
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
     real, allocatable, dimension(:) :: anmoss     !<net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -803,6 +809,9 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: n2_denit_t      !<
       real, allocatable, dimension(:,:) :: nvol_t          !<
       real, allocatable, dimension(:,:) :: nleach_t        !<
+      real, allocatable, dimension(:,:) :: appl_fert_t     !<
+      real, allocatable, dimension(:,:) :: ndep_amm_t      !<
+      real, allocatable, dimension(:,:) :: ndep_nit_t      !<
 end type ctem_tile_level
 
 type (ctem_tile_level), save, target :: ctem_tile
@@ -878,6 +887,9 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: n2_denit_mo      !<
       real, allocatable, dimension(:,:,:) :: nvol_mo          !<
       real, allocatable, dimension(:,:,:) :: nleach_mo        !<
+      real, allocatable, dimension(:,:,:) :: appl_fert_mo     !<
+      real, allocatable, dimension(:,:,:) :: ndep_amm_mo      !<
+      real, allocatable, dimension(:,:,:) :: ndep_nit_mo      !<
 end type ctem_monthly
 
 type (ctem_monthly), save, target :: ctem_mo
@@ -961,6 +973,9 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: n2_denit_mo_g      !<
     real, allocatable, dimension(:) :: nvol_mo_g          !<
     real, allocatable, dimension(:) :: nleach_mo_g        !<
+    real, allocatable, dimension(:) :: appl_fert_mo_g     !<
+    real, allocatable, dimension(:) :: ndep_amm_mo_g      !<
+    real, allocatable, dimension(:) :: ndep_nit_mo_g      !<
 end type ctem_gridavg_monthly
 
 type (ctem_gridavg_monthly), save, target :: ctem_grd_mo
@@ -1046,6 +1061,9 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: n2_denit_mo_t      !<
       real, allocatable, dimension(:,:) :: nvol_mo_t          !<
       real, allocatable, dimension(:,:) :: nleach_mo_t        !<
+      real, allocatable, dimension(:,:) :: appl_fert_mo_t     !<
+      real, allocatable, dimension(:,:) :: ndep_amm_mo_t      !<
+      real, allocatable, dimension(:,:) :: ndep_nit_mo_t      !<
 end type ctem_tileavg_monthly
 
 type (ctem_tileavg_monthly), save, target :: ctem_tile_mo
@@ -1122,6 +1140,9 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: n2_denit_yr    !<
       real, allocatable, dimension(:,:,:) :: nvol_yr        !<
       real, allocatable, dimension(:,:,:) :: nleach_yr      !<
+      real, allocatable, dimension(:,:,:) :: appl_fert_yr   !<
+      real, allocatable, dimension(:,:,:) :: ndep_amm_yr    !<
+      real, allocatable, dimension(:,:,:) :: ndep_nit_yr    !<
 end type ctem_annual
 
 type (ctem_annual), save, target :: ctem_yr
@@ -1205,6 +1226,9 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: n2_denit_yr_g    !<
     real, allocatable, dimension(:) :: nvol_yr_g        !<
     real, allocatable, dimension(:) :: nleach_yr_g      !<
+    real, allocatable, dimension(:) :: appl_fert_yr_g   !<
+    real, allocatable, dimension(:) :: ndep_amm_yr_g    !<
+    real, allocatable, dimension(:) :: ndep_nit_yr_g    !<
 end type ctem_gridavg_annual
 
 type (ctem_gridavg_annual), save, target :: ctem_grd_yr
@@ -1288,6 +1312,9 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: n2_denit_yr_t    !<
       real, allocatable, dimension(:,:) :: nvol_yr_t        !<
       real, allocatable, dimension(:,:) :: nleach_yr_t      !<
+      real, allocatable, dimension(:,:) :: appl_fert_yr_t   !<
+      real, allocatable, dimension(:,:) :: ndep_amm_yr_t    !<
+      real, allocatable, dimension(:,:) :: ndep_nit_yr_t    !<
 end type ctem_tileavg_annual
 
 type (ctem_tileavg_annual), save, target :: ctem_tile_yr
@@ -1413,7 +1440,10 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%n2_denitveg(nlat,nmos,iccp1),&
          vrot%nvolveg(nlat,nmos,iccp1),&
          vrot%nleachveg(nlat,nmos,iccp1),&
-
+         vrot%appl_fert(nlat,nmos,iccp1),&
+         vrot%ndep_amm(nlat,nmos,iccp1),&
+         vrot%ndep_nit(nlat,nmos,iccp1),&
+         
 ! allocated with nlat,nmos:
          vrot%gavglai (nlat,nmos),&
          vrot%co2conc (nlat,nmos),&
@@ -1502,7 +1532,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%n2_denit(nlat,nmos),&
          vrot%nvol(nlat,nmos),&
          vrot%nleach(nlat,nmos),&
-
+         
 ! allocated with nlat,nmos,ican:
          vrot%zolnc(nlat,nmos,ican),&
          vrot%ailc(nlat,nmos,ican),&
@@ -1660,7 +1690,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%n2_denit (ilg),&
          vgat%nvol (ilg),&
          vgat%nleach (ilg),&
-
+         
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
          vgat%gleafmas_ns (ilg,icc),&
@@ -1772,7 +1802,10 @@ allocate(vgat%grclarea(ilg),&
          vgat%n2_denitveg(ilg,iccp1),&
          vgat%nvolveg(ilg,iccp1),&
          vgat%nleachveg(ilg,iccp1),&
-
+         vgat%appl_fert(ilg,iccp1),&
+         vgat%ndep_amm(ilg,iccp1),&
+         vgat%ndep_nit(ilg,iccp1),&
+         
 ! allocated with ilg, ican:
          vgat%zolnc (ilg,ican),&
          vgat%ailc (ilg,ican),&
@@ -1903,7 +1936,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%n2_denit_mo (nlat,nmos,iccp1),&
          ctem_mo%nvol_mo (nlat,nmos,iccp1),&
          ctem_mo%nleach_mo (nlat,nmos,iccp1),&
-
+         ctem_mo%appl_fert_mo (nlat,nmos,iccp1),&
+         ctem_mo%ndep_amm_mo (nlat,nmos,iccp1),&
+         ctem_mo%ndep_nit_mo (nlat,nmos,iccp1),&
          ctem_grd_mo%laimaxg_mo_g (nlat),&
          ctem_grd_mo%gleafmas_mo_g (nlat),&
          ctem_grd_mo%gleafmasns_mo_g (nlat),&
@@ -1976,7 +2011,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%n2_denit_mo_g (nlat),&
          ctem_grd_mo%nvol_mo_g (nlat),&
          ctem_grd_mo%nleach_mo_g (nlat),&
-
+         ctem_grd_mo%appl_fert_mo_g (nlat),&
+         ctem_grd_mo%ndep_amm_mo_g (nlat),&
+         ctem_grd_mo%ndep_nit_mo_g (nlat),&
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmasns_mo_t (nlat,nmos),&
@@ -2050,7 +2087,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%n2_denit_mo_t (nlat,nmos),&
          ctem_tile_mo%nvol_mo_t (nlat,nmos),&
          ctem_tile_mo%nleach_mo_t (nlat,nmos),&
-
+         ctem_tile_mo%appl_fert_mo_t (nlat,nmos),&
+         ctem_tile_mo%ndep_amm_mo_t (nlat,nmos),&
+         ctem_tile_mo%ndep_nit_mo_t (nlat,nmos),&
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
          ctem_yr%gleafmasns_yr (nlat,nmos,icc),&
@@ -2113,7 +2152,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%n2_denit_yr (nlat,nmos,iccp1),&
          ctem_yr%nvol_yr (nlat,nmos,iccp1),&
          ctem_yr%nleach_yr (nlat,nmos,iccp1),&
-
+         ctem_yr%appl_fert_yr (nlat,nmos,iccp1),&
+         ctem_yr%ndep_amm_yr (nlat,nmos,iccp1),&
+         ctem_yr%ndep_nit_yr (nlat,nmos,iccp1),&         
          ctem_grd_yr%laimaxg_yr_g (nlat),&
          ctem_grd_yr%gleafmas_yr_g (nlat),&
          ctem_grd_yr%gleafmasns_yr_g (nlat),&
@@ -2185,7 +2226,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%n2_denit_yr_g (nlat),&
          ctem_grd_yr%nvol_yr_g (nlat),&
          ctem_grd_yr%nleach_yr_g (nlat),&
-
+         ctem_grd_yr%appl_fert_yr_g (nlat),&
+         ctem_grd_yr%ndep_amm_yr_g (nlat),&
+         ctem_grd_yr%ndep_nit_yr_g (nlat),&
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmasns_yr_t (nlat,nmos),&
@@ -2256,8 +2299,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%n2o_nitdenit_yr_t (nlat,nmos),&
          ctem_tile_yr%n2_denit_yr_t (nlat,nmos),&
          ctem_tile_yr%nvol_yr_t (nlat,nmos),&
-         ctem_tile_yr%nleach_yr_t (nlat,nmos))
-
+         ctem_tile_yr%nleach_yr_t (nlat,nmos),&
+         ctem_tile_yr%appl_fert_yr_t (nlat,nmos),&
+         ctem_tile_yr%ndep_amm_yr_t (nlat,nmos),&
+         ctem_tile_yr%ndep_nit_yr_t (nlat,nmos))
 
 end subroutine alloc_ctem_vars
 !!@}
@@ -2461,6 +2506,9 @@ integer :: j,k,l,m
                 vrot%nleachveg(j,k,l)       = 0.0
                 vrot%nh4_mass(j,k,l)        = 0.0
                 vrot%no3_mass(j,k,l)        = 0.0
+                vrot%appl_fert(j,k,l)       = 0.0
+                vrot%ndep_amm(j,k,l)        = 0.0
+                vrot%ndep_nit(j,k,l)        = 0.0
             end do !iccp1
 
    end do !nmos
@@ -2612,6 +2660,9 @@ do i=1,nltest
     ctem_grd_mo%n2_denit_mo_g(i)    =0.0
     ctem_grd_mo%nvol_mo_g(i)        =0.0
     ctem_grd_mo%nleach_mo_g(i)      =0.0
+    ctem_grd_mo%appl_fert_mo_g(i)   =0.0
+    ctem_grd_mo%ndep_amm_mo_g(i)    =0.0
+    ctem_grd_mo%ndep_nit_mo_g(i)    =0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -2671,7 +2722,10 @@ do i=1,nltest
         ctem_tile_mo%n2_denit_mo_t(i,m)    =0.0
         ctem_tile_mo%nvol_mo_t(i,m)        =0.0
         ctem_tile_mo%nleach_mo_t(i,m)      =0.0
-
+        ctem_tile_mo%appl_fert_mo_t(i,m)   =0.0
+        ctem_tile_mo%ndep_amm_mo_t(i,m)    =0.0
+        ctem_tile_mo%ndep_nit_mo_t(i,m)    =0.0
+        
         do j=1,icc
             ! per pft
             ctem_mo%laimaxg_mo(i,m,j) =0.0
@@ -2720,6 +2774,9 @@ do i=1,nltest
             ctem_mo%n2_denit_mo(i,m,j)     =0.0
             ctem_mo%nvol_mo(i,m,j)         =0.0
             ctem_mo%nleach_mo(i,m,j)       =0.0
+            ctem_mo%appl_fert_mo(i,m,j)    =0.0
+            ctem_mo%ndep_amm_mo(i,m,j)     =0.0
+            ctem_mo%ndep_nit_mo(i,m,j)     =0.0
         end do
 
         ctem_mo%nep_mo(i,m,iccp1)=0.0
@@ -2740,7 +2797,9 @@ do i=1,nltest
         ctem_mo%n2_denit_mo(i,m,iccp1)     =0.0
         ctem_mo%nvol_mo(i,m,iccp1)         =0.0
         ctem_mo%nleach_mo(i,m,iccp1)       =0.0
-
+        ctem_mo%appl_fert_mo(i,m,iccp1)    =0.0
+        ctem_mo%ndep_amm_mo(i,m,iccp1)     =0.0
+        ctem_mo%ndep_nit_mo(i,m,iccp1)     =0.0
     end do !nmtest
 end do ! nltest
 
@@ -2836,7 +2895,10 @@ do i=1,nltest
     ctem_grd_yr%n2_denit_yr_g(i)    =0.0
     ctem_grd_yr%nvol_yr_g(i)        =0.0
     ctem_grd_yr%nleach_yr_g(i)      =0.0
-
+    ctem_grd_yr%appl_fert_yr_g(i)   =0.0
+    ctem_grd_yr%ndep_amm_yr_g(i)    =0.0
+    ctem_grd_yr%ndep_nit_yr_g(i)    =0.0
+    
     do m = 1,nmtest
         ! Tile avg
         ctem_tile_yr%laimaxg_yr_t(i,m)   =0.0
@@ -2910,7 +2972,10 @@ do i=1,nltest
         ctem_tile_yr%n2_denit_yr_t(i,m)    =0.0
         ctem_tile_yr%nvol_yr_t(i,m)        =0.0
         ctem_tile_yr%nleach_yr_t(i,m)      =0.0
-
+        ctem_tile_yr%appl_fert_yr_t(i,m)   =0.0
+        ctem_tile_yr%ndep_amm_yr_t(i,m)    =0.0
+        ctem_tile_yr%ndep_nit_yr_t(i,m)    =0.0
+        
         do j=1,icc
             ! per pft
             ctem_yr%laimaxg_yr(i,m,j)   =0.0
@@ -2975,7 +3040,10 @@ do i=1,nltest
             ctem_yr%n2_denit_yr(i,m,j)    =0.0
             ctem_yr%nvol_yr(i,m,j)        =0.0
             ctem_yr%nleach_yr(i,m,j)      =0.0
-
+            ctem_yr%appl_fert_yr(i,m,j)   =0.0
+            ctem_yr%ndep_amm_yr(i,m,j)    =0.0
+            ctem_yr%ndep_nit_yr(i,m,j)    =0.0
+            
         end do
 
         ctem_yr%hetrores_yr(i,m,iccp1)=0.0
@@ -3000,6 +3068,9 @@ do i=1,nltest
         ctem_yr%nleach_yr(i,m,iccp1)      =0.0
         ctem_yr%nh4_mass_yr(i,m,iccp1)    =0.0
         ctem_yr%no3_mass_yr(i,m,iccp1)    =0.0
+        ctem_yr%appl_fert_yr(i,m,iccp1)   =0.0
+        ctem_yr%ndep_amm_yr(i,m,iccp1)    =0.0
+        ctem_yr%ndep_nit_yr(i,m,iccp1)    =0.0
 
     end do !nmtest
 end do ! nltest
