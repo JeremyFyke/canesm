@@ -27,7 +27,7 @@ public :: prepareGlobalParams
 ! Constants
 
 real, parameter :: zero      = 1.0e-20
-real, parameter :: abszero   = 1e-12      !<this one is for runclassctem.f and allocate.f 
+real, parameter :: abszero   = 1e-12      !<this one is for runclassctem.f and allocate.f
 
 real, parameter :: pi        = 3.1415926535898d0
 real, parameter :: earthrad  = 6371.22    !<radius of earth, km
@@ -152,36 +152,36 @@ real :: repro_fraction                  !< Fraction of NPP that is used to creat
 
 real, dimension(:), allocatable :: Fmax_leaf        !> Maximum flux from leaf nsc pool to leaf structural pool.
 real, dimension(:), allocatable :: Fmax_stem        !> Maximum flux from stem nsc pool to stem structural pool.
-real, dimension(:), allocatable :: Fmax_root        !> Maximum flux from root nsc pool to root structural pool.  
-real, dimension(:), allocatable :: min_ns2t_l       !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016). 
+real, dimension(:), allocatable :: Fmax_root        !> Maximum flux from root nsc pool to root structural pool.
+real, dimension(:), allocatable :: min_ns2t_l       !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
 real, dimension(:), allocatable :: min_ns2t_s       !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
 real, dimension(:), allocatable :: min_ns2t_r       !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
-real, dimension(:), allocatable :: gleafmasmax      !> Leaf pool's max for each PFT estimated from model values during normal growth mode. 
-real, dimension(:), allocatable :: stemmassmax      !> Stem pool's max for each PFT estimated from model values during normal growth mode. 
+real, dimension(:), allocatable :: gleafmasmax      !> Leaf pool's max for each PFT estimated from model values during normal growth mode.
+real, dimension(:), allocatable :: stemmassmax      !> Stem pool's max for each PFT estimated from model values during normal growth mode.
 real, dimension(:), allocatable :: rootmassmax      !> Root pool's max for each PFT estimated from model values during normal growth mode.
-real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period. 
+real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period.
 
 ! nitrogen cycle parameters: -------------------------------------------------
 integer, parameter :: fertstd  = 80        !<start day of applying fertilizer
 integer, parameter :: fertend  = 265       !<end day of applying fertilizer
 real, parameter :: bnfdpth     = 0.2       !<maximum depth (m) of occurance for the biological nitrogen fixation (BNF)
 real, parameter :: alpha_a     = 2.934E-2  !<coeff. for anthropogenic BNF
-real, parameter :: alpha_n     = 4.685E-3  !<coeff. for natural BNF
+real, parameter :: alpha_n     = 5.E-3     !<coeff. for natural BNF
 real, parameter :: topt_bnf    = 25        !<optimum temperature for BNF in degree C
-real, parameter :: nvol_coeff  = 0.4       !<coeff. for nitrogen volatilization
+real, parameter :: nvol_coeff  = 6.6E-2    !<coeff. for nitrogen volatilization
 real, parameter :: nh3atm      = 3.E-7     !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
-real, parameter :: mu_nit      = 0.009     !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: mu_nit      = 8.3E-3    !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_nit    = 20        !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
 real, parameter :: nitdenitdpth= 0.5       !<maximum depth (m) of occurance of nitrification and denitrification
-real, parameter :: mu_no_nit   = 0.09      !<coeff. for nitrification-induced NO loss
-real, parameter :: mu_n2o_nit  = 0.03      !<coeff. for nitrification-induced N2O loss
-real, parameter :: mu_denit    = 0.03      !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: mu_no_nit   = 8.47E-2   !<coeff. for nitrification-induced NO loss
+real, parameter :: mu_n2o_nit  = 3.1E-2    !<coeff. for nitrification-induced N2O loss
+real, parameter :: mu_denit    = 3.2E-2    !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_denit  = 22.5      !<optimum temperature for denitrification in degree C, following Li et al. (2000)
-real, parameter :: mu_no_denit = 0.15      !<coeff. for NO loss through denitrification
-real, parameter :: mu_n2o_denit= 0.05      !<coeff. for N2O loss through denitrification
-real, parameter :: denitswthrsh= 0.2 !0.6       !<soil wetness onset threshold for denitrification.
+real, parameter :: mu_no_denit = 1.24E-1   !<coeff. for NO loss through denitrification
+real, parameter :: mu_n2o_denit= 4.57E-2   !<coeff. for N2O loss through denitrification
+real, parameter :: denitswthrsh= 0.2       !<soil wetness onset threshold for denitrification.
 real, parameter :: ntolerance  = 1.E-4     !<our tolerance for balancing N budget in g N/m2
-real, parameter :: nleach_coeff= 0.01      !<coeff. for nitrogen leaching
+real, parameter :: nleach_coeff= 1.15E-2   !<coeff. for nitrogen leaching
 
 
 ! disturbance parameters: ------------
@@ -528,7 +528,7 @@ subroutine allocateParamsCTEM()
             Fmax_stem(kk),&
             Fmax_root(kk),&
             min_ns2t_l(kk),&
-            min_ns2t_s(kk),&            
+            min_ns2t_s(kk),&
             min_ns2t_r(kk),&
             gleafmasmax(kk),&
             stemmassmax(kk),&
