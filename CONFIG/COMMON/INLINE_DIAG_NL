@@ -75,7 +75,9 @@
   Llwpmodis=.true.        ! Liquid water path
   Liwpmodis=.true.        ! Ice water path
   Lclmodis=.true.         ! Pressure-tau histogram
-
+  Lcrimodis=.true.        ! Tau-ice particle radius histogram
+  Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
+  
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
   Lsimplereffmodis=.true. ! How to compute effective radii in the MODIS simulator
   Ltwotaumodis=.true.     ! How optical thicknesses are passed to the MODIS simulator
