@@ -11,6 +11,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nfertil, ndeposit,                                                                        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line
+                       ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, nstemmass_ns, nstemmass_s, nrootmass,    &
+                       nrootmass_ns, nrootmass_s, nlitrmass, soilnmas,                                           &
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,  &
                        nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg, &
                        no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,  &
@@ -45,71 +47,85 @@ integer,intent(in) :: il2                             !<il2=ilg (no. of grid cel
 integer,intent(in) :: iday                            !<day of year
 integer,intent(in) :: iyear                           !<year of run
 integer,intent(in) :: spinfast                        !<spinup factor for soil carbon & nitrogen pools.
-integer,dimension(ilg),intent(in)      :: ipeatland   !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
-integer,dimension(ilg,ignd),intent(in) :: isand       !<flag for bedrock or ice in a soil layer
-integer,dimension(ilg,icc),intent(in)  :: lfstatus    !<integer indicating leaf status or mode
+integer,intent(in), dimension(ilg)      :: ipeatland  !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
+integer,intent(in), dimension(ilg,ignd) :: isand      !<flag for bedrock or ice in a soil layer
+integer,intent(in), dimension(ilg,icc)  :: lfstatus   !<integer indicating leaf status or mode
                                                       !<1 - max. growth or onset, when all npp is allocated to leaves
                                                       !<2 - normal growth, when npp is allocated to leaves, stem, and root
                                                       !<3 - fall for dcd trees/harvest for crops, when allocation to leaves is zero.
                                                       !<4 - no leaves
-real,dimension(ilg),intent(in)        :: radj         !<latitude in radians
-real,dimension(ilg),intent(in)        :: daylngth     !<day length as a function of latitude
-real,dimension(ilg,ignd),intent(in)   :: tbar         !<soil temperature, k
-real,dimension(ilg,ignd),intent(in)   :: thliq        !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
-real,dimension(ilg,ignd),intent(in)   :: thice        !<frozen soil moisture content of soil layers
-real,dimension(ilg,ignd),intent(in)   :: thpor        !<soil total porosity \f$(cm^3 cm^{-3})\f$ - daily average
-real,dimension(ilg,ignd),intent(in)   :: zbotw        !<bottom of soil layers
-real,dimension(ilg,icc),intent(in)    :: fcancmx      !<max. fractional coverage of ctem's 9 pfts, but this can be
+real,intent(in), dimension(ilg)        :: radj        !<latitude in radians
+real,intent(in), dimension(ilg)        :: daylngth    !<day length as a function of latitude
+real,intent(in), dimension(ilg,ignd)   :: tbar        !<soil temperature, k
+real,intent(in), dimension(ilg,ignd)   :: thliq       !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
+real,intent(in), dimension(ilg,ignd)   :: thice       !<frozen soil moisture content of soil layers
+real,intent(in), dimension(ilg,ignd)   :: thpor       !<soil total porosity \f$(cm^3 cm^{-3})\f$ - daily average
+real,intent(in), dimension(ilg,ignd)   :: zbotw       !<bottom of soil layers
+real,intent(in), dimension(ilg,icc)    :: fcancmx     !<max. fractional coverage of ctem's 9 pfts, but this can be
                                                       !<modified by land-use change, and competition between pfts.
-real,dimension(ilg,ignd),intent(in)   :: THFC         !<input: field capacity soil moisture content
-real,dimension(ilg,ignd),intent(in)   :: THLW         !<input: wilting point soil moisture content
-real,dimension(ilg),intent(in)        :: soilPH       !<soil PH
-real,dimension(ilg),intent(in)        :: nfertil      !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
-real,dimension(ilg),intent(in)        :: ndeposit     !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
-real,dimension(ilg),intent(in)        :: CFLUX_GA     !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
-real,dimension(ilg),intent(in)        :: USTARBS_GA   !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
-real, dimension(ilg),intent(in)       :: ROFB         !<Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-integer,dimension(icc),intent(in)     :: sort         !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-real,dimension(ilg,ignd),intent(in)   :: delzw        !<thicknesses of the soil layers
+real,intent(in), dimension(ilg,ignd)   :: THFC        !<input: field capacity soil moisture content
+real,intent(in), dimension(ilg,ignd)   :: THLW        !<input: wilting point soil moisture content
+real,intent(in), dimension(ilg)        :: soilPH      !<soil PH
+real,intent(in), dimension(ilg)        :: nfertil     !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
+real,intent(in), dimension(ilg)        :: ndeposit    !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+real,intent(in), dimension(ilg)        :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+real,intent(in), dimension(ilg)        :: USTARBS_GA  !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
+real,intent(in), dimension(ilg)        :: ROFB        !<Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+real,intent(in), dimension(ilg,ignd)   :: delzw       !<thicknesses of the soil layers
+integer,intent(in), dimension(icc)     :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+
 
 !----- outputs
 
-real,dimension(ilg),intent(out)        :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
-real,dimension(ilg),intent(out)        :: bnf_natural    !<grid avg. natural biological nitrogen fixation (\f$g N/m2 day\f$)
-real,dimension(ilg),intent(out)        :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: bnfveg         !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nh4_mass       !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no3_mass       !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
-real,dimension(ilg),intent(out)        :: nh4_mass_g     !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
-real,dimension(ilg),intent(out)        :: no3_mass_g     !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nitrifveg      !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: no_denit       !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_denitveg    !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
-real,dimension(ilg),intent(out)        :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: n2o_denit      !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_denitveg   !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss from denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg    !<N2 loss from denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg,iccp1),intent(out)  :: nvolveg        !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nvol           !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: bnf_anthrop    !<grid avg. anthropogenic biological nitrogen fixation (\f$g N/m2 day\f$)
+real,intent(out), dimension(ilg)       :: bnf_natural    !<grid avg. natural biological nitrogen fixation (\f$g N/m2 day\f$)
+real,intent(out), dimension(ilg)       :: bnf            !<grid avg. biological nitrogen fixation (natural+anthropogenic; \f$g N/m2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: bnfveg         !<biological nitrogen fixation (natural+anthropogenic) for individual pfts (\f$g N/m2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: nh4_mass       !<ammonium mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,intent(out), dimension(ilg,iccp1) :: no3_mass       !<nitrate mass (i.e., pool) for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,intent(out), dimension(ilg)       :: nh4_mass_g     !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
+real,intent(out), dimension(ilg)       :: no3_mass_g     !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
+real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !<nitrification flux from ammonium pool to nitrate pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,intent(out), dimension(ilg)       :: nitrif         !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: no_nit         !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: no_nitveg      !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: no_denit       !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: no_denitveg    !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
+real,intent(out), dimension(ilg)       :: no_nitdenit    !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: no_nitdenitveg !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,intent(out), dimension(ilg)       :: n2o_nit        !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: n2o_nitveg     !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: n2o_denit      !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: n2o_denitveg   !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,intent(out), dimension(ilg)       :: n2_denit       !<grid avg. N2 loss from denitrification (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: n2_denitveg    !<N2 loss from denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,intent(out), dimension(ilg,iccp1) :: nvolveg        !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: nvol           !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)       :: nleach         !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1) :: appl_fert      !<daily applied nitrogen fertilizer for individual PFTs + bareground \f$(g N m^{-2} cropland day^{-1}\f$
+real,intent(out), dimension(ilg,iccp1) :: ndep_amm       !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+real,intent(out), dimension(ilg,iccp1) :: ndep_nit       !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 
-real,dimension(ilg,iccp1),intent(out) :: appl_fert  !<daily applied nitrogen fertilizer for individual PFTs + bareground \f$(g N m^{-2} cropland day^{-1}\f$
-real,dimension(ilg,iccp1),intent(out) :: ndep_amm   !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-real,dimension(ilg,iccp1),intent(out) :: ndep_nit   !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+real,intent(inout), dimension(ilg,icc)   :: ngleafmas      !<green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: ngleafmas_ns   !<non-structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: ngleafmas_s    !<structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nstemmass      !<stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nstemmass_ns   !<non-structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nstemmass_s    !<structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nrootmass      !<root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nrootmass_ns   !<non-structural root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nrootmass_s    !<structural root nitrogen mass for individual PFTs, \f$g N/m^2\f
+real,intent(inout), dimension(ilg,iccp1) :: nlitrmass      !<litter nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,iccp1) :: soilnmas       !<soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
 
 
 
 !----- variables updated
+
+
 
 !----- local variables
 real :: temp1,temp2
@@ -125,6 +141,7 @@ real,dimension(ilg)       :: appl_fert_g    !<grid avg. applied nitrogen fertili
 
 
 !***************************************************************************************************************
+
 temp1 = 0.0
 temp2 = 0.0
 do 80 i= il1, il2
@@ -230,7 +247,7 @@ do 160 j= 1, iccp1
                                                       denitveg(i,j) - nleachveg(i,j))
       ndep_amm(i,j) = 0.5*ndeposit(i)/365.
       ndep_nit(i,j) = 0.5*ndeposit(i)/365.
-      
+
       if (nh4_mass(i,j).lt.0.0) then
 
          write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j

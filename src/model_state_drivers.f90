@@ -4,7 +4,7 @@
 module model_state_drivers
 
 
-    ! A. Asaadi - merged with the NSC version 
+    ! A. Asaadi - merged with the NSC version
     ! March 2018
 
     ! J. Melton
@@ -35,10 +35,10 @@ module model_state_drivers
     real,    dimension(:), allocatable :: LGHTFromFile      !< The array of lightning density from the LGHTFile
     integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
     real, dimension(:,:),  allocatable :: LUCFromFile       !< The array of LUC from the LUCFile
-    integer, dimension(:), allocatable :: FERTime           !< The time from the FER file  
+    integer, dimension(:), allocatable :: FERTime           !< The time from the FER file
     real,    dimension(:), allocatable :: FERFromFile       !< The array of FER from the FERFile
     integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
-    real,    dimension(:), allocatable :: DEPFromFile       !< The array of DEP from the DEPFile 
+    real,    dimension(:), allocatable :: DEPFromFile       !< The array of DEP from the DEPFile
     real,    dimension(:), allocatable :: OBSWETFTime       !< The time from the observed wetland distribution file
     real,    dimension(:), allocatable :: OBSWETFFromFile   !< The array of observed wetland distribution from the OBSWETFFile
 
@@ -494,9 +494,19 @@ contains
         real, pointer, dimension(:,:)   :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:)   :: dmoss             !<depth of living moss (m)
         real, pointer, dimension(:)     :: grclarea          !<area of the grid cell, \f$km^2\f$
-
-        real, pointer, dimension(:,:,:) :: nh4_massrow       !<ammonium pool (\f$g N/m^2\f$)
-        real, pointer, dimension(:,:,:) :: no3_massrow       !<nitrate pool (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nh4_massrow       !<ammonium mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: no3_massrow       !<nitrate mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nlitrmassrow      !<litter nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: soilnmasrow       !<soil organic nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: ngleafmasrow      !<green leaf nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: ngleafmasnsrow    !<non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: ngleafmassrow     !<structural green leaf nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nstemmassrow      !<stem nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nstemmassnsrow    !<non-structural stem nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nstemmasssrow     !<structural stem nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nrootmassrow      !<root nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nrootmassnsrow    !<non-structural root nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nrootmasssrow     !<structural root nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:)   :: soilPHrow
 
         ! local variables
@@ -548,8 +558,19 @@ contains
         dmoss             => vrot%dmoss
         nh4_massrow       => vrot%nh4_mass
         no3_massrow       => vrot%no3_mass
+        nlitrmassrow      => vrot%nlitrmass
+        soilnmasrow       => vrot%soilnmas
+        ngleafmasrow      => vrot%ngleafmas
+        ngleafmasnsrow    => vrot%ngleafmas_ns
+        ngleafmassrow     => vrot%ngleafmas_s
+        nstemmassrow      => vrot%nstemmass
+        nstemmassnsrow    => vrot%nstemmass_ns
+        nstemmasssrow     => vrot%nstemmass_s
+        nrootmassrow      => vrot%nrootmass
+        nrootmassnsrow    => vrot%nrootmass_ns
+        nrootmasssrow     => vrot%nrootmass_s
         soilPHrow         => vrot%soilPH
-        
+
         grclarea          => vgat%grclarea
 
         FCANROT           => class_rot%FCANROT
@@ -740,23 +761,22 @@ contains
                 grclarea(i) = grclarea(1)  !grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
             end do
 
-            slopefrac = ncGet3DVar(initid, 'slopefrac', start = [lonIndex, latIndex, 1, 1], count = [1, 1, nmos, 8], format = [nlat, nmos, 8])
-            Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+            slopefrac  = ncGet3DVar(initid, 'slopefrac', start = [lonIndex, latIndex, 1, 1], count = [1, 1, nmos, 8], format = [nlat, nmos, 8])
+            Cmossmas   = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
             litrmsmoss = ncGet2DVar(initid, 'litrmsmoss', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
-            dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+            dmoss      = ncGet2DVar(initid, 'dmoss', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
             fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
 
-            gleafmasrow   = ncGet3DVar(initid, 'gleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            gleafmasnsrow = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            gleafmassrow  = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            bleafmasrow   = ncGet3DVar(initid, 'bleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            stemmassrow   = ncGet3DVar(initid, 'stemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            stemmassnsrow = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            stemmasssrow  = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            rootmassrow   = ncGet3DVar(initid, 'rootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            rootmassnsrow = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-            rootmasssrow  = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-
+            gleafmasrow    = ncGet3DVar(initid, 'gleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            gleafmasnsrow  = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            gleafmassrow   = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            bleafmasrow    = ncGet3DVar(initid, 'bleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmassrow    = ncGet3DVar(initid, 'stemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmassnsrow  = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            stemmasssrow   = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmassrow    = ncGet3DVar(initid, 'rootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmassnsrow  = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+            rootmasssrow   = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
 
             !>If fire and competition are on, save the stemmass and rootmass for use in burntobare subroutine on the first timestep.
             if (dofire .and. PFTCompetition) then
@@ -777,9 +797,20 @@ contains
             lfstatusrow = ncGet3DVar(initid, 'lfstatus', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
             pandaysrow = ncGet3DVar(initid, 'pandays', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
             if (Ncycle_on) then
-               nh4_massrow = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-               no3_massrow = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-               soilPHrow   = ncGet2DVar(initid, 'soilPH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+               ngleafmasrow   = ncGet3DVar(initid, 'ngleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               ngleafmasnsrow = ncGet3DVar(initid, 'ngleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               ngleafmassrow  = ncGet3DVar(initid, 'ngleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nstemmassrow   = ncGet3DVar(initid, 'nstemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nstemmassnsrow = ncGet3DVar(initid, 'nstemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nstemmasssrow  = ncGet3DVar(initid, 'nstemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nrootmassrow   = ncGet3DVar(initid, 'nrootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nrootmassnsrow = ncGet3DVar(initid, 'nrootmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nrootmasssrow  = ncGet3DVar(initid, 'nrootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nh4_massrow    = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+               no3_massrow    = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+               nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp1, nmos], format = [nlat, nmos, iccp1])
+               soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+               soilPHrow      = ncGet2DVar(initid, 'soilPH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
             endif
 
             if (PFTCompetition .and. inibioclim) then  !read in the bioclimatic parameters
@@ -846,6 +877,17 @@ contains
                             rootmasssrow(i,m,j) = 0.0
                             lfstatusrow(i,m,j)  = 4
                             pandaysrow(i,m,j)   = 0
+                            if (Ncycle_on) then
+                               ngleafmasrow(i,m,j)  = 0.0
+                               ngleafmasnsrow(i,m,j)= 0.0
+                               ngleafmassrow(i,m,j) = 0.0
+                               nstemmassrow(i,m,j)  = 0.0
+                               nstemmassnsrow(i,m,j)= 0.0
+                               nstemmasssrow(i,m,j) = 0.0
+                               nrootmassrow(i,m,j)  = 0.0
+                               nrootmassnsrow(i,m,j)= 0.0
+                               nrootmasssrow(i,m,j) = 0.0
+                          endif
                         enddo
 
                         lfstatusrow(i,m,1)=2
@@ -854,8 +896,10 @@ contains
                             litrmassrow(i,m,j)= 0.0
                             soilcmasrow(i,m,j)= 0.0
                             if (Ncycle_on) then
-                               nh4_massrow(i,m,j)= 0.0
-                               no3_massrow(i,m,j)= 0.0
+                               nh4_massrow(i,m,j) = 0.0
+                               no3_massrow(i,m,j) = 0.0
+                               nlitrmassrow(i,m,j)= 0.0
+                               soilnmasrow(i,m,j) = 0.0
                             endif
                         enddo
                     end do ! nmtest
@@ -910,17 +954,31 @@ contains
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
         logical, pointer :: depositionon
-        real, pointer, dimension(:,:,:) :: fcancmxrow           !
-        real, pointer, dimension(:,:,:) :: gleafmasrow          !
-        real, pointer, dimension(:,:,:) :: gleafmasnsrow        !
-        real, pointer, dimension(:,:,:) :: gleafmassrow         !
-        real, pointer, dimension(:,:,:) :: bleafmasrow          !
-        real, pointer, dimension(:,:,:) :: stemmassrow          !
-        real, pointer, dimension(:,:,:) :: stemmassnsrow        ! 
-        real, pointer, dimension(:,:,:) :: stemmasssrow         ! 
-        real, pointer, dimension(:,:,:) :: rootmassrow          !
-        real, pointer, dimension(:,:,:) :: rootmassnsrow        !
-        real, pointer, dimension(:,:,:) :: rootmasssrow         !
+        real, pointer, dimension(:,:,:) :: fcancmxrow      !
+        real, pointer, dimension(:,:,:) :: gleafmasrow     !
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow   !
+        real, pointer, dimension(:,:,:) :: gleafmassrow    !
+        real, pointer, dimension(:,:,:) :: bleafmasrow     !
+        real, pointer, dimension(:,:,:) :: stemmassrow     !
+        real, pointer, dimension(:,:,:) :: stemmassnsrow   !
+        real, pointer, dimension(:,:,:) :: stemmasssrow    !
+        real, pointer, dimension(:,:,:) :: rootmassrow     !
+        real, pointer, dimension(:,:,:) :: rootmassnsrow   !
+        real, pointer, dimension(:,:,:) :: rootmasssrow    !
+        real, pointer, dimension(:,:,:) :: ngleafmasrow    !
+        real, pointer, dimension(:,:,:) :: ngleafmasnsrow  !
+        real, pointer, dimension(:,:,:) :: ngleafmassrow   !
+        real, pointer, dimension(:,:,:) :: nstemmassrow    !
+        real, pointer, dimension(:,:,:) :: nstemmassnsrow  !
+        real, pointer, dimension(:,:,:) :: nstemmasssrow   !
+        real, pointer, dimension(:,:,:) :: nrootmassrow    !
+        real, pointer, dimension(:,:,:) :: nrootmassnsrow  !
+        real, pointer, dimension(:,:,:) :: nrootmasssrow   !
+        real, pointer, dimension(:,:,:) :: nlitrmassrow    !
+        real, pointer, dimension(:,:,:) :: soilnmasrow     !
+        real, pointer, dimension(:,:,:) :: nh4_massrow     !<ammonium pool (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: no3_massrow     !<nitrate pool (\f$g N/m^2\f$)
+
         real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
         real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
         real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
@@ -931,16 +989,13 @@ contains
         real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
         real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
         real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-        real, pointer, dimension(:,:,:) :: litrmassrow
-        real, pointer, dimension(:,:,:) :: soilcmasrow
+        real, pointer, dimension(:,:,:)    :: litrmassrow
+        real, pointer, dimension(:,:,:)    :: soilcmasrow
         integer, pointer, dimension(:,:,:) :: lfstatusrow
         integer, pointer, dimension(:,:,:) :: pandaysrow
         real, pointer, dimension(:,:) :: Cmossmas          !<C in moss biomass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: litrmsmoss        !<moss litter mass, \f$kg C/m^2\f$
         real, pointer, dimension(:,:) :: dmoss             !<depth of living moss (m)
-
-        real, pointer, dimension(:,:,:) :: nh4_massrow     !<ammonium pool (\f$g N/m^2\f$)
-        real, pointer, dimension(:,:,:) :: no3_massrow     !<nitrate pool (\f$g N/m^2\f$)
 
         ! local variables
         real, parameter :: TFREZ = 273.16
@@ -982,6 +1037,17 @@ contains
         dmoss             => vrot%dmoss
         nh4_massrow       => vrot%nh4_mass
         no3_massrow       => vrot%no3_mass
+        ngleafmasrow      => vrot%ngleafmas
+        ngleafmasnsrow    => vrot%ngleafmas_ns
+        ngleafmassrow     => vrot%ngleafmas_s
+        nstemmassrow      => vrot%nstemmass
+        nstemmassnsrow    => vrot%nstemmass_ns
+        nstemmasssrow     => vrot%nstemmass_s
+        nrootmassrow      => vrot%nrootmass
+        nrootmassnsrow    => vrot%nrootmass_ns
+        nrootmasssrow     => vrot%nrootmass_s
+        nlitrmassrow      => vrot%nlitrmass
+        soilnmasrow       => vrot%soilnmas
 
         FCANROT           => class_rot%FCANROT
         FAREROT           => class_rot%FAREROT
@@ -1035,8 +1101,21 @@ contains
             call ncPut2DVar(rsid, 'Cmossmas', Cmossmas, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut2DVar(rsid, 'litrmsmoss', litrmsmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
             call ncPut2DVar(rsid, 'dmoss', dmoss, start = [lonIndex, latIndex, 1], count = [1, 1, nmos])
-            call ncPut3DVar(rsid, 'nh4_mass', nh4_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
-            call ncPut3DVar(rsid, 'no3_mass', no3_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+            if (Ncycle_on) then
+               call ncPut3DVar(rsid, 'nh4_mass', nh4_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+               call ncPut3DVar(rsid, 'no3_mass', no3_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+               call ncPut3DVar(rsid, 'ngleafmas', ngleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'ngleafmas_ns', ngleafmasnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'ngleafmas_s', ngleafmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nstemmass', nstemmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nstemmass_ns', nstemmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nstemmass_s', nstemmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nrootmass', nrootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nrootmass_ns', nrootmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nrootmass_s', nrootmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nlitrmass', nlitrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+               call ncPut3DVar(rsid, 'soilnmas', soilnmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+            endif
 
             if (PFTCompetition) then
 
@@ -1324,24 +1403,24 @@ contains
             end if
 
         case ('FER') ! Nitrogen Fertilizer
- 
-!           if (fertilizeron) then 
+
+!           if (fertilizeron) then
               lengthOfFile = ncGetDimLen(ferid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(FERTime(lengthOfFile))
-              
+
               fileTime = ncGet1DVar(ferid, 'time', start = [1], count = [lengthOfFile])
 
               !Parse these into just years (expected format is "day as %Y%m%d.%f")
               do i = 1, lengthOfFile
                 dateTime = parseTimeStamp(fileTime(i))
-                FERTime(i) = int(dateTime(1)) ! Rewrite putting in only the year 
+                FERTime(i) = int(dateTime(1)) ! Rewrite putting in only the year
               end do
               lonloc = closestCell(ferid,'lon',longitude)
               latloc = closestCell(ferid,'lat',latitude)
 
               if (fertilizeron .and. transientFER) then
-                 !We read in the whole FER times series and store it.  
+                 !We read in the whole FER times series and store it.
                  allocate(FERFromFile(lengthOfFile))
                  FERFromFile = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
               else
@@ -1349,19 +1428,19 @@ contains
                  arrindex = checkForTime(lengthOfFile,real(FERTime),real(fixedYearFER))
                  if (arrindex == 0) stop ('getInput says: The FER file does not contain requested year')
                  ! We read in only the suggested year
-                 i = 1 ! offline nlat is always 1 so just set 
-                 nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1]) 
-              endif 
+                 i = 1 ! offline nlat is always 1 so just set
+                 nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
+              endif
 !           deallocate(fileTime)
 !           endif
 
-        case ('DEP') ! Nitrogen Deposition 
-           
+        case ('DEP') ! Nitrogen Deposition
+
 !           if (depositionon) then  ! Deposition
               lengthOfFile = ncGetDimLen(depid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(DEPTime(lengthOfFile))
-              
+
               fileTime = ncGet1DVar(depid, 'time', start = [1], count = [lengthOfFile])
               !Parse these into just years (expected format is "day as %Y%m%d.%f")
               do i = 1, lengthOfFile
@@ -1380,8 +1459,8 @@ contains
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(DEPTime),real(fixedYearDEP))
                  if (arrindex == 0) stop ('getInput says: The DEP file does not contain requested year')
-                 
-                 ! We read in only the suggested year 
+
+                 ! We read in only the suggested year
                  i = 1 ! offline nlat is always 1 so just set
                  ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
                  if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
@@ -1566,16 +1645,16 @@ contains
 
         case ('FER') ! Nitrogen Fertilizer
 
-            if (fertilizeron .and. transientFER) then  
+            if (fertilizeron .and. transientFER) then
                 lengthTime = size(FERTime)
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
                 i = 1 ! offline nlat is always 1 so just set
                 nfertilrow(:,i) = FERFromFile(arrindex)
             endif
-             
-	case ('DEP') ! Nitrogen Deposition
-             
+
+	      case ('DEP') ! Nitrogen Deposition
+
             if (depositionon .and. transientDEP) then ! Deposition
                 lengthTime = size(DEPTime)
                 ! Find the requested year in the file.
@@ -1584,7 +1663,7 @@ contains
                 ndepositrow(:,i) = DEPFromFile(arrindex)
             endif
 
-       case('LGHT')
+        case('LGHT')
 
             ! This file is daily so we need to find the day we are looking for.
             ! imonth is starting at 0 so add 1 always.

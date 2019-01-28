@@ -58,7 +58,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:,:) :: rmlcgvga_t
     real, pointer, dimension(:)   :: CFLUX_GAacc_t   !< Daily accu. aerodynamic conductance (\f$[m day^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
     real, pointer, dimension(:)   :: USTARBS_GAacc_t !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
-    real, pointer, dimension(:)   :: ROFBacc_t       !< Daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$ 
+    real, pointer, dimension(:)   :: ROFBacc_t       !< Daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
     integer, pointer, dimension(:) :: ipeatlandgat
 
     integer :: i,j
@@ -101,7 +101,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
     ROFBacc_t         => ctem_tile%ROFBacc_t
-    
+
     do i=1,nml
 
         !net radiation and precipitation estimates for ctem's bioclim
@@ -130,7 +130,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
         CFLUX_GAacc_t(i)  = CFLUX_GAacc_t(i)/real(nday)
         USTARBS_GAacc_t(i)= USTARBS_GAacc_t(i)/real(nday)
         ROFBacc_t(i)      = ROFBacc_t(i)/real(nday)
-        
+
         do 831 j=1,ignd
             tbaraccgat_t(i,j)= tbaraccgat_t(i,j)/real(nday)
             tbarcacc_t(i,j)  = tbaraccgat_t(i,j)
@@ -208,7 +208,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:) :: FSNOGAT   !<Diagnosed fractional snow coverage [ ]
     real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m day^{-1} ]\f$)
     real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, pointer, dimension(:) :: TCANO     !<
     real, pointer, dimension(:) :: TCANS     !<
     real, pointer, dimension(:) :: TAGAT     !<Air temperature at reference height [K]
@@ -273,7 +273,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:,:)  :: rmlcgvga_t
     real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
     real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m day^{-1} ]\f$
-    real, pointer, dimension(:)    :: ROFBacc_t       !< daily avg. base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    real, pointer, dimension(:)    :: ROFBacc_t       !< daily avg. base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     integer, pointer, dimension(:) :: ipeatlandgat
 
 
@@ -363,7 +363,7 @@ subroutine accumulateForCTEM(nml)
     anmossgat     => vgat%anmoss
     rmlmossgat    => vgat%rmlmoss
     gppmossgat    => vgat%gppmoss
-    
+
     do i = 1, nml
 
         fsinacc_gat(i)= fsinacc_gat(i)+FSSROW(1) ! FLAG! Do this offline only (since all tiles are the same in a gridcell and we run
@@ -406,7 +406,7 @@ subroutine accumulateForCTEM(nml)
             thiceacc_t(i,j) = thiceacc_t(i,j) + THICGAT(i,j) ! New.
             thicegacc_t(i,j)= thicegacc_t(i,j)+ thiceg(i,j)  ! EC Jan 31 2017.
 710                 continue
-            
+
         do 713 j = 1, icc
             ancsvgac_t(i,j)= ancsvgac_t(i,j)+ ancsveggat(i,j)
             ancgvgac_t(i,j)= ancgvgac_t(i,j)+ ancgveggat(i,j)
@@ -494,20 +494,31 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: lyrotmasrow
     integer, pointer, dimension(:,:) :: ipeatlandrow !This is first set in read_from_ctm.
     real, pointer, dimension(:,:,:) :: fcanrot !<
-    real, pointer, dimension(:,:,:) :: gleafmasrow        
-    real, pointer, dimension(:,:,:) :: gleafmasnsrow      
-    real, pointer, dimension(:,:,:) :: gleafmassrow       
-    real, pointer, dimension(:,:,:) :: bleafmasrow        
-    real, pointer, dimension(:,:,:) :: stemmassrow        
-    real, pointer, dimension(:,:,:) :: stemmassnsrow      
-    real, pointer, dimension(:,:,:) :: stemmasssrow        
-    real, pointer, dimension(:,:,:) :: rootmassrow        
-    real, pointer, dimension(:,:,:) :: rootmassnsrow      
-    real, pointer, dimension(:,:,:) :: rootmasssrow        
+    real, pointer, dimension(:,:,:) :: gleafmasrow
+    real, pointer, dimension(:,:,:) :: gleafmasnsrow
+    real, pointer, dimension(:,:,:) :: gleafmassrow
+    real, pointer, dimension(:,:,:) :: bleafmasrow
+    real, pointer, dimension(:,:,:) :: stemmassrow
+    real, pointer, dimension(:,:,:) :: stemmassnsrow
+    real, pointer, dimension(:,:,:) :: stemmasssrow
+    real, pointer, dimension(:,:,:) :: rootmassrow
+    real, pointer, dimension(:,:,:) :: rootmassnsrow
+    real, pointer, dimension(:,:,:) :: rootmasssrow
     real, pointer, dimension(:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:) :: nh4_massrow
     real, pointer, dimension(:,:,:) :: no3_massrow
+    real, pointer, dimension(:,:,:) :: ngleafmasrow
+    real, pointer, dimension(:,:,:) :: ngleafmasnsrow
+    real, pointer, dimension(:,:,:) :: ngleafmassrow
+    real, pointer, dimension(:,:,:) :: nstemmassrow
+    real, pointer, dimension(:,:,:) :: nstemmassnsrow
+    real, pointer, dimension(:,:,:) :: nstemmasssrow
+    real, pointer, dimension(:,:,:) :: nrootmassrow
+    real, pointer, dimension(:,:,:) :: nrootmassnsrow
+    real, pointer, dimension(:,:,:) :: nrootmasssrow
+    real, pointer, dimension(:,:,:) :: nlitrmassrow
+    real, pointer, dimension(:,:,:) :: soilnmasrow
     real, pointer, dimension(:,:,:) :: fcancmxrow
     real, pointer, dimension(:,:,:) :: lmaxtrow
     real, pointer, dimension(:,:,:) :: smaxtrow
@@ -574,7 +585,7 @@ subroutine ctemInit(nltest,nmtest)
     rmaxtrow          => vrot%rmaxt
     lygleafmasmaxrow  => vrot%lygleafmasmax
     lystemmassmaxrow  => vrot%lystemmassmax
-    lyrootmassmaxrow  => vrot%lyrootmassmax 
+    lyrootmassmaxrow  => vrot%lyrootmassmax
     fcanrot           => class_rot%fcanrot
     gleafmasrow       => vrot%gleafmas
     gleafmasnsrow     => vrot%gleafmas_ns
@@ -590,6 +601,17 @@ subroutine ctemInit(nltest,nmtest)
     soilcmasrow       => vrot%soilcmas
     nh4_massrow       => vrot%nh4_mass
     no3_massrow       => vrot%no3_mass
+    ngleafmasrow      => vrot%ngleafmas
+    ngleafmasnsrow    => vrot%ngleafmas_ns
+    ngleafmassrow     => vrot%ngleafmas_s
+    nstemmassrow      => vrot%nstemmass
+    nstemmassnsrow    => vrot%nstemmass_ns
+    nstemmasssrow     => vrot%nstemmass_s
+    nrootmassrow      => vrot%nrootmass
+    nrootmassnsrow    => vrot%nrootmass_ns
+    nrootmasssrow     => vrot%nrootmass_s
+    nlitrmassrow      => vrot%nlitrmass
+    soilnmasrow       => vrot%soilnmas
     fcancmxrow        => vrot%fcancmx
     peatdeprow        => vrot%peatdep
     anmossac_t        => ctem_tile%anmossac_t
@@ -612,7 +634,7 @@ subroutine ctemInit(nltest,nmtest)
     fsnowacc_t(:)     =0.0     !daily accu. fraction of snow
     CFLUX_GAacc_t(:)  =0.0     !daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
     USTARBS_GAacc_t(:)=0.0     !daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
-    ROFBacc_t(:)      =0.0     !daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$      
+    ROFBacc_t(:)      =0.0     !daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
     tcansacc_t(:)     =0.0     !daily accu. canopy temp. over snow
     taaccgat_t(:)     =0.0
     ancsvgac_t(:,:)   =0.0     !daily accu. net photosyn. for canopy over snow subarea

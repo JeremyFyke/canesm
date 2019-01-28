@@ -11,85 +11,91 @@
 !!leading to the calculation of fluxes in and out of these pools are introduced
 !!in the following sections.
 
-      subroutine     ctem( fcancmx,  fsnow,      sand,      clay,       &
-     &                     il1,      il2,        iday,      iyear,radj, &
-     &                     tcano,    tcans,      tbarc,     tbarcs,     &
-     &                     tbarg,    tbargs,     ta,        delzw,      &
-     &                     ancsveg,  ancgveg,    rmlcsveg,  rmlcgveg,   &
-     &                     zbotw,    thliqc,     thliqg,    deltat,     &
-     &                     uwind,    vwind,      lightng,   prbfrhuc,   &
-     &                     extnprob, tbar,       nol2pfts,  pfcancmx,   &
-     &                     nfcancmx, lnduseon,   thicec,    soildpth,   &
-     &                     spinfast, todfrac,    PFTCompetition,netrad, &
-     &                     precip,   psisat,     grclarea,  popdin,     &
-     &                     dofire,   isand,      faregat,   wetfrac,    &
-     &                     slopefrac,bi,thpor,   thiceg,    currlat,    &
-     &                     ch4conc,  GRAV,       RHOW,      RHOICE,     &
-     &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,     &
-     &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,       &
+      subroutine     ctem( fcancmx,  fsnow,      sand,      clay,         &
+     &                     il1,      il2,        iday,      iyear,radj,   &
+     &                     tcano,    tcans,      tbarc,     tbarcs,       &
+     &                     tbarg,    tbargs,     ta,        delzw,        &
+     &                     ancsveg,  ancgveg,    rmlcsveg,  rmlcgveg,     &
+     &                     zbotw,    thliqc,     thliqg,    deltat,       &
+     &                     uwind,    vwind,      lightng,   prbfrhuc,     &
+     &                     extnprob, tbar,       nol2pfts,  pfcancmx,     &
+     &                     nfcancmx, lnduseon,   thicec,    soildpth,     &
+     &                     spinfast, todfrac,    PFTCompetition,netrad,   &
+     &                     precip,   psisat,     grclarea,  popdin,       &
+     &                     dofire,   isand,      faregat,   wetfrac,      &
+     &                     slopefrac,bi,thpor,   thiceg,    currlat,      &
+     &                     ch4conc,  GRAV,       RHOW,      RHOICE,       &
+     &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,       &
+     &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,         &
 !
 !    -------------- inputs used by ctem are above this line ----------
 !
-     &                    stemmass, stemmass_ns, stemmass_s,            &
-     &                    rootmass, rootmass_ns, rootmass_s,litrmass,   &
-     &                    gleafmas, gleafmas_ns, gleafmas_s,            &
-     &                    bleafmas, soilcmas,    ailcg,     ailc,       &
-     &                    zolnc,    rmatctem,    rmatc,     ailcb,      &
-     &                    flhrloss, pandays,     lfstatus,  grwtheff,   &
-     &                    lystmmas, lyrotmas,    lmaxt,smaxt,rmaxt,     &
-     &                    lygleafmasmax, lystemmassmax, lyrootmassmax,  &
-     &                    tymaxlai, vgbiomas,    vgbiomas_ns,vgbiomas_s,&
-     &                    gavgltms, gavgscms,    stmhrlos,  slai,       &
-     &                    bmasveg,  cmasvegc,    colddays,  rothrlos,   &
-     &                    fcanmx,   alvisc,      alnirc,    gavglai,    &
-     &                    tcurm,    srpcuryr,    dftcuryr,  inibioclim, &
-     &                    tmonth,   anpcpcur,    anpecur,   gdd5cur,    &
-     &                    surmncur, defmncur,    srplscur,  defctcur,   &
-     &                    geremort, intrmort,    lambda,                &
-     &                    pftexist, twarmm,      tcoldm,    gdd5,       &
-     &                    aridity,  srplsmon,    defctmon,  anndefct,   &
-     &                    annsrpls, annpcp,      dry_season_length,     &
-     &                    burnvegf, pstemmass,   pgleafmass,            &
-     &                    leafns2s, stemns2s,    rootns2s,              &
-     &                    re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l,    &
-     &                    npp,      nep,         hetrores,  autores,    &
-     &                    soilresp, rm,          rg,       nbp,         &
-     &                    litres,   socres,      gpp,      dstcemls1,   &
-     &                    litrfall, humiftrs,    veghght,  rootdpth,    &
-     &                    litrfallveg,humtrsvg,  rml,      rms,         &
-     &                    rmr,      tltrleaf,    tltrstem, tltrroot,    &
-     &                    leaflitr, roottemp,    afrleaf,  afrstem,     &
-     &                    afrroot,  wtstatus,    ltstatus, burnfrac,    &
-     &                    smfunc_veg,lucemcom,   lucltrin, lucsocin,    &
-     &                    nppveg,   dstcemls3,   paicgat,  slaicgat,    &
-     &                    emit_co2, emit_co,     emit_ch4, emit_nmhc,   &
-     &                    emit_h2,  emit_nox,    emit_n2o, emit_pm25,   &
-     &                    emit_tpm, emit_tc,     emit_oc,  emit_bc,     &
-     &                    bterm_veg,lterm,       mterm_veg,             &
-     &                    cc,       mm,                                 &
-     &                    rmlveg,   rmsveg,      rmrveg,   rgveg,       &
-     &                    vgbiomas_veg,vgbiomasns_veg,vgbiomass_veg,    &
-     &                    gppveg,   nepveg,      nbpveg,                &
-     &                    hetrsveg, autoresveg,  ltresveg, scresveg,    &
-     &                    nml,ilmos,jlmos,       ch4WetSpec,            &
-     &                    wetfdyn,  ch4WetDyn,   ch4soills,             &
-     &                    ipeatland,anmoss,      rmlmoss,  gppmoss,     &
-     &                    Cmossmas, litrmsmoss,  wtable,                &
-     &                    THFC,     THLW,        thliq,    thice,       &
-     &                    nppmoss,  armoss,      peatdep,  bnf,         &
-     &                    bnf_anthrop, bnf_natural, bnfveg,nh4_mass,    &
-     &                    no3_mass, nitrif,      nitrifveg,no_nit,      &
-     &                    no_nitveg, no_denit, no_denitveg, no_nitdenit,&
-     &                    no_nitdenitveg, n2o_nit, n2o_nitveg,n2o_denit,&
-     &                    n2o_denitveg, n2o_nitdenit, n2o_nitdenitveg,  &
-     &                    n2_denit, n2_denitveg, nvol, nvolveg, nleach, &
-     &                    nleachveg, appl_fert, ndep_amm, ndep_nit)
+     &                    stemmass, stemmass_ns, stemmass_s,              &
+     &                    rootmass, rootmass_ns, rootmass_s,litrmass,     &
+     &                    gleafmas, gleafmas_ns, gleafmas_s,              &
+     &                    bleafmas, soilcmas,    ailcg,     ailc,         &
+     &                    zolnc,    rmatctem,    rmatc,     ailcb,        &
+     &                    flhrloss, pandays,     lfstatus,  grwtheff,     &
+     &                    lystmmas, lyrotmas,    lmaxt,smaxt,rmaxt,       &
+     &                    lygleafmasmax, lystemmassmax, lyrootmassmax,    &
+     &                    tymaxlai, vgbiomas,    vgbiomas_ns,vgbiomas_s,  &
+     &                    gavgltms, gavgscms,    stmhrlos,  slai,         &
+     &                    bmasveg,  cmasvegc,    colddays,  rothrlos,     &
+     &                    fcanmx,   alvisc,      alnirc,    gavglai,      &
+     &                    tcurm,    srpcuryr,    dftcuryr,  inibioclim,   &
+     &                    tmonth,   anpcpcur,    anpecur,   gdd5cur,      &
+     &                    surmncur, defmncur,    srplscur,  defctcur,     &
+     &                    geremort, intrmort,    lambda,                  &
+     &                    pftexist, twarmm,      tcoldm,    gdd5,         &
+     &                    aridity,  srplsmon,    defctmon,  anndefct,     &
+     &                    annsrpls, annpcp,      dry_season_length,       &
+     &                    burnvegf, pstemmass,   pgleafmass,              &
+     &                    leafns2s, stemns2s,    rootns2s,                &
+     &                    re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l,      &
+     &                    npp,      nep,         hetrores,  autores,      &
+     &                    soilresp, rm,          rg,       nbp,           &
+     &                    litres,   socres,      gpp,      dstcemls1,     &
+     &                    litrfall, humiftrs,    veghght,  rootdpth,      &
+     &                    litrfallveg,humtrsvg,  rml,      rms,           &
+     &                    rmr,      tltrleaf,    tltrstem, tltrroot,      &
+     &                    leaflitr, roottemp,    afrleaf,  afrstem,       &
+     &                    afrroot,  wtstatus,    ltstatus, burnfrac,      &
+     &                    smfunc_veg,lucemcom,   lucltrin, lucsocin,      &
+     &                    nppveg,   dstcemls3,   paicgat,  slaicgat,      &
+     &                    emit_co2, emit_co,     emit_ch4, emit_nmhc,     &
+     &                    emit_h2,  emit_nox,    emit_n2o, emit_pm25,     &
+     &                    emit_tpm, emit_tc,     emit_oc,  emit_bc,       &
+     &                    bterm_veg,lterm,       mterm_veg,               &
+     &                    cc,       mm,                                   &
+     &                    rmlveg,   rmsveg,      rmrveg,   rgveg,         &
+     &                    vgbiomas_veg,vgbiomasns_veg,vgbiomass_veg,      &
+     &                    gppveg,   nepveg,      nbpveg,                  &
+     &                    hetrsveg, autoresveg,  ltresveg, scresveg,      &
+     &                    nml,ilmos,jlmos,       ch4WetSpec,              &
+     &                    wetfdyn,  ch4WetDyn,   ch4soills,               &
+     &                    ipeatland,anmoss,      rmlmoss,  gppmoss,       &
+     &                    Cmossmas, litrmsmoss,  wtable,                  &
+     &                    THFC,     THLW,        thliq,    thice,         &
+     &                    nppmoss,  armoss,      peatdep,  bnf,           &
+     &                    bnf_anthrop,    bnf_natural,    bnfveg,         &
+     &                    nh4_mass,       no3_mass,       nitrif,         &
+     &                    nitrifveg,      no_nit,         no_nitveg,      &
+     &                    no_denit,       no_denitveg,    no_nitdenit,    &
+     &                    no_nitdenitveg, n2o_nit,        n2o_nitveg,     &
+     &                    n2o_denit,      n2o_denitveg,   n2o_nitdenit,   &
+     &                    n2o_nitdenitveg,n2_denit,       n2_denitveg,    &
+     &                    nvol,           nvolveg,        nleach,         &
+     &                    nleachveg,      appl_fert,      ndep_amm,       &
+     &                    ndep_nit,       ngleafmas,      ngleafmas_ns,   &
+     &                    ngleafmas_s,    nstemmass,      nstemmass_ns,   &
+     &                    nstemmass_s,    nrootmass,      nrootmass_ns,   &
+     &                    nrootmass_s,    nlitrmass,      soilnmas)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
 !            Main Ctem Subroutine Compatible With CLASS
 !------------------------------------------------------------------------
-!     19 Feb 2018   - Start adding in the nitrogen cycle.
+!     19 Aug 2018   - Start adding in the nitrogen cycle.
 !     A. Asaadi
 !
 !     30 Apr 2017   - Add in Non-Structural Carbohydrate (NSC) pools.
@@ -237,7 +243,7 @@ real, dimension(ilg,ignd), intent(in) :: THLW           !<
 real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 real, dimension(ilg), intent(in)      :: ROFB           !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-real, dimension(ilg), intent(in)      :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$ 
+real, dimension(ilg), intent(in)      :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 real, dimension(ilg), intent(in)      :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 !
 !--------------- updates
@@ -280,33 +286,33 @@ real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus 
 real, dimension(ilg,icc), intent(inout)   :: stemmass     !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: stemmass_ns  !< non-structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: stemmass_s   !< structural stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: nstemmass_ns !< non-structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: nstemmass_s  !< structural nitrogen stem mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass     !< root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass_ns  !< non-structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: rootmass_s   !< structural root carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: nrootmass_ns !< non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: nrootmass_s  !< structural nitrogen root mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 real, dimension(ilg,iccp1), intent(inout) :: litrmass     !< litter mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: gleafmas     !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: gleafmas     !< green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: gleafmas_ns  !< non-structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
 real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green leaf carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: ngleafmas_ns !< non-structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
-!real, dimension(ilg,icc), intent(inout)  :: ngleafmas_s  !< structural nitrogen green leaf mass for each of the 9 ctem pfts, \f$g n/m^2\f$
 
 real, dimension(ilg,iccp1), intent(inout) :: nh4_mass     !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
 real, dimension(ilg,iccp1), intent(inout) :: no3_mass     !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-real,dimension(ilg)                       :: nh4_mass_g   !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)                       :: no3_mass_g   !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
-
-
+real, dimension(ilg)                      :: nh4_mass_g   !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
+real, dimension(ilg)                      :: no3_mass_g   !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas    !<green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas_ns !<non-structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas_s  !<structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass    !<stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass_ns !<non-structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass_s  !<structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass    !<root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass_ns !<non-structural root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass_s  !<structural root nitrogen mass for individual PFTs, \f$g N/m^2\f
+real, dimension(ilg,iccp1), intent(inout) :: nlitrmass    !<litter nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: soilnmas     !<soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
 
 real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: rootns2s     !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)    :: nleafns2s    !< nitrogen flux from non-structural to structural leaf pool, \f$g n/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)    :: nstemns2s    !< nitrogen flux from non-structural to structural stem pool, \f$g n/m^2.day\f$
-!real, dimension(ilg,icc), intent(out)    :: nrootns2s    !< nitrogen flux from non-structural to structural root pool, \f$g n/m^2.day\f$
 real, dimension(ilg,icc) :: leafns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
 real, dimension(ilg,icc) :: stemns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
 real, dimension(ilg,icc) :: rootns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
@@ -463,7 +469,7 @@ real,dimension(ilg),intent(out)        :: nvol           !<grid avg. nitrogen vo
 real,dimension(ilg,iccp1),intent(out)  :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: appl_fert      !<daily applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
-real,dimension(ilg,iccp1),intent(out)  :: ndep_amm       !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$  
+real,dimension(ilg,iccp1),intent(out)  :: ndep_amm       !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,iccp1),intent(out)  :: ndep_nit       !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 
 !--------------- Local variables:
@@ -2182,15 +2188,16 @@ call peatDayEnd(il2)
 
 if (Ncycle_on) then
 
-   call n_processes(il1,          il2,          spinfast,        thliq,          thice,       thpor,      zbotw,        &
-                    tbar,         isand,        iday,            iyear,          radj,        daylngth,   lfstatus,     &
-                    THFC,         THLW,         fcancmx,         delzw,          sort,        ipeatland,  ROFB,         &
-                    CFLUX_GA,     USTARBS_GA,   soilPH,          nfertil,        ndeposit,    bnf,        bnf_anthrop,  &
-                    bnf_natural,  bnfveg,       nh4_mass,        nh4_mass_g,     no3_mass,    no3_mass_g, nvol,         &
-                    nvolveg,      nleach,       nleachveg,       nitrif,         nitrifveg,   no_nit,     no_nitveg,    &
-                    no_denit,     no_denitveg,  no_nitdenit,     no_nitdenitveg, n2o_nit,     n2o_nitveg, n2o_denit,    &
-                    n2o_denitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denit,       n2_denitveg, appl_fert,  ndep_amm,     &
-                    ndep_nit)
+   call n_processes(il1,           il2,          spinfast,        thliq,          thice,       thpor,        zbotw,          &
+                    tbar,          isand,        iday,            iyear,          radj,        daylngth,     lfstatus,       &
+                    THFC,          THLW,         fcancmx,         delzw,          sort,        ipeatland,    ROFB,           &
+                    CFLUX_GA,      USTARBS_GA,   soilPH,          nfertil,        ndeposit,    ngleafmas,    ngleafmas_ns,   &
+                    ngleafmas_s,   nstemmass,    nstemmass_ns,    nstemmass_s,    nrootmass,   nrootmass_ns, nrootmass_s,    &
+                    nlitrmass,     soilnmas,     bnf,             bnf_anthrop,    bnf_natural, bnfveg,       nh4_mass,       &
+                    nh4_mass_g,    no3_mass,     no3_mass_g,      nvol,           nvolveg,     nleach,       nleachveg,      &
+                    nitrif,        nitrifveg,    no_nit,          no_nitveg,      no_denit,    no_denitveg,  no_nitdenit,    &
+                    no_nitdenitveg,n2o_nit,      n2o_nitveg,      n2o_denit,      n2o_denitveg,n2o_nitdenit, n2o_nitdenitveg,&
+                    n2_denit,      n2_denitveg,  appl_fert,       ndep_amm,       ndep_nit)
 
 endif
 

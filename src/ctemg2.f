@@ -61,6 +61,10 @@
      +      n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,
      +      n2_denitveggat, nvolgat, nvolveggat, nleachgat,
      +      nleachveggat, appl_fertgat, ndep_ammgat, ndep_nitgat,
+     +      ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,
+     +      nstemmassgat, nstemmassgat_ns, nstemmassgat_s,
+     +      nrootmassgat, nrootmassgat_ns, nrootmassgat_s,
+     +      nlitrmassgat, soilnmasgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -104,11 +108,11 @@ c
      &      nbpvegrow,   hetroresvegrow, autoresvegrow,litresvegrow,
      &      soilcresvegrow, burnvegfrow, pstemmassrow,pgleafmassrow,
      &      ch4WetSpecrow, slopefracrow,
-     &      wetfdynrow, ch4WetDynrow, ch4soillsrow,
-     &      twarmmrow,    tcoldmrow,     gdd5row,
-     1      aridityrow, srplsmonrow,  defctmonrow, anndefctrow,
-     2      annsrplsrow,   annpcprow,  dry_season_lengthrow,
-     &      leafns2srow, stemns2srow, rootns2srow,
+     &      wetfdynrow,  ch4WetDynrow, ch4soillsrow,
+     &      twarmmrow,   tcoldmrow,    gdd5row,
+     1      aridityrow,  srplsmonrow,  defctmonrow, anndefctrow,
+     2      annsrplsrow, annpcprow,    dry_season_lengthrow,
+     &      leafns2srow, stemns2srow,  rootns2srow,
      &      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow,
      3      anmossrow,rmlmossrow,gppmossrow,armossrow,nppmossrow,
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
@@ -120,15 +124,22 @@ c
      +      n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,
      +      n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,
      +      n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,
-     +      nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow)
+     +      nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow,
+     +      ngleafmasrow, ngleafmasnsrow, ngleafmassrow,
+     +      nstemmassrow, nstemmassnsrow, nstemmasssrow,
+     +      nrootmassrow, nrootmassnsrow, nrootmasssrow,
+     +      nlitrmassrow, soilnmasrow)
 
 
+c     Jan 14 2019    Bring in N cycle vars
+c     A. Asaadi
+c
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
 c     March 19 2015   Gathering of peatland variables
 c     Yuanqiao Wu
 c
-C     July 12 2013    Bring in the ctem params use statement
+c     July 12 2013    Bring in the ctem params use statement
 c     J. Melton
 
 c     July 28 2009    Gather operation on CTEM variables.
@@ -397,8 +408,14 @@ c--- Nitrogen related variables
      +     n2o_nitdenitveggat(ilg,iccp1),n2_denitgat(ilg),
      +     n2_denitveggat(ilg,iccp1),nvolgat(ilg),
      +     nvolveggat(ilg,iccp1),nleachgat(ilg),
-     +     nleachveggat(ilg,iccp1), appl_fertgat(ilg,iccp1),
-     +     ndep_ammgat(ilg,iccp1), ndep_nitgat(ilg,iccp1), 
+     +     nleachveggat(ilg,iccp1),  appl_fertgat(ilg,iccp1),
+     +     ndep_ammgat(ilg,iccp1),   ndep_nitgat(ilg,iccp1),
+     +     ngleafmasgat(ilg,icc),   ngleafmasgat_ns(ilg,icc),
+     +     ngleafmasgat_s(ilg,icc), nstemmassgat(ilg,icc),
+     +     nstemmassgat_ns(ilg,icc),nstemmassgat_s(ilg,icc),
+     +     nrootmassgat(ilg,icc),   nrootmassgat_ns(ilg,icc),
+     +     nrootmassgat_s(ilg,icc), nlitrmassgat(ilg,iccp1),
+     +     soilnmasgat(ilg,iccp1),
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
@@ -415,7 +432,13 @@ c--- Nitrogen related variables
      +     n2_denitvegrow(nlat,nmos,iccp1),nvolrow(nlat,nmos),
      +     nvolvegrow(nlat,nmos,iccp1),nleachrow(nlat,nmos),
      +     nleachvegrow(nlat,nmos,iccp1), appl_fertrow(nlat,nmos,iccp1),
-     +     ndep_ammrow(nlat,nmos,iccp1),ndep_nitrow(nlat,nmos,iccp1)
+     +     ndep_ammrow(nlat,nmos,iccp1), ndep_nitrow(nlat,nmos,iccp1),
+     +     ngleafmasrow(nlat,nmos,icc), ngleafmasnsrow(nlat,nmos,icc),
+     +     ngleafmassrow(nlat,nmos,icc), nstemmassrow(nlat,nmos,icc),
+     +     nstemmassnsrow(nlat,nmos,icc),nstemmasssrow(nlat,nmos,icc),
+     +     nrootmassrow(nlat,nmos,icc), nrootmassnsrow(nlat,nmos,icc),
+     +     nrootmasssrow(nlat,nmos,icc), nlitrmassrow(nlat,nmos,iccp1),
+     +     soilnmasrow(nlat,nmos,iccp1)
 
 
 c----------------------------------------------------------------------
@@ -583,6 +606,16 @@ c
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
           pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
 
+          ngleafmasgat(k,l)     = ngleafmasrow(ilmos(k),jlmos(k),l)
+          ngleafmasgat_ns(k,l)  = ngleafmasnsrow(ilmos(k),jlmos(k),l)
+          ngleafmasgat_s(k,l)   = ngleafmassrow(ilmos(k),jlmos(k),l)
+          nstemmassgat(k,l)     = nstemmassrow(ilmos(k),jlmos(k),l)
+          nstemmassgat_ns(k,l)  = nstemmassnsrow(ilmos(k),jlmos(k),l)
+          nstemmassgat_s(k,l)   = nstemmasssrow(ilmos(k),jlmos(k),l)
+          nrootmassgat(k,l)     = nrootmassrow(ilmos(k),jlmos(k),l)
+          nrootmassgat_ns(k,l)  = nrootmassnsrow(ilmos(k),jlmos(k),l)
+          nrootmassgat_s(k,l)   = nrootmasssrow(ilmos(k),jlmos(k),l)
+
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)
           emit_cogat(k,l)   = emit_corow(ilmos(k),jlmos(k),l)
@@ -625,7 +658,9 @@ c
           appl_fertgat(k,l)     = appl_fertrow(ilmos(k),jlmos(k),l)
           ndep_ammgat(k,l)      = ndep_ammrow(ilmos(k),jlmos(k),l)
           ndep_nitgat(k,l)      = ndep_nitrow(ilmos(k),jlmos(k),l)
-          
+          nlitrmassgat(k,l)     = nlitrmassrow(ilmos(k),jlmos(k),l)
+          soilnmasgat(k,l)      = soilnmasrow(ilmos(k),jlmos(k),l)
+
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)

@@ -220,6 +220,16 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: pgleafmass   !<root mass from previous timestep, is value before fire. used by burntobare subroutine
     real, allocatable, dimension(:,:,:) :: fcancmx      !<max. fractional coverage of ctem's pfts, but this can be
                                                         !<modified by land-use change, and competition between pfts
+    real, allocatable, dimension(:,:,:) :: ngleafmas    !<green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: ngleafmas_ns !<non-structural green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: ngleafmas_s  !<structural green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nstemmass    !<stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nstemmass_ns !<non-structural stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nstemmass_s  !<structural stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nrootmass    !<root nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nrootmass_ns !<non-structural root nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nrootmass_s  !<structural root nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+
     real, allocatable, dimension(:,:,:) :: ailcg        !<Green LAI for CTEM's pfts
     real, allocatable, dimension(:,:,:) :: ailcgs       !<Green LAI for canopy over snow sub-area
     real, allocatable, dimension(:,:,:) :: fcancs       !<Fraction of canopy over snow for ctem's pfts
@@ -305,7 +315,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: appl_fert       !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_amm        !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_nit        !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    
+
 ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
     real, allocatable, dimension(:,:) :: co2conc               !<ATMOS. CO2 CONC. IN PPM
@@ -398,7 +408,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: n2_denit      !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nvol          !<grid avg. volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nleach        !<grid avg. leaching from no3_mass (i.e., nitrate) pool (\f$g N/m^2 day\f$)
-    
+
 !allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
     real, allocatable, dimension(:,:,:) :: ailc        !<lumped lai for class' 4 pfts
@@ -429,8 +439,10 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: litresveg   !<
     real, allocatable, dimension(:,:,:) :: soilcresveg !<
     real, allocatable, dimension(:,:,:) :: humiftrsveg !<
-    real, allocatable, dimension(:,:,:) :: nh4_mass    !<ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-    real, allocatable, dimension(:,:,:) :: no3_mass    !<nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nh4_mass    !<ammonium mass for individual PFTs + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: no3_mass    !<nitrate mass for individual PFTs + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nlitrmass   !<litter nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: soilnmas    !<soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
 
 ! allocated with nlat,nmos,{some number}:
     integer, allocatable, dimension(:,:,:):: colddays  !<cold days counter for tracking days below a certain
@@ -480,6 +492,16 @@ type veg_gat
     real, allocatable, dimension(:,:) :: pgleafmass   !<root mass from previous timestep, is value before fire. used by burntobare subroutine
     real, allocatable, dimension(:,:) :: fcancmx      !<max. fractional coverage of ctem's 9 pfts, but this can be
                                                       !<modified by land-use change, and competition between pfts
+    real, allocatable, dimension(:,:) :: ngleafmas    !<green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: ngleafmas_ns !<non-structural green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: ngleafmas_s  !<structural green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nstemmass    !<stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nstemmass_ns !<non-structural stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nstemmass_s  !<structural stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nrootmass    !<root nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nrootmass_ns !<non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nrootmass_s  !<structural root nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+
     real, allocatable, dimension(:)   :: gavglai      !<grid averaged green leaf area index
     real, allocatable, dimension(:)   :: lightng      !<total lightning frequency, flashes/km2.year
     real, allocatable, dimension(:,:) :: zolnc        !<lumped log of roughness length for class' 4 pfts
@@ -523,6 +545,8 @@ type veg_gat
     real, allocatable, dimension(:,:) :: vgbiomass_veg  !<structural vegetation biomass for each pft
     real, allocatable, dimension(:,:) :: nh4_mass   !<ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: no3_mass   !<nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nlitrmass  !<litter nitrogen mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: soilnmas   !<soil nitrogen mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
 
     real, allocatable, dimension(:,:) :: emit_co2   !<carbon dioxide
     real, allocatable, dimension(:,:) :: emit_co    !<carbon monoxide
@@ -616,7 +640,7 @@ type veg_gat
     real, allocatable, dimension(:) :: n2_denit     !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nvol         !<grid avg. volatilization loss from ammonium pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nleach       !<grid avg. leaching from nitrate pool (\f$g N/m^2 day\f$)
-    
+
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
@@ -636,7 +660,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: appl_fert       !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_amm        !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_nit        !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    
+
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
     real, allocatable, dimension(:) :: anmoss     !<net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -845,8 +869,19 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: totcmass_mo   !<
       real, allocatable, dimension(:,:,:) :: litrmass_mo   !<
       real, allocatable, dimension(:,:,:) :: soilcmas_mo   !<
-      real, allocatable, dimension(:,:,:) :: nh4_mass_mo   !<
-      real, allocatable, dimension(:,:,:) :: no3_mass_mo   !<
+      real, allocatable, dimension(:,:,:) :: nh4_mass_mo    !<
+      real, allocatable, dimension(:,:,:) :: no3_mass_mo    !<
+      real, allocatable, dimension(:,:,:) :: ngleafmas_mo   !<
+      real, allocatable, dimension(:,:,:) :: ngleafmasns_mo !<
+      real, allocatable, dimension(:,:,:) :: ngleafmass_mo  !<
+      real, allocatable, dimension(:,:,:) :: nstemmass_mo   !<
+      real, allocatable, dimension(:,:,:) :: nstemmassns_mo !<
+      real, allocatable, dimension(:,:,:) :: nstemmasss_mo  !<
+      real, allocatable, dimension(:,:,:) :: nrootmass_mo   !<
+      real, allocatable, dimension(:,:,:) :: nrootmassns_mo !<
+      real, allocatable, dimension(:,:,:) :: nrootmasss_mo  !<
+      real, allocatable, dimension(:,:,:) :: nlitrmass_mo   !<
+      real, allocatable, dimension(:,:,:) :: soilnmas_mo    !<
       real, allocatable, dimension(:,:,:) :: nep_mo        !<
       real, allocatable, dimension(:,:,:) :: litres_mo     !<
       real, allocatable, dimension(:,:,:) :: soilcres_mo   !<
@@ -913,8 +948,20 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: rootmasss_mo_g  !<
     real, allocatable, dimension(:) :: litrmass_mo_g   !<
     real, allocatable, dimension(:) :: soilcmas_mo_g   !<
-    real, allocatable, dimension(:) :: nh4_mass_mo_g   !<
-    real, allocatable, dimension(:) :: no3_mass_mo_g   !<
+    real, allocatable, dimension(:) :: nh4_mass_mo_g    !<
+    real, allocatable, dimension(:) :: no3_mass_mo_g    !<
+    real, allocatable, dimension(:) :: ngleafmas_mo_g   !<
+    real, allocatable, dimension(:) :: ngleafmasns_mo_g !<
+    real, allocatable, dimension(:) :: ngleafmass_mo_g  !<
+    real, allocatable, dimension(:) :: nstemmass_mo_g   !<
+    real, allocatable, dimension(:) :: nstemmassns_mo_g !<
+    real, allocatable, dimension(:) :: nstemmasss_mo_g  !<
+    real, allocatable, dimension(:) :: nrootmass_mo_g   !<
+    real, allocatable, dimension(:) :: nrootmassns_mo_g !<
+    real, allocatable, dimension(:) :: nrootmasss_mo_g  !<
+    real, allocatable, dimension(:) :: nlitrmass_mo_g   !<
+    real, allocatable, dimension(:) :: soilnmas_mo_g    !<
+
     real, allocatable, dimension(:) :: litrfall_mo_g   !<
     real, allocatable, dimension(:) :: humiftrs_mo_g   !<
     real, allocatable, dimension(:) :: npp_mo_g        !<
@@ -1009,8 +1056,20 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: totcmass_mo_t   !<
       real, allocatable, dimension(:,:) :: litrmass_mo_t   !<
       real, allocatable, dimension(:,:) :: soilcmas_mo_t   !<
-      real, allocatable, dimension(:,:) :: nh4_mass_mo_t   !<
-      real, allocatable, dimension(:,:) :: no3_mass_mo_t   !<
+      real, allocatable, dimension(:,:) :: nh4_mass_mo_t    !<
+      real, allocatable, dimension(:,:) :: no3_mass_mo_t    !<
+      real, allocatable, dimension(:,:) :: ngleafmas_mo_t   !<
+      real, allocatable, dimension(:,:) :: ngleafmasns_mo_t !<
+      real, allocatable, dimension(:,:) :: ngleafmass_mo_t  !<
+      real, allocatable, dimension(:,:) :: nstemmass_mo_t   !<
+      real, allocatable, dimension(:,:) :: nstemmassns_mo_t !<
+      real, allocatable, dimension(:,:) :: nstemmasss_mo_t  !<
+      real, allocatable, dimension(:,:) :: nrootmass_mo_t   !<
+      real, allocatable, dimension(:,:) :: nrootmassns_mo_t !<
+      real, allocatable, dimension(:,:) :: nrootmasss_mo_t  !<
+      real, allocatable, dimension(:,:) :: nlitrmass_mo_t   !<
+      real, allocatable, dimension(:,:) :: soilnmas_mo_t    !<
+
       real, allocatable, dimension(:,:) :: nep_mo_t        !<
       real, allocatable, dimension(:,:) :: litres_mo_t     !<
       real, allocatable, dimension(:,:) :: soilcres_mo_t   !<
@@ -1103,8 +1162,19 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: totcmass_yr    !<
       real, allocatable, dimension(:,:,:) :: litrmass_yr    !<
       real, allocatable, dimension(:,:,:) :: soilcmas_yr    !<
-      real, allocatable, dimension(:,:,:) :: nh4_mass_yr    !<
-      real, allocatable, dimension(:,:,:) :: no3_mass_yr    !<
+      real, allocatable, dimension(:,:,:) :: nh4_mass_yr     !<
+      real, allocatable, dimension(:,:,:) :: no3_mass_yr     !<
+      real, allocatable, dimension(:,:,:) :: ngleafmas_yr    !<
+      real, allocatable, dimension(:,:,:) :: ngleafmasns_yr  !<
+      real, allocatable, dimension(:,:,:) :: ngleafmass_yr   !<
+      real, allocatable, dimension(:,:,:) :: nstemmass_yr    !<
+      real, allocatable, dimension(:,:,:) :: nstemmassns_yr  !<
+      real, allocatable, dimension(:,:,:) :: nstemmasss_yr   !<
+      real, allocatable, dimension(:,:,:) :: nrootmass_yr    !<
+      real, allocatable, dimension(:,:,:) :: nrootmassns_yr  !<
+      real, allocatable, dimension(:,:,:) :: nrootmasss_yr   !<
+      real, allocatable, dimension(:,:,:) :: nlitrmass_yr    !<
+      real, allocatable, dimension(:,:,:) :: soilnmas_yr     !<
       real, allocatable, dimension(:,:,:) :: nep_yr         !<
       real, allocatable, dimension(:,:,:) :: litres_yr      !<
       real, allocatable, dimension(:,:,:) :: soilcres_yr    !<
@@ -1155,64 +1225,75 @@ type ctem_gridavg_annual
 ! (denoted by name ending in "_yr_g")
 
 ! allocated with nlat:
-    real, allocatable, dimension(:) :: laimaxg_yr_g    !<
-    real, allocatable, dimension(:) :: gleafmas_yr_g   !<
-    real, allocatable, dimension(:) :: gleafmasns_yr_g !<
-    real, allocatable, dimension(:) :: gleafmass_yr_g  !<
-    real, allocatable, dimension(:) :: stemmass_yr_g   !<
-    real, allocatable, dimension(:) :: stemmassns_yr_g !<
-    real, allocatable, dimension(:) :: stemmasss_yr_g  !<
-    real, allocatable, dimension(:) :: rootmass_yr_g   !<
-    real, allocatable, dimension(:) :: rootmassns_yr_g !<
-    real, allocatable, dimension(:) :: rootmasss_yr_g  !<
-    real, allocatable, dimension(:) :: litrmass_yr_g   !<
-    real, allocatable, dimension(:) :: soilcmas_yr_g   !<
-    real, allocatable, dimension(:) :: nh4_mass_yr_g   !<
-    real, allocatable, dimension(:) :: no3_mass_yr_g   !<
-    real, allocatable, dimension(:) :: npp_yr_g        !<
-    real, allocatable, dimension(:) :: gpp_yr_g        !<
+    real, allocatable, dimension(:) :: laimaxg_yr_g     !<
+    real, allocatable, dimension(:) :: gleafmas_yr_g    !<
+    real, allocatable, dimension(:) :: gleafmasns_yr_g  !<
+    real, allocatable, dimension(:) :: gleafmass_yr_g   !<
+    real, allocatable, dimension(:) :: stemmass_yr_g    !<
+    real, allocatable, dimension(:) :: stemmassns_yr_g  !<
+    real, allocatable, dimension(:) :: stemmasss_yr_g   !<
+    real, allocatable, dimension(:) :: rootmass_yr_g    !<
+    real, allocatable, dimension(:) :: rootmassns_yr_g  !<
+    real, allocatable, dimension(:) :: rootmasss_yr_g   !<
+    real, allocatable, dimension(:) :: litrmass_yr_g    !<
+    real, allocatable, dimension(:) :: soilcmas_yr_g    !<
+    real, allocatable, dimension(:) :: nh4_mass_yr_g    !<
+    real, allocatable, dimension(:) :: no3_mass_yr_g    !<
+    real, allocatable, dimension(:) :: ngleafmas_yr_g   !<
+    real, allocatable, dimension(:) :: ngleafmasns_yr_g !<
+    real, allocatable, dimension(:) :: ngleafmass_yr_g  !<
+    real, allocatable, dimension(:) :: nstemmass_yr_g   !<
+    real, allocatable, dimension(:) :: nstemmassns_yr_g !<
+    real, allocatable, dimension(:) :: nstemmasss_yr_g  !<
+    real, allocatable, dimension(:) :: nrootmass_yr_g   !<
+    real, allocatable, dimension(:) :: nrootmassns_yr_g !<
+    real, allocatable, dimension(:) :: nrootmasss_yr_g  !<
+    real, allocatable, dimension(:) :: nlitrmass_yr_g   !<
+    real, allocatable, dimension(:) :: soilnmas_yr_g    !<
+    real, allocatable, dimension(:) :: npp_yr_g           !<
+    real, allocatable, dimension(:) :: gpp_yr_g           !<
     real, allocatable, dimension(:) :: leafns2s_yr_g      !<
     real, allocatable, dimension(:) :: stemns2s_yr_g      !<
     real, allocatable, dimension(:) :: rootns2s_yr_g      !<
     real, allocatable, dimension(:) :: re_alloc_s2l_yr_g  !<
     real, allocatable, dimension(:) :: re_alloc_r2l_yr_g  !<
     real, allocatable, dimension(:) :: re_alloc_sr2l_yr_g !<
-    real, allocatable, dimension(:) :: nep_yr_g        !<
-    real, allocatable, dimension(:) :: nbp_yr_g        !<
-    real, allocatable, dimension(:) :: hetrores_yr_g   !<
-    real, allocatable, dimension(:) :: autores_yr_g    !<
-    real, allocatable, dimension(:) :: litres_yr_g     !<
-    real, allocatable, dimension(:) :: soilcres_yr_g   !<
-    real, allocatable, dimension(:) :: vgbiomas_yr_g   !<
-    real, allocatable, dimension(:) :: vgbiomasns_yr_g !<
-    real, allocatable, dimension(:) :: vgbiomass_yr_g  !<
-    real, allocatable, dimension(:) :: totcmass_yr_g   !<
-    real, allocatable, dimension(:) :: emit_co2_yr_g   !<
-    real, allocatable, dimension(:) :: emit_co_yr_g    !<
-    real, allocatable, dimension(:) :: emit_ch4_yr_g   !<
-    real, allocatable, dimension(:) :: emit_nmhc_yr_g  !<
-    real, allocatable, dimension(:) :: emit_h2_yr_g    !<
-    real, allocatable, dimension(:) :: emit_nox_yr_g   !<
-    real, allocatable, dimension(:) :: emit_n2o_yr_g   !<
-    real, allocatable, dimension(:) :: emit_pm25_yr_g  !<
-    real, allocatable, dimension(:) :: emit_tpm_yr_g   !<
-    real, allocatable, dimension(:) :: emit_tc_yr_g    !<
-    real, allocatable, dimension(:) :: emit_oc_yr_g    !<
-    real, allocatable, dimension(:) :: emit_bc_yr_g    !<
-    real, allocatable, dimension(:) :: smfuncveg_yr_g  !<
-    real, allocatable, dimension(:) :: luc_emc_yr_g    !<
-    real, allocatable, dimension(:) :: lucltrin_yr_g   !<
-    real, allocatable, dimension(:) :: lucsocin_yr_g   !<
-    real, allocatable, dimension(:) :: burnfrac_yr_g   !<
-    real, allocatable, dimension(:) :: bterm_yr_g      !<
-    real, allocatable, dimension(:) :: lterm_yr_g      !<
-    real, allocatable, dimension(:) :: mterm_yr_g      !<
-    real, allocatable, dimension(:) :: ch4WetSpec_yr_g !<
-    real, allocatable, dimension(:) :: wetfdyn_yr_g    !<
-    real, allocatable, dimension(:) :: ch4WetDyn_yr_g  !<
-    real, allocatable, dimension(:) :: ch4soills_yr_g  !<
-    real, allocatable, dimension(:) :: veghght_yr_g    !<
-    real, allocatable, dimension(:) :: peatdep_yr_g    !<
+    real, allocatable, dimension(:) :: nep_yr_g         !<
+    real, allocatable, dimension(:) :: nbp_yr_g         !<
+    real, allocatable, dimension(:) :: hetrores_yr_g    !<
+    real, allocatable, dimension(:) :: autores_yr_g     !<
+    real, allocatable, dimension(:) :: litres_yr_g      !<
+    real, allocatable, dimension(:) :: soilcres_yr_g    !<
+    real, allocatable, dimension(:) :: vgbiomas_yr_g    !<
+    real, allocatable, dimension(:) :: vgbiomasns_yr_g  !<
+    real, allocatable, dimension(:) :: vgbiomass_yr_g   !<
+    real, allocatable, dimension(:) :: totcmass_yr_g    !<
+    real, allocatable, dimension(:) :: emit_co2_yr_g    !<
+    real, allocatable, dimension(:) :: emit_co_yr_g     !<
+    real, allocatable, dimension(:) :: emit_ch4_yr_g    !<
+    real, allocatable, dimension(:) :: emit_nmhc_yr_g   !<
+    real, allocatable, dimension(:) :: emit_h2_yr_g     !<
+    real, allocatable, dimension(:) :: emit_nox_yr_g    !<
+    real, allocatable, dimension(:) :: emit_n2o_yr_g    !<
+    real, allocatable, dimension(:) :: emit_pm25_yr_g   !<
+    real, allocatable, dimension(:) :: emit_tpm_yr_g    !<
+    real, allocatable, dimension(:) :: emit_tc_yr_g     !<
+    real, allocatable, dimension(:) :: emit_oc_yr_g     !<
+    real, allocatable, dimension(:) :: emit_bc_yr_g     !<
+    real, allocatable, dimension(:) :: smfuncveg_yr_g   !<
+    real, allocatable, dimension(:) :: luc_emc_yr_g     !<
+    real, allocatable, dimension(:) :: lucltrin_yr_g    !<
+    real, allocatable, dimension(:) :: lucsocin_yr_g    !<
+    real, allocatable, dimension(:) :: burnfrac_yr_g    !<
+    real, allocatable, dimension(:) :: bterm_yr_g       !<
+    real, allocatable, dimension(:) :: lterm_yr_g       !<
+    real, allocatable, dimension(:) :: mterm_yr_g       !<
+    real, allocatable, dimension(:) :: ch4WetSpec_yr_g  !<
+    real, allocatable, dimension(:) :: wetfdyn_yr_g     !<
+    real, allocatable, dimension(:) :: ch4WetDyn_yr_g   !<
+    real, allocatable, dimension(:) :: ch4soills_yr_g   !<
+    real, allocatable, dimension(:) :: veghght_yr_g     !<
+    real, allocatable, dimension(:) :: peatdep_yr_g     !<
     real, allocatable, dimension(:) :: bnf_yr_g         !<
     real, allocatable, dimension(:) :: bnf_anthrop_yr_g !<
     real, allocatable, dimension(:) :: bnf_natural_yr_g !<
@@ -1266,8 +1347,19 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: totcmass_yr_t   !<
       real, allocatable, dimension(:,:) :: litrmass_yr_t   !<
       real, allocatable, dimension(:,:) :: soilcmas_yr_t   !<
-      real, allocatable, dimension(:,:) :: nh4_mass_yr_t   !<
-      real, allocatable, dimension(:,:) :: no3_mass_yr_t   !<
+      real, allocatable, dimension(:,:) :: nh4_mass_yr_t    !<
+      real, allocatable, dimension(:,:) :: no3_mass_yr_t    !<
+      real, allocatable, dimension(:,:) :: ngleafmas_yr_t   !<
+      real, allocatable, dimension(:,:) :: ngleafmasns_yr_t !<
+      real, allocatable, dimension(:,:) :: ngleafmass_yr_t  !<
+      real, allocatable, dimension(:,:) :: nstemmass_yr_t   !<
+      real, allocatable, dimension(:,:) :: nstemmassns_yr_t !<
+      real, allocatable, dimension(:,:) :: nstemmasss_yr_t  !<
+      real, allocatable, dimension(:,:) :: nrootmass_yr_t   !<
+      real, allocatable, dimension(:,:) :: nrootmassns_yr_t !<
+      real, allocatable, dimension(:,:) :: nrootmasss_yr_t  !<
+      real, allocatable, dimension(:,:) :: nlitrmass_yr_t   !<
+      real, allocatable, dimension(:,:) :: soilnmas_yr_t    !<
       real, allocatable, dimension(:,:) :: nep_yr_t        !<
       real, allocatable, dimension(:,:) :: litres_yr_t     !<
       real, allocatable, dimension(:,:) :: soilcres_yr_t   !<
@@ -1429,21 +1521,16 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%lygleafmasmax(nlat,nmos,icc),&
          vrot%lystemmassmax(nlat,nmos,icc),&
          vrot%lyrootmassmax(nlat,nmos,icc),&
-         vrot%bnfveg(nlat,nmos,iccp1),&
-         vrot%nitrifveg(nlat,nmos,iccp1),&
-         vrot%no_nitveg(nlat,nmos,iccp1),&
-         vrot%no_denitveg(nlat,nmos,iccp1),&
-         vrot%no_nitdenitveg(nlat,nmos,iccp1),&
-         vrot%n2o_nitveg(nlat,nmos,iccp1),&
-         vrot%n2o_denitveg(nlat,nmos,iccp1),&
-         vrot%n2o_nitdenitveg(nlat,nmos,iccp1),&
-         vrot%n2_denitveg(nlat,nmos,iccp1),&
-         vrot%nvolveg(nlat,nmos,iccp1),&
-         vrot%nleachveg(nlat,nmos,iccp1),&
-         vrot%appl_fert(nlat,nmos,iccp1),&
-         vrot%ndep_amm(nlat,nmos,iccp1),&
-         vrot%ndep_nit(nlat,nmos,iccp1),&
-         
+         vrot%ngleafmas(nlat,nmos,icc),&
+         vrot%ngleafmas_ns(nlat,nmos,icc),&
+         vrot%ngleafmas_s(nlat,nmos,icc),&
+         vrot%nstemmass(nlat,nmos,icc),&
+         vrot%nstemmass_ns(nlat,nmos,icc),&
+         vrot%nstemmass_s(nlat,nmos,icc),&
+         vrot%nrootmass(nlat,nmos,icc),&
+         vrot%nrootmass_ns(nlat,nmos,icc),&
+         vrot%nrootmass_s(nlat,nmos,icc),&
+
 ! allocated with nlat,nmos:
          vrot%gavglai (nlat,nmos),&
          vrot%co2conc (nlat,nmos),&
@@ -1532,7 +1619,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%n2_denit(nlat,nmos),&
          vrot%nvol(nlat,nmos),&
          vrot%nleach(nlat,nmos),&
-         
+
 ! allocated with nlat,nmos,ican:
          vrot%zolnc(nlat,nmos,ican),&
          vrot%ailc(nlat,nmos,ican),&
@@ -1560,6 +1647,22 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%humiftrsveg(nlat,nmos,iccp1),&
          vrot%nh4_mass(nlat,nmos,iccp1),&
          vrot%no3_mass(nlat,nmos,iccp1),&
+         vrot%nlitrmass(nlat,nmos,iccp1),&
+         vrot%soilnmas(nlat,nmos,iccp1),&
+         vrot%bnfveg(nlat,nmos,iccp1),&
+         vrot%nitrifveg(nlat,nmos,iccp1),&
+         vrot%no_nitveg(nlat,nmos,iccp1),&
+         vrot%no_denitveg(nlat,nmos,iccp1),&
+         vrot%no_nitdenitveg(nlat,nmos,iccp1),&
+         vrot%n2o_nitveg(nlat,nmos,iccp1),&
+         vrot%n2o_denitveg(nlat,nmos,iccp1),&
+         vrot%n2o_nitdenitveg(nlat,nmos,iccp1),&
+         vrot%n2_denitveg(nlat,nmos,iccp1),&
+         vrot%nvolveg(nlat,nmos,iccp1),&
+         vrot%nleachveg(nlat,nmos,iccp1),&
+         vrot%appl_fert(nlat,nmos,iccp1),&
+         vrot%ndep_amm(nlat,nmos,iccp1),&
+         vrot%ndep_nit(nlat,nmos,iccp1),&
 
 ! allocated with nlat,nmos,{some number}:
          vrot%colddays(nlat,nmos,2),&
@@ -1690,7 +1793,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%n2_denit (ilg),&
          vgat%nvol (ilg),&
          vgat%nleach (ilg),&
-         
+
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
          vgat%gleafmas_ns (ilg,icc),&
@@ -1791,21 +1894,16 @@ allocate(vgat%grclarea(ilg),&
          vgat%lygleafmasmax(ilg,icc),&
          vgat%lystemmassmax(ilg,icc),&
          vgat%lyrootmassmax(ilg,icc),&
-         vgat%bnfveg(ilg,iccp1),&
-         vgat%nitrifveg(ilg,iccp1),&
-         vgat%no_nitveg(ilg,iccp1),&
-         vgat%no_denitveg(ilg,iccp1),&
-         vgat%no_nitdenitveg(ilg,iccp1),&
-         vgat%n2o_nitveg(ilg,iccp1),&
-         vgat%n2o_denitveg(ilg,iccp1),&
-         vgat%n2o_nitdenitveg(ilg,iccp1),&
-         vgat%n2_denitveg(ilg,iccp1),&
-         vgat%nvolveg(ilg,iccp1),&
-         vgat%nleachveg(ilg,iccp1),&
-         vgat%appl_fert(ilg,iccp1),&
-         vgat%ndep_amm(ilg,iccp1),&
-         vgat%ndep_nit(ilg,iccp1),&
-         
+         vgat%ngleafmas (ilg,icc),&
+         vgat%ngleafmas_ns (ilg,icc),&
+         vgat%ngleafmas_s (ilg,icc),&
+         vgat%nstemmass (ilg,icc),&
+         vgat%nstemmass_ns (ilg,icc),&
+         vgat%nstemmass_s (ilg,icc),&
+         vgat%nrootmass (ilg,icc),&
+         vgat%nrootmass_ns (ilg,icc),&
+         vgat%nrootmass_s (ilg,icc),&
+
 ! allocated with ilg, ican:
          vgat%zolnc (ilg,ican),&
          vgat%ailc (ilg,ican),&
@@ -1826,6 +1924,22 @@ allocate(vgat%grclarea(ilg),&
          vgat%humiftrsveg (ilg,iccp1),&
          vgat%nh4_mass (ilg,iccp1),&
          vgat%no3_mass (ilg,iccp1),&
+         vgat%nlitrmass (ilg,iccp1),&
+         vgat%soilnmas (ilg,iccp1),&
+         vgat%bnfveg(ilg,iccp1),&
+         vgat%nitrifveg(ilg,iccp1),&
+         vgat%no_nitveg(ilg,iccp1),&
+         vgat%no_denitveg(ilg,iccp1),&
+         vgat%no_nitdenitveg(ilg,iccp1),&
+         vgat%n2o_nitveg(ilg,iccp1),&
+         vgat%n2o_denitveg(ilg,iccp1),&
+         vgat%n2o_nitdenitveg(ilg,iccp1),&
+         vgat%n2_denitveg(ilg,iccp1),&
+         vgat%nvolveg(ilg,iccp1),&
+         vgat%nleachveg(ilg,iccp1),&
+         vgat%appl_fert(ilg,iccp1),&
+         vgat%ndep_amm(ilg,iccp1),&
+         vgat%ndep_nit(ilg,iccp1),&
 
 ! allocated with ilg,ignd:
 !        vgat%rgmgat(ilg,ignd),&
@@ -1896,12 +2010,15 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%vgbiomasns_mo (nlat,nmos,icc),&
          ctem_mo%vgbiomass_mo (nlat,nmos,icc),&
          ctem_mo%autores_mo (nlat,nmos,icc),&
-         ctem_mo%humiftrsveg_mo (nlat,nmos,iccp1),&
-         ctem_mo%totcmass_mo (nlat,nmos,iccp1),&
-         ctem_mo%litrmass_mo (nlat,nmos,iccp1),&
-         ctem_mo%soilcmas_mo (nlat,nmos,iccp1),&
-         ctem_mo%nh4_mass_mo (nlat,nmos,iccp1),&
-         ctem_mo%no3_mass_mo (nlat,nmos,iccp1),&
+         ctem_mo%ngleafmas_mo (nlat,nmos,icc),&
+         ctem_mo%ngleafmasns_mo (nlat,nmos,icc),&
+         ctem_mo%ngleafmass_mo (nlat,nmos,icc),&
+         ctem_mo%nstemmass_mo (nlat,nmos,icc),&
+         ctem_mo%nstemmassns_mo (nlat,nmos,icc),&
+         ctem_mo%nstemmasss_mo (nlat,nmos,icc),&
+         ctem_mo%nrootmass_mo (nlat,nmos,icc),&
+         ctem_mo%nrootmassns_mo (nlat,nmos,icc),&
+         ctem_mo%nrootmasss_mo (nlat,nmos,icc),&
          ctem_mo%nep_mo (nlat,nmos,iccp1),&
          ctem_mo%litres_mo (nlat,nmos,iccp1),&
          ctem_mo%soilcres_mo (nlat,nmos,iccp1),&
@@ -1923,6 +2040,15 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%bterm_mo (nlat,nmos,icc),&
          ctem_mo%mterm_mo (nlat,nmos,icc),&
          ctem_mo%smfuncveg_mo (nlat,nmos,icc),&
+!
+         ctem_mo%humiftrsveg_mo (nlat,nmos,iccp1),&
+         ctem_mo%totcmass_mo (nlat,nmos,iccp1),&
+         ctem_mo%litrmass_mo (nlat,nmos,iccp1),&
+         ctem_mo%soilcmas_mo (nlat,nmos,iccp1),&
+         ctem_mo%nh4_mass_mo (nlat,nmos,iccp1),&
+         ctem_mo%no3_mass_mo (nlat,nmos,iccp1),&
+         ctem_mo%nlitrmass_mo (nlat,nmos,iccp1),&
+         ctem_mo%soilnmas_mo (nlat,nmos,iccp1),&
          ctem_mo%bnf_mo (nlat,nmos,iccp1),&
          ctem_mo%bnf_anthrop_mo (nlat,nmos,icc),&
          ctem_mo%bnf_natural_mo (nlat,nmos,iccp1),&
@@ -1939,6 +2065,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%appl_fert_mo (nlat,nmos,iccp1),&
          ctem_mo%ndep_amm_mo (nlat,nmos,iccp1),&
          ctem_mo%ndep_nit_mo (nlat,nmos,iccp1),&
+!
          ctem_grd_mo%laimaxg_mo_g (nlat),&
          ctem_grd_mo%gleafmas_mo_g (nlat),&
          ctem_grd_mo%gleafmasns_mo_g (nlat),&
@@ -1953,6 +2080,17 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%soilcmas_mo_g (nlat),&
          ctem_grd_mo%nh4_mass_mo_g (nlat),&
          ctem_grd_mo%no3_mass_mo_g (nlat),&
+         ctem_grd_mo%ngleafmas_mo_g (nlat),&
+         ctem_grd_mo%ngleafmasns_mo_g (nlat),&
+         ctem_grd_mo%ngleafmass_mo_g (nlat),&
+         ctem_grd_mo%nstemmass_mo_g (nlat),&
+         ctem_grd_mo%nstemmassns_mo_g (nlat),&
+         ctem_grd_mo%nstemmasss_mo_g (nlat),&
+         ctem_grd_mo%nrootmass_mo_g (nlat),&
+         ctem_grd_mo%nrootmassns_mo_g (nlat),&
+         ctem_grd_mo%nrootmasss_mo_g (nlat),&
+         ctem_grd_mo%nlitrmass_mo_g (nlat),&
+         ctem_grd_mo%soilnmas_mo_g (nlat),&
          ctem_grd_mo%litrfall_mo_g (nlat),&
          ctem_grd_mo%humiftrs_mo_g (nlat),&
          ctem_grd_mo%npp_mo_g (nlat),&
@@ -2014,6 +2152,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%appl_fert_mo_g (nlat),&
          ctem_grd_mo%ndep_amm_mo_g (nlat),&
          ctem_grd_mo%ndep_nit_mo_g (nlat),&
+!
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmasns_mo_t (nlat,nmos),&
@@ -2043,6 +2182,17 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%soilcmas_mo_t (nlat,nmos),&
          ctem_tile_mo%nh4_mass_mo_t (nlat,nmos),&
          ctem_tile_mo%no3_mass_mo_t (nlat,nmos),&
+         ctem_tile_mo%ngleafmas_mo_t (nlat,nmos),&
+         ctem_tile_mo%ngleafmasns_mo_t (nlat,nmos),&
+         ctem_tile_mo%ngleafmass_mo_t (nlat,nmos),&
+         ctem_tile_mo%nstemmass_mo_t (nlat,nmos),&
+         ctem_tile_mo%nstemmassns_mo_t (nlat,nmos),&
+         ctem_tile_mo%nstemmasss_mo_t (nlat,nmos),&
+         ctem_tile_mo%nrootmass_mo_t (nlat,nmos),&
+         ctem_tile_mo%nrootmassns_mo_t (nlat,nmos),&
+         ctem_tile_mo%nrootmasss_mo_t (nlat,nmos),&
+         ctem_tile_mo%nlitrmass_mo_t (nlat,nmos),&
+         ctem_tile_mo%soilnmas_mo_t (nlat,nmos),&
          ctem_tile_mo%nep_mo_t (nlat,nmos),&
          ctem_tile_mo%litres_mo_t (nlat,nmos),&
          ctem_tile_mo%soilcres_mo_t (nlat,nmos),&
@@ -2090,6 +2240,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%appl_fert_mo_t (nlat,nmos),&
          ctem_tile_mo%ndep_amm_mo_t (nlat,nmos),&
          ctem_tile_mo%ndep_nit_mo_t (nlat,nmos),&
+!
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
          ctem_yr%gleafmasns_yr (nlat,nmos,icc),&
@@ -2100,6 +2251,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%rootmass_yr (nlat,nmos,icc),&
          ctem_yr%rootmassns_yr (nlat,nmos,icc),&
          ctem_yr%rootmasss_yr (nlat,nmos,icc),&
+         ctem_yr%litrmass_yr (nlat,nmos,iccp1),&
+         ctem_yr%soilcmas_yr (nlat,nmos,iccp1),&
          ctem_yr%npp_yr (nlat,nmos,icc),&
          ctem_yr%gpp_yr (nlat,nmos,icc),&
          ctem_yr%leafns2s_yr (nlat,nmos,icc),&
@@ -2113,8 +2266,17 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%vgbiomass_yr (nlat,nmos,icc),&
          ctem_yr%autores_yr (nlat,nmos,icc),&
          ctem_yr%totcmass_yr (nlat,nmos,iccp1),&
-         ctem_yr%litrmass_yr (nlat,nmos,iccp1),&
-         ctem_yr%soilcmas_yr (nlat,nmos,iccp1),&
+         ctem_yr%ngleafmas_yr (nlat,nmos,icc),&
+         ctem_yr%ngleafmasns_yr (nlat,nmos,icc),&
+         ctem_yr%ngleafmass_yr (nlat,nmos,icc),&
+         ctem_yr%nstemmass_yr (nlat,nmos,icc),&
+         ctem_yr%nstemmassns_yr (nlat,nmos,icc),&
+         ctem_yr%nstemmasss_yr (nlat,nmos,icc),&
+         ctem_yr%nrootmass_yr (nlat,nmos,icc),&
+         ctem_yr%nrootmassns_yr (nlat,nmos,icc),&
+         ctem_yr%nrootmasss_yr (nlat,nmos,icc),&
+         ctem_yr%nlitrmass_yr (nlat,nmos,iccp1),&
+         ctem_yr%soilnmas_yr (nlat,nmos,iccp1),&
          ctem_yr%nh4_mass_yr (nlat,nmos,iccp1),&
          ctem_yr%no3_mass_yr (nlat,nmos,iccp1),&
          ctem_yr%nep_yr (nlat,nmos,iccp1),&
@@ -2154,7 +2316,8 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%nleach_yr (nlat,nmos,iccp1),&
          ctem_yr%appl_fert_yr (nlat,nmos,iccp1),&
          ctem_yr%ndep_amm_yr (nlat,nmos,iccp1),&
-         ctem_yr%ndep_nit_yr (nlat,nmos,iccp1),&         
+         ctem_yr%ndep_nit_yr (nlat,nmos,iccp1),&
+!
          ctem_grd_yr%laimaxg_yr_g (nlat),&
          ctem_grd_yr%gleafmas_yr_g (nlat),&
          ctem_grd_yr%gleafmasns_yr_g (nlat),&
@@ -2169,6 +2332,17 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%soilcmas_yr_g (nlat),&
          ctem_grd_yr%nh4_mass_yr_g (nlat),&
          ctem_grd_yr%no3_mass_yr_g (nlat),&
+         ctem_grd_yr%ngleafmas_yr_g (nlat),&
+         ctem_grd_yr%ngleafmasns_yr_g (nlat),&
+         ctem_grd_yr%ngleafmass_yr_g (nlat),&
+         ctem_grd_yr%nstemmass_yr_g (nlat),&
+         ctem_grd_yr%nstemmassns_yr_g (nlat),&
+         ctem_grd_yr%nstemmasss_yr_g (nlat),&
+         ctem_grd_yr%nrootmass_yr_g (nlat),&
+         ctem_grd_yr%nrootmassns_yr_g (nlat),&
+         ctem_grd_yr%nrootmasss_yr_g (nlat),&
+         ctem_grd_yr%nlitrmass_yr_g (nlat),&
+         ctem_grd_yr%soilnmas_yr_g (nlat),&
          ctem_grd_yr%npp_yr_g (nlat),&
          ctem_grd_yr%gpp_yr_g (nlat),&
          ctem_grd_yr%leafns2s_yr_g (nlat),&
@@ -2229,6 +2403,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%appl_fert_yr_g (nlat),&
          ctem_grd_yr%ndep_amm_yr_g (nlat),&
          ctem_grd_yr%ndep_nit_yr_g (nlat),&
+!
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmasns_yr_t (nlat,nmos),&
@@ -2256,6 +2431,17 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%soilcmas_yr_t (nlat,nmos),&
          ctem_tile_yr%nh4_mass_yr_t (nlat,nmos),&
          ctem_tile_yr%no3_mass_yr_t (nlat,nmos),&
+         ctem_tile_yr%ngleafmas_yr_t (nlat,nmos),&
+         ctem_tile_yr%ngleafmasns_yr_t (nlat,nmos),&
+         ctem_tile_yr%ngleafmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%nstemmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%nstemmassns_yr_t (nlat,nmos),&
+         ctem_tile_yr%nstemmasss_yr_t (nlat,nmos),&
+         ctem_tile_yr%nrootmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%nrootmassns_yr_t (nlat,nmos),&
+         ctem_tile_yr%nrootmasss_yr_t (nlat,nmos),&
+         ctem_tile_yr%nlitrmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%soilnmas_yr_t (nlat,nmos),&
          ctem_tile_yr%nep_yr_t (nlat,nmos),&
          ctem_tile_yr%litres_yr_t (nlat,nmos),&
          ctem_tile_yr%soilcres_yr_t (nlat,nmos),&
@@ -2399,19 +2585,19 @@ integer :: j,k,l,m
         do l = 1,icc
 
             vrot%smfuncveg(j,k,l)   = 0.0
-            vrot%gleafmas(j,k,l)    = 0.
-            vrot%gleafmas_ns(j,k,l) = 0.
-            vrot%gleafmas_s(j,k,l)  = 0.
-            vrot%bleafmas(j,k,l)    = 0.
-            vrot%stemmass(j,k,l)    = 0.
-            vrot%stemmass_ns(j,k,l) = 0.
-            vrot%stemmass_s(j,k,l)  = 0.
-            vrot%rootmass(j,k,l)    = 0.
-            vrot%rootmass_ns(j,k,l) = 0.
-            vrot%rootmass_s(j,k,l)  = 0.
-            vrot%pstemmass(j,k,l)   = 0.
-            vrot%pgleafmass(j,k,l)  = 0.
-            vrot%litrfallveg(j,k,l) = 0.
+            vrot%gleafmas(j,k,l)    = 0.0
+            vrot%gleafmas_ns(j,k,l) = 0.0
+            vrot%gleafmas_s(j,k,l)  = 0.0
+            vrot%bleafmas(j,k,l)    = 0.0
+            vrot%stemmass(j,k,l)    = 0.0
+            vrot%stemmass_ns(j,k,l) = 0.0
+            vrot%stemmass_s(j,k,l)  = 0.0
+            vrot%rootmass(j,k,l)    = 0.0
+            vrot%rootmass_ns(j,k,l) = 0.0
+            vrot%rootmass_s(j,k,l)  = 0.0
+            vrot%pstemmass(j,k,l)   = 0.0
+            vrot%pgleafmass(j,k,l)  = 0.0
+            vrot%litrfallveg(j,k,l) = 0.0
             vrot%bterm(j,k,l)       = 0.0
             vrot%mterm(j,k,l)       = 0.0
             vrot%ailcg(j,k,l)       = 0.0
@@ -2477,6 +2663,15 @@ integer :: j,k,l,m
             vrot%re_alloc_s2l(j,k,l)   = 0.0
             vrot%re_alloc_r2l(j,k,l)   = 0.0
             vrot%re_alloc_sr2l(j,k,l)  = 0.0
+            vrot%ngleafmas(j,k,l)      = 0.0
+            vrot%ngleafmas_ns(j,k,l)   = 0.0
+            vrot%ngleafmas_s(j,k,l)    = 0.0
+            vrot%nstemmass(j,k,l)      = 0.0
+            vrot%nstemmass_ns(j,k,l)   = 0.0
+            vrot%nstemmass_s(j,k,l)    = 0.0
+            vrot%nrootmass(j,k,l)      = 0.0
+            vrot%nrootmass_ns(j,k,l)   = 0.0
+            vrot%nrootmass_s(j,k,l)    = 0.0
 
                 do m = 1, ignd
                     vrot%rmatctem(j,k,l,m) = 0.0
@@ -2485,14 +2680,14 @@ integer :: j,k,l,m
             end do !icc
             !
             do l = 1, iccp1
-                vrot%litrmass(j,k,l)    = 0.0
-                vrot%soilcmas(j,k,l)    = 0.0
-                vrot%hetroresveg(j,k,l) = 0.0
-                vrot%litresveg(j,k,l)   = 0.0
-                vrot%soilcresveg(j,k,l) = 0.0
-                vrot%nepveg(j,k,l)      = 0.0
-                vrot%nbpveg(j,k,l)      = 0.0
-                vrot%humiftrsveg(j,k,l) = 0.
+                vrot%litrmass(j,k,l)        = 0.0
+                vrot%soilcmas(j,k,l)        = 0.0
+                vrot%hetroresveg(j,k,l)     = 0.0
+                vrot%litresveg(j,k,l)       = 0.0
+                vrot%soilcresveg(j,k,l)     = 0.0
+                vrot%nepveg(j,k,l)          = 0.0
+                vrot%nbpveg(j,k,l)          = 0.0
+                vrot%humiftrsveg(j,k,l)     = 0.
                 vrot%bnfveg(j,k,l)          = 0.0
                 vrot%nitrifveg(j,k,l)       = 0.0
                 vrot%no_nitveg(j,k,l)       = 0.0
@@ -2506,6 +2701,8 @@ integer :: j,k,l,m
                 vrot%nleachveg(j,k,l)       = 0.0
                 vrot%nh4_mass(j,k,l)        = 0.0
                 vrot%no3_mass(j,k,l)        = 0.0
+                vrot%nlitrmass(j,k,l)       = 0.0
+                vrot%soilnmas(j,k,l)        = 0.0
                 vrot%appl_fert(j,k,l)       = 0.0
                 vrot%ndep_amm(j,k,l)        = 0.0
                 vrot%ndep_nit(j,k,l)        = 0.0
@@ -2552,8 +2749,19 @@ do i=1,nltest
     ctem_grd_mo%vgbiomasns_mo_g(i)=0.0
     ctem_grd_mo%vgbiomass_mo_g(i) =0.0
     ctem_grd_mo%totcmass_mo_g(i)  =0.0
-    ctem_grd_mo%nh4_mass_mo_g(i)  =0.0
-    ctem_grd_mo%no3_mass_mo_g(i)  =0.0
+    ctem_grd_mo%nh4_mass_mo_g(i)   =0.0
+    ctem_grd_mo%no3_mass_mo_g(i)   =0.0
+    ctem_grd_mo%ngleafmas_mo_g(i)  =0.0
+    ctem_grd_mo%ngleafmasns_mo_g(i)=0.0
+    ctem_grd_mo%ngleafmass_mo_g(i) =0.0
+    ctem_grd_mo%nstemmass_mo_g(i)  =0.0
+    ctem_grd_mo%nstemmassns_mo_g(i)=0.0
+    ctem_grd_mo%nstemmasss_mo_g(i) =0.0
+    ctem_grd_mo%nrootmass_mo_g(i)  =0.0
+    ctem_grd_mo%nrootmassns_mo_g(i)=0.0
+    ctem_grd_mo%nrootmasss_mo_g(i) =0.0
+    ctem_grd_mo%nlitrmass_mo_g(i)  =0.0
+    ctem_grd_mo%soilnmas_mo_g(i)   =0.0
 
   do m = 1, nmtest
         ctem_tile_mo%gleafmas_mo_t(i,m)  =0.0
@@ -2571,8 +2779,19 @@ do i=1,nltest
         ctem_tile_mo%vgbiomasns_mo_t(i,m)=0.0
         ctem_tile_mo%vgbiomass_mo_t(i,m) =0.0
         ctem_tile_mo%totcmass_mo_t(i,m)  =0.0
-        ctem_tile_mo%nh4_mass_mo_t(i,m)  =0.0
-        ctem_tile_mo%no3_mass_mo_t(i,m)  =0.0
+        ctem_tile_mo%nh4_mass_mo_t(i,m)   =0.0
+        ctem_tile_mo%no3_mass_mo_t(i,m)   =0.0
+        ctem_tile_mo%ngleafmas_mo_t(i,m)  =0.0
+        ctem_tile_mo%ngleafmasns_mo_t(i,m)=0.0
+        ctem_tile_mo%ngleafmass_mo_t(i,m) =0.0
+        ctem_tile_mo%nstemmass_mo_t(i,m)  =0.0
+        ctem_tile_mo%nstemmassns_mo_t(i,m)=0.0
+        ctem_tile_mo%nstemmasss_mo_t(i,m) =0.0
+        ctem_tile_mo%nrootmass_mo_t(i,m)  =0.0
+        ctem_tile_mo%nrootmassns_mo_t(i,m)=0.0
+        ctem_tile_mo%nrootmasss_mo_t(i,m) =0.0
+        ctem_tile_mo%nlitrmass_mo_t(i,m)  =0.0
+        ctem_tile_mo%soilnmas_mo_t(i,m)   =0.0
 
         do j = 1,icc
             ctem_mo%gleafmas_mo(i,m,j)  =0.0
@@ -2590,15 +2809,28 @@ do i=1,nltest
             ctem_mo%vgbiomasns_mo(i,m,j)=0.0
             ctem_mo%vgbiomass_mo(i,m,j) =0.0
             ctem_mo%totcmass_mo(i,m,j)  =0.0
-            ctem_mo%nh4_mass_mo(i,m,j)  =0.0
-            ctem_mo%no3_mass_mo(i,m,j)  =0.0
+            ctem_mo%nh4_mass_mo(i,m,j)   =0.0
+            ctem_mo%no3_mass_mo(i,m,j)   =0.0
+            ctem_mo%ngleafmas_mo(i,m,j)  =0.0
+            ctem_mo%ngleafmasns_mo(i,m,j)=0.0
+            ctem_mo%ngleafmass_mo(i,m,j) =0.0
+            ctem_mo%nstemmass_mo(i,m,j)  =0.0
+            ctem_mo%nstemmassns_mo(i,m,j)=0.0
+            ctem_mo%nstemmasss_mo(i,m,j) =0.0
+            ctem_mo%nrootmass_mo(i,m,j)  =0.0
+            ctem_mo%nrootmassns_mo(i,m,j)=0.0
+            ctem_mo%nrootmasss_mo(i,m,j) =0.0
+            ctem_mo%nlitrmass_mo(i,m,j)  =0.0
+            ctem_mo%soilnmas_mo(i,m,j)   =0.0
 
         end do
-            ctem_mo%litrmass_mo(i,m,iccp1)=0.0
-            ctem_mo%soilcmas_mo(i,m,iccp1)=0.0
-            ctem_mo%totcmass_mo(i,m,iccp1)=0.0
-            ctem_mo%nh4_mass_mo(i,m,iccp1)=0.0
-            ctem_mo%no3_mass_mo(i,m,iccp1)=0.0
+            ctem_mo%litrmass_mo(i,m,iccp1) =0.0
+            ctem_mo%soilcmas_mo(i,m,iccp1) =0.0
+            ctem_mo%totcmass_mo(i,m,iccp1) =0.0
+            ctem_mo%nh4_mass_mo(i,m,iccp1) =0.0
+            ctem_mo%no3_mass_mo(i,m,iccp1) =0.0
+            ctem_mo%nlitrmass_mo(i,m,iccp1)=0.0
+            ctem_mo%soilnmas_mo(i,m,iccp1) =0.0
   end do
 end do
 
@@ -2704,11 +2936,11 @@ do i=1,nltest
         ctem_tile_mo%lterm_mo_t(i,m)    =0.0
         ctem_tile_mo%mterm_mo_t(i,m)    =0.0
         ctem_tile_mo%ch4WetSpec_mo_t(i,m)=0.0
-        ctem_tile_mo%wetfdyn_mo_t(i,m)  =0.0
-        ctem_tile_mo%wetfpres_mo_t(i,m) =0.0
-        ctem_tile_mo%ch4WetDyn_mo_t(i,m)=0.0
-        ctem_tile_mo%ch4soills_mo_t(i,m)=0.0
-        ctem_tile_mo%wind_mo_t(i,m)     = 0.0
+        ctem_tile_mo%wetfdyn_mo_t(i,m)   =0.0
+        ctem_tile_mo%wetfpres_mo_t(i,m)  =0.0
+        ctem_tile_mo%ch4WetDyn_mo_t(i,m) =0.0
+        ctem_tile_mo%ch4soills_mo_t(i,m) =0.0
+        ctem_tile_mo%wind_mo_t(i,m)      = 0.0
         ctem_tile_mo%bnf_mo_t(i,m)         =0.0
         ctem_tile_mo%bnf_anthrop_mo_t(i,m) =0.0
         ctem_tile_mo%bnf_natural_mo_t(i,m) =0.0
@@ -2725,7 +2957,7 @@ do i=1,nltest
         ctem_tile_mo%appl_fert_mo_t(i,m)   =0.0
         ctem_tile_mo%ndep_amm_mo_t(i,m)    =0.0
         ctem_tile_mo%ndep_nit_mo_t(i,m)    =0.0
-        
+
         do j=1,icc
             ! per pft
             ctem_mo%laimaxg_mo(i,m,j) =0.0
@@ -2779,12 +3011,12 @@ do i=1,nltest
             ctem_mo%ndep_nit_mo(i,m,j)     =0.0
         end do
 
-        ctem_mo%nep_mo(i,m,iccp1)=0.0
-        ctem_mo%nbp_mo(i,m,iccp1)=0.0
-        ctem_mo%hetrores_mo(i,m,iccp1)=0.0
-        ctem_mo%litres_mo(i,m,iccp1)=0.0
-        ctem_mo%soilcres_mo(i,m,iccp1)=0.0
-        ctem_mo%humiftrsveg_mo(i,m,iccp1)=0.0
+        ctem_mo%nep_mo(i,m,iccp1)          =0.0
+        ctem_mo%nbp_mo(i,m,iccp1)          =0.0
+        ctem_mo%hetrores_mo(i,m,iccp1)     =0.0
+        ctem_mo%litres_mo(i,m,iccp1)       =0.0
+        ctem_mo%soilcres_mo(i,m,iccp1)     =0.0
+        ctem_mo%humiftrsveg_mo(i,m,iccp1)  =0.0
         ctem_mo%bnf_mo(i,m,iccp1)          =0.0
         ctem_mo%bnf_natural_mo(i,m,iccp1)  =0.0
         ctem_mo%nitrif_mo(i,m,iccp1)       =0.0
@@ -2824,20 +3056,31 @@ integer :: i,m,j
 
 do i=1,nltest
     ! Grid avg
-    ctem_grd_yr%laimaxg_yr_g(i)   =0.0
-    ctem_grd_yr%gleafmas_yr_g(i)  =0.0
-    ctem_grd_yr%gleafmasns_yr_g(i)=0.0
-    ctem_grd_yr%gleafmass_yr_g(i) =0.0
-    ctem_grd_yr%stemmass_yr_g(i)  =0.0
-    ctem_grd_yr%stemmassns_yr_g(i)=0.0
-    ctem_grd_yr%stemmasss_yr_g(i) =0.0
-    ctem_grd_yr%rootmass_yr_g(i)  =0.0
-    ctem_grd_yr%rootmassns_yr_g(i)=0.0
-    ctem_grd_yr%rootmasss_yr_g(i) =0.0
-    ctem_grd_yr%litrmass_yr_g(i)  =0.0
-    ctem_grd_yr%soilcmas_yr_g(i)  =0.0
-    ctem_grd_yr%nh4_mass_yr_g(i)  =0.0
-    ctem_grd_yr%no3_mass_yr_g(i)  =0.0
+    ctem_grd_yr%laimaxg_yr_g(i)    =0.0
+    ctem_grd_yr%gleafmas_yr_g(i)   =0.0
+    ctem_grd_yr%gleafmasns_yr_g(i) =0.0
+    ctem_grd_yr%gleafmass_yr_g(i)  =0.0
+    ctem_grd_yr%stemmass_yr_g(i)   =0.0
+    ctem_grd_yr%stemmassns_yr_g(i) =0.0
+    ctem_grd_yr%stemmasss_yr_g(i)  =0.0
+    ctem_grd_yr%rootmass_yr_g(i)   =0.0
+    ctem_grd_yr%rootmassns_yr_g(i) =0.0
+    ctem_grd_yr%rootmasss_yr_g(i)  =0.0
+    ctem_grd_yr%litrmass_yr_g(i)   =0.0
+    ctem_grd_yr%soilcmas_yr_g(i)   =0.0
+    ctem_grd_yr%nh4_mass_yr_g(i)   =0.0
+    ctem_grd_yr%no3_mass_yr_g(i)   =0.0
+    ctem_grd_yr%ngleafmas_yr_g(i)  =0.0
+    ctem_grd_yr%ngleafmasns_yr_g(i)=0.0
+    ctem_grd_yr%ngleafmass_yr_g(i) =0.0
+    ctem_grd_yr%nstemmass_yr_g(i)  =0.0
+    ctem_grd_yr%nstemmassns_yr_g(i)=0.0
+    ctem_grd_yr%nstemmasss_yr_g(i) =0.0
+    ctem_grd_yr%nrootmass_yr_g(i)  =0.0
+    ctem_grd_yr%nrootmassns_yr_g(i)=0.0
+    ctem_grd_yr%nrootmasss_yr_g(i) =0.0
+    ctem_grd_yr%nlitrmass_yr_g(i)  =0.0
+    ctem_grd_yr%soilnmas_yr_g(i)   =0.0
     ctem_grd_yr%vgbiomas_yr_g(i)  =0.0
     ctem_grd_yr%vgbiomasns_yr_g(i)=0.0
     ctem_grd_yr%vgbiomass_yr_g(i) =0.0
@@ -2898,162 +3141,184 @@ do i=1,nltest
     ctem_grd_yr%appl_fert_yr_g(i)   =0.0
     ctem_grd_yr%ndep_amm_yr_g(i)    =0.0
     ctem_grd_yr%ndep_nit_yr_g(i)    =0.0
-    
+
     do m = 1,nmtest
         ! Tile avg
-        ctem_tile_yr%laimaxg_yr_t(i,m)   =0.0
-        ctem_tile_yr%gleafmas_yr_t(i,m)  =0.0
-        ctem_tile_yr%gleafmasns_yr_t(i,m)=0.0
-        ctem_tile_yr%gleafmass_yr_t(i,m) =0.0
-        ctem_tile_yr%stemmass_yr_t(i,m)  =0.0
-        ctem_tile_yr%stemmassns_yr_t(i,m)=0.0
-        ctem_tile_yr%stemmasss_yr_t(i,m) =0.0
-        ctem_tile_yr%rootmass_yr_t(i,m)  =0.0
-        ctem_tile_yr%rootmassns_yr_t(i,m)=0.0
-        ctem_tile_yr%rootmasss_yr_t(i,m) =0.0
-        ctem_tile_yr%litrmass_yr_t(i,m)  =0.0
-        ctem_tile_yr%soilcmas_yr_t(i,m)  =0.0
-        ctem_tile_yr%nh4_mass_yr_t(i,m)  =0.0
-        ctem_tile_yr%no3_mass_yr_t(i,m)  =0.0
-        ctem_tile_yr%vgbiomas_yr_t(i,m)  =0.0
-        ctem_tile_yr%vgbiomasns_yr_t(i,m)=0.0
-        ctem_tile_yr%vgbiomass_yr_t(i,m) =0.0
-        ctem_tile_yr%totcmass_yr_t(i,m)  =0.0
-        ctem_tile_yr%veghght_yr_t(i,m)   =0.0
-        ctem_tile_yr%npp_yr_t(i,m)       =0.0
-        ctem_tile_yr%gpp_yr_t(i,m)       =0.0
-        ctem_tile_yr%leafns2s_yr_t(i,m)  =0.0
-        ctem_tile_yr%stemns2s_yr_t(i,m)  =0.0
-        ctem_tile_yr%rootns2s_yr_t(i,m)  =0.0
+        ctem_tile_yr%laimaxg_yr_t(i,m)    =0.0
+        ctem_tile_yr%gleafmas_yr_t(i,m)   =0.0
+        ctem_tile_yr%gleafmasns_yr_t(i,m) =0.0
+        ctem_tile_yr%gleafmass_yr_t(i,m)  =0.0
+        ctem_tile_yr%stemmass_yr_t(i,m)   =0.0
+        ctem_tile_yr%stemmassns_yr_t(i,m) =0.0
+        ctem_tile_yr%stemmasss_yr_t(i,m)  =0.0
+        ctem_tile_yr%rootmass_yr_t(i,m)   =0.0
+        ctem_tile_yr%rootmassns_yr_t(i,m) =0.0
+        ctem_tile_yr%rootmasss_yr_t(i,m)  =0.0
+        ctem_tile_yr%litrmass_yr_t(i,m)   =0.0
+        ctem_tile_yr%soilcmas_yr_t(i,m)   =0.0
+        ctem_tile_yr%nh4_mass_yr_t(i,m)   =0.0
+        ctem_tile_yr%no3_mass_yr_t(i,m)   =0.0
+        ctem_tile_yr%ngleafmas_yr_t(i,m)  =0.0
+        ctem_tile_yr%ngleafmasns_yr_t(i,m)=0.0
+        ctem_tile_yr%ngleafmass_yr_t(i,m) =0.0
+        ctem_tile_yr%nstemmass_yr_t(i,m)  =0.0
+        ctem_tile_yr%nstemmassns_yr_t(i,m)=0.0
+        ctem_tile_yr%nstemmasss_yr_t(i,m) =0.0
+        ctem_tile_yr%nrootmass_yr_t(i,m)  =0.0
+        ctem_tile_yr%nrootmassns_yr_t(i,m)=0.0
+        ctem_tile_yr%nrootmasss_yr_t(i,m) =0.0
+        ctem_tile_yr%nlitrmass_yr_t(i,m)  =0.0
+        ctem_tile_yr%soilnmas_yr_t(i,m)   =0.0
+        ctem_tile_yr%vgbiomas_yr_t(i,m)   =0.0
+        ctem_tile_yr%vgbiomasns_yr_t(i,m) =0.0
+        ctem_tile_yr%vgbiomass_yr_t(i,m)  =0.0
+        ctem_tile_yr%totcmass_yr_t(i,m)   =0.0
+        ctem_tile_yr%veghght_yr_t(i,m)    =0.0
+        ctem_tile_yr%npp_yr_t(i,m)        =0.0
+        ctem_tile_yr%gpp_yr_t(i,m)        =0.0
+        ctem_tile_yr%leafns2s_yr_t(i,m)   =0.0
+        ctem_tile_yr%stemns2s_yr_t(i,m)   =0.0
+        ctem_tile_yr%rootns2s_yr_t(i,m)   =0.0
         ctem_tile_yr%re_alloc_s2l_yr_t(i,m) =0.0
         ctem_tile_yr%re_alloc_r2l_yr_t(i,m) =0.0
         ctem_tile_yr%re_alloc_sr2l_yr_t(i,m)=0.0
-        ctem_tile_yr%nep_yr_t(i,m)       =0.0
-        ctem_tile_yr%nbp_yr_t(i,m)       =0.0
-        ctem_tile_yr%hetrores_yr_t(i,m)  =0.0
-        ctem_tile_yr%autores_yr_t(i,m)   =0.0
-        ctem_tile_yr%litres_yr_t(i,m)    =0.0
-        ctem_tile_yr%soilcres_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_co2_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_co_yr_t(i,m)   =0.0
-        ctem_tile_yr%emit_ch4_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_nmhc_yr_t(i,m) =0.0
-        ctem_tile_yr%emit_h2_yr_t(i,m)   =0.0
-        ctem_tile_yr%emit_nox_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_n2o_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_pm25_yr_t(i,m) =0.0
-        ctem_tile_yr%emit_tpm_yr_t(i,m)  =0.0
-        ctem_tile_yr%emit_tc_yr_t(i,m)   =0.0
-        ctem_tile_yr%emit_oc_yr_t(i,m)   =0.0
-        ctem_tile_yr%emit_bc_yr_t(i,m)   =0.0
-        ctem_tile_yr%smfuncveg_yr_t(i,m) =0.0
-        ctem_tile_yr%luc_emc_yr_t(i,m)   =0.0
-        ctem_tile_yr%lucsocin_yr_t(i,m)  =0.0
-        ctem_tile_yr%lucltrin_yr_t(i,m)  =0.0
-        ctem_tile_yr%burnfrac_yr_t(i,m)  =0.0
-        ctem_tile_yr%bterm_yr_t(i,m)     =0.0
-        ctem_tile_yr%lterm_yr_t(i,m)     =0.0
-        ctem_tile_yr%mterm_yr_t(i,m)     =0.0
-        ctem_tile_yr%ch4WetSpec_yr_t(i,m)=0.0
-        ctem_tile_yr%wetfdyn_yr_t(i,m)   =0.0
-        ctem_tile_yr%ch4WetDyn_yr_t(i,m) =0.0
-        ctem_tile_yr%ch4soills_yr_t(i,m) =0.0
-        ctem_tile_yr%peatdep_yr_t(i,m)   =0.0
-        ctem_tile_yr%bnf_yr_t(i,m)         =0.0
-        ctem_tile_yr%bnf_anthrop_yr_t(i,m) =0.0
-        ctem_tile_yr%bnf_natural_yr_t(i,m) =0.0
-        ctem_tile_yr%nitrif_yr_t(i,m)      =0.0
-        ctem_tile_yr%no_nit_yr_t(i,m)      =0.0
-        ctem_tile_yr%no_denit_yr_t(i,m)    =0.0
-        ctem_tile_yr%no_nitdenit_yr_t(i,m) =0.0
-        ctem_tile_yr%n2o_nit_yr_t(i,m)     =0.0
-        ctem_tile_yr%n2o_denit_yr_t(i,m)   =0.0
+        ctem_tile_yr%nep_yr_t(i,m)        =0.0
+        ctem_tile_yr%nbp_yr_t(i,m)        =0.0
+        ctem_tile_yr%hetrores_yr_t(i,m)   =0.0
+        ctem_tile_yr%autores_yr_t(i,m)    =0.0
+        ctem_tile_yr%litres_yr_t(i,m)     =0.0
+        ctem_tile_yr%soilcres_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_co2_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_co_yr_t(i,m)    =0.0
+        ctem_tile_yr%emit_ch4_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_nmhc_yr_t(i,m)  =0.0
+        ctem_tile_yr%emit_h2_yr_t(i,m)    =0.0
+        ctem_tile_yr%emit_nox_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_n2o_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_pm25_yr_t(i,m)  =0.0
+        ctem_tile_yr%emit_tpm_yr_t(i,m)   =0.0
+        ctem_tile_yr%emit_tc_yr_t(i,m)    =0.0
+        ctem_tile_yr%emit_oc_yr_t(i,m)    =0.0
+        ctem_tile_yr%emit_bc_yr_t(i,m)    =0.0
+        ctem_tile_yr%smfuncveg_yr_t(i,m)  =0.0
+        ctem_tile_yr%luc_emc_yr_t(i,m)    =0.0
+        ctem_tile_yr%lucsocin_yr_t(i,m)   =0.0
+        ctem_tile_yr%lucltrin_yr_t(i,m)   =0.0
+        ctem_tile_yr%burnfrac_yr_t(i,m)   =0.0
+        ctem_tile_yr%bterm_yr_t(i,m)      =0.0
+        ctem_tile_yr%lterm_yr_t(i,m)      =0.0
+        ctem_tile_yr%mterm_yr_t(i,m)      =0.0
+        ctem_tile_yr%ch4WetSpec_yr_t(i,m) =0.0
+        ctem_tile_yr%wetfdyn_yr_t(i,m)    =0.0
+        ctem_tile_yr%ch4WetDyn_yr_t(i,m)  =0.0
+        ctem_tile_yr%ch4soills_yr_t(i,m)  =0.0
+        ctem_tile_yr%peatdep_yr_t(i,m)    =0.0
+        ctem_tile_yr%bnf_yr_t(i,m)        =0.0
+        ctem_tile_yr%bnf_anthrop_yr_t(i,m)=0.0
+        ctem_tile_yr%bnf_natural_yr_t(i,m)=0.0
+        ctem_tile_yr%nitrif_yr_t(i,m)     =0.0
+        ctem_tile_yr%no_nit_yr_t(i,m)     =0.0
+        ctem_tile_yr%no_denit_yr_t(i,m)   =0.0
+        ctem_tile_yr%no_nitdenit_yr_t(i,m)=0.0
+        ctem_tile_yr%n2o_nit_yr_t(i,m)    =0.0
+        ctem_tile_yr%n2o_denit_yr_t(i,m)  =0.0
         ctem_tile_yr%n2o_nitdenit_yr_t(i,m)=0.0
-        ctem_tile_yr%n2_denit_yr_t(i,m)    =0.0
-        ctem_tile_yr%nvol_yr_t(i,m)        =0.0
-        ctem_tile_yr%nleach_yr_t(i,m)      =0.0
-        ctem_tile_yr%appl_fert_yr_t(i,m)   =0.0
-        ctem_tile_yr%ndep_amm_yr_t(i,m)    =0.0
-        ctem_tile_yr%ndep_nit_yr_t(i,m)    =0.0
-        
+        ctem_tile_yr%n2_denit_yr_t(i,m)   =0.0
+        ctem_tile_yr%nvol_yr_t(i,m)       =0.0
+        ctem_tile_yr%nleach_yr_t(i,m)     =0.0
+        ctem_tile_yr%appl_fert_yr_t(i,m)  =0.0
+        ctem_tile_yr%ndep_amm_yr_t(i,m)   =0.0
+        ctem_tile_yr%ndep_nit_yr_t(i,m)   =0.0
+
         do j=1,icc
             ! per pft
-            ctem_yr%laimaxg_yr(i,m,j)   =0.0
-            ctem_yr%gleafmas_yr(i,m,j)  =0.0
-            ctem_yr%gleafmasns_yr(i,m,j)=0.0
-            ctem_yr%gleafmass_yr(i,m,j) =0.0
-            ctem_yr%stemmass_yr(i,m,j)  =0.0
-            ctem_yr%stemmassns_yr(i,m,j)=0.0
-            ctem_yr%stemmasss_yr(i,m,j) =0.0
-            ctem_yr%rootmass_yr(i,m,j)  =0.0
-            ctem_yr%rootmassns_yr(i,m,j)=0.0
-            ctem_yr%rootmasss_yr(i,m,j) =0.0
-            ctem_yr%litrmass_yr(i,m,j)  =0.0
-            ctem_yr%soilcmas_yr(i,m,j)  =0.0
-            ctem_yr%nh4_mass_yr(i,m,j)  =0.0
-            ctem_yr%no3_mass_yr(i,m,j)  =0.0
-            ctem_yr%vgbiomas_yr(i,m,j)  =0.0
-            ctem_yr%vgbiomasns_yr(i,m,j)=0.0
-            ctem_yr%vgbiomass_yr(i,m,j) =0.0
-            ctem_yr%totcmass_yr(i,m,j)  =0.0
-            ctem_yr%veghght_yr(i,m,j)   =0.0
-            ctem_yr%npp_yr(i,m,j)       =0.0
-            ctem_yr%gpp_yr(i,m,j)       =0.0
-            ctem_yr%leafns2s_yr(i,m,j)  =0.0
-            ctem_yr%stemns2s_yr(i,m,j)  =0.0
-            ctem_yr%rootns2s_yr(i,m,j)  =0.0
+            ctem_yr%laimaxg_yr(i,m,j)    =0.0
+            ctem_yr%gleafmas_yr(i,m,j)   =0.0
+            ctem_yr%gleafmasns_yr(i,m,j) =0.0
+            ctem_yr%gleafmass_yr(i,m,j)  =0.0
+            ctem_yr%stemmass_yr(i,m,j)   =0.0
+            ctem_yr%stemmassns_yr(i,m,j) =0.0
+            ctem_yr%stemmasss_yr(i,m,j)  =0.0
+            ctem_yr%rootmass_yr(i,m,j)   =0.0
+            ctem_yr%rootmassns_yr(i,m,j) =0.0
+            ctem_yr%rootmasss_yr(i,m,j)  =0.0
+            ctem_yr%litrmass_yr(i,m,j)   =0.0
+            ctem_yr%soilcmas_yr(i,m,j)   =0.0
+            ctem_yr%nh4_mass_yr(i,m,j)   =0.0
+            ctem_yr%no3_mass_yr(i,m,j)   =0.0
+            ctem_yr%ngleafmas_yr(i,m,j)  =0.0
+            ctem_yr%ngleafmasns_yr(i,m,j)=0.0
+            ctem_yr%ngleafmass_yr(i,m,j) =0.0
+            ctem_yr%nstemmass_yr(i,m,j)  =0.0
+            ctem_yr%nstemmassns_yr(i,m,j)=0.0
+            ctem_yr%nstemmasss_yr(i,m,j) =0.0
+            ctem_yr%nrootmass_yr(i,m,j)  =0.0
+            ctem_yr%nrootmassns_yr(i,m,j)=0.0
+            ctem_yr%nrootmasss_yr(i,m,j) =0.0
+            ctem_yr%nlitrmass_yr(i,m,j)  =0.0
+            ctem_yr%soilnmas_yr(i,m,j)   =0.0
+            ctem_yr%vgbiomas_yr(i,m,j)   =0.0
+            ctem_yr%vgbiomasns_yr(i,m,j) =0.0
+            ctem_yr%vgbiomass_yr(i,m,j)  =0.0
+            ctem_yr%totcmass_yr(i,m,j)   =0.0
+            ctem_yr%veghght_yr(i,m,j)    =0.0
+            ctem_yr%npp_yr(i,m,j)        =0.0
+            ctem_yr%gpp_yr(i,m,j)        =0.0
+            ctem_yr%leafns2s_yr(i,m,j)   =0.0
+            ctem_yr%stemns2s_yr(i,m,j)   =0.0
+            ctem_yr%rootns2s_yr(i,m,j)   =0.0
             ctem_yr%re_alloc_s2l_yr(i,m,j) =0.0
             ctem_yr%re_alloc_r2l_yr(i,m,j) =0.0
             ctem_yr%re_alloc_sr2l_yr(i,m,j)=0.0
-            ctem_yr%nep_yr(i,m,j)      =0.0
-            ctem_yr%nbp_yr(i,m,j)      =0.0
-            ctem_yr%hetrores_yr(i,m,j) =0.0
-            ctem_yr%autores_yr(i,m,j)  =0.0
-            ctem_yr%litres_yr(i,m,j)   =0.0
-            ctem_yr%soilcres_yr(i,m,j) =0.0
-            ctem_yr%emit_co2_yr(i,m,j) =0.0
-            ctem_yr%emit_co_yr(i,m,j)  =0.0
-            ctem_yr%emit_ch4_yr(i,m,j) =0.0
-            ctem_yr%emit_nmhc_yr(i,m,j)=0.0
-            ctem_yr%emit_h2_yr(i,m,j)  =0.0
-            ctem_yr%emit_nox_yr(i,m,j) =0.0
-            ctem_yr%emit_n2o_yr(i,m,j) =0.0
-            ctem_yr%emit_pm25_yr(i,m,j)=0.0
-            ctem_yr%emit_tpm_yr(i,m,j) =0.0
-            ctem_yr%emit_tc_yr(i,m,j)  =0.0
-            ctem_yr%emit_oc_yr(i,m,j)  =0.0
-            ctem_yr%emit_bc_yr(i,m,j)  =0.0
-            ctem_yr%bterm_yr(i,m,j)    =0.0
-            ctem_yr%mterm_yr(i,m,j)    =0.0
-            ctem_yr%burnfrac_yr(i,m,j) =0.0
-            ctem_yr%smfuncveg_yr(i,m,j)=0.0
-            ctem_yr%bnf_yr(i,m,j)         =0.0
-            ctem_yr%bnf_anthrop_yr(i,m,j) =0.0
-            ctem_yr%bnf_natural_yr(i,m,j) =0.0
-            ctem_yr%nitrif_yr(i,m,j)      =0.0
-            ctem_yr%no_nit_yr(i,m,j)      =0.0
-            ctem_yr%no_denit_yr(i,m,j)    =0.0
-            ctem_yr%no_nitdenit_yr(i,m,j) =0.0
-            ctem_yr%n2o_nit_yr(i,m,j)     =0.0
-            ctem_yr%n2o_denit_yr(i,m,j)   =0.0
+            ctem_yr%nep_yr(i,m,j)        =0.0
+            ctem_yr%nbp_yr(i,m,j)        =0.0
+            ctem_yr%hetrores_yr(i,m,j)   =0.0
+            ctem_yr%autores_yr(i,m,j)    =0.0
+            ctem_yr%litres_yr(i,m,j)     =0.0
+            ctem_yr%soilcres_yr(i,m,j)   =0.0
+            ctem_yr%emit_co2_yr(i,m,j)   =0.0
+            ctem_yr%emit_co_yr(i,m,j)    =0.0
+            ctem_yr%emit_ch4_yr(i,m,j)   =0.0
+            ctem_yr%emit_nmhc_yr(i,m,j)  =0.0
+            ctem_yr%emit_h2_yr(i,m,j)    =0.0
+            ctem_yr%emit_nox_yr(i,m,j)   =0.0
+            ctem_yr%emit_n2o_yr(i,m,j)   =0.0
+            ctem_yr%emit_pm25_yr(i,m,j)  =0.0
+            ctem_yr%emit_tpm_yr(i,m,j)   =0.0
+            ctem_yr%emit_tc_yr(i,m,j)    =0.0
+            ctem_yr%emit_oc_yr(i,m,j)    =0.0
+            ctem_yr%emit_bc_yr(i,m,j)    =0.0
+            ctem_yr%bterm_yr(i,m,j)      =0.0
+            ctem_yr%mterm_yr(i,m,j)      =0.0
+            ctem_yr%burnfrac_yr(i,m,j)   =0.0
+            ctem_yr%smfuncveg_yr(i,m,j)  =0.0
+            ctem_yr%bnf_yr(i,m,j)        =0.0
+            ctem_yr%bnf_anthrop_yr(i,m,j)=0.0
+            ctem_yr%bnf_natural_yr(i,m,j)=0.0
+            ctem_yr%nitrif_yr(i,m,j)     =0.0
+            ctem_yr%no_nit_yr(i,m,j)     =0.0
+            ctem_yr%no_denit_yr(i,m,j)   =0.0
+            ctem_yr%no_nitdenit_yr(i,m,j)=0.0
+            ctem_yr%n2o_nit_yr(i,m,j)    =0.0
+            ctem_yr%n2o_denit_yr(i,m,j)  =0.0
             ctem_yr%n2o_nitdenit_yr(i,m,j)=0.0
-            ctem_yr%n2_denit_yr(i,m,j)    =0.0
-            ctem_yr%nvol_yr(i,m,j)        =0.0
-            ctem_yr%nleach_yr(i,m,j)      =0.0
-            ctem_yr%appl_fert_yr(i,m,j)   =0.0
-            ctem_yr%ndep_amm_yr(i,m,j)    =0.0
-            ctem_yr%ndep_nit_yr(i,m,j)    =0.0
-            
+            ctem_yr%n2_denit_yr(i,m,j)   =0.0
+            ctem_yr%nvol_yr(i,m,j)       =0.0
+            ctem_yr%nleach_yr(i,m,j)     =0.0
+            ctem_yr%appl_fert_yr(i,m,j)  =0.0
+            ctem_yr%ndep_amm_yr(i,m,j)   =0.0
+            ctem_yr%ndep_nit_yr(i,m,j)   =0.0
+
         end do
 
-        ctem_yr%hetrores_yr(i,m,iccp1)=0.0
-        ctem_yr%litres_yr(i,m,iccp1)  =0.0
-        ctem_yr%soilcres_yr(i,m,iccp1)=0.0
-        ctem_yr%nep_yr(i,m,iccp1)     =0.0
-        ctem_yr%nbp_yr(i,m,iccp1)     =0.0
-        ctem_yr%litrmass_yr(i,m,iccp1)=0.0
-        ctem_yr%soilcmas_yr(i,m,iccp1)=0.0
-        ctem_yr%totcmass_yr(i,m,iccp1)=0.0
+        ctem_yr%hetrores_yr(i,m,iccp1)    =0.0
+        ctem_yr%litres_yr(i,m,iccp1)      =0.0
+        ctem_yr%soilcres_yr(i,m,iccp1)    =0.0
+        ctem_yr%nep_yr(i,m,iccp1)         =0.0
+        ctem_yr%nbp_yr(i,m,iccp1)         =0.0
+        ctem_yr%litrmass_yr(i,m,iccp1)    =0.0
+        ctem_yr%soilcmas_yr(i,m,iccp1)    =0.0
+        ctem_yr%totcmass_yr(i,m,iccp1)    =0.0
         ctem_yr%bnf_yr(i,m,iccp1)         =0.0
         ctem_yr%bnf_natural_yr(i,m,iccp1) =0.0
         ctem_yr%nitrif_yr(i,m,iccp1)      =0.0
@@ -3068,6 +3333,8 @@ do i=1,nltest
         ctem_yr%nleach_yr(i,m,iccp1)      =0.0
         ctem_yr%nh4_mass_yr(i,m,iccp1)    =0.0
         ctem_yr%no3_mass_yr(i,m,iccp1)    =0.0
+        ctem_yr%nlitrmass_yr(i,m,iccp1)   =0.0
+        ctem_yr%soilnmas_yr(i,m,iccp1)    =0.0
         ctem_yr%appl_fert_yr(i,m,iccp1)   =0.0
         ctem_yr%ndep_amm_yr(i,m,iccp1)    =0.0
         ctem_yr%ndep_nit_yr(i,m,iccp1)    =0.0
