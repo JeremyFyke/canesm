@@ -501,6 +501,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow      !<green leaf nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow    !<non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:,:) :: ngleafmassrow     !<structural green leaf nitrogen mass (\f$g N/m^2\f$)
+        real, pointer, dimension(:,:,:) :: nbleafmasrow      !<brown leaf nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:,:) :: nstemmassrow      !<stem nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:,:) :: nstemmassnsrow    !<non-structural stem nitrogen mass (\f$g N/m^2\f$)
         real, pointer, dimension(:,:,:) :: nstemmasssrow     !<structural stem nitrogen mass (\f$g N/m^2\f$)
@@ -563,6 +564,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -800,6 +802,7 @@ contains
                ngleafmasrow   = ncGet3DVar(initid, 'ngleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
                ngleafmasnsrow = ncGet3DVar(initid, 'ngleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
                ngleafmassrow  = ncGet3DVar(initid, 'ngleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+               nbleafmasrow   = ncGet3DVar(initid, 'nbleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
                nstemmassrow   = ncGet3DVar(initid, 'nstemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
                nstemmassnsrow = ncGet3DVar(initid, 'nstemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
                nstemmasssrow  = ncGet3DVar(initid, 'nstemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
@@ -881,6 +884,7 @@ contains
                                ngleafmasrow(i,m,j)  = 0.0
                                ngleafmasnsrow(i,m,j)= 0.0
                                ngleafmassrow(i,m,j) = 0.0
+                               nbleafmasrow(i,m,j)  = 0.0
                                nstemmassrow(i,m,j)  = 0.0
                                nstemmassnsrow(i,m,j)= 0.0
                                nstemmasssrow(i,m,j) = 0.0
@@ -968,6 +972,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow    !
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow  !
         real, pointer, dimension(:,:,:) :: ngleafmassrow   !
+        real, pointer, dimension(:,:,:) :: nbleafmasrow    !
         real, pointer, dimension(:,:,:) :: nstemmassrow    !
         real, pointer, dimension(:,:,:) :: nstemmassnsrow  !
         real, pointer, dimension(:,:,:) :: nstemmasssrow   !
@@ -1040,6 +1045,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -1107,6 +1113,7 @@ contains
                call ncPut3DVar(rsid, 'ngleafmas', ngleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
                call ncPut3DVar(rsid, 'ngleafmas_ns', ngleafmasnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
                call ncPut3DVar(rsid, 'ngleafmas_s', ngleafmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+               call ncPut3DVar(rsid, 'nbleafmas', nbleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
                call ncPut3DVar(rsid, 'nstemmass', nstemmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
                call ncPut3DVar(rsid, 'nstemmass_ns', nstemmassnsrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
                call ncPut3DVar(rsid, 'nstemmass_s', nstemmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])

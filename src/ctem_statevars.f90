@@ -223,6 +223,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: ngleafmas    !<green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: ngleafmas_ns !<non-structural green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: ngleafmas_s  !<structural green leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:,:) :: nbleafmas    !<brown leaf nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: nstemmass    !<stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: nstemmass_ns !<non-structural stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: nstemmass_s  !<structural stem nitrogen mass for each of the ctem pfts, \f$g N/m^2\f$
@@ -495,6 +496,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: ngleafmas    !<green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: ngleafmas_ns !<non-structural green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: ngleafmas_s  !<structural green leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
+    real, allocatable, dimension(:,:) :: nbleafmas    !<brown leaf nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nstemmass    !<stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nstemmass_ns !<non-structural stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nstemmass_s  !<structural stem nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
@@ -874,6 +876,7 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: ngleafmas_mo   !<
       real, allocatable, dimension(:,:,:) :: ngleafmasns_mo !<
       real, allocatable, dimension(:,:,:) :: ngleafmass_mo  !<
+      real, allocatable, dimension(:,:,:) :: nbleafmas_mo   !<
       real, allocatable, dimension(:,:,:) :: nstemmass_mo   !<
       real, allocatable, dimension(:,:,:) :: nstemmassns_mo !<
       real, allocatable, dimension(:,:,:) :: nstemmasss_mo  !<
@@ -953,6 +956,7 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: ngleafmas_mo_g   !<
     real, allocatable, dimension(:) :: ngleafmasns_mo_g !<
     real, allocatable, dimension(:) :: ngleafmass_mo_g  !<
+    real, allocatable, dimension(:) :: nbleafmas_mo_g   !<
     real, allocatable, dimension(:) :: nstemmass_mo_g   !<
     real, allocatable, dimension(:) :: nstemmassns_mo_g !<
     real, allocatable, dimension(:) :: nstemmasss_mo_g  !<
@@ -1061,6 +1065,7 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: ngleafmas_mo_t   !<
       real, allocatable, dimension(:,:) :: ngleafmasns_mo_t !<
       real, allocatable, dimension(:,:) :: ngleafmass_mo_t  !<
+      real, allocatable, dimension(:,:) :: nbleafmas_mo_t   !<
       real, allocatable, dimension(:,:) :: nstemmass_mo_t   !<
       real, allocatable, dimension(:,:) :: nstemmassns_mo_t !<
       real, allocatable, dimension(:,:) :: nstemmasss_mo_t  !<
@@ -1167,6 +1172,7 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: ngleafmas_yr    !<
       real, allocatable, dimension(:,:,:) :: ngleafmasns_yr  !<
       real, allocatable, dimension(:,:,:) :: ngleafmass_yr   !<
+      real, allocatable, dimension(:,:,:) :: nbleafmas_yr    !<
       real, allocatable, dimension(:,:,:) :: nstemmass_yr    !<
       real, allocatable, dimension(:,:,:) :: nstemmassns_yr  !<
       real, allocatable, dimension(:,:,:) :: nstemmasss_yr   !<
@@ -1242,6 +1248,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: ngleafmas_yr_g   !<
     real, allocatable, dimension(:) :: ngleafmasns_yr_g !<
     real, allocatable, dimension(:) :: ngleafmass_yr_g  !<
+    real, allocatable, dimension(:) :: nbleafmas_yr_g   !<
     real, allocatable, dimension(:) :: nstemmass_yr_g   !<
     real, allocatable, dimension(:) :: nstemmassns_yr_g !<
     real, allocatable, dimension(:) :: nstemmasss_yr_g  !<
@@ -1352,6 +1359,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: ngleafmas_yr_t   !<
       real, allocatable, dimension(:,:) :: ngleafmasns_yr_t !<
       real, allocatable, dimension(:,:) :: ngleafmass_yr_t  !<
+      real, allocatable, dimension(:,:) :: nbleafmas_yr_t   !<
       real, allocatable, dimension(:,:) :: nstemmass_yr_t   !<
       real, allocatable, dimension(:,:) :: nstemmassns_yr_t !<
       real, allocatable, dimension(:,:) :: nstemmasss_yr_t  !<
@@ -1524,6 +1532,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%ngleafmas(nlat,nmos,icc),&
          vrot%ngleafmas_ns(nlat,nmos,icc),&
          vrot%ngleafmas_s(nlat,nmos,icc),&
+         vrot%nbleafmas(nlat,nmos,icc),&
          vrot%nstemmass(nlat,nmos,icc),&
          vrot%nstemmass_ns(nlat,nmos,icc),&
          vrot%nstemmass_s(nlat,nmos,icc),&
@@ -1897,6 +1906,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%ngleafmas (ilg,icc),&
          vgat%ngleafmas_ns (ilg,icc),&
          vgat%ngleafmas_s (ilg,icc),&
+         vgat%nbleafmas (ilg,icc),&
          vgat%nstemmass (ilg,icc),&
          vgat%nstemmass_ns (ilg,icc),&
          vgat%nstemmass_s (ilg,icc),&
@@ -2013,6 +2023,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%ngleafmas_mo (nlat,nmos,icc),&
          ctem_mo%ngleafmasns_mo (nlat,nmos,icc),&
          ctem_mo%ngleafmass_mo (nlat,nmos,icc),&
+         ctem_mo%nbleafmas_mo (nlat,nmos,icc),&
          ctem_mo%nstemmass_mo (nlat,nmos,icc),&
          ctem_mo%nstemmassns_mo (nlat,nmos,icc),&
          ctem_mo%nstemmasss_mo (nlat,nmos,icc),&
@@ -2083,6 +2094,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%ngleafmas_mo_g (nlat),&
          ctem_grd_mo%ngleafmasns_mo_g (nlat),&
          ctem_grd_mo%ngleafmass_mo_g (nlat),&
+         ctem_grd_mo%nbleafmas_mo_g (nlat),&
          ctem_grd_mo%nstemmass_mo_g (nlat),&
          ctem_grd_mo%nstemmassns_mo_g (nlat),&
          ctem_grd_mo%nstemmasss_mo_g (nlat),&
@@ -2185,6 +2197,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%ngleafmas_mo_t (nlat,nmos),&
          ctem_tile_mo%ngleafmasns_mo_t (nlat,nmos),&
          ctem_tile_mo%ngleafmass_mo_t (nlat,nmos),&
+         ctem_tile_mo%nbleafmas_mo_t (nlat,nmos),&
          ctem_tile_mo%nstemmass_mo_t (nlat,nmos),&
          ctem_tile_mo%nstemmassns_mo_t (nlat,nmos),&
          ctem_tile_mo%nstemmasss_mo_t (nlat,nmos),&
@@ -2269,6 +2282,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%ngleafmas_yr (nlat,nmos,icc),&
          ctem_yr%ngleafmasns_yr (nlat,nmos,icc),&
          ctem_yr%ngleafmass_yr (nlat,nmos,icc),&
+         ctem_yr%nbleafmas_yr (nlat,nmos,icc),&
          ctem_yr%nstemmass_yr (nlat,nmos,icc),&
          ctem_yr%nstemmassns_yr (nlat,nmos,icc),&
          ctem_yr%nstemmasss_yr (nlat,nmos,icc),&
@@ -2335,6 +2349,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%ngleafmas_yr_g (nlat),&
          ctem_grd_yr%ngleafmasns_yr_g (nlat),&
          ctem_grd_yr%ngleafmass_yr_g (nlat),&
+         ctem_grd_yr%nbleafmas_yr_g (nlat),&
          ctem_grd_yr%nstemmass_yr_g (nlat),&
          ctem_grd_yr%nstemmassns_yr_g (nlat),&
          ctem_grd_yr%nstemmasss_yr_g (nlat),&
@@ -2434,6 +2449,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%ngleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%ngleafmasns_yr_t (nlat,nmos),&
          ctem_tile_yr%ngleafmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%nbleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%nstemmass_yr_t (nlat,nmos),&
          ctem_tile_yr%nstemmassns_yr_t (nlat,nmos),&
          ctem_tile_yr%nstemmasss_yr_t (nlat,nmos),&
@@ -2666,6 +2682,7 @@ integer :: j,k,l,m
             vrot%ngleafmas(j,k,l)      = 0.0
             vrot%ngleafmas_ns(j,k,l)   = 0.0
             vrot%ngleafmas_s(j,k,l)    = 0.0
+            vrot%nbleafmas(j,k,l)      = 0.0
             vrot%nstemmass(j,k,l)      = 0.0
             vrot%nstemmass_ns(j,k,l)   = 0.0
             vrot%nstemmass_s(j,k,l)    = 0.0
@@ -2754,6 +2771,7 @@ do i=1,nltest
     ctem_grd_mo%ngleafmas_mo_g(i)  =0.0
     ctem_grd_mo%ngleafmasns_mo_g(i)=0.0
     ctem_grd_mo%ngleafmass_mo_g(i) =0.0
+    ctem_grd_mo%nbleafmas_mo_g(i)  =0.0
     ctem_grd_mo%nstemmass_mo_g(i)  =0.0
     ctem_grd_mo%nstemmassns_mo_g(i)=0.0
     ctem_grd_mo%nstemmasss_mo_g(i) =0.0
@@ -2784,6 +2802,7 @@ do i=1,nltest
         ctem_tile_mo%ngleafmas_mo_t(i,m)  =0.0
         ctem_tile_mo%ngleafmasns_mo_t(i,m)=0.0
         ctem_tile_mo%ngleafmass_mo_t(i,m) =0.0
+        ctem_tile_mo%nbleafmas_mo_t(i,m)  =0.0
         ctem_tile_mo%nstemmass_mo_t(i,m)  =0.0
         ctem_tile_mo%nstemmassns_mo_t(i,m)=0.0
         ctem_tile_mo%nstemmasss_mo_t(i,m) =0.0
@@ -2814,6 +2833,7 @@ do i=1,nltest
             ctem_mo%ngleafmas_mo(i,m,j)  =0.0
             ctem_mo%ngleafmasns_mo(i,m,j)=0.0
             ctem_mo%ngleafmass_mo(i,m,j) =0.0
+            ctem_mo%nbleafmas_mo(i,m,j)  =0.0
             ctem_mo%nstemmass_mo(i,m,j)  =0.0
             ctem_mo%nstemmassns_mo(i,m,j)=0.0
             ctem_mo%nstemmasss_mo(i,m,j) =0.0
@@ -3073,6 +3093,7 @@ do i=1,nltest
     ctem_grd_yr%ngleafmas_yr_g(i)  =0.0
     ctem_grd_yr%ngleafmasns_yr_g(i)=0.0
     ctem_grd_yr%ngleafmass_yr_g(i) =0.0
+    ctem_grd_yr%nbleafmas_yr_g(i)  =0.0
     ctem_grd_yr%nstemmass_yr_g(i)  =0.0
     ctem_grd_yr%nstemmassns_yr_g(i)=0.0
     ctem_grd_yr%nstemmasss_yr_g(i) =0.0
@@ -3161,6 +3182,7 @@ do i=1,nltest
         ctem_tile_yr%ngleafmas_yr_t(i,m)  =0.0
         ctem_tile_yr%ngleafmasns_yr_t(i,m)=0.0
         ctem_tile_yr%ngleafmass_yr_t(i,m) =0.0
+        ctem_tile_yr%nbleafmas_yr_t(i,m)  =0.0
         ctem_tile_yr%nstemmass_yr_t(i,m)  =0.0
         ctem_tile_yr%nstemmassns_yr_t(i,m)=0.0
         ctem_tile_yr%nstemmasss_yr_t(i,m) =0.0
@@ -3249,6 +3271,7 @@ do i=1,nltest
             ctem_yr%ngleafmas_yr(i,m,j)  =0.0
             ctem_yr%ngleafmasns_yr(i,m,j)=0.0
             ctem_yr%ngleafmass_yr(i,m,j) =0.0
+            ctem_yr%nbleafmas_yr(i,m,j)  =0.0
             ctem_yr%nstemmass_yr(i,m,j)  =0.0
             ctem_yr%nstemmassns_yr(i,m,j)=0.0
             ctem_yr%nstemmasss_yr(i,m,j) =0.0

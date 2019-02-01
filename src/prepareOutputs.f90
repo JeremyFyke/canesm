@@ -1947,6 +1947,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow
         real, pointer, dimension(:,:,:) :: ngleafmassrow
+        real, pointer, dimension(:,:,:) :: nbleafmasrow
         real, pointer, dimension(:,:,:) :: nstemmassrow
         real, pointer, dimension(:,:,:) :: nstemmassnsrow
         real, pointer, dimension(:,:,:) :: nstemmasssrow
@@ -2078,6 +2079,7 @@ contains
         real, allocatable, dimension(:) :: ngleafmas_g     !<
         real, allocatable, dimension(:) :: ngleafmas_ns_g  !<
         real, allocatable, dimension(:) :: ngleafmas_s_g   !<
+        real, allocatable, dimension(:) :: nbleafmas_g     !<
         real, allocatable, dimension(:) :: nstemmass_g     !<
         real, allocatable, dimension(:) :: nstemmass_ns_g  !<
         real, allocatable, dimension(:) :: nstemmass_s_g   !<
@@ -2160,6 +2162,7 @@ contains
         real, allocatable, dimension(:,:) :: ngleafmas_t      !<
         real, allocatable, dimension(:,:) :: ngleafmas_ns_t   !<
         real, allocatable, dimension(:,:) :: ngleafmas_s_t    !<
+        real, allocatable, dimension(:,:) :: nbleafmas_t      !<
         real, allocatable, dimension(:,:) :: nstemmass_t      !<
         real, allocatable, dimension(:,:) :: nstemmass_ns_t   !<
         real, allocatable, dimension(:,:) :: nstemmass_s_t    !<
@@ -2271,6 +2274,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -2385,9 +2389,9 @@ contains
                  nitrif_g(nltest), no_nit_g(nltest), no_denit_g(nltest), no_nitdenit_g(nltest), n2o_nit_g(nltest),    &
                  n2o_denit_g(nltest), n2o_nitdenit_g(nltest), n2_denit_g(nltest), nvol_g(nltest), nleach_g(nltest),   &
                  appl_fert_g(nltest), ndep_amm_g(nltest), ndep_nit_g(nltest), ngleafmas_g (nltest),                   &
-                 ngleafmas_ns_g (nltest), ngleafmas_s_g (nltest), nstemmass_g (nltest), nstemmass_ns_g (nltest),      &
-                 nstemmass_s_g (nltest), nrootmass_g (nltest), nrootmass_ns_g (nltest), nrootmass_s_g (nltest),       &
-                 nlitrmass_g (nltest), soilnmas_g (nltest))
+                 ngleafmas_ns_g (nltest), ngleafmas_s_g (nltest), nbleafmas_g (nltest), nstemmass_g (nltest),         &
+                 nstemmass_ns_g (nltest), nstemmass_s_g (nltest), nrootmass_g (nltest), nrootmass_ns_g (nltest),      &
+                 nrootmass_s_g (nltest),  nlitrmass_g (nltest), soilnmas_g (nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
@@ -2405,8 +2409,9 @@ contains
                  n2o_nit_t(nltest,nmtest), n2o_denit_t(nltest,nmtest), n2o_nitdenit_t(nltest,nmtest), n2_denit_t(nltest,nmtest),  &
                  nvol_t(nltest,nmtest), nleach_t(nltest,nmtest), appl_fert_t(nltest,nmtest), ndep_amm_t(nltest,nmtest),           &
                  ndep_nit_t(nltest,nmtest),ngleafmas_t(nltest,nmtest),ngleafmas_ns_t(nltest,nmtest),ngleafmas_s_t(nltest,nmtest), &
-                 nstemmass_t(nltest,nmtest),nstemmass_ns_t(nltest,nmtest),nstemmass_s_t(nltest,nmtest),nrootmass_t(nltest,nmtest),&
-                 nrootmass_ns_t(nltest,nmtest), nrootmass_s_t(nltest,nmtest),soilnmas_t(nltest,nmtest),nlitrmass_t (nltest,nmtest))
+                 nbleafmas_t(nltest,nmtest),nstemmass_t(nltest,nmtest),nstemmass_ns_t(nltest,nmtest),nstemmass_s_t(nltest,nmtest),&
+                 nrootmass_t(nltest,nmtest),nrootmass_ns_t(nltest,nmtest), nrootmass_s_t(nltest,nmtest),soilnmas_t(nltest,nmtest),&
+                 nlitrmass_t (nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2446,9 +2451,9 @@ contains
             n2_denit_g(:)    = 0.0 ; nvol_g(:)        = 0.0 ; nleach_g(:)       = 0.0
             appl_fert_g(:)   = 0.0 ; ndep_amm_g(:)    = 0.0 ; ndep_nit_g(:)     = 0.0
             ngleafmas_g(:)   = 0.0 ; ngleafmas_ns_g(:)= 0.0 ; ngleafmas_s_g(:)  = 0.0
-            nstemmass_g(:)   = 0.0 ; nstemmass_ns_g(:)= 0.0 ; nstemmass_s_g(:)  = 0.0
-            nrootmass_g(:)   = 0.0 ; nrootmass_ns_g(:)= 0.0 ; nrootmass_s_g(:)  = 0.0
-            nlitrmass_g(:)   = 0.0 ; soilnmas_g(:)    = 0.0
+            nbleafmas_g(:)   = 0.0 ; nstemmass_g(:)   = 0.0 ; nstemmass_ns_g(:) = 0.0
+            nstemmass_s_g(:) = 0.0 ; nrootmass_g(:)   = 0.0 ; nrootmass_ns_g(:) = 0.0
+            nrootmass_s_g(:) = 0.0 ; nlitrmass_g(:)   = 0.0 ; soilnmas_g(:)     = 0.0
 
 
         !>Then some unit conversions:
@@ -2557,6 +2562,7 @@ contains
                        ngleafmas_t(i,m)    = ngleafmas_t(i,m)     + ngleafmasrow(i,m,j)   *fcancmxrow(i,m,j)
                        ngleafmas_ns_t(i,m) = ngleafmas_ns_t(i,m)  + ngleafmasnsrow(i,m,j) *fcancmxrow(i,m,j)
                        ngleafmas_s_t(i,m)  = ngleafmas_s_t(i,m)   + ngleafmassrow(i,m,j)  *fcancmxrow(i,m,j)
+                       nbleafmas_t(i,m)    = nbleafmas_t(i,m)     + nbleafmasrow(i,m,j)   *fcancmxrow(i,m,j)
                        nstemmass_t(i,m)    = nstemmass_t(i,m)     + nstemmassrow(i,m,j)   *fcancmxrow(i,m,j)
                        nstemmass_ns_t(i,m) = nstemmass_ns_t(i,m)  + nstemmassnsrow(i,m,j) *fcancmxrow(i,m,j)
                        nstemmass_s_t(i,m)  = nstemmass_s_t(i,m)   + nstemmasssrow(i,m,j)  *fcancmxrow(i,m,j)
@@ -2686,6 +2692,7 @@ contains
                     ngleafmas_g(i)    = ngleafmas_g(i)    + ngleafmas_t(i,m)   *FAREROT(i,m)
                     ngleafmas_ns_g(i) = ngleafmas_ns_g(i) + ngleafmas_ns_t(i,m)*FAREROT(i,m)
                     ngleafmas_s_g(i)  = ngleafmas_s_g(i)  + ngleafmas_s_t(i,m) *FAREROT(i,m)
+                    nbleafmas_g(i)    = nbleafmas_g(i)    + nbleafmas_t(i,m)   *FAREROT(i,m)
                     nstemmass_g(i)    = nstemmass_g(i)    + nstemmass_t(i,m)   *FAREROT(i,m)
                     nstemmass_ns_g(i) = nstemmass_ns_g(i) + nstemmass_ns_t(i,m)*FAREROT(i,m)
                     nstemmass_s_g(i)  = nstemmass_s_g(i)  + nstemmass_s_t(i,m) *FAREROT(i,m)
@@ -2759,6 +2766,7 @@ contains
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d_g',timeStamp,'nLeaf',[ngleafmas_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_d_g',timeStamp,'nLeaf_ns',[ngleafmas_ns_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_d_g',timeStamp,'nLeaf_s',[ngleafmas_s_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_d_g',timeStamp,'nbLeaf',[nbleafmas_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_d_g',timeStamp,'nStem',[nstemmass_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_d_g',timeStamp,'nStem_ns',[nstemmass_ns_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_d_g',timeStamp,'nStem_s',[nstemmass_s_g(i)])
@@ -2813,6 +2821,7 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d',timeStamp,'nLeaf',[ngleafmasrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_ns_d',timeStamp,'nLeaf_ns',[ngleafmasnsrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_s_d',timeStamp,'nLeaf_s',[ngleafmassrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_d',timeStamp,'nbLeaf',[nbleafmasrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_d',timeStamp,'nStem',[nstemmassrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_ns_d',timeStamp,'nStem_ns',[nstemmassnsrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_s_d',timeStamp,'nStem_s',[nstemmasssrow(i,m,:)])
@@ -2863,6 +2872,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d_t',timeStamp,'nLeaf',[ngleafmas_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_d_t',timeStamp,'nLeaf_ns',[ngleafmas_ns_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_d_t',timeStamp,'nLeaf_s',[ngleafmas_s_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_d_t',timeStamp,'nbLeaf',[nbleafmas_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_d_t',timeStamp,'nStem',[nstemmass_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_d_t',timeStamp,'nStem_ns',[nstemmass_ns_T(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_d_t',timeStamp,'nStem_s',[nstemmass_s_t(i,:)])
@@ -2905,8 +2915,9 @@ contains
                    rootmass_ns_g, rootmass_s_g, leafns2s_g, stemns2s_g, rootns2s_g, re_alloc_s2l_g,re_alloc_r2l_g,        &
                    re_alloc_sr2l_g, bnf_g, bnf_anthrop_g, bnf_natural_g, nh4_mass_g, no3_mass_g, nitrif_g, no_nit_g,      &
                    no_denit_g, no_nitdenit_g, n2o_nit_g, n2o_denit_g, n2o_nitdenit_g, n2_denit_g, nvol_g, nleach_g,       &
-                   appl_fert_g, ndep_amm_g, ndep_nit_g, ngleafmas_g , ngleafmas_ns_g, ngleafmas_s_g, nstemmass_g,         &
-                   nstemmass_ns_g, nstemmass_s_g, nrootmass_g, nrootmass_ns_g, nrootmass_s_g, nlitrmass_g, soilnmas_g)
+                   appl_fert_g, ndep_amm_g, ndep_nit_g, ngleafmas_g , ngleafmas_ns_g, ngleafmas_s_g, nbleafmas_g,         &
+                   nstemmass_g, nstemmass_ns_g, nstemmass_s_g, nrootmass_g, nrootmass_ns_g, nrootmass_s_g, nlitrmass_g,   &
+                   soilnmas_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
@@ -2915,9 +2926,9 @@ contains
                    rootmass_ns_t, rootmass_s_t, leafns2s_t, stemns2s_t, rootns2s_t, re_alloc_s2l_t,re_alloc_r2l_t,&
                    re_alloc_sr2l_t, bnf_t, bnf_anthrop_t, bnf_natural_t, nh4_mass_t, no3_mass_t, nitrif_t,        &
                    no_nit_t, no_denit_t, no_nitdenit_t, n2o_nit_t, n2o_denit_t, n2o_nitdenit_t, n2_denit_t,       &
-                   nvol_t, nleach_t, appl_fert_t, ndep_amm_t, ndep_nit_t, ngleafmas_t , ngleafmas_ns_t,           &
-                   ngleafmas_s_t, nstemmass_t, nstemmass_ns_t, nstemmass_s_t, nrootmass_t, nrootmass_ns_t,        &
-                   nrootmass_s_t, nlitrmass_t, soilnmas_t)
+                   nvol_t, nleach_t, appl_fert_t, ndep_amm_t, ndep_nit_t, ngleafmas_t, ngleafmas_ns_t,            &
+                   ngleafmas_s_t, nbleafmas_t , nstemmass_t, nstemmass_ns_t, nstemmass_s_t, nrootmass_t,          &
+                   nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -2997,6 +3008,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmas_mo
         real, pointer, dimension(:,:,:) :: ngleafmasns_mo
         real, pointer, dimension(:,:,:) :: ngleafmass_mo
+        real, pointer, dimension(:,:,:) :: nbleafmas_mo
         real, pointer, dimension(:,:,:) :: nstemmass_mo
         real, pointer, dimension(:,:,:) :: nstemmassns_mo
         real, pointer, dimension(:,:,:) :: nstemmasss_mo
@@ -3074,6 +3086,7 @@ contains
         real, pointer, dimension(:,:) :: ngleafmas_mo_t
         real, pointer, dimension(:,:) :: ngleafmasns_mo_t
         real, pointer, dimension(:,:) :: ngleafmass_mo_t
+        real, pointer, dimension(:,:) :: nbleafmas_mo_t
         real, pointer, dimension(:,:) :: nstemmass_mo_t
         real, pointer, dimension(:,:) :: nstemmassns_mo_t
         real, pointer, dimension(:,:) :: nstemmasss_mo_t
@@ -3185,6 +3198,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow
         real, pointer, dimension(:,:,:) :: ngleafmassrow
+        real, pointer, dimension(:,:,:) :: nbleafmasrow
         real, pointer, dimension(:,:,:) :: nstemmassrow
         real, pointer, dimension(:,:,:) :: nstemmassnsrow
         real, pointer, dimension(:,:,:) :: nstemmasssrow
@@ -3253,6 +3267,7 @@ contains
         real, pointer, dimension(:) :: ngleafmas_mo_g
         real, pointer, dimension(:) :: ngleafmasns_mo_g
         real, pointer, dimension(:) :: ngleafmass_mo_g
+        real, pointer, dimension(:) :: nbleafmas_mo_g
         real, pointer, dimension(:) :: nstemmass_mo_g
         real, pointer, dimension(:) :: nstemmassns_mo_g
         real, pointer, dimension(:) :: nstemmasss_mo_g
@@ -3381,6 +3396,7 @@ contains
         ngleafmas_mo          => ctem_mo%ngleafmas_mo
         ngleafmasns_mo        => ctem_mo%ngleafmasns_mo
         ngleafmass_mo         => ctem_mo%ngleafmass_mo
+        nbleafmas_mo          => ctem_mo%nbleafmas_mo
         nstemmass_mo          => ctem_mo%nstemmass_mo
         nstemmassns_mo        => ctem_mo%nstemmassns_mo
         nstemmasss_mo         => ctem_mo%nstemmasss_mo
@@ -3457,6 +3473,7 @@ contains
         ngleafmas_mo_t        =>ctem_tile_mo%ngleafmas_mo_t
         ngleafmasns_mo_t      =>ctem_tile_mo%ngleafmasns_mo_t
         ngleafmass_mo_t       =>ctem_tile_mo%ngleafmass_mo_t
+        nbleafmas_mo_t        =>ctem_tile_mo%nbleafmas_mo_t
         nstemmass_mo_t        =>ctem_tile_mo%nstemmass_mo_t
         nstemmassns_mo_t      =>ctem_tile_mo%nstemmassns_mo_t
         nstemmasss_mo_t       =>ctem_tile_mo%nstemmasss_mo_t
@@ -3568,6 +3585,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -3634,6 +3652,7 @@ contains
         ngleafmas_mo_g      =>ctem_grd_mo%ngleafmas_mo_g
         ngleafmasns_mo_g    =>ctem_grd_mo%ngleafmasns_mo_g
         ngleafmass_mo_g     =>ctem_grd_mo%ngleafmass_mo_g
+        nbleafmas_mo_g      =>ctem_grd_mo%nbleafmas_mo_g
         nstemmass_mo_g      =>ctem_grd_mo%nstemmass_mo_g
         nstemmassns_mo_g    =>ctem_grd_mo%nstemmassns_mo_g
         nstemmasss_mo_g     =>ctem_grd_mo%nstemmasss_mo_g
@@ -3835,6 +3854,7 @@ contains
                         ngleafmas_mo(i,m,j)  = ngleafmasrow(i,m,j)
                         ngleafmasns_mo(i,m,j)= ngleafmasnsrow(i,m,j)
                         ngleafmass_mo(i,m,j) = ngleafmassrow(i,m,j)
+                        nbleafmas_mo(i,m,j)  = nbleafmasrow(i,m,j)
                         nstemmass_mo(i,m,j)  = nstemmassrow(i,m,j)
                         nstemmassns_mo(i,m,j)= nstemmassnsrow(i,m,j)
                         nstemmasss_mo(i,m,j) = nstemmasssrow(i,m,j)
@@ -3881,6 +3901,7 @@ contains
                         ngleafmas_mo_t(i,m)  = ngleafmas_mo_t(i,m)   + ngleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
                         ngleafmasns_mo_t(i,m)= ngleafmasns_mo_t(i,m) + ngleafmasns_mo(i,m,j)*fcancmxrow(i,m,j)
                         ngleafmass_mo_t(i,m) = ngleafmass_mo_t(i,m)  + ngleafmass_mo(i,m,j) *fcancmxrow(i,m,j)
+                        nbleafmas_mo_t(i,m)  = nbleafmas_mo_t(i,m)   + nbleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
                         nstemmass_mo_t(i,m)  = nstemmass_mo_t(i,m)   + nstemmass_mo(i,m,j)  *fcancmxrow(i,m,j)
                         nstemmassns_mo_t(i,m)= nstemmassns_mo_t(i,m) + nstemmassns_mo(i,m,j)*fcancmxrow(i,m,j)
                         nstemmasss_mo_t(i,m) = nstemmasss_mo_t(i,m)  + nstemmasss_mo(i,m,j) *fcancmxrow(i,m,j)
@@ -3922,6 +3943,7 @@ contains
                     ngleafmas_mo_g(i)  = ngleafmas_mo_g(i)  + ngleafmas_mo_t(i,m)  *FAREROT(i,m)
                     ngleafmasns_mo_g(i)= ngleafmasns_mo_g(i)+ ngleafmasns_mo_t(i,m)*FAREROT(i,m)
                     ngleafmass_mo_g(i) = ngleafmass_mo_g(i) + ngleafmass_mo_t(i,m) *FAREROT(i,m)
+                    nbleafmas_mo_g(i)  = nbleafmas_mo_g(i)  + nbleafmas_mo_t(i,m)  *FAREROT(i,m)
                     nstemmass_mo_g(i)  = nstemmass_mo_g(i)  + nstemmass_mo_t(i,m)  *FAREROT(i,m)
                     nstemmassns_mo_g(i)= nstemmassns_mo_g(i)+ nstemmassns_mo_t(i,m)*FAREROT(i,m)
                     nstemmasss_mo_g(i) = nstemmasss_mo_g(i) + nstemmasss_mo_t(i,m) *FAREROT(i,m)
@@ -4143,6 +4165,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo_g',timeStamp,'nLeaf',[ngleafmas_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_mo_g',timeStamp,'nLeaf_ns',[ngleafmasns_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_mo_g',timeStamp,'nLeaf_s',[ngleafmass_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo_g',timeStamp,'nbLeaf',[nbleafmas_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_mo_g',timeStamp,'nStem',[nstemmass_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_mo_g',timeStamp,'nStem_ns',[nstemmassns_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_mo_g',timeStamp,'nStem_s',[nstemmasss_mo_g(i)])
@@ -4235,6 +4258,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo',timeStamp,'nLeaf',[ngleafmas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_mo',timeStamp,'nLeaf_ns',[ngleafmasns_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_mo',timeStamp,'nLeaf_s',[ngleafmass_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo',timeStamp,'nbLeaf',[nbleafmas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_mo',timeStamp,'nStem',[nstemmass_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_mo',timeStamp,'nStem_ns',[nstemmassns_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_mo',timeStamp,'nStem_s',[nstemmasss_mo(i,m,:)])
@@ -4318,6 +4342,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo_t',timeStamp,'nLeaf',[ngleafmas_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_mo_t',timeStamp,'nLeaf_ns',[ngleafmasns_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_mo_t',timeStamp,'nLeaf_s',[ngleafmass_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo_t',timeStamp,'nbLeaf',[nbleafmas_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_mo_t',timeStamp,'nStem',[nstemmass_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_mo_t',timeStamp,'nStem_ns',[nstemmassns_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_mo_t',timeStamp,'nStem_s',[nstemmasss_mo_t(i,:)])
@@ -4440,6 +4465,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmas_yr
         real, pointer, dimension(:,:,:) :: ngleafmasns_yr
         real, pointer, dimension(:,:,:) :: ngleafmass_yr
+        real, pointer, dimension(:,:,:) :: nbleafmas_yr
         real, pointer, dimension(:,:,:) :: nstemmass_yr
         real, pointer, dimension(:,:,:) :: nstemmassns_yr
         real, pointer, dimension(:,:,:) :: nstemmasss_yr
@@ -4516,6 +4542,7 @@ contains
         real, pointer, dimension(:,:) :: ngleafmas_yr_t
         real, pointer, dimension(:,:) :: ngleafmasns_yr_t
         real, pointer, dimension(:,:) :: ngleafmass_yr_t
+        real, pointer, dimension(:,:) :: nbleafmas_yr_t
         real, pointer, dimension(:,:) :: nstemmass_yr_t
         real, pointer, dimension(:,:) :: nstemmassns_yr_t
         real, pointer, dimension(:,:) :: nstemmasss_yr_t
@@ -4623,6 +4650,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow
         real, pointer, dimension(:,:,:) :: ngleafmassrow
+        real, pointer, dimension(:,:,:) :: nbleafmasrow
         real, pointer, dimension(:,:,:) :: nstemmassrow
         real, pointer, dimension(:,:,:) :: nstemmassnsrow
         real, pointer, dimension(:,:,:) :: nstemmasssrow
@@ -4695,6 +4723,7 @@ contains
         real, pointer, dimension(:) :: ngleafmas_yr_g
         real, pointer, dimension(:) :: ngleafmasns_yr_g
         real, pointer, dimension(:) :: ngleafmass_yr_g
+        real, pointer, dimension(:) :: nbleafmas_yr_g
         real, pointer, dimension(:) :: nstemmass_yr_g
         real, pointer, dimension(:) :: nstemmassns_yr_g
         real, pointer, dimension(:) :: nstemmasss_yr_g
@@ -4815,6 +4844,7 @@ contains
         ngleafmas_yr        =>ctem_yr%ngleafmas_yr
         ngleafmasns_yr      =>ctem_yr%ngleafmasns_yr
         ngleafmass_yr       =>ctem_yr%ngleafmass_yr
+        nbleafmas_yr        =>ctem_yr%nbleafmas_yr
         nstemmass_yr        =>ctem_yr%nstemmass_yr
         nstemmassns_yr      =>ctem_yr%nstemmassns_yr
         nstemmasss_yr       =>ctem_yr%nstemmasss_yr
@@ -4892,6 +4922,7 @@ contains
         ngleafmas_yr_t      =>ctem_tile_yr%ngleafmas_yr_t
         ngleafmasns_yr_t    =>ctem_tile_yr%ngleafmasns_yr_t
         ngleafmass_yr_t     =>ctem_tile_yr%ngleafmass_yr_t
+        nbleafmas_yr_t      =>ctem_tile_yr%nbleafmas_yr_t
         nstemmass_yr_t      =>ctem_tile_yr%nstemmass_yr_t
         nstemmassns_yr_t    =>ctem_tile_yr%nstemmassns_yr_t
         nstemmasss_yr_t     =>ctem_tile_yr%nstemmasss_yr_t
@@ -5003,6 +5034,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -5070,6 +5102,7 @@ contains
         ngleafmas_yr_g      =>ctem_grd_yr%ngleafmas_yr_g
         ngleafmasns_yr_g    =>ctem_grd_yr%ngleafmasns_yr_g
         ngleafmass_yr_g     =>ctem_grd_yr%ngleafmass_yr_g
+        nbleafmas_yr_g      =>ctem_grd_yr%nbleafmas_yr_g
         nstemmass_yr_g      =>ctem_grd_yr%nstemmass_yr_g
         nstemmassns_yr_g    =>ctem_grd_yr%nstemmassns_yr_g
         nstemmasss_yr_g     =>ctem_grd_yr%nstemmasss_yr_g
@@ -5270,6 +5303,7 @@ contains
                     ngleafmas_yr(i,m,j)  = ngleafmasrow(i,m,j)
                     ngleafmasns_yr(i,m,j)= ngleafmasnsrow(i,m,j)
                     ngleafmass_yr(i,m,j) = ngleafmassrow(i,m,j)
+                    nbleafmas_yr(i,m,j)  = nbleafmasrow(i,m,j)
                     nstemmass_yr(i,m,j)  = nstemmassrow(i,m,j)
                     nstemmassns_yr(i,m,j)= nstemmassnsrow(i,m,j)
                     nstemmasss_yr(i,m,j) = nstemmasssrow(i,m,j)
@@ -5312,6 +5346,7 @@ contains
                     ngleafmas_yr_t(i,m)  = ngleafmas_yr_t(i,m)  + ngleafmas_yr(i,m,j)*fcancmxrow(i,m,j)
                     ngleafmasns_yr_t(i,m)= ngleafmasns_yr_t(i,m)+ ngleafmasns_yr(i,m,j)*fcancmxrow(i,m,j)
                     ngleafmass_yr_t(i,m) = ngleafmass_yr_t(i,m) + ngleafmass_yr(i,m,j)*fcancmxrow(i,m,j)
+                    nbleafmas_yr_t(i,m)  = nbleafmas_yr_t(i,m)  + nbleafmas_yr(i,m,j)*fcancmxrow(i,m,j)
                     nstemmass_yr_t(i,m)  = nstemmass_yr_t(i,m)  + nstemmass_yr(i,m,j)*fcancmxrow(i,m,j)
                     nstemmassns_yr_t(i,m)= nstemmassns_yr_t(i,m)+ nstemmassns_yr(i,m,j)*fcancmxrow(i,m,j)
                     nstemmasss_yr_t(i,m) = nstemmasss_yr_t(i,m) + nstemmasss_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -5420,6 +5455,7 @@ contains
                 ngleafmas_yr_g(i)  = ngleafmas_yr_g(i)   + ngleafmas_yr_t(i,m)*FAREROT(i,m)
                 ngleafmasns_yr_g(i)= ngleafmasns_yr_g(i) + ngleafmasns_yr_t(i,m)*FAREROT(i,m)
                 ngleafmass_yr_g(i) = ngleafmass_yr_g(i)  + ngleafmass_yr_t(i,m)*FAREROT(i,m)
+                nbleafmas_yr_g(i)  = nbleafmas_yr_g(i)   + nbleafmas_yr_t(i,m)*FAREROT(i,m)
                 nstemmass_yr_g(i)  = nstemmass_yr_g(i)   + nstemmass_yr_t(i,m)*FAREROT(i,m)
                 nstemmassns_yr_g(i)= nstemmassns_yr_g(i) + nstemmassns_yr_t(i,m)*FAREROT(i,m)
                 nstemmasss_yr_g(i) = nstemmasss_yr_g(i)  + nstemmasss_yr_t(i,m)*FAREROT(i,m)
@@ -5536,6 +5572,7 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_yr_g',timeStamp,'nLeaf',[ngleafmas_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_yr_g',timeStamp,'nLeaf_ns',[ngleafmasns_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_yr_g',timeStamp,'nLeaf_s',[ngleafmass_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr_g',timeStamp,'nbLeaf',[nbleafmas_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr_g',timeStamp,'nStem',[nstemmass_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_yr_g',timeStamp,'nStem_ns',[nstemmassns_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_yr_g',timeStamp,'nStem_s',[nstemmasss_yr_g(i)])
@@ -5648,6 +5685,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_yr',timeStamp,'nLeaf',[ngleafmas_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_yr',timeStamp,'nLeaf_ns',[ngleafmasns_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_yr',timeStamp,'nLeaf_s',[ngleafmass_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr',timeStamp,'nbLeaf',[nbleafmas_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr',timeStamp,'nStem',[nstemmass_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_yr',timeStamp,'nStem_ns',[nstemmassns_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_yr',timeStamp,'nStem_s',[nstemmasss_yr(i,m,:)])
@@ -5729,6 +5767,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_yr_t',timeStamp,'nLeaf',[ngleafmas_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_yr_t',timeStamp,'nLeaf_ns',[ngleafmasns_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_yr_t',timeStamp,'nLeaf_s',[ngleafmass_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr_t',timeStamp,'nbLeaf',[nbleafmas_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr_t',timeStamp,'nStem',[nstemmass_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmassns_yr_t',timeStamp,'nStem_ns',[nstemmassns_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_yr_t',timeStamp,'nStem_s',[nstemmasss_yr_t(i,:)])

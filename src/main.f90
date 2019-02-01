@@ -929,6 +929,7 @@ contains
         real, pointer, dimension(:,:,:) :: ngleafmasrow
         real, pointer, dimension(:,:,:) :: ngleafmasnsrow
         real, pointer, dimension(:,:,:) :: ngleafmassrow
+        real, pointer, dimension(:,:,:) :: nbleafmasrow
         real, pointer, dimension(:,:,:) :: nstemmassrow
         real, pointer, dimension(:,:,:) :: nstemmassnsrow
         real, pointer, dimension(:,:,:) :: nstemmasssrow
@@ -1158,6 +1159,7 @@ contains
         real, pointer, dimension(:,:) :: ngleafmasgat
         real, pointer, dimension(:,:) :: ngleafmasgat_ns
         real, pointer, dimension(:,:) :: ngleafmasgat_s
+        real, pointer, dimension(:,:) :: nbleafmasgat
         real, pointer, dimension(:,:) :: nstemmassgat
         real, pointer, dimension(:,:) :: nstemmassgat_ns
         real, pointer, dimension(:,:) :: nstemmassgat_s
@@ -2102,6 +2104,7 @@ contains
         ngleafmasrow      => vrot%ngleafmas
         ngleafmasnsrow    => vrot%ngleafmas_ns
         ngleafmassrow     => vrot%ngleafmas_s
+        nbleafmasrow      => vrot%nbleafmas
         nstemmassrow      => vrot%nstemmass
         nstemmassnsrow    => vrot%nstemmass_ns
         nstemmasssrow     => vrot%nstemmass_s
@@ -2340,6 +2343,7 @@ contains
         ngleafmasgat      => vgat%ngleafmas
         ngleafmasgat_ns   => vgat%ngleafmas_ns
         ngleafmasgat_s    => vgat%ngleafmas_s
+        nbleafmasgat      => vgat%nbleafmas
         nstemmassgat      => vgat%nstemmass
         nstemmassgat_ns   => vgat%nstemmass_ns
         nstemmassgat_s    => vgat%nstemmass_s
@@ -2986,9 +2990,9 @@ contains
                     n2_denitveggat, nvolgat, nvolveggat, nleachgat,          &
                     nleachveggat, appl_fertgat, ndep_ammgat, ndep_nitgat,    &
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
-                    nstemmassgat, nstemmassgat_ns, nstemmassgat_s,           &
-                    nrootmassgat, nrootmassgat_ns, nrootmassgat_s,           &
-                    nlitrmassgat, soilnmasgat,                               &
+                    nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
+                    nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
+                    nrootmassgat_s, nlitrmassgat, soilnmasgat,               &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3050,7 +3054,7 @@ contains
                     n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,          &
                     nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow,    &
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
-                    nstemmassrow, nstemmassnsrow, nstemmasssrow,             &
+                    nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
                     nlitrmassrow, soilnmasrow)
 
@@ -3289,9 +3293,10 @@ contains
                         &       nvolgat,          nvolveggat,        nleachgat,         &
                         &       nleachveggat,     appl_fertgat,      ndep_ammgat,       &
                         &       ndep_nitgat,      ngleafmasgat,      ngleafmasgat_ns,   &
-                        &       ngleafmasgat_s,   nstemmassgat,      nstemmassgat_ns,   &
-                        &       nstemmassgat_s,   nrootmassgat,      nrootmassgat_ns,   &
-                        &       nrootmassgat_s,   nlitrmassgat,      soilnmasgat)
+                        &       ngleafmasgat_s,   nbleafmasgat,      nstemmassgat,      &
+                        &       nstemmassgat_ns,  nstemmassgat_s,    nrootmassgat,      &
+                        &       nrootmassgat_ns,  nrootmassgat_s,    nlitrmassgat,      &
+                        &       soilnmasgat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3479,9 +3484,10 @@ contains
                 &       nvolrow,           nvolvegrow,       nleachrow,        &
                 &       nleachvegrow,      appl_fertrow,     ndep_ammrow,      &
                 &       ndep_nitrow,       ngleafmasrow,     ngleafmasnsrow,   &
-                &       ngleafmassrow,     nstemmassrow,     nstemmassnsrow,   &
-                &       nstemmasssrow,     nrootmassrow,     nrootmassnsrow,   &
-                &       nrootmasssrow,     nlitrmassrow,     soilnmasrow,      &
+                &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
+                &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
+                &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
+                &       soilnmasrow,                                           &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3548,9 +3554,9 @@ contains
                 &       nvolveggat,        nleachgat,      nleachveggat,       &
                 &       appl_fertgat,      ndep_ammgat,    ndep_nitgat,        &
                 &       ngleafmasgat,      ngleafmasgat_ns,ngleafmasgat_s,     &
-                &       nstemmassgat,      nstemmassgat_ns,nstemmassgat_s,     &
-                &       nrootmassgat,      nrootmassgat_ns,nrootmassgat_s,     &
-                &       nlitrmassgat,      soilnmasgat)
+                &       nbleafmasgat,      nstemmassgat,   nstemmassgat_ns,    &
+                &       nstemmassgat_s,    nrootmassgat,   nrootmassgat_ns,    &
+                &       nrootmassgat_s,    nlitrmassgat,   soilnmasgat)
 
             if(ncount.eq.nday) then
 

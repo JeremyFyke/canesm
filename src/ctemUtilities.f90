@@ -511,6 +511,7 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: ngleafmasrow
     real, pointer, dimension(:,:,:) :: ngleafmasnsrow
     real, pointer, dimension(:,:,:) :: ngleafmassrow
+    real, pointer, dimension(:,:,:) :: nbleafmasrow
     real, pointer, dimension(:,:,:) :: nstemmassrow
     real, pointer, dimension(:,:,:) :: nstemmassnsrow
     real, pointer, dimension(:,:,:) :: nstemmasssrow
@@ -604,6 +605,7 @@ subroutine ctemInit(nltest,nmtest)
     ngleafmasrow      => vrot%ngleafmas
     ngleafmasnsrow    => vrot%ngleafmas_ns
     ngleafmassrow     => vrot%ngleafmas_s
+    nbleafmasrow      => vrot%nbleafmas
     nstemmassrow      => vrot%nstemmass
     nstemmassnsrow    => vrot%nstemmass_ns
     nstemmasssrow     => vrot%nstemmass_s

@@ -87,9 +87,10 @@
      &                    nvol,           nvolveg,        nleach,         &
      &                    nleachveg,      appl_fert,      ndep_amm,       &
      &                    ndep_nit,       ngleafmas,      ngleafmas_ns,   &
-     &                    ngleafmas_s,    nstemmass,      nstemmass_ns,   &
-     &                    nstemmass_s,    nrootmass,      nrootmass_ns,   &
-     &                    nrootmass_s,    nlitrmass,      soilnmas)
+     &                    ngleafmas_s,    nbleafmas,      nstemmass,      &
+     &                    nstemmass_ns,   nstemmass_s,    nrootmass,      &
+     &                    nrootmass_ns,   nrootmass_s,    nlitrmass,      &
+     &                    soilnmas)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -296,19 +297,20 @@ real, dimension(ilg,icc), intent(inout)   :: gleafmas_s   !< structural green le
 
 real, dimension(ilg,iccp1), intent(inout) :: nh4_mass     !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
 real, dimension(ilg,iccp1), intent(inout) :: no3_mass     !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-real, dimension(ilg)                      :: nh4_mass_g   !<grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
-real, dimension(ilg)                      :: no3_mass_g   !<grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
-real, dimension(ilg,icc), intent(inout)   :: ngleafmas    !<green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: ngleafmas_ns !<non-structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: ngleafmas_s  !<structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nstemmass    !<stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nstemmass_ns !<non-structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nstemmass_s  !<structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nrootmass    !<root nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nrootmass_ns !<non-structural root nitrogen mass for individual PFTs, \f$g N/m^2\f$
-real, dimension(ilg,icc), intent(inout)   :: nrootmass_s  !<structural root nitrogen mass for individual PFTs, \f$g N/m^2\f
-real, dimension(ilg,iccp1), intent(inout) :: nlitrmass    !<litter nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
-real, dimension(ilg,iccp1), intent(inout) :: soilnmas     !<soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
+real, dimension(ilg)                      :: nh4_mass_g   !< grid average NH4 pool after being updated within n_processes (\f$g N/m^2\f$)
+real, dimension(ilg)                      :: no3_mass_g   !< grid average NO3 pool after being updated within n_processes (\f$g N/m^2\f$)
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas    !< green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas_ns !< non-structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: ngleafmas_s  !< structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nbleafmas    !< brown leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass    !< stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass_ns !< non-structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nstemmass_s  !< structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass    !< root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass_ns !< non-structural root nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real, dimension(ilg,icc), intent(inout)   :: nrootmass_s  !< structural root nitrogen mass for individual PFTs, \f$g N/m^2\f
+real, dimension(ilg,iccp1), intent(inout) :: nlitrmass    !< litter nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
+real, dimension(ilg,iccp1), intent(inout) :: soilnmas     !< soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
 
 real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
 real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
@@ -2192,12 +2194,12 @@ if (Ncycle_on) then
                     tbar,          isand,        iday,            iyear,          radj,        daylngth,     lfstatus,       &
                     THFC,          THLW,         fcancmx,         delzw,          sort,        ipeatland,    ROFB,           &
                     CFLUX_GA,      USTARBS_GA,   soilPH,          nfertil,        ndeposit,    ngleafmas,    ngleafmas_ns,   &
-                    ngleafmas_s,   nstemmass,    nstemmass_ns,    nstemmass_s,    nrootmass,   nrootmass_ns, nrootmass_s,    &
-                    nlitrmass,     soilnmas,     bnf,             bnf_anthrop,    bnf_natural, bnfveg,       nh4_mass,       &
-                    nh4_mass_g,    no3_mass,     no3_mass_g,      nvol,           nvolveg,     nleach,       nleachveg,      &
-                    nitrif,        nitrifveg,    no_nit,          no_nitveg,      no_denit,    no_denitveg,  no_nitdenit,    &
-                    no_nitdenitveg,n2o_nit,      n2o_nitveg,      n2o_denit,      n2o_denitveg,n2o_nitdenit, n2o_nitdenitveg,&
-                    n2_denit,      n2_denitveg,  appl_fert,       ndep_amm,       ndep_nit)
+                    ngleafmas_s,   nbleafmas,    nstemmass,       nstemmass_ns,   nstemmass_s, nrootmass,    nrootmass_ns,   &
+                    nrootmass_s,   nlitrmass,    soilnmas,        bnf,            bnf_anthrop, bnf_natural,  bnfveg,         &
+                    nh4_mass,      nh4_mass_g,   no3_mass,        no3_mass_g,     nvol,        nvolveg,      nleach,         &
+                    nleachveg,     nitrif,       nitrifveg,       no_nit,         no_nitveg,   no_denit,     no_denitveg,    &
+                    no_nitdenit,   no_nitdenitveg,n2o_nit,        n2o_nitveg,     n2o_denit,   n2o_denitveg, n2o_nitdenit,   &
+                    n2o_nitdenitveg,n2_denit,    n2_denitveg,     appl_fert,      ndep_amm,       ndep_nit)
 
 endif
 

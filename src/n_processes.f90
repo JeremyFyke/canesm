@@ -11,8 +11,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nfertil, ndeposit,                                                                        &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line
-                       ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, nstemmass_ns, nstemmass_s, nrootmass,    &
-                       nrootmass_ns, nrootmass_s, nlitrmass, soilnmas,                                           &
+                       ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, nstemmass_s,    &
+                       nrootmass, nrootmass_ns, nrootmass_s, nlitrmass, soilnmas,                                &
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,  &
                        nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg, &
                        no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,  &
@@ -112,6 +112,7 @@ real,intent(out), dimension(ilg,iccp1) :: ndep_nit       !<daily deposition infl
 real,intent(inout), dimension(ilg,icc)   :: ngleafmas      !<green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
 real,intent(inout), dimension(ilg,icc)   :: ngleafmas_ns   !<non-structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
 real,intent(inout), dimension(ilg,icc)   :: ngleafmas_s    !<structural green leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
+real,intent(inout), dimension(ilg,icc)   :: nbleafmas      !<brown leaf nitrogen mass for individual PFTs, \f$g N/m^2\f$
 real,intent(inout), dimension(ilg,icc)   :: nstemmass      !<stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
 real,intent(inout), dimension(ilg,icc)   :: nstemmass_ns   !<non-structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
 real,intent(inout), dimension(ilg,icc)   :: nstemmass_s    !<structural stem nitrogen mass for individual PFTs, \f$g N/m^2\f$
