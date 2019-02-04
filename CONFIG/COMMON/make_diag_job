@@ -328,7 +328,11 @@ cat >> $jobdefs << end_jobdefs
   nemoval_pltyml=$nemoval_pltyml
 
   # Time series related variables
+  nemo_timeseries=$nemo_timeseries
   diag_uxxx=d$ch2
+
+  diag2ts_prefix_list=$diag2ts_prefix_list
+  diag2ts_suffix_list=$diag2ts_suffix_list
 
   # These variables are used to determine if and where spltdiag will copy
   # time series files to a remote machine
@@ -344,8 +348,6 @@ cat >> $jobdefs << end_jobdefs
   # limit the number of files that spltdiag creates
   # spltdiag_vars=''
 
-  diag2ts_prefix_list='dc'
-  diag2ts_suffix_list='gp tp'
   diag2ts_load_diag=off
   diag2ts_delete_diag=off
   diag2ts_transfer_time_series=off
