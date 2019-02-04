@@ -35,7 +35,7 @@ else
   month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
 fi
 
-runid_out=canesm-5.0.rc2.0.1
+runid_out=rc3.1-s8501
 date_out=${year_out}_m${month_out} # your run restart date
 
 MODEL_JOB=$1
