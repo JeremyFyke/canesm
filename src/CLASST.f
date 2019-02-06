@@ -4,12 +4,12 @@
 
       SUBROUTINE CLASST (TBARC,  TBARG,  TBARCS, TBARGS, THLIQC, THLIQG,
      1   THICEC, THICEG, HCPC,   HCPG,   TCTOPC, TCBOTC, TCTOPG, TCBOTG,
-     2   GZEROC, GZEROG, GZROCS, GZROGS, G12C,   G12G,   G12CS,  G12GS,  
-     3   G23C,   G23G,   G23CS,  G23GS,  QFREZC, QFREZG, QMELTC, QMELTG, 
-     4   EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS, TCANO,  TCANS,  
-     5   RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP,  CHCAPS, TPONDC, TPONDG,  
+     2   GZEROC, GZEROG, GZROCS, GZROGS, G12C,   G12G,   G12CS,  G12GS,
+     3   G23C,   G23G,   G23CS,  G23GS,  QFREZC, QFREZG, QMELTC, QMELTG,
+     4   EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS, TCANO,  TCANS,
+     5   RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP,  CHCAPS, TPONDC, TPONDG,
      6   TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS,
-     7   ITERCT, CDH,    CDM,    QSENS,  TFLUX,  QEVAP,  EVAP,   EVPPOT,          
+     7   ITERCT, CDH,    CDM,    QSENS,  TFLUX,  QEVAP,  EVAP,   EVPPOT,
      8   ACOND,  EVAPB,  GT,     QG,     ST,     SU,     SV,     SQ,
      9   SRH,    GTBS,   SFCUBS, SFCVBS, USTARBS,USTARBS_GA,     FSGV,
      +   FSGS,   FSGG,
@@ -55,16 +55,16 @@ C     *                         - Calculation of new bare-soil fields
 C     *                           {GTBS,SFCUBS,SFCVBS,USTARBS}.
 C     * SEP 09/14 - D.VERSEGHY/M.LAZARE. CORRECTIONS TO SCREEN LEVEL
 C     *                         DIAGNOSTIC CALCULATIONS.
-C     * AUG 19/13 - M.LAZARE.   REMOVE CALCULATION AND REFERENCES TO    
-C     *                         "QFLUX" (NOW DONE IN CLASSW).           
-C     * JUN 21/13 - M.LAZARE.   REVISED CALL TO TPREP TO SUPPORT ADDING 
-C     *                         INITIALIZATION OF "GSNOW".              
-C     * JUN 10/13 - M.LAZARE/   ADD SUPPORT FOR "ISNOALB" FORMULATION.  
-C     *             M.NAMAZI.                                           
+C     * AUG 19/13 - M.LAZARE.   REMOVE CALCULATION AND REFERENCES TO
+C     *                         "QFLUX" (NOW DONE IN CLASSW).
+C     * JUN 21/13 - M.LAZARE.   REVISED CALL TO TPREP TO SUPPORT ADDING
+C     *                         INITIALIZATION OF "GSNOW".
+C     * JUN 10/13 - M.LAZARE/   ADD SUPPORT FOR "ISNOALB" FORMULATION.
+C     *             M.NAMAZI.
 C
 C     * NOV 11/11 - M.LAZARE.   IMPLEMENT CTEM (INITIALIZATION OF FIELDS
-C     *                         NEAR BEGINNING AND TWO REVISED CALLS TO 
-C     *                         TSOLVC).                 
+C     *                         NEAR BEGINNING AND TWO REVISED CALLS TO
+C     *                         TSOLVC).
 C     * OCT 12/11 - M.LAZARE.   REMOVED "TSURF" (REQUIRED CHANGE
 C     *                         TO TPREP INITIALIZATION AS WELL).
 C     * OCT 07/11 - M.LAZARE.   - CHANGE QLWAVG FROM AN INTERNAL WORK
@@ -75,7 +75,7 @@ C     *                           CONTAINING GUSTINESS FACTOR) AS "VMOD",
 C     *                           INSTEAD OF CALCULATING IT LOCALLY.
 C     * OCT 05/11 - M.LAZARE.   ADD CALCULATION OF SRH (REQUIRES PASSING
 C     *                         IN OF PRESSG PLUS ADDITIONAL INTERNAL
-C     *                         WORK ARRAYS).  
+C     *                         WORK ARRAYS).
 C     * APR 28/10 - D.VERSEGHY. REVISE CALCULATION OF QG.
 C     * APR 28/10 - M.MACDONALD/D.VERSEGHY. CORRECT CALCULATIONS OF
 C     *                         CRIB, DRAG AND VAC FOR ISLFD=1.
@@ -84,20 +84,20 @@ C     *                         SQ FOR ISLFD=0.
 C     * DEC 21/09 - D.VERSEGHY. CORRECT BUG IN CALL TO TSOLVC IN CS
 C     *                         SUBAREA (CALL WITH FSNOCS AND RAICNS).
 C     * DEC 07/09 - D.VERSEGHY. ADD EVAP TO TSOLVC CALL.
-C     * JAN 06/09 - D.VERSEGHY. INSERT UPDATES TO HTC AND WTRG 
+C     * JAN 06/09 - D.VERSEGHY. INSERT UPDATES TO HTC AND WTRG
 C     *                         BRACKETTING LOOP 60; CORRECT TPOTA,
 C     *                         ZRSLDM AND ZRSLDH CALCULATIONS; USE
-C     *                         TPOTA IN SLDIAG CALL; ASSUME THAT TA IS 
-C     *                         ADIABATIC EXTRAPOLATE TO SURFACE FOR 
+C     *                         TPOTA IN SLDIAG CALL; ASSUME THAT TA IS
+C     *                         ADIABATIC EXTRAPOLATE TO SURFACE FOR
 C     *                         ATMOSPHERIC MODELS.
 C     * NOV 03/08 - L.DUARTE    CORRECTED CALL TO TSOLVC.
 C     * AUG    08 - JP PAQUIN   OUTPUT FTEMP, FVAP AND RIB FOR GEM
 C                               (IMPLEMENTED BY L.DUARTE ON OCT 28/08)
-C     * FEB 25/08 - D.VERSEGHY. MODIFICATIONS REFLECTING CHANGES 
+C     * FEB 25/08 - D.VERSEGHY. MODIFICATIONS REFLECTING CHANGES
 C     *                         ELSEWHERE IN CODE.
 C     * NOV 24/06 - D.VERSEGHY. REMOVE CALL TO TZTHRM; MAKE RADJ REAL.
 C     * AUG 16/06 - D.VERSEGHY. NEW CALLS TO TSPREP AND TSPOST.
-C     * APR 13/06 - D.VERSEGHY. SEPARATE GROUND AND SNOW ALBEDOS FOR 
+C     * APR 13/06 - D.VERSEGHY. SEPARATE GROUND AND SNOW ALBEDOS FOR
 C     *                         OPEN AND CANOPY-COVERED AREAS.
 C     * MAR 23/06 - D.VERSEGHY. CHANGES TO ADD MODELLING OF WSNOW.
 C     * MAR 21/06 - P.BARTLETT. PASS ADDITIONAL VARIABLES TO TPREP.
@@ -120,9 +120,9 @@ C     * JUL 23/02 - D.VERSEGHY. MOVE ADDITION OF AIR TO CANOPY MASS
 C     *                         INTO CLASSA; SHORTENED CLASS4
 C     *                         COMMON BLOCK.
 C     * MAR 28/02 - D.VERSEGHY. STREAMLINED SUBROUTINE CALLS.
-C     * MAR 22/02 - D.VERSEGHY. MOVE CALCULATION OF BACKGROUND SOIL 
+C     * MAR 22/02 - D.VERSEGHY. MOVE CALCULATION OF BACKGROUND SOIL
 C     *                         PROPERTIES INTO "CLASSB"; ADD NEW
-C     *                         DIAGNOSTIC VARIABLES "EVPPOT", "ACOND" 
+C     *                         DIAGNOSTIC VARIABLES "EVPPOT", "ACOND"
 C     *                         AND "TSURF"; MODIFY CALCULATIONS OF VAC,
 C     *                         EVAPB AND QG.
 C     * JAN 18/02 - D.VERSEGHY. CHANGES TO INCORPORATE NEW BARE SOIL
@@ -143,22 +143,22 @@ C     * JUN 20/97 - D.VERSEGHY. CLASS - VERSION 2.7.
 C     *                         CHANGES RELATED TO VARIABLE SOIL DEPTH
 C     *                         (MOISTURE HOLDING CAPACITY) AND DEPTH-
 C     *                         VARYING SOIL PROPERTIES.
-C     *                         ALSO, APPLY UPPER BOUND ON "RATFC1"). 
+C     *                         ALSO, APPLY UPPER BOUND ON "RATFC1").
 C     * OCT 11/96 - D.VERSEGHY. CLASS - VERSION 2.6.
-C     *                         REVISE CALCULATION OF SLTHKEF AND 
-C     *                         DEFINITION OF ZREF FOR INTERNAL 
+C     *                         REVISE CALCULATION OF SLTHKEF AND
+C     *                         DEFINITION OF ZREF FOR INTERNAL
 C     *                         CONSISTENCY.
 C     * SEP 27/96 - D.VERSEGHY. FIX BUG IN CALCULATION OF FLUXES
-C     *                         BETWEEN SOIL LAYERS (PRESENT SINCE 
+C     *                         BETWEEN SOIL LAYERS (PRESENT SINCE
 C     *                         RELEASE OF CLASS VERSION 2.5).
 C     * MAY 21/96 - K.ABDELLA.  CORRECT EXPRESSION FOR ZOSCLH (4 PLACES).
 C     * JAN 02/96 - D.VERSEGHY. CLASS - VERSION 2.5.
-C     *                         COMPLETION OF ENERGY BALANCE 
+C     *                         COMPLETION OF ENERGY BALANCE
 C     *                         DIAGNOSTICS; ALSO, PASS IN ZREF AND
 C     *                         ILW THROUGH SUBROUTINE CALL.
 C     * AUG 18/95 - D.VERSEGHY. CLASS - VERSION 2.4.
 C     *                         REVISIONS TO ALLOW FOR INHOMOGENEITY
-C     *                         BETWEEN SOIL LAYERS AND FRACTIONAL 
+C     *                         BETWEEN SOIL LAYERS AND FRACTIONAL
 C     *                         ORGANIC MATTER CONTENT.
 C     * DEC 16/94 - D.VERSEGHY. CLASS - VERSION 2.3.
 C     *                         ADD THREE NEW DIAGNOSTIC FIELDS;
@@ -180,13 +180,13 @@ C
 C
 C     * INTEGER CONSTANTS.
 C
-      INTEGER NLANDCS!<Number of modelled areas that contain subareas of canopy over 
+      INTEGER NLANDCS!<Number of modelled areas that contain subareas of canopy over
                      !<bare ground / bare ground / canopy over snow /snow
-      INTEGER NLANDGS!<Number of modelled areas that contain subareas of canopy over 
+      INTEGER NLANDGS!<Number of modelled areas that contain subareas of canopy over
                      !<bare ground / bare ground / canopy over snow /snow
-      INTEGER NLANDC !<Number of modelled areas that contain subareas of canopy over 
+      INTEGER NLANDC !<Number of modelled areas that contain subareas of canopy over
                      !<bare ground / bare ground / canopy over snow /snow
-      INTEGER NLANDG !<Number of modelled areas that contain subareas of canopy over 
+      INTEGER NLANDG !<Number of modelled areas that contain subareas of canopy over
                      !<bare ground / bare ground / canopy over snow /snow
       INTEGER NLANDI !<Number of modelled areas that are ice sheets [ ]
       INTEGER ISNOW  !<
@@ -208,7 +208,7 @@ C
       INTEGER I,J
 C
 C     * OUTPUT FIELDS.
-C                          
+C
       REAL ACOND (ILG) !<Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
       REAL CDH   (ILG) !<Surface drag coefficient for heat \f$[ ] (C_{DH} )\f$
       REAL CDM   (ILG) !<Surface drag coefficient for momentum \f$[ ] (C_{DM} )\f$
@@ -261,11 +261,11 @@ C
       REAL HFSS  (ILG)    !<Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
       REAL HMFC  (ILG)    !<Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
       REAL HMFN  (ILG)    !<Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-      REAL HTC   (ILG,IG) !<Diagnosed internal energy change of soil layer due to conduction 
+      REAL HTC   (ILG,IG) !<Diagnosed internal energy change of soil layer due to conduction
                           !<and/or change in mass \f$[W m^{-2} ]\f$
-      REAL HTCC  (ILG)    !<Diagnosed internal energy change of vegetation canopy due to conduction 
+      REAL HTCC  (ILG)    !<Diagnosed internal energy change of vegetation canopy due to conduction
                           !<and/or change in mass \f$[W m^{-2} ]\f$
-      REAL HTCS  (ILG)    !<Diagnosed internal energy change of snow pack due to conduction 
+      REAL HTCS  (ILG)    !<Diagnosed internal energy change of snow pack due to conduction
                           !<and/or change in mass \f$[W m^{-2} ]\f$
 
       REAL ILMO  (ILG)         !<Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
@@ -311,7 +311,7 @@ C
       REAL TCTOPC(ILG,IG) !<Thermal conductivity of soil at top of layer \f$[W m^{-1} K^{-1} ]\f$
       REAL TCTOPG(ILG,IG) !<Thermal conductivity of soil at top of layer \f$[W m^{-1} K^{-1} ]\f$
       REAL TCSNOW(ILG)    !<Thermal conductivity of snow  \f$[W m^{-1} K^{-1} ]\f$
-      REAL TFLUX (ILG)    !<Product of surface drag coefficient, wind speed and surface-air 
+      REAL TFLUX (ILG)    !<Product of surface drag coefficient, wind speed and surface-air
                           !<temperature difference \f$[K m s^{-1} ]\f$
       REAL THICEC(ILG,IG) !<Frozen water content of soil layers under vegetation \f$[m^3 m^{-3} ]\f$
       REAL THICEG(ILG,IG) !<Frozen water content of soil layers in bare areas \f$[m^3 m^{-3} ]\f$
@@ -464,26 +464,26 @@ C
 C
 C     * INTERNAL WORK ARRAYS FOR THIS ROUTINE.
 C
-      REAL VA    (ILG),   ZRSLDM(ILG),   ZRSLDH(ILG),   ZRSLFM(ILG),   
-     1     ZRSLFH(ILG),   ZDSLM (ILG),   ZDSLH (ILG),   TPOTA (ILG),   
-     2     TVIRTA(ILG),   CRIB  (ILG),   CPHCHC(ILG),   CPHCHG(ILG),   
+      REAL VA    (ILG),   ZRSLDM(ILG),   ZRSLDH(ILG),   ZRSLFM(ILG),
+     1     ZRSLFH(ILG),   ZDSLM (ILG),   ZDSLH (ILG),   TPOTA (ILG),
+     2     TVIRTA(ILG),   CRIB  (ILG),   CPHCHC(ILG),   CPHCHG(ILG),
      3     HCPSCS(ILG),   HCPSGS(ILG),   CEVAP (ILG),
      4     TBAR1P(ILG),   GSNOWC(ILG),   GSNOWG(ILG),
-     5     GDENOM(ILG),   GCOEFF(ILG),   GCONST(ILG),   
+     5     GDENOM(ILG),   GCOEFF(ILG),   GCONST(ILG),
      6     TSNBOT(ILG),   GCOEFFS(ILG),  GCONSTS(ILG),
-     7     A1    (ILG),   A2    (ILG),   B1    (ILG),   B2    (ILG),   
-     8     C2    (ILG),   ZOM   (ILG),   ZOH   (ILG),   ZOSCLM(ILG),   
+     7     A1    (ILG),   A2    (ILG),   B1    (ILG),   B2    (ILG),
+     8     C2    (ILG),   ZOM   (ILG),   ZOH   (ILG),   ZOSCLM(ILG),
      9     ZOSCLH(ILG),   VAC   (ILG),                  FCOR  (ILG),
-     A     CFLUX (ILG),   CDHX  (ILG),   CDMX  (ILG),   
+     A     CFLUX (ILG),   CDHX  (ILG),   CDMX  (ILG),
      B     QSWX  (ILG),   QSWNC (ILG),   QSWNG (ILG),   QLWX  (ILG),
-     C     QLWOC (ILG),   QLWOG (ILG),   QTRANS(ILG),    
-     D     QSENSX(ILG),   QSENSC(ILG),   QSENSG(ILG),   QEVAPX(ILG),   
+     C     QLWOC (ILG),   QLWOG (ILG),   QTRANS(ILG),
+     D     QSENSX(ILG),   QSENSC(ILG),   QSENSG(ILG),   QEVAPX(ILG),
      E     QEVAPC(ILG),   QEVAPG(ILG),   QPHCHC(ILG),   QCANX (ILG),
-     F     TSURX (ILG),   QSURX (ILG),                  
+     F     TSURX (ILG),   QSURX (ILG),
      G     TACCS (ILG),   QACCS (ILG),   TACCO (ILG),   QACCO (ILG),
      H     ILMOX (ILG),   UEX   (ILG),   HBLX  (ILG),   ZERO  (ILG),
-     I     STT   (ILG),   SQT   (ILG),   SUT   (ILG),   SVT   (ILG),    
-     J     SHT   (ILG)                                                  
+     I     STT   (ILG),   SQT   (ILG),   SUT   (ILG),   SVT   (ILG),
+     J     SHT   (ILG)
 C
       INTEGER             IEVAP (ILG),   IWATER(ILG)
 C
@@ -492,14 +492,14 @@ C
       REAL FVEG  (ILG),    TCSATU(ILG),    TCSATF(ILG)
 C
 C     * INTERNAL WORK ARRAYS FOR TSOLVC/TSOLVE.
-C   
-      REAL TSTEP (ILG),    TVIRTC(ILG),    TVIRTG(ILG),    TVIRTS(ILG),    
+C
+      REAL TSTEP (ILG),    TVIRTC(ILG),    TVIRTG(ILG),    TVIRTS(ILG),
      1     EVBETA(ILG),    XEVAP (ILG),    EVPWET(ILG),    Q0SAT (ILG),
-     2     RA    (ILG),    RB    (ILG),    RAGINV(ILG),    RBINV (ILG),    
-     3     RBTINV(ILG),    RBCINV(ILG),    
-     4     TVRTAC(ILG),    TPOTG (ILG),    RESID (ILG),    
-     5     TCANP (ILG),    TRTOP (ILG),   TRTOPG(ILG,NBS), QSTOR (ILG), 
-     6     AC    (ILG),    BC    (ILG), 
+     2     RA    (ILG),    RB    (ILG),    RAGINV(ILG),    RBINV (ILG),
+     3     RBTINV(ILG),    RBCINV(ILG),
+     4     TVRTAC(ILG),    TPOTG (ILG),    RESID (ILG),
+     5     TCANP (ILG),    TRTOP (ILG),   TRTOPG(ILG,NBS), QSTOR (ILG),
+     6     AC    (ILG),    BC    (ILG),
      7     LZZ0  (ILG),    LZZ0T (ILG),    FM    (ILG),    FH    (ILG),
      8     DCFLXM(ILG),    CFLUXM(ILG),    WZERO (ILG),    XEVAPM(ILG),
      9     WC    (ILG),    DRAGIN(ILG),    CFSENS(ILG),    CFEVAP(ILG),
@@ -513,14 +513,14 @@ C
 c    Peatland variables
       integer      ipeatland(ilg),iday
       real         Cmossmas(ilg), dmoss(ilg),pdd(ilg)
-      real     ancsmoss(ilg),          angsmoss(ilg), 
+      real     ancsmoss(ilg),          angsmoss(ilg),
      1          ancmoss(ilg),           angmoss(ilg),
-     2          rmlcsmoss(ilg),     rmlgsmoss(ilg),     
+     2          rmlcsmoss(ilg),     rmlgsmoss(ilg),
      3          rmlcmoss(ilg),          rmlgmoss(ilg)
 c
 C     * TEMPORARY VARIABLES.
 C
-      REAL THTOT,CA,CB,WACSAT,QACSAT,RATIOM,RATIOH,FACTM,FACTH          
+      REAL THTOT,CA,CB,WACSAT,QACSAT,RATIOM,RATIOH,FACTM,FACTH
 C
 C     * COMMON BLOCK PARAMETERS.
 C
@@ -530,7 +530,7 @@ C
      3     TCGLAC,CLHMLT,CLHVAP,DELTA,CGRAV,CKARM,CPD,AS,ASX,CI,BS,
      4     BETA,FACTN,HMIN,ANGMAX
 C
-      COMMON /CLASS1/ DELT,TFREZ                                       
+      COMMON /CLASS1/ DELT,TFREZ
       COMMON /CLASS2/ RGAS,RGASV,GRAV,SBC,VKC,CT,VMIN
       COMMON /CLASS3/ TCW,TCICE,TCSAND,TCCLAY,TCOM,TCDRYS,
      1                RHOSOL,RHOOM
@@ -542,7 +542,7 @@ C
 C
 C----------------------------------------------------------------------
 C
-C     * CALCULATION OF ATMOSPHERIC INPUT FIELDS REQUIRED BY CLASS FROM 
+C     * CALCULATION OF ATMOSPHERIC INPUT FIELDS REQUIRED BY CLASS FROM
 C     * VARIABLES SUPPLIED BY GCM.
 C
 !>First, two parameters are calculated for later use in the CLASST subroutines: the corrected wind speed \f$v_a\f$ ,
@@ -712,23 +712,23 @@ C
 !!efficiency parameter EVAPB is calculated as the ratio of the actual evapotranspiration to the potential
 !!evapotranspiration.
 !!
-      
-      DO 50 I=IL1,IL2                                                            
-          VA(I)=MAX(VMIN,VMOD(I)) 
+
+      DO 50 I=IL1,IL2
+          VA(I)=MAX(VMIN,VMOD(I))
           FCOR(I)=2.0*7.29E-5*SIN(RADJ(I))
 C
 C     * CHECK DEPTH OF PONDED WATER FOR UNPHYSICAL VALUES.
 C
           IF(ZPOND(I).LT.1.0E-8) ZPOND(I)=0.0
           QG(I)=0.0
-          
+
           CFLUX_GA(I)= 0.0
    50 CONTINUE
 
-C     
+C
 C     * CHECK LIQUID AND FROZEN SOIL MOISTURE CONTENTS FOR SMALL
 C     * ABERRATIONS CAUSED BY PACKING/UNPACKING.
-C       
+C
       DO 60 J=1,IG
       DO 60 I=IL1,IL2
           IF(ISAND(I,1).GT.-4)                                   THEN
@@ -736,23 +736,23 @@ C
      1                 HCPICE*THICE(I,J))*DELZW(I,J)/DELT
               WTRG(I)=WTRG(I)-(RHOW*THLIQ(I,J)+RHOICE*THICE(I,J))*
      1                DELZW(I,J)/DELT
-              IF(THLIQ(I,J).LT.THLMIN(I,J)) 
+              IF(THLIQ(I,J).LT.THLMIN(I,J))
      1            THLIQ(I,J)=THLMIN(I,J)
-              IF(THICE(I,J).LT.0.0) THICE(I,J)=0.0                        
-              THTOT=THLIQ(I,J)+THICE(I,J)*RHOICE/RHOW                     
-              IF(THTOT.GT.THPOR(I,J))           THEN                              
-                  THLIQ(I,J)=MAX(THLIQ(I,J)*THPOR(I,J)/               
-     1                       THTOT,THLMIN(I,J))                                       
+              IF(THICE(I,J).LT.0.0) THICE(I,J)=0.0
+              THTOT=THLIQ(I,J)+THICE(I,J)*RHOICE/RHOW
+              IF(THTOT.GT.THPOR(I,J))           THEN
+                  THLIQ(I,J)=MAX(THLIQ(I,J)*THPOR(I,J)/
+     1                       THTOT,THLMIN(I,J))
                   THICE(I,J)=(THPOR(I,J)-THLIQ(I,J))*
      1                           RHOW/RHOICE
-                  IF(THICE(I,J).LT.0.0) THICE(I,J)=0.0                        
+                  IF(THICE(I,J).LT.0.0) THICE(I,J)=0.0
               ENDIF
               HTC(I,J)=HTC(I,J)+TBAR(I,J)*(HCPW*THLIQ(I,J)+
      1                 HCPICE*THICE(I,J))*DELZW(I,J)/DELT
               WTRG(I)=WTRG(I)+(RHOW*THLIQ(I,J)+RHOICE*THICE(I,J))*
      1                DELZW(I,J)/DELT
           ENDIF
-   60 CONTINUE                                                        
+   60 CONTINUE
 C
 
       IF (ctem_on) THEN
@@ -769,7 +769,7 @@ C
             rmlgsmoss(i) = 0.0
             rmlcmoss(i)  = 0.0
             rmlgmoss(i)  = 0.0
-            
+
             DO 65 J=1,ICTEM
                 ANCSVEG(I,J)=0.0
                 ANCGVEG(I,J)=0.0
@@ -777,37 +777,37 @@ C
                 RMLCGVEG(I,J)=0.0
    65   CONTINUE
       ENDIF
-C     
+C
 C     * PREPARATION.
 C
       CALL  TPREP     (THLIQC, THLIQG, THICEC, THICEG, TBARC,  TBARG,
      1                 TBARCS, TBARGS, HCPC,   HCPG,   TCTOPC, TCBOTC,
-     2                 TCTOPG, TCBOTG, HCPSCS, HCPSGS, TCSNOW, TSNOCS, 
-     3                 TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, TCANO,  
+     2                 TCTOPG, TCBOTG, HCPSCS, HCPSGS, TCSNOW, TSNOCS,
+     3                 TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, TCANO,
      4                 TCANS,  CEVAP,  IEVAP,  TBAR1P, WTABLE, ZERO,
      5                 EVAPC,  EVAPCG, EVAPG,  EVAPCS, EVPCSG, EVAPGS,
      6                 GSNOWC, GSNOWG, GZEROC, GZEROG, GZROCS, GZROGS,
-     7                 QMELTC, QMELTG, EVAP,   GSNOW,                   
-     8                 TPONDC, TPONDG, TPNDCS, TPNDGS, QSENSC, QSENSG, 
-     9                 QEVAPC, QEVAPG, TACCO,  QACCO,  TACCS,  QACCS,  
+     7                 QMELTC, QMELTG, EVAP,   GSNOW,
+     8                 TPONDC, TPONDG, TPNDCS, TPNDGS, QSENSC, QSENSG,
+     9                 QEVAPC, QEVAPG, TACCO,  QACCO,  TACCS,  QACCS,
      A                 ILMOX,  UEX,    HBLX,
-     B                 ILMO,   UE,     HBL,   
-     C                 ST,     SU,     SV,     SQ,     SRH,             
-     D                 CDH,    CDM,    QSENS,  QEVAP,  QLWAVG,          
-     E                 FSGV,   FSGS,   FSGG,   FLGV,   FLGS,   FLGG,   
-     F                 HFSC,   HFSS,   HFSG,   HEVC,   HEVS,   HEVG,   
-     G                 HMFC,   HMFN,   QFCF,   QFCL,   EVPPOT, ACOND,  
-     H                 DRAG,   THLIQ,  THICE,  TBAR,   ZPOND,  TPOND,  
-     I                 THPOR,  THLMIN, THLRET, THFC,   HCPS,   TCS,    
+     B                 ILMO,   UE,     HBL,
+     C                 ST,     SU,     SV,     SQ,     SRH,
+     D                 CDH,    CDM,    QSENS,  QEVAP,  QLWAVG,
+     E                 FSGV,   FSGS,   FSGG,   FLGV,   FLGS,   FLGG,
+     F                 HFSC,   HFSS,   HFSG,   HEVC,   HEVS,   HEVG,
+     G                 HMFC,   HMFN,   QFCF,   QFCL,   EVPPOT, ACOND,
+     H                 DRAG,   THLIQ,  THICE,  TBAR,   ZPOND,  TPOND,
+     I                 THPOR,  THLMIN, THLRET, THFC,   HCPS,   TCS,
      J                 TA,     RHOSNO, TSNOW,  ZSNOW,  WSNOW,  TCAN,
      K                 FC,     FCS,    DELZ,   DELZW,  ZBOTW,
-     L                 ISAND,  ILG,    IL1,    IL2,    JL,     IG,  
+     L                 ISAND,  ILG,    IL1,    IL2,    JL,     IG,
      M                 FVEG,   TCSATU, TCSATF, FTEMP,  FTEMPX, FVAP,
-     N                 FVAPX,  RIB,    RIBX  )           
+     N                 FVAPX,  RIB,    RIBX  )
 C
-C     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA 
-C     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND 
-C     * SNOW OVER BARE SOIL) AND NUMBER OF LAND ICE PIXELS FOR 
+C     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
+C     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND
+C     * SNOW OVER BARE SOIL) AND NUMBER OF LAND ICE PIXELS FOR
 C     * CALCULATIONS IN CLASST/CLASSW.
       NLANDC =0
       NLANDCS=0
@@ -824,9 +824,9 @@ C     * CALCULATIONS IN CLASST/CLASSW.
 70    CONTINUE
 C
 C     * CALCULATIONS FOR CANOPY OVER SNOW.
-C                                                                                           
-      IF(NLANDCS.GT.0)                                              THEN                
-          DO 100 I=IL1,IL2    
+C
+      IF(NLANDCS.GT.0)                                              THEN
+          DO 100 I=IL1,IL2
               IF(FCS(I).GT.0.)                                      THEN
                   ZOM(I)=EXP(ZOMLCS(I))
                   ZOH(I)=EXP(ZOELCS(I))
@@ -846,7 +846,7 @@ C
                       ZDSLM(I)=ZDIAGM(I)
                       ZDSLH(I)=ZDIAGH(I)
                       TPOTA(I)=TA(I)
-                  ENDIF 
+                  ENDIF
                   ZOSCLM(I)=ZOM(I)/ZRSLDM(I)
                   ZOSCLH(I)=ZOH(I)/ZRSLDH(I)
                   TVIRTA(I)=TPOTA(I)*(1.0+0.61*QA(I))
@@ -860,14 +860,14 @@ C
                   QACCS(I)=QAC(I)
               ENDIF
   100     CONTINUE
-C                                     
+C
           CALL CWCALC(TCANS,RAICNS,SNOCNS,FRAICS,FSNOCS,CHCAPS,
      1                HMFC,HTCC,FCS,CMASCS,ILG,IL1,IL2,JL)
           CALL TNPREP(A1,A2,B1,B2,C2,GDENOM,GCOEFF,
-     1                GCONST,CPHCHG,IWATER, 
+     1                GCONST,CPHCHG,IWATER,
      2                TBAR,TCTOPC,TCBOTC,
      +                FCS,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
-     3                ISAND,ILG,IL1,IL2,JL,IG                      )    
+     3                ISAND,ILG,IL1,IL2,JL,IG                      )
           CALL TSPREP(GCOEFFS,GCONSTS,CPHCHG,IWATER,
      1                FCS,ZSNOW,TSNOW,TCSNOW,
      2                ILG,IL1,IL2,JL      )
@@ -883,10 +883,10 @@ C
      7                RHOAIR,ALVSCS,ALIRCS,ALVSSC,ALIRSC,TRVSCS,TRIRCS,
      8                FSVFS,CRIB,CPHCHC,CPHCHG,CEVAP,TADP,TVIRTA,RCS,
      9                RBCOEF,ZOSCLH,ZOSCLM,ZRSLFH,ZRSLFM,ZOH,ZOM,
-     A                FCOR,GCONSTS,GCOEFFS,TSFSAV(1,1),TRSNOWC,FSNOCS,  
+     A                FCOR,GCONSTS,GCOEFFS,TSFSAV(1,1),TRSNOWC,FSNOCS,
      B                FRAICS,CHCAPS,CMASCS,PCPR,FROOTS,THLMIN,DELZW,
-     +                RHOSCS,ZSNOW,IWATER,IEVAP,ITERCT,    
-     C                ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,N,  
+     +                RHOSCS,ZSNOW,IWATER,IEVAP,ITERCT,
+     C                ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,N,
      D                TSTEP,TVIRTC,TVIRTG,EVBETA,XEVAP,EVPWET,Q0SAT,
      E                RA,RB,RAGINV,RBINV,RBTINV,RBCINV,TVRTAC,TPOTG,
      F                RESID,TCANP,
@@ -900,7 +900,7 @@ C
      N                NOL2PFTS,CFLUXCS,ANCSVEG,RMLCSVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      2                ancsmoss,rmlcsmoss,iday,pdd)
-          
+
           DO 110 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FCS(I)
   110     CONTINUE
@@ -920,52 +920,52 @@ C
           IF(ISLFD.EQ.0)                                         THEN
             DO 150 I=IL1,IL2
               IF(FCS(I).GT.0.)                THEN
-                FACTM=ZDSLM(I)+ZOM(I)                                   
-                FACTH=ZDSLH(I)+ZOM(I)                                   
-                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC              
-                RATIOM=MIN(RATIOM,1.)                                   
-                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC              
-                RATIOH=MIN(RATIOH,1.)                                   
-                IF(RIBX(I).LT.0.)  THEN                                 
-                  RATIOH=RATIOH*CDHX(I)/CDMX(I)                         
-                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))         
-                  ENDIF                                                    
-                STT(I)=TACCS(I)-(MIN(RATIOH,1.))*(TACCS(I)-TA(I))       
-                SQT(I)=QACCS(I)-(MIN(RATIOH,1.))*(QACCS(I)-QA(I))       
-                SUT(I)=RATIOM*UWIND(I)                                  
-                SVT(I)=RATIOM*VWIND(I)                                  
+                FACTM=ZDSLM(I)+ZOM(I)
+                FACTH=ZDSLH(I)+ZOM(I)
+                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC
+                RATIOM=MIN(RATIOM,1.)
+                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC
+                RATIOH=MIN(RATIOH,1.)
+                IF(RIBX(I).LT.0.)  THEN
+                  RATIOH=RATIOH*CDHX(I)/CDMX(I)
+                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))
+                  ENDIF
+                STT(I)=TACCS(I)-(MIN(RATIOH,1.))*(TACCS(I)-TA(I))
+                SQT(I)=QACCS(I)-(MIN(RATIOH,1.))*(QACCS(I)-QA(I))
+                SUT(I)=RATIOM*UWIND(I)
+                SVT(I)=RATIOM*VWIND(I)
               ENDIF
   150     CONTINUE
 C
             CALL SCREENRH(SHT,STT,SQT,PRESSG,FCS,ILG,IL1,IL2)
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FCS(I).GT.0.)                THEN                      
-                ST (I)=ST (I)+FCS(I)*STT(I)                             
-                SQ (I)=SQ (I)+FCS(I)*SQT(I)                             
-                SU (I)=SU (I)+FCS(I)*SUT(I)                             
-                SV (I)=SV (I)+FCS(I)*SVT(I)                             
+C
+            DO I=IL1,IL2
+              IF(FCS(I).GT.0.)                THEN
+                ST (I)=ST (I)+FCS(I)*STT(I)
+                SQ (I)=SQ (I)+FCS(I)*SQT(I)
+                SU (I)=SU (I)+FCS(I)*SUT(I)
+                SV (I)=SV (I)+FCS(I)*SVT(I)
                 SRH(I)=SRH(I)+FCS(I)*SHT(I)
-              ENDIF                                                     
-            ENDDO                                                       
-C                                                                       
+              ENDIF
+            ENDDO
+C
           ELSEIF(ISLFD.EQ.1)                                        THEN
-            CALL SLDIAG(SUT,SVT,STT,SQT,                                
+            CALL SLDIAG(SUT,SVT,STT,SQT,
      1                    CDMX,CDHX,UWIND,VWIND,TPOTA,QA,
      2                    TACCS,QACCS,ZOM,ZOH,FCS,ZRSLDM,
      3                    ZDSLM,ZDSLH,ILG,IL1,IL2,JL)
-C                                                                       
-            CALL SCREENRH(SHT,STT,SQT,PRESSG,FCS,ILG,IL1,IL2)           
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FCS(I).GT.0.)                THEN                      
-                ST (I)=ST (I)+FCS(I)*STT(I)                             
-                SQ (I)=SQ (I)+FCS(I)*SQT(I)                             
-                SU (I)=SU (I)+FCS(I)*SUT(I)                             
-                SV (I)=SV (I)+FCS(I)*SVT(I)                             
-                SRH(I)=SRH(I)+FCS(I)*SHT(I)                             
-              ENDIF                                                     
-            ENDDO                                                       
+C
+            CALL SCREENRH(SHT,STT,SQT,PRESSG,FCS,ILG,IL1,IL2)
+C
+            DO I=IL1,IL2
+              IF(FCS(I).GT.0.)                THEN
+                ST (I)=ST (I)+FCS(I)*STT(I)
+                SQ (I)=SQ (I)+FCS(I)*SQT(I)
+                SU (I)=SU (I)+FCS(I)*SUT(I)
+                SV (I)=SV (I)+FCS(I)*SVT(I)
+                SRH(I)=SRH(I)+FCS(I)*SHT(I)
+              ENDIF
+            ENDDO
           ELSEIF(ISLFD.EQ.2)                                        THEN
               CALL DIASURFZ(SU,SV,ST,SQ,ILG,UWIND,VWIND,TACCS,QACCS,
      1                    ZOM,ZOH,ILMOX,ZRSLFM,HBLX,UEX,FTEMPX,FVAPX,
@@ -975,15 +975,15 @@ C
           DO 175 I=IL1,IL2
               IF(FCS(I).GT.0.)                                      THEN
                   IF(TACCS(I).GE.TFREZ)                      THEN
-                      CA=17.269       
-                      CB=35.86       
-                  ELSE                
-                      CA=21.874    
-                      CB=7.66     
-                  ENDIF                       
+                      CA=17.269
+                      CB=35.86
+                  ELSE
+                      CA=21.874
+                      CB=7.66
+                  ENDIF
                   WACSAT=0.622*611.0*EXP(CA*(TACCS(I)-TFREZ)/
-     1                   (TACCS(I)-CB))/PADRY(I)           
-                  QACSAT=WACSAT/(1.0+WACSAT)    
+     1                   (TACCS(I)-CB))/PADRY(I)
+                  QACSAT=WACSAT/(1.0+WACSAT)
                   EVPPOT(I)=EVPPOT(I)+FCS(I)*RHOAIR(I)*CFLUX(I)*
      1                     (QACSAT-QA(I))
                   ACOND(I)=ACOND(I)+FCS(I)*CFLUX(I)
@@ -1022,16 +1022,16 @@ C
                   FTEMP(I)= FTEMP(I) + FCS(I) * FTEMPX(I)
                   FVAP (I)= FVAP (I) + FCS(I) * FVAPX (I)
                   RIB  (I)= RIB  (I) + FCS(I) * RIBX  (I)
-                  GSNOW(I) =GSNOW(I)+FCS(I)/(FCS(I)+FGS(I))*GSNOWC(I)   
+                  GSNOW(I) =GSNOW(I)+FCS(I)/(FCS(I)+FGS(I))*GSNOWC(I)
               ENDIF
   175     CONTINUE
-      ENDIF                                                               
+      ENDIF
 
-C     
+C
 C     * CALCULATIONS FOR SNOW-COVERED GROUND.
 C
       IF(NLANDGS.GT.0)                                              THEN
-          DO 200 I=IL1,IL2                                    
+          DO 200 I=IL1,IL2
               IF(FGS(I).GT.0.)                                      THEN
                   ZOM(I)=EXP(ZOMLNS(I))
                   ZOH(I)=EXP(ZOELNS(I))
@@ -1051,7 +1051,7 @@ C
                       ZDSLM(I)=ZDIAGM(I)
                       ZDSLH(I)=ZDIAGH(I)
                       TPOTA(I)=TA(I)
-                  ENDIF    
+                  ENDIF
                   ZOSCLM(I)=ZOM(I)/ZRSLDM(I)
                   ZOSCLH(I)=ZOH(I)/ZRSLDH(I)
                   TVIRTA(I)=TPOTA(I)*(1.0+0.61*QA(I))
@@ -1062,29 +1062,29 @@ C
   200     CONTINUE
 C
           CALL TNPREP(A1,A2,B1,B2,C2,GDENOM,GCOEFF,
-     1                GCONST,CPHCHG,IWATER, 
+     1                GCONST,CPHCHG,IWATER,
      2                TBAR,TCTOPG,TCBOTG,
      +                FGS,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
-     3                ISAND,ILG,IL1,IL2,JL,IG                  )        
+     3                ISAND,ILG,IL1,IL2,JL,IG                  )
           CALL TSPREP(GCOEFFS,GCONSTS,CPHCHG,IWATER,
      1                FGS,ZSNOW,TSNOW,TCSNOW,
      2                ILG,IL1,IL2,JL      )
-          ISNOW=1 
-         
+          ISNOW=1
+
           CALL TSOLVE(ISNOW,FGS,
      1                QSWX,QLWX,QTRANS,QSENSX,QEVAPX,EVAPGS,
      2                TSURX,QSURX,GSNOWG,QMELTG,CDHX,CDMX,RIBX,CFLUX,
-     3                FTEMPX,FVAPX,ILMOX,UEX,HBLX, 
-     4                QLWIN,TPOTA,QA,VA,PADRY,RHOAIR,                   
+     3                FTEMPX,FVAPX,ILMOX,UEX,HBLX,
+     4                QLWIN,TPOTA,QA,VA,PADRY,RHOAIR,
      5                ALVSSN,ALIRSN,CRIB,CPHCHG,CEVAP,TVIRTA,
      6                ZOSCLH,ZOSCLM,ZRSLFH,ZRSLFM,ZOH,ZOM,FCOR,
-     7                GCONSTS,GCOEFFS,TSFSAV(1,2),PCPR,                 
-     +                TRSNOWG,FSSB,ALSNO,                               
+     7                GCONSTS,GCOEFFS,TSFSAV(1,2),PCPR,
+     +                TRSNOWG,FSSB,ALSNO,
      +                THLIQG,THLMIN,DELZW,RHOSGS,ZSNOW,ZPOND,
      8                IWATER,IEVAP,ITERCT,ISAND,
-     9                ISLFD,ITG,ILG,IG,IL1,IL2,JL,NBS,ISNOALB,          
+     9                ISLFD,ITG,ILG,IG,IL1,IL2,JL,NBS,ISNOALB,
      A                TSTEP,TVIRTS,EVBETA,Q0SAT,RESID,
-     B                DCFLXM,CFLUXM,WZERO,TRTOPG,AC,BC,                 
+     B                DCFLXM,CFLUXM,WZERO,TRTOPG,AC,BC,
      C                LZZ0,LZZ0T,FM,FH,ITER,NITER,JEVAP,KF,
      1                ipeatland,co2conc,pressg,coszs,Cmossmas,dmoss,
      2                angsmoss,rmlgsmoss, iday, DAYL,pdd)
@@ -1092,9 +1092,9 @@ C
           DO 120 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FGS(I)
   120     CONTINUE
-  
-          
-c     
+
+
+c
           CALL TSPOST(GSNOWG,TSNOGS,WSNOGS,RHOSGS,QMELTG,
      1                GZROGS,TSNBOT,HTCS,HMFN,
      2                GCONSTS,GCOEFFS,GCONST,GCOEFF,TBAR,
@@ -1110,53 +1110,53 @@ C
           IF(ISLFD.EQ.0)                                         THEN
             DO 250 I=IL1,IL2
               IF(FGS(I).GT.0.)                THEN
-                FACTM=ZDSLM(I)+ZOM(I)                                   
-                FACTH=ZDSLH(I)+ZOM(I)                                   
-                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC              
-                RATIOM=MIN(RATIOM,1.)                                   
-                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC              
-                RATIOH=MIN(RATIOH,1.)                                   
-                IF(RIBX(I).LT.0.)  THEN                                 
-                  RATIOH=RATIOH*CDHX(I)/CDMX(I)                         
-                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))         
-                  ENDIF                                                      
-                STT(I)=TSURX(I)-(MIN(RATIOH,1.))*(TSURX(I)-TA(I))       
-                SQT(I)=QSURX(I)-(MIN(RATIOH,1.))*(QSURX(I)-QA(I))       
-                SUT(I)=RATIOM*UWIND(I)                                  
-                SVT(I)=RATIOM*VWIND(I)                                  
+                FACTM=ZDSLM(I)+ZOM(I)
+                FACTH=ZDSLH(I)+ZOM(I)
+                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC
+                RATIOM=MIN(RATIOM,1.)
+                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC
+                RATIOH=MIN(RATIOH,1.)
+                IF(RIBX(I).LT.0.)  THEN
+                  RATIOH=RATIOH*CDHX(I)/CDMX(I)
+                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))
+                  ENDIF
+                STT(I)=TSURX(I)-(MIN(RATIOH,1.))*(TSURX(I)-TA(I))
+                SQT(I)=QSURX(I)-(MIN(RATIOH,1.))*(QSURX(I)-QA(I))
+                SUT(I)=RATIOM*UWIND(I)
+                SVT(I)=RATIOM*VWIND(I)
               ENDIF
   250     CONTINUE
 C
             CALL SCREENRH(SHT,STT,SQT,PRESSG,FGS,ILG,IL1,IL2)
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FGS(I).GT.0.)                THEN                      
-                ST (I)=ST (I)+FGS(I)*STT(I)                             
-                SQ (I)=SQ (I)+FGS(I)*SQT(I)                             
-                SU (I)=SU (I)+FGS(I)*SUT(I)                             
-                SV (I)=SV (I)+FGS(I)*SVT(I)                             
+C
+            DO I=IL1,IL2
+              IF(FGS(I).GT.0.)                THEN
+                ST (I)=ST (I)+FGS(I)*STT(I)
+                SQ (I)=SQ (I)+FGS(I)*SQT(I)
+                SU (I)=SU (I)+FGS(I)*SUT(I)
+                SV (I)=SV (I)+FGS(I)*SVT(I)
                 SRH(I)=SRH(I)+FGS(I)*SHT(I)
-              ENDIF                                                     
-            ENDDO                                                       
-C                                                                       
+              ENDIF
+            ENDDO
+C
           ELSEIF(ISLFD.EQ.1)                                        THEN
-            CALL SLDIAG(SUT,SVT,STT,SQT,                                
+            CALL SLDIAG(SUT,SVT,STT,SQT,
      1                    CDMX,CDHX,UWIND,VWIND,TPOTA,QA,
      2                    TSURX,QSURX,ZOM,ZOH,FGS,ZRSLDM,
      3                    ZDSLM,ZDSLH,ILG,IL1,IL2,JL)
-C                                                                       
-            CALL SCREENRH(SHT,STT,SQT,PRESSG,FGS,ILG,IL1,IL2)           
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FGS(I).GT.0.)                THEN                      
-                ST (I)=ST (I)+FGS(I)*STT(I)                             
-                SQ (I)=SQ (I)+FGS(I)*SQT(I)                             
-                SU (I)=SU (I)+FGS(I)*SUT(I)                             
-                SV (I)=SV (I)+FGS(I)*SVT(I)                             
-                SRH(I)=SRH(I)+FGS(I)*SHT(I)                             
-              ENDIF                                                     
-            ENDDO                                                       
-          ELSEIF(ISLFD.EQ.2)                                        THEN  
+C
+            CALL SCREENRH(SHT,STT,SQT,PRESSG,FGS,ILG,IL1,IL2)
+C
+            DO I=IL1,IL2
+              IF(FGS(I).GT.0.)                THEN
+                ST (I)=ST (I)+FGS(I)*STT(I)
+                SQ (I)=SQ (I)+FGS(I)*SQT(I)
+                SU (I)=SU (I)+FGS(I)*SUT(I)
+                SV (I)=SV (I)+FGS(I)*SVT(I)
+                SRH(I)=SRH(I)+FGS(I)*SHT(I)
+              ENDIF
+            ENDDO
+          ELSEIF(ISLFD.EQ.2)                                        THEN
               CALL DIASURFZ(SU,SV,ST,SQ,ILG,UWIND,VWIND,TSURX,QSURX,
      1                    ZOM,ZOH,ILMOX,ZRSLFM,HBLX,UEX,FTEMPX,FVAPX,
      2                    ZDSLM,ZDSLH,RADJ,FGS,IL1,IL2,JL)
@@ -1191,15 +1191,15 @@ C
                   FTEMP(I)= FTEMP(I) + FGS(I) * FTEMPX(I)
                   FVAP (I)= FVAP (I) + FGS(I) * FVAPX (I)
                   RIB  (I)= RIB  (I) + FGS(I) * RIBX  (I)
-                  GSNOW(I) =GSNOW(I)+FGS(I)/(FCS(I)+FGS(I))*GSNOWG(I)   
+                  GSNOW(I) =GSNOW(I)+FGS(I)/(FCS(I)+FGS(I))*GSNOWG(I)
               ENDIF
   275     CONTINUE
-      ENDIF                                                               
+      ENDIF
 C
 C     * CALCULATIONS FOR CANOPY OVER BARE GROUND.
-C           
+C
       IF(NLANDC.GT.0)                                               THEN
-          DO 300 I=IL1,IL2                                    
+          DO 300 I=IL1,IL2
               IF(FC(I).GT.0.)                                       THEN
                   ZOM(I)=EXP(ZOMLNC(I))
                   ZOH(I)=EXP(ZOELNC(I))
@@ -1219,7 +1219,7 @@ C
                       ZDSLM(I)=ZDIAGM(I)
                       ZDSLH(I)=ZDIAGH(I)
                       TPOTA(I)=TA(I)
-                  ENDIF    
+                  ENDIF
                   ZOSCLM(I)=ZOM(I)/ZRSLDM(I)
                   ZOSCLH(I)=ZOH(I)/ZRSLDH(I)
                   TVIRTA(I)=TPOTA(I)*(1.0+0.61*QA(I))
@@ -1236,10 +1236,10 @@ C
           CALL CWCALC(TCANO,RAICAN,SNOCAN,FRAINC,FSNOWC,CHCAP,
      1                HMFC,HTCC,FC,CMASSC,ILG,IL1,IL2,JL)
           CALL TNPREP(A1,A2,B1,B2,C2,GDENOM,GCOEFF,
-     1                GCONST,CPHCHG,IWATER, 
+     1                GCONST,CPHCHG,IWATER,
      2                TBAR,TCTOPC,TCBOTC,
      +                FC,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
-     3                ISAND,ILG,IL1,IL2,JL,IG)    
+     3                ISAND,ILG,IL1,IL2,JL,IG)
           ISNOW=0
 
           CALL TSOLVC(ISNOW,FC,
@@ -1247,15 +1247,15 @@ C
      2                QSENSX,QSENSC,QSENSG,QEVAPX,QEVAPC,QEVAPG,EVAPC,
      3                EVAPCG,EVAP,TCANO,QCANX,TSURX,QSURX,GZEROC,QPHCHC,
      4                QFREZC,RAICAN,SNOCAN,CDHX,CDMX,RIBX,TACCO,QACCO,
-     5                CFLUX,FTEMPX,FVAPX,ILMOX,UEX,HBLX,QFCF,QFCL,HTCC, 
+     5                CFLUX,FTEMPX,FVAPX,ILMOX,UEX,HBLX,QFCF,QFCL,HTCC,
      6                QSWINV,QSWINI,QLWIN,TPOTA,TA,QA,VA,VAC,PADRY,
      7                RHOAIR,ALVSCN,ALIRCN,ALVSGC,ALIRGC,TRVSCN,TRIRCN,
      8                FSVF,CRIB,CPHCHC,CPHCHG,CEVAP,TADP,TVIRTA,RC,
      9                RBCOEF,ZOSCLH,ZOSCLM,ZRSLFH,ZRSLFM,ZOH,ZOM,
-     A                FCOR,GCONST,GCOEFF,TSFSAV(1,3),TRSNOWC,FSNOWC,    
+     A                FCOR,GCONST,GCOEFF,TSFSAV(1,3),TRSNOWC,FSNOWC,
      B                FRAINC,CHCAP,CMASSC,PCPR,FROOT,THLMIN,DELZW,
-     +                ZERO,ZERO,IWATER,IEVAP,ITERCT,     
-     C                ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,N,  
+     +                ZERO,ZERO,IWATER,IEVAP,ITERCT,
+     C                ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,N,
      D                TSTEP,TVIRTC,TVIRTG,EVBETA,XEVAP,EVPWET,Q0SAT,
      E                RA,RB,RAGINV,RBINV,RBTINV,RBCINV,TVRTAC,TPOTG,
      F                RESID,TCANP,
@@ -1284,52 +1284,52 @@ C
           IF(ISLFD.EQ.0)                                         THEN
             DO 350 I=IL1,IL2
               IF(FC(I).GT.0.)                 THEN
-                FACTM=ZDSLM(I)+ZOM(I)                                   
-                FACTH=ZDSLH(I)+ZOM(I)                                   
-                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC              
-                RATIOM=MIN(RATIOM,1.)                                   
-                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC              
-                RATIOH=MIN(RATIOH,1.)                                   
-                IF(RIBX(I).LT.0.)  THEN                                 
-                  RATIOH=RATIOH*CDHX(I)/CDMX(I)                         
-                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))         
-                  ENDIF                                                     
-                STT(I)=TACCO(I)-(MIN(RATIOH,1.))*(TACCO(I)-TA(I))       
-                SQT(I)=QACCO(I)-(MIN(RATIOH,1.))*(QACCO(I)-QA(I))       
-                SUT(I)=RATIOM*UWIND(I)                                  
-                SVT(I)=RATIOM*VWIND(I)                                  
+                FACTM=ZDSLM(I)+ZOM(I)
+                FACTH=ZDSLH(I)+ZOM(I)
+                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC
+                RATIOM=MIN(RATIOM,1.)
+                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC
+                RATIOH=MIN(RATIOH,1.)
+                IF(RIBX(I).LT.0.)  THEN
+                  RATIOH=RATIOH*CDHX(I)/CDMX(I)
+                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))
+                  ENDIF
+                STT(I)=TACCO(I)-(MIN(RATIOH,1.))*(TACCO(I)-TA(I))
+                SQT(I)=QACCO(I)-(MIN(RATIOH,1.))*(QACCO(I)-QA(I))
+                SUT(I)=RATIOM*UWIND(I)
+                SVT(I)=RATIOM*VWIND(I)
               ENDIF
   350     CONTINUE
 C
             CALL SCREENRH(SHT,STT,SQT,PRESSG,FC,ILG,IL1,IL2)
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FC(I).GT.0.)                 THEN                      
-                ST (I)=ST (I)+FC(I)*STT(I)                              
-                SQ (I)=SQ (I)+FC(I)*SQT(I)                              
-                SU (I)=SU (I)+FC(I)*SUT(I)                              
-                SV (I)=SV (I)+FC(I)*SVT(I)                              
+C
+            DO I=IL1,IL2
+              IF(FC(I).GT.0.)                 THEN
+                ST (I)=ST (I)+FC(I)*STT(I)
+                SQ (I)=SQ (I)+FC(I)*SQT(I)
+                SU (I)=SU (I)+FC(I)*SUT(I)
+                SV (I)=SV (I)+FC(I)*SVT(I)
                 SRH(I)=SRH(I)+FC(I)*SHT(I)
-              ENDIF                                                     
-            ENDDO                                                       
+              ENDIF
+            ENDDO
           ELSEIF(ISLFD.EQ.1)                                        THEN
-            CALL SLDIAG(SUT,SVT,STT,SQT,                                
+            CALL SLDIAG(SUT,SVT,STT,SQT,
      1                    CDMX,CDHX,UWIND,VWIND,TPOTA,QA,
      2                    TACCO,QACCO,ZOM,ZOH,FC,ZRSLDM,
      3                    ZDSLM,ZDSLH,ILG,IL1,IL2,JL)
-C                                                                       
-            CALL SCREENRH(SHT,STT,SQT,PRESSG,FC,ILG,IL1,IL2)            
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FC(I).GT.0.)                 THEN                      
-                ST (I)=ST (I)+FC(I)*STT(I)                              
-                SQ (I)=SQ (I)+FC(I)*SQT(I)                              
-                SU (I)=SU (I)+FC(I)*SUT(I)                              
-                SV (I)=SV (I)+FC(I)*SVT(I)                              
-                SRH(I)=SRH(I)+FC(I)*SHT(I)                              
-              ENDIF                                                     
-            ENDDO                                                       
-          ELSEIF(ISLFD.EQ.2)                                        THEN    
+C
+            CALL SCREENRH(SHT,STT,SQT,PRESSG,FC,ILG,IL1,IL2)
+C
+            DO I=IL1,IL2
+              IF(FC(I).GT.0.)                 THEN
+                ST (I)=ST (I)+FC(I)*STT(I)
+                SQ (I)=SQ (I)+FC(I)*SQT(I)
+                SU (I)=SU (I)+FC(I)*SUT(I)
+                SV (I)=SV (I)+FC(I)*SVT(I)
+                SRH(I)=SRH(I)+FC(I)*SHT(I)
+              ENDIF
+            ENDDO
+          ELSEIF(ISLFD.EQ.2)                                        THEN
               CALL DIASURFZ(SU,SV,ST,SQ,ILG,UWIND,VWIND,TACCO,QACCO,
      1                    ZOM,ZOH,ILMOX,ZRSLFM,HBLX,UEX,FTEMPX,FVAPX,
      2                    ZDSLM,ZDSLH,RADJ,FC,IL1,IL2,JL)
@@ -1338,15 +1338,15 @@ C
           DO 375 I=IL1,IL2
               IF(FC(I).GT.0.)                                       THEN
                   IF(TACCO(I).GE.TFREZ)                      THEN
-                      CA=17.269       
-                      CB=35.86       
-                  ELSE                
-                      CA=21.874    
-                      CB=7.66     
-                  ENDIF                       
+                      CA=17.269
+                      CB=35.86
+                  ELSE
+                      CA=21.874
+                      CB=7.66
+                  ENDIF
                   WACSAT=0.622*611.0*EXP(CA*(TACCO(I)-TFREZ)/
-     1                   (TACCO(I)-CB))/PADRY(I)           
-                  QACSAT=WACSAT/(1.0+WACSAT)    
+     1                   (TACCO(I)-CB))/PADRY(I)
+                  QACSAT=WACSAT/(1.0+WACSAT)
                   EVPPOT(I)=EVPPOT(I)+FC(I)*RHOAIR(I)*CFLUX(I)*
      1                     (QACSAT-QA(I))
                   ACOND(I)=ACOND(I)+FC(I)*CFLUX(I)
@@ -1383,12 +1383,12 @@ C
                   RIB  (I)= RIB  (I) + FC(I) * RIBX   (I)
               ENDIF
   375     CONTINUE
-      ENDIF                                                               
+      ENDIF
 C
 C     * CALCULATIONS FOR BARE GROUND.
-C                     
+C
       IF(NLANDG.GT.0)                                               THEN
-          DO 400 I=IL1,IL2                                    
+          DO 400 I=IL1,IL2
               IF(FG(I).GT.0.)                                       THEN
                   ZOM(I)=EXP(ZOMLNG(I))
                   ZOH(I)=EXP(ZOELNG(I))
@@ -1408,7 +1408,7 @@ C
                       ZDSLM(I)=ZDIAGM(I)
                       ZDSLH(I)=ZDIAGH(I)
                       TPOTA(I)=TA(I)
-                  ENDIF    
+                  ENDIF
                   ZOSCLM(I)=ZOM(I)/ZRSLDM(I)
                   ZOSCLH(I)=ZOH(I)/ZRSLDH(I)
                   TVIRTA(I)=TPOTA(I)*(1.0+0.61*QA(I))
@@ -1419,26 +1419,26 @@ C
   400     CONTINUE
 C
           CALL TNPREP(A1,A2,B1,B2,C2,GDENOM,GCOEFF,
-     1                GCONST,CPHCHG,IWATER, 
+     1                GCONST,CPHCHG,IWATER,
      2                TBAR,TCTOPG,TCBOTG,
      +                FG,ZPOND,TBAR1P,DELZ,TCSNOW,ZSNOW,
-     3                ISAND,ILG,IL1,IL2,JL,IG                      )    
+     3                ISAND,ILG,IL1,IL2,JL,IG                      )
           ISNOW=0
 
           CALL TSOLVE(ISNOW,FG,
      1                QSWX,QLWX,QTRANS,QSENSX,QEVAPX,EVAPG,
      2                TSURX,QSURX,GZEROG,QFREZG,CDHX,CDMX,RIBX,CFLUX,
-     3                FTEMPX,FVAPX,ILMOX,UEX,HBLX, 
-     4                QLWIN,TPOTA,QA,VA,PADRY,RHOAIR,                   
+     3                FTEMPX,FVAPX,ILMOX,UEX,HBLX,
+     4                QLWIN,TPOTA,QA,VA,PADRY,RHOAIR,
      5                ALVSG,ALIRG,CRIB,CPHCHG,CEVAP,TVIRTA,
      6                ZOSCLH,ZOSCLM,ZRSLFH,ZRSLFM,ZOH,ZOM,FCOR,
-     7                GCONST,GCOEFF,TSFSAV(1,4),PCPR,                   
-     +                TRSNOWG,FSSB,ALSNO,                               
+     7                GCONST,GCOEFF,TSFSAV(1,4),PCPR,
+     +                TRSNOWG,FSSB,ALSNO,
      +                THLIQG,THLMIN,DELZW,ZERO,ZERO,ZPOND,
      8                IWATER,IEVAP,ITERCT,ISAND,
-     9                ISLFD,ITG,ILG,IG,IL1,IL2,JL, NBS,ISNOALB,         
+     9                ISLFD,ITG,ILG,IG,IL1,IL2,JL, NBS,ISNOALB,
      A                TSTEP,TVIRTS,EVBETA,Q0SAT,RESID,
-     B                DCFLXM,CFLUXM,WZERO,TRTOPG,AC,BC,                 
+     B                DCFLXM,CFLUXM,WZERO,TRTOPG,AC,BC,
      C                LZZ0,LZZ0T,FM,FH,ITER,NITER,JEVAP,KF,
      1                ipeatland,co2conc,pressg,coszs,Cmossmas,dmoss,
      3                angmoss,rmlgmoss, iday,DAYL,pdd)
@@ -1457,58 +1457,58 @@ C
           IF(ISLFD.EQ.0)                                         THEN
             DO 450 I=IL1,IL2
               IF(FG(I).GT.0.)                 THEN
-                FACTM=ZDSLM(I)+ZOM(I)                                   
-                FACTH=ZDSLH(I)+ZOM(I)                                   
-                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC              
-                RATIOM=MIN(RATIOM,1.)                                   
-                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC              
-                RATIOH=MIN(RATIOH,1.)                                   
-                IF(RIBX(I).LT.0.)  THEN                                 
-                  RATIOH=RATIOH*CDHX(I)/CDMX(I)                         
-                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))         
-                  ENDIF                                                        
-                STT(I)=TSURX(I)-(MIN(RATIOH,1.))*(TSURX(I)-TA(I))       
-                SQT(I)=QSURX(I)-(MIN(RATIOH,1.))*(QSURX(I)-QA(I))       
-                SUT(I)=RATIOM*UWIND(I)                                  
-                SVT(I)=RATIOM*VWIND(I)                                  
+                FACTM=ZDSLM(I)+ZOM(I)
+                FACTH=ZDSLH(I)+ZOM(I)
+                RATIOM=SQRT(CDMX(I))*LOG(FACTM/ZOM(I))/VKC
+                RATIOM=MIN(RATIOM,1.)
+                RATIOH=SQRT(CDMX(I))*LOG(FACTH/ZOH(I))/VKC
+                RATIOH=MIN(RATIOH,1.)
+                IF(RIBX(I).LT.0.)  THEN
+                  RATIOH=RATIOH*CDHX(I)/CDMX(I)
+                  RATIOH=MIN(RATIOH,(FACTH/ZRSLDH(I))**(1./3.))
+                  ENDIF
+                STT(I)=TSURX(I)-(MIN(RATIOH,1.))*(TSURX(I)-TA(I))
+                SQT(I)=QSURX(I)-(MIN(RATIOH,1.))*(QSURX(I)-QA(I))
+                SUT(I)=RATIOM*UWIND(I)
+                SVT(I)=RATIOM*VWIND(I)
               ENDIF
   450       CONTINUE
 C
             CALL SCREENRH(SHT,STT,SQT,PRESSG,FG,ILG,IL1,IL2)
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FG(I).GT.0.)                THEN                       
-                ST (I)=ST (I)+FG(I)*STT(I)                              
-                SQ (I)=SQ (I)+FG(I)*SQT(I)                              
-                SU (I)=SU (I)+FG(I)*SUT(I)                              
-                SV (I)=SV (I)+FG(I)*SVT(I)                              
+C
+            DO I=IL1,IL2
+              IF(FG(I).GT.0.)                THEN
+                ST (I)=ST (I)+FG(I)*STT(I)
+                SQ (I)=SQ (I)+FG(I)*SQT(I)
+                SU (I)=SU (I)+FG(I)*SUT(I)
+                SV (I)=SV (I)+FG(I)*SVT(I)
                 SRH(I)=SRH(I)+FG(I)*SHT(I)
-                SFCUBS (I)=SUT(I)                                       
-                SFCVBS (I)=SVT(I)                                       
-                USTARBS(I)=VA(I)*SQRT(CDMX(I))                          
-              ENDIF                                                     
-            ENDDO                                                       
+                SFCUBS (I)=SUT(I)
+                SFCVBS (I)=SVT(I)
+                USTARBS(I)=VA(I)*SQRT(CDMX(I))
+              ENDIF
+            ENDDO
           ELSEIF(ISLFD.EQ.1)                                        THEN
-            CALL SLDIAG(SUT,SVT,STT,SQT,                                
+            CALL SLDIAG(SUT,SVT,STT,SQT,
      1                    CDMX,CDHX,UWIND,VWIND,TPOTA,QA,
      2                    TSURX,QSURX,ZOM,ZOH,FG,ZRSLDM,
      3                    ZDSLM,ZDSLH,ILG,IL1,IL2,JL)
-C                                                                       
-            CALL SCREENRH(SHT,STT,SQT,PRESSG,FG,ILG,IL1,IL2)            
-C                                                                       
-            DO I=IL1,IL2                                                
-              IF(FG(I).GT.0.)                THEN                       
-                ST (I)=ST (I)+FG(I)*STT(I)                              
-                SQ (I)=SQ (I)+FG(I)*SQT(I)                              
-                SU (I)=SU (I)+FG(I)*SUT(I)                              
-                SV (I)=SV (I)+FG(I)*SVT(I)                              
-                SRH(I)=SRH(I)+FG(I)*SHT(I)                              
-                SFCUBS (I)=SUT(I)                                       
-                SFCVBS (I)=SVT(I)                                       
-                USTARBS(I)=VA(I)*SQRT(CDMX(I))                          
-              ENDIF                                                     
-            ENDDO                                                       
-          ELSEIF(ISLFD.EQ.2)                                        THEN      
+C
+            CALL SCREENRH(SHT,STT,SQT,PRESSG,FG,ILG,IL1,IL2)
+C
+            DO I=IL1,IL2
+              IF(FG(I).GT.0.)                THEN
+                ST (I)=ST (I)+FG(I)*STT(I)
+                SQ (I)=SQ (I)+FG(I)*SQT(I)
+                SU (I)=SU (I)+FG(I)*SUT(I)
+                SV (I)=SV (I)+FG(I)*SVT(I)
+                SRH(I)=SRH(I)+FG(I)*SHT(I)
+                SFCUBS (I)=SUT(I)
+                SFCVBS (I)=SVT(I)
+                USTARBS(I)=VA(I)*SQRT(CDMX(I))
+              ENDIF
+            ENDDO
+          ELSEIF(ISLFD.EQ.2)                                        THEN
               CALL DIASURFZ(SU,SV,ST,SQ,ILG,UWIND,VWIND,TSURX,QSURX,
      1                    ZOM,ZOH,ILMOX,ZRSLFM,HBLX,UEX,FTEMPX,FVAPX,
      2                    ZDSLM,ZDSLH,RADJ,FG,IL1,IL2,JL)
@@ -1542,16 +1542,16 @@ C
                   RIB  (I)= RIB  (I) + FG(I) * RIBX  (I)
               ENDIF
   475     CONTINUE
-      ENDIF                                                               
+      ENDIF
 C
-C     * ADDITIONAL DIAGNOSTIC VARIABLES. 
+C     * ADDITIONAL DIAGNOSTIC VARIABLES.
 C
       DO 500 I=IL1,IL2
-          GT(I)=(QLWAVG(I)/SBC)**0.25                                            
-          TFLUX(I)=-QSENS(I)/(RHOAIR(I)*SPHAIR)                                  
+          GT(I)=(QLWAVG(I)/SBC)**0.25
+          TFLUX(I)=-QSENS(I)/(RHOAIR(I)*SPHAIR)
           EVAP(I)=EVAP(I)+RHOW*
-     1           (FCS(I)*(EVAPCS(I)+EVPCSG(I)) + FGS(I)*EVAPGS(I) +              
-     2            FC (I)*(EVAPC (I)+EVAPCG(I)) + FG (I)*EVAPG(I))                                          
+     1           (FCS(I)*(EVAPCS(I)+EVPCSG(I)) + FGS(I)*EVAPGS(I) +
+     2            FC (I)*(EVAPC (I)+EVAPCG(I)) + FG (I)*EVAPG(I))
           IF(EVPPOT(I).NE.0.0) THEN
               EVAPB(I)=EVAP(I)/EVPPOT(I)
           ELSE
@@ -1565,10 +1565,10 @@ C
               QAC(I)=QA(I)
           ENDIF
           USTARBS_GA(I)=VA(I)*SQRT(CDM(I))
-!          write(*,*)'in CLASST 6, end-----USTARBS_GA(I)= ',USTARBS_GA(I) 
+C
   500 CONTINUE
 
-C                                                         
+C
 
-      RETURN                                                                      
-      END        
+      RETURN
+      END

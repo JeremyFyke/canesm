@@ -27,7 +27,7 @@
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,       &
      &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,       &
      &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,         &
-!
+     &                     QFC,                                           &
 !    -------------- inputs used by ctem are above this line ----------
 !
      &                    stemmass, stemmass_ns, stemmass_s,              &
@@ -90,7 +90,8 @@
      &                    ngleafmas_s,    nbleafmas,      nstemmass,      &
      &                    nstemmass_ns,   nstemmass_s,    nrootmass,      &
      &                    nrootmass_ns,   nrootmass_s,    nlitrmass,      &
-     &                    soilnmas)
+     &                    soilnmas,       ndemand,        ndemandveg,     &
+     &                    nuptake,        nuptakeveg)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -203,7 +204,7 @@ real, dimension(ilg,ignd), intent(in) :: psisat         !< Saturated soil matric
 real, dimension(ilg,ignd), intent(in) :: bi             !< Brooks and Corey/Clapp and Hornberger b term
 real, dimension(ilg,ignd), intent(in) :: thpor          !< Soil total porosity \f$(cm^3 cm^{-3})\f$ - daily average
 real, dimension(ilg), intent(in)      :: ta             !< air temp, K
-real, dimension(ilg,ignd), intent(in) :: delzw          !< thicknesses of the soil layers
+real, dimension(ilg,ignd), intent(in) :: delzw          !< thicknesses of the soil layers (m)
 real, dimension(ilg,ignd), intent(in) :: zbotw          !< bottom of soil layers
 real, dimension(ilg), intent(in)      :: soildpth       !< soil depth (m)
 real, dimension(ilg,ignd), intent(in) :: thliq          !< liquid mois. content of soil layers
@@ -244,8 +245,9 @@ real, dimension(ilg,ignd), intent(in) :: THLW           !<
 real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 real, dimension(ilg), intent(in)      :: ROFB           !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+real, dimension(ilg,ignd), intent(in) :: QFC            !<water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
 real, dimension(ilg), intent(in)      :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
-real, dimension(ilg), intent(in)      :: ndeposit       !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+real, dimension(ilg), intent(in)      :: ndeposit       !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 !
 !--------------- updates
 !
@@ -465,7 +467,7 @@ real,dimension(ilg,iccp1),intent(out)  :: n2o_denitveg   !<N2O loss (for individ
 real,dimension(ilg),intent(out)        :: n2o_nitdenit   !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg!<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg),intent(out)        :: n2_denit       !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg    !< N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + baregroun
+real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg    !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + baregroun
 real,dimension(ilg,iccp1),intent(out)  :: nvolveg        !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: nvol           !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(out)  :: nleachveg      !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
@@ -473,6 +475,11 @@ real,dimension(ilg),intent(out)        :: nleach         !<grid avg. nitrogen le
 real,dimension(ilg,iccp1),intent(out)  :: appl_fert      !<daily applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
 real,dimension(ilg,iccp1),intent(out)  :: ndep_amm       !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,iccp1),intent(out)  :: ndep_nit       !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+real,dimension(ilg,icc),intent(out)    :: ndemandveg     !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: ndemand        !<grid avg. nitrogen demand (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(out)    :: nuptakeveg     !<nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nuptake        !<grid avg. nitrogen uptake (\f$g N/m^2 day\f$)
+
 
 !--------------- Local variables:
 integer i
@@ -659,7 +666,6 @@ real lygleafmasmax(ilg,icc) !< last year maximum of the gleafmas
 real lystemmassmax(ilg,icc) !< last year maximum of the stemmass
 real lyrootmassmax(ilg,icc) !< last year maximum of the rootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc) !used as temporary variables
-
 
 !write(*,*)'iday =',iday,'-----------------------'
 !>
@@ -2192,14 +2198,16 @@ if (Ncycle_on) then
 
    call n_processes(il1,           il2,          spinfast,        thliq,          thice,       thpor,        zbotw,          &
                     tbar,          isand,        iday,            iyear,          radj,        daylngth,     lfstatus,       &
-                    THFC,          THLW,         fcancmx,         delzw,          sort,        ipeatland,    ROFB,           &
-                    CFLUX_GA,      USTARBS_GA,   soilPH,          nfertil,        ndeposit,    ngleafmas,    ngleafmas_ns,   &
-                    ngleafmas_s,   nbleafmas,    nstemmass,       nstemmass_ns,   nstemmass_s, nrootmass,    nrootmass_ns,   &
-                    nrootmass_s,   nlitrmass,    soilnmas,        bnf,            bnf_anthrop, bnf_natural,  bnfveg,         &
-                    nh4_mass,      nh4_mass_g,   no3_mass,        no3_mass_g,     nvol,        nvolveg,      nleach,         &
-                    nleachveg,     nitrif,       nitrifveg,       no_nit,         no_nitveg,   no_denit,     no_denitveg,    &
-                    no_nitdenit,   no_nitdenitveg,n2o_nit,        n2o_nitveg,     n2o_denit,   n2o_denitveg, n2o_nitdenit,   &
-                    n2o_nitdenitveg,n2_denit,    n2_denitveg,     appl_fert,      ndep_amm,       ndep_nit)
+                    THFC,          THLW,         fcancmx,         delzw,          sort,        deltat,       ipeatland,      &
+                    ROFB,          CFLUX_GA,     USTARBS_GA,      QFC,            rootdpth,    soilPH,       nfertil,        &
+                    ndeposit,      ntchlveg,     ntchsveg,        ntchrveg,       ngleafmas,   ngleafmas_ns, ngleafmas_s,    &
+                    nbleafmas,     nstemmass,    nstemmass_ns,    nstemmass_s,    nrootmass,   nrootmass_ns, nrootmass_s,    &
+                    nlitrmass,     soilnmas,     bnf,             bnf_anthrop,    bnf_natural, bnfveg,       nh4_mass,       &
+                    nh4_mass_g,    no3_mass,     no3_mass_g,      nvol,           nvolveg,     nleach,       nleachveg,      &
+                    nitrif,        nitrifveg,    no_nit,          no_nitveg,      no_denit,    no_denitveg,  no_nitdenit,    &
+                    no_nitdenitveg,n2o_nit,      n2o_nitveg,      n2o_denit,      n2o_denitveg,n2o_nitdenit, n2o_nitdenitveg,&
+                    n2_denit,      n2_denitveg,  appl_fert,       ndep_amm,       ndep_nit,    ndemand,      ndemandveg,     &
+                    nuptake,       nuptakeveg)
 
 endif
 

@@ -867,21 +867,20 @@ contains
         real, pointer, dimension(:,:) :: tpndrs
         real, pointer, dimension(:,:,:) :: csum
         real, pointer, dimension(:,:,:) :: tbaraccrow_m
-
-        real, pointer, dimension(:,:,:) :: gleafmasrow        !
-        real, pointer, dimension(:,:,:) :: gleafmasnsrow      !
-        real, pointer, dimension(:,:,:) :: gleafmassrow       !
-        real, pointer, dimension(:,:,:) :: bleafmasrow        !
-        real, pointer, dimension(:,:,:) :: stemmassrow        !
-        real, pointer, dimension(:,:,:) :: stemmassnsrow      !
-        real, pointer, dimension(:,:,:) :: stemmasssrow       !
-        real, pointer, dimension(:,:,:) :: rootmassrow        !
-        real, pointer, dimension(:,:,:) :: rootmassnsrow      !
-        real, pointer, dimension(:,:,:) :: rootmasssrow       !
-        real, pointer, dimension(:,:,:) :: pstemmassrow       !
-        real, pointer, dimension(:,:,:) :: pgleafmassrow      !
+        real, pointer, dimension(:,:,:) :: gleafmasrow
+        real, pointer, dimension(:,:,:) :: gleafmasnsrow
+        real, pointer, dimension(:,:,:) :: gleafmassrow
+        real, pointer, dimension(:,:,:) :: bleafmasrow
+        real, pointer, dimension(:,:,:) :: stemmassrow
+        real, pointer, dimension(:,:,:) :: stemmassnsrow
+        real, pointer, dimension(:,:,:) :: stemmasssrow
+        real, pointer, dimension(:,:,:) :: rootmassrow
+        real, pointer, dimension(:,:,:) :: rootmassnsrow
+        real, pointer, dimension(:,:,:) :: rootmasssrow
+        real, pointer, dimension(:,:,:) :: pstemmassrow
+        real, pointer, dimension(:,:,:) :: pgleafmassrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
-        real, pointer, dimension(:,:) :: gavglairow
+        real, pointer, dimension(:,:)   :: gavglairow
         real, pointer, dimension(:,:,:) :: zolncrow
         real, pointer, dimension(:,:,:) :: ailcrow
         real, pointer, dimension(:,:,:) :: ailcgrow
@@ -1046,7 +1045,7 @@ contains
         real, pointer, dimension(:,:)   :: cfluxcgrow
         real, pointer, dimension(:,:)   :: cfluxcsrow
         real, pointer, dimension(:,:)   :: CFLUX_GArow
-!        real, pointer, dimension(:,:)   :: ROFBrow
+        real, pointer, dimension(:,:,:) :: QFCrow
         real, pointer, dimension(:,:)   :: dstcemls3row
         real, pointer, dimension(:,:,:) :: anvegrow
         real, pointer, dimension(:,:,:) :: rmlvegrow
@@ -1089,6 +1088,10 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
+        real, pointer, dimension(:,:,:) :: ndemandvegrow
+        real, pointer, dimension(:,:)   :: ndemandrow
+        real, pointer, dimension(:,:,:) :: nuptakevegrow
+        real, pointer, dimension(:,:)   :: nuptakerow
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1099,18 +1102,18 @@ contains
         integer, pointer, dimension(:,:) :: pandaysgat
         real, pointer, dimension(:) :: lightng
 
-        real, pointer, dimension(:,:) :: gleafmasgat        !
-        real, pointer, dimension(:,:) :: gleafmasgat_ns     !
-        real, pointer, dimension(:,:) :: gleafmasgat_s      !
-        real, pointer, dimension(:,:) :: bleafmasgat        !
-        real, pointer, dimension(:,:) :: stemmassgat        !
-        real, pointer, dimension(:,:) :: stemmassgat_ns     !
-        real, pointer, dimension(:,:) :: stemmassgat_s      !
-        real, pointer, dimension(:,:) :: rootmassgat        !
-        real, pointer, dimension(:,:) :: rootmassgat_ns     !
-        real, pointer, dimension(:,:) :: rootmassgat_s      !
-        real, pointer, dimension(:,:) :: pstemmassgat       !
-        real, pointer, dimension(:,:) :: pgleafmassgat      !
+        real, pointer, dimension(:,:) :: gleafmasgat
+        real, pointer, dimension(:,:) :: gleafmasgat_ns
+        real, pointer, dimension(:,:) :: gleafmasgat_s
+        real, pointer, dimension(:,:) :: bleafmasgat
+        real, pointer, dimension(:,:) :: stemmassgat
+        real, pointer, dimension(:,:) :: stemmassgat_ns
+        real, pointer, dimension(:,:) :: stemmassgat_s
+        real, pointer, dimension(:,:) :: rootmassgat
+        real, pointer, dimension(:,:) :: rootmassgat_ns
+        real, pointer, dimension(:,:) :: rootmassgat_s
+        real, pointer, dimension(:,:) :: pstemmassgat
+        real, pointer, dimension(:,:) :: pgleafmassgat
         real, pointer, dimension(:,:) :: fcancmxgat
         real, pointer, dimension(:)   :: gavglaigat
         real, pointer, dimension(:,:) :: zolncgat
@@ -1276,7 +1279,6 @@ contains
         real, pointer, dimension(:)   :: cfluxcggat
         real, pointer, dimension(:)   :: cfluxcsgat
         real, pointer, dimension(:)   :: CFLUX_GAgat
-!!!        real, pointer, dimension(:)   :: ROFBGAT
         real, pointer, dimension(:)   :: dstcemls3gat
         real, pointer, dimension(:,:) :: anveggat
         real, pointer, dimension(:,:) :: rmlveggat
@@ -1319,6 +1321,10 @@ contains
         real, pointer, dimension(:,:) :: appl_fertgat
         real, pointer, dimension(:,:) :: ndep_ammgat
         real, pointer, dimension(:,:) :: ndep_nitgat
+        real, pointer, dimension(:,:) :: ndemandveggat
+        real, pointer, dimension(:)   :: ndemandgat
+        real, pointer, dimension(:,:) :: nuptakeveggat
+        real, pointer, dimension(:)   :: nuptakegat
         real, pointer, dimension(:)   :: tcurm
         real, pointer, dimension(:)   :: srpcuryr
         real, pointer, dimension(:)   :: dftcuryr
@@ -1365,9 +1371,10 @@ contains
         real, pointer, dimension(:,:) :: ancgvgac_t
         real, pointer, dimension(:,:) :: rmlcsvga_t
         real, pointer, dimension(:,:) :: rmlcgvga_t
-	real, pointer, dimension(:)   :: CFLUX_GAacc_t
+	      real, pointer, dimension(:)   :: CFLUX_GAacc_t
         real, pointer, dimension(:)   :: USTARBS_GAacc_t
         real, pointer, dimension(:)   :: ROFBacc_t
+        real, pointer, dimension(:,:) :: QFCacc_t
 
 
         !============= CTEM array declaration done =============================/
@@ -2219,7 +2226,7 @@ contains
         cfluxcgrow        => vrot%cfluxcg
         cfluxcsrow        => vrot%cfluxcs
         CFLUX_GArow       => vrot%CFLUX_GA
-!        ROFBrow           => vrot%ROFB
+        QFCrow            => vrot%QFC
         dstcemls3row      => vrot%dstcemls3
         anvegrow          => vrot%anveg
         rmlvegrow         => vrot%rmlveg
@@ -2277,6 +2284,11 @@ contains
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
+        ndemandrow        => vrot%ndemand
+        ndemandvegrow     => vrot%ndemandveg
+        nuptakerow        => vrot%nuptake
+        nuptakevegrow     => vrot%nuptakeveg
+
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
 
@@ -2561,6 +2573,10 @@ contains
         appl_fertgat      => vgat%appl_fert
         ndep_ammgat       => vgat%ndep_amm
         ndep_nitgat       => vgat%ndep_nit
+        ndemandgat        => vgat%ndemand
+        ndemandveggat     => vgat%ndemandveg
+        nuptakegat        => vgat%nuptake
+        nuptakeveggat     => vgat%nuptakeveg
 
         ! mosaic level variables (CLASS):
 
@@ -2591,6 +2607,7 @@ contains
         CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
         USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
         ROFBacc_t         => ctem_tile%ROFBacc_t
+        QFCacc_t          => ctem_tile%QFCacc_t
 
         !    =================================================================================
 
@@ -2992,7 +3009,8 @@ contains
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
-                    nrootmassgat_s, nlitrmassgat, soilnmasgat,               &
+                    nrootmassgat_s, nlitrmassgat, soilnmasgat, ndemandgat,   &
+                    ndemandveggat,  nuptakegat,   nuptakeveggat,             &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3056,7 +3074,8 @@ contains
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
-                    nlitrmassrow, soilnmasrow)
+                    nlitrmassrow, soilnmasrow, ndemandrow, ndemandvegrow,    &
+                    nuptakerow, nuptakevegrow)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3213,7 +3232,6 @@ contains
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
 
-
                     call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,       &
                         &       1,nml,         iday,        iyear,       radjgat,       &
                         &       tcanoaccgat_t, tcansacc_t,  tbarcacc_t,  tbarcsacc_t,   &
@@ -3231,6 +3249,7 @@ contains
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
                         &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,   &
                         &       USTARBS_GAacc_t, nfertilgat, ndepositgat, ROFBacc_t,    &
+                        &       QFCacc_t,                                               &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &
@@ -3296,7 +3315,8 @@ contains
                         &       ngleafmasgat_s,   nbleafmasgat,      nstemmassgat,      &
                         &       nstemmassgat_ns,  nstemmassgat_s,    nrootmassgat,      &
                         &       nrootmassgat_ns,  nrootmassgat_s,    nlitrmassgat,      &
-                        &       soilnmasgat)
+                        &       soilnmasgat,      ndemandgat,        ndemandveggat,     &
+                        &       nuptakegat,       nuptakeveggat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3487,7 +3507,8 @@ contains
                 &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
-                &       soilnmasrow,                                           &
+                &       soilnmasrow,       ndemandrow,       ndemandvegrow,    &
+                &       nuptakerow,        nuptakevegrow,                      &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3556,7 +3577,9 @@ contains
                 &       ngleafmasgat,      ngleafmasgat_ns,ngleafmasgat_s,     &
                 &       nbleafmasgat,      nstemmassgat,   nstemmassgat_ns,    &
                 &       nstemmassgat_s,    nrootmassgat,   nrootmassgat_ns,    &
-                &       nrootmassgat_s,    nlitrmassgat,   soilnmasgat)
+                &       nrootmassgat_s,    nlitrmassgat,   soilnmasgat,        &
+                &       ndemandgat,        ndemandveggat,  nuptakegat,         &
+                &       nuptakeveggat)
 
             if(ncount.eq.nday) then
 

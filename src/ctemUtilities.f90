@@ -59,6 +59,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
     real, pointer, dimension(:)   :: CFLUX_GAacc_t   !< Daily accu. aerodynamic conductance (\f$[m day^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
     real, pointer, dimension(:)   :: USTARBS_GAacc_t !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
     real, pointer, dimension(:)   :: ROFBacc_t       !< Daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
+    real, pointer, dimension(:,:) :: QFCacc_t        !< Daily accu. water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
     integer, pointer, dimension(:) :: ipeatlandgat
 
     integer :: i,j
@@ -101,13 +102,14 @@ subroutine dayEndCTEMPreparation(nml,nday)
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
     ROFBacc_t         => ctem_tile%ROFBacc_t
+    QFCacc_t          => ctem_tile%QFCacc_t
 
     do i=1,nml
 
         !net radiation and precipitation estimates for ctem's bioclim
 
-        uvaccgat_t(i)=uvaccgat_t(i)/real(nday)
-        vvaccgat_t(i)=vvaccgat_t(i)/real(nday)
+        uvaccgat_t(i) =uvaccgat_t(i)/real(nday)
+        vvaccgat_t(i) =vvaccgat_t(i)/real(nday)
         fsinacc_gat(i)=fsinacc_gat(i)/real(nday)
         flinacc_gat(i)=flinacc_gat(i)/real(nday)
         flutacc_gat(i)=flutacc_gat(i)/real(nday)
@@ -132,6 +134,7 @@ subroutine dayEndCTEMPreparation(nml,nday)
         ROFBacc_t(i)      = ROFBacc_t(i)/real(nday)
 
         do 831 j=1,ignd
+            QFCacc_t(i,j)    = QFCacc_t(i,j)/real(nday)
             tbaraccgat_t(i,j)= tbaraccgat_t(i,j)/real(nday)
             tbarcacc_t(i,j)  = tbaraccgat_t(i,j)
             tbarcsacc_t(i,j) = tbaraccgat_t(i,j)
@@ -209,6 +212,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:) :: CFLUX_GAgat !<aerodynamic conductance (\f$[m day^{-1} ]\f$)
     real, pointer, dimension(:) :: USTARBS_GA  !<grid average friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
     real, pointer, dimension(:) :: ROFBGAT     !<base flow from the bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, pointer, dimension(:,:) :: QFCGAT    !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
     real, pointer, dimension(:) :: TCANO     !<
     real, pointer, dimension(:) :: TCANS     !<
     real, pointer, dimension(:) :: TAGAT     !<Air temperature at reference height [K]
@@ -274,6 +278,7 @@ subroutine accumulateForCTEM(nml)
     real, pointer, dimension(:)    :: CFLUX_GAacc_t   !< daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
     real, pointer, dimension(:)    :: USTARBS_GAacc_t !< daily accu. friction velocity \f$[m day^{-1} ]\f$
     real, pointer, dimension(:)    :: ROFBacc_t       !< daily avg. base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, pointer, dimension(:,:)  :: QFCacc_t        !< daily accu. water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
     integer, pointer, dimension(:) :: ipeatlandgat
 
 
@@ -321,6 +326,7 @@ subroutine accumulateForCTEM(nml)
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
     USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
     ROFBacc_t         => ctem_tile%ROFBacc_t
+    QFCacc_t          => ctem_tile%QFCacc_t
     FC      => class_gat%FC
     FG      => class_gat%FG
     FCS     => class_gat%FCS
@@ -353,6 +359,7 @@ subroutine accumulateForCTEM(nml)
     FSGVGAT => class_gat%FSGVGAT
     THICGAT => class_gat%THICGAT
     THLQGAT => class_gat%THLQGAT
+    QFCGAT  => class_gat%QFCGAT
     CFLUX_GAgat	  => vgat%CFLUX_GA
     USTARBS_GA    => vgat%USTARBS_GA
     ROFBGAT       => vgat%ROFB
@@ -390,6 +397,7 @@ subroutine accumulateForCTEM(nml)
         end if
 
         do 710 j=1,ignd
+            QFCacc_t(i,j) = QFCacc_t(i,j) + QFCGAT(i,j)
             tbaraccgat_t(i,j)= tbaraccgat_t(i,j)+ tbargat(i,j)
             tbarcacc_t(i,j)  = tbarcacc_t(i,j)  + tbarc(i,j)
             tbarcsacc_t(i,j) = tbarcsacc_t(i,j) + tbarcs(i,j)
@@ -405,14 +413,14 @@ subroutine accumulateForCTEM(nml)
             thliqacc_t(i,j) = thliqacc_t(i,j) + THLQGAT(i,j) ! Not used elsewhere, so assume replacement for thlqaccgat_m
             thiceacc_t(i,j) = thiceacc_t(i,j) + THICGAT(i,j) ! New.
             thicegacc_t(i,j)= thicegacc_t(i,j)+ thiceg(i,j)  ! EC Jan 31 2017.
-710                 continue
+710     continue
 
         do 713 j = 1, icc
             ancsvgac_t(i,j)= ancsvgac_t(i,j)+ ancsveggat(i,j)
             ancgvgac_t(i,j)= ancgvgac_t(i,j)+ ancgveggat(i,j)
             rmlcsvga_t(i,j)= rmlcsvga_t(i,j)+ rmlcsveggat(i,j)
             rmlcgvga_t(i,j)= rmlcgvga_t(i,j)+ rmlcgveggat(i,j)
-713                 continue
+713     continue
 
         !    -accumulate moss C fluxes to tile level then daily----
         if (ipeatlandgat(i) > 0) then
@@ -457,6 +465,7 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:)     :: fsnowacc_t
     real, pointer, dimension(:)     :: CFLUX_GAacc_t
     real, pointer, dimension(:)     :: USTARBS_GAacc_t
+    real, pointer, dimension(:,:)   :: QFCacc_t
     real, pointer, dimension(:)     :: ROFBacc_t
     real, pointer, dimension(:)     :: tcansacc_t
     real, pointer, dimension(:)     :: taaccgat_t

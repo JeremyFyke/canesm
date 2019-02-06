@@ -66,6 +66,7 @@
      +      nbleafmasrow,    nstemmassrow,   nstemmassnsrow,
      +      nstemmasssrow,   nrootmassrow,   nrootmassnsrow,
      +      nrootmasssrow,   nlitrmassrow,   soilnmasrow,
+     +      ndemandrow,      ndemandvegrow,  nuptakerow, nuptakevegrow,
 c--
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -133,8 +134,9 @@ c--
      +      ngleafmasgat,    ngleafmasgat_ns,ngleafmasgat_s,
      +      nbleafmasgat,    nstemmassgat,   nstemmassgat_ns,
      +      nstemmassgat_s,  nrootmassgat,   nrootmassgat_ns,
-     +      nrootmassgat_s,  nlitrmassgat,   soilnmasgat)
-c      
+     +      nrootmassgat_s,  nlitrmassgat,   soilnmasgat,
+     +      ndemandgat,      ndemandveggat,  nuptakegat, nuptakeveggat)
+c
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
 c
@@ -415,11 +417,13 @@ c--- Nitrogen related variables
      +         appl_fertgat(ilg,iccp1),  ndep_ammgat(ilg,iccp1),
      +         ndep_nitgat(ilg,iccp1),   ngleafmasgat(ilg,icc),
      +         ngleafmasgat_ns(ilg,icc), ngleafmasgat_s(ilg,icc),
-     +         nbleafmasgat(ilg,icc), 
+     +         nbleafmasgat(ilg,icc),
      +         nstemmassgat(ilg,icc),    nstemmassgat_ns(ilg,icc),
      +         nstemmassgat_s(ilg,icc),  nrootmassgat(ilg,icc),
      +         nrootmassgat_ns(ilg,icc), nrootmassgat_s(ilg,icc),
      +         nlitrmassgat(ilg,iccp1),  soilnmasgat(ilg,iccp1),
+     +         ndemandgat(ilg),          ndemandveggat(ilg,icc),
+     +         nuptakegat(ilg),          nuptakeveggat(ilg,icc),
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5         nh4_massrow(nlat,nmos,iccp1),
@@ -450,7 +454,9 @@ c--- Nitrogen related variables
      +         nrootmassnsrow(nlat,nmos,icc),
      +         nrootmasssrow(nlat,nmos,icc),
      +         nlitrmassrow(nlat,nmos,iccp1),
-     +         soilnmasrow(nlat,nmos,iccp1)
+     +         soilnmasrow(nlat,nmos,iccp1),
+     +         ndemandrow(nlat,nmos), ndemandvegrow(nlat,nmos,icc),
+     +         nuptakerow(nlat,nmos), nuptakevegrow(nlat,nmos,icc)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -527,6 +533,8 @@ c----------------------------------------------------------------------
           n2_denitrow(ilmos(k),jlmos(k))    = n2_denitgat(k)
           nvolrow(ilmos(k),jlmos(k))        = nvolgat(k)
           nleachrow(ilmos(k),jlmos(k))      = nleachgat(k)
+          ndemandrow(ilmos(k),jlmos(k))     = ndemandgat(k)
+          nuptakerow(ilmos(k),jlmos(k))     = nuptakegat(k)
 c
 100   continue
 c
@@ -621,6 +629,8 @@ c
           nrootmassrow(ilmos(k),jlmos(k),l)     = nrootmassgat(k,l)
           nrootmassnsrow(ilmos(k),jlmos(k),l)   = nrootmassgat_ns(k,l)
           nrootmasssrow(ilmos(k),jlmos(k),l)    = nrootmassgat_s(k,l)
+          ndemandvegrow(ilmos(k),jlmos(k),l)    = ndemandveggat(k,l)
+          nuptakevegrow(ilmos(k),jlmos(k),l)    = nuptakeveggat(k,l)
 
 c         fire variables
           emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)
@@ -694,6 +704,7 @@ c
           tbaraccrow_m(ilmos(k),jlmos(k),l)= tbaraccgat_m(k,l)
           !thlqaccrow_m(ilmos(k),jlmos(k),l)= thlqaccgat_m(k,l)
           !thicaccrow_m(ilmos(k),jlmos(k),l)= thicaccgat_m(k,l)
+
 250   continue
 c
       do 280 l=1,icc

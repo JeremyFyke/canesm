@@ -10,7 +10,7 @@ OBJ = fileIOModule.o ctem_params.o ctem_statevars.o class_statevars.o peatlands_
 	disturb.o ctems2.o landuse_change_mod.o soil_ch4uptake.o \
 	competition_mod.o hetres_mod.o ctemUtilities.o ctem.o outputManager.o prepareOutputs.o  \
 	model_state_drivers.o read_from_job_options.o metModule.o main.o xmlParser.o xmlManager.o \
-        bnf.o n_processes.o volatil.o nitrification.o denitrification.o nleach.o balnitro.o CLASSIC.o
+        bnf.o n_processes.o volatil.o nitrification.o denitrification.o nleach.o nuptake.o balnitro.o CLASSIC.o
 
 # This is the directory our .o and .mod files will be put into. (except for supercomputer runs where they are just dumped in
 # same directory as the Makefile

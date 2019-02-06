@@ -633,7 +633,6 @@ type class_rotated
     real, allocatable, dimension(:,:,:) :: THICACC_M        !<Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated for means)
     real, allocatable, dimension(:,:,:) :: tbaraccrow_m     !<Temperature of soil layers [K] (accumulated for CTEM)
 
-
     ! These will be allocated the dimension: 'nlat,nmos,ican'
     real, allocatable, dimension(:,:,:) :: ACIDROT !<
     real, allocatable, dimension(:,:,:) :: ACVDROT !<
@@ -701,7 +700,7 @@ type class_rotated
     real, allocatable, dimension(:,:) :: RCANACC_M             !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: SCANACC_M             !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: ALTOTACC_M            !< Daily broadband albedo
-    real, allocatable, dimension(:,:) :: GROACC_M              !< Vegetation growth index [ ]  
+    real, allocatable, dimension(:,:) :: GROACC_M              !< Vegetation growth index [ ]
     real, allocatable, dimension(:,:) :: FSINACC_M             !< Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: FLINACC_M             !< Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: TAACC_M               !< Air temperature at reference height [K]
