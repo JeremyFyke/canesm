@@ -244,11 +244,13 @@ cat >> $jobdefs << end_jobdefs
   spsave=$spsave
   gpxsave=$gpxsave
   nocleanup=$nocleanup
+  tdfiles=$tdfiles
   daily_cmip6_tiers=$daily_cmip6_tiers
   issp=$issp
   isgg=$isgg
   israd=$israd
   isbeg=$isbeg
+  ilev=$ilev
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
