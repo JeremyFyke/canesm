@@ -2,16 +2,16 @@
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Biological Nitrogen Fixation Subroutine
 !!
-!!This subroutine calculates natural and anthropogenic biological nitrogen fixation (BNF) 
-!!defined as a function of soil temperature and moisture: \f$BNF=coeff*f_{bnf,T}(i,j)*f_{bnf,sw}(i)\f$ 
-!!(in g.N/m2.s; m2 of gridcell area) where \f$f_{bnf,sw}(i)=(thliq-THLW)/(THFC-THLW)\f$ and 
-!!\f$f_{bnf,T}(i,j)=Q10**((T-T_{opt,bnf})/10)\f$. Q10=2 and T indicates soil temperature in degree celsius, 
+!!This subroutine calculates natural and anthropogenic biological nitrogen fixation (BNF)
+!!defined as a function of soil temperature and moisture: \f$BNF=coeff*f_{bnf,T}(i,j)*f_{bnf,sw}(i)\f$
+!!(in g.N/m2.s; m2 of gridcell area) where \f$f_{bnf,sw}(i)=(thliq-THLW)/(THFC-THLW)\f$ and
+!!\f$f_{bnf,T}(i,j)=Q10**((T-T_{opt,bnf})/10)\f$. Q10=2 and T indicates soil temperature in degree celsius,
 !!relative to 25 C so that every 10 C above 25 doubles fbnf_t and every 10 C below that makes fbnf_t half.
 !!soil temperature has been averaged over the upper soil layers above bnfdpth.
 !!Field capacity and wilting point soil moisture contents are calculated in the allocate.f subroutine.
-!!Wilting point corresponds to matric potential of 150 m. Field capacity corresponds to hydarulic 
+!!Wilting point corresponds to matric potential of 150 m. Field capacity corresponds to hydarulic
 !!conductivity of 0.10 mm/day -> 1.157x1e-09 m/s
-!!The soil moisture function has been also averaged over the upper soil layers above bnfdpth. 
+!!The soil moisture function has been also averaged over the upper soil layers above bnfdpth.
 
 
 
@@ -21,14 +21,14 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, delzw,&
                  nh4_mass,                                            &
                  !--- variables updated above this line               !
                  bnf,bnf_anthrop,bnf_natural,bnfveg)
-                 !--- outputs above this line 
+                 !--- outputs above this line
 !
 !-------------------------------------------------
-! 08 May 2018: A. Asaadi   
+! 08 May 2018: A. Asaadi
 
 
 use ctem_params, only : ilg, ignd, icc, pftlist, iccp1, bnfdpth, alpha_a, &
-                        alpha_n, topt_bnf, ntolerance, abar       
+                        alpha_n, topt_bnf, ntolerance, abar
 
 implicit none
 
@@ -43,13 +43,13 @@ integer,intent(in) :: iday              !<day of year
 integer,intent(in) :: iyear             !<year of run
 integer,intent(in) :: spinfast          !<spinup factor for soil carbon & nitrogen pools.
 integer,dimension(icc)      :: sort     !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-integer,dimension(ilg,ignd) :: isand    !<flag for bedrock or ice in a soil layer 
+integer,dimension(ilg,ignd) :: isand    !<flag for bedrock or ice in a soil layer
 real,dimension(ilg,icc)     :: fcancmx  !<max. fractional coverage of ctem's 9 pfts
 real,dimension(ilg,ignd)    :: tbar     !<soil temperature, k
-real,dimension(ilg,ignd)    :: thliq    !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$ 
+real,dimension(ilg,ignd)    :: thliq    !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
 real,dimension(ilg,ignd)    :: zbotw    !<bottom of soil layers
 real,dimension(ilg,ignd)    :: THFC     !<field capacity soil moisture content
-real,dimension(ilg,ignd)    :: THLW     !<wilting point soil moisture content 
+real,dimension(ilg,ignd)    :: THLW     !<wilting point soil moisture content
 real,dimension(ilg,ignd)    :: delzw    !<thicknesses of the soil layers
 real,dimension(ilg,iccp1)   :: nh4_mass !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
@@ -62,7 +62,7 @@ real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (nat
 !----- local variables
 integer i,j,k
 integer,dimension(ignd)  :: ntsl           !<number of upper soil layers used to calculate avg. soil wetness and temperature
-real,dimension(ilg)      :: fbnf_swavg     !<fbnf_sw averaged over soil layers above bnfdpth 
+real,dimension(ilg)      :: fbnf_swavg     !<fbnf_sw averaged over soil layers above bnfdpth
 real,dimension(ilg)      :: barefrac       !<bare fraction of grid cell
 real,dimension(ilg,iccp1):: fbnf_t         !<function of soil temperature: fbnf_t=2**(0.1*(T-25)) where soil temperature in C
 real,dimension(ilg,ignd) :: fbnf_sw        !<soil wetness: fbnf_sw = (thliq-THLW)/(THFC-THLW)
@@ -76,7 +76,7 @@ real :: fcoeff
 character(8) :: pftkind
 
 
-!----- 
+!-----
 
 do 100 i = il1, il2
     bnf_anthrop(i) = 0.0
@@ -87,7 +87,7 @@ do 100 i = il1, il2
     barefrac(i)    = 1.0
     !fcancmx_crop(i)    = 0.0
     !fcancmx_noncrop(i) = 0.0
-    
+
     do 110 j= 1, iccp1
        bnfveg(i,j)      = 0.0
        nh4_mass_in(i,j) = 0.0
@@ -96,12 +96,12 @@ do 100 i = il1, il2
        fbnf_t(i,j)      = 0.0
        do 111 k= 1, ignd
           fracarb(i,j,k)   = 0.0
-111    continue       
+111    continue
 110 continue
-       
+
     do 120 k = 1, ignd
        fbnf_sw(i,k) = 0.0
-120 continue       
+120 continue
 100 continue
 
 !---bare fraction of each grid cell
@@ -122,13 +122,13 @@ do 150 k = 1, ignd-1
 150 continue
 
 !--- soil moisture function averaged over the layers above bnfdpth
-    
+
 do 170 i = il1, il2
  do 180 k = 1, ignd
     if (isand(i,k).ne.-4 .and. isand(i,k).ne.-3) then !exclude glacier & bedroc
        fbnf_sw(i,k)  = (thliq(i,k)-THLW(i,k))/(THFC(i,k)-THLW(i,k))
        fbnf_sw(i,k)  = max(0.,min(1., fbnf_sw(i,k)))
-    endif   
+    endif
 180 continue
     fbnf_swavg(i) = sum(fbnf_sw(i,1:ntsl(i)))/ntsl(i)
 170 continue
@@ -170,15 +170,15 @@ do 220 i = il1, il2
        fbnf_t(i,j) = 2.**((solctempavg(i,j)-273.16-topt_bnf)/10.)
 230 continue
 220 continue
-   
-!--- BNF = coeff.*f(Tsoil)*f(fbnf_sw) 
+
+!--- BNF = coeff.*f(Tsoil)*f(fbnf_sw)
 do 240 j=1, iccp1
  do 250 i =il1, il2
     if (j.le.icc) then
       pftkind = pftlist(j)
     else
       pftkind = 'bare    '
-    endif 
+    endif
     if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ')then
        bnfveg(i,j)= alpha_a*fbnf_t(i,j)*fbnf_swavg(i)
     else
@@ -210,15 +210,15 @@ do 280 i = il1, il2
 
 do 290 j= 1, iccp1
    do 300 i = il1, il2
-      
+
       if (spinfast.eq.1) then
           nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
           nh4_mass_out(i,j) = nh4_mass(i,j) + bnfveg(i,j)
-          
+
           if (nh4_mass_out(i,j) .lt. 0.0) then
               write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
               write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-              call xit ('biological nitrogen fixation',-200)
+              call xit ('bnf',-200)
           endif
 
           if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)+bnfveg(i,j)).gt.ntolerance) then
@@ -226,9 +226,9 @@ do 290 j= 1, iccp1
                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
           endif
        endif
-       
+
 300   continue
 290   continue
-    
+
 
 end

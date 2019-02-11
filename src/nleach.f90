@@ -57,7 +57,7 @@ do 110 j= 1, iccp1
      no3_mass_out(i,j)= 0.0
 120 continue
 110  continue
-     
+
 !--------------------------
 
 do 130 j= 1, iccp1
@@ -73,10 +73,10 @@ do 130 j= 1, iccp1
 
           if (no3_mass_out(i,j) .lt. 0.0) then
               write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
-              write(*,*)'no3_mass = ',no3_mass(i,j)
-              call xit ('nitrogen leaching',-100)
+              write(*,*)'no3_mass = ',no3_mass_out(i,j)
+              call xit ('nleaching',-100)
           endif
-           
+
           if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nleachveg(i,j)).gt.ntolerance) then
               write(*,*)'imbalance in nitrate pool within the nitrogen leaching &
                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground

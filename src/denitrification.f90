@@ -213,7 +213,7 @@ do 220 j= 1, iccp1
 
          if (no3_mass_out(i,j) .lt. 0.0) then
              write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
-             write(*,*)'no3_mass = ',no3_mass(i,j)
+             write(*,*)'no3_mass = ',no3_mass_out(i,j)
              call xit ('denitrification',-200)
          endif
 

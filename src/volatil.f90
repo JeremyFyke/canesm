@@ -87,16 +87,16 @@ do 100 j= 1, iccp1
       endif
 
       !-----checking the mass conservation
-      
+
       if (spinfast.eq.1) then
-         
+
          nh4_mass_in(i,j)  = nh4_mass(i,j)  !to check the balance
          nh4_mass_out(i,j) = nh4_mass(i,j) - nvolveg(i,j)
 
          if (nh4_mass_out(i,j) .lt. 0.0) then
             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
             write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-            call xit ('volatil',-100)
+            call xit ('nvolatil',-100)
          endif
 
          if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nvolveg(i,j)).gt.ntolerance) then
