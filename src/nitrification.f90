@@ -224,6 +224,13 @@ do 240 i = il1, il2
    do 250 j= 1, icc
      !---individual PTFs
       nitrifveg(i,j) = mu_nit*fnit_t(i,j)*fnit_sw(i)*nh4_mass(i,j)    !initial nitrifcation
+
+      if(nitrifveg(i,j).lt.0.0) then
+         write(*,*)'nitrifveg lt zero at i=',i,' for pft=',j
+         write(*,*)'nitrifveg = ',nitrifveg(i,j)
+         call xit ('nitrification',-100)
+      endif
+
       no_nitveg(i,j) = mu_no_nit*nitrifveg(i,j)                       !NO loss
       n2o_nitveg(i,j)= mu_n2o_nit*nitrifveg(i,j)                      !N2O loss
       nitrifveg(i,j) = nitrifveg(i,j)-no_nitveg(i,j)-n2o_nitveg(i,j)  !net nitrifcation after subtracting losses
@@ -234,7 +241,7 @@ do 240 i = il1, il2
       barefrac(i)    = barefrac(i)- fcancmx(i,j)
 250   continue
      !---bare gorund
-      nitrifveg(i,iccp1)  = mu_nit*fnit_t(i,iccp1)*fnit_sw(i)*nh4_mass(i,iccp1)
+      nitrifveg(i,iccp1)  = min(max(mu_nit*fnit_t(i,iccp1)*fnit_sw(i)*nh4_mass(i,iccp1),0.0),nh4_mass(i,iccp1))
       no_nitveg(i,iccp1)  = mu_no_nit*nitrifveg(i,iccp1)
       n2o_nitveg(i,iccp1) = mu_n2o_nit*nitrifveg(i,iccp1)
       nitrifveg(i,iccp1)  = nitrifveg(i,iccp1) - no_nitveg(i,iccp1) - n2o_nitveg(i,iccp1) !subtracting losses
@@ -253,15 +260,15 @@ do 260 j= 1, iccp1
          nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
          nh4_mass_out(i,j) = nh4_mass(i,j) - (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j))
          no3_mass_out(i,j) = no3_mass(i,j) + nitrifveg(i,j)
-         
+
         if (nh4_mass_out(i,j) .lt. 0.0) then
             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
             write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-            call xit ('nitrification',-100)
+            call xit ('nitrification',-200)
         elseif (no3_mass_out(i,j) .lt. 0.0) then
             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
             write(*,*)'no3_mass = ',no3_mass_out(i,j)
-            call xit ('nitrification',-200)
+            call xit ('nitrification',-300)
         endif
 
         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)+nitrifveg(i,j)).gt.ntolerance) then
@@ -272,9 +279,9 @@ do 260 j= 1, iccp1
               write(*,*)'imbalance in ammonium pool in nitrification &
                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
         endif
-           
+
       endif
-     
+
 270   continue
 260   continue
 

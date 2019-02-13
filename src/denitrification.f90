@@ -124,7 +124,7 @@ do 100 i = il1, il2
 100 continue
 
 
-!---Number of upper soil layers used to calculate averaged tbar.
+!---Number of top soil layers used to calculate averaged tbar.
 
 do 130 k = 1,ignd-1
    do 140 i = il1,il2
@@ -166,6 +166,13 @@ do 190 i = il1, il2
    do 200 j= 1, icc
      !---individual PTFs
       denitveg(i,j)    = mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
+
+      if(denitveg(i,j).lt.0.0) then
+         write(*,*)'denitveg lt zero at i=',i,' for pft=',j
+         write(*,*)'denitveg = ',denitveg(i,j)
+         call xit ('denitrification',-100)
+      endif
+
       no_denitveg(i,j) = mu_no_denit*denitveg(i,j)                         !NO loss
       n2o_denitveg(i,j)= mu_n2o_denit*denitveg(i,j)                        !N2O loss
       n2_denitveg(i,j) = denitveg(i,j)-no_denitveg(i,j)-n2o_denitveg(i,j)  !net N2 loss through denitrifcation
@@ -180,6 +187,13 @@ do 190 i = il1, il2
 
      !---bare gorund
       denitveg(i,iccp1)    = mu_denit*fdenit_t(i,iccp1)*fdenit_sw(i)*no3_mass(i,iccp1)
+
+      if(denitveg(i,iccp1).lt.0.0) then
+         write(*,*)'denitveg lt zero at i=',i,' for pft=',iccp1
+         write(*,*)'denitveg = ',denitveg(i,iccp1)
+         call xit ('denitrification',-200)
+      endif
+
       no_denitveg(i,iccp1) = mu_no_denit*denitveg(i,iccp1)
       n2o_denitveg(i,iccp1)= mu_n2o_denit*denitveg(i,iccp1)
       n2_denitveg(i,iccp1) = denitveg(i,iccp1)- no_denitveg(i,iccp1)- n2o_denitveg(i,iccp1) !subtracting NO & N2O losses
@@ -214,14 +228,14 @@ do 220 j= 1, iccp1
          if (no3_mass_out(i,j) .lt. 0.0) then
              write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
              write(*,*)'no3_mass = ',no3_mass_out(i,j)
-             call xit ('denitrification',-200)
+             call xit ('denitrification',-300)
          endif
 
          if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-denitveg(i,j)).gt.ntolerance) then
                write(*,*)'imbalance in nitrate pool within the denitrification &
                           subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
          endif
-      endif   
+      endif
 
 230   continue
 220   continue

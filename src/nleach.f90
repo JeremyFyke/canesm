@@ -64,7 +64,12 @@ do 130 j= 1, iccp1
    do 140 i = il1, il2
 
       nleachveg(i,j) = nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
-      nleachveg(i,j) = max(nleachveg(i,j),0.)
+
+      if(nleachveg(i,j).lt.0.0) then
+         write(*,*)'nleachveg lt zero at i=',i,' for pft=',j
+         write(*,*)'nleachveg = ',nleachveg(i,j)
+         call xit ('nleach',-100)
+      endif
 
       !---checking the mass conservation
       if (spinfast.eq.1) then
@@ -74,7 +79,7 @@ do 130 j= 1, iccp1
           if (no3_mass_out(i,j) .lt. 0.0) then
               write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
               write(*,*)'no3_mass = ',no3_mass_out(i,j)
-              call xit ('nleaching',-100)
+              call xit ('nleaching',-200)
           endif
 
           if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nleachveg(i,j)).gt.ntolerance) then

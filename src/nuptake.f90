@@ -25,7 +25,7 @@
 !!
 
 
-subroutine uptake(il1, il2, spinfast, sort, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, qfc, ntchlveg, ntchsveg, &
+subroutine uptake(il1, il2, spinfast, sort, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC, ntchlveg, ntchsveg, &
                   ntchrveg, nh4_mass, no3_mass, nrootmass,                                                           &
                  !--- input variables above this line
                   ndemandveg, ndemand, nuptakeveg, nuptake)
@@ -56,7 +56,7 @@ real,dimension(ilg,icc)               :: fcancmx     !<max. fractional coverage 
 real,dimension(ilg,ignd)              :: delzw       !<thicknesses of the soil layers (m)
 real,dimension(ilg,ignd)              :: thliq       !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
 real,dimension(ilg,ignd)              :: zbotw       !<bottom of soil layers
-real,dimension(ilg,ignd)              :: qfc         !<water removed from soil layers by transpiration \f$[kg m^{-2} sec^{-1}]\f$
+real,dimension(ilg,ignd)              :: QFC         !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
 real,dimension(ilg,icc)               :: rootdpth    !<99% soil rooting depth (m)
 real,dimension(ilg,iccp1)             :: nh4_mass    !<ammonium (NH4+) mass for individual 9 pfts + bare (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)             :: no3_mass    !<nitrate (NO3-) mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -156,8 +156,8 @@ do 140 j = 1, icc
 
        if (zbotw(i,k).le.rootdpth(i,j)) then
            rootzw(i,j)= rootzw(i,j) + 1000.*thliq(i,k)*delzw(i,k) !water in rooting zone (mm or kg/m2)
-!---------- qfc units are kg/m2.sec = mm/s (it's the average daily transpiration)
-           qfc_rz(i,j)= qfc_rz(i,j) + 1000*86400.*qfc(i,k)              !total water removed (g/m2.day or 10^(-3) mm/day)
+!---------- qfc unit is kg/m2.sec = mm/s (it's the average daily transpiration)
+           qfc_rz(i,j)= qfc_rz(i,j) + 1000.*86400.*qfc(i,k)              !total water removed (g/m2.day or 10^(-3) mm/day)
        endif
 
 160 continue
@@ -182,8 +182,21 @@ do 170 j= 1,icc
    do 180 i = il1, il2
 
       if (ndemandveg(i,j).gt.0.0) then
-          nuptakeveg_p(i,j) = qfc_rz(i,j)*nconc_rzw(i,j) !in (g N/m2 day)
+         nuptakeveg_p(i,j) = qfc_rz(i,j)*nconc_rzw(i,j) !in (g N/m2 day)
+
+         if(nuptakeveg_p(i,j).lt.0.0) then
+            write(*,*)'nuptakeveg_p lt zero at i=',i,' for pft=',j
+            write(*,*)'nuptakeveg_p = ',nuptakeveg_p(i,j)
+            call xit ('nuptake',-100)
+         endif
           !write(*,*)'j, concentration, removed water= ',j,nconc_rzw(i,j),qfc_rz(i,j)
+
+
+          !ASK VIVEK--------
+          !if (nuptakeveg_p(i,j).gt.ndemandveg(i,j)) then
+          !   nuptakeveg_p(i,j) = ndemandveg(i,j)
+          !endif
+
           !--- grid avg.
           nuptake_p(i)  = nuptake_p(i) + nuptakeveg_p(i,j)*fcancmx(i,j)
       endif
@@ -196,9 +209,15 @@ do 170 j= 1,icc
 
 do 190 j= 1,icc
    do 200 i = il1, il2
-      if (ndemandveg(i,j).gt.nuptakeveg_p(i,j)) then
-          !nuptakeveg_a(i,j) = ndemandveg(i,j)-nuptakeveg_p(i,j)
-          nuptakeveg_a(i,j) = 0.0
+      if (nuptakeveg_p(i,j).lt.ndemandveg(i,j)) then
+          !calculate active N uptake
+         nuptakeveg_a(i,j) = 0.0
+      endif
+
+      if( nuptakeveg_a(i,j).lt.0.0) then
+           write(*,*)'nuptakeveg_a lt zero at i=',i,' for pft=',j
+           write(*,*)'nuptakeveg_a = ',nuptakeveg_a(i,j)
+           call xit ('nuptake',-200)
       endif
       nuptakeveg(i,j) = nuptakeveg_p(i,j) + nuptakeveg_a(i,j) !in (g N/m2 day)
 
@@ -219,40 +238,40 @@ do 190 j= 1,icc
 do 210 j= 1, icc
    do 220 i = il1, il2
 
-      ! if (spinfast.eq.1) then
-      !    no3_mass_in(i,j)   = no3_mass(i,j) !to check the balance
-      !    nh4_mass_in(i,j)   = nh4_mass(i,j) !to check the balance
-      !    nh4_mass_out(i,j)  = nh4_mass(i,j) - nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
-      !    no3_mass_out(i,j)  = no3_mass(i,j) - nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
-      !    nrootmass_in(i,j)  = nrootmass(i,j)
-      !    nrootmass_out(i,j) = nrootmass(i,j) + nuptakeveg(i,j)
+       if (spinfast.eq.1 .and. (nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
+          no3_mass_in(i,j)   = no3_mass(i,j) !to check the balance
+          nh4_mass_in(i,j)   = nh4_mass(i,j) !to check the balance
+          nh4_mass_out(i,j)  = nh4_mass(i,j) - nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
+          no3_mass_out(i,j)  = no3_mass(i,j) - nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
+          nrootmass_in(i,j)  = nrootmass(i,j)
+          nrootmass_out(i,j) = nrootmass(i,j) + nuptakeveg(i,j)
       !
-      !   if (nh4_mass_out(i,j).lt.0.0) then
-      !       write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
-      !       write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-      !       call xit ('nuptake',-100)
-      !   elseif (no3_mass_out(i,j).lt.0.0) then
-      !       write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
-      !       write(*,*)'no3_mass = ',no3_mass_out(i,j)
-      !       call xit ('nuptake',-200)
-      !   elseif (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
-      !     write(*,*)'nrootmass lt zero at i=',i,' for pft=',j,''
-      !     write(*,*)'nrootmass = ',nrootmass_out(i,j)
-      !     call xit ('nuptake',-300)
-      !   endif
+         if (nh4_mass_out(i,j).lt.0.0) then
+             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
+             write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
+             call xit ('nuptake',-300)
+         elseif (no3_mass_out(i,j).lt.0.0) then
+             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
+             write(*,*)'no3_mass = ',no3_mass_out(i,j)
+             call xit ('nuptake',-400)
+         elseif (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
+           write(*,*)'nrootmass lt zero at i=',i,' for pft=',j,''
+           write(*,*)'nrootmass = ',nrootmass_out(i,j)
+           call xit ('nuptake',-500)
+         endif
       !
-      !   if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-0.5*nuptakeveg(i,j)).gt.ntolerance) then
-      !         write(*,*)'imbalance in nitrate pool in nuptake &
-      !                    subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-      !   elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-0.5*nuptakeveg(i,j)).gt.ntolerance) then
-      !         write(*,*)'imbalance in ammonium pool in nuptake &
-      !                    subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-      !   elseif (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg(i,j)).gt.ntolerance) then
-      !     write(*,*)'imbalance in nrootmass pool in nuptake &
-      !                subroutine at (i)=',i,'pft=',j
-      !   endif
-      !
-      ! endif
+         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))).gt.ntolerance) then
+               write(*,*)'imbalance in nitrate pool in nuptake &
+                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))).gt.ntolerance) then
+               write(*,*)'imbalance in ammonium pool in nuptake &
+                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         elseif (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg(i,j)).gt.ntolerance) then
+           write(*,*)'imbalance in nrootmass pool in nuptake &
+                      subroutine at (i)=',i,'pft=',j
+         endif
+
+       endif
 
 220   continue
 210   continue

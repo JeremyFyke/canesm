@@ -98,28 +98,28 @@ real diff
 do 100 j = 1, iccp1
     do 110 i = il1, il2
        diff = 0.0
-       diff = abs( no3_mass(i,j) - ( pno3_mass(i,j)         + &
-                                    (0.5*ndeposit(i)/365.)  + &
-                                    nitrifveg(i,j)          - &
-                                    denitveg(i,j)           - &
-                                    nleachveg(i,j)))
-       if (j.le.icc) then
-          diff = abs(diff - nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))))
-       endif
+       diff = abs(no3_mass(i,j)- (pno3_mass(i,j)         &
+                               +  (0.5*ndeposit(i)/365.) &
+                               +  nitrifveg(i,j)         &
+                               -  denitveg(i,j)          &
+                               -  nleachveg(i,j)))
+!       if (j.le.icc) then
+!          diff = diff + nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
+!       endif
 
-       if(diff .gt. ntolerance)then
+       if(diff.gt.ntolerance) then
           write(*,*)''
           write(*,*)'no3_mass   = ',no3_mass(i,j)
           write(*,*)'pno3_mass  = ',pno3_mass(i,j)
-          write(*,*)'ndeposit   = ',ndeposit(i)
+          write(*,*)'ndeposit   = ',0.5*ndeposit(i)/365.
           write(*,*)'nitrifveg  = ',nitrifveg(i,j)
           write(*,*)'denitveg   = ',denitveg(i,j)
           write(*,*)'nleachveg  = ',nleachveg(i,j)
-          write(*,*)'nuptakeveg = ',nuptakeveg(i,j)
+!          write(*,*)'nuptakeveg = ',nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
           write(*,*)''
           write(*,*)'imbalance in nitrate pool at (i)=',i,'pft=',j  !Note: j=10 is bareground
           write(*,*)''
-          call xit('balnit',-1)
+          call xit('balnit',-10)
        endif
        pno3_mass(i,j) = no3_mass(i,j)
 
@@ -131,19 +131,19 @@ do 100 j = 1, iccp1
 do 120 j = 1, iccp1
    do 130 i = il1, il2
           diff = 0.0
-          diff = abs( nh4_mass(i,j) - ( pnh4_mass(i,j)          + &
-                                         (0.5*ndeposit(i)/365.) + &
-                                         bnfveg(i,j)            + &
-                                         appl_fert(i,j)         - &
-                                         nvolveg(i,j)           - &
-                                         nitrifveg(i,j)         - &
-                                         no_nitveg(i,j)         - &
-                                         n2o_nitveg(i,j)))
-          if (j.le.icc) then
-             diff = abs(diff - nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))))
-          endif
+          diff = abs( nh4_mass(i,j) - ( pnh4_mass(i,j)           &
+                                        + (0.5*ndeposit(i)/365.) &
+                                        + bnfveg(i,j)            &
+                                        + appl_fert(i,j)         &
+                                        - nvolveg(i,j)           &
+                                        - nitrifveg(i,j)         &
+                                        - no_nitveg(i,j)         &
+                                        - n2o_nitveg(i,j)))
+!          if (j.le.icc) then
+!             diff = abs(diff - nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))))
+!          endif
 
-          if(diff .gt. ntolerance)then
+          if(diff.gt.ntolerance)then
            write(*,*)''
            write(*,*)'nh4_mass   = ',nh4_mass(i,j)
            write(*,*)'pnh4_mass  = ',pnh4_mass(i,j)
@@ -154,12 +154,12 @@ do 120 j = 1, iccp1
            write(*,*)'nitrifveg  = ',nitrifveg(i,j)
            write(*,*)'no_nitveg  = ',no_nitveg(i,j)
            write(*,*)'n2o_nitveg = ',n2o_nitveg(i,j)
-           write(*,*)'nuptakeveg = ',nuptakeveg(i,j)
+!           write(*,*)'nuptakeveg = ',nuptakeveg(i,j)
 
            write(*,*)''
            write(*,*)'imbalance in ammonium pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-2)
+           call xit('balnit',-20)
         endif
         pnh4_mass(i,j) = nh4_mass(i,j)
 
@@ -180,7 +180,7 @@ do 140 j = 1, icc
            write(*,*)''
            write(*,*)'imbalance in ngleafmas pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-3)
+           call xit('balnit',-30)
         endif
         pngleafmas(i,j) = ngleafmas(i,j)
 
@@ -201,7 +201,7 @@ do 160 j = 1, icc
            write(*,*)''
            write(*,*)'imbalance in nbleafmas pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-4)
+           call xit('balnit',-40)
         endif
         pnbleafmas(i,j) = nbleafmas(i,j)
 
@@ -223,7 +223,7 @@ do 180 j = 1, icc
            write(*,*)''
            write(*,*)'imbalance in nstemmass pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-5)
+           call xit('balnit',-50)
         endif
         pnstemmass(i,j) = nstemmass(i,j)
 
@@ -235,18 +235,18 @@ do 180 j = 1, icc
 do 200 j = 1, icc
    do 210 i = il1, il2
           diff = 0.0
-          diff = abs(nrootmass(i,j) - (pnrootmass(i,j) + &
-                                       nuptakeveg(i,j)))
-          if(diff .gt. ntolerance)then
+          diff = abs(nrootmass(i,j) - (pnrootmass(i,j)))! + &
+                                       !nuptakeveg(i,j)))
+          if(diff.gt.ntolerance)then
            write(*,*)''
            write(*,*)'nrootmass  = ',nrootmass(i,j)
            write(*,*)'pnrootmass = ',pnrootmass(i,j)
-           write(*,*)'nuptakeveg = ',nuptakeveg(i,j)
+!           write(*,*)'nuptakeveg = ',nuptakeveg(i,j)
 
            write(*,*)''
            write(*,*)'imbalance in nrootmass pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-6)
+           call xit('balnit',-60)
         endif
         pnrootmass(i,j) = nrootmass(i,j)
 
@@ -267,7 +267,7 @@ do 220 j = 1, iccp1
            write(*,*)''
            write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-7)
+           call xit('balnit',-70)
         endif
         pnlitrmass(i,j) = nlitrmass(i,j)
 
@@ -288,7 +288,7 @@ do 240 j = 1, iccp1
            write(*,*)''
            write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-8)
+           call xit('balnit',-80)
         endif
         psoilnmas(i,j) = soilnmas(i,j)
 
@@ -302,29 +302,29 @@ do 260 i = il1, il2
 
         !--- NH4+ (i.e., ammonium) pool
         diff = 0.0
-        diff = abs(nh4_mass_g(i) - (pnh4_mass_g(i)+ bnf(i)      &
-                                     + (0.5*ndeposit(i)/365.)   &
-                                     + appl_fert_g(i) - nvol(i) &
-                                     - nitrif(i) -	no_nit(i)   &
-                                     - n2o_nit(i)               &
-                                     - nuptake(i)*(nh4_mass_g(i)/(nh4_mass_g(i)+no3_mass_g(i)))))
+        diff = abs(nh4_mass_g(i) - (pnh4_mass_g(i)+ bnf(i)        &
+                                     + (0.5*ndeposit(i)/365.)     &
+                                     + appl_fert_g(i) - nvol(i)   &
+                                     - nitrif(i) -	no_nit(i)     &
+                                     - n2o_nit(i)))!                 &
+                                     !- nuptake(i)*(nh4_mass_g(i)/(nh4_mass_g(i)+no3_mass_g(i)))))
 
         if(diff .gt. ntolerance)then
            write(*,*)''
            write(*,*)'nh4_mass_g  = ',nh4_mass_g(i)
            write(*,*)'pnh4_mass_g = ',pnh4_mass_g(i)
            write(*,*)'bnf         = ',bnf(i)
-           write(*,*)'ndeposit    = ',ndeposit(i)
+           write(*,*)'ndeposit    = ',0.5*ndeposit(i)/365.
            write(*,*)'appl_fert_g = ',appl_fert_g(i)
            write(*,*)'nvol        = ',nvol(i)
            write(*,*)'nitrif      = ',nitrif(i)
            write(*,*)'no_nit      = ',no_nit(i)
            write(*,*)'n2o_nit     = ',n2o_nit(i)
-           write(*,*)'nuptake     = ',nuptake(i)
+!           write(*,*)'nuptake     = ',nuptake(i)*(nh4_mass_g(i)/(nh4_mass_g(i)+no3_mass_g(i)))
            write(*,*)''
            write(*,*)'imbalance in grid averaged ammonium pool at (i)=',i
            write(*,*)''
-           call xit('balnit',-9)
+           call xit('balnit',-90)
         endif
 !        pnh4_mass_g(i) = nh4_mass_g(i)
 
@@ -334,8 +334,8 @@ do 260 i = il1, il2
         diff = abs(no3_mass_g(i) - (pno3_mass_g(i)           &
                                     + (0.5*ndeposit(i)/365.) &
                                     + nitrif(i) - denit(i)   &
-                                    - nleach(i)              &
-                                    - nuptake(i)*(no3_mass_g(i)/(nh4_mass_g(i)+no3_mass_g(i)))))
+                                    - nleach(i)))!              &
+                                    !- nuptake(i)*(no3_mass_g(i)/(nh4_mass_g(i)+no3_mass_g(i)))))
 
         if(diff .gt. ntolerance)then
            write(*,*)''
@@ -345,11 +345,11 @@ do 260 i = il1, il2
            write(*,*)'nitrif      = ',nitrif(i)
            write(*,*)'denit       = ',denit(i)
            write(*,*)'nleach      = ',nleach(i)
-           write(*,*)'nuptake     = ',nuptake(i)
+!           write(*,*)'nuptake     = ',nuptake(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged nitrate pool at (i)=',i
            write(*,*)''
-           call xit('balnit',-10)
+           call xit('balnit',-100)
         endif
 !        pno3_mass_g(i) = no3_mass_g(i)
 
@@ -366,7 +366,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged gleafmas at (i)=',i
            write(*,*)''
-           call xit('balnit',-11)
+           call xit('balnit',-110)
         endif
 !        pngleafmas_g(i) = ngleafmas_g(i)
 
@@ -384,25 +384,25 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged stemmass at (i)=',i
            write(*,*)''
-           call xit('balnit',-12)
+           call xit('balnit',-120)
         endif
 !        pnstemmass_g(i) = nstemmass_g(i)
 
         !--- nrootmass
         diff = 0.0
-        diff = abs(nrootmass_g(i) - (pnrootmass_g(i) &
-                                     + nuptake(i)))
+        diff = abs(nrootmass_g(i) - (pnrootmass_g(i)))! &
+                                     !+ nuptake(i)))
 
         if(diff .gt. ntolerance)then
            write(*,*)''
            write(*,*)'nrootmass_g  = ',nrootmass_g(i)
            write(*,*)'pnrootmass_g = ',pnrootmass_g(i)
-           write(*,*)'nuptake      = ',nuptake(i)
+!           write(*,*)'nuptake      = ',nuptake(i)
 
            write(*,*)''
            write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
            write(*,*)''
-           call xit('balnit',-13)
+           call xit('balnit',-130)
         endif
 !        pnrootmass_g(i) = nrootmass_g(i)
 

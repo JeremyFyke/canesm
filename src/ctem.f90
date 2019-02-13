@@ -245,7 +245,7 @@ real, dimension(ilg,ignd), intent(in) :: THLW           !<
 real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 real, dimension(ilg), intent(in)      :: ROFB           !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-real, dimension(ilg,ignd), intent(in) :: QFC            !<water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
+real, dimension(ilg,ignd), intent(in) :: QFC            !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
 real, dimension(ilg), intent(in)      :: nfertil        !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 real, dimension(ilg), intent(in)      :: ndeposit       !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 !

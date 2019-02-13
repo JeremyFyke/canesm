@@ -3075,9 +3075,9 @@ contains
         real, pointer, dimension(:,:,:) :: n2_denit_mo
         real, pointer, dimension(:,:,:) :: nvol_mo
         real, pointer, dimension(:,:,:) :: nleach_mo
-	      real, pointer, dimension(:,:,:) :: appl_fert_mo
+	real, pointer, dimension(:,:,:) :: appl_fert_mo
         real, pointer, dimension(:,:,:) :: ndep_amm_mo
-	      real, pointer, dimension(:,:,:) :: ndep_nit_mo
+	real, pointer, dimension(:,:,:) :: ndep_nit_mo
         real, pointer, dimension(:,:,:) :: ndemand_mo
         real, pointer, dimension(:,:,:) :: nuptake_mo
         real, pointer, dimension(:,:) :: laimaxg_mo_t
@@ -3165,9 +3165,9 @@ contains
         real, pointer, dimension(:,:) :: n2_denit_mo_t
         real, pointer, dimension(:,:) :: nvol_mo_t
         real, pointer, dimension(:,:) :: nleach_mo_t
-	      real, pointer, dimension(:,:) :: appl_fert_mo_t
-	      real, pointer, dimension(:,:) :: ndep_amm_mo_t
-	      real, pointer, dimension(:,:) :: ndep_nit_mo_t
+	real, pointer, dimension(:,:) :: appl_fert_mo_t
+	real, pointer, dimension(:,:) :: ndep_amm_mo_t
+	real, pointer, dimension(:,:) :: ndep_nit_mo_t
         real, pointer, dimension(:,:) :: ndemand_mo_t
         real, pointer, dimension(:,:) :: nuptake_mo_t
 
@@ -3263,17 +3263,17 @@ contains
         real, pointer, dimension(:,:)   :: no_nitdenitrow
         real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitrow
-	      real, pointer, dimension(:,:,:) :: n2o_nitvegrow
+	real, pointer, dimension(:,:,:) :: n2o_nitvegrow
         real, pointer, dimension(:,:)   :: n2o_denitrow
-	      real, pointer, dimension(:,:,:) :: n2o_denitvegrow
+	real, pointer, dimension(:,:,:) :: n2o_denitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitdenitrow
-	      real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
         real, pointer, dimension(:,:)   :: n2_denitrow
         real, pointer, dimension(:,:,:) :: n2_denitvegrow
         real, pointer, dimension(:,:)   :: nvolrow
         real, pointer, dimension(:,:,:) :: nvolvegrow
         real, pointer, dimension(:,:)   :: nleachrow
-	      real, pointer, dimension(:,:,:) :: nleachvegrow
+	real, pointer, dimension(:,:,:) :: nleachvegrow
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
@@ -3366,9 +3366,9 @@ contains
         real, pointer, dimension(:) :: n2_denit_mo_g
         real, pointer, dimension(:) :: nvol_mo_g
         real, pointer, dimension(:) :: nleach_mo_g
-	      real, pointer, dimension(:) :: appl_fert_mo_g
-	      real, pointer, dimension(:) :: ndep_amm_mo_g
-	      real, pointer, dimension(:) :: ndep_nit_mo_g
+	real, pointer, dimension(:) :: appl_fert_mo_g
+	real, pointer, dimension(:) :: ndep_amm_mo_g
+	real, pointer, dimension(:) :: ndep_nit_mo_g
         real, pointer, dimension(:) :: ndemand_mo_g
         real, pointer, dimension(:) :: nuptake_mo_g
 
@@ -3659,17 +3659,17 @@ contains
         no_nitdenitrow    => vrot%no_nitdenit
         no_nitdenitvegrow => vrot%no_nitdenitveg
         n2o_nitrow        => vrot%n2o_nit
-	      n2o_nitvegrow     => vrot%n2o_nitveg
+	n2o_nitvegrow     => vrot%n2o_nitveg
         n2o_denitrow      => vrot%n2o_denit
-	      n2o_denitvegrow   => vrot%n2o_denitveg
+	n2o_denitvegrow   => vrot%n2o_denitveg
         n2o_nitdenitrow   => vrot%n2o_nitdenit
-	      n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
         n2_denitrow       => vrot%n2_denit
         n2_denitvegrow    => vrot%n2_denitveg
         nvolrow           => vrot%nvol
         nvolvegrow        => vrot%nvolveg
         nleachrow         => vrot%nleach
-	      nleachvegrow      => vrot%nleachveg
+	nleachvegrow      => vrot%nleachveg
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
@@ -4560,7 +4560,7 @@ contains
         real, pointer, dimension(:,:,:) :: no_nitdenit_yr
         real, pointer, dimension(:,:,:) :: n2o_nit_yr
         real, pointer, dimension(:,:,:) :: n2o_denit_yr
-	      real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
+	real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
         real, pointer, dimension(:,:,:) :: n2_denit_yr
         real, pointer, dimension(:,:,:) :: nvol_yr
         real, pointer, dimension(:,:,:) :: nleach_yr
@@ -4765,9 +4765,9 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:)   :: ndemandrow
-	      real, pointer, dimension(:,:,:) :: ndemandvegrow
+	real, pointer, dimension(:,:,:) :: ndemandvegrow
         real, pointer, dimension(:,:)   :: nuptakerow
-	      real, pointer, dimension(:,:,:) :: nuptakevegrow
+	real, pointer, dimension(:,:,:) :: nuptakevegrow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -5139,17 +5139,17 @@ contains
         no_nitdenitrow    => vrot%no_nitdenit
         no_nitdenitvegrow => vrot%no_nitdenitveg
         n2o_nitrow        => vrot%n2o_nit
-	      n2o_nitvegrow     => vrot%n2o_nitveg
+	n2o_nitvegrow     => vrot%n2o_nitveg
         n2o_denitrow      => vrot%n2o_denit
-	      n2o_denitvegrow   => vrot%n2o_denitveg
+	n2o_denitvegrow   => vrot%n2o_denitveg
         n2o_nitdenitrow   => vrot%n2o_nitdenit
-	      n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
         n2_denitrow       => vrot%n2_denit
         n2_denitvegrow    => vrot%n2_denitveg
         nvolrow           => vrot%nvol
         nvolvegrow        => vrot%nvolveg
         nleachrow         => vrot%nleach
-	      nleachvegrow      => vrot%nleachveg
+	nleachvegrow      => vrot%nleachveg
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
