@@ -8,7 +8,7 @@
 
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth,  &
                        lfstatus, THFC, THLW, fcancmx, delzw, sort, deltat, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, &
-                       QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, ntchrveg,                    &
+                       QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, ntchrveg, rootmass, nol2pfts,&
 !-------------------- inputs above this line
 !-------------------- variables updated above this line
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,      &
@@ -18,15 +18,15 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg,  &
                        no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,   &
                        n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_amm, ndep_nit, ndemand, ndemandveg,&
-                       nuptake, nuptakeveg)
+                       nuptakeveg_p, nuptake_p, nuptakeveg_a, nuptake_a, nuptake, nuptakeveg)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
-! 20 July 2018: A. Asaadi
+! 20 Feb. 2019: A. Asaadi
 
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, pi, fertstd, fertend
+use ctem_params, only : ilg, ignd, ican, icc, iccp1, pftlist, pi, fertstd, fertend
 
 !use ctem_statevars, only : c_switch
 
@@ -49,6 +49,7 @@ integer,intent(in) :: il2                             !<il2=ilg (no. of grid cel
 integer,intent(in) :: iday                            !<day of year
 integer,intent(in) :: iyear                           !<year of run
 integer,intent(in) :: spinfast                        !<spinup factor for soil carbon & nitrogen pools.
+integer,intent(in), dimension(ican)     :: nol2pfts   !<number of level 2 ctem pfts
 integer,intent(in), dimension(ilg)      :: ipeatland  !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
 integer,intent(in), dimension(ilg,ignd) :: isand      !<flag for bedrock or ice in a soil layer
 integer,intent(in), dimension(ilg,icc)  :: lfstatus   !<integer indicating leaf status or mode
@@ -77,10 +78,11 @@ real,intent(in), dimension(ilg)        :: ROFB        !<Base flow from bottom of
 real,intent(in), dimension(ilg,ignd)   :: QFC         !<Water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
 real,intent(in), dimension(ilg,ignd)   :: delzw       !<thicknesses of the soil layers (m)
 integer,intent(in), dimension(icc)     :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-real,intent(in),dimension(ilg,icc)     :: ntchlveg    !<net change in gleaf biomass after auto. resp. & allocation
-real,intent(in),dimension(ilg,icc)     :: ntchsveg    !<net change in stem biomass after auto. resp. & allocation
-real,intent(in),dimension(ilg,icc)     :: ntchrveg    !<net change in root biomass after auto. resp. & allocation
-real,intent(in),dimension(ilg,icc)     :: rootdpth    !<99% soil rooting depth (m)
+real,intent(in), dimension(ilg,icc)    :: ntchlveg    !<net change in gleaf biomass after auto. resp. & allocation
+real,intent(in), dimension(ilg,icc)    :: ntchsveg    !<net change in stem biomass after auto. resp. & allocation
+real,intent(in), dimension(ilg,icc)    :: ntchrveg    !<net change in root biomass after auto. resp. & allocation
+real,intent(in), dimension(ilg,icc)    :: rootdpth    !<99% soil rooting depth (m)
+real,intent(in), dimension(ilg,icc)    :: rootmass    !<root carbon mass for individual PFTs \f$kg C/m^2\f$
 
 !----- outputs
 
@@ -113,6 +115,10 @@ real,intent(out), dimension(ilg,iccp1)   :: ndep_amm       !<daily deposition in
 real,intent(out), dimension(ilg,iccp1)   :: ndep_nit       !<daily deposition influx into the Nitrate pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
 real,intent(out), dimension(ilg,icc)     :: ndemandveg     !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: ndemand        !<grid avg. nitrogen demand (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_p   !<passive nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_p      !<grid avg. passive nitrogen uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_a   !<active nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_a      !<grid avg. active nitrogen uptake (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg,icc)     :: nuptakeveg     !<nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nuptake        !<grid avg. nitrogen uptake (\f$g N/m^2 day\f$)
 real,intent(inout), dimension(ilg,iccp1) :: nh4_mass       !<ammonium mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -278,8 +284,9 @@ do 120 i = il1, il2
 
 
 !--- Nitrogen Uptake by plant
-     call uptake(il1, il2, spinfast, sort, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC, ntchlveg, ntchsveg, &
-                 ntchrveg, nh4_mass, no3_mass, nrootmass, ndemandveg, ndemand, nuptakeveg, nuptake)
+     call uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC, ntchlveg, &
+                 ntchsveg, ntchrveg, rootmass, nh4_mass, no3_mass, nrootmass, ndemandveg, ndemand, nuptakeveg_p,    &
+                 nuptake_p, nuptakeveg_a, nuptake_a, nuptakeveg, nuptake)
 
 !--- Nitrification
      call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC, fcancmx, delzw, sort, &

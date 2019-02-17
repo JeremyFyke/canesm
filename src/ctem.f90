@@ -91,7 +91,8 @@
      &                    nstemmass_ns,   nstemmass_s,    nrootmass,      &
      &                    nrootmass_ns,   nrootmass_s,    nlitrmass,      &
      &                    soilnmas,       ndemand,        ndemandveg,     &
-     &                    nuptake,        nuptakeveg)
+     &                    nuptake_p,      nuptakeveg_p,   nuptake_a,      &
+     &                    nuptakeveg_a,   nuptake,        nuptakeveg)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -482,6 +483,10 @@ real,dimension(ilg,iccp1),intent(out)  :: ndep_amm       !<daily deposition infl
 real,dimension(ilg,iccp1),intent(out)  :: ndep_nit       !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,icc),intent(out)    :: ndemandveg     !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: ndemand        !<grid avg. nitrogen demand (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(out)    :: nuptakeveg_p   !<passive nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nuptake_p      !<grid avg. passive nitrogen uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(out)    :: nuptakeveg_a   !<active nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(out)        :: nuptake_a      !<grid avg. active nitrogen uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(out)    :: nuptakeveg     !<nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: nuptake        !<grid avg. nitrogen uptake (\f$g N/m^2 day\f$)
 
@@ -2205,15 +2210,15 @@ if (Ncycle_on) then
                     tbar,          isand,        iday,            iyear,          radj,        daylngth,     lfstatus,       &
                     THFC,          THLW,         fcancmx,         delzw,          sort,        deltat,       ipeatland,      &
                     ROFB,          CFLUX_GA,     USTARBS_GA,      QFC,            rootdpth,    soilPH,       nfertil,        &
-                    ndeposit,      ntchlveg,     ntchsveg,        ntchrveg,       ngleafmas,   ngleafmas_g,  ngleafmas_ns,   &
-                    ngleafmas_s,   nbleafmas,    nbleafmas_g,     nstemmass,      nstemmass_g, nstemmass_ns, nstemmass_s,    &
-                    nrootmass,     nrootmass_g,  nrootmass_ns,    nrootmass_s,    nlitrmass,   nlitrmass_g,  soilnmas,       &
-                    soilnmas_g,    bnf,          bnf_anthrop,     bnf_natural,    bnfveg,      nh4_mass,     nh4_mass_g,     &
-                    no3_mass,      no3_mass_g,   nvol,            nvolveg,        nleach,      nleachveg,    nitrif,         &
-                    nitrifveg,     no_nit,       no_nitveg,       no_denit,       no_denitveg, no_nitdenit,  no_nitdenitveg, &
-                    n2o_nit,       n2o_nitveg,   n2o_denit,       n2o_denitveg,   n2o_nitdenit,n2o_nitdenitveg,n2_denit,     &
-                    n2_denitveg,  appl_fert,     ndep_amm,        ndep_nit,       ndemand,     ndemandveg,   nuptake,        &
-                    nuptakeveg)
+                    ndeposit,      ntchlveg,     ntchsveg,        ntchrveg,       rootmass,    nol2pfts,     ngleafmas,      &
+                    ngleafmas_g,   ngleafmas_ns, ngleafmas_s,     nbleafmas,      nbleafmas_g, nstemmass,    nstemmass_g,    &
+                    nstemmass_ns,  nstemmass_s,  nrootmass,       nrootmass_g,    nrootmass_ns,nrootmass_s,  nlitrmass,      &
+                    nlitrmass_g,   soilnmas,     soilnmas_g,      bnf,            bnf_anthrop, bnf_natural,  bnfveg,         &
+                    nh4_mass,      nh4_mass_g,   no3_mass,        no3_mass_g,     nvol,        nvolveg,      nleach,         &
+                    nleachveg,     nitrif,       nitrifveg,      no_nit,          no_nitveg,   no_denit,     no_denitveg,    &
+                    no_nitdenit,   no_nitdenitveg,n2o_nit,       n2o_nitveg,      n2o_denit,   n2o_denitveg, n2o_nitdenit,   &
+                    n2o_nitdenitveg,n2_denit,    n2_denitveg,    appl_fert,       ndep_amm,    ndep_nit,     ndemand,        &
+                    ndemandveg,    nuptakeveg_p, nuptake_p,      nuptakeveg_a,    nuptake_a,   nuptake,      nuptakeveg)
 
 endif
 

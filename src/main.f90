@@ -1090,6 +1090,10 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:,:) :: ndemandvegrow
         real, pointer, dimension(:,:)   :: ndemandrow
+        real, pointer, dimension(:,:,:) :: nuptake_pvegrow
+        real, pointer, dimension(:,:)   :: nuptake_prow
+        real, pointer, dimension(:,:,:) :: nuptake_avegrow
+        real, pointer, dimension(:,:)   :: nuptake_arow
         real, pointer, dimension(:,:,:) :: nuptakevegrow
         real, pointer, dimension(:,:)   :: nuptakerow
 
@@ -1323,6 +1327,10 @@ contains
         real, pointer, dimension(:,:) :: ndep_nitgat
         real, pointer, dimension(:,:) :: ndemandveggat
         real, pointer, dimension(:)   :: ndemandgat
+        real, pointer, dimension(:,:) :: nuptake_pveggat
+        real, pointer, dimension(:)   :: nuptake_pgat
+        real, pointer, dimension(:,:) :: nuptake_aveggat
+        real, pointer, dimension(:)   :: nuptake_agat
         real, pointer, dimension(:,:) :: nuptakeveggat
         real, pointer, dimension(:)   :: nuptakegat
         real, pointer, dimension(:)   :: tcurm
@@ -2286,6 +2294,10 @@ contains
         ndep_nitrow       => vrot%ndep_nit
         ndemandrow        => vrot%ndemand
         ndemandvegrow     => vrot%ndemandveg
+        nuptake_prow      => vrot%nuptake_p
+        nuptake_pvegrow   => vrot%nuptake_pveg
+        nuptake_arow      => vrot%nuptake_a
+        nuptake_avegrow   => vrot%nuptake_aveg
         nuptakerow        => vrot%nuptake
         nuptakevegrow     => vrot%nuptakeveg
 
@@ -2575,6 +2587,10 @@ contains
         ndep_nitgat       => vgat%ndep_nit
         ndemandgat        => vgat%ndemand
         ndemandveggat     => vgat%ndemandveg
+        nuptake_pgat      => vgat%nuptake_p
+        nuptake_pveggat   => vgat%nuptake_pveg
+        nuptake_agat      => vgat%nuptake_a
+        nuptake_aveggat   => vgat%nuptake_aveg
         nuptakegat        => vgat%nuptake
         nuptakeveggat     => vgat%nuptakeveg
 
@@ -3010,7 +3026,8 @@ contains
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
                     nrootmassgat_s, nlitrmassgat, soilnmasgat, ndemandgat,   &
-                    ndemandveggat,  nuptakegat,   nuptakeveggat,             &
+                    ndemandveggat,  nuptake_pgat, nuptake_pveggat,           &
+                    nuptake_agat, nuptake_aveggat, nuptakegat, nuptakeveggat,&
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3075,7 +3092,8 @@ contains
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
                     nlitrmassrow, soilnmasrow, ndemandrow, ndemandvegrow,    &
-                    nuptakerow, nuptakevegrow)
+                    nuptake_prow, nuptake_pvegrow, nuptake_arow,             &
+                    nuptake_avegrow, nuptakerow, nuptakevegrow)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3316,7 +3334,8 @@ contains
                         &       nstemmassgat_ns,  nstemmassgat_s,    nrootmassgat,      &
                         &       nrootmassgat_ns,  nrootmassgat_s,    nlitrmassgat,      &
                         &       soilnmasgat,      ndemandgat,        ndemandveggat,     &
-                        &       nuptakegat,       nuptakeveggat)
+                        &       nuptake_pgat,     nuptake_pveggat,   nuptake_agat,      &
+                        &       nuptake_aveggat,  nuptakegat,        nuptakeveggat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3508,7 +3527,8 @@ contains
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
                 &       soilnmasrow,       ndemandrow,       ndemandvegrow,    &
-                &       nuptakerow,        nuptakevegrow,                      &
+                &       nuptake_prow,      nuptake_pvegrow,  nuptake_arow,     &
+                &       nuptake_avegrow,   nuptakerow,       nuptakevegrow,    &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3578,8 +3598,9 @@ contains
                 &       nbleafmasgat,      nstemmassgat,   nstemmassgat_ns,    &
                 &       nstemmassgat_s,    nrootmassgat,   nrootmassgat_ns,    &
                 &       nrootmassgat_s,    nlitrmassgat,   soilnmasgat,        &
-                &       ndemandgat,        ndemandveggat,  nuptakegat,         &
-                &       nuptakeveggat)
+                &       ndemandgat,        ndemandveggat,  nuptake_pgat,       &
+                &       nuptake_pveggat,   nuptake_agat,   nuptake_aveggat,    &
+                &       nuptakegat,        nuptakeveggat)
 
             if(ncount.eq.nday) then
 

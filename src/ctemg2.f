@@ -65,7 +65,8 @@
      +      nbleafmasgat, nstemmassgat, nstemmassgat_ns,
      +      nstemmassgat_s, nrootmassgat, nrootmassgat_ns,
      +      nrootmassgat_s, nlitrmassgat, soilnmasgat,
-     +      ndemandgat, ndemandveggat, nuptakegat, nuptakeveggat,
+     +      ndemandgat, ndemandveggat, nuptake_pgat, nuptake_pveggat,
+     +      nuptake_agat, nuptake_aveggat, nuptakegat, nuptakeveggat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -129,8 +130,9 @@ c
      +      ngleafmasrow, ngleafmasnsrow, ngleafmassrow,
      +      nbleafmasrow, nstemmassrow,   nstemmassnsrow, nstemmasssrow,
      +      nrootmassrow, nrootmassnsrow, nrootmasssrow,  nlitrmassrow,
-     +      soilnmasrow, ndemandrow, ndemandvegrow, nuptakerow,
-     +      nuptakevegrow)
+     +      soilnmasrow, ndemandrow, ndemandvegrow, nuptake_prow,
+     +      nuptake_pvegrow, nuptake_arow, nuptake_avegrow,
+     +      nuptakerow, nuptakevegrow)
 
 
 c     Jan 14 2019    Bring in N cycle vars
@@ -419,7 +421,9 @@ c--- Nitrogen related variables
      +     nrootmassgat(ilg,icc),   nrootmassgat_ns(ilg,icc),
      +     nrootmassgat_s(ilg,icc), nlitrmassgat(ilg,iccp1),
      +     soilnmasgat(ilg,iccp1), ndemandgat(ilg),
-     +     ndemandveggat(ilg,icc), nuptakegat(ilg),
+     +     ndemandveggat(ilg,icc), nuptake_pgat(ilg),
+     +     nuptake_pveggat(ilg,icc), nuptake_agat(ilg),
+     +     nuptake_aveggat(ilg,icc), nuptakegat(ilg),
      +     nuptakeveggat(ilg,icc),
      3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
@@ -445,7 +449,9 @@ c--- Nitrogen related variables
      +     nrootmassrow(nlat,nmos,icc), nrootmassnsrow(nlat,nmos,icc),
      +     nrootmasssrow(nlat,nmos,icc), nlitrmassrow(nlat,nmos,iccp1),
      +     soilnmasrow(nlat,nmos,iccp1), ndemandrow(nlat,nmos),
-     +     ndemandvegrow(nlat,nmos,icc), nuptakerow(nlat,nmos),
+     +     ndemandvegrow(nlat,nmos,icc), nuptake_prow(nlat,nmos),
+     +     nuptake_pvegrow(nlat,nmos,icc), nuptake_arow(nlat,nmos),
+     +     nuptake_avegrow(nlat,nmos,icc), nuptakerow(nlat,nmos),
      +     nuptakevegrow(nlat,nmos,icc)
 
 
@@ -508,6 +514,8 @@ c----------------------------------------------------------------------
           nvolgat(k)        = nvolrow(ilmos(k),jlmos(k))
           nleachgat(k)      = nleachrow(ilmos(k),jlmos(k))
           ndemandgat(k)     = ndemandrow(ilmos(k),jlmos(k))
+          nuptake_pgat(k)   = nuptake_prow(ilmos(k),jlmos(k))
+          nuptake_agat(k)   = nuptake_arow(ilmos(k),jlmos(k))
           nuptakegat(k)     = nuptakerow(ilmos(k),jlmos(k))
 
           do n = 1,8
@@ -627,6 +635,8 @@ c
           nrootmassgat_ns(k,l)  = nrootmassnsrow(ilmos(k),jlmos(k),l)
           nrootmassgat_s(k,l)   = nrootmasssrow(ilmos(k),jlmos(k),l)
           ndemandveggat(k,l)    = ndemandvegrow(ilmos(k),jlmos(k),l)
+          nuptake_pveggat(k,l)  = nuptake_pvegrow(ilmos(k),jlmos(k),l)
+          nuptake_aveggat(k,l)  = nuptake_avegrow(ilmos(k),jlmos(k),l)  
           nuptakeveggat(k,l)    = nuptakevegrow(ilmos(k),jlmos(k),l)
 
 c         fire emission variables

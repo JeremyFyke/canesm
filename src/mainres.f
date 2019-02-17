@@ -41,7 +41,7 @@
 !!\f]
 !!
 
-      subroutine mainres (fcan,      fct,     stemmass,   rootmass, 
+      subroutine mainres (fcan,      fct,     stemmass,   rootmass,
      1                    il1,       il2,     leapnow,    tcan,
      2                    tbar,      rmatctem,
      3                    sort,      nol2pfts,            isand,
@@ -60,7 +60,7 @@ c     change history:
 c     J. Melton 17  Jan 2014 - Moved parameters to global file (ctem_params.f90)
 c
 c     J. Melton 22  Jul 2013 - Add in module for parameters
-C     
+C
 c     J. Melton 20 sep 2012 - made it so does not do calcs for pfts with
 c                             fcan = 0.
 c     J. Melton 23 aug 2012 - change sand to isand, converting sand to
@@ -69,16 +69,16 @@ c                             to bedrock in classb. isand is now passed
 c                             in.
 c
 c
-c     inputs 
+c     inputs
 c
 c     icc       - no. of ctem pfts (currently 9)
 c     ignd      - no. of soil layers
 c     ilg       - no. of grid cells in latitude circle
 c     ican      - number of class pfts, currently 4
 c
-      use ctem_params,        only : icc, ilg, ignd, ican, kk, zero, 
-     1                               bsrtstem, bsrtroot, minlvfr
-
+      use ctem_params, only : icc, ilg, ignd, ican, kk, zero,
+     1                        bsrtstem, bsrtroot, minlvfr
+      
       implicit none
 c
       integer il1 !<il1=1
@@ -135,8 +135,8 @@ c
           rmrveg(i,j) = 0.0          ! root maintenance respiration
           livstmfr(i,j)= 0.0         ! live stem fraction
           livrotfr(i,j)= 0.0         ! live root fraction
-110     continue 
-100   continue 
+110     continue
+100   continue
 !>
 !>initialization ends
 !!
@@ -154,22 +154,22 @@ c
         do 125 m = k1, k2
          do 130 i = il1, il2
           if(j.le.2)then     ! trees
-            livstmfr(i,m) = exp(-0.2835*stemmass(i,m))  !following century model              
+            livstmfr(i,m) = exp(-0.2835*stemmass(i,m))  !following century model
             livstmfr(i,m) = max(minlvfr,min(livstmfr(i,m),1.0))
-            livrotfr(i,m) = exp(-0.2835*rootmass(i,m))               
+            livrotfr(i,m) = exp(-0.2835*rootmass(i,m))
             livrotfr(i,m) = max(minlvfr,min(livrotfr(i,m),1.0))
           else                 ! crop and grass are all live
             livstmfr(i,m) = 1.0
             livrotfr(i,m) = 1.0
           endif
-130     continue 
-125    continue 
-120   continue 
+130     continue
+125    continue
+120   continue
 !>
-!>fraction of roots for each vegetation type, for each soil layer, 
-!!in each grid cell is given by rmatctem (grid cell, veg type, soil layer) 
-!!which bio2str subroutine calculates. rmatctem can thus be used 
-!!to find average root temperature for each plant functional type 
+!>fraction of roots for each vegetation type, for each soil layer,
+!!in each grid cell is given by rmatctem (grid cell, veg type, soil layer)
+!!which bio2str subroutine calculates. rmatctem can thus be used
+!!to find average root temperature for each plant functional type
 !!
       ! Initial code for > 3 soil layers. YW April 14, 2015
       ! Removed code for <= 3 soil layers (superfluous) and added division by sum
@@ -201,7 +201,7 @@ c
 !>when finding temperature dependent q10, use temperature which
 !>is close to average of actual temperature and the temperature at which base rate is specified
             tempq10s(i)=(15.0+273.16+tcan(i))/1.9
-            q10 = 3.22 - 0.046*(tempq10s(i)-273.16)       
+            q10 = 3.22 - 0.046*(tempq10s(i)-273.16)
             q10 = min(4.0, max(1.5, q10))
           endif
 c
@@ -212,48 +212,47 @@ c
 !>
 !!This q10 value is then used with the base rate of respiration
 !!(commonly taken at some reference temperature (15 deg c), see Tjoelker et
-!!al. 2009 New Phytologist or Atkin et al. 2000 New Phyto for 
-!!an example.). Long-term acclimation to temperature could be occuring 
+!!al. 2009 New Phytologist or Atkin et al. 2000 New Phyto for
+!!an example.). Long-term acclimation to temperature could be occuring
 !!see King et al. 2006 Nature SOM for a possible approach. JM.
 !!
           if (leapnow) then
             rmsveg(i,j)=stemmass(i,j)* livstmfr(i,j)* q10func*
      &       (bsrtstem(sort(j))/366.0)
-          else 
+          else
             rmsveg(i,j)=stemmass(i,j)* livstmfr(i,j)* q10func*
      &       (bsrtstem(sort(j))/365.0)
-          endif 
+          endif
 !>
 !>convert kg c/m2.day -> u mol co2/m2.sec
           rmsveg(i,j)= rmsveg(i,j) * 963.62
 !>
 !>root respiration
-!>   
+!>
           if (.not.consq10) then
             tempq10r(i,j)=(15.0+273.16+roottemp(i,j))/1.9
-            q10 = 3.22 - 0.046*(tempq10r(i,j)-273.16)       
+            q10 = 3.22 - 0.046*(tempq10r(i,j)-273.16)
             q10 = min(4.0, max(1.5, q10))
           endif
 c
           q10func = q10**(0.1*(roottemp(i,j)-288.16))
-          if (leapnow) then 
+          if (leapnow) then
             rmrveg(i,j)=rootmass(i,j)* livrotfr(i,j)* q10func*
      &       (bsrtroot(sort(j))/366.0)
-          else 
+          else
             rmrveg(i,j)=rootmass(i,j)* livrotfr(i,j)* q10func*
      &        (bsrtroot(sort(j))/365.0)
-          endif 
+          endif
 c
 !>convert kg c/m2.day -> u mol co2/m2.sec
-          rmrveg(i,j)= rmrveg(i,j) * 963.62 
+          rmrveg(i,j)= rmrveg(i,j) * 963.62
 c
-         endif !fcan check.   
-210     continue 
-200   continue 
-c     
+         endif !fcan check.
+210     continue
+200   continue
+c
       return
 
 !>\file
 
       end
-

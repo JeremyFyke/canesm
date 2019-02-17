@@ -2030,6 +2030,10 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:)   :: ndemandrow
         real, pointer, dimension(:,:,:) :: ndemandvegrow
+        real, pointer, dimension(:,:)   :: nuptake_prow
+        real, pointer, dimension(:,:,:) :: nuptake_pvegrow
+        real, pointer, dimension(:,:)   :: nuptake_arow
+        real, pointer, dimension(:,:,:) :: nuptake_avegrow
         real, pointer, dimension(:,:)   :: nuptakerow
         real, pointer, dimension(:,:,:) :: nuptakevegrow
 
@@ -2135,6 +2139,8 @@ contains
         real, allocatable, dimension(:)   :: ndep_amm_g    !<
         real, allocatable, dimension(:)   :: ndep_nit_g    !<
         real, allocatable, dimension(:)   :: ndemand_g     !<
+        real, allocatable, dimension(:)   :: nuptake_p_g   !<
+        real, allocatable, dimension(:)   :: nuptake_a_g   !<
         real, allocatable, dimension(:)   :: nuptake_g     !<
         real, allocatable, dimension(:,:) :: leaflitr_t !<
         real, allocatable, dimension(:,:) :: tltrleaf_t !<
@@ -2206,6 +2212,8 @@ contains
         real, allocatable, dimension(:,:) :: ndep_amm_t       !<
         real, allocatable, dimension(:,:) :: ndep_nit_t       !<
         real, allocatable, dimension(:,:) :: ndemand_t        !<
+        real, allocatable, dimension(:,:) :: nuptake_p_t      !<
+        real, allocatable, dimension(:,:) :: nuptake_a_t      !<
         real, allocatable, dimension(:,:) :: nuptake_t        !<
 
         integer :: i,m,j,nt,k
@@ -2376,6 +2384,10 @@ contains
         ndep_nitrow       => vrot%ndep_nit
         ndemandrow        => vrot%ndemand
         ndemandvegrow     => vrot%ndemandveg
+        nuptake_prow      => vrot%nuptake_p
+        nuptake_pvegrow   => vrot%nuptake_pveg
+        nuptake_arow      => vrot%nuptake_a
+        nuptake_avegrow   => vrot%nuptake_aveg
         nuptakerow        => vrot%nuptake
         nuptakevegrow     => vrot%nuptakeveg
 
@@ -2404,7 +2416,7 @@ contains
                  ngleafmas_ns_g (nltest), ngleafmas_s_g (nltest), nbleafmas_g (nltest), nstemmass_g (nltest),         &
                  nstemmass_ns_g (nltest), nstemmass_s_g (nltest), nrootmass_g (nltest), nrootmass_ns_g (nltest),      &
                  nrootmass_s_g (nltest),  nlitrmass_g (nltest), soilnmas_g (nltest), ndemand_g(nltest),               &
-                 nuptake_g(nltest))
+                 nuptake_p_g(nltest), nuptake_a_g(nltest), nuptake_g(nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
@@ -2424,7 +2436,8 @@ contains
                  ndep_nit_t(nltest,nmtest),ngleafmas_t(nltest,nmtest),ngleafmas_ns_t(nltest,nmtest),ngleafmas_s_t(nltest,nmtest), &
                  nbleafmas_t(nltest,nmtest),nstemmass_t(nltest,nmtest),nstemmass_ns_t(nltest,nmtest),nstemmass_s_t(nltest,nmtest),&
                  nrootmass_t(nltest,nmtest),nrootmass_ns_t(nltest,nmtest), nrootmass_s_t(nltest,nmtest),soilnmas_t(nltest,nmtest),&
-                 nlitrmass_t (nltest,nmtest), ndemand_t(nltest,nmtest), nuptake_t(nltest,nmtest))
+                 nlitrmass_t (nltest,nmtest), ndemand_t(nltest,nmtest), nuptake_p_t(nltest,nmtest), nuptake_a_t(nltest,nmtest),   &
+                 nuptake_t(nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2467,7 +2480,8 @@ contains
             nbleafmas_g(:)   = 0.0 ; nstemmass_g(:)   = 0.0 ; nstemmass_ns_g(:) = 0.0
             nstemmass_s_g(:) = 0.0 ; nrootmass_g(:)   = 0.0 ; nrootmass_ns_g(:) = 0.0
             nrootmass_s_g(:) = 0.0 ; nlitrmass_g(:)   = 0.0 ; soilnmas_g(:)     = 0.0
-            ndemand_g(:)     = 0.0 ; nuptake_g(:)     = 0.0
+            ndemand_g(:)     = 0.0 ; nuptake_p_g(:)   = 0.0 ; nuptake_a_g(:)    = 0.0
+            nuptake_g(:)     = 0.0
 
 
         !>Then some unit conversions:
@@ -2607,6 +2621,8 @@ contains
                 nvol_t(i,m)        = nvolrow(i,m)
                 nleach_t(i,m)      = nleachrow(i,m)
                 ndemand_t(i,m)     = ndemandrow(i,m)
+                nuptake_p_t(i,m)   = nuptake_prow(i,m)
+                nuptake_a_t(i,m)   = nuptake_arow(i,m)
                 nuptake_t(i,m)     = nuptakerow(i,m)
 
                 !>Do the bare ground also:
@@ -2729,6 +2745,8 @@ contains
                     ndep_amm_g(i)     = ndep_amm_g(i)     + ndep_amm_t(i,m)    *FAREROT(i,m)
                     ndep_nit_g(i)     = ndep_nit_g(i)     + ndep_nit_t(i,m)    *FAREROT(i,m)
                     ndemand_g(i)      = ndemand_g(i)      + ndemand_t(i,m)     *FAREROT(i,m)
+                    nuptake_p_g(i)    = nuptake_p_g(i)    + nuptake_p_t(i,m)   *FAREROT(i,m)
+                    nuptake_a_g(i)    = nuptake_a_g(i)    + nuptake_a_t(i,m)   *FAREROT(i,m)
                     nuptake_g(i)      = nuptake_g(i)      + nuptake_t(i,m)     *FAREROT(i,m)
                 endif
 
@@ -2812,6 +2830,8 @@ contains
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_d_g' ,timeStamp,'ndep_amm', [ndep_amm_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_d_g' ,timeStamp,'ndep_nit', [ndep_nit_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_d_g' ,timeStamp,'ndemand', [ndemand_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_d_g' ,timeStamp,'nuptake_p', [nuptake_p_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_d_g' ,timeStamp,'nuptake_a', [nuptake_a_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_d_g' ,timeStamp,'nuptake', [nuptake_g(i)])
         endif
 
@@ -2866,6 +2886,8 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_d',timeStamp,'ndep_amm',[ndep_ammrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_d',timeStamp,'ndep_nit',[ndep_nitrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_d',timeStamp,'ndemand',[ndemandvegrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_d',timeStamp,'nuptake_p',[nuptake_pvegrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_d',timeStamp,'nuptake_a',[nuptake_avegrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_d',timeStamp,'nuptake',[nuptakevegrow(i,m,:)])
                 endif
             endif
@@ -2922,6 +2944,8 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_d_t',timeStamp,'ndep_amm',[ndep_amm_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_d_t',timeStamp,'ndep_nit',[ndep_nit_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_d_t',timeStamp,'ndemand',[ndemand_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_d_t',timeStamp,'nuptake_p',[nuptake_p_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_d_t',timeStamp,'nuptake_a',[nuptake_a_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_d_t',timeStamp,'nuptake',[nuptake_t(i,:)])
                 endif
             endif
@@ -2941,7 +2965,7 @@ contains
                    no_denit_g, no_nitdenit_g, n2o_nit_g, n2o_denit_g, n2o_nitdenit_g, n2_denit_g, nvol_g, nleach_g,       &
                    appl_fert_g, ndep_amm_g, ndep_nit_g, ngleafmas_g , ngleafmas_ns_g, ngleafmas_s_g, nbleafmas_g,         &
                    nstemmass_g, nstemmass_ns_g, nstemmass_s_g, nrootmass_g, nrootmass_ns_g, nrootmass_s_g, nlitrmass_g,   &
-                   soilnmas_g, ndemand_g, nuptake_g)
+                   soilnmas_g, ndemand_g, nuptake_p_g, nuptake_a_g, nuptake_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
@@ -2952,7 +2976,8 @@ contains
                    no_nit_t, no_denit_t, no_nitdenit_t, n2o_nit_t, n2o_denit_t, n2o_nitdenit_t, n2_denit_t,       &
                    nvol_t, nleach_t, appl_fert_t, ndep_amm_t, ndep_nit_t, ngleafmas_t, ngleafmas_ns_t,            &
                    ngleafmas_s_t, nbleafmas_t , nstemmass_t, nstemmass_ns_t, nstemmass_s_t, nrootmass_t,          &
-                   nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t, ndemand_t, nuptake_t)
+                   nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t, ndemand_t, nuptake_p_t, nuptake_a_t,   &
+                   nuptake_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -3075,10 +3100,12 @@ contains
         real, pointer, dimension(:,:,:) :: n2_denit_mo
         real, pointer, dimension(:,:,:) :: nvol_mo
         real, pointer, dimension(:,:,:) :: nleach_mo
-	real, pointer, dimension(:,:,:) :: appl_fert_mo
+	      real, pointer, dimension(:,:,:) :: appl_fert_mo
         real, pointer, dimension(:,:,:) :: ndep_amm_mo
-	real, pointer, dimension(:,:,:) :: ndep_nit_mo
+	      real, pointer, dimension(:,:,:) :: ndep_nit_mo
         real, pointer, dimension(:,:,:) :: ndemand_mo
+        real, pointer, dimension(:,:,:) :: nuptake_p_mo
+        real, pointer, dimension(:,:,:) :: nuptake_a_mo
         real, pointer, dimension(:,:,:) :: nuptake_mo
         real, pointer, dimension(:,:) :: laimaxg_mo_t
         real, pointer, dimension(:,:) :: gleafmas_mo_t
@@ -3165,10 +3192,12 @@ contains
         real, pointer, dimension(:,:) :: n2_denit_mo_t
         real, pointer, dimension(:,:) :: nvol_mo_t
         real, pointer, dimension(:,:) :: nleach_mo_t
-	real, pointer, dimension(:,:) :: appl_fert_mo_t
-	real, pointer, dimension(:,:) :: ndep_amm_mo_t
-	real, pointer, dimension(:,:) :: ndep_nit_mo_t
+	      real, pointer, dimension(:,:) :: appl_fert_mo_t
+	      real, pointer, dimension(:,:) :: ndep_amm_mo_t
+	      real, pointer, dimension(:,:) :: ndep_nit_mo_t
         real, pointer, dimension(:,:) :: ndemand_mo_t
+        real, pointer, dimension(:,:) :: nuptake_p_mo_t
+        real, pointer, dimension(:,:) :: nuptake_a_mo_t
         real, pointer, dimension(:,:) :: nuptake_mo_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
@@ -3263,22 +3292,26 @@ contains
         real, pointer, dimension(:,:)   :: no_nitdenitrow
         real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitrow
-	real, pointer, dimension(:,:,:) :: n2o_nitvegrow
+	      real, pointer, dimension(:,:,:) :: n2o_nitvegrow
         real, pointer, dimension(:,:)   :: n2o_denitrow
-	real, pointer, dimension(:,:,:) :: n2o_denitvegrow
+	      real, pointer, dimension(:,:,:) :: n2o_denitvegrow
         real, pointer, dimension(:,:)   :: n2o_nitdenitrow
-	real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+	      real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
         real, pointer, dimension(:,:)   :: n2_denitrow
         real, pointer, dimension(:,:,:) :: n2_denitvegrow
         real, pointer, dimension(:,:)   :: nvolrow
         real, pointer, dimension(:,:,:) :: nvolvegrow
         real, pointer, dimension(:,:)   :: nleachrow
-	real, pointer, dimension(:,:,:) :: nleachvegrow
+	      real, pointer, dimension(:,:,:) :: nleachvegrow
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:)   :: ndemandrow
         real, pointer, dimension(:,:,:) :: ndemandvegrow
+        real, pointer, dimension(:,:)   :: nuptake_prow
+        real, pointer, dimension(:,:,:) :: nuptake_pvegrow
+        real, pointer, dimension(:,:)   :: nuptake_arow
+        real, pointer, dimension(:,:,:) :: nuptake_avegrow
         real, pointer, dimension(:,:)   :: nuptakerow
         real, pointer, dimension(:,:,:) :: nuptakevegrow
 
@@ -3366,10 +3399,12 @@ contains
         real, pointer, dimension(:) :: n2_denit_mo_g
         real, pointer, dimension(:) :: nvol_mo_g
         real, pointer, dimension(:) :: nleach_mo_g
-	real, pointer, dimension(:) :: appl_fert_mo_g
-	real, pointer, dimension(:) :: ndep_amm_mo_g
-	real, pointer, dimension(:) :: ndep_nit_mo_g
+	      real, pointer, dimension(:) :: appl_fert_mo_g
+	      real, pointer, dimension(:) :: ndep_amm_mo_g
+	      real, pointer, dimension(:) :: ndep_nit_mo_g
         real, pointer, dimension(:) :: ndemand_mo_g
+        real, pointer, dimension(:) :: nuptake_p_mo_g
+        real, pointer, dimension(:) :: nuptake_a_mo_g
         real, pointer, dimension(:) :: nuptake_mo_g
 
         ! local
@@ -3475,6 +3510,8 @@ contains
         ndep_amm_mo           => ctem_mo%ndep_amm_mo
         ndep_nit_mo           => ctem_mo%ndep_nit_mo
         ndemand_mo            => ctem_mo%ndemand_mo
+        nuptake_p_mo          => ctem_mo%nuptake_p_mo
+        nuptake_a_mo          => ctem_mo%nuptake_a_mo
         nuptake_mo            => ctem_mo%nuptake_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
@@ -3566,6 +3603,8 @@ contains
         ndep_amm_mo_t         =>ctem_tile_mo%ndep_amm_mo_t
         ndep_nit_mo_t         =>ctem_tile_mo%ndep_nit_mo_t
         ndemand_mo_t          =>ctem_tile_mo%ndemand_mo_t
+        nuptake_p_mo_t        =>ctem_tile_mo%nuptake_p_mo_t
+        nuptake_a_mo_t        =>ctem_tile_mo%nuptake_a_mo_t
         nuptake_mo_t          =>ctem_tile_mo%nuptake_mo_t
 
         gppvegrow         => vrot%gppveg
@@ -3659,22 +3698,26 @@ contains
         no_nitdenitrow    => vrot%no_nitdenit
         no_nitdenitvegrow => vrot%no_nitdenitveg
         n2o_nitrow        => vrot%n2o_nit
-	n2o_nitvegrow     => vrot%n2o_nitveg
+	      n2o_nitvegrow     => vrot%n2o_nitveg
         n2o_denitrow      => vrot%n2o_denit
-	n2o_denitvegrow   => vrot%n2o_denitveg
+	      n2o_denitvegrow   => vrot%n2o_denitveg
         n2o_nitdenitrow   => vrot%n2o_nitdenit
-	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+	      n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
         n2_denitrow       => vrot%n2_denit
         n2_denitvegrow    => vrot%n2_denitveg
         nvolrow           => vrot%nvol
         nvolvegrow        => vrot%nvolveg
         nleachrow         => vrot%nleach
-	nleachvegrow      => vrot%nleachveg
+	      nleachvegrow      => vrot%nleachveg
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
         ndemandrow        => vrot%ndemand
         ndemandvegrow     => vrot%ndemandveg
+        nuptake_prow      => vrot%nuptake_p
+        nuptake_pvegrow   => vrot%nuptake_pveg
+        nuptake_arow      => vrot%nuptake_a
+        nuptake_avegrow   => vrot%nuptake_aveg
         nuptakerow        => vrot%nuptake
         nuptakevegrow     => vrot%nuptakeveg
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
@@ -3766,6 +3809,8 @@ contains
         ndep_amm_mo_g       =>ctem_grd_mo%ndep_amm_mo_g
         ndep_nit_mo_g       =>ctem_grd_mo%ndep_nit_mo_g
         ndemand_mo_g        =>ctem_grd_mo%ndemand_mo_g
+        nuptake_p_mo_g      =>ctem_grd_mo%nuptake_p_mo_g
+        nuptake_a_mo_g      =>ctem_grd_mo%nuptake_a_mo_g
         nuptake_mo_g        =>ctem_grd_mo%nuptake_mo_g
         !> ------------
 
@@ -3828,6 +3873,8 @@ contains
                 ndep_amm_mo(i,m,j)     = ndep_amm_mo(i,m,j)    + ndep_ammrow(i,m,j)
                 ndep_nit_mo(i,m,j)     = ndep_nit_mo(i,m,j)    + ndep_nitrow(i,m,j)
                 ndemand_mo(i,m,j)      = ndemand_mo(i,m,j)     + ndemandvegrow(i,m,j)
+                nuptake_p_mo(i,m,j)    = nuptake_p_mo(i,m,j)   + nuptake_pvegrow(i,m,j)
+                nuptake_a_mo(i,m,j)    = nuptake_a_mo(i,m,j)   + nuptake_avegrow(i,m,j)
                 nuptake_mo(i,m,j)      = nuptake_mo(i,m,j)     + nuptakevegrow(i,m,j)
             end do !j
 
@@ -4073,6 +4120,8 @@ contains
                         ndep_amm_mo_t(i,m)     = ndep_amm_mo_t(i,m)    + ndep_amm_mo(i,m,j)     *fcancmxrow(i,m,j)
                         ndep_nit_mo_t(i,m)     = ndep_nit_mo_t(i,m)    + ndep_nit_mo(i,m,j)     *fcancmxrow(i,m,j)
                         ndemand_mo_t(i,m)      = ndemand_mo_t(i,m)     + ndemand_mo(i,m,j)      *fcancmxrow(i,m,j)
+                        nuptake_p_mo_t(i,m)    = nuptake_p_mo_t(i,m)   + nuptake_p_mo(i,m,j)    *fcancmxrow(i,m,j)
+                        nuptake_a_mo_t(i,m)    = nuptake_a_mo_t(i,m)   + nuptake_a_mo(i,m,j)    *fcancmxrow(i,m,j)
                         nuptake_mo_t(i,m)      = nuptake_mo_t(i,m)     + nuptake_mo(i,m,j)      *fcancmxrow(i,m,j)
                         barefrac               = barefrac- fcancmxrow(i,m,j)
 
@@ -4159,6 +4208,8 @@ contains
                     ndep_amm_mo_g(i)     = ndep_amm_mo_g(i)    + ndep_amm_mo_t(i,m)    *FAREROT(i,m)
                     ndep_nit_mo_g(i)     = ndep_nit_mo_g(i)    + ndep_nit_mo_t(i,m)    *FAREROT(i,m)
                     ndemand_mo_g(i)      = ndemand_mo_g(i)     + ndemand_mo_t(i,m)     *FAREROT(i,m)
+                    nuptake_p_mo_g(i)    = nuptake_p_mo_g(i)   + nuptake_p_mo_t(i,m)   *FAREROT(i,m)
+                    nuptake_a_mo_g(i)    = nuptake_a_mo_g(i)   + nuptake_a_mo_t(i,m)   *FAREROT(i,m)
                     nuptake_mo_g(i)      = nuptake_mo_g(i)     + nuptake_mo_t(i,m)     *FAREROT(i,m)
 
     900             continue
@@ -4237,6 +4288,8 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_mo_g',timeStamp,'ndep_amm',[ndep_amm_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_mo_g',timeStamp,'ndep_nit',[ndep_nit_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_mo_g',timeStamp,'ndemand',[ndemand_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_mo_g',timeStamp,'nuptake_p',[nuptake_p_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_mo_g',timeStamp,'nuptake_a',[nuptake_a_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_mo_g',timeStamp,'nuptake',[nuptake_mo_g(i)])
                 endif
 
@@ -4335,6 +4388,8 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_mo',timeStamp,'ndep_amm',[ndep_amm_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_mo',timeStamp,'ndep_nit',[ndep_nit_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_mo',timeStamp,'ndemand',[ndemand_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_mo',timeStamp,'nuptake_p',[nuptake_p_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_mo',timeStamp,'nuptake_a',[nuptake_a_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_mo',timeStamp,'nuptake',[nuptake_mo(i,m,:)])
 
                         endif
@@ -4423,6 +4478,8 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_mo_t',timeStamp,'ndep_amm',[ndep_amm_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_mo_t',timeStamp,'ndep_nit',[ndep_nit_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_mo_t',timeStamp,'ndemand',[ndemand_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_mo_t',timeStamp,'nuptake_p',[nuptake_p_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_mo_t',timeStamp,'nuptake_a',[nuptake_a_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_mo_t',timeStamp,'nuptake',[nuptake_mo_t(i,:)])
                         endif
 
@@ -4560,7 +4617,7 @@ contains
         real, pointer, dimension(:,:,:) :: no_nitdenit_yr
         real, pointer, dimension(:,:,:) :: n2o_nit_yr
         real, pointer, dimension(:,:,:) :: n2o_denit_yr
-	real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
+	      real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
         real, pointer, dimension(:,:,:) :: n2_denit_yr
         real, pointer, dimension(:,:,:) :: nvol_yr
         real, pointer, dimension(:,:,:) :: nleach_yr
@@ -4568,6 +4625,8 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_amm_yr
         real, pointer, dimension(:,:,:) :: ndep_nit_yr
         real, pointer, dimension(:,:,:) :: ndemand_yr
+        real, pointer, dimension(:,:,:) :: nuptake_p_yr
+        real, pointer, dimension(:,:,:) :: nuptake_a_yr
         real, pointer, dimension(:,:,:) :: nuptake_yr
         real, pointer, dimension(:,:) :: laimaxg_yr_t
         real, pointer, dimension(:,:) :: gleafmas_yr_t
@@ -4657,6 +4716,8 @@ contains
         real, pointer, dimension(:,:) :: ndep_amm_yr_t
         real, pointer, dimension(:,:) :: ndep_nit_yr_t
         real, pointer, dimension(:,:) :: ndemand_yr_t
+        real, pointer, dimension(:,:) :: nuptake_p_yr_t
+        real, pointer, dimension(:,:) :: nuptake_a_yr_t
         real, pointer, dimension(:,:) :: nuptake_yr_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
@@ -4765,9 +4826,13 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:)   :: ndemandrow
-	real, pointer, dimension(:,:,:) :: ndemandvegrow
+	      real, pointer, dimension(:,:,:) :: ndemandvegrow
+        real, pointer, dimension(:,:)   :: nuptake_prow
+	      real, pointer, dimension(:,:,:) :: nuptake_pvegrow
+        real, pointer, dimension(:,:)   :: nuptake_arow
+	      real, pointer, dimension(:,:,:) :: nuptake_avegrow
         real, pointer, dimension(:,:)   :: nuptakerow
-	real, pointer, dimension(:,:,:) :: nuptakevegrow
+	      real, pointer, dimension(:,:,:) :: nuptakevegrow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -4856,6 +4921,8 @@ contains
         real, pointer, dimension(:) :: ndep_amm_yr_g
         real, pointer, dimension(:) :: ndep_nit_yr_g
         real, pointer, dimension(:) :: ndemand_yr_g
+        real, pointer, dimension(:) :: nuptake_p_yr_g
+        real, pointer, dimension(:) :: nuptake_a_yr_g
         real, pointer, dimension(:) :: nuptake_yr_g
 
         ! local
@@ -4957,6 +5024,8 @@ contains
         ndep_amm_yr         =>ctem_yr%ndep_amm_yr
         ndep_nit_yr         =>ctem_yr%ndep_nit_yr
         ndemand_yr          =>ctem_yr%ndemand_yr
+        nuptake_p_yr        =>ctem_yr%nuptake_p_yr
+        nuptake_a_yr        =>ctem_yr%nuptake_a_yr
         nuptake_yr          =>ctem_yr%nuptake_yr
 
         laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
@@ -5046,6 +5115,8 @@ contains
         ndep_amm_yr_t       =>ctem_tile_yr%ndep_amm_yr_t
         ndep_nit_yr_t       =>ctem_tile_yr%ndep_nit_yr_t
         ndemand_yr_t        =>ctem_tile_yr%ndemand_yr_t
+        nuptake_p_yr_t      =>ctem_tile_yr%nuptake_p_yr_t
+        nuptake_a_yr_t      =>ctem_tile_yr%nuptake_a_yr_t
         nuptake_yr_t        =>ctem_tile_yr%nuptake_yr_t
 
         pftexistrow       => vrot%pftexist
@@ -5139,22 +5210,26 @@ contains
         no_nitdenitrow    => vrot%no_nitdenit
         no_nitdenitvegrow => vrot%no_nitdenitveg
         n2o_nitrow        => vrot%n2o_nit
-	n2o_nitvegrow     => vrot%n2o_nitveg
+	      n2o_nitvegrow     => vrot%n2o_nitveg
         n2o_denitrow      => vrot%n2o_denit
-	n2o_denitvegrow   => vrot%n2o_denitveg
+	      n2o_denitvegrow   => vrot%n2o_denitveg
         n2o_nitdenitrow   => vrot%n2o_nitdenit
-	n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
+	      n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
         n2_denitrow       => vrot%n2_denit
         n2_denitvegrow    => vrot%n2_denitveg
         nvolrow           => vrot%nvol
         nvolvegrow        => vrot%nvolveg
         nleachrow         => vrot%nleach
-	nleachvegrow      => vrot%nleachveg
+	      nleachvegrow      => vrot%nleachveg
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
         ndemandrow        => vrot%ndemand
         ndemandvegrow     => vrot%ndemandveg
+        nuptake_prow      => vrot%nuptake_p
+        nuptake_pvegrow   => vrot%nuptake_pveg
+        nuptake_arow      => vrot%nuptake_a
+        nuptake_avegrow   => vrot%nuptake_aveg
         nuptakerow        => vrot%nuptake
         nuptakevegrow     => vrot%nuptakeveg
 
@@ -5245,6 +5320,8 @@ contains
         ndep_amm_yr_g       =>ctem_grd_yr%ndep_amm_yr_g
         ndep_nit_yr_g       =>ctem_grd_yr%ndep_nit_yr_g
         ndemand_yr_g        =>ctem_grd_yr%ndemand_yr_g
+        nuptake_p_yr_g      =>ctem_grd_yr%nuptake_p_yr_g
+        nuptake_a_yr_g      =>ctem_grd_yr%nuptake_a_yr_g
         nuptake_yr_g        =>ctem_grd_yr%nuptake_yr_g
 
         !------------
@@ -5308,6 +5385,8 @@ contains
                 nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
                 nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
                 ndemand_yr(i,m,j)      = ndemand_yr(i,m,j)      + ndemandvegrow(i,m,j)
+                nuptake_p_yr(i,m,j)    = nuptake_p_yr(i,m,j)    + nuptake_pvegrow(i,m,j)
+                nuptake_a_yr(i,m,j)    = nuptake_a_yr(i,m,j)    + nuptake_avegrow(i,m,j)
                 nuptake_yr(i,m,j)      = nuptake_yr(i,m,j)      + nuptakevegrow(i,m,j)
 
 884             continue
@@ -5483,6 +5562,8 @@ contains
                     nvol_yr_t(i,m)        = nvol_yr_t(i,m)        + nvol_yr(i,m,j)        *fcancmxrow(i,m,j)
                     nleach_yr_t(i,m)      = nleach_yr_t(i,m)      + nleach_yr(i,m,j)      *fcancmxrow(i,m,j)
                     ndemand_yr_t(i,m)     = ndemand_yr_t(i,m)     + ndemand_yr(i,m,j)     *fcancmxrow(i,m,j)
+                    nuptake_p_yr_t(i,m)   = nuptake_p_yr_t(i,m)   + nuptake_p_yr(i,m,j)   *fcancmxrow(i,m,j)
+                    nuptake_a_yr_t(i,m)   = nuptake_a_yr_t(i,m)   + nuptake_a_yr(i,m,j)   *fcancmxrow(i,m,j)
                     nuptake_yr_t(i,m)     = nuptake_yr_t(i,m)     + nuptake_yr(i,m,j)     *fcancmxrow(i,m,j)
                     barefrac            = barefrac - fcancmxrow(i,m,j)
 
@@ -5602,6 +5683,8 @@ contains
                 ndep_amm_yr_g(i)    = ndep_amm_yr_g(i)    + ndep_amm_yr_t(i,m) *FAREROT(i,m)
                 ndep_nit_yr_g(i)    = ndep_nit_yr_g(i)    + ndep_nit_yr_t(i,m) *FAREROT(i,m)
                 ndemand_yr_g(i)     = ndemand_yr_g(i)     + ndemand_yr_t(i,m)*FAREROT(i,m)
+                nuptake_p_yr_g(i)   = nuptake_p_yr_g(i)   + nuptake_p_yr_t(i,m)*FAREROT(i,m)
+                nuptake_a_yr_g(i)   = nuptake_a_yr_g(i)   + nuptake_a_yr_t(i,m)*FAREROT(i,m)
                 nuptake_yr_g(i)     = nuptake_yr_g(i)     + nuptake_yr_t(i,m)*FAREROT(i,m)
     900         continue !m
 
@@ -5677,6 +5760,8 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_yr_g',timeStamp,'ndep_amm',[ndep_amm_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_yr_g',timeStamp,'ndep_nit',[ndep_nit_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_yr_g',timeStamp,'ndemand',[ndemand_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_yr_g',timeStamp,'nuptake_p',[nuptake_p_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_yr_g',timeStamp,'nuptake_a',[nuptake_a_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_yr_g',timeStamp,'nuptake',[nuptake_yr_g(i)])
             endif
 
@@ -5790,6 +5875,8 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_yr',timeStamp,'ndep_amm',[ndep_amm_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_yr',timeStamp,'ndep_nit',[ndep_nit_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_yr',timeStamp,'ndemand',[ndemand_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_yr',timeStamp,'nuptake_p',[nuptake_p_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_yr',timeStamp,'nuptake_a',[nuptake_a_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_yr',timeStamp,'nuptake',[nuptake_yr(i,m,:)])
                     endif
 
@@ -5874,6 +5961,8 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_amm_yr_t',timeStamp,'ndep_amm',[ndep_amm_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndep_nit_yr_t',timeStamp,'ndep_nit',[ndep_nit_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_yr_t',timeStamp,'ndemand',[ndemand_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_p_yr_t',timeStamp,'nuptake_p',[nuptake_p_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_a_yr_t',timeStamp,'nuptake_a',[nuptake_a_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_yr_t',timeStamp,'nuptake',[nuptake_yr_t(i,:)])
                     endif
 
