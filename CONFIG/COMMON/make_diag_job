@@ -327,6 +327,9 @@ cat >> $jobdefs << end_jobdefs
   nemoval_root=$nemoval_root
   nemoval_pltyml=$nemoval_pltyml
 
+  # Variables needed for offline diagnostics
+  nemo_config=$nemo_config
+
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
   diag_uxxx=d$ch2
