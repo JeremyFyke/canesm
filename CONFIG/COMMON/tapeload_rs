@@ -72,7 +72,8 @@ save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
 # Retrieve tape archive
-hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
+echo hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
+     hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_nemors" & 
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in_a}_${date_in_a}_rs_nmf" &
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_ts_nmf" &

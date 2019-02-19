@@ -328,6 +328,9 @@ cat >> $jobdefs << end_jobdefs
   nemoval_root=$nemoval_root
   nemoval_pltyml=$nemoval_pltyml
 
+  # Variables needed for offline diagnostics
+  nemo_config=$nemo_config
+
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
   diag_uxxx=d$ch2
@@ -473,7 +476,7 @@ else
 fi
 
 # Dump/delete files on ppp in a parallel job
-if [ $with_dump_hist -eq 1 -o $with_dump_diag -eq 1 ]; then
+if [ $with_dump_hist -eq 1 -o $with_dump_diag -eq 1 -o $with_dump_tser -eq 1 ]; then
   DUMPPOST="canesm_dump_post:12m"
 else
   DUMPPOST=''
