@@ -244,6 +244,7 @@ cat >> $jobdefs << end_jobdefs
   spsave=$spsave
   gpxsave=$gpxsave
   nocleanup=$nocleanup
+  tdfiles=$tdfiles
   daily_cmip6_tiers=$daily_cmip6_tiers
   issp=$issp
   isgg=$isgg
