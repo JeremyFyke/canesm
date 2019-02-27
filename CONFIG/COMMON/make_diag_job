@@ -257,10 +257,10 @@ cat >> $jobdefs << end_jobdefs
   # Files to be transferred will fall within this year/month range (inclusive of end points)
   # These variables may differ from (start/stop)_(year/month) that are defined above but in this context
   # they should be the same
-  xc2ppp_start_year=$start_year
-  xc2ppp_start_month=$start_mon
-  xc2ppp_stop_year=$stop_year
-  xc2ppp_stop_month=$stop_mon
+  xc2ppp_start_year=\$current_year
+  xc2ppp_start_month=\$current_month
+  xc2ppp_stop_year=\$next_year
+  xc2ppp_stop_month=\$next_month
 
   xc2ppp1st_start_year=$start_year_rs
   xc2ppp1st_start_month=$start_mon_rs
@@ -399,9 +399,9 @@ if [ $with_gethist -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # transfer additional restart files before the very 1st year
     # (controlled by xc2ppp1st_* variables)
-    GETHIST='xc2ppp1st:n xc2ppp:n'
+    GETHIST="xc2ppp1st:n xc2ppp:${months_pack}"
   else
-    GETHIST='xc2ppp:n'
+    GETHIST="xc2ppp:${months_pack}"
   fi
 else
   GETHIST=''
