@@ -230,6 +230,7 @@ cat >> $jobdefs << end_jobdefs
   months_gcm=$months_gcm
   rtd_xtrachem=$rtd_xtrachem
   rtd_ssvars=$rtd_ssvars
+  keep_old_rtdiag=$keep_old_rtdiag
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
