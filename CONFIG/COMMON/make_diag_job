@@ -208,6 +208,9 @@ months_run=1 # reset months_run to 1
 xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
+canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
+canesm_load_hist1st_suffix_list=`echo $canesm_load_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
 # Verify that uxxx contains a reasonable value
@@ -300,6 +303,9 @@ cat >> $jobdefs << end_jobdefs
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
   canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
+
+  # Archive shortterm switch for history files
+  shortermdir_hist=$shortermdir_hist
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
