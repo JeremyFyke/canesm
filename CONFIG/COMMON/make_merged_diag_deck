@@ -31,4 +31,3 @@ chmod +x ${output_deck}
 
 # Done
 echo "The merged diagnostic deck is in $output_deck"
-echo "Done!"
