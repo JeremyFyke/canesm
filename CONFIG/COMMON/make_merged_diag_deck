@@ -28,3 +28,7 @@ merge_diag_decks -f -o ${output_deck} -l ${diag_libs} ${input_decks}
 
 # add executable flag
 chmod +x ${output_deck}
+
+# Done
+echo "The merged diagnostic deck is in $output_deck"
+echo "Done!"
