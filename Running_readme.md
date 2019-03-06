@@ -36,7 +36,8 @@ on hare or brooks.
     where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on
     [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm);
     `config=AMIP` (default) OR `config=ESM` for a coupled run 
-    and `runid` is the unique runid (usually 3 letters for an official run). See Notes below for further details. <br><br>
+    and `runid` is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account!
+    See Notes below for further details. <br><br>
 
 2. **Create the job string**
 
@@ -59,7 +60,7 @@ on hare or brooks.
     The compilation will take about 10 minutes. The executables are automatically saved with the correct name onto RUNPATH. See Notes below for further tips on fast compiling.
 
     The AGCM merged diagnostic deck is now created during the compilation step by executing the `make_merged_diag_deck` script. 
-    The outpit merged diagnostic deck `merged_diag_deck.dk` is now placed in $CCRNSRC/bin/merged_diag_deck.dk, outside of the CanESM5 repository. <br><br>
+    The output merged diagnostic deck `merged_diag_deck.dk` is now placed in $CCRNSRC/bin/merged_diag_deck.dk, outside of the CanESM5 repository. <br><br>
 
 4. **Save restarts to RUNPATH**
 
