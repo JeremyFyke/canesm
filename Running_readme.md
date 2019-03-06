@@ -56,7 +56,10 @@ on hare or brooks.
 
         ./compile_XXX XXX_2652m01_2656m12_job
     
-    The compilation will take about 10 minutes. The executables are automatically saved with the correct name onto RUNPATH. See Notes below for further tips on fast compiling. <br><br>
+    The compilation will take about 10 minutes. The executables are automatically saved with the correct name onto RUNPATH. See Notes below for further tips on fast compiling.
+
+    The AGCM merged diagnostic deck is now created during the compilation step by executing the `make_merged_diag_deck` script. 
+    The outpit merged diagnostic deck `merged_diag_deck.dk` is now placed in $CCRNSRC/bin/merged_diag_deck.dk, outside of the CanESM5 repository. <br><br>
 
 4. **Save restarts to RUNPATH**
 
