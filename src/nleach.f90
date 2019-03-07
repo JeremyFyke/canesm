@@ -1,6 +1,7 @@
 !>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Subroutine to calculate NH3 (ammonia) volatilization from the NH4+ (ammonium) pool.
+!!@author Ali Asaadi
 !!
 !!Of the various forms of nitrogen in soil, only NO3- can be leached to deep layers, or out of the soil,
 !!in appreciable amounts. Leaching occurs when the nitrogen in the soil solution percolates below the root zone.

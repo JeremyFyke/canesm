@@ -1,6 +1,7 @@
 !>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Subroutine to calculate nitrification.
+!!@author Ali Asaadi
 !!
 !!Denitrification has been formulated as \f$Denitveg(i,j)=mu_{denit}*f_{denit,sw}(i)*f_{denit,T}(i,j)*no3_mass(i,j)\f$.
 !!Other studies (e.g., Lin et al. (2000) [Modelling a global biogeochemical nitrogen cycle...,Ecological Modelling, p89-110],
@@ -223,7 +224,7 @@ do 220 j= 1, iccp1
 
       if (spinfast.eq.1) then
          no3_mass_in(i,j) = no3_mass(i,j) !for checking the balance
-         no3_mass_out(i,j)= no3_mass(i,j) - denitveg(i,j)
+         no3_mass_out(i,j)= no3_mass_in(i,j) - denitveg(i,j)
 
          if (no3_mass_out(i,j) .lt. 0.0) then
              write(*,*)'no3_mass lt zero at i=',i,' for pft=',j

@@ -1,6 +1,7 @@
 !>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Subroutine to calculate nitrification.
+!!@author Ali Asaadi
 !!
 !!Nitrification has been formulated as \f$Nitrifveg(i,j)=mu_{nit}*f_{nit,sw}(i)*f_{nit,T}(i,j)*nh4_mass(i,j)\f$ where
 !!(\f$f_{nit,T}(i,j)\f$) is a temperature function, (\f$f_{nit,sw}(i)\f$) is a function of soil water content, and

@@ -19,7 +19,9 @@
      c      bleafmasgat, soilcmasgat, ailcbgat,     flhrlossgat,
      d      pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,
      e      lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,
+     +      nlmaxtgat,   nsmaxtgat,   nrmaxtgat,
      +      lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,
+     +      lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,
      +      tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,vgbiomasgat_s,
      +      gavgltmsgat,
      f      stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,
@@ -65,8 +67,11 @@
      +      nbleafmasgat, nstemmassgat, nstemmassgat_ns,
      +      nstemmassgat_s, nrootmassgat, nrootmassgat_ns,
      +      nrootmassgat_s, nlitrmassgat, soilnmasgat,
-     +      ndemandgat, ndemandveggat, nuptake_pgat, nuptake_pveggat,
-     +      nuptake_agat, nuptake_aveggat, nuptakegat, nuptakeveggat,
+     +      ndemand_wpgat, ndemandveg_wpgat, nuptake_p_nh4gat,
+     +      nuptakeveg_p_nh4gat, nuptake_p_no3gat,
+     +      nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,
+     +      nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,
+     +      nuptakeveg_a_actl_no3gat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -85,7 +90,9 @@ c
      7      bleafmasrow, soilcmasrow, ailcbrow,     flhrlossrow,
      8      pandaysrow,  lfstatusrow, grwtheffrow,  lystmmasrow,
      9      lyrotmasrow, lmaxtrow,    smaxtrow,     rmaxtrow,
+     +      nlmaxtrow,   nsmaxtrow,   nrmaxtrow,
      +      lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,
+     +      lyngleafmasmaxrow,lynstemmassmaxrow,lynrootmassmaxrow,
      +      tymaxlairow, vgbiomasrow, vgbiomasnsrow,vgbiomassrow,
      +      gavgltmsrow,
      a      stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,
@@ -130,9 +137,11 @@ c
      +      ngleafmasrow, ngleafmasnsrow, ngleafmassrow,
      +      nbleafmasrow, nstemmassrow,   nstemmassnsrow, nstemmasssrow,
      +      nrootmassrow, nrootmassnsrow, nrootmasssrow,  nlitrmassrow,
-     +      soilnmasrow, ndemandrow, ndemandvegrow, nuptake_prow,
-     +      nuptake_pvegrow, nuptake_arow, nuptake_avegrow,
-     +      nuptakerow, nuptakevegrow)
+     +      soilnmasrow, ndemand_wprow, ndemandveg_wprow,
+     +      nuptake_p_nh4row, nuptakeveg_p_nh4row, nuptake_p_no3row,
+     +      nuptakeveg_p_no3row, nuptake_a_actl_nh4row,
+     +      nuptakeveg_a_actl_nh4row, nuptake_a_actl_no3row,
+     +      nuptakeveg_a_actl_no3row)
 
 
 c     Jan 14 2019    Bring in N cycle vars
@@ -204,8 +213,12 @@ c
       real  grwtheffgat(ilg,icc),    lystmmasgat(ilg,icc),
      9      lyrotmasgat(ilg,icc),    lmaxtgat(ilg,icc),
      +      smaxtgat(ilg,icc),       rmaxtgat(ilg,icc),
+     +      nlmaxtgat(ilg,icc),      nsmaxtgat(ilg,icc),
+     +      nrmaxtgat(ilg,icc),
      +      lygleafmasmaxgat(ilg,icc),lystemmassmaxgat(ilg,icc),
      +      lyrootmassmaxgat(ilg,icc),
+     +      lyngleafmasmaxgat(ilg,icc),lynstemmassmaxgat(ilg,icc),
+     +      lynrootmassmaxgat(ilg,icc),
      +      tymaxlaigat(ilg,icc),
      a      vgbiomasgat(ilg),        vgbiomasgat_ns(ilg),
      +      vgbiomasgat_s(ilg),      gavgltmsgat(ilg),
@@ -305,6 +318,11 @@ c
      +      lygleafmasmaxrow(nlat,nmos,icc),
      +      lystemmassmaxrow(nlat,nmos,icc),
      +      lyrootmassmaxrow(nlat,nmos,icc),
+     +      nlmaxtrow(nlat,nmos,icc), nsmaxtrow(nlat,nmos,icc),
+     +      nrmaxtrow(nlat,nmos,icc),
+     +      lyngleafmasmaxrow(nlat,nmos,icc),
+     +      lynstemmassmaxrow(nlat,nmos,icc),
+     +      lynrootmassmaxrow(nlat,nmos,icc),
      +      tymaxlairow(nlat,nmos,icc),
      a      vgbiomasrow(nlat,nmos),        vgbiomasnsrow(nlat,nmos),
      +      vgbiomassrow(nlat,nmos),       gavgltmsrow(nlat,nmos),
@@ -400,8 +418,8 @@ c--- Peatland variables
 
 c--- Nitrogen related variables
       real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
-     1     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
-     2     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
+     +     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
+     +     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
      +     no3_massgat(ilg,iccp1), nitrifgat(ilg),
      +     nitrifveggat(ilg,iccp1), no_nitgat(ilg),
      +     no_nitveggat(ilg,iccp1), no_denitgat(ilg),
@@ -420,18 +438,20 @@ c--- Nitrogen related variables
      +     nstemmassgat_ns(ilg,icc),nstemmassgat_s(ilg,icc),
      +     nrootmassgat(ilg,icc),   nrootmassgat_ns(ilg,icc),
      +     nrootmassgat_s(ilg,icc), nlitrmassgat(ilg,iccp1),
-     +     soilnmasgat(ilg,iccp1), ndemandgat(ilg),
-     +     ndemandveggat(ilg,icc), nuptake_pgat(ilg),
-     +     nuptake_pveggat(ilg,icc), nuptake_agat(ilg),
-     +     nuptake_aveggat(ilg,icc), nuptakegat(ilg),
-     +     nuptakeveggat(ilg,icc),
-     3     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
-     4     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
-     5     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
-     6     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1),
-     7     no3_massrow(nlat,nmos,iccp1),nitrifrow(nlat,nmos),
-     8     nitrifvegrow(nlat,nmos,iccp1),no_nitrow(nlat,nmos),
-     9     no_nitvegrow(nlat,nmos,iccp1),no_denitrow(nlat,nmos),
+     +     soilnmasgat(ilg,iccp1), ndemand_wpgat(ilg),
+     +     ndemandveg_wpgat(ilg,icc), nuptake_p_nh4gat(ilg),
+     +     nuptakeveg_p_nh4gat(ilg,icc), nuptake_p_no3gat(ilg),
+     +     nuptakeveg_p_no3gat(ilg,icc), nuptake_a_actl_nh4gat(ilg),
+     +     nuptakeveg_a_actl_nh4gat(ilg,icc),
+     +     nuptake_a_actl_no3gat(ilg),
+     +     nuptakeveg_a_actl_no3gat(ilg,icc),
+     +     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
+     +     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
+     +     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
+     +     ndepositrow(nlat,nmos), nh4_massrow(nlat,nmos,iccp1),
+     +     no3_massrow(nlat,nmos,iccp1),nitrifrow(nlat,nmos),
+     +     nitrifvegrow(nlat,nmos,iccp1),no_nitrow(nlat,nmos),
+     +     no_nitvegrow(nlat,nmos,iccp1),no_denitrow(nlat,nmos),
      +     no_denitvegrow(nlat,nmos,iccp1),no_nitdenitrow(nlat,nmos),
      +    no_nitdenitvegrow(nlat,nmos,iccp1), n2o_nitrow(nlat,nmos),
      +     n2o_nitvegrow(nlat,nmos,iccp1), n2o_denitrow(nlat,nmos),
@@ -448,11 +468,15 @@ c--- Nitrogen related variables
      +     nstemmassnsrow(nlat,nmos,icc),nstemmasssrow(nlat,nmos,icc),
      +     nrootmassrow(nlat,nmos,icc), nrootmassnsrow(nlat,nmos,icc),
      +     nrootmasssrow(nlat,nmos,icc), nlitrmassrow(nlat,nmos,iccp1),
-     +     soilnmasrow(nlat,nmos,iccp1), ndemandrow(nlat,nmos),
-     +     ndemandvegrow(nlat,nmos,icc), nuptake_prow(nlat,nmos),
-     +     nuptake_pvegrow(nlat,nmos,icc), nuptake_arow(nlat,nmos),
-     +     nuptake_avegrow(nlat,nmos,icc), nuptakerow(nlat,nmos),
-     +     nuptakevegrow(nlat,nmos,icc)
+     +     soilnmasrow(nlat,nmos,iccp1), ndemand_wprow(nlat,nmos),
+     +     ndemandveg_wprow(nlat,nmos,icc), nuptake_p_nh4row(nlat,nmos),
+     +     nuptakeveg_p_nh4row(nlat,nmos,icc),
+     +     nuptake_p_no3row(nlat,nmos),
+     +     nuptakeveg_p_no3row(nlat,nmos,icc),
+     +     nuptake_a_actl_nh4row(nlat,nmos),
+     +     nuptakeveg_a_actl_nh4row(nlat,nmos,icc),
+     +     nuptake_a_actl_no3row(nlat,nmos),
+     +     nuptakeveg_a_actl_no3row(nlat,nmos,icc)
 
 
 c----------------------------------------------------------------------
@@ -497,26 +521,29 @@ c----------------------------------------------------------------------
           dstcemls3gat(k) = dstcemls3row(ilmos(k),jlmos(k))
           faregat(k)      = farerow(ilmos(k),jlmos(k))
           gavgscmsgat(k)  = gavgscmsrow(ilmos(k),jlmos(k))
-          bnfgat(k)         = bnfrow(ilmos(k),jlmos(k))
-          bnf_anthropgat(k) = bnf_anthroprow(ilmos(k),jlmos(k))
-          bnf_naturalgat(k) = bnf_naturalrow(ilmos(k),jlmos(k))
-          soilPHgat(k)      = soilPHrow(ilmos(k),jlmos(k))
-          nfertilgat(k)     = nfertilrow(ilmos(k),jlmos(k))
-          ndepositgat(k)    = ndepositrow(ilmos(k),jlmos(k))
-          nitrifgat(k)      = nitrifrow(ilmos(k),jlmos(k))
-          no_nitgat(k)      = no_nitrow(ilmos(k),jlmos(k))
-          no_denitgat(k)    = no_denitrow(ilmos(k),jlmos(k))
-          no_nitdenitgat(k) = no_nitdenitrow(ilmos(k),jlmos(k))
-          n2o_nitgat(k)     = n2o_nitrow(ilmos(k),jlmos(k))
-          n2o_denitgat(k)   = n2o_denitrow(ilmos(k),jlmos(k))
-          n2o_nitdenitgat(k)= n2o_nitdenitrow(ilmos(k),jlmos(k))
-          n2_denitgat(k)    = n2_denitrow(ilmos(k),jlmos(k))
-          nvolgat(k)        = nvolrow(ilmos(k),jlmos(k))
-          nleachgat(k)      = nleachrow(ilmos(k),jlmos(k))
-          ndemandgat(k)     = ndemandrow(ilmos(k),jlmos(k))
-          nuptake_pgat(k)   = nuptake_prow(ilmos(k),jlmos(k))
-          nuptake_agat(k)   = nuptake_arow(ilmos(k),jlmos(k))
-          nuptakegat(k)     = nuptakerow(ilmos(k),jlmos(k))
+          bnfgat(k)          = bnfrow(ilmos(k),jlmos(k))
+          bnf_anthropgat(k)  = bnf_anthroprow(ilmos(k),jlmos(k))
+          bnf_naturalgat(k)  = bnf_naturalrow(ilmos(k),jlmos(k))
+          soilPHgat(k)       = soilPHrow(ilmos(k),jlmos(k))
+          nfertilgat(k)      = nfertilrow(ilmos(k),jlmos(k))
+          ndepositgat(k)     = ndepositrow(ilmos(k),jlmos(k))
+          nitrifgat(k)       = nitrifrow(ilmos(k),jlmos(k))
+          no_nitgat(k)       = no_nitrow(ilmos(k),jlmos(k))
+          no_denitgat(k)     = no_denitrow(ilmos(k),jlmos(k))
+          no_nitdenitgat(k)  = no_nitdenitrow(ilmos(k),jlmos(k))
+          n2o_nitgat(k)      = n2o_nitrow(ilmos(k),jlmos(k))
+          n2o_denitgat(k)    = n2o_denitrow(ilmos(k),jlmos(k))
+          n2o_nitdenitgat(k) = n2o_nitdenitrow(ilmos(k),jlmos(k))
+          n2_denitgat(k)     = n2_denitrow(ilmos(k),jlmos(k))
+          nvolgat(k)         = nvolrow(ilmos(k),jlmos(k))
+          nleachgat(k)       = nleachrow(ilmos(k),jlmos(k))
+          ndemand_wpgat(k)   = ndemand_wprow(ilmos(k),jlmos(k))
+          nuptake_p_nh4gat(k)= nuptake_p_nh4row(ilmos(k),jlmos(k))
+          nuptake_p_no3gat(k)= nuptake_p_no3row(ilmos(k),jlmos(k))
+          nuptake_a_actl_nh4gat(k)=
+     +                    nuptake_a_actl_nh4row(ilmos(k),jlmos(k))
+          nuptake_a_actl_no3gat(k)=
+     +                    nuptake_a_actl_no3row(ilmos(k),jlmos(k))
 
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
@@ -590,6 +617,12 @@ c
           lygleafmasmaxgat(k,l)= lygleafmasmaxrow(ilmos(k),jlmos(k),l)
           lystemmassmaxgat(k,l)= lystemmassmaxrow(ilmos(k),jlmos(k),l)
           lyrootmassmaxgat(k,l)= lyrootmassmaxrow(ilmos(k),jlmos(k),l)
+          nlmaxtgat(k,l)    = nlmaxtrow(ilmos(k),jlmos(k),l)
+          nsmaxtgat(k,l)    = nsmaxtrow(ilmos(k),jlmos(k),l)
+          nrmaxtgat(k,l)    = nrmaxtrow(ilmos(k),jlmos(k),l)
+          lyngleafmasmaxgat(k,l)=lyngleafmasmaxrow(ilmos(k),jlmos(k),l)
+          lynstemmassmaxgat(k,l)=lynstemmassmaxrow(ilmos(k),jlmos(k),l)
+          lynrootmassmaxgat(k,l)=lynrootmassmaxrow(ilmos(k),jlmos(k),l)
           tymaxlaigat(k,l) = tymaxlairow(ilmos(k),jlmos(k),l)
           stmhrlosgat(k,l) = stmhrlosrow(ilmos(k),jlmos(k),l)
           bmasveggat(k,l)  = bmasvegrow(ilmos(k),jlmos(k),l)
@@ -624,20 +657,26 @@ c
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
           pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
 
-          ngleafmasgat(k,l)     = ngleafmasrow(ilmos(k),jlmos(k),l)
-          ngleafmasgat_ns(k,l)  = ngleafmasnsrow(ilmos(k),jlmos(k),l)
-          ngleafmasgat_s(k,l)   = ngleafmassrow(ilmos(k),jlmos(k),l)
-          nbleafmasgat(k,l)     = nbleafmasrow(ilmos(k),jlmos(k),l)
-          nstemmassgat(k,l)     = nstemmassrow(ilmos(k),jlmos(k),l)
-          nstemmassgat_ns(k,l)  = nstemmassnsrow(ilmos(k),jlmos(k),l)
-          nstemmassgat_s(k,l)   = nstemmasssrow(ilmos(k),jlmos(k),l)
-          nrootmassgat(k,l)     = nrootmassrow(ilmos(k),jlmos(k),l)
-          nrootmassgat_ns(k,l)  = nrootmassnsrow(ilmos(k),jlmos(k),l)
-          nrootmassgat_s(k,l)   = nrootmasssrow(ilmos(k),jlmos(k),l)
-          ndemandveggat(k,l)    = ndemandvegrow(ilmos(k),jlmos(k),l)
-          nuptake_pveggat(k,l)  = nuptake_pvegrow(ilmos(k),jlmos(k),l)
-          nuptake_aveggat(k,l)  = nuptake_avegrow(ilmos(k),jlmos(k),l)  
-          nuptakeveggat(k,l)    = nuptakevegrow(ilmos(k),jlmos(k),l)
+          ngleafmasgat(k,l)       = ngleafmasrow(ilmos(k),jlmos(k),l)
+          ngleafmasgat_ns(k,l)    = ngleafmasnsrow(ilmos(k),jlmos(k),l)
+          ngleafmasgat_s(k,l)     = ngleafmassrow(ilmos(k),jlmos(k),l)
+          nbleafmasgat(k,l)       = nbleafmasrow(ilmos(k),jlmos(k),l)
+          nstemmassgat(k,l)       = nstemmassrow(ilmos(k),jlmos(k),l)
+          nstemmassgat_ns(k,l)    = nstemmassnsrow(ilmos(k),jlmos(k),l)
+          nstemmassgat_s(k,l)     = nstemmasssrow(ilmos(k),jlmos(k),l)
+          nrootmassgat(k,l)       = nrootmassrow(ilmos(k),jlmos(k),l)
+          nrootmassgat_ns(k,l)    = nrootmassnsrow(ilmos(k),jlmos(k),l)
+          nrootmassgat_s(k,l)     = nrootmasssrow(ilmos(k),jlmos(k),l)
+          ndemandveg_wpgat(k,l)   =
+     1                          ndemandveg_wprow(ilmos(k),jlmos(k),l)
+          nuptakeveg_p_nh4gat(k,l)=
+     1                       nuptakeveg_p_nh4row(ilmos(k),jlmos(k),l)
+          nuptakeveg_p_no3gat(k,l)=
+     1                       nuptakeveg_p_no3row(ilmos(k),jlmos(k),l)
+          nuptakeveg_a_actl_nh4gat(k,l)=
+     1                  nuptakeveg_a_actl_nh4row(ilmos(k),jlmos(k),l)
+          nuptakeveg_a_actl_no3gat(k,l)=
+     1                  nuptakeveg_a_actl_no3row(ilmos(k),jlmos(k),l)
 
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)

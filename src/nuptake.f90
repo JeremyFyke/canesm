@@ -1,42 +1,49 @@
 !>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Subroutine to calculate nitrification.
+!!@author Ali Asaadi
 !!
-!!Nitrogen uptake has been formulated as \f$Denitveg(i,j)=mu_{denit}*f_{denit,sw}(i)*f_{denit,T}(i,j)*no3_mass(i,j)\f$.
-!!Other studies (e.g., Lin et al. (2000) [Modelling a global biogeochemical nitrogen cycle...,Ecological Modelling, p89-110],
-!!and Huang et al. (2011) [Analysis of nitrogen controls on carbon and water exchanges...,Ecological Modelling, p3743-3760])
-!!have been also used a similar approach though with different forms of functions.
-!!Here, (\f$f_{denit,T}(i,j)\f$) is a Q10 temperature function, (\f$f_{denit,sw}(i)\f$) is a function of soil water content,
-!!and \f$no3_mass(i,j)\f$ is available nitrate concentration (i.e., NO3- pool).
+!!Minimum and maximum bounds for leaves, stem, and roots C:N ratios are set following Wania et al. (2012) [Carbon-nitrogen
+!!feedbacks in the UVic ESCM, Geosci. Model Dev., 5, 1137-1160]. Nitrogen demand has been calculated for individual PFTs
+!!based on whole plant's carbon pools and minimum C:N ratios.
+!!Water content of the rooting zone (mm or kg/m2) and total water removed from soil layers above the rooting zone by
+!!transpiration (g/m2.day) is calculated in order to obtain NH4+ & NO3- concentrations in rooting zone water (g.N/g.water).
+!!Passive nitrogen uptake from each inorganic pool is formulated as
+!!\f$nuptakeveg_p_nh4(i,j)= qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j)\f$
+!!\f$nuptakeveg_p_no3(i,j)= qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j)\f$
+!!where qfc_rz(i,j) indicates the total water removed from soil layers above the rooting zone, nconc_rzw_nh4(i,j) is
+!!NH4+/NO3- concentration in rooting zone water (g.N/g.water), and coeff_p_nh4/no3 is a coefficient to control how much
+!!of the NH4+/NO3- is accessible to the plant.
+!!Potential (i.e. max. possible) active nitrogen uptake is formulates as
+!!\f$nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(nh4_mass(i,j)/b_nh4))\f$
+!!\f$nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(no3_mass(i,j)/b_no3))\f$
+!!where fraction of fine roots (finerootfr(i,j)) is calculated based on total root biomass, coeff_a and kphalf are PFT-dependent maximum uptake
+!!rate per unit root mass and half-saturation constant, following Wania et al. (2012). b_nh4 and b_no3 indicate sorption/desorption buffer factor
+!!for NH4+ and NO3-.
+!!Since the active N uptake is a costly process for plants, having potential active N uptake and depending on the amount of the total plant's
+!!N demand, the actual active N uptake is calculated as a fraction of the potential active uptake. The final total nitrogen uptake by plant is
+!!then equal to the passive uptake plus the actual active uptake, and it is what will be used to allocate to the plant.
 
-!!The parameter \f$mu_{denit}(day^{-1})\f$ represents the constant rate of denitrification which is determined by model
-!!calibration.
-!!
-!!\f$f_{nit,T}=2**((T-T_{opt,denit})/10)\f$, following Zaehle anf Friend (2010) and Li et al. (2000). Soil temperature has
-!!been averaged over the upper soil layers above nitdenitdpth. Also, following Xu-Ri and Prentice (2008) [Terrestrial
-!!nitrogen cycle simulation with a dynamic global vegetation model], denitrification is assumed to only occur in anaerobic
-!!microsites within the top 50 cm soil layer. The optimum temperature for denitrification (\f$T_{opt,denit}\f$) is set to
-!!22.5 C following Li et al. (2000) [A process-oriented model of N2O and NO emissions from forest soils:1.Model development.
-!!J. of Geophysical Res., p4369-4384].
-!!
-!!The function \f$f_{nit,sw}(i) = 1.-tanh(2.5*((1-soilwavg(i))/(1.-denitswthrsh))**2)\f$ has been chosen to resemble Fig. (5)
-!!in Porporato et al. (2003) [Hydrologic controls on soil carbon and nitrogen cycles. I. Modeling scheme. Adv. in Water
-!!Resources, p45-58]. soilwavg has been also averaged over the upper soil layers above nitdenitdpth.
-!!
 
 
-subroutine uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC, &
-                  ntchlveg, ntchsveg, ntchrveg, rootmass, nh4_mass, no3_mass, nrootmass,                   &
+
+subroutine uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC,   &
+                  ntchlveg, ntchsveg, ntchrveg, gleafmas, stemmass, rootmass, nh4_mass, no3_mass, ngleafmas, &
+                  nstemmass, nrootmass, lfstatus,                                                            &
                  !--- input variables above this line
-                  ndemandveg, ndemand, nuptakeveg_p, nuptake_p, nuptakeveg_a, nuptake_a, nuptakeveg, nuptake)
+                  ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, ndemand_wp, nuptakeveg_p_nh4,     &
+                  nuptake_p_nh4, nuptakeveg_p_no3, nuptake_p_no3, nuptakeveg_a_actl_nh4, nuptake_a_actl_nh4, &
+                  nuptakeveg_a_actl_no3, nuptake_a_actl_no3, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,    &
+                  nuptake_no3)
                  !--- output variables above this line
 
 !-------------------------------------------------
 ! 06 Nov. 2018: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, ican, pftlist, ntolerance, upta_coeff, b_nh4, &
-                        b_no3, kphalf, c2n_leaf, c2n_stem, c2n_root
+use ctem_params, only : ilg, ignd, icc, iccp1, ican, pftlist, ntolerance, coeff_a, b_nh4, &
+                        b_no3, kphalf, c2n_lmax, c2n_smax, c2n_rmax, c2n_lmin, c2n_smin,  &
+                        c2n_rmin, coeff_p_nh4, coeff_p_no3, zero
 
 implicit none
 
@@ -52,6 +59,7 @@ real                                  :: deltat        !<CTEM timestep in days
 integer,intent(in)                    :: spinfast      !<spinup factor for soil carbon & nitrogen pools
 integer,dimension(icc)                :: sort          !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 integer,dimension(ican)               :: nol2pfts      !<number of level 2 ctem pfts
+integer,dimension(ilg,icc)            :: lfstatus      !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
 real,dimension(ilg,icc)               :: ntchlveg      !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc)               :: ntchsveg      !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc)               :: ntchrveg      !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
@@ -61,269 +69,367 @@ real,dimension(ilg,ignd)              :: thliq         !<liquid moisture content
 real,dimension(ilg,ignd)              :: zbotw         !<bottom of soil layers
 real,dimension(ilg,ignd)              :: QFC           !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
 real,dimension(ilg,icc)               :: rootdpth      !<99% soil rooting depth (m)
-real,dimension(ilg,icc)               :: rootmass      !<root carbon mass for individual PFTs \f$kg C/m^2\f$
-real,dimension(ilg,iccp1)             :: nh4_mass      !<ammonium (NH4+) mass for individual 9 pfts + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)             :: no3_mass      !<nitrate (NO3-) mass for individual 9 pfts + bare (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: gleafmas      !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)               :: stemmass      !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)               :: rootmass      !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,iccp1)             :: nh4_mass      !<ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)             :: no3_mass      !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: ngleafmas     !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: nstemmass     !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)               :: nrootmass     !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 
 !----- outputs
-real,intent(out),dimension(ilg,icc)   :: ndemandveg    !<total nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: ndemand       !<grid avg. nitrogen demand (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: nuptakeveg    !<total nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake       !<grid avg. nitrogen uptake (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p  !<passive nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_p     !<grid avg. passive nitrogen uptake (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a  !<active nitrogen uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_a     !<grid avg. active nitrogen uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_s           !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_r           !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_nh4         !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_nh4            !<grid avg. total nh4+ uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_no3         !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_no3            !<grid avg. total no3- uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg)       :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
 
 !----- local variables
 integer i,j,k, k1, k2, m
 character(8) :: pftkind
-real :: temp1, temp2
-real,dimension(ilg,icc)   :: qfc_rz        !<water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
-real,dimension(ilg,icc)   :: rootzw        !<water content in rooting zone (\f$g/m2\f$)
-real,dimension(ilg,icc)   :: nconc_rzw     !<nitrogen concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
-real,dimension(ilg,icc)   :: ndemandveg_l  !<leaf nitrogen demand (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_s  !<stem nitrogen demand (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_r  !<root nitrogen demand (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: nh4_mass_in   !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: nh4_mass_out  !<outgoing ammonium (NH4+) pool after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: no3_mass_in   !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: no3_mass_out  !<outgoing nitrate (NO3-) pool after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: nrootmass_in  !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: nrootmass_out !<outgoing root nitrogen mass after being updated (\f$g N/m^2\f$)
-real,dimension(ilg)       :: ntchgavg      !<grid avg. net change (kg C/m2 day)
-real, dimension(ilg,icc)  :: finerootfr    !<fraction of fine roots for individual PFTs
+real :: temp1, temp2_nh4, temp2_no3, total_nuptake_p, total_nuptake_a_ptnl
+real,dimension(ilg,icc)   :: qfc_rz                 !<water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
+real,dimension(ilg,icc)   :: rootzw                 !<water content in rooting zone (\f$g/m2\f$)
+real,dimension(ilg,icc)   :: nconc_rzw_nh4          !<ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
+real,dimension(ilg,icc)   :: nconc_rzw_no3          !<nitrate concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
+real,dimension(ilg,iccp1) :: nh4_mass_in            !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: nh4_mass_out           !<outgoing ammonium (NH4+) pool after being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: no3_mass_in            !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: no3_mass_out           !<outgoing nitrate (NO3-) pool after being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: nrootmass_in           !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: nrootmass_out          !<outgoing root nitrogen mass after being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: finerootfr             !<fraction of fine roots for individual PFTs
+
+real,dimension(ilg,icc)   :: ndemandveg             !<nitrogen demand for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg)       :: ndemand                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
+
+real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_nh4  !<potential active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nuptake_a_ptnl_no3     !<grid avg. potential active no3- uptake (\f$g N/m^2 day\f$)
 
 !-----
 
-temp1= 0.0
-temp2= 0.0
+temp1    = 0.0
+temp2_nh4= 0.0
+temp2_no3= 0.0
+total_nuptake_p= 0.0
+total_nuptake_a_ptnl= 0.0
+
+
 
 do 100 i = il1, il2
-       ndemand(i)  = 0.0
-       nuptake_p(i)= 0.0
-       nuptake_a(i)= 0.0
-       nuptake(i)  = 0.0
-       ntchgavg(i) = 0.0
-    do 105 j = 1, icc
-       ndemandveg_l(i,j) = 0.0
-       ndemandveg_s(i,j) = 0.0
-       ndemandveg_r(i,j) = 0.0
-       ndemandveg(i,j)   = 0.0
-       nconc_rzw(i,j)    = 0.0
-       rootzw(i,j)       = 0.0
-       qfc_rz(i,j)       = 0.0
-       nuptakeveg_p(i,j) = 0.0
-       nuptakeveg_a(i,j) = 0.0
-       nuptakeveg(i,j)   = 0.0
-       nrootmass_in(i,j) = 0.0
-       nrootmass_out(i,j)= 0.0
-       finerootfr(i,j)   = 0.0
-105 continue
-    do 110 j = 1, iccp1
+       ndemand(i)           = 0.0
+       ndemand_wp(i)        = 0.0
+       nuptake_p_nh4(i)     = 0.0
+       nuptake_p_no3(i)     = 0.0
+       nuptake_a_ptnl_nh4(i)= 0.0
+       nuptake_a_ptnl_no3(i)= 0.0
+       nuptake_a_actl_nh4(i)= 0.0
+       nuptake_a_actl_no3(i)= 0.0
+       nuptake_nh4(i)       = 0.0
+       nuptake_no3(i)       = 0.0
+    do 110 j = 1, icc
+       ndemandveg_l(i,j)    = 0.0
+       ndemandveg_s(i,j)    = 0.0
+       ndemandveg_r(i,j)    = 0.0
+       ndemandveg(i,j)      = 0.0
+       ndemandveg_wp(i,j)   = 0.0
+       nconc_rzw_nh4(i,j)   = 0.0
+       nconc_rzw_no3(i,j)   = 0.0
+       rootzw(i,j)          = 0.0
+       qfc_rz(i,j)          = 0.0
+       nuptakeveg_p_nh4(i,j)= 0.0
+       nuptakeveg_p_no3(i,j)= 0.0
+       nuptakeveg_a_ptnl_nh4(i,j)= 0.0
+       nuptakeveg_a_ptnl_no3(i,j)= 0.0
+       nuptakeveg_nh4(i,j)  = 0.0
+       nuptakeveg_no3(i,j)  = 0.0
+       nrootmass_in(i,j)    = 0.0
+       nrootmass_out(i,j)   = 0.0
+       finerootfr(i,j)      = 0.0
+110 continue
+    do 120 j = 1, iccp1
       no3_mass_in(i,j) = 0.0
       no3_mass_out(i,j)= 0.0
       nh4_mass_in(i,j) = 0.0
       nh4_mass_out(i,j)= 0.0
-110 continue
+120 continue
 100 continue
 
-!--- Nitrogen demand for individual PFTs
+!--- Nitrogen demand for individual PFTs based on current time step's NPP (which we call net change)
 
-do 115 j= 1,icc
+! do 130 j= 1,icc
+!    !pftkind = pftlist(j)
+!    do 140 i = il1, il2
+!
+!        if (ntchlveg(i,j).gt.0.0) then
+!           ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)/c2n_lmin(sort(j))   !in (kg N/m^2 day)
+!        endif
+!        if (ntchsveg(i,j).gt.0.0) then ! .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+!           ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)/c2n_smin(sort(j))   !in (kg N/m^2 day)
+!        endif
+!        if (ntchrveg(i,j).gt.0.0) then
+!           ndemandveg_r(i,j)= (ntchrveg(i,j)*deltat/963.62)/c2n_rmin(sort(j))   !in (kg N/m^2 day)
+!        endif
+!        ndemandveg(i,j)= 1000.*(ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j))  !in (g N/m^2 day)
+!
+!        !--- grid avg. nitrogen demand
+!        ndemand(i)  = ndemand(i) + ndemandveg(i,j)*fcancmx(i,j) !in (g N/m^2 day)
+!
+!        !write(*,*)'j, ntchgavg, ndemand= ',j, ntchgavg(i), ndemand(i)
+!
+! 140 continue
+! 130 continue
+
+!--- Nitrogen demand for individual PFTs based on whole plant's carbon pools and minimum C:N ratios
+
+do 150 j= 1,icc
    pftkind = pftlist(j)
-   do 120 i = il1, il2
+   do 160 i = il1, il2
+       ! ndemandveg_l(i,j)= 0.0
+       ! ndemandveg_s(i,j)= 0.0
+       ! ndemandveg_r(i,j)= 0.0
 
-       if (ntchlveg(i,j).gt.0.0) then
-          ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)/c2n_leaf(sort(j))   !in (kg N/m^2 day)
+       if (gleafmas(i,j).gt.0.0 .and. lfstatus(i,j).ne.3 .and. lfstatus(i,j).ne.4) then
+          !---NO demand for leaves in fall and dormant phenology modes
+          ndemandveg_l(i,j)= gleafmas(i,j)/c2n_lmin(sort(j))   !in (kg N/m^2)
+          ndemandveg_l(i,j)= max(0.0,ndemandveg_l(i,j) - ngleafmas(i,j)*1.E-3) !ngleafmas converted to kg N/m2
        endif
-       if (ntchsveg(i,j).gt.0.0) then ! .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-          ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)/c2n_stem(sort(j))   !in (kg N/m^2 day)
+       if (stemmass(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
+          !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
+          ndemandveg_s(i,j)= stemmass(i,j)/c2n_smin(sort(j))   !in (kg N/m^2)
+          ndemandveg_s(i,j)= max(0.0,ndemandveg_s(i,j) - nstemmass(i,j)*1.E-3) !nstemmass converted to kg N/m2
        endif
-       if (ntchrveg(i,j).gt.0.0) then
-          ndemandveg_r(i,j)= (ntchrveg(i,j)*deltat/963.62)/c2n_root(sort(j))   !in (kg N/m^2 day)
+       if (rootmass(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
+          !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
+          ndemandveg_r(i,j)= rootmass(i,j)/c2n_rmin(sort(j))   !in (kg N/m^2)
+          ndemandveg_r(i,j)= max(0.0,ndemandveg_r(i,j) - nrootmass(i,j)*1.E-3) !nrootmass converted to kg N/m2
        endif
-       ndemandveg(i,j)= 1000.*(ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j))  !in (g N/m^2 day)
+       ndemandveg_wp(i,j)= 1000.*(ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j))  !in (g N/m^2)
 
        !--- grid avg. nitrogen demand
-       ndemand(i)  = ndemand(i) + ndemandveg(i,j)*fcancmx(i,j) !in (g N/m^2 day)
-       ntchgavg(i) = ntchgavg(i) + 1000.*(deltat/963.62)*(ntchlveg(i,j)+ntchsveg(i,j)+ntchrveg(i,j))*fcancmx(i,j) !in (g C/m^2 day)
+       ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j) !in (g N/m^2)
 
-       !write(*,*)'j, ntchgavg, ndemand= ',j, ntchgavg(i), ndemand(i)
-
-120 continue
-115 continue
+160 continue
+150 continue
 
 !--- water content of the rooting zone (mm or kg/m2) and total water removed from soil layers
 !--- above the rooting zone by transpiration (g/m2.day)
-do 125 j = 1, icc
-  do 130 i = il1, il2
-    do 135 k = 1, ignd
+do 170 j = 1, icc
+  do 180 i = il1, il2
+    do 190 k = 1, ignd
 
        if (zbotw(i,k).le.rootdpth(i,j)) then
            rootzw(i,j)= rootzw(i,j) + 1000.*thliq(i,k)*delzw(i,k) !water in rooting zone (mm or kg/m2)
 !---------- qfc unit is kg/m2.sec = mm/s (it's the average daily transpiration)
-           qfc_rz(i,j)= qfc_rz(i,j) + 1000.*86400.*qfc(i,k)              !total water removed (g/m2.day or 10^(-3) mm/day)
+           qfc_rz(i,j)= qfc_rz(i,j) + 1000.*86400.*qfc(i,k)       !total water removed (g/m2.day or 10^(-3) mm/day)
        endif
 
-135 continue
+190 continue
     rootzw(i,j) = rootzw(i,j)*1000. !convert to (g/m2)
 
-    !--- Nitrogen concentration in rooting zone water (g.N/g.water)
+    !--- NH4+ & NO3- concentrations in rooting zone water (g.N/g.water)
     if (rootzw(i,j).ne.0.0) then
-        nconc_rzw(i,j)= (nh4_mass(i,j)+no3_mass(i,j))/rootzw(i,j) !(g.N/g.water)
+        ! nconc_rzw_nh4(i,j)= max(nh4_mass(i,j)/rootzw(i,j),zero) !(g.N/g.water)
+        ! nconc_rzw_no3(i,j)= max(no3_mass(i,j)/rootzw(i,j),zero) !(g.N/g.water)
+        nconc_rzw_nh4(i,j)= nh4_mass(i,j)/rootzw(i,j) !(g.N/g.water)
+        nconc_rzw_no3(i,j)= no3_mass(i,j)/rootzw(i,j) !(g.N/g.water)
+
+
     endif
 
-130 continue
-125 continue
+180 continue
+170 continue
 
-!----- passive uptake
+!----- passive nitrogen uptake
 
-do 140 j= 1,icc
-   do 145 i = il1, il2
+do 200 j= 1,icc
+   do 210 i = il1, il2
 
-      if (ndemandveg(i,j).gt.0.0) then
-         nuptakeveg_p(i,j) = qfc_rz(i,j)*nconc_rzw(i,j) !in (g N/m2 day)
+       ! we need two coefficients to control how much of the NH4/NO3 is accessible
+       nuptakeveg_p_nh4(i,j) = qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
+       nuptakeveg_p_no3(i,j) = qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
 
-         if(nuptakeveg_p(i,j).lt.0.0) then
-            write(*,*)'Passive N uptake negative'
-            write(*,*)'nuptakeveg_p lt zero at i=',i,' for pft=',j
-            write(*,*)'nuptakeveg_p = ',nuptakeveg_p(i,j)
+       if(nuptakeveg_p_nh4(i,j).lt.0.0) then
+            write(*,*)'Negative passive NH4+ uptake'
+            write(*,*)'nuptakeveg_p_nh4 lt zero at i=',i,' for pft=',j
+            write(*,*)'nuptakeveg_p_nh4 = ',nuptakeveg_p_nh4(i,j)
             call xit ('nuptake',-100)
-         endif
+       endif
+       if(nuptakeveg_p_no3(i,j).lt.0.0) then
+            write(*,*)'Negative passive NO3- uptake'
+            write(*,*)'nuptakeveg_p_no3 lt zero at i=',i,' for pft=',j
+            write(*,*)'nuptakeveg_p_no3 = ',nuptakeveg_p_no3(i,j)
+            call xit ('nuptake',-200)
+       endif
 
-          !ASK VIVEK--------
-          !if (nuptakeveg_p(i,j).gt.ndemandveg(i,j)) then
-          !   nuptakeveg_p(i,j) = ndemandveg(i,j)
-          !endif
 
-          !--- grid avg.
-          nuptake_p(i)  = nuptake_p(i) + nuptakeveg_p(i,j)*fcancmx(i,j)
-      endif
+       !--- grid avg.
+       nuptake_p_nh4(i)  = nuptake_p_nh4(i) + nuptakeveg_p_nh4(i,j)*fcancmx(i,j) !in (g N/m2 day)
+       nuptake_p_no3(i)  = nuptake_p_no3(i) + nuptakeveg_p_no3(i,j)*fcancmx(i,j) !in (g N/m2 day)
 
-145 continue
-140 continue
+210 continue
+200 continue
 
 !--- fraction of fine roots based on total root biomass
 k1=0
-
-do 150 j = 1, ican
-
+do 220 j = 1, ican
    if(j.eq.1) then
      k1 = k1 + 1
    else
      k1 = k1 + nol2pfts(j-1)
    endif
-
    k2 = k1 + nol2pfts(j) - 1
 
-   do 155 m = k1, k2
-     do 160 i = il1, il2
+   do 230 m = k1, k2
+     do 240 i = il1, il2
 
       if(j.le.2)then     ! trees
          finerootfr(i,m) = 1.-rootmass(i,m)/(0.6+rootmass(i,m))
-      else               ! crop and grass are all live
+      else               ! crop and grass
          finerootfr(i,m) = 1.0
       endif
-160  continue
-155  continue
-150  continue
+240  continue
+230  continue
+220  continue
 
+!--- potential (i.e. max. possible) active nitrogen uptake
+!--- Note: potential total nitrogen uptake = passive uptake + active potential uptake
+do 250 j= 1,icc
+   do 260 i = il1, il2
 
+      temp1    = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
+      temp2_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
+      temp2_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
 
-! do 200 j = 1, icc
-!    do 210 i = il1, il2
-!
-!   if (j.le.5) then     ! trees
-!     finerootfr(i,j) = 1.-rootmass(i,j)/(0.6+rootmass(i,j))
-!     !finerootfr(i,j) = exp(-0.2835*rootmass(i,j))
-!     !finerootfr(i,j) = max(minlvfr,min(finerootfr(i,j),1.0))
-!   else               ! crop and grass are all live
-!     finerootfr(i,j) = 1.0
-!   endif
-! 210  continue
-! 200  continue
-
-
-!--- active & total uptakes
-
-do 165 j= 1,icc
-   do 170 i = il1, il2
-
-      temp1= upta_coeff*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
-      temp2= kphalf*rootdpth(i,j)  +((nh4_mass(i,j)/b_nh4)+(no3_mass(i,j)/b_no3))
-
-      !if (nuptakeveg_p(i,j).lt.ndemandveg(i,j) .and. rootdpth(i,j).ne.0.0) then
-      if (rootdpth(i,j).ne.0.0 .and. temp2.ne.0.0) then
-
-          nuptakeveg_a(i,j)= ((nh4_mass(i,j)/b_nh4)+(no3_mass(i,j)/b_no3))*temp1/temp2
-
-        !nuptakeveg_a(i,j)= min(nuptakeveg_a(i,j),ndemandveg(i,j))
+      if (rootdpth(i,j).ne.0.0 .and. temp2_nh4.ne.0.0) then
+          nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*temp1/temp2_nh4 !in (g N/m2 day)
       endif
-
-      if( nuptakeveg_a(i,j).lt.0.0) then
-           write(*,*)'nuptakeveg_a lt zero at i=',i,' for pft=',j
-           write(*,*)'nuptakeveg_a = ',nuptakeveg_a(i,j)
-           call xit ('nuptake',-200)
+      if (rootdpth(i,j).ne.0.0 .and. temp2_no3.ne.0.0) then
+          nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*temp1/temp2_no3 !in (g N/m2 day)
       endif
-      nuptakeveg(i,j) = nuptakeveg_p(i,j) + nuptakeveg_a(i,j) !in (g N/m2 day)
 
       !--- grid avg. (g N/m2 day)
-      nuptake_a(i)= nuptake_a(i) + nuptakeveg_a(i,j)*fcancmx(i,j)
-      nuptake(i)  = nuptake(i)   + nuptakeveg(i,j)*fcancmx(i,j)
+      nuptake_a_ptnl_nh4(i)  = nuptake_a_ptnl_nh4(i)  + nuptakeveg_a_ptnl_nh4(i,j)*fcancmx(i,j)
+      nuptake_a_ptnl_no3(i)  = nuptake_a_ptnl_no3(i)  + nuptakeveg_a_ptnl_no3(i,j)*fcancmx(i,j)
 
-170 continue
-165 continue
+      if( nuptakeveg_a_ptnl_nh4(i,j).lt.0.0) then
+           write(*,*)'nuptakeveg_a_ptnl_nh4 lt zero at i=',i,' for pft=',j
+           write(*,*)'nuptakeveg_a_ptnl_nh4 = ',nuptakeveg_a_ptnl_nh4(i,j)
+           call xit ('nuptake',-300)
+      endif
+      if( nuptakeveg_a_ptnl_no3(i,j).lt.0.0) then
+           write(*,*)'nuptakeveg_a_ptnl_no3 lt zero at i=',i,' for pft=',j
+           write(*,*)'nuptakeveg_a_ptnl_no3 = ',nuptakeveg_a_ptnl_no3(i,j)
+           call xit ('nuptake',-400)
+      endif
+260 continue
+250 continue
 
-!
-!if (nuptake(1) .gt. ndemand(1)) then
-!write(*,*)'ndemand, nuptake_p, nuptake_a, nuptake= ',ndemand(1), nuptake_p(1), nuptake_a(1), nuptake(1)
-!write(*,*)ndemand(1),$',nuptake_p(1),'$',nuptake_a(1)
-!endif
+!--- actual active nitrogen uptake
 
-!--- Checking the mass conservation
+do 270 j= 1, icc
+   !pftkind= pftlist(j)
+   do 280 i = il1, il2
 
-do 175 j= 1, icc
-   do 180 i = il1, il2
+     total_nuptake_p      = nuptakeveg_p_nh4(i,j) + nuptakeveg_p_no3(i,j)
+     total_nuptake_a_ptnl = nuptakeveg_a_ptnl_nh4(i,j) + nuptakeveg_a_ptnl_no3(i,j)
+
+     !--- calculate actual active N uptake
+      if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
+
+          nuptakeveg_a_actl_nh4(i,j)= nuptakeveg_a_ptnl_nh4(i,j)
+          nuptakeveg_a_actl_no3(i,j)= nuptakeveg_a_ptnl_no3(i,j)
+
+      elseif ((ndemandveg_wp(i,j) .gt. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
+
+          nuptakeveg_a_actl_nh4(i,j)= (nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_no3(i,j)= (nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+
+      elseif (ndemandveg_wp(i,j) .le. total_nuptake_p) then
+
+          nuptakeveg_a_actl_nh4(i,j)= 0.0
+          nuptakeveg_a_actl_no3(i,j)= 0.0
+
+      endif
+
+      nuptakeveg_nh4(i,j)= nuptakeveg_p_nh4(i,j) + nuptakeveg_a_actl_nh4(i,j) !in (g N/m2 day)
+      nuptakeveg_no3(i,j)= nuptakeveg_p_no3(i,j) + nuptakeveg_a_actl_no3(i,j) !in (g N/m2 day)
+
+      ! !---since nitrogen allocation is based on the nitrogen demand, the total uptake shouldn't be greater than the total demand.
+      ! if (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j).ne.0.0) then
+      !     temp2_nh4 = nuptakeveg_nh4(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+      !     temp2_no3 = nuptakeveg_no3(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+      !     nuptakeveg_nh4(i,j)= min(nuptakeveg_nh4(i,j),ndemandveg_wp(i,j)*temp2_nh4)
+      !     nuptakeveg_no3(i,j)= min(nuptakeveg_no3(i,j),ndemandveg_wp(i,j)*temp2_no3)
+      ! endif
+
+      !--- grid avg. (g N/m2 day)
+      nuptake_nh4(i)= nuptake_nh4(i)+ nuptakeveg_nh4(i,j)*fcancmx(i,j)
+      nuptake_no3(i)= nuptake_no3(i)+ nuptakeveg_no3(i,j)*fcancmx(i,j)
+
+!write(*,*)'ndemand_wp, nuptake= ',ndemand_wp(1), nuptake(1)
+
+280 continue
+270 continue
+
+
+!--- Check mass conservation without actually updating the pools
+
+do 290 j= 1, icc
+   do 300 i = il1, il2
 
        if (spinfast.eq.1 .and. (nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
           no3_mass_in(i,j)   = no3_mass(i,j) !to check the balance
           nh4_mass_in(i,j)   = nh4_mass(i,j) !to check the balance
-          nh4_mass_out(i,j)  = nh4_mass(i,j) - nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
-          no3_mass_out(i,j)  = no3_mass(i,j) - nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))
+          nh4_mass_out(i,j)  = nh4_mass_in(i,j) - nuptakeveg_nh4(i,j)
+          no3_mass_out(i,j)  = no3_mass_in(i,j) - nuptakeveg_no3(i,j)
           nrootmass_in(i,j)  = nrootmass(i,j)
-          nrootmass_out(i,j) = nrootmass(i,j) + nuptakeveg(i,j)
+          nrootmass_out(i,j) = nrootmass_in(i,j) + nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)
       !
          if (nh4_mass_out(i,j).lt.0.0) then
-             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
+             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
              write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-             call xit ('nuptake',-300)
+             call xit ('nuptake',-500)
          elseif (no3_mass_out(i,j).lt.0.0) then
-             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
+             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
              write(*,*)'no3_mass = ',no3_mass_out(i,j)
-             call xit ('nuptake',-400)
+             call xit ('nuptake',-600)
          elseif (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
-           write(*,*)'nrootmass lt zero at i=',i,' for pft=',j,''
-           write(*,*)'nrootmass = ',nrootmass_out(i,j)
-           call xit ('nuptake',-500)
+             write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
+             write(*,*)'nrootmass = ',nrootmass_out(i,j)
+             call xit ('nuptake',-700)
          endif
       !
-         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nuptakeveg(i,j)*(no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))).gt.ntolerance) then
-               write(*,*)'imbalance in nitrate pool in nuptake &
-                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-         elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg(i,j)*(nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j)))).gt.ntolerance) then
-               write(*,*)'imbalance in ammonium pool in nuptake &
-                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-         elseif (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg(i,j)).gt.ntolerance) then
-           write(*,*)'imbalance in nrootmass pool in nuptake &
-                      subroutine at (i)=',i,'pft=',j
+         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance) then
+               write(*,*)'imbalance in nitrate pool within the nuptake subroutine &
+                          at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance) then
+               write(*,*)'imbalance in ammonium pool within the nuptake subroutine &
+                          at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         elseif (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j)).gt.ntolerance) then
+           write(*,*)'imbalance in nrootmass pool in nuptake subroutine &
+                      at (i)=',i,'pft=',j
          endif
 
        endif
 
-180   continue
-175   continue
+300   continue
+290   continue
 
 
 

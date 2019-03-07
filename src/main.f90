@@ -911,6 +911,12 @@ contains
         real, pointer, dimension(:,:,:) :: lygleafmasmaxrow
         real, pointer, dimension(:,:,:) :: lystemmassmaxrow
         real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
+        real, pointer, dimension(:,:,:) :: nlmaxtrow
+        real, pointer, dimension(:,:,:) :: nsmaxtrow
+        real, pointer, dimension(:,:,:) :: nrmaxtrow
+        real, pointer, dimension(:,:,:) :: lyngleafmasmaxrow
+        real, pointer, dimension(:,:,:) :: lynstemmassmaxrow
+        real, pointer, dimension(:,:,:) :: lynrootmassmaxrow
         real, pointer, dimension(:,:,:) :: tymaxlairow
         real, pointer, dimension(:,:)   :: vgbiomasrow
         real, pointer, dimension(:,:)   :: vgbiomasnsrow
@@ -1088,14 +1094,16 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
-        real, pointer, dimension(:,:,:) :: ndemandvegrow
-        real, pointer, dimension(:,:)   :: ndemandrow
-        real, pointer, dimension(:,:,:) :: nuptake_pvegrow
-        real, pointer, dimension(:,:)   :: nuptake_prow
-        real, pointer, dimension(:,:,:) :: nuptake_avegrow
-        real, pointer, dimension(:,:)   :: nuptake_arow
-        real, pointer, dimension(:,:,:) :: nuptakevegrow
-        real, pointer, dimension(:,:)   :: nuptakerow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+        real, pointer, dimension(:,:)   :: ndemand_wprow
+        real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
+        real, pointer, dimension(:,:)   :: nuptake_p_nh4row
+        real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
+        real, pointer, dimension(:,:)   :: nuptake_p_no3row
+        real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
+        real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
+        real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
+        real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1150,6 +1158,12 @@ contains
         real, pointer, dimension(:,:) :: lygleafmasmaxgat
         real, pointer, dimension(:,:) :: lystemmassmaxgat
         real, pointer, dimension(:,:) :: lyrootmassmaxgat
+        real, pointer, dimension(:,:) :: nlmaxtgat
+        real, pointer, dimension(:,:) :: nsmaxtgat
+        real, pointer, dimension(:,:) :: nrmaxtgat
+        real, pointer, dimension(:,:) :: lyngleafmasmaxgat
+        real, pointer, dimension(:,:) :: lynstemmassmaxgat
+        real, pointer, dimension(:,:) :: lynrootmassmaxgat
         real, pointer, dimension(:,:) :: tymaxlaigat
         real, pointer, dimension(:)   :: vgbiomasgat
         real, pointer, dimension(:)   :: vgbiomasgat_ns
@@ -1325,14 +1339,16 @@ contains
         real, pointer, dimension(:,:) :: appl_fertgat
         real, pointer, dimension(:,:) :: ndep_ammgat
         real, pointer, dimension(:,:) :: ndep_nitgat
-        real, pointer, dimension(:,:) :: ndemandveggat
-        real, pointer, dimension(:)   :: ndemandgat
-        real, pointer, dimension(:,:) :: nuptake_pveggat
-        real, pointer, dimension(:)   :: nuptake_pgat
-        real, pointer, dimension(:,:) :: nuptake_aveggat
-        real, pointer, dimension(:)   :: nuptake_agat
-        real, pointer, dimension(:,:) :: nuptakeveggat
-        real, pointer, dimension(:)   :: nuptakegat
+        real, pointer, dimension(:,:) :: ndemandveg_wpgat
+        real, pointer, dimension(:)   :: ndemand_wpgat
+        real, pointer, dimension(:,:) :: nuptakeveg_p_nh4gat
+        real, pointer, dimension(:)   :: nuptake_p_nh4gat
+        real, pointer, dimension(:,:) :: nuptakeveg_p_no3gat
+        real, pointer, dimension(:)   :: nuptake_p_no3gat
+        real, pointer, dimension(:,:) :: nuptakeveg_a_actl_nh4gat
+        real, pointer, dimension(:)   :: nuptake_a_actl_nh4gat
+        real, pointer, dimension(:,:) :: nuptakeveg_a_actl_no3gat
+        real, pointer, dimension(:)   :: nuptake_a_actl_no3gat
         real, pointer, dimension(:)   :: tcurm
         real, pointer, dimension(:)   :: srpcuryr
         real, pointer, dimension(:)   :: dftcuryr
@@ -2103,6 +2119,12 @@ contains
         lygleafmasmaxrow  => vrot%lygleafmasmax
         lystemmassmaxrow  => vrot%lystemmassmax
         lyrootmassmaxrow  => vrot%lyrootmassmax
+        nlmaxtrow         => vrot%nlmaxt
+        nsmaxtrow         => vrot%nsmaxt
+        nrmaxtrow         => vrot%nrmaxt
+        lyngleafmasmaxrow => vrot%lyngleafmasmax
+        lynstemmassmaxrow => vrot%lynstemmassmax
+        lynrootmassmaxrow => vrot%lynrootmassmax
         tymaxlairow       => vrot%tymaxlai
         vgbiomasrow       => vrot%vgbiomas
         vgbiomasnsrow     => vrot%vgbiomas_ns
@@ -2265,41 +2287,43 @@ contains
         dmossrow          => vrot%dmoss
         pddrow            => vrot%pdd
 
-        bnfrow            => vrot%bnf
-        bnf_anthroprow    => vrot%bnf_anthrop
-        bnf_naturalrow    => vrot%bnf_natural
-        bnfvegrow         => vrot%bnfveg
-        nitrifrow         => vrot%nitrif
-        nitrifvegrow      => vrot%nitrifveg
-        no_nitrow         => vrot%no_nit
-        no_nitvegrow      => vrot%no_nitveg
-        no_denitrow       => vrot%no_denit
-        no_denitvegrow    => vrot%no_denitveg
-        no_nitdenitrow    => vrot%no_nitdenit
-        no_nitdenitvegrow => vrot%no_nitdenitveg
-        n2o_nitrow        => vrot%n2o_nit
-        n2o_nitvegrow     => vrot%n2o_nitveg
-        n2o_denitrow      => vrot%n2o_denit
-        n2o_denitvegrow   => vrot%n2o_denitveg
-        n2o_nitdenitrow   => vrot%n2o_nitdenit
-        n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
-        n2_denitrow       => vrot%n2_denit
-        n2_denitvegrow    => vrot%n2_denitveg
-        nvolrow           => vrot%nvol
-        nvolvegrow        => vrot%nvolveg
-        nleachrow         => vrot%nleach
-        nleachvegrow      => vrot%nleachveg
-        appl_fertrow      => vrot%appl_fert
-        ndep_ammrow       => vrot%ndep_amm
-        ndep_nitrow       => vrot%ndep_nit
-        ndemandrow        => vrot%ndemand
-        ndemandvegrow     => vrot%ndemandveg
-        nuptake_prow      => vrot%nuptake_p
-        nuptake_pvegrow   => vrot%nuptake_pveg
-        nuptake_arow      => vrot%nuptake_a
-        nuptake_avegrow   => vrot%nuptake_aveg
-        nuptakerow        => vrot%nuptake
-        nuptakevegrow     => vrot%nuptakeveg
+        bnfrow              => vrot%bnf
+        bnf_anthroprow      => vrot%bnf_anthrop
+        bnf_naturalrow      => vrot%bnf_natural
+        bnfvegrow           => vrot%bnfveg
+        nitrifrow           => vrot%nitrif
+        nitrifvegrow        => vrot%nitrifveg
+        no_nitrow           => vrot%no_nit
+        no_nitvegrow        => vrot%no_nitveg
+        no_denitrow         => vrot%no_denit
+        no_denitvegrow      => vrot%no_denitveg
+        no_nitdenitrow      => vrot%no_nitdenit
+        no_nitdenitvegrow   => vrot%no_nitdenitveg
+        n2o_nitrow          => vrot%n2o_nit
+        n2o_nitvegrow       => vrot%n2o_nitveg
+        n2o_denitrow        => vrot%n2o_denit
+        n2o_denitvegrow     => vrot%n2o_denitveg
+        n2o_nitdenitrow     => vrot%n2o_nitdenit
+        n2o_nitdenitvegrow  => vrot%n2o_nitdenitveg
+        n2_denitrow         => vrot%n2_denit
+        n2_denitvegrow      => vrot%n2_denitveg
+        nvolrow             => vrot%nvol
+        nvolvegrow          => vrot%nvolveg
+        nleachrow           => vrot%nleach
+        nleachvegrow        => vrot%nleachveg
+        appl_fertrow        => vrot%appl_fert
+        ndep_ammrow         => vrot%ndep_amm
+        ndep_nitrow         => vrot%ndep_nit
+        ndemand_wprow       => vrot%ndemand_wp
+        ndemandveg_wprow    => vrot%ndemandveg_wp
+        nuptake_p_nh4row    => vrot%nuptake_p_nh4
+        nuptakeveg_p_nh4row => vrot%nuptakeveg_p_nh4
+        nuptake_p_no3row    => vrot%nuptake_p_no3
+        nuptakeveg_p_no3row => vrot%nuptakeveg_p_no3
+        nuptake_a_actl_nh4row    => vrot%nuptake_a_actl_nh4
+        nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4
+        nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3
+        nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
@@ -2351,6 +2375,12 @@ contains
         lygleafmasmaxgat  => vgat%lygleafmasmax
         lystemmassmaxgat  => vgat%lystemmassmax
         lyrootmassmaxgat  => vgat%lyrootmassmax
+        nlmaxtgat         => vgat%nlmaxt
+        nsmaxtgat         => vgat%nsmaxt
+        nrmaxtgat         => vgat%nrmaxt
+        lyngleafmasmaxgat => vgat%lyngleafmasmax
+        lynstemmassmaxgat => vgat%lynstemmassmax
+        lynrootmassmaxgat => vgat%lynrootmassmax
         tymaxlaigat       => vgat%tymaxlai
         vgbiomasgat       => vgat%vgbiomas
         vgbiomasgat_ns    => vgat%vgbiomas_ns
@@ -2558,41 +2588,43 @@ contains
         rmlcmoss          => vgat%rmlcmoss
         rmlgmoss          => vgat%rmlgmoss
 
-        bnfgat            => vgat%bnf
-        bnf_anthropgat    => vgat%bnf_anthrop
-        bnf_naturalgat    => vgat%bnf_natural
-        bnfveggat         => vgat%bnfveg
-        nitrifgat         => vgat%nitrif
-        nitrifveggat      => vgat%nitrifveg
-        no_nitgat         => vgat%no_nit
-        no_nitveggat      => vgat%no_nitveg
-        no_denitgat       => vgat%no_denit
-        no_denitveggat    => vgat%no_denitveg
-        no_nitdenitgat    => vgat%no_nitdenit
-        no_nitdenitveggat => vgat%no_nitdenitveg
-        n2o_nitgat        => vgat%n2o_nit
-        n2o_nitveggat     => vgat%n2o_nitveg
-        n2o_denitgat      => vgat%n2o_denit
-        n2o_denitveggat   => vgat%n2o_denitveg
-        n2o_nitdenitgat   => vgat%n2o_nitdenit
-        n2o_nitdenitveggat=> vgat%n2o_nitdenitveg
-        n2_denitgat       => vgat%n2_denit
-        n2_denitveggat    => vgat%n2_denitveg
-        nvolgat           => vgat%nvol
-        nvolveggat        => vgat%nvolveg
-        nleachgat         => vgat%nleach
-        nleachveggat      => vgat%nleachveg
-        appl_fertgat      => vgat%appl_fert
-        ndep_ammgat       => vgat%ndep_amm
-        ndep_nitgat       => vgat%ndep_nit
-        ndemandgat        => vgat%ndemand
-        ndemandveggat     => vgat%ndemandveg
-        nuptake_pgat      => vgat%nuptake_p
-        nuptake_pveggat   => vgat%nuptake_pveg
-        nuptake_agat      => vgat%nuptake_a
-        nuptake_aveggat   => vgat%nuptake_aveg
-        nuptakegat        => vgat%nuptake
-        nuptakeveggat     => vgat%nuptakeveg
+        bnfgat              => vgat%bnf
+        bnf_anthropgat      => vgat%bnf_anthrop
+        bnf_naturalgat      => vgat%bnf_natural
+        bnfveggat           => vgat%bnfveg
+        nitrifgat           => vgat%nitrif
+        nitrifveggat        => vgat%nitrifveg
+        no_nitgat           => vgat%no_nit
+        no_nitveggat        => vgat%no_nitveg
+        no_denitgat         => vgat%no_denit
+        no_denitveggat      => vgat%no_denitveg
+        no_nitdenitgat      => vgat%no_nitdenit
+        no_nitdenitveggat   => vgat%no_nitdenitveg
+        n2o_nitgat          => vgat%n2o_nit
+        n2o_nitveggat       => vgat%n2o_nitveg
+        n2o_denitgat        => vgat%n2o_denit
+        n2o_denitveggat     => vgat%n2o_denitveg
+        n2o_nitdenitgat     => vgat%n2o_nitdenit
+        n2o_nitdenitveggat  => vgat%n2o_nitdenitveg
+        n2_denitgat         => vgat%n2_denit
+        n2_denitveggat      => vgat%n2_denitveg
+        nvolgat             => vgat%nvol
+        nvolveggat          => vgat%nvolveg
+        nleachgat           => vgat%nleach
+        nleachveggat        => vgat%nleachveg
+        appl_fertgat        => vgat%appl_fert
+        ndep_ammgat         => vgat%ndep_amm
+        ndep_nitgat         => vgat%ndep_nit
+        ndemand_wpgat       => vgat%ndemand_wp
+        ndemandveg_wpgat    => vgat%ndemandveg_wp
+        nuptake_p_nh4gat    => vgat%nuptake_p_nh4
+        nuptakeveg_p_nh4gat => vgat%nuptakeveg_p_nh4
+        nuptake_p_no3gat    => vgat%nuptake_p_no3
+        nuptakeveg_p_no3gat => vgat%nuptakeveg_p_no3
+        nuptake_a_actl_nh4gat    => vgat%nuptake_a_actl_nh4
+        nuptakeveg_a_actl_nh4gat => vgat%nuptakeveg_a_actl_nh4
+        nuptake_a_actl_no3gat    => vgat%nuptake_a_actl_no3
+        nuptakeveg_a_actl_no3gat => vgat%nuptakeveg_a_actl_no3
 
         ! mosaic level variables (CLASS):
 
@@ -2980,7 +3012,9 @@ contains
                     bleafmasgat, soilcmasgat, ailcbgat,     flhrlossgat,     &
                     pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,     &
                     lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,        &
+                    nlmaxtgat,   nsmaxtgat,   nrmaxtgat,                     &
                     lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,      &
+                    lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,   &
                     tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,vgbiomasgat_s,  &
                     gavgltmsgat,                                             &
                     stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,     &
@@ -3025,9 +3059,11 @@ contains
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
-                    nrootmassgat_s, nlitrmassgat, soilnmasgat, ndemandgat,   &
-                    ndemandveggat,  nuptake_pgat, nuptake_pveggat,           &
-                    nuptake_agat, nuptake_aveggat, nuptakegat, nuptakeveggat,&
+                    nrootmassgat_s, nlitrmassgat, soilnmasgat, ndemand_wpgat,&
+                    ndemandveg_wpgat,  nuptake_p_nh4gat, nuptakeveg_p_nh4gat,&
+                    nuptake_p_no3gat, nuptakeveg_p_no3gat,                   &
+                    nuptake_a_actl_nh4gat, nuptakeveg_a_actl_nh4gat,         &
+                    nuptake_a_actl_no3gat, nuptakeveg_a_actl_no3gat,         &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3046,7 +3082,9 @@ contains
                     ailcbrow,    flhrlossrow,                                &
                     pandaysrow,  lfstatusrow, grwtheffrow,   lystmmasrow,    &
                     lyrotmasrow, lmaxtrow,    smaxtrow,      rmaxtrow,       &
+                    nlmaxtrow,   nsmaxtrow,   nrmaxtrow,                     &
                     lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow,    &
+                    lyngleafmasmaxrow, lynstemmassmaxrow, lynrootmassmaxrow, &
                     tymaxlairow, vgbiomasrow, vgbiomasnsrow,vgbiomassrow,    &
                     gavgltmsrow,                                             &
                     stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,     &
@@ -3091,9 +3129,11 @@ contains
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
-                    nlitrmassrow, soilnmasrow, ndemandrow, ndemandvegrow,    &
-                    nuptake_prow, nuptake_pvegrow, nuptake_arow,             &
-                    nuptake_avegrow, nuptakerow, nuptakevegrow)
+                    nlitrmassrow, soilnmasrow, ndemand_wprow,                &
+                    ndemandveg_wprow, nuptake_p_nh4row, nuptakeveg_p_nh4row, &
+                    nuptake_p_no3row, nuptakeveg_p_no3row,                   &
+                    nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,         &
+                    nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3277,8 +3317,10 @@ contains
                         &       zolncgat,      rmatctemgat,   rmatcgat,   ailcbgat,     &
                         &       flhrlossgat,   pandaysgat,    lfstatusgat,grwtheffgat,  &
                         &       lystmmasgat,   lyrotmasgat,   lmaxtgat,   smaxtgat,     &
-                        &       rmaxtgat,      lygleafmasmaxgat,lystemmassmaxgat,       &
-                        &       lyrootmassmaxgat,tymaxlaigat, vgbiomasgat,              &
+                        &       rmaxtgat,      nlmaxtgat,     nsmaxtgat,  nrmaxtgat,    &
+                        &       lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat,   &
+                        &       lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,  &
+                        &       tymaxlaigat,   vgbiomasgat,                             &
                         &       vgbiomasgat_ns,               vgbiomasgat_s,            &
                         &       gavgltmsgat,   gavgscmsgat,   stmhrlosgat,slaigat,      &
                         &       bmasveggat,    cmasvegcgat,   colddaysgat,rothrlosgat,  &
@@ -3320,22 +3362,24 @@ contains
                         &       Cmossmasgat,   litrmsmossgat, wtablegat,                &
                         &       THFCGAT,       THLWGAT,       thliqacc_t,  thiceacc_t,  &
                         &       nppmossgat,    armossgat,     peatdepgat,  bnfgat,      &
-                        &       bnf_anthropgat,   bnf_naturalgat,    bnfveggat,         &
-                        &       nh4_massgat,      no3_massgat,       nitrifgat,         &
-                        &       nitrifveggat,     no_nitgat,         no_nitveggat,      &
-                        &       no_denitgat,      no_denitveggat,    no_nitdenitgat,    &
-                        &       no_nitdenitveggat,n2o_nitgat,        n2o_nitveggat,     &
-                        &       n2o_denitgat,     n2o_denitveggat,   n2o_nitdenitgat,   &
-                        &       n2o_nitdenitveggat,n2_denitgat,      n2_denitveggat,    &
-                        &       nvolgat,          nvolveggat,        nleachgat,         &
-                        &       nleachveggat,     appl_fertgat,      ndep_ammgat,       &
-                        &       ndep_nitgat,      ngleafmasgat,      ngleafmasgat_ns,   &
-                        &       ngleafmasgat_s,   nbleafmasgat,      nstemmassgat,      &
-                        &       nstemmassgat_ns,  nstemmassgat_s,    nrootmassgat,      &
-                        &       nrootmassgat_ns,  nrootmassgat_s,    nlitrmassgat,      &
-                        &       soilnmasgat,      ndemandgat,        ndemandveggat,     &
-                        &       nuptake_pgat,     nuptake_pveggat,   nuptake_agat,      &
-                        &       nuptake_aveggat,  nuptakegat,        nuptakeveggat)
+                        &       bnf_anthropgat,   bnf_naturalgat,     bnfveggat,         &
+                        &       nh4_massgat,      no3_massgat,        nitrifgat,         &
+                        &       nitrifveggat,     no_nitgat,          no_nitveggat,      &
+                        &       no_denitgat,      no_denitveggat,     no_nitdenitgat,    &
+                        &       no_nitdenitveggat,n2o_nitgat,         n2o_nitveggat,     &
+                        &       n2o_denitgat,     n2o_denitveggat,    n2o_nitdenitgat,   &
+                        &       n2o_nitdenitveggat,n2_denitgat,       n2_denitveggat,    &
+                        &       nvolgat,          nvolveggat,         nleachgat,         &
+                        &       nleachveggat,     appl_fertgat,       ndep_ammgat,       &
+                        &       ndep_nitgat,      ngleafmasgat,       ngleafmasgat_ns,   &
+                        &       ngleafmasgat_s,   nbleafmasgat,       nstemmassgat,      &
+                        &       nstemmassgat_ns,  nstemmassgat_s,     nrootmassgat,      &
+                        &       nrootmassgat_ns,  nrootmassgat_s,     nlitrmassgat,      &
+                        &       soilnmasgat,      ndemand_wpgat,      ndemandveg_wpgat,  &
+                        &       nuptake_p_nh4gat, nuptakeveg_p_nh4gat,nuptake_p_no3gat,  &
+                        &       nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,              &
+                        &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,         &
+                        &       nuptakeveg_a_actl_no3gat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3479,6 +3523,8 @@ contains
                 &       pandaysrow,   lfstatusrow,  grwtheffrow,  lystmmasrow,&
                 &       lyrotmasrow,  lmaxtrow,     smaxtrow,     rmaxtrow,   &
                 &       lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,   &
+                &       nlmaxtrow,    nsmaxtrow,    nrmaxtrow,                &
+                &       lyngleafmasmaxrow,lynstemmassmaxrow,lynrootmassmaxrow,&
                 &       tymaxlairow,  vgbiomasrow,  vgbiomasnsrow,            &
                 &       vgbiomassrow, gavgltmsrow,                            &
                 &       stmhrlosrow,  bmasvegrow,   colddaysrow,  rothrlosrow,&
@@ -3526,9 +3572,11 @@ contains
                 &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
-                &       soilnmasrow,       ndemandrow,       ndemandvegrow,    &
-                &       nuptake_prow,      nuptake_pvegrow,  nuptake_arow,     &
-                &       nuptake_avegrow,   nuptakerow,       nuptakevegrow,    &
+                &       soilnmasrow,       ndemand_wprow,    ndemandveg_wprow, &
+                &       nuptake_p_nh4row,  nuptakeveg_p_nh4row,                &
+                &       nuptake_p_no3row,  nuptakeveg_p_no3row,                &
+                &       nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,       &
+                &       nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row,       &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3550,6 +3598,8 @@ contains
                 &       pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,   &
                 &       lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,      &
                 &       lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,    &
+                &       nlmaxtgat,   nsmaxtgat,   nrmaxtgat,                   &
+                &       lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat, &
                 &       tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,vgbiomasgat_s,&
                 &       gavgltmsgat,                                           &
                 &       stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,   &
@@ -3584,23 +3634,25 @@ contains
                 &       anmossgat,rmlmossgat,gppmossgat,armossgat,nppmossgat,  &
                 &       peatdepgat,  litrmsmossgat, Cmossmasgat,dmossgat,      &
                 &       ipeatlandgat,pddgat,        wetfrac_presgat,           &
-                &       bnfgat,            bnfveggat,      bnf_anthropgat,     &
-                &       bnf_naturalgat,    nh4_massgat,    no3_massgat,        &
-                &       nitrifgat,         nitrifveggat,   soilPHgat,          &
-                &       no_nitgat,         no_nitveggat,   no_denitgat,        &
-                &       no_denitveggat,    no_nitdenitgat, no_nitdenitveggat,  &
-                &       n2o_nitgat,        n2o_nitveggat,  n2o_denitgat,       &
-                &       n2o_denitveggat,   n2o_nitdenitgat,n2o_nitdenitveggat, &
-                &       n2_denitgat,       n2_denitveggat, nvolgat,            &
-                &       nvolveggat,        nleachgat,      nleachveggat,       &
-                &       appl_fertgat,      ndep_ammgat,    ndep_nitgat,        &
-                &       ngleafmasgat,      ngleafmasgat_ns,ngleafmasgat_s,     &
-                &       nbleafmasgat,      nstemmassgat,   nstemmassgat_ns,    &
-                &       nstemmassgat_s,    nrootmassgat,   nrootmassgat_ns,    &
-                &       nrootmassgat_s,    nlitrmassgat,   soilnmasgat,        &
-                &       ndemandgat,        ndemandveggat,  nuptake_pgat,       &
-                &       nuptake_pveggat,   nuptake_agat,   nuptake_aveggat,    &
-                &       nuptakegat,        nuptakeveggat)
+                &       bnfgat,             bnfveggat,      bnf_anthropgat,     &
+                &       bnf_naturalgat,     nh4_massgat,    no3_massgat,        &
+                &       nitrifgat,          nitrifveggat,   soilPHgat,          &
+                &       no_nitgat,          no_nitveggat,   no_denitgat,        &
+                &       no_denitveggat,     no_nitdenitgat, no_nitdenitveggat,  &
+                &       n2o_nitgat,         n2o_nitveggat,  n2o_denitgat,       &
+                &       n2o_denitveggat,    n2o_nitdenitgat,n2o_nitdenitveggat, &
+                &       n2_denitgat,        n2_denitveggat, nvolgat,            &
+                &       nvolveggat,         nleachgat,      nleachveggat,       &
+                &       appl_fertgat,       ndep_ammgat,    ndep_nitgat,        &
+                &       ngleafmasgat,       ngleafmasgat_ns,ngleafmasgat_s,     &
+                &       nbleafmasgat,       nstemmassgat,   nstemmassgat_ns,    &
+                &       nstemmassgat_s,     nrootmassgat,   nrootmassgat_ns,    &
+                &       nrootmassgat_s,     nlitrmassgat,   soilnmasgat,        &
+                &       ndemand_wpgat,      ndemandveg_wpgat, nuptake_p_nh4gat, &
+                &       nuptakeveg_p_nh4gat,nuptake_p_no3gat,                   &
+                &       nuptakeveg_p_nh4gat,nuptake_a_actl_nh4gat,              &
+                &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,        &
+                &       nuptakeveg_a_actl_no3gat)
 
             if(ncount.eq.nday) then
 

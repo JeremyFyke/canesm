@@ -7,10 +7,11 @@ OBJ = fileIOModule.o ctem_params.o ctem_statevars.o class_statevars.o peatlands_
 	DIASURFZ.o SCREENRH.o TFREEZ.o TSPOST.o CHKWAT.o CLASST.o DRCOEF.o SLDIAG.o TMCALC.o TSPREP.o \
 	CLASSA.o CLASSW.o FLXSURFZ.o SNINFL.o TMELT.o TWCALC.o CLASSB.o CLASSZ.o GATPREP.o SNOADD.o \
 	TNPOST.o WEND.o balcar.o ORDLEG.o mainres.o allocate.o phenolgy.o turnover.o mortality.o \
-	disturb.o ctems2.o landuse_change_mod.o soil_ch4uptake.o \
-	competition_mod.o hetres_mod.o ctemUtilities.o ctem.o outputManager.o prepareOutputs.o  \
-	model_state_drivers.o read_from_job_options.o metModule.o main.o xmlParser.o xmlManager.o \
-        bnf.o n_processes.o volatil.o nitrification.o denitrification.o nleach.o nuptake.o balnitro.o CLASSIC.o
+	disturb.o ctems2.o landuse_change_mod.o soil_ch4uptake.o competition_mod.o hetres_mod.o \
+  bnf.o n_processes.o volatil.o nitrification.o denitrification.o nleach.o nuptake.o \
+	nallocate.o nlitter.o balnitro.o \
+	ctemUtilities.o ctem.o outputManager.o prepareOutputs.o model_state_drivers.o \
+	read_from_job_options.o metModule.o main.o xmlParser.o xmlManager.o CLASSIC.o
 
 # This is the directory our .o and .mod files will be put into. (except for supercomputer runs where they are just dumped in
 # same directory as the Makefile

@@ -182,14 +182,23 @@ real, parameter :: mu_n2o_denit= 4.57E-2    !<coeff. for N2O loss through denitr
 real, parameter :: denitswthrsh= 0.2        !<soil wetness onset threshold for denitrification.
 real, parameter :: ntolerance  = 1.E-4      !<our tolerance for balancing N budget in g N/m2
 real, parameter :: nleach_coeff= 1.15E-3    !<coeff. for nitrogen leaching
-real, parameter :: upta_coeff  = 4.92E-5    !<coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+real, parameter :: coeff_a     = 4.92E-5    !<coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+real, parameter :: coeff_p_nh4 = 1.0        !<coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+real, parameter :: coeff_p_no3 = 1.0        !<coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
 real, parameter :: b_nh4       = 1.0        !<sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
 real, parameter :: b_no3       = 1.0        !<sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
 real, parameter :: kphalf      = 3.0        !<half-saturation constant for nitrogen uptake, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_leaf !>leaf C:N ratio for individual PFTs, following Huang et al. (2016)
-real, dimension(:), allocatable :: c2n_stem !>stem C:N ratio for individual PFTs, following Huang et al. (2016)
-real, dimension(:), allocatable :: c2n_root !>root C:N ratio for individual PFTs, following Huang et al. (2016)
+real, parameter :: nresorp_coeff= 0.54      !<leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
+real, dimension(:), allocatable :: c2n_lmax !>max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_smax !>max stem C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_rmax !>max root C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_lmin !>min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_smin !>min stem C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_rmin !>min root C:N ratio for individual PFTs, following Wania et al. (2012)
 
+real, dimension(:), allocatable :: ngleafmasmax  !> L pool's max for each PFT estimated from model values during normal growth mode.
+real, dimension(:), allocatable :: nstemmassmax  !> S pool's max for each PFT estimated from model values during normal growth mode.
+real, dimension(:), allocatable :: nrootmassmax  !> R pool's max for each PFT estimated from model values during normal growth mode.
 
 ! disturbance parameters: ------------
 
@@ -540,10 +549,16 @@ subroutine allocateParamsCTEM()
             gleafmasmax(kk),&
             stemmassmax(kk),&
             rootmassmax(kk),&
+            ngleafmasmax(kk),&
+            nstemmassmax(kk),&
+            nrootmassmax(kk),&
             re_alloc(kk),&
-            c2n_leaf(kk),&
-            c2n_stem(kk),&
-            c2n_root(kk))
+            c2n_lmax(kk),&
+            c2n_smax(kk),&
+            c2n_rmax(kk),&
+            c2n_lmin(kk),&
+            c2n_smin(kk),&
+            c2n_rmin(kk))
 
 end subroutine allocateParamsCTEM
 !!@}
@@ -750,10 +765,16 @@ subroutine readin_params
         gleafmasmax,&
         stemmassmax,&
         rootmassmax,&
+        ngleafmasmax,&
+        nstemmassmax,&
+        nrootmassmax,&
         re_alloc,&
-        c2n_leaf,&
-        c2n_stem,&
-        c2n_root
+        c2n_lmax,&
+        c2n_smax,&
+        c2n_rmax,&
+        c2n_lmin,&
+        c2n_smin,&
+        c2n_rmin
 
 
 
