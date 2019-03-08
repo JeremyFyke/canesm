@@ -2,7 +2,7 @@ cpp1   ---- Various model run-time parameters converted from update
 cpp1        directives
 
 cpp1   ---- Set the use of solar variability.
-#define with_solvar
+#undef with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
 #define explvol
@@ -36,6 +36,7 @@ cpp1   ---- Use new snow albedo paramterization (defined) or CLASS 3.6 parameter
 
 cpp1   ---- Use PAM aerosol model.
 #undef pla
+#undef pam
 #if defined pla
 cpp1   ---- Use aerosol and cloud droplet forcing data set.
 #undef pfrc
@@ -109,10 +110,15 @@ cpp1   ---- Flag for using inverse calculation of emissions from concentrations
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
 #define specified_co2
 
-cpp1   ---- Flag for using decoupled radiation (ie GHG constant) in full
-cpp1   ---- carbon cycle model
+cpp1   ---- Flag for using decoupled radiation (ie PI CO2) in full
+cpp1   ---- carbon cycle model. I.E biogeochemically coupled simulation
 cpp1   ---- NOTE: Only active when "carbon" switch is!!!
 #undef decoupled_rad_co2
+
+cpp1   ---- Flag for using decoupled biogeochemistry (ie PI CO2) in full
+cpp1   ---- carbon cycle model. I.E in radiatively coupled simulation
+cpp1   ---- NOTE: Only active when "carbon" switch is!!!
+#define decoupled_bgc_co2
 #endif
 
 cpp1   ---- Flag to set instantaneous doubling of CO2
@@ -125,7 +131,7 @@ cpp1   ---- Flag to set instantaneous octupling of CO2
 #undef co2_x8
 
 cpp1   ---- Flag to set 1% per year increase of CO2
-#undef co2_1ppy
+#define co2_1ppy
 
 #undef histemi
 #define emists
@@ -222,5 +228,4 @@ cpp1   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
 #define use_canam_32bit
 
 cpp1   ---- Set the use of relaxation/nudging
-#define relax
-
+#undef relax
