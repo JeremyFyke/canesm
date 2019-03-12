@@ -911,12 +911,6 @@ contains
         real, pointer, dimension(:,:,:) :: lygleafmasmaxrow
         real, pointer, dimension(:,:,:) :: lystemmassmaxrow
         real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
-        real, pointer, dimension(:,:,:) :: nlmaxtrow
-        real, pointer, dimension(:,:,:) :: nsmaxtrow
-        real, pointer, dimension(:,:,:) :: nrmaxtrow
-        real, pointer, dimension(:,:,:) :: lyngleafmasmaxrow
-        real, pointer, dimension(:,:,:) :: lynstemmassmaxrow
-        real, pointer, dimension(:,:,:) :: lynrootmassmaxrow
         real, pointer, dimension(:,:,:) :: tymaxlairow
         real, pointer, dimension(:,:)   :: vgbiomasrow
         real, pointer, dimension(:,:)   :: vgbiomasnsrow
@@ -1158,12 +1152,6 @@ contains
         real, pointer, dimension(:,:) :: lygleafmasmaxgat
         real, pointer, dimension(:,:) :: lystemmassmaxgat
         real, pointer, dimension(:,:) :: lyrootmassmaxgat
-        real, pointer, dimension(:,:) :: nlmaxtgat
-        real, pointer, dimension(:,:) :: nsmaxtgat
-        real, pointer, dimension(:,:) :: nrmaxtgat
-        real, pointer, dimension(:,:) :: lyngleafmasmaxgat
-        real, pointer, dimension(:,:) :: lynstemmassmaxgat
-        real, pointer, dimension(:,:) :: lynrootmassmaxgat
         real, pointer, dimension(:,:) :: tymaxlaigat
         real, pointer, dimension(:)   :: vgbiomasgat
         real, pointer, dimension(:)   :: vgbiomasgat_ns
@@ -2119,12 +2107,6 @@ contains
         lygleafmasmaxrow  => vrot%lygleafmasmax
         lystemmassmaxrow  => vrot%lystemmassmax
         lyrootmassmaxrow  => vrot%lyrootmassmax
-        nlmaxtrow         => vrot%nlmaxt
-        nsmaxtrow         => vrot%nsmaxt
-        nrmaxtrow         => vrot%nrmaxt
-        lyngleafmasmaxrow => vrot%lyngleafmasmax
-        lynstemmassmaxrow => vrot%lynstemmassmax
-        lynrootmassmaxrow => vrot%lynrootmassmax
         tymaxlairow       => vrot%tymaxlai
         vgbiomasrow       => vrot%vgbiomas
         vgbiomasnsrow     => vrot%vgbiomas_ns
@@ -2375,12 +2357,6 @@ contains
         lygleafmasmaxgat  => vgat%lygleafmasmax
         lystemmassmaxgat  => vgat%lystemmassmax
         lyrootmassmaxgat  => vgat%lyrootmassmax
-        nlmaxtgat         => vgat%nlmaxt
-        nsmaxtgat         => vgat%nsmaxt
-        nrmaxtgat         => vgat%nrmaxt
-        lyngleafmasmaxgat => vgat%lyngleafmasmax
-        lynstemmassmaxgat => vgat%lynstemmassmax
-        lynrootmassmaxgat => vgat%lynrootmassmax
         tymaxlaigat       => vgat%tymaxlai
         vgbiomasgat       => vgat%vgbiomas
         vgbiomasgat_ns    => vgat%vgbiomas_ns
@@ -3012,9 +2988,7 @@ contains
                     bleafmasgat, soilcmasgat, ailcbgat,     flhrlossgat,     &
                     pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,     &
                     lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,        &
-                    nlmaxtgat,   nsmaxtgat,   nrmaxtgat,                     &
                     lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,      &
-                    lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,   &
                     tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,vgbiomasgat_s,  &
                     gavgltmsgat,                                             &
                     stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,     &
@@ -3082,9 +3056,7 @@ contains
                     ailcbrow,    flhrlossrow,                                &
                     pandaysrow,  lfstatusrow, grwtheffrow,   lystmmasrow,    &
                     lyrotmasrow, lmaxtrow,    smaxtrow,      rmaxtrow,       &
-                    nlmaxtrow,   nsmaxtrow,   nrmaxtrow,                     &
                     lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow,    &
-                    lyngleafmasmaxrow, lynstemmassmaxrow, lynrootmassmaxrow, &
                     tymaxlairow, vgbiomasrow, vgbiomasnsrow,vgbiomassrow,    &
                     gavgltmsrow,                                             &
                     stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,     &
@@ -3317,9 +3289,8 @@ contains
                         &       zolncgat,      rmatctemgat,   rmatcgat,   ailcbgat,     &
                         &       flhrlossgat,   pandaysgat,    lfstatusgat,grwtheffgat,  &
                         &       lystmmasgat,   lyrotmasgat,   lmaxtgat,   smaxtgat,     &
-                        &       rmaxtgat,      nlmaxtgat,     nsmaxtgat,  nrmaxtgat,    &
+                        &       rmaxtgat,                                               &
                         &       lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat,   &
-                        &       lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,  &
                         &       tymaxlaigat,   vgbiomasgat,                             &
                         &       vgbiomasgat_ns,               vgbiomasgat_s,            &
                         &       gavgltmsgat,   gavgscmsgat,   stmhrlosgat,slaigat,      &
@@ -3523,8 +3494,6 @@ contains
                 &       pandaysrow,   lfstatusrow,  grwtheffrow,  lystmmasrow,&
                 &       lyrotmasrow,  lmaxtrow,     smaxtrow,     rmaxtrow,   &
                 &       lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,   &
-                &       nlmaxtrow,    nsmaxtrow,    nrmaxtrow,                &
-                &       lyngleafmasmaxrow,lynstemmassmaxrow,lynrootmassmaxrow,&
                 &       tymaxlairow,  vgbiomasrow,  vgbiomasnsrow,            &
                 &       vgbiomassrow, gavgltmsrow,                            &
                 &       stmhrlosrow,  bmasvegrow,   colddaysrow,  rothrlosrow,&
@@ -3598,8 +3567,6 @@ contains
                 &       pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,   &
                 &       lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,      &
                 &       lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,    &
-                &       nlmaxtgat,   nsmaxtgat,   nrmaxtgat,                   &
-                &       lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat, &
                 &       tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,vgbiomasgat_s,&
                 &       gavgltmsgat,                                           &
                 &       stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,   &

@@ -536,12 +536,6 @@ subroutine ctemInit(nltest,nmtest)
     real, pointer, dimension(:,:,:) :: lygleafmasmaxrow
     real, pointer, dimension(:,:,:) :: lystemmassmaxrow
     real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
-    real, pointer, dimension(:,:,:) :: nlmaxtrow
-    real, pointer, dimension(:,:,:) :: nsmaxtrow
-    real, pointer, dimension(:,:,:) :: nrmaxtrow
-    real, pointer, dimension(:,:,:) :: lyngleafmasmaxrow
-    real, pointer, dimension(:,:,:) :: lynstemmassmaxrow
-    real, pointer, dimension(:,:,:) :: lynrootmassmaxrow
     real, pointer, dimension(:,:)   :: peatdeprow
     real, pointer, dimension(:)     :: anmossac_t
     real, pointer, dimension(:)     :: rmlmossac_t
@@ -602,12 +596,6 @@ subroutine ctemInit(nltest,nmtest)
     lygleafmasmaxrow  => vrot%lygleafmasmax
     lystemmassmaxrow  => vrot%lystemmassmax
     lyrootmassmaxrow  => vrot%lyrootmassmax
-    nlmaxtrow         => vrot%nlmaxt
-    nsmaxtrow         => vrot%nsmaxt
-    nrmaxtrow         => vrot%nrmaxt
-    lyngleafmasmaxrow => vrot%lyngleafmasmax
-    lynstemmassmaxrow => vrot%lynstemmassmax
-    lynrootmassmaxrow => vrot%lynrootmassmax
     fcanrot           => class_rot%fcanrot
     gleafmasrow       => vrot%gleafmas
     gleafmasnsrow     => vrot%gleafmas_ns
@@ -695,12 +683,6 @@ subroutine ctemInit(nltest,nmtest)
     lygleafmasmaxrow(:,:,:)=0.0
     lystemmassmaxrow(:,:,:)=0.0
     lyrootmassmaxrow(:,:,:)=0.0
-    nlmaxtrow(:,:,:)  =0.0
-    nsmaxtrow(:,:,:)  =0.0
-    nrmaxtrow(:,:,:)  =0.0
-    lyngleafmasmaxrow(:,:,:)=0.0
-    lynstemmassmaxrow(:,:,:)=0.0
-    lynrootmassmaxrow(:,:,:)=0.0
 
     do 115 i = 1,nltest
         do 115 m = 1,nmtest

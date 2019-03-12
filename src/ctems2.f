@@ -17,9 +17,7 @@
      c      bleafmasrow, soilcmasrow, ailcbrow,     flhrlossrow,
      d      pandaysrow,  lfstatusrow, grwtheffrow,  lystmmasrow,
      e      lyrotmasrow, lmaxtrow,    smaxtrow,     rmaxtrow,
-     +      nlmaxtrow,   nsmaxtrow,   nrmaxtrow,
      +      lygleafmasmaxrow,lystemmassmaxrow,lyrootmassmaxrow,
-     +      lyngleafmasmaxrow,lynstemmassmaxrow,lynrootmassmaxrow,
      +      tymaxlairow, vgbiomasrow, vgbiomasnsrow,
      +      vgbiomassrow,gavgltmsrow,
      f      stmhrlosrow, bmasvegrow,  colddaysrow,  rothrlosrow,
@@ -92,9 +90,7 @@ c--
      7      bleafmasgat, soilcmasgat, ailcbgat,     flhrlossgat,
      8      pandaysgat,  lfstatusgat, grwtheffgat,  lystmmasgat,
      9      lyrotmasgat, lmaxtgat,    smaxtgat,     rmaxtgat,
-     +      nlmaxtgat,   nsmaxtgat,   nrmaxtgat,
      +      lygleafmasmaxgat,lystemmassmaxgat,lyrootmassmaxgat,
-     +      lyngleafmasmaxgat,lynstemmassmaxgat,lynrootmassmaxgat,
      +      tymaxlaigat, vgbiomasgat, vgbiomasgat_ns,
      +      vgbiomasgat_s,            gavgltmsgat,
      a      stmhrlosgat, bmasveggat,  colddaysgat,  rothrlosgat,
@@ -217,11 +213,6 @@ c
      +      lygleafmasmaxrow(nlat,nmos,icc),
      +      lystemmassmaxrow(nlat,nmos,icc),
      +      lyrootmassmaxrow(nlat,nmos,icc),
-     +      nlmaxtrow(nlat,nmos,icc), nsmaxtrow(nlat,nmos,icc),
-     +      nrmaxtrow(nlat,nmos,icc),
-     +      lyngleafmasmaxrow(nlat,nmos,icc),
-     +      lynstemmassmaxrow(nlat,nmos,icc),
-     +      lynrootmassmaxrow(nlat,nmos,icc),
      +      tymaxlairow(nlat,nmos,icc),
      a      vgbiomasrow(nlat,nmos),      vgbiomasnsrow(nlat,nmos),
      +      vgbiomassrow(nlat,nmos),     gavgltmsrow(nlat,nmos),
@@ -324,10 +315,7 @@ c
      9      lyrotmasgat(ilg,icc),       lmaxtgat(ilg,icc),
      +      smaxtgat(ilg,icc),          rmaxtgat(ilg,icc),
      +      lygleafmasmaxgat(ilg,icc),  lystemmassmaxgat(ilg,icc),
-     +      lyrootmassmaxgat(ilg,icc),  nlmaxtgat(ilg,icc),
-     +      nsmaxtgat(ilg,icc),         nrmaxtgat(ilg,icc),
-     +      lyngleafmasmaxgat(ilg,icc), lynstemmassmaxgat(ilg,icc),
-     +      lynrootmassmaxgat(ilg,icc),
+     +      lyrootmassmaxgat(ilg,icc),
      +      tymaxlaigat(ilg,icc),
      a      vgbiomasgat(ilg),           vgbiomasgat_ns(ilg),
      +      vgbiomasgat_s(ilg),         gavgltmsgat(ilg),
@@ -617,12 +605,6 @@ c
           lygleafmasmaxrow(ilmos(k),jlmos(k),l)= lygleafmasmaxgat(k,l)
           lystemmassmaxrow(ilmos(k),jlmos(k),l)= lystemmassmaxgat(k,l)
           lyrootmassmaxrow(ilmos(k),jlmos(k),l)= lyrootmassmaxgat(k,l)
-          nlmaxtrow(ilmos(k),jlmos(k),l)    = nlmaxtgat(k,l)
-          nsmaxtrow(ilmos(k),jlmos(k),l)    = nsmaxtgat(k,l)
-          nrmaxtrow(ilmos(k),jlmos(k),l)    = nrmaxtgat(k,l)
-          lyngleafmasmaxrow(ilmos(k),jlmos(k),l)= lyngleafmasmaxgat(k,l)
-          lynstemmassmaxrow(ilmos(k),jlmos(k),l)= lynstemmassmaxgat(k,l)
-          lynrootmassmaxrow(ilmos(k),jlmos(k),l)= lynrootmassmaxgat(k,l)
           tymaxlairow(ilmos(k),jlmos(k),l)  = tymaxlaigat(k,l)
           stmhrlosrow(ilmos(k),jlmos(k),l)  = stmhrlosgat(k,l)
           bmasvegrow(ilmos(k),jlmos(k),l)   = bmasveggat(k,l)

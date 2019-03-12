@@ -470,11 +470,7 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: lygleafmasmax          !< last year maximum of the gleafmas
     real, allocatable, dimension(:,:,:) :: lystemmassmax          !< last year maximum of the stemmass
     real, allocatable, dimension(:,:,:) :: lyrootmassmax          !< last year maximum of the rootmass
-    real, allocatable, dimension(:,:,:) :: lyngleafmasmax         !< last year maximum of the ngleafmas
-    real, allocatable, dimension(:,:,:) :: lynstemmassmax         !< last year maximum of the nstemmass
-    real, allocatable, dimension(:,:,:) :: lynrootmassmax         !< last year maximum of the nrootmass
     real, allocatable, dimension(:,:,:) :: lmaxt,  smaxt,  rmaxt  !< temp vars to find previous year C pool max
-    real, allocatable, dimension(:,:,:) :: nlmaxt, nsmaxt, nrmaxt !< temp vars to find previous year N pool max
 
 end type veg_rot
 
@@ -797,11 +793,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: lygleafmasmax          !< last year maximum of the gleafmas
     real, allocatable, dimension(:,:) :: lystemmassmax          !< last year maximum of the stemmass
     real, allocatable, dimension(:,:) :: lyrootmassmax          !< last year maximum of the rootmass
-    real, allocatable, dimension(:,:) :: lyngleafmasmax         !< last year maximum of the gnleafmas
-    real, allocatable, dimension(:,:) :: lynstemmassmax         !< last year maximum of the nstemmass
-    real, allocatable, dimension(:,:) :: lynrootmassmax         !< last year maximum of the nrootmass
     real, allocatable, dimension(:,:) :: lmaxt,  smaxt,  rmaxt  !< temp vars to find previous year C pool
-    real, allocatable, dimension(:,:) :: nlmaxt, nsmaxt, nrmaxt !< temp vars to find previous year N pool
 
 end type veg_gat
 
@@ -1594,12 +1586,6 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%lygleafmasmax(nlat,nmos,icc),&
          vrot%lystemmassmax(nlat,nmos,icc),&
          vrot%lyrootmassmax(nlat,nmos,icc),&
-         vrot%nlmaxt(nlat,nmos,icc),&
-         vrot%nsmaxt(nlat,nmos,icc),&
-         vrot%nrmaxt(nlat,nmos,icc),&
-         vrot%lyngleafmasmax(nlat,nmos,icc),&
-         vrot%lynstemmassmax(nlat,nmos,icc),&
-         vrot%lynrootmassmax(nlat,nmos,icc),&
          vrot%ngleafmas(nlat,nmos,icc),&
          vrot%ngleafmas_ns(nlat,nmos,icc),&
          vrot%ngleafmas_s(nlat,nmos,icc),&
@@ -1989,12 +1975,6 @@ allocate(vgat%grclarea(ilg),&
          vgat%lygleafmasmax(ilg,icc),&
          vgat%lystemmassmax(ilg,icc),&
          vgat%lyrootmassmax(ilg,icc),&
-         vgat%nlmaxt(ilg,icc),&
-         vgat%nsmaxt(ilg,icc),&
-         vgat%nrmaxt(ilg,icc),&
-         vgat%lyngleafmasmax(ilg,icc),&
-         vgat%lynstemmassmax(ilg,icc),&
-         vgat%lynrootmassmax(ilg,icc),&
          vgat%ngleafmas (ilg,icc),&
          vgat%ngleafmas_ns (ilg,icc),&
          vgat%ngleafmas_s (ilg,icc),&

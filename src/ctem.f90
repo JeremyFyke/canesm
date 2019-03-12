@@ -37,9 +37,8 @@
      &                    zolnc,    rmatctem,    rmatc,     ailcb,        &
      &                    flhrloss, pandays,     lfstatus,  grwtheff,     &
      &                    lystmmas, lyrotmas,    lmaxt,     smaxt,        &
-     &                    rmaxt,    nlmaxt,      nsmaxt,    nrmaxt,       &
+     &                    rmaxt,                                          &
      &                    lygleafmasmax, lystemmassmax, lyrootmassmax,    &
-     &                    lyngleafmasmax, lynstemmassmax, lynrootmassmax, &
      &                    tymaxlai, vgbiomas,    vgbiomas_ns,vgbiomas_s,  &
      &                    gavgltms, gavgscms,    stmhrlos,  slai,         &
      &                    bmasveg,  cmasvegc,    colddays,  rothrlos,     &
@@ -494,7 +493,8 @@ real,dimension(ilg,icc),intent(out)    :: nuptakeveg_a_actl_nh4  !<actual active
 real,dimension(ilg),intent(out)        :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(out)    :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(out)        :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
-
+real,dimension(ilg,icc)                :: gl2bl_grass_cflux      !<carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)                :: bl2ltr_grass_cflux     !<litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -683,13 +683,9 @@ real daylngth(ilg)           !< day length as a function of latitude
 real lygleafmasmax(ilg,icc)  !< last year maximum of the gleafmas
 real lystemmassmax(ilg,icc)  !< last year maximum of the stemmass
 real lyrootmassmax(ilg,icc)  !< last year maximum of the rootmass
-real lyngleafmasmax(ilg,icc) !< last year maximum of the ngleafmas
-real lynstemmassmax(ilg,icc) !< last year maximum of the nstemmass
-real lynrootmassmax(ilg,icc) !< last year maximum of the nrootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc)  !<temp vars to find previous year C pool max
-real nlmaxt(ilg,icc),nsmaxt(ilg,icc),nrmaxt(ilg,icc) !<temp vars to find previous year N pool max
 
-write(*,*)'iday =',iday,'-----------------------'
+!write(*,*)'iday =',iday,'-----------------------'
 
 !>
 !>     ---------------------------------------------------------------
@@ -1676,6 +1672,7 @@ endif !PFTCompetition
 !>Preventing negative pools for two situations that happens during positive
 !>and negative net change. This does not happen very frequently.
 
+          !A) -ve _ns pool when leafns2s=0 & netchange.lt.0
           if(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and.     &
              leafns2s_stp(i,j).eq.0.0 .and. ntchlveg(i,j).lt.0.0 ) then
              if ((gleafmas_s(i,j) + ntchlveg(i,j)).ge.0.0) then
@@ -1687,11 +1684,13 @@ endif !PFTCompetition
                 gleafmas_ns(i,j) = gleafmas_ns(i,j)
                 gleafmas_s(i,j)  = gleafmas_s(i,j)
              endif
+          !B) -ve _ns pool when leafns2s .gt. netchange
           elseif(gleafmas_ns(i,j)-leafns2s_stp(i,j)+ntchlveg(i,j).lt.0.0 .and. &
              leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j).gt.0.0 ) then
              leafns2s_stp(i,j)= ntchlveg(i,j)
              gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j)+ ntchlveg(i,j)
              gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
+          !C) normal situation: net change will be subtracted out from _ns pool
           else
              gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j)+ ntchlveg(i,j)
              gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
@@ -1884,7 +1883,8 @@ call phenolgy(gleafmas, gleafmas_ns, gleafmas_s, bleafmas,    &
      &        nol2pfts, fcancmx,     isand,                   &
      &        flhrloss, leaflitr,    lfstatus,   pandays,     &
      &        colddays, thicec,      lfthrs,     re_alloc_s2l,&
-     &        re_alloc_r2l,          re_alloc_sr2l)
+     &        re_alloc_r2l, re_alloc_sr2l, gl2bl_grass_cflux, &
+     &        bl2ltr_grass_cflux)
 !
 !    -------------------------------------------------------------------
 !>
@@ -2228,12 +2228,12 @@ if (Ncycle_on) then
                     ipeatland,             ROFB,                  CFLUX_GA,              USTARBS_GA,           &
                     QFC,                   rootdpth,              soilPH,                nfertil,              &
                     ndeposit,              ntchlveg,              ntchsveg,              ntchrveg,             &
-                    gleafmas,              bleafmas,              stemmass,              rootmass,             &
-                    leafns2s,              stemns2s,              rootns2s,                                    &
-                    nol2pfts,              tltrleaf,              tltrstem,              tltrroot,             &
-                    re_alloc_sr2l,         ailcg,                 lfthrs,                afrleaf_redu_nh,      &
-                    afrleaf_redu_sh,       nlmaxt,                nsmaxt,                nrmaxt,               &
-                    lyngleafmasmax,        lynstemmassmax,        lynrootmassmax,                              &
+                    gleafmas,              gleafmas_ns,           gleafmas_s,            bleafmas,             &
+                    stemmass,              stemmass_ns,           stemmass_s,            rootmass,             &
+                    rootmass_ns,           rootmass_s,            leafns2s,              stemns2s,             &
+                    rootns2s,              nol2pfts,              tltrleaf,              tltrstem,             &
+                    tltrroot,              gl2bl_grass_cflux,     bl2ltr_grass_cflux,    re_alloc_sr2l,        &
+                    ailcg,                 lfthrs,                afrleaf_redu_nh,       afrleaf_redu_sh,      &
                     ngleafmas,             ngleafmas_g,           ngleafmas_ns,          ngleafmas_s,          &
                     nbleafmas,             nbleafmas_g,           nstemmass,             nstemmass_g,          &
                     nstemmass_ns,          nstemmass_s,           nrootmass,             nrootmass_g,          &

@@ -104,7 +104,8 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
 !------------------- inputs above this line ----------------------
              &       flhrloss,   leaflitr,       lfstatus,      pandays,     &
              &       colddays,   thice,          lfthrs,        re_alloc_s2l,&
-             &       re_alloc_r2l, re_alloc_sr2l)
+             &       re_alloc_r2l, re_alloc_sr2l, gl2bl_grass_cflux,         &
+             &       bl2ltr_grass_cflux)
 !     --- variables which are updated and outputs above this line ----
 !
 !               Canadian Terrestrial Ecosystem Model (CTEM)
@@ -236,6 +237,9 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
       real ns_s2sr,ns_r2sr        !temporary ratios for nonstructural stem/(stem+root) and root/(stem+root) pools
       real lwrtemp                !temporary value to set two different PFT4's lwrthrsh before and after summer solstice.
 
+      real gl2bl_grass_cflux(ilg,icc)    !carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle
+      real bl2ltr_grass_cflux(ilg,icc)   !litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle
+
       character(8) :: pftkind
 !>
 !!------------------------------------------------------------------
@@ -281,6 +285,8 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
           flhrloss(i,j)     =0.0
           flhrloss_ns(i,j)  =0.0
           flhrloss_s(i,j)   =0.0
+          gl2bl_grass_cflux(i,j)  =0.0
+          bl2ltr_grass_cflux(i,j)  =0.0
 150     continue
 140   continue
 !>
@@ -1340,11 +1346,13 @@ do 410 i = il1, il2
 
           if(gleafmas(i,j).lt.0.0) then
             bleafmas(i,j)   = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+gleafmas(i,j)
+            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+gleafmas(i,j)
             gleafmas(i,j)   = 0.0
             gleafmas_ns(i,j)= 0.0
             gleafmas_s(i,j) = 0.0
           else
             bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)
+            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)
           endif
           nrmlloss(i,j)   = 0.0
           nrmlloss_ns(i,j)= 0.0
@@ -1359,9 +1367,11 @@ do 410 i = il1, il2
 !>we assume life span of brown grass is 10% that of green grass
 !!but this is an adjustable parameter.
           if (leapnow) then
-            nrmlloss(i,j) = bleafmas(i,j)*(1.0-exp(-1.0/(0.10*366.0*lfespany(n))))
+            nrmlloss(i,j)  = bleafmas(i,j)*(1.0-exp(-1.0/(0.10*366.0*lfespany(n))))
+            bl2ltr_grass_cflux(i,j)= nrmlloss(i,j)
           else
-            nrmlloss(i,j) = bleafmas(i,j)*(1.0-exp(-1.0/(0.10*365.0*lfespany(n))))
+            nrmlloss(i,j)  = bleafmas(i,j)*(1.0-exp(-1.0/(0.10*365.0*lfespany(n))))
+            bl2ltr_grass_cflux(i,j)= nrmlloss(i,j)
           endif
          endif
 

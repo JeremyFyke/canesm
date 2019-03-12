@@ -27,10 +27,11 @@
 
 
 
-subroutine nlitter(il1, il2, fcancmx, spinfast, lfstatus, deltat, tltrleaf, tltrstem, tltrroot, &
-                     gleafmas, bleafmas, stemmass, rootmass, ngleafmas, nstemmass, nrootmass,   &
+subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat, tltrleaf, tltrstem, tltrroot, &
+                   gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, gleafmas_s, bleafmas, stemmass, rootmass,     &
+                   ngleafmas, ngleafmas_s, nbleafmas, nstemmass, nstemmass_s, nrootmass, nrootmass_s, c2n_leaf,   &
                  !--- input variables above this line
-                     nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r)
+                   gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r)
                  !--- output variables above this line
 
 !-------------------------------------------------
@@ -47,64 +48,46 @@ implicit none
 !ican: number of class pfts, currently 4
 
 !----- inputs
-integer :: il1       !<il1=1
-integer :: il2       !<il2=ilg (no. of grid cells in latitude circle)
-integer :: iday      !<day of year
-real,dimension(ilg)         :: afrleaf_redu_sh      !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
-!
-integer,intent(in)          :: spinfast  !<spinup factor for soil carbon & nitrogen pools
-integer,dimension(ilg,icc)  :: lfstatus  !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-! integer,dimension(icc)      :: sort      !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-real                        :: deltat    !<CTEM timestep in days
-! real,dimension(ilg)         :: radj      !<latitude in radians
-real,dimension(ilg,icc)     :: fcancmx              !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg,icc)     :: ngleafmas            !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass            !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass            !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-! real,dimension(ilg,icc)     :: nrootmass_ns         !<non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: tltrleaf             !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
-real,dimension(ilg,icc)     :: tltrstem             !<total carbon stem litter fall rate (u-mol co2/m2.sec)
-real,dimension(ilg,icc)     :: tltrroot             !<total carbon root litter fall rate (u-mol co2/m2.sec)
-real,dimension(ilg,icc)     :: gleafmas             !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)     :: bleafmas             !<brown leaf carbon mass for individual PFTs (\f$kg c/m^2\f$)
-real,dimension(ilg,icc)     :: stemmass             !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)     :: rootmass             !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
-! real,dimension(ilg,icc)     :: re_alloc_sr2l        !<reallocated non-structural C (i.e. NSC) from stem and root to leaves during leaf out
-! real,dimension(ilg,icc)     :: ailcg                !<green lai for ctem's 9 pfts
-! real,dimension(ilg,icc)     :: lfthrs               !<threshold lai to determine leaf status
-! real,dimension(ilg)         :: afrleaf_redu_nh      !<coeff. for reducing afrleaf after summer solstice in northern hemisphere
-!
-!
-!
+integer                     :: il1                !<il1=1
+integer                     :: il2                !<il2=ilg (no. of grid cells in latitude circle)
+integer                     :: iday               !<day of year
+real,dimension(ilg)         :: afrleaf_redu_sh    !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
+integer,intent(in)          :: spinfast           !<spinup factor for soil carbon & nitrogen pools
+integer,dimension(ilg,icc)  :: lfstatus           !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
+integer,dimension(icc)      :: sort               !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+real                        :: deltat             !<CTEM timestep in days
+real,dimension(ilg,icc)     :: fcancmx            !<max. fractional coverage of ctem's 9 pfts
+real,dimension(ilg,icc)     :: ngleafmas          !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: ngleafmas_s        !<structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: nbleafmas          !<brown leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: nstemmass          !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: nstemmass_s        !<structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: nrootmass          !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: nrootmass_s        !<structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)     :: tltrleaf           !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
+real,dimension(ilg,icc)     :: tltrstem           !<total carbon stem litter fall rate (u-mol co2/m2.sec)
+real,dimension(ilg,icc)     :: tltrroot           !<total carbon root litter fall rate (u-mol co2/m2.sec)
+real,dimension(ilg,icc)     :: gleafmas           !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)     :: gleafmas_s         !<structural green leaf carbon mass for individual PFTs (\f$kg c/m^2\f$)
+real,dimension(ilg,icc)     :: bleafmas           !<brown leaf carbon mass for individual PFTs (\f$kg c/m^2\f$)
+real,dimension(ilg,icc)     :: stemmass           !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)     :: rootmass           !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)     :: gl2bl_grass_cflux  !<carbon flux from gleafmas to bleafmass (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)     :: bl2ltr_grass_cflux !<litter carbon flux from bleafmas to litrmass (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)     :: c2n_leaf           !<simulated daily C:N ratio for leaves
+
 !----- outputs
 
-real,intent(out),dimension(ilg,icc) :: nlitrveg_l        !<leaf N litterfall (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc) :: nlitrveg_s        !<stem N litterfall (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc) :: nlitrveg_r        !<root N litterfall (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)     :: nlitr_l           !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)     :: nlitr_s           !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)     :: nlitr_r           !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
-! real,intent(out),dimension(ilg,icc)   :: nallocveg_l       !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
-! real,intent(out),dimension(ilg,icc)   :: nallocveg_s       !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
-! real,intent(out),dimension(ilg,icc)   :: nallocveg_r       !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
-!
+real,intent(out),dimension(ilg,icc) :: nlitrveg_l         !<leaf N litterfall (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc) :: nlitrveg_s         !<stem N litterfall (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc) :: nlitrveg_r         !<root N litterfall (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
+
 !----- local variables
+
 integer i,j
 character(8) :: pftkind
-! real :: temp, diff
-real :: gleafltr_fr, nstemltr_fr, nrootltr_fr  !<fraction of gleafmas, stemmass, and rootmass C falling as litter
-! real :: ngleafmas_resorped                   !<resorped N from leaves in fall to be allocated to stem and roots
-! real :: nstemns2t                            !<temporary ratio for non-structural to total stem pool
-! real :: nrootns2t                            !<temporary ratio for non-structural to total root pool
-! real :: ns_s2sr                              !<temporary ratio for non-structural S to non-structural S+R pools
-! real :: ns_r2sr                              !<temporary ratio for non-structural R to non-structural S+R pools
-! real,dimension(ilg,icc) :: nre_allocveg_sr2l !<total N to be reallocated from S and R to L during leaf out (\f$g N/m^2 day\f$)
-! real,dimension(ilg,icc) :: naleaf            !<reduced allocation to leaves (\f$g N/m^2 day\f$)
-! real,dimension(ilg,icc) :: nastem            !<reduced allocation to stem (\f$g N/m^2 day\f$)
-! real,dimension(ilg,icc) :: naroot            !<reduced allocation to root (\f$g N/m^2 day\f$)
-!
-! ! real :: c2n_leaf, c2n_stem, c2n_root                !<daily C:N ratio for leaves, stem, and roots
-!
+real :: gleafltr_fr, stemltr_fr, rootltr_fr    !<fraction of gleafmas, stemmass, and rootmass C falling as litter
 real,dimension(ilg,icc)     :: ngleafmas_in    !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nstemmass_in    !<incoming stem N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nrootmass_in    !<incoming root N mass before being updated (\f$g N/m^2\f$)
@@ -114,25 +97,23 @@ real,dimension(ilg,icc)     :: nrootmass_out   !<outgoing root N mass after bein
 
 !-----
 gleafltr_fr= 0.0
-nstemltr_fr= 0.0
-nrootltr_fr= 0.0
+stemltr_fr= 0.0
+rootltr_fr= 0.0
 
 !-----
 
 do 100 i = il1, il2
-   nlitr_l(i)= 0.0
-   nlitr_s(i)= 0.0
-   nlitr_r(i)= 0.0
    do 110 j = 1, icc
-      nlitrveg_l(i,j)= 0.0
-      nlitrveg_s(i,j)= 0.0
-      nlitrveg_r(i,j)= 0.0
+      nlitrveg_l(i,j) = 0.0
+      nlitrveg_s(i,j) = 0.0
+      nlitrveg_r(i,j) = 0.0
       ngleafmas_in(i,j) = 0.0
       nstemmass_in(i,j) = 0.0
       nrootmass_in(i,j) = 0.0
       ngleafmas_out(i,j)= 0.0
       nstemmass_out(i,j)= 0.0
       nrootmass_out(i,j)= 0.0
+      gl2bl_grass_nflux(i,j)=0.0
 110 continue
 100 continue
 
@@ -144,59 +125,84 @@ do 120 j= 1,icc
 
      !Fraction of gleafmas, stemmass, and rootmass C falling as litter
      if (gleafmas(i,j).ne.0.0) then
-        gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/(gleafmas(i,j)+bleafmas(i,j)) !tltrleaf is converted to (kg C/m^2 .day)
+       if ((pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') .and. ngleafmas_s(i,j).ne.0.0) then
+          !gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/(gleafmas(i,j)+bleafmas(i,j)) !tltrleaf is converted to (kg C/m^2 .day)
+          !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./(gleafmas_s(i,j)/ngleafmas_s(i,j))      !/c2n_leaf(i,j)
+          gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2n_leaf(i,j)
+          !write(*,*)'j, c2n_leaf, gl2bl_grass_nflux= ',j,c2n_leaf(i,j),gl2bl_grass_nflux(i,j)
+          !write(*,*)'j, c2n_leaf, gl2bl_grass_nflux= ',j,(gleafmas_s(i,j)/ngleafmas_s(i,j)),gl2bl_grass_nflux(i,j)
+       else
+          gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf is converted to (kg C/m^2 .day)
+       endif
      endif
 
      if (stemmass(i,j).ne.0.0) then
-        nstemltr_fr = ((deltat/963.62)*tltrstem(i,j))/stemmass(i,j) !tltrstem is converted to (kg C/m^2 .day)
-        if(nstemltr_fr.gt.1.0)then
-!          write(*,*)'nstemltr_fr gt one at i=',i,' for pft=',j
-           nstemltr_fr= 1.0
+        stemltr_fr = ((deltat/963.62)*tltrstem(i,j))/stemmass(i,j) !tltrstem is converted to (kg C/m^2 .day)
+        if(stemltr_fr.gt.1.0)then
+!          write(*,*)'stemltr_fr gt one at i=',i,' for pft=',j
+           stemltr_fr= 1.0
         endif
      endif
 
      if (rootmass(i,j).ne.0.0) then
-        nrootltr_fr = ((deltat/963.62)*tltrroot(i,j))/rootmass(i,j) !tltrroot is converted to (kg C/m^2 .day)
-        if(nrootltr_fr.gt.1.0)then
-!           write(*,*)'nrootltr_fr gt one at i=',i,' for pft=',j
-           nrootltr_fr= 1.0
+        rootltr_fr = ((deltat/963.62)*tltrroot(i,j))/rootmass(i,j) !tltrroot is converted to (kg C/m^2 .day)
+        if(rootltr_fr.gt.1.0)then
+           write(*,*)'rootltr_fr gt one at i=',i,' for pft=',j
+           rootltr_fr= 1.0
         endif
      endif
 
      !leaf N resorption during fall season for dcd trees (calculated in nallocate.f90 subroutine) has been set to 54%
      !thus the remaining 46% goes to the leaf litter for these pfts.
      if (lfstatus(i,j).eq.3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
-         nlitrveg_l(i,j) = (1.0-nresorp_coeff)*gleafltr_fr*ngleafmas(i,j) !gleafmas N falling as litter (g N/m^2 day)
-     else !gleafmas N litter fall for dcd trees outside fall season, as well as all-year-round for the rest of pfts
+
+         nlitrveg_l(i,j) = (1.0-nresorp_coeff(sort(j)))*gleafltr_fr*ngleafmas(i,j) !gleafmas N falling as litter (g N/m^2 day)
+
+     elseif (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !gleafmas N litter fall for dcd trees outside fall season,
+                                                                         !as well as all-year-round for the rest of pfts except grasses
          nlitrveg_l(i,j) = gleafltr_fr*ngleafmas(i,j)
+
+     elseif(pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+
+         nlitrveg_l(i,j) = (bl2ltr_grass_cflux(i,j)/bleafmas(i,j))*nbleafmas(i,j)
+
      endif
 
-     nlitrveg_s(i,j) = nstemltr_fr*nstemmass(i,j) !stemmass N falling as litter
-     nlitrveg_r(i,j) = nrootltr_fr*nrootmass(i,j) !gleafmas N falling as litter
+     nlitrveg_s(i,j) = stemltr_fr*nstemmass_s(i,j) !stemmass N falling as litter
+     nlitrveg_r(i,j) = rootltr_fr*nrootmass_s(i,j) !gleafmas N falling as litter
 
-     !--- grid avg. N litterfall from L, S, and R (g N/m2 day)
-     nlitr_l(i)= nlitr_l(i)+ nlitrveg_l(i,j)*fcancmx(i,j)
-     nlitr_s(i)= nlitr_s(i)+ nlitrveg_s(i,j)*fcancmx(i,j)
-     nlitr_r(i)= nlitr_r(i)+ nlitrveg_r(i,j)*fcancmx(i,j)
 130 continue
 120 continue
 
 !--- Check mass conservation without actually updating the pools
 
 do 140 j= 1, icc
+   pftkind = pftlist(j)
    do 150 i = il1, il2
 
         if (spinfast.eq.1) then
            ngleafmas_in(i,j) = ngleafmas(i,j)
            nstemmass_in(i,j) = nstemmass(i,j)
            nrootmass_in(i,j) = nrootmass(i,j)
-           ngleafmas_out(i,j)= ngleafmas_in(i,j) - nlitrveg_l(i,j)
+           if (ngleafmas_in(i,j).gt.0.0) then
+             if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+                if (ngleafmas_s(i,j)- gl2bl_grass_nflux(i,j).gt.0.0) then
+                  ngleafmas_out(i,j)= ngleafmas_in(i,j) - gl2bl_grass_nflux(i,j)
+                endif
+             else !trees and crops
+                ngleafmas_out(i,j)= ngleafmas_in(i,j) - nlitrveg_l(i,j)
+             endif
+           endif
+
            nstemmass_out(i,j)= nstemmass_in(i,j) - nlitrveg_s(i,j)
            nrootmass_out(i,j)= nrootmass_in(i,j) - nlitrveg_r(i,j)
 
           if (ngleafmas_out(i,j).lt.0.0) then
               write(*,*)'ngleafmas lt zero at i=',i,' for pft=',j
-              write(*,*)'ngleafmas_out = ',ngleafmas_out(i,j)
+              write(*,*)'ngleafmas_in      = ',ngleafmas_in(i,j)
+              write(*,*)'ngleafmas_out     = ',ngleafmas_out(i,j)
+              write(*,*)'gl2bl_grass_nflux = ',gl2bl_grass_nflux(i,j)
+              write(*,*)'nlitrveg_l        = ',nlitrveg_l(i,j)
               call xit ('nlitter',-100)
           elseif (nstemmass_out(i,j).lt.0.0) then
               write(*,*)'nstemmass lt zero at i=',i,' for pft=',j
@@ -208,19 +214,27 @@ do 140 j= 1, icc
               call xit ('nlitter',-300)
           endif
 
-         if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) - nlitrveg_l(i,j)).gt.ntolerance) then
+         if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) - nlitrveg_l(i,j)).gt.ntolerance &
+             .and. (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ')) then
 
-                write(*,*)'imbalance in ngleafmas pool within the nmortality &
+                write(*,*)'imbalance in ngleafmas pool within the nlitter &
+                           subroutine at (i)=',i,'pft=',j
+
+         elseif (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) - gl2bl_grass_nflux(i,j)).gt.ntolerance &
+                 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')                           &
+                 .and. (ngleafmas_s(i,j)- gl2bl_grass_nflux(i,j).gt.0.0)) then
+
+                write(*,*)'imbalance in ngleafmas pool within the nlitter &
                            subroutine at (i)=',i,'pft=',j
 
          elseif (abs(nstemmass_in(i,j) - nstemmass_out(i,j) - nlitrveg_s(i,j)).gt.ntolerance) then
 
-               write(*,*)'imbalance in nstemmass pool within the nmortality &
+               write(*,*)'imbalance in nstemmass pool within the nlitter &
                           subroutine at (i)=',i,'pft=',j
 
          elseif (abs(nrootmass_in(i,j) - nrootmass_out(i,j) - nlitrveg_r(i,j)).gt.ntolerance) then
 
-               write(*,*)'imbalance in nrootmass pool within the nmortality &
+               write(*,*)'imbalance in nrootmass pool within the nlitter &
                           subroutine at (i)=',i,'pft=',j
 
          endif
