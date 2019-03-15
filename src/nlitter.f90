@@ -123,52 +123,53 @@ do 120 j= 1,icc
    pftkind = pftlist(j)
    do 130 i = il1, il2
 
-     !Fraction of gleafmas, stemmass, and rootmass C falling as litter
-     if (gleafmas(i,j).ne.0.0) then
-       if ((pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') .and. ngleafmas_s(i,j).ne.0.0) then
-          !gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/(gleafmas(i,j)+bleafmas(i,j)) !tltrleaf is converted to (kg C/m^2 .day)
-          !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./(gleafmas_s(i,j)/ngleafmas_s(i,j))      !/c2n_leaf(i,j)
-          gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2n_leaf(i,j)
-          !write(*,*)'j, c2n_leaf, gl2bl_grass_nflux= ',j,c2n_leaf(i,j),gl2bl_grass_nflux(i,j)
-          !write(*,*)'j, c2n_leaf, gl2bl_grass_nflux= ',j,(gleafmas_s(i,j)/ngleafmas_s(i,j)),gl2bl_grass_nflux(i,j)
-       else
-          gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf is converted to (kg C/m^2 .day)
+     !Fraction of gleafmas falling as litter
+       if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+         if (ngleafmas_s(i,j).gt.0.0) then
+
+          gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/gleafmas(i,j)) * ngleafmas(i,j)
+          ! CHECK THIS BACK AGAIN
+          !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2n_leaf(i,j)
+
+         endif
+       else !trees and crops
+          if (gleafmas(i,j).ne.0.0) then
+             gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf converted to (kg C/m^2 .day)
+          endif
        endif
-     endif
 
-     if (stemmass(i,j).ne.0.0) then
-        stemltr_fr = ((deltat/963.62)*tltrstem(i,j))/stemmass(i,j) !tltrstem is converted to (kg C/m^2 .day)
-        if(stemltr_fr.gt.1.0)then
-!          write(*,*)'stemltr_fr gt one at i=',i,' for pft=',j
-           stemltr_fr= 1.0
-        endif
-     endif
-
-     if (rootmass(i,j).ne.0.0) then
-        rootltr_fr = ((deltat/963.62)*tltrroot(i,j))/rootmass(i,j) !tltrroot is converted to (kg C/m^2 .day)
-        if(rootltr_fr.gt.1.0)then
-           write(*,*)'rootltr_fr gt one at i=',i,' for pft=',j
-           rootltr_fr= 1.0
-        endif
-     endif
 
      !leaf N resorption during fall season for dcd trees (calculated in nallocate.f90 subroutine) has been set to 54%
      !thus the remaining 46% goes to the leaf litter for these pfts.
-     if (lfstatus(i,j).eq.3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
-
-         nlitrveg_l(i,j) = (1.0-nresorp_coeff(sort(j)))*gleafltr_fr*ngleafmas(i,j) !gleafmas N falling as litter (g N/m^2 day)
-
-     elseif (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !gleafmas N litter fall for dcd trees outside fall season,
-                                                                         !as well as all-year-round for the rest of pfts except grasses
-         nlitrveg_l(i,j) = gleafltr_fr*ngleafmas(i,j)
-
-     elseif(pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+     if(pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
 
          nlitrveg_l(i,j) = (bl2ltr_grass_cflux(i,j)/bleafmas(i,j))*nbleafmas(i,j)
 
+     else !trees and crops
+
+        if (lfstatus(i,j).eq.3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+
+            nlitrveg_l(i,j) = (1.0-nresorp_coeff(sort(j)))*gleafltr_fr*ngleafmas(i,j) !gleafmas N falling as litter (g N/m^2 day)
+
+        else !crops, evg, and not fall for dcd
+
+            nlitrveg_l(i,j) = gleafltr_fr*ngleafmas(i,j)
+
+        endif
+
      endif
 
+     ! stem litter
+     ! CHECK if fraction of litter should be based on structural stem and root
+     if (stemmass(i,j).ne.0.0) then
+        stemltr_fr = min((deltat/963.62)*tltrstem(i,j)/stemmass(i,j),1.0)
+     endif
      nlitrveg_s(i,j) = stemltr_fr*nstemmass_s(i,j) !stemmass N falling as litter
+
+     ! root litter
+     if (rootmass(i,j).ne.0.0) then
+        rootltr_fr = min((deltat/963.62)*tltrroot(i,j)/rootmass(i,j),1.0)
+     endif
      nlitrveg_r(i,j) = rootltr_fr*nrootmass_s(i,j) !gleafmas N falling as litter
 
 130 continue
@@ -186,9 +187,7 @@ do 140 j= 1, icc
            nrootmass_in(i,j) = nrootmass(i,j)
            if (ngleafmas_in(i,j).gt.0.0) then
              if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-                if (ngleafmas_s(i,j)- gl2bl_grass_nflux(i,j).gt.0.0) then
                   ngleafmas_out(i,j)= ngleafmas_in(i,j) - gl2bl_grass_nflux(i,j)
-                endif
              else !trees and crops
                 ngleafmas_out(i,j)= ngleafmas_in(i,j) - nlitrveg_l(i,j)
              endif
@@ -221,8 +220,7 @@ do 140 j= 1, icc
                            subroutine at (i)=',i,'pft=',j
 
          elseif (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) - gl2bl_grass_nflux(i,j)).gt.ntolerance &
-                 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')                           &
-                 .and. (ngleafmas_s(i,j)- gl2bl_grass_nflux(i,j).gt.0.0)) then
+                 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 '))then
 
                 write(*,*)'imbalance in ngleafmas pool within the nlitter &
                            subroutine at (i)=',i,'pft=',j

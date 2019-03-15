@@ -33,7 +33,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, 
                      deltat, gleafmas, re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh, afrleaf_redu_sh, radj,&
                      iday, c2n_leaf, c2n_stem, c2n_root, leafns2s, stemns2s, rootns2s,                      &
                  !--- input variables above this line
-                     ntchnlveg, ntchnsveg, ntchnrveg,                                                       &
+                     nntchveg_l, nntchveg_s, nntchveg_r,                                                    &
                      nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s,   &
                      nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l,             &
                      nre_allocveg_r2l, nre_alloc_r2l)
@@ -106,9 +106,9 @@ real,intent(out),dimension(ilg,icc)   :: nre_allocveg_r2l  !<reallocated N from 
 real,intent(out),dimension(ilg)       :: nre_alloc_s2l     !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg)       :: nre_alloc_r2l     !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
 
-real,intent(out),dimension(ilg,icc)  :: ntchnlveg          !<net change in N gleaf biomass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)  :: ntchnsveg          !<net change in N stem biomass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)  :: ntchnrveg          !<net change in N root biomass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)  :: nntchveg_l         !<N net change in ngleafmas after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)  :: nntchveg_s         !<N net change in nstemmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)  :: nntchveg_r         !<N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 
 
 
@@ -174,17 +174,17 @@ do 100 i = il1, il2
       nallocveg_s(i,j)= 0.0
       nallocveg_r(i,j)= 0.0
       nlitrveg_l(i,j) = 0.0
-      ntchnlveg(i,j)  = 0.0
-      ntchnsveg(i,j)  = 0.0
-      ntchnrveg(i,j)  = 0.0
+      nntchveg_l(i,j) = 0.0
+      nntchveg_s(i,j) = 0.0
+      nntchveg_r(i,j) = 0.0
       ngleafmas_in(i,j) = 0.0
       nstemmass_in(i,j) = 0.0
       nrootmass_in(i,j) = 0.0
       ngleafmas_out(i,j)= 0.0
       nstemmass_out(i,j)= 0.0
       nrootmass_out(i,j)= 0.0
-      nresorpedveg_s(i,j)   = 0.0
-      nresorpedveg_r(i,j)   = 0.0
+      nresorpedveg_s(i,j)= 0.0
+      nresorpedveg_r(i,j)= 0.0
       nre_allocveg_sr2l(i,j)= 0.0
       nre_allocveg_s2l(i,j) = 0.0
       nre_allocveg_r2l(i,j) = 0.0
@@ -430,7 +430,7 @@ do 160 j= 1,icc
 160 continue
 
 !
-!--- 6 ) NITROGEN ALLOCATION FROM NON-STRUCTURAL L, S, AND R POOLS TO THEIR STRUCTURAL COUNTERPARTS
+!--- 6 ) NITROGEN FROM NON-STRUCTURAL L, S, AND R POOLS TO THEIR STRUCTURAL COUNTERPARTS
 !
 !When C allocation from nsc to s (in ctem.f90) happens for L, S, and R, we allocate N as well,
 !without changing the current C:N ratios of L, S, and R.
@@ -440,19 +440,10 @@ do 180 j= 1,icc
    pftkind = pftlist(j)
    do 190 i = il1, il2
 
-      ntchnlveg(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
-                                        - nresorpedveg_s(i,j) - nresorpedveg_r(i,j)
-      ntchnsveg(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)
-      ntchnrveg(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j)
-
-      ! if (j.eq.4) then
-      ! write(*,*)' '
-      ! write(*,*)'========================== NET CHAGNE ROOT ntchnrveg(',j,')=',ntchnrveg(i,j)
-      ! write(*,*)'                          nallocveg_r =',nallocveg_r(i,j)
-      ! write(*,*)'                          nre_allocveg_r2l =', nre_allocveg_r2l(i,j)
-      ! write(*,*)'                          nresorpedveg_r = ',nresorpedveg_r(i,j)
-      ! write(*,*)' '
-      ! endif
+      nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+                                         - nresorpedveg_s(i,j)   - nresorpedveg_r(i,j)
+      nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)
+      nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j)
 
 190 continue
 180 continue
@@ -466,13 +457,13 @@ do 200 j= 1, icc
           ngleafmas_in(i,j)   = ngleafmas(i,j)
           nstemmass_in(i,j)   = nstemmass(i,j)
           nrootmass_in(i,j)   = nrootmass(i,j)
-          ngleafmas_out(i,j)  = ngleafmas_in(i,j) + ntchnlveg(i,j)
-          nstemmass_out(i,j)  = nstemmass_in(i,j) + ntchnsveg(i,j)
-          nrootmass_out(i,j)  = nrootmass_in(i,j) + ntchnrveg(i,j)
+          ngleafmas_out(i,j)  = ngleafmas_in(i,j) + nntchveg_l(i,j)
+          nstemmass_out(i,j)  = nstemmass_in(i,j) + nntchveg_s(i,j)
+          nrootmass_out(i,j)  = nrootmass_in(i,j) + nntchveg_r(i,j)
 
 
           ! write(*,*)' '
-          ! write(*,*)'========================== NALLOCATE: NET CHAGNE LEAF ntchnrveg(',j,')=',ntchnrveg(i,j)
+          ! write(*,*)'========================== NALLOCATE: NET CHAGNE LEAF nntchveg_r(',j,')=',nntchveg_r(i,j)
           ! write(*,*)'                          nallocveg_l      = ',nallocveg_l(i,j)
           ! write(*,*)'                          nre_allocveg_r2l = ',nre_allocveg_r2l(i,j)
           ! write(*,*)'                          nre_allocveg_s2l = ',nre_allocveg_s2l(i,j)
@@ -494,13 +485,13 @@ do 200 j= 1, icc
              call xit ('nallocate',-400)
           endif
       !
-         if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) + ntchnlveg(i,j)).gt.ntolerance) then
+         if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) + nntchveg_l(i,j)).gt.ntolerance) then
                 write(*,*)'imbalance in ngleafmas pool within the nallocate &
                            subroutine at (i)=',i,'pft=',j
-         elseif (abs(nstemmass_in(i,j) - nstemmass_out(i,j) + ntchnsveg(i,j)).gt.ntolerance) then
+         elseif (abs(nstemmass_in(i,j) - nstemmass_out(i,j) + nntchveg_s(i,j)).gt.ntolerance) then
                write(*,*)'imbalance in nstemmass pool within the nallocate &
                           subroutine at (i)=',i,'pft=',j
-         elseif (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + ntchnrveg(i,j)).gt.ntolerance) then
+         elseif (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nntchveg_r(i,j)).gt.ntolerance) then
                write(*,*)'imbalance in nrootmass pool within the nallocate &
                           subroutine at (i)=',i,'pft=',j
          endif

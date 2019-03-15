@@ -673,11 +673,11 @@ real plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
 real nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
 real socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
 real hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
-real afrleaf_redu_nh(ilg) !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-real afrleaf_redu_sh(ilg) !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
-real ns2t_l_ratio       !< ratio of non-structural to total C leaf pools
-real ns2t_s_ratio       !< ratio of non-structural to total C stem pools
-real ns2t_r_ratio       !< ratio of non-structural to total C root pools
+real afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
+real afrleaf_redu_sh(ilg)  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
+real ns2t_l_ratio          !< ratio of non-structural to total C leaf pools
+real ns2t_s_ratio          !< ratio of non-structural to total C stem pools
+real ns2t_r_ratio          !< ratio of non-structural to total C root pools
 real deficit
 real daylngth(ilg)           !< day length as a function of latitude
 real lygleafmasmax(ilg,icc)  !< last year maximum of the gleafmas
@@ -2213,7 +2213,6 @@ enddo
 !> peat bottom layer depth
 call peatDayEnd(il2)
 
-
 !>====================================================================================================
 !!Now that the model has passed all the caculations, processes, fluxes, and pools associated with the
 !!Carbon cycle, the "n_processes" subroutine is called to start off the entire Nitrogen cycle.
@@ -2234,6 +2233,7 @@ if (Ncycle_on) then
                     rootns2s,              nol2pfts,              tltrleaf,              tltrstem,             &
                     tltrroot,              gl2bl_grass_cflux,     bl2ltr_grass_cflux,    re_alloc_sr2l,        &
                     ailcg,                 lfthrs,                afrleaf_redu_nh,       afrleaf_redu_sh,      &
+                    lygleafmasmax,         lystemmassmax,         lyrootmassmax,                               &
                     ngleafmas,             ngleafmas_g,           ngleafmas_ns,          ngleafmas_s,          &
                     nbleafmas,             nbleafmas_g,           nstemmass,             nstemmass_g,          &
                     nstemmass_ns,          nstemmass_s,           nrootmass,             nrootmass_g,          &

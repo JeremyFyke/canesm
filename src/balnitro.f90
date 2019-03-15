@@ -18,7 +18,7 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
                     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,    &
                     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,         &
                     nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,            &
-                    ntalloc2nsveg_l, ntalloc2ns_l, ntalloc2nsveg_s, ntalloc2ns_s, ntalloc2nsveg_r, ntalloc2ns_r,         &
+                    nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus,                             &
                     nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg)
 !--------------------------------------------------------------------------
 !08 Nov 2018   - this subroutine checks if the various N fluxes
@@ -35,7 +35,8 @@ integer,intent(in) :: il1  !<il1=1
 integer,intent(in) :: il2  !<il2=ilg
 integer,intent(in) :: iday !<day of year
 integer i, j, k
-real diff1, diff2, diff3, diff_ltr
+integer,dimension(ilg,icc)              :: lfstatus       !<integer indicating leaf status or mode
+real diff1, diff2, diff3
 real,dimension(ilg,iccp1),intent(in)    :: nh4_mass         !<pools (after being updated) : ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1),intent(inout) :: pnh4_mass        !<pools (before being updated): nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nh4_mass_g       !<pools (after being updated) : grid avg. NH4+ mass (\f$g N/m^2\f$)
@@ -140,12 +141,12 @@ real,dimension(ilg),intent(in)          :: nleafns2s        !<grid avg. nitrogen
 real,dimension(ilg),intent(in)          :: nstemns2s        !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nrootns2s        !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
 
-real,dimension(ilg,icc),intent(in)      :: ntalloc2nsveg_l  !<net N allocation to ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(in)      :: ntalloc2nsveg_s  !<net N allocation to nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(in)      :: ntalloc2nsveg_r  !<net N allocation to nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(in)          :: ntalloc2ns_l     !<grid avg. net N allocation to ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(in)          :: ntalloc2ns_s     !<grid avg. net N allocation to nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(in)          :: ntalloc2ns_r     !<grid avg. net N allocation to nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(in)      :: nntchveg_l       !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(in)      :: nntchveg_s       !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(in)      :: nntchveg_r       !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nntch_l          !<grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nntch_s          !<grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nntch_r          !<grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 
 real,dimension(ilg,icc),intent(in)      :: nlitrveg_l       !<leaf N litterfall (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nlitrveg_s       !<stem N litterfall (\f$g N/m^2 day\f$)
@@ -237,7 +238,6 @@ do 120 j = 1, iccp1
 120 continue
 
 !!---------- ngleafmass pool
-diff_ltr = 0.0
 
 do 140 j = 1, icc
    pftkind = pftlist(j)
@@ -246,61 +246,87 @@ do 140 j = 1, icc
         diff2 = 0.0
         diff3 = 0.0
 
-        diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)   &
-                                    + ntalloc2nsveg_l(i,j))
-        diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)    &
-                                    + nleafns2sveg(i,j)    )
-        diff3 = ngleafmas(i,j)   - (  pngleafmas(i,j)      &
-                                    + ntalloc2nsveg_l(i,j) &
-                                    + nleafns2sveg(i,j))
+        if (lfstatus(i,j).eq.3 .and. &
+            (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
-        if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-            !if (pngleafmas_s(i,j)- gl2bl_grass_nflux(i,j).gt.0.0) then
-               diff2 = diff2 + gl2bl_grass_nflux(i,j)
+           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)                                   &
+                                       + nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j)) &
+                                       - nleafns2sveg(i,j))
+           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)                                    &
+                                       + nntchveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))  &
+                                       + nleafns2sveg(i,j))
+
+        elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j)) then
+
+           !nleafns2sveg(i,j)= nntchveg_l(i,j)
+           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j) &
+                                       + nntchveg_l(i,j)    &
+                                       - nleafns2sveg(i,j))
+           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)  &
+                                       + nleafns2sveg(i,j))
+
+        else
+
+           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)  &
+                                       + nntchveg_l(i,j)     &
+                                       - nleafns2sveg(i,j))
+           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)   &
+                                       + nleafns2sveg(i,j))
+
+        endif
+
+
+        diff3 = ngleafmas(i,j) - (  pngleafmas(i,j)  &
+                                  + nntchveg_l(i,j))
+
+        !leaf litter fall
+        if (ngleafmas(i,j).ne.0.0) then
+           if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+               diff1 = diff1 + gl2bl_grass_nflux(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+               diff2 = diff2 + gl2bl_grass_nflux(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
                diff3 = diff3 + gl2bl_grass_nflux(i,j)
-            !endif
-        else !trees and crops
-           !if (pngleafmas_s(i,j)- nlitrveg_l(i,j).gt.0.0) then
-              diff2 = diff2 + nlitrveg_l(i,j)
-              diff3 = diff3 + nlitrveg_l(i,j)
-!              diff_ltr = nlitrmass(i,j) - (  pnlitrmass(i,j) &
-!                                           + nlitrveg_l(i,j))
-           !endif
+           else !trees and crops
+               diff1 = diff1 + nlitrveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+               diff2 = diff2 + nlitrveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+               diff3 = diff3 + nlitrveg_l(i,j)
+           endif
         endif
 
         if (abs(diff1) .gt. ntolerance) then
             write(*,*)''
-            write(*,*)'ngleafmas_ns    = ',ngleafmas_ns(i,j)
-            write(*,*)'pngleafmas_ns   = ',pngleafmas_ns(i,j)
-            write(*,*)'ntalloc2nsveg_l = ',ntalloc2nsveg_l(i,j)
+            write(*,*)'ngleafmas_ns (',i,',',j,')= ',ngleafmas_ns(i,j)
+            write(*,*)'pngleafmas_ns(',i,',',j,')= ',pngleafmas_ns(i,j)
+            write(*,*)'nntchveg_l   (',i,',',j,')= ',nntchveg_l(i,j)
+            write(*,*)'nleafns2sveg (',i,',',j,')= ',nleafns2sveg(i,j)
+            write(*,*)'nlitrveg_l   (',i,',',j,')= ',nlitrveg_l(i,j)
             write(*,*)''
             write(*,*)'imbalance in ngleafmas_ns pool at (i)=',i,'pft=',j
             write(*,*)''
             call xit('balnit',-300)
-        endif
-        if (abs(diff2) .gt. ntolerance) then
+        elseif (abs(diff2) .gt. ntolerance) then
             write(*,*)''
-            write(*,*)'ngleafmas_s       = ',ngleafmas_s(i,j)
-            write(*,*)'pngleafmas_s      = ',pngleafmas_s(i,j)
-            write(*,*)'nleafns2sveg      = ',nleafns2sveg(i,j)
-            write(*,*)'nlitrveg_l        = ',nlitrveg_l(i,j)
-            write(*,*)'gl2bl_grass_nflux = ',gl2bl_grass_nflux(i,j)
+            write(*,*)'ngleafmas_s (',i,',',j,')     = ',ngleafmas_s(i,j)
+            write(*,*)'pngleafmas_s(',i,',',j,')     = ',pngleafmas_s(i,j)
+            write(*,*)'nleafns2sveg(',i,',',j,')     = ',nleafns2sveg(i,j)
+            write(*,*)'nntchveg_l  (',i,',',j,')     = ',nntchveg_l(i,j)
+            write(*,*)'nlitrveg_l  (',i,',',j,')     = ',nlitrveg_l(i,j)
+            write(*,*)'gl2bl_grass_nflux(',i,',',j,')= ',gl2bl_grass_nflux(i,j)
             write(*,*)''
             write(*,*)'imbalance in ngleafmas_s pool at (i)=',i,'pft=',j
             write(*,*)''
             call xit('balnit',-301)
-        endif
-        if (abs(diff3) .gt. ntolerance) then
+        elseif (abs(diff3) .gt. ntolerance) then
             write(*,*)''
-            write(*,*)'ngleafmas         = ',ngleafmas(i,j)
-            write(*,*)'pngleafmas        = ',pngleafmas(i,j)
-            write(*,*)'ntalloc2nsveg_l   = ',ntalloc2nsveg_l(i,j)
-            write(*,*)'nlitrveg_l        = ',nlitrveg_l(i,j)
-            write(*,*)'gl2bl_grass_nflux = ',gl2bl_grass_nflux(i,j)
+            write(*,*)'ngleafmas   (',i,',',j,')     = ',ngleafmas(i,j)
+            write(*,*)'pngleafmas  (',i,',',j,')     = ',pngleafmas(i,j)
+            write(*,*)'nntchveg_l  (',i,',',j,')     = ',nntchveg_l(i,j)
+            write(*,*)'nleafns2sveg(',i,',',j,')     = ',nleafns2sveg(i,j)
+            write(*,*)'nlitrveg_l  (',i,',',j,')     = ',nlitrveg_l(i,j)
+            write(*,*)'gl2bl_grass_nflux(',i,',',j,')= ',gl2bl_grass_nflux(i,j)
             write(*,*)''
             write(*,*)'imbalance in ngleafmas pool at (i)=',i,'pft=',j
             write(*,*)''
-            call xit('balnit',-302)
+            call xit('balnit',-300)
         endif
         pngleafmas_ns(i,j)= ngleafmas_ns(i,j)
         pngleafmas_s(i,j) = ngleafmas_s(i,j)
@@ -315,20 +341,17 @@ do 160 j = 1, icc
    do 170 i = il1, il2
         diff1 = 0.0
         if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-           !if (ngleafmas_s(i,j)-gl2bl_grass_nflux(i,j).gt.0.0) then
               diff1 = abs(nbleafmas(i,j) - (  pnbleafmas(i,j)        &
                                             + gl2bl_grass_nflux(i,j) &
                                             - nlitrveg_l(i,j)))
-              !diff_ltr = diff_ltr + nlitrveg_l(i,j)
-           !endif
         endif
 
-        if(diff1 .gt. ntolerance)then
+        if (diff1 .gt. ntolerance) then
            write(*,*)''
-           write(*,*)'nbleafmas         = ',nbleafmas(i,j)
-           write(*,*)'pnbleafmas        = ',pnbleafmas(i,j)
-           write(*,*)'gl2bl_grass_nflux = ',gl2bl_grass_nflux(i,j)
-           write(*,*)'nlitrveg_l        = ',nlitrveg_l(i,j)
+           write(*,*)'nbleafmas(',i,',',j,')        = ',nbleafmas(i,j)
+           write(*,*)'pnbleafmas(',i,',',j,')       = ',pnbleafmas(i,j)
+           write(*,*)'gl2bl_grass_nflux(',i,',',j,')= ',gl2bl_grass_nflux(i,j)
+           write(*,*)'nlitrveg_l(',i,',',j,')       = ',nlitrveg_l(i,j)
            write(*,*)''
            write(*,*)'imbalance in nbleafmas pool at (i)=',i,'pft=',j
            write(*,*)''
@@ -348,45 +371,42 @@ do 180 j = 1, icc
           diff2 = 0.0
           diff3 = 0.0
 
-          diff1 = abs(nstemmass_ns(i,j)- (  pnstemmass_ns(i,j)    &
-                                          + ntalloc2nsveg_s(i,j)))
-          diff2 = abs(nstemmass_s(i,j) - (  pnstemmass_s(i,j)     &
-                                          + nstemns2sveg(i,j)     &
+          diff1 = abs(nstemmass_ns(i,j)- (  pnstemmass_ns(i,j)  &
+                                          + nntchveg_s(i,j)     &
+                                          - nstemns2sveg(i,j)))
+          diff2 = abs(nstemmass_s(i,j) - (  pnstemmass_s(i,j)   &
+                                          + nstemns2sveg(i,j)   &
                                           - nlitrveg_s(i,j)))
-          diff3 = abs(nstemmass(i,j)   - (  pnstemmass(i,j)       &
-                                          + ntalloc2nsveg_s(i,j)  &
-                                          + nstemns2sveg(i,j)     &
+          diff3 = abs(nstemmass(i,j)   - (  pnstemmass(i,j)     &
+                                          + nntchveg_s(i,j)     &
                                           - nlitrveg_s(i,j)))
-!          diff_ltr = diff_ltr + nlitrveg_s(i,j)
 
-          if(diff1 .gt. ntolerance)then
+          if (diff1 .gt. ntolerance) then
              write(*,*)''
-             write(*,*)'nstemmass_ns    = ',nstemmass_ns(i,j)
-             write(*,*)'pnstemmass_ns   = ',pnstemmass_ns(i,j)
-             write(*,*)'ntalloc2nsveg_s = ',ntalloc2nsveg_s(i,j)
+             write(*,*)'nstemmass_ns (',i,',',j,')= ',nstemmass_ns(i,j)
+             write(*,*)'pnstemmass_ns(',i,',',j,')= ',pnstemmass_ns(i,j)
+             write(*,*)'nntchveg_s   (',i,',',j,')= ',nntchveg_s(i,j)
              write(*,*)''
              write(*,*)'imbalance in nstemmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''
              call xit('balnit',-500)
-          endif
-          if(diff2 .gt. ntolerance)then
+          elseif (diff2 .gt. ntolerance) then
              write(*,*)''
-             write(*,*)'nstemmass_s  = ',nstemmass_s(i,j)
-             write(*,*)'pnstemmass_s = ',pnstemmass_s(i,j)
-             write(*,*)'nstemns2sveg = ',nstemns2sveg(i,j)
-             write(*,*)'nlitrveg_s   = ',nlitrveg_s(i,j)
+             write(*,*)'nstemmass_s (',i,',',j,')= ',nstemmass_s(i,j)
+             write(*,*)'pnstemmass_s(',i,',',j,')= ',pnstemmass_s(i,j)
+             write(*,*)'nstemns2sveg(',i,',',j,')= ',nstemns2sveg(i,j)
+             write(*,*)'nlitrveg_s  (',i,',',j,')= ',nlitrveg_s(i,j)
              write(*,*)''
              write(*,*)'imbalance in nstemmass_s pool at (i)=',i,'pft=',j
              write(*,*)''
              call xit('balnit',-501)
-          endif
-          if(diff3 .gt. ntolerance)then
+          elseif (diff3 .gt. ntolerance) then
              write(*,*)''
-             write(*,*)'nstemmass       = ',nstemmass(i,j)
-             write(*,*)'pnstemmass      = ',pnstemmass(i,j)
-             write(*,*)'ntalloc2nsveg_s = ',ntalloc2nsveg_s(i,j)
-             write(*,*)'nresorpedveg_s  = ',nstemns2sveg(i,j)
-             write(*,*)'nlitrveg_s      = ',nlitrveg_s(i,j)
+             write(*,*)'nstemmass     (',i,',',j,')= ',nstemmass(i,j)
+             write(*,*)'pnstemmass    (',i,',',j,')= ',pnstemmass(i,j)
+             write(*,*)'nntchveg_s    (',i,',',j,')= ',nntchveg_s(i,j)
+             write(*,*)'nresorpedveg_s(',i,',',j,')= ',nstemns2sveg(i,j)
+             write(*,*)'nlitrveg_s    (',i,',',j,')= ',nlitrveg_s(i,j)
              write(*,*)''
              write(*,*)'imbalance in nstemmass pool at (i)=',i,'pft=',j
              write(*,*)''
@@ -406,49 +426,63 @@ do 200 j = 1, icc
           diff2 = 0.0
           diff3 = 0.0
 
-          diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j)  &
-                                          + ntalloc2nsveg_r(i,j)))
-          diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)   &
-                                          + nrootns2sveg(i,j)   &
-                                          - nlitrveg_r(i,j)))
-          diff3 = abs(nrootmass(i,j)   - (  pnrootmass(i,j)     &
-                                          + ntalloc2nsveg_r(i,j)&
-                                          + nrootns2sveg(i,j)   &
-                                          - nlitrveg_r(i,j)))
-          !if (nrootmass_s(i,j) - nlitrveg_r(i,j) .gt. 0.0) then
-              ! diff2 = diff2 + nlitrveg_r(i,j)
-              ! diff3 = diff3 + nlitrveg_r(i,j)
-              ! diff_ltr = diff_ltr + nlitrveg_r(i,j)
-          !endif
+          if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. &
+              (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0) then
+              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j)                                  &
+                                              + nntchveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j)) &
+                                              - nrootns2sveg(i,j)))
+              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)                                   &
+                                              + nntchveg_r(i,j) *(nrootmass_s(i,j)/nrootmass(i,j))  &
+                                              + nrootns2sveg(i,j)                                   &
+                                              - nlitrveg_r(i,j)))
+          elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
+              !nrootns2sveg(i,j)= nntchveg_r(i,j)
+              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
+                                              + nntchveg_r(i,j)    &
+                                              - nrootns2sveg(i,j)))
+              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
+                                              + nrootns2sveg(i,j)  &
+                                              - nlitrveg_r(i,j)))
+          else
+              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
+                                              + nntchveg_r(i,j)    &
+                                              - nrootns2sveg(i,j)))
+              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
+                                              + nrootns2sveg(i,j)  &
+                                              - nlitrveg_r(i,j)))
+          endif
 
-          if(diff1.gt.ntolerance)then
+          diff3 = abs(nrootmass(i,j)   - (  pnrootmass(i,j)    &
+                                          + nntchveg_r(i,j)    &
+                                          - nlitrveg_r(i,j)))
+
+          if (diff1.gt.ntolerance) then
              write(*,*)''
-             write(*,*)'nrootmass_ns    = ',nrootmass_ns(i,j)
-             write(*,*)'pnrootmass_ns   = ',pnrootmass_ns(i,j)
-             write(*,*)'ntalloc2nsveg_r = ',ntalloc2nsveg_r(i,j)
+             write(*,*)'nrootmass_ns (',i,',',j,')= ',nrootmass_ns(i,j)
+             write(*,*)'pnrootmass_ns(',i,',',j,')= ',pnrootmass_ns(i,j)
+             write(*,*)'nrootns2sveg (',i,',',j,')= ',nrootns2sveg(i,j)
+             write(*,*)'nntchveg_r   (',i,',',j,')= ',nntchveg_r(i,j)
              write(*,*)''
              write(*,*)'imbalance in nrootmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''
              call xit('balnit',-600)
-          endif
-          if(diff2.gt.ntolerance)then
+          elseif (diff2.gt.ntolerance) then
              write(*,*)''
-             write(*,*)'nrootmass_s  = ',nrootmass_s(i,j)
-             write(*,*)'pnrootmass_s = ',pnrootmass_s(i,j)
-             write(*,*)'nrootns2sveg = ',nrootns2sveg(i,j)
-             write(*,*)'nlitrveg_r   = ',nlitrveg_r(i,j)
+             write(*,*)'nrootmass_s (',i,',',j,')= ',nrootmass_s(i,j)
+             write(*,*)'pnrootmass_s(',i,',',j,')= ',pnrootmass_s(i,j)
+             write(*,*)'nrootns2sveg(',i,',',j,')= ',nrootns2sveg(i,j)
+             write(*,*)'nlitrveg_r  (',i,',',j,')= ',nlitrveg_r(i,j)
              write(*,*)''
              write(*,*)'imbalance in nrootmass_s pool at (i)=',i,'pft=',j
              write(*,*)''
              call xit('balnit',-601)
-          endif
-          if(diff3.gt.ntolerance)then
+          elseif (diff3.gt.ntolerance) then
              write(*,*)''
-             write(*,*)'nrootmass       = ',nrootmass(i,j)
-             write(*,*)'pnrootmass      = ',pnrootmass(i,j)
-             write(*,*)'ntalloc2nsveg_r = ',ntalloc2nsveg_r(i,j)
-             write(*,*)'nresorpedveg_r  = ',nrootns2sveg(i,j)
-             write(*,*)'nlitrveg_r      = ',nlitrveg_r(i,j)
+             write(*,*)'nrootmass     (',i,',',j,')= ',nrootmass(i,j)
+             write(*,*)'pnrootmass    (',i,',',j,')= ',pnrootmass(i,j)
+             write(*,*)'nntchveg_r    (',i,',',j,')= ',nntchveg_r(i,j)
+             write(*,*)'nresorpedveg_r(',i,',',j,')= ',nrootns2sveg(i,j)
+             write(*,*)'nlitrveg_r    (',i,',',j,')= ',nlitrveg_r(i,j)
              write(*,*)''
              write(*,*)'imbalance in nrootmass pool at (i)=',i,'pft=',j
              write(*,*)''
@@ -472,13 +506,13 @@ do 220 j = 1, iccp1
                                            + nlitrveg_s(i,j) &
                                            + nlitrveg_r(i,j)))
           endif
-          if(abs(diff_ltr) .gt. ntolerance)then
+          if(abs(diff1) .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nlitrmass  = ',nlitrmass(i,j)
-           write(*,*)'pnlitrmass = ',pnlitrmass(i,j)
-           write(*,*)'nlitrveg_l = ',nlitrveg_l(i,j)
-           write(*,*)'nlitrveg_s = ',nlitrveg_s(i,j)
-           write(*,*)'nlitrveg_r = ',nlitrveg_r(i,j)
+           write(*,*)'nlitrmass (',i,',',j,')= ',nlitrmass(i,j)
+           write(*,*)'pnlitrmass(',i,',',j,')= ',pnlitrmass(i,j)
+           write(*,*)'nlitrveg_l(',i,',',j,')= ',nlitrveg_l(i,j)
+           write(*,*)'nlitrveg_s(',i,',',j,')= ',nlitrveg_s(i,j)
+           write(*,*)'nlitrveg_r(',i,',',j,')= ',nlitrveg_r(i,j)
            write(*,*)''
            write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
            write(*,*)''
@@ -497,8 +531,8 @@ do 240 j = 1, iccp1
           diff1 = abs(soilnmas(i,j) - ( psoilnmas(i,j)))
           if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'soilnmas  = ',soilnmas(i,j)
-           write(*,*)'psoilnmas = ',psoilnmas(i,j)
+           write(*,*)'soilnmas (',i,',',j,')= ',soilnmas(i,j)
+           write(*,*)'psoilnmas(',i,',',j,')= ',psoilnmas(i,j)
 
            write(*,*)''
            write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
@@ -528,16 +562,16 @@ do 260 i = il1, il2
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nh4_mass_g  = ',nh4_mass_g(i)
-           write(*,*)'pnh4_mass_g = ',pnh4_mass_g(i)
-           write(*,*)'bnf         = ',bnf(i)
-           write(*,*)'ndeposit    = ',0.5*ndeposit(i)/365.
-           write(*,*)'appl_fert_g = ',appl_fert_g(i)
-           write(*,*)'nvol        = ',nvol(i)
-           write(*,*)'nitrif      = ',nitrif(i)
-           write(*,*)'no_nit      = ',no_nit(i)
-           write(*,*)'n2o_nit     = ',n2o_nit(i)
-           write(*,*)'nuptake     = ',nuptake_nh4(i)
+           write(*,*)'nh4_mass_g (',i,')= ',nh4_mass_g(i)
+           write(*,*)'pnh4_mass_g(',i,')= ',pnh4_mass_g(i)
+           write(*,*)'bnf        (',i,')= ',bnf(i)
+           write(*,*)'ndeposit   (',i,')= ',0.5*ndeposit(i)/365.
+           write(*,*)'appl_fert_g(',i,')= ',appl_fert_g(i)
+           write(*,*)'nvol       (',i,')= ',nvol(i)
+           write(*,*)'nitrif     (',i,')= ',nitrif(i)
+           write(*,*)'no_nit     (',i,')= ',no_nit(i)
+           write(*,*)'n2o_nit    (',i,')= ',n2o_nit(i)
+           write(*,*)'nuptake    (',i,')= ',nuptake_nh4(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged ammonium pool at (i)=',i
            write(*,*)''
@@ -557,13 +591,13 @@ do 260 i = il1, il2
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'no3_mass_g  = ',no3_mass_g(i)
-           write(*,*)'pno3_mass_g = ',pno3_mass_g(i)
-           write(*,*)'ndeposit    = ',ndeposit(i)
-           write(*,*)'nitrif      = ',nitrif(i)
-           write(*,*)'denit       = ',denit(i)
-           write(*,*)'nleach      = ',nleach(i)
-           write(*,*)'nuptake     = ',nuptake_no3(i)
+           write(*,*)'no3_mass_g (',i,')= ',no3_mass_g(i)
+           write(*,*)'pno3_mass_g(',i,')= ',pno3_mass_g(i)
+           write(*,*)'ndeposit   (',i,')= ',ndeposit(i)
+           write(*,*)'nitrif     (',i,')= ',nitrif(i)
+           write(*,*)'denit      (',i,')= ',denit(i)
+           write(*,*)'nleach     (',i,')= ',nleach(i)
+           write(*,*)'nuptake    (',i,')= ',nuptake_no3(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged nitrate pool at (i)=',i
            write(*,*)''
@@ -573,20 +607,18 @@ do 260 i = il1, il2
 
         !--- ngleafmas
         diff1 = 0.0
-        diff1 = abs(ngleafmas_g(i) - (  pngleafmas_g(i)           &
-                                      + ntalloc2ns_l(i)           &
-                                      + nleafns2s(i)              &
-                                      - nlitr_l(i)                &
+        diff1 = abs(ngleafmas_g(i) - (  pngleafmas_g(i)  &
+                                      + nntch_l(i)       &
+                                      - nlitr_l(i)       &
                                       - gl2bl_grass_nflux_gavg(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'ngleafmas_g   = ',ngleafmas_g(i)
-           write(*,*)'pngleafmas_g  = ',pngleafmas_g(i)
-           write(*,*)'nalloc_l      = ',ntalloc2ns_l(i)
-           write(*,*)'nre_alloc_s2l = ',nleafns2s(i)
-           write(*,*)'nlitr_l       = ',nlitr_l(i)
-           write(*,*)'diff1         = ',diff1
+           write(*,*)'ngleafmas_g (',i,')= ',ngleafmas_g(i)
+           write(*,*)'pngleafmas_g(',i,')= ',pngleafmas_g(i)
+           write(*,*)'nntch_l     (',i,')= ',nntch_l(i)
+           write(*,*)'nlitr_l     (',i,')= ',nlitr_l(i)
+           write(*,*)'diff1       (',i,')= ',diff1
            write(*,*)''
            write(*,*)'imbalance in grid averaged gleafmas at (i)=',i
            write(*,*)''
@@ -598,17 +630,15 @@ do 260 i = il1, il2
         !--- nstemmass
         diff1 = 0.0
         diff1 = abs(nstemmass_g(i) - (  pnstemmass_g(i) &
-                                      + ntalloc2ns_s(i) &
-                                      + nstemns2s(i)    &
+                                      + nntch_s(i)      &
                                       - nlitr_s(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nstemmass_g  = ',nstemmass_g(i)
-           write(*,*)'pnstemmass_g = ',pnstemmass_g(i)
-           write(*,*)'ntalloc2ns_s = ',ntalloc2ns_s(i)
-           write(*,*)'nstemns2s    = ',nstemns2s(i)
-           write(*,*)'nlitr_s      = ',nlitr_s(i)
+           write(*,*)'nstemmass_g (',i,')= ',nstemmass_g(i)
+           write(*,*)'pnstemmass_g(',i,')= ',pnstemmass_g(i)
+           write(*,*)'nntch_s     (',i,')= ',nntch_s(i)
+           write(*,*)'nlitr_s     (',i,')= ',nlitr_s(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged stemmass at (i)=',i
            write(*,*)''
@@ -619,17 +649,15 @@ do 260 i = il1, il2
         !--- nrootmass
         diff1 = 0.0
         diff1 = abs(nrootmass_g(i) - (  pnrootmass_g(i) &
-                                      + ntalloc2ns_r(i) &
-                                      + nrootns2s(i)    &
+                                      + nntch_r(i)      &
                                       - nlitr_r(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nrootmass_g  = ',nrootmass_g(i)
-           write(*,*)'pnrootmass_g = ',pnrootmass_g(i)
-           write(*,*)'ntalloc2ns_r = ',ntalloc2ns_r(i)
-           write(*,*)'nrootns2s    = ',nrootns2s(i)
-           write(*,*)'nlitr_r      = ',nlitr_r(i)
+           write(*,*)'nrootmass_g (',i,')= ',nrootmass_g(i)
+           write(*,*)'pnrootmass_g(',i,')= ',pnrootmass_g(i)
+           write(*,*)'nntch_r     (',i,')= ',nntch_r(i)
+           write(*,*)'nlitr_r     (',i,')= ',nlitr_r(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
            write(*,*)''
