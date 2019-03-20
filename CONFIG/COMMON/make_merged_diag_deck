@@ -1,5 +1,5 @@
 #!/bin/sh
-
+set -e
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 # config file
 canesm_cfg_file=canesm.cfg
