@@ -69,8 +69,18 @@
      +      ndemand_wprow, ndemandveg_wprow, nuptake_p_nh4row,
      +      nuptakeveg_p_nh4row, nuptake_p_no3row,
      +      nuptakeveg_p_no3row, nuptake_a_actl_nh4row,
-     +      nuptakeveg_a_actl_nh4row, nuptake_a_actl_no3row,
-     +      nuptakeveg_a_actl_no3row,
+     +      nuptakeveg_a_actl_nh4row,        nuptake_a_actl_no3row,
+     +      nuptakeveg_a_actl_no3row,        nalloc_lrow,
+     +      nallocveg_lrow,   nalloc_srow,    nallocveg_srow,
+     +      nalloc_rrow,      nallocveg_rrow, nresorped_srow,
+     +      nresorpedveg_srow,nresorped_rrow, nresorpedveg_rrow,
+     +      nre_alloc_s2lrow, nre_allocveg_s2lrow,
+     +      nre_alloc_r2lrow, nre_allocveg_r2lrow, nleafns2srow,
+     +      nleafns2svegrow,  nstemns2srow,   nstemns2svegrow,
+     +       nrootns2srow,    nrootns2svegrow,nlitr_lrow,
+     +       nlitrveg_lrow,   nlitr_srow,     nlitrveg_srow,
+     +       nlitr_rrow,      nlitrveg_rrow,
+     +       gl2bl_grass_nflux_gavgrow,       gl2bl_grass_nfluxrow,
 c--
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -143,7 +153,17 @@ c--
      +      nuptakeveg_p_nh4gat, nuptake_p_no3gat,
      +      nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,
      +      nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,
-     +      nuptakeveg_a_actl_no3gat)
+     +      nuptakeveg_a_actl_no3gat, nalloc_lgat,
+     +      nallocveg_lgat,  nalloc_sgat,    nallocveg_sgat,
+     +      nalloc_rgat,     nallocveg_rgat, nresorped_sgat,
+     +      nresorpedveg_sgat,nresorped_rgat,nresorpedveg_rgat,
+     +      nre_alloc_s2lgat,nre_allocveg_s2lgat,nre_alloc_r2lgat,
+     +      nre_allocveg_r2lgat, nleafns2sgat,    nleafns2sveggat,
+     +      nstemns2sgat,    nstemns2sveggat,nrootns2sgat,
+     +      nrootns2sveggat, nlitr_lgat,     nlitrveg_lgat,
+     +      nlitr_sgat,      nlitrveg_sgat,  nlitr_rgat,
+     +      nlitrveg_rgat,   gl2bl_grass_nflux_gavggat,
+     +      gl2bl_grass_nfluxgat)
 c
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -437,6 +457,21 @@ c--- Nitrogen related variables
      +         nuptakeveg_a_actl_nh4gat(ilg,icc),
      +         nuptake_a_actl_no3gat(ilg),
      +         nuptakeveg_a_actl_no3gat(ilg,icc),
+     +         nalloc_lgat(ilg), nallocveg_lgat(ilg,icc),
+     +         nalloc_sgat(ilg), nallocveg_sgat(ilg,icc),
+     +         nalloc_rgat(ilg), nallocveg_rgat(ilg,icc),
+     +         nresorped_sgat(ilg), nresorpedveg_sgat(ilg,icc),
+     +         nresorped_rgat(ilg), nresorpedveg_rgat(ilg,icc),
+     +         nre_alloc_s2lgat(ilg), nre_allocveg_s2lgat(ilg,icc),
+     +         nre_alloc_r2lgat(ilg), nre_allocveg_r2lgat(ilg,icc),
+     +         nleafns2sgat(ilg), nleafns2sveggat(ilg,icc),
+     +         nstemns2sgat(ilg), nstemns2sveggat(ilg,icc),
+     +         nrootns2sgat(ilg), nrootns2sveggat(ilg,icc),
+     +         nlitr_lgat(ilg), nlitrveg_lgat(ilg,icc),
+     +         nlitr_sgat(ilg), nlitrveg_sgat(ilg,icc),
+     +         nlitr_rgat(ilg), nlitrveg_rgat(ilg,icc),
+     +         gl2bl_grass_nflux_gavggat(ilg),
+     +         gl2bl_grass_nfluxgat(ilg,icc),
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5         nh4_massrow(nlat,nmos,iccp1),
@@ -476,7 +511,26 @@ c--- Nitrogen related variables
      +         nuptake_a_actl_nh4row(nlat,nmos),
      +         nuptakeveg_a_actl_nh4row(nlat,nmos,icc),
      +         nuptake_a_actl_no3row(nlat,nmos),
-     +         nuptakeveg_a_actl_no3row(nlat,nmos,icc)
+     +         nuptakeveg_a_actl_no3row(nlat,nmos,icc),
+     +         nalloc_lrow(nlat,nmos), nallocveg_lrow(nlat,nmos,icc),
+     +         nalloc_srow(nlat,nmos), nallocveg_srow(nlat,nmos,icc),
+     +         nalloc_rrow(nlat,nmos), nallocveg_rrow(nlat,nmos,icc),
+     +         nresorped_srow(nlat,nmos),
+     +         nresorpedveg_srow(nlat,nmos,icc),
+     +         nresorped_rrow(nlat,nmos),
+     +         nresorpedveg_rrow(nlat,nmos,icc),
+     +         nre_alloc_s2lrow(nlat,nmos),
+     +         nre_allocveg_s2lrow(nlat,nmos,icc),
+     +         nre_alloc_r2lrow(nlat,nmos),
+     +         nre_allocveg_r2lrow(nlat,nmos,icc),
+     +         nleafns2srow(nlat,nmos), nleafns2svegrow(nlat,nmos,icc),
+     +         nstemns2srow(nlat,nmos), nstemns2svegrow(nlat,nmos,icc),
+     +         nrootns2srow(nlat,nmos), nrootns2svegrow(nlat,nmos,icc),
+     +         nlitr_lrow(nlat,nmos), nlitrveg_lrow(nlat,nmos,icc),
+     +         nlitr_srow(nlat,nmos), nlitrveg_srow(nlat,nmos,icc),
+     +         nlitr_rrow(nlat,nmos), nlitrveg_rrow(nlat,nmos,icc),
+     +         gl2bl_grass_nflux_gavgrow(nlat,nmos),
+     +         gl2bl_grass_nfluxrow(nlat,nmos,icc)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -560,7 +614,22 @@ c----------------------------------------------------------------------
      1                                        nuptake_a_actl_nh4gat(k)
           nuptake_a_actl_no3row(ilmos(k),jlmos(k))=
      1                                        nuptake_a_actl_no3gat(k)
-c
+          nalloc_lrow(ilmos(k),jlmos(k))    = nalloc_lgat(k)
+          nalloc_srow(ilmos(k),jlmos(k))    = nalloc_sgat(k)
+          nalloc_rrow(ilmos(k),jlmos(k))    = nalloc_rgat(k)
+          nresorped_srow(ilmos(k),jlmos(k)) = nresorped_sgat(k)
+          nresorped_rrow(ilmos(k),jlmos(k)) = nresorped_rgat(k)
+          nre_alloc_s2lrow(ilmos(k),jlmos(k))= nre_alloc_s2lgat(k)
+          nre_alloc_r2lrow(ilmos(k),jlmos(k))= nre_alloc_r2lgat(k)
+          nleafns2srow(ilmos(k),jlmos(k))   = nleafns2sgat(k)
+          nstemns2srow(ilmos(k),jlmos(k))   = nstemns2sgat(k)
+          nrootns2srow(ilmos(k),jlmos(k))   = nrootns2sgat(k)
+          nlitr_lrow(ilmos(k),jlmos(k))     = nlitr_lgat(k)
+          nlitr_srow(ilmos(k),jlmos(k))     = nlitr_sgat(k)
+          nlitr_rrow(ilmos(k),jlmos(k))     = nlitr_rgat(k)
+          gl2bl_grass_nflux_gavgrow(ilmos(k),jlmos(k))=
+     1                                   gl2bl_grass_nflux_gavggat(k)
+
 100   continue
 c
       do 101 l=1,icc
@@ -663,6 +732,24 @@ c
      1                                     nuptakeveg_a_actl_nh4gat(k,l)
           nuptakeveg_a_actl_no3row(ilmos(k),jlmos(k),l)=
      1                                     nuptakeveg_a_actl_no3gat(k,l)
+
+          nallocveg_lrow(ilmos(k),jlmos(k),l)  = nallocveg_lgat(k,l)
+          nallocveg_srow(ilmos(k),jlmos(k),l)  = nallocveg_sgat(k,l)
+          nallocveg_rrow(ilmos(k),jlmos(k),l)  = nallocveg_rgat(k,l)
+          nresorpedveg_srow(ilmos(k),jlmos(k),l)= nresorpedveg_sgat(k,l)
+          nresorpedveg_rrow(ilmos(k),jlmos(k),l)= nresorpedveg_rgat(k,l)
+          nre_allocveg_s2lrow(ilmos(k),jlmos(k),l)=
+     1                                          nre_allocveg_s2lgat(k,l)
+          nre_allocveg_r2lrow(ilmos(k),jlmos(k),l)=
+     1                                          nre_allocveg_r2lgat(k,l)
+          nleafns2svegrow(ilmos(k),jlmos(k),l) = nleafns2sveggat(k,l)
+          nstemns2svegrow(ilmos(k),jlmos(k),l) = nstemns2sveggat(k,l)
+          nrootns2svegrow(ilmos(k),jlmos(k),l) = nrootns2sveggat(k,l)
+          nlitrveg_lrow(ilmos(k),jlmos(k),l)   = nlitrveg_lgat(k,l)
+          nlitrveg_srow(ilmos(k),jlmos(k),l)   = nlitrveg_sgat(k,l)
+          nlitrveg_rrow(ilmos(k),jlmos(k),l)   = nlitrveg_rgat(k,l)
+          gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)=
+     1                                        gl2bl_grass_nfluxgat(k,l)
 
 c         fire variables
           emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)

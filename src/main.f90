@@ -1098,6 +1098,34 @@ contains
         real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
         real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
+        real, pointer, dimension(:,:,:) :: nallocveg_lrow
+        real, pointer, dimension(:,:)   :: nalloc_lrow
+        real, pointer, dimension(:,:,:) :: nallocveg_srow
+        real, pointer, dimension(:,:)   :: nalloc_srow
+        real, pointer, dimension(:,:,:) :: nallocveg_rrow
+        real, pointer, dimension(:,:)   :: nalloc_rrow
+        real, pointer, dimension(:,:,:) :: nresorpedveg_srow
+        real, pointer, dimension(:,:)   :: nresorped_srow
+        real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
+        real, pointer, dimension(:,:)   :: nresorped_rrow
+        real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
+        real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
+        real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
+        real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
+        real, pointer, dimension(:,:,:) :: nleafns2svegrow
+        real, pointer, dimension(:,:)   :: nleafns2srow
+        real, pointer, dimension(:,:,:) :: nstemns2svegrow
+        real, pointer, dimension(:,:)   :: nstemns2srow
+        real, pointer, dimension(:,:,:) :: nrootns2svegrow
+        real, pointer, dimension(:,:)   :: nrootns2srow
+        real, pointer, dimension(:,:,:) :: nlitrveg_lrow
+        real, pointer, dimension(:,:)   :: nlitr_lrow
+        real, pointer, dimension(:,:,:) :: nlitrveg_srow
+        real, pointer, dimension(:,:)   :: nlitr_srow
+        real, pointer, dimension(:,:,:) :: nlitrveg_rrow
+        real, pointer, dimension(:,:)   :: nlitr_rrow
+        real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+        real, pointer, dimension(:,:)   :: gl2bl_grass_nflux_gavgrow
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1337,6 +1365,35 @@ contains
         real, pointer, dimension(:)   :: nuptake_a_actl_nh4gat
         real, pointer, dimension(:,:) :: nuptakeveg_a_actl_no3gat
         real, pointer, dimension(:)   :: nuptake_a_actl_no3gat
+        real, pointer, dimension(:,:) :: nallocveg_lgat
+        real, pointer, dimension(:)   :: nalloc_lgat
+        real, pointer, dimension(:,:) :: nallocveg_sgat
+        real, pointer, dimension(:)   :: nalloc_sgat
+        real, pointer, dimension(:,:) :: nallocveg_rgat
+        real, pointer, dimension(:)   :: nalloc_rgat
+        real, pointer, dimension(:,:) :: nresorpedveg_sgat
+        real, pointer, dimension(:)   :: nresorped_sgat
+        real, pointer, dimension(:,:) :: nresorpedveg_rgat
+        real, pointer, dimension(:)   :: nresorped_rgat
+        real, pointer, dimension(:,:) :: nre_allocveg_s2lgat
+        real, pointer, dimension(:)   :: nre_alloc_s2lgat
+        real, pointer, dimension(:,:) :: nre_allocveg_r2lgat
+        real, pointer, dimension(:)   :: nre_alloc_r2lgat
+        real, pointer, dimension(:,:) :: nleafns2sveggat
+        real, pointer, dimension(:)   :: nleafns2sgat
+        real, pointer, dimension(:,:) :: nstemns2sveggat
+        real, pointer, dimension(:)   :: nstemns2sgat
+        real, pointer, dimension(:,:) :: nrootns2sveggat
+        real, pointer, dimension(:)   :: nrootns2sgat
+        real, pointer, dimension(:,:) :: nlitrveg_lgat
+        real, pointer, dimension(:)   :: nlitr_lgat
+        real, pointer, dimension(:,:) :: nlitrveg_sgat
+        real, pointer, dimension(:)   :: nlitr_sgat
+        real, pointer, dimension(:,:) :: nlitrveg_rgat
+        real, pointer, dimension(:)   :: nlitr_rgat
+        real, pointer, dimension(:,:) :: gl2bl_grass_nfluxgat
+        real, pointer, dimension(:)   :: gl2bl_grass_nflux_gavggat
+
         real, pointer, dimension(:)   :: tcurm
         real, pointer, dimension(:)   :: srpcuryr
         real, pointer, dimension(:)   :: dftcuryr
@@ -2306,6 +2363,34 @@ contains
         nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4
         nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3
         nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3
+        nalloc_lrow        => vrot%nalloc_l
+        nallocveg_lrow     => vrot%nallocveg_l
+        nalloc_srow        => vrot%nalloc_s
+        nallocveg_srow     => vrot%nallocveg_s
+        nalloc_rrow        => vrot%nalloc_r
+        nallocveg_rrow     => vrot%nallocveg_r
+        nresorped_srow     => vrot%nresorped_s
+        nresorpedveg_srow  => vrot%nresorpedveg_s
+        nresorped_rrow     => vrot%nresorped_r
+        nresorpedveg_rrow  => vrot%nresorpedveg_r
+        nre_alloc_s2lrow   => vrot%nre_alloc_s2l
+        nre_allocveg_s2lrow=> vrot%nre_allocveg_s2l
+        nre_alloc_r2lrow   => vrot%nre_alloc_r2l
+        nre_allocveg_r2lrow=> vrot%nre_allocveg_r2l
+        nleafns2srow       => vrot%nleafns2s
+        nleafns2svegrow    => vrot%nleafns2sveg
+        nstemns2srow       => vrot%nstemns2s
+        nstemns2svegrow    => vrot%nstemns2sveg
+        nrootns2srow       => vrot%nrootns2s
+        nrootns2svegrow    => vrot%nrootns2sveg
+        nlitr_lrow         => vrot%nlitr_l
+        nlitrveg_lrow      => vrot%nlitrveg_l
+        nlitr_srow         => vrot%nlitr_s
+        nlitrveg_srow      => vrot%nlitrveg_s
+        nlitr_rrow         => vrot%nlitr_r
+        nlitrveg_rrow      => vrot%nlitrveg_r
+        gl2bl_grass_nflux_gavgrow=> vrot%gl2bl_grass_nflux_gavg
+        gl2bl_grass_nfluxrow=> vrot%gl2bl_grass_nflux
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
@@ -2601,6 +2686,34 @@ contains
         nuptakeveg_a_actl_nh4gat => vgat%nuptakeveg_a_actl_nh4
         nuptake_a_actl_no3gat    => vgat%nuptake_a_actl_no3
         nuptakeveg_a_actl_no3gat => vgat%nuptakeveg_a_actl_no3
+        nalloc_lgat         => vgat%nalloc_l
+        nallocveg_lgat      => vgat%nallocveg_l
+        nalloc_sgat         => vgat%nalloc_s
+        nallocveg_sgat      => vgat%nallocveg_s
+        nalloc_rgat         => vgat%nalloc_r
+        nallocveg_rgat      => vgat%nallocveg_r
+        nresorped_sgat      => vgat%nresorped_s
+        nresorpedveg_sgat   => vgat%nresorpedveg_s
+        nresorped_rgat      => vgat%nresorped_r
+        nresorpedveg_rgat   => vgat%nresorpedveg_r
+        nre_alloc_s2lgat    => vgat%nre_alloc_s2l
+        nre_allocveg_s2lgat => vgat%nre_allocveg_s2l
+        nre_alloc_r2lgat    => vgat%nre_alloc_r2l
+        nre_allocveg_r2lgat => vgat%nre_allocveg_r2l
+        nleafns2sgat        => vgat%nleafns2s
+        nleafns2sveggat     => vgat%nleafns2sveg
+        nstemns2sgat        => vgat%nstemns2s
+        nstemns2sveggat     => vgat%nstemns2sveg
+        nrootns2sgat        => vgat%nrootns2s
+        nrootns2sveggat     => vgat%nrootns2sveg
+        nlitr_lgat          => vgat%nlitr_l
+        nlitrveg_lgat       => vgat%nlitrveg_l
+        nlitr_sgat          => vgat%nlitr_s
+        nlitrveg_sgat       => vgat%nlitrveg_s
+        nlitr_rgat          => vgat%nlitr_r
+        nlitrveg_rgat       => vgat%nlitrveg_r
+        gl2bl_grass_nflux_gavggat=> vgat%gl2bl_grass_nflux_gavg
+        gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux
 
         ! mosaic level variables (CLASS):
 
@@ -3038,6 +3151,15 @@ contains
                     nuptake_p_no3gat, nuptakeveg_p_no3gat,                   &
                     nuptake_a_actl_nh4gat, nuptakeveg_a_actl_nh4gat,         &
                     nuptake_a_actl_no3gat, nuptakeveg_a_actl_no3gat,         &
+                    nalloc_lgat, nallocveg_lgat, nalloc_sgat, nallocveg_sgat,&
+                    nalloc_rgat, nallocveg_rgat, nresorped_sgat,             &
+                    nresorpedveg_sgat, nresorped_rgat, nresorpedveg_rgat,    &
+                    nre_alloc_s2lgat, nre_allocveg_s2lgat, nre_alloc_r2lgat, &
+                    nre_allocveg_r2lgat, nleafns2sgat, nleafns2sveggat,      &
+                    nstemns2sgat, nstemns2sveggat, nrootns2sgat,             &
+                    nrootns2sveggat, nlitr_lgat, nlitrveg_lgat, nlitr_sgat,  &
+                    nlitrveg_sgat, nlitr_rgat, nlitrveg_rgat,                &
+                    gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,         &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3105,7 +3227,16 @@ contains
                     ndemandveg_wprow, nuptake_p_nh4row, nuptakeveg_p_nh4row, &
                     nuptake_p_no3row, nuptakeveg_p_no3row,                   &
                     nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,         &
-                    nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row)
+                    nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row,         &
+                    nalloc_lrow, nallocveg_lrow, nalloc_srow, nallocveg_srow,&
+                    nalloc_rrow, nallocveg_rrow, nresorped_srow,             &
+                    nresorpedveg_srow, nresorped_rrow, nresorpedveg_rrow,    &
+                    nre_alloc_s2lrow, nre_allocveg_s2lrow, nre_alloc_r2lrow, &
+                    nre_allocveg_r2lrow, nleafns2srow, nleafns2svegrow,      &
+                    nstemns2srow, nstemns2svegrow, nrootns2srow,             &
+                    nrootns2svegrow, nlitr_lrow, nlitrveg_lrow, nlitr_srow,  &
+                    nlitrveg_srow, nlitr_rrow, nlitrveg_rrow,                &
+                    gl2bl_grass_nflux_gavgrow, gl2bl_grass_nfluxrow)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3262,77 +3393,77 @@ contains
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
 
-                    call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,       &
-                        &       1,nml,         iday,        iyear,       radjgat,       &
-                        &       tcanoaccgat_t, tcansacc_t,  tbarcacc_t,  tbarcsacc_t,   &
-                        &       tbargacc_t,    tbargsacc_t, taaccgat_t,  dlzwgat,       &
-                        &       ancsvgac_t,    ancgvgac_t,  rmlcsvga_t,  rmlcgvga_t,    &
-                        &       zbtwgat,       thliqcacc_t, thliqgacc_t, deltat,        &
-                        &       uvaccgat_t,    vvaccgat_t,  lightng,     prbfrhucgat,   &
-                        &       extnprobgat,   tbaraccgat_t,                            &
-                        &       nol2pfts,      pfcancmxgat, nfcancmxgat, lnduseon,      &
-                        &       thicecacc_t,   sdepgat,     spinfast,    todfrac,       &
-                        &       PFTCompetition,netrad_gat,  preacc_gat,  PSISGAT,       &
-                        &       grclarea,      popdingat,   dofire,      isndgat,       &
-                        &       faregat,       wetfrac_presgat,          slopefracgat,  &
-                        &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,       &
-                        &       ch4concgat,    GRAV,        RHOW,        RHOICE,        &
-                        &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,   &
-                        &       USTARBS_GAacc_t, nfertilgat, ndepositgat, ROFBacc_t,    &
-                        &       QFCacc_t,                                               &
+                    call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,        &
+                        &       1,nml,         iday,        iyear,       radjgat,        &
+                        &       tcanoaccgat_t, tcansacc_t,  tbarcacc_t,  tbarcsacc_t,    &
+                        &       tbargacc_t,    tbargsacc_t, taaccgat_t,  dlzwgat,        &
+                        &       ancsvgac_t,    ancgvgac_t,  rmlcsvga_t,  rmlcgvga_t,     &
+                        &       zbtwgat,       thliqcacc_t, thliqgacc_t, deltat,         &
+                        &       uvaccgat_t,    vvaccgat_t,  lightng,     prbfrhucgat,    &
+                        &       extnprobgat,   tbaraccgat_t,                             &
+                        &       nol2pfts,      pfcancmxgat, nfcancmxgat, lnduseon,       &
+                        &       thicecacc_t,   sdepgat,     spinfast,    todfrac,        &
+                        &       PFTCompetition,netrad_gat,  preacc_gat,  PSISGAT,        &
+                        &       grclarea,      popdingat,   dofire,      isndgat,        &
+                        &       faregat,       wetfrac_presgat,          slopefracgat,   &
+                        &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,        &
+                        &       ch4concgat,    GRAV,        RHOW,        RHOICE,         &
+                        &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,    &
+                        &       USTARBS_GAacc_t, nfertilgat, ndepositgat, ROFBacc_t,     &
+                        &       QFCacc_t,                                                &
                         !------ inputs used by ctem are above this line ----------------
-                        &       stemmassgat,   stemmassgat_ns,           stemmassgat_s, &
-                        &       rootmassgat,   rootmassgat_ns,           rootmassgat_s, &
-                        &       litrmassgat,                                            &
-                        &       gleafmasgat,   gleafmasgat_ns,gleafmasgat_s,            &
-                        &       bleafmasgat,   soilcmasgat,   ailcggat,   ailcgat,      &
-                        &       zolncgat,      rmatctemgat,   rmatcgat,   ailcbgat,     &
-                        &       flhrlossgat,   pandaysgat,    lfstatusgat,grwtheffgat,  &
-                        &       lystmmasgat,   lyrotmasgat,   lmaxtgat,   smaxtgat,     &
-                        &       rmaxtgat,                                               &
-                        &       lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat,   &
-                        &       tymaxlaigat,   vgbiomasgat,                             &
-                        &       vgbiomasgat_ns,               vgbiomasgat_s,            &
-                        &       gavgltmsgat,   gavgscmsgat,   stmhrlosgat,slaigat,      &
-                        &       bmasveggat,    cmasvegcgat,   colddaysgat,rothrlosgat,  &
-                        &       fcangat,       alvsctmgat,    alirctmgat, gavglaigat,   &
-                        &       tcurm,         srpcuryr,      dftcuryr,   inibioclim,   &
-                        &       tmonth,        anpcpcur,      anpecur,    gdd5cur,      &
-                        &       surmncur,      defmncur,      srplscur,   defctcur,     &
-                        &       geremortgat,   intrmortgat,   lambdagat,                &
-                        &       pftexistgat,   twarmmgat,     tcoldmgat,  gdd5gat,      &
-                        &       ariditygat,    srplsmongat,   defctmongat,anndefctgat,  &
-                        &       annsrplsgat,   annpcpgat,     dry_season_lengthgat,     &
-                        &       burnvegfgat,   pstemmassgat,  pgleafmassgat,            &
-                        &       leafns2sgat,   stemns2sgat,   rootns2sgat,              &
-                        &       re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,     &
+                        &       stemmassgat,   stemmassgat_ns,           stemmassgat_s,  &
+                        &       rootmassgat,   rootmassgat_ns,           rootmassgat_s,  &
+                        &       litrmassgat,                                             &
+                        &       gleafmasgat,   gleafmasgat_ns,gleafmasgat_s,             &
+                        &       bleafmasgat,   soilcmasgat,   ailcggat,   ailcgat,       &
+                        &       zolncgat,      rmatctemgat,   rmatcgat,   ailcbgat,      &
+                        &       flhrlossgat,   pandaysgat,    lfstatusgat,grwtheffgat,   &
+                        &       lystmmasgat,   lyrotmasgat,   lmaxtgat,   smaxtgat,      &
+                        &       rmaxtgat,                                                &
+                        &       lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat,    &
+                        &       tymaxlaigat,   vgbiomasgat,                              &
+                        &       vgbiomasgat_ns,               vgbiomasgat_s,             &
+                        &       gavgltmsgat,   gavgscmsgat,   stmhrlosgat,slaigat,       &
+                        &       bmasveggat,    cmasvegcgat,   colddaysgat,rothrlosgat,   &
+                        &       fcangat,       alvsctmgat,    alirctmgat, gavglaigat,    &
+                        &       tcurm,         srpcuryr,      dftcuryr,   inibioclim,    &
+                        &       tmonth,        anpcpcur,      anpecur,    gdd5cur,       &
+                        &       surmncur,      defmncur,      srplscur,   defctcur,      &
+                        &       geremortgat,   intrmortgat,   lambdagat,                 &
+                        &       pftexistgat,   twarmmgat,     tcoldmgat,  gdd5gat,       &
+                        &       ariditygat,    srplsmongat,   defctmongat,anndefctgat,   &
+                        &       annsrplsgat,   annpcpgat,     dry_season_lengthgat,      &
+                        &       burnvegfgat,   pstemmassgat,  pgleafmassgat,             &
+                        &       leafns2sgat,   stemns2sgat,   rootns2sgat,               &
+                        &       re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat,      &
                         !------ inputs updated by ctem are above this line ------------
-                        &       nppgat,        nepgat,        hetroresgat,autoresgat,   &
-                        &       soilcrespgat,  rmgat,         rggat,      nbpgat,       &
-                        &       litresgat,     socresgat,     gppgat,     dstcemlsgat,  &
-                        &       litrfallgat,   humiftrsgat,   veghghtgat, rootdpthgat,  &
-                        &       litrfallveggat,humiftrsveggat,                          &
-                        &       rmlgat,        rmsgat,        rmrgat,     tltrleafgat,  &
-                        &       tltrstemgat,   tltrrootgat,   leaflitrgat,roottempgat,  &
-                        &       afrleafgat,    afrstemgat,    afrrootgat, wtstatusgat,  &
-                        &       ltstatusgat,   burnfracgat,   smfuncveggat,lucemcomgat, &
-                        &       lucltringat,   lucsocingat,   nppveggat,                &
-                        &       dstcemls3gat,  paicgat,       slaicgat,                 &
-                        &       emit_co2gat,   emit_cogat,    emit_ch4gat, emit_nmhcgat,&
-                        &       emit_h2gat,    emit_noxgat,   emit_n2ogat, emit_pm25gat,&
-                        &       emit_tpmgat,   emit_tcgat,    emit_ocgat,  emit_bcgat,  &
-                        &       btermgat,      ltermgat,      mtermgat,                 &
-                        &       ccgat,         mmgat,                                   &
-                        &       rmlvegaccgat,  rmsveggat,     rmrveggat,   rgveggat,    &
-                        &       vgbiomas_veggat,vgbiomasns_veggat,vgbiomass_veggat,     &
-                        &       gppveggat,     nepveggat,     nbpveggat,                &
-                        &       hetroresveggat,autoresveggat, litresveggat,             &
-                        &       soilcresveggat,nml,ilmos,     jlmos,     ch4WetSpecgat, &
-                        &       wetfdyngat,    ch4WetDyngat,  ch4soillsgat,             &
-                        &       ipeatlandgat,  anmossac_t,    rmlmossac_t,  gppmossac_t,&
-                        &       Cmossmasgat,   litrmsmossgat, wtablegat,                &
-                        &       THFCGAT,       THLWGAT,       thliqacc_t,  thiceacc_t,  &
-                        &       nppmossgat,    armossgat,     peatdepgat,  bnfgat,      &
+                        &       nppgat,        nepgat,        hetroresgat,autoresgat,    &
+                        &       soilcrespgat,  rmgat,         rggat,      nbpgat,        &
+                        &       litresgat,     socresgat,     gppgat,     dstcemlsgat,   &
+                        &       litrfallgat,   humiftrsgat,   veghghtgat, rootdpthgat,   &
+                        &       litrfallveggat,humiftrsveggat,                           &
+                        &       rmlgat,        rmsgat,        rmrgat,     tltrleafgat,   &
+                        &       tltrstemgat,   tltrrootgat,   leaflitrgat,roottempgat,   &
+                        &       afrleafgat,    afrstemgat,    afrrootgat, wtstatusgat,   &
+                        &       ltstatusgat,   burnfracgat,   smfuncveggat,lucemcomgat,  &
+                        &       lucltringat,   lucsocingat,   nppveggat,                 &
+                        &       dstcemls3gat,  paicgat,       slaicgat,                  &
+                        &       emit_co2gat,   emit_cogat,    emit_ch4gat, emit_nmhcgat, &
+                        &       emit_h2gat,    emit_noxgat,   emit_n2ogat, emit_pm25gat, &
+                        &       emit_tpmgat,   emit_tcgat,    emit_ocgat,  emit_bcgat,   &
+                        &       btermgat,      ltermgat,      mtermgat,                  &
+                        &       ccgat,         mmgat,                                    &
+                        &       rmlvegaccgat,  rmsveggat,     rmrveggat,   rgveggat,     &
+                        &       vgbiomas_veggat,vgbiomasns_veggat,vgbiomass_veggat,      &
+                        &       gppveggat,     nepveggat,     nbpveggat,                 &
+                        &       hetroresveggat,autoresveggat, litresveggat,              &
+                        &       soilcresveggat,nml,ilmos,     jlmos,     ch4WetSpecgat,  &
+                        &       wetfdyngat,    ch4WetDyngat,  ch4soillsgat,              &
+                        &       ipeatlandgat,  anmossac_t,    rmlmossac_t,  gppmossac_t, &
+                        &       Cmossmasgat,   litrmsmossgat, wtablegat,                 &
+                        &       THFCGAT,       THLWGAT,       thliqacc_t,  thiceacc_t,   &
+                        &       nppmossgat,    armossgat,     peatdepgat,  bnfgat,       &
                         &       bnf_anthropgat,   bnf_naturalgat,     bnfveggat,         &
                         &       nh4_massgat,      no3_massgat,        nitrifgat,         &
                         &       nitrifveggat,     no_nitgat,          no_nitveggat,      &
@@ -3350,7 +3481,15 @@ contains
                         &       nuptake_p_nh4gat, nuptakeveg_p_nh4gat,nuptake_p_no3gat,  &
                         &       nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,              &
                         &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,         &
-                        &       nuptakeveg_a_actl_no3gat)
+                        &       nuptakeveg_a_actl_no3gat, nalloc_lgat, nallocveg_lgat,   &
+                        &       nalloc_sgat, nallocveg_sgat, nalloc_rgat, nallocveg_rgat,&
+                        &       nresorped_sgat, nresorpedveg_sgat, nresorped_rgat,       &
+                        &       nresorpedveg_rgat, nre_alloc_s2lgat, nre_allocveg_s2lgat,&
+                        &       nre_alloc_r2lgat, nre_allocveg_r2lgat, nleafns2sgat,     &
+                        &       nleafns2sveggat, nstemns2sgat, nstemns2sveggat,          &
+                        &       nrootns2sgat, nrootns2sveggat, nlitr_lgat, nlitrveg_lgat,&
+                        &       nlitr_sgat, nlitrveg_sgat, nlitr_rgat, nlitrveg_rgat,    &
+                        &       gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3546,6 +3685,16 @@ contains
                 &       nuptake_p_no3row,  nuptakeveg_p_no3row,                &
                 &       nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,       &
                 &       nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row,       &
+                &       nalloc_lrow,       nallocveg_lrow,   nalloc_srow,      &
+                &       nallocveg_srow,    nalloc_rrow,      nallocveg_rrow,   &
+                &       nresorped_srow,    nresorpedveg_srow,nresorped_rrow,   &
+                &       nresorpedveg_rrow,nre_alloc_s2lrow,nre_allocveg_s2lrow,&
+                &       nre_alloc_r2lrow,  nre_allocveg_r2lrow, nleafns2srow,  &
+                &       nleafns2svegrow,   nstemns2srow,     nstemns2svegrow,  &
+                &       nrootns2srow,      nrootns2svegrow,  nlitr_lrow,       &
+                &       nlitrveg_lrow,     nlitr_srow,       nlitrveg_srow,    &
+                &       nlitr_rrow,        nlitrveg_rrow,                      &
+                &       gl2bl_grass_nflux_gavgrow,        gl2bl_grass_nfluxrow,&
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3619,7 +3768,16 @@ contains
                 &       nuptakeveg_p_nh4gat,nuptake_p_no3gat,                   &
                 &       nuptakeveg_p_nh4gat,nuptake_a_actl_nh4gat,              &
                 &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,        &
-                &       nuptakeveg_a_actl_no3gat)
+                &       nuptakeveg_a_actl_no3gat, nalloc_lgat, nallocveg_lgat,  &
+                &       nalloc_sgat,        nallocveg_sgat, nalloc_rgat,        &
+                &       nallocveg_rgat,     nresorped_sgat, nresorpedveg_sgat,  &
+                &       nresorped_rgat,     nresorpedveg_rgat,nre_alloc_s2lgat, &
+                &      nre_allocveg_s2lgat,nre_alloc_r2lgat,nre_allocveg_r2lgat,&
+                &       nleafns2sgat,       nleafns2sveggat, nstemns2sgat,      &
+                &       nstemns2sveggat,    nrootns2sgat,    nrootns2sveggat,   &
+                &       nlitr_lgat,         nlitrveg_lgat,   nlitr_sgat,        &
+                &       nlitrveg_sgat,      nlitr_rgat,      nlitrveg_rgat,     &
+                &       gl2bl_grass_nflux_gavggat,      gl2bl_grass_nfluxgat)
 
             if(ncount.eq.nday) then
 

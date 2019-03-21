@@ -27,15 +27,16 @@
 
 
 
-subroutine uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, thliq, rootdpth, QFC,   &
-                  ntchlveg, ntchsveg, ntchrveg, gleafmas, stemmass, rootmass, nh4_mass, no3_mass, ngleafmas, &
-                  nstemmass, nrootmass, lfstatus,                                                            &
-                 !--- input variables above this line
-                  ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, ndemand_wp, nuptakeveg_p_nh4,     &
-                  nuptake_p_nh4, nuptakeveg_p_no3, nuptake_p_no3, nuptakeveg_a_actl_nh4, nuptake_a_actl_nh4, &
-                  nuptakeveg_a_actl_no3, nuptake_a_actl_no3, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,    &
-                  nuptake_no3)
-                 !--- output variables above this line
+subroutine uptake(il1,                   il2,                  spinfast,          sort,          nol2pfts,   &
+                  fcancmx,               deltat,               zbotw,             delzw,         thliq,      &
+                  rootdpth,              QFC,                  ntchlveg,          ntchsveg,      ntchrveg,   &
+                  gleafmas,              stemmass,             rootmass,          nh4_mass,      no3_mass,   &
+                  ngleafmas,             nstemmass,            nrootmass,         lfstatus,                  &
+                  !--- input variables above this line
+                  ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
+                  nuptakeveg_p_nh4,      nuptakeveg_p_no3,     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, &
+                  nuptakeveg_nh4,        nuptakeveg_no3)
+                  !--- output variables above this line
 
 !-------------------------------------------------
 ! 06 Nov. 2018: A. Asaadi
@@ -53,6 +54,7 @@ implicit none
 !ican: number of class pfts, currently 4
 
 !----- inputs
+
 integer                               :: il1           !<il1=1
 integer                               :: il2           !<il2=ilg (no. of grid cells in latitude circle)
 real                                  :: deltat        !<CTEM timestep in days
@@ -79,25 +81,20 @@ real,dimension(ilg,icc)               :: nstemmass     !<stem nitrogen mass for 
 real,dimension(ilg,icc)               :: nrootmass     !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 
 !----- outputs
+
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_s           !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_r           !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_nh4         !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_nh4            !<grid avg. total nh4+ uptake (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_no3         !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_no3            !<grid avg. total no3- uptake (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
 
 !----- local variables
+
 integer i,j,k, k1, k2, m
 character(8) :: pftkind
 real :: temp1, temp2_nh4, temp2_no3, total_nuptake_p, total_nuptake_a_ptnl
@@ -133,15 +130,8 @@ total_nuptake_a_ptnl= 0.0
 
 do 100 i = il1, il2
        ndemand(i)           = 0.0
-       ndemand_wp(i)        = 0.0
-       nuptake_p_nh4(i)     = 0.0
-       nuptake_p_no3(i)     = 0.0
        nuptake_a_ptnl_nh4(i)= 0.0
        nuptake_a_ptnl_no3(i)= 0.0
-       nuptake_a_actl_nh4(i)= 0.0
-       nuptake_a_actl_no3(i)= 0.0
-       nuptake_nh4(i)       = 0.0
-       nuptake_no3(i)       = 0.0
     do 110 j = 1, icc
        ndemandveg_l(i,j)    = 0.0
        ndemandveg_s(i,j)    = 0.0
@@ -221,9 +211,6 @@ do 150 j= 1,icc
        endif
        ndemandveg_wp(i,j)= 1000.*(ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j))  !in (g N/m^2)
 
-       !--- grid avg. nitrogen demand
-       ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j) !in (g N/m^2)
-
 160 continue
 150 continue
 
@@ -248,7 +235,6 @@ do 170 j = 1, icc
         ! nconc_rzw_no3(i,j)= max(no3_mass(i,j)/rootzw(i,j),zero) !(g.N/g.water)
         nconc_rzw_nh4(i,j)= nh4_mass(i,j)/rootzw(i,j) !(g.N/g.water)
         nconc_rzw_no3(i,j)= no3_mass(i,j)/rootzw(i,j) !(g.N/g.water)
-
 
     endif
 
@@ -276,11 +262,6 @@ do 200 j= 1,icc
             write(*,*)'nuptakeveg_p_no3 = ',nuptakeveg_p_no3(i,j)
             call xit ('nuptake',-200)
        endif
-
-
-       !--- grid avg.
-       nuptake_p_nh4(i)  = nuptake_p_nh4(i) + nuptakeveg_p_nh4(i,j)*fcancmx(i,j) !in (g N/m2 day)
-       nuptake_p_no3(i)  = nuptake_p_no3(i) + nuptakeveg_p_no3(i,j)*fcancmx(i,j) !in (g N/m2 day)
 
 210 continue
 200 continue
@@ -377,12 +358,6 @@ do 270 j= 1, icc
       !     nuptakeveg_nh4(i,j)= min(nuptakeveg_nh4(i,j),ndemandveg_wp(i,j)*temp2_nh4)
       !     nuptakeveg_no3(i,j)= min(nuptakeveg_no3(i,j),ndemandveg_wp(i,j)*temp2_no3)
       ! endif
-
-      !--- grid avg. (g N/m2 day)
-      nuptake_nh4(i)= nuptake_nh4(i)+ nuptakeveg_nh4(i,j)*fcancmx(i,j)
-      nuptake_no3(i)= nuptake_no3(i)+ nuptakeveg_no3(i,j)*fcancmx(i,j)
-
-!write(*,*)'ndemand_wp, nuptake= ',ndemand_wp(1), nuptake(1)
 
 280 continue
 270 continue

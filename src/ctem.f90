@@ -94,7 +94,16 @@
      &                    soilnmas,          ndemand_wp,        ndemandveg_wp,        &
      &                    nuptake_p_nh4,     nuptakeveg_p_nh4,  nuptake_p_no3,        &
      &                    nuptakeveg_p_no3,  nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,&
-     &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3)
+     &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3, nalloc_l,         &
+     &                    nallocveg_l,       nalloc_s,          nallocveg_s,          &
+     &                    nalloc_r,          nallocveg_r,       nresorped_s,          &
+     &                    nresorpedveg_s,    nresorped_r,       nresorpedveg_r,       &
+     &                    nre_alloc_s2l,     nre_allocveg_s2l,  nre_alloc_r2l,        &
+     &                    nre_allocveg_r2l,  nleafns2s,         nleafns2sveg,         &
+     &                    nstemns2s,         nstemns2sveg,      nrootns2s,            &
+     &                    nrootns2sveg,      nlitr_l,           nlitrveg_l,           &
+     &                    nlitr_s,           nlitrveg_s,        nlitr_r,              &
+     &                    nlitrveg_r,        gl2bl_grass_nflux_gavg, gl2bl_grass_nflux)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -456,45 +465,73 @@ real, dimension(ilg), intent(out)      :: nppmoss       !< net primary productio
 
 !--- Variables related to Nitrogen cycle
 
-real, dimension(ilg),intent(out)       :: bnf_anthrop            !<grid avg. anthropogenic biological nitrogen fixation (g N/m2 day)
-real, dimension(ilg),intent(out)       :: bnf_natural            !<grid avg. natural biological nitrogen fixation (g N/m2 day)
-real, dimension(ilg),intent(out)       :: bnf                    !<grid avg. biological nitrogen fixation (natural+anthropogenic; g N/m2 day)
-real, dimension(ilg,iccp1),intent(out) :: bnfveg                 !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
-real, dimension(ilg,iccp1),intent(out) :: nitrifveg              !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real, dimension(ilg),intent(out)       :: nitrif                 !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: no_nit                 !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_nitveg              !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: no_denit               !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_denitveg            !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
-real, dimension(ilg),intent(out)       :: no_nitdenit            !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: no_nitdenitveg         !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: n2o_nit                !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_nitveg             !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: n2o_denit              !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_denitveg           !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: n2o_nitdenit           !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2o_nitdenitveg        !<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,dimension(ilg),intent(out)        :: n2_denit               !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: n2_denitveg            !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + baregroun
-real,dimension(ilg,iccp1),intent(out)  :: nvolveg                !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nvol                   !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: nleachveg              !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nleach                 !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(out)  :: appl_fert              !<daily applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
-real,dimension(ilg,iccp1),intent(out)  :: ndep_amm               !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-real,dimension(ilg,iccp1),intent(out)  :: ndep_nit               !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-real,dimension(ilg,icc),intent(out)    :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(out)    :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(out)    :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(out)    :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc),intent(out)    :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg),intent(out)        :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)                :: gl2bl_grass_cflux      !<carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)                :: bl2ltr_grass_cflux     !<litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
+real, dimension(ilg), intent(out)       :: bnf_anthrop            !<grid avg. anthropogenic biological nitrogen fixation (g N/m2 day)
+real, dimension(ilg), intent(out)       :: bnf_natural            !<grid avg. natural biological nitrogen fixation (g N/m2 day)
+real, dimension(ilg), intent(out)       :: bnf                    !<grid avg. biological nitrogen fixation (natural+anthropogenic; g N/m2 day)
+real, dimension(ilg,iccp1), intent(out) :: bnfveg                 !<biological nitrogen fixation for individual pfts (natural+anthropogenic; g N/m2 day)
+real, dimension(ilg,iccp1), intent(out) :: nitrifveg              !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real, dimension(ilg), intent(out)       :: nitrif                 !<grid avg. nitrification flux (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: no_nit                 !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: no_nitveg              !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: no_denit               !<grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: no_denitveg            !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$
+real, dimension(ilg), intent(out)       :: no_nitdenit            !<grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: no_nitdenitveg         !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg), intent(out)        :: n2o_nit                !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: n2o_nitveg             !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: n2o_denit              !<grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: n2o_denitveg           !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: n2o_nitdenit           !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: n2o_nitdenitveg        !<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+real,dimension(ilg), intent(out)        :: n2_denit               !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: n2_denitveg            !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + baregroun
+real,dimension(ilg,iccp1), intent(out)  :: nvolveg                !<nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nvol                   !<grid avg. nitrogen volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: nleachveg              !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nleach                 !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: appl_fert              !<daily applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
+real,dimension(ilg,iccp1), intent(out)  :: ndep_amm               !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+real,dimension(ilg,iccp1), intent(out)  :: ndep_nit               !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
+real,dimension(ilg,icc), intent(out)    :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nleafns2sveg           !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nstemns2sveg           !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nrootns2sveg           !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nleafns2s              !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nstemns2s              !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nrootns2s              !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nallocveg_l            !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nallocveg_s            !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nallocveg_r            !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nalloc_l               !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nalloc_s               !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nalloc_r               !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nresorpedveg_s         !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nresorpedveg_r         !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nresorped_s            !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nresorped_r            !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nre_allocveg_s2l       !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nre_allocveg_r2l       !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nre_alloc_s2l          !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nre_alloc_r2l          !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nlitrveg_l             !<leaf N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nlitrveg_s             !<stem N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nlitrveg_r             !<root N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nlitr_l                !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nlitr_s                !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nlitr_r                !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: gl2bl_grass_nflux      !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)                 :: gl2bl_grass_cflux      !<carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)                 :: bl2ltr_grass_cflux     !<litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -2246,9 +2283,16 @@ if (Ncycle_on) then
                     no_nitdenit,           no_nitdenitveg,        n2o_nit,               n2o_nitveg,           &
                     n2o_denit,             n2o_denitveg,          n2o_nitdenit,          n2o_nitdenitveg,      &
                     n2_denit,              n2_denitveg,           appl_fert,             ndep_amm,             &
-                    ndep_nit,              ndemand_wp,            ndemandveg_wp,         nuptakeveg_p_nh4,     &
-                    nuptake_p_nh4,         nuptakeveg_p_no3,      nuptake_p_no3,         nuptakeveg_a_actl_nh4,&
-                    nuptake_a_actl_nh4,    nuptakeveg_a_actl_no3, nuptake_a_actl_no3)
+                    ndep_nit,              ndemand_wp,            ndemandveg_wp,         nuptake_p_nh4,        &
+                    nuptakeveg_p_nh4,      nuptake_p_no3,         nuptakeveg_p_no3,      nuptake_a_actl_nh4,   &
+                    nuptakeveg_a_actl_nh4, nuptake_a_actl_no3,    nuptakeveg_a_actl_no3, nalloc_l,             &
+                    nallocveg_l,           nalloc_s,              nallocveg_s,           nalloc_r,             &
+                    nallocveg_r,           nresorped_s,           nresorpedveg_s,        nresorped_r,          &
+                    nresorpedveg_r,        nre_alloc_s2l,         nre_allocveg_s2l,      nre_alloc_r2l,        &
+                    nre_allocveg_r2l,      nleafns2s,             nleafns2sveg,          nstemns2s,            &
+                    nstemns2sveg,          nrootns2s,             nrootns2sveg,          nlitr_l,              &
+                    nlitrveg_l,            nlitr_s,               nlitrveg_s,            nlitr_r,              &
+                    nlitrveg_r,            gl2bl_grass_nflux_gavg,gl2bl_grass_nflux)
 
 endif
 

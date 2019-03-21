@@ -16,20 +16,24 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        lygleafmasmax, lystemmassmax, lyrootmassmax,                                                   &
 !-------------------- inputs above this line
 !-------------------- variables updated above this line
-                       ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,        &
-                       nstemmass_g, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s,   &
-                       nlitrmass, nlitrmass_g, soilnmas, soilnmas_g,                                                &
-                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,     &
-                       nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg,    &
-                       no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,     &
-                       n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_amm, ndep_nit, ndemand_wp,           &
-                       ndemandveg_wp, nuptakeveg_p_nh4, nuptake_p_nh4, nuptakeveg_p_no3, nuptake_p_no3,             &
-                       nuptakeveg_a_actl_nh4, nuptake_a_actl_nh4, nuptakeveg_a_actl_no3, nuptake_a_actl_no3)
+                       ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,          &
+                       nstemmass_g, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s,     &
+                       nlitrmass, nlitrmass_g, soilnmas, soilnmas_g,                                                  &
+                       bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,       &
+                       nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg,      &
+                       no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,       &
+                       n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_amm, ndep_nit, ndemand_wp,             &
+                       ndemandveg_wp, nuptake_p_nh4, nuptakeveg_p_nh4, nuptake_p_no3, nuptakeveg_p_no3,               &
+                       nuptake_a_actl_nh4, nuptakeveg_a_actl_nh4, nuptake_a_actl_no3, nuptakeveg_a_actl_no3,          &
+                       nalloc_l, nallocveg_l, nalloc_s, nallocveg_s, nalloc_r, nallocveg_r, nresorped_s,              &
+                       nresorpedveg_s, nresorped_r, nresorpedveg_r, nre_alloc_s2l, nre_allocveg_s2l, nre_alloc_r2l,   &
+                       nre_allocveg_r2l, nleafns2s, nleafns2sveg, nstemns2s, nstemns2sveg, nrootns2s, nrootns2sveg,   &
+                       nlitr_l, nlitrveg_l, nlitr_s, nlitrveg_s, nlitr_r, nlitrveg_r, gl2bl_grass_nflux_gavg,         &
+                       gl2bl_grass_nflux)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
 ! 20 Feb. 2019: A. Asaadi
-
 
 
 use ctem_params, only : ilg, ignd, ican, icc, iccp1, pftlist, pi, fertstd, fertend, zero, &
@@ -148,15 +152,43 @@ real,intent(out), dimension(ilg,iccp1)   :: appl_fert              !<daily appli
 real,intent(out), dimension(ilg,iccp1)   :: ndep_amm               !<daily deposition influx into the Ammonium pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
 real,intent(out), dimension(ilg,iccp1)   :: ndep_nit               !<daily deposition influx into the Nitrate pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
 real,intent(out), dimension(ilg,icc)     :: ndemandveg_wp          !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out), dimension(ilg)         :: ndemand_wp             !<grid avg. nitrogen demand (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)      :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)          :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)      :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)          :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)      :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)          :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)      :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)          :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_p_no3          !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_a_actl_nh4     !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nuptake_a_actl_no3     !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nleafns2sveg           !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nstemns2sveg           !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nrootns2sveg           !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nleafns2s              !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nstemns2s              !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nrootns2s              !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nallocveg_l            !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nallocveg_s            !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nallocveg_r            !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nalloc_l               !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nalloc_s               !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nalloc_r               !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nresorpedveg_s         !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nresorpedveg_r         !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nresorped_s            !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nresorped_r            !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nre_allocveg_s2l       !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nre_allocveg_r2l       !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nre_alloc_s2l          !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nre_alloc_r2l          !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nlitrveg_l             !<leaf N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nlitrveg_s             !<stem N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nlitrveg_r             !<root N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nlitr_l                !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nlitr_s                !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nlitr_r                !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: gl2bl_grass_nflux      !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 
 !----- variables updated
 
@@ -183,23 +215,14 @@ real,intent(inout), dimension(ilg)       :: nlitrmass_g    !<grid avg. litter ni
 real,intent(inout), dimension(ilg,iccp1) :: soilnmas       !<soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,intent(inout), dimension(ilg)       :: soilnmas_g     !<grid avg. soil organic nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
 
-real,dimension(ilg) :: ngleafmas_ns_g    !<grid avg. non-structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg) :: ngleafmas_s_g     !<grid avg. structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg) :: nstemmass_ns_g    !<grid avg. non-structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg) :: nstemmass_s_g     !<grid avg. structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg) :: nrootmass_ns_g    !<grid avg. non-structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg) :: nrootmass_s_g     !<grid avg. structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-
-real,dimension(ilg,icc)   :: nresorpedveg_s    !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nresorpedveg_r    !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nresorped_s       !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nresorped_r       !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nre_allocveg_s2l  !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nre_allocveg_r2l  !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nre_alloc_s2l     !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nre_alloc_r2l     !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-
 !----- local variables
+
+real,dimension(ilg)       :: ngleafmas_ns_g  !<grid avg. non-structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: ngleafmas_s_g   !<grid avg. structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nstemmass_ns_g  !<grid avg. non-structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nstemmass_s_g   !<grid avg. structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nrootmass_ns_g  !<grid avg. non-structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nrootmass_s_g   !<grid avg. structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
 real :: temp
 real,dimension(ilg,iccp1) :: pno3_mass       !<previous nitrate mass before being updated (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1) :: pnh4_mass       !<previous ammonium mass before being updated (\f$g N/m^2 day\f$)
@@ -241,48 +264,21 @@ real,dimension(ilg)       :: nuptake_no3     !<grid avg. total no3- uptake (\f$g
 real,dimension(ilg,icc)   :: ndemandveg_l    !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: ndemandveg_s    !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: ndemandveg_r    !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nallocveg_l     !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nallocveg_s     !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nallocveg_r     !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nalloc_l        !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nalloc_s        !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nalloc_r        !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
-
-real,dimension(ilg,icc)   :: nlitrveg_l      !<leaf N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nlitrveg_s      !<stem N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nlitrveg_r      !<root N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nlitr_l         !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nlitr_s         !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nlitr_r         !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: gl2bl_grass_nflux      !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc)   :: c2n_leaf        !<simulated C:N ratio for leaves
 real,dimension(ilg,icc)   :: c2n_stem        !<simulated C:N ratio for stem
 real,dimension(ilg,icc)   :: c2n_root        !<simulated C:N ratio for roots
-
-real,dimension(ilg,icc)   :: nleafns2sveg    !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nstemns2sveg    !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nrootns2sveg    !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nleafns2s       !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nstemns2s       !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nrootns2s       !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc)   :: nntchveg_l      !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nntchveg_s      !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nntchveg_r      !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nntch_l         !<grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nntch_s         !<grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nntch_r         !<grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-
+real,dimension(ilg,icc)   :: ly_ngleafmasmax !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: ly_nstemmassmax !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: ly_nrootmassmax   !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
 real   :: ns2t_nleaf_ratio  !<ratio of non-structural to total N leaf pools for individual PFTs
 real   :: ns2t_nstem_ratio  !<ratio of non-structural to total N stem pools for individual PFTs
 real   :: ns2t_nroot_ratio  !<ratio of non-structural to total N root pools for individual PFTs
-
-
-real,dimension(ilg,icc)   :: ly_ngleafmasmax   !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: ly_nstemmassmax   !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: ly_nrootmassmax   !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
 
 !***************************************************************************************************************
 temp = 0.0
@@ -322,19 +318,41 @@ do 80 i= il1, il2
    soilnmas_g(i)     = 0.0
    psoilnmas_g(i)    = 0.0
    appl_fert_g(i)    = 0.0
+   nvol(i)           = 0.0
    nntch_l(i)        = 0.0
    nntch_s(i)        = 0.0
    nntch_r(i)        = 0.0
    nleafns2s(i)      = 0.0
    nstemns2s(i)      = 0.0
    nrootns2s(i)      = 0.0
+   nre_alloc_s2l(i)  = 0.0
+   nre_alloc_r2l(i)  = 0.0
+   nresorped_s(i)    = 0.0
+   nresorped_r(i)    = 0.0
+   ndemand_wp(i)     = 0.0
+   nuptake_nh4(i)    = 0.0
+   nuptake_no3(i)    = 0.0
+   nuptake_p_nh4(i)  = 0.0
+   nuptake_p_no3(i)  = 0.0
+   nlitr_l(i)        = 0.0
+   nlitr_s(i)        = 0.0
+   nlitr_r(i)        = 0.0
+   nalloc_l(i)       = 0.0
+   nalloc_s(i)       = 0.0
+   nalloc_r(i)       = 0.0
+   nleach(i)         = 0.0
+   nitrif(i)         = 0.0
+   no_nit(i)         = 0.0
+   n2o_nit(i)        = 0.0
+   no_denit(i)       = 0.0
+   n2o_denit(i)      = 0.0
+   n2_denit(i)       = 0.0
+   no_nitdenit(i)    = 0.0
+   n2o_nitdenit(i)   = 0.0
+   denit(i)          = 0.0
+   nuptake_a_actl_nh4(i)= 0.0
+   nuptake_a_actl_no3(i)= 0.0
    gl2bl_grass_nflux_gavg(i) = 0.0
-   nlitr_l(i)  = 0.0
-   nlitr_s(i)  = 0.0
-   nlitr_r(i)  = 0.0
-   nalloc_l(i) = 0.0
-   nalloc_s(i) = 0.0
-   nalloc_r(i) = 0.0
 
    do 90 j= 1, iccp1
       appl_fert(i,j)= 0.0
@@ -462,36 +480,34 @@ do 120 i = il1, il2
 
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
 
-     call volatilnh3(il1, il2, spinfast, fcancmx, tbar, CFLUX_GA, USTARBS_GA, soilPH,&
-     nh4_mass, nvolveg, nvol)
+     call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, soilPH,&
+     nh4_mass, nvolveg)
 
 
 !--- Nitrification
 
-     call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC,       &
-     fcancmx, delzw, sort, isand, ipeatland, nh4_mass, no3_mass, solctempavg,        &
-     nitrif, nitrifveg, no_nit, no_nitveg, n2o_nit, n2o_nitveg)
+     call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC, &
+     fcancmx, delzw, sort, isand, ipeatland, nh4_mass, no3_mass, solctempavg,  &
+     nitrifveg, no_nitveg, n2o_nitveg)
 
 !--- Denitrification
 
-     call denitrific(il1, il2, spinfast, zbotw, isand, fcancmx, tbar, thliq, THFC,   &
-     THLW, solctempavg, no_nit, no_nitveg, n2o_nit, n2o_nitveg, no3_mass, no_denit,  &
-     no_denitveg, n2o_denit, n2o_denitveg, no_nitdenit, no_nitdenitveg, n2o_nitdenit,&
-     n2o_nitdenitveg, n2_denit, n2_denitveg, denitveg, denit)
+     call denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, THFC, THLW,&
+     solctempavg, no_nitveg, n2o_nitveg, no3_mass, no_denitveg, n2o_denitveg,  &
+     no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denitveg, denitveg)
 
 !--- Leaching
 
-    call leaching(il1, il2, spinfast, fcancmx, ROFB, no3_mass, nleachveg, nleach)
+    call leaching(il1, il2, spinfast, ROFB, no3_mass, nleachveg)
 
 !--- Nitrogen Uptake by plant
 
      call uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, &
      thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, stemmass,        &
      rootmass, nh4_mass, no3_mass, ngleafmas, nstemmass, nrootmass, lfstatus,       &
-     ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, ndemand_wp,           &
-     nuptakeveg_p_nh4, nuptake_p_nh4, nuptakeveg_p_no3, nuptake_p_no3,              &
-     nuptakeveg_a_actl_nh4, nuptake_a_actl_nh4, nuptakeveg_a_actl_no3,              &
-     nuptake_a_actl_no3, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3, nuptake_no3)
+     ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,     &
+     nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,                &
+     nuptakeveg_nh4, nuptakeveg_no3)
 
 !--- Nitrogen allocation to different plant's components
 
@@ -502,10 +518,10 @@ do 120 i = il1, il2
      re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh, afrleaf_redu_sh, radj, iday,    &
      c2n_leaf, c2n_stem, c2n_root, leafns2s, stemns2s, rootns2s, nntchveg_l,        &
      nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, &
-     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l,     &
-     nre_allocveg_r2l, nre_alloc_r2l)
+     nresorpedveg_r, nre_allocveg_s2l, nre_allocveg_r2l)
 
 !--- Nitrogen litterfall from different plant's components
+
      call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat, tltrleaf,     &
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, gleafmas_s,&
      bleafmas, stemmass, rootmass, ngleafmas, ngleafmas_s, nbleafmas, nstemmass,     &
@@ -776,10 +792,6 @@ do 240 j= 1, iccp1
 
 !--- calculate grid-averaged values
 
-nresorped_s(:)  = 0.0
-nresorped_r(:)  = 0.0
-nre_alloc_s2l(:)= 0.0
-nre_alloc_r2l(:)= 0.0
 gl2bl_grass_nflux_gavg(:)=0.0
 nlitr_l(:)  = 0.0
 nlitr_s(:)  = 0.0
@@ -791,49 +803,99 @@ nalloc_r(:) = 0.0
 
 
 do 260 i = il1, il2
-        barefrac(i)   = 1.0
+      barefrac(i)   = 1.0
        do 270 j = 1, icc
-          nh4_mass_g(i)    = nh4_mass_g(i)    + nh4_mass(i,j)        *fcancmx(i,j)
-          no3_mass_g(i)    = no3_mass_g(i)    + no3_mass(i,j)        *fcancmx(i,j)
-          ngleafmas_g(i)   = ngleafmas_g(i)   + ngleafmas(i,j)       *fcancmx(i,j)
-          ngleafmas_ns_g(i)= ngleafmas_ns_g(i)+ ngleafmas_ns(i,j)    *fcancmx(i,j)
-          ngleafmas_s_g(i) = ngleafmas_s_g(i) + ngleafmas_s(i,j)     *fcancmx(i,j)
-          nbleafmas_g(i)   = nbleafmas_g(i)   + nbleafmas(i,j)       *fcancmx(i,j)
-          nstemmass_g(i)   = nstemmass_g(i)   + nstemmass(i,j)       *fcancmx(i,j)
-          nstemmass_ns_g(i)= nstemmass_ns_g(i)+ nstemmass_ns(i,j)    *fcancmx(i,j)
-          nstemmass_s_g(i) = nstemmass_s_g(i) + nstemmass_s(i,j)     *fcancmx(i,j)
-          nrootmass_g(i)   = nrootmass_g(i)   + nrootmass(i,j)       *fcancmx(i,j)
-          nrootmass_ns_g(i)= nrootmass_ns_g(i)+ nrootmass_ns(i,j)    *fcancmx(i,j)
-          nrootmass_s_g(i) = nrootmass_s_g(i) + nrootmass_s(i,j)     *fcancmx(i,j)
-          nlitrmass_g(i)   = nlitrmass_g(i)   + nlitrmass(i,j)       *fcancmx(i,j)
-          soilnmas_g(i)    = soilnmas_g(i)    + soilnmas(i,j)        *fcancmx(i,j)
+          nh4_mass_g(i)    = nh4_mass_g(i)    + nh4_mass(i,j)     *fcancmx(i,j)
+          no3_mass_g(i)    = no3_mass_g(i)    + no3_mass(i,j)     *fcancmx(i,j)
+          ngleafmas_g(i)   = ngleafmas_g(i)   + ngleafmas(i,j)    *fcancmx(i,j)
+          ngleafmas_ns_g(i)= ngleafmas_ns_g(i)+ ngleafmas_ns(i,j) *fcancmx(i,j)
+          ngleafmas_s_g(i) = ngleafmas_s_g(i) + ngleafmas_s(i,j)  *fcancmx(i,j)
+          nbleafmas_g(i)   = nbleafmas_g(i)   + nbleafmas(i,j)    *fcancmx(i,j)
+          nstemmass_g(i)   = nstemmass_g(i)   + nstemmass(i,j)    *fcancmx(i,j)
+          nstemmass_ns_g(i)= nstemmass_ns_g(i)+ nstemmass_ns(i,j) *fcancmx(i,j)
+          nstemmass_s_g(i) = nstemmass_s_g(i) + nstemmass_s(i,j)  *fcancmx(i,j)
+          nrootmass_g(i)   = nrootmass_g(i)   + nrootmass(i,j)    *fcancmx(i,j)
+          nrootmass_ns_g(i)= nrootmass_ns_g(i)+ nrootmass_ns(i,j) *fcancmx(i,j)
+          nrootmass_s_g(i) = nrootmass_s_g(i) + nrootmass_s(i,j)  *fcancmx(i,j)
+          nlitrmass_g(i)   = nlitrmass_g(i)   + nlitrmass(i,j)    *fcancmx(i,j)
+          soilnmas_g(i)    = soilnmas_g(i)    + soilnmas(i,j)     *fcancmx(i,j)
+
+          !total NO & N2O losses from both nitrification and denitrification
+          no_nitdenitveg(i,j)  = no_nitveg(i,j)  + no_denitveg(i,j)
+          n2o_nitdenitveg(i,j) = n2o_nitveg(i,j) + n2o_denitveg(i,j)
+
+          nvol(i)      = nvol(i)     + nvolveg(i,j)     *fcancmx(i,j)   !gavg. volatilization
+          nitrif(i)    = nitrif(i)   + nitrifveg(i,j)   *fcancmx(i,j)   !gavg. nitrification
+          no_nit(i)    = no_nit(i)   + no_nitveg(i,j)   *fcancmx(i,j)   !gavg. nitrification-induced NO loss
+          n2o_nit(i)   = n2o_nit(i)  + n2o_nitveg(i,j)  *fcancmx(i,j)   !gavg. nitrification-induced N2O loss
+          denit(i)     = denit(i)    + denitveg(i,j)    *fcancmx(i,j)   !gavg. total denitrification
+          no_denit(i)  = no_denit(i) + no_denitveg(i,j) *fcancmx(i,j)   !gavg. NO loss through denitrification
+          n2o_denit(i) = n2o_denit(i)+ n2o_denitveg(i,j)*fcancmx(i,j)   !gavg. N2O loss through denitrification
+          n2_denit(i)  = n2_denit(i) + n2_denitveg(i,j) *fcancmx(i,j)   !gavg. N2 loss through denitrification
+
+          nuptake_p_nh4(i)     = nuptake_p_nh4(i)      + nuptakeveg_p_nh4(i,j)     *fcancmx(i,j) !gavg. passive nh4+ uptake
+          nuptake_p_no3(i)     = nuptake_p_no3(i)      + nuptakeveg_p_no3(i,j)     *fcancmx(i,j) !gavg. passive no3- uptake
+          nuptake_a_actl_nh4(i)= nuptake_a_actl_nh4(i) + nuptakeveg_a_actl_nh4(i,j)*fcancmx(i,j) !gavg. actual active nh4+ uptake
+          nuptake_a_actl_no3(i)= nuptake_a_actl_no3(i) + nuptakeveg_a_actl_no3(i,j)*fcancmx(i,j) !gavg. actual active no3- uptake
+          nuptake_nh4(i)       = nuptake_nh4(i)        + nuptakeveg_nh4(i,j)       *fcancmx(i,j) !gavg. total nh4+ uptake
+          nuptake_no3(i)       = nuptake_no3(i)        + nuptakeveg_no3(i,j)       *fcancmx(i,j) !gavg. total no3- uptake
+
+          !gavg. N resorped from leaves (g N/m2 day)
           nresorped_s(i)   = nresorped_s(i)   + nresorpedveg_s(i,j)  *fcancmx(i,j)
           nresorped_r(i)   = nresorped_r(i)   + nresorpedveg_r(i,j)  *fcancmx(i,j)
+
+          !gavg. N reallocation (g N/m2 day)
           nre_alloc_s2l(i) = nre_alloc_s2l(i) + nre_allocveg_s2l(i,j)*fcancmx(i,j)
           nre_alloc_r2l(i) = nre_alloc_r2l(i) + nre_allocveg_r2l(i,j)*fcancmx(i,j)
-          nntch_l(i)       = nntch_l(i)       + nntchveg_l(i,j)      *fcancmx(i,j)
-          nntch_s(i)       = nntch_s(i)       + nntchveg_s(i,j)      *fcancmx(i,j)
-          nntch_r(i)       = nntch_r(i)       + nntchveg_r(i,j)      *fcancmx(i,j)
-          nleafns2s(i)     = nleafns2s(i)     + nleafns2sveg(i,j)    *fcancmx(i,j)
-          nstemns2s(i)     = nstemns2s(i)     + nstemns2sveg(i,j)    *fcancmx(i,j)
-          nrootns2s(i)     = nrootns2s(i)     + nrootns2sveg(i,j)    *fcancmx(i,j)
-          !--- grid avg. N litterfall from L, S, and R (g N/m2 day)
+
+          !gavg. nitrogen demand (g N/m^2)
+          ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j)
+
+          nntch_l(i)       = nntch_l(i)       + nntchveg_l(i,j)   *fcancmx(i,j)
+          nntch_s(i)       = nntch_s(i)       + nntchveg_s(i,j)   *fcancmx(i,j)
+          nntch_r(i)       = nntch_r(i)       + nntchveg_r(i,j)   *fcancmx(i,j)
+          nleafns2s(i)     = nleafns2s(i)     + nleafns2sveg(i,j) *fcancmx(i,j)
+          nstemns2s(i)     = nstemns2s(i)     + nstemns2sveg(i,j) *fcancmx(i,j)
+          nrootns2s(i)     = nrootns2s(i)     + nrootns2sveg(i,j) *fcancmx(i,j)
+
+          !gavg. N litterfall from L, S, and R (g N/m2 day)
           nlitr_l(i) = nlitr_l(i) + nlitrveg_l(i,j)*fcancmx(i,j)
           nlitr_s(i) = nlitr_s(i) + nlitrveg_s(i,j)*fcancmx(i,j)
           nlitr_r(i) = nlitr_r(i) + nlitrveg_r(i,j)*fcancmx(i,j)
           gl2bl_grass_nflux_gavg(i)= gl2bl_grass_nflux_gavg(i) + gl2bl_grass_nflux(i,j)*fcancmx(i,j)
-          !--- grid avg. N allocations to L, S, and R (g N/m2 day)
+
+          !gavg. N allocations to L, S, and R (g N/m2 day)
           nalloc_l(i)= nalloc_l(i)+ nallocveg_l(i,j)*fcancmx(i,j)
           nalloc_s(i)= nalloc_s(i)+ nallocveg_s(i,j)*fcancmx(i,j)
           nalloc_r(i)= nalloc_r(i)+ nallocveg_r(i,j)*fcancmx(i,j)
+          !gavg. N leaching
+          nleach(i)  = nleach(i)  + nleachveg(i,j)*fcancmx(i,j)
 
           barefrac(i)      = barefrac(i)      - fcancmx(i,j)
 
 270    continue
-       nh4_mass_g(i)  = nh4_mass_g(i) + nh4_mass(i,iccp1) *barefrac(i)
-       no3_mass_g(i)  = no3_mass_g(i) + no3_mass(i,iccp1) *barefrac(i)
-       nlitrmass_g(i) = nlitrmass_g(i)+ nlitrmass(i,iccp1)*barefrac(i)
-       soilnmas_g(i)  = soilnmas_g(i) + soilnmas(i,iccp1) *barefrac(i)
+
+       no_nitdenitveg(i,iccp1)  = no_nitveg(i,iccp1)  + no_denitveg(i,iccp1)
+       n2o_nitdenitveg(i,iccp1) = n2o_nitveg(i,iccp1) + n2o_denitveg(i,iccp1)
+
+       nh4_mass_g(i)  = nh4_mass_g(i) + nh4_mass(i,iccp1)    *barefrac(i)
+       no3_mass_g(i)  = no3_mass_g(i) + no3_mass(i,iccp1)    *barefrac(i)
+       nlitrmass_g(i) = nlitrmass_g(i)+ nlitrmass(i,iccp1)   *barefrac(i)
+       soilnmas_g(i)  = soilnmas_g(i) + soilnmas(i,iccp1)    *barefrac(i)
+       nvol(i)        = nvol(i)       + nvolveg(i,iccp1)     *barefrac(i)
+       nleach(i)      = nleach(i)     + nleachveg(i,iccp1)   *barefrac(i)
+       nitrif(i)      = nitrif(i)     + nitrifveg(i,iccp1)   *barefrac(i)
+       no_nit(i)      = no_nit(i)     + no_nitveg(i,iccp1)   *barefrac(i)
+       n2o_nit(i)     = n2o_nit(i)    + n2o_nitveg(i,iccp1)  *barefrac(i)
+       denit(i)       = denit(i)      + denitveg(i,iccp1)    *barefrac(i)
+       no_denit(i)    = no_denit(i)   + no_denitveg(i,iccp1) *barefrac(i)
+       n2o_denit(i)   = n2o_denit(i)  + n2o_denitveg(i,iccp1)*barefrac(i)
+       n2_denit(i)    = n2_denit(i)   + n2_denitveg(i,iccp1) *barefrac(i)
+
+       !---gavg. total NO & N2O losses from both nitrification and denitrification
+       no_nitdenit(i) = no_nit(i) + no_denit(i)
+       n2o_nitdenit(i)= n2o_nit(i)+ n2o_denit(i)
+
 260  continue
 
 !---calculated C:N ratios

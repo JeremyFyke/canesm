@@ -27,12 +27,14 @@
 
 
 
-subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat, tltrleaf, tltrstem, tltrroot, &
-                   gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, gleafmas_s, bleafmas, stemmass, rootmass,     &
-                   ngleafmas, ngleafmas_s, nbleafmas, nstemmass, nstemmass_s, nrootmass, nrootmass_s, c2n_leaf,   &
-                 !--- input variables above this line
-                   gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r)
-                 !--- output variables above this line
+subroutine nlitter(il1,                il2,                sort,           fcancmx,        spinfast, &
+                   lfstatus,           deltat,             tltrleaf,       tltrstem,       tltrroot, &
+                   gl2bl_grass_cflux,  bl2ltr_grass_cflux, gleafmas,       gleafmas_s,     bleafmas, &
+                   stemmass,           rootmass,           ngleafmas,      ngleafmas_s,    nbleafmas,&
+                   nstemmass,          nstemmass_s,        nrootmass,      nrootmass_s,    c2n_leaf, &
+                   !--- input variables above this line
+                   gl2bl_grass_nflux,  nlitrveg_l,         nlitrveg_s,     nlitrveg_r)
+                   !--- output variables above this line
 
 !-------------------------------------------------
 ! 04 March 2019: A. Asaadi
@@ -87,7 +89,9 @@ real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !<N flux from ngleafma
 
 integer i,j
 character(8) :: pftkind
-real :: gleafltr_fr, stemltr_fr, rootltr_fr    !<fraction of gleafmas, stemmass, and rootmass C falling as litter
+real :: gleafltr_fr    !<fraction of C gleafmas falling as litter
+real :: stemltr_fr     !<fraction of C stemmass falling as litter
+real :: rootltr_fr     !<fraction of C rootmass falling as litter
 real,dimension(ilg,icc)     :: ngleafmas_in    !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nstemmass_in    !<incoming stem N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nrootmass_in    !<incoming root N mass before being updated (\f$g N/m^2\f$)
@@ -96,9 +100,10 @@ real,dimension(ilg,icc)     :: nstemmass_out   !<outgoing stem N mass after bein
 real,dimension(ilg,icc)     :: nrootmass_out   !<outgoing root N mass after being updated (\f$g N/m^2\f$)
 
 !-----
+
 gleafltr_fr= 0.0
-stemltr_fr= 0.0
-rootltr_fr= 0.0
+stemltr_fr = 0.0
+rootltr_fr = 0.0
 
 !-----
 

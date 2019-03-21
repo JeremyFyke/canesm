@@ -17,10 +17,10 @@
 
 
 
-subroutine volatilnh3(il1, il2, spinfast, fcancmx, tbar, CFLUX_GA,&
+subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA,&
                       USTARBS_GA, soilPH, nh4_mass,               &
                       !---input variables above this line
-                      nvolveg, nvol)
+                      nvolveg)
                       !---output variables above this line
 !------------------------------------------------------------------
 ! 27 Aug 2018: A. Asaadi
@@ -40,15 +40,14 @@ integer,intent(in)                   :: il1         !<il1=1
 integer,intent(in)                   :: il2         !<il2=ilg (no. of grid cells in latitude circle)
 integer,intent(in)                   :: spinfast    !<spinup factor for soil carbon & nitrogen pools
 real,dimension(ilg,ignd),intent(in)  :: tbar        !<soil temperature, k
-real,dimension(ilg,icc),intent(in)   :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
 real,dimension(ilg),intent(in)       :: soilPH      !<soil PH at its first 4.5 cm layer, should be multiplied by 0.1
 real,dimension(ilg),intent(in)       :: CFLUX_GA    !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real,dimension(ilg),intent(in)       :: USTARBS_GA  !<friction velocity \f$[m s^{-1} ]\f$
 real,dimension(ilg,iccp1),intent(in) :: nh4_mass    !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
+
 real,dimension(ilg,iccp1),intent(out)   :: nvolveg   !<nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
-real,dimension(ilg),intent(out)         :: nvol      !<grid avg. nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
 
 !----- local variables
 integer i,j
@@ -56,14 +55,11 @@ real,dimension(ilg,iccp1)  :: nh3l         !<concentration of NH3 at the soil su
 real,dimension(ilg,iccp1)  :: chi          !<concentration of NH3 at the soil/plant-air interface (\f$g N m^{-3}\f$)
 real,dimension(ilg)        :: rb           !<resistance of the laminar boundary layer (\f$sm^-1\f$)
 real,dimension(ilg)        :: ra           !<aerodynamic resistance of the turbulent boundary layer (\f$sm^-1\f$)
-real,dimension(ilg)        :: barefrac     !<bare fraction of grid cell
 real,dimension(ilg,iccp1)  :: nh4_mass_in  !<incoming ammonium (NH4+) pool before getting updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)  :: nh4_mass_out !<outgoing ammonium (NH4+) pool after getting updated (\f$g N/m^2\f$)
 
 !-----
 do 80 i = il1, il2
-   barefrac(i)= 1.0
-   nvol(i)    = 0.0
  do 90 j= 1, iccp1
      nvolveg(i,j)     = 0.0
      nh4_mass_in(i,j) = 0.0
@@ -107,16 +103,5 @@ do 100 j= 1, iccp1
 
 110 continue
 100 continue
-
-
-!--- grid avg. volatilization
-do 120 i = il1, il2
-    do 130 j= 1, icc
-       nvol(i)    = nvol(i) + nvolveg(i,j)*fcancmx(i,j)
-       barefrac(i)= barefrac(i)- fcancmx(i,j)
-130 continue
-       nvol(i)= nvol(i) + nvolveg(i,iccp1)*barefrac(i)
-120 continue
-
 
 end

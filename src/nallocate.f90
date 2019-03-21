@@ -27,16 +27,17 @@
 
 
 
-subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, ndemandveg_s, ndemandveg_r, &
-                     ndemandveg_wp, nuptakeveg_p_nh4, nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3,     &
-                     ngleafmas, ngleafmas_ns, nstemmass, nstemmass_ns, nrootmass, nrootmass_ns, tltrleaf,   &
-                     deltat, gleafmas, re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh, afrleaf_redu_sh, radj,&
-                     iday, c2n_leaf, c2n_stem, c2n_root, leafns2s, stemns2s, rootns2s,                      &
-                 !--- input variables above this line
-                     nntchveg_l, nntchveg_s, nntchveg_r,                                                    &
-                     nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s,   &
-                     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l,             &
-                     nre_allocveg_r2l, nre_alloc_r2l)
+subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,      &
+                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp, &
+                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   ngleafmas,     &
+                     ngleafmas_ns,     nstemmass,        nstemmass_ns,     nrootmass,        nrootmass_ns,  &
+                     tltrleaf,         deltat,           gleafmas,         re_alloc_sr2l,    ailcg,         &
+                     lfthrs,           afrleaf_redu_nh,  afrleaf_redu_sh,  radj,             iday,          &
+                     c2n_leaf,         c2n_stem,         c2n_root,         leafns2s,         stemns2s,      &
+                     rootns2s,                                                                              &
+                     !--- input variables above this line
+                     nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
+                     nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
                  !--- output variables above this line
 
 !-------------------------------------------------
@@ -91,7 +92,6 @@ real,dimension(ilg,icc)     :: leafns2s             !<carbon flux from non-struc
 real,dimension(ilg,icc)     :: stemns2s             !<carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
 real,dimension(ilg,icc)     :: rootns2s             !<carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
 
-
 !----- outputs
 
 real,intent(out),dimension(ilg,icc)   :: nallocveg_l       !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
@@ -99,18 +99,11 @@ real,intent(out),dimension(ilg,icc)   :: nallocveg_s       !<nitrogen allocation
 real,intent(out),dimension(ilg,icc)   :: nallocveg_r       !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nresorpedveg_s    !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nresorpedveg_r    !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nresorped_s       !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nresorped_r       !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nre_allocveg_s2l  !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nre_allocveg_r2l  !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nre_alloc_s2l     !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: nre_alloc_r2l     !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-
-real,intent(out),dimension(ilg,icc)  :: nntchveg_l         !<N net change in ngleafmas after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)  :: nntchveg_s         !<N net change in nstemmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)  :: nntchveg_r         !<N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-
-
+real,intent(out),dimension(ilg,icc)   :: nntchveg_l        !<N net change in ngleafmas after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nntchveg_s        !<N net change in nstemmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: nntchveg_r        !<N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 
 !----- local variables
 integer i,j
@@ -127,18 +120,15 @@ real,dimension(ilg,icc) :: nre_allocveg_sr2l !<total N to be reallocated from S 
 real,dimension(ilg,icc) :: naleaf            !<reduced allocation to leaves (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: nastem            !<reduced allocation to stem (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: naroot            !<reduced allocation to root (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: ngleafmas_in      !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc) :: nstemmass_in      !<incoming stem N mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc) :: nrootmass_in      !<incoming root N mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc) :: ngleafmas_out     !<outgoing green leaf N mass after being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc) :: nstemmass_out     !<outgoing stem N mass after being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc) :: nrootmass_out     !<outgoing root N mass after being updated (\f$g N/m^2\f$)
 
 
-
-real,dimension(ilg,icc)     :: ngleafmas_in    !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass_in    !<incoming stem N mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass_in    !<incoming root N mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: ngleafmas_out   !<outgoing green leaf N mass after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass_out   !<outgoing stem N mass after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass_out   !<outgoing root N mass after being updated (\f$g N/m^2\f$)
-
-
-!-----
+!----- REMOVE FOLLOWING COMMENTS AFTER COMPLETING COMMENTS ABOVE
 
 ! Allocation of N
 ! 1. N uptake to be divided into L, S and R in proportion to their demand
@@ -162,10 +152,6 @@ ngleafmas_resorped= 0.0
 !-----
 
 do 100 i = il1, il2
-   nre_alloc_s2l(i)= 0.0
-   nre_alloc_r2l(i)= 0.0
-   nresorped_s(i)  = 0.0
-   nresorped_r(i)  = 0.0
    do 110 j = 1, icc
       naleaf(i,j)= 0.0
       nastem(i,j)= 0.0
@@ -196,9 +182,7 @@ do 120 j= 1,icc
    pftkind = pftlist(j)
    do 130 i = il1, il2
 
-!--- 1) NITROGEN ALLOCATION
-     !
-     !total N uptake will be distributed among L, S, R
+!--- 1) NITROGEN ALLOCATION: total N uptake will be distributed among L, S, R
      !
      !A) in proportion to their demands:
      if (ndemandveg_wp(i,j).gt.0.0) then
@@ -277,20 +261,16 @@ do 120 j= 1,icc
           call xit ('nallocate',-100)
        endif
 
-       !grid avg. N resorped from leaves (g N/m2 day)
-       nresorped_s(i)= nresorped_s(i)+ nresorpedveg_s(i,j)*fcancmx(i,j)
-       nresorped_r(i)= nresorped_r(i)+ nresorpedveg_r(i,j)*fcancmx(i,j)
-
      endif ! for { lfstatus(i,j).eq.3  .and. pftkind =... }
 
 130 continue
 120 continue
 !
 !--- 4) REALLOCATION OF N FROM STEM AND ROOTS TO LEAVES DURING LEAF OUT
-!
-!similar to what we have done in C cycle, non-structural N will be reallocated from S and R to L
-!(for dcd trees and grasses) during early spring (max. growth mode) in order to push out leaves
-!faster following observation.
+        !
+        !similar to what we have done in C cycle, non-structural N will be reallocated from S and R to L
+        !(for dcd trees and grasses) during early spring (max. growth mode) in order to push out leaves
+        !faster following observation.
 
 do 140 j= 1,icc
         pftkind = pftlist(j)
@@ -307,14 +287,6 @@ do 140 j= 1,icc
         ! instead of using c2nl_min use current c2n ratio for leaves
         if (c2n_leaf(i,j).ne.0.0) then
            nre_allocveg_sr2l(i,j)= re_alloc_sr2l(i,j)/c2n_leaf(i,j)
-           ! if (j.eq.4) then
-           ! write(*,*)' '
-           ! write(*,*)' IN NALLOCATE CALCULATING REALLOCATION ------------------ '
-           ! write(*,*)' PFT = ',j, '-------------------------'
-           ! write(*,*)'re_alloc_sr2l = ',re_alloc_sr2l(i,j)
-           ! write(*,*)'c2n_leaf = ',c2n_leaf(i,j)
-           ! write(*,*)' '
-           ! endif
         else
            nre_allocveg_sr2l(i,j)= 0.0
         endif
@@ -369,25 +341,14 @@ do 140 j= 1,icc
 
      endif !for reallocation during leaf out period
 
-
-     !    do we need to check for NSN pools becoming negative for stem and root????????/
-
-
-
-
-     !--- grid avg. N reallocation (g N/m2 day)
-     nre_alloc_s2l(i)= nre_alloc_s2l(i)+ nre_allocveg_s2l(i,j)*fcancmx(i,j)
-     nre_alloc_r2l(i)= nre_alloc_r2l(i)+ nre_allocveg_r2l(i,j)*fcancmx(i,j)
-
-
 150 continue
 140 continue
 
 
 !
 !--- 5 ) REDUCE NITROGEN ALLOCATION TO LEAVES AFTER SUMMER SOLSTICE FOR DCD COLD TREES (BDL AND NDL) AND C3 GRASSES
-!
-!similar to what we have done before in the C cycle.
+         !
+         !similar to what we have done before in the C cycle.
 
 do 160 j= 1,icc
    pftkind = pftlist(j)
@@ -431,11 +392,10 @@ do 160 j= 1,icc
 
 !
 !--- 6 ) NITROGEN FROM NON-STRUCTURAL L, S, AND R POOLS TO THEIR STRUCTURAL COUNTERPARTS
-!
-!When C allocation from nsc to s (in ctem.f90) happens for L, S, and R, we allocate N as well,
-!without changing the current C:N ratios of L, S, and R.
+         !
+         !When C allocation from nsc to s (in ctem.f90) happens for L, S, and R, we allocate
+         !N as well, without changing the current C:N ratios of L, S, and R.
 
-!>
 do 180 j= 1,icc
    pftkind = pftlist(j)
    do 190 i = il1, il2
@@ -461,16 +421,6 @@ do 200 j= 1, icc
           nstemmass_out(i,j)  = nstemmass_in(i,j) + nntchveg_s(i,j)
           nrootmass_out(i,j)  = nrootmass_in(i,j) + nntchveg_r(i,j)
 
-
-          ! write(*,*)' '
-          ! write(*,*)'========================== NALLOCATE: NET CHAGNE LEAF nntchveg_r(',j,')=',nntchveg_r(i,j)
-          ! write(*,*)'                          nallocveg_l      = ',nallocveg_l(i,j)
-          ! write(*,*)'                          nre_allocveg_r2l = ',nre_allocveg_r2l(i,j)
-          ! write(*,*)'                          nre_allocveg_s2l = ',nre_allocveg_s2l(i,j)
-          ! write(*,*)'                          nresorpedveg_r   = ',nresorpedveg_r(i,j)
-          ! write(*,*)'                          nresorpedveg_s   = ',nresorpedveg_s(i,j)
-          ! write(*,*)' '
-
           if (ngleafmas_out(i,j).lt.0.0) then
               write(*,*)'ngleafmas lt zero at i=',i,' for pft=',j
               write(*,*)'ngleafmas_out = ',ngleafmas_out(i,j)
@@ -484,7 +434,7 @@ do 200 j= 1, icc
              write(*,*)'nrootmass_out = ',nrootmass_out(i,j)
              call xit ('nallocate',-400)
           endif
-      !
+
          if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) + nntchveg_l(i,j)).gt.ntolerance) then
                 write(*,*)'imbalance in ngleafmas pool within the nallocate &
                            subroutine at (i)=',i,'pft=',j

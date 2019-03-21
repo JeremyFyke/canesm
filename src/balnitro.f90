@@ -166,7 +166,7 @@ real,dimension(ilg),intent(in)          :: gl2bl_grass_nflux_gavg !<grid avg. N 
 do 100 j = 1, iccp1
     do 110 i = il1, il2
        diff1 = 0.0
-       diff1 = abs(no3_mass(i,j)- (pno3_mass(i,j)         &
+       diff1 = abs(no3_mass(i,j)- (pno3_mass(i,j)        &
                                +  (0.5*ndeposit(i)/365.) &
                                +  nitrifveg(i,j)         &
                                -  denitveg(i,j)          &
@@ -201,7 +201,7 @@ do 100 j = 1, iccp1
 do 120 j = 1, iccp1
    do 130 i = il1, il2
         diff1 = 0.0
-        diff1 = abs( nh4_mass(i,j) - ( pnh4_mass(i,j)           &
+        diff1 = abs( nh4_mass(i,j) - ( pnh4_mass(i,j)          &
                                       + (0.5*ndeposit(i)/365.) &
                                       + bnfveg(i,j)            &
                                       + appl_fert(i,j)         &

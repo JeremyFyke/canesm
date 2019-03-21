@@ -28,8 +28,7 @@
 subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC,&
                     fcancmx, delzw, sort, isand, ipeatland, nh4_mass, no3_mass,&
                !--- input variables above this line                            !
-                    solctempavg, nitrif, nitrifveg, no_nit, no_nitveg, n2o_nit,&
-                    n2o_nitveg)
+                    solctempavg, nitrifveg, no_nitveg, n2o_nitveg)
                !--- output variables above this line
 !-------------------------------------------------
 ! 26 Oct. 2018: A. Asaadi
@@ -46,6 +45,7 @@ implicit none
 !ilg : Number of grid cells in each latitude circle
 
 !----- inputs
+
 integer,intent(in)                     :: il1         !<il1=1
 integer,intent(in)                     :: il2         !<il2=ilg (no. of grid cells in latitude circle)
 integer,intent(in)                     :: spinfast    !<spinup factor for soil carbon & nitrogen pools.
@@ -64,14 +64,13 @@ real,dimension(ilg,iccp1),intent(in)   :: nh4_mass    !<ammonium (NH4+) pool for
 real,dimension(ilg,iccp1),intent(in)   :: no3_mass    !<nitrate (NO3-) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
-real,intent(out),dimension(ilg)       :: nitrif     !<grid avg. nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,iccp1) :: nitrifveg  !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,intent(out),dimension(ilg)       :: no_nit     !<grid avg. nitrification-induced NO loss (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg)       :: n2o_nit    !<grid avg. nitrification-induced N2O loss (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,iccp1) :: no_nitveg  !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,iccp1) :: n2o_nitveg !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+
+real,intent(out),dimension(ilg,iccp1) :: nitrifveg    !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bare
+real,intent(out),dimension(ilg,iccp1) :: no_nitveg    !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,iccp1) :: n2o_nitveg   !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
 
 !----- local variables
+
 integer i,j,k
 integer,dimension(ignd)   :: ntsl         !<number of upper soil layers to be averaged
 real,dimension(ilg,iccp1) :: soilcq10     !<temperature dependent Q10 function in the form of a hyperbolic tan function
@@ -79,7 +78,6 @@ real,dimension(ilg,ignd)  :: scmotrm      !<soil carbon moisture term
 real,dimension(ilg,iccp1) :: tempq10s     !<soil temperature used in the Q10 function (C)
 real,dimension(ilg,iccp1) :: fnit_t       !<function of soil temperature: fnit(T)=Q10**((T-20)/10)
 real,dimension(ilg)       :: fnit_sw      !<function of soil water content averaged over the soil layers above nitdenitdpth
-real,dimension(ilg)       :: barefrac     !<bare fraction of each grid cell
 real,dimension(ilg,iccp1) :: solctempavg  !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
 real,dimension(ilg,ignd)  :: psi          !<matric potential
 real,dimension(ilg,ignd)  :: psisat       !<saturation matric potential
@@ -95,11 +93,7 @@ real :: fcoeff
 
 !-----
 do 100 i = il1, il2
-    nitrif(i)  = 0.0
-    barefrac(i)= 1.0
     ntsl(i)    = 0
-    no_nit(i)  = 0.0
-    n2o_nit(i) = 0.0
     do 101 k= 1,ignd
        scmotrm(i,k) = 0.0
 101 continue
@@ -223,7 +217,7 @@ do 230 i = il1, il2
 
 do 240 i = il1, il2
    do 250 j= 1, icc
-     !---individual PTFs
+
       nitrifveg(i,j) = mu_nit*fnit_t(i,j)*fnit_sw(i)*nh4_mass(i,j)    !initial nitrifcation
 
       if(nitrifveg(i,j).lt.0.0) then
@@ -236,19 +230,14 @@ do 240 i = il1, il2
       n2o_nitveg(i,j)= mu_n2o_nit*nitrifveg(i,j)                      !N2O loss
       nitrifveg(i,j) = nitrifveg(i,j)-no_nitveg(i,j)-n2o_nitveg(i,j)  !net nitrifcation after subtracting losses
 
-      nitrif(i)      = nitrif(i)  + nitrifveg(i,j) *fcancmx(i,j)      !grid avg. nitrification
-      no_nit(i)      = no_nit(i)  + no_nitveg(i,j) *fcancmx(i,j)      !grid avg. nitrification-induced NO loss
-      n2o_nit(i)     = n2o_nit(i) + n2o_nitveg(i,j)*fcancmx(i,j)      !grid avg. nitrification-induced N2O loss
-      barefrac(i)    = barefrac(i)- fcancmx(i,j)
 250   continue
+
      !---bare gorund
       nitrifveg(i,iccp1)  = min(max(mu_nit*fnit_t(i,iccp1)*fnit_sw(i)*nh4_mass(i,iccp1),0.0),nh4_mass(i,iccp1))
       no_nitveg(i,iccp1)  = mu_no_nit*nitrifveg(i,iccp1)
       n2o_nitveg(i,iccp1) = mu_n2o_nit*nitrifveg(i,iccp1)
       nitrifveg(i,iccp1)  = nitrifveg(i,iccp1) - no_nitveg(i,iccp1) - n2o_nitveg(i,iccp1) !subtracting losses
-      nitrif(i)           = nitrif(i) + nitrifveg(i,iccp1)*barefrac(i)
-      no_nit(i)           = no_nit(i) + no_nitveg(i,iccp1)*barefrac(i)
-      n2o_nit(i)          = n2o_nit(i)+ n2o_nitveg(i,iccp1)*barefrac(i)
+
 240   continue
 
 !---checking the mass conservation

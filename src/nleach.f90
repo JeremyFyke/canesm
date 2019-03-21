@@ -11,9 +11,9 @@
 
 
 
-subroutine leaching(il1, il2, spinfast, fcancmx, ROFB, no3_mass, &
+subroutine leaching(il1, il2, spinfast, ROFB, no3_mass, &
                 !---input variables above this lin
-                    nleachveg, nleach)
+                    nleachveg)
                 !---output variables above this line
 !-------------------------------------------------
 ! 26 Nov 2018: A. Asaadi
@@ -27,29 +27,21 @@ implicit none
 !ilg : Number of grid cells in each latitude circle
 
 !----- inputs
-integer,intent(in)                   :: il1       !<il1=1
-integer,intent(in)                   :: il2       !<il2=ilg (no. of grid cells in latitude circle)
-integer,intent(in)                   :: spinfast  !<spinup factor for soil carbon & nitrogen pools.
-real,dimension(ilg,icc),intent(in)   :: fcancmx   !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg),intent(in)       :: ROFB      !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-real,dimension(ilg,iccp1),intent(in) :: no3_mass  !<nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
+integer,intent(in)                    :: il1          !<il1=1
+integer,intent(in)                    :: il2          !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)                    :: spinfast     !<spinup factor for soil carbon & nitrogen pools.
+real,dimension(ilg),intent(in)        :: ROFB         !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+real,dimension(ilg,iccp1),intent(in)  :: no3_mass     !<nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
-real,dimension(ilg,iccp1),intent(out)   :: nleachveg !<nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
-real,dimension(ilg),intent(out)         :: nleach    !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
+real,dimension(ilg,iccp1),intent(out) :: nleachveg    !<nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
 
 !----- local variables
 integer i,j
-real,dimension(ilg)       :: barefrac     !<bare fraction of grid cell
-real,dimension(ilg,iccp1) :: no3_mass_in  !<incoming nitarte (NO3-) pool before getting updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: no3_mass_out !<outgoing nitarte (NO3-) pool after getting updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)             :: no3_mass_in  !<incoming nitarte (NO3-) pool before getting updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)             :: no3_mass_out !<outgoing nitarte (NO3-) pool after getting updated (\f$g N/m^2\f$)
 
 !--------------------------
-
-do 100 i = il1, il2
-   barefrac(i)= 1.0
-   nleach(i)  = 0.0
-100 continue
 
 do 110 j= 1, iccp1
    do 120 i = il1, il2
@@ -91,20 +83,5 @@ do 130 j= 1, iccp1
 
 140 continue
 130 continue
-
-
-!--- grid avg. nitrate  leaching
-do 150 i = il1, il2
-    do 160 j= 1, icc
-       nleach(i)  = nleach(i)  + nleachveg(i,j)*fcancmx(i,j)
-       barefrac(i)= barefrac(i)- fcancmx(i,j)
-160 continue
-       nleach(i)= nleach(i) + nleachveg(i,iccp1)*barefrac(i)
-150 continue
-
-
-
-
-
 
 end

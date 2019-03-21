@@ -321,7 +321,20 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_a_actl_no3  !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-
+    real, allocatable, dimension(:,:,:) :: nleafns2sveg           !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nstemns2sveg           !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nrootns2sveg           !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nallocveg_l            !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nallocveg_s            !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nallocveg_r            !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nresorpedveg_s         !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nresorpedveg_r         !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nre_allocveg_s2l       !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nre_allocveg_r2l       !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nlitrveg_l             !<leaf N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nlitrveg_s             !<stem N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nlitrveg_r             !<root N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: gl2bl_grass_nflux      !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 
 ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
@@ -420,6 +433,20 @@ type veg_rot
     real, allocatable, dimension(:,:) :: nuptake_p_no3      !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4 !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptake_a_actl_no3 !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nleafns2s          !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nstemns2s          !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nrootns2s          !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nalloc_l           !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nalloc_s           !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nalloc_r           !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nresorped_s        !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nresorped_r        !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nre_alloc_s2l      !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nre_alloc_r2l      !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitr_l            !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitr_s            !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitr_r            !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 
 !allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
@@ -657,6 +684,20 @@ type veg_gat
     real, allocatable, dimension(:) :: nuptake_p_no3      !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4 !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nuptake_a_actl_no3 !<grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nleafns2s          !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nstemns2s          !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nrootns2s          !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nalloc_l           !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nalloc_s           !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nalloc_r           !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nresorped_s        !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nresorped_r        !<grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nre_alloc_s2l      !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nre_alloc_r2l      !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nlitr_l            !<grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nlitr_s            !<grid avg. stem N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nlitr_r            !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
@@ -682,6 +723,20 @@ type veg_gat
     real, allocatable, dimension(:,:) :: nuptakeveg_p_no3      !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_a_actl_nh4 !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_a_actl_no3 !<actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nleafns2sveg          !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nstemns2sveg          !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nrootns2sveg          !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nallocveg_l           !<nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nallocveg_s           !<nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nallocveg_r           !<nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nresorpedveg_s        !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nresorpedveg_r        !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nre_allocveg_s2l      !<reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nre_allocveg_r2l      !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitrveg_l            !<leaf N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitrveg_s            !<stem N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nlitrveg_r            !<root N litterfall (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: gl2bl_grass_nflux     !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
@@ -865,6 +920,20 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: nuptake_p_no3_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_no3_t !<
+      real, allocatable, dimension(:,:) :: nleafns2s_t     !<
+      real, allocatable, dimension(:,:) :: nstemns2s_t     !<
+      real, allocatable, dimension(:,:) :: nrootns2s_t     !<
+      real, allocatable, dimension(:,:) :: nalloc_l_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_s_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_r_t      !<
+      real, allocatable, dimension(:,:) :: nresorped_s_t   !<
+      real, allocatable, dimension(:,:) :: nresorped_r_t   !<
+      real, allocatable, dimension(:,:) :: nre_alloc_s2l_t !<
+      real, allocatable, dimension(:,:) :: nre_alloc_r2l_t !<
+      real, allocatable, dimension(:,:) :: nlitr_l_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_s_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_r_t       !<
+      real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_t
 end type ctem_tile_level
 
 type (ctem_tile_level), save, target :: ctem_tile
@@ -960,6 +1029,20 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: nuptake_p_no3_mo !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_nh4_mo !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_no3_mo !<
+      real, allocatable, dimension(:,:,:) :: nleafns2s_mo     !<
+      real, allocatable, dimension(:,:,:) :: nstemns2s_mo     !<
+      real, allocatable, dimension(:,:,:) :: nrootns2s_mo     !<
+      real, allocatable, dimension(:,:,:) :: nalloc_l_mo      !<
+      real, allocatable, dimension(:,:,:) :: nalloc_s_mo      !<
+      real, allocatable, dimension(:,:,:) :: nalloc_r_mo      !<
+      real, allocatable, dimension(:,:,:) :: nresorped_s_mo   !<
+      real, allocatable, dimension(:,:,:) :: nresorped_r_mo   !<
+      real, allocatable, dimension(:,:,:) :: nre_alloc_s2l_mo !<
+      real, allocatable, dimension(:,:,:) :: nre_alloc_r2l_mo !<
+      real, allocatable, dimension(:,:,:) :: nlitr_l_mo       !<
+      real, allocatable, dimension(:,:,:) :: nlitr_s_mo       !<
+      real, allocatable, dimension(:,:,:) :: nlitr_r_mo       !<
+      real, allocatable, dimension(:,:,:) :: gl2bl_grass_nflux_mo
 end type ctem_monthly
 
 type (ctem_monthly), save, target :: ctem_mo
@@ -1064,6 +1147,20 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: nuptake_p_no3_mo_g !<
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4_mo_g !<
     real, allocatable, dimension(:) :: nuptake_a_actl_no3_mo_g !<
+    real, allocatable, dimension(:) :: nleafns2s_mo_g     !<
+    real, allocatable, dimension(:) :: nstemns2s_mo_g     !<
+    real, allocatable, dimension(:) :: nrootns2s_mo_g     !<
+    real, allocatable, dimension(:) :: nalloc_l_mo_g      !<
+    real, allocatable, dimension(:) :: nalloc_s_mo_g      !<
+    real, allocatable, dimension(:) :: nalloc_r_mo_g      !<
+    real, allocatable, dimension(:) :: nresorped_s_mo_g   !<
+    real, allocatable, dimension(:) :: nresorped_r_mo_g   !<
+    real, allocatable, dimension(:) :: nre_alloc_s2l_mo_g !<
+    real, allocatable, dimension(:) :: nre_alloc_r2l_mo_g !<
+    real, allocatable, dimension(:) :: nlitr_l_mo_g       !<
+    real, allocatable, dimension(:) :: nlitr_s_mo_g       !<
+    real, allocatable, dimension(:) :: nlitr_r_mo_g       !<
+    real, allocatable, dimension(:) :: gl2bl_grass_nflux_mo_g
 end type ctem_gridavg_monthly
 
 type (ctem_gridavg_monthly), save, target :: ctem_grd_mo
@@ -1170,6 +1267,20 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: nuptake_p_no3_mo_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_mo_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_no3_mo_t !<
+      real, allocatable, dimension(:,:) :: nleafns2s_mo_t     !<
+      real, allocatable, dimension(:,:) :: nstemns2s_mo_t     !<
+      real, allocatable, dimension(:,:) :: nrootns2s_mo_t     !<
+      real, allocatable, dimension(:,:) :: nalloc_l_mo_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_s_mo_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_r_mo_t      !<
+      real, allocatable, dimension(:,:) :: nresorped_s_mo_t   !<
+      real, allocatable, dimension(:,:) :: nresorped_r_mo_t   !<
+      real, allocatable, dimension(:,:) :: nre_alloc_s2l_mo_t !<
+      real, allocatable, dimension(:,:) :: nre_alloc_r2l_mo_t !<
+      real, allocatable, dimension(:,:) :: nlitr_l_mo_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_s_mo_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_r_mo_t       !<
+      real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_mo_t
 end type ctem_tileavg_monthly
 
 type (ctem_tileavg_monthly), save, target :: ctem_tile_mo
@@ -1266,6 +1377,20 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: nuptake_p_no3_yr      !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_nh4_yr !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_no3_yr !<
+      real, allocatable, dimension(:,:,:) :: nleafns2s_yr     !<
+      real, allocatable, dimension(:,:,:) :: nstemns2s_yr     !<
+      real, allocatable, dimension(:,:,:) :: nrootns2s_yr     !<
+      real, allocatable, dimension(:,:,:) :: nalloc_l_yr      !<
+      real, allocatable, dimension(:,:,:) :: nalloc_s_yr      !<
+      real, allocatable, dimension(:,:,:) :: nalloc_r_yr      !<
+      real, allocatable, dimension(:,:,:) :: nresorped_s_yr   !<
+      real, allocatable, dimension(:,:,:) :: nresorped_r_yr   !<
+      real, allocatable, dimension(:,:,:) :: nre_alloc_s2l_yr !<
+      real, allocatable, dimension(:,:,:) :: nre_alloc_r2l_yr !<
+      real, allocatable, dimension(:,:,:) :: nlitr_l_yr       !<
+      real, allocatable, dimension(:,:,:) :: nlitr_s_yr       !<
+      real, allocatable, dimension(:,:,:) :: nlitr_r_yr       !<
+      real, allocatable, dimension(:,:,:) :: gl2bl_grass_nflux_yr !<
 end type ctem_annual
 
 type (ctem_annual), save, target :: ctem_yr
@@ -1369,6 +1494,20 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: nuptake_p_no3_yr_g      !<
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4_yr_g !<
     real, allocatable, dimension(:) :: nuptake_a_actl_no3_yr_g !<
+    real, allocatable, dimension(:) :: nleafns2s_yr_g     !<
+    real, allocatable, dimension(:) :: nstemns2s_yr_g     !<
+    real, allocatable, dimension(:) :: nrootns2s_yr_g     !<
+    real, allocatable, dimension(:) :: nalloc_l_yr_g      !<
+    real, allocatable, dimension(:) :: nalloc_s_yr_g      !<
+    real, allocatable, dimension(:) :: nalloc_r_yr_g      !<
+    real, allocatable, dimension(:) :: nresorped_s_yr_g   !<
+    real, allocatable, dimension(:) :: nresorped_r_yr_g   !<
+    real, allocatable, dimension(:) :: nre_alloc_s2l_yr_g !<
+    real, allocatable, dimension(:) :: nre_alloc_r2l_yr_g !<
+    real, allocatable, dimension(:) :: nlitr_l_yr_g       !<
+    real, allocatable, dimension(:) :: nlitr_s_yr_g       !<
+    real, allocatable, dimension(:) :: nlitr_r_yr_g       !<
+    real, allocatable, dimension(:) :: gl2bl_grass_nflux_yr_g !<
 end type ctem_gridavg_annual
 
 type (ctem_gridavg_annual), save, target :: ctem_grd_yr
@@ -1472,6 +1611,20 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: nuptake_p_no3_yr_t      !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_yr_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_no3_yr_t !<
+      real, allocatable, dimension(:,:) :: nleafns2s_yr_t     !<
+      real, allocatable, dimension(:,:) :: nstemns2s_yr_t     !<
+      real, allocatable, dimension(:,:) :: nrootns2s_yr_t     !<
+      real, allocatable, dimension(:,:) :: nalloc_l_yr_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_s_yr_t      !<
+      real, allocatable, dimension(:,:) :: nalloc_r_yr_t      !<
+      real, allocatable, dimension(:,:) :: nresorped_s_yr_t   !<
+      real, allocatable, dimension(:,:) :: nresorped_r_yr_t   !<
+      real, allocatable, dimension(:,:) :: nre_alloc_s2l_yr_t !<
+      real, allocatable, dimension(:,:) :: nre_alloc_r2l_yr_t !<
+      real, allocatable, dimension(:,:) :: nlitr_l_yr_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_s_yr_t       !<
+      real, allocatable, dimension(:,:) :: nlitr_r_yr_t       !<
+      real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_yr_t !<
 end type ctem_tileavg_annual
 
 type (ctem_tileavg_annual), save, target :: ctem_tile_yr
@@ -1601,6 +1754,20 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%nuptakeveg_p_no3(nlat,nmos,icc),&
          vrot%nuptakeveg_a_actl_nh4(nlat,nmos,icc),&
          vrot%nuptakeveg_a_actl_no3(nlat,nmos,icc),&
+         vrot%nallocveg_l(nlat,nmos,icc),&
+         vrot%nallocveg_s(nlat,nmos,icc),&
+         vrot%nallocveg_r(nlat,nmos,icc),&
+         vrot%nresorpedveg_s(nlat,nmos,icc),&
+         vrot%nresorpedveg_r(nlat,nmos,icc),&
+         vrot%nre_allocveg_s2l(nlat,nmos,icc),&
+         vrot%nre_allocveg_r2l(nlat,nmos,icc),&
+         vrot%nleafns2sveg(nlat,nmos,icc),&
+         vrot%nstemns2sveg(nlat,nmos,icc),&
+         vrot%nrootns2sveg(nlat,nmos,icc),&
+         vrot%nlitrveg_l(nlat,nmos,icc),&
+         vrot%nlitrveg_s(nlat,nmos,icc),&
+         vrot%nlitrveg_r(nlat,nmos,icc),&
+         vrot%gl2bl_grass_nflux(nlat,nmos,icc),&
 
 ! allocated with nlat,nmos:
          vrot%gavglai (nlat,nmos),&
@@ -1695,6 +1862,20 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%nuptake_p_no3(nlat,nmos),&
          vrot%nuptake_a_actl_nh4(nlat,nmos),&
          vrot%nuptake_a_actl_no3(nlat,nmos),&
+         vrot%nalloc_l(nlat,nmos),&
+         vrot%nalloc_s(nlat,nmos),&
+         vrot%nalloc_r(nlat,nmos),&
+         vrot%nresorped_s(nlat,nmos),&
+         vrot%nresorped_r(nlat,nmos),&
+         vrot%nre_alloc_s2l(nlat,nmos),&
+         vrot%nre_alloc_r2l(nlat,nmos),&
+         vrot%nleafns2s(nlat,nmos),&
+         vrot%nstemns2s(nlat,nmos),&
+         vrot%nrootns2s(nlat,nmos),&
+         vrot%nlitr_l(nlat,nmos),&
+         vrot%nlitr_s(nlat,nmos),&
+         vrot%nlitr_r(nlat,nmos),&
+         vrot%gl2bl_grass_nflux_gavg(nlat,nmos),&
 
 ! allocated with nlat,nmos,ican:
          vrot%zolnc(nlat,nmos,ican),&
@@ -1874,6 +2055,20 @@ allocate(vgat%grclarea(ilg),&
          vgat%nuptake_p_no3 (ilg),&
          vgat%nuptake_a_actl_nh4 (ilg),&
          vgat%nuptake_a_actl_no3 (ilg),&
+         vgat%nalloc_l(ilg),&
+         vgat%nalloc_s(ilg),&
+         vgat%nalloc_r(ilg),&
+         vgat%nresorped_s(ilg),&
+         vgat%nresorped_r(ilg),&
+         vgat%nre_alloc_s2l(ilg),&
+         vgat%nre_alloc_r2l(ilg),&
+         vgat%nleafns2s(ilg),&
+         vgat%nstemns2s(ilg),&
+         vgat%nrootns2s(ilg),&
+         vgat%nlitr_l(ilg),&
+         vgat%nlitr_s(ilg),&
+         vgat%nlitr_r(ilg),&
+         vgat%gl2bl_grass_nflux_gavg(ilg),&
 
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
@@ -1990,6 +2185,20 @@ allocate(vgat%grclarea(ilg),&
          vgat%nuptakeveg_p_no3(ilg,icc),&
          vgat%nuptakeveg_a_actl_nh4(ilg,icc),&
          vgat%nuptakeveg_a_actl_no3(ilg,icc),&
+         vgat%nallocveg_l(ilg,icc),&
+         vgat%nallocveg_s(ilg,icc),&
+         vgat%nallocveg_r(ilg,icc),&
+         vgat%nresorpedveg_s(ilg,icc),&
+         vgat%nresorpedveg_r(ilg,icc),&
+         vgat%nre_allocveg_s2l(ilg,icc),&
+         vgat%nre_allocveg_r2l(ilg,icc),&
+         vgat%nleafns2sveg(ilg,icc),&
+         vgat%nstemns2sveg(ilg,icc),&
+         vgat%nrootns2sveg(ilg,icc),&
+         vgat%nlitrveg_l(ilg,icc),&
+         vgat%nlitrveg_s(ilg,icc),&
+         vgat%nlitrveg_r(ilg,icc),&
+         vgat%gl2bl_grass_nflux(ilg,icc),&
 
 ! allocated with ilg, ican:
          vgat%zolnc (ilg,ican),&
@@ -2113,6 +2322,20 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%nuptake_p_no3_mo (nlat,nmos,icc),&
          ctem_mo%nuptake_a_actl_nh4_mo (nlat,nmos,icc),&
          ctem_mo%nuptake_a_actl_no3_mo (nlat,nmos,icc),&
+         ctem_mo%nalloc_l_mo (nlat,nmos,icc),&
+         ctem_mo%nalloc_s_mo (nlat,nmos,icc),&
+         ctem_mo%nalloc_r_mo (nlat,nmos,icc),&
+         ctem_mo%nresorped_s_mo (nlat,nmos,icc),&
+         ctem_mo%nresorped_r_mo (nlat,nmos,icc),&
+         ctem_mo%nre_alloc_s2l_mo (nlat,nmos,icc),&
+         ctem_mo%nre_alloc_r2l_mo (nlat,nmos,icc),&
+         ctem_mo%nleafns2s_mo (nlat,nmos,icc),&
+         ctem_mo%nstemns2s_mo (nlat,nmos,icc),&
+         ctem_mo%nrootns2s_mo (nlat,nmos,icc),&
+         ctem_mo%nlitr_l_mo (nlat,nmos,icc),&
+         ctem_mo%nlitr_s_mo (nlat,nmos,icc),&
+         ctem_mo%nlitr_r_mo (nlat,nmos,icc),&
+         ctem_mo%gl2bl_grass_nflux_mo (nlat,nmos,icc),&
          ctem_mo%nep_mo (nlat,nmos,iccp1),&
          ctem_mo%litres_mo (nlat,nmos,iccp1),&
          ctem_mo%soilcres_mo (nlat,nmos,iccp1),&
@@ -2252,6 +2475,20 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%nuptake_p_no3_mo_g (nlat),&
          ctem_grd_mo%nuptake_a_actl_nh4_mo_g (nlat),&
          ctem_grd_mo%nuptake_a_actl_no3_mo_g (nlat),&
+         ctem_grd_mo%nalloc_l_mo_g (nlat),&
+         ctem_grd_mo%nalloc_s_mo_g (nlat),&
+         ctem_grd_mo%nalloc_r_mo_g (nlat),&
+         ctem_grd_mo%nresorped_s_mo_g (nlat),&
+         ctem_grd_mo%nresorped_r_mo_g (nlat),&
+         ctem_grd_mo%nre_alloc_s2l_mo_g (nlat),&
+         ctem_grd_mo%nre_alloc_r2l_mo_g (nlat),&
+         ctem_grd_mo%nleafns2s_mo_g (nlat),&
+         ctem_grd_mo%nstemns2s_mo_g (nlat),&
+         ctem_grd_mo%nrootns2s_mo_g (nlat),&
+         ctem_grd_mo%nlitr_l_mo_g (nlat),&
+         ctem_grd_mo%nlitr_s_mo_g (nlat),&
+         ctem_grd_mo%nlitr_r_mo_g (nlat),&
+         ctem_grd_mo%gl2bl_grass_nflux_mo_g (nlat),&
 !
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
@@ -2346,6 +2583,20 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%nuptake_p_no3_mo_t (nlat,nmos),&
          ctem_tile_mo%nuptake_a_actl_nh4_mo_t (nlat,nmos),&
          ctem_tile_mo%nuptake_a_actl_no3_mo_t (nlat,nmos),&
+         ctem_tile_mo%nalloc_l_mo_t (nlat,nmos),&
+         ctem_tile_mo%nalloc_s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nalloc_r_mo_t (nlat,nmos),&
+         ctem_tile_mo%nresorped_s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nresorped_r_mo_t (nlat,nmos),&
+         ctem_tile_mo%nre_alloc_s2l_mo_t (nlat,nmos),&
+         ctem_tile_mo%nre_alloc_r2l_mo_t (nlat,nmos),&
+         ctem_tile_mo%nleafns2s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nstemns2s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nrootns2s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nlitr_l_mo_t (nlat,nmos),&
+         ctem_tile_mo%nlitr_s_mo_t (nlat,nmos),&
+         ctem_tile_mo%nlitr_r_mo_t (nlat,nmos),&
+         ctem_tile_mo%gl2bl_grass_nflux_mo_t (nlat,nmos),&
 !
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
@@ -2387,6 +2638,20 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%nuptake_p_no3_yr (nlat,nmos,icc),&
          ctem_yr%nuptake_a_actl_nh4_yr (nlat,nmos,icc),&
          ctem_yr%nuptake_a_actl_no3_yr (nlat,nmos,icc),&
+         ctem_yr%nalloc_l_yr (nlat,nmos,icc),&
+         ctem_yr%nalloc_s_yr (nlat,nmos,icc),&
+         ctem_yr%nalloc_r_yr (nlat,nmos,icc),&
+         ctem_yr%nresorped_s_yr (nlat,nmos,icc),&
+         ctem_yr%nresorped_r_yr (nlat,nmos,icc),&
+         ctem_yr%nre_alloc_s2l_yr (nlat,nmos,icc),&
+         ctem_yr%nre_alloc_r2l_yr (nlat,nmos,icc),&
+         ctem_yr%nleafns2s_yr (nlat,nmos,icc),&
+         ctem_yr%nstemns2s_yr (nlat,nmos,icc),&
+         ctem_yr%nrootns2s_yr (nlat,nmos,icc),&
+         ctem_yr%nlitr_l_yr (nlat,nmos,icc),&
+         ctem_yr%nlitr_s_yr (nlat,nmos,icc),&
+         ctem_yr%nlitr_r_yr (nlat,nmos,icc),&
+         ctem_yr%gl2bl_grass_nflux_yr (nlat,nmos,icc),&
          ctem_yr%nlitrmass_yr (nlat,nmos,iccp1),&
          ctem_yr%soilnmas_yr (nlat,nmos,iccp1),&
          ctem_yr%nh4_mass_yr (nlat,nmos,iccp1),&
@@ -2521,6 +2786,20 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%nuptake_p_no3_yr_g (nlat),&
          ctem_grd_yr%nuptake_a_actl_nh4_yr_g (nlat),&
          ctem_grd_yr%nuptake_a_actl_no3_yr_g (nlat),&
+         ctem_grd_yr%nalloc_l_yr_g (nlat),&
+         ctem_grd_yr%nalloc_s_yr_g (nlat),&
+         ctem_grd_yr%nalloc_r_yr_g (nlat),&
+         ctem_grd_yr%nresorped_s_yr_g (nlat),&
+         ctem_grd_yr%nresorped_r_yr_g (nlat),&
+         ctem_grd_yr%nre_alloc_s2l_yr_g (nlat),&
+         ctem_grd_yr%nre_alloc_r2l_yr_g (nlat),&
+         ctem_grd_yr%nleafns2s_yr_g (nlat),&
+         ctem_grd_yr%nstemns2s_yr_g (nlat),&
+         ctem_grd_yr%nrootns2s_yr_g (nlat),&
+         ctem_grd_yr%nlitr_l_yr_g (nlat),&
+         ctem_grd_yr%nlitr_s_yr_g (nlat),&
+         ctem_grd_yr%nlitr_r_yr_g (nlat),&
+         ctem_grd_yr%gl2bl_grass_nflux_yr_g (nlat),&
 !
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
@@ -2612,7 +2891,21 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%nuptake_p_nh4_yr_t (nlat,nmos),&
          ctem_tile_yr%nuptake_p_no3_yr_t (nlat,nmos),&
          ctem_tile_yr%nuptake_a_actl_nh4_yr_t (nlat,nmos),&
-         ctem_tile_yr%nuptake_a_actl_no3_yr_t (nlat,nmos))
+         ctem_tile_yr%nuptake_a_actl_no3_yr_t (nlat,nmos),&
+         ctem_tile_yr%nalloc_l_yr_t (nlat,nmos),&
+         ctem_tile_yr%nalloc_s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nalloc_r_yr_t (nlat,nmos),&
+         ctem_tile_yr%nresorped_s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nresorped_r_yr_t (nlat,nmos),&
+         ctem_tile_yr%nre_alloc_s2l_yr_t (nlat,nmos),&
+         ctem_tile_yr%nre_alloc_r2l_yr_t (nlat,nmos),&
+         ctem_tile_yr%nleafns2s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nstemns2s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nrootns2s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nlitr_l_yr_t (nlat,nmos),&
+         ctem_tile_yr%nlitr_s_yr_t (nlat,nmos),&
+         ctem_tile_yr%nlitr_r_yr_t (nlat,nmos),&
+         ctem_tile_yr%gl2bl_grass_nflux_yr_t (nlat,nmos))
 
 end subroutine alloc_ctem_vars
 !!@}
@@ -2694,6 +2987,20 @@ integer :: j,k,l,m
         vrot%nuptake_p_no3(j,k)     = 0.0
         vrot%nuptake_a_actl_nh4(j,k)= 0.0
         vrot%nuptake_a_actl_no3(j,k)= 0.0
+        vrot%nalloc_l(j,k)          = 0.0
+        vrot%nalloc_s(j,k)          = 0.0
+        vrot%nalloc_r(j,k)          = 0.0
+        vrot%nresorped_s(j,k)       = 0.0
+        vrot%nresorped_r(j,k)       = 0.0
+        vrot%nre_alloc_s2l(j,k)     = 0.0
+        vrot%nre_alloc_r2l(j,k)     = 0.0
+        vrot%nleafns2s(j,k)         = 0.0
+        vrot%nstemns2s(j,k)         = 0.0
+        vrot%nrootns2s(j,k)         = 0.0
+        vrot%nlitr_l(j,k)           = 0.0
+        vrot%nlitr_s(j,k)           = 0.0
+        vrot%nlitr_r(j,k)           = 0.0
+        vrot%gl2bl_grass_nflux_gavg(j,k)= 0.0
 
         do l=1,ican
             vrot%ZOLNC(j,k,l)        = 0.0
@@ -2802,11 +3109,25 @@ integer :: j,k,l,m
             vrot%nrootmass(j,k,l)      = 0.0
             vrot%nrootmass_ns(j,k,l)   = 0.0
             vrot%nrootmass_s(j,k,l)    = 0.0
-            vrot%ndemandveg_wp(j,k,l)        = 0.0
+            vrot%ndemandveg_wp(j,k,l)  = 0.0
             vrot%nuptakeveg_p_nh4(j,k,l)     = 0.0
             vrot%nuptakeveg_p_no3(j,k,l)     = 0.0
             vrot%nuptakeveg_a_actl_nh4(j,k,l)= 0.0
             vrot%nuptakeveg_a_actl_no3(j,k,l)= 0.0
+            vrot%nallocveg_l(j,k,l)     = 0.0
+            vrot%nallocveg_s(j,k,l)     = 0.0
+            vrot%nallocveg_r(j,k,l)     = 0.0
+            vrot%nresorpedveg_s(j,k,l)  = 0.0
+            vrot%nresorpedveg_r(j,k,l)  = 0.0
+            vrot%nre_allocveg_s2l(j,k,l)= 0.0
+            vrot%nre_allocveg_r2l(j,k,l)= 0.0
+            vrot%nleafns2sveg(j,k,l)    = 0.0
+            vrot%nstemns2sveg(j,k,l)    = 0.0
+            vrot%nrootns2sveg(j,k,l)    = 0.0
+            vrot%nlitrveg_l(j,k,l)      = 0.0
+            vrot%nlitrveg_s(j,k,l)      = 0.0
+            vrot%nlitrveg_r(j,k,l)      = 0.0
+            vrot%gl2bl_grass_nflux(j,k,l)= 0.0
 
                 do m = 1, ignd
                     vrot%rmatctem(j,k,l,m) = 0.0
@@ -3034,10 +3355,24 @@ do i=1,nltest
     ctem_grd_mo%ndep_amm_mo_g(i)    =0.0
     ctem_grd_mo%ndep_nit_mo_g(i)    =0.0
     ctem_grd_mo%ndemand_wp_mo_g(i)  =0.0
-    ctem_grd_mo%nuptake_p_nh4_mo_g(i)=0.0
-    ctem_grd_mo%nuptake_p_no3_mo_g(i)=0.0
+    ctem_grd_mo%nuptake_p_nh4_mo_g(i)     =0.0
+    ctem_grd_mo%nuptake_p_no3_mo_g(i)     =0.0
     ctem_grd_mo%nuptake_a_actl_nh4_mo_g(i)=0.0
     ctem_grd_mo%nuptake_a_actl_no3_mo_g(i)=0.0
+    ctem_grd_mo%nalloc_l_mo_g(i)     =0.0
+    ctem_grd_mo%nalloc_s_mo_g(i)     =0.0
+    ctem_grd_mo%nalloc_r_mo_g(i)     =0.0
+    ctem_grd_mo%nresorped_s_mo_g(i)  =0.0
+    ctem_grd_mo%nresorped_r_mo_g(i)  =0.0
+    ctem_grd_mo%nre_alloc_s2l_mo_g(i)=0.0
+    ctem_grd_mo%nre_alloc_r2l_mo_g(i)=0.0
+    ctem_grd_mo%nleafns2s_mo_g(i)    =0.0
+    ctem_grd_mo%nstemns2s_mo_g(i)    =0.0
+    ctem_grd_mo%nrootns2s_mo_g(i)    =0.0
+    ctem_grd_mo%nlitr_l_mo_g(i)      =0.0
+    ctem_grd_mo%nlitr_s_mo_g(i)      =0.0
+    ctem_grd_mo%nlitr_r_mo_g(i)      =0.0
+    ctem_grd_mo%gl2bl_grass_nflux_mo_g(i)=0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3101,10 +3436,24 @@ do i=1,nltest
         ctem_tile_mo%ndep_amm_mo_t(i,m)    =0.0
         ctem_tile_mo%ndep_nit_mo_t(i,m)    =0.0
         ctem_tile_mo%ndemand_wp_mo_t(i,m)  =0.0
-        ctem_tile_mo%nuptake_p_nh4_mo_t(i,m)=0.0
-        ctem_tile_mo%nuptake_p_no3_mo_t(i,m)=0.0
+        ctem_tile_mo%nuptake_p_nh4_mo_t(i,m)     =0.0
+        ctem_tile_mo%nuptake_p_no3_mo_t(i,m)     =0.0
         ctem_tile_mo%nuptake_a_actl_nh4_mo_t(i,m)=0.0
         ctem_tile_mo%nuptake_a_actl_no3_mo_t(i,m)=0.0
+        ctem_tile_mo%nalloc_l_mo_t(i,m)     =0.0
+        ctem_tile_mo%nalloc_s_mo_t(i,m)     =0.0
+        ctem_tile_mo%nalloc_r_mo_t(i,m)     =0.0
+        ctem_tile_mo%nresorped_s_mo_t(i,m)  =0.0
+        ctem_tile_mo%nresorped_r_mo_t(i,m)  =0.0
+        ctem_tile_mo%nre_alloc_s2l_mo_t(i,m)=0.0
+        ctem_tile_mo%nre_alloc_r2l_mo_t(i,m)=0.0
+        ctem_tile_mo%nleafns2s_mo_t(i,m)    =0.0
+        ctem_tile_mo%nstemns2s_mo_t(i,m)    =0.0
+        ctem_tile_mo%nrootns2s_mo_t(i,m)    =0.0
+        ctem_tile_mo%nlitr_l_mo_t(i,m)      =0.0
+        ctem_tile_mo%nlitr_s_mo_t(i,m)      =0.0
+        ctem_tile_mo%nlitr_r_mo_t(i,m)      =0.0
+        ctem_tile_mo%gl2bl_grass_nflux_mo_t(i,m)=0.0
 
         do j=1,icc
             ! per pft
@@ -3162,6 +3511,21 @@ do i=1,nltest
             ctem_mo%nuptake_p_no3_mo(i,m,j)=0.0
             ctem_mo%nuptake_a_actl_nh4_mo(i,m,j)=0.0
             ctem_mo%nuptake_a_actl_no3_mo(i,m,j)=0.0
+            ctem_mo%nalloc_l_mo(i,m,j)     =0.0
+            ctem_mo%nalloc_s_mo(i,m,j)     =0.0
+            ctem_mo%nalloc_r_mo(i,m,j)     =0.0
+            ctem_mo%nresorped_s_mo(i,m,j)  =0.0
+            ctem_mo%nresorped_r_mo(i,m,j)  =0.0
+            ctem_mo%nre_alloc_s2l_mo(i,m,j)=0.0
+            ctem_mo%nre_alloc_r2l_mo(i,m,j)=0.0
+            ctem_mo%nleafns2s_mo(i,m,j)    =0.0
+            ctem_mo%nstemns2s_mo(i,m,j)    =0.0
+            ctem_mo%nrootns2s_mo(i,m,j)    =0.0
+            ctem_mo%nlitr_l_mo(i,m,j)      =0.0
+            ctem_mo%nlitr_s_mo(i,m,j)      =0.0
+            ctem_mo%nlitr_r_mo(i,m,j)      =0.0
+            ctem_mo%gl2bl_grass_nflux_mo(i,m,j)=0.0
+
         end do
 
         ctem_mo%nep_mo(i,m,iccp1)          =0.0
@@ -3235,16 +3599,16 @@ do i=1,nltest
     ctem_grd_yr%nrootmasss_yr_g(i) =0.0
     ctem_grd_yr%nlitrmass_yr_g(i)  =0.0
     ctem_grd_yr%soilnmas_yr_g(i)   =0.0
-    ctem_grd_yr%vgbiomas_yr_g(i)  =0.0
-    ctem_grd_yr%vgbiomasns_yr_g(i)=0.0
-    ctem_grd_yr%vgbiomass_yr_g(i) =0.0
-    ctem_grd_yr%totcmass_yr_g(i)  =0.0
-    ctem_grd_yr%veghght_yr_g(i)   =0.0
-    ctem_grd_yr%npp_yr_g(i)       =0.0
-    ctem_grd_yr%gpp_yr_g(i)       =0.0
-    ctem_grd_yr%leafns2s_yr_g(i)  =0.0
-    ctem_grd_yr%stemns2s_yr_g(i)  =0.0
-    ctem_grd_yr%rootns2s_yr_g(i)  =0.0
+    ctem_grd_yr%vgbiomas_yr_g(i)   =0.0
+    ctem_grd_yr%vgbiomasns_yr_g(i) =0.0
+    ctem_grd_yr%vgbiomass_yr_g(i)  =0.0
+    ctem_grd_yr%totcmass_yr_g(i)   =0.0
+    ctem_grd_yr%veghght_yr_g(i)    =0.0
+    ctem_grd_yr%npp_yr_g(i)        =0.0
+    ctem_grd_yr%gpp_yr_g(i)        =0.0
+    ctem_grd_yr%leafns2s_yr_g(i)   =0.0
+    ctem_grd_yr%stemns2s_yr_g(i)   =0.0
+    ctem_grd_yr%rootns2s_yr_g(i)   =0.0
     ctem_grd_yr%re_alloc_s2l_yr_g(i) =0.0
     ctem_grd_yr%re_alloc_r2l_yr_g(i) =0.0
     ctem_grd_yr%re_alloc_sr2l_yr_g(i)=0.0
@@ -3296,10 +3660,24 @@ do i=1,nltest
     ctem_grd_yr%ndep_amm_yr_g(i)    =0.0
     ctem_grd_yr%ndep_nit_yr_g(i)    =0.0
     ctem_grd_yr%ndemand_wp_yr_g(i)  =0.0
-    ctem_grd_yr%nuptake_p_nh4_yr_g(i)=0.0
-    ctem_grd_yr%nuptake_p_no3_yr_g(i)=0.0
+    ctem_grd_yr%nuptake_p_nh4_yr_g(i)     =0.0
+    ctem_grd_yr%nuptake_p_no3_yr_g(i)     =0.0
     ctem_grd_yr%nuptake_a_actl_nh4_yr_g(i)=0.0
     ctem_grd_yr%nuptake_a_actl_no3_yr_g(i)=0.0
+    ctem_grd_yr%nalloc_l_yr_g(i)     =0.0
+    ctem_grd_yr%nalloc_s_yr_g(i)     =0.0
+    ctem_grd_yr%nalloc_r_yr_g(i)     =0.0
+    ctem_grd_yr%nresorped_s_yr_g(i)  =0.0
+    ctem_grd_yr%nresorped_r_yr_g(i)  =0.0
+    ctem_grd_yr%nre_alloc_s2l_yr_g(i)=0.0
+    ctem_grd_yr%nre_alloc_r2l_yr_g(i)=0.0
+    ctem_grd_yr%nleafns2s_yr_g(i)    =0.0
+    ctem_grd_yr%nstemns2s_yr_g(i)    =0.0
+    ctem_grd_yr%nrootns2s_yr_g(i)    =0.0
+    ctem_grd_yr%nlitr_l_yr_g(i)      =0.0
+    ctem_grd_yr%nlitr_s_yr_g(i)      =0.0
+    ctem_grd_yr%nlitr_r_yr_g(i)      =0.0
+    ctem_grd_yr%gl2bl_grass_nflux_yr_g(i)=0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3390,10 +3768,24 @@ do i=1,nltest
         ctem_tile_yr%ndep_amm_yr_t(i,m)   =0.0
         ctem_tile_yr%ndep_nit_yr_t(i,m)   =0.0
         ctem_tile_yr%ndemand_wp_yr_t(i,m) =0.0
-        ctem_tile_yr%nuptake_p_nh4_yr_t(i,m)=0.0
-        ctem_tile_yr%nuptake_p_no3_yr_t(i,m)=0.0
+        ctem_tile_yr%nuptake_p_nh4_yr_t(i,m)     =0.0
+        ctem_tile_yr%nuptake_p_no3_yr_t(i,m)     =0.0
         ctem_tile_yr%nuptake_a_actl_nh4_yr_t(i,m)=0.0
         ctem_tile_yr%nuptake_a_actl_no3_yr_t(i,m)=0.0
+        ctem_tile_yr%nalloc_l_yr_t(i,m)     =0.0
+        ctem_tile_yr%nalloc_s_yr_t(i,m)     =0.0
+        ctem_tile_yr%nalloc_r_yr_t(i,m)     =0.0
+        ctem_tile_yr%nresorped_s_yr_t(i,m)  =0.0
+        ctem_tile_yr%nresorped_r_yr_t(i,m)  =0.0
+        ctem_tile_yr%nre_alloc_s2l_yr_t(i,m)=0.0
+        ctem_tile_yr%nre_alloc_r2l_yr_t(i,m)=0.0
+        ctem_tile_yr%nleafns2s_yr_t(i,m)    =0.0
+        ctem_tile_yr%nstemns2s_yr_t(i,m)    =0.0
+        ctem_tile_yr%nrootns2s_yr_t(i,m)    =0.0
+        ctem_tile_yr%nlitr_l_yr_t(i,m)      =0.0
+        ctem_tile_yr%nlitr_s_yr_t(i,m)      =0.0
+        ctem_tile_yr%nlitr_r_yr_t(i,m)      =0.0
+        ctem_tile_yr%gl2bl_grass_nflux_yr_t(i,m)=0.0
 
         do j=1,icc
             ! per pft
@@ -3475,10 +3867,24 @@ do i=1,nltest
             ctem_yr%ndep_amm_yr(i,m,j)   =0.0
             ctem_yr%ndep_nit_yr(i,m,j)   =0.0
             ctem_yr%ndemand_wp_yr(i,m,j) =0.0
-            ctem_yr%nuptake_p_nh4_yr(i,m,j)=0.0
-            ctem_yr%nuptake_p_no3_yr(i,m,j)=0.0
+            ctem_yr%nuptake_p_nh4_yr(i,m,j)     =0.0
+            ctem_yr%nuptake_p_no3_yr(i,m,j)     =0.0
             ctem_yr%nuptake_a_actl_nh4_yr(i,m,j)=0.0
             ctem_yr%nuptake_a_actl_no3_yr(i,m,j)=0.0
+            ctem_yr%nalloc_l_yr(i,m,j)     =0.0
+            ctem_yr%nalloc_s_yr(i,m,j)     =0.0
+            ctem_yr%nalloc_r_yr(i,m,j)     =0.0
+            ctem_yr%nresorped_s_yr(i,m,j)  =0.0
+            ctem_yr%nresorped_r_yr(i,m,j)  =0.0
+            ctem_yr%nre_alloc_s2l_yr(i,m,j)=0.0
+            ctem_yr%nre_alloc_r2l_yr(i,m,j)=0.0
+            ctem_yr%nleafns2s_yr(i,m,j)    =0.0
+            ctem_yr%nstemns2s_yr(i,m,j)    =0.0
+            ctem_yr%nrootns2s_yr(i,m,j)    =0.0
+            ctem_yr%nlitr_l_yr(i,m,j)      =0.0
+            ctem_yr%nlitr_s_yr(i,m,j)      =0.0
+            ctem_yr%nlitr_r_yr(i,m,j)      =0.0
+            ctem_yr%gl2bl_grass_nflux_yr(i,m,j)=0.0
 
         end do
 
