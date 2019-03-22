@@ -307,14 +307,14 @@ do 140 j= 1,icc
                endif
 
               if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)))then
-                 nre_allocveg_s2l(i,j) = max(nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j))*nstemmass(i,j),0.0)*ns_s2sr
-                 nre_allocveg_r2l(i,j) = max(nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j))*nrootmass(i,j),0.0)*ns_r2sr
+                 nre_allocveg_s2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j)))*nstemmass(i,j),0.0)*ns_s2sr
+                 nre_allocveg_r2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j)))*nrootmass(i,j),0.0)*ns_r2sr
               elseif(nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
-                 nre_allocveg_s2l(i,j) = max(nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j))*nstemmass(i,j),0.0)
+                 nre_allocveg_s2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j)))*nstemmass(i,j),0.0)
                  nre_allocveg_r2l(i,j) = 0.0
               elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j))) then
                  nre_allocveg_s2l(i,j) = 0.0
-                 nre_allocveg_r2l(i,j) = max(nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j))*nrootmass(i,j),0.0)
+                 nre_allocveg_r2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j)))*nrootmass(i,j),0.0)
               elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
                  nre_allocveg_s2l(i,j) = 0.0
                  nre_allocveg_r2l(i,j) = 0.0
@@ -414,6 +414,7 @@ do 200 j= 1, icc
    do 210 i = il1, il2
 
        if (spinfast.eq.1) then
+
           ngleafmas_in(i,j)   = ngleafmas(i,j)
           nstemmass_in(i,j)   = nstemmass(i,j)
           nrootmass_in(i,j)   = nrootmass(i,j)

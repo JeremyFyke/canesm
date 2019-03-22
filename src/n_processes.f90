@@ -528,7 +528,6 @@ do 120 i = il1, il2
      nstemmass_s, nrootmass, nrootmass_s, c2n_leaf, gl2bl_grass_nflux, nlitrveg_l,   &
      nlitrveg_s, nlitrveg_r)
 
-
 !---Updating NH4+ & NO3- Pools
 
 do 160 j= 1, iccp1
@@ -792,13 +791,13 @@ do 240 j= 1, iccp1
 
 !--- calculate grid-averaged values
 
-gl2bl_grass_nflux_gavg(:)=0.0
-nlitr_l(:)  = 0.0
-nlitr_s(:)  = 0.0
-nlitr_r(:)  = 0.0
-nalloc_l(:) = 0.0
-nalloc_s(:) = 0.0
-nalloc_r(:) = 0.0
+!gl2bl_grass_nflux_gavg(:)=0.0
+! nlitr_l(:)  = 0.0
+! nlitr_s(:)  = 0.0
+! nlitr_r(:)  = 0.0
+! nalloc_l(:) = 0.0
+! nalloc_s(:) = 0.0
+! nalloc_r(:) = 0.0
 
 
 

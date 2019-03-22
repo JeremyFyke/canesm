@@ -130,7 +130,7 @@ do 120 j= 1,icc
 
      !Fraction of gleafmas falling as litter
        if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-         if (ngleafmas_s(i,j).gt.0.0) then
+         if (ngleafmas(i,j).gt.0.0 .and. gleafmas(i,j).ne.0.0) then
 
           gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/gleafmas(i,j)) * ngleafmas(i,j)
           ! CHECK THIS BACK AGAIN
@@ -146,7 +146,7 @@ do 120 j= 1,icc
 
      !leaf N resorption during fall season for dcd trees (calculated in nallocate.f90 subroutine) has been set to 54%
      !thus the remaining 46% goes to the leaf litter for these pfts.
-     if(pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+     if ((pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') .and. bleafmas(i,j).ne.0.0) then
 
          nlitrveg_l(i,j) = (bl2ltr_grass_cflux(i,j)/bleafmas(i,j))*nbleafmas(i,j)
 

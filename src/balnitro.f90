@@ -605,19 +605,28 @@ do 260 i = il1, il2
         endif
 !        pno3_mass_g(i) = no3_mass_g(i)
 
-        !--- ngleafmas
+        !--- ngleafmas & nbleafmas
+
+        !Note that for grasses gl2bl_grass_nflux_gavg(i) is an outfulux from ngleafmas pool and
+        !nlitr_l(i) is an outflux for nbleafmas pool. Therefore, in checking grid avg. mass
+        !conservation the two pool (ngleafmas & nbleafmas) should be done together.
+
         diff1 = 0.0
-        diff1 = abs(ngleafmas_g(i) - (  pngleafmas_g(i)  &
-                                      + nntch_l(i)       &
-                                      - nlitr_l(i)       &
-                                      - gl2bl_grass_nflux_gavg(i)))
+        diff1 = abs(ngleafmas_g(i)+nbleafmas_g(i) - (  pngleafmas_g(i)+pnbleafmas_g(i)  &
+                                                     + nntch_l(i)                       &
+                                                     - nlitr_l(i)                       &
+                                                     - gl2bl_grass_nflux_gavg(i)        &
+                                                     + gl2bl_grass_nflux_gavg(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
            write(*,*)'ngleafmas_g (',i,')= ',ngleafmas_g(i)
            write(*,*)'pngleafmas_g(',i,')= ',pngleafmas_g(i)
+           write(*,*)'ngleafmas_g (',i,')= ',nbleafmas_g(i)
+           write(*,*)'pngleafmas_g(',i,')= ',pnbleafmas_g(i)
            write(*,*)'nntch_l     (',i,')= ',nntch_l(i)
            write(*,*)'nlitr_l     (',i,')= ',nlitr_l(i)
+           write(*,*)'gl2bl_grass_nflux_gavg(',i,')= ',gl2bl_grass_nflux_gavg(i)
            write(*,*)'diff1       (',i,')= ',diff1
            write(*,*)''
            write(*,*)'imbalance in grid averaged gleafmas at (i)=',i
