@@ -72,7 +72,8 @@ save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
 # Retrieve tape archive
-hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
+echo hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
+     hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_nemors" & 
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in_a}_${date_in_a}_rs_nmf" &
 # hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_ts_nmf" &
@@ -104,6 +105,13 @@ save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
 # Save PHYS_PARM file
 save mc_${runid_in}_${date_in}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+
+# Save INLINE_DIAG_NL file
+if [ ! -s mc_${runid_in}_${date_in}_inline_diag_nl ] ; then
+  # use INLINE_DIAG_NL from the model directory if it does not exist in the archive
+  cp -p $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in}_${date_in}_inline_diag_nl
+fi
+save mc_${runid_in}_${date_in}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
 
 cd $curdir
 
