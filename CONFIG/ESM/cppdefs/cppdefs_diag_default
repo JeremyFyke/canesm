@@ -10,6 +10,9 @@ cpp1   ---- Set the saving of extra convective diagnostic fields.
 cpp1   ---- Set the saving of extra cloud microphysics diagnostic fields.
 #undef xtrals
 
+cpp1   ---- Set the use of high frequency output at fixed sites
+#undef cf_sites
+
 cpp1   ---- Set saving of radiative flux profiles (all and clear-sky, up and down)
 cpp1   ---- Note that it will also save flux profiles for diagnostics radiative
 cpp1   ---- forcing calculations as well if "radforce" defined.
