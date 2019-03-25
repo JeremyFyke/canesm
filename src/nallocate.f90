@@ -195,6 +195,7 @@ do 120 j= 1,icc
         endif
 
         nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)*1000./ndemandveg_wp(i,j)
+
      !B) in proportion to their pool sizes:
      else !if demand is zero, the total nitrogen uptake (only passive in this case) will be partitioned into
           !L, S and R in proportion to their pool sizes.
@@ -248,7 +249,7 @@ do 120 j= 1,icc
           gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf is converted to (kg C/m^2 .day)
        endif
 
-       !gleafmas N resorped back)
+       !gleafmas N resorped back
        ngleafmas_resorped = nresorp_coeff(sort(j))*gleafltr_fr*ngleafmas(i,j)
 
        !resorped N from leaves to be allocated to stem and roots in proportion to their existing pool sizes
@@ -258,7 +259,10 @@ do 120 j= 1,icc
           nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
           temp = 0.0
        elseif (temp.eq.0.0 .and. ngleafmas_resorped.gt.0.0) then
-          call xit ('nallocate',-100)
+          ! since stem and root N pools are zero we can't proportionally allocate N
+          ! split resorped N based on predetermined ratios
+          nresorpedveg_s(i,j) = ngleafmas_resorped*0.75
+          nresorpedveg_r(i,j) = ngleafmas_resorped*0.25
        endif
 
      endif ! for { lfstatus(i,j).eq.3  .and. pftkind =... }

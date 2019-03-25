@@ -246,7 +246,7 @@ do 140 j = 1, icc
         diff2 = 0.0
         diff3 = 0.0
 
-        if (lfstatus(i,j).eq.3 .and. &
+        if (lfstatus(i,j).eq.3 .and. pngleafmas(i,j).gt.0.0 .and. &
             (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
            diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)                                   &

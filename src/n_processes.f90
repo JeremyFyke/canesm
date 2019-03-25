@@ -617,7 +617,8 @@ do 180 j= 1, icc
 
 
      !A) preventing -ve ngleafmas_ns(i,j) resulting from -ve nntchveg_l(i,j) during fall season for dcd trees
-     if (lfstatus(i,j).eq.3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+     if (lfstatus(i,j).eq.3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') &
+                                                                                .and. ngleafmas(i,j).gt.0.0) then
         !if it is fall for dcd species, L netchange (i.e., nntchveg_l) represents resorption and we cannot
         !take it out of NS pool alone. It needs to come out of both S and NS nitrogen pools.
         ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
@@ -688,8 +689,9 @@ do 180 j= 1, icc
                                                      max(0.,ns2t_nstem_ratio-min_ns2t_s(sort(j)))
 
       !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
-      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. &
-          (nstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0) then
+      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and.  &
+          (nstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0 &
+          .and. nstemmass(i,j).gt.0.0)  then
 
           nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
           nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
@@ -734,8 +736,9 @@ do 180 j= 1, icc
                                                     max(0.,ns2t_nroot_ratio-min_ns2t_r(sort(j)))
 
       !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
-      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. &
-          (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0) then
+      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and.  &
+          (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0 &
+          .and. nrootmass(i,j).gt.0.0) then
 
          nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
          nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))

@@ -144,7 +144,6 @@ do 170 i = il1, il2
        fdenit_sw(i)= 1.-tanh(2.5* ((1-soilwavg(i))/(1.-denitswthrsh))**2)
 170 continue
 
-
 !--- Denitrification losses (N2, N2O, and NO)
 
 do 190 i = il1, il2
