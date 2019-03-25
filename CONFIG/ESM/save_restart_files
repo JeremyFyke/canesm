@@ -122,6 +122,24 @@ env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_ts_nmf
 save x ${uxxx}_${runid_out}_${date_out}_ts_nmf
 release x
 
+# Save PHYS_PARM file
+env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_phys_parm na
+if [ ! -s mc_${runid_in}_${date_in}_phys_parm ] ; then
+  # use PHYS_PARM from the repository if it does not exist
+  cp -p $CCRNSRC/CanESM/CONFIG/COMMON/PHYS_PARM x
+fi
+save x ${uxxx}_${runid_out}_${date_out}_phys_parm
+release x
+
+# Save INLINE_DIAG_NL file
+env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_inline_diag_nl na
+if [ ! -s mc_${runid_in}_${date_in}_inline_diag_nl ] ; then
+  # use INLINE_DIAG_NL from the repository if it does not exist
+  cp -p $CCRNSRC/CanESM/CONFIG/COMMON/INLINE_DIAG_NL x
+fi
+save x ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
+release x
+
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs nocp=off
 save x ${uxxx}_${runid_out}_${date_out}_cplrs
 release x
@@ -129,12 +147,6 @@ release x
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_nemors nocp=off
 save x ${uxxx}_${runid_out}_${date_out}_nemors
 release x
-
-cp -p $curdir/PHYS_PARM_${runid_out} .
-save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
-
-cp -p $curdir/INLINE_DIAG_NL_${runid_out} .
-save INLINE_DIAG_NL_${runid_out} ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
 
 cd $curdir
 
