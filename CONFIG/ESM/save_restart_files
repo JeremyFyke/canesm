@@ -11,11 +11,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=canesm-5.0.rc3.p2
-date_in_a=5400_m12
+runid_in_a=canesm-5.0.rc3.p2	# this is a well established ESM run
+date_in_a=5400_m12		# input run restart date for AGCM
 
 runid_in_c=canesm-5.0.rc3.p2	# this is a well established ESM run
-date_in_c=5400_m12	        # input run restart date for coupler and NEMO
+date_in_c=5400_m12		# input run restart date for coupler and NEMO
 
 # optional local database to access files from another run on the same machine:
 # edit user name of the input runid.
@@ -89,8 +89,8 @@ cleanup()
   if [ $exit_status -ne 0 ] ; then
     echo "*** ERROR in the save_restart_files script!!! ***"
     echo "Please verify input restart files are accessible:"
-    echo "CanAM: mc_${runid_in_a}_${date_in_a}"
-    echo "CanCPL/CanNEMO: mc_${runid_in_c}_${date_in_c}"
+    echo "CanAM:  mc_${runid_in_a}_${date_in_a}"
+    echo "CanCPL: mc_${runid_in_c}_${date_in_c}"
   fi
   exit $exit_status
 }
@@ -124,7 +124,7 @@ release x
 
 # Save PHYS_PARM file
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_phys_parm na
-if [ ! -s mc_${runid_in}_${date_in}_phys_parm ] ; then
+if [ ! -s x ] ; then
   # use PHYS_PARM from the repository if it does not exist
   cp -p $CCRNSRC/CanESM/CONFIG/COMMON/PHYS_PARM x
 fi
@@ -133,7 +133,7 @@ release x
 
 # Save INLINE_DIAG_NL file
 env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_inline_diag_nl na
-if [ ! -s mc_${runid_in}_${date_in}_inline_diag_nl ] ; then
+if [ ! -s x ] ; then
   # use INLINE_DIAG_NL from the repository if it does not exist
   cp -p $CCRNSRC/CanESM/CONFIG/COMMON/INLINE_DIAG_NL x
 fi

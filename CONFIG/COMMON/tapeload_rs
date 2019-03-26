@@ -11,11 +11,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in=rc3-pictrl   # Source runid, with data on tape, to be used as rs
-date_in=5001_m12            # Source run date     
+runid_in=wsi-pictrl04	# Source runid, with data on tape, to be used as rs
+date_in=5400_m12	# Source run date     
 
-runid_out=mtest-029         # Runid of you run  
-date_out=4499_m12           # your run restart date
+runid_out=runid_out	# Runid of your run  
+date_out=5400_m12	# Restart date of your run 
 
 archive_class=crd_cccma # long term
 #archive_class=crd_short_term # short term
