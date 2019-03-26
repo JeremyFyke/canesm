@@ -104,15 +104,36 @@ save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
 save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
+# Compare PHYS_PARM parameters
+cat $curdir/PHYS_PARM_${runid_out} | sed -e 's/!.*//' -e 's/&.*//g' -e 's/\///g' -e 's/ *//g' -e '/^$/d' > PHYS_PARM
+cat mc_${runid_in}_${date_in}_phys_parm | sed -e 's/!.*//' -e 's/&.*//g' -e 's/\///g' -e 's/ *//g' -e '/^$/d' > phys_parm
+chkcrtcl PHYS_PARM phys_parm | grep "NOT EQUIVALENT" && status_phys_parm=$? || status_phys_parm=$?
 # Save PHYS_PARM file
 save mc_${runid_in}_${date_in}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
+# Compare INLINE_DIAG_NL parameters
+cat $curdir/INLINE_DIAG_NL_${runid_out} | sed -e 's/!.*//' -e 's/&.*//g' -e 's/\///g' -e 's/ *//g' -e '/^$/d' > INLINE_DIAG_NL
+cat mc_${runid_in}_${date_in}_inline_diag_nl | sed -e 's/!.*//' -e 's/&.*//g' -e 's/\///g' -e 's/ *//g' -e '/^$/d' > inline_diag_nl
+chkcrtcl INLINE_DIAG_NL inline_diag_nl | grep "NOT EQUIVALENT" && status_inline_diag_nl=$? || status_inline_diag_nl=$?
 # Save INLINE_DIAG_NL file
 if [ ! -s mc_${runid_in}_${date_in}_inline_diag_nl ] ; then
   # use INLINE_DIAG_NL from the model directory if it does not exist in the archive
   cp -p $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in}_${date_in}_inline_diag_nl
 fi
 save mc_${runid_in}_${date_in}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
+
+# print a warning if parameter files differ
+if [ $status_phys_parm -ne 1 -o $status_inline_diag_nl -ne 1 ] ; then
+  if [ $status_phys_parm -ne 1 ] ; then
+    echo "WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in RUNPATH !!!"
+  fi
+  if [ $status_inline_diag_nl -ne 1 ] ; then
+    echo "WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in RUNPATH !!!"
+  fi
+  echo "You may want to edit PHYS_PARM and/or INLINE_DIAG_NL in RUNPATH."
+  read -p "Continue? " -n 1 -r
+  echo
+fi
 
 cd $curdir
 
