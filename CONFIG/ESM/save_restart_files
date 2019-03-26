@@ -123,20 +123,22 @@ save x ${uxxx}_${runid_out}_${date_out}_ts_nmf
 release x
 
 # Save PHYS_PARM file
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_phys_parm na
-if [ ! -s x ] ; then
-  # use PHYS_PARM from the repository if it does not exist
-  cp -p $CCRNSRC/CanESM/CONFIG/COMMON/PHYS_PARM x
-fi
+# env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_phys_parm na
+# if [ ! -s x ] ; then
+#   # use PHYS_PARM from the repository if it does not exist
+#   cp -p $CCRNSRC/CanESM/CONFIG/COMMON/PHYS_PARM x
+# fi
+cp -p $curdir/PHYS_PARM_${runid_out} x
 save x ${uxxx}_${runid_out}_${date_out}_phys_parm
 release x
 
 # Save INLINE_DIAG_NL file
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_inline_diag_nl na
-if [ ! -s x ] ; then
-  # use INLINE_DIAG_NL from the repository if it does not exist
-  cp -p $CCRNSRC/CanESM/CONFIG/COMMON/INLINE_DIAG_NL x
-fi
+# env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_inline_diag_nl na
+# if [ ! -s x ] ; then
+#   # use INLINE_DIAG_NL from the repository if it does not exist
+#   cp -p $CCRNSRC/CanESM/CONFIG/COMMON/INLINE_DIAG_NL x
+# fi
+cp -p $curdir/INLINE_DIAG_NL_${runid_out} x
 save x ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
 release x
 
