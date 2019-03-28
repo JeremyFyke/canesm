@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 #
 # cccjob template for a diagnostics only job string on PPP2
 #
