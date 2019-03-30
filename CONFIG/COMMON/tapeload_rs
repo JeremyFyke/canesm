@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -e
 #
 # load files from tape and save them for a new runid / year
@@ -12,10 +12,10 @@ canesm_cfg_file=canesm.cfg
 . ${canesm_cfg_file}
 
 runid_in=rc3-pictrl   # Source runid, with data on tape, to be used as rs
-date_in=5001_m12            # Source run date     
+date_in=5001_m12            # Source run date
 
-runid_out=mtest-029         # Runid of you run  
-date_out=4499_m12           # your run restart date
+runid_out=runid_out	# Runid of your run
+date_out=4499_m12	# Restart date of your run
 
 archive_class=crd_cccma # long term
 #archive_class=crd_short_term # short term
@@ -32,7 +32,7 @@ fi
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
-[ $? -ne 0 ] && exit 1 
+[ $? -ne 0 ] && exit 1
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
@@ -73,12 +73,7 @@ release PARMC
 
 # Retrieve tape archive
 echo hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
-     hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*" &
-# hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_nemors" & 
-# hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in_a}_${date_in_a}_rs_nmf" &
-# hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_ts_nmf" &
-# hpcarchive -p $archive_class -U -b -r -xf "mc_${runid_in}_${date_in}_cplrs" &
-wait
+     hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
 
 # Modifying RS file date and save
 rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
@@ -103,15 +98,36 @@ save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
 save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
+# Compare PHYS_PARM parameters
+diff -E -Z -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in}_${date_in}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+
 # Save PHYS_PARM file
 save mc_${runid_in}_${date_in}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
-# Save INLINE_DIAG_NL file
+# Copy INLINE_DIAG_NL from the local wrkdir, if it does not exists
 if [ ! -s mc_${runid_in}_${date_in}_inline_diag_nl ] ; then
-  # use INLINE_DIAG_NL from the model directory if it does not exist in the archive
-  cp -p $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in}_${date_in}_inline_diag_nl
+  # use INLINE_DIAG_NL from local wrkdir if it does not exist
+  cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in}_${date_in}_inline_diag_nl
 fi
+
+# Compare INLINE_DIAG_NL parameters
+diff -E -Z -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in}_${date_in}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+
+# Save INLINE_DIAG_NL file
 save mc_${runid_in}_${date_in}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
 
-cd $curdir
+# print a warning if parameter files differ
+if [ $status_phys_parm -ne 0 -o $status_inline_diag_nl -ne 0 ] ; then
+  if [ $status_phys_parm -ne 0 ] ; then
+    echo "WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH !!!"
+    echo "Please review and edit PHYS_PARM file in \$RUNPATH, if needed."
+  fi
+  if [ $status_inline_diag_nl -ne 0 ] ; then
+    echo "WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH !!!"
+    echo "Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed."
+  fi
+  read -p "Press Enter to continue? " -n 1 -r
+  echo
+fi
 
+cd $curdir

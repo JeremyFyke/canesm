@@ -11,8 +11,8 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=canesm-5.0.rc3
-date_in_a=5000_m12
+runid_in_a=canesm-5.0.rc3	# this is a well established ESM run
+date_in_a=5000_m12		# input run restart date for AGCM
 
 runid_in_c=canesm-5.0.rc3	# this is a well established ESM run
 date_in_c=5000_m12	        # input run restart date for coupler and NEMO
@@ -35,7 +35,7 @@ else
   month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
 fi
 
-runid_out=rc3.1-s8501
+runid_out=runid_out
 date_out=${year_out}_m${month_out} # your run restart date
 
 MODEL_JOB=$1
@@ -89,8 +89,8 @@ cleanup()
   if [ $exit_status -ne 0 ] ; then
     echo "*** ERROR in the save_restart_files script!!! ***"
     echo "Please verify input restart files are accessible:"
-    echo "CanAM: mc_${runid_in_a}_${date_in_a}"
-    echo "CanCPL/CanNEMO: mc_${runid_in_c}_${date_in_c}"
+    echo "CanAM:  mc_${runid_in_a}_${date_in_a}"
+    echo "CanCPL: mc_${runid_in_c}_${date_in_c}"
   fi
   exit $exit_status
 }
@@ -105,35 +105,70 @@ echo delt=$delt
 
 # save PARMC
 cat PARM PARC > PARMC
-save PARMC ${uxxx}_${runid_out}_${date_out}_par
+save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_an
-save x ${uxxx}_${runid_out}_${date_out}_an
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
+save x mc_${runid_out}_${date_out}_an
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_rs_nmf
+# Modifying RS file date and save
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
 rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-save y ${uxxx}_${runid_out}_${date_out}_rs_nmf
+save y mc_${runid_out}_${date_out}_rs_nmf
 release x y
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_ts_nmf
-save x ${uxxx}_${runid_out}_${date_out}_ts_nmf
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
+save x mc_${runid_out}_${date_out}_ts_nmf
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs nocp=off
-save x ${uxxx}_${runid_out}_${date_out}_cplrs
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
+save x mc_${runid_out}_${date_out}_cplrs
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_nemors nocp=off
-save x ${uxxx}_${runid_out}_${date_out}_nemors
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off
+save x mc_${runid_out}_${date_out}_nemors
 release x
 
-cp -p $curdir/PHYS_PARM_${runid_out} .
-save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
+# Access PHYS_PARM file
+env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
+if [ ! -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
+  # use PHYS_PARM from the repository if it does not exist
+  cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+fi
 
-cp -p $curdir/INLINE_DIAG_NL_${runid_out} .
-save INLINE_DIAG_NL_${runid_out} ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
+# Compare PHYS_PARM parameters
+diff -E -Z -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+
+# Save PHYS_PARM file
+save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+
+# Access INLINE_DIAG_NL file
+env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
+# Copy INLINE_DIAG_NL from the local wrkdir, if it does not exists
+if [ ! -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
+  # use INLINE_DIAG_NL from local wrkdir if it does not exist
+  cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
+fi
+
+# Compare INLINE_DIAG_NL parameters
+diff -E -Z -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+
+# Save INLINE_DIAG_NL file
+save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
+
+# print a warning if parameter files differ
+if [ $status_phys_parm -ne 0 -o $status_inline_diag_nl -ne 0 ] ; then
+  if [ $status_phys_parm -ne 0 ] ; then
+    echo "WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH !!!"
+    echo "Please review and edit PHYS_PARM file in \$RUNPATH, if needed."
+  fi
+  if [ $status_inline_diag_nl -ne 0 ] ; then
+    echo "WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH !!!"
+    echo "Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed."
+  fi
+  read -p "Press Enter to continue? " -n 1 -r
+  echo
+fi
 
 cd $curdir
-
