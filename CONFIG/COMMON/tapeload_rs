@@ -80,6 +80,7 @@ save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 
 # Modifying RS file date and save
 rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
+# fix FARE(1)
 fix_fare_in_rs y z # fix FARE
 save z mc_${runid_out}_${date_out}_rs_nmf
 
