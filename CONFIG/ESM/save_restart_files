@@ -134,11 +134,12 @@ release x
 env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
 if [ ! -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
   # use PHYS_PARM from the repository if it does not exist
+  echo "In save_restart_files: mc_${runid_in_a}_${date_in_a}_phys_parm is not found. Use PHYS_PARM from the local run directory!"
   cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
 fi
 
 # Compare PHYS_PARM parameters
-diff -E -Z -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
 
 # Save PHYS_PARM file
 save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
@@ -148,11 +149,12 @@ env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_n
 # Copy INLINE_DIAG_NL from the local wrkdir, if it does not exists
 if [ ! -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
   # use INLINE_DIAG_NL from local wrkdir if it does not exist
+  echo "In save_restart_files: mc_${runid_in_a}_${date_in_a}_inline_diag_nl is not found. Use INLINE_DIAG_NL from the local run directory!"
   cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
 fi
 
 # Compare INLINE_DIAG_NL parameters
-diff -E -Z -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+diff -E -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
 
 # Save INLINE_DIAG_NL file
 save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
