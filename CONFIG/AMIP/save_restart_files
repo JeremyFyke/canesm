@@ -103,24 +103,28 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# save PARMC
+# Save PARMC
 cat PARM PARC > PARMC
 save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
+# Access and save AN file
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
 save x mc_${runid_out}_${date_out}_an
 release x
 
+# Access and save AGCM restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs
 rstime x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
 save y mc_${runid_out}_${date_out}_rs
 release x y
 
+# Access and save CTEM restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts
 save x mc_${runid_out}_${date_out}_ts
 release x
 
+# Access and save Coupler restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
 save x mc_${runid_out}_${date_out}_cplrs
 release x
