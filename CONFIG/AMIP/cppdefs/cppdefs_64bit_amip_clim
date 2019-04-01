@@ -178,7 +178,7 @@ cpp1   ---- If coupler_specified_bc_file is not defined and monthly averaged
 cpp1   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 cpp1   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 cpp1   ---- Choose one of the following if activating:
-#define coupler_specified_bc_file td_pcmdi-amip-1-1-4-v2-inf99_194601-195012_monthly_clim_bc_v1
+#define coupler_specified_bc_file coupler_specified_bc_file
 
 cpp1   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 cpp1   ---- containing the daily CTEM data that is passed back to the atm at each
