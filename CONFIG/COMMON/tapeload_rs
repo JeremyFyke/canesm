@@ -87,9 +87,6 @@ save z mc_${runid_out}_${date_out}_rs_nmf
 # Save CTEM restart
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
-# Save CTEM restart
-save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
-
 # Untar the ocean restart and save
 mkdir mc_${runid_out}_${date_out}_nemors
 cd mc_${runid_out}_${date_out}_nemors
