@@ -11,11 +11,11 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=canesm-5.0.rc3	# this is a well established ESM run
-date_in_a=5000_m12		# input run restart date for AGCM
+runid_in_a=canesm-5.0.rc3	# Parent runid to be used as AGCM restart
+date_in_a=5000_m12		# Restart date in the parent run for AGCM
 
-runid_in_c=canesm-5.0.rc3	# this is a well established ESM run
-date_in_c=5000_m12		# input run restart date for coupler and NEMO
+runid_in_c=canesm-5.0.rc3	# Parent runid to be used as Coupler/NEMO restart
+date_in_c=5000_m12		# Restart date in the parent run for Coupler/NEMO
 
 # optional local database to access files from another run on the same machine:
 # edit user name of the input runid.
