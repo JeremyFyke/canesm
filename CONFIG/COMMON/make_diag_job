@@ -172,11 +172,13 @@ inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
 months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_m1="+$start_mon"
 
 echo months_run=$months_run
 echo months_gs=$months_gs
 echo months_rs=$months_rs
 echo months_ab=$months_ab
+echo months_m1=$months_m1
 
 # Year of the restart files for the first year
 if [ $start_mon -eq 1 ] ;then
@@ -206,10 +208,10 @@ months_run=1 # reset months_run to 1
 # Variables coming in from ${canesm_cfg_file}, modified here
 #==========================================================================================
 
-xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
+xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g;s/+months_m1/${months_m1}/g"`
 xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
-canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
+canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g;s/+months_m1/${months_m1}/g"`
 canesm_load_hist1st_suffix_list=`echo $canesm_load_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
 # The job created here uses the second character from uxxx to determine the type of
