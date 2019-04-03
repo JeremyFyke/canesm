@@ -42,7 +42,7 @@ echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-runid_in=canesm-5.0.rc3.p2	# Parent runid to be used as restart
+runid_in=p2-pictrl		# Parent runid to be used as restart
 date_in=5549_m12		# Restart date in the parent run
 
 runid_out=runid_out		# Runid of your run
