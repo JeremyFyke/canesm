@@ -129,7 +129,7 @@ if [ $use_local_phys_parm -eq 0 ] ; then
   echo "*** Use PHYS_PARM from the parent run! ***"
 else
   echo "*** Use PHYS_PARM from the local run directory! ***"
-  cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+  cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in}_${date_in}_phys_parm
 fi
 
 # Compare PHYS_PARM parameters
