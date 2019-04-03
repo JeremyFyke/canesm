@@ -11,6 +11,37 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
+Usage='Usage:
+
+  save_restart_files [-p] [-d] MODEL_JOB
+
+  If -p is specified, save PHYS_PARM from the local run directory in
+  RUNPATH. Otherwise, use the file from the parent run, if exists.
+
+  If -d is specified, save INLINE_DIAG_NL from the local run directory
+  in RUNPATH. Otherwise, use the file from the parent run, if exists.
+'
+use_local_phys_parm=0
+use_local_inline_diag_nl=0
+while [[ "$#" -gt 0 ]]; do
+  case $1 in
+    -p) use_local_phys_parm=1
+      ;;
+    -d) use_local_inline_diag_nl=1
+      ;;
+    *) MODEL_JOB=$1
+      ;;
+  esac
+  shift
+done
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+  echo "$Usage"
+  exit 1
+fi
+echo use_local_phys_parm=$use_local_phys_parm
+echo use_local_inline_diag_nl=$use_local_inline_diag_nl
+echo MODEL_JOB=$MODEL_JOB
+
 runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
 date_in_a=5549_m12		# Restart date in the parent run for AGCM
 
@@ -37,15 +68,6 @@ fi
 
 runid_out=runid_out
 date_out=${year_out}_m${month_out} # your run restart date
-
-MODEL_JOB=$1
-
-if [ -z "$MODEL_JOB" ]; then
-  echo "You must define MODEL_JOB in the compile script, or pass the
-  job name as the first command line argument.
-  The job file is needed to create PARM/PARC file."
-  exit 1
-fi
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -138,10 +160,13 @@ save x mc_${runid_out}_${date_out}_nemors
 release x
 
 # Access PHYS_PARM file
-env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
-if [ ! -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
-  # use PHYS_PARM from the repository if it does not exist
-  echo "In save_restart_files: mc_${runid_in_a}_${date_in_a}_phys_parm is not found. Use PHYS_PARM from the local run directory!!!"
+if [ $use_local_phys_parm -eq 0 ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
+fi
+if [ -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
+  echo "*** Use PHYS_PARM from the parent run! ***"
+else
+  echo "*** Use PHYS_PARM from the local run directory! ***"
   cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
 fi
 
@@ -152,11 +177,13 @@ diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_par
 save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
 # Access INLINE_DIAG_NL file
-env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
-# Copy INLINE_DIAG_NL from the local wrkdir, if it does not exists
-if [ ! -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
-  # use INLINE_DIAG_NL from local wrkdir if it does not exist
-  echo "In save_restart_files: mc_${runid_in_a}_${date_in_a}_inline_diag_nl is not found. Use INLINE_DIAG_NL from the local run directory!!!"
+if [ $use_local_inline_diag_nl -eq 0 ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
+fi
+if [ -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
+  echo "*** Use INLINE_DIAG_NL from the parent run! ***"
+else
+  echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
   cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
 fi
 
