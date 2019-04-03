@@ -188,12 +188,12 @@ save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_in
 # print a warning if parameter files differ
 if [ $status_phys_parm -ne 0 -o $status_inline_diag_nl -ne 0 ] ; then
   if [ $status_phys_parm -ne 0 ] ; then
-    echo "WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH !!!"
-    echo "Please review and edit PHYS_PARM file in \$RUNPATH, if needed."
+    echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
+    echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
   fi
   if [ $status_inline_diag_nl -ne 0 ] ; then
-    echo "WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH !!!"
-    echo "Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed."
+    echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
+    echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
   fi
   read -p "Press Enter to continue? " -n 1 -r
   echo
