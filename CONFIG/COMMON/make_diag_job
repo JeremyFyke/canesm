@@ -497,8 +497,8 @@ else
 fi
 
 # Parallel diagnostic job
-if [ $with_pdiag -eq 1 ]; then
-  DIAGPAR="canesm_dpar:m"
+if [ $with_dpar -eq 1 ]; then
+  DIAGPAR="canesm_dpar:12m"
 else
   DIAGPAR="$CREATEDIAG $DIAG_NEMO $TIMESERIES $DELHISTBE $DUMPPOST"
 fi
