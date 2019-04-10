@@ -516,7 +516,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DIAG_NEMO $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
