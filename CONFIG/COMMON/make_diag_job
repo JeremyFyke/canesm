@@ -496,6 +496,13 @@ else
   CREATEDIAG=''
 fi
 
+# Parallel diagnostic job
+if [ $with_pdiag -eq 1 ]; then
+  DIAGPAR="canesm_dpar:m"
+else
+  DIAGPAR="$CREATEDIAG $DIAG_NEMO $TIMESERIES $DELHISTBE $DUMPPOST"
+fi
+
 # Create time series files from diagnostic files
 if [ $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
@@ -516,7 +523,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAGPAR"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
