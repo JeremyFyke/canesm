@@ -500,7 +500,7 @@ fi
 if [ $with_dpar -eq 1 ]; then
   DIAGPAR="canesm_dpar:12m"
 else
-  DIAGPAR="$CREATEDIAG $DIAG_NEMO $TIMESERIES $DELHISTBE $DUMPPOST"
+  DIAGPAR="$CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 fi
 
 # Create time series files from diagnostic files
