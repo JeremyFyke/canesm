@@ -102,9 +102,15 @@ save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 
 # Modifying RS file date and save
 rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
-# fix FARE(1)
-fix_fare_in_rs y z # fix FARE
-save z mc_${runid_out}_${date_out}_rs_nmf
+if [ "$model_variant" == "p1" ]; then
+    save y mc_${runid_out}_${date_out}_rs_nmf
+    release x y
+else
+    # fix FARE(1)
+    fix_fare_in_rs y z # fix FARE
+    save z mc_${runid_out}_${date_out}_rs_nmf
+    release x y z
+fi
 
 # Save CTEM restart
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
