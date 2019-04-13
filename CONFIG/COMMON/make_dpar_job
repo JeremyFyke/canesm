@@ -502,6 +502,13 @@ else
   CREATEDIAG=''
 fi
 
+# Parallel diagnostic job
+if [ $with_dpar -eq 1 ]; then
+  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+else
+  DIAGPAR=''
+fi
+
 # Create time series files from diagnostic files
 if [ $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
@@ -522,13 +529,14 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$DIAGPAR"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
 range="${date1}_${date2}"
 fout="${runid}_${range}_dpar_job"
-cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
-
+if [ "$JOBDESC" != "" ] ; then
+  cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
+fi
 rm -f $jobdefs
 
