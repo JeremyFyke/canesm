@@ -502,13 +502,6 @@ else
   CREATEDIAG=''
 fi
 
-# Parallel diagnostic job
-if [ $with_dpar -eq 1 ]; then
-  DIAGPAR="canesm_dpar:12m"
-else
-  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
-fi
-
 # Create time series files from diagnostic files
 if [ $with_time_series -eq 1 ]; then
   TIMESERIES=`echo "${ch2}diag2ts:${chunk_size}m"|sed 's/ //g'`
@@ -521,6 +514,13 @@ if [ $with_dump_hist -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o 
   DUMPPOST="canesm_dump_post:12m"
 else
   DUMPPOST=''
+fi
+
+# Parallel diagnostic job
+if [ $with_dpar -eq 1 ]; then
+  DIAGPAR="canesm_dpar:12m"
+else
+  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 fi
 
 # Run code checking and update logs
