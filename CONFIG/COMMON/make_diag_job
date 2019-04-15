@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 #
 # cccjob template for a diagnostics only job string on PPP2
 #
@@ -473,6 +474,12 @@ else
   RBLD_NEMO=''
 fi
 
+if [ $nemo_bgc_diag -eq 1 ]; then
+    NEMO_BGC_DIAG="canesm_nemo_bgc_diag:12m"
+else
+    NEMO_BGC_DIAG=''
+fi
+
 if [ $nemo_ar6_diag -eq 1 ]; then
   DIAG_NEMO="canesm_nemo_diag:12m"
  else
@@ -513,7 +520,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $NEMO_BGC_DIAG $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string

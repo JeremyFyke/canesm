@@ -11,11 +11,42 @@ canesm_cfg_file=canesm.cfg
 # Source the config file
 . ${canesm_cfg_file}
 
-runid_in_a=ozone_oxidants_lakes_noant	# this is a AMIP run using the appropriate boundary conditions
-date_in_a=2002_m12		# input run restart date for AGCM
+Usage='Usage:
 
-runid_in_c=canesm-5.0.rc3	# this is a well established ESM run
-date_in_c=5000_m12		# input run restart date for coupler and NEMO
+  save_restart_files [-p] [-d] MODEL_JOB
+
+  If -p is specified, save PHYS_PARM from the local run directory in
+  RUNPATH. Otherwise, use the file from the parent run, if exists.
+
+  If -d is specified, save INLINE_DIAG_NL from the local run directory
+  in RUNPATH. Otherwise, use the file from the parent run, if exists.
+'
+use_local_phys_parm=0
+use_local_inline_diag_nl=0
+while [[ "$#" -gt 0 ]]; do
+  case $1 in
+    -p) use_local_phys_parm=1
+      ;;
+    -d) use_local_inline_diag_nl=1
+      ;;
+    *) MODEL_JOB=$1
+      ;;
+  esac
+  shift
+done
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+  echo "$Usage"
+  exit 1
+fi
+echo use_local_phys_parm=$use_local_phys_parm
+echo use_local_inline_diag_nl=$use_local_inline_diag_nl
+echo MODEL_JOB=$MODEL_JOB
+
+runid_in_a=ozone_oxidants_lakes_noant	# Parent runid to be used as AGCM restart
+date_in_a=2002_m12		# Restart date in the parent run for AGCM
+
+runid_in_c=canesm-5.0.rc3	# Parent runid to be used as Coupler restart
+date_in_c=5000_m12		# Restart date in the parent run for Coupler
 
 # optional local database to access files from another run on the same machine:
 # edit user name of the input runid.
@@ -35,17 +66,8 @@ else
   month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
 fi
 
-runid_out=lakes_02
+runid_out=runid_out
 date_out=${year_out}_m${month_out} # your run restart date
-
-MODEL_JOB=$1
-
-if [ -z "$MODEL_JOB" ]; then
-  echo "You must define MODEL_JOB in the compile script, or pass the
-  job name as the first command line argument.
-  The job file is needed to create PARM/PARC file."
-  exit 1
-fi
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -103,36 +125,84 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# save PARMC
+# Save PARMC
 cat PARM PARC > PARMC
-save PARMC ${uxxx}_${runid_out}_${date_out}_par
+save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_an
-save x ${uxxx}_${runid_out}_${date_out}_an
+# Access and save AN file
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
+save x mc_${runid_out}_${date_out}_an
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_rs
+# Access and save AGCM restart
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs
 rstime x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-save y ${uxxx}_${runid_out}_${date_out}_rs
+save y mc_${runid_out}_${date_out}_rs
 release x y
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_a}_${date_in_a}_ts
-save x ${uxxx}_${runid_out}_${date_out}_ts
+# Access and save CTEM restart
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts
+save x mc_${runid_out}_${date_out}_ts
 release x
 
-env DATAPATH_DB=$DATAPATH_DB1 access x ${uxxx}_${runid_in_c}_${date_in_c}_cplrs nocp=off
-save x ${uxxx}_${runid_out}_${date_out}_cplrs
+# Access and save Coupler restart
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
+save x mc_${runid_out}_${date_out}_cplrs
 release x
 
+# Access and save file with list of sites
 env DATAPATH_DB=$DATAPATH_DB1 access x ${cf_sites_file}
 save x ${cf_sites_file}
 release x
 
-cp -p $curdir/PHYS_PARM_${runid_out} .
-save PHYS_PARM_${runid_out} ${uxxx}_${runid_out}_${date_out}_phys_parm
+# Access PHYS_PARM file
+if [ $use_local_phys_parm -eq 0 ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
+fi
+if [ -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
+  echo "*** Use PHYS_PARM from the parent run! ***"
+else
+  echo "*** Use PHYS_PARM from the local run directory! ***"
+  cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+fi
 
-cp -p $curdir/INLINE_DIAG_NL_${runid_out} .
-save INLINE_DIAG_NL_${runid_out} ${uxxx}_${runid_out}_${date_out}_inline_diag_nl
+# Compare PHYS_PARM parameters
+diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+
+
+# Save PHYS_PARM file
+save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+
+# Access INLINE_DIAG_NL file
+if [ $use_local_inline_diag_nl -eq 0 ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
+fi
+if [ -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
+  echo "*** Use INLINE_DIAG_NL from the parent run! ***"
+else
+  echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
+  cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
+fi
+
+# Compare INLINE_DIAG_NL parameters
+diff -E -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+
+# Save INLINE_DIAG_NL file
+save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
+
+# print a warning if parameter files differ
+if [ $status_phys_parm -ne 0 -o $status_inline_diag_nl -ne 0 ] ; then
+  if [ $status_phys_parm -ne 0 ] ; then
+    echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
+    echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
+  fi
+  if [ $status_inline_diag_nl -ne 0 ] ; then
+    echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
+    echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
+  fi
+  read -p "Press Enter to continue? " -n 1 -r
+  echo
+fi
 
 cd $curdir
