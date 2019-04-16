@@ -307,8 +307,13 @@ cat >> $jobdefs << end_jobdefs
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
   canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
 
-  # Archive shortterm switch for history files
+  # Archive shortterm switch
   shortermdir_hist=$shortermdir_hist
+  shortermdir_diag=$shortermdir_diag
+  shortermdir_tser=$shortermdir_tser
+
+  # Archive checksum switch
+  hpcarchive_checksum=$hpcarchive_checksum
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
