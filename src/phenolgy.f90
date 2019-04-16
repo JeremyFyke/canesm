@@ -570,7 +570,7 @@ do 270 i = il1, il2
          !summer solstice and aviod it on occasions in the fall season when lfstatus=1.
          !This model bug (lfstatus=1 in fall) might need to be fixed in future.
          if((radl(i).gt.0. .and. iday.lt.172 ) .or. &
-     &      (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172))) then
+     &      (radl(i).lt.0. .and. (iday.ge.172 .and. iday.lt.356))) then
 
          !---for dcd trees
           if (j.eq.2 .or. j.eq.4 .or. j.eq.5) then

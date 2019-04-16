@@ -31,7 +31,7 @@ subroutine nlitter(il1,                il2,                sort,           fcanc
                    lfstatus,           deltat,             tltrleaf,       tltrstem,       tltrroot, &
                    gl2bl_grass_cflux,  bl2ltr_grass_cflux, gleafmas,       gleafmas_s,     bleafmas, &
                    stemmass,           rootmass,           ngleafmas,      ngleafmas_s,    nbleafmas,&
-                   nstemmass,          nstemmass_s,        nrootmass,      nrootmass_s,    c2n_leaf, &
+                   nstemmass,          nstemmass_s,        nrootmass,      nrootmass_s,    c2nveg_l, &
                    !--- input variables above this line
                    gl2bl_grass_nflux,  nlitrveg_l,         nlitrveg_s,     nlitrveg_r)
                    !--- output variables above this line
@@ -76,7 +76,7 @@ real,dimension(ilg,icc)     :: stemmass           !<stem carbon mass for individ
 real,dimension(ilg,icc)     :: rootmass           !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
 real,dimension(ilg,icc)     :: gl2bl_grass_cflux  !<carbon flux from gleafmas to bleafmass (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc)     :: bl2ltr_grass_cflux !<litter carbon flux from bleafmas to litrmass (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)     :: c2n_leaf           !<simulated daily C:N ratio for leaves
+real,dimension(ilg,icc)     :: c2nveg_l           !<simulated daily C:N ratio for leaves
 
 !----- outputs
 
@@ -134,7 +134,7 @@ do 120 j= 1,icc
 
           gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/gleafmas(i,j)) * ngleafmas(i,j)
           ! CHECK THIS BACK AGAIN
-          !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2n_leaf(i,j)
+          !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2nveg_l(i,j)
 
          endif
        else !trees and crops

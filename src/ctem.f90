@@ -103,7 +103,10 @@
      &                    nstemns2s,         nstemns2sveg,      nrootns2s,            &
      &                    nrootns2sveg,      nlitr_l,           nlitrveg_l,           &
      &                    nlitr_s,           nlitrveg_s,        nlitr_r,              &
-     &                    nlitrveg_r,        gl2bl_grass_nflux_gavg, gl2bl_grass_nflux)
+     &                    nlitrveg_r,        gl2bl_grass_nflux_gavg,gl2bl_grass_nflux,&
+     &                    c2n_l,             c2nveg_l,          c2n_s,                &
+     &                    c2nveg_s,          c2n_r,             c2nveg_r,             &
+     &                    c2n_wp,            c2nveg_wp)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -532,6 +535,14 @@ real,dimension(ilg,icc), intent(out)    :: gl2bl_grass_nflux      !<N flux from 
 real,dimension(ilg), intent(out)        :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)                 :: gl2bl_grass_cflux      !<carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc)                 :: bl2ltr_grass_cflux     !<litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: c2nveg_l               !<simulated C:N ratio for leaves (\f$g C/g N\f$)
+real,dimension(ilg,icc), intent(out)    :: c2nveg_s               !<simulated C:N ratio for stem (\f$g C/g N\f$)
+real,dimension(ilg,icc), intent(out)    :: c2nveg_r               !<simulated C:N ratio for roots (\f$g C/g N\f$)
+real,dimension(ilg,icc), intent(out)    :: c2nveg_wp              !<simulated C:N ratio for the whole plant (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_l                  !<grid avg. simulated C:N ratio for leaves (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_s                  !<grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_r                  !<grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_wp                 !<grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
 
 !--------------- Local variables:
 integer i
@@ -2292,7 +2303,9 @@ if (Ncycle_on) then
                     nre_allocveg_r2l,      nleafns2s,             nleafns2sveg,          nstemns2s,            &
                     nstemns2sveg,          nrootns2s,             nrootns2sveg,          nlitr_l,              &
                     nlitrveg_l,            nlitr_s,               nlitrveg_s,            nlitr_r,              &
-                    nlitrveg_r,            gl2bl_grass_nflux_gavg,gl2bl_grass_nflux)
+                    nlitrveg_r,            gl2bl_grass_nflux_gavg,gl2bl_grass_nflux,     c2n_l,                &
+                    c2nveg_l,              c2n_s,                 c2nveg_s,              c2n_r,                &
+                    c2nveg_r,              c2n_wp,                c2nveg_wp)
 
 endif
 

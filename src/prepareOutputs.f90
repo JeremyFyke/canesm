@@ -2066,6 +2066,14 @@ contains
         real, pointer, dimension(:,:)   :: nlitr_rrow
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
         real, pointer, dimension(:,:)   :: gl2bl_grass_nflux_gavgrow
+        real, pointer, dimension(:,:,:) :: c2nveg_lrow
+        real, pointer, dimension(:,:)   :: c2n_lrow
+        real, pointer, dimension(:,:,:) :: c2nveg_srow
+        real, pointer, dimension(:,:)   :: c2n_srow
+        real, pointer, dimension(:,:,:) :: c2nveg_rrow
+        real, pointer, dimension(:,:)   :: c2n_rrow
+        real, pointer, dimension(:,:,:) :: c2nveg_wprow
+        real, pointer, dimension(:,:)   :: c2n_wprow
 
         ! local vars
         real, allocatable, dimension(:) :: gpp_g      !<
@@ -2187,6 +2195,10 @@ contains
         real, allocatable, dimension(:)   :: nlitr_s_g       !<
         real, allocatable, dimension(:)   :: nlitr_r_g       !<
         real, allocatable, dimension(:)   :: gl2bl_grass_nflux_g !<
+        real, allocatable, dimension(:)   :: c2n_l_g         !<
+        real, allocatable, dimension(:)   :: c2n_s_g         !<
+        real, allocatable, dimension(:)   :: c2n_r_g         !<
+        real, allocatable, dimension(:)   :: c2n_wp_g        !<
 
         real, allocatable, dimension(:,:) :: leaflitr_t !<
         real, allocatable, dimension(:,:) :: tltrleaf_t !<
@@ -2276,6 +2288,10 @@ contains
         real, allocatable, dimension(:,:) :: nlitr_s_t        !<
         real, allocatable, dimension(:,:) :: nlitr_r_t        !<
         real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_t !<
+        real, allocatable, dimension(:,:) :: c2n_l_t          !<
+        real, allocatable, dimension(:,:) :: c2n_s_t          !<
+        real, allocatable, dimension(:,:) :: c2n_r_t          !<
+        real, allocatable, dimension(:,:) :: c2n_wp_t         !<
 
         integer :: i,m,j,nt,k
         real :: barefrac
@@ -2481,6 +2497,14 @@ contains
         nlitr_rrow           => vrot%nlitr_r
         gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux
         gl2bl_grass_nflux_gavgrow => vrot%gl2bl_grass_nflux_gavg
+        c2nveg_lrow          => vrot%c2nveg_l
+        c2n_lrow             => vrot%c2n_l
+        c2nveg_srow          => vrot%c2nveg_s
+        c2n_srow             => vrot%c2n_s
+        c2nveg_rrow          => vrot%c2nveg_r
+        c2n_rrow             => vrot%c2n_r
+        c2nveg_wprow         => vrot%c2nveg_wp
+        c2n_wprow            => vrot%c2n_wp
 
         ! Allocate the grid average and tile average structures
         allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
@@ -2511,7 +2535,8 @@ contains
                  nuptake_a_actl_no3_g(nltest), nalloc_l_g(nltest), nalloc_s_g(nltest), nalloc_r_g(nltest),            &
                  nresorped_s_g(nltest), nresorped_r_g(nltest), nre_alloc_s2l_g(nltest), nre_alloc_r2l_g(nltest),      &
                  nleafns2s_g(nltest), nstemns2s_g(nltest), nrootns2s_g(nltest), nlitr_l_g(nltest), nlitr_s_g(nltest), &
-                 nlitr_r_g(nltest), gl2bl_grass_nflux_g(nltest))
+                 nlitr_r_g(nltest), gl2bl_grass_nflux_g(nltest), c2n_l_g(nltest), c2n_s_g(nltest), c2n_r_g(nltest),   &
+                 c2n_wp_g(nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
@@ -2536,7 +2561,8 @@ contains
                  nalloc_l_t(nltest,nmtest), nalloc_s_t(nltest,nmtest), nalloc_r_t(nltest,nmtest), nresorped_s_t(nltest,nmtest),   &
                  nresorped_r_t(nltest,nmtest), nre_alloc_s2l_t(nltest,nmtest), nre_alloc_r2l_t(nltest,nmtest),                    &
                  nleafns2s_t(nltest,nmtest), nstemns2s_t(nltest,nmtest), nrootns2s_t(nltest,nmtest), nlitr_l_t(nltest,nmtest),    &
-                 nlitr_s_t(nltest,nmtest), nlitr_r_t(nltest,nmtest), gl2bl_grass_nflux_t(nltest,nmtest))
+                 nlitr_s_t(nltest,nmtest), nlitr_r_t(nltest,nmtest), gl2bl_grass_nflux_t(nltest,nmtest), c2n_l_t(nltest,nmtest),  &
+                 c2n_s_t(nltest,nmtest), c2n_r_t(nltest,nmtest), c2n_wp_t(nltest,nmtest))
 
 
         ! First set the local variables to 0.
@@ -2586,6 +2612,8 @@ contains
             nre_alloc_r2l_g(:)= 0.0; nleafns2s_g(:)    = 0.0 ; nstemns2s_g(:)    = 0.0
             nrootns2s_g(:)   = 0.0 ; nlitr_l_g(:)      = 0.0 ; nlitr_s_g(:)      = 0.0
             nlitr_r_g(:)     = 0.0 ; gl2bl_grass_nflux_g(:) = 0.0
+            c2n_l_g(:)       = 0.0 ; c2n_s_g(:)        = 0.0 ; c2n_r_g(:)        = 0.0
+            c2n_wp_g(:)      = 0.0
 
 
         !>Then some unit conversions:
@@ -2743,6 +2771,10 @@ contains
                 nlitr_s_t(i,m)      = nlitr_srow(i,m)
                 nlitr_r_t(i,m)      = nlitr_rrow(i,m)
                 gl2bl_grass_nflux_t(i,m) = gl2bl_grass_nflux_gavgrow(i,m)
+                c2n_l_t(i,m)        = c2n_lrow(i,m)
+                c2n_s_t(i,m)        = c2n_srow(i,m)
+                c2n_r_t(i,m)        = c2n_rrow(i,m)
+                c2n_wp_t(i,m)       = c2n_wprow(i,m)
 
                 !>Do the bare ground also:
                 litrmass_t(i,m)     = litrmass_t(i,m)    + litrmassrow(i,m,iccp1) *barefrac
@@ -2880,6 +2912,10 @@ contains
                     nlitr_r_g(i)      = nlitr_r_g(i)      + nlitr_r_t(i,m)     *FAREROT(i,m)
                     gl2bl_grass_nflux_g(i)= gl2bl_grass_nflux_g(i)+ &
                                             gl2bl_grass_nflux_t(i,m) *FAREROT(i,m)
+                    c2n_l_g(i)        = c2n_l_g(i)        + c2n_l_t(i,m)       *FAREROT(i,m)
+                    c2n_s_g(i)        = c2n_s_g(i)        + c2n_s_t(i,m)       *FAREROT(i,m)
+                    c2n_r_g(i)        = c2n_r_g(i)        + c2n_r_t(i,m)       *FAREROT(i,m)
+                    c2n_wp_g(i)       = c2n_wp_g(i)       + c2n_wp_t(i,m)      *FAREROT(i,m)
 
                 endif
 
@@ -2976,6 +3012,10 @@ contains
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_d_g' ,timeStamp,'nlitr_s', [nlitr_s_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_d_g' ,timeStamp,'nlitr_r', [nlitr_r_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_d_g' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d_g' ,timeStamp,'c2n_l', [c2n_l_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d_g' ,timeStamp,'c2n_s', [c2n_s_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d_g' ,timeStamp,'c2n_r', [c2n_r_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_d_g' ,timeStamp,'c2n_wp', [c2n_wp_g(i)])
         endif
 
         if (doperpftoutput) then
@@ -3047,6 +3087,10 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_d' ,timeStamp,'nlitr_s', [nlitrveg_srow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_d' ,timeStamp,'nlitr_r', [nlitrveg_rrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_d' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nfluxrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d' ,timeStamp,'c2n_l', [c2nveg_lrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d' ,timeStamp,'c2n_s', [c2nveg_srow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d' ,timeStamp,'c2n_r', [c2nveg_rrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_d' ,timeStamp,'c2n_wp', [c2nveg_wprow(i,m,:)])
                 endif
             endif
 !           enddo
@@ -3120,6 +3164,10 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_d_t' ,timeStamp,'nlitr_s', [nlitr_s_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_d_t' ,timeStamp,'nlitr_r', [nlitr_r_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_d_t' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d_t' ,timeStamp,'c2n_l', [c2n_l_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d_t' ,timeStamp,'c2n_s', [c2n_s_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d_t' ,timeStamp,'c2n_r', [c2n_r_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_d_t' ,timeStamp,'c2n_wp', [c2n_wp_t(i,:)])
                 endif
             endif
         end if
@@ -3140,7 +3188,7 @@ contains
                    nstemmass_g, nstemmass_ns_g, nstemmass_s_g, nrootmass_g, nrootmass_ns_g, nrootmass_s_g, nlitrmass_g,   &
                    soilnmas_g, ndemand_wp_g, nuptake_p_nh4_g, nuptake_p_no3_g, nuptake_a_actl_nh4_g, nuptake_a_actl_no3_g,&
                    nalloc_l_g, nalloc_s_g, nalloc_r_g, nresorped_s_g, nresorped_r_g, nre_alloc_s2l_g, nre_alloc_r2l_g,    &
-                   nlitr_l_g, nlitr_s_g, nlitr_r_g, gl2bl_grass_nflux_g)
+                   nlitr_l_g, nlitr_s_g, nlitr_r_g, gl2bl_grass_nflux_g, c2n_l_g, c2n_s_g, c2n_r_g, c2n_wp_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,  &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t , &
@@ -3154,7 +3202,7 @@ contains
                    nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t, ndemand_wp_t, nuptake_p_nh4_t,         &
                    nuptake_p_no3_t, nuptake_a_actl_nh4_t, nuptake_a_actl_no3_t, nalloc_l_t, nalloc_s_t, nalloc_r_t,&
                    nresorped_s_t, nresorped_r_t, nre_alloc_s2l_t, nre_alloc_r2l_t, nlitr_l_t, nlitr_s_t, nlitr_r_t,&
-                   gl2bl_grass_nflux_t)
+                   gl2bl_grass_nflux_t, c2n_l_t, c2n_s_t, c2n_r_t, c2n_wp_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -3299,6 +3347,10 @@ contains
         real, pointer, dimension(:,:,:) :: nlitr_s_mo
         real, pointer, dimension(:,:,:) :: nlitr_r_mo
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_mo
+        real, pointer, dimension(:,:,:) :: c2n_l_mo
+        real, pointer, dimension(:,:,:) :: c2n_s_mo
+        real, pointer, dimension(:,:,:) :: c2n_r_mo
+        real, pointer, dimension(:,:,:) :: c2n_wp_mo
 
         real, pointer, dimension(:,:) :: laimaxg_mo_t
         real, pointer, dimension(:,:) :: gleafmas_mo_t
@@ -3407,6 +3459,10 @@ contains
         real, pointer, dimension(:,:) :: nlitr_s_mo_t
         real, pointer, dimension(:,:) :: nlitr_r_mo_t
         real, pointer, dimension(:,:) :: gl2bl_grass_nflux_mo_t
+        real, pointer, dimension(:,:) :: c2n_l_mo_t
+        real, pointer, dimension(:,:) :: c2n_s_mo_t
+        real, pointer, dimension(:,:) :: c2n_r_mo_t
+        real, pointer, dimension(:,:) :: c2n_wp_mo_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -3551,6 +3607,14 @@ contains
         real, pointer, dimension(:,:,:) :: nlitrveg_rrow
         real, pointer, dimension(:,:)   :: nlitr_rrow
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+        real, pointer, dimension(:,:,:) :: c2nveg_lrow
+        real, pointer, dimension(:,:)   :: c2n_lrow
+        real, pointer, dimension(:,:,:) :: c2nveg_srow
+        real, pointer, dimension(:,:)   :: c2n_srow
+        real, pointer, dimension(:,:,:) :: c2nveg_rrow
+        real, pointer, dimension(:,:)   :: c2n_rrow
+        real, pointer, dimension(:,:,:) :: c2nveg_wprow
+        real, pointer, dimension(:,:)   :: c2n_wprow
 
         real, pointer, dimension(:) :: laimaxg_mo_g
         real, pointer, dimension(:) :: gleafmas_mo_g
@@ -3658,6 +3722,10 @@ contains
         real, pointer, dimension(:) :: nlitr_s_mo_g
         real, pointer, dimension(:) :: nlitr_r_mo_g
         real, pointer, dimension(:) :: gl2bl_grass_nflux_mo_g
+        real, pointer, dimension(:) :: c2n_l_mo_g
+        real, pointer, dimension(:) :: c2n_s_mo_g
+        real, pointer, dimension(:) :: c2n_r_mo_g
+        real, pointer, dimension(:) :: c2n_wp_mo_g
 
         ! local
         integer :: i,m,j,nt
@@ -3780,6 +3848,10 @@ contains
         nlitr_s_mo            => ctem_mo%nlitr_s_mo
         nlitr_r_mo            => ctem_mo%nlitr_r_mo
         gl2bl_grass_nflux_mo  => ctem_mo%gl2bl_grass_nflux_mo
+        c2n_l_mo              => ctem_mo%c2n_l_mo
+        c2n_s_mo              => ctem_mo%c2n_s_mo
+        c2n_r_mo              => ctem_mo%c2n_r_mo
+        c2n_wp_mo             => ctem_mo%c2n_wp_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
         gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
@@ -3888,6 +3960,10 @@ contains
         nlitr_s_mo_t            => ctem_tile_mo%nlitr_s_mo_t
         nlitr_r_mo_t            => ctem_tile_mo%nlitr_r_mo_t
         gl2bl_grass_nflux_mo_t  => ctem_tile_mo%gl2bl_grass_nflux_mo_t
+        c2n_l_mo_t              => ctem_tile_mo%c2n_l_mo_t
+        c2n_s_mo_t              => ctem_tile_mo%c2n_s_mo_t
+        c2n_r_mo_t              => ctem_tile_mo%c2n_r_mo_t
+        c2n_wp_mo_t             => ctem_tile_mo%c2n_wp_mo_t
 
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
@@ -4031,6 +4107,14 @@ contains
         nlitr_rrow               => vrot%nlitr_r
         nlitrveg_rrow            => vrot%nlitrveg_r
         gl2bl_grass_nfluxrow     => vrot%gl2bl_grass_nflux
+        c2n_lrow                 => vrot%c2n_l
+        c2nveg_lrow              => vrot%c2nveg_l
+        c2n_srow                 => vrot%c2n_s
+        c2nveg_srow              => vrot%c2nveg_s
+        c2n_rrow                 => vrot%c2n_r
+        c2nveg_rrow              => vrot%c2nveg_r
+        c2n_wprow                => vrot%c2n_wp
+        c2nveg_wprow             => vrot%c2nveg_wp
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
         gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
@@ -4138,6 +4222,10 @@ contains
         nlitr_s_mo_g            => ctem_grd_mo%nlitr_s_mo_g
         nlitr_r_mo_g            => ctem_grd_mo%nlitr_r_mo_g
         gl2bl_grass_nflux_mo_g  => ctem_grd_mo%gl2bl_grass_nflux_mo_g
+        c2n_l_mo_g              => ctem_grd_mo%c2n_l_mo_g
+        c2n_s_mo_g              => ctem_grd_mo%c2n_s_mo_g
+        c2n_r_mo_g              => ctem_grd_mo%c2n_r_mo_g
+        c2n_wp_mo_g             => ctem_grd_mo%c2n_wp_mo_g
         !> ------------
 
         !> Accumulate monthly outputs
@@ -4217,6 +4305,10 @@ contains
                 nlitr_s_mo(i,m,j)      = nlitr_s_mo(i,m,j)      + nlitrveg_srow(i,m,j)
                 nlitr_r_mo(i,m,j)      = nlitr_r_mo(i,m,j)      + nlitrveg_rrow(i,m,j)
                 gl2bl_grass_nflux_mo(i,m,j)= gl2bl_grass_nflux_mo(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
+                c2n_l_mo(i,m,j)        = c2n_l_mo(i,m,j)        + c2nveg_lrow(i,m,j)
+                c2n_s_mo(i,m,j)        = c2n_s_mo(i,m,j)        + c2nveg_srow(i,m,j)
+                c2n_r_mo(i,m,j)        = c2n_r_mo(i,m,j)        + c2nveg_rrow(i,m,j)
+                c2n_wp_mo(i,m,j)       = c2n_wp_mo(i,m,j)       + c2nveg_wprow(i,m,j)
             end do !j
 
             !> Also do the bare ground
@@ -4384,7 +4476,7 @@ contains
                     nrootmassns_mo_g(i)= nrootmassns_mo_g(i)+ nrootmassns_mo_t(i,m)*FAREROT(i,m)
                     nrootmasss_mo_g(i) = nrootmasss_mo_g(i) + nrootmasss_mo_t(i,m) *FAREROT(i,m)
 
-    866             continue  !nmtest loop.
+    866             continue  !nmtest loop
 
             endif ! mmday (mid-month instantaneous value)
 
@@ -4480,6 +4572,10 @@ contains
                         nlitr_r_mo_t(i,m)      = nlitr_r_mo_t(i,m)      + nlitr_r_mo(i,m,j)      *fcancmxrow(i,m,j)
                         gl2bl_grass_nflux_mo_t(i,m)= gl2bl_grass_nflux_mo_t(i,m) &
                                                                         + gl2bl_grass_nflux_mo(i,m,j)*fcancmxrow(i,m,j)
+                        c2n_l_mo_t(i,m)        = c2n_l_mo_t(i,m)        + c2n_l_mo(i,m,j)       *fcancmxrow(i,m,j)
+                        c2n_s_mo_t(i,m)        = c2n_s_mo_t(i,m)        + c2n_s_mo(i,m,j)       *fcancmxrow(i,m,j)
+                        c2n_r_mo_t(i,m)        = c2n_r_mo_t(i,m)        + c2n_r_mo(i,m,j)       *fcancmxrow(i,m,j)
+                        c2n_wp_mo_t(i,m)       = c2n_wp_mo_t(i,m)       + c2n_wp_mo(i,m,j)      *fcancmxrow(i,m,j)
 
                         barefrac               = barefrac- fcancmxrow(i,m,j)
 
@@ -4585,6 +4681,10 @@ contains
                     nlitr_r_mo_g(i)      = nlitr_r_mo_g(i)      + nlitr_r_mo_t(i,m)      *FAREROT(i,m)
                     gl2bl_grass_nflux_mo_g(i)= gl2bl_grass_nflux_mo_g(i) &
                                                                 + gl2bl_grass_nflux_mo_t(i,m)*FAREROT(i,m)
+                    c2n_l_mo_g(i)        = c2n_l_mo_g(i)        + c2n_l_mo_t(i,m)        *FAREROT(i,m)
+                    c2n_s_mo_g(i)        = c2n_s_mo_g(i)        + c2n_s_mo_t(i,m)        *FAREROT(i,m)
+                    c2n_r_mo_g(i)        = c2n_r_mo_g(i)        + c2n_r_mo_t(i,m)        *FAREROT(i,m)
+                    c2n_wp_mo_g(i)       = c2n_wp_mo_g(i)       + c2n_wp_mo_t(i,m)       *FAREROT(i,m)
     900             continue
 
                 imonth=nt
@@ -4679,6 +4779,10 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_mo_g' ,timeStamp,'nlitr_s', [nlitr_s_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_mo_g' ,timeStamp,'nlitr_r', [nlitr_r_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_mo_g' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo_g' ,timeStamp,'c2n_l', [c2n_l_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo_g' ,timeStamp,'c2n_s', [c2n_s_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo_g' ,timeStamp,'c2n_r', [c2n_r_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_mo_g' ,timeStamp,'c2n_wp', [c2n_wp_mo_g(i)])
                 endif
 
                 do m=1,nmtest
@@ -4794,6 +4898,10 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_mo' ,timeStamp,'nlitr_s', [nlitr_s_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_mo' ,timeStamp,'nlitr_r', [nlitr_r_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_mo' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo' ,timeStamp,'c2n_l', [c2n_l_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo' ,timeStamp,'c2n_s', [c2n_s_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo' ,timeStamp,'c2n_r', [c2n_r_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_mo' ,timeStamp,'c2n_wp', [c2n_wp_mo(i,m,:)])
                         endif
 
                         if (dofire .or. lnduseon) then
@@ -4898,6 +5006,10 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_mo_t' ,timeStamp,'nlitr_s', [nlitr_s_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_mo_t' ,timeStamp,'nlitr_r', [nlitr_r_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_mo_t' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo_t' ,timeStamp,'c2n_l', [c2n_l_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo_t' ,timeStamp,'c2n_s', [c2n_s_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo_t' ,timeStamp,'c2n_r', [c2n_r_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_mo_t' ,timeStamp,'c2n_wp', [c2n_wp_mo_t(i,:)])
                         endif
 
                         if (dofire) then
@@ -5060,6 +5172,10 @@ contains
         real, pointer, dimension(:,:,:) :: nlitr_s_yr
         real, pointer, dimension(:,:,:) :: nlitr_r_yr
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_yr
+        real, pointer, dimension(:,:,:) :: c2n_l_yr
+        real, pointer, dimension(:,:,:) :: c2n_s_yr
+        real, pointer, dimension(:,:,:) :: c2n_r_yr
+        real, pointer, dimension(:,:,:) :: c2n_wp_yr
 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
         real, pointer, dimension(:,:) :: gleafmas_yr_t
@@ -5167,6 +5283,10 @@ contains
         real, pointer, dimension(:,:) :: nlitr_s_yr_t
         real, pointer, dimension(:,:) :: nlitr_r_yr_t
         real, pointer, dimension(:,:) :: gl2bl_grass_nflux_yr_t
+        real, pointer, dimension(:,:) :: c2n_l_yr_t
+        real, pointer, dimension(:,:) :: c2n_s_yr_t
+        real, pointer, dimension(:,:) :: c2n_r_yr_t
+        real, pointer, dimension(:,:) :: c2n_wp_yr_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -5310,6 +5430,14 @@ contains
         real, pointer, dimension(:,:,:) :: nlitrveg_rrow
         real, pointer, dimension(:,:)   :: nlitr_rrow
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+        real, pointer, dimension(:,:,:) :: c2nveg_lrow
+        real, pointer, dimension(:,:)   :: c2n_lrow
+        real, pointer, dimension(:,:,:) :: c2nveg_srow
+        real, pointer, dimension(:,:)   :: c2n_srow
+        real, pointer, dimension(:,:,:) :: c2nveg_rrow
+        real, pointer, dimension(:,:)   :: c2n_rrow
+        real, pointer, dimension(:,:,:) :: c2nveg_wprow
+        real, pointer, dimension(:,:)   :: c2n_wprow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
@@ -5416,6 +5544,10 @@ contains
         real, pointer, dimension(:) :: nlitr_s_yr_g
         real, pointer, dimension(:) :: nlitr_r_yr_g
         real, pointer, dimension(:) :: gl2bl_grass_nflux_yr_g
+        real, pointer, dimension(:) :: c2n_l_yr_g
+        real, pointer, dimension(:) :: c2n_s_yr_g
+        real, pointer, dimension(:) :: c2n_r_yr_g
+        real, pointer, dimension(:) :: c2n_wp_yr_g
 
         ! local
         integer :: i,m,j,nt
@@ -5534,6 +5666,10 @@ contains
         nlitr_s_yr          =>ctem_yr%nlitr_s_yr
         nlitr_r_yr          =>ctem_yr%nlitr_r_yr
         gl2bl_grass_nflux_yr=>ctem_yr%gl2bl_grass_nflux_yr
+        c2n_l_yr            =>ctem_yr%c2n_l_yr
+        c2n_s_yr            =>ctem_yr%c2n_s_yr
+        c2n_r_yr            =>ctem_yr%c2n_r_yr
+        c2n_wp_yr           =>ctem_yr%c2n_wp_yr
 
         laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
         gleafmas_yr_t       =>ctem_tile_yr%gleafmas_yr_t
@@ -5640,6 +5776,10 @@ contains
         nlitr_s_yr_t        =>ctem_tile_yr%nlitr_s_yr_t
         nlitr_r_yr_t        =>ctem_tile_yr%nlitr_r_yr_t
         gl2bl_grass_nflux_yr_t=>ctem_tile_yr%gl2bl_grass_nflux_yr_t
+        c2n_l_yr_t          =>ctem_tile_yr%c2n_l_yr_t
+        c2n_s_yr_t          =>ctem_tile_yr%c2n_s_yr_t
+        c2n_r_yr_t          =>ctem_tile_yr%c2n_r_yr_t
+        c2n_wp_yr_t         =>ctem_tile_yr%c2n_wp_yr_t
 
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
@@ -5783,6 +5923,14 @@ contains
         nlitr_rrow        => vrot%nlitr_r
         nlitrveg_rrow     => vrot%nlitrveg_r
         gl2bl_grass_nfluxrow=> vrot%gl2bl_grass_nflux
+        c2n_lrow          => vrot%c2n_l
+        c2nveg_lrow       => vrot%c2nveg_l
+        c2n_srow          => vrot%c2n_s
+        c2nveg_srow       => vrot%c2nveg_s
+        c2n_rrow          => vrot%c2n_r
+        c2nveg_rrow       => vrot%c2nveg_r
+        c2n_wprow         => vrot%c2n_wp
+        c2nveg_wprow      => vrot%c2nveg_wp
 
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
         gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
@@ -5889,6 +6037,10 @@ contains
         nlitr_s_yr_g        =>ctem_grd_yr%nlitr_s_yr_g
         nlitr_r_yr_g        =>ctem_grd_yr%nlitr_r_yr_g
         gl2bl_grass_nflux_yr_g=>ctem_grd_yr%gl2bl_grass_nflux_yr_g
+        c2n_l_yr_g          =>ctem_grd_yr%c2n_l_yr_g
+        c2n_s_yr_g          =>ctem_grd_yr%c2n_s_yr_g
+        c2n_r_yr_g          =>ctem_grd_yr%c2n_r_yr_g
+        c2n_wp_yr_g         =>ctem_grd_yr%c2n_wp_yr_g
 
         !------------
 
@@ -5969,6 +6121,10 @@ contains
                 nlitr_s_yr(i,m,j)      = nlitr_s_yr(i,m,j)      + nlitrveg_srow(i,m,j)
                 nlitr_r_yr(i,m,j)      = nlitr_r_yr(i,m,j)      + nlitrveg_rrow(i,m,j)
                 gl2bl_grass_nflux_yr(i,m,j)= gl2bl_grass_nflux_yr(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
+                c2n_l_yr(i,m,j)        = c2n_l_yr(i,m,j)        + c2nveg_lrow(i,m,j)
+                c2n_s_yr(i,m,j)        = c2n_s_yr(i,m,j)        + c2nveg_srow(i,m,j)
+                c2n_r_yr(i,m,j)        = c2n_r_yr(i,m,j)        + c2nveg_rrow(i,m,j)
+                c2n_wp_yr(i,m,j)       = c2n_wp_yr(i,m,j)       + c2nveg_wprow(i,m,j)
 
 884             continue
 
@@ -6162,6 +6318,10 @@ contains
                     nlitr_r_yr_t(i,m)     = nlitr_r_yr_t(i,m) + nlitr_r_yr(i,m,j)      *fcancmxrow(i,m,j)
                     gl2bl_grass_nflux_yr_t(i,m)= gl2bl_grass_nflux_yr_t(i,m) &
                                                               + gl2bl_grass_nflux_yr(i,m,j)*fcancmxrow(i,m,j)
+                    c2n_l_yr_t(i,m)       = c2n_l_yr_t(i,m)   + c2n_l_yr(i,m,j)        *fcancmxrow(i,m,j)
+                    c2n_s_yr_t(i,m)       = c2n_s_yr_t(i,m)   + c2n_s_yr(i,m,j)        *fcancmxrow(i,m,j)
+                    c2n_r_yr_t(i,m)       = c2n_r_yr_t(i,m)   + c2n_r_yr(i,m,j)        *fcancmxrow(i,m,j)
+                    c2n_wp_yr_t(i,m)      = c2n_wp_yr_t(i,m)  + c2n_wp_yr(i,m,j)       *fcancmxrow(i,m,j)
                     barefrac            = barefrac - fcancmxrow(i,m,j)
 
                 end do !j
@@ -6299,6 +6459,10 @@ contains
                 nlitr_r_yr_g(i)     = nlitr_r_yr_g(i)      + nlitr_r_yr_t(i,m)      *FAREROT(i,m)
                 gl2bl_grass_nflux_yr_g(i)= gl2bl_grass_nflux_yr_g(i) &
                                                            + gl2bl_grass_nflux_yr_t(i,m)*FAREROT(i,m)
+                c2n_l_yr_g(i)       = c2n_l_yr_g(i)        + c2n_l_yr_t(i,m)        *FAREROT(i,m)
+                c2n_s_yr_g(i)       = c2n_s_yr_g(i)        + c2n_s_yr_t(i,m)        *FAREROT(i,m)
+                c2n_r_yr_g(i)       = c2n_r_yr_g(i)        + c2n_r_yr_t(i,m)        *FAREROT(i,m)
+                c2n_wp_yr_g(i)      = c2n_wp_yr_g(i)       + c2n_wp_yr_t(i,m)       *FAREROT(i,m)
     900         continue !m
 
             !>Write to annual output files:
@@ -6391,6 +6555,10 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_yr_g' ,timeStamp,'nlitr_s', [nlitr_s_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_yr_g' ,timeStamp,'nlitr_r', [nlitr_r_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_yr_g' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr_g' ,timeStamp,'c2n_l', [c2n_l_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr_g' ,timeStamp,'c2n_s', [c2n_s_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr_g' ,timeStamp,'c2n_r', [c2n_r_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_yr_g' ,timeStamp,'c2n_wp', [c2n_wp_yr_g(i)])
 
             endif
 
@@ -6522,6 +6690,10 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_yr' ,timeStamp,'nlitr_s', [nlitr_s_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_yr' ,timeStamp,'nlitr_r', [nlitr_r_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_yr' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr' ,timeStamp,'c2n_l', [c2n_l_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr' ,timeStamp,'c2n_s', [c2n_s_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr' ,timeStamp,'c2n_r', [c2n_r_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_yr' ,timeStamp,'c2n_wp', [c2n_wp_yr(i,m,:)])
                     endif
 
                     if (dofire .or. lnduseon) then
@@ -6623,6 +6795,10 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_yr_t' ,timeStamp,'nlitr_s', [nlitr_s_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_yr_t' ,timeStamp,'nlitr_r', [nlitr_r_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_yr_t' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr_t' ,timeStamp,'c2n_l', [c2n_l_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr_t' ,timeStamp,'c2n_s', [c2n_s_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr_t' ,timeStamp,'c2n_r', [c2n_r_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_yr_t' ,timeStamp,'c2n_wp', [c2n_wp_yr_t(i,:)])
                     endif
 
                     if (transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) then

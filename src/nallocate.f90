@@ -33,7 +33,7 @@ subroutine nallocate(il1,              il2,              fcancmx,          spinf
                      ngleafmas_ns,     nstemmass,        nstemmass_ns,     nrootmass,        nrootmass_ns,  &
                      tltrleaf,         deltat,           gleafmas,         re_alloc_sr2l,    ailcg,         &
                      lfthrs,           afrleaf_redu_nh,  afrleaf_redu_sh,  radj,             iday,          &
-                     c2n_leaf,         c2n_stem,         c2n_root,         leafns2s,         stemns2s,      &
+                     c2nveg_l,         c2nveg_s,         c2nveg_r,         leafns2s,         stemns2s,      &
                      rootns2s,                                                                              &
                      !--- input variables above this line
                      nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
@@ -85,9 +85,9 @@ real,dimension(ilg,icc)     :: ailcg                !<green lai for ctem's 9 pft
 real,dimension(ilg,icc)     :: lfthrs               !<threshold lai to determine leaf status
 real,dimension(ilg)         :: afrleaf_redu_nh      !<coeff. for reducing afrleaf after summer solstice in northern hemisphere
 real,dimension(ilg)         :: afrleaf_redu_sh      !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
-real,dimension(ilg,icc)     :: c2n_leaf             !<simulated daily C:N ratio for leaves
-real,dimension(ilg,icc)     :: c2n_stem             !<simulated daily C:N ratio for stem
-real,dimension(ilg,icc)     :: c2n_root             !<simulated daily C:N ratio for roots
+real,dimension(ilg,icc)     :: c2nveg_l             !<simulated daily C:N ratio for leaves
+real,dimension(ilg,icc)     :: c2nveg_s             !<simulated daily C:N ratio for stem
+real,dimension(ilg,icc)     :: c2nveg_r             !<simulated daily C:N ratio for roots
 real,dimension(ilg,icc)     :: leafns2s             !<carbon flux from non-structural to structural leaf pool (\f$kg C/m^2.day\f$)
 real,dimension(ilg,icc)     :: stemns2s             !<carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
 real,dimension(ilg,icc)     :: rootns2s             !<carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
@@ -254,16 +254,22 @@ do 120 j= 1,icc
 
        !resorped N from leaves to be allocated to stem and roots in proportion to their existing pool sizes
        temp = nstemmass(i,j) + nrootmass(i,j)
-       if (temp.gt.0.0 .and. ngleafmas_resorped.gt.0.0 ) then
-          nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass(i,j)/temp
-          nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
-          temp = 0.0
-       elseif (temp.eq.0.0 .and. ngleafmas_resorped.gt.0.0) then
-          ! since stem and root N pools are zero we can't proportionally allocate N
-          ! split resorped N based on predetermined ratios
-          nresorpedveg_s(i,j) = ngleafmas_resorped*0.75
-          nresorpedveg_r(i,j) = ngleafmas_resorped*0.25
-       endif
+
+       !for now, we use the following condition to allow resorption only after
+       !summer solstice and avoid it on occasions in the spring season when lfstatus becomes 3.
+       if (ngleafmas_resorped.gt.0.0 .and. ( (radj(i).gt.0. .and. iday.ge.172) .or. &
+                                             (radj(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then
+          if (temp.gt.0.0) then
+             nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass(i,j)/temp
+             nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
+             temp = 0.0
+          elseif (temp.eq.0.0) then
+             ! since stem and root N pools are zero we can't proportionally allocate N
+             ! split resorped N based on predetermined ratios
+             nresorpedveg_s(i,j) = ngleafmas_resorped*0.75
+             nresorpedveg_r(i,j) = ngleafmas_resorped*0.25
+          endif
+        endif
 
      endif ! for { lfstatus(i,j).eq.3  .and. pftkind =... }
 
@@ -289,8 +295,8 @@ do 140 j= 1,icc
         !nre_allocveg_sr2l(i,j)= ( re_alloc_sr2l(i,j)/c2nl_min(j) )
         !nre_allocveg_sr2l(i,j)= ( gleafmas(i,j)/c2nl_min(j) ) - ngleafmas(i,j)
         ! instead of using c2nl_min use current c2n ratio for leaves
-        if (c2n_leaf(i,j).ne.0.0) then
-           nre_allocveg_sr2l(i,j)= re_alloc_sr2l(i,j)/c2n_leaf(i,j)
+        if (c2nveg_l(i,j).ne.0.0) then
+           nre_allocveg_sr2l(i,j)= re_alloc_sr2l(i,j)/c2nveg_l(i,j)
         else
            nre_allocveg_sr2l(i,j)= 0.0
         endif

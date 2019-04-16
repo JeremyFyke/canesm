@@ -80,6 +80,8 @@
      +      nrootns2sveggat, nlitr_lgat, nlitrveg_lgat,
      +      nlitr_sgat, nlitrveg_sgat, nlitr_rgat, nlitrveg_rgat,
      +      gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,
+     +      c2n_lgat, c2nveg_lgat, c2n_sgat, c2nveg_sgat,
+     +      c2n_rgat, c2nveg_rgat, c2n_wpgat, c2nveg_wpgat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -155,7 +157,9 @@ c
      +      nleafns2svegrow, nstemns2srow, nstemns2svegrow,
      +      nrootns2srow, nrootns2svegrow, nlitr_lrow, nlitrveg_lrow,
      +      nlitr_srow, nlitrveg_srow, nlitr_rrow, nlitrveg_rrow,
-     +      gl2bl_grass_nflux_gavgrow, gl2bl_grass_nfluxrow)
+     +      gl2bl_grass_nflux_gavgrow, gl2bl_grass_nfluxrow,
+     +      c2n_lrow, c2nveg_lrow, c2n_srow, c2nveg_srow,
+     +      c2n_rrow, c2nveg_rrow, c2n_wprow, c2nveg_wprow)
 
 
 c     Jan 14 2019    Bring in N cycle vars
@@ -464,6 +468,10 @@ c--- Nitrogen related variables
      +     nlitr_sgat(ilg), nlitrveg_sgat(ilg,icc),
      +     nlitr_rgat(ilg), nlitrveg_rgat(ilg,icc),
      +     gl2bl_grass_nflux_gavggat(ilg),gl2bl_grass_nfluxgat(ilg,icc),
+     +     c2n_lgat(ilg), c2nveg_lgat(ilg,icc),
+     +     c2n_sgat(ilg), c2nveg_sgat(ilg,icc),
+     +     c2n_rgat(ilg), c2nveg_rgat(ilg,icc),
+     +     c2n_wpgat(ilg), c2nveg_wpgat(ilg,icc),
      +     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      +     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      +     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
@@ -510,8 +518,11 @@ c--- Nitrogen related variables
      +     nlitr_srow(nlat,nmos), nlitrveg_srow(nlat,nmos,icc),
      +     nlitr_rrow(nlat,nmos), nlitrveg_rrow(nlat,nmos,icc),
      +     gl2bl_grass_nflux_gavgrow(nlat,nmos),
-     +     gl2bl_grass_nfluxrow(nlat,nmos,icc)
-
+     +     gl2bl_grass_nfluxrow(nlat,nmos,icc),
+     +     c2n_lrow(nlat,nmos), c2nveg_lrow(nlat,nmos,icc),
+     +     c2n_srow(nlat,nmos), c2nveg_srow(nlat,nmos,icc),
+     +     c2n_rrow(nlat,nmos), c2nveg_rrow(nlat,nmos,icc),
+     +     c2n_wprow(nlat,nmos), c2nveg_wprow(nlat,nmos,icc)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -593,6 +604,10 @@ c----------------------------------------------------------------------
           nlitr_rgat(k)     = nlitr_rrow(ilmos(k),jlmos(k))
           gl2bl_grass_nflux_gavggat(k)=
      +               gl2bl_grass_nflux_gavgrow(ilmos(k),jlmos(k))
+          c2n_lgat(k)       = c2n_lrow(ilmos(k),jlmos(k))
+          c2n_sgat(k)       = c2n_srow(ilmos(k),jlmos(k))
+          c2n_rgat(k)       = c2n_rrow(ilmos(k),jlmos(k))
+          c2n_wpgat(k)      = c2n_wprow(ilmos(k),jlmos(k))
 
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
@@ -737,6 +752,10 @@ c
           nlitrveg_rgat(k,l)  = nlitrveg_rrow(ilmos(k),jlmos(k),l)
           gl2bl_grass_nfluxgat(k,l)=
      1                         gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)
+          c2nveg_lgat(k,l)    = c2nveg_lrow(ilmos(k),jlmos(k),l)
+          c2nveg_sgat(k,l)    = c2nveg_srow(ilmos(k),jlmos(k),l)
+          c2nveg_rgat(k,l)    = c2nveg_rrow(ilmos(k),jlmos(k),l)
+          c2nveg_wpgat(k,l)   = c2nveg_wprow(ilmos(k),jlmos(k),l)
 
 c         fire emission variables
           emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)
