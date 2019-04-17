@@ -157,11 +157,6 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp
 save x mc_${runid_out}_${date_out}_nemors
 release x
 
-# Access and save file with list of sites
-env DATAPATH_DB=$DATAPATH_DB1 access x ${cf_sites_file}
-save x ${cf_sites_file}
-release x
-
 # Access PHYS_PARM file
 if [ $use_local_phys_parm -eq 0 ] ; then
   env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
