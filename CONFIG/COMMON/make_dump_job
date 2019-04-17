@@ -226,8 +226,13 @@ cat >> $jobdefs << end_jobdefs
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
 
+  # Archive shortterm switch
   shortermdir_hist=$shortermdir_hist
   shortermdir_diag=$shortermdir_diag
+  shortermdir_tser=$shortermdir_tser
+
+  # Archive checksum switch
+  hpcarchive_checksum=$hpcarchive_checksum
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   canesm_dump_hist_suffix_list="${canesm_dump_hist_suffix_list}"
