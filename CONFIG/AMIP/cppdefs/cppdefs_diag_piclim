@@ -16,7 +16,7 @@ cpp1   ---- forcing calculations as well if "radforce" defined.
 #define rad_flux_profs
 
 cpp1   ---- Set the calculation and saving of radiative forcing fields
-#undef radforce
+#define radforce
 
 cpp1   ---- If radiative forcing being computed the flux profiles are needed.
 #if defined radforce
@@ -24,7 +24,7 @@ cpp1   ---- If radiative forcing being computed the flux profiles are needed.
 #endif
 
 cpp1   ---- Set the use of COSP
-#undef use_cosp
+#define use_cosp
 
 cpp1   ---- Set the saving of results for aerosol optical calculations.
 #define aodpth
@@ -71,3 +71,11 @@ cpp1   ---- Saving of select arrays
 #undef x08
 #undef x09
 
+cpp1   ---- Set the use of high frequency output at fixed sites
+#undef cf_sites
+
+cpp1   ---- If site data is being saved flux profiles and xtrals are needed.
+#if defined cf_sites
+#define rad_flux_profs
+#define xtrals
+#endif
