@@ -2310,7 +2310,6 @@ if (Ncycle_on) then
 endif
 
 
-
 !if (iday.eq.365) then
 ! write(*,*)'in ctem, after n_processes:', iyear, ndeposit(:)
 !endif

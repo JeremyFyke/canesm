@@ -630,21 +630,21 @@ do 180 j= 1, icc
                                                                                 .and. ngleafmas(i,j).gt.0.0) then
         !if it is fall for dcd species, L netchange (i.e., nntchveg_l) represents resorption and we cannot
         !take it out of NS pool alone. It needs to come out of both S and NS nitrogen pools.
-        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) + real(spinfast)*( nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j)) - nleafns2sveg(i,j))
-        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + real(spinfast)*( nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))  + nleafns2sveg(i,j))
+        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
 
      !B) preventing -ve ngleafmas_ns(i,j) when nntchveg_l(i,j) & nleafns2sveg(i,j) are both +ve
      !   and nntchveg_l(i,j) .lt. nleafns2sveg(i,j)
      elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j)) then
 
         nleafns2sveg(i,j)= nntchveg_l(i,j)
-        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) + real(spinfast)*(nntchveg_l(i,j)- nleafns2sveg(i,j))
-        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + real(spinfast)*(nleafns2sveg(i,j))
+        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)
+        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j)
      !C) normal situation
      else
 
-        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) + real(spinfast)*(nntchveg_l(i,j) - nleafns2sveg(i,j))
-        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + real(spinfast)*nleafns2sveg(i,j)
+        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)
+        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j)
 
      endif
 
@@ -665,14 +665,14 @@ do 180 j= 1, icc
       !updating for brown leaf (for grasses) and leaf litter for other pfts
       if (ngleafmas(i,j).ne.0.0) then
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-               ngleafmas_s(i,j) = ngleafmas_s(i,j) - real(spinfast)*(gl2bl_grass_nflux(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j)))
-               ngleafmas_ns(i,j)= ngleafmas_ns(i,j)- real(spinfast)*(gl2bl_grass_nflux(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j)))
-               nbleafmas(i,j)   = nbleafmas(i,j)   + real(spinfast)*(gl2bl_grass_nflux(i,j) - nlitrveg_l(i,j))
+               ngleafmas_ns(i,j)= ngleafmas_ns(i,j)- gl2bl_grass_nflux(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+               ngleafmas_s(i,j) = ngleafmas_s(i,j) - gl2bl_grass_nflux(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+               nbleafmas(i,j)   = nbleafmas(i,j)   + gl2bl_grass_nflux(i,j) - nlitrveg_l(i,j)
 
          else !trees and crops
-               ngleafmas_s(i,j) = ngleafmas_s(i,j) - real(spinfast)*(nlitrveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j)))
-               ngleafmas_ns(i,j)= ngleafmas_ns(i,j)- real(spinfast)*(nlitrveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j)))
-               nbleafmas(i,j)  = 0.0
+               ngleafmas_ns(i,j)= ngleafmas_ns(i,j)- nlitrveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+               ngleafmas_s(i,j) = ngleafmas_s(i,j) - nlitrveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+               nbleafmas(i,j)   = 0.0
          endif
       endif
 
@@ -702,8 +702,8 @@ do 180 j= 1, icc
           (nstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0 &
           .and. nstemmass(i,j).gt.0.0)  then
 
-          nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(spinfast)*( nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)) - nstemns2sveg(i,j))
-          nstemmass_s(i,j) = nstemmass_s(i,j)  + real(spinfast)*( nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))  + nstemns2sveg(i,j))
+          nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+          nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
 
 
       !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
@@ -711,18 +711,18 @@ do 180 j= 1, icc
       elseif (nntchveg_s(i,j).gt.0.0 .and. nntchveg_s(i,j).lt.nstemns2sveg(i,j)) then
 
          nstemns2sveg(i,j)= nntchveg_s(i,j)
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(spinfast)*(nntchveg_s(i,j)- nstemns2sveg(i,j))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(spinfast)*nstemns2sveg(i,j)
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)
+         nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j)
 
       !C) normal situation
       else
 
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(spinfast)*(nntchveg_s(i,j) - nstemns2sveg(i,j))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(spinfast)*nstemns2sveg(i,j)
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)
+         nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j)
 
       endif
 
-      nstemmass_s(i,j) = nstemmass_s(i,j)  - real(spinfast)*nlitrveg_s(i,j)
+      nstemmass_s(i,j) = nstemmass_s(i,j)  - nlitrveg_s(i,j)
       nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
       ! check for pool sizes here and crash if -ve
@@ -749,27 +749,27 @@ do 180 j= 1, icc
           (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0 &
           .and. nrootmass(i,j).gt.0.0) then
 
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(spinfast)*( nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)) - nrootns2sveg(i,j))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  + real(spinfast)*( nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))  + nrootns2sveg(i,j))
+         nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+         nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
 
       !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
       !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
       elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
 
         nrootns2sveg(i,j)= nntchveg_r(i,j)
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(spinfast)*( nntchveg_r(i,j) - nrootns2sveg(i,j))
-        nrootmass_s(i,j) = nrootmass_s(i,j)  + real(spinfast)*nrootns2sveg(i,j)
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)
+        nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j)
 
       !C) normal situation
       else
 
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(spinfast)*(nntchveg_r(i,j) - nrootns2sveg(i,j))
-        nrootmass_s(i,j) = nrootmass_s(i,j)  + real(spinfast)*nrootns2sveg(i,j)
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)
+        nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j)
 
-     endif
+      endif
 
 
-     nrootmass_s(i,j) = nrootmass_s(i,j)  - real(spinfast)*nlitrveg_r(i,j)
+     nrootmass_s(i,j) = nrootmass_s(i,j)  - nlitrveg_r(i,j)
      nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
 
      ! check for pool sizes here and crash if -ve
@@ -794,7 +794,7 @@ do 180 j= 1, icc
 do 240 j= 1, iccp1
    do 250 i = il1, il2
       if (j.le.icc) then
-        nlitrmass(i,j) = nlitrmass(i,j) + real(spinfast)*(nlitrveg_l(i,j) + nlitrveg_s(i,j) + nlitrveg_r(i,j))
+        nlitrmass(i,j) = nlitrmass(i,j) + nlitrveg_l(i,j) + nlitrveg_s(i,j) + nlitrveg_r(i,j)
       else
         nlitrmass(i,j) = 0.0 !nlitrmass(i,j)
       endif
@@ -802,16 +802,6 @@ do 240 j= 1, iccp1
 240 continue
 
 !--- calculate grid-averaged values
-
-!gl2bl_grass_nflux_gavg(:)=0.0
-! nlitr_l(:)  = 0.0
-! nlitr_s(:)  = 0.0
-! nlitr_r(:)  = 0.0
-! nalloc_l(:) = 0.0
-! nalloc_s(:) = 0.0
-! nalloc_r(:) = 0.0
-
-
 
 do 260 i = il1, il2
       barefrac(i)   = 1.0
@@ -968,6 +958,5 @@ if (spinfast.eq.1) then
 
 
 endif
-
 
 end

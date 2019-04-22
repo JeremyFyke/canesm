@@ -3429,6 +3429,7 @@ contains
                     ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
                     ! and uses daily accumulated values of variables simulated by CLASS.
 
+
                     call ctem ( fcancmxgat,    fsnowacc_t,  sandgat,     claygat,        &
                         &       1,nml,         iday,        iyear,       radjgat,        &
                         &       tcanoaccgat_t, tcansacc_t,  tbarcacc_t,  tbarcsacc_t,    &
@@ -3528,6 +3529,7 @@ contains
                         &       gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,c2n_lgat,&
                         &       c2nveg_lgat, c2n_sgat, c2nveg_sgat, c2n_rgat,c2nveg_rgat,&
                         &       c2n_wpgat, c2nveg_wpgat)
+
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3807,7 +3809,7 @@ contains
                 &       nrootmassgat_s,     nlitrmassgat,   soilnmasgat,        &
                 &       ndemand_wpgat,      ndemandveg_wpgat, nuptake_p_nh4gat, &
                 &       nuptakeveg_p_nh4gat,nuptake_p_no3gat,                   &
-                &       nuptakeveg_p_nh4gat,nuptake_a_actl_nh4gat,              &
+                &       nuptakeveg_p_no3gat,nuptake_a_actl_nh4gat,              &
                 &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,        &
                 &       nuptakeveg_a_actl_no3gat, nalloc_lgat, nallocveg_lgat,  &
                 &       nalloc_sgat,        nallocveg_sgat, nalloc_rgat,        &

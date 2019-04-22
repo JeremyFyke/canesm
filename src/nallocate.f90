@@ -210,6 +210,7 @@ do 120 j= 1,icc
         temp= 0.0
      endif
      !
+
 !--- 2) NO NITROGEN ALLOCATION TO LEAVES DURING LEAF FALL
      !
      !no allocation to leaves during fall season for dcd trees and therefore adjusting nallocveg_s and nallocveg_r.
@@ -302,8 +303,8 @@ do 140 j= 1,icc
         endif
 
         !for dcd trees
-        if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
-            (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+        if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0) then! .and. &
+            !(pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
            nstemns2t= nstemmass_ns(i,j)/nstemmass(i,j)
            nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
@@ -316,19 +317,32 @@ do 140 j= 1,icc
                  temp = 0.0
                endif
 
-              if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)))then
-                 nre_allocveg_s2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j)))*nstemmass(i,j),0.0)*ns_s2sr
-                 nre_allocveg_r2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j)))*nrootmass(i,j),0.0)*ns_r2sr
-              elseif(nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
-                 nre_allocveg_s2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_s(sort(j)))*nstemmass(i,j),0.0)
+              if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
+                                        nre_allocveg_sr2l(i,j)*ns_s2sr .le. nstemmass_ns(i,j) .and. &
+                                        nre_allocveg_sr2l(i,j)*ns_r2sr .le. nrootmass_ns(i,j))then
+
+                 nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)*ns_s2sr
+                 nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)*ns_r2sr
+
+              elseif(nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j)) .and. &
+                                            nre_allocveg_sr2l(i,j) .le. nstemmass_ns(i,j)) then
+
+                 nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
                  nre_allocveg_r2l(i,j) = 0.0
-              elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j))) then
+
+              elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
+                                                     nre_allocveg_sr2l(i,j) .le. nrootmass_ns(i,j)) then
+
                  nre_allocveg_s2l(i,j) = 0.0
-                 nre_allocveg_r2l(i,j) = max((nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j)))*nrootmass(i,j),0.0)
+                 nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+
               elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
+
                  nre_allocveg_s2l(i,j) = 0.0
                  nre_allocveg_r2l(i,j) = 0.0
+
               endif
+
               nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
            endif
@@ -340,7 +354,7 @@ do 140 j= 1,icc
           if (nrootns2t .ne. 1.0) then ! if it's not all non-structural
            if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
               nre_allocveg_s2l(i,j) = 0.0
-              nre_allocveg_r2l(i,j) = max(nre_allocveg_sr2l(i,j)-min_ns2t_r(sort(j))*nrootmass(i,j),0.0)
+              nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
            else
               nre_allocveg_s2l(i,j) = 0.0
               nre_allocveg_r2l(i,j) = 0.0
