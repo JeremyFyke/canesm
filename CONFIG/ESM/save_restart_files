@@ -42,11 +42,21 @@ echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
-date_in_a=5549_m12		# Restart date in the parent run for AGCM
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+if [ "$model_variant" == "p1" ]; then
+  runid_in_a=canesm-5.0.rc3	# Parent runid to be used as AGCM restart
+  date_in_a=5000_m12		# Restart date in the parent run for AGCM
 
-runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler/NEMO restart
-date_in_c=5549_m12		# Restart date in the parent run for Coupler/NEMO
+  runid_in_c=canesm-5.0.rc3	# Parent runid to be used as Coupler/NEMO restart
+  date_in_c=5000_m12		# Restart date in the parent run for Coupler/NEMO
+else
+  runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
+  date_in_a=5549_m12		# Restart date in the parent run for AGCM
+
+  runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler/NEMO restart
+  date_in_c=5549_m12		# Restart date in the parent run for Coupler/NEMO
+fi
+#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # optional local database to access files from another run on the same machine:
 # edit user name of the input runid.
@@ -140,13 +150,13 @@ env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
 # adjust time step
 rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
 if [ "$model_variant" == "p1" ]; then
-    save y mc_${runid_out}_${date_out}_rs_nmf
-    release x y
+  save y mc_${runid_out}_${date_out}_rs_nmf
+  release x y
 else
-    # fix FARE(1)
-    fix_fare_in_rs y z # fix FARE
-    save z mc_${runid_out}_${date_out}_rs_nmf
-    release x y z
+  # fix FARE(1)
+  fix_fare_in_rs y z # fix FARE
+  save z mc_${runid_out}_${date_out}_rs_nmf
+  release x y z
 fi
 
 # Access and save CTEM restart
@@ -172,7 +182,7 @@ if [ -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
   echo "*** Use PHYS_PARM from the parent run! ***"
 else
   echo "*** Use PHYS_PARM from the local run directory! ***"
-  cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+  cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
 fi
 
 # Compare PHYS_PARM parameters
@@ -189,7 +199,7 @@ if [ -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
   echo "*** Use INLINE_DIAG_NL from the parent run! ***"
 else
   echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
-  cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
+  cp -f $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
 fi
 
 # Compare INLINE_DIAG_NL parameters
