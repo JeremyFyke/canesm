@@ -167,7 +167,7 @@ do 100 i = il1, il2
 !    do 140 i = il1, il2
 !
 !        if (ntchlveg(i,j).gt.0.0) then
-!           ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)/c2n_lmin(sort(j))   !in (kg N/m^2 day)
+!           ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
 !        endif
 !        if (ntchsveg(i,j).gt.0.0) then ! .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
 !           ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)/c2n_smin(sort(j))   !in (kg N/m^2 day)
@@ -196,20 +196,20 @@ do 150 j= 1,icc
 
        if (gleafmas(i,j).gt.0.0 .and. lfstatus(i,j).ne.3 .and. lfstatus(i,j).ne.4) then
           !---NO demand for leaves in fall and dormant phenology modes
-          ndemandveg_l(i,j)= gleafmas(i,j)/c2n_lmin(sort(j))   !in (kg N/m^2)
-          ndemandveg_l(i,j)= max(0.0,ndemandveg_l(i,j) - ngleafmas(i,j)*1.E-3) !ngleafmas converted to kg N/m2
+          ndemandveg_l(i,j)= gleafmas(i,j)*1000./c2n_lmin(sort(j))   !in (g N/m^2)
+          ndemandveg_l(i,j)= max(0.0,ndemandveg_l(i,j) - ngleafmas(i,j))
        endif
        if (stemmass(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
           !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
-          ndemandveg_s(i,j)= stemmass(i,j)/c2n_smin(sort(j))   !in (kg N/m^2)
-          ndemandveg_s(i,j)= max(0.0,ndemandveg_s(i,j) - nstemmass(i,j)*1.E-3) !nstemmass converted to kg N/m2
+          ndemandveg_s(i,j)= stemmass(i,j)*1000./c2n_smin(sort(j))   !in (g N/m^2)
+          ndemandveg_s(i,j)= max(0.0,ndemandveg_s(i,j) - nstemmass(i,j))
        endif
        if (rootmass(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
           !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
-          ndemandveg_r(i,j)= rootmass(i,j)/c2n_rmin(sort(j))   !in (kg N/m^2)
-          ndemandveg_r(i,j)= max(0.0,ndemandveg_r(i,j) - nrootmass(i,j)*1.E-3) !nrootmass converted to kg N/m2
+          ndemandveg_r(i,j)= rootmass(i,j)*1000./c2n_rmin(sort(j))   !in (g N/m^2)
+          ndemandveg_r(i,j)= max(0.0,ndemandveg_r(i,j) - nrootmass(i,j))
        endif
-       ndemandveg_wp(i,j)= 1000.*(ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j))  !in (g N/m^2)
+       ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j) !in (g N/m^2)
 
 160 continue
 150 continue

@@ -284,6 +284,7 @@ real,dimension(ilg,icc)   :: ly_nrootmassmax   !<last year maximum of the N root
 real   :: ns2t_nleaf_ratio  !<ratio of non-structural to total N leaf pools for individual PFTs
 real   :: ns2t_nstem_ratio  !<ratio of non-structural to total N stem pools for individual PFTs
 real   :: ns2t_nroot_ratio  !<ratio of non-structural to total N root pools for individual PFTs
+real,parameter :: initial_c2n= 1.E10
 
 !***************************************************************************************************************
 temp = 0.0
@@ -368,33 +369,46 @@ do 80 i= il1, il2
       ndep_amm(i,j) = 0.0
       ndep_nit(i,j) = 0.0
      if (j.le.icc) then
+       pftkind = pftlist(j)
        nleafns2sveg(i,j)= 0.0
        nstemns2sveg(i,j)= 0.0
        nrootns2sveg(i,j)= 0.0
        nntchveg_l(i,j)  = 0.0
        nntchveg_s(i,j)  = 0.0
        nntchveg_r(i,j)  = 0.0
+       c2nveg_l(i,j)    = 0.0
+       c2nveg_s(i,j)    = 0.0
+       c2nveg_r(i,j)    = 0.0
+       c2nveg_wp(i,j)   = 0.0
        ly_ngleafmasmax(i,j) = 0.0
        ly_nstemmassmax(i,j) = 0.0
        ly_nrootmassmax(i,j) = 0.0
 
        ! if c2n ratios are zero, as may be the case when initializing the model
        ! the very first time, set them to a large number
-       if (ngleafmas(i,j).ne.0.0) then
-          c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
-       else
-          c2nveg_l(i,j)= 1.E10
-       endif
-       if (nstemmass(i,j).ne.0.0) then
-          c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
-       else
-          c2nveg_s(i,j)= 1.E10
-       endif
-       if (nrootmass(i,j).ne.0.0) then
-          c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
-       else
-          c2nveg_r(i,j)= 1.E10
-       endif
+       if (fcancmx(i,j).gt.0.0) then
+         if (gleafmas(i,j).gt.0.0) then !to avoid large C:N for L during fall
+            if (ngleafmas(i,j).ne.0.0) then
+               c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
+            else
+               c2nveg_l(i,j)= initial_c2n
+            endif
+         endif
+         if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then
+            if (nstemmass(i,j).ne.0.0) then
+               c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
+            else
+               c2nveg_s(i,j)= initial_c2n
+            endif
+         endif
+         if (nrootmass(i,j).ne.0.0) then
+            c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
+         else
+            c2nveg_r(i,j)= initial_c2n
+         endif
+       endif ! for fcancmx
+
+         c2nveg_wp(i,j)= c2nveg_l(i,j) + c2nveg_s(i,j) + c2nveg_r(i,j)
 
      endif ! (j.le.icc)
 
@@ -900,14 +914,35 @@ do 260 i = il1, il2
 
 260  continue
 
-!---calculated C:N ratios
+!---calculate C:N ratios
 
 do 280 j = 1, icc
    do 290 i = il1, il2
+      pftkind = pftlist(j)
 
-      if (ngleafmas(i,j).ne.0.0) c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
-      if (nstemmass(i,j).ne.0.0) c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
-      if (nrootmass(i,j).ne.0.0) c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
+      if (ngleafmas(i,j).ne.0.0 .and. c2nveg_l(i,j).ne.initial_c2n) then
+         c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
+      endif
+      if (nstemmass(i,j).ne.0.0 .and. c2nveg_s(i,j).ne.initial_c2n) then
+         c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
+      endif
+      if (nrootmass(i,j).ne.0.0 .and. c2nveg_r(i,j).ne.initial_c2n) then
+         c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
+      endif
+
+if (c2nveg_l(i,j).eq.initial_c2n) then
+    c2nveg_l(i,j)=0.0
+endif
+if (c2nveg_s(i,j).eq.initial_c2n) then
+    c2nveg_s(i,j)=0.0
+endif
+if (c2nveg_r(i,j).eq.initial_c2n) then
+    c2nveg_r(i,j)=0.0
+endif
+
+
+      !c2nveg_wp(i,j)=(gleafmas(i,j)+bleafmass(i,j)+stemmass(i,j)+rootmass(i,j))*1000./ &
+      !               (ngleafmas(i,j)+nbleafmass(i,j)+nstemmass(i,j)+nrootmass(i,j))
 
       if (c2nveg_l(i,j).lt.0.0) then
          write(*,*)'c2nveg_l lt zero for i= ',i,' and pft= ',j
@@ -923,16 +958,32 @@ do 280 j = 1, icc
          call xit ('nprocesses',-502)
       endif
 
-      c2nveg_wp(i,j) = c2nveg_l(i,j) + c2nveg_s(i,j) + c2nveg_r(i,j)
+!if((iday.eq.1 .or. iday.eq.365).and.(c2nveg_l(i,j).eq.initial_c2n .or. c2nveg_s(i,j).eq.initial_c2n .or. c2nveg_r(i,j).eq.initial_c2n))then
+write(*,*)'------------------------- j= ',j
+write(*,*)'c2nveg_l(i,j)= ',c2nveg_l(i,j)
+write(*,*)'c2nveg_s(i,j)= ',c2nveg_s(i,j)
+write(*,*)'c2nveg_r(i,j)= ',c2nveg_r(i,j)
+!endif
 
-      !gavg. C:N ratios
-      c2n_l(i)   = c2n_l(i)   + c2nveg_l(i,j) *fcancmx(i,j)
-      c2n_s(i)   = c2n_s(i)   + c2nveg_s(i,j) *fcancmx(i,j)
-      c2n_r(i)   = c2n_r(i)   + c2nveg_r(i,j) *fcancmx(i,j)
-      c2n_wp(i)  = c2n_wp(i)  + c2nveg_wp(i,j)*fcancmx(i,j)
+
+      !if (c2nveg_l(i,j).ne.initial_c2n .and. c2nveg_s(i,j).ne.initial_c2n .and. c2nveg_r(i,j).ne.initial_c2n) then
+
+         c2nveg_wp(i,j) = c2nveg_l(i,j) + c2nveg_s(i,j) + c2nveg_r(i,j)
+
+         !gavg. C:N ratios
+         c2n_l(i)   = c2n_l(i)   + c2nveg_l(i,j) *fcancmx(i,j)
+         c2n_s(i)   = c2n_s(i)   + c2nveg_s(i,j) *fcancmx(i,j)
+         c2n_r(i)   = c2n_r(i)   + c2nveg_r(i,j) *fcancmx(i,j)
+         c2n_wp(i)  = c2n_wp(i)  + c2nveg_wp(i,j)*fcancmx(i,j)
+
+      !endif
 
 290 continue
 280 continue
+
+
+!write(*,*)'c2n_wp(1)= ',c2n_wp(1)
+
 
 !< At this stage we have all required N fluxes and updated sizes of all pools. Now we call the balnit subroutine to make sure
 !< that N in leaves, stem, root, litter, soil organic nitrogen, ammonium, and nitrate pools balances within a certain tolerance.

@@ -91,9 +91,9 @@
      &                    ngleafmas_s,       nbleafmas,         nstemmass,            &
      &                    nstemmass_ns,      nstemmass_s,       nrootmass,            &
      &                    nrootmass_ns,      nrootmass_s,       nlitrmass,            &
-     &                    soilnmas,          ndemand_wp,        ndemandveg_wp,        &
-     &                    nuptake_p_nh4,     nuptakeveg_p_nh4,  nuptake_p_no3,        &
-     &                    nuptakeveg_p_no3,  nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,&
+     &                    soilnmas,          ndemandveg_wp,     nuptake_p_nh4,        &
+     &                    nuptakeveg_p_nh4,  nuptake_p_no3,     nuptakeveg_p_no3,     &
+     &                    nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,                   &
      &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3, nalloc_l,         &
      &                    nallocveg_l,       nalloc_s,          nallocveg_s,          &
      &                    nalloc_r,          nallocveg_r,       nresorped_s,          &
@@ -496,7 +496,6 @@ real,dimension(ilg,iccp1), intent(out)  :: appl_fert              !<daily applie
 real,dimension(ilg,iccp1), intent(out)  :: ndep_amm               !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,iccp1), intent(out)  :: ndep_nit               !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,icc), intent(out)    :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg), intent(out)        :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)    :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg), intent(out)        :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)    :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -727,11 +726,14 @@ real ns2t_l_ratio          !< ratio of non-structural to total C leaf pools
 real ns2t_s_ratio          !< ratio of non-structural to total C stem pools
 real ns2t_r_ratio          !< ratio of non-structural to total C root pools
 real deficit
-real daylngth(ilg)           !< day length as a function of latitude
-real lygleafmasmax(ilg,icc)  !< last year maximum of the gleafmas
-real lystemmassmax(ilg,icc)  !< last year maximum of the stemmass
-real lyrootmassmax(ilg,icc)  !< last year maximum of the rootmass
+real daylngth(ilg)         !< day length as a function of latitude
+real lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
+real lystemmassmax(ilg,icc)!< last year maximum of the stemmass
+real lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc)  !<temp vars to find previous year C pool max
+real ndemand_wp(ilg)       !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+
+
 
 !write(*,*)'iday =',iday,'-----------------------'
 

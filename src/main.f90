@@ -1089,7 +1089,6 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
-        real, pointer, dimension(:,:)   :: ndemand_wprow
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
@@ -1364,7 +1363,6 @@ contains
         real, pointer, dimension(:,:) :: ndep_ammgat
         real, pointer, dimension(:,:) :: ndep_nitgat
         real, pointer, dimension(:,:) :: ndemandveg_wpgat
-        real, pointer, dimension(:)   :: ndemand_wpgat
         real, pointer, dimension(:,:) :: nuptakeveg_p_nh4gat
         real, pointer, dimension(:)   :: nuptake_p_nh4gat
         real, pointer, dimension(:,:) :: nuptakeveg_p_no3gat
@@ -2369,7 +2367,6 @@ contains
         appl_fertrow        => vrot%appl_fert
         ndep_ammrow         => vrot%ndep_amm
         ndep_nitrow         => vrot%ndep_nit
-        ndemand_wprow       => vrot%ndemand_wp
         ndemandveg_wprow    => vrot%ndemandveg_wp
         nuptake_p_nh4row    => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row => vrot%nuptakeveg_p_nh4
@@ -2700,7 +2697,6 @@ contains
         appl_fertgat        => vgat%appl_fert
         ndep_ammgat         => vgat%ndep_amm
         ndep_nitgat         => vgat%ndep_nit
-        ndemand_wpgat       => vgat%ndemand_wp
         ndemandveg_wpgat    => vgat%ndemandveg_wp
         nuptake_p_nh4gat    => vgat%nuptake_p_nh4
         nuptakeveg_p_nh4gat => vgat%nuptakeveg_p_nh4
@@ -3178,7 +3174,7 @@ contains
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
-                    nrootmassgat_s, nlitrmassgat, soilnmasgat, ndemand_wpgat,&
+                    nrootmassgat_s, nlitrmassgat, soilnmasgat,               &
                     ndemandveg_wpgat,  nuptake_p_nh4gat, nuptakeveg_p_nh4gat,&
                     nuptake_p_no3gat, nuptakeveg_p_no3gat,                   &
                     nuptake_a_actl_nh4gat, nuptakeveg_a_actl_nh4gat,         &
@@ -3257,7 +3253,7 @@ contains
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
-                    nlitrmassrow, soilnmasrow, ndemand_wprow,                &
+                    nlitrmassrow, soilnmasrow,                               &
                     ndemandveg_wprow, nuptake_p_nh4row, nuptakeveg_p_nh4row, &
                     nuptake_p_no3row, nuptakeveg_p_no3row,                   &
                     nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,         &
@@ -3514,7 +3510,7 @@ contains
                         &       ngleafmasgat_s,   nbleafmasgat,       nstemmassgat,      &
                         &       nstemmassgat_ns,  nstemmassgat_s,     nrootmassgat,      &
                         &       nrootmassgat_ns,  nrootmassgat_s,     nlitrmassgat,      &
-                        &       soilnmasgat,      ndemand_wpgat,      ndemandveg_wpgat,  &
+                        &       soilnmasgat,      ndemandveg_wpgat,                      &
                         &       nuptake_p_nh4gat, nuptakeveg_p_nh4gat,nuptake_p_no3gat,  &
                         &       nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,              &
                         &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,         &
@@ -3720,7 +3716,7 @@ contains
                 &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
-                &       soilnmasrow,       ndemand_wprow,    ndemandveg_wprow, &
+                &       soilnmasrow,       ndemandveg_wprow,                   &
                 &       nuptake_p_nh4row,  nuptakeveg_p_nh4row,                &
                 &       nuptake_p_no3row,  nuptakeveg_p_no3row,                &
                 &       nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,       &
@@ -3807,7 +3803,7 @@ contains
                 &       nbleafmasgat,       nstemmassgat,   nstemmassgat_ns,    &
                 &       nstemmassgat_s,     nrootmassgat,   nrootmassgat_ns,    &
                 &       nrootmassgat_s,     nlitrmassgat,   soilnmasgat,        &
-                &       ndemand_wpgat,      ndemandveg_wpgat, nuptake_p_nh4gat, &
+                &       ndemandveg_wpgat,   nuptake_p_nh4gat,                   &
                 &       nuptakeveg_p_nh4gat,nuptake_p_no3gat,                   &
                 &       nuptakeveg_p_no3gat,nuptake_a_actl_nh4gat,              &
                 &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,        &

@@ -65,7 +65,7 @@
      +      nbleafmasgat, nstemmassgat, nstemmassgat_ns,
      +      nstemmassgat_s, nrootmassgat, nrootmassgat_ns,
      +      nrootmassgat_s, nlitrmassgat, soilnmasgat,
-     +      ndemand_wpgat, ndemandveg_wpgat, nuptake_p_nh4gat,
+     +      ndemandveg_wpgat, nuptake_p_nh4gat,
      +      nuptakeveg_p_nh4gat, nuptake_p_no3gat,
      +      nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,
      +      nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,
@@ -145,7 +145,7 @@ c
      +      ngleafmasrow, ngleafmasnsrow, ngleafmassrow,
      +      nbleafmasrow, nstemmassrow,   nstemmassnsrow, nstemmasssrow,
      +      nrootmassrow, nrootmassnsrow, nrootmasssrow,  nlitrmassrow,
-     +      soilnmasrow, ndemand_wprow, ndemandveg_wprow,
+     +      soilnmasrow, ndemandveg_wprow,
      +      nuptake_p_nh4row, nuptakeveg_p_nh4row, nuptake_p_no3row,
      +      nuptakeveg_p_no3row, nuptake_a_actl_nh4row,
      +      nuptakeveg_a_actl_nh4row, nuptake_a_actl_no3row,
@@ -447,7 +447,7 @@ c--- Nitrogen related variables
      +     nstemmassgat_ns(ilg,icc),nstemmassgat_s(ilg,icc),
      +     nrootmassgat(ilg,icc),   nrootmassgat_ns(ilg,icc),
      +     nrootmassgat_s(ilg,icc), nlitrmassgat(ilg,iccp1),
-     +     soilnmasgat(ilg,iccp1), ndemand_wpgat(ilg),
+     +     soilnmasgat(ilg,iccp1),
      +     ndemandveg_wpgat(ilg,icc), nuptake_p_nh4gat(ilg),
      +     nuptakeveg_p_nh4gat(ilg,icc), nuptake_p_no3gat(ilg),
      +     nuptakeveg_p_no3gat(ilg,icc), nuptake_a_actl_nh4gat(ilg),
@@ -495,7 +495,7 @@ c--- Nitrogen related variables
      +     nstemmassnsrow(nlat,nmos,icc),nstemmasssrow(nlat,nmos,icc),
      +     nrootmassrow(nlat,nmos,icc), nrootmassnsrow(nlat,nmos,icc),
      +     nrootmasssrow(nlat,nmos,icc), nlitrmassrow(nlat,nmos,iccp1),
-     +     soilnmasrow(nlat,nmos,iccp1), ndemand_wprow(nlat,nmos),
+     +     soilnmasrow(nlat,nmos,iccp1),
      +     ndemandveg_wprow(nlat,nmos,icc), nuptake_p_nh4row(nlat,nmos),
      +     nuptakeveg_p_nh4row(nlat,nmos,icc),
      +     nuptake_p_no3row(nlat,nmos),
@@ -582,7 +582,6 @@ c----------------------------------------------------------------------
           n2_denitgat(k)     = n2_denitrow(ilmos(k),jlmos(k))
           nvolgat(k)         = nvolrow(ilmos(k),jlmos(k))
           nleachgat(k)       = nleachrow(ilmos(k),jlmos(k))
-          ndemand_wpgat(k)   = ndemand_wprow(ilmos(k),jlmos(k))
           nuptake_p_nh4gat(k)= nuptake_p_nh4row(ilmos(k),jlmos(k))
           nuptake_p_no3gat(k)= nuptake_p_no3row(ilmos(k),jlmos(k))
           nuptake_a_actl_nh4gat(k)=

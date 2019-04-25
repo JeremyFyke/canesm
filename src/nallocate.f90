@@ -188,13 +188,13 @@ do 120 j= 1,icc
      if (ndemandveg_wp(i,j).gt.0.0) then
 
         !ndemandveg_l(i,j) is zero in fall and dormant phenology modes and so is nallocveg_l(i,j)
-         nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)*1000./ndemandveg_wp(i,j)
+         nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp(i,j)
 
         if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !Grasses do not have a stem component
-          nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)*1000./ndemandveg_wp(i,j)
+          nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp(i,j)
         endif
 
-        nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)*1000./ndemandveg_wp(i,j)
+        nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp(i,j)
 
      !B) in proportion to their pool sizes:
      else !if demand is zero, the total nitrogen uptake (only passive in this case) will be partitioned into
