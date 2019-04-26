@@ -109,10 +109,8 @@ real,dimension(ilg,iccp1) :: no3_mass_out           !<outgoing nitrate (NO3-) po
 real,dimension(ilg,icc)   :: nrootmass_in           !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: nrootmass_out          !<outgoing root nitrogen mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: finerootfr             !<fraction of fine roots for individual PFTs
-
 real,dimension(ilg,icc)   :: ndemandveg             !<nitrogen demand for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg)       :: ndemand                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
-
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_nh4  !<potential active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -161,6 +159,7 @@ do 100 i = il1, il2
 100 continue
 
 !--- Nitrogen demand for individual PFTs based on current time step's NPP (which we call net change)
+!--- Note: This NPP-based demand should be treated as a flux when outputting in prepareOutputs.f90
 
 ! do 130 j= 1,icc
 !    !pftkind = pftlist(j)
@@ -186,6 +185,7 @@ do 100 i = il1, il2
 ! 130 continue
 
 !--- Nitrogen demand for individual PFTs based on whole plant's carbon pools and minimum C:N ratios
+!--- Note: This Cpools-based demand should be treated as a pool when outputting in prepareOutputs.f90
 
 do 150 j= 1,icc
    pftkind = pftlist(j)
@@ -246,7 +246,7 @@ do 170 j = 1, icc
 do 200 j= 1,icc
    do 210 i = il1, il2
 
-       ! we need two coefficients to control how much of the NH4/NO3 is accessible
+       ! we need two coeffs to control how much of the NH4/NO3 is accessible
        nuptakeveg_p_nh4(i,j) = qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
        nuptakeveg_p_no3(i,j) = qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
 
