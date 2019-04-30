@@ -311,31 +311,31 @@ do 80 i= il1, il2
    pnh4_mass_g(i)= 0.0
    pno3_mass_g(i)= 0.0
    ngleafmas_g(i)= 0.0
-   ngleafmas_ns_g(i)= 0.0
-   ngleafmas_s_g(i)= 0.0
-   pngleafmas_g(i)= 0.0
+   ngleafmas_ns_g(i) = 0.0
+   ngleafmas_s_g(i)  = 0.0
+   pngleafmas_g(i)   = 0.0
    pngleafmas_ns_g(i)= 0.0
-   pngleafmas_s_g(i)= 0.0
-   nbleafmas_g(i)= 0.0
-   pnbleafmas_g(i)= 0.0
-   nstemmass_g(i)= 0.0
-   nstemmass_ns_g(i)= 0.0
-   nstemmass_s_g(i) = 0.0
-   pnstemmass_g(i)= 0.0
+   pngleafmas_s_g(i) = 0.0
+   nbleafmas_g(i)    = 0.0
+   pnbleafmas_g(i)   = 0.0
+   nstemmass_g(i)    = 0.0
+   nstemmass_ns_g(i) = 0.0
+   nstemmass_s_g(i)  = 0.0
+   pnstemmass_g(i)   = 0.0
    pnstemmass_ns_g(i)= 0.0
-   pnstemmass_s_g(i)= 0.0
-   nrootmass_g(i)= 0.0
-   nrootmass_ns_g(i)= 0.0
-   nrootmass_s_g(i)= 0.0
-   pnrootmass_g(i)= 0.0
+   pnstemmass_s_g(i) = 0.0
+   nrootmass_g(i)    = 0.0
+   nrootmass_ns_g(i) = 0.0
+   nrootmass_s_g(i)  = 0.0
+   pnrootmass_g(i)   = 0.0
    pnrootmass_ns_g(i)= 0.0
-   pnrootmass_s_g(i)= 0.0
-   nlitrmass_g(i)= 0.0
+   pnrootmass_s_g(i) = 0.0
+   nlitrmass_g(i) = 0.0
    pnlitrmass_g(i)= 0.0
-   soilnmas_g(i)= 0.0
-   psoilnmas_g(i)= 0.0
-   appl_fert_g(i)= 0.0
-   nvol(i)= 0.0
+   soilnmas_g(i)  = 0.0
+   psoilnmas_g(i) = 0.0
+   appl_fert_g(i) = 0.0
+   nvol(i)   = 0.0
    nntch_l(i)= 0.0
    nntch_s(i)= 0.0
    nntch_r(i)= 0.0
@@ -344,34 +344,34 @@ do 80 i= il1, il2
    nrootns2s(i)= 0.0
    nre_alloc_s2l(i)= 0.0
    nre_alloc_r2l(i)= 0.0
-   nresorped_s(i)= 0.0
-   nresorped_r(i)= 0.0
-   ndemand_wp(i)= 0.0
-   nuptake_nh4(i)= 0.0
-   nuptake_no3(i)= 0.0
+   nresorped_s(i)  = 0.0
+   nresorped_r(i)  = 0.0
+   ndemand_wp(i)   = 0.0
+   nuptake_nh4(i)  = 0.0
+   nuptake_no3(i)  = 0.0
    nuptake_p_nh4(i)= 0.0
    nuptake_p_no3(i)= 0.0
-   nlitr_l(i)= 0.0
-   nlitr_s(i)= 0.0
-   nlitr_r(i)= 0.0
-   nalloc_l(i)= 0.0
-   nalloc_s(i)= 0.0
-   nalloc_r(i)= 0.0
-   nleach(i)= 0.0
-   nitrif(i)= 0.0
-   no_nit(i)= 0.0
-   n2o_nit(i)= 0.0
-   no_denit(i)= 0.0
+   nlitr_l(i)  = 0.0
+   nlitr_s(i)  = 0.0
+   nlitr_r(i)  = 0.0
+   nalloc_l(i) = 0.0
+   nalloc_s(i) = 0.0
+   nalloc_r(i) = 0.0
+   nleach(i)   = 0.0
+   nitrif(i)   = 0.0
+   no_nit(i)   = 0.0
+   n2o_nit(i)  = 0.0
+   no_denit(i) = 0.0
    n2o_denit(i)= 0.0
-   n2_denit(i)= 0.0
-   no_nitdenit(i)= 0.0
+   n2_denit(i) = 0.0
+   no_nitdenit(i) = 0.0
    n2o_nitdenit(i)= 0.0
-   denit(i)= 0.0
-   c2n_l(i)= 0.0
-   c2n_s(i)= 0.0
-   c2n_r(i)= 0.0
-   c2n_wp(i)= 0.0
-   c2n_litr(i)= 0.0
+   denit(i)    = 0.0
+   c2n_l(i)    = 0.0
+   c2n_s(i)    = 0.0
+   c2n_r(i)    = 0.0
+   c2n_wp(i)   = 0.0
+   c2n_litr(i) = 0.0
    c2n_humus(i)= 0.0
    nuptake_a_actl_nh4(i)= 0.0
    nuptake_a_actl_no3(i)= 0.0
@@ -860,6 +860,7 @@ do 240 i = il1, il2
 
 250 continue
     nlitrmass(i,iccp1) =  nlitrmass(i,iccp1) - nhumtrsveg(i,iccp1)
+
 240 continue
 
 !--- NITROGEN SOIL ORGANIC MASS
@@ -1081,23 +1082,23 @@ do 300 i = il1, il2   !j = 1, icc
 
 if (spinfast.eq.1) then
 
-   ! call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
-   !     nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
-   !     ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
-   !     pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
-   !     pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
-   !     nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
-   !     nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
-   !     pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
-   !     pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
-   !     soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
-   !     no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
-   !     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
-   !     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
-   !     nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
-   !     nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
-   !     nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrs,    &
-   !     nhumtrsveg)
+   call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
+       nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
+       ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
+       pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
+       pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
+       nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
+       nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
+       pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
+       pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
+       soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
+       no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
+       nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
+       nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
+       nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
+       nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
+       nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrs,    &
+       nhumtrsveg)
 
 
 endif

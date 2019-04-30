@@ -17,9 +17,9 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
                     denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,&
                     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,    &
                     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,         &
-                    nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,            &
-                    nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus,                             &
-                    nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg)
+                    nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s, nntchveg_l,&
+                    nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r,lfstatus, nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s,&
+                    nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrs, nhumtrsveg)
 !--------------------------------------------------------------------------
 !08 Nov 2018   - this subroutine checks if the various N fluxes
 !A. Asaadi       between the different pools balance properly to
@@ -95,6 +95,7 @@ real,dimension(ilg,iccp1),intent(in)    :: soilnmas         !<pools (after being
 real,dimension(ilg,iccp1),intent(inout) :: psoilnmas        !<pools (before being updated): soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: soilnmas_g       !<pools (after being updated) : grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg)                     :: psoilnmas_g      !<pools (before being updated): grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
+
 real,dimension(ilg,iccp1),intent(in)    :: nitrifveg        !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg),intent(in)          :: nitrif           !<grid avg. nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$
 real,dimension(ilg,iccp1),intent(in)    :: denitveg         !<total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -124,7 +125,6 @@ real,dimension(ilg,icc),intent(in)      :: nallocveg_r      !<nitrogen allocatio
 real,dimension(ilg),intent(in)          :: nalloc_l         !<grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nalloc_s         !<grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nalloc_r         !<grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc),intent(in)      :: nresorpedveg_s   !<resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nresorpedveg_r   !<resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nresorped_s      !<grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
@@ -133,21 +133,18 @@ real,dimension(ilg,icc),intent(in)      :: nre_allocveg_s2l !<reallocated N from
 real,dimension(ilg,icc),intent(in)      :: nre_allocveg_r2l !<reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nre_alloc_s2l    !<grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nre_alloc_r2l    !<grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc),intent(in)      :: nleafns2sveg     !<nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nstemns2sveg     !<nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nrootns2sveg     !<nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nleafns2s        !<grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nstemns2s        !<grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nrootns2s        !<grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc),intent(in)      :: nntchveg_l       !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nntchveg_s       !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nntchveg_r       !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nntch_l          !<grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nntch_s          !<grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nntch_r          !<grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-
 real,dimension(ilg,icc),intent(in)      :: nlitrveg_l       !<leaf N litterfall (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nlitrveg_s       !<stem N litterfall (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: nlitrveg_r       !<root N litterfall (\f$g N/m^2 day\f$)
@@ -156,6 +153,8 @@ real,dimension(ilg),intent(in)          :: nlitr_s          !<grid avg. stem N l
 real,dimension(ilg),intent(in)          :: nlitr_r          !<grid avg. root N litterfall (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: gl2bl_grass_nflux      !<N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(in)    :: nhumtrsveg       !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nhumtrs          !<grid avg. N humification from litter mass (\f$g N/m^2 day\f$)
 
 
 !-------------------------------------------------------------------
@@ -504,7 +503,10 @@ do 220 j = 1, iccp1
              diff1 = abs(nlitrmass(i,j) - (  pnlitrmass(i,j) &
                                            + nlitrveg_l(i,j) &
                                            + nlitrveg_s(i,j) &
-                                           + nlitrveg_r(i,j)))
+                                           + nlitrveg_r(i,j) &
+                                           - nhumtrsveg(i,j)))
+          else
+            diff1 = abs(nlitrmass(i,j) - nhumtrsveg(i,j))
           endif
           if(abs(diff1) .gt. ntolerance)then
            write(*,*)''
@@ -513,6 +515,7 @@ do 220 j = 1, iccp1
            write(*,*)'nlitrveg_l(',i,',',j,')= ',nlitrveg_l(i,j)
            write(*,*)'nlitrveg_s(',i,',',j,')= ',nlitrveg_s(i,j)
            write(*,*)'nlitrveg_r(',i,',',j,')= ',nlitrveg_r(i,j)
+           write(*,*)'nhumtrsveg(',i,',',j,')= ',nhumtrsveg(i,j)
            write(*,*)''
            write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
            write(*,*)''
@@ -528,11 +531,13 @@ do 220 j = 1, iccp1
 do 240 j = 1, iccp1
    do 250 i = il1, il2
           diff1 = 0.0
-          diff1 = abs(soilnmas(i,j) - ( psoilnmas(i,j)))
+          diff1 = abs(soilnmas(i,j) - (  psoilnmas(i,j) &
+                                       + nhumtrsveg(i,j)))
           if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'soilnmas (',i,',',j,')= ',soilnmas(i,j)
-           write(*,*)'psoilnmas(',i,',',j,')= ',psoilnmas(i,j)
+           write(*,*)'soilnmas (',i,',',j,') = ',soilnmas(i,j)
+           write(*,*)'psoilnmas(',i,',',j,') = ',psoilnmas(i,j)
+           write(*,*)'nhumtrsveg(',i,',',j,')= ',nhumtrsveg(i,j)
 
            write(*,*)''
            write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
@@ -609,7 +614,7 @@ do 260 i = il1, il2
 
         !Note that for grasses gl2bl_grass_nflux_gavg(i) is an outfulux from ngleafmas pool and
         !nlitr_l(i) is an outflux for nbleafmas pool. Therefore, in checking grid avg. mass
-        !conservation the two pool (ngleafmas & nbleafmas) should be done together.
+        !conservation the two pools (ngleafmas & nbleafmas) should be done together.
 
         diff1 = 0.0
         diff1 = abs(ngleafmas_g(i)+nbleafmas_g(i) - (  pngleafmas_g(i)+pnbleafmas_g(i)  &
@@ -673,6 +678,46 @@ do 260 i = il1, il2
            call xit('balnit',-1300)
         endif
 !        pnrootmass_g(i) = nrootmass_g(i)
+
+        !--- nlitrmass
+        diff1 = 0.0
+        diff1 = abs(nlitrmass_g(i) - (  pnlitrmass_g(i) &
+                                      + nlitr_l(i)      &
+                                      + nlitr_s(i)      &
+                                      + nlitr_r(i)      &
+                                      - nhumtrs(i)))
+
+         if(diff1 .gt. ntolerance)then
+           write(*,*)''
+           write(*,*)'nlitrmass_g (',i,')= ',nlitrmass_g(i)
+           write(*,*)'pnlitrmass_g(',i,')= ',pnlitrmass_g(i)
+           write(*,*)'nlitr_l     (',i,')= ',nlitr_l(i)
+           write(*,*)'nlitr_s     (',i,')= ',nlitr_s(i)
+           write(*,*)'nlitr_r     (',i,')= ',nlitr_r(i)
+           write(*,*)'nhumtrs     (',i,')= ',nhumtrs(i)
+           write(*,*)''
+           write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
+           write(*,*)''
+           call xit('balnit',-1400)
+         endif
+!        pnlitrmass_g(i) = nlitrmass_g(i)
+
+        !--- soilnmas
+        diff1 = 0.0
+        diff1 = abs(soilnmas_g(i) - (  psoilnmas_g(i) &
+                                     + nhumtrs(i)))
+
+        if(diff1 .gt. ntolerance)then
+          write(*,*)''
+          write(*,*)'soilnmas_g (',i,')= ',soilnmas_g(i)
+          write(*,*)'psoilnmas_g(',i,')= ',psoilnmas_g(i)
+          write(*,*)'nhumtrs    (',i,')= ',nhumtrs(i)
+          write(*,*)''
+          write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
+          write(*,*)''
+          call xit('balnit',-1500)
+        endif
+!        psoilnmas_g(i) = soilnmas_g(i)
 
 260 continue
 

@@ -2812,6 +2812,7 @@ contains
                 c2n_wp_t(i,m)       = c2n_wp_t(i,m)      + c2nveg_wprow(i,m,iccp1)      *barefrac
                 c2n_litr_t(i,m)     = c2n_litr_t(i,m)    + c2nveg_litrrow(i,m,iccp1)    *barefrac
                 c2n_humus_t(i,m)    = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
+                nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
                 nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)      *barefrac
                 soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1)       *barefrac
 
@@ -5035,6 +5036,12 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_mo_t',timeStamp,'nRoot_ns',[nrootmassns_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_mo_t',timeStamp,'nRoot_s',[nrootmasss_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_mo_t',timeStamp,'ndemand',[ndemand_wp_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo_t' ,timeStamp,'c2n_l', [c2n_l_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo_t' ,timeStamp,'c2n_s', [c2n_s_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo_t' ,timeStamp,'c2n_r', [c2n_r_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_mo_t' ,timeStamp,'c2n_wp', [c2n_wp_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_litr_mo_t' ,timeStamp,'c2n_litr', [c2n_litr_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_humus_mo_t' ,timeStamp,'c2n_humus', [c2n_humus_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo_t',timeStamp,'nLitter',[nlitrmass_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo_t',timeStamp,'nSoil',[soilnmas_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo_t',timeStamp,'bnf',[bnf_mo_t(i,:)])
@@ -5073,12 +5080,6 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_s_mo_t' ,timeStamp,'nlitr_s', [nlitr_s_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_r_mo_t' ,timeStamp,'nlitr_r', [nlitr_r_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'gl2bl_grass_nflux_mo_t' ,timeStamp,'gl2bl_grass_nflux', [gl2bl_grass_nflux_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo_t' ,timeStamp,'c2n_l', [c2n_l_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo_t' ,timeStamp,'c2n_s', [c2n_s_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo_t' ,timeStamp,'c2n_r', [c2n_r_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_wp_mo_t' ,timeStamp,'c2n_wp', [c2n_wp_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_litr_mo_t' ,timeStamp,'c2n_litr', [c2n_litr_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_humus_mo_t' ,timeStamp,'c2n_humus', [c2n_humus_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nhumtrs_mo_t' ,timeStamp,'nhumtrs', [nhumtrs_mo_t(i,:)])
                         endif
 
@@ -5184,6 +5185,12 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassns_yr
         real, pointer, dimension(:,:,:) :: nrootmasss_yr
         real, pointer, dimension(:,:,:) :: ndemand_wp_yr
+        real, pointer, dimension(:,:,:) :: c2n_l_yr
+        real, pointer, dimension(:,:,:) :: c2n_s_yr
+        real, pointer, dimension(:,:,:) :: c2n_r_yr
+        real, pointer, dimension(:,:,:) :: c2n_wp_yr
+        real, pointer, dimension(:,:,:) :: c2n_litr_yr
+        real, pointer, dimension(:,:,:) :: c2n_humus_yr
         real, pointer, dimension(:,:,:) :: nlitrmass_yr
         real, pointer, dimension(:,:,:) :: soilnmas_yr
         real, pointer, dimension(:,:,:) :: nep_yr
@@ -5242,12 +5249,6 @@ contains
         real, pointer, dimension(:,:,:) :: nlitr_s_yr
         real, pointer, dimension(:,:,:) :: nlitr_r_yr
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_yr
-        real, pointer, dimension(:,:,:) :: c2n_l_yr
-        real, pointer, dimension(:,:,:) :: c2n_s_yr
-        real, pointer, dimension(:,:,:) :: c2n_r_yr
-        real, pointer, dimension(:,:,:) :: c2n_wp_yr
-        real, pointer, dimension(:,:,:) :: c2n_litr_yr
-        real, pointer, dimension(:,:,:) :: c2n_humus_yr
         real, pointer, dimension(:,:,:) :: nhumtrs_yr
 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
@@ -5288,6 +5289,12 @@ contains
         real, pointer, dimension(:,:) :: nrootmassns_yr_t
         real, pointer, dimension(:,:) :: nrootmasss_yr_t
         real, pointer, dimension(:,:) :: ndemand_wp_yr_t
+        real, pointer, dimension(:,:) :: c2n_l_yr_t
+        real, pointer, dimension(:,:) :: c2n_s_yr_t
+        real, pointer, dimension(:,:) :: c2n_r_yr_t
+        real, pointer, dimension(:,:) :: c2n_wp_yr_t
+        real, pointer, dimension(:,:) :: c2n_litr_yr_t
+        real, pointer, dimension(:,:) :: c2n_humus_yr_t
         real, pointer, dimension(:,:) :: nlitrmass_yr_t
         real, pointer, dimension(:,:) :: soilnmas_yr_t
         real, pointer, dimension(:,:) :: nep_yr_t
@@ -5356,12 +5363,6 @@ contains
         real, pointer, dimension(:,:) :: nlitr_s_yr_t
         real, pointer, dimension(:,:) :: nlitr_r_yr_t
         real, pointer, dimension(:,:) :: gl2bl_grass_nflux_yr_t
-        real, pointer, dimension(:,:) :: c2n_l_yr_t
-        real, pointer, dimension(:,:) :: c2n_s_yr_t
-        real, pointer, dimension(:,:) :: c2n_r_yr_t
-        real, pointer, dimension(:,:) :: c2n_wp_yr_t
-        real, pointer, dimension(:,:) :: c2n_litr_yr_t
-        real, pointer, dimension(:,:) :: c2n_humus_yr_t
         real, pointer, dimension(:,:) :: nhumtrs_yr_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
@@ -5422,6 +5423,18 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+        real, pointer, dimension(:,:,:) :: c2nveg_lrow
+        !real, pointer, dimension(:,:)   :: c2n_lrow
+        real, pointer, dimension(:,:,:) :: c2nveg_srow
+        !real, pointer, dimension(:,:)   :: c2n_srow
+        real, pointer, dimension(:,:,:) :: c2nveg_rrow
+        !real, pointer, dimension(:,:)   :: c2n_rrow
+        real, pointer, dimension(:,:,:) :: c2nveg_wprow
+        !real, pointer, dimension(:,:)   :: c2n_wprow
+        real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+        !real, pointer, dimension(:,:)   :: c2n_litrrow
+        real, pointer, dimension(:,:,:) :: c2nveg_humusrow
+        !real, pointer, dimension(:,:)   :: c2n_humusrow
         real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: no3_massrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
@@ -5504,18 +5517,6 @@ contains
         real, pointer, dimension(:,:,:) :: nlitrveg_rrow
         real, pointer, dimension(:,:)   :: nlitr_rrow
         real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
-        real, pointer, dimension(:,:,:) :: c2nveg_lrow
-        real, pointer, dimension(:,:)   :: c2n_lrow
-        real, pointer, dimension(:,:,:) :: c2nveg_srow
-        real, pointer, dimension(:,:)   :: c2n_srow
-        real, pointer, dimension(:,:,:) :: c2nveg_rrow
-        real, pointer, dimension(:,:)   :: c2n_rrow
-        real, pointer, dimension(:,:,:) :: c2nveg_wprow
-        real, pointer, dimension(:,:)   :: c2n_wprow
-        real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-        real, pointer, dimension(:,:)   :: c2n_litrrow
-        real, pointer, dimension(:,:,:) :: c2nveg_humusrow
-        real, pointer, dimension(:,:)   :: c2n_humusrow
         real, pointer, dimension(:,:,:) :: nhumtrsvegrow
         real, pointer, dimension(:,:)   :: nhumtrsrow
 
@@ -5544,6 +5545,12 @@ contains
         real, pointer, dimension(:) :: nrootmassns_yr_g
         real, pointer, dimension(:) :: nrootmasss_yr_g
         real, pointer, dimension(:) :: ndemand_wp_yr_g
+        real, pointer, dimension(:) :: c2n_l_yr_g
+        real, pointer, dimension(:) :: c2n_s_yr_g
+        real, pointer, dimension(:) :: c2n_r_yr_g
+        real, pointer, dimension(:) :: c2n_wp_yr_g
+        real, pointer, dimension(:) :: c2n_litr_yr_g
+        real, pointer, dimension(:) :: c2n_humus_yr_g
         real, pointer, dimension(:) :: nlitrmass_yr_g
         real, pointer, dimension(:) :: soilnmas_yr_g
         real, pointer, dimension(:) :: npp_yr_g
@@ -5624,12 +5631,6 @@ contains
         real, pointer, dimension(:) :: nlitr_s_yr_g
         real, pointer, dimension(:) :: nlitr_r_yr_g
         real, pointer, dimension(:) :: gl2bl_grass_nflux_yr_g
-        real, pointer, dimension(:) :: c2n_l_yr_g
-        real, pointer, dimension(:) :: c2n_s_yr_g
-        real, pointer, dimension(:) :: c2n_r_yr_g
-        real, pointer, dimension(:) :: c2n_wp_yr_g
-        real, pointer, dimension(:) :: c2n_litr_yr_g
-        real, pointer, dimension(:) :: c2n_humus_yr_g
         real, pointer, dimension(:) :: nhumtrs_yr_g
 
         ! local
