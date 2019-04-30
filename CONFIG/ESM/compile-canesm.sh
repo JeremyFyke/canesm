@@ -1,4 +1,5 @@
 #! /bin/sh
+set -e
 # Compilation script for CanESM5
 #
 #  *** SETTINGS ***
