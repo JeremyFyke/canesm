@@ -1133,6 +1133,12 @@ contains
         real, pointer, dimension(:,:)   :: c2n_rrow
         real, pointer, dimension(:,:,:) :: c2nveg_wprow
         real, pointer, dimension(:,:)   :: c2n_wprow
+        real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+        real, pointer, dimension(:,:)   :: c2n_litrrow
+        real, pointer, dimension(:,:,:) :: c2nveg_humusrow
+        real, pointer, dimension(:,:)   :: c2n_humusrow
+        real, pointer, dimension(:,:,:) :: nhumtrsvegrow
+        real, pointer, dimension(:,:)   :: nhumtrsrow
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1407,6 +1413,12 @@ contains
         real, pointer, dimension(:)   :: c2n_rgat
         real, pointer, dimension(:,:) :: c2nveg_wpgat
         real, pointer, dimension(:)   :: c2n_wpgat
+        real, pointer, dimension(:,:) :: c2nveg_litrgat
+        real, pointer, dimension(:)   :: c2n_litrgat
+        real, pointer, dimension(:,:) :: c2nveg_humusgat
+        real, pointer, dimension(:)   :: c2n_humusgat
+        real, pointer, dimension(:,:) :: nhumtrsveggat
+        real, pointer, dimension(:)   :: nhumtrsgat
 
         real, pointer, dimension(:)   :: tcurm
         real, pointer, dimension(:)   :: srpcuryr
@@ -2404,14 +2416,20 @@ contains
         nlitrveg_rrow      => vrot%nlitrveg_r
         gl2bl_grass_nflux_gavgrow=> vrot%gl2bl_grass_nflux_gavg
         gl2bl_grass_nfluxrow=> vrot%gl2bl_grass_nflux
-        c2n_lrow           => vrot%c2n_l
         c2nveg_lrow        => vrot%c2nveg_l
-        c2n_srow           => vrot%c2n_s
+        c2n_lrow           => vrot%c2n_l
         c2nveg_srow        => vrot%c2nveg_s
-        c2n_rrow           => vrot%c2n_r
+        c2n_srow           => vrot%c2n_s
         c2nveg_rrow        => vrot%c2nveg_r
-        c2n_wprow          => vrot%c2n_wp
+        c2n_rrow           => vrot%c2n_r
         c2nveg_wprow       => vrot%c2nveg_wp
+        c2n_wprow          => vrot%c2n_wp
+        c2nveg_litrrow     => vrot%c2nveg_litr
+        c2n_litrrow        => vrot%c2n_litr
+        c2nveg_humusrow    => vrot%c2nveg_humus
+        c2n_humusrow       => vrot%c2n_humus
+        nhumtrsvegrow      => vrot%nhumtrsveg
+        nhumtrsrow         => vrot%nhumtrs
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
@@ -2734,14 +2752,20 @@ contains
         nlitrveg_rgat       => vgat%nlitrveg_r
         gl2bl_grass_nflux_gavggat=> vgat%gl2bl_grass_nflux_gavg
         gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux
-        c2n_lgat            => vgat%c2n_l
         c2nveg_lgat         => vgat%c2nveg_l
-        c2n_sgat            => vgat%c2n_s
+        c2n_lgat            => vgat%c2n_l
         c2nveg_sgat         => vgat%c2nveg_s
-        c2n_rgat            => vgat%c2n_r
+        c2n_sgat            => vgat%c2n_s
         c2nveg_rgat         => vgat%c2nveg_r
-        c2n_wpgat           => vgat%c2n_wp
+        c2n_rgat            => vgat%c2n_r
         c2nveg_wpgat        => vgat%c2nveg_wp
+        c2n_wpgat           => vgat%c2n_wp
+        c2nveg_litrgat      => vgat%c2nveg_litr
+        c2n_litrgat         => vgat%c2n_litr
+        c2nveg_humusgat     => vgat%c2nveg_humus
+        c2n_humusgat        => vgat%c2n_humus
+        nhumtrsveggat       => vgat%nhumtrsveg
+        nhumtrsgat          => vgat%nhumtrs
 
         ! mosaic level variables (CLASS):
 
@@ -3187,9 +3211,11 @@ contains
                     nstemns2sgat, nstemns2sveggat, nrootns2sgat,             &
                     nrootns2sveggat, nlitr_lgat, nlitrveg_lgat, nlitr_sgat,  &
                     nlitrveg_sgat, nlitr_rgat, nlitrveg_rgat,                &
-                    gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,c2n_lgat,&
-                    c2nveg_lgat, c2n_sgat, c2nveg_sgat, c2n_rgat,c2nveg_rgat,&
-                    c2n_wpgat, c2nveg_wpgat,                                 &
+                    gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,         &
+                    c2n_lgat, c2nveg_lgat, c2n_sgat, c2nveg_sgat,            &
+                    c2n_rgat, c2nveg_rgat, c2n_wpgat, c2nveg_wpgat,          &
+                    c2n_litrgat, c2nveg_litrgat, c2n_humusgat,               &
+                    c2nveg_humusgat, nhumtrsgat, nhumtrsveggat,              &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3266,9 +3292,11 @@ contains
                     nstemns2srow, nstemns2svegrow, nrootns2srow,             &
                     nrootns2svegrow, nlitr_lrow, nlitrveg_lrow, nlitr_srow,  &
                     nlitrveg_srow, nlitr_rrow, nlitrveg_rrow,                &
-                    gl2bl_grass_nflux_gavgrow, gl2bl_grass_nfluxrow,c2n_lrow,&
-                    c2nveg_lrow, c2n_srow, c2nveg_srow, c2n_rrow,c2nveg_rrow,&
-                    c2n_wprow, c2nveg_wprow)
+                    gl2bl_grass_nflux_gavgrow, gl2bl_grass_nfluxrow,         &
+                    c2n_lrow, c2nveg_lrow, c2n_srow, c2nveg_srow,            &
+                    c2n_rrow, c2nveg_rrow, c2n_wprow, c2nveg_wprow,          &
+                    c2n_litrrow, c2nveg_litrrow, c2n_humusrow,               &
+                    c2nveg_humusrow, nhumtrsrow, nhumtrsvegrow)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3522,9 +3550,11 @@ contains
                         &       nleafns2sveggat, nstemns2sgat, nstemns2sveggat,          &
                         &       nrootns2sgat, nrootns2sveggat, nlitr_lgat, nlitrveg_lgat,&
                         &       nlitr_sgat, nlitrveg_sgat, nlitr_rgat, nlitrveg_rgat,    &
-                        &       gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,c2n_lgat,&
-                        &       c2nveg_lgat, c2n_sgat, c2nveg_sgat, c2n_rgat,c2nveg_rgat,&
-                        &       c2n_wpgat, c2nveg_wpgat)
+                        &       gl2bl_grass_nflux_gavggat, gl2bl_grass_nfluxgat,         &
+                        &       c2n_lgat, c2nveg_lgat, c2n_sgat, c2nveg_sgat, c2n_rgat,  &
+                        &       c2nveg_rgat, c2n_wpgat, c2nveg_wpgat, c2n_litrgat,       &
+                        &       c2nveg_litrgat, c2n_humusgat, c2nveg_humusgat,           &
+                        &       nhumtrsgat, nhumtrsveggat)
 
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
@@ -3733,7 +3763,9 @@ contains
                 &       gl2bl_grass_nflux_gavgrow,        gl2bl_grass_nfluxrow,&
                 &       c2n_lrow,         c2nveg_lrow,       c2n_srow,         &
                 &       c2nveg_srow,      c2n_rrow,          c2nveg_rrow,      &
-                &       c2n_wprow,        c2nveg_wprow,                        &
+                &       c2n_wprow,        c2nveg_wprow,      c2n_litrrow,      &
+                &       c2nveg_litrrow,   c2n_humusrow,      c2nveg_humusrow,  &
+                &       nhumtrsrow,       nhumtrsvegrow,                       &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3817,9 +3849,11 @@ contains
                 &       nlitr_lgat,         nlitrveg_lgat,   nlitr_sgat,        &
                 &       nlitrveg_sgat,      nlitr_rgat,      nlitrveg_rgat,     &
                 &       gl2bl_grass_nflux_gavggat,      gl2bl_grass_nfluxgat,   &
-                &       c2n_lgat,          c2nveg_lgat,      c2n_sgat,          &
-                &       c2nveg_sgat,       c2n_rgat,         c2nveg_rgat,       &
-                &       c2n_wpgat,         c2nveg_wpgat)
+                &       c2n_lgat,           c2nveg_lgat,     c2n_sgat,          &
+                &       c2nveg_sgat,        c2n_rgat,        c2nveg_rgat,       &
+                &       c2n_wpgat,          c2nveg_wpgat,    c2n_litrgat,       &
+                &       c2nveg_litrgat,     c2n_humusgat,    c2nveg_humusgat,   &
+                &       nhumtrsgat,         nhumtrsveggat)
 
             if(ncount.eq.nday) then
 

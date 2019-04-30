@@ -1,0 +1,126 @@
+!>\file
+!>Calculates the N humification flux N litter pool to N humus pool.
+!!
+!!@author Ali Asaadi
+!!
+!!N humification is simply calculated as C humification divided by the C:N ratio of the N litter pool.
+
+
+
+
+subroutine nhumific(il1,        il2,       sort,     fcancmx,   spinfast, &
+                    humtrsvg,   litrmass,  soilcmas, nlitrmass, soilnmas, &
+                   !--- input variables above this line
+                    nhumtrsveg)
+                   !--- output variables above this line
+
+!-------------------------------------------------
+! 26 April 2019: A. Asaadi
+
+
+use ctem_params, only : ilg, ignd, icc, iccp1, ntolerance
+
+implicit none
+
+!ignd: number of soil layers
+!icc : number of ctem pfts, currently 9
+!ilg : number of grid cells in each latitude circle
+!ican: number of class pfts, currently 4
+
+!----- inputs
+integer                     :: il1         !<il1=1
+integer                     :: il2         !<il2=ilg (no. of grid cells in latitude circle)
+integer                     :: iday        !<day of year
+integer,intent(in)          :: spinfast    !<spinup factor for soil carbon & nitrogen pools
+integer,dimension(icc)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+real,dimension(ilg,icc)     :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
+real,intent(in), dimension(ilg,iccp1) :: humtrsvg       !<humification rate individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: litrmass       !<litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: soilcmas       !<soil carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: nlitrmass      !<litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: soilnmas       !<soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+
+!----- outputs
+
+real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg     !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
+
+
+!----- local variables
+
+integer i,j
+real,dimension(ilg,iccp1)  :: nlitrmass_in    !<incoming N litter mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)  :: soilnmas_in     !<incoming N soil organic mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)  :: nlitrmass_out   !<outgoing N litter mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)  :: soilnmas_out    !<outgoing N soil organic mass before being updated (\f$g N/m^2\f$)
+
+!-----
+
+do 100 i = il1, il2
+   do 110 j = 1, iccp1
+      nhumtrsveg(i,j)   = 0.0
+      nlitrmass_in(i,j) = 0.0
+      soilnmas_in(i,j)  = 0.0
+      nlitrmass_out(i,j)= 0.0
+      soilnmas_out(i,j) = 0.0
+110 continue
+100 continue
+
+!N humification is simply calculated based on its counterpart in carbon cycle.
+do 120 j= 1,iccp1
+   do 130 i = il1, il2
+
+      if (litrmass(i,j).ne.0.0) then
+
+         nhumtrsveg(i,j) = (humtrsvg(i,j)/litrmass(i,j)) * nlitrmass(i,j)
+         nhumtrsveg(i,j) = min(nhumtrsveg(i,j) , nlitrmass(i,j))
+
+      endif
+
+130 continue
+120 continue
+
+!--- Check mass conservation without actually updating the pools
+
+do 140 j= 1, iccp1
+   do 150 i = il1, il2
+
+        if (spinfast.eq.1) then
+
+            nlitrmass_in(i,j) = nlitrmass(i,j)
+            soilnmas_in(i,j)  = soilnmas(i,j)
+            nlitrmass_out(i,j)= nlitrmass_in(i,j)- nhumtrsveg(i,j)
+            soilnmas_out(i,j) = soilnmas_in(i,j) + nhumtrsveg(i,j)
+
+          if (nlitrmass_out(i,j).lt.0.0) then
+              write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
+              write(*,*)'nlitrmass_in  = ',nlitrmass_in(i,j)
+              write(*,*)'nlitrmass_out = ',nlitrmass_out(i,j)
+              write(*,*)'nhumtrsveg    = ',nhumtrsveg(i,j)
+              call xit ('nhumific',-100)
+          elseif (soilnmas_out(i,j).lt.0.0) then
+              write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
+              write(*,*)'soilnmas_in  = ',soilnmas_in(i,j)
+              write(*,*)'soilnmas_out = ',soilnmas_out(i,j)
+              write(*,*)'nhumtrsveg   = ',nhumtrsveg(i,j)
+              call xit ('nhumific',-200)
+          endif
+
+          if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nhumtrsveg(i,j)).gt.ntolerance) then
+
+              write(*,*)'imbalance in nlitrmasa pool within the nhumific &
+                         subroutine at (i)=',i,'pft=',j
+
+          elseif (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
+
+              write(*,*)'imbalance in soilnmas pool within the nhumific &
+                         subroutine at (i)=',i,'pft=',j
+
+          endif
+
+        endif !for spinfast
+
+150   continue
+140   continue
+
+
+end

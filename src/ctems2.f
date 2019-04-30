@@ -83,7 +83,9 @@
      +      gl2bl_grass_nflux_gavgrow,        gl2bl_grass_nfluxrow,
      +      c2n_lrow,         c2nveg_lrow,    c2n_srow,
      +      c2nveg_srow,      c2n_rrow,       c2nveg_rrow,
-     +      c2n_wprow,        c2nveg_wprow,
+     +      c2n_wprow,        c2nveg_wprow,   c2n_litrrow,
+     +      c2nveg_litrrow,   c2n_humusrow,   c2nveg_humusrow,
+     +      nhumtrsrow,       nhumtrsvegrow,
 c--
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -168,7 +170,9 @@ c--
      +      nlitrveg_rgat,   gl2bl_grass_nflux_gavggat,
      +      gl2bl_grass_nfluxgat, c2n_lgat,  c2nveg_lgat,
      +      c2n_sgat,        c2nveg_sgat,    c2n_rgat,
-     +      c2nveg_rgat,     c2n_wpgat,      c2nveg_wpgat)
+     +      c2nveg_rgat,     c2n_wpgat,      c2nveg_wpgat,
+     +      c2n_litrgat,     c2nveg_litrgat, c2n_humusgat,
+     +      c2nveg_humusgat, nhumtrsgat,     nhumtrsveggat)
 c
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -477,10 +481,13 @@ c--- Nitrogen related variables
      +         nlitr_rgat(ilg), nlitrveg_rgat(ilg,icc),
      +         gl2bl_grass_nflux_gavggat(ilg),
      +         gl2bl_grass_nfluxgat(ilg,icc),
-     +         c2n_lgat(ilg),  c2nveg_lgat(ilg,icc),
-     +         c2n_sgat(ilg),  c2nveg_sgat(ilg,icc),
-     +         c2n_rgat(ilg),  c2nveg_rgat(ilg,icc),
-     +         c2n_wpgat(ilg), c2nveg_wpgat(ilg,icc),
+     +         c2n_lgat(ilg), c2nveg_lgat(ilg,icc),
+     +         c2n_sgat(ilg), c2nveg_sgat(ilg,icc),
+     +         c2n_rgat(ilg), c2nveg_rgat(ilg,icc),
+     +         c2n_wpgat(ilg),c2nveg_wpgat(ilg,icc),
+     +         c2n_litrgat(ilg), c2nveg_litrgat(ilg,iccp1),
+     +         c2n_humusgat(ilg), c2nveg_humusgat(ilg,iccp1),
+     +         nhumtrsgat(ilg), nhumtrsveggat(ilg,iccp1),
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5         nh4_massrow(nlat,nmos,iccp1),
@@ -540,10 +547,13 @@ c--- Nitrogen related variables
      +         nlitr_rrow(nlat,nmos), nlitrveg_rrow(nlat,nmos,icc),
      +         gl2bl_grass_nflux_gavgrow(nlat,nmos),
      +         gl2bl_grass_nfluxrow(nlat,nmos,icc),
-     +         c2n_lrow(nlat,nmos),  c2nveg_lrow(nlat,nmos,icc),
-     +         c2n_srow(nlat,nmos),  c2nveg_srow(nlat,nmos,icc),
-     +         c2n_rrow(nlat,nmos),  c2nveg_rrow(nlat,nmos,icc),
-     +         c2n_wprow(nlat,nmos), c2nveg_wprow(nlat,nmos,icc)
+     +         c2n_lrow(nlat,nmos), c2nveg_lrow(nlat,nmos,icc),
+     +         c2n_srow(nlat,nmos), c2nveg_srow(nlat,nmos,icc),
+     +         c2n_rrow(nlat,nmos), c2nveg_rrow(nlat,nmos,icc),
+     +         c2n_wprow(nlat,nmos),c2nveg_wprow(nlat,nmos,icc),
+     +         c2n_litrrow(nlat,nmos), c2nveg_litrrow(nlat,nmos,iccp1),
+     +        c2n_humusrow(nlat,nmos), c2nveg_humusrow(nlat,nmos,iccp1),
+     +         nhumtrsrow(nlat,nmos), nhumtrsvegrow(nlat,nmos,iccp1)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -605,7 +615,6 @@ c----------------------------------------------------------------------
           annpcprow(ilmos(k),jlmos(k))   = annpcpgat(k)
           dry_season_lengthrow(ilmos(k),jlmos(k)) =
      1                           dry_season_lengthgat(k)
-
           bnfrow(ilmos(k),jlmos(k))         = bnfgat(k)
           bnf_anthroprow(ilmos(k),jlmos(k)) = bnf_anthropgat(k)
           bnf_naturalrow(ilmos(k),jlmos(k)) = bnf_naturalgat(k)
@@ -641,10 +650,8 @@ c----------------------------------------------------------------------
           nlitr_rrow(ilmos(k),jlmos(k))     = nlitr_rgat(k)
           gl2bl_grass_nflux_gavgrow(ilmos(k),jlmos(k))=
      1                                   gl2bl_grass_nflux_gavggat(k)
-          c2n_lrow(ilmos(k),jlmos(k))       = c2n_lgat(k)
-          c2n_srow(ilmos(k),jlmos(k))       = c2n_sgat(k)
-          c2n_rrow(ilmos(k),jlmos(k))       = c2n_rgat(k)
-          c2n_wprow(ilmos(k),jlmos(k))      = c2n_wpgat(k)
+          nhumtrsrow(ilmos(k),jlmos(k))     = nhumtrsgat(k)
+
 
 100   continue
 c
@@ -740,6 +747,10 @@ c
           nrootmassnsrow(ilmos(k),jlmos(k),l)   = nrootmassgat_ns(k,l)
           nrootmasssrow(ilmos(k),jlmos(k),l)    = nrootmassgat_s(k,l)
           ndemandveg_wprow(ilmos(k),jlmos(k),l) = ndemandveg_wpgat(k,l)
+          c2nveg_lrow(ilmos(k),jlmos(k),l)      = c2nveg_lgat(k,l)
+          c2nveg_srow(ilmos(k),jlmos(k),l)      = c2nveg_sgat(k,l)
+          c2nveg_rrow(ilmos(k),jlmos(k),l)      = c2nveg_rgat(k,l)
+          c2nveg_wprow(ilmos(k),jlmos(k),l)     = c2nveg_wpgat(k,l)
           nuptakeveg_p_nh4row(ilmos(k),jlmos(k),l)=
      1                                          nuptakeveg_p_nh4gat(k,l)
           nuptakeveg_p_no3row(ilmos(k),jlmos(k),l)=
@@ -766,10 +777,6 @@ c
           nlitrveg_rrow(ilmos(k),jlmos(k),l)   = nlitrveg_rgat(k,l)
           gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)=
      1                                        gl2bl_grass_nfluxgat(k,l)
-          c2nveg_lrow(ilmos(k),jlmos(k),l)     = c2nveg_lgat(k,l)
-          c2nveg_srow(ilmos(k),jlmos(k),l)     = c2nveg_sgat(k,l)
-          c2nveg_rrow(ilmos(k),jlmos(k),l)     = c2nveg_rgat(k,l)
-          c2nveg_wprow(ilmos(k),jlmos(k),l)    = c2nveg_wpgat(k,l)
 
 c         fire variables
           emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)
@@ -817,6 +824,9 @@ c
           ndep_nitrow(ilmos(k),jlmos(k),l)    = ndep_nitgat(k,l)
           nlitrmassrow(ilmos(k),jlmos(k),l)   = nlitrmassgat(k,l)
           soilnmasrow(ilmos(k),jlmos(k),l)    = soilnmasgat(k,l)
+          c2nveg_litrrow(ilmos(k),jlmos(k),l) = c2nveg_litrgat(k,l)
+          c2nveg_humusrow(ilmos(k),jlmos(k),l)= c2nveg_humusgat(k,l)
+          nhumtrsvegrow(ilmos(k),jlmos(k),l)  = nhumtrsveggat(k,l)
 
 102   continue
 c

@@ -339,6 +339,9 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: c2nveg_s               !<simulated C:N ratio for stem (\f$g C/g N\f$)
     real, allocatable, dimension(:,:,:) :: c2nveg_r               !<simulated C:N ratio for roots (\f$g C/g N\f$)
     real, allocatable, dimension(:,:,:) :: c2nveg_wp              !<simulated C:N ratio for the whole plant (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:,:) :: c2nveg_litr            !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:,:) :: c2nveg_humus           !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:,:) :: nhumtrsveg             !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
 
 ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
@@ -454,6 +457,9 @@ type veg_rot
     real, allocatable, dimension(:,:) :: c2n_s              !<grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2n_r              !<grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2n_wp             !<grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: c2n_litr           !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: c2n_humus          !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: nhumtrs            !<grid avg. N humification (\f$g N/m^2 day\f$)
 
 !allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
@@ -547,7 +553,7 @@ type veg_gat
     real, allocatable, dimension(:,:) :: nrootmass    !<root nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nrootmass_ns !<non-structural nitrogen root mass for each of the 9 ctem pfts, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nrootmass_s  !<structural root nitrogen mass for each of the 9 ctem pfts, \f$g N/m^2\f$
-    real, allocatable, dimension(:,:) :: ndemandveg_wp !<whole plant nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: ndemandveg_wp!<whole plant nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
 
     real, allocatable, dimension(:)   :: gavglai      !<grid averaged green leaf area index
     real, allocatable, dimension(:)   :: lightng      !<total lightning frequency, flashes/km2.year
@@ -709,7 +715,9 @@ type veg_gat
     real, allocatable, dimension(:) :: c2n_s              !<grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
     real, allocatable, dimension(:) :: c2n_r              !<grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
     real, allocatable, dimension(:) :: c2n_wp             !<grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
-
+    real, allocatable, dimension(:) :: c2n_litr           !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:) :: c2n_humus          !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:) :: nhumtrs            !<grid avg. N humification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
@@ -751,6 +759,9 @@ type veg_gat
     real, allocatable, dimension(:,:) :: c2nveg_s              !<simulated C:N ratio for stem (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2nveg_r              !<simulated C:N ratio for roots (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2nveg_wp             !<simulated C:N ratio for the whole plant (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: c2nveg_litr           !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: c2nveg_humus          !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
+    real, allocatable, dimension(:,:) :: nhumtrsveg            !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
 
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
@@ -951,6 +962,9 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: c2n_s_t         !<
       real, allocatable, dimension(:,:) :: c2n_r_t         !<
       real, allocatable, dimension(:,:) :: c2n_wp_t        !<
+      real, allocatable, dimension(:,:) :: c2n_litr_t      !<
+      real, allocatable, dimension(:,:) :: c2n_humus_t     !<
+      real, allocatable, dimension(:,:) :: nhumtrs_t       !<
 end type ctem_tile_level
 
 type (ctem_tile_level), save, target :: ctem_tile
@@ -1064,6 +1078,9 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: c2n_s_mo         !<
       real, allocatable, dimension(:,:,:) :: c2n_r_mo         !<
       real, allocatable, dimension(:,:,:) :: c2n_wp_mo        !<
+      real, allocatable, dimension(:,:,:) :: c2n_litr_mo      !<
+      real, allocatable, dimension(:,:,:) :: c2n_humus_mo     !<
+      real, allocatable, dimension(:,:,:) :: nhumtrs_mo       !<
 end type ctem_monthly
 
 type (ctem_monthly), save, target :: ctem_mo
@@ -1186,6 +1203,9 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: c2n_s_mo_g         !<
     real, allocatable, dimension(:) :: c2n_r_mo_g         !<
     real, allocatable, dimension(:) :: c2n_wp_mo_g        !<
+    real, allocatable, dimension(:) :: c2n_litr_mo_g      !<
+    real, allocatable, dimension(:) :: c2n_humus_mo_g     !<
+    real, allocatable, dimension(:) :: nhumtrs_mo_g       !<
 end type ctem_gridavg_monthly
 
 type (ctem_gridavg_monthly), save, target :: ctem_grd_mo
@@ -1310,6 +1330,10 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: c2n_s_mo_t         !<
       real, allocatable, dimension(:,:) :: c2n_r_mo_t         !<
       real, allocatable, dimension(:,:) :: c2n_wp_mo_t        !<
+      real, allocatable, dimension(:,:) :: c2n_litr_mo_t      !<
+      real, allocatable, dimension(:,:) :: c2n_humus_mo_t     !<
+      real, allocatable, dimension(:,:) :: nhumtrs_mo_t       !<
+
 end type ctem_tileavg_monthly
 
 type (ctem_tileavg_monthly), save, target :: ctem_tile_mo
@@ -1424,6 +1448,9 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: c2n_s_yr         !<
       real, allocatable, dimension(:,:,:) :: c2n_r_yr         !<
       real, allocatable, dimension(:,:,:) :: c2n_wp_yr        !<
+      real, allocatable, dimension(:,:,:) :: c2n_litr_yr      !<
+      real, allocatable, dimension(:,:,:) :: c2n_humus_yr     !<
+      real, allocatable, dimension(:,:,:) :: nhumtrs_yr       !<
 end type ctem_annual
 
 type (ctem_annual), save, target :: ctem_yr
@@ -1545,6 +1572,9 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: c2n_s_yr_g         !<
     real, allocatable, dimension(:) :: c2n_r_yr_g         !<
     real, allocatable, dimension(:) :: c2n_wp_yr_g        !<
+    real, allocatable, dimension(:) :: c2n_litr_yr_g      !<
+    real, allocatable, dimension(:) :: c2n_humus_yr_g     !<
+    real, allocatable, dimension(:) :: nhumtrs_yr_g       !<
 end type ctem_gridavg_annual
 
 type (ctem_gridavg_annual), save, target :: ctem_grd_yr
@@ -1666,6 +1696,9 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: c2n_s_yr_t         !<
       real, allocatable, dimension(:,:) :: c2n_r_yr_t         !<
       real, allocatable, dimension(:,:) :: c2n_wp_yr_t        !<
+      real, allocatable, dimension(:,:) :: c2n_litr_yr_t      !<
+      real, allocatable, dimension(:,:) :: c2n_humus_yr_t     !<
+      real, allocatable, dimension(:,:) :: nhumtrs_yr_t       !<
 end type ctem_tileavg_annual
 
 type (ctem_tileavg_annual), save, target :: ctem_tile_yr
@@ -1924,6 +1957,9 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%c2n_s(nlat,nmos),&
          vrot%c2n_r(nlat,nmos),&
          vrot%c2n_wp(nlat,nmos),&
+         vrot%c2n_litr(nlat,nmos),&
+         vrot%c2n_humus(nlat,nmos),&
+         vrot%nhumtrs(nlat,nmos),&
 
 ! allocated with nlat,nmos,ican:
          vrot%zolnc(nlat,nmos,ican),&
@@ -1968,6 +2004,9 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%appl_fert(nlat,nmos,iccp1),&
          vrot%ndep_amm(nlat,nmos,iccp1),&
          vrot%ndep_nit(nlat,nmos,iccp1),&
+         vrot%c2nveg_litr(nlat,nmos,iccp1),&
+         vrot%c2nveg_humus(nlat,nmos,iccp1),&
+         vrot%nhumtrsveg(nlat,nmos,iccp1),&
 
 ! allocated with nlat,nmos,{some number}:
          vrot%colddays(nlat,nmos,2),&
@@ -2120,6 +2159,9 @@ allocate(vgat%grclarea(ilg),&
          vgat%c2n_s(ilg),&
          vgat%c2n_r(ilg),&
          vgat%c2n_wp(ilg),&
+         vgat%c2n_litr(ilg),&
+         vgat%c2n_humus(ilg),&
+         vgat%nhumtrs(ilg),&
 
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
@@ -2291,6 +2333,9 @@ allocate(vgat%grclarea(ilg),&
          vgat%appl_fert(ilg,iccp1),&
          vgat%ndep_amm(ilg,iccp1),&
          vgat%ndep_nit(ilg,iccp1),&
+         vgat%c2nveg_litr(ilg,iccp1),&
+         vgat%c2nveg_humus(ilg,iccp1),&
+         vgat%nhumtrsveg(ilg,iccp1),&
 
 ! allocated with ilg,ignd:
 !        vgat%rgmgat(ilg,ignd),&
@@ -2395,6 +2440,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%c2n_s_mo (nlat,nmos,icc),&
          ctem_mo%c2n_r_mo (nlat,nmos,icc),&
          ctem_mo%c2n_wp_mo (nlat,nmos,icc),&
+         ctem_mo%c2n_litr_mo (nlat,nmos,iccp1),&
+         ctem_mo%c2n_humus_mo (nlat,nmos,iccp1),&
+         ctem_mo%nhumtrs_mo (nlat,nmos,iccp1),&
          ctem_mo%nep_mo (nlat,nmos,iccp1),&
          ctem_mo%litres_mo (nlat,nmos,iccp1),&
          ctem_mo%soilcres_mo (nlat,nmos,iccp1),&
@@ -2552,6 +2600,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%c2n_s_mo_g (nlat),&
          ctem_grd_mo%c2n_r_mo_g (nlat),&
          ctem_grd_mo%c2n_wp_mo_g (nlat),&
+         ctem_grd_mo%c2n_litr_mo_g (nlat),&
+         ctem_grd_mo%c2n_humus_mo_g (nlat),&
+         ctem_grd_mo%nhumtrs_mo_g (nlat),&
 !
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
@@ -2664,6 +2715,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%c2n_s_mo_t (nlat,nmos),&
          ctem_tile_mo%c2n_r_mo_t (nlat,nmos),&
          ctem_tile_mo%c2n_wp_mo_t (nlat,nmos),&
+         ctem_tile_mo%c2n_litr_mo_t (nlat,nmos),&
+         ctem_tile_mo%c2n_humus_mo_t (nlat,nmos),&
+         ctem_tile_mo%nhumtrs_mo_t (nlat,nmos),&
 !
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
@@ -2723,6 +2777,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%c2n_s_yr (nlat,nmos,icc),&
          ctem_yr%c2n_r_yr (nlat,nmos,icc),&
          ctem_yr%c2n_wp_yr (nlat,nmos,icc),&
+         ctem_yr%c2n_litr_yr (nlat,nmos,iccp1),&
+         ctem_yr%c2n_humus_yr (nlat,nmos,iccp1),&
+         ctem_yr%nhumtrs_yr (nlat,nmos,iccp1),&
          ctem_yr%nlitrmass_yr (nlat,nmos,iccp1),&
          ctem_yr%soilnmas_yr (nlat,nmos,iccp1),&
          ctem_yr%nh4_mass_yr (nlat,nmos,iccp1),&
@@ -2875,6 +2932,9 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%c2n_s_yr_g (nlat),&
          ctem_grd_yr%c2n_r_yr_g (nlat),&
          ctem_grd_yr%c2n_wp_yr_g (nlat),&
+         ctem_grd_yr%c2n_litr_yr_g (nlat),&
+         ctem_grd_yr%c2n_humus_yr_g (nlat),&
+         ctem_grd_yr%nhumtrs_yr_g (nlat),&
 !
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
@@ -2984,7 +3044,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%c2n_l_yr_t (nlat,nmos),&
          ctem_tile_yr%c2n_s_yr_t (nlat,nmos),&
          ctem_tile_yr%c2n_r_yr_t (nlat,nmos),&
-         ctem_tile_yr%c2n_wp_yr_t (nlat,nmos))
+         ctem_tile_yr%c2n_wp_yr_t (nlat,nmos),&
+         ctem_tile_yr%c2n_litr_yr_t (nlat,nmos),&
+         ctem_tile_yr%c2n_humus_yr_t (nlat,nmos),&
+         ctem_tile_yr%nhumtrs_yr_t (nlat,nmos))
 
 end subroutine alloc_ctem_vars
 !!@}
@@ -3083,6 +3146,9 @@ integer :: j,k,l,m
         vrot%c2n_s(j,k)             = 0.0
         vrot%c2n_r(j,k)             = 0.0
         vrot%c2n_wp(j,k)            = 0.0
+        vrot%c2n_litr(j,k)          = 0.0
+        vrot%c2n_humus(j,k)         = 0.0
+        vrot%nhumtrs(j,k)           = 0.0
 
         do l=1,ican
             vrot%ZOLNC(j,k,l)        = 0.0
@@ -3206,10 +3272,10 @@ integer :: j,k,l,m
             vrot%nleafns2sveg(j,k,l)    = 0.0
             vrot%nstemns2sveg(j,k,l)    = 0.0
             vrot%nrootns2sveg(j,k,l)    = 0.0
+            vrot%gl2bl_grass_nflux(j,k,l)= 0.0
             vrot%nlitrveg_l(j,k,l)      = 0.0
             vrot%nlitrveg_s(j,k,l)      = 0.0
             vrot%nlitrveg_r(j,k,l)      = 0.0
-            vrot%gl2bl_grass_nflux(j,k,l)= 0.0
             vrot%c2nveg_l(j,k,l)        = 0.0
             vrot%c2nveg_s(j,k,l)        = 0.0
             vrot%c2nveg_r(j,k,l)        = 0.0
@@ -3248,6 +3314,9 @@ integer :: j,k,l,m
                 vrot%appl_fert(j,k,l)       = 0.0
                 vrot%ndep_amm(j,k,l)        = 0.0
                 vrot%ndep_nit(j,k,l)        = 0.0
+                vrot%c2nveg_litr(j,k,l)     = 0.0
+                vrot%c2nveg_humus(j,k,l)    = 0.0
+                vrot%nhumtrsveg(j,k,l)      = 0.0
             end do !iccp1
 
    end do !nmos
@@ -3304,6 +3373,12 @@ do i=1,nltest
     ctem_grd_mo%nrootmassns_mo_g(i)=0.0
     ctem_grd_mo%nrootmasss_mo_g(i) =0.0
     ctem_grd_mo%ndemand_wp_mo_g(i) =0.0
+    ctem_grd_mo%c2n_l_mo_g(i)      =0.0
+    ctem_grd_mo%c2n_s_mo_g(i)      =0.0
+    ctem_grd_mo%c2n_r_mo_g(i)      =0.0
+    ctem_grd_mo%c2n_wp_mo_g(i)     =0.0
+    ctem_grd_mo%c2n_litr_mo_g(i)   =0.0
+    ctem_grd_mo%c2n_humus_mo_g(i)  =0.0
     ctem_grd_mo%nlitrmass_mo_g(i)  =0.0
     ctem_grd_mo%soilnmas_mo_g(i)   =0.0
 
@@ -3336,6 +3411,12 @@ do i=1,nltest
         ctem_tile_mo%nrootmassns_mo_t(i,m)=0.0
         ctem_tile_mo%nrootmasss_mo_t(i,m) =0.0
         ctem_tile_mo%ndemand_wp_mo_t(i,m) =0.0
+        ctem_tile_mo%c2n_l_mo_t(i,m)      =0.0
+        ctem_tile_mo%c2n_s_mo_t(i,m)      =0.0
+        ctem_tile_mo%c2n_r_mo_t(i,m)      =0.0
+        ctem_tile_mo%c2n_wp_mo_t(i,m)     =0.0
+        ctem_tile_mo%c2n_litr_mo_t(i,m)   =0.0
+        ctem_tile_mo%c2n_humus_mo_t(i,m)  =0.0
         ctem_tile_mo%nlitrmass_mo_t(i,m)  =0.0
         ctem_tile_mo%soilnmas_mo_t(i,m)   =0.0
 
@@ -3368,6 +3449,12 @@ do i=1,nltest
             ctem_mo%nrootmassns_mo(i,m,j)=0.0
             ctem_mo%nrootmasss_mo(i,m,j) =0.0
             ctem_mo%ndemand_wp_mo(i,m,j) =0.0
+            ctem_mo%c2n_l_mo(i,m,j)      =0.0
+            ctem_mo%c2n_s_mo(i,m,j)      =0.0
+            ctem_mo%c2n_r_mo(i,m,j)      =0.0
+            ctem_mo%c2n_wp_mo(i,m,j)     =0.0
+            ctem_mo%c2n_litr_mo(i,m,j)   =0.0
+            ctem_mo%c2n_humus_mo(i,m,j)  =0.0
             ctem_mo%nlitrmass_mo(i,m,j)  =0.0
             ctem_mo%soilnmas_mo(i,m,j)   =0.0
 
@@ -3379,6 +3466,8 @@ do i=1,nltest
             ctem_mo%no3_mass_mo(i,m,iccp1) =0.0
             ctem_mo%nlitrmass_mo(i,m,iccp1)=0.0
             ctem_mo%soilnmas_mo(i,m,iccp1) =0.0
+            ctem_mo%c2n_litr_mo(i,m,iccp1) =0.0
+            ctem_mo%c2n_humus_mo(i,m,iccp1)=0.0
   end do
 end do
 
@@ -3461,10 +3550,13 @@ do i=1,nltest
     ctem_grd_mo%nlitr_s_mo_g(i)      =0.0
     ctem_grd_mo%nlitr_r_mo_g(i)      =0.0
     ctem_grd_mo%gl2bl_grass_nflux_mo_g(i)=0.0
-    ctem_grd_mo%c2n_l_mo_g(i)        =0.0
-    ctem_grd_mo%c2n_s_mo_g(i)        =0.0
-    ctem_grd_mo%c2n_r_mo_g(i)        =0.0
-    ctem_grd_mo%c2n_wp_mo_g(i)       =0.0
+    ! ctem_grd_mo%c2n_l_mo_g(i)        =0.0
+    ! ctem_grd_mo%c2n_s_mo_g(i)        =0.0
+    ! ctem_grd_mo%c2n_r_mo_g(i)        =0.0
+    ! ctem_grd_mo%c2n_wp_mo_g(i)       =0.0
+    ! ctem_grd_mo%c2n_litr_mo_g(i)     =0.0
+    ! ctem_grd_mo%c2n_humus_mo_g(i)    =0.0
+    ctem_grd_mo%nhumtrs_mo_g(i)      =0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3545,10 +3637,13 @@ do i=1,nltest
         ctem_tile_mo%nlitr_s_mo_t(i,m)      =0.0
         ctem_tile_mo%nlitr_r_mo_t(i,m)      =0.0
         ctem_tile_mo%gl2bl_grass_nflux_mo_t(i,m)=0.0
-        ctem_tile_mo%c2n_l_mo_t(i,m)        =0.0
-        ctem_tile_mo%c2n_s_mo_t(i,m)        =0.0
-        ctem_tile_mo%c2n_r_mo_t(i,m)        =0.0
-        ctem_tile_mo%c2n_wp_mo_t(i,m)       =0.0
+        ! ctem_tile_mo%c2n_l_mo_t(i,m)        =0.0
+        ! ctem_tile_mo%c2n_s_mo_t(i,m)        =0.0
+        ! ctem_tile_mo%c2n_r_mo_t(i,m)        =0.0
+        ! ctem_tile_mo%c2n_wp_mo_t(i,m)       =0.0
+        ! ctem_tile_mo%c2n_litr_mo_t(i,m)     =0.0
+        ! ctem_tile_mo%c2n_humus_mo_t(i,m)    =0.0
+        ctem_tile_mo%nhumtrs_mo_t(i,m)      =0.0
 
         do j=1,icc
             ! per pft
@@ -3619,10 +3714,13 @@ do i=1,nltest
             ctem_mo%nlitr_s_mo(i,m,j)      =0.0
             ctem_mo%nlitr_r_mo(i,m,j)      =0.0
             ctem_mo%gl2bl_grass_nflux_mo(i,m,j)=0.0
-            ctem_mo%c2n_l_mo(i,m,j)        =0.0
-            ctem_mo%c2n_s_mo(i,m,j)        =0.0
-            ctem_mo%c2n_r_mo(i,m,j)        =0.0
-            ctem_mo%c2n_wp_mo(i,m,j)       =0.0
+            ! ctem_mo%c2n_l_mo(i,m,j)        =0.0
+            ! ctem_mo%c2n_s_mo(i,m,j)        =0.0
+            ! ctem_mo%c2n_r_mo(i,m,j)        =0.0
+            ! ctem_mo%c2n_wp_mo(i,m,j)       =0.0
+            ! ctem_mo%c2n_litr_mo(i,m,j)     =0.0
+            ! ctem_mo%c2n_humus_mo(i,m,j)    =0.0
+            ctem_mo%nhumtrs_mo(i,m,j)      =0.0
 
         end do
 
@@ -3647,6 +3745,9 @@ do i=1,nltest
         ctem_mo%appl_fert_mo(i,m,iccp1)    =0.0
         ctem_mo%ndep_amm_mo(i,m,iccp1)     =0.0
         ctem_mo%ndep_nit_mo(i,m,iccp1)     =0.0
+        ! ctem_mo%c2n_litr_mo(i,m,iccp1)     =0.0
+        ! ctem_mo%c2n_humus_mo(i,m,iccp1)    =0.0
+        ctem_mo%nhumtrs_mo(i,m,iccp1)      =0.0
     end do !nmtest
 end do ! nltest
 
@@ -3696,6 +3797,12 @@ do i=1,nltest
     ctem_grd_yr%nrootmassns_yr_g(i)=0.0
     ctem_grd_yr%nrootmasss_yr_g(i) =0.0
     ctem_grd_yr%ndemand_wp_yr_g(i) =0.0
+    ctem_grd_yr%c2n_l_yr_g(i)      =0.0
+    ctem_grd_yr%c2n_s_yr_g(i)      =0.0
+    ctem_grd_yr%c2n_r_yr_g(i)      =0.0
+    ctem_grd_yr%c2n_wp_yr_g(i)     =0.0
+    ctem_grd_yr%c2n_litr_yr_g(i)   =0.0
+    ctem_grd_yr%c2n_humus_yr_g(i)  =0.0
     ctem_grd_yr%nlitrmass_yr_g(i)  =0.0
     ctem_grd_yr%soilnmas_yr_g(i)   =0.0
     ctem_grd_yr%vgbiomas_yr_g(i)   =0.0
@@ -3776,10 +3883,7 @@ do i=1,nltest
     ctem_grd_yr%nlitr_s_yr_g(i)      =0.0
     ctem_grd_yr%nlitr_r_yr_g(i)      =0.0
     ctem_grd_yr%gl2bl_grass_nflux_yr_g(i)=0.0
-    ctem_grd_yr%c2n_l_yr_g(i)        =0.0
-    ctem_grd_yr%c2n_s_yr_g(i)        =0.0
-    ctem_grd_yr%c2n_r_yr_g(i)        =0.0
-    ctem_grd_yr%c2n_wp_yr_g(i)       =0.0
+    ctem_grd_yr%nhumtrs_yr_g(i)      =0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3808,6 +3912,12 @@ do i=1,nltest
         ctem_tile_yr%nrootmassns_yr_t(i,m)=0.0
         ctem_tile_yr%nrootmasss_yr_t(i,m) =0.0
         ctem_tile_yr%ndemand_wp_yr_t(i,m) =0.0
+        ctem_tile_yr%c2n_l_yr_t(i,m)      =0.0
+        ctem_tile_yr%c2n_s_yr_t(i,m)      =0.0
+        ctem_tile_yr%c2n_r_yr_t(i,m)      =0.0
+        ctem_tile_yr%c2n_wp_yr_t(i,m)     =0.0
+        ctem_tile_yr%c2n_litr_yr_t(i,m)   =0.0
+        ctem_tile_yr%c2n_humus_yr_t(i,m)  =0.0
         ctem_tile_yr%nlitrmass_yr_t(i,m)  =0.0
         ctem_tile_yr%soilnmas_yr_t(i,m)   =0.0
         ctem_tile_yr%vgbiomas_yr_t(i,m)   =0.0
@@ -3888,10 +3998,7 @@ do i=1,nltest
         ctem_tile_yr%nlitr_s_yr_t(i,m)      =0.0
         ctem_tile_yr%nlitr_r_yr_t(i,m)      =0.0
         ctem_tile_yr%gl2bl_grass_nflux_yr_t(i,m)=0.0
-        ctem_tile_yr%c2n_l_yr_t(i,m)        =0.0
-        ctem_tile_yr%c2n_s_yr_t(i,m)        =0.0
-        ctem_tile_yr%c2n_r_yr_t(i,m)        =0.0
-        ctem_tile_yr%c2n_wp_yr_t(i,m)       =0.0
+        ctem_tile_yr%nhumtrs_yr_t(i,m)      =0.0
 
         do j=1,icc
             ! per pft
@@ -3920,6 +4027,12 @@ do i=1,nltest
             ctem_yr%nrootmassns_yr(i,m,j)=0.0
             ctem_yr%nrootmasss_yr(i,m,j) =0.0
             ctem_yr%ndemand_wp_yr(i,m,j) =0.0
+            ctem_yr%c2n_l_yr(i,m,j)      =0.0
+            ctem_yr%c2n_s_yr(i,m,j)      =0.0
+            ctem_yr%c2n_r_yr(i,m,j)      =0.0
+            ctem_yr%c2n_wp_yr(i,m,j)     =0.0
+            ctem_yr%c2n_litr_yr(i,m,j)   =0.0
+            ctem_yr%c2n_humus_yr(i,m,j)  =0.0
             ctem_yr%nlitrmass_yr(i,m,j)  =0.0
             ctem_yr%soilnmas_yr(i,m,j)   =0.0
             ctem_yr%vgbiomas_yr(i,m,j)   =0.0
@@ -3991,10 +4104,7 @@ do i=1,nltest
             ctem_yr%nlitr_s_yr(i,m,j)      =0.0
             ctem_yr%nlitr_r_yr(i,m,j)      =0.0
             ctem_yr%gl2bl_grass_nflux_yr(i,m,j)=0.0
-            ctem_yr%c2n_l_yr(i,m,j)        =0.0
-            ctem_yr%c2n_s_yr(i,m,j)        =0.0
-            ctem_yr%c2n_r_yr(i,m,j)        =0.0
-            ctem_yr%c2n_wp_yr(i,m,j)       =0.0
+            ctem_yr%nhumtrs_yr(i,m,j)      =0.0
 
         end do
 
@@ -4025,6 +4135,9 @@ do i=1,nltest
         ctem_yr%appl_fert_yr(i,m,iccp1)   =0.0
         ctem_yr%ndep_amm_yr(i,m,iccp1)    =0.0
         ctem_yr%ndep_nit_yr(i,m,iccp1)    =0.0
+        ctem_yr%c2n_litr_yr(i,m,iccp1)    =0.0
+        ctem_yr%c2n_humus_yr(i,m,iccp1)   =0.0
+        ctem_yr%nhumtrs_yr(i,m,iccp1)     =0.0
 
     end do !nmtest
 end do ! nltest
