@@ -305,13 +305,20 @@ else
   DELDIAG=''
 fi
 
+# Delete time series files to tape
+if [ $with_del_tser -eq 1 ]; then
+  DELTSER="canesm_delete_tser:${chunk_size}m"
+else
+  DELTSER=''
+fi
+
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg make_dump_job_${runid}
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER"
+JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
