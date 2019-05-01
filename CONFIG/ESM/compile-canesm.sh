@@ -76,7 +76,6 @@ nemo_opts=''
 compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env nemo_config=$nemo_config $nemo_opts $CCRNSRC \
     > .compile-canesm-cannemo-$$.log 2>&1 &
 
-
 wait
 
 # Create symlinks to build directories for CanAM and CanCPL
