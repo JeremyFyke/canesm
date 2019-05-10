@@ -150,7 +150,7 @@ do 120 j= 1,icc
 
          nlitrveg_l(i,j) = (bl2ltr_grass_cflux(i,j)/bleafmas(i,j))*nbleafmas(i,j)
 
-     else !trees and crops
+     elseif(pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !trees and crops
 
         if (lfstatus(i,j).eq.3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
