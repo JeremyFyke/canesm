@@ -255,19 +255,21 @@ do 260 j= 1, iccp1
             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
             write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
             call xit ('nitrification',-200)
-        elseif (no3_mass_out(i,j) .lt. 0.0) then
+        endif
+        if (no3_mass_out(i,j) .lt. 0.0) then
             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
             write(*,*)'no3_mass = ',no3_mass_out(i,j)
             call xit ('nitrification',-300)
         endif
 
         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)+nitrifveg(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in nitrate pool in nitrification &
-                         subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-        elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-(nitrifveg(i,j)+&
-                 no_nitveg(i,j)+n2o_nitveg(i,j))).gt.ntolerance) then
-              write(*,*)'imbalance in ammonium pool in nitrification &
-                         subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+            write(*,*)'imbalance in nitrate pool in nitrification &
+            subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
+        endif
+        if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-(nitrifveg(i,j)+&
+            no_nitveg(i,j)+n2o_nitveg(i,j))).gt.ntolerance) then
+            write(*,*)'imbalance in ammonium pool in nitrification &
+            subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
         endif
 
       endif

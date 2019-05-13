@@ -197,6 +197,7 @@ do 210 j= 1, iccp1
                write(*,*)'imbalance in nitrate pool within the denitrification &
                           subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
          endif
+         
       endif
 
 220   continue

@@ -13,7 +13,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s,    &
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot,      &
                        gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh,          &
-                       afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg,                        &
+                       afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltrestep, screstep,    &
 !-------------------- inputs above this line
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,          &
                        nstemmass_g, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s,     &
@@ -125,6 +125,8 @@ real,intent(in), dimension(ilg,icc)      :: rootns2s        !<carbon flux from n
 real,intent(in), dimension(ilg,icc)      :: gl2bl_grass_cflux  !<carbon flux from gleafmas to bleafmass (\f$kg C/m^2 day\f$)
 real,intent(in), dimension(ilg,icc)      :: bl2ltr_grass_cflux !<litter carbon flux from bleafmas to litrmass (\f$kg C/m^2 day\f$)
 real,intent(in), dimension(ilg,iccp1)    :: humtrsvg        !<humification rate individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in), dimension(ilg,iccp1)    :: ltrestep        !<litter c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
+real,intent(in), dimension(ilg,iccp1)    :: screstep        !<soil c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
 
 !----- outputs
 
@@ -240,63 +242,65 @@ real :: ns2t_nleaf_ratio             !<ratio of non-structural to total N leaf p
 real :: ns2t_nstem_ratio             !<ratio of non-structural to total N stem pools for individual PFTs
 real :: ns2t_nroot_ratio             !<ratio of non-structural to total N root pools for individual PFTs
 real,parameter :: initial_c2n= 1.E10 !<arbitrary value for the initial C:N ratios
-real,dimension(ilg)       :: ngleafmas_ns_g  !<grid avg. non-structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: ngleafmas_s_g   !<grid avg. structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: nstemmass_ns_g  !<grid avg. non-structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: nstemmass_s_g   !<grid avg. structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: nrootmass_ns_g  !<grid avg. non-structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: nrootmass_s_g   !<grid avg. structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: pno3_mass       !<previous nitrate mass before being updated (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: pnh4_mass       !<previous ammonium mass before being updated (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: pngleafmas      !<previous green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pngleafmas_ns   !<previous non-structural green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pngleafmas_s    !<previous structural green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnbleafmas      !<previous brown leaf nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnstemmass      !<previous stem nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnstemmass_ns   !<previous non-structural stem nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnstemmass_s    !<previous structural stem nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnrootmass      !<previous root nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnrootmass_ns   !<previous non-structural root nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: pnrootmass_s    !<previous structural root nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: pnlitrmass      !<previous litter nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: psoilnmas       !<previous soil organic nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnh4_mass_g     !<previous grid avg. NH4+ mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pno3_mass_g     !<previous grid avg. NO3- mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pngleafmas_g    !<previous grid avg. green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pngleafmas_ns_g !<previous grid avg. non-structural green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pngleafmas_s_g  !<previous grid avg. structural green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnbleafmas_g    !<previous grid avg. brown leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnstemmass_g    !<previous grid avg. stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnstemmass_ns_g !<previous grid avg. non-structural stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnstemmass_s_g  !<previous grid avg. structural stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnrootmass_g    !<previous grid avg. root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnrootmass_ns_g !<previous grid avg. non-structural root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnrootmass_s_g  !<previous grid avg. structural root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: pnlitrmass_g    !<previous grid avg. litter nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: psoilnmas_g     !<previous grid avg. soil organic nitrogen mass coming into n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)       :: barefrac        !<bare fraction of each grid cell
-real,dimension(ilg,iccp1) :: solctempavg     !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
-real,dimension(ilg,iccp1) :: denitveg        !<total denitrification outflux from no3_mass pool for individual PFTs + bareground (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: denit           !<grid avg. total denitrification outflux from NO3- pool (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: appl_fert_g     !<grid avg. applied nitrogen fertilizer (\f$g N /m^2 day\f$)
-real,dimension(ilg,icc)   :: nuptakeveg_nh4  !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nuptake_nh4     !<grid avg. total nh4+ uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nuptakeveg_no3  !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nuptake_no3     !<grid avg. total no3- uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_l    !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_s    !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_r    !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nntchveg_l      !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nntchveg_s      !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: nntchveg_r      !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nntch_l         !<grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nntch_s         !<grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg)       :: nntch_r         !<grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ly_ngleafmasmax !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: ly_nstemmassmax !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: ly_nrootmassmax !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
-
-
+real,dimension(ilg)       :: ngleafmas_ns_g   !<grid avg. non-structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: ngleafmas_s_g    !<grid avg. structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nstemmass_ns_g   !<grid avg. non-structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nstemmass_s_g    !<grid avg. structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nrootmass_ns_g   !<grid avg. non-structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: nrootmass_s_g    !<grid avg. structural root nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: pno3_mass        !<previous nitrate mass before being updated (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: pnh4_mass        !<previous ammonium mass before being updated (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: pngleafmas       !<previous green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pngleafmas_ns    !<previous non-structural green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pngleafmas_s     !<previous structural green leaf nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnbleafmas       !<previous brown leaf nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnstemmass       !<previous stem nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnstemmass_ns    !<previous non-structural stem nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnstemmass_s     !<previous structural stem nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnrootmass       !<previous root nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnrootmass_ns    !<previous non-structural root nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: pnrootmass_s     !<previous structural root nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: pnlitrmass       !<previous litter nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: psoilnmas        !<previous soil organic nitrogen mass before being updated (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnh4_mass_g      !<previous grid avg. NH4+ mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pno3_mass_g      !<previous grid avg. NO3- mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pngleafmas_g     !<previous grid avg. green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pngleafmas_ns_g  !<previous grid avg. non-structural green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pngleafmas_s_g   !<previous grid avg. structural green leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnbleafmas_g     !<previous grid avg. brown leaf nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnstemmass_g     !<previous grid avg. stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnstemmass_ns_g  !<previous grid avg. non-structural stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnstemmass_s_g   !<previous grid avg. structural stem nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnrootmass_g     !<previous grid avg. root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnrootmass_ns_g  !<previous grid avg. non-structural root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnrootmass_s_g   !<previous grid avg. structural root nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: pnlitrmass_g     !<previous grid avg. litter nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: psoilnmas_g      !<previous grid avg. soil organic nitrogen mass coming into n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)       :: barefrac         !<bare fraction of each grid cell
+real,dimension(ilg,iccp1) :: solctempavg      !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
+real,dimension(ilg,iccp1) :: denitveg         !<total denitrification outflux from no3_mass pool for individual PFTs + bareground (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: denit            !<grid avg. total denitrification outflux from NO3- pool (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: appl_fert_g      !<grid avg. applied nitrogen fertilizer (\f$g N /m^2 day\f$)
+real,dimension(ilg,icc)   :: nuptakeveg_nh4   !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nuptake_nh4      !<grid avg. total nh4+ uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: nuptakeveg_no3   !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nuptake_no3      !<grid avg. total no3- uptake (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_l     !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_s     !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_r     !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: nntchveg_l       !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: nntchveg_s       !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: nntchveg_r       !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nntch_l          !<grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nntch_s          !<grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg)       :: nntch_r          !<grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ly_ngleafmasmax  !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: ly_nstemmassmax  !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: ly_nrootmassmax  !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1) :: nmineralveg_litr !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: nmineralveg_humus!<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: nimmobilveg_nh4  !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1) :: nimmobilveg_no3  !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 !***************************************************************************************************************
 temp = 0.0
 ns2t_nleaf_ratio= 0.0
@@ -599,6 +603,11 @@ do 120 i = il1, il2
      call nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, litrmass, soilcmas, &
      nlitrmass, soilnmas, nhumtrsveg)
 
+!--- Nitrogen Mineralization & Immobilization
+
+     call nmineralimm(il1, il2, spinfast, soilcmas, nlitrmass, soilnmas,&
+     nh4_mass, no3_mass, c2nveg_litr, c2nveg_humus, ltrestep, screstep, &
+     nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
 
 !---Updating NH4+ & NO3- Pools
 

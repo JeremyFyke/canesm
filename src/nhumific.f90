@@ -34,7 +34,7 @@ integer                     :: iday        !<day of year
 integer,intent(in)          :: spinfast    !<spinup factor for soil carbon & nitrogen pools
 integer,dimension(icc)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real,dimension(ilg,icc)     :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
-real,intent(in), dimension(ilg,iccp1) :: humtrsvg       !<humification rate individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: humtrsvg       !<c humification rate individual PFTs + bare (\f$kg c/m^2\f$)
 real,intent(in), dimension(ilg,iccp1) :: litrmass       !<litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
 real,intent(in), dimension(ilg,iccp1) :: soilcmas       !<soil carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
 real,intent(in), dimension(ilg,iccp1) :: nlitrmass      !<litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
@@ -97,7 +97,8 @@ do 140 j= 1, iccp1
               write(*,*)'nlitrmass_out = ',nlitrmass_out(i,j)
               write(*,*)'nhumtrsveg    = ',nhumtrsveg(i,j)
               call xit ('nhumific',-100)
-          elseif (soilnmas_out(i,j).lt.0.0) then
+          endif
+          if (soilnmas_out(i,j).lt.0.0) then
               write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
               write(*,*)'soilnmas_in  = ',soilnmas_in(i,j)
               write(*,*)'soilnmas_out = ',soilnmas_out(i,j)
@@ -106,15 +107,12 @@ do 140 j= 1, iccp1
           endif
 
           if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nhumtrsveg(i,j)).gt.ntolerance) then
-
               write(*,*)'imbalance in nlitrmasa pool within the nhumific &
                          subroutine at (i)=',i,'pft=',j
-
-          elseif (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
-
+          endif
+          if (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
               write(*,*)'imbalance in soilnmas pool within the nhumific &
                          subroutine at (i)=',i,'pft=',j
-
           endif
 
         endif !for spinfast

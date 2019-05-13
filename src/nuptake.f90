@@ -380,25 +380,29 @@ do 290 j= 1, icc
              write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
              write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
              call xit ('nuptake',-500)
-         elseif (no3_mass_out(i,j).lt.0.0) then
+         endif
+         if (no3_mass_out(i,j).lt.0.0) then
              write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
              write(*,*)'no3_mass = ',no3_mass_out(i,j)
              call xit ('nuptake',-600)
-         elseif (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
+         endif
+         if (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
              write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
              write(*,*)'nrootmass = ',nrootmass_out(i,j)
              call xit ('nuptake',-700)
          endif
       !
          if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance) then
-               write(*,*)'imbalance in nitrate pool within the nuptake subroutine &
-                          at (i)=',i,'pft=',j  !Note: j=10 is bareground
-         elseif (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance) then
-               write(*,*)'imbalance in ammonium pool within the nuptake subroutine &
-                          at (i)=',i,'pft=',j  !Note: j=10 is bareground
-         elseif (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j)).gt.ntolerance) then
-           write(*,*)'imbalance in nrootmass pool in nuptake subroutine &
-                      at (i)=',i,'pft=',j
+             write(*,*)'imbalance in nitrate pool within the nuptake subroutine &
+             at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         endif
+         if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance) then
+             write(*,*)'imbalance in ammonium pool within the nuptake subroutine &
+             at (i)=',i,'pft=',j  !Note: j=10 is bareground
+         endif
+         if (abs(nrootmass_in(i,j)-nrootmass_out(i,j)+nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j)).gt.ntolerance) then
+             write(*,*)'imbalance in nrootmass pool in nuptake subroutine &
+             at (i)=',i,'pft=',j
          endif
 
        endif

@@ -2292,8 +2292,8 @@ if (Ncycle_on) then
                     tltrleaf,              tltrstem,              tltrroot,              gl2bl_grass_cflux,    &
                     bl2ltr_grass_cflux,    re_alloc_sr2l,         ailcg,                 lfthrs,               &
                     afrleaf_redu_nh,       afrleaf_redu_sh,       lygleafmasmax,         lystemmassmax,        &
-                    lyrootmassmax,         humtrsvg,              ngleafmas,             ngleafmas_g,          &
-                    ngleafmas_ns,                                                                              &
+                    lyrootmassmax,         humtrsvg,              ltrestep,              screstep,             &
+                    ngleafmas,             ngleafmas_g,           ngleafmas_ns,                                &
                     ngleafmas_s,           nbleafmas,             nbleafmas_g,           nstemmass,            &
                     nstemmass_g,           nstemmass_ns,          nstemmass_s,           nrootmass,            &
                     nrootmass_g,           nrootmass_ns,          nrootmass_s,           nlitrmass,            &

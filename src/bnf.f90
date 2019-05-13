@@ -225,7 +225,8 @@ do 290 j= 1, iccp1
               write(*,*)'imbalance in ammonium pool within the bnf &
                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
           endif
-       endif
+          
+      endif
 
 300   continue
 290   continue

@@ -450,25 +450,26 @@ do 200 j= 1, icc
               write(*,*)'ngleafmas lt zero at i=',i,' for pft=',j
               write(*,*)'ngleafmas_out = ',ngleafmas_out(i,j)
              call xit ('nallocate',-200)
-          elseif (nstemmass_out(i,j).lt.0.0) then
+          endif
+          if (nstemmass_out(i,j).lt.0.0) then
              write(*,*)'nstemmass lt zero at i=',i,' for pft=',j
              write(*,*)'nstemmass_out = ',nstemmass_out(i,j)
              call xit ('nallocate',-300)
-          elseif (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
+          endif
+          if (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
              write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
              write(*,*)'nrootmass_out = ',nrootmass_out(i,j)
              call xit ('nallocate',-400)
           endif
 
          if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) + nntchveg_l(i,j)).gt.ntolerance) then
-                write(*,*)'imbalance in ngleafmas pool within the nallocate &
-                           subroutine at (i)=',i,'pft=',j
-         elseif (abs(nstemmass_in(i,j) - nstemmass_out(i,j) + nntchveg_s(i,j)).gt.ntolerance) then
-               write(*,*)'imbalance in nstemmass pool within the nallocate &
-                          subroutine at (i)=',i,'pft=',j
-         elseif (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nntchveg_r(i,j)).gt.ntolerance) then
-               write(*,*)'imbalance in nrootmass pool within the nallocate &
-                          subroutine at (i)=',i,'pft=',j
+             write(*,*)'imbalance in ngleafmas pool within the nallocate subroutine at (i)=',i,'pft=',j
+         endif
+         if (abs(nstemmass_in(i,j) - nstemmass_out(i,j) + nntchveg_s(i,j)).gt.ntolerance) then
+             write(*,*)'imbalance in nstemmass pool within the nallocate subroutine at (i)=',i,'pft=',j
+         endif
+         if (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nntchveg_r(i,j)).gt.ntolerance) then
+             write(*,*)'imbalance in nrootmass pool within the nallocate subroutine at (i)=',i,'pft=',j
          endif
 
        endif
