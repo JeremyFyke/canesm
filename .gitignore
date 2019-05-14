@@ -15,3 +15,5 @@ outputFiles/*
 journal.md
 inputFiles/*
 src/#*
+*.sh
+Makefile
