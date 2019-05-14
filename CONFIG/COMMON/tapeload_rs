@@ -4,8 +4,16 @@ set -e
 # load files from tape and save them for a new runid / year
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# config file
-canesm_cfg_file=canesm.cfg
+canesm_cfg_file=canesm.cfg	# config file
+
+runid_in=p2-pictrl		# Parent runid to be used as restart
+date_in=5549_m12		# Restart date in the parent run
+
+runid_out=runid_out		# Runid of your run
+date_out=5549_m12		# Restart date of your run
+
+archive_class=crd_cccma 	# long term
+#archive_class=crd_short_term 	# short term
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -41,17 +49,6 @@ fi
 echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
-
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-runid_in=p2-pictrl		# Parent runid to be used as restart
-date_in=5549_m12		# Restart date in the parent run
-
-runid_out=runid_out		# Runid of your run
-date_out=5549_m12		# Restart date of your run
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
-archive_class=crd_cccma # long term
-#archive_class=crd_short_term # short term
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -113,13 +110,15 @@ release x y
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
 # Untar the ocean restart and save
-mkdir mc_${runid_out}_${date_out}_nemors
-cd mc_${runid_out}_${date_out}_nemors
-mv ../mc_${runid_in}_${date_in}_nemors.tar .
-tar -xvf mc_${runid_in}_${date_in}_nemors.tar
-release mc_${runid_in}_${date_in}_nemors.tar
-cd ../
-save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+if [ -s mc_${runid_in}_${date_in}_nemors.tar ] ; then
+  mkdir mc_${runid_out}_${date_out}_nemors
+  cd mc_${runid_out}_${date_out}_nemors
+  mv ../mc_${runid_in}_${date_in}_nemors.tar .
+  tar -xvf mc_${runid_in}_${date_in}_nemors.tar
+  release mc_${runid_in}_${date_in}_nemors.tar
+  cd ../
+  save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+fi
 
 # Deal with the coupler restart
 mkdir mc_${runid_out}_${date_out}_cplrs
