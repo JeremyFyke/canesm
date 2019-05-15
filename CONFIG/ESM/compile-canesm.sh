@@ -1,4 +1,5 @@
 #! /bin/sh
+set -e
 # Compilation script for CanESM5
 #
 #  *** SETTINGS ***
@@ -72,9 +73,8 @@ echo "Compiling CanNEMO..."
 nemo_opts=''
 [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" nemo_add_cpp_keys=$nemo_add_cpp_keys"
 [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys"
-compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env $nemo_opts $CCRNSRC \
+compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env nemo_config=$nemo_config $nemo_opts $CCRNSRC \
     > .compile-canesm-cannemo-$$.log 2>&1 &
-
 
 wait
 

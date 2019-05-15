@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 . REPLACEMENT_PATH_TO_SOURCE
 
@@ -59,6 +60,9 @@ modljob_sfx=modljob_${TRUEHOST}_$stamp
 
 # Create jobdefs file with all variable definitions
 cat ${canesm_cfg_file} | bash -x - 2>&1 | grep '^+ ' | sed 's/+ //' | grep '[^ ]=[^ ]' > $jobdefs
+# reverse the order of variables as only the first value is used by cccjob when a variable is defined multiple times.
+tac $jobdefs > $jobdefs.rev
+mv $jobdefs.rev $jobdefs
 
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
