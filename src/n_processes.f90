@@ -30,7 +30,9 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nre_allocveg_r2l, nleafns2s, nleafns2sveg, nstemns2s, nstemns2sveg, nrootns2s, nrootns2sveg,   &
                        nlitr_l, nlitrveg_l, nlitr_s, nlitrveg_s, nlitr_r, nlitrveg_r, gl2bl_grass_nflux_gavg,         &
                        gl2bl_grass_nflux, c2n_l, c2nveg_l, c2n_s, c2nveg_s, c2n_r, c2nveg_r, c2n_wp, c2nveg_wp,       &
-                       c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg)
+                       c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg, nmineral_litr,            &
+                       nmineralveg_litr, nmineral_humus, nmineralveg_humus, nimmobil_nh4, nimmobilveg_nh4,            &
+                       nimmobil_no3, nimmobilveg_no3)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
@@ -209,7 +211,14 @@ real,intent(out), dimension(ilg,iccp1)   :: c2nveg_humus           !<simulated C
 real,intent(out), dimension(ilg)         :: c2n_humus              !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
 real,intent(out), dimension(ilg,iccp1)   :: nhumtrsveg             !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nhumtrs                !<grid avg. N humification from litter mass (\f$g N/m^2 day\f$)
-
+real,intent(out), dimension(ilg,iccp1)   :: nmineralveg_litr       !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1)   :: nmineralveg_humus      !<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1)   :: nimmobilveg_nh4        !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,iccp1)   :: nimmobilveg_no3        !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nmineral_litr          !<grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nmineral_humus         !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nimmobil_nh4           !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 !----- variables updated
 
 real,intent(inout), dimension(ilg,iccp1) :: nh4_mass       !<ammonium mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -297,10 +306,7 @@ real,dimension(ilg)       :: nntch_r          !<grid avg. net change in nrootmas
 real,dimension(ilg,icc)   :: ly_ngleafmasmax  !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: ly_nstemmassmax  !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: ly_nrootmassmax  !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: nmineralveg_litr !<N mineralization from litter pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: nmineralveg_humus!<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: nimmobilveg_nh4  !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1) :: nimmobilveg_no3  !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+
 !***************************************************************************************************************
 temp = 0.0
 ns2t_nleaf_ratio= 0.0
@@ -380,7 +386,11 @@ do 80 i= il1, il2
    nuptake_a_actl_nh4(i)= 0.0
    nuptake_a_actl_no3(i)= 0.0
    gl2bl_grass_nflux_gavg(i) = 0.0
-   nhumtrs(i)= 0.0
+   nhumtrs(i)       = 0.0
+   nmineral_litr(i) = 0.0
+   nmineral_humus(i)= 0.0
+   nimmobil_nh4(i)  = 0.0
+   nimmobil_no3(i)  = 0.0
 
    do 90 j= 1, iccp1
       appl_fert(i,j)   = 0.0
@@ -620,12 +630,16 @@ do 160 j= 1, iccp1
                                                      - nvolveg(i,j)             &
                                                      - nitrifveg(i,j)           &
                                                      - no_nitveg(i,j)           &
-                                                     - n2o_nitveg(i,j))
+                                                     - n2o_nitveg(i,j)          &
+                                                     + nmineralveg_litr(i,j)    &
+                                                     + nmineralveg_humus(i,j)   &
+                                                     - nimmobilveg_nh4(i,j))
 
       no3_mass(i,j)= no3_mass(i,j) + real(spinfast)*((0.5*ndeposit(i)/365.)     &
                                                      + nitrifveg(i,j)           &
                                                      - denitveg(i,j)            &
-                                                     - nleachveg(i,j))
+                                                     - nleachveg(i,j)           &
+                                                     - nimmobilveg_no3(i,j))
 
        if (j.le.icc) then
            nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast)*(nuptakeveg_nh4(i,j))
@@ -646,8 +660,12 @@ do 160 j= 1, iccp1
          write(*,*)'nitrifveg(i,j)        = ',nitrifveg(i,j)
          write(*,*)'no_nitveg(i,j)        = ',no_nitveg(i,j)
          write(*,*)'n2o_nitveg(i,j)       = ',n2o_nitveg(i,j)
+         write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
+         write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
+         write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
 
-         temp  = nvolveg(i,j) + nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j)
+         temp  =  nvolveg(i,j) + nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j) &
+                + nimmobilveg_nh4(i,j)
          if (j.le.icc) then
             write(*,*)'nuptakeveg_nh4(i,j)= ',nuptakeveg_nh4(i,j)
             temp = temp + nuptakeveg_nh4(i,j)
@@ -657,6 +675,7 @@ do 160 j= 1, iccp1
          nitrifveg(i,j) = nitrifveg(i,j) - nitrifveg(i,j) *abs(nh4_mass(i,j))/temp
          no_nitveg(i,j) = no_nitveg(i,j) - no_nitveg(i,j) *abs(nh4_mass(i,j))/temp
          n2o_nitveg(i,j)= n2o_nitveg(i,j)- n2o_nitveg(i,j)*abs(nh4_mass(i,j))/temp
+         nimmobilveg_nh4(i,j)= nimmobilveg_nh4(i,j) - nimmobilveg_nh4(i,j)*abs(nh4_mass(i,j))/temp
          nh4_mass(i,j)  = 0.0
          temp = 0.0
       endif
@@ -668,8 +687,9 @@ do 160 j= 1, iccp1
          write(*,*)'nitrifveg(i,j)         = ',nitrifveg(i,j)
          write(*,*)'denitveg(i,j)          = ',denitveg(i,j)
          write(*,*)'nleachveg(i,j)         = ',nleachveg(i,j)
+         write(*,*)'nimmobilveg_no3(i,j)   = ',nimmobilveg_no3(i,j)
 
-         temp = denitveg(i,j) + nleachveg(i,j)
+         temp = denitveg(i,j) + nleachveg(i,j) + nimmobilveg_no3(i,j)
          if (j.le.icc) then
              write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
              temp = temp + nuptakeveg_no3(i,j)
@@ -677,6 +697,7 @@ do 160 j= 1, iccp1
          endif
          denitveg(i,j)  = denitveg(i,j) - denitveg(i,j) *abs(no3_mass(i,j))/temp
          nleachveg(i,j) = nleachveg(i,j)- nleachveg(i,j)*abs(no3_mass(i,j))/temp
+         nimmobilveg_no3(i,j)= nimmobilveg_no3(i,j) - nimmobilveg_no3(i,j)*abs(no3_mass(i,j))/temp
          no3_mass(i,j)  = 0.0
          temp = 0.0
       endif
@@ -862,14 +883,30 @@ do 180 j= 1, icc
 !--- NITROGEN LITTER MASS
 
 do 240 i = il1, il2
-   do 250 j= 1, icc
+   do 250 j= 1, iccp1
+     if (j.le.icc)then
+         nlitrmass(i,j) =  nlitrmass(i,j) + nlitrveg_l(i,j) + nlitrveg_s(i,j) &
+                         + nlitrveg_r(i,j)- nhumtrsveg(i,j) - nmineralveg_litr(i,j)
+     else
+         nlitrmass(i,j) =  nlitrmass(i,j) - nhumtrsveg(i,j) - nmineralveg_litr(i,j)
+     endif
 
-    nlitrmass(i,j) =  nlitrmass(i,j) + nlitrveg_l(i,j) + nlitrveg_s(i,j) &
-                    + nlitrveg_r(i,j)- nhumtrsveg(i,j)
+     if (nlitrmass(i,j).lt.0.0) then
+        write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
+        write(*,*)'nlitrmass(i,j)       = ',nlitrmass(i,j)
+        write(*,*)'nlitrveg_l(i,j)      = ',nlitrveg_l(i,j)
+        write(*,*)'nlitrveg_s(i,j)      = ',nlitrveg_s(i,j)
+        write(*,*)'nlitrveg_r(i,j)      = ',nlitrveg_r(i,j)
+        write(*,*)'nhumtrsveg(i,j)      = ',nhumtrsveg(i,j)
+        write(*,*)'nmineralveg_litr(i,j)= ',nmineralveg_litr(i,j)
+        temp =  nhumtrsveg(i,j) + nmineralveg_litr(i,j)
+        nhumtrsveg(i,j)       = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j))/temp
+        nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j) *abs(nlitrmass(i,j))/temp
+        nlitrmass(i,j)  = 0.0
+        temp = 0.0
+     endif
 
 250 continue
-    nlitrmass(i,iccp1) =  nlitrmass(i,iccp1) - nhumtrsveg(i,iccp1)
-
 240 continue
 
 !--- NITROGEN SOIL ORGANIC MASS
@@ -877,7 +914,22 @@ do 240 i = il1, il2
 do 260 j= 1, iccp1
    do 270 i = il1, il2
 
-        soilnmas(i,j) =  soilnmas(i,j) + nhumtrsveg(i,j)
+      soilnmas(i,j) =  soilnmas(i,j) + real(spinfast)*(  nhumtrsveg(i,j)        &
+                                                       - nmineralveg_humus(i,j) &
+                                                       + nimmobilveg_nh4(i,j)   &
+                                                       + nimmobilveg_no3(i,j))
+      if (soilnmas(i,j).lt.0.0) then
+          write(*,*)'soilnmas lt zero at i = ',i,' for pft=',j
+          write(*,*)'soilnmas(i,j)         = ',soilnmas(i,j)
+          write(*,*)'nhumtrsveg(i,j)       = ',nhumtrsveg(i,j)
+          write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
+          write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
+          write(*,*)'nimmobilveg_no3(i,j)  = ',nimmobilveg_no3(i,j)
+          temp =  nmineralveg_humus(i,j)
+          nmineralveg_humus(i,j) = nmineralveg_humus(i,j) - nmineralveg_humus(i,j) *abs(soilnmas(i,j))/temp
+          soilnmas(i,j)  = 0.0
+          temp = 0.0
+      endif
 
 270 continue
 260 continue
@@ -957,6 +1009,11 @@ do 280 i = il1, il2
           nleach(i)  = nleach(i)  + nleachveg(i,j)*fcancmx(i,j)
           !gavg. N humification from litter mass (g N/m2 day)
           nhumtrs(i) = nhumtrs(i) + nhumtrsveg(i,j)*fcancmx(i,j)
+          !gavg. N mineralization & immobilization (g N/m2 day)
+          nmineral_litr(i) = nmineral_litr(i)  + nmineralveg_litr(i,j) *fcancmx(i,j)
+          nmineral_humus(i)= nmineral_humus(i) + nmineralveg_humus(i,j)*fcancmx(i,j)
+          nimmobil_nh4(i)  = nimmobil_nh4(i)   + nimmobilveg_nh4(i,j)  *fcancmx(i,j)
+          nimmobil_no3(i)  = nimmobil_no3(i)   + nimmobilveg_no3(i,j)  *fcancmx(i,j)
 
           barefrac(i)= barefrac(i)      - fcancmx(i,j)
 
@@ -964,20 +1021,24 @@ do 280 i = il1, il2
 
        no_nitdenitveg(i,iccp1)  = no_nitveg(i,iccp1)  + no_denitveg(i,iccp1)
        n2o_nitdenitveg(i,iccp1) = n2o_nitveg(i,iccp1) + n2o_denitveg(i,iccp1)
-
-       nh4_mass_g(i)  = nh4_mass_g(i) + nh4_mass(i,iccp1)    *barefrac(i)
-       no3_mass_g(i)  = no3_mass_g(i) + no3_mass(i,iccp1)    *barefrac(i)
-       nlitrmass_g(i) = nlitrmass_g(i)+ nlitrmass(i,iccp1)   *barefrac(i)
-       soilnmas_g(i)  = soilnmas_g(i) + soilnmas(i,iccp1)    *barefrac(i)
-       nvol(i)        = nvol(i)       + nvolveg(i,iccp1)     *barefrac(i)
-       nleach(i)      = nleach(i)     + nleachveg(i,iccp1)   *barefrac(i)
-       nitrif(i)      = nitrif(i)     + nitrifveg(i,iccp1)   *barefrac(i)
-       no_nit(i)      = no_nit(i)     + no_nitveg(i,iccp1)   *barefrac(i)
-       n2o_nit(i)     = n2o_nit(i)    + n2o_nitveg(i,iccp1)  *barefrac(i)
-       denit(i)       = denit(i)      + denitveg(i,iccp1)    *barefrac(i)
-       no_denit(i)    = no_denit(i)   + no_denitveg(i,iccp1) *barefrac(i)
-       n2o_denit(i)   = n2o_denit(i)  + n2o_denitveg(i,iccp1)*barefrac(i)
-       n2_denit(i)    = n2_denit(i)   + n2_denitveg(i,iccp1) *barefrac(i)
+       !bare fraction
+       nh4_mass_g(i)    = nh4_mass_g(i) + nh4_mass(i,iccp1)    *barefrac(i)
+       no3_mass_g(i)    = no3_mass_g(i) + no3_mass(i,iccp1)    *barefrac(i)
+       nlitrmass_g(i)   = nlitrmass_g(i)+ nlitrmass(i,iccp1)   *barefrac(i)
+       soilnmas_g(i)    = soilnmas_g(i) + soilnmas(i,iccp1)    *barefrac(i)
+       nvol(i)          = nvol(i)       + nvolveg(i,iccp1)     *barefrac(i)
+       nleach(i)        = nleach(i)     + nleachveg(i,iccp1)   *barefrac(i)
+       nitrif(i)        = nitrif(i)     + nitrifveg(i,iccp1)   *barefrac(i)
+       no_nit(i)        = no_nit(i)     + no_nitveg(i,iccp1)   *barefrac(i)
+       n2o_nit(i)       = n2o_nit(i)    + n2o_nitveg(i,iccp1)  *barefrac(i)
+       denit(i)         = denit(i)      + denitveg(i,iccp1)    *barefrac(i)
+       no_denit(i)      = no_denit(i)   + no_denitveg(i,iccp1) *barefrac(i)
+       n2o_denit(i)     = n2o_denit(i)  + n2o_denitveg(i,iccp1)*barefrac(i)
+       n2_denit(i)      = n2_denit(i)   + n2_denitveg(i,iccp1) *barefrac(i)
+       nmineral_litr(i) = nmineral_litr(i) + nmineralveg_litr(i,iccp1) *barefrac(i)
+       nmineral_humus(i)= nmineral_humus(i)+ nmineralveg_humus(i,iccp1)*barefrac(i)
+       nimmobil_nh4(i)  = nimmobil_nh4(i)  + nimmobilveg_nh4(i,iccp1)  *barefrac(i)
+       nimmobil_no3(i)  = nimmobil_no3(i)  + nimmobilveg_no3(i,iccp1)  *barefrac(i)
 
        !---gavg. total NO & N2O losses from both nitrification and denitrification
        no_nitdenit(i) = no_nit(i) + no_denit(i)
@@ -1071,16 +1132,16 @@ do 300 i = il1, il2   !j = 1, icc
 
 310 continue
 
-    !bare ground
+    !bare fraction
      if (nlitrmass(i,iccp1).ne.0.0) then
         c2nveg_litr(i,iccp1)= litrmass(i,iccp1)*1000./nlitrmass(i,iccp1)
      endif
      c2n_litr(i)= c2n_litr(i)+ c2nveg_litr(i,iccp1)*barefrac(i)
+
      if (soilnmas(i,iccp1).ne.0.0) then
         c2nveg_humus(i,iccp1)= soilcmas(i,iccp1)*1000./soilnmas(i,iccp1)
      endif
      c2n_humus(i)= c2n_humus(i)+ c2nveg_humus(i,iccp1)*barefrac(i)
-
 
 300 continue
 
@@ -1106,8 +1167,9 @@ if (spinfast.eq.1) then
        nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
        nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
        nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
-       nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrs,    &
-       nhumtrsveg)
+       nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, &
+       nhumtrs, nmineralveg_litr, nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4,    &
+       nimmobil_nh4, nimmobilveg_no3, nimmobil_no3)
 
 
 endif

@@ -1139,6 +1139,14 @@ contains
         real, pointer, dimension(:,:)   :: c2n_humusrow
         real, pointer, dimension(:,:,:) :: nhumtrsvegrow
         real, pointer, dimension(:,:)   :: nhumtrsrow
+        real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
+        real, pointer, dimension(:,:)   :: nmineral_litrrow
+        real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
+        real, pointer, dimension(:,:)   :: nmineral_humusrow
+        real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
+        real, pointer, dimension(:,:)   :: nimmobil_nh4row
+        real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
+        real, pointer, dimension(:,:)   :: nimmobil_no3row
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
         ! GAT version:
@@ -1419,6 +1427,14 @@ contains
         real, pointer, dimension(:)   :: c2n_humusgat
         real, pointer, dimension(:,:) :: nhumtrsveggat
         real, pointer, dimension(:)   :: nhumtrsgat
+        real, pointer, dimension(:,:) :: nmineralveg_litrgat
+        real, pointer, dimension(:)   :: nmineral_litrgat
+        real, pointer, dimension(:,:) :: nmineralveg_humusgat
+        real, pointer, dimension(:)   :: nmineral_humusgat
+        real, pointer, dimension(:,:) :: nimmobilveg_nh4gat
+        real, pointer, dimension(:)   :: nimmobil_nh4gat
+        real, pointer, dimension(:,:) :: nimmobilveg_no3gat
+        real, pointer, dimension(:)   :: nimmobil_no3gat
 
         real, pointer, dimension(:)   :: tcurm
         real, pointer, dimension(:)   :: srpcuryr
@@ -2430,6 +2446,14 @@ contains
         c2n_humusrow       => vrot%c2n_humus
         nhumtrsvegrow      => vrot%nhumtrsveg
         nhumtrsrow         => vrot%nhumtrs
+        nmineralveg_litrrow=> vrot%nmineralveg_litr
+        nmineral_litrrow   => vrot%nmineral_litr
+        nmineralveg_humusrow=> vrot%nmineralveg_humus
+        nmineral_humusrow  => vrot%nmineral_humus
+        nimmobilveg_nh4row => vrot%nimmobilveg_nh4
+        nimmobil_nh4row    => vrot%nimmobil_nh4
+        nimmobilveg_no3row => vrot%nimmobilveg_no3
+        nimmobil_no3row    => vrot%nimmobil_no3
 
         ! >>>>>>>>>>>>>>>>>>>>>>>>>>
         ! GAT:
@@ -2766,6 +2790,14 @@ contains
         c2n_humusgat        => vgat%c2n_humus
         nhumtrsveggat       => vgat%nhumtrsveg
         nhumtrsgat          => vgat%nhumtrs
+        nmineralveg_litrgat => vgat%nmineralveg_litr
+        nmineral_litrgat    => vgat%nmineral_litr
+        nmineralveg_humusgat=> vgat%nmineralveg_humus
+        nmineral_humusgat   => vgat%nmineral_humus
+        nimmobilveg_nh4gat  => vgat%nimmobilveg_nh4
+        nimmobil_nh4gat     => vgat%nimmobil_nh4
+        nimmobilveg_no3gat  => vgat%nimmobilveg_no3
+        nimmobil_no3gat     => vgat%nimmobil_no3
 
         ! mosaic level variables (CLASS):
 
@@ -3216,6 +3248,9 @@ contains
                     c2n_rgat, c2nveg_rgat, c2n_wpgat, c2nveg_wpgat,          &
                     c2n_litrgat, c2nveg_litrgat, c2n_humusgat,               &
                     c2nveg_humusgat, nhumtrsgat, nhumtrsveggat,              &
+                    nmineral_litrgat, nmineralveg_litrgat, nmineral_humusgat,&
+                    nmineralveg_humusgat, nimmobil_nh4gat,nimmobilveg_nh4gat,&
+                    nimmobil_no3gat, nimmobilveg_no3gat,                     &
         !          thicaccgat_m,ipeatlandgat,pddgat,& this line commented out.
                     ilmos,       jlmos,       iwmos,        jwmos,           &
                     nml,      fcancmxrow,  rmatcrow,    zolncrow,  paicrow,  &
@@ -3296,7 +3331,10 @@ contains
                     c2n_lrow, c2nveg_lrow, c2n_srow, c2nveg_srow,            &
                     c2n_rrow, c2nveg_rrow, c2n_wprow, c2nveg_wprow,          &
                     c2n_litrrow, c2nveg_litrrow, c2n_humusrow,               &
-                    c2nveg_humusrow, nhumtrsrow, nhumtrsvegrow)
+                    c2nveg_humusrow, nhumtrsrow, nhumtrsvegrow,              &
+                    nmineral_litrrow, nmineralveg_litrrow, nmineral_humusrow,&
+                    nmineralveg_humusrow, nimmobil_nh4row,nimmobilveg_nh4row,&
+                    nimmobil_no3row, nimmobilveg_no3row)
 
             !-----------------------------------------------------------------------
             !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3554,8 +3592,10 @@ contains
                         &       c2n_lgat, c2nveg_lgat, c2n_sgat, c2nveg_sgat, c2n_rgat,  &
                         &       c2nveg_rgat, c2n_wpgat, c2nveg_wpgat, c2n_litrgat,       &
                         &       c2nveg_litrgat, c2n_humusgat, c2nveg_humusgat,           &
-                        &       nhumtrsgat, nhumtrsveggat)
-
+                        &       nhumtrsgat, nhumtrsveggat, nmineral_litrgat,             &
+                        &       nmineralveg_litrgat, nmineral_humusgat,                  &
+                        &       nmineralveg_humusgat, nimmobil_nh4gat,nimmobilveg_nh4gat,&
+                        &       nimmobil_no3gat, nimmobilveg_no3gat)
 
 !                     !    ----------calculate degree days for mosspht Vmax seasonality (only once per day)------
 !                     do   i = 1, nml
@@ -3765,7 +3805,11 @@ contains
                 &       c2nveg_srow,      c2n_rrow,          c2nveg_rrow,      &
                 &       c2n_wprow,        c2nveg_wprow,      c2n_litrrow,      &
                 &       c2nveg_litrrow,   c2n_humusrow,      c2nveg_humusrow,  &
-                &       nhumtrsrow,       nhumtrsvegrow,                       &
+                &       nhumtrsrow,       nhumtrsvegrow,     nmineral_litrrow, &
+                &       nmineralveg_litrrow,                 nmineral_humusrow,&
+                &       nmineralveg_humusrow,                nimmobil_nh4row,  &
+                &       nimmobilveg_nh4row,                  nimmobil_no3row,  &
+                &       nimmobilveg_no3row,                                    &
                         !    ----
                 &       ilmos,       jlmos,       iwmos,      jwmos,           &
                 &       nml,         fcancmxgat,  rmatcgat,   zolncgat,paicgat,&
@@ -3853,7 +3897,10 @@ contains
                 &       c2nveg_sgat,        c2n_rgat,        c2nveg_rgat,       &
                 &       c2n_wpgat,          c2nveg_wpgat,    c2n_litrgat,       &
                 &       c2nveg_litrgat,     c2n_humusgat,    c2nveg_humusgat,   &
-                &       nhumtrsgat,         nhumtrsveggat)
+                &       nhumtrsgat,         nhumtrsveggat,   nmineral_litrgat,  &
+                &       nmineralveg_litrgat,nmineral_humusgat,                  &
+                &       nmineralveg_humusgat,nimmobil_nh4gat,nimmobilveg_nh4gat,&
+                &       nimmobil_no3gat,    nimmobilveg_no3gat)
 
             if(ncount.eq.nday) then
 

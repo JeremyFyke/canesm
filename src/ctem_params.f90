@@ -188,6 +188,7 @@ real, parameter :: coeff_p_no3 = 1.0        !<coeff. to control how much of the 
 real, parameter :: b_nh4       = 1.0        !<sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
 real, parameter :: b_no3       = 1.0        !<sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
 real, parameter :: kphalf      = 3.0        !<half-saturation constant for nitrogen uptake, following Wania et al. (2012)
+real, parameter :: const_c2n_humus = 13.0   !<constant C:N ratio for the humus pool used in nMineralImm.f90
 real, dimension(:), allocatable :: nresorp_coeff !<leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
 real, dimension(:), allocatable :: c2n_lmax !>max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
 real, dimension(:), allocatable :: c2n_smax !>max stem C:N ratio for individual PFTs, following Wania et al. (2012)
@@ -770,7 +771,7 @@ subroutine readin_params
         nstemmassmax,&
         nrootmassmax,&
         re_alloc,&
-        nresorp_coeff,& 
+        nresorp_coeff,&
         c2n_lmax,&
         c2n_smax,&
         c2n_rmax,&

@@ -5,21 +5,23 @@
 !!unless mentioned all pools are in g.N/m2
 !!unless mentioned all fluxes are in units of g.N/m2.day
 !!
-subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass,   &
-                    nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, ngleafmas, pngleafmas,        &
-                    ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g, pngleafmas_ns_g, ngleafmas_s,&
-                    pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas, pnbleafmas, nbleafmas_g, pnbleafmas_g,       &
-                    nstemmass, pnstemmass, nstemmass_g, pnstemmass_g, nstemmass_ns, pnstemmass_ns, nstemmass_ns_g,       &
-                    pnstemmass_ns_g, nstemmass_s, pnstemmass_s, nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass,    &
-                    nrootmass_g, pnrootmass_g, nrootmass_ns, pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s,&
-                    pnrootmass_s, nrootmass_s_g, pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g,       &
-                    soilnmas, psoilnmas, soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif,   &
-                    denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,&
-                    nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,    &
-                    nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,         &
-                    nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s, nntchveg_l,&
-                    nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r,lfstatus, nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s,&
-                    nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrs, nhumtrsveg)
+subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass,    &
+                    nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, ngleafmas, pngleafmas,         &
+                    ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g, pngleafmas_ns_g, ngleafmas_s, &
+                    pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas, pnbleafmas, nbleafmas_g, pnbleafmas_g,        &
+                    nstemmass, pnstemmass, nstemmass_g, pnstemmass_g, nstemmass_ns, pnstemmass_ns, nstemmass_ns_g,        &
+                    pnstemmass_ns_g, nstemmass_s, pnstemmass_s, nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass,     &
+                    nrootmass_g, pnrootmass_g, nrootmass_ns, pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, &
+                    pnrootmass_s, nrootmass_s_g, pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g,        &
+                    soilnmas, psoilnmas, soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif,    &
+                    denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3, &
+                    nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,     &
+                    nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,          &
+                    nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s, nntchveg_l, &
+                    nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r,lfstatus, nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s, &
+                    nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, nhumtrs, nmineralveg_litr,&
+                    nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4, nimmobil_nh4, nimmobilveg_no3,     &
+                    nimmobil_no3)
 !--------------------------------------------------------------------------
 !08 Nov 2018   - this subroutine checks if the various N fluxes
 !A. Asaadi       between the different pools balance properly to
@@ -155,7 +157,14 @@ real,dimension(ilg,icc),intent(in)      :: gl2bl_grass_nflux      !<N flux from 
 real,dimension(ilg),intent(in)          :: gl2bl_grass_nflux_gavg !<grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(in)    :: nhumtrsveg       !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nhumtrs          !<grid avg. N humification from litter mass (\f$g N/m^2 day\f$)
-
+real,dimension(ilg,iccp1),intent(in)    :: nmineralveg_litr !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(in)    :: nmineralveg_humus!<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(in)    :: nimmobilveg_nh4  !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1),intent(in)    :: nimmobilveg_no3  !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nmineral_litr    !<grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nmineral_humus   !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nimmobil_nh4     !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg),intent(in)          :: nimmobil_no3     !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 
 !-------------------------------------------------------------------
 !to check N budget we go through each pool for each vegetation type.
@@ -169,21 +178,24 @@ do 100 j = 1, iccp1
                                +  (0.5*ndeposit(i)/365.) &
                                +  nitrifveg(i,j)         &
                                -  denitveg(i,j)          &
-                               -  nleachveg(i,j)))
+                               -  nleachveg(i,j)         &
+                               -  nimmobilveg_no3(i,j)))
        if (j.le.icc) then
           diff1 = abs(diff1 - nuptakeveg_no3(i,j))
        endif
 
        if(diff1.gt.ntolerance) then
           write(*,*)''
-          write(*,*)'no3_mass       = ',no3_mass(i,j)
-          write(*,*)'pno3_mass      = ',pno3_mass(i,j)
-          write(*,*)'ndeposit       = ',0.5*ndeposit(i)/365.
-          write(*,*)'nitrifveg      = ',nitrifveg(i,j)
-          write(*,*)'denitveg       = ',denitveg(i,j)
-          write(*,*)'nleachveg      = ',nleachveg(i,j)
+          write(*,*)'no3_mass(',i,',',j,')       = ',no3_mass(i,j)
+          write(*,*)'pno3_mass(',i,',',j,')      = ',pno3_mass(i,j)
+          write(*,*)'ndeposit(',i,',',j,')       = ',0.5*ndeposit(i)/365.
+          write(*,*)'nitrifveg(',i,',',j,')      = ',nitrifveg(i,j)
+          write(*,*)'denitveg(',i,',',j,')       = ',denitveg(i,j)
+          write(*,*)'nleachveg(',i,',',j,')      = ',nleachveg(i,j)
+          write(*,*)'nimmobilveg_no3(',i,',',j,')= ',nimmobilveg_no3(i,j)
+
           if (j.le.icc) then
-           write(*,*)'nuptakeveg_no3 = ',nuptakeveg_no3(i,j)
+           write(*,*)'nuptakeveg_no3(',i,',',j,')= ',nuptakeveg_no3(i,j)
           endif
           write(*,*)''
           write(*,*)'imbalance in Nitrate pool at (i)=',i,'pft=',j  !Note: j=10 is bareground
@@ -207,24 +219,30 @@ do 120 j = 1, iccp1
                                       - nvolveg(i,j)           &
                                       - nitrifveg(i,j)         &
                                       - no_nitveg(i,j)         &
-                                      - n2o_nitveg(i,j)))
+                                      - n2o_nitveg(i,j)        &
+                                      + nmineralveg_litr(i,j)  &
+                                      + nmineralveg_humus(i,j) &
+                                      - nimmobilveg_nh4(i,j)))
         if (j.le.icc) then
            diff1 = abs(diff1 - nuptakeveg_nh4(i,j))
         endif
 
         if(diff1.gt.ntolerance)then
           write(*,*)''
-          write(*,*)'nh4_mass       = ',nh4_mass(i,j)
-          write(*,*)'pnh4_mass      = ',pnh4_mass(i,j)
-          write(*,*)'bnfveg         = ',bnfveg(i,j)
-          write(*,*)'ndeposit       = ',ndeposit(i)
-          write(*,*)'appl_fert      = ',appl_fert(i,j)
-          write(*,*)'nvolveg        = ',nvolveg(i,j)
-          write(*,*)'nitrifveg      = ',nitrifveg(i,j)
-          write(*,*)'no_nitveg      = ',no_nitveg(i,j)
-          write(*,*)'n2o_nitveg     = ',n2o_nitveg(i,j)
+          write(*,*)'nh4_mass(',i,',',j,')        = ',nh4_mass(i,j)
+          write(*,*)'pnh4_mass(',i,',',j,')       = ',pnh4_mass(i,j)
+          write(*,*)'bnfveg(',i,',',j,')          = ',bnfveg(i,j)
+          write(*,*)'ndeposit(',i,',',j,')        = ',ndeposit(i)
+          write(*,*)'appl_fert(',i,',',j,')       = ',appl_fert(i,j)
+          write(*,*)'nvolveg(',i,',',j,')         = ',nvolveg(i,j)
+          write(*,*)'nitrifveg(',i,',',j,')       = ',nitrifveg(i,j)
+          write(*,*)'no_nitveg(',i,',',j,')       = ',no_nitveg(i,j)
+          write(*,*)'n2o_nitveg(',i,',',j,')      = ',n2o_nitveg(i,j)
+          write(*,*)'nmineralveg_litr(',i,',',j,')= ',nmineralveg_litr(i,j)
+         write(*,*)'nmineralveg_humus(',i,',',j,')= ',nmineralveg_humus(i,j)
+         write(*,*)'nimmobilveg_nh4(',i,',',j,')  = ',nimmobilveg_nh4(i,j)
           if (j.le.icc) then
-            write(*,*)'nuptakeveg_nh4= ',nuptakeveg_nh4(i,j)
+            write(*,*)'nuptakeveg_nh4(',i,',',j,')= ',nuptakeveg_nh4(i,j)
           endif
           write(*,*)''
           write(*,*)'imbalance in Ammonium pool at (i)=',i,'pft=',j
@@ -504,9 +522,10 @@ do 220 j = 1, iccp1
                                            + nlitrveg_l(i,j) &
                                            + nlitrveg_s(i,j) &
                                            + nlitrveg_r(i,j) &
-                                           - nhumtrsveg(i,j)))
+                                           - nhumtrsveg(i,j) &
+                                           - nmineralveg_litr(i,j)))
           else
-            diff1 = abs(nlitrmass(i,j) - nhumtrsveg(i,j))
+            diff1 = abs(nlitrmass(i,j) - nhumtrsveg(i,j) - nmineralveg_litr(i,j))
           endif
           if(abs(diff1) .gt. ntolerance)then
            write(*,*)''
@@ -516,6 +535,7 @@ do 220 j = 1, iccp1
            write(*,*)'nlitrveg_s(',i,',',j,')= ',nlitrveg_s(i,j)
            write(*,*)'nlitrveg_r(',i,',',j,')= ',nlitrveg_r(i,j)
            write(*,*)'nhumtrsveg(',i,',',j,')= ',nhumtrsveg(i,j)
+           write(*,*)'nmineralveg_litr(',i,',',j,')= ',nmineralveg_litr(i,j)
            write(*,*)''
            write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
            write(*,*)''
@@ -531,14 +551,19 @@ do 220 j = 1, iccp1
 do 240 j = 1, iccp1
    do 250 i = il1, il2
           diff1 = 0.0
-          diff1 = abs(soilnmas(i,j) - (  psoilnmas(i,j) &
-                                       + nhumtrsveg(i,j)))
+          diff1 = abs(soilnmas(i,j) - (  psoilnmas(i,j)         &
+                                       + nhumtrsveg(i,j)        &
+                                       - nmineralveg_humus(i,j) &
+                                       + nimmobilveg_nh4(i,j)   &
+                                       + nimmobilveg_no3(i,j)))
           if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'soilnmas (',i,',',j,') = ',soilnmas(i,j)
-           write(*,*)'psoilnmas(',i,',',j,') = ',psoilnmas(i,j)
-           write(*,*)'nhumtrsveg(',i,',',j,')= ',nhumtrsveg(i,j)
-
+           write(*,*)'soilnmas (',i,',',j,')        = ',soilnmas(i,j)
+           write(*,*)'psoilnmas(',i,',',j,')        = ',psoilnmas(i,j)
+           write(*,*)'nhumtrsveg(',i,',',j,')       = ',nhumtrsveg(i,j)
+           write(*,*)'nmineralveg_humus(',i,',',j,')= ',nmineralveg_humus(i,j)
+           write(*,*)'nimmobilveg_nh4(',i,',',j,')  = ',nimmobilveg_nh4(i,j)
+           write(*,*)'nimmobilveg_no3(',i,',',j,')  = ',nimmobilveg_no3(i,j)
            write(*,*)''
            write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
            write(*,*)''
@@ -556,27 +581,33 @@ do 260 i = il1, il2
 
         !--- NH4+ (i.e., ammonium) pool
         diff1 = 0.0
-        diff1 = abs(nh4_mass_g(i) - (  pnh4_mass_g(i)+ bnf(i)     &
-                                     + (0.5*ndeposit(i)/365.)     &
-                                     + appl_fert_g(i)             &
-                                     - nvol(i)                    &
-                                     - nitrif(i)                  &
-                                     - no_nit(i)                  &
-                                     - n2o_nit(i)                 &
-                                     - nuptake_nh4(i)))
+        diff1 = abs(nh4_mass_g(i) - (  pnh4_mass_g(i)+ bnf(i) &
+                                     + (0.5*ndeposit(i)/365.) &
+                                     + appl_fert_g(i)         &
+                                     - nvol(i)                &
+                                     - nitrif(i)              &
+                                     - no_nit(i)              &
+                                     - n2o_nit(i)             &
+                                     - nuptake_nh4(i)         &
+                                     + nmineral_litr(i)       &
+                                     + nmineral_humus(i)      &
+                                     - nimmobil_nh4(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nh4_mass_g (',i,')= ',nh4_mass_g(i)
-           write(*,*)'pnh4_mass_g(',i,')= ',pnh4_mass_g(i)
-           write(*,*)'bnf        (',i,')= ',bnf(i)
-           write(*,*)'ndeposit   (',i,')= ',0.5*ndeposit(i)/365.
-           write(*,*)'appl_fert_g(',i,')= ',appl_fert_g(i)
-           write(*,*)'nvol       (',i,')= ',nvol(i)
-           write(*,*)'nitrif     (',i,')= ',nitrif(i)
-           write(*,*)'no_nit     (',i,')= ',no_nit(i)
-           write(*,*)'n2o_nit    (',i,')= ',n2o_nit(i)
-           write(*,*)'nuptake    (',i,')= ',nuptake_nh4(i)
+           write(*,*)'nh4_mass_g (',i,')   = ',nh4_mass_g(i)
+           write(*,*)'pnh4_mass_g(',i,')   = ',pnh4_mass_g(i)
+           write(*,*)'bnf        (',i,')   = ',bnf(i)
+           write(*,*)'ndeposit   (',i,')   = ',0.5*ndeposit(i)/365.
+           write(*,*)'appl_fert_g(',i,')   = ',appl_fert_g(i)
+           write(*,*)'nvol       (',i,')   = ',nvol(i)
+           write(*,*)'nitrif     (',i,')   = ',nitrif(i)
+           write(*,*)'no_nit     (',i,')   = ',no_nit(i)
+           write(*,*)'n2o_nit    (',i,')   = ',n2o_nit(i)
+           write(*,*)'nuptake    (',i,')   = ',nuptake_nh4(i)
+           write(*,*)'nmineral_litr(',i,') = ',nmineralveg_litr(i,j)
+           write(*,*)'nmineral_humus(',i,')= ',nmineralveg_humus(i,j)
+           write(*,*)'nimmobil_nh4(',i,')  = ',nimmobilveg_nh4(i,j)
            write(*,*)''
            write(*,*)'imbalance in grid averaged ammonium pool at (i)=',i
            write(*,*)''
@@ -592,17 +623,19 @@ do 260 i = il1, il2
                                      + nitrif(i)              &
                                      - denit(i)               &
                                      - nleach(i)              &
-                                     - nuptake_no3(i)))
+                                     - nuptake_no3(i)         &
+                                     - nimmobil_no3(i)))
 
         if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'no3_mass_g (',i,')= ',no3_mass_g(i)
-           write(*,*)'pno3_mass_g(',i,')= ',pno3_mass_g(i)
-           write(*,*)'ndeposit   (',i,')= ',ndeposit(i)
-           write(*,*)'nitrif     (',i,')= ',nitrif(i)
-           write(*,*)'denit      (',i,')= ',denit(i)
-           write(*,*)'nleach     (',i,')= ',nleach(i)
-           write(*,*)'nuptake    (',i,')= ',nuptake_no3(i)
+           write(*,*)'no3_mass_g (',i,') = ',no3_mass_g(i)
+           write(*,*)'pno3_mass_g(',i,') = ',pno3_mass_g(i)
+           write(*,*)'ndeposit   (',i,') = ',ndeposit(i)
+           write(*,*)'nitrif     (',i,') = ',nitrif(i)
+           write(*,*)'denit      (',i,') = ',denit(i)
+           write(*,*)'nleach     (',i,') = ',nleach(i)
+           write(*,*)'nuptake    (',i,') = ',nuptake_no3(i)
+           write(*,*)'nimmobil_no3(',i,')= ',nimmobil_no3(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged nitrate pool at (i)=',i
            write(*,*)''
@@ -685,16 +718,18 @@ do 260 i = il1, il2
                                       + nlitr_l(i)      &
                                       + nlitr_s(i)      &
                                       + nlitr_r(i)      &
-                                      - nhumtrs(i)))
+                                      - nhumtrs(i)      &
+                                      - nmineral_litr(i)))
 
          if(diff1 .gt. ntolerance)then
            write(*,*)''
-           write(*,*)'nlitrmass_g (',i,')= ',nlitrmass_g(i)
-           write(*,*)'pnlitrmass_g(',i,')= ',pnlitrmass_g(i)
-           write(*,*)'nlitr_l     (',i,')= ',nlitr_l(i)
-           write(*,*)'nlitr_s     (',i,')= ',nlitr_s(i)
-           write(*,*)'nlitr_r     (',i,')= ',nlitr_r(i)
-           write(*,*)'nhumtrs     (',i,')= ',nhumtrs(i)
+           write(*,*)'nlitrmass_g (',i,') = ',nlitrmass_g(i)
+           write(*,*)'pnlitrmass_g(',i,') = ',pnlitrmass_g(i)
+           write(*,*)'nlitr_l     (',i,') = ',nlitr_l(i)
+           write(*,*)'nlitr_s     (',i,') = ',nlitr_s(i)
+           write(*,*)'nlitr_r     (',i,') = ',nlitr_r(i)
+           write(*,*)'nhumtrs     (',i,') = ',nhumtrs(i)
+           write(*,*)'nmineral_litr(',i,')= ',nmineral_litr(i)
            write(*,*)''
            write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
            write(*,*)''
@@ -704,14 +739,20 @@ do 260 i = il1, il2
 
         !--- soilnmas
         diff1 = 0.0
-        diff1 = abs(soilnmas_g(i) - (  psoilnmas_g(i) &
-                                     + nhumtrs(i)))
+        diff1 = abs(soilnmas_g(i) - (  psoilnmas_g(i)   &
+                                     + nhumtrs(i)       &
+                                     - nmineral_humus(i)&
+                                     + nimmobil_nh4(i)  &
+                                     + nimmobil_no3(i)))
 
         if(diff1 .gt. ntolerance)then
           write(*,*)''
-          write(*,*)'soilnmas_g (',i,')= ',soilnmas_g(i)
-          write(*,*)'psoilnmas_g(',i,')= ',psoilnmas_g(i)
-          write(*,*)'nhumtrs    (',i,')= ',nhumtrs(i)
+          write(*,*)'soilnmas_g (',i,')   = ',soilnmas_g(i)
+          write(*,*)'psoilnmas_g(',i,')   = ',psoilnmas_g(i)
+          write(*,*)'nhumtrs    (',i,')   = ',nhumtrs(i)
+          write(*,*)'nmineral_humus(',i,')= ',nmineral_humus(i)
+          write(*,*)'nimmobil_nh4(',i,')  = ',nimmobil_nh4(i)
+          write(*,*)'nimmobil_no3(',i,')  = ',nimmobil_no3(i)
           write(*,*)''
           write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
           write(*,*)''

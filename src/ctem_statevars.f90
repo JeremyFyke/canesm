@@ -342,6 +342,10 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: c2nveg_litr            !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:,:) :: c2nveg_humus           !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:,:) :: nhumtrsveg             !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nmineralveg_litr       !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nmineralveg_humus      !<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nimmobilveg_nh4        !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: nimmobilveg_no3        !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 
 ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !<grid averaged green leaf area index
@@ -460,6 +464,10 @@ type veg_rot
     real, allocatable, dimension(:,:) :: c2n_litr           !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2n_humus          !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: nhumtrs            !<grid avg. N humification (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nmineral_litr      !<grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nmineral_humus     !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nimmobil_nh4       !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nimmobil_no3       !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 
 !allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc       !<lumped log of roughness length for class' 4 pfts
@@ -718,6 +726,10 @@ type veg_gat
     real, allocatable, dimension(:) :: c2n_litr           !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
     real, allocatable, dimension(:) :: c2n_humus          !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
     real, allocatable, dimension(:) :: nhumtrs            !<grid avg. N humification (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nmineral_litr      !<grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nmineral_humus     !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nimmobil_nh4       !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: nimmobil_no3       !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: gppveg     !<gross primary productity for each pft
     real, allocatable, dimension(:,:) :: nepveg     !<net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
                                                     !<of c related to spatial expansion Not used JM Jun 2014
@@ -762,6 +774,10 @@ type veg_gat
     real, allocatable, dimension(:,:) :: c2nveg_litr           !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: c2nveg_humus          !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
     real, allocatable, dimension(:,:) :: nhumtrsveg            !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nmineralveg_litr      !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nmineralveg_humus     !<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nimmobilveg_nh4       !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: nimmobilveg_no3       !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 
     integer, allocatable, dimension(:) :: ipeatland !<Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !<Depth of peat column (m)
@@ -965,6 +981,10 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: c2n_litr_t      !<
       real, allocatable, dimension(:,:) :: c2n_humus_t     !<
       real, allocatable, dimension(:,:) :: nhumtrs_t       !<
+      real, allocatable, dimension(:,:) :: nmineral_litr_t !<
+      real, allocatable, dimension(:,:) :: nmineral_humus_t!<
+      real, allocatable, dimension(:,:) :: nimmobil_nh4_t  !<
+      real, allocatable, dimension(:,:) :: nimmobil_no3_t  !<
 end type ctem_tile_level
 
 type (ctem_tile_level), save, target :: ctem_tile
@@ -1081,6 +1101,10 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: c2n_litr_mo      !<
       real, allocatable, dimension(:,:,:) :: c2n_humus_mo     !<
       real, allocatable, dimension(:,:,:) :: nhumtrs_mo       !<
+      real, allocatable, dimension(:,:,:) :: nmineral_litr_mo !<
+      real, allocatable, dimension(:,:,:) :: nmineral_humus_mo!<
+      real, allocatable, dimension(:,:,:) :: nimmobil_nh4_mo  !<
+      real, allocatable, dimension(:,:,:) :: nimmobil_no3_mo  !<
 end type ctem_monthly
 
 type (ctem_monthly), save, target :: ctem_mo
@@ -1206,6 +1230,10 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: c2n_litr_mo_g      !<
     real, allocatable, dimension(:) :: c2n_humus_mo_g     !<
     real, allocatable, dimension(:) :: nhumtrs_mo_g       !<
+    real, allocatable, dimension(:) :: nmineral_litr_mo_g !<
+    real, allocatable, dimension(:) :: nmineral_humus_mo_g!<
+    real, allocatable, dimension(:) :: nimmobil_nh4_mo_g  !<
+    real, allocatable, dimension(:) :: nimmobil_no3_mo_g  !<
 end type ctem_gridavg_monthly
 
 type (ctem_gridavg_monthly), save, target :: ctem_grd_mo
@@ -1333,6 +1361,10 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: c2n_litr_mo_t      !<
       real, allocatable, dimension(:,:) :: c2n_humus_mo_t     !<
       real, allocatable, dimension(:,:) :: nhumtrs_mo_t       !<
+      real, allocatable, dimension(:,:) :: nmineral_litr_mo_t !<
+      real, allocatable, dimension(:,:) :: nmineral_humus_mo_t!<
+      real, allocatable, dimension(:,:) :: nimmobil_nh4_mo_t  !<
+      real, allocatable, dimension(:,:) :: nimmobil_no3_mo_t  !<
 
 end type ctem_tileavg_monthly
 
@@ -1451,6 +1483,10 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: c2n_litr_yr      !<
       real, allocatable, dimension(:,:,:) :: c2n_humus_yr     !<
       real, allocatable, dimension(:,:,:) :: nhumtrs_yr       !<
+      real, allocatable, dimension(:,:,:) :: nmineral_litr_yr !<
+      real, allocatable, dimension(:,:,:) :: nmineral_humus_yr!<
+      real, allocatable, dimension(:,:,:) :: nimmobil_nh4_yr  !<
+      real, allocatable, dimension(:,:,:) :: nimmobil_no3_yr  !<
 end type ctem_annual
 
 type (ctem_annual), save, target :: ctem_yr
@@ -1575,6 +1611,10 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: c2n_litr_yr_g      !<
     real, allocatable, dimension(:) :: c2n_humus_yr_g     !<
     real, allocatable, dimension(:) :: nhumtrs_yr_g       !<
+    real, allocatable, dimension(:) :: nmineral_litr_yr_g !<
+    real, allocatable, dimension(:) :: nmineral_humus_yr_g!<
+    real, allocatable, dimension(:) :: nimmobil_nh4_yr_g  !<
+    real, allocatable, dimension(:) :: nimmobil_no3_yr_g  !<
 end type ctem_gridavg_annual
 
 type (ctem_gridavg_annual), save, target :: ctem_grd_yr
@@ -1699,6 +1739,10 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: c2n_litr_yr_t      !<
       real, allocatable, dimension(:,:) :: c2n_humus_yr_t     !<
       real, allocatable, dimension(:,:) :: nhumtrs_yr_t       !<
+      real, allocatable, dimension(:,:) :: nmineral_litr_yr_t !<
+      real, allocatable, dimension(:,:) :: nmineral_humus_yr_t!<
+      real, allocatable, dimension(:,:) :: nimmobil_nh4_yr_t  !<
+      real, allocatable, dimension(:,:) :: nimmobil_no3_yr_t  !<
 end type ctem_tileavg_annual
 
 type (ctem_tileavg_annual), save, target :: ctem_tile_yr
@@ -1960,6 +2004,10 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%c2n_litr(nlat,nmos),&
          vrot%c2n_humus(nlat,nmos),&
          vrot%nhumtrs(nlat,nmos),&
+         vrot%nmineral_litr(nlat,nmos),&
+         vrot%nmineral_humus(nlat,nmos),&
+         vrot%nimmobil_nh4(nlat,nmos),&
+         vrot%nimmobil_no3(nlat,nmos),&
 
 ! allocated with nlat,nmos,ican:
          vrot%zolnc(nlat,nmos,ican),&
@@ -2007,6 +2055,10 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%c2nveg_litr(nlat,nmos,iccp1),&
          vrot%c2nveg_humus(nlat,nmos,iccp1),&
          vrot%nhumtrsveg(nlat,nmos,iccp1),&
+         vrot%nmineralveg_litr(nlat,nmos,iccp1),&
+         vrot%nmineralveg_humus(nlat,nmos,iccp1),&
+         vrot%nimmobilveg_nh4(nlat,nmos,iccp1),&
+         vrot%nimmobilveg_no3(nlat,nmos,iccp1),&
 
 ! allocated with nlat,nmos,{some number}:
          vrot%colddays(nlat,nmos,2),&
@@ -2162,6 +2214,10 @@ allocate(vgat%grclarea(ilg),&
          vgat%c2n_litr(ilg),&
          vgat%c2n_humus(ilg),&
          vgat%nhumtrs(ilg),&
+         vgat%nmineral_litr(ilg),&
+         vgat%nmineral_humus(ilg),&
+         vgat%nimmobil_nh4(ilg),&
+         vgat%nimmobil_no3(ilg),&
 
 ! allocated with ilg, icc
          vgat%gleafmas (ilg,icc),&
@@ -2336,6 +2392,10 @@ allocate(vgat%grclarea(ilg),&
          vgat%c2nveg_litr(ilg,iccp1),&
          vgat%c2nveg_humus(ilg,iccp1),&
          vgat%nhumtrsveg(ilg,iccp1),&
+         vgat%nmineralveg_litr(ilg,iccp1),&
+         vgat%nmineralveg_humus(ilg,iccp1),&
+         vgat%nimmobilveg_nh4(ilg,iccp1),&
+         vgat%nimmobilveg_no3(ilg,iccp1),&
 
 ! allocated with ilg,ignd:
 !        vgat%rgmgat(ilg,ignd),&
@@ -2443,6 +2503,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%c2n_litr_mo (nlat,nmos,iccp1),&
          ctem_mo%c2n_humus_mo (nlat,nmos,iccp1),&
          ctem_mo%nhumtrs_mo (nlat,nmos,iccp1),&
+         ctem_mo%nmineral_litr_mo(nlat,nmos,iccp1),&
+         ctem_mo%nmineral_humus_mo(nlat,nmos,iccp1),&
+         ctem_mo%nimmobil_nh4_mo(nlat,nmos,iccp1),&
+         ctem_mo%nimmobil_no3_mo(nlat,nmos,iccp1),&
          ctem_mo%nep_mo (nlat,nmos,iccp1),&
          ctem_mo%litres_mo (nlat,nmos,iccp1),&
          ctem_mo%soilcres_mo (nlat,nmos,iccp1),&
@@ -2603,6 +2667,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%c2n_litr_mo_g (nlat),&
          ctem_grd_mo%c2n_humus_mo_g (nlat),&
          ctem_grd_mo%nhumtrs_mo_g (nlat),&
+         ctem_grd_mo%nmineral_litr_mo_g(nlat),&
+         ctem_grd_mo%nmineral_humus_mo_g(nlat),&
+         ctem_grd_mo%nimmobil_nh4_mo_g(nlat),&
+         ctem_grd_mo%nimmobil_no3_mo_g(nlat),&
 !
          ctem_tile_mo%laimaxg_mo_t (nlat,nmos),&
          ctem_tile_mo%gleafmas_mo_t (nlat,nmos),&
@@ -2718,6 +2786,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%c2n_litr_mo_t (nlat,nmos),&
          ctem_tile_mo%c2n_humus_mo_t (nlat,nmos),&
          ctem_tile_mo%nhumtrs_mo_t (nlat,nmos),&
+         ctem_tile_mo%nmineral_litr_mo_t(nlat,nmos),&
+         ctem_tile_mo%nmineral_humus_mo_t(nlat,nmos),&
+         ctem_tile_mo%nimmobil_nh4_mo_t(nlat,nmos),&
+         ctem_tile_mo%nimmobil_no3_mo_t(nlat,nmos),&
 !
          ctem_yr%laimaxg_yr (nlat,nmos,icc),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
@@ -2780,6 +2852,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%c2n_litr_yr (nlat,nmos,iccp1),&
          ctem_yr%c2n_humus_yr (nlat,nmos,iccp1),&
          ctem_yr%nhumtrs_yr (nlat,nmos,iccp1),&
+         ctem_yr%nmineral_litr_yr(nlat,nmos,iccp1),&
+         ctem_yr%nmineral_humus_yr(nlat,nmos,iccp1),&
+         ctem_yr%nimmobil_nh4_yr(nlat,nmos,iccp1),&
+         ctem_yr%nimmobil_no3_yr(nlat,nmos,iccp1),&
          ctem_yr%nlitrmass_yr (nlat,nmos,iccp1),&
          ctem_yr%soilnmas_yr (nlat,nmos,iccp1),&
          ctem_yr%nh4_mass_yr (nlat,nmos,iccp1),&
@@ -2935,6 +3011,10 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%c2n_litr_yr_g (nlat),&
          ctem_grd_yr%c2n_humus_yr_g (nlat),&
          ctem_grd_yr%nhumtrs_yr_g (nlat),&
+         ctem_grd_yr%nmineral_litr_yr_g(nlat),&
+         ctem_grd_yr%nmineral_humus_yr_g(nlat),&
+         ctem_grd_yr%nimmobil_nh4_yr_g(nlat),&
+         ctem_grd_yr%nimmobil_no3_yr_g(nlat),&
 !
          ctem_tile_yr%laimaxg_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
@@ -3047,7 +3127,11 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%c2n_wp_yr_t (nlat,nmos),&
          ctem_tile_yr%c2n_litr_yr_t (nlat,nmos),&
          ctem_tile_yr%c2n_humus_yr_t (nlat,nmos),&
-         ctem_tile_yr%nhumtrs_yr_t (nlat,nmos))
+         ctem_tile_yr%nhumtrs_yr_t (nlat,nmos),&
+         ctem_tile_yr%nmineral_litr_yr_t(nlat,nmos),&
+         ctem_tile_yr%nmineral_humus_yr_t(nlat,nmos),&
+         ctem_tile_yr%nimmobil_nh4_yr_t(nlat,nmos),&
+         ctem_tile_yr%nimmobil_no3_yr_t(nlat,nmos))
 
 end subroutine alloc_ctem_vars
 !!@}
@@ -3149,6 +3233,10 @@ integer :: j,k,l,m
         vrot%c2n_litr(j,k)          = 0.0
         vrot%c2n_humus(j,k)         = 0.0
         vrot%nhumtrs(j,k)           = 0.0
+        vrot%nmineral_litr(j,k)     = 0.0
+        vrot%nmineral_humus(j,k)    = 0.0
+        vrot%nimmobil_nh4(j,k)      = 0.0
+        vrot%nimmobil_no3(j,k)      = 0.0
 
         do l=1,ican
             vrot%ZOLNC(j,k,l)        = 0.0
@@ -3317,6 +3405,10 @@ integer :: j,k,l,m
                 vrot%c2nveg_litr(j,k,l)     = 0.0
                 vrot%c2nveg_humus(j,k,l)    = 0.0
                 vrot%nhumtrsveg(j,k,l)      = 0.0
+                vrot%nmineralveg_litr(j,k,l)= 0.0
+                vrot%nmineralveg_humus(j,k,l)= 0.0
+                vrot%nimmobilveg_nh4(j,k,l) = 0.0
+                vrot%nimmobilveg_no3(j,k,l) = 0.0
             end do !iccp1
 
    end do !nmos
@@ -3556,7 +3648,11 @@ do i=1,nltest
     ! ctem_grd_mo%c2n_wp_mo_g(i)       =0.0
     ! ctem_grd_mo%c2n_litr_mo_g(i)     =0.0
     ! ctem_grd_mo%c2n_humus_mo_g(i)    =0.0
-    ctem_grd_mo%nhumtrs_mo_g(i)      =0.0
+    ctem_grd_mo%nhumtrs_mo_g(i)       =0.0
+    ctem_grd_mo%nmineral_litr_mo_g(i) =0.0
+    ctem_grd_mo%nmineral_humus_mo_g(i)=0.0
+    ctem_grd_mo%nimmobil_nh4_mo_g(i)  =0.0
+    ctem_grd_mo%nimmobil_no3_mo_g(i)  =0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3643,7 +3739,11 @@ do i=1,nltest
         ! ctem_tile_mo%c2n_wp_mo_t(i,m)       =0.0
         ! ctem_tile_mo%c2n_litr_mo_t(i,m)     =0.0
         ! ctem_tile_mo%c2n_humus_mo_t(i,m)    =0.0
-        ctem_tile_mo%nhumtrs_mo_t(i,m)      =0.0
+        ctem_tile_mo%nhumtrs_mo_t(i,m)       =0.0
+        ctem_tile_mo%nmineral_litr_mo_t(i,m) =0.0
+        ctem_tile_mo%nmineral_humus_mo_t(i,m)=0.0
+        ctem_tile_mo%nimmobil_nh4_mo_t(i,m)  =0.0
+        ctem_tile_mo%nimmobil_no3_mo_t(i,m)  =0.0
 
         do j=1,icc
             ! per pft
@@ -3720,7 +3820,11 @@ do i=1,nltest
             ! ctem_mo%c2n_wp_mo(i,m,j)       =0.0
             ! ctem_mo%c2n_litr_mo(i,m,j)     =0.0
             ! ctem_mo%c2n_humus_mo(i,m,j)    =0.0
-            ctem_mo%nhumtrs_mo(i,m,j)      =0.0
+            ctem_mo%nhumtrs_mo(i,m,j)       =0.0
+            ctem_mo%nmineral_litr_mo(i,m,j) = 0.0
+            ctem_mo%nmineral_humus_mo(i,m,j)= 0.0
+            ctem_mo%nimmobil_nh4_mo(i,m,j)  = 0.0
+            ctem_mo%nimmobil_no3_mo(i,m,j)  = 0.0
 
         end do
 
@@ -3747,7 +3851,11 @@ do i=1,nltest
         ctem_mo%ndep_nit_mo(i,m,iccp1)     =0.0
         ! ctem_mo%c2n_litr_mo(i,m,iccp1)     =0.0
         ! ctem_mo%c2n_humus_mo(i,m,iccp1)    =0.0
-        ctem_mo%nhumtrs_mo(i,m,iccp1)      =0.0
+        ctem_mo%nhumtrs_mo(i,m,iccp1)       =0.0
+        ctem_mo%nmineral_litr_mo(i,m,iccp1) =0.0
+        ctem_mo%nmineral_humus_mo(i,m,iccp1)=0.0
+        ctem_mo%nimmobil_nh4_mo(i,m,iccp1)  =0.0
+        ctem_mo%nimmobil_no3_mo(i,m,iccp1)  =0.0
     end do !nmtest
 end do ! nltest
 
@@ -3883,7 +3991,11 @@ do i=1,nltest
     ctem_grd_yr%nlitr_s_yr_g(i)      =0.0
     ctem_grd_yr%nlitr_r_yr_g(i)      =0.0
     ctem_grd_yr%gl2bl_grass_nflux_yr_g(i)=0.0
-    ctem_grd_yr%nhumtrs_yr_g(i)      =0.0
+    ctem_grd_yr%nhumtrs_yr_g(i)       =0.0
+    ctem_grd_yr%nmineral_litr_yr_g(i) =0.0
+    ctem_grd_yr%nmineral_humus_yr_g(i)=0.0
+    ctem_grd_yr%nimmobil_nh4_yr_g(i)  =0.0
+    ctem_grd_yr%nimmobil_no3_yr_g(i)  =0.0
 
     do m = 1,nmtest
         ! Tile avg
@@ -3998,7 +4110,11 @@ do i=1,nltest
         ctem_tile_yr%nlitr_s_yr_t(i,m)      =0.0
         ctem_tile_yr%nlitr_r_yr_t(i,m)      =0.0
         ctem_tile_yr%gl2bl_grass_nflux_yr_t(i,m)=0.0
-        ctem_tile_yr%nhumtrs_yr_t(i,m)      =0.0
+        ctem_tile_yr%nhumtrs_yr_t(i,m)       =0.0
+        ctem_tile_yr%nmineral_litr_yr_t(i,m) =0.0
+        ctem_tile_yr%nmineral_humus_yr_t(i,m)=0.0
+        ctem_tile_yr%nimmobil_nh4_yr_t(i,m)  =0.0
+        ctem_tile_yr%nimmobil_no3_yr_t(i,m)  =0.0
 
         do j=1,icc
             ! per pft
@@ -4104,7 +4220,11 @@ do i=1,nltest
             ctem_yr%nlitr_s_yr(i,m,j)      =0.0
             ctem_yr%nlitr_r_yr(i,m,j)      =0.0
             ctem_yr%gl2bl_grass_nflux_yr(i,m,j)=0.0
-            ctem_yr%nhumtrs_yr(i,m,j)      =0.0
+            ctem_yr%nhumtrs_yr(i,m,j)       =0.0
+            ctem_yr%nmineral_litr_yr(i,m,j) =0.0
+            ctem_yr%nmineral_humus_yr(i,m,j)=0.0
+            ctem_yr%nimmobil_nh4_yr(i,m,j)  =0.0
+            ctem_yr%nimmobil_no3_yr(i,m,j)  =0.0
 
         end do
 
@@ -4138,6 +4258,10 @@ do i=1,nltest
         ctem_yr%c2n_litr_yr(i,m,iccp1)    =0.0
         ctem_yr%c2n_humus_yr(i,m,iccp1)   =0.0
         ctem_yr%nhumtrs_yr(i,m,iccp1)     =0.0
+        ctem_yr%nmineral_litr_yr(i,m,iccp1) =0.0
+        ctem_yr%nmineral_humus_yr(i,m,iccp1)=0.0
+        ctem_yr%nimmobil_nh4_yr(i,m,iccp1)  =0.0
+        ctem_yr%nimmobil_no3_yr(i,m,iccp1)  =0.0
 
     end do !nmtest
 end do ! nltest

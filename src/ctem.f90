@@ -108,7 +108,10 @@
      &                    c2nveg_s,          c2n_r,             c2nveg_r,             &
      &                    c2n_wp,            c2nveg_wp,         c2n_litr,             &
      &                    c2nveg_litr,       c2n_humus,         c2nveg_humus,         &
-     &                    nhumtrs,           nhumtrsveg)
+     &                    nhumtrs,           nhumtrsveg,        nmineral_litr,        &
+     &                    nmineralveg_litr,  nmineral_humus,    nmineralveg_humus,    &
+     &                    nimmobil_nh4,      nimmobilveg_nh4,   nimmobil_no3,         &
+     &                    nimmobilveg_no3)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -537,19 +540,27 @@ real,dimension(ilg), intent(out)        :: gl2bl_grass_nflux_gavg !<grid avg. N 
 real,dimension(ilg,icc)                 :: gl2bl_grass_cflux      !<carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc)                 :: bl2ltr_grass_cflux     !<litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)    :: c2nveg_l               !<simulated C:N ratio for leaves (\f$g C/g N\f$)
-real,dimension(ilg), intent(out)        :: c2n_l(ilg)             !<grid avg. simulated C:N ratio for leaves (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_l                  !<grid avg. simulated C:N ratio for leaves (\f$g C/g N\f$)
 real,dimension(ilg,icc), intent(out)    :: c2nveg_s               !<simulated C:N ratio for stem (\f$g C/g N\f$)
-real,dimension(ilg), intent(out)        :: c2n_s(ilg)             !<grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_s                  !<grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
 real,dimension(ilg,icc), intent(out)    :: c2nveg_r               !<simulated C:N ratio for roots (\f$g C/g N\f$)
 real,dimension(ilg), intent(out)        :: c2n_r(ilg)             !<grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
 real,dimension(ilg,icc), intent(out)    :: c2nveg_wp              !<simulated C:N ratio for the whole plant (\f$g C/g N\f$)
-real,dimension(ilg), intent(out)        :: c2n_wp(ilg)            !<grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_wp                 !<grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
 real,dimension(ilg,iccp1), intent(out)  :: c2nveg_litr            !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
-real,dimension(ilg), intent(out)        :: c2n_litr(ilg)          !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_litr               !<grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
 real,dimension(ilg,iccp1),intent(out)   :: c2nveg_humus           !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
-real,dimension(ilg), intent(out)        :: c2n_humus(ilg)         !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
+real,dimension(ilg), intent(out)        :: c2n_humus              !<grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
 real,dimension(ilg,iccp1),intent(out)   :: nhumtrsveg             !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg), intent(out)        :: nhumtrs(ilg)           !<grid avg. N humification from litter mass (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nhumtrs                !<grid avg. N humification from litter mass (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: nmineralveg_litr       !<N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: nmineralveg_humus      !<N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: nimmobilveg_nh4        !<N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,iccp1), intent(out)  :: nimmobilveg_no3        !<N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nmineral_litr          !<grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nmineral_humus         !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nimmobil_nh4           !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -2318,10 +2329,15 @@ if (Ncycle_on) then
                     c2n_l,                 c2nveg_l,              c2n_s,                 c2nveg_s,             &
                     c2n_r,                 c2nveg_r,              c2n_wp,                c2nveg_wp,            &
                     c2n_litr,              c2nveg_litr,           c2n_humus,             c2nveg_humus,         &
-                    nhumtrs,               nhumtrsveg)
+                    nhumtrs,               nhumtrsveg,            nmineral_litr,         nmineralveg_litr,     &
+                    nmineral_humus,        nmineralveg_humus,     nimmobil_nh4,          nimmobilveg_nh4,      &
+                    nimmobil_no3,          nimmobilveg_no3)
 
 endif
 
+
+! write(*,*)'--------------------------------'
+! write(*,*)'END of CTEM nmineralveg_litr = ',(nmineralveg_litr(1,j),j=1,iccp1)
 
 !if (iday.eq.365) then
 ! write(*,*)'in ctem, after n_processes:', iyear, ndeposit(:)

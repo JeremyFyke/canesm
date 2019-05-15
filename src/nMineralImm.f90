@@ -18,7 +18,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, nlitrmass, soilnmas, nh4_ma
 ! 04 March 2019: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, ntolerance
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, ntolerance, const_c2n_humus
 
 implicit none
 
@@ -85,29 +85,29 @@ do 120 i = il1, il2
    do 130 j = 1, iccp1
 
           if (c2nveg_litr(i,j).ne.0.0) then
-
               nmineralveg_litr(i,j) = 1000.*ltrestep(i,j)/c2nveg_litr(i,j)
-
           endif
 
           if (c2nveg_humus(i,j).ne.0.0) then
-
               nmineralveg_humus(i,j)= 1000.*screstep(i,j)/c2nveg_humus(i,j)
-
           endif
+          !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
+          nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j),nlitrmass(i,j))
+          nmineralveg_humus(i,j)= min(nmineralveg_humus(i,j),soilnmas(i,j))
+
 
 130 continue
 120 continue
 
 !----- N immobilization from NH4+ & NO3- pools to soil organic pool is calculated using
-!----  C humification from litter to humus pool.
+!----  organic soil C mass.
 
 do 140 i = il1, il2
    do 150 j = 1, iccp1
 
           if (nh4_mass(i,j)+no3_mass(i,j).ne.0.0) then
-              nimmobilveg_nh4(i,j) = (1000.*soilcmas(i,j)/13.0)*nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
-              nimmobilveg_no3(i,j)= (1000.*soilcmas(i,j)/13.0)*no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
+              nimmobilveg_nh4(i,j) = (1000.*soilcmas(i,j)/const_c2n_humus)*nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
+              nimmobilveg_no3(i,j)= (1000.*soilcmas(i,j)/const_c2n_humus)*no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
 
               !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
               nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j))

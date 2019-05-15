@@ -84,6 +84,10 @@
      +      c2n_rgat, c2nveg_rgat, c2n_wpgat, c2nveg_wpgat,
      +      c2n_litrgat, c2nveg_litrgat, c2n_humusgat,
      +      c2nveg_humusgat, nhumtrsgat, nhumtrsveggat,
+     +      nmineral_litrgat, nmineralveg_litrgat,
+     +      nmineral_humusgat, nmineralveg_humusgat,
+     +      nimmobil_nh4gat, nimmobilveg_nh4gat,
+     +      nimmobil_no3gat, nimmobilveg_no3gat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -163,7 +167,11 @@ c
      +      c2n_lrow, c2nveg_lrow, c2n_srow, c2nveg_srow,
      +      c2n_rrow, c2nveg_rrow, c2n_wprow, c2nveg_wprow,
      +      c2n_litrrow, c2nveg_litrrow, c2n_humusrow,
-     +      c2nveg_humusrow, nhumtrsrow, nhumtrsvegrow)
+     +      c2nveg_humusrow, nhumtrsrow, nhumtrsvegrow,
+     +      nmineral_litrrow, nmineralveg_litrrow,
+     +      nmineral_humusrow, nmineralveg_humusrow,
+     +      nimmobil_nh4row, nimmobilveg_nh4row,
+     +      nimmobil_no3row, nimmobilveg_no3row)
 
 
 c     Jan 14 2019    Bring in N cycle vars
@@ -478,6 +486,10 @@ c--- Nitrogen related variables
      +     c2n_litrgat(ilg), c2nveg_litrgat(ilg,iccp1),
      +     c2n_humusgat(ilg), c2nveg_humusgat(ilg,iccp1),
      +     nhumtrsgat(ilg), nhumtrsveggat(ilg,iccp1),
+     +     nmineral_litrgat(ilg), nmineralveg_litrgat(ilg,iccp1),
+     +     nmineral_humusgat(ilg), nmineralveg_humusgat(ilg,iccp1),
+     +     nimmobil_nh4gat(ilg), nimmobilveg_nh4gat(ilg,iccp1),
+     +     nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1),
      +     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      +     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      +     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
@@ -531,7 +543,15 @@ c--- Nitrogen related variables
      +     c2n_wprow(nlat,nmos), c2nveg_wprow(nlat,nmos,icc),
      +     c2n_litrrow(nlat,nmos), c2nveg_litrrow(nlat,nmos,iccp1),
      +     c2n_humusrow(nlat,nmos), c2nveg_humusrow(nlat,nmos,iccp1),
-     +     nhumtrsrow(nlat,nmos), nhumtrsvegrow(nlat,nmos,iccp1)
+     +     nhumtrsrow(nlat,nmos), nhumtrsvegrow(nlat,nmos,iccp1),
+     +     nmineral_litrrow(nlat,nmos),
+     +     nmineralveg_litrrow(nlat,nmos,iccp1),
+     +     nmineral_humusrow(nlat,nmos),
+     +     nmineralveg_humusrow(nlat,nmos,iccp1),
+     +     nimmobil_nh4row(nlat,nmos),
+     +     nimmobilveg_nh4row(nlat,nmos,iccp1),
+     +     nimmobil_no3row(nlat,nmos),
+     +     nimmobilveg_no3row(nlat,nmos,iccp1)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -612,7 +632,11 @@ c----------------------------------------------------------------------
           nlitr_rgat(k)     = nlitr_rrow(ilmos(k),jlmos(k))
           gl2bl_grass_nflux_gavggat(k)=
      +               gl2bl_grass_nflux_gavgrow(ilmos(k),jlmos(k))
-          nhumtrsgat(k)     = nhumtrsrow(ilmos(k),jlmos(k))
+          nhumtrsgat(k)       = nhumtrsrow(ilmos(k),jlmos(k))
+          nmineral_litrgat(k) = nmineral_litrrow(ilmos(k),jlmos(k))
+          nmineral_humusgat(k)= nmineral_humusrow(ilmos(k),jlmos(k))
+          nimmobil_nh4gat(k)  = nimmobil_nh4row(ilmos(k),jlmos(k))
+          nimmobil_no3gat(k)  = nimmobil_no3row(ilmos(k),jlmos(k))
 
           do n = 1,8
             slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
@@ -810,6 +834,14 @@ c
           c2nveg_litrgat(k,l)   = c2nveg_litrrow(ilmos(k),jlmos(k),l)
           c2nveg_humusgat(k,l)  = c2nveg_humusrow(ilmos(k),jlmos(k),l)
           nhumtrsveggat(k,l)    = nhumtrsvegrow(ilmos(k),jlmos(k),l)
+          nmineralveg_litrgat(k,l)=
+     1                         nmineralveg_litrrow(ilmos(k),jlmos(k),l)
+          nmineralveg_humusgat(k,l)=
+     1                         nmineralveg_humusrow(ilmos(k),jlmos(k),l)
+          nimmobilveg_nh4gat(k,l) =
+     1                         nimmobilveg_nh4row(ilmos(k),jlmos(k),l)
+          nimmobilveg_no3gat(k,l) =
+     1                         nimmobilveg_no3row(ilmos(k),jlmos(k),l)
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)
