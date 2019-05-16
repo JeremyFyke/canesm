@@ -2,7 +2,7 @@ cpp1   ---- Various model run-time parameters converted from update
 cpp1        directives
 
 cpp1   ---- Set the use of solar variability.
-#define with_solvar
+#undef with_solvar
 
 cpp1   ---- Set the use of explosive volcanoes.
 #define explvol
