@@ -1,19 +1,53 @@
-#! /bin/sh
+#! /bin/bash
 set -e
 # Compilation script for CanESM5
+
+Usage='Usage:
+
+  compile-canesm.sh [-d] [-a] [-c] MODEL_JOB
+
+  -d compile CanDIAG
+  -a compile CanAM
+  -c compile CanCPL
+
+  If none of the flags are specified, compile all components.
+
+  MODEL_JOB job must be specified and exist.
+'
+compile_CanDIAG=0
+compile_CanAM=0
+compile_CanCPL=0
+while [[ "$#" -gt 0 ]] ; do
+  case $1 in
+    -d) compile_CanDIAG=1
+      ;;
+    -a) compile_CanAM=1
+      ;;
+    -c) compile_CanCPL=1
+      ;;
+    *) MODEL_JOB=$1
+      ;;
+  esac
+  shift
+done
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+  echo "You must define MODEL_JOB in the compile script, or pass the job
+  name as the command line argument"
+  echo "$Usage"
+  exit 1
+fi
+# set all compile flags to 1 if they are all 0.
+if [ $compile_CanDIAG -eq 0 -a $compile_CanAM -eq 0 -a $compile_CanCPL -eq 0 ] ; then
+  compile_CanDIAG=1
+  compile_CanAM=1
+  compile_CanCPL=1
+fi
+echo compile_CanDIAG=$compile_CanDIAG
+echo compile_CanAM=$compile_CanAM
+echo compile_CanCPL=$compile_CanCPL
+echo MODEL_JOB=$MODEL_JOB
 #
 #  *** SETTINGS ***
-#
-# The name of the model job which is used to get compiling parameters
-# This must be set by the user.
-#
-MODEL_JOB=$1
-
-if [ -z "$MODEL_JOB" ]; then
-    echo "You must define MODEL_JOB in the compile script, or pass the job
-          name as the first command line argument"
-    exit 1
-fi
 #
 # Some parameters used in the build. Replacements done by setup-canesm
 # This is the root to the source code for this run. Typically this is
@@ -54,28 +88,37 @@ fi
 # If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
 CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
 
-echo "Compiling CanDIAG..."
-compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
-# create merged diagnostic deck
-make_merged_diag_deck
-echo "Compiling CanDIAG - DONE!"
+if [ $compile_CanDIAG -eq 1 ] ; then
+  echo "Compiling CanDIAG..."
+  compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
+  # create merged diagnostic deck
+  make_merged_diag_deck
+  echo "Compiling CanDIAG - DONE!"
+fi
 
 # 2. Compile CanAM (with saving executable)
-echo "Compiling CanAM..."
-compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-canam-$$.log 2>&1 &
+if [ $compile_CanAM -eq 1 ] ; then
+  echo "Compiling CanAM..."
+  compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+   > .compile-canesm-canam-$$.log 2>&1 &
+fi
 
 # 3. Compile CanCPL (with saving executable)
-echo "Compiling CanCPL..."
-compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-cancpl-$$.log 2>&1 &
+if [ $compile_CanCPL -eq 1 ] ; then
+  echo "Compiling CanCPL..."
+  compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+   > .compile-canesm-cancpl-$$.log 2>&1 &
+fi
 
 wait
 
-# Create symlinks to build directories for CanAM and CanCPL
-rm -f build_agcm build_coupler
-ln -s $CCRNSRC/build/agcm/build    build_agcm
-ln -s $CCRNSRC/build/coupler/build build_coupler
+# create symlinks to build directories
+if [ $compile_CanAM -eq 1 ] ; then
+  rm -f build_agcm ; ln -s $CCRNSRC/build/agcm/build build_agcm
+fi
+if [ $compile_CanCPL -eq 1 ] ; then
+  rm -f build_coupler ; ln -s $CCRNSRC/build/coupler/build build_coupler
+fi
 
 echo "Compiling ALL - DONE!"
-
 echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
-
