@@ -84,38 +84,35 @@ do 120 j= 1,iccp1
 do 140 j= 1, iccp1
    do 150 i = il1, il2
 
+        nlitrmass_in(i,j) = nlitrmass(i,j)
+        nlitrmass_out(i,j)= nlitrmass_in(i,j)- nhumtrsveg(i,j)
+        if (nlitrmass_out(i,j).lt.0.0) then
+            write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
+            write(*,*)'nlitrmass_in  = ',nlitrmass_in(i,j)
+            write(*,*)'nlitrmass_out = ',nlitrmass_out(i,j)
+            write(*,*)'nhumtrsveg    = ',nhumtrsveg(i,j)
+            call xit ('nhumific',-100)
+        endif
+        if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nhumtrsveg(i,j)).gt.ntolerance) then
+            write(*,*)'imbalance in nlitrmasa pool within the nhumific &
+                       subroutine at (i)=',i,'pft=',j
+        endif
+
         if (spinfast.eq.1) then
-
-            nlitrmass_in(i,j) = nlitrmass(i,j)
             soilnmas_in(i,j)  = soilnmas(i,j)
-            nlitrmass_out(i,j)= nlitrmass_in(i,j)- nhumtrsveg(i,j)
             soilnmas_out(i,j) = soilnmas_in(i,j) + nhumtrsveg(i,j)
-
-          if (nlitrmass_out(i,j).lt.0.0) then
-              write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
-              write(*,*)'nlitrmass_in  = ',nlitrmass_in(i,j)
-              write(*,*)'nlitrmass_out = ',nlitrmass_out(i,j)
-              write(*,*)'nhumtrsveg    = ',nhumtrsveg(i,j)
-              call xit ('nhumific',-100)
-          endif
-          if (soilnmas_out(i,j).lt.0.0) then
-              write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
-              write(*,*)'soilnmas_in  = ',soilnmas_in(i,j)
-              write(*,*)'soilnmas_out = ',soilnmas_out(i,j)
-              write(*,*)'nhumtrsveg   = ',nhumtrsveg(i,j)
-              call xit ('nhumific',-200)
-          endif
-
-          if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nhumtrsveg(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in nlitrmasa pool within the nhumific &
-                         subroutine at (i)=',i,'pft=',j
-          endif
-          if (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
-              write(*,*)'imbalance in soilnmas pool within the nhumific &
-                         subroutine at (i)=',i,'pft=',j
-          endif
-
-        endif !for spinfast
+            if (soilnmas_out(i,j).lt.0.0) then
+                write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
+                write(*,*)'soilnmas_in  = ',soilnmas_in(i,j)
+                write(*,*)'soilnmas_out = ',soilnmas_out(i,j)
+                write(*,*)'nhumtrsveg   = ',nhumtrsveg(i,j)
+                call xit ('nhumific',-200)
+            endif
+            if (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
+                write(*,*)'imbalance in soilnmas pool within the nhumific &
+                           subroutine at (i)=',i,'pft=',j
+            endif
+        endif
 
 150   continue
 140   continue

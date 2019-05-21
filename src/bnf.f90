@@ -221,11 +221,11 @@ do 290 j= 1, iccp1
               call xit ('bnf',-200)
           endif
 
-          if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)+bnfveg(i,j)).gt.ntolerance) then
+          if (abs(nh4_mass_in(i,j) - nh4_mass_out(i,j) + bnfveg(i,j)).gt.ntolerance) then
               write(*,*)'imbalance in ammonium pool within the bnf &
                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
           endif
-          
+
       endif
 
 300   continue

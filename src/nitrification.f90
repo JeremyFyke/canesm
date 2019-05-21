@@ -246,10 +246,10 @@ do 260 j= 1, iccp1
    do 270 i = il1, il2
 
       if (spinfast.eq.1) then
-         no3_mass_in(i,j)  = no3_mass(i,j) !to check the balance
-         nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
-         nh4_mass_out(i,j) = nh4_mass(i,j) - (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j))
-         no3_mass_out(i,j) = no3_mass(i,j) + nitrifveg(i,j)
+        no3_mass_in(i,j)  = no3_mass(i,j) !to check the balance
+        nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
+        nh4_mass_out(i,j) = nh4_mass(i,j) - (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j))
+        no3_mass_out(i,j) = no3_mass(i,j) + nitrifveg(i,j)
 
         if (nh4_mass_out(i,j) .lt. 0.0) then
             write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''

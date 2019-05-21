@@ -186,7 +186,6 @@ do 140 j= 1, icc
    pftkind = pftlist(j)
    do 150 i = il1, il2
 
-        if (spinfast.eq.1) then
            ngleafmas_in(i,j) = ngleafmas(i,j)
            nstemmass_in(i,j) = nstemmass(i,j)
            nrootmass_in(i,j) = nrootmass(i,j)
@@ -238,8 +237,6 @@ do 140 j= 1, icc
              write(*,*)'imbalance in nrootmass pool within the nlitter &
              subroutine at (i)=',i,'pft=',j
          endif
-
-       endif
 
 150   continue
 140   continue

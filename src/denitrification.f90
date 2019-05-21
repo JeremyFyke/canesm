@@ -31,8 +31,7 @@ subroutine denitrific(il1,             il2,          spinfast,       zbotw,     
                       tbar,            thliq,        THFC,           THLW,      solctempavg,&
                       no_nitveg,       n2o_nitveg,   no3_mass,                              &
                       !--- input variables above this line                                  !
-                      no_denitveg,     n2o_denitveg, no_nitdenitveg, n2o_nitdenit,          &
-                      n2o_nitdenitveg, n2_denitveg,  denitveg)
+                      no_denitveg,     n2o_denitveg, n2_denitveg,  denitveg)
                       !--- output variables above this line
 
 !-------------------------------------------------
@@ -66,9 +65,9 @@ real,dimension(ilg,iccp1),intent(in)   :: no3_mass   !<nitrate (NO3-) pool for i
 
 !----- outputs
 real,intent(out),dimension(ilg,iccp1) :: n2_denitveg     !<N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,intent(out),dimension(ilg,iccp1) :: no_nitdenitveg  !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-real,intent(out),dimension(ilg)       :: n2o_nitdenit    !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,iccp1) :: n2o_nitdenitveg !<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+!real,intent(out),dimension(ilg,iccp1) :: no_nitdenitveg  !<total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
+!real,intent(out),dimension(ilg)       :: n2o_nitdenit    !<grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
+!real,intent(out),dimension(ilg,iccp1) :: n2o_nitdenitveg !<total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,intent(out),dimension(ilg,iccp1) :: denitveg        !<denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,intent(out),dimension(ilg,iccp1) :: no_denitveg     !<NO loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg    !<N2O loss (for individual 9 pfts + bare) through denitrification (\f$g N/m^2 day\f$)
@@ -102,8 +101,8 @@ do 100 i = il1, il2
        fdenit_t(i,j)       = 0.0
        no3_mass_in(i,j)    = 0.0
        no3_mass_out(i,j)   = 0.0
-       no_nitdenitveg(i,j) = 0.0
-       n2o_nitdenitveg(i,j)= 0.0
+       !no_nitdenitveg(i,j) = 0.0
+       !n2o_nitdenitveg(i,j)= 0.0
 120  continue
 
 100 continue
@@ -197,7 +196,7 @@ do 210 j= 1, iccp1
                write(*,*)'imbalance in nitrate pool within the denitrification &
                           subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
          endif
-         
+
       endif
 
 220   continue

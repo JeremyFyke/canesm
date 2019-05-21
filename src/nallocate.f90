@@ -437,8 +437,6 @@ do 180 j= 1,icc
 do 200 j= 1, icc
    do 210 i = il1, il2
 
-       if (spinfast.eq.1) then
-
           ngleafmas_in(i,j)   = ngleafmas(i,j)
           nstemmass_in(i,j)   = nstemmass(i,j)
           nrootmass_in(i,j)   = nrootmass(i,j)
@@ -471,8 +469,6 @@ do 200 j= 1, icc
          if (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nntchveg_r(i,j)).gt.ntolerance) then
              write(*,*)'imbalance in nrootmass pool within the nallocate subroutine at (i)=',i,'pft=',j
          endif
-
-       endif
 
 210   continue
 200   continue

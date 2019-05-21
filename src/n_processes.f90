@@ -398,6 +398,8 @@ do 80 i= il1, il2
       ndep_nit(i,j)    = 0.0
       c2nveg_litr(i,j) = 0.0
       c2nveg_humus(i,j)= 0.0
+      no_nitdenitveg(i,j)  = 0.0
+      n2o_nitdenitveg(i,j) = 0.0
 
      if (j.le.icc) then
        pftkind = pftlist(j)
@@ -574,7 +576,7 @@ do 120 i = il1, il2
 
      call denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, THFC, THLW,&
      solctempavg, no_nitveg, n2o_nitveg, no3_mass, no_denitveg, n2o_denitveg,  &
-     no_nitdenitveg, n2o_nitdenit, n2o_nitdenitveg, n2_denitveg, denitveg)
+     n2_denitveg, denitveg)
 
 !--- Leaching
 
@@ -650,7 +652,7 @@ do 160 j= 1, iccp1
       ndep_nit(i,j) = 0.5*ndeposit(i)/365.
 
       if (nh4_mass(i,j).lt.0.0) then
-
+         write(*,*)''
          write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
          write(*,*)'nh4_mass(i,j)         = ',nh4_mass(i,j)
          write(*,*)'appl_fert(i,j)        = ',appl_fert(i,j)
@@ -663,24 +665,24 @@ do 160 j= 1, iccp1
          write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
          write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
          write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
-
-         temp  =  nvolveg(i,j) + nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j) &
-                + nimmobilveg_nh4(i,j)
+         temp  =  real(spinfast)*( nvolveg(i,j) + nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j) &
+                                  +nimmobilveg_nh4(i,j))
          if (j.le.icc) then
             write(*,*)'nuptakeveg_nh4(i,j)= ',nuptakeveg_nh4(i,j)
-            temp = temp + nuptakeveg_nh4(i,j)
-            nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j)*abs(nh4_mass(i,j))/temp
+            temp = temp + real(spinfast)*nuptakeveg_nh4(i,j)
+            nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j)*abs(nh4_mass(i,j)/temp)
          endif
-         nvolveg(i,j)   = nvolveg(i,j)   - nvolveg(i,j)   *abs(nh4_mass(i,j))/temp
-         nitrifveg(i,j) = nitrifveg(i,j) - nitrifveg(i,j) *abs(nh4_mass(i,j))/temp
-         no_nitveg(i,j) = no_nitveg(i,j) - no_nitveg(i,j) *abs(nh4_mass(i,j))/temp
-         n2o_nitveg(i,j)= n2o_nitveg(i,j)- n2o_nitveg(i,j)*abs(nh4_mass(i,j))/temp
-         nimmobilveg_nh4(i,j)= nimmobilveg_nh4(i,j) - nimmobilveg_nh4(i,j)*abs(nh4_mass(i,j))/temp
+         write(*,*)''
+         nvolveg(i,j)   = nvolveg(i,j)   - nvolveg(i,j)   *abs(nh4_mass(i,j)/temp)
+         nitrifveg(i,j) = nitrifveg(i,j) - nitrifveg(i,j) *abs(nh4_mass(i,j)/temp)
+         no_nitveg(i,j) = no_nitveg(i,j) - no_nitveg(i,j) *abs(nh4_mass(i,j)/temp)
+         n2o_nitveg(i,j)= n2o_nitveg(i,j)- n2o_nitveg(i,j)*abs(nh4_mass(i,j)/temp)
+         nimmobilveg_nh4(i,j)= nimmobilveg_nh4(i,j) - nimmobilveg_nh4(i,j)*abs(nh4_mass(i,j)/temp)
          nh4_mass(i,j)  = 0.0
          temp = 0.0
       endif
       if (no3_mass(i,j).lt.0.0) then
-
+         write(*,*)''
          write(*,*)'no3_mass lt zero at i  = ',i,' for pft=',j
          write(*,*)'no3_mass(i,j)          = ',no3_mass(i,j)
          write(*,*)'0.5*ndeposit(i)/365.   = ',0.5*ndeposit(i)/365.
@@ -688,19 +690,20 @@ do 160 j= 1, iccp1
          write(*,*)'denitveg(i,j)          = ',denitveg(i,j)
          write(*,*)'nleachveg(i,j)         = ',nleachveg(i,j)
          write(*,*)'nimmobilveg_no3(i,j)   = ',nimmobilveg_no3(i,j)
-
-         temp = denitveg(i,j) + nleachveg(i,j) + nimmobilveg_no3(i,j)
+         temp = real(spinfast)*(denitveg(i,j) + nleachveg(i,j) + nimmobilveg_no3(i,j))
          if (j.le.icc) then
              write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
-             temp = temp + nuptakeveg_no3(i,j)
-             nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j)*abs(no3_mass(i,j))/temp
+             temp = temp + real(spinfast)*nuptakeveg_no3(i,j)
+             nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j)*abs(no3_mass(i,j)/temp)
          endif
-         denitveg(i,j)  = denitveg(i,j) - denitveg(i,j) *abs(no3_mass(i,j))/temp
-         nleachveg(i,j) = nleachveg(i,j)- nleachveg(i,j)*abs(no3_mass(i,j))/temp
-         nimmobilveg_no3(i,j)= nimmobilveg_no3(i,j) - nimmobilveg_no3(i,j)*abs(no3_mass(i,j))/temp
+         write(*,*)''
+         denitveg(i,j)  = denitveg(i,j) - denitveg(i,j) *abs(no3_mass(i,j)/temp)
+         nleachveg(i,j) = nleachveg(i,j)- nleachveg(i,j)*abs(no3_mass(i,j)/temp)
+         nimmobilveg_no3(i,j)= nimmobilveg_no3(i,j) - nimmobilveg_no3(i,j)*abs(no3_mass(i,j)/temp)
          no3_mass(i,j)  = 0.0
          temp = 0.0
       endif
+
 170 continue
 160 continue
 
@@ -745,6 +748,7 @@ do 180 j= 1, icc
 
      ! check for pool sizes here and crash if -ve
      if (ngleafmas_ns(i,j).lt.0.0 .or. ngleafmas_s(i,j).lt.0.0 .or. ngleafmas(i,j).lt.0.0) then
+         write(*,*)''
          write(*,*)'ngleafmas/_ns/s lt zero at i=',i,' for pft=',j
          write(*,*)'ngleafmas(i,j)   = ',ngleafmas(i,j)
          write(*,*)'ngleafmas_ns(i,j)= ',ngleafmas_ns(i,j)
@@ -773,6 +777,7 @@ do 180 j= 1, icc
 
 
       if (ngleafmas_ns(i,j).lt.0.0 .or. ngleafmas_s(i,j).lt.0.0 .or. ngleafmas(i,j).lt.0.0) then
+          write(*,*)''
           write(*,*)'ngleafmas/_ns/s lt zero at i=',i,' for pft=',j
           write(*,*)'ngleafmas(i,j)   = ',ngleafmas(i,j)
           write(*,*)'ngleafmas_ns(i,j)= ',ngleafmas_ns(i,j)
@@ -820,6 +825,7 @@ do 180 j= 1, icc
 
       ! check for pool sizes here and crash if -ve
       if (nstemmass_ns(i,j).lt.0.0 .or. nstemmass_s(i,j).lt.0.0 .or. nstemmass(i,j).lt.0.0) then
+          write(*,*)''
           write(*,*)'nstemmass/_ns/s lt zero at i=',i,' for pft=',j
           write(*,*)'nstemmass(i,j)   = ',nstemmass(i,j)
           write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
@@ -867,6 +873,7 @@ do 180 j= 1, icc
 
      ! check for pool sizes here and crash if -ve
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
+         write(*,*)''
          write(*,*)'nrootmass/_ns/s lt zero at i=',i,' for pft=',j
          write(*,*)'nrootmass(i,j)   = ',nrootmass(i,j)
          write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
@@ -892,6 +899,7 @@ do 240 i = il1, il2
      endif
 
      if (nlitrmass(i,j).lt.0.0) then
+        write(*,*)''
         write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
         write(*,*)'nlitrmass(i,j)       = ',nlitrmass(i,j)
         write(*,*)'nlitrveg_l(i,j)      = ',nlitrveg_l(i,j)
@@ -899,9 +907,9 @@ do 240 i = il1, il2
         write(*,*)'nlitrveg_r(i,j)      = ',nlitrveg_r(i,j)
         write(*,*)'nhumtrsveg(i,j)      = ',nhumtrsveg(i,j)
         write(*,*)'nmineralveg_litr(i,j)= ',nmineralveg_litr(i,j)
-        temp =  nhumtrsveg(i,j) + nmineralveg_litr(i,j)
-        nhumtrsveg(i,j)       = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j))/temp
-        nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j) *abs(nlitrmass(i,j))/temp
+        temp = nhumtrsveg(i,j) + nmineralveg_litr(i,j)
+        nhumtrsveg(i,j)       = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
+        nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j) *abs(nlitrmass(i,j)/temp)
         nlitrmass(i,j)  = 0.0
         temp = 0.0
      endif
@@ -919,14 +927,15 @@ do 260 j= 1, iccp1
                                                        + nimmobilveg_nh4(i,j)   &
                                                        + nimmobilveg_no3(i,j))
       if (soilnmas(i,j).lt.0.0) then
+          write(*,*)''
           write(*,*)'soilnmas lt zero at i = ',i,' for pft=',j
           write(*,*)'soilnmas(i,j)         = ',soilnmas(i,j)
           write(*,*)'nhumtrsveg(i,j)       = ',nhumtrsveg(i,j)
           write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
           write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
           write(*,*)'nimmobilveg_no3(i,j)  = ',nimmobilveg_no3(i,j)
-          temp =  nmineralveg_humus(i,j)
-          nmineralveg_humus(i,j) = nmineralveg_humus(i,j) - nmineralveg_humus(i,j) *abs(soilnmas(i,j))/temp
+          temp =  real(spinfast)*nmineralveg_humus(i,j)
+          nmineralveg_humus(i,j) = nmineralveg_humus(i,j) - nmineralveg_humus(i,j) *abs(soilnmas(i,j)/temp)
           soilnmas(i,j)  = 0.0
           temp = 0.0
       endif

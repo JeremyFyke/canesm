@@ -50,6 +50,7 @@ real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_no3   !<N immobilization fr
 !----- local variables
 integer i,j
 character(8) :: pftkind
+real :: frac_of_nh4, frac_of_no3 !<fraction of NH4+ & NO3-
 real,dimension(ilg,iccp1)   :: nlitrmass_in    !<incoming litter nitrogen mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)   :: nlitrmass_out   !<outgoing litter nitrogen mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)   :: soilnmas_in     !<incoming soil organic nitrogen mass before being uptaded (\f$g N/m^2\f$)
@@ -60,6 +61,10 @@ real,dimension(ilg,iccp1)   :: no3_mass_in     !<incoming nitrate (NO3-) pool be
 real,dimension(ilg,iccp1)   :: no3_mass_out    !<outgoing nitrate (NO3-) pool after being updated (\f$g N/m^2\f$)
 
 !------------------------------------------------------------------------------------------------------------------------
+
+frac_of_nh4 = 0.0
+frac_of_no3 = 0.0
+
 
 do 100 i = il1, il2
    do 110 j = 1, iccp1
@@ -94,7 +99,16 @@ do 120 i = il1, il2
           !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
           nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j),nlitrmass(i,j))
           nmineralveg_humus(i,j)= min(nmineralveg_humus(i,j),soilnmas(i,j))
-
+! if(nmineralveg_litr(i,j).lt.0.0)then
+! write(*,*)'nmineralveg_litr lt zero at i=',i,' for pft=',j
+! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
+! call xit ('nmineralization',-80)
+! endif
+! if(nmineralveg_humus(i,j).lt.0.0)then
+! write(*,*)'nmineralveg_humus lt zero at i=',i,' for pft=',j
+! write(*,*)'nmineralveg_humus(i,j) = ',nmineralveg_humus(i,j)
+! call xit ('nmineralization',-85)
+! endif
 
 130 continue
 120 continue
@@ -106,12 +120,17 @@ do 140 i = il1, il2
    do 150 j = 1, iccp1
 
           if (nh4_mass(i,j)+no3_mass(i,j).ne.0.0) then
-              nimmobilveg_nh4(i,j) = (1000.*soilcmas(i,j)/const_c2n_humus)*nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
-              nimmobilveg_no3(i,j)= (1000.*soilcmas(i,j)/const_c2n_humus)*no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
+              frac_of_nh4=nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
+              frac_of_no3=no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
+              nimmobilveg_nh4(i,j) = ( (1000.*soilcmas(i,j)/const_c2n_humus)-soilnmas(i,j) ) *frac_of_nh4
+              nimmobilveg_no3(i,j) = ( (1000.*soilcmas(i,j)/const_c2n_humus)-soilnmas(i,j) ) *frac_of_no3
+              nimmobilveg_nh4(i,j) = max (nimmobilveg_nh4(i,j), 0.0)
+              nimmobilveg_no3(i,j) = max (nimmobilveg_no3(i,j), 0.0)
 
               !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
-              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j))
-              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),no3_mass(i,j))
+              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),1.0*nh4_mass(i,j))
+              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),1.0*no3_mass(i,j))
+
           endif
 
 150 continue
@@ -124,76 +143,75 @@ do 160 j= 1, iccp1
    pftkind = pftlist(j)
    do 170 i = il1, il2
 
-        if (spinfast.eq.1) then
-
-           if (nlitrmass(i,j).ne.0.0) then
+          if (nlitrmass(i,j).ne.0.0) then
               nlitrmass_in(i,j) = nlitrmass(i,j)
               nlitrmass_out(i,j)= nlitrmass_in(i,j)- nmineralveg_litr(i,j)
               if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nmineralveg_litr(i,j)).gt.ntolerance) then
                  write(*,*)'imbalance in nlitrmass pool within the nmineralization subroutine at (i)=',i,'pft=',j
               endif
-           endif
+              if (nlitrmass_out(i,j).lt.0.0) then
+                  write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
+                  write(*,*)'nlitrmass_in      = ',nlitrmass_in(i,j)
+                  write(*,*)'nlitrmas_out      = ',nlitrmass_out(i,j)
+                  write(*,*)'nmineralveg_litr  = ',nmineralveg_litr(i,j)
+                  call xit ('nmineralization',-100)
+              endif
+          endif
 
-           if (soilnmas(i,j).ne.0.0) then
+          if (soilnmas(i,j).ne.0.0 .and. spinfast.eq.1) then
               soilnmas_in(i,j)  =  soilnmas(i,j)
-              soilnmas_out(i,j) =  soilnmas_in(i,j)     - nmineralveg_humus(i,j) &
-                                 + nimmobilveg_nh4(i,j) + nimmobilveg_no3(i,j)
+              soilnmas_out(i,j) =  soilnmas_in(i,j)+ nimmobilveg_nh4(i,j)   &
+                                                   + nimmobilveg_no3(i,j)   &
+                                                   - nmineralveg_humus(i,j)
               if (abs(soilnmas_in(i,j) - soilnmas_out(i,j) - nmineralveg_humus(i,j) &
                       + nimmobilveg_nh4(i,j) + nimmobilveg_no3(i,j)).gt.ntolerance) then
                  write(*,*)'imbalance in soilnmas pool within the nmineralization subroutine at (i)=',i,'pft=',j
               endif
-           endif
+              if (soilnmas_out(i,j).lt.0.0) then
+                  write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
+                  write(*,*)'soilnmas_in      = ',soilnmas_in(i,j)
+                  write(*,*)'soilnmas_out     = ',soilnmas_out(i,j)
+                  write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
+                  write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
+                  write(*,*)'nimmobilveg_no3  = ',nimmobilveg_no3(i,j)
+                  call xit ('nmineralization',-200)
+              endif
+          endif
 
-           nh4_mass_in(i,j) = nh4_mass(i,j)
-           nh4_mass_out(i,j)= nh4_mass_in(i,j) + nmineralveg_litr(i,j)  &
-                                               + nmineralveg_humus(i,j) &
-                                               - nimmobilveg_nh4(i,j)
-           if (abs(nh4_mass_in(i,j) - nh4_mass_out(i,j) + nmineralveg_litr(i,j)     &
-                   + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in nh4_mass pool within the nmineralization subroutine at (i)=',i,'pft=',j
-           endif
+          if (nh4_mass(i,j).ne.0.0 .and. spinfast.eq.1) then
+              nh4_mass_in(i,j) = nh4_mass(i,j)
+              nh4_mass_out(i,j)= nh4_mass_in(i,j) + nmineralveg_litr(i,j)  &
+                                                  + nmineralveg_humus(i,j) &
+                                                  - nimmobilveg_nh4(i,j)
+              if (abs(nh4_mass_in(i,j) - nh4_mass_out(i,j) + nmineralveg_litr(i,j)     &
+                      + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j)).gt.ntolerance) then
+                 write(*,*)'imbalance in nh4_mass pool within the nmineralization subroutine at (i)=',i,'pft=',j
+              endif
+              if (nh4_mass_out(i,j).lt.0.0) then
+                  write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
+                  write(*,*)'nh4_mass_in      = ',nh4_mass_in(i,j)
+                  write(*,*)'nh4_mass_out     = ',nh4_mass_out(i,j)
+                  write(*,*)'nmineralveg_litr = ',nmineralveg_litr(i,j)
+                  write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
+                  write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
+                  call xit ('nmineralization',-300)
+              endif
+          endif
 
-           no3_mass_in(i,j) = no3_mass(i,j)
-           no3_mass_out(i,j)= no3_mass_in(i,j) - nimmobilveg_no3(i,j)
-           if (abs(no3_mass_in(i,j) - no3_mass_out(i,j) - nimmobilveg_no3(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in no3_mass pool within the nmineralization subroutine at (i)=',i,'pft=',j
-           endif
-
-
-           if (nlitrmass_out(i,j).lt.0.0) then
-               write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
-               write(*,*)'nlitrmass_in      = ',nlitrmass_in(i,j)
-               write(*,*)'nlitrmas_out      = ',nlitrmass_out(i,j)
-               write(*,*)'nmineralveg_litr  = ',nmineralveg_litr(i,j)
-               call xit ('nmineralization',-100)
-           endif
-           if (soilnmas_out(i,j).lt.0.0) then
-               write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
-               write(*,*)'soilnmas_in      = ',soilnmas_in(i,j)
-               write(*,*)'soilnmas_out     = ',soilnmas_out(i,j)
-               write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
-               write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
-               write(*,*)'nimmobilveg_no3  = ',nimmobilveg_no3(i,j)
-               call xit ('nmineralization',-200)
-           endif
-           if (nh4_mass_out(i,j).lt.0.0) then
-               write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
-               write(*,*)'nh4_mass_in      = ',nh4_mass_in(i,j)
-               write(*,*)'nh4_mass_out     = ',nh4_mass_out(i,j)
-               write(*,*)'nmineralveg_litr = ',nmineralveg_litr(i,j)
-               write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
-               write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
-               call xit ('nmineralization',-300)
-           endif
-           if (no3_mass_out(i,j).lt.0.0) then
-               write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
-               write(*,*)'no3_mass_in    = ',no3_mass_in(i,j)
-               write(*,*)'nh4_mass_out   = ',no3_mass_out(i,j)
-               write(*,*)'nimmobilveg_no3= ',nimmobilveg_no3(i,j)
-               call xit ('nmineralization',-400)
-           endif
-
-        endif !for spinfast
+          if (no3_mass(i,j).ne.0.0 .and. spinfast.eq.1) then
+              no3_mass_in(i,j) = no3_mass(i,j)
+              no3_mass_out(i,j)= no3_mass_in(i,j) - nimmobilveg_no3(i,j)
+              if (abs(no3_mass_in(i,j) - no3_mass_out(i,j) - nimmobilveg_no3(i,j)).gt.ntolerance) then
+                 write(*,*)'imbalance in no3_mass pool within the nmineralization subroutine at (i)=',i,'pft=',j
+              endif
+              if (no3_mass_out(i,j).lt.0.0) then
+                  write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
+                  write(*,*)'no3_mass_in    = ',no3_mass_in(i,j)
+                  write(*,*)'no3_mass_out   = ',no3_mass_out(i,j)
+                  write(*,*)'nimmobilveg_no3= ',nimmobilveg_no3(i,j)
+                  call xit ('nmineralization',-400)
+              endif
+          endif
 
 170   continue
 160   continue
