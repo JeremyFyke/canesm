@@ -476,7 +476,7 @@ else
   RBLD_NEMO=''
 fi
 
-if [ $nemo_bgc_diag -eq 1 ]; then
+if [ $with_nemo_bgc_diag -eq 1 ]; then
     NEMO_BGC_DIAG="canesm_nemo_bgc_diag:12m"
 else
     NEMO_BGC_DIAG=''
