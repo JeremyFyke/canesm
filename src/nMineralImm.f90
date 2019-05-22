@@ -99,16 +99,17 @@ do 120 i = il1, il2
           !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
           nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j),nlitrmass(i,j))
           nmineralveg_humus(i,j)= min(nmineralveg_humus(i,j),soilnmas(i,j))
-! if(nmineralveg_litr(i,j).lt.0.0)then
-! write(*,*)'nmineralveg_litr lt zero at i=',i,' for pft=',j
-! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
-! call xit ('nmineralization',-80)
-! endif
-! if(nmineralveg_humus(i,j).lt.0.0)then
-! write(*,*)'nmineralveg_humus lt zero at i=',i,' for pft=',j
-! write(*,*)'nmineralveg_humus(i,j) = ',nmineralveg_humus(i,j)
-! call xit ('nmineralization',-85)
-! endif
+
+          if (nmineralveg_litr(i,j).lt.0.0)then
+              write(*,*)'nmineralveg_litr lt zero at i=',i,' for pft=',j
+              write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
+              call xit ('nmineralization',-100)
+          endif
+          if (nmineralveg_humus(i,j).lt.0.0)then
+              write(*,*)'nmineralveg_humus lt zero at i=',i,' for pft=',j
+              write(*,*)'nmineralveg_humus(i,j) = ',nmineralveg_humus(i,j)
+              call xit ('nmineralization',-200)
+          endif
 
 130 continue
 120 continue
@@ -128,8 +129,8 @@ do 140 i = il1, il2
               nimmobilveg_no3(i,j) = max (nimmobilveg_no3(i,j), 0.0)
 
               !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
-              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),1.0*nh4_mass(i,j))
-              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),1.0*no3_mass(i,j))
+              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
+              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
 
           endif
 
@@ -154,7 +155,7 @@ do 160 j= 1, iccp1
                   write(*,*)'nlitrmass_in      = ',nlitrmass_in(i,j)
                   write(*,*)'nlitrmas_out      = ',nlitrmass_out(i,j)
                   write(*,*)'nmineralveg_litr  = ',nmineralveg_litr(i,j)
-                  call xit ('nmineralization',-100)
+                  call xit ('nmineralization',-300)
               endif
           endif
 
@@ -174,7 +175,7 @@ do 160 j= 1, iccp1
                   write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
                   write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
                   write(*,*)'nimmobilveg_no3  = ',nimmobilveg_no3(i,j)
-                  call xit ('nmineralization',-200)
+                  call xit ('nmineralization',-400)
               endif
           endif
 
@@ -194,7 +195,7 @@ do 160 j= 1, iccp1
                   write(*,*)'nmineralveg_litr = ',nmineralveg_litr(i,j)
                   write(*,*)'nmineralveg_humus= ',nmineralveg_humus(i,j)
                   write(*,*)'nimmobilveg_nh4  = ',nimmobilveg_nh4(i,j)
-                  call xit ('nmineralization',-300)
+                  call xit ('nmineralization',-500)
               endif
           endif
 
@@ -209,7 +210,7 @@ do 160 j= 1, iccp1
                   write(*,*)'no3_mass_in    = ',no3_mass_in(i,j)
                   write(*,*)'no3_mass_out   = ',no3_mass_out(i,j)
                   write(*,*)'nimmobilveg_no3= ',nimmobilveg_no3(i,j)
-                  call xit ('nmineralization',-400)
+                  call xit ('nmineralization',-600)
               endif
           endif
 
