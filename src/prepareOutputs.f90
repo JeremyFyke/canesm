@@ -1851,7 +1851,7 @@ contains
 
         use class_statevars, only : class_rot
         use ctem_statevars,     only :  vrot, c_switch !,resetdaily, ctem_grd ctem_tile,
-        use ctem_params, only : icc,ignd,nmos,iccp1,wtCH4,seed,convertkgC
+        use ctem_params, only : icc,ignd,nmos,iccp1,wtCH4,seed,convertkgC,initial_c2n
         use outputManager, only : writeOutput1D,refyr
 
         implicit none
@@ -2763,12 +2763,24 @@ contains
                        nrootmass_ns_t(i,m) = nrootmass_ns_t(i,m)  + nrootmassnsrow(i,m,j) *fcancmxrow(i,m,j)
                        nrootmass_s_t(i,m)  = nrootmass_s_t(i,m)   + nrootmasssrow(i,m,j)  *fcancmxrow(i,m,j)
                        ndemand_wp_t(i,m)   = ndemand_wp_t(i,m)    + ndemandveg_wprow(i,m,j)*fcancmxrow(i,m,j)
-                       c2n_l_t(i,m)        = c2n_l_t(i,m)         + c2nveg_lrow(i,m,j)    *fcancmxrow(i,m,j)
-                       c2n_s_t(i,m)        = c2n_s_t(i,m)         + c2nveg_srow(i,m,j)    *fcancmxrow(i,m,j)
-                       c2n_r_t(i,m)        = c2n_r_t(i,m)         + c2nveg_rrow(i,m,j)    *fcancmxrow(i,m,j)
-                       c2n_wp_t(i,m)       = c2n_wp_t(i,m)        + c2nveg_wprow(i,m,j)   *fcancmxrow(i,m,j)
-                       c2n_litr_t(i,m)     = c2n_litr_t(i,m)      + c2nveg_litrrow(i,m,j) *fcancmxrow(i,m,j)
-                       c2n_humus_t(i,m)    = c2n_humus_t(i,m)     + c2nveg_humusrow(i,m,j)*fcancmxrow(i,m,j)
+                       if (c2nveg_lrow(i,m,j) .ne. initial_c2n) then
+                           c2n_l_t(i,m)   = c2n_l_t(i,m)     + c2nveg_lrow(i,m,j)   *fcancmxrow(i,m,j)
+                       endif
+                       if (c2nveg_srow(i,m,j) .ne. initial_c2n) then
+                          c2n_s_t(i,m)    = c2n_s_t(i,m)     + c2nveg_srow(i,m,j)   *fcancmxrow(i,m,j)
+                       endif
+                       if (c2nveg_rrow(i,m,j) .ne. initial_c2n) then
+                          c2n_r_t(i,m)    = c2n_r_t(i,m)     + c2nveg_rrow(i,m,j)   *fcancmxrow(i,m,j)
+                       endif
+                       if (c2nveg_wprow(i,m,j) .ne. initial_c2n) then
+                          c2n_wp_t(i,m)   = c2n_wp_t(i,m)    + c2nveg_wprow(i,m,j)   *fcancmxrow(i,m,j)
+                       endif
+                       if (c2nveg_litrrow(i,m,j) .ne. initial_c2n) then
+                          c2n_litr_t(i,m) = c2n_litr_t(i,m)  + c2nveg_litrrow(i,m,j) *fcancmxrow(i,m,j)
+                       endif
+                       if (c2nveg_humusrow(i,m,j) .ne. initial_c2n) then
+                          c2n_humus_t(i,m)= c2n_humus_t(i,m) + c2nveg_humusrow(i,m,j)*fcancmxrow(i,m,j)
+                       endif
                        nlitrmass_t(i,m)    = nlitrmass_t(i,m)     + nlitrmassrow(i,m,j)   *fcancmxrow(i,m,j)
                        soilnmas_t(i,m)     = soilnmas_t(i,m)      + soilnmasrow(i,m,j)    *fcancmxrow(i,m,j)
                     endif
@@ -2837,10 +2849,6 @@ contains
                 appl_fert_t(i,m)    = appl_fert_t(i,m)   + appl_fertrow(i,m,iccp1)      *barefrac
                 ndep_amm_t(i,m)     = ndep_amm_t(i,m)    + ndep_ammrow(i,m,iccp1)       *barefrac
                 ndep_nit_t(i,m)     = ndep_nit_t(i,m)    + ndep_nitrow(i,m,iccp1)       *barefrac
-                c2n_l_t(i,m)        = c2n_l_t(i,m)       + c2nveg_lrow(i,m,iccp1)       *barefrac
-                c2n_s_t(i,m)        = c2n_s_t(i,m)       + c2nveg_srow(i,m,iccp1)       *barefrac
-                c2n_r_t(i,m)        = c2n_r_t(i,m)       + c2nveg_rrow(i,m,iccp1)       *barefrac
-                c2n_wp_t(i,m)       = c2n_wp_t(i,m)      + c2nveg_wprow(i,m,iccp1)      *barefrac
                 c2n_litr_t(i,m)     = c2n_litr_t(i,m)    + c2nveg_litrrow(i,m,iccp1)    *barefrac
                 c2n_humus_t(i,m)    = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
                 nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
@@ -3305,7 +3313,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                     resetmonthend,ctem_mo
-        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed,pftlist
+        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed,pftlist,initial_c2n
         use outputManager,   only : writeOutput1D,refyr
 
         implicit none
@@ -4012,12 +4020,12 @@ contains
         nrootmassns_mo_t      =>ctem_tile_mo%nrootmassns_mo_t
         nrootmasss_mo_t       =>ctem_tile_mo%nrootmasss_mo_t
         ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t
-        c2n_l_mo_t            => ctem_tile_mo%c2n_l_mo_t
-        c2n_s_mo_t            => ctem_tile_mo%c2n_s_mo_t
-        c2n_r_mo_t            => ctem_tile_mo%c2n_r_mo_t
-        c2n_wp_mo_t           => ctem_tile_mo%c2n_wp_mo_t
-        c2n_litr_mo_t         => ctem_tile_mo%c2n_litr_mo_t
-        c2n_humus_mo_t        => ctem_tile_mo%c2n_humus_mo_t
+        c2n_l_mo_t            =>ctem_tile_mo%c2n_l_mo_t
+        c2n_s_mo_t            =>ctem_tile_mo%c2n_s_mo_t
+        c2n_r_mo_t            =>ctem_tile_mo%c2n_r_mo_t
+        c2n_wp_mo_t           =>ctem_tile_mo%c2n_wp_mo_t
+        c2n_litr_mo_t         =>ctem_tile_mo%c2n_litr_mo_t
+        c2n_humus_mo_t        =>ctem_tile_mo%c2n_humus_mo_t
         nlitrmass_mo_t        =>ctem_tile_mo%nlitrmass_mo_t
         soilnmas_mo_t         =>ctem_tile_mo%soilnmas_mo_t
         nep_mo_t              =>ctem_tile_mo%nep_mo_t
@@ -4071,25 +4079,25 @@ contains
         nuptake_p_no3_mo_t      =>ctem_tile_mo%nuptake_p_no3_mo_t
         nuptake_a_actl_nh4_mo_t =>ctem_tile_mo%nuptake_a_actl_nh4_mo_t
         nuptake_a_actl_no3_mo_t =>ctem_tile_mo%nuptake_a_actl_no3_mo_t
-        nalloc_l_mo_t           => ctem_tile_mo%nalloc_l_mo_t
-        nalloc_s_mo_t           => ctem_tile_mo%nalloc_s_mo_t
-        nalloc_r_mo_t           => ctem_tile_mo%nalloc_r_mo_t
-        nresorped_s_mo_t        => ctem_tile_mo%nresorped_s_mo_t
-        nresorped_r_mo_t        => ctem_tile_mo%nresorped_r_mo_t
-        nre_alloc_s2l_mo_t      => ctem_tile_mo%nre_alloc_s2l_mo_t
-        nre_alloc_r2l_mo_t      => ctem_tile_mo%nre_alloc_r2l_mo_t
-        nleafns2s_mo_t          => ctem_tile_mo%nleafns2s_mo_t
-        nstemns2s_mo_t          => ctem_tile_mo%nstemns2s_mo_t
-        nrootns2s_mo_t          => ctem_tile_mo%nrootns2s_mo_t
-        nlitr_l_mo_t            => ctem_tile_mo%nlitr_l_mo_t
-        nlitr_s_mo_t            => ctem_tile_mo%nlitr_s_mo_t
-        nlitr_r_mo_t            => ctem_tile_mo%nlitr_r_mo_t
-        gl2bl_grass_nflux_mo_t  => ctem_tile_mo%gl2bl_grass_nflux_mo_t
-        nhumtrs_mo_t            => ctem_tile_mo%nhumtrs_mo_t
-        nmineral_litr_mo_t      => ctem_tile_mo%nmineral_litr_mo_t
-        nmineral_humus_mo_t     => ctem_tile_mo%nmineral_humus_mo_t
-        nimmobil_nh4_mo_t       => ctem_tile_mo%nimmobil_nh4_mo_t
-        nimmobil_no3_mo_t       => ctem_tile_mo%nimmobil_no3_mo_t
+        nalloc_l_mo_t           =>ctem_tile_mo%nalloc_l_mo_t
+        nalloc_s_mo_t           =>ctem_tile_mo%nalloc_s_mo_t
+        nalloc_r_mo_t           =>ctem_tile_mo%nalloc_r_mo_t
+        nresorped_s_mo_t        =>ctem_tile_mo%nresorped_s_mo_t
+        nresorped_r_mo_t        =>ctem_tile_mo%nresorped_r_mo_t
+        nre_alloc_s2l_mo_t      =>ctem_tile_mo%nre_alloc_s2l_mo_t
+        nre_alloc_r2l_mo_t      =>ctem_tile_mo%nre_alloc_r2l_mo_t
+        nleafns2s_mo_t          =>ctem_tile_mo%nleafns2s_mo_t
+        nstemns2s_mo_t          =>ctem_tile_mo%nstemns2s_mo_t
+        nrootns2s_mo_t          =>ctem_tile_mo%nrootns2s_mo_t
+        nlitr_l_mo_t            =>ctem_tile_mo%nlitr_l_mo_t
+        nlitr_s_mo_t            =>ctem_tile_mo%nlitr_s_mo_t
+        nlitr_r_mo_t            =>ctem_tile_mo%nlitr_r_mo_t
+        gl2bl_grass_nflux_mo_t  =>ctem_tile_mo%gl2bl_grass_nflux_mo_t
+        nhumtrs_mo_t            =>ctem_tile_mo%nhumtrs_mo_t
+        nmineral_litr_mo_t      =>ctem_tile_mo%nmineral_litr_mo_t
+        nmineral_humus_mo_t     =>ctem_tile_mo%nmineral_humus_mo_t
+        nimmobil_nh4_mo_t       =>ctem_tile_mo%nimmobil_nh4_mo_t
+        nimmobil_no3_mo_t       =>ctem_tile_mo%nimmobil_no3_mo_t
 
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
@@ -4533,12 +4541,24 @@ contains
                         nrootmassns_mo(i,m,j)= nrootmassnsrow(i,m,j)
                         nrootmasss_mo(i,m,j) = nrootmasssrow(i,m,j)
                         ndemand_wp_mo(i,m,j) = ndemandveg_wprow(i,m,j)
-                        c2n_l_mo(i,m,j)      = c2nveg_lrow(i,m,j)
-                        c2n_s_mo(i,m,j)      = c2nveg_srow(i,m,j)
-                        c2n_r_mo(i,m,j)      = c2nveg_rrow(i,m,j)
-                        c2n_wp_mo(i,m,j)     = c2nveg_wprow(i,m,j)
-                        c2n_litr_mo(i,m,j)   = c2nveg_litrrow(i,m,j)
-                        c2n_humus_mo(i,m,j)  = c2nveg_humusrow(i,m,j)
+                        if (c2nveg_lrow(i,m,j).ne.initial_c2n) then
+                           c2n_l_mo(i,m,j)   = c2nveg_lrow(i,m,j)
+                        endif
+                        if (c2nveg_srow(i,m,j).ne.initial_c2n) then
+                           c2n_s_mo(i,m,j)   = c2nveg_srow(i,m,j)
+                        endif
+                        if (c2nveg_rrow(i,m,j).ne.initial_c2n) then
+                           c2n_r_mo(i,m,j)   = c2nveg_rrow(i,m,j)
+                        endif
+                        if (c2nveg_wprow(i,m,j).ne.initial_c2n) then
+                           c2n_wp_mo(i,m,j)  = c2nveg_wprow(i,m,j)
+                        endif
+                        if (c2nveg_litrrow(i,m,j).ne.initial_c2n) then
+                           c2n_litr_mo(i,m,j)= c2nveg_litrrow(i,m,j)
+                        endif
+                        if (c2nveg_humusrow(i,m,j).ne.initial_c2n) then
+                           c2n_humus_mo(i,m,j)= c2nveg_humusrow(i,m,j)
+                        endif
                         nlitrmass_mo(i,m,j)  = nlitrmassrow(i,m,j)
                         soilnmas_mo(i,m,j)   = soilnmasrow(i,m,j)
 
@@ -4552,8 +4572,12 @@ contains
                     no3_mass_mo(i,m,iccp1) = no3_massrow(i,m,iccp1)
                     nlitrmass_mo(i,m,iccp1)= nlitrmassrow(i,m,iccp1)
                     soilnmas_mo(i,m,iccp1) = soilnmasrow(i,m,iccp1)
-                    c2n_litr_mo(i,m,iccp1) = c2nveg_litrrow(i,m,iccp1)
-                    c2n_humus_mo(i,m,iccp1)= c2nveg_humusrow(i,m,iccp1)
+                    if (c2nveg_litrrow(i,m,iccp1).ne.initial_c2n) then
+                       c2n_litr_mo(i,m,iccp1) = c2nveg_litrrow(i,m,iccp1)
+                    endif
+                    if (c2nveg_humusrow(i,m,iccp1).ne.initial_c2n) then
+                       c2n_humus_mo(i,m,iccp1)= c2nveg_humusrow(i,m,iccp1)
+                    endif
 
                     barefrac=1.0
 
@@ -5244,7 +5268,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
                                     resetyearend
-        use ctem_params, only     : icc,iccp1,seed,pftlist
+        use ctem_params, only     : icc,iccp1,seed,pftlist,initial_c2n
         use outputManager, only   : writeOutput1D,refyr
 
         implicit none
@@ -6463,12 +6487,24 @@ contains
                     nrootmassns_yr(i,m,j)= nrootmassnsrow(i,m,j)
                     nrootmasss_yr(i,m,j) = nrootmasssrow(i,m,j)
                     ndemand_wp_yr(i,m,j) = ndemandveg_wprow(i,m,j)
-                    c2n_l_yr(i,m,j)      = c2nveg_lrow(i,m,j)
-                    c2n_s_yr(i,m,j)      = c2nveg_srow(i,m,j)
-                    c2n_r_yr(i,m,j)      = c2nveg_rrow(i,m,j)
-                    c2n_wp_yr(i,m,j)     = c2nveg_wprow(i,m,j)
-                    c2n_litr_yr(i,m,j)   = c2nveg_litrrow(i,m,j)
-                    c2n_humus_yr(i,m,j)  = c2nveg_humusrow(i,m,j)
+                    if (c2nveg_lrow(i,m,j).ne.initial_c2n) then
+                       c2n_l_yr(i,m,j)   = c2nveg_lrow(i,m,j)
+                    endif
+                    if (c2nveg_srow(i,m,j).ne.initial_c2n) then
+                       c2n_s_yr(i,m,j)      = c2nveg_srow(i,m,j)
+                    endif
+                    if (c2nveg_rrow(i,m,j).ne.initial_c2n) then
+                       c2n_r_yr(i,m,j)      = c2nveg_rrow(i,m,j)
+                    endif
+                    if (c2nveg_wprow(i,m,j).ne.initial_c2n) then
+                       c2n_wp_yr(i,m,j)     = c2nveg_wprow(i,m,j)
+                    endif
+                    if (c2nveg_litrrow(i,m,j).ne.initial_c2n) then
+                       c2n_litr_yr(i,m,j)   = c2nveg_litrrow(i,m,j)
+                    endif
+                    if (c2nveg_humusrow(i,m,j).ne.initial_c2n) then
+                       c2n_humus_yr(i,m,j)  = c2nveg_humusrow(i,m,j)
+                    endif
                     nlitrmass_yr(i,m,j)  = nlitrmassrow(i,m,j)
                     soilnmas_yr(i,m,j)   = soilnmasrow(i,m,j)
     925             continue
