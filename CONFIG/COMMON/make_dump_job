@@ -159,6 +159,9 @@ echo stop_year=$stop_year stop_mon=$stop_mon
 
 # The chunk_size in months (must correspond to an integer number of years)
 chunk_size=`echo $start_year $start_mon $stop_year $stop_mon | awk '{printf "%d",($3-$1)*12+($4-$2)+1}'`
+if [ $chunk_size -gt 12 ] ; then
+  chunk_size=12
+fi
 echo chunk_size=$chunk_size
 
 # months for GCM and restart files
