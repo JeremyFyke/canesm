@@ -642,7 +642,7 @@ do 160 j= 1, iccp1
       ndep_nit(i,j) = 0.5*ndeposit(i)/365.
 
       if (nh4_mass(i,j).lt.0.0) then
-          write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
+          ! write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
          ! write(*,*)'nh4_mass(i,j)         = ',nh4_mass(i,j)
          ! write(*,*)'appl_fert(i,j)        = ',appl_fert(i,j)
          ! write(*,*)'0.5*ndeposit(i)/365   = ',0.5*ndeposit(i)/365.
@@ -671,7 +671,7 @@ do 160 j= 1, iccp1
          temp = 0.0
       endif
       if (no3_mass(i,j).lt.0.0) then
-          write(*,*)'no3_mass lt zero at i  = ',i,' for pft=',j
+          ! write(*,*)'no3_mass lt zero at i  = ',i,' for pft=',j
          ! write(*,*)'no3_mass(i,j)          = ',no3_mass(i,j)
          ! write(*,*)'0.5*ndeposit(i)/365.   = ',0.5*ndeposit(i)/365.
          ! write(*,*)'nitrifveg(i,j)         = ',nitrifveg(i,j)
@@ -883,7 +883,7 @@ do 240 i = il1, il2
      endif
 
      if (nlitrmass(i,j).lt.0.0) then
-         write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
+         !write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
         ! write(*,*)'nlitrmass(i,j)       = ',nlitrmass(i,j)
         ! write(*,*)'nlitrveg_l(i,j)      = ',nlitrveg_l(i,j)
         ! write(*,*)'nlitrveg_s(i,j)      = ',nlitrveg_s(i,j)
@@ -910,7 +910,7 @@ do 260 j= 1, iccp1
                                                        + nimmobilveg_nh4(i,j)   &
                                                        + nimmobilveg_no3(i,j))
       if (soilnmas(i,j).lt.0.0) then
-           write(*,*)'soilnmas lt zero at i = ',i,' for pft=',j
+          ! write(*,*)'soilnmas lt zero at i = ',i,' for pft=',j
           ! write(*,*)'soilnmas(i,j)         = ',soilnmas(i,j)
           ! write(*,*)'nhumtrsveg(i,j)       = ',nhumtrsveg(i,j)
           ! write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
