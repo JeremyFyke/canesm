@@ -88,6 +88,12 @@ To delete an old, no-longer used branch both locally and remotely use:
 be sure that no-one else is using it though.    
 
 ## Merging
+**Note**: after May 29th, 2019, the main branch of the repository `develop_canesm` has been restructured. If you have a local
+copy of the repository that was pulled down before this date, and you would like to update your branch with changes from `develop_canesm`, 
+you will first need to follow the intructions laid out 
+[here](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/restructuring-your-local-repo-to-match-the-develop-canesm-restructuring-(made-may-29th,-2019)).
+After doing this, follow the directions below to update your branch.
+
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
 you can use `git smerge` to help. For example, if I want to add the latest develop_canesm updates to my branch fancy-test, I would do this:
 
