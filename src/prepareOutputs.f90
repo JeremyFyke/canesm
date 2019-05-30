@@ -1851,7 +1851,7 @@ contains
 
         use class_statevars, only : class_rot
         use ctem_statevars,     only :  vrot, c_switch !,resetdaily, ctem_grd ctem_tile,
-        use ctem_params, only : icc,ignd,nmos,iccp1,wtCH4,seed,convertkgC,initial_c2n
+        use ctem_params, only : icc,ignd,nmos,iccp1,wtCH4,seed,convertkgC
         use outputManager, only : writeOutput1D,refyr
 
         implicit none
@@ -1954,7 +1954,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
-        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
@@ -2035,6 +2034,8 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
+        real, pointer, dimension(:,:)   :: ndemand_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -2139,7 +2140,6 @@ contains
         real, allocatable, dimension(:) :: nrootmass_g     !<
         real, allocatable, dimension(:) :: nrootmass_ns_g  !<
         real, allocatable, dimension(:) :: nrootmass_s_g   !<
-        real, allocatable, dimension(:) :: ndemand_wp_g    !<
         real, allocatable, dimension(:) :: c2n_l_g         !<
         real, allocatable, dimension(:) :: c2n_s_g         !<
         real, allocatable, dimension(:) :: c2n_r_g         !<
@@ -2190,6 +2190,7 @@ contains
         real, allocatable, dimension(:)   :: appl_fert_g   !<
         real, allocatable, dimension(:)   :: ndep_amm_g    !<
         real, allocatable, dimension(:)   :: ndep_nit_g    !<
+        real, allocatable, dimension(:)   :: ndemand_wp_g  !<
         real, allocatable, dimension(:)   :: nuptake_p_nh4_g      !<
         real, allocatable, dimension(:)   :: nuptake_p_no3_g      !<
         real, allocatable, dimension(:)   :: nuptake_a_actl_nh4_g !<
@@ -2253,7 +2254,6 @@ contains
         real, allocatable, dimension(:,:) :: nrootmass_t      !<
         real, allocatable, dimension(:,:) :: nrootmass_ns_t   !<
         real, allocatable, dimension(:,:) :: nrootmass_s_t    !<
-        real, allocatable, dimension(:,:) :: ndemand_wp_t     !<
         real, allocatable, dimension(:,:) :: c2n_l_t          !<
         real, allocatable, dimension(:,:) :: c2n_s_t          !<
         real, allocatable, dimension(:,:) :: c2n_r_t          !<
@@ -2290,6 +2290,7 @@ contains
         real, allocatable, dimension(:,:) :: appl_fert_t      !<
         real, allocatable, dimension(:,:) :: ndep_amm_t       !<
         real, allocatable, dimension(:,:) :: ndep_nit_t       !<
+        real, allocatable, dimension(:,:) :: ndemand_wp_t     !<
         real, allocatable, dimension(:,:) :: nuptake_p_nh4_t      !<
         real, allocatable, dimension(:,:) :: nuptake_p_no3_t      !<
         real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
@@ -2395,7 +2396,6 @@ contains
         nrootmassrow      => vrot%nrootmass
         nrootmassnsrow    => vrot%nrootmass_ns
         nrootmasssrow     => vrot%nrootmass_s
-        ndemandveg_wprow  => vrot%ndemandveg_wp
         c2nveg_lrow       => vrot%c2nveg_l
         c2nveg_srow       => vrot%c2nveg_s
         c2nveg_rrow       => vrot%c2nveg_r
@@ -2487,6 +2487,8 @@ contains
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
+        !ndemand_wprow     => vrot%ndemand_wp
+        ndemandveg_wprow  => vrot%ndemandveg_wp
         nuptake_p_nh4row  => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row=> vrot%nuptakeveg_p_nh4
         nuptake_p_no3row  => vrot%nuptake_p_no3
@@ -2762,7 +2764,6 @@ contains
                        nrootmass_t(i,m)    = nrootmass_t(i,m)     + nrootmassrow(i,m,j)   *fcancmxrow(i,m,j)
                        nrootmass_ns_t(i,m) = nrootmass_ns_t(i,m)  + nrootmassnsrow(i,m,j) *fcancmxrow(i,m,j)
                        nrootmass_s_t(i,m)  = nrootmass_s_t(i,m)   + nrootmasssrow(i,m,j)  *fcancmxrow(i,m,j)
-                       ndemand_wp_t(i,m)   = ndemand_wp_t(i,m)    + ndemandveg_wprow(i,m,j)*fcancmxrow(i,m,j)
                        if (c2nveg_lrow(i,m,j) .lt. 1000.) then
                            c2n_l_t(i,m) = c2n_l_t(i,m) + c2nveg_lrow(i,m,j) *fcancmxrow(i,m,j)
                        endif
@@ -2804,6 +2805,7 @@ contains
                 n2_denit_t(i,m)    = n2_denitrow(i,m)
                 nvol_t(i,m)        = nvolrow(i,m)
                 nleach_t(i,m)      = nleachrow(i,m)
+                ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
                 nuptake_p_nh4_t(i,m)      = nuptake_p_nh4row(i,m)
                 nuptake_p_no3_t(i,m)      = nuptake_p_no3row(i,m)
                 nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
@@ -2947,7 +2949,6 @@ contains
                     nrootmass_g(i)    = nrootmass_g(i)    + nrootmass_t(i,m)   *FAREROT(i,m)
                     nrootmass_ns_g(i) = nrootmass_ns_g(i) + nrootmass_ns_t(i,m)*FAREROT(i,m)
                     nrootmass_s_g(i)  = nrootmass_s_g(i)  + nrootmass_s_t(i,m) *FAREROT(i,m)
-                    ndemand_wp_g(i)   = ndemand_wp_g(i)   + ndemand_wp_t(i,m)  *FAREROT(i,m)
                     c2n_l_g(i)        = c2n_l_g(i)        + c2n_l_t(i,m)       *FAREROT(i,m)
                     c2n_s_g(i)        = c2n_s_g(i)        + c2n_s_t(i,m)       *FAREROT(i,m)
                     c2n_r_g(i)        = c2n_r_g(i)        + c2n_r_t(i,m)       *FAREROT(i,m)
@@ -2967,6 +2968,7 @@ contains
                     appl_fert_g(i)    = appl_fert_g(i)    + appl_fert_t(i,m)   *FAREROT(i,m)
                     ndep_amm_g(i)     = ndep_amm_g(i)     + ndep_amm_t(i,m)    *FAREROT(i,m)
                     ndep_nit_g(i)     = ndep_nit_g(i)     + ndep_nit_t(i,m)    *FAREROT(i,m)
+                    ndemand_wp_g(i)   = ndemand_wp_g(i)   + ndemand_wp_t(i,m)  *FAREROT(i,m)
                     nuptake_p_nh4_g(i)= nuptake_p_nh4_g(i)+ nuptake_p_nh4_t(i,m)*FAREROT(i,m)
                     nuptake_p_no3_g(i)= nuptake_p_no3_g(i)+ nuptake_p_no3_t(i,m)*FAREROT(i,m)
                     nuptake_a_actl_nh4_g(i)= nuptake_a_actl_nh4_g(i) + nuptake_a_actl_nh4_t(i,m)*FAREROT(i,m)
@@ -3317,7 +3319,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                     resetmonthend,ctem_mo
-        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed,pftlist,initial_c2n
+        use ctem_params,     only : icc,iccp1,nmon,mmday,monthend,monthdays,seed,pftlist
         use outputManager,   only : writeOutput1D,refyr
 
         implicit none
@@ -3384,7 +3386,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmass_mo
         real, pointer, dimension(:,:,:) :: nrootmassns_mo
         real, pointer, dimension(:,:,:) :: nrootmasss_mo
-        real, pointer, dimension(:,:,:) :: ndemand_wp_mo
         real, pointer, dimension(:,:,:) :: c2n_l_mo
         real, pointer, dimension(:,:,:) :: c2n_s_mo
         real, pointer, dimension(:,:,:) :: c2n_r_mo
@@ -3430,6 +3431,7 @@ contains
 	      real, pointer, dimension(:,:,:) :: appl_fert_mo
         real, pointer, dimension(:,:,:) :: ndep_amm_mo
 	      real, pointer, dimension(:,:,:) :: ndep_nit_mo
+        real, pointer, dimension(:,:,:) :: ndemand_wp_mo
         real, pointer, dimension(:,:,:) :: nuptake_p_nh4_mo
         real, pointer, dimension(:,:,:) :: nuptake_p_no3_mo
         real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_mo
@@ -3493,7 +3495,6 @@ contains
         real, pointer, dimension(:,:) :: nrootmass_mo_t
         real, pointer, dimension(:,:) :: nrootmassns_mo_t
         real, pointer, dimension(:,:) :: nrootmasss_mo_t
-        real, pointer, dimension(:,:) :: ndemand_wp_mo_t
         real, pointer, dimension(:,:) :: c2n_l_mo_t
         real, pointer, dimension(:,:) :: c2n_s_mo_t
         real, pointer, dimension(:,:) :: c2n_r_mo_t
@@ -3549,6 +3550,7 @@ contains
 	      real, pointer, dimension(:,:) :: appl_fert_mo_t
 	      real, pointer, dimension(:,:) :: ndep_amm_mo_t
 	      real, pointer, dimension(:,:) :: ndep_nit_mo_t
+        real, pointer, dimension(:,:) :: ndemand_wp_mo_t
         real, pointer, dimension(:,:) :: nuptake_p_nh4_mo_t
         real, pointer, dimension(:,:) :: nuptake_p_no3_mo_t
         real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_mo_t
@@ -3635,7 +3637,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
-        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
@@ -3686,6 +3687,8 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
+        !real, pointer, dimension(:,:)   :: ndemand_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -3756,7 +3759,6 @@ contains
         real, pointer, dimension(:) :: nrootmass_mo_g
         real, pointer, dimension(:) :: nrootmassns_mo_g
         real, pointer, dimension(:) :: nrootmasss_mo_g
-        real, pointer, dimension(:) :: ndemand_wp_mo_g
         real, pointer, dimension(:) :: c2n_l_mo_g
         real, pointer, dimension(:) :: c2n_s_mo_g
         real, pointer, dimension(:) :: c2n_r_mo_g
@@ -3826,6 +3828,7 @@ contains
 	      real, pointer, dimension(:) :: appl_fert_mo_g
 	      real, pointer, dimension(:) :: ndep_amm_mo_g
 	      real, pointer, dimension(:) :: ndep_nit_mo_g
+        real, pointer, dimension(:) :: ndemand_wp_mo_g
         real, pointer, dimension(:) :: nuptake_p_nh4_mo_g
         real, pointer, dimension(:) :: nuptake_p_no3_mo_g
         real, pointer, dimension(:) :: nuptake_a_actl_nh4_mo_g
@@ -3915,7 +3918,6 @@ contains
         nrootmass_mo          => ctem_mo%nrootmass_mo
         nrootmassns_mo        => ctem_mo%nrootmassns_mo
         nrootmasss_mo         => ctem_mo%nrootmasss_mo
-        ndemand_wp_mo         => ctem_mo%ndemand_wp_mo
         c2n_l_mo              => ctem_mo%c2n_l_mo
         c2n_s_mo              => ctem_mo%c2n_s_mo
         c2n_r_mo              => ctem_mo%c2n_r_mo
@@ -3959,6 +3961,7 @@ contains
         appl_fert_mo          => ctem_mo%appl_fert_mo
         ndep_amm_mo           => ctem_mo%ndep_amm_mo
         ndep_nit_mo           => ctem_mo%ndep_nit_mo
+        ndemand_wp_mo         => ctem_mo%ndemand_wp_mo
         nuptake_p_nh4_mo      => ctem_mo%nuptake_p_nh4_mo
         nuptake_p_no3_mo      => ctem_mo%nuptake_p_no3_mo
         nuptake_a_actl_nh4_mo => ctem_mo%nuptake_a_actl_nh4_mo
@@ -4022,7 +4025,6 @@ contains
         nrootmass_mo_t        =>ctem_tile_mo%nrootmass_mo_t
         nrootmassns_mo_t      =>ctem_tile_mo%nrootmassns_mo_t
         nrootmasss_mo_t       =>ctem_tile_mo%nrootmasss_mo_t
-        ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t
         c2n_l_mo_t            =>ctem_tile_mo%c2n_l_mo_t
         c2n_s_mo_t            =>ctem_tile_mo%c2n_s_mo_t
         c2n_r_mo_t            =>ctem_tile_mo%c2n_r_mo_t
@@ -4078,6 +4080,7 @@ contains
         appl_fert_mo_t        =>ctem_tile_mo%appl_fert_mo_t
         ndep_amm_mo_t         =>ctem_tile_mo%ndep_amm_mo_t
         ndep_nit_mo_t         =>ctem_tile_mo%ndep_nit_mo_t
+        ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t
         nuptake_p_nh4_mo_t    =>ctem_tile_mo%nuptake_p_nh4_mo_t
         nuptake_p_no3_mo_t    =>ctem_tile_mo%nuptake_p_no3_mo_t
         nuptake_a_actl_nh4_mo_t=>ctem_tile_mo%nuptake_a_actl_nh4_mo_t
@@ -4164,7 +4167,6 @@ contains
         nrootmassrow      => vrot%nrootmass
         nrootmassnsrow    => vrot%nrootmass_ns
         nrootmasssrow     => vrot%nrootmass_s
-        ndemandveg_wprow  => vrot%ndemandveg_wp
         c2nveg_lrow       => vrot%c2nveg_l
         c2nveg_srow       => vrot%c2nveg_s
         c2nveg_rrow       => vrot%c2nveg_r
@@ -4214,6 +4216,8 @@ contains
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
+        !ndemand_wprow     => vrot%ndemand_wp
+        ndemandveg_wprow  => vrot%ndemandveg_wp
         nuptake_p_nh4row         => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4
         nuptake_p_no3row         => vrot%nuptake_p_no3
@@ -4284,7 +4288,6 @@ contains
         nrootmass_mo_g      =>ctem_grd_mo%nrootmass_mo_g
         nrootmassns_mo_g    =>ctem_grd_mo%nrootmassns_mo_g
         nrootmasss_mo_g     =>ctem_grd_mo%nrootmasss_mo_g
-        ndemand_wp_mo_g     =>ctem_grd_mo%ndemand_wp_mo_g
         c2n_l_mo_g          =>ctem_grd_mo%c2n_l_mo_g
         c2n_s_mo_g          =>ctem_grd_mo%c2n_s_mo_g
         c2n_r_mo_g          =>ctem_grd_mo%c2n_r_mo_g
@@ -4354,6 +4357,7 @@ contains
         appl_fert_mo_g      =>ctem_grd_mo%appl_fert_mo_g
         ndep_amm_mo_g       =>ctem_grd_mo%ndep_amm_mo_g
         ndep_nit_mo_g       =>ctem_grd_mo%ndep_nit_mo_g
+        ndemand_wp_mo_g     =>ctem_grd_mo%ndemand_wp_mo_g
         nuptake_p_nh4_mo_g  =>ctem_grd_mo%nuptake_p_nh4_mo_g
         nuptake_p_no3_mo_g  =>ctem_grd_mo%nuptake_p_no3_mo_g
         nuptake_a_actl_nh4_mo_g=>ctem_grd_mo%nuptake_a_actl_nh4_mo_g
@@ -4423,44 +4427,46 @@ contains
                 smfuncveg_mo(i,m,j)= smfuncveg_mo(i,m,j)+ smfuncvegrow(i,m,j)
                 litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
-
-                bnf_mo(i,m,j)          = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
-                nitrif_mo(i,m,j)       = nitrif_mo(i,m,j)      + nitrifvegrow(i,m,j)
-                no_nit_mo(i,m,j)       = no_nit_mo(i,m,j)      + no_nitvegrow(i,m,j)
-                no_denit_mo(i,m,j)     = no_denit_mo(i,m,j)    + no_denitvegrow(i,m,j)
-                no_nitdenit_mo(i,m,j)  = no_nitdenit_mo(i,m,j) + no_nitdenitvegrow(i,m,j)
-                n2o_nit_mo(i,m,j)      = n2o_nit_mo(i,m,j)     + n2o_nitvegrow(i,m,j)
-                n2o_denit_mo(i,m,j)    = n2o_denit_mo(i,m,j)   + n2o_denitvegrow(i,m,j)
-                n2o_nitdenit_mo(i,m,j) = n2o_nitdenit_mo(i,m,j)+ n2o_nitdenitvegrow(i,m,j)
-                n2_denit_mo(i,m,j)     = n2_denit_mo(i,m,j)    + n2_denitvegrow(i,m,j)
-                nvol_mo(i,m,j)         = nvol_mo(i,m,j)        + nvolvegrow(i,m,j)
-                nleach_mo(i,m,j)       = nleach_mo(i,m,j)      + nleachvegrow(i,m,j)
-                appl_fert_mo(i,m,j)    = appl_fert_mo(i,m,j)   + appl_fertrow(i,m,j)
-                ndep_amm_mo(i,m,j)     = ndep_amm_mo(i,m,j)    + ndep_ammrow(i,m,j)
-                ndep_nit_mo(i,m,j)     = ndep_nit_mo(i,m,j)    + ndep_nitrow(i,m,j)
-                nuptake_p_nh4_mo(i,m,j)      = nuptake_p_nh4_mo(i,m,j)     + nuptakeveg_p_nh4row(i,m,j)
-                nuptake_p_no3_mo(i,m,j)      = nuptake_p_no3_mo(i,m,j)     + nuptakeveg_p_no3row(i,m,j)
-                nuptake_a_actl_nh4_mo(i,m,j) = nuptake_a_actl_nh4_mo(i,m,j)+ nuptakeveg_a_actl_nh4row(i,m,j)
-                nuptake_a_actl_no3_mo(i,m,j) = nuptake_a_actl_no3_mo(i,m,j)+ nuptakeveg_a_actl_no3row(i,m,j)
-                nalloc_l_mo(i,m,j)     = nalloc_l_mo(i,m,j)     + nallocveg_lrow(i,m,j)
-                nalloc_s_mo(i,m,j)     = nalloc_s_mo(i,m,j)     + nallocveg_srow(i,m,j)
-                nalloc_r_mo(i,m,j)     = nalloc_r_mo(i,m,j)     + nallocveg_rrow(i,m,j)
-                nresorped_s_mo(i,m,j)  = nresorped_s_mo(i,m,j)  + nresorpedveg_srow(i,m,j)
-                nresorped_r_mo(i,m,j)  = nresorped_r_mo(i,m,j)  + nresorpedveg_rrow(i,m,j)
-                nre_alloc_s2l_mo(i,m,j)= nre_alloc_s2l_mo(i,m,j)+ nre_allocveg_s2lrow(i,m,j)
-                nre_alloc_r2l_mo(i,m,j)= nre_alloc_r2l_mo(i,m,j)+ nre_allocveg_r2lrow(i,m,j)
-                nleafns2s_mo(i,m,j)    = nleafns2s_mo(i,m,j)    + nleafns2svegrow(i,m,j)
-                nstemns2s_mo(i,m,j)    = nstemns2s_mo(i,m,j)    + nstemns2svegrow(i,m,j)
-                nrootns2s_mo(i,m,j)    = nrootns2s_mo(i,m,j)    + nrootns2svegrow(i,m,j)
-                nlitr_l_mo(i,m,j)      = nlitr_l_mo(i,m,j)      + nlitrveg_lrow(i,m,j)
-                nlitr_s_mo(i,m,j)      = nlitr_s_mo(i,m,j)      + nlitrveg_srow(i,m,j)
-                nlitr_r_mo(i,m,j)      = nlitr_r_mo(i,m,j)      + nlitrveg_rrow(i,m,j)
-                gl2bl_grass_nflux_mo(i,m,j)= gl2bl_grass_nflux_mo(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
-                nhumtrs_mo(i,m,j)       = nhumtrs_mo(i,m,j)       + nhumtrsvegrow(i,m,j)
-                nmineral_litr_mo(i,m,j) = nmineral_litr_mo(i,m,j) + nmineralveg_litrrow(i,m,j)
-                nmineral_humus_mo(i,m,j)= nmineral_humus_mo(i,m,j)+ nmineralveg_humusrow(i,m,j)
-                nimmobil_nh4_mo(i,m,j)  = nimmobil_nh4_mo(i,m,j)  + nimmobilveg_nh4row(i,m,j)
-                nimmobil_no3_mo(i,m,j)  = nimmobil_no3_mo(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                if (Ncycle_on) then
+                  bnf_mo(i,m,j)          = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
+                  nitrif_mo(i,m,j)       = nitrif_mo(i,m,j)      + nitrifvegrow(i,m,j)
+                  no_nit_mo(i,m,j)       = no_nit_mo(i,m,j)      + no_nitvegrow(i,m,j)
+                  no_denit_mo(i,m,j)     = no_denit_mo(i,m,j)    + no_denitvegrow(i,m,j)
+                  no_nitdenit_mo(i,m,j)  = no_nitdenit_mo(i,m,j) + no_nitdenitvegrow(i,m,j)
+                  n2o_nit_mo(i,m,j)      = n2o_nit_mo(i,m,j)     + n2o_nitvegrow(i,m,j)
+                  n2o_denit_mo(i,m,j)    = n2o_denit_mo(i,m,j)   + n2o_denitvegrow(i,m,j)
+                  n2o_nitdenit_mo(i,m,j) = n2o_nitdenit_mo(i,m,j)+ n2o_nitdenitvegrow(i,m,j)
+                  n2_denit_mo(i,m,j)     = n2_denit_mo(i,m,j)    + n2_denitvegrow(i,m,j)
+                  nvol_mo(i,m,j)         = nvol_mo(i,m,j)        + nvolvegrow(i,m,j)
+                  nleach_mo(i,m,j)       = nleach_mo(i,m,j)      + nleachvegrow(i,m,j)
+                  appl_fert_mo(i,m,j)    = appl_fert_mo(i,m,j)   + appl_fertrow(i,m,j)
+                  ndep_amm_mo(i,m,j)     = ndep_amm_mo(i,m,j)    + ndep_ammrow(i,m,j)
+                  ndep_nit_mo(i,m,j)     = ndep_nit_mo(i,m,j)    + ndep_nitrow(i,m,j)
+                  ndemand_wp_mo(i,m,j)   = ndemand_wp_mo(i,m,j)  + ndemandveg_wprow(i,m,j)
+                  nuptake_p_nh4_mo(i,m,j)      = nuptake_p_nh4_mo(i,m,j)     + nuptakeveg_p_nh4row(i,m,j)
+                  nuptake_p_no3_mo(i,m,j)      = nuptake_p_no3_mo(i,m,j)     + nuptakeveg_p_no3row(i,m,j)
+                  nuptake_a_actl_nh4_mo(i,m,j) = nuptake_a_actl_nh4_mo(i,m,j)+ nuptakeveg_a_actl_nh4row(i,m,j)
+                  nuptake_a_actl_no3_mo(i,m,j) = nuptake_a_actl_no3_mo(i,m,j)+ nuptakeveg_a_actl_no3row(i,m,j)
+                  nalloc_l_mo(i,m,j)     = nalloc_l_mo(i,m,j)     + nallocveg_lrow(i,m,j)
+                  nalloc_s_mo(i,m,j)     = nalloc_s_mo(i,m,j)     + nallocveg_srow(i,m,j)
+                  nalloc_r_mo(i,m,j)     = nalloc_r_mo(i,m,j)     + nallocveg_rrow(i,m,j)
+                  nresorped_s_mo(i,m,j)  = nresorped_s_mo(i,m,j)  + nresorpedveg_srow(i,m,j)
+                  nresorped_r_mo(i,m,j)  = nresorped_r_mo(i,m,j)  + nresorpedveg_rrow(i,m,j)
+                  nre_alloc_s2l_mo(i,m,j)= nre_alloc_s2l_mo(i,m,j)+ nre_allocveg_s2lrow(i,m,j)
+                  nre_alloc_r2l_mo(i,m,j)= nre_alloc_r2l_mo(i,m,j)+ nre_allocveg_r2lrow(i,m,j)
+                  nleafns2s_mo(i,m,j)    = nleafns2s_mo(i,m,j)    + nleafns2svegrow(i,m,j)
+                  nstemns2s_mo(i,m,j)    = nstemns2s_mo(i,m,j)    + nstemns2svegrow(i,m,j)
+                  nrootns2s_mo(i,m,j)    = nrootns2s_mo(i,m,j)    + nrootns2svegrow(i,m,j)
+                  nlitr_l_mo(i,m,j)      = nlitr_l_mo(i,m,j)      + nlitrveg_lrow(i,m,j)
+                  nlitr_s_mo(i,m,j)      = nlitr_s_mo(i,m,j)      + nlitrveg_srow(i,m,j)
+                  nlitr_r_mo(i,m,j)      = nlitr_r_mo(i,m,j)      + nlitrveg_rrow(i,m,j)
+                  gl2bl_grass_nflux_mo(i,m,j)= gl2bl_grass_nflux_mo(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
+                  nhumtrs_mo(i,m,j)       = nhumtrs_mo(i,m,j)       + nhumtrsvegrow(i,m,j)
+                  nmineral_litr_mo(i,m,j) = nmineral_litr_mo(i,m,j) + nmineralveg_litrrow(i,m,j)
+                  nmineral_humus_mo(i,m,j)= nmineral_humus_mo(i,m,j)+ nmineralveg_humusrow(i,m,j)
+                  nimmobil_nh4_mo(i,m,j)  = nimmobil_nh4_mo(i,m,j)  + nimmobilveg_nh4row(i,m,j)
+                  nimmobil_no3_mo(i,m,j)  = nimmobil_no3_mo(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                endif
             end do !j
 
             !> Also do the bare ground
@@ -4469,28 +4475,29 @@ contains
             hetrores_mo(i,m,iccp1)= hetrores_mo(i,m,iccp1) + hetroresvegrow(i,m,iccp1)
             litres_mo(i,m,iccp1)  = litres_mo(i,m,iccp1)   + litresvegrow(i,m,iccp1)
             soilcres_mo(i,m,iccp1)= soilcres_mo(i,m,iccp1) + soilcresvegrow(i,m,iccp1)
-            bnf_mo(i,m,iccp1)         = bnf_mo(i,m,iccp1)         + bnfvegrow(i,m,iccp1)
-            nitrif_mo(i,m,iccp1)      = nitrif_mo(i,m,iccp1)      + nitrifvegrow(i,m,iccp1)
-            no_nit_mo(i,m,iccp1)      = no_nit_mo(i,m,iccp1)      + no_nitvegrow(i,m,iccp1)
-            no_denit_mo(i,m,iccp1)    = no_denit_mo(i,m,iccp1)    + no_denitvegrow(i,m,iccp1)
-            no_nitdenit_mo(i,m,iccp1) = no_nitdenit_mo(i,m,iccp1) + no_nitdenitvegrow(i,m,iccp1)
-            n2o_nit_mo(i,m,iccp1)     = n2o_nit_mo(i,m,iccp1)     + n2o_nitvegrow(i,m,iccp1)
-            n2o_denit_mo(i,m,iccp1)   = n2o_denit_mo(i,m,iccp1)   + n2o_denitvegrow(i,m,iccp1)
-            n2o_nitdenit_mo(i,m,iccp1)= n2o_nitdenit_mo(i,m,iccp1)+ n2o_nitdenitvegrow(i,m,iccp1)
-            n2_denit_mo(i,m,iccp1)    = n2_denit_mo(i,m,iccp1)    + n2_denitvegrow(i,m,iccp1)
-            nvol_mo(i,m,iccp1)        = nvol_mo(i,m,iccp1)        + nvolvegrow(i,m,iccp1)
-            nleach_mo(i,m,iccp1)      = nleach_mo(i,m,iccp1)      + nleachvegrow(i,m,iccp1)
-            appl_fert_mo(i,m,iccp1)   = appl_fert_mo(i,m,iccp1)   + appl_fertrow(i,m,iccp1)
-            ndep_amm_mo(i,m,iccp1)    = ndep_amm_mo(i,m,iccp1)    + ndep_ammrow(i,m,iccp1)
-            ndep_nit_mo(i,m,iccp1)    = ndep_nit_mo(i,m,iccp1)    + ndep_nitrow(i,m,iccp1)
-            nhumtrs_mo(i,m,iccp1)       = nhumtrs_mo(i,m,iccp1)       + nhumtrsvegrow(i,m,iccp1)
-            nmineral_litr_mo(i,m,iccp1) = nmineral_litr_mo(i,m,iccp1) + nmineralveg_litrrow(i,m,iccp1)
-            nmineral_humus_mo(i,m,iccp1)= nmineral_humus_mo(i,m,iccp1)+ nmineralveg_humusrow(i,m,iccp1)
-            nimmobil_nh4_mo(i,m,iccp1)  = nimmobil_nh4_mo(i,m,iccp1)  + nimmobilveg_nh4row(i,m,iccp1)
-            nimmobil_no3_mo(i,m,iccp1)  = nimmobil_no3_mo(i,m,iccp1)  + nimmobilveg_no3row(i,m,iccp1)
-!-----
-            bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
-            bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
+            if (Ncycle_on) then
+              bnf_mo(i,m,iccp1)         = bnf_mo(i,m,iccp1)         + bnfvegrow(i,m,iccp1)
+              nitrif_mo(i,m,iccp1)      = nitrif_mo(i,m,iccp1)      + nitrifvegrow(i,m,iccp1)
+              no_nit_mo(i,m,iccp1)      = no_nit_mo(i,m,iccp1)      + no_nitvegrow(i,m,iccp1)
+              no_denit_mo(i,m,iccp1)    = no_denit_mo(i,m,iccp1)    + no_denitvegrow(i,m,iccp1)
+              no_nitdenit_mo(i,m,iccp1) = no_nitdenit_mo(i,m,iccp1) + no_nitdenitvegrow(i,m,iccp1)
+              n2o_nit_mo(i,m,iccp1)     = n2o_nit_mo(i,m,iccp1)     + n2o_nitvegrow(i,m,iccp1)
+              n2o_denit_mo(i,m,iccp1)   = n2o_denit_mo(i,m,iccp1)   + n2o_denitvegrow(i,m,iccp1)
+              n2o_nitdenit_mo(i,m,iccp1)= n2o_nitdenit_mo(i,m,iccp1)+ n2o_nitdenitvegrow(i,m,iccp1)
+              n2_denit_mo(i,m,iccp1)    = n2_denit_mo(i,m,iccp1)    + n2_denitvegrow(i,m,iccp1)
+              nvol_mo(i,m,iccp1)        = nvol_mo(i,m,iccp1)        + nvolvegrow(i,m,iccp1)
+              nleach_mo(i,m,iccp1)      = nleach_mo(i,m,iccp1)      + nleachvegrow(i,m,iccp1)
+              appl_fert_mo(i,m,iccp1)   = appl_fert_mo(i,m,iccp1)   + appl_fertrow(i,m,iccp1)
+              ndep_amm_mo(i,m,iccp1)    = ndep_amm_mo(i,m,iccp1)    + ndep_ammrow(i,m,iccp1)
+              ndep_nit_mo(i,m,iccp1)    = ndep_nit_mo(i,m,iccp1)    + ndep_nitrow(i,m,iccp1)
+              nhumtrs_mo(i,m,iccp1)       = nhumtrs_mo(i,m,iccp1)       + nhumtrsvegrow(i,m,iccp1)
+              nmineral_litr_mo(i,m,iccp1) = nmineral_litr_mo(i,m,iccp1) + nmineralveg_litrrow(i,m,iccp1)
+              nmineral_humus_mo(i,m,iccp1)= nmineral_humus_mo(i,m,iccp1)+ nmineralveg_humusrow(i,m,iccp1)
+              nimmobil_nh4_mo(i,m,iccp1)  = nimmobil_nh4_mo(i,m,iccp1)  + nimmobilveg_nh4row(i,m,iccp1)
+              nimmobil_no3_mo(i,m,iccp1)  = nimmobil_no3_mo(i,m,iccp1)  + nimmobilveg_no3row(i,m,iccp1)
+              bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
+              bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
+            endif
 
             !> Accumulate monthly outputs at the per tile level.
             luc_emc_mo_t(i,m)    = luc_emc_mo_t(i,m)   + lucemcomrow(i,m)
@@ -4531,27 +4538,28 @@ contains
                         rootmassns_mo(i,m,j) = rootmassnsrow(i,m,j)
                         rootmasss_mo(i,m,j)  = rootmasssrow(i,m,j)
                         totcmass_mo(i,m,j)   = vgbiomas_vegrow(i,m,j) + litrmassrow(i,m,j) + soilcmasrow(i,m,j)
-                        nh4_mass_mo(i,m,j)   = nh4_massrow(i,m,j)
-                        no3_mass_mo(i,m,j)   = no3_massrow(i,m,j)
-                        ngleafmas_mo(i,m,j)  = ngleafmasrow(i,m,j)
-                        ngleafmasns_mo(i,m,j)= ngleafmasnsrow(i,m,j)
-                        ngleafmass_mo(i,m,j) = ngleafmassrow(i,m,j)
-                        nbleafmas_mo(i,m,j)  = nbleafmasrow(i,m,j)
-                        nstemmass_mo(i,m,j)  = nstemmassrow(i,m,j)
-                        nstemmassns_mo(i,m,j)= nstemmassnsrow(i,m,j)
-                        nstemmasss_mo(i,m,j) = nstemmasssrow(i,m,j)
-                        nrootmass_mo(i,m,j)  = nrootmassrow(i,m,j)
-                        nrootmassns_mo(i,m,j)= nrootmassnsrow(i,m,j)
-                        nrootmasss_mo(i,m,j) = nrootmasssrow(i,m,j)
-                        ndemand_wp_mo(i,m,j) = ndemandveg_wprow(i,m,j)
-                        c2n_l_mo(i,m,j)      = c2nveg_lrow(i,m,j)
-                        c2n_s_mo(i,m,j)      = c2nveg_srow(i,m,j)
-                        c2n_r_mo(i,m,j)      = c2nveg_rrow(i,m,j)
-                        c2n_wp_mo(i,m,j)     = c2nveg_wprow(i,m,j)
-                        c2n_litr_mo(i,m,j)   = c2nveg_litrrow(i,m,j)
-                        c2n_humus_mo(i,m,j)  = c2nveg_humusrow(i,m,j)
-                        nlitrmass_mo(i,m,j)  = nlitrmassrow(i,m,j)
-                        soilnmas_mo(i,m,j)   = soilnmasrow(i,m,j)
+                        if (Ncycle_on) then
+                          nh4_mass_mo(i,m,j)   = nh4_massrow(i,m,j)
+                          no3_mass_mo(i,m,j)   = no3_massrow(i,m,j)
+                          ngleafmas_mo(i,m,j)  = ngleafmasrow(i,m,j)
+                          ngleafmasns_mo(i,m,j)= ngleafmasnsrow(i,m,j)
+                          ngleafmass_mo(i,m,j) = ngleafmassrow(i,m,j)
+                          nbleafmas_mo(i,m,j)  = nbleafmasrow(i,m,j)
+                          nstemmass_mo(i,m,j)  = nstemmassrow(i,m,j)
+                          nstemmassns_mo(i,m,j)= nstemmassnsrow(i,m,j)
+                          nstemmasss_mo(i,m,j) = nstemmasssrow(i,m,j)
+                          nrootmass_mo(i,m,j)  = nrootmassrow(i,m,j)
+                          nrootmassns_mo(i,m,j)= nrootmassnsrow(i,m,j)
+                          nrootmasss_mo(i,m,j) = nrootmasssrow(i,m,j)
+                          c2n_l_mo(i,m,j)      = c2nveg_lrow(i,m,j)
+                          c2n_s_mo(i,m,j)      = c2nveg_srow(i,m,j)
+                          c2n_r_mo(i,m,j)      = c2nveg_rrow(i,m,j)
+                          c2n_wp_mo(i,m,j)     = c2nveg_wprow(i,m,j)
+                          c2n_litr_mo(i,m,j)   = c2nveg_litrrow(i,m,j)
+                          c2n_humus_mo(i,m,j)  = c2nveg_humusrow(i,m,j)
+                          nlitrmass_mo(i,m,j)  = nlitrmassrow(i,m,j)
+                          soilnmas_mo(i,m,j)   = soilnmasrow(i,m,j)
+                        endif
 
     867                 continue
 
@@ -4559,12 +4567,14 @@ contains
                     litrmass_mo(i,m,iccp1) = litrmassrow(i,m,iccp1)
                     soilcmas_mo(i,m,iccp1) = soilcmasrow(i,m,iccp1)
                     totcmass_mo(i,m,iccp1) = soilcmasrow(i,m,iccp1) + litrmassrow(i,m,iccp1)
-                    nh4_mass_mo(i,m,iccp1) = nh4_massrow(i,m,iccp1)
-                    no3_mass_mo(i,m,iccp1) = no3_massrow(i,m,iccp1)
-                    nlitrmass_mo(i,m,iccp1)= nlitrmassrow(i,m,iccp1)
-                    soilnmas_mo(i,m,iccp1) = soilnmasrow(i,m,iccp1)
-                    c2n_litr_mo(i,m,iccp1) = c2nveg_litrrow(i,m,iccp1)
-                    c2n_humus_mo(i,m,iccp1)= c2nveg_humusrow(i,m,iccp1)
+                    if (Ncycle_on) then
+                      nh4_mass_mo(i,m,iccp1) = nh4_massrow(i,m,iccp1)
+                      no3_mass_mo(i,m,iccp1) = no3_massrow(i,m,iccp1)
+                      nlitrmass_mo(i,m,iccp1)= nlitrmassrow(i,m,iccp1)
+                      soilnmas_mo(i,m,iccp1) = soilnmasrow(i,m,iccp1)
+                      c2n_litr_mo(i,m,iccp1) = c2nveg_litrrow(i,m,iccp1)
+                      c2n_humus_mo(i,m,iccp1)= c2nveg_humusrow(i,m,iccp1)
+                    endif
 
                     barefrac=1.0
 
@@ -4585,39 +4595,40 @@ contains
                         rootmassns_mo_t(i,m) = rootmassns_mo_t(i,m)  + rootmassns_mo(i,m,j) *fcancmxrow(i,m,j)
                         rootmasss_mo_t(i,m)  = rootmasss_mo_t(i,m)   + rootmasss_mo(i,m,j)  *fcancmxrow(i,m,j)
                         totcmass_mo_t(i,m)   = totcmass_mo_t(i,m)    + totcmass_mo(i,m,j)   *fcancmxrow(i,m,j)
-                        nh4_mass_mo_t(i,m)   = nh4_mass_mo_t(i,m)    + nh4_mass_mo(i,m,j)   *fcancmxrow(i,m,j)
-                        no3_mass_mo_t(i,m)   = no3_mass_mo_t(i,m)    + no3_mass_mo(i,m,j)   *fcancmxrow(i,m,j)
-                        nlitrmass_mo_t(i,m)  = nlitrmass_mo_t(i,m)   + nlitrmass_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        soilnmas_mo_t(i,m)   = soilnmas_mo_t(i,m)    + soilnmas_mo(i,m,j)   *fcancmxrow(i,m,j)
-                        ngleafmas_mo_t(i,m)  = ngleafmas_mo_t(i,m)   + ngleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        ngleafmasns_mo_t(i,m)= ngleafmasns_mo_t(i,m) + ngleafmasns_mo(i,m,j)*fcancmxrow(i,m,j)
-                        ngleafmass_mo_t(i,m) = ngleafmass_mo_t(i,m)  + ngleafmass_mo(i,m,j) *fcancmxrow(i,m,j)
-                        nbleafmas_mo_t(i,m)  = nbleafmas_mo_t(i,m)   + nbleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nstemmass_mo_t(i,m)  = nstemmass_mo_t(i,m)   + nstemmass_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nstemmassns_mo_t(i,m)= nstemmassns_mo_t(i,m) + nstemmassns_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nstemmasss_mo_t(i,m) = nstemmasss_mo_t(i,m)  + nstemmasss_mo(i,m,j) *fcancmxrow(i,m,j)
-                        nrootmass_mo_t(i,m)  = nrootmass_mo_t(i,m)   + nrootmass_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nrootmassns_mo_t(i,m)= nrootmassns_mo_t(i,m) + nrootmassns_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nrootmasss_mo_t(i,m) = nrootmasss_mo_t(i,m)  + nrootmasss_mo(i,m,j) *fcancmxrow(i,m,j)
-                        ndemand_wp_mo_t(i,m) = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j) *fcancmxrow(i,m,j)
-                        if (c2n_l_mo(i,m,j) .lt.  1000.) then
-                          c2n_l_mo_t(i,m) = c2n_l_mo_t(i,m) + c2n_l_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
-                        if (c2n_s_mo(i,m,j) .lt. 1000.) then
-                          c2n_s_mo_t(i,m) = c2n_s_mo_t(i,m) + c2n_s_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
-                        if (c2n_r_mo(i,m,j) .lt. 1000.) then
-                          c2n_r_mo_t(i,m) = c2n_r_mo_t(i,m) + c2n_r_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
-                        if (c2n_wp_mo(i,m,j) .lt. 1000.) then
-                          c2n_wp_mo_t(i,m) = c2n_wp_mo_t(i,m) + c2n_wp_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
-                        if (c2n_litr_mo(i,m,j) .lt. 1000.) then
-                          c2n_litr_mo_t(i,m) = c2n_litr_mo_t(i,m) + c2n_litr_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
-                        if (c2n_humus_mo(i,m,j) .lt. 1000.) then
-                          c2n_humus_mo_t(i,m) = c2n_humus_mo_t(i,m) + c2n_humus_mo(i,m,j) *fcancmxrow(i,m,j)
-                        endif
+                        if (Ncycle_on) then
+                          nh4_mass_mo_t(i,m)   = nh4_mass_mo_t(i,m)    + nh4_mass_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          no3_mass_mo_t(i,m)   = no3_mass_mo_t(i,m)    + no3_mass_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          nlitrmass_mo_t(i,m)  = nlitrmass_mo_t(i,m)   + nlitrmass_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          soilnmas_mo_t(i,m)   = soilnmas_mo_t(i,m)    + soilnmas_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          ngleafmas_mo_t(i,m)  = ngleafmas_mo_t(i,m)   + ngleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          ngleafmasns_mo_t(i,m)= ngleafmasns_mo_t(i,m) + ngleafmasns_mo(i,m,j)*fcancmxrow(i,m,j)
+                          ngleafmass_mo_t(i,m) = ngleafmass_mo_t(i,m)  + ngleafmass_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nbleafmas_mo_t(i,m)  = nbleafmas_mo_t(i,m)   + nbleafmas_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nstemmass_mo_t(i,m)  = nstemmass_mo_t(i,m)   + nstemmass_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nstemmassns_mo_t(i,m)= nstemmassns_mo_t(i,m) + nstemmassns_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nstemmasss_mo_t(i,m) = nstemmasss_mo_t(i,m)  + nstemmasss_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nrootmass_mo_t(i,m)  = nrootmass_mo_t(i,m)   + nrootmass_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nrootmassns_mo_t(i,m)= nrootmassns_mo_t(i,m) + nrootmassns_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nrootmasss_mo_t(i,m) = nrootmasss_mo_t(i,m)  + nrootmasss_mo(i,m,j) *fcancmxrow(i,m,j)
+                          if (c2n_l_mo(i,m,j) .lt.  1000.) then
+                            c2n_l_mo_t(i,m) = c2n_l_mo_t(i,m) + c2n_l_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                          if (c2n_s_mo(i,m,j) .lt. 1000.) then
+                            c2n_s_mo_t(i,m) = c2n_s_mo_t(i,m) + c2n_s_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                          if (c2n_r_mo(i,m,j) .lt. 1000.) then
+                            c2n_r_mo_t(i,m) = c2n_r_mo_t(i,m) + c2n_r_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                          if (c2n_wp_mo(i,m,j) .lt. 1000.) then
+                            c2n_wp_mo_t(i,m) = c2n_wp_mo_t(i,m) + c2n_wp_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                          if (c2n_litr_mo(i,m,j) .lt. 1000.) then
+                            c2n_litr_mo_t(i,m) = c2n_litr_mo_t(i,m) + c2n_litr_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                          if (c2n_humus_mo(i,m,j) .lt. 1000.) then
+                            c2n_humus_mo_t(i,m) = c2n_humus_mo_t(i,m) + c2n_humus_mo(i,m,j) *fcancmxrow(i,m,j)
+                          endif
+                        endif !for Ncycle_on
                         barefrac = barefrac-fcancmxrow(i,m,j)
                     end do
 
@@ -4625,15 +4636,17 @@ contains
                     litrmass_mo_t(i,m) = litrmass_mo_t(i,m) + litrmass_mo(i,m,iccp1)*barefrac
                     soilcmas_mo_t(i,m) = soilcmas_mo_t(i,m) + soilcmas_mo(i,m,iccp1)*barefrac
                     totcmass_mo_t(i,m) = totcmass_mo_t(i,m) + (litrmass_mo(i,m,iccp1)+soilcmas_mo(i,m,iccp1))*barefrac
-                    nh4_mass_mo_t(i,m) = nh4_mass_mo_t(i,m) + nh4_mass_mo(i,m,iccp1)*barefrac
-                    no3_mass_mo_t(i,m) = no3_mass_mo_t(i,m) + no3_mass_mo(i,m,iccp1)*barefrac
-                    nlitrmass_mo_t(i,m)= nlitrmass_mo_t(i,m)+ nlitrmass_mo(i,m,iccp1)*barefrac
-                    soilnmas_mo_t(i,m) = soilnmas_mo_t(i,m) + soilnmas_mo(i,m,iccp1)*barefrac
-                    if (c2n_litr_mo(i,m,iccp1) .lt. 1000.) then
-                      c2n_litr_mo_t(i,m) = c2n_litr_mo_t(i,m) + c2n_litr_mo(i,m,iccp1)*barefrac
-                    endif
-                    if (c2n_humus_mo(i,m,iccp1) .lt. 1000.) then
-                      c2n_humus_mo_t(i,m)= c2n_humus_mo_t(i,m)+ c2n_humus_mo(i,m,iccp1)*barefrac
+                    if (Ncycle_on) then
+                      nh4_mass_mo_t(i,m) = nh4_mass_mo_t(i,m) + nh4_mass_mo(i,m,iccp1)*barefrac
+                      no3_mass_mo_t(i,m) = no3_mass_mo_t(i,m) + no3_mass_mo(i,m,iccp1)*barefrac
+                      nlitrmass_mo_t(i,m)= nlitrmass_mo_t(i,m)+ nlitrmass_mo(i,m,iccp1)*barefrac
+                      soilnmas_mo_t(i,m) = soilnmas_mo_t(i,m) + soilnmas_mo(i,m,iccp1)*barefrac
+                      if (c2n_litr_mo(i,m,iccp1) .lt. 1000.) then
+                        c2n_litr_mo_t(i,m) = c2n_litr_mo_t(i,m) + c2n_litr_mo(i,m,iccp1)*barefrac
+                      endif
+                      if (c2n_humus_mo(i,m,iccp1) .lt. 1000.) then
+                        c2n_humus_mo_t(i,m)= c2n_humus_mo_t(i,m)+ c2n_humus_mo(i,m,iccp1)*barefrac
+                      endif
                     endif
 
                     !> Now find the gridcell level values:
@@ -4652,27 +4665,28 @@ contains
                     rootmassns_mo_g(i) = rootmassns_mo_g(i) + rootmassns_mo_t(i,m) *FAREROT(i,m)
                     rootmasss_mo_g(i)  = rootmasss_mo_g(i)  + rootmasss_mo_t(i,m)  *FAREROT(i,m)
                     totcmass_mo_g(i)   = totcmass_mo_g(i)   + totcmass_mo_t(i,m)   *FAREROT(i,m)
-                    nh4_mass_mo_g(i)   = nh4_mass_mo_g(i)   + nh4_mass_mo_t(i,m)   *FAREROT(i,m)
-                    no3_mass_mo_g(i)   = no3_mass_mo_g(i)   + no3_mass_mo_t(i,m)   *FAREROT(i,m)
-                    nlitrmass_mo_g(i)  = nlitrmass_mo_g(i)  + nlitrmass_mo_t(i,m)  *FAREROT(i,m)
-                    soilnmas_mo_g(i)   = soilnmas_mo_g(i)   + soilnmas_mo_t(i,m)   *FAREROT(i,m)
-                    ngleafmas_mo_g(i)  = ngleafmas_mo_g(i)  + ngleafmas_mo_t(i,m)  *FAREROT(i,m)
-                    ngleafmasns_mo_g(i)= ngleafmasns_mo_g(i)+ ngleafmasns_mo_t(i,m)*FAREROT(i,m)
-                    ngleafmass_mo_g(i) = ngleafmass_mo_g(i) + ngleafmass_mo_t(i,m) *FAREROT(i,m)
-                    nbleafmas_mo_g(i)  = nbleafmas_mo_g(i)  + nbleafmas_mo_t(i,m)  *FAREROT(i,m)
-                    nstemmass_mo_g(i)  = nstemmass_mo_g(i)  + nstemmass_mo_t(i,m)  *FAREROT(i,m)
-                    nstemmassns_mo_g(i)= nstemmassns_mo_g(i)+ nstemmassns_mo_t(i,m)*FAREROT(i,m)
-                    nstemmasss_mo_g(i) = nstemmasss_mo_g(i) + nstemmasss_mo_t(i,m) *FAREROT(i,m)
-                    nrootmass_mo_g(i)  = nrootmass_mo_g(i)  + nrootmass_mo_t(i,m)  *FAREROT(i,m)
-                    nrootmassns_mo_g(i)= nrootmassns_mo_g(i)+ nrootmassns_mo_t(i,m)*FAREROT(i,m)
-                    nrootmasss_mo_g(i) = nrootmasss_mo_g(i) + nrootmasss_mo_t(i,m) *FAREROT(i,m)
-                    ndemand_wp_mo_g(i) = ndemand_wp_mo_g(i) + ndemand_wp_mo_t(i,m) *FAREROT(i,m)
-                    c2n_l_mo_g(i)      = c2n_l_mo_g(i)      + c2n_l_mo_t(i,m)      *FAREROT(i,m)
-                    c2n_s_mo_g(i)      = c2n_s_mo_g(i)      + c2n_s_mo_t(i,m)      *FAREROT(i,m)
-                    c2n_r_mo_g(i)      = c2n_r_mo_g(i)      + c2n_r_mo_t(i,m)      *FAREROT(i,m)
-                    c2n_wp_mo_g(i)     = c2n_wp_mo_g(i)     + c2n_wp_mo_t(i,m)     *FAREROT(i,m)
-                    c2n_litr_mo_g(i)   = c2n_litr_mo_g(i)   + c2n_litr_mo_t(i,m)   *FAREROT(i,m)
-                    c2n_humus_mo_g(i)  = c2n_humus_mo_g(i)  + c2n_humus_mo_t(i,m)  *FAREROT(i,m)
+                    if (Ncycle_on) then
+                      nh4_mass_mo_g(i)   = nh4_mass_mo_g(i)   + nh4_mass_mo_t(i,m)   *FAREROT(i,m)
+                      no3_mass_mo_g(i)   = no3_mass_mo_g(i)   + no3_mass_mo_t(i,m)   *FAREROT(i,m)
+                      nlitrmass_mo_g(i)  = nlitrmass_mo_g(i)  + nlitrmass_mo_t(i,m)  *FAREROT(i,m)
+                      soilnmas_mo_g(i)   = soilnmas_mo_g(i)   + soilnmas_mo_t(i,m)   *FAREROT(i,m)
+                      ngleafmas_mo_g(i)  = ngleafmas_mo_g(i)  + ngleafmas_mo_t(i,m)  *FAREROT(i,m)
+                      ngleafmasns_mo_g(i)= ngleafmasns_mo_g(i)+ ngleafmasns_mo_t(i,m)*FAREROT(i,m)
+                      ngleafmass_mo_g(i) = ngleafmass_mo_g(i) + ngleafmass_mo_t(i,m) *FAREROT(i,m)
+                      nbleafmas_mo_g(i)  = nbleafmas_mo_g(i)  + nbleafmas_mo_t(i,m)  *FAREROT(i,m)
+                      nstemmass_mo_g(i)  = nstemmass_mo_g(i)  + nstemmass_mo_t(i,m)  *FAREROT(i,m)
+                      nstemmassns_mo_g(i)= nstemmassns_mo_g(i)+ nstemmassns_mo_t(i,m)*FAREROT(i,m)
+                      nstemmasss_mo_g(i) = nstemmasss_mo_g(i) + nstemmasss_mo_t(i,m) *FAREROT(i,m)
+                      nrootmass_mo_g(i)  = nrootmass_mo_g(i)  + nrootmass_mo_t(i,m)  *FAREROT(i,m)
+                      nrootmassns_mo_g(i)= nrootmassns_mo_g(i)+ nrootmassns_mo_t(i,m)*FAREROT(i,m)
+                      nrootmasss_mo_g(i) = nrootmasss_mo_g(i) + nrootmasss_mo_t(i,m) *FAREROT(i,m)
+                      c2n_l_mo_g(i)      = c2n_l_mo_g(i)      + c2n_l_mo_t(i,m)      *FAREROT(i,m)
+                      c2n_s_mo_g(i)      = c2n_s_mo_g(i)      + c2n_s_mo_t(i,m)      *FAREROT(i,m)
+                      c2n_r_mo_g(i)      = c2n_r_mo_g(i)      + c2n_r_mo_t(i,m)      *FAREROT(i,m)
+                      c2n_wp_mo_g(i)     = c2n_wp_mo_g(i)     + c2n_wp_mo_t(i,m)     *FAREROT(i,m)
+                      c2n_litr_mo_g(i)   = c2n_litr_mo_g(i)   + c2n_litr_mo_t(i,m)   *FAREROT(i,m)
+                      c2n_humus_mo_g(i)  = c2n_humus_mo_g(i)  + c2n_humus_mo_t(i,m)  *FAREROT(i,m)
+                    endif !for Ncycle_on
     866             continue  !nmtest loop
 
             endif ! mmday (mid-month instantaneous value)
@@ -4734,45 +4748,48 @@ contains
                         laimaxg_mo_t(i,m)      = laimaxg_mo_t(i,m)  + laimaxg_mo(i,m,j)    *fcancmxrow(i,m,j)
                         litrfall_mo_t(i,m)     = litrfall_mo_t(i,m) + litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m) + humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
-                        bnf_mo_t(i,m)          = bnf_mo_t(i,m)         + bnf_mo(i,m,j)          *fcancmxrow(i,m,j)
-                        nitrif_mo_t(i,m)       = nitrif_mo_t(i,m)      + nitrif_mo(i,m,j)       *fcancmxrow(i,m,j)
-                        no_nit_mo_t(i,m)       = no_nit_mo_t(i,m)      + no_nit_mo(i,m,j)       *fcancmxrow(i,m,j)
-                        no_denit_mo_t(i,m)     = no_denit_mo_t(i,m)    + no_denit_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        no_nitdenit_mo_t(i,m)  = no_nitdenit_mo_t(i,m) + no_nitdenit_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        n2o_nit_mo_t(i,m)      = n2o_nit_mo_t(i,m)     + n2o_nit_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        n2o_denit_mo_t(i,m)    = n2o_denit_mo_t(i,m)   + n2o_denit_mo(i,m,j)    *fcancmxrow(i,m,j)
-                        n2o_nitdenit_mo_t(i,m) = n2o_nitdenit_mo_t(i,m)+ n2o_nitdenit_mo(i,m,j) *fcancmxrow(i,m,j)
-                        n2_denit_mo_t(i,m)     = n2_denit_mo_t(i,m)    + n2_denit_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        nvol_mo_t(i,m)         = nvol_mo_t(i,m)        + nvol_mo(i,m,j)         *fcancmxrow(i,m,j)
-                        nleach_mo_t(i,m)       = nleach_mo_t(i,m)      + nleach_mo(i,m,j)       *fcancmxrow(i,m,j)
-                        appl_fert_mo_t(i,m)    = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,j)    *fcancmxrow(i,m,j)
-                        ndep_amm_mo_t(i,m)     = ndep_amm_mo_t(i,m)    + ndep_amm_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        ndep_nit_mo_t(i,m)     = ndep_nit_mo_t(i,m)    + ndep_nit_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        nuptake_p_nh4_mo_t(i,m)      = nuptake_p_nh4_mo_t(i,m)     + nuptake_p_nh4_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        nuptake_p_no3_mo_t(i,m)      = nuptake_p_no3_mo_t(i,m)     + nuptake_p_no3_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        nuptake_a_actl_nh4_mo_t(i,m) = nuptake_a_actl_nh4_mo_t(i,m)+ nuptake_a_actl_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
-                        nuptake_a_actl_no3_mo_t(i,m) = nuptake_a_actl_no3_mo_t(i,m)+ nuptake_a_actl_no3_mo(i,m,j) *fcancmxrow(i,m,j)
-                        nalloc_l_mo_t(i,m)     = nalloc_l_mo_t(i,m)     + nalloc_l_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        nalloc_s_mo_t(i,m)     = nalloc_s_mo_t(i,m)     + nalloc_s_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        nalloc_r_mo_t(i,m)     = nalloc_r_mo_t(i,m)     + nalloc_r_mo(i,m,j)     *fcancmxrow(i,m,j)
-                        nresorped_s_mo_t(i,m)  = nresorped_s_mo_t(i,m)  + nresorped_s_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nresorped_r_mo_t(i,m)  = nresorped_r_mo_t(i,m)  + nresorped_r_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nre_alloc_s2l_mo_t(i,m)= nre_alloc_s2l_mo_t(i,m)+ nre_alloc_s2l_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nre_alloc_r2l_mo_t(i,m)= nre_alloc_r2l_mo_t(i,m)+ nre_alloc_r2l_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nleafns2s_mo_t(i,m)    = nleafns2s_mo_t(i,m)    + nleafns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
-                        nstemns2s_mo_t(i,m)    = nstemns2s_mo_t(i,m)    + nstemns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
-                        nrootns2s_mo_t(i,m)    = nrootns2s_mo_t(i,m)    + nrootns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
-                        nlitr_l_mo_t(i,m)      = nlitr_l_mo_t(i,m)      + nlitr_l_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        nlitr_s_mo_t(i,m)      = nlitr_s_mo_t(i,m)      + nlitr_s_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        nlitr_r_mo_t(i,m)      = nlitr_r_mo_t(i,m)      + nlitr_r_mo(i,m,j)      *fcancmxrow(i,m,j)
-                        gl2bl_grass_nflux_mo_t(i,m)= gl2bl_grass_nflux_mo_t(i,m) &
-                                                                        + gl2bl_grass_nflux_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)       + nhumtrs_mo(i,m,j)       *fcancmxrow(i,m,j)
-                        nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j) *fcancmxrow(i,m,j)
-                        nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,j)*fcancmxrow(i,m,j)
-                        nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,j)  *fcancmxrow(i,m,j)
-                        barefrac                = barefrac - fcancmxrow(i,m,j)
+                        if (Ncycle_on) then
+                          bnf_mo_t(i,m)          = bnf_mo_t(i,m)         + bnf_mo(i,m,j)          *fcancmxrow(i,m,j)
+                          nitrif_mo_t(i,m)       = nitrif_mo_t(i,m)      + nitrif_mo(i,m,j)       *fcancmxrow(i,m,j)
+                          no_nit_mo_t(i,m)       = no_nit_mo_t(i,m)      + no_nit_mo(i,m,j)       *fcancmxrow(i,m,j)
+                          no_denit_mo_t(i,m)     = no_denit_mo_t(i,m)    + no_denit_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          no_nitdenit_mo_t(i,m)  = no_nitdenit_mo_t(i,m) + no_nitdenit_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          n2o_nit_mo_t(i,m)      = n2o_nit_mo_t(i,m)     + n2o_nit_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          n2o_denit_mo_t(i,m)    = n2o_denit_mo_t(i,m)   + n2o_denit_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          n2o_nitdenit_mo_t(i,m) = n2o_nitdenit_mo_t(i,m)+ n2o_nitdenit_mo(i,m,j) *fcancmxrow(i,m,j)
+                          n2_denit_mo_t(i,m)     = n2_denit_mo_t(i,m)    + n2_denit_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          nvol_mo_t(i,m)         = nvol_mo_t(i,m)        + nvol_mo(i,m,j)         *fcancmxrow(i,m,j)
+                          nleach_mo_t(i,m)       = nleach_mo_t(i,m)      + nleach_mo(i,m,j)       *fcancmxrow(i,m,j)
+                          appl_fert_mo_t(i,m)    = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          ndep_amm_mo_t(i,m)     = ndep_amm_mo_t(i,m)    + ndep_amm_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          ndep_nit_mo_t(i,m)     = ndep_nit_mo_t(i,m)    + ndep_nit_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          ndemand_wp_mo_t(i,m)   = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          nuptake_p_nh4_mo_t(i,m)      = nuptake_p_nh4_mo_t(i,m)     + nuptake_p_nh4_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          nuptake_p_no3_mo_t(i,m)      = nuptake_p_no3_mo_t(i,m)     + nuptake_p_no3_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          nuptake_a_actl_nh4_mo_t(i,m) = nuptake_a_actl_nh4_mo_t(i,m)+ nuptake_a_actl_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nuptake_a_actl_no3_mo_t(i,m) = nuptake_a_actl_no3_mo_t(i,m)+ nuptake_a_actl_no3_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nalloc_l_mo_t(i,m)     = nalloc_l_mo_t(i,m)     + nalloc_l_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          nalloc_s_mo_t(i,m)     = nalloc_s_mo_t(i,m)     + nalloc_s_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          nalloc_r_mo_t(i,m)     = nalloc_r_mo_t(i,m)     + nalloc_r_mo(i,m,j)     *fcancmxrow(i,m,j)
+                          nresorped_s_mo_t(i,m)  = nresorped_s_mo_t(i,m)  + nresorped_s_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nresorped_r_mo_t(i,m)  = nresorped_r_mo_t(i,m)  + nresorped_r_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nre_alloc_s2l_mo_t(i,m)= nre_alloc_s2l_mo_t(i,m)+ nre_alloc_s2l_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nre_alloc_r2l_mo_t(i,m)= nre_alloc_r2l_mo_t(i,m)+ nre_alloc_r2l_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nleafns2s_mo_t(i,m)    = nleafns2s_mo_t(i,m)    + nleafns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          nstemns2s_mo_t(i,m)    = nstemns2s_mo_t(i,m)    + nstemns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          nrootns2s_mo_t(i,m)    = nrootns2s_mo_t(i,m)    + nrootns2s_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          nlitr_l_mo_t(i,m)      = nlitr_l_mo_t(i,m)      + nlitr_l_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          nlitr_s_mo_t(i,m)      = nlitr_s_mo_t(i,m)      + nlitr_s_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          nlitr_r_mo_t(i,m)      = nlitr_r_mo_t(i,m)      + nlitr_r_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          gl2bl_grass_nflux_mo_t(i,m)= gl2bl_grass_nflux_mo_t(i,m) &
+                                                                          + gl2bl_grass_nflux_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)       + nhumtrs_mo(i,m,j)       *fcancmxrow(i,m,j)
+                          nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,j)  *fcancmxrow(i,m,j)
+                        endif !for Ncycle_on
+                        barefrac = barefrac - fcancmxrow(i,m,j)
 
                     end do !j
 
@@ -4782,25 +4799,27 @@ contains
                     litres_mo_t(i,m)      = litres_mo_t(i,m)      + litres_mo(i,m,iccp1)       *barefrac
                     soilcres_mo_t(i,m)    = soilcres_mo_t(i,m)    + soilcres_mo(i,m,iccp1)     *barefrac
                     humiftrs_mo_t(i,m)    = humiftrs_mo_t(i,m)    + humiftrsveg_mo(i,m,iccp1)  *barefrac
-                    bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnf_mo(i,m,iccp1)          *barefrac
-                    nitrif_mo_t(i,m)      = nitrif_mo_t(i,m)      + nitrif_mo(i,m,iccp1)       *barefrac
-                    no_nit_mo_t(i,m)      = no_nit_mo_t(i,m)      + no_nit_mo(i,m,iccp1)       *barefrac
-                    no_denit_mo_t(i,m)    = no_denit_mo_t(i,m)    + no_denit_mo(i,m,iccp1)     *barefrac
-                    no_nitdenit_mo_t(i,m) = no_nitdenit_mo_t(i,m) + no_nitdenit_mo(i,m,iccp1)  *barefrac
-                    n2o_nit_mo_t(i,m)     = n2o_nit_mo_t(i,m)     + n2o_nit_mo(i,m,iccp1)      *barefrac
-                    n2o_denit_mo_t(i,m)   = n2o_denit_mo_t(i,m)   + n2o_denit_mo(i,m,iccp1)    *barefrac
-                    n2o_nitdenit_mo_t(i,m)= n2o_nitdenit_mo_t(i,m)+ n2o_nitdenit_mo(i,m,iccp1) *barefrac
-                    n2_denit_mo_t(i,m)    = n2_denit_mo_t(i,m)    + n2_denit_mo(i,m,iccp1)     *barefrac
-                    nvol_mo_t(i,m)        = nvol_mo_t(i,m)        + nvol_mo(i,m,iccp1)         *barefrac
-                    nleach_mo_t(i,m)      = nleach_mo_t(i,m)      + nleach_mo(i,m,iccp1)       *barefrac
-                    appl_fert_mo_t(i,m)   = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,iccp1)    *barefrac
-                    ndep_amm_mo_t(i,m)    = ndep_amm_mo_t(i,m)    + ndep_amm_mo(i,m,iccp1)     *barefrac
-                    ndep_nit_mo_t(i,m)    = ndep_nit_mo_t(i,m)    + ndep_nit_mo(i,m,iccp1)     *barefrac
-                    nhumtrs_mo_t(i,m)     = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,iccp1)      *barefrac
-                    nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,iccp1) *barefrac
-                    nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,iccp1)*barefrac
-                    nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,iccp1)  *barefrac
-                    nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,iccp1)  *barefrac
+                    if (Ncycle_on) then
+                      bnf_mo_t(i,m)         = bnf_mo_t(i,m)         + bnf_mo(i,m,iccp1)          *barefrac
+                      nitrif_mo_t(i,m)      = nitrif_mo_t(i,m)      + nitrif_mo(i,m,iccp1)       *barefrac
+                      no_nit_mo_t(i,m)      = no_nit_mo_t(i,m)      + no_nit_mo(i,m,iccp1)       *barefrac
+                      no_denit_mo_t(i,m)    = no_denit_mo_t(i,m)    + no_denit_mo(i,m,iccp1)     *barefrac
+                      no_nitdenit_mo_t(i,m) = no_nitdenit_mo_t(i,m) + no_nitdenit_mo(i,m,iccp1)  *barefrac
+                      n2o_nit_mo_t(i,m)     = n2o_nit_mo_t(i,m)     + n2o_nit_mo(i,m,iccp1)      *barefrac
+                      n2o_denit_mo_t(i,m)   = n2o_denit_mo_t(i,m)   + n2o_denit_mo(i,m,iccp1)    *barefrac
+                      n2o_nitdenit_mo_t(i,m)= n2o_nitdenit_mo_t(i,m)+ n2o_nitdenit_mo(i,m,iccp1) *barefrac
+                      n2_denit_mo_t(i,m)    = n2_denit_mo_t(i,m)    + n2_denit_mo(i,m,iccp1)     *barefrac
+                      nvol_mo_t(i,m)        = nvol_mo_t(i,m)        + nvol_mo(i,m,iccp1)         *barefrac
+                      nleach_mo_t(i,m)      = nleach_mo_t(i,m)      + nleach_mo(i,m,iccp1)       *barefrac
+                      appl_fert_mo_t(i,m)   = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,iccp1)    *barefrac
+                      ndep_amm_mo_t(i,m)    = ndep_amm_mo_t(i,m)    + ndep_amm_mo(i,m,iccp1)     *barefrac
+                      ndep_nit_mo_t(i,m)    = ndep_nit_mo_t(i,m)    + ndep_nit_mo(i,m,iccp1)     *barefrac
+                      nhumtrs_mo_t(i,m)     = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,iccp1)      *barefrac
+                      nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,iccp1) *barefrac
+                      nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,iccp1)*barefrac
+                      nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,iccp1)  *barefrac
+                      nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,iccp1)  *barefrac
+                    endif
 
                     !> Find the monthly outputs at the per grid cell level from the outputs at the per tile level
                     npp_mo_g(i)          = npp_mo_g(i)          + npp_mo_t(i,m)          *FAREROT(i,m)
@@ -4845,46 +4864,49 @@ contains
                     mterm_mo_g(i)        = mterm_mo_g(i)     + mterm_mo_t(i,m)     *FAREROT(i,m)
                     litrfall_mo_g(i)     = litrfall_mo_g(i)  + litrfall_mo_t(i,m)  *FAREROT(i,m)
                     humiftrs_mo_g(i)     = humiftrs_mo_g(i)  + humiftrs_mo_t(i,m)  *FAREROT(i,m)
-                    bnf_mo_g(i)          = bnf_mo_g(i)         + bnf_mo_t(i,m)         *FAREROT(i,m)
-                    bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i) + bnf_anthrop_mo_t(i,m) *FAREROT(i,m)
-                    bnf_natural_mo_g(i)  = bnf_natural_mo_g(i) + bnf_natural_mo_t(i,m) *FAREROT(i,m)
-                    nitrif_mo_g(i)       = nitrif_mo_g(i)      + nitrif_mo_t(i,m)      *FAREROT(i,m)
-                    no_nit_mo_g(i)       = no_nit_mo_g(i)      + no_nit_mo_t(i,m)      *FAREROT(i,m)
-                    no_denit_mo_g(i)     = no_denit_mo_g(i)    + no_denit_mo_t(i,m)    *FAREROT(i,m)
-                    no_nitdenit_mo_g(i)  = no_nitdenit_mo_g(i) + no_nitdenit_mo_t(i,m) *FAREROT(i,m)
-                    n2o_nit_mo_g(i)      = n2o_nit_mo_g(i)     + n2o_nit_mo_t(i,m)     *FAREROT(i,m)
-                    n2o_denit_mo_g(i)    = n2o_denit_mo_g(i)   + n2o_denit_mo_t(i,m)   *FAREROT(i,m)
-                    n2o_nitdenit_mo_g(i) = n2o_nitdenit_mo_g(i)+ n2o_nitdenit_mo_t(i,m)*FAREROT(i,m)
-                    n2_denit_mo_g(i)     = n2_denit_mo_g(i)    + n2_denit_mo_t(i,m)    *FAREROT(i,m)
-                    nvol_mo_g(i)         = nvol_mo_g(i)        + nvol_mo_t(i,m)        *FAREROT(i,m)
-                    nleach_mo_g(i)       = nleach_mo_g(i)      + nleach_mo_t(i,m)      *FAREROT(i,m)
-                    appl_fert_mo_g(i)    = appl_fert_mo_g(i)   + appl_fert_mo_t(i,m)   *FAREROT(i,m)
-                    ndep_amm_mo_g(i)     = ndep_amm_mo_g(i)    + ndep_amm_mo_t(i,m)    *FAREROT(i,m)
-                    ndep_nit_mo_g(i)     = ndep_nit_mo_g(i)    + ndep_nit_mo_t(i,m)    *FAREROT(i,m)
-                    nuptake_p_nh4_mo_g(i)     = nuptake_p_nh4_mo_g(i)     + nuptake_p_nh4_mo_t(i,m)     *FAREROT(i,m)
-                    nuptake_p_no3_mo_g(i)     = nuptake_p_no3_mo_g(i)     + nuptake_p_no3_mo_t(i,m)     *FAREROT(i,m)
-                    nuptake_a_actl_nh4_mo_g(i)= nuptake_a_actl_nh4_mo_g(i)+ nuptake_a_actl_nh4_mo_t(i,m)*FAREROT(i,m)
-                    nuptake_a_actl_no3_mo_g(i)= nuptake_a_actl_no3_mo_g(i)+ nuptake_a_actl_no3_mo_t(i,m)*FAREROT(i,m)
-                    nalloc_l_mo_g(i)     = nalloc_l_mo_g(i)     + nalloc_l_mo_t(i,m)     *FAREROT(i,m)
-                    nalloc_s_mo_g(i)     = nalloc_s_mo_g(i)     + nalloc_s_mo_t(i,m)     *FAREROT(i,m)
-                    nalloc_r_mo_g(i)     = nalloc_r_mo_g(i)     + nalloc_r_mo_t(i,m)     *FAREROT(i,m)
-                    nresorped_s_mo_g(i)  = nresorped_s_mo_g(i)  + nresorped_s_mo_t(i,m)  *FAREROT(i,m)
-                    nresorped_r_mo_g(i)  = nresorped_r_mo_g(i)  + nresorped_r_mo_t(i,m)  *FAREROT(i,m)
-                    nre_alloc_s2l_mo_g(i)= nre_alloc_s2l_mo_g(i)+ nre_alloc_s2l_mo_t(i,m)*FAREROT(i,m)
-                    nre_alloc_r2l_mo_g(i)= nre_alloc_r2l_mo_g(i)+ nre_alloc_r2l_mo_t(i,m)*FAREROT(i,m)
-                    nleafns2s_mo_g(i)    = nleafns2s_mo_g(i)    + nleafns2s_mo_t(i,m)    *FAREROT(i,m)
-                    nstemns2s_mo_g(i)    = nstemns2s_mo_g(i)    + nstemns2s_mo_t(i,m)    *FAREROT(i,m)
-                    nrootns2s_mo_g(i)    = nrootns2s_mo_g(i)    + nrootns2s_mo_t(i,m)    *FAREROT(i,m)
-                    nlitr_l_mo_g(i)      = nlitr_l_mo_g(i)      + nlitr_l_mo_t(i,m)      *FAREROT(i,m)
-                    nlitr_s_mo_g(i)      = nlitr_s_mo_g(i)      + nlitr_s_mo_t(i,m)      *FAREROT(i,m)
-                    nlitr_r_mo_g(i)      = nlitr_r_mo_g(i)      + nlitr_r_mo_t(i,m)      *FAREROT(i,m)
-                    gl2bl_grass_nflux_mo_g(i)= gl2bl_grass_nflux_mo_g(i) &
-                                                                + gl2bl_grass_nflux_mo_t(i,m)*FAREROT(i,m)
-                    nhumtrs_mo_g(i)       = nhumtrs_mo_g(i)       + nhumtrs_mo_t(i,m)       *FAREROT(i,m)
-                    nmineral_litr_mo_g(i) = nmineral_litr_mo_g(i) + nmineral_litr_mo_t(i,m) *FAREROT(i,m)
-                    nmineral_humus_mo_g(i)= nmineral_humus_mo_g(i)+ nmineral_humus_mo_t(i,m)*FAREROT(i,m)
-                    nimmobil_nh4_mo_g(i)  = nimmobil_nh4_mo_g(i)  + nimmobil_nh4_mo_t(i,m)  *FAREROT(i,m)
-                    nimmobil_no3_mo_g(i)  = nimmobil_no3_mo_G(i)  + nimmobil_no3_mo_t(i,m)  *FAREROT(i,m)
+                    if (Ncycle_on) then
+                      bnf_mo_g(i)          = bnf_mo_g(i)         + bnf_mo_t(i,m)         *FAREROT(i,m)
+                      bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i) + bnf_anthrop_mo_t(i,m) *FAREROT(i,m)
+                      bnf_natural_mo_g(i)  = bnf_natural_mo_g(i) + bnf_natural_mo_t(i,m) *FAREROT(i,m)
+                      nitrif_mo_g(i)       = nitrif_mo_g(i)      + nitrif_mo_t(i,m)      *FAREROT(i,m)
+                      no_nit_mo_g(i)       = no_nit_mo_g(i)      + no_nit_mo_t(i,m)      *FAREROT(i,m)
+                      no_denit_mo_g(i)     = no_denit_mo_g(i)    + no_denit_mo_t(i,m)    *FAREROT(i,m)
+                      no_nitdenit_mo_g(i)  = no_nitdenit_mo_g(i) + no_nitdenit_mo_t(i,m) *FAREROT(i,m)
+                      n2o_nit_mo_g(i)      = n2o_nit_mo_g(i)     + n2o_nit_mo_t(i,m)     *FAREROT(i,m)
+                      n2o_denit_mo_g(i)    = n2o_denit_mo_g(i)   + n2o_denit_mo_t(i,m)   *FAREROT(i,m)
+                      n2o_nitdenit_mo_g(i) = n2o_nitdenit_mo_g(i)+ n2o_nitdenit_mo_t(i,m)*FAREROT(i,m)
+                      n2_denit_mo_g(i)     = n2_denit_mo_g(i)    + n2_denit_mo_t(i,m)    *FAREROT(i,m)
+                      nvol_mo_g(i)         = nvol_mo_g(i)        + nvol_mo_t(i,m)        *FAREROT(i,m)
+                      nleach_mo_g(i)       = nleach_mo_g(i)      + nleach_mo_t(i,m)      *FAREROT(i,m)
+                      appl_fert_mo_g(i)    = appl_fert_mo_g(i)   + appl_fert_mo_t(i,m)   *FAREROT(i,m)
+                      ndep_amm_mo_g(i)     = ndep_amm_mo_g(i)    + ndep_amm_mo_t(i,m)    *FAREROT(i,m)
+                      ndep_nit_mo_g(i)     = ndep_nit_mo_g(i)    + ndep_nit_mo_t(i,m)    *FAREROT(i,m)
+                      ndemand_wp_mo_g(i)   = ndemand_wp_mo_g(i)  + ndemand_wp_mo_t(i,m)  *FAREROT(i,m)
+                      nuptake_p_nh4_mo_g(i)     = nuptake_p_nh4_mo_g(i)     + nuptake_p_nh4_mo_t(i,m)     *FAREROT(i,m)
+                      nuptake_p_no3_mo_g(i)     = nuptake_p_no3_mo_g(i)     + nuptake_p_no3_mo_t(i,m)     *FAREROT(i,m)
+                      nuptake_a_actl_nh4_mo_g(i)= nuptake_a_actl_nh4_mo_g(i)+ nuptake_a_actl_nh4_mo_t(i,m)*FAREROT(i,m)
+                      nuptake_a_actl_no3_mo_g(i)= nuptake_a_actl_no3_mo_g(i)+ nuptake_a_actl_no3_mo_t(i,m)*FAREROT(i,m)
+                      nalloc_l_mo_g(i)     = nalloc_l_mo_g(i)     + nalloc_l_mo_t(i,m)     *FAREROT(i,m)
+                      nalloc_s_mo_g(i)     = nalloc_s_mo_g(i)     + nalloc_s_mo_t(i,m)     *FAREROT(i,m)
+                      nalloc_r_mo_g(i)     = nalloc_r_mo_g(i)     + nalloc_r_mo_t(i,m)     *FAREROT(i,m)
+                      nresorped_s_mo_g(i)  = nresorped_s_mo_g(i)  + nresorped_s_mo_t(i,m)  *FAREROT(i,m)
+                      nresorped_r_mo_g(i)  = nresorped_r_mo_g(i)  + nresorped_r_mo_t(i,m)  *FAREROT(i,m)
+                      nre_alloc_s2l_mo_g(i)= nre_alloc_s2l_mo_g(i)+ nre_alloc_s2l_mo_t(i,m)*FAREROT(i,m)
+                      nre_alloc_r2l_mo_g(i)= nre_alloc_r2l_mo_g(i)+ nre_alloc_r2l_mo_t(i,m)*FAREROT(i,m)
+                      nleafns2s_mo_g(i)    = nleafns2s_mo_g(i)    + nleafns2s_mo_t(i,m)    *FAREROT(i,m)
+                      nstemns2s_mo_g(i)    = nstemns2s_mo_g(i)    + nstemns2s_mo_t(i,m)    *FAREROT(i,m)
+                      nrootns2s_mo_g(i)    = nrootns2s_mo_g(i)    + nrootns2s_mo_t(i,m)    *FAREROT(i,m)
+                      nlitr_l_mo_g(i)      = nlitr_l_mo_g(i)      + nlitr_l_mo_t(i,m)      *FAREROT(i,m)
+                      nlitr_s_mo_g(i)      = nlitr_s_mo_g(i)      + nlitr_s_mo_t(i,m)      *FAREROT(i,m)
+                      nlitr_r_mo_g(i)      = nlitr_r_mo_g(i)      + nlitr_r_mo_t(i,m)      *FAREROT(i,m)
+                      gl2bl_grass_nflux_mo_g(i)= gl2bl_grass_nflux_mo_g(i) &
+                                                                  + gl2bl_grass_nflux_mo_t(i,m)*FAREROT(i,m)
+                      nhumtrs_mo_g(i)       = nhumtrs_mo_g(i)       + nhumtrs_mo_t(i,m)       *FAREROT(i,m)
+                      nmineral_litr_mo_g(i) = nmineral_litr_mo_g(i) + nmineral_litr_mo_t(i,m) *FAREROT(i,m)
+                      nmineral_humus_mo_g(i)= nmineral_humus_mo_g(i)+ nmineral_humus_mo_t(i,m)*FAREROT(i,m)
+                      nimmobil_nh4_mo_g(i)  = nimmobil_nh4_mo_g(i)  + nimmobil_nh4_mo_t(i,m)  *FAREROT(i,m)
+                      nimmobil_no3_mo_g(i)  = nimmobil_no3_mo_G(i)  + nimmobil_no3_mo_t(i,m)  *FAREROT(i,m)
+                    endif !for Ncycle_on
     900             continue
 
                 imonth=nt
@@ -5271,7 +5293,7 @@ contains
         use class_statevars, only : class_rot
         use ctem_statevars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
                                     resetyearend
-        use ctem_params, only     : icc,iccp1,seed,pftlist,initial_c2n
+        use ctem_params, only     : icc,iccp1,seed,pftlist
         use outputManager, only   : writeOutput1D,refyr
 
         implicit none
@@ -5334,7 +5356,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmass_yr
         real, pointer, dimension(:,:,:) :: nrootmassns_yr
         real, pointer, dimension(:,:,:) :: nrootmasss_yr
-        real, pointer, dimension(:,:,:) :: ndemand_wp_yr
         real, pointer, dimension(:,:,:) :: c2n_l_yr
         real, pointer, dimension(:,:,:) :: c2n_s_yr
         real, pointer, dimension(:,:,:) :: c2n_r_yr
@@ -5381,6 +5402,7 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fert_yr
         real, pointer, dimension(:,:,:) :: ndep_amm_yr
         real, pointer, dimension(:,:,:) :: ndep_nit_yr
+        real, pointer, dimension(:,:,:) :: ndemand_wp_yr
         real, pointer, dimension(:,:,:) :: nuptake_p_nh4_yr
         real, pointer, dimension(:,:,:) :: nuptake_p_no3_yr
         real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_yr
@@ -5442,7 +5464,6 @@ contains
         real, pointer, dimension(:,:) :: nrootmass_yr_t
         real, pointer, dimension(:,:) :: nrootmassns_yr_t
         real, pointer, dimension(:,:) :: nrootmasss_yr_t
-        real, pointer, dimension(:,:) :: ndemand_wp_yr_t
         real, pointer, dimension(:,:) :: c2n_l_yr_t
         real, pointer, dimension(:,:) :: c2n_s_yr_t
         real, pointer, dimension(:,:) :: c2n_r_yr_t
@@ -5499,6 +5520,7 @@ contains
         real, pointer, dimension(:,:) :: appl_fert_yr_t
         real, pointer, dimension(:,:) :: ndep_amm_yr_t
         real, pointer, dimension(:,:) :: ndep_nit_yr_t
+        real, pointer, dimension(:,:) :: ndemand_wp_yr_t
         real, pointer, dimension(:,:) :: nuptake_p_nh4_yr_t
         real, pointer, dimension(:,:) :: nuptake_p_no3_yr_t
         real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_yr_t
@@ -5580,19 +5602,12 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
-        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
-        !real, pointer, dimension(:,:)   :: c2n_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
-        !real, pointer, dimension(:,:)   :: c2n_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
-        !real, pointer, dimension(:,:)   :: c2n_rrow
         real, pointer, dimension(:,:,:) :: c2nveg_wprow
-        !real, pointer, dimension(:,:)   :: c2n_wprow
         real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-        !real, pointer, dimension(:,:)   :: c2n_litrrow
         real, pointer, dimension(:,:,:) :: c2nveg_humusrow
-        !real, pointer, dimension(:,:)   :: c2n_humusrow
         real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: no3_massrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
@@ -5640,6 +5655,8 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_ammrow
         real, pointer, dimension(:,:,:) :: ndep_nitrow
+        !real, pointer, dimension(:,:)   :: ndemand_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
 	      real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -5710,7 +5727,6 @@ contains
         real, pointer, dimension(:) :: nrootmass_yr_g
         real, pointer, dimension(:) :: nrootmassns_yr_g
         real, pointer, dimension(:) :: nrootmasss_yr_g
-        real, pointer, dimension(:) :: ndemand_wp_yr_g
         real, pointer, dimension(:) :: c2n_l_yr_g
         real, pointer, dimension(:) :: c2n_s_yr_g
         real, pointer, dimension(:) :: c2n_r_yr_g
@@ -5779,6 +5795,7 @@ contains
         real, pointer, dimension(:) :: appl_fert_yr_g
         real, pointer, dimension(:) :: ndep_amm_yr_g
         real, pointer, dimension(:) :: ndep_nit_yr_g
+        real, pointer, dimension(:) :: ndemand_wp_yr_g
         real, pointer, dimension(:) :: nuptake_p_nh4_yr_g
         real, pointer, dimension(:) :: nuptake_p_no3_yr_g
         real, pointer, dimension(:) :: nuptake_a_actl_nh4_yr_g
@@ -5861,7 +5878,6 @@ contains
         nrootmass_yr        =>ctem_yr%nrootmass_yr
         nrootmassns_yr      =>ctem_yr%nrootmassns_yr
         nrootmasss_yr       =>ctem_yr%nrootmasss_yr
-        ndemand_wp_yr       =>ctem_yr%ndemand_wp_yr
         c2n_l_yr            =>ctem_yr%c2n_l_yr
         c2n_s_yr            =>ctem_yr%c2n_s_yr
         c2n_r_yr            =>ctem_yr%c2n_r_yr
@@ -5908,6 +5924,7 @@ contains
         appl_fert_yr        =>ctem_yr%appl_fert_yr
         ndep_amm_yr         =>ctem_yr%ndep_amm_yr
         ndep_nit_yr         =>ctem_yr%ndep_nit_yr
+        ndemand_wp_yr       =>ctem_yr%ndemand_wp_yr
         nuptake_p_nh4_yr    =>ctem_yr%nuptake_p_nh4_yr
         nuptake_p_no3_yr    =>ctem_yr%nuptake_p_no3_yr
         nuptake_a_actl_nh4_yr=>ctem_yr%nuptake_a_actl_nh4_yr
@@ -5969,7 +5986,6 @@ contains
         nrootmass_yr_t      =>ctem_tile_yr%nrootmass_yr_t
         nrootmassns_yr_t    =>ctem_tile_yr%nrootmassns_yr_t
         nrootmasss_yr_t     =>ctem_tile_yr%nrootmasss_yr_t
-        ndemand_wp_yr_t     =>ctem_tile_yr%ndemand_wp_yr_t
         c2n_l_yr_t          =>ctem_tile_yr%c2n_l_yr_t
         c2n_s_yr_t          =>ctem_tile_yr%c2n_s_yr_t
         c2n_r_yr_t          =>ctem_tile_yr%c2n_r_yr_t
@@ -6025,6 +6041,7 @@ contains
         appl_fert_yr_t      =>ctem_tile_yr%appl_fert_yr_t
         ndep_amm_yr_t       =>ctem_tile_yr%ndep_amm_yr_t
         ndep_nit_yr_t       =>ctem_tile_yr%ndep_nit_yr_t
+        ndemand_wp_yr_t     =>ctem_tile_yr%ndemand_wp_yr_t
         nuptake_p_nh4_yr_t  =>ctem_tile_yr%nuptake_p_nh4_yr_t
         nuptake_p_no3_yr_t  =>ctem_tile_yr%nuptake_p_no3_yr_t
         nuptake_a_actl_nh4_yr_t=>ctem_tile_yr%nuptake_a_actl_nh4_yr_t
@@ -6111,7 +6128,6 @@ contains
         nrootmassrow      => vrot%nrootmass
         nrootmassnsrow    => vrot%nrootmass_ns
         nrootmasssrow     => vrot%nrootmass_s
-        ndemandveg_wprow  => vrot%ndemandveg_wp
         c2nveg_lrow       => vrot%c2nveg_l
         c2nveg_srow       => vrot%c2nveg_s
         c2nveg_rrow       => vrot%c2nveg_r
@@ -6161,6 +6177,8 @@ contains
         appl_fertrow      => vrot%appl_fert
         ndep_ammrow       => vrot%ndep_amm
         ndep_nitrow       => vrot%ndep_nit
+        !ndemand_wprow     => vrot%ndemand_wp
+        ndemandveg_wprow  => vrot%ndemandveg_wp
         nuptake_p_nh4row  => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row=> vrot%nuptakeveg_p_nh4
         nuptake_p_no3row  => vrot%nuptake_p_no3
@@ -6231,7 +6249,6 @@ contains
         nrootmass_yr_g      =>ctem_grd_yr%nrootmass_yr_g
         nrootmassns_yr_g    =>ctem_grd_yr%nrootmassns_yr_g
         nrootmasss_yr_g     =>ctem_grd_yr%nrootmasss_yr_g
-        ndemand_wp_yr_g     =>ctem_grd_yr%ndemand_wp_yr_g
         c2n_l_yr_g          =>ctem_grd_yr%c2n_l_yr_g
         c2n_s_yr_g          =>ctem_grd_yr%c2n_s_yr_g
         c2n_r_yr_g          =>ctem_grd_yr%c2n_r_yr_g
@@ -6300,6 +6317,7 @@ contains
         appl_fert_yr_g      =>ctem_grd_yr%appl_fert_yr_g
         ndep_amm_yr_g       =>ctem_grd_yr%ndep_amm_yr_g
         ndep_nit_yr_g       =>ctem_grd_yr%ndep_nit_yr_g
+        ndemand_wp_yr_g     =>ctem_grd_yr%ndemand_wp_yr_g
         nuptake_p_nh4_yr_g  =>ctem_grd_yr%nuptake_p_nh4_yr_g
         nuptake_p_no3_yr_g  =>ctem_grd_yr%nuptake_p_no3_yr_g
         nuptake_a_actl_nh4_yr_g=>ctem_grd_yr%nuptake_a_actl_nh4_yr_g
@@ -6384,6 +6402,7 @@ contains
                 n2_denit_yr(i,m,j)     = n2_denit_yr(i,m,j)     + n2_denitvegrow(i,m,j)
                 nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
                 nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
+                ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
                 nuptake_p_nh4_yr(i,m,j)= nuptake_p_nh4_yr(i,m,j)+ nuptakeveg_p_nh4row(i,m,j)
                 nuptake_p_no3_yr(i,m,j)= nuptake_p_no3_yr(i,m,j)+ nuptakeveg_p_no3row(i,m,j)
                 nuptake_a_actl_nh4_yr(i,m,j)= nuptake_a_actl_nh4_yr(i,m,j) + nuptakeveg_a_actl_nh4row(i,m,j)
@@ -6490,7 +6509,6 @@ contains
                       nrootmass_yr(i,m,j)  = nrootmassrow(i,m,j)
                       nrootmassns_yr(i,m,j)= nrootmassnsrow(i,m,j)
                       nrootmasss_yr(i,m,j) = nrootmasssrow(i,m,j)
-                      ndemand_wp_yr(i,m,j) = ndemandveg_wprow(i,m,j)
                       c2n_l_yr(i,m,j)      = c2nveg_lrow(i,m,j)
                       c2n_s_yr(i,m,j)      = c2nveg_srow(i,m,j)
                       c2n_r_yr(i,m,j)      = c2nveg_rrow(i,m,j)
@@ -6545,8 +6563,6 @@ contains
                       nrootmass_yr_t(i,m)  = nrootmass_yr_t(i,m)  + nrootmass_yr(i,m,j)*fcancmxrow(i,m,j)
                       nrootmassns_yr_t(i,m)= nrootmassns_yr_t(i,m)+ nrootmassns_yr(i,m,j)*fcancmxrow(i,m,j)
                       nrootmasss_yr_t(i,m) = nrootmasss_yr_t(i,m) + nrootmasss_yr(i,m,j)*fcancmxrow(i,m,j)
-                      ndemand_wp_yr_t(i,m) = ndemand_wp_yr_t(i,m) + ndemand_wp_yr(i,m,j)*fcancmxrow(i,m,j)
-
                       if (c2n_l_yr(i,m,j) .lt. 1000.) then
                         c2n_l_yr_t(i,m) = c2n_l_yr_t(i,m) + c2n_l_yr(i,m,j)*fcancmxrow(i,m,j)
                       endif
@@ -6581,6 +6597,7 @@ contains
                       n2_denit_yr_t(i,m)    = n2_denit_yr_t(i,m)   + n2_denit_yr(i,m,j)    *fcancmxrow(i,m,j)
                       nvol_yr_t(i,m)        = nvol_yr_t(i,m)       + nvol_yr(i,m,j)        *fcancmxrow(i,m,j)
                       nleach_yr_t(i,m)      = nleach_yr_t(i,m)     + nleach_yr(i,m,j)      *fcancmxrow(i,m,j)
+                      ndemand_wp_yr_t(i,m)  = ndemand_wp_yr_t(i,m) + ndemand_wp_yr(i,m,j)  *fcancmxrow(i,m,j)
                       nuptake_p_nh4_yr_t(i,m)= nuptake_p_nh4_yr_t(i,m)+ nuptake_p_nh4_yr(i,m,j)*fcancmxrow(i,m,j)
                       nuptake_p_no3_yr_t(i,m)= nuptake_p_no3_yr_t(i,m)+ nuptake_p_no3_yr(i,m,j)*fcancmxrow(i,m,j)
                       nuptake_a_actl_nh4_yr_t(i,m)= nuptake_a_actl_nh4_yr_t(i,m) + nuptake_a_actl_nh4_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -6755,7 +6772,6 @@ contains
                   nrootmass_yr_g(i)   = nrootmass_yr_g(i)   + nrootmass_yr_t(i,m)*FAREROT(i,m)
                   nrootmassns_yr_g(i) = nrootmassns_yr_g(i) + nrootmassns_yr_t(i,m)*FAREROT(i,m)
                   nrootmasss_yr_g(i)  = nrootmasss_yr_g(i)  + nrootmasss_yr_t(i,m)*FAREROT(i,m)
-                  ndemand_wp_yr_g(i)  = ndemand_wp_yr_g(i)  + ndemand_wp_yr_t(i,m)*FAREROT(i,m)
                   c2n_l_yr_g(i)       = c2n_l_yr_g(i)       + c2n_l_yr_t(i,m)*FAREROT(i,m)
                   c2n_s_yr_g(i)       = c2n_s_yr_g(i)       + c2n_s_yr_t(i,m)*FAREROT(i,m)
                   c2n_r_yr_g(i)       = c2n_r_yr_g(i)       + c2n_r_yr_t(i,m)*FAREROT(i,m)
@@ -6779,6 +6795,7 @@ contains
                   appl_fert_yr_g(i)   = appl_fert_yr_g(i)   + appl_fert_yr_t(i,m)*FAREROT(i,m)
                   ndep_amm_yr_g(i)    = ndep_amm_yr_g(i)    + ndep_amm_yr_t(i,m) *FAREROT(i,m)
                   ndep_nit_yr_g(i)    = ndep_nit_yr_g(i)    + ndep_nit_yr_t(i,m) *FAREROT(i,m)
+                  ndemand_wp_yr_g(i)  = ndemand_wp_yr_g(i)  + ndemand_wp_yr_t(i,m)*FAREROT(i,m)
                   nuptake_p_nh4_yr_g(i)= nuptake_p_nh4_yr_g(i)+ nuptake_p_nh4_yr_t(i,m)*FAREROT(i,m)
                   nuptake_p_no3_yr_g(i)= nuptake_p_no3_yr_g(i)+ nuptake_p_no3_yr_t(i,m)*FAREROT(i,m)
                   nuptake_a_actl_nh4_yr_g(i)= nuptake_a_actl_nh4_yr_g(i)+ nuptake_a_actl_nh4_yr_t(i,m)*FAREROT(i,m)
