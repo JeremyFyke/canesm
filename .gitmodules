@@ -1,15 +1,15 @@
 [submodule "CanAM"]
 	path = CanAM
-	url = git@gitlab.science.gc.ca:CanESM/CanAM.git
+	url = ../CanAM.git
 [submodule "CanDIAG"]
 	path = CanDIAG
-	url = git@gitlab.science.gc.ca:CanESM/CanDIAG.git
+	url = ../CanDIAG.git
 [submodule "CanCPL"]
 	path = CanCPL
-	url = git@gitlab.science.gc.ca:CanESM/CanCPL.git
+	url = ../CanCPL.git
 [submodule "CanNEMO"]
 	path = CanNEMO
-	url = git@gitlab.science.gc.ca:CanESM/CanNEMO.git
+	url = ../CanNEMO.git
 [submodule "CCCma_tools"]
 	path = CCCma_tools
-	url = git@gitlab.science.gc.ca:CCCma_tools/scripts.git
+	url = ../CCCma_tools.git
