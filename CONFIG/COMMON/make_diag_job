@@ -432,7 +432,7 @@ if [ $with_load_hist -eq 1 ]; then
     # load additional files before the very 1st year
     LOADHIST="canesm_load_hist1st:n canesm_load_hist:${dump_hist_freq}"
   else
-    LOADHIST="canesm_load_hist::${dump_hist_freq}"
+    LOADHIST="canesm_load_hist:${dump_hist_freq}"
   fi
 else
   LOADHIST=''
