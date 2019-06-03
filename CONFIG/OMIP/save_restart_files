@@ -4,8 +4,17 @@ set -e
 # save restart files script
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# config file
-canesm_cfg_file=canesm.cfg
+canesm_cfg_file=canesm.cfg	# config file
+
+runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
+date_in_a=5549_m12		# Restart date in the parent run for AGCM
+
+runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler/NEMO restart
+date_in_c=5549_m12		# Restart date in the parent run for Coupler/NEMO
+
+# optional local database to access files from another run on the same machine:
+# edit user name of the input runid.
+#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -41,18 +50,6 @@ fi
 echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
-
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
-date_in_a=5549_m12		# Restart date in the parent run for AGCM
-
-runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler/NEMO restart
-date_in_c=5549_m12		# Restart date in the parent run for Coupler/NEMO
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-
-# optional local database to access files from another run on the same machine:
-# edit user name of the input runid.
-#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
