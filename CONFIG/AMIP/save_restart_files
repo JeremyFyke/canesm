@@ -13,8 +13,8 @@ runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler restart
 date_in_c=5549_m12		# Restart date in the parent run for Coupler
 
 # optional local database to access files from another run on the same machine:
-# edit user name of the input runid.
-#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
+# edit $USER of the input runid, if it comes from a different user.
+DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
