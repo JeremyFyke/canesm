@@ -50,7 +50,7 @@ bail(){
 warn(){
   echo $(date)" --- *WW* ${Runame}: $*"
 }
-# Emmit an infomational message
+# Emit an informational message
 info(){
   echo $(date)" --- *II* ${Runame}: $*"
 }
@@ -149,7 +149,7 @@ process_date_param(){
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Create variables start_year, start_mon and start_time using info in start
-# start should be processed before stop so that resonable defaults can be used for stop
+# start should be processed before stop so that reasonable defaults can be used for stop
 process_date_param start
 echo start_year=$start_year start_mon=$start_mon
 
@@ -158,27 +158,21 @@ process_date_param stop
 echo stop_year=$stop_year stop_mon=$stop_mon
 
 # The chunk_size in months (must correspond to an integer number of years)
-if [ $start_mon -eq 1 ] ; then
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1+1)*12}'`
-else
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1)*12}'`
-fi
+chunk_size=`echo $start_year $start_mon $stop_year $stop_mon | awk '{printf "%d",($3-$1)*12+($4-$2)+1}'`
 echo chunk_size=$chunk_size
 
 # months for GCM and restart files
 last_month=`expr $start_mon + 11` # last month in a year
 end_month=`expr $start_mon + $months_run - 1` # last month in $months_run chunk
-inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
+exe_month=`expr $start_mon + $months - 1` # last month in $months chunk
 months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
-months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
-months_m1="+$start_mon"
+months_ab="+`seq $exe_month $months     $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 
 echo months_run=$months_run
 echo months_gs=$months_gs
 echo months_rs=$months_rs
 echo months_ab=$months_ab
-echo months_m1=$months_m1
 
 # Year of the restart files for the first year
 if [ $start_mon -eq 1 ] ;then
@@ -199,7 +193,7 @@ months_run=1 # reset months_run to 1
 # Variables coming in from ${canesm_cfg_file}, modified here
 #==========================================================================================
 
-canesm_dump_hist_suffix_list=`echo $canesm_dump_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g;s/+months_m1/${months_m1}/g"`
+canesm_dump_hist_suffix_list=`echo $canesm_dump_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 canesm_dump_hist1st_suffix_list=`echo $canesm_dump_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
 # The job created here uses the second character from uxxx to determine the type of
@@ -222,6 +216,7 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   months_run=$months_run
   months_gcm=$months_gcm
+  chunk_size=$chunk_size
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
@@ -305,13 +300,20 @@ else
   DELDIAG=''
 fi
 
+# Delete time series files to tape
+if [ $with_del_tser -eq 1 ]; then
+  DELTSER="canesm_delete_tser:${chunk_size}m"
+else
+  DELTSER=''
+fi
+
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg make_dump_job_${runid}
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER"
+JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
@@ -320,4 +322,3 @@ fout="${runid}_${range}_dump_job"
 cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 
 rm -f $jobdefs
-

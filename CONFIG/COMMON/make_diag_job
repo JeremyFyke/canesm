@@ -50,7 +50,7 @@ bail(){
 warn(){
   echo $(date)" --- *WW* ${Runame}: $*"
 }
-# Emmit an infomational message
+# Emit an informational message
 info(){
   echo $(date)" --- *II* ${Runame}: $*"
 }
@@ -149,7 +149,7 @@ process_date_param(){
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Create variables start_year, start_mon and start_time using info in start
-# start should be processed before stop so that resonable defaults can be used for stop
+# start should be processed before stop so that reasonable defaults can be used for stop
 process_date_param start
 echo start_year=$start_year start_mon=$start_mon
 
@@ -158,27 +158,21 @@ process_date_param stop
 echo stop_year=$stop_year stop_mon=$stop_mon
 
 # The chunk_size in months (must correspond to an integer number of years)
-if [ $start_mon -eq 1 ] ; then
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1+1)*12}'`
-else
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1)*12}'`
-fi
+chunk_size=`echo $start_year $start_mon $stop_year $stop_mon | awk '{printf "%d",($3-$1)*12+($4-$2)+1}'`
 echo chunk_size=$chunk_size
 
 # months for GCM and restart files
 last_month=`expr $start_mon + 11` # last month in a year
 end_month=`expr $start_mon + $months_run - 1` # last month in $months_run chunk
-inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
+exe_month=`expr $start_mon + $months - 1` # last month in $months chunk
 months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
-months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
-months_m1="+$start_mon"
+months_ab="+`seq $exe_month $months     $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 
 echo months_run=$months_run
 echo months_gs=$months_gs
 echo months_rs=$months_rs
 echo months_ab=$months_ab
-echo months_m1=$months_m1
 
 # Year of the restart files for the first year
 if [ $start_mon -eq 1 ] ;then
@@ -208,10 +202,10 @@ months_run=1 # reset months_run to 1
 # Variables coming in from ${canesm_cfg_file}, modified here
 #==========================================================================================
 
-xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g;s/+months_m1/${months_m1}/g"`
+xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
-canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g;s/+months_m1/${months_m1}/g"`
+canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 canesm_load_hist1st_suffix_list=`echo $canesm_load_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
 # The job created here uses the second character from uxxx to determine the type of
@@ -234,6 +228,7 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   months_run=$months_run
   months_gcm=$months_gcm
+  chunk_size=$chunk_size
   rtd_xtrachem=$rtd_xtrachem
   rtd_ssvars=$rtd_ssvars
   keep_old_rtdiag=$keep_old_rtdiag
@@ -481,13 +476,13 @@ else
   RBLD_NEMO=''
 fi
 
-if [ $nemo_bgc_diag -eq 1 ]; then
+if [ $with_nemo_bgc_diag -eq 1 ]; then
     NEMO_BGC_DIAG="canesm_nemo_bgc_diag:12m"
 else
     NEMO_BGC_DIAG=''
 fi
 
-if [ $nemo_ar6_diag -eq 1 ]; then
+if [ $with_nemo_diag -eq 1 ]; then
   DIAG_NEMO="canesm_nemo_diag:12m"
  else
   DIAG_NEMO=''
@@ -516,9 +511,16 @@ fi
 
 # Dump/delete files on ppp in a parallel job
 if [ $with_dump_hist -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 ]; then
-  DUMPPOST="canesm_dump_post:12m"
+  DUMPPOST="canesm_dump_post:${chunk_size}m"
 else
   DUMPPOST=''
+fi
+
+# Parallel diagnostic job
+if [ $with_dpar -eq 1 ]; then
+  DIAGPAR="canesm_dpar:${chunk_size}m"
+else
+  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 fi
 
 # Run code checking and update logs
@@ -527,7 +529,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $DIAG_NEMO $NEMO_BGC_DIAG $RTDIAG_CPL $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+JOBDESC="$GETHIST $LOADHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $DIAGPAR"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
@@ -537,4 +539,3 @@ if [ "$JOBDESC" != "" ] ; then
   cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 fi
 rm -f $jobdefs
-

@@ -4,8 +4,17 @@ set -e
 # save restart files script
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# config file
-canesm_cfg_file=canesm.cfg
+canesm_cfg_file=canesm.cfg	# config file
+
+runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
+date_in_a=5549_m12		# Restart date in the parent run for AGCM
+
+runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler restart
+date_in_c=5549_m12		# Restart date in the parent run for Coupler
+
+# optional local database to access files from another run on the same machine:
+# edit user name of the input runid.
+#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -42,16 +51,6 @@ echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
-date_in_a=5549_m12		# Restart date in the parent run for AGCM
-
-runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler restart
-date_in_c=5549_m12		# Restart date in the parent run for Coupler
-
-# optional local database to access files from another run on the same machine:
-# edit user name of the input runid.
-#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/cpd103/$runid_in_a/datapath_local.db
-
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_time[0]:-1}
@@ -86,12 +85,22 @@ echo $DATAPATH_DB1
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
 month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+# initial year
 if [ $month_out -eq 12 ] ; then
   iyear=`expr $year_out + 1`
 else
   iyear=$year_out
 fi
 echo year_out=$year_out month_out=$month_out iyear=$iyear
+
+# compare restart months
+month_in_a=`echo $date_in_a | cut -f2 -d'_' | cut -c2-3`
+month_in_c=`echo $date_in_c | cut -f2 -d'_' | cut -c2-3`
+if [ $month_in_a -ne $month_out -o $month_in_a -ne $month_in_c ] ; then
+  echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
+  echo "ERROR in save_restart_files: Input and output restart months must be the same."
+  exit 1
+fi
 
 # create a temp dir not to interfere with files in local directory
 curdir=`pwd`
@@ -125,24 +134,23 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# Save PARMC
-cat PARM PARC > PARMC
-save PARMC mc_${runid_out}_${date_out}_par
-release PARMC
-
 # Access and save AN file
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
 save x mc_${runid_out}_${date_out}_an
 release x
 
+# Save PARMC
+cat PARM PARC > PARMC
+save PARMC mc_${runid_out}_${date_out}_par
+release PARMC
+
 # Access and save AGCM restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
-# adjust time step
+# Adjust time step
 rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-# fix FARE(1)
-fix_fare_in_rs y z # fix FARE
-save z mc_${runid_out}_${date_out}_rs_nmf
-release x y z
+# Save RS file
+save y mc_${runid_out}_${date_out}_rs_nmf
+release x y
 
 # Access and save CTEM restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
@@ -162,12 +170,11 @@ if [ -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
   echo "*** Use PHYS_PARM from the parent run! ***"
 else
   echo "*** Use PHYS_PARM from the local run directory! ***"
-  cp $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+  cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
 fi
 
 # Compare PHYS_PARM parameters
 diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
-
 
 # Save PHYS_PARM file
 save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
@@ -180,7 +187,7 @@ if [ -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
   echo "*** Use INLINE_DIAG_NL from the parent run! ***"
 else
   echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
-  cp $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
+  cp -f $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
 fi
 
 # Compare INLINE_DIAG_NL parameters

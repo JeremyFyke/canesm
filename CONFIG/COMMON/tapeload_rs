@@ -4,8 +4,16 @@ set -e
 # load files from tape and save them for a new runid / year
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# config file
-canesm_cfg_file=canesm.cfg
+canesm_cfg_file=canesm.cfg	# config file
+
+runid_in=p2-pictrl		# Parent runid to be used as restart
+date_in=5549_m12		# Restart date in the parent run
+
+runid_out=runid_out		# Runid of your run
+date_out=5549_m12		# Restart date of your run
+
+archive_class=crd_cccma 	# long term
+#archive_class=crd_short_term 	# short term
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -42,15 +50,6 @@ echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-runid_in=p2-pictrl		# Parent runid to be used as restart
-date_in=5549_m12		# Restart date in the parent run
-
-runid_out=runid_out		# Runid of your run
-date_out=5549_m12		# Restart date of your run
-
-archive_class=crd_cccma # long term
-#archive_class=crd_short_term # short term
-
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
@@ -58,6 +57,22 @@ strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
 
 # extract year from date_out
 year_out=`echo $date_out | cut -f1 -d'_'`
+month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+# initial year
+if [ $month_out -eq 12 ] ; then
+  iyear=`expr $year_out + 1`
+else
+  iyear=$year_out
+fi
+echo year_out=$year_out month_out=$month_out iyear=$iyear
+
+# compare restart months
+month_in=`echo $date_in | cut -f2 -d_ | cut -c2-3`
+if [ $month_in -ne $month_out ] ; then
+  echo "month_in=$month_in month_out=$month_out"
+  echo "ERROR in tapeload_rs: Input and output restart months must be the same."
+  exit 1
+fi
 
 # create a temp dir not to interfere with files in local directory
 curdir=`pwd`
@@ -76,6 +91,8 @@ cleanup()
   echo "Done cleanup ... quitting."
   if [ $exit_status -ne 0 ] ; then
     echo "*** ERROR in the tapeload_rs script!!! ***"
+    echo "Please verify input restart files are archived:"
+    echo "mc_${runid_in}_${date_in}"
   fi
   exit $exit_status
 }
@@ -88,46 +105,52 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
-# Retrieve tape archive
-echo hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
-     hpcarchive -p $archive_class -U -b -r -x -c "mc_${runid_in}_${date_in}_.*"
+# find the latest archive
+hpcarchive_pfx="mc_${runid_in}_${date_in}_"
+hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
+if [ "$hpcarchive" = "" ] ; then
+  echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
+  exit 1
+fi
+hpcarcuser=`echo $hpcarchive | cut -f1 -d' ' | cut -c2-`
+hpcarcname=${hpcarchive##* }
+
+# Retrive full tape archive
+echo hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
+     hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
+
+# Save AN file
+save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 
 # Save PARMC
 cat PARM PARC > PARMC
 save PARMC mc_${runid_out}_${date_out}_par
 release PARMC
 
-# Save AN file
-save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
-
-# Modifying RS file date and save
-rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out iyear=`expr $year_out + 1` delt=$delt
-if [ "$model_variant" == "p1" ]; then
-    save y mc_${runid_out}_${date_out}_rs_nmf
-    release x y
-else
-    # fix FARE(1)
-    fix_fare_in_rs y z # fix FARE
-    save z mc_${runid_out}_${date_out}_rs_nmf
-    release x y z
-fi
+# Adjust time step
+rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+# Save RS file
+save y mc_${runid_out}_${date_out}_rs_nmf
+release y
 
 # Save CTEM restart
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
 # Untar the ocean restart and save
-mkdir mc_${runid_out}_${date_out}_nemors
-cd mc_${runid_out}_${date_out}_nemors
-mv ../mc_${runid_in}_${date_in}_nemors.tar .
-tar -xvf mc_${runid_in}_${date_in}_nemors.tar
-release mc_${runid_in}_${date_in}_nemors.tar
-cd ../
-save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+if [ -s mc_${runid_in}_${date_in}_nemors.tar ] ; then
+  mkdir mc_${runid_out}_${date_out}_nemors
+  cd mc_${runid_out}_${date_out}_nemors
+  mv ../mc_${runid_in}_${date_in}_nemors.tar .
+  tar -xvf mc_${runid_in}_${date_in}_nemors.tar
+  release mc_${runid_in}_${date_in}_nemors.tar
+  cd ../
+  save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+fi
 
 # Deal with the coupler restart
 mkdir mc_${runid_out}_${date_out}_cplrs
 mv cplrs* mc_${runid_out}_${date_out}_cplrs/
-mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/
+#mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/ # SK: do we need to move this file?
 save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
 
 # Access PHYS_PARM file
