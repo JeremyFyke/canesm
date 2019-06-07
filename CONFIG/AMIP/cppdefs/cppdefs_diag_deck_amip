@@ -71,3 +71,11 @@ cpp1   ---- Saving of select arrays
 #undef x08
 #undef x09
 
+cpp1   ---- Set the use of high frequency output at fixed sites
+#define cf_sites
+
+cpp1   ---- If site data is being saved flux profiles and xtrals are needed.
+#if defined cf_sites
+#define rad_flux_profs
+#define xtrals
+#endif
