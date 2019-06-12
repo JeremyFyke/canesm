@@ -305,6 +305,10 @@ real,dimension(ilg)       :: nntch_r          !<grid avg. net change in nrootmas
 real,dimension(ilg,icc)   :: ly_ngleafmasmax  !<last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: ly_nstemmassmax  !<last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: ly_nrootmassmax  !<last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
+! real,dimension(ilg,icc)   :: nlitrveg_s_ns    !<non-structural stem N litterfall (\f$g N/m^2 day\f$)
+! real,dimension(ilg,icc)   :: nlitrveg_s_s     !<structural stem N litterfall (\f$g N/m^2 day\f$)
+! real,dimension(ilg,icc)   :: nlitrveg_r_ns    !<non-structural root N litterfall (\f$g N/m^2 day\f$)
+! real,dimension(ilg,icc)   :: nlitrveg_r_s     !<structural root N litterfall (\f$g N/m^2 day\f$)
 
 !***************************************************************************************************************
 temp = 0.0
@@ -576,7 +580,7 @@ do 120 i = il1, il2
 
      call uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, &
      thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, stemmass,        &
-     rootmass, nh4_mass, no3_mass, ngleafmas, nstemmass, nrootmass, lfstatus,       &
+     rootmass, nh4_mass, no3_mass, ngleafmas, nstemmass, nrootmass, lfstatus, iday, &
      ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,     &
      nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,                &
      nuptakeveg_nh4, nuptakeveg_no3)
@@ -588,27 +592,26 @@ do 120 i = il1, il2
      nuptakeveg_p_no3, nuptakeveg_no3, ngleafmas, ngleafmas_ns, nstemmass,          &
      nstemmass_ns, nrootmass, nrootmass_ns, tltrleaf, deltat, gleafmas,             &
      re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh, afrleaf_redu_sh, radj, iday,    &
-     c2nveg_l, c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, nntchveg_l,        &
-     nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, &
-     nresorpedveg_r, nre_allocveg_s2l, nre_allocveg_r2l)
+     c2nveg_l, c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,&
+     ntchrveg, nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s,        &
+     nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, nre_allocveg_r2l)
 
 !--- Nitrogen litterfall from different plant's components
 
-     call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat, tltrleaf,     &
-     tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, gleafmas_s,&
-     bleafmas, stemmass, rootmass, ngleafmas, ngleafmas_s, nbleafmas, nstemmass,     &
-     nstemmass_s, nrootmass, nrootmass_s, c2nveg_l, gl2bl_grass_nflux, nlitrveg_l,   &
-     nlitrveg_s, nlitrveg_r)
+     call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat, tltrleaf,    &
+     tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, bleafmas, &
+     stemmass, rootmass, ngleafmas, nbleafmas, nstemmass, nrootmass, c2nveg_l,      &
+     gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r)
 
 !--- Nitrogen humification from nlitter pool to humus pool
 
-     call nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, litrmass, soilcmas, &
-     nlitrmass, soilnmas, nhumtrsveg)
+     call nhumific(il1, il2, sort, fcancmx, spinfast, deltat, humtrsvg, nlitrmass, &
+     soilnmas, c2nveg_litr, nhumtrsveg)
 
 !--- Nitrogen Mineralization & Immobilization
 
-     call nmineralimm(il1, il2, spinfast, soilcmas, nlitrmass, soilnmas,&
-     nh4_mass, no3_mass, c2nveg_litr, c2nveg_humus, ltrestep, screstep, &
+     call nmineralimm(il1, il2, spinfast, soilcmas, nlitrmass, soilnmas, &
+     nh4_mass, no3_mass, c2nveg_litr, c2nveg_humus, ltrestep, screstep,  &
      nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
 
 !---Updating NH4+ & NO3- Pools
@@ -642,7 +645,7 @@ do 160 j= 1, iccp1
       ndep_nit(i,j) = 0.5*ndeposit(i)/365.
 
       if (nh4_mass(i,j).lt.0.0) then
-          ! write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
+         ! write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
          ! write(*,*)'nh4_mass(i,j)         = ',nh4_mass(i,j)
          ! write(*,*)'appl_fert(i,j)        = ',appl_fert(i,j)
          ! write(*,*)'0.5*ndeposit(i)/365   = ',0.5*ndeposit(i)/365.
@@ -805,8 +808,10 @@ do 180 j= 1, icc
          nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j)
 
       endif
-
-      nstemmass_s(i,j) = nstemmass_s(i,j)  - nlitrveg_s(i,j)
+      if (nstemmass(i,j).ne.0.0) then
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  - nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+      endif
       nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
       ! check for pool sizes here and crash if -ve
@@ -851,10 +856,11 @@ do 180 j= 1, icc
         nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j)
 
       endif
-
-
-     nrootmass_s(i,j) = nrootmass_s(i,j)  - nlitrveg_r(i,j)
-     nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
+      if (nrootmass(i,j).ne.0.0) then
+         nrootmass_ns(i,j)= nrootmass_ns(i,j) - nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+         nrootmass_s(i,j) = nrootmass_s(i,j)  - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+      endif
+      nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
 
      ! check for pool sizes here and crash if -ve
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
@@ -870,7 +876,6 @@ do 180 j= 1, icc
 190 continue
 180 continue
 
-
 !--- NITROGEN LITTER MASS
 
 do 240 i = il1, il2
@@ -883,18 +888,20 @@ do 240 i = il1, il2
      endif
 
      if (nlitrmass(i,j).lt.0.0) then
-         !write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
-        ! write(*,*)'nlitrmass(i,j)       = ',nlitrmass(i,j)
-        ! write(*,*)'nlitrveg_l(i,j)      = ',nlitrveg_l(i,j)
-        ! write(*,*)'nlitrveg_s(i,j)      = ',nlitrveg_s(i,j)
-        ! write(*,*)'nlitrveg_r(i,j)      = ',nlitrveg_r(i,j)
-        ! write(*,*)'nhumtrsveg(i,j)      = ',nhumtrsveg(i,j)
-        ! write(*,*)'nmineralveg_litr(i,j)= ',nmineralveg_litr(i,j)
-        temp = nhumtrsveg(i,j) + nmineralveg_litr(i,j)
-        nhumtrsveg(i,j)       = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
-        nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j) *abs(nlitrmass(i,j)/temp)
-        nlitrmass(i,j)  = 0.0
-        temp = 0.0
+        write(*,*)'nlitrmass lt zero at i = ',i,' for pft=',j
+        write(*,*)'nlitrmass(i,j)       = ',nlitrmass(i,j)
+        if (j.le.icc) then
+          write(*,*)'nlitrveg_l(i,j)      = ',nlitrveg_l(i,j)
+          write(*,*)'nlitrveg_s(i,j)      = ',nlitrveg_s(i,j)
+          write(*,*)'nlitrveg_r(i,j)      = ',nlitrveg_r(i,j)
+        endif
+        write(*,*)'nhumtrsveg(i,j)      = ',nhumtrsveg(i,j)
+        write(*,*)'nmineralveg_litr(i,j)= ',nmineralveg_litr(i,j)
+         temp = nhumtrsveg(i,j) + nmineralveg_litr(i,j)
+         nhumtrsveg(i,j)       = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
+         nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j) *abs(nlitrmass(i,j)/temp)
+         nlitrmass(i,j)  = 0.0
+         temp = 0.0
      endif
 
 250 continue
@@ -924,8 +931,6 @@ do 260 j= 1, iccp1
 
 270 continue
 260 continue
-
-
 
 !--- calculate grid-averaged values
 
@@ -1047,7 +1052,7 @@ do 300 i = il1, il2   !j = 1, icc
 
       !if (fcancmx(i,j).gt.0.0) then
 
-        if (j.le.icc) then
+        !if (j.le.icc) then
 
          !---ngleafmas
          if (ngleafmas(i,j).gt.1.E-3 .and. 1000.*gleafmas(i,j).gt.1.E-3 .and. lfstatus(i,j).ne.4) then
@@ -1074,7 +1079,7 @@ do 300 i = il1, il2   !j = 1, icc
          endif
          temp1= 0.0
          temp2= 0.0
-        endif !for j.le.icc
+!        endif !for j.le.icc
 
         !C:N for litter mass
         if (nlitrmass(i,j).gt.1.E-3 .and. 1000.*litrmass(i,j).gt.1.E-3) then
@@ -1137,6 +1142,11 @@ do 300 i = il1, il2   !j = 1, icc
 
 300 continue
 
+!write(*,*)'---------------------------------------iday= ',iday
+!write(*,*)'in nprocess: litrmass(i,j)= ',(litrmass(1,j),j=1,iccp1)
+!write(*,*)'in nprocess: nlitrmass(i,j)= ',(nlitrmass(1,j),j=1,iccp1)
+!write(*,*)'in nprocess: c2nveg_litr(1,j)= ',(c2nveg_litr(1,j),j=3,3)
+
 
 
 !< At this stage we have all required N fluxes and updated sizes of all pools. Now we call the balnit subroutine to make sure
@@ -1144,24 +1154,24 @@ do 300 i = il1, il2   !j = 1, icc
 
 if (spinfast.eq.1) then
 
-   call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
-       nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
-       ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
-       pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
-       pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
-       nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
-       nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
-       pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
-       pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
-       soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
-       no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
-       nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
-       nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
-       nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
-       nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
-       nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, &
-       nhumtrs, nmineralveg_litr, nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4,    &
-       nimmobil_nh4, nimmobilveg_no3, nimmobil_no3)
+   ! call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
+   !     nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
+   !     ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
+   !     pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
+   !     pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
+   !     nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
+   !     nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
+   !     pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
+   !     pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
+   !     soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
+   !     no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
+   !     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
+   !     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
+   !     nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
+   !     nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
+   !     nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, &
+   !     nhumtrs, nmineralveg_litr, nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4,    &
+   !     nimmobil_nh4, nimmobilveg_no3, nimmobil_no3)
 
 
 endif

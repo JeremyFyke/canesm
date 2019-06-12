@@ -96,6 +96,7 @@ do 120 i = il1, il2
           if (c2nveg_humus(i,j).ne.0.0) then
               nmineralveg_humus(i,j)= 1000.*screstep(i,j)/c2nveg_humus(i,j)
           endif
+
           !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
           nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j),nlitrmass(i,j))
           nmineralveg_humus(i,j)= min(nmineralveg_humus(i,j),soilnmas(i,j))

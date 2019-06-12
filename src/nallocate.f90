@@ -34,7 +34,7 @@ subroutine nallocate(il1,              il2,              fcancmx,          spinf
                      tltrleaf,         deltat,           gleafmas,         re_alloc_sr2l,    ailcg,         &
                      lfthrs,           afrleaf_redu_nh,  afrleaf_redu_sh,  radj,             iday,          &
                      c2nveg_l,         c2nveg_s,         c2nveg_r,         leafns2s,         stemns2s,      &
-                     rootns2s,                                                                              &
+                     rootns2s,         ntchlveg,         ntchsveg,         ntchrveg,                        &
                      !--- input variables above this line
                      nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
                      nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
@@ -44,8 +44,8 @@ subroutine nallocate(il1,              il2,              fcancmx,          spinf
 ! 06 Nov. 2018: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, ntolerance, pftlist, nresorp_coeff,&
-                        min_ns2t_l, min_ns2t_s, min_ns2t_r, zero
+use ctem_params, only : ilg, ignd, icc, iccp1, ntolerance, pftlist, nresorp_coeff, min_ns2t_l, &
+                        min_ns2t_s, min_ns2t_r, zero, c2n_lmin, c2n_smin, c2n_rmin
 
 implicit none
 
@@ -91,6 +91,9 @@ real,dimension(ilg,icc)     :: c2nveg_r             !<simulated daily C:N ratio 
 real,dimension(ilg,icc)     :: leafns2s             !<carbon flux from non-structural to structural leaf pool (\f$kg C/m^2.day\f$)
 real,dimension(ilg,icc)     :: stemns2s             !<carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
 real,dimension(ilg,icc)     :: rootns2s             !<carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
+real,dimension(ilg,icc)     :: ntchlveg             !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)     :: ntchsveg             !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)     :: ntchrveg             !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
 
 !----- outputs
 
@@ -183,32 +186,71 @@ do 120 j= 1,icc
    do 130 i = il1, il2
 
 !--- 1) NITROGEN ALLOCATION: total N uptake will be distributed among L, S, R
-     !
-     !A) in proportion to their demands:
-     if (ndemandveg_wp(i,j).gt.0.0) then
+     if (fcancmx(i,j).gt.0.0) then
+        !A) in proportion to their demands:
+        if (ndemandveg_wp(i,j).gt.0.0) then
+           !if ndemandveg_l/s/r(i,j) is zero then nallocveg_l/s/r(i,j) will be zero as well
+            nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp(i,j)
 
-        !ndemandveg_l(i,j) is zero in fall and dormant phenology modes and so is nallocveg_l(i,j)
-         nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp(i,j)
+            if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !Grasses do not have a stem component
+               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp(i,j)
+            endif
 
-        if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !Grasses do not have a stem component
-          nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp(i,j)
-        endif
+            nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp(i,j)
 
-        nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp(i,j)
+!
+        !B) in proportion to their minimum C:N ratios
+        else
+           if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then
+              temp = (1./c2n_lmin(sort(j))) + (1./c2n_smin(sort(j))) + (1./c2n_rmin(sort(j)))
+           else
+              temp = (1./c2n_lmin(sort(j))) + (1./c2n_rmin(sort(j)))
+           endif
+           if (temp.ne.0.0) then
+              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_lmin(sort(j)))/temp
+              if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !no stem for grasses
+                 nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_smin(sort(j)))/temp
+              endif
+              nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_rmin(sort(j)))/temp
+           endif
+           temp = 0.0
 
-     !B) in proportion to their pool sizes:
-     else !if demand is zero, the total nitrogen uptake (only passive in this case) will be partitioned into
-          !L, S and R in proportion to their pool sizes.
-          !demand only controls active uptake. N is still coming in thru passive uptake.
+         endif
 
-        temp = ngleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j)
-        if (temp.ne.0.0) then
-           nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ngleafmas(i,j)/temp
-           nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*nstemmass(i,j)/temp
-           nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*nrootmass(i,j)/temp
-        endif
-        temp= 0.0
-     endif
+!---------------start of the newly added part
+if (c2nveg_l(i,j).le.c2n_lmin(sort(j)) .and. nallocveg_l(i,j).ne.0.0) then
+   !write(*,*)'1-----------------------------------j=',j
+   nallocveg_s(i,j)= nallocveg_s(i,j) + nallocveg_l(i,j)*nstemmass(i,j)/(nstemmass(i,j)+nrootmass(i,j))
+   nallocveg_r(i,j)= nallocveg_r(i,j) + nallocveg_l(i,j)*nrootmass(i,j)/(nstemmass(i,j)+nrootmass(i,j))
+   nallocveg_l(i,j)= 0.0
+endif
+
+if (c2nveg_s(i,j).le.c2n_smin(sort(j)) .and. nallocveg_s(i,j).ne.0.0) then
+   ! write(*,*)'2/1-----------------------------------j=',j
+   ! write(*,*)'c2nveg_s(i,j), c2n_smin(sort(j))= ',c2nveg_s(i,j), c2n_smin(sort(j))
+   ! write(*,*)'nallocveg_l(i,j)= ',nallocveg_l(i,j)
+   ! write(*,*)'nallocveg_s(i,j)= ',nallocveg_s(i,j)
+   ! write(*,*)'nallocveg_r(i,j)= ',nallocveg_r(i,j)
+   nallocveg_l(i,j)= nallocveg_l(i,j) + nallocveg_s(i,j)*ngleafmas(i,j)/(ngleafmas(i,j)+nrootmass(i,j))
+   nallocveg_r(i,j)= nallocveg_r(i,j) + nallocveg_s(i,j)*nrootmass(i,j)/(ngleafmas(i,j)+nrootmass(i,j))
+   nallocveg_s(i,j)= 0.0
+   ! write(*,*)'2/2-----------------------------------j=',j
+   ! write(*,*)'c2nveg_s(i,j), c2n_smin(sort(j))= ',c2nveg_s(i,j), c2n_smin(sort(j))
+   ! write(*,*)'nallocveg_l(i,j)= ',nallocveg_l(i,j)
+   ! write(*,*)'nallocveg_s(i,j)= ',nallocveg_s(i,j)
+   ! write(*,*)'nallocveg_r(i,j)= ',nallocveg_r(i,j)
+endif
+
+if (c2nveg_r(i,j).le.c2n_rmin(sort(j)) .and. nallocveg_r(i,j).ne.0.0) then
+   ! write(*,*)'3-----------------------------------j=',j
+   nallocveg_l(i,j)= nallocveg_l(i,j) + nallocveg_r(i,j)*ngleafmas(i,j)/(ngleafmas(i,j)+nstemmass(i,j))
+   nallocveg_s(i,j)= nallocveg_s(i,j) + nallocveg_r(i,j)*nstemmass(i,j)/(ngleafmas(i,j)+nstemmass(i,j))
+   nallocveg_r(i,j)= 0.0
+endif
+
+!---------------end of the newly added part
+
+     endif !fcancmx
      !
 
 !--- 2) NO NITROGEN ALLOCATION TO LEAVES DURING LEAF FALL
@@ -303,8 +345,8 @@ do 140 j= 1,icc
         endif
 
         !for dcd trees
-        if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0) then! .and. &
-            !(pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+        if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
+            (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
            nstemns2t= nstemmass_ns(i,j)/nstemmass(i,j)
            nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
@@ -319,7 +361,7 @@ do 140 j= 1,icc
 
               if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
                                         nre_allocveg_sr2l(i,j)*ns_s2sr .le. nstemmass_ns(i,j) .and. &
-                                        nre_allocveg_sr2l(i,j)*ns_r2sr .le. nrootmass_ns(i,j))then
+                                        nre_allocveg_sr2l(i,j)*ns_r2sr .le. nrootmass_ns(i,j)) then
 
                  nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)*ns_s2sr
                  nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)*ns_r2sr
@@ -367,8 +409,6 @@ do 140 j= 1,icc
 
 150 continue
 140 continue
-
-
 !
 !--- 5 ) REDUCE NITROGEN ALLOCATION TO LEAVES AFTER SUMMER SOLSTICE FOR DCD COLD TREES (BDL AND NDL) AND C3 GRASSES
          !
@@ -404,16 +444,16 @@ do 160 j= 1,icc
           naroot(i,j) = nallocveg_r(i,j) + diff*ns_r2sr
           temp = 0.0
 
-          !uptade allocations to L, S, and R
-          nallocveg_l(i,j)= naleaf(i,j)
-          nallocveg_s(i,j)= nastem(i,j)
-          nallocveg_r(i,j)= naroot(i,j)
+          ! !uptade allocations to L, S, and R
+          ! nallocveg_l(i,j)= naleaf(i,j)
+          ! nallocveg_s(i,j)= nastem(i,j)
+          ! nallocveg_r(i,j)= naroot(i,j)
 
      endif
 
 170 continue
 160 continue
-
+!write(*,*)'in nallocate 4------------- nallocveg_s(1,4)= ',nallocveg_s(1,4)
 !
 !--- 6 ) NITROGEN FROM NON-STRUCTURAL L, S, AND R POOLS TO THEIR STRUCTURAL COUNTERPARTS
          !

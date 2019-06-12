@@ -3193,6 +3193,7 @@ contains
                     nepgat,      hetroresgat, autoresgat,   soilcrespgat,    &
                     rmgat,       rggat,       nbpgat,       litresgat,       &
                     socresgat,   gppgat,      dstcemlsgat,  litrfallgat,     &
+                    litrfallveggat,                                          &
                     humiftrsgat, veghghtgat,  rootdpthgat,  rmlgat,          &
                     rmsgat,      rmrgat,      tltrleafgat,  tltrstemgat,     &
                     tltrrootgat, leaflitrgat, roottempgat,  afrleafgat,      &
@@ -3277,6 +3278,7 @@ contains
                     neprow,      hetroresrow, autoresrow,   soilcresprow,    &
                     rmrow,       rgrow,       nbprow,       litresrow,       &
                     socresrow,   gpprow,      dstcemlsrow,  litrfallrow,     &
+                    litrfallvegrow,                                          &
                     humiftrsrow, veghghtrow,  rootdpthrow,  rmlrow,          &
                     rmsrow,      rmrrow,      tltrleafrow,  tltrstemrow,     &
                     tltrrootrow, leaflitrrow, roottemprow,  afrleafrow,      &
@@ -3747,7 +3749,7 @@ contains
                 &       rmrow,       rgrow,         nbprow,       litresrow,  &
                 &       socresrow,   gpprow,        dstcemlsrow,  litrfallrow,&
                 &       humiftrsrow, veghghtrow,    rootdpthrow,  rmlrow,     &
-                &       litresvegrow, humiftrsvegrow,                         &
+                &       litrfallvegrow, humiftrsvegrow,                       &
                 &       rmsrow,      rmrrow,        tltrleafrow,  tltrstemrow,&
                 &       tltrrootrow, leaflitrrow,   roottemprow,  afrleafrow, &
                 &       afrstemrow,  afrrootrow,    wtstatusrow,  ltstatusrow,&
@@ -3839,7 +3841,7 @@ contains
                 &       rmgat,       rggat,       nbpgat,       litresgat,     &
                 &       socresgat,   gppgat,      dstcemlsgat,  litrfallgat,   &
                 &       humiftrsgat, veghghtgat,  rootdpthgat,  rmlgat,        &
-                &       litresveggat, humiftrsveggat,                          &
+                &       litrfallveggat, humiftrsveggat,                          &
                 &       rmsgat,      rmrgat,      tltrleafgat,  tltrstemgat,   &
                 &       tltrrootgat, leaflitrgat, roottempgat,  afrleafgat,    &
                 &       afrstemgat,  afrrootgat,  wtstatusgat,  ltstatusgat,   &

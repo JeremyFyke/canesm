@@ -1425,6 +1425,7 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: nep_yr         !<
       real, allocatable, dimension(:,:,:) :: litres_yr      !<
       real, allocatable, dimension(:,:,:) :: soilcres_yr    !<
+      real, allocatable, dimension(:,:,:) :: litrfall_yr    !<
       real, allocatable, dimension(:,:,:) :: hetrores_yr    !<
       real, allocatable, dimension(:,:,:) :: nbp_yr         !<
       real, allocatable, dimension(:,:,:) :: emit_co2_yr    !<
@@ -1542,6 +1543,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: autores_yr_g     !<
     real, allocatable, dimension(:) :: litres_yr_g      !<
     real, allocatable, dimension(:) :: soilcres_yr_g    !<
+    real, allocatable, dimension(:) :: litrfall_yr_g    !<
     real, allocatable, dimension(:) :: vgbiomas_yr_g    !<
     real, allocatable, dimension(:) :: vgbiomasns_yr_g  !<
     real, allocatable, dimension(:) :: vgbiomass_yr_g   !<
@@ -1672,6 +1674,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: nep_yr_t        !<
       real, allocatable, dimension(:,:) :: litres_yr_t     !<
       real, allocatable, dimension(:,:) :: soilcres_yr_t   !<
+      real, allocatable, dimension(:,:) :: litrfall_yr_t   !<
       real, allocatable, dimension(:,:) :: hetrores_yr_t   !<
       real, allocatable, dimension(:,:) :: nbp_yr_t        !<
       real, allocatable, dimension(:,:) :: emit_co2_yr_t   !<
@@ -2887,6 +2890,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%burnfrac_yr (nlat,nmos,icc),&
          ctem_yr%smfuncveg_yr (nlat,nmos,icc),&
          ctem_yr%veghght_yr (nlat,nmos,icc),&
+         ctem_yr%litrfall_yr (nlat,nmos,icc),&
          ctem_yr%bnf_yr (nlat,nmos,iccp1),&
          ctem_yr%bnf_anthrop_yr (nlat,nmos,icc),&
          ctem_yr%bnf_natural_yr (nlat,nmos,iccp1),&
@@ -2975,6 +2979,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%ch4soills_yr_g (nlat),&
          ctem_grd_yr%veghght_yr_g (nlat),&
          ctem_grd_yr%peatdep_yr_g (nlat),&
+         ctem_grd_yr%litrfall_yr_g (nlat),&
          ctem_grd_yr%bnf_yr_g (nlat),&
          ctem_grd_yr%bnf_anthrop_yr_g (nlat),&
          ctem_grd_yr%bnf_natural_yr_g (nlat),&
@@ -3092,6 +3097,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%ch4soills_yr_t (nlat,nmos),&
          ctem_tile_yr%veghght_yr_t (nlat,nmos),&
          ctem_tile_yr%peatdep_yr_t (nlat,nmos),&
+         ctem_tile_yr%litrfall_yr_t (nlat,nmos),&
          ctem_tile_yr%bnf_yr_t (nlat,nmos),&
          ctem_tile_yr%bnf_anthrop_yr_t (nlat,nmos),&
          ctem_tile_yr%bnf_natural_yr_t (nlat,nmos),&
@@ -3936,6 +3942,7 @@ do i=1,nltest
     ctem_grd_yr%hetrores_yr_g(i)  =0.0
     ctem_grd_yr%autores_yr_g(i)   =0.0
     ctem_grd_yr%litres_yr_g(i)    =0.0
+    ctem_grd_yr%litrfall_yr_g(i)    =0.0
     ctem_grd_yr%soilcres_yr_g(i)  =0.0
     ctem_grd_yr%emit_co2_yr_g(i)  =0.0
     ctem_grd_yr%emit_co_yr_g(i)   =0.0
@@ -4055,6 +4062,7 @@ do i=1,nltest
         ctem_tile_yr%hetrores_yr_t(i,m)   =0.0
         ctem_tile_yr%autores_yr_t(i,m)    =0.0
         ctem_tile_yr%litres_yr_t(i,m)     =0.0
+        ctem_tile_yr%litrfall_yr_t(i,m)   =0.0
         ctem_tile_yr%soilcres_yr_t(i,m)   =0.0
         ctem_tile_yr%emit_co2_yr_t(i,m)   =0.0
         ctem_tile_yr%emit_co_yr_t(i,m)    =0.0
@@ -4174,6 +4182,7 @@ do i=1,nltest
             ctem_yr%hetrores_yr(i,m,j)   =0.0
             ctem_yr%autores_yr(i,m,j)    =0.0
             ctem_yr%litres_yr(i,m,j)     =0.0
+            ctem_yr%litrfall_yr(i,m,j)   =0.0
             ctem_yr%soilcres_yr(i,m,j)   =0.0
             ctem_yr%emit_co2_yr(i,m,j)   =0.0
             ctem_yr%emit_co_yr(i,m,j)    =0.0

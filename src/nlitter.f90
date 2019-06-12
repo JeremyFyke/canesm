@@ -27,11 +27,11 @@
 
 
 
-subroutine nlitter(il1,                il2,                sort,           fcancmx,        spinfast, &
-                   lfstatus,           deltat,             tltrleaf,       tltrstem,       tltrroot, &
-                   gl2bl_grass_cflux,  bl2ltr_grass_cflux, gleafmas,       gleafmas_s,     bleafmas, &
-                   stemmass,           rootmass,           ngleafmas,      ngleafmas_s,    nbleafmas,&
-                   nstemmass,          nstemmass_s,        nrootmass,      nrootmass_s,    c2nveg_l, &
+subroutine nlitter(il1,                il2,                sort,           fcancmx,        spinfast,  &
+                   lfstatus,           deltat,             tltrleaf,       tltrstem,       tltrroot,  &
+                   gl2bl_grass_cflux,  bl2ltr_grass_cflux, gleafmas,       bleafmas,       stemmass,  &
+                   rootmass,           ngleafmas,          nbleafmas,      nstemmass,      nrootmass, &
+                   c2nveg_l,                                                                          &
                    !--- input variables above this line
                    gl2bl_grass_nflux,  nlitrveg_l,         nlitrveg_s,     nlitrveg_r)
                    !--- output variables above this line
@@ -60,17 +60,13 @@ integer,dimension(icc)      :: sort               !<index for correspondence bet
 real                        :: deltat             !<CTEM timestep in days
 real,dimension(ilg,icc)     :: fcancmx            !<max. fractional coverage of ctem's 9 pfts
 real,dimension(ilg,icc)     :: ngleafmas          !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: ngleafmas_s        !<structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nbleafmas          !<brown leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nstemmass          !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass_s        !<structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nrootmass          !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass_s        !<structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: tltrleaf           !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
 real,dimension(ilg,icc)     :: tltrstem           !<total carbon stem litter fall rate (u-mol co2/m2.sec)
 real,dimension(ilg,icc)     :: tltrroot           !<total carbon root litter fall rate (u-mol co2/m2.sec)
 real,dimension(ilg,icc)     :: gleafmas           !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)     :: gleafmas_s         !<structural green leaf carbon mass for individual PFTs (\f$kg c/m^2\f$)
 real,dimension(ilg,icc)     :: bleafmas           !<brown leaf carbon mass for individual PFTs (\f$kg c/m^2\f$)
 real,dimension(ilg,icc)     :: stemmass           !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
 real,dimension(ilg,icc)     :: rootmass           !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
@@ -109,9 +105,9 @@ rootltr_fr = 0.0
 
 do 100 i = il1, il2
    do 110 j = 1, icc
-      nlitrveg_l(i,j) = 0.0
-      nlitrveg_s(i,j) = 0.0
-      nlitrveg_r(i,j) = 0.0
+      nlitrveg_l(i,j)   = 0.0
+      nlitrveg_s(i,j)   = 0.0
+      nlitrveg_r(i,j)   = 0.0
       ngleafmas_in(i,j) = 0.0
       nstemmass_in(i,j) = 0.0
       nrootmass_in(i,j) = 0.0
@@ -152,6 +148,7 @@ do 120 j= 1,icc
 
      elseif(pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !trees and crops
 
+        ! resorption of N for BdlDCoTr, BdlDDrTr, NdlDcTr PFTs during leaf fall
         if (lfstatus(i,j).eq.3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
             nlitrveg_l(i,j) = (1.0-nresorp_coeff(sort(j)))*gleafltr_fr*ngleafmas(i,j) !gleafmas N falling as litter (g N/m^2 day)
@@ -163,19 +160,24 @@ do 120 j= 1,icc
         endif
 
      endif
+     gleafltr_fr = 0.0
 
      ! stem litter
-     ! CHECK if fraction of litter should be based on structural stem and root
      if (stemmass(i,j).ne.0.0) then
         stemltr_fr = min((deltat/963.62)*tltrstem(i,j)/stemmass(i,j),1.0)
      endif
-     nlitrveg_s(i,j) = stemltr_fr*nstemmass_s(i,j) !stemmass N falling as litter
+     nlitrveg_s(i,j)= stemltr_fr*nstemmass(i,j) !stem N mass falling as litter
+     stemltr_fr = 0.0
 
      ! root litter
      if (rootmass(i,j).ne.0.0) then
         rootltr_fr = min((deltat/963.62)*tltrroot(i,j)/rootmass(i,j),1.0)
      endif
-     nlitrveg_r(i,j) = rootltr_fr*nrootmass_s(i,j) !gleafmas N falling as litter
+     nlitrveg_r(i,j)= rootltr_fr*nrootmass(i,j) !root N mass falling as litter
+     ! if (j.eq.3) then
+     ! write(*,*)'in nlitter: tltrrooot(i,j), rootltr_fr= ',(deltat/963.62)*tltrroot(i,j),rootltr_fr
+     ! endif
+     rootltr_fr = 0.0
 
 130 continue
 120 continue

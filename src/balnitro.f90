@@ -390,10 +390,11 @@ do 180 j = 1, icc
 
           diff1 = abs(nstemmass_ns(i,j)- (  pnstemmass_ns(i,j)  &
                                           + nntchveg_s(i,j)     &
-                                          - nstemns2sveg(i,j)))
+                                          - nstemns2sveg(i,j)   &
+                                          - nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))))
           diff2 = abs(nstemmass_s(i,j) - (  pnstemmass_s(i,j)   &
                                           + nstemns2sveg(i,j)   &
-                                          - nlitrveg_s(i,j)))
+                                          - nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))))
           diff3 = abs(nstemmass(i,j)   - (  pnstemmass(i,j)     &
                                           + nntchveg_s(i,j)     &
                                           - nlitrveg_s(i,j)))
@@ -403,6 +404,7 @@ do 180 j = 1, icc
              write(*,*)'nstemmass_ns (',i,',',j,')= ',nstemmass_ns(i,j)
              write(*,*)'pnstemmass_ns(',i,',',j,')= ',pnstemmass_ns(i,j)
              write(*,*)'nntchveg_s   (',i,',',j,')= ',nntchveg_s(i,j)
+             write(*,*)'nlitrveg_s_ns(',i,',',j,')= ',nlitrveg_s(i,j)
              write(*,*)''
              write(*,*)'imbalance in nstemmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''
@@ -412,7 +414,7 @@ do 180 j = 1, icc
              write(*,*)'nstemmass_s (',i,',',j,')= ',nstemmass_s(i,j)
              write(*,*)'pnstemmass_s(',i,',',j,')= ',pnstemmass_s(i,j)
              write(*,*)'nstemns2sveg(',i,',',j,')= ',nstemns2sveg(i,j)
-             write(*,*)'nlitrveg_s  (',i,',',j,')= ',nlitrveg_s(i,j)
+             write(*,*)'nlitrveg_s_s(',i,',',j,')= ',nlitrveg_s(i,j)
              write(*,*)''
              write(*,*)'imbalance in nstemmass_s pool at (i)=',i,'pft=',j
              write(*,*)''
@@ -447,26 +449,29 @@ do 200 j = 1, icc
               (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0) then
               diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j)                                  &
                                               + nntchveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j)) &
-                                              - nrootns2sveg(i,j)))
+                                              - nrootns2sveg(i,j)                                   &
+                                              - nlitrveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j))))
               diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)                                   &
                                               + nntchveg_r(i,j) *(nrootmass_s(i,j)/nrootmass(i,j))  &
                                               + nrootns2sveg(i,j)                                   &
-                                              - nlitrveg_r(i,j)))
+                                              - nlitrveg_r(i,j) *(nrootmass_s(i,j)/nrootmass(i,j))))
           elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
               !nrootns2sveg(i,j)= nntchveg_r(i,j)
               diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
                                               + nntchveg_r(i,j)    &
-                                              - nrootns2sveg(i,j)))
+                                              - nrootns2sveg(i,j)  &
+                                              - nlitrveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j))))
               diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
                                               + nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j)))
+                                              - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))))
           else
               diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
                                               + nntchveg_r(i,j)    &
-                                              - nrootns2sveg(i,j)))
+                                              - nrootns2sveg(i,j)  &
+                                              - nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))))
               diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
                                               + nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j)))
+                                              - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))))
           endif
 
           diff3 = abs(nrootmass(i,j)   - (  pnrootmass(i,j)    &
@@ -479,6 +484,7 @@ do 200 j = 1, icc
              write(*,*)'pnrootmass_ns(',i,',',j,')= ',pnrootmass_ns(i,j)
              write(*,*)'nrootns2sveg (',i,',',j,')= ',nrootns2sveg(i,j)
              write(*,*)'nntchveg_r   (',i,',',j,')= ',nntchveg_r(i,j)
+             write(*,*)'nlitrveg_r   (',i,',',j,')= ',nlitrveg_r(i,j)
              write(*,*)''
              write(*,*)'imbalance in nrootmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''

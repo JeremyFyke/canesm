@@ -27,6 +27,7 @@
      h      nepgat,      hetroresgat, autoresgat,   soilrespgat,
      i      rmgat,       rggat,       nbpgat,       litresgat,
      j      socresgat,   gppgat,      dstcemlsgat,  litrfallgat,
+     +      litrfallveggat,
      k      humiftrsgat, veghghtgat,  rootdpthgat,  rmlgat,
      l      rmsgat,      rmrgat,      tltrleafgat,  tltrstemgat,
      m      tltrrootgat, leaflitrgat, roottempgat,  afrleafgat,
@@ -114,6 +115,7 @@ c
      c      neprow,      hetroresrow, autoresrow,   soilresprow,
      d      rmrow,       rgrow,       nbprow,       litresrow,
      e      socresrow,   gpprow,      dstcemlsrow,  litrfallrow,
+     +      litrfallvegrow,
      f      humiftrsrow, veghghtrow,  rootdpthrow,  rmlrow,
      g      rmsrow,      rmrrow,      tltrleafrow,  tltrstemrow,
      h      tltrrootrow, leaflitrrow, roottemprow,  afrleafrow,
@@ -259,6 +261,7 @@ c
      3      nbpgat(ilg),                litresgat(ilg),
      4      socresgat(ilg),             gppgat(ilg),
      5      dstcemlsgat(ilg),           litrfallgat(ilg),
+     +      litrfallveggat(ilg,icc),
      6      humiftrsgat(ilg),           veghghtgat(ilg,icc),
      7      rootdpthgat(ilg,icc),       rmlgat(ilg),
      8      rmsgat(ilg),                rmrgat(ilg),
@@ -359,6 +362,7 @@ c
      3      nbprow(nlat,nmos),             litresrow(nlat,nmos),
      4      socresrow(nlat,nmos),          gpprow(nlat,nmos),
      5      dstcemlsrow(nlat,nmos),        litrfallrow(nlat,nmos),
+     +      litrfallvegrow(nlat,nmos,icc),
      6      humiftrsrow(nlat,nmos),        veghghtrow(nlat,nmos,icc),
      7      rootdpthrow(nlat,nmos,icc),    rmlrow(nlat,nmos),
      8      rmsrow(nlat,nmos),             rmrrow(nlat,nmos),
@@ -743,6 +747,7 @@ c
           vgbiomasns_veggat(k,l)= vgbiomasns_vegrow(ilmos(k),jlmos(k),l)
           vgbiomass_veggat(k,l) = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
           pftexistgat(k,l)      = pftexistrow(ilmos(k),jlmos(k),l)
+          litrfallveggat(k,l)   = litrfallvegrow(ilmos(k),jlmos(k),l)
 
           ngleafmasgat(k,l)       = ngleafmasrow(ilmos(k),jlmos(k),l)
           ngleafmasgat_ns(k,l)    = ngleafmasnsrow(ilmos(k),jlmos(k),l)

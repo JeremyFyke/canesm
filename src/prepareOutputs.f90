@@ -2784,7 +2784,7 @@ contains
                        endif
                        nlitrmass_t(i,m)    = nlitrmass_t(i,m)     + nlitrmassrow(i,m,j)   *fcancmxrow(i,m,j)
                        soilnmas_t(i,m)     = soilnmas_t(i,m)      + soilnmasrow(i,m,j)    *fcancmxrow(i,m,j)
-                    endif
+                    endif !for Ncycle_on
 
                     do k=1,ignd
                        rmatctem_t(i,m,k)= rmatctem_t(i,m,k)+rmatctemrow(i,m,j,k)*fcancmxrow(i,m,j)
@@ -2792,78 +2792,82 @@ contains
 
                 enddo !icc
 
-                bnf_t(i,m)         = bnfrow(i,m)
-                bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
-                bnf_natural_t(i,m) = bnf_naturalrow(i,m)
-                nitrif_t(i,m)      = nitrifrow(i,m)
-                no_nit_t(i,m)      = no_nitrow(i,m)
-                no_denit_t(i,m)    = no_denitrow(i,m)
-                no_nitdenit_t(i,m) = no_nitdenitrow(i,m)
-                n2o_nit_t(i,m)     = n2o_nitrow(i,m)
-                n2o_denit_t(i,m)   = n2o_denitrow(i,m)
-                n2o_nitdenit_t(i,m)= n2o_nitdenitrow(i,m)
-                n2_denit_t(i,m)    = n2_denitrow(i,m)
-                nvol_t(i,m)        = nvolrow(i,m)
-                nleach_t(i,m)      = nleachrow(i,m)
-                ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
-                nuptake_p_nh4_t(i,m)      = nuptake_p_nh4row(i,m)
-                nuptake_p_no3_t(i,m)      = nuptake_p_no3row(i,m)
-                nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
-                nuptake_a_actl_no3_t(i,m) = nuptake_a_actl_no3row(i,m)
-                nalloc_l_t(i,m)     = nalloc_lrow(i,m)
-                nalloc_s_t(i,m)     = nalloc_srow(i,m)
-                nalloc_r_t(i,m)     = nalloc_rrow(i,m)
-                nresorped_s_t(i,m)  = nresorped_srow(i,m)
-                nresorped_r_t(i,m)  = nresorped_rrow(i,m)
-                nre_alloc_s2l_t(i,m)= nre_alloc_s2lrow(i,m)
-                nre_alloc_r2l_t(i,m)= nre_alloc_r2lrow(i,m)
-                nleafns2s_t(i,m)    = nleafns2srow(i,m)
-                nstemns2s_t(i,m)    = nstemns2srow(i,m)
-                nrootns2s_t(i,m)    = nrootns2srow(i,m)
-                nlitr_l_t(i,m)      = nlitr_lrow(i,m)
-                nlitr_s_t(i,m)      = nlitr_srow(i,m)
-                nlitr_r_t(i,m)      = nlitr_rrow(i,m)
-                gl2bl_grass_nflux_t(i,m) = gl2bl_grass_nflux_gavgrow(i,m)
-                nhumtrs_t(i,m)      = nhumtrsrow(i,m)
-                nmineral_litr_t(i,m)= nmineral_litrrow(i,m)
-                nmineral_humus_t(i,m)=nmineral_humusrow(i,m)
-                nimmobil_nh4_t(i,m) = nimmobil_nh4row(i,m)
-                nimmobil_no3_t(i,m) = nimmobil_no3row(i,m)
+                if (Ncycle_on) then
+                  bnf_t(i,m)         = bnfrow(i,m)
+                  bnf_anthrop_t(i,m) = bnf_anthroprow(i,m)
+                  bnf_natural_t(i,m) = bnf_naturalrow(i,m)
+                  nitrif_t(i,m)      = nitrifrow(i,m)
+                  no_nit_t(i,m)      = no_nitrow(i,m)
+                  no_denit_t(i,m)    = no_denitrow(i,m)
+                  no_nitdenit_t(i,m) = no_nitdenitrow(i,m)
+                  n2o_nit_t(i,m)     = n2o_nitrow(i,m)
+                  n2o_denit_t(i,m)   = n2o_denitrow(i,m)
+                  n2o_nitdenit_t(i,m)= n2o_nitdenitrow(i,m)
+                  n2_denit_t(i,m)    = n2_denitrow(i,m)
+                  nvol_t(i,m)        = nvolrow(i,m)
+                  nleach_t(i,m)      = nleachrow(i,m)
+                  ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
+                  nuptake_p_nh4_t(i,m)      = nuptake_p_nh4row(i,m)
+                  nuptake_p_no3_t(i,m)      = nuptake_p_no3row(i,m)
+                  nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
+                  nuptake_a_actl_no3_t(i,m) = nuptake_a_actl_no3row(i,m)
+                  nalloc_l_t(i,m)     = nalloc_lrow(i,m)
+                  nalloc_s_t(i,m)     = nalloc_srow(i,m)
+                  nalloc_r_t(i,m)     = nalloc_rrow(i,m)
+                  nresorped_s_t(i,m)  = nresorped_srow(i,m)
+                  nresorped_r_t(i,m)  = nresorped_rrow(i,m)
+                  nre_alloc_s2l_t(i,m)= nre_alloc_s2lrow(i,m)
+                  nre_alloc_r2l_t(i,m)= nre_alloc_r2lrow(i,m)
+                  nleafns2s_t(i,m)    = nleafns2srow(i,m)
+                  nstemns2s_t(i,m)    = nstemns2srow(i,m)
+                  nrootns2s_t(i,m)    = nrootns2srow(i,m)
+                  nlitr_l_t(i,m)      = nlitr_lrow(i,m)
+                  nlitr_s_t(i,m)      = nlitr_srow(i,m)
+                  nlitr_r_t(i,m)      = nlitr_rrow(i,m)
+                  gl2bl_grass_nflux_t(i,m) = gl2bl_grass_nflux_gavgrow(i,m)
+                  nhumtrs_t(i,m)      = nhumtrsrow(i,m)
+                  nmineral_litr_t(i,m)= nmineral_litrrow(i,m)
+                  nmineral_humus_t(i,m)=nmineral_humusrow(i,m)
+                  nimmobil_nh4_t(i,m) = nimmobil_nh4row(i,m)
+                  nimmobil_no3_t(i,m) = nimmobil_no3row(i,m)
+                endif !for Ncycle_on
 
                 !>Do the bare ground also:
                 litrmass_t(i,m)     = litrmass_t(i,m)    + litrmassrow(i,m,iccp1) *barefrac
                 soilcmas_t(i,m)     = soilcmas_t(i,m)    + soilcmasrow(i,m,iccp1) *barefrac
-                nh4_mass_t(i,m)     = nh4_mass_t(i,m)    + nh4_massrow(i,m,iccp1) *barefrac
-                no3_mass_t(i,m)     = no3_mass_t(i,m)    + no3_massrow(i,m,iccp1) *barefrac
-                nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)*barefrac
-                soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1) *barefrac
-                bnf_t(i,m)          = bnf_t(i,m)         + bnfvegrow(i,m,iccp1)   *barefrac
-                nitrif_t(i,m)       = nitrif_t(i,m)      + nitrifvegrow(i,m,iccp1)*barefrac
-                no_nit_t(i,m)       = no_nit_t(i,m)      + no_nitvegrow(i,m,iccp1)*barefrac
-                no_denit_t(i,m)     = no_denit_t(i,m)    + no_denitvegrow(i,m,iccp1)    *barefrac
-                no_nitdenit_t(i,m)  = no_nitdenit_t(i,m) + no_nitdenitvegrow(i,m,iccp1) *barefrac
-                n2o_nit_t(i,m)      = n2o_nit_t(i,m)     + n2o_nitvegrow(i,m,iccp1)     *barefrac
-                n2o_denit_t(i,m)    = n2o_denit_t(i,m)   + n2o_denitvegrow(i,m,iccp1)   *barefrac
-		            n2o_nitdenit_t(i,m) = n2o_nitdenit_t(i,m)+ n2o_nitdenitvegrow(i,m,iccp1)*barefrac
-                n2_denit_t(i,m)     = n2_denit_t(i,m)    + n2_denitvegrow(i,m,iccp1)    *barefrac
-                nvol_t(i,m)         = nvol_t(i,m)        + nvolvegrow(i,m,iccp1)        *barefrac
-                nleach_t(i,m)       = nleach_t(i,m)      + nleachvegrow(i,m,iccp1)      *barefrac
-                appl_fert_t(i,m)    = appl_fert_t(i,m)   + appl_fertrow(i,m,iccp1)      *barefrac
-                ndep_amm_t(i,m)     = ndep_amm_t(i,m)    + ndep_ammrow(i,m,iccp1)       *barefrac
-                ndep_nit_t(i,m)     = ndep_nit_t(i,m)    + ndep_nitrow(i,m,iccp1)       *barefrac
-                if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
-                  c2n_litr_t(i,m)   = c2n_litr_t(i,m)    + c2nveg_litrrow(i,m,iccp1)    *barefrac
-                endif
-                if (c2nveg_humusrow(i,m,iccp1) .lt. 1000.) then
-                  c2n_humus_t(i,m)  = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
-                endif
-                nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
-                nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)      *barefrac
-                soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1)       *barefrac
-                nmineral_litr_t(i,m) = nmineral_litr_t(i,m) + nmineralveg_litrrow(i,m,iccp1) *barefrac
-                nmineral_humus_t(i,m)= nmineral_humus_t(i,m)+ nmineralveg_humusrow(i,m,iccp1)*barefrac
-                nimmobil_nh4_t(i,m)  = nimmobil_nh4_t(i,m)  + nimmobilveg_nh4row(i,m,iccp1)  *barefrac
-                nimmobil_no3_t(i,m)  = nimmobil_no3_t(i,m)  + nimmobilveg_no3row(i,m,iccp1)  *barefrac
+                if (Ncycle_on) then
+                  nh4_mass_t(i,m)     = nh4_mass_t(i,m)    + nh4_massrow(i,m,iccp1) *barefrac
+                  no3_mass_t(i,m)     = no3_mass_t(i,m)    + no3_massrow(i,m,iccp1) *barefrac
+                  nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)*barefrac
+                  soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1) *barefrac
+                  bnf_t(i,m)          = bnf_t(i,m)         + bnfvegrow(i,m,iccp1)   *barefrac
+                  nitrif_t(i,m)       = nitrif_t(i,m)      + nitrifvegrow(i,m,iccp1)*barefrac
+                  no_nit_t(i,m)       = no_nit_t(i,m)      + no_nitvegrow(i,m,iccp1)*barefrac
+                  no_denit_t(i,m)     = no_denit_t(i,m)    + no_denitvegrow(i,m,iccp1)    *barefrac
+                  no_nitdenit_t(i,m)  = no_nitdenit_t(i,m) + no_nitdenitvegrow(i,m,iccp1) *barefrac
+                  n2o_nit_t(i,m)      = n2o_nit_t(i,m)     + n2o_nitvegrow(i,m,iccp1)     *barefrac
+                  n2o_denit_t(i,m)    = n2o_denit_t(i,m)   + n2o_denitvegrow(i,m,iccp1)   *barefrac
+		              n2o_nitdenit_t(i,m) = n2o_nitdenit_t(i,m)+ n2o_nitdenitvegrow(i,m,iccp1)*barefrac
+                  n2_denit_t(i,m)     = n2_denit_t(i,m)    + n2_denitvegrow(i,m,iccp1)    *barefrac
+                  nvol_t(i,m)         = nvol_t(i,m)        + nvolvegrow(i,m,iccp1)        *barefrac
+                  nleach_t(i,m)       = nleach_t(i,m)      + nleachvegrow(i,m,iccp1)      *barefrac
+                  appl_fert_t(i,m)    = appl_fert_t(i,m)   + appl_fertrow(i,m,iccp1)      *barefrac
+                  ndep_amm_t(i,m)     = ndep_amm_t(i,m)    + ndep_ammrow(i,m,iccp1)       *barefrac
+                  ndep_nit_t(i,m)     = ndep_nit_t(i,m)    + ndep_nitrow(i,m,iccp1)       *barefrac
+                  if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
+                     c2n_litr_t(i,m)  = c2n_litr_t(i,m)    + c2nveg_litrrow(i,m,iccp1)    *barefrac
+                  endif
+                  if (c2nveg_humusrow(i,m,iccp1) .lt. 1000.) then
+                     c2n_humus_t(i,m) = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
+                  endif
+                  nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
+                  nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)      *barefrac
+                  soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1)       *barefrac
+                  nmineral_litr_t(i,m)= nmineral_litr_t(i,m)+ nmineralveg_litrrow(i,m,iccp1) *barefrac
+                  nmineral_humus_t(i,m)= nmineral_humus_t(i,m)+ nmineralveg_humusrow(i,m,iccp1)*barefrac
+                  nimmobil_nh4_t(i,m) = nimmobil_nh4_t(i,m)+ nimmobilveg_nh4row(i,m,iccp1)  *barefrac
+                  nimmobil_no3_t(i,m) = nimmobil_no3_t(i,m)+ nimmobilveg_no3row(i,m,iccp1)  *barefrac
+                endif !for Ncycle_on
 
                 !>Calculation of grid averaged variables
 
@@ -2991,7 +2995,7 @@ contains
                     nimmobil_nh4_g(i)  = nimmobil_nh4_g(i)  + nimmobil_nh4_t(i,m)  *FAREROT(i,m)
                     nimmobil_no3_g(i)  = nimmobil_no3_g(i)  + nimmobil_no3_t(i,m)  *FAREROT(i,m)
 
-                endif
+                endif !for Ncycle_on
 
                 do k=1,ignd
                     rmatctem_g(i,k)=rmatctem_g(i,k)+rmatctem_t(i,m,k)*FAREROT(i,m)
@@ -5367,6 +5371,7 @@ contains
         real, pointer, dimension(:,:,:) :: nep_yr
         real, pointer, dimension(:,:,:) :: litres_yr
         real, pointer, dimension(:,:,:) :: soilcres_yr
+        real, pointer, dimension(:,:,:) :: litrfall_yr
         real, pointer, dimension(:,:,:) :: hetrores_yr
         real, pointer, dimension(:,:,:) :: nbp_yr
         real, pointer, dimension(:,:,:) :: emit_co2_yr
@@ -5475,6 +5480,7 @@ contains
         real, pointer, dimension(:,:) :: nep_yr_t
         real, pointer, dimension(:,:) :: litres_yr_t
         real, pointer, dimension(:,:) :: soilcres_yr_t
+        real, pointer, dimension(:,:) :: litrfall_yr_t
         real, pointer, dimension(:,:) :: hetrores_yr_t
         real, pointer, dimension(:,:) :: nbp_yr_t
         real, pointer, dimension(:,:) :: emit_co2_yr_t
@@ -5560,6 +5566,8 @@ contains
         real, pointer, dimension(:,:,:) :: autoresvegrow
         real, pointer, dimension(:,:,:) :: litresvegrow
         real, pointer, dimension(:,:,:) :: soilcresvegrow
+        real, pointer, dimension(:,:,:) :: litrfallvegrow
+        real, pointer, dimension(:,:)   :: litrfallrow
         real, pointer, dimension(:,:,:) :: rmlvegaccrow
         real, pointer, dimension(:,:,:) :: rmsvegrow
         real, pointer, dimension(:,:,:) :: rmrvegrow
@@ -5749,6 +5757,7 @@ contains
         real, pointer, dimension(:) :: autores_yr_g
         real, pointer, dimension(:) :: litres_yr_g
         real, pointer, dimension(:) :: soilcres_yr_g
+        real, pointer, dimension(:) :: litrfall_yr_g
         real, pointer, dimension(:) :: vgbiomas_yr_g
         real, pointer, dimension(:) :: vgbiomasns_yr_g
         real, pointer, dimension(:) :: vgbiomass_yr_g
@@ -5889,6 +5898,7 @@ contains
         nep_yr              =>ctem_yr%nep_yr
         litres_yr           =>ctem_yr%litres_yr
         soilcres_yr         =>ctem_yr%soilcres_yr
+        litrfall_yr         =>ctem_yr%litrfall_yr
         hetrores_yr         =>ctem_yr%hetrores_yr
         nbp_yr              =>ctem_yr%nbp_yr
         emit_co2_yr         =>ctem_yr%emit_co2_yr
@@ -5997,6 +6007,7 @@ contains
         nep_yr_t            =>ctem_tile_yr%nep_yr_t
         litres_yr_t         =>ctem_tile_yr%litres_yr_t
         soilcres_yr_t       =>ctem_tile_yr%soilcres_yr_t
+        litrfall_yr_t       =>ctem_tile_yr%litrfall_yr_t
         hetrores_yr_t       =>ctem_tile_yr%hetrores_yr_t
         nbp_yr_t            =>ctem_tile_yr%nbp_yr_t
         emit_co2_yr_t       =>ctem_tile_yr%emit_co2_yr_t
@@ -6081,6 +6092,7 @@ contains
         autoresvegrow     => vrot%autoresveg
         litresvegrow      => vrot%litresveg
         soilcresvegrow    => vrot%soilcresveg
+        litrfallvegrow    => vrot%litrfallveg
         rmlvegaccrow      => vrot%rmlvegacc
         rmsvegrow         => vrot%rmsveg
         rmrvegrow         => vrot%rmrveg
@@ -6271,6 +6283,7 @@ contains
         autores_yr_g        =>ctem_grd_yr%autores_yr_g
         litres_yr_g         =>ctem_grd_yr%litres_yr_g
         soilcres_yr_g       =>ctem_grd_yr%soilcres_yr_g
+        litrfall_yr_g       =>ctem_grd_yr%litrfall_yr_g
         vgbiomas_yr_g       =>ctem_grd_yr%vgbiomas_yr_g
         vgbiomasns_yr_g     =>ctem_grd_yr%vgbiomasns_yr_g
         vgbiomass_yr_g      =>ctem_grd_yr%vgbiomass_yr_g
@@ -6386,6 +6399,7 @@ contains
                 autores_yr(i,m,j)  = autores_yr(i,m,j)  + autoresvegrow(i,m,j)
                 litres_yr(i,m,j)   = litres_yr(i,m,j)   + litresvegrow(i,m,j)
                 soilcres_yr(i,m,j) = soilcres_yr(i,m,j) + soilcresvegrow(i,m,j)
+                litrfall_yr(i,m,j) = litrfall_yr(i,m,j) + litrfallvegrow(i,m,j)
                 burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
 
                 appl_fert_yr(i,m,j)    = appl_fert_yr(i,m,j)    + appl_fertrow(i,m,j)
@@ -6656,6 +6670,7 @@ contains
                     autores_yr_t(i,m)   = autores_yr_t(i,m)   + autores_yr(i,m,j)*fcancmxrow(i,m,j)
                     litres_yr_t(i,m)    = litres_yr_t(i,m)    + litres_yr(i,m,j)*fcancmxrow(i,m,j)
                     soilcres_yr_t(i,m)  = soilcres_yr_t(i,m)  + soilcres_yr(i,m,j)*fcancmxrow(i,m,j)
+                    litrfall_yr_t(i,m)  = litrfall_yr_t(i,m)  + litrfall_yr(i,m,j)*fcancmxrow(i,m,j)
                     burnfrac_yr_t(i,m)  = burnfrac_yr_t(i,m)  + burnfrac_yr(i,m,j)*fcancmxrow(i,m,j)
                     veghght_yr_t(i,m)   = veghght_yr_t(i,m)   + veghght_yr(i,m,j)*fcancmxrow(i,m,j)
                     barefrac            = barefrac - fcancmxrow(i,m,j)
@@ -6746,6 +6761,7 @@ contains
                 autores_yr_g(i)   = autores_yr_g(i)    + autores_yr_t(i,m)*FAREROT(i,m)
                 litres_yr_g(i)    = litres_yr_g(i)     + litres_yr_t(i,m)*FAREROT(i,m)
                 soilcres_yr_g(i)  = soilcres_yr_g(i)   + soilcres_yr_t(i,m)*FAREROT(i,m)
+                litrfall_yr_g(i)  = litrfall_yr_g(i)   + litrfall_yr_t(i,m)*FAREROT(i,m)
                 burnfrac_yr_g(i)  = burnfrac_yr_g(i)   + burnfrac_yr_t(i,m)*FAREROT(i,m)
                 smfuncveg_yr_g(i) = smfuncveg_yr_g(i)  + smfuncveg_yr_t(i,m)*FAREROT(i,m)
                 bterm_yr_g(i)     = bterm_yr_g(i)      + bterm_yr_t(i,m)*FAREROT(i,m)
@@ -6857,6 +6873,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr_g' ,timeStamp,'ra',[autores_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_g'  ,timeStamp,'rhLitter',[litres_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_g',timeStamp,'rhSoil',[soilcres_yr_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_yr_g',timeStamp,'fVegLitter',[litrfall_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr_g' ,timeStamp,'vegHeight',[veghght_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_yr_g' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_yr_g' ,timeStamp,'wetlandFrac',[wetfdyn_yr_g(i)])
@@ -7004,6 +7021,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr' ,timeStamp,'ra',[autores_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr'  ,timeStamp,'rhLitter',[litres_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[soilcres_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_yr',timeStamp,'fVegLitter',[litrfall_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
 
                     if (Ncycle_on) then
@@ -7111,6 +7129,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr_t' ,timeStamp,'ra',[autores_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_t'  ,timeStamp,'rhLitter',[litres_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_t',timeStamp,'rhSoil',[soilcres_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_yr_t',timeStamp,'fVegLitter',[litrfall_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr_t' ,timeStamp,'vegHeight',[veghght_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_yr_t' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_yr_t' ,timeStamp,'wetlandFrac',[wetfdyn_yr_t(i,:)])

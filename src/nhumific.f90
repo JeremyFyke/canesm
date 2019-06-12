@@ -8,8 +8,8 @@
 
 
 
-subroutine nhumific(il1,        il2,       sort,     fcancmx,   spinfast, &
-                    humtrsvg,   litrmass,  soilcmas, nlitrmass, soilnmas, &
+subroutine nhumific(il1,      il2,       sort,     fcancmx,  spinfast,    &
+                    deltat,   humtrsvg,  nlitrmass,soilnmas, c2nveg_litr, &
                    !--- input variables above this line
                     nhumtrsveg)
                    !--- output variables above this line
@@ -33,12 +33,12 @@ integer                     :: il2         !<il2=ilg (no. of grid cells in latit
 integer                     :: iday        !<day of year
 integer,intent(in)          :: spinfast    !<spinup factor for soil carbon & nitrogen pools
 integer,dimension(icc)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+real,intent(in)             :: deltat      !<CTEM timestep in days
 real,dimension(ilg,icc)     :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
 real,intent(in), dimension(ilg,iccp1) :: humtrsvg       !<c humification rate individual PFTs + bare (\f$kg c/m^2\f$)
-real,intent(in), dimension(ilg,iccp1) :: litrmass       !<litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
-real,intent(in), dimension(ilg,iccp1) :: soilcmas       !<soil carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
 real,intent(in), dimension(ilg,iccp1) :: nlitrmass      !<litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,intent(in), dimension(ilg,iccp1) :: soilnmas       !<soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,intent(in), dimension(ilg,iccp1) :: c2nveg_litr    !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
 
 !----- outputs
 
@@ -66,18 +66,24 @@ do 100 i = il1, il2
 100 continue
 
 !N humification is simply calculated based on its counterpart in carbon cycle.
-do 120 j= 1,iccp1
+do 120 j= 1,icc
    do 130 i = il1, il2
 
-      if (litrmass(i,j).ne.0.0) then
-
-         nhumtrsveg(i,j) = (humtrsvg(i,j)/litrmass(i,j)) * nlitrmass(i,j)
+      if (nlitrmass(i,j).ne.0.0 .and. fcancmx(i,j).gt.0.0 .and. c2nveg_litr(i,j).ne.0.0) then
+         nhumtrsveg(i,j) = humtrsvg(i,j)*(deltat/963.62)*1000./c2nveg_litr(i,j)
          nhumtrsveg(i,j) = min(nhumtrsveg(i,j) , nlitrmass(i,j))
-
       endif
 
 130 continue
 120 continue
+
+!do the bare ground, too
+do 135 i = il1, il2
+   if (nlitrmass(i,iccp1).ne.0.0 .and. c2nveg_litr(i,iccp1).ne.0.0) then
+      nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)/c2nveg_litr(i,iccp1)
+      nhumtrsveg(i,iccp1) = min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1))
+   endif
+135 continue
 
 !--- Check mass conservation without actually updating the pools
 

@@ -2175,6 +2175,7 @@ call disturb (stemmass,   stemmass_ns,   stemmass_s,   &
          tltrleaf(i,j)= tltrleaf(i,j)*(963.62/deltat)
          tltrstem(i,j)= tltrstem(i,j)*(963.62/deltat)
          tltrroot(i,j)= tltrroot(i,j)*(963.62/deltat)
+
 1060    continue
 1050  continue
 !>
@@ -2335,9 +2336,8 @@ if (Ncycle_on) then
 
 endif
 
-
-! write(*,*)'--------------------------------'
-! write(*,*)'END of CTEM nmineralveg_litr = ',(nmineralveg_litr(1,j),j=1,iccp1)
+ ! write(*,*)'--------------------------------iday= ',iday
+ ! write(*,*)'END of CTEM c2nveg_litr = ',(c2nveg_litr(1,j),j=1,iccp1)
 
 !if (iday.eq.365) then
 ! write(*,*)'in ctem, after n_processes:', iyear, ndeposit(:)
