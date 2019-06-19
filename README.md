@@ -39,7 +39,8 @@ CanESM is distributed under the [Open Government License - Canada version 2.0](h
 This code is made available on an as-is basis. lt has been tested only on the computing facilities
 within Environment and Climate Change Canada (ECCC). There is no guarantee that it will run on
 other platforms or if it does, that it will run correctly. No support of any kind will be made available
-to help users to run the model on their own system. README documents linked below describe the development process.
+to help users to run the model on their own system. README documents linked below describe the development 
+process  used on ECCC machines.
 
 ## Running and modifying CanESM from Version Control (ECCC machines only!)
 
@@ -49,6 +50,4 @@ to help users to run the model on their own system. README documents linked belo
 
 - Diagnostics instructions: [Diagnostics\_readme.md](Diagnostics_readme.md)
 
-## Reporting issues
 
-If you identify specific bugs or problems in the code, you can report it by creating an issue.
