@@ -1,20 +1,21 @@
 # Developing CanESM from Version Control
 
+### NB: These instructions are only relevant to development internal to CCCma. 
+
 ## Latest Updates
-Last updated: NCS, 2018/11/28
+Last updated: NCS, 19/06/2019
 
 
 ## Introduction
-This document describes the basic steps required to modify CanESM5/CanAM source code using the git Version Control System. For more
-information on the system and its rationale see the Notes section below, the [README.md](README.md) and 
-[Guidelines](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf). 
+This document describes the basic steps required to modify CanESM5/CanAM source code using the git Version Control System. 
+The git `s` commands referred to below are special scripts available in `CCCma_tools/tools`.
 
 
 ## Modifying the code
 
 1. **Create an issue**
 
-    Before beggining work, an issue (under a milestone) should be created on the gitlab based 
+    Before beggining work, an issue (under a milestone) should be created on the CCCma internal gitlab  
     [CanESM5 issue tracker](https://gitlab.science.gc.ca/CanESM/CanESM5/issues). This allows us to keep track of what was done 
     when and why. When setting up the issue, you should have a clear starting point (i.e. super-repo SHA1).<br><br>
 
@@ -88,6 +89,12 @@ To delete an old, no-longer used branch both locally and remotely use:
 be sure that no-one else is using it though.    
 
 ## Merging
+**Note**: after May 29th, 2019, the main branch of the repository `develop_canesm` has been restructured. If you have a local
+copy of the repository that was pulled down before this date, and you would like to update your branch with changes from `develop_canesm`, 
+you will first need to follow the intructions laid out 
+[here](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/restructuring-your-local-repo-to-match-the-develop-canesm-restructuring-(made-may-29th,-2019)).
+After doing this, follow the directions below to update your branch.
+
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
 you can use `git smerge` to help. For example, if I want to add the latest develop_canesm updates to my branch fancy-test, I would do this:
 
@@ -129,31 +136,5 @@ The CanESM5 version control system is based on git. If you know nothing about gi
 You should be comfortable with the git definitions of: "commit", "SHA1", "branch", "checked out", "staging", "commiting",
 and "submodules" to work effectively with the CanESM5 code.
 
-
-## Rationale and ground rules for development
-
-To keep things sane with many developers there needs to be a set of guidelines that control how the code is modified. 
-The set of rules governing  how users interact with the VCS and how the branches of the VCS interact is referred to as the 
-CCCma workflow ([Guidelines](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf)). The most important point 
-is that every logical grouping of work is done on its own branch. All official CMIP6 
-development must respect these rules, as repeatability depends on it. 
-
-There are conceptual changes in moving from the old system to version control. Some important notes:
-
-- there are no updates being used whatsoever. All changes are made in the version controlled source code directly.
-
-- no bin directories are used. All runs are self contained (every piece of code used in a run is checked out from version control. 
-  This is done automatically by `setup-canesm`, which provides a link to the source code). All changes are made directly in that code,
-  which is specific to that run alone. 
-
-- Given the complexity of the ESM and CCCma systems, we have chosen to structure the git repository as a CanESM super-repo, with each
-  model component as *submodules*. This provides a great amount of flexibility, since each subcomponent is maintained as its own repo.
-  Unfortunately, even if you are familiar with git, submodules can be complex and tricky. You must follow the steps below to make sure
-  that you treat the submodules and super-repo correctly.
-
-- Every logical grouping of work is done on its own branch. This branch must exist in the super-repo and all 
-  submodules being modified (see below).
-
-- The starting point for each piece of work must be clearly defined. Normally this will be a recent commit off the develop branch.
 
 
