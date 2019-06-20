@@ -67,3 +67,47 @@ mv $jobdefs.rev $jobdefs
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
 
+# print out some parameters affecting dumping and deletion of files
+if [ $with_dump_hist -eq 1 ] ; then
+  if [ "$shortermdir_hist" = "on" ] ; then
+    echo "Model hist. files (mc_*) will be archived to short term."
+  else
+    echo "Model hist. files (mc_*) will be archived to long term."
+  fi
+else
+  echo "Model hist. files (mc_*) won't be archived."
+fi
+if [ $with_dump_diag -eq 1 ] ; then
+  if [ "$shortermdir_diag" = "on" ] ; then
+    echo "Diagnostic  files (dc_*) will be archived to short term."
+  else
+    echo "Diagnostic  files (dc_*) will be archived to long term."
+  fi
+else
+  echo "Diagnostic  files (dc_*) won't be archived."
+fi
+if [ $with_dump_tser -eq 1 ] ; then
+  if [ "$shortermdir_tser" = "on" ] ; then
+    echo "Time series files (sc_*) will be archived to short term."
+  else
+    echo "Time series files (sc_*) will be archived to long term."
+  fi
+else
+  echo "Time series files (sc_*) won't be archived."
+fi
+
+if [ $with_delhistFE -eq 1 ] ; then
+  echo "Model hist. files (mc_*) will be deleted from disk."
+else
+  echo "Model hist. files (mc_*) will be left on disk."
+fi
+if [ $with_deldiag -eq 1 ] ; then
+  echo "Diagnostic  files (dc_*) will be deleted from disk."
+else
+  echo "Diagnostic  files (dc_*) will be left on disk."
+fi
+if [ $with_del_tser -eq 1 ] ; then
+  echo "Time series files (sc_*) will be deleted from disk."
+else
+  echo "Time series files (sc_*) will be left on disk."
+fi

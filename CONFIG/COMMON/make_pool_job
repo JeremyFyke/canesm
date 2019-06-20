@@ -42,9 +42,6 @@ month_rtdiag_start=${start_rtdiag_time[1]:-1}
 start=2004
 stop=2008
 
-# The chunk_size in months (must correspond to an integer number of years)
-chunk_size=`echo $start $stop | awk '{printf "%d",($2-$1+1)*12}'`
-
 # with_pool = 1 means include pooling of diagnostic files
 # with_pool = 0 means do not include pooling
 with_pool=1
@@ -175,20 +172,16 @@ process_date_param stop
 echo stop_year=$stop_year stop_mon=$stop_mon
 
 # The chunk_size in months (must correspond to an integer number of years)
-if [ $start_mon -eq 1 ] ; then
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1+1)*12}'`
-else
-  chunk_size=`echo $start_year $stop_year | awk '{printf "%d",($2-$1)*12}'`
-fi
+chunk_size=`echo $start_year $start_mon $stop_year $stop_mon | awk '{printf "%d",($3-$1)*12+($4-$2)+1}'`
 echo chunk_size=$chunk_size
 
 # months for GCM and restart files
 last_month=`expr $start_mon + 11` # last month in a year
 end_month=`expr $start_mon + $months_run - 1` # last month in $months_run chunk
-inv_month=`expr $start_mon + $months - 1` # last month in $months chunk
+exe_month=`expr $start_mon + $months - 1` # last month in $months chunk
 months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 months_rs="+`seq $end_month $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
-months_ab="+`seq $inv_month $months_inv $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
+months_ab="+`seq $exe_month $months     $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 
 echo months_run=$months_run
 echo months_gs=$months_gs
@@ -237,6 +230,7 @@ cat >> $jobdefs << end_jobdefs
   months=$months
   months_run=$months_run
   months_gcm=$months_gcm
+  chunk_size=$chunk_size
   noprint=$noprint
   debug=$debug
   crawork=${runid}_${diagjob_sfx}
