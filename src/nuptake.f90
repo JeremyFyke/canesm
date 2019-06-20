@@ -27,16 +27,17 @@
 
 
 
-subroutine uptake(il1,                   il2,                  spinfast,          sort,          nol2pfts,   &
-                  fcancmx,               deltat,               zbotw,             delzw,         thliq,      &
-                  rootdpth,              QFC,                  ntchlveg,          ntchsveg,      ntchrveg,   &
-                  gleafmas,              stemmass,             rootmass,          nh4_mass,      no3_mass,   &
-                  ngleafmas,             nstemmass,            nrootmass,         lfstatus,      iday,       &
-                  !--- input variables above this line
-                  ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
-                  nuptakeveg_p_nh4,      nuptakeveg_p_no3,     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, &
-                  nuptakeveg_nh4,        nuptakeveg_no3)
-                  !--- output variables above this line
+subroutine nuptake(il1,                   il2,                  spinfast,          sort,          nol2pfts,   &
+                   fcancmx,               deltat,               zbotw,             delzw,         thliq,      &
+                   rootdpth,              QFC,                  ntchlveg,          ntchsveg,      ntchrveg,   &
+                   gleafmas,              stemmass,             rootmass,          nh4_mass,      no3_mass,   &
+                   ngleafmas,             nstemmass,            nrootmass,         lfstatus,      iday,       &
+                   afrleaf_redu_nh,       afrleaf_redu_sh,                                                    &
+                   !--- input variables above this line
+                   ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
+                   nuptakeveg_p_nh4,      nuptakeveg_p_no3,     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, &
+                   nuptakeveg_nh4,        nuptakeveg_no3)
+                   !--- output variables above this line
 
 !-------------------------------------------------
 ! 06 Nov. 2018: A. Asaadi
@@ -72,15 +73,16 @@ real,dimension(ilg,ignd)              :: thliq         !<liquid moisture content
 real,dimension(ilg,ignd)              :: zbotw         !<bottom of soil layers
 real,dimension(ilg,ignd)              :: QFC           !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
 real,dimension(ilg,icc)               :: rootdpth      !<99% soil rooting depth (m)
-real,dimension(ilg,icc)               :: gleafmas      !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)               :: stemmass      !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)               :: rootmass      !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,iccp1)             :: nh4_mass      !<ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)             :: no3_mass      !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,icc)               :: ngleafmas     !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)               :: nstemmass     !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)               :: nrootmass     !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-
+real,dimension(ilg,icc)               :: gleafmas        !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)               :: stemmass        !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)               :: rootmass        !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,iccp1)             :: nh4_mass        !<ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)             :: no3_mass        !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: ngleafmas       !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: nstemmass       !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc)               :: nrootmass       !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg)                   :: afrleaf_redu_nh !<coeff. for reducing afrleaf after summer solstice in northern hemisphere
+real,dimension(ilg)                   :: afrleaf_redu_sh !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
 !----- outputs
 
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
@@ -162,7 +164,7 @@ do 100 i = il1, il2
 100 continue
 
 !--- Nitrogen demand for individual PFTs based on current time step's NPP (which we call net change)
-
+! we realized that the NPP-based ndemand won't work during negative NPP
 ! do 130 j= 1,icc
 !    !pftkind = pftlist(j)
 !    do 140 i = il1, il2
@@ -203,6 +205,15 @@ do 150 j= 1,icc
           !---NO demand for leaves in fall and dormant phenology modes
           ndemandveg_l(i,j)= gleafmas(i,j)*1000./c2n_lmin(sort(j))   !in (g N/m^2)
           ndemandveg_l(i,j)= max(0.0,ndemandveg_l(i,j) - ngleafmas(i,j))
+
+          ! !---Reduce N allocation to L after summer solstice for dcd cold trees (BDL & NDL) and C3 grasses
+          ! !---similar to what has been done in the C cycle.
+          ! if (afrleaf_redu_nh(i).gt.0.0) then !Northern hemisphere
+          !    ndemandveg_l(i,j)= ndemandveg_l(i,j) * afrleaf_redu_nh(i)
+          ! elseif (afrleaf_redu_sh(i).gt.0.0) then !Southern hemisphere
+          !    ndemandveg_l(i,j)= ndemandveg_l(i,j) * afrleaf_redu_sh(i)
+          ! endif
+
        endif
        if (stemmass(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
           !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
@@ -396,7 +407,7 @@ do 270 j= 1, icc
 
 do 290 j= 1, icc
    do 300 i = il1, il2
-
+    if (spinfast.eq.1) then
       nrootmass_in(i,j)  = nrootmass(i,j)
       nrootmass_out(i,j) = nrootmass_in(i,j) + nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)
       if (nrootmass_out(i,j).lt.0.0) then
@@ -409,7 +420,7 @@ do 290 j= 1, icc
          write(*,*)'imbalance in nrootmass pool in nuptake subroutine at (i)=',i,'pft=',j
       endif
 
-      if (spinfast.eq.1 .and. (nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
+      if ((nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
 
         no3_mass_in(i,j)   = no3_mass(i,j) !to check the balance
         nh4_mass_in(i,j)   = nh4_mass(i,j) !to check the balance
@@ -434,8 +445,8 @@ do 290 j= 1, icc
             write(*,*)'imbalance in ammonium pool within the nuptake subroutine &
             at (i)=',i,'pft=',j  !Note: j=10 is bareground
         endif
-
       endif
+    endif !spinfast
 
 300   continue
 290   continue

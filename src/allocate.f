@@ -616,7 +616,7 @@ c
      &    then
            write(6,2300) i,j,(afrstem(i,j)+afrroot(i,j)+afrleaf(i,j))
 2300       format(' at (i) = (',i3,'), pft=',i2,'  allocation fractions
-     &not adding to one. sum  = ',f12.7)
+     & not adding to one. sum  = ',f12.7)
            call xit('allocate',-4)
           endif
          endif

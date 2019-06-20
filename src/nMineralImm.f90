@@ -144,7 +144,7 @@ do 140 i = il1, il2
 do 160 j= 1, iccp1
    pftkind = pftlist(j)
    do 170 i = il1, il2
-
+      if (spinfast.eq.1) then
           if (nlitrmass(i,j).ne.0.0) then
               nlitrmass_in(i,j) = nlitrmass(i,j)
               nlitrmass_out(i,j)= nlitrmass_in(i,j)- nmineralveg_litr(i,j)
@@ -160,7 +160,7 @@ do 160 j= 1, iccp1
               endif
           endif
 
-          if (soilnmas(i,j).ne.0.0 .and. spinfast.eq.1) then
+          if (soilnmas(i,j).ne.0.0) then
               soilnmas_in(i,j)  =  soilnmas(i,j)
               soilnmas_out(i,j) =  soilnmas_in(i,j)+ nimmobilveg_nh4(i,j)   &
                                                    + nimmobilveg_no3(i,j)   &
@@ -180,7 +180,7 @@ do 160 j= 1, iccp1
               endif
           endif
 
-          if (nh4_mass(i,j).ne.0.0 .and. spinfast.eq.1) then
+          if (nh4_mass(i,j).ne.0.0) then
               nh4_mass_in(i,j) = nh4_mass(i,j)
               nh4_mass_out(i,j)= nh4_mass_in(i,j) + nmineralveg_litr(i,j)  &
                                                   + nmineralveg_humus(i,j) &
@@ -200,7 +200,7 @@ do 160 j= 1, iccp1
               endif
           endif
 
-          if (no3_mass(i,j).ne.0.0 .and. spinfast.eq.1) then
+          if (no3_mass(i,j).ne.0.0) then
               no3_mass_in(i,j) = no3_mass(i,j)
               no3_mass_out(i,j)= no3_mass_in(i,j) - nimmobilveg_no3(i,j)
               if (abs(no3_mass_in(i,j) - no3_mass_out(i,j) - nimmobilveg_no3(i,j)).gt.ntolerance) then
@@ -214,7 +214,7 @@ do 160 j= 1, iccp1
                   call xit ('nmineralization',-600)
               endif
           endif
-
+      endif !spinfast
 170   continue
 160   continue
 

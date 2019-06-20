@@ -1491,6 +1491,13 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: nmineral_humus_yr!<
       real, allocatable, dimension(:,:,:) :: nimmobil_nh4_yr  !<
       real, allocatable, dimension(:,:,:) :: nimmobil_no3_yr  !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_l       !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_s       !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_r       !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_wp      !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_litr    !<
+      integer, allocatable, dimension(:,:,:) :: countc2n_humus   !<
+
 end type ctem_annual
 
 type (ctem_annual), save, target :: ctem_yr
@@ -2864,6 +2871,12 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%nmineral_humus_yr(nlat,nmos,iccp1),&
          ctem_yr%nimmobil_nh4_yr(nlat,nmos,iccp1),&
          ctem_yr%nimmobil_no3_yr(nlat,nmos,iccp1),&
+         ctem_yr%countc2n_l(nlat,nmos,icc),&
+         ctem_yr%countc2n_s(nlat,nmos,icc),&
+         ctem_yr%countc2n_r(nlat,nmos,icc),&
+         ctem_yr%countc2n_wp(nlat,nmos,icc),&
+         ctem_yr%countc2n_litr(nlat,nmos,iccp1),&
+         ctem_yr%countc2n_humus(nlat,nmos,iccp1),&
          ctem_yr%nlitrmass_yr (nlat,nmos,iccp1),&
          ctem_yr%soilnmas_yr (nlat,nmos,iccp1),&
          ctem_yr%nh4_mass_yr (nlat,nmos,iccp1),&
@@ -4239,6 +4252,12 @@ do i=1,nltest
             ctem_yr%nmineral_humus_yr(i,m,j)=0.0
             ctem_yr%nimmobil_nh4_yr(i,m,j)  =0.0
             ctem_yr%nimmobil_no3_yr(i,m,j)  =0.0
+            ctem_yr%countc2n_l(i,m,j)       =0
+            ctem_yr%countc2n_s(i,m,j)       =0
+            ctem_yr%countc2n_r(i,m,j)       =0
+            ctem_yr%countc2n_wp(i,m,j)      =0
+            ctem_yr%countc2n_litr(i,m,j)    =0
+            ctem_yr%countc2n_humus(i,m,j)   =0
 
         end do
 
@@ -4276,6 +4295,8 @@ do i=1,nltest
         ctem_yr%nmineral_humus_yr(i,m,iccp1)=0.0
         ctem_yr%nimmobil_nh4_yr(i,m,iccp1)  =0.0
         ctem_yr%nimmobil_no3_yr(i,m,iccp1)  =0.0
+        ctem_yr%countc2n_litr(i,m,iccp1)    =0
+        ctem_yr%countc2n_humus(i,m,iccp1)   =0
 
     end do !nmtest
 end do ! nltest

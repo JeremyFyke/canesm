@@ -1,4 +1,3 @@
-!>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
 !!Nitrogen Cycle Subroutine
 !!@author Ali Asaadi
@@ -247,6 +246,7 @@ real,intent(inout), dimension(ilg)       :: soilnmas_g     !<grid avg. soil orga
 !----- local variables
 
 real :: temp, temp1, temp2
+integer ::  use_spinfast
 real :: ns2t_nleaf_ratio             !<ratio of non-structural to total N leaf pools for individual PFTs
 real :: ns2t_nstem_ratio             !<ratio of non-structural to total N stem pools for individual PFTs
 real :: ns2t_nroot_ratio             !<ratio of non-structural to total N root pools for individual PFTs
@@ -314,6 +314,7 @@ real,dimension(ilg,icc)   :: ly_nrootmassmax  !<last year maximum of the N rootm
 temp = 0.0
 temp1= 0.0
 temp2= 0.0
+use_spinfast= 1
 ns2t_nleaf_ratio= 0.0
 ns2t_nstem_ratio= 0.0
 ns2t_nroot_ratio= 0.0
@@ -578,9 +579,10 @@ do 120 i = il1, il2
 
 !--- Nitrogen Uptake by plant
 
-     call uptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, &
+     call nuptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw, delzw, &
      thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, stemmass,        &
      rootmass, nh4_mass, no3_mass, ngleafmas, nstemmass, nrootmass, lfstatus, iday, &
+     afrleaf_redu_nh, afrleaf_redu_sh, &
      ndemandveg_l, ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,     &
      nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,                &
      nuptakeveg_nh4, nuptakeveg_no3)
@@ -591,7 +593,7 @@ do 120 i = il1, il2
      ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4, nuptakeveg_nh4,   &
      nuptakeveg_p_no3, nuptakeveg_no3, ngleafmas, ngleafmas_ns, nstemmass,          &
      nstemmass_ns, nrootmass, nrootmass_ns, tltrleaf, deltat, gleafmas,             &
-     re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh, afrleaf_redu_sh, radj, iday,    &
+     re_alloc_sr2l, ailcg, lfthrs, radj, iday,    &
      c2nveg_l, c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,&
      ntchrveg, nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s,        &
      nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, nre_allocveg_r2l)
@@ -602,6 +604,17 @@ do 120 i = il1, il2
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas, bleafmas, &
      stemmass, rootmass, ngleafmas, nbleafmas, nstemmass, nrootmass, c2nveg_l,      &
      gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r)
+
+
+    ! if ( iday.gt.260) then
+    !  write(*,*)'iday = ',iday
+    !  write(*,*)'ailcg (1,2)= ',ailcg(1,2)
+    !  write(*,*)'Just after nlitter, tltrleaf= ',tltrleaf(1,2)*(deltat/963.62)
+    !  write(*,*)'Just after nlitter, gleaf mass = ',gleafmas(1,2)
+    !  write(*,*)'Just after nlitter, C gleaf litter fraction = ',(deltat/963.62)*tltrleaf(1,2)/gleafmas(1,2)
+    !  write(*,*)'Just after nlitter, nlitrveg_l = ',nlitrveg_l(1,2)
+    !  write(*,*)'Just after nlitter, N leaf litter fraction= ',nlitrveg_l(1,2)/ngleafmas(1,2)
+    ! endif
 
 !--- Nitrogen humification from nlitter pool to humus pool
 
@@ -777,8 +790,15 @@ do 180 j= 1, icc
           call xit ('nprocesses',-200)
       endif
 
-!--- NSTEMMASS
 
+!---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1 for crops' S & R pools
+if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
+   use_spinfast = 1.0
+else
+   use_spinfast = spinfast
+endif
+
+!--- NSTEMMASS
       if (nstemmass(i,j).gt.0.0)  ns2t_nstem_ratio = nstemmass_ns(i,j)/nstemmass(i,j)
 
       if (nntchveg_s(i,j).gt.0.0) nstemns2sveg(i,j)= 16. * nntchveg_s(i,j) * &
@@ -789,39 +809,46 @@ do 180 j= 1, icc
           (nstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0 &
           .and. nstemmass(i,j).gt.0.0)  then
 
-          nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
-          nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
-
+          nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
+          nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
+!write(*,*)'n_pocess: 1----------,j, nstemmass_ns(i,j)= ',j,nstemmass_ns(i,j)
 
       !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
       !   and nntchveg_s(i,j) is .lt. nstemns2sveg(i,j)
       elseif (nntchveg_s(i,j).gt.0.0 .and. nntchveg_s(i,j).lt.nstemns2sveg(i,j)) then
 
          nstemns2sveg(i,j)= nntchveg_s(i,j)
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)
-         nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j)
-
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j))
+!write(*,*)'n_pocess: 2----------,j, nstemmass_ns(i,j)= ',j,nstemmass_ns(i,j)
       !C) normal situation
       else
 
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + nntchveg_s(i,j)
-         nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j)
-
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j))
+!write(*,*)'n_process: 3----------,j, nstemmass_ns(i,j)= ',j,nstemmass_ns(i,j)
       endif
+! write(*,*)'1--------------------in n_process: j, nstemmass(i,j)= ',j,nstemmass(i,j)
+      nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
+! write(*,*)'2--------------------in n_process: j, nstemmass(i,j)= ',j,nstemmass(i,j)
       if (nstemmass(i,j).ne.0.0) then
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) - nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  - nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
+         nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
+! write(*,*)'3--------------------in n_process: j, nstemmass(i,j) = ',j,nstemmass(i,j)
+! write(*,*)'3--------------------in n_process: j, nlitrveg_s(i,j)= ',real(spinfast)*nlitrveg_s(i,j)
       endif
-      nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
+
 
       ! check for pool sizes here and crash if -ve
       if (nstemmass_ns(i,j).lt.0.0 .or. nstemmass_s(i,j).lt.0.0 .or. nstemmass(i,j).lt.0.0) then
           write(*,*)'nstemmass/_ns/s lt zero at i=',i,' for pft=',j
-          ! write(*,*)'nstemmass(i,j)   = ',nstemmass(i,j)
-          ! write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
-          ! write(*,*)'nstemmass_s(i,j) = ',nstemmass_s(i,j)
-          ! write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
-          ! write(*,*)'nstemns2sveg(i,j)= ',nstemns2sveg(i,j)
+          write(*,*)'nstemmass(i,j)   = ',nstemmass(i,j)
+          write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
+          write(*,*)'nstemmass_s(i,j) = ',nstemmass_s(i,j)
+          write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
+          write(*,*)'nstemns2sveg(i,j)= ',nstemns2sveg(i,j)
+          write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
           call xit ('nprocesses',-300)
       endif
 
@@ -838,29 +865,31 @@ do 180 j= 1, icc
           (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0 &
           .and. nrootmass(i,j).gt.0.0) then
 
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+         nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+         nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
 
       !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
       !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
       elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
 
         nrootns2sveg(i,j)= nntchveg_r(i,j)
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)
-        nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j)
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
+        nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j))
 
       !C) normal situation
       else
 
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + nntchveg_r(i,j)
-        nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j)
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
+        nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j))
 
       endif
+      nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
       if (nrootmass(i,j).ne.0.0) then
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) - nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+         nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+         nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+         nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
       endif
-      nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
+
 
      ! check for pool sizes here and crash if -ve
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
@@ -1044,20 +1073,31 @@ do 280 i = il1, il2
 
 !---calculate C:N ratios
 
-do 300 i = il1, il2   !j = 1, icc
+do 300 i = il1, il2
    barefrac(i)= 1.0
-   do 310  j = 1, icc !i = il1, il2
+   do 310  j = 1, icc
       pftkind = pftlist(j)
       barefrac(i)= barefrac(i)- fcancmx(i,j)
 
       !if (fcancmx(i,j).gt.0.0) then
 
-        !if (j.le.icc) then
 
          !---ngleafmas
          if (ngleafmas(i,j).gt.1.E-3 .and. 1000.*gleafmas(i,j).gt.1.E-3 .and. lfstatus(i,j).ne.4) then
             c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
          endif
+
+!  !if (iday.gt.260 .and. c2nveg_l(i,j).ne.initial_c2n)then
+! if (c2nveg_l(i,j).ne.initial_c2n)then
+!  write(*,*)'in n_process:-----------------iday, j, lfstatus= ',iday,j,lfstatus(i,j)
+!  !write(*,*)'ngleafmas(i,j) = ',ngleafmas(i,j)
+!  !write(*,*)'gleafmas(i,j)  = ',gleafmas(i,j)
+!  write(*,*)'c2nveg_l(i,j)  = ',c2nveg_l(i,j)
+!  !write(*,*)'nntchveg_l(i,j)= ',nntchveg_l(i,j)
+!  !write(*,*)'nlitrveg_l(i,j)= ',nlitrveg_l(i,j)
+!  !write(*,*)'ndemandveg_l(i,j)= ',ndemandveg_l(i,j)
+!  read(*,*)
+! endif
 
          !---nstemmass
          if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then
@@ -1079,7 +1119,6 @@ do 300 i = il1, il2   !j = 1, icc
          endif
          temp1= 0.0
          temp2= 0.0
-!        endif !for j.le.icc
 
         !C:N for litter mass
         if (nlitrmass(i,j).gt.1.E-3 .and. 1000.*litrmass(i,j).gt.1.E-3) then
@@ -1128,6 +1167,20 @@ do 300 i = il1, il2   !j = 1, icc
       c2n_humus(i)= c2n_humus(i)+ c2nveg_humus(i,j)*fcancmx(i,j)
 
 310 continue
+
+!for the peaks appeared in the leaf C:N
+! if (c2nveg_l(1,4).gt.28. .and. c2nveg_l(1,4).ne.1.E10) then
+! write(*,*)'in n_processes: --------------------------------iday= ',iday
+! write(*,*)'lfstatus(1,4)        = ',lfstatus(1,4)
+! write(*,*)'c2nveg_l(1,4)        = ',c2nveg_l(1,4)
+! write(*,*)'nntchveg_l(1,4)      = ',nntchveg_l(1,4)
+! write(*,*)'ntchlveg(1,4)        = ',ntchlveg(1,4)
+! write(*,*)'nallocveg_l(1,4)     = ',nallocveg_l(1,4)
+! write(*,*)'nre_allocveg_s2l(1,4)= ',nre_allocveg_s2l(1,4)
+! write(*,*)'nre_allocveg_r2l(1,4)= ',nre_allocveg_r2l(1,4)
+! write(*,*)'nresorpedveg_s(1,4)  = ',nresorpedveg_s(1,4)
+! write(*,*)'nresorpedveg_r(1,4)  = ',nresorpedveg_r(1,4)
+! endif
 
     !bare fraction
      if (nlitrmass(i,iccp1).gt.1.E-3 .and. 1000.*litrmass(i,iccp1).gt.1.E-3) then

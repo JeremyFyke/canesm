@@ -5324,6 +5324,12 @@ contains
         real, pointer, dimension(:,:) :: FAREROT !<Fractional coverage of mosaic tile on modelled area
 
         real, pointer, dimension(:,:,:) :: laimaxg_yr
+        real, pointer, dimension(:,:,:) :: c2n_l_yr
+        real, pointer, dimension(:,:,:) :: c2n_s_yr
+        real, pointer, dimension(:,:,:) :: c2n_r_yr
+        real, pointer, dimension(:,:,:) :: c2n_wp_yr
+        real, pointer, dimension(:,:,:) :: c2n_litr_yr
+        real, pointer, dimension(:,:,:) :: c2n_humus_yr
         real, pointer, dimension(:,:,:) :: gleafmas_yr
         real, pointer, dimension(:,:,:) :: gleafmasns_yr
         real, pointer, dimension(:,:,:) :: gleafmass_yr
@@ -5360,12 +5366,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmass_yr
         real, pointer, dimension(:,:,:) :: nrootmassns_yr
         real, pointer, dimension(:,:,:) :: nrootmasss_yr
-        real, pointer, dimension(:,:,:) :: c2n_l_yr
-        real, pointer, dimension(:,:,:) :: c2n_s_yr
-        real, pointer, dimension(:,:,:) :: c2n_r_yr
-        real, pointer, dimension(:,:,:) :: c2n_wp_yr
-        real, pointer, dimension(:,:,:) :: c2n_litr_yr
-        real, pointer, dimension(:,:,:) :: c2n_humus_yr
         real, pointer, dimension(:,:,:) :: nlitrmass_yr
         real, pointer, dimension(:,:,:) :: soilnmas_yr
         real, pointer, dimension(:,:,:) :: nep_yr
@@ -5431,8 +5431,20 @@ contains
         real, pointer, dimension(:,:,:) :: nmineral_humus_yr
         real, pointer, dimension(:,:,:) :: nimmobil_nh4_yr
         real, pointer, dimension(:,:,:) :: nimmobil_no3_yr
+        integer, pointer, dimension(:,:,:) :: countc2n_l
+        integer, pointer, dimension(:,:,:) :: countc2n_s
+        integer, pointer, dimension(:,:,:) :: countc2n_r
+        integer, pointer, dimension(:,:,:) :: countc2n_wp
+        integer, pointer, dimension(:,:,:) :: countc2n_litr
+        integer, pointer, dimension(:,:,:) :: countc2n_humus
 
         real, pointer, dimension(:,:) :: laimaxg_yr_t
+        real, pointer, dimension(:,:) :: c2n_l_yr_t
+        real, pointer, dimension(:,:) :: c2n_s_yr_t
+        real, pointer, dimension(:,:) :: c2n_r_yr_t
+        real, pointer, dimension(:,:) :: c2n_wp_yr_t
+        real, pointer, dimension(:,:) :: c2n_litr_yr_t
+        real, pointer, dimension(:,:) :: c2n_humus_yr_t
         real, pointer, dimension(:,:) :: gleafmas_yr_t
         real, pointer, dimension(:,:) :: gleafmasns_yr_t
         real, pointer, dimension(:,:) :: gleafmass_yr_t
@@ -5469,12 +5481,6 @@ contains
         real, pointer, dimension(:,:) :: nrootmass_yr_t
         real, pointer, dimension(:,:) :: nrootmassns_yr_t
         real, pointer, dimension(:,:) :: nrootmasss_yr_t
-        real, pointer, dimension(:,:) :: c2n_l_yr_t
-        real, pointer, dimension(:,:) :: c2n_s_yr_t
-        real, pointer, dimension(:,:) :: c2n_r_yr_t
-        real, pointer, dimension(:,:) :: c2n_wp_yr_t
-        real, pointer, dimension(:,:) :: c2n_litr_yr_t
-        real, pointer, dimension(:,:) :: c2n_humus_yr_t
         real, pointer, dimension(:,:) :: nlitrmass_yr_t
         real, pointer, dimension(:,:) :: soilnmas_yr_t
         real, pointer, dimension(:,:) :: nep_yr_t
@@ -5610,12 +5616,6 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
-        real, pointer, dimension(:,:,:) :: c2nveg_lrow
-        real, pointer, dimension(:,:,:) :: c2nveg_srow
-        real, pointer, dimension(:,:,:) :: c2nveg_rrow
-        real, pointer, dimension(:,:,:) :: c2nveg_wprow
-        real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-        real, pointer, dimension(:,:,:) :: c2nveg_humusrow
         real, pointer, dimension(:,:,:) :: nh4_massrow
         real, pointer, dimension(:,:,:) :: no3_massrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
@@ -5710,8 +5710,20 @@ contains
         real, pointer, dimension(:,:)   :: nimmobil_nh4row
         real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
         real, pointer, dimension(:,:)   :: nimmobil_no3row
+        real, pointer, dimension(:,:,:) :: c2nveg_lrow
+        real, pointer, dimension(:,:,:) :: c2nveg_srow
+        real, pointer, dimension(:,:,:) :: c2nveg_rrow
+        real, pointer, dimension(:,:,:) :: c2nveg_wprow
+        real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+        real, pointer, dimension(:,:,:) :: c2nveg_humusrow
 
         real, pointer, dimension(:) :: laimaxg_yr_g
+        real, pointer, dimension(:) :: c2n_l_yr_g
+        real, pointer, dimension(:) :: c2n_s_yr_g
+        real, pointer, dimension(:) :: c2n_r_yr_g
+        real, pointer, dimension(:) :: c2n_wp_yr_g
+        real, pointer, dimension(:) :: c2n_litr_yr_g
+        real, pointer, dimension(:) :: c2n_humus_yr_g
         real, pointer, dimension(:) :: gleafmas_yr_g
         real, pointer, dimension(:) :: gleafmasns_yr_g
         real, pointer, dimension(:) :: gleafmass_yr_g
@@ -5735,12 +5747,6 @@ contains
         real, pointer, dimension(:) :: nrootmass_yr_g
         real, pointer, dimension(:) :: nrootmassns_yr_g
         real, pointer, dimension(:) :: nrootmasss_yr_g
-        real, pointer, dimension(:) :: c2n_l_yr_g
-        real, pointer, dimension(:) :: c2n_s_yr_g
-        real, pointer, dimension(:) :: c2n_r_yr_g
-        real, pointer, dimension(:) :: c2n_wp_yr_g
-        real, pointer, dimension(:) :: c2n_litr_yr_g
-        real, pointer, dimension(:) :: c2n_humus_yr_g
         real, pointer, dimension(:) :: nlitrmass_yr_g
         real, pointer, dimension(:) :: soilnmas_yr_g
         real, pointer, dimension(:) :: npp_yr_g
@@ -5851,6 +5857,12 @@ contains
         FAREROT => class_rot%FAREROT
 
         laimaxg_yr          =>ctem_yr%laimaxg_yr
+        c2n_l_yr            =>ctem_yr%c2n_l_yr
+        c2n_s_yr            =>ctem_yr%c2n_s_yr
+        c2n_r_yr            =>ctem_yr%c2n_r_yr
+        c2n_wp_yr           =>ctem_yr%c2n_wp_yr
+        c2n_litr_yr         =>ctem_yr%c2n_litr_yr
+        c2n_humus_yr        =>ctem_yr%c2n_humus_yr
         gleafmas_yr         =>ctem_yr%gleafmas_yr
         gleafmasns_yr       =>ctem_yr%gleafmasns_yr
         gleafmass_yr        =>ctem_yr%gleafmass_yr
@@ -5887,12 +5899,6 @@ contains
         nrootmass_yr        =>ctem_yr%nrootmass_yr
         nrootmassns_yr      =>ctem_yr%nrootmassns_yr
         nrootmasss_yr       =>ctem_yr%nrootmasss_yr
-        c2n_l_yr            =>ctem_yr%c2n_l_yr
-        c2n_s_yr            =>ctem_yr%c2n_s_yr
-        c2n_r_yr            =>ctem_yr%c2n_r_yr
-        c2n_wp_yr           =>ctem_yr%c2n_wp_yr
-        c2n_litr_yr         =>ctem_yr%c2n_litr_yr
-        c2n_humus_yr        =>ctem_yr%c2n_humus_yr
         nlitrmass_yr        =>ctem_yr%nlitrmass_yr
         soilnmas_yr         =>ctem_yr%soilnmas_yr
         nep_yr              =>ctem_yr%nep_yr
@@ -5958,8 +5964,20 @@ contains
         nmineral_humus_yr   =>ctem_yr%nmineral_humus_yr
         nimmobil_nh4_yr     =>ctem_yr%nimmobil_nh4_yr
         nimmobil_no3_yr     =>ctem_yr%nimmobil_no3_yr
+        countc2n_l          =>ctem_yr%countc2n_l
+        countc2n_s          =>ctem_yr%countc2n_s
+        countc2n_r          =>ctem_yr%countc2n_r
+        countc2n_wp         =>ctem_yr%countc2n_wp
+        countc2n_litr       =>ctem_yr%countc2n_litr
+        countc2n_humus      =>ctem_yr%countc2n_humus
 
         laimaxg_yr_t        =>ctem_tile_yr%laimaxg_yr_t
+        c2n_l_yr_t          =>ctem_tile_yr%c2n_l_yr_t
+        c2n_s_yr_t          =>ctem_tile_yr%c2n_s_yr_t
+        c2n_r_yr_t          =>ctem_tile_yr%c2n_r_yr_t
+        c2n_wp_yr_t         =>ctem_tile_yr%c2n_wp_yr_t
+        c2n_litr_yr_t       =>ctem_tile_yr%c2n_litr_yr_t
+        c2n_humus_yr_t      =>ctem_tile_yr%c2n_humus_yr_t
         gleafmas_yr_t       =>ctem_tile_yr%gleafmas_yr_t
         gleafmasns_yr_t     =>ctem_tile_yr%gleafmasns_yr_t
         gleafmass_yr_t      =>ctem_tile_yr%gleafmass_yr_t
@@ -5996,12 +6014,6 @@ contains
         nrootmass_yr_t      =>ctem_tile_yr%nrootmass_yr_t
         nrootmassns_yr_t    =>ctem_tile_yr%nrootmassns_yr_t
         nrootmasss_yr_t     =>ctem_tile_yr%nrootmasss_yr_t
-        c2n_l_yr_t          =>ctem_tile_yr%c2n_l_yr_t
-        c2n_s_yr_t          =>ctem_tile_yr%c2n_s_yr_t
-        c2n_r_yr_t          =>ctem_tile_yr%c2n_r_yr_t
-        c2n_wp_yr_t         =>ctem_tile_yr%c2n_wp_yr_t
-        c2n_litr_yr_t       =>ctem_tile_yr%c2n_litr_yr_t
-        c2n_humus_yr_t      =>ctem_tile_yr%c2n_humus_yr_t
         nlitrmass_yr_t      =>ctem_tile_yr%nlitrmass_yr_t
         soilnmas_yr_t       =>ctem_tile_yr%soilnmas_yr_t
         nep_yr_t            =>ctem_tile_yr%nep_yr_t
@@ -6140,12 +6152,6 @@ contains
         nrootmassrow      => vrot%nrootmass
         nrootmassnsrow    => vrot%nrootmass_ns
         nrootmasssrow     => vrot%nrootmass_s
-        c2nveg_lrow       => vrot%c2nveg_l
-        c2nveg_srow       => vrot%c2nveg_s
-        c2nveg_rrow       => vrot%c2nveg_r
-        c2nveg_wprow      => vrot%c2nveg_wp
-        c2nveg_litrrow    => vrot%c2nveg_litr
-        c2nveg_humusrow   => vrot%c2nveg_humus
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
         vgbiomass_vegrow  => vrot%vgbiomass_veg
@@ -6236,8 +6242,20 @@ contains
         nimmobilveg_nh4row=> vrot%nimmobilveg_nh4
         nimmobil_no3row   => vrot%nimmobil_no3
         nimmobilveg_no3row=> vrot%nimmobilveg_no3
+        c2nveg_lrow       => vrot%c2nveg_l
+        c2nveg_srow       => vrot%c2nveg_s
+        c2nveg_rrow       => vrot%c2nveg_r
+        c2nveg_wprow      => vrot%c2nveg_wp
+        c2nveg_litrrow    => vrot%c2nveg_litr
+        c2nveg_humusrow   => vrot%c2nveg_humus
 
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
+        c2n_l_yr_g          =>ctem_grd_yr%c2n_l_yr_g
+        c2n_s_yr_g          =>ctem_grd_yr%c2n_s_yr_g
+        c2n_r_yr_g          =>ctem_grd_yr%c2n_r_yr_g
+        c2n_wp_yr_g         =>ctem_grd_yr%c2n_wp_yr_g
+        c2n_litr_yr_g       =>ctem_grd_yr%c2n_litr_yr_g
+        c2n_humus_yr_g      =>ctem_grd_yr%c2n_humus_yr_g
         gleafmas_yr_g       =>ctem_grd_yr%gleafmas_yr_g
         gleafmasns_yr_g     =>ctem_grd_yr%gleafmasns_yr_g
         gleafmass_yr_g      =>ctem_grd_yr%gleafmass_yr_g
@@ -6261,12 +6279,6 @@ contains
         nrootmass_yr_g      =>ctem_grd_yr%nrootmass_yr_g
         nrootmassns_yr_g    =>ctem_grd_yr%nrootmassns_yr_g
         nrootmasss_yr_g     =>ctem_grd_yr%nrootmasss_yr_g
-        c2n_l_yr_g          =>ctem_grd_yr%c2n_l_yr_g
-        c2n_s_yr_g          =>ctem_grd_yr%c2n_s_yr_g
-        c2n_r_yr_g          =>ctem_grd_yr%c2n_r_yr_g
-        c2n_wp_yr_g         =>ctem_grd_yr%c2n_wp_yr_g
-        c2n_litr_yr_g       =>ctem_grd_yr%c2n_litr_yr_g
-        c2n_humus_yr_g      =>ctem_grd_yr%c2n_humus_yr_g
         nlitrmass_yr_g      =>ctem_grd_yr%nlitrmass_yr_g
         soilnmas_yr_g       =>ctem_grd_yr%soilnmas_yr_g
         npp_yr_g            =>ctem_grd_yr%npp_yr_g
@@ -6401,45 +6413,71 @@ contains
                 soilcres_yr(i,m,j) = soilcres_yr(i,m,j) + soilcresvegrow(i,m,j)
                 litrfall_yr(i,m,j) = litrfall_yr(i,m,j) + litrfallvegrow(i,m,j)
                 burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
+                if (Ncycle_on) then
+                  if (c2nveg_lrow(i,m,j) .lt. 1000.) then
+                     countc2n_l(i,m,j) = countc2n_l(i,m,j) + 1
+                     c2n_l_yr(i,m,j) = c2n_l_yr(i,m,j)  + c2nveg_lrow(i,m,j)
+                  endif
+                  if (c2nveg_srow(i,m,j) .lt. 1000.) then
+                     countc2n_s(i,m,j) = countc2n_s(i,m,j) + 1
+                     c2n_s_yr(i,m,j) = c2n_s_yr(i,m,j)  + c2nveg_srow(i,m,j)
+                  endif
+                  if (c2nveg_rrow(i,m,j) .lt. 1000.) then
+                     countc2n_r(i,m,j) = countc2n_r(i,m,j) + 1
+                     c2n_r_yr(i,m,j) = c2n_r_yr(i,m,j)  + c2nveg_rrow(i,m,j)
+                  endif
+                  if (c2nveg_wprow(i,m,j) .lt. 1000.) then
+                     countc2n_wp(i,m,j)= countc2n_wp(i,m,j) + 1
+                     c2n_wp_yr(i,m,j)= c2n_wp_yr(i,m,j) + c2nveg_wprow(i,m,j)
+                  endif
+                  if (c2nveg_litrrow(i,m,j) .lt. 1000.) then
+                     countc2n_litr(i,m,j) = countc2n_litr(i,m,j) + 1
+                     c2n_litr_yr(i,m,j) = c2n_litr_yr(i,m,j)+ c2nveg_litrrow(i,m,j)
+                  endif
+                  if (c2nveg_humusrow(i,m,j) .lt. 1000.) then
+                     countc2n_humus(i,m,j) = countc2n_humus(i,m,j) + 1
+                     c2n_humus_yr(i,m,j)    = c2n_humus_yr(i,m,j) + c2nveg_humusrow(i,m,j)
+                  endif
 
-                appl_fert_yr(i,m,j)    = appl_fert_yr(i,m,j)    + appl_fertrow(i,m,j)
-                ndep_amm_yr(i,m,j)     = ndep_amm_yr(i,m,j)     + ndep_ammrow(i,m,j)
-                ndep_nit_yr(i,m,j)     = ndep_nit_yr(i,m,j)     + ndep_nitrow(i,m,j)
-                bnf_yr(i,m,j)          = bnf_yr(i,m,j)          + bnfvegrow(i,m,j)
-                nitrif_yr(i,m,j)       = nitrif_yr(i,m,j)       + nitrifvegrow(i,m,j)
-                no_nit_yr(i,m,j)       = no_nit_yr(i,m,j)       + no_nitvegrow(i,m,j)
-                no_denit_yr(i,m,j)     = no_denit_yr(i,m,j)     + no_denitvegrow(i,m,j)
-                no_nitdenit_yr(i,m,j)  = no_nitdenit_yr(i,m,j)  + no_nitdenitvegrow(i,m,j)
-                n2o_nit_yr(i,m,j)      = n2o_nit_yr(i,m,j)      + n2o_nitvegrow(i,m,j)
-                n2o_denit_yr(i,m,j)    = n2o_denit_yr(i,m,j)    + n2o_denitvegrow(i,m,j)
-                n2o_nitdenit_yr(i,m,j) = n2o_nitdenit_yr(i,m,j) + n2o_nitdenitvegrow(i,m,j)
-                n2_denit_yr(i,m,j)     = n2_denit_yr(i,m,j)     + n2_denitvegrow(i,m,j)
-                nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
-                nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
-                ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
-                nuptake_p_nh4_yr(i,m,j)= nuptake_p_nh4_yr(i,m,j)+ nuptakeveg_p_nh4row(i,m,j)
-                nuptake_p_no3_yr(i,m,j)= nuptake_p_no3_yr(i,m,j)+ nuptakeveg_p_no3row(i,m,j)
-                nuptake_a_actl_nh4_yr(i,m,j)= nuptake_a_actl_nh4_yr(i,m,j) + nuptakeveg_a_actl_nh4row(i,m,j)
-                nuptake_a_actl_no3_yr(i,m,j)= nuptake_a_actl_no3_yr(i,m,j) + nuptakeveg_a_actl_no3row(i,m,j)
-                nalloc_l_yr(i,m,j)     = nalloc_l_yr(i,m,j)     + nallocveg_lrow(i,m,j)
-                nalloc_s_yr(i,m,j)     = nalloc_s_yr(i,m,j)     + nallocveg_srow(i,m,j)
-                nalloc_r_yr(i,m,j)     = nalloc_r_yr(i,m,j)     + nallocveg_rrow(i,m,j)
-                nresorped_s_yr(i,m,j)  = nresorped_s_yr(i,m,j)  + nresorpedveg_srow(i,m,j)
-                nresorped_r_yr(i,m,j)  = nresorped_r_yr(i,m,j)  + nresorpedveg_rrow(i,m,j)
-                nre_alloc_s2l_yr(i,m,j)= nre_alloc_s2l_yr(i,m,j)+ nre_allocveg_s2lrow(i,m,j)
-                nre_alloc_r2l_yr(i,m,j)= nre_alloc_r2l_yr(i,m,j)+ nre_allocveg_r2lrow(i,m,j)
-                nleafns2s_yr(i,m,j)    = nleafns2s_yr(i,m,j)    + nleafns2svegrow(i,m,j)
-                nstemns2s_yr(i,m,j)    = nstemns2s_yr(i,m,j)    + nstemns2svegrow(i,m,j)
-                nrootns2s_yr(i,m,j)    = nrootns2s_yr(i,m,j)    + nrootns2svegrow(i,m,j)
-                nlitr_l_yr(i,m,j)      = nlitr_l_yr(i,m,j)      + nlitrveg_lrow(i,m,j)
-                nlitr_s_yr(i,m,j)      = nlitr_s_yr(i,m,j)      + nlitrveg_srow(i,m,j)
-                nlitr_r_yr(i,m,j)      = nlitr_r_yr(i,m,j)      + nlitrveg_rrow(i,m,j)
-                gl2bl_grass_nflux_yr(i,m,j)= gl2bl_grass_nflux_yr(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
-                nhumtrs_yr(i,m,j)      = nhumtrs_yr(i,m,j)      + nhumtrsvegrow(i,m,j)
-                nmineral_litr_yr(i,m,j) = nmineral_litr_yr(i,m,j) + nmineralveg_litrrow(i,m,j)
-                nmineral_humus_yr(i,m,j)= nmineral_humus_yr(i,m,j)+ nmineralveg_humusrow(i,m,j)
-                nimmobil_nh4_yr(i,m,j)  = nimmobil_nh4_yr(i,m,j)  + nimmobilveg_nh4row(i,m,j)
-                nimmobil_no3_yr(i,m,j)  = nimmobil_no3_yr(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                  appl_fert_yr(i,m,j)    = appl_fert_yr(i,m,j)    + appl_fertrow(i,m,j)
+                  ndep_amm_yr(i,m,j)     = ndep_amm_yr(i,m,j)     + ndep_ammrow(i,m,j)
+                  ndep_nit_yr(i,m,j)     = ndep_nit_yr(i,m,j)     + ndep_nitrow(i,m,j)
+                  bnf_yr(i,m,j)          = bnf_yr(i,m,j)          + bnfvegrow(i,m,j)
+                  nitrif_yr(i,m,j)       = nitrif_yr(i,m,j)       + nitrifvegrow(i,m,j)
+                  no_nit_yr(i,m,j)       = no_nit_yr(i,m,j)       + no_nitvegrow(i,m,j)
+                  no_denit_yr(i,m,j)     = no_denit_yr(i,m,j)     + no_denitvegrow(i,m,j)
+                  no_nitdenit_yr(i,m,j)  = no_nitdenit_yr(i,m,j)  + no_nitdenitvegrow(i,m,j)
+                  n2o_nit_yr(i,m,j)      = n2o_nit_yr(i,m,j)      + n2o_nitvegrow(i,m,j)
+                  n2o_denit_yr(i,m,j)    = n2o_denit_yr(i,m,j)    + n2o_denitvegrow(i,m,j)
+                  n2o_nitdenit_yr(i,m,j) = n2o_nitdenit_yr(i,m,j) + n2o_nitdenitvegrow(i,m,j)
+                  n2_denit_yr(i,m,j)     = n2_denit_yr(i,m,j)     + n2_denitvegrow(i,m,j)
+                  nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
+                  nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
+                  ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
+                  nuptake_p_nh4_yr(i,m,j)= nuptake_p_nh4_yr(i,m,j)+ nuptakeveg_p_nh4row(i,m,j)
+                  nuptake_p_no3_yr(i,m,j)= nuptake_p_no3_yr(i,m,j)+ nuptakeveg_p_no3row(i,m,j)
+                  nuptake_a_actl_nh4_yr(i,m,j)= nuptake_a_actl_nh4_yr(i,m,j) + nuptakeveg_a_actl_nh4row(i,m,j)
+                  nuptake_a_actl_no3_yr(i,m,j)= nuptake_a_actl_no3_yr(i,m,j) + nuptakeveg_a_actl_no3row(i,m,j)
+                  nalloc_l_yr(i,m,j)     = nalloc_l_yr(i,m,j)     + nallocveg_lrow(i,m,j)
+                  nalloc_s_yr(i,m,j)     = nalloc_s_yr(i,m,j)     + nallocveg_srow(i,m,j)
+                  nalloc_r_yr(i,m,j)     = nalloc_r_yr(i,m,j)     + nallocveg_rrow(i,m,j)
+                  nresorped_s_yr(i,m,j)  = nresorped_s_yr(i,m,j)  + nresorpedveg_srow(i,m,j)
+                  nresorped_r_yr(i,m,j)  = nresorped_r_yr(i,m,j)  + nresorpedveg_rrow(i,m,j)
+                  nre_alloc_s2l_yr(i,m,j)= nre_alloc_s2l_yr(i,m,j)+ nre_allocveg_s2lrow(i,m,j)
+                  nre_alloc_r2l_yr(i,m,j)= nre_alloc_r2l_yr(i,m,j)+ nre_allocveg_r2lrow(i,m,j)
+                  nleafns2s_yr(i,m,j)    = nleafns2s_yr(i,m,j)    + nleafns2svegrow(i,m,j)
+                  nstemns2s_yr(i,m,j)    = nstemns2s_yr(i,m,j)    + nstemns2svegrow(i,m,j)
+                  nrootns2s_yr(i,m,j)    = nrootns2s_yr(i,m,j)    + nrootns2svegrow(i,m,j)
+                  nlitr_l_yr(i,m,j)      = nlitr_l_yr(i,m,j)      + nlitrveg_lrow(i,m,j)
+                  nlitr_s_yr(i,m,j)      = nlitr_s_yr(i,m,j)      + nlitrveg_srow(i,m,j)
+                  nlitr_r_yr(i,m,j)      = nlitr_r_yr(i,m,j)      + nlitrveg_rrow(i,m,j)
+                  gl2bl_grass_nflux_yr(i,m,j)= gl2bl_grass_nflux_yr(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
+                  nhumtrs_yr(i,m,j)      = nhumtrs_yr(i,m,j)      + nhumtrsvegrow(i,m,j)
+                  nmineral_litr_yr(i,m,j) = nmineral_litr_yr(i,m,j) + nmineralveg_litrrow(i,m,j)
+                  nmineral_humus_yr(i,m,j)= nmineral_humus_yr(i,m,j)+ nmineralveg_humusrow(i,m,j)
+                  nimmobil_nh4_yr(i,m,j)  = nimmobil_nh4_yr(i,m,j)  + nimmobilveg_nh4row(i,m,j)
+                  nimmobil_no3_yr(i,m,j)  = nimmobil_no3_yr(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                endif !Ncycle_on
 884             continue
 
         !>  Also do the bare fraction amounts
@@ -6448,25 +6486,35 @@ contains
         soilcres_yr(i,m,iccp1)     = soilcres_yr(i,m,iccp1)     + soilcresvegrow(i,m,iccp1)
         nep_yr(i,m,iccp1)          = nep_yr(i,m,iccp1)          + nepvegrow(i,m,iccp1)
         nbp_yr(i,m,iccp1)          = nbp_yr(i,m,iccp1)          + nbpvegrow(i,m,iccp1)
-        appl_fert_yr(i,m,iccp1)    = appl_fert_yr(i,m,iccp1)    + appl_fertrow(i,m,iccp1)
-        ndep_amm_yr(i,m,iccp1)     = ndep_amm_yr(i,m,iccp1)     + ndep_ammrow(i,m,iccp1)
-        ndep_nit_yr(i,m,iccp1)     = ndep_nit_yr(i,m,iccp1)     + ndep_nitrow(i,m,iccp1)
-        bnf_yr(i,m,iccp1)          = bnf_yr(i,m,iccp1)          + bnfvegrow(i,m,iccp1)
-        nitrif_yr(i,m,iccp1)       = nitrif_yr(i,m,iccp1)       + nitrifvegrow(i,m,iccp1)
-        no_nit_yr(i,m,iccp1)       = no_nit_yr(i,m,iccp1)       + no_nitvegrow(i,m,iccp1)
-        no_denit_yr(i,m,iccp1)     = no_denit_yr(i,m,iccp1)     + no_denitvegrow(i,m,iccp1)
-        no_nitdenit_yr(i,m,iccp1)  = no_nitdenit_yr(i,m,iccp1)  + no_nitdenitvegrow(i,m,iccp1)
-        n2o_nit_yr(i,m,iccp1)      = n2o_nit_yr(i,m,iccp1)      + n2o_nitvegrow(i,m,iccp1)
-        n2o_denit_yr(i,m,iccp1)    = n2o_denit_yr(i,m,iccp1)    + n2o_denitvegrow(i,m,iccp1)
-        n2o_nitdenit_yr(i,m,iccp1) = n2o_nitdenit_yr(i,m,iccp1) + n2o_nitdenitvegrow(i,m,iccp1)
-        n2_denit_yr(i,m,iccp1)     = n2_denit_yr(i,m,iccp1)     + n2_denitvegrow(i,m,iccp1)
-        nvol_yr(i,m,iccp1)         = nvol_yr(i,m,iccp1)         + nvolvegrow(i,m,iccp1)
-        nleach_yr(i,m,iccp1)       = nleach_yr(i,m,iccp1)       + nleachvegrow(i,m,iccp1)
-        nhumtrs_yr(i,m,iccp1)      = nhumtrs_yr(i,m,iccp1)      + nhumtrsvegrow(i,m,iccp1)
-        nmineral_litr_yr(i,m,iccp1)= nmineral_litr_yr(i,m,iccp1)+ nmineralveg_litrrow(i,m,iccp1)
-        nmineral_humus_yr(i,m,iccp1)=nmineral_humus_yr(i,m,iccp1)+nmineralveg_humusrow(i,m,iccp1)
-        nimmobil_nh4_yr(i,m,iccp1) = nimmobil_nh4_yr(i,m,iccp1) + nimmobilveg_nh4row(i,m,iccp1)
-        nimmobil_no3_yr(i,m,iccp1) = nimmobil_no3_yr(i,m,iccp1) + nimmobilveg_no3row(i,m,iccp1)
+        if (Ncycle_on) then
+          appl_fert_yr(i,m,iccp1)    = appl_fert_yr(i,m,iccp1)    + appl_fertrow(i,m,iccp1)
+          ndep_amm_yr(i,m,iccp1)     = ndep_amm_yr(i,m,iccp1)     + ndep_ammrow(i,m,iccp1)
+          ndep_nit_yr(i,m,iccp1)     = ndep_nit_yr(i,m,iccp1)     + ndep_nitrow(i,m,iccp1)
+          bnf_yr(i,m,iccp1)          = bnf_yr(i,m,iccp1)          + bnfvegrow(i,m,iccp1)
+          nitrif_yr(i,m,iccp1)       = nitrif_yr(i,m,iccp1)       + nitrifvegrow(i,m,iccp1)
+          no_nit_yr(i,m,iccp1)       = no_nit_yr(i,m,iccp1)       + no_nitvegrow(i,m,iccp1)
+          no_denit_yr(i,m,iccp1)     = no_denit_yr(i,m,iccp1)     + no_denitvegrow(i,m,iccp1)
+          no_nitdenit_yr(i,m,iccp1)  = no_nitdenit_yr(i,m,iccp1)  + no_nitdenitvegrow(i,m,iccp1)
+          n2o_nit_yr(i,m,iccp1)      = n2o_nit_yr(i,m,iccp1)      + n2o_nitvegrow(i,m,iccp1)
+          n2o_denit_yr(i,m,iccp1)    = n2o_denit_yr(i,m,iccp1)    + n2o_denitvegrow(i,m,iccp1)
+          n2o_nitdenit_yr(i,m,iccp1) = n2o_nitdenit_yr(i,m,iccp1) + n2o_nitdenitvegrow(i,m,iccp1)
+          n2_denit_yr(i,m,iccp1)     = n2_denit_yr(i,m,iccp1)     + n2_denitvegrow(i,m,iccp1)
+          nvol_yr(i,m,iccp1)         = nvol_yr(i,m,iccp1)         + nvolvegrow(i,m,iccp1)
+          nleach_yr(i,m,iccp1)       = nleach_yr(i,m,iccp1)       + nleachvegrow(i,m,iccp1)
+          nhumtrs_yr(i,m,iccp1)      = nhumtrs_yr(i,m,iccp1)      + nhumtrsvegrow(i,m,iccp1)
+          nmineral_litr_yr(i,m,iccp1)= nmineral_litr_yr(i,m,iccp1)+ nmineralveg_litrrow(i,m,iccp1)
+          nmineral_humus_yr(i,m,iccp1)=nmineral_humus_yr(i,m,iccp1)+nmineralveg_humusrow(i,m,iccp1)
+          nimmobil_nh4_yr(i,m,iccp1) = nimmobil_nh4_yr(i,m,iccp1) + nimmobilveg_nh4row(i,m,iccp1)
+          nimmobil_no3_yr(i,m,iccp1) = nimmobil_no3_yr(i,m,iccp1) + nimmobilveg_no3row(i,m,iccp1)
+          if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
+            countc2n_litr(i,m,iccp1) = countc2n_litr(i,m,iccp1) + 1
+            c2n_litr_yr(i,m,iccp1)   = c2n_litr_yr(i,m,iccp1)     + c2nveg_litrrow(i,m,iccp1)
+          endif
+          if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
+            countc2n_humus(i,m,iccp1) = countc2n_humus(i,m,iccp1) + 1
+            c2n_humus_yr(i,m,iccp1)  = c2n_humus_yr(i,m,iccp1)    + c2nveg_humusrow(i,m,iccp1)
+          endif
+        endif
 
 !--------
         bnf_anthrop_yr_t(i,m) = bnf_anthrop_yr_t(i,m) + bnf_anthroprow(i,m)
@@ -6523,14 +6571,33 @@ contains
                       nrootmass_yr(i,m,j)  = nrootmassrow(i,m,j)
                       nrootmassns_yr(i,m,j)= nrootmassnsrow(i,m,j)
                       nrootmasss_yr(i,m,j) = nrootmasssrow(i,m,j)
-                      c2n_l_yr(i,m,j)      = c2nveg_lrow(i,m,j)
-                      c2n_s_yr(i,m,j)      = c2nveg_srow(i,m,j)
-                      c2n_r_yr(i,m,j)      = c2nveg_rrow(i,m,j)
-                      c2n_wp_yr(i,m,j)     = c2nveg_wprow(i,m,j)
-                      c2n_litr_yr(i,m,j)   = c2nveg_litrrow(i,m,j)
-                      c2n_humus_yr(i,m,j)  = c2nveg_humusrow(i,m,j)
                       nlitrmass_yr(i,m,j)  = nlitrmassrow(i,m,j)
                       soilnmas_yr(i,m,j)   = soilnmasrow(i,m,j)
+
+                      if (countc2n_l(i,m,j).ne.0) then
+                        c2n_l_yr(i,m,j)    = c2n_l_yr(i,m,j)/real(countc2n_l(i,m,j))
+                      endif
+                      if (countc2n_s(i,m,j).ne.0) then
+                        c2n_s_yr(i,m,j)    = c2n_s_yr(i,m,j)/real(countc2n_s(i,m,j))
+                      endif
+                      if (countc2n_r(i,m,j).ne.0) then
+                        c2n_r_yr(i,m,j)    = c2n_r_yr(i,m,j)/real(countc2n_r(i,m,j))
+                      endif
+                      if (countc2n_wp(i,m,j).ne.0) then
+                        c2n_wp_yr(i,m,j)   = c2n_wp_yr(i,m,j)/real(countc2n_wp(i,m,j))
+                      endif
+                      if (countc2n_litr(i,m,j).ne.0) then
+                        c2n_litr_yr(i,m,j) = c2n_litr_yr(i,m,j)/real(countc2n_litr(i,m,j))
+                      endif
+                      if (countc2n_humus(i,m,j).ne.0) then
+                        c2n_humus_yr(i,m,j)= c2n_humus_yr(i,m,j)/real(countc2n_humus(i,m,j))
+                      endif
+                      countc2n_l(i,m,j)    = 0
+                      countc2n_s(i,m,j)    = 0
+                      countc2n_r(i,m,j)    = 0
+                      countc2n_wp(i,m,j)   = 0
+                      countc2n_litr(i,m,j) = 0
+                      countc2n_humus(i,m,j)= 0
                     endif !for Ncycle_on
     925             continue
 
@@ -6543,11 +6610,15 @@ contains
                 no3_mass_yr(i,m,iccp1)  = no3_massrow(i,m,iccp1)
                 nlitrmass_yr(i,m,iccp1) = nlitrmassrow(i,m,iccp1)
                 soilnmas_yr(i,m,iccp1)  = soilnmasrow(i,m,iccp1)
-                if (Ncycle_on) then
-                  c2n_litr_yr(i,m,iccp1)  = c2nveg_litrrow(i,m,iccp1)
-                  c2n_humus_yr(i,m,iccp1) = c2nveg_humusrow(i,m,iccp1)
-                endif
                 barefrac=1.0
+                if (countc2n_litr(i,m,iccp1).ne.0) then
+                  c2n_litr_yr(i,m,iccp1) = c2n_litr_yr(i,m,iccp1)/real(countc2n_litr(i,m,iccp1))
+                endif
+                if (countc2n_humus(i,m,iccp1).ne.0) then
+                  c2n_humus_yr(i,m,iccp1)= c2n_humus_yr(i,m,iccp1)/real(countc2n_humus(i,m,iccp1))
+                endif
+                countc2n_litr(i,m,iccp1) = 0
+                countc2n_humus(i,m,iccp1)= 0
 
                 !> Add values to the per tile vars
                 do j=1,icc
@@ -6836,6 +6907,7 @@ contains
                   nmineral_humus_yr_g(i)= nmineral_humus_yr_g(i)+ nmineral_humus_yr_t(i,m)*FAREROT(i,m)
                   nimmobil_nh4_yr_g(i)  = nimmobil_nh4_yr_g(i)  + nimmobil_nh4_yr_t(i,m)  *FAREROT(i,m)
                   nimmobil_no3_yr_g(i)  = nimmobil_no3_yr_g(i)  + nimmobil_no3_yr_t(i,m)  *FAREROT(i,m)
+
                 endif !for Ncycle_on
     900         continue !m
 

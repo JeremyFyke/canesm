@@ -40,7 +40,7 @@ subroutine nlitter(il1,                il2,                sort,           fcanc
 ! 04 March 2019: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, nresorp_coeff, ntolerance
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, nresorp_coeff, ntolerance, c2n_lmin
 
 implicit none
 
@@ -85,9 +85,10 @@ real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !<N flux from ngleafma
 
 integer i,j
 character(8) :: pftkind
-real :: gleafltr_fr    !<fraction of C gleafmas falling as litter
-real :: stemltr_fr     !<fraction of C stemmass falling as litter
-real :: rootltr_fr     !<fraction of C rootmass falling as litter
+real :: temp1,temp2,temp3 !<temporary variable
+real :: gleafltr_fr       !<fraction of C gleafmas falling as litter
+real :: stemltr_fr        !<fraction of C stemmass falling as litter
+real :: rootltr_fr        !<fraction of C rootmass falling as litter
 real,dimension(ilg,icc)     :: ngleafmas_in    !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nstemmass_in    !<incoming stem N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: nrootmass_in    !<incoming root N mass before being updated (\f$g N/m^2\f$)
@@ -96,7 +97,9 @@ real,dimension(ilg,icc)     :: nstemmass_out   !<outgoing stem N mass after bein
 real,dimension(ilg,icc)     :: nrootmass_out   !<outgoing root N mass after being updated (\f$g N/m^2\f$)
 
 !-----
-
+temp1= 0.0
+temp2= 0.0
+temp3= 0.0
 gleafltr_fr= 0.0
 stemltr_fr = 0.0
 rootltr_fr = 0.0
@@ -123,19 +126,21 @@ do 100 i = il1, il2
 do 120 j= 1,icc
    pftkind = pftlist(j)
    do 130 i = il1, il2
-
+    if (fcancmx(i,j).gt.0.0) then
      !Fraction of gleafmas falling as litter
        if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
          if (ngleafmas(i,j).gt.0.0 .and. gleafmas(i,j).ne.0.0) then
 
-          gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/gleafmas(i,j)) * ngleafmas(i,j)
+          !gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/gleafmas(i,j)) * ngleafmas(i,j)
+          gl2bl_grass_nflux(i,j) = (gl2bl_grass_cflux(i,j)/(gl2bl_grass_cflux(i,j)+gleafmas(i,j))) * ngleafmas(i,j)
           ! CHECK THIS BACK AGAIN
           !gl2bl_grass_nflux(i,j) = gl2bl_grass_cflux(i,j)*1000./c2nveg_l(i,j)
 
          endif
        else !trees and crops
           if (gleafmas(i,j).ne.0.0) then
-             gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf converted to (kg C/m^2 .day)
+             temp1 = (deltat/963.62)*tltrleaf(i,j) !tltrleaf converted to (kg C/m^2 .day)
+             gleafltr_fr = temp1/(temp1+gleafmas(i,j))
           endif
        endif
 
@@ -164,21 +169,22 @@ do 120 j= 1,icc
 
      ! stem litter
      if (stemmass(i,j).ne.0.0) then
-        stemltr_fr = min((deltat/963.62)*tltrstem(i,j)/stemmass(i,j),1.0)
+        temp2 = (deltat/963.62)*tltrstem(i,j)
+        stemltr_fr = min(temp2/(temp2+stemmass(i,j)),1.0)
      endif
      nlitrveg_s(i,j)= stemltr_fr*nstemmass(i,j) !stem N mass falling as litter
+     temp2 = 0.0
      stemltr_fr = 0.0
 
      ! root litter
      if (rootmass(i,j).ne.0.0) then
-        rootltr_fr = min((deltat/963.62)*tltrroot(i,j)/rootmass(i,j),1.0)
+        temp3 = (deltat/963.62)*tltrroot(i,j)
+        rootltr_fr = min(temp3/(temp3+rootmass(i,j)),1.0)
      endif
      nlitrveg_r(i,j)= rootltr_fr*nrootmass(i,j) !root N mass falling as litter
-     ! if (j.eq.3) then
-     ! write(*,*)'in nlitter: tltrrooot(i,j), rootltr_fr= ',(deltat/963.62)*tltrroot(i,j),rootltr_fr
-     ! endif
+     temp3 = 0.0
      rootltr_fr = 0.0
-
+    endif !for fcancmx
 130 continue
 120 continue
 
@@ -187,7 +193,7 @@ do 120 j= 1,icc
 do 140 j= 1, icc
    pftkind = pftlist(j)
    do 150 i = il1, il2
-
+        if (spinfast.eq.1) then
            ngleafmas_in(i,j) = ngleafmas(i,j)
            nstemmass_in(i,j) = nstemmass(i,j)
            nrootmass_in(i,j) = nrootmass(i,j)
@@ -239,7 +245,7 @@ do 140 j= 1, icc
              write(*,*)'imbalance in nrootmass pool within the nlitter &
              subroutine at (i)=',i,'pft=',j
          endif
-
+       endif !spinfast
 150   continue
 140   continue
 
