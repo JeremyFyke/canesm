@@ -552,7 +552,7 @@ echo JOBDESC=$JOBDESC
 # Create the complete job string
 range="${date1}_${date2}"
 fout="${runid}_${range}_diag_job"
-if [ "$JOBDESC" != "" ] ; then
+if [ ! -z "${JOBDESC// }" ] ; then
   cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 fi
 rm -f $jobdefs
