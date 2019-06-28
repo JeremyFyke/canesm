@@ -1,22 +1,13 @@
 # CanESM: The Canadian Earth System Model
 
 CanESM is a fully coupled Earth System Model, developed at the *[Canadian Centre for Climate Modelling and Analysis](https://ec.gc.ca/ccmac-cccma/)*, 
-Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC).
-
-This respository includes all the source code, utilities and scripts used to compile and run CanESM5 and to do diagnostics on ECCCs High Performance Computers
+Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC). This respository includes all the source code, utilities and scripts used to compile and run CanESM5 and to do diagnostics on ECCC's High Performance Computers
 (see disclaimer regarding usage below; excludes 3rd party dependencies such as NetCDF).
 
-The version of the code on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), includes 
+
+The CanESM code is made openly available at [gitlab.com/cccma/canesm](https://gitlab.com/cccma/canesm). An internal version of the code is also maintained on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), and includes 
 [issue tracking](https://gitlab.science.gc.ca/CanESM/CanESM5/issues) and a [wiki](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/home). This is only available from within 
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
-
-## Purpose and scope
-
-This Version Control System is intended to help modernize coding practises and to improve reproducibility of runs. Currently the mandate of the system is strictly only for CMIP6,
-but the goal is to adopt this system for general development in the future. On the CCCma twiki page you will find a comprehensive backround document on the 
- [CanESM reproducibility strategy](http://wiki.cccma.ec.gc.ca/twiki/pub/Main/TechnicalDevelopmentAGCMVCS/cmip6_repeatability.pdf) and a practical
-[CanESM5/CMIP6 development guide](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf). Note: this repository does not include the full history of CanESM, it begins from
-a CanESM5 prototype.
 
 ## Layout
 
@@ -39,7 +30,19 @@ and is tracked by git in the super-repo. The code in each submodule and the supe
 The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a version of the 
 ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
-## Running and modifying CanESM from Version Control
+## License
+
+CanESM is distributed under the [Open Government License - Canada version 2.0](https://open.canada.ca/en/open-government-licence-canada)
+
+## Support disclaimer
+
+This code is made available on an as-is basis. lt has been tested only on the computing facilities
+within Environment and Climate Change Canada (ECCC). There is no guarantee that it will run on
+other platforms or if it does, that it will run correctly. No support of any kind will be made available
+to help users to run the model on their own system. README documents linked below describe the development 
+process  used on ECCC machines.
+
+## Running and modifying CanESM from Version Control (ECCC machines only!)
 
 - Running instructions: [Running\_readme.md](Running_readme.md).
 
@@ -47,13 +50,4 @@ ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
 - Diagnostics instructions: [Diagnostics\_readme.md](Diagnostics_readme.md)
 
-## Reporting issues
 
-If you identify specific bugs or problems in the code, you can report it by creating an [issue](https://gitlab.science.gc.ca/CanESM/CanESM5/issues).
-For feedback on running and development guidelines use the contacts below. System issues should continue to be reported to Fouad.
-
-
-## Contact
-
-For questions about using the Version Control System, and guidelines: 
-<neil.swart@canada.ca>, <jason.cole@canada.ca>, <john.scinocca@canada.ca>
