@@ -31,10 +31,10 @@ subroutine nallocate(il1,              il2,              fcancmx,          spinf
                      sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp, &
                      nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   ngleafmas,     &
                      ngleafmas_ns,     nstemmass,        nstemmass_ns,     nrootmass,        nrootmass_ns,  &
-                     tltrleaf,         deltat,           gleafmas,         re_alloc_sr2l,    ailcg,         &
-                     lfthrs,           radj,             iday,          &
-                     c2nveg_l,         c2nveg_s,         c2nveg_r,         leafns2s,         stemns2s,      &
-                     rootns2s,         ntchlveg,         ntchsveg,         ntchrveg,                        &
+                     tltrleaf,         deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l, &
+                     ailcg,            lfthrs,           radj,             iday,             c2nveg_l,      &
+                     c2nveg_s,         c2nveg_r,         leafns2s,         stemns2s,         rootns2s,      &
+                     ntchlveg,         ntchsveg,         ntchrveg,                                          &
                      !--- input variables above this line
                      nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
                      nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
@@ -80,6 +80,7 @@ real,dimension(ilg,icc)     :: nrootmass            !<root nitrogen mass for ind
 real,dimension(ilg,icc)     :: nrootmass_ns         !<non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)     :: tltrleaf             !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
 real,dimension(ilg,icc)     :: gleafmas             !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,dimension(ilg,icc)     :: gleafmas_ns          !<non-structural green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
 real,dimension(ilg,icc)     :: re_alloc_sr2l        !<reallocated non-structural C (i.e. NSC) from stem and root to leaves during leaf out
 real,dimension(ilg,icc)     :: ailcg                !<green lai for ctem's 9 pfts
 real,dimension(ilg,icc)     :: lfthrs               !<threshold lai to determine leaf status
@@ -111,11 +112,14 @@ integer i,j
 character(8) :: pftkind
 real :: temp, diff
 real :: gleafltr_fr                          !<fraction of gleafmas C falling as litter
+real :: ns2t_nleaf_ratio                     !<ratio of non-structural to total N leaf pools for individual PFTs
+real :: ns2t_cleaf_ratio                     !<ratio of non-structural to total C leaf pools for individual PFTs
 real :: ngleafmas_resorped                   !<resorped N from leaves in fall to be allocated to stem and roots
 real :: nstemns2t                            !<temporary ratio for non-structural to total S pool
 real :: nrootns2t                            !<temporary ratio for non-structural to total R pool
 real :: ns_r2sr                              !<temporary ratio for non-structural S to non-structural S+R pools
 real :: ns_s2sr                              !<temporary ratio for non-structural R to non-structural S+R pools
+real :: c_loss_frac_of_gleafmas_ns
 real,dimension(ilg,icc) :: nlitrveg_l        !<leaf N litterfall (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: nre_allocveg_sr2l !<total N to be reallocated from S and R to L during leaf out (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: naleaf            !<reduced allocation to leaves (\f$g N/m^2 day\f$)
@@ -127,7 +131,10 @@ real,dimension(ilg,icc) :: nrootmass_in      !<incoming root N mass before being
 real,dimension(ilg,icc) :: ngleafmas_out     !<outgoing green leaf N mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc) :: nstemmass_out     !<outgoing stem N mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc) :: nrootmass_out     !<outgoing root N mass after being updated (\f$g N/m^2\f$)
-
+real,dimension(ilg,icc) :: ncrespveg_l       !<total leaf nitrogen resorped back to S & R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: ncrespveg_s       !<leaf N resorped back to S to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: ncrespveg_r       !<leaf N resorped back to R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: nleafns2sveg      !<N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$) here calculated for a test
 
 !----- REMOVE FOLLOWING COMMENTS AFTER COMPLETING COMMENTS ABOVE
 
@@ -146,9 +153,11 @@ real,dimension(ilg,icc) :: nrootmass_out     !<outgoing root N mass after being 
 !-----
 diff = 0.0
 temp = 0.0
-
 gleafltr_fr= 0.0
 ngleafmas_resorped= 0.0
+ns2t_nleaf_ratio= 0.0
+ns2t_cleaf_ratio= 0.0
+c_loss_frac_of_gleafmas_ns= 0.0
 
 !-----
 
@@ -164,6 +173,10 @@ do 100 i = il1, il2
       nntchveg_l(i,j) = 0.0
       nntchveg_s(i,j) = 0.0
       nntchveg_r(i,j) = 0.0
+      ncrespveg_l(i,j)= 0.0
+      ncrespveg_s(i,j)= 0.0
+      ncrespveg_r(i,j)= 0.0
+      nleafns2sveg(i,j) = 0.0
       ngleafmas_in(i,j) = 0.0
       nstemmass_in(i,j) = 0.0
       nrootmass_in(i,j) = 0.0
@@ -215,39 +228,6 @@ do 120 j= 1,icc
 
          endif
 
-!---------------start of the newly added part
-! if (c2nveg_l(i,j).le.c2n_lmin(sort(j)) .and. nallocveg_l(i,j).ne.0.0) then
-!    !write(*,*)'1-----------------------------------j=',j
-!    nallocveg_s(i,j)= nallocveg_s(i,j) + nallocveg_l(i,j)*nstemmass(i,j)/(nstemmass(i,j)+nrootmass(i,j))
-!    nallocveg_r(i,j)= nallocveg_r(i,j) + nallocveg_l(i,j)*nrootmass(i,j)/(nstemmass(i,j)+nrootmass(i,j))
-!    nallocveg_l(i,j)= 0.0
-! endif
-!
-! if (c2nveg_s(i,j).le.c2n_smin(sort(j)) .and. nallocveg_s(i,j).ne.0.0) then
-!    ! write(*,*)'2/1-----------------------------------j=',j
-!    ! write(*,*)'c2nveg_s(i,j), c2n_smin(sort(j))= ',c2nveg_s(i,j), c2n_smin(sort(j))
-!    ! write(*,*)'nallocveg_l(i,j)= ',nallocveg_l(i,j)
-!    ! write(*,*)'nallocveg_s(i,j)= ',nallocveg_s(i,j)
-!    ! write(*,*)'nallocveg_r(i,j)= ',nallocveg_r(i,j)
-!    nallocveg_l(i,j)= nallocveg_l(i,j) + nallocveg_s(i,j)*ngleafmas(i,j)/(ngleafmas(i,j)+nrootmass(i,j))
-!    nallocveg_r(i,j)= nallocveg_r(i,j) + nallocveg_s(i,j)*nrootmass(i,j)/(ngleafmas(i,j)+nrootmass(i,j))
-!    nallocveg_s(i,j)= 0.0
-!    ! write(*,*)'2/2-----------------------------------j=',j
-!    ! write(*,*)'c2nveg_s(i,j), c2n_smin(sort(j))= ',c2nveg_s(i,j), c2n_smin(sort(j))
-!    ! write(*,*)'nallocveg_l(i,j)= ',nallocveg_l(i,j)
-!    ! write(*,*)'nallocveg_s(i,j)= ',nallocveg_s(i,j)
-!    ! write(*,*)'nallocveg_r(i,j)= ',nallocveg_r(i,j)
-! endif
-!
-! if (c2nveg_r(i,j).le.c2n_rmin(sort(j)) .and. nallocveg_r(i,j).ne.0.0) then
-!    ! write(*,*)'3-----------------------------------j=',j
-!    nallocveg_l(i,j)= nallocveg_l(i,j) + nallocveg_r(i,j)*ngleafmas(i,j)/(ngleafmas(i,j)+nstemmass(i,j))
-!    nallocveg_s(i,j)= nallocveg_s(i,j) + nallocveg_r(i,j)*nstemmass(i,j)/(ngleafmas(i,j)+nstemmass(i,j))
-!    nallocveg_r(i,j)= 0.0
-! endif
-
-!---------------end of the newly added part
-
      endif !fcancmx
      !
 
@@ -280,150 +260,182 @@ do 120 j= 1,icc
        endif !for nallocveg_l(i,j).ne.0.0
 
 !--- 3) RESORPTION OF LEAF NITROGEN DURING FALL
-!        !
-!        !leaf N resorption (i.e., reallocation of leaf N to stem and root during fall phenology mode) for deciduous trees
-!        !is set to 54% (following Yasumura et al., 2005) of the total gleafmas N falling as litter. We might need to replace
-!        !the fixed value of 54% in future by a time varying PFT-dependent resorption efficiency coeff. (nresorp_coeff)
-!
-!        !Fraction of gleafmas C falling as litter
-!        if (gleafmas(i,j).ne.0.0) then
-!           gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf is converted to (kg C/m^2 .day)
-!        endif
-!
-!        !gleafmas N resorped back
-!        ngleafmas_resorped = nresorp_coeff(sort(j))*gleafltr_fr*ngleafmas(i,j)
-!
-!        !resorped N from leaves to be allocated to stem and roots in proportion to their existing pool sizes
-!        temp = nstemmass(i,j) + nrootmass(i,j)
-!
-!        !for now, we use the following condition to allow resorption only after
-!        !summer solstice and avoid it on occasions in the spring season when lfstatus becomes 3.
-!        if (ngleafmas_resorped.gt.0.0 .and. ( (radj(i).gt.0. .and. iday.ge.172) .or. &
-!                                              (radj(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then
-!           if (temp.gt.0.0) then
-!              nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass(i,j)/temp
-!              nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
-!              temp = 0.0
-!           elseif (temp.eq.0.0) then
-!              ! since stem and root N pools are zero we can't proportionally allocate N
-!              ! split resorped N based on predetermined ratios
-!              nresorpedveg_s(i,j) = ngleafmas_resorped*0.75
-!              nresorpedveg_r(i,j) = ngleafmas_resorped*0.25
-!           endif
-!         endif
-     
+       !
+       !leaf N resorption (i.e., reallocation of leaf N to stem and root during fall phenology mode) for deciduous trees
+       !is set to 54% (following Yasumura et al., 2005) of the total gleafmas N falling as litter. We might need to replace
+       !the fixed value of 54% in future by a time varying PFT-dependent resorption efficiency coeff. (nresorp_coeff)
+
+       !Fraction of gleafmas C falling as litter
+       if (gleafmas(i,j).ne.0.0) then
+          gleafltr_fr = ((deltat/963.62)*tltrleaf(i,j))/gleafmas(i,j) !tltrleaf is converted to (kg C/m^2 .day)
+       endif
+
+       !gleafmas N resorped back
+       ngleafmas_resorped = nresorp_coeff(sort(j))*gleafltr_fr*ngleafmas(i,j)
+
+       !resorped N from leaves to be allocated to stem and roots in proportion to their existing pool sizes
+       temp = nstemmass(i,j) + nrootmass(i,j)
+
+       !for now, we use the following condition to allow resorption only after
+       !summer solstice and avoid it on occasions in the spring season when lfstatus becomes 3.
+       if (ngleafmas_resorped.gt.0.0 .and. ( (radj(i).gt.0. .and. iday.ge.172) .or. &
+                                             (radj(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then
+          if (temp.gt.0.0) then
+             nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass(i,j)/temp
+             nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
+             temp = 0.0
+          elseif (temp.eq.0.0) then
+             ! since stem and root N pools are zero we can't proportionally allocate N
+             ! split resorped N based on predetermined ratios
+             nresorpedveg_s(i,j) = ngleafmas_resorped*0.75
+             nresorpedveg_r(i,j) = ngleafmas_resorped*0.25
+          endif
+        endif
+
      endif ! for { lfstatus(i,j).eq.3  .and. pftkind =... }
 
 130 continue
 120 continue
 !
 !--- 4) REALLOCATION OF N FROM STEM AND ROOTS TO LEAVES DURING LEAF OUT
-!         !
-!         !similar to what we have done in C cycle, non-structural N will be reallocated from S and R to L
-!         !(for dcd trees and grasses) during early spring (max. growth mode) in order to push out leaves
-!         !faster following observation.
-!
-! do 140 j= 1,icc
-!         pftkind = pftlist(j)
-!   do 150 i = il1, il2
-!
-!      if (lfstatus(i,j).eq.1 .and. re_alloc_sr2l(i,j).gt.0.0 .and. ailcg(i,j).lt.lfthrs(i,j) .and. gleafmas(i,j).ne.0.0) then
-!         !take N from NSN stem and root to maintain min C:N ratio of new leaves.
-!         !when C reallocation happens (in phenology subroutine), we reallocate N as well, without
-!         !changing the current C:N ratio of leaves.
-!         !nre_allocveg_sr2l(i,j)= ((gleafmas(i,j)+(re_alloc_sr2l(i,j)/1000.))/gleafmas(i,j))*ngleafmas(i,j) !ask Vivek the 1000
-!         ! CHOOSE ONE OF THE FOLLOWING
-!         !nre_allocveg_sr2l(i,j)= ( re_alloc_sr2l(i,j)/c2nl_min(j) )
-!         !nre_allocveg_sr2l(i,j)= ( gleafmas(i,j)/c2nl_min(j) ) - ngleafmas(i,j)
-!         ! instead of using c2nl_min use current c2n ratio for leaves
-!         if (c2nveg_l(i,j).ne.0.0) then
-!            nre_allocveg_sr2l(i,j)= re_alloc_sr2l(i,j)/c2nveg_l(i,j)
-!         else
-!            nre_allocveg_sr2l(i,j)= 0.0
-!         endif
-!
-!         !for dcd trees
-!         if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
-!             (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
-!
-!            nstemns2t= nstemmass_ns(i,j)/nstemmass(i,j)
-!            nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
-!
-!            if (nstemns2t.lt.1.0 .and. nrootns2t.lt.1.0) then
-!                temp = nstemmass_ns(i,j)+nrootmass_ns(i,j)
-!                if (temp.ne.0.0) then
-!                  ns_s2sr = nstemmass_ns(i,j)/temp
-!                  ns_r2sr = nrootmass_ns(i,j)/temp
-!                  temp = 0.0
-!                endif
-!
-!               if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
-!                                         nre_allocveg_sr2l(i,j)*ns_s2sr .le. nstemmass_ns(i,j) .and. &
-!                                         nre_allocveg_sr2l(i,j)*ns_r2sr .le. nrootmass_ns(i,j)) then
-!
-!                  nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)*ns_s2sr
-!                  nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)*ns_r2sr
-!
-!               elseif(nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j)) .and. &
-!                                             nre_allocveg_sr2l(i,j) .le. nstemmass_ns(i,j)) then
-!
-!                  nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
-!                  nre_allocveg_r2l(i,j) = 0.0
-!
-!               elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
-!                                                      nre_allocveg_sr2l(i,j) .le. nrootmass_ns(i,j)) then
-!
-!                  nre_allocveg_s2l(i,j) = 0.0
-!                  nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
-!
-!               elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
-!
-!                  nre_allocveg_s2l(i,j) = 0.0
-!                  nre_allocveg_r2l(i,j) = 0.0
-!
-!               endif
-!
-!               nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
-!
-!            endif
-!
-!         endif
-!         !for grasses
-!         if (nrootmass(i,j).gt.0.0 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')) then
-!           nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
-!           if (nrootns2t .ne. 1.0) then ! if it's not all non-structural
-!            if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
-!               nre_allocveg_s2l(i,j) = 0.0
-!               nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
-!            else
-!               nre_allocveg_s2l(i,j) = 0.0
-!               nre_allocveg_r2l(i,j) = 0.0
-!            endif
-!            nre_allocveg_sr2l(i,j)=nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
-!           endif
-!         endif !for grasses
-!
-!      endif !for reallocation during leaf out period
-!
-! 150 continue
-! 140 continue
-!
-!--- 5 ) NITROGEN FROM NON-STRUCTURAL L, S, AND R POOLS TO THEIR STRUCTURAL COUNTERPARTS
-         !
-         !When C allocation from nsc to s (in ctem.f90) happens for L, S, and R, we allocate
-         !N as well, without changing the current C:N ratios of L, S, and R.
+        !
+        !similar to what we have done in C cycle, non-structural N will be reallocated from S and R to L
+        !(for dcd trees and grasses) during early spring (max. growth mode) in order to push out leaves
+        !faster following observation.
 
-do 180 j= 1,icc
+do 140 j= 1,icc
+        pftkind = pftlist(j)
+  do 150 i = il1, il2
+
+     if (lfstatus(i,j).eq.1 .and. re_alloc_sr2l(i,j).gt.0.0 .and. ailcg(i,j).lt.lfthrs(i,j) .and. gleafmas(i,j).ne.0.0) then
+        !take N from NSN stem and root to maintain min C:N ratio of new leaves.
+        !when C reallocation happens (in phenology subroutine), we reallocate N as well, without
+        !changing the current C:N ratio of leaves.
+        !nre_allocveg_sr2l(i,j)= ((gleafmas(i,j)+(re_alloc_sr2l(i,j)/1000.))/gleafmas(i,j))*ngleafmas(i,j) !ask Vivek the 1000
+        ! CHOOSE ONE OF THE FOLLOWING
+        !nre_allocveg_sr2l(i,j)= ( re_alloc_sr2l(i,j)/c2nl_min(j) )
+        !nre_allocveg_sr2l(i,j)= ( gleafmas(i,j)/c2nl_min(j) ) - ngleafmas(i,j)
+        ! instead of using c2nl_min use current c2n ratio for leaves
+        if (c2nveg_l(i,j).ne.0.0) then
+           nre_allocveg_sr2l(i,j)= re_alloc_sr2l(i,j)/c2nveg_l(i,j)
+        else
+           nre_allocveg_sr2l(i,j)= 0.0
+        endif
+
+        !for dcd trees
+        if (nstemmass(i,j).gt.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
+            (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+
+           nstemns2t= nstemmass_ns(i,j)/nstemmass(i,j)
+           nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
+
+           if (nstemns2t.lt.1.0 .and. nrootns2t.lt.1.0) then
+               temp = nstemmass_ns(i,j)+nrootmass_ns(i,j)
+               if (temp.ne.0.0) then
+                 ns_s2sr = nstemmass_ns(i,j)/temp
+                 ns_r2sr = nrootmass_ns(i,j)/temp
+                 temp = 0.0
+               endif
+
+              if (nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
+                                        nre_allocveg_sr2l(i,j)*ns_s2sr .le. nstemmass_ns(i,j) .and. &
+                                        nre_allocveg_sr2l(i,j)*ns_r2sr .le. nrootmass_ns(i,j)) then
+
+                 nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)*ns_s2sr
+                 nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)*ns_r2sr
+
+              elseif(nstemns2t .gt. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j)) .and. &
+                                            nre_allocveg_sr2l(i,j) .le. nstemmass_ns(i,j)) then
+
+                 nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
+                 nre_allocveg_r2l(i,j) = 0.0
+
+              elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .gt. min_ns2t_r(sort(j)) .and. &
+                                                     nre_allocveg_sr2l(i,j) .le. nrootmass_ns(i,j)) then
+
+                 nre_allocveg_s2l(i,j) = 0.0
+                 nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+
+              elseif(nstemns2t .le. min_ns2t_s(sort(j)) .and. nrootns2t .le. min_ns2t_r(sort(j))) then
+
+                 nre_allocveg_s2l(i,j) = 0.0
+                 nre_allocveg_r2l(i,j) = 0.0
+
+              endif
+
+              nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+
+           endif
+
+        endif
+        !for grasses
+        if (nrootmass(i,j).gt.0.0 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')) then
+          nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
+          if (nrootns2t .ne. 1.0) then ! if it's not all non-structural
+           if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
+              nre_allocveg_s2l(i,j) = 0.0
+              nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+           else
+              nre_allocveg_s2l(i,j) = 0.0
+              nre_allocveg_r2l(i,j) = 0.0
+           endif
+           nre_allocveg_sr2l(i,j)=nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+          endif
+        endif !for grasses
+
+     endif !for reallocation during leaf out period
+
+150 continue
+140 continue
+
+!--- 5 ) ncrespveg_l = N flux generated when C respiration reduces C:N ratio.
+
+! This situation is more apparent in leaf pool especially for the broad-leaf EVG trees during -ve NPP when
+! ntchlveg(i,j) is -ve. As a solution, we relocate N from both non-structural and structural leaf pools
+! to non-structural stem & root pools. It is not an unreasonable assumption to think of leaf as all being non-structural N.
+!
+
+do 160 j= 1,icc
    pftkind = pftlist(j)
+   do 170 i = il1, il2
+
+      if (ntchlveg(i,j).lt.0.0 .and. c2nveg_l(i,j).ne.0.0) then
+         !ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))
+         ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2nveg_l(i,j)
+         if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+            ncrespveg_s(i,j)= 0.0
+            ncrespveg_r(i,j)= ncrespveg_l(i,j)
+         else
+            ! temp= (1./c2n_smin(sort(j))) + (1./c2n_rmin(sort(j)))
+            ! ncrespveg_s(i,j)= ncrespveg_l(i,j)*((1./c2n_smin(sort(j)))/temp)
+            ! ncrespveg_r(i,j)= ncrespveg_l(i,j)*((1./c2n_rmin(sort(j)))/temp)
+            if (c2nveg_s(i,j).ne.0.0 .and. c2nveg_r(i,j).ne.0.0) then
+              temp= (1./c2nveg_s(i,j)) + (1./c2nveg_r(i,j))
+              ncrespveg_s(i,j)= ncrespveg_l(i,j)*((1./c2nveg_s(i,j))/temp)
+              ncrespveg_r(i,j)= ncrespveg_l(i,j)*((1./c2nveg_r(i,j))/temp)
+            endif
+         endif
+         temp = 0.0
+      endif
+
+170 continue
+160 continue
+
+!--- N netchange including all the above 5 allocation types
+!
+do 180 j= 1,icc
    do 190 i = il1, il2
 
-      nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
-                                         - nresorpedveg_s(i,j)   - nresorpedveg_r(i,j)
-      nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)
-      nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j)
+      nntchveg_l(i,j) =  nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+                       - nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
+      nntchveg_s(i,j) =  nallocveg_s(i,j)   - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)   &
+                       + ncrespveg_s(i,j)
+      nntchveg_r(i,j) =  nallocveg_r(i,j)   - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j)   &
+                       + ncrespveg_r(i,j)
 
 190 continue
 180 continue
+
 
 !--- Check mass conservation without actually updating the pools
 

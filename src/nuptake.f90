@@ -100,7 +100,7 @@ real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_no3  !<actual active 
 
 integer i,j,k, k1, k2, m
 character(8) :: pftkind
-real :: temp1, temp2_nh4, temp2_no3, total_nuptake_p, total_nuptake_a_ptnl
+real :: temp, temp_nh4, temp_no3, total_nuptake_p, total_nuptake_a_ptnl
 real,dimension(ilg,icc)   :: qfc_rz                 !<water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
 real,dimension(ilg,icc)   :: rootzw                 !<water content in rooting zone (\f$g/m2\f$)
 real,dimension(ilg,icc)   :: nconc_rzw_nh4          !<ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
@@ -121,9 +121,9 @@ real,dimension(ilg)       :: nuptake_a_ptnl_no3     !<grid avg. potential active
 
 !-----
 
-temp1    = 0.0
-temp2_nh4= 0.0
-temp2_no3= 0.0
+temp    = 0.0
+temp_nh4= 0.0
+temp_no3= 0.0
 total_nuptake_p= 0.0
 total_nuptake_a_ptnl= 0.0
 
@@ -137,7 +137,6 @@ do 100 i = il1, il2
        ndemandveg_l(i,j)    = 0.0
        ndemandveg_s(i,j)    = 0.0
        ndemandveg_r(i,j)    = 0.0
-       !ndemandveg(i,j)      = 0.0
        ndemandveg_wp(i,j)   = 0.0
        nconc_rzw_nh4(i,j)   = 0.0
        nconc_rzw_no3(i,j)   = 0.0
@@ -220,6 +219,7 @@ do 150 j= 1,icc
           ndemandveg_s(i,j)= stemmass(i,j)*1000./c2n_smin(sort(j))   !in (g N/m^2)
           ndemandveg_s(i,j)= max(0.0,ndemandveg_s(i,j) - nstemmass(i,j))
        endif
+
        if (rootmass(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
           !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
           ndemandveg_r(i,j)= rootmass(i,j)*1000./c2n_rmin(sort(j))   !in (g N/m^2)
@@ -317,16 +317,17 @@ do 250 j= 1,icc
 
     if (fcancmx(i,j).gt.0.0) then
 
-      temp1    = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
-      temp2_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
-      temp2_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
+      temp     = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
+      temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
+      temp_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
 
-      if (rootdpth(i,j).ne.0.0 .and. temp2_nh4.ne.0.0) then
-          nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*temp1/temp2_nh4 !in (g N/m2 day)
+      if (rootdpth(i,j).ne.0.0 .and. temp_nh4.ne.0.0) then
+          nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*temp/temp_nh4 !in (g N/m2 day)
       endif
-      if (rootdpth(i,j).ne.0.0 .and. temp2_no3.ne.0.0) then
-          nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*temp1/temp2_no3 !in (g N/m2 day)
+      if (rootdpth(i,j).ne.0.0 .and. temp_no3.ne.0.0) then
+          nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*temp/temp_no3 !in (g N/m2 day)
       endif
+      temp=0.0
 
       !--- grid avg. (g N/m2 day)
       nuptake_a_ptnl_nh4(i)  = nuptake_a_ptnl_nh4(i)  + nuptakeveg_a_ptnl_nh4(i,j)*fcancmx(i,j)
@@ -379,7 +380,11 @@ do 270 j= 1, icc
 
 
       ! testing Vivek's suggestion ---\
+! write(*,*)'in nuptake-----------------------------d'
+! write(*,*)'ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)= ',ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)
       nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j))
+! write(*,*)'in nuptake-----------------------------e'
+! write(*,*)'ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)= ',ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)
       nuptakeveg_p_no3(i,j)= 0.0
       nuptakeveg_a_actl_nh4(i,j)=0.0
       nuptakeveg_a_actl_no3(i,j)=0.0
@@ -391,10 +396,10 @@ do 270 j= 1, icc
 
       ! !---since nitrogen allocation is based on the nitrogen demand, the total uptake shouldn't be greater than the total demand.
       ! if (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j).ne.0.0) then
-      !     temp2_nh4 = nuptakeveg_nh4(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
-      !     temp2_no3 = nuptakeveg_no3(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
-      !     nuptakeveg_nh4(i,j)= min(nuptakeveg_nh4(i,j),ndemandveg_wp(i,j)*temp2_nh4)
-      !     nuptakeveg_no3(i,j)= min(nuptakeveg_no3(i,j),ndemandveg_wp(i,j)*temp2_no3)
+      !     temp_nh4 = nuptakeveg_nh4(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+      !     temp_no3 = nuptakeveg_no3(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+      !     nuptakeveg_nh4(i,j)= min(nuptakeveg_nh4(i,j),ndemandveg_wp(i,j)*temp_nh4)
+      !     nuptakeveg_no3(i,j)= min(nuptakeveg_no3(i,j),ndemandveg_wp(i,j)*temp_no3)
       ! endif
 
     endif !fcancmx

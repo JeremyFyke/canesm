@@ -163,7 +163,6 @@ do 120 j= 1,icc
             nlitrveg_l(i,j) = gleafltr_fr*ngleafmas(i,j)
 
         endif
-
      endif
      gleafltr_fr = 0.0
 
