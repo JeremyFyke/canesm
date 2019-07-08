@@ -604,17 +604,6 @@ do 120 i = il1, il2
      stemmass, rootmass, ngleafmas, nbleafmas, nstemmass, nrootmass, c2nveg_l,      &
      gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r)
 
-
-    ! if ( iday.gt.260) then
-    !  write(*,*)'iday = ',iday
-    !  write(*,*)'ailcg (1,2)= ',ailcg(1,2)
-    !  write(*,*)'Just after nlitter, tltrleaf= ',tltrleaf(1,2)*(deltat/963.62)
-    !  write(*,*)'Just after nlitter, gleaf mass = ',gleafmas(1,2)
-    !  write(*,*)'Just after nlitter, C gleaf litter fraction = ',(deltat/963.62)*tltrleaf(1,2)/gleafmas(1,2)
-    !  write(*,*)'Just after nlitter, nlitrveg_l = ',nlitrveg_l(1,2)
-    !  write(*,*)'Just after nlitter, N leaf litter fraction= ',nlitrveg_l(1,2)/ngleafmas(1,2)
-    ! endif
-
 !--- Nitrogen humification from nlitter pool to humus pool
 
      call nhumific(il1, il2, sort, fcancmx, spinfast, deltat, humtrsvg, nlitrmass, &
@@ -727,6 +716,7 @@ do 180 j= 1, icc
      !A) preventing -ve ngleafmas_ns(i,j) resulting from -ve nntchveg_l(i,j) during fall season for dcd trees
      if (lfstatus(i,j).eq.3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') &
                                                                                 .and. ngleafmas(i,j).gt.0.0) then
+
         !if it is fall for dcd species, L netchange (i.e., nntchveg_l) represents resorption and we cannot
         !take it out of NS pool alone. It needs to come out of both S and NS nitrogen pools.
         ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
@@ -741,11 +731,12 @@ do 180 j= 1, icc
         ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j)
 
      !C) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) is -ve & ncrespveg_l(i,j) is non-zero
-     elseif (ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. nleafns2sveg(i,j).eq.0.0 .and. &
-              ngleafmas(i,j).ne.0.0) then
+     elseif (ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. nleafns2sveg(i,j).eq.0.0) then
 
-        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
-        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+        if (ngleafmas(i,j).ne.0.0) then
+           ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+           ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+        endif
 
      !D) normal situation
      else
@@ -811,34 +802,33 @@ endif
                                                      max(0.,ns2t_nstem_ratio-min_ns2t_s(sort(j)))
 
       !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
-      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and.  &
-          (nstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0 &
-          .and. nstemmass(i,j).gt.0.0)  then
+      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. nstemmass(i,j).gt.0.0 .and. &
+           (nstemmass_ns(i,j)+real(use_spinfast)*(-nstemns2sveg(i,j)+nntchveg_s(i,j))).lt.0.0)  then
 
-          nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
-          nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
+          nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
+          nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j) + nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
 
       !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
       !   and nntchveg_s(i,j) is .lt. nstemns2sveg(i,j)
       elseif (nntchveg_s(i,j).gt.0.0 .and. nntchveg_s(i,j).lt.nstemns2sveg(i,j)) then
 
          nstemns2sveg(i,j)= nntchveg_s(i,j)
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j))
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j))
 
       !C) normal situation
       else
 
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*( nstemns2sveg(i,j))
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(- nstemns2sveg(i,j) + nntchveg_s(i,j))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j))
 
       endif
 
       nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
       if (nstemmass(i,j).ne.0.0) then
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) +real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  +real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
+         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
+         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
          nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
       endif
@@ -865,9 +855,8 @@ endif
                                                     max(0.,ns2t_nroot_ratio-min_ns2t_r(sort(j)))
 
       !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
-      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and.  &
-          (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0 &
-          .and. nrootmass(i,j).gt.0.0) then
+      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
+          (nrootmass_ns(i,j)+real(use_spinfast)*(-nrootns2sveg(i,j)+nntchveg_r(i,j))).lt.0.0) then
 
          nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
          nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
@@ -887,10 +876,12 @@ endif
         nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j))
 
       endif
+
       nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
+
       if (nrootmass(i,j).ne.0.0) then
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+         nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+         nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
          nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
       endif
 
@@ -901,8 +892,9 @@ endif
          ! write(*,*)'nrootmass(i,j)   = ',nrootmass(i,j)
          ! write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
          ! write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
-         ! write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
+         ! write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
          ! write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
+         ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          call xit ('nprocesses',-400)
      endif
 

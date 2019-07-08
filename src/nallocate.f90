@@ -399,16 +399,13 @@ do 160 j= 1,icc
    pftkind = pftlist(j)
    do 170 i = il1, il2
 
-      if (ntchlveg(i,j).lt.0.0 .and. c2nveg_l(i,j).ne.0.0) then
-         !ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))
+      if (ntchlveg(i,j).lt.0.0 .and. c2nveg_l(i,j).ne.0.0 .and. ngleafmas(i,j).gt.0.0) then
          ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2nveg_l(i,j)
+         ncrespveg_l(i,j)= min(ncrespveg_l(i,j),ngleafmas(i,j))
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
             ncrespveg_s(i,j)= 0.0
             ncrespveg_r(i,j)= ncrespveg_l(i,j)
          else
-            ! temp= (1./c2n_smin(sort(j))) + (1./c2n_rmin(sort(j)))
-            ! ncrespveg_s(i,j)= ncrespveg_l(i,j)*((1./c2n_smin(sort(j)))/temp)
-            ! ncrespveg_r(i,j)= ncrespveg_l(i,j)*((1./c2n_rmin(sort(j)))/temp)
             if (c2nveg_s(i,j).ne.0.0 .and. c2nveg_r(i,j).ne.0.0) then
               temp= (1./c2nveg_s(i,j)) + (1./c2nveg_r(i,j))
               ncrespveg_s(i,j)= ncrespveg_l(i,j)*((1./c2nveg_s(i,j))/temp)
@@ -442,6 +439,7 @@ do 180 j= 1,icc
 do 200 j= 1, icc
    do 210 i = il1, il2
       if (spinfast.eq.1) then
+
           ngleafmas_in(i,j)   = ngleafmas(i,j)
           nstemmass_in(i,j)   = nstemmass(i,j)
           nrootmass_in(i,j)   = nrootmass(i,j)
@@ -449,16 +447,18 @@ do 200 j= 1, icc
           nstemmass_out(i,j)  = nstemmass_in(i,j) + nntchveg_s(i,j)
           nrootmass_out(i,j)  = nrootmass_in(i,j) + nntchveg_r(i,j)
 
-          if (ngleafmas_out(i,j).lt.0.0) then
+          if (ngleafmas(i,j).ne.0.0 .and. ngleafmas_out(i,j).lt.0.0) then
               write(*,*)'ngleafmas lt zero at i=',i,' for pft=',j
               write(*,*)'ngleafmas_out = ',ngleafmas_out(i,j)
              call xit ('nallocate',-200)
           endif
+
           if (nstemmass_out(i,j).lt.0.0) then
              write(*,*)'nstemmass lt zero at i=',i,' for pft=',j
              write(*,*)'nstemmass_out = ',nstemmass_out(i,j)
              call xit ('nallocate',-300)
           endif
+
           if (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
              write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
              write(*,*)'nrootmass_out = ',nrootmass_out(i,j)
