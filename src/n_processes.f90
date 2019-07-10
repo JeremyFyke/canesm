@@ -245,7 +245,7 @@ real,intent(inout), dimension(ilg)       :: soilnmas_g     !<grid avg. soil orga
 
 !----- local variables
 
-real :: temp, temp1, temp2
+real :: temp, temp1, temp2, temp3, temp4
 integer ::  use_spinfast
 real :: ns2t_nleaf_ratio             !<ratio of non-structural to total N leaf pools for individual PFTs
 real :: ns2t_nstem_ratio             !<ratio of non-structural to total N stem pools for individual PFTs
@@ -314,6 +314,8 @@ real,dimension(ilg,icc)   :: ly_nrootmassmax  !<last year maximum of the N rootm
 temp = 0.0
 temp1= 0.0
 temp2= 0.0
+temp3= 0.0
+temp4= 0.0
 use_spinfast= 1
 ns2t_nleaf_ratio= 0.0
 ns2t_nstem_ratio= 0.0
@@ -731,12 +733,11 @@ do 180 j= 1, icc
         ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j)
 
      !C) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) is -ve & ncrespveg_l(i,j) is non-zero
-     elseif (ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. nleafns2sveg(i,j).eq.0.0) then
+     elseif (lfstatus(i,j).eq.3 .and. ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. &
+                                  nleafns2sveg(i,j).eq.0.0 .and. ngleafmas(i,j).ne.0.0) then
 
-        if (ngleafmas(i,j).ne.0.0) then
-           ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
-           ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
-        endif
+        ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+        ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
 
      !D) normal situation
      else
@@ -761,6 +762,9 @@ do 180 j= 1, icc
 
 
       !updating for brown leaf (for grasses) and leaf litter for other pfts
+      nlitrveg_l(i,j) = min(nlitrveg_l(i,j),ngleafmas(i,j)) !ngleafmas(i,j) is uptade above but nlitrveg_l(i,j) has been
+                                                            !calculated using previous day ngleafmas(i,j) thus needs to be
+                                                            !adjusted here to prevent -ve ngleafmas(i,j)
       if (ngleafmas(i,j).ne.0.0) then
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
                ngleafmas_ns(i,j)= ngleafmas_ns(i,j)- gl2bl_grass_nflux(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
@@ -789,7 +793,8 @@ do 180 j= 1, icc
 
 
 !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1 for crops' S & R pools
-if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
+!----     For now we skip spifast>1 for grasses as well as.
+if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ' .or. pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
    use_spinfast = 1.0
 else
    use_spinfast = spinfast
@@ -826,15 +831,63 @@ endif
 
       nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
+      !--- updating for nlitrveg_s
       if (nstemmass(i,j).ne.0.0) then
-         nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j)))
-         nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*(- nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j)))
-         nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
-      endif
+         temp1 = real(use_spinfast)*nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+         temp2 = real(use_spinfast)*nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+
+         ! normal situation
+         if ( (nstemmass_ns(i,j)-temp1).ge.0.0 .and. (nstemmass_s(i,j)-temp2).ge.0.0 ) then
+
+            nstemmass_ns(i,j)= nstemmass_ns(i,j) - temp1
+            nstemmass_s(i,j) = nstemmass_s(i,j)  - temp2
+
+         ! preventing -ve nstemmass_ns(i,j)
+         elseif ( (nstemmass_ns(i,j)-temp1).lt.0.0 .and. (nstemmass_s(i,j)-temp2).ge.0.0 ) then
+
+            temp3 = nstemmass_ns(i,j)/real(use_spinfast)
+            !temp2 is what was meant to come out of S pool
+            nlitrveg_s(i,j) = (temp2/real(use_spinfast)) + temp3
+
+            nstemmass_ns(i,j)= nstemmass_ns(i,j) - temp3*real(use_spinfast) !same as nstemmass_ns(i,j)= 0.0
+            nstemmass_s(i,j) = nstemmass_s(i,j)  - temp2
+            temp3 = 0.0
+
+         ! preventing -ve nstemmass_s(i,j)
+         elseif ( (nstemmass_ns(i,j)-temp1).ge.0.0 .and. (nstemmass_s(i,j)-temp2).lt.0.0) then
+
+            temp3 = nstemmass_s(i,j)/real(use_spinfast)
+            !temp1 is what was meant to come out of NS pool
+            nlitrveg_s(i,j) = (temp1/real(use_spinfast)) + temp3
+
+            nstemmass_ns(i,j)= nstemmass_ns(i,j) - temp1
+            nstemmass_s(i,j) = nstemmass_s(i,j)  - temp3*real(use_spinfast) !same as nstemmass_s(i,j)= 0.0
+            temp3 = 0.0
+
+         ! preventing -ve nstemmass_ns(i,j) & nstemmass_s(i,j)
+         elseif ( (nstemmass_ns(i,j)-temp1).lt.0.0 .and. (nstemmass_s(i,j)-temp2).lt.0.0) then
+
+            temp3 = nstemmass_ns(i,j)/real(use_spinfast)
+            temp4 = nstemmass_s(i,j)/real(use_spinfast)
+            nlitrveg_s(i,j) = temp3 + temp4
+
+            nstemmass_ns(i,j)= nstemmass_ns(i,j) - temp3*real(use_spinfast) !same as nstemmass_ns(i,j)= 0.0
+            nstemmass_s(i,j) = nstemmass_s(i,j)  - temp4*real(use_spinfast) !same as nstemmass_s(i,j) = 0.0
+            temp3 = 0.0
+            temp4 = 0.0
+
+         endif
+
+         temp1 = 0.0
+         temp2 = 0.0
+
+         nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
+
+      endif ! for nstemmass(i,j)
 
 
-      ! check for pool sizes here and crash if -ve
+      !--- check for pool sizes here and crash if -ve
       if (nstemmass_ns(i,j).lt.0.0 .or. nstemmass_s(i,j).lt.0.0 .or. nstemmass(i,j).lt.0.0) then
           write(*,*)'nstemmass/_ns/s lt zero at i=',i,' for pft=',j
           write(*,*)'nstemmass(i,j)   = ',nstemmass(i,j)
@@ -852,49 +905,103 @@ endif
       if (nrootmass(i,j).gt.0.0)  ns2t_nroot_ratio = nrootmass_ns(i,j)/nrootmass(i,j)
 
       if (nntchveg_r(i,j).gt.0.0) nrootns2sveg(i,j)= 16. * nntchveg_r(i,j) * &
-                                                    max(0.,ns2t_nroot_ratio-min_ns2t_r(sort(j)))
+                                                     max(0.,ns2t_nroot_ratio-min_ns2t_r(sort(j)))
 
       !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
       if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
-          (nrootmass_ns(i,j)+real(use_spinfast)*(-nrootns2sveg(i,j)+nntchveg_r(i,j))).lt.0.0) then
+          (nrootmass_ns(i,j)+real(use_spinfast)*(-nrootns2sveg(i,j)+nntchveg_r(i,j))).lt.0.0 ) then
 
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+
+            if ( abs(real(use_spinfast)*nntchveg_r(i,j)).lt.nrootmass(i,j) ) then
+              nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+              nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+            else
+              nrootmass_ns(i,j)= nrootmass_ns(i,j) + 1.0*(- nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+              nrootmass_s(i,j) = nrootmass_s(i,j)  + 1.0*( nrootns2sveg(i,j) + nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+            endif
 
       !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
       !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
       elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
 
         nrootns2sveg(i,j)= nntchveg_r(i,j)
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
-        nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j))
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
+        nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j))
 
       !C) normal situation
       else
 
-        nrootmass_ns(i,j)= nrootmass_ns(i,j) +real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
-        nrootmass_s(i,j) = nrootmass_s(i,j)  +real(use_spinfast)*( nrootns2sveg(i,j))
+        nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(- nrootns2sveg(i,j) + nntchveg_r(i,j))
+        nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j))
 
       endif
 
       nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
 
+      !--- updating for nlitrveg_r
       if (nrootmass(i,j).ne.0.0) then
-         nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
-         nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*(- nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
-         nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
-      endif
 
+         temp1 = real(use_spinfast)*nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+         temp2 = real(use_spinfast)*nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
 
-     ! check for pool sizes here and crash if -ve
+         ! normal situation
+         if ( (nrootmass_ns(i,j)-temp1).ge.0.0 .and. (nrootmass_s(i,j)-temp2).ge.0.0 ) then
+
+            nrootmass_ns(i,j)= nrootmass_ns(i,j) - temp1
+            nrootmass_s(i,j) = nrootmass_s(i,j)  - temp2
+
+         ! preventing -ve nrootmass_ns(i,j)
+         elseif ( (nrootmass_ns(i,j)-temp1).lt.0.0 .and. (nrootmass_s(i,j)-temp2).ge.0.0 ) then
+
+            temp3 = nrootmass_ns(i,j)/real(use_spinfast)
+            !temp2 is what was meant to come out of S pool
+            nlitrveg_r(i,j) = (temp2/real(use_spinfast)) + temp3
+
+            nrootmass_ns(i,j)= nrootmass_ns(i,j) - temp3*real(use_spinfast) !same as nrootmass_ns(i,j)= 0.0
+            nrootmass_s(i,j) = nrootmass_s(i,j)  - temp2
+            temp3 = 0.0
+
+         ! preventing -ve nrootmass_s(i,j)
+         elseif ( (nrootmass_ns(i,j)-temp1).ge.0.0 .and. (nrootmass_s(i,j)-temp2).lt.0.0) then
+
+            temp3 = nrootmass_s(i,j)/real(use_spinfast)
+            !temp1 is what was meant to come out of NS pool
+            nlitrveg_r(i,j) = (temp1/real(use_spinfast)) + temp3
+
+            nrootmass_ns(i,j)= nrootmass_ns(i,j) - temp1
+            nrootmass_s(i,j) = nrootmass_s(i,j)  - temp3*real(use_spinfast) !same as nrootmass_s(i,j)= 0.0
+            temp3 = 0.0
+
+         ! preventing -ve nrootmass_ns(i,j) & nrootmass_s(i,j)
+         elseif ( (nrootmass_ns(i,j)-temp1).lt.0.0 .and. (nrootmass_s(i,j)-temp2).lt.0.0) then
+
+            temp3 = nrootmass_ns(i,j)/real(use_spinfast)
+            temp4 = nrootmass_s(i,j)/real(use_spinfast)
+            nlitrveg_r(i,j) = temp3 + temp4
+
+            nrootmass_ns(i,j)= nrootmass_ns(i,j) - temp3*real(use_spinfast) !same as nrootmass_ns(i,j)= 0.0
+            nrootmass_s(i,j) = nrootmass_s(i,j)  - temp4*real(use_spinfast) !same as nrootmass_s(i,j) = 0.0
+            temp3 = 0.0
+            temp4 = 0.0
+
+         endif
+
+         temp1 = 0.0
+         temp2 = 0.0
+
+         nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
+
+      endif ! for nrootmass(i,j)
+
+     !--- check for pool sizes here and crash if -ve
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
          write(*,*)'nrootmass/_ns/s lt zero at i=',i,' for pft=',j
-         ! write(*,*)'nrootmass(i,j)   = ',nrootmass(i,j)
-         ! write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
-         ! write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
-         ! write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
-         ! write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
-         ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
+         write(*,*)'nrootmass(i,j)   = ',nrootmass(i,j)
+         write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
+         write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
+         write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
+         write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
+         write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          call xit ('nprocesses',-400)
      endif
 
