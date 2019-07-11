@@ -8,9 +8,11 @@
 
 
 
-subroutine nhumific(il1,      il2,       sort,     fcancmx,  spinfast,    &
-                    deltat,   humtrsvg,  nlitrmass,soilnmas, c2nveg_litr, &
-                   !--- input variables above this line
+subroutine nhumific(il1,       il2,      sort,       fcancmx,   &
+                    spinfast,  deltat,   humtrsvg, c2nveg_litr, &
+                   !--- input variables above this line         !
+                    nlitrmass, soilnmas,                        &
+                   !--- variables updated above this line
                     nhumtrsveg)
                    !--- output variables above this line
 
@@ -28,40 +30,37 @@ implicit none
 !ican: number of class pfts, currently 4
 
 !----- inputs
-integer                     :: il1         !<il1=1
-integer                     :: il2         !<il2=ilg (no. of grid cells in latitude circle)
-integer                     :: iday        !<day of year
-integer,intent(in)          :: spinfast    !<spinup factor for soil carbon & nitrogen pools
-integer,dimension(icc)      :: sort        !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-real,intent(in)             :: deltat      !<CTEM timestep in days
-real,dimension(ilg,icc)     :: fcancmx     !<max. fractional coverage of ctem's 9 pfts
-real,intent(in), dimension(ilg,iccp1) :: humtrsvg       !<c humification rate individual PFTs + bare (\f$kg c/m^2\f$)
-real,intent(in), dimension(ilg,iccp1) :: nlitrmass      !<litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,intent(in), dimension(ilg,iccp1) :: soilnmas       !<soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,intent(in), dimension(ilg,iccp1) :: c2nveg_litr    !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
+integer                                 :: il1            !<il1=1
+integer                                 :: il2            !<il2=ilg (no. of grid cells in latitude circle)
+integer                                 :: iday           !<day of year
+integer,intent(in)                      :: spinfast       !<spinup factor for soil carbon & nitrogen pools
+integer,dimension(icc)                  :: sort           !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+real,intent(in)                         :: deltat         !<CTEM timestep in days
+real,dimension(ilg,icc)                 :: fcancmx        !<max. fractional coverage of ctem's 9 pfts
+real,intent(in),dimension(ilg,iccp1)    :: humtrsvg       !<c humification rate individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in),dimension(ilg,iccp1)    :: c2nveg_litr    !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
 
 !----- outputs
+real,intent(out),dimension(ilg,iccp1)   :: nhumtrsveg     !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
 
-real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg     !<N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
-
+!----- updated vars
+real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !<N litter mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,iccp1) :: soilnmas       !<N soil organic mass for individual PFTs + bare (\f$g N/m^2\f$)
 
 !----- local variables
-
-integer i,j
+integer :: i,j
+real    :: temp
 real,dimension(ilg,iccp1)  :: nlitrmass_in    !<incoming N litter mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)  :: soilnmas_in     !<incoming N soil organic mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)  :: nlitrmass_out   !<outgoing N litter mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)  :: soilnmas_out    !<outgoing N soil organic mass before being updated (\f$g N/m^2\f$)
 
 !-----
+temp = 0.0
 
 do 100 i = il1, il2
    do 110 j = 1, iccp1
       nhumtrsveg(i,j)   = 0.0
       nlitrmass_in(i,j) = 0.0
       soilnmas_in(i,j)  = 0.0
-      nlitrmass_out(i,j)= 0.0
-      soilnmas_out(i,j) = 0.0
 110 continue
 100 continue
 
@@ -71,7 +70,7 @@ do 120 j= 1,icc
 
       if (nlitrmass(i,j).ne.0.0 .and. fcancmx(i,j).gt.0.0 .and. c2nveg_litr(i,j).ne.0.0) then
          nhumtrsveg(i,j) = humtrsvg(i,j)*(deltat/963.62)*1000./c2nveg_litr(i,j)
-         nhumtrsveg(i,j) = min(nhumtrsveg(i,j) , nlitrmass(i,j))
+         nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)))
       endif
 
 130 continue
@@ -85,39 +84,55 @@ do 135 i = il1, il2
    endif
 135 continue
 
-!--- Check mass conservation without actually updating the pools
+
+
+!--- Updating pools and checking the mass conservation
 
 do 140 j= 1, iccp1
    do 150 i = il1, il2
-      if (spinfast.eq.1) then
-        nlitrmass_in(i,j) = nlitrmass(i,j)
-        nlitrmass_out(i,j)= nlitrmass_in(i,j)- nhumtrsveg(i,j)
-        if (nlitrmass_out(i,j).lt.0.0) then
-            write(*,*)'nlitrmass lt zero at i=',i,' for pft=',j
-            write(*,*)'nlitrmass_in  = ',nlitrmass_in(i,j)
-            write(*,*)'nlitrmass_out = ',nlitrmass_out(i,j)
-            write(*,*)'nhumtrsveg    = ',nhumtrsveg(i,j)
-            call xit ('nhumific',-100)
-        endif
-        if (abs(nlitrmass_in(i,j) - nlitrmass_out(i,j) - nhumtrsveg(i,j)).gt.ntolerance) then
-            write(*,*)'imbalance in nlitrmasa pool within the nhumific &
-                       subroutine at (i)=',i,'pft=',j
-        endif
 
-        soilnmas_in(i,j)  = soilnmas(i,j)
-        soilnmas_out(i,j) = soilnmas_in(i,j) + nhumtrsveg(i,j)
-        if (soilnmas_out(i,j).lt.0.0) then
-            write(*,*)'soilnmas lt zero at i=',i,' for pft=',j
-            write(*,*)'soilnmas_in  = ',soilnmas_in(i,j)
-            write(*,*)'soilnmas_out = ',soilnmas_out(i,j)
-            write(*,*)'nhumtrsveg   = ',nhumtrsveg(i,j)
-            call xit ('nhumific',-200)
-        endif
-        if (abs(soilnmas_in(i,j) - soilnmas_out(i,j)+ nhumtrsveg(i,j)).gt.ntolerance)then
-            write(*,*)'imbalance in soilnmas pool within the nhumific &
-                       subroutine at (i)=',i,'pft=',j
-        endif
-      endif !spinfast
+      nlitrmass_in(i,j)= nlitrmass(i,j) !to check the balance
+      soilnmas_in(i,j) = soilnmas(i,j)
+
+      !--- 1) nlitrmass
+
+      nlitrmass(i,j)= nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j)
+
+      if (nlitrmass(i,j) .lt. 0.0) then
+         write(*,*)'nlitrmass lt zero in nhumific.f90 at i=',i,' for pft=',j
+         write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
+         write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
+         temp = real(spinfast)*nhumtrsveg(i,j)
+         nhumtrsveg(i,j) = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
+         nlitrmass(i,j)  = 0.0
+         temp = 0.0
+      endif
+
+      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j) ) .gt.ntolerance &
+                                                                         .and. spinfast.eq.1) then
+         write(*,*)'imbalance in nlitrmass pool within the nhumific subroutine at (i)=',i,'pft=',j
+         call xit ('nhumific',-100)
+      endif
+
+
+      !--- 2) soilnmas
+
+      soilnmas(i,j)= soilnmas(i,j) + real(spinfast)*nhumtrsveg(i,j)
+
+      if (soilnmas(i,j) .lt. 0.0) then
+         write(*,*)'soilnmas lt zero in nhumific.f90 at i=',i,' for pft=',j
+         write(*,*)'soilnmas(i,j)  = ',soilnmas(i,j)
+         write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
+         call xit ('nhumific',-200)
+      endif
+
+      if ( (soilnmas_in(i,j) - soilnmas(i,j) + real(spinfast)*nhumtrsveg(i,j) ) .gt.ntolerance &
+                                                                         .and. spinfast.eq.1) then
+         write(*,*)'imbalance in soilnmas pool within the nhumific subroutine at (i)=',i,'pft=',j
+         call xit ('nhumific',-300)
+      endif
+
 
 150   continue
 140   continue

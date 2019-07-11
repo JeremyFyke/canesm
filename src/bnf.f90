@@ -51,13 +51,15 @@ real,dimension(ilg,ignd)    :: zbotw    !<bottom of soil layers
 real,dimension(ilg,ignd)    :: THFC     !<field capacity soil moisture content
 real,dimension(ilg,ignd)    :: THLW     !<wilting point soil moisture content
 real,dimension(ilg,ignd)    :: delzw    !<thicknesses of the soil layers
-real,dimension(ilg,iccp1)   :: nh4_mass !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
-real,intent(out),dimension(ilg,iccp1) :: bnfveg       !<total bnf (natural+anthropogenic) for individual pfts (g N/m2 day; per m2 of PFT and bare area)
-real,intent(out),dimension(ilg)       :: bnf_anthrop  !<grid avg. anthropogenic bnf (g.N/m2.day), per m2 grid cell area
-real,intent(out),dimension(ilg)       :: bnf_natural  !<grid avg. natural bnf (g.N/m2.day), per m2 grid cell area
-real,intent(out),dimension(ilg)       :: bnf          !<grid avg. total bnf (natural+anthropogenic; g.N/m2.day), per m2 grid cell area
+real,intent(out),dimension(ilg,iccp1)   :: bnfveg       !<total bnf (natural+anthropogenic) for individual pfts (g N/m2 day; per m2 of PFT and bare area)
+real,intent(out),dimension(ilg)         :: bnf_anthrop  !<grid avg. anthropogenic bnf (g.N/m2.day), per m2 grid cell area
+real,intent(out),dimension(ilg)         :: bnf_natural  !<grid avg. natural bnf (g.N/m2.day), per m2 grid cell area
+real,intent(out),dimension(ilg)         :: bnf          !<grid avg. total bnf (natural+anthropogenic; g.N/m2.day), per m2 grid cell area
+
+!----- updated vars
+real,intent(inout),dimension(ilg,iccp1) :: nh4_mass     !<ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- local variables
 integer i,j,k
@@ -67,7 +69,6 @@ real,dimension(ilg)      :: barefrac       !<bare fraction of grid cell
 real,dimension(ilg,iccp1):: fbnf_t         !<function of soil temperature: fbnf_t=2**(0.1*(T-25)) where soil temperature in C
 real,dimension(ilg,ignd) :: fbnf_sw        !<soil wetness: fbnf_sw = (thliq-THLW)/(THFC-THLW)
 real,dimension(ilg,iccp1):: nh4_mass_in    !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1):: nh4_mass_out   !<outgoing ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1):: solctempavg    !<soil carbon pool temperature (K) averaged over the soil layers above bnfdpth
 real,dimension(ilg,iccp1,ignd):: fracarb   !<fraction of carbon in each soil layer for individual pfts + bare ground
 real :: zcarbon
@@ -91,7 +92,6 @@ do 100 i = il1, il2
     do 110 j= 1, iccp1
        bnfveg(i,j)      = 0.0
        nh4_mass_in(i,j) = 0.0
-       nh4_mass_out(i,j)= 0.0
        solctempavg(i,j) = 0.0
        fbnf_t(i,j)      = 0.0
        do 111 k= 1, ignd
@@ -206,27 +206,25 @@ do 280 i = il1, il2
 !    500 format(1x,2(i4,1x),3(f14.12,1x))
 280 continue
 
-!---checking the mass conservation
+!---Updating pools and checking the mass conservation
 
 do 290 j= 1, iccp1
    do 300 i = il1, il2
 
-      if (spinfast.eq.1) then
-          nh4_mass_in(i,j)  = nh4_mass(i,j) !to check the balance
-          nh4_mass_out(i,j) = nh4_mass(i,j) + bnfveg(i,j)
+     nh4_mass_in(i,j) = nh4_mass(i,j) !to check the balance
+     nh4_mass(i,j)    = nh4_mass(i,j) + real(spinfast)*bnfveg(i,j)
 
-          if (nh4_mass_out(i,j) .lt. 0.0) then
-              write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j,''
-              write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-              call xit ('bnf',-200)
-          endif
+     if (nh4_mass(i,j).lt.0.0) then
+        write(*,*)'nh4_mass lt zero in bnf.f90 at i = ',i,' for pft=',j
+        write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
+        write(*,*)'bnfveg(i,j)   = ',bnfveg(i,j)
+        call xit ('bnf',-100)
+     endif
 
-          if (abs(nh4_mass_in(i,j) - nh4_mass_out(i,j) + bnfveg(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in ammonium pool within the bnf &
-                         subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-          endif
-
-      endif
+     if ( (nh4_mass_in(i,j)-nh4_mass(i,j)+bnfveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
+        write(*,*)'imbalance in ammonium pool within the bnf subroutine at (i)=',i,'pft=',j !j=10 is bareground
+        call xit ('bnf',-200)
+     endif
 
 300   continue
 290   continue

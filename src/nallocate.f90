@@ -29,16 +29,18 @@
 
 subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,      &
                      sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp, &
-                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   ngleafmas,     &
-                     ngleafmas_ns,     nstemmass,        nstemmass_ns,     nrootmass,        nrootmass_ns,  &
-                     tltrleaf,         deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l, &
-                     ailcg,            lfthrs,           radj,             iday,             c2nveg_l,      &
-                     c2nveg_s,         c2nveg_r,         leafns2s,         stemns2s,         rootns2s,      &
-                     ntchlveg,         ntchsveg,         ntchrveg,                                          &
-                     !--- input variables above this line
+                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,      &
+                     deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,         &
+                     lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,      &
+                     c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,      &
+                     ntchsveg,         ntchrveg,                                                            &
+                     !--- input variables above this line                                                   !
+                     ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,  &
+                     nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,                     &
+                     !--- variables updated above this line                                                 !
                      nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
                      nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
-                 !--- output variables above this line
+                     !--- output variables above this line
 
 !-------------------------------------------------
 ! 06 Nov. 2018: A. Asaadi
@@ -62,37 +64,44 @@ integer,intent(in)          :: spinfast  !<spinup factor for soil carbon & nitro
 integer,dimension(ilg,icc)  :: lfstatus  !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
 integer,dimension(icc)      :: sort      !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real                        :: deltat    !<CTEM timestep in days
-real,dimension(ilg)         :: radj      !<latitude in radians
-real,dimension(ilg,icc)     :: fcancmx              !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg,icc)     :: ndemandveg_l         !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: ndemandveg_s         !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: ndemandveg_r         !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: ndemandveg_wp        !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: nuptakeveg_p_nh4     !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$
-real,dimension(ilg,icc)     :: nuptakeveg_nh4       !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: nuptakeveg_p_no3     !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: nuptakeveg_no3       !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)     :: ngleafmas            !<green leaf N mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: ngleafmas_ns         !<non-structural green leaf N mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass            !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nstemmass_ns         !<non-structural stem N mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass            !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: nrootmass_ns         !<non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)     :: tltrleaf             !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
-real,dimension(ilg,icc)     :: gleafmas             !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)     :: gleafmas_ns          !<non-structural green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,icc)     :: re_alloc_sr2l        !<reallocated non-structural C (i.e. NSC) from stem and root to leaves during leaf out
-real,dimension(ilg,icc)     :: ailcg                !<green lai for ctem's 9 pfts
-real,dimension(ilg,icc)     :: lfthrs               !<threshold lai to determine leaf status
-real,dimension(ilg,icc)     :: c2nveg_l             !<simulated daily C:N ratio for leaves
-real,dimension(ilg,icc)     :: c2nveg_s             !<simulated daily C:N ratio for stem
-real,dimension(ilg,icc)     :: c2nveg_r             !<simulated daily C:N ratio for roots
-real,dimension(ilg,icc)     :: leafns2s             !<carbon flux from non-structural to structural leaf pool (\f$kg C/m^2.day\f$)
-real,dimension(ilg,icc)     :: stemns2s             !<carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
-real,dimension(ilg,icc)     :: rootns2s             !<carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
-real,dimension(ilg,icc)     :: ntchlveg             !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)     :: ntchsveg             !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)     :: ntchrveg             !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg)         :: radj                 !<latitude in radians
+real,intent(in),dimension(ilg,icc)     :: fcancmx              !<max. fractional coverage of ctem's 9 pfts
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_l         !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_s         !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_r         !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_wp        !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: nuptakeveg_p_nh4     !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$
+real,intent(in),dimension(ilg,icc)     :: nuptakeveg_nh4       !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: nuptakeveg_p_no3     !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: nuptakeveg_no3       !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: gleafmas             !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,intent(in),dimension(ilg,icc)     :: gleafmas_ns          !<non-structural green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
+real,intent(in),dimension(ilg,icc)     :: re_alloc_sr2l        !<reallocated non-structural C (i.e. NSC) from stem and root to leaves during leaf out
+real,intent(in),dimension(ilg,icc)     :: ailcg                !<green lai for ctem's 9 pfts
+real,intent(in),dimension(ilg,icc)     :: lfthrs               !<threshold lai to determine leaf status
+real,intent(in),dimension(ilg,icc)     :: c2nveg_l             !<simulated daily C:N ratio for leaves
+real,intent(in),dimension(ilg,icc)     :: c2nveg_s             !<simulated daily C:N ratio for stem
+real,intent(in),dimension(ilg,icc)     :: c2nveg_r             !<simulated daily C:N ratio for roots
+real,intent(in),dimension(ilg,icc)     :: leafns2s             !<carbon flux from non-structural to structural leaf pool (\f$kg C/m^2.day\f$)
+real,intent(in),dimension(ilg,icc)     :: stemns2s             !<carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
+real,intent(in),dimension(ilg,icc)     :: rootns2s             !<carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
+real,intent(in),dimension(ilg,icc)     :: ntchlveg             !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ntchsveg             !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ntchrveg             !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: tltrleaf             !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
+
+!----- updated vars
+
+real,intent(inout),dimension(ilg,icc)     :: ngleafmas            !<green leaf N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: ngleafmas_ns         !<non-structural green leaf N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: ngleafmas_s          !<structural green leaf N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nstemmass            !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nstemmass_ns         !<non-structural stem N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nstemmass_s          !<structural stem N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nrootmass            !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nrootmass_ns         !<non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nrootmass_s          !<structural root N mass for individual PFTs (\f$g N/m^2\f$)
+
 
 !----- outputs
 
@@ -108,11 +117,13 @@ real,intent(out),dimension(ilg,icc)   :: nntchveg_s        !<N net change in nst
 real,intent(out),dimension(ilg,icc)   :: nntchveg_r        !<N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 
 !----- local variables
-integer i,j
+integer :: i, j, use_spinfast
 character(8) :: pftkind
 real :: temp, diff
 real :: gleafltr_fr                          !<fraction of gleafmas C falling as litter
 real :: ns2t_nleaf_ratio                     !<ratio of non-structural to total N leaf pools for individual PFTs
+real :: ns2t_nstem_ratio                     !<ratio of non-structural to total N stem pools for individual PFTs
+real :: ns2t_nroot_ratio                     !<ratio of non-structural to total N root pools for individual PFTs
 real :: ns2t_cleaf_ratio                     !<ratio of non-structural to total C leaf pools for individual PFTs
 real :: ngleafmas_resorped                   !<resorped N from leaves in fall to be allocated to stem and roots
 real :: nstemns2t                            !<temporary ratio for non-structural to total S pool
@@ -128,13 +139,14 @@ real,dimension(ilg,icc) :: naroot            !<reduced allocation to root (\f$g 
 real,dimension(ilg,icc) :: ngleafmas_in      !<incoming green leaf N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc) :: nstemmass_in      !<incoming stem N mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc) :: nrootmass_in      !<incoming root N mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc) :: ngleafmas_out     !<outgoing green leaf N mass after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc) :: nstemmass_out     !<outgoing stem N mass after being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc) :: nrootmass_out     !<outgoing root N mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc) :: ncrespveg_l       !<total leaf nitrogen resorped back to S & R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: ncrespveg_s       !<leaf N resorped back to S to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: ncrespveg_r       !<leaf N resorped back to R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc) :: nleafns2sveg      !<N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$) here calculated for a test
+real,dimension(ilg,icc) :: nleafns2sveg      !<N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: nstemns2sveg      !<N flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: nrootns2sveg      !<N flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc) :: temp_ns           !<temporary variable to store N netchange associated with non-structural pools
+real,dimension(ilg,icc) :: temp_s            !<temporary variable to store N netchange associated with structural pools
 
 !----- REMOVE FOLLOWING COMMENTS AFTER COMPLETING COMMENTS ABOVE
 
@@ -153,19 +165,24 @@ real,dimension(ilg,icc) :: nleafns2sveg      !<N flux from non-structural to str
 !-----
 diff = 0.0
 temp = 0.0
-gleafltr_fr= 0.0
+gleafltr_fr  = 0.0
+use_spinfast = 1
 ngleafmas_resorped= 0.0
-ns2t_nleaf_ratio= 0.0
-ns2t_cleaf_ratio= 0.0
+ns2t_nleaf_ratio  = 0.0
+ns2t_nstem_ratio  = 0.0
+ns2t_nroot_ratio  = 0.0
+ns2t_cleaf_ratio  = 0.0
 c_loss_frac_of_gleafmas_ns= 0.0
 
 !-----
 
 do 100 i = il1, il2
    do 110 j = 1, icc
-      naleaf(i,j)= 0.0
-      nastem(i,j)= 0.0
-      naroot(i,j)= 0.0
+      temp_ns(i,j)= 0.0
+      temp_s(i,j) = 0.0
+      naleaf(i,j) = 0.0
+      nastem(i,j) = 0.0
+      naroot(i,j) = 0.0
       nallocveg_l(i,j)= 0.0
       nallocveg_s(i,j)= 0.0
       nallocveg_r(i,j)= 0.0
@@ -177,12 +194,11 @@ do 100 i = il1, il2
       ncrespveg_s(i,j)= 0.0
       ncrespveg_r(i,j)= 0.0
       nleafns2sveg(i,j) = 0.0
+      nstemns2sveg(i,j) = 0.0
+      nrootns2sveg(i,j) = 0.0
       ngleafmas_in(i,j) = 0.0
       nstemmass_in(i,j) = 0.0
       nrootmass_in(i,j) = 0.0
-      ngleafmas_out(i,j)= 0.0
-      nstemmass_out(i,j)= 0.0
-      nrootmass_out(i,j)= 0.0
       nresorpedveg_s(i,j)= 0.0
       nresorpedveg_r(i,j)= 0.0
       nre_allocveg_sr2l(i,j)= 0.0
@@ -209,7 +225,7 @@ do 120 j= 1,icc
 
             nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp(i,j)
 
-!
+        !
         !B) in proportion to their minimum C:N ratios
         else
            if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then
@@ -229,7 +245,7 @@ do 120 j= 1,icc
          endif
 
      endif !fcancmx
-     !
+
 
 !--- 2) NO NITROGEN ALLOCATION TO LEAVES DURING LEAF FALL
      !
@@ -402,6 +418,12 @@ do 160 j= 1,icc
       if (ntchlveg(i,j).lt.0.0 .and. c2nveg_l(i,j).ne.0.0 .and. ngleafmas(i,j).gt.0.0) then
          ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2nveg_l(i,j)
          ncrespveg_l(i,j)= min(ncrespveg_l(i,j),ngleafmas(i,j))
+
+
+!!!!!!!!!!!! JUST FOR NOW UNTIL UPDATING THE POOLS IN EACH SUBROUTINE
+         ncrespveg_l(i,j)= 0.0
+
+
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
             ncrespveg_s(i,j)= 0.0
             ncrespveg_r(i,j)= ncrespveg_l(i,j)
@@ -432,51 +454,320 @@ do 180 j= 1,icc
 
 190 continue
 180 continue
+!--------------------------------------------------------------
 
+!--- Updating pools and checking the mass conservation
 
-!--- Check mass conservation without actually updating the pools
+!--- 1) N GREEN LEAF MASS
 
 do 200 j= 1, icc
+   pftkind = pftlist(j)
    do 210 i = il1, il2
-      if (spinfast.eq.1) then
 
-          ngleafmas_in(i,j)   = ngleafmas(i,j)
-          nstemmass_in(i,j)   = nstemmass(i,j)
-          nrootmass_in(i,j)   = nrootmass(i,j)
-          ngleafmas_out(i,j)  = ngleafmas_in(i,j) + nntchveg_l(i,j)
-          nstemmass_out(i,j)  = nstemmass_in(i,j) + nntchveg_s(i,j)
-          nrootmass_out(i,j)  = nrootmass_in(i,j) + nntchveg_r(i,j)
+     ngleafmas_in(i,j) = ngleafmas(i,j)
 
-          if (ngleafmas(i,j).ne.0.0 .and. ngleafmas_out(i,j).lt.0.0) then
-              write(*,*)'ngleafmas lt zero at i=',i,' for pft=',j
-              write(*,*)'ngleafmas_out = ',ngleafmas_out(i,j)
-             call xit ('nallocate',-200)
-          endif
+     if (ngleafmas(i,j).ne.0.0)  ns2t_nleaf_ratio = ngleafmas_ns(i,j)/ngleafmas(i,j)
 
-          if (nstemmass_out(i,j).lt.0.0) then
-             write(*,*)'nstemmass lt zero at i=',i,' for pft=',j
-             write(*,*)'nstemmass_out = ',nstemmass_out(i,j)
-             call xit ('nallocate',-300)
-          endif
+     !N from non-structural L pool to its structural counterpart
+     if (nntchveg_l(i,j).gt.0.0) nleafns2sveg(i,j)= 16. * nntchveg_l(i,j) * &
+                                                    max(0.,ns2t_nleaf_ratio-min_ns2t_l(sort(j)))
 
-          if (nrootmass_out(i,j).lt.0.0 .and. j.le.icc) then
-             write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
-             write(*,*)'nrootmass_out = ',nrootmass_out(i,j)
-             call xit ('nallocate',-400)
-          endif
+     !A) preventing -ve ngleafmas_ns(i,j) resulting from -ve nntchveg_l(i,j) during fall season for dcd trees
+     if (lfstatus(i,j).eq.3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') &
+                                                                             .and. ngleafmas(i,j).gt.0.0) then
+        ! if it is fall for dcd species, L netchange (i.e., nntchveg_l) represents resorption and we cannot
+        ! take it out of NS pool alone. It needs to come out of both S and NS nitrogen pools.
+        temp_ns(i,j) = nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+        temp_s(i,j)  = nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
 
-         if (abs(ngleafmas_in(i,j) - ngleafmas_out(i,j) + nntchveg_l(i,j)).gt.ntolerance) then
-             write(*,*)'imbalance in ngleafmas pool within the nallocate subroutine at (i)=',i,'pft=',j
+     !B) preventing -ve ngleafmas_ns(i,j) when nntchveg_l(i,j) & nleafns2sveg(i,j) are both +ve
+     !   and nntchveg_l(i,j) .lt. nleafns2sveg(i,j)
+     elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j)) then
+
+        nleafns2sveg(i,j)= nntchveg_l(i,j)
+        temp_ns(i,j) = nntchveg_l(i,j)
+        temp_s(i,j)  = 0.0
+
+     !C) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) is -ve & ncrespveg_l(i,j) is non-zero
+     elseif (lfstatus(i,j).eq.3 .and. ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. &
+                                  nleafns2sveg(i,j).eq.0.0 .and. ngleafmas(i,j).ne.0.0) then
+
+        temp_ns(i,j) = nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+        temp_s(i,j)  = nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+
+     !D) normal situation
+     else
+
+        temp_ns(i,j) = nntchveg_l(i,j)
+        temp_s(i,j)  = 0.0
+
+     endif
+
+     ngleafmas_ns(i,j)= ngleafmas_ns(i,j) - nleafns2sveg(i,j) + temp_ns(i,j)
+     ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + temp_s(i,j)
+     ngleafmas(i,j)   = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
+
+     if (ngleafmas_ns(i,j) .lt. 0.0) then
+         write(*,*)'ngleafmas_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'ngleafmas_ns(i,j)= ',ngleafmas_ns(i,j)
+         write(*,*)'nntchveg_l(i,j)  = ',nntchveg_l(i,j)
+         write(*,*)'temp_ns(i,j)     = ',temp_ns(i,j)
+         write(*,*)'nleafns2sveg(i,j)= ',nleafns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)'
+         if (temp_ns(i,j).eq.nntchveg_l(i,j)) then
+            temp = nleafns2sveg(i,j) + (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j))
+         else
+            temp = nleafns2sveg(i,j) + (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j))&
+                                       *(ngleafmas_ns(i,j)/ngleafmas(i,j))
          endif
-         if (abs(nstemmass_in(i,j) - nstemmass_out(i,j) + nntchveg_s(i,j)).gt.ntolerance) then
-             write(*,*)'imbalance in nstemmass pool within the nallocate subroutine at (i)=',i,'pft=',j
+         nleafns2sveg(i,j)   = nleafns2sveg(i,j)   - nleafns2sveg(i,j)  *abs(ngleafmas_ns(i,j)/temp)
+         nresorpedveg_s(i,j) = nresorpedveg_s(i,j) - nresorpedveg_s(i,j)*abs(ngleafmas_ns(i,j)/temp)
+         nresorpedveg_r(i,j) = nresorpedveg_r(i,j) - nresorpedveg_r(i,j)*abs(ngleafmas_ns(i,j)/temp)
+         ncrespveg_l(i,j)    = ncrespveg_l(i,j)    - ncrespveg_l(i,j)   *abs(ngleafmas_ns(i,j)/temp)
+         ngleafmas_ns(i,j)   = 0.0
+         temp                = 0.0
+         nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+                              -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
+         ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
+     endif
+
+     if (ngleafmas_s(i,j) .lt. 0.0) then
+         write(*,*)'ngleafmas_s lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'ngleafmas_s(i,j)= ',ngleafmas_s(i,j)
+         write(*,*)'nntchveg_l(i,j)  = ',nntchveg_l(i,j)
+         write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
+         write(*,*)'nleafns2sveg(i,j)= ',nleafns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_s(i,j)'
+         if (temp_ns(i,j).ne.0.0) then
+            temp = (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j)) &
+                                         *(ngleafmas_s(i,j)/ngleafmas(i,j))
          endif
-         if (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nntchveg_r(i,j)).gt.ntolerance) then
-             write(*,*)'imbalance in nrootmass pool within the nallocate subroutine at (i)=',i,'pft=',j
-         endif
-      endif !spinfast
+         nresorpedveg_s(i,j) = nresorpedveg_s(i,j) - nresorpedveg_s(i,j)*abs(ngleafmas_s(i,j)/temp)
+         nresorpedveg_r(i,j) = nresorpedveg_r(i,j) - nresorpedveg_r(i,j)*abs(ngleafmas_s(i,j)/temp)
+         ncrespveg_l(i,j)    = ncrespveg_l(i,j)    - ncrespveg_l(i,j)   *abs(ngleafmas_s(i,j)/temp)
+         ngleafmas_s(i,j)    = 0.0
+         temp                = 0.0
+         nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+                              -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
+         ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
+     endif
+     temp_ns(i,j) = 0.0
+     temp_s(i,j)  = 0.0
+
+     if ( (ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j)      + nre_allocveg_s2l(i,j) &
+                                              + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j)   &
+                                              - nresorpedveg_r(i,j)   - ncrespveg_l(i,j) )    &
+                                              .gt. ntolerance .and. spinfast.eq.1 ) then
+          write(*,*)'imbalance in ngleafmas pool in nallocate subroutine at (i)=',i,'pft=',j
+          call xit ('nallocate',-100)
+     endif
+
 210   continue
 200   continue
+!--------------------------------------------------------------
+
+!---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1 for crops' S & R pools
+!---- For now we skip spifast>1 for grasses as well as.
+if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then ! .or. pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
+   use_spinfast = 1
+else
+   use_spinfast = spinfast
+endif
+
+
+!--- 2) N STEM MASS
+
+do 220 j= 1, icc
+   pftkind = pftlist(j)
+   do 230 i = il1, il2
+
+     nstemmass_in(i,j) = nstemmass(i,j)
+
+     if (nstemmass(i,j).gt.0.0)  ns2t_nstem_ratio = nstemmass_ns(i,j)/nstemmass(i,j)
+
+     ! N flux from non-structural S pool to its structural counterpart
+     if (nntchveg_s(i,j).gt.0.0) nstemns2sveg(i,j)= 16. * nntchveg_s(i,j) * &
+                                                    max(0.,ns2t_nstem_ratio-min_ns2t_s(sort(j)))
+
+     !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
+     if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. nstemmass(i,j).gt.0.0 .and. &
+        (nstemmass_ns(i,j)+real(use_spinfast)*(-nstemns2sveg(i,j)+nntchveg_s(i,j))).lt.0.0)  then
+
+        temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+        temp_s(i,j)  = nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+
+     !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
+     !   and nntchveg_s(i,j) is .lt. nstemns2sveg(i,j)
+     elseif (nntchveg_s(i,j).gt.0.0 .and. nntchveg_s(i,j).lt.nstemns2sveg(i,j)) then
+
+        nstemns2sveg(i,j)= nntchveg_s(i,j)
+        temp_ns(i,j) = nntchveg_s(i,j)
+        temp_s(i,j)  = 0.0
+
+     !C) normal situation
+     else
+
+        temp_ns(i,j) = nntchveg_s(i,j)
+        temp_s(i,j)  = 0.0
+
+     endif
+
+     nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(-nstemns2sveg(i,j) + temp_ns(i,j))
+     nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j) + temp_s(i,j))
+     nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
+
+
+     if (nstemmass_ns(i,j) .lt. 0.0) then
+         write(*,*)'nstemmass_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
+         write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
+         write(*,*)'temp_ns(i,j)     = ',temp_ns(i,j)
+         write(*,*)'nstemns2sveg(i,j)= ',nstemns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve nstemmass_ns(i,j)'
+         if (temp_ns(i,j).eq.nntchveg_s(i,j)) then
+            temp = real(spinfast)*(nstemns2sveg(i,j) + nre_allocveg_s2l(i,j))
+         else
+            temp = real(spinfast)*(nstemns2sveg(i,j) + nre_allocveg_s2l(i,j))*(nstemmass_ns(i,j)/nstemmass(i,j))
+         endif
+         nstemns2sveg(i,j)    = nstemns2sveg(i,j)    - nstemns2sveg(i,j)    *abs(nstemmass_ns(i,j)/temp)
+         nre_allocveg_s2l(i,j)= nre_allocveg_s2l(i,j)- nre_allocveg_s2l(i,j)*abs(nstemmass_ns(i,j)/temp)
+         nstemmass_ns(i,j) = 0.0
+         temp              = 0.0
+         nntchveg_s(i,j)   = nallocveg_s(i,j)  - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
+         nstemmass(i,j)    = nstemmass_ns(i,j) + nstemmass_s(i,j)
+     endif
+
+     if (nstemmass_s(i,j) .lt. 0.0) then
+         write(*,*)'nstemmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'nstemmass_s(i,j) = ',nstemmass_s(i,j)
+         write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
+         write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
+         write(*,*)'nstemns2sveg(i,j)= ',nstemns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve nstemmass_s(i,j)'
+         if (temp_s(i,j).ne.0.0) then
+            temp = real(spinfast)*nre_allocveg_s2l(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+         endif
+         nre_allocveg_s2l(i,j) = nre_allocveg_s2l(i,j) - nre_allocveg_s2l(i,j)*abs(nstemmass_s(i,j)/temp)
+         nstemmass_s(i,j) = 0.0
+         temp             = 0.0
+         nntchveg_s(i,j)  = nallocveg_s(i,j)  - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
+         nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
+     endif
+     temp_ns(i,j) = 0.0
+     temp_s(i,j)  = 0.0
+
+     if ( (nstemmass_in(i,j) - nstemmass(i,j) + real(use_spinfast)*(  nallocveg_s(i,j)      &
+                                                                    - nre_allocveg_s2l(i,j) &
+                                                                    + nresorpedveg_s(i,j)   &
+                                                                    + ncrespveg_s(i,j) ))   &
+                                                                    .gt. ntolerance .and.   &
+                                                                     spinfast.eq.1 ) then
+          write(*,*)'imbalance in nstemmass pool in nallocate subroutine at (i)=',i,'pft=',j
+          call xit ('nallocate',-200)
+     endif
+
+230  continue
+220  continue
+!--------------------------------------------------------------
+
+!--- 3) N ROOT MASS
+
+do 240 j= 1, icc
+   pftkind = pftlist(j)
+   do 250 i = il1, il2
+
+     nrootmass_in(i,j) = nrootmass(i,j)
+
+     if (nrootmass(i,j).gt.0.0)  ns2t_nroot_ratio = nrootmass_ns(i,j)/nrootmass(i,j)
+
+     ! N flux from non-structural R pool to its structural counterpart
+     if (nntchveg_r(i,j).gt.0.0) nrootns2sveg(i,j)= 16. * nntchveg_r(i,j) * &
+                                                    max(0.,ns2t_nroot_ratio-min_ns2t_r(sort(j)))
+
+     !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
+     if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
+        (nrootmass_ns(i,j)+real(use_spinfast)*(-nrootns2sveg(i,j)+nntchveg_r(i,j))).lt.0.0)  then
+
+        temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+        temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+
+     !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
+     !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
+     elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
+
+        nrootns2sveg(i,j)= nntchveg_r(i,j)
+        temp_ns(i,j) = nntchveg_r(i,j)
+        temp_s(i,j)  = 0.0
+
+     !C) normal situation
+     else
+
+        temp_ns(i,j) = nntchveg_r(i,j)
+        temp_s(i,j)  = 0.0
+
+     endif
+
+     nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(-nrootns2sveg(i,j) + temp_ns(i,j))
+     nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j) + temp_s(i,j))
+     nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
+
+
+     if (nrootmass_ns(i,j) .lt. 0.0) then
+         write(*,*)'nrootmass_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
+         write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
+         write(*,*)'temp_ns(i,j)     = ',temp_ns(i,j)
+         write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve nrootmass_ns(i,j)'
+         if (temp_ns(i,j).eq.nntchveg_r(i,j)) then
+            temp = real(spinfast)*(nrootns2sveg(i,j) + nre_allocveg_r2l(i,j))
+         else
+            temp = real(spinfast)*(nrootns2sveg(i,j) + nre_allocveg_r2l(i,j))*(nrootmass_ns(i,j)/nrootmass(i,j))
+         endif
+         nrootns2sveg(i,j)    = nrootns2sveg(i,j)    - nrootns2sveg(i,j)    *abs(nrootmass_ns(i,j)/temp)
+         nre_allocveg_r2l(i,j)= nre_allocveg_r2l(i,j)- nre_allocveg_r2l(i,j)*abs(nrootmass_ns(i,j)/temp)
+         nrootmass_ns(i,j) = 0.0
+         temp              = 0.0
+         nntchveg_r(i,j)   = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
+         nrootmass(i,j)    = nrootmass_ns(i,j) + nrootmass_s(i,j)
+     endif
+
+     if (nrootmass_s(i,j) .lt. 0.0) then
+         write(*,*)'nrootmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
+         write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
+         write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
+         write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
+         write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
+         write(*,*)'adjusting outfluxes to prevent -ve nrootmass_s(i,j)'
+         if (temp_s(i,j).ne.0.0) then
+            temp = real(spinfast)*nre_allocveg_r2l(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+         endif
+         nre_allocveg_r2l(i,j) = nre_allocveg_r2l(i,j) - nre_allocveg_r2l(i,j)*abs(nrootmass_s(i,j)/temp)
+         nrootmass_s(i,j) = 0.0
+         temp             = 0.0
+         nntchveg_r(i,j)  = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
+         nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
+     endif
+     temp_ns(i,j) = 0.0
+     temp_s(i,j)  = 0.0
+
+     if ( (nrootmass_in(i,j) - nrootmass(i,j) + real(use_spinfast)*(  nallocveg_r(i,j)      &
+                                                                    - nre_allocveg_r2l(i,j) &
+                                                                    + nresorpedveg_r(i,j)   &
+                                                                    + ncrespveg_r(i,j) ))   &
+                                                                    .gt. ntolerance         &
+                                                                    .and. spinfast.eq.1 ) then
+          write(*,*)'imbalance in nrootmass pool in nallocate.f90 subroutine at (i)=',i,'pft=',j
+          call xit ('nallocate',-300)
+     endif
+
+250  continue
+240  continue
+
+
+
+
+
 
 
 end

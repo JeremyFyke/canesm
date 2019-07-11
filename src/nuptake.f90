@@ -30,10 +30,11 @@
 subroutine nuptake(il1,                   il2,                  spinfast,          sort,          nol2pfts,   &
                    fcancmx,               deltat,               zbotw,             delzw,         thliq,      &
                    rootdpth,              QFC,                  ntchlveg,          ntchsveg,      ntchrveg,   &
-                   gleafmas,              stemmass,             rootmass,          nh4_mass,      no3_mass,   &
-                   ngleafmas,             nstemmass,            nrootmass,         lfstatus,      iday,       &
-                   afrleaf_redu_nh,       afrleaf_redu_sh,                                                    &
-                   !--- input variables above this line
+                   gleafmas,              stemmass,             rootmass,          ngleafmas,     nstemmass,  &
+                   lfstatus,              iday,                 afrleaf_redu_nh,   afrleaf_redu_sh,           &
+                   !--- input variables above this line                                                       !
+                   nrootmass,             nh4_mass,             no3_mass,                                     &
+                   !--- variables updated above this line                                                     !
                    ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
                    nuptakeveg_p_nh4,      nuptakeveg_p_no3,     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, &
                    nuptakeveg_nh4,        nuptakeveg_no3)
@@ -56,33 +57,36 @@ implicit none
 
 !----- inputs
 
-integer                               :: il1           !<il1=1
-integer                               :: il2           !<il2=ilg (no. of grid cells in latitude circle)
-real                                  :: deltat        !<CTEM timestep in days
-integer,intent(in)                    :: iday          !<day of year
-integer,intent(in)                    :: spinfast      !<spinup factor for soil carbon & nitrogen pools
-integer,dimension(icc)                :: sort          !<index for correspondence between 9 pfts and the 12 values in parameters vectors
-integer,dimension(ican)               :: nol2pfts      !<number of level 2 ctem pfts
-integer,dimension(ilg,icc)            :: lfstatus      !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-real,dimension(ilg,icc)               :: ntchlveg      !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)               :: ntchsveg      !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)               :: ntchrveg      !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-real,dimension(ilg,icc)               :: fcancmx       !<max. fractional coverage of ctem's 9 pfts
-real,dimension(ilg,ignd)              :: delzw         !<thicknesses of the soil layers (m)
-real,dimension(ilg,ignd)              :: thliq         !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
-real,dimension(ilg,ignd)              :: zbotw         !<bottom of soil layers
-real,dimension(ilg,ignd)              :: QFC           !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
-real,dimension(ilg,icc)               :: rootdpth      !<99% soil rooting depth (m)
+integer                               :: il1             !<il1=1
+integer                               :: il2             !<il2=ilg (no. of grid cells in latitude circle)
+real                                  :: deltat          !<CTEM timestep in days
+integer,intent(in)                    :: iday            !<day of year
+integer,intent(in)                    :: spinfast        !<spinup factor for soil carbon & nitrogen pools
+integer,dimension(icc)                :: sort            !<index for correspondence between 9 pfts and the 12 values in parameters vectors
+integer,dimension(ican)               :: nol2pfts        !<number of level 2 ctem pfts
+integer,dimension(ilg,icc)            :: lfstatus        !<integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
+real,dimension(ilg,icc)               :: ntchlveg        !<net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)               :: ntchsveg        !<net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)               :: ntchrveg        !<net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
+real,dimension(ilg,icc)               :: fcancmx         !<max. fractional coverage of ctem's 9 pfts
+real,dimension(ilg,ignd)              :: delzw           !<thicknesses of the soil layers (m)
+real,dimension(ilg,ignd)              :: thliq           !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
+real,dimension(ilg,ignd)              :: zbotw           !<bottom of soil layers
+real,dimension(ilg,ignd)              :: QFC             !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
+real,dimension(ilg,icc)               :: rootdpth        !<99% soil rooting depth (m)
 real,dimension(ilg,icc)               :: gleafmas        !<green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
 real,dimension(ilg,icc)               :: stemmass        !<stem carbon mass for individual PFTs (\f$kg C/m^2\f$)
 real,dimension(ilg,icc)               :: rootmass        !<root carbon mass for individual PFTs (\f$kg C/m^2\f$)
-real,dimension(ilg,iccp1)             :: nh4_mass        !<ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)             :: no3_mass        !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg,icc)               :: ngleafmas       !<green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc)               :: nstemmass       !<stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc)               :: nrootmass       !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg)                   :: afrleaf_redu_nh !<coeff. for reducing afrleaf after summer solstice in northern hemisphere
 real,dimension(ilg)                   :: afrleaf_redu_sh !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
+
+!----- updated vars
+real,intent(inout),dimension(ilg,icc)   :: nrootmass     !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,iccp1) :: nh4_mass      !<ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,iccp1) :: no3_mass      !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
+
 !----- outputs
 
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
@@ -106,11 +110,8 @@ real,dimension(ilg,icc)   :: rootzw                 !<water content in rooting z
 real,dimension(ilg,icc)   :: nconc_rzw_nh4          !<ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
 real,dimension(ilg,icc)   :: nconc_rzw_no3          !<nitrate concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
 real,dimension(ilg,iccp1) :: nh4_mass_in            !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: nh4_mass_out           !<outgoing ammonium (NH4+) pool after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1) :: no3_mass_in            !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: no3_mass_out           !<outgoing nitrate (NO3-) pool after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: nrootmass_in           !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,icc)   :: nrootmass_out          !<outgoing root nitrogen mass after being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: finerootfr             !<fraction of fine roots for individual PFTs
 !real,dimension(ilg,icc)   :: ndemandveg_wp             !<nitrogen demand for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg)       :: ndemand_wp                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
@@ -151,14 +152,11 @@ do 100 i = il1, il2
        nuptakeveg_nh4(i,j)  = 0.0
        nuptakeveg_no3(i,j)  = 0.0
        nrootmass_in(i,j)    = 0.0
-       nrootmass_out(i,j)   = 0.0
        finerootfr(i,j)      = 0.0
 110 continue
     do 120 j = 1, iccp1
       no3_mass_in(i,j) = 0.0
-      no3_mass_out(i,j)= 0.0
       nh4_mass_in(i,j) = 0.0
-      nh4_mass_out(i,j)= 0.0
 120 continue
 100 continue
 
@@ -249,8 +247,7 @@ do 170 j = 1, icc
 
     !--- NH4+ & NO3- concentrations in rooting zone water (g.N/g.water)
     if (rootzw(i,j).ne.0.0) then
-        ! nconc_rzw_nh4(i,j)= max(nh4_mass(i,j)/rootzw(i,j),zero) !(g.N/g.water)
-        ! nconc_rzw_no3(i,j)= max(no3_mass(i,j)/rootzw(i,j),zero) !(g.N/g.water)
+
         nconc_rzw_nh4(i,j)= nh4_mass(i,j)/rootzw(i,j) !(g.N/g.water)
         nconc_rzw_no3(i,j)= no3_mass(i,j)/rootzw(i,j) !(g.N/g.water)
 
@@ -380,11 +377,7 @@ do 270 j= 1, icc
 
 
       ! testing Vivek's suggestion ---\
-! write(*,*)'in nuptake-----------------------------d'
-! write(*,*)'ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)= ',ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)
       nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j))
-! write(*,*)'in nuptake-----------------------------e'
-! write(*,*)'ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)= ',ndemandveg_wp(i,j),nh4_mass(i,j),nuptakeveg_p_nh4(i,j)
       nuptakeveg_p_no3(i,j)= 0.0
       nuptakeveg_a_actl_nh4(i,j)=0.0
       nuptakeveg_a_actl_no3(i,j)=0.0
@@ -394,64 +387,56 @@ do 270 j= 1, icc
       nuptakeveg_nh4(i,j)= nuptakeveg_p_nh4(i,j) + nuptakeveg_a_actl_nh4(i,j) !in (g N/m2 day)
       nuptakeveg_no3(i,j)= nuptakeveg_p_no3(i,j) + nuptakeveg_a_actl_no3(i,j) !in (g N/m2 day)
 
-      ! !---since nitrogen allocation is based on the nitrogen demand, the total uptake shouldn't be greater than the total demand.
-      ! if (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j).ne.0.0) then
-      !     temp_nh4 = nuptakeveg_nh4(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
-      !     temp_no3 = nuptakeveg_no3(i,j)/(nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
-      !     nuptakeveg_nh4(i,j)= min(nuptakeveg_nh4(i,j),ndemandveg_wp(i,j)*temp_nh4)
-      !     nuptakeveg_no3(i,j)= min(nuptakeveg_no3(i,j),ndemandveg_wp(i,j)*temp_no3)
-      ! endif
-
     endif !fcancmx
 
 280 continue
 270 continue
 
 
-!--- Check mass conservation without actually updating the pools
-
+!--- Updating pools and checking the mass conservation
+     !
+     !Note that for the nrootmass(i,j) pool, the total nuptake (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+     !comes in through nallocveg_l/s/r(i,j) in nallocate.f90, therefore no need to update the nrootmass(i,j)
+     !pool here.
 do 290 j= 1, icc
    do 300 i = il1, il2
-    if (spinfast.eq.1) then
-      nrootmass_in(i,j)  = nrootmass(i,j)
-      nrootmass_out(i,j) = nrootmass_in(i,j) + nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)
-      if (nrootmass_out(i,j).lt.0.0) then
-         write(*,*)'nrootmass lt zero at i=',i,' for pft=',j
-         write(*,*)'nrootmass = ',nrootmass_out(i,j)
-         call xit ('nuptake',-700)
-      endif
-      if (abs(nrootmass_in(i,j) - nrootmass_out(i,j) + nuptakeveg_nh4(i,j) &
-             + nuptakeveg_no3(i,j)) .gt. ntolerance) then
-         write(*,*)'imbalance in nrootmass pool in nuptake subroutine at (i)=',i,'pft=',j
-      endif
 
+      !--- nh4_mass & no3_mass
       if ((nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
 
-        no3_mass_in(i,j)   = no3_mass(i,j) !to check the balance
-        nh4_mass_in(i,j)   = nh4_mass(i,j) !to check the balance
-        nh4_mass_out(i,j)  = nh4_mass_in(i,j) - nuptakeveg_nh4(i,j)
-        no3_mass_out(i,j)  = no3_mass_in(i,j) - nuptakeveg_no3(i,j)
+        no3_mass_in(i,j) = no3_mass(i,j) !to check the balance
+        nh4_mass_in(i,j) = nh4_mass(i,j) !to check the balance
+        nh4_mass(i,j)    = nh4_mass_in(i,j) - real(spinfast)*nuptakeveg_nh4(i,j)
+        no3_mass(i,j)    = no3_mass_in(i,j) - real(spinfast)*nuptakeveg_no3(i,j)
 
-        if (nh4_mass_out(i,j).lt.0.0) then
-            write(*,*)'nh4_mass lt zero at i=',i,' for pft=',j
-            write(*,*)'nh4_mass = ',nh4_mass_out(i,j)
-            call xit ('nuptake',-500)
+        if (nh4_mass(i,j).lt.0.0) then
+            write(*,*)'nh4_mass lt zero in nuptake.f90 at i=',i,' for pft=',j
+            write(*,*)'nh4_mass(i,j)      = ',nh4_mass(i,j)
+            write(*,*)'nuptakeveg_nh4(i,j)= ',nuptakeveg_nh4(i,j)
+            temp = real(spinfast)*nuptakeveg_nh4(i,j)
+            nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j) *abs(nh4_mass(i,j)/temp)
+            nh4_mass(i,j)       = 0.0
+            temp = 0.0
         endif
-        if (no3_mass_out(i,j).lt.0.0) then
-            write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
-            write(*,*)'no3_mass = ',no3_mass_out(i,j)
-            call xit ('nuptake',-600)
+        if (no3_mass(i,j).lt.0.0) then
+            write(*,*)'no3_mass lt in nuptake.f90 zero at i=',i,' for pft=',j
+            write(*,*)'no3_mass(i,j)      = ',no3_mass(i,j)
+            write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
+            temp = real(spinfast)*nuptakeveg_no3(i,j)
+            nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j) *abs(no3_mass(i,j)/temp)
+            no3_mass(i,j)       = 0.0
+            temp = 0.0
         endif
-        if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance) then
-            write(*,*)'imbalance in nitrate pool within the nuptake subroutine &
-            at (i)=',i,'pft=',j  !Note: j=10 is bareground
+        if ((nh4_mass_in(i,j) - nh4_mass(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance .and. spinfast.eq.1) then
+            write(*,*)'imbalance in ammonium pool within the nuptake subroutine at (i)=',i,'pft=',j
+            call xit ('nuptake',-700)
         endif
-        if (abs(nh4_mass_in(i,j)-nh4_mass_out(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance) then
-            write(*,*)'imbalance in ammonium pool within the nuptake subroutine &
-            at (i)=',i,'pft=',j  !Note: j=10 is bareground
+        if ((no3_mass_in(i,j) - no3_mass(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance .and. spinfast.eq.1) then
+            write(*,*)'imbalance in nitrate pool within the nuptake subroutine at (i)=',i,'pft=',j
+            call xit ('nuptake',-800)
         endif
+
       endif
-    endif !spinfast
 
 300   continue
 290   continue

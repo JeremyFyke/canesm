@@ -11,8 +11,10 @@
 
 
 
-subroutine leaching(il1, il2, spinfast, ROFB, no3_mass, &
-                !---input variables above this lin
+subroutine leaching(il1, il2, spinfast, ROFB,              &
+                    !---input variables above this line    !
+                    no3_mass,                              &
+                    !--- variables updated above this line !
                     nleachveg)
                 !---output variables above this line
 !-------------------------------------------------
@@ -27,19 +29,21 @@ implicit none
 !ilg : Number of grid cells in each latitude circle
 
 !----- inputs
-integer,intent(in)                    :: il1          !<il1=1
-integer,intent(in)                    :: il2          !<il2=ilg (no. of grid cells in latitude circle)
-integer,intent(in)                    :: spinfast     !<spinup factor for soil carbon & nitrogen pools.
-real,dimension(ilg),intent(in)        :: ROFB         !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-real,dimension(ilg,iccp1),intent(in)  :: no3_mass     !<nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
+integer,intent(in)                      :: il1          !<il1=1
+integer,intent(in)                      :: il2          !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)                      :: spinfast     !<spinup factor for soil carbon & nitrogen pools.
+real,dimension(ilg),intent(in)          :: ROFB         !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+
+!----- updated vars
+real,dimension(ilg,iccp1),intent(inout) :: no3_mass     !<nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 !----- outputs
-real,dimension(ilg,iccp1),intent(out) :: nleachveg    !<nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
+real,dimension(ilg,iccp1),intent(out)   :: nleachveg    !<nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
 
 !----- local variables
-integer i,j
-real,dimension(ilg,iccp1)             :: no3_mass_in  !<incoming nitarte (NO3-) pool before getting updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1)             :: no3_mass_out !<outgoing nitarte (NO3-) pool after getting updated (\f$g N/m^2\f$)
+integer :: i,j
+real    :: temp
+real,dimension(ilg,iccp1)               :: no3_mass_in  !<incoming nitarte (NO3-) pool before getting updated (\f$g N/m^2\f$)
 
 !--------------------------
 
@@ -47,7 +51,6 @@ do 110 j= 1, iccp1
    do 120 i = il1, il2
      nleachveg(i,j)   = 0.0
      no3_mass_in(i,j) = 0.0
-     no3_mass_out(i,j)= 0.0
 120 continue
 110  continue
 
@@ -64,21 +67,25 @@ do 130 j= 1, iccp1
          call xit ('nleach',-100)
       endif
 
-      !---checking the mass conservation
-      if (spinfast.eq.1) then
-          no3_mass_in(i,j) = no3_mass(i,j) !to check the balance
-          no3_mass_out(i,j)= no3_mass(i,j) - nleachveg(i,j)
+      !---Updating pools and checking the mass conservation
 
-          if (no3_mass_out(i,j) .lt. 0.0) then
-              write(*,*)'no3_mass lt zero at i=',i,' for pft=',j,''
-              write(*,*)'no3_mass = ',no3_mass_out(i,j)
-              call xit ('nleaching',-200)
-          endif
+      no3_mass_in(i,j) = no3_mass(i,j) !to check the balance
+      no3_mass(i,j)= no3_mass(i,j) - real(spinfast)*nleachveg(i,j)
 
-          if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-nleachveg(i,j)).gt.ntolerance) then
-              write(*,*)'imbalance in nitrate pool within the nitrogen leaching &
-                         subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-          endif
+      if (no3_mass(i,j) .lt. 0.0) then
+          write(*,*)'no3_mass lt zero in nleach.f90 at i=',i,' for pft=',j
+          write(*,*)'no3_mass(i,j)  = ',no3_mass(i,j)
+          write(*,*)'nleachveg(i,j) = ',nleachveg(i,j)
+          write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
+          temp = real(spinfast)*nleachveg(i,j)
+          nleachveg(i,j) = nleachveg(i,j) - nleachveg(i,j) *abs(no3_mass(i,j)/temp)
+          no3_mass(i,j)  = 0.0
+          temp = 0.0
+      endif
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
+           write(*,*)'imbalance in nitrate pool in nitrogen leaching &
+                      subroutine at (i)=',i,'pft=',j  !j=10 is bareground
+           call xit ('nitrification',-200)
       endif
 
 140 continue

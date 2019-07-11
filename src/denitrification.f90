@@ -27,11 +27,13 @@
 
 
 
-subroutine denitrific(il1,             il2,          spinfast,       zbotw,     isand,      &
-                      tbar,            thliq,        THFC,           THLW,      solctempavg,&
-                      no_nitveg,       n2o_nitveg,   no3_mass,                              &
-                      !--- input variables above this line                                  !
-                      no_denitveg,     n2o_denitveg, n2_denitveg,  denitveg)
+subroutine denitrific(il1,          il2,          spinfast,    zbotw, isand,       &
+                      tbar,         thliq,        THFC,        THLW,  solctempavg, &
+                      no_nitveg,    n2o_nitveg,                                    &
+                      !--- input variables above this line                         !
+                      no3_mass,                                                    &
+                      !--- variables updated above this line                       !
+                      no_denitveg,  n2o_denitveg, n2_denitveg, denitveg)
                       !--- output variables above this line
 
 !-------------------------------------------------
@@ -60,7 +62,9 @@ real,dimension(ilg,ignd),intent(in)    :: THLW       !<wilting point soil moistu
 real,dimension(ilg,ignd),intent(in)    :: THFC       !<field capacity soil moisture content
 real,dimension(ilg,iccp1),intent(in)   :: no_nitveg  !<nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(in)   :: n2o_nitveg !<nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
-real,dimension(ilg,iccp1),intent(in)   :: no3_mass   !<nitrate (NO3-) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
+
+!----- updated vars
+real,dimension(ilg,iccp1),intent(inout):: no3_mass   !<nitrate (NO3-) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
 
 
 !----- outputs
@@ -81,30 +85,29 @@ real,dimension(ilg,iccp1) :: solctempavg  !<soil carbon pool temperature (K) ave
 real,dimension(ilg,ignd)  :: soilw        !<soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
 real,dimension(ilg)       :: soilwavg     !<soilw averaged over soil layers above nitdenitdpth
 real,dimension(ilg,iccp1) :: no3_mass_in  !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1) :: no3_mass_out !<outgoing nitrate (NO3-) pool after being updated (\f$g N/m^2\f$)
+real :: temp
 
 !-----
+temp = 0.0
 
 do 100 i = il1, il2
-       fdenit_sw(i)   = 0.0
-       ntsl(i)        = 0
-       soilwavg(i)    = 0.0
+       fdenit_sw(i) = 0.0
+       ntsl(i)      = 0
+       soilwavg(i)  = 0.0
     do 110 k= 1,ignd
        soilw(i,k) = 0.0
 110 continue
 
     do 120 j= 1, iccp1
-       denitveg(i,j)       = 0.0
-       no_denitveg(i,j)    = 0.0
-       n2o_denitveg(i,j)   = 0.0
-       n2_denitveg(i,j)    = 0.0
-       fdenit_t(i,j)       = 0.0
-       no3_mass_in(i,j)    = 0.0
-       no3_mass_out(i,j)   = 0.0
+       denitveg(i,j)     = 0.0
+       no_denitveg(i,j)  = 0.0
+       n2o_denitveg(i,j) = 0.0
+       n2_denitveg(i,j)  = 0.0
+       fdenit_t(i,j)     = 0.0
+       no3_mass_in(i,j)  = 0.0
        !no_nitdenitveg(i,j) = 0.0
        !n2o_nitdenitveg(i,j)= 0.0
-120  continue
-
+120 continue
 100 continue
 
 
@@ -177,26 +180,28 @@ do 190 i = il1, il2
 
 190   continue
 
-!---checking the mass conservation
+!---Updating pools and checking the mass conservation
 
 do 210 j= 1, iccp1
    do 220 i = il1, il2
 
-      if (spinfast.eq.1) then
-         no3_mass_in(i,j) = no3_mass(i,j) !for checking the balance
-         no3_mass_out(i,j)= no3_mass_in(i,j) - denitveg(i,j)
+      no3_mass_in(i,j) = no3_mass(i,j)  !to check the balance
+      no3_mass(i,j)    = no3_mass_in(i,j) - real(spinfast)*denitveg(i,j)
 
-         if (no3_mass_out(i,j) .lt. 0.0) then
-             write(*,*)'no3_mass lt zero at i=',i,' for pft=',j
-             write(*,*)'no3_mass = ',no3_mass_out(i,j)
-             call xit ('denitrification',-300)
-         endif
-
-         if (abs(no3_mass_in(i,j)-no3_mass_out(i,j)-denitveg(i,j)).gt.ntolerance) then
-               write(*,*)'imbalance in nitrate pool within the denitrification &
-                          subroutine at (i)=',i,'pft=',j  !Note: j=10 is bareground
-         endif
-
+      if (no3_mass(i,j) .lt. 0.0) then
+          write(*,*)'no3_mass lt zero in denitrification.f90 at i=',i,' for pft=',j
+          write(*,*)'no3_mass(i,j) = ',no3_mass(i,j)
+          write(*,*)'denitveg(i,j) = ',denitveg(i,j)
+          write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
+          temp = real(spinfast)*denitveg(i,j)
+          denitveg(i,j) = denitveg(i,j) - denitveg(i,j) *abs(no3_mass(i,j)/temp)
+          no3_mass(i,j)  = 0.0
+          temp = 0.0
+      endif
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) - denitveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
+           write(*,*)'imbalance in nitrate pool in denitrification &
+                      subroutine at (i)=',i,'pft=',j  !j=10 is bareground
+           call xit ('denitrification',-400)
       endif
 
 220   continue
