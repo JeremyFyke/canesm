@@ -127,8 +127,8 @@ do 140 i = il1, il2
               nimmobilveg_no3(i,j) = max (nimmobilveg_no3(i,j), 0.0)
 
               !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
-              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
-              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
+              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j)/real(spinfast))
+              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j)/real(spinfast))
 
           endif
 
@@ -143,9 +143,9 @@ do 160 j= 1, iccp1
    do 170 i = il1, il2
 
      nh4_mass_in(i,j) = nh4_mass(i,j)  !to check the balance
-     no3_mass_in(i,j) = no3_mass(i,j)
-     nlitrmass_in(i,j)= nlitrmass(i,j)
-     soilnmas_in(i,j) = soilnmas(i,j)
+     no3_mass_in(i,j) = no3_mass(i,j)  !to check the balance
+     nlitrmass_in(i,j)= nlitrmass(i,j) !to check the balance
+     soilnmas_in(i,j) = soilnmas(i,j)  !to check the balance
 
      !--- 1) nh4_mass
 
@@ -153,6 +153,7 @@ do 160 j= 1, iccp1
                                                     + nmineralveg_humus(i,j) &
                                                     - nimmobilveg_nh4(i,j))
 
+     !adjusting outfluxes to prevent -ve nh4_mass(i,j)
      if (nh4_mass(i,j) .lt. 0.0) then
         write(*,*)'nh4_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         write(*,*)'nh4_mass(i,j)         = ',nh4_mass(i,j)
@@ -166,6 +167,7 @@ do 160 j= 1, iccp1
         temp = 0.0
      endif
 
+    !checking mass conservation for nh4_mass(i,j)
      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) + real(spinfast)*(  nmineralveg_litr(i,j)  &
                                                               + nmineralveg_humus(i,j) &
                                                               - nimmobilveg_nh4(i,j))) &
@@ -180,6 +182,7 @@ do 160 j= 1, iccp1
 
      no3_mass(i,j)= no3_mass(i,j) - real(spinfast)*nimmobilveg_no3(i,j)
 
+     !adjusting outfluxes to prevent -ve no3_mass(i,j)
      if (no3_mass(i,j) .lt. 0.0) then
         write(*,*)'no3_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         write(*,*)'no3_mass(i,j)         = ',no3_mass(i,j)
@@ -191,6 +194,7 @@ do 160 j= 1, iccp1
         temp = 0.0
      endif
 
+     !checking mass conservation for no3_mass(i,j)
      if ( (no3_mass_in(i,j) - no3_mass(i,j) - real(spinfast)*nimmobilveg_no3(i,j))  &
                                                               .gt.  ntolerance      &
                                                               .and. spinfast.eq.1) then
@@ -203,6 +207,11 @@ do 160 j= 1, iccp1
 
      nlitrmass(i,j)= nlitrmass(i,j) - real(spinfast)*nmineralveg_litr(i,j)
 
+     if (spinfast.gt.1 .and. nlitrmass(i,j).lt.0.0 .and. abs(nlitrmass(i,j)).lt.1.E-15) then
+        nlitrmass(i,j)= 0.0
+     endif
+
+     !adjusting outfluxes to prevent -ve nlitrmass(i,j)
      if (nlitrmass(i,j) .lt. 0.0) then
         write(*,*)'nlitrmass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         write(*,*)'nlitrmass(i,j)        = ',nlitrmass(i,j)
@@ -214,6 +223,7 @@ do 160 j= 1, iccp1
         temp = 0.0
      endif
 
+     !checking mass conservation for nlitrmass(i,j)
      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - real(spinfast)*nmineralveg_litr(i,j)) &
                                                               .gt.  ntolerance        &
                                                               .and. spinfast.eq.1) then
@@ -228,6 +238,7 @@ do 160 j= 1, iccp1
                                                     + nimmobilveg_nh4(i,j)   &
                                                     + nimmobilveg_no3(i,j))
 
+     !adjusting outfluxes to prevent -ve soilnmas(i,j)
      if (soilnmas(i,j) .lt. 0.0) then
         write(*,*)'soilnmas lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         write(*,*)'soilnmas(i,j)         = ',soilnmas(i,j)
@@ -241,12 +252,14 @@ do 160 j= 1, iccp1
         temp = 0.0
      endif
 
+     !checking mass conservation for soilnmas(i,j)
      if ( (soilnmas_in(i,j) - soilnmas(i,j) + real(spinfast)*(- nmineralveg_humus(i,j) &
                                                               + nimmobilveg_nh4(i,j)   &
                                                               + nimmobilveg_no3(i,j))) &
                                                               .gt.  ntolerance         &
                                                               .and. spinfast.eq.1) then
-        write(*,*)'imbalance in soilnmas pool within the nMineralImm subroutine at (i)=',i,'pft=',j
+        write(*,*)'imbalance in soilnmas pool within the nMineralImm subroutine &
+                   at (i)=',i,'pft=',j
         call xit ('nmineralization',-600)
      endif
 

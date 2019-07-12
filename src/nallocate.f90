@@ -327,7 +327,6 @@ do 140 j= 1,icc
         !take N from NSN stem and root to maintain min C:N ratio of new leaves.
         !when C reallocation happens (in phenology subroutine), we reallocate N as well, without
         !changing the current C:N ratio of leaves.
-        !nre_allocveg_sr2l(i,j)= ((gleafmas(i,j)+(re_alloc_sr2l(i,j)/1000.))/gleafmas(i,j))*ngleafmas(i,j) !ask Vivek the 1000
         ! CHOOSE ONE OF THE FOLLOWING
         !nre_allocveg_sr2l(i,j)= ( re_alloc_sr2l(i,j)/c2nl_min(j) )
         !nre_allocveg_sr2l(i,j)= ( gleafmas(i,j)/c2nl_min(j) ) - ngleafmas(i,j)
@@ -388,14 +387,14 @@ do 140 j= 1,icc
         if (nrootmass(i,j).gt.0.0 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')) then
           nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
           if (nrootns2t .ne. 1.0) then ! if it's not all non-structural
-           if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
+           if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. real(spinfast)*nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
               nre_allocveg_s2l(i,j) = 0.0
               nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
            else
               nre_allocveg_s2l(i,j) = 0.0
               nre_allocveg_r2l(i,j) = 0.0
            endif
-           nre_allocveg_sr2l(i,j)=nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+           nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
           endif
         endif !for grasses
 
@@ -418,11 +417,6 @@ do 160 j= 1,icc
       if (ntchlveg(i,j).lt.0.0 .and. c2nveg_l(i,j).ne.0.0 .and. ngleafmas(i,j).gt.0.0) then
          ncrespveg_l(i,j)= abs(ntchlveg(i,j)*deltat/963.62)*1000./c2nveg_l(i,j)
          ncrespveg_l(i,j)= min(ncrespveg_l(i,j),ngleafmas(i,j))
-
-
-!!!!!!!!!!!! JUST FOR NOW UNTIL UPDATING THE POOLS IN EACH SUBROUTINE
-         ncrespveg_l(i,j)= 0.0
-
 
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
             ncrespveg_s(i,j)= 0.0
@@ -464,7 +458,7 @@ do 200 j= 1, icc
    pftkind = pftlist(j)
    do 210 i = il1, il2
 
-     ngleafmas_in(i,j) = ngleafmas(i,j)
+     ngleafmas_in(i,j) = ngleafmas(i,j) !to check the balance
 
      if (ngleafmas(i,j).ne.0.0)  ns2t_nleaf_ratio = ngleafmas_ns(i,j)/ngleafmas(i,j)
 
@@ -482,7 +476,7 @@ do 200 j= 1, icc
 
      !B) preventing -ve ngleafmas_ns(i,j) when nntchveg_l(i,j) & nleafns2sveg(i,j) are both +ve
      !   and nntchveg_l(i,j) .lt. nleafns2sveg(i,j)
-     elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j)) then
+   elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j) .and. nleafns2sveg(i,j).ne.0.0) then
 
         nleafns2sveg(i,j)= nntchveg_l(i,j)
         temp_ns(i,j) = nntchveg_l(i,j)
@@ -495,7 +489,14 @@ do 200 j= 1, icc
         temp_ns(i,j) = nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
         temp_s(i,j)  = nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
 
-     !D) normal situation
+     !D) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) & nntchveg_l(i,j) are both -ve and ncrespveg_l(i,j)>0
+     elseif (lfstatus(i,j).eq.1 .and. nntchveg_l(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0 .and. &
+                                               abs(ncrespveg_l(i,j)).gt.ngleafmas_ns(i,j)) then
+
+        temp_ns(i,j) = nntchveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
+        temp_s(i,j)  = nntchveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
+
+     !E) normal situation
      else
 
         temp_ns(i,j) = nntchveg_l(i,j)
@@ -507,6 +508,7 @@ do 200 j= 1, icc
      ngleafmas_s(i,j) = ngleafmas_s(i,j)  + nleafns2sveg(i,j) + temp_s(i,j)
      ngleafmas(i,j)   = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
 
+     !adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)
      if (ngleafmas_ns(i,j) .lt. 0.0) then
          write(*,*)'ngleafmas_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'ngleafmas_ns(i,j)= ',ngleafmas_ns(i,j)
@@ -529,8 +531,10 @@ do 200 j= 1, icc
          nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
                               -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
          ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
-     endif
 
+     endif !for ngleafmas_ns(i,j)
+
+     !adjusting outfluxes to prevent -ve ngleafmas_s(i,j)
      if (ngleafmas_s(i,j) .lt. 0.0) then
          write(*,*)'ngleafmas_s lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'ngleafmas_s(i,j)= ',ngleafmas_s(i,j)
@@ -550,10 +554,11 @@ do 200 j= 1, icc
          nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
                               -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
          ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
-     endif
+     endif !for ngleafmas_s(i,j)
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
+     !checking mass conservation for ngleafmas(i,j)
      if ( (ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j)      + nre_allocveg_s2l(i,j) &
                                               + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j)   &
                                               - nresorpedveg_r(i,j)   - ncrespveg_l(i,j) )    &
@@ -581,7 +586,7 @@ do 220 j= 1, icc
    pftkind = pftlist(j)
    do 230 i = il1, il2
 
-     nstemmass_in(i,j) = nstemmass(i,j)
+     nstemmass_in(i,j) = nstemmass(i,j) !to check the balance
 
      if (nstemmass(i,j).gt.0.0)  ns2t_nstem_ratio = nstemmass_ns(i,j)/nstemmass(i,j)
 
@@ -616,7 +621,7 @@ do 220 j= 1, icc
      nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j) + temp_s(i,j))
      nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
-
+     !adjusting outfluxes to prevent -ve nstemmass_ns(i,j)
      if (nstemmass_ns(i,j) .lt. 0.0) then
          write(*,*)'nstemmass_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
@@ -637,6 +642,7 @@ do 220 j= 1, icc
          nstemmass(i,j)    = nstemmass_ns(i,j) + nstemmass_s(i,j)
      endif
 
+     !adjusting outfluxes to prevent -ve nstemmass_s(i,j)
      if (nstemmass_s(i,j) .lt. 0.0) then
          write(*,*)'nstemmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'nstemmass_s(i,j) = ',nstemmass_s(i,j)
@@ -656,6 +662,7 @@ do 220 j= 1, icc
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
+     !checking mass conservation for nstemmass(i,j)
      if ( (nstemmass_in(i,j) - nstemmass(i,j) + real(use_spinfast)*(  nallocveg_s(i,j)      &
                                                                     - nre_allocveg_s2l(i,j) &
                                                                     + nresorpedveg_s(i,j)   &
@@ -676,8 +683,9 @@ do 240 j= 1, icc
    pftkind = pftlist(j)
    do 250 i = il1, il2
 
-     nrootmass_in(i,j) = nrootmass(i,j)
+     nrootmass_in(i,j) = nrootmass(i,j) !to check the balance
 
+     ! ratio of non-structural to total root pool
      if (nrootmass(i,j).gt.0.0)  ns2t_nroot_ratio = nrootmass_ns(i,j)/nrootmass(i,j)
 
      ! N flux from non-structural R pool to its structural counterpart
@@ -686,7 +694,7 @@ do 240 j= 1, icc
 
      !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
-        (nrootmass_ns(i,j)+real(use_spinfast)*(-nrootns2sveg(i,j)+nntchveg_r(i,j))).lt.0.0)  then
+        (nrootmass_ns(i,j)+real(use_spinfast)*nntchveg_r(i,j)).lt.0.0)  then
 
         temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
         temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
@@ -711,7 +719,7 @@ do 240 j= 1, icc
      nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j) + temp_s(i,j))
      nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
 
-
+     !adjusting outfluxes to prevent -ve nrootmass_ns(i,j)
      if (nrootmass_ns(i,j) .lt. 0.0) then
          write(*,*)'nrootmass_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
@@ -730,8 +738,9 @@ do 240 j= 1, icc
          temp              = 0.0
          nntchveg_r(i,j)   = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
          nrootmass(i,j)    = nrootmass_ns(i,j) + nrootmass_s(i,j)
-     endif
+     endif !for nrootmass_ns(i,j)
 
+     !adjusting outfluxes to prevent -ve nrootmass_s(i,j)
      if (nrootmass_s(i,j) .lt. 0.0) then
          write(*,*)'nrootmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
          write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
@@ -747,10 +756,11 @@ do 240 j= 1, icc
          temp             = 0.0
          nntchveg_r(i,j)  = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
          nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
-     endif
+     endif !for nrootmass_s(i,j)
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
+     !checking mass conservation for nrootmass(i,j)
      if ( (nrootmass_in(i,j) - nrootmass(i,j) + real(use_spinfast)*(  nallocveg_r(i,j)      &
                                                                     - nre_allocveg_r2l(i,j) &
                                                                     + nresorpedveg_r(i,j)   &
@@ -763,7 +773,6 @@ do 240 j= 1, icc
 
 250  continue
 240  continue
-
 
 
 

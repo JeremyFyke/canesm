@@ -72,6 +72,7 @@ do 130 j= 1, iccp1
       no3_mass_in(i,j) = no3_mass(i,j) !to check the balance
       no3_mass(i,j)= no3_mass(i,j) - real(spinfast)*nleachveg(i,j)
 
+      !adjusting outfluxes to prevent -ve no3_mass(i,j)
       if (no3_mass(i,j) .lt. 0.0) then
           write(*,*)'no3_mass lt zero in nleach.f90 at i=',i,' for pft=',j
           write(*,*)'no3_mass(i,j)  = ',no3_mass(i,j)
@@ -81,7 +82,9 @@ do 130 j= 1, iccp1
           nleachveg(i,j) = nleachveg(i,j) - nleachveg(i,j) *abs(no3_mass(i,j)/temp)
           no3_mass(i,j)  = 0.0
           temp = 0.0
-      endif
+      endif !for no3_mass(i,j)
+
+      !checking mass conservation for no3_mass(i,j)
       if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
            write(*,*)'imbalance in nitrate pool in nitrogen leaching &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
@@ -90,5 +93,6 @@ do 130 j= 1, iccp1
 
 140 continue
 130 continue
+
 
 end

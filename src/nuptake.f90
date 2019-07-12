@@ -326,6 +326,15 @@ do 250 j= 1,icc
       endif
       temp=0.0
 
+      !Ali's test ----------
+      ! nuptakeveg_a_ptnl_nh4(i,j)= nuptakeveg_a_ptnl_nh4(i,j)/real(spinfast)
+      ! nuptakeveg_a_ptnl_nh4(i,j)= nuptakeveg_a_ptnl_no3(i,j)/real(spinfast)
+      ! nuptakeveg_p_nh4(i,j)= nuptakeveg_p_nh4(i,j)/real(spinfast)
+      ! nuptakeveg_p_no3(i,j)= nuptakeveg_p_no3(i,j)/real(spinfast)
+      ! ndemandveg_wp(i,j) = ndemandveg_wp(i,j)/real(spinfast)
+      !end Ali's test
+
+
       !--- grid avg. (g N/m2 day)
       nuptake_a_ptnl_nh4(i)  = nuptake_a_ptnl_nh4(i)  + nuptakeveg_a_ptnl_nh4(i,j)*fcancmx(i,j)
       nuptake_a_ptnl_no3(i)  = nuptake_a_ptnl_no3(i)  + nuptakeveg_a_ptnl_no3(i,j)*fcancmx(i,j)
@@ -377,7 +386,7 @@ do 270 j= 1, icc
 
 
       ! testing Vivek's suggestion ---\
-      nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j))
+      nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j)/real(spinfast))
       nuptakeveg_p_no3(i,j)= 0.0
       nuptakeveg_a_actl_nh4(i,j)=0.0
       nuptakeveg_a_actl_no3(i,j)=0.0
@@ -402,41 +411,59 @@ do 290 j= 1, icc
    do 300 i = il1, il2
 
       !--- nh4_mass & no3_mass
-      if ((nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
+      !if ((nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
 
         no3_mass_in(i,j) = no3_mass(i,j) !to check the balance
         nh4_mass_in(i,j) = nh4_mass(i,j) !to check the balance
-        nh4_mass(i,j)    = nh4_mass_in(i,j) - real(spinfast)*nuptakeveg_nh4(i,j)
-        no3_mass(i,j)    = no3_mass_in(i,j) - real(spinfast)*nuptakeveg_no3(i,j)
 
-        if (nh4_mass(i,j).lt.0.0) then
+        nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast)*nuptakeveg_nh4(i,j)
+        no3_mass(i,j) = no3_mass(i,j) - real(spinfast)*nuptakeveg_no3(i,j)
+
+        if (spinfast.gt.1 .and. nh4_mass(i,j).lt.0.0 .and. abs(nh4_mass(i,j)).lt.1.E-15) then
+           nh4_mass(i,j)= 0.0
+        endif
+
+        !adjusting outfluxes to prevent -ve nh4_mass(i,j)
+        if (nh4_mass(i,j).lt.0.0 .and. spinfast.gt.1) then
             write(*,*)'nh4_mass lt zero in nuptake.f90 at i=',i,' for pft=',j
+            write(*,*)'nh4_mass_in(i,j)   = ',nh4_mass_in(i,j)
             write(*,*)'nh4_mass(i,j)      = ',nh4_mass(i,j)
-            write(*,*)'nuptakeveg_nh4(i,j)= ',nuptakeveg_nh4(i,j)
+            write(*,*)'nuptakeveg_nh4(i,j)= ',real(spinfast)*nuptakeveg_nh4(i,j)
+            write(*,*)'adjusting outfluxes to prevent -ve nh4_mass(i,j)'
             temp = real(spinfast)*nuptakeveg_nh4(i,j)
             nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j) *abs(nh4_mass(i,j)/temp)
-            nh4_mass(i,j)       = 0.0
+            nh4_mass(i,j) = 0.0
             temp = 0.0
         endif
-        if (no3_mass(i,j).lt.0.0) then
+
+        !adjusting outfluxes to prevent -ve no3_mass(i,j)
+        if (no3_mass(i,j).lt.0.0 .and. spinfast.gt.1) then
             write(*,*)'no3_mass lt in nuptake.f90 zero at i=',i,' for pft=',j
             write(*,*)'no3_mass(i,j)      = ',no3_mass(i,j)
             write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
+            write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
             temp = real(spinfast)*nuptakeveg_no3(i,j)
             nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j) *abs(no3_mass(i,j)/temp)
             no3_mass(i,j)       = 0.0
             temp = 0.0
         endif
-        if ((nh4_mass_in(i,j) - nh4_mass(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance .and. spinfast.eq.1) then
-            write(*,*)'imbalance in ammonium pool within the nuptake subroutine at (i)=',i,'pft=',j
+
+        !checking mass conservation for nh4_mass(i,j)
+        if ((nh4_mass_in(i,j) - nh4_mass(i,j)-nuptakeveg_nh4(i,j)).gt.ntolerance &
+                                                         .and. spinfast.eq.1) then
+            write(*,*)'imbalance in ammonium pool within the nuptake subroutine  &
+                       at (i)=',i,'pft=',j
             call xit ('nuptake',-700)
         endif
-        if ((no3_mass_in(i,j) - no3_mass(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance .and. spinfast.eq.1) then
-            write(*,*)'imbalance in nitrate pool within the nuptake subroutine at (i)=',i,'pft=',j
+
+        !checking mass conservation for no3_mass(i,j)
+        if ((no3_mass_in(i,j) - no3_mass(i,j)-nuptakeveg_no3(i,j)).gt.ntolerance &
+                                                         .and. spinfast.eq.1) then
+            write(*,*)'imbalance in nitrate pool within the nuptake subroutine   &
+                       at (i)=',i,'pft=',j
             call xit ('nuptake',-800)
         endif
 
-      endif
 
 300   continue
 290   continue

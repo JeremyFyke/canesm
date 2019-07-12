@@ -221,8 +221,10 @@ do 290 j= 1, iccp1
         call xit ('bnf',-100)
      endif
 
+     !checking mass conservation for nh4_mass(i,j)
      if ( (nh4_mass_in(i,j)-nh4_mass(i,j)+bnfveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
-        write(*,*)'imbalance in ammonium pool within the bnf subroutine at (i)=',i,'pft=',j !j=10 is bareground
+        write(*,*)'imbalance in ammonium pool within the bnf subroutine &
+                   at (i)=',i,'pft=',j !j=10 is bareground
         call xit ('bnf',-200)
      endif
 

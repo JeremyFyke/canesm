@@ -70,7 +70,7 @@ do 120 j= 1,icc
 
       if (nlitrmass(i,j).ne.0.0 .and. fcancmx(i,j).gt.0.0 .and. c2nveg_litr(i,j).ne.0.0) then
          nhumtrsveg(i,j) = humtrsvg(i,j)*(deltat/963.62)*1000./c2nveg_litr(i,j)
-         nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)))
+         nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)/real(spinfast)))
       endif
 
 130 continue
@@ -80,7 +80,7 @@ do 120 j= 1,icc
 do 135 i = il1, il2
    if (nlitrmass(i,iccp1).ne.0.0 .and. c2nveg_litr(i,iccp1).ne.0.0) then
       nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)/c2nveg_litr(i,iccp1)
-      nhumtrsveg(i,iccp1) = min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1))
+      nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)/real(spinfast)))
    endif
 135 continue
 
@@ -92,12 +92,13 @@ do 140 j= 1, iccp1
    do 150 i = il1, il2
 
       nlitrmass_in(i,j)= nlitrmass(i,j) !to check the balance
-      soilnmas_in(i,j) = soilnmas(i,j)
+      soilnmas_in(i,j) = soilnmas(i,j)  !to check the balance
 
       !--- 1) nlitrmass
 
       nlitrmass(i,j)= nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j)
 
+      !adjusting outfluxes to prevent -ve nlitrmass(i,j)
       if (nlitrmass(i,j) .lt. 0.0) then
          write(*,*)'nlitrmass lt zero in nhumific.f90 at i=',i,' for pft=',j
          write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
@@ -109,9 +110,12 @@ do 140 j= 1, iccp1
          temp = 0.0
       endif
 
-      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j) ) .gt.ntolerance &
-                                                                         .and. spinfast.eq.1) then
-         write(*,*)'imbalance in nlitrmass pool within the nhumific subroutine at (i)=',i,'pft=',j
+      !checking mass conservation for nlitrmass(i,j)
+      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j))   &
+                                                               .gt.  ntolerance    &
+                                                               .and. spinfast.eq.1) then
+         write(*,*)'imbalance in nlitrmass pool within the nhumific subroutine &
+                    at (i)=',i,'pft=',j
          call xit ('nhumific',-100)
       endif
 
@@ -127,9 +131,12 @@ do 140 j= 1, iccp1
          call xit ('nhumific',-200)
       endif
 
-      if ( (soilnmas_in(i,j) - soilnmas(i,j) + real(spinfast)*nhumtrsveg(i,j) ) .gt.ntolerance &
-                                                                         .and. spinfast.eq.1) then
-         write(*,*)'imbalance in soilnmas pool within the nhumific subroutine at (i)=',i,'pft=',j
+      !checking mass conservation for soilnmas(i,j)
+      if ( (soilnmas_in(i,j) - soilnmas(i,j) + real(spinfast)*nhumtrsveg(i,j))   &
+                                                             .gt.  ntolerance    &
+                                                             .and. spinfast.eq.1) then
+         write(*,*)'imbalance in soilnmas pool within the nhumific subroutine &
+                    at (i)=',i,'pft=',j
          call xit ('nhumific',-300)
       endif
 

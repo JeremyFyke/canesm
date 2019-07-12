@@ -188,6 +188,7 @@ do 210 j= 1, iccp1
       no3_mass_in(i,j) = no3_mass(i,j)  !to check the balance
       no3_mass(i,j)    = no3_mass_in(i,j) - real(spinfast)*denitveg(i,j)
 
+      !adjusting outfluxes to prevent -ve no3_mass(i,j)
       if (no3_mass(i,j) .lt. 0.0) then
           write(*,*)'no3_mass lt zero in denitrification.f90 at i=',i,' for pft=',j
           write(*,*)'no3_mass(i,j) = ',no3_mass(i,j)
@@ -198,6 +199,8 @@ do 210 j= 1, iccp1
           no3_mass(i,j)  = 0.0
           temp = 0.0
       endif
+
+      !checking mass conservation for no3_mass(i,j)
       if ( (no3_mass_in(i,j) - no3_mass(i,j) - denitveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
            write(*,*)'imbalance in nitrate pool in denitrification &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground

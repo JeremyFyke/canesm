@@ -91,6 +91,7 @@ do 100 j= 1, iccp1
       nh4_mass_in(i,j) = nh4_mass(i,j)  !to check the balance
       nh4_mass(i,j)    = nh4_mass(i,j) - real(spinfast)*nvolveg(i,j)
 
+      !adjusting outfluxes to prevent -ve nh4_mass(i,j)
       if (nh4_mass(i,j) .lt. 0.0) then
           write(*,*)'nh4_mass lt zero in nvolatil.f90 at i=',i,' for pft=',j,''
           write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
@@ -102,6 +103,7 @@ do 100 j= 1, iccp1
           temp = 0.0
       endif
 
+      !checking mass conservation for nh4_mass(i,j)
       if ( (nh4_mass_in(i,j)-nh4_mass(i,j)-nvolveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
            write(*,*)'imbalance in NH4+ pool within the volatilization &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
