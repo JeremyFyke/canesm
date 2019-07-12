@@ -105,7 +105,8 @@ fi
 # 2. Compile CanAM (with saving executable)
 if [ $compile_CanAM -eq 1 ] ; then
   echo "Compiling CanAM..."
-  compile-canesm -as${flag32bit} model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/agcm
+  build-exe -a -fs${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-canam-$$.log 2>&1 &
 fi
 
