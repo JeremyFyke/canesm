@@ -113,7 +113,8 @@ fi
 # 3. Compile CanCPL (with saving executable)
 if [ $compile_CanCPL -eq 1 ] ; then
   echo "Compiling CanCPL..."
-  compile-canesm -cs model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/coupler
+  build-exe -cs canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 
@@ -123,7 +124,10 @@ if [ $compile_CanNEMO -eq 1 ] ; then
   nemo_opts=''
   [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" nemo_add_cpp_keys=$nemo_add_cpp_keys"
   [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys"
-  compile-canesm -ns model_job=$MODEL_JOB runid=$runid_env nemo_config=$nemo_config $nemo_opts $CCRNSRC \
+  [ -n "$nemo_exec" ]         && nemo_opts+=" nemo_exec=$nemo_exec"
+  [ -n "$nemo_config" ]       && nemo_opts+=" nemo_config=$nemo_config"
+  build_dir=${CCRNSRC}/build/nemo
+  build-exe -ns canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid $nemo_opts \
    > .compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
