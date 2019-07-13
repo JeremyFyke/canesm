@@ -78,39 +78,40 @@
      &                    Cmossmas, litrmsmoss,  wtable,                  &
      &                    THFC,     THLW,        thliq,    thice,         &
      &                    nppmoss,  armoss,      peatdep,       bnf,      &
-     &                    bnf_anthrop,       bnf_natural,       bnfveg,               &
-     &                    nh4_mass,          no3_mass,          nitrif,               &
-     &                    nitrifveg,         no_nit,            no_nitveg,            &
-     &                    no_denit,          no_denitveg,       no_nitdenit,          &
-     &                    no_nitdenitveg,    n2o_nit,           n2o_nitveg,           &
-     &                    n2o_denit,         n2o_denitveg,      n2o_nitdenit,         &
-     &                    n2o_nitdenitveg,   n2_denit,          n2_denitveg,          &
-     &                    nvol,              nvolveg,           nleach,               &
-     &                    nleachveg,         appl_fert,         ndep_amm,             &
-     &                    ndep_nit,          ngleafmas,         ngleafmas_ns,         &
-     &                    ngleafmas_s,       nbleafmas,         nstemmass,            &
-     &                    nstemmass_ns,      nstemmass_s,       nrootmass,            &
-     &                    nrootmass_ns,      nrootmass_s,       nlitrmass,            &
-     &                    soilnmas,          ndemandveg_wp,     nuptake_p_nh4,        &
-     &                    nuptakeveg_p_nh4,  nuptake_p_no3,     nuptakeveg_p_no3,     &
-     &                    nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,                   &
-     &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3, nalloc_l,         &
-     &                    nallocveg_l,       nalloc_s,          nallocveg_s,          &
-     &                    nalloc_r,          nallocveg_r,       nresorped_s,          &
-     &                    nresorpedveg_s,    nresorped_r,       nresorpedveg_r,       &
-     &                    nre_alloc_s2l,     nre_allocveg_s2l,  nre_alloc_r2l,        &
-     &                    nre_allocveg_r2l,  nleafns2s,         nleafns2sveg,         &
-     &                    nstemns2s,         nstemns2sveg,      nrootns2s,            &
-     &                    nrootns2sveg,      nlitr_l,           nlitrveg_l,           &
-     &                    nlitr_s,           nlitrveg_s,        nlitr_r,              &
+     &                    bnf_anthrop,       bnf_natural,       bnfveg,       &
+     &                    nh4_mass,          no3_mass,          nitrif,       &
+     &                    nitrifveg,         no_nit,            no_nitveg,    &
+     &                    no_denit,          no_denitveg,       no_nitdenit,  &
+     &                    no_nitdenitveg,    n2o_nit,           n2o_nitveg,   &
+     &                    n2o_denit,         n2o_denitveg,      n2o_nitdenit, &
+     &                    n2o_nitdenitveg,   n2_denit,          n2_denitveg,  &
+     &                    nvol,              nvolveg,           nleach,       &
+     &                    nleachveg,         appl_fert,         ndep_amm,     &
+     &                    ndep_nit,          ngleafmas,         ngleafmas_ns, &
+     &                    ngleafmas_s,       nbleafmas,         nstemmass,    &
+     &                    nstemmass_ns,      nstemmass_s,       nrootmass,    &
+     &                    nrootmass_ns,      nrootmass_s,       nlitrmass,    &
+     &                    soilnmas,          nvgbiomas_veg,     nvgbiomas,    &
+     &                    ndemandveg_wp,                                      &
+     &                    nuptake_p_nh4,     nuptakeveg_p_nh4,  nuptake_p_no3,&
+     &                    nuptakeveg_p_no3,  nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,&
+     &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3, nalloc_l,    &
+     &                    nallocveg_l,       nalloc_s,          nallocveg_s,     &
+     &                    nalloc_r,          nallocveg_r,       nresorped_s,     &
+     &                    nresorpedveg_s,    nresorped_r,       nresorpedveg_r,  &
+     &                    nre_alloc_s2l,     nre_allocveg_s2l,  nre_alloc_r2l,   &
+     &                    nre_allocveg_r2l,  nleafns2s,         nleafns2sveg,    &
+     &                    nstemns2s,         nstemns2sveg,      nrootns2s,       &
+     &                    nrootns2sveg,      nlitr_l,           nlitrveg_l,      &
+     &                    nlitr_s,           nlitrveg_s,        nlitr_r,         &
      &                    nlitrveg_r,        gl2bl_grass_nflux_gavg,gl2bl_grass_nflux,&
-     &                    c2n_l,             c2nveg_l,          c2n_s,                &
-     &                    c2nveg_s,          c2n_r,             c2nveg_r,             &
-     &                    c2n_wp,            c2nveg_wp,         c2n_litr,             &
-     &                    c2nveg_litr,       c2n_humus,         c2nveg_humus,         &
-     &                    nhumtrs,           nhumtrsveg,        nmineral_litr,        &
-     &                    nmineralveg_litr,  nmineral_humus,    nmineralveg_humus,    &
-     &                    nimmobil_nh4,      nimmobilveg_nh4,   nimmobil_no3,         &
+     &                    c2n_l,             c2nveg_l,          c2n_s,           &
+     &                    c2nveg_s,          c2n_r,             c2nveg_r,        &
+     &                    c2n_wp,            c2nveg_wp,         c2n_litr,        &
+     &                    c2nveg_litr,       c2n_humus,         c2nveg_humus,    &
+     &                    nhumtrs,           nhumtrsveg,        nmineral_litr,   &
+     &                    nmineralveg_litr,  nmineral_humus,    nmineralveg_humus,&
+     &                    nimmobil_nh4,      nimmobilveg_nh4,   nimmobil_no3,    &
      &                    nimmobilveg_no3)
 
 !------------------------------------------------------------------------
@@ -339,9 +340,7 @@ real, dimension(ilg,iccp1), intent(inout) :: nlitrmass    !< litter nitrogen mas
 real, dimension(ilg)                      :: nlitrmass_g  !< grid avg. litter nitrogen mass (\f$g N/m^2\f$)
 real, dimension(ilg,iccp1), intent(inout) :: soilnmas     !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real, dimension(ilg)                      :: soilnmas_g   !< grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
-real, dimension(ilg,icc), intent(out)     :: leafns2s     !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
-real, dimension(ilg,icc), intent(out)     :: stemns2s     !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
-real, dimension(ilg,icc), intent(out)     :: rootns2s     !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
+
 real, dimension(ilg,icc) :: leafns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
 real, dimension(ilg,icc) :: stemns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
 real, dimension(ilg,icc) :: rootns2s_stp                  !< carbon flux from non-structural to structural leaf pool, \f$u-mol c/m^2.sec\f$
@@ -470,6 +469,9 @@ real, dimension(ilg,icc), intent(out)  :: vgbiomasns_veg!<
 real, dimension(ilg,icc), intent(out)  :: vgbiomass_veg !<
 real, dimension(ilg), intent(out)      :: armoss        !< autotrophic respiration of moss ($\mu mol CO2 m^{-2} s^{-1}$)
 real, dimension(ilg), intent(out)      :: nppmoss       !< net primary production of moss ($\mu mol CO2 m^{-2} s^{-1}$)
+real, dimension(ilg,icc), intent(out)  :: leafns2s      !< carbon flux from non-structural to structural leaf pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)  :: stemns2s      !< carbon flux from non-structural to structural stem pool, \f$kg c/m^2.day\f$
+real, dimension(ilg,icc), intent(out)  :: rootns2s      !< carbon flux from non-structural to structural root pool, \f$kg c/m^2.day\f$
 
 !--- Variables related to Nitrogen cycle
 
@@ -561,6 +563,8 @@ real,dimension(ilg), intent(out)        :: nmineral_litr          !<grid avg. N 
 real,dimension(ilg), intent(out)        :: nmineral_humus         !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
 real,dimension(ilg), intent(out)        :: nimmobil_nh4           !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
 real,dimension(ilg), intent(out)        :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)    :: nvgbiomas_veg          !<vegetation N biomass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg), intent(inout)      :: nvgbiomas              !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
 
 !--------------- Local variables:
 integer i
@@ -2332,7 +2336,7 @@ if (Ncycle_on) then
                     c2n_litr,              c2nveg_litr,           c2n_humus,             c2nveg_humus,         &
                     nhumtrs,               nhumtrsveg,            nmineral_litr,         nmineralveg_litr,     &
                     nmineral_humus,        nmineralveg_humus,     nimmobil_nh4,          nimmobilveg_nh4,      &
-                    nimmobil_no3,          nimmobilveg_no3)
+                    nimmobil_no3,          nimmobilveg_no3,       nvgbiomas_veg,         nvgbiomas)
 
 endif
 

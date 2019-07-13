@@ -326,14 +326,6 @@ do 250 j= 1,icc
       endif
       temp=0.0
 
-      !Ali's test ----------
-      ! nuptakeveg_a_ptnl_nh4(i,j)= nuptakeveg_a_ptnl_nh4(i,j)/real(spinfast)
-      ! nuptakeveg_a_ptnl_nh4(i,j)= nuptakeveg_a_ptnl_no3(i,j)/real(spinfast)
-      ! nuptakeveg_p_nh4(i,j)= nuptakeveg_p_nh4(i,j)/real(spinfast)
-      ! nuptakeveg_p_no3(i,j)= nuptakeveg_p_no3(i,j)/real(spinfast)
-      ! ndemandveg_wp(i,j) = ndemandveg_wp(i,j)/real(spinfast)
-      !end Ali's test
-
 
       !--- grid avg. (g N/m2 day)
       nuptake_a_ptnl_nh4(i)  = nuptake_a_ptnl_nh4(i)  + nuptakeveg_a_ptnl_nh4(i,j)*fcancmx(i,j)
@@ -386,6 +378,11 @@ do 270 j= 1, icc
 
 
       ! testing Vivek's suggestion ---\
+      ! if ( ndemandveg_wp(i,j).gt.nh4_mass(i,j) ) then
+      !     !write(*,*)'demand greater than nh4_mass at day = ',iday
+      !     write(*,*)'-----------------------------------------lfstatus(i,j), iday= ',lfstatus(i,j),iday
+      !     write(*,*)'ndemandveg_wp(i,j)/nh4_mass(i,j) = ',ndemandveg_wp(i,j)/nh4_mass(i,j)
+      ! endif
       nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j)/real(spinfast))
       nuptakeveg_p_no3(i,j)= 0.0
       nuptakeveg_a_actl_nh4(i,j)=0.0

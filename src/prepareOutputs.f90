@@ -1931,6 +1931,7 @@ contains
         real, pointer, dimension(:,:,:) :: no3_massrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
         real, pointer, dimension(:,:,:) :: soilnmasrow
+        real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -1954,6 +1955,7 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
+        real, pointer, dimension(:,:)   :: nvgbiomasrow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
@@ -2148,6 +2150,7 @@ contains
         real, allocatable, dimension(:) :: c2n_humus_g     !<
         real, allocatable, dimension(:) :: nlitrmass_g     !<
         real, allocatable, dimension(:) :: soilnmas_g      !<
+        real, allocatable, dimension(:) :: nvgbiomas_g     !<
         real, allocatable, dimension(:) :: slai_g          !<
         real, allocatable, dimension(:) :: ailcg_g         !<
         real, allocatable, dimension(:) :: ailcb_g         !<
@@ -2254,6 +2257,7 @@ contains
         real, allocatable, dimension(:,:) :: nrootmass_t      !<
         real, allocatable, dimension(:,:) :: nrootmass_ns_t   !<
         real, allocatable, dimension(:,:) :: nrootmass_s_t    !<
+        real, allocatable, dimension(:,:) :: nvgbiomas_t      !<
         real, allocatable, dimension(:,:) :: c2n_l_t          !<
         real, allocatable, dimension(:,:) :: c2n_s_t          !<
         real, allocatable, dimension(:,:) :: c2n_r_t          !<
@@ -2396,6 +2400,7 @@ contains
         nrootmassrow      => vrot%nrootmass
         nrootmassnsrow    => vrot%nrootmass_ns
         nrootmasssrow     => vrot%nrootmass_s
+        nvgbiomas_vegrow  => vrot%nvgbiomas_veg
         c2nveg_lrow       => vrot%c2nveg_l
         c2nveg_srow       => vrot%c2nveg_s
         c2nveg_rrow       => vrot%c2nveg_r
@@ -2535,6 +2540,7 @@ contains
         nimmobil_nh4row      => vrot%nimmobil_nh4
         nimmobilveg_no3row   => vrot%nimmobilveg_no3
         nimmobil_no3row      => vrot%nimmobil_no3
+        nvgbiomasrow         => vrot%nvgbiomas
 
         ! Allocate the grid average and tile average structures
         allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest),                      &
@@ -2567,14 +2573,14 @@ contains
                  nleafns2s_g(nltest), nstemns2s_g(nltest), nrootns2s_g(nltest), nlitr_l_g(nltest), nlitr_s_g(nltest), &
                  nlitr_r_g(nltest), gl2bl_grass_nflux_g(nltest), c2n_l_g(nltest), c2n_s_g(nltest), c2n_r_g(nltest),   &
                  c2n_wp_g(nltest), c2n_litr_g(nltest), c2n_humus_g(nltest), nhumtrs_g(nltest),nmineral_litr_g(nltest),&
-                 nmineral_humus_g(nltest),nimmobil_nh4_g(nltest),nimmobil_no3_g(nltest))
+                 nmineral_humus_g(nltest),nimmobil_nh4_g(nltest),nimmobil_no3_g(nltest), nvgbiomas_g(nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
                  rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t(nltest,nmtest),           &
                  afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t(nltest,nmtest),stemmass_t(nltest,nmtest),          &
                  stemmass_ns_t(nltest,nmtest),stemmass_s_t(nltest,nmtest),vgbiomas_t(nltest,nmtest),                              &
-                 vgbiomas_ns_t(nltest,nmtest),vgbiomas_s_t(nltest,nmtest),                                                        &
+                 vgbiomas_ns_t(nltest,nmtest),vgbiomas_s_t(nltest,nmtest),nvgbiomas_t(nltest,nmtest),                             &
                  rootmass_t(nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest), &
                  gleafmas_t(nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest),  &
                  soilcmas_t(nltest,nmtest),emit_co2_t (nltest,nmtest),emit_ch4_t (nltest,nmtest), smfuncveg_t (nltest,nmtest),    &
@@ -2648,7 +2654,7 @@ contains
             c2n_l_g(:)       = 0.0 ; c2n_s_g(:)        = 0.0 ; c2n_r_g(:)        = 0.0
             c2n_wp_g(:)      = 0.0 ; c2n_litr_g(:)     = 0.0 ; c2n_humus_g(:)    = 0.0
             nhumtrs_g(:)     = 0.0 ; nmineral_litr_g(:)= 0.0 ; nmineral_humus_g(:)= 0.0
-            nimmobil_nh4_g(:)= 0.0 ; nimmobil_no3_g(:) = 0.0
+            nimmobil_nh4_g(:)= 0.0 ; nimmobil_no3_g(:) = 0.0 ; nvgbiomas_g(:)     = 0.0
 
 
         !>Then some unit conversions:
@@ -2782,8 +2788,9 @@ contains
                        if (c2nveg_humusrow(i,m,j) .lt. 1000.) then
                           c2n_humus_t(i,m) = c2n_humus_t(i,m) + c2nveg_humusrow(i,m,j) *fcancmxrow(i,m,j)
                        endif
-                       nlitrmass_t(i,m)    = nlitrmass_t(i,m)     + nlitrmassrow(i,m,j)   *fcancmxrow(i,m,j)
-                       soilnmas_t(i,m)     = soilnmas_t(i,m)      + soilnmasrow(i,m,j)    *fcancmxrow(i,m,j)
+                       nlitrmass_t(i,m)    = nlitrmass_t(i,m)     + nlitrmassrow(i,m,j)    *fcancmxrow(i,m,j)
+                       soilnmas_t(i,m)     = soilnmas_t(i,m)      + soilnmasrow(i,m,j)     *fcancmxrow(i,m,j)
+                       nvgbiomas_t(i,m)    = nvgbiomas_t(i,m)     + nvgbiomas_vegrow(i,m,j)*fcancmxrow(i,m,j)
                     endif !for Ncycle_on
 
                     do k=1,ignd
@@ -2861,8 +2868,6 @@ contains
                      c2n_humus_t(i,m) = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
                   endif
                   nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
-                  nlitrmass_t(i,m)    = nlitrmass_t(i,m)   + nlitrmassrow(i,m,iccp1)      *barefrac
-                  soilnmas_t(i,m)     = soilnmas_t(i,m)    + soilnmasrow(i,m,iccp1)       *barefrac
                   nmineral_litr_t(i,m)= nmineral_litr_t(i,m)+ nmineralveg_litrrow(i,m,iccp1) *barefrac
                   nmineral_humus_t(i,m)= nmineral_humus_t(i,m)+ nmineralveg_humusrow(i,m,iccp1)*barefrac
                   nimmobil_nh4_t(i,m) = nimmobil_nh4_t(i,m)+ nimmobilveg_nh4row(i,m,iccp1)  *barefrac
@@ -2953,6 +2958,7 @@ contains
                     nrootmass_g(i)    = nrootmass_g(i)    + nrootmass_t(i,m)   *FAREROT(i,m)
                     nrootmass_ns_g(i) = nrootmass_ns_g(i) + nrootmass_ns_t(i,m)*FAREROT(i,m)
                     nrootmass_s_g(i)  = nrootmass_s_g(i)  + nrootmass_s_t(i,m) *FAREROT(i,m)
+                    nvgbiomas_g(i)    = nvgbiomas_g(i)    + nvgbiomasrow(i,m)  *FAREROT(i,m)
                     c2n_l_g(i)        = c2n_l_g(i)        + c2n_l_t(i,m)       *FAREROT(i,m)
                     c2n_s_g(i)        = c2n_s_g(i)        + c2n_s_t(i,m)       *FAREROT(i,m)
                     c2n_r_g(i)        = c2n_r_g(i)        + c2n_r_t(i,m)       *FAREROT(i,m)
@@ -3062,6 +3068,7 @@ contains
            call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_d_g',timeStamp,'no3',[no3_mass_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d_g',timeStamp,'nLitter',[nlitrmass_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d_g',timeStamp,'nSoil',[soilnmas_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_d_g',timeStamp,'nVeg',[nvgbiomas_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_d_g' ,timeStamp,'bnf', [bnf_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_d_g' ,timeStamp,'bnf_anthrop', [bnf_anthrop_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_natural_d_g' ,timeStamp,'bnf_natural', [bnf_natural_g(i)])
@@ -3136,6 +3143,7 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_d',timeStamp,'nRoot',[nrootmassrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_ns_d',timeStamp,'nRoot_ns',[nrootmassnsrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_s_d',timeStamp,'nRoot_s',[nrootmasssrow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_d',timeStamp,'nVeg',[nvgbiomas_vegrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_d',timeStamp,'ndemand',[ndemandveg_wprow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d' ,timeStamp,'c2n_l', [c2nveg_lrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d' ,timeStamp,'c2n_s', [c2nveg_srow(i,m,:)])
@@ -3217,6 +3225,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_d_t',timeStamp,'nRoot',[nrootmass_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_d_t',timeStamp,'nRoot_ns',[nrootmass_ns_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_d_t',timeStamp,'nRoot_s',[nrootmass_s_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_d_t',timeStamp,'nVeg',[nvgbiomas_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_d_t',timeStamp,'ndemand',[ndemand_wp_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d_t' ,timeStamp,'c2n_l', [c2n_l_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d_t' ,timeStamp,'c2n_s', [c2n_s_t(i,:)])
@@ -3274,7 +3283,7 @@ contains
         ! Deallocate the grid average and tile average structures
         deallocate(gpp_g, npp_g, nbp_g, socres_g, autores_g, litres_g, dstcemls3_g, litrfall_g,                           &
                    rml_g, rms_g, rg_g, leaflitr_g, tltrstem_g, tltrroot_g, nep_g, hetrores_g, dstcemls_g,                 &
-                   humiftrs_g, rmr_g, tltrleaf_g, gavgltms_g, vgbiomas_g, gavgscms_g, gleafmas_g,                         &
+                   humiftrs_g, rmr_g, tltrleaf_g, gavgltms_g, vgbiomas_g, gavgscms_g, gleafmas_g, nvgbiomas_g,            &
                    bleafmas_g, stemmass_g, rootmass_g, litrmass_g, soilcmas_g, slai_g, ailcg_g, ailcb_g, veghght_g,       &
                    rootdpth_g, roottemp_g, totcmass_g, tcanoacc_out_g, burnfrac_g, smfuncveg_g,                           &
                    lucemcom_g, lucltrin_g, lucsocin_g, emit_co2_g, emit_ch4_g, ch4WetSpec_g, wetfdyn_g, ch4WetDyn_g,      &
@@ -3303,7 +3312,7 @@ contains
                    nuptake_p_no3_t, nuptake_a_actl_nh4_t, nuptake_a_actl_no3_t, nalloc_l_t, nalloc_s_t, nalloc_r_t,&
                    nresorped_s_t, nresorped_r_t, nre_alloc_s2l_t, nre_alloc_r2l_t, nlitr_l_t, nlitr_s_t, nlitr_r_t,&
                    gl2bl_grass_nflux_t, c2n_l_t, c2n_s_t, c2n_r_t, c2n_wp_t, c2n_litr_t, c2n_humus_t, nhumtrs_t,   &
-                   nmineral_litr_t, nmineral_humus_t, nimmobil_nh4_t, nimmobil_no3_t)
+                   nmineral_litr_t, nmineral_humus_t, nimmobil_nh4_t, nimmobil_no3_t, nvgbiomas_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -3398,6 +3407,7 @@ contains
         real, pointer, dimension(:,:,:) :: c2n_humus_mo
         real, pointer, dimension(:,:,:) :: nlitrmass_mo
         real, pointer, dimension(:,:,:) :: soilnmas_mo
+        real, pointer, dimension(:,:,:) :: nvgbiomas_mo
         real, pointer, dimension(:,:,:) :: nep_mo
         real, pointer, dimension(:,:,:) :: litres_mo
         real, pointer, dimension(:,:,:) :: soilcres_mo
@@ -3507,6 +3517,7 @@ contains
         real, pointer, dimension(:,:) :: c2n_humus_mo_t
         real, pointer, dimension(:,:) :: nlitrmass_mo_t
         real, pointer, dimension(:,:) :: soilnmas_mo_t
+        real, pointer, dimension(:,:) :: nvgbiomas_mo_t
         real, pointer, dimension(:,:) :: nep_mo_t
         real, pointer, dimension(:,:) :: litres_mo_t
         real, pointer, dimension(:,:) :: soilcres_mo_t
@@ -3641,6 +3652,7 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmassrow
         real, pointer, dimension(:,:,:) :: nrootmassnsrow
         real, pointer, dimension(:,:,:) :: nrootmasssrow
+        real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
@@ -3856,6 +3868,7 @@ contains
         real, pointer, dimension(:) :: nmineral_humus_mo_g
         real, pointer, dimension(:) :: nimmobil_nh4_mo_g
         real, pointer, dimension(:) :: nimmobil_no3_mo_g
+        real, pointer, dimension(:) :: nvgbiomas_mo_g
 
         ! local
         integer :: i,m,j,nt
@@ -3989,6 +4002,7 @@ contains
         nmineral_humus_mo     => ctem_mo%nmineral_humus_mo
         nimmobil_nh4_mo       => ctem_mo%nimmobil_nh4_mo
         nimmobil_no3_mo       => ctem_mo%nimmobil_no3_mo
+        nvgbiomas_mo          => ctem_mo%nvgbiomas_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
         gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
@@ -4108,6 +4122,7 @@ contains
         nmineral_humus_mo_t   =>ctem_tile_mo%nmineral_humus_mo_t
         nimmobil_nh4_mo_t     =>ctem_tile_mo%nimmobil_nh4_mo_t
         nimmobil_no3_mo_t     =>ctem_tile_mo%nimmobil_no3_mo_t
+        nvgbiomas_mo_t        =>ctem_tile_mo%nvgbiomas_mo_t
 
         gppvegrow         => vrot%gppveg
         leafns2srow       => vrot%leafns2s
@@ -4267,6 +4282,7 @@ contains
         nimmobilveg_nh4row       => vrot%nimmobilveg_nh4
         nimmobil_no3row          => vrot%nimmobil_no3
         nimmobilveg_no3row       => vrot%nimmobilveg_no3
+        nvgbiomas_vegrow         => vrot%nvgbiomas_veg
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
         gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
@@ -4385,6 +4401,7 @@ contains
         nmineral_humus_mo_g => ctem_grd_mo%nmineral_humus_mo_g
         nimmobil_nh4_mo_g   => ctem_grd_mo%nimmobil_nh4_mo_g
         nimmobil_no3_mo_g   => ctem_grd_mo%nimmobil_no3_mo_g
+        nvgbiomas_mo_g      =>ctem_grd_mo%nvgbiomas_mo_g
 
         !> ------------
 
@@ -4563,6 +4580,7 @@ contains
                           c2n_humus_mo(i,m,j)  = c2nveg_humusrow(i,m,j)
                           nlitrmass_mo(i,m,j)  = nlitrmassrow(i,m,j)
                           soilnmas_mo(i,m,j)   = soilnmasrow(i,m,j)
+                          nvgbiomas_mo(i,m,j)  = nvgbiomas_vegrow(i,m,j)
                         endif
 
     867                 continue
@@ -4614,6 +4632,7 @@ contains
                           nrootmass_mo_t(i,m)  = nrootmass_mo_t(i,m)   + nrootmass_mo(i,m,j)  *fcancmxrow(i,m,j)
                           nrootmassns_mo_t(i,m)= nrootmassns_mo_t(i,m) + nrootmassns_mo(i,m,j)*fcancmxrow(i,m,j)
                           nrootmasss_mo_t(i,m) = nrootmasss_mo_t(i,m)  + nrootmasss_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nvgbiomas_mo_t(i,m)  = nvgbiomas_mo_t(i,m)   + nvgbiomas_mo(i,m,j)  *fcancmxrow(i,m,j)
                           if (c2n_l_mo(i,m,j) .lt.  1000.) then
                             c2n_l_mo_t(i,m) = c2n_l_mo_t(i,m) + c2n_l_mo(i,m,j) *fcancmxrow(i,m,j)
                           endif
@@ -4684,6 +4703,7 @@ contains
                       nrootmass_mo_g(i)  = nrootmass_mo_g(i)  + nrootmass_mo_t(i,m)  *FAREROT(i,m)
                       nrootmassns_mo_g(i)= nrootmassns_mo_g(i)+ nrootmassns_mo_t(i,m)*FAREROT(i,m)
                       nrootmasss_mo_g(i) = nrootmasss_mo_g(i) + nrootmasss_mo_t(i,m) *FAREROT(i,m)
+                      nvgbiomas_mo_g(i)  = nvgbiomas_mo_g(i)  + nvgbiomas_mo_t(i,m)  *FAREROT(i,m)
                       c2n_l_mo_g(i)      = c2n_l_mo_g(i)      + c2n_l_mo_t(i,m)      *FAREROT(i,m)
                       c2n_s_mo_g(i)      = c2n_s_mo_g(i)      + c2n_s_mo_t(i,m)      *FAREROT(i,m)
                       c2n_r_mo_g(i)      = c2n_r_mo_g(i)      + c2n_r_mo_t(i,m)      *FAREROT(i,m)
@@ -5016,6 +5036,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_mo_g',timeStamp,'nmineral_humus',[nmineral_humus_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo_g',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_g',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_g',timeStamp,'nVeg',[nvgbiomas_mo_g(i)])
                 endif
 
                 do m=1,nmtest
@@ -5142,6 +5163,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_mo',timeStamp,'nmineral_humus',[nmineral_humus_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo',timeStamp,'nimmobil_no3',[nimmobil_no3_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo',timeStamp,'nVeg',[nvgbiomas_mo(i,m,:)])
                         endif
 
                         if (dofire .or. lnduseon) then
@@ -5257,6 +5279,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_mo_t',timeStamp,'nmineral_humus',[nmineral_humus_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo_t',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_t',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_t',timeStamp,'nVeg',[nvgbiomas_mo_t(i,:)])
                         endif
 
                         if (dofire) then
@@ -5368,6 +5391,7 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmasss_yr
         real, pointer, dimension(:,:,:) :: nlitrmass_yr
         real, pointer, dimension(:,:,:) :: soilnmas_yr
+        real, pointer, dimension(:,:,:) :: nvgbiomas_yr
         real, pointer, dimension(:,:,:) :: nep_yr
         real, pointer, dimension(:,:,:) :: litres_yr
         real, pointer, dimension(:,:,:) :: soilcres_yr
@@ -5483,6 +5507,7 @@ contains
         real, pointer, dimension(:,:) :: nrootmasss_yr_t
         real, pointer, dimension(:,:) :: nlitrmass_yr_t
         real, pointer, dimension(:,:) :: soilnmas_yr_t
+        real, pointer, dimension(:,:) :: nvgbiomas_yr_t
         real, pointer, dimension(:,:) :: nep_yr_t
         real, pointer, dimension(:,:) :: litres_yr_t
         real, pointer, dimension(:,:) :: soilcres_yr_t
@@ -5620,6 +5645,7 @@ contains
         real, pointer, dimension(:,:,:) :: no3_massrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
         real, pointer, dimension(:,:,:) :: soilnmasrow
+        real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
@@ -5834,6 +5860,7 @@ contains
         real, pointer, dimension(:) :: nmineral_humus_yr_g
         real, pointer, dimension(:) :: nimmobil_nh4_yr_g
         real, pointer, dimension(:) :: nimmobil_no3_yr_g
+        real, pointer, dimension(:) :: nvgbiomas_yr_g
 
         ! local
         integer :: i,m,j,nt
@@ -5901,6 +5928,7 @@ contains
         nrootmasss_yr       =>ctem_yr%nrootmasss_yr
         nlitrmass_yr        =>ctem_yr%nlitrmass_yr
         soilnmas_yr         =>ctem_yr%soilnmas_yr
+        nvgbiomas_yr        =>ctem_yr%nvgbiomas_yr
         nep_yr              =>ctem_yr%nep_yr
         litres_yr           =>ctem_yr%litres_yr
         soilcres_yr         =>ctem_yr%soilcres_yr
@@ -6016,6 +6044,7 @@ contains
         nrootmasss_yr_t     =>ctem_tile_yr%nrootmasss_yr_t
         nlitrmass_yr_t      =>ctem_tile_yr%nlitrmass_yr_t
         soilnmas_yr_t       =>ctem_tile_yr%soilnmas_yr_t
+        nvgbiomas_yr_t      =>ctem_tile_yr%nvgbiomas_yr_t
         nep_yr_t            =>ctem_tile_yr%nep_yr_t
         litres_yr_t         =>ctem_tile_yr%litres_yr_t
         soilcres_yr_t       =>ctem_tile_yr%soilcres_yr_t
@@ -6248,6 +6277,7 @@ contains
         c2nveg_wprow      => vrot%c2nveg_wp
         c2nveg_litrrow    => vrot%c2nveg_litr
         c2nveg_humusrow   => vrot%c2nveg_humus
+        nvgbiomas_vegrow  => vrot%nvgbiomas_veg
 
         laimaxg_yr_g        =>ctem_grd_yr%laimaxg_yr_g
         c2n_l_yr_g          =>ctem_grd_yr%c2n_l_yr_g
@@ -6366,6 +6396,7 @@ contains
         nmineral_humus_yr_g =>ctem_grd_yr%nmineral_humus_yr_g
         nimmobil_nh4_yr_g   =>ctem_grd_yr%nimmobil_nh4_yr_g
         nimmobil_no3_yr_g   =>ctem_grd_yr%nimmobil_no3_yr_g
+        nvgbiomas_yr_g      =>ctem_grd_yr%nvgbiomas_yr_g
 
         !------------
 
@@ -6511,8 +6542,8 @@ contains
             c2n_litr_yr(i,m,iccp1)   = c2n_litr_yr(i,m,iccp1)     + c2nveg_litrrow(i,m,iccp1)
           endif
           if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
-            countc2n_humus(i,m,iccp1) = countc2n_humus(i,m,iccp1) + 1
-            c2n_humus_yr(i,m,iccp1)  = c2n_humus_yr(i,m,iccp1)    + c2nveg_humusrow(i,m,iccp1)
+            countc2n_humus(i,m,iccp1)= countc2n_humus(i,m,iccp1) + 1
+            c2n_humus_yr(i,m,iccp1)  = c2n_humus_yr(i,m,iccp1)   + c2nveg_humusrow(i,m,iccp1)
           endif
         endif
 
@@ -6573,6 +6604,7 @@ contains
                       nrootmasss_yr(i,m,j) = nrootmasssrow(i,m,j)
                       nlitrmass_yr(i,m,j)  = nlitrmassrow(i,m,j)
                       soilnmas_yr(i,m,j)   = soilnmasrow(i,m,j)
+                      nvgbiomas_yr(i,m,j)  = nvgbiomas_vegrow(i,m,j)
 
                       if (countc2n_l(i,m,j).ne.0) then
                         c2n_l_yr(i,m,j)    = c2n_l_yr(i,m,j)/real(countc2n_l(i,m,j))
@@ -6707,6 +6739,7 @@ contains
                       nmineral_humus_yr_t(i,m)= nmineral_humus_yr_t(i,m)+ nmineral_humus_yr(i,m,j)*fcancmxrow(i,m,j)
                       nimmobil_nh4_yr_t(i,m)  = nimmobil_nh4_yr_t(i,m)  + nimmobil_nh4_yr(i,m,j)  *fcancmxrow(i,m,j)
                       nimmobil_no3_yr_t(i,m)  = nimmobil_no3_yr_t(i,m)  + nimmobil_no3_yr(i,m,j)  *fcancmxrow(i,m,j)
+                      nvgbiomas_yr_t(i,m)     = nvgbiomas_yr_t(i,m)     + nvgbiomas_yr(i,m,j)     *fcancmxrow(i,m,j)
                     endif !for Ncycle_on
                     vgbiomas_yr_t(i,m)  = vgbiomas_yr_t(i,m)  + vgbiomas_yr(i,m,j)*fcancmxrow(i,m,j)
                     vgbiomasns_yr_t(i,m)= vgbiomasns_yr_t(i,m)+ vgbiomasns_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -6859,6 +6892,7 @@ contains
                   nrootmass_yr_g(i)   = nrootmass_yr_g(i)   + nrootmass_yr_t(i,m)*FAREROT(i,m)
                   nrootmassns_yr_g(i) = nrootmassns_yr_g(i) + nrootmassns_yr_t(i,m)*FAREROT(i,m)
                   nrootmasss_yr_g(i)  = nrootmasss_yr_g(i)  + nrootmasss_yr_t(i,m)*FAREROT(i,m)
+                  nvgbiomas_yr_g(i)   = nvgbiomas_yr_g(i)   + nvgbiomas_yr_t(i,m)*FAREROT(i,m)
                   c2n_l_yr_g(i)       = c2n_l_yr_g(i)       + c2n_l_yr_t(i,m)*FAREROT(i,m)
                   c2n_s_yr_g(i)       = c2n_s_yr_g(i)       + c2n_s_yr_t(i,m)*FAREROT(i,m)
                   c2n_r_yr_g(i)       = c2n_r_yr_g(i)       + c2n_r_yr_t(i,m)*FAREROT(i,m)
@@ -6974,6 +7008,7 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_humus_yr_g' ,timeStamp,'c2n_humus', [c2n_humus_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr_g',timeStamp,'nLitter',[nlitrmass_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr_g',timeStamp,'nSoil',[soilnmas_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_yr_g',timeStamp,'nVeg',[nvgbiomas_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr_g',timeStamp,'nh4',[nh4_mass_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_yr_g',timeStamp,'no3',[no3_mass_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr_g',timeStamp,'nitrif',[nitrif_yr_g(i)])
@@ -7066,7 +7101,7 @@ contains
                     m = 1 !FLAG only implemented for composite mode, tiles == 1!!!
 
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_yr' ,timeStamp,'lai', [laimaxg_yr(i,m,:)])
-                    call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr',timeStamp,'cVeg',[vgbiomas_yr(i,m,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_g',timeStamp,'cVeg',[vgbiomas_yr_g(i)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_yr',timeStamp,'cLeaf',[gleafmas_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmasns_yr',timeStamp,'cLeaf_ns',[gleafmasns_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr',timeStamp,'cLeaf_s',[gleafmass_yr(i,m,:)])
@@ -7119,6 +7154,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_humus_yr' ,timeStamp,'c2n_humus', [c2n_humus_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_yr',timeStamp,'nVeg',[nvgbiomas_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr',timeStamp,'nitrif',[nitrif_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nit_yr',timeStamp,'no_nit',[no_nit_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_yr',timeStamp,'no_denit',[no_denit_yr(i,m,:)])
@@ -7232,6 +7268,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_humus_yr_t' ,timeStamp,'c2n_humus', [c2n_humus_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr_t',timeStamp,'nLitter',[nlitrmass_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr_t',timeStamp,'nSoil',[soilnmas_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_yr_t',timeStamp,'nVeg',[nvgbiomas_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr_t',timeStamp,'nitrif',[nitrif_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nit_yr_t',timeStamp,'no_nit',[no_nit_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_yr_t',timeStamp,'no_denit',[no_denit_yr_t(i,:)])

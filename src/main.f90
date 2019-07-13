@@ -937,6 +937,8 @@ contains
         real, pointer, dimension(:,:,:) :: nrootmasssrow
         real, pointer, dimension(:,:,:) :: nlitrmassrow
         real, pointer, dimension(:,:,:) :: soilnmasrow
+        real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
+        real, pointer, dimension(:,:)   :: nvgbiomasrow
 
         real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
         real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
@@ -1226,6 +1228,8 @@ contains
         real, pointer, dimension(:,:) :: nrootmassgat_s
         real, pointer, dimension(:,:) :: nlitrmassgat
         real, pointer, dimension(:,:) :: soilnmasgat
+        real, pointer, dimension(:,:) :: nvgbiomas_veggat
+        real, pointer, dimension(:)   :: nvgbiomasgat
 
         real, pointer, dimension(:,:) :: vgbiomas_veggat
         real, pointer, dimension(:,:) :: vgbiomasns_veggat
@@ -2231,6 +2235,8 @@ contains
         nrootmasssrow     => vrot%nrootmass_s
         nlitrmassrow      => vrot%nlitrmass
         soilnmasrow       => vrot%soilnmas
+        nvgbiomas_vegrow  => vrot%nvgbiomas_veg
+        nvgbiomasrow      => vrot%nvgbiomas
 
         vgbiomas_vegrow   => vrot%vgbiomas_veg
         vgbiomasns_vegrow => vrot%vgbiomasns_veg
@@ -2530,6 +2536,8 @@ contains
         nrootmassgat_s    => vgat%nrootmass_s
         nlitrmassgat      => vgat%nlitrmass
         soilnmasgat       => vgat%soilnmas
+        nvgbiomas_veggat  => vgat%nvgbiomas_veg
+        nvgbiomasgat      => vgat%nvgbiomas
 
         vgbiomas_veggat   => vgat%vgbiomas_veg
         vgbiomasns_veggat => vgat%vgbiomasns_veg
@@ -3201,7 +3209,7 @@ contains
                     burnfracgat, smfuncveggat,lucemcomgat,  lucltringat,     &
                     lucsocingat, nppveggat,   dstcemls3gat, popdingat,       &
                     faregat,     gavgscmsgat, rmlvegaccgat, pftexistgat,     &
-                    rmsveggat,   rmrveggat,   rgveggat,    vgbiomas_veggat,  &
+                    rmsveggat,   rmrveggat,   rgveggat,     vgbiomas_veggat, &
                     vgbiomasns_veggat,        vgbiomass_veggat,              &
                     gppveggat,   nepveggat,                                  &
                     emit_co2gat, emit_cogat,  emit_ch4gat,  emit_nmhcgat,    &
@@ -3231,7 +3239,8 @@ contains
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
-                    nrootmassgat_s, nlitrmassgat, soilnmasgat,               &
+                    nrootmassgat_s,nlitrmassgat,soilnmasgat,nvgbiomas_veggat,&
+                    nvgbiomasgat,                                            &
                     ndemandveg_wpgat,  nuptake_p_nh4gat, nuptakeveg_p_nh4gat,&
                     nuptake_p_no3gat, nuptakeveg_p_no3gat,                   &
                     nuptake_a_actl_nh4gat, nuptakeveg_a_actl_nh4gat,         &
@@ -3316,7 +3325,7 @@ contains
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
-                    nlitrmassrow, soilnmasrow,                               &
+                    nlitrmassrow, soilnmasrow, nvgbiomas_vegrow,nvgbiomasrow,&
                     ndemandveg_wprow, nuptake_p_nh4row, nuptakeveg_p_nh4row, &
                     nuptake_p_no3row, nuptakeveg_p_no3row,                   &
                     nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,         &
@@ -3578,8 +3587,9 @@ contains
                         &       ngleafmasgat_s,   nbleafmasgat,       nstemmassgat,      &
                         &       nstemmassgat_ns,  nstemmassgat_s,     nrootmassgat,      &
                         &       nrootmassgat_ns,  nrootmassgat_s,     nlitrmassgat,      &
-                        &       soilnmasgat,      ndemandveg_wpgat,                      &
-                        &       nuptake_p_nh4gat, nuptakeveg_p_nh4gat,nuptake_p_no3gat,  &
+                        &       soilnmasgat,      nvgbiomas_veggat,   nvgbiomasgat,      &
+                        &       ndemandveg_wpgat, nuptake_p_nh4gat,  nuptakeveg_p_nh4gat,&
+                        &       nuptake_p_no3gat,                                        &
                         &       nuptakeveg_p_no3gat, nuptake_a_actl_nh4gat,              &
                         &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,         &
                         &       nuptakeveg_a_actl_no3gat, nalloc_lgat, nallocveg_lgat,   &
@@ -3788,8 +3798,8 @@ contains
                 &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
-                &       soilnmasrow,       ndemandveg_wprow,                   &
-                &       nuptake_p_nh4row,  nuptakeveg_p_nh4row,                &
+                &       soilnmasrow,       nvgbiomas_vegrow, nvgbiomasrow,     &
+                &       ndemandveg_wprow, nuptake_p_nh4row,nuptakeveg_p_nh4row,&
                 &       nuptake_p_no3row,  nuptakeveg_p_no3row,                &
                 &       nuptake_a_actl_nh4row, nuptakeveg_a_actl_nh4row,       &
                 &       nuptake_a_actl_no3row, nuptakeveg_a_actl_no3row,       &
@@ -3881,8 +3891,8 @@ contains
                 &       nbleafmasgat,       nstemmassgat,   nstemmassgat_ns,    &
                 &       nstemmassgat_s,     nrootmassgat,   nrootmassgat_ns,    &
                 &       nrootmassgat_s,     nlitrmassgat,   soilnmasgat,        &
-                &       ndemandveg_wpgat,   nuptake_p_nh4gat,                   &
-                &       nuptakeveg_p_nh4gat,nuptake_p_no3gat,                   &
+                &       nvgbiomas_veggat,   nvgbiomasgat,   ndemandveg_wpgat,   &
+                &       nuptake_p_nh4gat,  nuptakeveg_p_nh4gat,nuptake_p_no3gat,&
                 &       nuptakeveg_p_no3gat,nuptake_a_actl_nh4gat,              &
                 &       nuptakeveg_a_actl_nh4gat, nuptake_a_actl_no3gat,        &
                 &       nuptakeveg_a_actl_no3gat, nalloc_lgat, nallocveg_lgat,  &

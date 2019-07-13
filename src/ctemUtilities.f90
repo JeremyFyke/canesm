@@ -696,6 +696,7 @@ subroutine ctemInit(nltest,nmtest)
                 vgbiomassrow(i,m) = vgbiomassrow(i,m)+fcancmxrow(i,m,j)*&
      &                              (gleafmassrow(i,m,j)+stemmasssrow(i,m,j)+&
      &                              rootmasssrow(i,m,j)+bleafmasrow(i,m,j))
+     
                 gavgltmsrow(i,m)  = gavgltmsrow(i,m)+fcancmxrow(i,m,j)*&
      &                              litrmassrow(i,m,j)
                 gavgscmsrow(i,m)  = gavgscmsrow(i,m)+fcancmxrow(i,m,j)*&

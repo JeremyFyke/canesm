@@ -31,7 +31,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        gl2bl_grass_nflux, c2n_l, c2nveg_l, c2n_s, c2nveg_s, c2n_r, c2nveg_r, c2n_wp, c2nveg_wp,       &
                        c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg, nmineral_litr,            &
                        nmineralveg_litr, nmineral_humus, nmineralveg_humus, nimmobil_nh4, nimmobilveg_nh4,            &
-                       nimmobil_no3, nimmobilveg_no3)
+                       nimmobil_no3, nimmobilveg_no3, nvgbiomas_veg, nvgbiomas)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
@@ -218,6 +218,9 @@ real,intent(out), dimension(ilg)         :: nmineral_litr          !<grid avg. N
 real,intent(out), dimension(ilg)         :: nmineral_humus         !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nimmobil_nh4           !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: nvgbiomas_veg          !<vegetation N biomass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout), dimension(ilg)       :: nvgbiomas              !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
+
 !----- variables updated
 
 real,intent(inout), dimension(ilg,iccp1) :: nh4_mass       !<ammonium mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -401,6 +404,7 @@ do 80 i= il1, il2
    nmineral_humus(i)= 0.0
    nimmobil_nh4(i)  = 0.0
    nimmobil_no3(i)  = 0.0
+   nvgbiomas(i)     = 0.0
 
    do 90 j= 1, iccp1
       appl_fert(i,j)   = 0.0
@@ -415,16 +419,17 @@ do 80 i= il1, il2
 
       if (j.le.icc) then
         pftkind = pftlist(j)
-        nleafns2sveg(i,j)= 0.0
-        nstemns2sveg(i,j)= 0.0
-        nrootns2sveg(i,j)= 0.0
-        nntchveg_l(i,j)  = 0.0
-        nntchveg_s(i,j)  = 0.0
-        nntchveg_r(i,j)  = 0.0
-        c2nveg_l(i,j)    = initial_c2n !0.0
-        c2nveg_s(i,j)    = initial_c2n !0.0
-        c2nveg_r(i,j)    = initial_c2n !0.0
-        c2nveg_wp(i,j)   = initial_c2n !0.0
+        nvgbiomas_veg(i,j)= 0.0
+        nleafns2sveg(i,j) = 0.0
+        nstemns2sveg(i,j) = 0.0
+        nrootns2sveg(i,j) = 0.0
+        nntchveg_l(i,j)   = 0.0
+        nntchveg_s(i,j)   = 0.0
+        nntchveg_r(i,j)   = 0.0
+        c2nveg_l(i,j)     = initial_c2n !0.0
+        c2nveg_s(i,j)     = initial_c2n !0.0
+        c2nveg_r(i,j)     = initial_c2n !0.0
+        c2nveg_wp(i,j)    = initial_c2n !0.0
         ly_ngleafmasmax(i,j) = 0.0
         ly_nstemmassmax(i,j) = 0.0
         ly_nrootmassmax(i,j) = 0.0
@@ -671,11 +676,21 @@ do 140 j = 1, icc
      nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
 
 
+!--- Nitrogen vegetation biomass for each pft
+
+do 160 j = 1, icc
+   do 170 i = il1, il2
+
+      nvgbiomas_veg(i,j) = ngleafmas(i,j) + nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j)
+
+170  continue
+160  continue
+
 !--- calculate grid-averaged values
 
-do 160 i = il1, il2
+do 180 i = il1, il2
       barefrac(i)   = 1.0
-       do 170 j = 1, icc
+       do 190 j = 1, icc
           nh4_mass_g(i)    = nh4_mass_g(i)    + nh4_mass(i,j)     *fcancmx(i,j)
           no3_mass_g(i)    = no3_mass_g(i)    + no3_mass(i,j)     *fcancmx(i,j)
           ngleafmas_g(i)   = ngleafmas_g(i)   + ngleafmas(i,j)    *fcancmx(i,j)
@@ -690,7 +705,9 @@ do 160 i = il1, il2
           nrootmass_s_g(i) = nrootmass_s_g(i) + nrootmass_s(i,j)  *fcancmx(i,j)
           nlitrmass_g(i)   = nlitrmass_g(i)   + nlitrmass(i,j)    *fcancmx(i,j)
           soilnmas_g(i)    = soilnmas_g(i)    + soilnmas(i,j)     *fcancmx(i,j)
-
+          nvgbiomas(i)     = nvgbiomas(i) + (  ngleafmas(i,j) + nbleafmas(i,j) &
+                                             + nstemmass(i,j) + nrootmass(i,j))&
+                                              *fcancmx(i,j)
           !total NO & N2O losses from both nitrification and denitrification
           no_nitdenitveg(i,j)  = no_nitveg(i,j)  + no_denitveg(i,j)
           n2o_nitdenitveg(i,j) = n2o_nitveg(i,j) + n2o_denitveg(i,j)
@@ -752,7 +769,7 @@ do 160 i = il1, il2
 
           barefrac(i)= barefrac(i)      - fcancmx(i,j)
 
-170    continue
+190    continue
 
        no_nitdenitveg(i,iccp1)  = no_nitveg(i,iccp1)  + no_denitveg(i,iccp1)
        n2o_nitdenitveg(i,iccp1) = n2o_nitveg(i,iccp1) + n2o_denitveg(i,iccp1)
@@ -779,13 +796,13 @@ do 160 i = il1, il2
        no_nitdenit(i) = no_nit(i) + no_denit(i)
        n2o_nitdenit(i)= n2o_nit(i)+ n2o_denit(i)
 
-160  continue
+180  continue
 
 !---calculate C:N ratios
 
-do 180 i = il1, il2
+do 200 i = il1, il2
    barefrac(i)= 1.0
-   do 190  j = 1, icc
+   do 210  j = 1, icc
       pftkind = pftlist(j)
       barefrac(i)= barefrac(i)- fcancmx(i,j)
 
@@ -864,7 +881,7 @@ do 180 i = il1, il2
       c2n_litr(i) = c2n_litr(i) + c2nveg_litr(i,j) *fcancmx(i,j)
       c2n_humus(i)= c2n_humus(i)+ c2nveg_humus(i,j)*fcancmx(i,j)
 
-190 continue
+210 continue
 
     !bare fraction
      if (nlitrmass(i,iccp1).gt.1.E-3 .and. 1000.*litrmass(i,iccp1).gt.1.E-3) then
@@ -877,7 +894,7 @@ do 180 i = il1, il2
      endif
      c2n_humus(i)= c2n_humus(i)+ c2nveg_humus(i,iccp1)*barefrac(i)
 
-180 continue
+200 continue
 
 !< At this stage we have all required N fluxes and updated sizes of all pools. Now we call the balnit subroutine to make sure
 !< that N in leaves, stem, root, litter, soil organic nitrogen, ammonium, and nitrate pools balances within a certain tolerance.
@@ -905,5 +922,7 @@ if (spinfast.eq.1) then
 
 
 endif
+
+
 
 end
