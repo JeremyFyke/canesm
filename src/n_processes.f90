@@ -649,9 +649,11 @@ do 140 j = 1, icc
      gleafmas, gleafmas_ns, re_alloc_sr2l, ailcg, lfthrs,radj, iday, c2nveg_l, &
      c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,     &
      ntchrveg, ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, nstemmass_ns,  &
-     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nntchveg_l, nntchveg_s,&
-     nntchveg_r, nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s,        &
-     nresorpedveg_r, nre_allocveg_s2l, nre_allocveg_r2l)
+     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nleafns2sveg,          &
+     nstemns2sveg, nrootns2sveg, nntchveg_l, nntchveg_s, nntchveg_r,           &
+     nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, nresorpedveg_r,    &
+     nre_allocveg_s2l, nre_allocveg_r2l)
+
 
 !--- Nitrogen litterfall from L, S, and R pools
 
@@ -901,24 +903,24 @@ do 200 i = il1, il2
 
 if (spinfast.eq.1) then
 
-   ! call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
-   !     nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
-   !     ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
-   !     pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
-   !     pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
-   !     nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
-   !     nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
-   !     pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
-   !     pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
-   !     soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
-   !     no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
-   !     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
-   !     nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
-   !     nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s,        &
-   !     nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
-   !     nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, &
-   !     nhumtrs, nmineralveg_litr, nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4,    &
-   !     nimmobil_nh4, nimmobilveg_no3, nimmobil_no3)
+   call balnit(il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,            &
+       nh4_mass, pnh4_mass, nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g,      &
+       ngleafmas, pngleafmas, ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g,   &
+       pngleafmas_ns_g, ngleafmas_s, pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas,            &
+       pnbleafmas, nbleafmas_g, pnbleafmas_g, nstemmass, pnstemmass, nstemmass_g, pnstemmass_g,         &
+       nstemmass_ns, pnstemmass_ns, nstemmass_ns_g, pnstemmass_ns_g, nstemmass_s, pnstemmass_s,         &
+       nstemmass_s_g, pnstemmass_s_g, nrootmass, pnrootmass, nrootmass_g, pnrootmass_g, nrootmass_ns,   &
+       pnrootmass_ns, nrootmass_ns_g, pnrootmass_ns_g, nrootmass_s, pnrootmass_s, nrootmass_s_g,        &
+       pnrootmass_s_g, nlitrmass, pnlitrmass, nlitrmass_g, pnlitrmass_g, soilnmas, psoilnmas,           &
+       soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif, denitveg, denit,   &
+       no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3,             &
+       nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,&
+       nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,     &
+       ntchlveg, nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s,nrootns2sveg,nrootns2s,&
+       nntchveg_l, nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r, lfstatus, nlitrveg_l, nlitr_l,    &
+       nlitrveg_s, nlitr_s, nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, &
+       nhumtrs, nmineralveg_litr, nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4,    &
+       nimmobil_nh4, nimmobilveg_no3, nimmobil_no3)
 
 
 endif

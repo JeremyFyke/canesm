@@ -16,7 +16,7 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
                     soilnmas, psoilnmas, soilnmas_g, psoilnmas_g, nleachveg, nleach, nvolveg, nvol, nitrifveg, nitrif,    &
                     denitveg, denit, no_nitveg, no_nit, n2o_nitveg, n2o_nit, nuptakeveg_nh4, nuptake_nh4, nuptakeveg_no3, &
                     nuptake_no3, nallocveg_l, nalloc_l, nallocveg_s, nalloc_s, nallocveg_r, nalloc_r, nresorpedveg_s,     &
-                    nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l,          &
+                    nresorped_s, nresorpedveg_r, nresorped_r, nre_allocveg_s2l, nre_alloc_s2l, nre_allocveg_r2l, ntchlveg,&
                     nre_alloc_r2l, nleafns2sveg, nleafns2s, nstemns2sveg, nstemns2s, nrootns2sveg, nrootns2s, nntchveg_l, &
                     nntch_l, nntchveg_s, nntch_s, nntchveg_r, nntch_r,lfstatus, nlitrveg_l, nlitr_l, nlitrveg_s, nlitr_s, &
                     nlitrveg_r, nlitr_r, gl2bl_grass_nflux, gl2bl_grass_nflux_gavg, nhumtrsveg, nhumtrs, nmineralveg_litr,&
@@ -165,21 +165,83 @@ real,dimension(ilg),intent(in)          :: nmineral_litr    !<grid avg. N minera
 real,dimension(ilg),intent(in)          :: nmineral_humus   !<grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nimmobil_nh4     !<grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nimmobil_no3     !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc),intent(in)      :: ntchlveg         !<net change in gleaf biomass after auto. resp. & allocation
+
+real,dimension(ilg,icc) :: temp_ns        !<temporary variable to store N netchange associated with non-structural pools
+real,dimension(ilg,icc) :: temp_s         !<temporary variable to store N netchange associated with structural pools
+real,dimension(ilg,icc) :: temp_litr_ns   !<temporary variable to store N litter associated with non-structural pools
+real,dimension(ilg,icc) :: temp_litr_s    !<temporary variable to store N litter associated with structural pools
+
+
+temp_ns(:,:)= 0.0
+temp_s(:,:) = 0.0
+temp_litr_ns(:,:)= 0.0
+temp_litr_s(:,:) = 0.0
+
 
 !-------------------------------------------------------------------
 !to check N budget we go through each pool for each vegetation type.
 !
 !
-!---------- NO3- (i.e., nitrate) pool
+!!----------NH4+ (i.e., ammonium) pool
+
 do 100 j = 1, iccp1
-    do 110 i = il1, il2
+   do 110 i = il1, il2
+        diff1 = 0.0
+        diff1 = abs( nh4_mass(i,j) - (  pnh4_mass(i,j)         &
+                                      + bnfveg(i,j)            &
+                                      + appl_fert(i,j)         &
+                                      + (0.5*ndeposit(i)/365.) &
+                                      - nvolveg(i,j)           &
+                                      - nitrifveg(i,j)         &
+                                      - no_nitveg(i,j)         &
+                                      - n2o_nitveg(i,j)        &
+                                      + nmineralveg_litr(i,j)  &
+                                      + nmineralveg_humus(i,j) &
+                                      - nimmobilveg_nh4(i,j)))
+        if (j.le.icc) then
+           diff1 = abs(diff1 - nuptakeveg_nh4(i,j))
+        endif
+
+        if(diff1.gt.ntolerance)then
+          write(*,*)''
+          write(*,*)'nh4_mass(',i,',',j,')         = ',nh4_mass(i,j)
+          write(*,*)'pnh4_mass(',i,',',j,')        = ',pnh4_mass(i,j)
+          write(*,*)'bnfveg(',i,',',j,')           = ',bnfveg(i,j)
+          write(*,*)'ndeposit(',i,',',j,')         = ',ndeposit(i)
+          write(*,*)'appl_fert(',i,',',j,')        = ',appl_fert(i,j)
+          write(*,*)'nvolveg(',i,',',j,')          = ',nvolveg(i,j)
+          write(*,*)'nitrifveg(',i,',',j,')        = ',nitrifveg(i,j)
+          write(*,*)'no_nitveg(',i,',',j,')        = ',no_nitveg(i,j)
+          write(*,*)'n2o_nitveg(',i,',',j,')       = ',n2o_nitveg(i,j)
+          write(*,*)'nmineralveg_litr(',i,',',j,') = ',nmineralveg_litr(i,j)
+          write(*,*)'nmineralveg_humus(',i,',',j,')= ',nmineralveg_humus(i,j)
+          write(*,*)'nimmobilveg_nh4(',i,',',j,')  = ',nimmobilveg_nh4(i,j)
+          if (j.le.icc) then
+             write(*,*)'nuptakeveg_nh4(',i,',',j,')= ',nuptakeveg_nh4(i,j)
+          endif
+          write(*,*)''
+          write(*,*)'imbalance in Ammonium pool at (i)=',i,'pft=',j
+          write(*,*)''
+          call xit('balnit',-100)
+        endif
+        pnh4_mass(i,j) = nh4_mass(i,j)
+
+110 continue
+100 continue
+
+
+!!---------- NO3- (i.e., nitrate) pool
+
+do 120 j = 1, iccp1
+    do 130 i = il1, il2
        diff1 = 0.0
-       diff1 = abs(no3_mass(i,j)- (pno3_mass(i,j)        &
-                               +  (0.5*ndeposit(i)/365.) &
-                               +  nitrifveg(i,j)         &
-                               -  denitveg(i,j)          &
-                               -  nleachveg(i,j)         &
-                               -  nimmobilveg_no3(i,j)))
+       diff1 = abs(no3_mass(i,j)- (  pno3_mass(i,j)         &
+                                   + (0.5*ndeposit(i)/365.) &
+                                   + nitrifveg(i,j)         &
+                                   - denitveg(i,j)          &
+                                   - nleachveg(i,j)         &
+                                   - nimmobilveg_no3(i,j)))
        if (j.le.icc) then
           diff1 = abs(diff1 - nuptakeveg_no3(i,j))
        endif
@@ -200,59 +262,13 @@ do 100 j = 1, iccp1
           write(*,*)''
           write(*,*)'imbalance in Nitrate pool at (i)=',i,'pft=',j  !Note: j=10 is bareground
           write(*,*)''
-          call xit('balnit',-100)
+          call xit('balnit',-200)
        endif
        pno3_mass(i,j) = no3_mass(i,j)
 
-110 continue
-100 continue
-!>
-!!----------NH4+ (i.e., ammonium) pool
-
-do 120 j = 1, iccp1
-   do 130 i = il1, il2
-        diff1 = 0.0
-        diff1 = abs( nh4_mass(i,j) - ( pnh4_mass(i,j)          &
-                                      + (0.5*ndeposit(i)/365.) &
-                                      + bnfveg(i,j)            &
-                                      + appl_fert(i,j)         &
-                                      - nvolveg(i,j)           &
-                                      - nitrifveg(i,j)         &
-                                      - no_nitveg(i,j)         &
-                                      - n2o_nitveg(i,j)        &
-                                      + nmineralveg_litr(i,j)  &
-                                      + nmineralveg_humus(i,j) &
-                                      - nimmobilveg_nh4(i,j)))
-        if (j.le.icc) then
-           diff1 = abs(diff1 - nuptakeveg_nh4(i,j))
-        endif
-
-        if(diff1.gt.ntolerance)then
-          write(*,*)''
-          write(*,*)'nh4_mass(',i,',',j,')        = ',nh4_mass(i,j)
-          write(*,*)'pnh4_mass(',i,',',j,')       = ',pnh4_mass(i,j)
-          write(*,*)'bnfveg(',i,',',j,')          = ',bnfveg(i,j)
-          write(*,*)'ndeposit(',i,',',j,')        = ',ndeposit(i)
-          write(*,*)'appl_fert(',i,',',j,')       = ',appl_fert(i,j)
-          write(*,*)'nvolveg(',i,',',j,')         = ',nvolveg(i,j)
-          write(*,*)'nitrifveg(',i,',',j,')       = ',nitrifveg(i,j)
-          write(*,*)'no_nitveg(',i,',',j,')       = ',no_nitveg(i,j)
-          write(*,*)'n2o_nitveg(',i,',',j,')      = ',n2o_nitveg(i,j)
-          write(*,*)'nmineralveg_litr(',i,',',j,')= ',nmineralveg_litr(i,j)
-         write(*,*)'nmineralveg_humus(',i,',',j,')= ',nmineralveg_humus(i,j)
-         write(*,*)'nimmobilveg_nh4(',i,',',j,')  = ',nimmobilveg_nh4(i,j)
-          if (j.le.icc) then
-            write(*,*)'nuptakeveg_nh4(',i,',',j,')= ',nuptakeveg_nh4(i,j)
-          endif
-          write(*,*)''
-          write(*,*)'imbalance in Ammonium pool at (i)=',i,'pft=',j
-          write(*,*)''
-          call xit('balnit',-200)
-        endif
-        pnh4_mass(i,j) = nh4_mass(i,j)
-
 130 continue
 120 continue
+!>
 
 !!---------- ngleafmass pool
 
@@ -263,59 +279,75 @@ do 140 j = 1, icc
         diff2 = 0.0
         diff3 = 0.0
 
+        !A) preventing -ve ngleafmas_ns(i,j) resulting from -ve nntchveg_l(i,j) during fall season for dcd trees
         if (lfstatus(i,j).eq.3 .and. pngleafmas(i,j).gt.0.0 .and. &
             (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
 
-           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)                                   &
-                                       + nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j)) &
-                                       - nleafns2sveg(i,j))
-           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)                                    &
-                                       + nntchveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))  &
-                                       + nleafns2sveg(i,j))
+           temp_ns(i,j)= nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
+           temp_s(i,j) = nntchveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))
 
-        elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j)) then
+        !B) preventing -ve ngleafmas_ns(i,j) when nntchveg_l(i,j) & nleafns2sveg(i,j) are both +ve
+        !   and nntchveg_l(i,j) .lt. nleafns2sveg(i,j)
+        elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j) .and.       &
+                                                               nleafns2sveg(i,j).ne.0.0)  then
 
-           !nleafns2sveg(i,j)= nntchveg_l(i,j)
-           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j) &
-                                       + nntchveg_l(i,j)    &
-                                       - nleafns2sveg(i,j))
-           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)  &
-                                       + nleafns2sveg(i,j))
+           temp_ns(i,j) = nntchveg_l(i,j)
+           temp_s(i,j)  = 0.0
 
+        !C) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) is -ve & ncrespveg_l(i,j) is non-zero
+        elseif (lfstatus(i,j).eq.3 .and. ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0    &
+                              .and. nleafns2sveg(i,j).eq.0.0 .and. pngleafmas(i,j).ne.0.0) then
+
+           temp_ns(i,j)= nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
+           temp_s(i,j) = nntchveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))
+
+        !D) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) & nntchveg_l(i,j) are both -ve
+        !   and ncrespveg_l(i,j) > 0
+
+           temp_ns(i,j)= nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
+           temp_s(i,j) = nntchveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))
+
+        !E) normal situation
         else
 
-           diff1 = ngleafmas_ns(i,j)- (  pngleafmas_ns(i,j)  &
-                                       + nntchveg_l(i,j)     &
-                                       - nleafns2sveg(i,j))
-           diff2 = ngleafmas_s(i,j) - (  pngleafmas_s(i,j)   &
-                                       + nleafns2sveg(i,j))
+           temp_ns(i,j) = nntchveg_l(i,j)
+           temp_s(i,j)  = 0.0
 
         endif
 
 
-        diff3 = ngleafmas(i,j) - (  pngleafmas(i,j)  &
-                                  + nntchveg_l(i,j))
+        pngleafmas_ns(i,j)= pngleafmas_ns(i,j) + temp_ns(i,j) - nleafns2sveg(i,j)
+        pngleafmas_s(i,j) = pngleafmas_s(i,j)  + temp_s(i,j)  + nleafns2sveg(i,j)
+        pngleafmas(i,j)   = pngleafmas(i,j)    + temp_ns(i,j) + temp_s(i,j)
+
 
         !leaf litter fall
-        if (ngleafmas(i,j).ne.0.0) then
+        if (pngleafmas(i,j).ne.0.0) then
            if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-               diff1 = diff1 + gl2bl_grass_nflux(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
-               diff2 = diff2 + gl2bl_grass_nflux(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
-               diff3 = diff3 + gl2bl_grass_nflux(i,j)
+              temp_litr_ns(i,j)= gl2bl_grass_nflux(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
+              temp_litr_s(i,j) = gl2bl_grass_nflux(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))
            else !trees and crops
-               diff1 = diff1 + nlitrveg_l(i,j)*(ngleafmas_ns(i,j)/ngleafmas(i,j))
-               diff2 = diff2 + nlitrveg_l(i,j)*(ngleafmas_s(i,j)/ngleafmas(i,j))
-               diff3 = diff3 + nlitrveg_l(i,j)
+              temp_litr_ns(i,j)= nlitrveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
+              temp_litr_s(i,j) = nlitrveg_l(i,j)*(pngleafmas_s(i,j)/pngleafmas(i,j))
            endif
         endif
 
+        diff1 = ngleafmas_ns(i,j)- ( pngleafmas_ns(i,j) - temp_litr_ns(i,j))
+        diff2 = ngleafmas_s(i,j) - ( pngleafmas_s(i,j)  - temp_litr_s(i,j) )
+        diff3 = ngleafmas(i,j)   - ( pngleafmas(i,j)    - temp_litr_ns(i,j) - temp_litr_s(i,j))
+        temp_ns(i,j) = 0.0
+        temp_s(i,j)  = 0.0
+        temp_litr_ns(i,j) = 0.0
+        temp_litr_s(i,j)  = 0.0
+
         if (abs(diff1) .gt. ntolerance) then
             write(*,*)''
-            write(*,*)'ngleafmas_ns (',i,',',j,')= ',ngleafmas_ns(i,j)
-            write(*,*)'pngleafmas_ns(',i,',',j,')= ',pngleafmas_ns(i,j)
-            write(*,*)'nntchveg_l   (',i,',',j,')= ',nntchveg_l(i,j)
-            write(*,*)'nleafns2sveg (',i,',',j,')= ',nleafns2sveg(i,j)
-            write(*,*)'nlitrveg_l   (',i,',',j,')= ',nlitrveg_l(i,j)
+            write(*,*)'ngleafmas_ns     (',i,',',j,')= ',ngleafmas_ns(i,j)
+            write(*,*)'pngleafmas_ns    (',i,',',j,')= ',pngleafmas_ns(i,j)
+            write(*,*)'nntchveg_l       (',i,',',j,')= ',nntchveg_l(i,j)
+            write(*,*)'nleafns2sveg     (',i,',',j,')= ',nleafns2sveg(i,j)
+            write(*,*)'nlitrveg_l       (',i,',',j,')= ',nlitrveg_l(i,j)
+            write(*,*)'gl2bl_grass_nflux(',i,',',j,')= ',gl2bl_grass_nflux(i,j)
             write(*,*)''
             write(*,*)'imbalance in ngleafmas_ns pool at (i)=',i,'pft=',j
             write(*,*)''
@@ -388,16 +420,46 @@ do 180 j = 1, icc
           diff2 = 0.0
           diff3 = 0.0
 
-          diff1 = abs(nstemmass_ns(i,j)- (  pnstemmass_ns(i,j)  &
-                                          + nntchveg_s(i,j)     &
-                                          - nstemns2sveg(i,j)   &
-                                          - nlitrveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))))
-          diff2 = abs(nstemmass_s(i,j) - (  pnstemmass_s(i,j)   &
-                                          + nstemns2sveg(i,j)   &
-                                          - nlitrveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))))
-          diff3 = abs(nstemmass(i,j)   - (  pnstemmass(i,j)     &
-                                          + nntchveg_s(i,j)     &
-                                          - nlitrveg_s(i,j)))
+          !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
+          if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. pnstemmass(i,j).gt.0.0 .and. &
+             (pnstemmass_ns(i,j)-nstemns2sveg(i,j)+nntchveg_s(i,j)).lt.0.0)  then
+
+             temp_ns(i,j) = nntchveg_s(i,j)*(pnstemmass_ns(i,j)/pnstemmass(i,j))
+             temp_s(i,j)  = nntchveg_s(i,j)*(pnstemmass_s(i,j)/pnstemmass(i,j))
+
+          !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
+          !   and nntchveg_s(i,j) is .lt. nstemns2sveg(i,j)
+          elseif (nntchveg_s(i,j).gt.0.0 .and. nntchveg_s(i,j).lt.nstemns2sveg(i,j)) then
+
+             !nstemns2sveg(i,j)= nntchveg_s(i,j)
+             temp_ns(i,j) = nntchveg_s(i,j)
+             temp_s(i,j)  = 0.0
+
+          !C) normal situation
+          else
+
+             temp_ns(i,j) = nntchveg_s(i,j)
+             temp_s(i,j)  = 0.0
+
+          endif
+
+          pnstemmass_ns(i,j)= pnstemmass_ns(i,j) + temp_ns(i,j) - nstemns2sveg(i,j)
+          pnstemmass_s(i,j) = pnstemmass_s(i,j)  + temp_s(i,j)  + nstemns2sveg(i,j)
+          pnstemmass(i,j)   = pnstemmass(i,j)    + temp_ns(i,j) + temp_s(i,j)
+
+          !stem litter fall
+          if (pnstemmass(i,j).ne.0.0) then
+             temp_litr_ns(i,j)= nlitrveg_s(i,j)*(pnstemmass_ns(i,j)/pnstemmass(i,j))
+             temp_litr_s(i,j) = nlitrveg_s(i,j)*(pnstemmass_s(i,j)/pnstemmass(i,j))
+          endif
+
+          diff1 = nstemmass_ns(i,j)- ( pnstemmass_ns(i,j) - temp_litr_ns(i,j))
+          diff2 = nstemmass_s(i,j) - ( pnstemmass_s(i,j)  - temp_litr_s(i,j) )
+          diff3 = nstemmass(i,j)   - ( pnstemmass(i,j)    - temp_litr_ns(i,j) - temp_litr_s(i,j))
+          temp_ns(i,j) = 0.0
+          temp_s(i,j)  = 0.0
+          temp_litr_ns(i,j) = 0.0
+          temp_litr_s(i,j)  = 0.0
 
           if (diff1 .gt. ntolerance) then
              write(*,*)''
@@ -445,38 +507,46 @@ do 200 j = 1, icc
           diff2 = 0.0
           diff3 = 0.0
 
-          if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. &
-              (nrootmass_ns(i,j)-nrootns2sveg(i,j)+nntchveg_r(i,j)).lt.0.0) then
-              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j)                                  &
-                                              + nntchveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j)) &
-                                              - nrootns2sveg(i,j)                                   &
-                                              - nlitrveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j))))
-              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)                                   &
-                                              + nntchveg_r(i,j) *(nrootmass_s(i,j)/nrootmass(i,j))  &
-                                              + nrootns2sveg(i,j)                                   &
-                                              - nlitrveg_r(i,j) *(nrootmass_s(i,j)/nrootmass(i,j))))
+          !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
+          if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. pnrootmass(i,j).gt.0.0 .and. &
+             (pnrootmass_ns(i,j)+nntchveg_r(i,j)).lt.0.0)  then
+
+             temp_ns(i,j) = nntchveg_r(i,j)*(pnrootmass_ns(i,j)/pnrootmass(i,j))
+             temp_s(i,j)  = nntchveg_r(i,j)*(pnrootmass_s(i,j)/pnrootmass(i,j))
+
+          !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
+          !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
           elseif (nntchveg_r(i,j).gt.0.0 .and. nntchveg_r(i,j).lt.nrootns2sveg(i,j)) then
-              !nrootns2sveg(i,j)= nntchveg_r(i,j)
-              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
-                                              + nntchveg_r(i,j)    &
-                                              - nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j) *(nrootmass_ns(i,j)/nrootmass(i,j))))
-              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
-                                              + nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))))
+
+             !nrootns2sveg(i,j)= nntchveg_r(i,j)
+             temp_ns(i,j) = nntchveg_r(i,j)
+             temp_s(i,j)  = 0.0
+
+          !C) normal situation
           else
-              diff1 = abs(nrootmass_ns(i,j)- (  pnrootmass_ns(i,j) &
-                                              + nntchveg_r(i,j)    &
-                                              - nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))))
-              diff2 = abs(nrootmass_s(i,j) - (  pnrootmass_s(i,j)  &
-                                              + nrootns2sveg(i,j)  &
-                                              - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))))
+
+             temp_ns(i,j) = nntchveg_r(i,j)
+             temp_s(i,j)  = 0.0
+
           endif
 
-          diff3 = abs(nrootmass(i,j)   - (  pnrootmass(i,j)    &
-                                          + nntchveg_r(i,j)    &
-                                          - nlitrveg_r(i,j)))
+          pnrootmass_ns(i,j)= pnrootmass_ns(i,j) + temp_ns(i,j) - nrootns2sveg(i,j)
+          pnrootmass_s(i,j) = pnrootmass_s(i,j)  + temp_s(i,j)  + nrootns2sveg(i,j)
+          pnrootmass(i,j)   = pnrootmass(i,j)    + temp_ns(i,j) + temp_s(i,j)
+
+          !root litter fall
+          if (pnrootmass(i,j).ne.0.0) then
+             temp_litr_ns(i,j)= nlitrveg_r(i,j)*(pnrootmass_ns(i,j)/pnrootmass(i,j))
+             temp_litr_s(i,j) = nlitrveg_r(i,j)*(pnrootmass_s(i,j)/pnrootmass(i,j))
+          endif
+
+          diff1 = nrootmass_ns(i,j)- ( pnrootmass_ns(i,j) - temp_litr_ns(i,j))
+          diff2 = nrootmass_s(i,j) - ( pnrootmass_s(i,j)  - temp_litr_s(i,j) )
+          diff3 = nrootmass(i,j)   - ( pnrootmass(i,j)    - temp_litr_ns(i,j) - temp_litr_s(i,j))
+          temp_ns(i,j) = 0.0
+          temp_s(i,j)  = 0.0
+          temp_litr_ns(i,j) = 0.0
+          temp_litr_s(i,j)  = 0.0
 
           if (diff1.gt.ntolerance) then
              write(*,*)''
@@ -588,8 +658,8 @@ do 260 i = il1, il2
         !--- NH4+ (i.e., ammonium) pool
         diff1 = 0.0
         diff1 = abs(nh4_mass_g(i) - (  pnh4_mass_g(i)+ bnf(i) &
-                                     + (0.5*ndeposit(i)/365.) &
                                      + appl_fert_g(i)         &
+                                     + (0.5*ndeposit(i)/365.) &
                                      - nvol(i)                &
                                      - nitrif(i)              &
                                      - no_nit(i)              &
@@ -604,8 +674,8 @@ do 260 i = il1, il2
            write(*,*)'nh4_mass_g (',i,')   = ',nh4_mass_g(i)
            write(*,*)'pnh4_mass_g(',i,')   = ',pnh4_mass_g(i)
            write(*,*)'bnf        (',i,')   = ',bnf(i)
-           write(*,*)'ndeposit   (',i,')   = ',0.5*ndeposit(i)/365.
            write(*,*)'appl_fert_g(',i,')   = ',appl_fert_g(i)
+           write(*,*)'ndeposit   (',i,')   = ',0.5*ndeposit(i)/365.
            write(*,*)'nvol       (',i,')   = ',nvol(i)
            write(*,*)'nitrif     (',i,')   = ',nitrif(i)
            write(*,*)'no_nit     (',i,')   = ',no_nit(i)

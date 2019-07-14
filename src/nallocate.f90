@@ -27,18 +27,19 @@
 
 
 
-subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,      &
-                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp, &
-                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,      &
-                     deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,         &
-                     lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,      &
-                     c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,      &
-                     ntchsveg,         ntchrveg,                                                            &
-                     !--- input variables above this line                                                   !
-                     ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,  &
-                     nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,                     &
-                     !--- variables updated above this line                                                 !
-                     nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,   &
+subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,        &
+                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp,   &
+                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,        &
+                     deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,           &
+                     lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,        &
+                     c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,        &
+                     ntchsveg,         ntchrveg,                                                              &
+                     !--- input variables above this line                                                     !
+                     ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,    &
+                     nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,      nleafns2sveg,    &
+                     nstemns2sveg,     nrootns2sveg,                                                          &
+                     !--- variables updated above this line                                                   !
+                     nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,     &
                      nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
                      !--- output variables above this line
 
@@ -101,6 +102,9 @@ real,intent(inout),dimension(ilg,icc)     :: nstemmass_s          !<structural s
 real,intent(inout),dimension(ilg,icc)     :: nrootmass            !<root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,intent(inout),dimension(ilg,icc)     :: nrootmass_ns         !<non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
 real,intent(inout),dimension(ilg,icc)     :: nrootmass_s          !<structural root N mass for individual PFTs (\f$g N/m^2\f$)
+real,intent(inout),dimension(ilg,icc)     :: nleafns2sveg         !<N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
+real,intent(inout),dimension(ilg,icc)     :: nstemns2sveg         !<N flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
+real,intent(inout),dimension(ilg,icc)     :: nrootns2sveg         !<N flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
 
 
 !----- outputs
@@ -142,9 +146,6 @@ real,dimension(ilg,icc) :: nrootmass_in      !<incoming root N mass before being
 real,dimension(ilg,icc) :: ncrespveg_l       !<total leaf nitrogen resorped back to S & R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: ncrespveg_s       !<leaf N resorped back to S to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: ncrespveg_r       !<leaf N resorped back to R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc) :: nleafns2sveg      !<N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc) :: nstemns2sveg      !<N flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc) :: nrootns2sveg      !<N flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc) :: temp_ns           !<temporary variable to store N netchange associated with non-structural pools
 real,dimension(ilg,icc) :: temp_s            !<temporary variable to store N netchange associated with structural pools
 
@@ -476,7 +477,7 @@ do 200 j= 1, icc
 
      !B) preventing -ve ngleafmas_ns(i,j) when nntchveg_l(i,j) & nleafns2sveg(i,j) are both +ve
      !   and nntchveg_l(i,j) .lt. nleafns2sveg(i,j)
-   elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j) .and. nleafns2sveg(i,j).ne.0.0) then
+     elseif (nntchveg_l(i,j).gt.0.0 .and. nntchveg_l(i,j).lt.nleafns2sveg(i,j) .and. nleafns2sveg(i,j).ne.0.0) then
 
         nleafns2sveg(i,j)= nntchveg_l(i,j)
         temp_ns(i,j) = nntchveg_l(i,j)
@@ -555,6 +556,7 @@ do 200 j= 1, icc
                               -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
          ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
      endif !for ngleafmas_s(i,j)
+
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
@@ -773,9 +775,6 @@ do 240 j= 1, icc
 
 250  continue
 240  continue
-
-
-
 
 
 
