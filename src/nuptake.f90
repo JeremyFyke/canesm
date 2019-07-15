@@ -264,8 +264,8 @@ do 200 j= 1,icc
       if (fcancmx(i,j).gt.0.0) then
 
         ! we need two coeffs to control how much of the NH4/NO3 is accessible
-        nuptakeveg_p_nh4(i,j) = 0.2*qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
-        nuptakeveg_p_no3(i,j) = 0.2*qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
+        nuptakeveg_p_nh4(i,j) = 0.5*qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
+        nuptakeveg_p_no3(i,j) = 0.5*qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
 
         if(nuptakeveg_p_nh4(i,j).lt.0.0) then
             write(*,*)'Negative passive NH4+ uptake'
@@ -361,13 +361,13 @@ do 270 j= 1, icc
      !--- calculate actual active N uptake
       if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 0.3*nuptakeveg_a_ptnl_nh4(i,j)
-          nuptakeveg_a_actl_no3(i,j)= 0.3*nuptakeveg_a_ptnl_no3(i,j)
+          nuptakeveg_a_actl_nh4(i,j)= 1.0*nuptakeveg_a_ptnl_nh4(i,j)
+          nuptakeveg_a_actl_no3(i,j)= 1.0*nuptakeveg_a_ptnl_no3(i,j)
 
       elseif ((ndemandveg_wp(i,j) .gt. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 0.3*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
-          nuptakeveg_a_actl_no3(i,j)= 0.3*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_nh4(i,j)= 1.0*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_no3(i,j)= 1.0*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
 
       elseif (ndemandveg_wp(i,j) .le. total_nuptake_p) then
 
@@ -375,20 +375,15 @@ do 270 j= 1, icc
           nuptakeveg_a_actl_no3(i,j)= 0.0
 
       endif
-
-
-      ! testing Vivek's suggestion ---\
-      ! if ( ndemandveg_wp(i,j).gt.nh4_mass(i,j) ) then
-      !     !write(*,*)'demand greater than nh4_mass at day = ',iday
-      !     write(*,*)'-----------------------------------------lfstatus(i,j), iday= ',lfstatus(i,j),iday
-      !     write(*,*)'ndemandveg_wp(i,j)/nh4_mass(i,j) = ',ndemandveg_wp(i,j)/nh4_mass(i,j)
-      ! endif
-      nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j)/real(spinfast))
-      nuptakeveg_p_no3(i,j)= 0.0
-      nuptakeveg_a_actl_nh4(i,j)=0.0
-      nuptakeveg_a_actl_no3(i,j)=0.0
-      ! testing Vivek's suggestion ---/
-
+      !
+      !
+      ! ! testing Vivek's suggestion ---\
+      ! nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j)/real(spinfast))
+      ! nuptakeveg_p_no3(i,j)= 0.0
+      ! nuptakeveg_a_actl_nh4(i,j)=0.0
+      ! nuptakeveg_a_actl_no3(i,j)=0.0
+      ! ! testing Vivek's suggestion ---/
+      !
 
       nuptakeveg_nh4(i,j)= nuptakeveg_p_nh4(i,j) + nuptakeveg_a_actl_nh4(i,j) !in (g N/m2 day)
       nuptakeveg_no3(i,j)= nuptakeveg_p_no3(i,j) + nuptakeveg_a_actl_no3(i,j) !in (g N/m2 day)
