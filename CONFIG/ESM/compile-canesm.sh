@@ -114,7 +114,7 @@ fi
 if [ $compile_CanCPL -eq 1 ] ; then
   echo "Compiling CanCPL..."
   build_dir=${CCRNSRC}/build/coupler
-  build-exe -cs canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
+  build-exe -c -fs canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 
