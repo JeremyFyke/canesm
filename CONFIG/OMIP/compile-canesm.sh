@@ -60,11 +60,4 @@ build-exe -ns canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runi
 
 wait
 
-# Create symlinks to build directories for CanAM and CanCPL
-rm -f build_agcm build_coupler build_nemo
-ln -s $CCRNSRC/build/nemo          build_nemo
-
 echo "Compiling ALL - DONE!"
-
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
-
