@@ -295,7 +295,7 @@ do 140 j = 1, icc
            temp_s(i,j)  = 0.0
 
         !C) preventing -ve ngleafmas_ns(i,j) when ntchlveg(i,j) is -ve & ncrespveg_l(i,j) is non-zero
-        elseif (lfstatus(i,j).eq.3 .and. ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0    &
+        elseif (ntchlveg(i,j).lt.0.0 .and. nntchveg_l(i,j).lt.0.0    &
                               .and. nleafns2sveg(i,j).eq.0.0 .and. pngleafmas(i,j).ne.0.0) then
 
            temp_ns(i,j)= nntchveg_l(i,j)*(pngleafmas_ns(i,j)/pngleafmas(i,j))
@@ -315,11 +315,25 @@ do 140 j = 1, icc
 
         endif
 
+! if (j.eq.1)then
+! write(*,*)'in balnit to check-------------------------------------1'
+! write(*,*)'pngleafmas_ns (',i,',',j,')= ',pngleafmas_ns(i,j)
+! write(*,*)'ngleafmas_ns  (',i,',',j,')= ',ngleafmas_ns(i,j)
+! write(*,*)'nntchveg_l    (',i,',',j,')= ',nntchveg_l(i,j)
+! write(*,*)'nleafns2sveg  (',i,',',j,')= ',nleafns2sveg(i,j)
+! write(*,*)'temp_ns(i,j)  (',i,',',j,')= ',temp_ns(i,j)
+! write(*,*)'temp_s(i,j)   (',i,',',j,')= ',temp_s(i,j)
+! endif
 
         pngleafmas_ns(i,j)= pngleafmas_ns(i,j) + temp_ns(i,j) - nleafns2sveg(i,j)
         pngleafmas_s(i,j) = pngleafmas_s(i,j)  + temp_s(i,j)  + nleafns2sveg(i,j)
         pngleafmas(i,j)   = pngleafmas(i,j)    + temp_ns(i,j) + temp_s(i,j)
 
+! if (j.eq.1)then
+! write(*,*)'in balnit to check-------------------------------------2'
+! write(*,*)'pngleafmas_ns (',i,',',j,')= ',pngleafmas_ns(i,j)
+! write(*,*)'ngleafmas_ns  (',i,',',j,')= ',ngleafmas_ns(i,j)
+! endif
 
         !leaf litter fall
         if (pngleafmas(i,j).ne.0.0) then

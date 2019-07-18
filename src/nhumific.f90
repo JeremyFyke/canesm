@@ -20,7 +20,7 @@ subroutine nhumific(il1,       il2,      sort,       fcancmx,   &
 ! 26 April 2019: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, ntolerance
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, ntolerance
 
 implicit none
 
@@ -48,13 +48,15 @@ real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !<N litter mass for in
 real,intent(inout),dimension(ilg,iccp1) :: soilnmas       !<N soil organic mass for individual PFTs + bare (\f$g N/m^2\f$)
 
 !----- local variables
-integer :: i,j
-real    :: temp
+integer      :: i, j, use_spinfast
+real         :: temp
+character(8) :: pftkind
 real,dimension(ilg,iccp1)  :: nlitrmass_in    !<incoming N litter mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)  :: soilnmas_in     !<incoming N soil organic mass before being updated (\f$g N/m^2\f$)
 
 !-----
 temp = 0.0
+use_spinfast = 1
 
 do 100 i = il1, il2
    do 110 j = 1, iccp1
@@ -70,7 +72,8 @@ do 120 j= 1,icc
 
       if (nlitrmass(i,j).ne.0.0 .and. fcancmx(i,j).gt.0.0 .and. c2nveg_litr(i,j).ne.0.0) then
          nhumtrsveg(i,j) = humtrsvg(i,j)*(deltat/963.62)*1000./c2nveg_litr(i,j)
-         nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)/real(spinfast)))
+         !nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)/real(spinfast)))
+         nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)))
       endif
 
 130 continue
@@ -80,15 +83,31 @@ do 120 j= 1,icc
 do 135 i = il1, il2
    if (nlitrmass(i,iccp1).ne.0.0 .and. c2nveg_litr(i,iccp1).ne.0.0) then
       nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)/c2nveg_litr(i,iccp1)
-      nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)/real(spinfast)))
+      !nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)/real(spinfast)))
+      nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)))
    endif
 135 continue
+
+
+
+!-------------------------------------------------------------
+!
 
 
 
 !--- Updating pools and checking the mass conservation
 
 do 140 j= 1, iccp1
+   !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1
+   if (j.le.icc) then
+     pftkind = pftlist(j)
+     if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
+        use_spinfast = 1
+     else
+        use_spinfast = spinfast
+     endif
+   endif
+
    do 150 i = il1, il2
 
       nlitrmass_in(i,j)= nlitrmass(i,j) !to check the balance
@@ -96,7 +115,7 @@ do 140 j= 1, iccp1
 
       !--- 1) nlitrmass
 
-      nlitrmass(i,j)= nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j)
+      nlitrmass(i,j)= nlitrmass(i,j) - real(use_spinfast)*nhumtrsveg(i,j)
 
       !adjusting outfluxes to prevent -ve nlitrmass(i,j)
       if (nlitrmass(i,j) .lt. 0.0) then
@@ -104,16 +123,16 @@ do 140 j= 1, iccp1
          write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
          write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
-         temp = real(spinfast)*nhumtrsveg(i,j)
+         temp = real(use_spinfast)*nhumtrsveg(i,j)
          nhumtrsveg(i,j) = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
          nlitrmass(i,j)  = 0.0
          temp = 0.0
       endif
 
       !checking mass conservation for nlitrmass(i,j)
-      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - real(spinfast)*nhumtrsveg(i,j))   &
-                                                               .gt.  ntolerance    &
-                                                               .and. spinfast.eq.1) then
+      if ( (nlitrmass_in(i,j) - nlitrmass(i,j) - nhumtrsveg(i,j))    &
+                                               .gt.  ntolerance      &
+                                               .and. spinfast.eq.1) then
          write(*,*)'imbalance in nlitrmass pool within the nhumific subroutine &
                     at (i)=',i,'pft=',j
          call xit ('nhumific',-100)
@@ -132,14 +151,21 @@ do 140 j= 1, iccp1
       endif
 
       !checking mass conservation for soilnmas(i,j)
-      if ( (soilnmas_in(i,j) - soilnmas(i,j) + real(spinfast)*nhumtrsveg(i,j))   &
-                                                             .gt.  ntolerance    &
-                                                             .and. spinfast.eq.1) then
+      if ( (soilnmas_in(i,j) - soilnmas(i,j) + nhumtrsveg(i,j)) &
+                                      .gt.  ntolerance          &
+                                      .and. spinfast.eq.1 ) then
          write(*,*)'imbalance in soilnmas pool within the nhumific subroutine &
                     at (i)=',i,'pft=',j
          call xit ('nhumific',-300)
       endif
 
+
+! !if (j.eq.6 .and. nlitrmass(i,j).gt.10000) then
+! write(*,*)'output from litter pool in nhumific.f90 -------------------- j= ',j
+! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
+! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
+! write(*,*)''
+! !endif
 
 150   continue
 140   continue

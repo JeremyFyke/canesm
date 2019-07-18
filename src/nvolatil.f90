@@ -81,7 +81,7 @@ do 100 j= 1, iccp1
 
       if (ra(i)+rb(i).gt.0.0) then
          nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
-         nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j)) !prevents negative flux and negative nh4 pool
+         nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j))
       else
          nvolveg(i,j) = 0.0
       endif
@@ -104,9 +104,9 @@ do 100 j= 1, iccp1
       endif
 
       !checking mass conservation for nh4_mass(i,j)
-      if ( (nh4_mass_in(i,j)-nh4_mass(i,j)-nvolveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
-           write(*,*)'imbalance in NH4+ pool within the volatilization &
-                      subroutine at (i)=',i,'pft=',j  !j=10 is bareground
+      if ( (nh4_mass_in(i,j)-nh4_mass(i,j)-real(spinfast)*nvolveg(i,j)) .gt. ntolerance &
+           .and. spinfast.eq.1) then
+           write(*,*)'imbalance in NH4+ pool within the volatilization subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call xit ('nvolatil',-100)
       endif
 

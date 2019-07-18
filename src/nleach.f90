@@ -85,10 +85,11 @@ do 130 j= 1, iccp1
       endif !for no3_mass(i,j)
 
       !checking mass conservation for no3_mass(i,j)
-      if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) .gt.  ntolerance        &
+                                                               .and. spinfast.eq.1) then
            write(*,*)'imbalance in nitrate pool in nitrogen leaching &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
-           call xit ('nitrification',-200)
+           call xit ('nleach',-200)
       endif
 
 140 continue

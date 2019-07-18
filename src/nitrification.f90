@@ -269,11 +269,11 @@ do 260 j= 1, iccp1
       endif
 
       !checking mass conservation for nh4_mass(i,j)
-      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - real(spinfast)*(  nitrifveg(i,j)    &
-                                                               + no_nitveg(i,j)    &
-                                                               + n2o_nitveg(i,j))) &
-                                                               .gt. ntolerance     &
-                                                               .and.spinfast.eq.1) then
+      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - real(spinfast)*(  nitrifveg(i,j)     &
+                                                               + no_nitveg(i,j)     &
+                                                               + n2o_nitveg(i,j)))  &
+                                                               .gt. ntolerance      &
+                                                               .and. spinfast.eq.1) then
            write(*,*)'imbalance in ammonium pool in nitrification &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call xit ('nitrification',-200)
@@ -287,7 +287,9 @@ do 260 j= 1, iccp1
       endif
 
       !checking mass conservation for no3_mass(i,j)
-      if ( (no3_mass_in(i,j) - no3_mass(i,j) + real(spinfast)*nitrifveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) + real(spinfast)* nitrifveg(i,j))   &
+                                                              .gt. ntolerance    &
+                                                              .and. spinfast.eq.1) then
            write(*,*)'imbalance in nitrate pool in nitrification &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call xit ('nitrification',-400)

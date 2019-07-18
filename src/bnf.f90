@@ -135,6 +135,7 @@ do 170 i = il1, il2
 
 !--- soil temperature function averaged over the layers above bnfdpth
 
+
 do 190 j = 1, icc
  do 200 i = il1, il2
     if (fcancmx(i,j) .gt. 0.0) then
@@ -223,8 +224,7 @@ do 290 j= 1, iccp1
 
      !checking mass conservation for nh4_mass(i,j)
      if ( (nh4_mass_in(i,j)-nh4_mass(i,j)+bnfveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
-        write(*,*)'imbalance in ammonium pool within the bnf subroutine &
-                   at (i)=',i,'pft=',j !j=10 is bareground
+        write(*,*)'imbalance in NH4+ pool in bnf.f90 subroutine at (i)=',i,'pft=',j !j=10 is bareground
         call xit ('bnf',-200)
      endif
 

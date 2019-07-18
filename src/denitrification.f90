@@ -201,8 +201,10 @@ do 210 j= 1, iccp1
       endif
 
       !checking mass conservation for no3_mass(i,j)
-      if ( (no3_mass_in(i,j) - no3_mass(i,j) - denitveg(i,j)) .gt. ntolerance .and. spinfast.eq.1) then
-           write(*,*)'imbalance in nitrate pool in denitrification &
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) - real(spinfast)*denitveg(i,j)) &
+                                                    .gt.  ntolerance         &
+                                                    .and. spinfast.eq.1 ) then
+           write(*,*)'imbalance in nitrate pool in denitrification  &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call xit ('denitrification',-400)
       endif
