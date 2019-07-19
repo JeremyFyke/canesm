@@ -49,14 +49,15 @@ fi
 
 # Compile CanNEMO (with saving executable)
 echo "Compiling CanNEMO..."
-nemo_opts=''
-[ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" nemo_add_cpp_keys=$nemo_add_cpp_keys"
-[ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys"
-[ -n "$nemo_exec" ]         && nemo_opts+=" nemo_exec=$nemo_exec"
-[ -n "$nemo_config" ]       && nemo_opts+=" nemo_config=$nemo_config"
-build_dir=${CCRNSRC}/build/nemo
-build-exe -ns canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid $nemo_opts \
-> .compile-canesm-cannemo-$$.log 2>&1 &
+# build extensive list of build-nemo args
+nemo_opts="srcpath=${CCRNSRC}/CanESM/CanNEMO cancpl_repo=${CCRNSRC}/CanESM/CanCPL"
+[ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" add_key=$nemo_add_cpp_keys"
+[ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" del_key=$nemo_del_cpp_keys"
+[ -n "$nemo_exec" ]         && nemo_opts+=" exec=$nemo_exec"
+[ -n "$nemo_config" ]       && nemo_opts+=" refcfg=$nemo_config cfg=$nemo_config"
+[ -n "$nemo_arch" ]         && nemo_opts+=" arch=$nemo_arch"
+echo "build-nemo opts: $nemo_opts" > .compile-canesm-cannemo-$$.log 
+build-nemo -k -s $nemo_opts >> .compile-canesm-cannemo-$$.log 2>&1 &
 
 wait
 
