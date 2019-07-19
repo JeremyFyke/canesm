@@ -418,9 +418,9 @@ do 290 j= 1, icc
         !adjusting outfluxes to prevent -ve nh4_mass(i,j)
         if (nh4_mass(i,j).lt.0.0) then
             write(*,*)'nh4_mass lt zero in nuptake.f90 at i=',i,' for pft=',j
-            write(*,*)'nh4_mass_in(i,j)   = ',nh4_mass_in(i,j)
-            write(*,*)'nh4_mass(i,j)      = ',nh4_mass(i,j)
-            write(*,*)'nuptakeveg_nh4(i,j)= ',real(spinfast)*nuptakeveg_nh4(i,j)
+            ! write(*,*)'nh4_mass_in(i,j)   = ',nh4_mass_in(i,j)
+            ! write(*,*)'nh4_mass(i,j)      = ',nh4_mass(i,j)
+            ! write(*,*)'nuptakeveg_nh4(i,j)= ',real(spinfast)*nuptakeveg_nh4(i,j)
             write(*,*)'adjusting outfluxes to prevent -ve nh4_mass(i,j)'
             temp = real(spinfast)*nuptakeveg_nh4(i,j)
             nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j) *abs(nh4_mass(i,j)/temp)
@@ -431,8 +431,8 @@ do 290 j= 1, icc
         !adjusting outfluxes to prevent -ve no3_mass(i,j)
         if (no3_mass(i,j).lt.0.0) then
             write(*,*)'no3_mass lt in nuptake.f90 zero at i=',i,' for pft=',j
-            write(*,*)'no3_mass(i,j)      = ',no3_mass(i,j)
-            write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
+            ! write(*,*)'no3_mass(i,j)      = ',no3_mass(i,j)
+            ! write(*,*)'nuptakeveg_no3(i,j)= ',nuptakeveg_no3(i,j)
             write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
             temp = real(spinfast)*nuptakeveg_no3(i,j)
             nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j) *abs(no3_mass(i,j)/temp)

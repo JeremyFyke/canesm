@@ -89,18 +89,10 @@ do 120 i = il1, il2
 
           if (c2nveg_litr(i,j).ne.0.0) then
               nmineralveg_litr(i,j) = 1000.*ltrestep(i,j)/c2nveg_litr(i,j)
-              ! write(*,*)'in nmineral--------------------------- j= ',j
-              ! write(*,*)'nmineralveg_litr(i,j)= ',nmineralveg_litr(i,j)
-              ! write(*,*)'c2nveg_litr1(i,j)    = ',c2nveg_litr(i,j)
-              ! write(*,*)'ltrestep(i,j)        = ',ltrestep(i,j)
           endif
 
           if (c2nveg_humus(i,j).ne.0.0) then
               nmineralveg_humus(i,j)= 1000.*screstep(i,j)/c2nveg_humus(i,j)
-              ! write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
-              ! write(*,*)'c2nveg_humus1(i,j)    = ',c2nveg_humus(i,j)
-              ! write(*,*)'screstep(i,j)         = ',screstep(i,j)
-              ! write(*,*)''
           endif
 
           !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
@@ -126,7 +118,7 @@ do 120 i = il1, il2
 
 do 140 i = il1, il2
    do 150 j = 1, iccp1
-          if (j.le.icc) pftkind = pftlist(j)
+          !if (j.le.icc) pftkind = pftlist(j)
           if (nh4_mass(i,j)+no3_mass(i,j).ne.0.0) then
               frac_of_nh4 = nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
               frac_of_no3 = no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
@@ -135,9 +127,15 @@ do 140 i = il1, il2
               nimmobilveg_nh4(i,j) = max (nimmobilveg_nh4(i,j), 0.0)
               nimmobilveg_no3(i,j) = max (nimmobilveg_no3(i,j), 0.0)
 
-              !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
-              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
-              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
+              ! !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
+              ! nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
+              ! nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
+
+              !avoiding -ve pools when spinfast .gt. 1
+              if (nimmobilveg_nh4(i,j).gt.(nmineralveg_litr(i,j)+nmineralveg_humus(i,j)) ) then
+                 nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j)/real(spinfast))
+              endif
+              nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),no3_mass(i,j)/real(spinfast))
 
           endif
 
@@ -148,6 +146,7 @@ do 140 i = il1, il2
 !--- Updating pools and checking the mass conservation
 
 do 160 j= 1, iccp1
+
    !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1
    if (j.le.icc) then
      pftkind = pftlist(j)
@@ -157,8 +156,6 @@ do 160 j= 1, iccp1
         use_spinfast = spinfast
      endif
    endif
-
-
 
    do 170 i = il1, il2
 
@@ -173,14 +170,16 @@ do 160 j= 1, iccp1
                                                     + nmineralveg_humus(i,j) &
                                                     - nimmobilveg_nh4(i,j))
 
+     if (spinfast.gt.1 .and. nh4_mass(i,j).lt.0.0 .and. abs(nh4_mass(i,j)).lt.1.E-15) nh4_mass(i,j)= 0.0
+
      !adjusting outfluxes to prevent -ve nh4_mass(i,j)
      if (nh4_mass(i,j) .lt. 0.0) then
-        ! write(*,*)'nh4_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
+        write(*,*)'nh4_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         ! write(*,*)'nh4_mass(i,j)         = ',nh4_mass(i,j)
         ! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
         ! write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
         ! write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
-        ! write(*,*)'adjusting outfluxes to prevent -ve nh4_mass(i,j)'
+        write(*,*)'adjusting outfluxes to prevent -ve nh4_mass(i,j)'
         temp = real(spinfast)*nimmobilveg_nh4(i,j)
         nimmobilveg_nh4(i,j) = nimmobilveg_nh4(i,j) - nimmobilveg_nh4(i,j)*abs(nh4_mass(i,j)/temp)
         nh4_mass(i,j) = 0.0
@@ -202,12 +201,14 @@ do 160 j= 1, iccp1
 
      no3_mass(i,j)= no3_mass(i,j) - real(spinfast)*nimmobilveg_no3(i,j)
 
+     if (spinfast.gt.1 .and. no3_mass(i,j).lt.0.0 .and. abs(no3_mass(i,j)).lt.1.E-15) no3_mass(i,j)= 0.0
+
      !adjusting outfluxes to prevent -ve no3_mass(i,j)
      if (no3_mass(i,j) .lt. 0.0) then
-        ! write(*,*)'no3_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
-        ! write(*,*)'no3_mass(i,j)         = ',no3_mass(i,j)
-        ! write(*,*)'nimmobilveg_no3(i,j)  = ',nimmobilveg_no3(i,j)
-        ! write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
+        write(*,*)'no3_mass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
+        ! write(*,*)'no3_mass        = ',no3_mass(i,j)
+        ! write(*,*)'nimmobilveg_no3 = ',nimmobilveg_no3(i,j)
+        write(*,*)'adjusting outfluxes to prevent -ve no3_mass(i,j)'
         temp = real(spinfast)*nimmobilveg_no3(i,j)
         nimmobilveg_no3(i,j) = nimmobilveg_no3(i,j) - nimmobilveg_no3(i,j)*abs(no3_mass(i,j)/temp)
         no3_mass(i,j) = 0.0
@@ -227,16 +228,14 @@ do 160 j= 1, iccp1
 
      nlitrmass(i,j)= nlitrmass(i,j) - real(use_spinfast)*nmineralveg_litr(i,j)
 
-     ! if (spinfast.gt.1 .and. nlitrmass(i,j).lt.0.0 .and. abs(nlitrmass(i,j)).lt.1.E-15) then
-     !    nlitrmass(i,j)= 0.0
-     ! endif
+     if (spinfast.gt.1 .and. nlitrmass(i,j).lt.0.0 .and. abs(nlitrmass(i,j)).lt.1.E-15) nlitrmass(i,j)= 0.0
 
      !adjusting outfluxes to prevent -ve nlitrmass(i,j)
      if (nlitrmass(i,j) .lt. 0.0) then
-        ! write(*,*)'nlitrmass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
+        write(*,*)'nlitrmass lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         ! write(*,*)'nlitrmass(i,j)        = ',nlitrmass(i,j)
         ! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
-        ! write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
+        write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
         temp = real(use_spinfast)*nmineralveg_litr(i,j)
         nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j)*abs(nlitrmass(i,j)/temp)
         nlitrmass(i,j) = 0.0
@@ -258,14 +257,16 @@ do 160 j= 1, iccp1
                                                     + nimmobilveg_nh4(i,j)   &
                                                     + nimmobilveg_no3(i,j))
 
+     if (spinfast.gt.1 .and. soilnmas(i,j).lt.0.0 .and. abs(soilnmas(i,j)).lt.1.E-15) soilnmas(i,j)= 0.0
+
      !adjusting outfluxes to prevent -ve soilnmas(i,j)
      if (soilnmas(i,j) .lt. 0.0) then
-        ! write(*,*)'soilnmas lt zero in nMineralImm.f90 at i=',i,' for pft=',j
+        write(*,*)'soilnmas lt zero in nMineralImm.f90 at i=',i,' for pft=',j
         ! write(*,*)'soilnmas(i,j)         = ',soilnmas(i,j)
         ! write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
         ! write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
         ! write(*,*)'nimmobilveg_no3(i,j)  = ',nimmobilveg_no3(i,j)
-        ! write(*,*)'adjusting outfluxes to prevent -ve soilnmas(i,j)'
+        write(*,*)'adjusting outfluxes to prevent -ve soilnmas(i,j)'
         temp = real(spinfast)*nmineralveg_humus(i,j)
         nmineralveg_humus(i,j) = nmineralveg_humus(i,j) - nmineralveg_humus(i,j)*abs(soilnmas(i,j)/temp)
         soilnmas(i,j) = 0.0
@@ -282,18 +283,6 @@ do 160 j= 1, iccp1
                    at (i)=',i,'pft=',j
         call xit ('nmineralization',-600)
      endif
-
-
-
-! !if (j.eq.6 .and. nlitrmass(i,j).gt.10000) then
-! write(*,*)'output from litter pool in nMineralImm.f90 -------------------- j= ',j
-! write(*,*)'nlitrmass(i,j)        = ',nlitrmass(i,j)
-! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
-! write(*,*)''
-! !read(*,*)
-! !endif
-
-
 
 170   continue
 160   continue

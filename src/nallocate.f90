@@ -388,8 +388,7 @@ do 140 j= 1,icc
                  nre_allocveg_r2l(i,j) = 0.0
 
               endif
-              nre_allocveg_s2l(i,j) = min(real(use_spinfast)*nre_allocveg_s2l(i,j),nstemmass(i,j))
-              nre_allocveg_r2l(i,j) = min(real(use_spinfast)*nre_allocveg_r2l(i,j),nrootmass(i,j))
+
               nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
            endif
@@ -530,61 +529,11 @@ do 200 j= 1, icc
      !adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)
      if (ngleafmas_ns(i,j).lt.0.0 .or. ngleafmas_s(i,j).lt.0.0 .or. ngleafmas(i,j).lt.0.0) then
          write(*,*)'ngleafmas lt zero in nallocate.f90 at i=',i,' for pft=',j
-         ! write(*,*)'ngleafmas_ns(i,j) = ',ngleafmas_ns(i,j)
-         ! write(*,*)'ngleafmas_s(i,j)  = ',ngleafmas_s(i,j)
-         ! write(*,*)'ngleafmas_s(i,j)  = ',ngleafmas(i,j)
-         ! write(*,*)'nntchveg_l(i,j)      = ',nntchveg_l(i,j)
-         ! write(*,*)'temp_ns(i,j)         = ',temp_ns(i,j)
-         ! write(*,*)'nallocveg_l(i,j)     = ',nallocveg_l(i,j)
-         ! write(*,*)'nre_allocveg_s2l(i,j)= ',nre_allocveg_s2l(i,j)
-         ! write(*,*)'nre_allocveg_r2l(i,j)= ',nre_allocveg_r2l(i,j)
-         ! write(*,*)'nresorpedveg_s(i,j)  = ',nresorpedveg_s(i,j)
-         ! write(*,*)'nresorpedveg_r(i,j)  = ',nresorpedveg_r(i,j)
-         ! write(*,*)'ncrespveg_l(i,j)     = ',ncrespveg_l(i,j)
-         ! write(*,*)'nleafns2sveg(i,j)    = ',nleafns2sveg(i,j)
-         !write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)'
-         ! if (temp_ns(i,j).eq.nntchveg_l(i,j)) then
-         !    temp = nleafns2sveg(i,j) + (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j))
-         ! else
-         !    temp = nleafns2sveg(i,j) + (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j))&
-         !                               *(ngleafmas_ns(i,j)/ngleafmas(i,j))
-         ! endif
-         ! nleafns2sveg(i,j)   = nleafns2sveg(i,j)   - nleafns2sveg(i,j)  *abs(ngleafmas_ns(i,j)/temp)
-         ! nresorpedveg_s(i,j) = nresorpedveg_s(i,j) - nresorpedveg_s(i,j)*abs(ngleafmas_ns(i,j)/temp)
-         ! nresorpedveg_r(i,j) = nresorpedveg_r(i,j) - nresorpedveg_r(i,j)*abs(ngleafmas_ns(i,j)/temp)
-         ! ncrespveg_l(i,j)    = ncrespveg_l(i,j)    - ncrespveg_l(i,j)   *abs(ngleafmas_ns(i,j)/temp)
-         ! ngleafmas_ns(i,j)   = 0.0
-         ! temp                = 0.0
-         ! nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
-         !                      -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
-         ! ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
+         ! write(*,*)'ngleafmas_ns = ',ngleafmas_ns(i,j)
+         ! write(*,*)'ngleafmas_s  = ',ngleafmas_s(i,j)
+         ! write(*,*)'ngleafmas    = ',ngleafmas(i,j)
          call xit ('nallocate',-100)
-     endif !for ngleafmas_ns(i,j)
-
-     ! !adjusting outfluxes to prevent -ve ngleafmas_s(i,j)
-     ! if (ngleafmas_s(i,j) .lt. 0.0) then
-     !     write(*,*)'ngleafmas_s lt zero in nallocate.f90 at i=',i,' for pft=',j
-     !     write(*,*)'ngleafmas_s(i,j)= ',ngleafmas_s(i,j)
-     !     write(*,*)'nntchveg_l(i,j)  = ',nntchveg_l(i,j)
-     !     write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
-     !     write(*,*)'nleafns2sveg(i,j)= ',nleafns2sveg(i,j)
-     !     write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_s(i,j)'
-     !     if (temp_ns(i,j).ne.0.0) then
-     !        temp = (nresorpedveg_s(i,j) + nresorpedveg_r(i,j) + ncrespveg_l(i,j)) &
-     !                                     *(ngleafmas_s(i,j)/ngleafmas(i,j))
-     !     endif
-     !     nresorpedveg_s(i,j) = nresorpedveg_s(i,j) - nresorpedveg_s(i,j)*abs(ngleafmas_s(i,j)/temp)
-     !     nresorpedveg_r(i,j) = nresorpedveg_r(i,j) - nresorpedveg_r(i,j)*abs(ngleafmas_s(i,j)/temp)
-     !     ncrespveg_l(i,j)    = ncrespveg_l(i,j)    - ncrespveg_l(i,j)   *abs(ngleafmas_s(i,j)/temp)
-     !     ngleafmas_s(i,j)    = 0.0
-     !     temp                = 0.0
-     !     nntchveg_l(i,j)     = nallocveg_l(i,j)   + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
-     !                          -nresorpedveg_s(i,j)- nresorpedveg_r(i,j)   - ncrespveg_l(i,j)
-     !     ngleafmas(i,j)      = ngleafmas_ns(i,j)  + ngleafmas_s(i,j)
-     ! endif !for ngleafmas_s(i,j)
-     !
-     ! temp_ns(i,j) = 0.0
-     ! temp_s(i,j)  = 0.0
+     endif
 
      !checking mass conservation for ngleafmas(i,j)
      if ( (ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j)      + nre_allocveg_s2l(i,j) &
@@ -615,10 +564,21 @@ do 220 j= 1, icc
 
      !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. nstemmass(i,j).gt.0.0 .and. &
-        (nstemmass_ns(i,j)+real(use_spinfast)*(-nstemns2sveg(i,j)+nntchveg_s(i,j))).lt.0.0)  then
+        (nstemmass_ns(i,j)+real(use_spinfast)*nntchveg_s(i,j)).lt.0.0)  then
 
-        temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
-        temp_s(i,j)  = nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+        if ( (nstemmass_ns(i,j)+real(use_spinfast)*nntchveg_s(i,j)*nstemmass_ns(i,j)/nstemmass(i,j)) .ge. 0.0 .and. &
+             (nstemmass_s(i,j) +real(use_spinfast)*nntchveg_s(i,j)*nstemmass_s(i,j)/nstemmass(i,j))  .ge. 0.0 ) then
+
+            temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+            temp_s(i,j)  = nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+
+        else
+            nre_allocveg_s2l(i,j) = nstemmass(i,j)/real(use_spinfast)
+            nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+            nntchveg_s(i,j)   = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
+            temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
+            temp_s(i,j)  = nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
+        endif
 
      !B) preventing -ve nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j) are both +ve
      !   and nntchveg_s(i,j) is .lt. nstemns2sveg(i,j)
@@ -639,56 +599,28 @@ do 220 j= 1, icc
      nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(-nstemns2sveg(i,j) + temp_ns(i,j))
      nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j) + temp_s(i,j))
      nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
+     temp_ns(i,j) = 0.0
+     temp_s(i,j)  = 0.0
+
+     if (use_spinfast.gt.1) then
+        if ( nstemmass_ns(i,j).lt.0.0 .and. abs(nstemmass_ns(i,j)).lt.1.E-10) then
+           nstemmass_ns(i,j)= 0.0
+           nstemmass(i,j)   = nstemmass_s(i,j)
+        endif
+        if ( nstemmass_s(i,j).lt.0.0 .and. abs(nstemmass_s(i,j)).lt.1.E-10) then
+           nstemmass_s(i,j)= 0.0
+           nstemmass(i,j)   = nstemmass_ns(i,j)
+        endif
+     endif
 
      !adjusting outfluxes to prevent -ve nstemmass_ns(i,j)
      if (nstemmass_ns(i,j).lt.0.0 .or. nstemmass_s(i,j).lt.0.0 .or. nstemmass(i,j).lt.0.0) then
          write(*,*)'nstemmass_ns lt zero in nallocate.f90 at i=',i,' for pft=',j
-         ! write(*,*)'nstemmass_ns    = ',nstemmass_ns(i,j)
-         ! write(*,*)'nntchveg_s      = ',nntchveg_s(i,j)
-         ! write(*,*)'temp_ns         = ',temp_ns(i,j)
-         ! write(*,*)'nstemns2sveg    = ',nstemns2sveg(i,j)
-         ! write(*,*)'nallocveg_s     = ',nallocveg_s(i,j)
-         ! write(*,*)'nre_allocveg_s2l= ',nre_allocveg_s2l(i,j)
-         ! write(*,*)'nresorpedveg_s  = ',nresorpedveg_s(i,j)
-         ! write(*,*)'ncrespveg_s     = ',ncrespveg_s(i,j)
-         ! write(*,*)'lfstatus        = ',lfstatus(i,j)
-
-         ! write(*,*)'adjusting outfluxes to prevent -ve nstemmass_ns(i,j)'
-         ! if (temp_ns(i,j).eq.nntchveg_s(i,j)) then
-         !    temp = real(use_spinfast)*(nstemns2sveg(i,j) + nre_allocveg_s2l(i,j))
-         ! else
-         !    temp = real(use_spinfast)*(nstemns2sveg(i,j) + nre_allocveg_s2l(i,j))*(nstemmass_ns(i,j)/nstemmass(i,j))
-         ! endif
-         ! nstemns2sveg(i,j)    = nstemns2sveg(i,j)    - nstemns2sveg(i,j)    *abs(nstemmass_ns(i,j)/temp)
-         ! nre_allocveg_s2l(i,j)= nre_allocveg_s2l(i,j)- nre_allocveg_s2l(i,j)*abs(nstemmass_ns(i,j)/temp)
-         ! nstemmass_ns(i,j) = 0.0
-         ! temp              = 0.0
-         ! temp_ns(i,j) = 0.0
-         ! temp_s(i,j)  = 0.0
-         ! nntchveg_s(i,j)   = nallocveg_s(i,j)  - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
-         ! nstemmass(i,j)    = nstemmass_ns(i,j) + nstemmass_s(i,j)
+         ! write(*,*)'nstemmass_ns = ',nstemmass_ns(i,j)
+         ! write(*,*)'nstemmass_s  = ',nstemmass_s(i,j)
+         ! write(*,*)'nstemmass    = ',nstemmass(i,j)
          call xit ('nallocate',-300)
      endif
-
-     ! !adjusting outfluxes to prevent -ve nstemmass_s(i,j)
-     ! if (nstemmass_s(i,j) .lt. 0.0) then
-     !     write(*,*)'nstemmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
-     !     write(*,*)'nstemmass_s(i,j) = ',nstemmass_s(i,j)
-     !     write(*,*)'nntchveg_s(i,j)  = ',nntchveg_s(i,j)
-     !     write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
-     !     write(*,*)'nstemns2sveg(i,j)= ',nstemns2sveg(i,j)
-     !     write(*,*)'adjusting outfluxes to prevent -ve nstemmass_s(i,j)'
-     !     if (temp_s(i,j).ne.0.0) then
-     !        temp = real(spinfast)*nre_allocveg_s2l(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
-     !     endif
-     !     nre_allocveg_s2l(i,j) = nre_allocveg_s2l(i,j) - nre_allocveg_s2l(i,j)*abs(nstemmass_s(i,j)/temp)
-     !     nstemmass_s(i,j) = 0.0
-     !     temp             = 0.0
-     !     nntchveg_s(i,j)  = nallocveg_s(i,j)  - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
-     !     nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
-     ! endif
-     ! temp_ns(i,j) = 0.0
-     ! temp_s(i,j)  = 0.0
 
      !checking mass conservation for nstemmass(i,j)
      if ( (nstemmass_in(i,j) - nstemmass(i,j) + nallocveg_s(i,j)      &
@@ -724,8 +656,17 @@ do 240 j= 1, icc
      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
         (nrootmass_ns(i,j)+real(use_spinfast)*nntchveg_r(i,j)).lt.0.0)  then
 
-        temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
-        temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+        if ( (nrootmass_ns(i,j)+real(use_spinfast)*nntchveg_r(i,j)*nrootmass_ns(i,j)/nrootmass(i,j)) .ge. 0.0 .and. &
+             (nrootmass_s(i,j) +real(use_spinfast)*nntchveg_r(i,j)*nrootmass_s(i,j)/nrootmass(i,j))  .ge. 0.0 ) then
+            temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+            temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+        else
+            nre_allocveg_r2l(i,j) = nrootmass(i,j)/real(use_spinfast)
+            nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+            nntchveg_r(i,j)   = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
+            temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+            temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+        endif
 
      !B) preventing -ve nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j) are both +ve
      !   and nntchveg_r(i,j) is .lt. nrootns2sveg(i,j)
@@ -749,49 +690,25 @@ do 240 j= 1, icc
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
+     if (use_spinfast.gt.1) then
+        if ( nrootmass_ns(i,j).lt.0.0 .and. abs(nrootmass_ns(i,j)).lt.1.E-10) then
+           nrootmass_ns(i,j)= 0.0
+           nrootmass(i,j)   = nrootmass_s(i,j)
+        endif
+        if ( nrootmass_s(i,j).lt.0.0 .and. abs(nrootmass_s(i,j)).lt.1.E-10) then
+           nrootmass_s(i,j)= 0.0
+           nrootmass(i,j)  = nrootmass_ns(i,j)
+        endif
+     endif
+
      !adjusting outfluxes to prevent -ve nrootmass_ns(i,j)
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
          write(*,*)'nrootmass lt zero in nallocate.f90 at i=',i,' for pft=',j
          ! write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
          ! write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
          ! write(*,*)'nrootmass(i,j)   = ',nrootmass(i,j)
-         ! write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
-         ! write(*,*)'temp_ns(i,j)     = ',temp_ns(i,j)
-         ! write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
-         ! write(*,*)'adjusting outfluxes to prevent -ve nrootmass_ns(i,j)'
-         ! if (temp_ns(i,j).eq.nntchveg_r(i,j)) then
-         !    temp = real(spinfast)*(nrootns2sveg(i,j) + nre_allocveg_r2l(i,j))
-         ! else
-         !    temp = real(spinfast)*(nrootns2sveg(i,j) + nre_allocveg_r2l(i,j))*(nrootmass_ns(i,j)/nrootmass(i,j))
-         ! endif
-         ! nrootns2sveg(i,j)    = nrootns2sveg(i,j)    - nrootns2sveg(i,j)    *abs(nrootmass_ns(i,j)/temp)
-         ! nre_allocveg_r2l(i,j)= nre_allocveg_r2l(i,j)- nre_allocveg_r2l(i,j)*abs(nrootmass_ns(i,j)/temp)
-         ! nrootmass_ns(i,j) = 0.0
-         ! temp              = 0.0
-         ! nntchveg_r(i,j)   = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
-         ! nrootmass(i,j)    = nrootmass_ns(i,j) + nrootmass_s(i,j)
          call xit ('nallocate',-500)
-     endif !for nrootmass_ns(i,j)
-
-     ! !adjusting outfluxes to prevent -ve nrootmass_s(i,j)
-     ! if (nrootmass_s(i,j) .lt. 0.0) then
-     !     write(*,*)'nrootmass_s lt zero in nallocate.f90 at i=',i,' for pft=',j
-     !     write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
-     !     write(*,*)'nntchveg_r(i,j)  = ',nntchveg_r(i,j)
-     !     write(*,*)'temp_s(i,j)      = ',temp_s(i,j)
-     !     write(*,*)'nrootns2sveg(i,j)= ',nrootns2sveg(i,j)
-     !     write(*,*)'adjusting outfluxes to prevent -ve nrootmass_s(i,j)'
-     !     if (temp_s(i,j).ne.0.0) then
-     !        temp = real(spinfast)*nre_allocveg_r2l(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
-     !     endif
-     !     nre_allocveg_r2l(i,j) = nre_allocveg_r2l(i,j) - nre_allocveg_r2l(i,j)*abs(nrootmass_s(i,j)/temp)
-     !     nrootmass_s(i,j) = 0.0
-     !     temp             = 0.0
-     !     nntchveg_r(i,j)  = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
-     !     nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
-     ! endif !for nrootmass_s(i,j)
-     ! temp_ns(i,j) = 0.0
-     ! temp_s(i,j)  = 0.0
+     endif
 
      !checking mass conservation for nrootmass(i,j)
      if ( (nrootmass_in(i,j) - nrootmass(i,j) + nallocveg_r(i,j)      &

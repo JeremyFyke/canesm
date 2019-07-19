@@ -251,9 +251,9 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)
       if (ngleafmas_ns(i,j) .lt. 0.0) then
          write(*,*)'ngleafmas_ns lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'ngleafmas_ns(i,j)     = ',ngleafmas_ns(i,j)
-         write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
-         write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
+         ! write(*,*)'ngleafmas_ns(i,j)     = ',ngleafmas_ns(i,j)
+         ! write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
+         ! write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_ns(i,j)'
 
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
@@ -273,9 +273,9 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve ngleafmas_s(i,j)
       if (ngleafmas_s(i,j) .lt. 0.0) then
          write(*,*)'ngleafmas_s lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'ngleafmas_s(i,j)      = ',ngleafmas_s(i,j)
-         write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
-         write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
+         ! write(*,*)'ngleafmas_s(i,j)      = ',ngleafmas_s(i,j)
+         ! write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
+         ! write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve ngleafmas_s(i,j)'
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
             temp = gl2bl_grass_nflux(i,j)*(ngleafmas_s_in(i,j)/ngleafmas_in(i,j))
@@ -319,9 +319,9 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve nbleafmas(i,j)
       if (nbleafmas(i,j) .lt. 0.0) then
          write(*,*)'nbleafmas lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'nbleafmas(i,j)        = ',nbleafmas(i,j)
-         write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
-         write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
+         ! write(*,*)'nbleafmas(i,j)        = ',nbleafmas(i,j)
+         ! write(*,*)'nlitrveg_l(i,j)       = ',nlitrveg_l(i,j)
+         ! write(*,*)'gl2bl_grass_nflux(i,j)= ',gl2bl_grass_nflux(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nbleafmas(i,j)'
 
          if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
@@ -361,8 +361,8 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve nstemmass_ns(i,j)
       if (nstemmass_ns(i,j) .lt. 0.0) then
          write(*,*)'nstemmass_ns lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
-         write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
+         ! write(*,*)'nstemmass_ns(i,j)= ',nstemmass_ns(i,j)
+         ! write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nstemmass_ns(i,j)'
 
          temp = real(use_spinfast)*(nlitrveg_s(i,j)*(nstemmass_ns_in(i,j)/nstemmass_in(i,j)))
@@ -410,8 +410,8 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve nrootmass_ns(i,j)
       if (nrootmass_ns(i,j) .lt. 0.0) then
          write(*,*)'nrootmass_ns lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
-         write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
+         ! write(*,*)'nrootmass_ns(i,j)= ',nrootmass_ns(i,j)
+         ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nrootmass_ns(i,j)'
 
          temp = real(use_spinfast)*(nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
@@ -426,8 +426,8 @@ do 140 j= 1, icc
       !adjusting outfluxes to prevent -ve nrootmass_s(i,j)
       if (nrootmass_s(i,j) .lt. 0.0) then
          write(*,*)'nrootmass_s lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
-         write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
+         ! write(*,*)'nrootmass_s(i,j) = ',nrootmass_s(i,j)
+         ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nrootmass_s(i,j)'
 
          temp = real(use_spinfast)*(nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
@@ -453,10 +453,10 @@ do 140 j= 1, icc
 
       if (nlitrmass(i,j) .lt. 0.0) then
          write(*,*)'nlitrmass lt zero in nlitter.f90 at i=',i,' for pft=',j
-         write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
-         write(*,*)'nlitrveg_l(i,j) = ',nlitrveg_l(i,j)
-         write(*,*)'nlitrveg_s(i,j) = ',nlitrveg_s(i,j)
-         write(*,*)'nlitrveg_r(i,j) = ',nlitrveg_r(i,j)
+         ! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
+         ! write(*,*)'nlitrveg_l(i,j) = ',nlitrveg_l(i,j)
+         ! write(*,*)'nlitrveg_s(i,j) = ',nlitrveg_s(i,j)
+         ! write(*,*)'nlitrveg_r(i,j) = ',nlitrveg_r(i,j)
          call xit ('nlitter',-600)
       endif
 
@@ -472,20 +472,8 @@ do 140 j= 1, icc
          ! write(*,*)'nlitrveg_l(i,j)   = ',nlitrveg_l(i,j)
          ! write(*,*)'nlitrveg_s(i,j)   = ',nlitrveg_s(i,j)
          ! write(*,*)'nlitrveg_r(i,j)   = ',nlitrveg_r(i,j)
-         ! write(*,*)'spinfast---',real(spinfast)*(nlitrveg_l(i,j)+nlitrveg_s(i,j)+nlitrveg_r(i,j))
-         ! write(*,*)'first two terms---',nlitrmass_in(i,j) - nlitrmass(i,j)
          call xit ('nlitter',-700)
       endif
-
-
-! !if (j.eq.6 .and. nlitrmass(i,j).gt.10000) then
-! write(*,*)'inputs to litter pool in nlitter.f90 -------------------- j= ',j
-! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
-! write(*,*)'nlitrveg_l(i,j) = ',nlitrveg_l(i,j)
-! write(*,*)'nlitrveg_s(i,j) = ',nlitrveg_s(i,j)
-! write(*,*)'nlitrveg_r(i,j) = ',nlitrveg_r(i,j)
-! write(*,*)''
-! !endif
 
 150   continue
 140   continue

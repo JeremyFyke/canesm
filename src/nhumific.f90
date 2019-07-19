@@ -72,7 +72,6 @@ do 120 j= 1,icc
 
       if (nlitrmass(i,j).ne.0.0 .and. fcancmx(i,j).gt.0.0 .and. c2nveg_litr(i,j).ne.0.0) then
          nhumtrsveg(i,j) = humtrsvg(i,j)*(deltat/963.62)*1000./c2nveg_litr(i,j)
-         !nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)/real(spinfast)))
          nhumtrsveg(i,j) = max(0.0,min(nhumtrsveg(i,j) , nlitrmass(i,j)))
       endif
 
@@ -83,16 +82,9 @@ do 120 j= 1,icc
 do 135 i = il1, il2
    if (nlitrmass(i,iccp1).ne.0.0 .and. c2nveg_litr(i,iccp1).ne.0.0) then
       nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)/c2nveg_litr(i,iccp1)
-      !nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)/real(spinfast)))
       nhumtrsveg(i,iccp1) = max(0.0,min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)))
    endif
 135 continue
-
-
-
-!-------------------------------------------------------------
-!
-
 
 
 !--- Updating pools and checking the mass conservation
@@ -120,8 +112,8 @@ do 140 j= 1, iccp1
       !adjusting outfluxes to prevent -ve nlitrmass(i,j)
       if (nlitrmass(i,j) .lt. 0.0) then
          write(*,*)'nlitrmass lt zero in nhumific.f90 at i=',i,' for pft=',j
-         write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
-         write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
+         ! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
+         ! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
          temp = real(use_spinfast)*nhumtrsveg(i,j)
          nhumtrsveg(i,j) = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
@@ -145,8 +137,8 @@ do 140 j= 1, iccp1
 
       if (soilnmas(i,j) .lt. 0.0) then
          write(*,*)'soilnmas lt zero in nhumific.f90 at i=',i,' for pft=',j
-         write(*,*)'soilnmas(i,j)  = ',soilnmas(i,j)
-         write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
+         ! write(*,*)'soilnmas(i,j)  = ',soilnmas(i,j)
+         ! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
          call xit ('nhumific',-200)
       endif
 
@@ -158,14 +150,6 @@ do 140 j= 1, iccp1
                     at (i)=',i,'pft=',j
          call xit ('nhumific',-300)
       endif
-
-
-! !if (j.eq.6 .and. nlitrmass(i,j).gt.10000) then
-! write(*,*)'output from litter pool in nhumific.f90 -------------------- j= ',j
-! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
-! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
-! write(*,*)''
-! !endif
 
 150   continue
 140   continue
