@@ -118,7 +118,7 @@ do 120 i = il1, il2
 
 do 140 i = il1, il2
    do 150 j = 1, iccp1
-          !if (j.le.icc) pftkind = pftlist(j)
+          if (j.le.icc) pftkind = pftlist(j)
           if (nh4_mass(i,j)+no3_mass(i,j).ne.0.0) then
               frac_of_nh4 = nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
               frac_of_no3 = no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))

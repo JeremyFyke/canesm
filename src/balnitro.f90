@@ -315,25 +315,9 @@ do 140 j = 1, icc
 
         endif
 
-! if (j.eq.1)then
-! write(*,*)'in balnit to check-------------------------------------1'
-! write(*,*)'pngleafmas_ns (',i,',',j,')= ',pngleafmas_ns(i,j)
-! write(*,*)'ngleafmas_ns  (',i,',',j,')= ',ngleafmas_ns(i,j)
-! write(*,*)'nntchveg_l    (',i,',',j,')= ',nntchveg_l(i,j)
-! write(*,*)'nleafns2sveg  (',i,',',j,')= ',nleafns2sveg(i,j)
-! write(*,*)'temp_ns(i,j)  (',i,',',j,')= ',temp_ns(i,j)
-! write(*,*)'temp_s(i,j)   (',i,',',j,')= ',temp_s(i,j)
-! endif
-
         pngleafmas_ns(i,j)= pngleafmas_ns(i,j) + temp_ns(i,j) - nleafns2sveg(i,j)
         pngleafmas_s(i,j) = pngleafmas_s(i,j)  + temp_s(i,j)  + nleafns2sveg(i,j)
         pngleafmas(i,j)   = pngleafmas(i,j)    + temp_ns(i,j) + temp_s(i,j)
-
-! if (j.eq.1)then
-! write(*,*)'in balnit to check-------------------------------------2'
-! write(*,*)'pngleafmas_ns (',i,',',j,')= ',pngleafmas_ns(i,j)
-! write(*,*)'ngleafmas_ns  (',i,',',j,')= ',ngleafmas_ns(i,j)
-! endif
 
         !leaf litter fall
         if (pngleafmas(i,j).ne.0.0) then
