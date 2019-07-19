@@ -127,7 +127,7 @@ if [ $compile_CanNEMO -eq 1 ] ; then
   [ -n "$nemo_exec" ]         && nemo_opts+=" nemo_exec=$nemo_exec"
   [ -n "$nemo_config" ]       && nemo_opts+=" nemo_config=$nemo_config"
   build_dir=${CCRNSRC}/build/nemo
-  build-exe -ns canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid $nemo_opts \
+  build-exe -n -fs canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid $nemo_opts \
    > .compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
