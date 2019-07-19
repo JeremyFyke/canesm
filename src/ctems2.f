@@ -61,7 +61,7 @@
      +      n2o_denitvegrow, n2o_nitdenitrow,n2o_nitdenitvegrow,
      +      n2_denitrow,     n2_denitvegrow, nvolrow,
      +      nvolvegrow,      nleachrow,      nleachvegrow,
-     +      appl_fertrow,    ndep_ammrow,    ndep_nitrow,
+     +      appl_fertrow,    ndep_nh4row,    ndep_no3row,
      +      ngleafmasrow,    ngleafmasnsrow, ngleafmassrow,
      +      nbleafmasrow,    nstemmassrow,   nstemmassnsrow,
      +      nstemmasssrow,   nrootmassrow,   nrootmassnsrow,
@@ -154,7 +154,7 @@ c--
      +      n2o_denitveggat, n2o_nitdenitgat,n2o_nitdenitveggat,
      +      n2_denitgat,     n2_denitveggat, nvolgat,
      +      nvolveggat,      nleachgat,      nleachveggat,
-     +      appl_fertgat,    ndep_ammgat,    ndep_nitgat,
+     +      appl_fertgat,    ndep_nh4gat,    ndep_no3gat,
      +      ngleafmasgat,    ngleafmasgat_ns,ngleafmasgat_s,
      +      nbleafmasgat,    nstemmassgat,   nstemmassgat_ns,
      +      nstemmassgat_s,  nrootmassgat,   nrootmassgat_ns,
@@ -461,8 +461,8 @@ c--- Nitrogen related variables
      +         n2_denitveggat(ilg,iccp1), soilPHgat(ilg),
      +         nvolgat(ilg), nvolveggat(ilg,iccp1),
      +         nleachgat(ilg), nleachveggat(ilg,iccp1),
-     +         appl_fertgat(ilg,iccp1),  ndep_ammgat(ilg,iccp1),
-     +         ndep_nitgat(ilg,iccp1),   ngleafmasgat(ilg,icc),
+     +         appl_fertgat(ilg,iccp1),  ndep_nh4gat(ilg,iccp1),
+     +         ndep_no3gat(ilg,iccp1),   ngleafmasgat(ilg,icc),
      +         ngleafmasgat_ns(ilg,icc), ngleafmasgat_s(ilg,icc),
      +         nbleafmasgat(ilg,icc),
      +         nstemmassgat(ilg,icc),     nstemmassgat_ns(ilg,icc),
@@ -521,8 +521,8 @@ c--- Nitrogen related variables
      +         n2_denitrow(nlat,nmos), n2_denitvegrow(nlat,nmos,iccp1),
      +         nleachrow(nlat,nmos), nleachvegrow(nlat,nmos,iccp1),
      +         appl_fertrow(nlat,nmos,iccp1),
-     +         ndep_ammrow(nlat,nmos,iccp1),
-     +         ndep_nitrow(nlat,nmos,iccp1),
+     +         ndep_nh4row(nlat,nmos,iccp1),
+     +         ndep_no3row(nlat,nmos,iccp1),
      +         ngleafmasrow(nlat,nmos,icc),
      +         ngleafmasnsrow(nlat,nmos,icc),
      +         ngleafmassrow(nlat,nmos,icc),nbleafmasrow(nlat,nmos,icc),
@@ -850,8 +850,8 @@ c
           nvolvegrow(ilmos(k),jlmos(k),l)     = nvolveggat(k,l)
           nleachvegrow(ilmos(k),jlmos(k),l)   = nleachveggat(k,l)
           appl_fertrow(ilmos(k),jlmos(k),l)   = appl_fertgat(k,l)
-          ndep_ammrow(ilmos(k),jlmos(k),l)    = ndep_ammgat(k,l)
-          ndep_nitrow(ilmos(k),jlmos(k),l)    = ndep_nitgat(k,l)
+          ndep_nh4row(ilmos(k),jlmos(k),l)    = ndep_nh4gat(k,l)
+          ndep_no3row(ilmos(k),jlmos(k),l)    = ndep_no3gat(k,l)
           nlitrmassrow(ilmos(k),jlmos(k),l)   = nlitrmassgat(k,l)
           soilnmasrow(ilmos(k),jlmos(k),l)    = soilnmasgat(k,l)
           c2nveg_litrrow(ilmos(k),jlmos(k),l) = c2nveg_litrgat(k,l)

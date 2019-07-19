@@ -21,7 +21,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        bnf, bnf_anthrop, bnf_natural, bnfveg, nh4_mass, nh4_mass_g, no3_mass, no3_mass_g, nvol,       &
                        nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg,      &
                        no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,       &
-                       n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_amm, ndep_nit, ndemand_wp,             &
+                       n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_nh4, ndep_no3, ndemand_wp,             &
                        ndemandveg_wp, nuptake_p_nh4, nuptakeveg_p_nh4, nuptake_p_no3, nuptakeveg_p_no3,               &
                        nuptake_a_actl_nh4, nuptakeveg_a_actl_nh4, nuptake_a_actl_no3, nuptakeveg_a_actl_no3,          &
                        nalloc_l, nallocveg_l, nalloc_s, nallocveg_s, nalloc_r, nallocveg_r, nresorped_s,              &
@@ -156,8 +156,8 @@ real,intent(out), dimension(ilg)         :: nvol                   !<grid avg. n
 real,intent(out), dimension(ilg,iccp1)   :: nleachveg              !<nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nleach                 !<grid avg. nitrogen leaching from nitrate pool (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg,iccp1)   :: appl_fert              !<daily applied nitrogen fertilizer for individual PFTs + bare (\f$(g N m^{-2} cropland day^{-1}\f$)
-real,intent(out), dimension(ilg,iccp1)   :: ndep_amm               !<daily deposition influx into the Ammonium pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
-real,intent(out), dimension(ilg,iccp1)   :: ndep_nit               !<daily deposition influx into the Nitrate pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
+real,intent(out), dimension(ilg,iccp1)   :: ndep_nh4               !<daily deposition influx into the Ammonium pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
+real,intent(out), dimension(ilg,iccp1)   :: ndep_no3               !<daily deposition influx into the Nitrate pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
 real,intent(out), dimension(ilg,icc)     :: ndemandveg_wp          !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg,icc)     :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -390,12 +390,12 @@ do 80 i= il1, il2
    no_nitdenit(i) = 0.0
    n2o_nitdenit(i)= 0.0
    denit(i)    = 0.0
-   c2n_l(i)    = initial_c2n !0.0
-   c2n_s(i)    = initial_c2n !0.0
-   c2n_r(i)    = initial_c2n !0.0
-   c2n_wp(i)   = initial_c2n !0.0
-   c2n_litr(i) = initial_c2n !0.0
-   c2n_humus(i)= initial_c2n !0.0
+   c2n_l(i)    = initial_c2n
+   c2n_s(i)    = initial_c2n
+   c2n_r(i)    = initial_c2n
+   c2n_wp(i)   = initial_c2n
+   c2n_litr(i) = initial_c2n
+   c2n_humus(i)= initial_c2n
    nuptake_a_actl_nh4(i)= 0.0
    nuptake_a_actl_no3(i)= 0.0
    gl2bl_grass_nflux_gavg(i) = 0.0
@@ -408,12 +408,12 @@ do 80 i= il1, il2
 
    do 90 j= 1, iccp1
       appl_fert(i,j)   = 0.0
-      ndep_amm(i,j)    = 0.0
-      ndep_nit(i,j)    = 0.0
+      ndep_nh4(i,j)    = 0.0
+      ndep_no3(i,j)    = 0.0
       nh4_mass_in(i,j) = 0.0
       no3_mass_in(i,j) = 0.0
-      c2nveg_litr(i,j) = initial_c2n !0.0
-      c2nveg_humus(i,j)= initial_c2n !0.0
+      c2nveg_litr(i,j) = initial_c2n
+      c2nveg_humus(i,j)= initial_c2n
       no_nitdenitveg(i,j)  = 0.0
       n2o_nitdenitveg(i,j) = 0.0
 
@@ -426,10 +426,10 @@ do 80 i= il1, il2
         nntchveg_l(i,j)   = 0.0
         nntchveg_s(i,j)   = 0.0
         nntchveg_r(i,j)   = 0.0
-        c2nveg_l(i,j)     = initial_c2n !0.0
-        c2nveg_s(i,j)     = initial_c2n !0.0
-        c2nveg_r(i,j)     = initial_c2n !0.0
-        c2nveg_wp(i,j)    = initial_c2n !0.0
+        c2nveg_l(i,j)     = initial_c2n
+        c2nveg_s(i,j)     = initial_c2n
+        c2nveg_r(i,j)     = initial_c2n
+        c2nveg_wp(i,j)    = initial_c2n
         ly_ngleafmasmax(i,j) = 0.0
         ly_nstemmassmax(i,j) = 0.0
         ly_nrootmassmax(i,j) = 0.0
@@ -605,8 +605,8 @@ do 140 j = 1, icc
           call xit ('n_processes',-400)
       endif
 
-      ndep_amm(i,j) = 0.5*ndeposit(i)/365.
-      ndep_nit(i,j) = 0.5*ndeposit(i)/365.
+      ndep_nh4(i,j) = 0.5*ndeposit(i)/365.
+      ndep_no3(i,j) = 0.5*ndeposit(i)/365.
 
 150  continue
 140  continue

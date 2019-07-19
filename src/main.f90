@@ -1088,8 +1088,8 @@ contains
         real, pointer, dimension(:,:)   :: nleachrow
         real, pointer, dimension(:,:,:) :: nleachvegrow
         real, pointer, dimension(:,:,:) :: appl_fertrow
-        real, pointer, dimension(:,:,:) :: ndep_ammrow
-        real, pointer, dimension(:,:,:) :: ndep_nitrow
+        real, pointer, dimension(:,:,:) :: ndep_nh4row
+        real, pointer, dimension(:,:,:) :: ndep_no3row
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
@@ -1378,8 +1378,8 @@ contains
         real, pointer, dimension(:)   :: nleachgat
         real, pointer, dimension(:,:) :: nleachveggat
         real, pointer, dimension(:,:) :: appl_fertgat
-        real, pointer, dimension(:,:) :: ndep_ammgat
-        real, pointer, dimension(:,:) :: ndep_nitgat
+        real, pointer, dimension(:,:) :: ndep_nh4gat
+        real, pointer, dimension(:,:) :: ndep_no3gat
         real, pointer, dimension(:,:) :: ndemandveg_wpgat
         real, pointer, dimension(:,:) :: nuptakeveg_p_nh4gat
         real, pointer, dimension(:)   :: nuptake_p_nh4gat
@@ -2399,8 +2399,8 @@ contains
         nleachrow           => vrot%nleach
         nleachvegrow        => vrot%nleachveg
         appl_fertrow        => vrot%appl_fert
-        ndep_ammrow         => vrot%ndep_amm
-        ndep_nitrow         => vrot%ndep_nit
+        ndep_nh4row         => vrot%ndep_nh4
+        ndep_no3row         => vrot%ndep_no3
         ndemandveg_wprow    => vrot%ndemandveg_wp
         nuptake_p_nh4row    => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row => vrot%nuptakeveg_p_nh4
@@ -2745,8 +2745,8 @@ contains
         nleachgat           => vgat%nleach
         nleachveggat        => vgat%nleachveg
         appl_fertgat        => vgat%appl_fert
-        ndep_ammgat         => vgat%ndep_amm
-        ndep_nitgat         => vgat%ndep_nit
+        ndep_nh4gat         => vgat%ndep_nh4
+        ndep_no3gat         => vgat%ndep_no3
         ndemandveg_wpgat    => vgat%ndemandveg_wp
         nuptake_p_nh4gat    => vgat%nuptake_p_nh4
         nuptakeveg_p_nh4gat => vgat%nuptakeveg_p_nh4
@@ -3235,7 +3235,7 @@ contains
                     n2o_nitveggat, n2o_denitgat, n2o_denitveggat,            &
                     n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,        &
                     n2_denitveggat, nvolgat, nvolveggat, nleachgat,          &
-                    nleachveggat, appl_fertgat, ndep_ammgat, ndep_nitgat,    &
+                    nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat,    &
                     ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s,           &
                     nbleafmasgat, nstemmassgat, nstemmassgat_ns,             &
                     nstemmassgat_s, nrootmassgat, nrootmassgat_ns,           &
@@ -3321,7 +3321,7 @@ contains
                     n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,            &
                     n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,        &
                     n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,          &
-                    nleachvegrow, appl_fertrow, ndep_ammrow, ndep_nitrow,    &
+                    nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row,    &
                     ngleafmasrow, ngleafmasnsrow, ngleafmassrow,             &
                     nbleafmasrow, nstemmassrow, nstemmassnsrow,nstemmasssrow,&
                     nrootmassrow, nrootmassnsrow, nrootmasssrow,             &
@@ -3582,8 +3582,8 @@ contains
                         &       n2o_denitgat,     n2o_denitveggat,    n2o_nitdenitgat,   &
                         &       n2o_nitdenitveggat,n2_denitgat,       n2_denitveggat,    &
                         &       nvolgat,          nvolveggat,         nleachgat,         &
-                        &       nleachveggat,     appl_fertgat,       ndep_ammgat,       &
-                        &       ndep_nitgat,      ngleafmasgat,       ngleafmasgat_ns,   &
+                        &       nleachveggat,     appl_fertgat,       ndep_nh4gat,       &
+                        &       ndep_no3gat,      ngleafmasgat,       ngleafmasgat_ns,   &
                         &       ngleafmasgat_s,   nbleafmasgat,       nstemmassgat,      &
                         &       nstemmassgat_ns,  nstemmassgat_s,     nrootmassgat,      &
                         &       nrootmassgat_ns,  nrootmassgat_s,     nlitrmassgat,      &
@@ -3793,8 +3793,8 @@ contains
                 &       n2o_denitrow,      n2o_denitvegrow,  n2o_nitdenitrow,  &
                 &       n2o_nitdenitvegrow,n2_denitrow,      n2_denitvegrow,   &
                 &       nvolrow,           nvolvegrow,       nleachrow,        &
-                &       nleachvegrow,      appl_fertrow,     ndep_ammrow,      &
-                &       ndep_nitrow,       ngleafmasrow,     ngleafmasnsrow,   &
+                &       nleachvegrow,      appl_fertrow,     ndep_nh4row,      &
+                &       ndep_no3row,       ngleafmasrow,     ngleafmasnsrow,   &
                 &       ngleafmassrow,     nbleafmasrow,     nstemmassrow,     &
                 &       nstemmassnsrow,    nstemmasssrow,    nrootmassrow,     &
                 &       nrootmassnsrow,    nrootmasssrow,    nlitrmassrow,     &
@@ -3886,7 +3886,7 @@ contains
                 &       n2o_denitveggat,    n2o_nitdenitgat,n2o_nitdenitveggat, &
                 &       n2_denitgat,        n2_denitveggat, nvolgat,            &
                 &       nvolveggat,         nleachgat,      nleachveggat,       &
-                &       appl_fertgat,       ndep_ammgat,    ndep_nitgat,        &
+                &       appl_fertgat,       ndep_nh4gat,    ndep_no3gat,        &
                 &       ngleafmasgat,       ngleafmasgat_ns,ngleafmasgat_s,     &
                 &       nbleafmasgat,       nstemmassgat,   nstemmassgat_ns,    &
                 &       nstemmassgat_s,     nrootmassgat,   nrootmassgat_ns,    &
