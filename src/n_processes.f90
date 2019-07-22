@@ -249,7 +249,6 @@ real,intent(inout), dimension(ilg)       :: soilnmas_g     !<grid avg. soil orga
 !----- local variables
 
 real :: temp, temp1, temp2, temp3, temp4
-integer ::  use_spinfast
 real :: ns2t_nleaf_ratio                      !<ratio of non-structural to total N leaf pools for individual PFTs
 real :: ns2t_nstem_ratio                      !<ratio of non-structural to total N stem pools for individual PFTs
 real :: ns2t_nroot_ratio                      !<ratio of non-structural to total N root pools for individual PFTs
@@ -317,7 +316,6 @@ temp1= 0.0
 temp2= 0.0
 temp3= 0.0
 temp4= 0.0
-use_spinfast= 1
 ns2t_nleaf_ratio= 0.0
 ns2t_nstem_ratio= 0.0
 ns2t_nroot_ratio= 0.0

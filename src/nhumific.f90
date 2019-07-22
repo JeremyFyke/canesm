@@ -48,7 +48,7 @@ real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !<N litter mass for in
 real,intent(inout),dimension(ilg,iccp1) :: soilnmas       !<N soil organic mass for individual PFTs + bare (\f$g N/m^2\f$)
 
 !----- local variables
-integer      :: i, j, use_spinfast
+integer      :: i, j
 real         :: temp
 character(8) :: pftkind
 real,dimension(ilg,iccp1)  :: nlitrmass_in    !<incoming N litter mass before being updated (\f$g N/m^2\f$)
@@ -56,7 +56,7 @@ real,dimension(ilg,iccp1)  :: soilnmas_in     !<incoming N soil organic mass bef
 
 !-----
 temp = 0.0
-use_spinfast = 1
+
 
 do 100 i = il1, il2
    do 110 j = 1, iccp1
@@ -90,16 +90,6 @@ do 135 i = il1, il2
 !--- Updating pools and checking the mass conservation
 
 do 140 j= 1, iccp1
-   !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1
-   if (j.le.icc) then
-     pftkind = pftlist(j)
-     if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
-        use_spinfast = 1
-     else
-        use_spinfast = spinfast
-     endif
-   endif
-
    do 150 i = il1, il2
 
       nlitrmass_in(i,j)= nlitrmass(i,j) !to check the balance
@@ -107,7 +97,7 @@ do 140 j= 1, iccp1
 
       !--- 1) nlitrmass
 
-      nlitrmass(i,j)= nlitrmass(i,j) - real(use_spinfast)*nhumtrsveg(i,j)
+      nlitrmass(i,j)= nlitrmass(i,j) - nhumtrsveg(i,j)
 
       !adjusting outfluxes to prevent -ve nlitrmass(i,j)
       if (nlitrmass(i,j) .lt. 0.0) then
@@ -115,7 +105,7 @@ do 140 j= 1, iccp1
          ! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
          ! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
-         temp = real(use_spinfast)*nhumtrsveg(i,j)
+         temp = nhumtrsveg(i,j)
          nhumtrsveg(i,j) = nhumtrsveg(i,j) - nhumtrsveg(i,j)*abs(nlitrmass(i,j)/temp)
          nlitrmass(i,j)  = 0.0
          temp = 0.0

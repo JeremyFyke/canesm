@@ -53,7 +53,7 @@ real,intent(inout),dimension(ilg,iccp1) :: nh4_mass          !<ammonium (NH4+) m
 real,intent(inout),dimension(ilg,iccp1) :: no3_mass          !<nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)
 
 !----- local variables
-integer i, j, use_spinfast
+integer i, j
 character(8) :: pftkind
 real :: frac_of_nh4, frac_of_no3 !<fractions of NH4+ & NO3-
 real :: temp
@@ -66,7 +66,6 @@ real,dimension(ilg,iccp1)   :: no3_mass_in     !<incoming nitrate (NO3-) pool be
 temp = 0.0
 frac_of_nh4 = 0.0
 frac_of_no3 = 0.0
-use_spinfast= 1
 
 do 100 i = il1, il2
    do 110 j = 1, iccp1
@@ -131,7 +130,7 @@ do 140 i = il1, il2
               ! nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
               ! nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
 
-              !avoiding -ve pools when spinfast .gt. 1
+              !prevent -ve pools when spinfast .gt. 1
               if (nimmobilveg_nh4(i,j).gt.(nmineralveg_litr(i,j)+nmineralveg_humus(i,j)) ) then
                  nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j)/real(spinfast))
               endif
@@ -146,17 +145,6 @@ do 140 i = il1, il2
 !--- Updating pools and checking the mass conservation
 
 do 160 j= 1, iccp1
-
-   !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1
-   if (j.le.icc) then
-     pftkind = pftlist(j)
-     if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
-        use_spinfast = 1
-     else
-        use_spinfast = spinfast
-     endif
-   endif
-
    do 170 i = il1, il2
 
      nh4_mass_in(i,j) = nh4_mass(i,j)  !to check the balance
@@ -226,7 +214,7 @@ do 160 j= 1, iccp1
 
      !--- 3) nlitrmass
 
-     nlitrmass(i,j)= nlitrmass(i,j) - real(use_spinfast)*nmineralveg_litr(i,j)
+     nlitrmass(i,j)= nlitrmass(i,j) - nmineralveg_litr(i,j)
 
      if (spinfast.gt.1 .and. nlitrmass(i,j).lt.0.0 .and. abs(nlitrmass(i,j)).lt.1.E-15) nlitrmass(i,j)= 0.0
 
@@ -236,7 +224,7 @@ do 160 j= 1, iccp1
         ! write(*,*)'nlitrmass(i,j)        = ',nlitrmass(i,j)
         ! write(*,*)'nmineralveg_litr(i,j) = ',nmineralveg_litr(i,j)
         write(*,*)'adjusting outfluxes to prevent -ve nlitrmass(i,j)'
-        temp = real(use_spinfast)*nmineralveg_litr(i,j)
+        temp = nmineralveg_litr(i,j)
         nmineralveg_litr(i,j) = nmineralveg_litr(i,j) - nmineralveg_litr(i,j)*abs(nlitrmass(i,j)/temp)
         nlitrmass(i,j) = 0.0
         temp = 0.0

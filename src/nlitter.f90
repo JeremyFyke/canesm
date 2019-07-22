@@ -94,7 +94,7 @@ real,intent(inout),dimension(ilg,icc)  :: nrootmass_s        !<structural root N
 real,intent(inout),dimension(ilg,iccp1):: nlitrmass          !<N litter mass for individual PFTs + bare (\f$g N/m^2\f$)
 
 !----- local variables
-integer i, j, use_spinfast
+integer i, j
 character(8) :: pftkind
 real         :: temp, temp1,temp2,temp3    !<temporary variable
 real         :: gleafltr_fr                !<fraction of C gleafmas falling as litter
@@ -120,7 +120,7 @@ temp3= 0.0
 gleafltr_fr = 0.0
 stemltr_fr  = 0.0
 rootltr_fr  = 0.0
-use_spinfast= 1
+
 !-----
 
 do 100 i = il1, il2
@@ -339,21 +339,12 @@ do 140 j= 1, icc
          call xit ('nlitter',-300)
       endif
 
-      !-------------------------------------------------------------
-      !
-      !---- Crops get harvested and spinfast>1 does not work for them. Therefore we make spinfast=1 for crops' S & R pools
-      !---- For now we skip spifast>1 for grasses as well as.
-      if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then ! .or. pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
-         use_spinfast = 1
-      else
-         use_spinfast = spinfast
-      endif
 
       !--- 3) nstemmass
 
       if (nstemmass(i,j).ne.0.0) then
-          nstemmass_ns(i,j)= nstemmass_ns_in(i,j)- real(use_spinfast)*nlitrveg_s(i,j)*(nstemmass_ns_in(i,j)/nstemmass_in(i,j))
-          nstemmass_s(i,j) = nstemmass_s_in(i,j) - real(use_spinfast)*nlitrveg_s(i,j)*(nstemmass_s_in(i,j)/nstemmass_in(i,j))
+          nstemmass_ns(i,j)= nstemmass_ns_in(i,j)- nlitrveg_s(i,j)*(nstemmass_ns_in(i,j)/nstemmass_in(i,j))
+          nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s(i,j)*(nstemmass_s_in(i,j)/nstemmass_in(i,j))
       endif
 
       nstemmass(i,j)= nstemmass_ns(i,j) + nstemmass_s(i,j)
@@ -365,11 +356,11 @@ do 140 j= 1, icc
          ! write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nstemmass_ns(i,j)'
 
-         temp = real(use_spinfast)*(nlitrveg_s(i,j)*(nstemmass_ns_in(i,j)/nstemmass_in(i,j)))
+         temp = nlitrveg_s(i,j)*(nstemmass_ns_in(i,j)/nstemmass_in(i,j))
          nlitrveg_s(i,j)   = nlitrveg_s(i,j)  - nlitrveg_s(i,j)*abs(nstemmass_ns(i,j)/temp)
          nstemmass_ns(i,j) = 0.0
          temp = 0.0
-         nstemmass_s(i,j) = nstemmass_s_in(i,j) - real(use_spinfast)*nlitrveg_s(i,j)  &
+         nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s(i,j)  &
                                                *(nstemmass_s_in(i,j)/nstemmass_in(i,j))
          nstemmass(i,j)   = nstemmass_ns(i,j)+ nstemmass_s(i,j)
       endif
@@ -381,11 +372,11 @@ do 140 j= 1, icc
          write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nstemmass_s(i,j)'
 
-         temp = real(use_spinfast)*(nlitrveg_s(i,j)*(nstemmass_s_in(i,j)/nstemmass_in(i,j)))
+         temp = nlitrveg_s(i,j)*(nstemmass_s_in(i,j)/nstemmass_in(i,j))
          nlitrveg_s(i,j) = nlitrveg_s(i,j)  - nlitrveg_s(i,j)*abs(nstemmass_s(i,j)/temp)
          nstemmass_s(i,j)= 0.0
          temp = 0.0
-         nstemmass_ns(i,j)= nstemmass_ns_in(i,j)- real(use_spinfast)*nlitrveg_s(i,j) &
+         nstemmass_ns(i,j)= nstemmass_ns_in(i,j)- nlitrveg_s(i,j) &
                                            *(nstemmass_ns_in(i,j)/nstemmass_in(i,j))
          nstemmass(i,j)   = nstemmass_ns(i,j)+ nstemmass_s(i,j)
       endif
@@ -401,8 +392,8 @@ do 140 j= 1, icc
       !--- 4) nrootmass
 
       if (nrootmass(i,j).ne.0.0) then
-          nrootmass_ns(i,j)= nrootmass_ns(i,j)- real(use_spinfast)*nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
-          nrootmass_s(i,j) = nrootmass_s(i,j) - real(use_spinfast)*nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
+          nrootmass_ns(i,j)= nrootmass_ns(i,j)- nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
+          nrootmass_s(i,j) = nrootmass_s(i,j) - nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
       endif
 
       nrootmass(i,j)= nrootmass_ns(i,j) + nrootmass_s(i,j)
@@ -414,11 +405,11 @@ do 140 j= 1, icc
          ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nrootmass_ns(i,j)'
 
-         temp = real(use_spinfast)*(nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j)))
+         temp = nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
          nlitrveg_r(i,j)   = nlitrveg_r(i,j)  - nlitrveg_r(i,j)*abs(nrootmass_ns(i,j)/temp)
          nrootmass_ns(i,j) = 0.0
          temp = 0.0
-         nrootmass_s(i,j)  = nrootmass_s(i,j) - real(use_spinfast)*nlitrveg_r(i,j) &
+         nrootmass_s(i,j)  = nrootmass_s(i,j) - nlitrveg_r(i,j) &
                                                 *(nrootmass_s(i,j)/nrootmass(i,j))
          nrootmass(i,j)    = nrootmass_ns(i,j)+ nrootmass_s(i,j)
       endif
@@ -430,11 +421,11 @@ do 140 j= 1, icc
          ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
          write(*,*)'adjusting outfluxes to prevent -ve nrootmass_s(i,j)'
 
-         temp = real(use_spinfast)*(nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j)))
+         temp = nlitrveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
          nlitrveg_r(i,j) = nlitrveg_r(i,j)  - nlitrveg_r(i,j)*abs(nrootmass_s(i,j)/temp)
          nrootmass_s(i,j)= 0.0
          temp = 0.0
-         nrootmass_ns(i,j)= nrootmass_ns(i,j)- real(use_spinfast)*nlitrveg_r(i,j) &
+         nrootmass_ns(i,j)= nrootmass_ns(i,j)- nlitrveg_r(i,j) &
                                               *(nrootmass_ns(i,j)/nrootmass(i,j))
          nrootmass(i,j)   = nrootmass_ns(i,j)+ nrootmass_s(i,j)
       endif
@@ -449,7 +440,7 @@ do 140 j= 1, icc
 
       !--- 5) nlitrmass
 
-      nlitrmass(i,j)= nlitrmass(i,j) + real(use_spinfast)*( nlitrveg_l(i,j) + nlitrveg_s(i,j) + nlitrveg_r(i,j) )
+      nlitrmass(i,j)= nlitrmass(i,j) + nlitrveg_l(i,j) + nlitrveg_s(i,j) + nlitrveg_r(i,j)
 
       if (nlitrmass(i,j) .lt. 0.0) then
          write(*,*)'nlitrmass lt zero in nlitter.f90 at i=',i,' for pft=',j

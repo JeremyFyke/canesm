@@ -121,7 +121,7 @@ real,intent(out),dimension(ilg,icc)   :: nntchveg_s        !<N net change in nst
 real,intent(out),dimension(ilg,icc)   :: nntchveg_r        !<N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 
 !----- local variables
-integer :: i, j, use_spinfast
+integer :: i, j
 character(8) :: pftkind
 real :: temp, diff
 real :: gleafltr_fr                          !<fraction of gleafmas C falling as litter
@@ -167,7 +167,6 @@ real,dimension(ilg,icc) :: temp_s            !<temporary variable to store N net
 diff = 0.0
 temp = 0.0
 gleafltr_fr  = 0.0
-use_spinfast = 1
 ngleafmas_resorped= 0.0
 ns2t_nleaf_ratio  = 0.0
 ns2t_nstem_ratio  = 0.0
@@ -206,13 +205,6 @@ do 100 i = il1, il2
       nre_allocveg_sr2l(i,j)= 0.0
       nre_allocveg_s2l(i,j) = 0.0
       nre_allocveg_r2l(i,j) = 0.0
-
-      !---- Crops get harvested and spinfast>1 does not work for them.
-      if (pftkind == 'CropC3 ' .or. pftkind == 'CropC4 ') then
-         use_spinfast = 1
-      else
-         use_spinfast = spinfast
-      endif
 
 110 continue
 100 continue
@@ -398,7 +390,7 @@ do 140 j= 1,icc
         if (nrootmass(i,j).gt.0.0 .and. (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ')) then
           nrootns2t= nrootmass_ns(i,j)/nrootmass(i,j)
           if (nrootns2t .ne. 1.0) then ! if it's not all non-structural
-           if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. real(spinfast)*nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
+           if(nrootns2t .gt. min_ns2t_r(sort(j)) .and. nre_allocveg_sr2l(i,j).lt.nrootmass_ns(i,j)) then
               nre_allocveg_s2l(i,j) = 0.0
               nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
            else
@@ -564,16 +556,16 @@ do 220 j= 1, icc
 
      !A) preventing -ve nstemmass_ns(i,j) resulting from -ve nntchveg_s(i,j) & zero nstemns2sveg(i,j)
      if (nntchveg_s(i,j).lt.0.0 .and. nstemns2sveg(i,j).eq.0.0 .and. nstemmass(i,j).gt.0.0 .and. &
-        (nstemmass_ns(i,j)+real(use_spinfast)*nntchveg_s(i,j)).lt.0.0)  then
+        (nstemmass_ns(i,j)+nntchveg_s(i,j)).lt.0.0)  then
 
-        if ( (nstemmass_ns(i,j)+real(use_spinfast)*nntchveg_s(i,j)*nstemmass_ns(i,j)/nstemmass(i,j)) .ge. 0.0 .and. &
-             (nstemmass_s(i,j) +real(use_spinfast)*nntchveg_s(i,j)*nstemmass_s(i,j)/nstemmass(i,j))  .ge. 0.0 ) then
+        if ( (nstemmass_ns(i,j)+nntchveg_s(i,j)*nstemmass_ns(i,j)/nstemmass(i,j)) .ge. 0.0 .and. &
+             (nstemmass_s(i,j) +nntchveg_s(i,j)*nstemmass_s(i,j)/nstemmass(i,j))  .ge. 0.0 ) then
 
             temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
             temp_s(i,j)  = nntchveg_s(i,j)*(nstemmass_s(i,j)/nstemmass(i,j))
 
         else
-            nre_allocveg_s2l(i,j) = nstemmass(i,j)/real(use_spinfast)
+            nre_allocveg_s2l(i,j) = nstemmass(i,j)
             nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
             nntchveg_s(i,j)   = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) + ncrespveg_s(i,j)
             temp_ns(i,j) = nntchveg_s(i,j)*(nstemmass_ns(i,j)/nstemmass(i,j))
@@ -596,22 +588,21 @@ do 220 j= 1, icc
 
      endif
 
-     nstemmass_ns(i,j)= nstemmass_ns(i,j) + real(use_spinfast)*(-nstemns2sveg(i,j) + temp_ns(i,j))
-     nstemmass_s(i,j) = nstemmass_s(i,j)  + real(use_spinfast)*( nstemns2sveg(i,j) + temp_s(i,j))
+     nstemmass_ns(i,j)= nstemmass_ns(i,j) - nstemns2sveg(i,j) + temp_ns(i,j)
+     nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + temp_s(i,j)
      nstemmass(i,j)   = nstemmass_ns(i,j) + nstemmass_s(i,j)
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
-     if (use_spinfast.gt.1) then
-        if ( nstemmass_ns(i,j).lt.0.0 .and. abs(nstemmass_ns(i,j)).lt.1.E-10) then
-           nstemmass_ns(i,j)= 0.0
-           nstemmass(i,j)   = nstemmass_s(i,j)
-        endif
-        if ( nstemmass_s(i,j).lt.0.0 .and. abs(nstemmass_s(i,j)).lt.1.E-10) then
-           nstemmass_s(i,j)= 0.0
-           nstemmass(i,j)   = nstemmass_ns(i,j)
-        endif
-     endif
+
+    if ( nstemmass_ns(i,j).lt.0.0 .and. abs(nstemmass_ns(i,j)).lt.1.E-10) then
+       nstemmass_ns(i,j)= 0.0
+       nstemmass(i,j)   = nstemmass_s(i,j)
+    endif
+    if ( nstemmass_s(i,j).lt.0.0 .and. abs(nstemmass_s(i,j)).lt.1.E-10) then
+       nstemmass_s(i,j) = 0.0
+       nstemmass(i,j)   = nstemmass_ns(i,j)
+    endif
 
      !adjusting outfluxes to prevent -ve nstemmass_ns(i,j)
      if (nstemmass_ns(i,j).lt.0.0 .or. nstemmass_s(i,j).lt.0.0 .or. nstemmass(i,j).lt.0.0) then
@@ -654,14 +645,14 @@ do 240 j= 1, icc
 
      !A) preventing -ve nrootmass_ns(i,j) resulting from -ve nntchveg_r(i,j) & zero nrootns2sveg(i,j)
      if (nntchveg_r(i,j).lt.0.0 .and. nrootns2sveg(i,j).eq.0.0 .and. nrootmass(i,j).gt.0.0 .and. &
-        (nrootmass_ns(i,j)+real(use_spinfast)*nntchveg_r(i,j)).lt.0.0)  then
+        (nrootmass_ns(i,j)+nntchveg_r(i,j)).lt.0.0)  then
 
-        if ( (nrootmass_ns(i,j)+real(use_spinfast)*nntchveg_r(i,j)*nrootmass_ns(i,j)/nrootmass(i,j)) .ge. 0.0 .and. &
-             (nrootmass_s(i,j) +real(use_spinfast)*nntchveg_r(i,j)*nrootmass_s(i,j)/nrootmass(i,j))  .ge. 0.0 ) then
+        if ( (nrootmass_ns(i,j)+nntchveg_r(i,j)*nrootmass_ns(i,j)/nrootmass(i,j)) .ge. 0.0 .and. &
+             (nrootmass_s(i,j) +nntchveg_r(i,j)*nrootmass_s(i,j)/nrootmass(i,j))  .ge. 0.0 ) then
             temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
             temp_s(i,j)  = nntchveg_r(i,j)*(nrootmass_s(i,j)/nrootmass(i,j))
         else
-            nre_allocveg_r2l(i,j) = nrootmass(i,j)/real(use_spinfast)
+            nre_allocveg_r2l(i,j) = nrootmass(i,j)
             nre_allocveg_sr2l(i,j)= nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
             nntchveg_r(i,j)   = nallocveg_r(i,j)  - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) + ncrespveg_r(i,j)
             temp_ns(i,j) = nntchveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
@@ -684,22 +675,20 @@ do 240 j= 1, icc
 
      endif
 
-     nrootmass_ns(i,j)= nrootmass_ns(i,j) + real(use_spinfast)*(-nrootns2sveg(i,j) + temp_ns(i,j))
-     nrootmass_s(i,j) = nrootmass_s(i,j)  + real(use_spinfast)*( nrootns2sveg(i,j) + temp_s(i,j))
+     nrootmass_ns(i,j)= nrootmass_ns(i,j) - nrootns2sveg(i,j) + temp_ns(i,j)
+     nrootmass_s(i,j) = nrootmass_s(i,j)  + nrootns2sveg(i,j) + temp_s(i,j)
      nrootmass(i,j)   = nrootmass_ns(i,j) + nrootmass_s(i,j)
      temp_ns(i,j) = 0.0
      temp_s(i,j)  = 0.0
 
-     if (use_spinfast.gt.1) then
-        if ( nrootmass_ns(i,j).lt.0.0 .and. abs(nrootmass_ns(i,j)).lt.1.E-10) then
-           nrootmass_ns(i,j)= 0.0
-           nrootmass(i,j)   = nrootmass_s(i,j)
-        endif
-        if ( nrootmass_s(i,j).lt.0.0 .and. abs(nrootmass_s(i,j)).lt.1.E-10) then
-           nrootmass_s(i,j)= 0.0
-           nrootmass(i,j)  = nrootmass_ns(i,j)
-        endif
-     endif
+    if ( nrootmass_ns(i,j).lt.0.0 .and. abs(nrootmass_ns(i,j)).lt.1.E-10) then
+       nrootmass_ns(i,j)= 0.0
+       nrootmass(i,j)   = nrootmass_s(i,j)
+    endif
+    if ( nrootmass_s(i,j).lt.0.0 .and. abs(nrootmass_s(i,j)).lt.1.E-10) then
+       nrootmass_s(i,j)= 0.0
+       nrootmass(i,j)  = nrootmass_ns(i,j)
+    endif
 
      !adjusting outfluxes to prevent -ve nrootmass_ns(i,j)
      if (nrootmass_ns(i,j).lt.0.0 .or. nrootmass_s(i,j).lt.0.0 .or. nrootmass(i,j).lt.0.0) then
