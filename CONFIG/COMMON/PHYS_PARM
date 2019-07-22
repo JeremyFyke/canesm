@@ -34,6 +34,9 @@
       tauh_es=24.               ! HUM  relaxation time scale in hours
       tauh_ps=24.               ! PS   relaxation time scale in hours
 
+      tauh_tg1=72.              ! TG1 relaxation time scale in hours
+      tauh_wg1=72.              ! WG1 relaxation time scale in hours
+
       ntrunc_p=21               ! truncation of VORT tendencies
       ntrunc_c=21               ! truncation of DIV  tendencies
       ntrunc_t=21               ! truncation of TEMP tendencies
@@ -75,6 +78,7 @@
 
       tauh_sst=72.              ! in hours - nudging time scale for SSTs
       tauh_edge=72.             ! in hours - nudging time scale for sea-ice mass (SIC) near edge
+                                ! may use shorter time scale since it is better observed
       tauh_sic=168.             ! in hours - nudging time scale for sea-ice mass (SIC)
 
       rlx_sst=1.                ! convert delta sst to heat tendency
