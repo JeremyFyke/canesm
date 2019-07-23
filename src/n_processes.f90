@@ -31,7 +31,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        gl2bl_grass_nflux, c2n_l, c2nveg_l, c2n_s, c2nveg_s, c2n_r, c2nveg_r, c2n_wp, c2nveg_wp,       &
                        c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg, nmineral_litr,            &
                        nmineralveg_litr, nmineral_humus, nmineralveg_humus, nimmobil_nh4, nimmobilveg_nh4,            &
-                       nimmobil_no3, nimmobilveg_no3, nvgbiomas_veg, nvgbiomas)
+                       nimmobil_no3, nimmobilveg_no3, nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetland)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
@@ -220,6 +220,9 @@ real,intent(out), dimension(ilg)         :: nimmobil_nh4           !<grid avg. N
 real,intent(out), dimension(ilg)         :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg,icc)     :: nvgbiomas_veg          !<vegetation N biomass for individual PFTs (\f$g N/m^2\f$)
 real,intent(inout), dimension(ilg)       :: nvgbiomas              !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
+real,intent(out), dimension(ilg,iccp1)   :: fNnetlandveg           !<net terrestrial N flux (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg)         :: fNnetland              !<grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
+
 
 !----- variables updated
 
@@ -399,6 +402,7 @@ do 80 i= il1, il2
    nimmobil_nh4(i)  = 0.0
    nimmobil_no3(i)  = 0.0
    nvgbiomas(i)     = 0.0
+   fNnetland(i)     = 0.0
 
    do 90 j= 1, iccp1
       appl_fert(i,j)   = 0.0
@@ -406,6 +410,7 @@ do 80 i= il1, il2
       ndep_no3(i,j)    = 0.0
       nh4_mass_in(i,j) = 0.0
       no3_mass_in(i,j) = 0.0
+      fNnetlandveg(i,j)= 0.0
       c2nveg_litr(i,j) = initial_c2n
       c2nveg_humus(i,j)= initial_c2n
       no_nitdenitveg(i,j)  = 0.0
@@ -675,15 +680,24 @@ do 140 j = 1, iccp1
      nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
 
 
-!--- Nitrogen vegetation biomass for each pft
+!--- Nitrogen vegetation biomass & net terrestrial nitrogen flux
 
-do 160 j = 1, icc
+do 160 j = 1, iccp1
    do 170 i = il1, il2
 
-      nvgbiomas_veg(i,j) = ngleafmas(i,j) + nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j)
+      if (j.le.icc) then
+          nvgbiomas_veg(i,j) =  ngleafmas(i,j) + nbleafmas(i,j) &
+                              + nstemmass(i,j) + nrootmass(i,j)
+      endif
+
+      fNnetlandveg(i,j)=  bnfveg(i,j)     + appl_fert(i,j)   + (0.5*ndeposit(i)/365.) &
+                        - nvolveg(i,j)    - nleachveg(i,j)   - no_nitveg(i,j)         &
+                        - n2o_nitveg(i,j) - no_denitveg(i,j) - n2o_denitveg(i,j)      &
+                        - n2_denitveg(i,j)
 
 170  continue
 160  continue
+
 
 !--- calculate grid-averaged values
 
@@ -743,10 +757,11 @@ do 180 i = il1, il2
           nalloc_r(i)         = nalloc_r(i)      + nallocveg_r(i,j)   *fcancmx(i,j)
           nleach(i)           = nleach(i)        + nleachveg(i,j)     *fcancmx(i,j)
           nhumtrs(i)          = nhumtrs(i)       + nhumtrsveg(i,j)    *fcancmx(i,j)
-          nmineral_litr(i)    = nmineral_litr(i) + nmineralveg_litr(i,j)*fcancmx(i,j)
+          nmineral_litr(i)    = nmineral_litr(i) + nmineralveg_litr(i,j) *fcancmx(i,j)
           nmineral_humus(i)   = nmineral_humus(i)+ nmineralveg_humus(i,j)*fcancmx(i,j)
           nimmobil_nh4(i)     = nimmobil_nh4(i)  + nimmobilveg_nh4(i,j)*fcancmx(i,j)
           nimmobil_no3(i)     = nimmobil_no3(i)  + nimmobilveg_no3(i,j)*fcancmx(i,j)
+          fNnetland(i)        = fNnetland(i)     + fNnetlandveg(i,j)*fcancmx(i,j)
           barefrac(i)         = barefrac(i)      - fcancmx(i,j)
 
 190    continue
@@ -767,10 +782,11 @@ do 180 i = il1, il2
        no_denit(i)      = no_denit(i)      + no_denitveg(i,iccp1) *barefrac(i)
        n2o_denit(i)     = n2o_denit(i)     + n2o_denitveg(i,iccp1)*barefrac(i)
        n2_denit(i)      = n2_denit(i)      + n2_denitveg(i,iccp1) *barefrac(i)
-       nmineral_litr(i) = nmineral_litr(i) + nmineralveg_litr(i,iccp1)*barefrac(i)
+       nmineral_litr(i) = nmineral_litr(i) + nmineralveg_litr(i,iccp1) *barefrac(i)
        nmineral_humus(i)= nmineral_humus(i)+ nmineralveg_humus(i,iccp1)*barefrac(i)
-       nimmobil_nh4(i)  = nimmobil_nh4(i)  + nimmobilveg_nh4(i,iccp1) *barefrac(i)
-       nimmobil_no3(i)  = nimmobil_no3(i)  + nimmobilveg_no3(i,iccp1) *barefrac(i)
+       nimmobil_nh4(i)  = nimmobil_nh4(i)  + nimmobilveg_nh4(i,iccp1)  *barefrac(i)
+       nimmobil_no3(i)  = nimmobil_no3(i)  + nimmobilveg_no3(i,iccp1)  *barefrac(i)
+       fNnetland(i)     = fNnetland(i)     + fNnetlandveg(i,iccp1)*barefrac(i)
        no_nitdenit(i)   = no_nit(i)        + no_denit(i)
        n2o_nitdenit(i)  = n2o_nit(i)       + n2o_denit(i)
 
@@ -863,6 +879,12 @@ do 200 i = il1, il2
      c2n_humus(i)= c2n_humus(i)+ c2nveg_humus(i,iccp1)*barefrac(i)
 
 200 continue
+
+
+
+
+
+
 
 !< At this stage we have all required N fluxes and updated sizes of all pools. Now we call the balnit subroutine to make sure
 !< that N in leaves, stem, root, litter, soil organic nitrogen, ammonium, and nitrate pools balances within a certain tolerance.

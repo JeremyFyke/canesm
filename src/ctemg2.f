@@ -90,6 +90,7 @@
      +      nmineral_humusgat, nmineralveg_humusgat,
      +      nimmobil_nh4gat, nimmobilveg_nh4gat,
      +      nimmobil_no3gat, nimmobilveg_no3gat,
+     +      fNnetlandgat, fNnetlandveggat,
 c
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,    fcancmxrow,  rmatcrow,    zolncrow,     paicrow,
@@ -175,7 +176,8 @@ c
      +      nmineral_litrrow, nmineralveg_litrrow,
      +      nmineral_humusrow, nmineralveg_humusrow,
      +      nimmobil_nh4row, nimmobilveg_nh4row,
-     +      nimmobil_no3row, nimmobilveg_no3row)
+     +      nimmobil_no3row, nimmobilveg_no3row,
+     +      fNnetlandrow, fNnetlandvegrow)
 
 
 c     Jan 14 2019    Bring in N cycle vars
@@ -497,6 +499,7 @@ c--- Nitrogen related variables
      +     nmineral_humusgat(ilg), nmineralveg_humusgat(ilg,iccp1),
      +     nimmobil_nh4gat(ilg), nimmobilveg_nh4gat(ilg,iccp1),
      +     nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1),
+     +     fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1),
      +     bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      +     bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      +     soilPHrow(nlat,nmos), nfertilrow(nlat,nmos),
@@ -559,7 +562,9 @@ c--- Nitrogen related variables
      +     nimmobil_nh4row(nlat,nmos),
      +     nimmobilveg_nh4row(nlat,nmos,iccp1),
      +     nimmobil_no3row(nlat,nmos),
-     +     nimmobilveg_no3row(nlat,nmos,iccp1)
+     +     nimmobilveg_no3row(nlat,nmos,iccp1),
+     +     fNnetlandrow(nlat,nmos),
+     +     fNnetlandvegrow(nlat,nmos,iccp1)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -645,6 +650,7 @@ c----------------------------------------------------------------------
           nmineral_humusgat(k)= nmineral_humusrow(ilmos(k),jlmos(k))
           nimmobil_nh4gat(k)  = nimmobil_nh4row(ilmos(k),jlmos(k))
           nimmobil_no3gat(k)  = nimmobil_no3row(ilmos(k),jlmos(k))
+          fNnetlandgat(k)     = fNnetlandrow(ilmos(k),jlmos(k))
           nvgbiomasgat(k)     = nvgbiomasrow(ilmos(k),jlmos(k))
 
           do n = 1,8
@@ -850,10 +856,12 @@ c
      1                         nmineralveg_litrrow(ilmos(k),jlmos(k),l)
           nmineralveg_humusgat(k,l)=
      1                         nmineralveg_humusrow(ilmos(k),jlmos(k),l)
-          nimmobilveg_nh4gat(k,l) =
+          nimmobilveg_nh4gat(k,l)  =
      1                         nimmobilveg_nh4row(ilmos(k),jlmos(k),l)
-          nimmobilveg_no3gat(k,l) =
+          nimmobilveg_no3gat(k,l)  =
      1                         nimmobilveg_no3row(ilmos(k),jlmos(k),l)
+          fNnetlandveggat(k,l)     =
+     1                         fNnetlandvegrow(ilmos(k),jlmos(k),l)
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)

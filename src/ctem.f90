@@ -112,7 +112,7 @@
      &                    nhumtrs,           nhumtrsveg,        nmineral_litr,   &
      &                    nmineralveg_litr,  nmineral_humus,    nmineralveg_humus,&
      &                    nimmobil_nh4,      nimmobilveg_nh4,   nimmobil_no3,    &
-     &                    nimmobilveg_no3)
+     &                    nimmobilveg_no3,   fNnetland,         fNnetlandveg)
 
 !------------------------------------------------------------------------
 !            Canadian Terrestrial Ecosystem Model (CTEM)
@@ -565,6 +565,8 @@ real,dimension(ilg), intent(out)        :: nimmobil_nh4           !<grid avg. N 
 real,dimension(ilg), intent(out)        :: nimmobil_no3           !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)    :: nvgbiomas_veg          !<vegetation N biomass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg), intent(inout)      :: nvgbiomas              !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1), intent(out)  :: fNnetlandveg           !<net terrestrial N flux (\f$g N/m^2 day\f$)
+real,dimension(ilg), intent(out)        :: fNnetland              !<grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
 
 !--------------- Local variables:
 integer i
@@ -2336,7 +2338,8 @@ if (Ncycle_on) then
                     c2n_litr,              c2nveg_litr,           c2n_humus,             c2nveg_humus,         &
                     nhumtrs,               nhumtrsveg,            nmineral_litr,         nmineralveg_litr,     &
                     nmineral_humus,        nmineralveg_humus,     nimmobil_nh4,          nimmobilveg_nh4,      &
-                    nimmobil_no3,          nimmobilveg_no3,       nvgbiomas_veg,         nvgbiomas)
+                    nimmobil_no3,          nimmobilveg_no3,       nvgbiomas_veg,         nvgbiomas,            &
+                    fNnetlandveg,          fNnetlandveg)
 
 endif
 

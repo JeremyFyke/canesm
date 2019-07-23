@@ -2084,6 +2084,8 @@ contains
         real, pointer, dimension(:,:)   :: nimmobil_nh4row
         real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
         real, pointer, dimension(:,:)   :: nimmobil_no3row
+        real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+        real, pointer, dimension(:,:)   :: fNnetlandrow
 
         ! local vars
         real, allocatable, dimension(:) :: gpp_g      !<
@@ -2217,6 +2219,7 @@ contains
         real, allocatable, dimension(:)   :: nmineral_humus_g!<
         real, allocatable, dimension(:)   :: nimmobil_nh4_g  !<
         real, allocatable, dimension(:)   :: nimmobil_no3_g  !<
+        real, allocatable, dimension(:)   :: fNnetland_g     !<
 
         real, allocatable, dimension(:,:) :: leaflitr_t !<
         real, allocatable, dimension(:,:) :: tltrleaf_t !<
@@ -2318,6 +2321,7 @@ contains
         real, allocatable, dimension(:,:) :: nmineral_humus_t !<
         real, allocatable, dimension(:,:) :: nimmobil_nh4_t   !<
         real, allocatable, dimension(:,:) :: nimmobil_no3_t   !<
+        real, allocatable, dimension(:,:) :: fNnetland_t      !<
 
         integer :: i,m,j,nt,k
         real :: barefrac
@@ -2540,6 +2544,8 @@ contains
         nimmobil_nh4row      => vrot%nimmobil_nh4
         nimmobilveg_no3row   => vrot%nimmobilveg_no3
         nimmobil_no3row      => vrot%nimmobil_no3
+        fNnetlandvegrow      => vrot%fNnetlandveg
+        fNnetlandrow         => vrot%fNnetland
         nvgbiomasrow         => vrot%nvgbiomas
 
         ! Allocate the grid average and tile average structures
@@ -2573,7 +2579,8 @@ contains
                  nleafns2s_g(nltest), nstemns2s_g(nltest), nrootns2s_g(nltest), nlitr_l_g(nltest), nlitr_s_g(nltest), &
                  nlitr_r_g(nltest), gl2bl_grass_nflux_g(nltest), c2n_l_g(nltest), c2n_s_g(nltest), c2n_r_g(nltest),   &
                  c2n_wp_g(nltest), c2n_litr_g(nltest), c2n_humus_g(nltest), nhumtrs_g(nltest),nmineral_litr_g(nltest),&
-                 nmineral_humus_g(nltest),nimmobil_nh4_g(nltest),nimmobil_no3_g(nltest), nvgbiomas_g(nltest))
+                 nmineral_humus_g(nltest),nimmobil_nh4_g(nltest),nimmobil_no3_g(nltest), nvgbiomas_g(nltest),         &
+                 fNnetland_g(nltest))
 
         allocate(leaflitr_t (nltest,nmtest),tltrleaf_t(nltest,nmtest),tltrstem_t(nltest,nmtest),tltrroot_t(nltest,nmtest),        &
                  ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t(nltest,nmtest),        &
@@ -2600,7 +2607,7 @@ contains
                  nleafns2s_t(nltest,nmtest), nstemns2s_t(nltest,nmtest), nrootns2s_t(nltest,nmtest), nlitr_l_t(nltest,nmtest),    &
                  nlitr_s_t(nltest,nmtest), nlitr_r_t(nltest,nmtest), gl2bl_grass_nflux_t(nltest,nmtest), c2n_l_t(nltest,nmtest),  &
                  c2n_s_t(nltest,nmtest), c2n_r_t(nltest,nmtest), c2n_wp_t(nltest,nmtest), c2n_litr_t(nltest,nmtest),              &
-                 c2n_humus_t(nltest,nmtest), nhumtrs_t(nltest,nmtest),nmineral_litr_t(nltest,nmtest),                             &
+                 c2n_humus_t(nltest,nmtest), nhumtrs_t(nltest,nmtest),nmineral_litr_t(nltest,nmtest), fNnetland_t(nltest,nmtest), &
                  nmineral_humus_t(nltest,nmtest),nimmobil_nh4_t(nltest,nmtest),nimmobil_no3_t(nltest,nmtest))
 
 
@@ -2653,8 +2660,9 @@ contains
             nlitr_r_g(:)     = 0.0 ; gl2bl_grass_nflux_g(:) = 0.0
             c2n_l_g(:)       = 0.0 ; c2n_s_g(:)        = 0.0 ; c2n_r_g(:)        = 0.0
             c2n_wp_g(:)      = 0.0 ; c2n_litr_g(:)     = 0.0 ; c2n_humus_g(:)    = 0.0
-            nhumtrs_g(:)     = 0.0 ; nmineral_litr_g(:)= 0.0 ; nmineral_humus_g(:)= 0.0
-            nimmobil_nh4_g(:)= 0.0 ; nimmobil_no3_g(:) = 0.0 ; nvgbiomas_g(:)     = 0.0
+            nhumtrs_g(:)     = 0.0 ; nmineral_litr_g(:)= 0.0 ; nmineral_humus_g(:)=0.0
+            nimmobil_nh4_g(:)= 0.0 ; nimmobil_no3_g(:) = 0.0 ; nvgbiomas_g(:)    = 0.0
+            fNnetland_g(:)   = 0.0
 
 
         !>Then some unit conversions:
@@ -2837,6 +2845,7 @@ contains
                   nmineral_humus_t(i,m)=nmineral_humusrow(i,m)
                   nimmobil_nh4_t(i,m) = nimmobil_nh4row(i,m)
                   nimmobil_no3_t(i,m) = nimmobil_no3row(i,m)
+                  fNnetland_t(i,m)    = fNnetlandrow(i,m)
                 endif !for Ncycle_on
 
                 !>Do the bare ground also:
@@ -2868,10 +2877,11 @@ contains
                      c2n_humus_t(i,m) = c2n_humus_t(i,m)   + c2nveg_humusrow(i,m,iccp1)   *barefrac
                   endif
                   nhumtrs_t(i,m)      = nhumtrs_t(i,m)     + nhumtrsvegrow(i,m,iccp1)     *barefrac
-                  nmineral_litr_t(i,m)= nmineral_litr_t(i,m)+ nmineralveg_litrrow(i,m,iccp1) *barefrac
+                  nmineral_litr_t(i,m)= nmineral_litr_t(i,m)+ nmineralveg_litrrow(i,m,iccp1)   *barefrac
                   nmineral_humus_t(i,m)= nmineral_humus_t(i,m)+ nmineralveg_humusrow(i,m,iccp1)*barefrac
-                  nimmobil_nh4_t(i,m) = nimmobil_nh4_t(i,m)+ nimmobilveg_nh4row(i,m,iccp1)  *barefrac
-                  nimmobil_no3_t(i,m) = nimmobil_no3_t(i,m)+ nimmobilveg_no3row(i,m,iccp1)  *barefrac
+                  nimmobil_nh4_t(i,m) = nimmobil_nh4_t(i,m)+ nimmobilveg_nh4row(i,m,iccp1)*barefrac
+                  nimmobil_no3_t(i,m) = nimmobil_no3_t(i,m)+ nimmobilveg_no3row(i,m,iccp1)*barefrac
+                  fNnetland_t(i,m)    = fNnetland_t(i,m)   + fNnetlandvegrow(i,m,iccp1)   *barefrac
                 endif !for Ncycle_on
 
                 !>Calculation of grid averaged variables
@@ -2995,12 +3005,12 @@ contains
                     nlitr_r_g(i)      = nlitr_r_g(i)      + nlitr_r_t(i,m)     *FAREROT(i,m)
                     gl2bl_grass_nflux_g(i)= gl2bl_grass_nflux_g(i)+ &
                                             gl2bl_grass_nflux_t(i,m) *FAREROT(i,m)
-                    nhumtrs_g(i)       = nhumtrs_g(i)       + nhumtrs_t(i,m)       *FAREROT(i,m)
-                    nmineral_litr_g(i) = nmineral_litr_g(i) + nmineral_litr_t(i,m) *FAREROT(i,m)
+                    nhumtrs_g(i)       = nhumtrs_g(i)       + nhumtrs_t(i,m)      *FAREROT(i,m)
+                    nmineral_litr_g(i) = nmineral_litr_g(i) + nmineral_litr_t(i,m)*FAREROT(i,m)
                     nmineral_humus_g(i)= nmineral_humus_g(i)+ nmineral_humus_t(i,m)*FAREROT(i,m)
-                    nimmobil_nh4_g(i)  = nimmobil_nh4_g(i)  + nimmobil_nh4_t(i,m)  *FAREROT(i,m)
-                    nimmobil_no3_g(i)  = nimmobil_no3_g(i)  + nimmobil_no3_t(i,m)  *FAREROT(i,m)
-
+                    nimmobil_nh4_g(i)  = nimmobil_nh4_g(i)  + nimmobil_nh4_t(i,m) *FAREROT(i,m)
+                    nimmobil_no3_g(i)  = nimmobil_no3_g(i)  + nimmobil_no3_t(i,m) *FAREROT(i,m)
+                    fNnetland_g(i)     = fNnetland_g(i)     + fNnetland_t(i,m)    *FAREROT(i,m)
                 endif !for Ncycle_on
 
                 do k=1,ignd
@@ -3108,6 +3118,7 @@ contains
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_d_g' ,timeStamp,'nmineral_humus', [nmineral_humus_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_d_g' ,timeStamp,'nimmobil_nh4', [nimmobil_nh4_g(i)])
            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_d_g' ,timeStamp,'nimmobil_no3', [nimmobil_no3_g(i)])
+           call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_d_g' ,timeStamp,'fNnetland', [fNnetland_g(i)])
         endif
 
         if (doperpftoutput) then
@@ -3191,6 +3202,7 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_d' ,timeStamp,'nmineral_humus', [nmineralveg_humusrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_d' ,timeStamp,'nimmobil_nh4', [nimmobilveg_nh4row(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_d' ,timeStamp,'nimmobil_no3', [nimmobilveg_no3row(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_d' ,timeStamp,'fNnetland', [fNnetlandvegrow(i,m,:)])
                 endif
             endif
 !           enddo
@@ -3276,6 +3288,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_d_t' ,timeStamp,'nmineral_humus', [nmineral_humus_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_d_t' ,timeStamp,'nimmobil_nh4', [nimmobil_nh4_t(i,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_d_t' ,timeStamp,'nimmobil_no3', [nimmobil_no3_t(i,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_d_t' ,timeStamp,'fNnetland', [fNnetland_t(i,:)])
                 endif
             endif
         end if
@@ -3297,7 +3310,7 @@ contains
                    soilnmas_g, ndemand_wp_g, nuptake_p_nh4_g, nuptake_p_no3_g, nuptake_a_actl_nh4_g, nuptake_a_actl_no3_g,&
                    nalloc_l_g, nalloc_s_g, nalloc_r_g, nresorped_s_g, nresorped_r_g, nre_alloc_s2l_g, nre_alloc_r2l_g,    &
                    nlitr_l_g, nlitr_s_g, nlitr_r_g, gl2bl_grass_nflux_g, c2n_l_g, c2n_s_g, c2n_r_g, c2n_wp_g, c2n_litr_g, &
-                   c2n_humus_g, nhumtrs_g, nmineral_litr_g, nmineral_humus_g, nimmobil_nh4_g, nimmobil_no3_g)
+                   c2n_humus_g, nhumtrs_g, nmineral_litr_g, nmineral_humus_g, nimmobil_nh4_g, nimmobil_no3_g, fNnetland_g)
 
         deallocate(leaflitr_t ,tltrleaf_t ,tltrstem_t ,tltrroot_t ,ailcg_t   ,ailcb_t   ,rmatctem_t ,veghght_t ,   &
                    rootdpth_t ,roottemp_t ,slai_t     ,afrroot_t  ,afrleaf_t ,afrstem_t ,laimaxg_t  ,stemmass_t ,  &
@@ -3312,7 +3325,7 @@ contains
                    nuptake_p_no3_t, nuptake_a_actl_nh4_t, nuptake_a_actl_no3_t, nalloc_l_t, nalloc_s_t, nalloc_r_t,&
                    nresorped_s_t, nresorped_r_t, nre_alloc_s2l_t, nre_alloc_r2l_t, nlitr_l_t, nlitr_s_t, nlitr_r_t,&
                    gl2bl_grass_nflux_t, c2n_l_t, c2n_s_t, c2n_r_t, c2n_wp_t, c2n_litr_t, c2n_humus_t, nhumtrs_t,   &
-                   nmineral_litr_t, nmineral_humus_t, nimmobil_nh4_t, nimmobil_no3_t, nvgbiomas_t)
+                   nmineral_litr_t, nmineral_humus_t, nimmobil_nh4_t, nimmobil_no3_t, nvgbiomas_t, fNnetland_t)
 
     end subroutine ctem_daily_aw
     !>@}
@@ -3469,6 +3482,7 @@ contains
         real, pointer, dimension(:,:,:) :: nmineral_humus_mo
         real, pointer, dimension(:,:,:) :: nimmobil_nh4_mo
         real, pointer, dimension(:,:,:) :: nimmobil_no3_mo
+        real, pointer, dimension(:,:,:) :: fNnetland_mo
 
         real, pointer, dimension(:,:) :: laimaxg_mo_t
         real, pointer, dimension(:,:) :: gleafmas_mo_t
@@ -3589,6 +3603,7 @@ contains
         real, pointer, dimension(:,:) :: nmineral_humus_mo_t
         real, pointer, dimension(:,:) :: nimmobil_nh4_mo_t
         real, pointer, dimension(:,:) :: nimmobil_no3_mo_t
+        real, pointer, dimension(:,:) :: fNnetland_mo_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -3750,6 +3765,8 @@ contains
         real, pointer, dimension(:,:)   :: nimmobil_nh4row
         real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
         real, pointer, dimension(:,:)   :: nimmobil_no3row
+        real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+        real, pointer, dimension(:,:)   :: fNnetlandrow
 
         real, pointer, dimension(:) :: laimaxg_mo_g
         real, pointer, dimension(:) :: gleafmas_mo_g
@@ -3869,6 +3886,7 @@ contains
         real, pointer, dimension(:) :: nimmobil_nh4_mo_g
         real, pointer, dimension(:) :: nimmobil_no3_mo_g
         real, pointer, dimension(:) :: nvgbiomas_mo_g
+        real, pointer, dimension(:) :: fNnetland_mo_g
 
         ! local
         integer :: i,m,j,nt
@@ -4003,6 +4021,7 @@ contains
         nimmobil_nh4_mo       => ctem_mo%nimmobil_nh4_mo
         nimmobil_no3_mo       => ctem_mo%nimmobil_no3_mo
         nvgbiomas_mo          => ctem_mo%nvgbiomas_mo
+        fNnetland_mo          => ctem_mo%fNnetland_mo
 
         laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
         gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
@@ -4122,6 +4141,7 @@ contains
         nmineral_humus_mo_t   =>ctem_tile_mo%nmineral_humus_mo_t
         nimmobil_nh4_mo_t     =>ctem_tile_mo%nimmobil_nh4_mo_t
         nimmobil_no3_mo_t     =>ctem_tile_mo%nimmobil_no3_mo_t
+        fNnetland_mo_t        =>ctem_tile_mo%fNnetland_mo_t
         nvgbiomas_mo_t        =>ctem_tile_mo%nvgbiomas_mo_t
 
         gppvegrow         => vrot%gppveg
@@ -4282,6 +4302,8 @@ contains
         nimmobilveg_nh4row       => vrot%nimmobilveg_nh4
         nimmobil_no3row          => vrot%nimmobil_no3
         nimmobilveg_no3row       => vrot%nimmobilveg_no3
+        fNnetlandrow             => vrot%fNnetland
+        fNnetlandvegrow          => vrot%fNnetlandveg
         nvgbiomas_vegrow         => vrot%nvgbiomas_veg
 
         laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
@@ -4401,6 +4423,7 @@ contains
         nmineral_humus_mo_g => ctem_grd_mo%nmineral_humus_mo_g
         nimmobil_nh4_mo_g   => ctem_grd_mo%nimmobil_nh4_mo_g
         nimmobil_no3_mo_g   => ctem_grd_mo%nimmobil_no3_mo_g
+        fNnetland_mo_g      => ctem_grd_mo%fNnetland_mo_g
         nvgbiomas_mo_g      =>ctem_grd_mo%nvgbiomas_mo_g
 
         !> ------------
@@ -4487,6 +4510,7 @@ contains
                   nmineral_humus_mo(i,m,j)= nmineral_humus_mo(i,m,j)+ nmineralveg_humusrow(i,m,j)
                   nimmobil_nh4_mo(i,m,j)  = nimmobil_nh4_mo(i,m,j)  + nimmobilveg_nh4row(i,m,j)
                   nimmobil_no3_mo(i,m,j)  = nimmobil_no3_mo(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                  fNnetland_mo(i,m,j)     = fNnetland_mo(i,m,j)     + fNnetlandvegrow(i,m,j)
                 endif
             end do !j
 
@@ -4511,13 +4535,14 @@ contains
               appl_fert_mo(i,m,iccp1)   = appl_fert_mo(i,m,iccp1)   + appl_fertrow(i,m,iccp1)
               ndep_nh4_mo(i,m,iccp1)    = ndep_nh4_mo(i,m,iccp1)    + ndep_nh4row(i,m,iccp1)
               ndep_no3_mo(i,m,iccp1)    = ndep_no3_mo(i,m,iccp1)    + ndep_no3row(i,m,iccp1)
-              nhumtrs_mo(i,m,iccp1)       = nhumtrs_mo(i,m,iccp1)       + nhumtrsvegrow(i,m,iccp1)
+              nhumtrs_mo(i,m,iccp1)     = nhumtrs_mo(i,m,iccp1)     + nhumtrsvegrow(i,m,iccp1)
               nmineral_litr_mo(i,m,iccp1) = nmineral_litr_mo(i,m,iccp1) + nmineralveg_litrrow(i,m,iccp1)
               nmineral_humus_mo(i,m,iccp1)= nmineral_humus_mo(i,m,iccp1)+ nmineralveg_humusrow(i,m,iccp1)
-              nimmobil_nh4_mo(i,m,iccp1)  = nimmobil_nh4_mo(i,m,iccp1)  + nimmobilveg_nh4row(i,m,iccp1)
-              nimmobil_no3_mo(i,m,iccp1)  = nimmobil_no3_mo(i,m,iccp1)  + nimmobilveg_no3row(i,m,iccp1)
-              bnf_anthrop_mo_t(i,m) = bnf_anthrop_mo_t(i,m) + bnf_anthroprow(i,m)
-              bnf_natural_mo_t(i,m) = bnf_natural_mo_t(i,m) + bnf_naturalrow(i,m)
+              nimmobil_nh4_mo(i,m,iccp1)= nimmobil_nh4_mo(i,m,iccp1)+ nimmobilveg_nh4row(i,m,iccp1)
+              nimmobil_no3_mo(i,m,iccp1)= nimmobil_no3_mo(i,m,iccp1)+ nimmobilveg_no3row(i,m,iccp1)
+              fNnetland_mo(i,m,iccp1)   = fNnetland_mo(i,m,iccp1)   + fNnetlandvegrow(i,m,iccp1)
+              bnf_anthrop_mo_t(i,m)     = bnf_anthrop_mo_t(i,m)     + bnf_anthroprow(i,m)
+              bnf_natural_mo_t(i,m)     = bnf_natural_mo_t(i,m)     + bnf_naturalrow(i,m)
             endif
 
             !> Accumulate monthly outputs at the per tile level.
@@ -4807,11 +4832,12 @@ contains
                           nlitr_r_mo_t(i,m)      = nlitr_r_mo_t(i,m)      + nlitr_r_mo(i,m,j)      *fcancmxrow(i,m,j)
                           gl2bl_grass_nflux_mo_t(i,m)= gl2bl_grass_nflux_mo_t(i,m) &
                                                                           + gl2bl_grass_nflux_mo(i,m,j)*fcancmxrow(i,m,j)
-                          nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)       + nhumtrs_mo(i,m,j)       *fcancmxrow(i,m,j)
-                          nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,j)      *fcancmxrow(i,m,j)
+                          nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j)*fcancmxrow(i,m,j)
                           nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,j)*fcancmxrow(i,m,j)
-                          nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,j)  *fcancmxrow(i,m,j)
-                          nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)+ nimmobil_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
+                          nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)+ nimmobil_no3_mo(i,m,j) *fcancmxrow(i,m,j)
+                          fNnetland_mo_t(i,m)     = fNnetland_mo_t(i,m)   + fNnetland_mo(i,m,j)    *fcancmxrow(i,m,j)
                         endif !for Ncycle_on
                         barefrac = barefrac - fcancmxrow(i,m,j)
 
@@ -4841,8 +4867,9 @@ contains
                       nhumtrs_mo_t(i,m)     = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,iccp1)      *barefrac
                       nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,iccp1) *barefrac
                       nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,iccp1)*barefrac
-                      nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)  + nimmobil_nh4_mo(i,m,iccp1)  *barefrac
-                      nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)  + nimmobil_no3_mo(i,m,iccp1)  *barefrac
+                      nimmobil_nh4_mo_t(i,m)= nimmobil_nh4_mo_t(i,m)+ nimmobil_nh4_mo(i,m,iccp1) *barefrac
+                      nimmobil_no3_mo_t(i,m)= nimmobil_no3_mo_t(i,m)+ nimmobil_no3_mo(i,m,iccp1) *barefrac
+                      fNnetland_mo_t(i,m)   = fNnetland_mo_t(i,m)   + fNnetland_mo(i,m,iccp1)    *barefrac
                     endif
 
                     !> Find the monthly outputs at the per grid cell level from the outputs at the per tile level
@@ -4925,11 +4952,12 @@ contains
                       nlitr_r_mo_g(i)      = nlitr_r_mo_g(i)      + nlitr_r_mo_t(i,m)      *FAREROT(i,m)
                       gl2bl_grass_nflux_mo_g(i)= gl2bl_grass_nflux_mo_g(i) &
                                                                   + gl2bl_grass_nflux_mo_t(i,m)*FAREROT(i,m)
-                      nhumtrs_mo_g(i)       = nhumtrs_mo_g(i)       + nhumtrs_mo_t(i,m)       *FAREROT(i,m)
+                      nhumtrs_mo_g(i)       = nhumtrs_mo_g(i)     + nhumtrs_mo_t(i,m)       *FAREROT(i,m)
                       nmineral_litr_mo_g(i) = nmineral_litr_mo_g(i) + nmineral_litr_mo_t(i,m) *FAREROT(i,m)
                       nmineral_humus_mo_g(i)= nmineral_humus_mo_g(i)+ nmineral_humus_mo_t(i,m)*FAREROT(i,m)
-                      nimmobil_nh4_mo_g(i)  = nimmobil_nh4_mo_g(i)  + nimmobil_nh4_mo_t(i,m)  *FAREROT(i,m)
-                      nimmobil_no3_mo_g(i)  = nimmobil_no3_mo_G(i)  + nimmobil_no3_mo_t(i,m)  *FAREROT(i,m)
+                      nimmobil_nh4_mo_g(i)  = nimmobil_nh4_mo_g(i)+ nimmobil_nh4_mo_t(i,m)  *FAREROT(i,m)
+                      nimmobil_no3_mo_g(i)  = nimmobil_no3_mo_g(i)+ nimmobil_no3_mo_t(i,m)  *FAREROT(i,m)
+                      fNnetland_mo_g(i)     = fNnetland_mo_g(i)   + fNnetland_mo_t(i,m)     *FAREROT(i,m)
                     endif !for Ncycle_on
     900             continue
 
@@ -5037,6 +5065,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo_g',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_g',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_g',timeStamp,'nVeg',[nvgbiomas_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_g',timeStamp,'fNnetland',[fNnetland_mo_g(i)])
                 endif
 
                 do m=1,nmtest
@@ -5164,6 +5193,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo',timeStamp,'nimmobil_no3',[nimmobil_no3_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo',timeStamp,'nVeg',[nvgbiomas_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo',timeStamp,'fNnetland',[fNnetland_mo(i,m,:)])
                         endif
 
                         if (dofire .or. lnduseon) then
@@ -5279,6 +5309,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_mo_t',timeStamp,'nmineral_humus',[nmineral_humus_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_mo_t',timeStamp,'nimmobil_nh4',[nimmobil_nh4_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_t',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_t',timeStamp,'fNnetland',[fNnetland_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_t',timeStamp,'nVeg',[nvgbiomas_mo_t(i,:)])
                         endif
 
@@ -5455,6 +5486,7 @@ contains
         real, pointer, dimension(:,:,:) :: nmineral_humus_yr
         real, pointer, dimension(:,:,:) :: nimmobil_nh4_yr
         real, pointer, dimension(:,:,:) :: nimmobil_no3_yr
+        real, pointer, dimension(:,:,:) :: fNnetland_yr
         integer, pointer, dimension(:,:,:) :: countc2n_l
         integer, pointer, dimension(:,:,:) :: countc2n_s
         integer, pointer, dimension(:,:,:) :: countc2n_r
@@ -5581,6 +5613,7 @@ contains
         real, pointer, dimension(:,:) :: nmineral_humus_yr_t
         real, pointer, dimension(:,:) :: nimmobil_nh4_yr_t
         real, pointer, dimension(:,:) :: nimmobil_no3_yr_t
+        real, pointer, dimension(:,:) :: fNnetland_yr_t
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
@@ -5736,6 +5769,8 @@ contains
         real, pointer, dimension(:,:)   :: nimmobil_nh4row
         real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
         real, pointer, dimension(:,:)   :: nimmobil_no3row
+        real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+        real, pointer, dimension(:,:)   :: fNnetlandrow
         real, pointer, dimension(:,:,:) :: c2nveg_lrow
         real, pointer, dimension(:,:,:) :: c2nveg_srow
         real, pointer, dimension(:,:,:) :: c2nveg_rrow
@@ -5861,6 +5896,7 @@ contains
         real, pointer, dimension(:) :: nimmobil_nh4_yr_g
         real, pointer, dimension(:) :: nimmobil_no3_yr_g
         real, pointer, dimension(:) :: nvgbiomas_yr_g
+        real, pointer, dimension(:) :: fNnetland_yr_g
 
         ! local
         integer :: i,m,j,nt
@@ -5992,6 +6028,7 @@ contains
         nmineral_humus_yr   =>ctem_yr%nmineral_humus_yr
         nimmobil_nh4_yr     =>ctem_yr%nimmobil_nh4_yr
         nimmobil_no3_yr     =>ctem_yr%nimmobil_no3_yr
+        fNnetland_yr        =>ctem_yr%fNnetland_yr
         countc2n_l          =>ctem_yr%countc2n_l
         countc2n_s          =>ctem_yr%countc2n_s
         countc2n_r          =>ctem_yr%countc2n_r
@@ -6117,6 +6154,7 @@ contains
         nmineral_humus_yr_t =>ctem_tile_yr%nmineral_humus_yr_t
         nimmobil_nh4_yr_t   =>ctem_tile_yr%nimmobil_nh4_yr_t
         nimmobil_no3_yr_t   =>ctem_tile_yr%nimmobil_no3_yr_t
+        fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t
 
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
@@ -6271,6 +6309,8 @@ contains
         nimmobilveg_nh4row=> vrot%nimmobilveg_nh4
         nimmobil_no3row   => vrot%nimmobil_no3
         nimmobilveg_no3row=> vrot%nimmobilveg_no3
+        fNnetlandrow      => vrot%fNnetland
+        fNnetlandvegrow   => vrot%fNnetlandveg
         c2nveg_lrow       => vrot%c2nveg_l
         c2nveg_srow       => vrot%c2nveg_s
         c2nveg_rrow       => vrot%c2nveg_r
@@ -6397,6 +6437,7 @@ contains
         nimmobil_nh4_yr_g   =>ctem_grd_yr%nimmobil_nh4_yr_g
         nimmobil_no3_yr_g   =>ctem_grd_yr%nimmobil_no3_yr_g
         nvgbiomas_yr_g      =>ctem_grd_yr%nvgbiomas_yr_g
+        fNnetland_yr_g      =>ctem_grd_yr%fNnetland_yr_g
 
         !------------
 
@@ -6504,10 +6545,11 @@ contains
                   nlitr_r_yr(i,m,j)      = nlitr_r_yr(i,m,j)      + nlitrveg_rrow(i,m,j)
                   gl2bl_grass_nflux_yr(i,m,j)= gl2bl_grass_nflux_yr(i,m,j)+ gl2bl_grass_nfluxrow(i,m,j)
                   nhumtrs_yr(i,m,j)      = nhumtrs_yr(i,m,j)      + nhumtrsvegrow(i,m,j)
-                  nmineral_litr_yr(i,m,j) = nmineral_litr_yr(i,m,j) + nmineralveg_litrrow(i,m,j)
+                  nmineral_litr_yr(i,m,j)= nmineral_litr_yr(i,m,j)+ nmineralveg_litrrow(i,m,j)
                   nmineral_humus_yr(i,m,j)= nmineral_humus_yr(i,m,j)+ nmineralveg_humusrow(i,m,j)
-                  nimmobil_nh4_yr(i,m,j)  = nimmobil_nh4_yr(i,m,j)  + nimmobilveg_nh4row(i,m,j)
-                  nimmobil_no3_yr(i,m,j)  = nimmobil_no3_yr(i,m,j)  + nimmobilveg_no3row(i,m,j)
+                  nimmobil_nh4_yr(i,m,j) = nimmobil_nh4_yr(i,m,j) + nimmobilveg_nh4row(i,m,j)
+                  nimmobil_no3_yr(i,m,j) = nimmobil_no3_yr(i,m,j) + nimmobilveg_no3row(i,m,j)
+                  fNnetland_yr(i,m,j)    = fNnetland_yr(i,m,j)    + fNnetlandvegrow(i,m,j)
                 endif !Ncycle_on
 884             continue
 
@@ -6537,6 +6579,7 @@ contains
           nmineral_humus_yr(i,m,iccp1)=nmineral_humus_yr(i,m,iccp1)+nmineralveg_humusrow(i,m,iccp1)
           nimmobil_nh4_yr(i,m,iccp1) = nimmobil_nh4_yr(i,m,iccp1) + nimmobilveg_nh4row(i,m,iccp1)
           nimmobil_no3_yr(i,m,iccp1) = nimmobil_no3_yr(i,m,iccp1) + nimmobilveg_no3row(i,m,iccp1)
+          fNnetland_yr(i,m,iccp1)    = fNnetland_yr(i,m,iccp1)    + fNnetlandvegrow(i,m,iccp1)
           if (c2nveg_litrrow(i,m,iccp1) .lt. 1000.) then
             countc2n_litr(i,m,iccp1) = countc2n_litr(i,m,iccp1) + 1
             c2n_litr_yr(i,m,iccp1)   = c2n_litr_yr(i,m,iccp1)     + c2nveg_litrrow(i,m,iccp1)
@@ -6740,6 +6783,7 @@ contains
                       nimmobil_nh4_yr_t(i,m)  = nimmobil_nh4_yr_t(i,m)  + nimmobil_nh4_yr(i,m,j)  *fcancmxrow(i,m,j)
                       nimmobil_no3_yr_t(i,m)  = nimmobil_no3_yr_t(i,m)  + nimmobil_no3_yr(i,m,j)  *fcancmxrow(i,m,j)
                       nvgbiomas_yr_t(i,m)     = nvgbiomas_yr_t(i,m)     + nvgbiomas_yr(i,m,j)     *fcancmxrow(i,m,j)
+                      fNnetland_yr_t(i,m)     = fNnetland_yr_t(i,m)     + fNnetland_yr(i,m,j)     *fcancmxrow(i,m,j)
                     endif !for Ncycle_on
                     vgbiomas_yr_t(i,m)  = vgbiomas_yr_t(i,m)  + vgbiomas_yr(i,m,j)*fcancmxrow(i,m,j)
                     vgbiomasns_yr_t(i,m)= vgbiomasns_yr_t(i,m)+ vgbiomasns_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -6817,8 +6861,9 @@ contains
                   nhumtrs_yr_t(i,m)     = nhumtrs_yr_t(i,m)     + nhumtrs_yr(i,m,iccp1)     *barefrac
                   nmineral_litr_yr_t(i,m) = nmineral_litr_yr_t(i,m) + nmineral_litr_yr(i,m,iccp1) *barefrac
                   nmineral_humus_yr_t(i,m)= nmineral_humus_yr_t(i,m)+ nmineral_humus_yr(i,m,iccp1)*barefrac
-                  nimmobil_nh4_yr_t(i,m)  = nimmobil_nh4_yr_t(i,m)  + nimmobil_nh4_yr(i,m,iccp1)  *barefrac
-                  nimmobil_no3_yr_t(i,m)  = nimmobil_no3_yr_t(i,m)  + nimmobil_no3_yr(i,m,iccp1)  *barefrac
+                  nimmobil_nh4_yr_t(i,m)= nimmobil_nh4_yr_t(i,m)+ nimmobil_nh4_yr(i,m,iccp1)*barefrac
+                  nimmobil_no3_yr_t(i,m)= nimmobil_no3_yr_t(i,m)+ nimmobil_no3_yr(i,m,iccp1)*barefrac
+                  fNnetland_yr_t(i,m)   = fNnetland_yr_t(i,m)   + fNnetland_yr(i,m,iccp1)   *barefrac
                 endif !for Ncycle_on
 
                 !> Add values to the per gridcell vars
@@ -6941,7 +6986,7 @@ contains
                   nmineral_humus_yr_g(i)= nmineral_humus_yr_g(i)+ nmineral_humus_yr_t(i,m)*FAREROT(i,m)
                   nimmobil_nh4_yr_g(i)  = nimmobil_nh4_yr_g(i)  + nimmobil_nh4_yr_t(i,m)  *FAREROT(i,m)
                   nimmobil_no3_yr_g(i)  = nimmobil_no3_yr_g(i)  + nimmobil_no3_yr_t(i,m)  *FAREROT(i,m)
-
+                  fNnetland_yr_g(i)     = fNnetland_yr_g(i)     + fNnetland_yr_t(i,m)     *FAREROT(i,m)
                 endif !for Ncycle_on
     900         continue !m
 
@@ -7047,6 +7092,7 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_yr_g',timeStamp,'nmineral_humus',[nmineral_humus_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_yr_g',timeStamp,'nimmobil_nh4',[nimmobil_nh4_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr_g',timeStamp,'nimmobil_no3',[nimmobil_no3_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_yr_g',timeStamp,'fNnetland',[fNnetland_yr_g(i)])
 
             endif
 
@@ -7191,6 +7237,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_yr',timeStamp,'nmineral_humus',[nmineral_humus_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_yr',timeStamp,'nimmobil_nh4',[nimmobil_nh4_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr',timeStamp,'nimmobil_no3',[nimmobil_no3_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_yr',timeStamp,'fNnetland',[fNnetland_yr(i,m,:)])
                     endif
 
                     if (dofire .or. lnduseon) then
@@ -7305,6 +7352,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_yr_t',timeStamp,'nmineral_humus',[nmineral_humus_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_yr_t',timeStamp,'nimmobil_nh4',[nimmobil_nh4_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr_t',timeStamp,'nimmobil_no3',[nimmobil_no3_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_yr_t',timeStamp,'fNnetland',[fNnetland_yr_t(i,:)])
                     endif
 
                     if (transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) then

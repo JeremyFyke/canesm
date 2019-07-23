@@ -90,7 +90,7 @@
      +      nmineralveg_litrrow, nmineral_humusrow,
      +      nmineralveg_humusrow, nimmobil_nh4row,
      +      nimmobilveg_nh4row, nimmobil_no3row,
-     +      nimmobilveg_no3row,
+     +      nimmobilveg_no3row, fNnetlandrow, fNnetlandvegrow,
 c--
      r      ilmos,       jlmos,       iwmos,        jwmos,
      s      nml,   fcancmxgat,  rmatcgat,    zolncgat,     paicgat,
@@ -182,7 +182,8 @@ c--
      +      nmineral_litrgat, nmineralveg_litrgat,
      +      nmineral_humusgat,nmineralveg_humusgat,
      +      nimmobil_nh4gat,  nimmobilveg_nh4gat,
-     +      nimmobil_no3gat,  nimmobilveg_no3gat)
+     +      nimmobil_no3gat,  nimmobilveg_no3gat,
+     +      fNnetlandgat,     fNnetlandveggat)
 c
 c     Dec 23 2016     Remove thlqaccXXX_m/thicaccXXX_m
 c     Ed Chan
@@ -503,6 +504,7 @@ c--- Nitrogen related variables
      +         nmineral_humusgat(ilg), nmineralveg_humusgat(ilg,iccp1),
      +         nimmobil_nh4gat(ilg), nimmobilveg_nh4gat(ilg,iccp1),
      +         nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1),
+     +         fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1),
      3         bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1),
      4         bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos),
      5         nh4_massrow(nlat,nmos,iccp1),
@@ -578,7 +580,8 @@ c--- Nitrogen related variables
      +         nimmobil_nh4row(nlat,nmos),
      +         nimmobilveg_nh4row(nlat,nmos,iccp1),
      +         nimmobil_no3row(nlat,nmos),
-     +         nimmobilveg_no3row(nlat,nmos,iccp1)
+     +         nimmobilveg_no3row(nlat,nmos,iccp1),
+     +         fNnetlandrow(nlat,nmos),fNnetlandvegrow(nlat,nmos,iccp1)
 
 c----------------------------------------------------------------------
       do 100 k=1,nml
@@ -675,12 +678,13 @@ c----------------------------------------------------------------------
           nlitr_rrow(ilmos(k),jlmos(k))     = nlitr_rgat(k)
           gl2bl_grass_nflux_gavgrow(ilmos(k),jlmos(k))=
      1                                   gl2bl_grass_nflux_gavggat(k)
-          nhumtrsrow(ilmos(k),jlmos(k))       = nhumtrsgat(k)
-          nmineral_litrrow(ilmos(k),jlmos(k)) = nmineral_litrgat(k)
+          nhumtrsrow(ilmos(k),jlmos(k))     = nhumtrsgat(k)
+          nmineral_litrrow(ilmos(k),jlmos(k))= nmineral_litrgat(k)
           nmineral_humusrow(ilmos(k),jlmos(k))= nmineral_humusgat(k)
-          nimmobil_nh4row(ilmos(k),jlmos(k))  = nimmobil_nh4gat(k)
-          nimmobil_no3row(ilmos(k),jlmos(k))  = nimmobil_no3gat(k)
-          nvgbiomasrow(ilmos(k),jlmos(k))     = nvgbiomasgat(k)
+          nimmobil_nh4row(ilmos(k),jlmos(k))= nimmobil_nh4gat(k)
+          nimmobil_no3row(ilmos(k),jlmos(k))= nimmobil_no3gat(k)
+          fNnetlandrow(ilmos(k),jlmos(k))   = fNnetlandgat(k)
+          nvgbiomasrow(ilmos(k),jlmos(k))   = nvgbiomasgat(k)
 
 100   continue
 c
@@ -857,14 +861,16 @@ c
           c2nveg_litrrow(ilmos(k),jlmos(k),l) = c2nveg_litrgat(k,l)
           c2nveg_humusrow(ilmos(k),jlmos(k),l)= c2nveg_humusgat(k,l)
           nhumtrsvegrow(ilmos(k),jlmos(k),l)  = nhumtrsveggat(k,l)
-          nmineralveg_litrrow(ilmos(k),jlmos(k),l)=
-     +                                         nmineralveg_litrgat(k,l)
+          nmineralveg_litrrow(ilmos(k),jlmos(k),l) =
+     +                                        nmineralveg_litrgat(k,l)
           nmineralveg_humusrow(ilmos(k),jlmos(k),l)=
-     +                                         nmineralveg_humusgat(k,l)
-          nimmobilveg_nh4row(ilmos(k),jlmos(k),l)=
-     +                                         nimmobilveg_nh4gat(k,l)
-          nimmobilveg_no3row(ilmos(k),jlmos(k),l)=
-     +                                         nimmobilveg_no3gat(k,l)
+     +                                        nmineralveg_humusgat(k,l)
+          nimmobilveg_nh4row(ilmos(k),jlmos(k),l)  =
+     +                                        nimmobilveg_nh4gat(k,l)
+          nimmobilveg_no3row(ilmos(k),jlmos(k),l)  =
+     +                                        nimmobilveg_no3gat(k,l)
+          fNnetlandvegrow(ilmos(k),jlmos(k),l)     =
+     +                                        fNnetlandveggat(k,l)
 102   continue
 c
       do 106 l=1,2     !2 pfts (ndl dcd & crops)
