@@ -90,7 +90,7 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_P
 
 if [ $compile_CanDIAG -eq 1 ] ; then
   echo "Compiling CanDIAG..."
-  compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
+  compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
   # create merged diagnostic deck
   make_merged_diag_deck
   echo "Compiling CanDIAG - DONE!"
@@ -99,14 +99,16 @@ fi
 # 2. Compile CanAM (with saving executable)
 if [ $compile_CanAM -eq 1 ] ; then
   echo "Compiling CanAM..."
-  compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/agcm
+  build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-canam-$$.log 2>&1 &
 fi
 
 # 3. Compile CanCPL (with saving executable)
 if [ $compile_CanCPL -eq 1 ] ; then
   echo "Compiling CanCPL..."
-  compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/coupler
+  build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 

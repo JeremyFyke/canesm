@@ -96,7 +96,7 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_P
 
 if [ $compile_CanDIAG -eq 1 ] ; then
   echo "Compiling CanDIAG..."
-  compile-canesm -p $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC > .compile-canesm-candiag-$$.log 2>&1
+  compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
   # create merged diagnostic deck
   make_merged_diag_deck
   echo "Compiling CanDIAG - DONE!"
@@ -105,25 +105,31 @@ fi
 # 2. Compile CanAM (with saving executable)
 if [ $compile_CanAM -eq 1 ] ; then
   echo "Compiling CanAM..."
-  compile-canesm -as${flag32bit} $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/agcm
+  build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-canam-$$.log 2>&1 &
 fi
 
 # 3. Compile CanCPL (with saving executable)
 if [ $compile_CanCPL -eq 1 ] ; then
   echo "Compiling CanCPL..."
-  compile-canesm -cs $CODE_ROOT model_job=$MODEL_JOB runid=$runid $CCRNSRC \
+  build_dir=${CCRNSRC}/build/coupler
+  build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 
 # 4. Compile CanNEMO (with saving executable)
 if [ $compile_CanNEMO -eq 1 ] ; then
   echo "Compiling CanNEMO..."
-  nemo_opts=''
-  [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" nemo_add_cpp_keys=$nemo_add_cpp_keys"
-  [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" nemo_del_cpp_keys=$nemo_del_cpp_keys"
-  compile-canesm -ns $CODE_ROOT model_job=$MODEL_JOB runid=$runid_env nemo_config=$nemo_config $nemo_opts $CCRNSRC \
-   > .compile-canesm-cannemo-$$.log 2>&1 &
+  # build extensive list of build-nemo args
+  nemo_opts="srcpath=${CCRNSRC}/CanESM/CanNEMO cancpl_repo=${CCRNSRC}/CanESM/CanCPL"
+  [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" add_key=$nemo_add_cpp_keys"
+  [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" del_key=$nemo_del_cpp_keys"
+  [ -n "$nemo_exec" ]         && nemo_opts+=" exec=$nemo_exec"
+  [ -n "$nemo_config" ]       && nemo_opts+=" refcfg=$nemo_config cfg=$nemo_config"
+  [ -n "$nemo_arch" ]         && nemo_opts+=" arch=$nemo_arch"
+  echo "build-nemo opts: $nemo_opts" > .compile-canesm-cannemo-$$.log 
+  build-nemo -k -s $nemo_opts >> .compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
@@ -134,9 +140,6 @@ if [ $compile_CanAM -eq 1 ] ; then
 fi
 if [ $compile_CanCPL -eq 1 ] ; then
   rm -f build_coupler ; ln -s $CCRNSRC/build/coupler/build build_coupler
-fi
-if [ $compile_CanNEMO -eq 1 ] ; then
-  rm -f build_nemo ; ln -s $CCRNSRC/build/nemo build_nemo
 fi
 
 echo "Compiling ALL - DONE!"
