@@ -845,16 +845,20 @@ if (PFTCompetition) then
            enddo
          enddo
 
-         call luc(il1,      il2,      ilg,      nol2pfts,              &
-     &            grclarea, pfcancmx, nfcancmx, iday,                  &
-     &            todfrac,  yesfrac_comp,.true.,PFTCompetition,leapnow,&
-     &            gleafmas, gleafmas_ns,        gleafmas_s,bleafmas,   &
-     &            stemmass, stemmass_ns,        stemmass_s,            &
-     &            rootmass, rootmass_ns,        rootmass_s,            &
-     &            litrmass, soilcmas,           vgbiomas,   gavgltms,  &
-     &            gavgscms, fcancmx,            fcanmx,                &
-     &            lucemcom, lucltrin, lucsocin)
+         call luc(il1,        il2,          ilg,         nol2pfts,      &
+     &            grclarea,   pfcancmx,     nfcancmx,    iday,          &
+     &            todfrac,    yesfrac_comp, .true.,      PFTCompetition,&
+     &            leapnow,    gleafmas,     gleafmas_ns, gleafmas_s,    &
+     &            bleafmas,   stemmass,     stemmass_ns, stemmass_s,    &
+     &            rootmass,   rootmass_ns,  rootmass_s,  litrmass,      &
+     &            soilcmas,   vgbiomas,     gavgltms,    gavgscms,      &
+     &            fcancmx,    fcanmx,       ngleafmas,   ngleafmas_ns,  &
+     &            ngleafmas_s,nbleafmas,    nstemmass,   nstemmass_ns,  &
+     &            nstemmass_s,nrootmass,    nrootmass_ns,nrootmass_s,   &
+     &            nlitrmass,  soilnmas,     nh4_mass,    no3_mass,      &
+     &            lucemcom,   lucltrin,     lucsocin)
         endif !lnduseon
+
 
 !   else ! onetile_perPFT is True
 ! !>

@@ -3718,7 +3718,6 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_nh4row
         real, pointer, dimension(:,:,:) :: ndep_no3row
-        !real, pointer, dimension(:,:)   :: ndemand_wprow
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
@@ -4255,7 +4254,6 @@ contains
         appl_fertrow      => vrot%appl_fert
         ndep_nh4row       => vrot%ndep_nh4
         ndep_no3row       => vrot%ndep_no3
-        !ndemand_wprow     => vrot%ndemand_wp
         ndemandveg_wprow  => vrot%ndemandveg_wp
         nuptake_p_nh4row         => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4

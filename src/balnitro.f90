@@ -599,15 +599,19 @@ do 220 j = 1, iccp1
                                            - nhumtrsveg(i,j) &
                                            - nmineralveg_litr(i,j)))
           else
-            diff1 = abs(nlitrmass(i,j) - nhumtrsveg(i,j) - nmineralveg_litr(i,j))
+             diff1 = abs(nlitrmass(i,j) - (  pnlitrmass(i,j) &
+                                           - nhumtrsveg(i,j) &
+                                           - nmineralveg_litr(i,j)))
           endif
           if(abs(diff1) .gt. ntolerance)then
            write(*,*)''
            write(*,*)'nlitrmass (',i,',',j,')= ',nlitrmass(i,j)
            write(*,*)'pnlitrmass(',i,',',j,')= ',pnlitrmass(i,j)
+           if (j.le.icc) then
            write(*,*)'nlitrveg_l(',i,',',j,')= ',nlitrveg_l(i,j)
            write(*,*)'nlitrveg_s(',i,',',j,')= ',nlitrveg_s(i,j)
            write(*,*)'nlitrveg_r(',i,',',j,')= ',nlitrveg_r(i,j)
+           endif
            write(*,*)'nhumtrsveg(',i,',',j,')= ',nhumtrsveg(i,j)
            write(*,*)'nmineralveg_litr(',i,',',j,')= ',nmineralveg_litr(i,j)
            write(*,*)''
