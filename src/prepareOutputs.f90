@@ -1642,8 +1642,11 @@ contains
         real, dimension(:,:), pointer :: FSGVROT           !< Diagnosed net shortwave radiation on vegetation canopy
         real, dimension(:,:), pointer :: FSGSROT           !< Diagnosed net shortwave radiation on ground snow surface
         real, dimension(:,:), pointer :: FSGGROT           !< Diagnosed net shortwave radiation on ground surface
-        real, pointer, dimension(:,:)  :: ftable      !<Depth to frozen water table (m)
-        real, pointer, dimension(:,:)  :: actlyr      !<Active layer depth (m)
+        real, dimension(:,:), pointer :: ftable            !< Depth to frozen water table (m)
+        real, dimension(:,:), pointer :: actlyr            !< Active layer depth (m)
+        real, dimension(:,:), pointer :: THLQACC_YR        !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
+        real, dimension(:,:,:),pointer:: dlzwrot           !<Permeable thickness of soil layer [m]
+        real, dimension(:,:,:),pointer:: THLQROT
 
         integer, pointer, dimension(:) :: altotcntr_yr
         real, pointer, dimension(:) :: ALVSACC_YR
@@ -1698,6 +1701,8 @@ contains
         PREROW          => class_rot%PREROW
         ftable          => class_rot%ftable
         actlyr          => class_rot%actlyr
+        dlzwrot         => class_rot%dlzwrot
+        THLQROT         => class_rot%THLQROT
         ALVSACC_YR        => class_out%ALVSACC_YR
         ALIRACC_YR        => class_out%ALIRACC_YR
         FLUTACC_YR        => class_out%FLUTACC_YR
@@ -1718,6 +1723,7 @@ contains
         FTABLE_MAX_YR     => class_out%FTABLE_MAX_YR
         ALTOTACC_YR       => class_out%ALTOTACC_YR
         altotcntr_yr      => class_out%altotcntr_yr
+        THLQACC_YR        => class_out%THLQACC_YR
 
         !> Accumulate output data for yearly averaged fields for class grid-mean.
         !> for both parallel mode and stand alone mode
@@ -1751,6 +1757,8 @@ contains
 
             DO J = 1,IGND
                 TRANSPACC_YR(I)=TRANSPACC_YR(I)+QFCROT(I,M,J)*FAREROT(I,M) !*DELT UNITFIX
+                ! Convert from m3/m3 to kg/m2
+                THLQACC_YR(I,J)=THLQACC_YR(I,J)+THLQROT(I,M,J)*FAREROT(I,M)* 1000. * DLZWROT(I,M,J)
             END DO
 
             IF(FSSROW(I).GT.0.0) THEN
@@ -1791,7 +1799,9 @@ contains
             TAACC_YR(I)=TAACC_YR(I)/(REAL(NDAY)*real(lastDOY))
             ACTLYR_YR(I) = ACTLYR_YR(I)/(REAL(NDAY)*real(lastDOY))
             FTABLE_YR(I) = FTABLE_YR(I)/(REAL(NDAY)*real(lastDOY))
-
+            DO J = 1,IGND
+              THLQACC_YR(I,J)=THLQACC_YR(I,J)/(REAL(NDAY)*real(lastDOY))
+            ENDDO
             ! Albedo is only counted when sun is above horizon so it uses its own counter.
             if (altotcntr_yr(i) > 0) then
                 ALTOTACC_YR(I)=ALTOTACC_YR(I)/(REAL(altotcntr_yr(i)))
@@ -1828,7 +1838,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_max_yr' ,timeStamp,'ftablemax', [ftable_max_yr(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'actlyr_min_yr' ,timeStamp,'actlyrmin', [actlyr_min_yr(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_yr' ,timeStamp,'ftablemin', [ftable_min_yr(i)])
-
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'thlqacc_yr',timeStamp,'mrsll', [THLQACC_YR(I,:)])
             ! tovere
 
             !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS

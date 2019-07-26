@@ -773,6 +773,7 @@ type class_moyr_output
     real, allocatable, dimension(:) :: FTABLE_YR
     real, allocatable, dimension(:) :: FTABLE_MIN_YR
     real, allocatable, dimension(:) :: FTABLE_MAX_YR
+    real, allocatable, dimension(:,:) :: THLQACC_YR
     real, allocatable, dimension(:) :: ALTOTACC_YR !< Broadband albedo
     integer, allocatable, dimension(:) :: altotcntr_yr !<Used to count the number of time steps with the sun above the horizon
 
@@ -1302,6 +1303,7 @@ allocate(class_rot% CSZROW  (nlat),&
          class_out%FTABLE_MIN_YR (nlat),&
          class_out%FTABLE_MAX_YR (nlat),&
          class_out%ALTOTACC_YR (nlat),&
+         class_out%THLQACC_YR (nlat,ignd),&
          class_out%altotcntr_yr (nlat))
 
 
@@ -1585,11 +1587,13 @@ end subroutine resetclassmon
 
 subroutine resetclassyr(nltest)
 
+use ctem_params, only : ignd
+
 implicit none
 
 integer, intent(in) :: nltest
 
-integer :: i
+integer :: i,j
 
 do i=1,nltest
           class_out%ALVSACC_YR(I)=0.
@@ -1612,7 +1616,9 @@ do i=1,nltest
           class_out%FTABLE_MIN_yr(I)=100000.
           class_out%ACTLYR_MAX_yr(I)=0.
           class_out%FTABLE_MAX_yr(I)=0.
-
+          DO J=1,IGND
+            class_out%THLQACC_YR(I,J)=0.
+          ENDDO
 end do
 
 end subroutine resetclassyr
