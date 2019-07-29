@@ -24,7 +24,7 @@ subroutine  bioclim (iday,     ta,       precip,   netrad,     &
                      surmncur, defmncur, srplscur, defctcur,   &
                      twarmm,   tcoldm,   gdd5,     aridity,    &
                      srplsmon, defctmon, anndefct, annsrpls,   &
-                     annpcp,   dry_season_length)    
+                     annpcp,   dry_season_length)
 
 !
 !     10  Jun 2014  - Add in new dry_season_length variable
@@ -123,11 +123,11 @@ real, parameter :: factor=exp(-1.0/eftime) !<faster to calculate this only at co
       if(iday.eq.1)then
 
         ! Allocate the arrays to find the length of dry season
-        
+
           if (allocated(wet_dry_mon_index)) deallocate(wet_dry_mon_index)
           if (allocated(wet_dry_mon_index2)) deallocate(wet_dry_mon_index2)
           if (allocated(dry_season_length_curyr)) deallocate(dry_season_length_curyr)
-          
+
           allocate(wet_dry_mon_index(nilg,12))
           allocate(wet_dry_mon_index2(nilg,24))
           allocate(dry_season_length_curyr(nilg))
@@ -144,7 +144,7 @@ real, parameter :: factor=exp(-1.0/eftime) !<faster to calculate this only at co
           tcurm(i)   =0.0    !< temperature of current month
           srplscur(i)=0.0    !< current month's water surplus
           defctcur(i)=0.0    !< current month's water deficit
-          dry_season_length_curyr(i) = 0.   !<current year's maximum dry month length  
+          dry_season_length_curyr(i) = 0.   !<current year's maximum dry month length
 
          do month = 1,12
           tmonth(month,i)=0.0
@@ -473,16 +473,24 @@ end subroutine existence
 !> Calculates the competition between PFTs based on Lotka-Volterra eqns. ot its modified
 !! forms. either option may be used.
 
-subroutine competition(  iday,      il1,       il2,      nilg, &
-                          nol2pfts,   nppveg,   dofire, leapnow, &
-                          pftexist,  geremort, intrmort, &
-                          gleafmas, bleafmas,  stemmass, rootmass, &
-                          litrmass, soilcmas,  grclarea,   lambda, &
-                           burnvegf,     sort, pstemmass, pgleafmass, &
-                           fcancmx,   fcanmx,  vgbiomas, gavgltms, &
-                          gavgscms,  bmasveg,   &
-                          add2allo,        colrate,        mortrate)
+subroutine competition( iday,        il1,         il2,        nilg,     &
+                        nol2pfts,    nppveg,      dofire,     leapnow,  &
+                        pftexist,    geremort,    intrmort,   gleafmas, &
+                        bleafmas,    stemmass,    rootmass,   litrmass, &
+                        soilcmas,    grclarea,    lambda,     burnvegf, &
+                        sort,        pstemmass,   pgleafmass, fcancmx,  &
+                        fcanmx,      vgbiomas,    gavgltms,   gavgscms, &
+                        bmasveg,     add2allo,    colrate,    mortrate, &
+                        ngleafmas,   ngleafmas_ns,ngleafmas_s,nbleafmas,&
+                        nstemmass,   nstemmass_ns,nstemmass_s,nrootmass,&
+                        nrootmass_ns,nrootmass_s, nlitrmass,  soilnmas, &
+                        nh4_mass,    no3_mass,    nvgbiomas,  ngavgltms,&
+                        gavgsnms,    ngavgnh4ms,  ngavgno3ms)
 
+
+!     29  Jul 2019  - Add in parts related to the N-cycle
+!     A. Asaadi
+!
 !     12  Jun 2014  - Change how carbon used in horizontal expansion is dealt with. We
 !     J. Melton       now have a constant reproductive cost
 !
@@ -520,53 +528,74 @@ use ctem_params, only : zero, kk, numcrops, numgrass, numtreepfts, &
 
 use disturbance_scheme, only : burntobare
 
+use ctem_statevars, only : c_switch
 
 implicit none
 
 ! arguments
 
-integer, intent(in) :: iday                             !< day of the year
-integer, intent(in) :: nilg                             !< no. of grid cells in latitude circle
-                                                        !<(this is passed in as either ilg or nlat depending on mos/comp)
-integer, intent(in) :: il1                              !< il1=1
-integer, intent(in) :: il2                              !< il2=nilg
-logical ,intent(in) :: dofire                           !< if true then we have disturbance on.
-real,  dimension(nilg),  intent(in) :: grclarea         !< grid cell area, km^2
-integer, dimension(icc), intent(in) :: sort             !< index for correspondence between 9 ctem pfts and
-                                                        !< size 12 of parameter vectors
-integer, dimension(ican), intent(in) :: nol2pfts        !< number of level 2 ctem pfts
-logical, dimension(nilg,icc), intent(in) :: pftexist    !< indicating pfts exist (T) or not (F)
-logical, intent(in) :: leapnow                          !< true if this year is a leap year. Only used if the switch 'leap' is true.
-real, dimension(nilg,icc), intent(in) :: geremort       !< growth related mortality (1/day)
-real, dimension(nilg,icc), intent(in) :: intrmort       !< intrinsic (age related) mortality (1/day)
-real, dimension(nilg,icc), intent(in) :: lambda         !< fraction of npp that is used for spatial expansion
-real, dimension(nilg,icc), intent(in) :: burnvegf       !< fractional areas burned, for 9 ctem pfts
-real, dimension(nilg,icc), intent(in) :: pstemmass      !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(nilg,icc), intent(in) :: pgleafmass     !< root mass from previous timestep, is value before fire. used by burntobare subroutine
-real, dimension(nilg,icc), intent(inout) :: nppveg      !< npp for each pft type /m2 of vegetated area u-mol co2-c/m2.sec
-real, dimension(nilg,icc), intent(inout) :: bmasveg     !< total (gleaf + stem + root) biomass for each ctem pft, kg c/m2
-real, dimension(nilg,icc), intent(inout) :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: gleafmas_ns !< non-structural green leaf mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: gleafmas_s  !< structural green leaf mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc), intent(inout) :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc), intent(inout) :: stemmass    !< stem mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: stemmass_ns !< non-structural stem mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: stemmass_s  !< structural stem mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc), intent(inout) :: rootmass    !< root mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: rootmass_ns !< non-structural root mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,icc) :: rootmass_s  !< structural root mass for each of the 9 ctem pfts, kg c/m2
-real, dimension(nilg,iccp1), intent(inout) :: litrmass  !< litter mass for each of the 9 ctem pfts + bare, kg c/m2
-real, dimension(nilg,iccp1), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2
-real, dimension(nilg,icc), intent(inout)   :: fcancmx   !< fractional coverage of ctem's 9 pfts
-real, dimension(nilg,ican), intent(inout)  :: fcanmx    !< fractional coverage of class' 4 pfts
-real, dimension(nilg),     intent(inout)   :: vgbiomas  !< grid averaged vegetation biomass, kg c/m2
-real, dimension(nilg),     intent(inout)   :: gavgltms  !< grid averaged litter mass, kg c/m2
-real, dimension(nilg),     intent(inout)   :: gavgscms  !< grid averaged soil c mass, kg c/m2
-real, dimension(nilg,icc), intent(out)     :: add2allo  !< npp kg c/m2.day that is used for expansion and
-                                                        !< subsequently allocated to leaves, stem, and root via
-                                                        !< the allocation part of the model.
-real, dimension(nilg,icc), intent(out) :: colrate       !< colonization rate (1/day)
-real, dimension(nilg,icc), intent(out) :: mortrate      !< mortality rate
+integer, intent(in) :: iday                               !< day of the year
+integer, intent(in) :: nilg                               !< no. of grid cells in latitude circle
+                                                          !<(this is passed in as either ilg or nlat depending on mos/comp)
+integer, intent(in) :: il1                                !< il1=1
+integer, intent(in) :: il2                                !< il2=nilg
+logical ,intent(in) :: dofire                             !< if true then we have disturbance on.
+real,  dimension(nilg),  intent(in) :: grclarea           !< grid cell area, km^2
+integer, dimension(icc), intent(in) :: sort               !< index for correspondence between 9 ctem pfts and
+                                                          !< size 12 of parameter vectors
+integer, dimension(ican), intent(in) :: nol2pfts          !< number of level 2 ctem pfts
+logical, dimension(nilg,icc), intent(in) :: pftexist      !< indicating pfts exist (T) or not (F)
+logical, intent(in) :: leapnow                            !< true if this year is a leap year. Only used if the switch 'leap' is true.
+real, dimension(nilg,icc), intent(in)      :: geremort    !< growth related mortality (1/day)
+real, dimension(nilg,icc), intent(in)      :: intrmort    !< intrinsic (age related) mortality (1/day)
+real, dimension(nilg,icc), intent(in)      :: lambda      !< fraction of npp that is used for spatial expansion
+real, dimension(nilg,icc), intent(in)      :: burnvegf    !< fractional areas burned, for 9 ctem pfts
+real, dimension(nilg,icc), intent(in)      :: pstemmass   !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(nilg,icc), intent(in)      :: pgleafmass  !< root mass from previous timestep, is value before fire. used by burntobare subroutine
+real, dimension(nilg,icc), intent(inout)   :: nppveg      !< npp for each pft type /m2 of vegetated area u-mol co2-c/m2.sec
+real, dimension(nilg,icc), intent(inout)   :: bmasveg     !< total (gleaf + stem + root) biomass for each ctem pft, kg c/m2
+real, dimension(nilg,icc), intent(inout)   :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: gleafmas_ns !< non-structural green leaf mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: gleafmas_s  !< structural green leaf mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc), intent(inout)   :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc), intent(inout)   :: stemmass    !< stem mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: stemmass_ns !< non-structural stem mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: stemmass_s  !< structural stem mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc), intent(inout)   :: rootmass    !< root mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: rootmass_ns !< non-structural root mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,icc)                  :: rootmass_s  !< structural root mass for each of the 9 ctem pfts, kg c/m2
+real, dimension(nilg,iccp1), intent(inout) :: litrmass    !< litter mass for each of the 9 ctem pfts + bare, kg c/m2
+real, dimension(nilg,iccp1), intent(inout) :: soilcmas    !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2
+real, dimension(nilg,icc), intent(inout)   :: fcancmx     !< fractional coverage of ctem's 9 pfts
+real, dimension(nilg,ican), intent(inout)  :: fcanmx      !< fractional coverage of class' 4 pfts
+real, dimension(nilg),     intent(inout)   :: vgbiomas    !< grid averaged vegetation biomass, kg c/m2
+real, dimension(nilg),     intent(inout)   :: gavgltms    !< grid averaged litter mass, kg c/m2
+real, dimension(nilg),     intent(inout)   :: gavgscms    !< grid averaged soil c mass, kg c/m2
+real, dimension(nilg,icc), intent(out)     :: add2allo    !< npp kg c/m2.day that is used for expansion and
+                                                          !< subsequently allocated to leaves, stem, and root via
+                                                          !< the allocation part of the model.
+real, dimension(nilg,icc), intent(out)     :: colrate     !< colonization rate (1/day)
+real, dimension(nilg,icc), intent(out)     :: mortrate    !< mortality rate
+
+real, dimension(nilg,icc),intent(inout)   :: ngleafmas    !<N green leaf mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: ngleafmas_ns !<N non-structural green leaf mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: ngleafmas_s  !<N structural green leaf mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nbleafmas    !<N brown leaf mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nstemmass    !<N stem mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nstemmass_ns !<N non-structural stem mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nstemmass_s  !<N structural stem mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nrootmass    !<N root mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nrootmass_ns !<N non-structural root mass for individual PFTs (\f$g N/m^2\f$)
+real, dimension(nilg,icc),intent(inout)   :: nrootmass_s  !<N structural root mass for individual PFTs (\f$g N/m^2\f)
+real, dimension(nilg,iccp1),intent(inout) :: nlitrmass    !<N litter mass for individual PFTs + bare (\f$g N/m^2\f$)
+real, dimension(nilg,iccp1),intent(inout) :: soilnmas     !<soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+real, dimension(nilg,iccp1),intent(inout) :: nh4_mass     !<ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
+real, dimension(nilg,iccp1),intent(inout) :: no3_mass     !<nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
+real, dimension(nilg),intent(inout)       :: nvgbiomas    !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
+real, dimension(nilg),intent(inout)       :: ngavgltms    !<grid avg. N litter mass (\f$g N/m^2\f$)
+real, dimension(nilg),intent(inout)       :: gavgsnms     !<grid avg. soil N mass (\f$g N/m^2\f$)
+real, dimension(nilg),intent(inout)       :: ngavgnh4ms   !<grid avg. nh4 mass (\f$g N/m^2\f$)
+real, dimension(nilg),intent(inout)       :: ngavgno3ms   !<grid avg. no3 mass (\f$g N/m^2\f$)
 
 ! local variables
 
@@ -582,6 +611,7 @@ integer, dimension(nilg,icc) :: fraciord
 integer, dimension(nilg) :: bareiord
 
 real :: befrmass, aftrmass
+real :: nbefrmass, naftrmass
 real :: sum1, sum2, sum3,term,sum4
 real :: colmult
 real, dimension(nilg,icc) :: mrtboclm
@@ -593,36 +623,56 @@ real, dimension(nilg,icc-numcrops) :: c1
 real, dimension(nilg,icc-numcrops) :: m1
 real, dimension(nilg,icc-numcrops) :: term2, term3, term4, colterm, deathterm
 real, dimension(nilg,icc-numcrops) :: delfrac
-real, dimension(nilg)     :: cropfrac, vegfrac
-real, dimension(nilg,icc) :: chngfrac
-real, dimension(nilg,icc) :: expnterm, mortterm
-real, dimension(nilg,icc) :: pglfmass
-real, dimension(nilg,icc) :: pblfmass
-real, dimension(nilg,icc) :: protmass
-real, dimension(nilg,icc) :: pstmmass
-real, dimension(nilg,icc) :: pfcancmx
-real, dimension(nilg)     :: mincfrac
-real, dimension(nilg,icc) :: pbiomasvg, biomasvg
-real, dimension(nilg,icc) :: putaside
-real, dimension(nilg,icc) :: nppvegar
+real, dimension(nilg)       :: cropfrac, vegfrac
+real, dimension(nilg,icc)   :: chngfrac
+real, dimension(nilg,icc)   :: expnterm, mortterm
+real, dimension(nilg,icc)   :: pglfmass
+real, dimension(nilg,icc)   :: pblfmass
+real, dimension(nilg,icc)   :: protmass
+real, dimension(nilg,icc)   :: pstmmass
+real, dimension(nilg,icc)   :: npglfmass
+real, dimension(nilg,icc)   :: npblfmass
+real, dimension(nilg,icc)   :: nprotmass
+real, dimension(nilg,icc)   :: npstmmass
+real, dimension(nilg,icc)   :: pfcancmx
+real, dimension(nilg)       :: mincfrac
+real, dimension(nilg,icc)   :: pbiomasvg, biomasvg
+real, dimension(nilg,icc)   :: npbiomasvg, nbiomasvg
+real, dimension(nilg,icc)   :: putaside
+real, dimension(nilg,icc)   :: nppvegar
 real, dimension(nilg,iccp1) :: pltrmass
+real, dimension(nilg,iccp1) :: npltrmass
 real, dimension(nilg,iccp1) :: psocmass
+real, dimension(nilg,iccp1) :: psonmass
 real, dimension(nilg,iccp1) :: deadmass
 real, dimension(nilg,iccp1) :: pdeadmas
+real, dimension(nilg,iccp1) :: ndeadmass
+real, dimension(nilg,iccp1) :: npdeadmas
 real, dimension(nilg)       :: barefrac
 real, dimension(nilg,icc)   :: usebmsvg
 real, dimension(nilg,iccp1) :: ownsolc, ownlitr
+real, dimension(nilg,iccp1) :: ownsoln, nownlitr
 real, dimension(nilg,icc)   :: baresolc
+real, dimension(nilg,icc)   :: baresoln
 real, dimension(nilg,icc)   :: barelitr, baresoilc
-real, dimension(nilg,iccp1) :: incrlitr, incrsolc
+real, dimension(nilg,icc)   :: nbarelitr, baresoiln
+real, dimension(nilg,iccp1) :: cincrlitr, cincrsoil
+real, dimension(nilg,iccp1) :: nincrlitr, nincrsoil
+real, dimension(nilg,iccp1) :: nincrnh4, nincrno3
 real, dimension(nilg) :: pvgbioms
 real, dimension(nilg) :: pgavltms
 real, dimension(nilg) :: pgavscms
+real, dimension(nilg) :: pnvgbioms
+real, dimension(nilg) :: pngavltms
+real, dimension(nilg) :: pgavsnms
 real, dimension(nilg) :: add2dead
+real, dimension(nilg) :: nadd2dead
 real, dimension(nilg) :: gavgputa
 real, dimension(nilg) :: gavgnpp
 real, dimension(nilg) :: pbarefra
-real, dimension(nilg) :: grsumlit, grsumsoc
+real, dimension(nilg) :: cgrsumlit, cgrsumsol
+real, dimension(nilg) :: ngrsumlit, ngrsumsol
+real, dimension(nilg) :: ngrsumnh4, ngrsumno3
 
 !     ---------------------------------------------------------------
 !     Constants and parameters are located in ctem_params.f90
@@ -635,6 +685,8 @@ real, dimension(nilg) :: grsumlit, grsumsoc
 logical, parameter :: lotvol=.false. !< original lotka-volterra eqns.
 logical, parameter :: arora =.true.  !< modified form of lv eqns with f missing
 logical, parameter :: boer  =.false. !< modified form of lv eqns with f missing and a modified self-thinning term
+logical, pointer   :: Ncycle_on      !<true if nitrogen cycle is on.
+Ncycle_on => c_switch%Ncycle_on
 
 !     ---------------------------------------------------------------
 
@@ -666,12 +718,16 @@ logical, parameter :: boer  =.false. !< modified form of lv eqns with f missing 
 
     if (dofire) then
 
-        call burntobare(il1,il2,     nilg,sort,  vgbiomas,    gavgltms,    &
-                        gavgscms,    fcancmx,    burnvegf,    stemmass,    &
-                        stemmass_ns, stemmass_s, rootmass,    rootmass_ns, &
-                        rootmass_s,  gleafmas,   gleafmas_ns, gleafmas_s,  &
-                        bleafmas,    litrmass,   soilcmas,    pstemmass,   &
-                        pgleafmass,  nppveg)
+        call burntobare(il1,il2,    nilg,sort,   pvgbioms,    pgavltms,    &
+                        pgavscms,   burnvegf,    pstemmass,   pgleafmass,  &
+                        pnvgbioms,  pngavltms,   pgavsnms,    fcancmx,     &
+                        gleafmas,   gleafmas_ns, gleafmas_s,  bleafmas,    &
+                        stemmass,   stemmass_ns, stemmass_s,  rootmass,    &
+                        rootmass_ns,rootmass_s,  litrmass,    soilcmas,    &
+                        nppveg,     ngleafmas,   ngleafmas_ns,ngleafmas_s, &
+                        nbleafmas,  nstemmass,   nstemmass_ns,nstemmass_s, &
+                        nrootmass,  nrootmass_ns,nrootmass_s, nlitrmass,   &
+                        soilnmas)
 
       !>Since the biomass pools could have changed, update bmasveg.
       do 190 i = il1, il2
@@ -695,28 +751,50 @@ logical, parameter :: boer  =.false. !< modified form of lv eqns with f missing 
           pltrmass(i,j)=litrmass(i,j)
           psocmass(i,j)=soilcmas(i,j)
           pfcancmx(i,j)=fcancmx(i,j)
+          if (Ncycle_on) then
+             npglfmass(i,j)=ngleafmas(i,j)
+             npblfmass(i,j)=nbleafmas(i,j)
+             nprotmass(i,j)=nrootmass(i,j)
+             npstmmass(i,j)=nstemmass(i,j)
+             npltrmass(i,j)=nlitrmass(i,j)
+             psonmass(i,j) =soilnmas(i,j)
+             nh4_mass(i,j) =nh4_mass(i,j)
+             no3_mass(i,j) =no3_mass(i,j)
+          endif !for Ncycle_on
 
           colrate(i,j) =0.0 ! colonization rate
           mortrate(i,j)=0.0 ! mortality rate
-          mrtboclm(i,j)=0.0 ! mortality rate if long-term bioclimatic 
+          mrtboclm(i,j)=0.0 ! mortality rate if long-term bioclimatic
 !                           ! conditions become unfavourable
-          usenppvg(i,j) =0.0
-          chngfrac(i,j) =0.0
-          expnterm(i,j) =0.0
-          mortterm(i,j) =0.0
-          add2allo(i,j) =0.0
-          biomasvg(i,j) =0.0
-          pbiomasvg(i,j)=0.0
-          nppvegar(i,j) =0.0
-          deadmass(i,j) =0.0
-          pdeadmas(i,j) =0.0
-          barelitr(i,j) =0.0    ! kg c of litter added to bare fraction
-          baresolc(i,j) =0.0    ! and same for soil c
-          fraciord(i,j) =0
-          incrlitr(i,j) =0.0
-          incrsolc(i,j) =0.0
-          ownlitr(i,j)  =0.0
-          ownsolc(i,j)  =0.0
+          usenppvg(i,j)  =0.0
+          chngfrac(i,j)  =0.0
+          expnterm(i,j)  =0.0
+          mortterm(i,j)  =0.0
+          add2allo(i,j)  =0.0
+          biomasvg(i,j)  =0.0
+          pbiomasvg(i,j) =0.0
+          nbiomasvg(i,j) =0.0
+          npbiomasvg(i,j)=0.0
+          nppvegar(i,j)  =0.0
+          deadmass(i,j)  =0.0
+          pdeadmas(i,j)  =0.0
+          ndeadmass(i,j) =0.0
+          npdeadmas(i,j) =0.0
+          barelitr(i,j)  =0.0    ! kg c of litter added to bare fraction
+          baresolc(i,j)  =0.0    ! and same for soil c
+          baresoln(i,j)  =0.0
+          nbarelitr(i,j) =0.0
+          fraciord(i,j)  =0
+          cincrlitr(i,j) =0.0
+          cincrsoil(i,j) =0.0
+          nincrlitr(i,j) =0.0
+          nincrsoil(i,j) =0.0
+          nincrnh4(i,j)  =0.0
+          nincrno3(i,j)  =0.0
+          ownlitr(i,j)   =0.0
+          ownsolc(i,j)   =0.0
+          nownlitr(i,j)  =0.0
+          ownsoln(i,j)   =0.0
 160     continue
 
       do 170 j = 1, icc-numcrops
@@ -744,26 +822,47 @@ logical, parameter :: boer  =.false. !< modified form of lv eqns with f missing 
         mincfrac(i)=0.0
         barefrac(i)=1.0
         pbarefra(i)=1.0
-        pvgbioms(i)=vgbiomas(i)  ! store grid average quantities in
-        pgavltms(i)=gavgltms(i)  ! temporary arrays
-        pgavscms(i)=gavgscms(i)
-        vgbiomas(i)=0.0
-        gavgltms(i)=0.0
-        gavgscms(i)=0.0
-        pltrmass(i,iccp1)=litrmass(i,iccp1)
-        psocmass(i,iccp1)=soilcmas(i,iccp1)
-        deadmass(i,iccp1)=0.0
-        pdeadmas(i,iccp1)=0.0
-        add2dead(i)=0.0
-        gavgputa(i)=0.0 ! grid averaged value of c put aside for allocation
-        gavgnpp(i)=0.0  ! grid averaged npp kg c/m2 for balance purposes
-        bareiord(i)=0
-        grsumlit(i)=0.0
-        grsumsoc(i)=0.0
-        ownlitr(i,iccp1)=0.0
-        ownsolc(i,iccp1)=0.0
-        incrlitr(i,iccp1)=0.0
-        incrsolc(i,iccp1)=0.0
+        pvgbioms(i) =vgbiomas(i)   ! store grid average quantities in
+        pgavltms(i) =gavgltms(i)   ! temporary arrays
+        pgavscms(i) =gavgscms(i)
+        pnvgbioms(i)=nvgbiomas(i)  ! store grid average quantities in
+        pngavltms(i)=ngavgltms(i)  ! temporary arrays
+        pgavsnms(i) =gavgsnms(i)
+        vgbiomas(i) =0.0
+        gavgltms(i) =0.0
+        gavgscms(i) =0.0
+        nvgbiomas(i)=0.0
+        ngavgltms(i)=0.0
+        gavgsnms(i) =0.0
+        pltrmass(i,iccp1) =litrmass(i,iccp1)
+        psocmass(i,iccp1) =soilcmas(i,iccp1)
+        npltrmass(i,iccp1)=nlitrmass(i,iccp1)
+        psonmass(i,iccp1) =soilnmas(i,iccp1)
+        deadmass(i,iccp1) =0.0
+        pdeadmas(i,iccp1) =0.0
+        ndeadmass(i,iccp1)=0.0
+        npdeadmas(i,iccp1)=0.0
+        add2dead(i) =0.0
+        nadd2dead(i)=0.0
+        gavgputa(i) =0.0 ! grid averaged value of c put aside for allocation
+        gavgnpp(i)  =0.0 ! grid averaged npp kg c/m2 for balance purposes
+        bareiord(i) =0
+        cgrsumlit(i)=0.0
+        cgrsumsol(i)=0.0
+        ngrsumlit(i)=0.0
+        ngrsumsol(i)=0.0
+        ngrsumnh4(i)=0.0
+        ngrsumno3(i)=0.0
+        ownlitr(i,iccp1)  =0.0
+        ownsolc(i,iccp1)  =0.0
+        nownlitr(i,iccp1) =0.0
+        ownsoln(i,iccp1)  =0.0
+        cincrlitr(i,iccp1)=0.0
+        cincrsoil(i,iccp1)=0.0
+        nincrlitr(i,iccp1)=0.0
+        nincrsoil(i,iccp1)=0.0
+        nincrnh4(i,iccp1) =0.0
+        nincrno3(i,iccp1) =0.0
 
 150   continue
 !>
@@ -1121,6 +1220,16 @@ do 300 j = k, k+numgrass-1
             rootmass(i,j) = rootmass(i,j)*term
             litrmass(i,j) = litrmass(i,j)*term
             soilcmas(i,j) = soilcmas(i,j)*term
+            if (Ncycle_on) then
+               ngleafmas(i,j) = ngleafmas(i,j)*term
+               nbleafmas(i,j) = nbleafmas(i,j)*term
+               nstemmass(i,j) = nstemmass(i,j)*term
+               nrootmass(i,j) = nrootmass(i,j)*term
+               nlitrmass(i,j) = nlitrmass(i,j)*term
+               soilnmas(i,j)  = soilnmas(i,j) *term
+               nh4_mass(i,j)  = nh4_mass(i,j) *term
+               no3_mass(i,j)  = no3_mass(i,j) *term
+            endif !for Ncycle_on
 
 !           only a fraction of npp becomes litter which for simplicity
 !           and for now we spread over the whole grid cell
@@ -1144,9 +1253,17 @@ do 300 j = k, k+numgrass-1
 !           -> kg c/m2.deltat
 
             ! Not in use. JM Jun 2014.
-            !incrlitr(i,j) = term*max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)*pfcancmx(i,j)
-            incrlitr(i,j) = 0.
-            grsumlit(i)=grsumlit(i)+incrlitr(i,j)
+            !cincrlitr(i,j) = term*max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)*pfcancmx(i,j)
+            cincrlitr(i,j)= 0.
+            cgrsumlit(i)  = cgrsumlit(i) + cincrlitr(i,j)
+            if (Ncycle_on) then
+               nincrlitr(i,j)= 0.
+               ngrsumlit(i)  = ngrsumlit(i) + nincrlitr(i,j)
+               nincrnh4(i,j) = 0.
+               ngrsumnh4(i)  = ngrsumnh4(i) + nincrnh4(i,j)
+               nincrno3(i,j) = 0.
+               ngrsumno3(i)  = ngrsumno3(i) + nincrno3(i,j)
+            endif !for Ncycle_on
 
 !           ! Not in use. JM Jun 2014. -rest put aside for allocation
 !           add2allo(i,j) = add2allo(i,j)* max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)*&
@@ -1159,27 +1276,48 @@ do 300 j = k, k+numgrass-1
 !!becomes litter is now spread over the whole grid cell. all biomass from fraction that dies due to mortality is
 !!also distributed over the litter pool of whole grid cell.
 !!
-            incrlitr(i,j) = abs(chngfrac(i,j))*(gleafmas(i,j)+ &
-               bleafmas(i,j)+stemmass(i,j)+rootmass(i,j)+litrmass(i,j))
+            cincrlitr(i,j) = abs(chngfrac(i,j))*(gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + &
+                                                 rootmass(i,j) + litrmass(i,j))
+            if (Ncycle_on) then
+               nincrlitr(i,j) = abs(chngfrac(i,j))*(ngleafmas(i,j) + nbleafmas(i,j) + nstemmass(i,j) + &
+                                                    nrootmass(i,j) + nlitrmass(i,j))
+
+            endif !for Ncycle_on
 
             ! Not in use. JM Jun 2014.
-            !incrlitr(i,j) = incrlitr(i,j)+max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)*pfcancmx(i,j)
-            incrlitr(i,j) = incrlitr(i,j)
-            grsumlit(i)=grsumlit(i)+incrlitr(i,j)
+            !cincrlitr(i,j) = cincrlitr(i,j)+max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)*pfcancmx(i,j)
+            cincrlitr(i,j)= cincrlitr(i,j)
+            cgrsumlit(i)  = cgrsumlit(i) + cincrlitr(i,j)
+            if (Ncycle_on) then
+               nincrlitr(i,j)= nincrlitr(i,j)
+               ngrsumlit(i)  = ngrsumlit(i) + nincrlitr(i,j)
+            endif !for Ncycle_on
 
 !           Chop off soil c from the fraction that goes down and
 !           spread it uniformly over the soil c pool of entire grid cell
 
-            incrsolc(i,j)=abs(chngfrac(i,j))*soilcmas(i,j)
-            grsumsoc(i)=grsumsoc(i)+incrsolc(i,j)
+            cincrsoil(i,j)= abs(chngfrac(i,j))*soilcmas(i,j)
+            cgrsumsol(i)  = cgrsumsol(i) + cincrsoil(i,j)
+            if (Ncycle_on) then
+               nincrsoil(i,j)= abs(chngfrac(i,j))*soilnmas(i,j)
+               ngrsumsol(i)  = ngrsumsol(i) + nincrsoil(i,j)
+               nincrnh4(i,j) = abs(chngfrac(i,j))*nh4_mass(i,j)
+               ngrsumnh4(i)  = ngrsumnh4(i) + nincrnh4(i,j)
+               nincrno3(i,j) = abs(chngfrac(i,j))*no3_mass(i,j)
+               ngrsumno3(i)  = ngrsumno3(i) + nincrno3(i,j)
+            endif
 
           else if(fraciord(i,j).eq.0)then
 
             ! Not in use. JM Jun 2014.
 !           all npp used for expansion becomes litter
-            !incrlitr(i,j) =max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)* pfcancmx(i,j)
-            incrlitr(i,j) =0.
-            grsumlit(i)=grsumlit(i)+incrlitr(i,j)
+            !cincrlitr(i,j) =max(0.0,nppveg(i,j))*(deltat/963.62)*lambda(i,j)* pfcancmx(i,j)
+            cincrlitr(i,j)= 0.
+            cgrsumlit(i)  = cgrsumlit(i) + cincrlitr(i,j)
+            if (Ncycle_on) then
+               nincrlitr(i,j)= 0.
+               ngrsumlit(i)  = ngrsumlit(i) + nincrlitr(i,j)
+            endif !for Ncycle_on
 
           endif
 
@@ -1188,24 +1326,42 @@ do 300 j = k, k+numgrass-1
 660   continue
 !>
 !!if bare fraction decreases then chop off the litter and soil c
-!!from the decreased fraction and add it to grsumlit & grsumsoc
+!!from the decreased fraction and add it to grsumlit & cgrsumsol
 !!for spreading over the whole grid cell. if bare fraction increases
 !!then spread its litter and soil c uniformly over the increased fraction.
 !!
       do 680 i = il1, il2
         if(bareiord(i).eq.-1)then !decrease in bare area
 
-          incrlitr(i,iccp1) =(pbarefra(i)-barefrac(i))*litrmass(i,iccp1)
-          grsumlit(i)=grsumlit(i)+incrlitr(i,iccp1)
+          cincrlitr(i,iccp1) =(pbarefra(i)-barefrac(i))*litrmass(i,iccp1)
+          cgrsumlit(i)=cgrsumlit(i)+cincrlitr(i,iccp1)
+          cincrsoil(i,iccp1) = (pbarefra(i)-barefrac(i))*soilcmas(i,iccp1)
+          cgrsumsol(i)=cgrsumsol(i)+cincrsoil(i,iccp1)
 
-          incrsolc(i,iccp1) = (pbarefra(i)-barefrac(i))*soilcmas(i,iccp1)
-          grsumsoc(i)=grsumsoc(i)+incrsolc(i,iccp1)
+          if (Ncycle_on) then
+            nincrlitr(i,iccp1)=(pbarefra(i)-barefrac(i))*nlitrmass(i,iccp1)
+            ngrsumlit(i)      = ngrsumlit(i) + nincrlitr(i,iccp1)
+            nincrsoil(i,iccp1)=(pbarefra(i)-barefrac(i))*soilnmas(i,iccp1)
+            ngrsumsol(i)      = ngrsumsol(i)+nincrsoil(i,iccp1)
+
+            nincrnh4(i,iccp1) =(pbarefra(i)-barefrac(i))*nh4_mass(i,iccp1)
+            ngrsumnh4(i)      = ngrsumnh4(i)+nincrnh4(i,iccp1)
+            nincrno3(i,iccp1) =(pbarefra(i)-barefrac(i))*no3_mass(i,iccp1)
+            ngrsumno3(i)      = ngrsumno3(i)+nincrno3(i,iccp1)
+          endif !for Ncycle_on
 
         else if(bareiord(i).eq.1)then ! increase in bare area
 
           term = pbarefra(i)/barefrac(i)
           litrmass(i,iccp1)=litrmass(i,iccp1)*term
           soilcmas(i,iccp1)=soilcmas(i,iccp1)*term
+
+          if (Ncycle_on) then
+             nlitrmass(i,iccp1)=nlitrmass(i,iccp1)*term
+             soilnmas(i,iccp1) =soilnmas(i,iccp1) *term
+             nh4_mass(i,iccp1) =nh4_mass(i,iccp1) *term
+             no3_mass(i,iccp1) =no3_mass(i,iccp1) *term
+          endif !for Ncycle_on
 
         endif
 680   continue
@@ -1218,12 +1374,23 @@ do 300 j = k, k+numgrass-1
         do 691 i = il1, il2
           if(.not. pftexist(i,j).and.fcancmx(i,j).lt.1.0e-05)then
 
-            incrlitr(i,j)= incrlitr(i,j)+fcancmx(i,j)*(gleafmas(i,j)+bleafmas(i,j)+ &
+            cincrlitr(i,j)= cincrlitr(i,j)+fcancmx(i,j)*(gleafmas(i,j)+bleafmas(i,j)+ &
                            stemmass(i,j)+rootmass(i,j)+litrmass(i,j))
-            grsumlit(i)  = grsumlit(i)+ incrlitr(i,j)
+            cgrsumlit(i)  = cgrsumlit(i)+ cincrlitr(i,j)
+            cincrsoil(i,j)= cincrsoil(i,j)+fcancmx(i,j)*soilcmas(i,j)
+            cgrsumsol(i)  = cgrsumsol(i)+cincrsoil(i,j)
 
-            incrsolc(i,j)= incrsolc(i,j)+fcancmx(i,j)*soilcmas(i,j)
-            grsumsoc(i)  = grsumsoc(i)+incrsolc(i,j)
+            if (Ncycle_on) then
+               nincrlitr(i,j)= nincrlitr(i,j)+ fcancmx(i,j)*(ngleafmas(i,j)+nbleafmas(i,j)+ &
+                               nstemmass(i,j)+ nrootmass(i,j) + nlitrmass(i,j))
+               ngrsumlit(i)  = ngrsumlit(i)  + nincrlitr(i,j)
+               nincrsoil(i,j)= nincrsoil(i,j)+ fcancmx(i,j)*soilnmas(i,j)
+               ngrsumsol(i)  = ngrsumsol(i)  + nincrsoil(i,j)
+               nincrnh4(i,j) = nincrnh4(i,j) + fcancmx(i,j)*nh4_mass(i,j)
+               ngrsumnh4(i)  = ngrsumnh4(i)  + nincrnh4(i,j)
+               nincrno3(i,j) = nincrno3(i,j) + fcancmx(i,j)*no3_mass(i,j)
+               ngrsumno3(i)  = ngrsumno3(i)  + nincrno3(i,j)
+            endif !for Ncycle_on
 
             barefrac(i)  = barefrac(i)+fcancmx(i,j)
 
@@ -1231,8 +1398,16 @@ do 300 j = k, k+numgrass-1
 !>barefrac over the bare fraction.
 
             term = (barefrac(i)-fcancmx(i,j))/barefrac(i)
+
             litrmass(i,iccp1) = litrmass(i,iccp1)*term
             soilcmas(i,iccp1) = soilcmas(i,iccp1)*term
+
+            if (Ncycle_on) then
+               nlitrmass(i,iccp1)= nlitrmass(i,iccp1)*term
+               soilnmas(i,iccp1) = soilnmas(i,iccp1) *term
+               nh4_mass(i,iccp1) = nh4_mass(i,iccp1) *term
+               no3_mass(i,iccp1) = no3_mass(i,iccp1) *term
+            endif !for Ncycle_on
 
             fcancmx(i,j)=0.0 !FLAG could this cause problems since it is 0 and not seed? JM May 27
 
@@ -1245,8 +1420,16 @@ do 300 j = k, k+numgrass-1
       do 700 j = 1, icc
         do 701 i = il1, il2
           if(fcancmx(i,j).gt.zero)then
-            litrmass(i,j)=litrmass(i,j)+grsumlit(i)
-            soilcmas(i,j)=soilcmas(i,j)+grsumsoc(i)
+            litrmass(i,j)=litrmass(i,j)+cgrsumlit(i)
+            soilcmas(i,j)=soilcmas(i,j)+cgrsumsol(i)
+
+            if (Ncycle_on) then
+               nlitrmass(i,j)= nlitrmass(i,j)+ ngrsumlit(i)
+               soilnmas(i,j) = soilnmas(i,j) + ngrsumsol(i)
+               nh4_mass(i,j) = nh4_mass(i,j) + ngrsumnh4(i)
+               no3_mass(i,j) = no3_mass(i,j) + ngrsumno3(i)
+            endif !for Ncycle_on
+
           else
             gleafmas(i,j)=0.0
             bleafmas(i,j)=0.0
@@ -1254,17 +1437,41 @@ do 300 j = k, k+numgrass-1
             rootmass(i,j)=0.0
             litrmass(i,j)=0.0
             soilcmas(i,j)=0.0
+
+            if (Ncycle_on) then
+              ngleafmas(i,j)=0.0
+              nbleafmas(i,j)=0.0
+              nstemmass(i,j)=0.0
+              nrootmass(i,j)=0.0
+              nlitrmass(i,j)=0.0
+              soilnmas(i,j) =0.0
+              nh4_mass(i,j) =0.0
+              no3_mass(i,j) =0.0
+            endif !for Ncycle_on
+
           endif
 701     continue
 700   continue
 
       do 720 i = il1, il2
         if(barefrac(i).gt.zero)then
-          litrmass(i,iccp1)=litrmass(i,iccp1)+grsumlit(i)
-          soilcmas(i,iccp1)=soilcmas(i,iccp1)+grsumsoc(i)
+          litrmass(i,iccp1)=litrmass(i,iccp1)+cgrsumlit(i)
+          soilcmas(i,iccp1)=soilcmas(i,iccp1)+cgrsumsol(i)
+          if (Ncycle_on) then
+             nlitrmass(i,iccp1)=nlitrmass(i,iccp1)+ngrsumlit(i)
+             soilnmas(i,iccp1) =soilnmas(i,iccp1) +ngrsumsol(i)
+             nh4_mass(i,iccp1) =nh4_mass(i,iccp1) +ngrsumnh4(i)
+             no3_mass(i,iccp1) =no3_mass(i,iccp1) +ngrsumno3(i)
+          endif !for Ncycle_on
         else
           litrmass(i,iccp1)=0.0
           soilcmas(i,iccp1)=0.0
+          if (Ncycle_on) then
+            nlitrmass(i,iccp1)=0.0
+            soilnmas(i,iccp1) =0.0
+            nh4_mass(i,iccp1) =0.0
+            no3_mass(i,iccp1) =0.0
+          endif !for Ncycle_on
         endif
 720   continue
 
@@ -1295,16 +1502,30 @@ do 300 j = k, k+numgrass-1
 
       do 800 j = 1, icc
         do 801 i = il1, il2
-          vgbiomas(i)=vgbiomas(i)+fcancmx(i,j)*(gleafmas(i,j)+ &
-                      bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
-          gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j)
-          gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j)
+          vgbiomas(i) =vgbiomas(i)  + fcancmx(i,j)*(gleafmas(i,j)+ &
+                       bleafmas(i,j)+ stemmass(i,j) + rootmass(i,j))
+          gavgltms(i) =gavgltms(i)  + fcancmx(i,j)*litrmass(i,j)
+          gavgscms(i) =gavgscms(i)  + fcancmx(i,j)*soilcmas(i,j)
+          if (Ncycle_on) then
+             nvgbiomas(i)=nvgbiomas(i)   + fcancmx(i,j)*(ngleafmas(i,j)+ &
+                          nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j))
+             ngavgltms(i) =ngavgltms(i)  + fcancmx(i,j)*nlitrmass(i,j)
+             gavgsnms(i)  =gavgsnms(i)   + fcancmx(i,j)*soilnmas(i,j)
+             ngavgnh4ms(i)=ngavgnh4ms(i) + fcancmx(i,j)*nh4_mass(i,j)
+             ngavgno3ms(i)=ngavgno3ms(i) + fcancmx(i,j)*no3_mass(i,j)
+          endif !for Ncycle_on
 801     continue
 800   continue
 
       do 810 i = il1, il2
-        gavgltms(i)=gavgltms(i)+( barefrac(i)*litrmass(i,iccp1) )
-        gavgscms(i)=gavgscms(i)+( barefrac(i)*soilcmas(i,iccp1) )
+        gavgltms(i) =gavgltms(i) +( barefrac(i)*litrmass(i,iccp1) )
+        gavgscms(i) =gavgscms(i) +( barefrac(i)*soilcmas(i,iccp1) )
+        if (Ncycle_on) then
+           ngavgltms(i) =ngavgltms(i)  +( barefrac(i)*nlitrmass(i,iccp1))
+           gavgsnms(i)  =gavgsnms(i)   +( barefrac(i)*soilnmas(i,iccp1) )
+           ngavgnh4ms(i)=ngavgnh4ms(i) +( barefrac(i)*nh4_mass(i,iccp1) )
+           ngavgno3ms(i)=ngavgno3ms(i) +( barefrac(i)*no3_mass(i,iccp1) )
+        endif !for Ncycle_on
 810   continue
 !>
 !>and finally we check the c balance. we were supposed to use a
@@ -1317,25 +1538,42 @@ do 300 j = k, k+numgrass-1
        if (.not. crop(j)) then
         do 831 i = il1, il2
 
-          biomasvg(i,j) = fcancmx(i,j)* & 
-                          (gleafmas(i,j)+bleafmas(i,j)+stemmass(i,j)+rootmass(i,j)) 
-          pbiomasvg(i,j)= pfcancmx(i,j)* & 
-                          (pglfmass(i,j)+pblfmass(i,j)+protmass(i,j)+pstmmass(i,j)) 
+          biomasvg(i,j) = fcancmx(i,j)* (gleafmas(i,j) + bleafmas(i,j) + &
+                                         stemmass(i,j) + rootmass(i,j))
+          pbiomasvg(i,j)= pfcancmx(i,j)*(pglfmass(i,j) + pblfmass(i,j) + &
+                                         protmass(i,j) + pstmmass(i,j))
+
+          if (Ncycle_on) then
+             nbiomasvg(i,j) = fcancmx(i,j)* (ngleafmas(i,j) + nbleafmas(i,j) + &
+                                             nstemmass(i,j) + nrootmass(i,j))
+             npbiomasvg(i,j)= pfcancmx(i,j)*(npglfmass(i,j) + npblfmass(i,j) + &
+                                             nprotmass(i,j) + npstmmass(i,j))
+          endif !for Ncycle_on
 
 !         part of npp that we will use later for allocation
-          putaside(i,j)= add2allo(i,j)*fcancmx(i,j) 
+          putaside(i,j)= add2allo(i,j)*fcancmx(i,j)
 
           gavgputa(i)  = gavgputa(i) + putaside(i,j)
 
 !         litter added to bare
-          barelitr(i,j)= grsumlit(i)*fcancmx(i,j) 
-          ownlitr(i,j) = incrlitr(i,j) 
+          barelitr(i,j)= cgrsumlit(i)*fcancmx(i,j)
+          ownlitr(i,j) = cincrlitr(i,j)
+          if (Ncycle_on) then
+             nbarelitr(i,j)= ngrsumlit(i)*fcancmx(i,j)
+             nownlitr(i,j) = nincrlitr(i,j)
+          endif !for Ncycle_on
 
 !         soil c added to bare
-          baresolc(i,j)= grsumsoc(i)*fcancmx(i,j) 
-          ownsolc(i,j) = incrsolc(i,j) 
+          baresolc(i,j)= cgrsumsol(i)*fcancmx(i,j)
+          ownsolc(i,j) = cincrsoil(i,j)
 
           add2dead(i) = add2dead(i) + barelitr(i,j) + baresolc(i,j)
+
+          if (Ncycle_on) then
+             baresoln(i,j)= ngrsumsol(i)*fcancmx(i,j)
+             ownsoln(i,j) = nincrsoil(i,j)
+             nadd2dead(i) = nadd2dead(i) + nbarelitr(i,j) + baresoln(i,j)
+          endif !for Ncycle_on
 
 !         Not in use. JM Jun 2014.
 !         npp we had in first place to expand
@@ -1346,13 +1584,25 @@ do 300 j = k, k+numgrass-1
 
           deadmass(i,j)=fcancmx(i,j)*(litrmass(i,j)+soilcmas(i,j))
           pdeadmas(i,j)=pfcancmx(i,j)*(pltrmass(i,j)+psocmass(i,j))
+          if (Ncycle_on) then
+             ndeadmass(i,j)=fcancmx(i,j)* (nlitrmass(i,j)+soilnmas(i,j))
+             npdeadmas(i,j)=pfcancmx(i,j)*(npltrmass(i,j)+psonmass(i,j))
+          endif !for Ncycle_on
 
 !!total mass before competition
-          befrmass=pbiomasvg(i,j)+nppvegar(i,j)+pdeadmas(i,j)
+          befrmass = pbiomasvg(i,j) + nppvegar(i,j) + pdeadmas(i,j)
+          if (Ncycle_on) then
+             nbefrmass = npbiomasvg(i,j) + npdeadmas(i,j)
+          endif !for Ncycle_on
 
 !!total mass after competition
-          aftrmass=biomasvg(i,j)+putaside(i,j)+deadmass(i,j)- &
-                  barelitr(i,j)-baresolc(i,j)+ownlitr(i,j)+ownsolc(i,j)
+          aftrmass = biomasvg(i,j) + putaside(i,j) + deadmass(i,j) - &
+                     barelitr(i,j) - baresolc(i,j) + ownlitr(i,j)  + &
+                     ownsolc(i,j)
+          if (Ncycle_on) then
+             naftrmass= nbiomasvg(i,j)+ ndeadmass(i,j)- nbarelitr(i,j)- &
+                        baresoln(i,j) + nownlitr(i,j) + ownsoln(i,j)
+          endif !for Ncycle_on
 
           if(abs(befrmass-aftrmass).gt.tolrance)then
             write(6,*)'total biomass for pft',j,', and grid cell =',i
@@ -1386,6 +1636,36 @@ do 300 j = k, k+numgrass-1
             call xit('competition',-8)
           endif
 
+          if(abs(nbefrmass-naftrmass).gt.tolrance .and. Ncycle_on)then
+            write(6,*)'total nbiomass for pft',j,', and grid cell =',i
+            write(6,*)'does not balance before and after competition'
+            write(6,*)' '
+            write(6,*)'chngfrac(',i,',',j,')=',chngfrac(i,j)
+            write(6,*)'fraciord(',i,',',j,')=',fraciord(i,j)
+            write(6,*)' '
+            write(6,*)'npbiomasvg(',i,',',j,')=',npbiomasvg(i,j)
+            write(6,*)'npdeadmas(',i,',',j,')=',npdeadmas(i,j)
+            write(6,*)' '
+            write(6,*)'nbiomasvg(',i,',',j,')=',nbiomasvg(i,j)
+            write(6,*)'ndeadmass(',i,',',j,')=',ndeadmass(i,j)
+            write(6,*)' '
+            write(6,*)'before nbiomass density = ',ngleafmas(i,j)+ &
+                  nbleafmas(i,j)+nstemmass(i,j)+nrootmass(i,j)
+            write(6,*)'after  nbiomass density = ',npglfmass(i,j)+ &
+                 npblfmass(i,j)+nprotmass(i,j)+npstmmass(i,j)
+            write(6,*)' '
+            write(6,*)'nbarelitr(',i,',',j,')=',nbarelitr(i,j)
+            write(6,*)'baresoln(',i,',',j,')=',baresoln(i,j)
+            write(6,*)'nownlitr(',i,',',j,')=',nownlitr(i,j)
+            write(6,*)'ownsoln(',i,',',j,')=',ownsoln(i,j)
+            write(6,*)' '
+            write(6,*)'fcancmx(',i,',',j,')=',fcancmx(i,j)
+            write(6,*)'pfcancmx(',i,',',j,')=',pfcancmx(i,j)
+            write(6,*)' '
+            write(6,*)'abs(nbefrmass-naftrmass)=',abs(nbefrmass-naftrmass)
+            call xit('competition',-9)
+          endif
+
 831     continue
        endif
 830   continue
@@ -1397,13 +1677,23 @@ do 300 j = k, k+numgrass-1
           deadmass(i,j)=barefrac(i)*(litrmass(i,j)+soilcmas(i,j))
           pdeadmas(i,j)=pbarefra(i)*(pltrmass(i,j)+psocmass(i,j))
 
-          add2dead(i)=(grsumlit(i)+grsumsoc(i))*barefrac(i)
+          add2dead(i)=(cgrsumlit(i)+cgrsumsol(i))*barefrac(i)
 
-          ownlitr(i,j)=incrlitr(i,j)
-          ownsolc(i,j)=incrsolc(i,j)
+          ownlitr(i,j)=cincrlitr(i,j)
+          ownsolc(i,j)=cincrsoil(i,j)
 
           befrmass=pdeadmas(i,j)+add2dead(i)
           aftrmass=deadmass(i,j)+ownlitr(i,j)+ownsolc(i,j)
+
+          if (Ncycle_on) then
+            ndeadmass(i,j)= barefrac(i)*(nlitrmass(i,j)+soilnmas(i,j))
+            npdeadmas(i,j)= pbarefra(i)*(npltrmass(i,j)+psonmass(i,j))
+            nadd2dead(i)  =(ngrsumlit(i)+ngrsumsol(i))*barefrac(i)
+            nownlitr(i,j) = nincrlitr(i,j)
+            ownsoln(i,j)  = nincrsoil(i,j)
+            nbefrmass     = npdeadmas(i,j)+nadd2dead(i)
+            naftrmass     = ndeadmass(i,j)+nownlitr(i,j)+ownsoln(i,j)
+          endif !for Ncycle_on
 
           if(abs(befrmass-aftrmass).gt.tolrance)then
             write(6,*)'total dead mass for grid cell =',i,'does not balance over bare'
@@ -1419,8 +1709,26 @@ do 300 j = k, k+numgrass-1
             write(6,*)'barefrac(',i,')=',barefrac(i)
             write(6,*)' '
             write(6,*)'abs(befrmass-aftrmass)=',abs(befrmass-aftrmass)
-            call xit('competition',-9)
+            call xit('competition',-10)
           endif
+
+          if(abs(befrmass-aftrmass).gt.tolrance .and. Ncycle_on)then
+            write(6,*)'total N dead mass for grid cell =',i,'does not balance over bare'
+            write(6,*)'npdeadmas(',i,',',j,')=',npdeadmas(i,j)
+            write(6,*)'nadd2dead(',i,') term=',nadd2dead(i)
+            write(6,*)'ndeadmass(',i,',',j,')=',ndeadmass(i,j)
+            write(6,*)' '
+            write(6,*)'nownlitr(',i,',',j,')=',nownlitr(i,j)
+            write(6,*)'nownsolc(',i,',',j,')=',ownsoln(i,j)
+            write(6,*)' '
+            write(6,*)'pbarefra(',i,')=',pbarefra(i)
+            write(6,*)'bareiord(',i,') =',bareiord(i)
+            write(6,*)'barefrac(',i,')=',barefrac(i)
+            write(6,*)' '
+            write(6,*)'abs(nbefrmass-naftrmass)=',abs(nbefrmass-naftrmass)
+            call xit('competition',-11)
+          endif
+
 851     continue
 
       return

@@ -192,12 +192,12 @@ subroutine    luc(il1,         il2,           nilg,         nol2pfts,       &
                   nbleafmas,   nstemmass,     nstemmass_ns, nstemmass_s,    &
                   nrootmass,   nrootmass_ns,  nrootmass_s,  nlitrmass,      &
                   soilnmas,    nh4_mass,      no3_mass,                     &
-!---------------- updates above this line, outputs below --------------------
+!---------------- updated above this line, outputs below --------------------
                   lucemcom,    lucltrin,      lucsocin)
 !
 !----------------------------------------------------------------------------
 !
-!     24  July 2019  - N cycle related parts are added
+!     24  July 2019  - Add in N cycle related parts, cleaned up code
 !     A. Asaadi
 !
 !     31  Jan 2014  - Moved parameters to global file (ctem_params.f90)
@@ -1080,7 +1080,7 @@ subroutine    luc(il1,         il2,           nilg,         nol2pfts,       &
 
 !>the combusted c is used to find the c flux that we can release into the atmosphere.
 
-        lucemcom(i)=cgrdencom(i)
+        lucemcom(i) =cgrdencom(i)
 !>this is flux in kg c/m2.day that will be emitted
         lucltrin(i)=cgrdenpap(i) ! flux in kg c/m2.day
         lucsocin(i)=cgrdenfur(i) ! flux in kg c/m2.day
