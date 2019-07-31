@@ -217,7 +217,7 @@ real, dimension(ilg,icc) :: pftareab    !<areas of different pfts in a grid cell
                                         !<pft area before fire \f$(km^2)\f$
 
 
-real :: ymin, ymax, slope, tmp1, tmp2
+real :: ymin, ymax, slope
 real :: soilterm  !<temporary variable
 real :: duffterm  !<temporary variable
 real :: extn_par1 !<parameter used in calculation of fire extinguishing probability
@@ -256,22 +256,17 @@ real, dimension(ilg,icc)   :: nstemltdt_s    !<N structural stem litter generate
 real, dimension(ilg,icc)   :: nrootltdt      !<N root litter generated due to disturbance \f$(g N/m^2)\f$
 real, dimension(ilg,icc)   :: nrootltdt_ns   !<N non-structural root litter generated due to disturbance \f$(g N/m^2)\f$
 real, dimension(ilg,icc)   :: nrootltdt_s    !<N structural root litter generated due to disturbance \f$(g N/m^2)\f$
-
-
-!note the following N burned will be converted to a trace gas
-!emission or aerosol on the basis of emission factors.
-
-real, dimension(ilg,icc)   :: glniemls      !<green leaf N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: glniemls_ns   !<non-structural green leaf N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: glniemls_s    !<structural green leaf N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: blniemls      !<brown leaf N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: stniemls      !<stem N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: stniemls_ns   !<non-structural stem N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: stniemls_s    !<structural stem N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: rtniemls      !<root N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: rtniemls_ns   !<non-structural root N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: rtniemls_s    !<structural root N emission losses, \f$g N/m^2\f$
-real, dimension(ilg,icc)   :: ltrnemls      !<litter N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: glniemls       !<green leaf N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: glniemls_ns    !<non-structural green leaf N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: glniemls_s     !<structural green leaf N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: blniemls       !<brown leaf N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: stniemls       !<stem N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: stniemls_ns    !<non-structural stem N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: stniemls_s     !<structural stem N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: rtniemls       !<root N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: rtniemls_ns    !<non-structural root N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: rtniemls_s     !<structural root N emission losses, \f$g N/m^2\f$
+real, dimension(ilg,icc)   :: ltrnemls       !<litter N emission losses, \f$g N/m^2\f$
 
 Ncycle_on => c_switch%Ncycle_on
 
@@ -279,8 +274,6 @@ Ncycle_on => c_switch%Ncycle_on
 !     ------------------------------------------------------------------
 !     Constants and parameters are located in ctem_params.f90
 !     -----------------------------------------------------------------
-tmp1=0.0
-tmp2=0.0
 !>initialize required arrays to zero, or assign value
 
       do 140 j = 1,icc

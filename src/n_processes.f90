@@ -49,8 +49,8 @@ use ctem_params, only : ilg, ignd, ican, icc, iccp1, pftlist, pi, fertstd, ferte
 implicit none
 
 !
-!ignd - no. of soil layers (currently 3)
-!icc  - no. of ctem plant function types, currently 9
+!ignd - no. of soil layers
+!icc  - no. of ctem plant function types
 !iccp1- = icc + 1 for the bare ground
 !ilg  - no. of grid cells in latitude circle
 !
@@ -690,10 +690,10 @@ do 160 j = 1, iccp1
                               + nstemmass(i,j) + nrootmass(i,j)
       endif
 
-      fNnetlandveg(i,j)=  bnfveg(i,j)     + appl_fert(i,j)   + (0.5*ndeposit(i)/365.) &
-                        - nvolveg(i,j)    - nleachveg(i,j)   - no_nitveg(i,j)         &
-                        - n2o_nitveg(i,j) - no_denitveg(i,j) - n2o_denitveg(i,j)      &
-                        - n2_denitveg(i,j)
+      fNnetlandveg(i,j)=  real(spinfast)*(  bnfveg(i,j)      + appl_fert(i,j)   + (ndeposit(i)/365.) &
+                                          - nvolveg(i,j)     - nleachveg(i,j)   - no_nitveg(i,j)     &
+                                          - n2o_nitveg(i,j)  - no_denitveg(i,j) - n2o_denitveg(i,j)  &
+                                          - n2_denitveg(i,j))
 
 170  continue
 160  continue
