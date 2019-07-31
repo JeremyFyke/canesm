@@ -566,8 +566,6 @@ real,dimension(ilg,icc), intent(out)      :: nvgbiomas_veg          !<vegetation
 real,dimension(ilg), intent(inout)        :: nvgbiomas              !<grid avg. vegetation N biomass (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1), intent(out)    :: fNnetlandveg           !<net terrestrial N flux (\f$g N/m^2 day\f$)
 real,dimension(ilg), intent(out)          :: fNnetland              !<grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
-!real,dimension(ilg)      :: ngavgltms               !< grid avg. N litter mass (\f$g N/m^2\f$)
-!real,dimension(ilg), intent(inout)      :: gavgsnms               !< grid avg. soil N mass (\f$g N/m^2\f$)
 
 
 !--------------- Local variables:

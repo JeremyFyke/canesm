@@ -1207,6 +1207,7 @@ contains
         real :: startTime,endTime
         logical :: dummyVar
         integer :: lastDOY
+        character(4) :: seqstring
 
         readMetStartYear  => c_switch%readMetStartYear
         readMetEndYear    => c_switch%readMetEndYear
@@ -1266,11 +1267,10 @@ contains
             else
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthOfFile,real(CO2Time),real(fixedYearCO2))
-                if (arrindex == 0) stop ('getInput says: The CO2 file does not contain requested year')
-
-                ! We read in only the suggested year
-                i = 1 ! offline nlat is always 1 so just set
-                co2concrow(i,:) = ncGet1DVar(CO2id, trim(co2VarName), start = [arrindex], count = [1])
+                if (arrindex == 0) stop ('getInput says: The CO2 file does not contain first requested year')
+                  ! We read in only the suggested year
+                  i = 1 ! offline nlat is always 1 so just set
+                  co2concrow(i,:) = ncGet1DVar(CO2id, trim(co2VarName), start = [arrindex], count = [1])
             end if
 
         case ('CH4') ! Methane concentration
@@ -1294,11 +1294,10 @@ contains
             else
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthOfFile,real(CH4Time),real(fixedYearCH4))
-                if (arrindex == 0) stop ('getInput says: The CH4 file does not contain requested year')
-
-                ! We read in only the suggested year
-                i = 1 ! offline nlat is always 1 so just set
-                ch4concrow(i,:) = ncGet1DVar(ch4id, trim(ch4VarName), start = [arrindex], count = [1])
+                if (arrindex == 0) stop ('getInput says: The CH4 file does not contain first requested year')
+                  ! We read in only the suggested year
+                  i = 1 ! offline nlat is always 1 so just set
+                  ch4concrow(i,:) = ncGet1DVar(ch4id, trim(ch4VarName), start = [arrindex], count = [1])
             end if
 
         case ('POPD') ! Population density
@@ -1335,12 +1334,10 @@ contains
             else
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthOfFile,real(POPDTime),real(fixedYearPOPD))
-                if (arrindex == 0) stop ('getInput says: The POPD file does not contain requested year')
-
-                ! We read in only the suggested year
-                i = 1 ! offline nlat is always 1 so just set
-                popdinrow(i,:) = ncGet1DVar(popid, trim(popVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
-
+                if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
+                  ! We read in only the suggested year
+                  i = 1 ! offline nlat is always 1 so just set
+                  popdinrow(i,:) = ncGet1DVar(popid, trim(popVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
             end if
 
          case ('LGHT') ! Lightning strikes
@@ -1367,8 +1364,8 @@ contains
                 startTime = real(readMetStartYear) * 10000. + 1. * 100. + 1.
                 endTime = real(readMetEndYear) * 10000. + 12. * 100. + 31.
                 arrindex = checkForTime(lengthOfFile,fileTime,startTime)
+                if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested year')
 
-                if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
                 arrindex2 = checkForTime(lengthOfFile,fileTime,endTime)
                 if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
                 ntimes=arrindex2-arrindex+1
@@ -1387,10 +1384,8 @@ contains
                 startTime = real(fixedYearLGHT) * 10000. + 1. * 100. + 1.
 
                 arrindex = checkForTime(lengthOfFile,fileTime,startTime)
-                if (arrindex == 0) stop ('getInput says: The LGHT file does not contain requested year')
-
+                if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested year')
                 ! We read in only the suggested year of daily inputs
-
                 ! If we are using leap years, check if that year is a leap year
                 call findLeapYears(fixedYearLGHT,dummyVar,lastDOY)
 
@@ -1434,12 +1429,10 @@ contains
             else
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthOfFile,real(LUCTime),real(fixedYearLUC))
-                if (arrindex == 0) stop ('getInput says: The LUC file does not contain requested year')
-
-                ! We read in only the suggested year
-                i = 1 ! offline nlat is always 1 so just set
-                m = 1 ! FLAG this is set up only for 1 tile at PRESENT! JM
-
+                if (arrindex == 0) stop ('getInput says: The LUC file does not contain first requested year')
+                  ! We read in only the suggested year
+                  i = 1 ! offline nlat is always 1 so just set
+                  m = 1 ! FLAG this is set up only for 1 tile at PRESENT! JM
                 if (nmos .ne. 1) stop ('getInput for LUC is not setup for more than one tile at present!')
 
                 fcancmxrow(i,m,:) = ncGet1DVar(lucid, trim(lucVarName), start = [lonloc,latloc,1,arrindex], count = [1,1,icc,1])
@@ -1470,9 +1463,9 @@ contains
               else
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(FERTime),real(fixedYearFER))
-                 if (arrindex == 0) stop ('getInput says: The FER file does not contain requested year')
-                 ! We read in only the suggested year
-                 i = 1 ! offline nlat is always 1 so just set
+                 if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
+                   ! We read in only the suggested year
+                   i = 1 ! offline nlat is always 1 so just set
                  nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
               endif
 !           deallocate(fileTime)
@@ -1502,10 +1495,10 @@ contains
               else
                  !Find the requested year in the file.
                  arrindex = checkForTime(lengthOfFile,real(DEPTime),real(fixedYearDEP))
-                 if (arrindex == 0) stop ('getInput says: The DEP file does not contain requested year')
+                 if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
+                   ! We read in only the suggested year
+                   i = 1 ! offline nlat is always 1 so just set
 
-                 ! We read in only the suggested year
-                 i = 1 ! offline nlat is always 1 so just set
                  ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
                  if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               endif
@@ -1693,8 +1686,13 @@ contains
                 lengthTime = size(FERTime)
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
-                i = 1 ! offline nlat is always 1 so just set
-                nfertilrow(:,i) = FERFromFile(arrindex)
+                if (arrindex == 0) then
+                  write (seqstring,'(I0)') yearNeeded
+                  call abandonCell('updateInput says: The FER file does not contain requested year: '//seqstring)
+                else
+                  i = 1 ! offline nlat is always 1 so just set
+                  nfertilrow(:,i) = FERFromFile(arrindex)
+                endif
             endif
 
 	      case ('DEP') ! Nitrogen Deposition
@@ -1703,8 +1701,13 @@ contains
                 lengthTime = size(DEPTime)
                 ! Find the requested year in the file.
                 arrindex = checkForTime(lengthTime,real(DEPTime),real(yearNeeded))
-                i = 1 ! offline nlat is always 1 so just set
-                ndepositrow(:,i) = DEPFromFile(arrindex)
+                if (arrindex == 0) then
+                  write (seqstring,'(I0)') yearNeeded
+                  call abandonCell('updateInput says: The DEP file does not contain requested year: '//seqstring)
+                else
+                  i = 1 ! offline nlat is always 1 so just set
+                  ndepositrow(:,i) = DEPFromFile(arrindex)
+                endif
             endif
 
         case('LGHT')
