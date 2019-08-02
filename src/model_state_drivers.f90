@@ -1333,7 +1333,7 @@ contains
 
             else
                 ! Find the requested year in the file.
-                arrindex = checkForTime(lengthOfFile,real(POPDTime),real(fixedYearPOPD))
+                arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearPOPD))
                 if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
                   ! We read in only the suggested year
                   i = 1 ! offline nlat is always 1 so just set

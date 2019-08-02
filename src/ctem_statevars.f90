@@ -1402,6 +1402,7 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: gleafmas_yr    !<
       real, allocatable, dimension(:,:,:) :: gleafmasns_yr  !<
       real, allocatable, dimension(:,:,:) :: gleafmass_yr   !<
+      real, allocatable, dimension(:,:,:) :: bleafmas_yr    !<
       real, allocatable, dimension(:,:,:) :: stemmass_yr    !<
       real, allocatable, dimension(:,:,:) :: stemmassns_yr  !<
       real, allocatable, dimension(:,:,:) :: stemmasss_yr   !<
@@ -1531,6 +1532,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: gleafmas_yr_g    !<
     real, allocatable, dimension(:) :: gleafmasns_yr_g  !<
     real, allocatable, dimension(:) :: gleafmass_yr_g   !<
+    real, allocatable, dimension(:) :: bleafmas_yr_g    !<
     real, allocatable, dimension(:) :: stemmass_yr_g    !<
     real, allocatable, dimension(:) :: stemmassns_yr_g  !<
     real, allocatable, dimension(:) :: stemmasss_yr_g   !<
@@ -1662,6 +1664,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: gleafmas_yr_t   !<
       real, allocatable, dimension(:,:) :: gleafmasns_yr_t !<
       real, allocatable, dimension(:,:) :: gleafmass_yr_t  !<
+      real, allocatable, dimension(:,:) :: bleafmas_yr_t   !<
       real, allocatable, dimension(:,:) :: stemmass_yr_t   !<
       real, allocatable, dimension(:,:) :: stemmassns_yr_t !<
       real, allocatable, dimension(:,:) :: stemmasss_yr_t  !<
@@ -2845,6 +2848,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%gleafmas_yr (nlat,nmos,icc),&
          ctem_yr%gleafmasns_yr (nlat,nmos,icc),&
          ctem_yr%gleafmass_yr (nlat,nmos,icc),&
+         ctem_yr%bleafmas_yr (nlat,nmos,icc),&
          ctem_yr%stemmass_yr (nlat,nmos,icc),&
          ctem_yr%stemmassns_yr (nlat,nmos,icc),&
          ctem_yr%stemmasss_yr (nlat,nmos,icc),&
@@ -2962,6 +2966,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%gleafmas_yr_g (nlat),&
          ctem_grd_yr%gleafmasns_yr_g (nlat),&
          ctem_grd_yr%gleafmass_yr_g (nlat),&
+         ctem_grd_yr%bleafmas_yr_g (nlat),&
          ctem_grd_yr%stemmass_yr_g (nlat),&
          ctem_grd_yr%stemmassns_yr_g (nlat),&
          ctem_grd_yr%stemmasss_yr_g (nlat),&
@@ -3082,6 +3087,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%gleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmasns_yr_t (nlat,nmos),&
          ctem_tile_yr%gleafmass_yr_t (nlat,nmos),&
+         ctem_tile_yr%bleafmas_yr_t (nlat,nmos),&
          ctem_tile_yr%stemmass_yr_t (nlat,nmos),&
          ctem_tile_yr%stemmassns_yr_t (nlat,nmos),&
          ctem_tile_yr%stemmasss_yr_t (nlat,nmos),&
@@ -3958,6 +3964,7 @@ do i=1,nltest
     ctem_grd_yr%gleafmas_yr_g(i)   =0.0
     ctem_grd_yr%gleafmasns_yr_g(i) =0.0
     ctem_grd_yr%gleafmass_yr_g(i)  =0.0
+    ctem_grd_yr%bleafmas_yr_g(i)   =0.0
     ctem_grd_yr%stemmass_yr_g(i)   =0.0
     ctem_grd_yr%stemmassns_yr_g(i) =0.0
     ctem_grd_yr%stemmasss_yr_g(i)  =0.0
@@ -4080,6 +4087,7 @@ do i=1,nltest
         ctem_tile_yr%gleafmas_yr_t(i,m)   =0.0
         ctem_tile_yr%gleafmasns_yr_t(i,m) =0.0
         ctem_tile_yr%gleafmass_yr_t(i,m)  =0.0
+        ctem_tile_yr%bleafmas_yr_t(i,m)   =0.0
         ctem_tile_yr%stemmass_yr_t(i,m)   =0.0
         ctem_tile_yr%stemmassns_yr_t(i,m) =0.0
         ctem_tile_yr%stemmasss_yr_t(i,m)  =0.0
@@ -4202,6 +4210,7 @@ do i=1,nltest
             ctem_yr%gleafmas_yr(i,m,j)   =0.0
             ctem_yr%gleafmasns_yr(i,m,j) =0.0
             ctem_yr%gleafmass_yr(i,m,j)  =0.0
+            ctem_yr%bleafmas_yr(i,m,j)   =0.0
             ctem_yr%stemmass_yr(i,m,j)   =0.0
             ctem_yr%stemmassns_yr(i,m,j) =0.0
             ctem_yr%stemmasss_yr(i,m,j)  =0.0
