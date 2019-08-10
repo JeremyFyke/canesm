@@ -24,7 +24,7 @@ cpp1   ---- If radiative forcing being computed the flux profiles are needed.
 #endif
 
 cpp1   ---- Set the use of COSP
-#define use_cosp
+#undef use_cosp
 
 cpp1   ---- Set the saving of results for aerosol optical calculations.
 #define aodpth
