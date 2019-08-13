@@ -244,6 +244,7 @@ cat >> $jobdefs << end_jobdefs
   float1=$float1
   nemo_jpnij=$nemo_jpnij
   output_level=$output_level
+
   # Diagnostics options
   gssave=$gssave
   spsave=$spsave
