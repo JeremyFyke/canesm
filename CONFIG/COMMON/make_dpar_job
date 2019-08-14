@@ -352,6 +352,24 @@ cat >> $jobdefs << end_jobdefs
   # Variables needed for offline diagnostics
   nemo_config=$nemo_config
 
+  # netcdf conversion variables
+  pycmor_cmmt=$pycmor_cmmt
+  pycmor_repo=$pycmor_repo
+  pycmor_env=$pycmor_env
+  pycmor_exptab=$pycmor_exptab
+  pycmor_tabs2conv=$pycmor_tabs2conv
+  conda_path=$conda_path
+  source_id=$source_id
+  activity_id=$activity_id
+  experiment_id=$experiment_id
+  subexperiment_id=$subexperiment_id
+  rip_number=$rip_number
+  branch_time_in_parent=$branch_time_in_parent
+  branch_time_in_child=$branch_time_in_child
+  parent_runid=$parent_runid
+  start_time=$start_time
+  end_time=$end_time
+
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
   diag_uxxx=d$ch2
@@ -514,6 +532,13 @@ else
   TIMESERIES=''
 fi
 
+# Convert subset of output to netcdf files
+if [ $with_netcdf_conv -eq 1 ]; then
+  NETCDFCONV="canesm_netcdf_conv:1y"
+else
+  NETCDFCONV=""
+fi
+
 # Dump/delete files on ppp in a parallel job
 if [ $with_dump_hist -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 ]; then
   DUMPPOST="canesm_dump_post:${chunk_size}m"
@@ -523,7 +548,7 @@ fi
 
 # Parallel diagnostic job
 if [ $with_dpar -eq 1 ]; then
-  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
 else
   DIAGPAR=''
 fi
