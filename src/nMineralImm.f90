@@ -8,7 +8,7 @@
 
 
 subroutine nmineralimm(il1, il2, spinfast,  soilcmas,  c2nveg_litr, c2nveg_humus, &
-                       ltrestep, screstep, litrmass,                              &
+                       ltrestep, screstep,  litrmass,  co2conc,                   &
                        !--- input variables above this line                       !
                        nlitrmass, soilnmas, nh4_mass, no3_mass,                   &
                        !--- variables updated above this line                     !
@@ -20,7 +20,8 @@ subroutine nmineralimm(il1, il2, spinfast,  soilcmas,  c2nveg_litr, c2nveg_humus
 ! 04 March 2019: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, ntolerance, const_c2n_humus
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, ntolerance, &
+                        const_c2n_humus, initial_c2n
 
 implicit none
 
@@ -30,15 +31,16 @@ implicit none
 !ican: number of class pfts, currently 4
 
 !----- inputs
-integer                     :: il1             !<il1=1
-integer                     :: il2             !<il2=ilg (no. of grid cells in latitude circle)
-integer,intent(in)          :: spinfast        !<spinup factor for soil carbon & nitrogen pools
-real,dimension(ilg,iccp1)   :: ltrestep        !<litter c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
-real,dimension(ilg,iccp1)   :: screstep        !<soil c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
-real,dimension(ilg,iccp1)   :: c2nveg_litr     !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
-real,dimension(ilg,iccp1)   :: c2nveg_humus    !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
-real,dimension(ilg,iccp1)   :: soilcmas        !<soil carbon mass for individual PFTs + bare (\f$kg C/m^2\f$)
-real,dimension(ilg,iccp1)   :: litrmass        !<litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
+integer                                 :: il1               !<il1=1
+integer                                 :: il2               !<il2=ilg (no. of grid cells in latitude circle)
+integer,intent(in)                      :: spinfast          !<spinup factor for soil carbon & nitrogen pools
+real,intent(in),dimension(ilg,iccp1)    :: ltrestep          !<litter c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg,iccp1)    :: screstep          !<soil c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
+real,intent(in),dimension(ilg,iccp1)    :: c2nveg_litr       !<simulated C:N ratio for litter mass (\f$g C/g N\f$)
+real,intent(in),dimension(ilg,iccp1)    :: c2nveg_humus      !<simulated C:N ratio for humus mass (\f$g C/g N\f$)
+real,intent(in),dimension(ilg,iccp1)    :: soilcmas          !<soil carbon mass for individual PFTs + bare (\f$kg C/m^2\f$)
+real,intent(in),dimension(ilg,iccp1)    :: litrmass          !<litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
+real,intent(in),dimension(ilg)          :: co2conc           !<atmospheric CO2 concentration in ppm
 
 !----- outputs
 real,intent(out),dimension(ilg,iccp1)   :: nmineralveg_litr  !<N mineralization from litter pool (\f$g N/m^2 day\f$)
@@ -56,7 +58,7 @@ real,intent(inout),dimension(ilg,iccp1) :: no3_mass          !<nitrate (NO3-) ma
 integer i, j
 character(8) :: pftkind
 real :: frac_of_nh4, frac_of_no3 !<fractions of NH4+ & NO3-
-real :: temp
+real :: temp,scale_factor
 real,dimension(ilg,iccp1)   :: nlitrmass_in    !<incoming litter nitrogen mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)   :: soilnmas_in     !<incoming soil organic nitrogen mass before being uptaded (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1)   :: nh4_mass_in     !<incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
@@ -64,6 +66,7 @@ real,dimension(ilg,iccp1)   :: no3_mass_in     !<incoming nitrate (NO3-) pool be
 
 !------------------------------------------------------------------------------------------------------------------------
 temp = 0.0
+scale_factor= 0.0
 frac_of_nh4 = 0.0
 frac_of_no3 = 0.0
 
@@ -86,12 +89,16 @@ do 100 i = il1, il2
 do 120 i = il1, il2
    do 130 j = 1, iccp1
 
-          if (c2nveg_litr(i,j).ne.0.0) then
-              nmineralveg_litr(i,j) = 1000.*ltrestep(i,j)/c2nveg_litr(i,j)
+          !if (c2nveg_litr(i,j).ne.0.0) then
+              !nmineralveg_litr(i,j) = 1000.*ltrestep(i,j)/c2nveg_litr(i,j)
+          if (nlitrmass(i,j).ne.0.0) then
+              nmineralveg_litr(i,j) = 1000.*ltrestep(i,j)/(1000.*litrmass(i,j)/nlitrmass(i,j))
           endif
 
-          if (c2nveg_humus(i,j).ne.0.0) then
-              nmineralveg_humus(i,j)= 1000.*screstep(i,j)/c2nveg_humus(i,j)
+          !if (c2nveg_humus(i,j).ne.0.0) then
+              !nmineralveg_humus(i,j)= 1000.*screstep(i,j)/c2nveg_humus(i,j)
+          if (soilnmas(i,j).ne.0.0) then
+              nmineralveg_humus(i,j)= 1000.*screstep(i,j)/(1000.*soilcmas(i,j)/soilnmas(i,j))
           endif
 
           !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
@@ -117,18 +124,29 @@ do 120 i = il1, il2
 
 do 140 i = il1, il2
    do 150 j = 1, iccp1
-          if (j.le.icc) pftkind = pftlist(j)
+
           if (nh4_mass(i,j)+no3_mass(i,j).ne.0.0) then
               frac_of_nh4 = nh4_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
               frac_of_no3 = no3_mass(i,j)/(nh4_mass(i,j)+no3_mass(i,j))
-              nimmobilveg_nh4(i,j) = ( (1000.*soilcmas(i,j)/const_c2n_humus)-soilnmas(i,j) ) *frac_of_nh4
-              nimmobilveg_no3(i,j) = ( (1000.*soilcmas(i,j)/const_c2n_humus)-soilnmas(i,j) ) *frac_of_no3
+
+              !We let the C:N ratio of the humus pool to increase slightly above the constant value of 13.
+              !The increase in humus pool's C:N ratio under elevated co2 cocentration has been mentioned
+              !in other studies as well (e.g., Luo et al., 2006).
+              !As we have learnt from our co2-only runs, this adjustment will prevent too much reduction
+              !seen in the NH4+ pool which leads to reduction in N uptake by plant despite the increase
+              !seen in the plant N demand under elevated co2.
+
+              if (nlitrmass(i,j) .ne. 0.0) then
+                 scale_factor= (c2nveg_litr(i,j)/52.)**0.05
+              else
+                 scale_factor= 1.0
+              endif
+
+              nimmobilveg_nh4(i,j) = ( (1000.*soilcmas(i,j)/(const_c2n_humus*scale_factor))-soilnmas(i,j) )*frac_of_nh4
+              nimmobilveg_no3(i,j) = ( (1000.*soilcmas(i,j)/(const_c2n_humus*scale_factor))-soilnmas(i,j) )*frac_of_no3
+
               nimmobilveg_nh4(i,j) = max (nimmobilveg_nh4(i,j), 0.0)
               nimmobilveg_no3(i,j) = max (nimmobilveg_no3(i,j), 0.0)
-
-              ! !we may not need the following two lines when we complete the N cycle and adjust all the fluxes/pools
-              ! nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),0.5*nh4_mass(i,j))
-              ! nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),0.5*no3_mass(i,j))
 
               !prevent -ve pools when spinfast .gt. 1
               if (nimmobilveg_nh4(i,j).gt.(nmineralveg_litr(i,j)+nmineralveg_humus(i,j)) ) then
@@ -137,7 +155,7 @@ do 140 i = il1, il2
               nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),no3_mass(i,j)/real(spinfast))
 
           endif
-
+          temp = 0.0
 150 continue
 140 continue
 

@@ -11,7 +11,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, ntchrveg, gleafmas, gleafmas_ns, &
                        gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s,    &
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot,      &
-                       gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, afrleaf_redu_nh,          &
+                       gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, &
                        afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltrestep, screstep,    &
 !-------------------- inputs above this line
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,          &
@@ -128,6 +128,7 @@ real,intent(in), dimension(ilg,icc)      :: bl2ltr_grass_cflux !<litter carbon f
 real,intent(in), dimension(ilg,iccp1)    :: humtrsvg           !<humification rate individual PFTs + bare (\f$kg c/m^2\f$)
 real,intent(in), dimension(ilg,iccp1)    :: ltrestep           !<litter c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
 real,intent(in), dimension(ilg,iccp1)    :: screstep           !<soil c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
+real,intent(in), dimension(ilg)          :: co2conc            !<atmospheric CO2 concentration in ppm
 
 !----- outputs
 
@@ -611,7 +612,6 @@ do 140 j = 1, iccp1
 150  continue
 140  continue
 
-
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
 
      call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, soilPH,   &
@@ -645,6 +645,14 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen allocation to different plant's components
 
+! do j = 1, icc
+! do i = il1, il2
+!    if (ngleafmas(i,j).ne.0.0) c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
+!    if (nstemmass(i,j).ne.0.0) c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
+!    if (nrootmass(i,j).ne.0.0) c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
+! enddo
+! enddo
+
      call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, &
      ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,              &
      nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,       &
@@ -659,6 +667,12 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen litterfall from L, S, and R pools
 
+! do j = 1, icc
+! do i = il1, il2
+!    if (ngleafmas(i,j).ne.0.0) c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
+! enddo
+! enddo
+
      call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat,tltrleaf,&
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas,      &
      bleafmas, stemmass, rootmass, c2nveg_l, ngleafmas, ngleafmas_ns,          &
@@ -669,15 +683,29 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen humification from nlitter pool to humus pool
 
+! do j = 1, iccp1
+! do i = il1, il2
+!    if (nlitrmass(i,j).ne.0.0) c2nveg_litr(i,j)= litrmass(i,j)*1000./nlitrmass(i,j)
+! enddo
+! enddo
+
+
      call nhumific(il1, il2, sort, fcancmx, spinfast, deltat, humtrsvg,        &
      c2nveg_litr, nlitrmass, soilnmas, nhumtrsveg)
 
 
 !--- Nitrogen Mineralization & Immobilization
 
+! do j = 1, iccp1
+! do i = il1, il2
+!    if (nlitrmass(i,j).ne.0.0) c2nveg_litr(i,j) = litrmass(i,j)*1000./nlitrmass(i,j)
+!    if (soilnmas(i,j).ne.0.0 ) c2nveg_humus(i,j)= soilcmas(i,j)*1000./soilnmas(i,j)
+! enddo
+! enddo
+
      call nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, &
-     ltrestep, screstep, litrmass, nlitrmass, soilnmas, nh4_mass, no3_mass,    &
-     nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
+     ltrestep, screstep, litrmass, co2conc, nlitrmass, soilnmas, nh4_mass,     &
+     no3_mass, nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
 
 
 !--- Nitrogen vegetation biomass & net terrestrial nitrogen flux

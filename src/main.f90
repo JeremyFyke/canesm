@@ -3530,7 +3530,7 @@ contains
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,         &
                         &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,    &
                         &       USTARBS_GAacc_t, nfertilgat, ndepositgat, ROFBacc_t,     &
-                        &       QFCacc_t,                                                &
+                        &       QFCacc_t,      co2concgat,                               &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s,  &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s,  &

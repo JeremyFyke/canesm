@@ -27,7 +27,7 @@
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,       &
      &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,       &
      &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,         &
-     &                     QFC,                                           &
+     &                     QFC,      co2conc,                             &
 !    -------------- inputs used by ctem are above this line ----------
 !
      &                    stemmass, stemmass_ns, stemmass_s,              &
@@ -267,6 +267,8 @@ real, dimension(ilg), intent(in)      :: CFLUX_GA       !<aerodynamic conductanc
 real, dimension(ilg), intent(in)      :: USTARBS_GA     !<friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 real, dimension(ilg), intent(in)      :: ROFB           !<base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
 real, dimension(ilg,ignd), intent(in) :: QFC            !<water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
+
+real, dimension(ilg), intent(in)      :: co2conc        !< ATMOS. CO2 CONC. IN PPM
 !
 !--------------- updates
 !
@@ -2342,6 +2344,7 @@ if (Ncycle_on) then
                     leafns2s,              stemns2s,              rootns2s,              nol2pfts,             &
                     tltrleaf,              tltrstem,              tltrroot,              gl2bl_grass_cflux,    &
                     bl2ltr_grass_cflux,    re_alloc_sr2l,         ailcg,                 lfthrs,               &
+                    co2conc,                                                                                   &
                     afrleaf_redu_nh,       afrleaf_redu_sh,       lygleafmasmax,         lystemmassmax,        &
                     lyrootmassmax,         humtrsvg,              ltrestep,              screstep,             &
                     ngleafmas,             ngleafmas_g,           ngleafmas_ns,                                &
