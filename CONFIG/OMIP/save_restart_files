@@ -4,6 +4,7 @@ set -e
 # save restart files script
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+canesm_cfg_file=canesm.cfg
 runid_in_c=omip-cmoc	# Parent runid to be used as Coupler/NEMO restart
 date_in_c=1699_m12		# Restart date in the parent run for Coupler/NEMO
 
