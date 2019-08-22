@@ -486,6 +486,18 @@ do 80 i= il1, il2
 !
 do 100 j = 1, iccp1
     do 110 i = il1, il2
+
+       !avoiding underflow
+       if (abs(nh4_mass(i,j))  .lt.zero) nh4_mass(i,j) = 0.0
+       if (abs(no3_mass(i,j))  .lt.zero) no3_mass(i,j) = 0.0
+       if (j.le.icc) then
+         if (abs(ngleafmas(i,j)) .lt.zero) ngleafmas(i,j)= 0.0
+         if (abs(nstemmass(i,j)) .lt.zero) nstemmass(i,j)= 0.0
+         if (abs(nrootmass(i,j)) .lt.zero) nrootmass(i,j)= 0.0
+       endif
+       if (abs(nlitrmass(i,j)) .lt.zero) nlitrmass(i,j)= 0.0
+       if (abs(soilnmas(i,j))  .lt.zero) soilnmas(i,j) = 0.0
+
        pno3_mass(i,j) = no3_mass(i,j)  !<nitrate mass before being updated
        pnh4_mass(i,j) = nh4_mass(i,j)
        pnlitrmass(i,j)= nlitrmass(i,j)
@@ -645,14 +657,6 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen allocation to different plant's components
 
-! do j = 1, icc
-! do i = il1, il2
-!    if (ngleafmas(i,j).ne.0.0) c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
-!    if (nstemmass(i,j).ne.0.0) c2nveg_s(i,j)= stemmass(i,j)*1000./nstemmass(i,j)
-!    if (nrootmass(i,j).ne.0.0) c2nveg_r(i,j)= rootmass(i,j)*1000./nrootmass(i,j)
-! enddo
-! enddo
-
      call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, &
      ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,              &
      nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,       &
@@ -667,12 +671,6 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen litterfall from L, S, and R pools
 
-! do j = 1, icc
-! do i = il1, il2
-!    if (ngleafmas(i,j).ne.0.0) c2nveg_l(i,j)= gleafmas(i,j)*1000./ngleafmas(i,j)
-! enddo
-! enddo
-
      call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat,tltrleaf,&
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas,      &
      bleafmas, stemmass, rootmass, c2nveg_l, ngleafmas, ngleafmas_ns,          &
@@ -683,12 +681,6 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen humification from nlitter pool to humus pool
 
-! do j = 1, iccp1
-! do i = il1, il2
-!    if (nlitrmass(i,j).ne.0.0) c2nveg_litr(i,j)= litrmass(i,j)*1000./nlitrmass(i,j)
-! enddo
-! enddo
-
 
      call nhumific(il1, il2, sort, fcancmx, spinfast, deltat, humtrsvg,        &
      c2nveg_litr, nlitrmass, soilnmas, nhumtrsveg)
@@ -696,17 +688,9 @@ do 140 j = 1, iccp1
 
 !--- Nitrogen Mineralization & Immobilization
 
-! do j = 1, iccp1
-! do i = il1, il2
-!    if (nlitrmass(i,j).ne.0.0) c2nveg_litr(i,j) = litrmass(i,j)*1000./nlitrmass(i,j)
-!    if (soilnmas(i,j).ne.0.0 ) c2nveg_humus(i,j)= soilcmas(i,j)*1000./soilnmas(i,j)
-! enddo
-! enddo
-
      call nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, &
      ltrestep, screstep, litrmass, co2conc, nlitrmass, soilnmas, nh4_mass,     &
      no3_mass, nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, nimmobilveg_no3)
-
 
 !--- Nitrogen vegetation biomass & net terrestrial nitrogen flux
 

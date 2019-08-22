@@ -809,7 +809,7 @@ do 260 i = il1, il2
            write(*,*)'nhumtrs     (',i,') = ',nhumtrs(i)
            write(*,*)'nmineral_litr(',i,')= ',nmineral_litr(i)
            write(*,*)''
-           write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
+           write(*,*)'imbalance in grid averaged nlitrmass at (i)=',i
            write(*,*)''
            call xit('balnit',-1400)
          endif
@@ -832,7 +832,7 @@ do 260 i = il1, il2
           write(*,*)'nimmobil_nh4(',i,')  = ',nimmobil_nh4(i)
           write(*,*)'nimmobil_no3(',i,')  = ',nimmobil_no3(i)
           write(*,*)''
-          write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
+          write(*,*)'imbalance in grid averaged soilnmas at (i)=',i
           write(*,*)''
           call xit('balnit',-1500)
         endif

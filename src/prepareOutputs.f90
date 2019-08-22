@@ -2796,6 +2796,7 @@ contains
                        nlitrmass_t(i,m)    = nlitrmass_t(i,m)     + nlitrmassrow(i,m,j)    *fcancmxrow(i,m,j)
                        soilnmas_t(i,m)     = soilnmas_t(i,m)      + soilnmasrow(i,m,j)     *fcancmxrow(i,m,j)
                        nvgbiomas_t(i,m)    = nvgbiomas_t(i,m)     + nvgbiomas_vegrow(i,m,j)*fcancmxrow(i,m,j)
+                       ndemand_wp_t(i,m)   = ndemand_wp_t(i,m)    + ndemand_wprow(i,m)     *fcancmxrow(i,m,j)
                     endif !for Ncycle_on
 
                     do k=1,ignd
@@ -2818,7 +2819,7 @@ contains
                   n2_denit_t(i,m)    = n2_denitrow(i,m)
                   nvol_t(i,m)        = nvolrow(i,m)
                   nleach_t(i,m)      = nleachrow(i,m)
-                  ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
+                  !ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
                   nuptake_p_nh4_t(i,m)      = nuptake_p_nh4row(i,m)
                   nuptake_p_no3_t(i,m)      = nuptake_p_no3row(i,m)
                   nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
@@ -4479,7 +4480,7 @@ contains
                   appl_fert_mo(i,m,j)    = appl_fert_mo(i,m,j)   + appl_fertrow(i,m,j)
                   ndep_nh4_mo(i,m,j)     = ndep_nh4_mo(i,m,j)    + ndep_nh4row(i,m,j)
                   ndep_no3_mo(i,m,j)     = ndep_no3_mo(i,m,j)    + ndep_no3row(i,m,j)
-                  ndemand_wp_mo(i,m,j)   = ndemand_wp_mo(i,m,j)  + ndemandveg_wprow(i,m,j)
+                  !ndemand_wp_mo(i,m,j)   = ndemand_wp_mo(i,m,j)  + ndemandveg_wprow(i,m,j)
                   nuptake_p_nh4_mo(i,m,j)      = nuptake_p_nh4_mo(i,m,j)     + nuptakeveg_p_nh4row(i,m,j)
                   nuptake_p_no3_mo(i,m,j)      = nuptake_p_no3_mo(i,m,j)     + nuptakeveg_p_no3row(i,m,j)
                   nuptake_a_actl_nh4_mo(i,m,j) = nuptake_a_actl_nh4_mo(i,m,j)+ nuptakeveg_a_actl_nh4row(i,m,j)
@@ -4603,6 +4604,7 @@ contains
                           nlitrmass_mo(i,m,j)  = nlitrmassrow(i,m,j)
                           soilnmas_mo(i,m,j)   = soilnmasrow(i,m,j)
                           nvgbiomas_mo(i,m,j)  = nvgbiomas_vegrow(i,m,j)
+                          ndemand_wp_mo(i,m,j) = ndemandveg_wprow(i,m,j)
                         endif
 
     867                 continue
@@ -4653,6 +4655,7 @@ contains
                           nrootmassns_mo_t(i,m)= nrootmassns_mo_t(i,m) + nrootmassns_mo(i,m,j)*fcancmxrow(i,m,j)
                           nrootmasss_mo_t(i,m) = nrootmasss_mo_t(i,m)  + nrootmasss_mo(i,m,j) *fcancmxrow(i,m,j)
                           nvgbiomas_mo_t(i,m)  = nvgbiomas_mo_t(i,m)   + nvgbiomas_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          ndemand_wp_mo_t(i,m) = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j) *fcancmxrow(i,m,j)
                         endif !for Ncycle_on
                         barefrac = barefrac-fcancmxrow(i,m,j)
                     end do
@@ -4700,6 +4703,7 @@ contains
                       nrootmassns_mo_g(i)= nrootmassns_mo_g(i)+ nrootmassns_mo_t(i,m)*FAREROT(i,m)
                       nrootmasss_mo_g(i) = nrootmasss_mo_g(i) + nrootmasss_mo_t(i,m) *FAREROT(i,m)
                       nvgbiomas_mo_g(i)  = nvgbiomas_mo_g(i)  + nvgbiomas_mo_t(i,m)  *FAREROT(i,m)
+                      ndemand_wp_mo_g(i) = ndemand_wp_mo_g(i) + ndemand_wp_mo_t(i,m) *FAREROT(i,m)
                     endif !for Ncycle_on
     866             continue  !nmtest loop
 
@@ -4783,7 +4787,7 @@ contains
                           appl_fert_mo_t(i,m)    = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,j)    *fcancmxrow(i,m,j)
                           ndep_nh4_mo_t(i,m)     = ndep_nh4_mo_t(i,m)    + ndep_nh4_mo(i,m,j)     *fcancmxrow(i,m,j)
                           ndep_no3_mo_t(i,m)     = ndep_no3_mo_t(i,m)    + ndep_no3_mo(i,m,j)     *fcancmxrow(i,m,j)
-                          ndemand_wp_mo_t(i,m)   = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          !ndemand_wp_mo_t(i,m)   = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j)   *fcancmxrow(i,m,j)
                           nuptake_p_nh4_mo_t(i,m)      = nuptake_p_nh4_mo_t(i,m)     + nuptake_p_nh4_mo(i,m,j)      *fcancmxrow(i,m,j)
                           nuptake_p_no3_mo_t(i,m)      = nuptake_p_no3_mo_t(i,m)     + nuptake_p_no3_mo(i,m,j)      *fcancmxrow(i,m,j)
                           nuptake_a_actl_nh4_mo_t(i,m) = nuptake_a_actl_nh4_mo_t(i,m)+ nuptake_a_actl_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
@@ -4913,7 +4917,7 @@ contains
                       appl_fert_mo_g(i)    = appl_fert_mo_g(i)   + appl_fert_mo_t(i,m)   *FAREROT(i,m)
                       ndep_nh4_mo_g(i)     = ndep_nh4_mo_g(i)    + ndep_nh4_mo_t(i,m)    *FAREROT(i,m)
                       ndep_no3_mo_g(i)     = ndep_no3_mo_g(i)    + ndep_no3_mo_t(i,m)    *FAREROT(i,m)
-                      ndemand_wp_mo_g(i)   = ndemand_wp_mo_g(i)  + ndemand_wp_mo_t(i,m)  *FAREROT(i,m)
+                      !ndemand_wp_mo_g(i)   = ndemand_wp_mo_g(i)  + ndemand_wp_mo_t(i,m)  *FAREROT(i,m)
                       nuptake_p_nh4_mo_g(i)     = nuptake_p_nh4_mo_g(i)     + nuptake_p_nh4_mo_t(i,m)     *FAREROT(i,m)
                       nuptake_p_no3_mo_g(i)     = nuptake_p_no3_mo_g(i)     + nuptake_p_no3_mo_t(i,m)     *FAREROT(i,m)
                       nuptake_a_actl_nh4_mo_g(i)= nuptake_a_actl_nh4_mo_g(i)+ nuptake_a_actl_nh4_mo_t(i,m)*FAREROT(i,m)
@@ -6519,7 +6523,7 @@ contains
                   n2_denit_yr(i,m,j)     = n2_denit_yr(i,m,j)     + n2_denitvegrow(i,m,j)
                   nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
                   nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
-                  ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
+                  !ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
                   nuptake_p_nh4_yr(i,m,j)= nuptake_p_nh4_yr(i,m,j)+ nuptakeveg_p_nh4row(i,m,j)
                   nuptake_p_no3_yr(i,m,j)= nuptake_p_no3_yr(i,m,j)+ nuptakeveg_p_no3row(i,m,j)
                   nuptake_a_actl_nh4_yr(i,m,j)= nuptake_a_actl_nh4_yr(i,m,j) + nuptakeveg_a_actl_nh4row(i,m,j)
@@ -6643,6 +6647,7 @@ contains
                       nlitrmass_yr(i,m,j)  = nlitrmassrow(i,m,j)
                       soilnmas_yr(i,m,j)   = soilnmasrow(i,m,j)
                       nvgbiomas_yr(i,m,j)  = nvgbiomas_vegrow(i,m,j)
+                      ndemand_wp_yr(i,m,j) = ndemandveg_wprow(i,m,j)
 
                       if (countc2n_l(i,m,j).ne.0) c2n_l_yr(i,m,j) = c2n_l_yr(i,m,j)/real(countc2n_l(i,m,j))
                       if (countc2n_s(i,m,j).ne.0) c2n_s_yr(i,m,j) = c2n_s_yr(i,m,j)/real(countc2n_s(i,m,j))

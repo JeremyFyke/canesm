@@ -1259,6 +1259,8 @@ contains
                 dateTime = parseTimeStamp(fileTime(i))
                 CO2Time(i) = int(dateTime(1)) ! Rewrite putting in the year
             end do
+            !lonloc = closestCell(popid,'lon',longitude)
+            !latloc = closestCell(popid,'lat',latitude)
 
             if (transientCO2) then
                 ! We read in the whole CO2 times series and store it.
@@ -1303,37 +1305,26 @@ contains
         case ('POPD') ! Population density
 
             lengthOfFile = ncGetDimLen(popid, 'time')
+
             allocate(fileTime(lengthOfFile))
-            !allocate(POPDTime(lengthOfFile))
+            allocate(POPDTime(lengthOfFile))
 
             fileTime = ncGet1DVar(popid, 'time', start = [1], count = [lengthOfFile])
 
             ! Parse these into just years (expected format is "day as %Y%m%d.%f")
             do i = 1, lengthOfFile
                 dateTime = parseTimeStamp(fileTime(i))
-                fileTime(i) = dateTime(1) ! Rewrite putting in the year
+                POPDTime(i) = int(dateTime(1)) ! Rewrite putting in the year
             end do
             lonloc = closestCell(popid,'lon',longitude)
             latloc = closestCell(popid,'lat',latitude)
 
             if (transientPOPD) then
-                ! Find the requested years in the file.
-                arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-                if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
-                arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-                if (arrindex2 == 0) stop ('getInput says: The POPD file does not contain last requested year')
-                ntimes=arrindex2-arrindex+1
-
-                ! Read in and keep only the required elements.
-                allocate(POPDFromFile(ntimes))
-                POPDFromFile = ncGet1DVar(popid, trim(popVarName), start = [lonloc,latloc,arrindex], count = [1,1,ntimes])
-
-                allocate(POPDTime(ntimes))
-                POPDTime = int(fileTime(arrindex:arrindex2))
-
+                allocate(POPDFromFile(lengthOfFile))
+                POPDFromFile = ncGet1DVar(popid, trim(popVarName), start = [lonloc,latloc,1], count = [1,1,lengthofFile])
             else
                 ! Find the requested year in the file.
-                arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearPOPD))
+                arrindex = checkForTime(lengthOfFile,real(POPDTime),real(fixedYearPOPD))
                 if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
                   ! We read in only the suggested year
                   i = 1 ! offline nlat is always 1 so just set
@@ -1628,6 +1619,7 @@ contains
 
             ! Find the requested year in the file.
             arrindex = checkForTime(lengthTime,real(CO2Time),real(yearNeeded))
+
             if (arrindex == 0) then
               write (seqstring,'(I0)') yearNeeded
               call abandonCell('updateInput says: The CO2 file does not contain requested year: '//seqstring)
@@ -1656,6 +1648,7 @@ contains
 
             ! Find the requested year in the file.
             arrindex = checkForTime(lengthTime,real(POPDTime),real(yearNeeded))
+
             if (arrindex == 0) then
               write (seqstring,'(I0)') yearNeeded
               call abandonCell('updateInput says: The POPD file does not contain requested year: '//seqstring)
