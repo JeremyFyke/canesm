@@ -244,6 +244,7 @@ cat >> $jobdefs << end_jobdefs
   float1=$float1
   nemo_jpnij=$nemo_jpnij
   output_level=$output_level
+
   # Diagnostics options
   gssave=$gssave
   spsave=$spsave
@@ -255,6 +256,7 @@ cat >> $jobdefs << end_jobdefs
   isgg=$isgg
   israd=$israd
   isbeg=$isbeg
+  memory_agcm_diag=$memory_agcm_diag
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -301,6 +303,7 @@ cat >> $jobdefs << end_jobdefs
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive.
   canesm_load_hist_suffix_list="${canesm_load_hist_suffix_list}"
+  hpcarc_user="$hpcarc_user"
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
   canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
@@ -546,7 +549,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $DIAGPAR $LOADHIST $LOADDIAG $LOADTSER"
+JOBDESC="$LOADHIST $GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $DIAGPAR $LOADDIAG $LOADTSER"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
