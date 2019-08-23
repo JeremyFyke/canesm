@@ -707,6 +707,17 @@ do 160 j = 1, iccp1
                                           - n2o_nitveg(i,j)  - no_denitveg(i,j) - n2o_denitveg(i,j)  &
                                           - n2_denitveg(i,j))
 
+      !avoiding underflow
+      if (abs(nh4_mass(i,j))  .lt.zero) nh4_mass(i,j) = 0.0
+      if (abs(no3_mass(i,j))  .lt.zero) no3_mass(i,j) = 0.0
+      if (j.le.icc) then
+       if (abs(ngleafmas(i,j)) .lt.zero) ngleafmas(i,j)= 0.0
+       if (abs(nstemmass(i,j)) .lt.zero) nstemmass(i,j)= 0.0
+       if (abs(nrootmass(i,j)) .lt.zero) nrootmass(i,j)= 0.0
+      endif
+      if (abs(nlitrmass(i,j)) .lt.zero) nlitrmass(i,j)= 0.0
+      if (abs(soilnmas(i,j))  .lt.zero) soilnmas(i,j) = 0.0
+
 170  continue
 160  continue
 
