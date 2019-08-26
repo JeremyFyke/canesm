@@ -9,6 +9,9 @@ The CanESM code is made openly available at [gitlab.com/cccma/canesm](https://gi
 [issue tracking](https://gitlab.science.gc.ca/CanESM/CanESM5/issues) and a [wiki](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/home). This is only available from within 
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
 
+
+A detailed description and evaluation of CanESM version 5 maybe found in the open access [CanESM5 special issue of Geoscientific Model Development](https://www.geosci-model-dev.net/special_issue989.html).
+
 ## Layout
 
 This CanESM5 repository is referred to as the *super-repo*. There are six directories at the top level of the super-repo:

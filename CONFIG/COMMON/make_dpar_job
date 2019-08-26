@@ -256,6 +256,7 @@ cat >> $jobdefs << end_jobdefs
   isgg=$isgg
   israd=$israd
   isbeg=$isbeg
+  memory_agcm_diag=$memory_agcm_diag
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -302,6 +303,7 @@ cat >> $jobdefs << end_jobdefs
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive.
   canesm_load_hist_suffix_list="${canesm_load_hist_suffix_list}"
+  hpcarc_user="$hpcarc_user"
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
   canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
