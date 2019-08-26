@@ -243,6 +243,7 @@ cat >> $jobdefs << end_jobdefs
   month_rtdiag_start=$month_rtdiag_start
   float1=$float1
   nemo_jpnij=$nemo_jpnij
+  output_level=$output_level
 
   # Diagnostics options
   gssave=$gssave
@@ -255,6 +256,7 @@ cat >> $jobdefs << end_jobdefs
   isgg=$isgg
   israd=$israd
   isbeg=$isbeg
+  memory_agcm_diag=$memory_agcm_diag
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -301,6 +303,7 @@ cat >> $jobdefs << end_jobdefs
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive.
   canesm_load_hist_suffix_list="${canesm_load_hist_suffix_list}"
+  hpcarc_user="$hpcarc_user"
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
   canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
@@ -430,9 +433,9 @@ fi
 if [ $with_load_hist -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # load additional files before the very 1st year
-    LOADHIST='canesm_load_hist1st:n canesm_load_hist:1m'
+    LOADHIST="canesm_load_hist1st:n canesm_load_hist:1m"
   else
-    LOADHIST='canesm_load_hist:1m'
+    LOADHIST="canesm_load_hist:1m"
   fi
 else
   LOADHIST=''
@@ -538,7 +541,7 @@ echo JOBDESC=$JOBDESC
 # Create the complete job string
 range="${date1}_${date2}"
 fout="${runid}_${range}_dpar_job"
-if [ "$JOBDESC" != "" ] ; then
+if [ ! -z "${JOBDESC// }" ] ; then
   cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
 fi
 rm -f $jobdefs

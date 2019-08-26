@@ -1,8 +1,10 @@
 # Running CanESM/CanAM from version control
 
+### NB: These instructions only apply to ECCC's machines. No other machines are supported.
+
 ## Latest updates & Known issues
 
-Last updated: NCS, 2018/28/07
+Last updated: NCS, 19/06/2019
 
 - currently runid's longer than 11 characters can cause problems with file handling.
 

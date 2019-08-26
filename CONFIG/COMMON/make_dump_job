@@ -267,9 +267,9 @@ fi
 if [ $with_dump_hist -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # dump additional files before the very 1st year
-    DUMPHIST='canesm_dump_hist1st:n canesm_dump_hist:1m'
+    DUMPHIST="canesm_dump_hist1st:n canesm_dump_hist:1m"
   else
-    DUMPHIST='canesm_dump_hist:1m'
+    DUMPHIST="canesm_dump_hist:1m"
   fi
 else
   DUMPHIST=''
@@ -322,6 +322,7 @@ echo JOBDESC=$JOBDESC
 # Create the complete job string
 range="${date1}_${date2}"
 fout="${runid}_${range}_dump_job"
-cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
-
+if [ ! -z "${JOBDESC// }" ] ; then
+  cccjob --out=$fout --job="$JOBDESC" --start=$start --stop=$stop $jobdefs
+fi
 rm -f $jobdefs
