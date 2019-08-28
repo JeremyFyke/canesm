@@ -368,7 +368,7 @@ cat >> $jobdefs << end_jobdefs
   branch_time_in_child=$branch_time_in_child
   parent_runid=$parent_runid
   start_time=$start_time
-  end_time=$end_time
+  stop_time=$stop_time
 
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
