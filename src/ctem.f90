@@ -92,7 +92,7 @@
      &                    nstemmass_ns,      nstemmass_s,       nrootmass,    &
      &                    nrootmass_ns,      nrootmass_s,       nlitrmass,    &
      &                    soilnmas,          nvgbiomas_veg,     nvgbiomas,    &
-     &                    ndemandveg_wp,                                      &
+     &                    ndemandveg_wp,     ndemandveg_wp_npp,               &
      &                    nuptake_p_nh4,     nuptakeveg_p_nh4,  nuptake_p_no3,&
      &                    nuptakeveg_p_no3,  nuptake_a_actl_nh4,nuptakeveg_a_actl_nh4,&
      &                    nuptake_a_actl_no3,nuptakeveg_a_actl_no3, nalloc_l,    &
@@ -503,7 +503,8 @@ real,dimension(ilg), intent(out)          :: nleach                 !<grid avg. 
 real,dimension(ilg,iccp1), intent(out)    :: appl_fert              !<daily applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
 real,dimension(ilg,iccp1), intent(out)    :: ndep_nh4               !<daily deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
 real,dimension(ilg,iccp1), intent(out)    :: ndep_no3               !<daily deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-real,dimension(ilg,icc), intent(out)      :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)      :: ndemandveg_wp          !<whole plant pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc), intent(out)      :: ndemandveg_wp_npp      !<whole plant npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)      :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg), intent(out)          :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc), intent(out)      :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -2360,6 +2361,7 @@ if (Ncycle_on) then
                     n2o_nitveg,            n2o_denit,             n2o_denitveg,          n2o_nitdenit,         &
                     n2o_nitdenitveg,       n2_denit,              n2_denitveg,           appl_fert,            &
                     ndep_nh4,              ndep_no3,              ndemand_wp,            ndemandveg_wp,        &
+                    ndemandveg_wp_npp,                                                                         &
                     nuptake_p_nh4,         nuptakeveg_p_nh4,      nuptake_p_no3,         nuptakeveg_p_no3,     &
                     nuptake_a_actl_nh4,    nuptakeveg_a_actl_nh4, nuptake_a_actl_no3,    nuptakeveg_a_actl_no3,&
                     nalloc_l,              nallocveg_l,           nalloc_s,              nallocveg_s,          &

@@ -2047,7 +2047,9 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nh4row
         real, pointer, dimension(:,:,:) :: ndep_no3row
         real, pointer, dimension(:,:)   :: ndemand_wprow
+        real, pointer, dimension(:,:)   :: ndemand_wp_npprow
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -2206,6 +2208,7 @@ contains
         real, allocatable, dimension(:)   :: ndep_nh4_g    !<
         real, allocatable, dimension(:)   :: ndep_no3_g    !<
         real, allocatable, dimension(:)   :: ndemand_wp_g  !<
+        real, allocatable, dimension(:)   :: ndemand_wp_npp_g     !<
         real, allocatable, dimension(:)   :: nuptake_p_nh4_g      !<
         real, allocatable, dimension(:)   :: nuptake_p_no3_g      !<
         real, allocatable, dimension(:)   :: nuptake_a_actl_nh4_g !<
@@ -2308,6 +2311,7 @@ contains
         real, allocatable, dimension(:,:) :: ndep_nh4_t       !<
         real, allocatable, dimension(:,:) :: ndep_no3_t       !<
         real, allocatable, dimension(:,:) :: ndemand_wp_t     !<
+        real, allocatable, dimension(:,:) :: ndemand_wp_npp_t     !<
         real, allocatable, dimension(:,:) :: nuptake_p_nh4_t      !<
         real, allocatable, dimension(:,:) :: nuptake_p_no3_t      !<
         real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
@@ -2507,6 +2511,7 @@ contains
         ndep_nh4row       => vrot%ndep_nh4
         ndep_no3row       => vrot%ndep_no3
         ndemandveg_wprow  => vrot%ndemandveg_wp
+        ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp
         nuptake_p_nh4row         => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4
         nuptake_p_no3row         => vrot%nuptake_p_no3
@@ -2582,7 +2587,7 @@ contains
                  ngleafmas_ns_g (nltest), ngleafmas_s_g (nltest), nbleafmas_g (nltest), nstemmass_g (nltest),&
                  nstemmass_ns_g (nltest), nstemmass_s_g (nltest), nrootmass_g (nltest), nrootmass_ns_g (nltest),&
                  nrootmass_s_g (nltest),  nlitrmass_g (nltest), soilnmas_g (nltest), ndemand_wp_g(nltest),&
-                 nuptake_p_nh4_g(nltest), nuptake_p_no3_g(nltest), nuptake_a_actl_nh4_g(nltest),&
+                 ndemand_wp_npp_g(nltest), nuptake_p_nh4_g(nltest), nuptake_p_no3_g(nltest), nuptake_a_actl_nh4_g(nltest),&
                  nuptake_a_actl_no3_g(nltest), nalloc_l_g(nltest), nalloc_s_g(nltest), nalloc_r_g(nltest),&
                  nresorped_s_g(nltest), nresorped_r_g(nltest), nre_alloc_s2l_g(nltest), nre_alloc_r2l_g(nltest),&
                  nleafns2s_g(nltest), nstemns2s_g(nltest), nrootns2s_g(nltest), nlitr_l_g(nltest), nlitr_s_g(nltest),&
@@ -2609,7 +2614,7 @@ contains
                  ndep_no3_t(nltest,nmtest),ngleafmas_t(nltest,nmtest),ngleafmas_ns_t(nltest,nmtest),ngleafmas_s_t(nltest,nmtest),&
                  nbleafmas_t(nltest,nmtest),nstemmass_t(nltest,nmtest),nstemmass_ns_t(nltest,nmtest),nstemmass_s_t(nltest,nmtest),&
                  nrootmass_t(nltest,nmtest),nrootmass_ns_t(nltest,nmtest), nrootmass_s_t(nltest,nmtest),soilnmas_t(nltest,nmtest),&
-                 nlitrmass_t(nltest,nmtest), ndemand_wp_t(nltest,nmtest), nuptake_p_nh4_t(nltest,nmtest),&
+                 nlitrmass_t(nltest,nmtest), ndemand_wp_t(nltest,nmtest), ndemand_wp_npp_t(nltest,nmtest), nuptake_p_nh4_t(nltest,nmtest),&
                  nuptake_p_no3_t(nltest,nmtest), nuptake_a_actl_nh4_t(nltest,nmtest), nuptake_a_actl_no3_t(nltest,nmtest),&
                  nalloc_l_t(nltest,nmtest), nalloc_s_t(nltest,nmtest), nalloc_r_t(nltest,nmtest), nresorped_s_t(nltest,nmtest),&
                  nresorped_r_t(nltest,nmtest), nre_alloc_s2l_t(nltest,nmtest), nre_alloc_r2l_t(nltest,nmtest),&
@@ -2660,8 +2665,8 @@ contains
             nbleafmas_g(:)   = 0.0 ; nstemmass_g(:)    = 0.0 ; nstemmass_ns_g(:) = 0.0
             nstemmass_s_g(:) = 0.0 ; nrootmass_g(:)    = 0.0 ; nrootmass_ns_g(:) = 0.0
             nrootmass_s_g(:) = 0.0 ; nlitrmass_g(:)    = 0.0 ; soilnmas_g(:)     = 0.0
-            ndemand_wp_g(:)  = 0.0 ; nuptake_p_nh4_g(:)= 0.0 ; nuptake_p_no3_g(:)= 0.0
-            nuptake_a_actl_nh4_g(:) = 0.0 ; nuptake_a_actl_no3_g(:) = 0.0
+            ndemand_wp_g(:)  = 0.0 ; ndemand_wp_npp_g(:)= 0.0 ;nuptake_p_nh4_g(:)= 0.0
+            nuptake_p_no3_g(:)=0.0 ; nuptake_a_actl_nh4_g(:) = 0.0 ; nuptake_a_actl_no3_g(:) = 0.0
             nalloc_l_g(:)    = 0.0 ; nalloc_s_g(:)     = 0.0 ; nalloc_r_g(:)     = 0.0
             nresorped_s_g(:) = 0.0 ; nresorped_r_g(:)  = 0.0 ; nre_alloc_s2l_g(:)= 0.0
             nre_alloc_r2l_g(:)= 0.0; nleafns2s_g(:)    = 0.0 ; nstemns2s_g(:)    = 0.0
@@ -2819,7 +2824,7 @@ contains
                   n2_denit_t(i,m)    = n2_denitrow(i,m)
                   nvol_t(i,m)        = nvolrow(i,m)
                   nleach_t(i,m)      = nleachrow(i,m)
-                  !ndemand_wp_t(i,m)  = ndemand_wprow(i,m)
+                  ndemand_wp_npp_t(i,m)     = ndemand_wp_npprow(i,m)
                   nuptake_p_nh4_t(i,m)      = nuptake_p_nh4row(i,m)
                   nuptake_p_no3_t(i,m)      = nuptake_p_no3row(i,m)
                   nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
@@ -3152,6 +3157,7 @@ contains
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_s_d',timeStamp,'nRoot_s',[nrootmasssrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_d',timeStamp,'nVeg',[nvgbiomas_vegrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_d',timeStamp,'ndemand',[ndemandveg_wprow(i,m,:)])
+                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_d',timeStamp,'ndemand_npp',[ndemandveg_wp_npprow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d' ,timeStamp,'c2n_l', [c2nveg_lrow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d' ,timeStamp,'c2n_s', [c2nveg_srow(i,m,:)])
                    call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d' ,timeStamp,'c2n_r', [c2nveg_rrow(i,m,:)])
@@ -3303,7 +3309,8 @@ contains
                    no_denit_g, no_nitdenit_g, n2o_nit_g, n2o_denit_g, n2o_nitdenit_g, n2_denit_g, nvol_g, nleach_g,       &
                    appl_fert_g, ndep_nh4_g, ndep_no3_g, ngleafmas_g , ngleafmas_ns_g, ngleafmas_s_g, nbleafmas_g,         &
                    nstemmass_g, nstemmass_ns_g, nstemmass_s_g, nrootmass_g, nrootmass_ns_g, nrootmass_s_g, nlitrmass_g,   &
-                   soilnmas_g, ndemand_wp_g, nuptake_p_nh4_g, nuptake_p_no3_g, nuptake_a_actl_nh4_g, nuptake_a_actl_no3_g,&
+                   soilnmas_g, ndemand_wp_g, ndemand_wp_npp_g, nuptake_p_nh4_g, nuptake_p_no3_g, nuptake_a_actl_nh4_g,    &
+                   nuptake_a_actl_no3_g,                                                                                  &
                    nalloc_l_g, nalloc_s_g, nalloc_r_g, nresorped_s_g, nresorped_r_g, nre_alloc_s2l_g, nre_alloc_r2l_g,    &
                    nlitr_l_g, nlitr_s_g, nlitr_r_g, gl2bl_grass_nflux_g, c2n_l_g, c2n_s_g, c2n_r_g, c2n_wp_g, c2n_litr_g, &
                    c2n_humus_g, nhumtrs_g, nmineral_litr_g, nmineral_humus_g, nimmobil_nh4_g, nimmobil_no3_g, fNnetland_g)
@@ -3317,7 +3324,8 @@ contains
                    no_nit_t, no_denit_t, no_nitdenit_t, n2o_nit_t, n2o_denit_t, n2o_nitdenit_t, n2_denit_t,        &
                    nvol_t, nleach_t, appl_fert_t, ndep_nh4_t, ndep_no3_t, ngleafmas_t, ngleafmas_ns_t,             &
                    ngleafmas_s_t, nbleafmas_t , nstemmass_t, nstemmass_ns_t, nstemmass_s_t, nrootmass_t,           &
-                   nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t, ndemand_wp_t, nuptake_p_nh4_t,          &
+                   nrootmass_ns_t, nrootmass_s_t, nlitrmass_t, soilnmas_t, ndemand_wp_t, ndemand_wp_npp_t,         &
+                   nuptake_p_nh4_t,                                                                                &
                    nuptake_p_no3_t, nuptake_a_actl_nh4_t, nuptake_a_actl_no3_t, nalloc_l_t, nalloc_s_t, nalloc_r_t,&
                    nresorped_s_t, nresorped_r_t, nre_alloc_s2l_t, nre_alloc_r2l_t, nlitr_l_t, nlitr_s_t, nlitr_r_t,&
                    gl2bl_grass_nflux_t, c2n_l_t, c2n_s_t, c2n_r_t, c2n_wp_t, c2n_litr_t, c2n_humus_t, nhumtrs_t,   &
@@ -3455,6 +3463,7 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nh4_mo
 	      real, pointer, dimension(:,:,:) :: ndep_no3_mo
         real, pointer, dimension(:,:,:) :: ndemand_wp_mo
+        real, pointer, dimension(:,:,:) :: ndemand_wp_npp_mo
         real, pointer, dimension(:,:,:) :: nuptake_p_nh4_mo
         real, pointer, dimension(:,:,:) :: nuptake_p_no3_mo
         real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_mo
@@ -3576,6 +3585,7 @@ contains
 	      real, pointer, dimension(:,:) :: ndep_nh4_mo_t
 	      real, pointer, dimension(:,:) :: ndep_no3_mo_t
         real, pointer, dimension(:,:) :: ndemand_wp_mo_t
+        real, pointer, dimension(:,:) :: ndemand_wp_npp_mo_t
         real, pointer, dimension(:,:) :: nuptake_p_nh4_mo_t
         real, pointer, dimension(:,:) :: nuptake_p_no3_mo_t
         real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_mo_t
@@ -3715,6 +3725,7 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nh4row
         real, pointer, dimension(:,:,:) :: ndep_no3row
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
         real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -3857,6 +3868,7 @@ contains
 	      real, pointer, dimension(:) :: ndep_nh4_mo_g
 	      real, pointer, dimension(:) :: ndep_no3_mo_g
         real, pointer, dimension(:) :: ndemand_wp_mo_g
+        real, pointer, dimension(:) :: ndemand_wp_npp_mo_g
         real, pointer, dimension(:) :: nuptake_p_nh4_mo_g
         real, pointer, dimension(:) :: nuptake_p_no3_mo_g
         real, pointer, dimension(:) :: nuptake_a_actl_nh4_mo_g
@@ -3992,6 +4004,7 @@ contains
         ndep_nh4_mo           => ctem_mo%ndep_nh4_mo
         ndep_no3_mo           => ctem_mo%ndep_no3_mo
         ndemand_wp_mo         => ctem_mo%ndemand_wp_mo
+        ndemand_wp_npp_mo     => ctem_mo%ndemand_wp_npp_mo
         nuptake_p_nh4_mo      => ctem_mo%nuptake_p_nh4_mo
         nuptake_p_no3_mo      => ctem_mo%nuptake_p_no3_mo
         nuptake_a_actl_nh4_mo => ctem_mo%nuptake_a_actl_nh4_mo
@@ -4113,6 +4126,7 @@ contains
         ndep_nh4_mo_t         =>ctem_tile_mo%ndep_nh4_mo_t
         ndep_no3_mo_t         =>ctem_tile_mo%ndep_no3_mo_t
         ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t
+        ndemand_wp_npp_mo_t   =>ctem_tile_mo%ndemand_wp_npp_mo_t
         nuptake_p_nh4_mo_t    =>ctem_tile_mo%nuptake_p_nh4_mo_t
         nuptake_p_no3_mo_t    =>ctem_tile_mo%nuptake_p_no3_mo_t
         nuptake_a_actl_nh4_mo_t=>ctem_tile_mo%nuptake_a_actl_nh4_mo_t
@@ -4251,6 +4265,7 @@ contains
         ndep_nh4row       => vrot%ndep_nh4
         ndep_no3row       => vrot%ndep_no3
         ndemandveg_wprow  => vrot%ndemandveg_wp
+        ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp
         nuptake_p_nh4row         => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4
         nuptake_p_no3row         => vrot%nuptake_p_no3
@@ -4394,6 +4409,7 @@ contains
         ndep_nh4_mo_g       =>ctem_grd_mo%ndep_nh4_mo_g
         ndep_no3_mo_g       =>ctem_grd_mo%ndep_no3_mo_g
         ndemand_wp_mo_g     =>ctem_grd_mo%ndemand_wp_mo_g
+        ndemand_wp_npp_mo_g =>ctem_grd_mo%ndemand_wp_npp_mo_g
         nuptake_p_nh4_mo_g  =>ctem_grd_mo%nuptake_p_nh4_mo_g
         nuptake_p_no3_mo_g  =>ctem_grd_mo%nuptake_p_no3_mo_g
         nuptake_a_actl_nh4_mo_g=>ctem_grd_mo%nuptake_a_actl_nh4_mo_g
@@ -4480,7 +4496,7 @@ contains
                   appl_fert_mo(i,m,j)    = appl_fert_mo(i,m,j)   + appl_fertrow(i,m,j)
                   ndep_nh4_mo(i,m,j)     = ndep_nh4_mo(i,m,j)    + ndep_nh4row(i,m,j)
                   ndep_no3_mo(i,m,j)     = ndep_no3_mo(i,m,j)    + ndep_no3row(i,m,j)
-                  !ndemand_wp_mo(i,m,j)   = ndemand_wp_mo(i,m,j)  + ndemandveg_wprow(i,m,j)
+                  ndemand_wp_npp_mo(i,m,j)     = ndemand_wp_npp_mo(i,m,j)    + ndemandveg_wp_npprow(i,m,j)
                   nuptake_p_nh4_mo(i,m,j)      = nuptake_p_nh4_mo(i,m,j)     + nuptakeveg_p_nh4row(i,m,j)
                   nuptake_p_no3_mo(i,m,j)      = nuptake_p_no3_mo(i,m,j)     + nuptakeveg_p_no3row(i,m,j)
                   nuptake_a_actl_nh4_mo(i,m,j) = nuptake_a_actl_nh4_mo(i,m,j)+ nuptakeveg_a_actl_nh4row(i,m,j)
@@ -4787,7 +4803,7 @@ contains
                           appl_fert_mo_t(i,m)    = appl_fert_mo_t(i,m)   + appl_fert_mo(i,m,j)    *fcancmxrow(i,m,j)
                           ndep_nh4_mo_t(i,m)     = ndep_nh4_mo_t(i,m)    + ndep_nh4_mo(i,m,j)     *fcancmxrow(i,m,j)
                           ndep_no3_mo_t(i,m)     = ndep_no3_mo_t(i,m)    + ndep_no3_mo(i,m,j)     *fcancmxrow(i,m,j)
-                          !ndemand_wp_mo_t(i,m)   = ndemand_wp_mo_t(i,m)  + ndemand_wp_mo(i,m,j)   *fcancmxrow(i,m,j)
+                          ndemand_wp_npp_mo_t(i,m)     = ndemand_wp_npp_mo_t(i,m)    + ndemand_wp_npp_mo(i,m,j)     *fcancmxrow(i,m,j)
                           nuptake_p_nh4_mo_t(i,m)      = nuptake_p_nh4_mo_t(i,m)     + nuptake_p_nh4_mo(i,m,j)      *fcancmxrow(i,m,j)
                           nuptake_p_no3_mo_t(i,m)      = nuptake_p_no3_mo_t(i,m)     + nuptake_p_no3_mo(i,m,j)      *fcancmxrow(i,m,j)
                           nuptake_a_actl_nh4_mo_t(i,m) = nuptake_a_actl_nh4_mo_t(i,m)+ nuptake_a_actl_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
@@ -4917,7 +4933,7 @@ contains
                       appl_fert_mo_g(i)    = appl_fert_mo_g(i)   + appl_fert_mo_t(i,m)   *FAREROT(i,m)
                       ndep_nh4_mo_g(i)     = ndep_nh4_mo_g(i)    + ndep_nh4_mo_t(i,m)    *FAREROT(i,m)
                       ndep_no3_mo_g(i)     = ndep_no3_mo_g(i)    + ndep_no3_mo_t(i,m)    *FAREROT(i,m)
-                      !ndemand_wp_mo_g(i)   = ndemand_wp_mo_g(i)  + ndemand_wp_mo_t(i,m)  *FAREROT(i,m)
+                      ndemand_wp_npp_mo_g(i)    = ndemand_wp_npp_mo_g(i)    + ndemand_wp_npp_mo_t(i,m)    *FAREROT(i,m)
                       nuptake_p_nh4_mo_g(i)     = nuptake_p_nh4_mo_g(i)     + nuptake_p_nh4_mo_t(i,m)     *FAREROT(i,m)
                       nuptake_p_no3_mo_g(i)     = nuptake_p_no3_mo_g(i)     + nuptake_p_no3_mo_t(i,m)     *FAREROT(i,m)
                       nuptake_a_actl_nh4_mo_g(i)= nuptake_a_actl_nh4_mo_g(i)+ nuptake_a_actl_nh4_mo_t(i,m)*FAREROT(i,m)
@@ -5011,6 +5027,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_mo_g',timeStamp,'nRoot_ns',[nrootmassns_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_mo_g',timeStamp,'nRoot_s',[nrootmasss_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_mo_g',timeStamp,'ndemand',[ndemand_wp_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_mo_g',timeStamp,'ndemand_npp',[ndemand_wp_npp_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo_g',timeStamp,'nLitter',[nlitrmass_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo_g',timeStamp,'nSoil',[soilnmas_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_mo_g',timeStamp,'nitrif',[nitrif_mo_g(i)])
@@ -5136,6 +5153,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_mo',timeStamp,'nRoot_ns',[nrootmassns_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_mo',timeStamp,'nRoot_s',[nrootmasss_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_mo',timeStamp,'ndemand',[ndemand_wp_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_mo',timeStamp,'ndemand_npp',[ndemand_wp_npp_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo',timeStamp,'nLitter',[nlitrmass_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo',timeStamp,'nSoil',[soilnmas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_mo',timeStamp,'bnf',[bnf_mo(i,m,:)])
@@ -5251,6 +5269,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_mo_t',timeStamp,'nRoot_ns',[nrootmassns_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_mo_t',timeStamp,'nRoot_s',[nrootmasss_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_mo_t',timeStamp,'ndemand',[ndemand_wp_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_mo_t',timeStamp,'ndemand_npp',[ndemand_wp_npp_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_mo_t' ,timeStamp,'c2n_l', [c2n_l_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_mo_t' ,timeStamp,'c2n_s', [c2n_s_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_mo_t' ,timeStamp,'c2n_r', [c2n_r_mo_t(i,:)])
@@ -5455,6 +5474,7 @@ contains
         real, pointer, dimension(:,:,:) :: ndep_nh4_yr
         real, pointer, dimension(:,:,:) :: ndep_no3_yr
         real, pointer, dimension(:,:,:) :: ndemand_wp_yr
+        real, pointer, dimension(:,:,:) :: ndemand_wp_npp_yr
         real, pointer, dimension(:,:,:) :: nuptake_p_nh4_yr
         real, pointer, dimension(:,:,:) :: nuptake_p_no3_yr
         real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_yr
@@ -5583,6 +5603,7 @@ contains
         real, pointer, dimension(:,:) :: ndep_nh4_yr_t
         real, pointer, dimension(:,:) :: ndep_no3_yr_t
         real, pointer, dimension(:,:) :: ndemand_wp_yr_t
+        real, pointer, dimension(:,:) :: ndemand_wp_npp_yr_t
         real, pointer, dimension(:,:) :: nuptake_p_nh4_yr_t
         real, pointer, dimension(:,:) :: nuptake_p_no3_yr_t
         real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_yr_t
@@ -5716,8 +5737,8 @@ contains
         real, pointer, dimension(:,:,:) :: appl_fertrow
         real, pointer, dimension(:,:,:) :: ndep_nh4row
         real, pointer, dimension(:,:,:) :: ndep_no3row
-        !real, pointer, dimension(:,:)   :: ndemand_wprow
         real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+        real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
         real, pointer, dimension(:,:)   :: nuptake_p_nh4row
 	      real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
         real, pointer, dimension(:,:)   :: nuptake_p_no3row
@@ -5867,6 +5888,7 @@ contains
         real, pointer, dimension(:) :: ndep_nh4_yr_g
         real, pointer, dimension(:) :: ndep_no3_yr_g
         real, pointer, dimension(:) :: ndemand_wp_yr_g
+        real, pointer, dimension(:) :: ndemand_wp_npp_yr_g
         real, pointer, dimension(:) :: nuptake_p_nh4_yr_g
         real, pointer, dimension(:) :: nuptake_p_no3_yr_g
         real, pointer, dimension(:) :: nuptake_a_actl_nh4_yr_g
@@ -6001,6 +6023,7 @@ contains
         ndep_nh4_yr         =>ctem_yr%ndep_nh4_yr
         ndep_no3_yr         =>ctem_yr%ndep_no3_yr
         ndemand_wp_yr       =>ctem_yr%ndemand_wp_yr
+        ndemand_wp_npp_yr   =>ctem_yr%ndemand_wp_npp_yr
         nuptake_p_nh4_yr    =>ctem_yr%nuptake_p_nh4_yr
         nuptake_p_no3_yr    =>ctem_yr%nuptake_p_no3_yr
         nuptake_a_actl_nh4_yr=>ctem_yr%nuptake_a_actl_nh4_yr
@@ -6128,6 +6151,7 @@ contains
         ndep_nh4_yr_t       =>ctem_tile_yr%ndep_nh4_yr_t
         ndep_no3_yr_t       =>ctem_tile_yr%ndep_no3_yr_t
         ndemand_wp_yr_t     =>ctem_tile_yr%ndemand_wp_yr_t
+        ndemand_wp_npp_yr_t =>ctem_tile_yr%ndemand_wp_npp_yr_t
         nuptake_p_nh4_yr_t  =>ctem_tile_yr%nuptake_p_nh4_yr_t
         nuptake_p_no3_yr_t  =>ctem_tile_yr%nuptake_p_no3_yr_t
         nuptake_a_actl_nh4_yr_t=>ctem_tile_yr%nuptake_a_actl_nh4_yr_t
@@ -6261,7 +6285,8 @@ contains
         ndep_nh4row       => vrot%ndep_nh4
         ndep_no3row       => vrot%ndep_no3
         ndemandveg_wprow  => vrot%ndemandveg_wp
-        nuptake_p_nh4row  => vrot%nuptake_p_nh4
+        ndemandveg_wp_npprow    => vrot%ndemandveg_wp_npp
+        nuptake_p_nh4row        => vrot%nuptake_p_nh4
         nuptakeveg_p_nh4row     => vrot%nuptakeveg_p_nh4
         nuptake_p_no3row        => vrot%nuptake_p_no3
         nuptakeveg_p_no3row     => vrot%nuptakeveg_p_no3
@@ -6411,6 +6436,7 @@ contains
         ndep_nh4_yr_g       =>ctem_grd_yr%ndep_nh4_yr_g
         ndep_no3_yr_g       =>ctem_grd_yr%ndep_no3_yr_g
         ndemand_wp_yr_g     =>ctem_grd_yr%ndemand_wp_yr_g
+        ndemand_wp_npp_yr_g =>ctem_grd_yr%ndemand_wp_npp_yr_g
         nuptake_p_nh4_yr_g  =>ctem_grd_yr%nuptake_p_nh4_yr_g
         nuptake_p_no3_yr_g  =>ctem_grd_yr%nuptake_p_no3_yr_g
         nuptake_a_actl_nh4_yr_g=>ctem_grd_yr%nuptake_a_actl_nh4_yr_g
@@ -6523,9 +6549,9 @@ contains
                   n2_denit_yr(i,m,j)     = n2_denit_yr(i,m,j)     + n2_denitvegrow(i,m,j)
                   nvol_yr(i,m,j)         = nvol_yr(i,m,j)         + nvolvegrow(i,m,j)
                   nleach_yr(i,m,j)       = nleach_yr(i,m,j)       + nleachvegrow(i,m,j)
-                  !ndemand_wp_yr(i,m,j)   = ndemand_wp_yr(i,m,j)   + ndemandveg_wprow(i,m,j)
-                  nuptake_p_nh4_yr(i,m,j)= nuptake_p_nh4_yr(i,m,j)+ nuptakeveg_p_nh4row(i,m,j)
-                  nuptake_p_no3_yr(i,m,j)= nuptake_p_no3_yr(i,m,j)+ nuptakeveg_p_no3row(i,m,j)
+                  ndemand_wp_npp_yr(i,m,j)= ndemand_wp_npp_yr(i,m,j)+ ndemandveg_wp_npprow(i,m,j)
+                  nuptake_p_nh4_yr(i,m,j) = nuptake_p_nh4_yr(i,m,j) + nuptakeveg_p_nh4row(i,m,j)
+                  nuptake_p_no3_yr(i,m,j) = nuptake_p_no3_yr(i,m,j) + nuptakeveg_p_no3row(i,m,j)
                   nuptake_a_actl_nh4_yr(i,m,j)= nuptake_a_actl_nh4_yr(i,m,j) + nuptakeveg_a_actl_nh4row(i,m,j)
                   nuptake_a_actl_no3_yr(i,m,j)= nuptake_a_actl_no3_yr(i,m,j) + nuptakeveg_a_actl_no3row(i,m,j)
                   nalloc_l_yr(i,m,j)     = nalloc_l_yr(i,m,j)     + nallocveg_lrow(i,m,j)
@@ -6731,8 +6757,9 @@ contains
                       nvol_yr_t(i,m)        = nvol_yr_t(i,m)       + nvol_yr(i,m,j)        *fcancmxrow(i,m,j)
                       nleach_yr_t(i,m)      = nleach_yr_t(i,m)     + nleach_yr(i,m,j)      *fcancmxrow(i,m,j)
                       ndemand_wp_yr_t(i,m)  = ndemand_wp_yr_t(i,m) + ndemand_wp_yr(i,m,j)  *fcancmxrow(i,m,j)
-                      nuptake_p_nh4_yr_t(i,m)= nuptake_p_nh4_yr_t(i,m)+ nuptake_p_nh4_yr(i,m,j)*fcancmxrow(i,m,j)
-                      nuptake_p_no3_yr_t(i,m)= nuptake_p_no3_yr_t(i,m)+ nuptake_p_no3_yr(i,m,j)*fcancmxrow(i,m,j)
+                      ndemand_wp_npp_yr_t(i,m)= ndemand_wp_npp_yr_t(i,m)+ ndemand_wp_npp_yr(i,m,j)*fcancmxrow(i,m,j)
+                      nuptake_p_nh4_yr_t(i,m) = nuptake_p_nh4_yr_t(i,m) + nuptake_p_nh4_yr(i,m,j) *fcancmxrow(i,m,j)
+                      nuptake_p_no3_yr_t(i,m) = nuptake_p_no3_yr_t(i,m) + nuptake_p_no3_yr(i,m,j) *fcancmxrow(i,m,j)
                       nuptake_a_actl_nh4_yr_t(i,m)= nuptake_a_actl_nh4_yr_t(i,m) + nuptake_a_actl_nh4_yr(i,m,j)*fcancmxrow(i,m,j)
                       nuptake_a_actl_no3_yr_t(i,m)= nuptake_a_actl_no3_yr_t(i,m) + nuptake_a_actl_no3_yr(i,m,j)*fcancmxrow(i,m,j)
                       nalloc_l_yr_t(i,m)    = nalloc_l_yr_t(i,m)+ nalloc_l_yr(i,m,j)     *fcancmxrow(i,m,j)
@@ -6932,8 +6959,9 @@ contains
                   ndep_nh4_yr_g(i)    = ndep_nh4_yr_g(i)    + ndep_nh4_yr_t(i,m) *FAREROT(i,m)
                   ndep_no3_yr_g(i)    = ndep_no3_yr_g(i)    + ndep_no3_yr_t(i,m) *FAREROT(i,m)
                   ndemand_wp_yr_g(i)  = ndemand_wp_yr_g(i)  + ndemand_wp_yr_t(i,m)*FAREROT(i,m)
-                  nuptake_p_nh4_yr_g(i)= nuptake_p_nh4_yr_g(i)+ nuptake_p_nh4_yr_t(i,m)*FAREROT(i,m)
-                  nuptake_p_no3_yr_g(i)= nuptake_p_no3_yr_g(i)+ nuptake_p_no3_yr_t(i,m)*FAREROT(i,m)
+                  ndemand_wp_npp_yr_g(i)= ndemand_wp_npp_yr_g(i)+ ndemand_wp_npp_yr_t(i,m)*FAREROT(i,m)
+                  nuptake_p_nh4_yr_g(i) = nuptake_p_nh4_yr_g(i) + nuptake_p_nh4_yr_t(i,m) *FAREROT(i,m)
+                  nuptake_p_no3_yr_g(i) = nuptake_p_no3_yr_g(i) + nuptake_p_no3_yr_t(i,m) *FAREROT(i,m)
                   nuptake_a_actl_nh4_yr_g(i)= nuptake_a_actl_nh4_yr_g(i)+ nuptake_a_actl_nh4_yr_t(i,m)*FAREROT(i,m)
                   nuptake_a_actl_no3_yr_g(i)= nuptake_a_actl_no3_yr_g(i)+ nuptake_a_actl_no3_yr_t(i,m)*FAREROT(i,m)
                   nalloc_l_yr_g(i)    = nalloc_l_yr_g(i)     + nalloc_l_yr_t(i,m)     *FAREROT(i,m)
@@ -7016,6 +7044,7 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_yr_g',timeStamp,'nRoot_ns',[nrootmassns_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_yr_g',timeStamp,'nRoot_s',[nrootmasss_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_yr_g',timeStamp,'ndemand',[ndemand_wp_yr_g(i)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_yr_g',timeStamp,'ndemand_npp',[ndemand_wp_npp_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr_g' ,timeStamp,'c2n_l', [c2n_l_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr_g' ,timeStamp,'c2n_s', [c2n_s_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr_g' ,timeStamp,'c2n_r', [c2n_r_yr_g(i)])
@@ -7163,6 +7192,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_yr',timeStamp,'nRoot_ns',[nrootmassns_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_yr',timeStamp,'nRoot_s',[nrootmasss_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_yr',timeStamp,'ndemand',[ndemand_wp_yr(i,m,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_yr',timeStamp,'ndemand_npp',[ndemand_wp_npp_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr' ,timeStamp,'c2n_l', [c2n_l_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr' ,timeStamp,'c2n_s', [c2n_s_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr' ,timeStamp,'c2n_r', [c2n_r_yr(i,m,:)])
@@ -7278,6 +7308,7 @@ contains
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmassns_yr_t',timeStamp,'nRoot_ns',[nrootmassns_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_yr_t',timeStamp,'nRoot_s',[nrootmasss_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_yr_t',timeStamp,'ndemand',[ndemand_wp_yr_t(i,:)])
+                      call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_yr_t',timeStamp,'ndemand_npp',[ndemand_wp_npp_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr_t' ,timeStamp,'c2n_l', [c2n_l_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_yr_t' ,timeStamp,'c2n_s', [c2n_s_yr_t(i,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_yr_t' ,timeStamp,'c2n_r', [c2n_r_yr_t(i,:)])

@@ -1,6 +1,6 @@
 !>\file
 !>Canadian Terrestrial Ecosystem Model (CTEM)
-!!Subroutine to calculate nitrification.
+!!Subroutine to calculate plant nitrogen demand and uptake.
 !!@author Ali Asaadi
 !!
 !!Minimum and maximum bounds for leaves, stem, and roots C:N ratios are set following Wania et al. (2012) [Carbon-nitrogen
@@ -14,7 +14,7 @@
 !!where qfc_rz(i,j) indicates the total water removed from soil layers above the rooting zone, nconc_rzw_nh4(i,j) is
 !!NH4+/NO3- concentration in rooting zone water (g.N/g.water), and coeff_p_nh4/no3 is a coefficient to control how much
 !!of the NH4+/NO3- is accessible to the plant.
-!!Potential (i.e. max. possible) active nitrogen uptake is formulates as
+!!Potential (i.e. max. possible) active nitrogen uptake is formulated as
 !!\f$nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(nh4_mass(i,j)/b_nh4))\f$
 !!\f$nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(no3_mass(i,j)/b_no3))\f$
 !!where fraction of fine roots (finerootfr(i,j)) is calculated based on total root biomass, coeff_a and kphalf are PFT-dependent maximum uptake
@@ -36,8 +36,8 @@ subroutine nuptake(il1,                   il2,                  spinfast,       
                    nrootmass,             nh4_mass,             no3_mass,                                     &
                    !--- variables updated above this line                                                     !
                    ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
-                   nuptakeveg_p_nh4,      nuptakeveg_p_no3,     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, &
-                   nuptakeveg_nh4,        nuptakeveg_no3)
+                   ndemandveg_wp_npp,     nuptakeveg_p_nh4,     nuptakeveg_p_no3,  nuptakeveg_a_actl_nh4,     &
+                   nuptakeveg_a_actl_no3, nuptakeveg_nh4,        nuptakeveg_no3)
                    !--- output variables above this line
 
 !-------------------------------------------------
@@ -92,7 +92,8 @@ real,intent(inout),dimension(ilg,iccp1) :: no3_mass      !<nitrate (NO3-) mass f
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_s           !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_r           !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp          !<whole plant pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp_npp      !<whole plant npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_nh4         !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_no3         !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -113,8 +114,7 @@ real,dimension(ilg,iccp1) :: nh4_mass_in            !<incoming ammonium (NH4+) p
 real,dimension(ilg,iccp1) :: no3_mass_in            !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: nrootmass_in           !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: finerootfr             !<fraction of fine roots for individual PFTs
-!real,dimension(ilg,icc)   :: ndemandveg_wp             !<nitrogen demand for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg)       :: ndemand_wp                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
+!real,dimension(ilg)       :: ndemand_wp                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_nh4  !<potential active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -131,20 +131,21 @@ total_nuptake_a_ptnl= 0.0
 
 
 do 100 i = il1, il2
-       ndemand_wp(i)        = 0.0
+       !ndemand_wp(i)        = 0.0
        nuptake_a_ptnl_nh4(i)= 0.0
        nuptake_a_ptnl_no3(i)= 0.0
     do 110 j = 1, icc
-       ndemandveg_l(i,j)    = 0.0
-       ndemandveg_s(i,j)    = 0.0
-       ndemandveg_r(i,j)    = 0.0
-       ndemandveg_wp(i,j)   = 0.0
-       nconc_rzw_nh4(i,j)   = 0.0
-       nconc_rzw_no3(i,j)   = 0.0
-       rootzw(i,j)          = 0.0
-       qfc_rz(i,j)          = 0.0
-       nuptakeveg_p_nh4(i,j)= 0.0
-       nuptakeveg_p_no3(i,j)= 0.0
+       ndemandveg_l(i,j)     = 0.0
+       ndemandveg_s(i,j)     = 0.0
+       ndemandveg_r(i,j)     = 0.0
+       ndemandveg_wp(i,j)    = 0.0
+       ndemandveg_wp_npp(i,j)= 0.0
+       nconc_rzw_nh4(i,j)    = 0.0
+       nconc_rzw_no3(i,j)    = 0.0
+       rootzw(i,j)           = 0.0
+       qfc_rz(i,j)           = 0.0
+       nuptakeveg_p_nh4(i,j) = 0.0
+       nuptakeveg_p_no3(i,j) = 0.0
        nuptakeveg_a_ptnl_nh4(i,j)= 0.0
        nuptakeveg_a_ptnl_no3(i,j)= 0.0
        nuptakeveg_a_actl_nh4(i,j)= 0.0
@@ -162,40 +163,41 @@ do 100 i = il1, il2
 
 !--- Nitrogen demand for individual PFTs based on current time step's NPP (which we call net change)
 ! we realized that the NPP-based ndemand won't work during negative NPP
-! do 130 j= 1,icc
-!    !pftkind = pftlist(j)
-!    do 140 i = il1, il2
-!
-!       if (fcancmx(i,j).gt.0.0) then
-!
-!          if (ntchlveg(i,j).gt.0.0) then
-!             ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
-!          endif
-!          if (ntchsveg(i,j).gt.0.0 .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-!             ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)*1000./c2n_smin(sort(j))   !in (g N/m^2 day)
-!          endif
-!          if (ntchrveg(i,j).gt.0.0) then
-!             ndemandveg_r(i,j)= (ntchrveg(i,j)*deltat/963.62)*1000./c2n_rmin(sort(j))   !in (g N/m^2 day)
-!          endif
-!          ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)  !in (g N/m^2 day)
-!
-!          !--- grid avg. nitrogen demand
-!          ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j) !in (g N/m^2 day)
-!          !write(*,*)'j, ntchgavg, ndemand= ',j, ntchgavg(i), ndemand(i)
-!
-!      endif !fcancmx
-!
-! 140 continue
-! 130 continue
+do 130 j= 1,icc
+   pftkind = pftlist(j)
+   do 140 i = il1, il2
+
+      if (fcancmx(i,j).gt.0.0) then
+
+         !if (ntchlveg(i,j).gt.0.0) then
+            ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
+         !endif
+         !if (ntchsveg(i,j).gt.0.0 .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+         if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+            ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)*1000./c2n_smin(sort(j))   !in (g N/m^2 day)
+         endif
+         !if (ntchrveg(i,j).gt.0.0) then
+            ndemandveg_r(i,j)= (ntchrveg(i,j)*deltat/963.62)*1000./c2n_rmin(sort(j))   !in (g N/m^2 day)
+         !endif
+         ndemandveg_wp_npp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)  !in (g N/m^2 day)
+
+         !--- grid avg. nitrogen demand
+         !ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j) !in (g N/m^2 day)
+         !write(*,*)'j, ntchgavg, ndemand= ',j, ntchgavg(i), ndemand(i)
+
+     endif !fcancmx
+
+140 continue
+130 continue
 
 !--- Nitrogen demand for individual PFTs based on whole plant's carbon pools and minimum C:N ratios
 
 do 150 j= 1,icc
    pftkind = pftlist(j)
    do 160 i = il1, il2
-        ! ndemandveg_l(i,j)= 0.0
-        ! ndemandveg_s(i,j)= 0.0
-        ! ndemandveg_r(i,j)= 0.0
+        ndemandveg_l(i,j)= 0.0
+        ndemandveg_s(i,j)= 0.0
+        ndemandveg_r(i,j)= 0.0
       if (fcancmx(i,j).gt.0.0) then
 
        if (gleafmas(i,j).gt.0.0 .and. lfstatus(i,j).ne.3 .and. lfstatus(i,j).ne.4) then

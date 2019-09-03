@@ -22,16 +22,16 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nvolveg, nleach, nleachveg, nitrif, nitrifveg,  no_nit, no_nitveg, no_denit, no_denitveg,      &
                        no_nitdenit, no_nitdenitveg, n2o_nit, n2o_nitveg, n2o_denit, n2o_denitveg, n2o_nitdenit,       &
                        n2o_nitdenitveg, n2_denit, n2_denitveg, appl_fert, ndep_nh4, ndep_no3, ndemand_wp,             &
-                       ndemandveg_wp, nuptake_p_nh4, nuptakeveg_p_nh4, nuptake_p_no3, nuptakeveg_p_no3,               &
-                       nuptake_a_actl_nh4, nuptakeveg_a_actl_nh4, nuptake_a_actl_no3, nuptakeveg_a_actl_no3,          &
-                       nalloc_l, nallocveg_l, nalloc_s, nallocveg_s, nalloc_r, nallocveg_r, nresorped_s,              &
-                       nresorpedveg_s, nresorped_r, nresorpedveg_r, nre_alloc_s2l, nre_allocveg_s2l, nre_alloc_r2l,   &
-                       nre_allocveg_r2l, nleafns2s, nleafns2sveg, nstemns2s, nstemns2sveg, nrootns2s, nrootns2sveg,   &
-                       nlitr_l, nlitrveg_l, nlitr_s, nlitrveg_s, nlitr_r, nlitrveg_r, gl2bl_grass_nflux_gavg,         &
-                       gl2bl_grass_nflux, c2n_l, c2nveg_l, c2n_s, c2nveg_s, c2n_r, c2nveg_r, c2n_wp, c2nveg_wp,       &
-                       c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg, nmineral_litr,            &
-                       nmineralveg_litr, nmineral_humus, nmineralveg_humus, nimmobil_nh4, nimmobilveg_nh4,            &
-                       nimmobil_no3, nimmobilveg_no3, nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetland)
+                       ndemandveg_wp, ndemandveg_wp_npp, nuptake_p_nh4, nuptakeveg_p_nh4, nuptake_p_no3,              &
+                       nuptakeveg_p_no3, nuptake_a_actl_nh4, nuptakeveg_a_actl_nh4, nuptake_a_actl_no3,               &
+                       nuptakeveg_a_actl_no3, nalloc_l, nallocveg_l, nalloc_s, nallocveg_s, nalloc_r, nallocveg_r,    &
+                       nresorped_s, nresorpedveg_s, nresorped_r, nresorpedveg_r, nre_alloc_s2l, nre_allocveg_s2l,     &
+                       nre_alloc_r2l, nre_allocveg_r2l, nleafns2s, nleafns2sveg, nstemns2s, nstemns2sveg, nrootns2s,  &
+                       nrootns2sveg, nlitr_l, nlitrveg_l, nlitr_s, nlitrveg_s, nlitr_r, nlitrveg_r,                   &
+                       gl2bl_grass_nflux_gavg, gl2bl_grass_nflux, c2n_l, c2nveg_l, c2n_s, c2nveg_s, c2n_r, c2nveg_r,  &
+                       c2n_wp, c2nveg_wp, c2n_litr, c2nveg_litr, c2n_humus, c2nveg_humus, nhumtrs, nhumtrsveg,        &
+                       nmineral_litr, nmineralveg_litr, nmineral_humus, nmineralveg_humus, nimmobil_nh4,              &
+                       nimmobilveg_nh4, nimmobil_no3, nimmobilveg_no3, nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetland)
 !-------------------- outputs above this line
 !
 !----------------------------------------------------------------------
@@ -159,7 +159,8 @@ real,intent(out), dimension(ilg)         :: nleach                 !<grid avg. n
 real,intent(out), dimension(ilg,iccp1)   :: appl_fert              !<daily applied nitrogen fertilizer for individual PFTs + bare (\f$(g N m^{-2} cropland day^{-1}\f$)
 real,intent(out), dimension(ilg,iccp1)   :: ndep_nh4               !<daily deposition influx into the Ammonium pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
 real,intent(out), dimension(ilg,iccp1)   :: ndep_no3               !<daily deposition influx into the Nitrate pool for individual PFTs + bare (\f$(g N m^{-2} day^{-1}\f$)
-real,intent(out), dimension(ilg,icc)     :: ndemandveg_wp          !<nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: ndemandveg_wp          !<pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out), dimension(ilg,icc)     :: ndemandveg_wp_npp      !<npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: ndemand_wp             !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg,icc)     :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out), dimension(ilg)         :: nuptake_p_nh4          !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
@@ -652,8 +653,9 @@ do 140 j = 1, iccp1
      delzw, thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas,      &
      stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, afrleaf_redu_nh,&
      afrleaf_redu_sh, nrootmass, nh4_mass, no3_mass, ndemandveg_l,ndemandveg_s,&
-     ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4, nuptakeveg_p_no3,          &
-     nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, nuptakeveg_nh4, nuptakeveg_no3)
+     ndemandveg_r, ndemandveg_wp, ndemandveg_wp_npp, nuptakeveg_p_nh4,         &
+     nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,           &
+     nuptakeveg_nh4, nuptakeveg_no3)
 
 !--- Nitrogen allocation to different plant's components
 

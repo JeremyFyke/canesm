@@ -316,7 +316,8 @@ type veg_rot
     real, allocatable, dimension(:,:,:) :: appl_fert              !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_nh4               !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_no3               !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    real, allocatable, dimension(:,:,:) :: ndemandveg_wp          !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: ndemandveg_wp          !<whole plant pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:,:) :: ndemandveg_wp_npp      !<whole plant npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_p_nh4       !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_p_no3       !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_a_actl_nh4  !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -441,7 +442,8 @@ type veg_rot
     real, allocatable, dimension(:,:) :: n2_denit           !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nvol               !<grid avg. volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nleach             !<grid avg. leaching from no3_mass (i.e., nitrate) pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: ndemand_wp         !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: ndemand_wp         !<grid avg. pool-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: ndemand_wp_npp     !<grid avg. npp-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptake_p_nh4      !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptake_p_no3      !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4 !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
@@ -707,7 +709,8 @@ type veg_gat
     real, allocatable, dimension(:) :: n2_denit     !<grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nvol         !<grid avg. volatilization loss from ammonium pool (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nleach       !<grid avg. leaching from nitrate pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: ndemand_wp   !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: ndemand_wp   !<grid avg. pool-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:) :: ndemand_wp_npp     !<grid avg. npp-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nuptake_p_nh4      !<grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nuptake_p_no3      !<grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4 !<grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
@@ -757,7 +760,8 @@ type veg_gat
     real, allocatable, dimension(:,:) :: appl_fert             !<applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_nh4              !<deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_no3              !<deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    real, allocatable, dimension(:,:) :: ndemandveg_wp         !<whole plant nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: ndemandveg_wp         !<whole plant pool-based nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
+    real, allocatable, dimension(:,:) :: ndemandveg_wp_npp     !<whole plant npp-based nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_p_nh4      !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_p_no3      !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_a_actl_nh4 !<actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -967,6 +971,7 @@ type ctem_tile_level
       real, allocatable, dimension(:,:) :: ndep_nh4_t      !<
       real, allocatable, dimension(:,:) :: ndep_no3_t      !<
       real, allocatable, dimension(:,:) :: ndemand_wp_t    !<
+      real, allocatable, dimension(:,:) :: ndemand_wp_npp_t!<
       real, allocatable, dimension(:,:) :: nuptake_p_nh4_t !<
       real, allocatable, dimension(:,:) :: nuptake_p_no3_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
@@ -1089,6 +1094,7 @@ type ctem_monthly
       real, allocatable, dimension(:,:,:) :: ndep_nh4_mo      !<
       real, allocatable, dimension(:,:,:) :: ndep_no3_mo      !<
       real, allocatable, dimension(:,:,:) :: ndemand_wp_mo    !<
+      real, allocatable, dimension(:,:,:) :: ndemand_wp_npp_mo!<
       real, allocatable, dimension(:,:,:) :: nuptake_p_nh4_mo !<
       real, allocatable, dimension(:,:,:) :: nuptake_p_no3_mo !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_nh4_mo !<
@@ -1220,6 +1226,7 @@ type ctem_gridavg_monthly
     real, allocatable, dimension(:) :: ndep_nh4_mo_g      !<
     real, allocatable, dimension(:) :: ndep_no3_mo_g      !<
     real, allocatable, dimension(:) :: ndemand_wp_mo_g    !<
+    real, allocatable, dimension(:) :: ndemand_wp_npp_mo_g!<
     real, allocatable, dimension(:) :: nuptake_p_nh4_mo_g !<
     real, allocatable, dimension(:) :: nuptake_p_no3_mo_g !<
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4_mo_g !<
@@ -1353,6 +1360,7 @@ type ctem_tileavg_monthly
       real, allocatable, dimension(:,:) :: ndep_nh4_mo_t      !<
       real, allocatable, dimension(:,:) :: ndep_no3_mo_t      !<
       real, allocatable, dimension(:,:) :: ndemand_wp_mo_t    !<
+      real, allocatable, dimension(:,:) :: ndemand_wp_npp_mo_t!<
       real, allocatable, dimension(:,:) :: nuptake_p_nh4_mo_t !<
       real, allocatable, dimension(:,:) :: nuptake_p_no3_mo_t !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_mo_t !<
@@ -1479,6 +1487,7 @@ type ctem_annual
       real, allocatable, dimension(:,:,:) :: ndep_nh4_yr    !<
       real, allocatable, dimension(:,:,:) :: ndep_no3_yr    !<
       real, allocatable, dimension(:,:,:) :: ndemand_wp_yr  !<
+      real, allocatable, dimension(:,:,:) :: ndemand_wp_npp_yr     !<
       real, allocatable, dimension(:,:,:) :: nuptake_p_nh4_yr      !<
       real, allocatable, dimension(:,:,:) :: nuptake_p_no3_yr      !<
       real, allocatable, dimension(:,:,:) :: nuptake_a_actl_nh4_yr !<
@@ -1618,6 +1627,7 @@ type ctem_gridavg_annual
     real, allocatable, dimension(:) :: ndep_nh4_yr_g    !<
     real, allocatable, dimension(:) :: ndep_no3_yr_g    !<
     real, allocatable, dimension(:) :: ndemand_wp_yr_g  !<
+    real, allocatable, dimension(:) :: ndemand_wp_npp_yr_g     !<
     real, allocatable, dimension(:) :: nuptake_p_nh4_yr_g      !<
     real, allocatable, dimension(:) :: nuptake_p_no3_yr_g      !<
     real, allocatable, dimension(:) :: nuptake_a_actl_nh4_yr_g !<
@@ -1750,6 +1760,7 @@ type ctem_tileavg_annual
       real, allocatable, dimension(:,:) :: ndep_nh4_yr_t    !<
       real, allocatable, dimension(:,:) :: ndep_no3_yr_t    !<
       real, allocatable, dimension(:,:) :: ndemand_wp_yr_t  !<
+      real, allocatable, dimension(:,:) :: ndemand_wp_npp_yr_t     !<
       real, allocatable, dimension(:,:) :: nuptake_p_nh4_yr_t      !<
       real, allocatable, dimension(:,:) :: nuptake_p_no3_yr_t      !<
       real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_yr_t !<
@@ -1906,6 +1917,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%nrootmass_s(nlat,nmos,icc),&
          vrot%nvgbiomas_veg(nlat,nmos,icc),&
          vrot%ndemandveg_wp(nlat,nmos,icc),&
+         vrot%ndemandveg_wp_npp(nlat,nmos,icc),&
          vrot%nuptakeveg_p_nh4(nlat,nmos,icc),&
          vrot%nuptakeveg_p_no3(nlat,nmos,icc),&
          vrot%nuptakeveg_a_actl_nh4(nlat,nmos,icc),&
@@ -2018,6 +2030,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%nvol(nlat,nmos),&
          vrot%nleach(nlat,nmos),&
          vrot%ndemand_wp(nlat,nmos),&
+         vrot%ndemand_wp_npp(nlat,nmos),&
          vrot%nuptake_p_nh4(nlat,nmos),&
          vrot%nuptake_p_no3(nlat,nmos),&
          vrot%nuptake_a_actl_nh4(nlat,nmos),&
@@ -2232,6 +2245,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%nvol (ilg),&
          vgat%nleach (ilg),&
          vgat%ndemand_wp (ilg),&
+         vgat%ndemand_wp_npp (ilg),&
          vgat%nuptake_p_nh4 (ilg),&
          vgat%nuptake_p_no3 (ilg),&
          vgat%nuptake_a_actl_nh4 (ilg),&
@@ -2376,6 +2390,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%nrootmass_s (ilg,icc),&
          vgat%nvgbiomas_veg (ilg,icc),&
          vgat%ndemandveg_wp(ilg,icc),&
+         vgat%ndemandveg_wp_npp(ilg,icc),&
          vgat%nuptakeveg_p_nh4(ilg,icc),&
          vgat%nuptakeveg_p_no3(ilg,icc),&
          vgat%nuptakeveg_a_actl_nh4(ilg,icc),&
@@ -2526,6 +2541,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_mo%nrootmasss_mo (nlat,nmos,icc),&
          ctem_mo%nvgbiomas_mo (nlat,nmos,icc),&
          ctem_mo%ndemand_wp_mo (nlat,nmos,icc),&
+         ctem_mo%ndemand_wp_npp_mo (nlat,nmos,icc),&
          ctem_mo%nuptake_p_nh4_mo (nlat,nmos,icc),&
          ctem_mo%nuptake_p_no3_mo (nlat,nmos,icc),&
          ctem_mo%nuptake_a_actl_nh4_mo (nlat,nmos,icc),&
@@ -2628,6 +2644,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_mo%nrootmassns_mo_g (nlat),&
          ctem_grd_mo%nrootmasss_mo_g (nlat),&
          ctem_grd_mo%ndemand_wp_mo_g (nlat),&
+         ctem_grd_mo%ndemand_wp_npp_mo_g (nlat),&
          ctem_grd_mo%nlitrmass_mo_g (nlat),&
          ctem_grd_mo%soilnmas_mo_g (nlat),&
          ctem_grd_mo%nvgbiomas_mo_g (nlat),&
@@ -2763,6 +2780,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_mo%nrootmassns_mo_t (nlat,nmos),&
          ctem_tile_mo%nrootmasss_mo_t (nlat,nmos),&
          ctem_tile_mo%ndemand_wp_mo_t (nlat,nmos),&
+         ctem_tile_mo%ndemand_wp_npp_mo_t (nlat,nmos),&
          ctem_tile_mo%nlitrmass_mo_t (nlat,nmos),&
          ctem_tile_mo%soilnmas_mo_t (nlat,nmos),&
          ctem_tile_mo%nvgbiomas_mo_t (nlat,nmos),&
@@ -2882,6 +2900,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_yr%nrootmasss_yr (nlat,nmos,icc),&
          ctem_yr%nvgbiomas_yr (nlat,nmos,icc),&
          ctem_yr%ndemand_wp_yr (nlat,nmos,icc),&
+         ctem_yr%ndemand_wp_npp_yr (nlat,nmos,icc),&
          ctem_yr%nuptake_p_nh4_yr (nlat,nmos,icc),&
          ctem_yr%nuptake_p_no3_yr (nlat,nmos,icc),&
          ctem_yr%nuptake_a_actl_nh4_yr (nlat,nmos,icc),&
@@ -2989,6 +3008,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_grd_yr%nrootmasss_yr_g (nlat),&
          ctem_grd_yr%nvgbiomas_yr_g (nlat),&
          ctem_grd_yr%ndemand_wp_yr_g (nlat),&
+         ctem_grd_yr%ndemand_wp_npp_yr_g (nlat),&
          ctem_grd_yr%nlitrmass_yr_g (nlat),&
          ctem_grd_yr%soilnmas_yr_g (nlat),&
          ctem_grd_yr%npp_yr_g (nlat),&
@@ -3122,6 +3142,7 @@ allocate(vgat%grclarea(ilg),&
          ctem_tile_yr%nrootmassns_yr_t (nlat,nmos),&
          ctem_tile_yr%nrootmasss_yr_t (nlat,nmos),&
          ctem_tile_yr%ndemand_wp_yr_t (nlat,nmos),&
+         ctem_tile_yr%ndemand_wp_npp_yr_t (nlat,nmos),&
          ctem_tile_yr%nlitrmass_yr_t (nlat,nmos),&
          ctem_tile_yr%soilnmas_yr_t (nlat,nmos),&
          ctem_tile_yr%nvgbiomas_yr_t (nlat,nmos),&
@@ -3419,8 +3440,9 @@ integer :: j,k,l,m
             vrot%nrootmass_s(j,k,l)    = 0.0
             vrot%nvgbiomas_veg(j,k,l)  = 0.0
             vrot%ndemandveg_wp(j,k,l)  = 0.0
-            vrot%nuptakeveg_p_nh4(j,k,l)     = 0.0
-            vrot%nuptakeveg_p_no3(j,k,l)     = 0.0
+            vrot%ndemandveg_wp_npp(j,k,l)= 0.0
+            vrot%nuptakeveg_p_nh4(j,k,l) = 0.0
+            vrot%nuptakeveg_p_no3(j,k,l) = 0.0
             vrot%nuptakeveg_a_actl_nh4(j,k,l)= 0.0
             vrot%nuptakeveg_a_actl_no3(j,k,l)= 0.0
             vrot%nallocveg_l(j,k,l)     = 0.0
@@ -3540,6 +3562,7 @@ do i=1,nltest
     ctem_grd_mo%nrootmasss_mo_g(i) =0.0
     ctem_grd_mo%nvgbiomas_mo_g(i)  =0.0
     ctem_grd_mo%ndemand_wp_mo_g(i) =0.0
+    ctem_grd_mo%ndemand_wp_npp_mo_g(i)=0.0
     ctem_grd_mo%c2n_l_mo_g(i)      =0.0
     ctem_grd_mo%c2n_s_mo_g(i)      =0.0
     ctem_grd_mo%c2n_r_mo_g(i)      =0.0
@@ -3578,6 +3601,7 @@ do i=1,nltest
         ctem_tile_mo%nrootmassns_mo_t(i,m)=0.0
         ctem_tile_mo%nrootmasss_mo_t(i,m) =0.0
         ctem_tile_mo%ndemand_wp_mo_t(i,m) =0.0
+        ctem_tile_mo%ndemand_wp_npp_mo_t(i,m) =0.0
         ctem_tile_mo%c2n_l_mo_t(i,m)      =0.0
         ctem_tile_mo%c2n_s_mo_t(i,m)      =0.0
         ctem_tile_mo%c2n_r_mo_t(i,m)      =0.0
@@ -3617,6 +3641,7 @@ do i=1,nltest
             ctem_mo%nrootmassns_mo(i,m,j)=0.0
             ctem_mo%nrootmasss_mo(i,m,j) =0.0
             ctem_mo%ndemand_wp_mo(i,m,j) =0.0
+            ctem_mo%ndemand_wp_npp_mo(i,m,j) =0.0
             ctem_mo%c2n_l_mo(i,m,j)      =0.0
             ctem_mo%c2n_s_mo(i,m,j)      =0.0
             ctem_mo%c2n_r_mo(i,m,j)      =0.0
@@ -3987,6 +4012,7 @@ do i=1,nltest
     ctem_grd_yr%nrootmasss_yr_g(i) =0.0
     ctem_grd_yr%nvgbiomas_yr_g(i)  =0.0
     ctem_grd_yr%ndemand_wp_yr_g(i) =0.0
+    ctem_grd_yr%ndemand_wp_npp_yr_g(i) =0.0
     ctem_grd_yr%c2n_l_yr_g(i)      =0.0
     ctem_grd_yr%c2n_s_yr_g(i)      =0.0
     ctem_grd_yr%c2n_r_yr_g(i)      =0.0
@@ -4110,6 +4136,7 @@ do i=1,nltest
         ctem_tile_yr%nrootmasss_yr_t(i,m) =0.0
         ctem_tile_yr%nvgbiomas_yr_t(i,m)  =0.0
         ctem_tile_yr%ndemand_wp_yr_t(i,m) =0.0
+        ctem_tile_yr%ndemand_wp_npp_yr_t(i,m) =0.0
         ctem_tile_yr%c2n_l_yr_t(i,m)      =0.0
         ctem_tile_yr%c2n_s_yr_t(i,m)      =0.0
         ctem_tile_yr%c2n_r_yr_t(i,m)      =0.0
@@ -4233,6 +4260,7 @@ do i=1,nltest
             ctem_yr%nrootmasss_yr(i,m,j) =0.0
             ctem_yr%nvgbiomas_yr(i,m,j)  =0.0
             ctem_yr%ndemand_wp_yr(i,m,j) =0.0
+            ctem_yr%ndemand_wp_npp_yr(i,m,j) =0.0
             ctem_yr%c2n_l_yr(i,m,j)      =0.0
             ctem_yr%c2n_s_yr(i,m,j)      =0.0
             ctem_yr%c2n_r_yr(i,m,j)      =0.0
