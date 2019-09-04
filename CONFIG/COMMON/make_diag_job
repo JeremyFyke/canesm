@@ -354,10 +354,11 @@ cat >> $jobdefs << end_jobdefs
   nemo_config=$nemo_config
 
   # netcdf conversion variables
-  ncconv_cmmt=$pycmor_cmmt
+  ncconv_cmmt=$ncconv_cmmt
   pycmor_env=$pycmor_env
-  pycmor_exptab=$pycmor_exptab
-  pycmor_tabs2conv=$pycmor_tabs2conv
+  ncconv_exptab=$ncconv_exptab
+  ncconv_exptab_repo=$ncconv_exptab_repo
+  ncconv_tabs2conv=$ncconv_tabs2conv
   conda_path=$conda_path
   source_id=$source_id
   activity_id=$activity_id
