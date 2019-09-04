@@ -370,6 +370,8 @@ cat >> $jobdefs << end_jobdefs
   parent_runid=$parent_runid
   start_time=$start_time
   stop_time=$stop_time
+  with_dump_nc=$with_dump_nc
+  with_del_nc=$with_del_nc
 
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
