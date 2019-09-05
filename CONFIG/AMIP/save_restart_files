@@ -19,7 +19,7 @@ DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 runid_in_a=${parent_runid}	# Parent runid to be used as AGCM restart
 date_in_a=${parent_branch_time}	# Restart date in the parent run for AGCM
 
-runid_in_c=p2-${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
+runid_in_c=${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
 date_in_c=${parent_branch_time}	# Restart date in the parent run for Coupler/NEMO
 
 Usage='Usage:
