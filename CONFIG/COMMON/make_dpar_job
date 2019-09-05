@@ -524,7 +524,7 @@ fi
 
 # Parallel diagnostic job
 if [ $with_dpar -eq 1 ]; then
-  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
+  DIAGPAR="$CREATEDIAG $TIMESERIES $DELHISTBE $DUMPPOST"
 else
   DIAGPAR=''
 fi
