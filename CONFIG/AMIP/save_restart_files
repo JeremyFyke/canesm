@@ -6,11 +6,11 @@ set -e
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 canesm_cfg_file=canesm.cfg	# config file
 
-runid_in_a=canesm-5.0.rc3.p2	# Parent runid to be used as AGCM restart
-date_in_a=5549_m12		# Restart date in the parent run for AGCM
+runid_in_a=p2-pictrl	# Parent runid to be used as AGCM restart
+date_in_a=5549_m12	# Restart date in the parent run for AGCM
 
-runid_in_c=canesm-5.0.rc3.p2	# Parent runid to be used as Coupler restart
-date_in_c=5549_m12		# Restart date in the parent run for Coupler
+runid_in_c=p2-pictrl	# Parent runid to be used as Coupler/NEMO restart
+date_in_c=5549_m12	# Restart date in the parent run for Coupler/NEMO
 
 # optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
