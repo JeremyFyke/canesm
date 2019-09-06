@@ -169,7 +169,10 @@ save x mc_${runid_out}_${date_out}_cplrs
 release x
 
 # Access and save NEMO restart
-env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
+if [ ! -s x ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+fi
 if [ -d x ] ; then
   echo "nemors is a directory"
   save x mc_${runid_out}_${date_out}_nemors
