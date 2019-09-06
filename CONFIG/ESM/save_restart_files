@@ -169,9 +169,23 @@ save x mc_${runid_out}_${date_out}_cplrs
 release x
 
 # Access and save NEMO restart
-env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off
-save x mc_${runid_out}_${date_out}_nemors
-release x
+env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
+if [ ! -s x ] ; then
+  env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+fi
+if [ -d x ] ; then
+  echo "nemors is a directory"
+  save x mc_${runid_out}_${date_out}_nemors
+  release x
+else
+  echo "nemors is a (tar) file"
+  mkdir mc_${runid_out}_${date_out}_nemors
+  cd mc_${runid_out}_${date_out}_nemors
+  tar -xvf ../x
+  cd ../
+  save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+  release x mc_${runid_out}_${date_out}_nemors
+fi
 
 # Access PHYS_PARM file
 if [ $use_local_phys_parm -eq 0 ] ; then
