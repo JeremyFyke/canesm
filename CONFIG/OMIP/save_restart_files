@@ -129,7 +129,18 @@ cleanup()
 
 # Access and save NEMO restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off
-save x mc_${runid_out}_${date_out}_nemors
-release x
+if [ -d x ] ; then
+  echo "nemors is a directory"
+  save x mc_${runid_out}_${date_out}_nemors
+  release x
+else
+  echo "nemors is a (tar) file"
+  mkdir mc_${runid_out}_${date_out}_nemors
+  cd mc_${runid_out}_${date_out}_nemors
+  tar -xvf ../x
+  cd ../
+  save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+  release x mc_${runid_out}_${date_out}_nemors
+fi
 
 cd $curdir
