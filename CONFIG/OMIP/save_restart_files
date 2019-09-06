@@ -4,47 +4,71 @@ set -e
 # save restart files script
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-canesm_cfg_file=canesm.cfg
-runid_in_c=omip-cmoc	# Parent runid to be used as Coupler/NEMO restart
-date_in_c=1699_m12		# Restart date in the parent run for Coupler/NEMO
+canesm_cfg_file=canesm.cfg	# config file
 
 # optional local database to access files from another run on the same machine:
-# edit user name of the input runid.
-#DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
+# edit $USER of the input runid, if it comes from a different user.
+DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
 . ${canesm_cfg_file}
 
+# parent information is taken from canesm.cfg file but can be overwritten below
+
+runid_in_a=${parent_runid}	# Parent runid to be used as AGCM restart
+date_in_a=${parent_branch_time}	# Restart date in the parent run for AGCM
+
+runid_in_c=${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
+date_in_c=${parent_branch_time}	# Restart date in the parent run for Coupler/NEMO
+
 Usage='Usage:
 
-  save_restart_files MODEL_JOB
+  save_restart_files [-p] [-d] MODEL_JOB
+
+  If -p is specified, save PHYS_PARM from the local run directory in
+  RUNPATH. Otherwise, use the file from the parent run, if exists.
+
+  If -d is specified, save INLINE_DIAG_NL from the local run directory
+  in RUNPATH. Otherwise, use the file from the parent run, if exists.
 '
-
-MODEL_JOB=$1
-
+use_local_phys_parm=0
+use_local_inline_diag_nl=0
+while [[ "$#" -gt 0 ]]; do
+  case $1 in
+    -p) use_local_phys_parm=1
+      ;;
+    -d) use_local_inline_diag_nl=1
+      ;;
+    *) MODEL_JOB=$1
+      ;;
+  esac
+  shift
+done
 if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
   echo "$Usage"
   exit 1
 fi
+echo use_local_phys_parm=$use_local_phys_parm
+echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-# derive year_rtdiag_start and month_rtdiag_start
-start_rtdiag_time=(${start_rtdiag//:/ })
-year_rtdiag_start=${start_rtdiag_time[0]:-1}
-month_rtdiag_start=${start_rtdiag_time[1]:-1}
+# derive run_start_year and run_start_month
+run_start_date=(${run_start_time//:/ })
+run_start_year=${run_start_date[0]:-1}
+run_start_month=${run_start_date[1]:-1}
 
-# derive date_out from year_rtdiag_start/month_rtdiag_start
-if [ $month_rtdiag_start -eq 1 ] ; then
-  year_out=`expr $year_rtdiag_start - 1`
+# derive date_out from run_start_year/run_start_month
+if [ $run_start_month -eq 1 ] ; then
+  year_out=`expr $run_start_year - 1`
   month_out=12
 else
-  year_out=$year_rtdiag_start
-  month_out=`echo $month_rtdiag_start  | awk '{printf "%02d",$1-1}'`
+  year_out=$run_start_year
+  month_out=`echo $run_start_month  | awk '{printf "%02d",$1-1}'`
 fi
 
-runid_out=runid_out
-date_out=${year_out}_m${month_out} # your run restart date
+runid_out=${runid}                 # runid of your run
+date_out=${year_out}_m${month_out} # restart date of your run
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -59,6 +83,26 @@ fi
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`echo $CMCFEDEST | cut -f2 -d-`.db"
 echo $DATAPATH_DB1
+
+# extract year from date_out
+year_out=`echo $date_out | cut -f1 -d'_'`
+month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+# initial year
+if [ $month_out -eq 12 ] ; then
+  iyear=`expr $year_out + 1`
+else
+  iyear=$year_out
+fi
+echo year_out=$year_out month_out=$month_out iyear=$iyear
+
+# compare restart months
+month_in_a=`echo $date_in_a | cut -f2 -d'_' | cut -c2-3`
+month_in_c=`echo $date_in_c | cut -f2 -d'_' | cut -c2-3`
+if [ $month_in_a -ne $month_out -o $month_in_a -ne $month_in_c ] ; then
+  echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
+  echo "ERROR in save_restart_files: Input and output restart months must be the same."
+  exit 1
+fi
 
 # create a temp dir not to interfere with files in local directory
 curdir=`pwd`
