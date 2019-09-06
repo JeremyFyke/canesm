@@ -37,7 +37,7 @@
      +   NBS, ISNOALB,DAYL, DAYL_MAX,
      1   ipeatland, ancsmoss,angsmoss, ancmoss, angmoss,
      2   rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,Cmossmas, dmoss,
-     3   iday,pdd)
+     3   iday,pdd, NGLEAFMAS, Ncycle_on)
 
 C
 C     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO TSOLVE CALLS.
@@ -517,7 +517,11 @@ c    Peatland variables
      1          ancmoss(ilg),           angmoss(ilg),
      2          rmlcsmoss(ilg),     rmlgsmoss(ilg),
      3          rmlcmoss(ilg),          rmlgmoss(ilg)
-c
+C
+C     * NITROGEN CYCLE VARIABLES
+      REAL NGLEAFMAS(ILG,ICTEM)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+      LOGICAL Ncycle_on  !< True if simulation includes Nitrogen Cycle processes
+C
 C     * TEMPORARY VARIABLES.
 C
       REAL THTOT,CA,CB,WACSAT,QACSAT,RATIOM,RATIOH,FACTM,FACTH
@@ -899,7 +903,7 @@ C
      M                ctem_on,SLAI,FCANCMX,L2MAX,
      N                NOL2PFTS,CFLUXCS,ANCSVEG,RMLCSVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
-     2                ancsmoss,rmlcsmoss,iday,pdd)
+     2                ancsmoss,rmlcsmoss,iday,pdd, NGLEAFMAS, Ncycle_on)
 
           DO 110 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FCS(I)
@@ -1268,7 +1272,7 @@ C
      M                ctem_on,SLAI,FCANCMX,L2MAX,
      N                NOL2PFTS,CFLUXCG,ANCGVEG,RMLCGVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
-     N                ancmoss,rmlcmoss, iday, pdd)
+     N                ancmoss,rmlcmoss, iday, pdd, NGLEAFMAS, Ncycle_on)
 
           DO 130 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FC(I)

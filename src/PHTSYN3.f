@@ -162,16 +162,19 @@ C!     INPUTS
 C!
 C!     NOL2MAX   - NUMBER OF LEVEL 2 CTEM PFTs
 C!
-      SUBROUTINE PHTSYN3(  AILCG,  FCANC, TCAN, CO2CONC,  PRESSG,   FC,
-     1                     CFLUX,     QA, QSWV,      IC,   THLIQ,ISAND,
-     2                        TA,   RMAT,   COSZS, XDIFFUS,  ILG,
-     3                       IL1,    IL2,   IG,     ICC,   ISNOW, SLAI,
-     4                       THFC, THLW, FCANCMX,  L2MAX, NOL2PFTS,
-C    ---------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
-     5                        RC,  CO2I1, CO2I2, AN_VEG, RML_VEG,
-     6                        DAYL,DAYL_MAX)
+      SUBROUTINE PHTSYN3(AILCG,   FCANC,  TCAN,     CO2CONC,  PRESSG,
+     1                   FC,      CFLUX,  QA,       QSWV,     IC,
+     2                   THLIQ,   ISAND,  TA,       RMAT,     COSZS,
+     3                   XDIFFUS, ILG,    IL1,      IL2,      IG,
+     4                   ICC,     ISNOW,  SLAI,     THFC,     THLW,
+     5                   FCANCMX, L2MAX,  NOL2PFTS, NGLEAFMAS,Ncycle_on,
+C    -------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
+     5                   RC,      CO2I1,  CO2I2,    AN_VEG,  RML_VEG,
+     6                   DAYL,    DAYL_MAX)
 
 C     HISTORY:
+C
+C     * SEP 5/19  - A. Asaadi      Add in the N-cycle related code
 C
 C     * JAN 5/15  - J. Melton      Use TCAN again. We instituted a PAI minimum for trees (grass and crops already had it) of
 C                                  of 1. This removed the wild TCAN values that could occur.
@@ -227,7 +230,8 @@ C
       use ctem_params, only : KN,TUP,TLOW,alpha_phtsyn,omega_phtsyn,
      1                        ISC4,MM,BB,VPD0,SN,SMSCALE,VMAX,REQITER,
      2                        CO2IMAX,BETA1,BETA2,INICO2I,CHI,RMLCOEFF,
-     3                        GAMMA_W,GAMMA_M
+     3                        GAMMA_W,GAMMA_M,ALPHA_VCMAX
+
 
       IMPLICIT NONE
 C
@@ -345,6 +349,15 @@ C
 C
 C
       REAL TEMP_PHI1, TEMP_PHI2, EA, EASAT, T_TEMP(ILG)
+
+C     -------- NITROGEN CYCLE VARIABLES
+
+      REAL NGLEAFMAS(ILG,ICC)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+      REAL NGLEAFMAS0(ILG,ICC) !<GREEN LEAF NITROGEN MASS AT THE TOP OF THE CANOPY FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+      REAL VCMAX0(ILG,ICC)     !<max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+      LOGICAL Ncycle_on        !<True if simulation includes Nitrogen Cycle processes
+
+
 C     -----------------------------------------------------------------
 ! C
 C     FREEZING TEMPERATURE
@@ -559,6 +572,7 @@ C
             RML_VEG(I,J)=0.0
             USESLAI(I,J)=0
             USEAILCG(I,J)=0.0
+            NGLEAFMAS0(I,J)=0.0
 220       CONTINUE
 230     CONTINUE
       ENDIF
@@ -758,6 +772,18 @@ C>
             ENDIF
           ENDIF
 C>
+C>
+!>------------- Making Vcmax dependent on the leaf Nitrogen content ------------\\\
+
+          IF (Ncycle_on) THEN
+             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
+             IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
+             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
+          ENDIF
+
+!>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///
+C>
+C>
 C>FIND Vmax,canopy, THAT IS Vmax SCALED BY LAI FOR THE SINGLE LEAF MODEL
 C>
 !>------------- Changing Vcmax seasonally -----------------------
@@ -772,9 +798,11 @@ C>
 !!
 
           if ((m .eq. 2 .or. m .eq. 4)) then
-             use_vmax = vmax(sort(m)) * (dayl(i)/dayl_max(i))**2
+             !use_vmax = vmax(sort(m)) * (dayl(i)/dayl_max(i))**2
+             use_vmax = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
           else ! evergreens, crops, and grasses
-           use_vmax = vmax(sort(m))
+           !use_vmax = vmax(sort(m))
+           use_vmax = vcmax0(i,m)
           end if
 
           vmaxc(i,m)=use_vmax * fpar(i,m)
@@ -787,7 +815,6 @@ C>
           ENDIF
 C>
 !>------------- Changing Vcmax seasonally -----------------------///
-
 
 C>FIND Vm,unstressed (DUE TO WATER) BUT STRESSED DUE TO TEMPERATURE
 C>

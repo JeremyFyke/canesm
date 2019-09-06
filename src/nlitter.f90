@@ -444,7 +444,7 @@ do 140 j= 1, icc
 
       if (nlitrmass(i,j) .lt. 0.0) then
          write(*,*)'nlitrmass lt zero in nlitter.f90 at i=',i,' for pft=',j
-         ! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
+         write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
          ! write(*,*)'nlitrveg_l(i,j) = ',nlitrveg_l(i,j)
          ! write(*,*)'nlitrveg_s(i,j) = ',nlitrveg_s(i,j)
          ! write(*,*)'nlitrveg_r(i,j) = ',nlitrveg_r(i,j)

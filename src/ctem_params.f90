@@ -162,43 +162,44 @@ real, dimension(:), allocatable :: rootmassmax      !> Root pool's max for each 
 real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallocation of non-structural C during leaf out period.
 
 ! nitrogen cycle parameters: -------------------------------------------------
-integer, parameter :: fertstd  = 80         !<start day of applying fertilizer
-integer, parameter :: fertend  = 265        !<end day of applying fertilizer
-real, parameter :: bnfdpth     = 0.2        !<maximum depth (m) of occurance for the biological nitrogen fixation (BNF)
-real, parameter :: alpha_a     = 2.934E-2   !<coeff. for anthropogenic BNF
-real, parameter :: alpha_n     = 5.E-3      !<coeff. for natural BNF
-real, parameter :: topt_bnf    = 25         !<optimum temperature for BNF in degree C
-real, parameter :: nvol_coeff  = 6.6E-3     !<coeff. for nitrogen volatilization
-real, parameter :: nh3atm      = 3.E-7      !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
-real, parameter :: mu_nit      = 8.3E-4     !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
-real, parameter :: topt_nit    = 20         !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
-real, parameter :: nitdenitdpth= 0.5        !<maximum depth (m) of occurance of nitrification and denitrification
-real, parameter :: mu_no_nit   = 8.47E-2    !<coeff. for nitrification-induced NO loss
-real, parameter :: mu_n2o_nit  = 3.1E-2     !<coeff. for nitrification-induced N2O loss
-real, parameter :: mu_denit    = 3.2E-3     !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
-real, parameter :: topt_denit  = 22.5       !<optimum temperature for denitrification in degree C, following Li et al. (2000)
-real, parameter :: mu_no_denit = 1.24E-1    !<coeff. for NO loss through denitrification
-real, parameter :: mu_n2o_denit= 4.57E-2    !<coeff. for N2O loss through denitrification
-real, parameter :: denitswthrsh= 0.2        !<soil wetness onset threshold for denitrification.
-real, parameter :: ntolerance  = 1.E-2      !<our tolerance for balancing N budget in g N/m2
-                                            !<Used to be 10^-4. Only for land use change runs, balnitro.f90 fails for grid averaged values
-                                            !<of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.   
-real, parameter :: nleach_coeff= 1.15E-3    !<coeff. for nitrogen leaching
-real, parameter :: coeff_a     = 4.92E-5    !<coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
-real, parameter :: coeff_p_nh4 = 1.0        !<coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
-real, parameter :: coeff_p_no3 = 1.0        !<coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
-real, parameter :: b_nh4       = 1.0        !<sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
-real, parameter :: b_no3       = 1.0        !<sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
-real, parameter :: kphalf      = 3.0        !<half-saturation constant for nitrogen uptake, following Wania et al. (2012)
-real, parameter :: const_c2n_humus = 13.0   !<constant C:N ratio for the humus pool used in nMineralImm.f90
-real, parameter :: initial_c2n = 1.E10      !<arbitrary value for the initial C:N ratios
+integer, parameter :: fertstd  = 80              !<start day of applying fertilizer
+integer, parameter :: fertend  = 265             !<end day of applying fertilizer
+real, parameter :: bnfdpth     = 0.2             !<maximum depth (m) of occurance for the biological nitrogen fixation (BNF)
+real, parameter :: alpha_a     = 2.934E-2        !<coeff. for anthropogenic BNF
+real, parameter :: alpha_n     = 5.E-3           !<coeff. for natural BNF
+real, parameter :: topt_bnf    = 25              !<optimum temperature for BNF in degree C
+real, parameter :: nvol_coeff  = 6.6E-3          !<coeff. for nitrogen volatilization
+real, parameter :: nh3atm      = 3.E-7           !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
+real, parameter :: mu_nit      = 8.3E-4          !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: topt_nit    = 20              !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
+real, parameter :: nitdenitdpth= 0.5             !<maximum depth (m) of occurance of nitrification and denitrification
+real, parameter :: mu_no_nit   = 8.47E-2         !<coeff. for nitrification-induced NO loss
+real, parameter :: mu_n2o_nit  = 3.1E-2          !<coeff. for nitrification-induced N2O loss
+real, parameter :: mu_denit    = 3.2E-3          !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: topt_denit  = 22.5            !<optimum temperature for denitrification in degree C, following Li et al. (2000)
+real, parameter :: mu_no_denit = 1.24E-1         !<coeff. for NO loss through denitrification
+real, parameter :: mu_n2o_denit= 4.57E-2         !<coeff. for N2O loss through denitrification
+real, parameter :: denitswthrsh= 0.2             !<soil wetness onset threshold for denitrification.
+real, parameter :: ntolerance  = 1.E-2           !<our tolerance for balancing N budget in g N/m2
+                                                 !<Used to be 10^-4. Only for land use change runs, balnitro.f90 fails for grid averaged values
+                                                 !<of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
+real, parameter :: nleach_coeff= 1.15E-3         !<coeff. for nitrogen leaching
+real, parameter :: coeff_a     = 4.92E-5         !<coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+real, parameter :: coeff_p_nh4 = 1.0             !<coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+real, parameter :: coeff_p_no3 = 1.0             !<coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+real, parameter :: b_nh4       = 1.0             !<sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
+real, parameter :: b_no3       = 1.0             !<sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
+real, parameter :: kphalf      = 3.0             !<half-saturation constant for nitrogen uptake, following Wania et al. (2012)
+real, parameter :: const_c2n_humus = 13.0        !<constant C:N ratio for the humus pool used in nMineralImm.f90
+real, parameter :: initial_c2n = 1.E10           !<arbitrary value for the initial C:N ratios
 real, dimension(:), allocatable :: nresorp_coeff !<leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
-real, dimension(:), allocatable :: c2n_lmax !>max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_smax !>max stem C:N ratio for individual PFTs, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_rmax !>max root C:N ratio for individual PFTs, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_lmin !>min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_smin !>min stem C:N ratio for individual PFTs, following Wania et al. (2012)
-real, dimension(:), allocatable :: c2n_rmin !>min root C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_lmax      !>max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_smax      !>max stem C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_rmax      !>max root C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_lmin      !>min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_smin      !>min stem C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: c2n_rmin      !>min root C:N ratio for individual PFTs, following Wania et al. (2012)
+real, dimension(:), allocatable :: alpha_vcmax   !>PFT-dependent coeff. to relate Vcmax to leaf N content
 
 real, dimension(:), allocatable :: ngleafmasmax  !> L pool's max for each PFT estimated from model values during normal growth mode.
 real, dimension(:), allocatable :: nstemmassmax  !> S pool's max for each PFT estimated from model values during normal growth mode.
@@ -563,7 +564,8 @@ subroutine allocateParamsCTEM()
             c2n_rmax(kk),&
             c2n_lmin(kk),&
             c2n_smin(kk),&
-            c2n_rmin(kk))
+            c2n_rmin(kk),&
+            alpha_vcmax(kk))
 
 end subroutine allocateParamsCTEM
 !!@}
@@ -780,7 +782,8 @@ subroutine readin_params
         c2n_rmax,&
         c2n_lmin,&
         c2n_smin,&
-        c2n_rmin
+        c2n_rmin,&
+        alpha_vcmax
 
 
 

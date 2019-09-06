@@ -13,7 +13,7 @@
      8                 RBCOEF,ZOSCLH,ZOSCLM,ZRSLFH,ZRSLFM,ZOH,ZOM,
      A                 FCOR,GCONST,GCOEFF,TGND,TRSNOW,FSNOWC,FRAINC,
      B                 CHCAP,CMASS,PCPR,FROOT,THLMIN,DELZW,RHOSNO,ZSNOW,
-     +                 IWATER,IEVAP,ITERCT,  
+     +                 IWATER,IEVAP,ITERCT,
      C                 ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,N,
      D                 TSTEP,TVIRTC,TVIRTG,EVBETA,XEVAP,EVPWET,Q0SAT,
      E                 RA,RB,RAGINV,RBINV,RBTINV,RBCINV,TVRTAC,
@@ -27,7 +27,7 @@
      M                 ctem_on,SLAI,FCANCMX,L2MAX,
      N                 NOL2PFTS,CFLUXV,ANVEG,RMLVEG,
      O                 DAYL,DAYL_MAX,ipeatland, Cmossmas,dmoss,
-     1                 anmoss,rmlmoss,iday, pdd)
+     1                 anmoss,rmlmoss,iday, pdd, NGLEAFMAS, Ncycle_on)
 C
 C     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
 C     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -156,7 +156,7 @@ C     * INTEGER CONSTANTS.
 C
       !input variable
       INTEGER ISNOW !<Flag indicating presence or absence of snow
-      INTEGER ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,I,J,N,KK    
+      INTEGER ISLFD,ITC,ITCG,ILG,IL1,IL2,JL,I,J,N,KK
 C
       INTEGER NUMIT,IBAD,NIT,ITERMX
 C
@@ -182,7 +182,7 @@ C
       REAL TZERO (ILG) !<Temperature at surface \f$[K] (T(0))\f$
       REAL QZERO (ILG) !<Specific humidity at surface \f$[kg kg^{-1} ] (q(0))\f$
       REAL GZERO (ILG) !<Heat flux into surface \f$[W m^{-2} ] (G(0))\f$
-      REAL QMELTC(ILG) !<Heat available for melting snow or freezing water on the vegetation \f$[W m^{-2} ]\f$ 
+      REAL QMELTC(ILG) !<Heat available for melting snow or freezing water on the vegetation \f$[W m^{-2} ]\f$
       REAL QMELTG(ILG) !<Heat available for melting snow or freezing water on the underlying surface \f$[W m^{-2} ]\f$
       REAL RAICAN(ILG) !<Intercepted liquid water stored on vegetation canopy \f$[kg m^{-2} ]\f$
       REAL SNOCAN(ILG) !<Intercepted frozen water stored on vegetation canopy \f$[kg m^{-2} ]\f$
@@ -192,16 +192,16 @@ C
       REAL TAC   (ILG) !<Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
       REAL QAC   (ILG) !<Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
       REAL CFLUX (ILG) !<Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
-      REAL FTEMP (ILG) !<Product of surface-air temperature gradient, 
+      REAL FTEMP (ILG) !<Product of surface-air temperature gradient,
                        !<drag coefficient and wind speed \f$[K m s^{-1} ]\f$
-      REAL FVAP  (ILG) !<Product of surface-air humidity gradient, drag coefficient 
+      REAL FVAP  (ILG) !<Product of surface-air humidity gradient, drag coefficient
                        !<and wind speed \f$[kg kg^{-1} m s^{-1} ]\f$
       REAL ILMO  (ILG) !<Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
       REAL UE    (ILG) !<Friction velocity of air \f$[m s^{-1} ]\f$
       REAL H     (ILG) !<Height of the atmospheric boundary layer [m]
       REAL QFCF  (ILG) !<Sublimation from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
       REAL QFCL  (ILG) !<Evaporation from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-      REAL HTCC  (ILG) !<Internal energy change of canopy due to changes in temperature and/or mass \f$[W m^{-2} ]\f$ 
+      REAL HTCC  (ILG) !<Internal energy change of canopy due to changes in temperature and/or mass \f$[W m^{-2} ]\f$
       REAL EVAP  (ILG) !<Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
       real anmoss(ilg) !<
       real rmlmoss(ilg)!<
@@ -238,9 +238,9 @@ C
       REAL ZOSCLH(ILG) !<Ratio of roughness length for heat to reference height
                        !<for temperature and humidity [ ]
       REAL ZOSCLM(ILG) !<Ratio of roughness length for momentum to reference height for wind speed [ ]
-      REAL ZRSLFH(ILG) !<Difference between reference height for temperature and humidity and 
+      REAL ZRSLFH(ILG) !<Difference between reference height for temperature and humidity and
                        !<height at which extrapolated wind speed goes to zero [m]
-      REAL ZRSLFM(ILG) !<Difference between reference height for wind speed and height at which 
+      REAL ZRSLFM(ILG) !<Difference between reference height for wind speed and height at which
                        !<extrapolated wind speed goes to zero [m]
       REAL ZOH   (ILG) !<Surface roughness length for heat [m]
       REAL ZOM   (ILG) !<Surface roughness length for momentum \f$[m] (z_{0,m} )\f$
@@ -335,7 +335,7 @@ C
      8     DCFLXM(ILG),    WC    (ILG),    DRAGIN(ILG),    CFLUXM(ILG),
      9     CFSENS(ILG),    CFEVAP(ILG),    QSGADD(ILG),    CFLX  (ILG),
      A     EVPMAX(ILG),    WTRTOT(ILG)
-C                                                                       
+C
       REAL WAVAIL(ILG,IG), WROOT (ILG,IG)
 C
       INTEGER              ITER  (ILG),    NITER (ILG),    IEVAPC(ILG),
@@ -364,7 +364,9 @@ C
       COMMON /PHYCON/ DELTA,CGRAV,CKARM,CPD
       COMMON /CLASSD2/ AS,ASX,CI,BS,BETA,FACTN,HMIN,ANGMAX
 C
-
+C     * NITROGEN CYCLE VARIABLES
+      REAL NGLEAFMAS(ILG,ICTEM)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+      LOGICAL Ncycle_on  !< True if simulation includes Nitrogen Cycle processes
 
 C-----------------------------------------------------------------------
 C     * INITIALIZATION AND PRE-ITERATION SEQUENCE.
@@ -374,7 +376,7 @@ C
         QSWNVC(I)=0.0
 C    initialize QSWNVG to be used in mosspht.f ---
             if (ipeatland(i) >0)       then
-               qswnvg(i) = 0.0 
+               qswnvg(i) = 0.0
             endif
       ENDDO
 
@@ -383,7 +385,7 @@ C
       IF(ITCG.LT.2) THEN
           ITERMX=50
       ELSE
-          ITERMX=12      !was 5 YW March 27, 2015 
+          ITERMX=12      !was 5 YW March 27, 2015
       ENDIF
 C      IF(ISNOW.EQ.0) THEN
 C          EZERO=0.0
@@ -485,14 +487,14 @@ C
 
 c    calculate visible short wave radiation QSWNVG on the ground for moss
 c    photosynthesis ---------------------------------------------------\
-              qswnvg(i)=QSWINV(I)*TRVISC(I)*(1.0-ALVISG(I)) 
+              qswnvg(i)=QSWINV(I)*TRVISC(I)*(1.0-ALVISG(I))
               QSWNIG=QSWINI(I)*TRNIRC(I)*(1.0-ALNIRG(I))
-              QSWNG(i)=qswnvg(i)+QSWNIG                    
-              QTRANS(I)=QSWNG(I)*TRTOP(I)   
-              QSWNG(I)=QSWNG(I)-QTRANS(I)  
+              QSWNG(i)=qswnvg(i)+QSWNIG
+              QTRANS(I)=QSWNG(I)*TRTOP(I)
+              QSWNG(I)=QSWNG(I)-QTRANS(I)
               QSWNVC(I)=QSWINV(I)*(1.0-ALVISC(I))-qswnvg(i)
 c    QSWNVG is changed to qswnvg(i) YW March 20, 2015 -----------------/
-              QSWNIC=QSWINI(I)*(1.0-ALNIRC(I))-QSWNIG    
+              QSWNIC=QSWINI(I)*(1.0-ALNIRC(I))-QSWNIG
               QSWNC(I)=QSWNVC(I)+QSWNIC
               IF(ABS(TCAN(I)).LT.1.0E-3)        TCAN(I)=TPOTA(I)
               QLWOC(I)=SBC*TCAN(I)*TCAN(I)*TCAN(I)*TCAN(I)
@@ -518,7 +520,7 @@ C
                   CPHCHC(I)=CLHVAP+CLHMLT
               ELSE
                   CPHCHC(I)=CLHVAP
-              ENDIF              
+              ENDIF
               RBINV(I)=RBCOEF(I)*SQRT(VAC(I))
               IF (RBINV(I) .LE. 0.) CALL XIT('TSOLVC',0)
               ! If RBINV is <= 0, it is possible your INI file is missing
@@ -534,7 +536,7 @@ C
               IF(ISNOW.EQ.1)                               THEN
                   KF1(I)=1
                   KF2(I)=2
-                  EVPMAX(I)=RHOSNO(I)*ZSNOW(I)/DELT 
+                  EVPMAX(I)=RHOSNO(I)*ZSNOW(I)/DELT
               ELSE
                   KF1(I)=4
                   KF2(I)=5
@@ -556,13 +558,13 @@ C       STORE CFLUXV NUMBERS IN A TEMPORARY ARRAY
           CFLUXV_IN(I)=CFLUXV(I)
         ENDDO
 C
-        CALL PHTSYN3(  AILCG, FCANC,     TCAN, CO2CONC,  PRESSG,    FI,
-     1                CFLUXV,    QA,   QSWNVC,      IC,   THLIQ, ISAND,
-     2                    TA,        RMATCTEM,   COSZS, XDIFFUS,   ILG,
-     3                   IL1,   IL2,       IG,   ICTEM,   ISNOW,  SLAI,
-     4               THFC,  THLW,  FCANCMX,   L2MAX,NOL2PFTS,
-     5              RCPHTSYN, CO2I1,    CO2I2,   ANVEG,  RMLVEG,
-     6              DAYL, DAYL_MAX)
+        CALL PHTSYN3( AILCG, FCANC, TCAN, CO2CONC, PRESSG, FI,
+     1                CFLUXV, QA, QSWNVC, IC, THLIQ, ISAND,
+     2                TA, RMATCTEM, COSZS, XDIFFUS, ILG,
+     3                IL1, IL2, IG, ICTEM, ISNOW, SLAI,
+     4                THFC, THLW, FCANCMX, L2MAX, NOL2PFTS,
+     5                NGLEAFMAS, Ncycle_on, RCPHTSYN, CO2I1, CO2I2,
+     6                ANVEG, RMLVEG, DAYL, DAYL_MAX)
 C
 C       * KEEP CLASS RC FOR BONEDRY POINTS (DIANA'S FLAG OF 1.E20) SUCH
 C       * THAT WE GET (BALT-BEG) CONSERVATION.
@@ -709,11 +711,11 @@ C
               IF(IWATER(I).GT.0)                              THEN
                   EVBETA(I)=1.0
                   QZERO(I)=Q0SAT(I)
-              ELSE                            
+              ELSE
 c    evaporation coefficient is moss-controlled for peatland--
                   if (ipeatland(i)==0)               then
                       EVBETA(I)=CEVAP(I)
-                  else                             
+                  else
                       ievap(i) = ievapmoss(i)
                       evbeta(i) = cevapmoss(i)
                   endif
@@ -751,7 +753,7 @@ C
               IF(NITER(I).EQ.ITERMX .AND. ITER(I).EQ.1)    ITER(I)=-1
           ENDIF
 125   CONTINUE
-C     
+C
       IF(ITCG.LT.2) THEN
 C
 C     * OPTION #1: BISECTION ITERATION METHOD.
@@ -930,12 +932,12 @@ C
                   EVAPG(I)=0.0
                   QEVAPG(I)=0.0
               ENDIF
-C              IF(RESID(I).GT.15. .AND. QEVAPG(I).GT.10. .AND. PCPR(I)   
-C     1                   .LT.1.0E-8)                 THEN               
-C                  QEVAPG(I)=QEVAPG(I)+RESID(I)                          
-C              ELSE                                                      
+C              IF(RESID(I).GT.15. .AND. QEVAPG(I).GT.10. .AND. PCPR(I)
+C     1                   .LT.1.0E-8)                 THEN
+C                  QEVAPG(I)=QEVAPG(I)+RESID(I)
+C              ELSE
                   QSENSG(I)=QSENSG(I)+RESID(I)
-C              ENDIF                                                     
+C              ENDIF
               ITERCT(I,KF2(I),NITER(I))=ITERCT(I,KF2(I),NITER(I))+1
           ENDIF
   250 CONTINUE
@@ -977,9 +979,9 @@ C
 C
       DO 350 J=1,IG
       DO 350 I=IL1,IL2
-          IF(FI(I).GT.0.)                                          THEN 
+          IF(FI(I).GT.0.)                                          THEN
               WAVAIL(I,J)=RHOW*(THLIQ(I,J)-THLMIN(I,J))*DELZW(I,J)
-              IF(J.EQ.1 .AND. EVAPG(I).GT.0.0) 
+              IF(J.EQ.1 .AND. EVAPG(I).GT.0.0)
      1            WAVAIL(I,J)=WAVAIL(I,J)-EVAPG(I)*DELT
               WAVAIL(I,J)=MAX(WAVAIL(I,J),0.)
               WROOT(I,J)=0.0
@@ -1319,7 +1321,7 @@ C
                   IF(EVAPC(I).GT.EVPWET(I)) EVAPC(I)=EVPWET(I)
               ELSE
                   EVPWET(I)=RAICAN(I)/DELT
-                  IF(EVAPC(I).GT.EVPWET(I)) THEN  
+                  IF(EVAPC(I).GT.EVPWET(I)) THEN
                       WTRANSP=(EVAPC(I)-EVPWET(I))*DELT
                       EVPMAX(I)=EVPWET(I)
                       WTRTOT(I)=0.0
@@ -1762,7 +1764,7 @@ C
                   IF(EVAPC(I).GT.EVPWET(I)) EVAPC(I)=EVPWET(I)
               ELSE
                   EVPWET(I)=RAICAN(I)/DELT
-                  IF(EVAPC(I).GT.EVPWET(I)) THEN  
+                  IF(EVAPC(I).GT.EVPWET(I)) THEN
                       WTRANSP=(EVAPC(I)-EVPWET(I))*DELT
                       EVPMAX(I)=EVPWET(I)
                       WTRTOT(I)=0.0
@@ -1774,7 +1776,7 @@ C
                       ENDDO
                       IF(EVAPC(I).GT.EVPMAX(I)) EVAPC(I)=EVPMAX(I)
               ENDIF
-              ENDIF                                                     
+              ENDIF
               QEVAPC(I)=CPHCHC(I)*EVAPC(I)
               RESID(I)=QSWNC(I)+(QLWIN(I)+QLWOG(I)-2.0*QLWOC(I))*
      1             (1.0-FSVF(I))+QSGADD(I)-QSENSC(I)-QEVAPC(I)-
@@ -1858,12 +1860,11 @@ C
 C
       DO 950 J=1,IG
       DO 950 I=IL1,IL2
-          IF(FI(I).GT.0.)                                          THEN 
+          IF(FI(I).GT.0.)                                          THEN
               IF(WTRTOT(I).GT.0.0) FROOT(I,J)=WROOT(I,J)/WTRTOT(I)
-          ENDIF                                                         
+          ENDIF
   950 CONTINUE
 C
 
       RETURN
       END
-

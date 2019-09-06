@@ -3450,7 +3450,7 @@ contains
                     NBS,    ISNOALB,daylgat, dayl_maxgat,                           &
                     ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss,             &
                     rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,                          &
-                    Cmossmasgat,   dmossgat,  iday, pddgat)
+                    Cmossmasgat,   dmossgat,  iday, pddgat, NGLEAFMASGAT, Ncycle_on)
 
             !-----------------------------------------------------------------------
             !          * WATER BUDGET CALCULATIONS.
