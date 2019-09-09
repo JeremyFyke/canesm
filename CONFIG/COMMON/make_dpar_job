@@ -361,8 +361,11 @@ cat >> $jobdefs << end_jobdefs
   ncconv_tabs2conv=$ncconv_tabs2conv
   source_id=$source_id
   activity_id=$activity_id
+  override_activity_id=$override_activity_id
   experiment_id=$experiment_id
+  override_experiment_id=$override_experiment_id
   subexperiment_id=$subexperiment_id
+  override_subexperiment_id=$override_subexperiment_id
   variant_label=$variant_label
   parent_runid=$parent_runid
   parent_branch_time=$parent_branch_time
