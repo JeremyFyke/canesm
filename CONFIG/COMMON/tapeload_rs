@@ -6,18 +6,17 @@ set -e
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 canesm_cfg_file=canesm.cfg	# config file
 
-runid_in=p2-pictrl		# Parent runid to be used as restart
-date_in=5549_m12		# Restart date in the parent run
-
-runid_out=runid_out		# Runid of your run
-date_out=5549_m12		# Restart date of your run
-
 archive_class=crd_cccma 	# long term
 #archive_class=crd_short_term 	# short term
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
 . ${canesm_cfg_file}
+
+# parent information is taken from canesm.cfg file but can be overwritten below
+
+runid_in=${parent_runid}	# Parent runid to be used as restart
+date_in=${parent_branch_time}	# Restart date in the parent run
 
 Usage='Usage:
 
@@ -49,6 +48,23 @@ fi
 echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
+
+# derive run_start_year and run_start_month
+run_start_date=(${run_start_time//:/ })
+run_start_year=${run_start_date[0]:-1}
+run_start_month=${run_start_date[1]:-1}
+
+# derive date_out from run_start_year/run_start_month
+if [ $run_start_month -eq 1 ] ; then
+  year_out=`expr $run_start_year - 1`
+  month_out=12
+else
+  year_out=$run_start_year
+  month_out=`echo $run_start_month  | awk '{printf "%02d",$1-1}'`
+fi
+
+runid_out=${runid}                 # runid of your run
+date_out=${year_out}_m${month_out} # restart date of your run
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -105,6 +121,9 @@ eval `grep delt parc_out`
 delt=`echo $delt | tr -d ' '`
 echo delt=$delt
 
+echo runid_in=${runid_in} date_in=${date_in}
+echo runid_out=${runid_out} date_out=${date_out}
+
 # find the latest archive
 hpcarchive_pfx="mc_${runid_in}_${date_in}_"
 hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
@@ -137,14 +156,16 @@ release y
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
 # Untar the ocean restart and save
-if [ -s mc_${runid_in}_${date_in}_nemors.tar ] ; then
-  mkdir mc_${runid_out}_${date_out}_nemors
-  cd mc_${runid_out}_${date_out}_nemors
-  mv ../mc_${runid_in}_${date_in}_nemors.tar .
-  tar -xvf mc_${runid_in}_${date_in}_nemors.tar
-  release mc_${runid_in}_${date_in}_nemors.tar
-  cd ../
-  save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+if [ "$config" != "AMIP" ] ; then
+  if [ -s mc_${runid_in}_${date_in}_nemors.tar ] ; then
+    mkdir mc_${runid_out}_${date_out}_nemors
+    cd mc_${runid_out}_${date_out}_nemors
+    mv ../mc_${runid_in}_${date_in}_nemors.tar .
+    tar -xvf mc_${runid_in}_${date_in}_nemors.tar
+    release mc_${runid_in}_${date_in}_nemors.tar
+    cd ../
+    save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
+  fi
 fi
 
 # Deal with the coupler restart
