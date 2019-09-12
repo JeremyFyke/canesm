@@ -167,7 +167,8 @@ C!
      2                   THLIQ,   ISAND,  TA,       RMAT,     COSZS,
      3                   XDIFFUS, ILG,    IL1,      IL2,      IG,
      4                   ICC,     ISNOW,  SLAI,     THFC,     THLW,
-     5                   FCANCMX, L2MAX,  NOL2PFTS, NGLEAFMAS,Ncycle_on,
+     5                   FCANCMX, L2MAX,  NOL2PFTS, GLEAFMAS, NGLEAFMAS,
+     6                   Ncycle_on,
 C    -------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
      5                   RC,      CO2I1,  CO2I2,    AN_VEG,  RML_VEG,
      6                   DAYL,    DAYL_MAX)
@@ -350,11 +351,12 @@ C
 C
       REAL TEMP_PHI1, TEMP_PHI2, EA, EASAT, T_TEMP(ILG)
 
-C     -------- NITROGEN CYCLE VARIABLES
+C     -------- NITROGEN CYCLE RELATED VARIABLES
 
       REAL NGLEAFMAS(ILG,ICC)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
       REAL NGLEAFMAS0(ILG,ICC) !<GREEN LEAF NITROGEN MASS AT THE TOP OF THE CANOPY FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
       REAL VCMAX0(ILG,ICC)     !<max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+      REAL GLEAFMAS(ILG,ICC)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
       LOGICAL Ncycle_on        !<True if simulation includes Nitrogen Cycle processes
 
 
@@ -477,44 +479,44 @@ C
         DO 200 J = 1, ICC
           USEBB(J)=0.0
           DO 201 I = IL1, IL2
-            FPAR(I,J) = 0.0
+            FPAR(I,J)  = 0.0
             VMAXC(I,J) = 0.0
-            VMUNS1(I,J) = 0.0
-            VMUNS2(I,J) = 0.0
-            VMUNS3(I,J) = 0.0
+            VMUNS1(I,J)= 0.0
+            VMUNS2(I,J)= 0.0
+            VMUNS3(I,J)= 0.0
             VMUNS(I,J) = 0.0
             AVE_SM_FUNC(I,J) = 0.0
             TOT_RMAT(I,J) = 0.0
             VM(I,J) = 0.0
-            JC1(I,J) = 0.0
-            JC2(I,J) = 0.0
-            JC3(I,J) = 0.0
+            JC1(I,J)= 0.0
+            JC2(I,J)= 0.0
+            JC3(I,J)= 0.0
             JC(I,J) = 0.0
             JE(I,J) = 0.0
-            JE1(I,J) = 0.0
-            JE2(I,J) = 0.0
+            JE1(I,J)= 0.0
+            JE2(I,J)= 0.0
             JS(I,J) = 0.0
-            A_VEG(I,J) = 0.0
-            RML_VEG(I,J)=0.0
-            AN_VEG(I,J)=0.0
-            CO2LS(I,J)=0.0
-            GC(I,J)=0.0
-            GCTU(I,J)=0.0
-            RC_VEG(I,J)=5000.0
-            USESLAI(I,J)=0
-            USEAILCG(I,J)=0.0
+            A_VEG(I,J)  = 0.0
+            RML_VEG(I,J)= 0.0
+            AN_VEG(I,J) = 0.0
+            CO2LS(I,J)  = 0.0
+            GC(I,J)  = 0.0
+            GCTU(I,J)= 0.0
+            RC_VEG(I,J)  = 5000.0
+            USESLAI(I,J) = 0
+            USEAILCG(I,J)= 0.0
 201       CONTINUE
 200     CONTINUE
 C
       ELSE IF(LEAFOPT.EQ.2)THEN
 C       INITIALIZE ARRAYS FOR THE TWO LEAF MODEL
         DO 210 I = IL1, IL2
-          CO2A(I) = 0.0
-          IPAR(I) = 0.0
+          CO2A(I)  = 0.0
+          IPAR(I)  = 0.0
           SIGMA(I) = 0.0
-          TGAMMA(I) = 0.0
-          KC(I) = 0.0
-          KO(I) = 0.0
+          TGAMMA(I)= 0.0
+          KC(I)= 0.0
+          KO(I)= 0.0
           GB(I)=0.0
           RC(I)=0.0
           IPAR_SUN(I) = 0.0
@@ -529,50 +531,51 @@ C
             KB(I,J) = 0.0
             AILCG_SUN(I,J) = 0.0
             AILCG_SHA(I,J) = 0.0
-            FPAR_SUN(I,J) = 0.0
-            FPAR_SHA(I,J) = 0.0
+            FPAR_SUN(I,J)  = 0.0
+            FPAR_SHA(I,J)  = 0.0
             VMAXC_SUN(I,J) = 0.0
             VMAXC_SHA(I,J) = 0.0
-            VMUNS1_SUN(I,J) = 0.0
-            VMUNS1_SHA(I,J) = 0.0
+            VMUNS1_SUN(I,J)= 0.0
+            VMUNS1_SHA(I,J)= 0.0
             VMUNS_SUN(I,J) = 0.0
             VMUNS_SHA(I,J) = 0.0
             AVE_SM_FUNC(I,J) = 0.0
-            TOT_RMAT(I,J) = 0.0
-            VM_SUN(I,J) = 0.0
-            VM_SHA(I,J) = 0.0
+            TOT_RMAT(I,J)= 0.0
+            VM_SUN(I,J)  = 0.0
+            VM_SHA(I,J)  = 0.0
             JC1_SUN(I,J) = 0.0
             JC1_SHA(I,J) = 0.0
             JC3_SUN(I,J) = 0.0
             JC3_SHA(I,J) = 0.0
-            JC_SUN(I,J) = 0.0
-            JC_SHA(I,J) = 0.0
-            JE_SUN(I,J) = 0.0
-            JE_SHA(I,J) = 0.0
+            JC_SUN(I,J)  = 0.0
+            JC_SHA(I,J)  = 0.0
+            JE_SUN(I,J)  = 0.0
+            JE_SHA(I,J)  = 0.0
             JE1_SUN(I,J) = 0.0
             JE1_SHA(I,J) = 0.0
             JE2_SUN(I,J) = 0.0
             JE2_SHA(I,J) = 0.0
-            JS_SUN(I,J) = 0.0
-            JS_SHA(I,J) = 0.0
-            A_VEG_SUN(I,J) = 0.0
-            A_VEG_SHA(I,J) = 0.0
+            JS_SUN(I,J)  = 0.0
+            JS_SHA(I,J)  = 0.0
+            A_VEG_SUN(I,J)= 0.0
+            A_VEG_SHA(I,J)= 0.0
             RML_SUN(I,J) = 0.0
             RML_SHA(I,J) = 0.0
-            AN_SUN(I,J) = 0.0
-            AN_SHA(I,J) = 0.0
-            CO2LS_SUN(I,J) = 0.0
-            CO2LS_SHA(I,J) = 0.0
-            GC_SUN(I,J) = 0.0
-            GC_SHA(I,J) = 0.0
-            GCTU_SUN(I,J) = 0.0
-            GCTU_SHA(I,J) = 0.0
-            RC_VEG(I,J)=5000.0
-            AN_VEG(I,J)=0.0
-            RML_VEG(I,J)=0.0
-            USESLAI(I,J)=0
-            USEAILCG(I,J)=0.0
-            NGLEAFMAS0(I,J)=0.0
+            AN_SUN(I,J)  = 0.0
+            AN_SHA(I,J)  = 0.0
+            CO2LS_SUN(I,J)= 0.0
+            CO2LS_SHA(I,J)= 0.0
+            GC_SUN(I,J)  = 0.0
+            GC_SHA(I,J)  = 0.0
+            GCTU_SUN(I,J)= 0.0
+            GCTU_SHA(I,J)= 0.0
+            RC_VEG(I,J)  = 5000.0
+            AN_VEG(I,J)  = 0.0
+            RML_VEG(I,J) = 0.0
+            USESLAI(I,J) = 0
+            USEAILCG(I,J)  = 0.0
+            NGLEAFMAS0(I,J)= 0.0
+            VCMAX0(I,J)    = 0.0
 220       CONTINUE
 230     CONTINUE
       ENDIF
@@ -776,9 +779,34 @@ C>
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------\\\
 
           IF (Ncycle_on) THEN
-             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
-             IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
-             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
+            !A) based on absolute leaf N content
+             !NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
+             !IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
+             !VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
+
+            !B) based on leaf C:N ratio
+            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
+               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
+     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
+               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
+               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
+            ELSE
+               VCMAX0(I,M)= VMAX(SORT(M))
+            ENDIF
+
+c            write(*,*)'J =',M,'Original = ',VMAX(SORT(M)),
+c     &                 'New = ',VCMAX0(I,M),
+c     &                 'c2n=',GLEAFMAS(I,M)*1000./NGLEAFMAS(I,M),
+c     &                 'ALPHA_VCMAX=',ALPHA_VCMAX(sort(m))
+c            read(*,*)
+
+
+            if (ngleafmas(i,m).ne.0.0 .and. dayl(i).eq.dayl_max(i)) then
+                write(*,*)'M = ',M,' VCMAX = ',VMAX(SORT(M)),
+     &                 ' VCMAX0 =',VCMAX0(I,M),
+     &     'ALPHA = ',VMAX(SORT(M))*(1000.*GLEAFMAS(I,M)/NGLEAFMAS(I,M))
+            endif
+
           ENDIF
 
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///
