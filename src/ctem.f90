@@ -182,7 +182,8 @@ use ctem_params,        only : kk, pi, zero,                    &
      &                         rmortmoss,humicfacmoss,          &
      &                         Fmax_leaf,min_ns2t_l,gleafmasmax,&
      &                         Fmax_stem,min_ns2t_s,stemmassmax,&
-     &                         Fmax_root,min_ns2t_r,rootmassmax
+     &                         Fmax_root,min_ns2t_r,rootmassmax,&
+     &                         ccost_coeff
 
 use landuse_change,     only : luc
 use competition_scheme, only : bioclim, existence, competition
@@ -586,6 +587,7 @@ integer nml
 integer ilmos(ilg)
 integer jlmos(ilg)
 !
+real temp
 real fare_cmp(nlat,icc)        !<
 real nppveg_cmp(nlat,icc)      !<
 real geremort_cmp(nlat,icc)    !<
@@ -769,8 +771,8 @@ real lystemmassmax(ilg,icc)!< last year maximum of the stemmass
 real lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
 real lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc)  !<temp vars to find previous year C pool max
 real ndemand_wp(ilg)       !<grid avg. whole plant nitrogen demand (\f$g N/m^2 day\f$)
-
-
+real ccost_nuptake(ilg,icc)!<carbon cost associated to active nitrogen uptake (\f$kg C/m^2\f$)
+temp = 0.0
 
 !write(*,*)'iday =',iday,'-----------------------'
 
@@ -1164,6 +1166,7 @@ do 110 j = 1,icc
         lambda(i,j)        =0.0 !<Used to determine the colonization rate
         reprocost(i,j)     =0.0 !<cost of producing reproductive tissues
     !   expbalvg(i,j)      =0.0 !amount of c related to spatial expansion !Not used JM Jun 2014
+        ccost_nuptake(i,j) =0.0
 120     continue
 110   continue
 !>
@@ -1347,6 +1350,37 @@ do 300 j = 1, icc
 310     continue
 300   continue
 
+!
+! Carbon cost associated with Nitrogen active uptake starts
+! Subtract cost of active N uptake from NPP. Considering it as a repiratory cost.
+!
+! if (Ncycle_on) then
+! do 315 j = 1,icc
+!   do 316 i = il1, il2
+!        if ((rootmass(i,j).ne.0.0) .and. (nh4_mass(i,j)+no3_mass(i,j)).ne.0.0) then
+!           temp = ccost_coeff*(1./((nh4_mass(i,j)+no3_mass(i,j))*1.E-3))*&
+!                               (1./rootmass(i,j))
+!           ccost_nuptake(i,j)= ((nuptakeveg_a_actl_nh4(i,j)+nuptakeveg_a_actl_no3(i,j))/1000.)*temp
+!           !write(*,*)'j, ccost_nuptake(i,j)= ',j,ccost_nuptake(i,j),'cost_kgC_per_kgN =',temp
+!
+!           !ccost_nuptake has units of Kg C/m2.timestep
+!           !change units to u mol co2/m2.sec
+!           !write(*,*)'before ----j=',j,'nppveg(i,j)= ',nppveg(i,j)
+!
+!           !!!!!!!!!!!!!!!!!!!nppveg(i,j) = nppveg(i,j) - ccost_nuptake(i,j)*(963.62/deltat)
+!           !write(*,*)'after  ----j=',j,'nppveg(i,j)= ',nppveg(i,j)
+!           !write(*,*)''
+!           ! if(nppveg(i,j).gt.temp)then
+!           !  write(*,*)'npp has increased at day=',iday,'for j=',j
+!           ! endif
+!        endif
+! 316  continue
+! 315  continue
+! endif
+
+!Carbon cost associated with Nitrogen active uptake ends
+
+
 !>Calculate grid/tile-averaged rates of rm, rg, npp, and gpp
 
 do 320 j = 1,icc
@@ -1380,7 +1414,9 @@ do 335 i = il1, il2
 !
 !     autotrophic respiration part ends
 !
-!     ------------------------------------------------------------------
+!
+
+!------------------------------------------------------------------
 !>
 !!     Heterotrophic respiration part starts
 
@@ -2278,27 +2314,27 @@ call disturb (stemmass,     stemmass_ns,   stemmass_s,   &
 !!that C in leaves, stem, root, litter and soil C pool balances within a certain tolerance.
 !!
 
-if(spinfast.eq.1)then
-        call  balcar(gleafmas,   gleafmas_ns,   gleafmas_s,     &
-&                    stemmass,   stemmass_ns,   stemmass_s,     &
-&                    rootmass,   rootmass_ns,   rootmass_s,     &
-&                    bleafmas,                                  &
-&                    litrmass,   soilcmas, ntchlveg,  ntchsveg, &
-&                    ntchrveg,   tltrleaf, tltrstem,  tltrroot, &
-&                    glcaemls,   blcaemls, stcaemls,  rtcaemls, &
-&                    ltrcemls,   ltresveg, scresveg,  humtrsvg, &
-&                    pglfmass,   pblfmass, pstemass,  protmass, &
-&                    plitmass,   psocmass, vgbiomas,  reprocost,&
-&                    pvgbioms,   gavgltms, pgavltms,  gavgscms, &
-&                    pgavscms,   galtcels, repro_cost_g,        &
-&                    npp,        autores,  hetrores,  gpp,      &
-&                    nep,        litres,   socres,    dstcemls1,&
-&                    nbp,        litrfall, humiftrs,  il1,il2,  &
-&                    re_alloc_s2l,re_alloc_r2l,re_alloc_sr2l,   &
-&                    ipeatland,  Cmossmas, pCmossmas,           &
-&                    nppmosstep, litrfallmoss,       litrmsmoss,&
-&                    plitrmsmoss,ltrestepmoss,humstepmoss)
-endif
+! if(spinfast.eq.1)then
+!         call  balcar(gleafmas,   gleafmas_ns,   gleafmas_s,     &
+! &                    stemmass,   stemmass_ns,   stemmass_s,     &
+! &                    rootmass,   rootmass_ns,   rootmass_s,     &
+! &                    bleafmas,                                  &
+! &                    litrmass,   soilcmas, ntchlveg,  ntchsveg, &
+! &                    ntchrveg,   tltrleaf, tltrstem,  tltrroot, &
+! &                    glcaemls,   blcaemls, stcaemls,  rtcaemls, &
+! &                    ltrcemls,   ltresveg, scresveg,  humtrsvg, &
+! &                    pglfmass,   pblfmass, pstemass,  protmass, &
+! &                    plitmass,   psocmass, vgbiomas,  reprocost,&
+! &                    pvgbioms,   gavgltms, pgavltms,  gavgscms, &
+! &                    pgavscms,   galtcels, repro_cost_g,        &
+! &                    npp,        autores,  hetrores,  gpp,      &
+! &                    nep,        litres,   socres,    dstcemls1,&
+! &                    nbp,        litrfall, humiftrs,  il1,il2,  &
+! &                    re_alloc_s2l,re_alloc_r2l,re_alloc_sr2l,   &
+! &                    ipeatland,  Cmossmas, pCmossmas,           &
+! &                    nppmosstep, litrfallmoss,       litrmsmoss,&
+! &                    plitrmsmoss,ltrestepmoss,humstepmoss)
+! endif
 
 !     -----------------------------------------------------------------
 !>

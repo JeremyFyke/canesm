@@ -37,7 +37,7 @@ subroutine nuptake(il1,                   il2,                  spinfast,       
                    !--- variables updated above this line                                                     !
                    ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
                    ndemandveg_wp_npp,     nuptakeveg_p_nh4,     nuptakeveg_p_no3,  nuptakeveg_a_actl_nh4,     &
-                   nuptakeveg_a_actl_no3, nuptakeveg_nh4,        nuptakeveg_no3)
+                   nuptakeveg_a_actl_no3, nuptakeveg_nh4,       nuptakeveg_no3)
                    !--- output variables above this line
 
 !-------------------------------------------------
@@ -310,7 +310,7 @@ do 220 j = 1, ican
 220  continue
 
 !--- potential (i.e. max. possible) active nitrogen uptake
-!--- Note: potential total nitrogen uptake = passive uptake + active potential uptake
+!--- Note: potential "total" nitrogen uptake = passive uptake + potential active uptake
 do 250 j= 1,icc
    do 260 i = il1, il2
 
@@ -363,13 +363,13 @@ do 270 j= 1, icc
      !--- calculate actual active N uptake
       if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 1.0*nuptakeveg_a_ptnl_nh4(i,j)
-          nuptakeveg_a_actl_no3(i,j)= 1.0*nuptakeveg_a_ptnl_no3(i,j)
+          nuptakeveg_a_actl_nh4(i,j)= 0.5*nuptakeveg_a_ptnl_nh4(i,j)
+          nuptakeveg_a_actl_no3(i,j)= 0.5*nuptakeveg_a_ptnl_no3(i,j)
 
       elseif ((ndemandveg_wp(i,j) .gt. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 1.0*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
-          nuptakeveg_a_actl_no3(i,j)= 1.0*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_nh4(i,j)= 0.5*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_no3(i,j)= 0.5*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
 
       elseif (ndemandveg_wp(i,j) .le. total_nuptake_p) then
 

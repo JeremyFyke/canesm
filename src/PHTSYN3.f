@@ -794,19 +794,6 @@ C>
                VCMAX0(I,M)= VMAX(SORT(M))
             ENDIF
 
-c            write(*,*)'J =',M,'Original = ',VMAX(SORT(M)),
-c     &                 'New = ',VCMAX0(I,M),
-c     &                 'c2n=',GLEAFMAS(I,M)*1000./NGLEAFMAS(I,M),
-c     &                 'ALPHA_VCMAX=',ALPHA_VCMAX(sort(m))
-c            read(*,*)
-
-
-            if (ngleafmas(i,m).ne.0.0 .and. dayl(i).eq.dayl_max(i)) then
-                write(*,*)'M = ',M,' VCMAX = ',VMAX(SORT(M)),
-     &                 ' VCMAX0 =',VCMAX0(I,M),
-     &     'ALPHA = ',VMAX(SORT(M))*(1000.*GLEAFMAS(I,M)/NGLEAFMAS(I,M))
-            endif
-
           ENDIF
 
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///

@@ -4019,6 +4019,16 @@ contains
 
                 WRITE(*,*)'IYEAR=',IYEAR,'runyr=',runyr,'Loop count =',lopcount,'/',metLoop
 
+                ! !-------------------- \
+                ! WRITE(*,*)'IYEAR=',IYEAR,'runyr=',runyr,'Loop count =',lopcount,'/',metLoop,'SPINFAST=',spinfast ! to be removed
+                ! ! let's say run goes from 1850 to 2350, i.e. 500 yrs
+                ! ! we want spinfats to change to 1 for last 200 years
+                ! !if(runyr.gt.2150)then ! to be removed
+                ! if(runyr.gt.1876)then ! to be removed
+                !   spinfast=1  ! to be removed
+                ! endif  ! to be removed
+                ! !-------------------- /
+
                 ! Write to the restart file
                 call write_restart(lonIndex,latIndex)
 
