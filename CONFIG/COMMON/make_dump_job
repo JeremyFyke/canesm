@@ -245,10 +245,15 @@ cat >> $jobdefs << end_jobdefs
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   canesm_dump_diag_suffix_list="${canesm_dump_diag_suffix_list}"
 
-  # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
-  mdeleteFE_suffix_list="${mdeleteFE_suffix_list}"
-  mdeleteFE_bexfer="${mdeleteFE_bexfer}" # =off to delete files on frontend, =on to delete files on backend
-  mdeleteFE_leave_last_mon="${mdeleteFE_leave_last_mon}" # =off to delete full year, =on to leave last month from previous year
+  # mdeleteHIST_suffix_list indicates the model history file suffixes to remove on frontend after diagnostics are done
+  mdeleteHIST_suffix_list="${mdeleteHIST_suffix_list}"
+  mdeleteHIST_bexfer="${mdeleteHIST_bexfer}" # =off to delete files on frontend, =on to delete files on backend
+  mdeleteHIST_leave_last_mon="${mdeleteHIST_leave_last_mon}" # =off to delete full year, =on to leave last month from previous year
+
+  # mdeleteRS_suffix_list indicates the restart file suffixes to remove on frontend after diagnostics are done
+  mdeleteRS_suffix_list="${mdeleteRS_suffix_list}"
+  mdeleteRS_bexfer="${mdeleteRS_bexfer}" # =off to delete files on frontend, =on to delete files on backend
+  mdeleteRS_leave_last_mon="${mdeleteRS_leave_last_mon}" # =off to delete full year, =on to leave last month from previous year
 
   # mdelete_suffix_list indicates the model file suffixes to remove on frontend after diagnostics are done
   mdeleteDIAG_prefix_list="${mdeleteDIAG_prefix_list}"
@@ -267,14 +272,21 @@ if [[ ${#stop_time[@]} -gt 2 ]]; then
   [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
 fi
 
-# Dump history files to tape
-if [ $with_dump_hist -eq 1 ]; then
+# Dump restart files to tape
+if [ $with_dump_rs -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # dump additional files before the very 1st year
-    DUMPHIST="canesm_dump_rs0:n canesm_dump_hist:1m"
+    DUMPRS="canesm_dump_rs0:n canesm_dump_rs:1m"
   else
-    DUMPHIST="canesm_dump_hist:1m"
+    DUMPRS="canesm_dump_rs:1m"
   fi
+else
+  DUMPRS=''
+fi
+
+# Dump history files to tape
+if [ $with_dump_hist -eq 1 ]; then
+  DUMPHIST="canesm_dump_hist:1m"
 else
   DUMPHIST=''
 fi
@@ -295,9 +307,16 @@ fi
 
 # Delete history files on ppp after diagnostics are done
 if [ $with_delhistFE -eq 1 ]; then
-  DELHISTFE="mdeleteFE:${chunk_size}m"
+  DELHISTFE="mdeleteHIST:${chunk_size}m"
 else
   DELHISTFE=''
+fi
+
+# Delete restart files on ppp after diagnostics are done
+if [ $with_delrsFE -eq 1 ]; then
+  DELRSFE="mdeleteRS:${chunk_size}m"
+else
+  DELRSFE=''
 fi
 
 # Delete diagnostic files on ppp after dumping is done
@@ -320,7 +339,7 @@ strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER"
+JOBDESC="$DUMPRS $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
