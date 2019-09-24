@@ -106,6 +106,12 @@ else
   echo "Time series files (sc_*) won't be archived."
 fi
 
+echo ""
+if [ $with_delrsFE -eq 1 ] ; then
+  echo "Restart     files (mc_*) will be deleted from disk."
+else
+  echo "Restart     files (mc_*) will be left on disk."
+fi
 if [ $with_delhistFE -eq 1 ] ; then
   echo "Model hist. files (mc_*) will be deleted from disk."
 else
