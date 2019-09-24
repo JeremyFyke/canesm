@@ -197,7 +197,8 @@ months_run=1 # reset months_run to 1
 #==========================================================================================
 
 canesm_dump_hist_suffix_list=`echo $canesm_dump_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
-canesm_dump_hist1st_suffix_list=`echo $canesm_dump_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+canesm_dump_rs0_suffix_list=`echo $canesm_dump_rs0_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+canesm_dump_rs_suffix_list=`echo $canesm_dump_rs_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
@@ -232,11 +233,14 @@ cat >> $jobdefs << end_jobdefs
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
 
-  # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  # This is a list of history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   canesm_dump_hist_suffix_list="${canesm_dump_hist_suffix_list}"
 
-  # This is a list of files which will get dumped from sitestore to tape using hpcarchive before the very 1st year.
-  canesm_dump_hist1st_suffix_list="${canesm_dump_hist1st_suffix_list}"
+  # This is a list of restart files before the very 1st year.
+  canesm_dump_rs0_suffix_list="${canesm_dump_rs0_suffix_list}"
+
+  # This is a list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  canesm_dump_rs_suffix_list="${canesm_dump_rs_suffix_list}"
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
   canesm_dump_diag_suffix_list="${canesm_dump_diag_suffix_list}"
@@ -267,7 +271,7 @@ fi
 if [ $with_dump_hist -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # dump additional files before the very 1st year
-    DUMPHIST="canesm_dump_hist1st:n canesm_dump_hist:1m"
+    DUMPHIST="canesm_dump_rs0:n canesm_dump_hist:1m"
   else
     DUMPHIST="canesm_dump_hist:1m"
   fi
