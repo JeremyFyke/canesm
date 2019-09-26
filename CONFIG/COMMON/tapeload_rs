@@ -113,8 +113,11 @@ cleanup()
   exit $exit_status
 }
 
+# copy model job string into current directory
+cp -p $curdir/$MODEL_JOB MODEL_JOB
+
 # extract PARM/PARC from model job
-xtrct_parmc $curdir/$MODEL_JOB
+xtrct_parmc MODEL_JOB
 
 # extract value of delt
 eval `grep delt parc_out`
@@ -173,6 +176,11 @@ mkdir mc_${runid_out}_${date_out}_cplrs
 mv cplrs* mc_${runid_out}_${date_out}_cplrs/
 #mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/ # SK: do we need to move this file?
 save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
+
+# save environment and jobstring
+env > MODEL_ENV
+save  MODEL_ENV mc_${runid_out}_${date_out}_env
+save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 # Access PHYS_PARM file
 if [ $use_local_phys_parm -eq 0 ] ; then

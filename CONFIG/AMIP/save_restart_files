@@ -128,8 +128,11 @@ cleanup()
   exit $exit_status
 }
 
+# copy model job string into current directory
+cp -p $curdir/$MODEL_JOB MODEL_JOB
+
 # extract PARM/PARC from model job
-xtrct_parmc $curdir/$MODEL_JOB
+xtrct_parmc MODEL_JOB
 
 # extract value of delt
 eval `grep delt parc_out`
@@ -167,6 +170,11 @@ release x
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
 save x mc_${runid_out}_${date_out}_cplrs
 release x
+
+# save environment and jobstring
+env > MODEL_ENV
+save  MODEL_ENV mc_${runid_out}_${date_out}_env
+save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 # Access PHYS_PARM file
 if [ $use_local_phys_parm -eq 0 ] ; then
