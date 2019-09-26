@@ -258,8 +258,11 @@ cat >> $jobdefs << end_jobdefs
   israd=$israd
   isbeg=$isbeg
   memory_agcm_diag=$memory_agcm_diag
-  CCRNTMP_diag=$CCRNTMP_diag
-  TMPFS_diag=$TMPFS_diag
+  CCRNTMP_agcm_diag=$CCRNTMP_agcm_diag
+  TMPFS_agcm_diag=$TMPFS_agcm_diag
+  memory_agcm_rtd=$memory_agcm_rtd
+  CCRNTMP_agcm_rtd=$CCRNTMP_agcm_rtd
+  TMPFS_agcm_rtd=$TMPFS_agcm_rtd
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
