@@ -141,8 +141,8 @@ hpcarcname=${hpcarchive##* }
 echo hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
      hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
 
-# Save AN file
-save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
+# # Save AN file
+# save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
 
 # Save PARMC
 cat PARM PARC > PARMC

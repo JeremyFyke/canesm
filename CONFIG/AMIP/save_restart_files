@@ -143,10 +143,10 @@ echo runid_in_a=${runid_in_a} date_in_a=${date_in_a}
 echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
 echo runid_out=${runid_out} date_out=${date_out}
 
-# Access and save AN file
-env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
-save x mc_${runid_out}_${date_out}_an
-release x
+# # Access and save AN file
+# env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_an
+# save x mc_${runid_out}_${date_out}_an
+# release x
 
 # Save PARMC
 cat PARM PARC > PARMC
