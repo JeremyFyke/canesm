@@ -55,7 +55,7 @@ fout="${runid}_${range}_${TRUEHOST}_job"
 
 # Create the job
 stamp=`date "+%j%H%M%S"$$`
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_modljob_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
 # Create jobdefs file with all variable definitions
