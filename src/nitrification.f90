@@ -13,7 +13,7 @@
 !!Following what has been done before in the subroutine "hetres_mod.f90", \f$f_{nit,T}=Q10**((T-T_{opt,nit})/10)\f$
 !!is a Q10 function where \f$ Q10=1.44+0.56*tanh[0.075(46.0-T)]\f$ (see Eq. (6) in Melton, Shrestha, and Arora, 2015:
 !!The influence of soils on heterotrophic respiration ...). Soil temperature has been averaged over the upper soil
-!!layers below nitdenitdpth. Following Xu-Ri and Prentice (2008) [Terrestrial nitrogen cycle simulation with a dynamic
+!!layers above nitdenitdpth. Following Xu-Ri and Prentice (2008) [Terrestrial nitrogen cycle simulation with a dynamic
 !!global vegetation model], nitrification is assumed to only occur in aerobic microsites in the top 50 cm soil layer.
 !!In addition, the optimum temperature for nitrification (\f$T_{opt,nit}\f$) is set to 20 C following Riedo et al. (1998).
 !!

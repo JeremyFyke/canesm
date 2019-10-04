@@ -119,7 +119,8 @@ real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_nh4  !<potential active nh4+ upta
 real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_a_ptnl_no3     !<grid avg. potential active no3- uptake (\f$g N/m^2 day\f$)
-
+real,dimension(ilg,icc)   :: ndeffrac_wp            !<N deficit fraction used to calculate nuptake_a_coeff
+real,dimension(ilg,icc)   :: nuptake_a_coeff        !<coeff. for actual active uptake
 !-----
 
 temp    = 0.0
@@ -150,10 +151,12 @@ do 100 i = il1, il2
        nuptakeveg_a_ptnl_no3(i,j)= 0.0
        nuptakeveg_a_actl_nh4(i,j)= 0.0
        nuptakeveg_a_actl_no3(i,j)= 0.0
-       nuptakeveg_nh4(i,j)  = 0.0
-       nuptakeveg_no3(i,j)  = 0.0
-       nrootmass_in(i,j)    = 0.0
-       finerootfr(i,j)      = 0.0
+       nuptakeveg_nh4(i,j) = 0.0
+       nuptakeveg_no3(i,j) = 0.0
+       nrootmass_in(i,j)   = 0.0
+       finerootfr(i,j)     = 0.0
+       ndeffrac_wp(i,j)    = 0.0
+       nuptake_a_coeff(i,j)= 0.0
 110 continue
     do 120 j = 1, iccp1
       no3_mass_in(i,j) = 0.0
@@ -316,15 +319,36 @@ do 250 j= 1,icc
 
     if (fcancmx(i,j).gt.0.0) then
 
+      !---coeff. for active uptake
+      if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+         ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
+                                                +stemmass(i,j)*1000./c2n_smin(sort(j))  &
+                                                +rootmass(i,j)*1000./c2n_rmin(sort(j)))
+      else
+         ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
+                                                +rootmass(i,j)*1000./c2n_rmin(sort(j)))
+      endif
+      if (ndeffrac_wp(i,j) .lt. 0.15) then
+         nuptake_a_coeff(i,j)= 0.5
+      else
+         ! (0.7-0.5)/(0.24-0.15) = 2.22
+         ! 0.5 is our usual nuptake_a_coeff
+         ! 0.7 is what we want it to be for CO2 only run by 2018
+         ! 0.12 and 0.24 are deficit fractions for PI and 2018 in CO2-only run
+         !nuptake_a_coeff(i,j)= 0.5 + min(0.3,max(0.,2.22*(ndeffrac_wp(i,j)-0.15)))
+         nuptake_a_coeff(i,j)= 0.5 + min(0.0,max(0.,2.22*(ndeffrac_wp(i,j)-0.15)))
+      endif
+
+
       temp     = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
       temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
       temp_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
 
       if (rootdpth(i,j).ne.0.0 .and. temp_nh4.ne.0.0) then
-          nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*temp/temp_nh4 !in (g N/m2 day)
+          nuptakeveg_a_ptnl_nh4(i,j)= nuptake_a_coeff(i,j)*(nh4_mass(i,j)/b_nh4)*temp/temp_nh4 !in (g N/m2 day)
       endif
       if (rootdpth(i,j).ne.0.0 .and. temp_no3.ne.0.0) then
-          nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*temp/temp_no3 !in (g N/m2 day)
+          nuptakeveg_a_ptnl_no3(i,j)= nuptake_a_coeff(i,j)*(no3_mass(i,j)/b_no3)*temp/temp_no3 !in (g N/m2 day)
       endif
       temp=0.0
 
@@ -363,13 +387,13 @@ do 270 j= 1, icc
      !--- calculate actual active N uptake
       if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 0.5*nuptakeveg_a_ptnl_nh4(i,j)
-          nuptakeveg_a_actl_no3(i,j)= 0.5*nuptakeveg_a_ptnl_no3(i,j)
+          nuptakeveg_a_actl_nh4(i,j)= 1.0*nuptakeveg_a_ptnl_nh4(i,j)
+          nuptakeveg_a_actl_no3(i,j)= 1.0*nuptakeveg_a_ptnl_no3(i,j)
 
       elseif ((ndemandveg_wp(i,j) .gt. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
 
-          nuptakeveg_a_actl_nh4(i,j)= 0.5*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
-          nuptakeveg_a_actl_no3(i,j)= 0.5*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_nh4(i,j)= 1.0*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
+          nuptakeveg_a_actl_no3(i,j)= 1.0*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)*(ndemandveg_wp(i,j)-total_nuptake_p)
 
       elseif (ndemandveg_wp(i,j) .le. total_nuptake_p) then
 

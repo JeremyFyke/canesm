@@ -138,6 +138,7 @@ do 140 i = il1, il2
 
               if (nlitrmass(i,j) .ne. 0.0) then
                  scale_factor= (c2nveg_litr(i,j)/52.)**0.05
+                 !scale_factor= (c2nveg_litr(i,j)/52.)**0.1
               else
                  scale_factor= 1.0
               endif

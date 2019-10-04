@@ -779,12 +779,12 @@ C>
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------\\\
 
           IF (Ncycle_on) THEN
-            !A) based on absolute leaf N content
+            !based on absolute leaf N content
              !NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
              !IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
              !VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
 
-            !B) based on leaf C:N ratio
+            !based on leaf C:N ratio
             IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
                VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
      &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
@@ -793,7 +793,8 @@ C>
             ELSE
                VCMAX0(I,M)= VMAX(SORT(M))
             ENDIF
-
+          ELSE
+            VCMAX0(I,M)= VMAX(SORT(M))
           ENDIF
 
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///
@@ -813,11 +814,9 @@ C>
 !!
 
           if ((m .eq. 2 .or. m .eq. 4)) then
-             !use_vmax = vmax(sort(m)) * (dayl(i)/dayl_max(i))**2
-             use_vmax = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
+                use_vmax = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
           else ! evergreens, crops, and grasses
-           !use_vmax = vmax(sort(m))
-           use_vmax = vcmax0(i,m)
+                use_vmax = vcmax0(i,m)
           end if
 
           vmaxc(i,m)=use_vmax * fpar(i,m)
@@ -1127,6 +1126,9 @@ C>
         N_EFFECT(I) = TEMP_B / TEMP_C
 C>LIMIT N_EFFECT TO MAX OF 1.0 SO THAT NO UP-REGULATION OCCURS
         N_EFFECT(I) = MIN(1.0, N_EFFECT(I))
+        IF (Ncycle_on) THEN
+          N_EFFECT(I) = 1.0
+        ENDIF
 641   CONTINUE
 C>
 C>FIND THE SMOOTHED AVERAGE OF THREE PHOTOSYNTHETIC RATES JC, JE,

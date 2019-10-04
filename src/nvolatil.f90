@@ -12,7 +12,7 @@
 !!Note: the above estimation of r_b is a bit old (dating back to 1972) and might need to be updated.
 !!\f$\chi\f$ is calculated as \f$\chi=NH_{3L}*10^{1477.7/T-1.69}\f$ from Eq. (6) in Behera et al. (2013).
 !!\f$NH_{3L}=TAN/(1+10^{0.09018+2729.92/T-PH})\f$ following Eq. (5) in Behera et al. (2013) where TAN indicates the
-!!concentration of total ammoniacal nitrogen (here NH4+ pool) and NH3L is the concentration of NH3 in the solution.
+!!concentration of total ammoniacal nitrogen (TAN, here NH4+ pool) and NH3L is the concentration of NH3 in the solution.
 
 
 

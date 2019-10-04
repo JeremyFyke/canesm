@@ -179,7 +179,7 @@ real, parameter :: mu_denit    = 3.2E-3          !<coeff. for denitrification (\
 real, parameter :: topt_denit  = 22.5            !<optimum temperature for denitrification in degree C, following Li et al. (2000)
 real, parameter :: mu_no_denit = 1.24E-1         !<coeff. for NO loss through denitrification
 real, parameter :: mu_n2o_denit= 4.57E-2         !<coeff. for N2O loss through denitrification
-real, parameter :: denitswthrsh= 0.2             !<soil wetness onset threshold for denitrification.
+real, parameter :: denitswthrsh= 0.3             !<soil wetness onset threshold for denitrification.
 real, parameter :: ntolerance  = 1.E-2           !<our tolerance for balancing N budget in g N/m2
                                                  !<Used to be 10^-4. Only for land use change runs, balnitro.f90 fails for grid averaged values
                                                  !<of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.

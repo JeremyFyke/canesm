@@ -10,7 +10,6 @@
 
 
 
-
 subroutine leaching(il1, il2, spinfast, ROFB,              &
                     !---input variables above this line    !
                     no3_mass,                              &
