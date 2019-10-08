@@ -1,0 +1,24 @@
+# Setup variables for setup-canesm
+runid: ens_tst
+config: ESM  # ESM
+ver: ensemble-integration  # git hash or branch name
+
+# Top level directory where the ensemble runs will be stored
+user: scrd108  # used for ssh connection
+run_directory: canesm_ensemble/testing/ens_ci  # base directory that will contain the ensemble members
+machine: brooks  # brooks
+
+# Ensemble settings
+ensemble_size: 2
+start_time: 1990-01
+stop_time: 1990-01
+
+# Restart settings
+tapeload: True  # vsa_v4_01 files are stored on tape
+restart_files: rc3.1-his01  # name of the restart file
+restart_dates: 1989  # date from the restart file used to initialize the run
+
+pp_rdm_num_pert: from job number
+
+canesm_cfg:
+  months: 1

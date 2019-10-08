@@ -1,0 +1,15 @@
+# image: continuumio/miniconda3:latest - not usable on shell runner
+
+stages:
+  - test
+  - docs
+  - deploy
+
+test:
+  stage: test
+  script:
+    - ./tests/ci_tests
+    - rm -rf /home/ords/crd/ccrn/scrd108/ens_ci-00*
+    - rm -rf /home/scrd108/canesm_ensemble
+  only:
+    - ensemble-integration

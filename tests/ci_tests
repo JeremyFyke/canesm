@@ -1,0 +1,8 @@
+#!/bin/bash
+
+export PATH="/home/rlr001/miniconda/bin:$PATH"
+source activate /home/scrd108/.conda/envs/canesm-integration
+python generate_ensemble_file.py default_test.yaml default_test_ver.yaml "ensemble-integration"
+setup-ensemble default_test_ver.yaml --submit
+python check_success.py default_test_ver.yaml
+source deactivate
