@@ -171,7 +171,7 @@ C!
      6                   Ncycle_on,
 C    -------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
      5                   RC,      CO2I1,  CO2I2,    AN_VEG,  RML_VEG,
-     6                   DAYL,    DAYL_MAX)
+     6                   DAYL,    DAYL_MAX, VCMAX0)
 
 C     HISTORY:
 C

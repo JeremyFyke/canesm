@@ -35,7 +35,7 @@
      q      farerow,     gavgscmsrow,
      &      rmlvegaccrow,rmsvegrow,   rmrvegrow,    rgvegrow,
      &      vgbiomas_vegrow,vgbiomasns_vegrow,vgbiomass_vegrow,
-     +      gppvegrow,   nepvegrow,
+     +      gppvegrow,   vcmax0row,   nepvegrow,
      &      fcanrow,     pftexistrow,
      &      emit_co2row, emit_corow,  emit_ch4row,  emit_nmhcrow,
      &      emit_h2row,  emit_noxrow, emit_n2orow,  emit_pm25row,
@@ -128,7 +128,7 @@ c--
      l      faregat,     gavgscmsgat,
      &      rmlvegaccgat,rmsveggat,   rmrveggat,    rgveggat,
      &      vgbiomas_veggat,vgbiomasns_veggat, vgbiomass_veggat,
-     &      gppveggat,   nepveggat,
+     &      gppveggat,    vcmax0gat,  nepveggat,
      &      fcangat,      pftexistgat,
      &      emit_co2gat,  emit_cogat, emit_ch4gat,  emit_nmhcgat,
      &      emit_h2gat,   emit_noxgat,emit_n2ogat,  emit_pm25gat,
@@ -308,7 +308,7 @@ c
      2     autoresvegrow(nlat,nmos,icc),litresvegrow(nlat,nmos,iccp1),
      3     soilcresvegrow(nlat,nmos,iccp1),leafns2srow(nlat,nmos,iccp1),
      4     stemns2srow(nlat,nmos,iccp1), rootns2srow(nlat,nmos,iccp1),
-     5     re_alloc_s2lrow(nlat,nmos,iccp1),
+     5     re_alloc_s2lrow(nlat,nmos,iccp1),vcmax0row(nlat,nmos,icc),
      6     re_alloc_r2lrow(nlat,nmos,iccp1),
      7     re_alloc_sr2lrow(nlat,nmos,iccp1)
 c
@@ -409,7 +409,7 @@ c
      2      autoresveggat(ilg,icc),   litresveggat(ilg,iccp1),
      3      soilcresveggat(ilg,iccp1),leafns2sgat(ilg,iccp1),
      4      stemns2sgat(ilg,iccp1),   rootns2sgat(ilg,iccp1),
-     5      re_alloc_s2lgat(ilg,iccp1),
+     5      re_alloc_s2lgat(ilg,iccp1),vcmax0gat(ilg,icc),
      6      re_alloc_r2lgat(ilg,iccp1),
      7      re_alloc_sr2lgat(ilg,iccp1)
 
@@ -753,6 +753,7 @@ c
           rmrvegrow(ilmos(k),jlmos(k),l)    = rmrveggat(k,l)
           rgvegrow(ilmos(k),jlmos(k),l)     = rgveggat(k,l)
           gppvegrow(ilmos(k),jlmos(k),l)    = gppveggat(k,l)
+          vcmax0row(ilmos(k),jlmos(k),l)    = vcmax0gat(k,l)
           leafns2srow(ilmos(k),jlmos(k),l)  = leafns2sgat(k,l)
           stemns2srow(ilmos(k),jlmos(k),l)  = stemns2sgat(k,l)
           rootns2srow(ilmos(k),jlmos(k),l)  = rootns2sgat(k,l)

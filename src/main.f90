@@ -1047,6 +1047,7 @@ contains
         real, pointer, dimension(:,:)   :: cfluxcgrow
         real, pointer, dimension(:,:)   :: cfluxcsrow
         real, pointer, dimension(:,:)   :: CFLUX_GArow
+        real, pointer, dimension(:,:,:) :: vcmax0row
         real, pointer, dimension(:,:,:) :: QFCrow
         real, pointer, dimension(:,:)   :: dstcemls3row
         real, pointer, dimension(:,:,:) :: anvegrow
@@ -1341,6 +1342,7 @@ contains
         real, pointer, dimension(:)   :: cfluxcggat
         real, pointer, dimension(:)   :: cfluxcsgat
         real, pointer, dimension(:)   :: CFLUX_GAgat
+        real, pointer, dimension(:,:) :: vcmax0gat
         real, pointer, dimension(:)   :: dstcemls3gat
         real, pointer, dimension(:,:) :: anveggat
         real, pointer, dimension(:,:) :: rmlveggat
@@ -2349,6 +2351,7 @@ contains
         cfluxcgrow        => vrot%cfluxcg
         cfluxcsrow        => vrot%cfluxcs
         CFLUX_GArow       => vrot%CFLUX_GA
+        vcmax0row         => vrot%vcmax0
         QFCrow            => vrot%QFC
         dstcemls3row      => vrot%dstcemls3
         anvegrow          => vrot%anveg
@@ -2671,6 +2674,7 @@ contains
         cfluxcggat        => vgat%cfluxcg
         cfluxcsgat        => vgat%cfluxcs
         CFLUX_GAgat       => vgat%CFLUX_GA
+        vcmax0gat         => vgat%vcmax0
         USTARBS_GA        => vgat%USTARBS_GA
         ROFBGAT           => vgat%ROFB
         dstcemls3gat      => vgat%dstcemls3
@@ -3223,7 +3227,7 @@ contains
                     faregat,     gavgscmsgat, rmlvegaccgat, pftexistgat,     &
                     rmsveggat,   rmrveggat,   rgveggat,     vgbiomas_veggat, &
                     vgbiomasns_veggat,        vgbiomass_veggat,              &
-                    gppveggat,   nepveggat,                                  &
+                    gppveggat,   vcmax0gat,   nepveggat,                     &
                     emit_co2gat, emit_cogat,  emit_ch4gat,  emit_nmhcgat,    &
                     emit_h2gat,  emit_noxgat, emit_n2ogat,  emit_pm25gat,    &
                     emit_tpmgat, emit_tcgat,  emit_ocgat,   emit_bcgat,      &
@@ -3310,7 +3314,7 @@ contains
                     FAREROT,     gavgscmsrow, rmlvegaccrow, pftexistrow,     &
                     rmsvegrow,   rmrvegrow,   rgvegrow,     vgbiomas_vegrow, &
                     vgbiomasns_vegrow,        vgbiomass_vegrow,              &
-                    gppvegrow,   nepvegrow,                                  &
+                    gppvegrow,   vcmax0row,   nepvegrow,                     &
                     emit_co2row, emit_corow,  emit_ch4row,  emit_nmhcrow,    &
                     emit_h2row,  emit_noxrow, emit_n2orow,  emit_pm25row,    &
                     emit_tpmrow, emit_tcrow,  emit_ocrow,   emit_bcrow,      &
@@ -3451,7 +3455,7 @@ contains
                     ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss,             &
                     rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,                          &
                     Cmossmasgat, dmossgat, iday, pddgat, GLEAFMASGAT, NGLEAFMASGAT, &
-                    Ncycle_on)
+                    Ncycle_on, vcmax0gat)
 
             !-----------------------------------------------------------------------
             !          * WATER BUDGET CALCULATIONS.
@@ -3785,7 +3789,7 @@ contains
                 &       FAREROT,     gavgscmsrow,                             &
                 &       rmlvegaccrow,rmsvegrow,     rmrvegrow,    rgvegrow,   &
                 &       vgbiomas_vegrow,vgbiomasns_vegrow,vgbiomass_vegrow,   &
-                &       gppvegrow,nepvegrow,                                  &
+                &       gppvegrow,   vcmax0row,    nepvegrow,                 &
                 &       FCANROT,     pftexistrow,                             &
                 &       emit_co2row, emit_corow,   emit_ch4row,  emit_nmhcrow,&
                 &       emit_h2row,  emit_noxrow,  emit_n2orow,  emit_pm25row,&
@@ -3878,7 +3882,7 @@ contains
                 &       faregat,     gavgscmsgat,                              &
                 &       rmlvegaccgat,rmsveggat,   rmrveggat,    rgveggat,      &
                 &       vgbiomas_veggat,vgbiomasns_veggat,vgbiomass_veggat,    &
-                &       gppveggat,nepveggat,                                   &
+                &       gppveggat,    vcmax0gat,  nepveggat,                   &
                 &       fcangat,      pftexistgat,                             &
                 &       emit_co2gat,  emit_cogat, emit_ch4gat,  emit_nmhcgat,  &
                 &       emit_h2gat,   emit_noxgat,emit_n2ogat,  emit_pm25gat,  &

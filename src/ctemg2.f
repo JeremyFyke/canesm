@@ -37,7 +37,7 @@
      q      faregat,     gavgscmsgat, rmlvegaccgat, pftexistgat,
      r      rmsveggat,   rmrveggat,   rgveggat,    vgbiomas_veggat,
      +      vgbiomasns_veggat,        vgbiomass_veggat,
-     s      gppveggat,   nepveggat,
+     s      gppveggat,    vcmax0gat,  nepveggat,
      t      emit_co2gat,  emit_cogat, emit_ch4gat,  emit_nmhcgat,
      u      emit_h2gat,   emit_noxgat,emit_n2ogat,  emit_pm25gat,
      v      emit_tpmgat,  emit_tcgat, emit_ocgat,   emit_bcgat,
@@ -127,7 +127,7 @@ c
      l      farerow,     gavgscmsrow, rmlvegaccrow, pftexistrow,
      &      rmsvegrow,   rmrvegrow,   rgvegrow,   vgbiomas_vegrow,
      &      vgbiomasns_vegrow,        vgbiomass_vegrow,
-     &      gppvegrow,   nepvegrow,
+     &      gppvegrow,    vcmax0row,  nepvegrow,
      &      emit_co2row,  emit_corow, emit_ch4row,  emit_nmhcrow,
      &      emit_h2row,   emit_noxrow,emit_n2orow,  emit_pm25row,
      &      emit_tpmrow,  emit_tcrow, emit_ocrow,   emit_bcrow,
@@ -305,7 +305,7 @@ c
      3      soilcresveggat(ilg,iccp1),  leafns2sgat(ilg,iccp1),
      4      stemns2sgat(ilg,iccp1),     rootns2sgat(ilg,iccp1),
      5      re_alloc_s2lgat(ilg,iccp1), re_alloc_r2lgat(ilg,iccp1),
-     6      re_alloc_sr2lgat(ilg,iccp1)
+     6      re_alloc_sr2lgat(ilg,iccp1), vcmax0gat(ilg,icc)
 c
       real  fcancmxrow(nlat,nmos,icc),   rmatcrow(nlat,nmos,ican,ignd),
      1      zolncrow(nlat,nmos,ican),    paicrow(nlat,nmos,ican),
@@ -408,7 +408,7 @@ c
      3     soilcresvegrow(nlat,nmos,iccp1), leafns2srow(nlat,nmos,icc),
      4     stemns2srow(nlat,nmos,icc),  rootns2srow(nlat,nmos,icc),
      5    re_alloc_s2lrow(nlat,nmos,icc),re_alloc_r2lrow(nlat,nmos,icc),
-     6     re_alloc_sr2lrow(nlat,nmos,icc)
+     6     re_alloc_sr2lrow(nlat,nmos,icc),vcmax0row(nlat,nmos,icc)
 
 c   Methane related variables
         real slopefracrow(nlat,nmos,8),    slopefracgat(ilg,8),
@@ -750,6 +750,7 @@ c
           rmrveggat(k,l)   = rmrvegrow(ilmos(k),jlmos(k),l)
           rgveggat(k,l)    = rgvegrow(ilmos(k),jlmos(k),l)
           gppveggat(k,l)   = gppvegrow(ilmos(k),jlmos(k),l)
+          vcmax0gat(k,l)   = vcmax0row(ilmos(k),jlmos(k),l)
           leafns2sgat(k,l) = leafns2srow(ilmos(k),jlmos(k),l)
           stemns2sgat(k,l) = stemns2srow(ilmos(k),jlmos(k),l)
           rootns2sgat(k,l) = rootns2srow(ilmos(k),jlmos(k),l)

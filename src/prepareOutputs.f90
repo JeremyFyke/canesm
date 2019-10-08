@@ -3391,6 +3391,7 @@ contains
         real, pointer, dimension(:,:,:) :: humiftrsveg_mo
         real, pointer, dimension(:,:,:) :: npp_mo
         real, pointer, dimension(:,:,:) :: gpp_mo
+        real, pointer, dimension(:,:,:) :: vcmax0_mo
         real, pointer, dimension(:,:,:) :: leafns2s_mo
         real, pointer, dimension(:,:,:) :: stemns2s_mo
         real, pointer, dimension(:,:,:) :: rootns2s_mo
@@ -3503,6 +3504,7 @@ contains
         real, pointer, dimension(:,:) :: humiftrs_mo_t
         real, pointer, dimension(:,:) :: npp_mo_t
         real, pointer, dimension(:,:) :: gpp_mo_t
+        real, pointer, dimension(:,:) :: vcmax0_mo_t
         real, pointer, dimension(:,:) :: leafns2s_mo_t
         real, pointer, dimension(:,:) :: stemns2s_mo_t
         real, pointer, dimension(:,:) :: rootns2s_mo_t
@@ -3613,6 +3615,7 @@ contains
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
+        real, pointer, dimension(:,:,:) :: vcmax0row
         real, pointer, dimension(:,:,:) :: leafns2srow
         real, pointer, dimension(:,:,:) :: stemns2srow
         real, pointer, dimension(:,:,:) :: rootns2srow
@@ -3810,6 +3813,7 @@ contains
         real, pointer, dimension(:) :: humiftrs_mo_g
         real, pointer, dimension(:) :: npp_mo_g
         real, pointer, dimension(:) :: gpp_mo_g
+        real, pointer, dimension(:) :: vcmax0_mo_g
         real, pointer, dimension(:) :: leafns2s_mo_g
         real, pointer, dimension(:) :: stemns2s_mo_g
         real, pointer, dimension(:) :: rootns2s_mo_g
@@ -3933,6 +3937,7 @@ contains
         humiftrsveg_mo        => ctem_mo%humiftrsveg_mo
         npp_mo                => ctem_mo%npp_mo
         gpp_mo                => ctem_mo%gpp_mo
+        vcmax0_mo             => ctem_mo%vcmax0_mo
         leafns2s_mo           => ctem_mo%leafns2s_mo
         stemns2s_mo           => ctem_mo%stemns2s_mo
         rootns2s_mo           => ctem_mo%rootns2s_mo
@@ -4045,6 +4050,7 @@ contains
         humiftrs_mo_t         =>ctem_tile_mo%humiftrs_mo_t
         npp_mo_t              =>ctem_tile_mo%npp_mo_t
         gpp_mo_t              =>ctem_tile_mo%gpp_mo_t
+        vcmax0_mo_t           =>ctem_tile_mo%vcmax0_mo_t
         leafns2s_mo_t         =>ctem_tile_mo%leafns2s_mo_t
         stemns2s_mo_t         =>ctem_tile_mo%stemns2s_mo_t
         rootns2s_mo_t         =>ctem_tile_mo%rootns2s_mo_t
@@ -4154,6 +4160,7 @@ contains
         nvgbiomas_mo_t        =>ctem_tile_mo%nvgbiomas_mo_t
 
         gppvegrow         => vrot%gppveg
+        vcmax0row         => vrot%vcmax0
         leafns2srow       => vrot%leafns2s
         stemns2srow       => vrot%stemns2s
         rootns2srow       => vrot%rootns2s
@@ -4351,6 +4358,7 @@ contains
         humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g
         npp_mo_g            =>ctem_grd_mo%npp_mo_g
         gpp_mo_g            =>ctem_grd_mo%gpp_mo_g
+        vcmax0_mo_g         =>ctem_grd_mo%vcmax0_mo_g
         leafns2s_mo_g       =>ctem_grd_mo%leafns2s_mo_g
         stemns2s_mo_g       =>ctem_grd_mo%stemns2s_mo_g
         rootns2s_mo_g       =>ctem_grd_mo%rootns2s_mo_g
@@ -4521,6 +4529,7 @@ contains
                   nimmobil_nh4_mo(i,m,j)  = nimmobil_nh4_mo(i,m,j)  + nimmobilveg_nh4row(i,m,j)
                   nimmobil_no3_mo(i,m,j)  = nimmobil_no3_mo(i,m,j)  + nimmobilveg_no3row(i,m,j)
                   fNnetland_mo(i,m,j)     = fNnetland_mo(i,m,j)     + fNnetlandvegrow(i,m,j)
+                  vcmax0_mo(i,m,j)        = vcmax0_mo(i,m,j)        + vcmax0row(i,m,j)
                   if (c2nveg_lrow(i,m,j).lt.1000.)  c2n_l_mo(i,m,j) = c2n_l_mo(i,m,j) + c2nveg_lrow(i,m,j)
                   if (c2nveg_srow(i,m,j).lt.1000.)  c2n_s_mo(i,m,j) = c2n_s_mo(i,m,j) + c2nveg_srow(i,m,j)
                   if (c2nveg_rrow(i,m,j).lt.1000.)  c2n_r_mo(i,m,j) = c2n_r_mo(i,m,j) + c2nveg_rrow(i,m,j)
@@ -4823,12 +4832,13 @@ contains
                           nlitr_r_mo_t(i,m)      = nlitr_r_mo_t(i,m)      + nlitr_r_mo(i,m,j)      *fcancmxrow(i,m,j)
                           gl2bl_grass_nflux_mo_t(i,m)= gl2bl_grass_nflux_mo_t(i,m) &
                                                                           + gl2bl_grass_nflux_mo(i,m,j)*fcancmxrow(i,m,j)
-                          nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,j)      *fcancmxrow(i,m,j)
-                          nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j)*fcancmxrow(i,m,j)
-                          nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,j)*fcancmxrow(i,m,j)
+                          nhumtrs_mo_t(i,m)       = nhumtrs_mo_t(i,m)     + nhumtrs_mo(i,m,j)          *fcancmxrow(i,m,j)
+                          nmineral_litr_mo_t(i,m) = nmineral_litr_mo_t(i,m) + nmineral_litr_mo(i,m,j)  *fcancmxrow(i,m,j)
+                          nmineral_humus_mo_t(i,m)= nmineral_humus_mo_t(i,m)+ nmineral_humus_mo(i,m,j) *fcancmxrow(i,m,j)
                           nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)+ nimmobil_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
                           nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)+ nimmobil_no3_mo(i,m,j) *fcancmxrow(i,m,j)
                           fNnetland_mo_t(i,m)     = fNnetland_mo_t(i,m)   + fNnetland_mo(i,m,j)    *fcancmxrow(i,m,j)
+                          vcmax0_mo_t(i,m)        = vcmax0_mo_t(i,m)      + vcmax0_mo(i,m,j)       *fcancmxrow(i,m,j)
                           if (c2n_l_mo(i,m,j).lt.1000.) c2n_l_mo_t(i,m) = c2n_l_mo_t(i,m) + c2n_l_mo(i,m,j) *fcancmxrow(i,m,j)
                           if (c2n_s_mo(i,m,j).lt.1000.) c2n_s_mo_t(i,m) = c2n_s_mo_t(i,m) + c2n_s_mo(i,m,j) *fcancmxrow(i,m,j)
                           if (c2n_r_mo(i,m,j).lt.1000.) c2n_r_mo_t(i,m) = c2n_r_mo_t(i,m) + c2n_r_mo(i,m,j) *fcancmxrow(i,m,j)
@@ -4959,6 +4969,7 @@ contains
                       nimmobil_nh4_mo_g(i) = nimmobil_nh4_mo_g(i) + nimmobil_nh4_mo_t(i,m) *FAREROT(i,m)
                       nimmobil_no3_mo_g(i) = nimmobil_no3_mo_g(i) + nimmobil_no3_mo_t(i,m) *FAREROT(i,m)
                       fNnetland_mo_g(i)    = fNnetland_mo_g(i)    + fNnetland_mo_t(i,m)    *FAREROT(i,m)
+                      vcmax0_mo_g(i)       = vcmax0_mo_g(i)       + vcmax0_mo_t(i,m)       *FAREROT(i,m)
                       c2n_l_mo_g(i)        = c2n_l_mo_g(i)        + c2n_l_mo_t(i,m)        *FAREROT(i,m)
                       c2n_s_mo_g(i)        = c2n_s_mo_g(i)        + c2n_s_mo_t(i,m)        *FAREROT(i,m)
                       c2n_r_mo_g(i)        = c2n_r_mo_g(i)        + c2n_r_mo_t(i,m)        *FAREROT(i,m)
@@ -5074,6 +5085,7 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_g',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_g',timeStamp,'nVeg',[nvgbiomas_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_g',timeStamp,'fNnetland',[fNnetland_mo_g(i)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
                 endif
 
                 do m=1,nmtest
@@ -5203,6 +5215,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo',timeStamp,'nimmobil_no3',[nimmobil_no3_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo',timeStamp,'nVeg',[nvgbiomas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo',timeStamp,'fNnetland',[fNnetland_mo(i,m,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
                         endif
 
                         if (dofire .or. lnduseon) then
@@ -5321,6 +5334,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_t',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_t',timeStamp,'fNnetland',[fNnetland_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_t',timeStamp,'nVeg',[nvgbiomas_mo_t(i,:)])
+                          call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_t',timeStamp,'vcmax0',[vcmax0_mo_t(i,:)])
                         endif
 
                         if (dofire) then

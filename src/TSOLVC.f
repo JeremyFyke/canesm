@@ -28,7 +28,7 @@
      N                 NOL2PFTS,CFLUXV,ANVEG,RMLVEG,
      O                 DAYL,DAYL_MAX,ipeatland, Cmossmas,dmoss,
      1                 anmoss,rmlmoss,iday, pdd, GLEAFMAS, NGLEAFMAS,
-     2                 Ncycle_on)
+     2                 Ncycle_on, VCMAX0)
 C
 C     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
 C     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -368,6 +368,7 @@ C
 C     * NITROGEN CYCLE RELATED VARIABLES
       REAL NGLEAFMAS(ILG,ICTEM)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
       REAL GLEAFMAS(ILG,ICTEM)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
+      REAL VCMAX0(ILG,ICTEM)     !<max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
       LOGICAL Ncycle_on  !< True if simulation includes Nitrogen Cycle processes
 
 C-----------------------------------------------------------------------
@@ -566,7 +567,8 @@ C
      3                IL1, IL2, IG, ICTEM, ISNOW, SLAI,
      4                THFC, THLW, FCANCMX, L2MAX, NOL2PFTS,
      5                GLEAFMAS, NGLEAFMAS, Ncycle_on, RCPHTSYN,
-     6                CO2I1, CO2I2, ANVEG, RMLVEG, DAYL, DAYL_MAX)
+     6                CO2I1, CO2I2, ANVEG, RMLVEG, DAYL, DAYL_MAX,
+     7                VCMAX0)
 C
 C       * KEEP CLASS RC FOR BONEDRY POINTS (DIANA'S FLAG OF 1.E20) SUCH
 C       * THAT WE GET (BALT-BEG) CONSERVATION.

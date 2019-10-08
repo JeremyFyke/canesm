@@ -72,7 +72,7 @@ module outputManager
         character(350)  :: filename
     end type
 
-    integer, parameter  :: maxncVariableNumber = 300        !< Maximum number of netcdf output files to make (can be adjusted)
+    integer, parameter  :: maxncVariableNumber = 800        !< Maximum number of netcdf output files to make (can be adjusted)
     type(netcdfVar)     :: netcdfVars(maxncVariableNumber)
 
     integer :: variableCount = 0, descriptorCount = 0, variantCount = 0 !< Initializes the counter variables
@@ -179,11 +179,10 @@ contains
         implicit none
         character(*), intent(in)    :: key, filename
         integer                     :: ncid
-
         ncid = ncCreate(fileName, cmode=NF90_CLOBBER)
-
         variableCount = variableCount + 1
         netcdfVars(variableCount)%ncid = ncid
+
         netcdfVars(variableCount)%key = key
         netcdfVars(variableCount)%filename = filename
         addVariable = variableCount

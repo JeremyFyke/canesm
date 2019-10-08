@@ -37,7 +37,7 @@
      +   NBS, ISNOALB,DAYL, DAYL_MAX,
      1   ipeatland, ancsmoss,angsmoss, ancmoss, angmoss,
      2   rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,Cmossmas, dmoss,
-     3   iday,pdd, GLEAFMAS, NGLEAFMAS, Ncycle_on)
+     3   iday,pdd, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
 C
 C     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO TSOLVE CALLS.
@@ -521,7 +521,8 @@ C
 C     * NITROGEN CYCLE VARIABLES
       REAL NGLEAFMAS(ILG,ICTEM)  !<GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
       REAL GLEAFMAS(ILG,ICTEM)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
-      LOGICAL Ncycle_on          !< True if simulation includes Nitrogen Cycle processes
+      REAL VCMAX0(ILG,ICTEM)     !<max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+      LOGICAL Ncycle_on          !<True if simulation includes Nitrogen Cycle processes
 C
 C     * TEMPORARY VARIABLES.
 C
@@ -905,7 +906,7 @@ C
      N                NOL2PFTS,CFLUXCS,ANCSVEG,RMLCSVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      2                ancsmoss,rmlcsmoss,iday,pdd, GLEAFMAS, NGLEAFMAS,
-     3                Ncycle_on)
+     3                Ncycle_on, VCMAX0)
 
           DO 110 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FCS(I)
@@ -1275,7 +1276,7 @@ C
      N                NOL2PFTS,CFLUXCG,ANCGVEG,RMLCGVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      P                ancmoss,rmlcmoss, iday, pdd, GLEAFMAS, NGLEAFMAS,
-     Q                Ncycle_on)
+     Q                Ncycle_on, VCMAX0)
 
           DO 130 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FC(I)
