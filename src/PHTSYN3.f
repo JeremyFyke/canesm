@@ -780,19 +780,22 @@ C>
 
           IF (Ncycle_on) THEN
             !based on absolute leaf N content
-             !NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
-             !IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
+             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
+             IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
              !VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
+             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+5.E-6
 
             !based on leaf C:N ratio
-            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
-               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
-     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
-               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
-               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
-            ELSE
-               VCMAX0(I,M)= VMAX(SORT(M))
-            ENDIF
+            !we have decided stop using this as it results in a wrong seasonal
+            !variation for the vcmax
+!            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
+!               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
+!     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
+!               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
+!               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
+!            ELSE
+!               VCMAX0(I,M)= VMAX(SORT(M))
+!            ENDIF
           ELSE
             VCMAX0(I,M)= VMAX(SORT(M))
           ENDIF

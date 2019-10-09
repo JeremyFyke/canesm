@@ -775,7 +775,6 @@ real ccost_nuptake(ilg,icc)!<carbon cost associated to active nitrogen uptake (\
 temp = 0.0
 
 !write(*,*)'iday =',iday,'-----------------------'
-
 !>
 !>     ---------------------------------------------------------------
 !>     Constants and parameters are located in ctem_params.f90
