@@ -29,6 +29,7 @@ def canesm_ensemble():
         yaml.dump(options, open(newfile, 'w'))
 
         ens = CanESMensemble.from_config_file(newfile)
+        ens.submit_ensemble = True
         ens.setup_ensemble()
 
         sha = pd.read_csv(sha_file, delim_whitespace=True, header=None)
