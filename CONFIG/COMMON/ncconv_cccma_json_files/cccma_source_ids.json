@@ -1,6 +1,7 @@
 {
-    "MyNewSourceID":{
-                "institution_id":"CCCma"
+    "ExampleSourceID":{
+                "institution_id" : "CCCma",
+                "source" : "Example Source ID: This is a test source id description."
     }
 }
 

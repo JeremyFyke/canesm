@@ -1,5 +1,5 @@
 {
-    "tosrcs": {
+    "tosnew": {
         "CMOR table" : "Omon",
         "CCCma diag file" : "1m_grid_t",
         "CCCma TS var name" : "sosstsst", 
@@ -9,8 +9,8 @@
         "units": "degC", 
         "cell_methods": "area: mean where sea time: mean", 
         "cell_measures": "area: areacello", 
-        "long_name": "Clints Sea Surface Temperature", 
-        "comment": "Shoop-dee-doop",
+        "long_name": "The New and Improved Sea Surface Temperature", 
+        "comment": "Comment",
         "dimensions": "longitude latitude time", 
         "out_name": "tosrcs", 
         "type": "real", 
