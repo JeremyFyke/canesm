@@ -1,5 +1,5 @@
 # Setup variables for setup-canesm
-runid: rlr_ci_test
+runid: ci_hist
 config: ESM  # ESM
 ver: ensemble-integration  # git hash or branch name
 

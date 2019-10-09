@@ -23,6 +23,8 @@ def canesm_ensemble():
 
         options = yaml.load(open(config_file), Loader=yaml.SafeLoader)
         options['ver'] = git_sha
+        options['runid'] = f"{options['runid']}_{git_sha[0:6]}"
+        options['run_directory'] = os.path.join(options['run_directory'], git_sha[0:6])
         print(f"setting up ensemble for build {options['ver']}")
 
         newfile = f'{config_file.split(".")[0]}_{git_sha}.yaml'
@@ -46,8 +48,9 @@ def canesm_ensemble():
         # delete files from ppp
         for job in ens.jobs:
             runpath = job.runpath.replace('work', 'sitestore')
-            job.run_command(f'chmod -R u+w {runpath}', setup_env=False, run_directory=runpath)
-            job.run_command(f'rm -rf {runpath}', setup_env=False, run_directory=runpath)
+            datapath = os.path.dirname(runpath)  # drop the /data folder
+            job.run_command(f'chmod -R u+w {datapath}', setup_env=False)
+            job.run_command(f'rm -rf {datapath}', setup_env=False)
 
         # delete from backend
         ens.delete_ensemble()
