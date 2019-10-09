@@ -1,3 +1,4 @@
+[![build status](https://gitlab.science.gc.ca/rlr001/CanESM5/badges/ensemble-integration/build.svg)](https://gitlab.science.gc.ca/rlr001/CanESM5/commits/ensemble-integration)
 # CanESM: The Canadian Earth System Model
 
 CanESM is a fully coupled Earth System Model, developed at the *[Canadian Centre for Climate Modelling and Analysis](https://ec.gc.ca/ccmac-cccma/)*, 

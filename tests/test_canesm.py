@@ -59,6 +59,7 @@ def check_ensemble(ensemble_info):
     sha = ensemble_info['sha']
 
     # pause until run is finished
+    # TODO: extend this to handle > 1 member
     job = ens.jobs[0]
     events = job.events
     run_finished = False
@@ -91,4 +92,4 @@ def test_ensemble(canesm_ensemble):
     tests = yaml.load(open(os.path.join('tests', 'ensemble_tests.yml')), Loader=yaml.SafeLoader)
     for ensemble_name in tests['test_ensembles']:
         ens_info = canesm_ensemble(ensemble_name)
-        check_ensemble(ens_info)
+        assert check_ensemble(ens_info) == 1
