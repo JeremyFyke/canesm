@@ -1,5 +1,5 @@
 # Setup variables for setup-canesm
-runid: ens_tst
+runid: ens_ci
 config: ESM  # ESM
 ver: ensemble-integration  # git hash or branch name
 
