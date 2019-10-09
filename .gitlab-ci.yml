@@ -11,7 +11,7 @@ test:
   stage: test
   script:
     - export PATH="/home/rlr001/miniconda/bin:$PATH"
-    - source activate /home/scrd108/.conda/envs/canesm-integration
+    - source activate /home/scrd108/.conda/envs/ensemble-cli
     - pytest tests/test_canesm.py
     - source deactivate
     - rm -rf /home/scrd108/canesm_ensemble
