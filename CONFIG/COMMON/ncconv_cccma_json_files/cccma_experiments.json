@@ -1,0 +1,19 @@
+{
+    "myhistoricalexp":{
+        "activity_id":[
+            "CMIP",
+            "CCCma-Dev"
+        ],
+        "experiment":"the best historical experiment",
+        "experiment_id": "myhistoricalexp",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "piControl"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    }
+}
