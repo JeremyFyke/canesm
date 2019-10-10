@@ -500,7 +500,11 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-  CREATEDIAG="$diag_basefile:m"
+  if [ $agcm_diag_parallel -eq 1 ] ; then
+    CREATEDIAG="$diag_basefile:${chunk_size}m"
+  else
+    CREATEDIAG="$diag_basefile:m"
+  fi
 else
   CREATEDIAG=''
 fi
