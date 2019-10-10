@@ -15,7 +15,7 @@ strict_check $flgs $runid merge-diag-decks canesm.cfg make_merged_diag_deck
 
 # list of input decks
 input_decks=$canesm_diag_decks
-input=scripts=`echo $canesm_diag_decks | sed 's/.dk/.sh/g'`
+input_scripts=`echo $canesm_diag_decks | sed 's/.dk/.sh/g'`
 
 # where to search for input decks
 diag_libs="$CCRNSRC/CanESM/CanDIAG/diag4"
