@@ -91,8 +91,8 @@ CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_P
 if [ $compile_CanDIAG -eq 1 ] ; then
   echo "Compiling CanDIAG..."
   compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
-  # create merged diagnostic deck
-  make_merged_diag_deck
+  # create merged diagnostic script
+  make_merged_diag_script
   echo "Compiling CanDIAG - DONE!"
 fi
 

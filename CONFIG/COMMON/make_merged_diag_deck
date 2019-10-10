@@ -20,7 +20,6 @@ input_decks=$canesm_diag_decks
 diag_libs="$CCRNSRC/CanESM/CanDIAG/diag4"
 
 # output deck name
-#output_deck="$CCRNSRC/CanESM/CanDIAG/diag4/merged_diag_deck.dk"
 output_deck="$CCRNSRC/bin/merged_diag_deck.dk"
 
 # create the merged deck
