@@ -15,7 +15,7 @@ strict_check $flgs $runid merge-diag-decks canesm.cfg make_merged_diag_deck
 
 # list of input decks
 input_decks=$canesm_diag_decks
-scripts=`echo $canesm_diag_decks | sed 's/.dk/.sh/g'`
+input=scripts=`echo $canesm_diag_decks | sed 's/.dk/.sh/g'`
 
 # where to search for input decks
 diag_libs="$CCRNSRC/CanESM/CanDIAG/diag4"
@@ -29,10 +29,10 @@ merge_diag_scripts -f -o ${output_script} -l ${diag_libs} ${input_scripts}
 
 # create the merged diag deck
 echo "#deck delmodinfo
-jobname=delmodinfo ; time=$stime ; memory=$memory1
+jobname=merged_diag_deck ; time=\$stime ; memory=\$memory1
 . comjcl.cdk
 cat > Execute_Script <<end_of_script
-. delmodinfo.sh
+. merged_diag_deck.sh
 end_of_script
 . endjcl.cdk" > $output_deck
 
