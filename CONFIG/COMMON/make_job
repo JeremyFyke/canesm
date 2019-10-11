@@ -70,7 +70,7 @@ rm -f $jobdefs
 # print out some parameters affecting dumping and deletion of files
 echo ""
 if [ $with_dump_rs -eq 1 ] ; then
-  if [ "$shortermdir_rs" = "on" ] ; then
+  if [ "$shortermdir_hist" = "on" ] ; then
     echo "Restart     files (mc_*) will be archived to short term."
   else
     echo "Restart     files (mc_*) will be archived to long term."
