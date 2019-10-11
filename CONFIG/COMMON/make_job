@@ -70,7 +70,7 @@ rm -f $jobdefs
 # print out some parameters affecting dumping and deletion of files
 echo ""
 if [ $with_dump_rs -eq 1 ] ; then
-  if [ "$shortermdir_hist" = "on" ] ; then
+  if [ "$canesm_dump_histRS_short_term" = "on" ] ; then
     echo "Restart     files (mc_*) will be archived to short term."
   else
     echo "Restart     files (mc_*) will be archived to long term."
@@ -79,7 +79,7 @@ else
   echo "Restart     files (mc_*) won't be archived."
 fi
 if [ $with_dump_hist -eq 1 ] ; then
-  if [ "$shortermdir_hist" = "on" ] ; then
+  if [ "$canesm_dump_hist_short_term" = "on" ] ; then
     echo "Model hist. files (mc_*) will be archived to short term."
   else
     echo "Model hist. files (mc_*) will be archived to long term."
@@ -88,7 +88,7 @@ else
   echo "Model hist. files (mc_*) won't be archived."
 fi
 if [ $with_dump_diag -eq 1 ] ; then
-  if [ "$shortermdir_diag" = "on" ] ; then
+  if [ "$canesm_dump_diag_short_term" = "on" ] ; then
     echo "Diagnostic  files (dc_*) will be archived to short term."
   else
     echo "Diagnostic  files (dc_*) will be archived to long term."
@@ -97,7 +97,7 @@ else
   echo "Diagnostic  files (dc_*) won't be archived."
 fi
 if [ $with_dump_tser -eq 1 ] ; then
-  if [ "$shortermdir_tser" = "on" ] ; then
+  if [ "$canesm_dump_tser_short_term" = "on" ] ; then
     echo "Time series files (sc_*) will be archived to short term."
   else
     echo "Time series files (sc_*) will be archived to long term."

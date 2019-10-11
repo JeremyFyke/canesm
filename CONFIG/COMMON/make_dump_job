@@ -228,7 +228,7 @@ cat >> $jobdefs << end_jobdefs
   # Archive short term switch
   canesm_dump_hist_short_term=$canesm_dump_hist_short_term
   canesm_dump_histRS_short_term=$canesm_dump_histRS_short_term
-  canesm_dump_histRS0_short_term=$canesm_dump_histRS0_short_term
+  canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
   canesm_dump_diag_short_term=$canesm_dump_diag_short_term
   canesm_dump_tser_short_term=$canesm_dump_tser_short_term
 
