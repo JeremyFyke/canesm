@@ -108,7 +108,7 @@ fi
 
 echo ""
 if [ $with_delrsFE -eq 1 ] ; then
-  echo "Restart     files (mc_*) will be deleted from disk."
+  echo "Restart     files (mc_*) will be deleted from disk (except for last)."
 else
   echo "Restart     files (mc_*) will be left on disk."
 fi
