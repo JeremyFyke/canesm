@@ -317,10 +317,12 @@ cat >> $jobdefs << end_jobdefs
   # This is a list of restart files which will get loaded from tape to sitestore using hpcarchive.
   canesm_load_histRS_suffix_list="${canesm_load_histRS_suffix_list}"
 
-  # Archive shortterm switch
-  shortermdir_hist=$shortermdir_hist
-  shortermdir_diag=$shortermdir_diag
-  shortermdir_tser=$shortermdir_tser
+  # Archive short term switch
+  canesm_dump_hist_short_term=$canesm_dump_hist_short_term
+  canesm_dump_histRS_short_term=$canesm_dump_histRS_short_term
+  canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
+  canesm_dump_diag_short_term=$canesm_dump_diag_short_term
+  canesm_dump_tser_short_term=$canesm_dump_tser_short_term
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
