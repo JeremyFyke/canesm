@@ -5,10 +5,6 @@ set -e
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 canesm_cfg_file=canesm.cfg	# config file
-
-# optional local database to access files from another run on the same machine:
-# edit $USER of the input runid, if it comes from a different user.
-DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -21,6 +17,10 @@ date_in_a=${parent_branch_time}	# Restart date in the parent run for AGCM
 
 runid_in_c=${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
 date_in_c=${parent_branch_time}	# Restart date in the parent run for Coupler/NEMO
+
+# optional local database to access files from another run on the same machine:
+# edit $USER of the input runid, if it comes from a different user.
+DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 
 Usage='Usage:
 
