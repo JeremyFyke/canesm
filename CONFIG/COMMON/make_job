@@ -16,6 +16,34 @@ canesm_cfg_file=canesm.cfg
 strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
 [ $? -ne 0 ] && exit 1
 
+# set a bail function
+bail(){
+    echo "MAKE_JOB: $*"
+    exit 1
+}
+
+# if netcdf conversion is set to on, confirm that the proper variables are set
+if (( with_netcdf_conv == 1 )) ; then
+    # bail if this isn't a CMIP run -> temporary
+    if (( CANESM_CMIP == 0 )) ; then
+        echo "INLINE NETCDF CONVERSION IS CURRENTLY ONLY SUPPORTED FOR CMIP RUNS!"
+        echo "Please set 'with_netcdf_conv' to 0 if this is not a CMIP production run"
+        echo "Halting ..."
+        exit 1
+    fi
+    # check that the necessary variables are set
+    [[ -z $variant_label ]]         && bail "variant_label (rip number) must be set for inline netcdf conversion!"
+    [[ -z $source_id ]]             && bail "source_id must be set for inline netcdf conversion!"
+    [[ -z $parent_runid ]]          && bail "parent_runid must be set for inline netcdf conversion!"
+    [[ -z $parent_branch_time ]]    && bail "parent_branch_time must be set for inline netcdf conversion!"
+    if [[ -z $activity_id ]] ; then
+        [[ -z $override_activity_id ]] && bail "activity_id OR override_activity_id must be set for inline netcdf conversion!"
+    fi
+    if [[ -z $experiment_id ]] ; then
+        [[ -z $override_experiment_id ]] && bail "experiment_id or override_experiment_id must be set for inline netcdf conversion!"
+    fi
+fi
+
 # derive year_start and month_start
 start_list=(${start_time//:/ })
 start_year=${start_list[0]:-1}
