@@ -8,19 +8,14 @@ set -e
 canesm_cfg_file=canesm.cfg
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
-# Source the config file
-. ${canesm_cfg_file}
-
-# Run code checking and update logs
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
-[ $? -ne 0 ] && exit 1
-
 # set a bail function
 bail(){
     echo "MAKE_JOB: $*"
     exit 1
 }
+
+# Source the config file
+. ${canesm_cfg_file}
 
 # if netcdf conversion is set to on, confirm that the proper variables are set
 if (( with_netcdf_conv == 1 )) ; then
@@ -43,6 +38,11 @@ if (( with_netcdf_conv == 1 )) ; then
         [[ -z $override_experiment_id ]] && bail "experiment_id or override_experiment_id must be set for inline netcdf conversion!"
     fi
 fi
+
+# Run code checking and update logs
+[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid create-job-string canesm.cfg make_job_${runid}
+[ $? -ne 0 ] && exit 1
 
 # derive year_start and month_start
 start_list=(${start_time//:/ })
