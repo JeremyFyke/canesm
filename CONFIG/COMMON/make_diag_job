@@ -528,7 +528,7 @@ fi
 
 # Convert subset of output to netcdf files
 if [ $with_netcdf_conv -eq 1 ]; then
-  NETCDFCONV="canesm_netcdf_conv:1y"
+  NETCDFCONV="canesm_netcdf_conv:12m"
 else
   NETCDFCONV=""
 fi
