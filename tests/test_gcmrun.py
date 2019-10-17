@@ -1,0 +1,55 @@
+import sys
+import os
+from .util import get_test_ensembles, pause_for_file
+
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'CCCma_tools', 'ensemble'))
+from canesm import CanESMensemble
+
+
+def check_gcmrun_shas(ensemble_info):
+
+    ens = ensemble_info.ensemble
+    sha = ensemble_info.sha['gcmrun']['shas']
+
+    # pause until run is finished
+    job = ens.jobs[0]
+    runpath = job.runpath
+    for s in sha:
+        file = s['file'].replace('{runid}', job.runid)
+        gcm_folder = os.path.join(runpath, os.path.split(file)[0])
+        gcm_file = os.path.split(file)[1]
+        pause_for_file(job, gcm_file, directory=gcm_folder)
+        remote_sha = job.run_command(f'sha1sum {gcm_file}', setup_env=False, run_directory=gcm_folder)
+        remote_sha = remote_sha.stdout.strip().split()[0]
+        assert s['sha'] == remote_sha
+
+
+def check_gcmrun_files(ensemble_info):
+
+    ens = ensemble_info.ensemble
+    sha = ensemble_info.sha['gcmrun']['files']
+
+    # pause until run is finished
+    job = ens.jobs[0]
+    queue_dir = f'/home/{job.user}/.queue'
+
+    for s in sha:
+        file = s.replace('{runid}', job.runid)
+        file = pause_for_file(job, file, directory=queue_dir)
+        for f in file:
+            contents = job.load_file(f, directory=queue_dir)
+            print(f, contents)
+            assert 'Job Successful' in contents
+
+
+def test_ensembles():
+
+    ensembles = get_test_ensembles()
+    for ens_info in ensembles:
+        check_gcmrun_shas(ens_info)
+        check_gcmrun_files(ens_info)
+
+
+if __name__ == '__main__':
+    test_ensembles()

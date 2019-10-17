@@ -11,7 +11,7 @@ machine: brooks  # brooks
 # Ensemble settings
 ensemble_size: 1
 start_time: 1990-01
-stop_time: 1990-01
+stop_time: 1990-12
 
 # Restart settings
 tapeload: True  # vsa_v4_01 files are stored on tape
@@ -23,4 +23,5 @@ pp_rdm_num_pert: from job number
 setup_flags: repo=git@gitlab.science.gc.ca:rlr001/CanESM5.git
 
 canesm_cfg:
-  months: 1
+  months: 12
+  noprint: "off"

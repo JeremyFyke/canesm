@@ -4,6 +4,7 @@ import pandas as pd
 import os
 import pytest
 import yaml
+from util import generate_config_file
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'CCCma_tools', 'ensemble'))
@@ -19,18 +20,8 @@ def canesm_ensemble():
         # setup code
         config_file = os.path.join('tests', 'config_files', f'{ensemble_name}.yaml')
         sha_file = os.path.join('tests', 'config_files', f'{ensemble_name}.sha')
-        git_sha = os.environ['CI_BUILD_REF']  # gitlab <9 (CI_COMMIT_SHA if we ever upgrade)
-        short_sha = git_sha[0:6]
 
-        options = yaml.load(open(config_file), Loader=yaml.SafeLoader)
-        options['ver'] = git_sha
-        options['runid'] = f"{options['runid']}_{short_sha}"
-        options['run_directory'] = os.path.join(options['run_directory'], short_sha)
-        print(f"setting up ensemble for build {options['ver']}")
-
-        newfile = f'{config_file.split(".")[0]}_{short_sha}.yaml'
-        yaml.dump(options, open(newfile, 'w'))
-
+        newfile = generate_config_file(config_file)
         ens = CanESMensemble.from_config_file(newfile)
         ens.submit_ensemble = True
         ens.setup_ensemble()
