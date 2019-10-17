@@ -543,7 +543,7 @@ fi
 if [ $with_dpar -eq 1 ]; then
   DIAGPAR="canesm_dpar:${chunk_size}m"
 else
-  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
+  DIAGPAR="$CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
 fi
 
 # Load history files from tape
@@ -578,7 +578,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$LOADHIST $GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $DIAGPAR $LOADDIAG $LOADTSER"
+JOBDESC="$LOADHIST $LOADDIAG $LOADTSER $GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $NEMO_BGC_DIAG $DIAGPAR"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
