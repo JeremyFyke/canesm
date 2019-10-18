@@ -906,7 +906,7 @@ C
      N                NOL2PFTS,CFLUXCS,ANCSVEG,RMLCSVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      2                ancsmoss,rmlcsmoss,iday,pdd, GLEAFMAS, NGLEAFMAS,
-     3                Ncycle_on, VCMAX0)
+     3                Ncycle_on, VCMAX0, RADJ)
 
           DO 110 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FCS(I)
@@ -1276,7 +1276,7 @@ C
      N                NOL2PFTS,CFLUXCG,ANCGVEG,RMLCGVEG,
      O                DAYL, DAYL_MAX,ipeatland, Cmossmas,dmoss,
      P                ancmoss,rmlcmoss, iday, pdd, GLEAFMAS, NGLEAFMAS,
-     Q                Ncycle_on, VCMAX0)
+     Q                Ncycle_on, VCMAX0, RADJ)
 
           DO 130 I=IL1,IL2
             CFLUX_GA(I)= CFLUX_GA(I) + CFLUX(I)*FC(I)

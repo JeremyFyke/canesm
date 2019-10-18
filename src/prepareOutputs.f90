@@ -4489,6 +4489,7 @@ contains
                 smfuncveg_mo(i,m,j)= smfuncveg_mo(i,m,j)+ smfuncvegrow(i,m,j)
                 litrfallveg_mo(i,m,j)= litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
                 humiftrsveg_mo(i,m,j)= humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j)
+                vcmax0_mo(i,m,j)   = vcmax0_mo(i,m,j)   + vcmax0row(i,m,j)
                 if (Ncycle_on) then
                   bnf_mo(i,m,j)          = bnf_mo(i,m,j)         + bnfvegrow(i,m,j)
                   nitrif_mo(i,m,j)       = nitrif_mo(i,m,j)      + nitrifvegrow(i,m,j)
@@ -4529,7 +4530,6 @@ contains
                   nimmobil_nh4_mo(i,m,j)  = nimmobil_nh4_mo(i,m,j)  + nimmobilveg_nh4row(i,m,j)
                   nimmobil_no3_mo(i,m,j)  = nimmobil_no3_mo(i,m,j)  + nimmobilveg_no3row(i,m,j)
                   fNnetland_mo(i,m,j)     = fNnetland_mo(i,m,j)     + fNnetlandvegrow(i,m,j)
-                  vcmax0_mo(i,m,j)        = vcmax0_mo(i,m,j)        + vcmax0row(i,m,j)
                   if (c2nveg_lrow(i,m,j).lt.1000.)  c2n_l_mo(i,m,j) = c2n_l_mo(i,m,j) + c2nveg_lrow(i,m,j)
                   if (c2nveg_srow(i,m,j).lt.1000.)  c2n_s_mo(i,m,j) = c2n_s_mo(i,m,j) + c2nveg_srow(i,m,j)
                   if (c2nveg_rrow(i,m,j).lt.1000.)  c2n_r_mo(i,m,j) = c2n_r_mo(i,m,j) + c2nveg_rrow(i,m,j)
@@ -4797,6 +4797,7 @@ contains
                         laimaxg_mo_t(i,m)      = laimaxg_mo_t(i,m)  + laimaxg_mo(i,m,j)    *fcancmxrow(i,m,j)
                         litrfall_mo_t(i,m)     = litrfall_mo_t(i,m) + litrfallveg_mo(i,m,j)*fcancmxrow(i,m,j)
                         humiftrs_mo_t(i,m)     = humiftrs_mo_t(i,m) + humiftrsveg_mo(i,m,j)*fcancmxrow(i,m,j)
+                        vcmax0_mo_t(i,m)       = vcmax0_mo_t(i,m)   + vcmax0_mo(i,m,j)     *fcancmxrow(i,m,j)
                         if (Ncycle_on) then
                           bnf_mo_t(i,m)          = bnf_mo_t(i,m)         + bnf_mo(i,m,j)          *fcancmxrow(i,m,j)
                           nitrif_mo_t(i,m)       = nitrif_mo_t(i,m)      + nitrif_mo(i,m,j)       *fcancmxrow(i,m,j)
@@ -4838,7 +4839,6 @@ contains
                           nimmobil_nh4_mo_t(i,m)  = nimmobil_nh4_mo_t(i,m)+ nimmobil_nh4_mo(i,m,j) *fcancmxrow(i,m,j)
                           nimmobil_no3_mo_t(i,m)  = nimmobil_no3_mo_t(i,m)+ nimmobil_no3_mo(i,m,j) *fcancmxrow(i,m,j)
                           fNnetland_mo_t(i,m)     = fNnetland_mo_t(i,m)   + fNnetland_mo(i,m,j)    *fcancmxrow(i,m,j)
-                          vcmax0_mo_t(i,m)        = vcmax0_mo_t(i,m)      + vcmax0_mo(i,m,j)       *fcancmxrow(i,m,j)
                           if (c2n_l_mo(i,m,j).lt.1000.) c2n_l_mo_t(i,m) = c2n_l_mo_t(i,m) + c2n_l_mo(i,m,j) *fcancmxrow(i,m,j)
                           if (c2n_s_mo(i,m,j).lt.1000.) c2n_s_mo_t(i,m) = c2n_s_mo_t(i,m) + c2n_s_mo(i,m,j) *fcancmxrow(i,m,j)
                           if (c2n_r_mo(i,m,j).lt.1000.) c2n_r_mo_t(i,m) = c2n_r_mo_t(i,m) + c2n_r_mo(i,m,j) *fcancmxrow(i,m,j)
@@ -4926,6 +4926,7 @@ contains
                     mterm_mo_g(i)        = mterm_mo_g(i)     + mterm_mo_t(i,m)     *FAREROT(i,m)
                     litrfall_mo_g(i)     = litrfall_mo_g(i)  + litrfall_mo_t(i,m)  *FAREROT(i,m)
                     humiftrs_mo_g(i)     = humiftrs_mo_g(i)  + humiftrs_mo_t(i,m)  *FAREROT(i,m)
+                    vcmax0_mo_g(i)       = vcmax0_mo_g(i)    + vcmax0_mo_t(i,m)    *FAREROT(i,m)
                     if (Ncycle_on) then
                       bnf_mo_g(i)          = bnf_mo_g(i)         + bnf_mo_t(i,m)         *FAREROT(i,m)
                       bnf_anthrop_mo_g(i)  = bnf_anthrop_mo_g(i) + bnf_anthrop_mo_t(i,m) *FAREROT(i,m)
@@ -4969,7 +4970,6 @@ contains
                       nimmobil_nh4_mo_g(i) = nimmobil_nh4_mo_g(i) + nimmobil_nh4_mo_t(i,m) *FAREROT(i,m)
                       nimmobil_no3_mo_g(i) = nimmobil_no3_mo_g(i) + nimmobil_no3_mo_t(i,m) *FAREROT(i,m)
                       fNnetland_mo_g(i)    = fNnetland_mo_g(i)    + fNnetland_mo_t(i,m)    *FAREROT(i,m)
-                      vcmax0_mo_g(i)       = vcmax0_mo_g(i)       + vcmax0_mo_t(i,m)       *FAREROT(i,m)
                       c2n_l_mo_g(i)        = c2n_l_mo_g(i)        + c2n_l_mo_t(i,m)        *FAREROT(i,m)
                       c2n_s_mo_g(i)        = c2n_s_mo_g(i)        + c2n_s_mo_t(i,m)        *FAREROT(i,m)
                       c2n_r_mo_g(i)        = c2n_r_mo_g(i)        + c2n_r_mo_t(i,m)        *FAREROT(i,m)
@@ -5017,6 +5017,7 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_mo_g' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_g' ,timeStamp,'wetlandFrac',[wetfdyn_mo_g(i)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_mo_g' ,timeStamp,'soilCH4cons',[ch4soills_mo_g(i)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
                 if (transientOBSWETF .or. fixedYearOBSWETF .ne. -9999) then
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_mo_g' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfpres_mo_g' ,timeStamp,'wetlandFracPresc',[wetfpres_mo_g(i)])
@@ -5085,7 +5086,6 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_g',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_g',timeStamp,'nVeg',[nvgbiomas_mo_g(i)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_g',timeStamp,'fNnetland',[fNnetland_mo_g(i)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
                 endif
 
                 do m=1,nmtest
@@ -5153,6 +5153,7 @@ contains
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[soilcres_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_mo' ,timeStamp,'fVegLitter',[litrfallveg_mo(i,m,:)])
                         call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,:)])
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
                         if (Ncycle_on) then
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo',timeStamp,'nLeaf',[ngleafmas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_mo',timeStamp,'nLeaf_ns',[ngleafmasns_mo(i,m,:)])
@@ -5215,7 +5216,6 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo',timeStamp,'nimmobil_no3',[nimmobil_no3_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo',timeStamp,'nVeg',[nvgbiomas_mo(i,m,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo',timeStamp,'fNnetland',[fNnetland_mo(i,m,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
                         endif
 
                         if (dofire .or. lnduseon) then
@@ -5270,6 +5270,7 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_mo_t' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_mo_t(i,:)])
 
                         end if
+                        call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_t',timeStamp,'vcmax0',[vcmax0_mo_t(i,:)])
                         if (Ncycle_on) then
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo_t',timeStamp,'nLeaf',[ngleafmas_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmasns_mo_t',timeStamp,'nLeaf_ns',[ngleafmasns_mo_t(i,:)])
@@ -5334,7 +5335,6 @@ contains
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_mo_t',timeStamp,'nimmobil_no3',[nimmobil_no3_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_mo_t',timeStamp,'fNnetland',[fNnetland_mo_t(i,:)])
                           call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_mo_t',timeStamp,'nVeg',[nvgbiomas_mo_t(i,:)])
-                          call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_t',timeStamp,'vcmax0',[vcmax0_mo_t(i,:)])
                         endif
 
                         if (dofire) then

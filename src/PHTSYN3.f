@@ -168,7 +168,7 @@ C!
      3                   XDIFFUS, ILG,    IL1,      IL2,      IG,
      4                   ICC,     ISNOW,  SLAI,     THFC,     THLW,
      5                   FCANCMX, L2MAX,  NOL2PFTS, GLEAFMAS, NGLEAFMAS,
-     6                   Ncycle_on,
+     6                   Ncycle_on, iday, RADJ,
 C    -------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
      5                   RC,      CO2I1,  CO2I2,    AN_VEG,  RML_VEG,
      6                   DAYL,    DAYL_MAX, VCMAX0)
@@ -340,7 +340,6 @@ C
       REAL DAYL_MAX(ILG)      !< MAXIMUM DAYLENGTH FOR THAT LOCATION
       REAL DAYL(ILG)          !< DAYLENGTH FOR THAT LOCATION
 
-      REAL use_vmax
 C
 C     FOR LIMITING CO2 UPTAKE
 C
@@ -358,7 +357,9 @@ C     -------- NITROGEN CYCLE RELATED VARIABLES
       REAL VCMAX0(ILG,ICC)     !<max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
       REAL GLEAFMAS(ILG,ICC)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
       LOGICAL Ncycle_on        !<True if simulation includes Nitrogen Cycle processes
-
+      integer iday             !<day of year
+      REAL afrleaf_redu        !<coeff. for reducing vcmax0 after summer solstice
+      REAL RADJ(ILG)           !<Latitude of grid cell (positive north of equator) [rad] \f$(\varphi)\f$
 
 C     -----------------------------------------------------------------
 ! C
@@ -462,6 +463,8 @@ C     --------------------------------------------------------------
 C
 C     INITIALIZATION
 C
+      afrleaf_redu=0.0
+
       IF(LEAFOPT.EQ.1)THEN
 C       INITIALIZE REQUIRED ARRAYS TO ZERO FOR SINGLE LEAF MODEL
         DO 100 I = IL1, IL2
@@ -782,8 +785,17 @@ C>
             !based on absolute leaf N content
              NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
              IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
-             !VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)
-             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+5.E-6
+             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+8.52E-6 !similar to eq. (2) in Qian et al. (2019)
+             VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
+             VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
+
+!ALI'S TEST----------/
+!VCMAX0(I,M)= VMAX(SORT(M)) * (NGLEAFMAS0(I,M)/NGLEAFMAS0MAX(I,M))**2
+!ALI'S TEST----------\
+
+!             if(VCMAX0(I,M).gt.VMAX(SORT(M))) then
+!               write(*,*)'VMAX, VCMAX0= ',VMAX(SORT(M)),VCMAX0(I,M)
+!             endif
 
             !based on leaf C:N ratio
             !we have decided stop using this as it results in a wrong seasonal
@@ -815,20 +827,34 @@ C>
 !!not affected by the dayl. \cite Alton2017-pd seems to indicate that all PFTs except
 !!BDL-EVG tropical should vary intra-annually (see their figure 8).
 !!
+        IF (Ncycle_on) THEN
 
-          if ((m .eq. 2 .or. m .eq. 4)) then
-                use_vmax = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
+          if ( (m .eq. 2 .or. m .eq. 4) .and.
+     &         ((radj(i).gt.0. .and. iday.ge.172)    !NH, after summer solstice
+     &         .or.(radj(i).lt.0. .and. (iday.ge.356 !SH, after summer solstice
+     &         .or. iday.le.172)))) then
+
+               vcmax0(i,m) = vcmax0(i,m) *(dayl(i)/dayl_max(i))**2
+
           else ! evergreens, crops, and grasses
-                use_vmax = vcmax0(i,m)
-          end if
+               vcmax0(i,m) = vcmax0(i,m)
+          endif
 
-          vmaxc(i,m)=use_vmax * fpar(i,m)
+       ELSE !N cycle is off
+          if ((m .eq. 2 .or. m .eq. 4)) then
+              vcmax0(i,m) = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
+          else ! evergreens, crops, and grasses
+              vcmax0(i,m) = vcmax0(i,m)
+          end if
+       ENDIF
+
+       vmaxc(i,m)= vcmax0(i,m) * fpar(i,m)
 
           IF(LEAFOPT.EQ.2)THEN
              !> The two leaf is assumed to be affect by the insolation seasonal cycle the
              !> same for each sun/shade leaf
-             VMAXC_SUN(I,M) = use_vmax * FPAR_SUN(I,M)
-             VMAXC_SHA(I,M) = use_vmax * FPAR_SHA(I,M)
+             VMAXC_SUN(I,M) = vcmax0(i,m) * FPAR_SUN(I,M)
+             VMAXC_SHA(I,M) = vcmax0(i,m) * FPAR_SHA(I,M)
           ENDIF
 C>
 !>------------- Changing Vcmax seasonally -----------------------///

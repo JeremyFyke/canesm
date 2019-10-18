@@ -31,7 +31,7 @@ subroutine nlitter(il1,               il2,          sort,              fcancmx, 
                    spinfast,          lfstatus,     deltat,            tltrleaf,          &
                    tltrstem,          tltrroot,     gl2bl_grass_cflux, bl2ltr_grass_cflux,&
                    gleafmas,          bleafmas,     stemmass,          rootmass,          &
-                   c2nveg_l,                                                              &
+                   c2nveg_l,          iday,         dayl,              dayl_max,          &
                    !--- input variables above this line                                   !
                    ngleafmas,         ngleafmas_ns, ngleafmas_s,       nbleafmas,         &
                    nstemmass,         nstemmass_ns, nstemmass_s,       nrootmass,         &
@@ -62,6 +62,8 @@ integer,intent(in),dimension(ilg,icc)  :: lfstatus           !<integer indicatin
 integer,intent(in),dimension(icc)      :: sort               !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real,dimension(ilg)                    :: afrleaf_redu_sh    !<coeff. for reducing afrleaf after summer solstice in southern hemisphere
 real,intent(in)                        :: deltat             !<CTEM timestep in days
+real,intent(in), dimension(ilg)        :: dayl_max           !<maximum daylength for at each location
+real,intent(in), dimension(ilg)        :: dayl               !<daylength at each location
 real,intent(in),dimension(ilg,icc)     :: fcancmx            !<max. fractional coverage of ctem's 9 pfts
 real,intent(in),dimension(ilg,icc)     :: tltrleaf           !<total carbon leaf litter fall rate (u-mol co2/m2.sec)
 real,intent(in),dimension(ilg,icc)     :: tltrstem           !<total carbon stem litter fall rate (u-mol co2/m2.sec)
@@ -212,6 +214,9 @@ do 120 j= 1,icc
 
 130 continue
 120 continue
+
+!
+! write(*,*)'in nlitter----------iday, dayl ,dayl_max= ',iday, dayl(1),dayl_max(1)
 
 !--- Updating pools and checking the mass conservation
 

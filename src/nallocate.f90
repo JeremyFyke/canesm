@@ -231,21 +231,47 @@ do 120 j= 1,icc
         !
         !B) in proportion to their minimum C:N ratios
         else
-           if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then
+
+           if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !for trees and crops
+
               temp = (1./c2n_lmin(sort(j))) + (1./c2n_smin(sort(j))) + (1./c2n_rmin(sort(j)))
-           else
-              temp = (1./c2n_lmin(sort(j))) + (1./c2n_rmin(sort(j)))
-           endif
-           if (temp.ne.0.0) then
-              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_lmin(sort(j)))/temp
-              if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !no stem for grasses
-                 nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_smin(sort(j)))/temp
+
+              if (temp.ne.0.0) then
+
+                  if (gleafmas(i,j).eq.0.0 .or. lfstatus(i,j).eq.3 .or. lfstatus(i,j).eq.4) then
+                     nallocveg_l(i,j) = 0.0
+                     temp = (1./c2n_smin(sort(j))) + (1./c2n_rmin(sort(j)))
+                     if (temp.ne.0.0) then
+                       nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_smin(sort(j)))/temp
+                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_rmin(sort(j)))/temp
+                     endif
+                  else
+                     nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_lmin(sort(j)))/temp
+                     nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_smin(sort(j)))/temp
+                     nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_rmin(sort(j)))/temp
+                  endif
+
               endif
-              nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_rmin(sort(j)))/temp
-           endif
+
+           else !for grasses
+
+              temp = (1./c2n_lmin(sort(j))) + (1./c2n_rmin(sort(j)))
+
+              if (temp.ne.0.0) then
+                  if (gleafmas(i,j).eq.0.0 .or. lfstatus(i,j).eq.3 .or. lfstatus(i,j).eq.4) then
+                    nallocveg_l(i,j) = 0.0
+                    nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))
+                  else
+                    nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_lmin(sort(j)))/temp
+                    nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*(1./c2n_rmin(sort(j)))/temp
+                  endif
+              endif
+
+           endif !for pftkind
+
            temp = 0.0
 
-         endif
+         endif !for ndemand/C:Nmin proportions
 
      endif !fcancmx
 

@@ -13,6 +13,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot,      &
                        gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, &
                        afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltrestep, screstep,    &
+                       dayl, dayl_max,                                                                                &
 !-------------------- inputs above this line
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,          &
                        nstemmass_g, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s,     &
@@ -79,6 +80,8 @@ real,intent(in), dimension(ilg,icc)      :: lystemmassmax      !<last year maxim
 real,intent(in), dimension(ilg,icc)      :: lyrootmassmax      !<last year maximum of the C rootmass for individual PFTs (\f$kg C/m^2\f$)
 real,intent(in), dimension(ilg)          :: radj               !<latitude in radians
 real,intent(in), dimension(ilg)          :: daylngth           !<day length as a function of latitude
+real,intent(in), dimension(ilg)          :: dayl_max           !<maximum daylength for at each location
+real,intent(in), dimension(ilg)          :: dayl               !<daylength at each location
 real,intent(in), dimension(ilg,ignd)     :: tbar               !<soil temperature, k
 real,intent(in), dimension(ilg,ignd)     :: thliq              !<liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
 real,intent(in), dimension(ilg,ignd)     :: thice              !<frozen soil moisture content of soil layers
@@ -675,10 +678,10 @@ do 140 j = 1, iccp1
 
      call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat,tltrleaf,&
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas,      &
-     bleafmas, stemmass, rootmass, c2nveg_l, ngleafmas, ngleafmas_ns,          &
-     ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, nstemmass_s, nrootmass,  &
-     nrootmass_ns, nrootmass_s, nlitrmass, gl2bl_grass_nflux, nlitrveg_l,      &
-     nlitrveg_s,  nlitrveg_r)
+     bleafmas, stemmass, rootmass, c2nveg_l, iday, dayl, dayl_max, ngleafmas,  &
+     ngleafmas_ns,ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, nstemmass_s,&
+     nrootmass, nrootmass_ns, nrootmass_s, nlitrmass, gl2bl_grass_nflux,       &
+     nlitrveg_l, nlitrveg_s, nlitrveg_r)
 
 
 !--- Nitrogen humification from nlitter pool to humus pool

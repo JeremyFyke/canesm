@@ -27,7 +27,7 @@
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,       &
      &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,       &
      &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,         &
-     &                     QFC,      co2conc,                             &
+     &                     QFC,      co2conc,    dayl,      dayl_max,     &
 !    -------------- inputs used by ctem are above this line ----------
 !
      &                    stemmass, stemmass_ns, stemmass_s,              &
@@ -211,6 +211,8 @@ integer, intent(in) :: il1                              !< il1=1
 integer, intent(in) :: il2                              !< il2=ilg (no. of grid cells in latitude circle)
 integer, dimension(ilg,ignd), intent(in) :: isand       !<
 integer, dimension(ilg), intent(in)   :: ipeatland      !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
+real, dimension(ilg), intent(in)      :: dayl_max       !< maximum daylength for at each location
+real, dimension(ilg), intent(in)      :: dayl           !< daylength at each location
 real, dimension(ilg), intent(in)      :: fsnow          !< fraction of snow simulated by class
 real, dimension(ilg,ignd), intent(in) :: sand           !< percentage sand
 real, dimension(ilg,ignd), intent(in) :: clay           !< percentage clay
@@ -1330,7 +1332,6 @@ do 270 j = 1, icc
 
         rmveg(i,j)  = rmlveg(i,j) + rmrveg(i,j) + rmsveg(i,j)
         nppveg(i,j) = gppveg(i,j) - rmveg(i,j)
-
 280     continue
 270   continue
 !>
@@ -2383,6 +2384,7 @@ if (Ncycle_on) then
                     co2conc,                                                                                   &
                     afrleaf_redu_nh,       afrleaf_redu_sh,       lygleafmasmax,         lystemmassmax,        &
                     lyrootmassmax,         humtrsvg,              ltrestep,              screstep,             &
+                    dayl,                  dayl_max,                                                           &
                     ngleafmas,             ngleafmas_g,           ngleafmas_ns,                                &
                     ngleafmas_s,           nbleafmas,             nbleafmas_g,           nstemmass,            &
                     nstemmass_g,           nstemmass_ns,          nstemmass_s,           nrootmass,            &

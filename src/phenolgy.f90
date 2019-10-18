@@ -1290,7 +1290,8 @@ do 410 i = il1, il2
       if (j.eq.4 & !.and. lfstatus(i,j).eq.1
           .and. ((iday.le.172 .and.radl(i).gt.0).or. &
           (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !before summer solstice
-           lwrtemp=lwrthrsh(n)-4.0
+           !lwrtemp=lwrthrsh(n)-4.0 !used in NSC version
+           lwrtemp=lwrthrsh(n)-6.0  !for the N cycle version
       else
            lwrtemp=lwrthrsh(n)
       endif
