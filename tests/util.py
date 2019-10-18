@@ -9,7 +9,7 @@ import re
 
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'CCCma_tools', 'ensemble'))
-from canesm import CanESMensemble, CanESMsetup
+from canesm import CanESMensemble, RemoteError
 
 
 @dataclass
@@ -69,13 +69,17 @@ def delete_ensembles():
     ensembles = get_test_ensembles()
 
     for ensemble in ensembles:
-        ens = ensemble['ensemble']
-        # delete files from ppp
+        ens = ensemble.ensemble
         for job in ens.jobs:
+
+            # delete files from ppp
             runpath = job.runpath.replace('work', 'sitestore')
             datapath = os.path.dirname(runpath)  # drop the /data folder
             job.run_command(f'chmod -R u+w {datapath}', setup_env=False)
             job.run_command(f'rm -rf {datapath}', setup_env=False)
+
+            # delete .queue files
+            job.run_command(f'rm -rf /home/{job.user}/.queue/*{job.runid}*', setup_env=False)
 
         # delete from backend
         ens.delete_ensemble()
@@ -91,7 +95,11 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     not_found = True
     f = []
     while not_found:
-        files = job.run_command('ls', setup_env=False, run_directory=directory).stdout.strip().split('\n')
+        try:
+            files = job.run_command('ls', setup_env=False, run_directory=directory).stdout.strip().split('\n')
+        except RemoteError:
+            time.sleep(60)
+            continue
         regex = re.compile(file.replace('{*}', '.*'))
         f = [string for string in files if re.match(regex, string)]
         if len(f) == 0:

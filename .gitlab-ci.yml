@@ -56,5 +56,5 @@ output:
 cleanup:
   stage: cleanup
   script:
-    - python tests/cleanup.py
+    - python -m tests.cleanup
   when: always

@@ -1,6 +1,6 @@
 output:
   shas:
-    - {sha: 9701d5265104621f9676de427f488588f0bd2c46,  file: "sc_{runid}_199001_199012_zp_t.001"}
+    - {sha: 1a348b89e3b7fc52caafbca5f1d63e28cf87131e,  file: "sc_{runid}_199001_199012_zp_t.001"}
     - {sha: bfc8a6cc74f3944416d6980c66152a9e48d2be31,  file: "sc_{runid}_199001_199012_zp_u.001"}
     - {sha: cbc80c89b56010c711c3fd27cb3d0cab9bb708fd,  file: "sc_{runid}_199001_199012_zp_v.001"}
 
@@ -11,17 +11,6 @@ gcmrun:
     - {sha: d2c2da75164687e639e9ecd44bcd51f7e7cc0395,  file: "mc_{runid}_1990_m09_gcm.001/OUTGCM199009_15"}
   files:
     - mc_{runid}_1990_m01_gcmrun.br.{*}_mc_{runid}_1990_m01_gcmrun_{*}
-    - mc_{runid}_1990_m02_gcmrun.br.{*}_mc_{runid}_1990_m02_gcmrun_{*}
-    - mc_{runid}_1990_m03_gcmrun.br.{*}_mc_{runid}_1990_m03_gcmrun_{*}
-    - mc_{runid}_1990_m04_gcmrun.br.{*}_mc_{runid}_1990_m04_gcmrun_{*}
-    - mc_{runid}_1990_m05_gcmrun.br.{*}_mc_{runid}_1990_m05_gcmrun_{*}
-    - mc_{runid}_1990_m06_gcmrun.br.{*}_mc_{runid}_1990_m06_gcmrun_{*}
-    - mc_{runid}_1990_m07_gcmrun.br.{*}_mc_{runid}_1990_m07_gcmrun_{*}
-    - mc_{runid}_1990_m08_gcmrun.br.{*}_mc_{runid}_1990_m08_gcmrun_{*}
-    - mc_{runid}_1990_m09_gcmrun.br.{*}_mc_{runid}_1990_m09_gcmrun_{*}
-    - mc_{runid}_1990_m10_gcmrun.br.{*}_mc_{runid}_1990_m10_gcmrun_{*}
-    - mc_{runid}_1990_m11_gcmrun.br.{*}_mc_{runid}_1990_m11_gcmrun_{*}
-    - mc_{runid}_1990_m12_gcmrun.br.{*}_mc_{runid}_1990_m12_gcmrun_{*}
 
 diag:
   files:
