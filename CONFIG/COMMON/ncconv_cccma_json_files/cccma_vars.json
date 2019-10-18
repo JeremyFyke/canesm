@@ -9,7 +9,7 @@
         "units": "degC", 
         "cell_methods": "area: mean where sea time: mean", 
         "cell_measures": "area: areacello", 
-        "long_name": "The New and Improved Sea Surface Temperature", 
+        "long_name": "EXAMPLE VARIABLE ONLY The New and Improved Sea Surface Temperature", 
         "comment": "Comment",
         "dimensions": "longitude latitude time", 
         "out_name": "tosnew", 
