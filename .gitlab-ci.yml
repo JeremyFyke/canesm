@@ -10,24 +10,23 @@ stages:
 before_script:
   - git submodule sync --recursive
   - git submodule update --init --recursive
+  - export PATH="/home/rlr001/miniconda/bin:$PATH"
+  - source activate /home/scrd108/.conda/envs/ensemble-cli
+
+after_script:
+  - source deactivate
 
 build:
   stage: build
   script:
-    - export PATH="/home/rlr001/miniconda/bin:$PATH"
-    - source activate /home/scrd108/.conda/envs/ensemble-cli
     - python -m pytest tests/test_build.py -s
-    - source deactivate
   only:
     - ensemble-integration
 
 gcmrun:
   stage: gcmrun
   script:
-    - export PATH="/home/rlr001/miniconda/bin:$PATH"
-    - source activate /home/scrd108/.conda/envs/ensemble-cli
     - python -m pytest tests/test_gcmrun.py -s
-    - source deactivate
   only:
     - ensemble-integration
   allow_failure: true
@@ -35,10 +34,7 @@ gcmrun:
 diag:
   stage: diag
   script:
-    - export PATH="/home/rlr001/miniconda/bin:$PATH"
-    - source activate /home/scrd108/.conda/envs/ensemble-cli
     - python -m pytest tests/test_diag.py -s
-    - source deactivate
   only:
     - ensemble-integration
   allow_failure: true
@@ -46,10 +42,7 @@ diag:
 output:
   stage: output
   script:
-    - export PATH="/home/rlr001/miniconda/bin:$PATH"
-    - source activate /home/scrd108/.conda/envs/ensemble-cli
     - python -m pytest tests/test_output.py -s
-    - source deactivate
   only:
     - ensemble-integration
 
