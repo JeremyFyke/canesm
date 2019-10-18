@@ -12,7 +12,7 @@
         "long_name": "The New and Improved Sea Surface Temperature", 
         "comment": "Comment",
         "dimensions": "longitude latitude time", 
-        "out_name": "tosrcs", 
+        "out_name": "tosnew", 
         "type": "real", 
         "positive": "", 
         "valid_min": "", 
