@@ -101,6 +101,7 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
              &       rmatctem,   stemmass,       stemmass_ns,   stemmass_s,  &
              &       rootmass,   rootmass_ns,    rootmass_s,    sort,        &
              &       nol2pfts,   fcancmx,        isand,                      &
+             &       dayl,       dayl_max,                                   &
 !------------------- inputs above this line ----------------------
              &       flhrloss,   leaflitr,       lfstatus,      pandays,     &
              &       colddays,   thice,          lfthrs,        re_alloc_s2l,&
@@ -164,6 +165,8 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
       integer sort(icc)           !<index for correspondence between 9 pfts and the 12 values in parameters vectors
       integer nol2pfts(ican)      !<number of level 2 ctem pfts
 !
+      real dayl_max(ilg)          !<maximum daylength for at each location
+      real dayl(ilg)              !<daylength at each location
       real gleafmas(ilg,icc)      !<green or live leaf mass in \f$kg c/m^2\f$, for the 9 pfts
       real gleafmas_ns(ilg,icc)   !<non-structural green or live leaf mass in \f$kg c/m^2\f$, for the 9 pfts
       real gleafmas_s(ilg,icc)    !<structural green or live leaf mass in \f$kg c/m^2\f$, for the 9 pfts
@@ -226,6 +229,9 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
       real coldloss_s(ilg,icc)    !<structural leaf loss due to cold stress
       real coldstrs(ilg,icc)      !<cold stress term
       real coldlsrt(ilg,icc)      !<cold loss rate
+      real daylgtloss(ilg,icc)    !<leaf loss due to decline in daylight
+      real daylgtloss_ns(ilg,icc) !<non-structural leaf loss due to decline in daylight
+      real daylgtloss_s(ilg,icc)  !<structural leaf loss due to decline in daylight
       real flhrloss(ilg,icc)      !<fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
       real flhrloss_ns(ilg,icc)   !<non-structural fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
       real flhrloss_s(ilg,icc)    !<structural fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
@@ -278,6 +284,9 @@ subroutine phenolgy(gleafmas,    gleafmas_ns,    gleafmas_s,    bleafmas,    &
           coldloss(i,j)     =0.0
           coldloss_ns(i,j)  =0.0
           coldloss_s(i,j)   =0.0
+          daylgtloss(i,j)   =0.0
+          daylgtloss_ns(i,j)=0.0
+          daylgtloss_s(i,j) =0.0
           lfthrs(i,j)       =0.0
           re_alloc_sr2l(i,j)=0.0
           re_alloc_s2l(i,j) =0.0
@@ -562,6 +571,7 @@ do 270 i = il1, il2
 !>observation. For grasses, stemmass is equal to zero thus a different loop is used.
 
       do 291 j= 1, icc
+       pftkind = pftlist(j)
        do 292 i=il1, il2
         if (lfstatus(i,j).eq.1 .and. ailcg(i,j).lt.lfthrs(i,j) .and. &
      &      fcancmx(i,j).gt.0.0) then
@@ -573,7 +583,7 @@ do 270 i = il1, il2
      &      (radl(i).lt.0. .and. (iday.ge.172 .and. iday.lt.356))) then
 
          !---for dcd trees
-          if (j.eq.2 .or. j.eq.4 .or. j.eq.5) then
+          if (pftkind == 'NdlDcdTr' .or. pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr') then
            if (stemmass(i,j).gt.0.0 .and. rootmass(i,j).gt.0.0) then
                stemns2t= stemmass_ns(i,j)/stemmass(i,j)
                rootns2t= rootmass_ns(i,j)/rootmass(i,j)
@@ -602,7 +612,7 @@ do 270 i = il1, il2
             endif
            endif
           !---for grasses
-          elseif(j.eq.8 .or. j.eq.9) then
+        elseif(pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
            if (rootmass(i,j).gt.0.0) then
               rootns2t= rootmass_ns(i,j)/rootmass(i,j)
             if (rootns2t .ne. 1.0) then
@@ -1264,6 +1274,7 @@ do 410 i = il1, il2
 !!
       do 480 j = 1, icc
         n = sort(j)
+        pftkind = pftlist(j)
 
         do 490 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
@@ -1287,11 +1298,11 @@ do 410 i = il1, il2
 !!we use a lower value for lwrthrsh before summer solstice which includes leafout period in srping.
 !!This helps to get a more prominent shifting of the seasonal LAI at the leafout period.
 !
-      if (j.eq.4 & !.and. lfstatus(i,j).eq.1
+
+      if (pftkind == 'BdlDCoTr' & !.and. lfstatus(i,j).eq.1
           .and. ((iday.le.172 .and.radl(i).gt.0).or. &
           (radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !before summer solstice
-           !lwrtemp=lwrthrsh(n)-4.0 !used in NSC version
-           lwrtemp=lwrthrsh(n)-6.0  !for the N cycle version
+           lwrtemp=lwrthrsh(n)-4.0
       else
            lwrtemp=lwrthrsh(n)
       endif
@@ -1320,6 +1331,20 @@ do 410 i = il1, il2
           coldloss_ns(i,j)= gleafmas_ns(i,j)*( 1.0-exp(-coldlsrt(i,j)) )
           coldloss_s(i,j) = gleafmas_s(i,j)*( 1.0-exp(-coldlsrt(i,j)) )
          endif
+
+!>for NdlDcdTr & BdlDCoTr trees, we assume leaf loss when daylight drops
+!!below 9 C after summer solstice
+         if ( (pftkind == 'BdlDCoTr' .or. pftkind == 'NdlDcdTr ') .and. &
+           ((radl(i).gt.0. .and. iday.ge.172)                           &  !NH, after summer solstice
+           .or.(radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !SH, after summer solstice
+
+          daylgtloss(i,j) = 0.1*max(0.,(1-max(((dayl(i)-9.0)/(dayl_max(i)-9.0)),0.0))**1.0)
+          daylgtloss(i,j)    = gleafmas(i,j)   * daylgtloss(i,j)
+          daylgtloss_ns(i,j) = gleafmas_ns(i,j)* daylgtloss(i,j)
+          daylgtloss_s(i,j)  = gleafmas_s(i,j) * daylgtloss(i,j)
+
+         endif
+
 490     continue
 480   continue
 !>
@@ -1341,19 +1366,19 @@ do 410 i = il1, il2
         n = sort(j)
          do 630 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-           gleafmas(i,j)   = gleafmas(i,j)-nrmlloss(i,j)-drgtloss(i,j)-coldloss(i,j)
-           gleafmas_ns(i,j)= gleafmas_ns(i,j)-nrmlloss_ns(i,j)-drgtloss_ns(i,j)-coldloss_ns(i,j)
-           gleafmas_s(i,j) = gleafmas_s(i,j)-nrmlloss_s(i,j)-drgtloss_s(i,j)-coldloss_s(i,j)
+           gleafmas(i,j)   = gleafmas(i,j)-nrmlloss(i,j)-drgtloss(i,j)-coldloss(i,j)-daylgtloss(i,j)
+           gleafmas_ns(i,j)= gleafmas_ns(i,j)-nrmlloss_ns(i,j)-drgtloss_ns(i,j)-coldloss_ns(i,j)-daylgtloss_ns(i,j)
+           gleafmas_s(i,j) = gleafmas_s(i,j)-nrmlloss_s(i,j)-drgtloss_s(i,j)-coldloss_s(i,j)-daylgtloss_s(i,j)
 
           if(gleafmas(i,j).lt.0.0) then
-            bleafmas(i,j)   = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+gleafmas(i,j)
-            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+gleafmas(i,j)
+            bleafmas(i,j)   = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+daylgtloss(i,j)+gleafmas(i,j)
+            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+daylgtloss(i,j)+gleafmas(i,j)
             gleafmas(i,j)   = 0.0
             gleafmas_ns(i,j)= 0.0
             gleafmas_s(i,j) = 0.0
           else
-            bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)
-            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)
+            bleafmas(i,j) = bleafmas(i,j)+nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+daylgtloss(i,j)
+            gl2bl_grass_cflux(i,j)= nrmlloss(i,j)+drgtloss(i,j)+coldloss(i,j)+daylgtloss(i,j)
           endif
           nrmlloss(i,j)   = 0.0
           nrmlloss_ns(i,j)= 0.0
@@ -1364,6 +1389,9 @@ do 410 i = il1, il2
           coldloss(i,j)   = 0.0
           coldloss_ns(i,j)= 0.0
           coldloss_s(i,j) = 0.0
+          daylgtloss(i,j)   = 0.0
+          daylgtloss_ns(i,j)= 0.0
+          daylgtloss_s(i,j) = 0.0
 
 !>we assume life span of brown grass is 10% that of green grass
 !!but this is an adjustable parameter.
@@ -1417,9 +1445,9 @@ do 410 i = il1, il2
       do 650 j = 1, icc
         do 660 i = il1, il2
          if (fcancmx(i,j).gt.0.0) then
-          leaflitr(i,j)   = nrmlloss(i,j)   + drgtloss(i,j)   + coldloss(i,j)   + flhrloss(i,j)
-          leaflitr_ns(i,j)= nrmlloss_ns(i,j)+ drgtloss_ns(i,j)+ coldloss_ns(i,j)+ flhrloss_ns(i,j)
-          leaflitr_s(i,j) = nrmlloss_s(i,j) + drgtloss_s(i,j) + coldloss_s(i,j) + flhrloss_s(i,j)
+          leaflitr(i,j)   = nrmlloss(i,j)   + drgtloss(i,j)   + coldloss(i,j)   + flhrloss(i,j)    + daylgtloss(i,j)
+          leaflitr_ns(i,j)= nrmlloss_ns(i,j)+ drgtloss_ns(i,j)+ coldloss_ns(i,j)+ flhrloss_ns(i,j) + daylgtloss_ns(i,j)
+          leaflitr_s(i,j) = nrmlloss_s(i,j) + drgtloss_s(i,j) + coldloss_s(i,j) + flhrloss_s(i,j)  + daylgtloss_s(i,j)
          endif
 660     continue
 650   continue

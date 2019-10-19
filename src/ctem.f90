@@ -2015,7 +2015,8 @@ call phenolgy(gleafmas, gleafmas_ns, gleafmas_s, bleafmas,    &
      &        pheanveg, iday,        radj,       roottemp,    &
      &        rmatctem, stemmass,    stemmass_ns,stemmass_s,  &
      &        rootmass, rootmass_ns, rootmass_s, sort,        &
-     &        nol2pfts, fcancmx,     isand,                   &
+     &        nol2pfts, fcancmx,     isand,      dayl,        &
+     &        dayl_max,                                       &
      &        flhrloss, leaflitr,    lfstatus,   pandays,     &
      &        colddays, thicec,      lfthrs,     re_alloc_s2l,&
      &        re_alloc_r2l, re_alloc_sr2l, gl2bl_grass_cflux, &

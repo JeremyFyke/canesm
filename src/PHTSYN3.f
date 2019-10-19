@@ -789,13 +789,6 @@ C>
              VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
              VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
 
-!ALI'S TEST----------/
-!VCMAX0(I,M)= VMAX(SORT(M)) * (NGLEAFMAS0(I,M)/NGLEAFMAS0MAX(I,M))**2
-!ALI'S TEST----------\
-
-!             if(VCMAX0(I,M).gt.VMAX(SORT(M))) then
-!               write(*,*)'VMAX, VCMAX0= ',VMAX(SORT(M)),VCMAX0(I,M)
-!             endif
 
             !based on leaf C:N ratio
             !we have decided stop using this as it results in a wrong seasonal
@@ -834,7 +827,7 @@ C>
      &         .or.(radj(i).lt.0. .and. (iday.ge.356 !SH, after summer solstice
      &         .or. iday.le.172)))) then
 
-               vcmax0(i,m) = vcmax0(i,m) *(dayl(i)/dayl_max(i))**2
+               vcmax0(i,m) = vcmax0(i,m) !*(dayl(i)/dayl_max(i))**2
 
           else ! evergreens, crops, and grasses
                vcmax0(i,m) = vcmax0(i,m)

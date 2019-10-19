@@ -33,7 +33,7 @@ subroutine nallocate(il1,              il2,              fcancmx,          spinf
                      deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,           &
                      lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,        &
                      c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,        &
-                     ntchsveg,         ntchrveg,                                                              &
+                     ntchsveg,         ntchrveg,         dayl,             dayl_max,                          &
                      !--- input variables above this line                                                     !
                      ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,    &
                      nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,      nleafns2sveg,    &
@@ -66,6 +66,8 @@ integer,dimension(ilg,icc)  :: lfstatus  !<integer indicating leaf status or mod
 integer,dimension(icc)      :: sort      !<index for correspondence between 9 pfts and the 12 values in parameters vectors
 real                        :: deltat    !<CTEM timestep in days
 real,intent(in),dimension(ilg)         :: radj                 !<latitude in radians
+real,intent(in),dimension(ilg)         :: dayl_max             !<maximum daylength for at each location
+real,intent(in),dimension(ilg)         :: dayl                 !<daylength at each location
 real,intent(in),dimension(ilg,icc)     :: fcancmx              !<max. fractional coverage of ctem's 9 pfts
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_l         !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_s         !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
@@ -268,13 +270,11 @@ do 120 j= 1,icc
               endif
 
            endif !for pftkind
-
            temp = 0.0
 
          endif !for ndemand/C:Nmin proportions
 
      endif !fcancmx
-
 
 !--- 2) NO NITROGEN ALLOCATION TO LEAVES DURING LEAF FALL
      !

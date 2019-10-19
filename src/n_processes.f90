@@ -667,7 +667,8 @@ do 140 j = 1, iccp1
      nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,       &
      gleafmas, gleafmas_ns, re_alloc_sr2l, ailcg, lfthrs,radj, iday, c2nveg_l, &
      c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,     &
-     ntchrveg, ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, nstemmass_ns,  &
+     ntchrveg, dayl,dayl_max, ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, &
+     nstemmass_ns,                                                             &
      nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nleafns2sveg,          &
      nstemns2sveg, nrootns2sveg, nntchveg_l, nntchveg_s, nntchveg_r,           &
      nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, nresorpedveg_r,    &
@@ -678,7 +679,7 @@ do 140 j = 1, iccp1
 
      call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, deltat,tltrleaf,&
      tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, gleafmas,      &
-     bleafmas, stemmass, rootmass, c2nveg_l, iday, dayl, dayl_max, ngleafmas,  &
+     bleafmas, stemmass, rootmass, c2nveg_l, iday, ngleafmas,                  &
      ngleafmas_ns,ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, nstemmass_s,&
      nrootmass, nrootmass_ns, nrootmass_s, nlitrmass, gl2bl_grass_nflux,       &
      nlitrveg_l, nlitrveg_s, nlitrveg_r)
