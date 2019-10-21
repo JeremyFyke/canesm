@@ -20,7 +20,7 @@ restart_dates: 1989  # date from the restart file used to initialize the run
 
 pp_rdm_num_pert: from job number
 
-setup_flags: repo=git@gitlab.science.gc.ca:rlr001/CanESM5.git
+setup_flags: repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git
 
 canesm_cfg:
   months: 12
