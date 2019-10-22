@@ -98,12 +98,12 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
         try:
             files = job.run_command('ls', setup_env=False, run_directory=directory).stdout.strip().split('\n')
         except RemoteError:
-            time.sleep(60)
+            time.sleep(300)
             continue
         regex = re.compile(file.replace('{*}', '.*'))
         f = [string for string in files if re.match(regex, string)]
         if len(f) == 0:
-            time.sleep(60)
+            time.sleep(300)
         else:
             not_found = False
 
