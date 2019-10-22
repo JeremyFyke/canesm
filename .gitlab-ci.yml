@@ -1,0 +1,53 @@
+# image: continuumio/miniconda3:latest - not usable on shell runner
+
+stages:
+  - build
+  - gcmrun
+  - diag
+  - output
+  - cleanup
+
+before_script:
+  - git submodule sync --recursive
+  - git submodule update --init --recursive
+  - export PATH="/home/rlr001/miniconda/bin:$PATH"
+  - source activate /home/scrd108/.conda/envs/ensemble-cli
+
+after_script:
+  - source deactivate
+
+build:
+  stage: build
+  script:
+    - python -m pytest tests/test_build.py -s
+  only:
+    - ensemble-integration
+
+gcmrun:
+  stage: gcmrun
+  script:
+    - python -m pytest tests/test_gcmrun.py -s
+  only:
+    - ensemble-integration
+  allow_failure: true
+
+diag:
+  stage: diag
+  script:
+    - python -m pytest tests/test_diag.py -s
+  only:
+    - ensemble-integration
+  allow_failure: true
+
+output:
+  stage: output
+  script:
+    - python -m pytest tests/test_output.py -s
+  only:
+    - ensemble-integration
+
+cleanup:
+  stage: cleanup
+  script:
+    - python -m tests.cleanup
+  when: always
