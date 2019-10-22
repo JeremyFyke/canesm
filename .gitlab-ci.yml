@@ -21,14 +21,17 @@ build:
   script:
     - python -m pytest tests/test_build.py -s
   only:
-    - ensemble-integration
+    - develop_canesm
+    - triggers
 
 gcmrun:
   stage: gcmrun
   script:
     - python -m pytest tests/test_gcmrun.py -s
   only:
-    - ensemble-integration
+    - develop_canesm
+    - triggers
+
   allow_failure: true
 
 diag:
@@ -36,7 +39,8 @@ diag:
   script:
     - python -m pytest tests/test_diag.py -s
   only:
-    - ensemble-integration
+    - develop_canesm
+    - triggers
   allow_failure: true
 
 output:
@@ -44,10 +48,14 @@ output:
   script:
     - python -m pytest tests/test_output.py -s
   only:
-    - ensemble-integration
+    - develop_canesm
+    - triggers
 
 cleanup:
   stage: cleanup
   script:
     - python -m tests.cleanup
+  only:
+    - develop_canesm
+    - triggers
   when: always
