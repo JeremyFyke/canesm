@@ -10,7 +10,7 @@ canesm_cfg_file=canesm.cfg
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid merge-diag-decks canesm.cfg make_merged_diag_deck
+strict_check $flgs $runid merge-diag-decks canesm.cfg make_merged_diag_script
 [ $? -ne 0 ] && exit 1
 
 # list of input decks
