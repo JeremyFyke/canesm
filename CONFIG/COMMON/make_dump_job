@@ -212,7 +212,7 @@ esac
 
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=dumpjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_dumpjob_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
