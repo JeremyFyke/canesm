@@ -358,7 +358,6 @@ C     -------- NITROGEN CYCLE RELATED VARIABLES
       REAL GLEAFMAS(ILG,ICC)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
       LOGICAL Ncycle_on        !<True if simulation includes Nitrogen Cycle processes
       integer iday             !<day of year
-      REAL afrleaf_redu        !<coeff. for reducing vcmax0 after summer solstice
       REAL RADJ(ILG)           !<Latitude of grid cell (positive north of equator) [rad] \f$(\varphi)\f$
 
 C     -----------------------------------------------------------------
@@ -463,7 +462,6 @@ C     --------------------------------------------------------------
 C
 C     INITIALIZATION
 C
-      afrleaf_redu=0.0
 
       IF(LEAFOPT.EQ.1)THEN
 C       INITIALIZE REQUIRED ARRAYS TO ZERO FOR SINGLE LEAF MODEL
@@ -782,64 +780,61 @@ C>
 !>------------- Making Vcmax dependent on the leaf Nitrogen content ------------\\\
 
           IF (Ncycle_on) THEN
-            !based on absolute leaf N content
-             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
-             IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M)= 0.0
-             VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+8.52E-6 !similar to eq. (2) in Qian et al. (2019)
-             VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
-             VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
 
-
-            !based on leaf C:N ratio
-            !we have decided stop using this as it results in a wrong seasonal
-            !variation for the vcmax
-!            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
-!               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
-!     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
+!            !Based on absolute leaf N content
+!             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
+!             IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M) = 0.0
+!             IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0) THEN
+!               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+18.1E-6 !similar to Eq. (2) in Qian et al. (2019)
 !               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
 !               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
-!            ELSE
+!             ELSE
 !               VCMAX0(I,M)= VMAX(SORT(M))
-!            ENDIF
-          ELSE
+!             ENDIF
+
+
+            !Based on leaf C:N ratio
+            !we have decided to stop using this as it leads to a wrong seasonality
+            !for the vcmax
+            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
+               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
+     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
+               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
+               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
+            ELSE
+               VCMAX0(I,M)= VMAX(SORT(M))
+            ENDIF
+
+          ELSE !N cyle is off
+
             VCMAX0(I,M)= VMAX(SORT(M))
+            !Changing Vcmax seasonally
+            !Based on \cite Bauerle2012-c29  and \cite Alton2017-pd
+            !there is good evidence for the Vcmax varying throughout the season for deciduous tree
+            !species. We are adopting a parameterization based upon their paper with some differences.
+            !We don't apply it to evergreens like they suggest. Their paper had only one evergreen species
+            !and other papers (\cite Miyazawa2006-so) don't seem to back that up. Grasses and crops are also
+            !not affected by the dayl. \cite Alton2017-pd seems to indicate that all PFTs except
+            !BDL-EVG tropical should vary intra-annually (see their figure 8).
+            !
+            !if ((m .eq. 2 .or. m .eq. 4)) then
+            !    vcmax0(i,m) = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
+            !else ! evergreens, crops, and grasses
+            !    vcmax0(i,m) = vcmax0(i,m)
+            !end if
+
           ENDIF
 
-!>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///
-C>
-C>
-C>FIND Vmax,canopy, THAT IS Vmax SCALED BY LAI FOR THE SINGLE LEAF MODEL
-C>
-!>------------- Changing Vcmax seasonally -----------------------
-!!
-!!Based on \cite Bauerle2012-c29  and \cite Alton2017-pd
-!!there is good evidence for the Vcmax varying throughout the season for deciduous tree
-!!species. We are adopting a parameterization based upon their paper with some differences.
-!!We don't apply it to evergreens like they suggest. Their paper had only one evergreen species
-!!and other papers (\cite Miyazawa2006-so) don't seem to back that up. Grasses and crops are also
-!!not affected by the dayl. \cite Alton2017-pd seems to indicate that all PFTs except
-!!BDL-EVG tropical should vary intra-annually (see their figure 8).
-!!
-        IF (Ncycle_on) THEN
-
-          if ( (m .eq. 2 .or. m .eq. 4) .and.
-     &         ((radj(i).gt.0. .and. iday.ge.172)    !NH, after summer solstice
-     &         .or.(radj(i).lt.0. .and. (iday.ge.356 !SH, after summer solstice
-     &         .or. iday.le.172)))) then
-
-               vcmax0(i,m) = vcmax0(i,m) !*(dayl(i)/dayl_max(i))**2
-
-          else ! evergreens, crops, and grasses
-               vcmax0(i,m) = vcmax0(i,m)
-          endif
-
-       ELSE !N cycle is off
           if ((m .eq. 2 .or. m .eq. 4)) then
               vcmax0(i,m) = vcmax0(i,m) * (dayl(i)/dayl_max(i))**2
           else ! evergreens, crops, and grasses
               vcmax0(i,m) = vcmax0(i,m)
           end if
-       ENDIF
+
+!>------------- Making Vcmax dependent on the leaf Nitrogen content ------------///
+C>
+C>
+C>FIND Vmax,canopy, THAT IS Vmax SCALED BY LAI FOR THE SINGLE LEAF MODEL
 
        vmaxc(i,m)= vcmax0(i,m) * fpar(i,m)
 
@@ -850,8 +845,6 @@ C>
              VMAXC_SHA(I,M) = vcmax0(i,m) * FPAR_SHA(I,M)
           ENDIF
 C>
-!>------------- Changing Vcmax seasonally -----------------------///
-
 C>FIND Vm,unstressed (DUE TO WATER) BUT STRESSED DUE TO TEMPERATURE
 C>
           Q10 = 2.00
