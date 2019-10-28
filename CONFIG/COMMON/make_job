@@ -134,6 +134,11 @@ if [ $with_deldiag -eq 1 ] ; then
 else
   echo "Diagnostic  files (dc_*) will be left on disk."
 fi
+if [ $with_netcdf_conv -eq 1 ] ; then
+  echo "Time series files (sc_*) will be converted to netcdf format."
+else
+  echo "Time series files (sc_*) won't be converted to netcdf format."
+fi
 if [ $with_del_tser -eq 1 ] ; then
   echo "Time series files (sc_*) will be deleted from disk."
 else
