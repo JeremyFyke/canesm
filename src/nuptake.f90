@@ -8,7 +8,7 @@
 !!based on whole plant's carbon pools and minimum C:N ratios.
 !!Water content of the rooting zone (mm or kg/m2) and total water removed from soil layers above the rooting zone by
 !!transpiration (g/m2.day) is calculated in order to obtain NH4+ & NO3- concentrations in rooting zone water (g.N/g.water).
-!!Passive nitrogen uptake from each inorganic pool is formulated as
+!!Passive nitrogen uptake associated with inorganic pools is formulated as
 !!\f$nuptakeveg_p_nh4(i,j)= qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j)\f$
 !!\f$nuptakeveg_p_no3(i,j)= qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j)\f$
 !!where qfc_rz(i,j) indicates the total water removed from soil layers above the rooting zone, nconc_rzw_nh4(i,j) is
@@ -166,7 +166,7 @@ do 100 i = il1, il2
 100 continue
 
 !--- Nitrogen demand for individual PFTs based on current time step's NPP (which we call net change)
-! we realized that the NPP-based ndemand won't work during negative NPP
+! we realized that the NPP-based ndemand won't work during periods of negative NPP
 do 130 j= 1,icc
    pftkind = pftlist(j)
    do 140 i = il1, il2

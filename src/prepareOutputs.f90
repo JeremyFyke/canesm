@@ -5420,6 +5420,7 @@ contains
         real, pointer, dimension(:,:,:) :: rootmasss_yr
         real, pointer, dimension(:,:,:) :: npp_yr
         real, pointer, dimension(:,:,:) :: gpp_yr
+        real, pointer, dimension(:,:,:) :: vcmax0_yr
         real, pointer, dimension(:,:,:) :: leafns2s_yr
         real, pointer, dimension(:,:,:) :: stemns2s_yr
         real, pointer, dimension(:,:,:) :: rootns2s_yr
@@ -5539,6 +5540,7 @@ contains
         real, pointer, dimension(:,:) :: rootmasss_yr_t
         real, pointer, dimension(:,:) :: npp_yr_t
         real, pointer, dimension(:,:) :: gpp_yr_t
+        real, pointer, dimension(:,:) :: vcmax0_yr_t
         real, pointer, dimension(:,:) :: leafns2s_yr_t
         real, pointer, dimension(:,:) :: stemns2s_yr_t
         real, pointer, dimension(:,:) :: rootns2s_yr_t
@@ -5645,6 +5647,7 @@ contains
 
         logical, pointer, dimension(:,:,:) :: pftexistrow
         real, pointer, dimension(:,:,:) :: gppvegrow
+        real, pointer, dimension(:,:,:) :: vcmax0row
         real, pointer, dimension(:,:,:) :: leafns2srow
         real, pointer, dimension(:,:,:) :: stemns2srow
         real, pointer, dimension(:,:,:) :: rootns2srow
@@ -5842,6 +5845,7 @@ contains
         real, pointer, dimension(:) :: soilnmas_yr_g
         real, pointer, dimension(:) :: npp_yr_g
         real, pointer, dimension(:) :: gpp_yr_g
+        real, pointer, dimension(:) :: vcmax0_yr_g
         real, pointer, dimension(:) :: leafns2s_yr_g
         real, pointer, dimension(:) :: stemns2s_yr_g
         real, pointer, dimension(:) :: rootns2s_yr_g
@@ -5969,6 +5973,7 @@ contains
         rootmasss_yr        =>ctem_yr%rootmasss_yr
         npp_yr              =>ctem_yr%npp_yr
         gpp_yr              =>ctem_yr%gpp_yr
+        vcmax0_yr           =>ctem_yr%vcmax0_yr
         leafns2s_yr         =>ctem_yr%leafns2s_yr
         stemns2s_yr         =>ctem_yr%stemns2s_yr
         rootns2s_yr         =>ctem_yr%rootns2s_yr
@@ -6088,6 +6093,7 @@ contains
         rootmasss_yr_t      =>ctem_tile_yr%rootmasss_yr_t
         npp_yr_t            =>ctem_tile_yr%npp_yr_t
         gpp_yr_t            =>ctem_tile_yr%gpp_yr_t
+        vcmax0_yr_t         =>ctem_tile_yr%vcmax0_yr_t
         leafns2s_yr_t       =>ctem_tile_yr%leafns2s_yr_t
         stemns2s_yr_t       =>ctem_tile_yr%stemns2s_yr_t
         rootns2s_yr_t       =>ctem_tile_yr%rootns2s_yr_t
@@ -6193,6 +6199,7 @@ contains
 
         pftexistrow       => vrot%pftexist
         gppvegrow         => vrot%gppveg
+        vcmax0row         => vrot%vcmax0
         leafns2srow       => vrot%leafns2s
         stemns2srow       => vrot%stemns2s
         rootns2srow       => vrot%rootns2s
@@ -6390,6 +6397,7 @@ contains
         soilnmas_yr_g       =>ctem_grd_yr%soilnmas_yr_g
         npp_yr_g            =>ctem_grd_yr%npp_yr_g
         gpp_yr_g            =>ctem_grd_yr%gpp_yr_g
+        vcmax0_yr_g         =>ctem_grd_yr%vcmax0_yr_g
         leafns2s_yr_g       =>ctem_grd_yr%leafns2s_yr_g
         stemns2s_yr_g       =>ctem_grd_yr%stemns2s_yr_g
         rootns2s_yr_g       =>ctem_grd_yr%rootns2s_yr_g
@@ -6493,6 +6501,7 @@ contains
 
                 npp_yr(i,m,j)      = npp_yr(i,m,j)      + nppvegrow(i,m,j)
                 gpp_yr(i,m,j)      = gpp_yr(i,m,j)      + gppvegrow(i,m,j)
+                vcmax0_yr(i,m,j)   = vcmax0_yr(i,m,j)   + vcmax0row(i,m,j)
                 leafns2s_yr(i,m,j) = leafns2s_yr(i,m,j) + leafns2srow(i,m,j)
                 stemns2s_yr(i,m,j) = stemns2s_yr(i,m,j) + stemns2srow(i,m,j)
                 rootns2s_yr(i,m,j) = rootns2s_yr(i,m,j) + rootns2srow(i,m,j)
@@ -6805,6 +6814,7 @@ contains
                     totcmass_yr_t(i,m)  = totcmass_yr_t(i,m)  + totcmass_yr(i,m,j)*fcancmxrow(i,m,j)
                     npp_yr_t(i,m)       = npp_yr_t(i,m)+ npp_yr(i,m,j)*fcancmxrow(i,m,j)
                     gpp_yr_t(i,m)       = gpp_yr_t(i,m)+ gpp_yr(i,m,j)*fcancmxrow(i,m,j)
+                    vcmax0_yr_t(i,m)    = vcmax0_yr_t(i,m)+ vcmax0_yr(i,m,j)*fcancmxrow(i,m,j)
                     leafns2s_yr_t(i,m)  = leafns2s_yr_t(i,m)  + leafns2s_yr(i,m,j)*fcancmxrow(i,m,j)
                     stemns2s_yr_t(i,m)  = stemns2s_yr_t(i,m)  + stemns2s_yr(i,m,j)*fcancmxrow(i,m,j)
                     rootns2s_yr_t(i,m)  = rootns2s_yr_t(i,m)  + rootns2s_yr(i,m,j)*fcancmxrow(i,m,j)
@@ -6897,6 +6907,7 @@ contains
                 totcmass_yr_g(i)  = totcmass_yr_g(i)     + totcmass_yr_t(i,m)*FAREROT(i,m)
                 npp_yr_g(i)       = npp_yr_g(i)          + npp_yr_t(i,m)*FAREROT(i,m)
                 gpp_yr_g(i)       = gpp_yr_g(i)          + gpp_yr_t(i,m)*FAREROT(i,m)
+                vcmax0_yr_g(i)    = vcmax0_yr_g(i)       + vcmax0_yr_t(i,m)*FAREROT(i,m)
                 leafns2s_yr_g(i)  = leafns2s_yr_g(i)     + leafns2s_yr_t(i,m)*FAREROT(i,m)
                 stemns2s_yr_g(i)  = stemns2s_yr_g(i)     + stemns2s_yr_t(i,m)*FAREROT(i,m)
                 rootns2s_yr_g(i)  = rootns2s_yr_g(i)     + rootns2s_yr_t(i,m)*FAREROT(i,m)
@@ -7042,7 +7053,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_yr_g' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_yr_g' ,timeStamp,'wetlandFrac',[wetfdyn_yr_g(i)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_yr_g' ,timeStamp,'soilCH4cons',[ch4soills_yr_g(i)])
-
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr_g'    ,timeStamp,'vcmax0',[vcmax0_yr_g(i)])
             if (Ncycle_on) then
               call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr_g',timeStamp,'bnf',[bnf_yr_g(i)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_anthrop_yr_g',timeStamp,'bnf_anthrop',[bnf_anthrop_yr_g(i)])
@@ -7190,7 +7201,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[soilcres_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_yr',timeStamp,'fVegLitter',[litrfall_yr(i,m,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
-
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr'  ,timeStamp,'vcmax0',[vcmax0_yr(i,m,:)])
                     if (Ncycle_on) then
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr',timeStamp,'bnf',[bnf_yr(i,m,:)])
                       call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr',timeStamp,'nh4',[nh4_mass_yr(i,m,:)])
@@ -7287,6 +7298,7 @@ contains
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'totcmass_yr_t',timeStamp,'cLand',[totcmass_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_yr_t'     ,timeStamp,'npp',[npp_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_yr_t'     ,timeStamp,'gpp',[gpp_yr_t(i,:)])
+                    call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr_t'  ,timeStamp,'vcmax0',[vcmax0_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'leafns2s_yr_t',timeStamp,'leafns2s',[leafns2s_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'stemns2s_yr_t',timeStamp,'stemns2s',[stemns2s_yr_t(i,:)])
                     call writeOutput1D(lonLocalIndex,latLocalIndex,'rootns2s_yr_t',timeStamp,'rootns2s',[rootns2s_yr_t(i,:)])
