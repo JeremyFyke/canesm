@@ -201,7 +201,7 @@ real, dimension(:), allocatable :: c2n_lmin      !>min leaf C:N ratio for indivi
 real, dimension(:), allocatable :: c2n_smin      !>min stem C:N ratio for individual PFTs, following Wania et al. (2012)
 real, dimension(:), allocatable :: c2n_rmin      !>min root C:N ratio for individual PFTs, following Wania et al. (2012)
 real, dimension(:), allocatable :: alpha_vcmax   !>PFT-dependent coeff. to relate Vcmax to leaf N content
-
+real, dimension(:), allocatable :: beta_vcmax    !>PFT-dependent coeff. to relate Vcmax to leaf N content
 real, dimension(:), allocatable :: ngleafmasmax  !> L pool's max for each PFT estimated from model values during normal growth mode.
 real, dimension(:), allocatable :: nstemmassmax  !> S pool's max for each PFT estimated from model values during normal growth mode.
 real, dimension(:), allocatable :: nrootmassmax  !> R pool's max for each PFT estimated from model values during normal growth mode.
@@ -566,7 +566,8 @@ subroutine allocateParamsCTEM()
             c2n_lmin(kk),&
             c2n_smin(kk),&
             c2n_rmin(kk),&
-            alpha_vcmax(kk))
+            alpha_vcmax(kk),&
+            beta_vcmax(kk))
 
 end subroutine allocateParamsCTEM
 !!@}
@@ -784,7 +785,8 @@ subroutine readin_params
         c2n_lmin,&
         c2n_smin,&
         c2n_rmin,&
-        alpha_vcmax
+        alpha_vcmax,&
+        beta_vcmax
 
 
 

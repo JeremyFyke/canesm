@@ -1343,8 +1343,8 @@ do 410 i = il1, il2
            ((radl(i).gt.0. .and. iday.ge.172)                           &  !NH, after summer solstice
            .or.(radl(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then !SH, after summer solstice
 
-          !daylgtloss(i,j) = 0.1*max(0.,(1.-max(((dayl(i)-9.0)/(dayl_max(i)-9.0)),0.0))**1.0)
-          daylgtloss(i,j) = 0.15*max(0.,(1.-max(((dayl(i)-9.5)/(dayl_max(i)-9.5)),0.0))**1.0)
+          !daylgtloss(i,j) = 0.15*max(0.,(1.-max(((dayl(i)-9.0)/(dayl_max(i)-9.0)),0.0))**1.0)
+          daylgtloss(i,j) = 0.15*max(0.,(1.-max(((dayl(i)-8.0)/(dayl_max(i)-8.0)),0.0))**1.0)
           daylgtloss(i,j)    = gleafmas(i,j)   * daylgtloss(i,j)
           daylgtloss_ns(i,j) = gleafmas_ns(i,j)* daylgtloss(i,j)
           daylgtloss_s(i,j)  = gleafmas_s(i,j) * daylgtloss(i,j)

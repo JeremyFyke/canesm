@@ -27,6 +27,7 @@
 
 
 
+
 subroutine nuptake(il1,                   il2,                  spinfast,          sort,          nol2pfts,   &
                    fcancmx,               deltat,               zbotw,             delzw,         thliq,      &
                    rootdpth,              QFC,                  ntchlveg,          ntchsveg,      ntchrveg,   &
@@ -105,7 +106,7 @@ real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_no3  !<actual active 
 
 integer i,j,k, k1, k2, m
 character(8) :: pftkind
-real :: temp, temp_nh4, temp_no3, total_nuptake_p, total_nuptake_a_ptnl,diff
+real :: temp, temp_nh4, temp_no3, temp_mineral, total_nuptake_p, total_nuptake_a_ptnl,diff
 real,dimension(ilg,icc)   :: qfc_rz                 !<water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
 real,dimension(ilg,icc)   :: rootzw                 !<water content in rooting zone (\f$g/m2\f$)
 real,dimension(ilg,icc)   :: nconc_rzw_nh4          !<ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
@@ -126,6 +127,7 @@ real,dimension(ilg,icc)   :: ndemand_l_coeff        !<coeff. for leaf N demand
 temp    = 0.0
 temp_nh4= 0.0
 temp_no3= 0.0
+temp_mineral= 0.0
 diff    = 0.0
 total_nuptake_p= 0.0
 total_nuptake_a_ptnl= 0.0
@@ -371,17 +373,24 @@ do 250 j= 1,icc
 
 
       temp     = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
-      temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
-      temp_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
+      
+      !temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
+      !temp_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
+      !if (rootdpth(i,j).ne.0.0 .and. temp_nh4.ne.0.0) then
+      !    nuptakeveg_a_ptnl_nh4(i,j)= 0.5*(nh4_mass(i,j)/b_nh4)*temp/temp_nh4 !in (g N/m2 day)
+      !endif
+      !if (rootdpth(i,j).ne.0.0 .and. temp_no3.ne.0.0) then
+      !    nuptakeveg_a_ptnl_no3(i,j)= 0.5*(no3_mass(i,j)/b_no3)*temp/temp_no3 !in (g N/m2 day)
+      !endif
 
-      if (rootdpth(i,j).ne.0.0 .and. temp_nh4.ne.0.0) then
-          nuptakeveg_a_ptnl_nh4(i,j)= 0.5*(nh4_mass(i,j)/b_nh4)*temp/temp_nh4 !in (g N/m2 day)
+      temp_mineral= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4) + (no3_mass(i,j)/b_no3)
+      if (rootdpth(i,j).ne.0.0 .and. temp_mineral.ne.0.0) then
+          nuptakeveg_a_ptnl_nh4(i,j)= 0.5*(nh4_mass(i,j)/b_nh4)*temp/temp_mineral !in (g N/m2 day)
+          nuptakeveg_a_ptnl_no3(i,j)= 0.5*(no3_mass(i,j)/b_no3)*temp/temp_mineral !in (g N/m2 day)
       endif
-      if (rootdpth(i,j).ne.0.0 .and. temp_no3.ne.0.0) then
-          nuptakeveg_a_ptnl_no3(i,j)= 0.5*(no3_mass(i,j)/b_no3)*temp/temp_no3 !in (g N/m2 day)
-      endif
+
       temp=0.0
-
+      temp_mineral=0.0
 
       !--- grid avg. (g N/m2 day)
       nuptake_a_ptnl_nh4(i)  = nuptake_a_ptnl_nh4(i)  + nuptakeveg_a_ptnl_nh4(i,j)*fcancmx(i,j)
