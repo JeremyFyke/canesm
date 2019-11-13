@@ -312,9 +312,11 @@ cat >> $jobdefs << end_jobdefs
   hpcarc_user="$hpcarc_user"
 
   # This is a list of history files for the very 1st year.
+  canesm_load_histRS0_prefix="${canesm_load_histRS0_prefix}"
   canesm_load_histRS0_suffix_list="${canesm_load_histRS0_suffix_list}"
 
   # This is a list of restart files which will get loaded from tape to sitestore using hpcarchive.
+  canesm_load_histRS_prefix="${canesm_load_histRS_prefix}"
   canesm_load_histRS_suffix_list="${canesm_load_histRS_suffix_list}"
 
   # Archive short term switch
@@ -543,7 +545,7 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-!  if [ $agcm_diag_parallel -eq 1 ] ; then
+  if [ $agcm_diag_parallel -eq 1 ] ; then
     CREATEDIAG="$diag_basefile:${chunk_size}m"
   else
     CREATEDIAG="$diag_basefile:m"

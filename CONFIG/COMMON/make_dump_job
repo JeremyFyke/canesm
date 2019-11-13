@@ -236,12 +236,15 @@ cat >> $jobdefs << end_jobdefs
   hpcarchive_checksum=$hpcarchive_checksum
 
   # This is a list of history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  canesm_dump_hist_prefix="${canesm_dump_hist_prefix}"
   canesm_dump_hist_suffix_list="${canesm_dump_hist_suffix_list}"
 
   # This is a list of restart files before the very 1st year.
+  canesm_dump_histRS0_prefix="${canesm_dump_histRS0_prefix}"
   canesm_dump_histRS0_suffix_list="${canesm_dump_histRS0_suffix_list}"
 
   # This is a list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+  canesm_dump_histRS_prefix="${canesm_dump_histRS_prefix}"
   canesm_dump_histRS_suffix_list="${canesm_dump_histRS_suffix_list}"
 
   # This is a list of files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
