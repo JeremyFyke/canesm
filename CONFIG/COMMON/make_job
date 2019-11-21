@@ -96,6 +96,16 @@ cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_
 rm -f $jobdefs
 
 # print out some parameters affecting dumping and deletion of files
+echo ""
+if [ $with_dump_rs -eq 1 ] ; then
+  if [ "$shortermdir_hist" = "on" ] ; then
+    echo "Restart     files (mc_*) will be archived to short term."
+  else
+    echo "Restart     files (mc_*) will be archived to long term."
+  fi
+else
+  echo "Restart     files (mc_*) won't be archived."
+fi
 if [ $with_dump_hist -eq 1 ] ; then
   if [ "$shortermdir_hist" = "on" ] ; then
     echo "Model hist. files (mc_*) will be archived to short term."
