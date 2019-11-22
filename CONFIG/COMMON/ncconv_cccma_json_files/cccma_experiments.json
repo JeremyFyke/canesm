@@ -2,7 +2,7 @@
     "myhistoricalexp":{
         "activity_id":[
             "CMIP",
-            "CCCma-Dev"
+            "CCCma"
         ],
         "experiment":"the best historical experiment",
         "experiment_id": "myhistoricalexp",
