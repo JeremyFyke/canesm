@@ -224,7 +224,7 @@ esac
 
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=diagjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_dparjob_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
@@ -369,8 +369,8 @@ cat >> $jobdefs << end_jobdefs
   variant_label=$variant_label
   parent_runid=$parent_runid
   parent_branch_time=$parent_branch_time
-  start_time=$start_time
-  stop_time=$stop_time
+  run_start_time=$run_start_time
+  run_stop_time=$run_stop_time
   with_dump_nc=$with_dump_nc
   keep_nc_on_disk=$keep_nc_on_disk
   keep_vartab_pairs=$keep_vartab_pairs
@@ -554,7 +554,7 @@ fi
 
 # Parallel diagnostic job
 if [ $with_dpar -eq 1 ]; then
-  DIAGPAR="$NEMO_BGC_DIAG $CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
+  DIAGPAR="$CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
 else
   DIAGPAR=''
 fi
