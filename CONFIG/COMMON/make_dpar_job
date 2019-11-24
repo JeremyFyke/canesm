@@ -382,8 +382,8 @@ cat >> $jobdefs << end_jobdefs
   variant_label=$variant_label
   parent_runid=$parent_runid
   parent_branch_time=$parent_branch_time
-  start_time=$start_time
-  stop_time=$stop_time
+  run_start_time=$run_start_time
+  run_stop_time=$run_stop_time
   with_dump_nc=$with_dump_nc
   keep_nc_on_disk=$keep_nc_on_disk
   keep_vartab_pairs=$keep_vartab_pairs
