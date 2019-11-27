@@ -160,10 +160,7 @@ contains
     use applyAllometry,            only : allometry
     use tracerModule,              only : prepTracer, doTracerBalance, checkTracerBalance
     use methaneProcesses,          only : soil_ch4uptake, wetland_methane
-
-    ! COMBAK PERLAY
-    ! use soilCProcesses, only : turbation
-    ! COMBAK PERLAY
+    use soilCProcesses,            only : turbation
     use allocateCarbon,            only : allocate, updatePoolsAllocateRepro
 
     implicit none
@@ -262,16 +259,10 @@ contains
     real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus (mm)
     real, dimension(ilg,icc), intent(inout) :: stemmass     !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: rootmass     !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
-    ! real, dimension(ilg,iccp2,ignd), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    real, dimension(ilg,iccp2), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$ ! COMBAK PERLAY
-    ! COMBAK PERLAY
+    real, dimension(ilg,iccp2,ignd), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: gleafmas     !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: bleafmas     !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
-    ! real, dimension(ilg,iccp2,ignd), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    real, dimension(ilg,iccp2), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$ ! COMBAK PERLAY
-    ! COMBAK PERLAY
+    real, dimension(ilg,iccp2,ignd), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: ailcg        !< Green LAI for ctem's pfts \f$(m^2 leaf/m^2 ground)\f$
     real, dimension(ilg,ican), intent(inout) :: ailc        !< lumped lai for class' 4 pfts
     real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem !< fraction of roots for each of ctem's 9 pfts in each soil layer
@@ -566,16 +557,12 @@ contains
         pblfmass(i,j) = bleafmas(i,j)    !< brown leaf mass from last time step
         pstemass(i,j) = stemmass(i,j)    !< stem mass from last time step
         protmass(i,j) = rootmass(i,j)    !< root mass from last time step
-        ! COMBAK PERLAY
-        plitmass(i,j) = plitmass(i,j) + litrmass(i,j)    ! litter mass from last time step
-        psocmass(i,j) = psocmass(i,j) + soilcmas(i,j)    ! soil c mass from last time step
-        ! do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
-        !   plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)    ! litter mass from last time step
-        !   psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)    ! soil c mass from last time step
-        !   plitmasspl(i,j,k)= litrmass(i,j,k)
-        !   psocmasspl(i,j,k)= soilcmas(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
+          plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)    ! litter mass from last time step
+          psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)    ! soil c mass from last time step
+          !plitmasspl(i,j,k)= litrmass(i,j,k)
+          !psocmasspl(i,j,k)= soilcmas(i,j,k)
+        end do
       end do ! loop 140
     end do ! loop 130
     !
@@ -584,14 +571,10 @@ contains
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
       do j = iccp1,iccp2 ! do over the bare fraction and the LUC pool
-        ! COMBAK PERLAY
-        plitmass(i,j) = plitmass(i,j) + litrmass(i,j)  ! litter mass over bare fraction
-        psocmass(i,j) = psocmass(i,j) + soilcmas(i,j)  ! soil c mass over bare fraction
-        ! do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
-        !   plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)  ! litter mass over bare fraction
-        !   psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)  ! soil c mass over bare fraction
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
+          plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)  ! litter mass over bare fraction
+          psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)  ! soil c mass over bare fraction
+        end do
       end do
 
       pCmossmas(i)  = Cmossmas(i)
@@ -650,7 +633,7 @@ contains
     call heterotrophicRespiration(il1, il2, ilg, ipeatland, fcancmx, fc, & ! In
                                   litrmass, soilcmas, delzw, thpor, tbar, & ! In
                                   psisat, thliq, sort, bi, isand, thice, & ! In
-                                  fg, litrmsmoss, peatdep, wtable, zbotw, roottemp, & ! In
+                                  fg, litrmsmoss, peatdep, wtable, zbotw, & ! In
                                   useTracer, tracerLitrMass, tracerSoilCMass, tracerMossLitrMass, & ! In
                                   ltresveg, scresveg, litresmoss, socres_peat, & ! Out
                                   resoxic, resanoxic , & ! Out
@@ -812,13 +795,12 @@ contains
     !> Allow cryoturbation and bioturbation to move the soil C between
     !! layers. Since this is neither consuming nor adding C, this does not
     !! affect our C balance in balcar. There is also an internal C balance check.
-    ! COMBAK PERLAY
-    ! call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
-    !               litrmass, soilcmas)! In/Out
-    !
-    ! if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
-    !                             tracerLitrMass, tracerSoilCMass) ! In/Out
-    ! COMBAK PERLAY
+
+    call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
+                  litrmass, soilcmas)! In/Out
+    
+    if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
+                                tracerLitrMass, tracerSoilCMass) ! In/Out
 
     !> Prepare for the carbon balance check. Calculate total litter fall from each
     !! component (leaves, stem, and root) from all causes (normal turnover, drought

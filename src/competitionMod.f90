@@ -539,12 +539,8 @@ contains
     real, dimension(nilg,icc), intent(inout) :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: stemmass    !< stem mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: rootmass    !< root mass for each of the 9 ctem pfts, kg c/m2
-    ! COMBAK PERLAY
-    real, dimension(nilg,iccp2), intent(inout) :: litrmass  !< litter mass for each of the 9 ctem pfts + bare, kg c/m2
-    real, dimension(nilg,iccp2), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2
-    ! real, dimension(nilg,iccp2,ignd), intent(inout) :: litrmass  !< litter mass for each of the 9 ctem pfts + bare, kg c/m2 ! COMBAK PERLAY
-    ! real, dimension(nilg,iccp2,ignd), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2 ! COMBAK PERLAY
-    ! COMBAK PERLAY
+    real, dimension(nilg,iccp2,ignd), intent(inout) :: litrmass  !< litter mass for each of the 9 ctem pfts + bare, kg c/m2 
+    real, dimension(nilg,iccp2,ignd), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2 
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerStemMass(:,:)       !< Tracer mass in the stem for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -599,16 +595,10 @@ contains
     real, dimension(nilg,icc) :: pbiomasvg, biomasvg
     real, dimension(nilg,icc) :: putaside
     real, dimension(nilg,icc) :: nppvegar
-    ! COMBAK PERLAY
-    real, dimension(nilg,iccp1) :: pltrmass
-    real, dimension(nilg,iccp1) :: psocmass
-    real, dimension(nilg,iccp1) :: incrlitr, incrsolc
-    real, dimension(nilg) :: grsumlit, grsumsoc
-    ! real, dimension(nilg,iccp1,ignd) :: pltrmass
-    ! real, dimension(nilg,iccp1,ignd) :: psocmass
-    ! real, dimension(nilg,iccp1,ignd) :: incrlitr, incrsolc
-    ! real, dimension(nilg,ignd) :: grsumlit, grsumsoc
-    ! COMBAK PERLAY
+    real, dimension(nilg,iccp1,ignd) :: pltrmass
+    real, dimension(nilg,iccp1,ignd) :: psocmass
+    real, dimension(nilg,iccp1,ignd) :: incrlitr, incrsolc
+    real, dimension(nilg,ignd) :: grsumlit, grsumsoc
     real, dimension(nilg,iccp1) :: deadmass
     real, dimension(nilg,iccp1) :: pdeadmas
     real, dimension(nilg) :: barefrac
@@ -685,14 +675,10 @@ contains
         pblfmass(i,j) = bleafmas(i,j) ! changes so that we can make sure
         protmass(i,j) = rootmass(i,j) ! mass balance is preserved.
         pstmmass(i,j) = stemmass(i,j)
-        ! COMBAK PERLAY
-        pltrmass(i,j) = litrmass(i,j)
-        psocmass(i,j) = soilcmas(i,j)
-        ! do k = 1,ignd
-        !   pltrmass(i,j,k)=litrmass(i,j,k)
-        !   psocmass(i,j,k)=soilcmas(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd
+          pltrmass(i,j,k)=litrmass(i,j,k)
+          psocmass(i,j,k)=soilcmas(i,j,k)
+        end do
         pfcancmx(i,j) = fcancmx(i,j)
 
         colrate(i,j) = 0.0         ! colonization rate
@@ -711,14 +697,10 @@ contains
         barelitr(i,j) = 0.0    ! kg c of litter added to bare fraction
         baresolc(i,j) = 0.0    ! and same for soil c
         fraciord(i,j) = 0
-        ! COMBAK PERLAY
-        incrlitr(i,j) = 0.0
-        incrsolc(i,j) = 0.0
-        ! incrlitr(i,j,:)=0.0
-        ! incrsolc(i,j,:)=0.0
+        incrlitr(i,j,:)=0.0
+        incrsolc(i,j,:)=0.0
         tracerIncrLitr(i,j,:) = 0.0
         tracerIncrSolC(i,j,:) = 0.0
-        ! COMBAK PERLAY
         ownlitr(i,j) = 0.0
         ownsolc(i,j) = 0.0
       end do ! loop 160
@@ -754,22 +736,14 @@ contains
       vgbiomas(i) = 0.0
       gavgltms(i) = 0.0
       gavgscms(i) = 0.0
-      ! COMBAK PERLAY
-      pltrmass(i,iccp1) = litrmass(i,iccp1)
-      psocmass(i,iccp1) = soilcmas(i,iccp1)
-      grsumlit(i) = 0.0
-      grsumsoc(i) = 0.0
-      incrlitr(i,iccp1) = 0.0
-      incrsolc(i,iccp1) = 0.0
-      ! grsumlit(i,:)=0.0
-      ! grsumsoc(i,:)=0.0
-      ! incrlitr(i,iccp1,:)=0.0
-      ! incrsolc(i,iccp1,:)=0.0
-      ! do k = 1,ignd
-      !   pltrmass(i,iccp1,k)=litrmass(i,iccp1,k)
-      !   psocmass(i,iccp1,k)=soilcmas(i,iccp1,k)
-      ! end do
-      ! COMBAK PERLAY
+      grsumlit(i,:)=0.0
+      grsumsoc(i,:)=0.0
+      incrlitr(i,iccp1,:)=0.0
+      incrsolc(i,iccp1,:)=0.0
+      do k = 1,ignd
+        pltrmass(i,iccp1,k)=litrmass(i,iccp1,k)
+        psocmass(i,iccp1,k)=soilcmas(i,iccp1,k)
+      end do
       tracerGrSumLit(i,:) = 0.
       tracerGrSumSOC(i,:) = 0.
       tracerIncrLitr(i,iccp1,:) = 0.0
@@ -1109,36 +1083,24 @@ contains
               tracerRootMass(i,j) = tracerRootMass(i,j) * term
             end if
 
-            ! COMBAK PERLAY
-            litrmass(i,j) = litrmass(i,j) * term
-            soilcmas(i,j) = soilcmas(i,j) * term
-            incrlitr(i,j) = 0.
-            grsumlit(i) = grsumlit(i) + incrlitr(i,j)
             do k = 1,ignd
-              !  litrmass(i,j,k) = litrmass(i,j,k) * term
-              !  soilcmas(i,j,k) = soilcmas(i,j,k) * term
+               litrmass(i,j,k) = litrmass(i,j,k) * term
+               soilcmas(i,j,k) = soilcmas(i,j,k) * term
               if (useTracer > 0) then ! Now same operation for tracer
                 tracerLitrMass(i,j,k) = tracerLitrMass(i,j,k) * term
                 tracerSoilCMass(i,j,k) = tracerSoilCMass(i,j,k) * term
               end if
-              !  incrlitr(i,j,k) = 0.
-              !  grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,j,k)
+               incrlitr(i,j,k) = 0.
+               grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,j,k)
               if (useTracer > 0) then ! Now same operation for tracer
                 tracerIncrLitr(i,j,k) = 0.
                 tracerGrSumLit(i,k) = tracerGrSumLit(i,k) + tracerIncrLitr(i,j,k)
               end if
             end do
-            ! COMBAK PERLAY
             add2allo(i,j) = 0.
 
           else if (fraciord(i,j) == - 1) then ! Contract
 
-            ! COMBAK PERLAY
-            incrlitr(i,j) = abs(chngfrac(i,j)) * (gleafmas(i,j) &
-                            + bleafmas(i,j) + stemmass(i,j) + rootmass(i,j) + litrmass(i,j))
-            grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            incrsolc(i,j) = abs(chngfrac(i,j)) * soilcmas(i,j)
-            grsumsoc(i) = grsumsoc(i) + incrsolc(i,j)
             do k = 1,ignd
               ! All npp used for expansion becomes litter plus there is
               ! additional mortality of the standing biomass. the npp that
@@ -1149,20 +1111,20 @@ contains
               ! Put the incrlitr in the first layer (from the leaves and stems)
               ! but the roots and litr must be put in the proper soil layers. To do
               ! this we bring in the rmatctem for the root placement.
-              ! if (k == 1) then
-              !  incrlitr(i,j,k) = abs(chngfrac(i,j)) * (gleafmas(i,j) &
-              !                    + bleafmas(i,j) + stemmass(i,j) + rootmass(i,j) &
-              !                    * rmatctem(i,j,k) + litrmass(i,j,k))
-              ! else
-              !  incrlitr(i,j,k) = abs(chngfrac(i,j)) * (rootmass(i,j) * rmatctem(i,j,k) + litrmass(i,j,k))
-              ! end if
+              if (k == 1) then
+               incrlitr(i,j,k) = abs(chngfrac(i,j)) * (gleafmas(i,j) &
+                                 + bleafmas(i,j) + stemmass(i,j) + rootmass(i,j) &
+                                 * rmatctem(i,j,k) + litrmass(i,j,k))
+              else
+               incrlitr(i,j,k) = abs(chngfrac(i,j)) * (rootmass(i,j) * rmatctem(i,j,k) + litrmass(i,j,k))
+              end if
 
-              ! grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,j,k)
+              grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,j,k)
 
               ! Chop off soil C from the fraction that goes down and
               ! spread it uniformly over the soil c pool of entire grid cell
-              ! incrsolc(i,j,k) = abs(chngfrac(i,j)) * soilcmas(i,j,k)
-              ! grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,j,k)
+              incrsolc(i,j,k) = abs(chngfrac(i,j)) * soilcmas(i,j,k)
+              grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,j,k)
 
               if (useTracer > 0) then ! Now same operation for tracer
                 if (k == 1) then
@@ -1181,19 +1143,15 @@ contains
               end if
 
             end do
-            ! COMBAK PERLAY
+            
           else if (fraciord(i,j) == 0) then
 
-            ! COMBAK PERLAY
-            incrlitr(i,j) = 0.
-            grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            ! incrlitr(i,j,:) = 0.
-            ! grsumlit(i,:) = grsumlit(i,:) + incrlitr(i,j,:)
+            incrlitr(i,j,:) = 0.
+            grsumlit(i,:) = grsumlit(i,:) + incrlitr(i,j,:)
             if (useTracer > 0) then ! Now same operation for tracer
               tracerIncrLitr(i,j,:) = 0.
               tracerGrSumLit(i,:) = tracerGrSumLit(i,:) + tracerIncrLitr(i,j,:)
             end if
-            ! COMBAK PERLAY
           end if
         end do ! loop 661
       end if
@@ -1203,19 +1161,15 @@ contains
     !! from the decreased fraction and add it to grsumlit & grsumsoc
     !! for spreading over the whole grid cell. If bare fraction increases
     !! then spread its litter and soil c uniformly over the increased fraction.
-    ! COMBAK PERLAY
+
     do i = il1,il2 ! loop 680
       if (bareiord(i) == - 1) then ! decrease in bare area
-        incrlitr(i,iccp1) = (pbarefra(i) - barefrac(i)) * litrmass(i,iccp1)
-        grsumlit(i) = grsumlit(i) + incrlitr(i,iccp1)
-        incrsolc(i,iccp1) = (pbarefra(i) - barefrac(i)) * soilcmas(i,iccp1)
-        grsumsoc(i) = grsumsoc(i) + incrsolc(i,iccp1)
-        ! do k = 1,ignd
-        !  incrlitr(i,iccp1,k) = (pbarefra(i) - barefrac(i)) * litrmass(i,iccp1,k)
-        !  grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,iccp1,k)
-        !  incrsolc(i,iccp1,k) = (pbarefra(i) - barefrac(i)) * soilcmas(i,iccp1,k)
-        !  grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,iccp1,k)
-        ! end do
+        do k = 1,ignd
+         incrlitr(i,iccp1,k) = (pbarefra(i) - barefrac(i)) * litrmass(i,iccp1,k)
+         grsumlit(i,k) = grsumlit(i,k) + incrlitr(i,iccp1,k)
+         incrsolc(i,iccp1,k) = (pbarefra(i) - barefrac(i)) * soilcmas(i,iccp1,k)
+         grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,iccp1,k)
+        end do
 
         if (useTracer > 0) then ! Now same operation for tracer
           do k = 1,ignd
@@ -1229,11 +1183,9 @@ contains
 
       else if (bareiord(i) == 1) then ! increase in bare area
         term = pbarefra(i) / barefrac(i)
-        litrmass(i,iccp1) = litrmass(i,iccp1) * term
-        soilcmas(i,iccp1) = soilcmas(i,iccp1) * term
         do k = 1,ignd
-          !  litrmass(i,iccp1,k) = litrmass(i,iccp1,k) * term
-          !  soilcmas(i,iccp1,k) = soilcmas(i,iccp1,k) * term
+           litrmass(i,iccp1,k) = litrmass(i,iccp1,k) * term
+           soilcmas(i,iccp1,k) = soilcmas(i,iccp1,k) * term
           if (useTracer > 0) then ! Now same operation for tracer
             tracerLitrMass(i,iccp1,k) = tracerLitrMass(i,iccp1,k) * term
             tracerSoilCMass(i,iccp1,k) = tracerSoilCMass(i,iccp1,k) * term
@@ -1241,7 +1193,6 @@ contains
         end do
       end if
     end do ! loop 680
-    ! COMBAK PERLAY
 
     !> If a pft is not supposed to exist as indicated by pftexist and its
     !! fractional coverage is really small then get rid of the pft all
@@ -1253,30 +1204,23 @@ contains
           barefrac(i) = barefrac(i) + fcancmx(i,j)
           term = (barefrac(i) - fcancmx(i,j)) / barefrac(i)
 
-          ! COMBAK PERLAY
-          incrlitr(i,j) = incrlitr(i,j) + fcancmx(i,j) * (gleafmas(i,j) + bleafmas(i,j) &
-                          + stemmass(i,j) + rootmass(i,j) &
-                          + litrmass(i,j))
           do k = 1,ignd
             ! Put the incrlitr in the first layer (from the leaves and stems)
             ! but the roots and litr must be put in the proper soil layers. To do
             ! this we bring in the rmatctem for the root placement. JM Feb 2016
-            ! if (k == 1) then
-            !  incrlitr(i,j,k) = incrlitr(i,j,k) + fcancmx(i,j) * (gleafmas(i,j) + bleafmas(i,j) &
-            !                                    + stemmass(i,j) + rootmass(i,j) * rmatctem(i,j,k) &
-            !                                    + litrmass(i,j,k))
-            ! else
-            !  incrlitr(i,j,k) = incrlitr(i,j,k) + fcancmx(i,j) * (rootmass(i,j) * rmatctem(i,j,k) &
-            !                                    + litrmass(i,j,k))
-            ! end if
+            if (k == 1) then
+             incrlitr(i,j,k) = incrlitr(i,j,k) + fcancmx(i,j) * (gleafmas(i,j) + bleafmas(i,j) &
+                                               + stemmass(i,j) + rootmass(i,j) * rmatctem(i,j,k) &
+                                               + litrmass(i,j,k))
+            else
+             incrlitr(i,j,k) = incrlitr(i,j,k) + fcancmx(i,j) * (rootmass(i,j) * rmatctem(i,j,k) &
+                                               + litrmass(i,j,k))
+            end if
 
-            grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            ! grsumlit(i,k) = grsumlit(i,k)+ incrlitr(i,j,k)
+            grsumlit(i,k) = grsumlit(i,k)+ incrlitr(i,j,k)
 
-            incrsolc(i,j) = incrsolc(i,j) + fcancmx(i,j) * soilcmas(i,j)
-            grsumsoc(i) = grsumsoc(i) + incrsolc(i,j)
-            ! incrsolc(i,j,k) = incrsolc(i,j,k) + fcancmx(i,j) * soilcmas(i,j,k)
-            ! grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,j,k)
+            incrsolc(i,j,k) = incrsolc(i,j,k) + fcancmx(i,j) * soilcmas(i,j,k)
+            grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,j,k)
 
             if (useTracer > 0) then ! Now same operation for tracer
               if (k == 1) then
@@ -1297,17 +1241,14 @@ contains
 
             !> Adjust litter and soil c mass densities for increase in
             !! barefrac over the bare fraction.
-            litrmass(i,iccp1) = litrmass(i,iccp1) * term
-            soilcmas(i,iccp1) = soilcmas(i,iccp1) * term
-            ! litrmass(i,iccp1,k) = litrmass(i,iccp1,k) * term
-            ! soilcmas(i,iccp1,k) = soilcmas(i,iccp1,k) * term
+            litrmass(i,iccp1,k) = litrmass(i,iccp1,k) * term
+            soilcmas(i,iccp1,k) = soilcmas(i,iccp1,k) * term
 
             if (useTracer > 0) then ! Now same operation for tracer
               tracerLitrMass(i,iccp1,k) = tracerLitrMass(i,iccp1,k) * term
               tracerSoilCMass(i,iccp1,k) = tracerSoilCMass(i,iccp1,k) * term
             end if
           end do
-          ! COMBAK PERLAY
           fcancmx(i,j) = 0.0 ! FLAG could this cause problems since it is 0 and not seed? JM May 27
 
         end if
@@ -1318,27 +1259,19 @@ contains
     do j = 1,icc ! loop 700
       do i = il1,il2 ! loop 701
         if (fcancmx(i,j) > zero) then
-          ! COMBAK PERLAY
-          litrmass(i,j) = litrmass(i,j) + grsumlit(i)
-          soilcmas(i,j) = soilcmas(i,j) + grsumsoc(i)
-          ! litrmass(i,j,:) = litrmass(i,j,:) + grsumlit(i,:)
-          ! soilcmas(i,j,:) = soilcmas(i,j,:) + grsumsoc(i,:)
+          litrmass(i,j,:) = litrmass(i,j,:) + grsumlit(i,:)
+          soilcmas(i,j,:) = soilcmas(i,j,:) + grsumsoc(i,:)
           if (useTracer > 0) then ! Now same operation for tracer
             tracerLitrMass(i,j,:) = tracerLitrMass(i,j,:) + tracerGrSumLit(i,:)
             tracerSoilCMass(i,j,:) = tracerSoilCMass(i,j,:) + tracerGrSumSOC(i,:)
           end if
-          ! COMBAK PERLAY
         else
           gleafmas(i,j) = 0.0
           bleafmas(i,j) = 0.0
           stemmass(i,j) = 0.0
           rootmass(i,j) = 0.0  ! FLAG, should I set rmatctem to zero here too? JM Feb 2016.
-          ! COMBAK PERLAY
-          litrmass(i,j) = 0.0
-          soilcmas(i,j) = 0.0
-          ! litrmass(i,j,:)=0.0
-          ! soilcmas(i,j,:)=0.0
-          ! COMBAK PERLAY
+          litrmass(i,j,:)=0.0
+          soilcmas(i,j,:)=0.0
           if (useTracer > 0) then ! Now same operation for tracer
             tracerGLeafMass(i,j) = 0.0
             tracerBLeafMass(i,j) = 0.0
@@ -1353,17 +1286,11 @@ contains
 
     do i = il1,il2 ! loop 720
       if (barefrac(i) > zero) then
-        ! COMBAK PERLAY
-        litrmass(i,iccp1) = litrmass(i,iccp1) + grsumlit(i)
-        soilcmas(i,iccp1) = soilcmas(i,iccp1) + grsumsoc(i)
-        ! litrmass(i,iccp1,:) = litrmass(i,iccp1,:) + grsumlit(i,:)
-        ! soilcmas(i,iccp1,:) = soilcmas(i,iccp1,:) + grsumsoc(i,:)
+        litrmass(i,iccp1,:) = litrmass(i,iccp1,:) + grsumlit(i,:)
+        soilcmas(i,iccp1,:) = soilcmas(i,iccp1,:) + grsumsoc(i,:)
       else
-        litrmass(i,iccp1) = 0.0
-        soilcmas(i,iccp1) = 0.0
-        ! litrmass(i,iccp1,:) = 0.0
-        ! soilcmas(i,iccp1,:) = 0.0
-        ! COMBAK PERLAY
+        litrmass(i,iccp1,:) = 0.0
+        soilcmas(i,iccp1,:) = 0.0
       end if
       if (useTracer > 0) then ! Now same operation for tracer
         if (barefrac(i) > zero) then
@@ -1396,26 +1323,18 @@ contains
       do i = il1,il2 ! loop 801
         vgbiomas(i) = vgbiomas(i) + fcancmx(i,j) * (gleafmas(i,j) + bleafmas(i,j) &
                       + stemmass(i,j) + rootmass(i,j))
-        ! COMBAK PERLAY
-        gavgltms(i) = gavgltms(i) + fcancmx(i,j) * litrmass(i,j)
-        gavgscms(i) = gavgscms(i) + fcancmx(i,j) * soilcmas(i,j)
-        ! do k = 1,ignd
-        !   gavgltms(i) = gavgltms(i) + fcancmx(i,j) * litrmass(i,j,k)
-        !   gavgscms(i) = gavgscms(i) + fcancmx(i,j) * soilcmas(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd
+          gavgltms(i) = gavgltms(i) + fcancmx(i,j) * litrmass(i,j,k)
+          gavgscms(i) = gavgscms(i) + fcancmx(i,j) * soilcmas(i,j,k)
+        end do
       end do ! loop 801
     end do ! loop 800
 
     do i = il1,il2 ! loop 810
-      ! COMBAK PERLAY
-      gavgltms(i) = gavgltms(i) + barefrac(i) * litrmass(i,iccp1)
-      gavgscms(i) = gavgscms(i) + barefrac(i) * soilcmas(i,iccp1)
-      ! do k = 1,ignd
-      !   gavgltms(i) = gavgltms(i) + barefrac(i) * litrmass(i,iccp1,k)
-      !   gavgscms(i) = gavgscms(i) + barefrac(i) * soilcmas(i,iccp1,k)
-      ! end do
-      ! COMBAK PERLAY
+      do k = 1,ignd
+        gavgltms(i) = gavgltms(i) + barefrac(i) * litrmass(i,iccp1,k)
+        gavgscms(i) = gavgscms(i) + barefrac(i) * soilcmas(i,iccp1,k)
+      end do
     end do ! loop 810
     !>
     !> and finally we check the C balance. We were supposed to use a
@@ -1437,24 +1356,15 @@ contains
           putaside(i,j) = add2allo(i,j) * fcancmx(i,j)
           gavgputa(i) = gavgputa(i) + putaside(i,j)
 
-          ! COMBAK PERLAY
-          ! litter added to bare
-          barelitr(i,j) = barelitr(i,j) + grsumlit(i) * fcancmx(i,j)
-          ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j)
-
-          ! soil c added to bare
-          baresolc(i,j) = baresolc(i,j) + grsumsoc(i) * fcancmx(i,j)
-          ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j)
-          ! do k = 1,ignd
-          !   ! litter added to bare
-          !   barelitr(i,j) = barelitr(i,j) + grsumlit(i,k) * fcancmx(i,j)
-          !   ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j,k)
-          !
-          !   ! soil c added to bare
-          !   baresolc(i,j) = baresolc(i,j) + grsumsoc(i,k) * fcancmx(i,j)
-          !   ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j,k)
-          ! end do
-          ! COMBAK PERLAY
+          do k = 1,ignd
+            ! litter added to bare
+            barelitr(i,j) = barelitr(i,j) + grsumlit(i,k) * fcancmx(i,j)
+            ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j,k)
+          
+            ! soil c added to bare
+            baresolc(i,j) = baresolc(i,j) + grsumsoc(i,k) * fcancmx(i,j)
+            ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j,k)
+          end do
 
           add2dead(i,j) = add2dead(i,j) + barelitr(i,j) + baresolc(i,j)
 
@@ -1465,14 +1375,10 @@ contains
 
           gavgnpp(i) = gavgnpp(i) + nppvegar(i,j)
 
-          ! COMBAK PERLAY
-          deadmass(i,j) = deadmass(i,j) + fcancmx(i,j) * (litrmass(i,j) + soilcmas(i,j))
-          pdeadmas(i,j) = pdeadmas(i,j) + pfcancmx(i,j) * (pltrmass(i,j) + psocmass(i,j))
-          ! do k = 1,ignd
-          !   deadmass(i,j) = deadmass(i,j) + fcancmx(i,j) * (litrmass(i,j,k) + soilcmas(i,j,k))
-          !   pdeadmas(i,j) = pdeadmas(i,j) + pfcancmx(i,j) * (pltrmass(i,j,k) + psocmass(i,j,k))
-          ! end do
-          ! COMBAK PERLAY
+          do k = 1,ignd
+            deadmass(i,j) = deadmass(i,j) + fcancmx(i,j) * (litrmass(i,j,k) + soilcmas(i,j,k))
+            pdeadmas(i,j) = pdeadmas(i,j) + pfcancmx(i,j) * (pltrmass(i,j,k) + psocmass(i,j,k))
+          end do
 
           !! total mass before competition
           befrmass = pbiomasvg(i,j) + nppvegar(i,j) + pdeadmas(i,j)
@@ -1520,24 +1426,16 @@ contains
 
     j = iccp1
     do i = il1,il2 ! loop 851
-      ! COMBAK PERLAY
-      deadmass(i,j) = deadmass(i,j) + barefrac(i) * (litrmass(i,j) + soilcmas(i,j))
-      pdeadmas(i,j) = pdeadmas(i,j) + pbarefra(i) * (pltrmass(i,j) + psocmass(i,j))
+      do k = 1,ignd
+        deadmass(i,j) = deadmass(i,j) + barefrac(i) * (litrmass(i,j,k) + soilcmas(i,j,k))
+        pdeadmas(i,j) = pdeadmas(i,j) + pbarefra(i) * (pltrmass(i,j,k) + psocmass(i,j,k))
+      
+        add2dead(i,j) = add2dead(i,j) + (grsumlit(i,k) + grsumsoc(i,k)) * barefrac(i)
+      
+        ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j,k)
+        ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j,k)
+      end do
 
-      add2dead(i,j) = add2dead(i,j) + (grsumlit(i) + grsumsoc(i)) * barefrac(i)
-
-      ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j)
-      ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j)
-      ! do k = 1,ignd
-      !   deadmass(i,j) = deadmass(i,j) + barefrac(i) * (litrmass(i,j,k) + soilcmas(i,j,k))
-      !   pdeadmas(i,j) = pdeadmas(i,j) + pbarefra(i) * (pltrmass(i,j,k) + psocmass(i,j,k))
-      !
-      !   add2dead(i,j) = add2dead(i,j) + (grsumlit(i,k) + grsumsoc(i,k)) * barefrac(i)
-      !
-      !   ownlitr(i,j) = ownlitr(i,j) + incrlitr(i,j,k)
-      !   ownsolc(i,j) = ownsolc(i,j) + incrsolc(i,j,k)
-      ! end do
-      ! COMBAK PERLAY
       befrmass = pdeadmas(i,j) + add2dead(i,j)
       aftrmass = deadmass(i,j) + ownlitr(i,j) + ownsolc(i,j)
 

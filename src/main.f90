@@ -876,18 +876,11 @@ contains
     real, pointer, dimension(:,:,:) :: stmhrlosrow
     real, pointer, dimension(:,:,:,:) :: rmatcrow
     real, pointer, dimension(:,:,:,:) :: rmatctemrow
-    ! COMBAK PERLAY
-    real, pointer, dimension(:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:) :: soilcmasrow
-    real, pointer, dimension(:,:,:) :: litresvegrow
-    real, pointer, dimension(:,:,:) :: soilcresvegrow
-    real, pointer, dimension(:,:,:) :: humiftrsvegrow
-    ! real, pointer, dimension(:,:,:,:) :: litrmassrow
-    ! real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    ! real, pointer, dimension(:,:,:,:) :: litresvegrow
-    ! real, pointer, dimension(:,:,:,:) :: soilcresvegrow
-    ! real, pointer, dimension(:,:,:,:) :: humiftrsvegrow
-    ! COMBAK PERLAY
+    real, pointer, dimension(:,:,:,:) :: litrmassrow
+    real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    real, pointer, dimension(:,:,:,:) :: litresvegrow
+    real, pointer, dimension(:,:,:,:) :: soilcresvegrow
+    real, pointer, dimension(:,:,:,:) :: humiftrsvegrow
     real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
 
     real, pointer, dimension(:,:,:) :: emit_co2row
@@ -1045,18 +1038,11 @@ contains
     real, pointer, dimension(:,:) :: stmhrlosgat
     real, pointer, dimension(:,:,:) :: rmatcgat
     real, pointer, dimension(:,:,:) :: rmatctemgat
-    ! COMBAK PERLAY
-    real, pointer, dimension(:,:) :: litrmassgat
-    real, pointer, dimension(:,:) :: soilcmasgat
-    real, pointer, dimension(:,:) :: litresveggat
-    real, pointer, dimension(:,:) :: soilcresveggat
-    real, pointer, dimension(:,:) :: humiftrsveggat
-    ! real, pointer, dimension(:,:,:) :: litrmassgat
-    ! real, pointer, dimension(:,:,:) :: soilcmasgat
-    ! real, pointer, dimension(:,:,:) :: litresveggat
-    ! real, pointer, dimension(:,:,:) :: soilcresveggat
-    ! real, pointer, dimension(:,:,:) :: humiftrsveggat
-    ! COMBAK PERLAY
+    real, pointer, dimension(:,:,:) :: litrmassgat
+    real, pointer, dimension(:,:,:) :: soilcmasgat
+    real, pointer, dimension(:,:,:) :: litresveggat
+    real, pointer, dimension(:,:,:) :: soilcresveggat
+    real, pointer, dimension(:,:,:) :: humiftrsveggat
     real, pointer, dimension(:,:) :: vgbiomas_veggat
 
     real, pointer, dimension(:,:) :: emit_co2gat

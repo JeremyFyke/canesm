@@ -444,8 +444,8 @@ contains
     real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
     real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
     real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    real, pointer, dimension(:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:) :: soilcmasrow
+    real, pointer, dimension(:,:,:,:) :: litrmassrow
+    real, pointer, dimension(:,:,:,:) :: soilcmasrow
     integer, pointer, dimension(:,:,:) :: lfstatusrow
     integer, pointer, dimension(:,:,:) :: pandaysrow
     real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$

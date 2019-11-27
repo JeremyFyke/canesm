@@ -80,10 +80,8 @@ contains
     real, pointer :: bleafmas(:,:)     !< Brown leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$
     real, pointer :: stemmass(:,:)     !< Stem mass for each of the CTEM PFTs, \f$kg c/m^2\f$
     real, pointer :: rootmass(:,:)     !< Root mass for each of the CTEM PFTs, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
-    ! real,pointer :: litrmass(:,:,:)   !< Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
-    ! real,pointer :: soilcmas(:,:,:)   !< Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
+    real,pointer :: litrmass(:,:,:)   !< Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
+    real,pointer :: soilcmas(:,:,:)   !< Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
     real, pointer :: Cmossmas(:)       !< C in moss biomass, \f$kg C/m^2\f$
     real, pointer :: litrmsmoss(:)     !< moss litter mass, \f$kg C/m^2\f$
     integer, pointer :: ipeatland(:) !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
@@ -104,9 +102,8 @@ contains
     bleafmas          => vgat%bleafmas
     stemmass          => vgat%stemmass
     rootmass          => vgat%rootmass
-    ! COMBAK PERLAY
-    ! litrmass          => vgat%litrmass
-    ! soilcmas          => vgat%soilcmas
+    litrmass          => vgat%litrmass
+    soilcmas          => vgat%soilcmas
     Cmossmas          => vgat%Cmossmas
     litrmsmoss        => vgat%litrmsmoss
     ipeatland        => vgat%ipeatland
@@ -134,10 +131,8 @@ contains
           if (bleafmas(i,j) < zero) tracerBLeafMass(i,j) = 0.
           if (gleafmas(i,j) < zero) tracerGLeafMass(i,j) = 0.
         end if
-        ! COMBAK PERLAY
-        ! if (sum(litrmass(i,j,:)) < zero) tracerLitrMass(i,j,:) = 0.
-        ! if (sum(soilcmas(i,j,:)) < zero) tracerSoilCMass(i,j,:) = 0.
-        ! COMBAK PERLAY
+        if (sum(litrmass(i,j,:)) < zero) tracerLitrMass(i,j,:) = 0.
+        if (sum(soilcmas(i,j,:)) < zero) tracerSoilCMass(i,j,:) = 0.
       end do ! j
 
       if (ipeatland(i) > 0) print * ,'Tracer not set up yet for peatlands.'
@@ -339,9 +334,8 @@ contains
     real, pointer :: bleafmas(:,:)     !< Brown leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$
     real, pointer :: stemmass(:,:)     !< Stem mass for each of the CTEM PFTs, \f$kg c/m^2\f$
     real, pointer :: rootmass(:,:)     !< Root mass for each of the CTEM PFTs, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
-    ! real, pointer :: litrmass(:,:,:)   !< Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
-    ! real, pointer :: soilcmas(:,:,:)   !< Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
+    real, pointer :: litrmass(:,:,:)   !< Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
+    real, pointer :: soilcmas(:,:,:)   !< Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
     integer, pointer :: useTracer !< useTracer = 0, the tracer code is not used.
     ! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
     !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
@@ -362,9 +356,8 @@ contains
     bleafmas          => vgat%bleafmas
     stemmass          => vgat%stemmass
     rootmass          => vgat%rootmass
-    ! COMBAK PERLAY
-    ! litrmass          => vgat%litrmass
-    ! soilcmas          => vgat%soilcmas
+    litrmass          => vgat%litrmass
+    soilcmas          => vgat%soilcmas
     useTracer         => c_switch%useTracer
 
     ! ---------
@@ -414,23 +407,22 @@ contains
           end if
         end if
 
-        ! COMBAK PERLAY
-        ! do k = 1,ignd
-        !   ! green leaf mass
-        !   if (abs(tracerLitrMass(i,j,k) - litrmass(i,j,k)) > tolrance) then
-        !     print*,'checkTracerBalance: Tracer balance fail for litter mass'
-        !     print*,i,'PFT',j,'layer',k,'tracerLitrMass',tracerLitrMass(i,j,k), &
-        !               'litrmass',litrmass(i,j,k)
-        !     call errorHandler('checkTracerBalance',-1)
-        !   end if
-        !   ! green leaf mass
-        !   if (abs(tracerSoilCMass(i,j,k) - soilcmas(i,j,k)) > tolrance) then
-        !     print*,'checkTracerBalance: Tracer balance fail for soil C mass'
-        !     print*,i,'PFT',j,'layer',k,'tracerSoilCMass',tracerSoilCMass(i,j,k), &
-        !               'soilcmas',soilcmas(i,j,k)
-        !     call errorHandler('checkTracerBalance',-1)
-        !   end if
-        ! end do
+        do k = 1,ignd
+          ! litter mass
+          if (abs(tracerLitrMass(i,j,k) - litrmass(i,j,k)) > tolrance) then
+            print*,'checkTracerBalance: Tracer balance fail for litter mass'
+            print*,i,'PFT',j,'layer',k,'tracerLitrMass',tracerLitrMass(i,j,k), &
+                      'litrmass',litrmass(i,j,k)
+            call errorHandler('checkTracerBalance',-1)
+          end if
+          ! soil C mass
+          if (abs(tracerSoilCMass(i,j,k) - soilcmas(i,j,k)) > tolrance) then
+            print*,'checkTracerBalance: Tracer balance fail for soil C mass'
+            print*,i,'PFT',j,'layer',k,'tracerSoilCMass',tracerSoilCMass(i,j,k), &
+                      'soilcmas',soilcmas(i,j,k)
+            call errorHandler('checkTracerBalance',-1)
+          end if
+        end do
       end do
     end do
 

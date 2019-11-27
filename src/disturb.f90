@@ -114,12 +114,7 @@ contains
     real, intent(inout) :: rootmass(ilg,icc)  !< root mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
     real, intent(inout) :: gleafmas(ilg,icc)  !< green leaf mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
     real, intent(inout) :: bleafmas(ilg,icc)  !< brown leaf mass
-
-    ! COMBAK PERLAY
-    real, intent(inout) :: litrmass(ilg,iccp2)!< litter mass for each of the CTEM pfts
-    ! real, intent(inout) :: litrmass(:,:,:)!< litter mass for each of the CTEM pfts
-    ! COMBAK PERLAY
-
+    real, intent(inout) :: litrmass(:,:,:)!< litter mass for each of the CTEM pfts
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerStemMass(:,:)       !< Tracer mass in the stem for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -311,12 +306,8 @@ contains
           !> were left, its unlikely these roots could catch fire.
           !> Here we ignore the LUC litrmass on iccp2 and the litter on the bare ground
           !> (iccp1). We only consider the litrmass on layer 1 as the rest are buried.
-          ! COMBAK PERLAY
           biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
-                         + litrmass(i,j)
-          ! biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
-          !              + litrmass(i,j,1)
-          ! COMBAK PERLAY
+                       + litrmass(i,j,1)
 
           !> Find average biomass over the vegetated fraction
           avgbmass(i) = avgbmass(i) + biomass(i,j) * fcancmx(i,j)
@@ -402,10 +393,7 @@ contains
         !> duff fraction for each PFT, Vivek
         !> We only consider the first layer litter
         if (biomass(i,j) > 0. .and. fsnow(i) == 0.) then
-          ! COMBAK PERLAY
-          duff_frac_veg(i,j) = (bleafmas(i,j) + litrmass(i,j)) / biomass(i,j)
-          ! duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
-          ! COMBAK PERLAY
+          duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
         end if
 
         !> \f$drgtstrs(i,j)\f$ is \f$\phi_{root}\f$ in Melton and Arora GMDD (2015) paper
@@ -614,10 +602,7 @@ contains
           rtcaemls(i,j) = frco2rt(n)  * rootmass(i,j) * fractionPFTburned
 
           ! The burned litter comes from the first layer
-          ! COMBAK PERLAY
-          ltrcemls(i,j) = frltrbrn(n) * litrmass(i,j) * fractionPFTburned
-          ! ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
-          ! COMBAK PERLAY
+          ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
 
           !> Update the pools:
           gleafmas(i,j) = gleafmas(i,j) - glfltrdt(i,j) - glcaemls(i,j)
@@ -627,17 +612,12 @@ contains
 
           ! The burned litter is placed on the top litter layer except for the root litter which
           ! goes into litter layers according to the root distribution.
-          ! COMBAK PERLAY
-          litrmass(i,j) = litrmass(i,j) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                          + rootltdt(i,j) - ltrcemls(i,j)
-          !
-          ! litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-          !                 + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
-          !
-          ! do k = 2,ignd
-          !   litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-          ! end do
-          ! COMBAK PERLAY
+          litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                          + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
+          
+          do k = 2,ignd
+            litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+          end do
           ! tmpzzz=0.
           if (useTracer > 0) then
 
@@ -798,12 +778,8 @@ contains
     real, dimension(nilg,icc), intent(inout) :: stemmass    !< stem carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
     real, dimension(nilg,icc), intent(inout) :: rootmass    !< roots carbon mass for each of the 9 ctem pfts, \f$kg c/m^2\f$
     real, dimension(nilg,icc), intent(inout) :: nppveg      !< npp for individual pfts,  \f$u-mol co_2/m^2.sec\f$
-    ! COMBAK PERLAY
-    real, dimension(nilg,iccp2), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-    real, dimension(nilg,iccp2), intent(inout) :: litrmass  !< litter carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-    ! real, dimension(nilg,iccp2,ignd), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-    ! real, dimension(nilg,iccp2,ignd), intent(inout) :: litrmass  !< litter carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
+    real, dimension(nilg,iccp2,ignd), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
+    real, dimension(nilg,iccp2,ignd), intent(inout) :: litrmass  !< litter carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerStemMass(:,:)       !< Tracer mass in the stem for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -817,12 +793,8 @@ contains
     real :: term                                  !< temp variable for change in fraction due to fire
     real, dimension(nilg) :: pbarefra             !< bare fraction prior to fire
     real, dimension(nilg) :: barefrac             !< bare fraction of grid cell
-    ! COMBAK PERLAY
-    real, dimension(nilg) :: litr_lost            !< litter that is transferred to bare
-    real, dimension(nilg) :: soilc_lost           !< soilc that is transferred to bare
-    ! real, dimension(nilg,ignd) :: litr_lost            !< litter that is transferred to bare
-    ! real, dimension(nilg,ignd) :: soilc_lost           !< soilc that is transferred to bare
-    ! COMBAK PERLAY
+    real, dimension(nilg,ignd) :: litr_lost            !< litter that is transferred to bare
+    real, dimension(nilg,ignd) :: soilc_lost           !< soilc that is transferred to bare
     real :: tracerLitrLost(nilg,ignd)       !< tracer litter that is transferred to bare
     real :: tracerSoilCLost(nilg,ignd)      !< tracer soilc that is transferred to bare
     real, dimension(nilg) :: vgbiomas_temp        !< grid averaged vegetation biomass for internal checks, \f$kg c/m^2\f$
@@ -842,12 +814,8 @@ contains
       vgbiomas_temp(i) = 0.0
       gavgltms_temp(i) = 0.0
       gavgscms_temp(i) = 0.0
-      ! COMBAK PERLAY
-      litr_lost(i) = 0.0
-      soilc_lost(i) = 0.0
-      ! litr_lost(i,:)=0.0
-      ! soilc_lost(i,:)=0.0
-      ! COMBAK PERLAY
+      litr_lost(i,:)=0.0
+      soilc_lost(i,:)=0.0
       tracerLitrLost(i,:) = 0.0
       tracerSoilCLost(i,:) = 0.0
     end do ! loop 10
@@ -939,18 +907,14 @@ contains
             !> remaining vegetated fraction. But we do adjust it on the bare fraction to ensure
             !> our carbon balance works out.
             frac_chang = pftfracb(i,j) - pftfraca(i,j)
-            ! COMBAK PERLAY
-            litr_lost(i) = litr_lost(i) + litrmass(i,j) * frac_chang
-            soilc_lost(i) = soilc_lost(i) + soilcmas(i,j) * frac_chang
             do k = 1,ignd
-              !  litr_lost(i,k)= litr_lost(i,k) + litrmass(i,j,k) * frac_chang
-              !  soilc_lost(i,k)= soilc_lost(i,k) + soilcmas(i,j,k) * frac_chang
+               litr_lost(i,k)= litr_lost(i,k) + litrmass(i,j,k) * frac_chang
+               soilc_lost(i,k)= soilc_lost(i,k) + soilcmas(i,j,k) * frac_chang
               if (useTracer > 0) then ! Now same operation for tracer
                 tracerLitrLost(i,k) = tracerLitrLost(i,k) + tracerLitrMass(i,j,k) * frac_chang
                 tracerSoilCLost(i,k) = tracerSoilCLost(i,k) + tracerSoilCMass(i,j,k) * frac_chang
               end if
             end do
-            ! COMBAK PERLAY
             ! else
             ! no changes
           end if
@@ -962,12 +926,9 @@ contains
       if (shifts_occur(i)) then !> only do checks if we actually shifted fractions here.
 
         if (barefrac(i) >= zero .and. barefrac(i) > pbarefra(i)) then
-          ! COMBAK PERLAY
-          litrmass(i,iccp1) = (litrmass(i,iccp1) * pbarefra(i) + litr_lost(i)) / barefrac(i)
-          soilcmas(i,iccp1) = (soilcmas(i,iccp1) * pbarefra(i) + soilc_lost(i)) / barefrac(i)
           do k = 1,ignd
-            !  litrmass(i,iccp1,k) = (litrmass(i,iccp1,k)*pbarefra(i) + litr_lost(i,k)) / barefrac(i)
-            !  soilcmas(i,iccp1,k) = (soilcmas(i,iccp1,k)*pbarefra(i) + soilc_lost(i,k)) / barefrac(i)
+             litrmass(i,iccp1,k) = (litrmass(i,iccp1,k)*pbarefra(i) + litr_lost(i,k)) / barefrac(i)
+             soilcmas(i,iccp1,k) = (soilcmas(i,iccp1,k)*pbarefra(i) + soilc_lost(i,k)) / barefrac(i)
             if (useTracer > 0) then ! Now same operation for tracer
               tracerLitrMass(i,iccp1,k) = (tracerLitrMass(i,iccp1,k) * pbarefra(i) &
                                           + tracerLitrLost(i,k)) / barefrac(i)
@@ -975,7 +936,6 @@ contains
                                            + tracerSoilCLost(i,k)) / barefrac(i)
             end if
           end do
-          ! COMBAK PERLAY
         else if (barefrac(i) < 0.) then
           write(6, * )' In burntobare you have negative bare area,which should be impossible...'
           write(6, * )' bare is',barefrac(i),' original was',pbarefra(i)
@@ -993,26 +953,18 @@ contains
 
           vgbiomas_temp(i) = vgbiomas_temp(i) + fcancmx(i,j) * (gleafmas(i,j) + &
                              bleafmas(i,j) + stemmass(i,j) + rootmass(i,j))
-          ! COMBAK PERLAY
-          gavgltms_temp(i) = gavgltms_temp(i) + fcancmx(i,j) * litrmass(i,j)
-          gavgscms_temp(i) = gavgscms_temp(i) + fcancmx(i,j) * soilcmas(i,j)
-          ! do k = 1,ignd
-          !   gavgltms_temp(i)=gavgltms_temp(i)+fcancmx(i,j)*litrmass(i,j,k)
-          !   gavgscms_temp(i)=gavgscms_temp(i)+fcancmx(i,j)*soilcmas(i,j,k)
-          ! end do
-          ! COMBAK PERLAY
-
+          do k = 1,ignd
+            gavgltms_temp(i)=gavgltms_temp(i)+fcancmx(i,j)*litrmass(i,j,k)
+            gavgscms_temp(i)=gavgscms_temp(i)+fcancmx(i,j)*soilcmas(i,j,k)
+          end do
+          
         end do ! loop 250
 
         ! then add the bare ground in.
-        ! COMBAK PERLAY
-        gavgltms_temp(i) = gavgltms_temp(i) + barefrac(i) * litrmass(i,iccp1)
-        gavgscms_temp(i) = gavgscms_temp(i) + barefrac(i) * soilcmas(i,iccp1)
-        ! do k = 1,ignd  ! FLAG I think we can keep this as per grid like this. JM Feb 8 2016.
-        !   gavgltms_temp(i)=gavgltms_temp(i)+ barefrac(i)*litrmass(i,iccp1,k)
-        !   gavgscms_temp(i)=gavgscms_temp(i)+ barefrac(i)*soilcmas(i,iccp1,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd  ! FLAG I think we can keep this as per grid like this. JM Feb 8 2016.
+          gavgltms_temp(i)=gavgltms_temp(i)+ barefrac(i)*litrmass(i,iccp1,k)
+          gavgscms_temp(i)=gavgscms_temp(i)+ barefrac(i)*soilcmas(i,iccp1,k)
+        end do
 
         if (abs(vgbiomas_temp(i) - pvgbioms(i)) > tolrance) then
           write(6, * )'grid averaged biomass densities do not balance'

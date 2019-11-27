@@ -64,10 +64,8 @@ contains
     real, intent(in) :: rootmass(ilg,icc)  !< pools (after being updated): root mass for each of the 9 ctem pfts
     real, intent(in) :: gleafmas(ilg,icc)  !< pools (after being updated): green leaf mass for each of the 9 ctem pfts
     real, intent(in) :: bleafmas(ilg,icc)  !< pools (after being updated): brown leaf mass for each of the 9 ctem pfts
-    ! real :: litrmass(ilg,iccp2,ignd)      !< pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell ! COMBAK PERLAY
-    ! real :: soilcmas(ilg,iccp2,ignd)      !< pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell ! COMBAK PERLAY
-    real, intent(in) :: litrmass(ilg,iccp2)!< pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell
-    real, intent(in) :: soilcmas(ilg,iccp2)!< pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell
+    real :: litrmass(ilg,iccp2,ignd)      !< pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell 
+    real :: soilcmas(ilg,iccp2,ignd)      !< pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell
     real, intent(in) :: ntchlveg(ilg,icc)  !< fluxes for each pft: net change in leaf biomass
     real, intent(in) :: ntchsveg(ilg,icc)  !< fluxes for each pft: net change in stem biomass
     real, intent(in) :: ntchrveg(ilg,icc)  !< fluxes for each pft: net change in root biomass the net change is the difference
@@ -80,14 +78,9 @@ contains
     real, intent(in) :: stcaemls(ilg,icc)  !< fluxes for each pft: carbon emission losses mainly due to fire: stem carbon emission losses
     real, intent(in) :: rtcaemls(ilg,icc)  !< fluxes for each pft: carbon emission losses mainly due to fire: root carbon emission losses
     real, intent(in) :: ltrcemls(ilg,icc)  !< fluxes for each pft: carbon emission losses mainly due to fire: litter carbon emission losses
-    ! COMBAK PERLAY
-    real, intent(in) :: ltresveg(ilg,iccp2)!< fluxes for each pft: litter respiration for each pft + bare fraction
-    real, intent(in) :: scresveg(ilg,iccp2)!< fluxes for each pft: soil c respiration for each pft + bare fraction
-    real, intent(in) :: humtrsvg(ilg,iccp2)!< fluxes for each pft: humification for each pft + bare fraction
-    ! real :: ltresveg(ilg,iccp2,ignd)!< fluxes for each pft: litter respiration for each pft + bare fraction
-    ! real :: scresveg(ilg,iccp2,ignd)!< fluxes for each pft: soil c respiration for each pft + bare fraction
-    ! real :: humtrsvg(ilg,iccp2,ignd)!< fluxes for each pft: humification for each pft + bare fraction
-    ! COMBAK PERLAY
+    real, intent(in) :: ltresveg(ilg,iccp2,ignd)!< fluxes for each pft: litter respiration for each pft + bare fraction
+    real, intent(in) :: scresveg(ilg,iccp2,ignd)!< fluxes for each pft: soil c respiration for each pft + bare fraction
+    real, intent(in) :: humtrsvg(ilg,iccp2,ignd)!< fluxes for each pft: humification for each pft + bare fraction
     real, intent(in) :: pglfmass(ilg,icc)  !< pools (before being updated): previous green leaf mass
     real, intent(in) :: pblfmass(ilg,icc)  !< pools (before being updated): previous brown leaf mass
     real, intent(in) :: pstemass(ilg,icc)  !< pools (before being updated): previous stem mass
@@ -191,16 +184,11 @@ contains
         littempor = 0.
         litrestemp = 0.
         humtrstemp = 0.
-        ! COMBAK PERLAY
-        littempor = littempor + litrmass(i,j)
-        litrestemp = litrestemp + ltresveg(i,j)
-        humtrstemp = humtrstemp + humtrsvg(i,j)
-        ! do k = 1,ignd
-        !  littempor = littempor + litrmass(i,j,k)
-        !  litrestemp = litrestemp + ltresveg(i,j,k)
-        !  humtrstemp = humtrstemp + humtrsvg(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd
+         littempor = littempor + litrmass(i,j,k)
+         litrestemp = litrestemp + ltresveg(i,j,k)
+         humtrstemp = humtrstemp + humtrsvg(i,j,k)
+        end do
         diff1 = littempor - plitmass(i,j)
         diff2 = ( tltrleaf(i,j) + tltrstem(i,j) + tltrroot(i,j) &
                 - litrestemp - humtrstemp - ltrcemls(i,j) &
@@ -221,16 +209,11 @@ contains
         littempor = 0.
         litrestemp = 0.
         humtrstemp = 0.
-        ! COMBAK PERLAY
-        littempor = littempor + litrmass(i,iccp1)
-        litrestemp = litrestemp + ltresveg(i,iccp1)
-        humtrstemp = humtrstemp + humtrsvg(i,iccp1)
-        ! do k = 1,ignd
-        !   littempor = littempor + litrmass(i,iccp1,k)
-        !   litrestemp = litrestemp + ltresveg(i,iccp1,k)
-        !   humtrstemp = humtrstemp + humtrsvg(i,iccp1,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd
+          littempor = littempor + litrmass(i,iccp1,k)
+          litrestemp = litrestemp + ltresveg(i,iccp1,k)
+          humtrstemp = humtrstemp + humtrsvg(i,iccp1,k)
+        end do
         diff1 = littempor - plitmass(i,iccp1)
         diff2 = ( - litrestemp - humtrstemp) * ( deltat/963.62)
         if ((abs(diff1 - diff2)) > tolrance) then
@@ -247,16 +230,11 @@ contains
       littempor = 0.
       litrestemp = 0.
       humtrstemp = 0.
-      ! COMBAK PERLAY
-      littempor = littempor + litrmass(i,iccp2)
-      litrestemp = litrestemp + ltresveg(i,iccp2)
-      humtrstemp = humtrstemp + humtrsvg(i,iccp2)
-      ! do k = 1,ignd
-      !   littempor = littempor + litrmass(i,iccp2,k)
-      !   litrestemp = litrestemp + ltresveg(i,iccp2,k)
-      !   humtrstemp = humtrstemp + humtrsvg(i,iccp2,k)
-      ! end do
-      ! COMBAK PERLAY
+      do k = 1,ignd
+        littempor = littempor + litrmass(i,iccp2,k)
+        litrestemp = litrestemp + ltresveg(i,iccp2,k)
+        humtrstemp = humtrstemp + humtrsvg(i,iccp2,k)
+      end do
       diff1 = littempor - plitmass(i,iccp2)
       diff2 = ( - litrestemp - humtrstemp) * ( deltat/963.62)
 
@@ -275,16 +253,11 @@ contains
           soiltempor = 0.
           scresveg_temp = 0.
           humtrstemp = 0.
-          ! COMBAK PERLAY
-          soiltempor = soilcmas(i,j)
-          scresveg_temp = scresveg(i,j)
-          humtrstemp = humtrsvg(i,j)
-          ! do k = 1,ignd
-          !   soiltempor = soiltempor + soilcmas(i,j,k)
-          !   scresveg_temp = scresveg_temp + scresveg(i,j,k)
-          !   humtrstemp = humtrstemp + humtrsvg(i,j,k)
-          ! end do
-          ! COMBAK PERLAY
+          do k = 1,ignd
+            soiltempor = soiltempor + soilcmas(i,j,k)
+            scresveg_temp = scresveg_temp + scresveg(i,j,k)
+            humtrstemp = humtrstemp + humtrsvg(i,j,k)
+          end do
           diff1 = soiltempor - psocmass(i,j)
           diff2 = ( humtrstemp - scresveg_temp) * (deltat/963.62)
           if ((abs(diff1 - diff2)) > tolrance) then
@@ -309,16 +282,11 @@ contains
         soiltempor = 0.
         scresveg_temp = 0.
         humtrstemp = 0.
-        ! COMBAK PERLAY
-        soiltempor = soilcmas(i,j)
-        scresveg_temp = scresveg(i,j)
-        humtrstemp = humtrsvg(i,j)
-        ! do k = 1,ignd
-        !   soiltempor = soiltempor + soilcmas(i,j,k)
-        !   scresveg_temp = scresveg_temp + scresveg(i,j,k)
-        !   humtrstemp = humtrstemp + humtrsvg(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd
+          soiltempor = soiltempor + soilcmas(i,j,k)
+          scresveg_temp = scresveg_temp + scresveg(i,j,k)
+          humtrstemp = humtrstemp + humtrsvg(i,j,k)
+        end do
         diff1 = soiltempor - psocmass(i,j)
         diff2 = ( humtrstemp - scresveg_temp) * (deltat/963.62)
         if ((abs(diff1 - diff2)) > tolrance) then
@@ -479,10 +447,8 @@ contains
     real, intent(in) :: gleafmas(:,:) !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: rootmass(:,:) !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: stemmass(:,:) !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! real, intent(in) :: litrmass(:,:,:) ! COMBAK PERLAY
-    ! real, intent(in) :: soilCmas(:,:,:) ! COMBAK PERLAY
-    real, intent(in) :: litrmass(:,:) !< litter mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    real, intent(in) :: soilCmas(:,:) !<
+    real, intent(in) :: litrmass(:,:,:) ! litter mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(in) :: soilCmas(:,:,:) ! soil C mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: hutrstep_g(:) !< grid sum of humification from vascualr litter \f$(kg C/m^2/timestep)\f$
     real, intent(in) :: socrestep(:) !< heterotrophic respiration from soil \f$(kg C/m^2/timestep)\f$
     integer, intent(in) :: ipeatland(:) !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
@@ -551,22 +517,14 @@ contains
         ! Store the per PFT litterfall for outputting.
         litrfallveg(i,j) = (tltrleaf(i,j) + tltrstem(i,j) + tltrroot(i,j))
 
-        ! COMBAK PERLAY
-        gavgltms(i) = gavgltms(i) + fcancmx(i,j) * litrmass(i,j)
-        if (ipeatland(i) == 0) then ! Non-peatlands
-          gavgscms(i) = gavgscms(i) + fcancmx(i,j) * soilcmas(i,j)
+        do k = 1,ignd
+          gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j,k)
+          if (ipeatland(i)==0) then ! Non-peatlands
+            gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j,k)
           ! else
-          ! Peatland soil C is calculated from peat depth (peatdep) in the peatland
-        end if
-        ! do k = 1,ignd
-        !   gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j,k)
-        !   if (ipeatland(i)==0) then ! Non-peatlands
-        !     gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j,k)
-        !   ! else
-        !     ! Peatland soil C is calculated from peat depth (peatdep) in the peatland
-        !   end if
-        ! end do
-        ! COMBAK PERLAY
+            ! Peatland soil C is calculated from peat depth (peatdep) in the peatland
+          end if
+        end do
 
         vgbiomas_veg(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
                             + rootmass(i,j)
@@ -580,16 +538,11 @@ contains
 
     do i = il1,il2 ! loop 1020
       if (ipeatland(i) == 0) then
-        ! COMBAK PERLAY
-        ! Add the bare fraction dead C
-        gavgltms(i) = gavgltms(i) + fg(i) * litrmass(i,iccp1)
-        gavgscms(i) = gavgscms(i) + fg(i) * soilcmas(i,iccp1)
-        ! do k  = 1,ignd
-        !   ! Add the bare fraction dead C
-        !   gavgltms(i)=gavgltms(i)+ fg(i) *litrmass(i,iccp1,k)
-        !   gavgscms(i)=gavgscms(i)+ fg(i) * soilcmas(i,iccp1,k)
-        ! 1025    continue
-        ! COMBAK PERLAY
+        do k  = 1,ignd
+          ! Add the bare fraction dead C
+          gavgltms(i)=gavgltms(i)+ fg(i) *litrmass(i,iccp1,k)
+          gavgscms(i)=gavgscms(i)+ fg(i) * soilcmas(i,iccp1,k)
+        end do
       else
         litrmsmoss(i) = litrmsmoss(i) + litrfallmoss(i) &  ! FLAG, I am thinking this needs to be reset to zero somewhere in ctemDriver, but I don't see it. JM.
                         - ltrestepmoss(i) - humstepmoss(i)     ! kg/m2
