@@ -310,6 +310,9 @@ else
   DELTSER=''
 fi
 
+# Archive/Delete time series files to tape
+
+
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg make_dump_job_${runid}
