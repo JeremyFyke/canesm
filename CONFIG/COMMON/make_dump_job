@@ -212,7 +212,7 @@ esac
 
 stamp=`date "+%j%H%M%S"$$`
 diagjob_sfx=dumpjob_`echo ${CMCFEDEST} | cut -f2 -d'-'`_$stamp
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_dumpjob_$stamp
 cat >> $jobdefs << end_jobdefs
   uxxx=$uxxx
   runid=$runid
@@ -264,7 +264,7 @@ if [[ ${#stop_time[@]} -gt 2 ]]; then
 fi
 
 # Dump history files to tape
-if [ $with_dump_hist -eq 1 ]; then
+if [ $with_dump_hist -eq 1 -o $with_dump_rs -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # dump additional files before the very 1st year
     DUMPHIST="canesm_dump_hist1st:n canesm_dump_hist:1m"

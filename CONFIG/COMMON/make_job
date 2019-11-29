@@ -83,7 +83,7 @@ fout="${runid}_${range}_${TRUEHOST}_job"
 
 # Create the job
 stamp=`date "+%j%H%M%S"$$`
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_modljob_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
 # Create jobdefs file with all variable definitions
@@ -96,6 +96,16 @@ cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_
 rm -f $jobdefs
 
 # print out some parameters affecting dumping and deletion of files
+echo ""
+if [ $with_dump_rs -eq 1 ] ; then
+  if [ "$shortermdir_hist" = "on" ] ; then
+    echo "Restart     files (mc_*) will be archived to short term."
+  else
+    echo "Restart     files (mc_*) will be archived to long term."
+  fi
+else
+  echo "Restart     files (mc_*) won't be archived."
+fi
 if [ $with_dump_hist -eq 1 ] ; then
   if [ "$shortermdir_hist" = "on" ] ; then
     echo "Model hist. files (mc_*) will be archived to short term."
@@ -133,6 +143,11 @@ if [ $with_deldiag -eq 1 ] ; then
   echo "Diagnostic  files (dc_*) will be deleted from disk."
 else
   echo "Diagnostic  files (dc_*) will be left on disk."
+fi
+if [ $with_netcdf_conv -eq 1 ] ; then
+  echo "Time series files (sc_*) will be converted to netcdf format."
+else
+  echo "Time series files (sc_*) won't be converted to netcdf format."
 fi
 if [ $with_del_tser -eq 1 ] ; then
   echo "Time series files (sc_*) will be deleted from disk."

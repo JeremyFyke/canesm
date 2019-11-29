@@ -22,6 +22,7 @@ build:
     - python -m pytest tests/test_build.py -s
   only:
     - develop_canesm
+    - triggers
 
 gcmrun:
   stage: gcmrun
@@ -29,6 +30,7 @@ gcmrun:
     - python -m pytest tests/test_gcmrun.py -s
   only:
     - develop_canesm
+    - triggers
 
   allow_failure: true
 
@@ -38,44 +40,6 @@ diag:
     - python -m pytest tests/test_diag.py -s
   only:
     - develop_canesm
-  allow_failure: true
-
-output:
-  stage: output
-  script:
-    - python -m pytest tests/test_output.py -s
-  only:
-    - develop_canesm
-
-cleanup:
-  stage: cleanup
-  script:
-    - python -m tests.cleanup
-  only:
-    - develop_canesm
-  when: always
-  
-build:
-  stage: build
-  script:
-    - python -m pytest tests/test_build.py -s
-  only:
-    - triggers
-
-gcmrun:
-  stage: gcmrun
-  script:
-    - python -m pytest tests/test_gcmrun.py -s
-  only:
-    - triggers
-
-  allow_failure: true
-
-diag:
-  stage: diag
-  script:
-    - python -m pytest tests/test_diag.py -s
-  only:
     - triggers
   allow_failure: true
 
@@ -84,6 +48,7 @@ output:
   script:
     - python -m pytest tests/test_output.py -s
   only:
+    - develop_canesm
     - triggers
 
 cleanup:
@@ -91,5 +56,6 @@ cleanup:
   script:
     - python -m tests.cleanup
   only:
+    - develop_canesm
     - triggers
   when: always

@@ -21,7 +21,6 @@ def check_diag_files(ensemble_info):
         file = pause_for_file(job, file, directory=queue_dir)
         for f in file:
             contents = job.load_file(f, directory=queue_dir)
-            print(f, contents)
             assert 'Job Successful' in contents
 
 
