@@ -374,6 +374,7 @@ cat >> $jobdefs << end_jobdefs
   with_dump_nc=$with_dump_nc
   keep_nc_on_disk=$keep_nc_on_disk
   keep_vartab_pairs=$keep_vartab_pairs
+  add_cccma_vars=$add_cccma_vars
 
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
