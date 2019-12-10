@@ -360,6 +360,7 @@ cat >> $jobdefs << end_jobdefs
   ncconv_exptab_repo=$ncconv_exptab_repo
   ncconv_tabs2conv=$ncconv_tabs2conv
   source_id=$source_id
+  override_source_id=$override_source_id
   activity_id=$activity_id
   override_activity_id=$override_activity_id
   experiment_id=$experiment_id
