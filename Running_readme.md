@@ -82,7 +82,9 @@ on hare or brooks.
     where `MACH` is currently either `hare` or `brooks`. If you want to submit the job to be submitted automatically after compilation finishes, do the following:
 
         ./compile_XXX XXX_2652m01_2656m12_job ; ./save_restart_files_XXX ; rsub brooks XXX_2652m01_2656m12_job
-
+        
+    (you can also enter "rsub jobstring brooks" or "rsub jobstring br" instead of rsub brooks jobstring (br is abbreviation for brooks, ha for hare, ba for banting and dy for daley))
+    
     Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
 
 ## Continuing an existing run

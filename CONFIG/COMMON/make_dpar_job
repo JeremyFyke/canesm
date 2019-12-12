@@ -373,6 +373,7 @@ cat >> $jobdefs << end_jobdefs
   ncconv_exptab_repo=$ncconv_exptab_repo
   ncconv_tabs2conv=$ncconv_tabs2conv
   source_id=$source_id
+  override_source_id=$override_source_id
   activity_id=$activity_id
   override_activity_id=$override_activity_id
   experiment_id=$experiment_id
@@ -387,6 +388,7 @@ cat >> $jobdefs << end_jobdefs
   with_dump_nc=$with_dump_nc
   keep_nc_on_disk=$keep_nc_on_disk
   keep_vartab_pairs=$keep_vartab_pairs
+  add_cccma_vars=$add_cccma_vars
 
   # Time series related variables
   nemo_timeseries=$nemo_timeseries
