@@ -228,6 +228,7 @@ cat >> $jobdefs << end_jobdefs
   shortermdir_hist=$shortermdir_hist
   shortermdir_diag=$shortermdir_diag
   shortermdir_tser=$shortermdir_tser
+  shortermdir_netcdf=$shortermdir_netcdf
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
