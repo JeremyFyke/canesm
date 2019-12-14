@@ -571,7 +571,7 @@ else
 fi
 
 # Dump/delete files on ppp in a parallel job
-if [ $with_dump_hist -eq 1 -o $with_dump_rs -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 ]; then
+if [ $with_dump_hist -eq 1 -o $with_dump_rs -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 -o $with_dump_ncdf -eq 1 ]; then
   DUMPPOST="canesm_dump_post:${chunk_size}m"
 else
   DUMPPOST=''
