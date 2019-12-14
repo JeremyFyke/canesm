@@ -131,9 +131,10 @@ echo runid_out=${runid_out} date_out=${date_out}
 hpcarchive_pfx="rs_${runid_in}_${date_in}_"
 hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
-  echo "WARNING: no HPC archive is found with this prefix: $hpcarchive_pfx!"
+  echo "WARNING: no HPC archive is found with prefix: $hpcarchive_pfx!"
   # if not found, try "mc" archive
   hpcarchive_pfx="mc_${runid_in}_${date_in}_"
+  echo "Try another prefix: $hpcarchive_pfx"
   hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c $hpcarchive_pfx | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
