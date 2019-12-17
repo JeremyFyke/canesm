@@ -154,16 +154,12 @@ real,dimension(ilg,icc) :: temp_s            !<temporary variable to store N net
 !----- REMOVE FOLLOWING COMMENTS AFTER COMPLETING COMMENTS ABOVE
 
 ! Allocation of N
-! 1. N uptake to be divided into L, S and R in proportion to their demand
-! 2. Allocate N to non structural pools.
-! 3. Keep NS:S ratio same for C and N
+!1) N uptake to be divided into L, S and R in proportion to their demand
+!2) NO N aloocation to L during fall
+!3) resorp L nitrogen during fall
+!4) reallocate of N from S and R to L during leaf out period
+!5) ncrespveg_l = N flux generated when C respiration reduces C:N ratio.
 
-! 4. Reallocate N from L to S and R when lfstatus.eq.3  (fall)
-! 5. Litterfall calculation
-
-! In n_processes
-! 6. Calculate C:N ratios of L,S,R after updating N pools. Also calculate total/whole plant C:N ratio, and
-!    then grid-averaged C:N ratio of whole plant
 
 !-----
 diff = 0.0

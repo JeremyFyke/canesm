@@ -373,7 +373,7 @@ do 250 j= 1,icc
 
 
       temp     = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
-      
+
       !temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
       !temp_no3= kphalf*rootdpth(i,j)  + (no3_mass(i,j)/b_no3)
       !if (rootdpth(i,j).ne.0.0 .and. temp_nh4.ne.0.0) then
@@ -385,8 +385,8 @@ do 250 j= 1,icc
 
       temp_mineral= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4) + (no3_mass(i,j)/b_no3)
       if (rootdpth(i,j).ne.0.0 .and. temp_mineral.ne.0.0) then
-          nuptakeveg_a_ptnl_nh4(i,j)= 0.5*(nh4_mass(i,j)/b_nh4)*temp/temp_mineral !in (g N/m2 day)
-          nuptakeveg_a_ptnl_no3(i,j)= 0.5*(no3_mass(i,j)/b_no3)*temp/temp_mineral !in (g N/m2 day)
+          nuptakeveg_a_ptnl_nh4(i,j)= 1.0*(nh4_mass(i,j)/b_nh4)*temp/temp_mineral !in (g N/m2 day)
+          nuptakeveg_a_ptnl_no3(i,j)= 1.0*(no3_mass(i,j)/b_no3)*temp/temp_mineral !in (g N/m2 day)
       endif
 
       temp=0.0

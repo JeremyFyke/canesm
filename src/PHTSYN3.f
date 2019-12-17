@@ -785,7 +785,6 @@ C>
              NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
              IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M) = 0.0
              IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0) THEN
-               !VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+18.1E-6 !similar to Eq. (2) in Qian et al. (2019)
                 VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+
      &                       BETA_VCMAX(SORT(M)) !similar to Eq. (2) in Qian et al. (2019)
 
