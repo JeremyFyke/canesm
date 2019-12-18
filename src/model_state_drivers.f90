@@ -39,6 +39,8 @@ module model_state_drivers
     real,    dimension(:), allocatable :: FERFromFile       !< The array of FER from the FERFile
     integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
     real,    dimension(:), allocatable :: DEPFromFile       !< The array of DEP from the DEPFile
+    integer, dimension(:), allocatable :: PHOTime           !< The time from the PHO file
+    real,    dimension(:), allocatable :: PHOFromFile       !< The array of PHO from the PHOFile
     real,    dimension(:), allocatable :: OBSWETFTime       !< The time from the observed wetland distribution file
     real,    dimension(:), allocatable :: OBSWETFFromFile   !< The array of observed wetland distribution from the OBSWETFFile
 
@@ -81,6 +83,8 @@ module model_state_drivers
     character(80) :: ferVarName                     !> Name of variable in file
     integer :: depid                                !> netcdf file id for the deposition input file
     character(80) :: depVarName                     !> Name of variable in file
+    integer :: phoid                                !> netcdf file id for the phosphorus mask input file
+    character(80) :: phoVarName                     !> Name of variable in file
     integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
     character(80) :: obswetVarName                  !> Name of variable in file
 
@@ -116,6 +120,7 @@ contains
         character(350), pointer          :: LUCFile
         character(350), pointer          :: FERFile
         character(350), pointer          :: DEPFile
+        character(350), pointer          :: PHOFile
         character(350), pointer          :: OBSWETFFile
         character(350), pointer          :: metFileFss
         character(350), pointer          :: metFileFdl
@@ -130,11 +135,13 @@ contains
         logical, pointer                 :: lnduseon
         logical, pointer                 :: fertilizeron
         logical, pointer                 :: depositionon
+        logical, pointer                 :: phosphoruson
         integer, pointer                 :: fixedYearLUC
         logical, pointer                 :: transientOBSWETF
         integer, pointer                 :: fixedYearOBSWETF
         integer, pointer                 :: fixedYearFER
         integer, pointer                 :: fixedYearDEP
+        integer, pointer                 :: fixedYearPHO
 
         ! Local vars
         integer, allocatable, dimension(:,:) :: mask
@@ -155,6 +162,7 @@ contains
         LUCFile                 => c_switch%LUCFile
         FERFile                 => c_switch%FERFile
         DEPFile                 => c_switch%DEPFile
+        PHOFile                 => c_switch%PHOFile
         OBSWETFFile             => c_switch%OBSWETFFile
         ctem_on                 => c_switch%ctem_on
         Ncycle_on               => c_switch%Ncycle_on
@@ -162,10 +170,12 @@ contains
         lnduseon                => c_switch%lnduseon
         fertilizeron            => c_switch%fertilizeron
         depositionon            => c_switch%depositionon
+        phosphoruson            => c_switch%phosphoruson
         transientOBSWETF        => c_switch%transientOBSWETF
         fixedYearLUC            => c_switch%fixedYearLUC
         fixedYearFER            => c_switch%fixedYearFER
         fixedYearDEP            => c_switch%fixedYearDEP
+        fixedYearPHO            => c_switch%fixedYearPHO
         fixedYearOBSWETF        => c_switch%fixedYearOBSWETF
         metFileFss              => c_switch%metFileFss
         metFileFdl              => c_switch%metFileFdl
@@ -351,6 +361,10 @@ contains
                depid = ncOpen(DEPFile, nf90_nowrite)
                depVarName = ncGetVarName(depid)
             end if
+            if (phosphoruson .or. (fixedYearPHO .ne. -9999)) then
+               phoid = ncOpen(PHOFile, nf90_nowrite)
+               phoVarName = ncGetVarName(phoid)
+            end if
         end if
 
         !> Open the meteorological forcing files and find the variable name in the file
@@ -461,6 +475,7 @@ contains
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
         logical, pointer :: depositionon
+        logical, pointer :: phosphoruson
         real, pointer, dimension(:,:,:) :: fcancmxrow        !
         real, pointer, dimension(:,:,:) :: gleafmasrow       !
         real, pointer, dimension(:,:,:) :: gleafmasnsrow     !
@@ -525,6 +540,7 @@ contains
         lnduseon          => c_switch%lnduseon
         fertilizeron      => c_switch%fertilizeron
         depositionon      => c_switch%depositionon
+        phosphoruson      => c_switch%phosphoruson
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -958,6 +974,7 @@ contains
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
         logical, pointer :: depositionon
+        logical, pointer :: phosphoruson
         real, pointer, dimension(:,:,:) :: fcancmxrow      !
         real, pointer, dimension(:,:,:) :: gleafmasrow     !
         real, pointer, dimension(:,:,:) :: gleafmasnsrow   !
@@ -1012,6 +1029,7 @@ contains
         lnduseon          => c_switch%lnduseon
         fertilizeron      => c_switch%fertilizeron
         depositionon      => c_switch%depositionon
+        phosphoruson      => c_switch%phosphoruson
         fcancmxrow        => vrot%fcancmx
         gleafmasrow       => vrot%gleafmas
         gleafmasnsrow     => vrot%gleafmas_ns
@@ -1186,7 +1204,9 @@ contains
         integer, pointer :: fixedYearFER
         logical, pointer :: transientFER
         logical, pointer :: depositionon
+        logical, pointer :: phosphoruson
         integer, pointer :: fixedYearDEP
+        integer, pointer :: fixedYearPHO
         logical, pointer :: transientDEP
 
         logical, pointer :: transientOBSWETF
@@ -1198,6 +1218,7 @@ contains
         real, pointer, dimension(:,:)   :: popdinrow
         real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:)   :: ndepositrow
+        real, pointer, dimension(:,:)   :: phosphrrow
         real, pointer, dimension(:,:,:) :: fcancmxrow
 
         integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
@@ -1231,11 +1252,14 @@ contains
         depositionon    => c_switch%depositionon
         fixedYearDEP    => c_switch%fixedYearDEP
         transientDEP    => c_switch%transientDEP
+        phosphoruson    => c_switch%phosphoruson
+        fixedYearPHO    => c_switch%fixedYearPHO
         co2concrow      => vrot%co2conc
         ch4concrow      => vrot%ch4conc
         popdinrow       => vrot%popdin
         nfertilrow      => vrot%nfertil
         ndepositrow     => vrot%ndeposit
+        phosphrrow      => vrot%phosphr
         fcancmxrow      => vrot%fcancmx
 
         select case (trim(inputRequested))
@@ -1432,7 +1456,6 @@ contains
 
         case ('FER') ! Nitrogen Fertilizer
 
-!           if (fertilizeron) then
               lengthOfFile = ncGetDimLen(ferid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(FERTime(lengthOfFile))
@@ -1459,12 +1482,9 @@ contains
                    i = 1 ! offline nlat is always 1 so just set
                  nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
               endif
-!           deallocate(fileTime)
-!           endif
 
         case ('DEP') ! Nitrogen Deposition
 
-!           if (depositionon) then  ! Deposition
               lengthOfFile = ncGetDimLen(depid, 'time')
               allocate(fileTime(lengthOfFile))
               allocate(DEPTime(lengthOfFile))
@@ -1493,8 +1513,31 @@ contains
                  ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
                  if (ndepositrow(1,i).lt.0.0) stop ('getInput says: The DEP file contains negative values')
               endif
-!              deallocate(fileTime)
-!           endif
+
+        case ('PHO') ! Phosphorus mask
+
+                  lengthOfFile = ncGetDimLen(phoid, 'time')
+                  allocate(fileTime(lengthOfFile))
+                  allocate(PHOTime(lengthOfFile))
+
+                  fileTime = ncGet1DVar(phoid, 'time', start = [1], count = [lengthOfFile])
+                  !Parse these into just years (expected format is "day as %Y%m%d.%f")
+                  do i = 1, lengthOfFile
+                    dateTime = parseTimeStamp(fileTime(i))
+                    PHOTime(i) = int(dateTime(1)) ! Rewrite putting in only the year
+                  end do
+                  lonloc = closestCell(phoid,'lon',longitude)
+                  latloc = closestCell(phoid,'lat',latitude)
+
+                  if (phosphoruson) then
+                     allocate(PHOFromFile(lengthOfFile))
+                     PHOFromFile = ncGet1DVar(phoid, trim(phoVarName), start = [lonloc,latloc,1], count = [1,1,lengthOfFile])
+                     arrindex = checkForTime(lengthOfFile,real(PHOTime),real(fixedYearPHO))
+                     if (arrindex == 0) stop ('getInput says: The PHO file does not contain first requested year')
+                       ! We read in only the suggested year
+                       i = 1 ! offline nlat is always 1 so just set
+                     phosphrrow(:,i) = ncGet1DVar(phoid, trim(phoVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
+                  endif
 
         case ('OBSWETF') ! Observed wetland fractions
 
@@ -2020,6 +2063,8 @@ contains
         if (allocated(FERFromFile))   deallocate(FERFromFile)
         if (allocated(DEPTime))       deallocate(DEPTime)
         if (allocated(DEPFromFile))   deallocate(DEPFromFile)
+        if (allocated(PHOTime))       deallocate(PHOTime)
+        if (allocated(PHOFromFile))   deallocate(PHOFromFile)
         if (allocated(OBSWETFTime))   deallocate(OBSWETFTime)
         if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
 

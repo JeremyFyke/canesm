@@ -747,6 +747,7 @@ contains
                                 !<we search for that year in the LUCFile
         integer, pointer :: fixedYearFER !<Set the year to use for fertilizer if fertilizeron is false.
         integer, pointer :: fixedYearDEP !<Set the year to use for deposition if depositionon is false.
+        integer, pointer :: fixedYearPHO !<Set the year to use for phosphorus mask.
         integer, pointer :: fixedYearOBSWETF !< set the year to use for observed wetland fraction if transientOBSWETF is false.
 
         integer, pointer :: idisp    !< if idisp=0, vegetation displacement heights are ignored,
@@ -844,6 +845,7 @@ contains
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
         logical, pointer :: depositionon
+        logical, pointer :: phosphoruson
         logical, pointer :: transientCO2
         logical, pointer :: transientCH4
         logical, pointer :: transientPOPD
@@ -962,6 +964,7 @@ contains
         real, pointer, dimension(:,:)   :: soilPHrow
         real, pointer, dimension(:,:)   :: nfertilrow
         real, pointer, dimension(:,:)   :: ndepositrow
+        real, pointer, dimension(:,:)   :: phosphrrow
         real, pointer, dimension(:,:,:) :: btermrow
         real, pointer, dimension(:,:)   :: ltermrow
         real, pointer, dimension(:,:,:) :: mtermrow
@@ -1258,6 +1261,7 @@ contains
         real, pointer, dimension(:)   :: soilPHgat
         real, pointer, dimension(:)   :: nfertilgat
         real, pointer, dimension(:)   :: ndepositgat
+        real, pointer, dimension(:)   :: phosphrgat
         real, pointer, dimension(:,:) :: btermgat
         real, pointer, dimension(:)   :: ltermgat
         real, pointer, dimension(:,:) :: mtermgat
@@ -2123,6 +2127,7 @@ contains
         fertilizeron      => c_switch%fertilizeron
         transientFER      => c_switch%transientFER
         depositionon      => c_switch%depositionon
+        phosphoruson      => c_switch%phosphoruson
         transientDEP      => c_switch%transientDEP
         transientCO2      => c_switch%transientCO2
         transientCH4      => c_switch%transientCH4
@@ -2131,6 +2136,7 @@ contains
         fixedYearLUC      => c_switch%fixedYearLUC
         fixedYearFER      => c_switch%fixedYearFER
         fixedYearDEP      => c_switch%fixedYearDEP
+        fixedYearPHO      => c_switch%fixedYearPHO
         transientOBSWETF  => c_switch%transientOBSWETF
         fixedYearOBSWETF  => c_switch%fixedYearOBSWETF
         inibioclim        => c_switch%inibioclim
@@ -2268,6 +2274,7 @@ contains
         soilPHrow         => vrot%soilPH
         nfertilrow        => vrot%nfertil
         ndepositrow       => vrot%ndeposit
+        phosphrrow        => vrot%phosphr
         btermrow          => vrot%bterm
         ltermrow          => vrot%lterm
         mtermrow          => vrot%mterm
@@ -2591,6 +2598,7 @@ contains
         soilPHgat         => vgat%soilPH
         nfertilgat        => vgat%nfertil
         ndepositgat       => vgat%ndeposit
+        phosphrgat        => vgat%phosphr
         smfuncveggat      => vgat%smfuncveg
         btermgat          => vgat%bterm
         ltermgat          => vgat%lterm
@@ -2919,6 +2927,7 @@ contains
             if (Ncycle_on) then  !> Read in the inputs for a run with Nitrogen cycle component turned on
                if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput('FER',longitude,latitude) ! Fertilizer
                if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput('DEP',longitude,latitude) ! Deposition
+               if (phosphoruson .or. (fixedYearPHO .ne. -9999)) call getInput('PHO',longitude,latitude) ! Phosphorus mask
             endif
 
         end if
@@ -3245,10 +3254,10 @@ contains
                     litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,           &
                     ipeatlandgat, pddgat, bnfgat, bnfveggat, bnf_anthropgat, &
                     bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,      &
-                    nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,       &
-                    no_nitgat, no_nitveggat, no_denitgat, no_denitveggat,    &
-                    no_nitdenitgat, no_nitdenitveggat, n2o_nitgat,           &
-                    n2o_nitveggat, n2o_denitgat, n2o_denitveggat,            &
+                    phosphrgat, nh4_massgat, no3_massgat, nitrifgat,         &
+                    nitrifveggat, no_nitgat, no_nitveggat, no_denitgat,      &
+                    no_denitveggat, no_nitdenitgat, no_nitdenitveggat,       &
+                    n2o_nitgat, n2o_nitveggat, n2o_denitgat, n2o_denitveggat,&
                     n2o_nitdenitgat, n2o_nitdenitveggat, n2_denitgat,        &
                     n2_denitveggat, nvolgat, nvolveggat, nleachgat,          &
                     nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat,    &
@@ -3332,10 +3341,10 @@ contains
                     litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,           &
                     ipeatlandrow,pddrow, bnfrow, bnfvegrow, bnf_anthroprow,  &
                     bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,      &
-                    nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow,       &
-                    no_nitrow, no_nitvegrow, no_denitrow, no_denitvegrow,    &
-                    no_nitdenitrow, no_nitdenitvegrow, n2o_nitrow,           &
-                    n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,            &
+                    phosphrrow, nh4_massrow, no3_massrow, nitrifrow,         &
+                    nitrifvegrow, no_nitrow, no_nitvegrow, no_denitrow,      &
+                    no_denitvegrow, no_nitdenitrow, no_nitdenitvegrow,       &
+                    n2o_nitrow, n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,&
                     n2o_nitdenitrow, n2o_nitdenitvegrow, n2_denitrow,        &
                     n2_denitvegrow, nvolrow, nvolvegrow, nleachrow,          &
                     nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row,    &
@@ -3455,7 +3464,7 @@ contains
                     ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss,             &
                     rmlcsmoss,rmlgsmoss,rmlcmoss,rmlgmoss,                          &
                     Cmossmasgat, dmossgat, iday, pddgat, GLEAFMASGAT, NGLEAFMASGAT, &
-                    Ncycle_on, vcmax0gat)
+                    Ncycle_on, vcmax0gat, phosphrgat, phosphoruson)
 
             !-----------------------------------------------------------------------
             !          * WATER BUDGET CALCULATIONS.
@@ -3539,8 +3548,9 @@ contains
                         &       BIGAT,         THPGAT,      thicegacc_t, DLATGAT,        &
                         &       ch4concgat,    GRAV,        RHOW,        RHOICE,         &
                         &       leapnow,       Ncycle_on,   CFLUX_GAacc_t, soilPHgat,    &
-                        &       USTARBS_GAacc_t, nfertilgat,ndepositgat, ROFBacc_t,      &
-                        &       QFCacc_t,      co2concgat,  daylgat,     dayl_maxgat,    &
+                        &       USTARBS_GAacc_t, nfertilgat,ndepositgat, phosphrgat,     &
+                        &       ROFBacc_t,     QFCacc_t,    co2concgat,  daylgat,        &
+                        &       dayl_maxgat,                                             &
                         !------ inputs used by ctem are above this line ----------------
                         &       stemmassgat,   stemmassgat_ns,           stemmassgat_s,  &
                         &       rootmassgat,   rootmassgat_ns,           rootmassgat_s,  &

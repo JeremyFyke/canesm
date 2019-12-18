@@ -26,8 +26,8 @@
      &                     slopefrac,bi,thpor,   thiceg,    currlat,      &
      &                     ch4conc,  GRAV,       RHOW,      RHOICE,       &
      &                     leapnow,  Ncycle_on,  CFLUX_GA,  soilPH,       &
-     &                     USTARBS_GA, nfertil,  ndeposit,  ROFB,         &
-     &                     QFC,      co2conc,    dayl,      dayl_max,     &
+     &                     USTARBS_GA, nfertil,  ndeposit,  phosphr,      &
+     &                     ROFB,     QFC,        co2conc,   dayl,dayl_max,&
 !    -------------- inputs used by ctem are above this line ----------
 !
      &                    stemmass, stemmass_ns, stemmass_s,              &
@@ -456,6 +456,7 @@ real, dimension(ilg,icc), intent(out)  :: rootns2s      !< carbon flux from non-
 
 real, dimension(ilg), intent(in)          :: nfertil                !<N fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 real, dimension(ilg), intent(in)          :: ndeposit               !<N deposition \f$(g N m^{-2} yr^{-1}\f$
+real, dimension(ilg), intent(in)          :: phosphr                !<Phosphorus mask
 real, dimension(ilg), intent(in)          :: soilPH                 !<soil PH
 real, dimension(ilg,iccp1), intent(inout) :: nh4_mass               !<ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
 real, dimension(ilg,iccp1), intent(inout) :: no3_mass               !<nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
@@ -2375,17 +2376,16 @@ if (Ncycle_on) then
                     fcancmx,               delzw,                 sort,                  deltat,               &
                     ipeatland,             ROFB,                  CFLUX_GA,              USTARBS_GA,           &
                     QFC,                   rootdpth,              soilPH,                nfertil,              &
-                    ndeposit,              ntchlveg,              ntchsveg,              ntchrveg,             &
-                    gleafmas,              gleafmas_ns,           gleafmas_s,            bleafmas,             &
-                    stemmass,              stemmass_ns,           stemmass_s,            rootmass,             &
-                    rootmass_ns,           rootmass_s,            litrmass,              soilcmas,             &
-                    leafns2s,              stemns2s,              rootns2s,              nol2pfts,             &
-                    tltrleaf,              tltrstem,              tltrroot,              gl2bl_grass_cflux,    &
-                    bl2ltr_grass_cflux,    re_alloc_sr2l,         ailcg,                 lfthrs,               &
-                    co2conc,                                                                                   &
-                    afrleaf_redu_nh,       afrleaf_redu_sh,       lygleafmasmax,         lystemmassmax,        &
-                    lyrootmassmax,         humtrsvg,              ltrestep,              screstep,             &
-                    dayl,                  dayl_max,                                                           &
+                    ndeposit,              phosphr,               ntchlveg,              ntchsveg,             &
+                    ntchrveg,              gleafmas,              gleafmas_ns,           gleafmas_s,           &
+                    bleafmas,              stemmass,              stemmass_ns,           stemmass_s,           &
+                    rootmass,              rootmass_ns,           rootmass_s,            litrmass,             &
+                    soilcmas,              leafns2s,              stemns2s,              rootns2s,             &
+                    nol2pfts,              tltrleaf,              tltrstem,              tltrroot,             &
+                    gl2bl_grass_cflux,     bl2ltr_grass_cflux,    re_alloc_sr2l,         ailcg,                &
+                    lfthrs,                co2conc,               afrleaf_redu_nh,       afrleaf_redu_sh,      &
+                    lygleafmasmax,         lystemmassmax,         lyrootmassmax,         humtrsvg,             &
+                    ltrestep,              screstep,              dayl,                  dayl_max,             &
                     ngleafmas,             ngleafmas_g,           ngleafmas_ns,                                &
                     ngleafmas_s,           nbleafmas,             nbleafmas_g,           nstemmass,            &
                     nstemmass_g,           nstemmass_ns,          nstemmass_s,           nrootmass,            &

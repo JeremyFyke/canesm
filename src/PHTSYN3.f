@@ -168,7 +168,7 @@ C!
      3                   XDIFFUS, ILG,    IL1,      IL2,      IG,
      4                   ICC,     ISNOW,  SLAI,     THFC,     THLW,
      5                   FCANCMX, L2MAX,  NOL2PFTS, GLEAFMAS, NGLEAFMAS,
-     6                   Ncycle_on, iday, RADJ,
+     6                   Ncycle_on, iday, RADJ,  phosphr,  phosphoruson,
 C    -------------------- INPUTS ABOVE, OUTPUTS BELOW ---------------
      5                   RC,      CO2I1,  CO2I2,    AN_VEG,  RML_VEG,
      6                   DAYL,    DAYL_MAX, VCMAX0)
@@ -231,7 +231,8 @@ C
       use ctem_params, only : KN,TUP,TLOW,alpha_phtsyn,omega_phtsyn,
      1                        ISC4,MM,BB,VPD0,SN,SMSCALE,VMAX,REQITER,
      2                        CO2IMAX,BETA1,BETA2,INICO2I,CHI,RMLCOEFF,
-     3                        GAMMA_W,GAMMA_M,ALPHA_VCMAX,BETA_VCMAX
+     3                        GAMMA_W,GAMMA_M,ALPHA_VCMAX,BETA_VCMAX,
+     4                        ALPHA_VCMAX_PHO,BETA_VCMAX_PHO
 
 
       IMPLICIT NONE
@@ -357,8 +358,10 @@ C     -------- NITROGEN CYCLE RELATED VARIABLES
       REAL VCMAX0(ILG,ICC)     !<max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
       REAL GLEAFMAS(ILG,ICC)   !<GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
       LOGICAL Ncycle_on        !<True if simulation includes Nitrogen Cycle processes
+      LOGICAL phosphoruson     !<True if simulation includes Phosphorus mask
       integer iday             !<day of year
       REAL RADJ(ILG)           !<Latitude of grid cell (positive north of equator) [rad] \f$(\varphi)\f$
+      REAL phosphr(ilg)        !<Phosphorus mask
 
 C     -----------------------------------------------------------------
 ! C
@@ -785,27 +788,20 @@ C>
              NGLEAFMAS0(I,M) = NGLEAFMAS(I,M)/FPAR(I,M)
              IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M) = 0.0
              IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0) THEN
-                VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+
-     &                       BETA_VCMAX(SORT(M)) !similar to Eq. (2) in Qian et al. (2019)
+
+               if (phosphoruson .and. phosphr(i).eq.1.0 ) then ! Phosphorus mask
+                  VCMAX0(I,M)= ALPHA_VCMAX_PHO(SORT(M))*NGLEAFMAS0(I,M)+
+     &                         BETA_VCMAX_PHO(SORT(M))
+               else ! NO Phosphorus mask, similar to Eq. (2) in Qian et al. (2014?)
+                  VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+
+     &                         BETA_VCMAX(SORT(M))
+               endif
 
                VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
                VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
              ELSE
                VCMAX0(I,M)= VMAX(SORT(M))
              ENDIF
-
-
-!            !Based on leaf C:N ratio
-!            !we have decided to stop using this as it leads to a wrong seasonality
-!            !for the vcmax
-!            IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0 ) THEN
-!               VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*
-!     &                        (NGLEAFMAS(I,M)/(1000.*GLEAFMAS(I,M)))
-!               VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
-!               VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))
-!            ELSE
-!               VCMAX0(I,M)= VMAX(SORT(M))
-!            ENDIF
 
           ELSE !N cyle is off
 

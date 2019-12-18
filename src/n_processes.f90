@@ -8,12 +8,12 @@
 
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, iday, iyear, radj, daylngth,      &
                        lfstatus, THFC, THLW, fcancmx, delzw, sort, deltat, ipeatland, ROFB, CFLUX_GA, USTARBS_GA,     &
-                       QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, ntchrveg, gleafmas, gleafmas_ns, &
-                       gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s,    &
-                       litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot,      &
-                       gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, &
-                       afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltrestep, screstep,    &
-                       dayl, dayl_max,                                                                                &
+                       QFC, rootdpth, soilPH, nfertil, ndeposit, phosphr, ntchlveg, ntchsveg, ntchrveg, gleafmas,     &
+                       gleafmas_ns, gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, rootmass, rootmass_ns,   &
+                       rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, tltrleaf, tltrstem,    &
+                       tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, ailcg, lfthrs, co2conc,        &
+                       afrleaf_redu_nh, afrleaf_redu_sh, lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg,       &
+                       ltrestep, screstep, dayl, dayl_max,                                                            &
 !-------------------- inputs above this line
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, nstemmass,          &
                        nstemmass_g, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s,     &
@@ -94,6 +94,7 @@ real,intent(in), dimension(ilg,ignd)     :: THLW               !<input: wilting 
 real,intent(in), dimension(ilg)          :: soilPH             !<soil PH
 real,intent(in), dimension(ilg)          :: nfertil            !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
 real,intent(in), dimension(ilg)          :: ndeposit           !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+real,intent(in), dimension(ilg)          :: phosphr            !<Phosphorus mask
 real,intent(in), dimension(ilg)          :: CFLUX_GA           !<aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
 real,intent(in), dimension(ilg)          :: USTARBS_GA         !<Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
 real,intent(in), dimension(ilg)          :: ROFB               !<Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$

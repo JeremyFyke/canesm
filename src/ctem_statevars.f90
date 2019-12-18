@@ -69,8 +69,11 @@ type ctem_switches
     logical :: transientFER     !< use fertilizertime series, if false, fixedYearFER is used
 
     logical :: depositionon     !<If true then deposition is read in from DEPFile and changes annually
+    logical :: phosphoruson     !<If true then phosphorus mask is read in from PHOFile
     character(350) :: DEPFile   !<Location of the netcdf file containing deposition information
+    character(350) :: PHOFile   !<Location of the netcdf file containing phosphorus mask information
     integer :: fixedYearDEP     !<Set the year to use for deposition if depositionon is false.
+    integer :: fixedYearPHO     !<Set the year to use for phosphorus mask
     logical :: transientDEP     !< use depositiontime series, if false, fixedYearDEP is used
 
     logical :: transientOBSWETF    !< use observed wetland fraction time series, otherwise use fixedYearOBSWETF
@@ -366,6 +369,7 @@ type veg_rot
     real, allocatable, dimension(:,:) :: soilPH                !<soil PH
     real, allocatable, dimension(:,:) :: nfertil               !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:,:) :: ndeposit              !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+    real, allocatable, dimension(:,:) :: phosphr               !<Phosphorus mask
     real, allocatable, dimension(:,:) :: lterm                 !<lightning term for fire probabilty calc
     real, allocatable, dimension(:,:) :: extnprob              !<fire extingushing probability
     real, allocatable, dimension(:,:) :: prbfrhuc              !<probability of fire due to human causes
@@ -637,6 +641,7 @@ type veg_gat
     real, allocatable, dimension(:)   :: soilPH     !<soil PH
     real, allocatable, dimension(:)   :: nfertil    !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:)   :: ndeposit   !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
+    real, allocatable, dimension(:)   :: phosphr    !<Phosphorus mask
     real, allocatable, dimension(:,:) :: bterm      !<biomass term for fire probabilty calc
     real, allocatable, dimension(:)   :: lterm      !<lightning term for fire probabilty calc
     real, allocatable, dimension(:,:) :: mterm      !<moisture term for fire probabilty calc
@@ -1966,6 +1971,7 @@ allocate(vrot%pftexist(nlat,nmos,icc),&
          vrot%soilPH (nlat,nmos),&
          vrot%nfertil (nlat,nmos),&
          vrot%ndeposit (nlat,nmos),&
+         vrot%phosphr (nlat,nmos),&
          vrot%lterm   (nlat,nmos),&
          vrot%extnprob(nlat,nmos),&
          vrot%prbfrhuc(nlat,nmos),&
@@ -2181,6 +2187,7 @@ allocate(vgat%grclarea(ilg),&
          vgat%soilPH (ilg),&
          vgat%nfertil (ilg),&
          vgat%ndeposit (ilg),&
+         vgat%phosphr (ilg),&
          vgat%extnprob (ilg),&
          vgat%prbfrhuc (ilg),&
          vgat%dayl_max (ilg),&

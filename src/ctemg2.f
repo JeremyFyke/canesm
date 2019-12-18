@@ -55,7 +55,7 @@
      4      litrmsmossgat,peatdepgat,Cmossmasgat,dmossgat,
      5      ipeatlandgat, pddgat,bnfgat,bnfveggat,bnf_anthropgat,
      6      bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat,
-     7      nh4_massgat, no3_massgat, nitrifgat, nitrifveggat,
+     7      phosphrgat, nh4_massgat, no3_massgat,nitrifgat,nitrifveggat,
      8      no_nitgat, no_nitveggat, no_denitgat, no_denitveggat,
      9      no_nitdenitgat, no_nitdenitveggat, n2o_nitgat,
      +      n2o_nitveggat, n2o_denitgat, n2o_denitveggat,
@@ -145,7 +145,7 @@ c
      4      litrmsmossrow,peatdeprow,Cmossmasrow,dmossrow,
      5      ipeatlandrow,pddrow,bnfrow,bnfvegrow,bnf_anthroprow,
      6      bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow,
-     7      nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow,
+     7      phosphrrow, nh4_massrow, no3_massrow,nitrifrow,nitrifvegrow,
      8      no_nitrow, no_nitvegrow, no_denitrow, no_denitvegrow,
      9      no_nitdenitrow, no_nitdenitvegrow, n2o_nitrow,
      +      n2o_nitvegrow, n2o_denitrow, n2o_denitvegrow,
@@ -449,7 +449,7 @@ c--- Nitrogen related variables
       real bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg),
      +     bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg),
      +     ndepositgat(ilg), nh4_massgat(ilg,iccp1),
-     +     no3_massgat(ilg,iccp1), nitrifgat(ilg),
+     +     no3_massgat(ilg,iccp1), nitrifgat(ilg),phosphrgat(ilg),
      +     nitrifveggat(ilg,iccp1), no_nitgat(ilg),
      +     no_nitveggat(ilg,iccp1), no_denitgat(ilg),
      +     no_denitveggat(ilg,iccp1), no_nitdenitgat(ilg),
@@ -512,7 +512,7 @@ c--- Nitrogen related variables
      +    no_nitdenitvegrow(nlat,nmos,iccp1), n2o_nitrow(nlat,nmos),
      +     n2o_nitvegrow(nlat,nmos,iccp1), n2o_denitrow(nlat,nmos),
      +     n2o_denitvegrow(nlat,nmos,iccp1),
-     +     n2o_nitdenitrow(nlat,nmos),
+     +     n2o_nitdenitrow(nlat,nmos), phosphrrow(nlat,nmos),
      +     n2o_nitdenitvegrow(nlat,nmos,iccp1),n2_denitrow(nlat,nmos),
      +     n2_denitvegrow(nlat,nmos,iccp1),nvolrow(nlat,nmos),
      +     nvolvegrow(nlat,nmos,iccp1),nleachrow(nlat,nmos),
@@ -617,6 +617,7 @@ c----------------------------------------------------------------------
           soilPHgat(k)       = soilPHrow(ilmos(k),jlmos(k))
           nfertilgat(k)      = nfertilrow(ilmos(k),jlmos(k))
           ndepositgat(k)     = ndepositrow(ilmos(k),jlmos(k))
+          phosphrgat(k)      = phosphrrow(ilmos(k),jlmos(k))
           nitrifgat(k)       = nitrifrow(ilmos(k),jlmos(k))
           no_nitgat(k)       = no_nitrow(ilmos(k),jlmos(k))
           no_denitgat(k)     = no_denitrow(ilmos(k),jlmos(k))

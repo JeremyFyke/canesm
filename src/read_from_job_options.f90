@@ -36,6 +36,7 @@ contains
         logical, pointer :: lnduseon
         logical, pointer :: fertilizeron
         logical, pointer :: depositionon
+        logical, pointer :: phosphoruson
         integer, pointer :: spinfast
         logical, pointer :: transientCO2
         character(:), pointer :: CO2File
@@ -53,11 +54,13 @@ contains
         character(:), pointer :: LUCFile
         character(:), pointer :: FERFile
         character(:), pointer :: DEPFile
+        character(:), pointer :: PHOFile
         integer, pointer :: fixedYearLUC
         integer, pointer :: fixedYearFER
         logical, pointer :: transientFER
         integer, pointer :: fixedYearDEP
         logical, pointer :: transientDEP
+        integer, pointer :: fixedYearPHO
         logical, pointer :: transientOBSWETF
         character(:), pointer :: OBSWETFFile
         integer, pointer :: fixedYearOBSWETF
@@ -146,9 +149,12 @@ contains
         fixedYearFER, &
         transientFER, &
         depositionon, &
-        DEPFile,      &
         fixedYearDEP, &
+        DEPFile,      &
         transientDEP, &
+        phosphoruson, &
+        PHOFile,      &
+        fixedYearPHO, &
         PFTCompetition, &
         inibioclim, &
         start_bare, &
@@ -212,12 +218,15 @@ contains
         lnduseon        => c_switch%lnduseon
         fertilizeron    => c_switch%fertilizeron
         depositionon    => c_switch%depositionon
+        phosphoruson    => c_switch%phosphoruson
         LUCFile         => c_switch%LUCFile
         FERFile         => c_switch%FERFile
         DEPFile         => c_switch%DEPFile
+        PHOFile         => c_switch%PHOFile
         fixedYearLUC    => c_switch%fixedYearLUC
         fixedYearFER    => c_switch%fixedYearFER
         fixedYearDEP    => c_switch%fixedYearDEP
+        fixedYearPHO    => c_switch%fixedYearPHO
         spinfast        => c_switch%spinfast
         transientCO2    => c_switch%transientCO2
         CO2File         => c_switch%CO2File
