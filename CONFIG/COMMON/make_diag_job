@@ -329,6 +329,9 @@ cat >> $jobdefs << end_jobdefs
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
 
+  # List of time series variables to load
+  tser_load_vars="${tser_load_vars}"
+
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
   mdeleteBE_bexfer="${mdeleteBE_bexfer}" # =off to delete files on frontend, =on to delete files on backend
