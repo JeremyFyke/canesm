@@ -45,8 +45,15 @@ while [[ "$#" -gt 0 ]]; do
   esac
   shift
 done
-if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+# check that the model job is provided and exists
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB" ] ; then
   echo "$Usage"
+  exit 1
+fi
+# check that $runid=$runid_env
+if [ "$runid" != "$runid_env" ]; then
+  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
   exit 1
 fi
 echo use_local_phys_parm=$use_local_phys_parm
