@@ -8,6 +8,7 @@ canesm_cfg_file=canesm.cfg	# config file
 
 archive_class=crd_cccma 	# long term
 #archive_class=crd_short_term 	# short term
+archive_user=unknown            # insert username of the RS archive, if you know (e.g cpd103)
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -135,14 +136,19 @@ echo runid_in=${runid_in} date_in=${date_in}
 echo runid_out=${runid_out} date_out=${date_out}
 
 # find the latest "rs" archive
+if [ "$archive_user" = "unknown" -o "$archive_user" = "" ] ; then
+  archive_user_arg="-U"
+else
+  archive_user_arg="-u $archive_user"
+fi
 hpcarchive_pfx="rs_${runid_in}_${date_in}_"
-hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
+hpcarchive=`hpcarchive -p $archive_class $archive_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
 if [ "$hpcarchive" = "" ] ; then
   echo "WARNING: no HPC archive is found with prefix: $hpcarchive_pfx!"
   # if not found, try "mc" archive
   hpcarchive_pfx="mc_${runid_in}_${date_in}_"
   echo "Try another prefix: $hpcarchive_pfx"
-  hpcarchive=`hpcarchive -p $archive_class -U -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
+  hpcarchive=`hpcarchive -p $archive_class $archive_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1`
   if [ "$hpcarchive" = "" ] ; then
     echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
     exit 1
