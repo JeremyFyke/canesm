@@ -424,17 +424,22 @@ do 270 j= 1, icc
      total_nuptake_a_ptnl = nuptakeveg_a_ptnl_nh4(i,j) + nuptakeveg_a_ptnl_no3(i,j)
 
      !--- calculate actual active N uptake
-      if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
+      !if (ndemandveg_wp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
+      if (ndemandveg_wp_npp(i,j) .ge. (total_nuptake_p+total_nuptake_a_ptnl)) then
 
           nuptakeveg_a_actl_nh4(i,j)= nuptakeveg_a_ptnl_nh4(i,j)
           nuptakeveg_a_actl_no3(i,j)= nuptakeveg_a_ptnl_no3(i,j)
 
-      elseif ((ndemandveg_wp(i,j) .ge. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
+      !elseif ((ndemandveg_wp(i,j) .ge. total_nuptake_p) .and. (ndemandveg_wp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
+      elseif ((ndemandveg_wp_npp(i,j) .ge. total_nuptake_p) .and. (ndemandveg_wp_npp(i,j) .lt. (total_nuptake_p+total_nuptake_a_ptnl))) then
 
-          nuptakeveg_a_actl_nh4(i,j)= (ndemandveg_wp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)
-          nuptakeveg_a_actl_no3(i,j)= (ndemandveg_wp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)
+          !nuptakeveg_a_actl_nh4(i,j)= (ndemandveg_wp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)
+          !nuptakeveg_a_actl_no3(i,j)= (ndemandveg_wp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)
+          nuptakeveg_a_actl_nh4(i,j)= (ndemandveg_wp_npp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_nh4(i,j)/total_nuptake_a_ptnl)
+          nuptakeveg_a_actl_no3(i,j)= (ndemandveg_wp_npp(i,j)-total_nuptake_p)*(nuptakeveg_a_ptnl_no3(i,j)/total_nuptake_a_ptnl)
 
-      elseif (ndemandveg_wp(i,j) .lt. total_nuptake_p) then
+      !elseif (ndemandveg_wp(i,j) .lt. total_nuptake_p) then
+      elseif (ndemandveg_wp_npp(i,j) .lt. total_nuptake_p) then
 
           nuptakeveg_a_actl_nh4(i,j)= 0.0
           nuptakeveg_a_actl_no3(i,j)= 0.0
