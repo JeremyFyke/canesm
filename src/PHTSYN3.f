@@ -789,18 +789,18 @@ C>
              IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M) = 0.0
              IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0) THEN
 
-               !if (phosphoruson .and. phosphr(i).eq.1.0 ) then ! Phosphorus mask
-      	       if (phosphoruson .and. phosphr(i).le.1.0 .and.
-     &                                phosphr(i).gt.0.0) then ! Phosphorus mask\
+               if (phosphoruson .and. phosphr(i).eq.1.0 ) then ! Phosphorus mask
+!      	       if (phosphoruson .and. phosphr(i).le.1.0 .and.
+!     &                                phosphr(i).gt.0.0) then ! Phosphorus mask\
 
-!                  VCMAX0(I,M)= ALPHA_VCMAX_PHO(SORT(M))*NGLEAFMAS0(I,M)+
-!     &                         BETA_VCMAX_PHO(SORT(M))
+                  VCMAX0(I,M)= ALPHA_VCMAX_PHO(SORT(M))*NGLEAFMAS0(I,M)+
+     &                         BETA_VCMAX_PHO(SORT(M))
 
-                  VCMAX0(I,M)=(ALPHA_VCMAX(SORT(M))-
-     &                         ((ALPHA_VCMAX(SORT(M))-
-     &                          ALPHA_VCMAX_PHO(SORT(M)))*phosphr(i)))*
-     &                         NGLEAFMAS0(I,M)+
-     &                        BETA_VCMAX_PHO(SORT(M))
+!                  VCMAX0(I,M)=(ALPHA_VCMAX(SORT(M))-
+!     &                         ((ALPHA_VCMAX(SORT(M))-
+!     &                          ALPHA_VCMAX_PHO(SORT(M)))*phosphr(i)))*
+!     &                         NGLEAFMAS0(I,M)+
+!     &                        BETA_VCMAX_PHO(SORT(M))
 
                else ! NO Phosphorus mask, similar to Eq. (2) in Qian et al. (2019)
                   VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+

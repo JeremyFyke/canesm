@@ -315,15 +315,15 @@ do 120 j= 1,icc
        ngleafmas_resorped = nresorp_coeff(sort(j))*gleafltr_fr*ngleafmas(i,j)
 
        !resorped N from leaves to be allocated to stem and roots in proportion to their existing pool sizes
-       temp = nstemmass(i,j) + nrootmass(i,j)
+       temp = nstemmass_ns(i,j) + nrootmass_ns(i,j)
 
        !for now, we use the following condition to allow resorption only after
        !summer solstice and avoid it on occasions in the spring season when lfstatus becomes 3.
        if (ngleafmas_resorped.gt.0.0 .and. ( (radj(i).gt.0. .and. iday.ge.172) .or. &
                                              (radj(i).lt.0. .and. (iday.ge.356 .or. iday.le.172)))) then
           if (temp.gt.0.0) then
-             nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass(i,j)/temp
-             nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass(i,j)/temp
+             nresorpedveg_s(i,j) = ngleafmas_resorped*nstemmass_ns(i,j)/temp
+             nresorpedveg_r(i,j) = ngleafmas_resorped*nrootmass_ns(i,j)/temp
              temp = 0.0
           elseif (temp.eq.0.0) then
              ! since stem and root N pools are zero we can't proportionally allocate N
