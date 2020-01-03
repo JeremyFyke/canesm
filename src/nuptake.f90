@@ -36,8 +36,8 @@ subroutine nuptake(il1,                   il2,                  spinfast,       
                    !--- input variables above this line                                                       !
                    nrootmass,             nh4_mass,             no3_mass,                                     &
                    !--- variables updated above this line                                                     !
-                   ndemandveg_l,          ndemandveg_s,         ndemandveg_r,      ndemandveg_wp,             &
-                   ndemandveg_wp_npp,     nuptakeveg_p_nh4,     nuptakeveg_p_no3,  nuptakeveg_a_actl_nh4,     &
+                   ndemandveg_l_npp,      ndemandveg_s_npp,     ndemandveg_r_npp,  ndemandveg_wp_npp,         &
+                   ndemandveg_wp,         nuptakeveg_p_nh4,     nuptakeveg_p_no3,  nuptakeveg_a_actl_nh4,     &
                    nuptakeveg_a_actl_no3, nuptakeveg_nh4,       nuptakeveg_no3)
                    !--- output variables above this line
 
@@ -90,9 +90,9 @@ real,intent(inout),dimension(ilg,iccp1) :: no3_mass      !<nitrate (NO3-) mass f
 
 !----- outputs
 
-real,intent(out),dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: ndemandveg_s           !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(out),dimension(ilg,icc)   :: ndemandveg_r           !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_l_npp       !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_s_npp       !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(out),dimension(ilg,icc)   :: ndemandveg_r_npp       !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp          !<whole plant pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: ndemandveg_wp_npp      !<whole plant npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(out),dimension(ilg,icc)   :: nuptakeveg_nh4         !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -107,6 +107,7 @@ real,intent(out),dimension(ilg,icc)   :: nuptakeveg_a_actl_no3  !<actual active 
 integer i,j,k, k1, k2, m
 character(8) :: pftkind
 real :: temp, temp_nh4, temp_no3, temp_mineral, total_nuptake_p, total_nuptake_a_ptnl,diff
+real :: temp_s, temp_r
 real,dimension(ilg,icc)   :: qfc_rz                 !<water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
 real,dimension(ilg,icc)   :: rootzw                 !<water content in rooting zone (\f$g/m2\f$)
 real,dimension(ilg,icc)   :: nconc_rzw_nh4          !<ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
@@ -115,7 +116,9 @@ real,dimension(ilg,iccp1) :: nh4_mass_in            !<incoming ammonium (NH4+) p
 real,dimension(ilg,iccp1) :: no3_mass_in            !<incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: nrootmass_in           !<incoming root nitrogen mass before being updated (\f$g N/m^2\f$)
 real,dimension(ilg,icc)   :: finerootfr             !<fraction of fine roots for individual PFTs
-!real,dimension(ilg)       :: ndemand_wp                !<grid avg. nitrogen demand (\f$g N/m^2\f$)
+real,dimension(ilg,icc)   :: ndemandveg_l           !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_s           !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_r           !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_nh4  !<potential active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -124,11 +127,13 @@ real,dimension(ilg,icc)   :: ndeffrac_wp            !<N deficit fraction used to
 real,dimension(ilg,icc)   :: ndemand_l_coeff        !<coeff. for leaf N demand
 !-----
 
-temp    = 0.0
+temp  = 0.0
+temp_s= 0.0
+temp_r= 0.0
 temp_nh4= 0.0
 temp_no3= 0.0
 temp_mineral= 0.0
-diff    = 0.0
+diff  = 0.0
 total_nuptake_p= 0.0
 total_nuptake_a_ptnl= 0.0
 
@@ -142,6 +147,9 @@ do 100 i = il1, il2
        ndemandveg_l(i,j)     = 0.0
        ndemandveg_s(i,j)     = 0.0
        ndemandveg_r(i,j)     = 0.0
+       ndemandveg_l_npp(i,j) = 0.0
+       ndemandveg_s_npp(i,j) = 0.0
+       ndemandveg_r_npp(i,j) = 0.0
        ndemandveg_wp(i,j)    = 0.0
        ndemandveg_wp_npp(i,j)= 0.0
        nconc_rzw_nh4(i,j)    = 0.0
@@ -175,21 +183,38 @@ do 130 j= 1,icc
 
       if (fcancmx(i,j).gt.0.0) then
 
-         !if (ntchlveg(i,j).gt.0.0) then
-            ndemandveg_l(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
-         !endif
-         !if (ntchsveg(i,j).gt.0.0 .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-         if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-            ndemandveg_s(i,j)= (ntchsveg(i,j)*deltat/963.62)*1000./c2n_smin(sort(j))   !in (g N/m^2 day)
+         if (ntchlveg(i,j).gt.0.0) then !comment out +ve netchange if conditions if you wanna compare annual
+					                              !values of the two demands (npp-based & deficit)
+            ndemandveg_l_npp(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
          endif
-         !if (ntchrveg(i,j).gt.0.0) then
-            ndemandveg_r(i,j)= (ntchrveg(i,j)*deltat/963.62)*1000./c2n_rmin(sort(j))   !in (g N/m^2 day)
-         !endif
-         ndemandveg_wp_npp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)  !in (g N/m^2 day)
+         if (ntchsveg(i,j).gt.0.0 .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+         !if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
+            ndemandveg_s_npp(i,j)= (ntchsveg(i,j)*deltat/963.62)*1000./c2n_smin(sort(j))   !in (g N/m^2 day)
+         endif
+         if (ntchrveg(i,j).gt.0.0) then
+            ndemandveg_r_npp(i,j)= (ntchrveg(i,j)*deltat/963.62)*1000./c2n_rmin(sort(j))   !in (g N/m^2 day)
+         endif
+         ndemandveg_wp_npp(i,j)= ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)  !in (g N/m^2 day)
 
-         !--- grid avg. nitrogen demand
-         !ndemand_wp(i)  = ndemand_wp(i) + ndemandveg_wp(i,j)*fcancmx(i,j) !in (g N/m^2 day)
-         !write(*,*)'j, ntchgavg, ndemand= ',j, ntchgavg(i), ndemand(i)
+
+         !dcd-trees are assumed to be more efficient/productive than other pfts. increasing leaf N demand for
+         !dcd-trees will increase their gpp
+         if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+           temp  = 0.2*ndemandveg_l_npp(i,j)
+           !if ((ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j)).ne.0.0) then
+             !temp_s= ndemandveg_s_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
+             !temp_r= ndemandveg_r_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
+             !if (ndemandveg_s_npp(i,j).gt.temp*temp_s .and. ndemandveg_r_npp(i,j).gt.temp*temp_r) then
+                ndemandveg_l_npp(i,j) = ndemandveg_l_npp(i,j) + temp
+                !ndemandveg_s_npp(i,j) = ndemandveg_s_npp(i,j) - temp*temp_s
+                !ndemandveg_r_npp(i,j) = ndemandveg_r_npp(i,j) - temp*temp_r
+                ndemandveg_wp_npp(i,j)= ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)
+             !endif
+             temp  = 0.0
+             !temp_s= 0.0
+             !temp_r= 0.0
+           !endif
+         endif
 
      endif !fcancmx
 
@@ -201,9 +226,9 @@ do 130 j= 1,icc
 do 150 j= 1,icc
    pftkind = pftlist(j)
    do 160 i = il1, il2
-        ndemandveg_l(i,j)= 0.0
-        ndemandveg_s(i,j)= 0.0
-        ndemandveg_r(i,j)= 0.0
+        ! ndemandveg_l(i,j)= 0.0
+        ! ndemandveg_s(i,j)= 0.0
+        ! ndemandveg_r(i,j)= 0.0
       if (fcancmx(i,j).gt.0.0) then
 
        if (gleafmas(i,j).gt.0.0 .and. lfstatus(i,j).ne.3 .and. lfstatus(i,j).ne.4) then
@@ -221,47 +246,34 @@ do 150 j= 1,icc
 
        endif
        if (stemmass(i,j).gt.0.0 .and. ntchsveg(i,j).gt.0.0 ) then
-          !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
           ndemandveg_s(i,j)= stemmass(i,j)*1000./c2n_smin(sort(j))   !in (g N/m^2)
           ndemandveg_s(i,j)= max(0.0,ndemandveg_s(i,j) - nstemmass(i,j))
        endif
 
        if (rootmass(i,j).gt.0.0 .and. ntchrveg(i,j).gt.0.0 ) then
-          !---don't uptake N when no NPP. This should stop active N uptake when leaves are gone.
           ndemandveg_r(i,j)= rootmass(i,j)*1000./c2n_rmin(sort(j))   !in (g N/m^2)
           ndemandveg_r(i,j)= max(0.0,ndemandveg_r(i,j) - nrootmass(i,j))
        endif
        ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j) !in (g N/m^2)
 
-       ! !---coeff. for increasing ndemandveg_l in CO2 only runs
-       ! if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-       !    ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
-       !                                           +stemmass(i,j)*1000./c2n_smin(sort(j))  &
-       !                                           +rootmass(i,j)*1000./c2n_rmin(sort(j)))
-       ! else
-       !    ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
-       !                                           +rootmass(i,j)*1000./c2n_rmin(sort(j)))
-       ! endif
-       ! if (ndeffrac_wp(i,j) .lt. 0.15) then
-       !    ndemand_l_coeff(i,j)= 1.0
-       ! else
-       !    !(0.7-0.5)/(0.24-0.15) = 2.22
-       !    !0.5 is our usual ndemand_l_coeff
-       !    !0.7 is what we want it to be for CO2 only run by 2018
-       !    !0.12 and 0.24 are deficit fractions for PI and 2018 in CO2-only run
-       !    ndemand_l_coeff(i,j)= 1.0 + max(0.0,2.22*(ndeffrac_wp(i,j)-0.15))
-       ! ! endif
-       !
-       ! if (ndemand_l_coeff(i,j).gt.1.0 .and. pftkind.ne.'CropC3 ' .and. pftkind.ne.'CropC4 ') then !only for natural PFTs
-       !
-       !    diff = (ndemand_l_coeff(i,j)*ndemandveg_l(i,j)) - ndemandveg_l(i,j)
-       !    ndemandveg_l(i,j) = ndemand_l_coeff(i,j)*ndemandveg_l(i,j)
-       !    ndemandveg_r(i,j) = ndemand_l_coeff(i,j)*ndemandveg_r(i,j)
-       !    ndemandveg_s(i,j) = ndemand_l_coeff(i,j)*ndemandveg_s(i,j)
-       !    ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)
-       !
-       ! endif
-
+       !dcd-trees are assumed to be more efficient/productive than other pfts. increasing leaf N demand for
+       !dcd-trees will increase their gpp
+        if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+          temp  = 0.2*ndemandveg_l(i,j)
+         !if ((ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j)).ne.0.0) then
+           !temp_s= ndemandveg_s(i,j)/(ndemandveg_s(i,j)+ndemandveg_r(i,j))
+           !temp_r= ndemandveg_r(i,j)/(ndemandveg_s(i,j)+ndemandveg_r(i,j))
+           !if (ndemandveg_s(i,j).gt.temp*temp_s .and. ndemandveg_r(i,j).gt.temp*temp_r) then
+              ndemandveg_l(i,j) = ndemandveg_l(i,j) + temp
+              !ndemandveg_s(i,j) = ndemandveg_s(i,j) - temp*temp_s
+              !ndemandveg_r(i,j) = ndemandveg_r(i,j) - temp*temp_r
+              ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)
+           !endif
+           temp  = 0.0
+           !temp_s= 0.0
+           !temp_r= 0.0
+         !endif
+        endif
 
       endif !fcancmx
 
@@ -352,26 +364,6 @@ do 250 j= 1,icc
 
     if (fcancmx(i,j).gt.0.0) then
 
-      ! !---coeff. for active uptake
-      ! if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-      !    ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
-      !                                           +stemmass(i,j)*1000./c2n_smin(sort(j))  &
-      !                                           +rootmass(i,j)*1000./c2n_rmin(sort(j)))
-      ! else
-      !    ndeffrac_wp(i,j) = ndemandveg_wp(i,j)/((gleafmas(i,j)*1000./c2n_lmin(sort(j))) &
-      !                                           +rootmass(i,j)*1000./c2n_rmin(sort(j)))
-      ! endif
-      ! if (ndeffrac_wp(i,j) .lt. 0.15) then
-      !    nuptake_a_coeff(i,j)= 0.5
-      ! else
-      !    ! (0.7-0.5)/(0.24-0.15) = 2.22
-      !    ! 0.5 is our usual nuptake_a_coeff
-      !    ! 0.7 is what we want it to be for CO2 only run by 2018
-      !    ! 0.12 and 0.24 are deficit fractions for PI and 2018 in CO2-only run
-      !    nuptake_a_coeff(i,j)= 0.5 + min(0.3,max(0.,2.22*(ndeffrac_wp(i,j)-0.15)))
-      ! endif
-
-
       temp     = coeff_a*(finerootfr(i,j)*rootmass(i,j)*1000.) !rootmass converted to g.C/m2
 
       !temp_nh4= kphalf*rootdpth(i,j)  + (nh4_mass(i,j)/b_nh4)
@@ -446,15 +438,6 @@ do 270 j= 1, icc
 
       endif
       !
-
-      ! ! testing Vivek's suggestion ---\
-      ! nuptakeveg_p_nh4(i,j)= min(ndemandveg_wp(i,j),nh4_mass(i,j)/real(spinfast))
-      ! nuptakeveg_p_no3(i,j)= 0.0
-      ! nuptakeveg_a_actl_nh4(i,j)=0.0
-      ! nuptakeveg_a_actl_no3(i,j)=0.0
-      ! ! testing Vivek's suggestion ---/
-
-
       nuptakeveg_nh4(i,j)= nuptakeveg_p_nh4(i,j) + nuptakeveg_a_actl_nh4(i,j) !in (g N/m2 day)
       nuptakeveg_no3(i,j)= nuptakeveg_p_no3(i,j) + nuptakeveg_a_actl_no3(i,j) !in (g N/m2 day)
 

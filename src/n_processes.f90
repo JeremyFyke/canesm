@@ -657,14 +657,14 @@ do 140 j = 1, iccp1
      delzw, thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas,      &
      stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, afrleaf_redu_nh,&
      afrleaf_redu_sh, nrootmass, nh4_mass, no3_mass, ndemandveg_l,ndemandveg_s,&
-     ndemandveg_r, ndemandveg_wp, ndemandveg_wp_npp, nuptakeveg_p_nh4,         &
+     ndemandveg_r, ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4,         &
      nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,           &
      nuptakeveg_nh4, nuptakeveg_no3)
 
 !--- Nitrogen allocation to different plant's components
 
      call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, &
-     ndemandveg_s, ndemandveg_r, ndemandveg_wp, nuptakeveg_p_nh4,              &
+     ndemandveg_s, ndemandveg_r, ndemandveg_wp_npp, nuptakeveg_p_nh4,          &
      nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,       &
      gleafmas, gleafmas_ns, re_alloc_sr2l, ailcg, lfthrs,radj, iday, c2nveg_l, &
      c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,     &

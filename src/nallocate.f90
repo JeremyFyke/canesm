@@ -27,19 +27,19 @@
 
 
 
-subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,        &
-                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp,   &
-                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,        &
-                     deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,           &
-                     lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,        &
-                     c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,        &
-                     ntchsveg,         ntchrveg,         dayl,             dayl_max,                          &
-                     !--- input variables above this line                                                     !
-                     ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,    &
-                     nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,      nleafns2sveg,    &
-                     nstemns2sveg,     nrootns2sveg,                                                          &
-                     !--- variables updated above this line                                                   !
-                     nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,     &
+subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,         &
+                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp_npp,&
+                     nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,         &
+                     deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,            &
+                     lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,         &
+                     c2nveg_r,         leafns2s,         stemns2s,         rootns2s,         ntchlveg,         &
+                     ntchsveg,         ntchrveg,         dayl,             dayl_max,                           &
+                     !--- input variables above this line                                                      !
+                     ngleafmas,        ngleafmas_ns,     ngleafmas_s,      nstemmass,        nstemmass_ns,     &
+                     nstemmass_s,      nrootmass,        nrootmass_ns,     nrootmass_s,      nleafns2sveg,     &
+                     nstemns2sveg,     nrootns2sveg,                                                           &
+                     !--- variables updated above this line                                                    !
+                     nntchveg_l,       nntchveg_s,       nntchveg_r,       nallocveg_l,      nallocveg_s,      &
                      nallocveg_r,      nresorpedveg_s,   nresorpedveg_r,   nre_allocveg_s2l, nre_allocveg_r2l)
                      !--- output variables above this line
 
@@ -72,7 +72,7 @@ real,intent(in),dimension(ilg,icc)     :: fcancmx              !<max. fractional
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_l         !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_s         !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_r         !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(in),dimension(ilg,icc)     :: ndemandveg_wp        !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_wp_npp    !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: nuptakeveg_p_nh4     !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$
 real,intent(in),dimension(ilg,icc)     :: nuptakeveg_nh4       !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: nuptakeveg_p_no3     !<passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -216,15 +216,15 @@ do 120 j= 1,icc
      if (fcancmx(i,j).gt.0.0) then
 
         !A) in proportion to their demands:
-        if (ndemandveg_wp(i,j).gt.0.0) then
+        if (ndemandveg_wp_npp(i,j).gt.0.0) then
            !if ndemandveg_l/s/r(i,j) is zero then nallocveg_l/s/r(i,j) will be zero as well
-            nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp(i,j)
+            nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp_npp(i,j)
 
             if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !Grasses do not have a stem component
-               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp(i,j)
+               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp_npp(i,j)
             endif
 
-            nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp(i,j)
+            nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp_npp(i,j)
 
         !
         !B) in proportion to their minimum C:N ratios
