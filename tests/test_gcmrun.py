@@ -38,15 +38,15 @@ def check_gcmrun_shas(ensemble_info):
         print("     Checksum changes noted!       ")
         print("***********************************")
         for delta in sha_deltas:
-            print("File: {} Old Checksum: {} New Checksum: {}".format(
+            print("\tFile: {} \n\tOld Checksum: {} \n\t New Checksum: {}\n".format(
                             delta['file'],delta['old_sha'],delta['new_sha']))
         raise Exception("Changes in the gcmrun files!")
-
 
 def check_gcmrun_files(ensemble_info):
 
     ens = ensemble_info.ensemble
     sha = ensemble_info.sha['gcmrun']['files']
+    failed_stages = []
 
     # pause until run is finished
     job = ens.jobs[0]
@@ -57,8 +57,19 @@ def check_gcmrun_files(ensemble_info):
         file = pause_for_file(job, file, directory=queue_dir)
         for f in file:
             contents = job.load_file(f, directory=queue_dir)
-            assert 'Job Successful' in contents
+            if not 'Job Successful' in contents:
+                # store information on which stage failed
+                failed_stages.append(f)
 
+    # if a stage didn't produce the 'Job Successful' string, print info and throw exception
+    if failed_stages:
+        print("***********************************")
+        print("     Failed Stages noted!          ")
+        print("***********************************")
+        print("Unsuccessful stages:")
+        for stg in failed_stages:
+            print("\t{}".format(stg))
+        raise Exception("Failures noted in gcmrun!")
 
 def test_ensembles():
 
