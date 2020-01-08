@@ -11,6 +11,7 @@ def check_gcmrun_shas(ensemble_info):
 
     ens = ensemble_info.ensemble
     sha = ensemble_info.sha['gcmrun']['shas']
+    sha_deltas = []
 
     # pause until run is finished
     job = ens.jobs[0]
@@ -22,7 +23,24 @@ def check_gcmrun_shas(ensemble_info):
         pause_for_file(job, gcm_file, directory=gcm_folder)
         remote_sha = job.run_command(f'sha1sum {gcm_file}', setup_env=False, run_directory=gcm_folder)
         remote_sha = remote_sha.stdout.strip().split()[0]
-        assert s['sha'] == remote_sha
+        if not s['sha'] == remote_sha:
+            # store information about checksum change
+            delta_inf = {
+                    'file'      : file,
+                    'old_sha'   : s['sha'],
+                    'new_sha'   : remote_sha
+                }
+            sha_deltas.append(delta_inf)
+
+    # if deltas were noted, print info and throw exception
+    if sha_deltas:
+        print("***********************************")
+        print("     Checksum changes noted!       ")
+        print("***********************************")
+        for delta in sha_deltas:
+            print("File: {} Old Checksum: {} New Checksum: {}".format(
+                            delta['file'],delta['old_sha'],delta['new_sha']))
+        raise Exception("Changes in the gcmrun files!")
 
 
 def check_gcmrun_files(ensemble_info):
