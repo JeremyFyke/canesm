@@ -124,7 +124,6 @@ real,dimension(ilg)       :: nuptake_a_ptnl_nh4     !<grid avg. potential active
 real,dimension(ilg,icc)   :: nuptakeveg_a_ptnl_no3  !<potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_a_ptnl_no3     !<grid avg. potential active no3- uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: ndeffrac_wp            !<N deficit fraction used to calculate nuptake_a_coeff
-real,dimension(ilg,icc)   :: ndemand_l_coeff        !<coeff. for leaf N demand
 !-----
 
 temp  = 0.0
@@ -140,7 +139,6 @@ total_nuptake_a_ptnl= 0.0
 
 
 do 100 i = il1, il2
-       !ndemand_wp(i)        = 0.0
        nuptake_a_ptnl_nh4(i)= 0.0
        nuptake_a_ptnl_no3(i)= 0.0
     do 110 j = 1, icc
@@ -167,7 +165,6 @@ do 100 i = il1, il2
        nrootmass_in(i,j)   = 0.0
        finerootfr(i,j)     = 0.0
        ndeffrac_wp(i,j)    = 0.0
-       ndemand_l_coeff(i,j)= 1.0
 110 continue
     do 120 j = 1, iccp1
       no3_mass_in(i,j) = 0.0
@@ -183,12 +180,11 @@ do 130 j= 1,icc
 
       if (fcancmx(i,j).gt.0.0) then
 
-         if (ntchlveg(i,j).gt.0.0) then !comment out +ve netchange if conditions if you wanna compare annual
-					                              !values of the two demands (npp-based & deficit)
+         if (ntchlveg(i,j).gt.0.0) then !comment out these "+ve netchange if conditions" if you wanna compare
+					                              !annual values of the two demands (npp-based & pool-based)
             ndemandveg_l_npp(i,j)= (ntchlveg(i,j)*deltat/963.62)*1000./c2n_lmin(sort(j))   !in (g N/m^2 day)
          endif
          if (ntchsveg(i,j).gt.0.0 .and. pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
-         !if (pftkind.ne.'GrassC3 ' .and. pftkind.ne.'GrassC4 ') then
             ndemandveg_s_npp(i,j)= (ntchsveg(i,j)*deltat/963.62)*1000./c2n_smin(sort(j))   !in (g N/m^2 day)
          endif
          if (ntchrveg(i,j).gt.0.0) then
@@ -196,25 +192,24 @@ do 130 j= 1,icc
          endif
          ndemandveg_wp_npp(i,j)= ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)  !in (g N/m^2 day)
 
-
          !dcd-trees are assumed to be more efficient/productive than other pfts. increasing leaf N demand for
          !dcd-trees will increase their gpp
-         if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
-           temp  = 0.2*ndemandveg_l_npp(i,j)
-           !if ((ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j)).ne.0.0) then
-             !temp_s= ndemandveg_s_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
-             !temp_r= ndemandveg_r_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
-             !if (ndemandveg_s_npp(i,j).gt.temp*temp_s .and. ndemandveg_r_npp(i,j).gt.temp*temp_r) then
-                ndemandveg_l_npp(i,j) = ndemandveg_l_npp(i,j) + temp
+         !if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+            !temp  = 0.2*ndemandveg_l_npp(i,j)
+            !if ((ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j)).ne.0.0) then
+              !temp_s= ndemandveg_s_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
+              !temp_r= ndemandveg_r_npp(i,j)/(ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j))
+              !if (ndemandveg_s_npp(i,j).gt.temp*temp_s .and. ndemandveg_r_npp(i,j).gt.temp*temp_r) then
+                !ndemandveg_l_npp(i,j) = ndemandveg_l_npp(i,j) + temp
                 !ndemandveg_s_npp(i,j) = ndemandveg_s_npp(i,j) - temp*temp_s
                 !ndemandveg_r_npp(i,j) = ndemandveg_r_npp(i,j) - temp*temp_r
-                ndemandveg_wp_npp(i,j)= ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)
-             !endif
-             temp  = 0.0
-             !temp_s= 0.0
-             !temp_r= 0.0
-           !endif
-         endif
+                !ndemandveg_wp_npp(i,j)= ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)
+              !endif
+              !temp  = 0.0
+              !temp_s= 0.0
+              !temp_r= 0.0
+            !endif
+         !endif
 
      endif !fcancmx
 
@@ -256,25 +251,6 @@ do 150 j= 1,icc
        endif
        ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j) !in (g N/m^2)
 
-       !dcd-trees are assumed to be more efficient/productive than other pfts. increasing leaf N demand for
-       !dcd-trees will increase their gpp
-        if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
-          temp  = 0.2*ndemandveg_l(i,j)
-         !if ((ndemandveg_s_npp(i,j)+ndemandveg_r_npp(i,j)).ne.0.0) then
-           !temp_s= ndemandveg_s(i,j)/(ndemandveg_s(i,j)+ndemandveg_r(i,j))
-           !temp_r= ndemandveg_r(i,j)/(ndemandveg_s(i,j)+ndemandveg_r(i,j))
-           !if (ndemandveg_s(i,j).gt.temp*temp_s .and. ndemandveg_r(i,j).gt.temp*temp_r) then
-              ndemandveg_l(i,j) = ndemandveg_l(i,j) + temp
-              !ndemandveg_s(i,j) = ndemandveg_s(i,j) - temp*temp_s
-              !ndemandveg_r(i,j) = ndemandveg_r(i,j) - temp*temp_r
-              ndemandveg_wp(i,j)= ndemandveg_l(i,j) + ndemandveg_s(i,j) + ndemandveg_r(i,j)
-           !endif
-           temp  = 0.0
-           !temp_s= 0.0
-           !temp_r= 0.0
-         !endif
-        endif
-
       endif !fcancmx
 
 160 continue
@@ -309,6 +285,7 @@ do 170 j = 1, icc
 !----- passive nitrogen uptake
 
 do 200 j= 1,icc
+   pftkind = pftlist(j)
    do 210 i = il1, il2
 
       if (fcancmx(i,j).gt.0.0) then
@@ -316,6 +293,13 @@ do 200 j= 1,icc
         ! we need two coeffs to control how much of the NH4/NO3 is accessible
         nuptakeveg_p_nh4(i,j) = 0.5*qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
         nuptakeveg_p_no3(i,j) = 0.5*qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
+
+        !dcd-trees are assumed to take up more N than other pfts. increasing leaf N demand for
+        !dcd-trees will increase their gpp
+        !if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+        !  nuptakeveg_p_nh4(i,j) = 0.6*qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j) !in (g N/m2 day)
+        !  nuptakeveg_p_no3(i,j) = 0.6*qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j) !in (g N/m2 day)
+        !endif
 
         if(nuptakeveg_p_nh4(i,j).lt.0.0) then
             write(*,*)'Negative passive NH4+ uptake'

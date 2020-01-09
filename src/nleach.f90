@@ -20,7 +20,7 @@ subroutine leaching(il1, il2, spinfast, ROFB,              &
 ! 26 Nov 2018: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, nleach_coeff, ntolerance
+use ctem_params, only : ilg, ignd, icc, iccp1, pftlist, nleach_coeff, ntolerance
 
 implicit none
 
@@ -41,7 +41,8 @@ real,dimension(ilg,iccp1),intent(out)   :: nleachveg    !<nitrogen leaching from
 
 !----- local variables
 integer :: i,j
-real    :: temp
+character(8) :: pftkind
+real :: temp
 real,dimension(ilg,iccp1)               :: no3_mass_in  !<incoming nitarte (NO3-) pool before getting updated (\f$g N/m^2\f$)
 
 !--------------------------
@@ -56,9 +57,20 @@ do 110 j= 1, iccp1
 !--------------------------
 
 do 130 j= 1, iccp1
+   if (j.le.icc) then
+     pftkind = pftlist(j)
+   endif
+
    do 140 i = il1, il2
 
       nleachveg(i,j) = nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
+
+      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
+      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
+      !higher gpp
+      if (j.le.icc .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+        nleachveg(i,j) = 0.2*nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
+      endif
 
       if(nleachveg(i,j).lt.0.0) then
          write(*,*)'nleachveg lt zero at i=',i,' for pft=',j

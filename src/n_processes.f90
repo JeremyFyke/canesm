@@ -304,9 +304,9 @@ real,dimension(ilg,icc)   :: nuptakeveg_nh4   !<total nh4+ uptake for individual
 real,dimension(ilg)       :: nuptake_nh4      !<grid avg. total nh4+ uptake (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nuptakeveg_no3   !<total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg)       :: nuptake_no3      !<grid avg. total no3- uptake (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_l     !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_s     !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,dimension(ilg,icc)   :: ndemandveg_r     !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_l_npp !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_s_npp !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,dimension(ilg,icc)   :: ndemandveg_r_npp !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nntchveg_l       !<net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nntchveg_s       !<net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc)   :: nntchveg_r       !<net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
@@ -656,23 +656,23 @@ do 140 j = 1, iccp1
      call nuptake(il1, il2, spinfast, sort, nol2pfts, fcancmx, deltat, zbotw,  &
      delzw, thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas,      &
      stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, afrleaf_redu_nh,&
-     afrleaf_redu_sh, nrootmass, nh4_mass, no3_mass, ndemandveg_l,ndemandveg_s,&
-     ndemandveg_r, ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4,         &
-     nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3,           &
-     nuptakeveg_nh4, nuptakeveg_no3)
+     afrleaf_redu_sh, nrootmass, nh4_mass, no3_mass, ndemandveg_l_npp,         &
+     ndemandveg_s_npp, ndemandveg_r_npp, ndemandveg_wp_npp, ndemandveg_wp,     &
+     nuptakeveg_p_nh4, nuptakeveg_p_no3, nuptakeveg_a_actl_nh4,                &
+     nuptakeveg_a_actl_no3, nuptakeveg_nh4, nuptakeveg_no3)
 
 !--- Nitrogen allocation to different plant's components
 
-     call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l, &
-     ndemandveg_s, ndemandveg_r, ndemandveg_wp_npp, nuptakeveg_p_nh4,          &
-     nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,       &
-     gleafmas, gleafmas_ns, re_alloc_sr2l, ailcg, lfthrs,radj, iday, c2nveg_l, &
-     c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,     &
-     ntchrveg, dayl,dayl_max, ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, &
-     nstemmass_ns,                                                             &
-     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nleafns2sveg,          &
-     nstemns2sveg, nrootns2sveg, nntchveg_l, nntchveg_s, nntchveg_r,           &
-     nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, nresorpedveg_r,    &
+     call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ndemandveg_l_npp,&
+     ndemandveg_s_npp, ndemandveg_r_npp, ndemandveg_wp_npp, nuptakeveg_p_nh4,     &
+     nuptakeveg_nh4, nuptakeveg_p_no3, nuptakeveg_no3, tltrleaf, deltat,          &
+     gleafmas, gleafmas_ns, re_alloc_sr2l, ailcg, lfthrs,radj, iday, c2nveg_l,    &
+     c2nveg_s, c2nveg_r, leafns2s, stemns2s, rootns2s, ntchlveg, ntchsveg,        &
+     ntchrveg, dayl,dayl_max, ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass,    &
+     nstemmass_ns,                                                                &
+     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nleafns2sveg,             &
+     nstemns2sveg, nrootns2sveg, nntchveg_l, nntchveg_s, nntchveg_r,              &
+     nallocveg_l, nallocveg_s, nallocveg_r, nresorpedveg_s, nresorpedveg_r,       &
      nre_allocveg_s2l, nre_allocveg_r2l)
 
 

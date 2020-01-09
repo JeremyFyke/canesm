@@ -28,7 +28,7 @@
 
 
 subroutine nallocate(il1,              il2,              fcancmx,          spinfast,         lfstatus,         &
-                     sort,             ndemandveg_l,     ndemandveg_s,     ndemandveg_r,     ndemandveg_wp_npp,&
+                     sort,             ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, ndemandveg_wp_npp,&
                      nuptakeveg_p_nh4, nuptakeveg_nh4,   nuptakeveg_p_no3, nuptakeveg_no3,   tltrleaf,         &
                      deltat,           gleafmas,         gleafmas_ns,      re_alloc_sr2l,    ailcg,            &
                      lfthrs,           radj,             iday,             c2nveg_l,         c2nveg_s,         &
@@ -69,9 +69,9 @@ real,intent(in),dimension(ilg)         :: radj                 !<latitude in rad
 real,intent(in),dimension(ilg)         :: dayl_max             !<maximum daylength for at each location
 real,intent(in),dimension(ilg)         :: dayl                 !<daylength at each location
 real,intent(in),dimension(ilg,icc)     :: fcancmx              !<max. fractional coverage of ctem's 9 pfts
-real,intent(in),dimension(ilg,icc)     :: ndemandveg_l         !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(in),dimension(ilg,icc)     :: ndemandveg_s         !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-real,intent(in),dimension(ilg,icc)     :: ndemandveg_r         !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_l_npp     !<leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_s_npp     !<stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
+real,intent(in),dimension(ilg,icc)     :: ndemandveg_r_npp     !<root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: ndemandveg_wp_npp    !<whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
 real,intent(in),dimension(ilg,icc)     :: nuptakeveg_p_nh4     !<passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$
 real,intent(in),dimension(ilg,icc)     :: nuptakeveg_nh4       !<total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -218,14 +218,13 @@ do 120 j= 1,icc
         !A) in proportion to their demands:
         if (ndemandveg_wp_npp(i,j).gt.0.0) then
            !if ndemandveg_l/s/r(i,j) is zero then nallocveg_l/s/r(i,j) will be zero as well
-            nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l(i,j)/ndemandveg_wp_npp(i,j)
+            nallocveg_l(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_l_npp(i,j)/ndemandveg_wp_npp(i,j)
 
             if (pftkind .ne. 'GrassC3 ' .and. pftkind .ne. 'GrassC4 ') then !Grasses do not have a stem component
-               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/ndemandveg_wp_npp(i,j)
+               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s_npp(i,j)/ndemandveg_wp_npp(i,j)
             endif
 
-            nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/ndemandveg_wp_npp(i,j)
-
+            nallocveg_r(i,j) = (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r_npp(i,j)/ndemandveg_wp_npp(i,j)
         !
         !B) in proportion to their minimum C:N ratios
         else
@@ -283,10 +282,10 @@ do 120 j= 1,icc
          nallocveg_l(i,j)= 0.0 ! no allocation to leaves during fall season
 
          !now adjust nallocveg_s and nallocveg_r
-         temp = ndemandveg_s(i,j) + ndemandveg_r(i,j)
+         temp = ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)
          if (temp.gt.0.0) then
-            nallocveg_s(i,j)= (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s(i,j)/temp
-            nallocveg_r(i,j)= (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r(i,j)/temp
+            nallocveg_s(i,j)= (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_s_npp(i,j)/temp
+            nallocveg_r(i,j)= (nuptakeveg_nh4(i,j)+nuptakeveg_no3(i,j))*ndemandveg_r_npp(i,j)/temp
             temp = 0.0
          else
             !passive N uptake still has to be distributed between stem and root

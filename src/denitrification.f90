@@ -41,7 +41,7 @@ subroutine denitrific(il1,          il2,          spinfast,    zbotw, isand,    
 
 
 use ctem_params, only : ilg, ignd, icc, iccp1, mu_denit, topt_denit, ntolerance, &
-                        denitswthrsh, nitdenitdpth, mu_no_denit, mu_n2o_denit
+                        denitswthrsh, nitdenitdpth, mu_no_denit, mu_n2o_denit, pftlist
 
 implicit none
 
@@ -79,6 +79,7 @@ real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg    !<N2O loss (for individ
 !----- local variables
 integer i,j,k
 integer,dimension(ignd)   :: ntsl         !<number of upper soil layers to be averaged
+character(8) :: pftkind
 real,dimension(ilg,iccp1) :: fdenit_t     !<function of avg. (over the soil layers above nitdenitdpth) soil temperature: fdenit(T)=Q10**((T-22.5)/10)
 real,dimension(ilg)       :: fdenit_sw    !<function of avg. (over the soil layers above nitdenitdpth) soil water content
 real,dimension(ilg,iccp1) :: solctempavg  !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
@@ -150,8 +151,18 @@ do 170 i = il1, il2
 
 do 190 i = il1, il2
    do 200 j= 1, icc
-     !---individual PTFs
-      denitveg(i,j)    = mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
+      pftkind = pftlist(j)
+
+      !---individual PTFs
+      denitveg(i,j)= mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
+
+      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
+      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
+      !higher gpp
+      if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+        denitveg(i,j)= 0.2*mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
+      endif
+
 
       if(denitveg(i,j).lt.0.0) then
          write(*,*)'denitveg lt zero at i=',i,' for pft=',j

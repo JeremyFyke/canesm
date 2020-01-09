@@ -55,6 +55,7 @@ real,dimension(ilg,iccp1),intent(out)   :: nvolveg   !<nitrogen volatilization l
 
 !----- local variables
 integer i,j,temp
+character(8) :: pftkind
 real,dimension(ilg,iccp1)  :: nh3l         !<concentration of NH3 at the soil surface (\f$g N m^{-3}\f$)
 real,dimension(ilg,iccp1)  :: chi          !<concentration of NH3 at the soil/plant-air interface (\f$g N m^{-3}\f$)
 real,dimension(ilg)        :: rb           !<resistance of the laminar boundary layer (\f$sm^-1\f$)
@@ -73,6 +74,9 @@ do 80 i = il1, il2
 
 
 do 100 j= 1, iccp1
+   if (j.le.icc) then
+     pftkind = pftlist(j)
+   endif
    do 110 i = il1, il2
       rb(i)= 6.2*USTARBS_GA(i)**(-0.67)
       ra(i)= CFLUX_GA(i)**(-1.)
@@ -82,6 +86,15 @@ do 100 j= 1, iccp1
       if (ra(i)+rb(i).gt.0.0) then
          nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
          nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j))
+
+         !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
+         !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
+         !higher gpp
+         if (j.le.icc .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
+           nvolveg(i,j) = 0.2*nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
+           nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j))
+         endif
+
       else
          nvolveg(i,j) = 0.0
       endif

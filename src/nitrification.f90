@@ -36,9 +36,8 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC, 
 ! 26 Oct. 2018: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, mu_nit, topt_nit, &
-                        nitdenitdpth, mu_no_nit, mu_n2o_nit,     &
-                        tanhq10, abar, ntolerance
+use ctem_params, only : ilg, ignd, icc, iccp1, mu_nit, topt_nit, nitdenitdpth,&
+                        mu_no_nit, mu_n2o_nit, pftlist, tanhq10, abar, ntolerance
 
 implicit none
 
@@ -77,6 +76,7 @@ real,intent(out),dimension(ilg,iccp1)   :: n2o_nitveg  !<nitrification-induced N
 
 integer i,j,k
 integer,dimension(ignd)   :: ntsl         !<number of upper soil layers to be averaged
+character(8) :: pftkind
 real,dimension(ilg,iccp1) :: soilcq10     !<temperature dependent Q10 function in the form of a hyperbolic tan function
 real,dimension(ilg,ignd)  :: scmotrm      !<soil carbon moisture term
 real,dimension(ilg,iccp1) :: tempq10s     !<soil temperature used in the Q10 function (C)
@@ -219,6 +219,7 @@ do 230 i = il1, il2
 
 do 240 i = il1, il2
    do 250 j= 1, icc
+      pftkind = pftlist(j)
 
       nitrifveg(i,j) = mu_nit*fnit_t(i,j)*fnit_sw(i)*nh4_mass(i,j)    !initial nitrifcation
 
@@ -228,8 +229,17 @@ do 240 i = il1, il2
          call xit ('nitrification',-100)
       endif
 
-      no_nitveg(i,j) = mu_no_nit*nitrifveg(i,j)                       !NO loss
-      n2o_nitveg(i,j)= mu_n2o_nit*nitrifveg(i,j)                      !N2O loss
+      no_nitveg(i,j) = mu_no_nit*nitrifveg(i,j)   !NO loss
+      n2o_nitveg(i,j)= mu_n2o_nit*nitrifveg(i,j)  !N2O loss
+
+      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
+      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
+      !higher gpp
+      if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+        no_nitveg(i,j) = 0.2*mu_no_nit*nitrifveg(i,j)   !NO loss
+        n2o_nitveg(i,j)= 0.2*mu_n2o_nit*nitrifveg(i,j)  !N2O loss
+      endif
+
       nitrifveg(i,j) = nitrifveg(i,j)-no_nitveg(i,j)-n2o_nitveg(i,j)  !net nitrifcation after subtracting losses
 
 250   continue
