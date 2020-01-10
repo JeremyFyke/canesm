@@ -5,10 +5,6 @@ set -e
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 canesm_cfg_file=canesm.cfg	# config file
-
-archive_class=crd_cccma 	# long term
-#archive_class=crd_short_term 	# short term
-archive_user=unknown            # insert username of the RS archive, if you know (e.g cpd103)
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
@@ -16,8 +12,17 @@ archive_user=unknown            # insert username of the RS archive, if you know
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 
-runid_in=${parent_runid}	# Parent runid to be used as restart
-date_in=${parent_branch_time}	# Restart date in the parent run
+runid_in=${parent_runid}        # Parent runid to be used as restart
+date_in=${parent_branch_time}   # Restart date in the parent run
+
+# use parent arhive settings from canesm.cfg but can be overwritten below
+archive_user=${parent_archive_user}     # username of the RS archive, if you know (e.g cpd103)
+archive_class=${parent_archive_class}   # long or short term class
+
+# overwrite archive settings, if needed
+#archive_user=unknown           # insert username of the RS archive, if you know (e.g cpd103)
+#archive_class=crd_cccma        # long term
+#archive_class=crd_short_term   # short term
 
 Usage='Usage:
 
