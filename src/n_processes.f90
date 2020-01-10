@@ -632,8 +632,7 @@ do 140 j = 1, iccp1
 !--- NH3 volatilization from the NH4+ (i.e., ammonium) pool
 
      call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, soilPH,   &
-     nh4_mass, nvolveg)
-
+     thliq, delzw, nh4_mass, nvolveg)
 
 !--- Nitrification
 

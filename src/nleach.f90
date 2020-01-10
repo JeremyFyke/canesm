@@ -65,13 +65,6 @@ do 130 j= 1, iccp1
 
       nleachveg(i,j) = nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
 
-      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
-      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
-      !higher gpp
-      if (j.le.icc .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ')) then
-        nleachveg(i,j) = 0.2*nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
-      endif
-
       if(nleachveg(i,j).lt.0.0) then
          write(*,*)'nleachveg lt zero at i=',i,' for pft=',j
          write(*,*)'nleachveg = ',nleachveg(i,j)

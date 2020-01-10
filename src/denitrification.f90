@@ -156,14 +156,6 @@ do 190 i = il1, il2
       !---individual PTFs
       denitveg(i,j)= mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
 
-      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
-      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
-      !higher gpp
-      if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
-        denitveg(i,j)= 0.2*mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
-      endif
-
-
       if(denitveg(i,j).lt.0.0) then
          write(*,*)'denitveg lt zero at i=',i,' for pft=',j
          write(*,*)'denitveg = ',denitveg(i,j)

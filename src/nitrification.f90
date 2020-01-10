@@ -24,7 +24,6 @@
 !!
 
 
-
 subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, THFC, &
                     fcancmx, delzw, sort, isand, ipeatland,                     &
                     !--- input variables above this line                        !
@@ -232,13 +231,13 @@ do 240 i = il1, il2
       no_nitveg(i,j) = mu_no_nit*nitrifveg(i,j)   !NO loss
       n2o_nitveg(i,j)= mu_n2o_nit*nitrifveg(i,j)  !N2O loss
 
-      !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
-      !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
-      !higher gpp
-      if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
-        no_nitveg(i,j) = 0.2*mu_no_nit*nitrifveg(i,j)   !NO loss
-        n2o_nitveg(i,j)= 0.2*mu_n2o_nit*nitrifveg(i,j)  !N2O loss
-      endif
+      ! !More N would be available for dcd-trees compare to other pfts, Decreasing N emissions for dcd-trees
+      ! !will increase their associated inorganic pool sizes and therefore their nVeg pool sizes, leading to
+      ! !higher gpp
+      ! if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' .or. pftkind == 'NdlDcTr ') then
+      !   no_nitveg(i,j) = 0.2*mu_no_nit*nitrifveg(i,j)   !NO loss
+      !   n2o_nitveg(i,j)= 0.2*mu_n2o_nit*nitrifveg(i,j)  !N2O loss
+      ! endif
 
       nitrifveg(i,j) = nitrifveg(i,j)-no_nitveg(i,j)-n2o_nitveg(i,j)  !net nitrifcation after subtracting losses
 
