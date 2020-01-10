@@ -13,7 +13,7 @@ canesm_cfg_file=canesm.cfg	# config file
 # parent information is taken from canesm.cfg file but can be overwritten below
 
 runid_in=${parent_runid}        # Parent runid to be used as restart
-date_in=${parent_branch_time}   # Restart date in the parent run
+date_in=${parent_branch_time}   # Restart date in the parent run as YYYY_m12
 
 # use parent arhive settings from canesm.cfg but can be overwritten below
 archive_user=${parent_archive_user}     # username of the RS archive, if you know (e.g cpd103)
@@ -76,8 +76,9 @@ else
   month_out=`echo $run_start_month  | awk '{printf "%02d",$1-1}'`
 fi
 
+# output runid and date (you can overwrite it here if needed)
 runid_out=${runid}                 # runid of your run
-date_out=${year_out}_m${month_out} # restart date of your run
+date_out=${year_out}_m${month_out} # restart date of your run YYYY_m12
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
