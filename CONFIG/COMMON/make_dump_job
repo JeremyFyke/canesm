@@ -231,7 +231,7 @@ cat >> $jobdefs << end_jobdefs
   canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
   canesm_dump_diag_short_term=$canesm_dump_diag_short_term
   canesm_dump_tser_short_term=$canesm_dump_tser_short_term
-  canesm_dump_ncdf_short_term=$canesm_dump_ncdf_short_term
+  canesm_dump_nc_short_term=$canesm_dump_ncdf_short_term
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
@@ -313,13 +313,6 @@ if [ $with_dump_tser -eq 1 ]; then
   DUMPTSER="canesm_dump_tser:${chunk_size}m"
 else
   DUMPTSER=''
-fi
-
-# Dump netcdf files to tape
-if [ $with_dump_ncdf -eq 1 ]; then
-  DUMPNCDF="canesm_dump_ncdf:${chunk_size}m"
-else
-  DUMPNCDF=''
 fi
 
 # Delete history files on ppp after diagnostics are done
