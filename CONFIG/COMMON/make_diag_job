@@ -206,10 +206,11 @@ months_run=1 # reset months_run to 1
 #==========================================================================================
 
 xc2ppp_suffix_list=`echo $xc2ppp_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
-xc2ppp1st_suffix_list=`echo $xc2ppp1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+xc2ppp0_suffix_list=`echo $xc2ppp0_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
 
 canesm_load_hist_suffix_list=`echo $canesm_load_hist_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
-canesm_load_hist1st_suffix_list=`echo $canesm_load_hist1st_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+canesm_load_histRS0_suffix_list=`echo $canesm_load_histRS0_suffix_list | sed "s/+months_rs/+${start_mon_rs}/g;s/+months_gs/+${start_mon_rs}/g;s/+months_ab/+${start_mon_rs}/g"`
+canesm_load_histRS_suffix_list=`echo $canesm_load_histRS_suffix_list | sed "s/+months_rs/${months_rs}/g;s/+months_gs/${months_gs}/g;s/+months_ab/${months_ab}/g"`
 
 # The job created here uses the second character from uxxx to determine the type of
 # pooling and/or the prefix for diagnostic and time series files
@@ -257,6 +258,11 @@ cat >> $jobdefs << end_jobdefs
   israd=$israd
   isbeg=$isbeg
   memory_agcm_diag=$memory_agcm_diag
+  CCRNTMP_agcm_diag=$CCRNTMP_agcm_diag
+  TMPFS_agcm_diag=$TMPFS_agcm_diag
+  memory_agcm_rtd=$memory_agcm_rtd
+  CCRNTMP_agcm_rtd=$CCRNTMP_agcm_rtd
+  TMPFS_agcm_rtd=$TMPFS_agcm_rtd
 
   # NOTE: if GETHIST, defined below, is set to null then all xc2ppp_* variables are ignored
 
@@ -269,10 +275,10 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_stop_year=\$next_year
   xc2ppp_stop_month=\$next_month
 
-  xc2ppp1st_start_year=$start_year_rs
-  xc2ppp1st_start_month=$start_mon_rs
-  xc2ppp1st_stop_year=$start_year_rs
-  xc2ppp1st_stop_month=$start_mon_rs
+  xc2ppp0_start_year=$start_year_rs
+  xc2ppp0_start_month=$start_mon_rs
+  xc2ppp0_stop_year=$start_year_rs
+  xc2ppp0_stop_month=$start_mon_rs
 
   # The prefix used during creation of the list of file names that are to be transferred
   xc2ppp_uxxx=${xc2ppp_uxxx:-$uxxx}
@@ -292,29 +298,39 @@ cat >> $jobdefs << end_jobdefs
   xc2ppp_keep_file_list="${xc2ppp_keep_file_list}"
 
   # list of files to transfer before the very 1st year of the run (initial restart files, etc.)
-  xc2ppp1st_suffix_list="${xc2ppp1st_suffix_list}"
+  xc2ppp0_suffix_list="${xc2ppp0_suffix_list}"
 
-  # xc2ppp1st_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
-  xc2ppp1st_delete_files="${xc2ppp1st_delete_files}"
+  # xc2ppp0_delete_files indicates whether to delete files from xc40 (lustre) after transfer (on) or not (off)
+  xc2ppp0_delete_files="${xc2ppp0_delete_files}"
 
-  # xc2ppp1st_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
+  # xc2ppp0_keep_file_list indicates whether to keep (=on) or remove (=off) the list of files
   # to be transfered in ~/.queue directory. The default is =on.
-  xc2ppp1st_keep_file_list="${xc2ppp1st_keep_file_list}"
+  xc2ppp0_keep_file_list="${xc2ppp0_keep_file_list}"
 
   # This is a list of files which will get loaded from tape to sitestore using hpcarchive.
   canesm_load_hist_suffix_list="${canesm_load_hist_suffix_list}"
   hpcarc_user="$hpcarc_user"
 
-  # This is a list of files which will get loaded from tape to sitestore using hpcarchive before the very 1st year.
-  canesm_load_hist1st_suffix_list="${canesm_load_hist1st_suffix_list}"
+  # This is a list of history files for the very 1st year.
+  canesm_load_histRS0_prefix="${canesm_load_histRS0_prefix}"
+  canesm_load_histRS0_suffix_list="${canesm_load_histRS0_suffix_list}"
 
-  # Archive shortterm switch
-  shortermdir_hist=$shortermdir_hist
-  shortermdir_diag=$shortermdir_diag
-  shortermdir_tser=$shortermdir_tser
+  # This is a list of restart files which will get loaded from tape to sitestore using hpcarchive.
+  canesm_load_histRS_prefix="${canesm_load_histRS_prefix}"
+  canesm_load_histRS_suffix_list="${canesm_load_histRS_suffix_list}"
+
+  # Archive short term switch
+  canesm_dump_hist_short_term=$canesm_dump_hist_short_term
+  canesm_dump_histRS_short_term=$canesm_dump_histRS_short_term
+  canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
+  canesm_dump_diag_short_term=$canesm_dump_diag_short_term
+  canesm_dump_tser_short_term=$canesm_dump_tser_short_term
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
+
+  # List of time series variables to load
+  tser_load_vars="${tser_load_vars}"
 
   # mdeleteBE_suffix_list indicates the model file suffixes to remove on backend after transfer is done
   mdeleteBE_suffix_list="${mdeleteBE_suffix_list}"
@@ -444,8 +460,8 @@ fi
 if [ $with_gethist -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # transfer additional restart files before the very 1st year
-    # (controlled by xc2ppp1st_* variables)
-    GETHIST="xc2ppp1st:n xc2ppp:${months_pack}"
+    # (controlled by xc2ppp0_* variables)
+    GETHIST="xc2ppp0:n xc2ppp:${months_pack}"
   else
     GETHIST="xc2ppp:${months_pack}"
   fi
@@ -515,7 +531,11 @@ fi
 
 # Create diagnostics files from history files
 if [ $with_diag -eq 1 ]; then
-  CREATEDIAG="$diag_basefile:m"
+  if [ $agcm_diag_parallel -eq 1 ] ; then
+    CREATEDIAG="$diag_basefile:${chunk_size}m"
+  else
+    CREATEDIAG="$diag_basefile:m"
+  fi
 else
   CREATEDIAG=''
 fi
@@ -535,7 +555,7 @@ else
 fi
 
 # Dump/delete files on ppp in a parallel job
-if [ $with_dump_hist -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 ]; then
+if [ $with_dump_hist -eq 1 -o $with_dump_rs -eq 1 -o $with_delhistFE -eq 1 -o $with_dump_diag -eq 1 -o $with_deldiag -eq 1 -o $with_dump_tser -eq 1 -o $with_dump_ncdf -eq 1 ]; then
   DUMPPOST="canesm_dump_post:${chunk_size}m"
 else
   DUMPPOST=''
@@ -548,14 +568,21 @@ else
   DIAGPAR="$CREATEDIAG $TIMESERIES $NETCDFCONV $DELHISTBE $DUMPPOST"
 fi
 
-# Load history files from tape
-if [ $with_load_hist -eq 1 ]; then
+# Load restart files from tape
+if [ $with_load_rs -eq 1 ]; then
   if [ $start_year -eq $year_rtdiag_start -a $start_mon -eq $month_rtdiag_start ] ; then
     # load additional files before the very 1st year
-    LOADHIST="canesm_load_hist1st:n canesm_load_hist:1m"
+    LOADRS="canesm_load_histRS0:n canesm_load_histRS:1m"
   else
-    LOADHIST="canesm_load_hist:1m"
+    LOADRS="canesm_load_histRS:1m"
   fi
+else
+  LOADRS=''
+fi
+
+# Load history files from tape
+if [ $with_load_hist -eq 1 ]; then
+  LOADHIST="canesm_load_hist:1m"
 else
   LOADHIST=''
 fi
@@ -580,7 +607,7 @@ strict_check $flgs $runid create-diag-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$LOADHIST $LOADDIAG $LOADTSER $GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $NEMO_BGC_DIAG $DIAGPAR"
+JOBDESC="$LOADRS $LOADHIST $LOADDIAG $LOADTSER $GETHIST $GCMPAK $RTDIAG $RBLD_NEMO $RTDIAG_NEMO $RTDIAG_CPL $DIAG_NEMO $NEMO_BGC_DIAG $DIAGPAR"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string

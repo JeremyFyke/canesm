@@ -45,8 +45,15 @@ while [[ "$#" -gt 0 ]]; do
   esac
   shift
 done
-if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+# check that the model job is provided and exists
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB" ] ; then
   echo "$Usage"
+  exit 1
+fi
+# check that $runid=$runid_env
+if [ "$runid" != "$runid_env" ]; then
+  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
   exit 1
 fi
 echo use_local_phys_parm=$use_local_phys_parm
@@ -127,6 +134,9 @@ cleanup()
   exit $exit_status
 }
 
+# copy model job string into current directory
+cp -p $curdir/$MODEL_JOB MODEL_JOB
+
 # Access and save NEMO restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
 if [ ! -s x ] ; then
@@ -145,5 +155,10 @@ else
   save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
   release x mc_${runid_out}_${date_out}_nemors
 fi
+
+# save environment and jobstring
+env > MODEL_ENV
+save  MODEL_ENV mc_${runid_out}_${date_out}_env
+save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 cd $curdir
