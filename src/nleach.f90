@@ -63,7 +63,7 @@ do 130 j= 1, iccp1
 
    do 140 i = il1, il2
 
-      nleachveg(i,j) = nleach_coeff*ROFB(i)*86400*no3_mass(i,j) !ROFB converted to Kg/m2.day
+      nleachveg(i,j) = nleach_coeff*ROFB(i)*86400.*no3_mass(i,j) !ROFB converted to Kg/m2.day
 
       if(nleachveg(i,j).lt.0.0) then
          write(*,*)'nleachveg lt zero at i=',i,' for pft=',j

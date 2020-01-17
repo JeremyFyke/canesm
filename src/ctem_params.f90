@@ -569,7 +569,7 @@ subroutine allocateParamsCTEM()
             c2n_smin(kk),&
             c2n_rmin(kk),&
             alpha_vcmax(kk),&
-            beta_vcmax(kk),&
+            beta_vcmax(kk) ,&
             alpha_vcmax_pho(kk),&
             beta_vcmax_pho(kk))
 
@@ -790,7 +790,7 @@ subroutine readin_params
         c2n_smin,&
         c2n_rmin,&
         alpha_vcmax,&
-        beta_vcmax,&
+        beta_vcmax ,&
         alpha_vcmax_pho,&
         beta_vcmax_pho
 

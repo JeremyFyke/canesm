@@ -231,7 +231,7 @@ C
       use ctem_params, only : KN,TUP,TLOW,alpha_phtsyn,omega_phtsyn,
      1                        ISC4,MM,BB,VPD0,SN,SMSCALE,VMAX,REQITER,
      2                        CO2IMAX,BETA1,BETA2,INICO2I,CHI,RMLCOEFF,
-     3                        GAMMA_W,GAMMA_M,ALPHA_VCMAX,BETA_VCMAX,
+     3                        GAMMA_W,GAMMA_M,ALPHA_VCMAX,BETA_VCMAX ,
      4                        ALPHA_VCMAX_PHO,BETA_VCMAX_PHO
 
 
@@ -789,22 +789,23 @@ C>
              IF (NGLEAFMAS0(I,M).LT.1.E-20) NGLEAFMAS0(I,M) = 0.0
              IF (GLEAFMAS(I,M).NE.0.0 .AND. AILCG(I,M).GT.0.0) THEN
 
-               if (phosphoruson .and. phosphr(i).eq.1.0 ) then ! Phosphorus mask
+!               if (phosphoruson .and. phosphr(i).eq.1.0
+!     &              .and. M.EQ.3) then ! Phosphorus mask
 !      	       if (phosphoruson .and. phosphr(i).le.1.0 .and.
 !     &                                phosphr(i).gt.0.0) then ! Phosphorus mask
 
-                  VCMAX0(I,M)= ALPHA_VCMAX_PHO(SORT(M))*NGLEAFMAS0(I,M)+
-     &                         BETA_VCMAX_PHO(SORT(M))
+!                  VCMAX0(I,M)= ALPHA_VCMAX_PHO(SORT(M))*NGLEAFMAS0(I,M)+
+!     &                         BETA_VCMAX_PHO(SORT(M))
 
 !                  VCMAX0(I,M)=(ALPHA_VCMAX(SORT(M))-
 !     &                        ((ALPHA_VCMAX(SORT(M))-
 !     &                        ALPHA_VCMAX_PHO(SORT(M)))*phosphr(i)))*
 !     &                        NGLEAFMAS0(I,M)+
 !     &                        BETA_VCMAX_PHO(SORT(M))
-               else ! NO Phosphorus mask, similar to Eq. (2) in Qian et al. (2019)
+!               else ! NO Phosphorus mask, similar to Eq. (2) in Qian et al. (2019)
                   VCMAX0(I,M)= ALPHA_VCMAX(SORT(M))*NGLEAFMAS0(I,M)+
      &                         BETA_VCMAX(SORT(M))
-               endif
+!               endif
 
                VCMAX0(I,M)= MAX(VCMAX0(I,M),0.5*VMAX(SORT(M)))
                VCMAX0(I,M)= MIN(VCMAX0(I,M),2.*VMAX(SORT(M)))

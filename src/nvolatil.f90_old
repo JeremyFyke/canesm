@@ -54,7 +54,8 @@ real,dimension(ilg,iccp1),intent(inout) :: nh4_mass    !<ammonium (NH4+) pool fo
 real,dimension(ilg,iccp1),intent(out)   :: nvolveg   !<nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2s\f$)
 
 !----- local variables
-integer i,j,temp
+integer i,j
+real temp
 character(8) :: pftkind
 real,dimension(ilg,iccp1)  :: nh3l         !<concentration of NH3 at the soil surface (\f$g N m^{-3}\f$)
 real,dimension(ilg,iccp1)  :: chi          !<concentration of NH3 at the soil/plant-air interface (\f$g N m^{-3}\f$)
