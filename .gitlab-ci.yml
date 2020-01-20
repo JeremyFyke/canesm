@@ -21,7 +21,7 @@ build:
   script:
     - python -m pytest tests/test_build.py -s
   only:
-    - ci-migration
+    - develop_canesm
     - triggers
 
 gcmrun:
@@ -29,7 +29,7 @@ gcmrun:
   script:
     - python -m pytest tests/test_gcmrun.py -s
   only:
-    - ci-migration
+    - develop_canesm
     - triggers
 
   allow_failure: true
@@ -39,7 +39,7 @@ diag:
   script:
     - python -m pytest tests/test_diag.py -s
   only:
-    - ci-migration
+    - develop_canesm
     - triggers
   allow_failure: true
 
@@ -48,7 +48,7 @@ output:
   script:
     - python -m pytest tests/test_output.py -s
   only:
-    - ci-migration
+    - develop_canesm
     - triggers
 
 cleanup:
@@ -56,6 +56,6 @@ cleanup:
   script:
     - python -m tests.cleanup
   only:
-    - ci-migration
+    - develop_canesm
     - triggers
   when: always
