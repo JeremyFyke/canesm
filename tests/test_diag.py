@@ -1,4 +1,5 @@
 import os
+import shutil
 import sys
 from .util import get_test_ensembles, pause_for_file
 
@@ -16,6 +17,7 @@ def check_diag_files(ensemble_info):
     # pause until run is finished
     job = ens.jobs[0]
     queue_dir = f'/home/{job.user}/.queue'
+    stored_output_dir = os.path.join(queue_dir,".ci_failures")
 
     for s in sha:
         file = s.replace('{runid}', job.runid)
@@ -25,6 +27,7 @@ def check_diag_files(ensemble_info):
             if not 'Job Successful' in contents:
                 # store information on which stage failed
                 failed_stages.append(f)
+                shutil.move(os.path.join(queue_dir,f),os.path.join(stored_output_dir,f))
 
     # if a stage didn't produce the 'Job Successful' string, print info and throw exception
     if failed_stages:
