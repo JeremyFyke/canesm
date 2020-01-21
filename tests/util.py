@@ -89,6 +89,8 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     """
     wait for files that match the file string to be created and return list of matching files
     """
+    print("Waiting for {}".format(file))
+
     if directory is None:
         directory = job.runpath
 
@@ -96,7 +98,7 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     f = []
     while not_found:
         try:
-            files = job.run_command('ls', setup_env=False, run_directory=directory).stdout.strip().split('\n')
+            files = job.run_command('ls', setup_env=False, run_directory=directory, hide=True).stdout.strip().split('\n')
         except RemoteError:
             time.sleep(300)
             continue
