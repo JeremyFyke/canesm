@@ -8,8 +8,29 @@ set -e
 canesm_cfg_file=canesm.cfg
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
+# set a bail function
+bail(){
+    echo "MAKE_JOB: $*"
+    exit 1
+}
+
 # Source the config file
 . ${canesm_cfg_file}
+
+# if netcdf conversion is set to on, confirm that the proper variables are set
+if (( with_netcdf_conv == 1 )) ; then
+  # check that the necessary variables are set
+  [[ -z $variant_label ]]         && bail "variant_label (rip number) must be set for inline netcdf conversion!"
+  [[ -z $source_id ]]             && bail "source_id must be set for inline netcdf conversion!"
+  [[ -z $parent_runid ]]          && bail "parent_runid must be set for inline netcdf conversion!"
+  [[ -z $parent_branch_time ]]    && bail "parent_branch_time must be set for inline netcdf conversion!"
+  if [[ -z $activity_id ]] ; then
+    [[ -z $override_activity_id ]] && bail "activity_id OR override_activity_id must be set for inline netcdf conversion!"
+  fi
+  if [[ -z $experiment_id ]] ; then
+    [[ -z $override_experiment_id ]] && bail "experiment_id or override_experiment_id must be set for inline netcdf conversion!"
+  fi
+fi
 
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
@@ -55,7 +76,7 @@ fout="${runid}_${range}_${TRUEHOST}_job"
 
 # Create the job
 stamp=`date "+%j%H%M%S"$$`
-jobdefs=jobdefs_$stamp
+jobdefs=jobdefs_modljob_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
 # Create jobdefs file with all variable definitions
@@ -68,6 +89,16 @@ cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_
 rm -f $jobdefs
 
 # print out some parameters affecting dumping and deletion of files
+echo ""
+if [ $with_dump_rs -eq 1 ] ; then
+  if [ "$shortermdir_hist" = "on" ] ; then
+    echo "Restart     files (mc_*) will be archived to short term."
+  else
+    echo "Restart     files (mc_*) will be archived to long term."
+  fi
+else
+  echo "Restart     files (mc_*) won't be archived."
+fi
 if [ $with_dump_hist -eq 1 ] ; then
   if [ "$shortermdir_hist" = "on" ] ; then
     echo "Model hist. files (mc_*) will be archived to short term."
@@ -105,6 +136,11 @@ if [ $with_deldiag -eq 1 ] ; then
   echo "Diagnostic  files (dc_*) will be deleted from disk."
 else
   echo "Diagnostic  files (dc_*) will be left on disk."
+fi
+if [ $with_netcdf_conv -eq 1 ] ; then
+  echo "Time series files (sc_*) will be converted to netcdf format."
+else
+  echo "Time series files (sc_*) won't be converted to netcdf format."
 fi
 if [ $with_del_tser -eq 1 ] ; then
   echo "Time series files (sc_*) will be deleted from disk."
