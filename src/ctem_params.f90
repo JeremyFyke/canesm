@@ -168,20 +168,20 @@ real, parameter :: bnfdpth     = 0.2             !<maximum depth (m) of occuranc
 real, parameter :: alpha_a     = 2.934E-2        !<coeff. for anthropogenic BNF
 real, parameter :: alpha_n     = 5.E-3           !<coeff. for natural BNF
 real, parameter :: topt_bnf    = 25              !<optimum temperature for BNF in degree C
-real, parameter :: nvol_coeff  = 6.6E-3          !<coeff. for nitrogen volatilization
+real, parameter :: nvol_coeff  = 2.4             !<coeff. for nitrogen volatilization
 real, parameter :: nh3atm      = 3.E-7           !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
 real, parameter :: mu_nit      = 8.3E-4          !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_nit    = 20              !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
 real, parameter :: nitdenitdpth= 0.5             !<maximum depth (m) of occurance of nitrification and denitrification
 real, parameter :: mu_no_nit   = 8.47E-2         !<coeff. for nitrification-induced NO loss
 real, parameter :: mu_n2o_nit  = 3.1E-2          !<coeff. for nitrification-induced N2O loss
-real, parameter :: mu_denit    = 3.2E-3          !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+real, parameter :: mu_denit    = 4.4E-3          !<coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_denit  = 22.5            !<optimum temperature for denitrification in degree C, following Li et al. (2000)
-real, parameter :: mu_no_denit = 1.24E-1         !<coeff. for NO loss through denitrification
-real, parameter :: mu_n2o_denit= 4.57E-2         !<coeff. for N2O loss through denitrification
+real, parameter :: mu_no_denit = 8.8E-2          !<coeff. for NO loss through denitrification
+real, parameter :: mu_n2o_denit= 3.2E-2          !<coeff. for N2O loss through denitrification
 real, parameter :: denitswthrsh= 0.3             !<soil wetness onset threshold for denitrification.
 real, parameter :: ntolerance  = 1.E-2           !<our tolerance for balancing N budget in g N/m2
-                                                 !<Used to be 10^-4. Only for land use change runs, balnitro.f90 fails for grid averaged values
+                                                 !<used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                                                  !<of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
 real, parameter :: nleach_coeff= 1.15E-3         !<coeff. for nitrogen leaching
 real, parameter :: coeff_a     = 4.92E-5         !<coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)

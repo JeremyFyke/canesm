@@ -20,7 +20,7 @@
 subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, &
                       soilPH, thliq, delzw,                           &
                       !---input variables above this line
-                      nh4_mass,                             &
+                      nh4_mass,                                       &
                       !--- variables updated above this line
                       nvolveg)
                       !---output variables above this line
@@ -78,7 +78,7 @@ do 80 i = il1, il2
   soilw(i)= thliq(i,1)*delzw(i,1) !water in the 1st soil layer (m)
   KH(i)   = 4.59*tbar(i,1)*exp(4092.* ( (1./tbar(i,1)) - (1./298.15) ) ) !dimensionless
   KNH4(i) = 5.67*1.E-10*exp(-6286.*((1./tbar(i,1))-(1./298.15)))   !(mol/litre)
-  D(i)    = 1.0 + KH(i) + (10.**(-soilPH(i))*KH(i)/KNH4(i)) !dimensionless denominator
+  D(i)    = 1.0 + KH(i) + 10.**(-soilPH(i))*(KH(i)/KNH4(i)) !dimensionless denominator
 
   do 90 j= 1, iccp1
     nvolveg(i,j)     = 0.0
@@ -106,13 +106,16 @@ do 100 j= 1, iccp1
       !!--- Riddick et al. (2016)'s formulation:
       !!0.259 = integral(exp(-3Z),0,0.1) / integral(exp(-3Z),0,infinity) which finds
       !!fraction of NH4_mass in top 0.1 m given its assumed expotential distribution.
+      !!NH3 losses from fertilizers can be reduced substantially by placing or incorporating
+      !!the fertilizer deeper into soil. Similar to Vira et al. (2019), the effect of incorporation
+      !!is simulated by reducing the fertilizer N available for volatilization.
 
-      nh3g(i,j) = (0.259*nh4_mass(i,j)/soilw(i))/D(i) !(g.N/m3)
-
+      !nh3g(i,j) = (0.259*nh4_mass(i,j)/soilw(i))/D(i) !(g.N/m3)
+      nh3g(i,j) = 0.259*nh4_mass(i,j)/D(i) !(g.N/m3)
 
       if (ra(i)+rb(i).gt.0.0) then
         nvolveg(i,j) = (nh3g(i,j)-nh3atm)*(1./(ra(i)+rb(i)))*86400. !(g.N/m2.day)
-        nvolveg(i,j) = (1.0-0.7)*nvolveg(i,j) !fcapture=0.7 following Table A1 of Riddick et al. (2016)
+        nvolveg(i,j) = nvol_coeff*(1.0-0.7)*nvolveg(i,j) !fcapture=0.7 following Table A1 of Riddick et al. (2016)
         nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j))
       else
         nvolveg(i,j) = 0.0
