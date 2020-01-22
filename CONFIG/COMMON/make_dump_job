@@ -231,7 +231,7 @@ cat >> $jobdefs << end_jobdefs
   canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
   canesm_dump_diag_short_term=$canesm_dump_diag_short_term
   canesm_dump_tser_short_term=$canesm_dump_tser_short_term
-  canesm_dump_nc_short_term=$canesm_dump_ncdf_short_term
+  canesm_dump_nc_short_term=$canesm_dump_nc_short_term
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
