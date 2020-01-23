@@ -1,8 +1,8 @@
 output:
   shas:
-    - {sha: 1a348b89e3b7fc52caafbca5f1d63e28cf87131e,  file: "sc_{runid}_199001_199012_zp_t.001"}
-    - {sha: d3ee9ef6650e11a0fb0bdb914215910d37aef467,  file: "sc_{runid}_199001_199012_zp_u.001"}
-    - {sha: c569d5abfac0921c6c465eaf2a8e38bc91220a68,  file: "sc_{runid}_199001_199012_zp_v.001"}
+    - {sha: b1f142ece3ade499a15454d921df66923909a004,  file: "sc_{runid}_199001_199012_zp_t.001"}
+    - {sha: 87046bbe78572cc5d97b27168a84c4b5e26f418a,  file: "sc_{runid}_199001_199012_zp_u.001"}
+    - {sha: 2c62cda92434deb87261039bde64c7301f6d2de2,  file: "sc_{runid}_199001_199012_zp_v.001"}
 
 gcmrun:
   shas:
