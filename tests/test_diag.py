@@ -10,17 +10,21 @@ from canesm import CanESMensemble, CanESMsetup
 
 def check_diag_files(ensemble_info):
 
+    print("boo",flush=True)
     ens = ensemble_info.ensemble
     sha = ensemble_info.sha['diag']['files']
     failed_stages = []
+    print("hoo",flush=True)
 
     # pause until run is finished
     job = ens.jobs[0]
     queue_dir = f'/home/{job.user}/.queue'
     stored_output_dir = os.path.join(queue_dir,".ci_failures")
 
+    print("foo",flush=True)
     for s in sha:
         file = s.replace('{runid}', job.runid)
+        print("goo",flush=True)
         file = pause_for_file(job, file, directory=queue_dir)
         for f in file:
             contents = job.load_file(f, directory=queue_dir)
@@ -40,7 +44,8 @@ def check_diag_files(ensemble_info):
         raise Exception("Failures noted in diags!")
 
 def test_diag_files():
-
+    
+    print("Checking diagnostic progress",flush=True)
     ensembles = get_test_ensembles()
     for ens_info in ensembles:
         check_diag_files(ens_info)
