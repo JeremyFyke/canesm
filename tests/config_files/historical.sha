@@ -17,7 +17,6 @@ diag:
     - "gcmpak_{runid}_1990_m01.{*}_gcmpak_{runid}_1990_m01_{*}"
     - "rtdiag74_{runid}_1990.{*}_rtdiag74_{runid}_1990_{*}"
     - "rtd-nemo_{runid}_1990.{*}_rtd-nemo_{runid}_1990_{*}"
-    - "diag-par_{runid}_1990.{*}_diag-par_{runid}_1990_{*}"
     - "nemo_diag_bgc_{runid}_1990.{*}_nemo_diag_bgc_{runid}_1990_{*}"
     - "nemo_diag_{runid}_1990.{*}_nemo_diag_{runid}_1990_{*}"
     - "dc_{runid}_1990_m01_merged_diag_deck.{*}_dc_{runid}_1990_m01_merged_diag_deck_{*}"
