@@ -1,7 +1,7 @@
 # Setup variables for setup-canesm
 runid: ci_hist
 config: ESM  # ESM
-ver: ensemble-integration  # git hash or branch name
+ver: ensemble-integration  # git hash or branch name (gets updated for each CI test)
 
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
@@ -26,4 +26,5 @@ canesm_cfg:
   months: 12
   noprint: "off"
   with_del_tser: 0 # turned off to allow for checking of output checksums
+  debug: "on"
 
