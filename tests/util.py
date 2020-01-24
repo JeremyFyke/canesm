@@ -96,7 +96,7 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     """
     wait for files that match the file string to be created and return list of matching files
     """
-    print("Waiting for {}".format(file))
+    print("Waiting for {}".format(file),flush=True)
 
     if directory is None:
         directory = job.runpath
