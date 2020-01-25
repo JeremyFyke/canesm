@@ -10,8 +10,8 @@ stages:
 before_script:
   - git submodule sync --recursive
   - git submodule update --init --recursive
-  - export PATH="/home/rlr001/miniconda/bin:$PATH"
-  - source activate /home/scrd108/.conda/envs/ensemble-cli
+  - export PATH="/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH"
+  - source activate py3_ensemble-cli_v1
 
 after_script:
   - source deactivate
@@ -21,7 +21,7 @@ build:
   script:
     - python -m pytest tests/test_build.py -s
   only:
-    - develop_canesm
+    - develop_canesm_xc50
     - triggers
 
 gcmrun:
@@ -29,7 +29,7 @@ gcmrun:
   script:
     - python -m pytest tests/test_gcmrun.py -s
   only:
-    - develop_canesm
+    - develop_canesm_xc50
     - triggers
 
   allow_failure: true
@@ -39,7 +39,7 @@ diag:
   script:
     - python -m pytest tests/test_diag.py -s
   only:
-    - develop_canesm
+    - develop_canesm_xc50
     - triggers
   allow_failure: true
 
@@ -48,7 +48,7 @@ output:
   script:
     - python -m pytest tests/test_output.py -s
   only:
-    - develop_canesm
+    - develop_canesm_xc50
     - triggers
 
 cleanup:
@@ -56,6 +56,6 @@ cleanup:
   script:
     - python -m tests.cleanup
   only:
-    - develop_canesm
+    - develop_canesm_xc50
     - triggers
   when: always

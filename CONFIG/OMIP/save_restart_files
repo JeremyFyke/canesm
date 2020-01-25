@@ -45,26 +45,33 @@ while [[ "$#" -gt 0 ]]; do
   esac
   shift
 done
-if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
+# check that the model job is provided and exists
+if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB" ] ; then
   echo "$Usage"
+  exit 1
+fi
+# check that $runid=$runid_env
+if [ "$runid" != "$runid_env" ]; then
+  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
   exit 1
 fi
 echo use_local_phys_parm=$use_local_phys_parm
 echo use_local_inline_diag_nl=$use_local_inline_diag_nl
 echo MODEL_JOB=$MODEL_JOB
 
-# derive run_start_year and run_start_month
-run_start_date=(${run_start_time//:/ })
-run_start_year=${run_start_date[0]:-1}
-run_start_month=${run_start_date[1]:-1}
+# derive start_year and start_month
+start_date=(${start_time//:/ })
+start_year=${start_date[0]:-1}
+start_month=${start_date[1]:-1}
 
-# derive date_out from run_start_year/run_start_month
-if [ $run_start_month -eq 1 ] ; then
-  year_out=`expr $run_start_year - 1`
+# derive date_out from start_year/start_month
+if [ $start_month -eq 1 ] ; then
+  year_out=`expr $start_year - 1`
   month_out=12
 else
-  year_out=$run_start_year
-  month_out=`echo $run_start_month  | awk '{printf "%02d",$1-1}'`
+  year_out=$start_year
+  month_out=`echo $start_month  | awk '{printf "%02d",$1-1}'`
 fi
 
 runid_out=${runid}                 # runid of your run
@@ -127,6 +134,9 @@ cleanup()
   exit $exit_status
 }
 
+# copy model job string into current directory
+cp -p $curdir/$MODEL_JOB MODEL_JOB
+
 # Access and save NEMO restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
 if [ ! -s x ] ; then
@@ -145,5 +155,10 @@ else
   save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
   release x mc_${runid_out}_${date_out}_nemors
 fi
+
+# save environment and jobstring
+env > MODEL_ENV
+save  MODEL_ENV mc_${runid_out}_${date_out}_env
+save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 cd $curdir
