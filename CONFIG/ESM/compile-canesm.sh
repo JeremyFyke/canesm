@@ -61,7 +61,7 @@ echo MODEL_JOB=$MODEL_JOB
 # $RUNPATH_ROOT/users/$USER/PRODUCTION/RUNID
 #
 # Source the setup file. This should be configured by setup-canesm
-.  
+. REPLACEMENT_PATH_TO_SOURCE  
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 # config file
