@@ -17,19 +17,9 @@ bail(){
 # Source the config file
 . ${canesm_cfg_file}
 
-# if netcdf conversion is set to on, confirm that the proper variables are set
+# if netcdf conversion is on - check/update experiment table entry
 if (( with_netcdf_conv == 1 )) ; then
-  # check that the necessary variables are set
-  [[ -z $variant_label ]]         && bail "variant_label (rip number) must be set for inline netcdf conversion!"
-  [[ -z $source_id ]]             && bail "source_id must be set for inline netcdf conversion!"
-  [[ -z $parent_runid ]]          && bail "parent_runid must be set for inline netcdf conversion!"
-  [[ -z $parent_branch_time ]]    && bail "parent_branch_time must be set for inline netcdf conversion!"
-  if [[ -z $activity_id ]] ; then
-    [[ -z $override_activity_id ]] && bail "activity_id OR override_activity_id must be set for inline netcdf conversion!"
-  fi
-  if [[ -z $experiment_id ]] ; then
-    [[ -z $override_experiment_id ]] && bail "experiment_id or override_experiment_id must be set for inline netcdf conversion!"
-  fi
+  pop_nc_tables config=${canesm_cfg_file}
 fi
 
 # Run code checking and update logs
