@@ -23,4 +23,4 @@ diag:
     - "{runid}_spltdiag.{*}_{runid}_spltdiag_{*}"
     - "{runid}_delet.{*}_{runid}_delet_{*}"
     - "dump-post_{runid}_1990.{*}_dump-post_{runid}_1990_{*}"
-    - "dump_mc_{runid}_1989_m12.{*}_dump_mc_{runid}_1989_m12_{*}"
+    - "dump_mc_{runid}_1990_m12.{*}_dump_mc_{runid}_1990_m12_{*}"
