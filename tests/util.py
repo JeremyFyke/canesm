@@ -45,18 +45,25 @@ def generate_config_file(config_file: str) -> str:
 
 
 def get_test_ensembles() -> List[EnsInfo]:
+    """
+    according to the 'ensemble_tests.yml' file, determine what ensembles should be launched as part of the CI
+    test, then create a suitable config file from the defaults in "config_files" and launch the ensemble using
+    the ensemble tool
+    """
 
+    # get dictionary containing the "test_ensembles" 
     tests = yaml.load(open(os.path.join(os.path.dirname(__file__), 'ensemble_tests.yml')), Loader=yaml.SafeLoader)
 
     ens_info = []
     test_folder = os.path.dirname(__file__)
     for ensemble_name in tests['test_ensembles']:
 
+        # get the default config files for this ensemble
         config_file = os.path.join(test_folder, 'config_files', f'{ensemble_name}.yaml')
         sha_file = os.path.join(test_folder, 'config_files', f'{ensemble_name}.sha')
         sha = yaml.load(open(sha_file), Loader=yaml.SafeLoader)
-        # sha = pd.read_csv(sha_file, delim_whitespace=True, header=None)
 
+        # update cfg file's version, runid, and run directory and launch ensemble
         newfile = generate_config_file(config_file)
         ens = CanESMensemble.from_config_file(newfile)
         ens_info.append(EnsInfo(ensemble=ens, sha=sha))
@@ -89,6 +96,8 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     """
     wait for files that match the file string to be created and return list of matching files
     """
+    print("Waiting for {}".format(file),flush=True)
+
     if directory is None:
         directory = job.runpath
 
@@ -96,7 +105,7 @@ def pause_for_file(job, file, directory: str = None) -> List[str]:
     f = []
     while not_found:
         try:
-            files = job.run_command('ls', setup_env=False, run_directory=directory).stdout.strip().split('\n')
+            files = job.run_command('ls', setup_env=False, run_directory=directory, hide=True).stdout.strip().split('\n')
         except RemoteError:
             time.sleep(300)
             continue

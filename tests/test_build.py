@@ -9,12 +9,15 @@ from canesm import CanESMensemble, CanESMsetup
 
 def test_build():
 
+    # get all the ci ensembles, and loop through, submitting each one
     for ensemble in get_test_ensembles():
-
         ens = ensemble.ensemble
+
+        # setup and submit
         ens.submit_ensemble = True
         ens.setup_ensemble()
 
+        # get information on the ONE job (hard coded), a loop should be added if more ensemble members are added
         job = ens.jobs[0]
 
         if job.config == 'ESM':
@@ -26,13 +29,13 @@ def test_build():
         else:
             raise ValueError('unrecognized runmode')
 
+        # get list of executables created and check that the necessary ones were built
         result = job.run_command(f'ls {job.runpath}')
-
-        # check that all the required executables were created
         for file in result.stdout.strip().split('\n'):
             for key in exes:
                 if key in file:
                     exes[key] = True
 
+        # raise error if any failed
         for key in exes:
             assert exes[key]
