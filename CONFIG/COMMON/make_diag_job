@@ -255,6 +255,7 @@ cat >> $jobdefs << end_jobdefs
   gssave=$gssave
   spsave=$spsave
   gpxsave=$gpxsave
+  wxstats=$wxstats
   nocleanup=$nocleanup
   tdfiles=$tdfiles
   daily_cmip6_tiers=$daily_cmip6_tiers
