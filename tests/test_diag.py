@@ -12,7 +12,6 @@ def check_diag_files(ensemble_info):
 
     ens = ensemble_info.ensemble
     sha = ensemble_info.sha['diag']['files']
-    failed_stages = []
 
     # pause until run is finished
     job = ens.jobs[0]
@@ -26,18 +25,14 @@ def check_diag_files(ensemble_info):
             contents = job.load_file(f, directory=queue_dir)
             if not 'Job Successful' in contents:
                 # store information on which stage failed
-                failed_stages.append(f)
                 shutil.move(os.path.join(queue_dir,f),os.path.join(stored_output_dir,f))
-
-    # if a stage didn't produce the 'Job Successful' string, print info and throw exception
-    if failed_stages:
-        print("***********************************")
-        print("     Failed Stages noted!          ")
-        print("***********************************")
-        print("Unsuccessful stages:")
-        for stg in failed_stages:
-            print("\t{}".format(stg))
-        raise Exception("Failures noted in diags!")
+                
+                # output failure information
+                print("*****************************************")
+                print("     A Diag job failed!                  ")
+                print("*****************************************")
+                print("\nSee {} in {}".format(f,stored_output_dir))
+                raise Exception("{} failed!".format(f))
 
 def test_diag_files():
     
