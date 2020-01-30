@@ -26,6 +26,5 @@ canesm_cfg:
   months: 12
   noprint: "off"
   with_del_tser: 0 # turned off to allow for checking of output checksums
-  debug: "on"
   run_start_time: 1990
   run_stop_time: 1990
