@@ -255,6 +255,7 @@ cat >> $jobdefs << end_jobdefs
   gssave=$gssave
   spsave=$spsave
   gpxsave=$gpxsave
+  wxstats=$wxstats
   nocleanup=$nocleanup
   tdfiles=$tdfiles
   daily_cmip6_tiers=$daily_cmip6_tiers
@@ -393,9 +394,6 @@ cat >> $jobdefs << end_jobdefs
   parent_branch_time=$parent_branch_time
   run_start_time=$run_start_time
   run_stop_time=$run_stop_time
-  with_dump_nc=$with_dump_nc
-  keep_nc_on_disk=$keep_nc_on_disk
-  keep_vartab_pairs=$keep_vartab_pairs
   add_cccma_vars=$add_cccma_vars
 
   # Time series related variables

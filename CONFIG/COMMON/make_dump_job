@@ -236,7 +236,7 @@ cat >> $jobdefs << end_jobdefs
   canesm_dump_histRS0_short_term=$canesm_dump_histRS_short_term
   canesm_dump_diag_short_term=$canesm_dump_diag_short_term
   canesm_dump_tser_short_term=$canesm_dump_tser_short_term
-  canesm_dump_ncdf_short_term=$canesm_dump_ncdf_short_term
+  canesm_dump_nc_short_term=$canesm_dump_nc_short_term
 
   # Archive checksum switch
   hpcarchive_checksum=$hpcarchive_checksum
@@ -271,6 +271,10 @@ cat >> $jobdefs << end_jobdefs
   mdeleteDIAG_suffix_list="${mdeleteDIAG_suffix_list}"
   mdeleteDIAG_leave_last_mon="${mdeleteDIAG_leave_last_mon}" # =off to delete full year, =on to leave last month from previous year
 
+  # netcdf parameters
+  with_dump_nc=${with_dump_nc}
+  with_del_nc=${with_del_nc}
+  keep_vartab_pairs=${keep_vartab_pairs}
 end_jobdefs
 
 # Define the name of the file to contain the output job string
@@ -316,13 +320,6 @@ else
   DUMPTSER=''
 fi
 
-# Dump netcdf files to tape
-if [ $with_dump_ncdf -eq 1 ]; then
-  DUMPNCDF="canesm_dump_ncdf:${chunk_size}m"
-else
-  DUMPNCDF=''
-fi
-
 # Delete history files on ppp after diagnostics are done
 if [ $with_delhistFE -eq 1 ]; then
   DELHISTFE="mdeleteHIST:${chunk_size}m"
@@ -351,13 +348,20 @@ else
   DELTSER=''
 fi
 
+# Archive/Delete netcdf files
+if [ $with_dump_nc -eq 1 ] || [ $with_del_nc -eq 1 ] ; then
+  DUMPDELNC="canesm_dumpdel_netcdf:12m"
+else
+  DUMPDELNC=''
+fi
+
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg make_dump_job_${runid}
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPNCDF"
+JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPDELNC"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
