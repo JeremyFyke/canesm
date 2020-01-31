@@ -110,6 +110,7 @@ do 110 i = il1, il2
            n2o_nitveg(i,j)  = 0.0
            solctempavg(i,j) = 0.0
            tempq10s(i,j)    = 0.0
+           soilcq10(i,j)    = 0.0
            no3_mass_in(i,j) = 0.0
            nh4_mass_in(i,j) = 0.0
         do 121 k= 1, ignd

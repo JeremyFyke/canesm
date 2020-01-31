@@ -13,12 +13,14 @@
 !!The parameter \f$mu_{denit}(day^{-1})\f$ represents the constant rate of denitrification which is determined by model
 !!calibration.
 !!
-!!\f$f_{nit,T}=2**((T-T_{opt,denit})/10)\f$, following Zaehle anf Friend (2010) and Li et al. (2000). Soil temperature has
-!!been averaged over the upper soil layers above nitdenitdpth. Also, following Xu-Ri and Prentice (2008) [Terrestrial
-!!nitrogen cycle simulation with a dynamic global vegetation model], denitrification is assumed to only occur in anaerobic
-!!microsites within the top 50 cm soil layer. The optimum temperature for denitrification (\f$T_{opt,denit}\f$) is set to
-!!22.5 C following Li et al. (2000) [A process-oriented model of N2O and NO emissions from forest soils:1.Model development.
-!!J. of Geophysical Res., p4369-4384].
+!!Similar to what has been done before in the subroutine "hetres_mod.f90", \f$f_{denit,T}=Q10**((T-T_{opt,denit})/10)\f$
+!!as a Q10 function where \f$ Q10=1.44+0.56*tanh[0.075(46.0-T)]\f$ [see Eq. (6) in Melton, Shrestha, and Arora, 2015:
+!!The influence of soils on heterotrophic respiration ...]. Soil temperature has been averaged over the upper soil
+!!layers above nitdenitdpth.
+!!As in Xu-Ri and Prentice (2008) [Terrestrial nitrogen cycle simulation with a dynamic global vegetation model],
+!!denitrification is assumed to only occur in anaerobic microsites within the top 50 cm soil layer.
+!!The optimum temperature for denitrification (\f$T_{opt,denit}\f$) is set to 22.5 C following Li et al. (2000) [A process
+!!-oriented model of N2O and NO emissions from forest soils:1.Model development. J. of Geophysical Res., p4369-4384].
 !!
 !!The function \f$f_{nit,sw}(i) = 1.-tanh(2.5*((1-soilwavg(i))/(1.-denitswthrsh))**2)\f$ has been chosen to resemble Fig. (5)
 !!in Porporato et al. (2003) [Hydrologic controls on soil carbon and nitrogen cycles. I. Modeling scheme. Adv. in Water
@@ -27,12 +29,12 @@
 
 
 
-subroutine denitrific(il1,          il2,          spinfast,    zbotw, isand,       &
-                      tbar,         thliq,        THFC,        THLW,  solctempavg, &
-                      no_nitveg,    n2o_nitveg,                                    &
-                      !--- input variables above this line                         !
-                      no3_mass,                                                    &
-                      !--- variables updated above this line                       !
+subroutine denitrific(il1,       il2,        spinfast, zbotw, isand,      &
+                      tbar,      thliq,      THFC,     THLW,  solctempavg,&
+                      no_nitveg, n2o_nitveg,                              &
+                      !--- input variables above this line                !
+                      no3_mass,                                           &
+                      !--- variables updated above this line              !
                       no_denitveg,  n2o_denitveg, n2_denitveg, denitveg)
                       !--- output variables above this line
 
@@ -40,8 +42,9 @@ subroutine denitrific(il1,          il2,          spinfast,    zbotw, isand,    
 ! 06 Nov. 2018: A. Asaadi
 
 
-use ctem_params, only : ilg, ignd, icc, iccp1, mu_denit, topt_denit, ntolerance, &
-                        denitswthrsh, nitdenitdpth, mu_no_denit, mu_n2o_denit, pftlist
+use ctem_params, only : ilg, ignd, icc, iccp1, mu_denit, topt_denit,    &
+                        ntolerance, tanhq10, denitswthrsh, nitdenitdpth,&
+                        mu_no_denit, mu_n2o_denit, pftlist
 
 implicit none
 
@@ -80,6 +83,8 @@ real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg    !<N2O loss (for individ
 integer i,j,k
 integer,dimension(ignd)   :: ntsl         !<number of upper soil layers to be averaged
 character(8) :: pftkind
+real,dimension(ilg,iccp1) :: soilcq10     !<temperature dependent Q10 function in the form of a hyperbolic tan function
+real,dimension(ilg,iccp1) :: tempq10s     !<soil temperature used in the Q10 function (C)
 real,dimension(ilg,iccp1) :: fdenit_t     !<function of avg. (over the soil layers above nitdenitdpth) soil temperature: fdenit(T)=Q10**((T-22.5)/10)
 real,dimension(ilg)       :: fdenit_sw    !<function of avg. (over the soil layers above nitdenitdpth) soil water content
 real,dimension(ilg,iccp1) :: solctempavg  !<soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
@@ -98,22 +103,20 @@ do 100 i = il1, il2
     do 110 k= 1,ignd
        soilw(i,k) = 0.0
 110 continue
-
     do 120 j= 1, iccp1
-       denitveg(i,j)     = 0.0
-       no_denitveg(i,j)  = 0.0
-       n2o_denitveg(i,j) = 0.0
-       n2_denitveg(i,j)  = 0.0
-       fdenit_t(i,j)     = 0.0
-       no3_mass_in(i,j)  = 0.0
-       !no_nitdenitveg(i,j) = 0.0
-       !n2o_nitdenitveg(i,j)= 0.0
+       denitveg(i,j)    = 0.0
+       no_denitveg(i,j) = 0.0
+       n2o_denitveg(i,j)= 0.0
+       n2_denitveg(i,j) = 0.0
+       fdenit_t(i,j)    = 0.0
+       no3_mass_in(i,j) = 0.0
+       tempq10s(i,j)    = 0.0
+       soilcq10(i,j)    = 0.0
 120 continue
 100 continue
 
 
 !---Number of top soil layers used to calculate averaged tbar.
-
 do 130 k = 1,ignd-1
    do 140 i = il1,il2
       if (nitdenitdpth.gt.zbotw(i,k) .and. nitdenitdpth.le.zbotw(i,k+1)) then
@@ -124,13 +127,14 @@ do 130 k = 1,ignd-1
 
 !--- Temperature function averaged over the soil layers above nitdenitdpth
 !
-!Same soil depth (nitdenitdpth) has been used in both nitrification and
-!denitrification; therefore, solctempavg which is already calculated in
-!nitrification will be used here.
+!a same soil depth (nitdenitdpth) is used in the nitrification subroutine,
+!so no need to recalculate the solctempavg.
 
 do 150 j= 1,iccp1
    do 160 i = il1, il2
-      fdenit_t(i,j)  = 2.**((solctempavg(i,j)-273.16-topt_denit)/10.)
+      tempq10s(i,j)= solctempavg(i,j)-273.16
+      soilcq10(i,j)= tanhq10(1) + tanhq10(2)*(tanh(tanhq10(3)*(tanhq10(4)-tempq10s(i,j))))
+      fdenit_t(i,j)= soilcq10(i,j)**((solctempavg(i,j)-273.16-topt_denit)/10.)
 160 continue
 150 continue
 
@@ -152,7 +156,6 @@ do 170 i = il1, il2
 do 190 i = il1, il2
    do 200 j= 1, icc
       pftkind = pftlist(j)
-
       !---individual PTFs
       denitveg(i,j)= mu_denit*fdenit_t(i,j)*fdenit_sw(i)*no3_mass(i,j) !total denitrifcation
 
@@ -161,13 +164,11 @@ do 190 i = il1, il2
          write(*,*)'denitveg = ',denitveg(i,j)
          call xit ('denitrification',-100)
       endif
-
       no_denitveg(i,j) = mu_no_denit*denitveg(i,j)                         !NO loss
       n2o_denitveg(i,j)= mu_n2o_denit*denitveg(i,j)                        !N2O loss
       n2_denitveg(i,j) = denitveg(i,j)-no_denitveg(i,j)-n2o_denitveg(i,j)  !net N2 loss through denitrifcation
 
 200   continue
-
      !---bare gorund
       denitveg(i,iccp1)    = mu_denit*fdenit_t(i,iccp1)*fdenit_sw(i)*no3_mass(i,iccp1)
 
