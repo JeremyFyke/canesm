@@ -164,7 +164,7 @@ real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallo
 ! nitrogen cycle parameters: -------------------------------------------------
 integer, parameter :: fertstd  = 80              !<start day of applying fertilizer
 integer, parameter :: fertend  = 265             !<end day of applying fertilizer
-real, parameter :: bnfdpth     = 0.2             !<maximum depth (m) of occurance for the biological nitrogen fixation (BNF)
+real, parameter :: bnfdpth     = 0.5             !<maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
 real, parameter :: alpha_a     = 2.934E-2        !<coeff. for anthropogenic BNF
 real, parameter :: alpha_n     = 5.E-3           !<coeff. for natural BNF
 real, parameter :: topt_bnf    = 25              !<optimum temperature for BNF in degree C
