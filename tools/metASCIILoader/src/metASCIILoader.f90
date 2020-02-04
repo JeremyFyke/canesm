@@ -62,10 +62,21 @@ contains
     end subroutine processArguments
 
     subroutine initializeData
+      
+        ! Unfortunately below was not great with leap years so you can adopt a 'dumb'
+        ! approach of just counting the number of lines in the file. It works and is 
+        ! fast enough. Just comment out below and uncomment the following block:
+        
         integer                 :: fileSize
-
         inquire(file = inputFile, size = fileSize)
-        timesteps = (fileSize + 1) / 91;
+        timesteps = (fileSize + 1) / 91;        
+        ! timesteps = 0
+        ! do
+        !   read(10,*,end=11)
+        !   timesteps = timesteps + 1
+        ! end do 
+        ! 11 rewind(10)
+        
         allocate(readinmet(timesteps))
         allocate(time(timesteps))
     end subroutine initializeData
@@ -78,13 +89,16 @@ contains
           do j = 1, timesteps
             read(10,*)readinmet(j)
           end do
-        else ! old fixed format style, prone to formatting issues so best to avoid if you can!
-          print*,timesteps
-          
+        else ! old fixed format style, prone to formatting issues so best to avoid if you can!          
+
           do j = 1, timesteps
             read(10, fmt = format)readinmet(j)%hour, readinmet(j)%minute, readinmet(j)%day, readinmet(j)%year, &
                                   readinmet(j)%shortWave, readinmet(j)%longWave, readinmet(j)%precipitation, &
                                   readinmet(j)%temperature, readinmet(j)%humidity, readinmet(j)%wind, readinmet(j)%pressure
+                                  
+            ! If you are getting fails and it says this line. It is likely how the number of timesteps is calculated. Look in 
+            ! initializeData above for a fix. Only use the fix if you are sure your met files are ok. The problem is likely 
+            ! having leap years in your data. 
           end do
         end if 
     end subroutine loadData
