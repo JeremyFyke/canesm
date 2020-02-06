@@ -8,6 +8,9 @@
 # The final output netCDF files will be stored in the directory "netcdf_files" under the user specified
 # output directory.
 
+# If a configure.R file exists in the user specified output directory, a job to run AMBER will be
+# automatically launched on one of the ppps at the end of the model run.
+
 # Background:
 
 # CLASSIC currently runs well in parallel on a single node, but not across multiple nodes.
@@ -23,6 +26,16 @@
 
 # Modifications:
 #
+# Ed Chan, Dec 2019: Migrate to new supercomputers and front-ends.
+#   - Removed the option to specify the size of /tmp on the front-ends as the default size of almost 90 GB
+#     should be more than sufficient.
+#   - System versions of cdo/nco are sufficiently recent on the front-ends, so specifying the paths to 
+#     these utilities are only needed when running on the supercomputers.
+#   - The hostfile must now be specified for "rumpirun" on the front-ends.
+#   - Specify the same number of available CPUs (i.e. 40) for both supercomputers and front-ends.
+#   - Adjust PBS directives for the new platforms, including changing the read permission of the job output file.
+#   - Load newer versions of libraries/modules into the model run environment.
+#   - Automatically launch a job on the ppp to run AMBER if a configure.R script exists in the output directory.
 # Ed Chan, May 2019.
 #   - Added support for the supercomputers.
 #   - Added check of all input files specified in the job options file.
@@ -43,6 +56,9 @@
 
 # ===============================================================================================
 
+# Which test this is is read in.
+test=$1
+
 # -------------------------
 # User specified parameters
 # -------------------------
@@ -51,28 +67,26 @@
 # then the next two parameters need to be specified. Otherwise, they can be commented out.
 # HDNODE/RUNPATH are normally set by the CCCma enviroment by default.
 
-#RUNPATH=/space/hall2/sitestore/eccc/crd/ccrn/users/rec001
-#HDNODE=ppp2
+#RUNPATH=/space/hall4/sitestore/eccc/crd/ccrn/users/rec001
+#HDNODE=ppp4
 
 # Location of output files.
 
-output_directory=/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_checksums/ctem_on
+output_directory=/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_checksums/$test
 
 # Location of job options file.
 # *** NB: This script checks all input files (as specified in the job options file).
 #         Files that are not needed for the run must either be commented out or specified as an empty string.
 
-job_options_file=$CI_PROJECT_DIR/tools/regression_testing/submission_scripts/job_options_ctem_on.txt
+job_options_file=$CI_PROJECT_DIR/tools/regression_testing/submission_scripts/job_options_$test.txt
 
 cdir=$( pwd )
 
 # Location of compiled CLASSIC executable.
 
-# For the supercomputer:
-# *** NB: This script runs the model by loading modules consistent with the Cray Development Toolkit (CDT) 18.08.
-#         The executable MUST be compiled with the same modules loaded.
-#         Running the script ~rec001/public/classic/make_classic.sh in the same directory as the Makefile for
-#         CLASSIC will ensure that the same modules are used for compiling/running the model.
+# *** NB: This script runs the model by first ensuring that the proper environment is set up.
+#         The executable MUST be compiled using the same environment by running the script 
+#         ~rec001/public/classic/make_classic.sh in the same directory as the Makefile.
 #executable=$HOME/CLASSIC/bin/CLASSIC_supercomputer
 
 # For the front-ends:
@@ -95,19 +109,7 @@ lat1=-28 ; lat2=60 ; lon1=120 ; lon2=220
 
 # Email to send job start/end/abort notifications.
 
-email="Matthew.Fortier@canada.ca"
-
-# For the ppp (otherwise ignored), set the size of /tmp to reserve on each node for output files.
-#
-# Since the domain is split across nodes, each node only has to have enough space to hold all the partial files.
-# The size of /tmp is specified in MB and is taken from the RAM available per node. Note that the more
-# space is reserved for tmpfs, the less RAM is available to run the job.
-
-# "available RAM" = 210GB - $tmpfs     (each ppp node has up to 210GB of usable RAM)
-
-tmpfs=10000
-
-# The default for tmpfs is 5GB on the ppp. On hare/brooks, tmpfs is set to 64GB and is not configurable.
+email="joe.melton@canada.ca"
 
 # ===============================================================================================
 
@@ -128,20 +130,23 @@ export PATH=/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/anaconda
 # It is used to estimate the number of nodes required to run the entire simulation under the constraint
 # of the max wallclock time permitted on each node.
 #
-# On ppp1/ppp2, ~1950 grid cells can typically be run for 25 years in ~0.75 hours.
-# If A = 1950, B = 25 and C = 0.75, then A*B/C = 1950*25/0.75 = 65000 gridcell-years/hour.
+# For the Canada domain, 18300 grid cells can run for 2 years in ~0.5 hours.
+# If A = 18300, B = 2, and C = 0.5, then A*B/C = 73200 gridcell-years/hour.
+# Choose a somewhat lower number to be safe.
+
+phi=55000
 
 # Set parameters according to the platform.
 
 case "$HOSTID" in
   xc*)   platform=xc
-         phi=26000           # gridcell-years/hour metric for hare/brooks
+         # Ensure paths are set for nco and cdo utilities.
+         export PATH=/fs/ssm/hpco/exp/mib002/anaconda/anaconda-4.4.0/anaconda_4.4.0_ubuntu-14.04-amd64-64/envs/cdo-1.9.0/bin:$PATH
+         export PATH=/fs/ssm/hpco/exp/mib002/anaconda2/anaconda2-5.0.1-hpcobeta2/anaconda_5.0.1-hpcobeta2_ubuntu-14.04-amd64-64/x/envs/nco-4.7.3/bin:$PATH
          max_wallclock=3 ;;
   *ppp*) platform=ppp
-         phi=60000           # gridcell-years/hour metric for ppp1/ppp2 (err on the safe side, so set slightly lower than 65000)
-         max_wallclock=6
-         mem=210G ;;         # max memory limit for the job
-  *)     echo "Current platform $HOSTID is not supported. Please log into hare/brooks or ppp1/ppp2 and try again." && exit ;;
+         max_wallclock=6 ;;
+  *)     echo "Current platform $HOSTID is not supported. Please log into daley/banting or ppp3/ppp4 and try again." && exit -1 ;;
 esac
 
 # -----------------------------------------------------------------------------------------------
@@ -306,6 +311,7 @@ nodes='3'
 # Loop to compute job parameters, giving the user an option to choose a different number of nodes.
 
 flag=false
+
 while :
 do
 
@@ -424,7 +430,7 @@ fi
 
 # Since parameters passed to the model are different depending on the type of grid, the appropriate command line is constructed
 # first and saved to a variable. Note that the rumpirun -H (hosts) option must be specified otherwise all commands will target
-# the same node. On ppp1/ppp2, the hosts are numbered sequentially from zero and are listed in the $RUMPIRUN_HOSTFILE at runtime.
+# the same node. On the front-ends, the hosts are numbered sequentially from zero and are listed in the $RUMPIRUN_HOSTFILE at runtime.
 
 if [ "$projectedGrid" = '.true.' ] ; then
 
@@ -434,9 +440,9 @@ if [ "$projectedGrid" = '.true.' ] ; then
   do
     printf "%-20d %-20d %-20d %-20d\n" $((i+1)) $((row_boundaries[$i]+1)) ${row_boundaries[$((i+1))]} ${land_cells_per_node[$i]} >> domain_partitions.txt
     if [ $platform = ppp ] ; then
-      command_lines+="time rumpirun -H $i -n 44 -npernode 44 run_model_script $((i+1)) $col1 $col2 $((row_boundaries[$i]+1)) ${row_boundaries[$((i+1))]} &\n"
+      command_lines+="time rumpirun -hostfile \$RUMPIRUN_HOSTFILE -H $i -n 40 run_model_script $((i+1)) $col1 $col2 $((row_boundaries[$i]+1)) ${row_boundaries[$((i+1))]} &\n"
     else
-      command_lines+="time aprun -n 36 -N 36 run_model_script $((i+1)) $col1 $col2 $((row_boundaries[$i]+1)) ${row_boundaries[$((i+1))]} &\n"
+      command_lines+="time aprun -n 40 -N 40 run_model_script $((i+1)) $col1 $col2 $((row_boundaries[$i]+1)) ${row_boundaries[$((i+1))]} &\n"
     fi
   done
 
@@ -470,9 +476,9 @@ else
     printf "%-20d %-20.4f %-20.4f %-20d\n" $((i+1)) ${boundaries[$i]} ${boundaries[$((i+1))]} ${land_cells_per_node[$i]} >> domain_partitions.txt
 
     if [ $platform = ppp ] ; then
-      command_lines+="time rumpirun -H $i -n 44 -npernode 44 run_model_script $((i+1)) $lon1 $lon2 ${boundaries[$i]} ${boundaries[$((i+1))]} &\n"
+      command_lines+="time rumpirun -hostfile \$RUMPIRUN_HOSTFILE -H $i -n 40 run_model_script $((i+1)) $lon1 $lon2 ${boundaries[$i]} ${boundaries[$((i+1))]} &\n"
     else
-      command_lines+="time aprun -n 36 -N 36 run_model_script $((i+1)) $lon1 $lon2 ${boundaries[$i]} ${boundaries[$((i+1))]} &\n"
+      command_lines+="time aprun -n 40 -N 40 run_model_script $((i+1)) $lon1 $lon2 ${boundaries[$i]} ${boundaries[$((i+1))]} &\n"
     fi
 
   done
@@ -492,41 +498,41 @@ echo
 # ----------------------------------------
 
 if [ $platform = ppp ] ; then
-  pbs_line="#PBS -l select=$nodes:ncpus=44:mem=${mem}:res_tmpfs=${tmpfs}:res_image=ppp_eccc_all_default_ubuntu-14.04-amd64_latest,place=free"
-  copy=scp
+  # NB: Jobs will stay queued if mem>160G on ppp4 and >180G on ppp3. In either case, only 160G is actually available.
+  pbs_line="#PBS -l select=$nodes:ncpus=40:mem=160G:res_image=eccc/eccc_all_ppp_ubuntu-18.04-amd64_latest,place=free"
 else
-  pbs_line="#PBS -l select=$nodes:ncpus=36:vntype=cray_compute,place=scatter"
-  copy=mcp
+  pbs_line="#PBS -l select=$nodes:ncpus=40:vntype=cray_compute,place=scatter"
 fi
+
+# Use of mcp appears to give the best performance, but could use other utilities (e.g. sscp). 
+copy=mcp
+
+# NB: "date +%F_%T" : %T returns colons, which is a problem for jobsub/qsub on ppp3/ppp4.
 
 cat <<endjob > CLASSIC_${runname}.job
 #!/bin/bash
 #PBS -S /bin/bash
 #PBS -N $runname
 #PBS -l walltime=$wallclock
-#PBS -q development
+#PBS -q development 
 #PBS -j oe
-#PBS -o $run_files_directory/${runname}_$(date +%F_%T)_${HDNODE#*-}.out
+#PBS -o $run_files_directory/${runname}_$(date +%F_%H-%M-%S)_${HDNODE#*-}.out
 $pbs_line
 #PBS -m abe -M $email
+#PBS -W umask=022
 
 # Set required environment variables.
 
 if [ $platform = ppp ] ; then
-  export LD_LIBRARY_PATH=/fs/ssm/comm/eccc/ccrn/nemo/nemo-1.0/openmpi-1.6.5/enable-shared/intelcomp-2016.1.156/ubuntu-14.04-amd64-64/lib:\$LD_LIBRARY_PATH
-  export OMPI_MCA_orte_tmpdir_base=/run/shm
-  export OMPI_MCA_btl_openib_if_include=mlx5_0
-  export RUMPIRUN_ENV=LD_LIBRARY_PATH
+  . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
+  export RUMPIRUN_ENV="LD_LIBRARY_PATH OMP_NUM_THREADS UCX_NET_DEVICES"
 else
-  # Load modules consistent with CDT version.
-  module load cdt/18.08
   # Load performance profiling tools (CrayPat lite).
-  module load perftools-base
+  #module load perftools-base # should already be loaded
   module load perftools-lite
-  # Load modules with the required libraries.
-  module load cray-mpich
-  module load cray-hdf5-parallel
-  module load cray-netcdf-hdf5parallel
+  # Load modules with the required libraries. Note that cray-netcdf conflicts with cray-netcdf-hdf5parallel.
+  #module load cray-mpich     # should already be loaded
+  module swap cray-netcdf cray-netcdf-hdf5parallel
 fi
 
 cd $run_files_directory
@@ -547,12 +553,13 @@ fi
 # Create run directory on tmpfs and get local copy of restart file (1 MPI task per node).
 
 if [ "\$MPI_RANK" = 0 ] ; then
+  #mkdir /tmp/$runname
   mkdir -p /tmp/$runname/checksums
   $copy $rs_file_to_overwrite /tmp/$runname/rsFile_modified.nc
   cd /tmp/$runname
 fi
 
-# Run the model (all MPI tasks per node).
+# Run the model (all MPI tasks per node). 
 
 $executable $job_options_file \$2/\$3/\$4/\$5
 
@@ -569,7 +576,7 @@ endcat
 
 chmod u+x run_model_script
 
-# Distribute the execution of the model across all nodes.
+# Distribute the execution of the model across all nodes. 
 
 echo 'Executing CLASSIC'
 $command_lines
@@ -577,9 +584,18 @@ wait
 
 # If necessary, stitch row/lat bands split across multiple output directories onto the full domain.
 
-mv /tmp/$runname/* $output_directory
 echo 'Executing classic_stitch_netcdf.sh'
-time ~rec001/public/classic/classic_stitch_netcdf.sh  $output_directory 32
+time ~rec001/public/classic/classic_stitch_netcdf.sh $output_directory 32
+
+# If a configure.R file is present in the output directory, then submit job to run AMBER.
+
+#front_end=\$HDNODE
+#[ \$HDNODE == banting ] && front_end=ppp3
+#[ \$HDNODE == daley ] && front_end=ppp4
+
+#if [ -f $output_directory/configure.R ] ; then
+#  ~rec001/public/classic/amber.sh -c \$front_end $output_directory
+#fi
 
 endjob
 
@@ -589,8 +605,11 @@ rm -f GC.nc GC_subdomain.nc
 
 # Submit the job.
 
-
-jobsub -c $HDNODE CLASSIC_${runname}.job | cut -d '.' -f 1 > $cdir/job_id.txt
+if [ $platform = ppp ] ; then
+  jobsub -c $HDNODE CLASSIC_${runname}.job | cut -d '.' -f 1 > $cdir/job_id.txt
+else
+  qsub CLASSIC_${runname}.job | cut -d '.' -f 1 > $cdir/job_id.txt
+fi
 
 echo
 echo 'Job submission is complete.'
