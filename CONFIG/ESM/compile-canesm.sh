@@ -106,23 +106,47 @@ fi
 #-----------------------
 # Compile and Save CanAM 
 #-----------------------
-# Put into background
+# TO DO:
+#   - add consideration from cppdefs_diag, which seems to be in canesm.cfg (build-exe took from model job...)
+#   - add consideration from cppdefs_file, which seems to be in canesm.cfg (build-exe took from model job...)
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
-    build_dir=${CCRNSRC}/build/agcm
-    build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-        > .compile-canesm-canam-$$.log 2>&1 &
+    AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
+    
+    # setup build environment
+    cd $AGCM_build_dir
+    source comp_env
+
+    # compile and place into background
+    make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
+    cd ${WRK_DIR}
+
+    #build_dir=${CCRNSRC}/build/agcm
+    #build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
+    #    > .compile-canesm-canam-$$.log 2>&1 &
 fi
 
 #------------------------
 # Compile and Save CanCPL
 #------------------------
-# Put into background
+# TO DO:
+#   - add consideration from cppdefs_diag, which seems to be in canesm.cfg (build-exe took from model job...)
+#   - add consideration from cppdefs_file, which seems to be in canesm.cfg (build-exe took from model job...)
 if [ $compile_CanCPL -eq 1 ] ; then
     echo "Compiling CanCPL..."
-    build_dir=${CCRNSRC}/build/coupler
-    build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-        > .compile-canesm-cancpl-$$.log 2>&1 &
+    CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
+
+    # setup build environment
+    cd $CPL_build_dir
+    source comp_env
+
+    # compile and place into background
+    make > ${WKR_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    cd ${WRK_DIR}
+
+    #build_dir=${CCRNSRC}/build/coupler
+    #build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
+    #    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 
 #-------------------------
