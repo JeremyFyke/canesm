@@ -107,15 +107,25 @@ fi
 # Compile and Save CanAM 
 #-----------------------
 # TO DO:
-#   - add consideration from cppdefs_diag, which seems to be in canesm.cfg (build-exe took from model job...)
-#   - add consideration from cppdefs_file, which seems to be in canesm.cfg (build-exe took from model job...)
+#   - add consideration for "sizes"
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
+    CPPDEF_CONFIG_FILE=${AGCM_build_dir}/cppdef_config.h
+    CPPDEF_SIZES_FILE=
     
     # setup build environment
     cd $AGCM_build_dir
     source comp_env
+
+    # create cpp file from canesm.cfg definitions
+    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
+        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
+        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
+    else
+        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $AGCM_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    fi
 
     # compile and place into background
     make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
@@ -130,15 +140,25 @@ fi
 # Compile and Save CanCPL
 #------------------------
 # TO DO:
-#   - add consideration from cppdefs_diag, which seems to be in canesm.cfg (build-exe took from model job...)
-#   - add consideration from cppdefs_file, which seems to be in canesm.cfg (build-exe took from model job...)
+#   - add consideration for "sizes"
 if [ $compile_CanCPL -eq 1 ] ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
+    CPPDEF_CONFIG_FILE=${CPL_build_dir}/cppdef_config.h
+    CPPDEF_SIZES_FILE=
 
     # setup build environment
     cd $CPL_build_dir
     source comp_env
+
+    # create cpp file from canesm.cfg definitions
+    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
+        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
+        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
+    else
+        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $CPL_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    fi
 
     # compile and place into background
     make > ${WKR_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
