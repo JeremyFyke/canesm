@@ -188,13 +188,36 @@ fi
 
 wait
 
-# create symlinks to build directories
+# derive date string to be used in the saving of the executable
+if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
+  start_date=(${start_time//:/ }) # replace : with " " and turn into array
+  start_year=${start_date[0]}     # first element will always be the year
+  start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+
+  if (( start_month == 1 )); then
+    # we start from a restart from start_year-1, at the end of the 12 month
+    save_year=$(( start_year - 1 ))
+    save_mnth=12
+  else 
+    # just use previous month
+    save_year=$start_year
+    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+  fi
+fi
+
+# create symlinks to build directories and save required executables
 if [ $compile_CanAM -eq 1 ] ; then
-  rm -f build_agcm ; ln -s $CCRNSRC/build/agcm/build build_agcm
+  rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
+  cd build_agcm
+  save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
+  cd $WRK_DIR
 fi
 if [ $compile_CanCPL -eq 1 ] ; then
-  rm -f build_coupler ; ln -s $CCRNSRC/build/coupler/build build_coupler
+  rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
+  cd build_coupler
+  save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
+  cd $WRK_DIR
 fi
 
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
+echo "Check for compilation errors in .compile-canesm-* !"
