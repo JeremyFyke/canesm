@@ -161,7 +161,7 @@ if [ $compile_CanCPL -eq 1 ] ; then
     fi
 
     # compile and place into background
-    make > ${WKR_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd ${WRK_DIR}
 
     #build_dir=${CCRNSRC}/build/coupler
