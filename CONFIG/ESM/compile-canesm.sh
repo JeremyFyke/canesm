@@ -128,17 +128,14 @@ if [ $compile_CanAM -eq 1 ] ; then
     fi
 
     # compile and place into background
+    #   - save happens below
     make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
     cd ${WRK_DIR}
-
-    #build_dir=${CCRNSRC}/build/agcm
-    #build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-    #    > .compile-canesm-canam-$$.log 2>&1 &
 fi
 
-#------------------------
-# Compile and Save CanCPL
-#------------------------
+#----------------
+# Compile CanCPL
+#----------------
 # TO DO:
 #   - add consideration for "sizes"
 if [ $compile_CanCPL -eq 1 ] ; then
@@ -161,17 +158,14 @@ if [ $compile_CanCPL -eq 1 ] ; then
     fi
 
     # compile and place into background
+    #   - save happens below
     make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd ${WRK_DIR}
-
-    #build_dir=${CCRNSRC}/build/coupler
-    #build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-    #    > .compile-canesm-cancpl-$$.log 2>&1 &
 fi
 
-#-------------------------
-# Compile and Save CanNEMO
-#-------------------------
+#-----------------
+# Compile CanNEMO
+#-----------------
 # Put into background
 if [ $compile_CanNEMO -eq 1 ] ; then
     echo "Compiling CanNEMO..."
