@@ -165,10 +165,10 @@ real, dimension(:), allocatable :: re_alloc         !> Coeff. used in the reallo
 integer, parameter :: fertstd  = 80              !<start day of applying fertilizer
 integer, parameter :: fertend  = 265             !<end day of applying fertilizer
 real, parameter :: bnfdpth     = 0.5             !<maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
-real, parameter :: alpha_a     = 2.934E-2        !<coeff. for anthropogenic BNF
-real, parameter :: alpha_n     = 5.E-3           !<coeff. for natural BNF
+real, parameter :: alpha_a     = 2.17E-2         !<coeff. for anthropogenic BNF
+real, parameter :: alpha_n     = 3.7E-3          !<coeff. for natural BNF
 real, parameter :: topt_bnf    = 25              !<optimum temperature for BNF in degree C
-real, parameter :: nvol_coeff  = 2.4             !<coeff. for nitrogen volatilization
+real, parameter :: nvol_coeff  = 1.8 !2.4             !<coeff. for nitrogen volatilization
 real, parameter :: nh3atm      = 3.E-7           !<concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
 real, parameter :: mu_nit      = 8.3E-4          !<coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
 real, parameter :: topt_nit    = 20              !<optimum temperature for nitrification in degree C, following Riedo et al. (1998)
