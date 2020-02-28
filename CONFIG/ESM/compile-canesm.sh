@@ -99,9 +99,9 @@ if [ $compile_CanDIAG -eq 1 ] ; then
     echo "Compiling CanDIAG - DONE!"
 fi
 
-#-----------------------
-# Compile and Save CanAM 
-#-----------------------
+#---------------
+# Compile CanAM 
+#---------------
 # TO DO:
 #   - add consideration for 32bit/64bit switch
 if [ $compile_CanAM -eq 1 ] ; then

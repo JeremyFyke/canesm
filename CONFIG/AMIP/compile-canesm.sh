@@ -14,6 +14,14 @@ Usage='Usage:
 
   MODEL_JOB job must be specified and exist.
 '
+#======================
+# Set Default variables
+#======================
+canesm_cfg_file=canesm.cfg
+
+#==============
+# Parse CL Args
+#==============
 compile_CanDIAG=0
 compile_CanAM=0
 compile_CanCPL=0
@@ -36,6 +44,7 @@ if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
   echo "$Usage"
   exit 1
 fi
+
 # set all compile flags to 1 if they are all 0.
 if [ $compile_CanDIAG -eq 0 -a $compile_CanAM -eq 0 -a $compile_CanCPL -eq 0 ] ; then
   compile_CanDIAG=1
@@ -46,29 +55,29 @@ echo compile_CanDIAG=$compile_CanDIAG
 echo compile_CanAM=$compile_CanAM
 echo compile_CanCPL=$compile_CanCPL
 echo MODEL_JOB=$MODEL_JOB
-#
-#  *** SETTINGS ***
-#
-# Some parameters used in the build. Replacements done by setup-canesm
-# This is the root to the source code for this run. Typically this is
-# configured by setup-canesm. The path is normally at a loction of:
-# $RUNPATH_ROOT/users/$USER/PRODUCTION/RUNID
-#
-# Source the setup file. This should be configured by setup-canesm
-. REPLACEMENT_PATH_TO_SOURCE
 
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-# config file
-canesm_cfg_file=canesm.cfg
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+#=======================
+# Setup Run Environment
+#=======================
+
+# Source the environment file. 
+#   - The path to the proper file is set when setup-canesm is called
+. REPLACEMENT_PATH_TO_SOURCE
 
 # Source the config file
 . ${canesm_cfg_file}
 
+#==================================
 # Run code checking and update logs
+#==================================
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
 [ $? -ne 0 ] && exit 1
+
+#===========================
+# Compile Desired Components
+#===========================
+# Note: the order IS important. Diags must be compiled first
 
 # Determine float1 value
 eval `grep -m 1 "^ *float1=" $MODEL_JOB`
@@ -77,17 +86,10 @@ if [ "$float1" = "on" ] ; then
 else
   flag32bit=""
 fi
-#echo float1=$float1 flag32bit=$flag32bit
 
-# *** COMPILATION ***
-#
-# The order IS important. Diagnostics MUST be compiled first.
-
-# 1. Compile the diagnostics / programs
-# If CANDIAG_REF_PATH is defined, we first check against this pre-compiled version, and only compile incrementally if anything has changed.
-# If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH
-
+#-------------------------------
+# Compile Diagnostics / Programs
+#-------------------------------
 if [ $compile_CanDIAG -eq 1 ] ; then
   echo "Compiling CanDIAG..."
   compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
@@ -96,31 +98,103 @@ if [ $compile_CanDIAG -eq 1 ] ; then
   echo "Compiling CanDIAG - DONE!"
 fi
 
-# 2. Compile CanAM (with saving executable)
+#---------------
+# Compile CanAM 
+#---------------
+# TO DO:
+#   - add consideration for 32bit/64bit switch
 if [ $compile_CanAM -eq 1 ] ; then
-  echo "Compiling CanAM..."
-  build_dir=${CCRNSRC}/build/agcm
-  build-exe -a -s${flag32bit} canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-   > .compile-canesm-canam-$$.log 2>&1 &
+    echo "Compiling CanAM..."
+    AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
+    CPPDEF_CONFIG_FILE=${AGCM_build_dir}/cppdef_config.h
+    CPPDEF_SIZES_FILE=${AGCM_build_dir}/cppdef_sizes.h
+
+    # create sizes file
+    if [[ ! -f "$CPPDEF_SIZES_FILE" ]]; then
+        set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
+    else
+        printf "\n\t $CPPDEF_SIZES_FILE already exists in $AGCM_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from the job file \n\n"
+    fi
+
+    # create cpp file from canesm.cfg definitions
+    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
+        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
+        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
+    else
+        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $AGCM_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    fi
+
+    # setup build environment
+    cd $AGCM_build_dir
+    source comp_env
+
+    # compile and place into background
+    #   - save happens below
+    make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
+    cd ${WRK_DIR}
 fi
 
-# 3. Compile CanCPL (with saving executable)
+#----------------
+# Compile CanCPL
+#----------------
 if [ $compile_CanCPL -eq 1 ] ; then
-  echo "Compiling CanCPL..."
-  build_dir=${CCRNSRC}/build/coupler
-  build-exe -c -s canesm_root=${CCRNSRC}/CanESM $MODEL_JOB build_dir=$build_dir runid=$runid \
-   > .compile-canesm-cancpl-$$.log 2>&1 &
+    echo "Compiling CanCPL..."
+    CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
+    CPPDEF_CONFIG_FILE=${CPL_build_dir}/cppdef_config.h
+
+    # create cpp file from canesm.cfg definitions
+    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
+        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
+        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
+    else
+        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $CPL_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    fi
+
+    # setup build environment
+    cd $CPL_build_dir
+    source comp_env
+
+    # compile and place into background
+    #   - save happens below
+    make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    cd ${WRK_DIR}
 fi
 
 wait
 
-# create symlinks to build directories
+# derive date string to be used in the saving of the executable
+if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
+  start_date=(${start_time//:/ }) # replace : with " " and turn into array
+  start_year=${start_date[0]}     # first element will always be the year
+  start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+
+  if (( start_month == 1 )); then
+    # we start from a restart from start_year-1, at the end of the 12 month
+    save_year=$(( start_year - 1 ))
+    save_mnth=12
+  else 
+    # just use previous month
+    save_year=$start_year
+    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+  fi
+fi
+
+# create symlinks to build directories and save required executables
 if [ $compile_CanAM -eq 1 ] ; then
-  rm -f build_agcm ; ln -s $CCRNSRC/build/agcm/build build_agcm
+  rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
+  cd build_agcm
+  save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
+  cd $WRK_DIR
 fi
 if [ $compile_CanCPL -eq 1 ] ; then
-  rm -f build_coupler ; ln -s $CCRNSRC/build/coupler/build build_coupler
+  rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
+  cd build_coupler
+  save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
+  cd $WRK_DIR
 fi
 
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in build_agcm/make-* and build_coupler/make-* !"
+echo "Check for compilation errors in .compile-canesm-* !"
