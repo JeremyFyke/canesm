@@ -78,15 +78,6 @@ strict_check $flgs $runid compile canesm.cfg compile_${runid}
 # Compile Desired Components
 #===========================
 # Note: the order IS important. Diags must be compiled first
-
-# Determine float1 value
-eval `grep -m 1 "^ *float1=" $MODEL_JOB`
-if [ "$float1" = "on" ] ; then
-  flag32bit="b"
-else
-  flag32bit=""
-fi
-
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
@@ -101,8 +92,6 @@ fi
 #---------------
 # Compile CanAM 
 #---------------
-# TO DO:
-#   - add consideration for 32bit/64bit switch
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
@@ -132,7 +121,7 @@ if [ $compile_CanAM -eq 1 ] ; then
 
     # compile and place into background
     #   - save happens below
-    make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
+    make agcm32bit=$agcm32bit > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
     cd ${WRK_DIR}
 fi
 
@@ -164,6 +153,7 @@ if [ $compile_CanCPL -eq 1 ] ; then
 fi
 
 wait
+echo "Compiling ALL - DONE!"
 
 # derive date string to be used in the saving of the executable
 if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
@@ -196,5 +186,4 @@ if [ $compile_CanCPL -eq 1 ] ; then
   cd $WRK_DIR
 fi
 
-echo "Compiling ALL - DONE!"
 echo "Check for compilation errors in .compile-canesm-* !"
