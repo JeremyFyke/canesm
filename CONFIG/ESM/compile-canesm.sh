@@ -19,7 +19,6 @@ Usage='Usage:
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
-CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd101/ref_env/code ; export CANDIAG_REF_PATH # location of reference diag executables
 
 #==============
 # Parse CL Args
@@ -92,9 +91,6 @@ fi
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
-# If CANDIAG_REF_PATH is defined, check against the pre-compiled version, and only compile incrementally 
-# if anything has changed. 
-# If CANDIAG_REF_PATH is not defined, CanDIAG is fully compiled from scratch (slower, more space used, and redundant).
 if [ $compile_CanDIAG -eq 1 ] ; then
     echo "Compiling CanDIAG..."
     compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
@@ -107,16 +103,20 @@ fi
 # Compile and Save CanAM 
 #-----------------------
 # TO DO:
-#   - add consideration for "sizes"
+#   - add consideration for 32bit/64bit switch
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
     CPPDEF_CONFIG_FILE=${AGCM_build_dir}/cppdef_config.h
-    CPPDEF_SIZES_FILE=
-    
-    # setup build environment
-    cd $AGCM_build_dir
-    source comp_env
+    CPPDEF_SIZES_FILE=${AGCM_build_dir}/cppdef_sizes.h
+
+    # create sizes file
+    if [[ ! -f "$CPPDEF_SIZES_FILE" ]]; then
+        set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
+    else
+        printf "\n\t $CPPDEF_SIZES_FILE already exists in $AGCM_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    fi
 
     # create cpp file from canesm.cfg definitions
     if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
@@ -127,6 +127,10 @@ if [ $compile_CanAM -eq 1 ] ; then
         printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
     fi
 
+    # setup build environment
+    cd $AGCM_build_dir
+    source comp_env
+
     # compile and place into background
     #   - save happens below
     make > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
@@ -136,17 +140,10 @@ fi
 #----------------
 # Compile CanCPL
 #----------------
-# TO DO:
-#   - add consideration for "sizes"
 if [ $compile_CanCPL -eq 1 ] ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
     CPPDEF_CONFIG_FILE=${CPL_build_dir}/cppdef_config.h
-    CPPDEF_SIZES_FILE=
-
-    # setup build environment
-    cd $CPL_build_dir
-    source comp_env
 
     # create cpp file from canesm.cfg definitions
     if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
@@ -156,6 +153,10 @@ if [ $compile_CanCPL -eq 1 ] ; then
         printf "\n\t $CPPDEF_CONFIG_FILE already exists in $CPL_build_dir...\n"
         printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
     fi
+
+    # setup build environment
+    cd $CPL_build_dir
+    source comp_env
 
     # compile and place into background
     #   - save happens below
