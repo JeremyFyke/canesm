@@ -115,7 +115,7 @@ if [ $compile_CanAM -eq 1 ] ; then
         set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
     else
         printf "\n\t $CPPDEF_SIZES_FILE already exists in $AGCM_build_dir...\n"
-        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+        printf "\t Using existing copy... delete it if you want a new one created from the job file \n\n"
     fi
 
     # create cpp file from canesm.cfg definitions
