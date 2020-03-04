@@ -1,27 +1,26 @@
 output:
   shas:
-    - {sha: 1a348b89e3b7fc52caafbca5f1d63e28cf87131e,  file: "sc_{runid}_199001_199012_zp_t.001"}
-    - {sha: d3ee9ef6650e11a0fb0bdb914215910d37aef467,  file: "sc_{runid}_199001_199012_zp_u.001"}
-    - {sha: c569d5abfac0921c6c465eaf2a8e38bc91220a68,  file: "sc_{runid}_199001_199012_zp_v.001"}
+    - {sha: 9c83535e3a8395bdd28b78b059598ad8fa8d01f8,  file: "sc_{runid}_199001_199012_zp_t.001"}
+    - {sha: c591a308edfcd8dd07876eb54a16308bbf65aaa8,  file: "sc_{runid}_199001_199012_zp_u.001"}
+    - {sha: fb720a11d67356136505cebbf51503cf90ccd072,  file: "sc_{runid}_199001_199012_zp_v.001"}
 
 gcmrun:
   shas:
-    - {sha: b59b6bbd4b981c9e369e41adcdb16ed2d0393ca0,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
-    - {sha: 3ce68ad965c02385ad8a270a20b9f710e331cd79,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
+    - {sha: 820fe314babb13ab54b276e5ece4ca04c9767dcb,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
+    - {sha: b545b2c41ff1efa979dd6dcf3ff38992a8d98cde,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
   files:
-    - mc_{runid}_1990_m01_gcmrun.br.{*}_mc_{runid}_1990_m01_gcmrun_{*}
+    - mc_{runid}_1990_m01_gcmrun.{*}_mc_{runid}_1990_m01_gcmrun_{*}
 
 diag:
   files:
-    - "rbld-nemo_{runid}_1990_m01.p2.{*}_rbld-nemo_{runid}_1990_m01_{*}"
-    - "gcmpak_{runid}_1990_m01.p2.{*}_gcmpak_{runid}_1990_m01_{*}"
-    - "rtdiag74_{runid}_1990.p2.{*}_rtdiag74_{runid}_1990_{*}"
-    - "rtd-nemo_{runid}_1990.p2.{*}_rtd-nemo_{runid}_1990_{*}"
-    - "diag-par_{runid}_1990.p2.{*}_diag-par_{runid}_1990_{*}"
-    - "nemo_diag_bgc_{runid}_1990.p2.{*}_nemo_diag_bgc_{runid}_1990_{*}"
-    - "nemo_diag_{runid}_1990.p2.{*}_nemo_diag_{runid}_1990_{*}"
-    - "dc_{runid}_1990_m01_merged_diag_deck.p2.{*}_dc_{runid}_1990_m01_merged_diag_deck_{*}"
-    - "{runid}_spltdiag.p2.{*}_{runid}_spltdiag_{*}"
-    - "{runid}_delet.p2.{*}_{runid}_delet_{*}"
-    - "dump-post_{runid}_1990.p2.{*}_dump-post_{runid}_1990_{*}"
-    - "dump_mc_{runid}_1989_m12.p2.{*}_dump_mc_{runid}_1989_m12_{*}"
+    - "rbld-nemo_{runid}_1990_m01.{*}_rbld-nemo_{runid}_1990_m01_{*}"
+    - "gcmpak_{runid}_1990_m01.{*}_gcmpak_{runid}_1990_m01_{*}"
+    - "rtdiag74_{runid}_1990.{*}_rtdiag74_{runid}_1990_{*}"
+    - "rtd-nemo_{runid}_1990.{*}_rtd-nemo_{runid}_1990_{*}"
+    - "nemo_diag_bgc_{runid}_1990.{*}_nemo_diag_bgc_{runid}_1990_{*}"
+    - "nemo_diag_{runid}_1990.{*}_nemo_diag_{runid}_1990_{*}"
+    - "dc_{runid}_1990_m12_merged_diag_deck.{*}_dc_{runid}_1990_m12_merged_diag_deck_{*}"
+    - "{runid}_spltdiag.{*}_{runid}_spltdiag_{*}"
+    - "{runid}_delet.{*}_{runid}_delet_{*}"
+    - "dump-post_{runid}_1990.{*}_dump-post_{runid}_1990_{*}"
+    - "dump_mc_{runid}_1990_m12.{*}_dump_mc_{runid}_1990_m12_{*}"
