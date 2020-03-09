@@ -275,6 +275,7 @@ cat >> $jobdefs << end_jobdefs
   with_dump_nc=${with_dump_nc}
   with_del_nc=${with_del_nc}
   keep_vartab_pairs=${keep_vartab_pairs}
+  ncconv_exptab=${ncconv_exptab}
 end_jobdefs
 
 # Define the name of the file to contain the output job string
