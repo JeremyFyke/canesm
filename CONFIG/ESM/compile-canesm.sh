@@ -93,8 +93,6 @@ fi
 #---------------
 # Compile CanAM 
 #---------------
-# TO DO:
-#   - add consideration for 32bit/64bit switch
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
@@ -135,6 +133,15 @@ if [ $compile_CanCPL -eq 1 ] ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
     CPPDEF_CONFIG_FILE=${CPL_build_dir}/cppdef_config.h
+    CPPDEF_SIZES_FILE=${CPL_build_dir}/cppdef_sizes.h
+
+    # create sizes file
+    if [[ ! -f "$CPPDEF_SIZES_FILE" ]]; then
+        set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
+    else
+        printf "\n\t $CPPDEF_SIZES_FILE already exists in $CPL_build_dir...\n"
+        printf "\t Using existing copy... delete it if you want a new one created from the job file \n\n"
+    fi
 
     # create cpp file from canesm.cfg definitions
     if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
