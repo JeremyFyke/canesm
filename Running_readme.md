@@ -19,6 +19,7 @@ information on the system and its rationale see [README.md](README.md) and
  1. they must be no more than 11 characters
  2. they must not contain any capitalized letters
  3. they must not contain underscores, as they are often used to delimit fields in the output files
+ 4. they must not contain any of the following special characters: `[~!@#$%^&*()+{}":;\']+$`
 
 ## Setting up a run 
 
