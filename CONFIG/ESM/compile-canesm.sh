@@ -19,6 +19,8 @@ Usage='Usage:
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
+cppdef_config_file=$(pwd)/cppdef_config.h
+cppdef_sizes_file=$(pwd)/cppdef_sizes.h
 
 #==============
 # Parse CL Args
@@ -60,7 +62,6 @@ echo MODEL_JOB=$MODEL_JOB
 #=======================
 # Setup Run Environment
 #=======================
-
 # Source the environment file. 
 #   - The path to the proper file is set when setup-canesm is called
 . REPLACEMENT_PATH_TO_SOURCE  
@@ -74,6 +75,28 @@ echo MODEL_JOB=$MODEL_JOB
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
 [ $? -ne 0 ] && exit 1
+
+#======================
+# Generate cppdef files
+#======================
+# create sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
+if [[ ! -f "$cppdef_sizes_file" ]]; then
+    printf "\n\t generating $cppdef_sizes_file from $MODEL_JOB"
+    set_sizes $MODEL_JOB $cppdef_sizes_file
+else
+    printf "\n\t $cppdef_sizes_file already exists ...\n"
+    printf "\t Using existing copy... delete it if you want a new one created from $MODEL_JOB \n\n"
+fi
+
+# create cpp file from canesm.cfg definitions
+if [[ ! -f "$cppdef_config_file" ]]; then
+    printf "\n\t generating $cppdef_config_file from $canesm_cfg_file"
+    cat $cppdefs_file > $cppdef_config_file 
+    cat $cppdefs_diag >> $cppdef_config_file
+else
+    printf "\n\t $cppdef_config_file already exists ...\n"
+    printf "\t Using existing copy... delete it if you want a new one created from $canesm_cfg_file settings\n\n"
+fi
 
 #===========================
 # Compile Desired Components
@@ -96,24 +119,19 @@ fi
 if [ $compile_CanAM -eq 1 ] ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
-    CPPDEF_CONFIG_FILE=${AGCM_build_dir}/cppdef_config.h
-    CPPDEF_SIZES_FILE=${AGCM_build_dir}/cppdef_sizes.h
+    AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
+    AGCM_cppdef_sizes_link=${AGCM_build_dir}/$(basename $cppdef_sizes_file)
 
-    # create sizes file
-    if [[ ! -f "$CPPDEF_SIZES_FILE" ]]; then
-        set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
-    else
-        printf "\n\t $CPPDEF_SIZES_FILE already exists in $AGCM_build_dir...\n"
-        printf "\t Using existing copy... delete it if you want a new one created from the job file \n\n"
+    # handle cpp sizes file
+    if [[ ! -f "$AGCM_cppdef_sizes_link" ]]; then
+        # link in file
+        ln -s $cppdef_sizes_file $AGCM_cppdef_sizes_link
     fi
 
-    # create cpp file from canesm.cfg definitions
-    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
-        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
-        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
-    else
-        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $AGCM_build_dir...\n"
-        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    # handle cpp config file
+    if [[ ! -f "$AGCM_cppdef_config_link" ]]; then
+        # link in file
+        ln -s $cppdef_config_file $AGCM_cppdef_config_link
     fi
 
     # setup build environment
@@ -132,24 +150,19 @@ fi
 if [ $compile_CanCPL -eq 1 ] ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
-    CPPDEF_CONFIG_FILE=${CPL_build_dir}/cppdef_config.h
-    CPPDEF_SIZES_FILE=${CPL_build_dir}/cppdef_sizes.h
+    CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
+    CPL_cppdef_sizes_link=${CPL_build_dir}/$(basename $cppdef_sizes_file)
 
-    # create sizes file
-    if [[ ! -f "$CPPDEF_SIZES_FILE" ]]; then
-        set_sizes $MODEL_JOB $CPPDEF_SIZES_FILE
-    else
-        printf "\n\t $CPPDEF_SIZES_FILE already exists in $CPL_build_dir...\n"
-        printf "\t Using existing copy... delete it if you want a new one created from the job file \n\n"
+    # handle cpp sizes file
+    if [[ ! -f "$CPL_cppdef_sizes_link" ]]; then
+        # link in file
+        ln -s $cppdef_sizes_file $CPL_cppdef_sizes_link
     fi
 
-    # create cpp file from canesm.cfg definitions
-    if [[ ! -f "$CPPDEF_CONFIG_FILE" ]]; then
-        cat $cppdefs_file > $CPPDEF_CONFIG_FILE 
-        cat $cppdefs_diag >> $CPPDEF_CONFIG_FILE
-    else
-        printf "\n\t $CPPDEF_CONFIG_FILE already exists in $CPL_build_dir...\n"
-        printf "\t Using existing copy... delete it if you want a new one created from your canesm.cfg settings\n\n"
+    # handle cpp config file
+    if [[ ! -f "$CPL_cppdef_config_link" ]]; then
+        # link in file
+        ln -s $cppdef_config_file $CPL_cppdef_config_link
     fi
 
     # setup build environment
@@ -165,52 +178,82 @@ fi
 #-----------------
 # Compile CanNEMO
 #-----------------
-# Put into background
 if [ $compile_CanNEMO -eq 1 ] ; then
     echo "Compiling CanNEMO..."
-    # build extensive list of build-nemo args
-    nemo_opts="srcpath=${CCRNSRC}/CanESM/CanNEMO cancpl_repo=${CCRNSRC}/CanESM/CanCPL"
-    [ -n "$nemo_add_cpp_keys" ] && nemo_opts+=" add_key=$nemo_add_cpp_keys"
-    [ -n "$nemo_del_cpp_keys" ] && nemo_opts+=" del_key=$nemo_del_cpp_keys"
-    [ -n "$nemo_exec" ]         && nemo_opts+=" exec=$nemo_exec"
-    [ -n "$nemo_config" ]       && nemo_opts+=" refcfg=$nemo_config cfg=$nemo_config"
-    [ -n "$nemo_arch" ]         && nemo_opts+=" arch=$nemo_arch"
-    echo "build-nemo opts: $nemo_opts" > .compile-canesm-cannemo-$$.log 
-    build-nemo -k -s $nemo_opts >> .compile-canesm-cannemo-$$.log 2>&1 &
+
+    NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
+    NEMO_ext_src_dir=${CCRSRC}/CanESM/CanNEMO/nemo/NEMO/external
+    NEMO_cppdef_config_link=${NEMO_ext_src_dir}/$(basename $cppdef_config_file)
+    NEMO_cppdef_sizes_link=${NEMO_ext_src_dir}/$(basename $cppdef_sizes_file)
+
+    # handle cpp sizes file (only for code in NEMO_ext_src_dir)
+    if [[ ! -f "$NEMO_cppdef_sizes_link" ]]; then
+        # link in file
+        ln -s $cppdef_sizes_file $NEMO_cppdef_sizes_link
+    fi
+
+    # handle cpp config file (only for code in NEMO_ext_src_dir)
+    if [[ ! -f "$NEMO_cppdef_config_link" ]]; then
+        # link in file
+        ln -s $cppdef_config_file $NEMO_cppdef_config_link
+    fi
+
+    # setup build environment
+    cd $NEMO_build_dir
+    source comp_env
+
+    # build additional argument list
+    add_nemo_opts=""
+    [[ -z "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
+    [[ -z "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
+
+    # compile and place into background
+    #   - save happens below
+    ./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts >> .compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
 echo "Compiling ALL - DONE!"
 
+#=================
+# Save Executables
+#=================
+
 # derive date string to be used in the saving of the executable
 if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
-  start_date=(${start_time//:/ }) # replace : with " " and turn into array
-  start_year=${start_date[0]}     # first element will always be the year
-  start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+    start_date=(${start_time//:/ }) # replace : with " " and turn into array
+    start_year=${start_date[0]}     # first element will always be the year
+    start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
 
-  if (( start_month == 1 )); then
-    # we start from a restart from start_year-1, at the end of the 12 month
-    save_year=$(( start_year - 1 ))
-    save_mnth=12
-  else 
-    # just use previous month
-    save_year=$start_year
-    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
-  fi
+    if (( start_month == 1 )); then
+        # we start from a restart from start_year-1, at the end of the 12 month
+        save_year=$(( start_year - 1 ))
+        save_mnth=12
+    else 
+        # just use previous month
+        save_year=$start_year
+        save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+    fi
 fi
 
 # create symlinks to build directories and save required executables
-if [ $compile_CanAM -eq 1 ] ; then
-  rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-  cd build_agcm
-  save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
-  cd $WRK_DIR
+if (( compile_CanAM == 1 )) ; then
+    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
+    cd build_agcm
+    save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
+    cd $WRK_DIR
 fi
-if [ $compile_CanCPL -eq 1 ] ; then
-  rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-  cd build_coupler
-  save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
-  cd $WRK_DIR
+if (( compile_CanCPL == 1 )) ; then
+    rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
+    cd build_coupler
+    save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
+    cd $WRK_DIR
+fi
+if (( compile_NEMO == 1 )); then
+    rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
+    cd build_nemo
+    save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec
+    cd $WRK_DIR
 fi
 
 echo "Check for compilation errors in .compile-canesm-* !"
