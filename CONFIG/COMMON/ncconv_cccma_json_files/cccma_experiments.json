@@ -74,7 +74,7 @@
         ],
         "tier":"3"
     },
-    "hist-aer-vol":{
+    "hist-aer-volc":{
         "activity_id":[
             "DAMIP"
         ],
@@ -86,7 +86,7 @@
         "description":"historical anthropogenic aerosols- and volcanic-only run",
         "end_year":"2020",
         "experiment":"historical anthropogenic aerosols- and volcanic-only run",
-        "experiment_id":"hist-aer-vol",
+        "experiment_id":"hist-aer-volc",
         "min_number_yrs_per_sim":"171",
         "parent_activity_id":[
             "CMIP"
@@ -103,7 +103,7 @@
         ],
         "tier":"1"
     },
-    "hist-aer-vol-cmip5":{
+    "hist-aer-volc-cmip5":{
         "activity_id":[
             "DAMIP"
         ],
@@ -115,7 +115,7 @@
         "description":"historical anthropogenic aerosols- and volcanic-only run (CMIP5-era historical [1850-2005] and RCP4.5 [2006-2020] forcing)",
         "end_year":"2020",
         "experiment":"historical anthropogenic aerosols- and volcanic-only run (CMIP5-era historical [1850-2005] and RCP4.5 [2006-2020] forcing)",
-        "experiment_id":"hist-aer-vol-cmip5",
+        "experiment_id":"hist-aer-volc-cmip5",
         "min_number_yrs_per_sim":"171",
         "parent_activity_id":[
             "CMIP"
