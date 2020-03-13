@@ -81,20 +81,20 @@ strict_check $flgs $runid compile canesm.cfg compile_${runid}
 #======================
 # create sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
 if [[ ! -f "$cppdef_sizes_file" ]]; then
-    printf "\n\t generating $cppdef_sizes_file from $MODEL_JOB"
+    printf "\t generating $cppdef_sizes_file from $MODEL_JOB\n"
     set_sizes $MODEL_JOB $cppdef_sizes_file
 else
-    printf "\n\t $cppdef_sizes_file already exists ...\n"
+    printf "\t $cppdef_sizes_file already exists ...\n"
     printf "\t Using existing copy... delete it if you want a new one created from $MODEL_JOB \n\n"
 fi
 
 # create cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
-    printf "\n\t generating $cppdef_config_file from $canesm_cfg_file"
+    printf "\t generating $cppdef_config_file from $canesm_cfg_file\n"
     cat $cppdefs_file > $cppdef_config_file 
     cat $cppdefs_diag >> $cppdef_config_file
 else
-    printf "\n\t $cppdef_config_file already exists ...\n"
+    printf "\t $cppdef_config_file already exists ...\n"
     printf "\t Using existing copy... delete it if you want a new one created from $canesm_cfg_file settings\n\n"
 fi
 
@@ -141,7 +141,7 @@ if [ $compile_CanAM -eq 1 ] ; then
     # compile and place into background
     #   - save happens below
     make agcm32bit=$agcm32bit > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
-    cd ${WRK_DIR}
+    cd $WRK_DIR
 fi
 
 #----------------
@@ -172,7 +172,7 @@ if [ $compile_CanCPL -eq 1 ] ; then
     # compile and place into background
     #   - save happens below
     make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
-    cd ${WRK_DIR}
+    cd $WRK_DIR
 fi
 
 #-----------------
@@ -180,36 +180,45 @@ fi
 #-----------------
 if [ $compile_CanNEMO -eq 1 ] ; then
     echo "Compiling CanNEMO..."
-
     NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
-    NEMO_ext_src_dir=${CCRSRC}/CanESM/CanNEMO/nemo/NEMO/external
-    NEMO_cppdef_config_link=${NEMO_ext_src_dir}/$(basename $cppdef_config_file)
-    NEMO_cppdef_sizes_link=${NEMO_ext_src_dir}/$(basename $cppdef_sizes_file)
+    NEMO_ext_src_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/NEMO/external
+    needed_cpl_src_file=${CCRNSRC}/CanESM/CanCPL/src/comm/com_cpl.F90
+    NEMO_cpl_src_file=${NEMO_ext_src_dir}/com_cpl.F90
 
-    # handle cpp sizes file (only for code in NEMO_ext_src_dir)
+    # nemo compilation utils only respect header files with ".h90" extensions, so make links compliant with this
+    NEMO_cppdef_config_link=${NEMO_ext_src_dir}/$(basename $cppdef_config_file .h).h90
+    NEMO_cppdef_sizes_link=${NEMO_ext_src_dir}/$(basename $cppdef_sizes_file .h).h90
+
+    # link in external cpp sizes file
     if [[ ! -f "$NEMO_cppdef_sizes_link" ]]; then
         # link in file
         ln -s $cppdef_sizes_file $NEMO_cppdef_sizes_link
     fi
 
-    # handle cpp config file (only for code in NEMO_ext_src_dir)
+    # link in external cpp config file 
     if [[ ! -f "$NEMO_cppdef_config_link" ]]; then
         # link in file
         ln -s $cppdef_config_file $NEMO_cppdef_config_link
     fi
 
-    # setup build environment
+    # copy in external coupler code, and alter include statements to use .h90 files
+    cp -f $needed_cpl_src_file $NEMO_cpl_src_file
+    sed -i "s/$(basename $cppdef_config_file)/$(basename $NEMO_cppdef_config_link)/g" $NEMO_cpl_src_file
+    sed -i "s/$(basename $cppdef_sizes_file)/$(basename $NEMO_cppdef_sizes_link)/g" $NEMO_cpl_src_file
+
+    # navigate to build location and get compilation environment
     cd $NEMO_build_dir
     source comp_env
 
     # build additional argument list
     add_nemo_opts=""
-    [[ -z "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
-    [[ -z "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
+    [[ -n "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
+    [[ -n "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
 
     # compile and place into background
     #   - save happens below
-    ./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts >> .compile-canesm-cannemo-$$.log 2>&1 &
+    ./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    cd $WRK_DIR
 fi
 
 wait
@@ -249,7 +258,7 @@ if (( compile_CanCPL == 1 )) ; then
     save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
     cd $WRK_DIR
 fi
-if (( compile_NEMO == 1 )); then
+if (( compile_CanNEMO == 1 )); then
     rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
     cd build_nemo
     save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec
