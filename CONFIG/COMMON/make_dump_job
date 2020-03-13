@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 #
-# cccjob template for a diagnostics only job string on PPP2
+# cccjob template for a dump job string on the front end machines
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 # config file
@@ -21,10 +21,13 @@ stop_list=(${stop_time//:/ })
 stop_year=${stop_list[0]:-1}
 stop_month=${stop_list[1]:-12}
 
-# derive run_start_year and run_start_month
+# derive run_[start|stop]_year and run_[start|stop]_month
 run_start_list=(${run_start_time//:/ })
 run_start_year=${run_start_list[0]:-1}
 run_start_month=${run_start_list[1]:-1}
+run_stop_list=(${run_stop_time//:/ })
+run_stop_year=${run_stop_list[0]:-1}
+run_stop_month=${run_stop_list[1]:-1}
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
