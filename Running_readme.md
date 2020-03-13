@@ -14,11 +14,7 @@ information on the system and its rationale see [README.md](README.md) and
  
  As part creating a run, users must select a "runid", or run identifier, that will be used to differeniate
  their runs from others. In _general_ the chosen runids are free form, but there are _some_ restrictions,
- specifically:
- 
- 1. they must not contain any capitalized letters
- 2. they must not contain underscores, as they are often used to delimit fields in the output files
- 3. they must not contain any of the following special characters: `[~!@#$%^&*()+{}":;\']`
+ specifically, they must contain **only lower case alphanumeric characters [a-z] and [0-9], the hyphen "-" and the period "."**
 
 ## Setting up a run 
 
