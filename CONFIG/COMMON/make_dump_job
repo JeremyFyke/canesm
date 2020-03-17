@@ -355,12 +355,16 @@ fi
 # Archive/Delete netcdf files
 if [ $with_dump_nc -eq 1 ] || [ $with_del_nc -eq 1 ] ; then
   DUMPDELNC="canesm_dumpdel_netcdf:12m"
-  if (( with_del_nc == 0 )) && (( stop_year == run_stop_year )) ; then
-    # add concatenation job after archiving
-    DUMPDELNC="$DUMPDELNC canesm_netcdf_concat:s"
-  fi
 else
   DUMPDELNC=''
+fi
+
+# If netcdf conversion is on, nc files weren't deleted, and we're at the end of the simulation
+#   concatenate the netcdf files at the end of the job
+if (( with_netcdf_conv == 1 )) && (( with_del_nc == 0 )) && (( stop_year == run_stop_year )) ; then
+    CONCATNC="canesm_netcdf_concat:s"
+else
+    CONCATNC=''
 fi
 
 # Run code checking and update logs
@@ -369,7 +373,7 @@ strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg ma
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPDELNC"
+JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPDELNC $CONCATNC"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string
