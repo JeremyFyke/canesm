@@ -1,5 +1,5 @@
 # Setup variables for setup-canesm
-runid: ci_hist
+runid: ci-hist
 config: ESM  # ESM
 ver: ensemble-integration  # git hash or branch name (gets updated for each CI test)
 
