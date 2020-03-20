@@ -105,7 +105,7 @@ fi
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
-if [ $compile_CanDIAG -eq 1 ] ; then
+if (( compile_CanDIAG == 1 )) ; then
     echo "Compiling CanDIAG..."
     compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
     # create merged diagnostic script
@@ -116,7 +116,7 @@ fi
 #---------------
 # Compile CanAM 
 #---------------
-if [ $compile_CanAM -eq 1 ] ; then
+if (( compile_CanAM == 1 )) ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
     AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
@@ -147,7 +147,7 @@ fi
 #----------------
 # Compile CanCPL
 #----------------
-if [ $compile_CanCPL -eq 1 ] ; then
+if (( compile_CanCPL == 1 )) ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
     CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
@@ -178,7 +178,7 @@ fi
 #-----------------
 # Compile CanNEMO
 #-----------------
-if [ $compile_CanNEMO -eq 1 ] ; then
+if (( compile_CanNEMO == 1 )) ; then
     echo "Compiling CanNEMO..."
     NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
     NEMO_ext_src_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/NEMO/external
