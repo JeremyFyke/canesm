@@ -22,14 +22,17 @@
 
 # ==================================================================================================================
 
-# Modifications: Ed Chan, Dec 2019.
-#   - Revised supercomputer/ppp compiler/linker options, which are now the same on both platforms.
-#   - On ppp, support for the parallel netCDF library must now be enabled PRIOR to running make.
-# Modifications: Ed Chan, Sep 2018.
-#   - Updated various compiler options.
-#   - Added "cray" and "ppp" modes.
-#   - All objects go into directories specific to the mode used.
-#   - All executable names are labelled with the mode appended.
+# Modifications: 
+#   Ed Chan, Feb 2020.
+#     - Updated serial mode to use netCDF4/HDF5 libraries as for the other modes.
+#   Ed Chan, Dec 2019.
+#     - Revised supercomputer/ppp compiler/linker options, which are now the same on both platforms.
+#     - On ppp, support for the parallel netCDF library must now be enabled PRIOR to running make.
+#   Ed Chan, Sep 2018.
+#     - Updated various compiler options.
+#     - Added "cray" and "ppp" modes.
+#     - All objects go into directories specific to the mode used.
+#     - All executable names are labelled with the mode appended.
 
 # Object files
 OBJ = classicParams.o ctemStateVars.o classStateVars.o peatlandsMod.o \
@@ -102,9 +105,11 @@ else
 	# Fortran Flags.
 	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
-	IFLAGS = -I/usr/include
+	#IFLAGS = -I/usr/include
+	IFLAGS = -I$(CPATH)
 	# Library Flags
-	LFLAGS = -lnetcdff -ldl -lz -lm
+        #LFLAGS = -lnetcdff -ldl -lz -lm
+        LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
 endif
 
 # Create required directory/.gitignore file, if missing.
