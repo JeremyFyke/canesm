@@ -374,10 +374,16 @@ contains
     character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
     logical, pointer :: leap           !< set to true if all/some leap years in the .MET file have data for 366 days
     !< also accounts for leap years in .MET when cycling over meteorology (metLoop > 1)
+    integer, pointer :: jhhsty        !< simulation year (iyear) to start writing the half-hourly output
+    integer, pointer :: jdsty         !< simulation year (iyear) to start writing the daily output
+    integer, pointer :: jmosty        !< Year to start writing out the monthly output files. If you want to write monthly outputs right
 
     ! Point pointers
     projectedGrid => c_switch%projectedGrid
     leap => c_switch%leap
+    jhhsty  => c_switch%jhhsty
+    jdsty   => c_switch%jdsty
+    jmosty  => c_switch%jmosty
     Comment => c_switch%Comment
 
     ncid = netcdfVars(variableCount)%ncid
@@ -463,9 +469,22 @@ contains
 
     call ncPutAtt(ncid,varid,'long_name',charvalues = 'time')
 
-    ! timestart = "days since "//str(refyr)//"-01-01 00:00"
     format_string = "(A11,I4,A12)"
-    write (timestart,format_string) "days since ",refyr-1,"-12-31 00:00"
+    ! Find the year the output file starts in.
+    select case (trim(timeFreq))
+      case ("annually")      
+        write (timestart,format_string) "days since ",refyr-1,"-12-31 00:00"
+      case ("monthly")      
+        write (timestart,format_string) "days since ",jmosty-1,"-12-31 00:00"
+      case ("daily")      
+        write (timestart,format_string) "days since ",jdsty-1,"-12-31 00:00"
+      case ("halfhourly") 
+        write (timestart,format_string) "days since ",jhhsty-1,"-12-31 00:00"
+      case default
+        print * ,'Unknown time frequency for output file ',fileName
+        call errorHandler('createNetCDF', - 1)
+    end select
+    
     call ncPutAtt(ncid,varid,'units',charvalues = trim(timestart))
 
     if (leap) then
