@@ -105,11 +105,11 @@ else
 	# Fortran Flags.
 	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
-	#IFLAGS = -I/usr/include
-	IFLAGS = -I$(CPATH)
+	IFLAGS = -I/usr/include
+	#IFLAGS = -I$(CPATH)
 	# Library Flags
-        #LFLAGS = -lnetcdff -ldl -lz -lm
-        LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
+        LFLAGS = -lnetcdff -ldl -lz -lm
+        #LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
 endif
 
 # Create required directory/.gitignore file, if missing.

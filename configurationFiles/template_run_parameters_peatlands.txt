@@ -844,6 +844,12 @@ kn(16:20)  =0.46, 0.44, 0.46, 0.00, 0.00,
 ! peatlands_mod.f90 parameters:
 
     ! mosspht subroutine parameters
+    
+        ! moss photosynthesis can't occur if snow depth is greater than:
+        mossMaxSnow = 0.05, ! meters
+        
+        ! moss photosynthesis can't occur if the ground surface temperature is less than:
+        mossMinTemp = 0.5, ! degree C
 
         !< Base dark respiration rate of moss umol CO2/m2/s
         rmlmoss25 = 1.1, ! (best estimate is from fig. 6b in Williams and Flanagan (1998) seasonal variation not considered

@@ -32,7 +32,8 @@ contains
     ! ----------
 
     use classicParams,  only : rmlmoss25, tau25m, ektau, gasc, kc25, ko25, ec, ej, eo, evc, sj, &
-                               hj, alpha_moss, thpmoss, thmmoss, ilg, ignd, TFREZ, RHOW
+                               hj, alpha_moss, thpmoss, thmmoss, ilg, ignd, TFREZ, RHOW, mossMaxSnow, &
+                               mossMinTemp
 
     implicit none
 
@@ -147,12 +148,12 @@ contains
     do i =  il1,il2 ! loop 200
 
       if (ipeatland(i) > 0) then ! only do for peatland regions.
+        
+        !>    phenology water factor on mosses, grow when temperature > mossMinTemp
+        !!    and snowpack < mossMaxSnow
 
-        !>
-        !!    phenology  water factor on mosses, grow when temperature > -4.0
-        !!    and snowpack < 0.15 m
-
-        if (zsnow(i) > 0.05 .or. tsurf (i) < 0.5) then
+        !if (zsnow(i) > 0.05 .or. tsurf (i) < 0.5) then
+        if (zsnow(i) > mossMaxSnow .or. tsurf (i) < mossMinTemp) then          
           pheno(i) = 0
         else
           pheno(i) = 1
@@ -615,7 +616,8 @@ contains
 
     integer, intent(in) :: nml
 
-    integer :: i
+    integer :: i, k
+    integer :: botlyr
 
     real, pointer, dimension(:)    :: taaccgat_t     !< Daily mean air temperature [K]
     real, pointer, dimension(:)    :: pddgat         !< peatland degree days above 0 deg C.
@@ -623,13 +625,15 @@ contains
     real, pointer, dimension(:,:)  :: dlzwgat        !< Permeable thickness of soil layer [m]
     real, pointer, dimension(:)    :: peatdepgat     !< Depth of peat column [m]
     real, pointer, dimension(:)    :: sdepgat        !< Depth to bedrock in the soil profile [m]
-
+    real, pointer, dimension(:)  :: zbot          !< Bottom of soil layers (m)
+    
     taaccgat_t       => ctem_tile%taaccgat_t
     pddgat           => vgat%pdd
     ipeatlandgat     => vgat%ipeatland
     dlzwgat          => class_gat%dlzwgat
     peatdepgat       => vgat%peatdep
     sdepgat          => vgat%sdepgat
+    zbot             => class_gat%zbot
 
     !> Calculate degree days for mossPht Vmax seasonality (only once per day)
     do   i = 1,nml
@@ -639,7 +643,22 @@ contains
 
       !> Update peatland bottom layer depth
       if (ipeatlandgat(i) > 0) then
-        dlzwgat(i,ignd) = peatdepgat(i) - 0.90
+        !dlzwgat(i,ignd) = peatdepgat(i) - 0.90 ! FLAG: this should be the sum of the layers above the final layer of permeable soil.
+        do k = 1,ignd
+          if (peatdepgat(i) < zbot(k)) exit
+          botlyr = k
+        end do
+        
+        ! Small error checking, don't let it set dlzwgat to less than the second layer (generally 20 cm).
+        ! if 1 is kept it will cause cause an indexing issue below.
+        if (k == 1) k = 2
+        
+        ! The permeable thickness of the soil layer just above the peat is set to the 
+        ! difference between the peat depth and the bottom of the layer above.
+        dlzwgat(i,k) = peatdepgat(i) - zbot(k-1)
+        
+        ! NOTE: The soil permeable depth is just the peat depth as we assume that the 
+        ! total soil column in peatlands is peat.
         sdepgat(i) = peatdepgat(i)
       end if
     end do
@@ -656,9 +675,11 @@ contains
 
     implicit none
 
-    real, intent(in) :: gavgscms  !< Grid averaged soil c mass, \f$kg c/m^2\f$
+    real, intent(in) :: gavgscms  !< Tile averaged soil c mass, \f$kg c/m^2\f$
 
     ! Calculate the peat depth based on equation 18 in Wu, Verseghy, Melton 2016 GMD.
+    ! Since peatlands are run over tiles this uses the tile average soil mass (so only over
+    ! the peat tile). NOTE gavgscms is, itself, based on peat depth (see peatStorage below)
     peatDepth = ( - 72067.0 + sqrt((72067.0 ** 2.0) - (4.0 * 4056.6 &
                 * ( - gavgscms * 1000 / 0.487)))) / (2 * 4056.6)
   end function peatDepth
