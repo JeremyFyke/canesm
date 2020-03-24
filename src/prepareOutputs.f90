@@ -1492,7 +1492,6 @@ contains
 
     do NT = 1,NMON
       if (IDAY == monthend(NT + 1) .and. NCOUNT == NDAY) then
-
         IMONTH = NT
         NDMONTH = (monthend(NT + 1) - monthend(NT)) * NDAY
 

@@ -50,8 +50,9 @@ contains
     integer          :: vcount, vcountPlus
 
     !> First check that we should be doing the disaggregation. If we are already
-    !! at the needed timestep (delt) then we can return to the main.
-    if (closeEnough(metInputTimeStep,delt,0.001)) then
+    !! at the needed timestep (delt) then we can return to the main. The limit
+    !! of 1 second is reasonable considering most delt are around 1800 s.
+    if (closeEnough(metInputTimeStep,delt,1.)) then
       return
     end if
 

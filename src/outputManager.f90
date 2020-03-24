@@ -687,7 +687,7 @@ contains
       ! Daily may start writing later (after jdsty) and end earlier (jdendy) so make sure to account for that.
       ! Also likely doesn't do all days of the year. Lastly if leap years are on, it changes the timestamps
 
-      ! First guess for total years
+      ! First guess for total years 
       totyrs = (readMetEndYear - readMetStartYear + 1) * metLoop
 
       ! Sanity check on jdsty and jdendy
