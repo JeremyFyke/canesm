@@ -463,7 +463,7 @@ contains
           do j = indexLastPermLayer,lewtable(i) + 1, - 1
             tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
           end do
-          tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) )
+          tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) 
           tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
 
         end if
