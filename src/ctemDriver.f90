@@ -74,70 +74,6 @@ contains
                    hetrsveg, autoresveg, ltresveg, scresveg, & ! Out (Secondary)
                    nppmoss, armoss, & ! Out (Secondary)
                    colrate, mortrate) ! Out (Secondary)
-    !
-    !             Canadian Terrestrial Ecosystem Model (CTEM)
-    !             Main Ctem Subroutine Compatible With CLASS
-
-    !     29 Mar 2019 - Rewrote for clarity, removed sub-area TBAR, THLIQ, THICE, ANVEG, rmlveg,
-    !     J. Melton     was needlessly confusing and didn't have impact. Added subroutines to make
-    !                   this a driver, not a main calculation subroutine.
-    !     28  Nov 2018  - Clean up argument list before implementation in AGCM
-    !     V. Arora
-    !
-    !     14  Mar 2016  - Remove grid cell area calculation to the driver. This will
-    !     J. Melton       harmonize this subroutine with the coupled code.
-    !
-    !      8  Feb 2016  - Adapted subroutine for multilayer soilc and litter (fast decaying)
-    !     J. Melton       carbon pools
-    !
-    !     3   Feb 2016  - Bring in onetile_perPFT switch so now in mosaic mode the
-    !     J. Melton       tiles in a grid cell are treated independently by competition
-    !                     and LUC.
-    !     19  Jan 2016  - Implemented new LUC litter and soil C pools
-    !     J. Melton
-    !
-    !     3   Jul 2014  - Bring in wetland and wetland methane code
-    !     R. Shrestha
-    !
-    !     12  Jun 2014  - Bring in a constant reproductive cost, remove expnbaln,
-    !     J. Melton       add a smoothing function for lambda calculation for competition,
-    !                     made it so NEP and NBP work with competition on.
-    !
-    !     17  Jan 2014  - Moved parameters to global file (classicParams.f90)
-    !     J. Melton
-    !
-    !     Dec 6   2012   Make it so competition and luc can function in both
-    !     J. Melton      composite and mosaic modes.
-    !
-    !     sep 25  2012   Add competition_map and competition_unmap
-    !     Y. Peng
-    !
-    !     Sep 12  2012
-    !     J. Melton     Add in bottom limit to bleafmas to ensure it does no
-    !                   slowly decay to infintesimaly small number.
-    !
-    !     Aug 23  2012
-    !     J. Melton     Pass in isand to ensure soil levels are properly
-    !                   labelled as bedrock if assigned so in classb
-    !
-    !     Jan 10  2012
-    !     Yiran         Re-test bioclim and existence for competition
-    !
-    !     19  Sep. 2001 - This is the main terrestrial carbon model subrouti
-    !     V. Arora
-    !                     all primary ctem subroutines are called from here,
-    !                     except phtsyn which is called from tsolvc
-    !
-    !     08 June  2001 - Add calls to three new subroutines (bioclim,
-    !     V. Arora        existence, and competition) to add dynamic
-    !                     competition between pfts. changes are also made
-    !                     to land use change (luc) subroutine and the manner
-    !                     in which distrubance is handles. fire now creates
-    !                     bare ground which is subsequently available for
-    !                     colonization. other changes are also made to keep
-    !                     everything consistent with changing vegetation
-    !                     fractions.
-    !    -----------------------------------------------------------------
 
     use classicParams,             only : kk, pi, zero, icp1, &
                                           iccp1, ican, nlat, &
@@ -177,8 +113,8 @@ contains
     logical, intent(in) :: doMethane                        !< true if you wish to do the methane calculations.
     integer, intent(in) :: iday                             !< day of year
     integer, intent(in) ::  spinfast                        !< spinup factor for soil carbon whose default value is 1. as this factor increases the
-    !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
-    !< between 5 and 10. when spinfast/=1 then the balcar subroutine is not run.
+                                                            !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
+                                                            !< between 5 and 10. when spinfast/=1 then the balcar subroutine is not run.
     integer, intent(in) :: ilg                              !< ilg=no. of grid cells in latitude circle
     integer, intent(in) :: il1                              !< il1=1
     integer, intent(in) :: il2                              !< il2=ilg (no. of grid cells in latitude circle)
