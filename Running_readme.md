@@ -2,12 +2,6 @@
 
 ### NB: These instructions only apply to ECCC's machines. No other machines are supported.
 
-## Latest updates & Known issues
-
-Last updated: NCS, 19/06/2019
-
-- currently runid's longer than 11 characters can cause problems with file handling.
-
 ## Introduction
 
 This document describes the five basic steps required to run CanESM5/CanAM from Version Control. If this is
@@ -16,6 +10,11 @@ your first run, see the section "One time setup" below. For instructions on how 
 information on the system and its rationale see [README.md](README.md) and
 [twiki](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf).
 
+### Runid Guidance
+ 
+ As part creating a run, users must select a "runid", or run identifier, that will be used to differeniate
+ their runs from others. In _general_ the chosen runids are free form, but there are _some_ restrictions,
+ specifically, they must contain **only lower case alphanumeric characters [a-z] and [0-9], the hyphen "-" and the period "."**
 
 ## Setting up a run 
 

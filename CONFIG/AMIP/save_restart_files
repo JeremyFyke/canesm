@@ -164,12 +164,18 @@ release PARMC
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
 # Adjust time step
 rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+if [ "$agcm32bit" = "off" ] ; then
+  pakrs_float1 y z ; rm -f y ; mv z y
+fi
 # Save RS file
 save y mc_${runid_out}_${date_out}_rs_nmf
 release x y
 
 # Access and save CTEM restart
 env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
+if [ "$agcm32bit" = "off" ] ; then
+  pakrs_float1 x y ; rm -f x ; mv y x
+fi
 save x mc_${runid_out}_${date_out}_ts_nmf
 release x
 
