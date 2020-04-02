@@ -17,12 +17,20 @@
 #                 *** NB: Before running make, support for the parallel netCDF library must first be enabled 
 #                         using this command:
 #                         . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
+# ppp_serial    - compiles code for serial runs using the Intel compiler on the ECCC front-ends
+#                 *** NB: Before running make, support for the parallel netCDF library must first be enabled 
+#                         using these commands:
+#                         . ssmuse-sh -x hpco/exp/hdf5-netcdf4/serial/static/gnu-4.8.5/01
+#                         export CPATH=${CPATH%%:*}
 
 # The "cray" mode uses the native Cray compiler on the supercomputers. It still requires testing.
 
 # ==================================================================================================================
 
 # Modifications: 
+#   Ed Chan, Mar 2020.
+#     - Added separate serial modes for ppp and singularity container.
+#     - Updated supercomputer mode to use skylake specific compiler option.
 #   Ed Chan, Feb 2020.
 #     - Updated serial mode to use netCDF4/HDF5 libraries as for the other modes.
 #   Ed Chan, Dec 2019.
@@ -69,7 +77,7 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-        FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
 else ifeq ($(mode), cray)
 	# Wrapper to the default Fortran compiler loaded via a module. The following is specific to the Cray compiler.
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
@@ -81,22 +89,33 @@ else ifeq ($(mode), ppp)
         #     . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
         # Open MPI wrapper to the default Fortran compiler. The following is specific to the Intel compiler.
         # Include/library flags for Open MPI should NOT be specified as the appropriate ones should be available via the wrapper.
-        COMPILER = mpif90
+	COMPILER = mpif90
         # Fortran Flags.
-        FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
         # For debugging:
         #FFLAGS = -DPARALLEL -r8 -g -O1 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -fpe0 -module $(ODIR)
         # Library Flags for netCDF.
-        LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
+	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else ifeq ($(mode), parallel)
         # Parallel compiler.
-        COMPILER = mpif90
+	COMPILER = mpif90
         # Fortran Flags. The following is specific to the gfortran compiler.
-        FFLAGS = -DPARALLEL -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -DPARALLEL -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
         # Include Flags.
-        IFLAGS =  -I/para_netcdf_hdf-4.6.3/MPI/include
+	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
         # Library Flags.
-        LFLAGS = -L/para_netcdf_hdf-4.6.3/MPI/lib -lnetcdff -lnetcdf -lhdf5_hl -lhdf5
+	LFLAGS = -L/para_netcdf_hdf-4.6.3/MPI/lib -lnetcdff -lnetcdf -lhdf5_hl -lhdf5
+else ifeq ($(mode), ppp_serial)
+	# Serial compiler for ppp. 
+	COMPILER = gfortran
+	mode=serial
+	ODIR = objectFiles
+	# Fortran Flags.
+	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	# Include Flags.
+	IFLAGS = -I$(CPATH)
+	# Library Flags
+	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
 else
 	# Serial compiler.
 	COMPILER = gfortran
@@ -106,10 +125,8 @@ else
 	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
 	IFLAGS = -I/usr/include
-	#IFLAGS = -I$(CPATH)
 	# Library Flags
-        LFLAGS = -lnetcdff -ldl -lz -lm
-        #LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
+	LFLAGS = -lnetcdff -ldl -lz -lm
 endif
 
 # Create required directory/.gitignore file, if missing.
