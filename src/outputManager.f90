@@ -599,7 +599,7 @@ contains
 
     character( * ), intent(in)              :: timeFreq
     real, allocatable, dimension(:) :: temptime
-    integer :: totsteps, totyrs, i, st, en, j, m, cnt, totyrs2
+    integer :: totsteps, totyrs, i, st, en, j, m, cnt, totyrs2, n
     integer :: lastDOY, length, styr, endyr,numsteps
     real :: runningDays
     logical :: leapnow
@@ -651,10 +651,17 @@ contains
       totsteps = totyrs
       allocate(timeVect(totsteps))
       runningDays = 0.
+      n = 1
       do i = 1, totsteps
-        if (leap) call findLeapYears(readMetStartYear + i - 1,leapnow,lastDOY)
+        if (leap) call findLeapYears(readMetStartYear + n - 1,leapnow,lastDOY)
         timeVect(i) = runningDays + real(lastDOY)
         runningDays = runningDays + real(lastDOY)
+        ! if we are looping the met, then make this only over the years you have.
+        if (metLoop > 1 .and. n == (readMetEndYear - readMetStartYear + 1 )) then 
+          n = 1
+        else
+          n = n + 1
+        end if         
       end do
 
     case ("monthly")
@@ -673,16 +680,23 @@ contains
       runningDays = 0.
       totsteps = totyrs * 12
       allocate(timeVect(totsteps))
+      n = 1
       do i = 1, totyrs
         ! Find out if this year is a leap year. It adjusts the monthend array.
-        if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)        
+        if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)        
         do m = 1, 12
           j = ((i - 1) * 12) + m
           timeVect(j) = runningDays + real(monthend(m + 1))
         end do
         runningDays = runningDays + real(lastDOY)
+        
+        ! if we are looping the met, then make this only over the years you have.
+        if (metLoop > 1 .and. n == (readMetEndYear - readMetStartYear + 1 )) then 
+          n = 1
+        else
+          n = n + 1
+        end if         
       end do
-    
     case ("daily")
       ! Daily may start writing later (after jdsty) and end earlier (jdendy) so make sure to account for that.
       ! Also likely doesn't do all days of the year. Lastly if leap years are on, it changes the timestamps

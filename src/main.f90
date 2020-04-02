@@ -2499,7 +2499,7 @@ contains
       !
       call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
 
-      ! print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
+      !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
       N = N + 1
 

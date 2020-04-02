@@ -169,6 +169,9 @@
     doperpftoutput = .true. ,   ! Switch for making extra output files that are at the per PFT level
     dopertileoutput = .false. , ! Switch for making extra output files that are at the per tile level
 
+    ! NOTE: the half hourly and daily output files will work for leap years OR metloop > 1 but not both of those
+    ! options. The monthly and annual output files can handle both. 
+    
     dohhoutput = .false. ,      ! Switch for making half hourly output files 
     JHHSTD = 166 ,                ! day of the year to start writing the half-hourly output
     JHHENDD = 185 ,             ! day of the year to stop writing the half-hourly output

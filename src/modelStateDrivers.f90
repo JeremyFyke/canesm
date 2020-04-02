@@ -1844,7 +1844,7 @@ contains
     case ('CO2')
 
       lengthTime = size(CO2Time)
-
+      
       ! Find the requested year in the file.
       arrindex = checkForTime(lengthTime,real(CO2Time),real(yearNeeded))
       if (arrindex == 0) then
@@ -2077,6 +2077,13 @@ contains
     firstTime =  parseTimeStamp(metTime(1))
     if (.not. closeEnough(firstTime(5),1.,0.001)) then
       print * ,'Warning,your met file does not start on Jan 1.'
+    end if
+    
+    ! Check that the first day starts at 0 min, otherwise warn the user
+    ! and stop the run.
+    if (firstTime(4) /= 0.) then
+      print * ,'*** Error,your met file does not start at 0 hour and 0 minutes.'
+      call errorHandler('modelStateDrivers:getMet', - 2)
     end if
 
     ! Determine the time step of the met data and
