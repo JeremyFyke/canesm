@@ -374,10 +374,16 @@ contains
     character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
     logical, pointer :: leap           !< set to true if all/some leap years in the .MET file have data for 366 days
     !< also accounts for leap years in .MET when cycling over meteorology (metLoop > 1)
+    integer, pointer :: jhhsty        !< simulation year (iyear) to start writing the half-hourly output
+    integer, pointer :: jdsty         !< simulation year (iyear) to start writing the daily output
+    integer, pointer :: jmosty        !< Year to start writing out the monthly output files. If you want to write monthly outputs right
 
     ! Point pointers
     projectedGrid => c_switch%projectedGrid
     leap => c_switch%leap
+    jhhsty  => c_switch%jhhsty
+    jdsty   => c_switch%jdsty
+    jmosty  => c_switch%jmosty
     Comment => c_switch%Comment
 
     ncid = netcdfVars(variableCount)%ncid
@@ -463,9 +469,22 @@ contains
 
     call ncPutAtt(ncid,varid,'long_name',charvalues = 'time')
 
-    ! timestart = "days since "//str(refyr)//"-01-01 00:00"
     format_string = "(A11,I4,A12)"
-    write (timestart,format_string) "days since ",refyr-1,"-12-31 00:00"
+    ! Find the year the output file starts in.
+    select case (trim(timeFreq))
+      case ("annually")      
+        write (timestart,format_string) "days since ",refyr-1,"-12-31 00:00"
+      case ("monthly")      
+        write (timestart,format_string) "days since ",jmosty-1,"-12-31 00:00"
+      case ("daily")      
+        write (timestart,format_string) "days since ",jdsty-1,"-12-31 00:00"
+      case ("halfhourly") 
+        write (timestart,format_string) "days since ",jhhsty-1,"-12-31 00:00"
+      case default
+        print * ,'Unknown time frequency for output file ',fileName
+        call errorHandler('createNetCDF', - 1)
+    end select
+    
     call ncPutAtt(ncid,varid,'units',charvalues = trim(timestart))
 
     if (leap) then
@@ -580,7 +599,7 @@ contains
 
     character( * ), intent(in)              :: timeFreq
     real, allocatable, dimension(:) :: temptime
-    integer :: totsteps, totyrs, i, st, en, j, m, cnt, totyrs2
+    integer :: totsteps, totyrs, i, st, en, j, m, cnt, totyrs2, n
     integer :: lastDOY, length, styr, endyr,numsteps
     real :: runningDays
     logical :: leapnow
@@ -632,10 +651,17 @@ contains
       totsteps = totyrs
       allocate(timeVect(totsteps))
       runningDays = 0.
+      n = 1
       do i = 1, totsteps
-        if (leap) call findLeapYears(readMetStartYear + i - 1,leapnow,lastDOY)
+        if (leap) call findLeapYears(readMetStartYear + n - 1,leapnow,lastDOY)
         timeVect(i) = runningDays + real(lastDOY)
         runningDays = runningDays + real(lastDOY)
+        ! if we are looping the met, then make this only over the years you have.
+        if (metLoop > 1 .and. n == (readMetEndYear - readMetStartYear + 1 )) then 
+          n = 1
+        else
+          n = n + 1
+        end if         
       end do
 
     case ("monthly")
@@ -654,21 +680,28 @@ contains
       runningDays = 0.
       totsteps = totyrs * 12
       allocate(timeVect(totsteps))
+      n = 1
       do i = 1, totyrs
         ! Find out if this year is a leap year. It adjusts the monthend array.
-        if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)        
+        if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)        
         do m = 1, 12
           j = ((i - 1) * 12) + m
           timeVect(j) = runningDays + real(monthend(m + 1))
         end do
         runningDays = runningDays + real(lastDOY)
+        
+        ! if we are looping the met, then make this only over the years you have.
+        if (metLoop > 1 .and. n == (readMetEndYear - readMetStartYear + 1 )) then 
+          n = 1
+        else
+          n = n + 1
+        end if         
       end do
-    
     case ("daily")
       ! Daily may start writing later (after jdsty) and end earlier (jdendy) so make sure to account for that.
       ! Also likely doesn't do all days of the year. Lastly if leap years are on, it changes the timestamps
 
-      ! First guess for total years
+      ! First guess for total years 
       totyrs = (readMetEndYear - readMetStartYear + 1) * metLoop
 
       ! Sanity check on jdsty and jdendy
