@@ -7,6 +7,7 @@ module generalUtils
 
   public :: abandonCell
   public :: findDaylength
+  public :: findWaterTable
   public :: calcEsat
   public :: findCloudiness
   public :: findLeapYears
@@ -81,6 +82,67 @@ contains
 
   end function findDaylength
   !! @}
+  
+  !---------------------------------------------------------------------------------------
+  !> \ingroup generalutils_findWaterTable
+  !! @{
+  !> Calculate the water table depth based on soil moisture
+  !! @author Joe Melton
+  !!
+  real function findWaterTable(ig,thliq,thice,thpor,zbotw,delzw,thlret)
+
+    ! Joe Melton Apr 2 2020 (adapted from energyBudgetPrep.f90)
+    
+    implicit none
+
+    integer, intent(in) :: ig  !< number of ground layers
+    real, intent(in) :: thliq(:) !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: thice(:) !< Frozen water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: thpor(:)    !< Pore volume in soil layer \f$[m^3 m^{-3}] (\theta_p)\f$
+    real, intent(in) :: thlret(:)   !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3}] (\theta_{ret})\f$
+    real, intent(in) :: delzw(:)    !< Permeable thickness of soil layer \f$[m] (\Delta z_w)\f$
+    real, intent(in) :: zbotw(:)    !< Depth to permeable bottom of soil layer \f$[m] (z_{b,w})\f$
+    
+    integer :: j,indexLastPermLayer
+    
+    ! Find the index of the last layer that is permeable (bedrock below)
+    do j = 2,ig 
+      indexLastPermLayer = j - 1
+      if (delzw(j) < 0.0001) exit           
+    end do
+    
+    ! do j = 1, indexLastPermLayer
+    !   if ( (thliq(j) + thice(j)) > (thpor(j) - 0.01) ) then 
+    !     print*,'sat level',j,thlret(j),thpor(j)
+    !   else 
+    !     print*,'unsat',j,(thpor(j) - 0.01) - (thliq(j) + thice(j))
+    !   end if 
+    ! end do
+    
+    ! Then we find the water table. We start at the surface and move 
+    ! down the soil column. The first saturated layer represents the start of 
+    ! the water table. We then look at the layer above and consider its level 
+    ! of saturation to put the water table partially in that layer depending 
+    ! on how close to saturation it is ()   
+    
+    ! Set the water table to the bottom of the last permeable layer so if the whole 
+    ! soil column is unsaturated then the water table has a value. 
+    findWaterTable = zbotw(indexLastPermLayer)
+    do j = 1, indexLastPermLayer
+      if ( (thliq(j) + thice(j)) > (thpor(j) - 0.01) ) then 
+        findWaterTable = zbotw(j) - delzw(j)
+        if (j /= 1) then 
+          findWaterTable = findWaterTable -  delzw(j-1) * &
+                        min(1.0, (thliq(j-1) + thice(j-1) - thlret(j-1)) / &
+                                  (thpor(j-1) - thlret(j-1)))
+        end if
+        exit
+      end if 
+    end do 
+
+  end function findWaterTable
+  !! @}
+  
   !---------------------------------------------------------------------------------------
   !> \ingroup generalutils_calcEsat
   !! @{

@@ -105,7 +105,7 @@ contains
     ! COMBAK PERLAY
 
     !! Find heterotrophic respiration rates from bare ground subarea
-    ! COMBAK PERLAY
+    ! COMBAK PERLAY   
     call hetresg(litrmass(:,iccp1), soilcmas(:,iccp1), delzw, thpor, & ! In
                  il1, il2, ilg, tbar, & ! In
                  psisat, bi, thliq, zbotw, & ! In
@@ -119,7 +119,8 @@ contains
     ! ltresveg(:,iccp1,:),scresveg(:,iccp1,:), & ! Out
     ! ltResTracer(:,iccp1,:),sCResTracer(:,iccp1,:)) ! Out
     ! COMBAK PERLAY
-
+    print*,'bare het resp',soilcmas(:,iccp1),scresveg(:,iccp1)
+    print*,'bare litter',litrmass(:,iccp1),ltresveg(:,iccp1)
     !>  Find heterotrophic respiration rates for the LUC litter and soilc pools
     !!  The LUC litter and soil C respiration rates are assumed to
     !!  be applied over the entire tile but kept in layer 1
@@ -129,6 +130,8 @@ contains
                  psisat, bi, thliq, zbotw, & ! In
                  thice, fg, isand, & ! In
                  ltresveg(:,iccp2), scresveg(:,iccp2)) ! Out
+    print*,'LUC het resp',soilcmas(:,iccp2),scresveg(:,iccp2)    
+    print*,'LUC litter',litrmass(:,iccp2),ltresveg(:,iccp2)             
     ! call  hetresg  (litrmass(:,iccp2,:),soilcmas(:,iccp2,:),delzw,thpor, & ! In
     !    il1,il2,ilg,tbar,    & ! In
     ! psisat,bi,thliq,   & ! In

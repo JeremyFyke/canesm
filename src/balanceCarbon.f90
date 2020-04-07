@@ -250,7 +250,7 @@ contains
       ! COMBAK PERLAY
       littempor = littempor + litrmass(i,iccp2)
       litrestemp = litrestemp + ltresveg(i,iccp2)
-      humtrstemp = humtrstemp + humtrsvg(i,iccp2)
+      humtrstemp = humtrstemp + humtrsvg(i,iccp2)      
       ! do k = 1,ignd
       !   littempor = littempor + litrmass(i,iccp2,k)
       !   litrestemp = litrestemp + ltresveg(i,iccp2,k)

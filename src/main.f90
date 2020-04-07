@@ -266,7 +266,7 @@ contains
     real, pointer, dimension(:) :: TROOGAT !< Temperature of overland flow from top of soil column [K]
     real, pointer, dimension(:) :: TROSGAT !< Temperature of interflow from sides of soil column [K]
     real, pointer, dimension(:) :: UEGAT   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
+    ! real, pointer, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
     real, pointer, dimension(:) :: WTRCGAT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
     real, pointer, dimension(:) :: WTRGGAT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
     real, pointer, dimension(:) :: WTRSGAT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
@@ -510,7 +510,7 @@ contains
     real, pointer, dimension(:) :: FLGROL  !<
     real, pointer, dimension(:) :: GUSTROL !<
     real, pointer, dimension(:) :: DEPBROW !<
-    real, pointer, dimension(:) :: WTABROW !<  FLAG make so only one of WTABROW and wtableROW ! JM.
+    ! real, pointer, dimension(:) :: WTABROW !<  FLAG make so only one of WTABROW and wtableROW ! JM.
     real, pointer, dimension(:) :: wtableROW !< Depth of water table in soil [m]
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -615,7 +615,7 @@ contains
     real, pointer, dimension(:,:) :: TROOROT !<
     real, pointer, dimension(:,:) :: TROSROT !<
     real, pointer, dimension(:,:) :: UEROT   !<
-    real, pointer, dimension(:,:) :: WTABROT !<
+    ! real, pointer, dimension(:,:) :: WTABROT !<
     real, pointer, dimension(:,:) :: WTRCROT !<
     real, pointer, dimension(:,:) :: WTRGROT !<
     real, pointer, dimension(:,:) :: WTRSROT !<
@@ -1421,7 +1421,7 @@ contains
     TROOGAT => class_gat%TROOGAT
     TROSGAT => class_gat%TROSGAT
     UEGAT => class_gat%UEGAT
-    WTABGAT => class_gat%WTABGAT
+    ! WTABGAT => class_gat%WTABGAT
     WTRCGAT => class_gat%WTRCGAT
     WTRGGAT => class_gat%WTRGGAT
     WTRSGAT => class_gat%WTRSGAT
@@ -1642,7 +1642,7 @@ contains
     FLGROL => class_rot%FLGROL
     GUSTROL => class_rot%GUSTROL
     DEPBROW => class_rot%DEPBROW
-    WTABROW => class_rot%WTABROW  ! FLAG
+    ! WTABROW => class_rot%WTABROW  ! FLAG
     wtableROW => class_rot%wtableROW  ! FLAG
     maxAnnualActLyrROT => class_rot%maxAnnualActLyrROT
     groundHeatFluxROT => class_rot%groundHeatFluxROT
@@ -1746,7 +1746,7 @@ contains
     TROOROT => class_rot%TROOROT
     TROSROT => class_rot%TROSROT
     UEROT => class_rot%UEROT
-    WTABROT => class_rot%WTABROT
+    ! WTABROT => class_rot%WTABROT
     WTRCROT => class_rot%WTRCROT
     WTRGROT => class_rot%WTRGROT
     WTRSROT => class_rot%WTRSROT

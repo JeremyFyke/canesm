@@ -172,7 +172,7 @@ module classStateVars
     real, allocatable, dimension(:) :: TROOGAT !< Temperature of overland flow from top of soil column [K]
     real, allocatable, dimension(:) :: TROSGAT !< Temperature of interflow from sides of soil column [K]
     real, allocatable, dimension(:) :: UEGAT   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    real, allocatable, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
+    ! real, allocatable, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: WTRCGAT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRGGAT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRSGAT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
@@ -485,14 +485,14 @@ module classStateVars
     real, allocatable, dimension(:) :: SFCVROW !<
     real, allocatable, dimension(:) :: TFXROW  !<
     real, allocatable, dimension(:) :: UEROW   !<
-    real, allocatable, dimension(:) :: WTABROW !<
+    ! real, allocatable, dimension(:) :: WTABROW !<
     real, allocatable, dimension(:) :: WTRCROW !<
     real, allocatable, dimension(:) :: WTRGROW !<
     real, allocatable, dimension(:) :: WTRSROW !<
     real, allocatable, dimension(:) :: SFRHROW !<
     real, allocatable, dimension(:) :: SNOROW  !< Mass of snow pack \f$[kg m^{-2}]\f$
     real, allocatable, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: wtableROW !<
+    real, allocatable, dimension(:) :: wtableROW !< Depth of water table in soil [m]
     integer, allocatable, dimension(:) :: altotcntr_d     !< Used to count the number of time steps with the sun above the horizon
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -597,12 +597,12 @@ module classStateVars
     real, allocatable, dimension(:,:) :: TROOROT !<
     real, allocatable, dimension(:,:) :: TROSROT !<
     real, allocatable, dimension(:,:) :: UEROT   !<
-    real, allocatable, dimension(:,:) :: WTABROT !<
+    ! real, allocatable, dimension(:,:) :: WTABROT !<
     real, allocatable, dimension(:,:) :: WTRCROT !<
     real, allocatable, dimension(:,:) :: WTRGROT !<
     real, allocatable, dimension(:,:) :: WTRSROT !<
     real, allocatable, dimension(:,:) :: SFRHROT !<
-    real, allocatable, dimension(:,:) :: wtableROT !<
+    real, allocatable, dimension(:,:) :: wtableROT !< Depth of water table in soil [m]
     real, allocatable, dimension(:,:) :: FTABLE !< Depth to frozen water table (m)
     real, allocatable, dimension(:,:) :: ACTLYR !< Active layer depth (m)
     real, allocatable, dimension(:,:) :: maxAnnualActLyrROT  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
@@ -954,7 +954,7 @@ contains
              class_gat% TROOGAT (ilg), &
              class_gat% TROSGAT (ilg), &
              class_gat% UEGAT   (ilg), &
-             class_gat% WTABGAT (ilg), &
+             ! class_gat% WTABGAT (ilg), &
              class_gat% WTRCGAT (ilg), &
              class_gat% WTRGGAT (ilg), &
              class_gat% WTRSGAT (ilg), &
@@ -1258,7 +1258,7 @@ contains
              class_rot% SFCVROW (nlat), &
              class_rot% TFXROW  (nlat), &
              class_rot% UEROW   (nlat), &
-             class_rot% WTABROW (nlat), &
+             ! class_rot% WTABROW (nlat), &
              class_rot% WTRCROW (nlat), &
              class_rot% WTRGROW (nlat), &
              class_rot% WTRSROW (nlat), &
@@ -1427,7 +1427,7 @@ contains
              class_rot% TROOROT (nlat,nmos), &
              class_rot% TROSROT (nlat,nmos), &
              class_rot% UEROT   (nlat,nmos), &
-             class_rot% WTABROT (nlat,nmos), &
+             ! class_rot% WTABROT (nlat,nmos), &
              class_rot% WTRCROT (nlat,nmos), &
              class_rot% WTRGROT (nlat,nmos), &
              class_rot% WTRSROT (nlat,nmos), &
@@ -1882,7 +1882,7 @@ contains
       class_rot%TPNDROW(I) = 0.
       class_rot%ZPNDROW(I) = 0.
 
-      class_rot%wtableROW(I) = 0. ! FLAG
+      class_rot%wtableROW(I) = 9999. ! FLAG
 
       class_rot%ILMOROW(I) = 0.
       class_rot%UEROW(I) = 0.

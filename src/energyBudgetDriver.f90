@@ -519,7 +519,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
               IEVAPC(ILG)
   !
   !    Peatland variables
-  integer, intent(in) :: ipeatland(ilg), iday
+  integer, intent(in) :: ipeatland(ilg)  !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
+  integer, intent(in) :: iday
   real, intent(in) :: Cmossmas(ilg), dmoss(ilg), pdd(ilg)
   real, intent(inout) :: ancsmoss(ilg), angsmoss(ilg), &
                          ancmoss(ilg), angmoss(ilg), &
@@ -790,7 +791,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          THPOR, THLMIN, THLRET, THFC, HCPS, TCS, &
                          TA, RHOSNO, TSNOW, ZSNOW, WSNOW, TCAN, &
                          FC, FCS, DELZ, DELZW, ZBOTW, &
-                         ISAND, ILG, IL1, IL2, JL, IG, &
+                         ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                          FVAPX, RIB, RIBX)
   !

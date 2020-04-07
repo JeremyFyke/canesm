@@ -331,7 +331,8 @@ contains
                           litResMossTracer, soCResPeatTracer) ! Out
 
     use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, bsrateltms, TFREZ
-
+    use generalUtils,  only : abandonCell
+    
     implicit none
 
     integer, intent(in) :: il1, il2, ilg
@@ -410,6 +411,8 @@ contains
           lewtable(i) = 0
         else if (ewtable(i) > 0.0 .and. ewtable(i) <= 0.1) then ! below ground surface but in the moss layer
           lewtable(i) = 1
+        else if (ewtable(i) > 999.) then 
+          call abandonCell('unitialized water table detected in hetresPeat')
         else ! deeper in the soil column.
           do j = 1,ignd
             if (ewtable(i) < zbotw(i,j)) exit
@@ -422,7 +425,7 @@ contains
           indexLastPermLayer = j - 1
           if (delzw(i,j) < 0.0001) exit           
         end do
-        
+  
         !> Find the temperature in litter, oxic soil and anoxic soil in kelvin
         !! lewtable is the layer index of the water table layer, lewtable = 0
         !! indicates WTD is above the ground surface.
@@ -467,7 +470,8 @@ contains
           tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
 
         end if
-
+        print*,'tsoils',tsoilo(i),tsoila(i)
+        print*,'peatdep,ewtable',peatdep(i),ewtable(i)
         !> Calculate the temperature multiplier (ftsocres) for oxic and anoxic
         !! soil compartments
 
@@ -531,7 +535,7 @@ contains
 
         Cso(i) = peatStorage(ewtable(i))
         Csa(i) = peatStorage(peatdep(i)) - Cso(i)
-
+        print*,'peat storage',Cso(i),Csa(i)
         !> Find the soil respiration rate in Cso and Csa umol/m2/s.
         !! Moisture multiplier (0.025) indicates rate reduction in decomposition due
         !! to anoxia (Frolking et al. 2001), only applied to anoxic layer
