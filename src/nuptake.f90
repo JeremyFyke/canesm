@@ -332,9 +332,9 @@ do 220 j = 1, ican
    do 230 m = k1, k2
      do 240 i = il1, il2
 
-      if(j.le.2)then     ! trees
+      if(j.le.3)then     ! trees and crop
          finerootfr(i,m) = 1.-rootmass(i,m)/(0.6+rootmass(i,m))
-      else               ! crop and grass
+      else               ! grass
          finerootfr(i,m) = 1.0
       endif
 240  continue
