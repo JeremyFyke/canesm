@@ -73,10 +73,23 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
+       
+7. **Merge in `develop_canesm` and handle any conflicts.**
 
-7. **Create a merge request upon completion** 
+    Once you are satisfied with your changes, **you are responsible for confirming that your changes do not conflict with other work**
+    **done to `develop_canesm**. To do this, you must merge in `develop_canesm` into your development branch (see directions below),
+    handle any conflicts. If any _new_ changes were brought in via this merge, you should then launch another test to make sure the 
+    code is still operational. 
 
-    On [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) make a merge request between your branch and develop_canesm. 
+8. **Create a merge request upon completion** 
+
+    Once you have determined that your updates work with the `HEAD` of `develop_canesm` merged into your branch, you should then
+    make a merge request (MR) on [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5), between your branch and `develop_canesm`. 
+    As part of this MR, **you must select at least one** person to review your changes, and:
+      a) explain what this MR is designed to fix and
+      b) provide the reviewer with a description of how you tested your changes
+    Then upon approval of your changes, and a passing of a Continuous Integration (CI) pipeline, your code will be officially
+    accepted and merged into `develop_canesm`.
     <br><br>
 
 
