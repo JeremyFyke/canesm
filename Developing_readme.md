@@ -86,8 +86,9 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
     Once you have determined that your updates work with the `HEAD` of `develop_canesm` merged into your branch, you should then
     make a merge request (MR) on [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5), between your branch and `develop_canesm`. 
     As part of this MR, **you must select at least one** person to review your changes, and:
-      a) explain what this MR is designed to fix and
-      b) provide the reviewer with a description of how you tested your changes
+      1. explain what this MR is designed to fix/update
+      2. provide the reviewer with a description of how you tested your changes
+      
     Then upon approval of your changes, and a passing of a Continuous Integration (CI) pipeline, your code will be officially
     accepted and merged into `develop_canesm`.
     <br><br>
