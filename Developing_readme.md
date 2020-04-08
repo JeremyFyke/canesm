@@ -77,7 +77,7 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
 7. **Merge in `develop_canesm` and handle any conflicts.**
 
     Once you are satisfied with your changes, **you are responsible for confirming that your changes do not conflict with other work**
-    **done to `develop_canesm**. To do this, you must merge in `develop_canesm` into your development branch (see directions below),
+    **done to `develop_canesm`**. To do this, you must merge in `develop_canesm` into your development branch (see directions below),
     handle any conflicts, and commit/push the updated branch. If any _new_ changes were brought in via this merge, you should then 
     launch another test to make sure the code is still operational. 
 
