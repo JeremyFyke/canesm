@@ -901,7 +901,7 @@ kn(16:20)  =0.46, 0.44, 0.46, 0.00, 0.00,
         dctmin= 269.0,
 
         !< base temperature for Q10, K (peatland soils)
-        dcbaset=283.0,
+        dcbaset=283.0,  !FLAG: not used!
 
         !< heterotrophic respiration base rate for peatlands (yr-1)
         bsrateltms = 0.20,    !! Based upon 0.05 (T.Moore unpubished data) for shrubs 0.2 from Moore and around 0,5 for ctem. TM's values is natural

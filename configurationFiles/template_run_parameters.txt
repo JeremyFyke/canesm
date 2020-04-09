@@ -767,21 +767,15 @@ kn(10:12)  =0.46, 0.44, 0.00,
             ! when a = 2, b = 0, we get the constant q10 of 2. if b is non
             ! zero then q10 becomes temperature dependent
 
-    !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
-    alpha_hetres = 0.7,
-
     !< bare ground litter respiration rate at 15 c in kg c/kg c.year
     bsratelt_g = 0.5605,
 
     !< bare ground soil c respiration rates at 15 c in kg c/kg c.year
     bsratesc_g = 0.02258,
-
-    !< parameter describing exponential soil carbon profile. used for estimating temperature of the carbon pool
-    a_hetr = 4.0,
     
     !< Following Lawrence et al. Environ. Res. Lett.,2015. we adopt 10.0 as our value, controls
     !!  decomposition at depth to account for observed reductions that are independent of temp and moisture.
-    r_depthredu = 10.0,
+    r_depthredu = 10.0, ! FLAG this is turned off in the code for now JM 
 
     !< Temperature below which respiration is inhibited. [ C ]
     tcrit = -1.0,
@@ -901,7 +895,7 @@ kn(10:12)  =0.46, 0.44, 0.00,
 
     ! peatland parameters used in other subroutines:
 
-        !< natual logarithm of roughness length of moss surface.
+        !< natural logarithm of roughness length of moss surface.
         zolnmoss = -6.57,           !! Based upon: roughness length as 0.0014 for momentum (Oke 1997, Raddatz et al, 2009)
 
         !< pore volume of moss ($m^3/m^3$)
@@ -1071,11 +1065,11 @@ kn(10:12)  =0.46, 0.44, 0.00,
 
     !< Diffusivity (or simply the rate of the cryoturbation) \f$(m^2/d)\f$
     !! value from \cite Koven2011-796 - 5 cm2/yr. 
-    cryodiffus = 1.36986E-6,           
+    cryodiffus = 0. ! 1.36986E-6,  FLAG turn off for now JM
 
     !< Diffusivity (or simply the rate of the bioturbation) \f$(m^2/d)\f$
     !! value from \cite Koven2011-796 - 1 cm2/yr. 
-    biodiffus = 2.73972E-7,
+    biodiffus = 0. ! 2.73972E-7,   FLAG turn off for now JM
                                                             
     !< Constant used in determination of depth at which cryoturbation ceases                                                            
     kterm = 3.0,       

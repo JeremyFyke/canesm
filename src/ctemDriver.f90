@@ -557,16 +557,7 @@ contains
 
     !! Find heterotrophic respiration rates (umol co2/m2/sec)
     ! If tracer is being used then calculate the tracer fluxes.
-
-    ! CAUTION says Vivek
-    ! Note that ipeatland is passed to hetresv to calculate psi (matric potential)
-    ! in a different way if ipeatland(i)=1. psi is used to calculated soil moisture
-    ! dependence scalars for litter and soil cabron respiration in hetresv. Yet,
-    ! soil carbon respiration for gridcells/tiles which are peatlands is overwritten
-    ! below in loop 380 by socres_peat(i) making passing of ipeatland to hetresv and
-    ! calculation of psi in a different way useless.
-
-    call heterotrophicRespiration(il1, il2, ilg, ipeatland, fcancmx, fc, & ! In
+    call heterotrophicRespiration(il1, il2, ilg, ipeatland, fcancmx, & ! In
                                   litrmass, soilcmas, delzw, thpor, tbar, & ! In
                                   psisat, thliq, sort, bi, isand, thice, & ! In
                                   fg, litrmsmoss, peatdep, wtable, zbotw, & ! In
@@ -574,7 +565,7 @@ contains
                                   ltresveg, scresveg, litresmoss, socres_peat, & ! Out
                                   resoxic, resanoxic , & ! Out
                                   ltResTracer, sCResTracer, litResMossTracer, soCResPeatTracer) ! Out
-
+    
     !> Find vegetation and tile averaged litter and soil C respiration rates
     !! using values from canopy over ground and canopy over snow subareas.
     !! Also adds the moss and peat soil respiration to the tile level quantities.
@@ -732,7 +723,8 @@ contains
     !! layers. Since this is neither consuming nor adding C, this does not
     !! affect our C balance in balcar. There is also an internal C balance check.
 
-    call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
+    call turbation(il1, il2, delzw, zbotw, isand, &
+                  maxAnnualActLyr, spinfast, ipeatland, &! In
                   litrmass, soilcmas)! In/Out
     
     if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
