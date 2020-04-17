@@ -1,16 +1,16 @@
 {
-    "myhistoricalexp":{
+    "hist-noCFC":{
         "activity_id":[
             "CMIP",
             "CCCma"
         ],
-        "experiment":"the best historical experiment",
-        "experiment_id": "myhistoricalexp",
+        "experiment":"historical with CFC11 and CFC12 fixed to 1955 values",
+        "experiment_id": "hist-noCFC",
         "parent_activity_id":[
             "CMIP"
         ],
         "parent_experiment_id":[
-            "piControl"
+            "historical"
         ],
         "sub_experiment_id":[
             "none"
