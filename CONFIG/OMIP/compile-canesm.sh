@@ -31,12 +31,12 @@ echo "Compiling CanNEMO..."
 
 # Handle build-nemo arguments
 NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
-nemo_opts="nemo_source_path=${NEMO_repo_path} nemo_exe=${nemo_exe} cfg=${nemo_config} arch=${nemo_arch}"
+nemo_opts="srcpath=${NEMO_repo_path} exec=${nemo_exe} cfg=${nemo_config} arch=${nemo_arch}"
 [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+="add_key='${nemo_add_cpp_keys}' "
 [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+="del_key='${nemo_del_cpp_keys}' "
 
 # compile and save nemo executable
 # Note: we may prefer to save the executable in the same way as the other executables
-build-nemo -s -j 12 $nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
+build-nemo -s -j 12 $nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 echo "DONE!"
 echo "Check for compilation errors in .compile-canesm-* !"
