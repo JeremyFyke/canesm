@@ -180,53 +180,23 @@ fi
 #-----------------
 if (( compile_CanNEMO == 1 )) ; then
     echo "Compiling CanNEMO..."
-    NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
-    NEMO_ext_src_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/NEMO/external
-    needed_cpl_src_file=${CCRNSRC}/CanESM/CanCPL/src/comm/com_cpl.F90
-    NEMO_cpl_src_file=${NEMO_ext_src_dir}/com_cpl.F90
+    # Handle build-nemo arguments
+    NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
+    nemo_opts="nemo_source_path=${NEMO_repo_path} nemo_exe=${nemo_exe} cfg=${nemo_config} arch=${nemo_arch}"
+    [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+="add_key='${nemo_add_cpp_keys}' "
+    [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+="del_key='${nemo_del_cpp_keys}' "
 
-    # nemo compilation utils only respect header files with ".h90" extensions, so make links compliant with this
-    NEMO_cppdef_config_link=${NEMO_ext_src_dir}/$(basename $cppdef_config_file .h).h90
-    NEMO_cppdef_sizes_link=${NEMO_ext_src_dir}/$(basename $cppdef_sizes_file .h).h90
-
-    # link in external cpp sizes file
-    if [[ ! -f "$NEMO_cppdef_sizes_link" ]]; then
-        # link in file
-        ln -s $cppdef_sizes_file $NEMO_cppdef_sizes_link
-    fi
-
-    # link in external cpp config file 
-    if [[ ! -f "$NEMO_cppdef_config_link" ]]; then
-        # link in file
-        ln -s $cppdef_config_file $NEMO_cppdef_config_link
-    fi
-
-    # copy in external coupler code, and alter include statements to use .h90 files
-    cp -f $needed_cpl_src_file $NEMO_cpl_src_file
-    sed -i "s/$(basename $cppdef_config_file)/$(basename $NEMO_cppdef_config_link)/g" $NEMO_cpl_src_file
-    sed -i "s/$(basename $cppdef_sizes_file)/$(basename $NEMO_cppdef_sizes_link)/g" $NEMO_cpl_src_file
-
-    # navigate to build location and get compilation environment
-    cd $NEMO_build_dir
-    source comp_env
-
-    # build additional argument list
-    add_nemo_opts=""
-    [[ -n "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
-    [[ -n "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
-
-    # compile and place into background
-    #   - save happens below
-    ./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
-    cd $WRK_DIR
+    # compile and save nemo executable
+    # Note: we may prefer to save the executable in the same way as the other executables
+    build-nemo -s -j 12 $nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
 fi
 
 wait
 echo "Compiling ALL - DONE!"
 
-#=================
-# Save Executables
-#=================
+#================================================
+# Save Executables (ocean done within build-nemo)
+#================================================
 
 # derive date string to be used in the saving of the executable
 if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
@@ -256,12 +226,6 @@ if (( compile_CanCPL == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     cd build_coupler
     save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
-    cd $WRK_DIR
-fi
-if (( compile_CanNEMO == 1 )); then
-    rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
-    cd build_nemo
-    save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec
     cd $WRK_DIR
 fi
 
