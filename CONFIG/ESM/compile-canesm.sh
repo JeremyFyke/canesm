@@ -182,7 +182,7 @@ if (( compile_CanNEMO == 1 )) ; then
     echo "Compiling CanNEMO..."
     # Handle build-nemo arguments
     NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
-    nemo_opts="srcpath=${NEMO_repo_path} exec=${nemo_exe} cfg=${nemo_config} arch=${nemo_arch}"
+    nemo_opts="srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch}"
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+="add_key='${nemo_add_cpp_keys}' "
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+="del_key='${nemo_del_cpp_keys}' "
 
