@@ -4,7 +4,7 @@ set -e
 
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] MODEL_JOB
+  compile-canesm.sh [-d] [-a] [-c] [-n] MODEL_JOB
 
   -d compile CanDIAG
   -a compile CanAM
