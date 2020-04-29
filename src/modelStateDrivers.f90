@@ -622,6 +622,7 @@ contains
     real, pointer, dimension(:,:) :: Cmossmas          !< Carbon in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     real, pointer, dimension(:) :: grclarea            !< area of the grid cell, \f$km^2\f$
 
     ! local variables
@@ -668,6 +669,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     grclarea          => vgat%grclarea
     tracerGLeafMass   => tracer%gLeafMassrot
     tracerBLeafMass   => tracer%bLeafMassrot
@@ -932,6 +934,7 @@ contains
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       litrmsmoss = ncGet2DVar(initid, 'litrmsmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      peatSoilC = ncGet2DVar(initid, 'peatSoilC', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -1119,7 +1122,7 @@ contains
     real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     ! local
     integer :: k
 
@@ -1152,6 +1155,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     tracerGLeafMass   => tracer%gLeafMassrot
     tracerBLeafMass   => tracer%bLeafMassrot
     tracerStemMass    => tracer%stemMassrot
@@ -1195,10 +1199,10 @@ contains
     call ncPut2DVar(rsid, 'GRO', GROROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
     call ncPut2DVar(rsid, 'maxAnnualActLyr', maxAnnualActLyr,start = [lonIndex,latIndex,1], count = [1,1,nmos])
 
-    ! If the peatland module is on, the SDEP reflects the peat depth so can change throughout a run. 
+    ! If the peatland module is on for bogs or fens, the SDEP reflects the peat depth so can change throughout a run. 
     ! as a result, the SDEP needs to be written back to the restart file. If this is the case, for simplicity,
-    ! write the SDEP for all tile in the grid cell. 
-    if (any(ipeatlandrow /= 0)) call ncPut2DVar(rsid, 'SDEP', SDEPROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+    ! write the SDEP for all tiles in the grid cell. 
+    if (any(ipeatlandrow == 1 .or. ipeatlandrow == 2)) call ncPut2DVar(rsid, 'SDEP', SDEPROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
     
     if (ctem_on) then
       call ncPut3DVar(rsid, 'fcancmx', fcancmxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1215,6 +1219,7 @@ contains
       call ncPut3DVar(rsid, 'pandays', real(pandaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'Cmossmas', Cmossmas,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'litrmsmoss', litrmsmoss,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'peatSoilC', peatSoilC,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'dmoss', dmoss,start = [lonIndex,latIndex,1], count = [1,1,nmos])
 
       ! If a tracer is being used,read in those values.

@@ -1219,6 +1219,8 @@ contains
     real, pointer, dimension(:) :: Cmossmasgat
     real, pointer, dimension(:,:) :: dmossrow
     real, pointer, dimension(:) :: dmossgat
+    real, pointer, dimension(:,:) :: peatSoilCrow
+    real, pointer, dimension(:) :: peatSoilCgat    
     real, pointer, dimension(:,:) :: pddrow
     real, pointer, dimension(:) :: pddgat
     real, pointer, dimension(:) :: ancsmoss
@@ -2014,6 +2016,7 @@ contains
     litrmsmossrow    => vrot%litrmsmoss
     Cmossmasrow      => vrot%Cmossmas
     dmossrow         => vrot%dmoss
+    peatSoilCrow     => vrot%peatSoilC
     pddrow           => vrot%pdd
 
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>
@@ -2231,6 +2234,7 @@ contains
     litrmsmossgat    => vgat%litrmsmoss
     Cmossmasgat      => vgat%Cmossmas
     dmossgat         => vgat%dmoss
+    peatSoilCgat     => vgat%peatSoilC
     pddgat           => vgat%pdd
     ancsmoss         => vgat%ancsmoss
     angsmoss         => vgat%angsmoss
@@ -2400,6 +2404,7 @@ contains
 
     ! ctem initializations.
     if (ctem_on) then
+      
       call ctemInit(nltest, nmtest)
 
       call classGatherPrep(ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
@@ -2426,7 +2431,7 @@ contains
                          twarmmgat, tcoldmgat, gdd5gat, & ! Out
                          ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
                          annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                         litrmsmossgat, Cmossmasgat, dmossgat, & ! Out                     
+                         litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out                     
                          pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                          pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                          ilmos, jlmos, iwmos, jwmos, nml, &! In
@@ -2443,7 +2448,7 @@ contains
                          twarmmrow, tcoldmrow, gdd5row, & ! In
                          aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
                          annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                         litrmsmossrow, Cmossmasrow, dmossrow, & ! In
+                         litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
                          pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
                          pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
 
@@ -2452,8 +2457,6 @@ contains
       !! occurs in first year. For peatlands determine the peatdepth and the peat soil 
       !! carbon amounts. Lastly find the maximum daylength for this location.
       
-      !call ctemInit
-
       call allometry(gleafmasgat, bleafmasgat, stemmassgat, rootmassgat, & ! In
                      1, nml, ilg, zbtwgat, & ! In
                      sdepgat, fcancmxgat, & ! In
@@ -2712,7 +2715,7 @@ contains
                   annsrplsgat, annpcpgat, dry_season_lengthgat, &
                   anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                   litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, & ! thlqaccgat_m, &
-                  ipeatlandgat, pddgat, tracerCO2gat, &
+                  peatSoilCgat, pddgat, tracerCO2gat, &
                   !          thicaccgat_m, ipeatlandgat, pddgat, & this line commented out.
                   ilmos, jlmos, iwmos, jwmos, &
                   nml, fcancmxrow, rmatcrow, zolncrow, paicrow, &
@@ -2756,7 +2759,7 @@ contains
                   annsrplsrow, annpcprow, dry_season_lengthrow, &
                   anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                   litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
-                  ipeatlandrow, pddrow, tracerCO2rot)
+                  peatSoilCrow, pddrow, tracerCO2rot)
       !    5      thlqaccrow_m, thicaccrow_m, ipeatlandrow, pddrow) this line commented out.
 
       !-----------------------------------------------------------------------
@@ -2936,7 +2939,7 @@ contains
                     gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
                     bmasveggat, cmasvegcgat, colddaysgat, rothrlosgat, & ! In/Out
                     fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
-                    Cmossmasgat, litrmsmossgat, peatdepgat, fcancmxgat, &! In/Out
+                    Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                     geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
                     tcurm, srpcuryr, dftcuryr, lambdagat, &! In/Out
                     tmonth, anpcpcur, anpecur, gdd5cur, &! In/Out
@@ -3145,7 +3148,7 @@ contains
                   annsrplsrow, annpcprow, dry_season_lengthrow, &
                   anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                   peatdeprow, litrmsmossrow, Cmossmasrow, dmossrow, &
-                  ipeatlandrow, pddrow, wetfrac_presrow, &
+                  peatSoilCrow, pddrow, wetfrac_presrow, &
                   tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                   tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                   tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -3193,7 +3196,7 @@ contains
                   annsrplsgat, annpcpgat, dry_season_lengthgat, &
                   anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                   peatdepgat, litrmsmossgat, Cmossmasgat, dmossgat, &
-                  ipeatlandgat, pddgat, wetfrac_presgat, &
+                  peatSoilCgat, pddgat, wetfrac_presgat, &
                   tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                   tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                   tracerMossCMassgat, tracerMossLitrMassgat)

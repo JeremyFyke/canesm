@@ -106,10 +106,10 @@ contains
 
           if (ailcg(i,j) > tymaxlai(i,j)) tymaxlai(i,j) = ailcg(i,j)
 
-          if ((.not. leapnow .and. iday == 365) .or. (leapnow .and. iday == 366)) then
+          if ((.not. leapnow .and. iday == 365) .or. (leapnow .and. iday == 366)) then            
             if (tymaxlai(i,j) > zero) then
               grwtheff(i,j) = ((stemmass(i,j) + rootmass(i,j)) &
-                              - (lystmmas(i,j) + lyrotmas(i,j))) / tymaxlai(i,j)
+                              - (lystmmas(i,j) + lyrotmas(i,j))) / tymaxlai(i,j)              
             else
               grwtheff(i,j) = 0.0
             end if

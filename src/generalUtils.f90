@@ -513,7 +513,7 @@ contains
     real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size
@@ -548,6 +548,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     FCANROT           => class_rot%FCANROT
     FAREROT           => class_rot%FAREROT
     TBARROT           => class_rot%TBARROT
@@ -641,8 +642,8 @@ contains
 
 
     checksum = 0
-    allocate(Peatlands(SIZE(Cmossmas) + SIZE(litrmsmoss) + SIZE (dmoss)))
-    Peatlands = (/ pack(Cmossmas, .true.),pack(litrmsmoss, .true.),pack(dmoss, .true.) /)
+    allocate(Peatlands(SIZE(Cmossmas) + SIZE(litrmsmoss) + SIZE (dmoss) + SIZE(peatSoilC)))
+    Peatlands = (/ pack(Cmossmas, .true.),pack(litrmsmoss, .true.),pack(dmoss, .true.) ,pack(peatSoilC, .true.) /)
     do k = 1,SIZE(Peatlands)
       checksum = checksum + bitcount(Peatlands(k))
     end do

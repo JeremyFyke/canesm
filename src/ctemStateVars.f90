@@ -358,6 +358,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: litrmsmoss
     real, allocatable, dimension(:,:) :: Cmossmas
     real, allocatable, dimension(:,:) :: dmoss
+    real, allocatable, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     real, allocatable, dimension(:,:) :: nppmoss
     real, allocatable, dimension(:,:) :: rmlmoss
     real, allocatable, dimension(:,:) :: gppmoss
@@ -572,6 +573,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: litrmsmoss !< moss litter mass, \f$kg C/m^2\f$
     real, allocatable, dimension(:) :: Cmossmas   !< C in moss biomass, \f$kg C/m^2\f$
     real, allocatable, dimension(:) :: dmoss      !< depth of living moss (m)
+    real, allocatable, dimension(:) :: peatSoilC  !< peat soil C mass, \f$kg C/m^2\f$
     real, allocatable, dimension(:) :: pdd        !< peatland degree days above 0 deg C.
     real, allocatable, dimension(:) :: ancsmoss   !< moss net photosynthesis in canopy snow subarea (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:) :: angsmoss   !< moss net photosynthesis in snow ground subarea (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -1227,6 +1229,7 @@ contains
              vrot%litrmsmoss(nlat,nmos), &
              vrot%Cmossmas(nlat,nmos), &
              vrot%dmoss(nlat,nmos), &
+             vrot%peatSoilC(nlat,nmos), &
              vrot%nppmoss(nlat,nmos), &
              vrot%rmlmoss(nlat,nmos), &
              vrot%gppmoss(nlat,nmos), &
@@ -1358,6 +1361,7 @@ contains
              vgat%litrmsmoss (ilg), &
              vgat%Cmossmas (ilg), &
              vgat%dmoss (ilg), &
+             vgat%peatSoilC(ilg), &
              vgat%pdd   (ilg), &
              vgat%peatdep(ilg), &
              vgat%ancsmoss (ilg), &

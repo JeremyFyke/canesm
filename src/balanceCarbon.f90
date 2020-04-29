@@ -417,7 +417,7 @@ contains
 
   subroutine prepBalanceC (il1, il2, ilg, fcancmx, glealtrm, glfltrdt, & ! In
                            blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
-                           ipeatland, nppmosstep, pgavscms, humstepmoss, & ! In
+                           ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                            ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
                            litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
                            gleafmas, socrestep, fg, litrfallmoss, & ! In
@@ -451,13 +451,13 @@ contains
     real, intent(in) :: soilCmas(:,:,:) ! soil C mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: hutrstep_g(:) !< grid sum of humification from vascualr litter \f$(kg C/m^2/timestep)\f$
     real, intent(in) :: socrestep(:) !< heterotrophic respiration from soil \f$(kg C/m^2/timestep)\f$
-    integer, intent(in) :: ipeatland(:) !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
-    real, intent(in) :: nppmosstep(:) !< moss npp \f$(kg C/m^2/timestep)\f$
+    integer, intent(in) :: ipeatland(:) !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen    
     real, intent(in) :: humstepmoss(:) !< moss humification \f$(kg C/m^2/timestep)\f$
     real, intent(in) :: ltrestepmoss(:) !< litter respiration from moss \f$(kg C/m^2/timestep)\f$
     real, intent(in) :: pgavscms(:) !<
     real, intent(in) :: fg(:) !< Fraction of grid cell that is bare ground.
     real, intent(in) :: litrfallmoss(:) !< moss litter fall \f$(kg C/m^2/timestep)\f$
+    real, intent(in) :: peatSoilC(:)    !< Peat soil C pool (kgC/m2)
 
     real, intent(inout) :: leaflitr(:,:) !<
     real, intent(inout) :: Cmossmas(:) !< C in moss biomass, \f$kg C/m^2\f$
@@ -517,13 +517,9 @@ contains
         ! Store the per PFT litterfall for outputting.
         litrfallveg(i,j) = (tltrleaf(i,j) + tltrstem(i,j) + tltrroot(i,j))
 
-        do k = 1,ignd
+        do k = 1,ignd ! vegetated ground 
           gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j,k)
-          if (ipeatland(i)==0) then ! Non-peatlands
-            gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j,k)
-          ! else
-            ! Peatland soil C is calculated from peat depth (peatdep) in the peatland
-          end if
+          gavgscms(i) = gavgscms(i) + fcancmx(i,j) * soilcmas(i,j,k)
         end do
 
         vgbiomas_veg(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
@@ -532,25 +528,22 @@ contains
     end do ! loop 1100
     !
     !> Add the bare ground values to the grid-average. If a peatland, we assume no bareground and
-    !! add the moss values instead.
-    !! Note: peatland soil C is not aggregated from plants but updated
-    !! by humification and respiration from the previous stored value
-
+    !! add the moss values instead. So here we update the vegetation biomass, the litterfall,
+    !! and the grid average litter and soil C values.
     do i = il1,il2 ! loop 1020
       if (ipeatland(i) == 0) then
+        ! Mineral soil bare ground litter and soil masses are added. Peatlands 
+        ! don't have bare ground so they are treated separately for their tiles.
         do k  = 1,ignd
           ! Add the bare fraction dead C
-          gavgltms(i)=gavgltms(i)+ fg(i) *litrmass(i,iccp1,k)
+          gavgltms(i)=gavgltms(i)+ fg(i) * litrmass(i,iccp1,k)
           gavgscms(i)=gavgscms(i)+ fg(i) * soilcmas(i,iccp1,k)
         end do
-      else
-        litrmsmoss(i) = litrmsmoss(i) + litrfallmoss(i) &  ! FLAG, I am thinking this needs to be reset to zero somewhere in ctemDriver, but I don't see it. JM.
-                        - ltrestepmoss(i) - humstepmoss(i)     ! kg/m2
-        Cmossmas(i) = Cmossmas(i) + nppmosstep(i) - litrfallmoss(i)
+      else !peatlands 
         vgbiomas(i) = vgbiomas(i) + Cmossmas(i)
         litrfall(i) = litrfall(i) + litrfallmoss(i) * (963.62 / deltat)! umolCO2/m2/s
         gavgltms(i) = gavgltms(i) + litrmsmoss(i)
-        gavgscms(i) = pgavscms(i) + hutrstep_g(i) - socrestep(i)
+        gavgscms(i) = gavgscms(i) + peatSoilC(i)
       end if
     end do ! loop 1020
 

@@ -545,7 +545,7 @@ contains
           rmrTracerstp = rmrTracer(i,j) * convertUnits
         end if
 
-        if (lfstatus(i,j) /= 4) then ! real :: leaves exist
+        if (lfstatus(i,j) /= 4) then ! real leaves exist
           if (nppvgstp(i,j) > 0.0) then ! and there is C to allocate.
             ntchlveg(i,j) = afrleaf(i,j) * nppvgstp(i,j)
             ntchsveg(i,j) = afrstem(i,j) * nppvgstp(i,j)
@@ -570,7 +570,7 @@ contains
           end if
         else  !> i.e. if lfstatus == 4 (no leaves)
 
-          !> And since we do not have any real :: leaves on then we do not take into
+          !> And since we do not have any real leaves on then we do not take into
           !! account CO2 uptake by imaginary leaves in carbon budget. rmlvgstp(i,j)
           !! should be zero because we set maintenance respiration from storage/imaginary
           !! leaves equal to zero. in loop 180
@@ -585,7 +585,7 @@ contains
             ntchrTracer = - rmrTracerstp
           end if
 
-          !> Since no real :: leaves are on, make allocation fractions equal to zero.
+          !> Since no real leaves are on, make allocation fractions equal to zero.
           afrleaf(i,j) = 0.0
           afrstem(i,j) = 0.0
           afrroot(i,j) = 0.0

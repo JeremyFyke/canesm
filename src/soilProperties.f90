@@ -211,6 +211,15 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
   do J = 1,IG
     do M = 1,IM
       do I = IL1,IL2
+        
+        ! Quick warning. Check to make sure only fens and bogs are considered as presently 
+        ! formulated for ipeatland. If other systems are considered (such as moss on uplands), this scheme 
+        ! will need to be adapted so stop the user now.
+        if (ipeatland(i,m) > 2) then 
+          print*,'Error: soilProperties - not yet setup for ipeatland > 2'
+          call errorHandler('soilProperties', - 1)
+        end if 
+
         if (ISAND(I,M,J) == - 4) then ! Glaciers
           TCS(I,M,J) = TCICE
           HCPS(I,M,J) = HCPICE
@@ -241,7 +250,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           ! FLAG: If we don't necessarily want the entire permeable soil column as
           ! peat, we could include the soil depth here. At the moment we assume all  
           ! peatlands are peat on top of bedrock.
-          if (ipeatland(i,m) > 0) then ! Peatland flag, 1 = bog, 2 = fen
+          if (ipeatland(i,m) > 0) then ! Peatland flag, 1 = bog, 2 = fen            
             if (j == 1) then ! First layer is moss
               thpor(i,m,j)  = thpmoss
               thlret(i,m,j) = thrmoss

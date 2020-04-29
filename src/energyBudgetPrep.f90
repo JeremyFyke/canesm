@@ -793,8 +793,8 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   end do ! loop 500
   
   do i = il1, IL2
-    if (ipeatland(i) > 0) then ! peatlands
-      ! Find the water table depth for the peatland tiles.  
+    if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then ! peatlands
+      ! Find the water table depth for the fen and bog tiles.  
       WTABLE(I) = findWaterTable(ig,THLIQG(I,:),thiceg(I,:),thpor(I,:),zbotw(I,:),delzw(I,:),thlret(I,:))
     end if
   end do

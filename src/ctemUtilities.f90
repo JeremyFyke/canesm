@@ -136,7 +136,7 @@ contains
         rmlcgvga_t(i,j) = rmlcgvga_t(i,j)/real(nday)
       end do ! loop 832
 
-      !     -daily average moss C fluxes for ctem.f-------------------\
+      !     Daily average moss C fluxes-------------------\
       !     Capitulum biomass = 0.22 kg/m2 in hummock, 0.1 kg/m2 in lawn
       !     stem biomass = 1.65 kg/m2 in hummock, 0.77 kg/m2 in lawn (Bragazza et al.2004)
       !     the ratio between stem and capitulum = 7.5 and 7.7
@@ -313,7 +313,7 @@ contains
         rmlcgvga_t(i,j) = rmlcgvga_t(i,j) + (1. - fsnogat(i)) * rmlcgveggat(i,j) + fsnogat(i) * rmlcsveggat(i,j)
       end do ! loop 713
 
-      !    -accumulate moss C fluxes to tile level then daily----
+      !   Accumulate moss C fluxes to tile level then daily
       if (ipeatlandgat(i) > 0) then
         anmossgat(i) = fcs(i) * ancsmoss(i) + fgs(i) * angsmoss(i) + fc(i) * ancmoss(i) + fg(i) * angmoss(i)
         rmlmossgat(i) = fcs(i) * rmlcsmoss(i) + fgs(i) * rmlgsmoss(i) + fc(i) * rmlcmoss(i) + fg(i) * rmlgmoss(i)
@@ -377,7 +377,7 @@ contains
     real, pointer, dimension(:,:,:) :: grwtheffrow
     real, pointer, dimension(:,:,:) :: lystmmasrow
     real, pointer, dimension(:,:,:) :: lyrotmasrow
-    integer, pointer, dimension(:,:) :: ipeatlandrow ! This is first set in read_from_ctm.
+    integer, pointer, dimension(:,:) :: ipeatlandrow
     real, pointer, dimension(:,:,:) :: fcanrot !<
     real, pointer, dimension(:,:,:) :: gleafmasrow        !
     real, pointer, dimension(:,:,:) :: bleafmasrow        !
@@ -392,6 +392,7 @@ contains
     real, pointer, dimension(:) :: gppmossac_t
     real, pointer, dimension(:,:) :: litrmsmossrow
     real, pointer, dimension(:,:) :: Cmossmasrow
+    real, pointer, dimension(:,:) :: peatSoilCrow    !< Peat soil C pool (kgC/m2)
     real, pointer, dimension(:) :: dayl_maxrow
     real, pointer, dimension(:,:) :: sdeprot    !< Depth to bedrock in the soil profile
     real, pointer, dimension(:) :: RADJROW      !< Latitude of grid cell (positive north of equator) [rad]
@@ -438,6 +439,7 @@ contains
     gppmossac_t       => ctem_tile%gppmossac_t
     litrmsmossrow     => vrot%litrmsmoss
     Cmossmasrow       => vrot%Cmossmas
+    peatSoilCrow      => vrot%peatSoilC
     dayl_maxrow       => vrot%dayl_max
     sdeprot           => class_rot%sdeprot
     RADJROW           => class_rot%RADJROW
@@ -472,56 +474,56 @@ contains
 
     do i = 1,nltest ! loop 115
       do m = 1,nmtest
-        do j = 1,icc
-          vgbiomasrow(i,m) = vgbiomasrow(i,m) + fcancmxrow(i,m,j) * &
-                             (gleafmasrow(i,m,j) + stemmassrow(i,m,j) + &
-                             rootmassrow(i,m,j) + bleafmasrow(i,m,j))
-          do k = 1,ignd
-            gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)* &
-                &                       litrmassrow(i,m,j,k)
-            gavgscmsrow(i,m)=gavgscmsrow(i,m)+fcancmxrow(i,m,j)* &
-                &         soilcmasrow(i,m,j,k)
-          end do ! ignd
+        do j = 1,iccp1
+          if (j < iccp1) then 
+            vgbiomasrow(i,m) = vgbiomasrow(i,m) + fcancmxrow(i,m,j) * &
+                               (gleafmasrow(i,m,j) + stemmassrow(i,m,j) + &
+                               rootmassrow(i,m,j) + bleafmasrow(i,m,j))
+            do k = 1,ignd
+              gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)* &
+                  &                       litrmassrow(i,m,j,k)
+              gavgscmsrow(i,m)=gavgscmsrow(i,m)+fcancmxrow(i,m,j)* &
+                  &         soilcmasrow(i,m,j,k)
+            end do ! ignd
+          
+            lystmmasrow(i,m,j) = stemmassrow(i,m,j)
+            lyrotmasrow(i,m,j) = rootmassrow(i,m,j)
+            
+          else ! bareground or consider peatland pools 
+            if (ipeatlandrow(i,m) == 0) then ! NON-peatland tile
+              ! Only add the litter and soil C since this is bareground.
+              do k = 1,ignd
+                gavgltmsrow(i,m)=gavgltmsrow(i,m)+ (1.0-sum(fcanrot(i,m,:)))*litrmassrow(i,m,j,k)
+                gavgscmsrow(i,m)=gavgscmsrow(i,m)+ (1.0-sum(fcanrot(i,m,:)))*soilcmasrow(i,m,j,k)
+              end do
+            else ! peatland tile so consider moss and peat soil (if fen/bog)
+              ! Add the moss litter mass.
+              gavgltmsrow(i,m) = gavgltmsrow(i,m) + litrmsmossrow(i,m)
+                            
+              if (ipeatlandrow(i,m) == 1 .or. ipeatlandrow(i,m) == 2) then
+                ! For bogs and fens the peatdepth is set to the permeable soil depth
+                peatdeprow(i,m) = sdeprot(i,m) 
 
-          !grwtheffrow(i,m,j) = 100.0   ! set growth efficiency to some large number
-          ! so that no growth related mortality occurs in
-          ! first year
-          lystmmasrow(i,m,j) = stemmassrow(i,m,j)
-          lyrotmasrow(i,m,j) = rootmassrow(i,m,j)
-
+                gavgscmsrow(i,m) = gavgscmsrow(i,m) + peatSoilCrow(i,m)!peatStorage(peatdeprow(i,m))
+              end if 
+              
+              ! Add the moss C mass 
+              vgbiomasrow(i,m) = vgbiomasrow(i,m) + Cmossmasrow(i,m)
+            end if
+          end if 
         end do ! loop 116
       end do
     end do ! loop 115
 
     do i = 1,nltest ! loop 117
       do m = 1,nmtest
-        if (ipeatlandrow(i,m) == 0) then ! NON-peatland tile
-          do k = 1,ignd
-            gavgltmsrow(i,m)=gavgltmsrow(i,m)+ (1.0-sum(fcanrot(i,m,:)))*litrmassrow(i,m,iccp1,k)
-            gavgscmsrow(i,m)=gavgscmsrow(i,m)+ (1.0-sum(fcanrot(i,m,:)))*soilcmasrow(i,m,iccp1,k)
-          end do
-        else ! peatland tile
-          gavgltmsrow(i,m) = gavgltmsrow(i,m) + litrmsmossrow(i,m)
-          peatdeprow(i,m) = sdeprot(i,m) ! the peatdepth is set to the soil depth
-
-          ! The soil carbon on the peatland tiles is assigned based on depth. This
-          ! is the same relation as found in hetresPeat subroutine.
-          gavgscmsrow(i,m) = peatStorage(peatdeprow(i,m))
-          ! gavgscmsrow(i,m) = 0.487*(4056.6*peatdeprow(i,m)**2+ &
-          !             72067.0*peatdeprow(i,m))/1000
-
-          vgbiomasrow(i,m) = vgbiomasrow(i,m) + Cmossmasrow(i,m)
-        end if
       end do
     end do ! loop 117
 
-    !    Also initialize the accumulators for moss daily C fluxes.
-
+    ! Also initialize the accumulators for moss daily C fluxes.
     anmossac_t  = 0.0
     rmlmossac_t = 0.0
     gppmossac_t = 0.0
-
-    !    ----------------------------YW March 25, 2015 --------------------/
 
     ! Lastly, find the maximum daylength at this location for day 172 = June 21st - summer solstice.
     do i = 1,nltest

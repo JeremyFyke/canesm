@@ -78,7 +78,7 @@ contains
     initSoilC = soilC
 
     do i = il1,il2
-      if (ipeatland(i) == 0) then ! turbation only occurs in mineral soils 
+      if (ipeatland(i) /= 1 .or. ipeatland(i) /= 2) then ! turbation only occurs in mineral soils (so not bogs/fens)
 
         !> First, find the bottom of the permeable soil column by looking at the isand flags.
         botlyr = 0

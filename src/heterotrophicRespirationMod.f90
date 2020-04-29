@@ -105,6 +105,15 @@ contains
     soCResPeatTracer = 0.
 
     ! initialization ends
+    do i = il1,il2
+      ! Quick warning check to make sure only fens and bogs are considered as presently 
+      ! formulated. If other systems are considered (such as moss on uplands), this scheme 
+      ! will need to be adapted so stop the user now.
+      if (ipeatland(i) > 2) then 
+        print*,'Error: heterotrophicRespiration - not yet setup for ipeatland > 2'
+        call errorHandler('heterotrophicRespiration', - 1)
+      end if 
+    end do
 
     !> Find moisture scalar for litter and soil C decomposition
     !! this is modelled as function of logarithm of matric potential.
@@ -127,8 +136,8 @@ contains
           else ! peatlands
             
             if ((thliq(i,j) + thice(i,j) + 0.01 < thpor(i,j) .and. &
-                tbar(i,j) < 273.16) &
-                .or. thice(i,j) > thpor(i,j)) then
+                tbar(i,j) < 273.16) & !freezing/frozen soils with some empty pore space 
+                .or. thice(i,j) > thpor(i,j)) then  ! or  saturated frozen soils 
               psi(i,j) = 0.001 ! set to saturation  !FLAG: This is opposite mineral soils, intended? JM
             else
               psi(i,j) = psisat(i,j) * (thliq(i,j) / (thpor(i,j) - thice(i,j)))**(-bi(i,j))
@@ -155,25 +164,29 @@ contains
           else if (psi(i,j) < 4.0 .and. psi(i,j) > psisat(i,j)) then ! too wet (for soil C)
             socmoscl(i,j) = 1.0 - 0.5 * ((log10(4.0) - log10(psi(i,j))) &
                                        / (log10(4.0) - log10(psisat(i,j))) )
+            ! Now we distinguish the response of mineral soils from peat soils at high 
+            ! soil moistures:
             if (ipeatland(i) == 0) then ! mineral soils 
-              if (j ==1) then  ! only the litter at the surface are not impeded by too moist.
+              if (j ==1) then  ! only the litter at the surface (layer 1) are not impeded by too moist conditions.
                 ltrmoscl(i,j) = 1.0
-              else ! otherwise assume same environment as soil C
+              else ! otherwise assume same environment as soil C (hence impeded)
                 ltrmoscl(i,j) = socmoscl(i,j)
               end if 
             else ! peatlands ! FLAG Keeping depth same as surface for now. JM
               ltrmoscl(i,j) = 1.0 - 0.99*((log10(4.0) - log10(psi(i,j))) &
                                        / (log10(4.0) - log10(psisat(i,j))))
             end if 
-          else if (psi(i,j) <= psisat(i,j)) then
+          else if (psi(i,j) <= psisat(i,j)) then ! saturated conditions (impeded respiration)
             socmoscl(i,j) = 0.5
+            ! Again we have a different response for litter in peatlands vs. mineral soils:
             if (ipeatland(i) == 0) then !mineral soils 
-              if (j ==1) then  ! only the litter at the surface 
+              if (j ==1) then  ! only the litter at the surface is not impeded at all. 
                 ltrmoscl(i,j) = 1.0
               else ! otherwise assume same environment as soil C
                 ltrmoscl(i,j) = socmoscl(i,j)
               end if
             else ! peatlands 
+              ! Assume the litter respiration is almost shutdown.
               ltrmoscl(i,j) = 0.01  !FLAG Keeping depth same as surface for now.  JM
             end if  
           end if
@@ -188,15 +201,17 @@ contains
         !! Next find the q10 response function to scale base respiration
         !! rate from 15 C to current temperature, we do litter first
         litrq10 = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tbar(i,j) - tfrez))))
+        
+        ! Soil has the same values so copy the litter Q10 values.
         soilcq10 = litrq10
         
         !! Apply a step reduction in q10func when the soil layer freezes. This is to reflect the
-        !! lost mobility of the population due to less liquid water
-        if (tbar(i,j) - tfrez > tcrit) then
-          q10funcLitr(i,j) = litrq10**(0.1* (tbar(i,j) - tfrez - 15.0))
+        !! lost mobility of the microbial population due to less liquid water
+        if (tbar(i,j) - tfrez > tcrit) then ! unfrozen soils 
+          q10funcLitr(i,j)  =  litrq10**(0.1 * (tbar(i,j) - tfrez - 15.0))
           q10funcSoilC(i,j) = soilcq10**(0.1 * (tbar(i,j) - tfrez - 15.0))
-        else
-          q10funcLitr(i,j) = litrq10**(0.1 * (tbar(i,j) - tfrez - 15.0)) * frozered
+        else !frozen/freezing soils 
+          q10funcLitr(i,j)  =  litrq10**(0.1 * (tbar(i,j) - tfrez - 15.0)) * frozered
           q10funcSoilC(i,j) = soilcq10**(0.1 * (tbar(i,j) - tfrez - 15.0)) * frozered
         end if
 
@@ -209,25 +224,35 @@ contains
       end do !il1, il2
     end do !ignd
 
-  !> Use temperature of the litter and soil c pools,and their soil
+  !> Use temperature of the litter and soil C pools,and their soil
   !! moisture scalars to find respiration rates from these pools
+  !! Here we consider the mineral soil, peatland (peat), and LUC products pool 
+  !! soil carbon and litter respiration fluxes.
+  !!
+  !! Vegetated areas are calculated the same for peatland and mineral soil tiles.
+  !! Bareground respiration only applies to mineral soils. Peatlands have peat and thus for them 
+  !! we calculate peat and moss respiration separately. LUC product pools are calculated the same as 
+  !! mineral soil bareground. LUC product pools cannot exist on peatland tiles. This would imply that 
+  !! a peatland has been drained and converted to croplands. Presently we can't account for the impacts 
+  !! of peat drainage so all LUC in a grid cell must occur on the upland tiles.
 
     do i = il1,il2
       ! Bare ground (non-peatland) and the LUC products pool 
       do j = iccp1, iccp2 
         do k = 1,ignd
           ! Bare ground calculated only if there is some and it is not a 
-          ! peatland tile. LUC product pools don't need a fractional area.
-          if ((fg(i) > zero .and. ipeatland(i) == 0) .or. j == iccp2) then 
+          ! peatland tile. LUC product pools are only considered looking at mineral tiles
+          ! and don't need a fractional area.
+          if (ipeatland(i) == 0 .and. (fg(i) > zero .or. j == iccp2)) then 
             ! 2.64 converts bsratelt_g from kg c/kg c.year to u-mol co2/kg c.s
-            ltresveg(i,j,k) = ltrmoscl(i,k) * litrmass(i,j,k) * bsratelt_g * 2.64 &
-                          * q10funcLitr(i,k) * reduceatdepth(i,k)
+            ltresveg(i,j,k) = ltrmoscl(i,k) * litrmass(i,j,k) * bsratelt_g  &
+                              * 2.64 * q10funcLitr(i,k) * reduceatdepth(i,k)
           
             if (useTracer > 0) ltResTracer(i,j,k) = ltrmoscl(i,k) * tracerLitrMass(i,j,k) &
                                                   * bsratelt_g * 2.64 * q10funcLitr(i,k) * reduceatdepth(i,k)
             
             scresveg(i,j,k) = socmoscl(i,k) * soilcmas(i,j,k) * bsratesc_g &
-                          * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
+                              * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
 
             if (useTracer > 0) sCResTracer(i,j,k) = socmoscl(i,k) * tracerSoilCMass(i,j,k) &
                                                   * bsratesc_g * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
@@ -235,13 +260,19 @@ contains
         end do       
       end do 
       
-      !> Moss litter respiration for tiles with moss cover.  
-      !! Convert from kg c/kg c.year to u-mol co2/kg c.s using 2.64
-      if (ipeatland(i) > 0) then ! moss covered and only the first layer, where the moss
-                                 ! is located.
+      !> Peatlands do not have depth dependent soil and litter carbon pools. Instead the 
+      !! peatland litter from mosses is assumed to exist only in the first layer (mosses 
+      !! are 3 - 4 cm thick) and their humification leads to peat soil carbon. The peat 
+      !! soil carbon pool is of known depth but is not tracked per layer like mineral 
+      !! soil carbon. If the peatland tiles is vegetated, 
+      if (ipeatland(i) > 0) then 
+        
+       !> Moss litter respiration for tiles with moss cover. Only the first layer is 
+       !! used in this calculation. 
+       !! Convert from kg c/kg c.year to u-mol co2/kg c.s using 2.64
         litresmoss(i) =  ltrmoscl(i,1) * litrmsmoss(i) * bsrateltms * 2.64 * q10funcLitr(i,1)
         
-        ! FLAG litResMossTracer not dealt with!
+        ! FLAG litResMossTracer not yet dealt with!
       
         !! When peatlands are simulated find the peat heterotrophic respiration.
         ! Called regardless to set outputs to 0.
@@ -255,7 +286,7 @@ contains
 
       end if 
       
-      ! Vegetated areas 
+      ! Vegetated areas on both mineral and peatland tiles. 
       do j = 1,icc
         do k= 1,ignd
           if (fcancmx(i,j) > 0.) then
@@ -305,23 +336,13 @@ contains
     integer, dimension(ilg,ignd), intent(in) :: isand   !<
     integer, dimension(ilg), intent(in) :: ipeatland    !< peatland flag, 0 = not peatland, 1 = bog, 2 = fen
     real, dimension(ilg), intent(in) :: peatdep         !< peat depth (m)
-    !real, dimension(ilg), intent(in) :: litrmsmoss      !<
-    ! real, dimension(ilg,ignd), intent(in) :: thliq      !<
-    ! real, dimension(ilg,ignd), intent(in) :: thice      !<
-    !real, dimension(ilg,ignd), intent(in) :: thpor      !<
-    !real, dimension(ilg,ignd), intent(in) :: bi         !<
     real, dimension(ilg,ignd), intent(in) :: zbotw      !< bottom of soil layers (m)
     real, dimension(ilg,ignd), intent(in) :: delzw      !< thicknesses of the soil layers (m)
-    ! real, dimension(ilg,ignd), intent(in) :: psisat     !< saturated matrix potential in soil (m)
     real, dimension(ilg), intent(in) :: wtable          !< water table (m)
     real, dimension(ilg,ignd), intent(in) :: tbar       !< soil temperature (K)
-    ! real, intent(in) :: tracerMossLitrMass(:)           !< Tracer mass in moss litter, \f$kg C/m^2\f$
-
-    !real, dimension(ilg), intent(out) :: litresms        !< moss litter respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg), intent(inout) :: socres_peat         !< soil C respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg), intent(out) :: resoxic         !< respiration rate of the oxic compartment (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg), intent(out) :: resanoxic       !< respiration rate of the oxic compartment (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    ! real, intent(out) :: litResMossTracer(ilg)           !< Tracer moss litter respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: soCResPeatTracer(ilg)           !< Tracer heterotrophic repsiration from peat soil (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
 
     !     internal variables
@@ -337,11 +358,6 @@ contains
     real :: ewtable(ilg)         !< effective water table depth (m)
     real :: ratescpo(ilg)        !< oxic respiration rate constant(\f$\mu mol CO_2 [kg C]^{-2} s^{-1}\f$)
     real :: ratescpa(ilg)        !< anoxic respiration rate constant(\f$\mu mol CO_2 [kg C]^{-2} s^{-1}\f$)
-    ! real :: psi(ilg,ignd)        !< matrix potential of soil layers (Pa)
-    ! real :: q10funcms(ilg)       !< q10 fuction for moss litter respiration
-    ! real :: ltrmosclms(ilg)      !< moisture scale for litter respiration
-    ! real :: litrtempms(ilg)      !< temperature of the moss litter
-    ! real :: litrq10ms(ilg)       !< q10 coefficient as a functon of T (as in CTEM)
     real :: soilq10o(ilg)        !< q10 coefficient of oxic soil
     real :: soilq10a(ilg)        !< q10 coefficient of anoxic soil
     integer :: lewtable(ilg)     !< layer index of the water table layer
@@ -349,17 +365,13 @@ contains
     !    ------------------------------------------------------------------
     
     ! Initialization
-    ! litresms(:) = 0.0
     resoxic(:) = 0.0
     resanoxic(:) = 0.0
     tsoilo(:) = 0.0
     tsoila(:) = 0.0
-    ! litResMossTracer = 0.
     soCResPeatTracer = 0.
 
     do i = il1,il2
-
-      ! if (ipeatland(i) > 0) then ! only operate on peat tiles
 
       !> Calculate soil respiration from peat
 
@@ -504,53 +516,6 @@ contains
       resanoxic(i) = ratescpa(i) * Csa(i) * fta(i) * 0.025
       socres_peat(i)   = resoxic(i) + resanoxic(i)
 
-      !> Calculate litter respiration of moss
-
-      !> First find the matrix potential of the soil layers
-      ! do j = 1,ignd
-      !   if (isand(i,j) == - 3 .or. isand(i,j) == - 4) then  ! ice or rock
-      !     psi(i,j) = 10000.0 ! a large number so that ltrmoscl = 0.2
-      !   else ! soils
-      !     if (thliq(i,j) + thice(i,j) + 0.01 < thpor(i,j) .and. tbar(i,j) < 273.16) then
-      !       psi(i,j) = 0.001
-      !     else if (thice(i,j) > thpor(i,j)) then
-      !       psi(i,j) = 0.001   ! set to saturation
-      !     else
-      !       psi(i,j) = psisat(i,j) * (thliq(i,j) / (thpor(i,j) - thice(i,j))) ** ( - bi(i,j))
-      !     end if
-      !   end if
-      ! end do ! loop 60
-
-      !> Litter in peatlands can be saturated so we limit the rate by high
-      !! moisture level similar to soil in CTEM, but less effectively (the
-      !! min moisture factor is at 0.5 for moss litter but at 0.2 for soil).
-
-      ! limit of ltrmoscalms at saturation. The matric potential of the litter 
-      ! layer is assumed to be the same as the moss layer (psi(i,1))
-      ! if (psi(i,1) > 10000.0) then
-      !   ltrmosclms(i) = 0.2
-      ! else if (psi(i,1) <= 10000.0 .and. psi(i,1) >  6.0) then
-      !   ltrmosclms(i) = 1.0 - 0.8 * ((log10(psi(i,1)) - log10(6.0)) / (log10(10000.0) - log10(6.0))) ** 1
-      ! else if (psi(i,1) <= 6.0 .and. psi(i,1) > 4.0) then
-      !   ltrmosclms(i) = 1.0
-      ! else if (psi(i,1) <= 4.0 .and. psi(i,1) > psisat(i,1)) then
-      !   ltrmosclms(i) = 1.0 - 0.99 * ((log10(4.0) - log10(psi(i,1))) / (log10(4.0) - log10(psisat(i,1))))
-      ! else if (psi(i,1) <= psisat(i,1)) then
-      !   ltrmosclms(i) = 0.01
-      ! end if
-      ! 
-      ! ltrmosclms(i) = max(0.0,min(ltrmosclms(i),1.0))
-
-      !> Find the temperature factor for moss litter respiration
-      ! litrtempms(i) = tbar(i,1) - tfrez
-      ! litrq10ms(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - litrtempms(i))))
-      ! q10funcms(i) = litrq10ms(i) ** (0.1 * (litrtempms(i) - 15.0))
-      ! 
-      ! !> Calculate the litter respiration rate in mosses and converts it
-      ! !! from kg c/kg c.year to u-mol co2/kg c.s using 2.64
-      ! litresms(i) = ltrmosclms(i) * litrmsmoss(i) * bsrateltms * 2.64 * q10funcms(i)
-
-    ! end if ! ipeatland
     end do ! i loop
     return
 
@@ -564,18 +529,19 @@ contains
   !! Also adds the moss and peat soil respiration to the tile level quantities.
   !! Next the litter and soil C pools are updated based on litter and soil C respiration rates.
   !! The humidified litter is then transferred to the soil C pool.
-  !! Soil respiration is estimated as the sum of heterotrophic respiration and root maintenance respiration.
-  !! For peatlands, we additionally add moss values to the grid (litter respiration
+  !! Soil respiration is estimated as the sum of heterotrophic respiration
+  !! and root maintenance respiration. For peatlands, we additionally add 
+  !! moss values to the grid (litter respiration
   !! and moss root respiration).
   !> @author Vivek Arora, Joe Melton
   subroutine updatePoolsHetResp (il1, il2, ilg, fcancmx, ltresveg, scresveg, & ! In
                                  ipeatland, fg, litresmoss, socres_peat, & ! In
                                  sort, spinfast, rmrveg, rmr, leapnow, & ! In
                                  useTracer, ltResTracer, sCResTracer, litResMossTracer, soCResPeatTracer, & ! In
-                                 litrmass, soilcmas, Cmossmas, & ! In / Out
+                                 litrmass, soilcmas, Cmossmas, litrmsmoss, peatSoilC, & ! In / Out
                                  tracerLitrMass, tracerSoilCMass, tracerMossCMass, & ! In / Out
                                  hetrsveg, litres, socres, hetrores, humtrsvg, soilresp, & ! Out
-                                 humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, &
+                                 humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, & ! Out
                                  humstepmoss, socrestep) ! Out
 
     use classicParams, only : icc, iccp1, iccp2, ignd, zero, humicfac, humicfac_bg, &
@@ -588,17 +554,17 @@ contains
     integer, intent(in) :: il2             !< il2=ilg (no. of grid cells in latitude circle)
     integer, intent(in) :: ilg
     integer, intent(in) ::  spinfast        !< spinup factor for soil carbon whose default value is 1. as this factor increases the
-    !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
-    !< between 5 and 10. when spinfast/=1 then the balcar subroutine is not run.
+                                            !< soil c pool will come into equilibrium faster. reasonable value for spinfast is
+                                            !< between 5 and 10. when spinfast/=1 then the balcar subroutine is not run.
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+                                    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+                                    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
     integer, intent(in) :: ipeatland(ilg)       !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     logical, intent(in) :: leapnow            !< true if this year is a leap year. Only used if the switch 'leap' is true.
     real, intent(in) :: fcancmx(ilg,icc)      !< max. fractional coverage of CTEM's pfts, but this can be
-    !< modified by land-use change, and competition between pfts
+                                              !< modified by land-use change, and competition between pfts
     real, intent(in) :: ltresveg(ilg,iccp2,ignd)     !< fluxes for each pft: litter respiration for each pft + bare fraction
     real, intent(in) :: scresveg(ilg,iccp2,ignd)     !< soil carbon respiration for the given sub-area in umol co2/m2.s, for ctem's pfts
     real, intent(in) :: fg(ilg)             !< Fraction of grid cell that is bare ground.
@@ -615,14 +581,15 @@ contains
     ! Updates
     real, intent(inout) :: litrmass (ilg,iccp2,ignd)  !< Litter mass for each of the CTEM pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(inout) :: soilcmas(ilg,iccp2,ignd)   !< Soil carbon mass for each of the CTEM pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    real, intent(inout) :: Cmossmas(ilg)         !< Moss biomass C pool (kgC/m2)
-
+    real, intent(inout) :: Cmossmas(ilg)              !< Moss biomass C pool (kgC/m2)
+    real, intent(inout) :: litrmsmoss(ilg)           !< Moss litter C (kgC/m2)
+    real, intent(inout) :: peatSoilC(ilg)              !< Peat soil C pool (kgC/m2)
     real, intent(inout) :: tracerLitrMass(:,:,:)     !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(inout) :: tracerSoilCMass(:,:,:)    !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(inout) :: tracerMossCMass(:)      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
 
     ! Outputs
-    real, intent(out) :: hutrstep_g(ilg)    !< Tile sum of humification from vascualr litter (kgC/m2/timestep)
+    real, intent(out) :: hutrstep_g(ilg)    !< Tile sum of humification from vascular litter (kgC/m2/timestep)
     real, intent(out) :: litrfallmoss(ilg)  !< moss litter fall (kgC/m2/timestep)
     real, intent(out) :: ltrestepmoss(ilg)  !< litter respiration from moss (kgC/m2/timestep)
     real, intent(out) :: humstepmoss(ilg)   !< moss humification (kgC/m2/timestep)
@@ -631,10 +598,10 @@ contains
     real, intent(out) :: litres(ilg)      !< Litter respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: socres(ilg)      !< Soil carbon respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: hetrores(ilg)    !< Heterotrophic respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, intent(out) :: humtrsvg(ilg,iccp2,ignd)     !< transfer of humidified litter from litter to soil c pool per PFT. (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
+    real, intent(out) :: humtrsvg(ilg,iccp2,ignd)     !< transfer of humidified litter from litter to soil C pool per PFT. (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: soilresp(ilg)    !< Soil respiration. This includes root respiration and respiration from
-    !! litter and soil carbon pools. Note that soilresp is different from
-    !! socres,which is respiration from the soil C pool.(\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
+                                          !! litter and soil carbon pools. Note that soilresp is different from
+                                          !! socres,which is respiration from the soil C pool.(\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: humiftrs(ilg)    !< Transfer of humidified litter from litter to soil C pool (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
 
     ! Local
@@ -646,77 +613,132 @@ contains
     real :: soilrsvg(ilg,iccp2) !<
 
     ! -----------
+    ! initialize all outputs to zero:
+    hetrsveg = 0.0 
+    soilresp = 0.0
+    humiftrs = 0.0
+    hutrstep_g = 0.0
+    litrfallmoss = 0.0
+    ltrestepmoss = 0.0
+    humstepmoss = 0.0
+    socrestep = 0.0
+    litres = 0.0
+    socres = 0.0
+    hetrores = 0.0
+    hutrstep = 0.0
+    humtrsvg = 0.0
+    soilrsvg = 0.0
 
-    !> Find vegetation averaged litter and soil C respiration rates
-    !! using values from canopy over ground and canopy over snow subareas
-    hetrsveg(:,:) = 0.0
-    do j = 1,icc ! loop 340
+    do i = il1,il2
+      ! Quick warning check to make sure only fens and bogs are considered as presently 
+      ! formulated. If other systems are considered (such as moss on uplands), this scheme 
+      ! will need to be adapted so stop the user now.
+      if (ipeatland(i) > 2) then 
+        print*,'Error: updatePoolsHetResp - not yet setup for ipeatland > 2'
+        call errorHandler('updatePoolsHetResp', - 1)
+      end if 
+    end do
+
+    !> We have litter and soil C respiration from heterotrophicRespiration, if we
+    !! sum them we get hetrsveg (PFT-level + bareground), also adding root respiration 
+    !! we can get soil respiration.
+    do j = 1,iccp1! loop 340
       do i = il1,il2
-        if (fcancmx(i,j) > zero) then
-          do k = 1,ignd
-            ! hetrsveg is kept per PFT and tile (not per layer) at the moment.
-            hetrsveg(i,j) =  hetrsveg(i,j) + ltresveg(i,j,k) + scresveg(i,j,k)
-          end do
+        if (j < iccp1) then
+          if (fcancmx(i,j) > zero) then ! vegetated 
+            do k = 1,ignd
+              ! hetrsveg is kept per PFT and tile (not per layer) at the moment.
+              ! This calculation will include both mineral and peatland tiles.
+              ! For peatland tiles, iccp1 (bareground) will have a value of zero. 
+              hetrsveg(i,j) =  hetrsveg(i,j) + ltresveg(i,j,k) + scresveg(i,j,k)            
+            end do            
+            soilrsvg(i,j) = hetrsveg(i,j) + rmrveg(i,j)
+          end if 
+        else 
+          if (fg(i) > zero) then ! bareground 
+            do k = 1,ignd
+              ! hetrsveg is kept per PFT and tile (not per layer) at the moment.
+              ! This calculation will include both mineral and peatland tiles.
+              ! For peatland tiles, iccp1 (bareground) will have a value of zero. 
+              hetrsveg(i,j) =  hetrsveg(i,j) + ltresveg(i,j,k) + scresveg(i,j,k)            
+            end do
+            !bare ground has no roots respiration.        
+            soilrsvg(i,j) = hetrsveg(i,j)
+          end if           
         end if
       end do ! loop 350
     end do ! loop 340
 
-    !> Find litter and soil c respiration rates averaged over the bare
-    !! fraction of the grid cell using values from ground and snow over ground sub-areas.
-    do i = il1,il2 ! loop 355
-      if (fg(i) > zero) then
-        do k = 1,ignd
-          ! hetrsveg is kept per PFT and tile (not per layer) at the moment.
-          hetrsveg(i,iccp1) = hetrsveg(i,iccp1) + ltresveg(i,iccp1,k) + scresveg(i,iccp1,k)
-        end do
-        ! nepveg(i,iccp1)=0.-hetrsveg(i,iccp1)
-      end if
-    end do ! loop 355
 
-    !> Find grid averaged litter and soil c respiration rates
-    litres(:) = 0.
-    socres(:) = 0.
-    do j = 1,icc ! loop 360
+    !> Find tile averaged litter and soil C respiration rates. 
+    !> We add over the vegetated areas and the bareground (iccp1) values
+    !! to the grid sum if it's not peatland.
+    !! If it is a peatland, we also add litresmoss and socres_peat to the grid sum but 
+    !! no bareground values as we assume peatlands have no bareground (and thus no 
+    !! flux was calculated). That happens below this do loop.
+    !!  As well,we don't add the LUC product pools as they 
+    !! are considered a LUC flux, and thus not a heterotrophic respiration flux.
+    do j = 1,iccp1 ! loop 360
       do i = il1,il2
-        do k = 1,ignd
-          litres(i) = litres(i) + fcancmx(i,j) * ltresveg(i,j,k)
-          socres(i) = socres(i) + fcancmx(i,j) * scresveg(i,j,k)
-        end do
+        if (j < iccp1) then 
+          soilresp(i) = soilresp(i) + fcancmx(i,j) * soilrsvg(i,j)
+          do k = 1,ignd
+            litres(i) = litres(i) + fcancmx(i,j) * ltresveg(i,j,k)
+            socres(i) = socres(i) + fcancmx(i,j) * scresveg(i,j,k)            
+          end do
+        else ! bareground areas                          
+          soilresp(i) = soilresp(i) + fg(i) * soilrsvg(i,j)     
+          do k = 1,ignd
+            litres(i) = litres(i) + fg(i) * ltresveg(i,j,k)
+            socres(i) = socres(i) + fg(i) * scresveg(i,j,k)
+            end do
+        end if 
       end do ! loop 370
     end do ! loop 360
 
-    !> Add moss and peat soil respiration to the grid
-    !! In loop 360/370 we have aggregated across all pfts for litres and socres, In loop 380 we add
-    !! bareground (iccp1) and LUC pool (iccp2) values to the grid sum if it's not peatland.
-    !! If it is a peatland, we add litresmoss to
-    !! the grid sum but no bareground values as we assume peatlands have no bareground.
-    do i = il1,il2 ! loop 380
-      if (ipeatland(i) == 0) then
-        do k = 1,ignd
-          litres(i) = litres(i) + fg(i) * ltresveg(i,iccp1,k)
-          socres(i) = socres(i) + fg(i) * scresveg(i,iccp1,k)
-        end do
-      else  ! peatlands
+    ! Adjust for peatland contributions and also calculate moss litterfall.    
+    do i = il1,il2
+      if (ipeatland(i) > 0) then
+    
+        ! Both peatland fluxes (moss litter respiration and peat soil carbon respiration)
+        ! are not tracked per layer so we just can add the tile values.
         litres(i) = litres(i) + litresmoss(i) ! add the moss litter, which is assumed to cover whole tile.
-        !
-        ! CAUTION says Vivek
-        ! Note that the following line overwrites socres(i) calculated above in loop 370, although
-        ! socres(i) is based on scresveg(i,j) which isn't modified. Similarly, the implementation
-        ! of peatlands also means hetrores(i), calculated below, is now inconsistent with hetrsveg(i,j).
-        ! The implementation of peatlands is based on overwriting variables without making things
-        ! consistent. Of course, overwriting variables is not advised because it makes things confusing.
-        !
-        socres(i) = socres_peat(i) ! since this is only peatland on this tile, use just the peat value.
+        
+        ! Calculate moss timestep C fluxes, '/365*deltat' converts per year
+        ! to per timestep, 'deltat/963.62' converts umol CO2/m2/s to kgC/m2/deltat.
+        ltrestepmoss(i) = litresmoss(i) * (1.0 / 963.62) * deltat   ! kgC/m2/dt
 
-      end if
+        ! Calculate moss timestep C fluxes, '/365*deltat' converts per year
+        ! to per timestep, 'deltat/963.62' converts umol CO2/m2/s to kgC/m2/deltat.
+        ! Note that hutrstep_g aggregation for icc was done in loop 470
+        if (leapnow) then
+          litrfallmoss(i) = Cmossmas(i) * rmortmoss / 366. * deltat ! kgC/m2/day(dt)
+          ! if (useTracer > 0) FLAG,not connected up !
+        else
+          litrfallmoss(i) = Cmossmas(i) * rmortmoss / 365. * deltat ! kgC/m2/day(dt)
+          ! if (useTracer > 0) FLAG,not connected up !
+        end if
 
+        ! we now add the peat value to any from the vegetation.
+        socres(i) = socres(i) + socres_peat(i) 
+                    
+        ! Soil respiration at the tile level is similarly updated with the contribution 
+        ! from moss litter and peat respiration.
+        soilresp(i) = soilresp(i) + litresmoss(i) + socres_peat(i)
+
+      end if 
+    end do 
+
+    ! Find the tile sum hetrores based on the litres and socres values
+    ! and adjust the units for some output variables.
+    do i = il1,il2 ! loop 380
       hetrores(i) = litres(i) + socres(i)
-
+      socrestep(i) = socres(i) * (1.0 / 963.62) * deltat     ! kgC/m2/dt
+      soilresp(i) = soilresp(i) * (1.0 / 963.62) * deltat   ! kgC/m2/dt
     end do ! loop 380
 
-    !> Update the litter and soil c pools based on litter and soil c respiration rates
-    !! found above. also transfer humidified litter to the soil c pool.
-
+    !> Update the litter and soil C pools based on litter and soil C respiration rates
+    !! found above. Also transfer humidified litter to the soil C pool.
     do j = 1,iccp2 ! loop 420
       do i = il1,il2 ! loop 435
         do k = 1,ignd
@@ -725,25 +747,23 @@ contains
           ltrestep = ltresveg(i,j,k) * deltat / 963.62
           screstep = scresveg(i,j,k) * deltat / 963.62
   
-          !> Update litter and soil c pools
-          if (j < iccp1) then
+          !> Update litter and soil C pools
+          if (j < iccp1) then ! vegetated areas 
             litrmass(i,j,k) = litrmass(i,j,k) - (ltrestep * (1.0 + humicfac(sort(j))))
             hutrstep(i,j,k) = humicfac(sort(j)) * ltrestep
-          else
-            !> Next we add bareground and LUC pool litter mass and humification for non-peatlands.
-            if (ipeatland(i) == 0) then
-              litrmass(i,j,k) = litrmass(i,j,k) - (ltrestep * (1.0 + humicfac_bg))
-              hutrstep(i,j,k) = humicfac_bg * ltrestep              
-            else ! for peatlands:
-              ! In peatlands there is no bareground litter mass since it is the moss layer.
-              hutrstep(i,j,k) = 0.
-            end if
+          else ! bare ground pools 
+            !> Adjust bareground and LUC pool litter mass and humification (non-peatlands).
+            litrmass(i,j,k) = litrmass(i,j,k) - (ltrestep * (1.0 + humicfac_bg))
+            hutrstep(i,j,k) = humicfac_bg * ltrestep              
           end if
           
-          humtrsvg(i,j,k) = hutrstep(i,j,k) * (963.62 / deltat) ! u-mol co2/m2.sec
+          ! Find the litter transfered (humified) to soil C pool in u-mol co2/m2.sec
+          humtrsvg(i,j,k) = hutrstep(i,j,k) * (963.62 / deltat)
   
+          ! Update the soil C pool for the inputs from humification and losses to respiration 
           soilcmas(i,j,k) = soilcmas(i,j,k) + real(spinfast) * (hutrstep(i,j,k) -  screstep)
   
+          ! Don't allow negative values 
           if (litrmass(i,j,k) < zero) litrmass(i,j,k) = 0.0
           if (soilcmas(i,j,k) < zero) soilcmas(i,j,k) = 0.0
   
@@ -771,85 +791,38 @@ contains
       end do ! loop 430
     end do ! loop 420
 
-    !> Estimate soil respiration. this is sum of heterotrophic respiration and root maintenance respiration.
-    soilrsvg(:,:) = 0.
-    do j = 1,icc ! loop 440
-      do i = il1,il2
-        do k = 1,ignd !loop 450
-          ! soilrsvg kept as per pft/per tile for now (not per layer)
-          soilrsvg(i,j) = soilrsvg(i,j) + ltresveg(i,j,k) + scresveg(i,j,k)
-        end do ! loop 450
-        soilrsvg(i,j) = soilrsvg(i,j) + rmrveg(i,j)
-      end do ! loop 445
-    end do ! loop 440
-
-    !> But over the bare fraction and LUC product pool there is no live root.
-
-    do i = il1,il2 ! loop 460
-      do k = 1,ignd ! loop 465
-        soilrsvg(i,iccp1) = soilrsvg(i,iccp1) + ltresveg(i,iccp1,k) + scresveg(i,iccp1,k)
-      end do ! loop 465
-    end do ! loop 460
-
-    !> Find grid averaged humification and soil respiration rates
-    soilresp(:) = 0.0
-    humiftrs(:) = 0.0
-    hutrstep_g(:) = 0.0
+    !> Find tile averaged humification and soil respiration rates. Also update
+    !! the moss and peat soil C poools based on their humification and respiration 
+    !! rates.    
     do i = il1,il2 ! loop 470
-      do j = 1,icc
-        soilresp(i) = soilresp(i) + fcancmx(i,j) * soilrsvg(i,j)
-        do k = 1,ignd
-          hutrstep_g(i) = hutrstep_g(i) + fcancmx(i,j) * hutrstep(i,j,k)
-          humiftrs(i) = humiftrs(i) + fcancmx(i,j) * humtrsvg(i,j,k)
-        end do
-      end do ! loop 480
-
-      !> After aggregation of humification and soil respiration rates for non-peatlands
-      !! to the grid/tile level, the same must be done for bareground (iccp1).
-      !! For peatlands, we additionally add moss values to the grid (litter respiration
-      !! and moss root respiration). Note in loop 430 iccp1 is passed for peatlands
-
-      if (ipeatland(i) == 0) then ! non peatland
-
-        soilresp(i) = soilresp(i) + fg(i) * soilrsvg(i,iccp1)
-        do k = 1,ignd
-          humiftrs(i) = humiftrs(i) + fg(i) * humtrsvg(i,iccp1,k)
-        end do
-
-        ! Set all peatland vars to 0.
-        litrfallmoss(i) = 0.
-        ltrestepmoss(i) = 0.
-        humstepmoss(i) = 0.
-        socrestep(i) = 0.
-
-      else ! peatland
-
-        ! CAUTION says Vivek
-        ! Here again soilresp(i) is overwritten with socres(i)=socres_peat(i) as calculated
-        ! above in loop 380. This makes soilresp(i) inconsistent with soilrsvg(i,j) for
-        ! peatland gridcells/tile.
-
-        soilresp(i) = socres(i) + litres(i) + rmr(i) ! moss root and litter respiration. No bareground !
-
-        ! Calculate moss time step C fluxes, '/365*deltat' convert year-1
-        ! to time step-1, 'deltat/963.62' convert umol CO2/m2/s to kgC/m2/deltat.
-        ! note that hutrstep_g aggregation for icc was done in loop 480
-        if (leapnow) then
-          litrfallmoss(i) = Cmossmas(i) * rmortmoss / 366. * deltat ! kgC/m2/day(dt)
-          ! if (useTracer > 0) FLAG,not connected up !
-        else
-          litrfallmoss(i) = Cmossmas(i) * rmortmoss / 365. * deltat ! kgC/m2/day(dt)
-        end if
-        ltrestepmoss(i) = litresmoss(i) * (1.0 / 963.62) * deltat   ! kgC/m2/dt
-        socrestep(i) = socres(i) * (1.0 / 963.62) * deltat     ! kgC/m2/dt
-        soilresp(i) = soilresp(i) * (1.0 / 963.62) * deltat   ! kgC/m2/dt
-        humstepmoss(i) = humicfacmoss * ltrestepmoss(i)        ! kgC/m2/dt
-        hutrstep_g(i) = hutrstep_g(i) + humstepmoss(i)     ! kgC/m2/dt
-        humiftrs(i)  = humiftrs(i) + humstepmoss(i) * (963.62 / deltat)! umol/m2/s
-
-      end if
-    end do ! loop 470
-
+      do j = 1,iccp1  
+        if (j < iccp1) then ! vegetated areas
+          do k = 1,ignd
+            hutrstep_g(i) = hutrstep_g(i) + fcancmx(i,j) * hutrstep(i,j,k)
+            humiftrs(i) = humiftrs(i) + fcancmx(i,j) * humtrsvg(i,j,k)
+          end do
+        else !> Now the bare ground areas for mineral soils. 
+          do k = 1,ignd
+            humiftrs(i) = humiftrs(i) + fg(i) * humtrsvg(i,j,k)
+          end do    
+        end if 
+      end do 
+      ! For peatlands, we additionally add moss values to the grid (litter respiration and moss root respiration). 
+      if (ipeatland(i) > 0) then 
+        humstepmoss(i) = humicfacmoss * ltrestepmoss(i)    ! kgC/m2/dt
+        hutrstep_g(i) = hutrstep_g(i) + humstepmoss(i)     ! kgC/m2/dt          
+        humiftrs(i)  = humiftrs(i) + humstepmoss(i) * (963.62 / deltat)! umol/m2/s    
+        
+        !> Update the moss litter and peat soil C pools based on their respiration rates
+        litrmsmoss(i) = litrmsmoss(i) + litrfallmoss(i) - ltrestepmoss(i) - humstepmoss(i)     ! kg/m2
+        
+        ! change the units of socres_peat so it is in kgC/m2/timestep.
+        peatSoilC(i)  = peatSoilC(i)  + real(spinfast) * (humstepmoss(i) &
+                                                       - socres_peat(i) * (1.0 / 963.62) * deltat)
+      end if 
+      
+    end do 
+    
   end subroutine updatePoolsHetResp
   !! @}
   ! ------------------------------------------------------------------------------
@@ -979,6 +952,8 @@ contains
   !! \f[ NEP = G_{canopy} - R_\mathrm{m} - R_\mathrm{g} - R_\mathrm{h}. \hspace{10pt}[Eqn 11] \f]
   !!
   !! Peatland soil heterotrophic respiration
+  !!
+  !!   \image html "soilCDiagram.png" "Relation between mineral soil and peatland soil detrital pools"
   !!
   !! Over the non-peatland fraction, HR is calculated
   !! as the sum of the respiration from litter and soil carbon pools as in the

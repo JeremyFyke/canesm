@@ -37,7 +37,7 @@ contains
                      twarmmgat, tcoldmgat, gdd5gat, & ! Out
                      ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
                      annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                     litrmsmossgat, Cmossmasgat, dmossgat, & ! Out                     
+                     litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out                     
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                      ilmos, jlmos, iwmos, jwmos, nml, &! In
@@ -54,7 +54,7 @@ contains
                      twarmmrow, tcoldmrow, gdd5row, & ! In
                      aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
                      annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                     litrmsmossrow, Cmossmasrow, dmossrow, & ! In
+                     litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
                      pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
                      pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
 
@@ -119,6 +119,7 @@ contains
     real, intent(out) :: litrmsmossgat(ilg)
     real, intent(out) :: Cmossmasgat(ilg)
     real, intent(out) :: dmossgat(ilg)
+    real, intent(out) :: peatSoilCgat(ilg)
     integer, intent(out) :: pandaysgat(ilg,icc)
     integer, intent(out) :: lfstatusgat(ilg,icc)
     real, intent(out) :: slopefracgat(ilg,8)
@@ -180,6 +181,7 @@ contains
     real, intent(in)  :: litrmsmossrow(nlat,nmos)
     real, intent(in)  :: Cmossmasrow(nlat,nmos)
     real, intent(in)  :: dmossrow(nlat,nmos)
+    real, intent(in)  :: peatSoilCrow(nlat,nmos)
     integer, intent(in) :: pandaysrow(nlat,nmos,icc)
     integer, intent(in) :: lfstatusrow(nlat,nmos,icc)
     real, intent(in)  :: slopefracrow(nlat,nmos,8)
@@ -214,6 +216,7 @@ contains
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
       dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
+      peatSoilCgat(k) = peatSoilCrow(ilmos(k),jlmos(k))
       ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
       do n = 1,8
         slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
@@ -349,7 +352,7 @@ contains
                      annsrplsrow, annpcprow, dry_season_lengthrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, &
                      nppmossrow, peatdeprow, litrmsmossrow, Cmossmasrow, &
-                     dmossrow, ipeatlandrow, pddrow, wetfrac_presrow, & ! thlqaccrow_m, thicaccrow_m, &
+                     dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & ! thlqaccrow_m, thicaccrow_m, &
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                      tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -396,7 +399,7 @@ contains
                      annsrplsgat, annpcpgat, dry_season_lengthgat, &
                      anmossgat, rmlmossgat, gppmossgat, armossgat, &
                      nppmossgat, peatdepgat, litrmsmossgat, Cmossmasgat, &
-                     dmossgat, ipeatlandgat, pddgat, wetfrac_presgat, &
+                     dmossgat, peatSoilCgat, pddgat, wetfrac_presgat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                      tracerMossCMassgat, tracerMossLitrMassgat)!, thlqaccgat_m, thicaccgat_m)
@@ -617,15 +620,12 @@ contains
                          gppmossrow(nlat,nmos), armossrow(nlat,nmos),  &
                          nppmossrow(nlat,nmos), peatdeprow(nlat,nmos),  &
                          litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos),  &
-                         dmossrow(nlat,nmos), pddrow(nlat,nmos)
+                         dmossrow(nlat,nmos), peatSoilCrow(nlat,nmos), pddrow(nlat,nmos)
                          
     real, intent(in) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
                         armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
                         litrmsmossgat(ilg), Cmossmasgat(ilg), dmossgat(ilg), &
-                        pddgat(ilg)
-
-    integer, intent(out) :: ipeatlandrow(nlat,nmos)
-    integer, intent(in) :: ipeatlandgat(ilg)
+                        peatSoilCgat(ilg), pddgat(ilg)
 
     ! allocated with nlat,nmos,...:
     real, intent(out) :: tracermossCMassrot(nlat,nmos)     !< Tracer mass in moss biomass, \f$kg C/m^2\f$
@@ -884,7 +884,7 @@ contains
       litrmsmossrow(ilmos(k),jlmos(k)) = litrmsmossgat(k)
       Cmossmasrow(ilmos(k),jlmos(k)) = Cmossmasgat(k)
       dmossrow(ilmos(k),jlmos(k)) = dmossgat(k)
-      ipeatlandrow(ilmos(k),jlmos(k)) = ipeatlandgat(k)
+      peatSoilCrow(ilmos(k),jlmos(k)) = peatSoilCgat(k)
       pddrow(ilmos(k),jlmos(k)) = pddgat(k)
     end do ! loop 400
 
@@ -952,7 +952,7 @@ contains
                      annsrplsgat, annpcpgat, dry_season_lengthgat, &
                      anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                      litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
-                     ipeatlandgat, pddgat, tracerCO2gat, &
+                     peatSoilCgat, pddgat, tracerCO2gat, &
                      ilmos, jlmos, iwmos, jwmos, &
                      nml, fcancmxrow, rmatcrow, zolncrow, paicrow, &
                      ailcrow, ailcgrow, cmasvegcrow, slaicrow, &
@@ -995,7 +995,7 @@ contains
                      annsrplsrow, annpcprow, dry_season_lengthrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                      litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
-                     ipeatlandrow, pddrow, tracerCO2rot)
+                     peatSoilCrow, pddrow, tracerCO2rot)
     !               thlqaccrow_m, thicaccrow_m, ipeatlandrow, pddrow)
 
 
@@ -1223,17 +1223,13 @@ contains
     !    --peatland variables
     real, intent(in)  :: anmossrow(nlat,nmos), rmlmossrow(nlat,nmos), gppmossrow(nlat,nmos), &
                          armossrow(nlat,nmos), nppmossrow(nlat,nmos), peatdeprow(nlat,nmos), &
-                         litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos), dmossrow(nlat,nmos)
+                         litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos), dmossrow(nlat,nmos), &
+                         peatSoilCrow(nlat,nmos), pddrow(nlat,nmos)
 
     real, intent(out) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
                          armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
                          litrmsmossgat(ilg), Cmossmasgat(ilg), dmossgat(ilg), &
-                         !    9                   thlqaccrow_m(nlat,nmos,ignd), thlqaccgat_m(ilg,ignd), &
-                         !    1                   thicaccrow_m(nlat,nmos,ignd), thicaccgat_m(ilg,ignd), &
-                         pddrow(nlat,nmos), pddgat(ilg)
-
-    integer, intent(out) :: ipeatlandgat(ilg), ipeatlandrow(nlat,nmos)
-
+                         peatSoilCgat(ilg), pddgat(ilg)
 
     !----------------------------------------------------------------------
     do k = 1,nml ! loop 100
@@ -1424,7 +1420,7 @@ contains
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
       dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
-      ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
+      peatSoilCgat(k) = peatSoilCrow(ilmos(k),jlmos(k))
       pddgat(k)   = pddrow(ilmos(k),jlmos(k))
     end do ! loop 300
 
