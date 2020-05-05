@@ -372,150 +372,152 @@ contains
     soCResPeatTracer = 0.
 
     do i = il1,il2
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then 
 
-      !> Calculate soil respiration from peat
+        !> Calculate soil respiration from peat
 
-      !> Find the effective water table depth 
-      ewtable(i) = wtable(i)
-      
-      ! And the layer index of the water table to divide the peat soil into two compartments
-      if (ewtable(i) <= 0.0) then ! flooded
-        lewtable(i) = 0
-      else if (ewtable(i) > 0.0 .and. ewtable(i) <= 0.1) then ! below ground surface but in the moss layer
-        lewtable(i) = 1
-      else if (ewtable(i) > 999.) then 
-        call abandonCell('unitialized water table detected in hetresPeat')
-      else ! deeper in the soil column.
-        do j = 1,ignd
-          if (ewtable(i) < zbotw(i,j)) exit
-          lewtable(i) = j + 1
-        end do
-      end if
-
-      ! Find in the index of the last permeable layer in the ground column
-      do j = 2,ignd 
-        indexLastPermLayer = j - 1
-        if (delzw(i,j) < 0.0001) exit           
-      end do
-
-      !> Find the temperature in litter, oxic soil and anoxic soil in kelvin
-      !! lewtable is the layer index of the water table layer, lewtable = 0
-      !! indicates WTD is above the ground surface.
-      !! Set the oxic layer temperature to dctmin (minimum soil respiration
-      !! temperature) when the entire soil is in the anoxic zone.
-
-      if (lewtable(i) == 0) then ! WT is at or above the surface
-
-        do j = 1,indexLastPermLayer ! so find the temp of the total soil column.
-          ! FLAG JM - this might not be appropriate for runs with the newer deeper soils and 20 layers. There 
-          ! likely should be weighting by where in the column the temperatures are coming from, rather than thickness. So deeper have 
-          ! less impact since respiration is reduced at depth anyway. Could use the reduction with depth from the 
-          ! multilayer soil C scheme. March 24 2020.
-          tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j) 
-        end do
-        tsoila(i) = tsoila(i) / zbotw(i,indexLastPermLayer)
-        tsoilo(i) = dctmin 
-
-      else if (lewtable(i) == 1) then ! WT is in the moss layer
-
-        tsoilo(i) = tbar(i,1) ! oxic temperature is just the temperature of the moss layer.
-        do j = 2, indexLastPermLayer
-          tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
-        end do
-        ! Assume that, while the true water table depth is somewhere within the moss 
-        ! layer, we can ignore that small contribution to the tsoila calculation.
-        tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - delzw(i,1))
-      
-      else ! WT is below layer 1
-
-        do j = 1, lewtable(i) - 1
-          tsoilo(i) = tsoilo(i) + tbar(i,j) * delzw(i,j)
-        end do
-        ! add in the partial layer contribution.
-        tsoilo(i) = tsoilo(i) + tbar(i,lewtable(i)) * (ewtable(i) - zbotw(i,lewtable(i) - 1))
-        tsoilo(i) = tsoilo(i) / ewtable(i)
+        !> Find the effective water table depth 
+        ewtable(i) = wtable(i)
         
-        do j = indexLastPermLayer,lewtable(i) + 1, - 1
-          tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
+        ! And the layer index of the water table to divide the peat soil into two compartments
+        if (ewtable(i) <= 0.0) then ! flooded
+          lewtable(i) = 0
+        else if (ewtable(i) > 0.0 .and. ewtable(i) <= 0.1) then ! below ground surface but in the moss layer
+          lewtable(i) = 1
+        else if (ewtable(i) > 999.) then 
+          call abandonCell('unitialized water table detected in hetresPeat')
+        else ! deeper in the soil column.
+          do j = 1,ignd
+            if (ewtable(i) < zbotw(i,j)) exit
+            lewtable(i) = j + 1
+          end do
+        end if
+
+        ! Find in the index of the last permeable layer in the ground column
+        do j = 2,ignd 
+          indexLastPermLayer = j - 1
+          if (delzw(i,j) < 0.0001) exit           
         end do
-        tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) 
-        tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
 
-      end if
-      ! print*,'tsoils',tsoilo(i),tsoila(i)
-      ! print*,'peatdep,ewtable',peatdep(i),ewtable(i)
-      !> Calculate the temperature multiplier (ftsocres) for oxic and anoxic
-      !! soil compartments
+        !> Find the temperature in litter, oxic soil and anoxic soil in kelvin
+        !! lewtable is the layer index of the water table layer, lewtable = 0
+        !! indicates WTD is above the ground surface.
+        !! Set the oxic layer temperature to dctmin (minimum soil respiration
+        !! temperature) when the entire soil is in the anoxic zone.
 
-      soilq10o(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoilo(i) - tfrez))))
-      soilq10a(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoila(i) - tfrez))))
+        if (lewtable(i) == 0) then ! WT is at or above the surface
 
-      fto(i) = soilq10o(i) ** (0.1 * (tsoilo(i) - tfrez - 15.0))
-      fta(i) = soilq10a(i) ** (0.1 * (tsoila(i) - tfrez - 15.0))
+          do j = 1,indexLastPermLayer ! so find the temp of the total soil column.
+            ! FLAG JM - this might not be appropriate for runs with the newer deeper soils and 20 layers. There 
+            ! likely should be weighting by where in the column the temperatures are coming from, rather than thickness. So deeper have 
+            ! less impact since respiration is reduced at depth anyway. Could use the reduction with depth from the 
+            ! multilayer soil C scheme. March 24 2020.
+            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j) 
+          end do
+          tsoila(i) = tsoila(i) / zbotw(i,indexLastPermLayer)
+          tsoilo(i) = dctmin 
 
-      !> Find the heterotrophic respiration rate constant in the oxic and
-      !! anoxic (unit in yr-1), based on Fig.2b in Frolking 2001
+        else if (lewtable(i) == 1) then ! WT is in the moss layer
 
-      if (ipeatland(i) == 1) then ! bogs
-        if (ewtable(i) < 0.0) then ! flooded
+          tsoilo(i) = tbar(i,1) ! oxic temperature is just the temperature of the moss layer.
+          do j = 2, indexLastPermLayer
+            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
+          end do
+          ! Assume that, while the true water table depth is somewhere within the moss 
+          ! layer, we can ignore that small contribution to the tsoila calculation.
+          tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - delzw(i,1))
+        
+        else ! WT is below layer 1
 
-          ratescpo(i) = 0.0
-          ratescpa(i) = -0.183 * exp(-18.0 * peatdep(i)) + 0.03 * peatdep(i) + 0.0134
+          do j = 1, lewtable(i) - 1
+            tsoilo(i) = tsoilo(i) + tbar(i,j) * delzw(i,j)
+          end do
+          ! add in the partial layer contribution.
+          tsoilo(i) = tsoilo(i) + tbar(i,lewtable(i)) * (ewtable(i) - zbotw(i,lewtable(i) - 1))
+          tsoilo(i) = tsoilo(i) / ewtable(i)
+          
+          do j = indexLastPermLayer,lewtable(i) + 1, - 1
+            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
+          end do
+          tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) 
+          tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
 
-        else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
-
-          ratescpo(i) = 0.009 * (1. - exp(-20. * ewtable(i))) + 0.015 * ewtable(i)
-          ratescpa(i) = 0.009 * exp(-20. * ewtable(i)) - 0.183 * exp(-18. * peatdep(i)) - 0.015 * ewtable(i) + 0.0044
-
-        else if (ewtable(i) >= 0.30) then ! deeper in the soil column
-
-          ratescpo(i) = 0.0134 - 0.183 * exp(-18. * ewtable(i)) + 0.003 * ewtable(i)
-          ratescpa(i) = -0.183 * exp(-18. * peatdep(i)) + 0.003 * (peatdep(i) - wtable(i)) &
-                        + 0.183 * exp(-18. * ewtable(i))
-          ! ratescpa(i)=-0.183*exp(-18*peatdep(i))+0.003*(peatdep(i)-wtable(i))+0.183*exp(-18*ewtable(i))-0.004504   ! for continuity
         end if
-      else if (ipeatland(i) == 2) then ! fens
-        if (ewtable(i) < 0.0) then ! flooded
+        ! print*,'tsoils',tsoilo(i),tsoila(i)
+        ! print*,'peatdep,ewtable',peatdep(i),ewtable(i)
+        !> Calculate the temperature multiplier (ftsocres) for oxic and anoxic
+        !! soil compartments
 
-          ratescpo(i) = 0.0
-          ratescpa(i) = 0.01512 - 1.12 * exp(-25. * peatdep(i))
+        soilq10o(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoilo(i) - tfrez))))
+        soilq10a(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoila(i) - tfrez))))
 
-        else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
+        fto(i) = soilq10o(i) ** (0.1 * (tsoilo(i) - tfrez - 15.0))
+        fta(i) = soilq10a(i) ** (0.1 * (tsoila(i) - tfrez - 15.0))
 
-          ratescpo(i) = -0.01 * exp(-40. * ewtable(i)) + 0.015 * ewtable(i) + 0.01
-          ratescpa(i) = abs(-0.01 * exp(-40. * ewtable(i)) - 1.12 * exp(-25. * &
-                        peatdep(i)) + 0.015 * ewtable(i) + 0.005119)
+        !> Find the heterotrophic respiration rate constant in the oxic and
+        !! anoxic (unit in yr-1), based on Fig.2b in Frolking 2001
 
-        else if (ewtable(i) >= 0.30) then ! deeper in the soil column
+        if (ipeatland(i) == 1) then ! bogs
+          if (ewtable(i) < 0.0) then ! flooded
 
-          ratescpo(i) = 0.01512 - 1.12 * exp(-25 * ewtable(i))
-          ratescpa(i) = -1.12 * (exp(-25. * peatdep(i)) - exp(-25. * ewtable(i)))
+            ratescpo(i) = 0.0
+            ratescpa(i) = -0.183 * exp(-18.0 * peatdep(i)) + 0.03 * peatdep(i) + 0.0134
+
+          else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
+
+            ratescpo(i) = 0.009 * (1. - exp(-20. * ewtable(i))) + 0.015 * ewtable(i)
+            ratescpa(i) = 0.009 * exp(-20. * ewtable(i)) - 0.183 * exp(-18. * peatdep(i)) - 0.015 * ewtable(i) + 0.0044
+
+          else if (ewtable(i) >= 0.30) then ! deeper in the soil column
+
+            ratescpo(i) = 0.0134 - 0.183 * exp(-18. * ewtable(i)) + 0.003 * ewtable(i)
+            ratescpa(i) = -0.183 * exp(-18. * peatdep(i)) + 0.003 * (peatdep(i) - wtable(i)) &
+                          + 0.183 * exp(-18. * ewtable(i))
+            ! ratescpa(i)=-0.183*exp(-18*peatdep(i))+0.003*(peatdep(i)-wtable(i))+0.183*exp(-18*ewtable(i))-0.004504   ! for continuity
+          end if
+        else if (ipeatland(i) == 2) then ! fens
+          if (ewtable(i) < 0.0) then ! flooded
+
+            ratescpo(i) = 0.0
+            ratescpa(i) = 0.01512 - 1.12 * exp(-25. * peatdep(i))
+
+          else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
+
+            ratescpo(i) = -0.01 * exp(-40. * ewtable(i)) + 0.015 * ewtable(i) + 0.01
+            ratescpa(i) = abs(-0.01 * exp(-40. * ewtable(i)) - 1.12 * exp(-25. * &
+                          peatdep(i)) + 0.015 * ewtable(i) + 0.005119)
+
+          else if (ewtable(i) >= 0.30) then ! deeper in the soil column
+
+            ratescpo(i) = 0.01512 - 1.12 * exp(-25 * ewtable(i))
+            ratescpa(i) = -1.12 * (exp(-25. * peatdep(i)) - exp(-25. * ewtable(i)))
+          end if
         end if
-      end if
 
-      !>  Convert respiration rates from kg c/kg c.year to u-mol co2/kgC/s
-      ratescpo(i) = 2.64 * ratescpo(i)
-      ratescpa(i) = 2.64 * ratescpa(i)
+        !>  Convert respiration rates from kg c/kg c.year to u-mol co2/kgC/s
+        ratescpo(i) = 2.64 * ratescpo(i)
+        ratescpa(i) = 2.64 * ratescpa(i)
 
-      !> Find the carbon storage in oxic and anoxic compartments (Cso. Csa)
-      !! The water table depth delineates the oxic and anoxic compartments.
-      !! functions (R**2 = 0.9999) determines the carbon content of each
-      !! compartment from a peat bulk density profile based on unpulished
-      !! data from P.J.H. Richard (described in fig. 1, Frokling et al.(2001)
-      !! conversion of peat into carbon with 48.7% (Mer Bleue unpublished data,
-      !! Moore)
+        !> Find the carbon storage in oxic and anoxic compartments (Cso. Csa)
+        !! The water table depth delineates the oxic and anoxic compartments.
+        !! functions (R**2 = 0.9999) determines the carbon content of each
+        !! compartment from a peat bulk density profile based on unpulished
+        !! data from P.J.H. Richard (described in fig. 1, Frokling et al.(2001)
+        !! conversion of peat into carbon with 48.7% (Mer Bleue unpublished data,
+        !! Moore)
 
-      Cso(i) = peatStorage(ewtable(i))
-      Csa(i) = peatStorage(peatdep(i)) - Cso(i)
-      ! print*,'peat storage',Cso(i),Csa(i)
-      !> Find the soil respiration rate in Cso and Csa umol/m2/s.
-      !! Moisture multiplier (0.025) indicates rate reduction in decomposition due
-      !! to anoxia (Frolking et al. 2001), only applied to anoxic layer
+        Cso(i) = peatStorage(ewtable(i))
+        Csa(i) = peatStorage(peatdep(i)) - Cso(i)
+        ! print*,'peat storage',Cso(i),Csa(i)
+        !> Find the soil respiration rate in Cso and Csa umol/m2/s.
+        !! Moisture multiplier (0.025) indicates rate reduction in decomposition due
+        !! to anoxia (Frolking et al. 2001), only applied to anoxic layer
 
-      resoxic(i)   = ratescpo(i) * Cso(i) * fto(i)
-      resanoxic(i) = ratescpa(i) * Csa(i) * fta(i) * 0.025
-      socres_peat(i)   = resoxic(i) + resanoxic(i)
+        resoxic(i)   = ratescpo(i) * Cso(i) * fto(i)
+        resanoxic(i) = ratescpa(i) * Csa(i) * fta(i) * 0.025
+        socres_peat(i)   = resoxic(i) + resanoxic(i)
 
+      end if 
     end do ! i loop
     return
 
