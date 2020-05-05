@@ -86,21 +86,21 @@ fi
 
 # generate sizes file to be used by AGCM and Coupler
 if [[ ! -f "$cppdef_sizes_file" ]]; then
-    printf "\t generating $cppdef_sizes_file from $MODEL_JOB\n"
+    printf "\ngenerating $cppdef_sizes_file from $MODEL_JOB\n"
     set_sizes $MODEL_JOB $cppdef_sizes_file
 else
-    printf "\t $cppdef_sizes_file already exists ...\n"
-    printf "\t Using existing copy... delete it if you want a new one created from $MODEL_JOB \n\n"
+    printf "\n$cppdef_sizes_file already exists ...\n"
+    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $MODEL_JOB \n\n"
 fi
 
 # generate cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
-    printf "\t generating $cppdef_config_file from $canesm_cfg_file\n"
+    printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
     cat $cppdefs_file > $cppdef_config_file 
     cat $cppdefs_diag >> $cppdef_config_file
 else
-    printf "\t $cppdef_config_file already exists ...\n"
-    printf "\t Using existing copy... delete it if you want a new one created from $canesm_cfg_file settings\n\n"
+    printf "\n$cppdef_config_file already exists ...\n"
+    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
 fi
 
 #===========================
