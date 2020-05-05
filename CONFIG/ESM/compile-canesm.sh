@@ -46,8 +46,7 @@ done
 
 # user must provide a jobstring file that is non-zero in size
 if [[ -z "$MODEL_JOB" ]] || [[ ! -s "$MODEL_JOB" ]]; then
-    echo "You must define MODEL_JOB in the compile script, or pass the job
-    name as the command line argument"
+    echo "MODEL_JOB must be provided as a command line argument and be a file of non-zero size!"
     echo "$Usage"
     exit 1
 fi

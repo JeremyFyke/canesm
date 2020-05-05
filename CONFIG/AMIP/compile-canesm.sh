@@ -4,13 +4,15 @@ set -e
 
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] MODEL_JOB
+  compile-canesm.sh [-d] [-a] [-c] [-f] MODEL_JOB
 
   -d compile CanDIAG
   -a compile CanAM
   -c compile CanCPL
+  -f force a clean compilation
 
-  If none of the flags are specified, compile all components.
+  If none of the flags are specified, compile all components reusing files that 
+  may have already been generated.
 
   MODEL_JOB job must be specified and exist.
 '
@@ -27,24 +29,26 @@ cppdef_sizes_file=$(pwd)/cppdef_sizes.h
 compile_CanDIAG=0
 compile_CanAM=0
 compile_CanCPL=0
+clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
         -d) compile_CanDIAG=1 ;;
         -a) compile_CanAM=1 ;;
         -c) compile_CanCPL=1 ;;
+        -f) clean_compile=1 ;;
         *) MODEL_JOB=$1 ;;
     esac
     shift
 done
-if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB"  ]; then
-    echo "You must define MODEL_JOB in the compile script, or pass the job
-    name as the command line argument"
+# user must provide a jobstring file that is non-zero in size
+if [[ -z "$MODEL_JOB" ]] || [[ ! -s "$MODEL_JOB" ]]; then
+    echo "MODEL_JOB must be provided as a command line argument and be a file of non-zero size!"
     echo "$Usage"
     exit 1
 fi
 
 # set all compile flags to 1 if they are all 0.
-if [ $compile_CanDIAG -eq 0 -a $compile_CanAM -eq 0 -a $compile_CanCPL -eq 0 ] ; then
+if (( compile_CanDIAG == 0 )) && (( compile_CanAM == 0 )) && (( compile_CanCPL == 0 )); then
     compile_CanDIAG=1
     compile_CanAM=1
     compile_CanCPL=1
@@ -67,14 +71,20 @@ echo MODEL_JOB=$MODEL_JOB
 #==================================
 # Run code checking and update logs
 #==================================
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+[[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
-[ $? -ne 0 ] && exit 1
+[[ $? -ne 0 ]] && exit 1
 
 #======================
 # Generate cppdef files
 #======================
-# create sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
+# clean existing cppfiles if clean compile is requested
+if (( clean_compile == 1 )); then
+    [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
+    [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
+fi
+
+# generate sizes file to be used by AGCM and Coupler
 if [[ ! -f "$cppdef_sizes_file" ]]; then
     printf "\t generating $cppdef_sizes_file from $MODEL_JOB\n"
     set_sizes $MODEL_JOB $cppdef_sizes_file
@@ -83,7 +93,7 @@ else
     printf "\t Using existing copy... delete it if you want a new one created from $MODEL_JOB \n\n"
 fi
 
-# create cpp file from canesm.cfg definitions
+# generate cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
     printf "\t generating $cppdef_config_file from $canesm_cfg_file\n"
     cat $cppdefs_file > $cppdef_config_file 
@@ -101,6 +111,10 @@ fi
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_CanDIAG == 1 )) ; then
+    # "clean" compile is not currently supported with diag programs, warn user
+    if (( clean_compile == 1 )); then 
+        printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
+    fi
     echo "Compiling CanDIAG..."
     compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
     # create merged diagnostic script
@@ -116,6 +130,12 @@ if (( compile_CanAM == 1 )) ; then
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
     AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
     AGCM_cppdef_sizes_link=${AGCM_build_dir}/$(basename $cppdef_sizes_file)
+
+    if (( clean_compile == 1 )); then
+        # clean files/links in build dirs such that newly generated ones will be used
+        [[ -f "$AGCM_cppdef_sizes_link" ]] && rm $AGCM_cppdef_sizes_link
+        [[ -f "$AGCM_cppdef_config_link" ]] && rm $AGCM_cppdef_config_link
+    fi
 
     # handle cpp sizes file
     if [[ ! -f "$AGCM_cppdef_sizes_link" ]]; then
@@ -135,6 +155,7 @@ if (( compile_CanAM == 1 )) ; then
 
     # compile and place into background
     #   - save happens below
+    (( clean_compile == 1 )) && make clean
     make agcm32bit=$agcm32bit > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
     cd $WRK_DIR
 fi
@@ -147,6 +168,12 @@ if (( compile_CanCPL == 1 )) ; then
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
     CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
     CPL_cppdef_sizes_link=${CPL_build_dir}/$(basename $cppdef_sizes_file)
+
+    if (( clean_compile == 1 )); then
+        # clean files/links in build dirs such that newly generated ones will be used
+        [[ -f "$CPL_cppdef_sizes_link" ]] && rm $CPL_cppdef_sizes_link
+        [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
+    fi
 
     # handle cpp sizes file
     if [[ ! -f "$CPL_cppdef_sizes_link" ]]; then
@@ -166,6 +193,7 @@ if (( compile_CanCPL == 1 )) ; then
 
     # compile and place into background
     #   - save happens below
+    (( clean_compile == 1 )) && make clean
     make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd $WRK_DIR
 fi

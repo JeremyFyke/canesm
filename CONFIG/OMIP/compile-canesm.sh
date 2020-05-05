@@ -2,10 +2,32 @@
 set -e
 # Compilation script for CanESM - OMIP configuration
 
+Usage='Usage:
+
+  compile-canesm.sh [-f]
+
+  -f force a clean compilation
+
+  Compile CanNEMO for CanESM OMIP configuration
+'
+
 #======================
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
+
+#==============
+# Parse CL Args
+#==============
+clean_compile=0
+while [[ "$#" -gt 0 ]] ; do
+    case $1 in
+        -f) clean_compile=1 ;;
+         *) extra_args=$1 ;;
+    esac
+    shift
+done
+[[ -n "$extra_args" ]] && echo "WARNING: the compilation script need any arguments! Ignoring $extra_args" 
 
 #======================
 # Setup Run Environment
@@ -20,15 +42,24 @@ canesm_cfg_file=canesm.cfg
 #==================================
 # Run code checking and update logs
 #==================================
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+[[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
-[ $? -ne 0 ] && exit 1
+[[ $? -ne 0 ]] && exit 1
 
 #================
 # Compile CanNEMO
 #================
 echo "Compiling CanNEMO..."
 NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
+
+if (( clean_compile == 1 )); then
+    # clean files to ensure clean compilation
+    NEMO_tmp_build_dirs="BLD WORK"
+    for tmpdir in $NEMO_tmp_build_dirs; do
+        dir2clean=${NEMO_build_dir}/${nemo_config}/${tmpdir}
+        [[ -d "$dir2clean" ]] && rm -rf $dir2clean 
+    done
+fi
 
 # navigate to build location and get compilation environment
 cd $NEMO_build_dir
