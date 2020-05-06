@@ -935,7 +935,7 @@ contains
   end subroutine ctems2
   !! @}
   ! ------------------------------------------------------------------------------------
-  !> \ingroup ctemgatherscatter_ctems2
+  !> \ingroup ctemgatherscatter_ctemg2
   !! @{
   !> Performs subsequent 'gather' operation on CTEM variables for consistency
   !! with physics variables gather operations.
