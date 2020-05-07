@@ -33,6 +33,7 @@ contains
   subroutine abandonCell (errmsg)
 
     use classStateVars, only : class_rot
+    use ctemStateVars, only : c_switch
 
     implicit none
 
@@ -40,16 +41,31 @@ contains
 
     real, pointer, dimension(:) :: DLONROW !<
     real, pointer, dimension(:) :: DLATROW !<
+    real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
+    real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
+    logical, pointer            :: projectedGrid
 
-    DLATROW => class_rot%DLATROW
-    DLONROW => class_rot%DLONROW
+    DLATROW         => class_rot%DLATROW
+    DLONROW         => class_rot%DLONROW
+    latIndexROW     => class_rot%latIndexROW
+    lonIndexROW     => class_rot%lonIndexROW
+    projectedGrid   => c_switch%projectedGrid
 
     run_model = .false.
     if (present(errmsg)) then
-      print * ,errmsg
-      print * ,'exiting cell: ',DLONROW,DLATROW
+      print*,errmsg
+      if (.not. projectedGrid) then 
+        print*,'exiting cell: ',DLONROW,DLATROW
+      else 
+        print*,'exiting index: ',lonIndexROW,latIndexROW
+      end if 
     end if
-    print * ,'died on',DLONROW,DLATROW
+    if (.not. projectedGrid) then 
+      print*,'died on',DLONROW,DLATROW
+    else 
+      print*,'died on index',lonIndexROW,latIndexROW
+    end if 
+    
     return
 
   end subroutine abandonCell

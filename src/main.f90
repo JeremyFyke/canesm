@@ -470,6 +470,8 @@ contains
     real, pointer, dimension(:) :: CSZROW  !< Cosine of solar zenith angle [ ]
     real, pointer, dimension(:) :: DLONROW !<
     real, pointer, dimension(:) :: DLATROW !<
+    real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
+    real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
     real, pointer, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
     real, pointer, dimension(:) :: FDLROW  !<
     real, pointer, dimension(:) :: FSIHROW !<
@@ -1590,6 +1592,8 @@ contains
     CSZROW => class_rot%CSZROW
     DLONROW => class_rot%DLONROW
     DLATROW => class_rot%DLATROW
+    latIndexROW  => class_rot%latIndexROW
+    lonIndexROW  => class_rot%lonIndexROW    
     FCLOROW => class_rot%FCLOROW
     FDLROW => class_rot%FDLROW
     FSIHROW => class_rot%FSIHROW
@@ -2289,10 +2293,15 @@ contains
     nmtest = nmos
     NTLD = NMOS
 
-    !> The parameter JLAT is calculated from DLATROW as the nearest integer :: value,
+    !> The parameter JLAT is calculated from DLATROW as the nearest integer value,
     DLATROW = latitude
     JLAT = NINT(DLATROW(1))
     DLONROW = longitude
+    
+    !! Store the index of the cell so that it can be used for a more informative error message 
+    !! during projected grid simulations. It is much easier to find the problematic cells this way.
+    latIndexROW = latIndex    
+    lonIndexROW = lonIndex
 
     !> The timestep counter N for the run is initialized to 0, the daily
     !! averaging counter NCOUNT is set to 1, and the total number of
