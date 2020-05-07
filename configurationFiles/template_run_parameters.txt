@@ -261,6 +261,28 @@ DELT = 1800.0,
 
   ! Maximum water retention capacity of the snow pack (weight percentage)
   WSNCAP = 0.04, 
+
+! calcLandSurfParams parameters:
+
+  ! NOTE: If IWF > 0 in joboptions file, indicating that lateral flow of soil
+  ! water is being modelled, externally derived user-specified values of the
+  ! ponding limit for the four subareas are assigned and the parameters below 
+  ! will be ignored!
+  
+  ! Bare soil ponding limit for rock surface or glacier (m)
+  nonSoilPondLim = 0.001
+
+  ! Bare soil ponding limit for soils (m)  
+  bareSoilPondLim = 0.002
+  
+  ! Buried grass under snow ponding limit (m)  
+  buriedGrassPondLim = 0.003 
+  
+  ! Treed area ponding limit (m)  
+  treePondLim = 0.001 
+  
+  ! Grass area ponding  limit (m)  
+  grassPondLim = 0.003
   
 ! Four-band albedo parameters:
 
