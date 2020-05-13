@@ -215,7 +215,7 @@ if (( compile_CanNEMO == 1 )) ; then
     nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
-    (( clean_compile == 1 ))      && nemo_opts+=( "-f" )
+    (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
 
     # compile and save nemo executable
     # Note: we may prefer to save the executable in the same way as the other executables
