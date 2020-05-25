@@ -93,6 +93,14 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
     accepted and merged into `develop_canesm`.
     <br><br>
 
+## (Proposed) Working with user "Forks"
+As an effort to keep our main repository clean and reduce the chance of users incorrectly affecting others' branches, 
+we are planning on moving to a Forked workflow model. The forking workflow model is quite common in large collaborative
+projects and there are many [resources](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow)
+available online. However, in addition to these, we have also created a document 
+[here](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/forking-workflow) to help our users through the transition
+to this workflow in the CanESM framework. Note that this is not the _official_ development model at the moment, but
+we will be making the transition in the near future. 
 
 ## Deleting old branches
 
