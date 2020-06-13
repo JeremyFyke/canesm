@@ -28,7 +28,7 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
 !                make sure that conservation of mass is achieved
 !                within a specified tolerance.
 !
-use ctem_params, only : ilg, ntolerance, icc, deltat, iccp1, pftlist, pi, fertstd, fertend
+use classicParams, only : ilg, ntolerance, icc, deltat, iccp1, ctempfts, pi, fertstd, fertend
 !
 implicit none
 !
@@ -223,7 +223,7 @@ do 100 j = 1, iccp1
           write(*,*)''
           write(*,*)'imbalance in Ammonium pool at (i)=',i,'pft=',j
           write(*,*)''
-          call xit('balnit',-100)
+          call errorHandler('balnit', - 1)
         endif
         pnh4_mass(i,j) = nh4_mass(i,j)
 
@@ -262,7 +262,7 @@ do 120 j = 1, iccp1
           write(*,*)''
           write(*,*)'imbalance in Nitrate pool at (i)=',i,'pft=',j  !Note: j=10 is bareground
           write(*,*)''
-          call xit('balnit',-200)
+          call errorHandler('balnit', - 2)
        endif
        pno3_mass(i,j) = no3_mass(i,j)
 
@@ -273,7 +273,7 @@ do 120 j = 1, iccp1
 !!---------- ngleafmass pool
 
 do 140 j = 1, icc
-   pftkind = pftlist(j)
+   pftkind = ctempfts(j)
    do 150 i = il1, il2
         diff1 = 0.0
         diff2 = 0.0
@@ -349,7 +349,7 @@ do 140 j = 1, icc
             write(*,*)''
             write(*,*)'imbalance in ngleafmas_ns pool at (i)=',i,'pft=',j
             write(*,*)''
-            call xit('balnit',-300)
+            call errorHandler('balnit', - 3)
         elseif (abs(diff2) .gt. ntolerance) then
             write(*,*)''
             write(*,*)'ngleafmas_s (',i,',',j,')     = ',ngleafmas_s(i,j)
@@ -361,7 +361,7 @@ do 140 j = 1, icc
             write(*,*)''
             write(*,*)'imbalance in ngleafmas_s pool at (i)=',i,'pft=',j
             write(*,*)''
-            call xit('balnit',-301)
+            call errorHandler('balnit', - 4)
         elseif (abs(diff3) .gt. ntolerance) then
             write(*,*)''
             write(*,*)'ngleafmas   (',i,',',j,')     = ',ngleafmas(i,j)
@@ -373,7 +373,7 @@ do 140 j = 1, icc
             write(*,*)''
             write(*,*)'imbalance in ngleafmas pool at (i)=',i,'pft=',j
             write(*,*)''
-            call xit('balnit',-300)
+            call errorHandler('balnit', - 5)
         endif
         pngleafmas_ns(i,j)= ngleafmas_ns(i,j)
         pngleafmas_s(i,j) = ngleafmas_s(i,j)
@@ -384,7 +384,7 @@ do 140 j = 1, icc
 !!---------- nbleafmass pool
 
 do 160 j = 1, icc
-   pftkind = pftlist(j)
+   pftkind = ctempfts(j)
    do 170 i = il1, il2
         diff1 = 0.0
         if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ') then
@@ -402,7 +402,7 @@ do 160 j = 1, icc
            write(*,*)''
            write(*,*)'imbalance in nbleafmas pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-400)
+           call errorHandler('balnit', - 6)
         endif
         pnbleafmas(i,j) = nbleafmas(i,j)
 
@@ -468,7 +468,7 @@ do 180 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nstemmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-500)
+             call errorHandler('balnit', - 7)
           elseif (diff2 .gt. ntolerance) then
              write(*,*)''
              write(*,*)'nstemmass_s (',i,',',j,')= ',nstemmass_s(i,j)
@@ -478,7 +478,7 @@ do 180 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nstemmass_s pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-501)
+             call errorHandler('balnit', - 8)
           elseif (diff3 .gt. ntolerance) then
              write(*,*)''
              write(*,*)'nstemmass     (',i,',',j,')= ',nstemmass(i,j)
@@ -489,7 +489,7 @@ do 180 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nstemmass pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-502)
+             call errorHandler('balnit', - 9)
           endif
           pnstemmass_ns(i,j)= nstemmass_ns(i,j)
           pnstemmass_s(i,j) = nstemmass_s(i,j)
@@ -556,7 +556,7 @@ do 200 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nrootmass_ns pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-600)
+             call errorHandler('balnit', - 10)
           elseif (diff2.gt.ntolerance) then
              write(*,*)''
              write(*,*)'nrootmass_s (',i,',',j,')= ',nrootmass_s(i,j)
@@ -566,7 +566,7 @@ do 200 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nrootmass_s pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-601)
+             call errorHandler('balnit', - 11)
           elseif (diff3.gt.ntolerance) then
              write(*,*)''
              write(*,*)'nrootmass     (',i,',',j,')= ',nrootmass(i,j)
@@ -577,7 +577,7 @@ do 200 j = 1, icc
              write(*,*)''
              write(*,*)'imbalance in nrootmass pool at (i)=',i,'pft=',j
              write(*,*)''
-             call xit('balnit',-602)
+             call errorHandler('balnit', - 12)
           endif
           pnrootmass_ns(i,j)= nrootmass_ns(i,j)
           pnrootmass_s(i,j) = nrootmass_s(i,j)
@@ -617,7 +617,7 @@ do 220 j = 1, iccp1
            write(*,*)''
            write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-700)
+           call errorHandler('balnit', - 13)
         endif
         pnlitrmass(i,j) = nlitrmass(i,j)
 
@@ -645,7 +645,7 @@ do 240 j = 1, iccp1
            write(*,*)''
            write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
            write(*,*)''
-           call xit('balnit',-800)
+           call errorHandler('balnit', - 14)
         endif
         psoilnmas(i,j) = soilnmas(i,j)
 
@@ -689,7 +689,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged ammonium pool at (i)=',i
            write(*,*)''
-           call xit('balnit',-900)
+           call errorHandler('balnit', - 15)
         endif
 !        pnh4_mass_g(i) = nh4_mass_g(i)
 
@@ -717,7 +717,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged nitrate pool at (i)=',i
            write(*,*)''
-           call xit('balnit',-1000)
+           call errorHandler('balnit', - 16)
         endif
 !        pno3_mass_g(i) = no3_mass_g(i)
 
@@ -747,7 +747,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged gleafmas at (i)=',i
            write(*,*)''
-           call xit('balnit',-1100)
+           call errorHandler('balnit', - 17)
         endif
         !pngleafmas_g(i) = ngleafmas_g(i)
 
@@ -767,7 +767,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged stemmass at (i)=',i
            write(*,*)''
-           call xit('balnit',-1200)
+           call errorHandler('balnit', - 18)
         endif
 !        pnstemmass_g(i) = nstemmass_g(i)
 
@@ -786,7 +786,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged nrootmass at (i)=',i
            write(*,*)''
-           call xit('balnit',-1300)
+           call errorHandler('balnit', - 19)
         endif
 !        pnrootmass_g(i) = nrootmass_g(i)
 
@@ -811,7 +811,7 @@ do 260 i = il1, il2
            write(*,*)''
            write(*,*)'imbalance in grid averaged nlitrmass at (i)=',i
            write(*,*)''
-           call xit('balnit',-1400)
+           call errorHandler('balnit', - 20)
          endif
 !        pnlitrmass_g(i) = nlitrmass_g(i)
 
@@ -834,7 +834,7 @@ do 260 i = il1, il2
           write(*,*)''
           write(*,*)'imbalance in grid averaged soilnmas at (i)=',i
           write(*,*)''
-          call xit('balnit',-1500)
+          call errorHandler('balnit', - 21)
         endif
 !        psoilnmas_g(i) = soilnmas_g(i)
 
