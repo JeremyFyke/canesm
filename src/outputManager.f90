@@ -374,16 +374,12 @@ contains
     character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
     logical, pointer :: leap           !< set to true if all/some leap years in the .MET file have data for 366 days
     !< also accounts for leap years in .MET when cycling over meteorology (metLoop > 1)
-    integer, pointer :: jhhsty        !< simulation year (iyear) to start writing the half-hourly output
-    integer, pointer :: jdsty         !< simulation year (iyear) to start writing the daily output
-    integer, pointer :: jmosty        !< Year to start writing out the monthly output files. If you want to write monthly outputs right
-
+    integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
+    
     ! Point pointers
     projectedGrid => c_switch%projectedGrid
     leap => c_switch%leap
-    jhhsty  => c_switch%jhhsty
-    jdsty   => c_switch%jdsty
-    jmosty  => c_switch%jmosty
+    readMetStartYear  => c_switch%readMetStartYear
     Comment => c_switch%Comment
 
     ncid = netcdfVars(variableCount)%ncid
@@ -475,11 +471,11 @@ contains
       case ("annually")      
         write (timestart,format_string) "days since ",refyr-1,"-12-31 00:00"
       case ("monthly")      
-        write (timestart,format_string) "days since ",jmosty-1,"-12-31 00:00"
+        write (timestart,format_string) "days since ",readMetStartYear-1,"-12-31 00:00"
       case ("daily")      
-        write (timestart,format_string) "days since ",jdsty-1,"-12-31 00:00"
+        write (timestart,format_string) "days since ",readMetStartYear-1,"-12-31 00:00"
       case ("halfhourly") 
-        write (timestart,format_string) "days since ",jhhsty-1,"-12-31 00:00"
+        write (timestart,format_string) "days since ",readMetStartYear-1,"-12-31 00:00"
       case default
         print * ,'Unknown time frequency for output file ',fileName
         call errorHandler('createNetCDF', - 1)
@@ -666,20 +662,35 @@ contains
 
     case ("monthly")
       ! Monthly may start writing later (after jmosty) so make sure to account for that.
-      ! Also if leap years are on, it changes the timestamps
+      ! Also if leap years are on, it changes the timestamps. Note you can only use jmosty 
+      ! if metLoop is 1!
       totyrs = (readMetEndYear - readMetStartYear + 1) * metLoop
       styr = readMetStartYear
-
-      if (readMetStartYear < jmosty .and. jmosty <= readMetStartYear + totyrs - 1) then
+      runningDays = 0.
+      
+      if (readMetStartYear < jmosty .and. jmosty <= readMetStartYear + totyrs - 1 .and. metLoop == 1) then
         totyrs = readMetStartYear + totyrs - jmosty
         styr = jmosty
+
+        ! Find the number of running days since the run start but prior to outputting 
+        ! the model results.
+        do i = readMetStartYear, jmosty - 1
+          if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
+            runningDays = runningDays + lastDOY
+        end do     
+       
       else if (jmosty > readMetStartYear + totyrs - 1) then
-        print * ,'determineTime says: Warning - jmosty is set to a year beyond the end of the run'
-        print * ,'monthly files will still be made but will include all years'
+        print*,'determineTime says: Warning - jmosty is set to a year beyond the end of the run'
+        print*,'monthly files will still be made but will include all years'        
+      else if (jmosty /= readMetStartYear .and. metLoop /= 1) then 
+        print*,'determineTime says: Warning - when metLoop > 1, then jmosty must be the same as'
+        print*,'readMetStartYear, i.e. you must write out all months in the run. Run continuing'
+        print*,'with all months being written out.'
       end if
-      runningDays = 0.
+      
       totsteps = totyrs * 12
       allocate(timeVect(totsteps))
+            
       n = 1
       do i = 1, totyrs
         ! Find out if this year is a leap year. It adjusts the monthend array.
@@ -689,7 +700,7 @@ contains
           timeVect(j) = runningDays + real(monthend(m + 1))
         end do
         runningDays = runningDays + real(lastDOY)
-        
+
         ! if we are looping the met, then make this only over the years you have.
         if (metLoop > 1 .and. n == (readMetEndYear - readMetStartYear + 1 )) then 
           n = 1
@@ -710,6 +721,10 @@ contains
         stop
       end if
 
+      if (jdsty /= readMetStartYear .and. metLoop /= 1) then 
+        print*,'** addTime says: You cannot output daily files with metLoop > 1 and jdsty /= readMetStartYear'
+        stop 
+      end if 
       ! Take the possible number of years then trim based on jdsty and jdendy
       styr = readMetStartYear
 
@@ -731,6 +746,16 @@ contains
       cnt = 0
       ! Create the time vector to write to the file
       runningDays = 0
+      
+      ! Find the number of running days since the run start but prior to outputting 
+      ! the model results.
+      if (jdsty > readMetStartYear) then 
+        do i = readMetStartYear, jdsty - 1
+          if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
+            runningDays = runningDays + lastDOY
+        end do   
+      end if 
+      
       do i = jdsty + 1, totyrs2 + jdsty
         if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)
         st = max(1, jdstd)
@@ -762,6 +787,11 @@ contains
         stop
       end if
 
+      if (jhhsty /= readMetStartYear .and. metLoop /= 1) then 
+        print*,'** addTime says: You cannot output halfhourly files with metLoop > 1 and jhhsty /= readMetStartYear'
+        stop 
+      end if 
+      
       ! Take the possible number of years then trim based on jdsty and jdendy
       styr = readMetStartYear
 
@@ -783,6 +813,16 @@ contains
       cnt = 0
       numsteps = int(86400./DELT)
       runningDays = 0
+      
+      ! Find the number of running days since the run start but prior to outputting 
+      ! the model results.
+      if (jhhsty > readMetStartYear) then 
+        do i = readMetStartYear, jdsty - 1
+          if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
+            runningDays = runningDays + lastDOY
+        end do   
+      end if 
+
       do i = jhhsty + 1, totyrs2 + jhhsty
         if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)
         st = max(1, jhhstd) 

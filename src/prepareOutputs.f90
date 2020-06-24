@@ -1551,7 +1551,7 @@ contains
 
         ! Prepare the timestamp for this month (need in size 1 array)
         timeStamp = consecDays 
-
+        
         call writeOutput1D(lonLocalIndex,latLocalIndex,'sisnthick_mo'   ,timeStamp,'sisnthick', [ZSNACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fsinacc_mo' ,timeStamp,'rsds', [FSINACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fsstar_mo' ,timeStamp,'rss', [FSSTAR_MO])
@@ -3381,7 +3381,7 @@ contains
       end if ! mmday (mid-month instantaneous value)
 
       if (iday == monthend(nt + 1)) then
-
+        
         !> Do the end of month variables
         ndmonth = (monthend(nt + 1) - monthend(nt)) * nday
 
@@ -3493,7 +3493,7 @@ contains
 
         ! Transfer the timestamp (need in size 1 array)
         timeStamp(1) = consecDays
-
+      
         call writeOutput1D(lonLocalIndex,latLocalIndex,'laimaxg_mo_g' ,timeStamp,'lai', [laimaxg_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_g',timeStamp,'cVeg',[vgbiomas_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_mo_g'     ,timeStamp,'npp',[npp_mo_g(i)])
