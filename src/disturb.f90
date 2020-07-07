@@ -306,9 +306,17 @@ contains
           !> were left, its unlikely these roots could catch fire.
           !> Here we ignore the LUC litrmass on iccp2 and the litter on the bare ground
           !> (iccp1). We only consider the litrmass on layer 1 as the rest are buried.
+          
+          ! FLAG COMBAK: perlayC. Here we would ideally use the top layer litter mass only
+          ! since that is the only one that is at the surface. However that requires retuning
+          ! the sensitivity to biomass since that would decrease the amount available to be 
+          ! burnt. So until we have the per layer soil C scheme parameters finalized we want to 
+          ! keep the model performance the same (while tracking per layer C) so leave as all 
+          ! litter able to be considered here. JM Jul 7 2020.
           biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
-                       + litrmass(i,j,1)
-
+                      ! + litrmass(i,j,1) 
+                        + sum(litrmass(i,j,:)) ! temp change.         
+          
           !> Find average biomass over the vegetated fraction
           avgbmass(i) = avgbmass(i) + biomass(i,j) * fcancmx(i,j)
 
@@ -602,8 +610,15 @@ contains
           rtcaemls(i,j) = frco2rt(n)  * rootmass(i,j) * fractionPFTburned
 
           ! The burned litter comes from the first layer
-          ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
-
+          ! FLAG COMBAK perlayC, here again we temporarily want to mimic the bulk C pools behaviour
+          ! so take the burnt litter from all soil depths 
+          !ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
+          ltrcemls(i,j) = 0.
+          do k = 1, ignd 
+            ltrcemls(i,j) = ltrcemls(i,j)  + frltrbrn(n) * litrmass(i,j,k) * fractionPFTburned
+          end do 
+          ! end FLAG 
+          
           !> Update the pools:
           gleafmas(i,j) = gleafmas(i,j) - glfltrdt(i,j) - glcaemls(i,j)
           bleafmas(i,j) = bleafmas(i,j) - blfltrdt(i,j) - blcaemls(i,j)
@@ -618,7 +633,7 @@ contains
           do k = 2,ignd
             litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
           end do
-          ! tmpzzz=0.
+          
           if (useTracer > 0) then
 
             ! The burned litter comes out of the first litter layer. Update it first here
