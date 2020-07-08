@@ -27,17 +27,17 @@ cppdef_sizes_file=$(pwd)/cppdef_sizes.h
 #==============
 # Parse CL Args
 #==============
-compile_CanDIAG=0
-compile_CanAM=0
-compile_CanCPL=0
-compile_CanNEMO=0
+compile_diags=0
+compile_atmos=0
+compile_cpl=0
+compile_nemo=0
 clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
-        -d) compile_CanDIAG=1 ;;
-        -a) compile_CanAM=1 ;;
-        -c) compile_CanCPL=1 ;;
-        -n) compile_CanNEMO=1 ;;
+        -d) compile_diags=1 ;;
+        -a) compile_atmos=1 ;;
+        -c) compile_cpl=1 ;;
+        -n) compile_nemo=1 ;;
         -f) clean_compile=1 ;;
          *) MODEL_JOB=$1 ;;
     esac
@@ -52,16 +52,16 @@ if [[ -z "$MODEL_JOB" ]] || [[ ! -s "$MODEL_JOB" ]]; then
 fi
 
 # set all compile flags to 1 if they are all 0.
-if (( compile_CanDIAG == 0 )) && (( compile_CanAM == 0 )) && (( compile_CanCPL == 0 )) && (( compile_CanNEMO == 0 )); then
-    compile_CanDIAG=1
-    compile_CanAM=1
-    compile_CanCPL=1
-    compile_CanNEMO=1
+if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
+    compile_diags=1
+    compile_atmos=1
+    compile_cpl=1
+    compile_nemo=1
 fi
-echo compile_CanDIAG=$compile_CanDIAG
-echo compile_CanAM=$compile_CanAM
-echo compile_CanCPL=$compile_CanCPL
-echo compile_CanNEMO=$compile_CanNEMO
+echo compile_diags=$compile_diags
+echo compile_atmos=$compile_atmos
+echo compile_cpl=$compile_cpl
+echo compile_nemo=$compile_nemo
 echo MODEL_JOB=$MODEL_JOB
 
 #=======================
@@ -116,7 +116,7 @@ fi
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
-if (( compile_CanDIAG == 1 )) ; then
+if (( compile_diags == 1 )) ; then
     # "clean" compile is not currently supported with diag programs, warn user
     if (( clean_compile == 1 )); then 
         printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
@@ -131,7 +131,7 @@ fi
 #---------------
 # Compile CanAM 
 #---------------
-if (( compile_CanAM == 1 )) ; then
+if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
     AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
@@ -169,7 +169,7 @@ fi
 #----------------
 # Compile CanCPL
 #----------------
-if (( compile_CanCPL == 1 )) ; then
+if (( compile_cpl == 1 )) ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
     CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
@@ -207,7 +207,7 @@ fi
 #-----------------
 # Compile CanNEMO
 #-----------------
-if (( compile_CanNEMO == 1 )) ; then
+if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
@@ -231,7 +231,7 @@ echo "Compiling ALL - DONE!"
 #================================================
 
 # derive date string to be used in the saving of the executable
-if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
+if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) ; then
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
     start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
@@ -248,13 +248,13 @@ if (( compile_CanAM == 1 )) || (( compile_CanCPL == 1 )) ; then
 fi
 
 # create symlinks to build directories and save required executables
-if (( compile_CanAM == 1 )) ; then
+if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
     cd build_agcm
     save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
     cd $WRK_DIR
 fi
-if (( compile_CanCPL == 1 )) ; then
+if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     cd build_coupler
     save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
