@@ -401,7 +401,9 @@ contains
         !> duff fraction for each PFT, Vivek
         !> We only consider the first layer litter
         if (biomass(i,j) > 0. .and. fsnow(i) == 0.) then
-          duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
+          !FLAG COMBAK perLayC: Consider all layers of litrmass for now.
+          !duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
+          duff_frac_veg(i,j) = (bleafmas(i,j) + sum(litrmass(i,j,:))) / biomass(i,j)
         end if
 
         !> \f$drgtstrs(i,j)\f$ is \f$\phi_{root}\f$ in Melton and Arora GMDD (2015) paper
@@ -613,10 +615,8 @@ contains
           ! FLAG COMBAK perlayC, here again we temporarily want to mimic the bulk C pools behaviour
           ! so take the burnt litter from all soil depths 
           !ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
-          ltrcemls(i,j) = 0.
-          do k = 1, ignd 
-            ltrcemls(i,j) = ltrcemls(i,j)  + frltrbrn(n) * litrmass(i,j,k) * fractionPFTburned
-          end do 
+          ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
+          
           ! end FLAG 
           
           !> Update the pools:
@@ -627,12 +627,21 @@ contains
 
           ! The burned litter is placed on the top litter layer except for the root litter which
           ! goes into litter layers according to the root distribution.
+          !FLAG COMBAK perLayC need to remove the litter burned in proportion to the rootmass 
+          ! proportion per layer. This is temporary until we use the per layer detrital pools
+          ! fully.      
+          
+          ! litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+          !                 + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
           litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                          + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
+                          + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * rmatctem(i,j,1)
           
           do k = 2,ignd
-            litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+            litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
           end do
+          
+          ! end FLAG
           
           if (useTracer > 0) then
 
