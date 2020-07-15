@@ -28,8 +28,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              ctem_on, SLAI, FCANCMX, L2MAX, &
                              NOL2PFTS, CFLUXV, ANVEG, RMLVEG, &
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
-                             anmoss, rmlmoss, iday, pdd, GLEAFMAS, NGLEAFMAS, &
-                             Ncycle_on, VCMAX0)
+                             anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
+                             NGLEAFMAS, Ncycle_on, VCMAX0)
   !
   !     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -358,10 +358,11 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
           TZEROT, YEVAP, RAGCO, EZERO, WTRANSP, WTEST
   !
   !     * NITROGEN CYCLE RELATED VARIABLES
-  real, intent(in) :: NGLEAFMAS(ILG,ICTEM)  !< GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
-  real, intent(in) :: GLEAFMAS(ILG,ICTEM)   !< GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
-  real, intent(in) :: VCMAX0(ILG,ICTEM)     !< max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
-  logical, intent(in) :: Ncycle_on          !< True if simulation includes Nitrogen Cycle processes
+  real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+  real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
+  real, intent(in) :: VCMAX0(ILG,ICTEM)         !< max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
+  logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
 
   !-----------------------------------------------------------------------
   !     * INITIALIZATION AND PRE-ITERATION SEQUENCE.
@@ -549,8 +550,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                                ISAND, TA, RMATCTEM, COSZS, XDIFFUS, ILG, & ! In
                                IL1, IL2, IG, ICTEM, ISNOW, SLAI, & ! In
                                THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & ! In
-                               GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, & ! In
-                               CO2I1, CO2I2, & ! In/Out
+                               REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & ! In
+                               VCMAX0, CO2I1, CO2I2, & ! In/Out
                                RCPHTSYN, ANVEG, RMLVEG, DAYL, DAYL_MAX) ! Out
     !
     !       * KEEP CLASS RC FOR BONEDRY POINTS (DIANA'S FLAG OF 1.E20) SUCH

@@ -409,7 +409,8 @@ contains
                      nmineralveg_litrrow, nmineral_humusrow, &
                      nmineralveg_humusrow, nimmobil_nh4row, &
                      nimmobilveg_nh4row, nimmobil_no3row, &
-                     nimmobilveg_no3row, fNnetlandrow, fNnetlandvegrow, &
+                     nimmobilveg_no3row, fNnetlandrow, &
+                     fNnetlandvegrow, redcoeff_vcmaxrow, &
                      ilmos, jlmos, iwmos, jwmos, &
                      nml, fcancmxgat, rmatcgat, zolncgat, paicgat, &
                      ailcgat, ailcggat, cmasvegcgat, slaicgat, &
@@ -503,7 +504,7 @@ contains
                      nmineral_humusgat, nmineralveg_humusgat, &
                      nimmobil_nh4gat, nimmobilveg_nh4gat, &
                      nimmobil_no3gat, nimmobilveg_no3gat, &
-                     fNnetlandgat, fNnetlandveggat)
+                     fNnetlandgat, fNnetlandveggat, redcoeff_vcmaxgat)
 
     !     May 06 2020    Bring in the N cycle variables.
     !     A. Asaadi
@@ -827,7 +828,7 @@ contains
                         appl_fertgat(ilg,iccp1), ndep_nh4gat(ilg,iccp1), &
                         ndep_no3gat(ilg,iccp1), ngleafmasgat(ilg,icc), &
                         ngleafmasgat_ns(ilg,icc), ngleafmasgat_s(ilg,icc), &
-                        nbleafmasgat(ilg,icc), &
+                        nbleafmasgat(ilg,icc), redcoeff_vcmaxgat(ilg,icc), &
                         nstemmassgat(ilg,icc), nstemmassgat_ns(ilg,icc), &
                         nstemmassgat_s(ilg,icc), nrootmassgat(ilg,icc), &
                         nrootmassgat_ns(ilg,icc), nrootmassgat_s(ilg,icc), &
@@ -922,7 +923,8 @@ contains
                          nmineral_humusrow(nlat,nmos), nmineralveg_humusrow(nlat,nmos,iccp1), &
                          nimmobil_nh4row(nlat,nmos), nimmobilveg_nh4row(nlat,nmos,iccp1), &
                          nimmobil_no3row(nlat,nmos), nimmobilveg_no3row(nlat,nmos,iccp1), &
-                         fNnetlandrow(nlat,nmos), fNnetlandvegrow(nlat,nmos,iccp1)
+                         fNnetlandrow(nlat,nmos), fNnetlandvegrow(nlat,nmos,iccp1), &
+                         redcoeff_vcmaxrow(nlat,nmos,icc)
     !----------------------------------------------------------------------
     do k = 1,nml ! loop 100
       sdeprow(ilmos(k),jlmos(k))        = sdepgat(k)
@@ -1145,6 +1147,7 @@ contains
         nlitrveg_srow(ilmos(k),jlmos(k),l)   = nlitrveg_sgat(k,l)
         nlitrveg_rrow(ilmos(k),jlmos(k),l)   = nlitrveg_rgat(k,l)
         gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l) = gl2bl_grass_nfluxgat(k,l)
+        redcoeff_vcmaxrow(ilmos(k),jlmos(k),l) = redcoeff_vcmaxgat(k,l)
         !         fire variables
         emit_co2row(ilmos(k),jlmos(k),l)    = emit_co2gat(k,l)
         emit_corow(ilmos(k),jlmos(k),l)     = emit_cogat(k,l)
@@ -1393,7 +1396,8 @@ contains
                      nhumtrsgat, nhumtrsveggat, nmineral_litrgat, &
                      nmineralveg_litrgat, nmineral_humusgat, &
                      nmineralveg_humusgat, nimmobil_nh4gat, nimmobilveg_nh4gat, &
-                     nimmobil_no3gat, nimmobilveg_no3gat, fNnetlandgat, fNnetlandveggat, &
+                     nimmobil_no3gat, nimmobilveg_no3gat, fNnetlandgat, &
+                     fNnetlandveggat, redcoeff_vcmaxgat, &
                      ilmos, jlmos, iwmos, jwmos, &
                      nml, fcancmxrow, ailcgsrow, fcancsrow, fcancrow, &
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
@@ -1474,7 +1478,7 @@ contains
                      nmineral_humusrow, nmineralveg_humusrow, &
                      nimmobil_nh4row, nimmobilveg_nh4row, &
                      nimmobil_no3row, nimmobilveg_no3row, &
-                     fNnetlandrow, fNnetlandvegrow)
+                     fNnetlandrow, fNnetlandvegrow, redcoeff_vcmaxrow)
 
 
     !     May 06 2020    Bring in the N cycle variables.
@@ -1797,7 +1801,8 @@ contains
                          nmineral_humusgat(ilg), nmineralveg_humusgat(ilg,iccp1), &
                          nimmobil_nh4gat(ilg), nimmobilveg_nh4gat(ilg,iccp1), &
                          nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1), &
-                         fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1)
+                         fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1), &
+                         redcoeff_vcmaxgat(ilg,icc)
                          
 
      real, intent(in) :: bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), &
@@ -1852,7 +1857,7 @@ contains
                          nmineralveg_humusrow(nlat,nmos,iccp1), nimmobil_nh4row(nlat,nmos), &
                          nimmobilveg_nh4row(nlat,nmos,iccp1), nimmobil_no3row(nlat,nmos), &
                          nimmobilveg_no3row(nlat,nmos,iccp1), fNnetlandrow(nlat,nmos), &
-                         fNnetlandvegrow(nlat,nmos,iccp1)
+                         fNnetlandvegrow(nlat,nmos,iccp1), redcoeff_vcmaxrow(nlat,nmos,icc)
 
 
     !----------------------------------------------------------------------
@@ -2075,7 +2080,8 @@ contains
         nlitrveg_sgat(k,l)   = nlitrveg_srow(ilmos(k),jlmos(k),l)
         nlitrveg_rgat(k,l)   = nlitrveg_rrow(ilmos(k),jlmos(k),l)
         gl2bl_grass_nfluxgat(k,l) = gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)
-
+        redcoeff_vcmaxgat(k,l) = redcoeff_vcmaxrow(ilmos(k),jlmos(k),l)
+        
         !         fire emission variables
         emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)
         emit_cogat(k,l)   = emit_corow(ilmos(k),jlmos(k),l)

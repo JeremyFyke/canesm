@@ -2052,7 +2052,7 @@ contains
         ! We read in only the suggested year
         i = 1 ! offline nlat is always 1 so just set
         nfertilrow(:,i) = ncGet1DVar(ferid, trim(ferVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
-
+        
       end if
 
     case ('DEP') ! Nitrogen Deposition

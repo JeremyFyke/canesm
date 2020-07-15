@@ -43,7 +43,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
   !
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO energBalNoVegSolve CALLS.
@@ -529,10 +529,11 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          rmlcmoss(ilg), rmlgmoss(ilg)
   !
   !    Nitrogen cycle related variables
-  real, intent(in) :: NGLEAFMAS(ILG,ICTEM)  !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
-  real, intent(in) :: GLEAFMAS(ILG,ICTEM)   !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
-  real, intent(in) :: VCMAX0(ILG,ICTEM)     !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
-  logical, intent(in) :: Ncycle_on          !< True if simulation includes Nitrogen Cycle processes
+  real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
+  real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
+  real, intent(in) :: VCMAX0(ILG,ICTEM)         !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
+  logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -897,8 +898,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           ctem_on, SLAI, FCANCMX, L2MAX, &
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
-                          ancsmoss, rmlcsmoss, iday, pdd, GLEAFMAS, NGLEAFMAS, &
-                          Ncycle_on, VCMAX0)
+                          ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1249,8 +1250,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           ctem_on, SLAI, FCANCMX, L2MAX, &
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
-                          ancmoss, rmlcmoss, iday, pdd, GLEAFMAS, NGLEAFMAS, &
-                          Ncycle_on, VCMAX0)
+                          ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST

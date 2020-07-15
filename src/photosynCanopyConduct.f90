@@ -6,7 +6,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                   TA, RMAT, COSZS, XDIFFUS, ILG, & !In
                                   IL1, IL2, IG, ICC, ISNOW, SLAI, & !In
                                   THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & !In
-                                  GLEAFMAS, NGLEAFMAS, Ncycle_on, & !In
+                                  REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & !In
                                   VCMAX0, & !In/Out
                                   CO2I1, CO2I2, & ! In/Out
                                   RC, AN_VEG, RML_VEG, DAYL, DAYL_MAX) ! Out
@@ -168,11 +168,12 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
   real :: TEMP_PHI1, TEMP_PHI2, EA, EASAT, T_TEMP(ILG)
   !
   ! ----- Vars related to the nitrogen cycle 
-  logical, intent(in) :: Ncycle_on        !< True if simulation includes Nitrogen Cycle processes
-  real, intent(in) :: NGLEAFMAS(ILG,ICC)  !< GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
-  real, intent(in) :: GLEAFMAS(ILG,ICC)   !< GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
-  real, intent(inout) :: VCMAX0(ILG,ICC)  !< Max. N-dependent photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
-  real :: NGLEAFMAS0(ILG,ICC)             !< GREEN LEAF NITROGEN MASS AT THE TOP OF THE CANOPY FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+  logical, intent(in) :: Ncycle_on            !< True if simulation includes Nitrogen Cycle processes
+  real, intent(in) :: REDCOEFF_VCMAX(ILG,ICC) !< Reduction coefficient of the VCMAX0
+  real, intent(in) :: NGLEAFMAS(ILG,ICC)      !< GREEN LEAF NITROGEN MASS FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
+  real, intent(in) :: GLEAFMAS(ILG,ICC)       !< GREEN LEAF CARBON MASS FOR INDIVIDUAL PFTS (\f$kg C/m^2\f$)
+  real, intent(inout) :: VCMAX0(ILG,ICC)      !< Max. N-dependent photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real :: NGLEAFMAS0(ILG,ICC)                 !< GREEN LEAF NITROGEN MASS AT THE TOP OF THE CANOPY FOR INDIVIDUAL PFTS (\f$g N/m^2\f$)
   !
   !     -----------------------------------------------------------------
   !     DECIDE HERE IF WE WANT TO USE SINGLE LEAF OR TWO-LEAF MODEL
@@ -589,7 +590,8 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                              BETA_VCMAX(SORT(M))
                VCMAX0(I,M) = MAX(VCMAX0(I,M),0.5 * VMAX(SORT(M)))
                VCMAX0(I,M) = MIN(VCMAX0(I,M),2.0 * VMAX(SORT(M)))
- 
+               if (REDCOEFF_VCMAX(I,M) /= 0.0) VCMAX0(I,M) = VCMAX0(I,M) * REDCOEFF_VCMAX(I,M)
+
             else
  
                VCMAX0(I,M) = VMAX(SORT(M))

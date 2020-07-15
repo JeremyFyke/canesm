@@ -378,15 +378,16 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: nimmobilveg_no3        !< N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nvgbiomas_veg          !< N vegetation biomass for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: fNnetlandveg           !< net terrestrial N flux (\f$g N/m^2 day\f$)
-
+    real, allocatable, dimension(:,:,:) :: redcoeff_vcmax         !< Reduction coeff. passed to the Photosynthesis subroutine
+    
     ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !< grid averaged green leaf area index
     real, allocatable, dimension(:,:) :: co2conc               !< ATMOS. CO2 CONC. IN PPM
     real, allocatable, dimension(:,:) :: ch4conc               !<
     real, allocatable, dimension(:,:) :: canres                !<
     real, allocatable, dimension(:,:) :: vgbiomas              !< grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:,:) :: vgbiomas_ns           !<non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:,:) :: vgbiomas_s            !<structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+    real, allocatable, dimension(:,:) :: vgbiomas_ns           !< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
+    real, allocatable, dimension(:,:) :: vgbiomas_s            !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: gavgltms              !< grid averaged litter mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: gavgscms              !< grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: burnfrac              !< areal :: fraction burned due to fire for every grid cell (%)
@@ -400,7 +401,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: rml                   !< leaf maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: rms                   !< stem maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: rmr                   !< root maintenance respiration (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
-    real, allocatable, dimension(:,:) :: ch4WetSpec               !< methane flux from wetlands calculated using hetrores in umol ch4/m2.s
+    real, allocatable, dimension(:,:) :: ch4WetSpec            !< methane flux from wetlands calculated using hetrores in umol ch4/m2.s
     real, allocatable, dimension(:,:) :: wetfdyn               !< dynamic wetland fraction
     real, allocatable, dimension(:,:) :: wetfrac_pres          !< Prescribed wetland fraction read in from OBSWETFFile
     real, allocatable, dimension(:,:) :: ch4WetDyn                !< methane flux from wetlands calculated using hetrores and wetfdyn, in umol ch4/m2.s
@@ -850,7 +851,8 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: nimmobilveg_nh4       !< N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nimmobilveg_no3       !< N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: fNnetlandveg          !< net terrestrial N flux (\f$g N/m^2 day\f$)
-
+    real, allocatable, dimension(:,:) :: redcoeff_vcmax        !< Reduction coeff. passed to the Photosynthesis subroutine
+    
     integer, allocatable, dimension(:) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !< Depth of peat column (m)
     real, allocatable, dimension(:) :: anmoss     !< net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -2115,7 +2117,8 @@ contains
              vrot%c2nveg_s(nlat,nmos,icc), &
              vrot%c2nveg_r(nlat,nmos,icc), &
              vrot%c2nveg_wp(nlat,nmos,icc), &
-
+             vrot%redcoeff_vcmax(nlat,nmos,icc), &
+             
              ! allocated with nlat,nmos:
              vrot%gavglai (nlat,nmos), &
              vrot%co2conc (nlat,nmos), &
@@ -2625,6 +2628,8 @@ contains
              vgat%c2nveg_s(ilg,icc), &
              vgat%c2nveg_r(ilg,icc), &
              vgat%c2nveg_wp(ilg,icc), &
+             vgat%redcoeff_vcmax(ilg,icc), &
+             
              ! allocated with ilg, ican:
              vgat%zolnc (ilg,ican), &
              vgat%ailc (ilg,ican), &
@@ -3744,7 +3749,8 @@ contains
     vrot%nimmobilveg_nh4 = 0.0
     vrot%nimmobilveg_no3 = 0.0
     vrot%fNnetlandveg    = 0.0
-
+    vrot%redcoeff_vcmax  = 0.0
+    
   end subroutine initRowVars
   !! @}
 

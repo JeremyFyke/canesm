@@ -111,7 +111,7 @@ contains
                    nhumtrsveg, nmineral_litr, nmineralveg_litr, &
                    nmineral_humus, nmineralveg_humus, nimmobil_nh4, &
                    nimmobilveg_nh4, nimmobil_no3, nimmobilveg_no3, &
-                   fNnetland, fNnetlandveg)
+                   fNnetland, fNnetlandveg, redcoeff_vcmax)
 
     use classicParams,             only : kk, pi, zero, icp1, &
                                           iccp1, ican, nlat, &
@@ -532,6 +532,7 @@ contains
     real, intent(inout) :: nvgbiomas(ilg)            !< grid avg. vegetation N biomass (\f$g N/m^2\f$)
     real, intent(out) :: fNnetlandveg(ilg,iccp1)     !< net terrestrial N flux (\f$g N/m^2 day\f$)
     real, intent(out) :: fNnetland(ilg)              !< grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
+    real, intent(out) :: redcoeff_vcmax(ilg,icc)     !< Reduction coeff. passed to the Photosynthesis subroutine
     real :: glniemls(ilg,icc)                        !< green leaf nitrogen emission disturbance losses, \f$g N/m^2\f$
     real :: rtniemls(ilg,icc)                        !< root nitrogen emission disturbance losses, \f$g N/m^2\f$
     real :: stniemls(ilg,icc)                        !< stem nitrogen emission disturbance losses, \f$g N/m^2\f$
@@ -1164,7 +1165,8 @@ contains
                         nhumtrsveg, nmineral_litr, nmineralveg_litr, &
                         nmineral_humus, nmineralveg_humus, nimmobil_nh4, &
                         nimmobilveg_nh4, nimmobil_no3, nimmobilveg_no3, &
-                        nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetlandveg)
+                        nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetlandveg, &
+                        redcoeff_vcmax)
     end if ! N cycle
 
     return

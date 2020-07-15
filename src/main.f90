@@ -1137,7 +1137,8 @@ contains
     real, pointer, dimension(:,:)   :: nimmobil_no3row
     real, pointer, dimension(:,:,:) :: fNnetlandvegrow
     real, pointer, dimension(:,:)   :: fNnetlandrow
-
+    real, pointer, dimension(:,:,:) :: redcoeff_vcmaxrow
+    
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>.
     ! GAT version:
 
@@ -1449,7 +1450,8 @@ contains
     real, pointer, dimension(:)   :: nimmobil_no3gat
     real, pointer, dimension(:,:) :: fNnetlandveggat
     real, pointer, dimension(:)   :: fNnetlandgat
-
+    real, pointer, dimension(:,:) :: redcoeff_vcmaxgat
+    
     real, pointer, dimension(:) :: tcurm
     real, pointer, dimension(:) :: srpcuryr
     real, pointer, dimension(:) :: dftcuryr
@@ -2450,6 +2452,7 @@ contains
     nimmobil_no3row    => vrot%nimmobil_no3
     fNnetlandvegrow    => vrot%fNnetlandveg
     fNnetlandrow       => vrot%fNnetland
+    redcoeff_vcmaxrow  => vrot%redcoeff_vcmax
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>
     ! GAT:
 
@@ -2810,7 +2813,8 @@ contains
     nimmobil_no3gat     => vgat%nimmobil_no3
     fNnetlandveggat     => vgat%fNnetlandveg
     fNnetlandgat        => vgat%fNnetland
-
+    redcoeff_vcmaxgat   => vgat%redcoeff_vcmax
+    
     ! mosaic level variables (CLASS):
 
     fsnowacc_t        => ctem_tile%fsnowacc_t
@@ -3341,7 +3345,7 @@ contains
                   nmineral_humusgat, nmineralveg_humusgat, &
                   nimmobil_nh4gat, nimmobilveg_nh4gat, &
                   nimmobil_no3gat, nimmobilveg_no3gat, &
-                  fNnetlandgat, fNnetlandveggat, &
+                  fNnetlandgat, fNnetlandveggat, redcoeff_vcmaxgat, &
                   ilmos, jlmos, iwmos, jwmos, &
                   nml, fcancmxrow, ailcgsrow, fcancsrow, fcancrow, &
                   co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
@@ -3422,7 +3426,7 @@ contains
                   nmineral_humusrow, nmineralveg_humusrow, &
                   nimmobil_nh4row, nimmobilveg_nh4row, &
                   nimmobil_no3row, nimmobilveg_no3row, &
-                  fNnetlandrow, fNnetlandvegrow)
+                  fNnetlandrow, fNnetlandvegrow, redcoeff_vcmaxrow)
 
       !-----------------------------------------------------------------------
       !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -3512,8 +3516,8 @@ contains
                               NBS, ISNOALB, daylgat, dayl_maxgat, &
                               ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss, &
                               rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
-                              Cmossmasgat, dmossgat, iday, pddgat, GLEAFMASGAT, NGLEAFMASGAT, &
-                              Ncycle_on, vcmax0gat)
+                              Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
+                              GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat)
 
       !-----------------------------------------------------------------------
       !          * WATER BUDGET CALCULATIONS.
@@ -3679,7 +3683,7 @@ contains
                     nmineralveg_litrgat, nmineral_humusgat, &! Out
                     nmineralveg_humusgat, nimmobil_nh4gat, nimmobilveg_nh4gat, &! Out
                     nimmobil_no3gat, nimmobilveg_no3gat, fNnetlandgat, &! Out
-                    fNnetlandveggat) ! Out
+                    fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
           !     reset mosaic accumulator arrays. These are scattered in ctems2 so we need
           !     to reset here,prior to ctems2.
@@ -3903,7 +3907,8 @@ contains
                   nmineralveg_litrrow, nmineral_humusrow, &
                   nmineralveg_humusrow, nimmobil_nh4row, &
                   nimmobilveg_nh4row, nimmobil_no3row, &
-                  nimmobilveg_no3row, fNnetlandrow, fNnetlandvegrow, &
+                  nimmobilveg_no3row, fNnetlandrow, &
+                  fNnetlandvegrow, redcoeff_vcmaxrow, &
                   !    ----
                   ilmos, jlmos, iwmos, jwmos, &
                   nml, fcancmxgat, rmatcgat, zolncgat, paicgat, &
@@ -3998,7 +4003,7 @@ contains
                   nmineral_humusgat, nmineralveg_humusgat, &
                   nimmobil_nh4gat, nimmobilveg_nh4gat, &
                   nimmobil_no3gat, nimmobilveg_no3gat, &
-                  fNnetlandgat, fNnetlandveggat)
+                  fNnetlandgat, fNnetlandveggat, redcoeff_vcmaxgat)
 
       if (ncount == nday) then
 
