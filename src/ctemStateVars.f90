@@ -58,7 +58,7 @@ module ctemStateVars
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
-    logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the 
+    logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
     character(350) :: CH4File   !< Location of the netcdf file containing atmospheric \f$CH_4\f$ values
@@ -379,7 +379,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: nvgbiomas_veg          !< N vegetation biomass for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: fNnetlandveg           !< net terrestrial N flux (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: redcoeff_vcmax         !< Reduction coeff. passed to the Photosynthesis subroutine
-    
+
     ! allocated with nlat,nmos:
     real, allocatable, dimension(:,:) :: gavglai               !< grid averaged green leaf area index
     real, allocatable, dimension(:,:) :: co2conc               !< ATMOS. CO2 CONC. IN PPM
@@ -852,7 +852,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: nimmobilveg_no3       !< N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: fNnetlandveg          !< net terrestrial N flux (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: redcoeff_vcmax        !< Reduction coeff. passed to the Photosynthesis subroutine
-    
+
     integer, allocatable, dimension(:) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, allocatable, dimension(:) :: peatdep      !< Depth of peat column (m)
     real, allocatable, dimension(:) :: anmoss     !< net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
@@ -1666,12 +1666,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: nimmobil_nh4_yr  !<
     real, allocatable, dimension(:,:,:) :: nimmobil_no3_yr  !<
     real, allocatable, dimension(:,:,:) :: fNnetland_yr     !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_l       !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_s       !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_r       !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_wp      !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_litr    !<
-    integer, allocatable, dimension(:,:,:) :: countc2n_humus   !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_l       !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_s       !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_r       !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_wp      !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_litr    !<
+    !integer, allocatable, dimension(:,:,:) :: countc2n_humus   !<
 
   end type ctem_annual
 
@@ -2118,7 +2118,7 @@ contains
              vrot%c2nveg_r(nlat,nmos,icc), &
              vrot%c2nveg_wp(nlat,nmos,icc), &
              vrot%redcoeff_vcmax(nlat,nmos,icc), &
-             
+
              ! allocated with nlat,nmos:
              vrot%gavglai (nlat,nmos), &
              vrot%co2conc (nlat,nmos), &
@@ -2629,7 +2629,7 @@ contains
              vgat%c2nveg_r(ilg,icc), &
              vgat%c2nveg_wp(ilg,icc), &
              vgat%redcoeff_vcmax(ilg,icc), &
-             
+
              ! allocated with ilg, ican:
              vgat%zolnc (ilg,ican), &
              vgat%ailc (ilg,ican), &
@@ -3750,7 +3750,7 @@ contains
     vrot%nimmobilveg_no3 = 0.0
     vrot%fNnetlandveg    = 0.0
     vrot%redcoeff_vcmax  = 0.0
-    
+
   end subroutine initRowVars
   !! @}
 
