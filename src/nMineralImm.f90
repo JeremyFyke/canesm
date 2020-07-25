@@ -3,10 +3,6 @@
 !> @author A. Asaadi
 !!
 
-
-
-
-
 subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, & ! In
                        ltrestep, screstep, litrmass, co2conc, & ! In
                        nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out

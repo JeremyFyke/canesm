@@ -1,9 +1,9 @@
 !>\file
 !!Checks nitrogen pools for conservation
-!!@author Ali Asaadi
+!!@author A. Asaadi
 !!
-!!unless mentioned all pools are in g.N/m2
-!!unless mentioned all fluxes are in units of g.N/m2.day
+!!unless otherwise mentioned all pools are in g.N/m2
+!!unless otherwise mentioned all fluxes are in units of g.N/m2.day
 !!
 subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass,    &
                     nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, ngleafmas, pngleafmas,         &
@@ -23,10 +23,6 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
                     nmineral_litr, nmineralveg_humus, nmineral_humus, nimmobilveg_nh4, nimmobil_nh4, nimmobilveg_no3,     &
                     nimmobil_no3)
 !--------------------------------------------------------------------------
-!08 Nov 2018   - this subroutine checks if the various N fluxes
-!A. Asaadi       between the different pools balance properly to
-!                make sure that conservation of mass is achieved
-!                within a specified tolerance.
 !
 use classicParams, only : ilg, ntolerance, icc, deltat, iccp1, ctempfts, pi, fertstd, fertend
 !

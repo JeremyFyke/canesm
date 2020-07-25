@@ -33,11 +33,11 @@ contains
                      ipeatlandgat, maxAnnualActLyrGAT, & ! Out
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
-                     tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
+                     tracerMossCMassgat, tracerMossLitrMassgat, & ! Out
                      twarmmgat, tcoldmgat, gdd5gat, & ! Out
                      ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
                      annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                     litrmsmossgat, Cmossmasgat, dmossgat, & ! Out                     
+                     litrmsmossgat, Cmossmasgat, dmossgat, & ! Out
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                      ilmos, jlmos, iwmos, jwmos, nml, &! In
@@ -112,7 +112,7 @@ contains
     real, intent(out) :: ariditygat(ilg)
     real, intent(out) :: srplsmongat(ilg)
     real, intent(out) :: defctmongat(ilg)
-    real, intent(out) :: anndefctgat(ilg) 
+    real, intent(out) :: anndefctgat(ilg)
     real, intent(out) :: annsrplsgat(ilg)
     real, intent(out) :: annpcpgat(ilg)
     real, intent(out) :: dry_season_lengthgat(ilg)
@@ -179,7 +179,7 @@ contains
     real, intent(in)  :: defctmonrow(nlat,nmos)
     real, intent(in)  :: anndefctrow(nlat,nmos)
     real, intent(in)  :: annsrplsrow(nlat,nmos)
-    real, intent(in)  :: annpcprow(nlat,nmos)                         
+    real, intent(in)  :: annpcprow(nlat,nmos)
     real, intent(in)  :: dry_season_lengthrow(nlat,nmos)
     real, intent(in)  :: litrmsmossrow(nlat,nmos)
     real, intent(in)  :: Cmossmasrow(nlat,nmos)
@@ -506,7 +506,7 @@ contains
                      nimmobil_no3gat, nimmobilveg_no3gat, &
                      fNnetlandgat, fNnetlandveggat, redcoeff_vcmaxgat)
 
-    !     May 06 2020    Bring in the N cycle variables.
+    !     May 06 2020    Bring in N cycle variables.
     !     A. Asaadi
     !
     !     Dec 232016     Remove thlqaccXXX_m/thicaccXXX_m
@@ -766,7 +766,7 @@ contains
                          srplsmonrow(nlat,nmos), defctmonrow(nlat,nmos),  &
                          anndefctrow(nlat,nmos), annsrplsrow(nlat,nmos),  &
                          annpcprow(nlat,nmos), dry_season_lengthrow(nlat,nmos)
-                         
+
     real, intent(in) :: twarmmgat(ilg), tcoldmgat(ilg), gdd5gat(ilg), &
                         ariditygat(ilg), srplsmongat(ilg), defctmongat(ilg), &
                         anndefctgat(ilg), annsrplsgat(ilg), annpcpgat(ilg), &
@@ -778,7 +778,7 @@ contains
                          nppmossrow(nlat,nmos), peatdeprow(nlat,nmos),  &
                          litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos),  &
                          dmossrow(nlat,nmos), pddrow(nlat,nmos)
-                         
+
     real, intent(in) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
                         armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
                         litrmsmossgat(ilg), Cmossmasgat(ilg), dmossgat(ilg), &
@@ -805,13 +805,13 @@ contains
     real, intent(in) :: tracerrootMassgat(ilg,icc)       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(in) :: tracerlitrMassgat(ilg,iccp2,ignd)       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(in) :: tracersoilCMassgat(ilg,iccp2,ignd)      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    
+
     integer, intent(in) :: nml
     integer, intent(in)  :: ilmos(ilg), jlmos(ilg), iwmos(ilg), jwmos(ilg) !     gather-scatter index arrays.
     !
     integer ::  k,l,m
 
-    ! Nitrogen related variables
+    ! Nitrogen cycle related variables
     real, intent(in) :: bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg), &
                         bnf_naturalgat(ilg), nh4_massgat(ilg,iccp1), &
                         no3_massgat(ilg,iccp1), nitrifgat(ilg), &
@@ -865,7 +865,7 @@ contains
                         nimmobil_nh4gat(ilg), nimmobilveg_nh4gat(ilg,iccp1), &
                         nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1), &
                         fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1)
-      
+
     real, intent(out) :: bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), &
                          bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), &
                          nh4_massrow(nlat,nmos,iccp1), &
@@ -1481,7 +1481,7 @@ contains
                      fNnetlandrow, fNnetlandvegrow, redcoeff_vcmaxrow)
 
 
-    !     May 06 2020    Bring in the N cycle variables.
+    !     May 06 2020    Bring in N cycle variables.
     !     A. Asaadi
     !
     !     Dec 232016     Remove thlqaccXXX_m/thicaccXXX_m
@@ -1803,7 +1803,7 @@ contains
                          nimmobil_no3gat(ilg), nimmobilveg_no3gat(ilg,iccp1), &
                          fNnetlandgat(ilg), fNnetlandveggat(ilg,iccp1), &
                          redcoeff_vcmaxgat(ilg,icc)
-                         
+
 
      real, intent(in) :: bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), &
                          bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), &
@@ -2081,7 +2081,7 @@ contains
         nlitrveg_rgat(k,l)   = nlitrveg_rrow(ilmos(k),jlmos(k),l)
         gl2bl_grass_nfluxgat(k,l) = gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)
         redcoeff_vcmaxgat(k,l) = redcoeff_vcmaxrow(ilmos(k),jlmos(k),l)
-        
+
         !         fire emission variables
         emit_co2gat(k,l)  = emit_co2row(ilmos(k),jlmos(k),l)
         emit_cogat(k,l)   = emit_corow(ilmos(k),jlmos(k),l)

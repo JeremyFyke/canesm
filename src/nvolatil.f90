@@ -1,19 +1,6 @@
 !> \file
-!> Calculates NH3 (ammonia) volatilization from the NH4+ (ammonium) pool.
+!! Calculates NH3 (ammonia) volatilization from the NH4+ (ammonium) pool.
 !> @author A. Asaadi
-
-!! Following Behera et al. (2013) [Ammonia in the atmosphere: a review on emission sources, atmospheric chemistry and
-!! deposition on terrestrial bodies. Environ Sci Pollut Res(2013)20:8092-8131], the instantaneous rate of NH3 loss is
-!! calculated as \f$nvol(i,j)=K_b(\chi-NH3atm)\f$ (gN/m2s) where \f$K_b=1/(r_a+r_b)\f$ (ms^{-1}) is a bulk transfer coefficient,
-!! \chi is concentration of NH3 in the air at the soil/plant-air interface and NH3atm is the concentration of NH3 in the free
-!! atmosphere. \f$r_a (sm^{-1})\f$ is aerodynamic resistance in the turbulent boundary layer estimated as \f$1./CFLUX_GA\f$.
-!! \f$r_b (sm^{-1})\f$ is the resistance of the laminar boundary layer calculated as \f$r_b=6.2*(ustar^-0.67)\f$ following
-!! Eq. (10) in Sommer et al. (2004): Ammonia emission from mineral fertilizers and fertilized crops. Adv Agron 82:557-622.
-!! Note: the above estimation of r_b is a bit old (dating back to 1972) and might need to be updated.
-!! \f$\chi\f$ is calculated as \f$\chi=NH_{3L}*10^{1477.7/T-1.69}\f$ from Eq. (6) in Behera et al. (2013).
-!! \f$NH_{3L}=TAN/(1+10^{0.09018+2729.92/T-PH})\f$ following Eq. (5) in Behera et al. (2013) where TAN indicates the
-!! concentration of total ammoniacal nitrogen (TAN, here NH4+ pool) and NH3L is the concentration of NH3 in the solution.
-
 
 subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
                       soilPH, thliq, delzw, & ! In
@@ -124,5 +111,5 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   end do ! loop 110
  end do ! loop 100
 
-  return 
+  return
 end subroutine volatilnh3

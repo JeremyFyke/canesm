@@ -1,30 +1,6 @@
 !> \file
 !! Calculate nitrification.
 !> @author A. Asaadi
-!!
-!! Denitrification has been formulated as \f$Denitveg(i,j)=mu_{denit}*f_{denit,sw}(i)*f_{denit,T}(i,j)*no3_mass(i,j)\f$.
-!! Other studies (e.g., Lin et al. (2000) [Modelling a global biogeochemical nitrogen cycle...,Ecological Modelling, p89-110],
-!! and Huang et al. (2011) [Analysis of nitrogen controls on carbon and water exchanges...,Ecological Modelling, p3743-3760])
-!! have been also used a similar approach though with different forms of functions.
-!! Here, (\f$f_{denit,T}(i,j)\f$) is a Q10 temperature function, (\f$f_{denit,sw}(i)\f$) is a function of soil water content,
-!! and \f$no3_mass(i,j)\f$ is available nitrate concentration (i.e., NO3- pool).
-
-!! The parameter \f$mu_{denit}(day^{-1})\f$ represents the constant rate of denitrification which is determined by model
-!! calibration.
-!!
-!! Similar to what has been done before in the subroutine "hetres_mod.f90", \f$f_{denit,T}=Q10**((T-T_{opt,denit})/10)\f$
-!! as a Q10 function where \f$ Q10=1.44+0.56*tanh[0.075(46.0-T)]\f$ [see Eq. (6) in Melton, Shrestha, and Arora, 2015:
-!! The influence of soils on heterotrophic respiration ...]. Soil temperature has been averaged over the upper soil
-!! layers above nitdenitdpth.
-!! As in Xu-Ri and Prentice (2008) [Terrestrial nitrogen cycle simulation with a dynamic global vegetation model],
-!! denitrification is assumed to only occur in anaerobic microsites within the top 50 cm soil layer.
-!! The optimum temperature for denitrification (\f$T_{opt,denit}\f$) is set to 22.5 C following Li et al. (2000) [A process
-!! -oriented model of N2O and NO emissions from forest soils:1.Model development. J. of Geophysical Res., p4369-4384].
-!!
-!! The function \f$f_{nit,sw}(i) = 1.-tanh(2.5*((1-soilwavg(i))/(1.-denitswthrsh))**2)\f$ has been chosen to resemble Fig. (5)
-!! in Porporato et al. (2003) [Hydrologic controls on soil carbon and nitrogen cycles. I. Modeling scheme. Adv. in Water
-!! Resources, p45-58]. soilwavg has been also averaged over the upper soil layers above nitdenitdpth.
-!!
 
 
 subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
@@ -80,7 +56,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
        soilwavg(i) = 0.0
     do k = 1,ignd
        soilw(i,k) = 0.0
-    end do ! loop 110 
+    end do ! loop 110
     do j = 1,iccp1
        denitveg(i,j) = 0.0
        no_denitveg(i,j) = 0.0

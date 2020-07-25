@@ -1,12 +1,7 @@
 !> \file
-!> Calculates N humification flux from N litter pool to N humus pool.
-!!
+!! Calculates N humification flux from N litter pool to N humus pool.
 !> @author A. Asaadi
 !!
-!! N humification is calculated as C humification divided by the C:N ratio of the N litter pool.
-
-
-
 
 subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
                     c2nveg_litr, & ! In

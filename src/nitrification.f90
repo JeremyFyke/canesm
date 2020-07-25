@@ -1,25 +1,6 @@
 !> \file
 !! Calculates nitrification.
-!!@author A. Asaadi
-!!
-!! Nitrification has been formulated as \f$Nitrifveg(i,j)=mu_{nit}*f_{nit,sw}(i)*f_{nit,T}(i,j)*nh4_mass(i,j)\f$ where
-!! (\f$f_{nit,T}(i,j)\f$) is a temperature function, (\f$f_{nit,sw}(i)\f$) is a function of soil water content, and
-!! \f$nh4_mass(i,j)\f$ is available ammonium concentration (i.e., NH4+ pool).
-
-!! The parameter \f$mu_{nit}(day^{-1})\f$ represents the constant rate of nitrification which is determined by model
-!! calibration.
-!!
-!! Following what has been done before in the subroutine "hetres_mod.f90", \f$f_{nit,T}=Q10**((T-T_{opt,nit})/10)\f$
-!! is a Q10 function where \f$ Q10=1.44+0.56*tanh[0.075(46.0-T)]\f$ (see Eq. (6) in Melton, Shrestha, and Arora, 2015:
-!! The influence of soils on heterotrophic respiration ...). Soil temperature has been averaged over the upper soil
-!! layers above nitdenitdpth. Following Xu-Ri and Prentice (2008) [Terrestrial nitrogen cycle simulation with a dynamic
-!! global vegetation model], nitrification is assumed to only occur in aerobic microsites in the top 50 cm soil layer.
-!! In addition, the optimum temperature for nitrification (\f$T_{opt,nit}\f$) is set to 20 C following Riedo et al. (1998).
-!!
-!! \f$f_{nit,sw}(i)\f$ is also similar to what has been previously used in the subroutine "hetres_mod.f90", so-called the
-!! soil matric potential (Eqs. (9-13) in Melton, Shrestha, and Arora, 2015). More details can be found in the
-!! above-mentioned atricle and subroutine. The soil moisture function has been also averaged over the upper soil layers
-!! below nitdenitdpth.
+!> @author A. Asaadi
 !!
 
 
@@ -58,7 +39,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,intent(out),dimension(ilg,iccp1) :: no_nitveg   !< nitrification-induced NO loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
   real,intent(out),dimension(ilg,iccp1) :: n2o_nitveg  !< nitrification-induced N2O loss for individual 9 pfts + bare (\f$g N/m^2 day\f$)
   real,intent(out),dimension(ilg,iccp1) :: solctempavg !< soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
-  
+
   ! local variables
   integer :: i, j, k
   integer,dimension(ignd) :: ntsl            !< number of upper soil layers to be averaged
@@ -174,7 +155,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
                 psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-b(i,k))
              end if
            else
-           ! the 0.005 below prevents a divide by 0 situation.
+           ! the 0.005 below prevents division by 0.
                 psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-b(i,k))
            end if
 
@@ -226,7 +207,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
     no_nitveg(i,iccp1) = mu_no_nit * nitrifveg(i,iccp1)
     n2o_nitveg(i,iccp1) = mu_n2o_nit * nitrifveg(i,iccp1)
     nitrifveg(i,iccp1) = nitrifveg(i,iccp1) - no_nitveg(i,iccp1) - n2o_nitveg(i,iccp1)
-    
+
   end do ! loop 240
 
   !> Updating pools and checking the mass conservation
@@ -286,4 +267,4 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   end do ! loop 260
 
   return
-end subroutine nitrific 
+end subroutine nitrific

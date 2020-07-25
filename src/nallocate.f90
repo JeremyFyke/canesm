@@ -17,7 +17,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                      nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, & ! Out
                      nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
                      nre_allocveg_r2l) ! Out
-  
+
 
   use classicParams, only : ilg, ignd, icc, iccp1, ntolerance, ctempfts, &
                             deltat, nresorp_coeff, min_ns2t_l, min_ns2t_s, &
@@ -111,10 +111,10 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   real,dimension(ilg,icc) :: temp_ns           !< temporary variable to store N netchange associated with non-structural pools
   real,dimension(ilg,icc) :: temp_s            !< temporary variable to store N netchange associated with structural pools
 
-  !----- REMOVE FOLLOWING COMMENTS AFTER COMPLETING COMMENTS ABOVE
+  !-----
 
   ! Allocation of N:
-  ! 1) N uptake to be divided into L, S and R in proportion to their demand
+  ! 1) N uptake to be divided into L, S and R in proportion to their demand or min C:N ratios
   ! 2) NO N aloocation to L during fall
   ! 3) resorp L nitrogen during fall
   ! 4) reallocate of N from S and R to L during leaf out period
@@ -172,7 +172,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
           !! A) in proportion to their demands:
           if (ndemandveg_wp_npp(i,j) > 0.0) then
              ! if ndemandveg_l/s/r(i,j) is zero then nallocveg_l/s/r(i,j) will be zero as well
-             
+
              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                 * (ndemandveg_l_npp(i,j) / ndemandveg_wp_npp(i,j))
 
@@ -181,7 +181,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                 nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                    * (ndemandveg_s_npp(i,j) / ndemandveg_wp_npp(i,j))
              case ('GrassC3 ','GrassC4 ')
-                ! do nothing 
+                ! do nothing
              case default
                 print * ,'Unknown CTEM PFT in nallocate ',pftkind
                 call errorHandler('nallocate', - 1)
@@ -192,9 +192,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
           !! B) in proportion to their minimum C:N ratios
           else
-             
+
              select case (pftkind)
-                
+
              case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
 
                  temp = (1. / c2n_lmin(sort(j))) + (1. / c2n_smin(sort(j))) &
@@ -251,9 +251,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      !! No allocation to leaves during fall season for dcd trees thus
      !! adjusting nallocveg_s and nallocveg_r.
      if (lfstatus(i,j) == 3  .and. nallocveg_l(i,j) /= 0.0) then
-           
+
         select case (pftkind)
-           
+
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
 
            nallocveg_l(i,j) = 0.0 ! no allocation to leaves during fall season
@@ -279,14 +279,14 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            end if
 
         case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
-           ! do nothing                                                                                                                                                
+           ! do nothing
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
            call errorHandler('nallocate', - 3)
         end select
-       
+
      end if
-    
+
      !> 3) RESORPTION OF LEAF NITROGEN DURING FALL
      !! leaf N resorption (i.e., reallocation of leaf N to stem and root during
      !! fall phenology mode) for deciduous trees is set to 54% (following
@@ -295,11 +295,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      !! varying PFT-dependent resorption efficiency coefficient (nresorp_coeff)
 
      if (lfstatus(i,j) == 3) then
-        
+
         select case (pftkind)
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
-           
+
           !! Fraction of gleafmas C falling as litter
           if (gleafmas(i,j) /= 0.0) then
              gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
@@ -336,7 +336,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
            call errorHandler('nallocate', - 4)
         end select
-        
+
      end if ! for lfstatus(i,j)
 
      end do ! for i, loop 130
@@ -349,8 +349,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
   do j = 1,icc
      pftkind = ctempfts(j)
-     do i = il1,il2      
-          
+     do i = il1,il2
+
         if (lfstatus(i,j) == 1 .and. re_alloc_sr2l(i,j) > 0.0 .and. &
             ailcg(i,j) < lfthrs(i,j) .and. gleafmas(i,j) /= 0.0) then
             ! when C reallocation happens (in phenology subroutine), we reallocate N as well, without
@@ -362,9 +362,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             end if
 
             select case (pftkind)
-               
+
             case ('NdlDcdTr','BdlDCoTr','BdlDDrTr') ! for dcd trees
-            
+
               if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
                   nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
                   nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
@@ -388,39 +388,39 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                       else if (nstemns2t > min_ns2t_s(sort(j)) &
                           .and. nrootns2t <= min_ns2t_r(sort(j)) &
                           .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
-                         
+
                           nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
                           nre_allocveg_r2l(i,j) = 0.0
 
                       else if (nstemns2t <= min_ns2t_s(sort(j)) &
                           .and. nrootns2t > min_ns2t_r(sort(j)) &
                           .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
-                         
+
                           nre_allocveg_s2l(i,j) = 0.0
                           nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
 
                       else if (nstemns2t <= min_ns2t_s(sort(j)) &
                           .and. nrootns2t <= min_ns2t_r(sort(j))) then
-                         
+
                           nre_allocveg_s2l(i,j) = 0.0
                           nre_allocveg_r2l(i,j) = 0.0
-                          
+
                       end if ! for {nstemns2t > min_ns2t_s ...}
 
                       nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
                   end if ! for {nstemns2t < 1.0 ...}
               end if ! for {nstemmass(i,j) > 0.0 ...}
-               
+
             case ('GrassC3 ','GrassC4 ') ! for grasses
-              
+
               if (nrootmass(i,j) > 0.0) then
                   nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
 
                   if (nrootns2t /= 1.0) then ! if it's not all non-structural
 
                      if (nrootns2t > min_ns2t_r(sort(j)) .and. &
-                         nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then             
+                         nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then
                          nre_allocveg_s2l(i,j) = 0.0
                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
                      else
@@ -430,12 +430,12 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                      nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
                   end if
-              
+
               end if ! for {nrootmass(i,j) > 0.0 ...}
 
             case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ')
               ! do nothing
-               
+
             case default
               print * ,'Unknown CTEM PFT in nallocate ',pftkind
               call errorHandler('nallocate', - 5)
@@ -458,7 +458,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         if (ntchlveg(i,j) < 0.0 .and. c2nveg_l(i,j) < c2n_lmin(sort(j)) .and. &
             ngleafmas(i,j) > 0.0 .and. c2nveg_l(i,j) /= 0.0) then
-         
+
             ncrespveg_l(i,j) = abs(ntchlveg(i,j) * deltat / 963.62) &
                                * 1000. / c2nveg_l(i,j)
             ncrespveg_l(i,j) = min(ncrespveg_l(i,j), ngleafmas(i,j))
@@ -466,18 +466,18 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             select case (pftkind)
 
             case ('GrassC3 ','GrassC4 ') ! for grasses
-               
+
                ncrespveg_s(i,j) = 0.0
                ncrespveg_r(i,j) = ncrespveg_l(i,j)
-            
+
             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
-               
+
                if (c2nveg_s(i,j) /= 0.0 .and. c2nveg_r(i,j) /= 0.0) then
                   temp = (1. / c2nveg_s(i,j)) + (1. / c2nveg_r(i,j))
                   ncrespveg_s(i,j) = ncrespveg_l(i,j) * ((1. / c2nveg_s(i,j)) / temp)
                   ncrespveg_r(i,j) = ncrespveg_l(i,j) * ((1. / c2nveg_r(i,j)) / temp)
                end if
-             
+
             case default
                print * ,'Unknown CTEM PFT in nallocate ',pftkind
                call errorHandler('nallocate', - 6)
@@ -564,12 +564,12 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             temp_s(i,j) = 0.0
 
          end if
-         
+
        case default
          print * ,'Unknown CTEM PFT in nallocate ',pftkind
          call errorHandler('nallocate', - 7)
        end select
-      
+
        !! Updating ngleafmas pools
        ngleafmas_ns(i,j) = ngleafmas_ns(i,j) - nleafns2sveg(i,j) + temp_ns(i,j)
        ngleafmas_s(i,j) = ngleafmas_s(i,j) + nleafns2sveg(i,j) + temp_s(i,j)
@@ -583,7 +583,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            !write(*,*)'ngleafmas_ns = ',ngleafmas_ns(i,j)
            !write(*,*)'ngleafmas_s  = ',ngleafmas_s(i,j)
            !write(*,*)'ngleafmas    = ',ngleafmas(i,j)
-           call errorHandler('nallocate', - 8)        
+           call errorHandler('nallocate', - 8)
        end if
 
        !! Checking mass conservation for ngleafmas(i,j)

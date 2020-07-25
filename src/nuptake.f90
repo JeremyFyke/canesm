@@ -1,28 +1,7 @@
 !> \file
-!> Calculates plant nitrogen demand and uptake.
-!!@author Ali Asaadi
+!! Calculates plant nitrogen demand and uptake.
+!> @author Ali Asaadi
 !!
-!! Minimum and maximum bounds for leaves, stem, and roots C:N ratios are set following Wania et al. (2012) [Carbon-nitrogen
-!! feedbacks in the UVic ESCM, Geosci. Model Dev., 5, 1137-1160]. Nitrogen demand has been calculated for individual PFTs
-!! based on whole plant's carbon pools and minimum C:N ratios.
-!! Water content of the rooting zone (mm or kg/m2) and total water removed from soil layers above the rooting zone by
-!! transpiration (g/m2.day) is calculated in order to obtain NH4+ & NO3- concentrations in rooting zone water (g.N/g.water).
-!! Passive nitrogen uptake associated with inorganic pools is formulated as
-!! \f$nuptakeveg_p_nh4(i,j)= qfc_rz(i,j)*coeff_p_nh4*nconc_rzw_nh4(i,j)\f$
-!! \f$nuptakeveg_p_no3(i,j)= qfc_rz(i,j)*coeff_p_no3*nconc_rzw_no3(i,j)\f$
-!! where qfc_rz(i,j) indicates the total water removed from soil layers above the rooting zone, nconc_rzw_nh4(i,j) is
-!! NH4+/NO3- concentration in rooting zone water (g.N/g.water), and coeff_p_nh4/no3 is a coefficient to control how much
-!! of the NH4+/NO3- is accessible to the plant.
-!! Potential (i.e. max. possible) active nitrogen uptake is formulated as
-!! \f$nuptakeveg_a_ptnl_nh4(i,j)= (nh4_mass(i,j)/b_nh4)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(nh4_mass(i,j)/b_nh4))\f$
-!! \f$nuptakeveg_a_ptnl_no3(i,j)= (no3_mass(i,j)/b_no3)*coeff_a*(finerootfr(i,j)*rootmass(i,j))/(kphalf*rootdpth(i,j)+(no3_mass(i,j)/b_no3))\f$
-!! where fraction of fine roots (finerootfr(i,j)) is calculated based on total root biomass, coeff_a and kphalf are PFT-dependent maximum uptake
-!! rate per unit root mass and half-saturation constant, following Wania et al. (2012). b_nh4 and b_no3 indicate sorption/desorption buffer factor
-!! for NH4+ and NO3-.
-!! Since the active N uptake is a costly process for plants, having potential active N uptake and depending on the amount of the total plant's
-!! N demand, the actual active N uptake is calculated as a fraction of the potential active uptake. The final total nitrogen uptake by plant is
-!! then equal to the passive uptake plus the actual active uptake, and it is what will be used to allocate to the plant.
-
 
 
 subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
@@ -163,7 +142,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
               ndemandveg_l_npp(i,j) = ntchlveg(i,j) * (deltat / 963.62) * 1000. &
                                       / c2n_lmin(sort(j)) ! in (g N/m^2 day)
            end if
-           
+
            if (ntchsveg(i,j) > 0.0) then
               select case (pftkind)
               case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
@@ -176,12 +155,12 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                  call errorHandler('nuptake', - 1)
               end select
            end if
-           
+
            if (ntchrveg(i,j) > 0.0) then
               ndemandveg_r_npp(i,j) = ntchrveg(i,j) * (deltat / 963.62) * 1000. &
                                       / c2n_rmin(sort(j)) ! in (g N/m^2 day)
            end if
-           
+
            ndemandveg_wp_npp(i,j) = ndemandveg_l_npp(i,j) + ndemandveg_s_npp(i,j) &
                                     + ndemandveg_r_npp(i,j) ! in (g N/m^2 day)
       end if ! fcancmx
@@ -202,7 +181,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
             ndemandveg_l(i,j) = gleafmas(i,j) * 1000. / c2n_lmin(sort(j))   ! in (g N/m^2)
             ndemandveg_l(i,j) = max(0.0, ndemandveg_l(i,j) - ngleafmas(i,j))
          end if
-       
+
          if (stemmass(i,j) > 0.0 .and. ntchsveg(i,j) > 0.0 ) then
             ndemandveg_s(i,j) = stemmass(i,j) * 1000. / c2n_smin(sort(j))   ! in (g N/m^2)
             ndemandveg_s(i,j) = max(0.0, ndemandveg_s(i,j) - nstemmass(i,j))
@@ -212,7 +191,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
             ndemandveg_r(i,j) = rootmass(i,j) * 1000. / c2n_rmin(sort(j))   ! in (g N/m^2)
             ndemandveg_r(i,j) = max(0.0, ndemandveg_r(i,j) - nrootmass(i,j))
          end if
-       
+
          ndemandveg_wp(i,j) = ndemandveg_l(i,j) + ndemandveg_s(i,j) &
                               + ndemandveg_r(i,j) ! in (g N/m^2)
 
@@ -265,7 +244,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
              write(*,*)'nuptakeveg_p_nh4 = ',nuptakeveg_p_nh4(i,j)
              call errorHandler('nuptake', - 2)
           end if
-          
+
           if (nuptakeveg_p_no3(i,j) < 0.0) then
              write(*,*)'Negative passive NO3- uptake'
              write(*,*)'nuptakeveg_p_no3 lt zero at i=',i,' for pft=',j
@@ -305,7 +284,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
           temp = coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.) ! rootmass converted to g.C/m2
           temp_mineral = kphalf * rootdpth(i,j) + (nh4_mass(i,j)/b_nh4) &
                          + (no3_mass(i,j)/b_no3)
-          
+
           if (rootdpth(i,j) /= 0.0 .and. temp_mineral /= 0.0) then
              nuptakeveg_a_ptnl_nh4(i,j) = 1.0 * (nh4_mass(i,j)/b_nh4) &
                                           * temp / temp_mineral ! in (g N/m2 day)

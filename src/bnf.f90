@@ -2,19 +2,6 @@
 !! Calculates natural and anthropogenic biological nitrogen fixation (BNF)
 !> @author A. Asaadi
 
-!! This subroutine calculates natural and anthropogenic biological nitrogen fixation (BNF)
-!! defined as a function of soil temperature and moisture: \f$BNF=coeff*f_{bnf,T}(i,j)*f_{bnf,sw}(i)\f$
-!! (in g.N/m2.s; m2 of gridcell area) where \f$f_{bnf,sw}(i)=(thliq-THLW)/(THFC-THLW)\f$ and
-!! \f$f_{bnf,T}(i,j)=Q10**((T-T_{opt,bnf})/10)\f$. Q10=2 and T indicates soil temperature in degree celsius,
-!! relative to 25 C so that every 10 C above 25 doubles fbnf_t and every 10 C below that makes fbnf_t half.
-!! soil temperature has been averaged over the upper soil layers above bnfdpth.
-!! Field capacity and wilting point soil moisture contents are calculated in the allocate.f subroutine.
-!! Wilting point corresponds to matric potential of 150 m. Field capacity corresponds to hydarulic
-!! conductivity of 0.10 mm/day -> 1.157x1e-09 m/s
-!! The soil moisture function has been also averaged over the upper soil layers above bnfdpth.
-
-
-
 subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
                  delzw, iday, iyear, sort, THFC, THLW, fcancmx, & ! In
                  nh4_mass, & ! In/Out
@@ -139,7 +126,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
         solctempavg(i,j) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
       end if
    end do ! loop 200
-  end do ! loop 190 
+  end do ! loop 190
 
   do i = il1,il2
       solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
@@ -156,13 +143,13 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       pftkind = 'bare    '
    end if
    do i = il1,il2
- 
+
       select case (pftkind)
 
-      case ('CropC3  ','CropC4  ')   
+      case ('CropC3  ','CropC4  ')
 
          bnfveg(i,j) = alpha_a * fbnf_t(i,j) * fbnf_swavg(i)
-         
+
       case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ','bare    ')
 
          bnfveg(i,j) = alpha_n * fbnf_t(i,j) * fbnf_swavg(i)
@@ -170,7 +157,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       case default
          print * ,'Unknown CTEM PFT in bnf ',pftkind
          call errorHandler('bnf', - 1)
-         
+
       end select
    end do ! loop 250
   end do ! loop 240
@@ -182,7 +169,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       select case (pftkind)
 
       case ('CropC3  ','CropC4  ')
-   
+
          bnf_anthrop(i) = bnf_anthrop(i) + fcancmx(i,j) * bnfveg(i,j)
 
       case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
@@ -192,7 +179,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       case default
          print * ,'Unknown CTEM PFT in bnf ',pftkind
          call errorHandler('bnf', - 2)
-         
+
       end select
    end do ! loop 270
 end do ! loop 260
@@ -201,8 +188,6 @@ end do ! loop 260
   do i = il1,il2
      bnf_natural(i) = bnf_natural(i) + barefrac(i) * bnfveg(i,iccp1)
      bnf(i) = bnf_anthrop(i) + bnf_natural(i)
-     !write(*,500) iday,iyear,bnf_anthrop(i),bnf_natural(i),bnf_anthrop(i)+bnf_natural(i),bnf(i)
-     !500 format(1x,2(i4,1x),3(f14.12,1x))
   end do ! loop 280
 
   !> Updating pools and checking the mass conservation

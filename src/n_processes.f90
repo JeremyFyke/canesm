@@ -213,7 +213,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial N flux (\f$g N/m^2 day\f$)
   real,intent(out), dimension(ilg) :: fNnetland            !< grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
   real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< Reduction coeff. passed to the Photosynthesis subroutine
-  
+
   real,intent(inout), dimension(ilg) :: nvgbiomas          !< grid avg. vegetation N biomass (\f$g N/m^2\f$)
   real,intent(inout), dimension(ilg,iccp1) :: nh4_mass     !< ammonium mass for individual 9 pfts + bare (\f$g N/m^2\f$)
   real,intent(inout), dimension(ilg,iccp1) :: no3_mass     !< nitrate mass for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -242,7 +242,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   integer :: i, j
   character(8) :: pftkind
-  real :: temp, temp1, temp2, temp3, temp4
+  real :: temp, temp1, temp2, temp3
   real :: ns2t_nleaf_ratio  !< ratio of non-structural to total N leaf pools for individual PFTs
   real :: ns2t_nstem_ratio  !< ratio of non-structural to total N stem pools for individual PFTs
   real :: ns2t_nroot_ratio  !< ratio of non-structural to total N root pools for individual PFTs
@@ -318,13 +318,12 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: rootmass_g             !< grid avg. root carbon mass (\f$kg C/m^2\f$)
   real,dimension(ilg) :: litrmass_g             !< grid avg. litter carbon mass (\f$kg C/m^2\f$)
   real,dimension(ilg) :: soilcmas_g             !< grid avg. soil carbon mass (\f$kg C/m^2\f$)
-  
+
   !***************************************************************************************************************
   temp = 0.0
   temp1 = 0.0
   temp2 = 0.0
   temp3 = 0.0
-  temp4 = 0.0
   ns2t_nleaf_ratio = 0.0
   ns2t_nstem_ratio = 0.0
   ns2t_nroot_ratio = 0.0
@@ -428,7 +427,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         !> Convert u mol co2/m2.sec -> \f$kg c/m^2\f$ respired over the model time step
         ltrestep(i,j) = ltresveg(i,j) * (deltat/963.62)
         screstep(i,j) = scresveg(i,j) * (deltat/963.62)
-      
+
         if (j <= icc) then
           pftkind = ctempfts(j)
           exsc2n_l(i,j) = 0.0
@@ -453,7 +452,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           ly_ngleafmasmax(i,j) = 0.0
           ly_nstemmassmax(i,j) = 0.0
           ly_nrootmassmax(i,j) = 0.0
-          
+
           !> c2n ratios are initially set to a large number to avoid zero ratios
           !! that might occur when initializing the model the very first time
 
@@ -471,17 +470,17 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
             if (nstemmass(i,j) > 1.E-3 .and. 1000. * stemmass(i,j) > 1.E-3) &
                 c2nveg_s(i,j) = stemmass(i,j) * 1000. / nstemmass(i,j)
 
-          case ('GrassC3 ','GrassC4 ')       
+          case ('GrassC3 ','GrassC4 ')
             ! do nothing
           case default
             print * ,'Unknown CTEM PFT in n_processes ',pftkind
            call errorHandler('n_processes', - 1)
-          end select 
+          end select
 
           !! C:N for root mass
           if (nrootmass(i,j) > 1.E-3 .and. 1000. * rootmass(i,j) > 1.E-3) &
               c2nveg_r(i,j) = rootmass(i,j) * 1000. / nrootmass(i,j)
-          
+
 
           !! C:N for the whole plant
           temp1 = ngleafmas(i,j) + nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j)
@@ -491,7 +490,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           temp2 = 0.0
 
         end if ! (j<=icc)
-  
+
         !! C:N for litter mass
         if (nlitrmass(i,j) > 1.E-3 .and. 1000. * litrmass(i,j) > 1.E-3) &
            c2nveg_litr(i,j) = litrmass(i,j) * 1000. / nlitrmass(i,j)
@@ -577,14 +576,14 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   !! applied during spring and autumn equinoxes for > 30 degrees N/S
   do j = 1,iccp1
      do i = il1,il2
-      
+
       if (j <= icc) then
          pftkind = ctempfts(j)
 
          select case (pftkind)
-            
+
          case ('CropC3  ','CropC4  ')
-            
+
            ! Northern Hemisphere
            if (radj(i) > pi/6. .and. iday >= fertstd .and. iday < fertend) then
 
@@ -607,19 +606,19 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
            ! other pfts and bareground, do nothing.
 
-         case default   
+         case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
            call errorHandler('n_processes', - 2)
          end select
-           
+
          !! grid avg. daily applied fertilizer
          appl_fert_g(i) = appl_fert_g(i) + appl_fert(i,j) * fcancmx(i,j)
-         
+
       end if !for j<=icc
 
       !! Updating nh4_mass(i,j) pool for fertilizer & deposition
       nh4_mass_in(i,j) = nh4_mass(i,j) !to check the balance
-      
+
       if (leapnow) then
          nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast) * (appl_fert(i,j) &
                          + (0.5 * ndeposit(i) / 366.))
@@ -627,7 +626,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
          nh4_mass(i,j) = nh4_mass(i,j) + real(spinfast) * (appl_fert(i,j) &
                          + (0.5 * ndeposit(i) / 365.))
       end if
-      
+
       if (nh4_mass(i,j) < 0.0) then
           write(*,*)'nh4_mass lt zero at i = ',i,' for pft=',j
           write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
@@ -661,7 +660,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
       else
          no3_mass(i,j) = no3_mass(i,j) + real(spinfast) * (0.5 *ndeposit(i) /365.)
       end if
-      
+
       if (no3_mass(i,j) < 0.0) then
           write(*,*)'no3_mass lt zero at i = ',i,' for pft=',j
           write(*,*)'no3_mass(i,j) = ',no3_mass(i,j)
@@ -690,7 +689,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
          ndep_nh4(i,j) = 0.5 * ndeposit(i) / 365.
          ndep_no3(i,j) = 0.5 * ndeposit(i) / 365.
       end if
-      
+
      end do ! loop 150
   end do ! loop 140
 
@@ -998,51 +997,40 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
-        
+
         select case (pftkind)
-           
+
         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
            !! Excesses above maximum C:N ratios
-           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))	
-      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j))) exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))	
+           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
+      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j))) exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
            if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 
-           !temp3 = (1. / c2n_lmin(sort(j))) + (1. / c2n_smin(sort(j))) + (1. / c2n_rmin(sort(j)))
-           temp4 = (1. / c2n_lmax(sort(j))) + (1. / c2n_smax(sort(j))) + (1. / c2n_rmax(sort(j)))
-           !if (temp3 /= 0.0) then
-           !   nallocf_minc2n_l(i,j) = (1. / c2n_lmin(sort(j))) / temp3
-           !   nallocf_minc2n_s(i,j) = (1. / c2n_smin(sort(j))) / temp3
-      	   !   nallocf_minc2n_r(i,j) = (1. / c2n_rmin(sort(j))) / temp3
-           !end if
-           if (temp4 /= 0.0) then
-              nallocf_maxc2n_l(i,j) = (1. / c2n_lmax(sort(j))) / temp4
-              nallocf_maxc2n_s(i,j) = (1. / c2n_smax(sort(j))) / temp4
-              nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp4
+           temp3 = (1. / c2n_lmax(sort(j))) + (1. / c2n_smax(sort(j))) + (1. / c2n_rmax(sort(j)))
+           if (temp3 /= 0.0) then
+              nallocf_maxc2n_l(i,j) = (1. / c2n_lmax(sort(j))) / temp3
+              nallocf_maxc2n_s(i,j) = (1. / c2n_smax(sort(j))) / temp3
+              nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp3
            end if
 
            !! Whole plant's weighted excess-above max C:N
            wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_s(i,j) * nallocf_maxc2n_s(i,j)) &
                              + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
-           
+
         case ('GrassC3 ','GrassC4 ')
            !! Excesses above maximum C:N ratios
            if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
            if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
-           
-           !temp3 = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
-           temp4 = (1. / c2n_lmax(sort(j))) + (1. / c2n_rmax(sort(j)))
-           !if (temp3 /= 0.0) then
-           !   nallocf_minc2n_l(i,j) = (1. / c2n_lmin(sort(j))) / temp3
-           !   nallocf_minc2n_r(i,j) = (1. / c2n_rmin(sort(j))) / temp3
-           !end if
-           if (temp4 /= 0.0) then
-              nallocf_maxc2n_l(i,j) = (1. / c2n_lmax(sort(j))) / temp4
-              nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp4
+
+           temp3= (1. / c2n_lmax(sort(j))) + (1. / c2n_rmax(sort(j)))
+           if (temp3 /= 0.0) then
+              nallocf_maxc2n_l(i,j) = (1. / c2n_lmax(sort(j))) / temp3
+              nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp3
            end if
 
            !! Whole plant's weighted excess-above max C:N
            wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
-           
+
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
            call errorHandler('nprocesses', - 14)
@@ -1050,14 +1038,12 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
         !! Reduction coeff. to be passed on to the Photosynthesis subroutine
         redcoeff_vcmax(i,j) = max(0.,min(1.,exp(-0.01 * wexsc2n_wp(i,j))))
-
         temp3 = 0.0
-        temp4 = 0.0
      end do ! loop 220
   end do ! loop 230
 
-  
-  
+
+
   !> At this stage we have all required N fluxes and updated sizes of all pools.
   !! Now we call the balnit subroutine to make sure that N in leaves, stem, root,
   !! litter, soil organic nitrogen, ammonium, and nitrate pools balance within
