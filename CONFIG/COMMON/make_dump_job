@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 #
-# cccjob template for a diagnostics only job string on PPP2
+# cccjob template for a dump job string on the front end machines
 #
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 # config file
@@ -21,10 +21,13 @@ stop_list=(${stop_time//:/ })
 stop_year=${stop_list[0]:-1}
 stop_month=${stop_list[1]:-12}
 
-# derive run_start_year and run_start_month
+# derive run_[start|stop]_year and run_[start|stop]_month
 run_start_list=(${run_start_time//:/ })
 run_start_year=${run_start_list[0]:-1}
 run_start_month=${run_start_list[1]:-1}
+run_stop_list=(${run_stop_time//:/ })
+run_stop_year=${run_stop_list[0]:-1}
+run_stop_month=${run_stop_list[1]:-1}
 
 # derive year_rtdiag_start and month_rtdiag_start
 start_rtdiag_time=(${start_rtdiag//:/ })
@@ -275,6 +278,7 @@ cat >> $jobdefs << end_jobdefs
   with_dump_nc=${with_dump_nc}
   with_del_nc=${with_del_nc}
   keep_vartab_pairs=${keep_vartab_pairs}
+  ncconv_exptab=${ncconv_exptab}
 end_jobdefs
 
 # Define the name of the file to contain the output job string
@@ -355,13 +359,21 @@ else
   DUMPDELNC=''
 fi
 
+# If netcdf conversion is on, nc files weren't deleted, and we're at the end of the simulation
+#   concatenate the netcdf files at the end of the job
+if (( with_netcdf_conv == 1 )) && (( with_del_nc == 0 )) && (( stop_year == run_stop_year )) ; then
+    CONCATNC="canesm_netcdf_concat:s"
+else
+    CONCATNC=''
+fi
+
 # Run code checking and update logs
 [ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid create-dump-job-string-${date1}_${date2} canesm.cfg make_dump_job_${runid}
 [ $? -ne 0 ] && exit 1
 
 # Job description
-JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPDELNC"
+JOBDESC="$DUMPRS $DELRSFE $DUMPHIST $DELHISTFE $DUMPDIAG $DELDIAG $DUMPTSER $DELTSER $DUMPDELNC $CONCATNC"
 echo JOBDESC=$JOBDESC
 
 # Create the complete job string

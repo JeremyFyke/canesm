@@ -177,11 +177,17 @@ release PARMC
 
 # Adjust time step
 rstime_float1 mc_${runid_in}_${date_in}_rs_nmf y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+if [ "$agcm32bit" = "off" ] ; then
+  pakrs_float1 y z ; rm -f y ; mv z y
+fi
 # Save RS file
 save y mc_${runid_out}_${date_out}_rs_nmf
 release y
 
 # Save CTEM restart
+if [ "$agcm32bit" = "off" ] ; then
+  pakrs_float1 mc_${runid_in}_${date_in}_ts_nmf y ; rm -f mc_${runid_in}_${date_in}_ts_nmf ; mv y mc_${runid_in}_${date_in}_ts_nmf
+fi
 save mc_${runid_in}_${date_in}_ts_nmf mc_${runid_out}_${date_out}_ts_nmf
 
 # Untar the ocean restart and save

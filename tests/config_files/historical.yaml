@@ -1,7 +1,7 @@
 # Setup variables for setup-canesm
-runid: ci_hist
+runid: ci-hist
 config: ESM  # ESM
-ver: ensemble-integration  # git hash or branch name (gets updated for each CI test)
+ver: githash # git hash or branch name (gets updated for each CI test)
 
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
@@ -18,13 +18,14 @@ tapeload: False  # vsa_v4_01 files are stored on tape
 restart_files: p2-his01 # name of the restart file
 restart_dates: 1989  # date from the restart file used to initialize the run
 
-pp_rdm_num_pert: from job number
-
-setup_flags: repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git
-
+# additional config settings
 canesm_cfg:
+  runmode: "NEMO-AGCM-hist"
   months: 12
   noprint: "off"
   with_del_tser: 0 # turned off to allow for checking of output checksums
   run_start_time: 1990
   run_stop_time: 1990
+
+# random num generator
+pp_rdm_num_pert: 0
