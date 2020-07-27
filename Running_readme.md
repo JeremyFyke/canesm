@@ -2,12 +2,6 @@
 
 ### NB: These instructions only apply to ECCC's machines. No other machines are supported.
 
-## Latest updates & Known issues
-
-Last updated: NCS, 19/06/2019
-
-- currently runid's longer than 11 characters can cause problems with file handling.
-
 ## Introduction
 
 This document describes the five basic steps required to run CanESM5/CanAM from Version Control. If this is
@@ -16,6 +10,11 @@ your first run, see the section "One time setup" below. For instructions on how 
 information on the system and its rationale see [README.md](README.md) and
 [twiki](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf).
 
+### Runid Guidance
+ 
+ As part creating a run, users must select a "runid", or run identifier, that will be used to differeniate
+ their runs from others. In _general_ the chosen runids are free form, but there are _some_ restrictions,
+ specifically, they must contain **only lower case alphanumeric characters [a-z] and [0-9], the hyphen "-" and the period "."**
 
 ## Setting up a run 
 
@@ -35,8 +34,8 @@ on hare or brooks.
 
         setup-canesm  ver=ABC config=ESM runid=XXX
 
-    where `ver` is a commit/SHA1 checksum from the CanESM5 "super repo" (which will be provided or can be looked for on
-    [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5) or you could use the branch name such as develop_canesm);
+    where `ver` is a tag/commit/SHA1 checksum from the CanESM5 "super repo" (see Model versions section below, 
+    or you could use the branch name such as develop_canesm);
     `config=AMIP` (default) OR `config=ESM` for a coupled run 
     and `runid` is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account!
     See Notes below for further details. <br><br>
@@ -107,6 +106,21 @@ where `MACH` is hare or brooks (as indicated in the job name) and `JOB` is the j
   CAUTION:
   One thing to be aware of is that you must ensure you are in the correct environment for your runid. That
   is, you should source the `env_setup_file` for your run   (as in step 1 above). A quick check is to do `which rsub`.
+  
+## Model versions
+
+The branch `develop_canesm` is used to integrate in new changes, and always reflects the lastest developments. We
+strive to keep `develop_canesm` stable and even bit-identical to the previous tagged release, but issues can arise.
+
+When important changes occur, a tagged release is issued. Tagged releases are thoroughly tested, stable versions
+of the model (although old taggaed releases might not function as HPC changes). The latest tagged release should
+always be functional and stable, and represents a reliable starting point for work.
+    
+To find the latest tagged release, visit [CanESM5 repository on gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5). 
+From the top horizontal menu bar, select 'repository'. Then from the secondary menu bar, select 'Tags'. The latest tagged
+release is listed at the top, with its commit number underneath. Use that for 'ver=' in the call to setup-canesm."
+
+When new tagged releases are issued, users should merge these into their working branches ASAP.
 
 ## One time setup
 

@@ -35,7 +35,7 @@ def generate_config_file(config_file: str) -> str:
 
     options = yaml.load(open(config_file), Loader=yaml.SafeLoader)
     options['ver'] = git_sha
-    options['runid'] = f"{options['runid']}_{short_sha}"
+    options['runid'] = f"{options['runid']}-{short_sha}"
     options['run_directory'] = os.path.join(options['run_directory'], short_sha)
 
     newfile = f'{config_file.split(".")[0]}_{short_sha}.yaml'
