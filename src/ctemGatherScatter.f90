@@ -771,7 +771,6 @@ contains
         pstemmassrow(ilmos(k),jlmos(k),l)  = pstemmassgat(k,l)
         pgleafmassrow(ilmos(k),jlmos(k),l)  = pgleafmassgat(k,l)
         gleafmasrow(ilmos(k),jlmos(k),l)  = gleafmasgat(k,l)
-        pgleafmassrow(ilmos(k),jlmos(k),l)  = pgleafmassgat(k,l)
         bleafmasrow(ilmos(k),jlmos(k),l)  = bleafmasgat(k,l)
         ailcbrow(ilmos(k),jlmos(k),l)     = ailcbgat(k,l)
         flhrlossrow(ilmos(k),jlmos(k),l)  = flhrlossgat(k,l)
@@ -935,7 +934,7 @@ contains
   end subroutine ctems2
   !! @}
   ! ------------------------------------------------------------------------------------
-  !> \ingroup ctemgatherscatter_ctems2
+  !> \ingroup ctemgatherscatter_ctemg2
   !! @{
   !> Performs subsequent 'gather' operation on CTEM variables for consistency
   !! with physics variables gather operations.
