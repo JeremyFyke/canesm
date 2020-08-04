@@ -34,36 +34,6 @@ contains
                         ailcg, ailcb, ailc, zolnc, rmatc, rmatctem, slai, bmasveg, & ! Out
                         cmasvegc, veghght, rootdpth, alvisc, alnirc, paic, slaic)    ! Out
 
-    !     ----------------------------------------------------------------
-    !     16  Aug 2017  - Add BLD COLD-Deciduous shrub
-    !     J. Melton/S. Sun
-    !
-    !     2   Jul 2013  - Integreated classicParams module
-    !     J. Melton
-    !
-    !     22  Nov 2012  - calling this version 1.1 since a fair bit of ctem
-    !     V. Arora        subroutines were changed for compatibility with class
-    !                     version 3.6 including the capability to run ctem in
-    !                     mosaic/tile version along with class.
-    !
-    !     24  Sep 2012  - add in checks to prevent calculation of non-present
-    !     J. Melton       pfts. cleaned up initialization
-    !
-    !     18  May  2012 - fix bug for soils with the depth close to the
-    !     J. Melton       boundary between layers, was resulting in roots
-    !                     being placed incorrectly.
-    !
-    !     28  Nov. 2011 - make changes for coupling with class 3.5
-    !     Y. Peng
-    !
-    !     31  Aug. 2009 - make changes for coupling with class 3.4. include
-    !     V. Arora        new output variable called plant area index
-    !                     (paic) and storage leaf area index (slaic)
-    !
-    !     14  Mar. 2003 - this subroutine converts leaf, stem, and root biomass
-    !     V. Arora        into lai, vegetation height, and fraction of roots
-    !                     in each soil layer. storage lai is also calculated.
-
     use classicParams,    only : ignd, icc, ican, abszero, &
                                  l2max, kk, eta, kappa, kn, lfespany, &
                                  fracbofg, specsla, abar, avertmas, &
@@ -84,8 +54,8 @@ contains
     logical :: deeproots
 
     real, intent(in) :: fcancmx(ilg,icc)      !< max. fractional coverages of ctem's 9 pfts. this is different from fcanc and fcancs
-    !! (which may vary with snow depth). fcancmx doesn't change, unless of course its changed by
-    !! land use change or dynamic vegetation.
+                                              !! (which may vary with snow depth). fcancmx doesn't change, unless of course its changed by
+                                              !! land use change or dynamic vegetation.
     real, intent(in)    :: gleafmas(ilg,icc)     !< green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: bleafmas(ilg,icc)     !< brown or dead leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: stemmass(ilg,icc)     !< stem biomass in kg c/m2, for the 9 pfts
@@ -97,7 +67,7 @@ contains
     real, intent(inout) :: rmatctem(ilg,icc,ignd)!< fraction of live roots in each soil layer for each of ctem's 9 pfts
     real, intent(inout) :: slai(ilg,icc)         !< storage or imaginary lai for phenology purposes
     real, intent(inout) :: cmasvegc(ilg,ican)    !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
-    !! mass as an input, and this is now provided by ctem. kg/m2.
+                                                  !! mass as an input, and this is now provided by ctem. kg/m2.
     real, intent(inout) :: ailcg(ilg,icc)        !< green lai for ctem's 9 pfts
     real, intent(inout) :: ailcb(ilg,icc)        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown leaves.
     real, intent(inout) :: ailc(ilg,ican)        !< lai to be used by class
@@ -106,10 +76,10 @@ contains
     real, intent(inout) :: alvisc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, visible
     real, intent(inout) :: alnirc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, near ir
     real, intent(inout) :: slaic(ilg,ican)       !< storage lai. this will be used as min. lai that class sees
-    !! so that it doesn't blow up in its stomatal conductance calculations.
+                                                  !! so that it doesn't blow up in its stomatal conductance calculations.
     real, intent(inout) :: veghght(ilg,icc)      !< vegetation height (meters)
     real, intent(inout) :: rootdpth(ilg,icc)     !< 99% soil rooting depth (meters) both veghght & rootdpth can be used as diagnostics
-    !! to see how vegetation grows above and below ground, respectively.
+                                                 !! to see how vegetation grows above and below ground, respectively.
     real, intent(out) :: bmasveg(ilg,icc)        !< total (gleaf + stem + root) biomass for each ctem pft, kg c/m2
     real, intent(out) :: zolnc(ilg,ican)         !< log of roughness length to be used by class
 
@@ -298,13 +268,13 @@ contains
         do i = il1,il2 ! loop 270
           select case (classpfts(j))
           case ('NdlTr','BdlTr') ! Trees
-            if (ipeatland(i) == 0) then ! For uplands:
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
               veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0)
             else ! peatland trees have a different relation than normal. Max height 10 m.
               veghght(i,m) = min(3.0 * stemmass(i,m) ** 0.385,10.0)
             end if
           case ('BdlSh')
-            if (ipeatland(i) == 0) then ! For uplands:
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
               veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
             else ! peatland shrubs
               veghght(i,m) = min(1.0,0.25 * (stemmass(i,m) ** 0.2))
@@ -312,7 +282,7 @@ contains
           case ('Crops') ! <Crops
             veghght(i,m) = 1.0 * (stemmass(i,m) + gleafmas(i,m)) ** 0.385
           case ('Grass') ! <Grass
-            if (ipeatland(i) == 0) then ! For uplands:
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
               veghght(i,m) = 3.5 * (gleafmas(i,m) + fracbofg * bleafmas(i,m)) ** 0.50
             else ! peatland grasses and sedges
               veghght(i,m) = min(1.0, (gleafmas(i,m) + fracbofg * bleafmas(i,m)) ** 0.3)

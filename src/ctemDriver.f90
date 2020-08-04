@@ -40,7 +40,7 @@ contains
                    gavgltms, gavgscms, stmhrlos, slai, & ! In/ Out
                    bmasveg, cmasvegc, colddays, rothrlos, & ! In/ Out
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
-                   Cmossmas, litrmsmoss, peatdep, fcancmx, &! In/ Out
+                   Cmossmas, litrmsmoss, peatdep, peatSoilC, fcancmx, &! In/ Out
                    geremort, intrmort, pstemmass, pgleafmass, &! In/ Out
                    tcurm, srpcuryr, dftcuryr, lambda, &! In/ Out
                    tmonth, anpcpcur, anpecur, gdd5cur, &! In/ Out
@@ -87,7 +87,7 @@ contains
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturb
     use heterotrophicRespirationMod, only : heterotrophicRespiration, updatePoolsHetResp
-    use peatlandsMod,              only : peatDayEnd, peatDepth
+    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC
     use ctemUtilities,             only : genSortIndex
     use autotrophicRespiration,    only : mainres
     use balanceCarbon,             only : balcar, prepBalanceC
@@ -96,10 +96,7 @@ contains
     use applyAllometry,            only : allometry
     use tracerModule,              only : prepTracer, doTracerBalance, checkTracerBalance
     use methaneProcesses,          only : soil_ch4uptake, wetland_methane
-
-    ! COMBAK PERLAY
-    ! use soilCProcesses, only : turbation
-    ! COMBAK PERLAY
+    use soilCProcesses,            only : turbation
     use allocateCarbon,            only : allocate, updatePoolsAllocateRepro
 
     implicit none
@@ -198,16 +195,10 @@ contains
     real, dimension(ilg), intent(inout) :: annsrpls         !< annual water surplus (mm)
     real, dimension(ilg,icc), intent(inout) :: stemmass     !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: rootmass     !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
-    ! real, dimension(ilg,iccp2,ignd), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    real, dimension(ilg,iccp2), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$ ! COMBAK PERLAY
-    ! COMBAK PERLAY
+    real, dimension(ilg,iccp2,ignd), intent(inout) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: gleafmas     !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: bleafmas     !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
-    ! real, dimension(ilg,iccp2,ignd), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    real, dimension(ilg,iccp2), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$ ! COMBAK PERLAY
-    ! COMBAK PERLAY
+    real, dimension(ilg,iccp2,ignd), intent(inout) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: ailcg        !< Green LAI for ctem's pfts \f$(m^2 leaf/m^2 ground)\f$
     real, dimension(ilg,ican), intent(inout) :: ailc        !< lumped lai for class' 4 pfts
     real, dimension(ilg,icc,ignd), intent(inout) :: rmatctem !< fraction of roots for each of ctem's 9 pfts in each soil layer
@@ -240,6 +231,7 @@ contains
     real, dimension(ilg), intent(inout) :: Cmossmas         !< moss biomass C pool (kgC/m2)
     real, dimension(ilg), intent(inout) :: litrmsmoss       !< moss litter C pool (kgC/m2)
     real, dimension(ilg), intent(inout) :: peatdep          !< peat depth (m)
+    real, intent(inout) :: peatSoilC(ilg)              !< Peat soil C pool (kgC/m2)
 
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -502,16 +494,12 @@ contains
         pblfmass(i,j) = bleafmas(i,j)    !< brown leaf mass from last time step
         pstemass(i,j) = stemmass(i,j)    !< stem mass from last time step
         protmass(i,j) = rootmass(i,j)    !< root mass from last time step
-        ! COMBAK PERLAY
-        plitmass(i,j) = plitmass(i,j) + litrmass(i,j)    ! litter mass from last time step
-        psocmass(i,j) = psocmass(i,j) + soilcmas(i,j)    ! soil c mass from last time step
-        ! do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
-        !   plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)    ! litter mass from last time step
-        !   psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)    ! soil c mass from last time step
-        !   plitmasspl(i,j,k)= litrmass(i,j,k)
-        !   psocmasspl(i,j,k)= soilcmas(i,j,k)
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
+          plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)    ! litter mass from last time step
+          psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)    ! soil c mass from last time step
+          !plitmasspl(i,j,k)= litrmass(i,j,k)
+          !psocmasspl(i,j,k)= soilcmas(i,j,k)
+        end do
       end do ! loop 140
     end do ! loop 130
     !
@@ -520,14 +508,10 @@ contains
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
       do j = iccp1,iccp2 ! do over the bare fraction and the LUC pool
-        ! COMBAK PERLAY
-        plitmass(i,j) = plitmass(i,j) + litrmass(i,j)  ! litter mass over bare fraction
-        psocmass(i,j) = psocmass(i,j) + soilcmas(i,j)  ! soil c mass over bare fraction
-        ! do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
-        !   plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)  ! litter mass over bare fraction
-        !   psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)  ! soil c mass over bare fraction
-        ! end do
-        ! COMBAK PERLAY
+        do k = 1,ignd ! FLAG at this stage keep as per pft and per tile. JM Feb8 2016.
+          plitmass(i,j)=plitmass(i,j) + litrmass(i,j,k)  ! litter mass over bare fraction
+          psocmass(i,j)=psocmass(i,j) + soilcmas(i,j,k)  ! soil c mass over bare fraction
+        end do
       end do
 
       pCmossmas(i)  = Cmossmas(i)
@@ -574,24 +558,15 @@ contains
 
     !! Find heterotrophic respiration rates (umol co2/m2/sec)
     ! If tracer is being used then calculate the tracer fluxes.
-
-    ! CAUTION says Vivek
-    ! Note that ipeatland is passed to hetresv to calculate psi (matric potential)
-    ! in a different way if ipeatland(i)=1. psi is used to calculated soil moisture
-    ! dependence scalars for litter and soil cabron respiration in hetresv. Yet,
-    ! soil carbon respiration for gridcells/tiles which are peatlands is overwritten
-    ! below in loop 380 by socres_peat(i) making passing of ipeatland to hetresv and
-    ! calculation of psi in a different way useless.
-
-    call heterotrophicRespiration(il1, il2, ilg, ipeatland, fcancmx, fc, & ! In
+    call heterotrophicRespiration(il1, il2, ilg, ipeatland, fcancmx, & ! In
                                   litrmass, soilcmas, delzw, thpor, tbar, & ! In
                                   psisat, thliq, sort, bi, isand, thice, & ! In
-                                  fg, litrmsmoss, peatdep, wtable, zbotw, roottemp, & ! In
+                                  fg, litrmsmoss, peatdep, wtable, zbotw, & ! In
                                   useTracer, tracerLitrMass, tracerSoilCMass, tracerMossLitrMass, & ! In
                                   ltresveg, scresveg, litresmoss, socres_peat, & ! Out
                                   resoxic, resanoxic , & ! Out
                                   ltResTracer, sCResTracer, litResMossTracer, soCResPeatTracer) ! Out
-
+    
     !> Find vegetation and tile averaged litter and soil C respiration rates
     !! using values from canopy over ground and canopy over snow subareas.
     !! Also adds the moss and peat soil respiration to the tile level quantities.
@@ -604,14 +579,14 @@ contains
                             ipeatland, fg, litresmoss, socres_peat, & ! In
                             sort, spinfast, rmrveg, rmr, leapnow, & ! In
                             useTracer, ltResTracer, sCResTracer, litResMossTracer, soCResPeatTracer, & ! In
-                            litrmass, soilcmas, Cmossmas, & ! In / Out
+                            litrmass, soilcmas, Cmossmas, litrmsmoss, peatSoilC, & ! In / Out
                             tracerLitrMass, tracerSoilCMass, tracerMossCMass, & ! In / Out
                             hetrsveg, litres, socres, hetrores, humtrsvg, soilresp, & ! Out
                             humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, &
                             humstepmoss, socrestep) ! Out
 
     !> Calculate NEP (net ecosystem productivity), difference between NPP and
-    !! heterotrophic respriation, for each pft and tile
+    !! heterotrophic respiration, for each pft and tile
     call calcNEP(il1, il2, ilg, nppveg, hetrsveg, fg, npp, hetrores, & ! In
                  nep, nepveg) ! Out
 
@@ -748,24 +723,27 @@ contains
     !> Allow cryoturbation and bioturbation to move the soil C between
     !! layers. Since this is neither consuming nor adding C, this does not
     !! affect our C balance in balcar. There is also an internal C balance check.
-    ! COMBAK PERLAY
-    ! call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
-    !               litrmass, soilcmas)! In/Out
-    !
-    ! if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, maxAnnualActLyr, spinfast, &! In
-    !                             tracerLitrMass, tracerSoilCMass) ! In/Out
-    ! COMBAK PERLAY
+
+    call turbation(il1, il2, delzw, zbotw, isand, &
+                  maxAnnualActLyr, spinfast, ipeatland, &! In
+                  litrmass, soilcmas)! In/Out
+    
+    if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, &
+                                      maxAnnualActLyr, spinfast, ipeatland, &! In
+                                      tracerLitrMass, tracerSoilCMass) ! In/Out
+
+    !> If there is a peat tile, update the moss carbon pool for npp and litterfall.
+    if (any((ipeatland) > 0)) call updateMossC(Cmossmas,nppmosstep,litrfallmoss)
 
     !> Prepare for the carbon balance check. Calculate total litter fall from each
     !! component (leaves, stem, and root) from all causes (normal turnover, drought
     !! and cold stress for leaves, mortality, and disturbance), calculate grid-average
     !! vegetation biomass, litter mass, and soil carbon mass, and litter fall rate.
     !! Also add the bare ground values to the grid-average. If a peatland, we assume no bareground and
-    !! add the moss values instead. Note: peatland soil C is not aggregated from plants but updated
-    !! by humification and respiration from the previous stored value
+    !! add the moss and peat soil values instead. 
     call prepBalanceC(il1, il2, ilg, fcancmx, glealtrm, glfltrdt, &  ! In
                       blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
-                      ipeatland, nppmosstep, pgavscms, humstepmoss, & ! In
+                      ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                       ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
                       litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
                       gleafmas, socrestep, fg, litrfallmoss, & ! In
@@ -821,11 +799,12 @@ contains
       end do
     end do
 
-    !> At the end of the day, find the depth of the peat, update the degree days for moss photosynthesis and the peat bottom layer depth
+    !> At the end of the day, find the depth of the peat, 
     do i = il1,il2
-      if (ipeatland(i) > 0) peatdep(i) = peatDepth(gavgscms(i))
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fens
     end do
-
+    
+    !> then update the degree days for moss photosynthesis and the peat bottom layer depth
     call peatDayEnd(il2)
 
     return
@@ -1022,7 +1001,7 @@ contains
     end do ! loop 270
     !
     !>    Add moss GPP and rml to the grid/tile average C fluxes
-    !>    for grid cells which have peatlands
+    !>    for grid cells which have peatlands/moss
     !
     do i = il1,il2
       if (ipeatland(i) > 0) then

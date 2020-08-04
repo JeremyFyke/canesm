@@ -106,10 +106,10 @@ contains
 
           if (ailcg(i,j) > tymaxlai(i,j)) tymaxlai(i,j) = ailcg(i,j)
 
-          if ((.not. leapnow .and. iday == 365) .or. (leapnow .and. iday == 366)) then
+          if ((.not. leapnow .and. iday == 365) .or. (leapnow .and. iday == 366)) then            
             if (tymaxlai(i,j) > zero) then
               grwtheff(i,j) = ((stemmass(i,j) + rootmass(i,j)) &
-                              - (lystmmas(i,j) + lyrotmas(i,j))) / tymaxlai(i,j)
+                              - (lystmmas(i,j) + lyrotmas(i,j))) / tymaxlai(i,j)              
             else
               grwtheff(i,j) = 0.0
             end if
@@ -212,10 +212,7 @@ contains
     real, intent(inout) :: glealtrm(:,:)   !< green leaf litter generated due to mortality \f$(kg C/m^2)\f$
     real, intent(inout) :: stemmass(:,:)   !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: rootmass(:,:)   !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
-    real, intent(inout) :: litrmass(:,:) !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    ! real, intent(inout) :: litrmass(:,:,:) !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
-    ! COMBAK PERLAY
+    real, intent(inout) :: litrmass(:,:,:) !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(inout) :: gleafmas(:,:)   !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: bleafmas(:,:)   !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: tracerStemMass(:,:)  !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
@@ -268,29 +265,24 @@ contains
 
           end select
 
-          ! COMBAK PERLAY
-          litrmass(i,m) = litrmass(i,m) + stemltrm(i,m) &
-                          + rootltrm(i,m) &
-                          + glealtrm(i,m)
-          !         do k = 1,ignd
-          !           if (k == 1) then
-          !             ! The first layer gets the leaf and stem litter. The root litter is given in proportion
-          !             ! to the root distribution
-          !             litrmass(i,m,k) = litrmass(i,m,k) + stemltrm(i,m) &
-          !                                               + rootltrm(i,m) * rmatctem(i,m,k) &
-          !                                               + glealtrm(i,m)
-          !
-          !             if (useTracer > 0) tracerLitrMass(i,m,k) = tracerLitrMass(i,m,k) + tracerStemMort(i,m) &
-          !                                               + tracerRootMort(i,m) * rmatctem(i,m,k) &
-          !                                               + tracerGLeafMort(i,m)
-          !           else
-          !             litrmass(i,m,k) = litrmass(i,m,k) + rootltrm(i,m) * rmatctem(i,m,k)
-          !
-          !             if (useTracer > 0) tracerLitrMass(i,m,k) = tracerLitrMass(i,m,k) + tracerRootMort(i,m) * rmatctem(i,m,k)
-          !
-          !           end if
-          ! 845     continue
-          ! COMBAK PERLAY
+          do k = 1,ignd
+            if (k == 1) then
+              ! The first layer gets the leaf and stem litter. The root litter is given in proportion
+              ! to the root distribution
+              litrmass(i,m,k) = litrmass(i,m,k) + stemltrm(i,m) &
+                                                + rootltrm(i,m) * rmatctem(i,m,k) &
+                                                + glealtrm(i,m)
+  
+              if (useTracer > 0) tracerLitrMass(i,m,k) = tracerLitrMass(i,m,k) + tracerStemMort(i,m) &
+                                                + tracerRootMort(i,m) * rmatctem(i,m,k) &
+                                                + tracerGLeafMort(i,m)
+            else
+              litrmass(i,m,k) = litrmass(i,m,k) + rootltrm(i,m) * rmatctem(i,m,k)
+  
+              if (useTracer > 0) tracerLitrMass(i,m,k) = tracerLitrMass(i,m,k) + tracerRootMort(i,m) * rmatctem(i,m,k)
+  
+            end if
+          end do 
         end do ! loop 840
       end do ! loop 835
     end do ! loop 830

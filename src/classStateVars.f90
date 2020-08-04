@@ -382,8 +382,10 @@ module classStateVars
 
     real, allocatable, dimension(:) :: WTBLACC !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: CSZROW  !<
-    real, allocatable, dimension(:) :: DLONROW !<
-    real, allocatable, dimension(:) :: DLATROW !<
+    real, allocatable, dimension(:) :: DLONROW !< Longitude of grid cell (east of Greenwich) [degrees]
+    real, allocatable, dimension(:) :: DLATROW !< Latitude of grid cell [degrees]
+    real, allocatable, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
+    real, allocatable, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
     real, allocatable, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
     real, allocatable, dimension(:) :: RHOSROW !< Density of snow \f$[kg m^{-3}]\f$
     real, allocatable, dimension(:) :: FDLROW  !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
@@ -1156,6 +1158,8 @@ contains
     allocate(class_rot% CSZROW  (nlat), &
              class_rot% DLONROW (nlat), &
              class_rot% DLATROW (nlat), &
+             class_rot% lonIndexROW (nlat), &
+             class_rot% latIndexROW (nlat), &
              class_rot% FCLOROW (nlat), &
              class_rot% RHOSROW (nlat), &
              class_rot% FDLROW  (nlat), &

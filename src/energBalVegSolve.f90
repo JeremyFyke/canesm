@@ -358,22 +358,19 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !
   !-----------------------------------------------------------------------
   !     * INITIALIZATION AND PRE-ITERATION SEQUENCE.
-  !===================== CTEM =====================================\
   !
   do I = 1,ILG
     QSWNVC(I) = 0.0
     !    initialize QSWNVG to be used in mossPht.f90 ---
-    if (ipeatland(i) > 0) then
+    if (ipeatland(i) > 0) then !FLAG, why is this needed only for peatlands? JM
       qswnvg(i) = 0.0
     end if
   end do
 
-  !===================== CTEM =====================================/
-  !
   if (ITCG < 2) then
     ITERMX = 50
   else
-    ITERMX = 12      ! was 5 YW March 27, 2015
+    ITERMX = 12    
   end if
   !      IF (ISNOW==0) THEN
   !          EZERO=0.0
@@ -693,6 +690,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
         else
           ievap(i) = ievapmoss(i)
           evbeta(i) = cevapmoss(i)
+          if (ipeatland(i) > 2) print*,'Warning: energBalVegSolve - check if correctly setup for ipeatland > 2'
         end if
         QZERO(I) = EVBETA(I) * Q0SAT(I) + (1.0 - EVBETA(I)) * QAC(I)
         if (QZERO(I) > QAC(I) .and. IEVAP(I) == 0) then

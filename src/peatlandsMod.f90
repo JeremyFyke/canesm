@@ -8,7 +8,7 @@ module peatlandsMod
 
   ! Subroutines contained in this module:
   public  :: mossPht
-  public  :: hetresPeat
+  public  :: updateMossC
   public  :: peatDayEnd
   public  :: peatDepth
 
@@ -122,7 +122,7 @@ contains
 
     do i =  il1,il2 ! loop 200
 
-      if (ipeatland(i) > 0) then ! only do for peatland regions.
+      if (ipeatland(i) > 0) then ! only do for regions with moss.
         
         tsurf(i) = tsurfk(i) - tfrez
         tmossk(i) = tsurfk(i)
@@ -315,288 +315,23 @@ contains
     return
   end subroutine mossPht
   !! @}
-
   ! ---------------------------------------------------------------------------------------------------
-
-  !> \ingroup peatlandsmod_hetresPeat
+  !> \ingroup peatlandsmod_peatDayEnd
   !! @{
-  !> Grid average peat soil heterotrophic respiration subroutine (equations are in module-level description)
-  !> @author Yuanqiao Wu, J. Melton
-  subroutine  hetresPeat (il1, il2, ilg, ipeatland, & ! In
-                          isand, litrmsmoss, peatdep, wtable, & ! In
-                          tbar, thliq, thice, thpor, & ! In
-                          bi, zbotw, delzw, psisat, &! In
-                          useTracer, tracerMossLitrMass, & ! In
-                          litresms, socresp, resoxic, resanoxic, & ! Out
-                          litResMossTracer, soCResPeatTracer) ! Out
-
-    use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, bsrateltms, TFREZ
-    use generalUtils,  only : abandonCell
-    
-    implicit none
-
-    integer, intent(in) :: il1, il2, ilg
-    integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-                                    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-                                    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-                                    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-                                    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
-    integer, dimension(ilg,ignd), intent(in) :: isand   !<
-    integer, dimension(ilg), intent(in) :: ipeatland    !< peatland flag, 0 = not peatland, 1 = bog, 2 = fen
-    real, dimension(ilg), intent(in) :: peatdep         !< peat depth (m)
-    real, dimension(ilg), intent(in) :: litrmsmoss      !<
-    real, dimension(ilg,ignd), intent(in) :: thliq      !<
-    real, dimension(ilg,ignd), intent(in) :: thice      !<
-    real, dimension(ilg,ignd), intent(in) :: thpor      !<
-    real, dimension(ilg,ignd), intent(in) :: bi         !<
-    real, dimension(ilg,ignd), intent(in) :: zbotw      !< bottom of soil layers (m)
-    real, dimension(ilg,ignd), intent(in) :: delzw      !< thicknesses of the soil layers (m)
-    real, dimension(ilg,ignd), intent(in) :: psisat     !< saturated matrix potential in soil (m)
-    real, dimension(ilg), intent(in) :: wtable          !< water table (m)
-    real, dimension(ilg,ignd), intent(in) :: tbar       !< soil temperature (K)
-    real, intent(in) :: tracerMossLitrMass(:)           !< Tracer mass in moss litter, \f$kg C/m^2\f$
-
-    real, dimension(ilg), intent(out) :: litresms        !< moss litter respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg), intent(out) :: socresp         !< soil C respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg), intent(out) :: resoxic         !< respiration rate of the oxic compartment (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg), intent(out) :: resanoxic       !< respiration rate of the oxic compartment (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, intent(out) :: litResMossTracer(ilg)           !< Tracer moss litter respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, intent(out) :: soCResPeatTracer(ilg)           !< Tracer heterotrophic repsiration from peat soil (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-
-    !     internal variables
-    integer :: i,j
-    real :: Cso (ilg)            !< carbon mass in the oxic compartment (\f$kg C m^{-2}\f$)
-    real :: Csa (ilg)            !< carbon mass in the anxic compartment (\f$kg C m^{-2}\f$)
-    ! real :: tracerCso (ilg)      !< Tracer carbon mass in the oxic compartment (\f$kg C m^{-2}\f$)
-    ! real :: tracerCsa (ilg)      !< Tracer carbon mass in the anxic compartment (\f$kg C m^{-2}\f$)
-    real :: fto(ilg)             !< temperature factor of the oxic soil respiration
-    real :: fta(ilg)             !< temperature factor of the anoxic soil respiration
-    real :: tsoilo(ilg)          !< average temperature in the oxic compartment(C)
-    real :: tsoila(ilg)          !< average temperature of the anoxic compartment (C)
-    real :: ewtable(ilg)         !< effective water table depth (m)
-    real :: ratescpo(ilg)        !< oxic respiration rate constant(\f$\mu mol CO_2 [kg C]^{-2} s^{-1}\f$)
-    real :: ratescpa(ilg)        !< anoxic respiration rate constant(\f$\mu mol CO_2 [kg C]^{-2} s^{-1}\f$)
-    real :: psi(ilg,ignd)        !< matrix potential of soil layers (Pa)
-    real :: q10funcms(ilg)       !< q10 fuction for moss litter respiration
-    real :: ltrmosclms(ilg)      !< moisture scale for litter respiration
-    real :: litrtempms(ilg)      !< temperature of the moss litter
-    real :: litrq10ms(ilg)       !< q10 coefficient as a functon of T (as in CTEM)
-    real :: soilq10o(ilg)        !< q10 coefficient of oxic soil
-    real :: soilq10a(ilg)        !< q10 coefficient of anoxic soil
-    integer :: lewtable(ilg)     !< layer index of the water table layer
-    integer :: indexLastPermLayer !index of the last permable layer in the ground column 
-    !    ------------------------------------------------------------------
-    
-    ! Initialization
-    litresms(:) = 0.0
-    socresp(:) = 0.0
-    resoxic(:) = 0.0
-    resanoxic(:) = 0.0
-    tsoilo(:) = 0.0
-    tsoila(:) = 0.0
-    litResMossTracer = 0.
-    soCResPeatTracer = 0.
-
-    do i = il1,il2
-
-      if (ipeatland(i) > 0) then ! only operate on peat tiles
-
-        !> Calculate soil respiration from peat
-
-        !> Find the effective water table depth 
-        ewtable(i) = wtable(i)
-        
-        ! And the layer index of the water table to divide the peat soil into two compartments
-        if (ewtable(i) <= 0.0) then ! flooded
-          lewtable(i) = 0
-        else if (ewtable(i) > 0.0 .and. ewtable(i) <= 0.1) then ! below ground surface but in the moss layer
-          lewtable(i) = 1
-        else if (ewtable(i) > 999.) then 
-          call abandonCell('unitialized water table detected in hetresPeat')
-        else ! deeper in the soil column.
-          do j = 1,ignd
-            if (ewtable(i) < zbotw(i,j)) exit
-            lewtable(i) = j + 1
-          end do
-        end if
-
-        ! Find in the index of the last permeable layer in the ground column
-        do j = 2,ignd 
-          indexLastPermLayer = j - 1
-          if (delzw(i,j) < 0.0001) exit           
-        end do
+  !> At the end of the day update the moss carbon pool
+  !> @author Joe Melton 
+  subroutine updateMossC(Cmossmas,nppmosstep,litrfallmoss)
   
-        !> Find the temperature in litter, oxic soil and anoxic soil in kelvin
-        !! lewtable is the layer index of the water table layer, lewtable = 0
-        !! indicates WTD is above the ground surface.
-        !! Set the oxic layer temperature to dctmin (minimum soil respiration
-        !! temperature) when the entire soil is in the anoxic zone.
-
-        if (lewtable(i) == 0) then ! WT is at or above the surface
-
-          do j = 1,indexLastPermLayer ! so find the temp of the total soil column.
-            ! FLAG JM - this might not be appropriate for runs with the newer deeper soils and 20 layers. There 
-            ! likely should be weighting by where in the column the temperatures are coming from, rather than thickness. So deeper have 
-            ! less impact since respiration is reduced at depth anyway. Could use the reduction with depth from the 
-            ! multilayer soil C scheme. March 24 2020.
-            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j) 
-          end do
-          tsoila(i) = tsoila(i) / zbotw(i,indexLastPermLayer)
-          tsoilo(i) = dctmin 
-
-        else if (lewtable(i) == 1) then ! WT is in the moss layer
-
-          tsoilo(i) = tbar(i,1) ! oxic temperature is just the temperature of the moss layer.
-          do j = 2, indexLastPermLayer
-            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
-          end do
-          ! Assume that, while the true water table depth is somewhere within the moss 
-          ! layer, we can ignore that small contribution to the tsoila calculation.
-          tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - delzw(i,1))
-        
-        else ! WT is below layer 1
-
-          do j = 1, lewtable(i) - 1
-            tsoilo(i) = tsoilo(i) + tbar(i,j) * delzw(i,j)
-          end do
-          ! add in the partial layer contribution.
-          tsoilo(i) = tsoilo(i) + tbar(i,lewtable(i)) * (ewtable(i) - zbotw(i,lewtable(i) - 1))
-          tsoilo(i) = tsoilo(i) / ewtable(i)
-          
-          do j = indexLastPermLayer,lewtable(i) + 1, - 1
-            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
-          end do
-          tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) 
-          tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
-
-        end if
-        print*,'tsoils',tsoilo(i),tsoila(i)
-        print*,'peatdep,ewtable',peatdep(i),ewtable(i)
-        !> Calculate the temperature multiplier (ftsocres) for oxic and anoxic
-        !! soil compartments
-
-        soilq10o(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoilo(i) - tfrez))))
-        soilq10a(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - (tsoila(i) - tfrez))))
-
-        fto(i) = soilq10o(i) ** (0.1 * (tsoilo(i) - tfrez - 15.0))
-        fta(i) = soilq10a(i) ** (0.1 * (tsoila(i) - tfrez - 15.0))
-
-        !> Find the heterotrophic respiration rate constant in the oxic and
-        !! anoxic (unit in yr-1), based on Fig.2b in Frolking 2001
-
-        if (ipeatland(i) == 1) then ! bogs
-          if (ewtable(i) < 0.0) then ! flooded
-
-            ratescpo(i) = 0.0
-            ratescpa(i) = -0.183 * exp(-18.0 * peatdep(i)) + 0.03 * peatdep(i) + 0.0134
-
-          else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
-
-            ratescpo(i) = 0.009 * (1. - exp(-20. * ewtable(i))) + 0.015 * ewtable(i)
-            ratescpa(i) = 0.009 * exp(-20. * ewtable(i)) - 0.183 * exp(-18. * peatdep(i)) - 0.015 * ewtable(i) + 0.0044
-
-          else if (ewtable(i) >= 0.30) then ! deeper in the soil column
-
-            ratescpo(i) = 0.0134 - 0.183 * exp(-18. * ewtable(i)) + 0.003 * ewtable(i)
-            ratescpa(i) = -0.183 * exp(-18. * peatdep(i)) + 0.003 * (peatdep(i) - wtable(i)) &
-                          + 0.183 * exp(-18. * ewtable(i))
-            ! ratescpa(i)=-0.183*exp(-18*peatdep(i))+0.003*(peatdep(i)-wtable(i))+0.183*exp(-18*ewtable(i))-0.004504   ! for continuity
-          end if
-        else if (ipeatland(i) == 2) then ! fens
-          if (ewtable(i) < 0.0) then ! flooded
-
-            ratescpo(i) = 0.0
-            ratescpa(i) = 0.01512 - 1.12 * exp(-25. * peatdep(i))
-
-          else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
-
-            ratescpo(i) = -0.01 * exp(-40. * ewtable(i)) + 0.015 * ewtable(i) + 0.01
-            ratescpa(i) = abs(-0.01 * exp(-40. * ewtable(i)) - 1.12 * exp(-25. * &
-                          peatdep(i)) + 0.015 * ewtable(i) + 0.005119)
-
-          else if (ewtable(i) >= 0.30) then ! deeper in the soil column
-
-            ratescpo(i) = 0.01512 - 1.12 * exp(-25 * ewtable(i))
-            ratescpa(i) = -1.12 * (exp(-25. * peatdep(i)) - exp(-25. * ewtable(i)))
-          end if
-        end if
-
-        !>  Convert respiration rates from kg c/kg c.year to u-mol co2/kgC/s
-        ratescpo(i) = 2.64 * ratescpo(i)
-        ratescpa(i) = 2.64 * ratescpa(i)
-
-        !> Find the carbon storage in oxic and anoxic compartments (Cso. Csa)
-        !! The water table depth delineates the oxic and anoxic compartments.
-        !! functions (R**2 = 0.9999) determines the carbon content of each
-        !! compartment from a peat bulk density profile based on unpulished
-        !! data from P.J.H. Richard (described in fig. 1, Frokling et al.(2001)
-        !! conversion of peat into carbon with 48.7% (Mer Bleue unpublished data,
-        !! Moore)
-
-        Cso(i) = peatStorage(ewtable(i))
-        Csa(i) = peatStorage(peatdep(i)) - Cso(i)
-        print*,'peat storage',Cso(i),Csa(i)
-        !> Find the soil respiration rate in Cso and Csa umol/m2/s.
-        !! Moisture multiplier (0.025) indicates rate reduction in decomposition due
-        !! to anoxia (Frolking et al. 2001), only applied to anoxic layer
-
-        resoxic(i)   = ratescpo(i) * Cso(i) * fto(i)
-        resanoxic(i) = ratescpa(i) * Csa(i) * fta(i) * 0.025
-        socresp(i)   = resoxic(i) + resanoxic(i)
-
-        !> Calculate litter respiration of moss
-
-        !> First find the matrix potential of the soil layers
-        do j = 1,ignd
-          if (isand(i,j) == - 3 .or. isand(i,j) == - 4) then  ! ice or rock
-            psi(i,j) = 10000.0 ! a large number so that ltrmoscl = 0.2
-          else ! soils
-            if (thliq(i,j) + thice(i,j) + 0.01 < thpor(i,j) .and. tbar(i,j) < 273.16) then
-              psi(i,j) = 0.001
-            else if (thice(i,j) > thpor(i,j)) then
-              psi(i,j) = 0.001   ! set to saturation
-            else
-              psi(i,j) = psisat(i,j) * (thliq(i,j) / (thpor(i,j) - thice(i,j))) ** ( - bi(i,j))
-            end if
-          end if
-        end do ! loop 60
-
-        !> Litter in peatlands can be saturated so we limit the rate by high
-        !! moisture level similar to soil in CTEM, but less effectively (the
-        !! min moisture factor is at 0.5 for moss litter but at 0.2 for soil).
-
-        ! limit of ltrmoscalms at saturation. The matric potential of the litter 
-        ! layer is assumed to be the same as the moss layer (psi(i,1))
-        if (psi(i,1) > 10000.0) then
-          ltrmosclms(i) = 0.2
-        else if (psi(i,1) <= 10000.0 .and. psi(i,1) >  6.0) then
-          ltrmosclms(i) = 1.0 - 0.8 * ((log10(psi(i,1)) - log10(6.0)) / (log10(10000.0) - log10(6.0))) ** 1
-        else if (psi(i,1) <= 6.0 .and. psi(i,1) > 4.0) then
-          ltrmosclms(i) = 1.0
-        else if (psi(i,1) <= 4.0 .and. psi(i,1) > psisat(i,1)) then
-          ltrmosclms(i) = 1.0 - 0.99 * ((log10(4.0) - log10(psi(i,1))) / (log10(4.0) - log10(psisat(i,1))))
-        else if (psi(i,1) <= psisat(i,1)) then
-          ltrmosclms(i) = 0.01
-        end if
-
-        ltrmosclms(i) = max(0.0,min(ltrmosclms(i),1.0))
-
-        !> Find the temperature factor for moss litter respiration
-        litrtempms(i) = tbar(i,1) - tfrez
-        litrq10ms(i) = tanhq10(1) + tanhq10(2) * (tanh(tanhq10(3) * (tanhq10(4) - litrtempms(i))))
-        q10funcms(i) = litrq10ms(i) ** (0.1 * (litrtempms(i) - 15.0))
-
-        !> Calculate the litter respiration rate in mosses and converts it
-        !! from kg c/kg c.year to u-mol co2/kg c.s using 2.64
-        litresms(i) = ltrmosclms(i) * litrmsmoss(i) * bsrateltms * 2.64 * q10funcms(i)
-
-      end if ! ipeatland
-    end do ! i loop
-    return
-
-  end subroutine hetresPeat
-
-  ! ---------------------------------------------------------------------------------------------------
+  real, intent(in) :: nppmosstep(:) !< moss npp \f$(kg C/m^2/timestep)\f$
+  real, intent(in) :: litrfallmoss(:) !< moss litter fall \f$(kg C/m^2/timestep)\f$
+  real, intent(inout) :: Cmossmas(:) !< C in moss biomass, \f$kg C/m^2\f$
+  
+  Cmossmas = Cmossmas + nppmosstep - litrfallmoss
+  
+end subroutine updateMossC
+!! @}
+! ---------------------------------------------------------------------------------------------------
+  
   !> \ingroup peatlandsmod_peatDayEnd
   !! @{
   !> At the end of the day update the degree days for moss photosynthesis and the peat bottom layer depth
@@ -636,8 +371,8 @@ contains
         pddgat(i) = pddgat(i) + taaccgat_t(i) - tfrez
       end if
 
-      !> Update peatland bottom layer depth
-      if (ipeatlandgat(i) > 0) then
+      !> Update peatland bottom layer depth for fens and bogs 
+      if (ipeatlandgat(i) == 1 .or. ipeatlandgat(i) == 2) then
         do k = 1,ignd
           if (peatdepgat(i) < zbot(k)) exit
           botlyr = k
@@ -665,19 +400,20 @@ contains
   !> Calculate the peat depth based on equation 18 in Wu, Verseghy, Melton 2016 GMD.
   !! @author Y. Wu, J. Melton
   !!
-  real function peatDepth (gavgscms)
+  real function peatDepth (peatSoilC)
 
     implicit none
 
-    real, intent(in) :: gavgscms  !< Tile averaged soil c mass, \f$kg c/m^2\f$
+    real, intent(in) :: peatSoilC  !< Peat Soil C mass, \f$kg C/m^2\f$
 
     ! Calculate the peat depth based on equation 18 in Wu, Verseghy, Melton 2016 GMD.
     ! Since peatlands are run over tiles this uses the tile average soil mass (so only over
     ! the peat tile). 
-    !NOTE gavgscms is, itself, based on peat depth (see peatStorage below), so it is a bit 
-    ! circular. JM Mar 2020.
+    !NOTE peatSoilC is, itself, based on peat depth (see peatStorage below), so this is just 
+    ! used to update the peat depth as the peat soil C pool changes
+
     peatDepth = ( -72067.0 + sqrt((72067.0 **2) - (4.0 * 4056.6 &
-                * ( -gavgscms * 1000 / 0.487)))) / (2. * 4056.6)
+                * ( -peatSoilC * 1000 / 0.487)))) / (2. * 4056.6)
   end function peatDepth
   !! @}
 
@@ -882,115 +618,5 @@ contains
   !! PFT-specific transmissivities, and time-varying LAI and fractional PFT
   !! coverages (Verseghy, 2012) \cite Verseghy2012-c0e.
   !!
-  !!
-  !! Peatland soil heterotrophic respiration
-  !!
-  !! Over the non-peatland fraction, HR is calculated
-  !! as the sum of the respiration from litter and soil carbon pools as in the
-  !! original version of CTEM (Arora, 2003). The soil C pool over the
-  !! non-peatland areas is assumed to be exponentially distributed with depth
-  !! (Arora, 2003). In peatlands a large amount of humic soil is generally
-  !! located in the permanently saturated zone and the bulk density increases
-  !! with soil depth (Loisel and Garneau, 2010). Thus, the assumption of
-  !! exponentially decreasing distribution of C content with increasing soil
-  !! depth is not valid in peatlands. We used a quadratic equation to calculate
-  !! the distribution of soil C content over depth based on an empirically
-  !! determined bulk density profile (Frolking et al., 2001).
-  !!
-  !! HR over the peatland fraction of a grid cell is modelled using a two-pool
-  !! approach with a flexible boundary between the pools that depends on the
-  !! depth of the water table:
-  !!
-  !!
-  !! \f$ R_{o}=C_{SOM, o}k_{o}f_{T, {o}} \f$
-  !!
-  !! \f$ R_{a}=C_{SOM, a}k_{a}f_{T, {a}}f_{anoxic} \f$
-  !!
-  !! where o and a denote the oxic and anoxic portions of the soil C pool respectively. The respiration rate \f$R\f$ (unit:
-  !! \f$\mu mol C m^{-2}\f$/s) is obtained from the respiration rate
-  !! coefficient \f$k\f$ (\f$\mu\f$ mol C / kg C / s), the temperature
-  !! functions \f$f_T\f$, the soil C mass \f$C_{SOM}\f$ (kg), and a scaling factor
-  !! \f$f_{anoxic}\f$ after Frolking et al.~(2010, 2001), which represents the
-  !! inhibition of microbial respiration under anoxic conditions. The value of
-  !! this parameter is uncertain, varying in those two papers between 0.001, 0.025
-  !! and 0.1. Based on calibration runs using two of the data sets described below
-  !! (MB-Bog and AB-Fen), we adopted a value of 0.025. \f$Q_{10}\f$ is calculated using
-  !! a hyperbolic tan function of the soil temperatures (\f$T_s)\f$ of the oxic
-  !! and anoxic zones (Melton and Arora, 2016), which are in turn functions of
-  !! water table depth. The \f$Q_{10}\f$ values of the anoxic and the oxic
-  !! zones of the soil are indicated as \f$Q_{10, a}\f$ and \f$Q_{10, o}\f$.
-  !! The values of \f$k\f$, \f$f_T\f$, and \f$C_{SOM}\f$ are updated along with the
-  !! water table depth (\f$z_{wt}\f$, unit: m, positive downward) and the peat
-  !! depth (\f$z_p\f$, unit: m) at each CTEM time step. The equations for \f$k\f$
-  !! and \f$C_{SOM}\f$ are derived from Fig. 2 in Frolking et al. (2001), and
-  !! parameterized differently for fens and bogs :
-  !!
-  !!  \f$ f_{T, o} =Q_{10, o}^{\left(\int\limits_{0}^{z_{wt}} T_{j} -15\right)/10} \f$
-  !!
-  !!  \f$ f_{T, {a}} =Q_{10, {a}}^{\left(\int\limits_{z_{wt}}^{z_\mathrm{p}} T_{j} -15\right)/10} \f$
-  !!
-  !! \f$ Q_{10}=1.44+0.56 {tanh}[0.075\left( 46.0-T_{s} \right)] \f$
-  !!
-  !! \f$ T_{s, o}=\int\limits_{0}^{z_{wt}} T_{j} \, /(z_{wt}) \f$
-  !!
-  !! \f$ T_{s, a}=\int\limits_{z_{wt}}^{z_{p}} T_{j} /(z_{p}-z_{wt}) \f$
-  !!
-  !! \f$ k_{o}= 0 \f$ for \f$ z_{wt}<0 \f$
-  !!
-  !!  \f$ k_{o}= k_{1}\left( 1-e^{k_{2}z_{wt}} \right)+k_{3}z_{wt} \f$ for \f$0.3 > z_t \ge 0\f$
-  !!
-  !!  \f$ k_{4}e^{k_{5}z_{wt}}+k_{6}z_{wt}+k_{7} \f$ for \f$ z_{wt}\ge 0.3 \f$
-  !!
-  !! \f$ k_{a}= k_{4}e^{k_{5}z_{p}}+{10k}_{6}z_{p}+k_{7} \f$ for \f$ z_{wt}<0 \f$
-  !!
-  !! \f$ k_{a} = \f$ | \f$ k_1 e^{ k_2 z_{wt} } - k_4 e^{k_5 z_p} -k_3 z_{wt}+k_8 \f$ for \f$0.3>z_{wt} \ge 0 \f$
-  !!
-  !! \f$ k_{a}=  k_{4}{(e}^{k_{5}z_{P-}}e^{k_{5}z_{wt}})+k_{6}\left( z_p-z_{wt} \right)\f$ for \f$ z_{wt}\ge 0.3 \f$
-  !!
-  !! \f$ C_{SOM, o}= 0.487\ast (k_{9}z_{wt}^{2}+k_{10}z_{wt}) \f$
-  !!
-  !!  \f$ C_{SOM, a}= C_{SOM}-C_{SOM, o} \f$
-  !!
-  !! where 0.487 is a parameter that converts from soil mass to soil C content.
-  !! The variation of \f$k_{o}\f$ and \f$k_{a}\f$ with water table depth for
-  !! bogs and fens is shown in Fig. 2 of (Wu et al. 2016) \cite Wu2016-zt. It will be noted that there is a sharp
-  !! transition in decomposition rate at a depth of 0.3 m, reflecting the work of
-  !! Frolking et al. (2001). As noted above, this value is widely accepted
-  !! as a representative estimate of the depth dividing the acrotelm and catotelm.
-  !! In reality, of course, this depth will vary among peatlands.
-  !!
-  !! As only organic soil is considered in peatlands, the peat soil C is updated
-  !! from the humification (C\f$_{hum}\f$, kg C/ m\f$^2\f$ / day) and soil
-  !! respiration from the oxic (\f$R_o\f$ in kg C/ m\f$^2\f$ / day) and
-  !! anoxic (\f$R_a\f$ in kg C/ m\f$^2\f$ / day) components during the
-  !! time step:
-  !!
-  !! \f$ \frac{{dC}_{SOM}}{dt} = C_{hum}-R_{o}-R_{a} \f$
-  !!
-  !! \f$C_{hum}\f$ is calculated as a PFT-dependent fraction of the decomposition
-  !! rate. At the end of each time step, the peat depth (i.e. the depth
-  !! of the organic soil) \f$z_p\f$ is updated from the updated peat C mass
-  !! (C\f$_{SOM}\f$ in kg) by solving the quadratic equation
-  !!
-  !! \f$ z_{p}=
-  !! \frac{{-k}_{10}+\sqrt{k_{10}+\frac{4k_{9}{C}_{SOM}}{0.487}}.
-  !! }{2k_{9}} \f$
-  !!
-  !! The water table depth \f$z_{wt}\f$ is deduced by searching for a soil layer
-  !! below, which the soil is saturated and above which the soil moisture is at or
-  !! below the retention capacity with respect to gravitational drainage. Within
-  !! this soil layer \f$j\f$, \f$z_{wt}\f$ is calculated as
-  !!
-  !! \f$ z_{wt}=z_{{b}, j}-\Delta z\left[
-  !! \frac{\theta_{{l}, j}+\theta_{i, j}-\theta
-  !! _{{ret}, j}}{\theta_{{p}, j}-\theta_{{ret}, j}} \right] \f$
-  !!
-  !! where \f$\Delta z \f$ is the thickness of soil layer (unit: m),
-  !! \f$\theta_l \f$ and \f$\theta_i\f$ are the liquid and frozen water contents
-  !! (unit, m\f$^3\f$ / m\f$^3\f$), \f$\theta_{ret}\f$ and \f$\theta_p\f$ are the
-  !! water retention capacity and the porosity, and \f$z_b\f$ (unit: m) is the
-  !! bottom depth of the soil layer.
-  !!
-
   !> \file
 end module peatlandsMod

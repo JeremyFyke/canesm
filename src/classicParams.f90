@@ -261,6 +261,19 @@ module classicParams
   ! snowInfiltrateRipen parameters: ----------------------
   real :: WSNCAP !< Maximum water retention capacity of the snow pack (weight percentage)
 
+  ! calcLandSurfParams parameters:
+
+  ! NOTE: If IWF > 0 in joboptions file, indicating that lateral flow of soil
+  ! water is being modelled, externally derived user-specified values of the
+  ! ponding limit for the four subareas are assigned and the parameters below 
+  ! will be ignored!
+  
+  real :: nonSoilPondLim      !< Bare soil ponding limit for rock surface or glacier (m)  
+  real :: bareSoilPondLim     !< Bare soil ponding limit for soils (m)    
+  real :: buriedGrassPondLim  !< Buried grass under snow ponding limit (m)
+  real :: treePondLim         !< Treed area ponding limit (m)  
+  real :: grassPondLim        !< Grass area ponding  limit (m)  
+
   ! Four-band albedo information
   real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
   real :: ZSNMIN
@@ -852,6 +865,11 @@ contains
         ALDV, &
         ALDN, &
         WSNCAP, &
+        nonSoilPondLim, &
+        bareSoilPondLim, &
+        buriedGrassPondLim, &
+        treePondLim, &
+        grassPondLim, &
         REFF0_LAND, &
         ZSNMIN, &
         ZSNMAX2, &

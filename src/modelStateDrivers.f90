@@ -590,12 +590,8 @@ contains
     real, pointer, dimension(:,:,:) :: bleafmasrow          !< Brown leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$
     real, pointer, dimension(:,:,:) :: stemmassrow          !< Stem mass for each of the CTEM pfts, \f$kg c/m^2\f$
     real, pointer, dimension(:,:,:) :: rootmassrow          !< Root mass for each of the CTEM pfts, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
-    real, pointer, dimension(:,:,:) :: litrmassrow          !< Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: soilcmasrow          !< Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    ! real, pointer, dimension(:,:,:,:) :: litrmassrow          !< Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    ! real, pointer, dimension(:,:,:,:) :: soilcmasrow          !< Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    ! COMBAK PERLAY
+    real, pointer, dimension(:,:,:,:) :: litrmassrow          !< Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    real, pointer, dimension(:,:,:,:) :: soilcmasrow          !< Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, pointer, dimension(:,:,:) :: pstemmassrow         !< Stem mass from previous timestep, is value before fire. used by burntobare subroutine
     real, pointer, dimension(:,:,:) :: pgleafmassrow        !< Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine
     real, pointer, dimension(:,:,:) :: grwtheffrow          !< growth efficiency. change in biomass per year per unit max.
@@ -626,6 +622,7 @@ contains
     real, pointer, dimension(:,:) :: Cmossmas          !< Carbon in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     real, pointer, dimension(:) :: grclarea            !< area of the grid cell, \f$km^2\f$
 
     ! local variables
@@ -672,6 +669,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     grclarea          => vgat%grclarea
     tracerGLeafMass   => tracer%gLeafMassrot
     tracerBLeafMass   => tracer%bLeafMassrot
@@ -936,6 +934,7 @@ contains
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       litrmsmoss = ncGet2DVar(initid, 'litrmsmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      peatSoilC = ncGet2DVar(initid, 'peatSoilC', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -943,13 +942,9 @@ contains
       rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
 
-      ! COMBAK PERLAY
-      litrmassrow = ncGet3DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1], count = [1,1,iccp2,nmos], format = [nlat,nmos,iccp2])
-      soilcmasrow = ncGet3DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1], count = [1,1,iccp2,nmos], format = [nlat,nmos,iccp2])
       ! FLAG the order in the function ncGet4DVar should be checked carefully once this is turned on.
-      ! litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      ! soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      ! COMBAK PERLAY
+      litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
+      soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
 
       ! If a tracer is being used, read in those values.
       if (useTracer > 0) then
@@ -1027,14 +1022,10 @@ contains
             end do
 
             lfstatusrow(i,m,1) = 2
-            ! COMBAK PERLAY
-            litrmassrow(i,m,j) = 0.0
-            soilcmasrow(i,m,j) = 0.0
-            ! do j = 1,iccp2
-            !   litrmassrow(i,m,j,1:ignd)=0.0
-            !   soilcmasrow(i,m,j,1:ignd)=0.0
-            ! end do
-            ! COMBAK PERLAY
+            do j = 1,iccp2
+              litrmassrow(i,m,j,1:ignd)=0.0
+              soilcmasrow(i,m,j,1:ignd)=0.0
+            end do
           end do ! nmtest
         end do ! nltest
 
@@ -1124,18 +1115,14 @@ contains
     real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
     real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
     real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    ! COMBAK PERLAY
-    real, pointer, dimension(:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:) :: soilcmasrow
-    ! real, pointer, dimension(:,:,:,:) :: litrmassrow
-    ! real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    ! COMBAK PERLAY
+    real, pointer, dimension(:,:,:,:) :: litrmassrow
+    real, pointer, dimension(:,:,:,:) :: soilcmasrow
     integer, pointer, dimension(:,:,:) :: lfstatusrow
     integer, pointer, dimension(:,:,:) :: pandaysrow
     real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     ! local
     integer :: k
 
@@ -1168,6 +1155,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     tracerGLeafMass   => tracer%gLeafMassrot
     tracerBLeafMass   => tracer%bLeafMassrot
     tracerStemMass    => tracer%stemMassrot
@@ -1211,10 +1199,10 @@ contains
     call ncPut2DVar(rsid, 'GRO', GROROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
     call ncPut2DVar(rsid, 'maxAnnualActLyr', maxAnnualActLyr,start = [lonIndex,latIndex,1], count = [1,1,nmos])
 
-    ! If the peatland module is on, the SDEP reflects the peat depth so can change throughout a run. 
+    ! If the peatland module is on for bogs or fens, the SDEP reflects the peat depth so can change throughout a run. 
     ! as a result, the SDEP needs to be written back to the restart file. If this is the case, for simplicity,
-    ! write the SDEP for all tile in the grid cell. 
-    if (any(ipeatlandrow /= 0)) call ncPut2DVar(rsid, 'SDEP', SDEPROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+    ! write the SDEP for all tiles in the grid cell. 
+    if (any(ipeatlandrow == 1 .or. ipeatlandrow == 2)) call ncPut2DVar(rsid, 'SDEP', SDEPROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
     
     if (ctem_on) then
       call ncPut3DVar(rsid, 'fcancmx', fcancmxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1222,20 +1210,16 @@ contains
       call ncPut3DVar(rsid, 'bleafmas', bleafmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stemmass', stemmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass', rootmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      ! COMBAK PERLAY
-      call ncPut3DVar(rsid, 'litrmass', litrmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,iccp2,nmos])
-      call ncPut3DVar(rsid, 'soilcmas', soilcmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,iccp2,nmos])
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-
-      ! do k = 1,ignd
-      !   call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-      !   call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-      ! end do
-      ! COMBAK PERLAY
+      do k = 1,ignd
+        call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+        call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+      end do
       call ncPut3DVar(rsid, 'lfstatus', real(lfstatusrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'pandays', real(pandaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'Cmossmas', Cmossmas,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'litrmsmoss', litrmsmoss,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'peatSoilC', peatSoilC,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'dmoss', dmoss,start = [lonIndex,latIndex,1], count = [1,1,nmos])
 
       ! If a tracer is being used,read in those values.
@@ -1289,10 +1273,8 @@ contains
     use ctemStateVars, only : c_switch, vrot, tracer
     use classicParams, only : icc, nmos
     use outputManager, only : checkForTime
-    ! COMBAK PERLAY
-    ! use tracerModule, only : convertTracerUnits
-    ! COMBAK PERLAY
-
+    use tracerModule, only : convertTracerUnits
+    
     implicit none
 
     character( * ), intent(in) :: inputRequested
@@ -1471,9 +1453,7 @@ contains
       end if
 
       ! Convert the units of the tracer depending on the tracer being simulated.
-      ! COMBAK PERLAY
-      ! tracerco2conc = convertTracerUnits(tracerco2conc)
-      ! COMBAK PERLAY
+      tracerco2conc = convertTracerUnits(tracerco2conc)
 
     case ('CH4') ! Methane concentration
 
@@ -1802,9 +1782,7 @@ contains
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
     use classicParams, only : nmos
     use generalUtils,  only : abandonCell
-    ! COMBAK PERLAY
-    ! use tracerModule, only : convertTracerUnits
-    ! COMBAK PERLAY
+    use tracerModule, only : convertTracerUnits
 
     implicit none
 
@@ -1871,9 +1849,7 @@ contains
       end if
 
       ! Convert the units of the tracer depending on the tracer being simulated.
-      ! COMBAK PERLAY
-      ! tracerco2conc = convertTracerUnits(tracerco2conc)
-      ! COMBAK PERLAY
+      tracerco2conc = convertTracerUnits(tracerco2conc)
 
     case ('CH4')
 

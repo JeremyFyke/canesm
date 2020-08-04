@@ -33,6 +33,7 @@ contains
   subroutine abandonCell (errmsg)
 
     use classStateVars, only : class_rot
+    use ctemStateVars, only : c_switch
 
     implicit none
 
@@ -40,16 +41,31 @@ contains
 
     real, pointer, dimension(:) :: DLONROW !<
     real, pointer, dimension(:) :: DLATROW !<
+    real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
+    real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
+    logical, pointer            :: projectedGrid
 
-    DLATROW => class_rot%DLATROW
-    DLONROW => class_rot%DLONROW
+    DLATROW         => class_rot%DLATROW
+    DLONROW         => class_rot%DLONROW
+    latIndexROW     => class_rot%latIndexROW
+    lonIndexROW     => class_rot%lonIndexROW
+    projectedGrid   => c_switch%projectedGrid
 
     run_model = .false.
     if (present(errmsg)) then
-      print * ,errmsg
-      print * ,'exiting cell: ',DLONROW,DLATROW
+      print*,errmsg
+      if (.not. projectedGrid) then 
+        print*,'exiting cell: ',DLONROW,DLATROW
+      else 
+        print*,'exiting index: ',lonIndexROW,latIndexROW
+      end if 
     end if
-    print * ,'died on',DLONROW,DLATROW
+    if (.not. projectedGrid) then 
+      print*,'died on',DLONROW,DLATROW
+    else 
+      print*,'died on index',lonIndexROW,latIndexROW
+    end if 
+    
     return
 
   end subroutine abandonCell
@@ -506,14 +522,14 @@ contains
     real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
     real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
     real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    real, pointer, dimension(:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:) :: soilcmasrow
+    real, pointer, dimension(:,:,:,:) :: litrmassrow
+    real, pointer, dimension(:,:,:,:) :: soilcmasrow
     integer, pointer, dimension(:,:,:) :: lfstatusrow
     integer, pointer, dimension(:,:,:) :: pandaysrow
     real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
     real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-
+    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size
@@ -548,6 +564,7 @@ contains
     Cmossmas          => vrot%Cmossmas
     litrmsmoss        => vrot%litrmsmoss
     dmoss             => vrot%dmoss
+    peatSoilC         => vrot%peatSoilC
     FCANROT           => class_rot%FCANROT
     FAREROT           => class_rot%FAREROT
     TBARROT           => class_rot%TBARROT
@@ -641,8 +658,8 @@ contains
 
 
     checksum = 0
-    allocate(Peatlands(SIZE(Cmossmas) + SIZE(litrmsmoss) + SIZE (dmoss)))
-    Peatlands = (/ pack(Cmossmas, .true.),pack(litrmsmoss, .true.),pack(dmoss, .true.) /)
+    allocate(Peatlands(SIZE(Cmossmas) + SIZE(litrmsmoss) + SIZE (dmoss) + SIZE(peatSoilC)))
+    Peatlands = (/ pack(Cmossmas, .true.),pack(litrmsmoss, .true.),pack(dmoss, .true.) ,pack(peatSoilC, .true.) /)
     do k = 1,SIZE(Peatlands)
       checksum = checksum + bitcount(Peatlands(k))
     end do
