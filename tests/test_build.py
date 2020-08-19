@@ -42,13 +42,13 @@ def test_build():
             raise ValueError('unrecognized runmode')
 
         # check that the execs have been produced
-        check_for_exes(exes)
+        check_for_exes(exes, job)
 
         # raise error if any failed
         for exe, exe_info in exes.items():
             assert exe_info['exists']
 
-def check_for_exes(exes):
+def check_for_exes(exes, job):
     """
         Given a dictionary describing the desired executables, confirm that they have been
         compiled successfully
