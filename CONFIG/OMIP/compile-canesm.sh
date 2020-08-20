@@ -50,34 +50,19 @@ strict_check $flgs $runid compile canesm.cfg compile_${runid}
 # Compile CanNEMO
 #================
 echo "Compiling CanNEMO..."
-NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
 
-if (( clean_compile == 1 )); then
-    # clean files to ensure clean compilation
-    NEMO_tmp_build_dirs="BLD WORK"
-    for tmpdir in $NEMO_tmp_build_dirs; do
-        dir2clean=${NEMO_build_dir}/${nemo_config}/${tmpdir}
-        [[ -d "$dir2clean" ]] && rm -rf $dir2clean 
-    done
-fi
+# build array of arguments for build-nemo 
+#   -> array needed to handle space delimited list that may come from add_key/del_key
+NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
+nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch} )
+[[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
+[[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
+(( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
 
-# navigate to build location and get compilation environment
-cd $NEMO_build_dir
-source comp_env
+# compile and save nemo executable
+# Note: we may prefer to save the executable in the same way as the other executables
+echo 'build-nemo -p $CCRNSRC/executables -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+build-nemo -p $CCRNSRC/executables -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
 
-# build additional argument list
-add_nemo_opts=""
-[[ -n "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
-[[ -n "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
-
-# compile
-./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
 echo "DONE!"
-
-# save exe
-save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec
-
-# navigate back to working directory and link a build-nemo link
-cd $WRK_DIR
-rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
 echo "Check for compilation errors in .compile-canesm-* !"
