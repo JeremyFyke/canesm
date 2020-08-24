@@ -1299,7 +1299,7 @@ contains
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                      anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                      litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
-                     ipeatlandgat, pddgat, tracerCO2gat, &
+                     peatSoilCgat, pddgat, tracerCO2gat, &
                      bnfgat, bnfveggat, bnf_anthropgat, bnf_naturalgat, &
                      soilPHgat, nfertilgat, ndepositgat, nh4_massgat, &
                      no3_massgat, nitrifgat, nitrifveggat, no_nitgat, &
@@ -1382,7 +1382,7 @@ contains
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                      litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
-                     ipeatlandrow, pddrow, tracerCO2rot, &
+                     peatSoilCrow, pddrow, tracerCO2rot, &
                      bnfrow, bnfvegrow, bnf_anthroprow, &
                      bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow, &
                      nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow, &
@@ -1472,11 +1472,8 @@ contains
                          gleafmasgat(ilg,icc), gleafmasgat_ns(ilg,icc), &
                          gleafmasgat_s(ilg,icc), bleafmasgat(ilg,icc), &
                          flhrlossgat(ilg,icc), &
-                         ! COMBAK PERLAY
-                         soilcmasgat(ilg,iccp2), litrmassgat(ilg,iccp2)
-    ! soilcmasgat(ilg,iccp2,ignd), litrmassgat(ilg,iccp2,ignd)
-    ! COMBAK PERLAY
-    !
+     			 soilcmasgat(ilg,iccp2,ignd), litrmassgat(ilg,iccp2,ignd)
+
     integer, intent(out) :: pandaysgat(ilg,icc), lfstatusgat(ilg,icc), &
                             colddaysgat(ilg,2)
     logical, intent(out) :: pftexistgat(ilg,icc)
@@ -1542,13 +1539,9 @@ contains
                          rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
                          re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
                          vcmax0gat(ilg,icc), &
-                         ! COMBAK PERLAY
-                         litresveggat(ilg,iccp2), &
-                         soilcresveggat(ilg,iccp2)
-    !        litresveggat(ilg,iccp2,ignd), &
-    ! &      soilcresveggat(ilg,iccp2,ignd)
-    ! COMBAK PERLAY
-    !
+                         litresveggat(ilg,iccp2,ignd), &
+                         soilcresveggat(ilg,iccp2,ignd)
+    
     real, intent(in) :: fcancmxrow(nlat,nmos,icc), &
                         ailcgsrow(nlat,nmos,icc), fcancsrow(nlat,nmos,icc), &
                         fcancrow(nlat,nmos,icc), &
@@ -1577,12 +1570,8 @@ contains
                         gleafmasrow(nlat,nmos,icc), gleafmasnsrow(nlat,nmos,icc), &
                         gleafmassrow(nlat,nmos,icc), bleafmasrow(nlat,nmos,icc), &
                         flhrlossrow(nlat,nmos,icc), &
-                        ! COMBAK PERLAY
-                        soilcmasrow(nlat,nmos,iccp2), &
-                        litrmassrow(nlat,nmos,iccp2)
-    ! &      soilcmasrow(nlat,nmos,iccp2,ignd), &
-    ! &      litrmassrow(nlat,nmos,iccp2,ignd)
-    ! COMBAK PERLAY
+                        soilcmasrow(nlat,nmos,iccp2,ignd), &
+                        litrmassrow(nlat,nmos,iccp2,ignd)
     !
     integer, intent(in) :: pandaysrow(nlat,nmos,icc), lfstatusrow(nlat,nmos,icc), &
                            colddaysrow(nlat,nmos,2)
@@ -1646,12 +1635,9 @@ contains
     real, intent(in) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                         nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                         autoresvegrow(nlat,nmos,icc), &
-                        ! COMBAK PERLAY
-                        litresvegrow(nlat,nmos,iccp2), &
-                        soilcresvegrow(nlat,nmos,iccp2), &
-    ! &      litresvegrow(nlat,nmos,iccp2,ignd), &
-    ! &      soilcresvegrow(nlat,nmos,iccp2,ignd)
-    ! COMBAK PERLAY
+                        litresvegrow(nlat,nmos,iccp2,ignd), &
+                        soilcresvegrow(nlat,nmos,iccp2,ignd)
+   
                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
                         rootns2srow(nlat,nmos,icc), re_alloc_s2lrow(nlat,nmos,icc), &
                         re_alloc_r2lrow(nlat,nmos,icc), re_alloc_sr2lrow(nlat,nmos,icc), &
@@ -1672,16 +1658,14 @@ contains
     !    --peatland variables
     real, intent(in)  :: anmossrow(nlat,nmos), rmlmossrow(nlat,nmos), gppmossrow(nlat,nmos), &
                          armossrow(nlat,nmos), nppmossrow(nlat,nmos), peatdeprow(nlat,nmos), &
-                         litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos), dmossrow(nlat,nmos)
+                         litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos), dmossrow(nlat,nmos), &
+                         peatSoilCrow(nlat,nmos), pddrow(nlat,nmos)
+
     real, intent(out) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
                          armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
                          litrmsmossgat(ilg), Cmossmasgat(ilg), dmossgat(ilg), &
-                         !    9                   thlqaccrow_m(nlat,nmos,ignd), thlqaccgat_m(ilg,ignd), &
-                         !    1                   thicaccrow_m(nlat,nmos,ignd), thicaccgat_m(ilg,ignd), &
-                         pddgat(ilg)
-    real, intent(in) :: pddrow(nlat,nmos)
-    integer, intent(in)  :: ipeatlandrow(nlat,nmos)
-    integer, intent(out) :: ipeatlandgat(ilg)
+                         peatSoilCgat(ilg), pddgat(ilg)
+
     ! Nitrogen-cycle related variables
     real, intent(out) :: bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg), &
                          bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg), &
@@ -2051,25 +2035,17 @@ contains
         fNnetlandveggat(k,l) = fNnetlandvegrow(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 102
-    ! COMBAK PERLAY
+
     do l = 1,iccp2 ! loop 103
       do k = 1,nml
-        litrmassgat(k,l) = litrmassrow(ilmos(k),jlmos(k),l)
-        soilcmasgat(k,l) = soilcmasrow(ilmos(k),jlmos(k),l)
-        litresveggat(k,l) = litresvegrow(ilmos(k),jlmos(k),l)
-        soilcresveggat(k,l) = soilcresvegrow(ilmos(k),jlmos(k),l)
+        do m = 1,ignd
+          litrmassgat(k,l,m)=litrmassrow(ilmos(k),jlmos(k),l,m)
+          soilcmasgat(k,l,m)=soilcmasrow(ilmos(k),jlmos(k),l,m)
+          litresveggat(k,l,m)= litresvegrow(ilmos(k),jlmos(k),l,m)
+          soilcresveggat(k,l,m)= soilcresvegrow(ilmos(k),jlmos(k),l,m)
+        end do
       end do
     end do ! loop 103
-    !       do l=1,iccp2
-    !        do k=1,nml
-    !         do m = 1,ignd
-    !          litrmassgat(k,l,m)=litrmassrow(ilmos(k),jlmos(k),l,m)
-    !          soilcmasgat(k,l,m)=soilcmasrow(ilmos(k),jlmos(k),l,m)
-    !          litresveggat(k,l,m)= litresvegrow(ilmos(k),jlmos(k),l,m)
-    !          soilcresveggat(k,l,m)= soilcresvegrow(ilmos(k),jlmos(k),l,m)
-    !         end do
-    ! 103   continue
-    ! COMBAK PERLAY
     !
     do l = 1,2 ! loop 106
       do k = 1,nml
@@ -2077,32 +2053,14 @@ contains
       end do
     end do ! loop 106
     !
-    do l = 1,ican ! loop 201
-      do k = 1,nml
-        !         cmasvegcgat(k,l) = cmasvegcrow(ilmos(k),jlmos(k),l)
-        !
-      end do
-    end do ! loop 201
-    !
     do l = 1,ignd ! loop 250
       do k = 1,nml
         sandgat(k,l) = sandrow(ilmos(k),jlmos(k),l)
         claygat(k,l) = clayrow(ilmos(k),jlmos(k),l)
         orgmgat(k,l) = orgmrow(ilmos(k),jlmos(k),l)
         tbaraccgat_m(k,l) = tbaraccrow_m(ilmos(k),jlmos(k),l)
-        ! thlqaccgat_m(k,l) = thlqaccrow_m(ilmos(k),jlmos(k),l)
-        ! thicaccgat_m(k,l) = thicaccrow_m(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 250
-    !
-    !
-    do l = 1,ican ! loop 290
-      do m = 1,ignd
-        do k = 1,nml
-          !         rmatcgat(k,l,m) = rmatcrow(ilmos(k),jlmos(k),l,m)
-        end do
-      end do
-    end do ! loop 290
     !
     do k = 1,nml ! loop 300
       ! If peatlands are not present these just gather regardless.
@@ -2115,7 +2073,7 @@ contains
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
       dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
-      ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
+      peatSoilCgat(k) = peatSoilCrow(ilmos(k),jlmos(k))
       pddgat(k)   = pddrow(ilmos(k),jlmos(k))
     end do ! loop 300
     return
