@@ -331,13 +331,13 @@ contains
     real :: grsumnpap(nilg)!< grid sum of paper nitrogen for all pfts that are chopped
     real :: grsumfur(nilg) !< grid sum of furniture carbon for all pfts that are chopped
     real :: grsumnfur(nilg)!< grid sum of furniture nitrogen for all pfts that are chopped
-    real :: grsumlit(nilg) !< grid sum of litter carbon for all pfts that are chopped
     real :: grsumson(nilg) !< grid sum of soil nitrogen for all pfts that are chopped
     real :: grsumnh4(nilg) !< grid sum of nh4 nitrogen for all pfts that are chopped
     real :: grsumno3(nilg) !< grid sum of no3 nitrogen for all pfts that are chopped
     real :: grdennlit(nilg)!< grid averaged densities for litter nitrogen
     real :: grdenson(nilg) !< grid averaged densities for soil nitrogen
     real :: grsumlit(nilg,ignd) !< grid sum of litter carbon for all pfts that are chopped
+    real :: grsumnlit(nilg)!< grid sum of litter nitrogen for all pfts that are chopped
     real :: grsumsoc(nilg,ignd) !< grid sum of soil c carbon for all pfts that are chopped
     real :: grdenlit(nilg,ignd) !< grid averaged densities for litter carbon
     real :: grdensoc(nilg,ignd) !< grid averaged densities for soil c carbon
@@ -710,8 +710,6 @@ contains
               totdno3mas(i)= totdno3mas(i) + &
                              (term * no3_mass(i,j) * grclarea(i) * km2tom2)
           end if !for Ncycle_on
-
-        end do ! loop 340
 
         totcmass(i) = totlmass(i) + totdmas1(i) + totdmas2(i)
         totnmass(i) = totlnmass(i) + totdnmas1(i) + totdnmas2(i) + &
@@ -1086,12 +1084,8 @@ contains
             rootmass(i,j) = 0.0
             rootmass_ns(i,j) = 0.0
             rootmass_s(i,j)  = 0.0
-            ! COMBAK PERLAY
-            litrmass(i,j) = 0.0  ! set all soil layers to 0
-            soilcmas(i,j) = 0.0
-            ! litrmass(i,j,:)=0.0  ! set all soil layers to 0
-            ! soilcmas(i,j,:)=0.0
-            ! COMBAK PERLAY
+            litrmass(i,j,:)=0.0  ! set all soil layers to 0
+            soilcmas(i,j,:)=0.0
             if (Ncycle_on) then
               ngleafmas(i,j)   = 0.0
               ngleafmas_ns(i,j)= 0.0

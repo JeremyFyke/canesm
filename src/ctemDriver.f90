@@ -152,7 +152,6 @@ contains
     logical, intent(in) :: leapnow                          !< true if this year is a leap year. Only used if the switch 'leap' is true.
     logical, intent(in) :: doMethane                        !< true if you wish to do the methane calculations.
     integer, intent(in) :: iday                             !< day of year
-    integer, intent(in) :: iyear                            !< year of run
     integer, intent(in) :: spinfast                         !< spinup factor for soil carbon & nitrogen whose default value is 1. as this factor increases the
                                                             !< soil c & n pools will come into equilibrium faster. reasonable value for spinfast is
                                                             !< between 5 and 10. when spinfast/=1 then the balcar & balnitro subroutines are not run.
@@ -1033,7 +1032,7 @@ contains
     !! by humification and respiration from the previous stored value
     call prepBalanceC(il1, il2, ilg, fcancmx, glealtrm, glfltrdt, &  ! In
                       blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
-                      ipeatland, nppmosstep, pgavscms, humstepmoss, peatSoilC, & ! In
+                      ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                       ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
                       litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
                       gleafmas, socrestep, fg, litrfallmoss, & ! In

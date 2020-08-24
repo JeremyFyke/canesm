@@ -1225,13 +1225,6 @@ contains
             add2allo(i,j) = 0.
 
           else if (fraciord(i,j) == - 1) then ! Contract
-
-            ! COMBAK PERLAY
-            incrlitr(i,j) = abs(chngfrac(i,j)) * (gleafmas(i,j) &
-                            + bleafmas(i,j) + stemmass(i,j) + rootmass(i,j) + litrmass(i,j))
-            grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            incrsolc(i,j) = abs(chngfrac(i,j)) * soilcmas(i,j)
-            grsumsoc(i) = grsumsoc(i) + incrsolc(i,j)
  
             if (Ncycle_on) then
                incrnlitr(i,j) = abs(chngfrac(i,j)) * (ngleafmas(i,j) &

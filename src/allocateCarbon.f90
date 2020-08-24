@@ -22,8 +22,11 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                      afrroot, wtstatus, ltstatus, & ! Out
                      afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
-
-
+    use classicParams, only : eta, kappa, kn, abszero, icc, &
+                             ignd, ican, omega, epsilonl, &
+                             epsilons, epsilonr, caleaf, castem, &
+                             caroot, consallo, rtsrmin, aldrlfon, &
+                             classpfts, nol2pfts, reindexPFTs, pi, ctempfts
     implicit none
 
     integer, intent(in) :: ilg !<

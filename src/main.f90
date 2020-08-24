@@ -3029,8 +3029,6 @@ contains
       !! Set growth efficiency to some large number so that no growth related mortality
       !! occurs in first year. For peatlands determine the peatdepth and the peat soil 
       !! carbon amounts. Lastly find the maximum daylength for this location.
-      
-      !call ctemInit
 
       call allometry(gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In
                      bleafmasgat, stemmassgat, stemmassgat_ns, & ! In
