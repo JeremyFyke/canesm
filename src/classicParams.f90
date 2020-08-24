@@ -591,6 +591,61 @@ module classicParams
   real :: gamma_w                                 !< photosynthesis down regulation parameters equivalent co2 fertilization effect that we want model to yield
   real :: gamma_m                                 !< equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
 
+  ! non-structural carbon parameters: ----------
+  real, dimension(:), allocatable :: Fmax_leaf    !> Maximum flux from leaf nsc pool to leaf structural pool.
+  real, dimension(:), allocatable :: Fmax_stem    !> Maximum flux from stem nsc pool to stem structural pool.
+  real, dimension(:), allocatable :: Fmax_root    !> Maximum flux from root nsc pool to root structural pool.
+  real, dimension(:), allocatable :: min_ns2t_l   !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(:), allocatable :: min_ns2t_s   !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(:), allocatable :: min_ns2t_r   !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(:), allocatable :: gleafmasmax  !> Leaf pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: stemmassmax  !> Stem pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: rootmassmax  !> Root pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: re_alloc     !> Coeff. used in the reallocation of non-structural C during leaf out period.
+
+  ! nitrogen cycle parameters: -------------------------------------------------
+  integer :: fertstd           !< start day of applying fertilizer (or end day if Southern Hemisphere)
+  integer :: fertend           !< end day of applying fertilizer (or start day if Souther Hemisphere)
+  real :: bnfdpth              !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
+  real :: alpha_a              !< coeff. for anthropogenic BNF
+  real :: alpha_n              !< coeff. for natural BNF
+  real :: topt_bnf             !< optimum temperature for BNF in degree C
+  real :: nvol_coeff           !< coeff. for nitrogen volatilization
+  real :: nh3atm               !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
+  real :: mu_nit               !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+  real :: topt_nit             !< optimum temperature for nitrification in degree C, following Riedo et al. (1998)
+  real :: nitdenitdpth         !< maximum depth (m) of occurance of nitrification and denitrification
+  real :: mu_no_nit            !< coeff. for nitrification-induced NO loss
+  real :: mu_n2o_nit           !< coeff. for nitrification-induced N2O loss
+  real :: mu_denit             !< coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+  real :: topt_denit           !< optimum temperature for denitrification in degree C, following Li et al. (2000)
+  real :: mu_no_denit          !< coeff. for NO loss through denitrification
+  real :: mu_n2o_denit         !< coeff. for N2O loss through denitrification
+  real :: denitswthrsh         !< soil wetness onset threshold for denitrification.
+  real :: ntolerance           !< our tolerance for balancing N budget in g N/m2
+  real :: nleach_coeff         !< coeff. for nitrogen leaching
+  real :: coeff_a              !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+  real :: coeff_p_nh4          !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+  real :: coeff_p_no3          !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+  real :: b_nh4                !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
+  real :: b_no3                !< sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
+  real :: kphalf               !< half-saturation constant for nitrogen uptake, following Wania et al. (2012)
+  real :: const_c2n_humus      !< constant C:N ratio for the humus pool used in nMineralImm.f90
+  real :: initial_c2n          !< arbitrary value for the initial C:N ratios
+  real :: ccost_coeff          !< coeff. for carbon cost associated with nitrogen active uptake (\f$ kg C/kg N\f$)
+  real, dimension(:), allocatable :: nresorp_coeff !< leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
+  real, dimension(:), allocatable :: c2n_lmax     !> max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: c2n_smax     !> max stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: c2n_rmax     !> max root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: c2n_lmin     !> min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: c2n_smin     !> min stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: c2n_rmin     !> min root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(:), allocatable :: alpha_vcmax  !> PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(:), allocatable :: beta_vcmax   !> PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(:), allocatable :: ngleafmasmax !> L pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: nstemmassmax !> S pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: nrootmassmax !> R pool's max for each PFT estimated from model values during normal growth mode.
+
   ! Passed variables:
 
   character(350)    :: runParamsFile
@@ -759,6 +814,28 @@ contains
              bsrtroot_compete(kk), &
              mxmortge_compete(kk), &
              maxage_compete(kk), &
+             Fmax_leaf(kk), &
+             Fmax_stem(kk), &
+             Fmax_root(kk), &
+             min_ns2t_l(kk), &
+             min_ns2t_s(kk), &
+             min_ns2t_r(kk), &
+             gleafmasmax(kk), &
+             stemmassmax(kk), &
+             rootmassmax(kk), &
+             ngleafmasmax(kk), &
+             nstemmassmax(kk), &
+             nrootmassmax(kk), &
+             re_alloc(kk), &
+             nresorp_coeff(kk), &
+             c2n_lmax(kk), &
+             c2n_smax(kk), &
+             c2n_rmax(kk), &
+             c2n_lmin(kk), &
+             c2n_smin(kk), &
+             c2n_rmin(kk), &
+             alpha_vcmax(kk), &
+             beta_vcmax(kk), &
              drlsrtmx_compete(kk))
 
     allocate(GROWYR(18,4,2), &
@@ -1054,7 +1131,59 @@ contains
         chi, &
         rmlcoeff, &
         gamma_w, &
-        gamma_m
+        gamma_m, &
+        Fmax_leaf, &
+        Fmax_stem, &
+        Fmax_root, &
+        min_ns2t_l, &
+        min_ns2t_s, &
+        min_ns2t_r, &
+        gleafmasmax, &
+        stemmassmax, &
+        rootmassmax, &
+        ngleafmasmax, &
+        nstemmassmax, &
+        nrootmassmax, &
+        re_alloc, &
+        nresorp_coeff, &
+        c2n_lmax, &
+        c2n_smax, &
+        c2n_rmax, &
+        c2n_lmin, &
+        c2n_smin, &
+        c2n_rmin, &
+        alpha_vcmax, &
+        beta_vcmax, &
+        fertstd, &
+        fertend, &
+        bnfdpth, &
+        alpha_a, &
+        alpha_n, &
+        topt_bnf, &
+        nvol_coeff, &
+        nh3atm, &
+        mu_nit, &      
+        topt_nit, &   
+        nitdenitdpth, &   
+        mu_no_nit, &      
+        mu_n2o_nit, &     
+        mu_denit, &       
+        topt_denit, &     
+        mu_no_denit , &   
+        mu_n2o_denit  , & 
+        denitswthrsh  , & 
+        ntolerance    , & 
+        nleach_coeff  , & 
+        coeff_a       , & 
+        coeff_p_nh4   , & 
+        coeff_p_no3   , & 
+        b_nh4         , & 
+        b_no3         , & 
+        kphalf        , & 
+        const_c2n_humus, &
+        initial_c2n   , & 
+        ccost_coeff    
+
 
     ! ----------
 

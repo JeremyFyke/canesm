@@ -3,7 +3,6 @@ objectFiles/*.mod
 objectFiles_*
 documentation/html/*
 documentation/latex/*
-or/.project
 tools/metASCIILoader/*.o
 tools/metASCIILoader/*.mod
 tools/initFileConverter/*.o
@@ -21,3 +20,4 @@ bib*
 cite*
 *_pycache_*
 *.simg
+

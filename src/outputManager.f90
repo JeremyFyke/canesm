@@ -71,7 +71,7 @@ module outputManager
     character(350)  :: filename
   end type
 
-  integer, parameter  :: maxncVariableNumber = 300        !< Maximum number of netcdf output files to make (can be adjusted)
+  integer, parameter  :: maxncVariableNumber = 800        !< Maximum number of netcdf output files to make (can be adjusted)
   type(netcdfVar)     :: netcdfVars(maxncVariableNumber)
 
   integer :: variableCount = 0, descriptorCount = 0, variantCount = 0 !< Initializes the counter variables
@@ -231,6 +231,8 @@ contains
       else if (c_switch%PFTCompetition .and. trim(descriptor%group) == "PFTCompetition") then
         validGroup = .true.
       else if (c_switch%useTracer > 0 .and. trim(descriptor%group) == "tracer") then
+        validGroup = .true.
+      else if (c_switch%Ncycle_on .and. trim(descriptor%group) == "ncycle") then
         validGroup = .true.
       else if (c_switch%doMethane .and. trim(descriptor%group) == "methane") then
         validGroup = .true.

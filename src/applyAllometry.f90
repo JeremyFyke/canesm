@@ -29,7 +29,9 @@ contains
   !! vegetated fraction are updated
   !!
   !> @author V. Arora, J. Melton, Y. Peng, S. Sun
-  subroutine allometry (gleafmas, bleafmas, stemmass, rootmass, il1, il2, ilg, & ! In  ! Formerly bio2str
+  subroutine allometry (gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In  ! Formerly bio2str
+                        stemmass, stemmass_ns, stemmass_s, rootmass, & ! In
+                        rootmass_ns, rootmass_s, il1, il2, ilg, & ! In
                         zbotw, soildpth, fcancmx, ipeatland, maxAnnualActLyr, & ! In
                         ailcg, ailcb, ailc, zolnc, rmatc, rmatctem, slai, bmasveg, & ! Out
                         cmasvegc, veghght, rootdpth, alvisc, alnirc, paic, slaic)    ! Out
@@ -54,12 +56,18 @@ contains
     logical :: deeproots
 
     real, intent(in) :: fcancmx(ilg,icc)      !< max. fractional coverages of ctem's 9 pfts. this is different from fcanc and fcancs
-                                              !! (which may vary with snow depth). fcancmx doesn't change, unless of course its changed by
-                                              !! land use change or dynamic vegetation.
+    !! (which may vary with snow depth). fcancmx doesn't change, unless of course its changed by
+    !! land use change or dynamic vegetation.
     real, intent(in)    :: gleafmas(ilg,icc)     !< green or live leaf mass in kg c/m2, for the 9 pfts
+    real, intent(in)    :: gleafmas_ns(ilg,icc)  !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts 
+    real, intent(in)    :: gleafmas_s(ilg,icc)   !< structural green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: bleafmas(ilg,icc)     !< brown or dead leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: stemmass(ilg,icc)     !< stem biomass in kg c/m2, for the 9 pfts
+    real, intent(in)    :: stemmass_ns(ilg,icc)  !< non-structural stem mass for each of the 9 ctem pfts, kg c/m2
+    real, intent(in)    :: stemmass_s(ilg,icc)   !< structural stem mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)    :: rootmass(ilg,icc)     !< root biomass in kg c/m2, for the 9 pfts
+    real, intent(in)    :: rootmass_ns(ilg,icc)  !< non-structural root mass for each of the 9 ctem pfts, kg c/m2
+    real, intent(in)    :: rootmass_s(ilg,icc)   !< structural root mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)    :: soildpth(ilg)         !< soil depth (m)
     real, intent(in)    :: zbotw(ilg,ignd)       !< bottom of soil layers
     real, intent(in)    :: maxAnnualActLyr(ilg)  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
@@ -169,10 +177,10 @@ contains
     do j = 1,icc ! loop 150
       do i = il1,il2 ! loop 160
         if (fcancmx(i,j) > 0.0) then
-          ailcg(i,j) = sla(j) * gleafmas(i,j)
+          ailcg(i,j) = sla(j) * gleafmas(i,j) !FLAG chk use structural JM 2020
           ailcb(i,j) = sla(j) * bleafmas(i,j) * fracbofg
           ! stem area index
-          sai(i,j) = 0.55 * (1.0 - exp( - 0.175 * stemmass(i,j)))
+          sai(i,j) = 0.55 * (1.0 - exp( - 0.175 * stemmass(i,j)))  !FLAG chk use structural JM 2020
           !> Plant area index is sum of green and brown leaf area indices
           !! and stem area index
           pai(i,j) = ailcg(i,j) + ailcb(i,j) + sai(i,j)
@@ -263,6 +271,8 @@ contains
     !! forb is all non-graminoids herbaceous plants
     !! shrubs dwarf <0.1m, low (0.1 to 0.5), medium 0.5 to 1.5, tall >1.5
     !! trees > 5 m
+    
+    !FLAG chk use structural this loop JM 2020
     do j = 1,ican ! loop 250
       do m = reindexPFTs(j,1),reindexPFTs(j,2) ! loop 260
         do i = il1,il2 ! loop 270
@@ -304,7 +314,7 @@ contains
         if (sfcancmx(i,j) > abszero) then
           averough(i,j) = averough(i,j) / sfcancmx(i,j)
         else
-          averough(i,j) = - 4.605
+          averough(i,j) = -4.605
         end if
         zolnc(i,j) = averough(i,j)
       end do ! loop 340
@@ -332,7 +342,7 @@ contains
 
           useb(i,m) = b(m)
           usealpha(i,m) = alpha(sort(m))
-          rootdpth(i,m) = (4.605 * (rootmass(i,m) ** alpha(sort(m)))) / b(m)
+          rootdpth(i,m) = (4.605 * (rootmass(i,m) ** alpha(sort(m)))) / b(m)  !FLAG chk use structural JM 2020
 
           !> If estimated rooting depth is greater than the perennially-frozen
           !! soil depth, the permeable soil depth or the maximum rooting depth
@@ -358,7 +368,7 @@ contains
             if (rootmass(i,m) <= abszero) then
               a(i,m) = 100.0
             else
-              a(i,m) = useb(i,m) / (rootmass(i,m) ** usealpha(i,m))
+              a(i,m) = useb(i,m) / (rootmass(i,m) ** usealpha(i,m))  !FLAG chk use structural JM 2020
             end if
           end if
         end do ! loop 390
@@ -476,7 +486,7 @@ contains
     do j = 1,icc ! loop 500
       do i = il1,il2 ! loop 510
         if (fcancmx(i,j) > 0.0) then
-          slai(i,j) = ((stemmass(i,j) + rootmass(i,j)) &
+          slai(i,j) = ((stemmass_s(i,j) + rootmass_s(i,j)) &
                       / eta(sort(j))) ** (1. / kappa(sort(j)))
           slai(i,j) = (prcnslai(sort(j)) / 100.0) * sla(j) * slai(i,j)
 
@@ -520,8 +530,7 @@ contains
         !> If there is no vegetation canopy mass will be abszero. this should
         !! essentially mean more bare ground, but since we are not changing
         !! fractional coverages at present, we pass a minimum canopy mass
-        !! to class so that it doesn't run into numerical problems.
-        !          cmasvegc(i,j)=max(cmasvegc(i,j),3.0)    ! YW April 14, 2015 ! FLAG JM - is this okay? Nov 2016.
+        !! to class so that it doesn't run into numerical problems.        
         cmasvegc(i,j) = max(cmasvegc(i,j),0.1)
       end do ! loop 640
     end do ! loop 630
@@ -612,9 +621,9 @@ contains
   ! -----------------------------------------------------------------------------------------------
   !> \namespace applyallometry
   !! Converts biomass to structural attributes
-  !! @author V. Arora, J. Melton, Y. Peng
+  !! @author V. Arora, J. Melton, Y. Peng, A. Asaadi
   !!
-  !! The time-varying biomass in the leaves (\f$C_L\f$), stem (\f$C_S\f$) and root
+  !! The time-varying total biomass in the leaves (\f$C_L\f$), stem (\f$C_S\f$) and root
   !! (\f$C_R\f$) components is used to calculate the structural attributes of vegetation
   !! for the energy and water balance calculations by CLASS.
   !!

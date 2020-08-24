@@ -75,6 +75,10 @@ contains
     real, pointer :: thiceacc_t(:,:)  !<
     real, pointer :: ancgvgac_t(:,:)
     real, pointer :: rmlcgvga_t(:,:)
+    real, pointer :: CFLUX_GAacc_t(:)   !< Daily accu. aerodynamic conductance (\f$[m day^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
+    real, pointer :: USTARBS_GAacc_t(:) !< Daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    real, pointer :: ROFBacc_t(:)       !< Daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
+    real, pointer :: QFCacc_t(:,:)      !< Daily accu. water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
     integer, pointer :: ipeatlandgat(:)
 
     integer :: i, j
@@ -100,6 +104,10 @@ contains
     taaccgat_t        => ctem_tile%taaccgat_t
     uvaccgat_t        => ctem_tile%uvaccgat_t
     vvaccgat_t        => ctem_tile%vvaccgat_t
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
+    QFCacc_t          => ctem_tile%QFCacc_t
 
 
     do i = 1,nml
@@ -124,8 +132,12 @@ contains
 
       fsnowacc_t(i) = fsnowacc_t(i)/real(nday)
       taaccgat_t(i) = taaccgat_t(i)/real(nday)
+      CFLUX_GAacc_t(i) = CFLUX_GAacc_t(i)/real(nday)
+      USTARBS_GAacc_t(i) = USTARBS_GAacc_t(i)/real(nday)
+      ROFBacc_t(i) = ROFBacc_t(i)/real(nday)
 
       do j = 1,ignd
+        QFCacc_t(i,j) = QFCacc_t(i,j)/real(nday)
         tbaraccgat_t(i,j) = tbaraccgat_t(i,j)/real(nday)
         thliqacc_t(i,j) = thliqacc_t(i,j)/real(nday)
         thiceacc_t(i,j) = thiceacc_t(i,j)/real(nday)
@@ -186,6 +198,10 @@ contains
     real, pointer :: FDLGAT(:)  !< Downwelling longwave radiation at bottom of atmosphere (i.e. incident on modelled land surface elements \f$[W m^{-2} ]\f$
     real, pointer :: PREGAT(:)  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
     real, pointer :: FSNOGAT(:) !< Diagnosed fractional snow coverage [ ]
+    real, pointer :: CFLUX_GAgat(:) !< aerodynamic conductance (\f$[m day^{-1} ]\f$)
+    real, pointer :: USTARBS_GA(:)  !< grid average friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    real, pointer :: ROFBGAT(:)     !< base flow from the bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, pointer :: QFCGAT(:,:)    !< water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
     real, pointer :: TAGAT(:)   !< Air temperature at reference height [K]
     real, pointer :: VLGAT(:)   !< Meridional component of wind velocity \f$[m s^{-1} ]\f$
     real, pointer :: ULGAT(:)   !< Zonal component of wind velocity \f$[m s^{-1} ]\f$
@@ -225,6 +241,10 @@ contains
     real, pointer :: thiceacc_t(:,:)  !<
     real, pointer :: ancgvgac_t(:,:)
     real, pointer :: rmlcgvga_t(:,:)
+    real, pointer :: CFLUX_GAacc_t(:)   !< daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    real, pointer :: USTARBS_GAacc_t(:) !< daily accu. friction velocity \f$[m day^{-1} ]\f$
+    real, pointer :: ROFBacc_t(:)       !< daily avg. base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, pointer :: QFCacc_t(:,:)      !< daily accu. water removed from soil layers by transpiration \f$[kg m^{-2} day^{-1}]\f$
     integer, pointer :: ipeatlandgat(:)
 
     anmossac_t        => ctem_tile%anmossac_t
@@ -247,6 +267,10 @@ contains
     taaccgat_t        => ctem_tile%taaccgat_t
     uvaccgat_t        => ctem_tile%uvaccgat_t
     vvaccgat_t        => ctem_tile%vvaccgat_t
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
+    QFCacc_t          => ctem_tile%QFCacc_t
     ancsmoss         => vgat%ancsmoss
     angsmoss         => vgat%angsmoss
     ancmoss          => vgat%ancmoss
@@ -277,6 +301,10 @@ contains
     FSGVGAT => class_gat%FSGVGAT
     THICGAT => class_gat%THICGAT
     THLQGAT => class_gat%THLQGAT
+    QFCGAT  => class_gat%QFCGAT
+    CFLUX_GAgat	      => vgat%CFLUX_GA
+    USTARBS_GA        => vgat%USTARBS_GA
+    ROFBGAT           => vgat%ROFB
     ancsveggat        => vgat%ancsveg
     ancgveggat        => vgat%ancgveg
     rmlcsveggat       => vgat%rmlcsveg
@@ -295,6 +323,9 @@ contains
       taaccgat_t(i) = taaccgat_t(i) + tagat(i)
       vvaccgat_t(i) = vvaccgat_t(i) + vlgat(i)
       uvaccgat_t(i) = uvaccgat_t(i) + ulgat(i)
+      CFLUX_GAacc_t(i) = CFLUX_GAacc_t(i) + CFLUX_GAgat(i)
+      USTARBS_GAacc_t(i) = USTARBS_GAacc_t(i) + USTARBS_GA(i)
+      ROFBacc_t(i) = ROFBacc_t(i) + ROFBGAT(i)
       if (FSSROW(ilmos(I)) > 0.) then
         altotacc_gat(i) = altotacc_gat(i) + (FSSROW(ilmos(I)) - &
                           (FSGVGAT(I) + FSGSGAT(I) + FSGGGAT(I))) &
@@ -303,6 +334,7 @@ contains
       end if
 
       do j = 1,ignd
+        QFCacc_t(i,j) = QFCacc_t(i,j) + QFCGAT(i,j)
         tbaraccgat_t(i,j) = tbaraccgat_t(i,j) + tbargat(i,j)
         thliqacc_t(i,j) = thliqacc_t(i,j) + THLQGAT(i,j)
         thiceacc_t(i,j) = thiceacc_t(i,j) + THICGAT(i,j)
@@ -334,7 +366,7 @@ contains
   !! @{
   !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
   !! Also initialize additional variables which are used by CTEM (biogeochemical processes).
-  !! @author V.Arora, J. Melton
+  !! @author V.Arora, J. Melton, A. Asaadi
   subroutine ctemInit (nltest, nmtest)
 
     use classicParams,  only : icc, ilg, ignd, iccp1
@@ -356,6 +388,10 @@ contains
     real, pointer, dimension(:,:,:) :: co2i2csrow
     real, pointer, dimension(:,:,:) :: slairow
     real, pointer, dimension(:) :: fsnowacc_t
+    real, pointer, dimension(:) :: CFLUX_GAacc_t
+    real, pointer, dimension(:) :: USTARBS_GAacc_t
+    real, pointer, dimension(:,:) :: QFCacc_t
+    real, pointer, dimension(:) :: ROFBacc_t
     real, pointer, dimension(:) :: taaccgat_t
     real, pointer, dimension(:,:) :: ancgvgac_t
     real, pointer, dimension(:,:) :: rmlcgvga_t
@@ -363,6 +399,8 @@ contains
     real, pointer, dimension(:,:) :: thliqacc_t
     real, pointer, dimension(:,:) :: thiceacc_t
     real, pointer, dimension(:,:) :: vgbiomasrow
+    real, pointer, dimension(:,:) :: vgbiomasnsrow
+    real, pointer, dimension(:,:) :: vgbiomassrow
     real, pointer, dimension(:,:) :: gavgltmsrow
     real, pointer, dimension(:,:) :: gavgscmsrow
     real, pointer, dimension(:,:) :: gavglairow
@@ -380,12 +418,40 @@ contains
     integer, pointer, dimension(:,:) :: ipeatlandrow
     real, pointer, dimension(:,:,:) :: fcanrot !<
     real, pointer, dimension(:,:,:) :: gleafmasrow        !
+    real, pointer, dimension(:,:,:) :: gleafmas_NSrow      !
+    real, pointer, dimension(:,:,:) :: gleafmassrow       !
     real, pointer, dimension(:,:,:) :: bleafmasrow        !
     real, pointer, dimension(:,:,:) :: stemmassrow        !
+    real, pointer, dimension(:,:,:) :: stemmass_NSrow      !
+    real, pointer, dimension(:,:,:) :: stemmasssrow       !
     real, pointer, dimension(:,:,:) :: rootmassrow        !
+    real, pointer, dimension(:,:,:) :: rootmass_NSrow      !
+    real, pointer, dimension(:,:,:) :: rootmasssrow       !
+    real, pointer, dimension(:,:,:) :: litrmassrow
+    real, pointer, dimension(:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    real, pointer, dimension(:,:,:) :: nh4_massrow
+    real, pointer, dimension(:,:,:) :: no3_massrow
+    real, pointer, dimension(:,:,:) :: ngleafmasrow
+    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
+    real, pointer, dimension(:,:,:) :: ngleafmassrow
+    real, pointer, dimension(:,:,:) :: nbleafmasrow
+    real, pointer, dimension(:,:,:) :: nstemmassrow
+    real, pointer, dimension(:,:,:) :: nstemmass_NSrow
+    real, pointer, dimension(:,:,:) :: nstemmasssrow
+    real, pointer, dimension(:,:,:) :: nrootmassrow
+    real, pointer, dimension(:,:,:) :: nrootmass_NSrow
+    real, pointer, dimension(:,:,:) :: nrootmasssrow
+    real, pointer, dimension(:,:,:) :: nlitrmassrow
+    real, pointer, dimension(:,:,:) :: soilnmasrow
     real, pointer, dimension(:,:,:) :: fcancmxrow
+    real, pointer, dimension(:,:,:) :: lmaxtrow
+    real, pointer, dimension(:,:,:) :: smaxtrow
+    real, pointer, dimension(:,:,:) :: rmaxtrow
+    real, pointer, dimension(:,:,:) :: lygleafmasmaxrow
+    real, pointer, dimension(:,:,:) :: lystemmassmaxrow
+    real, pointer, dimension(:,:,:) :: lyrootmassmaxrow
     real, pointer, dimension(:,:) :: peatdeprow
     real, pointer, dimension(:) :: anmossac_t
     real, pointer, dimension(:) :: rmlmossac_t
@@ -404,6 +470,9 @@ contains
     co2i2csrow        => vrot%co2i2cs
     slairow           => vrot%slai
     fsnowacc_t        => ctem_tile%fsnowacc_t
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t
+    ROFBacc_t         => ctem_tile%ROFBacc_t
     taaccgat_t        => ctem_tile%taaccgat_t
     ancgvgac_t        => ctem_tile%ancgvgac_t
     rmlcgvga_t        => ctem_tile%rmlcgvga_t
@@ -411,6 +480,8 @@ contains
     thliqacc_t        => ctem_tile%thliqacc_t
     thiceacc_t        => ctem_tile%thiceacc_t
     vgbiomasrow       => vrot%vgbiomas
+    vgbiomasnsrow     => vrot%vgbiomas_ns
+    vgbiomassrow      => vrot%vgbiomas_s
     gavglairow        => vrot%gavglai
     gavgltmsrow       => vrot%gavgltms
     gavgscmsrow       => vrot%gavgscms
@@ -425,13 +496,39 @@ contains
     grwtheffrow       => vrot%grwtheff
     lystmmasrow       => vrot%lystmmas
     lyrotmasrow       => vrot%lyrotmas
+    lmaxtrow          => vrot%lmaxt
+    smaxtrow          => vrot%smaxt
+    rmaxtrow          => vrot%rmaxt
+    lygleafmasmaxrow  => vrot%lygleafmasmax
+    lystemmassmaxrow  => vrot%lystemmassmax
+    lyrootmassmaxrow  => vrot%lyrootmassmax
     fcanrot           => class_rot%fcanrot
     gleafmasrow       => vrot%gleafmas
+    gleafmas_NSrow     => vrot%gleafmas_ns
+    gleafmassrow      => vrot%gleafmas_s
     bleafmasrow       => vrot%bleafmas
     stemmassrow       => vrot%stemmass
+    stemmass_NSrow     => vrot%stemmass_ns
+    stemmasssrow      => vrot%stemmass_s
     rootmassrow       => vrot%rootmass
+    rootmass_NSrow     => vrot%rootmass_ns
+    rootmasssrow      => vrot%rootmass_s
     litrmassrow       => vrot%litrmass
     soilcmasrow       => vrot%soilcmas
+    nh4_massrow       => vrot%nh4_mass
+    no3_massrow       => vrot%no3_mass
+    ngleafmasrow      => vrot%ngleafmas
+    ngleafmas_NSrow    => vrot%ngleafmas_ns
+    ngleafmassrow     => vrot%ngleafmas_s
+    nbleafmasrow      => vrot%nbleafmas
+    nstemmassrow      => vrot%nstemmass
+    nstemmass_NSrow    => vrot%nstemmass_ns
+    nstemmasssrow     => vrot%nstemmass_s
+    nrootmassrow      => vrot%nrootmass
+    nrootmass_NSrow    => vrot%nrootmass_ns
+    nrootmasssrow     => vrot%nrootmass_s
+    nlitrmassrow      => vrot%nlitrmass
+    soilnmasrow       => vrot%soilnmas
     fcancmxrow        => vrot%fcancmx
     peatdeprow        => vrot%peatdep
     anmossac_t        => ctem_tile%anmossac_t
@@ -453,6 +550,9 @@ contains
     co2i2cgrow(:,:,:) = 0.0
     slairow(:,:,:) = 0.0        ! if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:) = 0.0         ! daily accu. fraction of snow
+    CFLUX_GAacc_t(:) = 0.0      ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    USTARBS_GAacc_t(:) = 0.0    ! daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    ROFBacc_t(:) = 0.0          ! daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
     taaccgat_t(:) = 0.0
     ancgvgac_t(:,:) = 0.0    ! daily accu. net photosyn.
     rmlcgvga_t(:,:) = 0.0    ! daily accu. leaf respiration
@@ -460,6 +560,8 @@ contains
     thliqacc_t(:,:) = 0.0
     thiceacc_t(:,:) = 0.0
     vgbiomasrow(:,:) = 0.0
+    vgbiomasnsrow(:,:) = 0.0
+    vgbiomassrow(:,:) = 0.0
     gavglairow(:,:) = 0.0
     gavgltmsrow(:,:) = 0.0
     gavgscmsrow(:,:) = 0.0
@@ -471,6 +573,12 @@ contains
     stmhrlosrow(:,:,:) = 0.0     ! stem harvest loss for crops
     rothrlosrow(:,:,:) = 0.0     ! root death for crops
     tymaxlairow(:,:,:) = 0.0
+    lmaxtrow(:,:,:) = 0.0
+    smaxtrow(:,:,:) = 0.0
+    rmaxtrow(:,:,:) = 0.0
+    lygleafmasmaxrow(:,:,:) = 0.0
+    lystemmassmaxrow(:,:,:) = 0.0
+    lyrootmassmaxrow(:,:,:) = 0.0
 
     do i = 1,nltest ! loop 115
       do m = 1,nmtest
@@ -479,6 +587,13 @@ contains
             vgbiomasrow(i,m) = vgbiomasrow(i,m) + fcancmxrow(i,m,j) * &
                                (gleafmasrow(i,m,j) + stemmassrow(i,m,j) + &
                                rootmassrow(i,m,j) + bleafmasrow(i,m,j))
+            vgbiomasnsrow(i,m) = vgbiomasnsrow(i,m) + fcancmxrow(i,m,j) * &
+                                  (gleafmas_NSrow(i,m,j) + stemmass_NSrow(i,m,j) + &
+                                  rootmass_NSrow(i,m,j))
+            vgbiomassrow(i,m) = vgbiomassrow(i,m) + fcancmxrow(i,m,j) * &
+                                 (gleafmassrow(i,m,j) + stemmasssrow(i,m,j) + &
+                                 rootmasssrow(i,m,j) + bleafmasrow(i,m,j))
+             
             do k = 1,ignd
               gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)* &
                   &                       litrmassrow(i,m,j,k)
@@ -515,10 +630,6 @@ contains
       end do
     end do ! loop 115
 
-    do i = 1,nltest ! loop 117
-      do m = 1,nmtest
-      end do
-    end do ! loop 117
 
     ! Also initialize the accumulators for moss daily C fluxes.
     anmossac_t  = 0.0

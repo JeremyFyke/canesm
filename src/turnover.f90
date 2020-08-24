@@ -16,11 +16,18 @@ contains
   !! @{
   !> Calculates the litter generated from stem and root turnover
   !> @author Vivek Arora and Joe Melton
-  subroutine turnoverStemRoot (stemmass, rootmass, lfstatus, ailcg, & ! in
+  subroutine turnoverStemRoot (stemmass, stemmass_ns, stemmass_s, & ! In
+                               rootmass, rootmass_ns, rootmass_s, & ! In
+                               lfstatus, ailcg, & ! In
                                il1, il2, ilg, leapnow, useTracer, & ! In
                                sort, fcancmx, tracerStemMass, tracerRootMass, & ! In
                                stmhrlos, rothrlos, & ! In / Out
-                               stemlitr, rootlitr, tracerStemLitr, tracerRootLitr) ! Out
+                               stemlitr, stemlitr_ns, stemlitr_s, & ! Out
+                               rootlitr, rootlitr_ns, rootlitr_s, & ! Out
+                               tracerStemLitr, tracerRootLitr) ! Out
+    !
+    !     28 Mar 2017   - Incorporate non-structural and structural carbohydrates
+    !     A. Asaadi
     !
     !     06  Dec 2018  - Pass ilg back in as an argument
     !     V. Arora
@@ -56,7 +63,11 @@ contains
     logical, intent(in) :: leapnow        !< true if this year is a leap year. Only used if the switch 'leap' is true.
     integer, intent(in) :: sort(icc)      !< index for correspondence between ctem pfts and size of parameter vectors
     real, intent(in) :: stemmass(ilg,icc) !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(in) :: stemmass_ns(ilg,icc) !< non-structural stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(in) :: stemmass_s(ilg,icc)  !< structural stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: rootmass(ilg,icc) !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(in) :: rootmass_ns(ilg,icc) !< non-structural root mass for each of the 9 ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(in) :: rootmass_s(ilg,icc)  !< structural root mass for each of the 9 ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: tracerStemMass(:,:)  !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(in) :: tracerRootMass(:,:)  !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(in) :: ailcg(ilg,icc)    !< green or live lai
@@ -64,23 +75,43 @@ contains
     !! land-use change,and competition between pfts
     real, intent(inout) :: rothrlos(ilg,icc) !< root death for crops. when in "harvest" mode for crops, root is assumed
     !! to die in a similar way as stem is harvested.
+    real :: rothrlos_ns(ilg,icc) !< non-structural root death for crops.
+    real :: rothrlos_s(ilg,icc)  !< structural root death for crops.
     real, intent(inout) :: stmhrlos(ilg,icc) !< stem harvest loss for crops. when in "harvest" mode for crops, stem is
     !! also assumed to be harvested and this generates litter.
+    real :: stmhrlos_ns(ilg,icc) !< non-structural stem harvest loss for crops.
+    real :: stmhrlos_s(ilg,icc)  !< structural stem harvest loss for crops.
     real, intent(out) :: stemlitr(ilg,icc) !< stem litter \f$(kg C/m^2)\f$
+    real, intent(out) :: stemlitr_ns(ilg,icc) !< non-structural stem litter \f$(kg C/m^2)\f$
+    real, intent(out) :: stemlitr_s(ilg,icc)  !< structural stem litter \f$(kg C/m^2)\f$
     real, intent(out) :: rootlitr(ilg,icc) !< root litter \f$(kg C/m^2)\f$
+    real, intent(out) :: rootlitr_ns(ilg,icc) !< non-structural root litter \f$(kg C/m^2)\f$
+    real, intent(out) :: rootlitr_s(ilg,icc)  !< structural root litter \f$(kg C/m^2)\f$
     real, intent(out) :: tracerStemLitr(ilg,icc) !< Tracer stem litter \f$tracer C units/m^2\f$
     real, intent(out) :: tracerRootLitr(ilg,icc) !< Tracer root litter \f$tracer C units/m^2\f$
 
     integer :: i, j, k, n, m
     real :: nrmlsmlr(ilg, icc) ! stem litter from normal turnover
+    real :: nrmlsmlr_ns(ilg,icc) !< non-structural stem litter from normal turnover
+    real :: nrmlsmlr_s(ilg,icc)  !< structural stem litter from normal turnover
     real :: nrmlrtlr(ilg, icc) ! root litter from normal turnover
+    real :: nrmlrtlr_ns(ilg,icc) !< non-structural root litter from normal turnover
+    real :: nrmlrtlr_s(ilg,icc)  !< structural root litter from normal turnover
     real :: frac !< temp. var.
 
     ! Initialize required arrays to zero
     stemlitr = 0.0
+    stemlitr_ns = 0.0
+    stemlitr_s  = 0.0
     rootlitr = 0.0
+    rootlitr_ns = 0.0
+    rootlitr_s  = 0.0
     nrmlsmlr = 0.0
+    nrmlsmlr_ns = 0.0
+    nrmlsmlr_s  = 0.0
     nrmlrtlr = 0.0
+    nrmlrtlr_ns = 0.0
+    nrmlrtlr_s  = 0.0
 
     !------------------------------------------------------------------
 
@@ -94,16 +125,24 @@ contains
           if (stemlife(n) > zero) then
             if (leapnow) then
               nrmlsmlr(i,j) = stemmass(i,j) * (1.0 - exp( - 1.0 / (366.0 * stemlife(n))))
+              nrmlsmlr_ns(i,j) = stemmass_ns(i,j) * (1.0 - exp( - 1.0 / (366.0 * stemlife(n))))
+              nrmlsmlr_s(i,j)  = stemmass_s(i,j)  * (1.0 - exp( - 1.0 / (366.0 * stemlife(n))))
             else
               nrmlsmlr(i,j) = stemmass(i,j) * (1.0 - exp( - 1.0 / (365.0 * stemlife(n))))
+              nrmlsmlr_ns(i,j) = stemmass_ns(i,j) * (1.0 - exp( - 1.0 / (365.0 * stemlife(n))))
+              nrmlsmlr_s(i,j)  = stemmass_s(i,j)  * (1.0 - exp( - 1.0 / (365.0 * stemlife(n))))
             end if
           end if
 
           if (rootlife(n) > zero) then
             if (leapnow) then
               nrmlrtlr(i,j) = rootmass(i,j) * (1.0 - exp( - 1.0 / (366.0 * rootlife(n))))
+              nrmlrtlr_ns(i,j) = rootmass_ns(i,j) * (1.0 - exp( - 1.0 / (366.0 * rootlife(n))))
+              nrmlrtlr_s(i,j)  = rootmass_s(i,j)  * (1.0 - exp( - 1.0 / (366.0 * rootlife(n))))
             else
               nrmlrtlr(i,j) = rootmass(i,j) * (1.0 - exp( - 1.0 / (365.0 * rootlife(n))))
+              nrmlrtlr_ns(i,j) = rootmass_ns(i,j) * (1.0 - exp( - 1.0 / (365.0 * rootlife(n))))
+              nrmlrtlr_s(i,j)  = rootmass_s(i,j)  * (1.0 - exp( - 1.0 / (365.0 * rootlife(n))))
             end if
           end if
         end if
@@ -122,7 +161,11 @@ contains
             case ('NdlTr' , 'BdlTr', 'Grass', 'BdlSh')
 
               stmhrlos(i,m) = 0.0
+              stmhrlos_ns(i,m) = 0.0
+              stmhrlos_s(i,m)  = 0.0
               rothrlos(i,m) = 0.0
+              rothrlos_ns(i,m) = 0.0
+              rothrlos_s(i,m)  = 0.0
 
             case ('Crops')
 
@@ -131,8 +174,24 @@ contains
                 if (rothrlos(i,m) <= zero .and. rootmass(i,m) > zero) rothrlos(i,m) = rootmass(i,m) * (1.0 / stmhrspn)
               end if
 
-              if (stemmass(i,m) <= zero .or. lfstatus(i,m) == 1 .or. lfstatus(i,m) == 2) stmhrlos(i,m) = 0.0
-              if (rootmass(i,m) <= zero .or. lfstatus(i,m) == 1 .or. lfstatus(i,m) == 2) rothrlos(i,m) = 0.0
+              if (stemmass(i,m) /= 0.0) then
+                stmhrlos_ns(i,m) = stmhrlos(i,m) * (stemmass_ns(i,m)/stemmass(i,m))
+                stmhrlos_s(i,m)  = stmhrlos(i,m) * (stemmass_s(i,m)/stemmass(i,m))
+              end if
+              if (rootmass(i,m) /= 0.0) then
+                rothrlos_ns(i,m) = rothrlos(i,m) * (rootmass_ns(i,m)/rootmass(i,m))
+                rothrlos_s(i,m)  = rothrlos(i,m) * (rootmass_s(i,m)/rootmass(i,m))
+              end if
+              if (stemmass(i,m) <= zero .or. lfstatus(i,m) == 1 .or. lfstatus(i,m) == 2) then
+                stmhrlos(i,m) = 0.0
+                stmhrlos_ns(i,m) = 0.0
+                stmhrlos_s(i,m)  = 0.0
+              end if
+              if (rootmass(i,m) <= zero .or. lfstatus(i,m) == 1 .or. lfstatus(i,m) == 2) then
+                rothrlos(i,m) = 0.0
+                rothrlos_ns(i,m) = 0.0
+                rothrlos_s(i,m)  = 0.0
+              end if
 
             case default
 
@@ -151,7 +210,11 @@ contains
       do i = il1,il2 ! loop 360
         if (fcancmx(i,j) > 0.0) then
           stemlitr(i,j) = nrmlsmlr(i,j) + stmhrlos(i,j)
+          stemlitr_ns(i,j) = nrmlsmlr_ns(i,j) + stmhrlos_ns(i,j)
+          stemlitr_s(i,j)  = nrmlsmlr_s(i,j)  + stmhrlos_s(i,j)
           rootlitr(i,j) = nrmlrtlr(i,j) + rothrlos(i,j)
+          rootlitr_ns(i,j) = nrmlrtlr_ns(i,j) + rothrlos_ns(i,j)
+          rootlitr_s(i,j)  = nrmlrtlr_s(i,j)  + rothrlos_s(i,j)
           if (useTracer > 0) then
             if (stemmass(i,j) > 0.) then
               frac = tracerStemMass(i,j) / stemmass(i,j)
@@ -182,8 +245,12 @@ contains
   !!  carbon directly to the litter pool.
   !> @author Vivek Arora and Joe Melton
   subroutine updatePoolsTurnover (il1, il2, ilg, reprocost, rmatctem, useTracer, tracerReproCost, & ! In
-                                  stemmass, rootmass, litrmass, rootlitr, & ! In/Out
-                                  gleafmas, bleafmas, leaflitr, stemlitr, & ! In/Out
+                                  stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                                  rootmass, rootmass_ns, rootmass_s, & ! In/Out
+                                  litrmass, rootlitr, rootlitr_ns, rootlitr_s, & ! In/Out
+                                  gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
+                                  leaflitr, leaflitr_ns, leaflitr_s, stemlitr, & ! In/Out
+                                  stemlitr_ns, stemlitr_s, & ! In/Out
                                   tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Out
                                   tracerRootMass, tracerStemMass, & ! In/Out
                                   tracerLeafLitr, tracerStemLitr, tracerRootLitr) ! In/Out
@@ -206,13 +273,25 @@ contains
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
     real, intent(inout) :: rootmass(:,:)   !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(inout) :: rootmass_ns(:,:) !< non-structural root mass for each of the 9 ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(inout) :: rootmass_s(:,:)  !< structural root mass for each of the 9 ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: gleafmas(:,:)   !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(inout) :: gleafmas_ns(:,:) !< non-structural green or live leaf mass in \f$(kg C/m^2)\f$                                                                  
+    real, intent(inout) :: gleafmas_s(:,:)  !< structural green or live leaf mass in \f$(kg C/m^2)\f$
     real, intent(inout) :: bleafmas(:,:)   !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: stemmass(:,:)   !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(inout) :: stemmass_ns(:,:) !< non-structural stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, intent(inout) :: stemmass_s(:,:)  !< structural stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: litrmass(:,:,:) !< litter mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: leaflitr(:,:)   !< leaf litter \f$(kg C/m^2)\f$
+    real, intent(inout) :: leaflitr_ns(:,:) !< non-structural leaf litter \f$kg c/m^2\f$                                                                                   
+    real, intent(inout) :: leaflitr_s(:,:)  !< structural leaf litter \f$kg c/m^2\f$ 
     real, intent(inout) :: rootlitr(:,:)   !< root litter \f$(kg C/m^2)\f$
+    real, intent(inout) :: rootlitr_ns(:,:) !< non-structural root litter \f$(kg C/m^2)\f$
+    real, intent(inout) :: rootlitr_s(:,:)  !< structural root litter \f$(kg C/m^2)\f$
     real, intent(inout) :: stemlitr(:,:)   !< stem litter \f$(kg C/m^2)\f$
+    real, intent(inout) :: stemlitr_ns(:,:) !< non-structural stem litter \f$(kg C/m^2)\f$
+    real, intent(inout) :: stemlitr_s(:,:)  !< structural stem litter \f$(kg C/m^2)\f$
     real, intent(inout) :: tracerStemLitr(:,:) !< Tracer stem litter \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerRootLitr(:,:) !< Tracer root litter \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerLeafLitr(ilg,icc)  !< Tracer leaf litter generated by normal turnover, cold
@@ -227,7 +306,7 @@ contains
     integer :: j, m, i, k
 
     ! ------------------------------
-
+    !> Update leaf biomass for litter deductions
     do j = 1,ican ! loop 700
       do m = reindexPFTs(j,1),reindexPFTs(j,2)
         do i = il1,il2
@@ -236,11 +315,17 @@ contains
           case ('NdlTr' , 'BdlTr', 'Crops', 'BdlSh') ! tree,crops and shrub
 
             gleafmas(i,m) = gleafmas(i,m) - leaflitr(i,m)
+            gleafmas_ns(i,m) = gleafmas_ns(i,m) - leaflitr_ns(i,m)
+            gleafmas_s(i,m)  = gleafmas_s(i,m)  - leaflitr_s(i,m)
             if (useTracer > 0) tracerGLeafMass(i,m) = tracerGLeafMass(i,m) - tracerLeafLitr(i,m)
 
-            if (gleafmas(i,m) < 0.0) then
+            if (gleafmas(i,m) < 0.0 .or. gleafmas_ns(i,m) < 0.0 .or. gleafmas_s(i,m) < 0.0) then
               leaflitr(i,m) = leaflitr(i,m) + gleafmas(i,m)
+              leaflitr_ns(i,m) = leaflitr_ns(i,m) + gleafmas_ns(i,m)
+              leaflitr_s(i,m)  = leaflitr_s(i,m)  + gleafmas_s(i,m)
               gleafmas(i,m) = 0.0
+              gleafmas_ns(i,m) = 0.0
+              gleafmas_s(i,m)  = 0.0
               if (useTracer > 0) then
                 tracerLeafLitr(i,m) = tracerLeafLitr(i,m) + tracerGLeafMass(i,m)
                 tracerGLeafMass(i,m) = 0.0
@@ -264,7 +349,7 @@ contains
           case default
 
             print * ,'Unknown CLASS PFT in ctem ',classpfts(j)
-            call errorHandler('ctem', - 5)
+            call errorHandler('turnover', - 5)
 
           end select
         end do ! loop 710
@@ -275,11 +360,17 @@ contains
     do j = 1,icc ! loop 780
       do i = il1,il2 ! loop 790
         stemmass(i,j) = stemmass(i,j) - stemlitr(i,j)
+        stemmass_ns(i,j) = stemmass_ns(i,j) - stemlitr_ns(i,j)
+        stemmass_s(i,j)  = stemmass_s(i,j)  - stemlitr_s(i,j)
         if (useTracer > 0) tracerStemMass(i,j) = tracerStemMass(i,j) - tracerStemLitr(i,j)
 
-        if (stemmass(i,j) < 0.0) then
+        if (stemmass(i,j) < 0.0 .or. stemmass_ns(i,j) < 0.0 .or. stemmass_s(i,j) < 0.0) then
           stemlitr(i,j) = stemlitr(i,j) + stemmass(i,j)
+          stemlitr_ns(i,j) = stemlitr_ns(i,j) + stemmass_ns(i,j)
+          stemlitr_s(i,j)  = stemlitr_s(i,j)  + stemmass_s(i,j)
           stemmass(i,j) = 0.0
+          stemmass_ns(i,j) = 0.0
+          stemmass_s(i,j)  = 0.0
           if (useTracer > 0) then
             tracerStemLitr(i,j) = tracerStemLitr(i,j) + tracerStemMass(i,j)
             tracerStemMass(i,j) = 0.0
@@ -287,11 +378,17 @@ contains
         end if
 
         rootmass(i,j) = rootmass(i,j) - rootlitr(i,j)
+        rootmass_ns(i,j) = rootmass_ns(i,j) - rootlitr_ns(i,j)
+        rootmass_s(i,j)  = rootmass_s(i,j)  - rootlitr_s(i,j)
         if (useTracer > 0) tracerRootMass(i,j) = tracerRootMass(i,j) - tracerRootLitr(i,j)
 
-        if (rootmass(i,j) < 0.0) then
+        if (rootmass(i,j) < 0.0 .or. rootmass_ns(i,j) < 0.0 .or. rootmass_s(i,j) < 0.0) then
           rootlitr(i,j) = rootlitr(i,j) + rootmass(i,j)
+          rootlitr_ns(i,j) = rootlitr_ns(i,j) + rootmass_ns(i,j)
+          rootlitr_s(i,j)  = rootlitr_s(i,j)  + rootmass_s(i,j)
           rootmass(i,j) = 0.0
+          rootmass_ns(i,j) = 0.0
+          rootmass_s(i,j)  = 0.0
           if (useTracer > 0) then
             tracerRootLitr(i,j) = tracerRootLitr(i,j) + tracerRootMass(i,j)
             tracerRootMass(i,j) = 0.0

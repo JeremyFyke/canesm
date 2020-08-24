@@ -16,8 +16,11 @@ contains
   !> Check C budget by going through each pool for each vegetation type.
   !! Unless mentioned all pools are in kg C/m2 and all fluxes are in units
   !! of u-mol CO2/m2.sec
-  !> @author Vivek Arora
-  subroutine balcar (gleafmas, stemmass, rootmass, bleafmas, &
+  !> @author Vivek Arora, J. Melton, A. Asaadi
+  
+  subroutine balcar (gleafmas, gleafmas_ns, gleafmas_s, stemmass, &
+                     stemmass_ns, stemmass_s, rootmass, rootmass_ns, &
+                     rootmass_s, bleafmas, &
                      litrmass, soilcmas, ntchlveg, ntchsveg, &
                      ntchrveg, tltrleaf, tltrstem, tltrroot, &
                      glcaemls, blcaemls, stcaemls, rtcaemls, &
@@ -30,26 +33,10 @@ contains
                      litrfall, humiftrs, il1, il2, ilg, &
                      ipeatland, Cmossmas, pCmossmas, &
                      nppmosstep, litrfallmoss, litrmsmoss, &
-                     plitrmsmoss, ltrestepmoss, humicmosstep)
+                     plitrmsmoss, ltrestepmoss, humicmosstep, &
+                     re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l)
 
-    !     -----------------------------------------------------------------
-    !
-    !     07  Dec 2018  - Pass ilg back in as an argument
-    !     V. Arora
-    !
-    !     22  Nov 2012  - calling this version 1.1 since a fair bit of ctem
-    !     V. Arora        subroutines were changed for compatibility with class
-    !                     version 3.6 including the capability to run ctem in
-    !                     mosaic/tile version along with class.
-    !
-    !     24  Sep 2012  - add in checks to prevent calculation of non-present
-    !     J. Melton       pfts
-    !
-    !     27  May 2003  - this subroutine checks if the various c fluxes
-    !     V. Arora        between the different pools balance properly to
-    !                     make sure that conservation of mass is achieved
-    !                     with in a specified tolerance.
-    !
+
     use classicParams,      only : tolrance, icc, deltat, &
                                    iccp2, ignd, iccp1
     !
@@ -61,11 +48,20 @@ contains
     integer :: i, j, k
     !
     real, intent(in) :: stemmass(ilg,icc)  !< pools (after being updated): stem mass for each of the 9 ctem pfts
+    real, intent(in) :: stemmass_ns(ilg,icc)  !< pools (after being updated): non-structural stem mass for each of the ctem pfts
+    real, intent(in) :: stemmass_s(ilg,icc)   !< pools (after being updated): structural stem mass for each of the ctem pfts
     real, intent(in) :: rootmass(ilg,icc)  !< pools (after being updated): root mass for each of the 9 ctem pfts
+    real, intent(in) :: rootmass_ns(ilg,icc)  !< pools (after being updated): non-structural root mass for each of the ctem pfts
+    real, intent(in) :: rootmass_s(ilg,icc)   !< pools (after being updated): structural root mass for each of the ctem pfts
     real, intent(in) :: gleafmas(ilg,icc)  !< pools (after being updated): green leaf mass for each of the 9 ctem pfts
+    real, intent(in) :: gleafmas_ns(ilg,icc)  !< pools (after being updated): non-structural green leaf mass for each of the ctem pfts
+    real, intent(in) :: gleafmas_s(ilg,icc)   !< pools (after being updated): structural green leaf mass for each of the ctem pfts
+    real, intent(in) :: re_alloc_sr2l(ilg,icc)!< amount of nsc reallocated from stem and root to leaves during leaf out
+    real, intent(in) :: re_alloc_s2l(ilg,icc) !< amount of nsc reallocated from stem to leaves during leaf out
+    real, intent(in) :: re_alloc_r2l(ilg,icc) !< amount of nsc reallocated from root to leaves during leaf out 
     real, intent(in) :: bleafmas(ilg,icc)  !< pools (after being updated): brown leaf mass for each of the 9 ctem pfts
-    real :: litrmass(ilg,iccp2,ignd)      !< pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell 
-    real :: soilcmas(ilg,iccp2,ignd)      !< pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell
+    real, intent(in) :: litrmass(ilg,iccp2,ignd)!< pools (after being updated): litter mass over the 9 pfts and the bare fraction of the grid cell
+    real, intent(in) :: soilcmas(ilg,iccp2,ignd)!< pools (after being updated): soil carbon mass over the 9 pfts and the bare fraction of the grid cell
     real, intent(in) :: ntchlveg(ilg,icc)  !< fluxes for each pft: net change in leaf biomass
     real, intent(in) :: ntchsveg(ilg,icc)  !< fluxes for each pft: net change in stem biomass
     real, intent(in) :: ntchrveg(ilg,icc)  !< fluxes for each pft: net change in root biomass the net change is the difference
@@ -121,6 +117,7 @@ contains
     real :: litrestemp
     real :: diff1
     real :: diff2
+    real :: diff3
     !
     !>
     !! To check C budget we go through each pool for each vegetation type.
@@ -132,12 +129,20 @@ contains
         diff1 = (gleafmas(i,j) + bleafmas(i,j) - pglfmass(i,j) - &
                 pblfmass(i,j))
         diff2 = (ntchlveg(i,j) - tltrleaf(i,j) - glcaemls(i,j) - &
-                blcaemls(i,j)) * (deltat/963.62)
+                blcaemls(i,j)) * (deltat/963.62) + &
+                re_alloc_sr2l(i,j) * 1.e-3
+        diff3 = gleafmas_ns(i,j) + gleafmas_s(i,j) - gleafmas(i,j)
         if ((abs(diff1 - diff2)) > tolrance) then
           write(6,2000)i,j,abs(diff1 - diff2),tolrance
 2000      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for leaves')
           call errorHandler('balcar', - 1)
+        end if
+        if(abs(diff3) > tolrance) then
+          write(6,1000)i,j,abs(diff3),tolrance
+1000      format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater &
+  than our tolerance of ',f12.6,' for leaves')
+          call errorHandler('balcar', - 2)
         end if
         !         end if
       end do ! loop 110
@@ -149,12 +154,20 @@ contains
       do i = il1,il2 ! loop 160
         diff1 = stemmass(i,j) - pstemass(i,j)
         diff2 = (ntchsveg(i,j) - tltrstem(i,j) - &
-                stcaemls(i,j)) * (deltat/963.62)
+                stcaemls(i,j)) * (deltat/963.62) - &
+                re_alloc_s2l(i,j) * 1.e-3
+        diff3 = stemmass_ns(i,j) + stemmass_s(i,j) - stemmass(i,j)
         if ((abs(diff1 - diff2)) > tolrance) then
           write(6,2001)i,j,abs(diff1 - diff2),tolrance
 2001      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for stem')
-          call errorHandler('balcar', - 2)
+          call errorHandler('balcar', - 3)
+        end if
+        if (abs(diff3) > tolrance) then
+          write(6,1001)i,j,abs(diff3),tolrance
+1001      format('at (i)= (',i3,'),pft = ',i2,', ',f12.6,' is greater &
+  than our tolerance of ',f12.6,' for stem')
+          call errorHandler('balcar', - 4)
         end if
         !         end if
       end do ! loop 160
@@ -166,12 +179,20 @@ contains
       do i = il1,il2 ! loop 210
         diff1 = rootmass(i,j) - protmass(i,j)
         diff2 = (ntchrveg(i,j) - tltrroot(i,j) - &
-                rtcaemls(i,j)) * (deltat/963.62)
+                rtcaemls(i,j)) * (deltat/963.62) - &
+                re_alloc_r2l(i,j) * 1.e-3 
+        diff3 = rootmass_ns(i,j) + rootmass_s(i,j) - rootmass(i,j)
         if ((abs(diff1 - diff2)) > tolrance) then
           write(6,2002)i,j,abs(diff1 - diff2),tolrance
 2002      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for root')
-          call errorHandler('balcar', - 3)
+          call errorHandler('balcar', - 5)
+        end if
+        if (abs(diff3) > tolrance) then
+          write(6,1002)i,j,abs(diff3),tolrance
+1002      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater & 
+  than our tolerance of ',f12.6,' for root')
+          call errorHandler('balcar', - 6)
         end if
         !         end if
       end do ! loop 210
@@ -197,7 +218,7 @@ contains
           write(6,2003)i,j,abs(diff1 - diff2),tolrance
 2003      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
    than our tolerance of ',f12.6,' for litter')
-          call errorHandler('balcar', - 4)
+          call errorHandler('balcar', - 7)
         end if
       end do ! loop 260
     end do ! loop 250
@@ -218,7 +239,7 @@ contains
         diff2 = ( - litrestemp - humtrstemp) * ( deltat/963.62)
         if ((abs(diff1 - diff2)) > tolrance) then
           write(6,2003)i,iccp1,abs(diff1 - diff2),tolrance
-          call errorHandler('balcar', - 5)
+          call errorHandler('balcar', - 8)
         end if
       end if
     end do ! loop 280
@@ -240,7 +261,7 @@ contains
 
       if ((abs(diff1 - diff2)) > tolrance) then
         write(6,2003)i,iccp2,abs(diff1 - diff2),tolrance
-        call errorHandler('balcar', - 6)
+        call errorHandler('balcar', - 9)
       end if
     end do ! loop 290
 
@@ -268,7 +289,7 @@ contains
             write(6,2004)i,j,abs(diff1 - diff2),tolrance
 2004        format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for soil c')
-            call errorHandler('balcar', - 7)
+            call errorHandler('balcar', - 10)
           end if
         end if
       end do ! loop 310
@@ -293,7 +314,7 @@ contains
           write(6,2004)i,j,abs(diff1 - diff2),tolrance
 2014      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for soil c')
-          call errorHandler('balcar', - 8)
+          call errorHandler('balcar', - 11)
         end if
       end do ! loop 330
     end do ! loop 320
@@ -313,7 +334,7 @@ contains
           write(6,2008)i,abs(diff1 - diff2),tolrance
 2008      format('at (i) = (',i3,'),',f12.6,' is greater' &
           'than our tolerance of ',f12.6,' for moss carbon')
-          call errorHandler('balcar', - 9)
+          call errorHandler('balcar', - 12)
         end if
         !
         ! Moss litter pool C balance
@@ -329,7 +350,7 @@ contains
           write(6,2009)i,abs(diff1 - diff2),tolrance
 2009      format('at (i) = (',i3,'),',f12.6,' is greater &
  than our tolerance of ',f12.6,' for moss litter')
-          call errorHandler('balcar', - 10)
+          call errorHandler('balcar', - 13)
         end if
       end if
     end do ! loop 400
@@ -356,7 +377,7 @@ contains
 2005    format('at (i) = (',i3,'),',f12.6,' is greater &
   than our tolerance of ',f12.6,' for vegetation biomass')
         write(90, * )    abs(diff1 - diff2),tolrance
-        call errorHandler('balcar', - 11)
+        call errorHandler('balcar', - 14)
       end if
     end do ! loop 350
     !
@@ -379,7 +400,7 @@ contains
         write( * , * )i,abs(diff1 - diff2),tolrance
 2006    format('at (i) = (',i3,'),',f12.6,' is greater &
   than our tolerance of ',f12.6,' for litter mass')
-        call errorHandler('balcar', - 12)
+        call errorHandler('balcar', - 15)
       end if
     end do ! loop 380
     !
@@ -396,7 +417,7 @@ contains
         write(6,2007)i,abs(diff1 - diff2),tolrance
 2007    format('at (i) = (',i3,'),',f12.6,' is greater &
   than our tolerance of ',f12.6,' for soil c mass')
-        call errorHandler('balcar', - 13)
+        call errorHandler('balcar', - 16)
       end if
     end do ! loop 390
 

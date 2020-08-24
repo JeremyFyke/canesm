@@ -13,7 +13,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ITERCT, CDH, CDM, QSENS, TFLUX, QEVAP, EVAP, &
                                EVPPOT, ACOND, EVAPB, GT, QG, &
                                ST, SU, SV, SQ, SRH, &
-                               GTBS, SFCUBS, SFCVBS, USTARBS, &
+                               GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
                                FSGV, FSGS, FSGG, FLGV, FLGS, FLGG, &
                                HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, HMFC, HMFN, &
                                HTCC, HTCS, HTC, QFCF, QFCL, DRAG, WTABLE, ILMO, &
@@ -35,7 +35,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                CO2CONC, CO2I1CG, CO2I1CS, CO2I2CG, &
                                CO2I2CS, COSZS, XDIFFUS, SLAI, &
                                ICTEM, ctem_on, RMATCTEM, FCANCMX, &
-                               L2MAX, NOL2PFTS, CFLUXCG, CFLUXCS, &
+                               L2MAX, NOL2PFTS, CFLUXCG, CFLUXCS, CFLUX_GA, &
                                ANCSVEG, ANCGVEG, RMLCSVEG, RMLCGVEG, &
                                TCSNOW, GSNOW, &
                                ITC, ITCG, ITG, ILG, IL1, IL2, JL, N, IC, &
@@ -43,7 +43,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
   !
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO energBalNoVegSolve CALLS.
@@ -336,6 +336,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
 
   real, intent(out) :: UE    (ILG)  !< Friction velocity of air \f$[m s^{-1} ]\f$
   real, intent(out) :: USTARBS(ILG) !< Friction velocity for CCCma black carbon scheme  \f$[m s^{-1} ]\f$
+  real, intent(out) :: USTARBS_GA(ILG) !< grid average friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
   real, intent(out) :: WSNOCS(ILG)  !< Liquid water content of snow pack under vegetation \f$[kg m^{-2} ]\f$
   real, intent(out) :: WSNOGS(ILG)  !< Liquid water content of snow pack in bare areas \f$[kg m^{-2} ]\f$
   real, intent(out) :: WTABLE(ILG)  !< Depth of water table in soil [m]
@@ -462,6 +463,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
 
   real, intent(in) :: CFLUXCG(ILG)
   real, intent(in) :: CFLUXCS(ILG)
+  real, intent(out) :: CFLUX_GA(ILG) !< grid averaged CFLUX
   !
   integer, intent(in) :: ICTEM               !< 8 (CTEM's PLANT FUNCTIONAL TYPES)
   logical, intent(in) :: ctem_on             !< TRUE GIVES COUPLING TO CTEM
@@ -526,6 +528,13 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          ancmoss(ilg), angmoss(ilg), &
                          rmlcsmoss(ilg), rmlgsmoss(ilg), &
                          rmlcmoss(ilg), rmlgmoss(ilg)
+  !
+  !    Nitrogen cycle related variables
+  real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
+  real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
+  real, intent(in) :: VCMAX0(ILG,ICTEM)         !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
+  logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -713,6 +722,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     !
     if (ZPOND(I) < 1.0E-8) ZPOND(I) = 0.0
     QG(I) = 0.0
+    CFLUX_GA(I) = 0.0
   end do ! loop 50
   !
   !     * CHECK LIQUID AND FROZEN SOIL MOISTURE CONTENTS FOR SMALL
@@ -889,7 +899,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           ctem_on, SLAI, FCANCMX, L2MAX, &
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
-                          ancsmoss, rmlcsmoss, iday, pdd)
+                          ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -970,6 +981,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FCS(I) * HBLX(I)
         CDH (I) = CDH(I) + FCS(I) * CDHX(I)
         CDM (I) = CDM(I) + FCS(I) * CDMX(I)
+        CFLUX_GA(I) = CFLUX_GA(I) + FCS(I) * CFLUX(I)
         TSFSAV(I,1) = TSURX(I)
         QG(I) = QG(I) + FCS(I) * QACCS(I)
         QSENS(I) = QSENS(I) + FCS(I) * QSENSX(I)
@@ -1142,6 +1154,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FGS(I) * HBLX(I)
         CDH (I) = CDH(I) + FGS(I) * CDHX(I)
         CDM (I) = CDM(I) + FGS(I) * CDMX(I)
+        CFLUX_GA(I) = CFLUX_GA(I) + FGS(I) * CFLUX(I)
         TSFSAV(I,2) = TSURX(I)
         QG(I) = QG(I) + FGS(I) * QSURX(I)
         QSENS(I) = QSENS(I) + FGS(I) * QSENSX(I)
@@ -1238,7 +1251,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           ctem_on, SLAI, FCANCMX, L2MAX, &
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
-                          ancmoss, rmlcmoss, iday, pdd)
+                          ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
 
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
@@ -1314,6 +1328,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FC(I) * HBLX(I)
         CDH (I) = CDH(I) + FC(I) * CDHX(I)
         CDM (I) = CDM(I) + FC(I) * CDMX(I)
+        CFLUX_GA(I) = CFLUX_GA(I) + FC(I) * CFLUX(I)
         TSFSAV(I,3) = TSURX(I)
         QG(I) = QG(I) + FC(I) * QACCO(I)
         QSENS(I) = QSENS(I) + FC(I) * QSENSX(I)
@@ -1478,6 +1493,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FG(I) * HBLX(I)
         CDH (I) = CDH(I) + FG(I) * CDHX(I)
         CDM (I) = CDM(I) + FG(I) * CDMX(I)
+        CFLUX_GA(I) = CFLUX_GA(I) + FG(I) * CFLUX(I)
         TSFSAV(I,4) = TSURX(I)
         GTBS(I) = TSURX(I)
         QG(I) = QG(I) + FG(I) * QSURX(I)
@@ -1523,6 +1539,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                        + FG(I) * GZEROG(I) & !bare ground 
                        + FCS(I) * GZROCS(I) & ! snow covered vegetated
                        + FGS(I) * GZROGS(I) ! bare ground snow covered.
+    USTARBS_GA(I) = VA(I) * SQRT(CDM(I))
   end do ! loop 500
 
   return

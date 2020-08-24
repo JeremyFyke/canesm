@@ -738,7 +738,7 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
         call errorHandler('calcLandSurfParams',1)
     !
     if (IWF == 0) then ! later flow is not being modelled 
-      if (ISAND(I,1) == - 4 .or. ISAND(I,1) == - 3) then ! rock or glacier 
+      if (ISAND(I,1) == -4 .or. ISAND(I,1) == -3) then ! rock or glacier 
         ZPLIMG(I) = nonSoilPondLim
       else ! soils (FLAG: should peatlands have a different value here?)
         ZPLIMG(I) = bareSoilPondLim
