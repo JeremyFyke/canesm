@@ -427,8 +427,6 @@ contains
     real, pointer, dimension(:,:,:) :: rootmassrow        !
     real, pointer, dimension(:,:,:) :: rootmass_NSrow      !
     real, pointer, dimension(:,:,:) :: rootmasssrow       !
-    real, pointer, dimension(:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:,:) :: litrmassrow
     real, pointer, dimension(:,:,:,:) :: soilcmasrow
     real, pointer, dimension(:,:,:) :: nh4_massrow

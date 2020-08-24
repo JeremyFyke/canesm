@@ -352,7 +352,7 @@ contains
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, &
                      nppmossrow, peatdeprow, litrmsmossrow, Cmossmasrow, &
-                     dmossrow, ipeatlandrow, pddrow, wetfrac_presrow, & ! thlqaccrow_m, thicaccrow_m, &
+                     dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & ! thlqaccrow_m, thicaccrow_m, &
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                      tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -446,7 +446,7 @@ contains
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                      anmossgat, rmlmossgat, gppmossgat, armossgat, &
                      nppmossgat, peatdepgat, litrmsmossgat, Cmossmasgat, &
-                     dmossgat, peatSoilCgat,, pddgat, wetfrac_presgat, &
+                     dmossgat, peatSoilCgat, pddgat, wetfrac_presgat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                      tracerMossCMassgat, tracerMossLitrMassgat, &
@@ -1494,6 +1494,7 @@ contains
                          nbpgat(ilg), litresgat(ilg), &
                          socresgat(ilg), gppgat(ilg), &
                          dstcemlsgat(ilg), litrfallgat(ilg), &
+                         litrfallveggat(ilg,icc), &
                          humiftrsgat(ilg), veghghtgat(ilg,icc), &
                          rootdpthgat(ilg,icc), rmlgat(ilg), &
                          rmsgat(ilg), rmrgat(ilg), &
@@ -1634,7 +1635,7 @@ contains
                         nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                         autoresvegrow(nlat,nmos,icc), &
                         litresvegrow(nlat,nmos,iccp2,ignd), &
-                        soilcresvegrow(nlat,nmos,iccp2,ignd)
+                        soilcresvegrow(nlat,nmos,iccp2,ignd), &
                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
                         rootns2srow(nlat,nmos,icc), re_alloc_s2lrow(nlat,nmos,icc), &
                         re_alloc_r2lrow(nlat,nmos,icc), re_alloc_sr2lrow(nlat,nmos,icc), &

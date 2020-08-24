@@ -56,7 +56,8 @@ OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsM
 	turnover.o mortality.o disturb.o competitionMod.o landuseChangeMod.o \
 	allocateCarbon.o heterotrophicRespirationMod.o soilCProcesses.o tracer.o ctemDriver.o outputManager.o \
 	prepareOutputs.o  modelStateDrivers.o readFromJobOptions.o metModule.o main.o xmlParser.o \
-	xmlManager.o CLASSIC.o
+	xmlManager.o n_processes.o bnf.o nvolatil.o nitrification.o denitrification.o nleach.o \
+  nuptake.o nallocate.o nlitter.o nhumific.o nMineralImm.o balnitro.o CLASSIC.o
 
 # Object files (.o and .mod) are placed into directories named according to the mode. In the serial
 # compiler case, these are placed into the "objectFiles" directory.
