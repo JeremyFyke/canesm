@@ -3811,7 +3811,7 @@ contains
       ! correct format for model calclations ('gat').
       call ctems2(fcancmxrow, rmatcrow, zolncrow, paicrow, &
                   ailcrow, ailcgrow, cmasvegcrow, slaicrow, &
-                  ailcgsrow, fcancsrow, fcancrow, rmatctemrow, &
+                  ailcgsrow, rmatctemrow, &
                   co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                   co2i2csrow, xdiffus, slairow, cfluxcgrow, &
                   cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
@@ -3905,7 +3905,7 @@ contains
                   ilmos, jlmos, iwmos, jwmos, &
                   nml, fcancmxgat, rmatcgat, zolncgat, paicgat, &
                   ailcgat, ailcggat, cmasvegcgat, slaicgat, &
-                  ailcgsgat, fcancsgat, fcancgat, rmatctemgat, &
+                  ailcgsgat, rmatctemgat, &
                   co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, &
                   co2i2csgat, xdiffusgat, slaigat, cfluxcggat, &
                   cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
