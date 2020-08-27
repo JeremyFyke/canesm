@@ -304,7 +304,7 @@ contains
   
   subroutine ctems2 (fcancmxrow, rmatcrow, zolncrow, paicrow, &
                      ailcrow, ailcgrow, cmasvegcrow, slaicrow, &
-                     ailcgsrow, fcancsrow, fcancrow, rmatctemrow, &
+                     ailcgsrow, rmatctemrow, &
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                      co2i2csrow, xdiffus, slairow, cfluxcgrow, &
                      cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
@@ -352,7 +352,7 @@ contains
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, &
                      nppmossrow, peatdeprow, litrmsmossrow, Cmossmasrow, &
-                     dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & ! thlqaccrow_m, thicaccrow_m, &
+                     dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & 
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                      tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -500,8 +500,7 @@ contains
                          zolncrow(nlat,nmos,ican), paicrow(nlat,nmos,ican), &
                          ailcrow(nlat,nmos,ican), ailcgrow(nlat,nmos,icc), &
                          cmasvegcrow(nlat,nmos,ican), slaicrow(nlat,nmos,ican), &
-                         ailcgsrow(nlat,nmos,icc), fcancsrow(nlat,nmos,icc), &
-                         fcancrow(nlat,nmos,icc), rmatctemrow(nlat,nmos,icc,ignd), &
+                         ailcgsrow(nlat,nmos,icc), rmatctemrow(nlat,nmos,icc,ignd),&
                          co2concrow(nlat,nmos), co2i1cgrow(nlat,nmos,icc), &
                          co2i1csrow(nlat,nmos,icc), co2i2cgrow(nlat,nmos,icc), &
                          co2i2csrow(nlat,nmos,icc), xdiffus(nlat), &
@@ -1636,8 +1635,7 @@ contains
                         nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                         autoresvegrow(nlat,nmos,icc), &
                         litresvegrow(nlat,nmos,iccp2,ignd), &
-                        soilcresvegrow(nlat,nmos,iccp2,ignd)
-   
+                        soilcresvegrow(nlat,nmos,iccp2,ignd), &
                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
                         rootns2srow(nlat,nmos,icc), re_alloc_s2lrow(nlat,nmos,icc), &
                         re_alloc_r2lrow(nlat,nmos,icc), re_alloc_sr2lrow(nlat,nmos,icc), &
