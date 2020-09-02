@@ -235,7 +235,7 @@ fi
 # create symlinks to build directories and save required executables
 if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    (cd build_agcm; save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab)
+    (cd build_agcm/bin; save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab)
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
