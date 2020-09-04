@@ -280,9 +280,5 @@ if (( compile_CanCPL == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     (cd build_coupler ; save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe)
 fi
-if (( compile_CanNEMO == 1 )); then
-    rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
-    (cd build_nemo; save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec)
-fi
 
 echo "Check for compilation errors in .compile-canesm-* !"
