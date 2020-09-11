@@ -7,7 +7,7 @@ Welcome to CanESM user guide's documentation!
 =============================================
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
    :caption: Contents:
 
    usage/external/running_canesm_singularity_cedar
