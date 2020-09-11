@@ -2,9 +2,7 @@
 
 # Overview and resources
 
-This document provides instructions from running the CanESM5 model on the Compute Canada machine *Cedar*. There are often several
-ways to achieve a result. This is an opinionated guide which suggests a reccommended approach. Users are free to follow their own
-approach. These instructions are likely relevant to other Compute Canada systems, but it has not been tested.
+This document provides instructions for running the CanESM5 model on the Compute Canada machine *Cedar*. It is an opinionated guide that suggests a recommended approach. These instructions are likely relevant to other Compute Canada systems, but it has not been tested.
 
 To enable external use of the model, CanESM5 has been ported to compile with the GNU compiler, and a Docker container established. At 
 the time of writing, the relevant CanESM5 branch is `gcc-compile`. 
@@ -13,6 +11,8 @@ Working on Cedar requires converting the CanESM Docker container to singularity,
 manage, as well as several other customizations to sequencing required to run on Compute Canada. 
 
 We are going to use the space `~/project/$USER` to store some persistent data. You may changes this if you so desire (e.g. to `~/scratch`).
+
+For setting up a model run, we are going to use the `~/scratch` space, which is temporary space that can handle lots of data (note, data here will be deleted after 60 days or so). For CanESM, we often use the concept of a `RUNID` as a unique identifier of an individual run. We normally create a dedicated directory to work in for each `RUNID`.
 
 **NB: Only a small number of model configurations are made available. There is no support whatsoever available for using CanESM. We do not certify that
 the code runs correctly. This is strictly an alpha testing project with no guarantees whatsoever.**
@@ -34,17 +34,29 @@ CCCma_tools/tools/git-scheckout gcc-compile
 
 - Note, you might want to clone from `git@gitlab.com:cccma/canesm.git` instead. This will avoid having to enter your password on every push. It requires setting up SSH keys and entering your public SSH key into gitlab ([see here](https://docs.gitlab.com/ee/ssh/)). 
 
+- You may wish to modify your path variable to include the locations of useful CanESM scripts. For example in `~/.bashrc` you can set path:
+
+```
+export PATH=$PATH:~/project/$USER/canesm/CCCma_tools/tools:~/project/$USER/canesm/CCCma_tools/tools/container_tools
+```
+
+- this will mean utilities like the git `s` commands (see `scheckout` above), and other utility scripts are available.
+
 ## Build the singularity image (once)
-- Build the singularity image from the Docker Hub image (should be done in project space), In order to
-  build the container, you might have to create an interactive session on a compute-node first:
+- The model is compiled and run inside a Docker or Singularity container, which provides all the required dependencies. Using the container alleviates the need to port the model dependencies to each individual HPC system. It is in principle possible to compile the model on the
+native HPC. However, then all dependencies must be met, including the ESMF library. We do not provide instructions for this, and assume use of the container. Singularity is available on Compute Canada machines, is designed for HPC, and does not significantly degrade performance relative to bare metal.
+
+The first step is to build the singularity image from the public Docker Hub image that we provide.  In order to build the container, you should create an interactive session on a compute-node first:
 
 ```
 # start an interactive session and go to a tmpdir 
 salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
 cd $SLURM_TMPDIR
 
-# Build the image, then copy it back to a directory in project space
+# Build the singualrity image from the public Docker hub image
 singularity build canesm-docker_latest.sif docker://swartn/canesm-docker
+
+# Create a director to store the image for future use
 mkdir -p ~/project/$USER/singularity_images
 mv canesm-docker_latest.sif ~/project/$USER/singularity_images
 exit
@@ -52,6 +64,7 @@ exit
 
 - You only need to build the image once. From then on you can simply use this image. (You might also be able to get a version
 of the image from existing users).
+
 
 ## Download the Basic required input data
 
@@ -88,13 +101,13 @@ Some utility scripts have been developed to assist with compiling the model. The
 executable for later use. Some basic information must be provided. This information must be supplied in the file `canesm.cfg`. An example
 of this file can be found at `canesm/CCCma_tools/tools/container_tools/canesm.cfg`. You must edit the paths in this file to reflect the location
 where you have put your code, etc. On Cedar, batch jobs must be launched from `~/scratch`. The following shows an example of launching the
-batch compilation.
+batch compilation. Note we use a directory called `canesm-test-run`. This is the RUNID we are using for this run, and this RUNID appears in the `canesm.cfg` configuration file. We can change the RUNID, but the paths in the configuration file must be adjusted accordingly.
 
 ```
 # Go to the scratch space and make a directory to work in
 cd ~/scratch
-mkdir test-run
-cd test-run
+mkdir canesm-test-run   # Note this "runid" is arbitrary. You can use another name.
+cd canesm-test-run
 
 # Copy in the config file, and edit the paths to point to the correct places. 
 cp ~/project/$USER/canesm/CCCma_tools/tools/container_tools/canesm.cfg .
@@ -104,7 +117,7 @@ sbatch ~/project/$USER/canesm/CCCma_tools/tools/container_tools/batch_compile_ce
 ```
 
 - You can monitor the progress of this job with `sq` command. Upon compeletion, we should expect to see in
- `~/scratch/test-run/bin` the three model executables:
+ `~/scratch/canesm-test-run/bin` the three model executables:
 
  ```
  AGCM
@@ -134,10 +147,10 @@ cp -rp ~/project/$USER/canesm .
 # Compile the code with the utility script provided. See the script for individual steps. 
 canesm/CCCma_tools/tools/container_tools/compile_cedar
 
-# Copy the executables for later usage
-mv canesm_exes ~/project/$USER
-```
+# Remember to copy the executables for later usage, because the $SLURM_TMPDIR will be deleted after the session ends.
 
+exit
+```
 
 # Running a job
 
@@ -151,7 +164,7 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 
 - In the CanAM, the timers are configured both by the date in the restart (known as kstart), and by the `kfinal` value given in the namelist file `modl.dat`. The default restart `kstart` value is `194436960` (which corresponds to 31 December 5549). In CanESM the CanAM timestep is 15 minutes. The desired `kfinal` value can be set in modl.dat as `4 x 24 x 365 x year_end`, where `year_end` corresponds to the end date of the simulation (shorter periods can also be run, but again, the number of steps must be consistent between NEMO and CanAM.)
 
-- Note in CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO timestep (1hr each). Coupling occurs every three hours, which is 3 NEMO timesteps and 12 CanAM steps. Below we rely on the default values having been set correctly.
+- Note in CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO timestep (1hr each). Coupling occurs every three hours, which is 3 NEMO timesteps and 12 CanAM steps. Below we rely on the default values having been set correctly. If the timers in model.dat and namelist are not set correctly, the run with not work.
 
 
 ## Launching a batch run
@@ -159,7 +172,7 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 - Launch the run in a batch session (batch jobs must be launched from `~/scratch`):
 
 ```
-   cd ~/scratch/test
+   cd ~/scratch/canesm-test-run
 
    # Assume that canesm.cfg is here, and the paths are configured appropriately. The executables must be pre-compiled and available in
    # $BIN_DIR
