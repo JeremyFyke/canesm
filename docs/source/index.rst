@@ -3,8 +3,13 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-CanESM basic user guide
-===================
+CanESM practical user guide (alpha test)
+========================================
+
+Note this is a test of a documentation system. It is not official documentation.
+There is no support available whatsoever for using CanESM, and we do not endorse
+or certify any use external to ECCC at this time.
+
 
 .. toctree::
    :maxdepth: 2
