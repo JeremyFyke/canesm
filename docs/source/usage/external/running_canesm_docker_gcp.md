@@ -34,7 +34,7 @@ The new docker container for canesm (note alpha, not functional) can be used to 
 
     ``` gcloud beta compute ssh --zone "us-west1-b" "canesm-docker" --project "canesm" --container klt-canesm- docker2-cmab```
 
-# 3. Work in the container
+## 3. Work in the container
 
 - You can now go into `~/canesm` and try and compile the model (branch `gcc-compile` and use `.gcc` Makefiles). 
 - You can create a directory at `~/run`, link in the data from `~/data`, and the exectuables and try to run the model with e.g.

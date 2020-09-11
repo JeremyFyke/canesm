@@ -1,6 +1,6 @@
 # CanESM on Compute Canada basic use guide
 
-# Overview and resources
+## Overview and resources
 
 This document provides instructions for running the CanESM5 model on the Compute Canada machine *Cedar*. It is an opinionated guide that suggests a recommended approach. These instructions are likely relevant to other Compute Canada systems, but it has not been tested.
 
@@ -17,9 +17,9 @@ For setting up a model run, we are going to use the `~/scratch` space, which is 
 **NB: Only a small number of model configurations are made available. There is no support whatsoever available for using CanESM. We do not certify that
 the code runs correctly. This is strictly an alpha testing project with no guarantees whatsoever.**
 
-# Basic requirements
+## Basic requirements
 
-## Get the source code
+### Get the source code
 
 - Recursively clone the CanESM source code and checkout the `gcc-compile` branch.
 
@@ -42,7 +42,8 @@ export PATH=$PATH:~/project/$USER/canesm/CCCma_tools/tools:~/project/$USER/canes
 
 - this will mean utilities like the git `s` commands (see `scheckout` above), and other utility scripts are available.
 
-## Build the singularity image (once)
+### Build the singularity image (once)
+
 - The model is compiled and run inside a Docker or Singularity container, which provides all the required dependencies. Using the container alleviates the need to port the model dependencies to each individual HPC system. It is in principle possible to compile the model on the
 native HPC. However, then all dependencies must be met, including the ESMF library. We do not provide instructions for this, and assume use of the container. Singularity is available on Compute Canada machines, is designed for HPC, and does not significantly degrade performance relative to bare metal.
 
@@ -66,7 +67,7 @@ exit
 of the image from existing users).
 
 
-## Download the Basic required input data
+### Download the Basic required input data
 
 - The basic input data needed to run CanESM is available on FTP for some selected experiments. You need to download the data
   for the experiment that you want to run. We typically use standard, CMIP define experiment names. The example below is for
@@ -79,22 +80,22 @@ cd canesm_input_data/piControl
 wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config/*
 ```
 
-# Compiling the source code
+## Compiling the source code
 
-## Compilation settings
+### Compilation settings
 
 Any required compilation time settings must be applied before compilation. These might include setting the correct cpp keys for the 
 experiment, and setting the correct model sizes. 
 
-### MPI size of CanAM
+#### MPI size of CanAM
 - The number of MPI tasks to be used for CanAM must currently be specified at compile time. This value  is set in `canesm/CanAM/build/cppdef_sizes.h` using the variable `_PAR_NNODE_A`. The default value in testing on Cedar was `16`. Note this specifies the number of MPI tasks - but CanAM also uses openmp, so this is not the total number of cores. The total number of cores used is `_PAR_NNODE_A x OMP_NUM_THREADS`, where
 `OMP_NUM_THREADS` is specified in the runtime script (see below). Also note, the number of MPI tasks specified must match with the resources supplied at runtime. 
 
-### Model / experiment configuration of CanAM
+#### Model / experiment configuration of CanAM
 
 The `canesm/CanAM/build/cppdef_config.h` file defines the model configuration being used for CanAM. This varies between experiments. The default `cppdef` files are for the piControl experiment. The nominal procedure is simply to replace the contents of `cppdef_config.h` with that from the relevant file. Various different `cppdef` files can be found in `canesm/CONFIG/ESM/cppdefs` or `canesm/CONFIG/AMIP/cppdefs`, and these can be copied into `canesm/CanAM/build/cppdef_config.h` to configure a different experiment. Some experiments might require modification of `canesm/CanAM/build/cppdef_sizes.h` (e.g. free CO2 experiments), however this is less common, and no current guidance exists for this. Further work will be done to enable more easily selecting different experiment types (Note, within ECCC machines, cppdefs are typically specified by the `runmode` construct, and the sizes are computed and set by the compilation script. It might be helpful looking in `canesm/CONFIG/ESM/canesm.cfg` to determine the correct `cppdef` file to use for an experiment).
 
-## Batch compile the model using utility scripts
+### Batch compile the model using utility scripts
 
 Some utility scripts have been developed to assist with compiling the model. These are examples, not infallible systems. The script
 `canesm/CCCma_tools/tools/container_tools/batch_compile_cedar` will compile the model automatically as a batch job, and return the
@@ -125,7 +126,7 @@ sbatch ~/project/$USER/canesm/CCCma_tools/tools/container_tools/batch_compile_ce
  nemo.exe
  ```
 
-## Interactively compile the source code manually
+### Interactively compile the source code manually
 
 Compiling the source code manually requires launching an interactive session, running the singularity container, and then compiling and saving the model executables. Since we need to singularity container to meet the dependencies, it is generally not possible to compile Interactively
 on the cedar headnodes. Note, users may attempt to compile the model on the native machine with the container (but this requires compiling all the dependencies including ESMF).
@@ -152,11 +153,11 @@ canesm/CCCma_tools/tools/container_tools/compile_cedar
 exit
 ```
 
-# Running a job
+## Running a job
 
 The runtime configuration of the model must match the compilation options, input data, and so on. The model is run in batch mode, within the singularity container. Some basic runtime configuration is set in the `canesm.cfg` file (including relevant paths for binaries, input data, outputs, etc). This section assumes you have edited the `canesm.cfg` file appropriately.
 
-## Configuring simulation length
+### Configuring simulation length
 
 The specified length of the simulation must match between CanNEMO and CanAM. 
 
@@ -167,7 +168,7 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 - Note in CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO timestep (1hr each). Coupling occurs every three hours, which is 3 NEMO timesteps and 12 CanAM steps. Below we rely on the default values having been set correctly. If the timers in model.dat and namelist are not set correctly, the run with not work.
 
 
-## Launching a batch run
+### Launching a batch run
 
 - Launch the run in a batch session (batch jobs must be launched from `~/scratch`):
 
@@ -183,7 +184,7 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 
 - The outputs will appear in the location defined in `canesm.cfg` by thge variable `OUTPUT_DIR`. These are unpacked raw model history files on tiles.
 
-## Launching an interactive run
+### Launching an interactive run
 
 - As with compilation, users can launch an interactive batch session, and then run the model interactively. Simply start the batch session with the appropriate resources, copy in the inputs and executables, start the container, and run the model. This might look something like:
 
@@ -213,14 +214,7 @@ export OMP_NUM_THREADS=1
 time srun -n 42 -l --multi-prog run.conf 
 ```
 
-# Post-processing model data
+## Post-processing model data
 
 - Creating usable output from the raw model history files requires several steps (repacking, joining tiles, computing diagnostics, converting to timeseries, and finally conversion to CMOR compliant NetCDF). Within ECCC, this is achieved by a diagnostic string, which comprises many jobs, and relies on several pieces of software, including the CanAM diagnostics package (CanDIAG). At this time, this processing pipeline has not been ported to Cedar, but work is ongoing.
-
-
-
-
-
-
-
 
