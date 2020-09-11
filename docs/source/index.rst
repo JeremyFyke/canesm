@@ -10,7 +10,7 @@ Welcome to CanESM user guide's documentation!
    :maxdepth: 2
    :caption: Contents:
 
-   usage/external/compute_canada_usage	     
+   usage/external/running_canesm_singularity_cedar
    usage/external/running_canesm_docker_gcp	     
 
 

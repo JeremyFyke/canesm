@@ -1,4 +1,4 @@
-# docker-canesm on GCP
+# Running CanESM on Google Cloud Platform using a Docker image
 
 The new docker container for canesm (note alpha, not functional) can be used to create the same compile/run time environment on any host platform that supports docker/singularity. One such easily accessible platform is Google Cloud Platform. The steps below describe using a Google cloud compute engine VM to compile and run the model (note as of writing, the model does not successfully run yet in this manner).
 
