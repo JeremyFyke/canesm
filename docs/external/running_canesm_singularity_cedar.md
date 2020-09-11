@@ -32,6 +32,8 @@ cd canesm
 CCCma_tools/tools/git-scheckout gcc-compile
 ```
 
+- Note, you might want to clone from `git@gitlab.com:cccma/canesm.git` instead. This will avoid having to enter your password on every push. It requires setting up SSH keys and entering your public SSH key into gitlab ([see here](https://docs.gitlab.com/ee/ssh/)). 
+
 ## Build the singularity image (once)
 - Build the singularity image from the Docker Hub image (should be done in project space), In order to
   build the container, you might have to create an interactive session on a compute-node first:
