@@ -1,3 +1,5 @@
+# CanESM on Compute Canada basic use guide
+
 # Overview and resources
 
 This document provides instructions from running the CanESM5 model on the Compute Canada machine *Cedar*. There are often several
@@ -22,12 +24,12 @@ the code runs correctly. This is strictly an alpha testing project with no guara
 - Recursively clone the CanESM source code and checkout the `gcc-compile` branch.
 
 ```
-    cd ~/project/$USER
-    git clone --recursive https://gitlab.com/cccma/canesm
-    cd canesm
+cd ~/project/$USER
+git clone --recursive https://gitlab.com/cccma/canesm
+cd canesm
 
-    # Use a utility script to checkout the same branch across submodules
-    CCCma_tools/tools/git-scheckout gcc-compile
+# Use a utility script to checkout the same branch across submodules
+CCCma_tools/tools/git-scheckout gcc-compile
 ```
 
 ## Build the singularity image (once)
@@ -35,18 +37,18 @@ the code runs correctly. This is strictly an alpha testing project with no guara
   build the container, you might have to create an interactive session on a compute-node first:
 
 ```
-    # start an interactive session and go to a tmpdir 
-    salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
-    cd $SLURM_TMPDIR
+# start an interactive session and go to a tmpdir 
+salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
+cd $SLURM_TMPDIR
 
-    # Build the image, then copy it back to a directory in project space
-    singularity build canesm-docker_latest.sif docker://swartn/canesm-docker
-    mkdir -p ~/project/$USER/singularity_images
-    mv canesm-docker_latest.sif ~/project/$USER/singularity_images
-    exit
+# Build the image, then copy it back to a directory in project space
+singularity build canesm-docker_latest.sif docker://swartn/canesm-docker
+mkdir -p ~/project/$USER/singularity_images
+mv canesm-docker_latest.sif ~/project/$USER/singularity_images
+exit
 ```
 
-- You only need to build the image once. From then on you can simply use this image. (You might also beable to get a version
+- You only need to build the image once. From then on you can simply use this image. (You might also be able to get a version
 of the image from existing users).
 
 ## Download the Basic required input data
@@ -56,10 +58,10 @@ of the image from existing users).
   the `piControl` experiment. This data also contains a default restart file.
 
 ```
-    cd ~/project/$USER
-    mkdir -p canesm_input_data/piControl
-    cd canesm_input_data/piControl
-    wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config/*
+cd ~/project/$USER
+mkdir -p canesm_input_data/piControl
+cd canesm_input_data/piControl
+wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config/*
 ```
 
 # Compiling the source code
@@ -116,22 +118,22 @@ on the cedar headnodes. Note, users may attempt to compile the model on the nati
 - Launch an interactive session, move to a tmp directory, and launch an interactive singularity container from the image built earlier:
 
 ```
-    salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=8 --mem-per-cpu=5000
-    cd $SLURM_TMPDIR
-    singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch ~/project/$USER/canesm-docker_latest.sif
+salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=8 --mem-per-cpu=5000
+cd $SLURM_TMPDIR
+singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch ~/project/$USER/singularity_images/canesm-docker_latest.sif
 ```
 
 - Copy in the source code and compile the model using the provided utility script:
 
 ```
-    # Alternatively, reclone. It might be faster given how slow ~/project is!
-    cp -rp ~/project/$USER/canesm . 
+# Alternatively, reclone and scheckout gcc-compile. It might be faster given how slow ~/project is!
+cp -rp ~/project/$USER/canesm . 
  
-    # Compile the code with the utility script provided. See the script for individual steps. 
-    canesm/CCCma_tools/tools/container_tools/compile_cedar
+# Compile the code with the utility script provided. See the script for individual steps. 
+canesm/CCCma_tools/tools/container_tools/compile_cedar
 
-    # Copy the executables for later usage
-    mv canesm_exes ~/project/$USER
+# Copy the executables for later usage
+mv canesm_exes ~/project/$USER
 ```
 
 
@@ -149,6 +151,9 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 
 - Note in CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO timestep (1hr each). Coupling occurs every three hours, which is 3 NEMO timesteps and 12 CanAM steps. Below we rely on the default values having been set correctly.
 
+
+## Launching a batch run
+
 - Launch the run in a batch session (batch jobs must be launched from `~/scratch`):
 
 ```
@@ -162,6 +167,36 @@ The specified length of the simulation must match between CanNEMO and CanAM.
 ```
 
 - The outputs will appear in the location defined in `canesm.cfg` by thge variable `OUTPUT_DIR`. These are unpacked raw model history files on tiles.
+
+## Launching an interactive run
+
+- As with compilation, users can launch an interactive batch session, and then run the model interactively. Simply start the batch session with the appropriate resources, copy in the inputs and executables, start the container, and run the model. This might look something like:
+
+```
+cd ~/scratch
+
+# Launch interactive session
+salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=48 --mem-per-cpu=1000
+
+# Move to SLURM_TMPDIR to run, since ~
+cd $SLURM_TMPDIR
+
+# Copy in the input files and executables
+cp ~/project/$USER/canesm_input_data/piControl/* .
+cp ~/project/$USER/canesm_exes/* .                  # must have AGCM, CPL and nemo.exe
+
+# Create a conf. file that allows us to run the model in multiple program multiple data mode. 
+# SLURM does not support this very well. Note the specification of CPUs for each exe. The total
+# number cannot exceed the resource request.
+
+CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif
+
+echo -e "0-15 singularity exec ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec $CONTAINER_IMAGE} ./nemo.exe" > run.conf
+
+# Launch the run
+export OMP_NUM_THREADS=1
+time srun -n 42 -l --multi-prog run.conf 
+```
 
 # Post-processing model data
 
