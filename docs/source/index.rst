@@ -6,8 +6,8 @@ The Canadian Earth System Model is comprehensive representation of the climate
 system used to simulate past climate change, to make projections of future
 climate change, and to make initialized seasonal and decadal predictions.
 
-CanESM is developed at the Canadian Centre for Climate Modelling and Analysis,
-Environment and Climate Change Canada.
+CanESM is developed at the `Canadian Centre for Climate Modelling and Analysis <cccma.ec.gc.ca>`_,
+Climate Research Division, Environment and Climate Change Canada.
 
 This guide provide an overview of the modelling system and
 practical usage guidance on configuring and running climate simulations.
@@ -16,15 +16,15 @@ in the overview section.
 
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Contents:
 
+   usage/usage	     
    overview
    code
-   infrastructure
    configuration	     
+   infrastructure
    diagnostics
-   usage/usage
    contributing/contributing
    
 .. WARNING::

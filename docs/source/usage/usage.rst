@@ -1,6 +1,6 @@
 
-Usage guides
-============
+Quickstart guides
+=================
 
 .. toctree::
    :maxdepth: 2
