@@ -9,18 +9,6 @@ under the
 `Open Government License Canada <https://open.canada.ca/en/open-government-licence-canada>`_,
 and is available at https://gitlab.com/cccma/canesm.
 
-Languages and dependencies
-++++++++++++++++++++++++++
-
-The model source code is almost exlusively Fortran. There is a mix of free and fixed form Fortran in CanAM,
-while the other components are freeform. Other utilities and scripts are written in shell (bash), Python and
-Perl.
-
-* All component require a fortran compiler (GNU & Intel are tested).
-* CanAM depends on MPI, openmp, and BLAS / LAPACK math libraries
-* NEMO depends on Perl, NetCDF and MPI
-* CanCPL depends on NetCDF, MPI and `ESMF <https://www.earthsystemcog.org/projects/esmf/>`_.  
-
 Download the source code
 ++++++++++++++++++++++++
 
@@ -35,6 +23,18 @@ Once the code has been obtained, users must be careful to keep the submodules co
 series of special commands referred to here as `s-commands` have been developed to help
 users work with the submodule structure efficiently. More details are provided in the `usage`
 sections of this guide, and in the Contributors guide.
+
+Languages and dependencies
+++++++++++++++++++++++++++
+
+The model source code is almost exlusively Fortran. There is a mix of free and fixed form Fortran in CanAM,
+while the other components are freeform. Other utilities and scripts are written in shell (bash), Python and
+Perl.
+
+* All component require a fortran compiler (GNU & Intel are tested).
+* CanAM depends on MPI, openmp, and BLAS / LAPACK math libraries
+* NEMO depends on Perl, NetCDF and MPI
+* CanCPL depends on NetCDF, MPI and `ESMF <https://www.earthsystemcog.org/projects/esmf/>`_.  
     
 
 Code structure
