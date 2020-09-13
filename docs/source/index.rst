@@ -19,13 +19,13 @@ in the overview section.
    :maxdepth: 1
    :caption: Contents:
 
-   usage/usage	     
+   quickstart/quickstarts	     
    overview
    code
    configuration	     
    infrastructure
    diagnostics
-   contributing/contributing
+   contributing
    
 .. WARNING::
    This is a test of a documentation system. It is not official documentation.

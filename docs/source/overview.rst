@@ -106,7 +106,7 @@ complexity and expense rivals that of the model itself.
 
 
 CanESM key references
----------------------
++++++++++++++++++++++
 
 **Coupled Model and CanESM5 updates**
 
