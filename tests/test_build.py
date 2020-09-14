@@ -24,19 +24,19 @@ def test_build():
         job = ens.jobs[0]
 
         if job.config == 'ESM':
-            exes = {'ab':
+            exes = {'mc_*_ab.*':
                         { 'exists' : False, 'location' : 'runpath' },
-                    'cpl.exe': 
+                    'mc_*_cpl.exe.*': 
                         { 'exists' : False, 'location' : 'runpath' },
-                    '_nemo.exe': 
+                    'mc_*_nemo.exe': 
                         { 'exists' : False, 'location' : 'ccrnsrc' }}
         elif job.config == 'AMIP':
-            exes = {'ab':
+            exes = {'mc_*_ab.*':
                         { 'exists' : False, 'location' : 'runpath' },
-                    'cpl.exe': 
+                    'mc_*_cpl.exe.*': 
                         { 'exists' : False, 'location' : 'runpath' }}
         elif job.config == 'OMIP':
-            exes = {'_nemo.exe': 
+            exes = {'mc_*_nemo.exe': 
                         { 'exists' : False, 'location' : 'ccrnsrc' }}
         else:
             raise ValueError('unrecognized runmode')
@@ -52,23 +52,23 @@ def check_for_exes(exes, job):
     """
         Given a dictionary describing the desired executables, confirm that they have been
         compiled successfully
-
-        Note: we can probably optimize this significantly if this becomes a slow process.
-            - most notably, we iterate over the file lists
     """
-    for exe, exe_info in exes.items():
-        # check what files exist at the desired location
+    for exe_pat, exe_info in exes.items():
+        # build suitable find command
+        #   - '-not xtype l' avoids broken links being returned
         if exe_info['location'] == 'runpath':
             # should be saved on RUNPATH
-            ls_output = job.run_command(f'ls {job.runpath}')
+            find_cmd = f'find {job.runpath}/ -maxdepth 1 -not -xtype l -name "{exe_pat}"'
         elif exe_info['location'] == 'ccrnsrc':
             # should be stored in CCRNSRC/executables
-            ls_output = job.run_command(f'ls {job.ccrnsrc}/executables')
+            find_cmd = f'find {job.ccrnsrc}/executables/ -maxdepth 1 -not -xtype l -name "{exe_pat}"'
         else:
             raise ValueError('unsupported executable location!')
 
-        # set exists to True if file exists
-        for file in ls_output.stdout.strip().split('\n'):
-            if exe in file:
-                exe_info['exists'] = True
+        # check for existence of exec
+        find_output = job.run_command(find_cmd)
+
+        # find should have returned output if exe exists
+        if find_output.stdout.strip():
+            exe_info['exists'] = True
     
