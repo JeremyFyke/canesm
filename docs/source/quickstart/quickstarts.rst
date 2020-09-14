@@ -1,0 +1,14 @@
+
+Quickstart guides
+=================
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Contents:
+
+   running_canesm_eccc_hpc	     
+   running_canesm_singularity_cedar
+   running_canesm_docker_gcp
+   quickstart_developing   
+
+

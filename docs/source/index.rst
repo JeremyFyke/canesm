@@ -9,7 +9,7 @@ climate change, and to make initialized seasonal and decadal predictions.
 CanESM is developed at the `Canadian Centre for Climate Modelling and Analysis <cccma.ec.gc.ca>`_,
 Climate Research Division, Environment and Climate Change Canada.
 
-This guide provide an overview of the modelling system and
+This guide provides an overview of the modelling system and
 practical usage guidance on configuring and running climate simulations.
 The scientific documentation of the model is provided separately, and referenced
 in the overview section.
