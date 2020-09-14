@@ -24,20 +24,20 @@ def test_build():
         job = ens.jobs[0]
 
         if job.config == 'ESM':
-            exes = {'mc_*_ab.*':
-                        { 'exists' : False, 'location' : 'runpath' },
-                    'mc_*_cpl.exe.*': 
-                        { 'exists' : False, 'location' : 'runpath' },
-                    'mc_*_nemo.exe': 
-                        { 'exists' : False, 'location' : 'ccrnsrc' }}
+            exes = {'atmos':
+                        { 'exists' : False, 'location' : 'runpath', 'file_pattern' : 'mc_*_ab.*' },
+                    'coupler': 
+                        { 'exists' : False, 'location' : 'runpath', 'file_pattern' : 'mc_*_cpl.exe.*'},
+                    'ocean': 
+                        { 'exists' : False, 'location' : 'ccrnsrc', 'file_pattern' : 'mc_*_nemo.exe' }}
         elif job.config == 'AMIP':
-            exes = {'mc_*_ab.*':
-                        { 'exists' : False, 'location' : 'runpath' },
-                    'mc_*_cpl.exe.*': 
-                        { 'exists' : False, 'location' : 'runpath' }}
+            exes = {'atmos':
+                        { 'exists' : False, 'location' : 'runpath', 'file_pattern' : 'mc_*_ab.*' },
+                    'coupler': 
+                        { 'exists' : False, 'location' : 'runpath', 'file_pattern' : 'mc_*_cpl.exe.*' }}
         elif job.config == 'OMIP':
-            exes = {'mc_*_nemo.exe': 
-                        { 'exists' : False, 'location' : 'ccrnsrc' }}
+            exes = {'ocean': 
+                        { 'exists' : False, 'location' : 'ccrnsrc', 'file_pattern' : 'mc_*_nemo.exe' }}
         else:
             raise ValueError('unrecognized runmode')
 
@@ -46,16 +46,17 @@ def test_build():
 
         # raise error if any failed
         for exe, exe_info in exes.items():
-            assert exe_info['exists']
+            assert exe_info['exists'], f'{exe} executable not found! Did compilation fail?????'
 
 def check_for_exes(exes, job):
     """
         Given a dictionary describing the desired executables, confirm that they have been
         compiled successfully
     """
-    for exe_pat, exe_info in exes.items():
+    for exe, exe_info in exes.items():
         # build suitable find command
         #   - '-not xtype l' avoids broken links being returned
+        exe_pat = exe_info['file_pattern']
         if exe_info['location'] == 'runpath':
             # should be saved on RUNPATH
             find_cmd = f'find {job.runpath}/ -maxdepth 1 -not -xtype l -name "{exe_pat}"'
