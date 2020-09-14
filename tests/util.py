@@ -1,7 +1,6 @@
 import yaml
 import os
 import pandas as pd
-from subprocess import check_output
 from typing import List
 from dataclasses import dataclass
 import sys
