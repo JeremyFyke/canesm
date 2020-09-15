@@ -143,12 +143,17 @@ singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch ~
 
 ```
 # Alternatively, reclone and scheckout gcc-compile. It might be faster given how slow ~/project is!
-cp -rp ~/project/$USER/canesm . 
+cp -rp ~/canesm . 
  
 # Compile the code with the utility script provided. See the script for individual steps. 
 canesm/CCCma_tools/tools/container_tools/compile_cedar
 
-# Remember to copy the executables for later usage, because the $SLURM_TMPDIR will be deleted after the session ends.
+# Remember to copy the executables for later usage, because the $SLURM_TMPDIR will be deleted after the session ends. e.g.
+
+```
+mkdir -p ~/project/$USER/canesm_exes/
+cp AGCM CPL nemo.exe ~/project/$USER/canesm_exes/
+```
 
 exit
 ```
