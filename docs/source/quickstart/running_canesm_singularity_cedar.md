@@ -10,7 +10,7 @@ the time of writing, the relevant CanESM5 branch is `gcc-compile`.
 Working on Cedar requires converting the CanESM Docker container to singularity, and also interacting with the SLURM workload 
 manage, as well as several other customizations to sequencing required to run on Compute Canada. 
 
-We are going to use the space `~/project/$USER` to store some persistent data. You may changes this if you so desire (e.g. to `~/scratch`).
+We are going to use the space `~/project/$USER` to store some persistent data, and we'll put some important files in `$HOME`. You may changes this if you so desire (e.g. to `~/scratch`, but note that this space is temporary and periodically deleted).
 
 For setting up a model run, we are going to use the `~/scratch` space, which is temporary space that can handle lots of data (note, data here will be deleted after 60 days or so). For CanESM, we often use the concept of a `RUNID` as a unique identifier of an individual run. We normally create a dedicated directory to work in for each `RUNID`.
 
@@ -21,10 +21,10 @@ the code runs correctly. This is strictly an alpha testing project with no guara
 
 ### Get the source code
 
-- Recursively clone the CanESM source code and checkout the `gcc-compile` branch.
+- Recursively clone the CanESM source code and checkout the `gcc-compile` branch. We'll put the source code in our home directory as it is small, we want to keep it permanently, and home has relatively fast access.
 
 ```
-cd ~/project/$USER
+cd ~/
 git clone --recursive https://gitlab.com/cccma/canesm
 cd canesm
 
@@ -37,7 +37,7 @@ CCCma_tools/tools/git-scheckout gcc-compile
 - You may wish to modify your path variable to include the locations of useful CanESM scripts. For example in `~/.bashrc` you can set path:
 
 ```
-export PATH=$PATH:~/project/$USER/canesm/CCCma_tools/tools:~/project/$USER/canesm/CCCma_tools/tools/container_tools
+export PATH=$PATH:$HOME/canesm/CCCma_tools/tools:$HOME/canesm/CCCma_tools/tools/container_tools
 ```
 
 - this will mean utilities like the git `s` commands (see `scheckout` above), and other utility scripts are available.
@@ -47,7 +47,7 @@ export PATH=$PATH:~/project/$USER/canesm/CCCma_tools/tools:~/project/$USER/canes
 - The model is compiled and run inside a Docker or Singularity container, which provides all the required dependencies. Using the container alleviates the need to port the model dependencies to each individual HPC system. It is in principle possible to compile the model on the
 native HPC. However, then all dependencies must be met, including the ESMF library. We do not provide instructions for this, and assume use of the container. Singularity is available on Compute Canada machines, is designed for HPC, and does not significantly degrade performance relative to bare metal.
 
-The first step is to build the singularity image from the public Docker Hub image that we provide.  In order to build the container, you should create an interactive session on a compute-node first:
+The first step is to build the singularity image from the public Docker Hub image that we provide.  In order to build the container, you should create an interactive session on a compute-node first. We'll build the image in an interactive session, and since it is large we will save it in the project space.
 
 ```
 # start an interactive session and go to a tmpdir 
@@ -111,10 +111,10 @@ mkdir canesm-test-run   # Note this "runid" is arbitrary. You can use another na
 cd canesm-test-run
 
 # Copy in the config file, and edit the paths to point to the correct places. 
-cp ~/project/$USER/canesm/CCCma_tools/tools/container_tools/canesm.cfg .
+cp ~/canesm/CCCma_tools/tools/container_tools/canesm.cfg .
 
 # Launch the bash compilation script
-sbatch ~/project/$USER/canesm/CCCma_tools/tools/container_tools/batch_compile_cedar
+sbatch ~/canesm/CCCma_tools/tools/container_tools/batch_compile_cedar
 ```
 
 - You can monitor the progress of this job with `sq` command. Upon compeletion, we should expect to see in
@@ -179,7 +179,7 @@ The specified length of the simulation must match between CanNEMO and CanAM.
    # $BIN_DIR
 
    # If needed, copy this file and modify it for your case. Submit to the queue with `sbatch`.
-   sbatch ~/project/$USER/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
+   sbatch ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
 ```
 
 - The outputs will appear in the location defined in `canesm.cfg` by thge variable `OUTPUT_DIR`. These are unpacked raw model history files on tiles.
