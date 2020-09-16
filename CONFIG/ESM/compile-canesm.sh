@@ -23,6 +23,7 @@ Usage='Usage:
 canesm_cfg_file=canesm.cfg
 cppdef_config_file=$(pwd)/cppdef_config.h
 cppdef_sizes_file=$(pwd)/cppdef_sizes.h
+exec_strg_dir=${CCRNSRC}/executables
 
 #==============
 # Parse CL Args
@@ -69,7 +70,7 @@ echo MODEL_JOB=$MODEL_JOB
 #=======================
 # Source the environment file. 
 #   - The path to the proper file is set when setup-canesm is called
-. REPLACEMENT_PATH_TO_SOURCE  
+. REPLACEMENT_PATH_TO_SOURCE
 
 # Source the config file
 . ${canesm_cfg_file}
@@ -220,7 +221,7 @@ if (( compile_nemo == 1 )) ; then
     # compile and save nemo executable
     # Note: we may prefer to save the executable in the same way as the other executables
     echo 'build-nemo -p $CCRNSRC/executables -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -p $CCRNSRC/executables -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    build-nemo -p $exec_strg_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
@@ -231,16 +232,14 @@ echo "Compiling ALL - DONE!"
 #================================================
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
+    agcm_target=${exec_strg_dir}/mc_${runid}_ab
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    cd build_agcm
-    ln -s AGCM $CCRNSRC/executables/mc_${runid}_ab
-    cd $WRK_DIR
+    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
+    cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    cd build_coupler
-    ln -s CPL $CCRNSRC/executables/mc_${runid}_cpl.exe
-    cd $WRK_DIR
+    rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
 fi
 
 echo "Check for compilation errors in .compile-canesm-* !"
