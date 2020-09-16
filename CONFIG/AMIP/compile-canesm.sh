@@ -11,7 +11,7 @@ Usage='Usage:
   -c compile CanCPL
   -f force a clean compilation
 
-  If none of the flags are specified, compile all components reusing files that 
+  If none of the flags are specified, compile all components reusing files that
   may have already been generated.
 
   MODEL_JOB job must be specified and exist.
@@ -61,7 +61,7 @@ echo MODEL_JOB=$MODEL_JOB
 #=======================
 # Setup Run Environment
 #=======================
-# Source the environment file. 
+# Source the environment file.
 #   - The path to the proper file is set when setup-canesm is called
 . REPLACEMENT_PATH_TO_SOURCE
 
@@ -96,7 +96,7 @@ fi
 # generate cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
     printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-    cat $cppdefs_file > $cppdef_config_file 
+    cat $cppdefs_file > $cppdef_config_file
     cat $cppdefs_diag >> $cppdef_config_file
 else
     printf "\n$cppdef_config_file already exists ...\n"
@@ -112,7 +112,7 @@ fi
 #-------------------------------
 if (( compile_diags == 1 )) ; then
     # "clean" compile is not currently supported with diag programs, warn user
-    if (( clean_compile == 1 )); then 
+    if (( clean_compile == 1 )); then
         printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
     fi
     echo "Compiling CanDIAG..."
@@ -123,41 +123,26 @@ if (( compile_diags == 1 )) ; then
 fi
 
 #---------------
-# Compile CanAM 
+# Compile CanAM
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
-    AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
-    AGCM_cppdef_sizes_link=${AGCM_build_dir}/$(basename $cppdef_sizes_file)
 
     if (( clean_compile == 1 )); then
-        # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$AGCM_cppdef_sizes_link" ]] && rm $AGCM_cppdef_sizes_link
-        [[ -f "$AGCM_cppdef_config_link" ]] && rm $AGCM_cppdef_config_link
-    fi
-
-    # handle cpp sizes file
-    if [[ ! -f "$AGCM_cppdef_sizes_link" ]]; then
-        # link in file
-        ln -s $cppdef_sizes_file $AGCM_cppdef_sizes_link
-    fi
-
-    # handle cpp config file
-    if [[ ! -f "$AGCM_cppdef_config_link" ]]; then
-        # link in file
-        ln -s $cppdef_config_file $AGCM_cppdef_config_link
+        ( cd $AGCM_build_dir; make clean )
     fi
 
     # setup build environment
-    cd $AGCM_build_dir
-    source comp_env
-
     # compile and place into background
     #   - save happens below
-    (( clean_compile == 1 )) && make clean
-    make agcm32bit=$agcm32bit > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
-    cd $WRK_DIR
+    (   cd $AGCM_build_dir;                                 \
+        source comp_env;                                    \
+        make agcm32bit=$agcm32bit                           \
+             CPP_CONFIG_FILE=$cppdef_config_file            \
+             CPP_SIZES_FILE=$cppdef_sizes_file              \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
+    ) &
 fi
 
 #----------------
@@ -211,7 +196,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) ; then
         # we start from a restart from start_year-1, at the end of the 12 month
         save_year=$(( start_year - 1 ))
         save_mnth=12
-    else 
+    else
         # just use previous month
         save_year=$start_year
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
@@ -221,15 +206,11 @@ fi
 # create symlinks to build directories and save required executables
 if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    cd build_agcm
-    save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
-    cd $WRK_DIR
+    (cd build_agcm/bin; save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab)
 fi
 if (( $compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    cd build_coupler
-    save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
-    cd $WRK_DIR
+    (cd $(build_coupler); save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe)
 fi
 
 echo "Check for compilation errors in .compile-canesm-* !"
