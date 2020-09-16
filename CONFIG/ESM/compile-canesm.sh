@@ -227,37 +227,19 @@ wait
 echo "Compiling ALL - DONE!"
 
 #================================================
-# Save Executables (ocean done within build-nemo)
+# Store Executables (ocean done within build-nemo)
 #================================================
-
-# derive date string to be used in the saving of the executable
-if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) ; then
-    start_date=(${start_time//:/ }) # replace : with " " and turn into array
-    start_year=${start_date[0]}     # first element will always be the year
-    start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
-
-    if (( start_month == 1 )); then
-        # we start from a restart from start_year-1, at the end of the 12 month
-        save_year=$(( start_year - 1 ))
-        save_mnth=12
-    else 
-        # just use previous month
-        save_year=$start_year
-        save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
-    fi
-fi
-
-# create symlinks to build directories and save required executables
+# create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
     cd build_agcm
-    save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
+    ln -s AGCM $CCRNSRC/executables/mc_${runid}_ab
     cd $WRK_DIR
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     cd build_coupler
-    save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
+    ln -s CPL $CCRNSRC/executables/mc_${runid}_cpl.exe
     cd $WRK_DIR
 fi
 
