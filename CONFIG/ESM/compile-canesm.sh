@@ -250,8 +250,8 @@ fi
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
 if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
 
-	# derive date string
-    #-------------------
+	# derive date string and set file prefix
+    #---------------------------------------
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
     start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
@@ -265,6 +265,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
         save_year=$start_year
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
+    tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
 
     # create exetar file and save
     #-----------------------------
@@ -272,8 +273,9 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     cp $nemo_exec exetar_nemo.exe
     cp $agcm_target exetar_GCM
     cp $cpl_target exetar_cpl_main
-    tar -csvf mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
-    save mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
-    rm mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
+    tar -csvf ${tar_prefix}_exetar.tar.gz exetar_*
+    save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
+    rm ${tar_prefix}_exetar.tar.gz
+    cd -
 fi
 

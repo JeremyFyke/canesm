@@ -67,3 +67,35 @@ build-nemo -p $exec_strg_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-cane
 
 echo "DONE!"
 echo "Check for compilation errors in .compile-canesm-* !"
+
+#===========================================================
+# Bundle Execs into tar file and save for archiving purposes
+#===========================================================
+# NOTE: this is ONLY done to maintain convention with the restart archiving system
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+
+# derive date string and set file prefix
+#---------------------------------------
+start_date=(${start_time//:/ }) # replace : with " " and turn into array
+start_year=${start_date[0]}     # first element will always be the year
+start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+
+if (( start_month == 1 )); then
+    # we start from a restart from start_year-1, at the end of the 12 month
+    save_year=$(( start_year - 1 ))
+    save_mnth=12
+else
+    # just use previous month
+    save_year=$start_year
+    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+fi
+tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+
+# create exetar file and save
+#-----------------------------
+cd $exec_strg_dir
+cp $nemo_exe exetar_nemo.exe
+tar -csvf ${tar_prefix}_exetar.tar.gz exetar_*
+save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
+rm ${tar_prefix}_exetar.tar.gz
+cd -
