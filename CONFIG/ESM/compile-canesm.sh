@@ -226,6 +226,7 @@ fi
 
 wait
 echo "Compiling ALL - DONE!"
+echo "Check for compilation errors in .compile-canesm-* !"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
@@ -242,4 +243,37 @@ if (( compile_cpl == 1 )) ; then
     rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
 fi
 
-echo "Check for compilation errors in .compile-canesm-* !"
+#===========================================================
+# Bundle Execs into tar file and save for archiving purposes
+#===========================================================
+# NOTE: this is only done to maintain convention with the restart archiving system
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
+
+	# derive date string
+    #-------------------
+    start_date=(${start_time//:/ }) # replace : with " " and turn into array
+    start_year=${start_date[0]}     # first element will always be the year
+    start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+
+    if (( start_month == 1 )); then
+        # we start from a restart from start_year-1, at the end of the 12 month
+        save_year=$(( start_year - 1 ))
+        save_mnth=12
+    else
+        # just use previous month
+        save_year=$start_year
+        save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+    fi
+
+    # create exetar file and save
+    #-----------------------------
+    cd $exec_strg_dir
+    cp $nemo_exec exetar_nemo.exe
+    cp $agcm_target exetar_GCM
+    cp $cpl_target exetar_cpl_main
+    tar -csvf mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
+    save mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
+    rm mc_${runid}_${save_year}_m${save_mnth}_exetar.tar.gz
+fi
+
