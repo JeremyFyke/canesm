@@ -95,7 +95,7 @@ tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
 #-----------------------------
 cd $exec_strg_dir
 cp $nemo_exe exetar_nemo.exe
-tar -csvf ${tar_prefix}_exetar.tar.gz exetar_*
+tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
 save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
 rm ${tar_prefix}_exetar.tar.gz
 cd -

@@ -273,7 +273,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     cp $nemo_exec exetar_nemo.exe
     cp $agcm_target exetar_GCM
     cp $cpl_target exetar_cpl_main
-    tar -csvf ${tar_prefix}_exetar.tar.gz exetar_*
+    tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
     save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
     rm ${tar_prefix}_exetar.tar.gz
     cd -
