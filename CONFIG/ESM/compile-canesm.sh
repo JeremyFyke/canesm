@@ -275,7 +275,8 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     cp $cpl_target exetar_cpl_main
     tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
     save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
-    rm ${tar_prefix}_exetar.tar.gz
+    rm -f ${tar_prefix}_exetar.tar.gz
+    rm -f exetar_*
     cd -
 fi
 

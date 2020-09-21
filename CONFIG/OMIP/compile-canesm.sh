@@ -97,5 +97,6 @@ cd $exec_strg_dir
 cp $nemo_exe exetar_nemo.exe
 tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
 save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
-rm ${tar_prefix}_exetar.tar.gz
+rm -f ${tar_prefix}_exetar.tar.gz
+rm -f exetar_*
 cd -
