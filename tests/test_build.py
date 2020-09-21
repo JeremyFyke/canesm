@@ -26,10 +26,10 @@ def test_build():
         # initiate information about potential executables
         atmos   = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}',
-                    'file_pattern' : 'mc_*_ab.*' }
+                    'file_pattern' : 'mc_*_ab' }
         coupler = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
-                    'file_pattern' : 'mc_*_cpl.exe.*'}
+                    'file_pattern' : 'mc_*_cpl.exe'}
         ocean   = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
                     'file_pattern' : 'mc_*_nemo.exe' }
