@@ -94,7 +94,7 @@ tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
 # create exetar file and save
 #-----------------------------
 cd $exec_strg_dir
-cp $nemo_exe exetar_nemo.exe
+cp $nemo_exec exetar_nemo.exe
 tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
 save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
 rm -f ${tar_prefix}_exetar.tar.gz
