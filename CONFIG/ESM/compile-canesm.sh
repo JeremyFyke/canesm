@@ -252,7 +252,7 @@ fi
 if (( compile_diags == 1 )) ; then
     diag_bin_dir=${exec_strg_dir}/bin_diag
     rm -f build_diag ; ln -s $CanDIAG_build_dir build_diag
-    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin
+    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
 
 #===========================================================
