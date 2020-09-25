@@ -117,12 +117,19 @@ fi
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
-    # "clean" compile is not currently supported with diag programs, warn user
-    if (( clean_compile == 1 )); then 
-        printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
-    fi
+    # To Do: Add consideration for sizes file - at the moment it just uses the default
+
     echo "Compiling CanDIAG..."
-    compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
+    CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+
+    if (( clean_compile == 1 )); then 
+        ( cd $CanDIAG_build_dir; make clean )
+    fi
+    cd $CanDIAG_build_dir
+    source comp_env
+    make -j4 all > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+    cd -
+
     # create merged diagnostic script
     make_merged_diag_script
     echo "Compiling CanDIAG - DONE!"
