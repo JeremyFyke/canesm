@@ -40,6 +40,9 @@ done
 # Source the config file
 . ${canesm_cfg_file}
 
+# define target names
+nemo_target=${exec_strg_dir}/${nemo_exec}
+
 #==================================
 # Run code checking and update logs
 #==================================
@@ -74,6 +77,13 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # NOTE: this is ONLY done to maintain convention with the restart archiving system
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
 
+# check that the target exists, else skip bundling
+#-------------------------------------------------
+if ! [[ -f $nemo_target ]]; then
+    echo "$nemo_target doesn't exist or points to a broken link! Skipping exec bundling..."
+    exit 1
+fi
+
 # derive date string and set file prefix
 #---------------------------------------
 start_date=(${start_time//:/ }) # replace : with " " and turn into array
@@ -94,7 +104,7 @@ tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
 # create exetar file and save
 #-----------------------------
 cd $exec_strg_dir
-cp $nemo_exec exetar_nemo.exe
+cp $nemo_target exetar_nemo.exe
 tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
 save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
 rm -f ${tar_prefix}_exetar.tar.gz

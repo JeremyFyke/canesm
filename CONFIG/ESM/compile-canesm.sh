@@ -75,6 +75,11 @@ echo MODEL_JOB=$MODEL_JOB
 # Source the config file
 . ${canesm_cfg_file}
 
+# define target names
+agcm_target=${exec_strg_dir}/mc_${runid}_ab
+cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
+nemo_target=${exec_strg_dir}/${nemo_exec}
+
 #==================================
 # Run code checking and update logs
 #==================================
@@ -233,12 +238,10 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
-    agcm_target=${exec_strg_dir}/mc_${runid}_ab
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
     rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
-    cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
 fi
@@ -249,6 +252,16 @@ fi
 # NOTE: this is only done to maintain convention with the restart archiving system
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
 if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
+
+    # check that the target exists, else skip bundling
+    #-------------------------------------------------
+    targets="$agcm_target $cpl_target $nemo_target"
+    for target in $targets; do
+        if ! [[ -f $target ]]; then
+            echo "$target doesn't exist or points to a broken link! Skipping exec bundling..."
+            exit
+        fi
+    done
 
 	# derive date string and set file prefix
     #---------------------------------------
@@ -270,7 +283,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     # create exetar file and save
     #-----------------------------
     cd $exec_strg_dir
-    cp $nemo_exec exetar_nemo.exe
+    cp $nemo_target exetar_nemo.exe
     cp $agcm_target exetar_GCM
     cp $cpl_target exetar_cpl_main
     tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
