@@ -15,6 +15,7 @@ Usage='Usage:
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
+exec_strg_dir=${CCRNSRC}/executables
 
 #==============
 # Parse CL Args
@@ -62,7 +63,40 @@ nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=
 # compile and save nemo executable
 # Note: we may prefer to save the executable in the same way as the other executables
 echo 'build-nemo -p $CCRNSRC/executables -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-build-nemo -p $CCRNSRC/executables -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
+build-nemo -p $exec_strg_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
 
 echo "DONE!"
 echo "Check for compilation errors in .compile-canesm-* !"
+
+#===========================================================
+# Bundle Execs into tar file and save for archiving purposes
+#===========================================================
+# NOTE: this is ONLY done to maintain convention with the restart archiving system
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+
+# derive date string and set file prefix
+#---------------------------------------
+start_date=(${start_time//:/ }) # replace : with " " and turn into array
+start_year=${start_date[0]}     # first element will always be the year
+start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
+
+if (( start_month == 1 )); then
+    # we start from a restart from start_year-1, at the end of the 12 month
+    save_year=$(( start_year - 1 ))
+    save_mnth=12
+else
+    # just use previous month
+    save_year=$start_year
+    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+fi
+tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+
+# create exetar file and save
+#-----------------------------
+cd $exec_strg_dir
+cp $nemo_exec exetar_nemo.exe
+tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
+save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
+rm -f ${tar_prefix}_exetar.tar.gz
+rm -f exetar_*
+cd -
