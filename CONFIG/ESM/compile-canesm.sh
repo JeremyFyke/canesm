@@ -79,6 +79,7 @@ echo MODEL_JOB=$MODEL_JOB
 agcm_target=${exec_strg_dir}/mc_${runid}_ab
 cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
 nemo_target=${exec_strg_dir}/${nemo_exec}
+diag_bin_dir=${exec_strg_dir}/bin_diag
 
 #==================================
 # Run code checking and update logs
@@ -253,7 +254,6 @@ if (( compile_cpl == 1 )) ; then
     rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
 fi
 if (( compile_diags == 1 )) ; then
-    diag_bin_dir=${exec_strg_dir}/bin_diag
     rm -f build_diag ; ln -s $CanDIAG_build_dir build_diag
     rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
