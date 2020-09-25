@@ -122,11 +122,11 @@ if (( compile_diags == 1 )) ; then
 
     echo "Compiling CanDIAG..."
     CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+    cd $CanDIAG_build_dir
 
     if (( clean_compile == 1 )); then 
-        ( cd $CanDIAG_build_dir; make clean )
+        make clean
     fi
-    cd $CanDIAG_build_dir
     source comp_env
     make -j4 all > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
     cd -
@@ -248,6 +248,11 @@ if (( compile_cpl == 1 )) ; then
     cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
     rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
+fi
+if (( compile_diags == 1 )) ; then
+    diag_bin_dir=${exec_strg_dir}/bin_diag
+    rm -f build_diag ; ln -s $CanDIAG_build_dir build_diag
+    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin
 fi
 
 #===========================================================
