@@ -136,10 +136,10 @@ if (( compile_diags == 1 )) ; then
     source comp_env
     make -j4 all > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
     cd -
+    echo "Compiling CanDIAG - DONE!"
 
     # create merged diagnostic script
     make_merged_diag_script
-    echo "Compiling CanDIAG - DONE!"
 fi
 
 #---------------
