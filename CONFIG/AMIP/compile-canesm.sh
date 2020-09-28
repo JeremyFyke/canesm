@@ -22,6 +22,7 @@ Usage='Usage:
 canesm_cfg_file=canesm.cfg
 cppdef_config_file=$(pwd)/cppdef_config.h
 cppdef_sizes_file=$(pwd)/cppdef_sizes.h
+exec_strg_dir=${CCRNSRC}/executables
 
 #==============
 # Parse CL Args
@@ -67,6 +68,10 @@ echo MODEL_JOB=$MODEL_JOB
 
 # Source the config file
 . ${canesm_cfg_file}
+
+# define target names
+agcm_target=${exec_strg_dir}/mc_${runid}_ab
+cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
 
 #==================================
 # Run code checking and update logs
@@ -200,9 +205,40 @@ fi
 
 wait
 echo "Compiling ALL - DONE!"
+echo "Check for compilation errors in .compile-canesm-* !"
 
-# derive date string to be used in the saving of the executable
-if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) ; then
+#==================
+# Store Executables
+#==================
+# create symlinks to build directories and store required executables
+if (( compile_atmos == 1 )) ; then
+    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
+    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
+fi
+if (( compile_cpl == 1 )) ; then
+    rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
+    rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
+fi
+
+#===========================================================
+# Bundle Execs into tar file and save for archiving purposes
+#===========================================================
+# NOTE: this is only done to maintain convention with the restart archiving system
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+if (( compile_atmos == 1 )) || (( compile_cpl == 1 )); then
+
+    # check that the target exists, else skip bundling
+    #-------------------------------------------------
+    targets="$agcm_target $cpl_target"
+    for target in $targets; do
+        if ! [[ -f $target ]]; then
+            echo "$target doesn't exist or points to a broken link! Skipping exec bundling..."
+            exit
+        fi
+    done
+
+	# derive date string and set file prefix
+    #---------------------------------------
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
     start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
@@ -211,25 +247,22 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) ; then
         # we start from a restart from start_year-1, at the end of the 12 month
         save_year=$(( start_year - 1 ))
         save_mnth=12
-    else 
+    else
         # just use previous month
         save_year=$start_year
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
+    tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+
+    # create exetar file and save
+    #-----------------------------
+    cd $exec_strg_dir
+    cp $agcm_target exetar_GCM
+    cp $cpl_target exetar_cpl_main
+    tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
+    save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
+    rm -f ${tar_prefix}_exetar.tar.gz
+    rm -f exetar_*
+    cd -
 fi
 
-# create symlinks to build directories and save required executables
-if (( compile_atmos == 1 )) ; then
-    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    cd build_agcm
-    save AGCM mc_${runid}_${save_year}_m${save_mnth}_ab
-    cd $WRK_DIR
-fi
-if (( $compile_cpl == 1 )) ; then
-    rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    cd build_coupler
-    save CPL mc_${runid}_${save_year}_m${save_mnth}_cpl.exe
-    cd $WRK_DIR
-fi
-
-echo "Check for compilation errors in .compile-canesm-* !"

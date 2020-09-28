@@ -23,21 +23,23 @@ def test_build():
         # get information on the ONE job (hard coded), a loop should be added if more ensemble members are added
         job = ens.jobs[0]
 
+        # initiate information about potential executables
+        atmos   = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}',
+                    'file_pattern' : 'mc_*_ab' }
+        coupler = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
+                    'file_pattern' : 'mc_*_cpl.exe'}
+        ocean   = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
+                    'file_pattern' : 'mc_*_nemo.exe' }
+
         if job.config == 'ESM':
-            exes = {'ab':
-                        { 'exists' : False, 'location' : 'runpath' },
-                    'cpl.exe': 
-                        { 'exists' : False, 'location' : 'runpath' },
-                    '_nemo.exe': 
-                        { 'exists' : False, 'location' : 'ccrnsrc' }}
+            exes = {'atmos': atmos, 'coupler' : coupler, 'ocean' : ocean }
         elif job.config == 'AMIP':
-            exes = {'ab':
-                        { 'exists' : False, 'location' : 'runpath' },
-                    'cpl.exe': 
-                        { 'exists' : False, 'location' : 'runpath' }}
+            exes = {'atmos': atmos, 'coupler' : coupler}
         elif job.config == 'OMIP':
-            exes = {'_nemo.exe': 
-                        { 'exists' : False, 'location' : 'ccrnsrc' }}
+            exes = {'ocean' : ocean }
         else:
             raise ValueError('unrecognized runmode')
 
@@ -46,29 +48,24 @@ def test_build():
 
         # raise error if any failed
         for exe, exe_info in exes.items():
-            assert exe_info['exists']
+            assert exe_info['exists'], f'{exe} executable not found! Did compilation fail?????'
 
 def check_for_exes(exes, job):
     """
         Given a dictionary describing the desired executables, confirm that they have been
         compiled successfully
-
-        Note: we can probably optimize this significantly if this becomes a slow process.
-            - most notably, we iterate over the file lists
     """
     for exe, exe_info in exes.items():
-        # check what files exist at the desired location
-        if exe_info['location'] == 'runpath':
-            # should be saved on RUNPATH
-            ls_output = job.run_command(f'ls {job.runpath}')
-        elif exe_info['location'] == 'ccrnsrc':
-            # should be stored in CCRNSRC/executables
-            ls_output = job.run_command(f'ls {job.ccrnsrc}/executables')
-        else:
-            raise ValueError('unsupported executable location!')
+        # build suitable find command
+        #   - '-not xtype l' avoids broken links being returned
+        exe_pat  = exe_info['file_pattern']
+        file_loc = exe_info['location']
+        find_cmd = f'find {file_loc}/ -maxdepth 1 -not -xtype l -name "{exe_pat}"'
 
-        # set exists to True if file exists
-        for file in ls_output.stdout.strip().split('\n'):
-            if exe in file:
-                exe_info['exists'] = True
+        # check for existence of exec
+        find_output = job.run_command(find_cmd)
+
+        # find should have returned output if exe exists
+        if find_output.stdout.strip():
+            exe_info['exists'] = True
     
