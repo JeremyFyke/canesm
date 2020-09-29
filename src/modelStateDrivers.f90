@@ -199,7 +199,7 @@ contains
 
       allocate(myDomain%allLonValues(totlon),myDomain%allLatValues(totlat))
 
-      !> Read in the coordinate variables from the initialization file.
+      !> Read in the coordinate variables from the initialization file.      
       myDomain%allLonValues = ncGetDimValues(initid, 'lon', count = (/totlon/))
       myDomain%allLatValues = ncGetDimValues(initid, 'lat', count = (/totlat/))
 
@@ -302,7 +302,7 @@ contains
       !! each grid cell.
 
       !> Retrieve dimensions. We assume the file has 'lon' and 'lat' for
-      !! names of longitude and latitude.
+      !! names of longitude and latitude dimensions.
 
       totlon = ncGetDimLen(initid,'lon')
       totlat = ncGetDimLen(initid,'lat')
@@ -310,7 +310,7 @@ contains
       !> calculate the number and indices of the pixels to be calculated
       allocate(myDomain%allLonValues(totlat * totlon),myDomain%allLatValues(totlat * totlon))
 
-      !> This will get all lon and lat grids as flattened vectors.
+      !> This will get all lon and lat grids as flattened vectors. This actually uses ncGetVar under the hood.
       myDomain%allLonValues = ncGetDimValues(initid, 'lon', count2D = (/totlon,totlat/))
       myDomain%allLatValues = ncGetDimValues(initid, 'lat', count2D = (/totlon,totlat/))
 

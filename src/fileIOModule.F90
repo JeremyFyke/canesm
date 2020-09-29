@@ -99,7 +99,23 @@ contains
     implicit none
     integer, intent(in)         :: fileId   !< File id
     character(*), intent(in)    :: label    !< netCDF variable label
-    call checkNC(nf90_inq_varid(fileId, label, ncGetVarId), tag = 'ncGetVarId(' // trim(label) // ') hint - check if nameInCode is in the xml file, or perhaps you have a duplicate')
+    character(50)               :: templabel
+    integer                     :: status
+    
+    status = nf90_inq_varid(fileId, label, ncGetVarId)
+    ! If there is an error and the label is lon or lat:
+    if (status /= nf90_noerr .and. (label == 'lon' .or. label == 'lat')) then
+      if (label == 'lon') then ! then try and see if the file actually has longitude.
+        templabel = 'longitude'
+        status = nf90_inq_varid(fileId, templabel, ncGetVarId)
+      else if (label == 'lat') then ! then try and see if the file actually has latitude.
+        templabel = 'latitude'
+        status = nf90_inq_varid(fileId, templabel, ncGetVarId)
+      end if 
+    end if 
+    if (status /= nf90_noerr) call checkNC(status, tag = 'ncGetVarId(' // trim(label) // ') hint - check if nameInCode is in the xml file, or perhaps you have a duplicate')
+    return 
+    
   end function ncGetVarId
   !! @}
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -142,7 +158,7 @@ contains
 
   end function ncGetVarName
   !! @}
-  !-----------------------------------------------------------------------------------------------------------------------------------------------------
+  !--------------------------------------------------------------------------------------------------------------------------------------------------
   !> \ingroup fileiomodule_ncGetDimId
   !! @{
   !> Returns the dimension ID.
