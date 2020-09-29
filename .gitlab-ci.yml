@@ -53,8 +53,6 @@ output:
 
 cleanup:
   stage: cleanup
-  variables:
-    NO_CLEAN: "1"
   script:
     - if [ -z "${NO_CLEAN}" ]; then python -m tests.cleanup; fi
   only:

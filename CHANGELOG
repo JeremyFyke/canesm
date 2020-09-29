@@ -1,0 +1,5 @@
+- 2020-09-28: AGCM and Coupler executables are no longer stored on $RUNPATH
+              and instead are stored in $CCRNSRC/executables.
+
+- 2020-09-25: Ability has been added to checksum AGCM arrays, for reproducibility
+              tests.
