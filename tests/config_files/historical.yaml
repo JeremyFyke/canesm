@@ -2,7 +2,6 @@
 runid: ci-hist
 config: ESM  # ESM
 ver: githash # git hash or branch name (gets updated for each CI test)
-repo: git@gitlab.science.gc.ca:ncs001/CanESM5.git
 
 # Top level directory where the ensemble runs will be stored
 user: scrd108  # used for ssh connection
