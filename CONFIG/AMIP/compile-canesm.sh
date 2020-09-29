@@ -213,7 +213,7 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
+    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
