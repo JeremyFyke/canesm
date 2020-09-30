@@ -16,12 +16,12 @@ canesm_cfg_file=canesm.cfg
 strict_check $flgs $runid create-pool-jobstring canesm.cfg make_pool_job_${runid}
 [ $? -ne 0 ] && exit 1
 
-# derive year_start and month_start
+# derive start_year and start_month
 start_list=(${start_time//:/ })
 start_year=${start_list[0]:-1}
 start_month=${start_list[1]:-1}
 
-# derive year_stop and month_stop
+# derive stop_year and stop_month
 stop_list=(${stop_time//:/ })
 stop_year=${stop_list[0]:-1}
 stop_month=${stop_list[1]:-12}
@@ -190,7 +190,7 @@ echo months_ab=$months_ab
 
 # Year of the restart files for the first year
 if [ $start_mon -eq 1 ] ;then
-  start_year_rs=`expr $start_year - 1`
+  start_year_rs=`echo $start_year | awk '{printf "%04d",$1-1}'`
   start_mon_rs=12
 else
   start_year_rs=$start_year
@@ -255,13 +255,13 @@ cat >> $jobdefs << end_jobdefs
 end_jobdefs
 
 # Define the name of the file to contain the output job string
-date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
-date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
+date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%04dm%02d",$1,$2}'`
+date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%04dm%02d",$1,$2}'`
 if [[ ${#start_time[@]} -gt 2 ]]; then
-  [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
+  [ -n "${start_time[2]}" ] && printf -v d1 "d%02d" ${start_time[2]} && date1+="$d1"
 fi
 if [[ ${#stop_time[@]} -gt 2 ]]; then
-  [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
+  [ -n  "${stop_time[2]}" ] && printf -v d2 "d%02d" ${stop_time[2]}  && date2+="$d2"
 fi
 
 # Pool diagnostic files
