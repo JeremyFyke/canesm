@@ -38,14 +38,14 @@ contains
     integer, intent(in) :: il1   !< il1=1
     integer, intent(in) :: il2   !< il2=ilg
     integer, intent(in) :: isand(:,:) !< flag for soil/bedrock/ice/glacier
-    integer, intent(in) ::  ipeatland(:)     !< Peatland flag. 0 non-peatlands, 1 = bog, 2 = fen.
+    integer, intent(in) ::  ipeatland(:)  !< Peatland flag. 0 non-peatlands, 1 = bog, 2 = fen.
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-                                  !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-                                  !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                  !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
+                                  !! tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
                                   !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
                                   !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
     real, intent(in) :: fcancmx(:,:)      !< max. fractional coverage of CTEM's pfts, but this can be
-    !< modified by land-use change, and competition between pfts
+                                          !< modified by land-use change, and competition between pfts
     real, intent(in) :: litrmass(:,:,:)   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(in) :: soilcmas(:,:,:)   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(in) :: delzw(:,:)         !< thicknesses of the permeable soil layers (m)
