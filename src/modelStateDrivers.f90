@@ -311,8 +311,10 @@ contains
       allocate(myDomain%allLonValues(totlat * totlon),myDomain%allLatValues(totlat * totlon))
 
       !> This will get all lon and lat grids as flattened vectors. This actually uses ncGetVar under the hood.
-      myDomain%allLonValues = ncGetDimValues(initid, 'lon', count2D = (/totlon,totlat/))
-      myDomain%allLatValues = ncGetDimValues(initid, 'lat', count2D = (/totlon,totlat/))
+      !> NOTE: here, if you use the short names, it will fail since it will find the dimension which is 1D 
+      !> the fail is catastrophic and won't give any useful info so beware.
+      myDomain%allLonValues = ncGetDimValues(initid, 'longitude', count2D = (/totlon,totlat/))
+      myDomain%allLatValues = ncGetDimValues(initid, 'latitude', count2D = (/totlon,totlat/))
 
       !> Since the domainBounds are indexes, and not coordinates, we can use them directly.
       xpos(1) = myDomain%domainBounds(1)
