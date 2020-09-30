@@ -114,7 +114,6 @@ contains
       end if 
     end if 
     if (status /= nf90_noerr) call checkNC(status, tag = 'ncGetVarId(' // trim(label) // ') hint - check if nameInCode is in the xml file, or perhaps you have a duplicate')
-    return 
     
   end function ncGetVarId
   !! @}
