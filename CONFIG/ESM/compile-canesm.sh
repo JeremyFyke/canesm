@@ -134,7 +134,7 @@ if (( compile_diags == 1 )) ; then
         make clean
     fi
     source comp_env
-    make -j4 all > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+    make -j4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
     cd -
     echo "Compiling CanDIAG - DONE!"
 
