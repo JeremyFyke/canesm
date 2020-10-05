@@ -119,24 +119,47 @@ fi
 #===========================
 # Compile Desired Components
 #===========================
-# Note: the order IS important. Diags must be compiled first
+
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
-    # To Do: Add consideration for sizes file - at the moment it just uses the default
+    # compare against reference library 
+    user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
+    ref_candiag_src=/home/ords/crd/ccrn/rcs001/CanESM-REFLIBS/CanDIAG
+    user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
+    ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
+    candiag_updates=0
 
-    echo "Compiling CanDIAG..."
-    CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
-    cd $CanDIAG_build_dir
+    # create checksum files
+    cd $user_candiag_src
+    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $user_tmp_md5sum_file
+    cd $ref_candiag_src
+    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $ref_tmp_md5sum_file
+    cd $WRK_DIR
 
-    if (( clean_compile == 1 )); then 
-        make clean
+    # check for differences
+    diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
+    rm -f $user_tmp_md5sum_file
+    rm -f $ref_tmp_md5sum_file
+
+    # if there are differences, recompile, else use precompiled version
+    if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
+        echo "Compiling CanDIAG..."
+        CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+        cd $CanDIAG_build_dir
+
+        if (( clean_compile == 1 )); then 
+            make clean
+        fi
+        source comp_env
+        make -j4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        cd $WRK_DIR
+        echo "Compiling CanDIAG - DONE!"
+    else
+        echo "Using CanDIAG Reference Library..."
+        CanDIAG_build_dir=${ref_candiag_src}/build
     fi
-    source comp_env
-    make -j4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
-    cd -
-    echo "Compiling CanDIAG - DONE!"
 
     # create merged diagnostic script
     make_merged_diag_script
@@ -153,7 +176,7 @@ if (( compile_atmos == 1 )) ; then
 
     if (( clean_compile == 1 )); then
         # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$AGCM_cppdef_sizes_link" ]] && rm $AGCM_cppdef_sizes_link
+        [[ -f "$AGCM_cppdef_sizes_link" ]]  && rm $AGCM_cppdef_sizes_link
         [[ -f "$AGCM_cppdef_config_link" ]] && rm $AGCM_cppdef_config_link
     fi
 
@@ -191,8 +214,8 @@ if (( compile_cpl == 1 )) ; then
 
     if (( clean_compile == 1 )); then
         # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$CPL_cppdef_sizes_link" ]] && rm $CPL_cppdef_sizes_link
-        [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
+        [[ -f "$CPL_cppdef_sizes_link" ]]   && rm $CPL_cppdef_sizes_link
+        [[ -f "$CPL_cppdef_config_link" ]]  && rm $CPL_cppdef_config_link
     fi
 
     # handle cpp sizes file
@@ -246,15 +269,15 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
-    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
+    rm -f build_agcm    ; ln -s $AGCM_build_dir build_agcm
+    rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
+    rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target
 fi
 if (( compile_diags == 1 )) ; then
-    rm -f build_diag ; ln -s $CanDIAG_build_dir build_diag
+    rm -f build_diag    ; ln -s $CanDIAG_build_dir build_diag
     rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
 
