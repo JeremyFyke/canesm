@@ -229,6 +229,7 @@ diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in}_${date_in}_phys_parm &&
 save mc_${runid_in}_${date_in}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
 # Save modl.dat
+cp -f $curdir/modl.dat_${runid_out} .
 save modl.dat_${runid_out} mc_${runid_out}_${date_out}_modl.dat
 
 
