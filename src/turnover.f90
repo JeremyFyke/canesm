@@ -195,7 +195,7 @@ contains
 
             case default
 
-              print * ,'Unknown CLASS PFT in turnover ',classpfts(j)
+              print * ,'Unknown CLASS PFT in turnoverStemRoot ',classpfts(j)
               call errorHandler('turnover', - 1)
 
             end select
@@ -348,7 +348,7 @@ contains
 
           case default
 
-            print * ,'Unknown CLASS PFT in ctem ',classpfts(j)
+            print * ,'Unknown CLASS PFT in updatePoolsTurnover ',classpfts(j)
             call errorHandler('turnover', - 5)
 
           end select

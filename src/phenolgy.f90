@@ -392,7 +392,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
  
           select case (pftkind)
 
-          case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+          case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
           
             if (stemmass(i,j) > 0.0 .and. rootmass(i,j) > 0.0) then
 
@@ -427,7 +427,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
             end if
           
-          case ('GrassC3 ','GrassC4 ')
+          case ('GrassC3 ','GrassC4 ','Sedge   ')
     
             if (rootmass(i,j) > 0.0) then
 
@@ -450,7 +450,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
            end if
 
-          case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ')
+         case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','BdlEvgSh')
 
             ! Evergreen and crops leave unchanged.
           case default
@@ -945,21 +945,22 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
         if (useTracer > 0) tracerDrgtLoss(i,j) = tracerGLeafMass(i,j) * (1.0 - exp( - drgtlsrt(i,j)))
 
-        !! We use a lower value for lwrthrsh before summer solstice which includes leafout period in srping.
+        !! We use a lower value for lwrthrsh before summer solstice which includes leafout period in spring.
         !! This helps to get a more prominent shifting of the seasonal LAI at the leafout period.
 
         lwrtemp = lwrthrsh(n)
 
         select case (pftkind)
 
-        case ('BdlDCoTr')
+        case ('BdlDCoTr','BdlDCoSh')
 
            if ((radl(i) > 0. .and. iday <= 172) .or. (radl(i) < 0. .and. &
                (iday >= 356 .or. iday <= 172))) then ! before summer solstice
                lwrtemp = lwrthrsh(n) - 4.0
            end if
 
-        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ',&
+              'BdlEvgSh','Sedge   ')
 
            ! other pfts, do nothing.
 
@@ -1003,7 +1004,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
         select case (pftkind)
 
-        case ('NdlDcdTr','BdlDCoTr')
+        case ('NdlDcdTr','BdlDCoTr','BdlDCoSh')
 
           if ((radl(i) > 0. .and. iday >= 172) .or. &  ! NH, after summer solstice
               (radl(i) < 0. .and. (iday >= 356 .or. iday <= 172))) then ! SH, after summer solstice
@@ -1016,7 +1017,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           end if
 
-        case ('NdlEvgTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ',&
+              'BdlEvgSh','Sedge   ')
 
           ! other pfts, do nothing
 

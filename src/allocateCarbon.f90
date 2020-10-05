@@ -404,7 +404,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           pftkind = ctempfts(j)
           select case (pftkind)
 
-          case ('NdlDcdTr','BdlDCoTr','GrassC3 ')
+          case ('NdlDcdTr','BdlDCoTr','GrassC3 ','BdlDCoSh','Sedge   ')
           
           if ( ailcg(i,j) > 0.0 ) then
  
@@ -453,7 +453,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
              afrleaf(i,j) = aleaf(i,j)
  
           end if ! ndl-dcd, bdl-dcd-cold, C3 grasses
-          case ('NdlEvgTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC4 ','BdlEvgSh')
             ! other pfts, leave unchanged.
           case default
             print * ,'Unknown CTEM PFT in allocateCarbon ',pftkind
@@ -751,12 +751,12 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         if (lystemmassmax(i,j) == 0.) then
            select case (pftkind)
            case ('NdlEvgTr' , 'NdlDcdTr', 'BdlEvgTr','BdlDCoTr', 'BdlDDrTr', &
-                 'CropC3  ','CropC4  ') ! trees and crops
+                 'CropC3  ','CropC4  ', 'BdlEvgSh', 'BdlDCoSh') ! trees and crops
                  ns2t_s_ratio = stemmass_ns(i,j) / stemmassmax(sort(j))
-           case ('GrassC3 ','GrassC4 ')
+           case ('GrassC3 ','GrassC4 ', 'Sedge   ')
                  ns2t_s_ratio = 0.0
            case default
-                 print * ,'Unknown CLASS PFT in ctem ',ctempfts(j)
+                 print * ,'Unknown CTEM PFT in updatePoolsAllocateRepro ',ctempfts(j)
                 !call errorHandler('ctem', - 1)
            end select
         else
