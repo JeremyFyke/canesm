@@ -72,6 +72,7 @@ echo MODEL_JOB=$MODEL_JOB
 # define target names
 agcm_target=${exec_strg_dir}/mc_${runid}_ab
 cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
+diag_bin_dir=${exec_strg_dir}/bin_diag
 
 #==================================
 # Run code checking and update logs
@@ -116,15 +117,20 @@ fi
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
-    # "clean" compile is not currently supported with diag programs, warn user
-    if (( clean_compile == 1 )); then 
-        printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
-    fi
     echo "Compiling CanDIAG..."
-    compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
+    CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+    cd $CanDIAG_build_dir
+
+    if (( clean_compile == 1 )); then 
+        make clean
+    fi
+    source comp_env
+    make -j4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+    cd -
+    echo "Compiling CanDIAG - DONE!"
+
     # create merged diagnostic script
     make_merged_diag_script
-    echo "Compiling CanDIAG - DONE!"
 fi
 
 #---------------
@@ -212,12 +218,16 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #==================
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
-    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
+    rm -f build_agcm    ; ln -s $AGCM_build_dir build_agcm
+    rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
+    rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target
+fi
+if (( compile_diags == 1 )) ; then
+    rm -f build_diag    ; ln -s $CanDIAG_build_dir build_diag
+    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
 
 #===========================================================
