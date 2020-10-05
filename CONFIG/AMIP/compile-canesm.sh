@@ -117,17 +117,43 @@ fi
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
-    echo "Compiling CanDIAG..."
+
+    # compare against reference library 
+    user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
+    ref_candiag_src=/home/ords/crd/ccrn/rcs001/CanESM-REFLIBS/CanDIAG
+    user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
+    ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
+    candiag_updates=0
+
+    # create checksum files
+    cd $user_candiag_src
+    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $user_tmp_md5sum_file
+    cd $ref_candiag_src
+    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $ref_tmp_md5sum_file
+    cd $WRK_DIR
+
+    # check for differences
+    diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
+    rm -f $user_tmp_md5sum_file
+    rm -f $ref_tmp_md5sum_file
+
+    # if there are differences, recompile, else use precompiled version
     CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
     cd $CanDIAG_build_dir
+    if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
+        echo "Compiling CanDIAG..."
 
-    if (( clean_compile == 1 )); then 
-        make clean
+        if (( clean_compile == 1 )); then 
+            make clean
+        fi
+        source comp_env
+        make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        echo "Compiling CanDIAG - DONE!"
+    else
+        echo "Using CanDIAG Reference Library..."
+        ln -s ${ref_candiag_src}/build/bin bin
     fi
-    source comp_env
-    make -j4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
-    cd -
-    echo "Compiling CanDIAG - DONE!"
+    cd $WRK_DIR
 
     # create merged diagnostic script
     make_merged_diag_script
