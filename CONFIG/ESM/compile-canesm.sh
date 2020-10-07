@@ -159,6 +159,8 @@ if (( compile_diags == 1 )) ; then
     else
         echo "Using CanDIAG Reference Library..."
         ln -s ${ref_candiag_src}/build/bin bin
+        ln -s ${ref_candiag_src}/build/lib64 lib64
+        ln -s ${ref_candiag_src}/build/lib32 lib32
     fi
     cd $WRK_DIR
 
