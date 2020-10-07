@@ -225,6 +225,10 @@ diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_par
 # Save PHYS_PARM file
 save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
+# Save modl.dat
+cp -f $curdir/modl.dat_${runid_out} .
+save modl.dat_${runid_out} mc_${runid_out}_${date_out}_modl.dat
+
 # Access INLINE_DIAG_NL file
 if [ $use_local_inline_diag_nl -eq 0 ] ; then
   env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
