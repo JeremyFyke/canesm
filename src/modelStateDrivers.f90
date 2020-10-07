@@ -201,7 +201,7 @@ contains
 
       allocate(myDomain%allLonValues(totlon),myDomain%allLatValues(totlat))
 
-      !> Read in the coordinate variables from the initialization file.
+      !> Read in the coordinate variables from the initialization file.      
       myDomain%allLonValues = ncGetDimValues(initid, 'lon', count = (/totlon/))
       myDomain%allLatValues = ncGetDimValues(initid, 'lat', count = (/totlat/))
 
@@ -304,7 +304,7 @@ contains
       !! each grid cell.
 
       !> Retrieve dimensions. We assume the file has 'lon' and 'lat' for
-      !! names of longitude and latitude.
+      !! names of longitude and latitude dimensions.
 
       totlon = ncGetDimLen(initid,'lon')
       totlat = ncGetDimLen(initid,'lat')
@@ -312,9 +312,11 @@ contains
       !> calculate the number and indices of the pixels to be calculated
       allocate(myDomain%allLonValues(totlat * totlon),myDomain%allLatValues(totlat * totlon))
 
-      !> This will get all lon and lat grids as flattened vectors.
-      myDomain%allLonValues = ncGetDimValues(initid, 'lon', count2D = (/totlon,totlat/))
-      myDomain%allLatValues = ncGetDimValues(initid, 'lat', count2D = (/totlon,totlat/))
+      !> This will get all lon and lat grids as flattened vectors. This actually uses ncGetVar under the hood.
+      !> NOTE: here, if you use the short names, it will fail since it will find the dimension which is 1D 
+      !> the fail is catastrophic and won't give any useful info so beware.
+      myDomain%allLonValues = ncGetDimValues(initid, 'longitude', count2D = (/totlon,totlat/))
+      myDomain%allLatValues = ncGetDimValues(initid, 'latitude', count2D = (/totlon,totlat/))
 
       !> Since the domainBounds are indexes, and not coordinates, we can use them directly.
       xpos(1) = myDomain%domainBounds(1)

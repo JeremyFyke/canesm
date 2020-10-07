@@ -130,14 +130,6 @@ contains
       if (delzw(j) < 0.0001) exit           
     end do
     
-    ! do j = 1, indexLastPermLayer
-    !   if ( (thliq(j) + thice(j)) > (thpor(j) - 0.01) ) then 
-    !     print*,'sat level',j,thlret(j),thpor(j)
-    !   else 
-    !     print*,'unsat',j,(thpor(j) - 0.01) - (thliq(j) + thice(j))
-    !   end if 
-    ! end do
-    
     ! Then we find the water table. We start at the surface and move 
     ! down the soil column. The first saturated layer represents the start of 
     ! the water table. We then look at the layer above and consider its level 

@@ -698,13 +698,13 @@ contains
           else if (j == iccp2) then ! LUC product pools cover entire cell.
             term = 1.0
           end if
-            do k = 1,ignd
-              totdmas1(i)=totdmas1(i)+ &
-                         (term*litrmass(i,j,k)*grclarea(i)*km2tom2)
-              totdmas2(i)=totdmas2(i)+ &
-                         (term*soilcmas(i,j,k)*grclarea(i)*km2tom2)
-            end do           
-          end do ! loop 340
+          do k = 1,ignd
+            totdmas1(i)=totdmas1(i)+ &
+                       (term*litrmass(i,j,k)*grclarea(i)*km2tom2)
+            totdmas2(i)=totdmas2(i)+ &
+                       (term*soilcmas(i,j,k)*grclarea(i)*km2tom2)
+          end do           
+
           if (Ncycle_on .and. j <= iccp1) then
               totdnmas1(i) = totdnmas1(i) + &
                              (term * nlitrmass(i,j) * grclarea(i) * km2tom2)
@@ -715,6 +715,8 @@ contains
               totdno3mas(i)= totdno3mas(i) + &
                              (term * no3_mass(i,j) * grclarea(i) * km2tom2)
           end if !for Ncycle_on
+
+        end do ! loop 340
 
         totcmass(i) = totlmass(i) + totdmas1(i) + totdmas2(i)
         totnmass(i) = totlnmass(i) + totdnmas1(i) + totdnmas2(i) + &

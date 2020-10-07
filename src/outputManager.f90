@@ -403,9 +403,9 @@ contains
     latDimId = ncDefDim(ncid,'lat',myDomain%cnty)
 
     if (.not. projectedGrid) then
-      varid = ncDefVar(ncid,'lon',nf90_double,[lonDimId])
+      varid = ncDefVar(ncid,'longitude',nf90_double,[lonDimId])
     else
-      varid = ncDefVar(ncid,'lon',nf90_double,[lonDimId, latDimId])
+      varid = ncDefVar(ncid,'longitude',nf90_double,[lonDimId, latDimId])
     end if
     call ncPutAtt(ncid,varid,'standard_name',charvalues = 'Longitude')
     call ncPutAtt(ncid,varid,'long_name',charvalues = 'longitude')
@@ -413,9 +413,9 @@ contains
     ! call ncPutAtt(ncid,varid,'actual_range',xrange) #FLAG need to find the xrange from all_lon.
 
     if (.not. projectedGrid) then
-      varid = ncDefVar(ncid,'lat',nf90_double,[latDimId])
+      varid = ncDefVar(ncid,'latitude',nf90_double,[latDimId])
     else
-      varid = ncDefVar(ncid,'lat',nf90_double,[londimId, latDimId])
+      varid = ncDefVar(ncid,'latitude',nf90_double,[londimId, latDimId])
     end if
     call ncPutAtt(ncid,varid,'long_name',charvalues = 'latitude')
     call ncPutAtt(ncid,varid,'standard_name',charvalues = 'Latitude')
