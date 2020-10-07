@@ -37,8 +37,8 @@ module modelStateDrivers
   real, dimension(:), allocatable :: FERFromFile          !< The array of FER from the FERFile
   integer, dimension(:), allocatable :: DEPTime           !< The time from the DEP file
   real, dimension(:), allocatable :: DEPFromFile          !< The array of DEP from the DEPFile
-  real, dimension(:), allocatable :: OBSWETFTime       !< The time from the observed wetland distribution file
-  real, dimension(:), allocatable :: OBSWETFFromFile    !< The array of observed wetland distribution from the OBSWETFFile
+  real, dimension(:), allocatable :: OBSWETFTime          !< The time from the observed wetland distribution file
+  real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
   real, dimension(:), allocatable :: metTime              !< The time from the Met file
   real, dimension(:), allocatable :: metFss               !< Incoming shortwave radiation from metFile \f$[W m^{-2} ]\f$
@@ -56,27 +56,27 @@ module modelStateDrivers
   integer :: metPreId                             !> netcdf file id for the precipitation meteorology file
   character(80) :: metPreVarName                  !> Name of variable in file
   integer :: metTaId                              !> netcdf file id for the air temperature meteorology file
-  character(80) :: metTaVarName                  !> Name of variable in file
+  character(80) :: metTaVarName                   !> Name of variable in file
   integer :: metQaId                              !> netcdf file id for the specific humidity meteorology file
-  character(80) :: metQaVarName                  !> Name of variable in file
+  character(80) :: metQaVarName                   !> Name of variable in file
   integer :: metUvId                              !> netcdf file id for the wind speed meteorology file
-  character(80) :: metUvVarName                  !> Name of variable in file
+  character(80) :: metUvVarName                   !> Name of variable in file
   integer :: metPresId                            !> netcdf file id for the atmospheric pressure meteorology file
-  character(80) :: metPresVarName                  !> Name of variable in file
+  character(80) :: metPresVarName                 !> Name of variable in file
   integer :: initid                               !> netcdf file id for the model initialization file
   integer :: rsid                                 !> netcdf file id for the model restart file
   integer :: co2id                                !> netcdf file id for the CO2 input file
-  character(80) :: co2VarName                  !> Name of variable in file
-  integer :: tracerco2id                                !> netcdf file id for the CO2 input file
-  character(80) :: tracerco2VarName                  !> Name of variable in file
+  character(80) :: co2VarName                     !> Name of variable in file
+  integer :: tracerco2id                          !> netcdf file id for the CO2 input file
+  character(80) :: tracerco2VarName               !> Name of variable in file
   integer :: ch4id                                !> netcdf file id for the CH4 input file
-  character(80) :: ch4VarName                  !> Name of variable in file
+  character(80) :: ch4VarName                     !> Name of variable in file
   integer :: popid                                !> netcdf file id for the population density input file
-  character(80) :: popVarName                  !> Name of variable in file
+  character(80) :: popVarName                     !> Name of variable in file
   integer :: lghtid                               !> netcdf file id for the lightning density input file
-  character(80) :: lghtVarName                  !> Name of variable in file
+  character(80) :: lghtVarName                    !> Name of variable in file
   integer :: lucid                                !> netcdf file id for the land use change input file
-  character(80) :: lucVarName                  !> Name of variable in file
+  character(80) :: lucVarName                     !> Name of variable in file
   integer :: ferid                                !> netcdf file id for the fertilizer input file
   character(80) :: ferVarName                     !> Name of variable in file
   integer :: depid                                !> netcdf file id for the deposition input file
@@ -107,38 +107,38 @@ contains
     implicit none
 
     ! pointers:
-    character(350), pointer          :: init_file
-    character(350), pointer          :: rs_file_to_overwrite
-    character(350), pointer          :: CO2File
-    character(350), pointer          :: tracerCO2File
-    character(350), pointer          :: CH4File
-    character(350), pointer          :: POPDFile
-    character(350), pointer          :: LGHTFile
-    character(350), pointer          :: LUCFile
-    character(350), pointer          :: FERFile
-    character(350), pointer          :: DEPFile
-    character(350), pointer          :: OBSWETFFile
-    character(350), pointer          :: metFileFss
-    character(350), pointer          :: metFileFdl
-    character(350), pointer          :: metFilePre
-    character(350), pointer          :: metFileTa
-    character(350), pointer          :: metFileQa
-    character(350), pointer          :: metFileUv
-    character(350), pointer          :: metFilePres
-    integer, pointer                 :: useTracer
-    logical, pointer                 :: ctem_on
-    logical, pointer                 :: Ncycle_on
-    logical, pointer                 :: doMethane
-    logical, pointer                 :: projectedGrid
-    logical, pointer                 :: dofire
-    logical, pointer                 :: lnduseon
-    logical, pointer                 :: fertilizeron
-    logical, pointer                 :: depositionon
-    integer, pointer                 :: fixedYearLUC
-    logical, pointer                 :: transientOBSWETF
-    integer, pointer                 :: fixedYearOBSWETF
-    integer, pointer                 :: fixedYearFER
-    integer, pointer                 :: fixedYearDEP
+    !character(350), pointer          :: init_file
+    !character(350), pointer          :: rs_file_to_overwrite
+    !character(350), pointer          :: CO2File
+    !character(350), pointer          :: tracerCO2File
+    !character(350), pointer          :: CH4File
+    !character(350), pointer          :: POPDFile
+    !character(350), pointer          :: LGHTFile
+    !character(350), pointer          :: LUCFile
+    !character(350), pointer          :: FERFile
+    !character(350), pointer          :: DEPFile
+    !character(350), pointer          :: OBSWETFFile
+    !character(350), pointer          :: metFileFss
+    !character(350), pointer          :: metFileFdl
+    !character(350), pointer          :: metFilePre
+    !character(350), pointer          :: metFileTa
+    !character(350), pointer          :: metFileQa
+    !character(350), pointer          :: metFileUv
+    !character(350), pointer          :: metFilePres
+    !integer, pointer                 :: useTracer
+    !logical, pointer                 :: ctem_on
+    !logical, pointer                 :: Ncycle_on
+    !logical, pointer                 :: doMethane
+    !logical, pointer                 :: projectedGrid
+    !logical, pointer                 :: dofire
+    !logical, pointer                 :: lnduseon
+    !logical, pointer                 :: fertilizeron
+    !logical, pointer                 :: depositionon
+    !integer, pointer                 :: fixedYearLUC
+    !logical, pointer                 :: transientOBSWETF
+    !integer, pointer                 :: fixedYearOBSWETF
+    !integer, pointer                 :: fixedYearFER
+    !integer, pointer                 :: fixedYearDEP
 
     ! Local vars
     integer, allocatable, dimension(:,:) :: mask
@@ -151,38 +151,40 @@ contains
     character(30) :: row_bounds
 
     ! point pointers:
-    init_file               => c_switch%init_file
-    rs_file_to_overwrite    => c_switch%rs_file_to_overwrite
-    CO2File                 => c_switch%CO2File
-    tracerCO2File           => c_switch%tracerCO2File
-    useTracer               => c_switch%useTracer
-    CH4File                 => c_switch%CH4File
-    doMethane               => c_switch%doMethane
-    POPDFile                => c_switch%POPDFile
-    LGHTFile                => c_switch%LGHTFile
-    LUCFile                 => c_switch%LUCFile
-    FERFile                 => c_switch%FERFile
-    DEPFile                 => c_switch%DEPFile
-    OBSWETFFile             => c_switch%OBSWETFFile
-    ctem_on                 => c_switch%ctem_on
-    Ncycle_on               => c_switch%Ncycle_on
-    projectedGrid           => c_switch%projectedGrid
-    dofire                  => c_switch%dofire
-    lnduseon                => c_switch%lnduseon
-    fertilizeron            => c_switch%fertilizeron
-    depositionon            => c_switch%depositionon
-    transientOBSWETF        => c_switch%transientOBSWETF
-    fixedYearLUC            => c_switch%fixedYearLUC
-    fixedYearFER            => c_switch%fixedYearFER
-    fixedYearDEP            => c_switch%fixedYearDEP
-    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF
-    metFileFss              => c_switch%metFileFss
-    metFileFdl              => c_switch%metFileFdl
-    metFilePre              => c_switch%metFilePre
-    metFileTa               => c_switch%metFileTa
-    metFileQa               => c_switch%metFileQa
-    metFileUv               => c_switch%metFileUv
-    metFilePres             => c_switch%metFilePres
+    associate( &
+    init_file               => c_switch%init_file,            & !< character(350): 
+    rs_file_to_overwrite    => c_switch%rs_file_to_overwrite, & !< character(350): 
+    CO2File                 => c_switch%CO2File,              & !< character(350): 
+    tracerCO2File           => c_switch%tracerCO2File,        & !< character(350): 
+    useTracer               => c_switch%useTracer,            & !< integer: 
+    CH4File                 => c_switch%CH4File,              & !< character(350): 
+    doMethane               => c_switch%doMethane,            & !< logical: 
+    POPDFile                => c_switch%POPDFile,             & !< character(350): 
+    LGHTFile                => c_switch%LGHTFile,             & !< character(350): 
+    LUCFile                 => c_switch%LUCFile,              & !< character(350): 
+    FERFile                 => c_switch%FERFile,              & !< character(350): 
+    DEPFile                 => c_switch%DEPFile,              & !< character(350): 
+    OBSWETFFile             => c_switch%OBSWETFFile,          & !< character(350): 
+    ctem_on                 => c_switch%ctem_on,              & !< logical: 
+    Ncycle_on               => c_switch%Ncycle_on,            & !< logical: 
+    projectedGrid           => c_switch%projectedGrid,        & !< logical: 
+    dofire                  => c_switch%dofire,               & !< logical: 
+    lnduseon                => c_switch%lnduseon,             & !< logical: 
+    fertilizeron            => c_switch%fertilizeron,         & !< logical: 
+    depositionon            => c_switch%depositionon,         & !< logical: 
+    transientOBSWETF        => c_switch%transientOBSWETF,     & !< logical: 
+    fixedYearLUC            => c_switch%fixedYearLUC,         & !< integer: 
+    fixedYearFER            => c_switch%fixedYearFER,         & !< integer: 
+    fixedYearDEP            => c_switch%fixedYearDEP,         & !< integer: 
+    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF,     & !< integer: 
+    metFileFss              => c_switch%metFileFss,           & !< character(350): 
+    metFileFdl              => c_switch%metFileFdl,           & !< character(350): 
+    metFilePre              => c_switch%metFilePre,           & !< character(350): 
+    metFileTa               => c_switch%metFileTa,            & !< character(350): 
+    metFileQa               => c_switch%metFileQa,            & !< character(350): 
+    metFileUv               => c_switch%metFileUv,            & !< character(350): 
+    metFilePres             => c_switch%metFilePres           & !< character(350): 
+    )
 
     ! ------------
 
@@ -519,6 +521,7 @@ contains
     call checkTimeUnits(metPresId,metFilePres)  ! Check that the file has the expected time units      
     metPresVarName = ncGetVarName(metPresId)
 
+    end associate
   end subroutine read_modelsetup
 
   !! @}
@@ -547,137 +550,137 @@ contains
     integer, intent(in) :: lonIndex, latIndex
 
     ! pointers:
-    real, pointer, dimension(:,:,:) :: FCANROT      !< Maximum fractional coverage of modelled
-    real, pointer, dimension(:,:)   :: FAREROT
-    real, pointer, dimension(:,:,:) :: RSMNROT
-    real, pointer, dimension(:,:,:) :: QA50ROT
-    real, pointer, dimension(:,:,:) :: VPDAROT
-    real, pointer, dimension(:,:,:) :: VPDBROT
-    real, pointer, dimension(:,:,:) :: PSGAROT
-    real, pointer, dimension(:,:,:) :: PSGBROT
-    real, pointer, dimension(:,:,:) :: ALVCROT
-    real, pointer, dimension(:,:,:) :: ALICROT
-    real, pointer, dimension(:,:,:) :: PAMNROT
-    real, pointer, dimension(:,:,:) :: PAMXROT
-    real, pointer, dimension(:,:,:) :: LNZ0ROT
-    real, pointer, dimension(:,:,:) :: CMASROT
-    real, pointer, dimension(:,:)   :: CMAIROT !<
-    real, pointer, dimension(:,:,:) :: ROOTROT
-    real, pointer, dimension(:,:)   :: DRNROT
-    real, pointer, dimension(:,:)   :: SDEPROT
-    real, pointer, dimension(:,:)   :: XSLPROT
-    real, pointer, dimension(:,:)   :: GRKFROT
-    real, pointer, dimension(:,:)   :: WFSFROT
-    real, pointer, dimension(:,:)   :: WFCIROT
-    integer, pointer, dimension(:,:) :: MIDROT
-    real, pointer, dimension(:,:)   :: WSNOROT !<
-    real, pointer, dimension(:,:,:) :: SANDROT
-    real, pointer, dimension(:,:,:) :: CLAYROT
-    real, pointer, dimension(:,:,:) :: ORGMROT
-    real, pointer, dimension(:,:,:) :: TBARROT
-    real, pointer, dimension(:,:,:) :: THLQROT
-    real, pointer, dimension(:,:,:) :: THICROT
-    real, pointer, dimension(:)     :: DELZ
-    real, pointer, dimension(:)     :: ZBOT
-    real, pointer, dimension(:,:)   :: TCANROT
-    real, pointer, dimension(:,:)   :: TSNOROT
-    real, pointer, dimension(:,:)   :: TPNDROT
-    real, pointer, dimension(:,:)   :: ZPNDROT
-    real, pointer, dimension(:,:)   :: RCANROT
-    real, pointer, dimension(:,:)   :: SCANROT
-    real, pointer, dimension(:,:)   :: SNOROT
-    real, pointer, dimension(:,:)   :: ALBSROT
-    real, pointer, dimension(:,:)   :: RHOSROT
-    real, pointer, dimension(:,:)   :: GROROT
-    real, pointer, dimension(:)     :: DLATROW !<
-    real, pointer, dimension(:)     :: DLONROW !<
-    real, pointer, dimension(:)     :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
-    real, pointer, dimension(:)     :: RADJROW !< Latitude of grid cell (positive north of equator) [rad]
-    real, pointer, dimension(:)     :: Z0ORROW !<
-    real, pointer, dimension(:)     :: GGEOROW !< Geothermal heat flux at bottom of soil profile \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:)   :: SOCIROT
-    real, pointer, dimension(:,:)   :: TBASROT !<
-    real, pointer, dimension(:,:)   :: ZSNLROT !< Limiting snow depth (m)
-    real, pointer, dimension(:,:,:) :: TSFSROT !< Ground surface temperature over subarea [K]
-    real, pointer, dimension(:,:)   :: TACROT  !< Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
-    real, pointer, dimension(:,:)   :: QACROT  !< Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
-    real, pointer, dimension(:,:)   :: maxAnnualActLyr  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
-    integer, pointer, dimension(:,:,:,:) :: ITCTROT !< Counter of number of iterations required to solve surface energy balance for the elements of the four subareas
-    logical, pointer :: ctem_on
-    logical, pointer :: Ncycle_on
-    logical, pointer :: fertilizeron
-    logical, pointer :: depositionon
-    logical, pointer :: dofire
-    logical, pointer :: PFTCompetition
-    logical, pointer :: inibioclim
-    logical, pointer :: start_bare
-    logical, pointer :: lnduseon
-    integer, pointer :: isnoalb
-    integer, pointer :: useTracer !< useTracer = 0, the tracer code is not used.
-    ! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
-    !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    ! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    ! useTracer = 3 [Not implemented yet means the tracer is 13C and will then call a 13C fractionation scheme.
-    real, pointer, dimension(:,:,:) :: fcancmxrow           !
-    real, pointer, dimension(:,:,:) :: gleafmasrow          !< Green leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: gleafmas_NSrow        !
-    real, pointer, dimension(:,:,:) :: gleafmassrow         !
-    real, pointer, dimension(:,:,:) :: bleafmasrow          !< Brown leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: stemmassrow          !< Stem mass for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: stemmass_NSrow        !
-    real, pointer, dimension(:,:,:) :: stemmasssrow         !
-    real, pointer, dimension(:,:,:) :: rootmassrow          !< Root mass for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: rootmass_NSrow        !
-    real, pointer, dimension(:,:,:) :: rootmasssrow         !
-    real, pointer, dimension(:,:,:,:) :: litrmassrow          !< Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow          !< Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: pstemmassrow         !< Stem mass from previous timestep, is value before fire. used by burntobare subroutine
-    real, pointer, dimension(:,:,:) :: pgleafmassrow        !< Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine
-    real, pointer, dimension(:,:,:) :: grwtheffrow          !< growth efficiency. change in biomass per year per unit max.
-    !< lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
-    real, pointer, dimension(:,:,:) :: tracerGLeafMass      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerBLeafMass      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerStemMass       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerRootMass       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: tracerLitrMass       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: tracerSoilCMass      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:) :: tracerMossCMass      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: tracerMossLitrMass   !< Tracer mass in moss litter, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:,:) :: FCANROT      !< Maximum fractional coverage of modelled
+    !real, pointer, dimension(:,:)   :: FAREROT
+    !real, pointer, dimension(:,:,:) :: RSMNROT
+    !real, pointer, dimension(:,:,:) :: QA50ROT
+    !real, pointer, dimension(:,:,:) :: VPDAROT
+    !real, pointer, dimension(:,:,:) :: VPDBROT
+    !real, pointer, dimension(:,:,:) :: PSGAROT
+    !real, pointer, dimension(:,:,:) :: PSGBROT
+    !real, pointer, dimension(:,:,:) :: ALVCROT
+    !real, pointer, dimension(:,:,:) :: ALICROT
+    !real, pointer, dimension(:,:,:) :: PAMNROT
+    !real, pointer, dimension(:,:,:) :: PAMXROT
+    !real, pointer, dimension(:,:,:) :: LNZ0ROT
+    !real, pointer, dimension(:,:,:) :: CMASROT
+    !real, pointer, dimension(:,:)   :: CMAIROT !<
+    !real, pointer, dimension(:,:,:) :: ROOTROT
+    !real, pointer, dimension(:,:)   :: DRNROT
+    !real, pointer, dimension(:,:)   :: SDEPROT
+    !real, pointer, dimension(:,:)   :: XSLPROT
+    !real, pointer, dimension(:,:)   :: GRKFROT
+    !real, pointer, dimension(:,:)   :: WFSFROT
+    !real, pointer, dimension(:,:)   :: WFCIROT
+    !integer, pointer, dimension(:,:) :: MIDROT
+    !real, pointer, dimension(:,:)   :: WSNOROT !<
+    !real, pointer, dimension(:,:,:) :: SANDROT
+    !real, pointer, dimension(:,:,:) :: CLAYROT
+    !real, pointer, dimension(:,:,:) :: ORGMROT
+    !real, pointer, dimension(:,:,:) :: TBARROT
+    !real, pointer, dimension(:,:,:) :: THLQROT
+    !real, pointer, dimension(:,:,:) :: THICROT
+    !real, pointer, dimension(:)     :: DELZ
+    !real, pointer, dimension(:)     :: ZBOT
+    !real, pointer, dimension(:,:)   :: TCANROT
+    !real, pointer, dimension(:,:)   :: TSNOROT
+    !real, pointer, dimension(:,:)   :: TPNDROT
+    !real, pointer, dimension(:,:)   :: ZPNDROT
+    !real, pointer, dimension(:,:)   :: RCANROT
+    !real, pointer, dimension(:,:)   :: SCANROT
+    !real, pointer, dimension(:,:)   :: SNOROT
+    !real, pointer, dimension(:,:)   :: ALBSROT
+    !real, pointer, dimension(:,:)   :: RHOSROT
+    !real, pointer, dimension(:,:)   :: GROROT
+    !real, pointer, dimension(:)     :: DLATROW !<
+    !real, pointer, dimension(:)     :: DLONROW !<
+    !real, pointer, dimension(:)     :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
+    !real, pointer, dimension(:)     :: RADJROW !< Latitude of grid cell (positive north of equator) [rad]
+    !real, pointer, dimension(:)     :: Z0ORROW !<
+    !real, pointer, dimension(:)     :: GGEOROW !< Geothermal heat flux at bottom of soil profile \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:)   :: SOCIROT
+    !real, pointer, dimension(:,:)   :: TBASROT !<
+    !real, pointer, dimension(:,:)   :: ZSNLROT !< Limiting snow depth (m)
+    !real, pointer, dimension(:,:,:) :: TSFSROT !< Ground surface temperature over subarea [K]
+    !real, pointer, dimension(:,:)   :: TACROT  !< Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
+    !real, pointer, dimension(:,:)   :: QACROT  !< Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
+    !real, pointer, dimension(:,:)   :: maxAnnualActLyr  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    !integer, pointer, dimension(:,:,:,:) :: ITCTROT !< Counter of number of iterations required to solve surface energy balance for the elements of the four subareas
+    !logical, pointer :: ctem_on
+    !logical, pointer :: Ncycle_on
+    !logical, pointer :: fertilizeron
+    !logical, pointer :: depositionon
+    !logical, pointer :: dofire
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: inibioclim
+    !logical, pointer :: start_bare
+    !logical, pointer :: lnduseon
+    !integer, pointer :: isnoalb
+    !integer, pointer :: useTracer !< useTracer = 0, the tracer code is not used.
+    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
+    !!               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+    !! useTracer = 3 [Not implemented yet means the tracer is 13C and will then call a 13C fractionation scheme.
+    !real, pointer, dimension(:,:,:) :: fcancmxrow           !
+    !real, pointer, dimension(:,:,:) :: gleafmasrow          !< Green leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: gleafmas_NSrow        !
+    !real, pointer, dimension(:,:,:) :: gleafmassrow         !
+    !real, pointer, dimension(:,:,:) :: bleafmasrow          !< Brown leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: stemmassrow          !< Stem mass for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: stemmass_NSrow        !
+    !real, pointer, dimension(:,:,:) :: stemmasssrow         !
+    !real, pointer, dimension(:,:,:) :: rootmassrow          !< Root mass for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: rootmass_NSrow        !
+    !real, pointer, dimension(:,:,:) :: rootmasssrow         !
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow          !< Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow          !< Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: pstemmassrow         !< Stem mass from previous timestep, is value before fire. used by burntobare subroutine
+    !real, pointer, dimension(:,:,:) :: pgleafmassrow        !< Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine
+    !real, pointer, dimension(:,:,:) :: grwtheffrow          !< growth efficiency. change in biomass per year per unit max.
+    !! lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
+    !real, pointer, dimension(:,:,:) :: tracerGLeafMass      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerBLeafMass      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerStemMass       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerRootMass       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracerLitrMass       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracerSoilCMass      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:) :: tracerMossCMass      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: tracerMossLitrMass   !< Tracer mass in moss litter, \f$kg C/m^2\f$
 
-    real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
-    real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
-    real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
-    real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
-    real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
-    real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
-    real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
-    real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
-    real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
-    real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    integer, pointer, dimension(:,:,:) :: lfstatusrow
-    integer, pointer, dimension(:,:,:) :: pandaysrow
-    real, pointer, dimension(:,:,:) :: slopefrac
-    integer, pointer, dimension(:,:) :: ipeatlandrow   !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
-    real, pointer, dimension(:,:) :: Cmossmas          !< Carbon in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
-    real, pointer, dimension(:) :: grclarea            !< area of the grid cell, \f$km^2\f$
-    real, pointer, dimension(:,:,:) :: nh4_massrow     !<ammonium mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: no3_massrow     !<nitrate mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nlitrmassrow    !<litter nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: soilnmasrow     !<soil organic nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: ngleafmasrow    !<green leaf nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow  !<non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: ngleafmassrow   !<structural green leaf nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nbleafmasrow    !<brown leaf nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nstemmassrow    !<stem nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nstemmass_NSrow  !<non-structural stem nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nstemmasssrow   !<structural stem nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nrootmassrow    !<root nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nrootmass_NSrow  !<non-structural root nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: nrootmasssrow   !<structural root nitrogen mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:)   :: soilPHrow
+    !real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
+    !real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
+    !real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
+    !real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
+    !real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
+    !real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
+    !real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
+    !real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
+    !real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
+    !real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
+    !integer, pointer, dimension(:,:,:) :: lfstatusrow
+    !integer, pointer, dimension(:,:,:) :: pandaysrow
+    !real, pointer, dimension(:,:,:) :: slopefrac
+    !integer, pointer, dimension(:,:) :: ipeatlandrow   !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
+    !real, pointer, dimension(:,:) :: Cmossmas          !< Carbon in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
+    !real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:) :: grclarea            !< area of the grid cell, \f$km^2\f$
+    !real, pointer, dimension(:,:,:) :: nh4_massrow     !<ammonium mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: no3_massrow     !<nitrate mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nlitrmassrow    !<litter nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: soilnmasrow     !<soil organic nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: ngleafmasrow    !<green leaf nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NSrow  !<non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: ngleafmassrow   !<structural green leaf nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nbleafmasrow    !<brown leaf nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nstemmassrow    !<stem nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nstemmass_NSrow  !<non-structural stem nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nstemmasssrow   !<structural stem nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nrootmassrow    !<root nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nrootmass_NSrow  !<non-structural root nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: nrootmasssrow   !<structural root nitrogen mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:)   :: soilPHrow
 
     ! local variables
 
@@ -688,132 +691,139 @@ contains
     real, dimension(:,:,:), allocatable :: tmpalb
 
     ! point pointers:
-    ctem_on           => c_switch%ctem_on
-    Ncycle_on         => c_switch%Ncycle_on
-    fertilizeron      => c_switch%fertilizeron
-    depositionon      => c_switch%depositionon
-    dofire            => c_switch%dofire
-    PFTCompetition    => c_switch%PFTCompetition
-    inibioclim        => c_switch%inibioclim
-    start_bare        => c_switch%start_bare
-    lnduseon          => c_switch%lnduseon
-    useTracer         => c_switch%useTracer
-    isnoalb           => c_switch%isnoalb
-    fcancmxrow        => vrot%fcancmx
-    gleafmasrow       => vrot%gleafmas
-    gleafmas_NSrow     => vrot%gleafmas_ns
-    gleafmassrow      => vrot%gleafmas_s
-    bleafmasrow       => vrot%bleafmas
-    stemmassrow       => vrot%stemmass
-    stemmass_NSrow     => vrot%stemmass_ns
-    stemmasssrow      => vrot%stemmass_s
-    rootmassrow       => vrot%rootmass
-    rootmass_NSrow     => vrot%rootmass_ns
-    rootmasssrow      => vrot%rootmass_s
-    pstemmassrow      => vrot%pstemmass
-    pgleafmassrow     => vrot%pgleafmass
-    grwtheffrow       => vrot%grwtheff
-    twarmm            => vrot%twarmm
-    tcoldm            => vrot%tcoldm
-    gdd5              => vrot%gdd5
-    aridity           => vrot%aridity
-    srplsmon          => vrot%srplsmon
-    defctmon          => vrot%defctmon
-    anndefct          => vrot%anndefct
-    annsrpls          => vrot%annsrpls
-    annpcp            => vrot%annpcp
-    dry_season_length => vrot%dry_season_length
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    slopefrac         => vrot%slopefrac
-    lfstatusrow       => vrot%lfstatus
-    pandaysrow        => vrot%pandays
-    ipeatlandrow      => vrot%ipeatland
-    Cmossmas          => vrot%Cmossmas
-    litrmsmoss        => vrot%litrmsmoss
-    dmoss             => vrot%dmoss
-    peatSoilC         => vrot%peatSoilC
-    nh4_massrow       => vrot%nh4_mass
-    no3_massrow       => vrot%no3_mass
-    nlitrmassrow      => vrot%nlitrmass
-    soilnmasrow       => vrot%soilnmas
-    ngleafmasrow      => vrot%ngleafmas
-    ngleafmas_NSrow    => vrot%ngleafmas_ns
-    ngleafmassrow     => vrot%ngleafmas_s
-    nbleafmasrow      => vrot%nbleafmas
-    nstemmassrow      => vrot%nstemmass
-    nstemmass_NSrow    => vrot%nstemmass_ns
-    nstemmasssrow     => vrot%nstemmass_s
-    nrootmassrow      => vrot%nrootmass
-    nrootmass_NSrow    => vrot%nrootmass_ns
-    nrootmasssrow     => vrot%nrootmass_s
-    soilPHrow         => vrot%soilPH
+    associate( &
+    ctem_on           => c_switch%ctem_on,              & !< logical: 
+    Ncycle_on         => c_switch%Ncycle_on,            & !< logical: 
+    fertilizeron      => c_switch%fertilizeron,         & !< logical: 
+    depositionon      => c_switch%depositionon,         & !< logical: 
+    dofire            => c_switch%dofire,               & !< logical: 
+    PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
+    inibioclim        => c_switch%inibioclim,           & !< logical: 
+    start_bare        => c_switch%start_bare,           & !< logical: 
+    lnduseon          => c_switch%lnduseon,             & !< logical: 
+    useTracer         => c_switch%useTracer,            & !< integer: useTracer = 0, the tracer code is not used.
+                                                          !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
+                                                          !!                        tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                                          !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                                          !!          useTracer = 3 [Not implemented yet means the tracer is 13C and will then call a 13C fractionation scheme. 
+    isnoalb           => c_switch%isnoalb,              & !< integer: 
+    fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) :! 
+    gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) : Green leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
+    gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) :! 
+    bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) : Brown leaf mass for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) : Stem mass for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    stemmass_NSrow     => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
+    stemmasssrow      => vrot%stemmass_s,               & !< real, dimension(:,:,:) :! 
+    rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) : Root mass for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    rootmass_NSrow     => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
+    rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :! 
+    pstemmassrow      => vrot%pstemmass,                & !< real, dimension(:,:,:) : Stem mass from previous timestep, is value before fire. used by burntobare subroutine 
+    pgleafmassrow     => vrot%pgleafmass,               & !< real, dimension(:,:,:) : Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine 
+    grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : growth efficiency. change in biomass per year per unit max.
+                                                          !!                          lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine 
+    twarmm            => vrot%twarmm,                   & !< real, dimension(:,:) : temperature of the warmest month (c) 
+    tcoldm            => vrot%tcoldm,                   & !< real, dimension(:,:) : temperature of the coldest month (c) 
+    gdd5              => vrot%gdd5,                     & !< real, dimension(:,:) : growing degree days above 5 c 
+    aridity           => vrot%aridity,                  & !< real, dimension(:,:) : aridity index, ratio of potential evaporation to precipitation 
+    srplsmon          => vrot%srplsmon,                 & !< real, dimension(:,:) : number of months in a year with surplus water i.e.precipitation more than potential evaporation 
+    defctmon          => vrot%defctmon,                 & !< real, dimension(:,:) : number of months in a year with water deficit i.e.precipitation less than potential evaporation 
+    anndefct          => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
+    annsrpls          => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
+    annpcp            => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
+    dry_season_length => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
+    litrmassrow       => vrot%litrmass,                 & !< real, dimension(:,:,:,:) : Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    soilcmasrow       => vrot%soilcmas,                 & !< real, dimension(:,:,:,:) : Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    slopefrac         => vrot%slopefrac,                & !< real, dimension(:,:,:) : 
+    lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
+    pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
+    ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen 
+    Cmossmas          => vrot%Cmossmas,                 & !< real, dimension(:,:) : Carbon in moss biomass, \f$kg C/m^2\f$ 
+    litrmsmoss        => vrot%litrmsmoss,               & !< real, dimension(:,:) : moss litter mass, \f$kg C/m^2\f$ 
+    dmoss             => vrot%dmoss,                    & !< real, dimension(:,:) : depth of living moss (m) 
+    peatSoilC         => vrot%peatSoilC,                & !< real, dimension(:,:) : peat soil C mass, \f$kg C/m^2\f$ 
+    nh4_massrow       => vrot%nh4_mass,                 & !< real, dimension(:,:,:) :ammonium mass (\f$g N/m^2\f$) 
+    no3_massrow       => vrot%no3_mass,                 & !< real, dimension(:,:,:) :nitrate mass (\f$g N/m^2\f$) 
+    nlitrmassrow      => vrot%nlitrmass,                & !< real, dimension(:,:,:) :litter nitrogen mass (\f$g N/m^2\f$) 
+    soilnmasrow       => vrot%soilnmas,                 & !< real, dimension(:,:,:) :soil organic nitrogen mass (\f$g N/m^2\f$) 
+    ngleafmasrow      => vrot%ngleafmas,                & !< real, dimension(:,:,:) :green leaf nitrogen mass (\f$g N/m^2\f$) 
+    ngleafmas_NSrow    => vrot%ngleafmas_ns,            & !< real, dimension(:,:,:) :non-structural green leaf nitrogen mass (\f$g N/m^2\f$) 
+    ngleafmassrow     => vrot%ngleafmas_s,              & !< real, dimension(:,:,:) :structural green leaf nitrogen mass (\f$g N/m^2\f$) 
+    nbleafmasrow      => vrot%nbleafmas,                & !< real, dimension(:,:,:) :brown leaf nitrogen mass (\f$g N/m^2\f$) 
+    nstemmassrow      => vrot%nstemmass,                & !< real, dimension(:,:,:) :stem nitrogen mass (\f$g N/m^2\f$) 
+    nstemmass_NSrow    => vrot%nstemmass_ns,            & !< real, dimension(:,:,:) :non-structural stem nitrogen mass (\f$g N/m^2\f$) 
+    nstemmasssrow     => vrot%nstemmass_s,              & !< real, dimension(:,:,:) :structural stem nitrogen mass (\f$g N/m^2\f$) 
+    nrootmassrow      => vrot%nrootmass,                & !< real, dimension(:,:,:) :root nitrogen mass (\f$g N/m^2\f$) 
+    nrootmass_NSrow    => vrot%nrootmass_ns,            & !< real, dimension(:,:,:) :non-structural root nitrogen mass (\f$g N/m^2\f$) 
+    nrootmasssrow     => vrot%nrootmass_s,              & !< real, dimension(:,:,:) :structural root nitrogen mass (\f$g N/m^2\f$) 
+    soilPHrow         => vrot%soilPH,                   & !< real, dimension(:,:)   : 
 
-    grclarea          => vgat%grclarea
-    tracerGLeafMass   => tracer%gLeafMassrot
-    tracerBLeafMass   => tracer%bLeafMassrot
-    tracerStemMass    => tracer%stemMassrot
-    tracerRootMass    => tracer%rootMassrot
-    tracerLitrMass    => tracer%litrMassrot
-    tracerSoilCMass   => tracer%soilCMassrot
-    tracerMossCMass   => tracer%mossCMassrot
-    tracerMossLitrMass => tracer%mossLitrMassrot
-    FCANROT           => class_rot%FCANROT
-    FAREROT           => class_rot%FAREROT
-    RSMNROT           => class_rot%RSMNROT
-    QA50ROT           => class_rot%QA50ROT
-    VPDAROT           => class_rot%VPDAROT
-    VPDBROT           => class_rot%VPDBROT
-    PSGAROT           => class_rot%PSGAROT
-    PSGBROT           => class_rot%PSGBROT
-    DRNROT            => class_rot%DRNROT
-    SDEPROT           => class_rot%SDEPROT
-    XSLPROT           => class_rot%XSLPROT
-    GRKFROT           => class_rot%GRKFROT
-    WFSFROT           => class_rot%WFSFROT
-    WFCIROT           => class_rot%WFCIROT
-    MIDROT            => class_rot%MIDROT
-    DELZ              => class_gat%DELZ
-    ZBOT              => class_gat%ZBOT
-    SANDROT           => class_rot%SANDROT
-    CLAYROT           => class_rot%CLAYROT
-    ORGMROT           => class_rot%ORGMROT
-    TBARROT           => class_rot%TBARROT
-    THLQROT           => class_rot%THLQROT
-    THICROT           => class_rot%THICROT
-    TCANROT           => class_rot%TCANROT
-    TSNOROT           => class_rot%TSNOROT
-    TPNDROT           => class_rot%TPNDROT
-    ZPNDROT           => class_rot%ZPNDROT
-    RCANROT           => class_rot%RCANROT
-    SCANROT           => class_rot%SCANROT
-    SNOROT            => class_rot%SNOROT
-    ALBSROT           => class_rot%ALBSROT
-    RHOSROT           => class_rot%RHOSROT
-    GROROT            => class_rot%GROROT
-    GCROW             => class_rot%GCROW
-    ALVCROT           => class_rot%ALVCROT
-    ALICROT           => class_rot%ALICROT
-    PAMNROT           => class_rot%PAMNROT
-    PAMXROT           => class_rot%PAMXROT
-    LNZ0ROT           => class_rot%LNZ0ROT
-    CMASROT           => class_rot%CMASROT
-    ROOTROT           => class_rot%ROOTROT
-    DLATROW           => class_rot%DLATROW
-    DLONROW           => class_rot%DLONROW
-    RADJROW           => class_rot%RADJROW
-    Z0ORROW           => class_rot%Z0ORROW
-    GGEOROW           => class_rot%GGEOROW
-    SOCIROT           => class_rot%SOCIROT
-    TBASROT           => class_rot%TBASROT
-    CMAIROT           => class_rot%CMAIROT
-    WSNOROT           => class_rot%WSNOROT
-    ZSNLROT           => class_rot%ZSNLROT
-    TSFSROT           => class_rot%TSFSROT
-    TACROT            => class_rot%TACROT
-    QACROT            => class_rot%QACROT
-    ITCTROT           => class_rot%ITCTROT
-    maxAnnualActLyr   => class_rot%maxAnnualActLyrROT
+    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
+    tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerBLeafMass   => tracer%bLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerStemMass    => tracer%stemMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerRootMass    => tracer%rootMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerLitrMass    => tracer%litrMassrot,            & !< real, dimension(:,:,:,:) : Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerSoilCMass   => tracer%soilCMassrot,           & !< real, dimension(:,:,:,:) : Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerMossCMass   => tracer%mossCMassrot,           & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
+    tracerMossLitrMass => tracer%mossLitrMassrot,       & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
+    FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : Maximum fractional coverage of modelled 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    RSMNROT           => class_rot%RSMNROT,             & !< real, dimension(:,:,:) : 
+    QA50ROT           => class_rot%QA50ROT,             & !< real, dimension(:,:,:) : 
+    VPDAROT           => class_rot%VPDAROT,             & !< real, dimension(:,:,:) : 
+    VPDBROT           => class_rot%VPDBROT,             & !< real, dimension(:,:,:) : 
+    PSGAROT           => class_rot%PSGAROT,             & !< real, dimension(:,:,:) : 
+    PSGBROT           => class_rot%PSGBROT,             & !< real, dimension(:,:,:) : 
+    DRNROT            => class_rot%DRNROT,              & !< real, dimension(:,:)   : 
+    SDEPROT           => class_rot%SDEPROT,             & !< real, dimension(:,:)   : 
+    XSLPROT           => class_rot%XSLPROT,             & !< real, dimension(:,:)   : 
+    GRKFROT           => class_rot%GRKFROT,             & !< real, dimension(:,:)   : 
+    WFSFROT           => class_rot%WFSFROT,             & !< real, dimension(:,:)   : 
+    WFCIROT           => class_rot%WFCIROT,             & !< real, dimension(:,:)   : 
+    MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
+    DELZ              => class_gat%DELZ,                & !< real, dimension(:)     : 
+    ZBOT              => class_gat%ZBOT,                & !< real, dimension(:)     : 
+    SANDROT           => class_rot%SANDROT,             & !< real, dimension(:,:,:) : 
+    CLAYROT           => class_rot%CLAYROT,             & !< real, dimension(:,:,:) : 
+    ORGMROT           => class_rot%ORGMROT,             & !< real, dimension(:,:,:) : 
+    TBARROT           => class_rot%TBARROT,             & !< real, dimension(:,:,:) : 
+    THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
+    THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
+    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
+    TSNOROT           => class_rot%TSNOROT,             & !< real, dimension(:,:)   : 
+    TPNDROT           => class_rot%TPNDROT,             & !< real, dimension(:,:)   : 
+    ZPNDROT           => class_rot%ZPNDROT,             & !< real, dimension(:,:)   : 
+    RCANROT           => class_rot%RCANROT,             & !< real, dimension(:,:)   : 
+    SCANROT           => class_rot%SCANROT,             & !< real, dimension(:,:)   : 
+    SNOROT            => class_rot%SNOROT,              & !< real, dimension(:,:)   : 
+    ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
+    RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
+    GROROT            => class_rot%GROROT,              & !< real, dimension(:,:)   : 
+    GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    ALVCROT           => class_rot%ALVCROT,             & !< real, dimension(:,:,:) : 
+    ALICROT           => class_rot%ALICROT,             & !< real, dimension(:,:,:) : 
+    PAMNROT           => class_rot%PAMNROT,             & !< real, dimension(:,:,:) : 
+    PAMXROT           => class_rot%PAMXROT,             & !< real, dimension(:,:,:) : 
+    LNZ0ROT           => class_rot%LNZ0ROT,             & !< real, dimension(:,:,:) : 
+    CMASROT           => class_rot%CMASROT,             & !< real, dimension(:,:,:) : 
+    ROOTROT           => class_rot%ROOTROT,             & !< real, dimension(:,:,:) : 
+    DLATROW           => class_rot%DLATROW,             & !< real, dimension(:)     : 
+    DLONROW           => class_rot%DLONROW,             & !< real, dimension(:)     : 
+    RADJROW           => class_rot%RADJROW,             & !< real, dimension(:)     : Latitude of grid cell (positive north of equator) [rad] 
+    Z0ORROW           => class_rot%Z0ORROW,             & !< real, dimension(:)     : 
+    GGEOROW           => class_rot%GGEOROW,             & !< real, dimension(:)     : Geothermal heat flux at bottom of soil profile \f$[W m^{-2} ]\f$ 
+    SOCIROT           => class_rot%SOCIROT,             & !< real, dimension(:,:)   : 
+    TBASROT           => class_rot%TBASROT,             & !< real, dimension(:,:)   : 
+    CMAIROT           => class_rot%CMAIROT,             & !< real, dimension(:,:)   : 
+    WSNOROT           => class_rot%WSNOROT,             & !< real, dimension(:,:)   : 
+    ZSNLROT           => class_rot%ZSNLROT,             & !< real, dimension(:,:)   : Limiting snow depth (m) 
+    TSFSROT           => class_rot%TSFSROT,             & !< real, dimension(:,:,:) : Ground surface temperature over subarea [K] 
+    TACROT            => class_rot%TACROT,              & !< real, dimension(:,:)   : Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$ 
+    QACROT            => class_rot%QACROT,              & !< real, dimension(:,:)   : Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$ 
+    ITCTROT           => class_rot%ITCTROT,             & !< integer, dimension(:,:,:,:) : Counter of number of iterations required to solve surface energy balance for the elements of the four subareas 
+    maxAnnualActLyr   => class_rot%maxAnnualActLyrROT   & !< real, dimension(:,:)   : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
+    )
 
     ! ----------------------------
 
@@ -1176,6 +1186,7 @@ contains
 
     end if ! ctem_on
 
+    end associate
   end subroutine read_initialstate
 
   !! @}
@@ -1199,167 +1210,170 @@ contains
     integer, intent(in) :: lonIndex, latIndex
 
     ! pointers:
-    real, pointer, dimension(:,:,:) :: FCANROT
-    real, pointer, dimension(:,:)   :: FAREROT
-    real, pointer, dimension(:,:,:) :: TBARROT
-    real, pointer, dimension(:,:,:) :: THLQROT
-    real, pointer, dimension(:,:,:) :: THICROT
-    real, pointer, dimension(:,:)   :: TCANROT
-    real, pointer, dimension(:,:)   :: TSNOROT
-    real, pointer, dimension(:,:)   :: TPNDROT
-    real, pointer, dimension(:,:)   :: ZPNDROT
-    real, pointer, dimension(:,:)   :: RCANROT
-    real, pointer, dimension(:,:)   :: SCANROT
-    real, pointer, dimension(:,:)   :: SNOROT
-    real, pointer, dimension(:,:)   :: ALBSROT
-    real, pointer, dimension(:,:)   :: RHOSROT
-    real, pointer, dimension(:,:)   :: GROROT
-    real, pointer, dimension(:,:)   :: maxAnnualActLyr  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
-    real, pointer, dimension(:,:)   :: SDEPROT
-    logical, pointer :: ctem_on
-    logical, pointer :: Ncycle_on
-    logical, pointer :: fertilizeron
-    logical, pointer :: depositionon
-    logical, pointer :: PFTCompetition
-    logical, pointer :: lnduseon
-    integer, pointer :: useTracer
-    integer, pointer, dimension(:,:) :: ipeatlandrow   !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
-    real, pointer, dimension(:,:,:) :: fcancmxrow           !
-    real, pointer, dimension(:,:,:) :: gleafmasrow          !
-    real, pointer, dimension(:,:,:) :: gleafmas_NSrow        !
-    real, pointer, dimension(:,:,:) :: gleafmassrow         !
-    real, pointer, dimension(:,:,:) :: bleafmasrow          !
-    real, pointer, dimension(:,:,:) :: stemmassrow          !
-    real, pointer, dimension(:,:,:) :: stemmass_NSrow        !
-    real, pointer, dimension(:,:,:) :: stemmasssrow         !
-    real, pointer, dimension(:,:,:) :: rootmassrow          !
-    real, pointer, dimension(:,:,:) :: rootmass_NSrow        !
-    real, pointer, dimension(:,:,:) :: rootmasssrow         !
-    real, pointer, dimension(:,:,:) :: grwtheffrow          !< growth efficiency. change in biomass per year per unit max.
-    !< lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
-    real, pointer, dimension(:,:,:) :: tracerGLeafMass      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerBLeafMass      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerStemMass       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerRootMass       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: tracerLitrMass       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: tracerSoilCMass      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:) :: tracerMossCMass      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: tracerMossLitrMass   !< Tracer mass in moss litter, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:,:) :: FCANROT
+    !real, pointer, dimension(:,:)   :: FAREROT
+    !real, pointer, dimension(:,:,:) :: TBARROT
+    !real, pointer, dimension(:,:,:) :: THLQROT
+    !real, pointer, dimension(:,:,:) :: THICROT
+    !real, pointer, dimension(:,:)   :: TCANROT
+    !real, pointer, dimension(:,:)   :: TSNOROT
+    !real, pointer, dimension(:,:)   :: TPNDROT
+    !real, pointer, dimension(:,:)   :: ZPNDROT
+    !real, pointer, dimension(:,:)   :: RCANROT
+    !real, pointer, dimension(:,:)   :: SCANROT
+    !real, pointer, dimension(:,:)   :: SNOROT
+    !real, pointer, dimension(:,:)   :: ALBSROT
+    !real, pointer, dimension(:,:)   :: RHOSROT
+    !real, pointer, dimension(:,:)   :: GROROT
+    !real, pointer, dimension(:,:)   :: maxAnnualActLyr  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    !real, pointer, dimension(:,:)   :: SDEPROT
+    !logical, pointer :: ctem_on
+    !logical, pointer :: Ncycle_on
+    !logical, pointer :: fertilizeron
+    !logical, pointer :: depositionon
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: lnduseon
+    !integer, pointer :: useTracer
+    !integer, pointer, dimension(:,:) :: ipeatlandrow   !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen
+    !real, pointer, dimension(:,:,:) :: fcancmxrow           !
+    !real, pointer, dimension(:,:,:) :: gleafmasrow          !
+    !real, pointer, dimension(:,:,:) :: gleafmas_NSrow        !
+    !real, pointer, dimension(:,:,:) :: gleafmassrow         !
+    !real, pointer, dimension(:,:,:) :: bleafmasrow          !
+    !real, pointer, dimension(:,:,:) :: stemmassrow          !
+    !real, pointer, dimension(:,:,:) :: stemmass_NSrow        !
+    !real, pointer, dimension(:,:,:) :: stemmasssrow         !
+    !real, pointer, dimension(:,:,:) :: rootmassrow          !
+    !real, pointer, dimension(:,:,:) :: rootmass_NSrow        !
+    !real, pointer, dimension(:,:,:) :: rootmasssrow         !
+    !real, pointer, dimension(:,:,:) :: grwtheffrow          !< growth efficiency. change in biomass per year per unit max.
+    !! lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
+    !real, pointer, dimension(:,:,:) :: tracerGLeafMass      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerBLeafMass      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerStemMass       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerRootMass       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracerLitrMass       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracerSoilCMass      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:) :: tracerMossCMass      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: tracerMossLitrMass   !< Tracer mass in moss litter, \f$kg C/m^2\f$
 
-    real, pointer, dimension(:,:,:) :: ngleafmasrow       
-    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow     
-    real, pointer, dimension(:,:,:) :: ngleafmassrow      
-    real, pointer, dimension(:,:,:) :: nbleafmasrow       
-    real, pointer, dimension(:,:,:) :: nstemmassrow       
-    real, pointer, dimension(:,:,:) :: nstemmass_NSrow     
-    real, pointer, dimension(:,:,:) :: nstemmasssrow      
-    real, pointer, dimension(:,:,:) :: nrootmassrow        
-    real, pointer, dimension(:,:,:) :: nrootmass_NSrow     
-    real, pointer, dimension(:,:,:) :: nrootmasssrow      
-    real, pointer, dimension(:,:,:) :: nlitrmassrow       
-    real, pointer, dimension(:,:,:) :: soilnmasrow        
-    real, pointer, dimension(:,:,:) :: nh4_massrow     !< ammonium mass (\f$g N/m^2\f$)
-    real, pointer, dimension(:,:,:) :: no3_massrow     !< nitrate mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: ngleafmasrow       
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NSrow     
+    !real, pointer, dimension(:,:,:) :: ngleafmassrow      
+    !real, pointer, dimension(:,:,:) :: nbleafmasrow       
+    !real, pointer, dimension(:,:,:) :: nstemmassrow       
+    !real, pointer, dimension(:,:,:) :: nstemmass_NSrow     
+    !real, pointer, dimension(:,:,:) :: nstemmasssrow      
+    !real, pointer, dimension(:,:,:) :: nrootmassrow        
+    !real, pointer, dimension(:,:,:) :: nrootmass_NSrow     
+    !real, pointer, dimension(:,:,:) :: nrootmasssrow      
+    !real, pointer, dimension(:,:,:) :: nlitrmassrow       
+    !real, pointer, dimension(:,:,:) :: soilnmasrow        
+    !real, pointer, dimension(:,:,:) :: nh4_massrow     !< ammonium mass (\f$g N/m^2\f$)
+    !real, pointer, dimension(:,:,:) :: no3_massrow     !< nitrate mass (\f$g N/m^2\f$)
 
-    real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
-    real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
-    real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
-    real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
-    real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
-    real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
-    real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
-    real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
-    real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
-    real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    real, pointer, dimension(:,:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    integer, pointer, dimension(:,:,:) :: lfstatusrow
-    integer, pointer, dimension(:,:,:) :: pandaysrow
-    real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: twarmm            !< temperature of the warmest month (c)
+    !real, pointer, dimension(:,:) :: tcoldm            !< temperature of the coldest month (c)
+    !real, pointer, dimension(:,:) :: gdd5              !< growing degree days above 5 c
+    !real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
+    !real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
+    !real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
+    !real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
+    !real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
+    !real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
+    !real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    !integer, pointer, dimension(:,:,:) :: lfstatusrow
+    !integer, pointer, dimension(:,:,:) :: pandaysrow
+    !real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
+    !real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     ! local
     integer :: k
 
     ! point pointers:
-    ctem_on           => c_switch%ctem_on
-    Ncycle_on         => c_switch%Ncycle_on
-    fertilizeron      => c_switch%fertilizeron
-    depositionon      => c_switch%depositionon
-    PFTCompetition    => c_switch%PFTCompetition
-    lnduseon          => c_switch%lnduseon
-    useTracer         => c_switch%useTracer
-    ipeatlandrow      => vrot%ipeatland
-    fcancmxrow        => vrot%fcancmx
-    gleafmasrow       => vrot%gleafmas
-    gleafmas_NSrow     => vrot%gleafmas_ns
-    gleafmassrow      => vrot%gleafmas_s
-    bleafmasrow       => vrot%bleafmas
-    stemmassrow       => vrot%stemmass
-    stemmass_NSrow     => vrot%stemmass_ns
-    stemmasssrow      => vrot%stemmass_s
-    rootmassrow       => vrot%rootmass
-    rootmass_NSrow     => vrot%rootmass_ns
-    rootmasssrow      => vrot%rootmass_s
-    twarmm            => vrot%twarmm
-    tcoldm            => vrot%tcoldm
-    gdd5              => vrot%gdd5
-    aridity           => vrot%aridity
-    srplsmon          => vrot%srplsmon
-    defctmon          => vrot%defctmon
-    anndefct          => vrot%anndefct
-    annsrpls          => vrot%annsrpls
-    annpcp            => vrot%annpcp
-    dry_season_length => vrot%dry_season_length
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    grwtheffrow       => vrot%grwtheff
-    lfstatusrow       => vrot%lfstatus
-    pandaysrow        => vrot%pandays
-    Cmossmas          => vrot%Cmossmas
-    litrmsmoss        => vrot%litrmsmoss
-    dmoss             => vrot%dmoss
-    peatSoilC         => vrot%peatSoilC
-    tracerGLeafMass   => tracer%gLeafMassrot
-    tracerBLeafMass   => tracer%bLeafMassrot
-    tracerStemMass    => tracer%stemMassrot
-    tracerRootMass    => tracer%rootMassrot
-    tracerLitrMass    => tracer%litrMassrot
-    tracerSoilCMass   => tracer%soilCMassrot
-    tracerMossCMass   => tracer%mossCMassrot
-    tracerMossLitrMass => tracer%mossLitrMassrot
-    nh4_massrow       => vrot%nh4_mass
-    no3_massrow       => vrot%no3_mass
-    ngleafmasrow      => vrot%ngleafmas
-    ngleafmas_NSrow    => vrot%ngleafmas_ns
-    ngleafmassrow     => vrot%ngleafmas_s
-    nbleafmasrow      => vrot%nbleafmas
-    nstemmassrow      => vrot%nstemmass
-    nstemmass_NSrow    => vrot%nstemmass_ns
-    nstemmasssrow     => vrot%nstemmass_s
-    nrootmassrow      => vrot%nrootmass
-    nrootmass_NSrow    => vrot%nrootmass_ns
-    nrootmasssrow     => vrot%nrootmass_s
-    nlitrmassrow      => vrot%nlitrmass
-    soilnmasrow       => vrot%soilnmas
-    FCANROT           => class_rot%FCANROT
-    FAREROT           => class_rot%FAREROT
-    TBARROT           => class_rot%TBARROT
-    THLQROT           => class_rot%THLQROT
-    THICROT           => class_rot%THICROT
-    TCANROT           => class_rot%TCANROT
-    TSNOROT           => class_rot%TSNOROT
-    TPNDROT           => class_rot%TPNDROT
-    ZPNDROT           => class_rot%ZPNDROT
-    RCANROT           => class_rot%RCANROT
-    SCANROT           => class_rot%SCANROT
-    SNOROT            => class_rot%SNOROT
-    ALBSROT           => class_rot%ALBSROT
-    RHOSROT           => class_rot%RHOSROT
-    GROROT            => class_rot%GROROT
-    maxAnnualActLyr   => class_rot%maxAnnualActLyrROT
-    SDEPROT           => class_rot%SDEPROT
+    associate( &
+    ctem_on           => c_switch%ctem_on,              & !< logical: 
+    Ncycle_on         => c_switch%Ncycle_on,            & !< logical: 
+    fertilizeron      => c_switch%fertilizeron,         & !< logical: 
+    depositionon      => c_switch%depositionon,         & !< logical: 
+    PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
+    lnduseon          => c_switch%lnduseon,             & !< logical: 
+    useTracer         => c_switch%useTracer,            & !< integer: 
+    ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen 
+    fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) :! 
+    gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
+    gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
+    gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) :! 
+    bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) :! 
+    stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) :! 
+    stemmass_NSrow     => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
+    stemmasssrow      => vrot%stemmass_s,               & !< real, dimension(:,:,:) :! 
+    rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) :! 
+    rootmass_NSrow     => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
+    rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :! 
+    twarmm            => vrot%twarmm,                   & !< real, dimension(:,:) : temperature of the warmest month (c) 
+    tcoldm            => vrot%tcoldm,                   & !< real, dimension(:,:) : temperature of the coldest month (c) 
+    gdd5              => vrot%gdd5,                     & !< real, dimension(:,:) : growing degree days above 5 c 
+    aridity           => vrot%aridity,                  & !< real, dimension(:,:) : aridity index, ratio of potential evaporation to precipitation 
+    srplsmon          => vrot%srplsmon,                 & !< real, dimension(:,:) : number of months in a year with surplus water i.e.precipitation more than potential evaporation 
+    defctmon          => vrot%defctmon,                 & !< real, dimension(:,:) : number of months in a year with water deficit i.e.precipitation less than potential evaporation 
+    anndefct          => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
+    annsrpls          => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
+    annpcp            => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
+    dry_season_length => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
+    litrmassrow       => vrot%litrmass,                 & !< real, dimension(:,:,:,:) : 
+    soilcmasrow       => vrot%soilcmas,                 & !< real, dimension(:,:,:,:) : 
+    grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : growth efficiency. change in biomass per year per unit max.
+                                                          !!                          lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine 
+    lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
+    pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
+    Cmossmas          => vrot%Cmossmas,                 & !< real, dimension(:,:) : C in moss biomass, \f$kg C/m^2\f$ 
+    litrmsmoss        => vrot%litrmsmoss,               & !< real, dimension(:,:) : moss litter mass, \f$kg C/m^2\f$ 
+    dmoss             => vrot%dmoss,                    & !< real, dimension(:,:) : depth of living moss (m) 
+    peatSoilC         => vrot%peatSoilC,                & !< real, dimension(:,:) : peat soil C mass, \f$kg C/m^2\f$ 
+    tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerBLeafMass   => tracer%bLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerStemMass    => tracer%stemMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerRootMass    => tracer%rootMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerLitrMass    => tracer%litrMassrot,            & !< real, dimension(:,:,:,:) : Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerSoilCMass   => tracer%soilCMassrot,           & !< real, dimension(:,:,:,:) : Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerMossCMass   => tracer%mossCMassrot,           & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
+    tracerMossLitrMass => tracer%mossLitrMassrot,       & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
+    nh4_massrow       => vrot%nh4_mass,                 & !< real, dimension(:,:,:) : ammonium mass (\f$g N/m^2\f$) 
+    no3_massrow       => vrot%no3_mass,                 & !< real, dimension(:,:,:) : nitrate mass (\f$g N/m^2\f$) 
+    ngleafmasrow      => vrot%ngleafmas,                & !< real, dimension(:,:,:) : 
+    ngleafmas_NSrow    => vrot%ngleafmas_ns,            & !< real, dimension(:,:,:) : 
+    ngleafmassrow     => vrot%ngleafmas_s,              & !< real, dimension(:,:,:) : 
+    nbleafmasrow      => vrot%nbleafmas,                & !< real, dimension(:,:,:) : 
+    nstemmassrow      => vrot%nstemmass,                & !< real, dimension(:,:,:) : 
+    nstemmass_NSrow    => vrot%nstemmass_ns,            & !< real, dimension(:,:,:) : 
+    nstemmasssrow     => vrot%nstemmass_s,              & !< real, dimension(:,:,:) : 
+    nrootmassrow      => vrot%nrootmass,                & !< real, dimension(:,:,:) : 
+    nrootmass_NSrow    => vrot%nrootmass_ns,            & !< real, dimension(:,:,:) : 
+    nrootmasssrow     => vrot%nrootmass_s,              & !< real, dimension(:,:,:) : 
+    nlitrmassrow      => vrot%nlitrmass,                & !< real, dimension(:,:,:) : 
+    soilnmasrow       => vrot%soilnmas,                 & !< real, dimension(:,:,:) : 
+    FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    TBARROT           => class_rot%TBARROT,             & !< real, dimension(:,:,:) : 
+    THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
+    THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
+    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
+    TSNOROT           => class_rot%TSNOROT,             & !< real, dimension(:,:)   : 
+    TPNDROT           => class_rot%TPNDROT,             & !< real, dimension(:,:)   : 
+    ZPNDROT           => class_rot%ZPNDROT,             & !< real, dimension(:,:)   : 
+    RCANROT           => class_rot%RCANROT,             & !< real, dimension(:,:)   : 
+    SCANROT           => class_rot%SCANROT,             & !< real, dimension(:,:)   : 
+    SNOROT            => class_rot%SNOROT,              & !< real, dimension(:,:)   : 
+    ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
+    RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
+    GROROT            => class_rot%GROROT,              & !< real, dimension(:,:)   : 
+    maxAnnualActLyr   => class_rot%maxAnnualActLyrROT,  & !< real, dimension(:,:)   : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
+    SDEPROT           => class_rot%SDEPROT              & !< real, dimension(:,:)   : 
+    )
 
     call ncPut2DVar(rsid, 'FARE', FAREROT,start = [lonIndex,latIndex,1], count = [1,1,nmos])
     call ncPut3DVar(rsid, 'FCAN', FCANROT,start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos])
@@ -1457,6 +1471,7 @@ contains
 
     end if ! ctem_on
 
+    end associate
   end subroutine write_restart
 
   !! @}
@@ -1482,45 +1497,45 @@ contains
     character( * ), intent(in) :: inputRequested
     real, intent(in), optional :: longitude
     real, intent(in), optional :: latitude
-    logical, pointer :: Ncycle_on
+    !logical, pointer :: Ncycle_on
     integer, intent(in), optional :: projLonInd
     integer, intent(in), optional :: projLatInd
 
-    logical, pointer :: projectedGrid
-    logical, pointer :: transientCO2
-    integer, pointer :: fixedYearCO2
-    logical, pointer :: transientCH4
-    integer, pointer :: fixedYearCH4
-    logical, pointer :: transientPOPD
-    integer, pointer :: fixedYearPOPD
-    logical, pointer :: transientLGHT
-    integer, pointer :: fixedYearLGHT
-    logical, pointer :: lnduseon
-    integer, pointer :: fixedYearLUC
-    logical, pointer :: fertilizeron
-    integer, pointer :: fixedYearFER
-    logical, pointer :: transientFER
-    logical, pointer :: depositionon
-    integer, pointer :: fixedYearDEP
-    logical, pointer :: transientDEP
-    logical, pointer :: transientOBSWETF
-    integer, pointer :: fixedYearOBSWETF
-    logical, pointer :: leap
-    integer, pointer :: metLoop
-    real, pointer, dimension(:,:) :: co2concrow
-    real, pointer, dimension(:,:) :: tracerco2conc
-    real, pointer, dimension(:,:) :: ch4concrow
-    real, pointer, dimension(:,:) :: popdinrow
-    real, pointer, dimension(:,:) :: nfertilrow
-    real, pointer, dimension(:,:) :: ndepositrow
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    integer, pointer :: useTracer !< useTracer = 0, the tracer code is not used.
-    ! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
-    !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    ! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    ! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
-    integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
-    integer, pointer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
+    !logical, pointer :: projectedGrid
+    !logical, pointer :: transientCO2
+    !integer, pointer :: fixedYearCO2
+    !logical, pointer :: transientCH4
+    !integer, pointer :: fixedYearCH4
+    !logical, pointer :: transientPOPD
+    !integer, pointer :: fixedYearPOPD
+    !logical, pointer :: transientLGHT
+    !integer, pointer :: fixedYearLGHT
+    !logical, pointer :: lnduseon
+    !integer, pointer :: fixedYearLUC
+    !logical, pointer :: fertilizeron
+    !integer, pointer :: fixedYearFER
+    !logical, pointer :: transientFER
+    !logical, pointer :: depositionon
+    !integer, pointer :: fixedYearDEP
+    !logical, pointer :: transientDEP
+    !logical, pointer :: transientOBSWETF
+    !integer, pointer :: fixedYearOBSWETF
+    !logical, pointer :: leap
+    !integer, pointer :: metLoop
+    !real, pointer, dimension(:,:) :: co2concrow
+    !real, pointer, dimension(:,:) :: tracerco2conc
+    !real, pointer, dimension(:,:) :: ch4concrow
+    !real, pointer, dimension(:,:) :: popdinrow
+    !real, pointer, dimension(:,:) :: nfertilrow
+    !real, pointer, dimension(:,:) :: ndepositrow
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !integer, pointer :: useTracer !< useTracer = 0, the tracer code is not used.
+    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
+    !!               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+    !integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
+    !integer, pointer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
 
     integer :: lengthOfFile
     integer :: lonloc, latloc
@@ -1531,38 +1546,44 @@ contains
     logical :: dummyVar
     integer :: lastDOY
 
-    readMetStartYear => c_switch%readMetStartYear
-    readMetEndYear   => c_switch%readMetEndYear
-    projectedGrid   => c_switch%projectedGrid
-    transientCO2    => c_switch%transientCO2
-    fixedYearCO2    => c_switch%fixedYearCO2
-    transientCH4    => c_switch%transientCH4
-    fixedYearCH4    => c_switch%fixedYearCH4
-    transientPOPD   => c_switch%transientPOPD
-    fixedYearPOPD   => c_switch%fixedYearPOPD
-    transientLGHT   => c_switch%transientLGHT
-    fixedYearLGHT   => c_switch%fixedYearLGHT
-    transientOBSWETF=> c_switch%transientOBSWETF
-    fixedYearOBSWETF=> c_switch%fixedYearOBSWETF
-    lnduseon        => c_switch%lnduseon
-    fixedYearLUC    => c_switch%fixedYearLUC
-    Ncycle_on       => c_switch%Ncycle_on
-    fertilizeron    => c_switch%fertilizeron
-    fixedYearFER    => c_switch%fixedYearFER
-    transientFER    => c_switch%transientFER
-    depositionon    => c_switch%depositionon
-    fixedYearDEP    => c_switch%fixedYearDEP
-    transientDEP    => c_switch%transientDEP
-    leap            => c_switch%leap
-    useTracer       => c_switch%useTracer
-    metLoop         => c_switch%metLoop
-    co2concrow      => vrot%co2conc
-    tracerco2conc   => tracer%tracerCO2rot
-    ch4concrow      => vrot%ch4conc
-    popdinrow       => vrot%popdin
-    nfertilrow      => vrot%nfertil
-    ndepositrow     => vrot%ndeposit
-    fcancmxrow      => vrot%fcancmx
+    associate( &
+    readMetStartYear => c_switch%readMetStartYear,      & !< integer: First year of meteorological forcing to read in from the met file 
+    readMetEndYear   => c_switch%readMetEndYear,        & !< integer: Last year of meteorological forcing to read in from the met file 
+    projectedGrid   => c_switch%projectedGrid,          & !< logical: 
+    transientCO2    => c_switch%transientCO2,           & !< logical: 
+    fixedYearCO2    => c_switch%fixedYearCO2,           & !< integer: 
+    transientCH4    => c_switch%transientCH4,           & !< logical: 
+    fixedYearCH4    => c_switch%fixedYearCH4,           & !< integer: 
+    transientPOPD   => c_switch%transientPOPD,          & !< logical: 
+    fixedYearPOPD   => c_switch%fixedYearPOPD,          & !< integer: 
+    transientLGHT   => c_switch%transientLGHT,          & !< logical: 
+    fixedYearLGHT   => c_switch%fixedYearLGHT,          & !< integer: 
+    transientOBSWETF=> c_switch%transientOBSWETF,       & !< logical: 
+    fixedYearOBSWETF=> c_switch%fixedYearOBSWETF,       & !< integer: 
+    lnduseon        => c_switch%lnduseon,               & !< logical: 
+    fixedYearLUC    => c_switch%fixedYearLUC,           & !< integer: 
+    Ncycle_on       => c_switch%Ncycle_on,              & !< logical: 
+    fertilizeron    => c_switch%fertilizeron,           & !< logical: 
+    fixedYearFER    => c_switch%fixedYearFER,           & !< integer: 
+    transientFER    => c_switch%transientFER,           & !< logical: 
+    depositionon    => c_switch%depositionon,           & !< logical: 
+    fixedYearDEP    => c_switch%fixedYearDEP,           & !< integer: 
+    transientDEP    => c_switch%transientDEP,           & !< logical: 
+    leap            => c_switch%leap,                   & !< logical: 
+    useTracer       => c_switch%useTracer,              & !< integer: useTracer = 0, the tracer code is not used.
+                                                          !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
+                                                          !!                        tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                                          !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                                          !!          useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme. 
+    metLoop         => c_switch%metLoop,                & !< integer: 
+    co2concrow      => vrot%co2conc,                    & !< real, dimension(:,:) : 
+    tracerco2conc   => tracer%tracerCO2rot,             & !< real, dimension(:,:) : 
+    ch4concrow      => vrot%ch4conc,                    & !< real, dimension(:,:) : 
+    popdinrow       => vrot%popdin,                     & !< real, dimension(:,:) : 
+    nfertilrow      => vrot%nfertil,                    & !< real, dimension(:,:) : 
+    ndepositrow     => vrot%ndeposit,                   & !< real, dimension(:,:) : 
+    fcancmxrow      => vrot%fcancmx                     & !< real, dimension(:,:,:) : 
+    )
 
     select case (trim(inputRequested))
 
@@ -2102,6 +2123,7 @@ contains
 
     deallocate(fileTime)
 
+    end associate
   end subroutine getInput
 
   !! @}
@@ -2129,43 +2151,46 @@ contains
     integer, intent(in), optional :: dom            ! day of month
     integer :: arrindex, lengthTime, i, m
     real :: LGHTTimeNow, OBSWTimeNow
-    real, pointer, dimension(:,:) :: co2concrow
-    real, pointer, dimension(:,:) :: tracerco2conc
-    real, pointer, dimension(:,:) :: ch4concrow
-    real, pointer, dimension(:,:) :: popdinrow
-    real, pointer, dimension(:,:) :: nfertilrow
-    real, pointer, dimension(:,:) :: ndepositrow
-    real, pointer, dimension(:,:,:) :: nfcancmxrow
-    real, pointer, dimension(:) :: lightng       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
-    !< to ground lightning is some fixed fraction of total lightning.
-    real, pointer, dimension(:) :: wetfrac_presgat
-    logical, pointer :: transientLGHT
-    integer, pointer :: fixedYearLGHT
-    logical, pointer :: transientOBSWETF
-    logical, pointer :: transientFER
-    logical, pointer :: transientDEP
-    logical, pointer :: Ncycle_on
-    logical, pointer :: fertilizeron
-    logical, pointer :: depositionon
+    !real, pointer, dimension(:,:) :: co2concrow
+    !real, pointer, dimension(:,:) :: tracerco2conc
+    !real, pointer, dimension(:,:) :: ch4concrow
+    !real, pointer, dimension(:,:) :: popdinrow
+    !real, pointer, dimension(:,:) :: nfertilrow
+    !real, pointer, dimension(:,:) :: ndepositrow
+    !real, pointer, dimension(:,:,:) :: nfcancmxrow
+    !real, pointer, dimension(:) :: lightng       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
+    !! to ground lightning is some fixed fraction of total lightning.
+    !real, pointer, dimension(:) :: wetfrac_presgat
+    !logical, pointer :: transientLGHT
+    !integer, pointer :: fixedYearLGHT
+    !logical, pointer :: transientOBSWETF
+    !logical, pointer :: transientFER
+    !logical, pointer :: transientDEP
+    !logical, pointer :: Ncycle_on
+    !logical, pointer :: fertilizeron
+    !logical, pointer :: depositionon
     character(4) :: seqstring
 
-    co2concrow      => vrot%co2conc
-    tracerco2conc   => tracer%tracerCO2rot
-    ch4concrow      => vrot%ch4conc
-    popdinrow       => vrot%popdin
-    nfertilrow      => vrot%nfertil
-    ndepositrow     => vrot%ndeposit
-    nfcancmxrow     => vrot%nfcancmx
-    transientLGHT   => c_switch%transientLGHT
-    fixedYearLGHT   => c_switch%fixedYearLGHT
-    transientOBSWETF=> c_switch%transientOBSWETF
-    transientFER    => c_switch%transientFER
-    fertilizeron    => c_switch%fertilizeron
-    transientDEP    => c_switch%transientDEP
-    depositionon    => c_switch%depositionon
-    Ncycle_on       => c_switch%Ncycle_on
-    lightng         => vgat%lightng
-    wetfrac_presgat => vgat%wetfrac_pres
+    associate( &
+    co2concrow      => vrot%co2conc,                    & !< real, dimension(:,:) : 
+    tracerco2conc   => tracer%tracerCO2rot,             & !< real, dimension(:,:) : 
+    ch4concrow      => vrot%ch4conc,                    & !< real, dimension(:,:) : 
+    popdinrow       => vrot%popdin,                     & !< real, dimension(:,:) : 
+    nfertilrow      => vrot%nfertil,                    & !< real, dimension(:,:) : 
+    ndepositrow     => vrot%ndeposit,                   & !< real, dimension(:,:) : 
+    nfcancmxrow     => vrot%nfcancmx,                   & !< real, dimension(:,:,:) : 
+    transientLGHT   => c_switch%transientLGHT,          & !< logical: 
+    fixedYearLGHT   => c_switch%fixedYearLGHT,          & !< integer: 
+    transientOBSWETF=> c_switch%transientOBSWETF,       & !< logical: 
+    transientFER    => c_switch%transientFER,           & !< logical: 
+    fertilizeron    => c_switch%fertilizeron,           & !< logical: 
+    transientDEP    => c_switch%transientDEP,           & !< logical: 
+    depositionon    => c_switch%depositionon,           & !< logical: 
+    Ncycle_on       => c_switch%Ncycle_on,              & !< logical: 
+    lightng         => vgat%lightng,                    & !< real, dimension(:) : total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
+                                                          !!                      to ground lightning is some fixed fraction of total lightning. 
+    wetfrac_presgat => vgat%wetfrac_pres                & !< real, dimension(:) : 
+    )
 
     select case (trim(inputRequested))
 
@@ -2331,6 +2356,7 @@ contains
       stop ('specify an input kind for updateInput')
     end select
 
+    end associate
   end subroutine updateInput
 
   !! @}
@@ -2359,9 +2385,9 @@ contains
     integer, intent(in), optional :: projLonInd !< Longitude index of the cell for projected grid runs
     integer, intent(in), optional :: projLatInd !< Latitude index of the cell for projected grid runs
 
-    integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
-    integer, pointer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
-    logical, pointer :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
+    !integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
+    !integer, pointer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
+    !logical, pointer :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
     !! regions referenced by the indexes, not coordinates, when running a sub-region
 
     real :: moStart, moEnd, domStart, domEnd !< Assumed start and end months and days of month
@@ -2374,9 +2400,12 @@ contains
     integer :: firstIndex
     real, dimension(5) :: firstTime, secondTime
 
-    projectedGrid     => c_switch%projectedGrid
-    readMetStartYear  => c_switch%readMetStartYear
-    readMetEndYear    => c_switch%readMetEndYear
+    associate( &
+    projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
+                                                          !!          regions referenced by the indexes, not coordinates, when running a sub-region 
+    readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
+    readMetEndYear    => c_switch%readMetEndYear        & !< integer: Last year of meteorological forcing to read in from the met file 
+    )
 
     !! It is very important that the files have time as the fastest varying dimension.
     !! There is a orders of magnitude slow-up if the dimensions are out of order.
@@ -2473,6 +2502,7 @@ contains
     metUv = ncGet1DVar(metUvId,trim(metUvVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metPres = ncGet1DVar(metPresId,trim(metPresVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
 
+    end associate
   end subroutine getMet
 
   !! @}
@@ -2499,25 +2529,27 @@ contains
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
 
-    real, pointer, dimension(:) :: FDLROW       !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FSSROW       !< Shortwave radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: PREROW       !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: TAROW        !< Air temperature at reference height [K]
-    real, pointer, dimension(:) :: QAROW        !< Specific humidity at reference height \f$[kg kg^{-1}]\f$
-    real, pointer, dimension(:) :: UVROW        !< Wind speed at reference height \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: PRESROW      !< Surface air pressure \f$[P_a]\f$
+    !real, pointer, dimension(:) :: FDLROW       !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FSSROW       !< Shortwave radiation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: PREROW       !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: TAROW        !< Air temperature at reference height [K]
+    !real, pointer, dimension(:) :: QAROW        !< Specific humidity at reference height \f$[kg kg^{-1}]\f$
+    !real, pointer, dimension(:) :: UVROW        !< Wind speed at reference height \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PRESROW      !< Surface air pressure \f$[P_a]\f$
 
     integer :: i, numsteps
     real, dimension(5) :: theTime
     real :: dayfrac, month, dom, minute
 
-    FSSROW => class_rot%FSSROW
-    FDLROW => class_rot%FDLROW
-    PREROW => class_rot%PREROW
-    TAROW => class_rot%TAROW
-    QAROW => class_rot%QAROW
-    UVROW => class_rot%UVROW
-    PRESROW => class_rot%PRESROW
+    associate( &
+    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
+    TAROW => class_rot%TAROW,                           & !< real, dimension(:) : Air temperature at reference height [K] 
+    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
+    UVROW => class_rot%UVROW,                           & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
+    PRESROW => class_rot%PRESROW                        & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
+    )
 
     metDone = .false.
 
@@ -2557,6 +2589,7 @@ contains
     !> If the end of the timeseries is reached, change the metDone switch to true.
     if (metTimeIndex ==  size(metTime)) metDone = .true.
 
+    end associate
     return
 
   end subroutine updateMet

@@ -681,8 +681,10 @@ contains
     logical, parameter :: lotvol = .false. !< original lotka-volterra eqns.
     logical, parameter :: arora  = .true.  !< modified form of lv eqns with f missing
     logical, parameter :: boer   = .false. !< modified form of lv eqns with f missing and a modified self-thinning term
-    logical, pointer   :: Ncycle_on        !< true if nitrogen cycle is on.
-    Ncycle_on => c_switch%Ncycle_on
+    !logical, pointer   :: Ncycle_on        !< true if nitrogen cycle is on.
+    associate( &
+    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    )
 
     !     ---------------------------------------------------------------
     !>
@@ -1762,6 +1764,7 @@ contains
  
     end do ! loop 851
 
+    end associate
     return
 
   end subroutine competition

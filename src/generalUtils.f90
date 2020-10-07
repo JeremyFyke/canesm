@@ -39,17 +39,19 @@ contains
 
     character( * ), intent(in), optional :: errmsg
 
-    real, pointer, dimension(:) :: DLONROW !<
-    real, pointer, dimension(:) :: DLATROW !<
-    real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
-    real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
-    logical, pointer            :: projectedGrid
+    !real, pointer, dimension(:) :: DLONROW !<
+    !real, pointer, dimension(:) :: DLATROW !<
+    !real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
+    !real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
+    !logical, pointer            :: projectedGrid
 
-    DLATROW         => class_rot%DLATROW
-    DLONROW         => class_rot%DLONROW
-    latIndexROW     => class_rot%latIndexROW
-    lonIndexROW     => class_rot%lonIndexROW
-    projectedGrid   => c_switch%projectedGrid
+    associate( &
+    DLATROW         => class_rot%DLATROW,               & !< real, dimension(:) : 
+    DLONROW         => class_rot%DLONROW,               & !< real, dimension(:) : 
+    latIndexROW     => class_rot%latIndexROW,           & !< real, dimension(:) : Index of grid cell being run on the input files grid (latitude)     
+    lonIndexROW     => class_rot%lonIndexROW,           & !< real, dimension(:) : Index of grid cell being run on the input files grid (longitude) 
+    projectedGrid   => c_switch%projectedGrid           & !< logical: 
+    )
 
     run_model = .false.
     if (present(errmsg)) then
@@ -66,6 +68,7 @@ contains
       print*,'died on index',lonIndexROW,latIndexROW
     end if 
     
+    end associate
     return
 
   end subroutine abandonCell
@@ -262,17 +265,19 @@ contains
     real :: hour
     real :: cosz    !< Cosine of the zenith angle
 
-    real, pointer, dimension(:) :: RADJROW !< Latitude of grid cell (positive north of equator) [rad]
-    real, pointer, dimension(:) :: CSZROW  !< Cosine of solar zenith angle [ ]
-    real, pointer, dimension(:) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: XDIFFUS !< Fraction of diffused radiation
-    real, pointer, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
+    !real, pointer, dimension(:) :: RADJROW !< Latitude of grid cell (positive north of equator) [rad]
+    !real, pointer, dimension(:) :: CSZROW  !< Cosine of solar zenith angle [ ]
+    !real, pointer, dimension(:) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: XDIFFUS !< Fraction of diffused radiation
+    !real, pointer, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
 
-    RADJROW => class_rot%RADJROW
-    CSZROW => class_rot%CSZROW
-    PREROW => class_rot%PREROW
-    XDIFFUS => class_rot%XDIFFUS
-    FCLOROW => class_rot%FCLOROW
+    associate( &
+    RADJROW => class_rot%RADJROW,                       & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
+    CSZROW => class_rot%CSZROW,                         & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
+    PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
+    XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:) : Fraction of diffused radiation 
+    FCLOROW => class_rot%FCLOROW                        & !< real, dimension(:) : Fractional cloud cover [ ] 
+    )
 
     day = real(iday) + (real(ihour) + real(imin)/60.)/24.
     decl = sin(2. * pi * (284. + day)/real(lastDOY)) * 23.45 * pi/180.
@@ -291,6 +296,7 @@ contains
       fclorow(i) = xdiffus(i)
     end do
 
+    end associate
   end subroutine findCloudiness
   !! @}
   !---------------------------------------------------------------------------------------
@@ -347,33 +353,35 @@ contains
     integer, intent(in) :: nmtest
     integer, intent(in) :: nltest
     integer, intent(in) :: iday
-    real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
-    real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
-    real, pointer, dimension(:) :: dlatrow        !< Latitude (degrees)
-    real, pointer, dimension(:,:,:) :: tbarrot    !< Temperature of soil layers [K]
-    integer, pointer, dimension(:,:,:) :: isndrot !< Sand content flag, used to delineate non-soils.
-    real, pointer, dimension(:,:,:) :: thicrot    !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:,:) :: thlqrot    !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:,:) :: dlzwrot    !< Permeable thickness of soil layer [m]
-    real, pointer, dimension(:) :: delz           !< Overall thickness of soil layer [m]
-    real, pointer, dimension(:,:,:) :: thmrot     !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:) :: actLyrThisYr !< Annual active layer depth maximum starting from summer solstice for the present year (m)
-    real, pointer, dimension(:,:) :: maxAnnualActLyr !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    !real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
+    !real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
+    !real, pointer, dimension(:) :: dlatrow        !< Latitude (degrees)
+    !real, pointer, dimension(:,:,:) :: tbarrot    !< Temperature of soil layers [K]
+    !integer, pointer, dimension(:,:,:) :: isndrot !< Sand content flag, used to delineate non-soils.
+    !real, pointer, dimension(:,:,:) :: thicrot    !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:,:) :: thlqrot    !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:,:) :: dlzwrot    !< Permeable thickness of soil layer [m]
+    !real, pointer, dimension(:) :: delz           !< Overall thickness of soil layer [m]
+    !real, pointer, dimension(:,:,:) :: thmrot     !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:) :: actLyrThisYr !< Annual active layer depth maximum starting from summer solstice for the present year (m)
+    !real, pointer, dimension(:,:) :: maxAnnualActLyr !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
 
     integer :: i, j, m
 
-    ftable  => class_rot%ftable
-    actlyr  => class_rot%actlyr
-    maxAnnualActLyr => class_rot%maxAnnualActLyrROT
-    actLyrThisYr => class_rot%actLyrThisYrROT
-    tbarrot => class_rot%tbarrot
-    thlqrot => class_rot%thlqrot
-    thicrot => class_rot%thicrot
-    isndrot => class_rot%isndrot
-    dlzwrot => class_rot%dlzwrot
-    delz    => class_gat%delz
-    thmrot => class_rot%thmrot
-    dlatrow => class_rot%dlatrow
+    associate( &
+    ftable  => class_rot%ftable,                        & !< real, dimension(:,:)  : Depth to frozen water table (m) 
+    actlyr  => class_rot%actlyr,                        & !< real, dimension(:,:)  : Active layer depth (m) 
+    maxAnnualActLyr => class_rot%maxAnnualActLyrROT,    & !< real, dimension(:,:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
+    actLyrThisYr => class_rot%actLyrThisYrROT,          & !< real, dimension(:,:) : Annual active layer depth maximum starting from summer solstice for the present year (m) 
+    tbarrot => class_rot%tbarrot,                       & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    thlqrot => class_rot%thlqrot,                       & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    thicrot => class_rot%thicrot,                       & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    isndrot => class_rot%isndrot,                       & !< integer, dimension(:,:,:) : Sand content flag, used to delineate non-soils. 
+    dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
+    delz    => class_gat%delz,                          & !< real, dimension(:) : Overall thickness of soil layer [m] 
+    thmrot => class_rot%thmrot,                         & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
+    dlatrow => class_rot%dlatrow                        & !< real, dimension(:) : Latitude (degrees) 
+    )
     !---
 
     actlyr = 0.0
@@ -421,6 +429,7 @@ contains
       end do
     end do
 
+    end associate
   end subroutine findPermafrostVars
   !! @}
   !---------------------------------------------------------------------------------------
@@ -488,48 +497,48 @@ contains
     integer, intent(in) :: lonIndex       !< Index of the longitude of this cell
     integer, intent(in) :: latIndex       !< Index of the latitude of this cell
     ! pointers:
-    real, pointer, dimension(:,:,:) :: FCANROT
-    real, pointer, dimension(:,:)   :: FAREROT
-    real, pointer, dimension(:,:,:) :: TBARROT
-    real, pointer, dimension(:,:,:) :: THLQROT
-    real, pointer, dimension(:,:,:) :: THICROT
-    real, pointer, dimension(:,:)   :: TCANROT
-    real, pointer, dimension(:,:)   :: TSNOROT
-    real, pointer, dimension(:,:)   :: TPNDROT
-    real, pointer, dimension(:,:)   :: ZPNDROT
-    real, pointer, dimension(:,:)   :: RCANROT
-    real, pointer, dimension(:,:)   :: SCANROT
-    real, pointer, dimension(:,:)   :: SNOROT
-    real, pointer, dimension(:,:)   :: ALBSROT
-    real, pointer, dimension(:,:)   :: RHOSROT
-    real, pointer, dimension(:,:)   :: GROROT
+    !real, pointer, dimension(:,:,:) :: FCANROT
+    !real, pointer, dimension(:,:)   :: FAREROT
+    !real, pointer, dimension(:,:,:) :: TBARROT
+    !real, pointer, dimension(:,:,:) :: THLQROT
+    !real, pointer, dimension(:,:,:) :: THICROT
+    !real, pointer, dimension(:,:)   :: TCANROT
+    !real, pointer, dimension(:,:)   :: TSNOROT
+    !real, pointer, dimension(:,:)   :: TPNDROT
+    !real, pointer, dimension(:,:)   :: ZPNDROT
+    !real, pointer, dimension(:,:)   :: RCANROT
+    !real, pointer, dimension(:,:)   :: SCANROT
+    !real, pointer, dimension(:,:)   :: SNOROT
+    !real, pointer, dimension(:,:)   :: ALBSROT
+    !real, pointer, dimension(:,:)   :: RHOSROT
+    !real, pointer, dimension(:,:)   :: GROROT
 
-    logical, pointer :: ctem_on
-    logical, pointer :: PFTCompetition
-    logical, pointer :: lnduseon
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:,:) :: gleafmasrow
-    real, pointer, dimension(:,:,:) :: bleafmasrow
-    real, pointer, dimension(:,:,:) :: stemmassrow
-    real, pointer, dimension(:,:,:) :: rootmassrow
-    real, pointer, dimension(:,:) :: twarmm
-    real, pointer, dimension(:,:) :: tcoldm
-    real, pointer, dimension(:,:) :: gdd5
-    real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
-    real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
-    real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
-    real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
-    real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
-    real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
-    real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    real, pointer, dimension(:,:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    integer, pointer, dimension(:,:,:) :: lfstatusrow
-    integer, pointer, dimension(:,:,:) :: pandaysrow
-    real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-    real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
+    !logical, pointer :: ctem_on
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: lnduseon
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:,:,:) :: gleafmasrow
+    !real, pointer, dimension(:,:,:) :: bleafmasrow
+    !real, pointer, dimension(:,:,:) :: stemmassrow
+    !real, pointer, dimension(:,:,:) :: rootmassrow
+    !real, pointer, dimension(:,:) :: twarmm
+    !real, pointer, dimension(:,:) :: tcoldm
+    !real, pointer, dimension(:,:) :: gdd5
+    !real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
+    !real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
+    !real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
+    !real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
+    !real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
+    !real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
+    !real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    !integer, pointer, dimension(:,:,:) :: lfstatusrow
+    !integer, pointer, dimension(:,:,:) :: pandaysrow
+    !real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
+    !real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size
@@ -539,47 +548,49 @@ contains
     character(len = 500)                :: buffer, filename
 
     ! point pointers:
-    ctem_on           => c_switch%ctem_on
-    PFTCompetition    => c_switch%PFTCompetition
-    lnduseon          => c_switch%lnduseon
-    fcancmxrow        => vrot%fcancmx
-    gleafmasrow       => vrot%gleafmas
-    bleafmasrow       => vrot%bleafmas
-    stemmassrow       => vrot%stemmass
-    rootmassrow       => vrot%rootmass
-    twarmm            => vrot%twarmm
-    tcoldm            => vrot%tcoldm
-    gdd5              => vrot%gdd5
-    aridity           => vrot%aridity
-    srplsmon          => vrot%srplsmon
-    defctmon          => vrot%defctmon
-    anndefct          => vrot%anndefct
-    annsrpls          => vrot%annsrpls
-    annpcp            => vrot%annpcp
-    dry_season_length => vrot%dry_season_length
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    lfstatusrow       => vrot%lfstatus
-    pandaysrow        => vrot%pandays
-    Cmossmas          => vrot%Cmossmas
-    litrmsmoss        => vrot%litrmsmoss
-    dmoss             => vrot%dmoss
-    peatSoilC         => vrot%peatSoilC
-    FCANROT           => class_rot%FCANROT
-    FAREROT           => class_rot%FAREROT
-    TBARROT           => class_rot%TBARROT
-    THLQROT           => class_rot%THLQROT
-    THICROT           => class_rot%THICROT
-    TCANROT           => class_rot%TCANROT
-    TSNOROT           => class_rot%TSNOROT
-    TPNDROT           => class_rot%TPNDROT
-    ZPNDROT           => class_rot%ZPNDROT
-    RCANROT           => class_rot%RCANROT
-    SCANROT           => class_rot%SCANROT
-    SNOROT            => class_rot%SNOROT
-    ALBSROT           => class_rot%ALBSROT
-    RHOSROT           => class_rot%RHOSROT
-    GROROT            => class_rot%GROROT
+    associate( &
+    ctem_on           => c_switch%ctem_on,              & !< logical: 
+    PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
+    lnduseon          => c_switch%lnduseon,             & !< logical: 
+    fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) : 
+    gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) : 
+    bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) : 
+    stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) : 
+    rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) : 
+    twarmm            => vrot%twarmm,                   & !< real, dimension(:,:) : 
+    tcoldm            => vrot%tcoldm,                   & !< real, dimension(:,:) : 
+    gdd5              => vrot%gdd5,                     & !< real, dimension(:,:) : 
+    aridity           => vrot%aridity,                  & !< real, dimension(:,:) : aridity index, ratio of potential evaporation to precipitation 
+    srplsmon          => vrot%srplsmon,                 & !< real, dimension(:,:) : number of months in a year with surplus water i.e.precipitation more than potential evaporation 
+    defctmon          => vrot%defctmon,                 & !< real, dimension(:,:) : number of months in a year with water deficit i.e.precipitation less than potential evaporation 
+    anndefct          => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
+    annsrpls          => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
+    annpcp            => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
+    dry_season_length => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
+    litrmassrow       => vrot%litrmass,                 & !< real, dimension(:,:,:,:) : 
+    soilcmasrow       => vrot%soilcmas,                 & !< real, dimension(:,:,:,:) : 
+    lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
+    pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
+    Cmossmas          => vrot%Cmossmas,                 & !< real, dimension(:,:) : C in moss biomass, \f$kg C/m^2\f$ 
+    litrmsmoss        => vrot%litrmsmoss,               & !< real, dimension(:,:) : moss litter mass, \f$kg C/m^2\f$ 
+    dmoss             => vrot%dmoss,                    & !< real, dimension(:,:) : depth of living moss (m) 
+    peatSoilC         => vrot%peatSoilC,                & !< real, dimension(:,:) : peat soil C mass, \f$kg C/m^2\f$ 
+    FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    TBARROT           => class_rot%TBARROT,             & !< real, dimension(:,:,:) : 
+    THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
+    THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
+    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
+    TSNOROT           => class_rot%TSNOROT,             & !< real, dimension(:,:)   : 
+    TPNDROT           => class_rot%TPNDROT,             & !< real, dimension(:,:)   : 
+    ZPNDROT           => class_rot%ZPNDROT,             & !< real, dimension(:,:)   : 
+    RCANROT           => class_rot%RCANROT,             & !< real, dimension(:,:)   : 
+    SCANROT           => class_rot%SCANROT,             & !< real, dimension(:,:)   : 
+    SNOROT            => class_rot%SNOROT,              & !< real, dimension(:,:)   : 
+    ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
+    RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
+    GROROT            => class_rot%GROROT               & !< real, dimension(:,:)   : 
+    )
 
 
     write(lonchar, '(I4)')lonIndex
@@ -683,6 +694,7 @@ contains
 
     close(500)
 
+    end associate
   end subroutine checksumCalc
   !! @}
 
