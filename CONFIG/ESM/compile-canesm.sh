@@ -256,11 +256,11 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
 
     if (( start_month == 1 )); then
         # we start from a restart from start_year-1, at the end of the 12 month
-        save_year=$(( start_year - 1 ))
+        save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
         save_mnth=12
     else
         # just use previous month
-        save_year=$start_year
+        save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
     tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
