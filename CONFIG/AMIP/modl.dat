@@ -1,14 +1,40 @@
-  gcm        96$kfinal    0   49    1
-             24   24   96    1    0    4    4   96    0   24    4    2
-          0000100001QHYB
-     900.0    0 ET15 QHYB 1850
+ &GCM
+ KSTEPS=96
+ KFINAL=$kfinal
+ NEWRUN=0
+ LEVS1=49
+ INCD=1
+ ISSP=24
+ ISGG=24
+ ISRAD=96
+ ISEN=1
+ IEPR=0
+ ICSW=4
+ ICLW=4
+ ISBEG=96
+ JLATPR=0
+ ISTR=24
+ ISHF=4
+ ISST=2
+ IOCEAN=00001
+ ICEMOD=00001
+ ITRVAR="QHYB"
+ DELT=900.0
+ IFDIFF=0
+ ICOORD="ET15"
+ MOIST="QHYB"
+ IYEAR=1850
+ /
+ 
  &INGEN 
  SREF=   7.18E-3,
  SPOW=        1.,
  ILAUN=0,
- / 
+ /
+  
  &NLINFOLIST 
- / 
+ /
+  
  &INDLIST 
  ITLWC=1,
  ITIWC=2,
@@ -26,7 +52,8 @@
  ITHPO=14,
  ITH2O=15,
  ITCO2=16,
- / 
+ /
+  
  &NAMLIST 
  CHMNAM(1)=" LWC",
  CHMNAM(2)=" IWC",
@@ -44,7 +71,8 @@
  CHMNAM(14)=" HPO",
  CHMNAM(15)=" H2O",
  CHMNAM(16)=" CO2",
- / 
+ /
+  
  &ADVLIST 
  ITRADV(1)=0,
  ITRADV(2)=0,
@@ -63,11 +91,13 @@
  ITRADV(15)=0,
  ITRADV(16)=1,
  / 
+ 
  &PHSLIST 
  ITRPHS(1)=0,
- ITRPHS(2)=0,
+ ITRPHS(2)=0, 
  ITRPHS(15)=-1,
- / 
+ /
+  
  &SRFLIST 
  ITRSRF(1)=0,
  ITRSRF(2)=0,
@@ -85,9 +115,11 @@
  ITRSRF(14)=0,
  ITRSRF(15)=0,
  ITRSRF(16)=2,
- / 
+ /
+  
  &CONLIST 
- / 
+ /
+  
  &REFLIST 
  XREF(1)=0.,
  XREF(2)=0.,
@@ -105,9 +137,11 @@
  XREF(14)=0.0,
  XREF(15)=0.0,
  XREF(16)=0.0,
- / 
+ /
+  
  &POWLIST 
- / 
+ /
+  
  &WETLIST 
  ITRWET(1)=0,
  ITRWET(2)=0,
@@ -125,7 +159,8 @@
  ITRWET(14)=0,
  ITRWET(15)=0,
  ITRWET(16)=0,
- / 
+ /
+  
  &CCHLIST 
  ITRCCH(1)=0,
  ITRCCH(2)=0,
@@ -143,7 +178,8 @@
  ITRCCH(14)=1,
  ITRCCH(15)=0,
  ITRCCH(16)=0,
- / 
+ /
+  
  &DRYLIST 
  ITRDRY(1)=0,
  ITRDRY(2)=0,
@@ -161,9 +197,11 @@
  ITRDRY(14)=0,
  ITRDRY(15)=0,
  ITRDRY(16)=0,
- / 
+ /
+  
  &ICLIST 
- / 
+ /
+  
  &MWLIST 
  MW(1)=18.015,
  MW(2)=18.015,
@@ -181,27 +219,33 @@
  MW(14)=-1.,
  MW(15)=18.015,
  MW(16)=44.011,
- / 
+ /
+  
  &ILTLIST 
  ILTGEN=1,
- / 
+ /
+  
  &NAMLTILIST 
  LTILNAM(1)=" GEN",
- / 
+ /
+  
  &IKTLIST 
  IKTULK=1,
  IKTRWT=2,
  IKTRIC=3,
- / 
+ /
+  
  &NAMKTILIST 
  KTILNAM(1)=" ULK",
  KTILNAM(2)=" RWT",
  KTILNAM(3)=" RIC",
- / 
+ /
+  
  &IWTLIST 
  IWTWAT=1,
  IWTSIC=2,
- / 
+ /
+  
  &NAMWTILIST 
  WTILNAM(1)=" WAT",
  WTILNAM(2)=" SIC",
