@@ -12,7 +12,7 @@ The CanESM code is made openly available at [gitlab.com/cccma/canesm](https://gi
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
 
 
-A detailed description and evaluation of CanESM version 5 maybe found in the open access [CanESM5 special issue of Geoscientific Model Development](https://www.geosci-model-dev.net/special_issue989.html).
+A detailed description and evaluation of CanESM version 5 maybe found in the open access [CanESM5 special issue of Geoscientific Model Development](https://www.geosci-model-dev.net/special_issue989.html). See the docs/ folder for a more detailed user guide.
 
 ## Layout
 

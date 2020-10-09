@@ -140,36 +140,21 @@ fi
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
     AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
-    AGCM_cppdef_config_link=${AGCM_build_dir}/$(basename $cppdef_config_file)
-    AGCM_cppdef_sizes_link=${AGCM_build_dir}/$(basename $cppdef_sizes_file)
 
     if (( clean_compile == 1 )); then
-        # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$AGCM_cppdef_sizes_link" ]] && rm $AGCM_cppdef_sizes_link
-        [[ -f "$AGCM_cppdef_config_link" ]] && rm $AGCM_cppdef_config_link
-    fi
-
-    # handle cpp sizes file
-    if [[ ! -f "$AGCM_cppdef_sizes_link" ]]; then
-        # link in file
-        ln -s $cppdef_sizes_file $AGCM_cppdef_sizes_link
-    fi
-
-    # handle cpp config file
-    if [[ ! -f "$AGCM_cppdef_config_link" ]]; then
-        # link in file
-        ln -s $cppdef_config_file $AGCM_cppdef_config_link
+        ( cd $AGCM_build_dir; make clean )
     fi
 
     # setup build environment
-    cd $AGCM_build_dir
-    source comp_env
-
     # compile and place into background
     #   - save happens below
-    (( clean_compile == 1 )) && make clean
-    make agcm32bit=$agcm32bit > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 &
-    cd $WRK_DIR
+    (   cd $AGCM_build_dir;                                   \
+        source comp_env;                                      \
+        make agcm32bit=$agcm32bit                             \
+             CPP_CONFIG_FILE=$cppdef_config_file              \
+             CPP_SIZES_FILE=$cppdef_sizes_file                \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1   \
+    ) &
 fi
 
 #----------------
@@ -239,7 +224,7 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
     rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/AGCM $agcm_target
+    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
