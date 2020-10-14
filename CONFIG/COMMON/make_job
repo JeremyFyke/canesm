@@ -14,8 +14,15 @@ bail(){
     exit 1
 }
 
+# Import any other bash functions needed
+. $CCRNSRC/CanESM/CCCma_tools/tools/mod_nl.sh
+
 # Source the config file
 . ${canesm_cfg_file}
+
+# Create a scratch directory for this file 
+make_job_temp_dir=make_job_temp_dir
+mkdir -p $make_job_temp_dir
 
 # if netcdf conversion is on - check/update experiment table entry
 if (( with_netcdf_conv == 1 )) ; then
@@ -53,13 +60,13 @@ if [ $year_rtdiag_start -ne $start_year -o $month_rtdiag_start -ne $start_month 
   fi
 fi
 
-printf -v date1 "%3.3dm%2.2d" $start_year $start_month
-printf -v date2 "%3.3dm%2.2d" $stop_year $stop_month
+printf -v date1 "%04dm%02d" $start_year $start_month
+printf -v date2 "%04dm%02d" $stop_year $stop_month
 if [[ ${#start_list[@]} -gt 2 ]]; then
-  [ -n "${start_list[2]}" ] && printf -v d1 "d%2.2d" ${start_list[2]} && date1+="$d1"
+  [ -n "${start_list[2]}" ] && printf -v d1 "d%02d" ${start_list[2]} && date1+="$d1"
 fi
 if [[ ${#stop_list[@]} -gt 2 ]]; then
-  [ -n  "${stop_list[2]}" ] && printf -v d2 "d%2.2d" ${stop_list[2]}  && date2+="$d2"
+  [ -n  "${stop_list[2]}" ] && printf -v d2 "d%02d" ${stop_list[2]}  && date2+="$d2"
 fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_${TRUEHOST}_job"
@@ -77,6 +84,23 @@ mv $jobdefs.rev $jobdefs
 
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
+
+# Extract, modify, and save namelists used in this run
+pushd $make_job_temp_dir
+
+# CanCPL namelist
+env_runid=$runid # Make a copy to match variable in CanCPL namelist
+cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./
+mod_nl nl_coupler_par windstress_remap              \
+                      landfrac_bug                  \
+                      cpl_rs_abort_if_missing_field \
+                      bulk_in_cpl                   \
+                      _char_env_runid               \
+                      couple_serial
+save nl_coupler_par nl_coupler_par
+unset env_runid
+
+popd
 
 # print out some parameters affecting dumping and deletion of files
 echo ""
@@ -143,3 +167,7 @@ if [ $with_del_tser -eq 1 ] ; then
 else
   echo "Time series files (sc_*) will be left on disk."
 fi
+
+# Remove any imported functions
+unset -f mod_nl
+rm -rf $make_job_temp_dir

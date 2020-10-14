@@ -28,17 +28,26 @@ on hare or brooks.
 
     AMIP:
 
-        setup-canesm  ver=ABC config=AMIP runid=XXX
+        setup-canesm  ver=ABC config=AMIP runid=XXX repo=REPO_ADDRESS
 
     Coupled:
 
-        setup-canesm  ver=ABC config=ESM runid=XXX
+        setup-canesm  ver=ABC config=ESM runid=XXX repo=REPO_ADDRESS
+   where
+   - **`repo`:** _(optional)_ defines what repository the code should be cloned from, i.e. a user fork or the main
+      repository - for example: `repo=git@gitlab.science.gc.ca:sci123/CanESM5.git` would tell 
+      `setup-canesm` to clone the code from `sci123`'s user fork. **If the `repo` flag is not given**
+      **`setup-canesm` defaults to using the [main repo](https://gitlab.science.gc.ca/CanESM/CanESM5), or**
+      **`git@gitlab.science.gc.ca:CanESM/CanESM5.git`.** 
+   - **`ver`**: defines the tag, commit/SHA1 checksum, or the branch from the CanESM "super repo" pointed to
+     via the `repo` flag. (see Model versions section below);
+   - **`config`**: is set to either `AMIP` for an Atmosphere run or `ESM` for a coupled run 
+   - **`runid`**: is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account! 
+  
+    **NB**: You must source the local environment after running setup-canesm: 
 
-    where `ver` is a tag/commit/SHA1 checksum from the CanESM5 "super repo" (see Model versions section below, 
-    or you could use the branch name such as develop_canesm);
-    `config=AMIP` (default) OR `config=ESM` for a coupled run 
-    and `runid` is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account!
-    See Notes below for further details. <br><br>
+        . env_setup_file
+    See Notes below for further details.<br><br>
 
 2. **Create the job string**
 
