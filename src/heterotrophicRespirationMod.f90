@@ -38,14 +38,14 @@ contains
     integer, intent(in) :: il1   !< il1=1
     integer, intent(in) :: il2   !< il2=ilg
     integer, intent(in) :: isand(:,:) !< flag for soil/bedrock/ice/glacier
-    integer, intent(in) ::  ipeatland(:)     !< Peatland flag. 0 non-peatlands, 1 = bog, 2 = fen.
+    integer, intent(in) ::  ipeatland(:)  !< Peatland flag. 0 non-peatlands, 1 = bog, 2 = fen.
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-                                  !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-                                  !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                  !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
+                                  !! tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
                                   !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
                                   !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
     real, intent(in) :: fcancmx(:,:)      !< max. fractional coverage of CTEM's pfts, but this can be
-    !< modified by land-use change, and competition between pfts
+                                          !< modified by land-use change, and competition between pfts
     real, intent(in) :: litrmass(:,:,:)   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(in) :: soilcmas(:,:,:)   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
     real, intent(in) :: delzw(:,:)         !< thicknesses of the permeable soil layers (m)
@@ -121,7 +121,7 @@ contains
     ! First find the matric potential:
     do j = 1,ignd
       do i = il1,il2
-        if (isand(i,j) /= -3 .and. isand(i,j) /= -4) then ! mineral or peat soils
+        if (isand(i,j) /= -3 .and. isand(i,j) /= -4) then ! for mineral or peat soils
           if (ipeatland(i) == 0) then ! mineral soils
 
             ! We don't place a lower limit on psi as it is only used here and the
@@ -443,8 +443,7 @@ contains
           tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
 
         end if
-        ! print*,'tsoils',tsoilo(i),tsoila(i)
-        ! print*,'peatdep,ewtable',peatdep(i),ewtable(i)
+
         !> Calculate the temperature multiplier (ftsocres) for oxic and anoxic
         !! soil compartments
 
@@ -466,7 +465,7 @@ contains
           else if (ewtable(i) >= 0.0 .and. ewtable(i) < 0.30) then ! within the first 30 cm of surface
 
             ratescpo(i) = 0.009 * (1. - exp(-20. * ewtable(i))) + 0.015 * ewtable(i)
-            ratescpa(i) = 0.009 * exp(-20. * ewtable(i)) - 0.183 * exp(-18. * peatdep(i)) - 0.015 * ewtable(i) + 0.0044
+            ratescpa(i) = abs(0.009 * exp(-20. * ewtable(i)) - 0.183 * exp(-18. * peatdep(i)) - 0.015 * ewtable(i) + 0.0044) ! FLAG was missing the abs. JM Oct 2020.
 
           else if (ewtable(i) >= 0.30) then ! deeper in the soil column
 
@@ -508,7 +507,7 @@ contains
 
         Cso(i) = peatStorage(ewtable(i))
         Csa(i) = peatStorage(peatdep(i)) - Cso(i)
-        ! print*,'peat storage',Cso(i),Csa(i)
+        
         !> Find the soil respiration rate in Cso and Csa umol/m2/s.
         !! Moisture multiplier (0.025) indicates rate reduction in decomposition due
         !! to anoxia (Frolking et al. 2001), only applied to anoxic layer
@@ -829,11 +828,11 @@ contains
   !! @}
   ! ------------------------------------------------------------------------------
   !> \namespace heterotrophicrespirationmod
-  !! Heterotrophic Respiration Module (Vegetated and Bare Ground)
-  !!
   !! Central module for all heterotrophic respiration-related operations
   !!
-  !! Heterotrophic respiration, \f$R_\mathrm{h}\f$ (\f$mol\, CO_2\, m^{-2}\, s^{-1}\f$), in CTEM is
+  !! # Heterotrophic Respiration (Vegetated Ground)
+  !!
+  !! Heterotrophic respiration, \f$R_\mathrm{h}\f$ (\f$mol\, CO_2\, m^{-2}\, s^{-1}\f$), in CLASSIC is
   !! based on respiration from the litter (which includes contributions from the stem, leaf
   !! and root components), \f$R_{h, D}\f$, and soil carbon, \f$R_{h, H}\f$, pools,
   !!
@@ -841,7 +840,7 @@ contains
   !!
   !! Heterotrophic respiration is regulated by soil temperature and moisture and is
   !! calculated on a daily time step. The original heterotrophic respiration scheme is
-  !! described in Arora (2003) \cite Arora2003-3b7 while the modified parametrization used in CTEM v. 2.0
+  !! described in Arora (2003) \cite Arora2003-3b7 while the modified parametrization used in CLASSIC
   !! is detailed in Melton and Arora (2014) \cite Melton2014-xy.
   !! Respiration from the litter and soil carbon pools takes the following basic form
   !!
@@ -850,7 +849,7 @@ contains
   !!
   !! The soil carbon and litter respiration depends on the amount of carbon in these components
   !! (\f$C_\mathrm{H}\f$ and \f$C_\mathrm{D}\f$; \f$kg\, C\, m^{-2}\f$) and on a PFT-dependent
-  !! respiration rate specified at \f$15\, {C}\f$ (\f$\varsigma_\mathrm{H}\f$ and
+  !! respiration rate specified at \f$15\, ^{\circ}{C}\f$ (\f$\varsigma_\mathrm{H}\f$ and
   !! \f$\varsigma_\mathrm{D}\f$; \f$kg\, C\, (kg\, C)^{-1}\, yr^{-1}\f$; see also
   !! classicParams.f90). The constant \f$2.64 \times 10^{-6}\f$ converts units from
   !! \f$kg\, C\, m^{-2}\, yr^{-1}\f$ to \f$mol\, CO_2\, m^{-2}\, s^{-1}\f$.
@@ -859,7 +858,7 @@ contains
   !! potential (\f$f(\Psi)\f$), described later. The temperature dependency of
   !! microbial soil respiration rates has been estimated by several different
   !! formulations, ranging from simple \f$Q_{10}\f$ (exponential) to Arrhenius-type
-  !! formulations (see review by Lloyd and Taylor (1994) \cite Lloyd1994-ct). In CTEM, soil temperature
+  !! formulations (see review by Lloyd and Taylor (1994) \cite Lloyd1994-ct). In CLASSIC, soil temperature
   !! influences heterotrophic respiration through a temperature-dependent
   !! \f$Q_{10}\f$ function (\f$f_{15}(Q_{10})\f$). The value of \f$Q_{10}\f$
   !! itself is assumed to be a function of temperature following a hyperbolic
@@ -876,12 +875,12 @@ contains
   !! an indefinitely increasing respiration rate with increasing temperature, the
   !! formulation of Kirschbaum (1995) \cite Kirschbaum1995-db gives a continuously increasing
   !! \f$Q_{10}\f$ under decreasing temperature, which leads to unreasonably high
-  !! soil and litter carbon pools at high latitudes in CTEM. The CTEM
+  !! soil and litter carbon pools at high latitudes. The CLASSIC
   !! parametrization avoids these issues with a \f$Q_{10}\f$ value of about 2.0
-  !! for temperatures less than \f$20\, C\f$, while a decreasing value of
-  !! \f$Q_{10}\f$ at temperatures above \f$20\, C\f$ ensures that the
+  !! for temperatures less than \f$20\, ^{\circ}C\f$, while a decreasing value of
+  !! \f$Q_{10}\f$ at temperatures above \f$20\, ^{\circ}C\f$ ensures that the
   !! respiration rate does not increase indefinitely. As the soil temperature decreases below
-  !! \f$ T_{crit} \f$ (typically \f$1\, C\f$) a step function is applied to the \f$f_{15}(Q_{10})\f$
+  !! \f$ T_{crit} \f$ (typically \f$1\, ^{\circ}C\f$, see classicParams.f90) a step function is applied to the \f$f_{15}(Q_{10})\f$
   !! function to reflect lost mobility of the microbial populations due to less liquid water as:
   !! \f[ f_{15}(Q_{10, (T_i < T_{crit})}) = f_{15}(Q_{10}) * 0.1 \f]
   !!
@@ -913,37 +912,38 @@ contains
   !! for \f$0.06 \geq \vert\Psi_i\vert \geq 0.04\f$
   !! \f[ f(\Psi_i)_{D, H} = 1; \hspace{10pt}[Eqn 6]\f]
   !!
-  !! for \f$100.0 \geq \vert\Psi_i\vert > 0.06\f$
+  !! for \f$100.0 \gt \vert\Psi_i\vert > 0.06\f$
   !! \f[ f(\Psi_i)_{D, H} = 1 - 0.8\frac{\log\vert\Psi_i\vert-\log(0.06)}{\log(100)-\log(0.06)}; \hspace{10pt}[Eqn 7]\f]
   !!
-  !! for \f$\vert\Psi_i\vert > 100.0\f$
+  !! for \f$\vert\Psi_i\vert >= 100.0\f$
   !! \f[ f(\Psi_i)_{D, H}=0.2. \hspace{10pt}[Eqn 8]\f]
   !!
   !! Respiration also is reduced at depth in soil (\f$f(z)\f$) following Lawrence et al. (2015)
   !! \cite Lawrence2015-tj. This term is meant to represent unresolved depth dependent soil
   !! processes (such as oxygen availability, microbial community changes, etc.). The reduction
   !! in respiration with depth per soil layer is dependent upon the layer depth and
-  !! a term, \f$z_t\f$, which is given a value of 10.0 (see ctem_params.f90) as,
+  !! a term, \f$z_t\f$, which is given a value of 10.0 (see classicParams.f90) as,
   !!
   !! \f[ f(z_i) =\exp (-z_i / z_t) \hspace{10pt}[Eqn 9]\f]
   !!
   !!   \image html "decr_resp_wit_depth_sm.png" "Decrease in respiration with depth"
   !!
-  !! Heterotrophic respiration for bare ground is treated separately in CTEM. The carbon
-  !! contributions to the bare ground litter and soil carbon pools come via processes
+  !! # Heterotrophic respiration for bare ground  
+  !!
+  !! The carbon contributions to the bare ground litter and soil carbon pools come via processes
   !! such as creation of bare ground due to fire, competition between PFTs and land use
   !! change. The heterotrophic respiration is sensitive to temperature and moisture in
   !! the same manner as vegetated areas using Eqs. (2)--(8). The
   !! base respiration rates of \f$\varsigma_{D, bare}\f$ and \f$\varsigma_{H, bare}\f$ are
-  !! set to \f$0.5605\f$ and \f$0.02258\, kg\, C\, (kg\, C)^{-1}\, yr^{-1}\f$, respectively.
+  !! set to 0.5605 and 0.02258 kg C (kg C)\f$^{-1}\f$ yr\f$^{-1}\f$, respectively.
   !!
   !! The amount of humidified litter, which is transferred from the litter to the soil
   !! carbon pool (\f$C_{\mathrm{D} \rightarrow \mathrm{H}}\f$) is modelled as a fraction
   !! of litter respiration (\f$R_{h, D}\f$) as
   !!
-  !! \f[ \label{cdtoh} C_{\mathrm{D} \rightarrow \mathrm{H}} = \chi\, R_{h, D} \hspace{10pt}[Eqn 10] \f]
+  !! \f[  C_{\mathrm{D} \rightarrow \mathrm{H}} = \chi\, R_{h, D} \hspace{10pt}[Eqn 10] \f]
   !!
-  !! where \f$\chi\f$ (see also ctem_params.f90) is the PFT-dependent humification factor
+  !! where \f$\chi\f$ (see also classicParams.f90) is the PFT-dependent humification factor
   !! and varies between 0.4 and 0.5. For crops, \f$\chi\f$ is set to 0.1 to account for
   !! reduced transfer of humidified litter to the soil carbon pool which leads to loss in
   !! soil carbon when natural vegetation is converted to croplands. Over the bare ground
@@ -953,83 +953,106 @@ contains
   !! calculated as
   !! \f[ NEP = G_{canopy} - R_\mathrm{m} - R_\mathrm{g} - R_\mathrm{h}. \hspace{10pt}[Eqn 11] \f]
   !!
-  !! Peatland soil heterotrophic respiration
+  !! # Peatland soil heterotrophic respiration
   !!
   !!   \image html "soilCDiagram.png" "Relation between mineral soil and peatland soil detrital pools"
   !!
   !! Over the non-peatland fraction, HR is calculated
-  !! as the sum of the respiration from litter and soil carbon pools as in the
-  !! original version of CTEM (Arora, 2003). The soil C pool over the
-  !! non-peatland areas is assumed to be exponentially distributed with depth
-  !! (Arora, 2003). In peatlands a large amount of humic soil is generally
+  !! as the sum of the respiration from litter and soil carbon pools as described above. 
+  !! In peatlands a large amount of humic soil is generally
   !! located in the permanently saturated zone and the bulk density increases
-  !! with soil depth (Loisel and Garneau, 2010). Thus, the assumption of
+  !! with soil depth (Loisel and Garneau, 2010) \cite Loisel2010-dj. Thus, the assumption of
   !! exponentially decreasing distribution of C content with increasing soil
-  !! depth is not valid in peatlands. We used a quadratic equation to calculate
+  !! depth is not valid in peatlands (as was done in prior versions of CTEM). We used a quadratic equation to calculate
   !! the distribution of soil C content over depth based on an empirically
-  !! determined bulk density profile (Frolking et al., 2001).
+  !! determined bulk density profile (Frolking et al., 2001) \cite Frolking2001d42.
   !!
   !! HR over the peatland fraction of a grid cell is modelled using a two-pool
   !! approach with a flexible boundary between the pools that depends on the
   !! depth of the water table:
   !!
+  !! \f$ R_{o}=C_{SOM, o}k_{o}f_{T, {o}} \hspace{10pt}[Eqn 12] \f$ 
   !!
-  !! \f$ R_{o}=C_{SOM, o}k_{o}f_{T, {o}} \f$
+  !! \f$ R_{a}=C_{SOM, a}k_{a}f_{T, {a}}f_{anoxic}  \hspace{10pt}[Eqn 13] \f$  
   !!
-  !! \f$ R_{a}=C_{SOM, a}k_{a}f_{T, {a}}f_{anoxic} \f$
+  !! where \f$o\f$ and \f$a\f$ denote the oxic and anoxic portions of the soil C pool respectively. The respiration rate \f$R\f$ (unit:
+  !! \f$\mu\f$ mol C m\f$^{-2}\f$/s) is obtained from the respiration rate
+  !! coefficient \f$k\f$ (\f$\mu\f$ mol C / kg C / s), 
   !!
-  !! where o and a denote the oxic and anoxic portions of the soil C pool respectively. The respiration rate \f$R\f$ (unit:
-  !! \f$\mu mol C m^{-2}\f$/s) is obtained from the respiration rate
-  !! coefficient \f$k\f$ (\f$\mu\f$ mol C / kg C / s), the temperature
-  !! functions \f$f_T\f$, the soil C mass \f$C_{SOM}\f$ (kg), and a scaling factor
-  !! \f$f_{anoxic}\f$ after Frolking et al.~(2010, 2001), which represents the
-  !! inhibition of microbial respiration under anoxic conditions. The value of
-  !! this parameter is uncertain, varying in those two papers between 0.001, 0.025
-  !! and 0.1. Based on calibration runs using two of the data sets described below
-  !! (MB-Bog and AB-Fen), we adopted a value of 0.025. \f$Q_{10}\f$ is calculated using
-  !! a hyperbolic tan function of the soil temperatures (\f$T_s)\f$ of the oxic
-  !! and anoxic zones (Melton and Arora, 2016), which are in turn functions of
-  !! water table depth. The \f$Q_{10}\f$ values of the anoxic and the oxic
-  !! zones of the soil are indicated as \f$Q_{10, a}\f$ and \f$Q_{10, o}\f$.
-  !! The values of \f$k\f$, \f$f_T\f$, and \f$C_{SOM}\f$ are updated along with the
-  !! water table depth (\f$z_{wt}\f$, unit: m, positive downward) and the peat
-  !! depth (\f$z_p\f$, unit: m) at each CTEM time step. The equations for \f$k\f$
-  !! and \f$C_{SOM}\f$ are derived from Fig. 2 in Frolking et al. (2001), and
-  !! parameterized differently for fens and bogs :
+  !! \f$ k_{o}= 0 \f$ for \f$ z_{wt}<0  \hspace{10pt}[Eqn 14]\f$
   !!
-  !!  \f$ f_{T, o} =Q_{10, o}^{\left(\int\limits_{0}^{z_{wt}} T_{j} -15\right)/10} \f$
+  !!  \f$ k_{o}= k_{1}\left( 1-e^{k_{2}z_{wt}} \right)+k_{3}z_{wt} \f$ for \f$0.3 > z_t \ge 0  \hspace{10pt}[Eqn 15]\f$
   !!
-  !!  \f$ f_{T, {a}} =Q_{10, {a}}^{\left(\int\limits_{z_{wt}}^{z_\mathrm{p}} T_{j} -15\right)/10} \f$
+  !!  \f$ k_{o}= k_{4}e^{k_{5}z_{wt}}+k_{6}z_{wt}+k_{7} \f$ for \f$ z_{wt}\ge 0.3 \hspace{10pt}[Eqn 16]\f$
   !!
-  !! \f$ Q_{10}=1.44+0.56 {tanh}[0.075\left( 46.0-T_{s} \right)] \f$
+  !! \f$ k_{a}= k_{4}e^{k_{5}z_{p}}+{10k}_{6}z_{p}+k_{7} \f$ for \f$ z_{wt}<0 \hspace{10pt}[Eqn 17]\f$
   !!
-  !! \f$ T_{s, o}=\int\limits_{0}^{z_{wt}} T_{j} \, /(z_{wt}) \f$
+  !! \f$ k_{a} = \f$ | \f$ k_1 e^{ k_2 z_{wt} } - k_4 e^{k_5 z_p} -k_3 z_{wt}+k_8 | \f$ for \f$0.3>z_{wt} \ge 0 \hspace{10pt}[Eqn 18]\f$
   !!
-  !! \f$ T_{s, a}=\int\limits_{z_{wt}}^{z_{p}} T_{j} /(z_{p}-z_{wt}) \f$
+  !! \f$ k_{a}=  k_{4}{(e}^{k_{5}z_{P-}}e^{k_{5}z_{wt}})+k_{6}\left( z_p-z_{wt} \right)\f$ for \f$ z_{wt}\ge 0.3 \hspace{10pt}[Eqn 19]\f$
   !!
-  !! \f$ k_{o}= 0 \f$ for \f$ z_{wt}<0 \f$
+  !! where the values of \f$k_{1}\f$ to \f$k_{8}\f$ differ between fens and bogs. The variation of \f$k_{o}\f$ and \f$k_{a}\f$ with water table depth for
+  !! bogs and fens is shown below (Fig. 2 of (Wu et al. 2016) \cite Wu2016-zt).
   !!
-  !!  \f$ k_{o}= k_{1}\left( 1-e^{k_{2}z_{wt}} \right)+k_{3}z_{wt} \f$ for \f$0.3 > z_t \ge 0\f$
+  !!   \image html "peatlandDecompDepth_Wu2016Fig2.png" "Variation of peatland respiration rate coefficients with water table depth."
   !!
-  !!  \f$ k_{4}e^{k_{5}z_{wt}}+k_{6}z_{wt}+k_{7} \f$ for \f$ z_{wt}\ge 0.3 \f$
-  !!
-  !! \f$ k_{a}= k_{4}e^{k_{5}z_{p}}+{10k}_{6}z_{p}+k_{7} \f$ for \f$ z_{wt}<0 \f$
-  !!
-  !! \f$ k_{a} = \f$ | \f$ k_1 e^{ k_2 z_{wt} } - k_4 e^{k_5 z_p} -k_3 z_{wt}+k_8 \f$ for \f$0.3>z_{wt} \ge 0 \f$
-  !!
-  !! \f$ k_{a}=  k_{4}{(e}^{k_{5}z_{P-}}e^{k_{5}z_{wt}})+k_{6}\left( z_p-z_{wt} \right)\f$ for \f$ z_{wt}\ge 0.3 \f$
-  !!
-  !! \f$ C_{SOM, o}= 0.487\ast (k_{9}z_{wt}^{2}+k_{10}z_{wt}) \f$
-  !!
-  !!  \f$ C_{SOM, a}= C_{SOM}-C_{SOM, o} \f$
-  !!
-  !! where 0.487 is a parameter that converts from soil mass to soil C content.
-  !! The variation of \f$k_{o}\f$ and \f$k_{a}\f$ with water table depth for
-  !! bogs and fens is shown in Fig. 2 of (Wu et al. 2016) \cite Wu2016-zt. It will be noted that there is a sharp
+  !! It will be noted that there is a sharp
   !! transition in decomposition rate at a depth of 0.3 m, reflecting the work of
-  !! Frolking et al. (2001). As noted above, this value is widely accepted
+  !! Frolking et al. (2001) \cite Frolking2001d42. As noted above, this value is widely accepted
   !! as a representative estimate of the depth dividing the acrotelm and catotelm.
   !! In reality, of course, this depth will vary among peatlands.
+  !!
+  !! The water table depth \f$z_{wt}\f$ is deduced by searching for a soil layer
+  !! below, which the soil is saturated and above which the soil moisture is at or
+  !! below the retention capacity with respect to gravitational drainage. Within
+  !! this soil layer \f$j\f$, \f$z_{wt}\f$ is calculated in the generalutils.f90 function findWaterTable as
+  !!
+  !! \f$ z_{wt}=z_{{b}, j}-\Delta z\left[
+  !! \frac{\theta_{{l}, j}+\theta_{i, j}-\theta
+  !! _{{ret}, j}}{\theta_{{p}, j}-\theta_{{ret}, j}} \right] \hspace{10pt}[Eqn 20]\f$
+  !!
+  !! where \f$\Delta z \f$ is the thickness of soil layer (unit: m),
+  !! \f$\theta_l \f$ and \f$\theta_i\f$ are the liquid and frozen water contents
+  !! (unit, m\f$^3\f$ / m\f$^3\f$), \f$\theta_{ret}\f$ and \f$\theta_p\f$ are the
+  !! water retention capacity and the porosity, and \f$z_b\f$ (unit: m) is the
+  !! bottom depth of the soil layer.
+  !!
+  !! Also affecting the respiration rate (Eqns 12 and 13) is the temperature functions \f$f_T\f$, 
+  !!
+  !!  \f$ f_{T, o} =Q_{10, o}^{\left(\int\limits_{0}^{z_{wt}} T_{j} -15\right)/10}  \hspace{10pt}[Eqn 21]\f$
+  !!
+  !!  \f$ f_{T, {a}} =Q_{10, {a}}^{\left(\int\limits_{z_{wt}}^{z_\mathrm{p}} T_{j} -15\right)/10}  \hspace{10pt}[Eqn 22]\f$
+  !!
+  !! \f$Q_{10}\f$ is calculated using
+  !! a hyperbolic tan function of the soil temperatures (\f$T_s)\f$ of the oxic
+  !! and anoxic zones similar to the mineral soil calculation (Melton and Arora, 2016) \cite Melton2016-zx, which are in turn functions of
+  !! water table depth. The \f$Q_{10}\f$ values of the anoxic and the oxic
+  !! zones of the soil are indicated as \f$Q_{10, a}\f$ and \f$Q_{10, o}\f$. The anoxic and oxic soil temperatures are found via
+  !!
+  !! \f$ T_{s, o}=\int\limits_{0}^{z_{wt}} T_{j} \, /(z_{wt})  \hspace{10pt}[Eqn 23]\f$
+  !!
+  !! \f$ T_{s, a}=\int\limits_{z_{wt}}^{z_{p}} T_{j} /(z_{p}-z_{wt})  \hspace{10pt}[Eqn 24]\f$
+  !!
+  !! The final terms of the respiration rate (Eqns 12 and 13) are the soil C mass \f$C_{SOM}\f$ (kg),
+  !! which is calculated in the peatStorage function of peatlandsMod.f90 as,
+  !!
+  !! \f$ C_{SOM, o}= 0.487\ast (k_{9}z_{wt}^{2}+k_{10}z_{wt})  \hspace{10pt}[Eqn 25]\f$
+  !!
+  !! where 0.487 is a parameter that converts from soil mass to soil C content.
+  !!
+  !!  \f$ C_{SOM, a}= C_{SOM}-C_{SOM, o} \hspace{10pt}[Eqn 26]\f$
+  !!
+  !! and a scaling factor
+  !! \f$f_{anoxic}\f$ after Frolking et al.~(2010, 2001) \cite Frolking2001d42 \cite Frolking2010-jq, which represents the
+  !! inhibition of microbial respiration under anoxic conditions. The value of
+  !! this parameter is uncertain, varying in those two papers between 0.001, 0.025
+  !! and 0.1. Based on calibration runs using two of the data sets described in Wu et al. (2016) \cite Wu2016-zt
+  !! (MB-Bog and AB-Fen), we adopted a value of 0.025. 
+  !! The values of \f$k\f$, \f$f_T\f$, and \f$C_{SOM}\f$ are updated along with the
+  !! water table depth (\f$z_{wt}\f$, unit: m, positive downward) and the peat
+  !! depth (\f$z_p\f$, unit: m) at each biogeochemistry time step. The equations for \f$k\f$
+  !! and \f$C_{SOM}\f$ are derived from Fig. 2 in Frolking et al. (2001) \cite Frolking2001d42, and
+  !! parameterized differently for fens and bogs.
   !!
   !! As only organic soil is considered in peatlands, the peat soil C is updated
   !! from the humification (C\f$_{hum}\f$, kg C/ m\f$^2\f$ / day) and soil
@@ -1037,7 +1060,7 @@ contains
   !! anoxic (\f$R_a\f$ in kg C/ m\f$^2\f$ / day) components during the
   !! time step:
   !!
-  !! \f$ \frac{{dC}_{SOM}}{dt} = C_{hum}-R_{o}-R_{a} \f$
+  !! \f$ \frac{{dC}_{SOM}}{dt} = C_{hum}-R_{o}-R_{a}\hspace{10pt}[Eqn 27] \f$
   !!
   !! \f$C_{hum}\f$ is calculated as a PFT-dependent fraction of the decomposition
   !! rate. At the end of each time step, the peat depth (i.e. the depth
@@ -1046,23 +1069,7 @@ contains
   !!
   !! \f$ z_{p}=
   !! \frac{{-k}_{10}+\sqrt{k_{10}+\frac{4k_{9}{C}_{SOM}}{0.487}}.
-  !! }{2k_{9}} \f$
+  !! }{2k_{9}} \hspace{10pt}[Eqn 28]\f$
   !!
-  !! The water table depth \f$z_{wt}\f$ is deduced by searching for a soil layer
-  !! below, which the soil is saturated and above which the soil moisture is at or
-  !! below the retention capacity with respect to gravitational drainage. Within
-  !! this soil layer \f$j\f$, \f$z_{wt}\f$ is calculated as
-  !!
-  !! \f$ z_{wt}=z_{{b}, j}-\Delta z\left[
-  !! \frac{\theta_{{l}, j}+\theta_{i, j}-\theta
-  !! _{{ret}, j}}{\theta_{{p}, j}-\theta_{{ret}, j}} \right] \f$
-  !!
-  !! where \f$\Delta z \f$ is the thickness of soil layer (unit: m),
-  !! \f$\theta_l \f$ and \f$\theta_i\f$ are the liquid and frozen water contents
-  !! (unit, m\f$^3\f$ / m\f$^3\f$), \f$\theta_{ret}\f$ and \f$\theta_p\f$ are the
-  !! water retention capacity and the porosity, and \f$z_b\f$ (unit: m) is the
-  !! bottom depth of the soil layer.
-  !!
-  !!
-
+  !! in the peatDepth function of peatlandsMod.f90
 end module heterotrophicRespirationMod

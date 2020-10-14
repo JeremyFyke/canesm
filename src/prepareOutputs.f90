@@ -55,363 +55,365 @@ contains
     integer :: i, j, m
 
     ! pointers
-    logical, pointer :: ctem_on              !< True if this run includes the biogeochemistry parameterizations (CTEM)
-    logical, pointer :: Ncycle_on            !< True if this run includes Nitrogen Cycle processes
-    logical, pointer :: dopertileoutput      !< Switch for making extra output files that are at the per tile level
-    logical, pointer :: doperpftoutput       !< Switch for making extra output files that are at the per pft level
-    real, pointer, dimension(:,:) :: TSFSGAT !< Ground surface temperature over subarea [K]
-    real, pointer, dimension(:) :: FG        !< Subarea fractional coverage of modelled area - bare ground [ ]
-    real, pointer, dimension(:) :: FC        !< Subarea fractional coverage of modelled area - ground under canopy [ ]
-    real, pointer, dimension(:) :: FCS       !< Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
-    real, pointer, dimension(:) :: FGS       !< Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
+    !logical, pointer :: ctem_on              !< True if this run includes the biogeochemistry parameterizations (CTEM)
+    !logical, pointer :: Ncycle_on            !< True if this run includes Nitrogen Cycle processes
+    !logical, pointer :: dopertileoutput      !< Switch for making extra output files that are at the per tile level
+    !logical, pointer :: doperpftoutput       !< Switch for making extra output files that are at the per pft level
+    !real, pointer, dimension(:,:) :: TSFSGAT !< Ground surface temperature over subarea [K]
+    !real, pointer, dimension(:) :: FG        !< Subarea fractional coverage of modelled area - bare ground [ ]
+    !real, pointer, dimension(:) :: FC        !< Subarea fractional coverage of modelled area - ground under canopy [ ]
+    !real, pointer, dimension(:) :: FCS       !< Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
+    !real, pointer, dimension(:) :: FGS       !< Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
 
-    real, pointer, dimension(:,:,:) :: ailcgrow     !< Green LAI for CTEM's pfts
-    real, pointer, dimension(:,:,:) :: anvegrow     !< Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: rmlvegrow    !< Leaf maintenance respiration rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: ancsvegrow   !< Net photosynthetic rate for CTEM's pfts for canopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: ancgvegrow   !< Net photosynthetic rate for CTEM's pfts for canopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: rmlcsvegrow  !< Leaf respiration rate for CTEM' pfts forcanopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: rmlcgvegrow  !< Leaf respiration rate for CTEM' pfts forcanopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: ailcgrow     !< Green LAI for CTEM's pfts
+    !real, pointer, dimension(:,:,:) :: anvegrow     !< Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: rmlvegrow    !< Leaf maintenance respiration rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: ancsvegrow   !< Net photosynthetic rate for CTEM's pfts for canopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: ancgvegrow   !< Net photosynthetic rate for CTEM's pfts for canopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: rmlcsvegrow  !< Leaf respiration rate for CTEM' pfts forcanopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: rmlcgvegrow  !< Leaf respiration rate for CTEM' pfts forcanopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
 
-    real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
-    real, pointer, dimension(:,:) :: CDHROT  !< Surface drag coefficient for heat [ ]
-    real, pointer, dimension(:,:) :: CDMROT  !< Surface drag coefficient for momentum [ ]
-    real, pointer, dimension(:,:) :: HFSROT  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: TFXROT  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QEVPROT !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: QFSROT  !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QFXROT  !< Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: PETROT  !< Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: GAROT   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: EFROT   !< Evaporation efficiency at ground surface [ ]
-    real, pointer, dimension(:,:) :: GTROT   !< Diagnosed effective surface black-body temperature [K]
-    real, pointer, dimension(:,:) :: QGROT   !< Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ALIRROT !< Diagnosed total near-infrared albedo of land surface [ ]
-    real, pointer, dimension(:,:) :: ALVSROT !< Diagnosed total visible albedo of land surface [ ]
-    real, pointer, dimension(:,:) :: SFCQROT !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
-    real, pointer, dimension(:,:) :: SFCTROT !< Diagnosed screen-level air temperature [K]
-    real, pointer, dimension(:,:) :: SFCUROT !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: SFCVROT !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: SFRHROT !<
-    real, pointer, dimension(:,:) :: FSNOROT !< Diagnosed fractional snow coverage [ ]
-    real, pointer, dimension(:,:) :: FLGGROT !< Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FLGSROT !< Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FLGVROT !< Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FSGGROT !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FSGSROT !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FSGVROT !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HEVCROT !< Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HEVGROT !< Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HEVSROT !< Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HFSGROT !< Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HFSCROT !< Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HFSSROT !< Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HMFCROT !< Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HMFNROT !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HTCCROT !< Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HTCSROT !< Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: PCFCROT !< Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: PCLCROT !< Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: PCPGROT !< Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: PCPNROT !< Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QFCFROT !< Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QFCLROT !< Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QFGROT  !< Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: QFNROT  !< Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFROT  !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFBROT !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFCROT !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFNROT !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFOROT !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFSROT !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROVGROT !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: WTRCROT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: WTRGROT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: WTRSROT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: DRROT   !< Surface drag coefficient under neutral stability [ ]
-    real, pointer, dimension(:,:) :: ILMOROT !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
-    real, pointer, dimension(:,:) :: UEROT   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: HBLROT  !< Height of the atmospheric boundary layer [m]
-    real, pointer, dimension(:,:,:) :: HMFGROT !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:,:) :: GFLXROT !< Heat conduction between soil layers \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:,:) :: HTCROT  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:,:) :: QFCROT  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
-    real, pointer, dimension(:,:,:) :: THICROT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:,:) :: THLQROT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:) :: RHOSROT   !< Density of snow \f$[kg m^{-3}]\f$
-    real, pointer, dimension(:,:) :: SCANROT !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: RCANROT !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: SNOROT  !< Mass of snow pack \f$[kg m^{-2}]\f$
-    real, pointer, dimension(:,:) :: WSNOROT !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: TCANROT !< Vegetation canopy temperature [K]
-    real, pointer, dimension(:,:) :: TSNOROT !< Snowpack temperature [K]
-    real, pointer, dimension(:,:) :: TPNDROT !< Temperature of ponded water [K]
-    real, pointer, dimension(:,:) :: ZPNDROT !< Depth of ponded water [m]
-    real, pointer, dimension(:,:,:) :: dlzwrot !< Permeable thickness of soil layer [m]
+    !real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
+    !real, pointer, dimension(:,:) :: CDHROT  !< Surface drag coefficient for heat [ ]
+    !real, pointer, dimension(:,:) :: CDMROT  !< Surface drag coefficient for momentum [ ]
+    !real, pointer, dimension(:,:) :: HFSROT  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: TFXROT  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QEVPROT !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: QFSROT  !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QFXROT  !< Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: PETROT  !< Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: GAROT   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: EFROT   !< Evaporation efficiency at ground surface [ ]
+    !real, pointer, dimension(:,:) :: GTROT   !< Diagnosed effective surface black-body temperature [K]
+    !real, pointer, dimension(:,:) :: QGROT   !< Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ALIRROT !< Diagnosed total near-infrared albedo of land surface [ ]
+    !real, pointer, dimension(:,:) :: ALVSROT !< Diagnosed total visible albedo of land surface [ ]
+    !real, pointer, dimension(:,:) :: SFCQROT !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: SFCTROT !< Diagnosed screen-level air temperature [K]
+    !real, pointer, dimension(:,:) :: SFCUROT !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: SFCVROT !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: SFRHROT !<
+    !real, pointer, dimension(:,:) :: FSNOROT !< Diagnosed fractional snow coverage [ ]
+    !real, pointer, dimension(:,:) :: FLGGROT !< Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FLGSROT !< Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FLGVROT !< Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FSGGROT !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FSGSROT !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FSGVROT !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HEVCROT !< Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HEVGROT !< Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HEVSROT !< Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HFSGROT !< Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HFSCROT !< Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HFSSROT !< Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HMFCROT !< Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HMFNROT !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HTCCROT !< Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HTCSROT !< Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: PCFCROT !< Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: PCLCROT !< Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: PCPGROT !< Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: PCPNROT !< Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QFCFROT !< Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QFCLROT !< Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QFGROT  !< Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: QFNROT  !< Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFROT  !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFBROT !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFCROT !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFNROT !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFOROT !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFSROT !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROVGROT !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: WTRCROT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: WTRGROT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: WTRSROT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: DRROT   !< Surface drag coefficient under neutral stability [ ]
+    !real, pointer, dimension(:,:) :: ILMOROT !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: UEROT   !< Friction velocity of air \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: HBLROT  !< Height of the atmospheric boundary layer [m]
+    !real, pointer, dimension(:,:,:) :: HMFGROT !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:,:) :: GFLXROT !< Heat conduction between soil layers \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:,:) :: HTCROT  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:,:) :: QFCROT  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
+    !real, pointer, dimension(:,:,:) :: THICROT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:,:) :: THLQROT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:) :: RHOSROT   !< Density of snow \f$[kg m^{-3}]\f$
+    !real, pointer, dimension(:,:) :: SCANROT !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: RCANROT !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: SNOROT  !< Mass of snow pack \f$[kg m^{-2}]\f$
+    !real, pointer, dimension(:,:) :: WSNOROT !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: TCANROT !< Vegetation canopy temperature [K]
+    !real, pointer, dimension(:,:) :: TSNOROT !< Snowpack temperature [K]
+    !real, pointer, dimension(:,:) :: TPNDROT !< Temperature of ponded water [K]
+    !real, pointer, dimension(:,:) :: ZPNDROT !< Depth of ponded water [m]
+    !real, pointer, dimension(:,:,:) :: dlzwrot !< Permeable thickness of soil layer [m]
 
-    real, dimension(:), pointer :: PREROW    !< Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
-    real, dimension(:), pointer :: UVROW     !< Wind speed at reference height \f$[m s^{-1} ]\f$
-    real, dimension(:), pointer :: TAROW     !< Air temperature at reference height [K]
-    real, pointer, dimension(:) :: QAROW     !< Specific humidity at reference height \f$[kg kg^{-1}]\f$
-    real, pointer, dimension(:) :: PRESROW   !< Surface air pressure [Pa]
+    !real, dimension(:), pointer :: PREROW    !< Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
+    !real, dimension(:), pointer :: UVROW     !< Wind speed at reference height \f$[m s^{-1} ]\f$
+    !real, dimension(:), pointer :: TAROW     !< Air temperature at reference height [K]
+    !real, pointer, dimension(:) :: QAROW     !< Specific humidity at reference height \f$[kg kg^{-1}]\f$
+    !real, pointer, dimension(:) :: PRESROW   !< Surface air pressure [Pa]
 
     ! FLAG some of the row variables here can probably be moved to local vars. JM Nov 2017.
-    real, pointer, dimension(:) :: CDHROW  !< Surface drag coefficient for heat [ ]
-    real, pointer, dimension(:) :: CDMROW  !< Surface drag coefficient for momentum [ ]
-    real, pointer, dimension(:) :: HFSROW  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: TFXROW  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
-    real, pointer, dimension(:) :: QEVPROW !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: QFSROW  !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: QFXROW  !< Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: PETROW  !< Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: GAROW   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: EFROW   !< Evaporation efficiency at ground surface [ ]
-    real, pointer, dimension(:) :: GTROW   !< Diagnosed effective surface black-body temperature [K]
-    real, pointer, dimension(:) :: QGROW   !< Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$
-    real, pointer, dimension(:) :: ALIRROW !< Diagnosed total near-infrared albedo of land surface [ ]
-    real, pointer, dimension(:) :: ALVSROW !< Diagnosed total visible albedo of land surface [ ]
-    real, pointer, dimension(:) :: SFCQROW !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
-    real, pointer, dimension(:) :: SFCTROW !< Diagnosed screen-level air temperature [K]
-    real, pointer, dimension(:) :: SFCUROW !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: SFCVROW !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: SFRHROW !< Diagnosed screen-level relative humidity [%]
-    real, pointer, dimension(:) :: FSNOROW !< Diagnosed fractional snow coverage [ ]
-    real, pointer, dimension(:) :: FLGGROW !< Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FLGSROW !< Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FLGVROW !< Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FSGGROW !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FSGSROW !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FSGVROW !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HEVCROW !< Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HEVGROW !< Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HEVSROW !< Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HFSGROW !< Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HFSCROW !< Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HFSSROW !< Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HMFCROW !< Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HMFNROW !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HTCCROW !< Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: HTCSROW !< Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: PCFCROW !< Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: PCLCROW !< Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: PCPGROW !< Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: PCPNROW !< Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: QFCFROW !< Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: QFCLROW !< Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: QFGROW  !< Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: QFNROW  !< Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFROW  !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFBROW !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFCROW !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFNROW !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFOROW !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROFSROW !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: ROVGROW !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: WTRCROW !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: WTRGROW !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: WTRSROW !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: DRROW   !< Surface drag coefficient under neutral stability [ ]
-    real, pointer, dimension(:) :: ILMOROW !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
-    real, pointer, dimension(:) :: UEROW   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    real, pointer, dimension(:) :: HBLROW  !< Height of the atmospheric boundary layer [m]
-    real, pointer, dimension(:,:) :: HMFGROW !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: GFLXROW !< Heat conduction between soil layers \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HTCROW  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: QFCROW  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: TBARROW !< Temperature of soil layers [K]
-    real, pointer, dimension(:,:) :: THALROW !< Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:) :: THICROW !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:) :: THLQROW !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:) :: FSSROW    !< Shortwave radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FDLROW    !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: RHOSROW   !< Density of snow \f$[kg m^{-3}]\f$
-    real, pointer, dimension(:) :: SNOROW    !< Mass of snow pack \f$[kg m^{-2}]\f$
-    real, pointer, dimension(:) :: TCANROW !< Vegetation canopy temperature [K]
-    real, pointer, dimension(:) :: SCANROW !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:) :: RCANROW !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:) :: TSNOROW !< Snowpack temperature [K]
-    real, pointer, dimension(:) :: TPNDROW !< Temperature of ponded water [K]
-    real, pointer, dimension(:) :: ZPNDROW !< Depth of ponded water [m]
-    real, pointer, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:) :: CDHROW  !< Surface drag coefficient for heat [ ]
+    !real, pointer, dimension(:) :: CDMROW  !< Surface drag coefficient for momentum [ ]
+    !real, pointer, dimension(:) :: HFSROW  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: TFXROW  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QEVPROW !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: QFSROW  !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QFXROW  !< Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PETROW  !< Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: GAROW   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: EFROW   !< Evaporation efficiency at ground surface [ ]
+    !real, pointer, dimension(:) :: GTROW   !< Diagnosed effective surface black-body temperature [K]
+    !real, pointer, dimension(:) :: QGROW   !< Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$
+    !real, pointer, dimension(:) :: ALIRROW !< Diagnosed total near-infrared albedo of land surface [ ]
+    !real, pointer, dimension(:) :: ALVSROW !< Diagnosed total visible albedo of land surface [ ]
+    !real, pointer, dimension(:) :: SFCQROW !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
+    !real, pointer, dimension(:) :: SFCTROW !< Diagnosed screen-level air temperature [K]
+    !real, pointer, dimension(:) :: SFCUROW !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: SFCVROW !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: SFRHROW !< Diagnosed screen-level relative humidity [%]
+    !real, pointer, dimension(:) :: FSNOROW !< Diagnosed fractional snow coverage [ ]
+    !real, pointer, dimension(:) :: FLGGROW !< Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FLGSROW !< Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FLGVROW !< Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FSGGROW !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FSGSROW !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FSGVROW !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HEVCROW !< Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HEVGROW !< Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HEVSROW !< Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HFSGROW !< Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HFSCROW !< Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HFSSROW !< Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HMFCROW !< Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HMFNROW !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HTCCROW !< Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: HTCSROW !< Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: PCFCROW !< Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PCLCROW !< Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PCPGROW !< Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PCPNROW !< Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QFCFROW !< Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QFCLROW !< Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QFGROW  !< Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: QFNROW  !< Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFROW  !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFBROW !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFCROW !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFNROW !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFOROW !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROFSROW !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: ROVGROW !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: WTRCROW !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: WTRGROW !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: WTRSROW !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: DRROW   !< Surface drag coefficient under neutral stability [ ]
+    !real, pointer, dimension(:) :: ILMOROW !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
+    !real, pointer, dimension(:) :: UEROW   !< Friction velocity of air \f$[m s^{-1} ]\f$
+    !real, pointer, dimension(:) :: HBLROW  !< Height of the atmospheric boundary layer [m]
+    !real, pointer, dimension(:,:) :: HMFGROW !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: GFLXROW !< Heat conduction between soil layers \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HTCROW  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: QFCROW  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: TBARROW !< Temperature of soil layers [K]
+    !real, pointer, dimension(:,:) :: THALROW !< Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:) :: THICROW !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:) :: THLQROW !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:) :: FSSROW    !< Shortwave radiation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FDLROW    !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: RHOSROW   !< Density of snow \f$[kg m^{-3}]\f$
+    !real, pointer, dimension(:) :: SNOROW    !< Mass of snow pack \f$[kg m^{-2}]\f$
+    !real, pointer, dimension(:) :: TCANROW !< Vegetation canopy temperature [K]
+    !real, pointer, dimension(:) :: SCANROW !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:) :: RCANROW !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:) :: TSNOROW !< Snowpack temperature [K]
+    !real, pointer, dimension(:) :: TPNDROW !< Temperature of ponded water [K]
+    !real, pointer, dimension(:) :: ZPNDROW !< Depth of ponded water [m]
+    !real, pointer, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
 
-    ctem_on           => c_switch%ctem_on
-    Ncycle_on         => c_switch%Ncycle_on
-    dopertileoutput   => c_switch%dopertileoutput
-    doperpftoutput    => c_switch%doperpftoutput
-    TSFSGAT => class_gat%TSFSGAT
-    FG => class_gat%FG
-    FC => class_gat%FC
-    FGS => class_gat%FGS
-    FCS => class_gat%FCS
-    ailcgrow => vrot%ailcg
-    anvegrow => vrot%anveg
-    rmlvegrow=> vrot%rmlveg
-    ancsvegrow  => vrot%ancsveg
-    ancgvegrow  => vrot%ancgveg
-    rmlcsvegrow => vrot%rmlcsveg
-    rmlcgvegrow => vrot%rmlcgveg
+    associate( &
+    ctem_on           => c_switch%ctem_on,              & !< logical: True if this run includes the biogeochemistry parameterizations (CTEM) 
+    Ncycle_on         => c_switch%Ncycle_on,            & !< logical: True if this run includes Nitrogen Cycle processes 
+    dopertileoutput   => c_switch%dopertileoutput,      & !< logical: Switch for making extra output files that are at the per tile level 
+    doperpftoutput    => c_switch%doperpftoutput,       & !< logical: Switch for making extra output files that are at the per pft level 
+    TSFSGAT => class_gat%TSFSGAT,                       & !< real, dimension(:,:) : Ground surface temperature over subarea [K] 
+    FG => class_gat%FG,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - bare ground [ ] 
+    FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ] 
+    FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ] 
+    FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ] 
+    ailcgrow => vrot%ailcg,                             & !< real, dimension(:,:,:) : Green LAI for CTEM's pfts 
+    anvegrow => vrot%anveg,                             & !< real, dimension(:,:,:) : Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$ 
+    rmlvegrow=> vrot%rmlveg,                            & !< real, dimension(:,:,:) : Leaf maintenance respiration rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$ 
+    ancsvegrow  => vrot%ancsveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    ancgvegrow  => vrot%ancgveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    rmlcsvegrow => vrot%rmlcsveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    rmlcgvegrow => vrot%rmlcgveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
 
-    FAREROT=> class_rot%FAREROT
-    CDHROT => class_rot%CDHROT
-    CDMROT => class_rot%CDMROT
-    HFSROT => class_rot%HFSROT
-    TFXROT => class_rot%TFXROT
-    QEVPROT => class_rot%QEVPROT
-    QFSROT => class_rot%QFSROT
-    QFXROT => class_rot%QFXROT
-    PETROT => class_rot%PETROT
-    GAROT => class_rot%GAROT
-    EFROT => class_rot%EFROT
-    GTROT => class_rot%GTROT
-    QGROT => class_rot%QGROT
-    ALIRROT => class_rot%ALIRROT
-    ALVSROT => class_rot%ALVSROT
-    SFCQROT => class_rot%SFCQROT
-    SFCTROT => class_rot%SFCTROT
-    SFCUROT => class_rot%SFCUROT
-    SFCVROT => class_rot%SFCVROT
-    SFRHROT => class_rot%SFRHROT
-    FSNOROT => class_rot%FSNOROT
-    FLGGROT => class_rot%FLGGROT
-    FLGSROT => class_rot%FLGSROT
-    FLGVROT => class_rot%FLGVROT
-    FSGGROT => class_rot%FSGGROT
-    FSGSROT => class_rot%FSGSROT
-    FSGVROT => class_rot%FSGVROT
-    HEVCROT => class_rot%HEVCROT
-    HEVGROT => class_rot%HEVGROT
-    HEVSROT => class_rot%HEVSROT
-    HFSCROT => class_rot%HFSCROT
-    HFSGROT => class_rot%HFSGROT
-    HFSSROT => class_rot%HFSSROT
-    HMFCROT => class_rot%HMFCROT
-    HMFNROT => class_rot%HMFNROT
-    HTCCROT => class_rot%HTCCROT
-    HTCSROT => class_rot%HTCSROT
-    PCFCROT => class_rot%PCFCROT
-    PCLCROT => class_rot%PCLCROT
-    PCPGROT => class_rot%PCPGROT
-    PCPNROT => class_rot%PCPNROT
-    QFCFROT => class_rot%QFCFROT
-    QFCLROT => class_rot%QFCLROT
-    QFGROT => class_rot%QFGROT
-    QFNROT => class_rot%QFNROT
-    ROFROT => class_rot%ROFROT
-    ROFBROT => class_rot%ROFBROT
-    ROFCROT => class_rot%ROFCROT
-    ROFNROT => class_rot%ROFNROT
-    ROFOROT => class_rot%ROFOROT
-    ROFSROT => class_rot%ROFSROT
-    ROVGROT => class_rot%ROVGROT
-    WTRCROT => class_rot%WTRCROT
-    WTRGROT => class_rot%WTRGROT
-    WTRSROT => class_rot%WTRSROT
-    DRROT => class_rot%DRROT
-    ILMOROT => class_rot%ILMOROT
-    UEROT => class_rot%UEROT
-    HBLROT => class_rot%HBLROT
-    HMFGROT => class_rot%HMFGROT
-    GFLXROT => class_rot%GFLXROT
-    HTCROT => class_rot%HTCROT
-    QFCROT => class_rot%QFCROT
-    TBARROT=> class_rot%TBARROT
-    THICROT=> class_rot%THICROT
-    THLQROT=> class_rot%THLQROT
-    RHOSROT => class_rot%RHOSROT
-    SCANROT => class_rot%SCANROT
-    RCANROT => class_rot%RCANROT
-    SNOROT => class_rot%SNOROT
-    WSNOROT => class_rot%WSNOROT
-    TCANROT=> class_rot%TCANROT
-    TSNOROT=> class_rot%TSNOROT
-    TPNDROT=> class_rot%TPNDROT
-    ZPNDROT=> class_rot%ZPNDROT
-    dlzwrot => class_rot%dlzwrot
-    PREROW  => class_rot%PREROW
-    UVROW => class_rot%UVROW
-    TAROW  => class_rot%TAROW
-    QAROW => class_rot%QAROW
-    PRESROW => class_rot%PRESROW
-    FSSROW => class_rot%FSSROW
-    FDLROW => class_rot%FDLROW
-    RHOSROW => class_rot%RHOSROW
-    SNOROW => class_rot%SNOROW
-    CDHROW => class_rot%CDHROW
-    CDMROW => class_rot%CDMROW
-    HFSROW => class_rot%HFSROW
-    TFXROW => class_rot%TFXROW
-    QEVPROW => class_rot%QEVPROW
-    QFSROW => class_rot%QFSROW
-    QFXROW => class_rot%QFXROW
-    PETROW => class_rot%PETROW
-    GAROW => class_rot%GAROW
-    EFROW => class_rot%EFROW
-    GTROW => class_rot%GTROW
-    QGROW => class_rot%QGROW
-    ALIRROW => class_rot%ALIRROW
-    ALVSROW => class_rot%ALVSROW
-    SFCQROW => class_rot%SFCQROW
-    SFCTROW => class_rot%SFCTROW
-    SFCUROW => class_rot%SFCUROW
-    SFCVROW => class_rot%SFCVROW
-    SFRHROW => class_rot%SFRHROW
-    FSNOROW => class_rot%FSNOROW
-    FLGGROW => class_rot%FLGGROW
-    FLGSROW => class_rot%FLGSROW
-    FLGVROW => class_rot%FLGVROW
-    FSGGROW => class_rot%FSGGROW
-    FSGSROW => class_rot%FSGSROW
-    FSGVROW => class_rot%FSGVROW
-    HEVCROW => class_rot%HEVCROW
-    HEVGROW => class_rot%HEVGROW
-    HEVSROW => class_rot%HEVSROW
-    HFSCROW => class_rot%HFSCROW
-    HFSGROW => class_rot%HFSGROW
-    HFSSROW => class_rot%HFSSROW
-    HMFCROW => class_rot%HMFCROW
-    HMFNROW => class_rot%HMFNROW
-    HTCCROW => class_rot%HTCCROW
-    HTCSROW => class_rot%HTCSROW
-    PCFCROW => class_rot%PCFCROW
-    PCLCROW => class_rot%PCLCROW
-    PCPGROW => class_rot%PCPGROW
-    PCPNROW => class_rot%PCPNROW
-    QFCFROW => class_rot%QFCFROW
-    QFCLROW => class_rot%QFCLROW
-    QFGROW => class_rot%QFGROW
-    QFNROW => class_rot%QFNROW
-    ROFROW => class_rot%ROFROW
-    ROFBROW => class_rot%ROFBROW
-    ROFCROW => class_rot%ROFCROW
-    ROFNROW => class_rot%ROFNROW
-    ROFOROW => class_rot%ROFOROW
-    ROFSROW => class_rot%ROFSROW
-    ROVGROW => class_rot%ROVGROW
-    WTRCROW => class_rot%WTRCROW
-    WTRGROW => class_rot%WTRGROW
-    WTRSROW => class_rot%WTRSROW
-    DRROW => class_rot%DRROW
-    ILMOROW => class_rot%ILMOROW
-    UEROW => class_rot%UEROW
-    HBLROW => class_rot%HBLROW
-    HMFGROW => class_rot%HMFGROW
-    GFLXROW => class_rot%GFLXROW
-    HTCROW => class_rot%HTCROW
-    QFCROW => class_rot%QFCROW
-    TBARROW => class_rot%TBARROW
-    THALROW => class_rot%THALROW
-    THLQROW => class_rot%THLQROW
-    THICROW => class_rot%THICROW
-    TCANROW => class_rot%TCANROW
-    SCANROW => class_rot%SCANROW
-    RCANROW => class_rot%RCANROW
-    TSNOROW => class_rot%TSNOROW
-    WSNOROW => class_rot%WSNOROW
-    TPNDROW => class_rot%TPNDROW
-    ZPNDROW => class_rot%ZPNDROW
-    fcancmxrow => vrot%fcancmx
+    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
+    CDHROT => class_rot%CDHROT,                         & !< real, dimension(:,:) : Surface drag coefficient for heat [ ] 
+    CDMROT => class_rot%CDMROT,                         & !< real, dimension(:,:) : Surface drag coefficient for momentum [ ] 
+    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    TFXROT => class_rot%TFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$ 
+    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFXROT => class_rot%QFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$ 
+    PETROT => class_rot%PETROT,                         & !< real, dimension(:,:) : Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$ 
+    GAROT => class_rot%GAROT,                           & !< real, dimension(:,:) : Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$ 
+    EFROT => class_rot%EFROT,                           & !< real, dimension(:,:) : Evaporation efficiency at ground surface [ ] 
+    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] 
+    QGROT => class_rot%QGROT,                           & !< real, dimension(:,:) : Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$ 
+    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] 
+    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
+    SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
+    SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : Diagnosed screen-level air temperature [K] 
+    SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
+    SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
+    SFRHROT => class_rot%SFRHROT,                       & !< real, dimension(:,:) : 
+    FSNOROT => class_rot%FSNOROT,                       & !< real, dimension(:,:) : Diagnosed fractional snow coverage [ ] 
+    FLGGROT => class_rot%FLGGROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FLGSROT => class_rot%FLGSROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FLGVROT => class_rot%FLGVROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVCROT => class_rot%HEVCROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVGROT => class_rot%HEVGROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HEVSROT => class_rot%HEVSROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HFSCROT => class_rot%HFSCROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HFSGROT => class_rot%HFSGROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HFSSROT => class_rot%HFSSROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HMFCROT => class_rot%HMFCROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$ 
+    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ 
+    HTCCROT => class_rot%HTCCROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    HTCSROT => class_rot%HTCSROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    PCFCROT => class_rot%PCFCROT,                       & !< real, dimension(:,:) : Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCLCROT => class_rot%PCLCROT,                       & !< real, dimension(:,:) : Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPGROT => class_rot%PCPGROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPNROT => class_rot%PCPNROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFCROT => class_rot%ROFCROT,                       & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFNROT => class_rot%ROFNROT,                       & !< real, dimension(:,:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFSROT => class_rot%ROFSROT,                       & !< real, dimension(:,:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROVGROT => class_rot%ROVGROT,                       & !< real, dimension(:,:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRCROT => class_rot%WTRCROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRGROT => class_rot%WTRGROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRSROT => class_rot%WTRSROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    DRROT => class_rot%DRROT,                           & !< real, dimension(:,:) : Surface drag coefficient under neutral stability [ ] 
+    ILMOROT => class_rot%ILMOROT,                       & !< real, dimension(:,:) : Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$ 
+    UEROT => class_rot%UEROT,                           & !< real, dimension(:,:) : Friction velocity of air \f$[m s^{-1} ]\f$ 
+    HBLROT => class_rot%HBLROT,                         & !< real, dimension(:,:) : Height of the atmospheric boundary layer [m] 
+    HMFGROT => class_rot%HMFGROT,                       & !< real, dimension(:,:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$ 
+    GFLXROT => class_rot%GFLXROT,                       & !< real, dimension(:,:,:) : Heat conduction between soil layers \f$[W m^{-2} ]\f$ 
+    HTCROT => class_rot%HTCROT,                         & !< real, dimension(:,:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
+    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ 
+    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
+    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
+    TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K] 
+    ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m] 
+    dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
+    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$ 
+    UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$ 
+    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
+    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
+    PRESROW => class_rot%PRESROW,                       & !< real, dimension(:) : Surface air pressure [Pa] 
+    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    RHOSROW => class_rot%RHOSROW,                       & !< real, dimension(:) : Density of snow \f$[kg m^{-3}]\f$ 
+    SNOROW => class_rot%SNOROW,                         & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    CDHROW => class_rot%CDHROW,                         & !< real, dimension(:) : Surface drag coefficient for heat [ ] 
+    CDMROW => class_rot%CDMROW,                         & !< real, dimension(:) : Surface drag coefficient for momentum [ ] 
+    HFSROW => class_rot%HFSROW,                         & !< real, dimension(:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    TFXROW => class_rot%TFXROW,                         & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$ 
+    QEVPROW => class_rot%QEVPROW,                       & !< real, dimension(:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QFSROW => class_rot%QFSROW,                         & !< real, dimension(:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFXROW => class_rot%QFXROW,                         & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$ 
+    PETROW => class_rot%PETROW,                         & !< real, dimension(:) : Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$ 
+    GAROW => class_rot%GAROW,                           & !< real, dimension(:) : Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$ 
+    EFROW => class_rot%EFROW,                           & !< real, dimension(:) : Evaporation efficiency at ground surface [ ] 
+    GTROW => class_rot%GTROW,                           & !< real, dimension(:) : Diagnosed effective surface black-body temperature [K] 
+    QGROW => class_rot%QGROW,                           & !< real, dimension(:) : Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$ 
+    ALIRROW => class_rot%ALIRROW,                       & !< real, dimension(:) : Diagnosed total near-infrared albedo of land surface [ ] 
+    ALVSROW => class_rot%ALVSROW,                       & !< real, dimension(:) : Diagnosed total visible albedo of land surface [ ] 
+    SFCQROW => class_rot%SFCQROW,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
+    SFCTROW => class_rot%SFCTROW,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K] 
+    SFCUROW => class_rot%SFCUROW,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
+    SFCVROW => class_rot%SFCVROW,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
+    SFRHROW => class_rot%SFRHROW,                       & !< real, dimension(:) : Diagnosed screen-level relative humidity [%] 
+    FSNOROW => class_rot%FSNOROW,                       & !< real, dimension(:) : Diagnosed fractional snow coverage [ ] 
+    FLGGROW => class_rot%FLGGROW,                       & !< real, dimension(:) : Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FLGSROW => class_rot%FLGSROW,                       & !< real, dimension(:) : Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FLGVROW => class_rot%FLGVROW,                       & !< real, dimension(:) : Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    FSGGROW => class_rot%FSGGROW,                       & !< real, dimension(:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FSGSROW => class_rot%FSGSROW,                       & !< real, dimension(:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FSGVROW => class_rot%FSGVROW,                       & !< real, dimension(:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVCROW => class_rot%HEVCROW,                       & !< real, dimension(:) : Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVGROW => class_rot%HEVGROW,                       & !< real, dimension(:) : Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HEVSROW => class_rot%HEVSROW,                       & !< real, dimension(:) : Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HFSCROW => class_rot%HFSCROW,                       & !< real, dimension(:) : Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HFSGROW => class_rot%HFSGROW,                       & !< real, dimension(:) : Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HFSSROW => class_rot%HFSSROW,                       & !< real, dimension(:) : Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HMFCROW => class_rot%HMFCROW,                       & !< real, dimension(:) : Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$ 
+    HMFNROW => class_rot%HMFNROW,                       & !< real, dimension(:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ 
+    HTCCROW => class_rot%HTCCROW,                       & !< real, dimension(:) : Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    HTCSROW => class_rot%HTCSROW,                       & !< real, dimension(:) : Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    PCFCROW => class_rot%PCFCROW,                       & !< real, dimension(:) : Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCLCROW => class_rot%PCLCROW,                       & !< real, dimension(:) : Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPGROW => class_rot%PCPGROW,                       & !< real, dimension(:) : Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPNROW => class_rot%PCPNROW,                       & !< real, dimension(:) : Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCFROW => class_rot%QFCFROW,                       & !< real, dimension(:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCLROW => class_rot%QFCLROW,                       & !< real, dimension(:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFGROW => class_rot%QFGROW,                         & !< real, dimension(:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFNROW => class_rot%QFNROW,                         & !< real, dimension(:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFROW => class_rot%ROFROW,                         & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFBROW => class_rot%ROFBROW,                       & !< real, dimension(:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFCROW => class_rot%ROFCROW,                       & !< real, dimension(:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFNROW => class_rot%ROFNROW,                       & !< real, dimension(:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFOROW => class_rot%ROFOROW,                       & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFSROW => class_rot%ROFSROW,                       & !< real, dimension(:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROVGROW => class_rot%ROVGROW,                       & !< real, dimension(:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRCROW => class_rot%WTRCROW,                       & !< real, dimension(:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRGROW => class_rot%WTRGROW,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRSROW => class_rot%WTRSROW,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    DRROW => class_rot%DRROW,                           & !< real, dimension(:) : Surface drag coefficient under neutral stability [ ] 
+    ILMOROW => class_rot%ILMOROW,                       & !< real, dimension(:) : Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$ 
+    UEROW => class_rot%UEROW,                           & !< real, dimension(:) : Friction velocity of air \f$[m s^{-1} ]\f$ 
+    HBLROW => class_rot%HBLROW,                         & !< real, dimension(:) : Height of the atmospheric boundary layer [m] 
+    HMFGROW => class_rot%HMFGROW,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$ 
+    GFLXROW => class_rot%GFLXROW,                       & !< real, dimension(:,:) : Heat conduction between soil layers \f$[W m^{-2} ]\f$ 
+    HTCROW => class_rot%HTCROW,                         & !< real, dimension(:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    QFCROW => class_rot%QFCROW,                         & !< real, dimension(:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
+    TBARROW => class_rot%TBARROW,                       & !< real, dimension(:,:) : Temperature of soil layers [K] 
+    THALROW => class_rot%THALROW,                       & !< real, dimension(:,:) : Total volumetric water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THLQROW => class_rot%THLQROW,                       & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THICROW => class_rot%THICROW,                       & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    TCANROW => class_rot%TCANROW,                       & !< real, dimension(:) : Vegetation canopy temperature [K] 
+    SCANROW => class_rot%SCANROW,                       & !< real, dimension(:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROW => class_rot%RCANROW,                       & !< real, dimension(:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    TSNOROW => class_rot%TSNOROW,                       & !< real, dimension(:) : Snowpack temperature [K] 
+    WSNOROW => class_rot%WSNOROW,                       & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    TPNDROW => class_rot%TPNDROW,                       & !< real, dimension(:) : Temperature of ponded water [K] 
+    ZPNDROW => class_rot%ZPNDROW,                       & !< real, dimension(:) : Depth of ponded water [m] 
+    fcancmxrow => vrot%fcancmx                          & !< real, dimension(:,:,:) : 
+    )
 
     ! Calculate grid cell average diagnostic fields.
 
@@ -712,6 +714,7 @@ contains
       end if ! ctem_on
     end do ! nltest loop
 
+    end associate
   end subroutine class_hh_w
   !< @}
 
@@ -778,140 +781,142 @@ contains
     real, allocatable, dimension(:,:) :: THLQACC  !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
     real, allocatable, dimension(:,:) :: THICACC  !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
 
-    real, allocatable, dimension(:,:) :: UVACC_M
-    real, allocatable, dimension(:,:) :: PRESACC_M
-    real, allocatable, dimension(:,:) :: QAACC_M
+    !!real, pointer, dimension(:,:) :: UVACC_M
+    !!real, pointer, dimension(:,:) :: PRESACC_M
+    !!real, pointer, dimension(:,:) :: QAACC_M
 
     ! pointers
-    integer, pointer, dimension(:) :: altotcntr_d   !< Used to count the number of time steps with the sun above the horizon
-    real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
-    real, pointer, dimension(:,:) :: FSGVROT        !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FSGGROT        !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: FSGSROT        !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: GTROT          !< Diagnosed effective surface black-body temperature [K]
-    real, pointer, dimension(:,:) :: QEVPROT        !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: QFSROT         !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: HFSROT         !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: HMFNROT        !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: ROFROT         !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:) :: ROFOROT        !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:,:,:) :: TBARROT      !< Temperature of soil layers [K]
-    real, pointer, dimension(:,:,:) :: THICROT      !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:,:) :: THLQROT      !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    real, pointer, dimension(:,:) :: ALIRROT        !< Diagnosed total near-infrared albedo of land surface [ ]
-    real, pointer, dimension(:,:) :: ALVSROT        !< Diagnosed total visible albedo of land surface [ ]
-    real, pointer, dimension(:,:) :: ALBSROT        !< Snow albedo [ ]
-    real, pointer, dimension(:,:) :: WSNOROT        !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: SNOROT         !< Mass of snow pack \f$[kg m^{-2}]\f$
-    real, pointer, dimension(:,:) :: RHOSROT        !< Density of snow \f$[kg m^{-3}]\f$
-    real, pointer, dimension(:,:) :: TSNOROT        !< Snowpack temperature [K]
-    real, pointer, dimension(:,:) :: TCANROT        !< Vegetation canopy temperature [K]
-    real, pointer, dimension(:,:) :: RCANROT        !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: SCANROT        !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:,:) :: GROROT         !< Vegetation growth index [ ]
-    real, pointer, dimension(:,:,:) :: dlzwrot      !< Permeable thickness of soil layer [m]
+    !integer, pointer, dimension(:) :: altotcntr_d   !< Used to count the number of time steps with the sun above the horizon
+    !real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
+    !real, pointer, dimension(:,:) :: FSGVROT        !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FSGGROT        !< Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: FSGSROT        !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: GTROT          !< Diagnosed effective surface black-body temperature [K]
+    !real, pointer, dimension(:,:) :: QEVPROT        !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: QFSROT         !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: HFSROT         !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: HMFNROT        !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: ROFROT         !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:) :: ROFOROT        !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:,:,:) :: TBARROT      !< Temperature of soil layers [K]
+    !real, pointer, dimension(:,:,:) :: THICROT      !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:,:) :: THLQROT      !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
+    !real, pointer, dimension(:,:) :: ALIRROT        !< Diagnosed total near-infrared albedo of land surface [ ]
+    !real, pointer, dimension(:,:) :: ALVSROT        !< Diagnosed total visible albedo of land surface [ ]
+    !real, pointer, dimension(:,:) :: ALBSROT        !< Snow albedo [ ]
+    !real, pointer, dimension(:,:) :: WSNOROT        !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: SNOROT         !< Mass of snow pack \f$[kg m^{-2}]\f$
+    !real, pointer, dimension(:,:) :: RHOSROT        !< Density of snow \f$[kg m^{-3}]\f$
+    !real, pointer, dimension(:,:) :: TSNOROT        !< Snowpack temperature [K]
+    !real, pointer, dimension(:,:) :: TCANROT        !< Vegetation canopy temperature [K]
+    !real, pointer, dimension(:,:) :: RCANROT        !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: SCANROT        !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:,:) :: GROROT         !< Vegetation growth index [ ]
+    !real, pointer, dimension(:,:,:) :: dlzwrot      !< Permeable thickness of soil layer [m]
 
-    real, pointer, dimension(:) :: FSSROW           !< Shortwave radiation \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: FDLROW           !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
-    real, dimension(:), pointer :: PREROW           !< Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
-    real, dimension(:), pointer :: FSVHROW          !< Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
-    real, dimension(:), pointer :: FSIHROW          !< Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    real, dimension(:), pointer :: TAROW            !< Air temperature at reference height [K]
+    !real, pointer, dimension(:) :: FSSROW           !< Shortwave radiation \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: FDLROW           !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
+    !real, dimension(:), pointer :: PREROW           !< Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
+    !real, dimension(:), pointer :: FSVHROW          !< Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
+    !real, dimension(:), pointer :: FSIHROW          !< Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    !real, dimension(:), pointer :: TAROW            !< Air temperature at reference height [K]
 
-    real, pointer, dimension(:,:) :: ALTOTACC_M     !< Broadband albedo [-] (accumulated)
-    real, pointer, dimension(:,:) :: ALSNOACC_M     !< Snow albedo [-] (accumulated)
-    real, pointer, dimension(:,:) :: PREACC_M       !< Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: GTACC_M        !< Diagnosed effective surface black-body temperature [K] (accumulated)
-    real, pointer, dimension(:,:) :: QEVPACC_M      !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: EVAPACC_M      !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: HFSACC_M       !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: HMFNACC_M      !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: ROFACC_M       !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: OVRACC_M       !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: WTBLACC_M
-    real, pointer, dimension(:,:,:) :: TBARACC_M    !< Temperature of soil layers [K] (accumulated)
-    real, pointer, dimension(:,:,:) :: THLQACC_M    !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
-    real, pointer, dimension(:,:,:) :: THICACC_M    !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: ALVSACC_M      !< Diagnosed total visible albedo of land surface [ ] (accumulated)
-    real, pointer, dimension(:,:) :: ALIRACC_M      !< Diagnosed total near-infrared albedo of land surface [ ] (accumulated)
-    real, pointer, dimension(:,:) :: WSNOACC_M      !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: TCANACC_M      !< Vegetation canopy temperature [K] (accumulated)
-    real, pointer, dimension(:,:) :: SNOACC_M       !< Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: RHOSACC_M      !< Density of snow \f$[kg m^{-3}]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: TSNOACC_M      !< Snowpack temperature [K] (accumulated)
-    real, pointer, dimension(:,:) :: RCANACC_M      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: SCANACC_M      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: GROACC_M       !< Vegetation growth index [ ] (accumulated)
-    real, pointer, dimension(:,:) :: FSINACC_M      !< Shortwave radiation \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: FLINACC_M      !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: FLUTACC_M      !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated)
-    real, pointer, dimension(:,:) :: TAACC_M        !< Air temperature at reference height [K] (accumulated)
+    !real, pointer, dimension(:,:) :: ALTOTACC_M     !< Broadband albedo [-] (accumulated)
+    !real, pointer, dimension(:,:) :: ALSNOACC_M     !< Snow albedo [-] (accumulated)
+    !real, pointer, dimension(:,:) :: PREACC_M       !< Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: GTACC_M        !< Diagnosed effective surface black-body temperature [K] (accumulated)
+    !real, pointer, dimension(:,:) :: QEVPACC_M      !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: EVAPACC_M      !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: HFSACC_M       !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: HMFNACC_M      !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: ROFACC_M       !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: OVRACC_M       !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: WTBLACC_M
+    !real, pointer, dimension(:,:,:) :: TBARACC_M    !< Temperature of soil layers [K] (accumulated)
+    !real, pointer, dimension(:,:,:) :: THLQACC_M    !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
+    !real, pointer, dimension(:,:,:) :: THICACC_M    !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: ALVSACC_M      !< Diagnosed total visible albedo of land surface [ ] (accumulated)
+    !real, pointer, dimension(:,:) :: ALIRACC_M      !< Diagnosed total near-infrared albedo of land surface [ ] (accumulated)
+    !real, pointer, dimension(:,:) :: WSNOACC_M      !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: TCANACC_M      !< Vegetation canopy temperature [K] (accumulated)
+    !real, pointer, dimension(:,:) :: SNOACC_M       !< Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: RHOSACC_M      !< Density of snow \f$[kg m^{-3}]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: TSNOACC_M      !< Snowpack temperature [K] (accumulated)
+    !real, pointer, dimension(:,:) :: RCANACC_M      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: SCANACC_M      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: GROACC_M       !< Vegetation growth index [ ] (accumulated)
+    !real, pointer, dimension(:,:) :: FSINACC_M      !< Shortwave radiation \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: FLINACC_M      !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: FLUTACC_M      !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated)
+    !real, pointer, dimension(:,:) :: TAACC_M        !< Air temperature at reference height [K] (accumulated)
 
 
-    FSSROW => class_rot%FSSROW
-    PREROW  => class_rot%PREROW
-    FSVHROW => class_rot%FSVHROW
-    FSIHROW => class_rot%FSIHROW
-    FDLROW => class_rot%FDLROW
-    TAROW  => class_rot%TAROW
-    TBARROT=> class_rot%TBARROT
-    THICROT=> class_rot%THICROT
-    THLQROT=> class_rot%THLQROT
-    SNOROT => class_rot%SNOROT
-    HFSROT => class_rot%HFSROT
-    QEVPROT => class_rot%QEVPROT
-    QFSROT => class_rot%QFSROT
-    GTROT => class_rot%GTROT
-    ALIRROT => class_rot%ALIRROT
-    ALVSROT => class_rot%ALVSROT
-    ALBSROT => class_rot%ALBSROT
-    FSGGROT => class_rot%FSGGROT
-    FSGSROT => class_rot%FSGSROT
-    FSGVROT => class_rot%FSGVROT
-    HMFNROT => class_rot%HMFNROT
-    ROFROT => class_rot%ROFROT
-    GROROT => class_rot%GROROT
-    ROFOROT => class_rot%ROFOROT
-    RHOSROT => class_rot%RHOSROT
-    TSNOROT=> class_rot%TSNOROT
-    WSNOROT => class_rot%WSNOROT
-    TCANROT=> class_rot%TCANROT
-    RCANROT => class_rot%RCANROT
-    SCANROT => class_rot%SCANROT
-    FAREROT=> class_rot%FAREROT
-    dlzwrot   => class_rot%dlzwrot
-    PREACC_M  => class_rot%PREACC_M
-    GTACC_M   => class_rot%GTACC_M
-    QEVPACC_M => class_rot%QEVPACC_M
-    HFSACC_M  => class_rot%HFSACC_M
-    HMFNACC_M => class_rot%HMFNACC_M
-    ROFACC_M  => class_rot%ROFACC_M
-    SNOACC_M  => class_rot%SNOACC_M
-    OVRACC_M  => class_rot%OVRACC_M
-    WTBLACC_M => class_rot%WTBLACC_M
-    TBARACC_M => class_rot%TBARACC_M
-    THLQACC_M => class_rot%THLQACC_M
-    THICACC_M => class_rot%THICACC_M
-    ALVSACC_M => class_rot%ALVSACC_M
-    ALIRACC_M => class_rot%ALIRACC_M
-    RHOSACC_M => class_rot%RHOSACC_M
-    TSNOACC_M => class_rot%TSNOACC_M
-    WSNOACC_M => class_rot%WSNOACC_M
-    TCANACC_M => class_rot%TCANACC_M
-    RCANACC_M => class_rot%RCANACC_M
-    SCANACC_M => class_rot%SCANACC_M
-    GROACC_M  => class_rot%GROACC_M
-    FSINACC_M => class_rot%FSINACC_M
-    FLINACC_M => class_rot%FLINACC_M
-    TAACC_M   => class_rot%TAACC_M
-    !         UVACC_M  => class_rot%UVACC_M
-    !         PRESACC_M => class_rot%PRESACC_M
-    !         QAACC_M  => class_rot%QAACC_M
-    ALTOTACC_M => class_rot%ALTOTACC_M
-    ALSNOACC_M => class_rot%ALSNOACC_M
-    EVAPACC_M   => class_rot%EVAPACC_M
-    FLUTACC_M   => class_rot%FLUTACC_M
-    altotcntr_d => class_rot%altotcntr_d
+    associate( &
+    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$ 
+    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:): Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$ 
+    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:): Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$ 
+    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
+    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] 
+    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] 
+    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
+    ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : Snow albedo [ ] 
+    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ 
+    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : Vegetation growth index [ ] 
+    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ 
+    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
+    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
+    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
+    dlzwrot   => class_rot%dlzwrot,                     & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
+    PREACC_M  => class_rot%PREACC_M,                    & !< real, dimension(:,:) : Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated) 
+    GTACC_M   => class_rot%GTACC_M,                     & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] (accumulated) 
+    QEVPACC_M => class_rot%QEVPACC_M,                   & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated) 
+    HFSACC_M  => class_rot%HFSACC_M,                    & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated) 
+    HMFNACC_M => class_rot%HMFNACC_M,                   & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ (accumulated) 
+    ROFACC_M  => class_rot%ROFACC_M,                    & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
+    SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated) 
+    OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
+    WTBLACC_M => class_rot%WTBLACC_M,                   & !< real, dimension(:,:) : 
+    TBARACC_M => class_rot%TBARACC_M,                   & !< real, dimension(:,:,:) : Temperature of soil layers [K] (accumulated) 
+    THLQACC_M => class_rot%THLQACC_M,                   & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated) 
+    THICACC_M => class_rot%THICACC_M,                   & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated) 
+    ALVSACC_M => class_rot%ALVSACC_M,                   & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] (accumulated) 
+    ALIRACC_M => class_rot%ALIRACC_M,                   & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] (accumulated) 
+    RHOSACC_M => class_rot%RHOSACC_M,                   & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ (accumulated) 
+    TSNOACC_M => class_rot%TSNOACC_M,                   & !< real, dimension(:,:) : Snowpack temperature [K] (accumulated) 
+    WSNOACC_M => class_rot%WSNOACC_M,                   & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ (accumulated) 
+    TCANACC_M => class_rot%TCANACC_M,                   & !< real, dimension(:,:) : Vegetation canopy temperature [K] (accumulated) 
+    RCANACC_M => class_rot%RCANACC_M,                   & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated) 
+    SCANACC_M => class_rot%SCANACC_M,                   & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated) 
+    GROACC_M  => class_rot%GROACC_M,                    & !< real, dimension(:,:) : Vegetation growth index [ ] (accumulated) 
+    FSINACC_M => class_rot%FSINACC_M,                   & !< real, dimension(:,:) : Shortwave radiation \f$[W m^{-2} ]\f$ (accumulated) 
+    FLINACC_M => class_rot%FLINACC_M,                   & !< real, dimension(:,:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated) 
+    TAACC_M   => class_rot%TAACC_M,                     & !< real, dimension(:,:) : Air temperature at reference height [K] (accumulated) 
+    !         UVACC_M  => class_rot%UVACC_M,            & !< real, dimension(:,:) : 
+    !         PRESACC_M => class_rot%PRESACC_M,         & !< real, dimension(:,:) : 
+    !         QAACC_M  => class_rot%QAACC_M,            & !< real, dimension(:,:) : 
+    ALTOTACC_M => class_rot%ALTOTACC_M,                 & !< real, dimension(:,:) : Broadband albedo [-] (accumulated) 
+    ALSNOACC_M => class_rot%ALSNOACC_M,                 & !< real, dimension(:,:) : Snow albedo [-] (accumulated) 
+    EVAPACC_M   => class_rot%EVAPACC_M,                 & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
+    FLUTACC_M   => class_rot%FLUTACC_M,                 & !< real, dimension(:,:) : Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated) 
+    altotcntr_d => class_rot%altotcntr_d                & !< integer, dimension(:) : Used to count the number of time steps with the sun above the horizon 
+    )
 
     ! Accumulate output data for diurnally averaged fields. Both grid mean and mosaic mean
     do I = 1,NLTEST
@@ -1240,6 +1245,7 @@ contains
 
     end if ! IF (NCOUNT==NDAY)
 
+    end associate
   end subroutine class_daily_aw
   !! @}
 
@@ -1271,71 +1277,71 @@ contains
     integer, intent(in) :: nmtest
 
     ! pointers
-    real, dimension(:,:,:), pointer :: TBARROT
-    real, dimension(:,:,:), pointer :: THLQROT
-    real, dimension(:,:,:), pointer :: THICROT
-    real, dimension(:,:,:), pointer :: QFCROT
-    real, dimension(:), pointer :: FSSROW
-    real, dimension(:), pointer :: FDLROW
-    real, dimension(:), pointer :: FSVHROW
-    real, dimension(:), pointer :: FSIHROW
-    real, dimension(:), pointer :: TAROW
-    real, dimension(:), pointer :: PREROW
-    real, dimension(:,:), pointer :: ALVSROT
-    real, dimension(:,:), pointer :: ALBSROT
-    real, dimension(:,:), pointer :: FAREROT
-    real, dimension(:,:), pointer :: ALIRROT
-    real, dimension(:,:), pointer :: GTROT
-    real, dimension(:,:), pointer :: HFSROT
-    real, dimension(:,:), pointer :: QEVPROT
-    real, dimension(:,:), pointer :: groundHeatFluxROT !< Heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, dimension(:,:), pointer :: SNOROT
-    real, dimension(:,:), pointer :: WSNOROT
-    real, dimension(:,:), pointer :: RHOSROT        !< Density of snow \f$[kg m^{-3}]\f$
-    real, dimension(:,:), pointer :: ROFROT
-    real, dimension(:,:), pointer :: QFSROT
-    real, dimension(:,:), pointer :: QFGROT
-    real, dimension(:,:), pointer :: QFNROT
-    real, dimension(:,:), pointer :: QFCLROT
-    real, dimension(:,:), pointer :: QFCFROT
-    real, dimension(:,:), pointer :: FSGVROT           !< Diagnosed net shortwave radiation on vegetation canopy
-    real, dimension(:,:), pointer :: FSGSROT           !< Diagnosed net shortwave radiation on ground snow surface
-    real, dimension(:,:), pointer :: FSGGROT           !< Diagnosed net shortwave radiation on ground surface
-    real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
-    real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
-    real, pointer, dimension(:,:,:) :: dlzwrot    !< Permeable thickness of soil layer [m]
-    real, pointer, dimension(:) :: ALVSACC_MO
-    real, pointer, dimension(:) :: ALIRACC_MO
-    real, pointer, dimension(:) :: FLUTACC_MO
-    real, pointer, dimension(:) :: FSINACC_MO     !< Surface Downwelling Shortwave Radiative flux in air [$W m^{-2}$]
-    real, pointer, dimension(:) :: FLINACC_MO
-    real, pointer, dimension(:) :: HFSACC_MO
-    real, pointer, dimension(:) :: QEVPACC_MO
-    real, pointer, dimension(:) :: groundHeatFlux_MO  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, pointer, dimension(:) :: SNOACC_MO      !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:) :: ZSNACC_MO      !< Depth of snow pack \f$[ m ]\f$
-    real, pointer, dimension(:) :: WSNOACC_MO     !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, pointer, dimension(:) :: ROFACC_MO      !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: PREACC_MO      !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
-    real, pointer, dimension(:) :: EVAPACC_MO    !< Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    real, pointer, dimension(:) :: TRANSPACC_MO
-    real, pointer, dimension(:) :: TAACC_MO     !< Air temperature at reference height [K]
-    real, pointer, dimension(:) :: ACTLYR_MO
-    real, pointer, dimension(:) :: FTABLE_MO
-    real, pointer, dimension(:) :: ACTLYR_MIN_MO
-    real, pointer, dimension(:) :: FTABLE_MIN_MO
-    real, pointer, dimension(:) :: ACTLYR_MAX_MO
-    real, pointer, dimension(:) :: FTABLE_MAX_MO
-    real, pointer, dimension(:) :: ALTOTACC_MO
-    real, pointer, dimension(:) :: ALSNOACC_MO
-    real, pointer, dimension(:) :: GROUNDEVAP
-    real, pointer, dimension(:) :: CANOPYEVAP
-    real, pointer, dimension(:,:) :: TBARACC_MO
-    real, pointer, dimension(:,:) :: THLQACC_MO   !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    real, pointer, dimension(:,:) :: THICACC_MO   !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    real, pointer, dimension(:) :: MRSO_MO
-    real, pointer, dimension(:,:) :: MRSOL_MO
-    integer, pointer, dimension(:) :: altotcntr_m
+    !real, dimension(:,:,:), pointer :: TBARROT
+    !real, dimension(:,:,:), pointer :: THLQROT
+    !real, dimension(:,:,:), pointer :: THICROT
+    !real, dimension(:,:,:), pointer :: QFCROT
+    !real, dimension(:), pointer :: FSSROW
+    !real, dimension(:), pointer :: FDLROW
+    !real, dimension(:), pointer :: FSVHROW
+    !real, dimension(:), pointer :: FSIHROW
+    !real, dimension(:), pointer :: TAROW
+    !real, dimension(:), pointer :: PREROW
+    !real, dimension(:,:), pointer :: ALVSROT
+    !real, dimension(:,:), pointer :: ALBSROT
+    !real, dimension(:,:), pointer :: FAREROT
+    !real, dimension(:,:), pointer :: ALIRROT
+    !real, dimension(:,:), pointer :: GTROT
+    !real, dimension(:,:), pointer :: HFSROT
+    !real, dimension(:,:), pointer :: QEVPROT
+    !real, dimension(:,:), pointer :: groundHeatFluxROT !< Heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, dimension(:,:), pointer :: SNOROT
+    !real, dimension(:,:), pointer :: WSNOROT
+    !real, dimension(:,:), pointer :: RHOSROT        !< Density of snow \f$[kg m^{-3}]\f$
+    !real, dimension(:,:), pointer :: ROFROT
+    !real, dimension(:,:), pointer :: QFSROT
+    !real, dimension(:,:), pointer :: QFGROT
+    !real, dimension(:,:), pointer :: QFNROT
+    !real, dimension(:,:), pointer :: QFCLROT
+    !real, dimension(:,:), pointer :: QFCFROT
+    !real, dimension(:,:), pointer :: FSGVROT           !< Diagnosed net shortwave radiation on vegetation canopy
+    !real, dimension(:,:), pointer :: FSGSROT           !< Diagnosed net shortwave radiation on ground snow surface
+    !real, dimension(:,:), pointer :: FSGGROT           !< Diagnosed net shortwave radiation on ground surface
+    !real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
+    !real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
+    !real, pointer, dimension(:,:,:) :: dlzwrot    !< Permeable thickness of soil layer [m]
+    !real, pointer, dimension(:) :: ALVSACC_MO
+    !real, pointer, dimension(:) :: ALIRACC_MO
+    !real, pointer, dimension(:) :: FLUTACC_MO
+    !real, pointer, dimension(:) :: FSINACC_MO     !< Surface Downwelling Shortwave Radiative flux in air [$W m^{-2}$]
+    !real, pointer, dimension(:) :: FLINACC_MO
+    !real, pointer, dimension(:) :: HFSACC_MO
+    !real, pointer, dimension(:) :: QEVPACC_MO
+    !real, pointer, dimension(:) :: groundHeatFlux_MO  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
+    !real, pointer, dimension(:) :: SNOACC_MO      !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:) :: ZSNACC_MO      !< Depth of snow pack \f$[ m ]\f$
+    !real, pointer, dimension(:) :: WSNOACC_MO     !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    !real, pointer, dimension(:) :: ROFACC_MO      !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: PREACC_MO      !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
+    !real, pointer, dimension(:) :: EVAPACC_MO    !< Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    !real, pointer, dimension(:) :: TRANSPACC_MO
+    !real, pointer, dimension(:) :: TAACC_MO     !< Air temperature at reference height [K]
+    !real, pointer, dimension(:) :: ACTLYR_MO
+    !real, pointer, dimension(:) :: FTABLE_MO
+    !real, pointer, dimension(:) :: ACTLYR_MIN_MO
+    !real, pointer, dimension(:) :: FTABLE_MIN_MO
+    !real, pointer, dimension(:) :: ACTLYR_MAX_MO
+    !real, pointer, dimension(:) :: FTABLE_MAX_MO
+    !real, pointer, dimension(:) :: ALTOTACC_MO
+    !real, pointer, dimension(:) :: ALSNOACC_MO
+    !real, pointer, dimension(:) :: GROUNDEVAP
+    !real, pointer, dimension(:) :: CANOPYEVAP
+    !real, pointer, dimension(:,:) :: TBARACC_MO
+    !real, pointer, dimension(:,:) :: THLQACC_MO   !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
+    !real, pointer, dimension(:,:) :: THICACC_MO   !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
+    !real, pointer, dimension(:) :: MRSO_MO
+    !real, pointer, dimension(:,:) :: MRSOL_MO
+    !integer, pointer, dimension(:) :: altotcntr_m
 
     ! local
 
@@ -1354,71 +1360,73 @@ contains
     real, dimension(1) :: timeStamp
 
     ! point pointers
-    TBARROT         => class_rot%TBARROT
-    THLQROT         => class_rot%THLQROT
-    THICROT         => class_rot%THICROT
-    QFCROT          => class_rot%QFCROT
-    ALVSROT         => class_rot%ALVSROT
-    ALBSROT         => class_rot%ALBSROT
-    FAREROT         => class_rot%FAREROT
-    ALIRROT         => class_rot%ALIRROT
-    GTROT           => class_rot%GTROT
-    HFSROT          => class_rot%HFSROT
-    QEVPROT         => class_rot%QEVPROT
-    groundHeatFluxROT => class_rot%groundHeatFluxROT
-    SNOROT          => class_rot%SNOROT
-    WSNOROT         => class_rot%WSNOROT
-    RHOSROT         => class_rot%RHOSROT
-    ROFROT          => class_rot%ROFROT
-    QFSROT          => class_rot%QFSROT
-    QFGROT          => class_rot%QFGROT
-    QFNROT          => class_rot%QFNROT
-    QFCLROT         => class_rot%QFCLROT
-    QFCFROT         => class_rot%QFCFROT
-    FSGVROT         => class_rot%FSGVROT
-    FSGSROT         => class_rot%FSGSROT
-    FSGGROT         => class_rot%FSGGROT
-    FSSROW          => class_rot%FSSROW
-    FDLROW          => class_rot%FDLROW
-    FSVHROW         => class_rot%FSVHROW
-    FSIHROW         => class_rot%FSIHROW
-    TAROW           => class_rot%TAROW
-    PREROW          => class_rot%PREROW
-    ftable          => class_rot%ftable
-    actlyr          => class_rot%actlyr
-    dlzwrot         => class_rot%dlzwrot
-    ALVSACC_MO        => class_out%ALVSACC_MO
-    ALIRACC_MO        => class_out%ALIRACC_MO
-    FLUTACC_MO        => class_out%FLUTACC_MO
-    FSINACC_MO        => class_out%FSINACC_MO
-    FLINACC_MO        => class_out%FLINACC_MO
-    HFSACC_MO         => class_out%HFSACC_MO
-    QEVPACC_MO        => class_out%QEVPACC_MO
-    groundHeatFlux_MO => class_out%groundHeatFlux_MO
-    SNOACC_MO         => class_out%SNOACC_MO
-    ZSNACC_MO         => class_out%ZSNACC_MO
-    WSNOACC_MO        => class_out%WSNOACC_MO
-    ROFACC_MO         => class_out%ROFACC_MO
-    PREACC_MO         => class_out%PREACC_MO
-    EVAPACC_MO        => class_out%EVAPACC_MO
-    TRANSPACC_MO      => class_out%TRANSPACC_MO
-    TAACC_MO          => class_out%TAACC_MO
-    TBARACC_MO        => class_out%TBARACC_MO
-    THLQACC_MO        => class_out%THLQACC_MO
-    THICACC_MO        => class_out%THICACC_MO
-    ACTLYR_MO         => class_out%ACTLYR_MO
-    FTABLE_MO         => class_out%FTABLE_MO
-    ACTLYR_MIN_MO     => class_out%ACTLYR_MIN_MO
-    FTABLE_MIN_MO     => class_out%FTABLE_MIN_MO
-    ACTLYR_MAX_MO     => class_out%ACTLYR_MAX_MO
-    FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO
-    GROUNDEVAP        => class_out%GROUNDEVAP
-    CANOPYEVAP        => class_out%CANOPYEVAP
-    ALTOTACC_MO       => class_out%ALTOTACC_MO
-    ALSNOACC_MO       => class_out%ALSNOACC_MO
-    altotcntr_m       => class_out%altotcntr_m
-    MRSO_MO           => class_out%MRSO_MO
-    MRSOL_MO           => class_out%MRSOL_MO
+    associate( &
+    TBARROT         => class_rot%TBARROT,               & !< real, dimension(:,:,:): 
+    THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:): 
+    THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:): 
+    QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:): 
+    ALVSROT         => class_rot%ALVSROT,               & !< real, dimension(:,:): 
+    ALBSROT         => class_rot%ALBSROT,               & !< real, dimension(:,:): 
+    FAREROT         => class_rot%FAREROT,               & !< real, dimension(:,:): 
+    ALIRROT         => class_rot%ALIRROT,               & !< real, dimension(:,:): 
+    GTROT           => class_rot%GTROT,                 & !< real, dimension(:,:): 
+    HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
+    QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
+    groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
+    WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
+    RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$ 
+    ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:): 
+    QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:): 
+    QFGROT          => class_rot%QFGROT,                & !< real, dimension(:,:): 
+    QFNROT          => class_rot%QFNROT,                & !< real, dimension(:,:): 
+    QFCLROT         => class_rot%QFCLROT,               & !< real, dimension(:,:): 
+    QFCFROT         => class_rot%QFCFROT,               & !< real, dimension(:,:): 
+    FSGVROT         => class_rot%FSGVROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on vegetation canopy 
+    FSGSROT         => class_rot%FSGSROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground snow surface 
+    FSGGROT         => class_rot%FSGGROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground surface 
+    FSSROW          => class_rot%FSSROW,                & !< real, dimension(:): 
+    FDLROW          => class_rot%FDLROW,                & !< real, dimension(:): 
+    FSVHROW         => class_rot%FSVHROW,               & !< real, dimension(:): 
+    FSIHROW         => class_rot%FSIHROW,               & !< real, dimension(:): 
+    TAROW           => class_rot%TAROW,                 & !< real, dimension(:): 
+    PREROW          => class_rot%PREROW,                & !< real, dimension(:): 
+    ftable          => class_rot%ftable,                & !< real, dimension(:,:)  : Depth to frozen water table (m) 
+    actlyr          => class_rot%actlyr,                & !< real, dimension(:,:)  : Active layer depth (m) 
+    dlzwrot         => class_rot%dlzwrot,               & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
+    ALVSACC_MO        => class_out%ALVSACC_MO,          & !< real, dimension(:) : 
+    ALIRACC_MO        => class_out%ALIRACC_MO,          & !< real, dimension(:) : 
+    FLUTACC_MO        => class_out%FLUTACC_MO,          & !< real, dimension(:) : 
+    FSINACC_MO        => class_out%FSINACC_MO,          & !< real, dimension(:) : Surface Downwelling Shortwave Radiative flux in air [$W m^{-2}$] 
+    FLINACC_MO        => class_out%FLINACC_MO,          & !< real, dimension(:) : 
+    HFSACC_MO         => class_out%HFSACC_MO,           & !< real, dimension(:) : 
+    QEVPACC_MO        => class_out%QEVPACC_MO,          & !< real, dimension(:) : 
+    groundHeatFlux_MO => class_out%groundHeatFlux_MO,   & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    SNOACC_MO         => class_out%SNOACC_MO,           & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2} ]\f$ 
+    ZSNACC_MO         => class_out%ZSNACC_MO,           & !< real, dimension(:) : Depth of snow pack \f$[ m ]\f$ 
+    WSNOACC_MO        => class_out%WSNOACC_MO,          & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    ROFACC_MO         => class_out%ROFACC_MO,           & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    PREACC_MO         => class_out%PREACC_MO,           & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$ 
+    EVAPACC_MO        => class_out%EVAPACC_MO,          & !< real, dimension(:) : Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    TRANSPACC_MO      => class_out%TRANSPACC_MO,        & !< real, dimension(:) : 
+    TAACC_MO          => class_out%TAACC_MO,            & !< real, dimension(:) : Air temperature at reference height [K] 
+    TBARACC_MO        => class_out%TBARACC_MO,          & !< real, dimension(:,:) : 
+    THLQACC_MO        => class_out%THLQACC_MO,          & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means) 
+    THICACC_MO        => class_out%THICACC_MO,          & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means) 
+    ACTLYR_MO         => class_out%ACTLYR_MO,           & !< real, dimension(:) : 
+    FTABLE_MO         => class_out%FTABLE_MO,           & !< real, dimension(:) : 
+    ACTLYR_MIN_MO     => class_out%ACTLYR_MIN_MO,       & !< real, dimension(:) : 
+    FTABLE_MIN_MO     => class_out%FTABLE_MIN_MO,       & !< real, dimension(:) : 
+    ACTLYR_MAX_MO     => class_out%ACTLYR_MAX_MO,       & !< real, dimension(:) : 
+    FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) : 
+    GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) : 
+    CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) : 
+    ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) : 
+    ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
+    altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
+    MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) : 
+    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) : 
+    )
 
     ! ------------
 
@@ -1591,6 +1599,7 @@ contains
       end if ! if (IDAY==monthend(NT+1).AND.NCOUNT==NDAY)
     end do ! NMON
 
+    end associate
   end subroutine class_monthly_aw
   !! @}
 
@@ -1623,47 +1632,47 @@ contains
     integer, intent(in) :: lastDOY
 
     ! pointers
-    real, dimension(:), pointer :: FSSROW
-    real, dimension(:), pointer :: FDLROW
-    real, dimension(:), pointer :: FSVHROW
-    real, dimension(:), pointer :: FSIHROW
-    real, dimension(:), pointer :: TAROW
-    real, dimension(:), pointer :: PREROW
-    real, dimension(:,:), pointer :: ALVSROT
-    real, dimension(:,:), pointer :: FAREROT
-    real, dimension(:,:), pointer :: ALIRROT
-    real, dimension(:,:), pointer :: GTROT
-    real, dimension(:,:), pointer :: HFSROT
-    real, dimension(:,:), pointer :: QEVPROT
-    real, dimension(:,:), pointer :: ROFROT
-    real, dimension(:,:), pointer :: QFSROT
-    real, dimension(:,:,:), pointer :: QFCROT
-    real, dimension(:,:), pointer :: FSGVROT           !< Diagnosed net shortwave radiation on vegetation canopy
-    real, dimension(:,:), pointer :: FSGSROT           !< Diagnosed net shortwave radiation on ground snow surface
-    real, dimension(:,:), pointer :: FSGGROT           !< Diagnosed net shortwave radiation on ground surface
-    real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
-    real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
+    !real, dimension(:), pointer :: FSSROW
+    !real, dimension(:), pointer :: FDLROW
+    !real, dimension(:), pointer :: FSVHROW
+    !real, dimension(:), pointer :: FSIHROW
+    !real, dimension(:), pointer :: TAROW
+    !real, dimension(:), pointer :: PREROW
+    !real, dimension(:,:), pointer :: ALVSROT
+    !real, dimension(:,:), pointer :: FAREROT
+    !real, dimension(:,:), pointer :: ALIRROT
+    !real, dimension(:,:), pointer :: GTROT
+    !real, dimension(:,:), pointer :: HFSROT
+    !real, dimension(:,:), pointer :: QEVPROT
+    !real, dimension(:,:), pointer :: ROFROT
+    !real, dimension(:,:), pointer :: QFSROT
+    !real, dimension(:,:,:), pointer :: QFCROT
+    !real, dimension(:,:), pointer :: FSGVROT           !< Diagnosed net shortwave radiation on vegetation canopy
+    !real, dimension(:,:), pointer :: FSGSROT           !< Diagnosed net shortwave radiation on ground snow surface
+    !real, dimension(:,:), pointer :: FSGGROT           !< Diagnosed net shortwave radiation on ground surface
+    !real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
+    !real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
 
-    integer, pointer, dimension(:) :: altotcntr_yr
-    real, pointer, dimension(:) :: ALVSACC_YR
-    real, pointer, dimension(:) :: ALIRACC_YR
-    real, pointer, dimension(:) :: FLUTACC_YR
-    real, pointer, dimension(:) :: FSINACC_YR
-    real, pointer, dimension(:) :: FLINACC_YR
-    real, pointer, dimension(:) :: HFSACC_YR
-    real, pointer, dimension(:) :: QEVPACC_YR
-    real, pointer, dimension(:) :: ROFACC_YR
-    real, pointer, dimension(:) :: PREACC_YR
-    real, pointer, dimension(:) :: EVAPACC_YR
-    real, pointer, dimension(:) :: TRANSPACC_YR
-    real, pointer, dimension(:) :: TAACC_YR
-    real, pointer, dimension(:) :: ACTLYR_YR
-    real, pointer, dimension(:) :: ACTLYR_MIN_YR
-    real, pointer, dimension(:) :: ACTLYR_MAX_YR
-    real, pointer, dimension(:) :: FTABLE_YR
-    real, pointer, dimension(:) :: FTABLE_MIN_YR
-    real, pointer, dimension(:) :: FTABLE_MAX_YR
-    real, pointer, dimension(:) :: ALTOTACC_YR
+    !integer, pointer, dimension(:) :: altotcntr_yr
+    !real, pointer, dimension(:) :: ALVSACC_YR
+    !real, pointer, dimension(:) :: ALIRACC_YR
+    !real, pointer, dimension(:) :: FLUTACC_YR
+    !real, pointer, dimension(:) :: FSINACC_YR
+    !real, pointer, dimension(:) :: FLINACC_YR
+    !real, pointer, dimension(:) :: HFSACC_YR
+    !real, pointer, dimension(:) :: QEVPACC_YR
+    !real, pointer, dimension(:) :: ROFACC_YR
+    !real, pointer, dimension(:) :: PREACC_YR
+    !real, pointer, dimension(:) :: EVAPACC_YR
+    !real, pointer, dimension(:) :: TRANSPACC_YR
+    !real, pointer, dimension(:) :: TAACC_YR
+    !real, pointer, dimension(:) :: ACTLYR_YR
+    !real, pointer, dimension(:) :: ACTLYR_MIN_YR
+    !real, pointer, dimension(:) :: ACTLYR_MAX_YR
+    !real, pointer, dimension(:) :: FTABLE_YR
+    !real, pointer, dimension(:) :: FTABLE_MIN_YR
+    !real, pointer, dimension(:) :: FTABLE_MAX_YR
+    !real, pointer, dimension(:) :: ALTOTACC_YR
 
     ! local
     integer :: i, m, j
@@ -1677,46 +1686,48 @@ contains
     real, dimension(1) :: timeStamp
 
     ! point pointers
-    ALVSROT         => class_rot%ALVSROT
-    FAREROT         => class_rot%FAREROT
-    ALIRROT         => class_rot%ALIRROT
-    GTROT           => class_rot%GTROT
-    HFSROT          => class_rot%HFSROT
-    QEVPROT         => class_rot%QEVPROT
-    ROFROT          => class_rot%ROFROT
-    QFSROT          => class_rot%QFSROT
-    QFCROT          => class_rot%QFCROT
-    FSGVROT         => class_rot%FSGVROT
-    FSGSROT         => class_rot%FSGSROT
-    FSGGROT         => class_rot%FSGGROT
-    FSSROW          => class_rot%FSSROW
-    FDLROW          => class_rot%FDLROW
-    FSVHROW         => class_rot%FSVHROW
-    FSIHROW         => class_rot%FSIHROW
-    TAROW           => class_rot%TAROW
-    PREROW          => class_rot%PREROW
-    ftable          => class_rot%ftable
-    actlyr          => class_rot%actlyr
-    ALVSACC_YR        => class_out%ALVSACC_YR
-    ALIRACC_YR        => class_out%ALIRACC_YR
-    FLUTACC_YR        => class_out%FLUTACC_YR
-    FSINACC_YR        => class_out%FSINACC_YR
-    FLINACC_YR        => class_out%FLINACC_YR
-    HFSACC_YR         => class_out%HFSACC_YR
-    QEVPACC_YR        => class_out%QEVPACC_YR
-    ROFACC_YR         => class_out%ROFACC_YR
-    PREACC_YR         => class_out%PREACC_YR
-    EVAPACC_YR        => class_out%EVAPACC_YR
-    TRANSPACC_YR      => class_out%TRANSPACC_YR
-    TAACC_YR          => class_out%TAACC_YR
-    ACTLYR_YR         => class_out%ACTLYR_YR
-    ACTLYR_MIN_YR     => class_out%ACTLYR_MIN_YR
-    ACTLYR_MAX_YR     => class_out%ACTLYR_MAX_YR
-    FTABLE_YR         => class_out%FTABLE_YR
-    FTABLE_MIN_YR     => class_out%FTABLE_MIN_YR
-    FTABLE_MAX_YR     => class_out%FTABLE_MAX_YR
-    ALTOTACC_YR       => class_out%ALTOTACC_YR
-    altotcntr_yr      => class_out%altotcntr_yr
+    associate( &
+    ALVSROT         => class_rot%ALVSROT,               & !< real, dimension(:,:): 
+    FAREROT         => class_rot%FAREROT,               & !< real, dimension(:,:): 
+    ALIRROT         => class_rot%ALIRROT,               & !< real, dimension(:,:): 
+    GTROT           => class_rot%GTROT,                 & !< real, dimension(:,:): 
+    HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
+    QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
+    ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:): 
+    QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:): 
+    QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:): 
+    FSGVROT         => class_rot%FSGVROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on vegetation canopy 
+    FSGSROT         => class_rot%FSGSROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground snow surface 
+    FSGGROT         => class_rot%FSGGROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground surface 
+    FSSROW          => class_rot%FSSROW,                & !< real, dimension(:): 
+    FDLROW          => class_rot%FDLROW,                & !< real, dimension(:): 
+    FSVHROW         => class_rot%FSVHROW,               & !< real, dimension(:): 
+    FSIHROW         => class_rot%FSIHROW,               & !< real, dimension(:): 
+    TAROW           => class_rot%TAROW,                 & !< real, dimension(:): 
+    PREROW          => class_rot%PREROW,                & !< real, dimension(:): 
+    ftable          => class_rot%ftable,                & !< real, dimension(:,:)  : Depth to frozen water table (m) 
+    actlyr          => class_rot%actlyr,                & !< real, dimension(:,:)  : Active layer depth (m) 
+    ALVSACC_YR        => class_out%ALVSACC_YR,          & !< real, dimension(:) : 
+    ALIRACC_YR        => class_out%ALIRACC_YR,          & !< real, dimension(:) : 
+    FLUTACC_YR        => class_out%FLUTACC_YR,          & !< real, dimension(:) : 
+    FSINACC_YR        => class_out%FSINACC_YR,          & !< real, dimension(:) : 
+    FLINACC_YR        => class_out%FLINACC_YR,          & !< real, dimension(:) : 
+    HFSACC_YR         => class_out%HFSACC_YR,           & !< real, dimension(:) : 
+    QEVPACC_YR        => class_out%QEVPACC_YR,          & !< real, dimension(:) : 
+    ROFACC_YR         => class_out%ROFACC_YR,           & !< real, dimension(:) : 
+    PREACC_YR         => class_out%PREACC_YR,           & !< real, dimension(:) : 
+    EVAPACC_YR        => class_out%EVAPACC_YR,          & !< real, dimension(:) : 
+    TRANSPACC_YR      => class_out%TRANSPACC_YR,        & !< real, dimension(:) : 
+    TAACC_YR          => class_out%TAACC_YR,            & !< real, dimension(:) : 
+    ACTLYR_YR         => class_out%ACTLYR_YR,           & !< real, dimension(:) : 
+    ACTLYR_MIN_YR     => class_out%ACTLYR_MIN_YR,       & !< real, dimension(:) : 
+    ACTLYR_MAX_YR     => class_out%ACTLYR_MAX_YR,       & !< real, dimension(:) : 
+    FTABLE_YR         => class_out%FTABLE_YR,           & !< real, dimension(:) : 
+    FTABLE_MIN_YR     => class_out%FTABLE_MIN_YR,       & !< real, dimension(:) : 
+    FTABLE_MAX_YR     => class_out%FTABLE_MAX_YR,       & !< real, dimension(:) : 
+    ALTOTACC_YR       => class_out%ALTOTACC_YR,         & !< real, dimension(:) : 
+    altotcntr_yr      => class_out%altotcntr_yr         & !< integer, dimension(:) : 
+    )
 
     !> Accumulate output data for yearly averaged fields for class grid-mean.
     !> for both parallel mode and stand alone mode
@@ -1826,6 +1837,7 @@ contains
 
     end if !> IDAY==365/366 .AND. NDAY
 
+    end associate
   end subroutine class_annual_aw
   !! @}
 
@@ -1844,65 +1856,67 @@ contains
     integer, intent(in) :: nltest   ! number of grid cells (offline = 1)
     integer, intent(in) :: nmtest   ! number of tiles per cell
 
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:) :: nppmossrow
-    real, pointer, dimension(:,:) :: armossrow
-    real, pointer, dimension(:,:,:) :: gppvegrow
-    real, pointer, dimension(:,:,:) :: nppvegrow
-    real, pointer, dimension(:,:,:) :: nepvegrow
-    real, pointer, dimension(:,:,:) :: nbpvegrow
-    real, pointer, dimension(:,:,:) :: hetroresvegrow
-    real, pointer, dimension(:,:,:) :: autoresvegrow
-    real, pointer, dimension(:,:,:) :: rmrvegrow
-    real, pointer, dimension(:,:,:) :: rgvegrow
-    real, pointer, dimension(:,:,:,:) :: litresvegrow
-    real, pointer, dimension(:,:,:,:) :: soilcresvegrow
-    real, pointer, dimension(:,:) :: npprow
-    real, pointer, dimension(:,:) :: neprow
-    real, pointer, dimension(:,:) :: nbprow
-    real, pointer, dimension(:,:) :: gpprow
-    real, pointer, dimension(:,:) :: lucemcomrow
-    real, pointer, dimension(:,:) :: lucltrinrow
-    real, pointer, dimension(:,:) :: lucsocinrow
-    real, pointer, dimension(:,:) :: hetroresrow
-    real, pointer, dimension(:,:) :: autoresrow
-    real, pointer, dimension(:,:) :: litresrow
-    real, pointer, dimension(:,:) :: socresrow
-    real, pointer, dimension(:,:) :: ch4WetSpecrow
-    real, pointer, dimension(:,:) :: ch4WetDynrow
-    real, pointer, dimension(:,:) :: ch4soillsrow
-    real, pointer, dimension(:,:,:) :: emit_co2row
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:,:) :: nppmossrow
+    !real, pointer, dimension(:,:) :: armossrow
+    !real, pointer, dimension(:,:,:) :: gppvegrow
+    !real, pointer, dimension(:,:,:) :: nppvegrow
+    !real, pointer, dimension(:,:,:) :: nepvegrow
+    !real, pointer, dimension(:,:,:) :: nbpvegrow
+    !real, pointer, dimension(:,:,:) :: hetroresvegrow
+    !real, pointer, dimension(:,:,:) :: autoresvegrow
+    !real, pointer, dimension(:,:,:) :: rmrvegrow
+    !real, pointer, dimension(:,:,:) :: rgvegrow
+    !real, pointer, dimension(:,:,:,:) :: litresvegrow
+    !real, pointer, dimension(:,:,:,:) :: soilcresvegrow
+    !real, pointer, dimension(:,:) :: npprow
+    !real, pointer, dimension(:,:) :: neprow
+    !real, pointer, dimension(:,:) :: nbprow
+    !real, pointer, dimension(:,:) :: gpprow
+    !real, pointer, dimension(:,:) :: lucemcomrow
+    !real, pointer, dimension(:,:) :: lucltrinrow
+    !real, pointer, dimension(:,:) :: lucsocinrow
+    !real, pointer, dimension(:,:) :: hetroresrow
+    !real, pointer, dimension(:,:) :: autoresrow
+    !real, pointer, dimension(:,:) :: litresrow
+    !real, pointer, dimension(:,:) :: socresrow
+    !real, pointer, dimension(:,:) :: ch4WetSpecrow
+    !real, pointer, dimension(:,:) :: ch4WetDynrow
+    !real, pointer, dimension(:,:) :: ch4soillsrow
+    !real, pointer, dimension(:,:,:) :: emit_co2row
 
     integer :: i, m, j, k
 
-    fcancmxrow        => vrot%fcancmx
-    gppvegrow         => vrot%gppveg
-    nepvegrow         => vrot%nepveg
-    nbpvegrow         => vrot%nbpveg
-    nppvegrow         => vrot%nppveg
-    hetroresvegrow    => vrot%hetroresveg
-    autoresvegrow     => vrot%autoresveg
-    rmrvegrow         => vrot%rmrveg
-    rgvegrow          => vrot%rgveg
-    litresvegrow      => vrot%litresveg
-    soilcresvegrow    => vrot%soilcresveg
-    npprow            => vrot%npp
-    neprow            => vrot%nep
-    nbprow            => vrot%nbp
-    gpprow            => vrot%gpp
-    lucemcomrow       => vrot%lucemcom
-    lucltrinrow       => vrot%lucltrin
-    lucsocinrow       => vrot%lucsocin
-    hetroresrow       => vrot%hetrores
-    autoresrow        => vrot%autores
-    litresrow         => vrot%litres
-    socresrow         => vrot%socres
-    ch4WetSpecrow        => vrot%ch4WetSpec
-    ch4WetDynrow        => vrot%ch4WetDyn
-    ch4soillsrow      => vrot%ch4_soills
-    nppmossrow         => vrot%nppmoss
-    armossrow          => vrot%armoss
-    emit_co2row       => vrot%emit_co2
+    associate( &
+    fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) : 
+    gppvegrow         => vrot%gppveg,                   & !< real, dimension(:,:,:) : 
+    nepvegrow         => vrot%nepveg,                   & !< real, dimension(:,:,:) : 
+    nbpvegrow         => vrot%nbpveg,                   & !< real, dimension(:,:,:) : 
+    nppvegrow         => vrot%nppveg,                   & !< real, dimension(:,:,:) : 
+    hetroresvegrow    => vrot%hetroresveg,              & !< real, dimension(:,:,:) : 
+    autoresvegrow     => vrot%autoresveg,               & !< real, dimension(:,:,:) : 
+    rmrvegrow         => vrot%rmrveg,                   & !< real, dimension(:,:,:) : 
+    rgvegrow          => vrot%rgveg,                    & !< real, dimension(:,:,:) : 
+    litresvegrow      => vrot%litresveg,                & !< real, dimension(:,:,:,:) : 
+    soilcresvegrow    => vrot%soilcresveg,              & !< real, dimension(:,:,:,:) : 
+    npprow            => vrot%npp,                      & !< real, dimension(:,:) : 
+    neprow            => vrot%nep,                      & !< real, dimension(:,:) : 
+    nbprow            => vrot%nbp,                      & !< real, dimension(:,:) : 
+    gpprow            => vrot%gpp,                      & !< real, dimension(:,:) : 
+    lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
+    lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
+    lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
+    hetroresrow       => vrot%hetrores,                 & !< real, dimension(:,:) : 
+    autoresrow        => vrot%autores,                  & !< real, dimension(:,:) : 
+    litresrow         => vrot%litres,                   & !< real, dimension(:,:) : 
+    socresrow         => vrot%socres,                   & !< real, dimension(:,:) : 
+    ch4WetSpecrow        => vrot%ch4WetSpec,            & !< real, dimension(:,:) : 
+    ch4WetDynrow        => vrot%ch4WetDyn,              & !< real, dimension(:,:) : 
+    ch4soillsrow      => vrot%ch4_soills,               & !< real, dimension(:,:) : 
+    nppmossrow         => vrot%nppmoss,                 & !< real, dimension(:,:) : 
+    armossrow          => vrot%armoss,                  & !< real, dimension(:,:) : 
+    emit_co2row       => vrot%emit_co2                  & !< real, dimension(:,:,:) : 
+    )
 
     !> Some unit conversions:
     !!
@@ -1968,6 +1982,7 @@ contains
       end do ! loop 20
     end do ! loop 10
 
+    end associate
   end subroutine convertUnitsCTEM
   !! @}
 
@@ -2002,226 +2017,226 @@ contains
 
     ! pointers
 
-    logical, pointer :: dofire
-    logical, pointer :: lnduseon
-    logical, pointer :: PFTCompetition
-    logical, pointer :: doperpftoutput
-    logical, pointer :: dopertileoutput
-    logical, pointer :: transientOBSWETF
-    integer, pointer :: fixedYearOBSWETF
-    logical, pointer :: Ncycle_on
+    !logical, pointer :: dofire
+    !logical, pointer :: lnduseon
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: doperpftoutput
+    !logical, pointer :: dopertileoutput
+    !logical, pointer :: transientOBSWETF
+    !integer, pointer :: fixedYearOBSWETF
+    !logical, pointer :: Ncycle_on
 
-    real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
+    !real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
 
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:,:) :: gppvegrow
-    real, pointer, dimension(:,:,:) :: leafns2srow
-    real, pointer, dimension(:,:,:) :: stemns2srow
-    real, pointer, dimension(:,:,:) :: rootns2srow
-    real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
-    real, pointer, dimension(:,:,:) :: nepvegrow
-    real, pointer, dimension(:,:,:) :: nbpvegrow
-    real, pointer, dimension(:,:,:) :: nppvegrow
-    real, pointer, dimension(:,:,:) :: hetroresvegrow
-    real, pointer, dimension(:,:,:) :: autoresvegrow
-    real, pointer, dimension(:,:,:,:) :: litresvegrow
-    real, pointer, dimension(:,:,:,:) :: soilcresvegrow
-    real, pointer, dimension(:,:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    real, pointer, dimension(:,:,:) :: rmlvegaccrow
-    real, pointer, dimension(:,:,:) :: rmsvegrow
-    real, pointer, dimension(:,:,:) :: rmrvegrow
-    real, pointer, dimension(:,:,:) :: rgvegrow
-    real, pointer, dimension(:,:,:) :: ailcgrow
-    real, pointer, dimension(:,:,:) :: emit_co2row
-    real, pointer, dimension(:,:,:) :: emit_corow
-    real, pointer, dimension(:,:,:) :: emit_ch4row
-    real, pointer, dimension(:,:,:) :: emit_nmhcrow
-    real, pointer, dimension(:,:,:) :: emit_h2row
-    real, pointer, dimension(:,:,:) :: emit_noxrow
-    real, pointer, dimension(:,:,:) :: emit_n2orow
-    real, pointer, dimension(:,:,:) :: emit_pm25row
-    real, pointer, dimension(:,:,:) :: emit_tpmrow
-    real, pointer, dimension(:,:,:) :: emit_tcrow
-    real, pointer, dimension(:,:,:) :: emit_ocrow
-    real, pointer, dimension(:,:,:) :: emit_bcrow
-    real, pointer, dimension(:,:) :: burnfracrow
-    real, pointer, dimension(:,:,:) :: burnvegfrow
-    real, pointer, dimension(:,:,:) :: smfuncvegrow
-    real, pointer, dimension(:,:,:) :: btermrow
-    real, pointer, dimension(:,:) :: ltermrow
-    real, pointer, dimension(:,:,:) :: mtermrow
-    real, pointer, dimension(:,:) :: lucemcomrow
-    real, pointer, dimension(:,:) :: lucltrinrow
-    real, pointer, dimension(:,:) :: lucsocinrow
-    real, pointer, dimension(:,:) :: ch4WetSpecrow
-    real, pointer, dimension(:,:) :: wetfdynrow
-    real, pointer, dimension(:,:) :: ch4WetDynrow
-    real, pointer, dimension(:,:) :: ch4soillsrow
-    real, pointer, dimension(:,:,:) :: nh4_massrow
-    real, pointer, dimension(:,:,:) :: no3_massrow
-    real, pointer, dimension(:,:,:) :: nlitrmassrow
-    real, pointer, dimension(:,:,:) :: soilnmasrow
-    real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
-    real, pointer, dimension(:,:,:) :: stemmassrow
-    real, pointer, dimension(:,:,:) :: stemmass_NSrow
-    real, pointer, dimension(:,:,:) :: stemmasssrow
-    real, pointer, dimension(:,:,:) :: rootmassrow
-    real, pointer, dimension(:,:,:) :: rootmass_NSrow
-    real, pointer, dimension(:,:,:) :: rootmasssrow
-    real, pointer, dimension(:,:,:) :: gleafmasrow
-    real, pointer, dimension(:,:,:) :: gleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: gleafmassrow
-    real, pointer, dimension(:,:,:) :: bleafmasrow
-    real, pointer, dimension(:,:) :: gavglairow
-    real, pointer, dimension(:,:,:) :: ngleafmasrow
-    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: ngleafmassrow
-    real, pointer, dimension(:,:,:) :: nbleafmasrow
-    real, pointer, dimension(:,:,:) :: nstemmassrow
-    real, pointer, dimension(:,:,:) :: nstemmass_NSrow
-    real, pointer, dimension(:,:,:) :: nstemmasssrow
-    real, pointer, dimension(:,:,:) :: nrootmassrow
-    real, pointer, dimension(:,:,:) :: nrootmass_NSrow
-    real, pointer, dimension(:,:,:) :: nrootmasssrow
-    real, pointer, dimension(:,:)   :: nvgbiomasrow
-    real, pointer, dimension(:,:,:) :: c2nveg_lrow
-    real, pointer, dimension(:,:,:) :: c2nveg_srow
-    real, pointer, dimension(:,:,:) :: c2nveg_rrow
-    real, pointer, dimension(:,:,:) :: c2nveg_wprow
-    real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-    real, pointer, dimension(:,:,:) :: c2nveg_humusrow
-    real, pointer, dimension(:,:,:) :: slairow
-    real, pointer, dimension(:,:,:) :: ailcbrow
-    real, pointer, dimension(:,:,:) :: flhrlossrow
-    real, pointer, dimension(:,:) :: dstcemls3row
-    integer, pointer, dimension(:,:,:) :: lfstatusrow
-    real, pointer, dimension(:,:) :: vgbiomasrow
-    real, pointer, dimension(:,:) :: vgbiomasnsrow
-    real, pointer, dimension(:,:) :: vgbiomassrow
-    real, pointer, dimension(:,:) :: gavgltmsrow
-    real, pointer, dimension(:,:) :: gavgscmsrow
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:,:,:) :: gppvegrow
+    !real, pointer, dimension(:,:,:) :: leafns2srow
+    !real, pointer, dimension(:,:,:) :: stemns2srow
+    !real, pointer, dimension(:,:,:) :: rootns2srow
+    !real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
+    !real, pointer, dimension(:,:,:) :: nepvegrow
+    !real, pointer, dimension(:,:,:) :: nbpvegrow
+    !real, pointer, dimension(:,:,:) :: nppvegrow
+    !real, pointer, dimension(:,:,:) :: hetroresvegrow
+    !real, pointer, dimension(:,:,:) :: autoresvegrow
+    !real, pointer, dimension(:,:,:,:) :: litresvegrow
+    !real, pointer, dimension(:,:,:,:) :: soilcresvegrow
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    !real, pointer, dimension(:,:,:) :: rmlvegaccrow
+    !real, pointer, dimension(:,:,:) :: rmsvegrow
+    !real, pointer, dimension(:,:,:) :: rmrvegrow
+    !real, pointer, dimension(:,:,:) :: rgvegrow
+    !real, pointer, dimension(:,:,:) :: ailcgrow
+    !real, pointer, dimension(:,:,:) :: emit_co2row
+    !real, pointer, dimension(:,:,:) :: emit_corow
+    !real, pointer, dimension(:,:,:) :: emit_ch4row
+    !real, pointer, dimension(:,:,:) :: emit_nmhcrow
+    !real, pointer, dimension(:,:,:) :: emit_h2row
+    !real, pointer, dimension(:,:,:) :: emit_noxrow
+    !real, pointer, dimension(:,:,:) :: emit_n2orow
+    !real, pointer, dimension(:,:,:) :: emit_pm25row
+    !real, pointer, dimension(:,:,:) :: emit_tpmrow
+    !real, pointer, dimension(:,:,:) :: emit_tcrow
+    !real, pointer, dimension(:,:,:) :: emit_ocrow
+    !real, pointer, dimension(:,:,:) :: emit_bcrow
+    !real, pointer, dimension(:,:) :: burnfracrow
+    !real, pointer, dimension(:,:,:) :: burnvegfrow
+    !real, pointer, dimension(:,:,:) :: smfuncvegrow
+    !real, pointer, dimension(:,:,:) :: btermrow
+    !real, pointer, dimension(:,:) :: ltermrow
+    !real, pointer, dimension(:,:,:) :: mtermrow
+    !real, pointer, dimension(:,:) :: lucemcomrow
+    !real, pointer, dimension(:,:) :: lucltrinrow
+    !real, pointer, dimension(:,:) :: lucsocinrow
+    !real, pointer, dimension(:,:) :: ch4WetSpecrow
+    !real, pointer, dimension(:,:) :: wetfdynrow
+    !real, pointer, dimension(:,:) :: ch4WetDynrow
+    !real, pointer, dimension(:,:) :: ch4soillsrow
+    !real, pointer, dimension(:,:,:) :: nh4_massrow
+    !real, pointer, dimension(:,:,:) :: no3_massrow
+    !real, pointer, dimension(:,:,:) :: nlitrmassrow
+    !real, pointer, dimension(:,:,:) :: soilnmasrow
+    !real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
+    !real, pointer, dimension(:,:,:) :: stemmassrow
+    !real, pointer, dimension(:,:,:) :: stemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: stemmasssrow
+    !real, pointer, dimension(:,:,:) :: rootmassrow
+    !real, pointer, dimension(:,:,:) :: rootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: rootmasssrow
+    !real, pointer, dimension(:,:,:) :: gleafmasrow
+    !real, pointer, dimension(:,:,:) :: gleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: gleafmassrow
+    !real, pointer, dimension(:,:,:) :: bleafmasrow
+    !real, pointer, dimension(:,:) :: gavglairow
+    !real, pointer, dimension(:,:,:) :: ngleafmasrow
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: ngleafmassrow
+    !real, pointer, dimension(:,:,:) :: nbleafmasrow
+    !real, pointer, dimension(:,:,:) :: nstemmassrow
+    !real, pointer, dimension(:,:,:) :: nstemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nstemmasssrow
+    !real, pointer, dimension(:,:,:) :: nrootmassrow
+    !real, pointer, dimension(:,:,:) :: nrootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nrootmasssrow
+    !real, pointer, dimension(:,:)   :: nvgbiomasrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_lrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_srow
+    !real, pointer, dimension(:,:,:) :: c2nveg_rrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_wprow
+    !real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_humusrow
+    !real, pointer, dimension(:,:,:) :: slairow
+    !real, pointer, dimension(:,:,:) :: ailcbrow
+    !real, pointer, dimension(:,:,:) :: flhrlossrow
+    !real, pointer, dimension(:,:) :: dstcemls3row
+    !integer, pointer, dimension(:,:,:) :: lfstatusrow
+    !real, pointer, dimension(:,:) :: vgbiomasrow
+    !real, pointer, dimension(:,:) :: vgbiomasnsrow
+    !real, pointer, dimension(:,:) :: vgbiomassrow
+    !real, pointer, dimension(:,:) :: gavgltmsrow
+    !real, pointer, dimension(:,:) :: gavgscmsrow
 
-    real, pointer, dimension(:,:) :: npprow
-    real, pointer, dimension(:,:) :: neprow
-    real, pointer, dimension(:,:) :: nbprow
-    real, pointer, dimension(:,:) :: gpprow
-    real, pointer, dimension(:,:) :: hetroresrow
-    real, pointer, dimension(:,:) :: autoresrow
-    real, pointer, dimension(:,:) :: soilcresprow
-    real, pointer, dimension(:,:) :: rgrow
-    real, pointer, dimension(:,:) :: litresrow
-    real, pointer, dimension(:,:) :: socresrow
+    !real, pointer, dimension(:,:) :: npprow
+    !real, pointer, dimension(:,:) :: neprow
+    !real, pointer, dimension(:,:) :: nbprow
+    !real, pointer, dimension(:,:) :: gpprow
+    !real, pointer, dimension(:,:) :: hetroresrow
+    !real, pointer, dimension(:,:) :: autoresrow
+    !real, pointer, dimension(:,:) :: soilcresprow
+    !real, pointer, dimension(:,:) :: rgrow
+    !real, pointer, dimension(:,:) :: litresrow
+    !real, pointer, dimension(:,:) :: socresrow
 
-    real, pointer, dimension(:,:) :: nppmossrow
-    real, pointer, dimension(:,:) :: armossrow
-    real, pointer, dimension(:,:,:) :: bmasvegrow
-    real, pointer, dimension(:,:,:) :: cmasvegcrow
-    real, pointer, dimension(:,:,:) :: veghghtrow
-    real, pointer, dimension(:,:,:) :: rootdpthrow
-    real, pointer, dimension(:,:) :: rmlrow
-    real, pointer, dimension(:,:) :: rmsrow
-    real, pointer, dimension(:,:,:) :: tltrleafrow
-    real, pointer, dimension(:,:,:) :: tltrstemrow
-    real, pointer, dimension(:,:,:) :: tltrrootrow
-    real, pointer, dimension(:,:,:) :: leaflitrrow
-    real, pointer, dimension(:,:,:) :: roottemprow
-    real, pointer, dimension(:,:,:) :: afrleafrow
-    real, pointer, dimension(:,:,:) :: afrstemrow
-    real, pointer, dimension(:,:,:) :: afrrootrow
-    real, pointer, dimension(:,:,:) :: wtstatusrow
-    real, pointer, dimension(:,:,:) :: ltstatusrow
-    real, pointer, dimension(:,:) :: rmrrow
+    !real, pointer, dimension(:,:) :: nppmossrow
+    !real, pointer, dimension(:,:) :: armossrow
+    !real, pointer, dimension(:,:,:) :: bmasvegrow
+    !real, pointer, dimension(:,:,:) :: cmasvegcrow
+    !real, pointer, dimension(:,:,:) :: veghghtrow
+    !real, pointer, dimension(:,:,:) :: rootdpthrow
+    !real, pointer, dimension(:,:) :: rmlrow
+    !real, pointer, dimension(:,:) :: rmsrow
+    !real, pointer, dimension(:,:,:) :: tltrleafrow
+    !real, pointer, dimension(:,:,:) :: tltrstemrow
+    !real, pointer, dimension(:,:,:) :: tltrrootrow
+    !real, pointer, dimension(:,:,:) :: leaflitrrow
+    !real, pointer, dimension(:,:,:) :: roottemprow
+    !real, pointer, dimension(:,:,:) :: afrleafrow
+    !real, pointer, dimension(:,:,:) :: afrstemrow
+    !real, pointer, dimension(:,:,:) :: afrrootrow
+    !real, pointer, dimension(:,:,:) :: wtstatusrow
+    !real, pointer, dimension(:,:,:) :: ltstatusrow
+    !real, pointer, dimension(:,:) :: rmrrow
 
-    real, pointer, dimension(:,:,:,:) :: rmatctemrow
-    real, pointer, dimension(:,:) :: dstcemlsrow
-    real, pointer, dimension(:,:) :: litrfallrow
-    real, pointer, dimension(:,:) :: humiftrsrow
+    !real, pointer, dimension(:,:,:,:) :: rmatctemrow
+    !real, pointer, dimension(:,:) :: dstcemlsrow
+    !real, pointer, dimension(:,:) :: litrfallrow
+    !real, pointer, dimension(:,:) :: humiftrsrow
 
-    real, pointer, dimension(:,:)   :: bnfrow
-    real, pointer, dimension(:,:)   :: bnf_anthroprow
-    real, pointer, dimension(:,:)   :: bnf_naturalrow
-    real, pointer, dimension(:,:,:) :: bnfvegrow
-    real, pointer, dimension(:,:)   :: nitrifrow
-    real, pointer, dimension(:,:,:) :: nitrifvegrow
-    real, pointer, dimension(:,:)   :: no_nitrow
-    real, pointer, dimension(:,:,:) :: no_nitvegrow
-    real, pointer, dimension(:,:)   :: no_denitrow
-    real, pointer, dimension(:,:,:) :: no_denitvegrow
-    real, pointer, dimension(:,:)   :: no_nitdenitrow
-    real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitvegrow
-    real, pointer, dimension(:,:)   :: n2o_denitrow
-    real, pointer, dimension(:,:,:) :: n2o_denitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitdenitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2_denitrow
-    real, pointer, dimension(:,:,:) :: n2_denitvegrow
-    real, pointer, dimension(:,:)   :: nvolrow
-    real, pointer, dimension(:,:,:) :: nvolvegrow
-    real, pointer, dimension(:,:)   :: nleachrow
-    real, pointer, dimension(:,:,:) :: nleachvegrow
-    real, pointer, dimension(:,:,:) :: appl_fertrow
-    real, pointer, dimension(:,:,:) :: ndep_nh4row
-    real, pointer, dimension(:,:,:) :: ndep_no3row
+    !real, pointer, dimension(:,:)   :: bnfrow
+    !real, pointer, dimension(:,:)   :: bnf_anthroprow
+    !real, pointer, dimension(:,:)   :: bnf_naturalrow
+    !real, pointer, dimension(:,:,:) :: bnfvegrow
+    !real, pointer, dimension(:,:)   :: nitrifrow
+    !real, pointer, dimension(:,:,:) :: nitrifvegrow
+    !real, pointer, dimension(:,:)   :: no_nitrow
+    !real, pointer, dimension(:,:,:) :: no_nitvegrow
+    !real, pointer, dimension(:,:)   :: no_denitrow
+    !real, pointer, dimension(:,:,:) :: no_denitvegrow
+    !real, pointer, dimension(:,:)   :: no_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_denitrow
+    !real, pointer, dimension(:,:,:) :: n2o_denitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2_denitrow
+    !real, pointer, dimension(:,:,:) :: n2_denitvegrow
+    !real, pointer, dimension(:,:)   :: nvolrow
+    !real, pointer, dimension(:,:,:) :: nvolvegrow
+    !real, pointer, dimension(:,:)   :: nleachrow
+    !real, pointer, dimension(:,:,:) :: nleachvegrow
+    !real, pointer, dimension(:,:,:) :: appl_fertrow
+    !real, pointer, dimension(:,:,:) :: ndep_nh4row
+    !real, pointer, dimension(:,:,:) :: ndep_no3row
     real, pointer, dimension(:,:)   :: ndemand_wprow
     real, pointer, dimension(:,:)   :: ndemand_wp_npprow
-    real, pointer, dimension(:,:,:) :: ndemandveg_wprow
-    real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
-    real, pointer, dimension(:,:)   :: nuptake_p_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_p_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nallocveg_lrow
-    real, pointer, dimension(:,:)   :: nalloc_lrow
-    real, pointer, dimension(:,:,:) :: nallocveg_srow
-    real, pointer, dimension(:,:)   :: nalloc_srow
-    real, pointer, dimension(:,:,:) :: nallocveg_rrow
-    real, pointer, dimension(:,:)   :: nalloc_rrow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_srow
-    real, pointer, dimension(:,:)   :: nresorped_srow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
-    real, pointer, dimension(:,:)   :: nresorped_rrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: nleafns2svegrow
-    real, pointer, dimension(:,:)   :: nleafns2srow
-    real, pointer, dimension(:,:,:) :: nstemns2svegrow
-    real, pointer, dimension(:,:)   :: nstemns2srow
-    real, pointer, dimension(:,:,:) :: nrootns2svegrow
-    real, pointer, dimension(:,:)   :: nrootns2srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_lrow
-    real, pointer, dimension(:,:)   :: nlitr_lrow
-    real, pointer, dimension(:,:,:) :: nlitrveg_srow
-    real, pointer, dimension(:,:)   :: nlitr_srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_rrow
-    real, pointer, dimension(:,:)   :: nlitr_rrow
-    real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
-    real, pointer, dimension(:,:)   :: gl2bl_grass_nflux_gavgrow
-    real, pointer, dimension(:,:,:) :: nhumtrsvegrow
-    real, pointer, dimension(:,:)   :: nhumtrsrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
-    real, pointer, dimension(:,:)   :: nmineral_litrrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
-    real, pointer, dimension(:,:)   :: nmineral_humusrow
-    real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
-    real, pointer, dimension(:,:)   :: nimmobil_nh4row
-    real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
-    real, pointer, dimension(:,:)   :: nimmobil_no3row
-    real, pointer, dimension(:,:,:) :: fNnetlandvegrow
-    real, pointer, dimension(:,:)   :: fNnetlandrow
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
+    !real, pointer, dimension(:,:)   :: nuptake_p_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_p_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nallocveg_lrow
+    !real, pointer, dimension(:,:)   :: nalloc_lrow
+    !real, pointer, dimension(:,:,:) :: nallocveg_srow
+    !real, pointer, dimension(:,:)   :: nalloc_srow
+    !real, pointer, dimension(:,:,:) :: nallocveg_rrow
+    !real, pointer, dimension(:,:)   :: nalloc_rrow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_srow
+    !real, pointer, dimension(:,:)   :: nresorped_srow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
+    !real, pointer, dimension(:,:)   :: nresorped_rrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: nleafns2svegrow
+    !real, pointer, dimension(:,:)   :: nleafns2srow
+    !real, pointer, dimension(:,:,:) :: nstemns2svegrow
+    !real, pointer, dimension(:,:)   :: nstemns2srow
+    !real, pointer, dimension(:,:,:) :: nrootns2svegrow
+    !real, pointer, dimension(:,:)   :: nrootns2srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_lrow
+    !real, pointer, dimension(:,:)   :: nlitr_lrow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_srow
+    !real, pointer, dimension(:,:)   :: nlitr_srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_rrow
+    !real, pointer, dimension(:,:)   :: nlitr_rrow
+    !real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+    !real, pointer, dimension(:,:)   :: gl2bl_grass_nflux_gavgrow
+    !real, pointer, dimension(:,:,:) :: nhumtrsvegrow
+    !real, pointer, dimension(:,:)   :: nhumtrsrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
+    !real, pointer, dimension(:,:)   :: nmineral_litrrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
+    !real, pointer, dimension(:,:)   :: nmineral_humusrow
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
+    !real, pointer, dimension(:,:)   :: nimmobil_nh4row
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
+    !real, pointer, dimension(:,:)   :: nimmobil_no3row
+    !real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+    !real, pointer, dimension(:,:)   :: fNnetlandrow
 
     ! local vars
     real, allocatable, dimension(:) :: gpp_g      !<
@@ -2470,224 +2485,225 @@ contains
 
     ! point pointers
 
-    dofire                => c_switch%dofire
-    lnduseon              => c_switch%lnduseon
-    PFTCompetition        => c_switch%PFTCompetition
-    doperpftoutput        => c_switch%doperpftoutput
-    dopertileoutput       => c_switch%dopertileoutput
-    transientOBSWETF      => c_switch%transientOBSWETF
-    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF
-    Ncycle_on             => c_switch%Ncycle_on
+    associate( &
+    dofire                => c_switch%dofire,                 & !< logical: 
+    lnduseon              => c_switch%lnduseon,               & !< logical: 
+    PFTCompetition        => c_switch%PFTCompetition,         & !< logical: 
+    doperpftoutput        => c_switch%doperpftoutput,         & !< logical: 
+    dopertileoutput       => c_switch%dopertileoutput,        & !< logical: 
+    transientOBSWETF      => c_switch%transientOBSWETF,       & !< logical: 
+    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF,       & !< integer: 
+    Ncycle_on             => c_switch%Ncycle_on,              & !< logical: 
 
-    FAREROT => class_rot%FAREROT
+    FAREROT => class_rot%FAREROT,                             & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
 
-    fcancmxrow        => vrot%fcancmx
-    gppvegrow         => vrot%gppveg
-    leafns2srow       => vrot%leafns2s
-    stemns2srow       => vrot%stemns2s
-    rootns2srow       => vrot%rootns2s
-    re_alloc_s2lrow   => vrot%re_alloc_s2l
-    re_alloc_r2lrow   => vrot%re_alloc_r2l
-    re_alloc_sr2lrow  => vrot%re_alloc_sr2l
-    nepvegrow         => vrot%nepveg
-    nbpvegrow         => vrot%nbpveg
-    nppvegrow         => vrot%nppveg
-    hetroresvegrow    => vrot%hetroresveg
-    autoresvegrow     => vrot%autoresveg
-    litresvegrow      => vrot%litresveg
-    soilcresvegrow    => vrot%soilcresveg
-    rmlvegaccrow      => vrot%rmlvegacc
-    rmsvegrow         => vrot%rmsveg
-    rmrvegrow         => vrot%rmrveg
-    rgvegrow          => vrot%rgveg
-    ailcgrow          => vrot%ailcg
-    emit_co2row       => vrot%emit_co2
-    emit_corow        => vrot%emit_co
-    emit_ch4row       => vrot%emit_ch4
-    emit_nmhcrow      => vrot%emit_nmhc
-    emit_h2row        => vrot%emit_h2
-    emit_noxrow       => vrot%emit_nox
-    emit_n2orow       => vrot%emit_n2o
-    emit_pm25row      => vrot%emit_pm25
-    emit_tpmrow       => vrot%emit_tpm
-    emit_tcrow        => vrot%emit_tc
-    emit_ocrow        => vrot%emit_oc
-    emit_bcrow        => vrot%emit_bc
-    burnfracrow       => vrot%burnfrac
-    burnvegfrow       => vrot%burnvegf
-    smfuncvegrow      => vrot%smfuncveg
-    btermrow          => vrot%bterm
-    ltermrow          => vrot%lterm
-    mtermrow          => vrot%mterm
-    lucemcomrow       => vrot%lucemcom
-    lucltrinrow       => vrot%lucltrin
-    lucsocinrow       => vrot%lucsocin
-    ch4WetSpecrow        => vrot%ch4WetSpec
-    wetfdynrow        => vrot%wetfdyn
-    ch4WetDynrow        => vrot%ch4WetDyn
-    ch4soillsrow      => vrot%ch4_soills
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    nh4_massrow       => vrot%nh4_mass
-    no3_massrow       => vrot%no3_mass
-    nlitrmassrow      => vrot%nlitrmass
-    soilnmasrow       => vrot%soilnmas
-    ngleafmasrow      => vrot%ngleafmas
-    ngleafmas_NSrow    => vrot%ngleafmas_ns
-    ngleafmassrow     => vrot%ngleafmas_s
-    nbleafmasrow      => vrot%nbleafmas
-    nstemmassrow      => vrot%nstemmass
-    nstemmass_NSrow    => vrot%nstemmass_ns
-    nstemmasssrow     => vrot%nstemmass_s
-    nrootmassrow      => vrot%nrootmass
-    nrootmass_NSrow    => vrot%nrootmass_ns
-    nrootmasssrow     => vrot%nrootmass_s
-    nvgbiomas_vegrow  => vrot%nvgbiomas_veg
-    c2nveg_lrow       => vrot%c2nveg_l
-    c2nveg_srow       => vrot%c2nveg_s
-    c2nveg_rrow       => vrot%c2nveg_r
-    c2nveg_wprow      => vrot%c2nveg_wp
-    c2nveg_litrrow    => vrot%c2nveg_litr
-    c2nveg_humusrow   => vrot%c2nveg_humus
-    vgbiomas_vegrow   => vrot%vgbiomas_veg
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg
-    vgbiomass_vegrow  => vrot%vgbiomass_veg
-    stemmassrow       => vrot%stemmass
-    stemmass_NSrow     => vrot%stemmass_ns
-    stemmasssrow      => vrot%stemmass_s
-    rootmassrow       => vrot%rootmass
-    rootmass_NSrow     => vrot%rootmass_ns
-    rootmasssrow      => vrot%rootmass_s
-    flhrlossrow       => vrot%flhrloss
-    dstcemls3row      => vrot%dstcemls3
-    lfstatusrow       => vrot%lfstatus
+    fcancmxrow        => vrot%fcancmx,                        & !< real, dimension(:,:,:) : 
+    gppvegrow         => vrot%gppveg,                         & !< real, dimension(:,:,:) : 
+    leafns2srow       => vrot%leafns2s,                       & !< real, dimension(:,:,:) : 
+    stemns2srow       => vrot%stemns2s,                       & !< real, dimension(:,:,:) : 
+    rootns2srow       => vrot%rootns2s,                       & !< real, dimension(:,:,:) : 
+    re_alloc_s2lrow   => vrot%re_alloc_s2l,                   & !< real, dimension(:,:,:) : 
+    re_alloc_r2lrow   => vrot%re_alloc_r2l,                   & !< real, dimension(:,:,:) : 
+    re_alloc_sr2lrow  => vrot%re_alloc_sr2l,                  & !< real, dimension(:,:,:) : 
+    nepvegrow         => vrot%nepveg,                         & !< real, dimension(:,:,:) : 
+    nbpvegrow         => vrot%nbpveg,                         & !< real, dimension(:,:,:) : 
+    nppvegrow         => vrot%nppveg,                         & !< real, dimension(:,:,:) : 
+    hetroresvegrow    => vrot%hetroresveg,                    & !< real, dimension(:,:,:) : 
+    autoresvegrow     => vrot%autoresveg,                     & !< real, dimension(:,:,:) : 
+    litresvegrow      => vrot%litresveg,                      & !< real, dimension(:,:,:,:) : 
+    soilcresvegrow    => vrot%soilcresveg,                    & !< real, dimension(:,:,:,:) : 
+    rmlvegaccrow      => vrot%rmlvegacc,                      & !< real, dimension(:,:,:) : 
+    rmsvegrow         => vrot%rmsveg,                         & !< real, dimension(:,:,:) : 
+    rmrvegrow         => vrot%rmrveg,                         & !< real, dimension(:,:,:) : 
+    rgvegrow          => vrot%rgveg,                          & !< real, dimension(:,:,:) : 
+    ailcgrow          => vrot%ailcg,                          & !< real, dimension(:,:,:) : 
+    emit_co2row       => vrot%emit_co2,                       & !< real, dimension(:,:,:) : 
+    emit_corow        => vrot%emit_co,                        & !< real, dimension(:,:,:) : 
+    emit_ch4row       => vrot%emit_ch4,                       & !< real, dimension(:,:,:) : 
+    emit_nmhcrow      => vrot%emit_nmhc,                      & !< real, dimension(:,:,:) : 
+    emit_h2row        => vrot%emit_h2,                        & !< real, dimension(:,:,:) : 
+    emit_noxrow       => vrot%emit_nox,                       & !< real, dimension(:,:,:) : 
+    emit_n2orow       => vrot%emit_n2o,                       & !< real, dimension(:,:,:) : 
+    emit_pm25row      => vrot%emit_pm25,                      & !< real, dimension(:,:,:) : 
+    emit_tpmrow       => vrot%emit_tpm,                       & !< real, dimension(:,:,:) : 
+    emit_tcrow        => vrot%emit_tc,                        & !< real, dimension(:,:,:) : 
+    emit_ocrow        => vrot%emit_oc,                        & !< real, dimension(:,:,:) : 
+    emit_bcrow        => vrot%emit_bc,                        & !< real, dimension(:,:,:) : 
+    burnfracrow       => vrot%burnfrac,                       & !< real, dimension(:,:) : 
+    burnvegfrow       => vrot%burnvegf,                       & !< real, dimension(:,:,:) : 
+    smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) : 
+    btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) : 
+    ltermrow          => vrot%lterm,                          & !< real, dimension(:,:) : 
+    mtermrow          => vrot%mterm,                          & !< real, dimension(:,:,:) : 
+    lucemcomrow       => vrot%lucemcom,                       & !< real, dimension(:,:) : 
+    lucltrinrow       => vrot%lucltrin,                       & !< real, dimension(:,:) : 
+    lucsocinrow       => vrot%lucsocin,                       & !< real, dimension(:,:) : 
+    ch4WetSpecrow        => vrot%ch4WetSpec,                  & !< real, dimension(:,:) : 
+    wetfdynrow        => vrot%wetfdyn,                        & !< real, dimension(:,:) : 
+    ch4WetDynrow        => vrot%ch4WetDyn,                    & !< real, dimension(:,:) : 
+    ch4soillsrow      => vrot%ch4_soills,                     & !< real, dimension(:,:) : 
+    litrmassrow       => vrot%litrmass,                       & !< real, dimension(:,:,:,:) : 
+    soilcmasrow       => vrot%soilcmas,                       & !< real, dimension(:,:,:,:) : 
+    nh4_massrow       => vrot%nh4_mass,                       & !< real, dimension(:,:,:) : 
+    no3_massrow       => vrot%no3_mass,                       & !< real, dimension(:,:,:) : 
+    nlitrmassrow      => vrot%nlitrmass,                      & !< real, dimension(:,:,:) : 
+    soilnmasrow       => vrot%soilnmas,                       & !< real, dimension(:,:,:) : 
+    ngleafmasrow      => vrot%ngleafmas,                      & !< real, dimension(:,:,:) : 
+    ngleafmas_NSrow    => vrot%ngleafmas_ns,                  & !< real, dimension(:,:,:) : 
+    ngleafmassrow     => vrot%ngleafmas_s,                    & !< real, dimension(:,:,:) : 
+    nbleafmasrow      => vrot%nbleafmas,                      & !< real, dimension(:,:,:) : 
+    nstemmassrow      => vrot%nstemmass,                      & !< real, dimension(:,:,:) : 
+    nstemmass_NSrow    => vrot%nstemmass_ns,                  & !< real, dimension(:,:,:) : 
+    nstemmasssrow     => vrot%nstemmass_s,                    & !< real, dimension(:,:,:) : 
+    nrootmassrow      => vrot%nrootmass,                      & !< real, dimension(:,:,:) : 
+    nrootmass_NSrow    => vrot%nrootmass_ns,                  & !< real, dimension(:,:,:) : 
+    nrootmasssrow     => vrot%nrootmass_s,                    & !< real, dimension(:,:,:) : 
+    nvgbiomas_vegrow  => vrot%nvgbiomas_veg,                  & !< real, dimension(:,:,:) : 
+    c2nveg_lrow       => vrot%c2nveg_l,                       & !< real, dimension(:,:,:) : 
+    c2nveg_srow       => vrot%c2nveg_s,                       & !< real, dimension(:,:,:) : 
+    c2nveg_rrow       => vrot%c2nveg_r,                       & !< real, dimension(:,:,:) : 
+    c2nveg_wprow      => vrot%c2nveg_wp,                      & !< real, dimension(:,:,:) : 
+    c2nveg_litrrow    => vrot%c2nveg_litr,                    & !< real, dimension(:,:,:) : 
+    c2nveg_humusrow   => vrot%c2nveg_humus,                   & !< real, dimension(:,:,:) : 
+    vgbiomas_vegrow   => vrot%vgbiomas_veg,                   & !< real, dimension(:,:,:) : 
+    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                 & !< real, dimension(:,:,:) : 
+    vgbiomass_vegrow  => vrot%vgbiomass_veg,                  & !< real, dimension(:,:,:) : 
+    stemmassrow       => vrot%stemmass,                       & !< real, dimension(:,:,:) : 
+    stemmass_NSrow     => vrot%stemmass_ns,                   & !< real, dimension(:,:,:) : 
+    stemmasssrow      => vrot%stemmass_s,                     & !< real, dimension(:,:,:) : 
+    rootmassrow       => vrot%rootmass,                       & !< real, dimension(:,:,:) : 
+    rootmass_NSrow     => vrot%rootmass_ns,                   & !< real, dimension(:,:,:) : 
+    rootmasssrow      => vrot%rootmass_s,                     & !< real, dimension(:,:,:) : 
+    dstcemls3row      => vrot%dstcemls3,                      & !< real, dimension(:,:) : 
+    lfstatusrow       => vrot%lfstatus,                       & !< integer, dimension(:,:,:) : 
 
-    npprow            => vrot%npp
-    neprow            => vrot%nep
-    nbprow            => vrot%nbp
-    gpprow            => vrot%gpp
-    hetroresrow       => vrot%hetrores
-    autoresrow        => vrot%autores
-    soilcresprow      => vrot%soilcresp
-    rgrow             => vrot%rg
-    litresrow         => vrot%litres
-    socresrow         => vrot%socres
-    vgbiomasrow       => vrot%vgbiomas
-    vgbiomasnsrow     => vrot%vgbiomas_ns
-    vgbiomassrow      => vrot%vgbiomas_s
-    gavgltmsrow       => vrot%gavgltms
-    gavgscmsrow       => vrot%gavgscms
+    npprow            => vrot%npp,                            & !< real, dimension(:,:) : 
+    neprow            => vrot%nep,                            & !< real, dimension(:,:) : 
+    nbprow            => vrot%nbp,                            & !< real, dimension(:,:) : 
+    gpprow            => vrot%gpp,                            & !< real, dimension(:,:) : 
+    hetroresrow       => vrot%hetrores,                       & !< real, dimension(:,:) : 
+    autoresrow        => vrot%autores,                        & !< real, dimension(:,:) : 
+    soilcresprow      => vrot%soilcresp,                      & !< real, dimension(:,:) : 
+    rgrow             => vrot%rg,                             & !< real, dimension(:,:) : 
+    litresrow         => vrot%litres,                         & !< real, dimension(:,:) : 
+    socresrow         => vrot%socres,                         & !< real, dimension(:,:) : 
+    vgbiomasrow       => vrot%vgbiomas,                       & !< real, dimension(:,:) : 
+    vgbiomasnsrow     => vrot%vgbiomas_ns,                    & !< real, dimension(:,:) : 
+    vgbiomassrow      => vrot%vgbiomas_s,                     & !< real, dimension(:,:) : 
+    gavgltmsrow       => vrot%gavgltms,                       & !< real, dimension(:,:) : 
+    gavgscmsrow       => vrot%gavgscms,                       & !< real, dimension(:,:) : 
 
-    nppmossrow         => vrot%nppmoss
-    armossrow          => vrot%armoss
+    nppmossrow         => vrot%nppmoss,                       & !< real, dimension(:,:) : 
+    armossrow          => vrot%armoss,                        & !< real, dimension(:,:) : 
 
-    bmasvegrow        => vrot%bmasveg
-    cmasvegcrow       => vrot%cmasvegc
-    veghghtrow        => vrot%veghght
-    rootdpthrow       => vrot%rootdpth
-    rmlrow            => vrot%rml
-    rmsrow            => vrot%rms
-    tltrleafrow       => vrot%tltrleaf
-    tltrstemrow       => vrot%tltrstem
-    tltrrootrow       => vrot%tltrroot
-    leaflitrrow       => vrot%leaflitr
-    roottemprow       => vrot%roottemp
-    afrleafrow        => vrot%afrleaf
-    afrstemrow        => vrot%afrstem
-    afrrootrow        => vrot%afrroot
-    wtstatusrow       => vrot%wtstatus
-    ltstatusrow       => vrot%ltstatus
-    rmrrow            => vrot%rmr
-    gleafmasrow       => vrot%gleafmas
-    gleafmas_NSrow     => vrot%gleafmas_ns
-    gleafmassrow      => vrot%gleafmas_s
-    bleafmasrow       => vrot%bleafmas
-    gavglairow        => vrot%gavglai
-    slairow           => vrot%slai
-    ailcbrow          => vrot%ailcb
-    flhrlossrow       => vrot%flhrloss
-    rmatctemrow       => vrot%rmatctem
-    dstcemlsrow       => vrot%dstcemls
-    litrfallrow       => vrot%litrfall
-    humiftrsrow       => vrot%humiftrs
-    bnfrow            => vrot%bnf
-    bnf_anthroprow    => vrot%bnf_anthrop
-    bnf_naturalrow    => vrot%bnf_natural
-    bnfvegrow         => vrot%bnfveg
-    nitrifrow         => vrot%nitrif
-    nitrifvegrow      => vrot%nitrifveg
-    no_nitrow         => vrot%no_nit
-    no_nitvegrow      => vrot%no_nitveg
-    no_denitrow       => vrot%no_denit
-    no_denitvegrow    => vrot%no_denitveg
-    no_nitdenitrow    => vrot%no_nitdenit
-    no_nitdenitvegrow => vrot%no_nitdenitveg
-    n2o_nitrow        => vrot%n2o_nit
-    n2o_nitvegrow     => vrot%n2o_nitveg
-    n2o_denitrow      => vrot%n2o_denit
-    n2o_denitvegrow   => vrot%n2o_denitveg
-    n2o_nitdenitrow   => vrot%n2o_nitdenit
-    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
-    n2_denitrow       => vrot%n2_denit
-    n2_denitvegrow    => vrot%n2_denitveg
-    nvolrow           => vrot%nvol
-    nvolvegrow        => vrot%nvolveg
-    nleachrow         => vrot%nleach
-    nleachvegrow      => vrot%nleachveg
-    appl_fertrow      => vrot%appl_fert
-    ndep_nh4row       => vrot%ndep_nh4
-    ndep_no3row       => vrot%ndep_no3
-    ndemandveg_wprow  => vrot%ndemandveg_wp
-    ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp
-    nuptake_p_nh4row         => vrot%nuptake_p_nh4
-    nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4
-    nuptake_p_no3row         => vrot%nuptake_p_no3
-    nuptakeveg_p_no3row      => vrot%nuptakeveg_p_no3
-    nuptake_a_actl_nh4row    => vrot%nuptake_a_actl_nh4
-    nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4
-    nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3
-    nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3
-    nallocveg_lrow       => vrot%nallocveg_l
-    nalloc_lrow          => vrot%nalloc_l
-    nallocveg_srow       => vrot%nallocveg_s
-    nalloc_srow          => vrot%nalloc_s
-    nallocveg_rrow       => vrot%nallocveg_r
-    nalloc_rrow          => vrot%nalloc_r
-    nresorpedveg_srow    => vrot%nresorpedveg_s
-    nresorped_srow       => vrot%nresorped_s
-    nresorpedveg_rrow    => vrot%nresorpedveg_r
-    nresorped_rrow       => vrot%nresorped_r
-    nre_allocveg_s2lrow  => vrot%nre_allocveg_s2l
-    nre_alloc_s2lrow     => vrot%nre_alloc_s2l
-    nre_allocveg_r2lrow  => vrot%nre_allocveg_r2l
-    nre_alloc_r2lrow     => vrot%nre_alloc_r2l
-    nleafns2svegrow      => vrot%nleafns2sveg
-    nleafns2srow         => vrot%nleafns2s
-    nstemns2svegrow      => vrot%nstemns2sveg
-    nstemns2srow         => vrot%nstemns2s
-    nrootns2svegrow      => vrot%nrootns2sveg
-    nrootns2srow         => vrot%nrootns2s
-    nlitrveg_lrow        => vrot%nlitrveg_l
-    nlitr_lrow           => vrot%nlitr_l
-    nlitrveg_srow        => vrot%nlitrveg_s
-    nlitr_srow           => vrot%nlitr_s
-    nlitrveg_rrow        => vrot%nlitrveg_r
-    nlitr_rrow           => vrot%nlitr_r
-    gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux
-    gl2bl_grass_nflux_gavgrow => vrot%gl2bl_grass_nflux_gavg
-    nhumtrsvegrow        => vrot%nhumtrsveg
-    nhumtrsrow           => vrot%nhumtrs
-    nmineralveg_litrrow  => vrot%nmineralveg_litr
-    nmineral_litrrow     => vrot%nmineral_litr
-    nmineralveg_humusrow => vrot%nmineralveg_humus
-    nmineral_humusrow    => vrot%nmineral_humus
-    nimmobilveg_nh4row   => vrot%nimmobilveg_nh4
-    nimmobil_nh4row      => vrot%nimmobil_nh4
-    nimmobilveg_no3row   => vrot%nimmobilveg_no3
-    nimmobil_no3row      => vrot%nimmobil_no3
-    fNnetlandvegrow      => vrot%fNnetlandveg
-    fNnetlandrow         => vrot%fNnetland
-    nvgbiomasrow         => vrot%nvgbiomas
+    bmasvegrow        => vrot%bmasveg,                        & !< real, dimension(:,:,:) : 
+    cmasvegcrow       => vrot%cmasvegc,                       & !< real, dimension(:,:,:) : 
+    veghghtrow        => vrot%veghght,                        & !< real, dimension(:,:,:) : 
+    rootdpthrow       => vrot%rootdpth,                       & !< real, dimension(:,:,:) : 
+    rmlrow            => vrot%rml,                            & !< real, dimension(:,:) : 
+    rmsrow            => vrot%rms,                            & !< real, dimension(:,:) : 
+    tltrleafrow       => vrot%tltrleaf,                       & !< real, dimension(:,:,:) : 
+    tltrstemrow       => vrot%tltrstem,                       & !< real, dimension(:,:,:) : 
+    tltrrootrow       => vrot%tltrroot,                       & !< real, dimension(:,:,:) : 
+    leaflitrrow       => vrot%leaflitr,                       & !< real, dimension(:,:,:) : 
+    roottemprow       => vrot%roottemp,                       & !< real, dimension(:,:,:) : 
+    afrleafrow        => vrot%afrleaf,                        & !< real, dimension(:,:,:) : 
+    afrstemrow        => vrot%afrstem,                        & !< real, dimension(:,:,:) : 
+    afrrootrow        => vrot%afrroot,                        & !< real, dimension(:,:,:) : 
+    wtstatusrow       => vrot%wtstatus,                       & !< real, dimension(:,:,:) : 
+    ltstatusrow       => vrot%ltstatus,                       & !< real, dimension(:,:,:) : 
+    rmrrow            => vrot%rmr,                            & !< real, dimension(:,:) : 
+    gleafmasrow       => vrot%gleafmas,                       & !< real, dimension(:,:,:) : 
+    gleafmas_NSrow     => vrot%gleafmas_ns,                   & !< real, dimension(:,:,:) : 
+    gleafmassrow      => vrot%gleafmas_s,                     & !< real, dimension(:,:,:) : 
+    bleafmasrow       => vrot%bleafmas,                       & !< real, dimension(:,:,:) : 
+    gavglairow        => vrot%gavglai,                        & !< real, dimension(:,:) : 
+    slairow           => vrot%slai,                           & !< real, dimension(:,:,:) : 
+    ailcbrow          => vrot%ailcb,                          & !< real, dimension(:,:,:) : 
+    flhrlossrow       => vrot%flhrloss,                       & !< real, dimension(:,:,:) : 
+    rmatctemrow       => vrot%rmatctem,                       & !< real, dimension(:,:,:,:) : 
+    dstcemlsrow       => vrot%dstcemls,                       & !< real, dimension(:,:) : 
+    litrfallrow       => vrot%litrfall,                       & !< real, dimension(:,:) : 
+    humiftrsrow       => vrot%humiftrs,                       & !< real, dimension(:,:) : 
+    bnfrow            => vrot%bnf,                            & !< real, dimension(:,:)   : 
+    bnf_anthroprow    => vrot%bnf_anthrop,                    & !< real, dimension(:,:)   : 
+    bnf_naturalrow    => vrot%bnf_natural,                    & !< real, dimension(:,:)   : 
+    bnfvegrow         => vrot%bnfveg,                         & !< real, dimension(:,:,:) : 
+    nitrifrow         => vrot%nitrif,                         & !< real, dimension(:,:)   : 
+    nitrifvegrow      => vrot%nitrifveg,                      & !< real, dimension(:,:,:) : 
+    no_nitrow         => vrot%no_nit,                         & !< real, dimension(:,:)   : 
+    no_nitvegrow      => vrot%no_nitveg,                      & !< real, dimension(:,:,:) : 
+    no_denitrow       => vrot%no_denit,                       & !< real, dimension(:,:)   : 
+    no_denitvegrow    => vrot%no_denitveg,                    & !< real, dimension(:,:,:) : 
+    no_nitdenitrow    => vrot%no_nitdenit,                    & !< real, dimension(:,:)   : 
+    no_nitdenitvegrow => vrot%no_nitdenitveg,                 & !< real, dimension(:,:,:) : 
+    n2o_nitrow        => vrot%n2o_nit,                        & !< real, dimension(:,:)   : 
+    n2o_nitvegrow     => vrot%n2o_nitveg,                     & !< real, dimension(:,:,:) : 
+    n2o_denitrow      => vrot%n2o_denit,                      & !< real, dimension(:,:)   : 
+    n2o_denitvegrow   => vrot%n2o_denitveg,                   & !< real, dimension(:,:,:) : 
+    n2o_nitdenitrow   => vrot%n2o_nitdenit,                   & !< real, dimension(:,:)   : 
+    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg,                & !< real, dimension(:,:,:) : 
+    n2_denitrow       => vrot%n2_denit,                       & !< real, dimension(:,:)   : 
+    n2_denitvegrow    => vrot%n2_denitveg,                    & !< real, dimension(:,:,:) : 
+    nvolrow           => vrot%nvol,                           & !< real, dimension(:,:)   : 
+    nvolvegrow        => vrot%nvolveg,                        & !< real, dimension(:,:,:) : 
+    nleachrow         => vrot%nleach,                         & !< real, dimension(:,:)   : 
+    nleachvegrow      => vrot%nleachveg,                      & !< real, dimension(:,:,:) : 
+    appl_fertrow      => vrot%appl_fert,                      & !< real, dimension(:,:,:) : 
+    ndep_nh4row       => vrot%ndep_nh4,                       & !< real, dimension(:,:,:) : 
+    ndep_no3row       => vrot%ndep_no3,                       & !< real, dimension(:,:,:) : 
+    ndemandveg_wprow  => vrot%ndemandveg_wp,                  & !< real, dimension(:,:,:) : 
+    ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp,       & !< real, dimension(:,:,:) : 
+    nuptake_p_nh4row         => vrot%nuptake_p_nh4,           & !< real, dimension(:,:)   : 
+    nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4,        & !< real, dimension(:,:,:) : 
+    nuptake_p_no3row         => vrot%nuptake_p_no3,           & !< real, dimension(:,:)   : 
+    nuptakeveg_p_no3row      => vrot%nuptakeveg_p_no3,        & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_nh4row    => vrot%nuptake_a_actl_nh4,      & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4,   & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3,      & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3,   & !< real, dimension(:,:,:) : 
+    nallocveg_lrow       => vrot%nallocveg_l,                 & !< real, dimension(:,:,:) : 
+    nalloc_lrow          => vrot%nalloc_l,                    & !< real, dimension(:,:)   : 
+    nallocveg_srow       => vrot%nallocveg_s,                 & !< real, dimension(:,:,:) : 
+    nalloc_srow          => vrot%nalloc_s,                    & !< real, dimension(:,:)   : 
+    nallocveg_rrow       => vrot%nallocveg_r,                 & !< real, dimension(:,:,:) : 
+    nalloc_rrow          => vrot%nalloc_r,                    & !< real, dimension(:,:)   : 
+    nresorpedveg_srow    => vrot%nresorpedveg_s,              & !< real, dimension(:,:,:) : 
+    nresorped_srow       => vrot%nresorped_s,                 & !< real, dimension(:,:)   : 
+    nresorpedveg_rrow    => vrot%nresorpedveg_r,              & !< real, dimension(:,:,:) : 
+    nresorped_rrow       => vrot%nresorped_r,                 & !< real, dimension(:,:)   : 
+    nre_allocveg_s2lrow  => vrot%nre_allocveg_s2l,            & !< real, dimension(:,:,:) : 
+    nre_alloc_s2lrow     => vrot%nre_alloc_s2l,               & !< real, dimension(:,:)   : 
+    nre_allocveg_r2lrow  => vrot%nre_allocveg_r2l,            & !< real, dimension(:,:,:) : 
+    nre_alloc_r2lrow     => vrot%nre_alloc_r2l,               & !< real, dimension(:,:)   : 
+    nleafns2svegrow      => vrot%nleafns2sveg,                & !< real, dimension(:,:,:) : 
+    nleafns2srow         => vrot%nleafns2s,                   & !< real, dimension(:,:)   : 
+    nstemns2svegrow      => vrot%nstemns2sveg,                & !< real, dimension(:,:,:) : 
+    nstemns2srow         => vrot%nstemns2s,                   & !< real, dimension(:,:)   : 
+    nrootns2svegrow      => vrot%nrootns2sveg,                & !< real, dimension(:,:,:) : 
+    nrootns2srow         => vrot%nrootns2s,                   & !< real, dimension(:,:)   : 
+    nlitrveg_lrow        => vrot%nlitrveg_l,                  & !< real, dimension(:,:,:) : 
+    nlitr_lrow           => vrot%nlitr_l,                     & !< real, dimension(:,:)   : 
+    nlitrveg_srow        => vrot%nlitrveg_s,                  & !< real, dimension(:,:,:) : 
+    nlitr_srow           => vrot%nlitr_s,                     & !< real, dimension(:,:)   : 
+    nlitrveg_rrow        => vrot%nlitrveg_r,                  & !< real, dimension(:,:,:) : 
+    nlitr_rrow           => vrot%nlitr_r,                     & !< real, dimension(:,:)   : 
+    gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux,           & !< real, dimension(:,:,:) : 
+    gl2bl_grass_nflux_gavgrow => vrot%gl2bl_grass_nflux_gavg, & !< real, dimension(:,:)   : 
+    nhumtrsvegrow        => vrot%nhumtrsveg,                  & !< real, dimension(:,:,:) : 
+    nhumtrsrow           => vrot%nhumtrs,                     & !< real, dimension(:,:)   : 
+    nmineralveg_litrrow  => vrot%nmineralveg_litr,            & !< real, dimension(:,:,:) : 
+    nmineral_litrrow     => vrot%nmineral_litr,               & !< real, dimension(:,:)   : 
+    nmineralveg_humusrow => vrot%nmineralveg_humus,           & !< real, dimension(:,:,:) : 
+    nmineral_humusrow    => vrot%nmineral_humus,              & !< real, dimension(:,:)   : 
+    nimmobilveg_nh4row   => vrot%nimmobilveg_nh4,             & !< real, dimension(:,:,:) : 
+    nimmobil_nh4row      => vrot%nimmobil_nh4,                & !< real, dimension(:,:)   : 
+    nimmobilveg_no3row   => vrot%nimmobilveg_no3,             & !< real, dimension(:,:,:) : 
+    nimmobil_no3row      => vrot%nimmobil_no3,                & !< real, dimension(:,:)   : 
+    fNnetlandvegrow      => vrot%fNnetlandveg,                & !< real, dimension(:,:,:) : 
+    fNnetlandrow         => vrot%fNnetland,                   & !< real, dimension(:,:)   : 
+    nvgbiomasrow         => vrot%nvgbiomas                    & !< real, dimension(:,:)   : 
+    )
 
     ! Allocate the grid average and tile average structures
     allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest), &
@@ -3378,6 +3394,7 @@ contains
                nmineral_litr_t,nmineral_humus_t,nimmobil_nh4_t,nimmobil_no3_t,nvgbiomas_t,fNnetland_t , &
                rootmass_t,litrmass_t,gleafmas_t,bleafmas_t,soilcmas_t,emit_co2_t,emit_ch4_t,smfuncveg_t)
 
+    end associate
   end subroutine ctem_daily_aw
   !! @}
 
@@ -3413,568 +3430,568 @@ contains
 
     ! pointers
 
-    logical, pointer :: dofire
-    logical, pointer :: lnduseon
-    logical, pointer :: Ncycle_on
-    logical, pointer :: PFTCompetition
-    logical, pointer :: doperpftoutput
-    logical, pointer :: dopertileoutput
-    logical, pointer :: transientOBSWETF
-    integer, pointer :: fixedYearOBSWETF
-    integer, pointer :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
+    !logical, pointer :: dofire
+    !logical, pointer :: lnduseon
+    !logical, pointer :: Ncycle_on
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: doperpftoutput
+    !logical, pointer :: dopertileoutput
+    !logical, pointer :: transientOBSWETF
+    !integer, pointer :: fixedYearOBSWETF
+    !integer, pointer :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
     !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
     !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
     !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
-    real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
+    !real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
 
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:,:) :: laimaxg_mo
-    real, pointer, dimension(:,:,:) :: stemmass_mo
-    real, pointer, dimension(:,:,:) :: stemmass_NS_mo
-    real, pointer, dimension(:,:,:) :: stemmasss_mo
-    real, pointer, dimension(:,:,:) :: gleafmas_mo
-    real, pointer, dimension(:,:,:) :: gleafmas_NS_mo
-    real, pointer, dimension(:,:,:) :: gleafmass_mo
-    real, pointer, dimension(:,:,:) :: rootmass_mo
-    real, pointer, dimension(:,:,:) :: rootmass_NS_mo
-    real, pointer, dimension(:,:,:) :: rootmasss_mo
-    real, pointer, dimension(:,:,:) :: litrfallveg_mo
-    real, pointer, dimension(:,:,:) :: humiftrsveg_mo
-    real, pointer, dimension(:,:,:) :: npp_mo
-    real, pointer, dimension(:,:,:) :: gpp_mo
-    real, pointer, dimension(:,:,:) :: vcmax0_mo
-    real, pointer, dimension(:,:,:) :: leafns2s_mo
-    real, pointer, dimension(:,:,:) :: stemns2s_mo
-    real, pointer, dimension(:,:,:) :: rootns2s_mo
-    real, pointer, dimension(:,:,:) :: re_alloc_s2l_mo
-    real, pointer, dimension(:,:,:) :: re_alloc_r2l_mo
-    real, pointer, dimension(:,:,:) :: re_alloc_sr2l_mo
-    real, pointer, dimension(:,:,:) :: vgbiomas_mo
-    real, pointer, dimension(:,:,:) :: vgbiomasns_mo
-    real, pointer, dimension(:,:,:) :: vgbiomass_mo
-    real, pointer, dimension(:,:,:) :: autores_mo
-    real, pointer, dimension(:,:,:) :: soilres_mo
-    real, pointer, dimension(:,:,:) :: totcmass_mo
-    real, pointer, dimension(:,:,:,:) :: litrmass_mo
-    real, pointer, dimension(:,:,:,:) :: soilcmas_mo
-    real, pointer, dimension(:,:,:,:) :: litres_mo
-    real, pointer, dimension(:,:,:,:) :: soilcres_mo
-    real, pointer, dimension(:,:,:) :: nh4_mass_mo
-    real, pointer, dimension(:,:,:) :: no3_mass_mo
-    real, pointer, dimension(:,:,:) :: ngleafmas_mo
-    real, pointer, dimension(:,:,:) :: ngleafmas_NS_mo
-    real, pointer, dimension(:,:,:) :: ngleafmass_mo
-    real, pointer, dimension(:,:,:) :: nbleafmas_mo
-    real, pointer, dimension(:,:,:) :: nstemmass_mo
-    real, pointer, dimension(:,:,:) :: nstemmass_NS_mo
-    real, pointer, dimension(:,:,:) :: nstemmasss_mo
-    real, pointer, dimension(:,:,:) :: nrootmass_mo
-    real, pointer, dimension(:,:,:) :: nrootmass_NS_mo
-    real, pointer, dimension(:,:,:) :: nrootmasss_mo
-    real, pointer, dimension(:,:,:) :: c2n_l_mo
-    real, pointer, dimension(:,:,:) :: c2n_s_mo
-    real, pointer, dimension(:,:,:) :: c2n_r_mo
-    real, pointer, dimension(:,:,:) :: c2n_wp_mo
-    real, pointer, dimension(:,:,:) :: c2n_litr_mo
-    real, pointer, dimension(:,:,:) :: c2n_humus_mo
-    real, pointer, dimension(:,:,:) :: nlitrmass_mo
-    real, pointer, dimension(:,:,:) :: soilnmas_mo
-    real, pointer, dimension(:,:,:) :: nvgbiomas_mo
-    real, pointer, dimension(:,:,:) :: nep_mo
-    real, pointer, dimension(:,:,:) :: hetrores_mo
-    real, pointer, dimension(:,:,:) :: nbp_mo
-    real, pointer, dimension(:,:,:) :: emit_co2_mo
-    real, pointer, dimension(:,:,:) :: emit_co_mo
-    real, pointer, dimension(:,:,:) :: emit_ch4_mo
-    real, pointer, dimension(:,:,:) :: emit_nmhc_mo
-    real, pointer, dimension(:,:,:) :: emit_h2_mo
-    real, pointer, dimension(:,:,:) :: emit_nox_mo
-    real, pointer, dimension(:,:,:) :: emit_n2o_mo
-    real, pointer, dimension(:,:,:) :: emit_pm25_mo
-    real, pointer, dimension(:,:,:) :: emit_tpm_mo
-    real, pointer, dimension(:,:,:) :: emit_tc_mo
-    real, pointer, dimension(:,:,:) :: emit_oc_mo
-    real, pointer, dimension(:,:,:) :: emit_bc_mo
-    real, pointer, dimension(:,:,:) :: bterm_mo
-    real, pointer, dimension(:,:,:) :: mterm_mo
-    real, pointer, dimension(:,:,:) :: burnfrac_mo
-    real, pointer, dimension(:,:,:) :: smfuncveg_mo
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:,:,:) :: laimaxg_mo
+    !real, pointer, dimension(:,:,:) :: stemmass_mo
+    !real, pointer, dimension(:,:,:) :: stemmass_NS_mo
+    !real, pointer, dimension(:,:,:) :: stemmasss_mo
+    !real, pointer, dimension(:,:,:) :: gleafmas_mo
+    !real, pointer, dimension(:,:,:) :: gleafmas_NS_mo
+    !real, pointer, dimension(:,:,:) :: gleafmass_mo
+    !real, pointer, dimension(:,:,:) :: rootmass_mo
+    !real, pointer, dimension(:,:,:) :: rootmass_NS_mo
+    !real, pointer, dimension(:,:,:) :: rootmasss_mo
+    !real, pointer, dimension(:,:,:) :: litrfallveg_mo
+    !real, pointer, dimension(:,:,:) :: humiftrsveg_mo
+    !real, pointer, dimension(:,:,:) :: npp_mo
+    !real, pointer, dimension(:,:,:) :: gpp_mo
+    !real, pointer, dimension(:,:,:) :: vcmax0_mo
+    !real, pointer, dimension(:,:,:) :: leafns2s_mo
+    !real, pointer, dimension(:,:,:) :: stemns2s_mo
+    !real, pointer, dimension(:,:,:) :: rootns2s_mo
+    !real, pointer, dimension(:,:,:) :: re_alloc_s2l_mo
+    !real, pointer, dimension(:,:,:) :: re_alloc_r2l_mo
+    !real, pointer, dimension(:,:,:) :: re_alloc_sr2l_mo
+    !real, pointer, dimension(:,:,:) :: vgbiomas_mo
+    !real, pointer, dimension(:,:,:) :: vgbiomasns_mo
+    !real, pointer, dimension(:,:,:) :: vgbiomass_mo
+    !real, pointer, dimension(:,:,:) :: autores_mo
+    !real, pointer, dimension(:,:,:) :: soilres_mo
+    !real, pointer, dimension(:,:,:) :: totcmass_mo
+    !real, pointer, dimension(:,:,:,:) :: litrmass_mo
+    !real, pointer, dimension(:,:,:,:) :: soilcmas_mo
+    !real, pointer, dimension(:,:,:,:) :: litres_mo
+    !real, pointer, dimension(:,:,:,:) :: soilcres_mo
+    !real, pointer, dimension(:,:,:) :: nh4_mass_mo
+    !real, pointer, dimension(:,:,:) :: no3_mass_mo
+    !real, pointer, dimension(:,:,:) :: ngleafmas_mo
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NS_mo
+    !real, pointer, dimension(:,:,:) :: ngleafmass_mo
+    !real, pointer, dimension(:,:,:) :: nbleafmas_mo
+    !real, pointer, dimension(:,:,:) :: nstemmass_mo
+    !real, pointer, dimension(:,:,:) :: nstemmass_NS_mo
+    !real, pointer, dimension(:,:,:) :: nstemmasss_mo
+    !real, pointer, dimension(:,:,:) :: nrootmass_mo
+    !real, pointer, dimension(:,:,:) :: nrootmass_NS_mo
+    !real, pointer, dimension(:,:,:) :: nrootmasss_mo
+    !real, pointer, dimension(:,:,:) :: c2n_l_mo
+    !real, pointer, dimension(:,:,:) :: c2n_s_mo
+    !real, pointer, dimension(:,:,:) :: c2n_r_mo
+    !real, pointer, dimension(:,:,:) :: c2n_wp_mo
+    !real, pointer, dimension(:,:,:) :: c2n_litr_mo
+    !real, pointer, dimension(:,:,:) :: c2n_humus_mo
+    !real, pointer, dimension(:,:,:) :: nlitrmass_mo
+    !real, pointer, dimension(:,:,:) :: soilnmas_mo
+    !real, pointer, dimension(:,:,:) :: nvgbiomas_mo
+    !real, pointer, dimension(:,:,:) :: nep_mo
+    !real, pointer, dimension(:,:,:) :: hetrores_mo
+    !real, pointer, dimension(:,:,:) :: nbp_mo
+    !real, pointer, dimension(:,:,:) :: emit_co2_mo
+    !real, pointer, dimension(:,:,:) :: emit_co_mo
+    !real, pointer, dimension(:,:,:) :: emit_ch4_mo
+    !real, pointer, dimension(:,:,:) :: emit_nmhc_mo
+    !real, pointer, dimension(:,:,:) :: emit_h2_mo
+    !real, pointer, dimension(:,:,:) :: emit_nox_mo
+    !real, pointer, dimension(:,:,:) :: emit_n2o_mo
+    !real, pointer, dimension(:,:,:) :: emit_pm25_mo
+    !real, pointer, dimension(:,:,:) :: emit_tpm_mo
+    !real, pointer, dimension(:,:,:) :: emit_tc_mo
+    !real, pointer, dimension(:,:,:) :: emit_oc_mo
+    !real, pointer, dimension(:,:,:) :: emit_bc_mo
+    !real, pointer, dimension(:,:,:) :: bterm_mo
+    !real, pointer, dimension(:,:,:) :: mterm_mo
+    !real, pointer, dimension(:,:,:) :: burnfrac_mo
+    !real, pointer, dimension(:,:,:) :: smfuncveg_mo
 
-    real, pointer, dimension(:,:,:) :: bnf_mo
-    real, pointer, dimension(:,:,:) :: bnf_anthrop_mo
-    real, pointer, dimension(:,:,:) :: bnf_natural_mo
-    real, pointer, dimension(:,:,:) :: nitrif_mo
-    real, pointer, dimension(:,:,:) :: no_nit_mo
-    real, pointer, dimension(:,:,:) :: no_denit_mo
-    real, pointer, dimension(:,:,:) :: no_nitdenit_mo
-    real, pointer, dimension(:,:,:) :: n2o_nit_mo
-    real, pointer, dimension(:,:,:) :: n2o_denit_mo
-    real, pointer, dimension(:,:,:) :: n2o_nitdenit_mo
-    real, pointer, dimension(:,:,:) :: n2_denit_mo
-    real, pointer, dimension(:,:,:) :: nvol_mo
-    real, pointer, dimension(:,:,:) :: nleach_mo
-    real, pointer, dimension(:,:,:) :: appl_fert_mo
-    real, pointer, dimension(:,:,:) :: ndep_nh4_mo
-    real, pointer, dimension(:,:,:) :: ndep_no3_mo
-    real, pointer, dimension(:,:,:) :: ndemand_wp_mo
-    real, pointer, dimension(:,:,:) :: ndemand_wp_npp_mo
-    real, pointer, dimension(:,:,:) :: nuptake_p_nh4_mo
-    real, pointer, dimension(:,:,:) :: nuptake_p_no3_mo
-    real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_mo
-    real, pointer, dimension(:,:,:) :: nuptake_a_actl_no3_mo
-    real, pointer, dimension(:,:,:) :: nalloc_l_mo
-    real, pointer, dimension(:,:,:) :: nalloc_s_mo
-    real, pointer, dimension(:,:,:) :: nalloc_r_mo
-    real, pointer, dimension(:,:,:) :: nresorped_s_mo
-    real, pointer, dimension(:,:,:) :: nresorped_r_mo
-    real, pointer, dimension(:,:,:) :: nre_alloc_s2l_mo
-    real, pointer, dimension(:,:,:) :: nre_alloc_r2l_mo
-    real, pointer, dimension(:,:,:) :: nleafns2s_mo
-    real, pointer, dimension(:,:,:) :: nstemns2s_mo
-    real, pointer, dimension(:,:,:) :: nrootns2s_mo
-    real, pointer, dimension(:,:,:) :: nlitr_l_mo
-    real, pointer, dimension(:,:,:) :: nlitr_s_mo
-    real, pointer, dimension(:,:,:) :: nlitr_r_mo
-    real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_mo
-    real, pointer, dimension(:,:,:) :: nhumtrs_mo
-    real, pointer, dimension(:,:,:) :: nmineral_litr_mo
-    real, pointer, dimension(:,:,:) :: nmineral_humus_mo
-    real, pointer, dimension(:,:,:) :: nimmobil_nh4_mo
-    real, pointer, dimension(:,:,:) :: nimmobil_no3_mo
-    real, pointer, dimension(:,:,:) :: fNnetland_mo
+    !real, pointer, dimension(:,:,:) :: bnf_mo
+    !real, pointer, dimension(:,:,:) :: bnf_anthrop_mo
+    !real, pointer, dimension(:,:,:) :: bnf_natural_mo
+    !real, pointer, dimension(:,:,:) :: nitrif_mo
+    !real, pointer, dimension(:,:,:) :: no_nit_mo
+    !real, pointer, dimension(:,:,:) :: no_denit_mo
+    !real, pointer, dimension(:,:,:) :: no_nitdenit_mo
+    !real, pointer, dimension(:,:,:) :: n2o_nit_mo
+    !real, pointer, dimension(:,:,:) :: n2o_denit_mo
+    !real, pointer, dimension(:,:,:) :: n2o_nitdenit_mo
+    !real, pointer, dimension(:,:,:) :: n2_denit_mo
+    !real, pointer, dimension(:,:,:) :: nvol_mo
+    !real, pointer, dimension(:,:,:) :: nleach_mo
+    !real, pointer, dimension(:,:,:) :: appl_fert_mo
+    !real, pointer, dimension(:,:,:) :: ndep_nh4_mo
+    !real, pointer, dimension(:,:,:) :: ndep_no3_mo
+    !real, pointer, dimension(:,:,:) :: ndemand_wp_mo
+    !real, pointer, dimension(:,:,:) :: ndemand_wp_npp_mo
+    !real, pointer, dimension(:,:,:) :: nuptake_p_nh4_mo
+    !real, pointer, dimension(:,:,:) :: nuptake_p_no3_mo
+    !real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_mo
+    !real, pointer, dimension(:,:,:) :: nuptake_a_actl_no3_mo
+    !real, pointer, dimension(:,:,:) :: nalloc_l_mo
+    !real, pointer, dimension(:,:,:) :: nalloc_s_mo
+    !real, pointer, dimension(:,:,:) :: nalloc_r_mo
+    !real, pointer, dimension(:,:,:) :: nresorped_s_mo
+    !real, pointer, dimension(:,:,:) :: nresorped_r_mo
+    !real, pointer, dimension(:,:,:) :: nre_alloc_s2l_mo
+    !real, pointer, dimension(:,:,:) :: nre_alloc_r2l_mo
+    !real, pointer, dimension(:,:,:) :: nleafns2s_mo
+    !real, pointer, dimension(:,:,:) :: nstemns2s_mo
+    !real, pointer, dimension(:,:,:) :: nrootns2s_mo
+    !real, pointer, dimension(:,:,:) :: nlitr_l_mo
+    !real, pointer, dimension(:,:,:) :: nlitr_s_mo
+    !real, pointer, dimension(:,:,:) :: nlitr_r_mo
+    !real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_mo
+    !real, pointer, dimension(:,:,:) :: nhumtrs_mo
+    !real, pointer, dimension(:,:,:) :: nmineral_litr_mo
+    !real, pointer, dimension(:,:,:) :: nmineral_humus_mo
+    !real, pointer, dimension(:,:,:) :: nimmobil_nh4_mo
+    !real, pointer, dimension(:,:,:) :: nimmobil_no3_mo
+    !real, pointer, dimension(:,:,:) :: fNnetland_mo
 
-    real, pointer, dimension(:,:) :: laimaxg_mo_t
-    real, pointer, dimension(:,:) :: gleafmas_mo_t
-    real, pointer, dimension(:,:) :: gleafmas_NS_mo_t
-    real, pointer, dimension(:,:) :: gleafmass_mo_t
-    real, pointer, dimension(:,:) :: stemmass_mo_t
-    real, pointer, dimension(:,:) :: stemmass_NS_mo_t
-    real, pointer, dimension(:,:) :: stemmasss_mo_t
-    real, pointer, dimension(:,:) :: rootmass_mo_t
-    real, pointer, dimension(:,:) :: rootmass_NS_mo_t
-    real, pointer, dimension(:,:) :: rootmasss_mo_t
-    real, pointer, dimension(:,:) :: litrfall_mo_t
-    real, pointer, dimension(:,:) :: humiftrs_mo_t
-    real, pointer, dimension(:,:) :: npp_mo_t
-    real, pointer, dimension(:,:) :: gpp_mo_t
-    real, pointer, dimension(:,:) :: vcmax0_mo_t
-    real, pointer, dimension(:,:) :: leafns2s_mo_t
-    real, pointer, dimension(:,:) :: stemns2s_mo_t
-    real, pointer, dimension(:,:) :: rootns2s_mo_t
-    real, pointer, dimension(:,:) :: re_alloc_s2l_mo_t
-    real, pointer, dimension(:,:) :: re_alloc_r2l_mo_t
-    real, pointer, dimension(:,:) :: re_alloc_sr2l_mo_t
-    real, pointer, dimension(:,:) :: vgbiomas_mo_t
-    real, pointer, dimension(:,:) :: vgbiomasns_mo_t
-    real, pointer, dimension(:,:) :: vgbiomass_mo_t
-    real, pointer, dimension(:,:) :: autores_mo_t
-    real, pointer, dimension(:,:) :: soilres_mo_t
-    real, pointer, dimension(:,:) :: totcmass_mo_t
-    real, pointer, dimension(:,:,:) :: litrmass_mo_t
-    real, pointer, dimension(:,:,:) :: soilcmas_mo_t
-    real, pointer, dimension(:,:,:) :: litres_mo_t
-    real, pointer, dimension(:,:,:) :: soilcres_mo_t
-    real, pointer, dimension(:,:) :: nh4_mass_mo_t
-    real, pointer, dimension(:,:) :: no3_mass_mo_t
-    real, pointer, dimension(:,:) :: ngleafmas_mo_t
-    real, pointer, dimension(:,:) :: ngleafmas_NS_mo_t
-    real, pointer, dimension(:,:) :: ngleafmass_mo_t
-    real, pointer, dimension(:,:) :: nbleafmas_mo_t
-    real, pointer, dimension(:,:) :: nstemmass_mo_t
-    real, pointer, dimension(:,:) :: nstemmass_NS_mo_t
-    real, pointer, dimension(:,:) :: nstemmasss_mo_t
-    real, pointer, dimension(:,:) :: nrootmass_mo_t
-    real, pointer, dimension(:,:) :: nrootmass_NS_mo_t
-    real, pointer, dimension(:,:) :: nrootmasss_mo_t
-    real, pointer, dimension(:,:) :: c2n_l_mo_t
-    real, pointer, dimension(:,:) :: c2n_s_mo_t
-    real, pointer, dimension(:,:) :: c2n_r_mo_t
-    real, pointer, dimension(:,:) :: c2n_wp_mo_t
-    real, pointer, dimension(:,:) :: c2n_litr_mo_t
-    real, pointer, dimension(:,:) :: c2n_humus_mo_t
-    real, pointer, dimension(:,:) :: nlitrmass_mo_t
-    real, pointer, dimension(:,:) :: soilnmas_mo_t
-    real, pointer, dimension(:,:) :: nvgbiomas_mo_t
-    real, pointer, dimension(:,:) :: nep_mo_t
-    real, pointer, dimension(:,:) :: hetrores_mo_t
-    real, pointer, dimension(:,:) :: nbp_mo_t
-    real, pointer, dimension(:,:) :: emit_co2_mo_t
-    real, pointer, dimension(:,:) :: emit_co_mo_t
-    real, pointer, dimension(:,:) :: emit_ch4_mo_t
-    real, pointer, dimension(:,:) :: emit_nmhc_mo_t
-    real, pointer, dimension(:,:) :: emit_h2_mo_t
-    real, pointer, dimension(:,:) :: emit_nox_mo_t
-    real, pointer, dimension(:,:) :: emit_n2o_mo_t
-    real, pointer, dimension(:,:) :: emit_pm25_mo_t
-    real, pointer, dimension(:,:) :: emit_tpm_mo_t
-    real, pointer, dimension(:,:) :: emit_tc_mo_t
-    real, pointer, dimension(:,:) :: emit_oc_mo_t
-    real, pointer, dimension(:,:) :: emit_bc_mo_t
-    real, pointer, dimension(:,:) :: burnfrac_mo_t
-    real, pointer, dimension(:,:) :: smfuncveg_mo_t
-    real, pointer, dimension(:,:) :: bterm_mo_t
-    real, pointer, dimension(:,:) :: luc_emc_mo_t
-    real, pointer, dimension(:,:) :: lterm_mo_t
-    real, pointer, dimension(:,:) :: lucsocin_mo_t
-    real, pointer, dimension(:,:) :: mterm_mo_t
-    real, pointer, dimension(:,:) :: lucltrin_mo_t
-    real, pointer, dimension(:,:) :: ch4WetSpec_mo_t
-    real, pointer, dimension(:,:) :: wetfdyn_mo_t
-    real, pointer, dimension(:,:) :: wetfpres_mo_t
-    real, pointer, dimension(:,:) :: ch4WetDyn_mo_t
-    real, pointer, dimension(:,:) :: ch4soills_mo_t
-    real, pointer, dimension(:,:) :: wind_mo_t
-    real, pointer, dimension(:,:) :: fProductDecomp_mo_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
+    !real, pointer, dimension(:,:) :: laimaxg_mo_t
+    !real, pointer, dimension(:,:) :: gleafmas_mo_t
+    !real, pointer, dimension(:,:) :: gleafmas_NS_mo_t
+    !real, pointer, dimension(:,:) :: gleafmass_mo_t
+    !real, pointer, dimension(:,:) :: stemmass_mo_t
+    !real, pointer, dimension(:,:) :: stemmass_NS_mo_t
+    !real, pointer, dimension(:,:) :: stemmasss_mo_t
+    !real, pointer, dimension(:,:) :: rootmass_mo_t
+    !real, pointer, dimension(:,:) :: rootmass_NS_mo_t
+    !real, pointer, dimension(:,:) :: rootmasss_mo_t
+    !real, pointer, dimension(:,:) :: litrfall_mo_t
+    !real, pointer, dimension(:,:) :: humiftrs_mo_t
+    !real, pointer, dimension(:,:) :: npp_mo_t
+    !real, pointer, dimension(:,:) :: gpp_mo_t
+    !real, pointer, dimension(:,:) :: vcmax0_mo_t
+    !real, pointer, dimension(:,:) :: leafns2s_mo_t
+    !real, pointer, dimension(:,:) :: stemns2s_mo_t
+    !real, pointer, dimension(:,:) :: rootns2s_mo_t
+    !real, pointer, dimension(:,:) :: re_alloc_s2l_mo_t
+    !real, pointer, dimension(:,:) :: re_alloc_r2l_mo_t
+    !real, pointer, dimension(:,:) :: re_alloc_sr2l_mo_t
+    !real, pointer, dimension(:,:) :: vgbiomas_mo_t
+    !real, pointer, dimension(:,:) :: vgbiomasns_mo_t
+    !real, pointer, dimension(:,:) :: vgbiomass_mo_t
+    !real, pointer, dimension(:,:) :: autores_mo_t
+    !real, pointer, dimension(:,:) :: soilres_mo_t
+    !real, pointer, dimension(:,:) :: totcmass_mo_t
+    !real, pointer, dimension(:,:,:) :: litrmass_mo_t
+    !real, pointer, dimension(:,:,:) :: soilcmas_mo_t
+    !real, pointer, dimension(:,:,:) :: litres_mo_t
+    !real, pointer, dimension(:,:,:) :: soilcres_mo_t
+    !real, pointer, dimension(:,:) :: nh4_mass_mo_t
+    !real, pointer, dimension(:,:) :: no3_mass_mo_t
+    !real, pointer, dimension(:,:) :: ngleafmas_mo_t
+    !real, pointer, dimension(:,:) :: ngleafmas_NS_mo_t
+    !real, pointer, dimension(:,:) :: ngleafmass_mo_t
+    !real, pointer, dimension(:,:) :: nbleafmas_mo_t
+    !real, pointer, dimension(:,:) :: nstemmass_mo_t
+    !real, pointer, dimension(:,:) :: nstemmass_NS_mo_t
+    !real, pointer, dimension(:,:) :: nstemmasss_mo_t
+    !real, pointer, dimension(:,:) :: nrootmass_mo_t
+    !real, pointer, dimension(:,:) :: nrootmass_NS_mo_t
+    !real, pointer, dimension(:,:) :: nrootmasss_mo_t
+    !real, pointer, dimension(:,:) :: c2n_l_mo_t
+    !real, pointer, dimension(:,:) :: c2n_s_mo_t
+    !real, pointer, dimension(:,:) :: c2n_r_mo_t
+    !real, pointer, dimension(:,:) :: c2n_wp_mo_t
+    !real, pointer, dimension(:,:) :: c2n_litr_mo_t
+    !real, pointer, dimension(:,:) :: c2n_humus_mo_t
+    !real, pointer, dimension(:,:) :: nlitrmass_mo_t
+    !real, pointer, dimension(:,:) :: soilnmas_mo_t
+    !real, pointer, dimension(:,:) :: nvgbiomas_mo_t
+    !real, pointer, dimension(:,:) :: nep_mo_t
+    !real, pointer, dimension(:,:) :: hetrores_mo_t
+    !real, pointer, dimension(:,:) :: nbp_mo_t
+    !real, pointer, dimension(:,:) :: emit_co2_mo_t
+    !real, pointer, dimension(:,:) :: emit_co_mo_t
+    !real, pointer, dimension(:,:) :: emit_ch4_mo_t
+    !real, pointer, dimension(:,:) :: emit_nmhc_mo_t
+    !real, pointer, dimension(:,:) :: emit_h2_mo_t
+    !real, pointer, dimension(:,:) :: emit_nox_mo_t
+    !real, pointer, dimension(:,:) :: emit_n2o_mo_t
+    !real, pointer, dimension(:,:) :: emit_pm25_mo_t
+    !real, pointer, dimension(:,:) :: emit_tpm_mo_t
+    !real, pointer, dimension(:,:) :: emit_tc_mo_t
+    !real, pointer, dimension(:,:) :: emit_oc_mo_t
+    !real, pointer, dimension(:,:) :: emit_bc_mo_t
+    !real, pointer, dimension(:,:) :: burnfrac_mo_t
+    !real, pointer, dimension(:,:) :: smfuncveg_mo_t
+    !real, pointer, dimension(:,:) :: bterm_mo_t
+    !real, pointer, dimension(:,:) :: luc_emc_mo_t
+    !real, pointer, dimension(:,:) :: lterm_mo_t
+    !real, pointer, dimension(:,:) :: lucsocin_mo_t
+    !real, pointer, dimension(:,:) :: mterm_mo_t
+    !real, pointer, dimension(:,:) :: lucltrin_mo_t
+    !real, pointer, dimension(:,:) :: ch4WetSpec_mo_t
+    !real, pointer, dimension(:,:) :: wetfdyn_mo_t
+    !real, pointer, dimension(:,:) :: wetfpres_mo_t
+    !real, pointer, dimension(:,:) :: ch4WetDyn_mo_t
+    !real, pointer, dimension(:,:) :: ch4soills_mo_t
+    !real, pointer, dimension(:,:) :: wind_mo_t
+    !real, pointer, dimension(:,:) :: fProductDecomp_mo_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
-    real, pointer, dimension(:,:) :: bnf_mo_t
-    real, pointer, dimension(:,:) :: bnf_anthrop_mo_t
-    real, pointer, dimension(:,:) :: bnf_natural_mo_t
-    real, pointer, dimension(:,:) :: nitrif_mo_t
-    real, pointer, dimension(:,:) :: no_nit_mo_t
-    real, pointer, dimension(:,:) :: no_denit_mo_t
-    real, pointer, dimension(:,:) :: no_nitdenit_mo_t
-    real, pointer, dimension(:,:) :: n2o_nit_mo_t
-    real, pointer, dimension(:,:) :: n2o_denit_mo_t
-    real, pointer, dimension(:,:) :: n2o_nitdenit_mo_t
-    real, pointer, dimension(:,:) :: n2_denit_mo_t
-    real, pointer, dimension(:,:) :: nvol_mo_t
-    real, pointer, dimension(:,:) :: nleach_mo_t
-    real, pointer, dimension(:,:) :: appl_fert_mo_t
-    real, pointer, dimension(:,:) :: ndep_nh4_mo_t
-    real, pointer, dimension(:,:) :: ndep_no3_mo_t
-    real, pointer, dimension(:,:) :: ndemand_wp_mo_t
-    real, pointer, dimension(:,:) :: ndemand_wp_npp_mo_t
-    real, pointer, dimension(:,:) :: nuptake_p_nh4_mo_t
-    real, pointer, dimension(:,:) :: nuptake_p_no3_mo_t
-    real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_mo_t
-    real, pointer, dimension(:,:) :: nuptake_a_actl_no3_mo_t
-    real, pointer, dimension(:,:) :: nalloc_l_mo_t
-    real, pointer, dimension(:,:) :: nalloc_s_mo_t
-    real, pointer, dimension(:,:) :: nalloc_r_mo_t
-    real, pointer, dimension(:,:) :: nresorped_s_mo_t
-    real, pointer, dimension(:,:) :: nresorped_r_mo_t
-    real, pointer, dimension(:,:) :: nre_alloc_s2l_mo_t
-    real, pointer, dimension(:,:) :: nre_alloc_r2l_mo_t
-    real, pointer, dimension(:,:) :: nleafns2s_mo_t
-    real, pointer, dimension(:,:) :: nstemns2s_mo_t
-    real, pointer, dimension(:,:) :: nrootns2s_mo_t
-    real, pointer, dimension(:,:) :: nlitr_l_mo_t
-    real, pointer, dimension(:,:) :: nlitr_s_mo_t
-    real, pointer, dimension(:,:) :: nlitr_r_mo_t
-    real, pointer, dimension(:,:) :: gl2bl_grass_nflux_mo_t
-    real, pointer, dimension(:,:) :: nhumtrs_mo_t
-    real, pointer, dimension(:,:) :: nmineral_litr_mo_t
-    real, pointer, dimension(:,:) :: nmineral_humus_mo_t
-    real, pointer, dimension(:,:) :: nimmobil_nh4_mo_t
-    real, pointer, dimension(:,:) :: nimmobil_no3_mo_t
-    real, pointer, dimension(:,:) :: fNnetland_mo_t
+    !real, pointer, dimension(:,:) :: bnf_mo_t
+    !real, pointer, dimension(:,:) :: bnf_anthrop_mo_t
+    !real, pointer, dimension(:,:) :: bnf_natural_mo_t
+    !real, pointer, dimension(:,:) :: nitrif_mo_t
+    !real, pointer, dimension(:,:) :: no_nit_mo_t
+    !real, pointer, dimension(:,:) :: no_denit_mo_t
+    !real, pointer, dimension(:,:) :: no_nitdenit_mo_t
+    !real, pointer, dimension(:,:) :: n2o_nit_mo_t
+    !real, pointer, dimension(:,:) :: n2o_denit_mo_t
+    !real, pointer, dimension(:,:) :: n2o_nitdenit_mo_t
+    !real, pointer, dimension(:,:) :: n2_denit_mo_t
+    !real, pointer, dimension(:,:) :: nvol_mo_t
+    !real, pointer, dimension(:,:) :: nleach_mo_t
+    !real, pointer, dimension(:,:) :: appl_fert_mo_t
+    !real, pointer, dimension(:,:) :: ndep_nh4_mo_t
+    !real, pointer, dimension(:,:) :: ndep_no3_mo_t
+    !real, pointer, dimension(:,:) :: ndemand_wp_mo_t
+    !real, pointer, dimension(:,:) :: ndemand_wp_npp_mo_t
+    !real, pointer, dimension(:,:) :: nuptake_p_nh4_mo_t
+    !real, pointer, dimension(:,:) :: nuptake_p_no3_mo_t
+    !real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_mo_t
+    !real, pointer, dimension(:,:) :: nuptake_a_actl_no3_mo_t
+    !real, pointer, dimension(:,:) :: nalloc_l_mo_t
+    !real, pointer, dimension(:,:) :: nalloc_s_mo_t
+    !real, pointer, dimension(:,:) :: nalloc_r_mo_t
+    !real, pointer, dimension(:,:) :: nresorped_s_mo_t
+    !real, pointer, dimension(:,:) :: nresorped_r_mo_t
+    !real, pointer, dimension(:,:) :: nre_alloc_s2l_mo_t
+    !real, pointer, dimension(:,:) :: nre_alloc_r2l_mo_t
+    !real, pointer, dimension(:,:) :: nleafns2s_mo_t
+    !real, pointer, dimension(:,:) :: nstemns2s_mo_t
+    !real, pointer, dimension(:,:) :: nrootns2s_mo_t
+    !real, pointer, dimension(:,:) :: nlitr_l_mo_t
+    !real, pointer, dimension(:,:) :: nlitr_s_mo_t
+    !real, pointer, dimension(:,:) :: nlitr_r_mo_t
+    !real, pointer, dimension(:,:) :: gl2bl_grass_nflux_mo_t
+    !real, pointer, dimension(:,:) :: nhumtrs_mo_t
+    !real, pointer, dimension(:,:) :: nmineral_litr_mo_t
+    !real, pointer, dimension(:,:) :: nmineral_humus_mo_t
+    !real, pointer, dimension(:,:) :: nimmobil_nh4_mo_t
+    !real, pointer, dimension(:,:) :: nimmobil_no3_mo_t
+    !real, pointer, dimension(:,:) :: fNnetland_mo_t
 
-    logical, pointer, dimension(:,:,:) :: pftexistrow
-    real, pointer, dimension(:,:,:) :: gppvegrow
-    real, pointer, dimension(:,:,:) :: vcmax0row
-    real, pointer, dimension(:,:,:) :: leafns2srow
-    real, pointer, dimension(:,:,:) :: stemns2srow
-    real, pointer, dimension(:,:,:) :: rootns2srow
-    real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
-    real, pointer, dimension(:,:,:) :: nepvegrow
-    real, pointer, dimension(:,:,:) :: nbpvegrow
-    real, pointer, dimension(:,:)   :: nbprow
-    real, pointer, dimension(:,:,:) :: nppvegrow
-    real, pointer, dimension(:,:,:) :: hetroresvegrow
-    real, pointer, dimension(:,:,:) :: autoresvegrow
-    real, pointer, dimension(:,:,:,:) :: litresvegrow
-    real, pointer, dimension(:,:,:,:) :: soilcresvegrow
-    real, pointer, dimension(:,:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    real, pointer, dimension(:,:,:,:) :: humiftrsvegrow
-    real, pointer, dimension(:,:,:) :: rmlvegaccrow
-    real, pointer, dimension(:,:,:) :: rmsvegrow
-    real, pointer, dimension(:,:,:) :: rmrvegrow
-    real, pointer, dimension(:,:,:) :: rgvegrow
-    real, pointer, dimension(:,:,:) :: afrrootrow
-    real, pointer, dimension(:,:,:) :: ailcgrow
-    real, pointer, dimension(:,:,:) :: emit_co2row
-    real, pointer, dimension(:,:,:) :: emit_corow
-    real, pointer, dimension(:,:,:) :: emit_ch4row
-    real, pointer, dimension(:,:,:) :: emit_nmhcrow
-    real, pointer, dimension(:,:,:) :: emit_h2row
-    real, pointer, dimension(:,:,:) :: emit_noxrow
-    real, pointer, dimension(:,:,:) :: emit_n2orow
-    real, pointer, dimension(:,:,:) :: emit_pm25row
-    real, pointer, dimension(:,:,:) :: emit_tpmrow
-    real, pointer, dimension(:,:,:) :: emit_tcrow
-    real, pointer, dimension(:,:,:) :: emit_ocrow
-    real, pointer, dimension(:,:,:) :: emit_bcrow
-    real, pointer, dimension(:,:) :: burnfracrow
-    real, pointer, dimension(:,:,:) :: burnvegfrow
-    real, pointer, dimension(:,:,:) :: smfuncvegrow
-    real, pointer, dimension(:,:,:) :: btermrow
-    real, pointer, dimension(:,:) :: ltermrow
-    real, pointer, dimension(:,:,:) :: mtermrow
-    real, pointer, dimension(:,:) :: lucemcomrow
-    real, pointer, dimension(:,:) :: lucltrinrow
-    real, pointer, dimension(:,:) :: lucsocinrow
-    real, pointer, dimension(:,:) :: ch4WetSpecrow
-    real, pointer, dimension(:,:) :: wetfdynrow
-    real, pointer, dimension(:,:) :: wetfrac_presrow
-    real, pointer, dimension(:,:) :: ch4WetDynrow
-    real, pointer, dimension(:,:) :: ch4soillsrow
-    real, pointer, dimension(:,:,:) :: nh4_massrow
-    real, pointer, dimension(:,:,:) :: no3_massrow
-    real, pointer, dimension(:,:,:) :: nlitrmassrow
-    real, pointer, dimension(:,:,:) :: soilnmasrow
-    real, pointer, dimension(:,:,:) :: ngleafmasrow
-    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: ngleafmassrow
-    real, pointer, dimension(:,:,:) :: nbleafmasrow
-    real, pointer, dimension(:,:,:) :: nstemmassrow
-    real, pointer, dimension(:,:,:) :: nstemmass_NSrow
-    real, pointer, dimension(:,:,:) :: nstemmasssrow
-    real, pointer, dimension(:,:,:) :: nrootmassrow
-    real, pointer, dimension(:,:,:) :: nrootmass_NSrow
-    real, pointer, dimension(:,:,:) :: nrootmasssrow
-    real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: c2nveg_lrow
-    real, pointer, dimension(:,:,:) :: c2nveg_srow
-    real, pointer, dimension(:,:,:) :: c2nveg_rrow
-    real, pointer, dimension(:,:,:) :: c2nveg_wprow
-    real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-    real, pointer, dimension(:,:,:) :: c2nveg_humusrow
-    real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
-    real, pointer, dimension(:,:,:) :: gleafmasrow
-    real, pointer, dimension(:,:,:) :: gleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: gleafmassrow
-    real, pointer, dimension(:,:,:) :: bleafmassrow
-    real, pointer, dimension(:,:,:) :: stemmassrow
-    real, pointer, dimension(:,:,:) :: stemmass_NSrow
-    real, pointer, dimension(:,:,:) :: stemmasssrow
-    real, pointer, dimension(:,:,:) :: rootmassrow
-    real, pointer, dimension(:,:,:) :: rootmass_NSrow
-    real, pointer, dimension(:,:,:) :: rootmasssrow
-    real, pointer, dimension(:,:,:) :: litrfallvegrow
-    real, pointer, dimension(:,:) :: uvaccrow_m
-    real, pointer, dimension(:,:) :: vvaccrow_m
-    real, pointer, dimension(:) :: wetfrac_presgat
+    !logical, pointer, dimension(:,:,:) :: pftexistrow
+    !real, pointer, dimension(:,:,:) :: gppvegrow
+    !real, pointer, dimension(:,:,:) :: vcmax0row
+    !real, pointer, dimension(:,:,:) :: leafns2srow
+    !real, pointer, dimension(:,:,:) :: stemns2srow
+    !real, pointer, dimension(:,:,:) :: rootns2srow
+    !real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
+    !real, pointer, dimension(:,:,:) :: nepvegrow
+    !real, pointer, dimension(:,:,:) :: nbpvegrow
+    !real, pointer, dimension(:,:)   :: nbprow
+    !real, pointer, dimension(:,:,:) :: nppvegrow
+    !real, pointer, dimension(:,:,:) :: hetroresvegrow
+    !real, pointer, dimension(:,:,:) :: autoresvegrow
+    !real, pointer, dimension(:,:,:,:) :: litresvegrow
+    !real, pointer, dimension(:,:,:,:) :: soilcresvegrow
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    !real, pointer, dimension(:,:,:,:) :: humiftrsvegrow
+    !real, pointer, dimension(:,:,:) :: rmlvegaccrow
+    !real, pointer, dimension(:,:,:) :: rmsvegrow
+    !real, pointer, dimension(:,:,:) :: rmrvegrow
+    !real, pointer, dimension(:,:,:) :: rgvegrow
+    !real, pointer, dimension(:,:,:) :: afrrootrow
+    !real, pointer, dimension(:,:,:) :: ailcgrow
+    !real, pointer, dimension(:,:,:) :: emit_co2row
+    !real, pointer, dimension(:,:,:) :: emit_corow
+    !real, pointer, dimension(:,:,:) :: emit_ch4row
+    !real, pointer, dimension(:,:,:) :: emit_nmhcrow
+    !real, pointer, dimension(:,:,:) :: emit_h2row
+    !real, pointer, dimension(:,:,:) :: emit_noxrow
+    !real, pointer, dimension(:,:,:) :: emit_n2orow
+    !real, pointer, dimension(:,:,:) :: emit_pm25row
+    !real, pointer, dimension(:,:,:) :: emit_tpmrow
+    !real, pointer, dimension(:,:,:) :: emit_tcrow
+    !real, pointer, dimension(:,:,:) :: emit_ocrow
+    !real, pointer, dimension(:,:,:) :: emit_bcrow
+    !real, pointer, dimension(:,:) :: burnfracrow
+    !real, pointer, dimension(:,:,:) :: burnvegfrow
+    !real, pointer, dimension(:,:,:) :: smfuncvegrow
+    !real, pointer, dimension(:,:,:) :: btermrow
+    !real, pointer, dimension(:,:) :: ltermrow
+    !real, pointer, dimension(:,:,:) :: mtermrow
+    !real, pointer, dimension(:,:) :: lucemcomrow
+    !real, pointer, dimension(:,:) :: lucltrinrow
+    !real, pointer, dimension(:,:) :: lucsocinrow
+    !real, pointer, dimension(:,:) :: ch4WetSpecrow
+    !real, pointer, dimension(:,:) :: wetfdynrow
+    !real, pointer, dimension(:,:) :: wetfrac_presrow
+    !real, pointer, dimension(:,:) :: ch4WetDynrow
+    !real, pointer, dimension(:,:) :: ch4soillsrow
+    !real, pointer, dimension(:,:,:) :: nh4_massrow
+    !real, pointer, dimension(:,:,:) :: no3_massrow
+    !real, pointer, dimension(:,:,:) :: nlitrmassrow
+    !real, pointer, dimension(:,:,:) :: soilnmasrow
+    !real, pointer, dimension(:,:,:) :: ngleafmasrow
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: ngleafmassrow
+    !real, pointer, dimension(:,:,:) :: nbleafmasrow
+    !real, pointer, dimension(:,:,:) :: nstemmassrow
+    !real, pointer, dimension(:,:,:) :: nstemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nstemmasssrow
+    !real, pointer, dimension(:,:,:) :: nrootmassrow
+    !real, pointer, dimension(:,:,:) :: nrootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nrootmasssrow
+    !real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_lrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_srow
+    !real, pointer, dimension(:,:,:) :: c2nveg_rrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_wprow
+    !real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_humusrow
+    !real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
+    !real, pointer, dimension(:,:,:) :: gleafmasrow
+    !real, pointer, dimension(:,:,:) :: gleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: gleafmassrow
+    !real, pointer, dimension(:,:,:) :: bleafmassrow
+    !real, pointer, dimension(:,:,:) :: stemmassrow
+    !real, pointer, dimension(:,:,:) :: stemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: stemmasssrow
+    !real, pointer, dimension(:,:,:) :: rootmassrow
+    !real, pointer, dimension(:,:,:) :: rootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: rootmasssrow
+    !real, pointer, dimension(:,:,:) :: litrfallvegrow
+    !real, pointer, dimension(:,:) :: uvaccrow_m
+    !real, pointer, dimension(:,:) :: vvaccrow_m
+    !real, pointer, dimension(:) :: wetfrac_presgat
 
-    real, pointer, dimension(:,:)   :: bnfrow
-    real, pointer, dimension(:,:)   :: bnf_anthroprow
-    real, pointer, dimension(:,:)   :: bnf_naturalrow
-    real, pointer, dimension(:,:,:) :: bnfvegrow
-    real, pointer, dimension(:,:)   :: nitrifrow
-    real, pointer, dimension(:,:,:) :: nitrifvegrow
-    real, pointer, dimension(:,:)   :: no_nitrow
-    real, pointer, dimension(:,:,:) :: no_nitvegrow
-    real, pointer, dimension(:,:)   :: no_denitrow
-    real, pointer, dimension(:,:,:) :: no_denitvegrow
-    real, pointer, dimension(:,:)   :: no_nitdenitrow
-    real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitvegrow
-    real, pointer, dimension(:,:)   :: n2o_denitrow
-    real, pointer, dimension(:,:,:) :: n2o_denitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitdenitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2_denitrow
-    real, pointer, dimension(:,:,:) :: n2_denitvegrow
-    real, pointer, dimension(:,:)   :: nvolrow
-    real, pointer, dimension(:,:,:) :: nvolvegrow
-    real, pointer, dimension(:,:)   :: nleachrow
-    real, pointer, dimension(:,:,:) :: nleachvegrow
-    real, pointer, dimension(:,:,:) :: appl_fertrow
-    real, pointer, dimension(:,:,:) :: ndep_nh4row
-    real, pointer, dimension(:,:,:) :: ndep_no3row
-    real, pointer, dimension(:,:,:) :: ndemandveg_wprow
-    real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
-    real, pointer, dimension(:,:)   :: nuptake_p_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_p_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nallocveg_lrow
-    real, pointer, dimension(:,:)   :: nalloc_lrow
-    real, pointer, dimension(:,:,:) :: nallocveg_srow
-    real, pointer, dimension(:,:)   :: nalloc_srow
-    real, pointer, dimension(:,:,:) :: nallocveg_rrow
-    real, pointer, dimension(:,:)   :: nalloc_rrow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_srow
-    real, pointer, dimension(:,:)   :: nresorped_srow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
-    real, pointer, dimension(:,:)   :: nresorped_rrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: nleafns2svegrow
-    real, pointer, dimension(:,:)   :: nleafns2srow
-    real, pointer, dimension(:,:,:) :: nstemns2svegrow
-    real, pointer, dimension(:,:)   :: nstemns2srow
-    real, pointer, dimension(:,:,:) :: nrootns2svegrow
-    real, pointer, dimension(:,:)   :: nrootns2srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_lrow
-    real, pointer, dimension(:,:)   :: nlitr_lrow
-    real, pointer, dimension(:,:,:) :: nlitrveg_srow
-    real, pointer, dimension(:,:)   :: nlitr_srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_rrow
-    real, pointer, dimension(:,:)   :: nlitr_rrow
-    real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
-    real, pointer, dimension(:,:,:) :: nhumtrsvegrow
-    real, pointer, dimension(:,:)   :: nhumtrsrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
-    real, pointer, dimension(:,:)   :: nmineral_litrrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
-    real, pointer, dimension(:,:)   :: nmineral_humusrow
-    real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
-    real, pointer, dimension(:,:)   :: nimmobil_nh4row
-    real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
-    real, pointer, dimension(:,:)   :: nimmobil_no3row
-    real, pointer, dimension(:,:,:) :: fNnetlandvegrow
-    real, pointer, dimension(:,:)   :: fNnetlandrow
+    !real, pointer, dimension(:,:)   :: bnfrow
+    !real, pointer, dimension(:,:)   :: bnf_anthroprow
+    !real, pointer, dimension(:,:)   :: bnf_naturalrow
+    !real, pointer, dimension(:,:,:) :: bnfvegrow
+    !real, pointer, dimension(:,:)   :: nitrifrow
+    !real, pointer, dimension(:,:,:) :: nitrifvegrow
+    !real, pointer, dimension(:,:)   :: no_nitrow
+    !real, pointer, dimension(:,:,:) :: no_nitvegrow
+    !real, pointer, dimension(:,:)   :: no_denitrow
+    !real, pointer, dimension(:,:,:) :: no_denitvegrow
+    !real, pointer, dimension(:,:)   :: no_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_denitrow
+    !real, pointer, dimension(:,:,:) :: n2o_denitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2_denitrow
+    !real, pointer, dimension(:,:,:) :: n2_denitvegrow
+    !real, pointer, dimension(:,:)   :: nvolrow
+    !real, pointer, dimension(:,:,:) :: nvolvegrow
+    !real, pointer, dimension(:,:)   :: nleachrow
+    !real, pointer, dimension(:,:,:) :: nleachvegrow
+    !real, pointer, dimension(:,:,:) :: appl_fertrow
+    !real, pointer, dimension(:,:,:) :: ndep_nh4row
+    !real, pointer, dimension(:,:,:) :: ndep_no3row
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
+    !real, pointer, dimension(:,:)   :: nuptake_p_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_p_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nallocveg_lrow
+    !real, pointer, dimension(:,:)   :: nalloc_lrow
+    !real, pointer, dimension(:,:,:) :: nallocveg_srow
+    !real, pointer, dimension(:,:)   :: nalloc_srow
+    !real, pointer, dimension(:,:,:) :: nallocveg_rrow
+    !real, pointer, dimension(:,:)   :: nalloc_rrow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_srow
+    !real, pointer, dimension(:,:)   :: nresorped_srow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
+    !real, pointer, dimension(:,:)   :: nresorped_rrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: nleafns2svegrow
+    !real, pointer, dimension(:,:)   :: nleafns2srow
+    !real, pointer, dimension(:,:,:) :: nstemns2svegrow
+    !real, pointer, dimension(:,:)   :: nstemns2srow
+    !real, pointer, dimension(:,:,:) :: nrootns2svegrow
+    !real, pointer, dimension(:,:)   :: nrootns2srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_lrow
+    !real, pointer, dimension(:,:)   :: nlitr_lrow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_srow
+    !real, pointer, dimension(:,:)   :: nlitr_srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_rrow
+    !real, pointer, dimension(:,:)   :: nlitr_rrow
+    !real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+    !real, pointer, dimension(:,:,:) :: nhumtrsvegrow
+    !real, pointer, dimension(:,:)   :: nhumtrsrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
+    !real, pointer, dimension(:,:)   :: nmineral_litrrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
+    !real, pointer, dimension(:,:)   :: nmineral_humusrow
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
+    !real, pointer, dimension(:,:)   :: nimmobil_nh4row
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
+    !real, pointer, dimension(:,:)   :: nimmobil_no3row
+    !real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+    !real, pointer, dimension(:,:)   :: fNnetlandrow
 
-    real, pointer, dimension(:) :: laimaxg_mo_g
-    real, pointer, dimension(:) :: stemmass_mo_g
-    real, pointer, dimension(:) :: stemmass_NS_mo_g
-    real, pointer, dimension(:) :: stemmasss_mo_g
-    real, pointer, dimension(:) :: gleafmas_mo_g
-    real, pointer, dimension(:) :: gleafmas_NS_mo_g
-    real, pointer, dimension(:) :: gleafmass_mo_g
-    real, pointer, dimension(:) :: rootmass_mo_g
-    real, pointer, dimension(:) :: rootmass_NS_mo_g
-    real, pointer, dimension(:) :: rootmasss_mo_g
-    real, pointer, dimension(:,:) :: litres_mo_g
-    real, pointer, dimension(:,:) :: soilcres_mo_g
-    real, pointer, dimension(:,:) :: litrmass_mo_g
-    real, pointer, dimension(:,:) :: soilcmas_mo_g
-    real, pointer, dimension(:) :: nh4_mass_mo_g
-    real, pointer, dimension(:) :: no3_mass_mo_g
-    real, pointer, dimension(:) :: ngleafmas_mo_g
-    real, pointer, dimension(:) :: ngleafmas_NS_mo_g
-    real, pointer, dimension(:) :: ngleafmass_mo_g
-    real, pointer, dimension(:) :: nbleafmas_mo_g
-    real, pointer, dimension(:) :: nstemmass_mo_g
-    real, pointer, dimension(:) :: nstemmass_NS_mo_g
-    real, pointer, dimension(:) :: nstemmasss_mo_g
-    real, pointer, dimension(:) :: nrootmass_mo_g
-    real, pointer, dimension(:) :: nrootmass_NS_mo_g
-    real, pointer, dimension(:) :: nrootmasss_mo_g
-    real, pointer, dimension(:) :: c2n_l_mo_g
-    real, pointer, dimension(:) :: c2n_s_mo_g
-    real, pointer, dimension(:) :: c2n_r_mo_g
-    real, pointer, dimension(:) :: c2n_wp_mo_g
-    real, pointer, dimension(:) :: c2n_litr_mo_g
-    real, pointer, dimension(:) :: c2n_humus_mo_g
-    real, pointer, dimension(:) :: nlitrmass_mo_g
-    real, pointer, dimension(:) :: soilnmas_mo_g
-    real, pointer, dimension(:) :: litrfall_mo_g
-    real, pointer, dimension(:) :: humiftrs_mo_g
-    real, pointer, dimension(:) :: npp_mo_g
-    real, pointer, dimension(:) :: gpp_mo_g
-    real, pointer, dimension(:) :: vcmax0_mo_g
-    real, pointer, dimension(:) :: leafns2s_mo_g
-    real, pointer, dimension(:) :: stemns2s_mo_g
-    real, pointer, dimension(:) :: rootns2s_mo_g
-    real, pointer, dimension(:) :: re_alloc_s2l_mo_g
-    real, pointer, dimension(:) :: re_alloc_r2l_mo_g
-    real, pointer, dimension(:) :: re_alloc_sr2l_mo_g
-    real, pointer, dimension(:) :: nep_mo_g
-    real, pointer, dimension(:) :: nbp_mo_g
-    real, pointer, dimension(:) :: hetrores_mo_g
-    real, pointer, dimension(:) :: autores_mo_g
-    real, pointer, dimension(:) :: soilres_mo_g
-    real, pointer, dimension(:) :: vgbiomas_mo_g
-    real, pointer, dimension(:) :: vgbiomasns_mo_g
-    real, pointer, dimension(:) :: vgbiomass_mo_g
-    real, pointer, dimension(:) :: totcmass_mo_g
-    real, pointer, dimension(:) :: emit_co2_mo_g
-    real, pointer, dimension(:) :: emit_co_mo_g
-    real, pointer, dimension(:) :: emit_ch4_mo_g
-    real, pointer, dimension(:) :: emit_nmhc_mo_g
-    real, pointer, dimension(:) :: emit_h2_mo_g
-    real, pointer, dimension(:) :: emit_nox_mo_g
-    real, pointer, dimension(:) :: emit_n2o_mo_g
-    real, pointer, dimension(:) :: emit_pm25_mo_g
-    real, pointer, dimension(:) :: emit_tpm_mo_g
-    real, pointer, dimension(:) :: emit_tc_mo_g
-    real, pointer, dimension(:) :: emit_oc_mo_g
-    real, pointer, dimension(:) :: emit_bc_mo_g
-    real, pointer, dimension(:) :: smfuncveg_mo_g
-    real, pointer, dimension(:) :: luc_emc_mo_g
-    real, pointer, dimension(:) :: lucltrin_mo_g
-    real, pointer, dimension(:) :: lucsocin_mo_g
-    real, pointer, dimension(:) :: burnfrac_mo_g
-    real, pointer, dimension(:) :: bterm_mo_g
-    real, pointer, dimension(:) :: lterm_mo_g
-    real, pointer, dimension(:) :: mterm_mo_g
-    real, pointer, dimension(:) :: ch4WetSpec_mo_g
-    real, pointer, dimension(:) :: wetfdyn_mo_g
-    real, pointer, dimension(:) :: wetfpres_mo_g
-    real, pointer, dimension(:) :: ch4WetDyn_mo_g
-    real, pointer, dimension(:) :: ch4soills_mo_g
-    real, pointer, dimension(:) :: cProduct_mo_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
-    real, pointer, dimension(:) :: fProductDecomp_mo_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-
+    !real, pointer, dimension(:) :: laimaxg_mo_g
+    !real, pointer, dimension(:) :: stemmass_mo_g
+    !real, pointer, dimension(:) :: stemmass_NS_mo_g
+    !real, pointer, dimension(:) :: stemmasss_mo_g
+    !real, pointer, dimension(:) :: gleafmas_mo_g
+    !real, pointer, dimension(:) :: gleafmas_NS_mo_g
+    !real, pointer, dimension(:) :: gleafmass_mo_g
+    !real, pointer, dimension(:) :: rootmass_mo_g
+    !real, pointer, dimension(:) :: rootmass_NS_mo_g
+    !real, pointer, dimension(:) :: rootmasss_mo_g
+    !real, pointer, dimension(:,:) :: litres_mo_g
+    !real, pointer, dimension(:,:) :: soilcres_mo_g
+    !real, pointer, dimension(:,:) :: litrmass_mo_g
+    !real, pointer, dimension(:,:) :: soilcmas_mo_g
+    !real, pointer, dimension(:) :: nh4_mass_mo_g
+    !real, pointer, dimension(:) :: no3_mass_mo_g
+    !real, pointer, dimension(:) :: ngleafmas_mo_g
+    !real, pointer, dimension(:) :: ngleafmas_NS_mo_g
+    !real, pointer, dimension(:) :: ngleafmass_mo_g
+    !real, pointer, dimension(:) :: nbleafmas_mo_g
+    !real, pointer, dimension(:) :: nstemmass_mo_g
+    !real, pointer, dimension(:) :: nstemmass_NS_mo_g
+    !real, pointer, dimension(:) :: nstemmasss_mo_g
+    !real, pointer, dimension(:) :: nrootmass_mo_g
+    !real, pointer, dimension(:) :: nrootmass_NS_mo_g
+    !real, pointer, dimension(:) :: nrootmasss_mo_g
+    !real, pointer, dimension(:) :: c2n_l_mo_g
+    !real, pointer, dimension(:) :: c2n_s_mo_g
+    !real, pointer, dimension(:) :: c2n_r_mo_g
+    !real, pointer, dimension(:) :: c2n_wp_mo_g
+    !real, pointer, dimension(:) :: c2n_litr_mo_g
+    !real, pointer, dimension(:) :: c2n_humus_mo_g
+    !real, pointer, dimension(:) :: nlitrmass_mo_g
+    !real, pointer, dimension(:) :: soilnmas_mo_g
+    !real, pointer, dimension(:) :: litrfall_mo_g
+    !real, pointer, dimension(:) :: humiftrs_mo_g
+    !real, pointer, dimension(:) :: npp_mo_g
+    !real, pointer, dimension(:) :: gpp_mo_g
+    !real, pointer, dimension(:) :: vcmax0_mo_g
+    !real, pointer, dimension(:) :: leafns2s_mo_g
+    !real, pointer, dimension(:) :: stemns2s_mo_g
+    !real, pointer, dimension(:) :: rootns2s_mo_g
+    !real, pointer, dimension(:) :: re_alloc_s2l_mo_g
+    !real, pointer, dimension(:) :: re_alloc_r2l_mo_g
+    !real, pointer, dimension(:) :: re_alloc_sr2l_mo_g
+    !real, pointer, dimension(:) :: nep_mo_g
+    !real, pointer, dimension(:) :: nbp_mo_g
+    !real, pointer, dimension(:) :: hetrores_mo_g
+    !real, pointer, dimension(:) :: autores_mo_g
+    !real, pointer, dimension(:) :: soilres_mo_g
+    !real, pointer, dimension(:) :: vgbiomas_mo_g
+    !real, pointer, dimension(:) :: vgbiomasns_mo_g
+    !real, pointer, dimension(:) :: vgbiomass_mo_g
+    !real, pointer, dimension(:) :: totcmass_mo_g
+    !real, pointer, dimension(:) :: emit_co2_mo_g
+    !real, pointer, dimension(:) :: emit_co_mo_g
+    !real, pointer, dimension(:) :: emit_ch4_mo_g
+    !real, pointer, dimension(:) :: emit_nmhc_mo_g
+    !real, pointer, dimension(:) :: emit_h2_mo_g
+    !real, pointer, dimension(:) :: emit_nox_mo_g
+    !real, pointer, dimension(:) :: emit_n2o_mo_g
+    !real, pointer, dimension(:) :: emit_pm25_mo_g
+    !real, pointer, dimension(:) :: emit_tpm_mo_g
+    !real, pointer, dimension(:) :: emit_tc_mo_g
+    !real, pointer, dimension(:) :: emit_oc_mo_g
+    !real, pointer, dimension(:) :: emit_bc_mo_g
+    !real, pointer, dimension(:) :: smfuncveg_mo_g
+    !real, pointer, dimension(:) :: luc_emc_mo_g
+    !real, pointer, dimension(:) :: lucltrin_mo_g
+    !real, pointer, dimension(:) :: lucsocin_mo_g
+    !real, pointer, dimension(:) :: burnfrac_mo_g
+    !real, pointer, dimension(:) :: bterm_mo_g
+    !real, pointer, dimension(:) :: lterm_mo_g
+    !real, pointer, dimension(:) :: mterm_mo_g
+    !real, pointer, dimension(:) :: ch4WetSpec_mo_g
+    !real, pointer, dimension(:) :: wetfdyn_mo_g
+    !real, pointer, dimension(:) :: wetfpres_mo_g
+    !real, pointer, dimension(:) :: ch4WetDyn_mo_g
+    !real, pointer, dimension(:) :: ch4soills_mo_g
+    !real, pointer, dimension(:) :: cProduct_mo_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
+    !real, pointer, dimension(:) :: fProductDecomp_mo_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-
 
-    real, pointer, dimension(:,:) :: tracermossCMassrot      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
-    real, pointer, dimension(:,:) :: tracermossLitrMassrot   !< Tracer mass in moss litter, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: tracermossCMassrot      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
+    !real, pointer, dimension(:,:) :: tracermossLitrMassrot   !< Tracer mass in moss litter, \f$kg C/m^2\f$
 
-    real, pointer, dimension(:,:,:) :: tracergLeafMassrot      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerbLeafMassrot      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerstemMassrot       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:) :: tracerrootMassrot       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracergLeafMassrot      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerbLeafMassrot      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerstemMassrot       !< Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:) :: tracerrootMassrot       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     ! allocated with nlat,nmos,iccp2,ignd:
-    real, pointer, dimension(:,:,:,:) :: tracerlitrMassrot       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, pointer, dimension(:,:,:,:) :: tracersoilCMassrot      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracerlitrMassrot       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    !real, pointer, dimension(:,:,:,:) :: tracersoilCMassrot      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
 
-    real, pointer, dimension(:) :: bnf_mo_g
-    real, pointer, dimension(:) :: bnf_anthrop_mo_g
-    real, pointer, dimension(:) :: bnf_natural_mo_g
-    real, pointer, dimension(:) :: nitrif_mo_g
-    real, pointer, dimension(:) :: no_nit_mo_g
-    real, pointer, dimension(:) :: no_denit_mo_g
-    real, pointer, dimension(:) :: no_nitdenit_mo_g
-    real, pointer, dimension(:) :: n2o_nit_mo_g
-    real, pointer, dimension(:) :: n2o_denit_mo_g
-    real, pointer, dimension(:) :: n2o_nitdenit_mo_g
-    real, pointer, dimension(:) :: n2_denit_mo_g
-    real, pointer, dimension(:) :: nvol_mo_g
-    real, pointer, dimension(:) :: nleach_mo_g
-    real, pointer, dimension(:) :: appl_fert_mo_g
-    real, pointer, dimension(:) :: ndep_nh4_mo_g
-    real, pointer, dimension(:) :: ndep_no3_mo_g
-    real, pointer, dimension(:) :: ndemand_wp_mo_g
-    real, pointer, dimension(:) :: ndemand_wp_npp_mo_g
-    real, pointer, dimension(:) :: nuptake_p_nh4_mo_g
-    real, pointer, dimension(:) :: nuptake_p_no3_mo_g
-    real, pointer, dimension(:) :: nuptake_a_actl_nh4_mo_g
-    real, pointer, dimension(:) :: nuptake_a_actl_no3_mo_g
-    real, pointer, dimension(:) :: nalloc_l_mo_g
-    real, pointer, dimension(:) :: nalloc_s_mo_g
-    real, pointer, dimension(:) :: nalloc_r_mo_g
-    real, pointer, dimension(:) :: nresorped_s_mo_g
-    real, pointer, dimension(:) :: nresorped_r_mo_g
-    real, pointer, dimension(:) :: nre_alloc_s2l_mo_g
-    real, pointer, dimension(:) :: nre_alloc_r2l_mo_g
-    real, pointer, dimension(:) :: nleafns2s_mo_g
-    real, pointer, dimension(:) :: nstemns2s_mo_g
-    real, pointer, dimension(:) :: nrootns2s_mo_g
-    real, pointer, dimension(:) :: nlitr_l_mo_g
-    real, pointer, dimension(:) :: nlitr_s_mo_g
-    real, pointer, dimension(:) :: nlitr_r_mo_g
-    real, pointer, dimension(:) :: gl2bl_grass_nflux_mo_g
-    real, pointer, dimension(:) :: nhumtrs_mo_g
-    real, pointer, dimension(:) :: nmineral_litr_mo_g
-    real, pointer, dimension(:) :: nmineral_humus_mo_g
-    real, pointer, dimension(:) :: nimmobil_nh4_mo_g
-    real, pointer, dimension(:) :: nimmobil_no3_mo_g
-    real, pointer, dimension(:) :: nvgbiomas_mo_g
-    real, pointer, dimension(:) :: fNnetland_mo_g
+    !real, pointer, dimension(:) :: bnf_mo_g
+    !real, pointer, dimension(:) :: bnf_anthrop_mo_g
+    !real, pointer, dimension(:) :: bnf_natural_mo_g
+    !real, pointer, dimension(:) :: nitrif_mo_g
+    !real, pointer, dimension(:) :: no_nit_mo_g
+    !real, pointer, dimension(:) :: no_denit_mo_g
+    !real, pointer, dimension(:) :: no_nitdenit_mo_g
+    !real, pointer, dimension(:) :: n2o_nit_mo_g
+    !real, pointer, dimension(:) :: n2o_denit_mo_g
+    !real, pointer, dimension(:) :: n2o_nitdenit_mo_g
+    !real, pointer, dimension(:) :: n2_denit_mo_g
+    !real, pointer, dimension(:) :: nvol_mo_g
+    !real, pointer, dimension(:) :: nleach_mo_g
+    !real, pointer, dimension(:) :: appl_fert_mo_g
+    !real, pointer, dimension(:) :: ndep_nh4_mo_g
+    !real, pointer, dimension(:) :: ndep_no3_mo_g
+    !real, pointer, dimension(:) :: ndemand_wp_mo_g
+    !real, pointer, dimension(:) :: ndemand_wp_npp_mo_g
+    !real, pointer, dimension(:) :: nuptake_p_nh4_mo_g
+    !real, pointer, dimension(:) :: nuptake_p_no3_mo_g
+    !real, pointer, dimension(:) :: nuptake_a_actl_nh4_mo_g
+    !real, pointer, dimension(:) :: nuptake_a_actl_no3_mo_g
+    !real, pointer, dimension(:) :: nalloc_l_mo_g
+    !real, pointer, dimension(:) :: nalloc_s_mo_g
+    !real, pointer, dimension(:) :: nalloc_r_mo_g
+    !real, pointer, dimension(:) :: nresorped_s_mo_g
+    !real, pointer, dimension(:) :: nresorped_r_mo_g
+    !real, pointer, dimension(:) :: nre_alloc_s2l_mo_g
+    !real, pointer, dimension(:) :: nre_alloc_r2l_mo_g
+    !real, pointer, dimension(:) :: nleafns2s_mo_g
+    !real, pointer, dimension(:) :: nstemns2s_mo_g
+    !real, pointer, dimension(:) :: nrootns2s_mo_g
+    !real, pointer, dimension(:) :: nlitr_l_mo_g
+    !real, pointer, dimension(:) :: nlitr_s_mo_g
+    !real, pointer, dimension(:) :: nlitr_r_mo_g
+    !real, pointer, dimension(:) :: gl2bl_grass_nflux_mo_g
+    !real, pointer, dimension(:) :: nhumtrs_mo_g
+    !real, pointer, dimension(:) :: nmineral_litr_mo_g
+    !real, pointer, dimension(:) :: nmineral_humus_mo_g
+    !real, pointer, dimension(:) :: nimmobil_nh4_mo_g
+    !real, pointer, dimension(:) :: nimmobil_no3_mo_g
+    !real, pointer, dimension(:) :: nvgbiomas_mo_g
+    !real, pointer, dimension(:) :: fNnetland_mo_g
 
     ! local
     integer :: i, m, j, nt, k
@@ -3992,561 +4009,567 @@ contains
 
     ! point pointers
 
-    dofire                => c_switch%dofire
-    lnduseon              => c_switch%lnduseon
-    Ncycle_on             => c_switch%Ncycle_on
-    PFTCompetition        => c_switch%PFTCompetition
-    doperpftoutput        => c_switch%doperpftoutput
-    dopertileoutput       => c_switch%dopertileoutput
-    transientOBSWETF      => c_switch%transientOBSWETF
-    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF
-    useTracer             => c_switch%useTracer
+    associate( &
+    dofire                => c_switch%dofire,                      & !< logical: 
+    lnduseon              => c_switch%lnduseon,                    & !< logical: 
+    Ncycle_on             => c_switch%Ncycle_on,                   & !< logical: 
+    PFTCompetition        => c_switch%PFTCompetition,              & !< logical: 
+    doperpftoutput        => c_switch%doperpftoutput,              & !< logical: 
+    dopertileoutput       => c_switch%dopertileoutput,             & !< logical: 
+    transientOBSWETF      => c_switch%transientOBSWETF,            & !< logical: 
+    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF,            & !< integer: 
+    useTracer             => c_switch%useTracer,                   & !< integer: Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
+                                                                     !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+                                                                     !!                        the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                                                     !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                                                     !!          useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme. 
 
-    FAREROT => class_rot%FAREROT
+    FAREROT => class_rot%FAREROT,                                  & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
 
-    pftexistrow           => vrot%pftexist
-    fcancmxrow            => vrot%fcancmx
-    laimaxg_mo            =>ctem_mo%laimaxg_mo
-    stemmass_mo           =>ctem_mo%stemmass_mo
-    stemmass_NS_mo         =>ctem_mo%stemmass_NS_mo
-    stemmasss_mo          =>ctem_mo%stemmasss_mo
-    gleafmas_mo           =>ctem_mo%gleafmas_mo
-    gleafmas_NS_mo         =>ctem_mo%gleafmas_NS_mo
-    gleafmass_mo          =>ctem_mo%gleafmass_mo
-    rootmass_mo           =>ctem_mo%rootmass_mo
-    rootmass_NS_mo         =>ctem_mo%rootmass_NS_mo
-    rootmasss_mo          =>ctem_mo%rootmasss_mo
-    litrfallveg_mo        =>ctem_mo%litrfallveg_mo
-    humiftrsveg_mo        =>ctem_mo%humiftrsveg_mo
-    npp_mo                =>ctem_mo%npp_mo
-    gpp_mo                =>ctem_mo%gpp_mo
-    vcmax0_mo             =>ctem_mo%vcmax0_mo
-    leafns2s_mo           =>ctem_mo%leafns2s_mo
-    stemns2s_mo           =>ctem_mo%stemns2s_mo
-    rootns2s_mo           =>ctem_mo%rootns2s_mo
-    re_alloc_s2l_mo       =>ctem_mo%re_alloc_s2l_mo
-    re_alloc_r2l_mo       =>ctem_mo%re_alloc_r2l_mo
-    re_alloc_sr2l_mo      =>ctem_mo%re_alloc_sr2l_mo
-    vgbiomas_mo           =>ctem_mo%vgbiomas_mo
-    vgbiomasns_mo         =>ctem_mo%vgbiomasns_mo
-    vgbiomass_mo          =>ctem_mo%vgbiomass_mo
-    autores_mo            =>ctem_mo%autores_mo
-    soilres_mo            =>ctem_mo%soilres_mo
-    totcmass_mo           =>ctem_mo%totcmass_mo
-    litrmass_mo           =>ctem_mo%litrmass_mo
-    soilcmas_mo           =>ctem_mo%soilcmas_mo
-    nh4_mass_mo           =>ctem_mo%nh4_mass_mo
-    no3_mass_mo           =>ctem_mo%no3_mass_mo
-    nlitrmass_mo          =>ctem_mo%nlitrmass_mo
-    soilnmas_mo           =>ctem_mo%soilnmas_mo
-    ngleafmas_mo          =>ctem_mo%ngleafmas_mo
-    ngleafmas_NS_mo        =>ctem_mo%ngleafmas_NS_mo
-    ngleafmass_mo         =>ctem_mo%ngleafmass_mo
-    nbleafmas_mo          =>ctem_mo%nbleafmas_mo
-    nstemmass_mo          =>ctem_mo%nstemmass_mo
-    nstemmass_NS_mo        =>ctem_mo%nstemmass_NS_mo
-    nstemmasss_mo         =>ctem_mo%nstemmasss_mo
-    nrootmass_mo          =>ctem_mo%nrootmass_mo
-    nrootmass_NS_mo        =>ctem_mo%nrootmass_NS_mo
-    nrootmasss_mo         =>ctem_mo%nrootmasss_mo
-    c2n_l_mo              =>ctem_mo%c2n_l_mo
-    c2n_s_mo              =>ctem_mo%c2n_s_mo
-    c2n_r_mo              =>ctem_mo%c2n_r_mo
-    c2n_wp_mo             =>ctem_mo%c2n_wp_mo
-    c2n_litr_mo           =>ctem_mo%c2n_litr_mo
-    c2n_humus_mo          =>ctem_mo%c2n_humus_mo
-    nep_mo                =>ctem_mo%nep_mo
-    litres_mo             =>ctem_mo%litres_mo
-    soilcres_mo           =>ctem_mo%soilcres_mo
-    hetrores_mo           =>ctem_mo%hetrores_mo
-    nbp_mo                =>ctem_mo%nbp_mo
-    emit_co2_mo           =>ctem_mo%emit_co2_mo
-    emit_co_mo            =>ctem_mo%emit_co_mo
-    emit_ch4_mo           =>ctem_mo%emit_ch4_mo
-    emit_nmhc_mo          =>ctem_mo%emit_nmhc_mo
-    emit_h2_mo            =>ctem_mo%emit_h2_mo
-    emit_nox_mo           =>ctem_mo%emit_nox_mo
-    emit_n2o_mo           =>ctem_mo%emit_n2o_mo
-    emit_pm25_mo          =>ctem_mo%emit_pm25_mo
-    emit_tpm_mo           =>ctem_mo%emit_tpm_mo
-    emit_tc_mo            =>ctem_mo%emit_tc_mo
-    emit_oc_mo            =>ctem_mo%emit_oc_mo
-    emit_bc_mo            =>ctem_mo%emit_bc_mo
-    bterm_mo              =>ctem_mo%bterm_mo
-    mterm_mo              =>ctem_mo%mterm_mo
-    burnfrac_mo           =>ctem_mo%burnfrac_mo
-    smfuncveg_mo          =>ctem_mo%smfuncveg_mo
-    bnf_mo                =>ctem_mo%bnf_mo
-    bnf_anthrop_mo        =>ctem_mo%bnf_anthrop_mo
-    bnf_natural_mo        =>ctem_mo%bnf_natural_mo
-    nitrif_mo             =>ctem_mo%nitrif_mo
-    no_nit_mo             =>ctem_mo%no_nit_mo
-    no_denit_mo           =>ctem_mo%no_denit_mo
-    no_nitdenit_mo        =>ctem_mo%no_nitdenit_mo
-    n2o_nit_mo            =>ctem_mo%n2o_nit_mo
-    n2o_denit_mo          =>ctem_mo%n2o_denit_mo
-    n2o_nitdenit_mo       =>ctem_mo%n2o_nitdenit_mo
-    n2_denit_mo           =>ctem_mo%n2_denit_mo
-    nvol_mo               =>ctem_mo%nvol_mo
-    nleach_mo             =>ctem_mo%nleach_mo
-    appl_fert_mo          =>ctem_mo%appl_fert_mo
-    ndep_nh4_mo           =>ctem_mo%ndep_nh4_mo
-    ndep_no3_mo           =>ctem_mo%ndep_no3_mo
-    ndemand_wp_mo         =>ctem_mo%ndemand_wp_mo
-    ndemand_wp_npp_mo     =>ctem_mo%ndemand_wp_npp_mo
-    nuptake_p_nh4_mo      =>ctem_mo%nuptake_p_nh4_mo
-    nuptake_p_no3_mo      =>ctem_mo%nuptake_p_no3_mo
-    nuptake_a_actl_nh4_mo =>ctem_mo%nuptake_a_actl_nh4_mo
-    nuptake_a_actl_no3_mo =>ctem_mo%nuptake_a_actl_no3_mo
-    nalloc_l_mo           =>ctem_mo%nalloc_l_mo
-    nalloc_s_mo           =>ctem_mo%nalloc_s_mo
-    nalloc_r_mo           =>ctem_mo%nalloc_r_mo
-    nresorped_s_mo        =>ctem_mo%nresorped_s_mo
-    nresorped_r_mo        =>ctem_mo%nresorped_r_mo
-    nre_alloc_s2l_mo      =>ctem_mo%nre_alloc_s2l_mo
-    nre_alloc_r2l_mo      =>ctem_mo%nre_alloc_r2l_mo
-    nleafns2s_mo          =>ctem_mo%nleafns2s_mo
-    nstemns2s_mo          =>ctem_mo%nstemns2s_mo
-    nrootns2s_mo          =>ctem_mo%nrootns2s_mo
-    nlitr_l_mo            =>ctem_mo%nlitr_l_mo
-    nlitr_s_mo            =>ctem_mo%nlitr_s_mo
-    nlitr_r_mo            =>ctem_mo%nlitr_r_mo
-    gl2bl_grass_nflux_mo  =>ctem_mo%gl2bl_grass_nflux_mo
-    nhumtrs_mo            =>ctem_mo%nhumtrs_mo
-    nmineral_litr_mo      =>ctem_mo%nmineral_litr_mo
-    nmineral_humus_mo     =>ctem_mo%nmineral_humus_mo
-    nimmobil_nh4_mo       =>ctem_mo%nimmobil_nh4_mo
-    nimmobil_no3_mo       =>ctem_mo%nimmobil_no3_mo
-    nvgbiomas_mo          =>ctem_mo%nvgbiomas_mo
-    fNnetland_mo          =>ctem_mo%fNnetland_mo
+    pftexistrow           => vrot%pftexist,                        & !< logical, dimension(:,:,:) : 
+    fcancmxrow            => vrot%fcancmx,                         & !< real, dimension(:,:,:) : 
+    laimaxg_mo            =>ctem_mo%laimaxg_mo,                    & !< real, dimension(:,:,:) : 
+    stemmass_mo           =>ctem_mo%stemmass_mo,                   & !< real, dimension(:,:,:) : 
+    stemmass_NS_mo         =>ctem_mo%stemmass_NS_mo,               & !< real, dimension(:,:,:) : 
+    stemmasss_mo          =>ctem_mo%stemmasss_mo,                  & !< real, dimension(:,:,:) : 
+    gleafmas_mo           =>ctem_mo%gleafmas_mo,                   & !< real, dimension(:,:,:) : 
+    gleafmas_NS_mo         =>ctem_mo%gleafmas_NS_mo,               & !< real, dimension(:,:,:) : 
+    gleafmass_mo          =>ctem_mo%gleafmass_mo,                  & !< real, dimension(:,:,:) : 
+    rootmass_mo           =>ctem_mo%rootmass_mo,                   & !< real, dimension(:,:,:) : 
+    rootmass_NS_mo         =>ctem_mo%rootmass_NS_mo,               & !< real, dimension(:,:,:) : 
+    rootmasss_mo          =>ctem_mo%rootmasss_mo,                  & !< real, dimension(:,:,:) : 
+    litrfallveg_mo        =>ctem_mo%litrfallveg_mo,                & !< real, dimension(:,:,:) : 
+    humiftrsveg_mo        =>ctem_mo%humiftrsveg_mo,                & !< real, dimension(:,:,:) : 
+    npp_mo                =>ctem_mo%npp_mo,                        & !< real, dimension(:,:,:) : 
+    gpp_mo                =>ctem_mo%gpp_mo,                        & !< real, dimension(:,:,:) : 
+    vcmax0_mo             =>ctem_mo%vcmax0_mo,                     & !< real, dimension(:,:,:) : 
+    leafns2s_mo           =>ctem_mo%leafns2s_mo,                   & !< real, dimension(:,:,:) : 
+    stemns2s_mo           =>ctem_mo%stemns2s_mo,                   & !< real, dimension(:,:,:) : 
+    rootns2s_mo           =>ctem_mo%rootns2s_mo,                   & !< real, dimension(:,:,:) : 
+    re_alloc_s2l_mo       =>ctem_mo%re_alloc_s2l_mo,               & !< real, dimension(:,:,:) : 
+    re_alloc_r2l_mo       =>ctem_mo%re_alloc_r2l_mo,               & !< real, dimension(:,:,:) : 
+    re_alloc_sr2l_mo      =>ctem_mo%re_alloc_sr2l_mo,              & !< real, dimension(:,:,:) : 
+    vgbiomas_mo           =>ctem_mo%vgbiomas_mo,                   & !< real, dimension(:,:,:) : 
+    vgbiomasns_mo         =>ctem_mo%vgbiomasns_mo,                 & !< real, dimension(:,:,:) : 
+    vgbiomass_mo          =>ctem_mo%vgbiomass_mo,                  & !< real, dimension(:,:,:) : 
+    autores_mo            =>ctem_mo%autores_mo,                    & !< real, dimension(:,:,:) : 
+    soilres_mo            =>ctem_mo%soilres_mo,                    & !< real, dimension(:,:,:) : 
+    totcmass_mo           =>ctem_mo%totcmass_mo,                   & !< real, dimension(:,:,:) : 
+    litrmass_mo           =>ctem_mo%litrmass_mo,                   & !< real, dimension(:,:,:,:) : 
+    soilcmas_mo           =>ctem_mo%soilcmas_mo,                   & !< real, dimension(:,:,:,:) : 
+    nh4_mass_mo           =>ctem_mo%nh4_mass_mo,                   & !< real, dimension(:,:,:) : 
+    no3_mass_mo           =>ctem_mo%no3_mass_mo,                   & !< real, dimension(:,:,:) : 
+    nlitrmass_mo          =>ctem_mo%nlitrmass_mo,                  & !< real, dimension(:,:,:) : 
+    soilnmas_mo           =>ctem_mo%soilnmas_mo,                   & !< real, dimension(:,:,:) : 
+    ngleafmas_mo          =>ctem_mo%ngleafmas_mo,                  & !< real, dimension(:,:,:) : 
+    ngleafmas_NS_mo        =>ctem_mo%ngleafmas_NS_mo,              & !< real, dimension(:,:,:) : 
+    ngleafmass_mo         =>ctem_mo%ngleafmass_mo,                 & !< real, dimension(:,:,:) : 
+    nbleafmas_mo          =>ctem_mo%nbleafmas_mo,                  & !< real, dimension(:,:,:) : 
+    nstemmass_mo          =>ctem_mo%nstemmass_mo,                  & !< real, dimension(:,:,:) : 
+    nstemmass_NS_mo        =>ctem_mo%nstemmass_NS_mo,              & !< real, dimension(:,:,:) : 
+    nstemmasss_mo         =>ctem_mo%nstemmasss_mo,                 & !< real, dimension(:,:,:) : 
+    nrootmass_mo          =>ctem_mo%nrootmass_mo,                  & !< real, dimension(:,:,:) : 
+    nrootmass_NS_mo        =>ctem_mo%nrootmass_NS_mo,              & !< real, dimension(:,:,:) : 
+    nrootmasss_mo         =>ctem_mo%nrootmasss_mo,                 & !< real, dimension(:,:,:) : 
+    c2n_l_mo              =>ctem_mo%c2n_l_mo,                      & !< real, dimension(:,:,:) : 
+    c2n_s_mo              =>ctem_mo%c2n_s_mo,                      & !< real, dimension(:,:,:) : 
+    c2n_r_mo              =>ctem_mo%c2n_r_mo,                      & !< real, dimension(:,:,:) : 
+    c2n_wp_mo             =>ctem_mo%c2n_wp_mo,                     & !< real, dimension(:,:,:) : 
+    c2n_litr_mo           =>ctem_mo%c2n_litr_mo,                   & !< real, dimension(:,:,:) : 
+    c2n_humus_mo          =>ctem_mo%c2n_humus_mo,                  & !< real, dimension(:,:,:) : 
+    nep_mo                =>ctem_mo%nep_mo,                        & !< real, dimension(:,:,:) : 
+    litres_mo             =>ctem_mo%litres_mo,                     & !< real, dimension(:,:,:,:) : 
+    soilcres_mo           =>ctem_mo%soilcres_mo,                   & !< real, dimension(:,:,:,:) : 
+    hetrores_mo           =>ctem_mo%hetrores_mo,                   & !< real, dimension(:,:,:) : 
+    nbp_mo                =>ctem_mo%nbp_mo,                        & !< real, dimension(:,:,:) : 
+    emit_co2_mo           =>ctem_mo%emit_co2_mo,                   & !< real, dimension(:,:,:) : 
+    emit_co_mo            =>ctem_mo%emit_co_mo,                    & !< real, dimension(:,:,:) : 
+    emit_ch4_mo           =>ctem_mo%emit_ch4_mo,                   & !< real, dimension(:,:,:) : 
+    emit_nmhc_mo          =>ctem_mo%emit_nmhc_mo,                  & !< real, dimension(:,:,:) : 
+    emit_h2_mo            =>ctem_mo%emit_h2_mo,                    & !< real, dimension(:,:,:) : 
+    emit_nox_mo           =>ctem_mo%emit_nox_mo,                   & !< real, dimension(:,:,:) : 
+    emit_n2o_mo           =>ctem_mo%emit_n2o_mo,                   & !< real, dimension(:,:,:) : 
+    emit_pm25_mo          =>ctem_mo%emit_pm25_mo,                  & !< real, dimension(:,:,:) : 
+    emit_tpm_mo           =>ctem_mo%emit_tpm_mo,                   & !< real, dimension(:,:,:) : 
+    emit_tc_mo            =>ctem_mo%emit_tc_mo,                    & !< real, dimension(:,:,:) : 
+    emit_oc_mo            =>ctem_mo%emit_oc_mo,                    & !< real, dimension(:,:,:) : 
+    emit_bc_mo            =>ctem_mo%emit_bc_mo,                    & !< real, dimension(:,:,:) : 
+    bterm_mo              =>ctem_mo%bterm_mo,                      & !< real, dimension(:,:,:) : 
+    mterm_mo              =>ctem_mo%mterm_mo,                      & !< real, dimension(:,:,:) : 
+    burnfrac_mo           =>ctem_mo%burnfrac_mo,                   & !< real, dimension(:,:,:) : 
+    smfuncveg_mo          =>ctem_mo%smfuncveg_mo,                  & !< real, dimension(:,:,:) : 
+    bnf_mo                =>ctem_mo%bnf_mo,                        & !< real, dimension(:,:,:) : 
+    bnf_anthrop_mo        =>ctem_mo%bnf_anthrop_mo,                & !< real, dimension(:,:,:) : 
+    bnf_natural_mo        =>ctem_mo%bnf_natural_mo,                & !< real, dimension(:,:,:) : 
+    nitrif_mo             =>ctem_mo%nitrif_mo,                     & !< real, dimension(:,:,:) : 
+    no_nit_mo             =>ctem_mo%no_nit_mo,                     & !< real, dimension(:,:,:) : 
+    no_denit_mo           =>ctem_mo%no_denit_mo,                   & !< real, dimension(:,:,:) : 
+    no_nitdenit_mo        =>ctem_mo%no_nitdenit_mo,                & !< real, dimension(:,:,:) : 
+    n2o_nit_mo            =>ctem_mo%n2o_nit_mo,                    & !< real, dimension(:,:,:) : 
+    n2o_denit_mo          =>ctem_mo%n2o_denit_mo,                  & !< real, dimension(:,:,:) : 
+    n2o_nitdenit_mo       =>ctem_mo%n2o_nitdenit_mo,               & !< real, dimension(:,:,:) : 
+    n2_denit_mo           =>ctem_mo%n2_denit_mo,                   & !< real, dimension(:,:,:) : 
+    nvol_mo               =>ctem_mo%nvol_mo,                       & !< real, dimension(:,:,:) : 
+    nleach_mo             =>ctem_mo%nleach_mo,                     & !< real, dimension(:,:,:) : 
+    appl_fert_mo          =>ctem_mo%appl_fert_mo,                  & !< real, dimension(:,:,:) : 
+    ndep_nh4_mo           =>ctem_mo%ndep_nh4_mo,                   & !< real, dimension(:,:,:) : 
+    ndep_no3_mo           =>ctem_mo%ndep_no3_mo,                   & !< real, dimension(:,:,:) : 
+    ndemand_wp_mo         =>ctem_mo%ndemand_wp_mo,                 & !< real, dimension(:,:,:) : 
+    ndemand_wp_npp_mo     =>ctem_mo%ndemand_wp_npp_mo,             & !< real, dimension(:,:,:) : 
+    nuptake_p_nh4_mo      =>ctem_mo%nuptake_p_nh4_mo,              & !< real, dimension(:,:,:) : 
+    nuptake_p_no3_mo      =>ctem_mo%nuptake_p_no3_mo,              & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_nh4_mo =>ctem_mo%nuptake_a_actl_nh4_mo,         & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_no3_mo =>ctem_mo%nuptake_a_actl_no3_mo,         & !< real, dimension(:,:,:) : 
+    nalloc_l_mo           =>ctem_mo%nalloc_l_mo,                   & !< real, dimension(:,:,:) : 
+    nalloc_s_mo           =>ctem_mo%nalloc_s_mo,                   & !< real, dimension(:,:,:) : 
+    nalloc_r_mo           =>ctem_mo%nalloc_r_mo,                   & !< real, dimension(:,:,:) : 
+    nresorped_s_mo        =>ctem_mo%nresorped_s_mo,                & !< real, dimension(:,:,:) : 
+    nresorped_r_mo        =>ctem_mo%nresorped_r_mo,                & !< real, dimension(:,:,:) : 
+    nre_alloc_s2l_mo      =>ctem_mo%nre_alloc_s2l_mo,              & !< real, dimension(:,:,:) : 
+    nre_alloc_r2l_mo      =>ctem_mo%nre_alloc_r2l_mo,              & !< real, dimension(:,:,:) : 
+    nleafns2s_mo          =>ctem_mo%nleafns2s_mo,                  & !< real, dimension(:,:,:) : 
+    nstemns2s_mo          =>ctem_mo%nstemns2s_mo,                  & !< real, dimension(:,:,:) : 
+    nrootns2s_mo          =>ctem_mo%nrootns2s_mo,                  & !< real, dimension(:,:,:) : 
+    nlitr_l_mo            =>ctem_mo%nlitr_l_mo,                    & !< real, dimension(:,:,:) : 
+    nlitr_s_mo            =>ctem_mo%nlitr_s_mo,                    & !< real, dimension(:,:,:) : 
+    nlitr_r_mo            =>ctem_mo%nlitr_r_mo,                    & !< real, dimension(:,:,:) : 
+    gl2bl_grass_nflux_mo  =>ctem_mo%gl2bl_grass_nflux_mo,          & !< real, dimension(:,:,:) : 
+    nhumtrs_mo            =>ctem_mo%nhumtrs_mo,                    & !< real, dimension(:,:,:) : 
+    nmineral_litr_mo      =>ctem_mo%nmineral_litr_mo,              & !< real, dimension(:,:,:) : 
+    nmineral_humus_mo     =>ctem_mo%nmineral_humus_mo,             & !< real, dimension(:,:,:) : 
+    nimmobil_nh4_mo       =>ctem_mo%nimmobil_nh4_mo,               & !< real, dimension(:,:,:) : 
+    nimmobil_no3_mo       =>ctem_mo%nimmobil_no3_mo,               & !< real, dimension(:,:,:) : 
+    nvgbiomas_mo          =>ctem_mo%nvgbiomas_mo,                  & !< real, dimension(:,:,:) : 
+    fNnetland_mo          =>ctem_mo%fNnetland_mo,                  & !< real, dimension(:,:,:) : 
 
-    laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t
-    stemmass_mo_t         =>ctem_tile_mo%stemmass_mo_t
-    stemmass_NS_mo_t       =>ctem_tile_mo%stemmass_NS_mo_t
-    stemmasss_mo_t        =>ctem_tile_mo%stemmasss_mo_t
-    gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t
-    gleafmas_NS_mo_t       =>ctem_tile_mo%gleafmas_NS_mo_t
-    gleafmass_mo_t        =>ctem_tile_mo%gleafmass_mo_t
-    rootmass_mo_t         =>ctem_tile_mo%rootmass_mo_t
-    rootmass_NS_mo_t       =>ctem_tile_mo%rootmass_NS_mo_t
-    rootmasss_mo_t        =>ctem_tile_mo%rootmasss_mo_t
-    litrfall_mo_t         =>ctem_tile_mo%litrfall_mo_t
-    humiftrs_mo_t         =>ctem_tile_mo%humiftrs_mo_t
-    npp_mo_t              =>ctem_tile_mo%npp_mo_t
-    gpp_mo_t              =>ctem_tile_mo%gpp_mo_t
-    vcmax0_mo_t           =>ctem_tile_mo%vcmax0_mo_t
-    leafns2s_mo_t         =>ctem_tile_mo%leafns2s_mo_t
-    stemns2s_mo_t         =>ctem_tile_mo%stemns2s_mo_t
-    rootns2s_mo_t         =>ctem_tile_mo%rootns2s_mo_t
-    re_alloc_s2l_mo_t     =>ctem_tile_mo%re_alloc_s2l_mo_t
-    re_alloc_r2l_mo_t     =>ctem_tile_mo%re_alloc_r2l_mo_t
-    re_alloc_sr2l_mo_t    =>ctem_tile_mo%re_alloc_sr2l_mo_t
-    vgbiomas_mo_t         =>ctem_tile_mo%vgbiomas_mo_t
-    vgbiomasns_mo_t       =>ctem_tile_mo%vgbiomasns_mo_t
-    vgbiomass_mo_t        =>ctem_tile_mo%vgbiomass_mo_t
-    autores_mo_t          =>ctem_tile_mo%autores_mo_t
-    soilres_mo_t          =>ctem_tile_mo%soilres_mo_t
-    totcmass_mo_t         =>ctem_tile_mo%totcmass_mo_t
-    litrmass_mo_t         =>ctem_tile_mo%litrmass_mo_t
-    soilcmas_mo_t         =>ctem_tile_mo%soilcmas_mo_t
-    nh4_mass_mo_t         =>ctem_tile_mo%nh4_mass_mo_t
-    no3_mass_mo_t         =>ctem_tile_mo%no3_mass_mo_t
-    ngleafmas_mo_t        =>ctem_tile_mo%ngleafmas_mo_t
-    ngleafmas_NS_mo_t      =>ctem_tile_mo%ngleafmas_NS_mo_t
-    ngleafmass_mo_t       =>ctem_tile_mo%ngleafmass_mo_t
-    nbleafmas_mo_t        =>ctem_tile_mo%nbleafmas_mo_t
-    nstemmass_mo_t        =>ctem_tile_mo%nstemmass_mo_t
-    nstemmass_NS_mo_t      =>ctem_tile_mo%nstemmass_NS_mo_t
-    nstemmasss_mo_t       =>ctem_tile_mo%nstemmasss_mo_t
-    nrootmass_mo_t        =>ctem_tile_mo%nrootmass_mo_t
-    nrootmass_NS_mo_t      =>ctem_tile_mo%nrootmass_NS_mo_t
-    nrootmasss_mo_t       =>ctem_tile_mo%nrootmasss_mo_t
-    c2n_l_mo_t            =>ctem_tile_mo%c2n_l_mo_t
-    c2n_s_mo_t            =>ctem_tile_mo%c2n_s_mo_t
-    c2n_r_mo_t            =>ctem_tile_mo%c2n_r_mo_t
-    c2n_wp_mo_t           =>ctem_tile_mo%c2n_wp_mo_t
-    c2n_litr_mo_t         =>ctem_tile_mo%c2n_litr_mo_t
-    c2n_humus_mo_t        =>ctem_tile_mo%c2n_humus_mo_t
-    nlitrmass_mo_t        =>ctem_tile_mo%nlitrmass_mo_t
-    soilnmas_mo_t         =>ctem_tile_mo%soilnmas_mo_t
-    nep_mo_t              =>ctem_tile_mo%nep_mo_t
-    litres_mo_t           =>ctem_tile_mo%litres_mo_t
-    soilcres_mo_t         =>ctem_tile_mo%soilcres_mo_t
-    hetrores_mo_t         =>ctem_tile_mo%hetrores_mo_t
-    nbp_mo_t              =>ctem_tile_mo%nbp_mo_t
-    emit_co2_mo_t         =>ctem_tile_mo%emit_co2_mo_t
-    emit_co_mo_t          =>ctem_tile_mo%emit_co_mo_t
-    emit_ch4_mo_t         =>ctem_tile_mo%emit_ch4_mo_t
-    emit_nmhc_mo_t        =>ctem_tile_mo%emit_nmhc_mo_t
-    emit_h2_mo_t          =>ctem_tile_mo%emit_h2_mo_t
-    emit_nox_mo_t         =>ctem_tile_mo%emit_nox_mo_t
-    emit_n2o_mo_t         =>ctem_tile_mo%emit_n2o_mo_t
-    emit_pm25_mo_t        =>ctem_tile_mo%emit_pm25_mo_t
-    emit_tpm_mo_t         =>ctem_tile_mo%emit_tpm_mo_t
-    emit_tc_mo_t          =>ctem_tile_mo%emit_tc_mo_t
-    emit_oc_mo_t          =>ctem_tile_mo%emit_oc_mo_t
-    emit_bc_mo_t          =>ctem_tile_mo%emit_bc_mo_t
-    burnfrac_mo_t         =>ctem_tile_mo%burnfrac_mo_t
-    smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t
-    bterm_mo_t            =>ctem_tile_mo%bterm_mo_t
-    luc_emc_mo_t          =>ctem_tile_mo%luc_emc_mo_t
-    lterm_mo_t            =>ctem_tile_mo%lterm_mo_t
-    lucsocin_mo_t         =>ctem_tile_mo%lucsocin_mo_t
-    mterm_mo_t            =>ctem_tile_mo%mterm_mo_t
-    lucltrin_mo_t         =>ctem_tile_mo%lucltrin_mo_t
-    ch4WetSpec_mo_t       =>ctem_tile_mo%ch4WetSpec_mo_t
-    wetfdyn_mo_t          =>ctem_tile_mo%wetfdyn_mo_t
-    wetfpres_mo_t         =>ctem_tile_mo%wetfpres_mo_t
-    ch4WetDyn_mo_t        =>ctem_tile_mo%ch4WetDyn_mo_t
-    ch4soills_mo_t        =>ctem_tile_mo%ch4soills_mo_t
-    wind_mo_t             =>ctem_tile_mo%wind_mo_t
-    fProductDecomp_mo_t   =>ctem_tile_mo%fProductDecomp_mo_t
+    laimaxg_mo_t          =>ctem_tile_mo%laimaxg_mo_t,             & !< real, dimension(:,:) : 
+    stemmass_mo_t         =>ctem_tile_mo%stemmass_mo_t,            & !< real, dimension(:,:) : 
+    stemmass_NS_mo_t       =>ctem_tile_mo%stemmass_NS_mo_t,        & !< real, dimension(:,:) : 
+    stemmasss_mo_t        =>ctem_tile_mo%stemmasss_mo_t,           & !< real, dimension(:,:) : 
+    gleafmas_mo_t         =>ctem_tile_mo%gleafmas_mo_t,            & !< real, dimension(:,:) : 
+    gleafmas_NS_mo_t       =>ctem_tile_mo%gleafmas_NS_mo_t,        & !< real, dimension(:,:) : 
+    gleafmass_mo_t        =>ctem_tile_mo%gleafmass_mo_t,           & !< real, dimension(:,:) : 
+    rootmass_mo_t         =>ctem_tile_mo%rootmass_mo_t,            & !< real, dimension(:,:) : 
+    rootmass_NS_mo_t       =>ctem_tile_mo%rootmass_NS_mo_t,        & !< real, dimension(:,:) : 
+    rootmasss_mo_t        =>ctem_tile_mo%rootmasss_mo_t,           & !< real, dimension(:,:) : 
+    litrfall_mo_t         =>ctem_tile_mo%litrfall_mo_t,            & !< real, dimension(:,:) : 
+    humiftrs_mo_t         =>ctem_tile_mo%humiftrs_mo_t,            & !< real, dimension(:,:) : 
+    npp_mo_t              =>ctem_tile_mo%npp_mo_t,                 & !< real, dimension(:,:) : 
+    gpp_mo_t              =>ctem_tile_mo%gpp_mo_t,                 & !< real, dimension(:,:) : 
+    vcmax0_mo_t           =>ctem_tile_mo%vcmax0_mo_t,              & !< real, dimension(:,:) : 
+    leafns2s_mo_t         =>ctem_tile_mo%leafns2s_mo_t,            & !< real, dimension(:,:) : 
+    stemns2s_mo_t         =>ctem_tile_mo%stemns2s_mo_t,            & !< real, dimension(:,:) : 
+    rootns2s_mo_t         =>ctem_tile_mo%rootns2s_mo_t,            & !< real, dimension(:,:) : 
+    re_alloc_s2l_mo_t     =>ctem_tile_mo%re_alloc_s2l_mo_t,        & !< real, dimension(:,:) : 
+    re_alloc_r2l_mo_t     =>ctem_tile_mo%re_alloc_r2l_mo_t,        & !< real, dimension(:,:) : 
+    re_alloc_sr2l_mo_t    =>ctem_tile_mo%re_alloc_sr2l_mo_t,       & !< real, dimension(:,:) : 
+    vgbiomas_mo_t         =>ctem_tile_mo%vgbiomas_mo_t,            & !< real, dimension(:,:) : 
+    vgbiomasns_mo_t       =>ctem_tile_mo%vgbiomasns_mo_t,          & !< real, dimension(:,:) : 
+    vgbiomass_mo_t        =>ctem_tile_mo%vgbiomass_mo_t,           & !< real, dimension(:,:) : 
+    autores_mo_t          =>ctem_tile_mo%autores_mo_t,             & !< real, dimension(:,:) : 
+    soilres_mo_t          =>ctem_tile_mo%soilres_mo_t,             & !< real, dimension(:,:) : 
+    totcmass_mo_t         =>ctem_tile_mo%totcmass_mo_t,            & !< real, dimension(:,:) : 
+    litrmass_mo_t         =>ctem_tile_mo%litrmass_mo_t,            & !< real, dimension(:,:,:) : 
+    soilcmas_mo_t         =>ctem_tile_mo%soilcmas_mo_t,            & !< real, dimension(:,:,:) : 
+    nh4_mass_mo_t         =>ctem_tile_mo%nh4_mass_mo_t,            & !< real, dimension(:,:) : 
+    no3_mass_mo_t         =>ctem_tile_mo%no3_mass_mo_t,            & !< real, dimension(:,:) : 
+    ngleafmas_mo_t        =>ctem_tile_mo%ngleafmas_mo_t,           & !< real, dimension(:,:) : 
+    ngleafmas_NS_mo_t      =>ctem_tile_mo%ngleafmas_NS_mo_t,       & !< real, dimension(:,:) : 
+    ngleafmass_mo_t       =>ctem_tile_mo%ngleafmass_mo_t,          & !< real, dimension(:,:) : 
+    nbleafmas_mo_t        =>ctem_tile_mo%nbleafmas_mo_t,           & !< real, dimension(:,:) : 
+    nstemmass_mo_t        =>ctem_tile_mo%nstemmass_mo_t,           & !< real, dimension(:,:) : 
+    nstemmass_NS_mo_t      =>ctem_tile_mo%nstemmass_NS_mo_t,       & !< real, dimension(:,:) : 
+    nstemmasss_mo_t       =>ctem_tile_mo%nstemmasss_mo_t,          & !< real, dimension(:,:) : 
+    nrootmass_mo_t        =>ctem_tile_mo%nrootmass_mo_t,           & !< real, dimension(:,:) : 
+    nrootmass_NS_mo_t      =>ctem_tile_mo%nrootmass_NS_mo_t,       & !< real, dimension(:,:) : 
+    nrootmasss_mo_t       =>ctem_tile_mo%nrootmasss_mo_t,          & !< real, dimension(:,:) : 
+    c2n_l_mo_t            =>ctem_tile_mo%c2n_l_mo_t,               & !< real, dimension(:,:) : 
+    c2n_s_mo_t            =>ctem_tile_mo%c2n_s_mo_t,               & !< real, dimension(:,:) : 
+    c2n_r_mo_t            =>ctem_tile_mo%c2n_r_mo_t,               & !< real, dimension(:,:) : 
+    c2n_wp_mo_t           =>ctem_tile_mo%c2n_wp_mo_t,              & !< real, dimension(:,:) : 
+    c2n_litr_mo_t         =>ctem_tile_mo%c2n_litr_mo_t,            & !< real, dimension(:,:) : 
+    c2n_humus_mo_t        =>ctem_tile_mo%c2n_humus_mo_t,           & !< real, dimension(:,:) : 
+    nlitrmass_mo_t        =>ctem_tile_mo%nlitrmass_mo_t,           & !< real, dimension(:,:) : 
+    soilnmas_mo_t         =>ctem_tile_mo%soilnmas_mo_t,            & !< real, dimension(:,:) : 
+    nep_mo_t              =>ctem_tile_mo%nep_mo_t,                 & !< real, dimension(:,:) : 
+    litres_mo_t           =>ctem_tile_mo%litres_mo_t,              & !< real, dimension(:,:,:) : 
+    soilcres_mo_t         =>ctem_tile_mo%soilcres_mo_t,            & !< real, dimension(:,:,:) : 
+    hetrores_mo_t         =>ctem_tile_mo%hetrores_mo_t,            & !< real, dimension(:,:) : 
+    nbp_mo_t              =>ctem_tile_mo%nbp_mo_t,                 & !< real, dimension(:,:) : 
+    emit_co2_mo_t         =>ctem_tile_mo%emit_co2_mo_t,            & !< real, dimension(:,:) : 
+    emit_co_mo_t          =>ctem_tile_mo%emit_co_mo_t,             & !< real, dimension(:,:) : 
+    emit_ch4_mo_t         =>ctem_tile_mo%emit_ch4_mo_t,            & !< real, dimension(:,:) : 
+    emit_nmhc_mo_t        =>ctem_tile_mo%emit_nmhc_mo_t,           & !< real, dimension(:,:) : 
+    emit_h2_mo_t          =>ctem_tile_mo%emit_h2_mo_t,             & !< real, dimension(:,:) : 
+    emit_nox_mo_t         =>ctem_tile_mo%emit_nox_mo_t,            & !< real, dimension(:,:) : 
+    emit_n2o_mo_t         =>ctem_tile_mo%emit_n2o_mo_t,            & !< real, dimension(:,:) : 
+    emit_pm25_mo_t        =>ctem_tile_mo%emit_pm25_mo_t,           & !< real, dimension(:,:) : 
+    emit_tpm_mo_t         =>ctem_tile_mo%emit_tpm_mo_t,            & !< real, dimension(:,:) : 
+    emit_tc_mo_t          =>ctem_tile_mo%emit_tc_mo_t,             & !< real, dimension(:,:) : 
+    emit_oc_mo_t          =>ctem_tile_mo%emit_oc_mo_t,             & !< real, dimension(:,:) : 
+    emit_bc_mo_t          =>ctem_tile_mo%emit_bc_mo_t,             & !< real, dimension(:,:) : 
+    burnfrac_mo_t         =>ctem_tile_mo%burnfrac_mo_t,            & !< real, dimension(:,:) : 
+    smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t,           & !< real, dimension(:,:) : 
+    bterm_mo_t            =>ctem_tile_mo%bterm_mo_t,               & !< real, dimension(:,:) : 
+    luc_emc_mo_t          =>ctem_tile_mo%luc_emc_mo_t,             & !< real, dimension(:,:) : 
+    lterm_mo_t            =>ctem_tile_mo%lterm_mo_t,               & !< real, dimension(:,:) : 
+    lucsocin_mo_t         =>ctem_tile_mo%lucsocin_mo_t,            & !< real, dimension(:,:) : 
+    mterm_mo_t            =>ctem_tile_mo%mterm_mo_t,               & !< real, dimension(:,:) : 
+    lucltrin_mo_t         =>ctem_tile_mo%lucltrin_mo_t,            & !< real, dimension(:,:) : 
+    ch4WetSpec_mo_t       =>ctem_tile_mo%ch4WetSpec_mo_t,          & !< real, dimension(:,:) : 
+    wetfdyn_mo_t          =>ctem_tile_mo%wetfdyn_mo_t,             & !< real, dimension(:,:) : 
+    wetfpres_mo_t         =>ctem_tile_mo%wetfpres_mo_t,            & !< real, dimension(:,:) : 
+    ch4WetDyn_mo_t        =>ctem_tile_mo%ch4WetDyn_mo_t,           & !< real, dimension(:,:) : 
+    ch4soills_mo_t        =>ctem_tile_mo%ch4soills_mo_t,           & !< real, dimension(:,:) : 
+    wind_mo_t             =>ctem_tile_mo%wind_mo_t,                & !< real, dimension(:,:) : 
+    fProductDecomp_mo_t   =>ctem_tile_mo%fProductDecomp_mo_t,      & !< real, dimension(:,:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$ 
 
-    bnf_mo_t              =>ctem_tile_mo%bnf_mo_t
-    bnf_anthrop_mo_t      =>ctem_tile_mo%bnf_anthrop_mo_t
-    bnf_natural_mo_t      =>ctem_tile_mo%bnf_natural_mo_t
-    nitrif_mo_t           =>ctem_tile_mo%nitrif_mo_t
-    no_nit_mo_t           =>ctem_tile_mo%no_nit_mo_t
-    no_denit_mo_t         =>ctem_tile_mo%no_denit_mo_t
-    no_nitdenit_mo_t      =>ctem_tile_mo%no_nitdenit_mo_t
-    n2o_nit_mo_t          =>ctem_tile_mo%n2o_nit_mo_t
-    n2o_denit_mo_t        =>ctem_tile_mo%n2o_denit_mo_t
-    n2o_nitdenit_mo_t     =>ctem_tile_mo%n2o_nitdenit_mo_t
-    n2_denit_mo_t         =>ctem_tile_mo%n2_denit_mo_t
-    nvol_mo_t             =>ctem_tile_mo%nvol_mo_t
-    nleach_mo_t           =>ctem_tile_mo%nleach_mo_t
-    appl_fert_mo_t        =>ctem_tile_mo%appl_fert_mo_t
-    ndep_nh4_mo_t         =>ctem_tile_mo%ndep_nh4_mo_t
-    ndep_no3_mo_t         =>ctem_tile_mo%ndep_no3_mo_t
-    ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t
-    ndemand_wp_npp_mo_t   =>ctem_tile_mo%ndemand_wp_npp_mo_t
-    nuptake_p_nh4_mo_t    =>ctem_tile_mo%nuptake_p_nh4_mo_t
-    nuptake_p_no3_mo_t    =>ctem_tile_mo%nuptake_p_no3_mo_t
-    nuptake_a_actl_nh4_mo_t=>ctem_tile_mo%nuptake_a_actl_nh4_mo_t
-    nuptake_a_actl_no3_mo_t=>ctem_tile_mo%nuptake_a_actl_no3_mo_t
-    nalloc_l_mo_t         =>ctem_tile_mo%nalloc_l_mo_t
-    nalloc_s_mo_t         =>ctem_tile_mo%nalloc_s_mo_t
-    nalloc_r_mo_t         =>ctem_tile_mo%nalloc_r_mo_t
-    nresorped_s_mo_t      =>ctem_tile_mo%nresorped_s_mo_t
-    nresorped_r_mo_t      =>ctem_tile_mo%nresorped_r_mo_t
-    nre_alloc_s2l_mo_t    =>ctem_tile_mo%nre_alloc_s2l_mo_t
-    nre_alloc_r2l_mo_t    =>ctem_tile_mo%nre_alloc_r2l_mo_t
-    nleafns2s_mo_t        =>ctem_tile_mo%nleafns2s_mo_t
-    nstemns2s_mo_t        =>ctem_tile_mo%nstemns2s_mo_t
-    nrootns2s_mo_t        =>ctem_tile_mo%nrootns2s_mo_t
-    nlitr_l_mo_t          =>ctem_tile_mo%nlitr_l_mo_t
-    nlitr_s_mo_t          =>ctem_tile_mo%nlitr_s_mo_t
-    nlitr_r_mo_t          =>ctem_tile_mo%nlitr_r_mo_t
-    gl2bl_grass_nflux_mo_t=>ctem_tile_mo%gl2bl_grass_nflux_mo_t
-    nhumtrs_mo_t          =>ctem_tile_mo%nhumtrs_mo_t
-    nmineral_litr_mo_t    =>ctem_tile_mo%nmineral_litr_mo_t
-    nmineral_humus_mo_t   =>ctem_tile_mo%nmineral_humus_mo_t
-    nimmobil_nh4_mo_t     =>ctem_tile_mo%nimmobil_nh4_mo_t
-    nimmobil_no3_mo_t     =>ctem_tile_mo%nimmobil_no3_mo_t
-    fNnetland_mo_t        =>ctem_tile_mo%fNnetland_mo_t
-    nvgbiomas_mo_t        =>ctem_tile_mo%nvgbiomas_mo_t
+    bnf_mo_t              =>ctem_tile_mo%bnf_mo_t,                 & !< real, dimension(:,:) : 
+    bnf_anthrop_mo_t      =>ctem_tile_mo%bnf_anthrop_mo_t,         & !< real, dimension(:,:) : 
+    bnf_natural_mo_t      =>ctem_tile_mo%bnf_natural_mo_t,         & !< real, dimension(:,:) : 
+    nitrif_mo_t           =>ctem_tile_mo%nitrif_mo_t,              & !< real, dimension(:,:) : 
+    no_nit_mo_t           =>ctem_tile_mo%no_nit_mo_t,              & !< real, dimension(:,:) : 
+    no_denit_mo_t         =>ctem_tile_mo%no_denit_mo_t,            & !< real, dimension(:,:) : 
+    no_nitdenit_mo_t      =>ctem_tile_mo%no_nitdenit_mo_t,         & !< real, dimension(:,:) : 
+    n2o_nit_mo_t          =>ctem_tile_mo%n2o_nit_mo_t,             & !< real, dimension(:,:) : 
+    n2o_denit_mo_t        =>ctem_tile_mo%n2o_denit_mo_t,           & !< real, dimension(:,:) : 
+    n2o_nitdenit_mo_t     =>ctem_tile_mo%n2o_nitdenit_mo_t,        & !< real, dimension(:,:) : 
+    n2_denit_mo_t         =>ctem_tile_mo%n2_denit_mo_t,            & !< real, dimension(:,:) : 
+    nvol_mo_t             =>ctem_tile_mo%nvol_mo_t,                & !< real, dimension(:,:) : 
+    nleach_mo_t           =>ctem_tile_mo%nleach_mo_t,              & !< real, dimension(:,:) : 
+    appl_fert_mo_t        =>ctem_tile_mo%appl_fert_mo_t,           & !< real, dimension(:,:) : 
+    ndep_nh4_mo_t         =>ctem_tile_mo%ndep_nh4_mo_t,            & !< real, dimension(:,:) : 
+    ndep_no3_mo_t         =>ctem_tile_mo%ndep_no3_mo_t,            & !< real, dimension(:,:) : 
+    ndemand_wp_mo_t       =>ctem_tile_mo%ndemand_wp_mo_t,          & !< real, dimension(:,:) : 
+    ndemand_wp_npp_mo_t   =>ctem_tile_mo%ndemand_wp_npp_mo_t,      & !< real, dimension(:,:) : 
+    nuptake_p_nh4_mo_t    =>ctem_tile_mo%nuptake_p_nh4_mo_t,       & !< real, dimension(:,:) : 
+    nuptake_p_no3_mo_t    =>ctem_tile_mo%nuptake_p_no3_mo_t,       & !< real, dimension(:,:) : 
+    nuptake_a_actl_nh4_mo_t=>ctem_tile_mo%nuptake_a_actl_nh4_mo_t, & !< real, dimension(:,:) : 
+    nuptake_a_actl_no3_mo_t=>ctem_tile_mo%nuptake_a_actl_no3_mo_t, & !< real, dimension(:,:) : 
+    nalloc_l_mo_t         =>ctem_tile_mo%nalloc_l_mo_t,            & !< real, dimension(:,:) : 
+    nalloc_s_mo_t         =>ctem_tile_mo%nalloc_s_mo_t,            & !< real, dimension(:,:) : 
+    nalloc_r_mo_t         =>ctem_tile_mo%nalloc_r_mo_t,            & !< real, dimension(:,:) : 
+    nresorped_s_mo_t      =>ctem_tile_mo%nresorped_s_mo_t,         & !< real, dimension(:,:) : 
+    nresorped_r_mo_t      =>ctem_tile_mo%nresorped_r_mo_t,         & !< real, dimension(:,:) : 
+    nre_alloc_s2l_mo_t    =>ctem_tile_mo%nre_alloc_s2l_mo_t,       & !< real, dimension(:,:) : 
+    nre_alloc_r2l_mo_t    =>ctem_tile_mo%nre_alloc_r2l_mo_t,       & !< real, dimension(:,:) : 
+    nleafns2s_mo_t        =>ctem_tile_mo%nleafns2s_mo_t,           & !< real, dimension(:,:) : 
+    nstemns2s_mo_t        =>ctem_tile_mo%nstemns2s_mo_t,           & !< real, dimension(:,:) : 
+    nrootns2s_mo_t        =>ctem_tile_mo%nrootns2s_mo_t,           & !< real, dimension(:,:) : 
+    nlitr_l_mo_t          =>ctem_tile_mo%nlitr_l_mo_t,             & !< real, dimension(:,:) : 
+    nlitr_s_mo_t          =>ctem_tile_mo%nlitr_s_mo_t,             & !< real, dimension(:,:) : 
+    nlitr_r_mo_t          =>ctem_tile_mo%nlitr_r_mo_t,             & !< real, dimension(:,:) : 
+    gl2bl_grass_nflux_mo_t=>ctem_tile_mo%gl2bl_grass_nflux_mo_t,   & !< real, dimension(:,:) : 
+    nhumtrs_mo_t          =>ctem_tile_mo%nhumtrs_mo_t,             & !< real, dimension(:,:) : 
+    nmineral_litr_mo_t    =>ctem_tile_mo%nmineral_litr_mo_t,       & !< real, dimension(:,:) : 
+    nmineral_humus_mo_t   =>ctem_tile_mo%nmineral_humus_mo_t,      & !< real, dimension(:,:) : 
+    nimmobil_nh4_mo_t     =>ctem_tile_mo%nimmobil_nh4_mo_t,        & !< real, dimension(:,:) : 
+    nimmobil_no3_mo_t     =>ctem_tile_mo%nimmobil_no3_mo_t,        & !< real, dimension(:,:) : 
+    fNnetland_mo_t        =>ctem_tile_mo%fNnetland_mo_t,           & !< real, dimension(:,:) : 
+    nvgbiomas_mo_t        =>ctem_tile_mo%nvgbiomas_mo_t,           & !< real, dimension(:,:) : 
 
-    gppvegrow         => vrot%gppveg
-    vcmax0row         => vrot%vcmax0
-    leafns2srow       => vrot%leafns2s
-    stemns2srow       => vrot%stemns2s
-    rootns2srow       => vrot%rootns2s
-    re_alloc_s2lrow   => vrot%re_alloc_s2l
-    re_alloc_r2lrow   => vrot%re_alloc_r2l
-    re_alloc_sr2lrow  => vrot%re_alloc_sr2l
-    nepvegrow         => vrot%nepveg
-    nbpvegrow         => vrot%nbpveg
-    nbprow            => vrot%nbp
-    nppvegrow         => vrot%nppveg
-    hetroresvegrow    => vrot%hetroresveg
-    autoresvegrow     => vrot%autoresveg
-    litresvegrow      => vrot%litresveg
-    soilcresvegrow    => vrot%soilcresveg
-    rmlvegaccrow      => vrot%rmlvegacc
-    rmsvegrow         => vrot%rmsveg
-    rmrvegrow         => vrot%rmrveg
-    rgvegrow          => vrot%rgveg
-    afrrootrow        => vrot%afrroot
-    ailcgrow          => vrot%ailcg
-    emit_co2row       => vrot%emit_co2
-    emit_corow        => vrot%emit_co
-    emit_ch4row       => vrot%emit_ch4
-    emit_nmhcrow      => vrot%emit_nmhc
-    emit_h2row        => vrot%emit_h2
-    emit_noxrow       => vrot%emit_nox
-    emit_n2orow       => vrot%emit_n2o
-    emit_pm25row      => vrot%emit_pm25
-    emit_tpmrow       => vrot%emit_tpm
-    emit_tcrow        => vrot%emit_tc
-    emit_ocrow        => vrot%emit_oc
-    emit_bcrow        => vrot%emit_bc
-    burnfracrow       => vrot%burnfrac
-    burnvegfrow       => vrot%burnvegf
-    smfuncvegrow      => vrot%smfuncveg
-    btermrow          => vrot%bterm
-    ltermrow          => vrot%lterm
-    mtermrow          => vrot%mterm
-    lucemcomrow       => vrot%lucemcom
-    lucltrinrow       => vrot%lucltrin
-    lucsocinrow       => vrot%lucsocin
-    ch4WetSpecrow     => vrot%ch4WetSpec
-    wetfdynrow        => vrot%wetfdyn
-    wetfrac_presrow   => vrot%wetfrac_pres
+    gppvegrow         => vrot%gppveg,                              & !< real, dimension(:,:,:) : 
+    vcmax0row         => vrot%vcmax0,                              & !< real, dimension(:,:,:) : 
+    leafns2srow       => vrot%leafns2s,                            & !< real, dimension(:,:,:) : 
+    stemns2srow       => vrot%stemns2s,                            & !< real, dimension(:,:,:) : 
+    rootns2srow       => vrot%rootns2s,                            & !< real, dimension(:,:,:) : 
+    re_alloc_s2lrow   => vrot%re_alloc_s2l,                        & !< real, dimension(:,:,:) : 
+    re_alloc_r2lrow   => vrot%re_alloc_r2l,                        & !< real, dimension(:,:,:) : 
+    re_alloc_sr2lrow  => vrot%re_alloc_sr2l,                       & !< real, dimension(:,:,:) : 
+    nepvegrow         => vrot%nepveg,                              & !< real, dimension(:,:,:) : 
+    nbpvegrow         => vrot%nbpveg,                              & !< real, dimension(:,:,:) : 
+    nbprow            => vrot%nbp,                                 & !< real, dimension(:,:)   : 
+    nppvegrow         => vrot%nppveg,                              & !< real, dimension(:,:,:) : 
+    hetroresvegrow    => vrot%hetroresveg,                         & !< real, dimension(:,:,:) : 
+    autoresvegrow     => vrot%autoresveg,                          & !< real, dimension(:,:,:) : 
+    litresvegrow      => vrot%litresveg,                           & !< real, dimension(:,:,:,:) : 
+    soilcresvegrow    => vrot%soilcresveg,                         & !< real, dimension(:,:,:,:) : 
+    rmlvegaccrow      => vrot%rmlvegacc,                           & !< real, dimension(:,:,:) : 
+    rmsvegrow         => vrot%rmsveg,                              & !< real, dimension(:,:,:) : 
+    rmrvegrow         => vrot%rmrveg,                              & !< real, dimension(:,:,:) : 
+    rgvegrow          => vrot%rgveg,                               & !< real, dimension(:,:,:) : 
+    afrrootrow        => vrot%afrroot,                             & !< real, dimension(:,:,:) : 
+    ailcgrow          => vrot%ailcg,                               & !< real, dimension(:,:,:) : 
+    emit_co2row       => vrot%emit_co2,                            & !< real, dimension(:,:,:) : 
+    emit_corow        => vrot%emit_co,                             & !< real, dimension(:,:,:) : 
+    emit_ch4row       => vrot%emit_ch4,                            & !< real, dimension(:,:,:) : 
+    emit_nmhcrow      => vrot%emit_nmhc,                           & !< real, dimension(:,:,:) : 
+    emit_h2row        => vrot%emit_h2,                             & !< real, dimension(:,:,:) : 
+    emit_noxrow       => vrot%emit_nox,                            & !< real, dimension(:,:,:) : 
+    emit_n2orow       => vrot%emit_n2o,                            & !< real, dimension(:,:,:) : 
+    emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) : 
+    emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) : 
+    emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) : 
+    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) : 
+    emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) : 
+    burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) : 
+    burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) : 
+    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) : 
+    btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
+    ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
+    mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
+    lucemcomrow       => vrot%lucemcom,                            & !< real, dimension(:,:) : 
+    lucltrinrow       => vrot%lucltrin,                            & !< real, dimension(:,:) : 
+    lucsocinrow       => vrot%lucsocin,                            & !< real, dimension(:,:) : 
+    ch4WetSpecrow     => vrot%ch4WetSpec,                          & !< real, dimension(:,:) : 
+    wetfdynrow        => vrot%wetfdyn,                             & !< real, dimension(:,:) : 
+    wetfrac_presrow   => vrot%wetfrac_pres,                        & !< real, dimension(:,:) : 
 
-    ch4WetDynrow      => vrot%ch4WetDyn
-    ch4soillsrow      => vrot%ch4_soills
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    nh4_massrow       => vrot%nh4_mass
-    no3_massrow       => vrot%no3_mass
-    nlitrmassrow      => vrot%nlitrmass
-    soilnmasrow       => vrot%soilnmas
-    ngleafmasrow      => vrot%ngleafmas
-    ngleafmas_NSrow    => vrot%ngleafmas_ns
-    ngleafmassrow     => vrot%ngleafmas_s
-    nbleafmasrow      => vrot%nbleafmas
-    nstemmassrow      => vrot%nstemmass
-    nstemmass_NSrow    => vrot%nstemmass_ns
-    nstemmasssrow     => vrot%nstemmass_s
-    nrootmassrow      => vrot%nrootmass
-    nrootmass_NSrow    => vrot%nrootmass_ns
-    nrootmasssrow     => vrot%nrootmass_s
-    c2nveg_lrow       => vrot%c2nveg_l
-    c2nveg_srow       => vrot%c2nveg_s
-    c2nveg_rrow       => vrot%c2nveg_r
-    c2nveg_wprow      => vrot%c2nveg_wp
-    c2nveg_litrrow    => vrot%c2nveg_litr
-    c2nveg_humusrow   => vrot%c2nveg_humus
-    vgbiomas_vegrow   => vrot%vgbiomas_veg
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg
-    vgbiomass_vegrow  => vrot%vgbiomass_veg
-    gleafmasrow       => vrot%gleafmas
-    gleafmas_NSrow     => vrot%gleafmas_ns
-    gleafmassrow      => vrot%gleafmas_s
-    bleafmassrow      => vrot%bleafmas
-    stemmassrow       => vrot%stemmass
-    stemmass_NSrow     => vrot%stemmass_ns
-    stemmasssrow      => vrot%stemmass_s
-    rootmassrow       => vrot%rootmass
-    rootmass_NSrow     => vrot%rootmass_ns
-    rootmasssrow      => vrot%rootmass_s
-    uvaccrow_m        => vrot%uvaccrow_m
-    vvaccrow_m        => vrot%vvaccrow_m
-    litrfallvegrow    => vrot%litrfallveg
-    humiftrsvegrow    => vrot%humiftrsveg
+    ch4WetDynrow      => vrot%ch4WetDyn,                           & !< real, dimension(:,:) : 
+    ch4soillsrow      => vrot%ch4_soills,                          & !< real, dimension(:,:) : 
+    litrmassrow       => vrot%litrmass,                            & !< real, dimension(:,:,:,:) : 
+    soilcmasrow       => vrot%soilcmas,                            & !< real, dimension(:,:,:,:) : 
+    nh4_massrow       => vrot%nh4_mass,                            & !< real, dimension(:,:,:) : 
+    no3_massrow       => vrot%no3_mass,                            & !< real, dimension(:,:,:) : 
+    nlitrmassrow      => vrot%nlitrmass,                           & !< real, dimension(:,:,:) : 
+    soilnmasrow       => vrot%soilnmas,                            & !< real, dimension(:,:,:) : 
+    ngleafmasrow      => vrot%ngleafmas,                           & !< real, dimension(:,:,:) : 
+    ngleafmas_NSrow    => vrot%ngleafmas_ns,                       & !< real, dimension(:,:,:) : 
+    ngleafmassrow     => vrot%ngleafmas_s,                         & !< real, dimension(:,:,:) : 
+    nbleafmasrow      => vrot%nbleafmas,                           & !< real, dimension(:,:,:) : 
+    nstemmassrow      => vrot%nstemmass,                           & !< real, dimension(:,:,:) : 
+    nstemmass_NSrow    => vrot%nstemmass_ns,                       & !< real, dimension(:,:,:) : 
+    nstemmasssrow     => vrot%nstemmass_s,                         & !< real, dimension(:,:,:) : 
+    nrootmassrow      => vrot%nrootmass,                           & !< real, dimension(:,:,:) : 
+    nrootmass_NSrow    => vrot%nrootmass_ns,                       & !< real, dimension(:,:,:) : 
+    nrootmasssrow     => vrot%nrootmass_s,                         & !< real, dimension(:,:,:) : 
+    c2nveg_lrow       => vrot%c2nveg_l,                            & !< real, dimension(:,:,:) : 
+    c2nveg_srow       => vrot%c2nveg_s,                            & !< real, dimension(:,:,:) : 
+    c2nveg_rrow       => vrot%c2nveg_r,                            & !< real, dimension(:,:,:) : 
+    c2nveg_wprow      => vrot%c2nveg_wp,                           & !< real, dimension(:,:,:) : 
+    c2nveg_litrrow    => vrot%c2nveg_litr,                         & !< real, dimension(:,:,:) : 
+    c2nveg_humusrow   => vrot%c2nveg_humus,                        & !< real, dimension(:,:,:) : 
+    vgbiomas_vegrow   => vrot%vgbiomas_veg,                        & !< real, dimension(:,:,:) : 
+    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                      & !< real, dimension(:,:,:) : 
+    vgbiomass_vegrow  => vrot%vgbiomass_veg,                       & !< real, dimension(:,:,:) : 
+    gleafmasrow       => vrot%gleafmas,                            & !< real, dimension(:,:,:) : 
+    gleafmas_NSrow     => vrot%gleafmas_ns,                        & !< real, dimension(:,:,:) : 
+    gleafmassrow      => vrot%gleafmas_s,                          & !< real, dimension(:,:,:) : 
+    bleafmassrow      => vrot%bleafmas,                            & !< real, dimension(:,:,:) : 
+    stemmassrow       => vrot%stemmass,                            & !< real, dimension(:,:,:) : 
+    stemmass_NSrow     => vrot%stemmass_ns,                        & !< real, dimension(:,:,:) : 
+    stemmasssrow      => vrot%stemmass_s,                          & !< real, dimension(:,:,:) : 
+    rootmassrow       => vrot%rootmass,                            & !< real, dimension(:,:,:) : 
+    rootmass_NSrow     => vrot%rootmass_ns,                        & !< real, dimension(:,:,:) : 
+    rootmasssrow      => vrot%rootmass_s,                          & !< real, dimension(:,:,:) : 
+    uvaccrow_m        => vrot%uvaccrow_m,                          & !< real, dimension(:,:) : 
+    vvaccrow_m        => vrot%vvaccrow_m,                          & !< real, dimension(:,:) : 
+    litrfallvegrow    => vrot%litrfallveg,                         & !< real, dimension(:,:,:) : 
+    humiftrsvegrow    => vrot%humiftrsveg,                         & !< real, dimension(:,:,:,:) : 
 
-    tracerGLeafMassrot   => tracer%gLeafMassrot
-    tracerBLeafMassrot   => tracer%bLeafMassrot
-    tracerStemMassrot    => tracer%stemMassrot
-    tracerRootMassrot    => tracer%rootMassrot
-    tracerLitrMassrot    => tracer%litrMassrot
-    tracerSoilCMassrot   => tracer%soilCMassrot
-    tracerMossCMassrot   => tracer%mossCMassrot
-    tracerMossLitrMassrot => tracer%mossLitrMassrot
+    tracerGLeafMassrot   => tracer%gLeafMassrot,                   & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerBLeafMassrot   => tracer%bLeafMassrot,                   & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerStemMassrot    => tracer%stemMassrot,                    & !< real, dimension(:,:,:) : Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerRootMassrot    => tracer%rootMassrot,                    & !< real, dimension(:,:,:) : Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$ 
+    tracerLitrMassrot    => tracer%litrMassrot,                    & !< real, dimension(:,:,:,:) : Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerSoilCMassrot   => tracer%soilCMassrot,                   & !< real, dimension(:,:,:,:) : Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
+    tracerMossCMassrot   => tracer%mossCMassrot,                   & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
+    tracerMossLitrMassrot => tracer%mossLitrMassrot,               & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
 
-    bnfrow            => vrot%bnf
-    bnf_anthroprow    => vrot%bnf_anthrop
-    bnf_naturalrow    => vrot%bnf_natural
-    bnfvegrow         => vrot%bnfveg
-    nitrifrow         => vrot%nitrif
-    nitrifvegrow      => vrot%nitrifveg
-    no_nitrow         => vrot%no_nit
-    no_nitvegrow      => vrot%no_nitveg
-    no_denitrow       => vrot%no_denit
-    no_denitvegrow    => vrot%no_denitveg
-    no_nitdenitrow    => vrot%no_nitdenit
-    no_nitdenitvegrow => vrot%no_nitdenitveg
-    n2o_nitrow        => vrot%n2o_nit
-    n2o_nitvegrow     => vrot%n2o_nitveg
-    n2o_denitrow      => vrot%n2o_denit
-    n2o_denitvegrow   => vrot%n2o_denitveg
-    n2o_nitdenitrow   => vrot%n2o_nitdenit
-    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
-    n2_denitrow       => vrot%n2_denit
-    n2_denitvegrow    => vrot%n2_denitveg
-    nvolrow           => vrot%nvol
-    nvolvegrow        => vrot%nvolveg
-    nleachrow         => vrot%nleach
-    nleachvegrow      => vrot%nleachveg
-    appl_fertrow      => vrot%appl_fert
-    ndep_nh4row       => vrot%ndep_nh4
-    ndep_no3row       => vrot%ndep_no3
-    ndemandveg_wprow  => vrot%ndemandveg_wp
-    ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp
-    nuptake_p_nh4row         => vrot%nuptake_p_nh4
-    nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4
-    nuptake_p_no3row         => vrot%nuptake_p_no3
-    nuptakeveg_p_no3row      => vrot%nuptakeveg_p_no3
-    nuptake_a_actl_nh4row    => vrot%nuptake_a_actl_nh4
-    nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4
-    nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3
-    nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3
-    nalloc_lrow              => vrot%nalloc_l
-    nallocveg_lrow           => vrot%nallocveg_l
-    nalloc_srow              => vrot%nalloc_s
-    nallocveg_srow           => vrot%nallocveg_s
-    nalloc_rrow              => vrot%nalloc_r
-    nallocveg_rrow           => vrot%nallocveg_r
-    nresorped_srow           => vrot%nresorped_s
-    nresorpedveg_srow        => vrot%nresorpedveg_s
-    nresorped_rrow           => vrot%nresorped_r
-    nresorpedveg_rrow        => vrot%nresorpedveg_r
-    nre_alloc_s2lrow         => vrot%nre_alloc_s2l
-    nre_allocveg_s2lrow      => vrot%nre_allocveg_s2l
-    nre_alloc_r2lrow         => vrot%nre_alloc_r2l
-    nre_allocveg_r2lrow      => vrot%nre_allocveg_r2l
-    nleafns2srow             => vrot%nleafns2s
-    nleafns2svegrow          => vrot%nleafns2sveg
-    nstemns2srow             => vrot%nstemns2s
-    nstemns2svegrow          => vrot%nstemns2sveg
-    nrootns2srow             => vrot%nrootns2s
-    nrootns2svegrow          => vrot%nrootns2sveg
-    nlitr_lrow               => vrot%nlitr_l
-    nlitrveg_lrow            => vrot%nlitrveg_l
-    nlitr_srow               => vrot%nlitr_s
-    nlitrveg_srow            => vrot%nlitrveg_s
-    nlitr_rrow               => vrot%nlitr_r
-    nlitrveg_rrow            => vrot%nlitrveg_r
-    gl2bl_grass_nfluxrow     => vrot%gl2bl_grass_nflux
-    nhumtrsrow               => vrot%nhumtrs
-    nhumtrsvegrow            => vrot%nhumtrsveg
-    nmineral_litrrow         => vrot%nmineral_litr
-    nmineralveg_litrrow      => vrot%nmineralveg_litr
-    nmineral_humusrow        => vrot%nmineral_humus
-    nmineralveg_humusrow     => vrot%nmineralveg_humus
-    nimmobil_nh4row          => vrot%nimmobil_nh4
-    nimmobilveg_nh4row       => vrot%nimmobilveg_nh4
-    nimmobil_no3row          => vrot%nimmobil_no3
-    nimmobilveg_no3row       => vrot%nimmobilveg_no3
-    fNnetlandrow             => vrot%fNnetland
-    fNnetlandvegrow          => vrot%fNnetlandveg
-    nvgbiomas_vegrow         => vrot%nvgbiomas_veg
+    bnfrow            => vrot%bnf,                                 & !< real, dimension(:,:)   : 
+    bnf_anthroprow    => vrot%bnf_anthrop,                         & !< real, dimension(:,:)   : 
+    bnf_naturalrow    => vrot%bnf_natural,                         & !< real, dimension(:,:)   : 
+    bnfvegrow         => vrot%bnfveg,                              & !< real, dimension(:,:,:) : 
+    nitrifrow         => vrot%nitrif,                              & !< real, dimension(:,:)   : 
+    nitrifvegrow      => vrot%nitrifveg,                           & !< real, dimension(:,:,:) : 
+    no_nitrow         => vrot%no_nit,                              & !< real, dimension(:,:)   : 
+    no_nitvegrow      => vrot%no_nitveg,                           & !< real, dimension(:,:,:) : 
+    no_denitrow       => vrot%no_denit,                            & !< real, dimension(:,:)   : 
+    no_denitvegrow    => vrot%no_denitveg,                         & !< real, dimension(:,:,:) : 
+    no_nitdenitrow    => vrot%no_nitdenit,                         & !< real, dimension(:,:)   : 
+    no_nitdenitvegrow => vrot%no_nitdenitveg,                      & !< real, dimension(:,:,:) : 
+    n2o_nitrow        => vrot%n2o_nit,                             & !< real, dimension(:,:)   : 
+    n2o_nitvegrow     => vrot%n2o_nitveg,                          & !< real, dimension(:,:,:) : 
+    n2o_denitrow      => vrot%n2o_denit,                           & !< real, dimension(:,:)   : 
+    n2o_denitvegrow   => vrot%n2o_denitveg,                        & !< real, dimension(:,:,:) : 
+    n2o_nitdenitrow   => vrot%n2o_nitdenit,                        & !< real, dimension(:,:)   : 
+    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg,                     & !< real, dimension(:,:,:) : 
+    n2_denitrow       => vrot%n2_denit,                            & !< real, dimension(:,:)   : 
+    n2_denitvegrow    => vrot%n2_denitveg,                         & !< real, dimension(:,:,:) : 
+    nvolrow           => vrot%nvol,                                & !< real, dimension(:,:)   : 
+    nvolvegrow        => vrot%nvolveg,                             & !< real, dimension(:,:,:) : 
+    nleachrow         => vrot%nleach,                              & !< real, dimension(:,:)   : 
+    nleachvegrow      => vrot%nleachveg,                           & !< real, dimension(:,:,:) : 
+    appl_fertrow      => vrot%appl_fert,                           & !< real, dimension(:,:,:) : 
+    ndep_nh4row       => vrot%ndep_nh4,                            & !< real, dimension(:,:,:) : 
+    ndep_no3row       => vrot%ndep_no3,                            & !< real, dimension(:,:,:) : 
+    ndemandveg_wprow  => vrot%ndemandveg_wp,                       & !< real, dimension(:,:,:) : 
+    ndemandveg_wp_npprow     => vrot%ndemandveg_wp_npp,            & !< real, dimension(:,:,:) : 
+    nuptake_p_nh4row         => vrot%nuptake_p_nh4,                & !< real, dimension(:,:)   : 
+    nuptakeveg_p_nh4row      => vrot%nuptakeveg_p_nh4,             & !< real, dimension(:,:,:) : 
+    nuptake_p_no3row         => vrot%nuptake_p_no3,                & !< real, dimension(:,:)   : 
+    nuptakeveg_p_no3row      => vrot%nuptakeveg_p_no3,             & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_nh4row    => vrot%nuptake_a_actl_nh4,           & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4,        & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_no3row    => vrot%nuptake_a_actl_no3,           & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3,        & !< real, dimension(:,:,:) : 
+    nalloc_lrow              => vrot%nalloc_l,                     & !< real, dimension(:,:)   : 
+    nallocveg_lrow           => vrot%nallocveg_l,                  & !< real, dimension(:,:,:) : 
+    nalloc_srow              => vrot%nalloc_s,                     & !< real, dimension(:,:)   : 
+    nallocveg_srow           => vrot%nallocveg_s,                  & !< real, dimension(:,:,:) : 
+    nalloc_rrow              => vrot%nalloc_r,                     & !< real, dimension(:,:)   : 
+    nallocveg_rrow           => vrot%nallocveg_r,                  & !< real, dimension(:,:,:) : 
+    nresorped_srow           => vrot%nresorped_s,                  & !< real, dimension(:,:)   : 
+    nresorpedveg_srow        => vrot%nresorpedveg_s,               & !< real, dimension(:,:,:) : 
+    nresorped_rrow           => vrot%nresorped_r,                  & !< real, dimension(:,:)   : 
+    nresorpedveg_rrow        => vrot%nresorpedveg_r,               & !< real, dimension(:,:,:) : 
+    nre_alloc_s2lrow         => vrot%nre_alloc_s2l,                & !< real, dimension(:,:)   : 
+    nre_allocveg_s2lrow      => vrot%nre_allocveg_s2l,             & !< real, dimension(:,:,:) : 
+    nre_alloc_r2lrow         => vrot%nre_alloc_r2l,                & !< real, dimension(:,:)   : 
+    nre_allocveg_r2lrow      => vrot%nre_allocveg_r2l,             & !< real, dimension(:,:,:) : 
+    nleafns2srow             => vrot%nleafns2s,                    & !< real, dimension(:,:)   : 
+    nleafns2svegrow          => vrot%nleafns2sveg,                 & !< real, dimension(:,:,:) : 
+    nstemns2srow             => vrot%nstemns2s,                    & !< real, dimension(:,:)   : 
+    nstemns2svegrow          => vrot%nstemns2sveg,                 & !< real, dimension(:,:,:) : 
+    nrootns2srow             => vrot%nrootns2s,                    & !< real, dimension(:,:)   : 
+    nrootns2svegrow          => vrot%nrootns2sveg,                 & !< real, dimension(:,:,:) : 
+    nlitr_lrow               => vrot%nlitr_l,                      & !< real, dimension(:,:)   : 
+    nlitrveg_lrow            => vrot%nlitrveg_l,                   & !< real, dimension(:,:,:) : 
+    nlitr_srow               => vrot%nlitr_s,                      & !< real, dimension(:,:)   : 
+    nlitrveg_srow            => vrot%nlitrveg_s,                   & !< real, dimension(:,:,:) : 
+    nlitr_rrow               => vrot%nlitr_r,                      & !< real, dimension(:,:)   : 
+    nlitrveg_rrow            => vrot%nlitrveg_r,                   & !< real, dimension(:,:,:) : 
+    gl2bl_grass_nfluxrow     => vrot%gl2bl_grass_nflux,            & !< real, dimension(:,:,:) : 
+    nhumtrsrow               => vrot%nhumtrs,                      & !< real, dimension(:,:)   : 
+    nhumtrsvegrow            => vrot%nhumtrsveg,                   & !< real, dimension(:,:,:) : 
+    nmineral_litrrow         => vrot%nmineral_litr,                & !< real, dimension(:,:)   : 
+    nmineralveg_litrrow      => vrot%nmineralveg_litr,             & !< real, dimension(:,:,:) : 
+    nmineral_humusrow        => vrot%nmineral_humus,               & !< real, dimension(:,:)   : 
+    nmineralveg_humusrow     => vrot%nmineralveg_humus,            & !< real, dimension(:,:,:) : 
+    nimmobil_nh4row          => vrot%nimmobil_nh4,                 & !< real, dimension(:,:)   : 
+    nimmobilveg_nh4row       => vrot%nimmobilveg_nh4,              & !< real, dimension(:,:,:) : 
+    nimmobil_no3row          => vrot%nimmobil_no3,                 & !< real, dimension(:,:)   : 
+    nimmobilveg_no3row       => vrot%nimmobilveg_no3,              & !< real, dimension(:,:,:) : 
+    fNnetlandrow             => vrot%fNnetland,                    & !< real, dimension(:,:)   : 
+    fNnetlandvegrow          => vrot%fNnetlandveg,                 & !< real, dimension(:,:,:) : 
+    nvgbiomas_vegrow         => vrot%nvgbiomas_veg,                & !< real, dimension(:,:,:) : 
 
-    laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g
-    stemmass_mo_g       =>ctem_grd_mo%stemmass_mo_g
-    stemmass_NS_mo_g     =>ctem_grd_mo%stemmass_NS_mo_g
-    stemmasss_mo_g      =>ctem_grd_mo%stemmasss_mo_g
-    gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g
-    gleafmas_NS_mo_g     =>ctem_grd_mo%gleafmas_NS_mo_g
-    gleafmass_mo_g      =>ctem_grd_mo%gleafmass_mo_g
-    rootmass_mo_g       =>ctem_grd_mo%rootmass_mo_g
-    rootmass_NS_mo_g     =>ctem_grd_mo%rootmass_NS_mo_g
-    rootmasss_mo_g      =>ctem_grd_mo%rootmasss_mo_g
-    litrmass_mo_g       =>ctem_grd_mo%litrmass_mo_g
-    soilcmas_mo_g       =>ctem_grd_mo%soilcmas_mo_g
-    nh4_mass_mo_g       =>ctem_grd_mo%nh4_mass_mo_g
-    no3_mass_mo_g       =>ctem_grd_mo%no3_mass_mo_g
-    ngleafmas_mo_g      =>ctem_grd_mo%ngleafmas_mo_g
-    ngleafmas_NS_mo_g    =>ctem_grd_mo%ngleafmas_NS_mo_g
-    ngleafmass_mo_g     =>ctem_grd_mo%ngleafmass_mo_g
-    nbleafmas_mo_g      =>ctem_grd_mo%nbleafmas_mo_g
-    nstemmass_mo_g      =>ctem_grd_mo%nstemmass_mo_g
-    nstemmass_NS_mo_g    =>ctem_grd_mo%nstemmass_NS_mo_g
-    nstemmasss_mo_g     =>ctem_grd_mo%nstemmasss_mo_g
-    nrootmass_mo_g      =>ctem_grd_mo%nrootmass_mo_g
-    nrootmass_NS_mo_g    =>ctem_grd_mo%nrootmass_NS_mo_g
-    nrootmasss_mo_g     =>ctem_grd_mo%nrootmasss_mo_g
-    c2n_l_mo_g          =>ctem_grd_mo%c2n_l_mo_g
-    c2n_s_mo_g          =>ctem_grd_mo%c2n_s_mo_g
-    c2n_r_mo_g          =>ctem_grd_mo%c2n_r_mo_g
-    c2n_wp_mo_g         =>ctem_grd_mo%c2n_wp_mo_g
-    c2n_litr_mo_g       =>ctem_grd_mo%c2n_litr_mo_g
-    c2n_humus_mo_g      =>ctem_grd_mo%c2n_humus_mo_g
-    nlitrmass_mo_g      =>ctem_grd_mo%nlitrmass_mo_g
-    soilnmas_mo_g       =>ctem_grd_mo%soilnmas_mo_g
-    litrfall_mo_g       =>ctem_grd_mo%litrfall_mo_g
-    humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g
-    npp_mo_g            =>ctem_grd_mo%npp_mo_g
-    gpp_mo_g            =>ctem_grd_mo%gpp_mo_g
-    vcmax0_mo_g         =>ctem_grd_mo%vcmax0_mo_g
-    leafns2s_mo_g       =>ctem_grd_mo%leafns2s_mo_g
-    stemns2s_mo_g       =>ctem_grd_mo%stemns2s_mo_g
-    rootns2s_mo_g       =>ctem_grd_mo%rootns2s_mo_g
-    re_alloc_s2l_mo_g   =>ctem_grd_mo%re_alloc_s2l_mo_g
-    re_alloc_r2l_mo_g   =>ctem_grd_mo%re_alloc_r2l_mo_g
-    re_alloc_sr2l_mo_g  =>ctem_grd_mo%re_alloc_sr2l_mo_g
-    nep_mo_g            =>ctem_grd_mo%nep_mo_g
-    nbp_mo_g            =>ctem_grd_mo%nbp_mo_g
-    hetrores_mo_g       =>ctem_grd_mo%hetrores_mo_g
-    autores_mo_g        =>ctem_grd_mo%autores_mo_g
-    soilres_mo_g        =>ctem_grd_mo%soilres_mo_g
-    litres_mo_g         =>ctem_grd_mo%litres_mo_g
-    soilcres_mo_g       =>ctem_grd_mo%soilcres_mo_g
-    vgbiomas_mo_g       =>ctem_grd_mo%vgbiomas_mo_g
-    vgbiomasns_mo_g     =>ctem_grd_mo%vgbiomasns_mo_g
-    vgbiomass_mo_g      =>ctem_grd_mo%vgbiomass_mo_g
-    totcmass_mo_g       =>ctem_grd_mo%totcmass_mo_g
-    emit_co2_mo_g       =>ctem_grd_mo%emit_co2_mo_g
-    emit_co_mo_g        =>ctem_grd_mo%emit_co_mo_g
-    emit_ch4_mo_g       =>ctem_grd_mo%emit_ch4_mo_g
-    emit_nmhc_mo_g      =>ctem_grd_mo%emit_nmhc_mo_g
-    emit_h2_mo_g        =>ctem_grd_mo%emit_h2_mo_g
-    emit_nox_mo_g       =>ctem_grd_mo%emit_nox_mo_g
-    emit_n2o_mo_g       =>ctem_grd_mo%emit_n2o_mo_g
-    emit_pm25_mo_g      =>ctem_grd_mo%emit_pm25_mo_g
-    emit_tpm_mo_g       =>ctem_grd_mo%emit_tpm_mo_g
-    emit_tc_mo_g        =>ctem_grd_mo%emit_tc_mo_g
-    emit_oc_mo_g        =>ctem_grd_mo%emit_oc_mo_g
-    emit_bc_mo_g        =>ctem_grd_mo%emit_bc_mo_g
-    smfuncveg_mo_g      =>ctem_grd_mo%smfuncveg_mo_g
-    luc_emc_mo_g        =>ctem_grd_mo%luc_emc_mo_g
-    lucltrin_mo_g       =>ctem_grd_mo%lucltrin_mo_g
-    lucsocin_mo_g       =>ctem_grd_mo%lucsocin_mo_g
-    burnfrac_mo_g       =>ctem_grd_mo%burnfrac_mo_g
-    bterm_mo_g          =>ctem_grd_mo%bterm_mo_g
-    lterm_mo_g          =>ctem_grd_mo%lterm_mo_g
-    mterm_mo_g          =>ctem_grd_mo%mterm_mo_g
-    ch4WetSpec_mo_g     =>ctem_grd_mo%ch4WetSpec_mo_g
-    wetfdyn_mo_g        =>ctem_grd_mo%wetfdyn_mo_g
-    wetfpres_mo_g       =>ctem_grd_mo%wetfpres_mo_g
-    ch4WetDyn_mo_g      =>ctem_grd_mo%ch4WetDyn_mo_g
-    ch4soills_mo_g      =>ctem_grd_mo%ch4soills_mo_g
-    cProduct_mo_g       =>ctem_grd_mo%cProduct_mo_g
-    fProductDecomp_mo_g =>ctem_grd_mo%fProductDecomp_mo_g
+    laimaxg_mo_g        =>ctem_grd_mo%laimaxg_mo_g,                & !< real, dimension(:) : 
+    stemmass_mo_g       =>ctem_grd_mo%stemmass_mo_g,               & !< real, dimension(:) : 
+    stemmass_NS_mo_g     =>ctem_grd_mo%stemmass_NS_mo_g,           & !< real, dimension(:) : 
+    stemmasss_mo_g      =>ctem_grd_mo%stemmasss_mo_g,              & !< real, dimension(:) : 
+    gleafmas_mo_g       =>ctem_grd_mo%gleafmas_mo_g,               & !< real, dimension(:) : 
+    gleafmas_NS_mo_g     =>ctem_grd_mo%gleafmas_NS_mo_g,           & !< real, dimension(:) : 
+    gleafmass_mo_g      =>ctem_grd_mo%gleafmass_mo_g,              & !< real, dimension(:) : 
+    rootmass_mo_g       =>ctem_grd_mo%rootmass_mo_g,               & !< real, dimension(:) : 
+    rootmass_NS_mo_g     =>ctem_grd_mo%rootmass_NS_mo_g,           & !< real, dimension(:) : 
+    rootmasss_mo_g      =>ctem_grd_mo%rootmasss_mo_g,              & !< real, dimension(:) : 
+    litrmass_mo_g       =>ctem_grd_mo%litrmass_mo_g,               & !< real, dimension(:,:) : 
+    soilcmas_mo_g       =>ctem_grd_mo%soilcmas_mo_g,               & !< real, dimension(:,:) : 
+    nh4_mass_mo_g       =>ctem_grd_mo%nh4_mass_mo_g,               & !< real, dimension(:) : 
+    no3_mass_mo_g       =>ctem_grd_mo%no3_mass_mo_g,               & !< real, dimension(:) : 
+    ngleafmas_mo_g      =>ctem_grd_mo%ngleafmas_mo_g,              & !< real, dimension(:) : 
+    ngleafmas_NS_mo_g    =>ctem_grd_mo%ngleafmas_NS_mo_g,          & !< real, dimension(:) : 
+    ngleafmass_mo_g     =>ctem_grd_mo%ngleafmass_mo_g,             & !< real, dimension(:) : 
+    nbleafmas_mo_g      =>ctem_grd_mo%nbleafmas_mo_g,              & !< real, dimension(:) : 
+    nstemmass_mo_g      =>ctem_grd_mo%nstemmass_mo_g,              & !< real, dimension(:) : 
+    nstemmass_NS_mo_g    =>ctem_grd_mo%nstemmass_NS_mo_g,          & !< real, dimension(:) : 
+    nstemmasss_mo_g     =>ctem_grd_mo%nstemmasss_mo_g,             & !< real, dimension(:) : 
+    nrootmass_mo_g      =>ctem_grd_mo%nrootmass_mo_g,              & !< real, dimension(:) : 
+    nrootmass_NS_mo_g    =>ctem_grd_mo%nrootmass_NS_mo_g,          & !< real, dimension(:) : 
+    nrootmasss_mo_g     =>ctem_grd_mo%nrootmasss_mo_g,             & !< real, dimension(:) : 
+    c2n_l_mo_g          =>ctem_grd_mo%c2n_l_mo_g,                  & !< real, dimension(:) : 
+    c2n_s_mo_g          =>ctem_grd_mo%c2n_s_mo_g,                  & !< real, dimension(:) : 
+    c2n_r_mo_g          =>ctem_grd_mo%c2n_r_mo_g,                  & !< real, dimension(:) : 
+    c2n_wp_mo_g         =>ctem_grd_mo%c2n_wp_mo_g,                 & !< real, dimension(:) : 
+    c2n_litr_mo_g       =>ctem_grd_mo%c2n_litr_mo_g,               & !< real, dimension(:) : 
+    c2n_humus_mo_g      =>ctem_grd_mo%c2n_humus_mo_g,              & !< real, dimension(:) : 
+    nlitrmass_mo_g      =>ctem_grd_mo%nlitrmass_mo_g,              & !< real, dimension(:) : 
+    soilnmas_mo_g       =>ctem_grd_mo%soilnmas_mo_g,               & !< real, dimension(:) : 
+    litrfall_mo_g       =>ctem_grd_mo%litrfall_mo_g,               & !< real, dimension(:) : 
+    humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g,               & !< real, dimension(:) : 
+    npp_mo_g            =>ctem_grd_mo%npp_mo_g,                    & !< real, dimension(:) : 
+    gpp_mo_g            =>ctem_grd_mo%gpp_mo_g,                    & !< real, dimension(:) : 
+    vcmax0_mo_g         =>ctem_grd_mo%vcmax0_mo_g,                 & !< real, dimension(:) : 
+    leafns2s_mo_g       =>ctem_grd_mo%leafns2s_mo_g,               & !< real, dimension(:) : 
+    stemns2s_mo_g       =>ctem_grd_mo%stemns2s_mo_g,               & !< real, dimension(:) : 
+    rootns2s_mo_g       =>ctem_grd_mo%rootns2s_mo_g,               & !< real, dimension(:) : 
+    re_alloc_s2l_mo_g   =>ctem_grd_mo%re_alloc_s2l_mo_g,           & !< real, dimension(:) : 
+    re_alloc_r2l_mo_g   =>ctem_grd_mo%re_alloc_r2l_mo_g,           & !< real, dimension(:) : 
+    re_alloc_sr2l_mo_g  =>ctem_grd_mo%re_alloc_sr2l_mo_g,          & !< real, dimension(:) : 
+    nep_mo_g            =>ctem_grd_mo%nep_mo_g,                    & !< real, dimension(:) : 
+    nbp_mo_g            =>ctem_grd_mo%nbp_mo_g,                    & !< real, dimension(:) : 
+    hetrores_mo_g       =>ctem_grd_mo%hetrores_mo_g,               & !< real, dimension(:) : 
+    autores_mo_g        =>ctem_grd_mo%autores_mo_g,                & !< real, dimension(:) : 
+    soilres_mo_g        =>ctem_grd_mo%soilres_mo_g,                & !< real, dimension(:) : 
+    litres_mo_g         =>ctem_grd_mo%litres_mo_g,                 & !< real, dimension(:,:) : 
+    soilcres_mo_g       =>ctem_grd_mo%soilcres_mo_g,               & !< real, dimension(:,:) : 
+    vgbiomas_mo_g       =>ctem_grd_mo%vgbiomas_mo_g,               & !< real, dimension(:) : 
+    vgbiomasns_mo_g     =>ctem_grd_mo%vgbiomasns_mo_g,             & !< real, dimension(:) : 
+    vgbiomass_mo_g      =>ctem_grd_mo%vgbiomass_mo_g,              & !< real, dimension(:) : 
+    totcmass_mo_g       =>ctem_grd_mo%totcmass_mo_g,               & !< real, dimension(:) : 
+    emit_co2_mo_g       =>ctem_grd_mo%emit_co2_mo_g,               & !< real, dimension(:) : 
+    emit_co_mo_g        =>ctem_grd_mo%emit_co_mo_g,                & !< real, dimension(:) : 
+    emit_ch4_mo_g       =>ctem_grd_mo%emit_ch4_mo_g,               & !< real, dimension(:) : 
+    emit_nmhc_mo_g      =>ctem_grd_mo%emit_nmhc_mo_g,              & !< real, dimension(:) : 
+    emit_h2_mo_g        =>ctem_grd_mo%emit_h2_mo_g,                & !< real, dimension(:) : 
+    emit_nox_mo_g       =>ctem_grd_mo%emit_nox_mo_g,               & !< real, dimension(:) : 
+    emit_n2o_mo_g       =>ctem_grd_mo%emit_n2o_mo_g,               & !< real, dimension(:) : 
+    emit_pm25_mo_g      =>ctem_grd_mo%emit_pm25_mo_g,              & !< real, dimension(:) : 
+    emit_tpm_mo_g       =>ctem_grd_mo%emit_tpm_mo_g,               & !< real, dimension(:) : 
+    emit_tc_mo_g        =>ctem_grd_mo%emit_tc_mo_g,                & !< real, dimension(:) : 
+    emit_oc_mo_g        =>ctem_grd_mo%emit_oc_mo_g,                & !< real, dimension(:) : 
+    emit_bc_mo_g        =>ctem_grd_mo%emit_bc_mo_g,                & !< real, dimension(:) : 
+    smfuncveg_mo_g      =>ctem_grd_mo%smfuncveg_mo_g,              & !< real, dimension(:) : 
+    luc_emc_mo_g        =>ctem_grd_mo%luc_emc_mo_g,                & !< real, dimension(:) : 
+    lucltrin_mo_g       =>ctem_grd_mo%lucltrin_mo_g,               & !< real, dimension(:) : 
+    lucsocin_mo_g       =>ctem_grd_mo%lucsocin_mo_g,               & !< real, dimension(:) : 
+    burnfrac_mo_g       =>ctem_grd_mo%burnfrac_mo_g,               & !< real, dimension(:) : 
+    bterm_mo_g          =>ctem_grd_mo%bterm_mo_g,                  & !< real, dimension(:) : 
+    lterm_mo_g          =>ctem_grd_mo%lterm_mo_g,                  & !< real, dimension(:) : 
+    mterm_mo_g          =>ctem_grd_mo%mterm_mo_g,                  & !< real, dimension(:) : 
+    ch4WetSpec_mo_g     =>ctem_grd_mo%ch4WetSpec_mo_g,             & !< real, dimension(:) : 
+    wetfdyn_mo_g        =>ctem_grd_mo%wetfdyn_mo_g,                & !< real, dimension(:) : 
+    wetfpres_mo_g       =>ctem_grd_mo%wetfpres_mo_g,               & !< real, dimension(:) : 
+    ch4WetDyn_mo_g      =>ctem_grd_mo%ch4WetDyn_mo_g,              & !< real, dimension(:) : 
+    ch4soills_mo_g      =>ctem_grd_mo%ch4soills_mo_g,              & !< real, dimension(:) : 
+    cProduct_mo_g       =>ctem_grd_mo%cProduct_mo_g,               & !< real, dimension(:) : Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$ 
+    fProductDecomp_mo_g =>ctem_grd_mo%fProductDecomp_mo_g,         & !< real, dimension(:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{- 
 
-    bnf_mo_g            =>ctem_grd_mo%bnf_mo_g
-    bnf_anthrop_mo_g    =>ctem_grd_mo%bnf_anthrop_mo_g
-    bnf_natural_mo_g    =>ctem_grd_mo%bnf_natural_mo_g
-    nitrif_mo_g         =>ctem_grd_mo%nitrif_mo_g
-    no_nit_mo_g         =>ctem_grd_mo%no_nit_mo_g
-    no_denit_mo_g       =>ctem_grd_mo%no_denit_mo_g
-    no_nitdenit_mo_g    =>ctem_grd_mo%no_nitdenit_mo_g
-    n2o_nit_mo_g        =>ctem_grd_mo%n2o_nit_mo_g
-    n2o_denit_mo_g      =>ctem_grd_mo%n2o_denit_mo_g
-    n2o_nitdenit_mo_g   =>ctem_grd_mo%n2o_nitdenit_mo_g
-    n2_denit_mo_g       =>ctem_grd_mo%n2_denit_mo_g
-    nvol_mo_g           =>ctem_grd_mo%nvol_mo_g
-    nleach_mo_g         =>ctem_grd_mo%nleach_mo_g
-    appl_fert_mo_g      =>ctem_grd_mo%appl_fert_mo_g
-    ndep_nh4_mo_g       =>ctem_grd_mo%ndep_nh4_mo_g
-    ndep_no3_mo_g       =>ctem_grd_mo%ndep_no3_mo_g
-    ndemand_wp_mo_g     =>ctem_grd_mo%ndemand_wp_mo_g
-    ndemand_wp_npp_mo_g =>ctem_grd_mo%ndemand_wp_npp_mo_g
-    nuptake_p_nh4_mo_g  =>ctem_grd_mo%nuptake_p_nh4_mo_g
-    nuptake_p_no3_mo_g  =>ctem_grd_mo%nuptake_p_no3_mo_g
-    nuptake_a_actl_nh4_mo_g=>ctem_grd_mo%nuptake_a_actl_nh4_mo_g
-    nuptake_a_actl_no3_mo_g=>ctem_grd_mo%nuptake_a_actl_no3_mo_g
-    nalloc_l_mo_g       =>ctem_grd_mo%nalloc_l_mo_g
-    nalloc_s_mo_g       =>ctem_grd_mo%nalloc_s_mo_g
-    nalloc_r_mo_g       =>ctem_grd_mo%nalloc_r_mo_g
-    nresorped_s_mo_g    =>ctem_grd_mo%nresorped_s_mo_g
-    nresorped_r_mo_g    =>ctem_grd_mo%nresorped_r_mo_g
-    nre_alloc_s2l_mo_g  =>ctem_grd_mo%nre_alloc_s2l_mo_g
-    nre_alloc_r2l_mo_g  =>ctem_grd_mo%nre_alloc_r2l_mo_g
-    nleafns2s_mo_g      =>ctem_grd_mo%nleafns2s_mo_g
-    nstemns2s_mo_g      =>ctem_grd_mo%nstemns2s_mo_g
-    nrootns2s_mo_g      =>ctem_grd_mo%nrootns2s_mo_g
-    nlitr_l_mo_g        =>ctem_grd_mo%nlitr_l_mo_g
-    nlitr_s_mo_g        =>ctem_grd_mo%nlitr_s_mo_g
-    nlitr_r_mo_g        =>ctem_grd_mo%nlitr_r_mo_g
-    gl2bl_grass_nflux_mo_g=>ctem_grd_mo%gl2bl_grass_nflux_mo_g
-    nhumtrs_mo_g        =>ctem_grd_mo%nhumtrs_mo_g
-    nmineral_litr_mo_g  =>ctem_grd_mo%nmineral_litr_mo_g
-    nmineral_humus_mo_g =>ctem_grd_mo%nmineral_humus_mo_g
-    nimmobil_nh4_mo_g   =>ctem_grd_mo%nimmobil_nh4_mo_g
-    nimmobil_no3_mo_g   =>ctem_grd_mo%nimmobil_no3_mo_g
-    fNnetland_mo_g      =>ctem_grd_mo%fNnetland_mo_g
-    nvgbiomas_mo_g      =>ctem_grd_mo%nvgbiomas_mo_g
+    bnf_mo_g            =>ctem_grd_mo%bnf_mo_g,                    & !< real, dimension(:) : 
+    bnf_anthrop_mo_g    =>ctem_grd_mo%bnf_anthrop_mo_g,            & !< real, dimension(:) : 
+    bnf_natural_mo_g    =>ctem_grd_mo%bnf_natural_mo_g,            & !< real, dimension(:) : 
+    nitrif_mo_g         =>ctem_grd_mo%nitrif_mo_g,                 & !< real, dimension(:) : 
+    no_nit_mo_g         =>ctem_grd_mo%no_nit_mo_g,                 & !< real, dimension(:) : 
+    no_denit_mo_g       =>ctem_grd_mo%no_denit_mo_g,               & !< real, dimension(:) : 
+    no_nitdenit_mo_g    =>ctem_grd_mo%no_nitdenit_mo_g,            & !< real, dimension(:) : 
+    n2o_nit_mo_g        =>ctem_grd_mo%n2o_nit_mo_g,                & !< real, dimension(:) : 
+    n2o_denit_mo_g      =>ctem_grd_mo%n2o_denit_mo_g,              & !< real, dimension(:) : 
+    n2o_nitdenit_mo_g   =>ctem_grd_mo%n2o_nitdenit_mo_g,           & !< real, dimension(:) : 
+    n2_denit_mo_g       =>ctem_grd_mo%n2_denit_mo_g,               & !< real, dimension(:) : 
+    nvol_mo_g           =>ctem_grd_mo%nvol_mo_g,                   & !< real, dimension(:) : 
+    nleach_mo_g         =>ctem_grd_mo%nleach_mo_g,                 & !< real, dimension(:) : 
+    appl_fert_mo_g      =>ctem_grd_mo%appl_fert_mo_g,              & !< real, dimension(:) : 
+    ndep_nh4_mo_g       =>ctem_grd_mo%ndep_nh4_mo_g,               & !< real, dimension(:) : 
+    ndep_no3_mo_g       =>ctem_grd_mo%ndep_no3_mo_g,               & !< real, dimension(:) : 
+    ndemand_wp_mo_g     =>ctem_grd_mo%ndemand_wp_mo_g,             & !< real, dimension(:) : 
+    ndemand_wp_npp_mo_g =>ctem_grd_mo%ndemand_wp_npp_mo_g,         & !< real, dimension(:) : 
+    nuptake_p_nh4_mo_g  =>ctem_grd_mo%nuptake_p_nh4_mo_g,          & !< real, dimension(:) : 
+    nuptake_p_no3_mo_g  =>ctem_grd_mo%nuptake_p_no3_mo_g,          & !< real, dimension(:) : 
+    nuptake_a_actl_nh4_mo_g=>ctem_grd_mo%nuptake_a_actl_nh4_mo_g,  & !< real, dimension(:) : 
+    nuptake_a_actl_no3_mo_g=>ctem_grd_mo%nuptake_a_actl_no3_mo_g,  & !< real, dimension(:) : 
+    nalloc_l_mo_g       =>ctem_grd_mo%nalloc_l_mo_g,               & !< real, dimension(:) : 
+    nalloc_s_mo_g       =>ctem_grd_mo%nalloc_s_mo_g,               & !< real, dimension(:) : 
+    nalloc_r_mo_g       =>ctem_grd_mo%nalloc_r_mo_g,               & !< real, dimension(:) : 
+    nresorped_s_mo_g    =>ctem_grd_mo%nresorped_s_mo_g,            & !< real, dimension(:) : 
+    nresorped_r_mo_g    =>ctem_grd_mo%nresorped_r_mo_g,            & !< real, dimension(:) : 
+    nre_alloc_s2l_mo_g  =>ctem_grd_mo%nre_alloc_s2l_mo_g,          & !< real, dimension(:) : 
+    nre_alloc_r2l_mo_g  =>ctem_grd_mo%nre_alloc_r2l_mo_g,          & !< real, dimension(:) : 
+    nleafns2s_mo_g      =>ctem_grd_mo%nleafns2s_mo_g,              & !< real, dimension(:) : 
+    nstemns2s_mo_g      =>ctem_grd_mo%nstemns2s_mo_g,              & !< real, dimension(:) : 
+    nrootns2s_mo_g      =>ctem_grd_mo%nrootns2s_mo_g,              & !< real, dimension(:) : 
+    nlitr_l_mo_g        =>ctem_grd_mo%nlitr_l_mo_g,                & !< real, dimension(:) : 
+    nlitr_s_mo_g        =>ctem_grd_mo%nlitr_s_mo_g,                & !< real, dimension(:) : 
+    nlitr_r_mo_g        =>ctem_grd_mo%nlitr_r_mo_g,                & !< real, dimension(:) : 
+    gl2bl_grass_nflux_mo_g=>ctem_grd_mo%gl2bl_grass_nflux_mo_g,    & !< real, dimension(:) : 
+    nhumtrs_mo_g        =>ctem_grd_mo%nhumtrs_mo_g,                & !< real, dimension(:) : 
+    nmineral_litr_mo_g  =>ctem_grd_mo%nmineral_litr_mo_g,          & !< real, dimension(:) : 
+    nmineral_humus_mo_g =>ctem_grd_mo%nmineral_humus_mo_g,         & !< real, dimension(:) : 
+    nimmobil_nh4_mo_g   =>ctem_grd_mo%nimmobil_nh4_mo_g,           & !< real, dimension(:) : 
+    nimmobil_no3_mo_g   =>ctem_grd_mo%nimmobil_no3_mo_g,           & !< real, dimension(:) : 
+    fNnetland_mo_g      =>ctem_grd_mo%fNnetland_mo_g,              & !< real, dimension(:) : 
+    nvgbiomas_mo_g      =>ctem_grd_mo%nvgbiomas_mo_g               & !< real, dimension(:) : 
+    )
 
     !> ------------
 
@@ -5557,6 +5580,7 @@ contains
       end if ! end of month
     end do ! loop 865 ! nmon
 
+    end associate
   end subroutine ctem_monthly_aw
   !! @}
 
@@ -5589,545 +5613,545 @@ contains
 
     ! pointers
 
-    logical, pointer :: dofire
-    logical, pointer :: lnduseon
-    logical, pointer :: PFTCompetition
-    logical, pointer :: doperpftoutput
-    logical, pointer :: dopertileoutput
-    logical, pointer :: transientOBSWETF
-    integer, pointer :: fixedYearOBSWETF
-    logical, pointer :: Ncycle_on
+    !logical, pointer :: dofire
+    !logical, pointer :: lnduseon
+    !logical, pointer :: PFTCompetition
+    !logical, pointer :: doperpftoutput
+    !logical, pointer :: dopertileoutput
+    !logical, pointer :: transientOBSWETF
+    !integer, pointer :: fixedYearOBSWETF
+    !logical, pointer :: Ncycle_on
 
-    real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
-    real, pointer, dimension(:,:,:) :: laimaxg_yr
-    real, pointer, dimension(:,:,:) :: c2n_l_yr
-    real, pointer, dimension(:,:,:) :: c2n_s_yr
-    real, pointer, dimension(:,:,:) :: c2n_r_yr
-    real, pointer, dimension(:,:,:) :: c2n_wp_yr
-    real, pointer, dimension(:,:,:) :: c2n_litr_yr
-    real, pointer, dimension(:,:,:) :: c2n_humus_yr
-    real, pointer, dimension(:,:,:) :: gleafmas_yr
-    real, pointer, dimension(:,:,:) :: gleafmas_NS_yr
-    real, pointer, dimension(:,:,:) :: gleafmass_yr
-    real, pointer, dimension(:,:,:) :: bleafmas_yr
-    real, pointer, dimension(:,:,:) :: stemmass_yr
-    real, pointer, dimension(:,:,:) :: stemmass_NS_yr
-    real, pointer, dimension(:,:,:) :: stemmasss_yr
-    real, pointer, dimension(:,:,:) :: rootmass_yr
-    real, pointer, dimension(:,:,:) :: rootmass_NS_yr
-    real, pointer, dimension(:,:,:) :: rootmasss_yr
-    real, pointer, dimension(:,:,:) :: npp_yr
-    real, pointer, dimension(:,:,:) :: gpp_yr
-    real, pointer, dimension(:,:,:) :: vcmax0_yr
-    real, pointer, dimension(:,:,:) :: leafns2s_yr
-    real, pointer, dimension(:,:,:) :: stemns2s_yr
-    real, pointer, dimension(:,:,:) :: rootns2s_yr
-    real, pointer, dimension(:,:,:) :: re_alloc_s2l_yr
-    real, pointer, dimension(:,:,:) :: re_alloc_r2l_yr
-    real, pointer, dimension(:,:,:) :: re_alloc_sr2l_yr
-    real, pointer, dimension(:,:,:) :: vgbiomas_yr
-    real, pointer, dimension(:,:,:) :: vgbiomasns_yr
-    real, pointer, dimension(:,:,:) :: vgbiomass_yr
-    real, pointer, dimension(:,:,:) :: autores_yr
-    real, pointer, dimension(:,:,:) :: totcmass_yr
-    real, pointer, dimension(:,:,:,:) :: litrmass_yr
-    real, pointer, dimension(:,:,:,:) :: soilcmas_yr
-    real, pointer, dimension(:,:,:,:) :: litres_yr
-    real, pointer, dimension(:,:,:,:) :: soilcres_yr
-    real, pointer, dimension(:,:,:) :: nh4_mass_yr
-    real, pointer, dimension(:,:,:) :: no3_mass_yr
-    real, pointer, dimension(:,:,:) :: ngleafmas_yr
-    real, pointer, dimension(:,:,:) :: ngleafmas_NS_yr
-    real, pointer, dimension(:,:,:) :: ngleafmass_yr
-    real, pointer, dimension(:,:,:) :: nbleafmas_yr
-    real, pointer, dimension(:,:,:) :: nstemmass_yr
-    real, pointer, dimension(:,:,:) :: nstemmass_NS_yr
-    real, pointer, dimension(:,:,:) :: nstemmasss_yr
-    real, pointer, dimension(:,:,:) :: nrootmass_yr
-    real, pointer, dimension(:,:,:) :: nrootmass_NS_yr
-    real, pointer, dimension(:,:,:) :: nrootmasss_yr
-    real, pointer, dimension(:,:,:) :: nlitrmass_yr
-    real, pointer, dimension(:,:,:) :: soilnmas_yr
-    real, pointer, dimension(:,:,:) :: nvgbiomas_yr
-    real, pointer, dimension(:,:,:) :: nep_yr
-    real, pointer, dimension(:,:,:) :: hetrores_yr
-    real, pointer, dimension(:,:,:) :: nbp_yr
-    real, pointer, dimension(:,:,:) :: emit_co2_yr
-    real, pointer, dimension(:,:,:) :: emit_co_yr
-    real, pointer, dimension(:,:,:) :: emit_ch4_yr
-    real, pointer, dimension(:,:,:) :: emit_nmhc_yr
-    real, pointer, dimension(:,:,:) :: emit_h2_yr
-    real, pointer, dimension(:,:,:) :: emit_nox_yr
-    real, pointer, dimension(:,:,:) :: emit_n2o_yr
-    real, pointer, dimension(:,:,:) :: emit_pm25_yr
-    real, pointer, dimension(:,:,:) :: emit_tpm_yr
-    real, pointer, dimension(:,:,:) :: emit_tc_yr
-    real, pointer, dimension(:,:,:) :: emit_oc_yr
-    real, pointer, dimension(:,:,:) :: emit_bc_yr
-    real, pointer, dimension(:,:,:) :: bterm_yr
-    real, pointer, dimension(:,:,:) :: mterm_yr
-    real, pointer, dimension(:,:,:) :: smfuncveg_yr
-    real, pointer, dimension(:,:,:) :: burnfrac_yr
-    real, pointer, dimension(:,:,:) :: veghght_yr
-    real, pointer, dimension(:,:,:) :: litrfall_yr
-    real, pointer, dimension(:,:,:) :: bnf_yr
-    real, pointer, dimension(:,:,:) :: bnf_anthrop_yr
-    real, pointer, dimension(:,:,:) :: bnf_natural_yr
-    real, pointer, dimension(:,:,:) :: nitrif_yr
-    real, pointer, dimension(:,:,:) :: no_nit_yr
-    real, pointer, dimension(:,:,:) :: no_denit_yr
-    real, pointer, dimension(:,:,:) :: no_nitdenit_yr
-    real, pointer, dimension(:,:,:) :: n2o_nit_yr
-    real, pointer, dimension(:,:,:) :: n2o_denit_yr
-    real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
-    real, pointer, dimension(:,:,:) :: n2_denit_yr
-    real, pointer, dimension(:,:,:) :: nvol_yr
-    real, pointer, dimension(:,:,:) :: nleach_yr
-    real, pointer, dimension(:,:,:) :: appl_fert_yr
-    real, pointer, dimension(:,:,:) :: ndep_nh4_yr
-    real, pointer, dimension(:,:,:) :: ndep_no3_yr
-    real, pointer, dimension(:,:,:) :: ndemand_wp_yr
-    real, pointer, dimension(:,:,:) :: ndemand_wp_npp_yr
-    real, pointer, dimension(:,:,:) :: nuptake_p_nh4_yr
-    real, pointer, dimension(:,:,:) :: nuptake_p_no3_yr
-    real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_yr
-    real, pointer, dimension(:,:,:) :: nuptake_a_actl_no3_yr
-    real, pointer, dimension(:,:,:) :: nalloc_l_yr
-    real, pointer, dimension(:,:,:) :: nalloc_s_yr
-    real, pointer, dimension(:,:,:) :: nalloc_r_yr
-    real, pointer, dimension(:,:,:) :: nresorped_s_yr
-    real, pointer, dimension(:,:,:) :: nresorped_r_yr
-    real, pointer, dimension(:,:,:) :: nre_alloc_s2l_yr
-    real, pointer, dimension(:,:,:) :: nre_alloc_r2l_yr
-    real, pointer, dimension(:,:,:) :: nleafns2s_yr
-    real, pointer, dimension(:,:,:) :: nstemns2s_yr
-    real, pointer, dimension(:,:,:) :: nrootns2s_yr
-    real, pointer, dimension(:,:,:) :: nlitr_l_yr
-    real, pointer, dimension(:,:,:) :: nlitr_s_yr
-    real, pointer, dimension(:,:,:) :: nlitr_r_yr
-    real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_yr
-    real, pointer, dimension(:,:,:) :: nhumtrs_yr
-    real, pointer, dimension(:,:,:) :: nmineral_litr_yr
-    real, pointer, dimension(:,:,:) :: nmineral_humus_yr
-    real, pointer, dimension(:,:,:) :: nimmobil_nh4_yr
-    real, pointer, dimension(:,:,:) :: nimmobil_no3_yr
-    real, pointer, dimension(:,:,:) :: fNnetland_yr
+    !real, pointer, dimension(:,:) :: FAREROT !< Fractional coverage of mosaic tile on modelled area
+    !real, pointer, dimension(:,:,:) :: laimaxg_yr
+    !real, pointer, dimension(:,:,:) :: c2n_l_yr
+    !real, pointer, dimension(:,:,:) :: c2n_s_yr
+    !real, pointer, dimension(:,:,:) :: c2n_r_yr
+    !real, pointer, dimension(:,:,:) :: c2n_wp_yr
+    !real, pointer, dimension(:,:,:) :: c2n_litr_yr
+    !real, pointer, dimension(:,:,:) :: c2n_humus_yr
+    !real, pointer, dimension(:,:,:) :: gleafmas_yr
+    !real, pointer, dimension(:,:,:) :: gleafmas_NS_yr
+    !real, pointer, dimension(:,:,:) :: gleafmass_yr
+    !real, pointer, dimension(:,:,:) :: bleafmas_yr
+    !real, pointer, dimension(:,:,:) :: stemmass_yr
+    !real, pointer, dimension(:,:,:) :: stemmass_NS_yr
+    !real, pointer, dimension(:,:,:) :: stemmasss_yr
+    !real, pointer, dimension(:,:,:) :: rootmass_yr
+    !real, pointer, dimension(:,:,:) :: rootmass_NS_yr
+    !real, pointer, dimension(:,:,:) :: rootmasss_yr
+    !real, pointer, dimension(:,:,:) :: npp_yr
+    !real, pointer, dimension(:,:,:) :: gpp_yr
+    !real, pointer, dimension(:,:,:) :: vcmax0_yr
+    !real, pointer, dimension(:,:,:) :: leafns2s_yr
+    !real, pointer, dimension(:,:,:) :: stemns2s_yr
+    !real, pointer, dimension(:,:,:) :: rootns2s_yr
+    !real, pointer, dimension(:,:,:) :: re_alloc_s2l_yr
+    !real, pointer, dimension(:,:,:) :: re_alloc_r2l_yr
+    !real, pointer, dimension(:,:,:) :: re_alloc_sr2l_yr
+    !real, pointer, dimension(:,:,:) :: vgbiomas_yr
+    !real, pointer, dimension(:,:,:) :: vgbiomasns_yr
+    !real, pointer, dimension(:,:,:) :: vgbiomass_yr
+    !real, pointer, dimension(:,:,:) :: autores_yr
+    !real, pointer, dimension(:,:,:) :: totcmass_yr
+    !real, pointer, dimension(:,:,:,:) :: litrmass_yr
+    !real, pointer, dimension(:,:,:,:) :: soilcmas_yr
+    !real, pointer, dimension(:,:,:,:) :: litres_yr
+    !real, pointer, dimension(:,:,:,:) :: soilcres_yr
+    !real, pointer, dimension(:,:,:) :: nh4_mass_yr
+    !real, pointer, dimension(:,:,:) :: no3_mass_yr
+    !real, pointer, dimension(:,:,:) :: ngleafmas_yr
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NS_yr
+    !real, pointer, dimension(:,:,:) :: ngleafmass_yr
+    !real, pointer, dimension(:,:,:) :: nbleafmas_yr
+    !real, pointer, dimension(:,:,:) :: nstemmass_yr
+    !real, pointer, dimension(:,:,:) :: nstemmass_NS_yr
+    !real, pointer, dimension(:,:,:) :: nstemmasss_yr
+    !real, pointer, dimension(:,:,:) :: nrootmass_yr
+    !real, pointer, dimension(:,:,:) :: nrootmass_NS_yr
+    !real, pointer, dimension(:,:,:) :: nrootmasss_yr
+    !real, pointer, dimension(:,:,:) :: nlitrmass_yr
+    !real, pointer, dimension(:,:,:) :: soilnmas_yr
+    !real, pointer, dimension(:,:,:) :: nvgbiomas_yr
+    !real, pointer, dimension(:,:,:) :: nep_yr
+    !real, pointer, dimension(:,:,:) :: hetrores_yr
+    !real, pointer, dimension(:,:,:) :: nbp_yr
+    !real, pointer, dimension(:,:,:) :: emit_co2_yr
+    !real, pointer, dimension(:,:,:) :: emit_co_yr
+    !real, pointer, dimension(:,:,:) :: emit_ch4_yr
+    !real, pointer, dimension(:,:,:) :: emit_nmhc_yr
+    !real, pointer, dimension(:,:,:) :: emit_h2_yr
+    !real, pointer, dimension(:,:,:) :: emit_nox_yr
+    !real, pointer, dimension(:,:,:) :: emit_n2o_yr
+    !real, pointer, dimension(:,:,:) :: emit_pm25_yr
+    !real, pointer, dimension(:,:,:) :: emit_tpm_yr
+    !real, pointer, dimension(:,:,:) :: emit_tc_yr
+    !real, pointer, dimension(:,:,:) :: emit_oc_yr
+    !real, pointer, dimension(:,:,:) :: emit_bc_yr
+    !real, pointer, dimension(:,:,:) :: bterm_yr
+    !real, pointer, dimension(:,:,:) :: mterm_yr
+    !real, pointer, dimension(:,:,:) :: smfuncveg_yr
+    !real, pointer, dimension(:,:,:) :: burnfrac_yr
+    !real, pointer, dimension(:,:,:) :: veghght_yr
+    !real, pointer, dimension(:,:,:) :: litrfall_yr
+    !real, pointer, dimension(:,:,:) :: bnf_yr
+    !real, pointer, dimension(:,:,:) :: bnf_anthrop_yr
+    !real, pointer, dimension(:,:,:) :: bnf_natural_yr
+    !real, pointer, dimension(:,:,:) :: nitrif_yr
+    !real, pointer, dimension(:,:,:) :: no_nit_yr
+    !real, pointer, dimension(:,:,:) :: no_denit_yr
+    !real, pointer, dimension(:,:,:) :: no_nitdenit_yr
+    !real, pointer, dimension(:,:,:) :: n2o_nit_yr
+    !real, pointer, dimension(:,:,:) :: n2o_denit_yr
+    !real, pointer, dimension(:,:,:) :: n2o_nitdenit_yr
+    !real, pointer, dimension(:,:,:) :: n2_denit_yr
+    !real, pointer, dimension(:,:,:) :: nvol_yr
+    !real, pointer, dimension(:,:,:) :: nleach_yr
+    !real, pointer, dimension(:,:,:) :: appl_fert_yr
+    !real, pointer, dimension(:,:,:) :: ndep_nh4_yr
+    !real, pointer, dimension(:,:,:) :: ndep_no3_yr
+    !real, pointer, dimension(:,:,:) :: ndemand_wp_yr
+    !real, pointer, dimension(:,:,:) :: ndemand_wp_npp_yr
+    !real, pointer, dimension(:,:,:) :: nuptake_p_nh4_yr
+    !real, pointer, dimension(:,:,:) :: nuptake_p_no3_yr
+    !real, pointer, dimension(:,:,:) :: nuptake_a_actl_nh4_yr
+    !real, pointer, dimension(:,:,:) :: nuptake_a_actl_no3_yr
+    !real, pointer, dimension(:,:,:) :: nalloc_l_yr
+    !real, pointer, dimension(:,:,:) :: nalloc_s_yr
+    !real, pointer, dimension(:,:,:) :: nalloc_r_yr
+    !real, pointer, dimension(:,:,:) :: nresorped_s_yr
+    !real, pointer, dimension(:,:,:) :: nresorped_r_yr
+    !real, pointer, dimension(:,:,:) :: nre_alloc_s2l_yr
+    !real, pointer, dimension(:,:,:) :: nre_alloc_r2l_yr
+    !real, pointer, dimension(:,:,:) :: nleafns2s_yr
+    !real, pointer, dimension(:,:,:) :: nstemns2s_yr
+    !real, pointer, dimension(:,:,:) :: nrootns2s_yr
+    !real, pointer, dimension(:,:,:) :: nlitr_l_yr
+    !real, pointer, dimension(:,:,:) :: nlitr_s_yr
+    !real, pointer, dimension(:,:,:) :: nlitr_r_yr
+    !real, pointer, dimension(:,:,:) :: gl2bl_grass_nflux_yr
+    !real, pointer, dimension(:,:,:) :: nhumtrs_yr
+    !real, pointer, dimension(:,:,:) :: nmineral_litr_yr
+    !real, pointer, dimension(:,:,:) :: nmineral_humus_yr
+    !real, pointer, dimension(:,:,:) :: nimmobil_nh4_yr
+    !real, pointer, dimension(:,:,:) :: nimmobil_no3_yr
+    !real, pointer, dimension(:,:,:) :: fNnetland_yr
 
-    real, pointer, dimension(:,:) :: laimaxg_yr_t
-    real, pointer, dimension(:,:) :: c2n_l_yr_t
-    real, pointer, dimension(:,:) :: c2n_s_yr_t
-    real, pointer, dimension(:,:) :: c2n_r_yr_t
-    real, pointer, dimension(:,:) :: c2n_wp_yr_t
-    real, pointer, dimension(:,:) :: c2n_litr_yr_t
-    real, pointer, dimension(:,:) :: c2n_humus_yr_t
-    real, pointer, dimension(:,:) :: gleafmas_yr_t
-    real, pointer, dimension(:,:) :: gleafmas_NS_yr_t
-    real, pointer, dimension(:,:) :: gleafmass_yr_t
-    real, pointer, dimension(:,:) :: bleafmas_yr_t
-    real, pointer, dimension(:,:) :: stemmass_yr_t
-    real, pointer, dimension(:,:) :: stemmass_NS_yr_t
-    real, pointer, dimension(:,:) :: stemmasss_yr_t
-    real, pointer, dimension(:,:) :: rootmass_yr_t
-    real, pointer, dimension(:,:) :: rootmass_NS_yr_t
-    real, pointer, dimension(:,:) :: rootmasss_yr_t
-    real, pointer, dimension(:,:) :: npp_yr_t
-    real, pointer, dimension(:,:) :: gpp_yr_t
-    real, pointer, dimension(:,:) :: vcmax0_yr_t
-    real, pointer, dimension(:,:) :: leafns2s_yr_t
-    real, pointer, dimension(:,:) :: stemns2s_yr_t
-    real, pointer, dimension(:,:) :: rootns2s_yr_t
-    real, pointer, dimension(:,:) :: re_alloc_s2l_yr_t
-    real, pointer, dimension(:,:) :: re_alloc_r2l_yr_t
-    real, pointer, dimension(:,:) :: re_alloc_sr2l_yr_t
-    real, pointer, dimension(:,:) :: vgbiomas_yr_t
-    real, pointer, dimension(:,:) :: vgbiomasns_yr_t
-    real, pointer, dimension(:,:) :: vgbiomass_yr_t
-    real, pointer, dimension(:,:) :: autores_yr_t
-    real, pointer, dimension(:,:) :: totcmass_yr_t
+    !real, pointer, dimension(:,:) :: laimaxg_yr_t
+    !real, pointer, dimension(:,:) :: c2n_l_yr_t
+    !real, pointer, dimension(:,:) :: c2n_s_yr_t
+    !real, pointer, dimension(:,:) :: c2n_r_yr_t
+    !real, pointer, dimension(:,:) :: c2n_wp_yr_t
+    !real, pointer, dimension(:,:) :: c2n_litr_yr_t
+    !real, pointer, dimension(:,:) :: c2n_humus_yr_t
+    !real, pointer, dimension(:,:) :: gleafmas_yr_t
+    !real, pointer, dimension(:,:) :: gleafmas_NS_yr_t
+    !real, pointer, dimension(:,:) :: gleafmass_yr_t
+    !real, pointer, dimension(:,:) :: bleafmas_yr_t
+    !real, pointer, dimension(:,:) :: stemmass_yr_t
+    !real, pointer, dimension(:,:) :: stemmass_NS_yr_t
+    !real, pointer, dimension(:,:) :: stemmasss_yr_t
+    !real, pointer, dimension(:,:) :: rootmass_yr_t
+    !real, pointer, dimension(:,:) :: rootmass_NS_yr_t
+    !real, pointer, dimension(:,:) :: rootmasss_yr_t
+    !real, pointer, dimension(:,:) :: npp_yr_t
+    !real, pointer, dimension(:,:) :: gpp_yr_t
+    !real, pointer, dimension(:,:) :: vcmax0_yr_t
+    !real, pointer, dimension(:,:) :: leafns2s_yr_t
+    !real, pointer, dimension(:,:) :: stemns2s_yr_t
+    !real, pointer, dimension(:,:) :: rootns2s_yr_t
+    !real, pointer, dimension(:,:) :: re_alloc_s2l_yr_t
+    !real, pointer, dimension(:,:) :: re_alloc_r2l_yr_t
+    !real, pointer, dimension(:,:) :: re_alloc_sr2l_yr_t
+    !real, pointer, dimension(:,:) :: vgbiomas_yr_t
+    !real, pointer, dimension(:,:) :: vgbiomasns_yr_t
+    !real, pointer, dimension(:,:) :: vgbiomass_yr_t
+    !real, pointer, dimension(:,:) :: autores_yr_t
+    !real, pointer, dimension(:,:) :: totcmass_yr_t
 
-    real, pointer, dimension(:,:) :: nh4_mass_yr_t
-    real, pointer, dimension(:,:) :: no3_mass_yr_t
-    real, pointer, dimension(:,:) :: ngleafmas_yr_t
-    real, pointer, dimension(:,:) :: ngleafmas_NS_yr_t
-    real, pointer, dimension(:,:) :: ngleafmass_yr_t
-    real, pointer, dimension(:,:) :: nbleafmas_yr_t
-    real, pointer, dimension(:,:) :: nstemmass_yr_t
-    real, pointer, dimension(:,:) :: nstemmass_NS_yr_t
-    real, pointer, dimension(:,:) :: nstemmasss_yr_t
-    real, pointer, dimension(:,:) :: nrootmass_yr_t
-    real, pointer, dimension(:,:) :: nrootmass_NS_yr_t
-    real, pointer, dimension(:,:) :: nrootmasss_yr_t
-    real, pointer, dimension(:,:) :: nlitrmass_yr_t
-    real, pointer, dimension(:,:) :: soilnmas_yr_t
-    real, pointer, dimension(:,:) :: nvgbiomas_yr_t
-    real, pointer, dimension(:,:,:) :: litrmass_yr_t
-    real, pointer, dimension(:,:,:) :: soilcmas_yr_t
-    real, pointer, dimension(:,:,:) :: litres_yr_t
-    real, pointer, dimension(:,:,:) :: soilcres_yr_t
-    real, pointer, dimension(:,:) :: nep_yr_t
-    real, pointer, dimension(:,:) :: hetrores_yr_t
-    real, pointer, dimension(:,:) :: nbp_yr_t
-    real, pointer, dimension(:,:) :: emit_co2_yr_t
-    real, pointer, dimension(:,:) :: emit_co_yr_t
-    real, pointer, dimension(:,:) :: emit_ch4_yr_t
-    real, pointer, dimension(:,:) :: emit_nmhc_yr_t
-    real, pointer, dimension(:,:) :: emit_h2_yr_t
-    real, pointer, dimension(:,:) :: emit_nox_yr_t
-    real, pointer, dimension(:,:) :: emit_n2o_yr_t
-    real, pointer, dimension(:,:) :: emit_pm25_yr_t
-    real, pointer, dimension(:,:) :: emit_tpm_yr_t
-    real, pointer, dimension(:,:) :: emit_tc_yr_t
-    real, pointer, dimension(:,:) :: emit_oc_yr_t
-    real, pointer, dimension(:,:) :: emit_bc_yr_t
-    real, pointer, dimension(:,:) :: burnfrac_yr_t
-    real, pointer, dimension(:,:) :: smfuncveg_yr_t
-    real, pointer, dimension(:,:) :: bterm_yr_t
-    real, pointer, dimension(:,:) :: luc_emc_yr_t
-    real, pointer, dimension(:,:) :: lterm_yr_t
-    real, pointer, dimension(:,:) :: lucsocin_yr_t
-    real, pointer, dimension(:,:) :: mterm_yr_t
-    real, pointer, dimension(:,:) :: lucltrin_yr_t
-    real, pointer, dimension(:,:) :: ch4WetSpec_yr_t
-    real, pointer, dimension(:,:) :: wetfdyn_yr_t
-    real, pointer, dimension(:,:) :: ch4WetDyn_yr_t
-    real, pointer, dimension(:,:) :: ch4soills_yr_t
-    real, pointer, dimension(:,:) :: veghght_yr_t
-    real, pointer, dimension(:,:) :: peatdep_yr_t
-    real, pointer, dimension(:,:) :: fProductDecomp_yr_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
-    real, pointer, dimension(:,:) :: litrfall_yr_t
-    real, pointer, dimension(:,:) :: bnf_yr_t
-    real, pointer, dimension(:,:) :: bnf_anthrop_yr_t
-    real, pointer, dimension(:,:) :: bnf_natural_yr_t
-    real, pointer, dimension(:,:) :: nitrif_yr_t
-    real, pointer, dimension(:,:) :: no_nit_yr_t
-    real, pointer, dimension(:,:) :: no_denit_yr_t
-    real, pointer, dimension(:,:) :: no_nitdenit_yr_t
-    real, pointer, dimension(:,:) :: n2o_nit_yr_t
-    real, pointer, dimension(:,:) :: n2o_denit_yr_t
-    real, pointer, dimension(:,:) :: n2o_nitdenit_yr_t
-    real, pointer, dimension(:,:) :: n2_denit_yr_t
-    real, pointer, dimension(:,:) :: nvol_yr_t
-    real, pointer, dimension(:,:) :: nleach_yr_t
-    real, pointer, dimension(:,:) :: appl_fert_yr_t
-    real, pointer, dimension(:,:) :: ndep_nh4_yr_t
-    real, pointer, dimension(:,:) :: ndep_no3_yr_t
-    real, pointer, dimension(:,:) :: ndemand_wp_yr_t
-    real, pointer, dimension(:,:) :: ndemand_wp_npp_yr_t
-    real, pointer, dimension(:,:) :: nuptake_p_nh4_yr_t
-    real, pointer, dimension(:,:) :: nuptake_p_no3_yr_t
-    real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_yr_t
-    real, pointer, dimension(:,:) :: nuptake_a_actl_no3_yr_t
-    real, pointer, dimension(:,:) :: nalloc_l_yr_t
-    real, pointer, dimension(:,:) :: nalloc_s_yr_t
-    real, pointer, dimension(:,:) :: nalloc_r_yr_t
-    real, pointer, dimension(:,:) :: nresorped_s_yr_t
-    real, pointer, dimension(:,:) :: nresorped_r_yr_t
-    real, pointer, dimension(:,:) :: nre_alloc_s2l_yr_t
-    real, pointer, dimension(:,:) :: nre_alloc_r2l_yr_t
-    real, pointer, dimension(:,:) :: nleafns2s_yr_t
-    real, pointer, dimension(:,:) :: nstemns2s_yr_t
-    real, pointer, dimension(:,:) :: nrootns2s_yr_t
-    real, pointer, dimension(:,:) :: nlitr_l_yr_t
-    real, pointer, dimension(:,:) :: nlitr_s_yr_t
-    real, pointer, dimension(:,:) :: nlitr_r_yr_t
-    real, pointer, dimension(:,:) :: gl2bl_grass_nflux_yr_t
-    real, pointer, dimension(:,:) :: nhumtrs_yr_t
-    real, pointer, dimension(:,:) :: nmineral_litr_yr_t
-    real, pointer, dimension(:,:) :: nmineral_humus_yr_t
-    real, pointer, dimension(:,:) :: nimmobil_nh4_yr_t
-    real, pointer, dimension(:,:) :: nimmobil_no3_yr_t
-    real, pointer, dimension(:,:) :: fNnetland_yr_t
+    !real, pointer, dimension(:,:) :: nh4_mass_yr_t
+    !real, pointer, dimension(:,:) :: no3_mass_yr_t
+    !real, pointer, dimension(:,:) :: ngleafmas_yr_t
+    !real, pointer, dimension(:,:) :: ngleafmas_NS_yr_t
+    !real, pointer, dimension(:,:) :: ngleafmass_yr_t
+    !real, pointer, dimension(:,:) :: nbleafmas_yr_t
+    !real, pointer, dimension(:,:) :: nstemmass_yr_t
+    !real, pointer, dimension(:,:) :: nstemmass_NS_yr_t
+    !real, pointer, dimension(:,:) :: nstemmasss_yr_t
+    !real, pointer, dimension(:,:) :: nrootmass_yr_t
+    !real, pointer, dimension(:,:) :: nrootmass_NS_yr_t
+    !real, pointer, dimension(:,:) :: nrootmasss_yr_t
+    !real, pointer, dimension(:,:) :: nlitrmass_yr_t
+    !real, pointer, dimension(:,:) :: soilnmas_yr_t
+    !real, pointer, dimension(:,:) :: nvgbiomas_yr_t
+    !real, pointer, dimension(:,:,:) :: litrmass_yr_t
+    !real, pointer, dimension(:,:,:) :: soilcmas_yr_t
+    !real, pointer, dimension(:,:,:) :: litres_yr_t
+    !real, pointer, dimension(:,:,:) :: soilcres_yr_t
+    !real, pointer, dimension(:,:) :: nep_yr_t
+    !real, pointer, dimension(:,:) :: hetrores_yr_t
+    !real, pointer, dimension(:,:) :: nbp_yr_t
+    !real, pointer, dimension(:,:) :: emit_co2_yr_t
+    !real, pointer, dimension(:,:) :: emit_co_yr_t
+    !real, pointer, dimension(:,:) :: emit_ch4_yr_t
+    !real, pointer, dimension(:,:) :: emit_nmhc_yr_t
+    !real, pointer, dimension(:,:) :: emit_h2_yr_t
+    !real, pointer, dimension(:,:) :: emit_nox_yr_t
+    !real, pointer, dimension(:,:) :: emit_n2o_yr_t
+    !real, pointer, dimension(:,:) :: emit_pm25_yr_t
+    !real, pointer, dimension(:,:) :: emit_tpm_yr_t
+    !real, pointer, dimension(:,:) :: emit_tc_yr_t
+    !real, pointer, dimension(:,:) :: emit_oc_yr_t
+    !real, pointer, dimension(:,:) :: emit_bc_yr_t
+    !real, pointer, dimension(:,:) :: burnfrac_yr_t
+    !real, pointer, dimension(:,:) :: smfuncveg_yr_t
+    !real, pointer, dimension(:,:) :: bterm_yr_t
+    !real, pointer, dimension(:,:) :: luc_emc_yr_t
+    !real, pointer, dimension(:,:) :: lterm_yr_t
+    !real, pointer, dimension(:,:) :: lucsocin_yr_t
+    !real, pointer, dimension(:,:) :: mterm_yr_t
+    !real, pointer, dimension(:,:) :: lucltrin_yr_t
+    !real, pointer, dimension(:,:) :: ch4WetSpec_yr_t
+    !real, pointer, dimension(:,:) :: wetfdyn_yr_t
+    !real, pointer, dimension(:,:) :: ch4WetDyn_yr_t
+    !real, pointer, dimension(:,:) :: ch4soills_yr_t
+    !real, pointer, dimension(:,:) :: veghght_yr_t
+    !real, pointer, dimension(:,:) :: peatdep_yr_t
+    !real, pointer, dimension(:,:) :: fProductDecomp_yr_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
+    !real, pointer, dimension(:,:) :: litrfall_yr_t
+    !real, pointer, dimension(:,:) :: bnf_yr_t
+    !real, pointer, dimension(:,:) :: bnf_anthrop_yr_t
+    !real, pointer, dimension(:,:) :: bnf_natural_yr_t
+    !real, pointer, dimension(:,:) :: nitrif_yr_t
+    !real, pointer, dimension(:,:) :: no_nit_yr_t
+    !real, pointer, dimension(:,:) :: no_denit_yr_t
+    !real, pointer, dimension(:,:) :: no_nitdenit_yr_t
+    !real, pointer, dimension(:,:) :: n2o_nit_yr_t
+    !real, pointer, dimension(:,:) :: n2o_denit_yr_t
+    !real, pointer, dimension(:,:) :: n2o_nitdenit_yr_t
+    !real, pointer, dimension(:,:) :: n2_denit_yr_t
+    !real, pointer, dimension(:,:) :: nvol_yr_t
+    !real, pointer, dimension(:,:) :: nleach_yr_t
+    !real, pointer, dimension(:,:) :: appl_fert_yr_t
+    !real, pointer, dimension(:,:) :: ndep_nh4_yr_t
+    !real, pointer, dimension(:,:) :: ndep_no3_yr_t
+    !real, pointer, dimension(:,:) :: ndemand_wp_yr_t
+    !real, pointer, dimension(:,:) :: ndemand_wp_npp_yr_t
+    !real, pointer, dimension(:,:) :: nuptake_p_nh4_yr_t
+    !real, pointer, dimension(:,:) :: nuptake_p_no3_yr_t
+    !real, pointer, dimension(:,:) :: nuptake_a_actl_nh4_yr_t
+    !real, pointer, dimension(:,:) :: nuptake_a_actl_no3_yr_t
+    !real, pointer, dimension(:,:) :: nalloc_l_yr_t
+    !real, pointer, dimension(:,:) :: nalloc_s_yr_t
+    !real, pointer, dimension(:,:) :: nalloc_r_yr_t
+    !real, pointer, dimension(:,:) :: nresorped_s_yr_t
+    !real, pointer, dimension(:,:) :: nresorped_r_yr_t
+    !real, pointer, dimension(:,:) :: nre_alloc_s2l_yr_t
+    !real, pointer, dimension(:,:) :: nre_alloc_r2l_yr_t
+    !real, pointer, dimension(:,:) :: nleafns2s_yr_t
+    !real, pointer, dimension(:,:) :: nstemns2s_yr_t
+    !real, pointer, dimension(:,:) :: nrootns2s_yr_t
+    !real, pointer, dimension(:,:) :: nlitr_l_yr_t
+    !real, pointer, dimension(:,:) :: nlitr_s_yr_t
+    !real, pointer, dimension(:,:) :: nlitr_r_yr_t
+    !real, pointer, dimension(:,:) :: gl2bl_grass_nflux_yr_t
+    !real, pointer, dimension(:,:) :: nhumtrs_yr_t
+    !real, pointer, dimension(:,:) :: nmineral_litr_yr_t
+    !real, pointer, dimension(:,:) :: nmineral_humus_yr_t
+    !real, pointer, dimension(:,:) :: nimmobil_nh4_yr_t
+    !real, pointer, dimension(:,:) :: nimmobil_no3_yr_t
+    !real, pointer, dimension(:,:) :: fNnetland_yr_t
 
-    logical, pointer, dimension(:,:,:) :: pftexistrow
-    real, pointer, dimension(:,:,:) :: gppvegrow
-    real, pointer, dimension(:,:,:) :: litrfallvegrow
-    real, pointer, dimension(:,:,:) :: vcmax0row
-    real, pointer, dimension(:,:,:) :: leafns2srow
-    real, pointer, dimension(:,:,:) :: stemns2srow
-    real, pointer, dimension(:,:,:) :: rootns2srow
-    real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
-    real, pointer, dimension(:,:,:) :: nepvegrow
-    real, pointer, dimension(:,:,:) :: nbpvegrow
-    real, pointer, dimension(:,:)   :: nbprow
-    real, pointer, dimension(:,:,:) :: nppvegrow
-    real, pointer, dimension(:,:,:) :: hetroresvegrow
-    real, pointer, dimension(:,:,:) :: autoresvegrow
-    real, pointer, dimension(:,:,:,:) :: litrmassrow
-    real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    real, pointer, dimension(:,:,:,:) :: litresvegrow
-    real, pointer, dimension(:,:,:,:) :: soilcresvegrow
-    real, pointer, dimension(:,:,:) :: rmlvegaccrow
-    real, pointer, dimension(:,:,:) :: rmsvegrow
-    real, pointer, dimension(:,:,:) :: rmrvegrow
-    real, pointer, dimension(:,:,:) :: rgvegrow
-    real, pointer, dimension(:,:,:) :: ailcgrow
-    real, pointer, dimension(:,:,:) :: emit_co2row
-    real, pointer, dimension(:,:,:) :: emit_corow
-    real, pointer, dimension(:,:,:) :: emit_ch4row
-    real, pointer, dimension(:,:,:) :: emit_nmhcrow
-    real, pointer, dimension(:,:,:) :: emit_h2row
-    real, pointer, dimension(:,:,:) :: emit_noxrow
-    real, pointer, dimension(:,:,:) :: emit_n2orow
-    real, pointer, dimension(:,:,:) :: emit_pm25row
-    real, pointer, dimension(:,:,:) :: emit_tpmrow
-    real, pointer, dimension(:,:,:) :: emit_tcrow
-    real, pointer, dimension(:,:,:) :: emit_ocrow
-    real, pointer, dimension(:,:,:) :: emit_bcrow
-    real, pointer, dimension(:,:) :: burnfracrow
-    real, pointer, dimension(:,:,:) :: burnvegfrow
-    real, pointer, dimension(:,:,:) :: smfuncvegrow
-    real, pointer, dimension(:,:,:) :: btermrow
-    real, pointer, dimension(:,:) :: ltermrow
-    real, pointer, dimension(:,:,:) :: mtermrow
-    real, pointer, dimension(:,:) :: lucemcomrow
-    real, pointer, dimension(:,:) :: lucltrinrow
-    real, pointer, dimension(:,:) :: lucsocinrow
-    real, pointer, dimension(:,:) :: ch4WetSpecrow
-    real, pointer, dimension(:,:) :: wetfdynrow
-    real, pointer, dimension(:,:) :: ch4WetDynrow
-    real, pointer, dimension(:,:) :: ch4soillsrow
-    real, pointer, dimension(:,:,:) :: ngleafmasrow
-    real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: ngleafmassrow
-    real, pointer, dimension(:,:,:) :: nbleafmasrow
-    real, pointer, dimension(:,:,:) :: nstemmassrow
-    real, pointer, dimension(:,:,:) :: nstemmass_NSrow
-    real, pointer, dimension(:,:,:) :: nstemmasssrow
-    real, pointer, dimension(:,:,:) :: nrootmassrow
-    real, pointer, dimension(:,:,:) :: nrootmass_NSrow
-    real, pointer, dimension(:,:,:) :: nrootmasssrow
-    real, pointer, dimension(:,:,:) :: nh4_massrow
-    real, pointer, dimension(:,:,:) :: no3_massrow
-    real, pointer, dimension(:,:,:) :: nlitrmassrow
-    real, pointer, dimension(:,:,:) :: soilnmasrow
-    real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
-    real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
-    real, pointer, dimension(:,:,:) :: gleafmasrow
-    real, pointer, dimension(:,:,:) :: gleafmas_NSrow
-    real, pointer, dimension(:,:,:) :: gleafmassrow
-    real, pointer, dimension(:,:,:) :: bleafmasrow
-    real, pointer, dimension(:,:,:) :: stemmassrow
-    real, pointer, dimension(:,:,:) :: stemmass_NSrow
-    real, pointer, dimension(:,:,:) :: stemmasssrow
-    real, pointer, dimension(:,:,:) :: rootmassrow
-    real, pointer, dimension(:,:,:) :: rootmass_NSrow
-    real, pointer, dimension(:,:,:) :: rootmasssrow
-    real, pointer, dimension(:,:,:) :: fcancmxrow
-    real, pointer, dimension(:,:,:) :: veghghtrow
-    real, pointer, dimension(:,:) :: peatdeprow
+    !logical, pointer, dimension(:,:,:) :: pftexistrow
+    !real, pointer, dimension(:,:,:) :: gppvegrow
+    !real, pointer, dimension(:,:,:) :: litrfallvegrow
+    !real, pointer, dimension(:,:,:) :: vcmax0row
+    !real, pointer, dimension(:,:,:) :: leafns2srow
+    !real, pointer, dimension(:,:,:) :: stemns2srow
+    !real, pointer, dimension(:,:,:) :: rootns2srow
+    !real, pointer, dimension(:,:,:) :: re_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: re_alloc_sr2lrow
+    !real, pointer, dimension(:,:,:) :: nepvegrow
+    !real, pointer, dimension(:,:,:) :: nbpvegrow
+    !real, pointer, dimension(:,:)   :: nbprow
+    !real, pointer, dimension(:,:,:) :: nppvegrow
+    !real, pointer, dimension(:,:,:) :: hetroresvegrow
+    !real, pointer, dimension(:,:,:) :: autoresvegrow
+    !real, pointer, dimension(:,:,:,:) :: litrmassrow
+    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
+    !real, pointer, dimension(:,:,:,:) :: litresvegrow
+    !real, pointer, dimension(:,:,:,:) :: soilcresvegrow
+    !real, pointer, dimension(:,:,:) :: rmlvegaccrow
+    !real, pointer, dimension(:,:,:) :: rmsvegrow
+    !real, pointer, dimension(:,:,:) :: rmrvegrow
+    !real, pointer, dimension(:,:,:) :: rgvegrow
+    !real, pointer, dimension(:,:,:) :: ailcgrow
+    !real, pointer, dimension(:,:,:) :: emit_co2row
+    !real, pointer, dimension(:,:,:) :: emit_corow
+    !real, pointer, dimension(:,:,:) :: emit_ch4row
+    !real, pointer, dimension(:,:,:) :: emit_nmhcrow
+    !real, pointer, dimension(:,:,:) :: emit_h2row
+    !real, pointer, dimension(:,:,:) :: emit_noxrow
+    !real, pointer, dimension(:,:,:) :: emit_n2orow
+    !real, pointer, dimension(:,:,:) :: emit_pm25row
+    !real, pointer, dimension(:,:,:) :: emit_tpmrow
+    !real, pointer, dimension(:,:,:) :: emit_tcrow
+    !real, pointer, dimension(:,:,:) :: emit_ocrow
+    !real, pointer, dimension(:,:,:) :: emit_bcrow
+    !real, pointer, dimension(:,:) :: burnfracrow
+    !real, pointer, dimension(:,:,:) :: burnvegfrow
+    !real, pointer, dimension(:,:,:) :: smfuncvegrow
+    !real, pointer, dimension(:,:,:) :: btermrow
+    !real, pointer, dimension(:,:) :: ltermrow
+    !real, pointer, dimension(:,:,:) :: mtermrow
+    !real, pointer, dimension(:,:) :: lucemcomrow
+    !real, pointer, dimension(:,:) :: lucltrinrow
+    !real, pointer, dimension(:,:) :: lucsocinrow
+    !real, pointer, dimension(:,:) :: ch4WetSpecrow
+    !real, pointer, dimension(:,:) :: wetfdynrow
+    !real, pointer, dimension(:,:) :: ch4WetDynrow
+    !real, pointer, dimension(:,:) :: ch4soillsrow
+    !real, pointer, dimension(:,:,:) :: ngleafmasrow
+    !real, pointer, dimension(:,:,:) :: ngleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: ngleafmassrow
+    !real, pointer, dimension(:,:,:) :: nbleafmasrow
+    !real, pointer, dimension(:,:,:) :: nstemmassrow
+    !real, pointer, dimension(:,:,:) :: nstemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nstemmasssrow
+    !real, pointer, dimension(:,:,:) :: nrootmassrow
+    !real, pointer, dimension(:,:,:) :: nrootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: nrootmasssrow
+    !real, pointer, dimension(:,:,:) :: nh4_massrow
+    !real, pointer, dimension(:,:,:) :: no3_massrow
+    !real, pointer, dimension(:,:,:) :: nlitrmassrow
+    !real, pointer, dimension(:,:,:) :: soilnmasrow
+    !real, pointer, dimension(:,:,:) :: nvgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomas_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomasns_vegrow
+    !real, pointer, dimension(:,:,:) :: vgbiomass_vegrow
+    !real, pointer, dimension(:,:,:) :: gleafmasrow
+    !real, pointer, dimension(:,:,:) :: gleafmas_NSrow
+    !real, pointer, dimension(:,:,:) :: gleafmassrow
+    !real, pointer, dimension(:,:,:) :: bleafmasrow
+    !real, pointer, dimension(:,:,:) :: stemmassrow
+    !real, pointer, dimension(:,:,:) :: stemmass_NSrow
+    !real, pointer, dimension(:,:,:) :: stemmasssrow
+    !real, pointer, dimension(:,:,:) :: rootmassrow
+    !real, pointer, dimension(:,:,:) :: rootmass_NSrow
+    !real, pointer, dimension(:,:,:) :: rootmasssrow
+    !real, pointer, dimension(:,:,:) :: fcancmxrow
+    !real, pointer, dimension(:,:,:) :: veghghtrow
+    !real, pointer, dimension(:,:) :: peatdeprow
 
-    real, pointer, dimension(:,:)   :: bnfrow
-    real, pointer, dimension(:,:)   :: bnf_anthroprow
-    real, pointer, dimension(:,:)   :: bnf_naturalrow
-    real, pointer, dimension(:,:,:) :: bnfvegrow
-    real, pointer, dimension(:,:)   :: nitrifrow
-    real, pointer, dimension(:,:,:) :: nitrifvegrow
-    real, pointer, dimension(:,:)   :: no_nitrow
-    real, pointer, dimension(:,:,:) :: no_nitvegrow
-    real, pointer, dimension(:,:)   :: no_denitrow
-    real, pointer, dimension(:,:,:) :: no_denitvegrow
-    real, pointer, dimension(:,:)   :: no_nitdenitrow
-    real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitvegrow
-    real, pointer, dimension(:,:)   :: n2o_denitrow
-    real, pointer, dimension(:,:,:) :: n2o_denitvegrow
-    real, pointer, dimension(:,:)   :: n2o_nitdenitrow
-    real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
-    real, pointer, dimension(:,:)   :: n2_denitrow
-    real, pointer, dimension(:,:,:) :: n2_denitvegrow
-    real, pointer, dimension(:,:)   :: nvolrow
-    real, pointer, dimension(:,:,:) :: nvolvegrow
-    real, pointer, dimension(:,:)   :: nleachrow
-    real, pointer, dimension(:,:,:) :: nleachvegrow
-    real, pointer, dimension(:,:,:) :: appl_fertrow
-    real, pointer, dimension(:,:,:) :: ndep_nh4row
-    real, pointer, dimension(:,:,:) :: ndep_no3row
-    real, pointer, dimension(:,:,:) :: ndemandveg_wprow
-    real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
-    real, pointer, dimension(:,:)   :: nuptake_p_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_p_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
-    real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
-    real, pointer, dimension(:,:,:) :: nallocveg_lrow
-    real, pointer, dimension(:,:)   :: nalloc_lrow
-    real, pointer, dimension(:,:,:) :: nallocveg_srow
-    real, pointer, dimension(:,:)   :: nalloc_srow
-    real, pointer, dimension(:,:,:) :: nallocveg_rrow
-    real, pointer, dimension(:,:)   :: nalloc_rrow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_srow
-    real, pointer, dimension(:,:)   :: nresorped_srow
-    real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
-    real, pointer, dimension(:,:)   :: nresorped_rrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
-    real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
-    real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
-    real, pointer, dimension(:,:,:) :: nleafns2svegrow
-    real, pointer, dimension(:,:)   :: nleafns2srow
-    real, pointer, dimension(:,:,:) :: nstemns2svegrow
-    real, pointer, dimension(:,:)   :: nstemns2srow
-    real, pointer, dimension(:,:,:) :: nrootns2svegrow
-    real, pointer, dimension(:,:)   :: nrootns2srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_lrow
-    real, pointer, dimension(:,:)   :: nlitr_lrow
-    real, pointer, dimension(:,:,:) :: nlitrveg_srow
-    real, pointer, dimension(:,:)   :: nlitr_srow
-    real, pointer, dimension(:,:,:) :: nlitrveg_rrow
-    real, pointer, dimension(:,:)   :: nlitr_rrow
-    real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
-    real, pointer, dimension(:,:,:) :: nhumtrsvegrow
-    real, pointer, dimension(:,:)   :: nhumtrsrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
-    real, pointer, dimension(:,:)   :: nmineral_litrrow
-    real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
-    real, pointer, dimension(:,:)   :: nmineral_humusrow
-    real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
-    real, pointer, dimension(:,:)   :: nimmobil_nh4row
-    real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
-    real, pointer, dimension(:,:)   :: nimmobil_no3row
-    real, pointer, dimension(:,:,:) :: fNnetlandvegrow
-    real, pointer, dimension(:,:)   :: fNnetlandrow
-    real, pointer, dimension(:,:,:) :: c2nveg_lrow
-    real, pointer, dimension(:,:,:) :: c2nveg_srow
-    real, pointer, dimension(:,:,:) :: c2nveg_rrow
-    real, pointer, dimension(:,:,:) :: c2nveg_wprow
-    real, pointer, dimension(:,:,:) :: c2nveg_litrrow
-    real, pointer, dimension(:,:,:) :: c2nveg_humusrow
+    !real, pointer, dimension(:,:)   :: bnfrow
+    !real, pointer, dimension(:,:)   :: bnf_anthroprow
+    !real, pointer, dimension(:,:)   :: bnf_naturalrow
+    !real, pointer, dimension(:,:,:) :: bnfvegrow
+    !real, pointer, dimension(:,:)   :: nitrifrow
+    !real, pointer, dimension(:,:,:) :: nitrifvegrow
+    !real, pointer, dimension(:,:)   :: no_nitrow
+    !real, pointer, dimension(:,:,:) :: no_nitvegrow
+    !real, pointer, dimension(:,:)   :: no_denitrow
+    !real, pointer, dimension(:,:,:) :: no_denitvegrow
+    !real, pointer, dimension(:,:)   :: no_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: no_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_denitrow
+    !real, pointer, dimension(:,:,:) :: n2o_denitvegrow
+    !real, pointer, dimension(:,:)   :: n2o_nitdenitrow
+    !real, pointer, dimension(:,:,:) :: n2o_nitdenitvegrow
+    !real, pointer, dimension(:,:)   :: n2_denitrow
+    !real, pointer, dimension(:,:,:) :: n2_denitvegrow
+    !real, pointer, dimension(:,:)   :: nvolrow
+    !real, pointer, dimension(:,:,:) :: nvolvegrow
+    !real, pointer, dimension(:,:)   :: nleachrow
+    !real, pointer, dimension(:,:,:) :: nleachvegrow
+    !real, pointer, dimension(:,:,:) :: appl_fertrow
+    !real, pointer, dimension(:,:,:) :: ndep_nh4row
+    !real, pointer, dimension(:,:,:) :: ndep_no3row
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wprow
+    !real, pointer, dimension(:,:,:) :: ndemandveg_wp_npprow
+    !real, pointer, dimension(:,:)   :: nuptake_p_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_p_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_p_no3row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_nh4row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_nh4row
+    !real, pointer, dimension(:,:)   :: nuptake_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nuptakeveg_a_actl_no3row
+    !real, pointer, dimension(:,:,:) :: nallocveg_lrow
+    !real, pointer, dimension(:,:)   :: nalloc_lrow
+    !real, pointer, dimension(:,:,:) :: nallocveg_srow
+    !real, pointer, dimension(:,:)   :: nalloc_srow
+    !real, pointer, dimension(:,:,:) :: nallocveg_rrow
+    !real, pointer, dimension(:,:)   :: nalloc_rrow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_srow
+    !real, pointer, dimension(:,:)   :: nresorped_srow
+    !real, pointer, dimension(:,:,:) :: nresorpedveg_rrow
+    !real, pointer, dimension(:,:)   :: nresorped_rrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_s2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_s2lrow
+    !real, pointer, dimension(:,:,:) :: nre_allocveg_r2lrow
+    !real, pointer, dimension(:,:)   :: nre_alloc_r2lrow
+    !real, pointer, dimension(:,:,:) :: nleafns2svegrow
+    !real, pointer, dimension(:,:)   :: nleafns2srow
+    !real, pointer, dimension(:,:,:) :: nstemns2svegrow
+    !real, pointer, dimension(:,:)   :: nstemns2srow
+    !real, pointer, dimension(:,:,:) :: nrootns2svegrow
+    !real, pointer, dimension(:,:)   :: nrootns2srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_lrow
+    !real, pointer, dimension(:,:)   :: nlitr_lrow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_srow
+    !real, pointer, dimension(:,:)   :: nlitr_srow
+    !real, pointer, dimension(:,:,:) :: nlitrveg_rrow
+    !real, pointer, dimension(:,:)   :: nlitr_rrow
+    !real, pointer, dimension(:,:,:) :: gl2bl_grass_nfluxrow
+    !real, pointer, dimension(:,:,:) :: nhumtrsvegrow
+    !real, pointer, dimension(:,:)   :: nhumtrsrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_litrrow
+    !real, pointer, dimension(:,:)   :: nmineral_litrrow
+    !real, pointer, dimension(:,:,:) :: nmineralveg_humusrow
+    !real, pointer, dimension(:,:)   :: nmineral_humusrow
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_nh4row
+    !real, pointer, dimension(:,:)   :: nimmobil_nh4row
+    !real, pointer, dimension(:,:,:) :: nimmobilveg_no3row
+    !real, pointer, dimension(:,:)   :: nimmobil_no3row
+    !real, pointer, dimension(:,:,:) :: fNnetlandvegrow
+    !real, pointer, dimension(:,:)   :: fNnetlandrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_lrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_srow
+    !real, pointer, dimension(:,:,:) :: c2nveg_rrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_wprow
+    !real, pointer, dimension(:,:,:) :: c2nveg_litrrow
+    !real, pointer, dimension(:,:,:) :: c2nveg_humusrow
 
-    real, pointer, dimension(:) :: laimaxg_yr_g
-    real, pointer, dimension(:) :: c2n_l_yr_g
-    real, pointer, dimension(:) :: c2n_s_yr_g
-    real, pointer, dimension(:) :: c2n_r_yr_g
-    real, pointer, dimension(:) :: c2n_wp_yr_g
-    real, pointer, dimension(:) :: c2n_litr_yr_g
-    real, pointer, dimension(:) :: c2n_humus_yr_g
-    real, pointer, dimension(:) :: gleafmas_yr_g
-    real, pointer, dimension(:) :: gleafmas_NS_yr_g
-    real, pointer, dimension(:) :: gleafmass_yr_g
-    real, pointer, dimension(:) :: bleafmas_yr_g
-    real, pointer, dimension(:) :: stemmass_yr_g
-    real, pointer, dimension(:) :: stemmass_NS_yr_g
-    real, pointer, dimension(:) :: stemmasss_yr_g
-    real, pointer, dimension(:) :: rootmass_yr_g
-    real, pointer, dimension(:) :: rootmass_NS_yr_g
-    real, pointer, dimension(:) :: rootmasss_yr_g
-    real, pointer, dimension(:,:) :: litrmass_yr_g
-    real, pointer, dimension(:,:) :: soilcmas_yr_g
-    real, pointer, dimension(:,:) :: litres_yr_g
-    real, pointer, dimension(:,:) :: soilcres_yr_g
-    real, pointer, dimension(:) :: nh4_mass_yr_g
-    real, pointer, dimension(:) :: no3_mass_yr_g
-    real, pointer, dimension(:) :: ngleafmas_yr_g
-    real, pointer, dimension(:) :: ngleafmas_NS_yr_g
-    real, pointer, dimension(:) :: ngleafmass_yr_g
-    real, pointer, dimension(:) :: nbleafmas_yr_g
-    real, pointer, dimension(:) :: nstemmass_yr_g
-    real, pointer, dimension(:) :: nstemmass_NS_yr_g
-    real, pointer, dimension(:) :: nstemmasss_yr_g
-    real, pointer, dimension(:) :: nrootmass_yr_g
-    real, pointer, dimension(:) :: nrootmass_NS_yr_g
-    real, pointer, dimension(:) :: nrootmasss_yr_g
-    real, pointer, dimension(:) :: nlitrmass_yr_g
-    real, pointer, dimension(:) :: soilnmas_yr_g
-    real, pointer, dimension(:) :: npp_yr_g
-    real, pointer, dimension(:) :: gpp_yr_g
-    real, pointer, dimension(:) :: vcmax0_yr_g
-    real, pointer, dimension(:) :: leafns2s_yr_g
-    real, pointer, dimension(:) :: stemns2s_yr_g
-    real, pointer, dimension(:) :: rootns2s_yr_g
-    real, pointer, dimension(:) :: re_alloc_s2l_yr_g
-    real, pointer, dimension(:) :: re_alloc_r2l_yr_g
-    real, pointer, dimension(:) :: re_alloc_sr2l_yr_g
-    real, pointer, dimension(:) :: nep_yr_g
-    real, pointer, dimension(:) :: nbp_yr_g
-    real, pointer, dimension(:) :: hetrores_yr_g
-    real, pointer, dimension(:) :: autores_yr_g
-    real, pointer, dimension(:) :: litrfall_yr_g
-    real, pointer, dimension(:) :: vgbiomas_yr_g
-    real, pointer, dimension(:) :: vgbiomasns_yr_g
-    real, pointer, dimension(:) :: vgbiomass_yr_g
-    real, pointer, dimension(:) :: totcmass_yr_g
-    real, pointer, dimension(:) :: emit_co2_yr_g
-    real, pointer, dimension(:) :: emit_co_yr_g
-    real, pointer, dimension(:) :: emit_ch4_yr_g
-    real, pointer, dimension(:) :: emit_nmhc_yr_g
-    real, pointer, dimension(:) :: emit_h2_yr_g
-    real, pointer, dimension(:) :: emit_nox_yr_g
-    real, pointer, dimension(:) :: emit_n2o_yr_g
-    real, pointer, dimension(:) :: emit_pm25_yr_g
-    real, pointer, dimension(:) :: emit_tpm_yr_g
-    real, pointer, dimension(:) :: emit_tc_yr_g
-    real, pointer, dimension(:) :: emit_oc_yr_g
-    real, pointer, dimension(:) :: emit_bc_yr_g
-    real, pointer, dimension(:) :: smfuncveg_yr_g
-    real, pointer, dimension(:) :: luc_emc_yr_g
-    real, pointer, dimension(:) :: lucltrin_yr_g
-    real, pointer, dimension(:) :: lucsocin_yr_g
-    real, pointer, dimension(:) :: burnfrac_yr_g
-    real, pointer, dimension(:) :: bterm_yr_g
-    real, pointer, dimension(:) :: lterm_yr_g
-    real, pointer, dimension(:) :: mterm_yr_g
-    real, pointer, dimension(:) :: ch4WetSpec_yr_g
-    real, pointer, dimension(:) :: wetfdyn_yr_g
-    real, pointer, dimension(:) :: ch4WetDyn_yr_g
-    real, pointer, dimension(:) :: ch4soills_yr_g
-    real, pointer, dimension(:) :: veghght_yr_g
-    real, pointer, dimension(:) :: peatdep_yr_g
-    real, pointer, dimension(:) :: cProduct_yr_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
-    real, pointer, dimension(:) :: fProductDecomp_yr_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
+    !real, pointer, dimension(:) :: laimaxg_yr_g
+    !real, pointer, dimension(:) :: c2n_l_yr_g
+    !real, pointer, dimension(:) :: c2n_s_yr_g
+    !real, pointer, dimension(:) :: c2n_r_yr_g
+    !real, pointer, dimension(:) :: c2n_wp_yr_g
+    !real, pointer, dimension(:) :: c2n_litr_yr_g
+    !real, pointer, dimension(:) :: c2n_humus_yr_g
+    !real, pointer, dimension(:) :: gleafmas_yr_g
+    !real, pointer, dimension(:) :: gleafmas_NS_yr_g
+    !real, pointer, dimension(:) :: gleafmass_yr_g
+    !real, pointer, dimension(:) :: bleafmas_yr_g
+    !real, pointer, dimension(:) :: stemmass_yr_g
+    !real, pointer, dimension(:) :: stemmass_NS_yr_g
+    !real, pointer, dimension(:) :: stemmasss_yr_g
+    !real, pointer, dimension(:) :: rootmass_yr_g
+    !real, pointer, dimension(:) :: rootmass_NS_yr_g
+    !real, pointer, dimension(:) :: rootmasss_yr_g
+    !real, pointer, dimension(:,:) :: litrmass_yr_g
+    !real, pointer, dimension(:,:) :: soilcmas_yr_g
+    !real, pointer, dimension(:,:) :: litres_yr_g
+    !real, pointer, dimension(:,:) :: soilcres_yr_g
+    !real, pointer, dimension(:) :: nh4_mass_yr_g
+    !real, pointer, dimension(:) :: no3_mass_yr_g
+    !real, pointer, dimension(:) :: ngleafmas_yr_g
+    !real, pointer, dimension(:) :: ngleafmas_NS_yr_g
+    !real, pointer, dimension(:) :: ngleafmass_yr_g
+    !real, pointer, dimension(:) :: nbleafmas_yr_g
+    !real, pointer, dimension(:) :: nstemmass_yr_g
+    !real, pointer, dimension(:) :: nstemmass_NS_yr_g
+    !real, pointer, dimension(:) :: nstemmasss_yr_g
+    !real, pointer, dimension(:) :: nrootmass_yr_g
+    !real, pointer, dimension(:) :: nrootmass_NS_yr_g
+    !real, pointer, dimension(:) :: nrootmasss_yr_g
+    !real, pointer, dimension(:) :: nlitrmass_yr_g
+    !real, pointer, dimension(:) :: soilnmas_yr_g
+    !real, pointer, dimension(:) :: npp_yr_g
+    !real, pointer, dimension(:) :: gpp_yr_g
+    !real, pointer, dimension(:) :: vcmax0_yr_g
+    !real, pointer, dimension(:) :: leafns2s_yr_g
+    !real, pointer, dimension(:) :: stemns2s_yr_g
+    !real, pointer, dimension(:) :: rootns2s_yr_g
+    !real, pointer, dimension(:) :: re_alloc_s2l_yr_g
+    !real, pointer, dimension(:) :: re_alloc_r2l_yr_g
+    !real, pointer, dimension(:) :: re_alloc_sr2l_yr_g
+    !real, pointer, dimension(:) :: nep_yr_g
+    !real, pointer, dimension(:) :: nbp_yr_g
+    !real, pointer, dimension(:) :: hetrores_yr_g
+    !real, pointer, dimension(:) :: autores_yr_g
+    !real, pointer, dimension(:) :: litrfall_yr_g
+    !real, pointer, dimension(:) :: vgbiomas_yr_g
+    !real, pointer, dimension(:) :: vgbiomasns_yr_g
+    !real, pointer, dimension(:) :: vgbiomass_yr_g
+    !real, pointer, dimension(:) :: totcmass_yr_g
+    !real, pointer, dimension(:) :: emit_co2_yr_g
+    !real, pointer, dimension(:) :: emit_co_yr_g
+    !real, pointer, dimension(:) :: emit_ch4_yr_g
+    !real, pointer, dimension(:) :: emit_nmhc_yr_g
+    !real, pointer, dimension(:) :: emit_h2_yr_g
+    !real, pointer, dimension(:) :: emit_nox_yr_g
+    !real, pointer, dimension(:) :: emit_n2o_yr_g
+    !real, pointer, dimension(:) :: emit_pm25_yr_g
+    !real, pointer, dimension(:) :: emit_tpm_yr_g
+    !real, pointer, dimension(:) :: emit_tc_yr_g
+    !real, pointer, dimension(:) :: emit_oc_yr_g
+    !real, pointer, dimension(:) :: emit_bc_yr_g
+    !real, pointer, dimension(:) :: smfuncveg_yr_g
+    !real, pointer, dimension(:) :: luc_emc_yr_g
+    !real, pointer, dimension(:) :: lucltrin_yr_g
+    !real, pointer, dimension(:) :: lucsocin_yr_g
+    !real, pointer, dimension(:) :: burnfrac_yr_g
+    !real, pointer, dimension(:) :: bterm_yr_g
+    !real, pointer, dimension(:) :: lterm_yr_g
+    !real, pointer, dimension(:) :: mterm_yr_g
+    !real, pointer, dimension(:) :: ch4WetSpec_yr_g
+    !real, pointer, dimension(:) :: wetfdyn_yr_g
+    !real, pointer, dimension(:) :: ch4WetDyn_yr_g
+    !real, pointer, dimension(:) :: ch4soills_yr_g
+    !real, pointer, dimension(:) :: veghght_yr_g
+    !real, pointer, dimension(:) :: peatdep_yr_g
+    !real, pointer, dimension(:) :: cProduct_yr_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
+    !real, pointer, dimension(:) :: fProductDecomp_yr_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
-    real, pointer, dimension(:) :: bnf_yr_g
-    real, pointer, dimension(:) :: bnf_anthrop_yr_g
-    real, pointer, dimension(:) :: bnf_natural_yr_g
-    real, pointer, dimension(:) :: nitrif_yr_g
-    real, pointer, dimension(:) :: no_nit_yr_g
-    real, pointer, dimension(:) :: no_denit_yr_g
-    real, pointer, dimension(:) :: no_nitdenit_yr_g
-    real, pointer, dimension(:) :: n2o_nit_yr_g
-    real, pointer, dimension(:) :: n2o_denit_yr_g
-    real, pointer, dimension(:) :: n2o_nitdenit_yr_g
-    real, pointer, dimension(:) :: n2_denit_yr_g
-    real, pointer, dimension(:) :: nvol_yr_g
-    real, pointer, dimension(:) :: nleach_yr_g
-    real, pointer, dimension(:) :: appl_fert_yr_g
-    real, pointer, dimension(:) :: ndep_nh4_yr_g
-    real, pointer, dimension(:) :: ndep_no3_yr_g
-    real, pointer, dimension(:) :: ndemand_wp_yr_g
-    real, pointer, dimension(:) :: ndemand_wp_npp_yr_g
-    real, pointer, dimension(:) :: nuptake_p_nh4_yr_g
-    real, pointer, dimension(:) :: nuptake_p_no3_yr_g
-    real, pointer, dimension(:) :: nuptake_a_actl_nh4_yr_g
-    real, pointer, dimension(:) :: nuptake_a_actl_no3_yr_g
-    real, pointer, dimension(:) :: nalloc_l_yr_g
-    real, pointer, dimension(:) :: nalloc_s_yr_g
-    real, pointer, dimension(:) :: nalloc_r_yr_g
-    real, pointer, dimension(:) :: nresorped_s_yr_g
-    real, pointer, dimension(:) :: nresorped_r_yr_g
-    real, pointer, dimension(:) :: nre_alloc_s2l_yr_g
-    real, pointer, dimension(:) :: nre_alloc_r2l_yr_g
-    real, pointer, dimension(:) :: nleafns2s_yr_g
-    real, pointer, dimension(:) :: nstemns2s_yr_g
-    real, pointer, dimension(:) :: nrootns2s_yr_g
-    real, pointer, dimension(:) :: nlitr_l_yr_g
-    real, pointer, dimension(:) :: nlitr_s_yr_g
-    real, pointer, dimension(:) :: nlitr_r_yr_g
-    real, pointer, dimension(:) :: gl2bl_grass_nflux_yr_g
-    real, pointer, dimension(:) :: nhumtrs_yr_g
-    real, pointer, dimension(:) :: nmineral_litr_yr_g
-    real, pointer, dimension(:) :: nmineral_humus_yr_g
-    real, pointer, dimension(:) :: nimmobil_nh4_yr_g
-    real, pointer, dimension(:) :: nimmobil_no3_yr_g
-    real, pointer, dimension(:) :: nvgbiomas_yr_g
-    real, pointer, dimension(:) :: fNnetland_yr_g
+    !real, pointer, dimension(:) :: bnf_yr_g
+    !real, pointer, dimension(:) :: bnf_anthrop_yr_g
+    !real, pointer, dimension(:) :: bnf_natural_yr_g
+    !real, pointer, dimension(:) :: nitrif_yr_g
+    !real, pointer, dimension(:) :: no_nit_yr_g
+    !real, pointer, dimension(:) :: no_denit_yr_g
+    !real, pointer, dimension(:) :: no_nitdenit_yr_g
+    !real, pointer, dimension(:) :: n2o_nit_yr_g
+    !real, pointer, dimension(:) :: n2o_denit_yr_g
+    !real, pointer, dimension(:) :: n2o_nitdenit_yr_g
+    !real, pointer, dimension(:) :: n2_denit_yr_g
+    !real, pointer, dimension(:) :: nvol_yr_g
+    !real, pointer, dimension(:) :: nleach_yr_g
+    !real, pointer, dimension(:) :: appl_fert_yr_g
+    !real, pointer, dimension(:) :: ndep_nh4_yr_g
+    !real, pointer, dimension(:) :: ndep_no3_yr_g
+    !real, pointer, dimension(:) :: ndemand_wp_yr_g
+    !real, pointer, dimension(:) :: ndemand_wp_npp_yr_g
+    !real, pointer, dimension(:) :: nuptake_p_nh4_yr_g
+    !real, pointer, dimension(:) :: nuptake_p_no3_yr_g
+    !real, pointer, dimension(:) :: nuptake_a_actl_nh4_yr_g
+    !real, pointer, dimension(:) :: nuptake_a_actl_no3_yr_g
+    !real, pointer, dimension(:) :: nalloc_l_yr_g
+    !real, pointer, dimension(:) :: nalloc_s_yr_g
+    !real, pointer, dimension(:) :: nalloc_r_yr_g
+    !real, pointer, dimension(:) :: nresorped_s_yr_g
+    !real, pointer, dimension(:) :: nresorped_r_yr_g
+    !real, pointer, dimension(:) :: nre_alloc_s2l_yr_g
+    !real, pointer, dimension(:) :: nre_alloc_r2l_yr_g
+    !real, pointer, dimension(:) :: nleafns2s_yr_g
+    !real, pointer, dimension(:) :: nstemns2s_yr_g
+    !real, pointer, dimension(:) :: nrootns2s_yr_g
+    !real, pointer, dimension(:) :: nlitr_l_yr_g
+    !real, pointer, dimension(:) :: nlitr_s_yr_g
+    !real, pointer, dimension(:) :: nlitr_r_yr_g
+    !real, pointer, dimension(:) :: gl2bl_grass_nflux_yr_g
+    !real, pointer, dimension(:) :: nhumtrs_yr_g
+    !real, pointer, dimension(:) :: nmineral_litr_yr_g
+    !real, pointer, dimension(:) :: nmineral_humus_yr_g
+    !real, pointer, dimension(:) :: nimmobil_nh4_yr_g
+    !real, pointer, dimension(:) :: nimmobil_no3_yr_g
+    !real, pointer, dimension(:) :: nvgbiomas_yr_g
+    !real, pointer, dimension(:) :: fNnetland_yr_g
 
     ! local
     integer :: i, m, j, nt, k
@@ -6147,546 +6171,548 @@ contains
 
     ! point pointers
 
-    dofire                => c_switch%dofire
-    lnduseon              => c_switch%lnduseon
-    PFTCompetition        => c_switch%PFTCompetition
-    doperpftoutput        => c_switch%doperpftoutput
-    dopertileoutput       => c_switch%dopertileoutput
-    transientOBSWETF      => c_switch%transientOBSWETF
-    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF
-    Ncycle_on             => c_switch%Ncycle_on
+    associate( &
+    dofire                => c_switch%dofire,                      & !< logical: 
+    lnduseon              => c_switch%lnduseon,                    & !< logical: 
+    PFTCompetition        => c_switch%PFTCompetition,              & !< logical: 
+    doperpftoutput        => c_switch%doperpftoutput,              & !< logical: 
+    dopertileoutput       => c_switch%dopertileoutput,             & !< logical: 
+    transientOBSWETF      => c_switch%transientOBSWETF,            & !< logical: 
+    fixedYearOBSWETF      => c_switch%fixedYearOBSWETF,            & !< integer: 
+    Ncycle_on             => c_switch%Ncycle_on,                   & !< logical: 
 
-    FAREROT => class_rot%FAREROT
+    FAREROT => class_rot%FAREROT,                                  & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
 
-    laimaxg_yr          =>ctem_yr%laimaxg_yr
-    c2n_l_yr            =>ctem_yr%c2n_l_yr
-    c2n_s_yr            =>ctem_yr%c2n_s_yr
-    c2n_r_yr            =>ctem_yr%c2n_r_yr
-    c2n_wp_yr           =>ctem_yr%c2n_wp_yr
-    c2n_litr_yr         =>ctem_yr%c2n_litr_yr
-    c2n_humus_yr        =>ctem_yr%c2n_humus_yr
-    gleafmas_yr         =>ctem_yr%gleafmas_yr
-    gleafmas_NS_yr       =>ctem_yr%gleafmas_NS_yr
-    gleafmass_yr        =>ctem_yr%gleafmass_yr
-    bleafmas_yr         =>ctem_yr%bleafmas_yr
-    stemmass_yr         =>ctem_yr%stemmass_yr
-    stemmass_NS_yr       =>ctem_yr%stemmass_NS_yr
-    stemmasss_yr        =>ctem_yr%stemmasss_yr
-    rootmass_yr         =>ctem_yr%rootmass_yr
-    rootmass_NS_yr       =>ctem_yr%rootmass_NS_yr
-    rootmasss_yr        =>ctem_yr%rootmasss_yr
-    npp_yr              =>ctem_yr%npp_yr
-    gpp_yr              =>ctem_yr%gpp_yr
-    vcmax0_yr           =>ctem_yr%vcmax0_yr
-    leafns2s_yr         =>ctem_yr%leafns2s_yr
-    stemns2s_yr         =>ctem_yr%stemns2s_yr
-    rootns2s_yr         =>ctem_yr%rootns2s_yr
-    re_alloc_s2l_yr     =>ctem_yr%re_alloc_s2l_yr
-    re_alloc_r2l_yr     =>ctem_yr%re_alloc_r2l_yr
-    re_alloc_sr2l_yr    =>ctem_yr%re_alloc_sr2l_yr
-    vgbiomas_yr         =>ctem_yr%vgbiomas_yr
-    vgbiomasns_yr       =>ctem_yr%vgbiomasns_yr
-    vgbiomass_yr        =>ctem_yr%vgbiomass_yr
-    autores_yr          =>ctem_yr%autores_yr
-    totcmass_yr         =>ctem_yr%totcmass_yr
-    litrmass_yr         =>ctem_yr%litrmass_yr
-    soilcmas_yr         =>ctem_yr%soilcmas_yr
-    nh4_mass_yr         =>ctem_yr%nh4_mass_yr
-    no3_mass_yr         =>ctem_yr%no3_mass_yr
-    ngleafmas_yr        =>ctem_yr%ngleafmas_yr
-    ngleafmas_NS_yr      =>ctem_yr%ngleafmas_NS_yr
-    ngleafmass_yr       =>ctem_yr%ngleafmass_yr
-    nbleafmas_yr        =>ctem_yr%nbleafmas_yr
-    nstemmass_yr        =>ctem_yr%nstemmass_yr
-    nstemmass_NS_yr      =>ctem_yr%nstemmass_NS_yr
-    nstemmasss_yr       =>ctem_yr%nstemmasss_yr
-    nrootmass_yr        =>ctem_yr%nrootmass_yr
-    nrootmass_NS_yr      =>ctem_yr%nrootmass_NS_yr
-    nrootmasss_yr       =>ctem_yr%nrootmasss_yr
-    nlitrmass_yr        =>ctem_yr%nlitrmass_yr
-    soilnmas_yr         =>ctem_yr%soilnmas_yr
-    nvgbiomas_yr        =>ctem_yr%nvgbiomas_yr
-    nep_yr              =>ctem_yr%nep_yr
-    litres_yr           =>ctem_yr%litres_yr
-    soilcres_yr         =>ctem_yr%soilcres_yr
-    litrfall_yr         =>ctem_yr%litrfall_yr
-    hetrores_yr         =>ctem_yr%hetrores_yr
-    nbp_yr              =>ctem_yr%nbp_yr
-    emit_co2_yr         =>ctem_yr%emit_co2_yr
-    emit_co_yr          =>ctem_yr%emit_co_yr
-    emit_ch4_yr         =>ctem_yr%emit_ch4_yr
-    emit_nmhc_yr        =>ctem_yr%emit_nmhc_yr
-    emit_h2_yr          =>ctem_yr%emit_h2_yr
-    emit_nox_yr         =>ctem_yr%emit_nox_yr
-    emit_n2o_yr         =>ctem_yr%emit_n2o_yr
-    emit_pm25_yr        =>ctem_yr%emit_pm25_yr
-    emit_tpm_yr         =>ctem_yr%emit_tpm_yr
-    emit_tc_yr          =>ctem_yr%emit_tc_yr
-    emit_oc_yr          =>ctem_yr%emit_oc_yr
-    emit_bc_yr          =>ctem_yr%emit_bc_yr
-    bterm_yr            =>ctem_yr%bterm_yr
-    mterm_yr            =>ctem_yr%mterm_yr
-    burnfrac_yr         =>ctem_yr%burnfrac_yr
-    smfuncveg_yr        =>ctem_yr%smfuncveg_yr
-    veghght_yr          =>ctem_yr%veghght_yr
-    bnf_yr              =>ctem_yr%bnf_yr
-    bnf_anthrop_yr      =>ctem_yr%bnf_anthrop_yr
-    bnf_natural_yr      =>ctem_yr%bnf_natural_yr
-    nitrif_yr           =>ctem_yr%nitrif_yr
-    no_nit_yr           =>ctem_yr%no_nit_yr
-    no_denit_yr         =>ctem_yr%no_denit_yr
-    no_nitdenit_yr      =>ctem_yr%no_nitdenit_yr
-    n2o_nit_yr          =>ctem_yr%n2o_nit_yr
-    n2o_denit_yr        =>ctem_yr%n2o_denit_yr
-    n2o_nitdenit_yr     =>ctem_yr%n2o_nitdenit_yr
-    n2_denit_yr         =>ctem_yr%n2_denit_yr
-    nvol_yr             =>ctem_yr%nvol_yr
-    nleach_yr           =>ctem_yr%nleach_yr
-    appl_fert_yr        =>ctem_yr%appl_fert_yr
-    ndep_nh4_yr         =>ctem_yr%ndep_nh4_yr
-    ndep_no3_yr         =>ctem_yr%ndep_no3_yr
-    ndemand_wp_yr       =>ctem_yr%ndemand_wp_yr
-    ndemand_wp_npp_yr   =>ctem_yr%ndemand_wp_npp_yr
-    nuptake_p_nh4_yr    =>ctem_yr%nuptake_p_nh4_yr
-    nuptake_p_no3_yr    =>ctem_yr%nuptake_p_no3_yr
-    nuptake_a_actl_nh4_yr=>ctem_yr%nuptake_a_actl_nh4_yr
-    nuptake_a_actl_no3_yr=>ctem_yr%nuptake_a_actl_no3_yr
-    nalloc_l_yr         =>ctem_yr%nalloc_l_yr
-    nalloc_s_yr         =>ctem_yr%nalloc_s_yr
-    nalloc_r_yr         =>ctem_yr%nalloc_r_yr
-    nresorped_s_yr      =>ctem_yr%nresorped_s_yr
-    nresorped_r_yr      =>ctem_yr%nresorped_r_yr
-    nre_alloc_s2l_yr    =>ctem_yr%nre_alloc_s2l_yr
-    nre_alloc_r2l_yr    =>ctem_yr%nre_alloc_r2l_yr
-    nleafns2s_yr        =>ctem_yr%nleafns2s_yr
-    nstemns2s_yr        =>ctem_yr%nstemns2s_yr
-    nrootns2s_yr        =>ctem_yr%nrootns2s_yr
-    nlitr_l_yr          =>ctem_yr%nlitr_l_yr
-    nlitr_s_yr          =>ctem_yr%nlitr_s_yr
-    nlitr_r_yr          =>ctem_yr%nlitr_r_yr
-    gl2bl_grass_nflux_yr=>ctem_yr%gl2bl_grass_nflux_yr
-    nhumtrs_yr          =>ctem_yr%nhumtrs_yr
-    nmineral_litr_yr    =>ctem_yr%nmineral_litr_yr
-    nmineral_humus_yr   =>ctem_yr%nmineral_humus_yr
-    nimmobil_nh4_yr     =>ctem_yr%nimmobil_nh4_yr
-    nimmobil_no3_yr     =>ctem_yr%nimmobil_no3_yr
-    fNnetland_yr        =>ctem_yr%fNnetland_yr
+    laimaxg_yr          =>ctem_yr%laimaxg_yr,                      & !< real, dimension(:,:,:) : 
+    c2n_l_yr            =>ctem_yr%c2n_l_yr,                        & !< real, dimension(:,:,:) : 
+    c2n_s_yr            =>ctem_yr%c2n_s_yr,                        & !< real, dimension(:,:,:) : 
+    c2n_r_yr            =>ctem_yr%c2n_r_yr,                        & !< real, dimension(:,:,:) : 
+    c2n_wp_yr           =>ctem_yr%c2n_wp_yr,                       & !< real, dimension(:,:,:) : 
+    c2n_litr_yr         =>ctem_yr%c2n_litr_yr,                     & !< real, dimension(:,:,:) : 
+    c2n_humus_yr        =>ctem_yr%c2n_humus_yr,                    & !< real, dimension(:,:,:) : 
+    gleafmas_yr         =>ctem_yr%gleafmas_yr,                     & !< real, dimension(:,:,:) : 
+    gleafmas_NS_yr       =>ctem_yr%gleafmas_NS_yr,                 & !< real, dimension(:,:,:) : 
+    gleafmass_yr        =>ctem_yr%gleafmass_yr,                    & !< real, dimension(:,:,:) : 
+    bleafmas_yr         =>ctem_yr%bleafmas_yr,                     & !< real, dimension(:,:,:) : 
+    stemmass_yr         =>ctem_yr%stemmass_yr,                     & !< real, dimension(:,:,:) : 
+    stemmass_NS_yr       =>ctem_yr%stemmass_NS_yr,                 & !< real, dimension(:,:,:) : 
+    stemmasss_yr        =>ctem_yr%stemmasss_yr,                    & !< real, dimension(:,:,:) : 
+    rootmass_yr         =>ctem_yr%rootmass_yr,                     & !< real, dimension(:,:,:) : 
+    rootmass_NS_yr       =>ctem_yr%rootmass_NS_yr,                 & !< real, dimension(:,:,:) : 
+    rootmasss_yr        =>ctem_yr%rootmasss_yr,                    & !< real, dimension(:,:,:) : 
+    npp_yr              =>ctem_yr%npp_yr,                          & !< real, dimension(:,:,:) : 
+    gpp_yr              =>ctem_yr%gpp_yr,                          & !< real, dimension(:,:,:) : 
+    vcmax0_yr           =>ctem_yr%vcmax0_yr,                       & !< real, dimension(:,:,:) : 
+    leafns2s_yr         =>ctem_yr%leafns2s_yr,                     & !< real, dimension(:,:,:) : 
+    stemns2s_yr         =>ctem_yr%stemns2s_yr,                     & !< real, dimension(:,:,:) : 
+    rootns2s_yr         =>ctem_yr%rootns2s_yr,                     & !< real, dimension(:,:,:) : 
+    re_alloc_s2l_yr     =>ctem_yr%re_alloc_s2l_yr,                 & !< real, dimension(:,:,:) : 
+    re_alloc_r2l_yr     =>ctem_yr%re_alloc_r2l_yr,                 & !< real, dimension(:,:,:) : 
+    re_alloc_sr2l_yr    =>ctem_yr%re_alloc_sr2l_yr,                & !< real, dimension(:,:,:) : 
+    vgbiomas_yr         =>ctem_yr%vgbiomas_yr,                     & !< real, dimension(:,:,:) : 
+    vgbiomasns_yr       =>ctem_yr%vgbiomasns_yr,                   & !< real, dimension(:,:,:) : 
+    vgbiomass_yr        =>ctem_yr%vgbiomass_yr,                    & !< real, dimension(:,:,:) : 
+    autores_yr          =>ctem_yr%autores_yr,                      & !< real, dimension(:,:,:) : 
+    totcmass_yr         =>ctem_yr%totcmass_yr,                     & !< real, dimension(:,:,:) : 
+    litrmass_yr         =>ctem_yr%litrmass_yr,                     & !< real, dimension(:,:,:,:) : 
+    soilcmas_yr         =>ctem_yr%soilcmas_yr,                     & !< real, dimension(:,:,:,:) : 
+    nh4_mass_yr         =>ctem_yr%nh4_mass_yr,                     & !< real, dimension(:,:,:) : 
+    no3_mass_yr         =>ctem_yr%no3_mass_yr,                     & !< real, dimension(:,:,:) : 
+    ngleafmas_yr        =>ctem_yr%ngleafmas_yr,                    & !< real, dimension(:,:,:) : 
+    ngleafmas_NS_yr      =>ctem_yr%ngleafmas_NS_yr,                & !< real, dimension(:,:,:) : 
+    ngleafmass_yr       =>ctem_yr%ngleafmass_yr,                   & !< real, dimension(:,:,:) : 
+    nbleafmas_yr        =>ctem_yr%nbleafmas_yr,                    & !< real, dimension(:,:,:) : 
+    nstemmass_yr        =>ctem_yr%nstemmass_yr,                    & !< real, dimension(:,:,:) : 
+    nstemmass_NS_yr      =>ctem_yr%nstemmass_NS_yr,                & !< real, dimension(:,:,:) : 
+    nstemmasss_yr       =>ctem_yr%nstemmasss_yr,                   & !< real, dimension(:,:,:) : 
+    nrootmass_yr        =>ctem_yr%nrootmass_yr,                    & !< real, dimension(:,:,:) : 
+    nrootmass_NS_yr      =>ctem_yr%nrootmass_NS_yr,                & !< real, dimension(:,:,:) : 
+    nrootmasss_yr       =>ctem_yr%nrootmasss_yr,                   & !< real, dimension(:,:,:) : 
+    nlitrmass_yr        =>ctem_yr%nlitrmass_yr,                    & !< real, dimension(:,:,:) : 
+    soilnmas_yr         =>ctem_yr%soilnmas_yr,                     & !< real, dimension(:,:,:) : 
+    nvgbiomas_yr        =>ctem_yr%nvgbiomas_yr,                    & !< real, dimension(:,:,:) : 
+    nep_yr              =>ctem_yr%nep_yr,                          & !< real, dimension(:,:,:) : 
+    litres_yr           =>ctem_yr%litres_yr,                       & !< real, dimension(:,:,:,:) : 
+    soilcres_yr         =>ctem_yr%soilcres_yr,                     & !< real, dimension(:,:,:,:) : 
+    litrfall_yr         =>ctem_yr%litrfall_yr,                     & !< real, dimension(:,:,:) : 
+    hetrores_yr         =>ctem_yr%hetrores_yr,                     & !< real, dimension(:,:,:) : 
+    nbp_yr              =>ctem_yr%nbp_yr,                          & !< real, dimension(:,:,:) : 
+    emit_co2_yr         =>ctem_yr%emit_co2_yr,                     & !< real, dimension(:,:,:) : 
+    emit_co_yr          =>ctem_yr%emit_co_yr,                      & !< real, dimension(:,:,:) : 
+    emit_ch4_yr         =>ctem_yr%emit_ch4_yr,                     & !< real, dimension(:,:,:) : 
+    emit_nmhc_yr        =>ctem_yr%emit_nmhc_yr,                    & !< real, dimension(:,:,:) : 
+    emit_h2_yr          =>ctem_yr%emit_h2_yr,                      & !< real, dimension(:,:,:) : 
+    emit_nox_yr         =>ctem_yr%emit_nox_yr,                     & !< real, dimension(:,:,:) : 
+    emit_n2o_yr         =>ctem_yr%emit_n2o_yr,                     & !< real, dimension(:,:,:) : 
+    emit_pm25_yr        =>ctem_yr%emit_pm25_yr,                    & !< real, dimension(:,:,:) : 
+    emit_tpm_yr         =>ctem_yr%emit_tpm_yr,                     & !< real, dimension(:,:,:) : 
+    emit_tc_yr          =>ctem_yr%emit_tc_yr,                      & !< real, dimension(:,:,:) : 
+    emit_oc_yr          =>ctem_yr%emit_oc_yr,                      & !< real, dimension(:,:,:) : 
+    emit_bc_yr          =>ctem_yr%emit_bc_yr,                      & !< real, dimension(:,:,:) : 
+    bterm_yr            =>ctem_yr%bterm_yr,                        & !< real, dimension(:,:,:) : 
+    mterm_yr            =>ctem_yr%mterm_yr,                        & !< real, dimension(:,:,:) : 
+    burnfrac_yr         =>ctem_yr%burnfrac_yr,                     & !< real, dimension(:,:,:) : 
+    smfuncveg_yr        =>ctem_yr%smfuncveg_yr,                    & !< real, dimension(:,:,:) : 
+    veghght_yr          =>ctem_yr%veghght_yr,                      & !< real, dimension(:,:,:) : 
+    bnf_yr              =>ctem_yr%bnf_yr,                          & !< real, dimension(:,:,:) : 
+    bnf_anthrop_yr      =>ctem_yr%bnf_anthrop_yr,                  & !< real, dimension(:,:,:) : 
+    bnf_natural_yr      =>ctem_yr%bnf_natural_yr,                  & !< real, dimension(:,:,:) : 
+    nitrif_yr           =>ctem_yr%nitrif_yr,                       & !< real, dimension(:,:,:) : 
+    no_nit_yr           =>ctem_yr%no_nit_yr,                       & !< real, dimension(:,:,:) : 
+    no_denit_yr         =>ctem_yr%no_denit_yr,                     & !< real, dimension(:,:,:) : 
+    no_nitdenit_yr      =>ctem_yr%no_nitdenit_yr,                  & !< real, dimension(:,:,:) : 
+    n2o_nit_yr          =>ctem_yr%n2o_nit_yr,                      & !< real, dimension(:,:,:) : 
+    n2o_denit_yr        =>ctem_yr%n2o_denit_yr,                    & !< real, dimension(:,:,:) : 
+    n2o_nitdenit_yr     =>ctem_yr%n2o_nitdenit_yr,                 & !< real, dimension(:,:,:) : 
+    n2_denit_yr         =>ctem_yr%n2_denit_yr,                     & !< real, dimension(:,:,:) : 
+    nvol_yr             =>ctem_yr%nvol_yr,                         & !< real, dimension(:,:,:) : 
+    nleach_yr           =>ctem_yr%nleach_yr,                       & !< real, dimension(:,:,:) : 
+    appl_fert_yr        =>ctem_yr%appl_fert_yr,                    & !< real, dimension(:,:,:) : 
+    ndep_nh4_yr         =>ctem_yr%ndep_nh4_yr,                     & !< real, dimension(:,:,:) : 
+    ndep_no3_yr         =>ctem_yr%ndep_no3_yr,                     & !< real, dimension(:,:,:) : 
+    ndemand_wp_yr       =>ctem_yr%ndemand_wp_yr,                   & !< real, dimension(:,:,:) : 
+    ndemand_wp_npp_yr   =>ctem_yr%ndemand_wp_npp_yr,               & !< real, dimension(:,:,:) : 
+    nuptake_p_nh4_yr    =>ctem_yr%nuptake_p_nh4_yr,                & !< real, dimension(:,:,:) : 
+    nuptake_p_no3_yr    =>ctem_yr%nuptake_p_no3_yr,                & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_nh4_yr=>ctem_yr%nuptake_a_actl_nh4_yr,          & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_no3_yr=>ctem_yr%nuptake_a_actl_no3_yr,          & !< real, dimension(:,:,:) : 
+    nalloc_l_yr         =>ctem_yr%nalloc_l_yr,                     & !< real, dimension(:,:,:) : 
+    nalloc_s_yr         =>ctem_yr%nalloc_s_yr,                     & !< real, dimension(:,:,:) : 
+    nalloc_r_yr         =>ctem_yr%nalloc_r_yr,                     & !< real, dimension(:,:,:) : 
+    nresorped_s_yr      =>ctem_yr%nresorped_s_yr,                  & !< real, dimension(:,:,:) : 
+    nresorped_r_yr      =>ctem_yr%nresorped_r_yr,                  & !< real, dimension(:,:,:) : 
+    nre_alloc_s2l_yr    =>ctem_yr%nre_alloc_s2l_yr,                & !< real, dimension(:,:,:) : 
+    nre_alloc_r2l_yr    =>ctem_yr%nre_alloc_r2l_yr,                & !< real, dimension(:,:,:) : 
+    nleafns2s_yr        =>ctem_yr%nleafns2s_yr,                    & !< real, dimension(:,:,:) : 
+    nstemns2s_yr        =>ctem_yr%nstemns2s_yr,                    & !< real, dimension(:,:,:) : 
+    nrootns2s_yr        =>ctem_yr%nrootns2s_yr,                    & !< real, dimension(:,:,:) : 
+    nlitr_l_yr          =>ctem_yr%nlitr_l_yr,                      & !< real, dimension(:,:,:) : 
+    nlitr_s_yr          =>ctem_yr%nlitr_s_yr,                      & !< real, dimension(:,:,:) : 
+    nlitr_r_yr          =>ctem_yr%nlitr_r_yr,                      & !< real, dimension(:,:,:) : 
+    gl2bl_grass_nflux_yr=>ctem_yr%gl2bl_grass_nflux_yr,            & !< real, dimension(:,:,:) : 
+    nhumtrs_yr          =>ctem_yr%nhumtrs_yr,                      & !< real, dimension(:,:,:) : 
+    nmineral_litr_yr    =>ctem_yr%nmineral_litr_yr,                & !< real, dimension(:,:,:) : 
+    nmineral_humus_yr   =>ctem_yr%nmineral_humus_yr,               & !< real, dimension(:,:,:) : 
+    nimmobil_nh4_yr     =>ctem_yr%nimmobil_nh4_yr,                 & !< real, dimension(:,:,:) : 
+    nimmobil_no3_yr     =>ctem_yr%nimmobil_no3_yr,                 & !< real, dimension(:,:,:) : 
+    fNnetland_yr        =>ctem_yr%fNnetland_yr,                    & !< real, dimension(:,:,:) : 
 
-    laimaxg_yr_t          =>ctem_tile_yr%laimaxg_yr_t
-    c2n_l_yr_t            =>ctem_tile_yr%c2n_l_yr_t
-    c2n_s_yr_t            =>ctem_tile_yr%c2n_s_yr_t
-    c2n_r_yr_t            =>ctem_tile_yr%c2n_r_yr_t
-    c2n_wp_yr_t           =>ctem_tile_yr%c2n_wp_yr_t
-    c2n_litr_yr_t         =>ctem_tile_yr%c2n_litr_yr_t
-    c2n_humus_yr_t        =>ctem_tile_yr%c2n_humus_yr_t
-    gleafmas_yr_t         =>ctem_tile_yr%gleafmas_yr_t
-    gleafmas_NS_yr_t       =>ctem_tile_yr%gleafmas_NS_yr_t
-    gleafmass_yr_t        =>ctem_tile_yr%gleafmass_yr_t
-    bleafmas_yr_t         =>ctem_tile_yr%bleafmas_yr_t
-    stemmass_yr_t         =>ctem_tile_yr%stemmass_yr_t
-    stemmass_NS_yr_t       =>ctem_tile_yr%stemmass_NS_yr_t
-    stemmasss_yr_t        =>ctem_tile_yr%stemmasss_yr_t
-    rootmass_yr_t         =>ctem_tile_yr%rootmass_yr_t
-    rootmass_NS_yr_t       =>ctem_tile_yr%rootmass_NS_yr_t
-    rootmasss_yr_t        =>ctem_tile_yr%rootmasss_yr_t
-    npp_yr_t              =>ctem_tile_yr%npp_yr_t
-    gpp_yr_t              =>ctem_tile_yr%gpp_yr_t
-    vcmax0_yr_t           =>ctem_tile_yr%vcmax0_yr_t
-    leafns2s_yr_t         =>ctem_tile_yr%leafns2s_yr_t
-    stemns2s_yr_t         =>ctem_tile_yr%stemns2s_yr_t
-    rootns2s_yr_t         =>ctem_tile_yr%rootns2s_yr_t
-    re_alloc_s2l_yr_t     =>ctem_tile_yr%re_alloc_s2l_yr_t
-    re_alloc_r2l_yr_t     =>ctem_tile_yr%re_alloc_r2l_yr_t
-    re_alloc_sr2l_yr_t    =>ctem_tile_yr%re_alloc_sr2l_yr_t
-    vgbiomas_yr_t         =>ctem_tile_yr%vgbiomas_yr_t
-    vgbiomasns_yr_t       =>ctem_tile_yr%vgbiomasns_yr_t
-    vgbiomass_yr_t        =>ctem_tile_yr%vgbiomass_yr_t
-    autores_yr_t          =>ctem_tile_yr%autores_yr_t
-    totcmass_yr_t         =>ctem_tile_yr%totcmass_yr_t
-    litrmass_yr_t         =>ctem_tile_yr%litrmass_yr_t
-    soilcmas_yr_t         =>ctem_tile_yr%soilcmas_yr_t
-    nh4_mass_yr_t         =>ctem_tile_yr%nh4_mass_yr_t
-    no3_mass_yr_t         =>ctem_tile_yr%no3_mass_yr_t
-    ngleafmas_yr_t        =>ctem_tile_yr%ngleafmas_yr_t
-    ngleafmas_NS_yr_t      =>ctem_tile_yr%ngleafmas_NS_yr_t
-    ngleafmass_yr_t       =>ctem_tile_yr%ngleafmass_yr_t
-    nbleafmas_yr_t        =>ctem_tile_yr%nbleafmas_yr_t
-    nstemmass_yr_t        =>ctem_tile_yr%nstemmass_yr_t
-    nstemmass_NS_yr_t      =>ctem_tile_yr%nstemmass_NS_yr_t
-    nstemmasss_yr_t       =>ctem_tile_yr%nstemmasss_yr_t
-    nrootmass_yr_t        =>ctem_tile_yr%nrootmass_yr_t
-    nrootmass_NS_yr_t      =>ctem_tile_yr%nrootmass_NS_yr_t
-    nrootmasss_yr_t       =>ctem_tile_yr%nrootmasss_yr_t
-    nlitrmass_yr_t        =>ctem_tile_yr%nlitrmass_yr_t
-    soilnmas_yr_t         =>ctem_tile_yr%soilnmas_yr_t
-    nvgbiomas_yr_t        =>ctem_tile_yr%nvgbiomas_yr_t
-    nep_yr_t              =>ctem_tile_yr%nep_yr_t
-    litres_yr_t           =>ctem_tile_yr%litres_yr_t
-    soilcres_yr_t         =>ctem_tile_yr%soilcres_yr_t
-    litrfall_yr_t         =>ctem_tile_yr%litrfall_yr_t
-    hetrores_yr_t         =>ctem_tile_yr%hetrores_yr_t
-    nbp_yr_t              =>ctem_tile_yr%nbp_yr_t
-    emit_co2_yr_t         =>ctem_tile_yr%emit_co2_yr_t
-    emit_co_yr_t          =>ctem_tile_yr%emit_co_yr_t
-    emit_ch4_yr_t         =>ctem_tile_yr%emit_ch4_yr_t
-    emit_nmhc_yr_t        =>ctem_tile_yr%emit_nmhc_yr_t
-    emit_h2_yr_t          =>ctem_tile_yr%emit_h2_yr_t
-    emit_nox_yr_t         =>ctem_tile_yr%emit_nox_yr_t
-    emit_n2o_yr_t         =>ctem_tile_yr%emit_n2o_yr_t
-    emit_pm25_yr_t        =>ctem_tile_yr%emit_pm25_yr_t
-    emit_tpm_yr_t         =>ctem_tile_yr%emit_tpm_yr_t
-    emit_tc_yr_t          =>ctem_tile_yr%emit_tc_yr_t
-    emit_oc_yr_t          =>ctem_tile_yr%emit_oc_yr_t
-    emit_bc_yr_t          =>ctem_tile_yr%emit_bc_yr_t
-    burnfrac_yr_t         =>ctem_tile_yr%burnfrac_yr_t
-    smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t
-    bterm_yr_t            =>ctem_tile_yr%bterm_yr_t
-    luc_emc_yr_t          =>ctem_tile_yr%luc_emc_yr_t
-    lterm_yr_t            =>ctem_tile_yr%lterm_yr_t
-    lucsocin_yr_t         =>ctem_tile_yr%lucsocin_yr_t
-    mterm_yr_t            =>ctem_tile_yr%mterm_yr_t
-    lucltrin_yr_t         =>ctem_tile_yr%lucltrin_yr_t
-    ch4WetSpec_yr_t       =>ctem_tile_yr%ch4WetSpec_yr_t
-    wetfdyn_yr_t          =>ctem_tile_yr%wetfdyn_yr_t
-    ch4WetDyn_yr_t        =>ctem_tile_yr%ch4WetDyn_yr_t
-    ch4soills_yr_t        =>ctem_tile_yr%ch4soills_yr_t
-    veghght_yr_t          =>ctem_tile_yr%veghght_yr_t
-    peatdep_yr_t          =>ctem_tile_yr%peatdep_yr_t
-    fProductDecomp_yr_t   =>ctem_tile_yr%fProductDecomp_yr_t
+    laimaxg_yr_t          =>ctem_tile_yr%laimaxg_yr_t,             & !< real, dimension(:,:) : 
+    c2n_l_yr_t            =>ctem_tile_yr%c2n_l_yr_t,               & !< real, dimension(:,:) : 
+    c2n_s_yr_t            =>ctem_tile_yr%c2n_s_yr_t,               & !< real, dimension(:,:) : 
+    c2n_r_yr_t            =>ctem_tile_yr%c2n_r_yr_t,               & !< real, dimension(:,:) : 
+    c2n_wp_yr_t           =>ctem_tile_yr%c2n_wp_yr_t,              & !< real, dimension(:,:) : 
+    c2n_litr_yr_t         =>ctem_tile_yr%c2n_litr_yr_t,            & !< real, dimension(:,:) : 
+    c2n_humus_yr_t        =>ctem_tile_yr%c2n_humus_yr_t,           & !< real, dimension(:,:) : 
+    gleafmas_yr_t         =>ctem_tile_yr%gleafmas_yr_t,            & !< real, dimension(:,:) : 
+    gleafmas_NS_yr_t       =>ctem_tile_yr%gleafmas_NS_yr_t,        & !< real, dimension(:,:) : 
+    gleafmass_yr_t        =>ctem_tile_yr%gleafmass_yr_t,           & !< real, dimension(:,:) : 
+    bleafmas_yr_t         =>ctem_tile_yr%bleafmas_yr_t,            & !< real, dimension(:,:) : 
+    stemmass_yr_t         =>ctem_tile_yr%stemmass_yr_t,            & !< real, dimension(:,:) : 
+    stemmass_NS_yr_t       =>ctem_tile_yr%stemmass_NS_yr_t,        & !< real, dimension(:,:) : 
+    stemmasss_yr_t        =>ctem_tile_yr%stemmasss_yr_t,           & !< real, dimension(:,:) : 
+    rootmass_yr_t         =>ctem_tile_yr%rootmass_yr_t,            & !< real, dimension(:,:) : 
+    rootmass_NS_yr_t       =>ctem_tile_yr%rootmass_NS_yr_t,        & !< real, dimension(:,:) : 
+    rootmasss_yr_t        =>ctem_tile_yr%rootmasss_yr_t,           & !< real, dimension(:,:) : 
+    npp_yr_t              =>ctem_tile_yr%npp_yr_t,                 & !< real, dimension(:,:) : 
+    gpp_yr_t              =>ctem_tile_yr%gpp_yr_t,                 & !< real, dimension(:,:) : 
+    vcmax0_yr_t           =>ctem_tile_yr%vcmax0_yr_t,              & !< real, dimension(:,:) : 
+    leafns2s_yr_t         =>ctem_tile_yr%leafns2s_yr_t,            & !< real, dimension(:,:) : 
+    stemns2s_yr_t         =>ctem_tile_yr%stemns2s_yr_t,            & !< real, dimension(:,:) : 
+    rootns2s_yr_t         =>ctem_tile_yr%rootns2s_yr_t,            & !< real, dimension(:,:) : 
+    re_alloc_s2l_yr_t     =>ctem_tile_yr%re_alloc_s2l_yr_t,        & !< real, dimension(:,:) : 
+    re_alloc_r2l_yr_t     =>ctem_tile_yr%re_alloc_r2l_yr_t,        & !< real, dimension(:,:) : 
+    re_alloc_sr2l_yr_t    =>ctem_tile_yr%re_alloc_sr2l_yr_t,       & !< real, dimension(:,:) : 
+    vgbiomas_yr_t         =>ctem_tile_yr%vgbiomas_yr_t,            & !< real, dimension(:,:) : 
+    vgbiomasns_yr_t       =>ctem_tile_yr%vgbiomasns_yr_t,          & !< real, dimension(:,:) : 
+    vgbiomass_yr_t        =>ctem_tile_yr%vgbiomass_yr_t,           & !< real, dimension(:,:) : 
+    autores_yr_t          =>ctem_tile_yr%autores_yr_t,             & !< real, dimension(:,:) : 
+    totcmass_yr_t         =>ctem_tile_yr%totcmass_yr_t,            & !< real, dimension(:,:) : 
+    litrmass_yr_t         =>ctem_tile_yr%litrmass_yr_t,            & !< real, dimension(:,:,:) : 
+    soilcmas_yr_t         =>ctem_tile_yr%soilcmas_yr_t,            & !< real, dimension(:,:,:) : 
+    nh4_mass_yr_t         =>ctem_tile_yr%nh4_mass_yr_t,            & !< real, dimension(:,:) : 
+    no3_mass_yr_t         =>ctem_tile_yr%no3_mass_yr_t,            & !< real, dimension(:,:) : 
+    ngleafmas_yr_t        =>ctem_tile_yr%ngleafmas_yr_t,           & !< real, dimension(:,:) : 
+    ngleafmas_NS_yr_t      =>ctem_tile_yr%ngleafmas_NS_yr_t,       & !< real, dimension(:,:) : 
+    ngleafmass_yr_t       =>ctem_tile_yr%ngleafmass_yr_t,          & !< real, dimension(:,:) : 
+    nbleafmas_yr_t        =>ctem_tile_yr%nbleafmas_yr_t,           & !< real, dimension(:,:) : 
+    nstemmass_yr_t        =>ctem_tile_yr%nstemmass_yr_t,           & !< real, dimension(:,:) : 
+    nstemmass_NS_yr_t      =>ctem_tile_yr%nstemmass_NS_yr_t,       & !< real, dimension(:,:) : 
+    nstemmasss_yr_t       =>ctem_tile_yr%nstemmasss_yr_t,          & !< real, dimension(:,:) : 
+    nrootmass_yr_t        =>ctem_tile_yr%nrootmass_yr_t,           & !< real, dimension(:,:) : 
+    nrootmass_NS_yr_t      =>ctem_tile_yr%nrootmass_NS_yr_t,       & !< real, dimension(:,:) : 
+    nrootmasss_yr_t       =>ctem_tile_yr%nrootmasss_yr_t,          & !< real, dimension(:,:) : 
+    nlitrmass_yr_t        =>ctem_tile_yr%nlitrmass_yr_t,           & !< real, dimension(:,:) : 
+    soilnmas_yr_t         =>ctem_tile_yr%soilnmas_yr_t,            & !< real, dimension(:,:) : 
+    nvgbiomas_yr_t        =>ctem_tile_yr%nvgbiomas_yr_t,           & !< real, dimension(:,:) : 
+    nep_yr_t              =>ctem_tile_yr%nep_yr_t,                 & !< real, dimension(:,:) : 
+    litres_yr_t           =>ctem_tile_yr%litres_yr_t,              & !< real, dimension(:,:,:) : 
+    soilcres_yr_t         =>ctem_tile_yr%soilcres_yr_t,            & !< real, dimension(:,:,:) : 
+    litrfall_yr_t         =>ctem_tile_yr%litrfall_yr_t,            & !< real, dimension(:,:) : 
+    hetrores_yr_t         =>ctem_tile_yr%hetrores_yr_t,            & !< real, dimension(:,:) : 
+    nbp_yr_t              =>ctem_tile_yr%nbp_yr_t,                 & !< real, dimension(:,:) : 
+    emit_co2_yr_t         =>ctem_tile_yr%emit_co2_yr_t,            & !< real, dimension(:,:) : 
+    emit_co_yr_t          =>ctem_tile_yr%emit_co_yr_t,             & !< real, dimension(:,:) : 
+    emit_ch4_yr_t         =>ctem_tile_yr%emit_ch4_yr_t,            & !< real, dimension(:,:) : 
+    emit_nmhc_yr_t        =>ctem_tile_yr%emit_nmhc_yr_t,           & !< real, dimension(:,:) : 
+    emit_h2_yr_t          =>ctem_tile_yr%emit_h2_yr_t,             & !< real, dimension(:,:) : 
+    emit_nox_yr_t         =>ctem_tile_yr%emit_nox_yr_t,            & !< real, dimension(:,:) : 
+    emit_n2o_yr_t         =>ctem_tile_yr%emit_n2o_yr_t,            & !< real, dimension(:,:) : 
+    emit_pm25_yr_t        =>ctem_tile_yr%emit_pm25_yr_t,           & !< real, dimension(:,:) : 
+    emit_tpm_yr_t         =>ctem_tile_yr%emit_tpm_yr_t,            & !< real, dimension(:,:) : 
+    emit_tc_yr_t          =>ctem_tile_yr%emit_tc_yr_t,             & !< real, dimension(:,:) : 
+    emit_oc_yr_t          =>ctem_tile_yr%emit_oc_yr_t,             & !< real, dimension(:,:) : 
+    emit_bc_yr_t          =>ctem_tile_yr%emit_bc_yr_t,             & !< real, dimension(:,:) : 
+    burnfrac_yr_t         =>ctem_tile_yr%burnfrac_yr_t,            & !< real, dimension(:,:) : 
+    smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t,           & !< real, dimension(:,:) : 
+    bterm_yr_t            =>ctem_tile_yr%bterm_yr_t,               & !< real, dimension(:,:) : 
+    luc_emc_yr_t          =>ctem_tile_yr%luc_emc_yr_t,             & !< real, dimension(:,:) : 
+    lterm_yr_t            =>ctem_tile_yr%lterm_yr_t,               & !< real, dimension(:,:) : 
+    lucsocin_yr_t         =>ctem_tile_yr%lucsocin_yr_t,            & !< real, dimension(:,:) : 
+    mterm_yr_t            =>ctem_tile_yr%mterm_yr_t,               & !< real, dimension(:,:) : 
+    lucltrin_yr_t         =>ctem_tile_yr%lucltrin_yr_t,            & !< real, dimension(:,:) : 
+    ch4WetSpec_yr_t       =>ctem_tile_yr%ch4WetSpec_yr_t,          & !< real, dimension(:,:) : 
+    wetfdyn_yr_t          =>ctem_tile_yr%wetfdyn_yr_t,             & !< real, dimension(:,:) : 
+    ch4WetDyn_yr_t        =>ctem_tile_yr%ch4WetDyn_yr_t,           & !< real, dimension(:,:) : 
+    ch4soills_yr_t        =>ctem_tile_yr%ch4soills_yr_t,           & !< real, dimension(:,:) : 
+    veghght_yr_t          =>ctem_tile_yr%veghght_yr_t,             & !< real, dimension(:,:) : 
+    peatdep_yr_t          =>ctem_tile_yr%peatdep_yr_t,             & !< real, dimension(:,:) : 
+    fProductDecomp_yr_t   =>ctem_tile_yr%fProductDecomp_yr_t,      & !< real, dimension(:,:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$ 
 
-    bnf_yr_t            =>ctem_tile_yr%bnf_yr_t
-    bnf_anthrop_yr_t    =>ctem_tile_yr%bnf_anthrop_yr_t
-    bnf_natural_yr_t    =>ctem_tile_yr%bnf_natural_yr_t
-    nitrif_yr_t         =>ctem_tile_yr%nitrif_yr_t
-    no_nit_yr_t         =>ctem_tile_yr%no_nit_yr_t
-    no_denit_yr_t       =>ctem_tile_yr%no_denit_yr_t
-    no_nitdenit_yr_t    =>ctem_tile_yr%no_nitdenit_yr_t
-    n2o_nit_yr_t        =>ctem_tile_yr%n2o_nit_yr_t
-    n2o_denit_yr_t      =>ctem_tile_yr%n2o_denit_yr_t
-    n2o_nitdenit_yr_t   =>ctem_tile_yr%n2o_nitdenit_yr_t
-    n2_denit_yr_t       =>ctem_tile_yr%n2_denit_yr_t
-    nvol_yr_t           =>ctem_tile_yr%nvol_yr_t
-    nleach_yr_t         =>ctem_tile_yr%nleach_yr_t
-    appl_fert_yr_t      =>ctem_tile_yr%appl_fert_yr_t
-    ndep_nh4_yr_t       =>ctem_tile_yr%ndep_nh4_yr_t
-    ndep_no3_yr_t       =>ctem_tile_yr%ndep_no3_yr_t
-    ndemand_wp_yr_t     =>ctem_tile_yr%ndemand_wp_yr_t
-    ndemand_wp_npp_yr_t =>ctem_tile_yr%ndemand_wp_npp_yr_t
-    nuptake_p_nh4_yr_t  =>ctem_tile_yr%nuptake_p_nh4_yr_t
-    nuptake_p_no3_yr_t  =>ctem_tile_yr%nuptake_p_no3_yr_t
-    nuptake_a_actl_nh4_yr_t=>ctem_tile_yr%nuptake_a_actl_nh4_yr_t
-    nuptake_a_actl_no3_yr_t=>ctem_tile_yr%nuptake_a_actl_no3_yr_t
-    nalloc_l_yr_t       =>ctem_tile_yr%nalloc_l_yr_t
-    nalloc_s_yr_t       =>ctem_tile_yr%nalloc_s_yr_t
-    nalloc_r_yr_t       =>ctem_tile_yr%nalloc_r_yr_t
-    nresorped_s_yr_t    =>ctem_tile_yr%nresorped_s_yr_t
-    nresorped_r_yr_t    =>ctem_tile_yr%nresorped_r_yr_t
-    nre_alloc_s2l_yr_t  =>ctem_tile_yr%nre_alloc_s2l_yr_t
-    nre_alloc_r2l_yr_t  =>ctem_tile_yr%nre_alloc_r2l_yr_t
-    nleafns2s_yr_t      =>ctem_tile_yr%nleafns2s_yr_t
-    nstemns2s_yr_t      =>ctem_tile_yr%nstemns2s_yr_t
-    nrootns2s_yr_t      =>ctem_tile_yr%nrootns2s_yr_t
-    nlitr_l_yr_t        =>ctem_tile_yr%nlitr_l_yr_t
-    nlitr_s_yr_t        =>ctem_tile_yr%nlitr_s_yr_t
-    nlitr_r_yr_t        =>ctem_tile_yr%nlitr_r_yr_t
-    gl2bl_grass_nflux_yr_t=>ctem_tile_yr%gl2bl_grass_nflux_yr_t
-    nhumtrs_yr_t        =>ctem_tile_yr%nhumtrs_yr_t
-    nmineral_litr_yr_t  =>ctem_tile_yr%nmineral_litr_yr_t
-    nmineral_humus_yr_t =>ctem_tile_yr%nmineral_humus_yr_t
-    nimmobil_nh4_yr_t   =>ctem_tile_yr%nimmobil_nh4_yr_t
-    nimmobil_no3_yr_t   =>ctem_tile_yr%nimmobil_no3_yr_t
-    fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t
+    bnf_yr_t            =>ctem_tile_yr%bnf_yr_t,                   & !< real, dimension(:,:) : 
+    bnf_anthrop_yr_t    =>ctem_tile_yr%bnf_anthrop_yr_t,           & !< real, dimension(:,:) : 
+    bnf_natural_yr_t    =>ctem_tile_yr%bnf_natural_yr_t,           & !< real, dimension(:,:) : 
+    nitrif_yr_t         =>ctem_tile_yr%nitrif_yr_t,                & !< real, dimension(:,:) : 
+    no_nit_yr_t         =>ctem_tile_yr%no_nit_yr_t,                & !< real, dimension(:,:) : 
+    no_denit_yr_t       =>ctem_tile_yr%no_denit_yr_t,              & !< real, dimension(:,:) : 
+    no_nitdenit_yr_t    =>ctem_tile_yr%no_nitdenit_yr_t,           & !< real, dimension(:,:) : 
+    n2o_nit_yr_t        =>ctem_tile_yr%n2o_nit_yr_t,               & !< real, dimension(:,:) : 
+    n2o_denit_yr_t      =>ctem_tile_yr%n2o_denit_yr_t,             & !< real, dimension(:,:) : 
+    n2o_nitdenit_yr_t   =>ctem_tile_yr%n2o_nitdenit_yr_t,          & !< real, dimension(:,:) : 
+    n2_denit_yr_t       =>ctem_tile_yr%n2_denit_yr_t,              & !< real, dimension(:,:) : 
+    nvol_yr_t           =>ctem_tile_yr%nvol_yr_t,                  & !< real, dimension(:,:) : 
+    nleach_yr_t         =>ctem_tile_yr%nleach_yr_t,                & !< real, dimension(:,:) : 
+    appl_fert_yr_t      =>ctem_tile_yr%appl_fert_yr_t,             & !< real, dimension(:,:) : 
+    ndep_nh4_yr_t       =>ctem_tile_yr%ndep_nh4_yr_t,              & !< real, dimension(:,:) : 
+    ndep_no3_yr_t       =>ctem_tile_yr%ndep_no3_yr_t,              & !< real, dimension(:,:) : 
+    ndemand_wp_yr_t     =>ctem_tile_yr%ndemand_wp_yr_t,            & !< real, dimension(:,:) : 
+    ndemand_wp_npp_yr_t =>ctem_tile_yr%ndemand_wp_npp_yr_t,        & !< real, dimension(:,:) : 
+    nuptake_p_nh4_yr_t  =>ctem_tile_yr%nuptake_p_nh4_yr_t,         & !< real, dimension(:,:) : 
+    nuptake_p_no3_yr_t  =>ctem_tile_yr%nuptake_p_no3_yr_t,         & !< real, dimension(:,:) : 
+    nuptake_a_actl_nh4_yr_t=>ctem_tile_yr%nuptake_a_actl_nh4_yr_t, & !< real, dimension(:,:) : 
+    nuptake_a_actl_no3_yr_t=>ctem_tile_yr%nuptake_a_actl_no3_yr_t, & !< real, dimension(:,:) : 
+    nalloc_l_yr_t       =>ctem_tile_yr%nalloc_l_yr_t,              & !< real, dimension(:,:) : 
+    nalloc_s_yr_t       =>ctem_tile_yr%nalloc_s_yr_t,              & !< real, dimension(:,:) : 
+    nalloc_r_yr_t       =>ctem_tile_yr%nalloc_r_yr_t,              & !< real, dimension(:,:) : 
+    nresorped_s_yr_t    =>ctem_tile_yr%nresorped_s_yr_t,           & !< real, dimension(:,:) : 
+    nresorped_r_yr_t    =>ctem_tile_yr%nresorped_r_yr_t,           & !< real, dimension(:,:) : 
+    nre_alloc_s2l_yr_t  =>ctem_tile_yr%nre_alloc_s2l_yr_t,         & !< real, dimension(:,:) : 
+    nre_alloc_r2l_yr_t  =>ctem_tile_yr%nre_alloc_r2l_yr_t,         & !< real, dimension(:,:) : 
+    nleafns2s_yr_t      =>ctem_tile_yr%nleafns2s_yr_t,             & !< real, dimension(:,:) : 
+    nstemns2s_yr_t      =>ctem_tile_yr%nstemns2s_yr_t,             & !< real, dimension(:,:) : 
+    nrootns2s_yr_t      =>ctem_tile_yr%nrootns2s_yr_t,             & !< real, dimension(:,:) : 
+    nlitr_l_yr_t        =>ctem_tile_yr%nlitr_l_yr_t,               & !< real, dimension(:,:) : 
+    nlitr_s_yr_t        =>ctem_tile_yr%nlitr_s_yr_t,               & !< real, dimension(:,:) : 
+    nlitr_r_yr_t        =>ctem_tile_yr%nlitr_r_yr_t,               & !< real, dimension(:,:) : 
+    gl2bl_grass_nflux_yr_t=>ctem_tile_yr%gl2bl_grass_nflux_yr_t,   & !< real, dimension(:,:) : 
+    nhumtrs_yr_t        =>ctem_tile_yr%nhumtrs_yr_t,               & !< real, dimension(:,:) : 
+    nmineral_litr_yr_t  =>ctem_tile_yr%nmineral_litr_yr_t,         & !< real, dimension(:,:) : 
+    nmineral_humus_yr_t =>ctem_tile_yr%nmineral_humus_yr_t,        & !< real, dimension(:,:) : 
+    nimmobil_nh4_yr_t   =>ctem_tile_yr%nimmobil_nh4_yr_t,          & !< real, dimension(:,:) : 
+    nimmobil_no3_yr_t   =>ctem_tile_yr%nimmobil_no3_yr_t,          & !< real, dimension(:,:) : 
+    fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t,             & !< real, dimension(:,:) : 
 
-    pftexistrow       => vrot%pftexist
-    gppvegrow         => vrot%gppveg
-    vcmax0row         => vrot%vcmax0
-    leafns2srow       => vrot%leafns2s
-    stemns2srow       => vrot%stemns2s
-    rootns2srow       => vrot%rootns2s
-    re_alloc_s2lrow   => vrot%re_alloc_s2l
-    re_alloc_r2lrow   => vrot%re_alloc_r2l
-    re_alloc_sr2lrow  => vrot%re_alloc_sr2l
-    nepvegrow         => vrot%nepveg
-    nbpvegrow         => vrot%nbpveg
-    nbprow            => vrot%nbp
-    nppvegrow         => vrot%nppveg
-    hetroresvegrow    => vrot%hetroresveg
-    autoresvegrow     => vrot%autoresveg
-    litresvegrow      => vrot%litresveg
-    soilcresvegrow    => vrot%soilcresveg
-    litrfallvegrow    => vrot%litrfallveg
-    rmlvegaccrow      => vrot%rmlvegacc
-    rmsvegrow         => vrot%rmsveg
-    rmrvegrow         => vrot%rmrveg
-    rgvegrow          => vrot%rgveg
-    ailcgrow          => vrot%ailcg
-    emit_co2row       => vrot%emit_co2
-    emit_corow        => vrot%emit_co
-    emit_ch4row       => vrot%emit_ch4
-    emit_nmhcrow      => vrot%emit_nmhc
-    emit_h2row        => vrot%emit_h2
-    emit_noxrow       => vrot%emit_nox
-    emit_n2orow       => vrot%emit_n2o
-    emit_pm25row      => vrot%emit_pm25
-    emit_tpmrow       => vrot%emit_tpm
-    emit_tcrow        => vrot%emit_tc
-    emit_ocrow        => vrot%emit_oc
-    emit_bcrow        => vrot%emit_bc
-    burnfracrow       => vrot%burnfrac
-    burnvegfrow       => vrot%burnvegf
-    smfuncvegrow      => vrot%smfuncveg
-    btermrow          => vrot%bterm
-    ltermrow          => vrot%lterm
-    mtermrow          => vrot%mterm
-    lucemcomrow       => vrot%lucemcom
-    lucltrinrow       => vrot%lucltrin
-    lucsocinrow       => vrot%lucsocin
-    ch4WetSpecrow     => vrot%ch4WetSpec
-    wetfdynrow        => vrot%wetfdyn
-    ch4WetDynrow      => vrot%ch4WetDyn
-    ch4soillsrow      => vrot%ch4_soills
-    litrmassrow       => vrot%litrmass
-    soilcmasrow       => vrot%soilcmas
-    nh4_massrow       => vrot%nh4_mass
-    no3_massrow       => vrot%no3_mass
-    nlitrmassrow      => vrot%nlitrmass
-    soilnmasrow       => vrot%soilnmas
-    ngleafmasrow      => vrot%ngleafmas
-    ngleafmas_NSrow    => vrot%ngleafmas_ns
-    ngleafmassrow     => vrot%ngleafmas_s
-    nbleafmasrow      => vrot%nbleafmas
-    nstemmassrow      => vrot%nstemmass
-    nstemmass_NSrow    => vrot%nstemmass_ns
-    nstemmasssrow     => vrot%nstemmass_s
-    nrootmassrow      => vrot%nrootmass
-    nrootmass_NSrow    => vrot%nrootmass_ns
-    nrootmasssrow     => vrot%nrootmass_s
-    vgbiomas_vegrow   => vrot%vgbiomas_veg
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg
-    vgbiomass_vegrow  => vrot%vgbiomass_veg
-    gleafmasrow       => vrot%gleafmas
-    gleafmas_NSrow     => vrot%gleafmas_ns
-    gleafmassrow      => vrot%gleafmas_s
-    stemmassrow       => vrot%stemmass
-    stemmass_NSrow     => vrot%stemmass_ns
-    stemmasssrow      => vrot%stemmass_s
-    bleafmasrow       => vrot%bleafmas
-    rootmassrow       => vrot%rootmass
-    rootmass_NSrow     => vrot%rootmass_ns
-    rootmasssrow      => vrot%rootmass_s
-    fcancmxrow        => vrot%fcancmx
-    veghghtrow        => vrot%veghght
+    pftexistrow       => vrot%pftexist,                            & !< logical, dimension(:,:,:) : 
+    gppvegrow         => vrot%gppveg,                              & !< real, dimension(:,:,:) : 
+    vcmax0row         => vrot%vcmax0,                              & !< real, dimension(:,:,:) : 
+    leafns2srow       => vrot%leafns2s,                            & !< real, dimension(:,:,:) : 
+    stemns2srow       => vrot%stemns2s,                            & !< real, dimension(:,:,:) : 
+    rootns2srow       => vrot%rootns2s,                            & !< real, dimension(:,:,:) : 
+    re_alloc_s2lrow   => vrot%re_alloc_s2l,                        & !< real, dimension(:,:,:) : 
+    re_alloc_r2lrow   => vrot%re_alloc_r2l,                        & !< real, dimension(:,:,:) : 
+    re_alloc_sr2lrow  => vrot%re_alloc_sr2l,                       & !< real, dimension(:,:,:) : 
+    nepvegrow         => vrot%nepveg,                              & !< real, dimension(:,:,:) : 
+    nbpvegrow         => vrot%nbpveg,                              & !< real, dimension(:,:,:) : 
+    nbprow            => vrot%nbp,                                 & !< real, dimension(:,:)   : 
+    nppvegrow         => vrot%nppveg,                              & !< real, dimension(:,:,:) : 
+    hetroresvegrow    => vrot%hetroresveg,                         & !< real, dimension(:,:,:) : 
+    autoresvegrow     => vrot%autoresveg,                          & !< real, dimension(:,:,:) : 
+    litresvegrow      => vrot%litresveg,                           & !< real, dimension(:,:,:,:) : 
+    soilcresvegrow    => vrot%soilcresveg,                         & !< real, dimension(:,:,:,:) : 
+    litrfallvegrow    => vrot%litrfallveg,                         & !< real, dimension(:,:,:) : 
+    rmlvegaccrow      => vrot%rmlvegacc,                           & !< real, dimension(:,:,:) : 
+    rmsvegrow         => vrot%rmsveg,                              & !< real, dimension(:,:,:) : 
+    rmrvegrow         => vrot%rmrveg,                              & !< real, dimension(:,:,:) : 
+    rgvegrow          => vrot%rgveg,                               & !< real, dimension(:,:,:) : 
+    ailcgrow          => vrot%ailcg,                               & !< real, dimension(:,:,:) : 
+    emit_co2row       => vrot%emit_co2,                            & !< real, dimension(:,:,:) : 
+    emit_corow        => vrot%emit_co,                             & !< real, dimension(:,:,:) : 
+    emit_ch4row       => vrot%emit_ch4,                            & !< real, dimension(:,:,:) : 
+    emit_nmhcrow      => vrot%emit_nmhc,                           & !< real, dimension(:,:,:) : 
+    emit_h2row        => vrot%emit_h2,                             & !< real, dimension(:,:,:) : 
+    emit_noxrow       => vrot%emit_nox,                            & !< real, dimension(:,:,:) : 
+    emit_n2orow       => vrot%emit_n2o,                            & !< real, dimension(:,:,:) : 
+    emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) : 
+    emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) : 
+    emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) : 
+    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) : 
+    emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) : 
+    burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) : 
+    burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) : 
+    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) : 
+    btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
+    ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
+    mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
+    lucemcomrow       => vrot%lucemcom,                            & !< real, dimension(:,:) : 
+    lucltrinrow       => vrot%lucltrin,                            & !< real, dimension(:,:) : 
+    lucsocinrow       => vrot%lucsocin,                            & !< real, dimension(:,:) : 
+    ch4WetSpecrow     => vrot%ch4WetSpec,                          & !< real, dimension(:,:) : 
+    wetfdynrow        => vrot%wetfdyn,                             & !< real, dimension(:,:) : 
+    ch4WetDynrow      => vrot%ch4WetDyn,                           & !< real, dimension(:,:) : 
+    ch4soillsrow      => vrot%ch4_soills,                          & !< real, dimension(:,:) : 
+    litrmassrow       => vrot%litrmass,                            & !< real, dimension(:,:,:,:) : 
+    soilcmasrow       => vrot%soilcmas,                            & !< real, dimension(:,:,:,:) : 
+    nh4_massrow       => vrot%nh4_mass,                            & !< real, dimension(:,:,:) : 
+    no3_massrow       => vrot%no3_mass,                            & !< real, dimension(:,:,:) : 
+    nlitrmassrow      => vrot%nlitrmass,                           & !< real, dimension(:,:,:) : 
+    soilnmasrow       => vrot%soilnmas,                            & !< real, dimension(:,:,:) : 
+    ngleafmasrow      => vrot%ngleafmas,                           & !< real, dimension(:,:,:) : 
+    ngleafmas_NSrow    => vrot%ngleafmas_ns,                       & !< real, dimension(:,:,:) : 
+    ngleafmassrow     => vrot%ngleafmas_s,                         & !< real, dimension(:,:,:) : 
+    nbleafmasrow      => vrot%nbleafmas,                           & !< real, dimension(:,:,:) : 
+    nstemmassrow      => vrot%nstemmass,                           & !< real, dimension(:,:,:) : 
+    nstemmass_NSrow    => vrot%nstemmass_ns,                       & !< real, dimension(:,:,:) : 
+    nstemmasssrow     => vrot%nstemmass_s,                         & !< real, dimension(:,:,:) : 
+    nrootmassrow      => vrot%nrootmass,                           & !< real, dimension(:,:,:) : 
+    nrootmass_NSrow    => vrot%nrootmass_ns,                       & !< real, dimension(:,:,:) : 
+    nrootmasssrow     => vrot%nrootmass_s,                         & !< real, dimension(:,:,:) : 
+    vgbiomas_vegrow   => vrot%vgbiomas_veg,                        & !< real, dimension(:,:,:) : 
+    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                      & !< real, dimension(:,:,:) : 
+    vgbiomass_vegrow  => vrot%vgbiomass_veg,                       & !< real, dimension(:,:,:) : 
+    gleafmasrow       => vrot%gleafmas,                            & !< real, dimension(:,:,:) : 
+    gleafmas_NSrow     => vrot%gleafmas_ns,                        & !< real, dimension(:,:,:) : 
+    gleafmassrow      => vrot%gleafmas_s,                          & !< real, dimension(:,:,:) : 
+    stemmassrow       => vrot%stemmass,                            & !< real, dimension(:,:,:) : 
+    stemmass_NSrow     => vrot%stemmass_ns,                        & !< real, dimension(:,:,:) : 
+    stemmasssrow      => vrot%stemmass_s,                          & !< real, dimension(:,:,:) : 
+    bleafmasrow       => vrot%bleafmas,                            & !< real, dimension(:,:,:) : 
+    rootmassrow       => vrot%rootmass,                            & !< real, dimension(:,:,:) : 
+    rootmass_NSrow     => vrot%rootmass_ns,                        & !< real, dimension(:,:,:) : 
+    rootmasssrow      => vrot%rootmass_s,                          & !< real, dimension(:,:,:) : 
+    fcancmxrow        => vrot%fcancmx,                             & !< real, dimension(:,:,:) : 
+    veghghtrow        => vrot%veghght,                             & !< real, dimension(:,:,:) : 
 
-    peatdeprow        => vrot%peatdep
+    peatdeprow        => vrot%peatdep,                             & !< real, dimension(:,:) : 
 
-    bnfrow            => vrot%bnf
-    bnf_anthroprow    => vrot%bnf_anthrop
-    bnf_naturalrow    => vrot%bnf_natural
-    bnfvegrow         => vrot%bnfveg
-    nitrifrow         => vrot%nitrif
-    nitrifvegrow      => vrot%nitrifveg
-    no_nitrow         => vrot%no_nit
-    no_nitvegrow      => vrot%no_nitveg
-    no_denitrow       => vrot%no_denit
-    no_denitvegrow    => vrot%no_denitveg
-    no_nitdenitrow    => vrot%no_nitdenit
-    no_nitdenitvegrow => vrot%no_nitdenitveg
-    n2o_nitrow        => vrot%n2o_nit
-    n2o_nitvegrow     => vrot%n2o_nitveg
-    n2o_denitrow      => vrot%n2o_denit
-    n2o_denitvegrow   => vrot%n2o_denitveg
-    n2o_nitdenitrow   => vrot%n2o_nitdenit
-    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg
-    n2_denitrow       => vrot%n2_denit
-    n2_denitvegrow    => vrot%n2_denitveg
-    nvolrow           => vrot%nvol
-    nvolvegrow        => vrot%nvolveg
-    nleachrow         => vrot%nleach
-    nleachvegrow      => vrot%nleachveg
-    appl_fertrow      => vrot%appl_fert
-    ndep_nh4row       => vrot%ndep_nh4
-    ndep_no3row       => vrot%ndep_no3
-    ndemandveg_wprow  => vrot%ndemandveg_wp
-    ndemandveg_wp_npprow    => vrot%ndemandveg_wp_npp
-    nuptake_p_nh4row        => vrot%nuptake_p_nh4
-    nuptakeveg_p_nh4row     => vrot%nuptakeveg_p_nh4
-    nuptake_p_no3row        => vrot%nuptake_p_no3
-    nuptakeveg_p_no3row     => vrot%nuptakeveg_p_no3
-    nuptake_a_actl_nh4row   => vrot%nuptake_a_actl_nh4
-    nuptakeveg_a_actl_nh4row=> vrot%nuptakeveg_a_actl_nh4
-    nuptake_a_actl_no3row   => vrot%nuptake_a_actl_no3
-    nuptakeveg_a_actl_no3row=> vrot%nuptakeveg_a_actl_no3
-    nalloc_lrow       => vrot%nalloc_l
-    nallocveg_lrow    => vrot%nallocveg_l
-    nalloc_srow       => vrot%nalloc_s
-    nallocveg_srow    => vrot%nallocveg_s
-    nalloc_rrow       => vrot%nalloc_r
-    nallocveg_rrow    => vrot%nallocveg_r
-    nresorped_srow    => vrot%nresorped_s
-    nresorpedveg_srow => vrot%nresorpedveg_s
-    nresorped_rrow    => vrot%nresorped_r
-    nresorpedveg_rrow => vrot%nresorpedveg_r
-    nre_alloc_s2lrow  => vrot%nre_alloc_s2l
-    nre_allocveg_s2lrow=> vrot%nre_allocveg_s2l
-    nre_alloc_r2lrow  => vrot%nre_alloc_r2l
-    nre_allocveg_r2lrow=> vrot%nre_allocveg_r2l
-    nleafns2srow      => vrot%nleafns2s
-    nleafns2svegrow   => vrot%nleafns2sveg
-    nstemns2srow      => vrot%nstemns2s
-    nstemns2svegrow   => vrot%nstemns2sveg
-    nrootns2srow      => vrot%nrootns2s
-    nrootns2svegrow   => vrot%nrootns2sveg
-    nlitr_lrow        => vrot%nlitr_l
-    nlitrveg_lrow     => vrot%nlitrveg_l
-    nlitr_srow        => vrot%nlitr_s
-    nlitrveg_srow     => vrot%nlitrveg_s
-    nlitr_rrow        => vrot%nlitr_r
-    nlitrveg_rrow     => vrot%nlitrveg_r
-    gl2bl_grass_nfluxrow=> vrot%gl2bl_grass_nflux
-    nhumtrsrow        => vrot%nhumtrs
-    nhumtrsvegrow     => vrot%nhumtrsveg
-    nmineral_litrrow  => vrot%nmineral_litr
-    nmineralveg_litrrow=> vrot%nmineralveg_litr
-    nmineral_humusrow => vrot%nmineral_humus
-    nmineralveg_humusrow=> vrot%nmineralveg_humus
-    nimmobil_nh4row   => vrot%nimmobil_nh4
-    nimmobilveg_nh4row=> vrot%nimmobilveg_nh4
-    nimmobil_no3row   => vrot%nimmobil_no3
-    nimmobilveg_no3row=> vrot%nimmobilveg_no3
-    fNnetlandrow      => vrot%fNnetland
-    fNnetlandvegrow   => vrot%fNnetlandveg
-    c2nveg_lrow       => vrot%c2nveg_l
-    c2nveg_srow       => vrot%c2nveg_s
-    c2nveg_rrow       => vrot%c2nveg_r
-    c2nveg_wprow      => vrot%c2nveg_wp
-    c2nveg_litrrow    => vrot%c2nveg_litr
-    c2nveg_humusrow   => vrot%c2nveg_humus
-    nvgbiomas_vegrow  => vrot%nvgbiomas_veg
+    bnfrow            => vrot%bnf,                                 & !< real, dimension(:,:)   : 
+    bnf_anthroprow    => vrot%bnf_anthrop,                         & !< real, dimension(:,:)   : 
+    bnf_naturalrow    => vrot%bnf_natural,                         & !< real, dimension(:,:)   : 
+    bnfvegrow         => vrot%bnfveg,                              & !< real, dimension(:,:,:) : 
+    nitrifrow         => vrot%nitrif,                              & !< real, dimension(:,:)   : 
+    nitrifvegrow      => vrot%nitrifveg,                           & !< real, dimension(:,:,:) : 
+    no_nitrow         => vrot%no_nit,                              & !< real, dimension(:,:)   : 
+    no_nitvegrow      => vrot%no_nitveg,                           & !< real, dimension(:,:,:) : 
+    no_denitrow       => vrot%no_denit,                            & !< real, dimension(:,:)   : 
+    no_denitvegrow    => vrot%no_denitveg,                         & !< real, dimension(:,:,:) : 
+    no_nitdenitrow    => vrot%no_nitdenit,                         & !< real, dimension(:,:)   : 
+    no_nitdenitvegrow => vrot%no_nitdenitveg,                      & !< real, dimension(:,:,:) : 
+    n2o_nitrow        => vrot%n2o_nit,                             & !< real, dimension(:,:)   : 
+    n2o_nitvegrow     => vrot%n2o_nitveg,                          & !< real, dimension(:,:,:) : 
+    n2o_denitrow      => vrot%n2o_denit,                           & !< real, dimension(:,:)   : 
+    n2o_denitvegrow   => vrot%n2o_denitveg,                        & !< real, dimension(:,:,:) : 
+    n2o_nitdenitrow   => vrot%n2o_nitdenit,                        & !< real, dimension(:,:)   : 
+    n2o_nitdenitvegrow=> vrot%n2o_nitdenitveg,                     & !< real, dimension(:,:,:) : 
+    n2_denitrow       => vrot%n2_denit,                            & !< real, dimension(:,:)   : 
+    n2_denitvegrow    => vrot%n2_denitveg,                         & !< real, dimension(:,:,:) : 
+    nvolrow           => vrot%nvol,                                & !< real, dimension(:,:)   : 
+    nvolvegrow        => vrot%nvolveg,                             & !< real, dimension(:,:,:) : 
+    nleachrow         => vrot%nleach,                              & !< real, dimension(:,:)   : 
+    nleachvegrow      => vrot%nleachveg,                           & !< real, dimension(:,:,:) : 
+    appl_fertrow      => vrot%appl_fert,                           & !< real, dimension(:,:,:) : 
+    ndep_nh4row       => vrot%ndep_nh4,                            & !< real, dimension(:,:,:) : 
+    ndep_no3row       => vrot%ndep_no3,                            & !< real, dimension(:,:,:) : 
+    ndemandveg_wprow  => vrot%ndemandveg_wp,                       & !< real, dimension(:,:,:) : 
+    ndemandveg_wp_npprow    => vrot%ndemandveg_wp_npp,             & !< real, dimension(:,:,:) : 
+    nuptake_p_nh4row        => vrot%nuptake_p_nh4,                 & !< real, dimension(:,:)   : 
+    nuptakeveg_p_nh4row     => vrot%nuptakeveg_p_nh4,              & !< real, dimension(:,:,:) : 
+    nuptake_p_no3row        => vrot%nuptake_p_no3,                 & !< real, dimension(:,:)   : 
+    nuptakeveg_p_no3row     => vrot%nuptakeveg_p_no3,              & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_nh4row   => vrot%nuptake_a_actl_nh4,            & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_nh4row=> vrot%nuptakeveg_a_actl_nh4,         & !< real, dimension(:,:,:) : 
+    nuptake_a_actl_no3row   => vrot%nuptake_a_actl_no3,            & !< real, dimension(:,:)   : 
+    nuptakeveg_a_actl_no3row=> vrot%nuptakeveg_a_actl_no3,         & !< real, dimension(:,:,:) : 
+    nalloc_lrow       => vrot%nalloc_l,                            & !< real, dimension(:,:)   : 
+    nallocveg_lrow    => vrot%nallocveg_l,                         & !< real, dimension(:,:,:) : 
+    nalloc_srow       => vrot%nalloc_s,                            & !< real, dimension(:,:)   : 
+    nallocveg_srow    => vrot%nallocveg_s,                         & !< real, dimension(:,:,:) : 
+    nalloc_rrow       => vrot%nalloc_r,                            & !< real, dimension(:,:)   : 
+    nallocveg_rrow    => vrot%nallocveg_r,                         & !< real, dimension(:,:,:) : 
+    nresorped_srow    => vrot%nresorped_s,                         & !< real, dimension(:,:)   : 
+    nresorpedveg_srow => vrot%nresorpedveg_s,                      & !< real, dimension(:,:,:) : 
+    nresorped_rrow    => vrot%nresorped_r,                         & !< real, dimension(:,:)   : 
+    nresorpedveg_rrow => vrot%nresorpedveg_r,                      & !< real, dimension(:,:,:) : 
+    nre_alloc_s2lrow  => vrot%nre_alloc_s2l,                       & !< real, dimension(:,:)   : 
+    nre_allocveg_s2lrow=> vrot%nre_allocveg_s2l,                   & !< real, dimension(:,:,:) : 
+    nre_alloc_r2lrow  => vrot%nre_alloc_r2l,                       & !< real, dimension(:,:)   : 
+    nre_allocveg_r2lrow=> vrot%nre_allocveg_r2l,                   & !< real, dimension(:,:,:) : 
+    nleafns2srow      => vrot%nleafns2s,                           & !< real, dimension(:,:)   : 
+    nleafns2svegrow   => vrot%nleafns2sveg,                        & !< real, dimension(:,:,:) : 
+    nstemns2srow      => vrot%nstemns2s,                           & !< real, dimension(:,:)   : 
+    nstemns2svegrow   => vrot%nstemns2sveg,                        & !< real, dimension(:,:,:) : 
+    nrootns2srow      => vrot%nrootns2s,                           & !< real, dimension(:,:)   : 
+    nrootns2svegrow   => vrot%nrootns2sveg,                        & !< real, dimension(:,:,:) : 
+    nlitr_lrow        => vrot%nlitr_l,                             & !< real, dimension(:,:)   : 
+    nlitrveg_lrow     => vrot%nlitrveg_l,                          & !< real, dimension(:,:,:) : 
+    nlitr_srow        => vrot%nlitr_s,                             & !< real, dimension(:,:)   : 
+    nlitrveg_srow     => vrot%nlitrveg_s,                          & !< real, dimension(:,:,:) : 
+    nlitr_rrow        => vrot%nlitr_r,                             & !< real, dimension(:,:)   : 
+    nlitrveg_rrow     => vrot%nlitrveg_r,                          & !< real, dimension(:,:,:) : 
+    gl2bl_grass_nfluxrow=> vrot%gl2bl_grass_nflux,                 & !< real, dimension(:,:,:) : 
+    nhumtrsrow        => vrot%nhumtrs,                             & !< real, dimension(:,:)   : 
+    nhumtrsvegrow     => vrot%nhumtrsveg,                          & !< real, dimension(:,:,:) : 
+    nmineral_litrrow  => vrot%nmineral_litr,                       & !< real, dimension(:,:)   : 
+    nmineralveg_litrrow=> vrot%nmineralveg_litr,                   & !< real, dimension(:,:,:) : 
+    nmineral_humusrow => vrot%nmineral_humus,                      & !< real, dimension(:,:)   : 
+    nmineralveg_humusrow=> vrot%nmineralveg_humus,                 & !< real, dimension(:,:,:) : 
+    nimmobil_nh4row   => vrot%nimmobil_nh4,                        & !< real, dimension(:,:)   : 
+    nimmobilveg_nh4row=> vrot%nimmobilveg_nh4,                     & !< real, dimension(:,:,:) : 
+    nimmobil_no3row   => vrot%nimmobil_no3,                        & !< real, dimension(:,:)   : 
+    nimmobilveg_no3row=> vrot%nimmobilveg_no3,                     & !< real, dimension(:,:,:) : 
+    fNnetlandrow      => vrot%fNnetland,                           & !< real, dimension(:,:)   : 
+    fNnetlandvegrow   => vrot%fNnetlandveg,                        & !< real, dimension(:,:,:) : 
+    c2nveg_lrow       => vrot%c2nveg_l,                            & !< real, dimension(:,:,:) : 
+    c2nveg_srow       => vrot%c2nveg_s,                            & !< real, dimension(:,:,:) : 
+    c2nveg_rrow       => vrot%c2nveg_r,                            & !< real, dimension(:,:,:) : 
+    c2nveg_wprow      => vrot%c2nveg_wp,                           & !< real, dimension(:,:,:) : 
+    c2nveg_litrrow    => vrot%c2nveg_litr,                         & !< real, dimension(:,:,:) : 
+    c2nveg_humusrow   => vrot%c2nveg_humus,                        & !< real, dimension(:,:,:) : 
+    nvgbiomas_vegrow  => vrot%nvgbiomas_veg,                       & !< real, dimension(:,:,:) : 
 
-    laimaxg_yr_g          =>ctem_grd_yr%laimaxg_yr_g
-    c2n_l_yr_g            =>ctem_grd_yr%c2n_l_yr_g
-    c2n_s_yr_g            =>ctem_grd_yr%c2n_s_yr_g
-    c2n_r_yr_g            =>ctem_grd_yr%c2n_r_yr_g
-    c2n_wp_yr_g           =>ctem_grd_yr%c2n_wp_yr_g
-    c2n_litr_yr_g         =>ctem_grd_yr%c2n_litr_yr_g
-    c2n_humus_yr_g        =>ctem_grd_yr%c2n_humus_yr_g
-    gleafmas_yr_g         =>ctem_grd_yr%gleafmas_yr_g
-    gleafmas_NS_yr_g       =>ctem_grd_yr%gleafmas_NS_yr_g
-    gleafmass_yr_g        =>ctem_grd_yr%gleafmass_yr_g
-    stemmass_yr_g         =>ctem_grd_yr%stemmass_yr_g
-    stemmass_NS_yr_g       =>ctem_grd_yr%stemmass_NS_yr_g
-    stemmasss_yr_g        =>ctem_grd_yr%stemmasss_yr_g
-    bleafmas_yr_g         =>ctem_grd_yr%bleafmas_yr_g
-    rootmass_yr_g         =>ctem_grd_yr%rootmass_yr_g
-    rootmass_NS_yr_g       =>ctem_grd_yr%rootmass_NS_yr_g
-    rootmasss_yr_g        =>ctem_grd_yr%rootmasss_yr_g
-    litrmass_yr_g         =>ctem_grd_yr%litrmass_yr_g
-    soilcmas_yr_g         =>ctem_grd_yr%soilcmas_yr_g
-    nh4_mass_yr_g         =>ctem_grd_yr%nh4_mass_yr_g
-    no3_mass_yr_g         =>ctem_grd_yr%no3_mass_yr_g
-    ngleafmas_yr_g        =>ctem_grd_yr%ngleafmas_yr_g
-    ngleafmas_NS_yr_g      =>ctem_grd_yr%ngleafmas_NS_yr_g
-    ngleafmass_yr_g       =>ctem_grd_yr%ngleafmass_yr_g
-    nbleafmas_yr_g        =>ctem_grd_yr%nbleafmas_yr_g
-    nstemmass_yr_g        =>ctem_grd_yr%nstemmass_yr_g
-    nstemmass_NS_yr_g      =>ctem_grd_yr%nstemmass_NS_yr_g
-    nstemmasss_yr_g       =>ctem_grd_yr%nstemmasss_yr_g
-    nrootmass_yr_g        =>ctem_grd_yr%nrootmass_yr_g
-    nrootmass_NS_yr_g      =>ctem_grd_yr%nrootmass_NS_yr_g
-    nrootmasss_yr_g       =>ctem_grd_yr%nrootmasss_yr_g
-    nlitrmass_yr_g        =>ctem_grd_yr%nlitrmass_yr_g
-    soilnmas_yr_g         =>ctem_grd_yr%soilnmas_yr_g
-    npp_yr_g              =>ctem_grd_yr%npp_yr_g
-    gpp_yr_g              =>ctem_grd_yr%gpp_yr_g
-    vcmax0_yr_g           =>ctem_grd_yr%vcmax0_yr_g
-    leafns2s_yr_g         =>ctem_grd_yr%leafns2s_yr_g
-    stemns2s_yr_g         =>ctem_grd_yr%stemns2s_yr_g
-    rootns2s_yr_g         =>ctem_grd_yr%rootns2s_yr_g
-    re_alloc_s2l_yr_g     =>ctem_grd_yr%re_alloc_s2l_yr_g
-    re_alloc_r2l_yr_g     =>ctem_grd_yr%re_alloc_r2l_yr_g
-    re_alloc_sr2l_yr_g    =>ctem_grd_yr%re_alloc_sr2l_yr_g
-    nep_yr_g              =>ctem_grd_yr%nep_yr_g
-    nbp_yr_g              =>ctem_grd_yr%nbp_yr_g
-    hetrores_yr_g         =>ctem_grd_yr%hetrores_yr_g
-    autores_yr_g          =>ctem_grd_yr%autores_yr_g
-    litres_yr_g           =>ctem_grd_yr%litres_yr_g
-    soilcres_yr_g         =>ctem_grd_yr%soilcres_yr_g
-    litrfall_yr_g         =>ctem_grd_yr%litrfall_yr_g
-    vgbiomas_yr_g         =>ctem_grd_yr%vgbiomas_yr_g
-    vgbiomasns_yr_g       =>ctem_grd_yr%vgbiomasns_yr_g
-    vgbiomass_yr_g        =>ctem_grd_yr%vgbiomass_yr_g
-    totcmass_yr_g         =>ctem_grd_yr%totcmass_yr_g
-    emit_co2_yr_g         =>ctem_grd_yr%emit_co2_yr_g
-    emit_co_yr_g          =>ctem_grd_yr%emit_co_yr_g
-    emit_ch4_yr_g         =>ctem_grd_yr%emit_ch4_yr_g
-    emit_nmhc_yr_g        =>ctem_grd_yr%emit_nmhc_yr_g
-    emit_h2_yr_g          =>ctem_grd_yr%emit_h2_yr_g
-    emit_nox_yr_g         =>ctem_grd_yr%emit_nox_yr_g
-    emit_n2o_yr_g         =>ctem_grd_yr%emit_n2o_yr_g
-    emit_pm25_yr_g        =>ctem_grd_yr%emit_pm25_yr_g
-    emit_tpm_yr_g         =>ctem_grd_yr%emit_tpm_yr_g
-    emit_tc_yr_g          =>ctem_grd_yr%emit_tc_yr_g
-    emit_oc_yr_g          =>ctem_grd_yr%emit_oc_yr_g
-    emit_bc_yr_g          =>ctem_grd_yr%emit_bc_yr_g
-    smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g
-    luc_emc_yr_g          =>ctem_grd_yr%luc_emc_yr_g
-    lucltrin_yr_g         =>ctem_grd_yr%lucltrin_yr_g
-    lucsocin_yr_g         =>ctem_grd_yr%lucsocin_yr_g
-    burnfrac_yr_g         =>ctem_grd_yr%burnfrac_yr_g
-    bterm_yr_g            =>ctem_grd_yr%bterm_yr_g
-    lterm_yr_g            =>ctem_grd_yr%lterm_yr_g
-    mterm_yr_g            =>ctem_grd_yr%mterm_yr_g
-    ch4WetSpec_yr_g       =>ctem_grd_yr%ch4WetSpec_yr_g
-    wetfdyn_yr_g          =>ctem_grd_yr%wetfdyn_yr_g
-    ch4WetDyn_yr_g        =>ctem_grd_yr%ch4WetDyn_yr_g
-    ch4soills_yr_g        =>ctem_grd_yr%ch4soills_yr_g
-    veghght_yr_g          =>ctem_grd_yr%veghght_yr_g
-    peatdep_yr_g          =>ctem_grd_yr%peatdep_yr_g
-    cProduct_yr_g         =>ctem_grd_yr%cProduct_yr_g
-    fProductDecomp_yr_g   =>ctem_grd_yr%fProductDecomp_yr_g
-    bnf_yr_g              =>ctem_grd_yr%bnf_yr_g
-    bnf_anthrop_yr_g      =>ctem_grd_yr%bnf_anthrop_yr_g
-    bnf_natural_yr_g      =>ctem_grd_yr%bnf_natural_yr_g
-    nitrif_yr_g           =>ctem_grd_yr%nitrif_yr_g
-    no_nit_yr_g           =>ctem_grd_yr%no_nit_yr_g
-    no_denit_yr_g         =>ctem_grd_yr%no_denit_yr_g
-    no_nitdenit_yr_g      =>ctem_grd_yr%no_nitdenit_yr_g
-    n2o_nit_yr_g          =>ctem_grd_yr%n2o_nit_yr_g
-    n2o_denit_yr_g        =>ctem_grd_yr%n2o_denit_yr_g
-    n2o_nitdenit_yr_g     =>ctem_grd_yr%n2o_nitdenit_yr_g
-    n2_denit_yr_g         =>ctem_grd_yr%n2_denit_yr_g
-    nvol_yr_g             =>ctem_grd_yr%nvol_yr_g
-    nleach_yr_g           =>ctem_grd_yr%nleach_yr_g
-    appl_fert_yr_g        =>ctem_grd_yr%appl_fert_yr_g
-    ndep_nh4_yr_g         =>ctem_grd_yr%ndep_nh4_yr_g
-    ndep_no3_yr_g         =>ctem_grd_yr%ndep_no3_yr_g
-    ndemand_wp_yr_g       =>ctem_grd_yr%ndemand_wp_yr_g
-    ndemand_wp_npp_yr_g   =>ctem_grd_yr%ndemand_wp_npp_yr_g
-    nuptake_p_nh4_yr_g    =>ctem_grd_yr%nuptake_p_nh4_yr_g
-    nuptake_p_no3_yr_g    =>ctem_grd_yr%nuptake_p_no3_yr_g
-    nuptake_a_actl_nh4_yr_g=>ctem_grd_yr%nuptake_a_actl_nh4_yr_g
-    nuptake_a_actl_no3_yr_g=>ctem_grd_yr%nuptake_a_actl_no3_yr_g
-    nalloc_l_yr_g         =>ctem_grd_yr%nalloc_l_yr_g
-    nalloc_s_yr_g         =>ctem_grd_yr%nalloc_s_yr_g
-    nalloc_r_yr_g         =>ctem_grd_yr%nalloc_r_yr_g
-    nresorped_s_yr_g      =>ctem_grd_yr%nresorped_s_yr_g
-    nresorped_r_yr_g      =>ctem_grd_yr%nresorped_r_yr_g
-    nre_alloc_s2l_yr_g    =>ctem_grd_yr%nre_alloc_s2l_yr_g
-    nre_alloc_r2l_yr_g    =>ctem_grd_yr%nre_alloc_r2l_yr_g
-    nleafns2s_yr_g        =>ctem_grd_yr%nleafns2s_yr_g
-    nstemns2s_yr_g        =>ctem_grd_yr%nstemns2s_yr_g
-    nrootns2s_yr_g        =>ctem_grd_yr%nrootns2s_yr_g
-    nlitr_l_yr_g          =>ctem_grd_yr%nlitr_l_yr_g
-    nlitr_s_yr_g          =>ctem_grd_yr%nlitr_s_yr_g
-    nlitr_r_yr_g          =>ctem_grd_yr%nlitr_r_yr_g
-    gl2bl_grass_nflux_yr_g=>ctem_grd_yr%gl2bl_grass_nflux_yr_g
-    nhumtrs_yr_g          =>ctem_grd_yr%nhumtrs_yr_g
-    nmineral_litr_yr_g    =>ctem_grd_yr%nmineral_litr_yr_g
-    nmineral_humus_yr_g   =>ctem_grd_yr%nmineral_humus_yr_g
-    nimmobil_nh4_yr_g     =>ctem_grd_yr%nimmobil_nh4_yr_g
-    nimmobil_no3_yr_g     =>ctem_grd_yr%nimmobil_no3_yr_g
-    nvgbiomas_yr_g        =>ctem_grd_yr%nvgbiomas_yr_g
-    fNnetland_yr_g        =>ctem_grd_yr%fNnetland_yr_g
+    laimaxg_yr_g          =>ctem_grd_yr%laimaxg_yr_g,              & !< real, dimension(:) : 
+    c2n_l_yr_g            =>ctem_grd_yr%c2n_l_yr_g,                & !< real, dimension(:) : 
+    c2n_s_yr_g            =>ctem_grd_yr%c2n_s_yr_g,                & !< real, dimension(:) : 
+    c2n_r_yr_g            =>ctem_grd_yr%c2n_r_yr_g,                & !< real, dimension(:) : 
+    c2n_wp_yr_g           =>ctem_grd_yr%c2n_wp_yr_g,               & !< real, dimension(:) : 
+    c2n_litr_yr_g         =>ctem_grd_yr%c2n_litr_yr_g,             & !< real, dimension(:) : 
+    c2n_humus_yr_g        =>ctem_grd_yr%c2n_humus_yr_g,            & !< real, dimension(:) : 
+    gleafmas_yr_g         =>ctem_grd_yr%gleafmas_yr_g,             & !< real, dimension(:) : 
+    gleafmas_NS_yr_g       =>ctem_grd_yr%gleafmas_NS_yr_g,         & !< real, dimension(:) : 
+    gleafmass_yr_g        =>ctem_grd_yr%gleafmass_yr_g,            & !< real, dimension(:) : 
+    stemmass_yr_g         =>ctem_grd_yr%stemmass_yr_g,             & !< real, dimension(:) : 
+    stemmass_NS_yr_g       =>ctem_grd_yr%stemmass_NS_yr_g,         & !< real, dimension(:) : 
+    stemmasss_yr_g        =>ctem_grd_yr%stemmasss_yr_g,            & !< real, dimension(:) : 
+    bleafmas_yr_g         =>ctem_grd_yr%bleafmas_yr_g,             & !< real, dimension(:) : 
+    rootmass_yr_g         =>ctem_grd_yr%rootmass_yr_g,             & !< real, dimension(:) : 
+    rootmass_NS_yr_g       =>ctem_grd_yr%rootmass_NS_yr_g,         & !< real, dimension(:) : 
+    rootmasss_yr_g        =>ctem_grd_yr%rootmasss_yr_g,            & !< real, dimension(:) : 
+    litrmass_yr_g         =>ctem_grd_yr%litrmass_yr_g,             & !< real, dimension(:,:) : 
+    soilcmas_yr_g         =>ctem_grd_yr%soilcmas_yr_g,             & !< real, dimension(:,:) : 
+    nh4_mass_yr_g         =>ctem_grd_yr%nh4_mass_yr_g,             & !< real, dimension(:) : 
+    no3_mass_yr_g         =>ctem_grd_yr%no3_mass_yr_g,             & !< real, dimension(:) : 
+    ngleafmas_yr_g        =>ctem_grd_yr%ngleafmas_yr_g,            & !< real, dimension(:) : 
+    ngleafmas_NS_yr_g      =>ctem_grd_yr%ngleafmas_NS_yr_g,        & !< real, dimension(:) : 
+    ngleafmass_yr_g       =>ctem_grd_yr%ngleafmass_yr_g,           & !< real, dimension(:) : 
+    nbleafmas_yr_g        =>ctem_grd_yr%nbleafmas_yr_g,            & !< real, dimension(:) : 
+    nstemmass_yr_g        =>ctem_grd_yr%nstemmass_yr_g,            & !< real, dimension(:) : 
+    nstemmass_NS_yr_g      =>ctem_grd_yr%nstemmass_NS_yr_g,        & !< real, dimension(:) : 
+    nstemmasss_yr_g       =>ctem_grd_yr%nstemmasss_yr_g,           & !< real, dimension(:) : 
+    nrootmass_yr_g        =>ctem_grd_yr%nrootmass_yr_g,            & !< real, dimension(:) : 
+    nrootmass_NS_yr_g      =>ctem_grd_yr%nrootmass_NS_yr_g,        & !< real, dimension(:) : 
+    nrootmasss_yr_g       =>ctem_grd_yr%nrootmasss_yr_g,           & !< real, dimension(:) : 
+    nlitrmass_yr_g        =>ctem_grd_yr%nlitrmass_yr_g,            & !< real, dimension(:) : 
+    soilnmas_yr_g         =>ctem_grd_yr%soilnmas_yr_g,             & !< real, dimension(:) : 
+    npp_yr_g              =>ctem_grd_yr%npp_yr_g,                  & !< real, dimension(:) : 
+    gpp_yr_g              =>ctem_grd_yr%gpp_yr_g,                  & !< real, dimension(:) : 
+    vcmax0_yr_g           =>ctem_grd_yr%vcmax0_yr_g,               & !< real, dimension(:) : 
+    leafns2s_yr_g         =>ctem_grd_yr%leafns2s_yr_g,             & !< real, dimension(:) : 
+    stemns2s_yr_g         =>ctem_grd_yr%stemns2s_yr_g,             & !< real, dimension(:) : 
+    rootns2s_yr_g         =>ctem_grd_yr%rootns2s_yr_g,             & !< real, dimension(:) : 
+    re_alloc_s2l_yr_g     =>ctem_grd_yr%re_alloc_s2l_yr_g,         & !< real, dimension(:) : 
+    re_alloc_r2l_yr_g     =>ctem_grd_yr%re_alloc_r2l_yr_g,         & !< real, dimension(:) : 
+    re_alloc_sr2l_yr_g    =>ctem_grd_yr%re_alloc_sr2l_yr_g,        & !< real, dimension(:) : 
+    nep_yr_g              =>ctem_grd_yr%nep_yr_g,                  & !< real, dimension(:) : 
+    nbp_yr_g              =>ctem_grd_yr%nbp_yr_g,                  & !< real, dimension(:) : 
+    hetrores_yr_g         =>ctem_grd_yr%hetrores_yr_g,             & !< real, dimension(:) : 
+    autores_yr_g          =>ctem_grd_yr%autores_yr_g,              & !< real, dimension(:) : 
+    litres_yr_g           =>ctem_grd_yr%litres_yr_g,               & !< real, dimension(:,:) : 
+    soilcres_yr_g         =>ctem_grd_yr%soilcres_yr_g,             & !< real, dimension(:,:) : 
+    litrfall_yr_g         =>ctem_grd_yr%litrfall_yr_g,             & !< real, dimension(:) : 
+    vgbiomas_yr_g         =>ctem_grd_yr%vgbiomas_yr_g,             & !< real, dimension(:) : 
+    vgbiomasns_yr_g       =>ctem_grd_yr%vgbiomasns_yr_g,           & !< real, dimension(:) : 
+    vgbiomass_yr_g        =>ctem_grd_yr%vgbiomass_yr_g,            & !< real, dimension(:) : 
+    totcmass_yr_g         =>ctem_grd_yr%totcmass_yr_g,             & !< real, dimension(:) : 
+    emit_co2_yr_g         =>ctem_grd_yr%emit_co2_yr_g,             & !< real, dimension(:) : 
+    emit_co_yr_g          =>ctem_grd_yr%emit_co_yr_g,              & !< real, dimension(:) : 
+    emit_ch4_yr_g         =>ctem_grd_yr%emit_ch4_yr_g,             & !< real, dimension(:) : 
+    emit_nmhc_yr_g        =>ctem_grd_yr%emit_nmhc_yr_g,            & !< real, dimension(:) : 
+    emit_h2_yr_g          =>ctem_grd_yr%emit_h2_yr_g,              & !< real, dimension(:) : 
+    emit_nox_yr_g         =>ctem_grd_yr%emit_nox_yr_g,             & !< real, dimension(:) : 
+    emit_n2o_yr_g         =>ctem_grd_yr%emit_n2o_yr_g,             & !< real, dimension(:) : 
+    emit_pm25_yr_g        =>ctem_grd_yr%emit_pm25_yr_g,            & !< real, dimension(:) : 
+    emit_tpm_yr_g         =>ctem_grd_yr%emit_tpm_yr_g,             & !< real, dimension(:) : 
+    emit_tc_yr_g          =>ctem_grd_yr%emit_tc_yr_g,              & !< real, dimension(:) : 
+    emit_oc_yr_g          =>ctem_grd_yr%emit_oc_yr_g,              & !< real, dimension(:) : 
+    emit_bc_yr_g          =>ctem_grd_yr%emit_bc_yr_g,              & !< real, dimension(:) : 
+    smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g,            & !< real, dimension(:) : 
+    luc_emc_yr_g          =>ctem_grd_yr%luc_emc_yr_g,              & !< real, dimension(:) : 
+    lucltrin_yr_g         =>ctem_grd_yr%lucltrin_yr_g,             & !< real, dimension(:) : 
+    lucsocin_yr_g         =>ctem_grd_yr%lucsocin_yr_g,             & !< real, dimension(:) : 
+    burnfrac_yr_g         =>ctem_grd_yr%burnfrac_yr_g,             & !< real, dimension(:) : 
+    bterm_yr_g            =>ctem_grd_yr%bterm_yr_g,                & !< real, dimension(:) : 
+    lterm_yr_g            =>ctem_grd_yr%lterm_yr_g,                & !< real, dimension(:) : 
+    mterm_yr_g            =>ctem_grd_yr%mterm_yr_g,                & !< real, dimension(:) : 
+    ch4WetSpec_yr_g       =>ctem_grd_yr%ch4WetSpec_yr_g,           & !< real, dimension(:) : 
+    wetfdyn_yr_g          =>ctem_grd_yr%wetfdyn_yr_g,              & !< real, dimension(:) : 
+    ch4WetDyn_yr_g        =>ctem_grd_yr%ch4WetDyn_yr_g,            & !< real, dimension(:) : 
+    ch4soills_yr_g        =>ctem_grd_yr%ch4soills_yr_g,            & !< real, dimension(:) : 
+    veghght_yr_g          =>ctem_grd_yr%veghght_yr_g,              & !< real, dimension(:) : 
+    peatdep_yr_g          =>ctem_grd_yr%peatdep_yr_g,              & !< real, dimension(:) : 
+    cProduct_yr_g         =>ctem_grd_yr%cProduct_yr_g,             & !< real, dimension(:) : Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$ 
+    fProductDecomp_yr_g   =>ctem_grd_yr%fProductDecomp_yr_g,       & !< real, dimension(:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$ 
+    bnf_yr_g              =>ctem_grd_yr%bnf_yr_g,                  & !< real, dimension(:) : 
+    bnf_anthrop_yr_g      =>ctem_grd_yr%bnf_anthrop_yr_g,          & !< real, dimension(:) : 
+    bnf_natural_yr_g      =>ctem_grd_yr%bnf_natural_yr_g,          & !< real, dimension(:) : 
+    nitrif_yr_g           =>ctem_grd_yr%nitrif_yr_g,               & !< real, dimension(:) : 
+    no_nit_yr_g           =>ctem_grd_yr%no_nit_yr_g,               & !< real, dimension(:) : 
+    no_denit_yr_g         =>ctem_grd_yr%no_denit_yr_g,             & !< real, dimension(:) : 
+    no_nitdenit_yr_g      =>ctem_grd_yr%no_nitdenit_yr_g,          & !< real, dimension(:) : 
+    n2o_nit_yr_g          =>ctem_grd_yr%n2o_nit_yr_g,              & !< real, dimension(:) : 
+    n2o_denit_yr_g        =>ctem_grd_yr%n2o_denit_yr_g,            & !< real, dimension(:) : 
+    n2o_nitdenit_yr_g     =>ctem_grd_yr%n2o_nitdenit_yr_g,         & !< real, dimension(:) : 
+    n2_denit_yr_g         =>ctem_grd_yr%n2_denit_yr_g,             & !< real, dimension(:) : 
+    nvol_yr_g             =>ctem_grd_yr%nvol_yr_g,                 & !< real, dimension(:) : 
+    nleach_yr_g           =>ctem_grd_yr%nleach_yr_g,               & !< real, dimension(:) : 
+    appl_fert_yr_g        =>ctem_grd_yr%appl_fert_yr_g,            & !< real, dimension(:) : 
+    ndep_nh4_yr_g         =>ctem_grd_yr%ndep_nh4_yr_g,             & !< real, dimension(:) : 
+    ndep_no3_yr_g         =>ctem_grd_yr%ndep_no3_yr_g,             & !< real, dimension(:) : 
+    ndemand_wp_yr_g       =>ctem_grd_yr%ndemand_wp_yr_g,           & !< real, dimension(:) : 
+    ndemand_wp_npp_yr_g   =>ctem_grd_yr%ndemand_wp_npp_yr_g,       & !< real, dimension(:) : 
+    nuptake_p_nh4_yr_g    =>ctem_grd_yr%nuptake_p_nh4_yr_g,        & !< real, dimension(:) : 
+    nuptake_p_no3_yr_g    =>ctem_grd_yr%nuptake_p_no3_yr_g,        & !< real, dimension(:) : 
+    nuptake_a_actl_nh4_yr_g=>ctem_grd_yr%nuptake_a_actl_nh4_yr_g,  & !< real, dimension(:) : 
+    nuptake_a_actl_no3_yr_g=>ctem_grd_yr%nuptake_a_actl_no3_yr_g,  & !< real, dimension(:) : 
+    nalloc_l_yr_g         =>ctem_grd_yr%nalloc_l_yr_g,             & !< real, dimension(:) : 
+    nalloc_s_yr_g         =>ctem_grd_yr%nalloc_s_yr_g,             & !< real, dimension(:) : 
+    nalloc_r_yr_g         =>ctem_grd_yr%nalloc_r_yr_g,             & !< real, dimension(:) : 
+    nresorped_s_yr_g      =>ctem_grd_yr%nresorped_s_yr_g,          & !< real, dimension(:) : 
+    nresorped_r_yr_g      =>ctem_grd_yr%nresorped_r_yr_g,          & !< real, dimension(:) : 
+    nre_alloc_s2l_yr_g    =>ctem_grd_yr%nre_alloc_s2l_yr_g,        & !< real, dimension(:) : 
+    nre_alloc_r2l_yr_g    =>ctem_grd_yr%nre_alloc_r2l_yr_g,        & !< real, dimension(:) : 
+    nleafns2s_yr_g        =>ctem_grd_yr%nleafns2s_yr_g,            & !< real, dimension(:) : 
+    nstemns2s_yr_g        =>ctem_grd_yr%nstemns2s_yr_g,            & !< real, dimension(:) : 
+    nrootns2s_yr_g        =>ctem_grd_yr%nrootns2s_yr_g,            & !< real, dimension(:) : 
+    nlitr_l_yr_g          =>ctem_grd_yr%nlitr_l_yr_g,              & !< real, dimension(:) : 
+    nlitr_s_yr_g          =>ctem_grd_yr%nlitr_s_yr_g,              & !< real, dimension(:) : 
+    nlitr_r_yr_g          =>ctem_grd_yr%nlitr_r_yr_g,              & !< real, dimension(:) : 
+    gl2bl_grass_nflux_yr_g=>ctem_grd_yr%gl2bl_grass_nflux_yr_g,    & !< real, dimension(:) : 
+    nhumtrs_yr_g          =>ctem_grd_yr%nhumtrs_yr_g,              & !< real, dimension(:) : 
+    nmineral_litr_yr_g    =>ctem_grd_yr%nmineral_litr_yr_g,        & !< real, dimension(:) : 
+    nmineral_humus_yr_g   =>ctem_grd_yr%nmineral_humus_yr_g,       & !< real, dimension(:) : 
+    nimmobil_nh4_yr_g     =>ctem_grd_yr%nimmobil_nh4_yr_g,         & !< real, dimension(:) : 
+    nimmobil_no3_yr_g     =>ctem_grd_yr%nimmobil_no3_yr_g,         & !< real, dimension(:) : 
+    nvgbiomas_yr_g        =>ctem_grd_yr%nvgbiomas_yr_g,            & !< real, dimension(:) : 
+    fNnetland_yr_g        =>ctem_grd_yr%fNnetland_yr_g             & !< real, dimension(:) : 
+    )
 
     !------------
     !> Accumulate yearly outputs
@@ -7660,6 +7686,7 @@ contains
 
     end if ! if iday=365/366
 
+    end associate
   end subroutine ctem_annual_aw
   !! @}
   !> \namespace prepareoutputs

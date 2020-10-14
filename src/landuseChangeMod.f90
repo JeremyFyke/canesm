@@ -56,12 +56,12 @@ contains
 
     ! pointers
 
-    logical, pointer :: start_bare
-    logical, pointer :: PFTCompetition
-    real, dimension(:,:,:), pointer :: FCANROT
-    real, dimension(:,:,:), pointer :: pfcancmxrow
-    real, dimension(:,:,:), pointer :: fcancmxrow
-    real, dimension(:,:,:), pointer :: nfcancmxrow
+    !logical, pointer :: start_bare
+    !logical, pointer :: PFTCompetition
+    !real, dimension(:,:,:), pointer :: FCANROT
+    !real, dimension(:,:,:), pointer :: pfcancmxrow
+    !real, dimension(:,:,:), pointer :: fcancmxrow
+    !real, dimension(:,:,:), pointer :: nfcancmxrow
 
     ! local variables:
     real, dimension(nlat,nmos) :: barfm  !< bare fraction, used in competition runs to ensure that the bare ground fraction is at least seed.
@@ -72,12 +72,14 @@ contains
     integer :: j, m, i, n, k
     ! integer :: k2,k1
 
-    start_bare        => c_switch%start_bare
-    PFTCompetition    => c_switch%PFTCompetition
-    FCANROT           => class_rot%FCANROT
-    pfcancmxrow       => vrot%pfcancmx
-    nfcancmxrow       => vrot%nfcancmx
-    fcancmxrow        => vrot%fcancmx
+    associate( &
+    start_bare        => c_switch%start_bare,           & !< logical: 
+    PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
+    FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:): 
+    pfcancmxrow       => vrot%pfcancmx,                 & !< real, dimension(:,:,:): 
+    nfcancmxrow       => vrot%nfcancmx,                 & !< real, dimension(:,:,:): 
+    fcancmxrow        => vrot%fcancmx                   & !< real, dimension(:,:,:): 
+    )
 
     !> -------------------------
     ! Some initilizations
@@ -168,6 +170,7 @@ contains
     fcancmxrow(:,:,:) = nfcancmxrow(:,:,:)
     pfcancmxrow(:,:,:) = nfcancmxrow(:,:,:)
 
+    end associate
     return
 
   end subroutine initializeLandCover
@@ -253,7 +256,7 @@ contains
     logical, intent(in) :: PFTCompetition   !< true if the competition subroutine is on.
     real, intent(in) :: todfrac(nilg,icc)    !< today's fractional coverage of all pfts
     real, intent(in) :: yesfrac(nilg,icc)    !< yesterday's fractional coverage of all pfts
-    logical, pointer :: Ncycle_on            !< true if nitrogen cycle is on.
+    !logical, pointer :: Ncycle_on            !< true if nitrogen cycle is on.
 
     real, intent(inout) :: gleafmas(nilg,icc)   !< green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(inout) :: gleafmas_ns(nilg,icc) !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts
@@ -390,7 +393,9 @@ contains
     real :: pftarrays(nilg,icc - numcrops) !<
     integer :: indexpos(nilg,icc - numcrops) !<
 
-    Ncycle_on => c_switch%Ncycle_on
+    associate( &
+    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    )
 
     ! -------------------------------------
 
@@ -693,13 +698,13 @@ contains
           else if (j == iccp2) then ! LUC product pools cover entire cell.
             term = 1.0
           end if
-            do k = 1,ignd
-              totdmas1(i)=totdmas1(i)+ &
-                         (term*litrmass(i,j,k)*grclarea(i)*km2tom2)
-              totdmas2(i)=totdmas2(i)+ &
-                         (term*soilcmas(i,j,k)*grclarea(i)*km2tom2)
-            end do           
-          end do ! loop 340
+          do k = 1,ignd
+            totdmas1(i)=totdmas1(i)+ &
+                       (term*litrmass(i,j,k)*grclarea(i)*km2tom2)
+            totdmas2(i)=totdmas2(i)+ &
+                       (term*soilcmas(i,j,k)*grclarea(i)*km2tom2)
+          end do           
+
           if (Ncycle_on .and. j <= iccp1) then
               totdnmas1(i) = totdnmas1(i) + &
                              (term * nlitrmass(i,j) * grclarea(i) * km2tom2)
@@ -710,6 +715,8 @@ contains
               totdno3mas(i)= totdno3mas(i) + &
                              (term * no3_mass(i,j) * grclarea(i) * km2tom2)
           end if !for Ncycle_on
+
+        end do ! loop 340
 
         totcmass(i) = totlmass(i) + totdmas1(i) + totdmas2(i)
         totnmass(i) = totlnmass(i) + totdnmas1(i) + totdnmas2(i) + &
@@ -1296,6 +1303,7 @@ contains
       end if  ! loop to check if any luc took place.
     end do ! loop 255
 
+    end associate
     return
 
   end subroutine luc
