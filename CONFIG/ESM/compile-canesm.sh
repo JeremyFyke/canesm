@@ -281,7 +281,8 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     targets="$agcm_target $cpl_target $nemo_target"
     for target in $targets; do
         if ! [[ -f $target ]]; then
-            echo "$target doesn't exist or points to a broken link! Skipping exec bundling..."
+            echo "$target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
+            echo "It is likely that the compilation failed for $target!"
             exit
         fi
     done
