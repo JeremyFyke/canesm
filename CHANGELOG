@@ -1,3 +1,7 @@
+
+- 2020-10-02: AGCM compilation is changed slightly, executable get puts in `build/bin`. Initial
+              alpha implementation for GNU compiler and containers is added.
+
 - 2020-09-28: AGCM and Coupler executables are no longer stored on $RUNPATH
               and instead are stored in $CCRNSRC/executables.
 
