@@ -156,7 +156,9 @@ if (( compile_diags == 1 )) ; then
     if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
         echo "Compiling CanDIAG..."
 
-        if (( clean_compile == 1 )); then 
+        if (( clean_compile == 1 )) || [[ -L "bin" ]]; then 
+            # if the user triggered a clean build, OR
+            # there has been updates to the user src but the ref library was previously linked in
             make clean
         fi
         source comp_env
