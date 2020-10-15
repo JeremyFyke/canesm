@@ -133,11 +133,17 @@ if (( compile_diags == 1 )) ; then
     candiag_updates=0
 
     # create checksum files
-    cd $user_candiag_src
-    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $user_tmp_md5sum_file
-    cd $ref_candiag_src
-    find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $ref_tmp_md5sum_file
-    cd $WRK_DIR
+    get_candiag_checksum_file(){
+        src_dir=$1
+        md5sum_file=$2
+        invoke_dir=$(pwd)
+        cd $src_dir
+        find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $md5sum_file
+        md5sum diag_sizes.f90 >> $md5sum_file
+        cd $invoke_dir
+    }
+    get_candiag_checksum_file $user_candiag_src $user_tmp_md5sum_file
+    get_candiag_checksum_file $ref_candiag_src $ref_tmp_md5sum_file
 
     # check for differences
     diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
