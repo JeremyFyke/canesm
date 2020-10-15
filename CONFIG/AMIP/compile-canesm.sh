@@ -151,11 +151,16 @@ if (( compile_diags == 1 )) ; then
     if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
         echo "Compiling CanDIAG..."
 
-        if (( clean_compile == 1 )) || [[ -L "bin" ]]; then 
-            # if the user triggered a clean build, OR
-            # there has been updates to the user src but the ref library was previously linked in
+        # check if the reference library was previously linked in
+        if [[ -L "bin" ]]; then
             make clean
         fi
+
+        # clean if user requested it
+        if (( clean_compile == 1 )); then 
+            make clean
+        fi
+
         source comp_env
         make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
         echo "Compiling CanDIAG - DONE!"
