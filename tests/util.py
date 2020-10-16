@@ -7,10 +7,8 @@ import sys
 import time
 import re
 
-
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'CCCma_tools', 'ensemble'))
 from canesm import CanESMensemble, RemoteError
-
 
 @dataclass
 class EnsInfo:
@@ -29,7 +27,6 @@ def generate_config_file(config_file: str) -> str:
         path to the base config file
 
     """
-
     git_sha = os.environ['CI_BUILD_REF']  # gitlab <9 (CI_COMMIT_SHA if we ever upgrade)
     short_sha = git_sha[0:8]
 
@@ -37,6 +34,9 @@ def generate_config_file(config_file: str) -> str:
     options['ver'] = git_sha
     options['runid'] = f"{options['runid']}-{short_sha}"
     options['run_directory'] = os.path.join(options['run_directory'], short_sha)
+
+    # get repo url so this can be done from user forks
+    options['repo'] = os.environ['CI_BUILD_REPO']
 
     newfile = f'{config_file.split(".")[0]}_{short_sha}.yaml'
     yaml.dump(options, open(newfile, 'w'))

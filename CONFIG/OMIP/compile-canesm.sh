@@ -15,6 +15,7 @@ Usage='Usage:
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
+exec_strg_dir=${CCRNSRC}/executables
 
 #==============
 # Parse CL Args
@@ -39,6 +40,9 @@ done
 # Source the config file
 . ${canesm_cfg_file}
 
+# define target names
+nemo_target=${exec_strg_dir}/${nemo_exec}
+
 #==================================
 # Run code checking and update logs
 #==================================
@@ -50,34 +54,59 @@ strict_check $flgs $runid compile canesm.cfg compile_${runid}
 # Compile CanNEMO
 #================
 echo "Compiling CanNEMO..."
-NEMO_build_dir=${CCRNSRC}/CanESM/CanNEMO/nemo/CONFIG
 
-if (( clean_compile == 1 )); then
-    # clean files to ensure clean compilation
-    NEMO_tmp_build_dirs="BLD WORK"
-    for tmpdir in $NEMO_tmp_build_dirs; do
-        dir2clean=${NEMO_build_dir}/${nemo_config}/${tmpdir}
-        [[ -d "$dir2clean" ]] && rm -rf $dir2clean 
-    done
+# build array of arguments for build-nemo 
+#   -> array needed to handle space delimited list that may come from add_key/del_key
+NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
+nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch} )
+[[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
+[[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
+(( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
+
+# compile and save nemo executable
+# Note: we may prefer to save the executable in the same way as the other executables
+echo 'build-nemo -p $CCRNSRC/executables -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+build-nemo -p $exec_strg_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
+
+echo "DONE!"
+echo "Check for compilation errors in .compile-canesm-* !"
+
+#===========================================================
+# Bundle Execs into tar file and save for archiving purposes
+#===========================================================
+# NOTE: this is ONLY done to maintain convention with the restart archiving system
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+
+# check that the target exists, else skip bundling
+#-------------------------------------------------
+if ! [[ -f $nemo_target ]]; then
+    echo "$nemo_target doesn't exist or points to a broken link! Skipping exec bundling..."
+    exit 1
 fi
 
-# navigate to build location and get compilation environment
-cd $NEMO_build_dir
-source comp_env
+# derive date string and set file prefix
+#---------------------------------------
+start_date=(${start_time//:/ }) # replace : with " " and turn into array
+start_year=${start_date[0]}     # first element will always be the year
+start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
 
-# build additional argument list
-add_nemo_opts=""
-[[ -n "$nemo_add_cpp_keys" ]] && add_nemo_opts+='add_key "'$nemo_add_cpp_keys'"'
-[[ -n "$nemo_del_cpp_keys" ]] && add_nemo_opts+='del_key "'$nemo_del_cpp_keys'"'
+if (( start_month == 1 )); then
+    # we start from a restart from start_year-1, at the end of the 12 month
+    save_year=$(( start_year - 1 ))
+    save_mnth=12
+else
+    # just use previous month
+    save_year=$start_year
+    save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+fi
+tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
 
-# compile
-./makenemo -j 12 -m $nemo_arch -n $nemo_config $add_nemo_opts > ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1
-echo "DONE!"
-
-# save exe
-save ${nemo_config}/BLD/bin/nemo.exe $nemo_exec
-
-# navigate back to working directory and link a build-nemo link
-cd $WRK_DIR
-rm -f build_nemo ; ln -s $NEMO_build_dir build_nemo
-echo "Check for compilation errors in .compile-canesm-* !"
+# create exetar file and save
+#-----------------------------
+cd $exec_strg_dir
+cp $nemo_target exetar_nemo.exe
+tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
+save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
+rm -f ${tar_prefix}_exetar.tar.gz
+rm -f exetar_*
+cd -

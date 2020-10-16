@@ -8,6 +8,9 @@ from canesm import CanESMensemble, CanESMsetup
 
 
 def test_build():
+    """
+        Setup continuous test run, failing if executables don't get compiled
+    """
 
     # get all the ci ensembles, and loop through, submitting each one
     for ensemble in get_test_ensembles():
@@ -20,22 +23,49 @@ def test_build():
         # get information on the ONE job (hard coded), a loop should be added if more ensemble members are added
         job = ens.jobs[0]
 
+        # initiate information about potential executables
+        atmos   = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}',
+                    'file_pattern' : 'mc_*_ab' }
+        coupler = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
+                    'file_pattern' : 'mc_*_cpl.exe'}
+        ocean   = { 'exists'   : False, 
+                    'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
+                    'file_pattern' : 'mc_*_nemo.exe' }
+
         if job.config == 'ESM':
-            exes = {'ab': False, 'cpl.exe': False, '_nemo.exe': False}
+            exes = {'atmos': atmos, 'coupler' : coupler, 'ocean' : ocean }
         elif job.config == 'AMIP':
-            exes = {'ab': False}
+            exes = {'atmos': atmos, 'coupler' : coupler}
         elif job.config == 'OMIP':
-            exes = {'_nemo.exe': False}
+            exes = {'ocean' : ocean }
         else:
             raise ValueError('unrecognized runmode')
 
-        # get list of executables created and check that the necessary ones were built
-        result = job.run_command(f'ls {job.runpath}')
-        for file in result.stdout.strip().split('\n'):
-            for key in exes:
-                if key in file:
-                    exes[key] = True
+        # check that the execs have been produced
+        check_for_exes(exes, job)
 
         # raise error if any failed
-        for key in exes:
-            assert exes[key]
+        for exe, exe_info in exes.items():
+            assert exe_info['exists'], f'{exe} executable not found! Did compilation fail?????'
+
+def check_for_exes(exes, job):
+    """
+        Given a dictionary describing the desired executables, confirm that they have been
+        compiled successfully
+    """
+    for exe, exe_info in exes.items():
+        # build suitable find command
+        #   - '-not xtype l' avoids broken links being returned
+        exe_pat  = exe_info['file_pattern']
+        file_loc = exe_info['location']
+        find_cmd = f'find {file_loc}/ -maxdepth 1 -not -xtype l -name "{exe_pat}"'
+
+        # check for existence of exec
+        find_output = job.run_command(find_cmd)
+
+        # find should have returned output if exe exists
+        if find_output.stdout.strip():
+            exe_info['exists'] = True
+    
