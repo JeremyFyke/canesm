@@ -68,21 +68,32 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
     end do ! loop 120
   end do ! loop 100
 
-  !> Bare fraction of each grid cell
+  !> **A.** Calculate bare/non-vegetated fraction of each grid cell
+  !!
   do i = il1,il2
    do j = 1,icc
         barefrac(i) = barefrac(i) - fcancmx(i,j)
    end do ! loop 140
   end do ! loop 130
 
-  !> Number of upper soil layers required to calculate avg fbnf_sw and tbar
+  !> **B.** Find number of upper soil layers required that lie within the bnfdepth meters (typically 0.5 m) to
+  !! be used to calculate average soil moisture dependence and temperature.
+  !! BNF is assumed to occur over the top bnfdepth meters of soil.
+  !!
   do k = 1,ignd-1
    do i = il1,il2
      if (bnfdpth > zbotw(i,k) .and. bnfdpth <= zbotw(i,k+1)) ntsl(i) = k
    end do ! loop 160
   end do ! loop 150
 
-  !> soil moisture function averaged over the layers above bnfdpth
+  !> **C.** Calculate average functional soil moisture dependence over ntsl layers
+  !! The soil moisture function is given by 
+  !!
+  !! \f$ f(\theta) =  max(0., min(1., \frac{\theta - \theta_{w}}{\theta_{fc} - \theta_{w}} ))      \f$ \n
+  !!
+  !! where \f$ \theta \f$ is the volumetric soil moisture, \f$ \theta_{fc} \f$ is the field capacity soil
+  !! moisture content, and \f$ \theta_{w} \f$ is the wilting point soil moisture content.
+
   do i = il1,il2
    do k = 1,ignd
     if (isand(i,k) /= -4 .and. isand(i,k) /= -3) then !exclude glacier & bedroc
@@ -93,7 +104,10 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
     fbnf_swavg(i) = sum(fbnf_sw(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 170
 
-  !> soil temperature function averaged over the layers above bnfdpth
+  !> **D.** Find average temperature over ntsl layers and do this by weighing the individual
+  !! layers assuming exonponential distn. of BNF bacteria using exp(-3z) (where z is the depth) 
+  !! just like it is done for finding averaging rooting zone soil temperature.
+  !! 
   do j = 1,icc
    do i = il1,il2
       if (fcancmx(i,j) > 0.0) then
@@ -127,6 +141,10 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
    end do ! loop 200
   end do ! loop 190
 
+  !> **E.** Find Q10 tempetaure function using this average temperature and Q10 of 2.0 \n
+  !! \f$ f(T) =  2^{(T-T_{opt,BNF})/10. } \f$
+  !!
+
   do i = il1,il2
       solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
       do j = 1,iccp1
@@ -134,7 +152,13 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       end do ! loop 230
   end do ! loop 220
 
-  !> BNF = coeff.*f(Tsoil)*f(fbnf_sw)
+  !> **F.** Find BNF over natural PFTs and crop PFTs separately using two different base rates 
+  !! multiplied by the soil moisture and temperature dependence functions \n
+  !! \f$ B_{NH4} =  \alpha_{c} f_{\theta} f(T) \f$ over crop PFTs, and \n
+  !! \f$ B_{NH4} =  \alpha_{n} f_{\theta} f(T) \f$ over natural PFTs, and \n
+  !! The subscript NH4 implies that BNF contributes to the ammonium pool.
+  !!
+
   do j = 1,iccp1
    if (j <= icc) then
       pftkind = ctempfts(j)
@@ -161,7 +185,8 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
    end do ! loop 250
   end do ! loop 240
 
-  !> Grid averaged BNF
+  !> **G.** Find grid averaged anthropogenic (over crops PFTs) and natural (over natural PFTs) BNF
+  !!
   do j = 1,icc
    do i = il1,il2
       pftkind = ctempfts(j)
@@ -183,13 +208,15 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
    end do ! loop 270
 end do ! loop 260
 
-  ! bare ground
+  !> **H.** Add bareground BNF which is zero so in essence loop 280 is not needed
+  !!
   do i = il1,il2
      bnf_natural(i) = bnf_natural(i) + barefrac(i) * bnfveg(i,iccp1)
      bnf(i) = bnf_anthrop(i) + bnf_natural(i)
   end do ! loop 280
 
-  !> Updating pools and checking the mass conservation
+  !> **I.** Update pools and check conservation
+  !!
   do j = 1,iccp1
    do i = il1,il2
 

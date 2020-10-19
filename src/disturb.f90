@@ -108,7 +108,7 @@ contains
     !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
-    logical, pointer :: Ncycle_on !< true if nitrogen cycle is on.
+    !logical, pointer :: Ncycle_on !< true if nitrogen cycle is on.
  
     real, intent(in) :: thliq(ilg,ignd)    !< liquid soil moisture content
     real, intent(in) :: THLW(ilg,ignd)   !< wilting point soil moisture content
@@ -274,7 +274,9 @@ contains
     real :: nrootltdt_ns(ilg,icc) !< N non-structural root litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nrootltdt_s(ilg,icc)  !< N structural root litter generated due to disturbance \f$(g N/m^2)\f$
  
-    Ncycle_on => c_switch%Ncycle_on
+    associate( &
+    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    )
     !
     !> initialize required arrays to zero, or assign value
 
@@ -927,6 +929,7 @@ contains
 
     lterm = temp
 
+    end associate
   end subroutine disturb
   !> @}
   ! ------------------------------------------------------------------------------------
