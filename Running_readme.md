@@ -42,8 +42,12 @@ on hare or brooks.
    - **`ver`**: defines the tag, commit/SHA1 checksum, or the branch from the CanESM "super repo" pointed to
      via the `repo` flag. (see Model versions section below);
    - **`config`**: is set to either `AMIP` for an Atmosphere run or `ESM` for a coupled run 
-   - **`runid`**: is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account!
-    See Notes below for further details.
+   - **`runid`**: is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account! 
+  
+    **NB**: You must source the local environment after running setup-canesm: 
+
+        . env_setup_file
+    See Notes below for further details.<br><br>
 
 2. **Create the job string**
 
