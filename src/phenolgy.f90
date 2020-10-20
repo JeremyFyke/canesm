@@ -187,7 +187,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   flhrloss = 0.0
   flhrloss_ns = 0.0
   flhrloss_s = 0.0
-  daylgtloss(i,j) = 0.0
+  daylgtloss = 0.0
   daylgtloss_ns = 0.0
   daylgtloss_s = 0.0
   re_alloc_sr2l = 0.0
