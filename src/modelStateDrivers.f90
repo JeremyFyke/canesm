@@ -534,7 +534,7 @@ contains
   !> Reads in the model initial conditions for both physics and biogeochemistry (if CTEM on)
   !> @author Joe Melton
 
-  subroutine read_initialstate (lonIndex,latIndex)
+  subroutine read_initialstate (latitude,lonIndex,latIndex)
 
     ! J. Melton
     ! Nov 2016
@@ -549,6 +549,7 @@ contains
     implicit none
 
     ! arguments
+    real, intent(in) :: latitude ! in degrees
     integer, intent(in) :: lonIndex, latIndex
 
     ! pointers:
@@ -810,7 +811,7 @@ contains
     LNZ0ROT           => class_rot%LNZ0ROT,             & !< real, dimension(:,:,:) : 
     CMASROT           => class_rot%CMASROT,             & !< real, dimension(:,:,:) : 
     ROOTROT           => class_rot%ROOTROT,             & !< real, dimension(:,:,:) : 
-    DLATROW           => class_rot%DLATROW,             & !< real, dimension(:)     : 
+    !DLATROW           => class_rot%DLATROW,             & !< real, dimension(:)     : 
     DLONROW           => class_rot%DLONROW,             & !< real, dimension(:)     : 
     RADJROW           => class_rot%RADJROW,             & !< real, dimension(:)     : Latitude of grid cell (positive north of equator) [rad] 
     Z0ORROW           => class_rot%Z0ORROW,             & !< real, dimension(:)     : 
@@ -829,11 +830,16 @@ contains
 
     ! ----------------------------
 
+    ! EC - FLAG: Pass latitude explicitly into routine to avoid using DLATROW which is now set in main_core_driver 
+    !            instead of in main_driver. Note as well that nlat offline is always 1.
+
     do i = 1,nlat
-      RADJROW(i) = DLATROW(i) * PI/180.
+      !RADJROW(i) = DLATROW(i) * PI/180.
       Z0ORROW(i) = 0.0
       GGEOROW(i) = 0.0
     end do
+
+    RADJROW = latitude * PI/180.
 
     !> GCROW,the GCM surface descriptor variable.  For land surfaces (including inland water) it has a value of -1.
 
@@ -2525,7 +2531,7 @@ contains
 
     implicit none
 
-    integer, intent(inout) :: metTimeIndex      !< Index to read from met file
+    integer, intent(in)  :: metTimeIndex        !< Index to read from met file
     integer, intent(out) :: iyear               !< Present year of simulation
     integer, intent(out) :: iday                !< Present day of simulation
     integer, intent(out) :: ihour               !< Present hour of simulation
