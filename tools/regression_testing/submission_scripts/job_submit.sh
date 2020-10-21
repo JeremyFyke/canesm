@@ -136,7 +136,7 @@ email="joe.melton@canada.ca"
 phi=65000
 
 # Set parameters according to the platform.
-HOSTID=$(hostname -A | sed -e 's/.*\(ppp[3-4]\).*/\1/')
+#HOSTID=$(hostname -A | sed -e 's/.*\(ppp[3-4]\).*/\1/')
 
 case "$HOSTID" in
   xc*)   platform=xc
@@ -594,7 +594,8 @@ wait
 # If necessary, stitch row/lat bands split across multiple output directories onto the full domain.
 
 echo 'Executing classic_stitch_netcdf.sh'
-time ~rec001/public/classic/classic_stitch_netcdf.sh $output_directory 32
+#time ~rec001/public/classic/classic_stitch_netcdf.sh $output_directory 32
+time ~rec001/public/classic/classic_stitch_netcdf_v4.sh $output_directory 32
 
 # If a configure.R file is present in the output directory, then submit job to run AMBER.
 
