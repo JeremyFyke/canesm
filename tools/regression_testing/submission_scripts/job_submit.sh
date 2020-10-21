@@ -534,6 +534,7 @@ if [ $platform = ppp ] ; then
   . ssmuse-sh -x /fs/ssm/hpco/exp/intelpsxe-cluster-19.0.3.199 -x /fs/ssm/hpco/exp/openmpi/openmpi-3.1.2--hpcx-2.4.0-mofed-4.6--intel-19.0.3.199
   . ssmuse-sh -x /fs/ssm/hpco/exp/openmpi-setup/openmpi-setup-0.1
   . ssmuse-sh -x /fs/ssm/hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
+  export HOSTID=$HOSTID # Needed for stitcher.
   export RUMPIRUN_ENV="LD_LIBRARY_PATH OMP_NUM_THREADS UCX_NET_DEVICES"
 else
   # Load performance profiling tools (CrayPat lite).
