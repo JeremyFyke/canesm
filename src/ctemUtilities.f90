@@ -379,7 +379,7 @@ contains
     use ctemStateVars,  only : vrot, ctem_tile, vgat
     use classStateVars, only : class_rot
     use generalUtils,   only : findDaylength
-    use peatlandsMod,   only : peatStorage
+    use peatlandsMod,   only : peatStorage, peatDepth
 
     implicit none
 
@@ -622,9 +622,9 @@ contains
               gavgltmsrow(i,m) = gavgltmsrow(i,m) + litrmsmossrow(i,m)
                             
               if (ipeatlandrow(i,m) == 1 .or. ipeatlandrow(i,m) == 2) then
-                ! For bogs and fens the peatdepth is set to the permeable soil depth
-                peatdeprow(i,m) = sdeprot(i,m) 
-
+                ! For bogs and fens find the peat depth
+                peatdeprow(i,m) = = peatDepth(peatSoilC(i)) ! only bogs and fens
+                
                 gavgscmsrow(i,m) = gavgscmsrow(i,m) + peatSoilCrow(i,m)!peatStorage(peatdeprow(i,m))
               end if 
               

@@ -375,6 +375,7 @@ end subroutine updateMossC
 
       !> Update peatland bottom layer depth for fens and bogs 
       if (ipeatlandgat(i) == 1 .or. ipeatlandgat(i) == 2) then
+        botlyr = 1
         do k = 1,ignd
           if (peatdepgat(i) < zbot(k)) exit
           botlyr = k
