@@ -436,11 +436,13 @@ contains
           tsoilo(i) = tsoilo(i) + tbar(i,lewtable(i)) * (ewtable(i) - zbotw(i,lewtable(i) - 1))
           tsoilo(i) = tsoilo(i) / ewtable(i)
           
-          do j = indexLastPermLayer,lewtable(i) + 1, - 1
-            tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
-          end do
-          tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) - ewtable(i)) 
-          tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
+          if (zbotw(i,indexLastPermLayer) - ewtable(i) > 0.) then ! water table is within soil permeable depth 
+            do j = indexLastPermLayer,lewtable(i) + 1, - 1
+              tsoila(i) = tsoila(i) + tbar(i,j) * delzw(i,j)
+            end do
+            tsoila(i) = tsoila(i) + tbar(i,lewtable(i)) * (zbotw(i,lewtable(i)) -         (i)) 
+            tsoila(i) = tsoila(i) / (zbotw(i,indexLastPermLayer) - ewtable(i))
+          end if 
 
         end if
 
@@ -470,8 +472,12 @@ contains
           else if (ewtable(i) >= 0.30) then ! deeper in the soil column
 
             ratescpo(i) = 0.0134 - 0.183 * exp(-18. * ewtable(i)) + 0.003 * ewtable(i)
-            ratescpa(i) = -0.183 * exp(-18. * peatdep(i)) + 0.003 * (peatdep(i) - wtable(i)) &
+            if (zbotw(i,indexLastPermLayer) - ewtable(i) > 0.) then ! water table is within soil permeable depth 
+              ratescpa(i) = -0.183 * exp(-18. * peatdep(i)) + 0.003 * (peatdep(i) - wtable(i)) &
                           + 0.183 * exp(-18. * ewtable(i))
+            else 
+              ratescpa(i) = 0.
+            end if 
             ! ratescpa(i)=-0.183*exp(-18*peatdep(i))+0.003*(peatdep(i)-wtable(i))+0.183*exp(-18*ewtable(i))-0.004504   ! for continuity
           end if
         else if (ipeatland(i) == 2) then ! fens
@@ -489,7 +495,11 @@ contains
           else if (ewtable(i) >= 0.30) then ! deeper in the soil column
 
             ratescpo(i) = 0.01512 - 1.12 * exp(-25 * ewtable(i))
-            ratescpa(i) = -1.12 * (exp(-25. * peatdep(i)) - exp(-25. * ewtable(i)))
+            if (zbotw(i,indexLastPermLayer) - ewtable(i) > 0.) then ! water table is within soil permeable depth 
+              ratescpa(i) = -1.12 * (exp(-25. * peatdep(i)) - exp(-25. * ewtable(i)))
+            else 
+              ratescpa(i) = 0.
+            end if 
           end if
         end if
 
