@@ -125,9 +125,8 @@ fi
 #-------------------------------
 if (( compile_diags == 1 )) ; then
 
-    # compare against reference library 
+    # compare against reference library at CANDIAG_REF_PATH
     user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
-    ref_candiag_src=/home/ords/crd/ccrn/rcs001/CanESM-REFLIBS/CanDIAG
     user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
     ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
     candiag_updates=0
@@ -143,7 +142,7 @@ if (( compile_diags == 1 )) ; then
         cd $invoke_dir
     }
     get_candiag_checksum_file $user_candiag_src $user_tmp_md5sum_file
-    get_candiag_checksum_file $ref_candiag_src $ref_tmp_md5sum_file
+    get_candiag_checksum_file $CANDIAG_REF_PATH $ref_tmp_md5sum_file
 
     # check for differences
     diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
@@ -171,9 +170,9 @@ if (( compile_diags == 1 )) ; then
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
-        ln -s ${ref_candiag_src}/build/bin bin
-        ln -s ${ref_candiag_src}/build/lib64 lib64
-        ln -s ${ref_candiag_src}/build/lib32 lib32
+        ln -s ${CANDIAG_REF_PATH}/build/bin bin
+        ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
+        ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
     fi
     cd $WRK_DIR
 
