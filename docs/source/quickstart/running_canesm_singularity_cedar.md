@@ -207,13 +207,17 @@ cd $SLURM_TMPDIR
 cp ~/project/$USER/canesm_input_data/piControl/* .
 cp ~/project/$USER/canesm_exes/* .                  # must have AGCM, CPL and nemo.exe
 
+# Load the correct modules
+module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+module unload intel openmpi
+
 # Create a conf. file that allows us to run the model in multiple program multiple data mode. 
 # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
 # number cannot exceed the resource request.
 
 CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif
 
-echo -e "0-15 singularity exec ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec $CONTAINER_IMAGE} ./nemo.exe" > run.conf
+echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
 
 # Launch the run
 export OMP_NUM_THREADS=1
