@@ -623,9 +623,9 @@ contains
                             
               if (ipeatlandrow(i,m) == 1 .or. ipeatlandrow(i,m) == 2) then
                 ! For bogs and fens find the peat depth
-                peatdeprow(i,m) = = peatDepth(peatSoilC(i)) ! only bogs and fens
+                peatdeprow(i,m) = peatDepth(peatSoilCrow(i,m)) ! only bogs and fens
                 
-                gavgscmsrow(i,m) = gavgscmsrow(i,m) + peatSoilCrow(i,m)!peatStorage(peatdeprow(i,m))
+                gavgscmsrow(i,m) = gavgscmsrow(i,m) + peatSoilCrow(i,m)
               end if 
               
               ! Add the moss C mass 
