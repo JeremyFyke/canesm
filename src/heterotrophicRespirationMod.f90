@@ -514,8 +514,10 @@ contains
         !! data from P.J.H. Richard (described in fig. 1, Frokling et al.(2001)
         !! conversion of peat into carbon with 48.7% (Mer Bleue unpublished data,
         !! Moore)
+        !! The oxic portion is limited by the total peat depth in case the water 
+        !! table is below the peat and in the permeable soil depth.
 
-        Cso(i) = peatStorage(ewtable(i))
+        Cso(i) = peatStorage(min(ewtable(i),peatdep(i))
         Csa(i) = peatStorage(peatdep(i)) - Cso(i)
         
         !> Find the soil respiration rate in Cso and Csa umol/m2/s.
