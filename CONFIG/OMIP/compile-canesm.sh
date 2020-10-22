@@ -80,7 +80,8 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # check that the target exists, else skip bundling
 #-------------------------------------------------
 if ! [[ -f $nemo_target ]]; then
-    echo "$nemo_target doesn't exist or points to a broken link! Skipping exec bundling..."
+    echo "$nemo_target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
+    echo "It is likely that the compilation failed for $target!"
     exit 1
 fi
 
