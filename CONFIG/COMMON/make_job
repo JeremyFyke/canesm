@@ -111,8 +111,7 @@ ln -s ${WRK_DIR}/${target_agcm_nl}
 mod_nl modl.dat_${runid} ioztyp     \
                          ioxtyp     \
                          NRFP       \
-                         nnode_a    \ 
-                         sdn        \
+                         nnode_a    \
                          lndcvrmod
 save ${target_agcm_nl} mc_${runid}_${start_year}_m${start_month}_modl.dat
 unset NRFP
