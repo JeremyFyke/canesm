@@ -91,7 +91,8 @@ rm -f $jobdefs
 pushd $make_job_temp_dir
 
 #-- AGCM namelist
-target_agcm_nl=modl.dat_${runid}
+target_agcm_nl=${WRK_DIR}/modl.dat_${runid}
+target_agcm_nl_basename=$(basename ${target_agcm_nl})
 
 # determine the number of radiative forcing calls
 # 	Note: this is currently duplicated in the basefile
@@ -107,13 +108,16 @@ case $RF_SCENARIO in
 esac
 
 # make the modifications
-ln -s ${WRK_DIR}/${target_agcm_nl}
-mod_nl modl.dat_${runid} ioztyp     \
-                         ioxtyp     \
-                         NRFP       \
-                         nnode_a    \
-                         lndcvrmod
-save ${target_agcm_nl} mc_${runid}_${start_year}_m${start_month}_modl.dat
+cp $target_agcm_nl $target_agcm_nl_basename
+mod_nl $target_agcm_nl_basename ioztyp     \
+                                ioxtyp     \
+                                NRFP       \
+                                nnode_a    \
+                                lndcvrmod
+
+# save modified namelist and overwrite the original (unmod'd version)
+cp -f $target_agcm_nl_basename $target_agcm_nl
+save $target_agcm_nl_basename $target_agcm_nl_basename
 unset NRFP
 
 #-- CanCPL namelist
@@ -136,6 +140,8 @@ mod_nl nl_coupler_par windstress_remap              \
                       nlat_o
 save nl_coupler_par nl_coupler_par
 unset env_runid
+unset nlon_o
+unset nlat_o
 
 #TODO: add namelist configuration from other tools here
 # (i.e. inline nl and phys parm nl in save/tapeload restarts)
