@@ -39,6 +39,7 @@ to speed by working through external documentation, such as (but not limited to)
 - `Git - working with remotes <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes>`_
 - `Atlassian - git merge conflicts <https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts>`_
 - `Github - resolving merge conflicts from the command line <https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line>`_
+- `Atlassian - forking workflows <https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow>`_
 
 Forking Workflow
 ----------------
