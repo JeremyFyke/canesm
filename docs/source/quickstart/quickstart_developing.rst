@@ -72,7 +72,7 @@ Making Changes
         .. code-block:: shell
 
             git sbranch BRANCH-NAME     # create the branch without checking it out
-            git schecktout BRANCH-NAME  # check it out
+            git scheckout BRANCH-NAME  # check it out
 
 4. **Add and commit the changes**
 
@@ -166,9 +166,9 @@ Making Changes
     accepted and merged into ``develop_canesm``.
 
 Deleting old branches
-+++++++++++++++++++++
+^^^^^^^^^^^^^^^^^^^^^
 
-It is recommended that users clena old branches from their repositories 
+It is recommended that users clean old branches from their repositories 
 once the changes are merged into the main repo's main branch. To do this
 across submodules, both locally and on the remote pointed to via ``origin``
 
