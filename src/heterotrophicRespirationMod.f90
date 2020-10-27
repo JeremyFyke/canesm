@@ -517,7 +517,7 @@ contains
         !! The oxic portion is limited by the total peat depth in case the water 
         !! table is below the peat and in the permeable soil depth.
 
-        Cso(i) = peatStorage(min(ewtable(i),peatdep(i))
+        Cso(i) = peatStorage(min(ewtable(i),peatdep(i)))
         Csa(i) = peatStorage(peatdep(i)) - Cso(i)
         
         !> Find the soil respiration rate in Cso and Csa umol/m2/s.
