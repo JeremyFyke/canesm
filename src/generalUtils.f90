@@ -39,12 +39,6 @@ contains
 
     character( * ), intent(in), optional :: errmsg
 
-    !real, pointer, dimension(:) :: DLONROW !<
-    !real, pointer, dimension(:) :: DLATROW !<
-    !real, pointer, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
-    !real, pointer, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
-    !logical, pointer            :: projectedGrid
-
     associate( &
     DLATROW         => class_rot%DLATROW,               & !< real, dimension(:) : 
     DLONROW         => class_rot%DLONROW,               & !< real, dimension(:) : 
@@ -257,12 +251,6 @@ contains
     real :: hour
     real :: cosz    !< Cosine of the zenith angle
 
-    !real, pointer, dimension(:) :: RADJROW !< Latitude of grid cell (positive north of equator) [rad]
-    !real, pointer, dimension(:) :: CSZROW  !< Cosine of solar zenith angle [ ]
-    !real, pointer, dimension(:) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
-    !real, pointer, dimension(:) :: XDIFFUS !< Fraction of diffused radiation
-    !real, pointer, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
-
     associate( &
     RADJROW => class_rot%RADJROW,                       & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
     CSZROW => class_rot%CSZROW,                         & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
@@ -345,18 +333,6 @@ contains
     integer, intent(in) :: nmtest
     integer, intent(in) :: nltest
     integer, intent(in) :: iday
-    !real, pointer, dimension(:,:)  :: ftable      !< Depth to frozen water table (m)
-    !real, pointer, dimension(:,:)  :: actlyr      !< Active layer depth (m)
-    !real, pointer, dimension(:) :: dlatrow        !< Latitude (degrees)
-    !real, pointer, dimension(:,:,:) :: tbarrot    !< Temperature of soil layers [K]
-    !integer, pointer, dimension(:,:,:) :: isndrot !< Sand content flag, used to delineate non-soils.
-    !real, pointer, dimension(:,:,:) :: thicrot    !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    !real, pointer, dimension(:,:,:) :: thlqrot    !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    !real, pointer, dimension(:,:,:) :: dlzwrot    !< Permeable thickness of soil layer [m]
-    !real, pointer, dimension(:) :: delz           !< Overall thickness of soil layer [m]
-    !real, pointer, dimension(:,:,:) :: thmrot     !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
-    !real, pointer, dimension(:,:) :: actLyrThisYr !< Annual active layer depth maximum starting from summer solstice for the present year (m)
-    !real, pointer, dimension(:,:) :: maxAnnualActLyr !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
 
     integer :: i, j, m
 
@@ -488,49 +464,6 @@ contains
     ! arguments
     integer, intent(in) :: lonIndex       !< Index of the longitude of this cell
     integer, intent(in) :: latIndex       !< Index of the latitude of this cell
-    ! pointers:
-    !real, pointer, dimension(:,:,:) :: FCANROT
-    !real, pointer, dimension(:,:)   :: FAREROT
-    !real, pointer, dimension(:,:,:) :: TBARROT
-    !real, pointer, dimension(:,:,:) :: THLQROT
-    !real, pointer, dimension(:,:,:) :: THICROT
-    !real, pointer, dimension(:,:)   :: TCANROT
-    !real, pointer, dimension(:,:)   :: TSNOROT
-    !real, pointer, dimension(:,:)   :: TPNDROT
-    !real, pointer, dimension(:,:)   :: ZPNDROT
-    !real, pointer, dimension(:,:)   :: RCANROT
-    !real, pointer, dimension(:,:)   :: SCANROT
-    !real, pointer, dimension(:,:)   :: SNOROT
-    !real, pointer, dimension(:,:)   :: ALBSROT
-    !real, pointer, dimension(:,:)   :: RHOSROT
-    !real, pointer, dimension(:,:)   :: GROROT
-
-    !logical, pointer :: ctem_on
-    !logical, pointer :: PFTCompetition
-    !logical, pointer :: lnduseon
-    !real, pointer, dimension(:,:,:) :: fcancmxrow
-    !real, pointer, dimension(:,:,:) :: gleafmasrow
-    !real, pointer, dimension(:,:,:) :: bleafmasrow
-    !real, pointer, dimension(:,:,:) :: stemmassrow
-    !real, pointer, dimension(:,:,:) :: rootmassrow
-    !real, pointer, dimension(:,:) :: twarmm
-    !real, pointer, dimension(:,:) :: tcoldm
-    !real, pointer, dimension(:,:) :: gdd5
-    !real, pointer, dimension(:,:) :: aridity           !< aridity index, ratio of potential evaporation to precipitation
-    !real, pointer, dimension(:,:) :: srplsmon          !< number of months in a year with surplus water i.e.precipitation more than potential evaporation
-    !real, pointer, dimension(:,:) :: defctmon          !< number of months in a year with water deficit i.e.precipitation less than potential evaporation
-    !real, pointer, dimension(:,:) :: anndefct          !< annual water deficit (mm)
-    !real, pointer, dimension(:,:) :: annsrpls          !< annual water surplus (mm)
-    !real, pointer, dimension(:,:) :: annpcp            !< annual precipitation (mm)
-    !real, pointer, dimension(:,:) :: dry_season_length !< length of dry season (months)
-    !real, pointer, dimension(:,:,:,:) :: litrmassrow
-    !real, pointer, dimension(:,:,:,:) :: soilcmasrow
-    !integer, pointer, dimension(:,:,:) :: lfstatusrow
-    !integer, pointer, dimension(:,:,:) :: pandaysrow
-    !real, pointer, dimension(:,:) :: Cmossmas          !< C in moss biomass, \f$kg C/m^2\f$
-    !real, pointer, dimension(:,:) :: litrmsmoss        !< moss litter mass, \f$kg C/m^2\f$
-    !real, pointer, dimension(:,:) :: dmoss             !< depth of living moss (m)
-    !real, pointer, dimension(:,:) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size
@@ -539,7 +472,7 @@ contains
     character(len = 10)                 :: lonchar, latchar, checksumchar !< string representations
     character(len = 500)                :: buffer, filename
 
-    ! point pointers:
+    ! Associate names with variables defined in derived types.
     associate( &
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
