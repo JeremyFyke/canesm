@@ -31,7 +31,7 @@ Making Changes
         git clone --recursive git@GIT_ADDRESS.git
 
     where ``git@GIT_ADDRESS.git`` is to be replaced with the desired remote
-    url - for example:
+    address - for example:
     
     - ``git@gitlab.science.gc.ca:CanESM/CanESM5.git``: central, internal ECCC repository
     - ``git@gitlab.com:cccma/canesm.git``: central, public repository

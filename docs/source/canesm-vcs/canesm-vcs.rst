@@ -5,7 +5,7 @@ CanESM Version Control System
 
     this document is not meant to replace the vast amount of ``git``
     documentation that exists online. ``git`` is an extensive, yet will
-    documented tool that is utilized by millions of people a day - thus many of
+    documented tool that is utilized by millions of people a day. As a result, many of
     the questions and problems users may run into have already been asked and
     solved online.
 
@@ -15,7 +15,7 @@ to be aware of some additional ``git`` topics, over and above basic concepts. Th
 provide guidance in this regard. 
 
 Git Resources and Important Terms 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+---------------------------------
 In order to work with the CanESM code-base effectively, it the resposibility of developers to have at least a
 working understanding of various ``git`` concepts. Specifically, developers should be comfortable with the following
 terms:
@@ -39,17 +39,41 @@ to speed by working through external documentation, such as (but not limited to)
 - `Git - working with remotes <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes>`_
 - `Atlassian - git merge conflicts <https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts>`_
 - `Github - resolving merge conflicts from the command line <https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line>`_
-- `Atlassian - forking workflows <https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow>`_
 
 Forking Workflow
 ----------------
 
-.. note::
+In an effort to keep the "central" repository clean (as opposed to one
+containing hundreds of orphaned branches) and avoid problems such as one
+developer deleting another's branch, the CanESM development workflow has been
+changed to a forking model, or a "Forking Workflow". In addition to keeping the
+central CanESM repository in a cleaner and better controlled state, this workflow 
+also brings CanESM development more inline with open source development methods.
 
-    TODO:
-    Add notes on why we use a forking workflow, and a brief summary of what it is, along with external 
-    resources and then provide a link to the more comprehensive CanESM forking workflow document. Try 
-    to embed videos?
+For developers who are not familiar with this workflow, they are encouraged to take
+a look at the following documentation (or do their own digging online):
+
+- `Atlassian - Forking Workflows <https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow>`_
+- `Medium - Git Forking Workflow <https://medium.com/dev-genius/git-forking-workflow-bbba0226d39c>`_
+
+of particular note, readers are directed to the `Atlassian documentation
+<https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow>`_,
+as it provides a detailed, yet parseable description. 
+
+
+What is an Forking Workflow?
+""""""""""""""""""""""""""""
+Prior to discussing what a "fork" is, it is worth laying out what a "remote"
+repository is versus an on-disk repository. For most of us, when we imagine 
+what a repository is, we think of an on-disk one, or a "local" repository.
+
+Working with CanESM Forks
+"""""""""""""""""""""""""
+
+.. toctree::
+    :maxdepth: 2
+
+    canesm-forks.rst 
 
 Interacting with the Submodules
 -------------------------------
