@@ -100,7 +100,7 @@ fi
 # generate sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
 if [[ ! -f "$cppdef_sizes_file" ]]; then
     printf "\ngenerating $cppdef_sizes_file from $MODEL_JOB\n"
-    source activate /home/rcs001/.conda/envs/py3_canesm-inf_v1
+    source activate py3_canesm-inf_beta
     set_sizes modl.dat_${runid} $cppdef_sizes_file
     source deactivate
 else
