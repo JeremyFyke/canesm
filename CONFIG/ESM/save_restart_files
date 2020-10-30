@@ -67,7 +67,7 @@ start_month=${start_date[1]:-1}
 
 # derive date_out from start_year/start_month
 if [ $start_month -eq 1 ] ; then
-  year_out=`expr $start_year - 1`
+  year_out=`echo $start_year | awk '{printf "%04d",$1-1}'`
   month_out=12
 else
   year_out=$start_year
