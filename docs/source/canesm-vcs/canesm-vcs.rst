@@ -12,7 +12,10 @@ CanESM Version Control System
 Due to the complexities and size of the CanESM code-base, combined with the collaborative 
 nature of the respository, interacting with and contributing to it requires users and developers
 to be aware of some additional ``git`` topics, over and above basic concepts. This document aims to 
-provide guidance in this regard. 
+provide guidance in this regard. Specifically, it contains guidance on:
+
+- :ref:`The Forking Workflow <Forking Workflow>`
+- :ref:`Interacting with Submodules <Interacting with the Submodules>`
 
 Git Resources and Important Terms 
 ---------------------------------
@@ -42,7 +45,6 @@ to speed by working through external documentation, such as (but not limited to)
 
 Forking Workflow
 ----------------
-
 In an effort to keep the "central" repository clean (as opposed to one
 containing hundreds of orphaned branches) and avoid problems such as one
 developer deleting another's branch, the CanESM development workflow has been
@@ -79,7 +81,7 @@ permissions. Typically, these remotes are hosted on an internet server, such as:
 
 but they can also be stored on local servers. Regardless of where they are
 located, developers typically work with their own local repos and then
-push/pull changes to and from remotes in order to share changes across users. 
+push/pull changes to and from remotes in order to share changes. 
 
 Now, **in a non-forking workflow there is typically only one remote
 repository** which developers clone from and push/pull changes to and from.
@@ -96,13 +98,13 @@ Under this non-forking workflow, it is easy for a team of developers to share
 their code through one remote, however, this model can break down when:
 
 - the number of development branches and developers gets large or
-- external developers wish to contribute to the code-base
+- external developers wish to contribute to the code-base.
 
 The first condition can result in a large number of orphaned branches in the
 central repo, or worse, lead to one developer overwritting/deleting a
 colleague's changes. The second condition causes problems because it requires
 explicitly giving external developers access to your central repository, but
-depending on the code base/location of the remote that may not be advised or
+depending on the code base and location of the remote, that may not be advised or
 possible. 
 
 To avoid these problems, we tag in the forking workflow. In summary, what this
@@ -122,16 +124,33 @@ the central one). A schematic of this workflow is shown below:
 
 Now, it goes without saying that visually, this information flow looks notably more 
 complex than the single remote workflow. However, practically, the differences
-experience by the developer are minor, with the main differences being that:
+experienced by the developer are minor, with the main differences being that:
 
 - developers need to be aware of what remote they are interacting with, and
 - how to update their fork when the central repo is updated
+
+On a day to day basis, developers will typically still only interact with **one** 
+remote (their personal fork), and only need to interact with the central repo 
+when making merge requests or pulling in changes.
 
 With a general idea as to what a forking workflow is, developers are directed
 to the next section for guidance on working with forks in the CanESM repository.
 
 Working with CanESM Forks
 ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In working with forks in the CanESM context, there are a few things to note:
+
+1. Each developer must now fork the CanESM source code in order to contribute. The central repository
+   has had its permissions severly restricted so only a small number of people will have access 
+   to it - **most developers will NOT be able to push changes to the central repo**
+2. For developers who wish to contribute to CanESM, **they must make merge requests from their personal forks**. 
+3. Periodically, **developers will need to manually update** ``develop_canesm`` **on their fork**.  
+4. User forks are to be used for development. **All production runs MUST continue to occur 
+   from clones/setups off the central repo**.
+5. Issues should continue to be posted on the central repository.
+
+For more specific, pratical guidance, developers are directed to the following links:
 
 .. toctree::
     :maxdepth: 2
