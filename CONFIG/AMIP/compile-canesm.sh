@@ -165,6 +165,7 @@ if (( compile_diags == 1 )) ; then
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
+        make clean # clean existing dirs/links
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
         ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
         ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
