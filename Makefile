@@ -73,7 +73,7 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
 else ifeq ($(mode), cray)
 	# Wrapper to the default Fortran compiler loaded via a module. The following is specific to the Cray compiler.
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
@@ -87,9 +87,9 @@ else ifeq ($(mode), ppp)
         # Include/library flags for Open MPI should NOT be specified as the appropriate ones should be available via the wrapper.
 	COMPILER = mpif90
         # Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
         # For debugging:
-        #FFLAGS = -DPARALLEL -r8 -g -O1 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -fpe0 -module $(ODIR)
+        #FFLAGS = -DPARALLEL -r8 -g -O1 -mp1 -xCORE-AVX2 -align array64byte -init=snan,arrays -traceback -fpe0 -module $(ODIR)
         # Library Flags for netCDF.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else ifeq ($(mode), parallel)
