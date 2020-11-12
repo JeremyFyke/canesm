@@ -89,7 +89,7 @@ else ifeq ($(mode), ppp)
         # Fortran Flags.
 	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
         # For debugging:
-        #FFLAGS = -DPARALLEL -r8 -g -O1 -mp1 -xCORE-AVX2 -align array64byte -init=snan,arrays -traceback -fpe0 -module $(ODIR)
+        #FFLAGS = -DPARALLEL -r8 -g -O0 -mp1 -xCORE-AVX2 -align array64byte -init=snan,arrays -traceback -fpe0 -module $(ODIR)
         # Library Flags for netCDF.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else ifeq ($(mode), parallel)
@@ -108,6 +108,8 @@ else ifeq ($(mode), ppp_serial)
 	ODIR = objectFiles
 	# Fortran Flags.
 	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	# For debugging:
+	#FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -finit-real=snan -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
 	IFLAGS = -I$(CPATH)
 	# Library Flags
@@ -119,6 +121,8 @@ else
 	ODIR = objectFiles
 	# Fortran Flags.
 	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	# For debugging:
+	#FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -finit-real=snan -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
 	IFLAGS = -I/usr/include
 	# Library Flags
