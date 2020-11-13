@@ -5,7 +5,7 @@
 !!unless otherwise mentioned all pools are in g.N/m2
 !!unless otherwise mentioned all fluxes are in units of g.N/m2.day
 !!
-subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass,    &
+subroutine  balnit (il1, il2, iday, leapnow, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf, nh4_mass, pnh4_mass,    &
                     nh4_mass_g, pnh4_mass_g, no3_mass, pno3_mass, no3_mass_g, pno3_mass_g, ngleafmas, pngleafmas,         &
                     ngleafmas_g, pngleafmas_g, ngleafmas_ns, pngleafmas_ns, ngleafmas_ns_g, pngleafmas_ns_g, ngleafmas_s, &
                     pngleafmas_s, ngleafmas_s_g, pngleafmas_s_g, nbleafmas, pnbleafmas, nbleafmas_g, pnbleafmas_g,        &
@@ -33,6 +33,7 @@ implicit none
 integer,intent(in) :: il1  !<il1=1
 integer,intent(in) :: il2  !<il2=ilg
 integer,intent(in) :: iday !<day of year
+logical,intent(in) :: leapnow   !< true if this year is a leap year. Only used if the switch 'leap' is true.
 real,dimension(ilg,iccp1),intent(in)    :: nh4_mass         !<pools (after being updated) : ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nh4_mass_g       !<pools (after being updated) : grid avg. NH4+ mass (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1),intent(in)    :: no3_mass         !<pools (after being updated) : nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
