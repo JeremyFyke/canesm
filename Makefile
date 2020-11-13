@@ -120,9 +120,9 @@ else
 	mode = serial
 	ODIR = objectFiles
 	# Fortran Flags.
-	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	#FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# For debugging:
-	#FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -finit-real=snan -fbounds-check -J$(ODIR) #-Wall -Wextra
+	FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -finit-real=snan -fbounds-check -J$(ODIR) #-Wall -Wextra
 	# Include Flags.
 	IFLAGS = -I/usr/include
 	# Library Flags
