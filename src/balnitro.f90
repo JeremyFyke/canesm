@@ -27,73 +27,40 @@ subroutine  balnit (il1, il2, iday, radj, nfertil, appl_fert, appl_fert_g, ndepo
 use classicParams, only : ilg, ntolerance, icc, deltat, iccp1, ctempfts, pi, fertstd, fertend
 !
 implicit none
-!
-character(8) :: pftkind
+
+! Arguments (in)
+
 integer,intent(in) :: il1  !<il1=1
 integer,intent(in) :: il2  !<il2=ilg
 integer,intent(in) :: iday !<day of year
-integer i, j, k
-integer,dimension(ilg,icc)              :: lfstatus       !<integer indicating leaf status or mode
-real diff1, diff2, diff3
 real,dimension(ilg,iccp1),intent(in)    :: nh4_mass         !<pools (after being updated) : ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(inout) :: pnh4_mass        !<pools (before being updated): nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nh4_mass_g       !<pools (after being updated) : grid avg. NH4+ mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnh4_mass_g      !<pools (before being updated): grid avg. NH4 mass (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1),intent(in)    :: no3_mass         !<pools (after being updated) : nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(inout) :: pno3_mass        !<pools (before being updated): nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: no3_mass_g       !<pools (after being updated) : grid avg. NO3- pool (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pno3_mass_g      !<pools (before being updated): grid avg. NO3- pool (\f$g N/m^2\f$)
-
 real,dimension(ilg,icc),intent(in)      :: ngleafmas        !<pools (after being updated) : green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pngleafmas       !<pools (before being updated): green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: ngleafmas_g      !<pools (after being updated) : grid avg. green leaf nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pngleafmas_g     !<pools (before being updated): grid avg. green leaf nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: ngleafmas_ns     !<pools (after being updated) : non-structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pngleafmas_ns    !<pools (before being updated): non-structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: ngleafmas_ns_g   !<pools (after being updated) : grid avg. non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pngleafmas_ns_g  !<pools (before being updated): grid avg. non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: ngleafmas_s_g    !<pools (after being updated) : grid avg. structural green leaf nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pngleafmas_s_g   !<pools (before being updated): grid avg. structural green leaf nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: ngleafmas_s      !<pools (after being updated) : structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pngleafmas_s     !<pools (before being updated): structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nbleafmas        !<pools (after being updated) : brown leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnbleafmas       !<pools (before being updated): brown leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nbleafmas_g      !<pools (after being updated) : grid avg. brown leaf nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnbleafmas_g     !<pools (before being updated): grid avg. brown leaf nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nstemmass        !<pools (after being updated) : stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnstemmass       !<pools (before being updated): stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nstemmass_g      !<pools (after being updated) : grid avg. stem nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnstemmass_g     !<pools (before being updated): grid avg. stem nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nstemmass_ns     !<pools (after being updated) : non-structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnstemmass_ns    !<pools (before being updated): non-structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nstemmass_ns_g   !<pools (after being updated) : grid avg. non-structural stem nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnstemmass_ns_g  !<pools (before being updated): grid avg. non-structural stem nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nstemmass_s      !<pools (after being updated) : structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnstemmass_s     !<pools (before being updated): structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nstemmass_s_g    !<pools (after being updated) : grid avg. structural stem nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnstemmass_s_g   !<pools (before being updated): grid avg. structural stem nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nrootmass        !<pools (after being updated) : root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnrootmass       !<pools (before being updated): root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nrootmass_g      !<pools (after being updated) : grid avg. root nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnrootmass_g     !<pools (before being updated): grid avg. root nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nrootmass_ns     !<pools (after being updated) : non-structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-real,dimension(ilg,icc),intent(inout)   :: pnrootmass_ns    !<pools (before being updated): non-structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nrootmass_ns_g   !<pools (after being updated) : grid avg. non-structural root nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnrootmass_ns_g  !<pools (before being updated): grid avg. non-structural root nitrogen mass (\f$g N/m^2\f$)
 real,dimension(ilg,icc),intent(in)      :: nrootmass_s      !<pools (after being updated) : structural root nitrogen mass for individual PFTs ()\f$g N/m^2\f)
-real,dimension(ilg,icc),intent(inout)   :: pnrootmass_s     !<pools (before being updated): structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nrootmass_s_g    !<pools (after being updated) : grid avg. structural root nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnrootmass_s_g   !<pools (before being updated): grid avg. structural root nitrogen mass (\f$g N/m^2\f$)
-
 real,dimension(ilg,iccp1),intent(in)    :: nlitrmass        !<pools (after being updated) : litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(inout) :: pnlitrmass       !<pools (before being updated): litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: nlitrmass_g      !<pools (after being updated) : grid avg. litter nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: pnlitrmass_g     !<pools (before being updated): grid avg. litter nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
 real,dimension(ilg,iccp1),intent(in)    :: soilnmas         !<pools (after being updated) : soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-real,dimension(ilg,iccp1),intent(inout) :: psoilnmas        !<pools (before being updated): soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
 real,dimension(ilg),intent(in)          :: soilnmas_g       !<pools (after being updated) : grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
-real,dimension(ilg)                     :: psoilnmas_g      !<pools (before being updated): grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
-
 real,dimension(ilg,iccp1),intent(in)    :: nitrifveg        !<nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
 real,dimension(ilg),intent(in)          :: nitrif           !<grid avg. nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$
 real,dimension(ilg,iccp1),intent(in)    :: denitveg         !<total denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -103,8 +70,6 @@ real,dimension(ilg),intent(in)          :: bnf              !<grid avg. total bn
 real,dimension(ilg),intent(in)          :: ndeposit         !<nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
 real,dimension(ilg),intent(in)          :: radj             !<latitude in radians
 real,dimension(ilg),intent(in)          :: nfertil          !<nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
-real,dimension(ilg,iccp1)               :: appl_fert        !<applied nitrogen fertilizer \f$(g N /m^2 cropland day\f$
-real,dimension(ilg)                     :: appl_fert_g      !<grid avg. applied nitrogen fertilizer \f$(g N /m^2 day\f$
 real,dimension(ilg,iccp1),intent(in)    :: nvolveg          !<nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
 real,dimension(ilg),intent(in)          :: nvol             !<grid avg. nitrogen volatilization loss from the nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
 real,dimension(ilg,iccp1),intent(in)    :: nleachveg        !<nitrogen leaching from nitrate pool (\f$g N/m^2s\f$)
@@ -163,6 +128,43 @@ real,dimension(ilg),intent(in)          :: nimmobil_nh4     !<grid avg. N immobi
 real,dimension(ilg),intent(in)          :: nimmobil_no3     !<grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
 real,dimension(ilg,icc),intent(in)      :: ntchlveg         !<net change in gleaf biomass after auto. resp. & allocation
 
+! Updates
+real,dimension(ilg,iccp1),intent(inout) :: pnh4_mass        !<pools (before being updated): nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(inout) :: pno3_mass        !<pools (before being updated): nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pngleafmas       !<pools (before being updated): green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pngleafmas_ns    !<pools (before being updated): non-structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pngleafmas_s     !<pools (before being updated): structural green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnbleafmas       !<pools (before being updated): brown leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnstemmass       !<pools (before being updated): stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnstemmass_ns    !<pools (before being updated): non-structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnstemmass_s     !<pools (before being updated): structural stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnrootmass       !<pools (before being updated): root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnrootmass_ns    !<pools (before being updated): non-structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,icc),intent(inout)   :: pnrootmass_s     !<pools (before being updated): structural root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(inout) :: pnlitrmass       !<pools (before being updated): litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1),intent(inout) :: psoilnmas        !<pools (before being updated): soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+
+! Local
+character(8) :: pftkind
+integer i, j, k
+integer,dimension(ilg,icc)              :: lfstatus       !<integer indicating leaf status or mode
+real diff1, diff2, diff3, doy
+real,dimension(ilg)                     :: pnh4_mass_g      !<pools (before being updated): grid avg. NH4 mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pno3_mass_g      !<pools (before being updated): grid avg. NO3- pool (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pngleafmas_g     !<pools (before being updated): grid avg. green leaf nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pngleafmas_ns_g  !<pools (before being updated): grid avg. non-structural green leaf nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pngleafmas_s_g   !<pools (before being updated): grid avg. structural green leaf nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnbleafmas_g     !<pools (before being updated): grid avg. brown leaf nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnstemmass_g     !<pools (before being updated): grid avg. stem nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnstemmass_ns_g  !<pools (before being updated): grid avg. non-structural stem nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnstemmass_s_g   !<pools (before being updated): grid avg. structural stem nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnrootmass_g     !<pools (before being updated): grid avg. root nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnrootmass_ns_g  !<pools (before being updated): grid avg. non-structural root nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnrootmass_s_g   !<pools (before being updated): grid avg. structural root nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: pnlitrmass_g     !<pools (before being updated): grid avg. litter nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
+real,dimension(ilg)                     :: psoilnmas_g      !<pools (before being updated): grid avg. soil organic nitrogen mass (\f$g N/m^2\f$)
+real,dimension(ilg,iccp1)               :: appl_fert        !<applied nitrogen fertilizer \f$(g N /m^2 cropland day\f$
+real,dimension(ilg)                     :: appl_fert_g      !<grid avg. applied nitrogen fertilizer \f$(g N /m^2 day\f$
 real,dimension(ilg,icc) :: temp_ns        !<temporary variable to store N netchange associated with non-structural pools
 real,dimension(ilg,icc) :: temp_s         !<temporary variable to store N netchange associated with structural pools
 real,dimension(ilg,icc) :: temp_litr_ns   !<temporary variable to store N litter associated with non-structural pools
@@ -174,20 +176,24 @@ temp_s(:,:) = 0.0
 temp_litr_ns(:,:)= 0.0
 temp_litr_s(:,:) = 0.0
 
-
 !-------------------------------------------------------------------
 !to check N budget we go through each pool for each vegetation type.
 !
 !
 !!----------NH4+ (i.e., ammonium) pool
-
+if (leapnow) then
+  doy = 366.
+else
+  doy = 365.
+end if 
+ 
 do 100 j = 1, iccp1
    do 110 i = il1, il2
         diff1 = 0.0
         diff1 = abs( nh4_mass(i,j) - (  pnh4_mass(i,j)         &
                                       + bnfveg(i,j)            &
                                       + appl_fert(i,j)         &
-                                      + (0.5*ndeposit(i)/365.) &
+                                      + (0.5*ndeposit(i)/doy) &
                                       - nvolveg(i,j)           &
                                       - nitrifveg(i,j)         &
                                       - no_nitveg(i,j)         &
@@ -233,7 +239,7 @@ do 120 j = 1, iccp1
     do 130 i = il1, il2
        diff1 = 0.0
        diff1 = abs(no3_mass(i,j)- (  pno3_mass(i,j)         &
-                                   + (0.5*ndeposit(i)/365.) &
+                                   + (0.5*ndeposit(i)/doy) &
                                    + nitrifveg(i,j)         &
                                    - denitveg(i,j)          &
                                    - nleachveg(i,j)         &
@@ -246,7 +252,7 @@ do 120 j = 1, iccp1
           write(*,*)''
           write(*,*)'no3_mass(',i,',',j,')       = ',no3_mass(i,j)
           write(*,*)'pno3_mass(',i,',',j,')      = ',pno3_mass(i,j)
-          write(*,*)'ndeposit(',i,',',j,')       = ',0.5*ndeposit(i)/365.
+          write(*,*)'ndeposit(',i,',',j,')       = ',0.5*ndeposit(i)/doy
           write(*,*)'nitrifveg(',i,',',j,')      = ',nitrifveg(i,j)
           write(*,*)'denitveg(',i,',',j,')       = ',denitveg(i,j)
           write(*,*)'nleachveg(',i,',',j,')      = ',nleachveg(i,j)
@@ -657,7 +663,7 @@ do 260 i = il1, il2
         diff1 = 0.0
         diff1 = abs(nh4_mass_g(i) - (  pnh4_mass_g(i)+ bnf(i) &
                                      + appl_fert_g(i)         &
-                                     + (0.5*ndeposit(i)/365.) &
+                                     + (0.5*ndeposit(i)/doy) &
                                      - nvol(i)                &
                                      - nitrif(i)              &
                                      - no_nit(i)              &
@@ -673,7 +679,7 @@ do 260 i = il1, il2
            write(*,*)'pnh4_mass_g(',i,')   = ',pnh4_mass_g(i)
            write(*,*)'bnf        (',i,')   = ',bnf(i)
            write(*,*)'appl_fert_g(',i,')   = ',appl_fert_g(i)
-           write(*,*)'ndeposit   (',i,')   = ',0.5*ndeposit(i)/365.
+           write(*,*)'ndeposit   (',i,')   = ',0.5*ndeposit(i)/doy
            write(*,*)'nvol       (',i,')   = ',nvol(i)
            write(*,*)'nitrif     (',i,')   = ',nitrif(i)
            write(*,*)'no_nit     (',i,')   = ',no_nit(i)
@@ -693,7 +699,7 @@ do 260 i = il1, il2
       	!--- NO3- (i.e., nitrate) pool
         diff1 = 0.0
         diff1 = abs(no3_mass_g(i) - (  pno3_mass_g(i)         &
-                                     + (0.5*ndeposit(i)/365.) &
+                                     + (0.5*ndeposit(i)/doy) &
                                      + nitrif(i)              &
                                      - denit(i)               &
                                      - nleach(i)              &

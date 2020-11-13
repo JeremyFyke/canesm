@@ -507,7 +507,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
   !> @author Vivek Arora and Joe Melton
   subroutine updatePoolsAllocateRepro (il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                        pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, useTracer, & ! In
-                                       tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, & ! In
+                                       tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, leapnow, & ! In
                                        lambda, afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/Out
                                        gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                                        rootmass, rootmass_ns, rootmass_s, lygleafmasmax, & ! In/Out
@@ -538,6 +538,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
     integer, intent(in) :: sort(icc)          !< index for correspondence between 9 pfts and 12 values in the parameter vectors
+    logical, intent(in) :: leapnow   !< true if this year is a leap year. Only used if the switch 'leap' is true.
     real, intent(in)    :: ailcg(ilg,icc)     !< Green LAI for ctem's pfts \f$(m^2 leaf/m^2 ground)\f$
     integer, intent(in) :: lfstatus(ilg,icc)  !< leaf phenology status
     real, intent(in)    :: nppveg(ilg,icc)    !< NPP for individual pfts, (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
@@ -730,7 +731,8 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
 
         !> Ratio of the non-structural leaf pool to its approximate maximum during
         !! normal growth mode         
-        if (mod(iday,365) == 1) then ! at the begining of each year
+        if ((.not. leapnow .and. mod(iday,365) == 1) .or. &
+            (leapnow .and. mod(iday,366) == 1)) then ! at the begining of each year
            lygleafmasmax(i,j) = lmaxt(i,j)
            lystemmassmax(i,j) = smaxt(i,j)
            lyrootmassmax(i,j) = rmaxt(i,j)

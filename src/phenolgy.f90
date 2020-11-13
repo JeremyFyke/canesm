@@ -1212,7 +1212,7 @@ end subroutine phenolgy
 !!
 !! where (\f$\Omega_{N, C, D}\f$, \f$day^{-1}\f$) are the leaf loss rates associated with normal turnover of leaves and
 !! the cold and drought stress. The rate of normal turnover of leaves is governed by PFT-specific leaf lifespan
-!! (\f$\tau_L\f$, \f$yr\f$) as \f$\Omega_N= 1/365 \tau_L\f$ (see also classicParams.f90}
+!! (\f$\tau_L\f$, \f$yr\f$) as \f$\Omega_N= 1/(number of days in year) \tau_L\f$ (see also classicParams.f90}
 !! for PFT specific values of \f$\tau_L\f$).  The leaf loss rate associated with cold stress
 !! (\f$\Omega_C\f$) is calculated as
 !!
