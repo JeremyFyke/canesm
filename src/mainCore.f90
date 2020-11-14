@@ -2729,7 +2729,7 @@ contains
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                    rootmassrow, rootmass_NSrow, rootmasssrow, &! In
-                   bleafmasrow, zbtwrot, dlzwrot, sdeprot, &! In
+                   bleafmasrow, fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
                    ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
                    rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
                    cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
