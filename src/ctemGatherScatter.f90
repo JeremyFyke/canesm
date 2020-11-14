@@ -24,8 +24,10 @@ contains
   !! various input files).
   !! @author R. Li, J. Melton, A. Asaadi 
   
-  subroutine ctemg1 (gleafmasgat, bleafmasgat, stemmassgat, &  ! Out
-                     rootmassgat, fcancmxgat, zbtwgat, & ! Out
+  subroutine ctemg1 (gleafmasgat,  gleafmasgat_ns, gleafmasgat_s, & ! Out
+                     stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
+                     rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
+                     bleafmasgat, fcancmxgat, zbtwgat, & ! Out
                      dlzwgat, sdepgat, ailcggat, & ! Out
                      ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
                      rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
@@ -42,8 +44,11 @@ contains
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                      ilmos, jlmos, iwmos, jwmos, nml, &! In
-                     gleafmasrow, bleafmasrow, stemmassrow, rootmassrow, &! In
-                     fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
+                     gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
+                     stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
+                     rootmassrow, rootmass_NSrow, rootmasssrow, &! In
+                     bleafmasrow, fcancmxrow, zbtwrot, & ! In
+                     dlzwrot, sdeprot, &! In
                      ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
                      rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
                      cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
@@ -64,9 +69,15 @@ contains
     implicit none
 
     real, intent(out) :: gleafmasgat(ilg,icc)
+    real, intent(out) :: gleafmasgat_ns(ilg,icc)
+    real, intent(out) :: gleafmasgat_s(ilg,icc)
     real, intent(out) :: bleafmasgat(ilg,icc)
     real, intent(out) :: stemmassgat(ilg,icc)
-    real, intent(out) ::   rootmassgat(ilg,icc)
+    real, intent(out) :: stemmassgat_ns(ilg,icc)
+    real, intent(out) :: stemmassgat_s(ilg,icc)
+    real, intent(out) :: rootmassgat(ilg,icc)
+    real, intent(out) :: rootmassgat_ns(ilg,icc)
+    real, intent(out) :: rootmassgat_s(ilg,icc)
     real, intent(out) :: fcancmxgat(ilg,icc)
     real, intent(out) :: zbtwgat(ilg,ignd)
     real, intent(out) :: dlzwgat(ilg,ignd)
@@ -126,9 +137,15 @@ contains
     integer, intent(in) :: jwmos (ilg)
     integer, intent(in) :: nml
     real, intent(in) :: gleafmasrow(nlat,nmos,icc)
+    real, intent(in) :: gleafmas_NSrow(nlat,nmos,icc)
+    real, intent(in) :: gleafmassrow(nlat,nmos,icc)
     real, intent(in) :: bleafmasrow(nlat,nmos,icc)
     real, intent(in) :: stemmassrow(nlat,nmos,icc)
+    real, intent(in) :: stemmass_NSrow(nlat,nmos,icc)
+    real, intent(in) :: stemmasssrow(nlat,nmos,icc)
     real, intent(in) :: rootmassrow(nlat,nmos,icc)
+    real, intent(in) :: rootmass_NSrow(nlat,nmos,icc)
+    real, intent(in) :: rootmasssrow(nlat,nmos,icc)
     real, intent(in) :: fcancmxrow(nlat,nmos,icc)
     real, intent(in) :: zbtwrot(nlat,nmos,ignd)
     real, intent(in) :: dlzwrot(nlat,nmos,ignd)
@@ -217,9 +234,15 @@ contains
     do l = 1,icc ! loop 101
       do k = 1,nml
         gleafmasgat(k,l) = gleafmasrow(ilmos(k),jlmos(k),l)
+        gleafmasgat_ns(k,l) = gleafmas_NSrow(ilmos(k),jlmos(k),l)
+        gleafmasgat_s(k,l) = gleafmassrow(ilmos(k),jlmos(k),l)
         bleafmasgat(k,l) = bleafmasrow(ilmos(k),jlmos(k),l)
         stemmassgat(k,l) = stemmassrow(ilmos(k),jlmos(k),l)
+        stemmassgat_ns(k,l) = stemmass_NSrow(ilmos(k),jlmos(k),l)
+        stemmassgat_s(k,l) = stemmasssrow(ilmos(k),jlmos(k),l)
         rootmassgat(k,l) = rootmassrow(ilmos(k),jlmos(k),l)
+        rootmassgat_ns(k,l) = rootmass_NSrow(ilmos(k),jlmos(k),l)
+        rootmassgat_s(k,l) = rootmasssrow(ilmos(k),jlmos(k),l)
         fcancmxgat(k,l)  = fcancmxrow(ilmos(k),jlmos(k),l)
         ailcggat(k,l)    = ailcgrow(ilmos(k),jlmos(k),l)
         ailcbgat(k,l)    = ailcbrow(ilmos(k),jlmos(k),l)

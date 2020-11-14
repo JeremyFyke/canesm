@@ -2706,40 +2706,44 @@ contains
       ! read in state variables (which come in with the 'row' format from the
       ! various input files).
 
-      call ctemg1(gleafmasgat, bleafmasgat, stemmassgat, &  ! Out
-                         rootmassgat, fcancmxgat, zbtwgat, & ! Out
-                         dlzwgat, sdepgat, ailcggat, & ! Out
-                         ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
-                         rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
-                         veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
-                         paicgat, slaicgat, faregat, & ! Out
-                         ipeatlandgat, maxAnnualActLyrGAT, & ! Out
-                         tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
-                         tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
-                         tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
-                         twarmmgat, tcoldmgat, gdd5gat, & ! Out
-                         ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
-                         annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                         litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
-                         pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
-                         pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
-                         ilmos, jlmos, iwmos, jwmos, nml, &! In
-                         gleafmasrow, bleafmasrow, stemmassrow, rootmassrow, &! In
-                         fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
-                         ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
-                         rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
-                         cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
-                         alirctmrow, paicrow, slaicrow, FAREROT, &! In
-                         ipeatlandrow, maxAnnualActLyrROT, &! In
-                         tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
-                         tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
-                         tracerMossCMassrot, tracerMossLitrMassrot, & ! In
-                         twarmmrow, tcoldmrow, gdd5row, & ! In
-                         aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
-                         annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                         litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
-                         pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                         pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
+      call ctemg1(gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! Out
+                   stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
+                   rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
+                   bleafmasgat, fcancmxgat, zbtwgat, & ! Out
+                   dlzwgat, sdepgat, ailcggat, & ! Out
+                   ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
+                   rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
+                   veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
+                   paicgat, slaicgat, faregat, & ! Out
+                   ipeatlandgat, maxAnnualActLyrGAT, & ! Out
+                   tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
+                   tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
+                   tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
+                   twarmmgat, tcoldmgat, gdd5gat, & ! Out
+                   ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
+                   annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
+                   litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
+                   pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
+                   pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
+                   ilmos, jlmos, iwmos, jwmos, nml, &! In
+                   gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
+                   stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
+                   rootmassrow, rootmass_NSrow, rootmasssrow, &! In
+                   bleafmasrow, zbtwrot, dlzwrot, sdeprot, &! In
+                   ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
+                   rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
+                   cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
+                   alirctmrow, paicrow, slaicrow, FAREROT, &! In
+                   ipeatlandrow, maxAnnualActLyrROT, &! In
+                   tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
+                   tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
+                   tracerMossCMassrot, tracerMossLitrMassrot, & ! In
+                   twarmmrow, tcoldmrow, gdd5row, & ! In
+                   aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
+                   annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
+                   litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
+                   pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
+                   pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
 
       !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
       !! Set growth efficiency to some large number so that no growth related mortality
