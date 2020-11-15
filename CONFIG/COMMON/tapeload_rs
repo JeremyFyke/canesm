@@ -164,8 +164,9 @@ hpcarcuser=`echo $hpcarchive | cut -f1 -d' ' | cut -c2-`
 hpcarcname=${hpcarchive##* }
 
 # Retrive full tape archive
-echo hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
-     hpcarchive -p $archive_class -u ${hpcarcuser} -b -r -c ${hpcarcname}
+echo hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
+     hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
+mv ${hpcarcname}/* .
 
 # # Save AN file
 # save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
@@ -204,10 +205,10 @@ if [ "$config" != "AMIP" ] ; then
 fi
 
 # Deal with the coupler restart
-mkdir mc_${runid_out}_${date_out}_cplrs
-mv cplrs* mc_${runid_out}_${date_out}_cplrs/
+# mkdir mc_${runid_out}_${date_out}_cplrs
+# mv cplrs* mc_${runid_out}_${date_out}_cplrs/
 #mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/ # SK: do we need to move this file?
-save mc_${runid_out}_${date_out}_cplrs mc_${runid_out}_${date_out}_cplrs
+save mc_${runid_in}_${date_in}_cplrs mc_${runid_out}_${date_out}_cplrs
 
 # save environment and jobstring
 env > MODEL_ENV
