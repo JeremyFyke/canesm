@@ -371,14 +371,9 @@ contains
     real, dimension(2)          :: xrange, yrange
     integer, dimension(:), allocatable :: intArray
 
-    !logical, pointer :: projectedGrid
     integer :: dummyId(0)
-    !character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
-    !logical, pointer :: leap           !< set to true if all/some leap years in the .MET file have data for 366 days
-    !! also accounts for leap years in .MET when cycling over meteorology (metLoop > 1)
-    !integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
     
-    ! Point pointers
+    ! Associate names with variables defined in derived types.
     associate( &
     projectedGrid => c_switch%projectedGrid,            & !< logical: 
     leap => c_switch%leap,                              & !< logical: set to true if all/some leap years in the .MET file have data for 366 days
@@ -605,22 +600,6 @@ contains
     integer :: lastDOY, length, styr, endyr,numsteps
     real :: runningDays
     logical :: leapnow
-
-    !logical, pointer :: leap           !< set to true if all/some leap years in the .MET file have data for 366 days
-    !! also accounts for leap years in .MET when cycling over meteorology (metLoop > 1)
-    !integer, pointer :: metLoop        !< no. of times the meteorological data is to be looped over. this
-    !! option is useful to equilibrate CTEM's C pools
-    !integer, pointer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
-    !integer, pointer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
-    !integer, pointer :: jhhstd  !< day of the year to start writing the half-hourly output
-    !integer, pointer :: jhhendd !< day of the year to stop writing the half-hourly output
-    !integer, pointer :: jdstd   !< day of the year to start writing the daily output
-    !integer, pointer :: jdendd  !< day of the year to stop writing the daily output
-    !integer, pointer :: jhhsty  !< simulation year (iyear) to start writing the half-hourly output
-    !integer, pointer :: jhhendy !< simulation year (iyear) to stop writing the half-hourly output
-    !integer, pointer :: jdsty   !< simulation year (iyear) to start writing the daily output
-    !integer, pointer :: jdendy  !< simulation year (iyear) to stop writing the daily output
-    !integer, pointer :: jmosty    !< Year to start writing out the monthly output files. If you want to write monthly outputs right
 
     associate( &
     leap            => c_switch%leap,                   & !< logical: set to true if all/some leap years in the .MET file have data for 366 days

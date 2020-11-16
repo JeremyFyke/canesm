@@ -108,11 +108,9 @@ contains
     !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
-    !logical, pointer :: Ncycle_on !< true if nitrogen cycle is on.
- 
     real, intent(in) :: thliq(ilg,ignd)    !< liquid soil moisture content
-    real, intent(in) :: THLW(ilg,ignd)   !< wilting point soil moisture content
-    real, intent(in) :: THFC(ilg,ignd)  !< field capacity soil moisture content
+    real, intent(in) :: THLW(ilg,ignd)     !< wilting point soil moisture content
+    real, intent(in) :: THFC(ilg,ignd)     !< field capacity soil moisture content
     real, intent(in) :: uwind(ilg)         !< wind speed, \f$m/s\f$
     real, intent(in) :: vwind(ilg)         !< wind speed, \f$m/s\f$
     real, intent(in) :: fcancmx(ilg,icc)   !< fractional coverages of ctem's 9 pfts
