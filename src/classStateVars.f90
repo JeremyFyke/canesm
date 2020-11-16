@@ -1810,104 +1810,94 @@ contains
   !> \ingroup classstatevars_initRowVars
   !! @{
   !> Initialization of diagnostic variables split out of classGather for consistency with gcm applications.
-  subroutine initRowVars (nml)
-
-    use classicParams,      only : ignd
+  subroutine initRowVars()
 
     implicit none
 
-    integer, intent(in) :: nml
+    ! These are nml variables.
+    class_rot%CDHROW = 0.
+    class_rot%CDMROW = 0.
+    class_rot%HFSROW = 0.
+    class_rot%TFXROW = 0.
+    class_rot%QEVPROW = 0.
+    class_rot%QFSROW = 0.
+    class_rot%QFXROW = 0.
+    class_rot%PETROW = 0.
+    class_rot%GAROW = 0.
+    class_rot%EFROW = 0.
+    class_rot%GTROW = 0.
+    class_rot%QGROW = 0.
+    class_rot%ALVSROW = 0.
+    class_rot%ALIRROW = 0.
+    class_rot%SFCTROW = 0.
+    class_rot%SFCUROW = 0.
+    class_rot%SFCVROW = 0.
+    class_rot%SFCQROW = 0.
+    class_rot%SFRHROW = 0.
+    class_rot%SNOROW = 0.
+    class_rot%FSNOROW = 0.
+    class_rot%FSGVROW = 0.
+    class_rot%FSGSROW = 0.
+    class_rot%FSGGROW = 0.
+    class_rot%FLGVROW = 0.
+    class_rot%FLGSROW = 0.
+    class_rot%FLGGROW = 0.
+    class_rot%HFSCROW = 0.
+    class_rot%HFSSROW = 0.
+    class_rot%HFSGROW = 0.
+    class_rot%HEVCROW = 0.
+    class_rot%HEVSROW = 0.
+    class_rot%HEVGROW = 0.
+    class_rot%HMFCROW = 0.
+    class_rot%HMFNROW = 0.
+    class_rot%HTCCROW = 0.
+    class_rot%HTCSROW = 0.
+    class_rot%PCFCROW = 0.
+    class_rot%PCLCROW = 0.
+    class_rot%PCPNROW = 0.
+    class_rot%PCPGROW = 0.
+    class_rot%QFGROW = 0.
+    class_rot%QFNROW = 0.
+    class_rot%QFCLROW = 0.
+    class_rot%QFCFROW = 0.
+    class_rot%ROFROW = 0.
+    class_rot%ROFOROW = 0.
+    class_rot%ROFSROW = 0.
+    class_rot%ROFBROW = 0.
+    class_rot%ROFCROW = 0.
+    class_rot%ROFNROW = 0.
+    class_rot%ROVGROW = 0.
+    class_rot%RHOSROW = 0.
+    class_rot%WTRCROW = 0.
+    class_rot%WTRSROW = 0.
+    class_rot%WTRGROW = 0.
+    class_rot%DRROW = 0.
+    class_rot%TCANROW = 0.
+    class_rot%SCANROW = 0.
+    class_rot%RCANROW = 0.
+    class_rot%TSNOROW = 0.
+    class_rot%WSNOROW = 0.
+    class_rot%TPNDROW = 0.
+    class_rot%ZPNDROW = 0.
 
-    integer :: j, i
+    class_rot%wtableROW = 9999. ! FLAG
 
-    do I = 1,nml ! loop 525
-      class_rot%CDHROW(I) = 0.
-      class_rot%CDMROW(I) = 0.
-      class_rot%HFSROW(I) = 0.
-      class_rot%TFXROW(I) = 0.
-      class_rot%QEVPROW(I) = 0.
-      class_rot%QFSROW(I) = 0.
-      class_rot%QFXROW(I) = 0.
-      class_rot%PETROW(I) = 0.
-      class_rot%GAROW(I) = 0.
-      class_rot%EFROW(I) = 0.
-      class_rot%GTROW(I) = 0.
-      class_rot%QGROW(I) = 0.
-      class_rot%ALVSROW(I) = 0.
-      class_rot%ALIRROW(I) = 0.
-      class_rot%SFCTROW(I) = 0.
-      class_rot%SFCUROW(I) = 0.
-      class_rot%SFCVROW(I) = 0.
-      class_rot%SFCQROW(I) = 0.
-      class_rot%SFRHROW(I) = 0.
-      class_rot%SNOROW(I) = 0.
-      class_rot%FSNOROW(I) = 0.
-      class_rot%FSGVROW(I) = 0.
-      class_rot%FSGSROW(I) = 0.
-      class_rot%FSGGROW(I) = 0.
-      class_rot%FLGVROW(I) = 0.
-      class_rot%FLGSROW(I) = 0.
-      class_rot%FLGGROW(I) = 0.
-      class_rot%HFSCROW(I) = 0.
-      class_rot%HFSSROW(I) = 0.
-      class_rot%HFSGROW(I) = 0.
-      class_rot%HEVCROW(I) = 0.
-      class_rot%HEVSROW(I) = 0.
-      class_rot%HEVGROW(I) = 0.
-      class_rot%HMFCROW(I) = 0.
-      class_rot%HMFNROW(I) = 0.
-      class_rot%HTCCROW(I) = 0.
-      class_rot%HTCSROW(I) = 0.
-      class_rot%PCFCROW(I) = 0.
-      class_rot%PCLCROW(I) = 0.
-      class_rot%PCPNROW(I) = 0.
-      class_rot%PCPGROW(I) = 0.
-      class_rot%QFGROW(I) = 0.
-      class_rot%QFNROW(I) = 0.
-      class_rot%QFCLROW(I) = 0.
-      class_rot%QFCFROW(I) = 0.
-      class_rot%ROFROW(I) = 0.
-      class_rot%ROFOROW(I) = 0.
-      class_rot%ROFSROW(I) = 0.
-      class_rot%ROFBROW(I) = 0.
-      class_rot%ROFCROW(I) = 0.
-      class_rot%ROFNROW(I) = 0.
-      class_rot%ROVGROW(I) = 0.
-      class_rot%RHOSROW(I) = 0.
-      class_rot%WTRCROW(I) = 0.
-      class_rot%WTRSROW(I) = 0.
-      class_rot%WTRGROW(I) = 0.
-      class_rot%DRROW(I) = 0.
-      class_rot%TCANROW(I) = 0.
-      class_rot%SCANROW(I) = 0.
-      class_rot%RCANROW(I) = 0.
-      class_rot%TSNOROW(I) = 0.
-      class_rot%WSNOROW(I) = 0.
-      class_rot%TPNDROW(I) = 0.
-      class_rot%ZPNDROW(I) = 0.
+    class_rot%ILMOROW = 0.
+    class_rot%UEROW = 0.
+    class_rot%HBLROW = 0.
 
-      class_rot%wtableROW(I) = 9999. ! FLAG
-
-      class_rot%ILMOROW(I) = 0.
-      class_rot%UEROW(I) = 0.
-      class_rot%HBLROW(I) = 0.
-
-      ! G12GRD(I)= 0.       ! YW March 27, 2015
-      ! G23GRD(I)= 0.       ! YW March 27, 2015
-      do J = 1,IGND ! loop 500
-        class_rot%HMFGROW(I,J) = 0.
-        class_rot%HTCROW(I,J) = 0.
-        class_rot%QFCROW(I,J) = 0.
-        class_rot%GFLXROW(I,J) = 0.
-        class_rot%TBARROW(I,J) = 0.
-        class_rot%THALROW(I,J) = 0.
-        class_rot%THICROW(I,J) = 0.
-        class_rot%THLQROW(I,J) = 0.
-      end do ! loop 500
-    end do ! loop 525
+    ! These are nml,ignd
+    class_rot%HMFGROW = 0.
+    class_rot%HTCROW = 0.
+    class_rot%QFCROW = 0.
+    class_rot%GFLXROW = 0.
+    class_rot%TBARROW = 0.
+    class_rot%THALROW = 0.
+    class_rot%THICROW = 0.
+    class_rot%THLQROW = 0.
 
     ! Initialize to 0 for the start of a run.
-    class_rot%actLyrThisYrROT(:,:) = 0.
+    class_rot%actLyrThisYrROT = 0.
 
   end subroutine initRowVars
   !! @}

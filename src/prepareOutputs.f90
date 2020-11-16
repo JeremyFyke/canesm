@@ -241,7 +241,7 @@ contains
     ! Calculate grid cell average diagnostic fields.
 
     ! First set all to zero
-    call initRowVars(nltest)
+    call initRowVars
 
     do I = 1,NLTEST
       do M = 1,NMTEST
