@@ -65,6 +65,7 @@ contains
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
     use fourBandAlbedo,     only : fourBandDriver
+    use generalUtils,       only : findPermafrostVars
 
     implicit none
 
@@ -2691,6 +2692,11 @@ contains
                         SDEPROT, ISNDROT, IGDRROT, &
                         NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)
 
+    ! Determine the active layer depth and depth to the frozen water table.
+    ! This only occurs once per day and usually at the end. This call is just 
+    ! to determine an initial value.
+    call findPermafrostVars(nmtest, nltest, iday)
+    
     ! ctem initializations.
     if (ctem_on) then
 
