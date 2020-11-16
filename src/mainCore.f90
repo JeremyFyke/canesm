@@ -1534,6 +1534,10 @@ contains
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)
+                          
+      ! Determine the active layer depth and depth to the frozen water table.
+      ! Occurs once per day, usually, but need a value to start off run with.
+      call findPermafrostVars(nmtest, nltest, iday)
   
       ! ctem initializations.
       if (ctem_on) then
