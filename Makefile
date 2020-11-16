@@ -2,7 +2,7 @@
 
 # Usage:
 
-# make mode=<mode>
+# make mode=<mode> debug=<debug>
 
 #   or, for the default mode, just:
 
@@ -10,24 +10,34 @@
 
 # where <mode> is:
 #
-# serial        - compiles code for serial runs using the GNU compiler on the local platform (default)
-# parallel      - compiles code for parallel runs using the GNU compiler on the local platform
-# supercomputer - compiles code for parallel runs using the Intel compiler on the ECCC supercomputers
-# ppp           - compiles code for parallel runs using the Intel compiler on the ECCC front-ends
-#                 *** NB: Before running make, support for the parallel netCDF library must first be enabled 
-#                         using this command:
-#                         . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
-# ppp_serial    - compiles code for serial runs using the Intel compiler on the ECCC front-ends
-#                 *** NB: Before running make, support for the parallel netCDF library must first be enabled 
-#                         using these commands:
-#                         . ssmuse-sh -x hpco/exp/hdf5-netcdf4/serial/static/gnu-4.8.5/01
-#                         export CPATH=${CPATH%%:*}
+# serial           - compiles code for serial runs using the GNU compiler on the local platform (default)
+# parallel         - compiles code for parallel runs using the GNU compiler on the local platform
+#
+# supercomputer    - compiles code for parallel runs using the Intel compiler on the ECCC supercomputers
+# ppp              - compiles code for parallel runs using the Intel compiler on the ECCC front-ends
+#                    *** NB: Before running make, support for the parallel netCDF library must first be enabled 
+#                            using this command:
+#                            . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
+# ppp_serial       - compiles code for serial runs using the GNU compiler on the ECCC front-ends
+#                    *** NB: Before running make, support for the parallel netCDF library must first be enabled 
+#                            using these commands:
+#                            unset CPATH
+#                            . ssmuse-sh -x hpco/exp/hdf5-netcdf4/serial/static/gnu-4.8.5/01
+# ppp_serial_intel - compiles code for serial runs using the Intel compiler on the ECCC front-ends
+
+# where <debug> is:
+# on               - enables compiler switches for debugging, otherwise "off" if not defined (default)
+#                    *** NB: Intel compiler may catch more uninitialized variables than gfortran since it 
+#                            supports the initialization of allocatable arrays to NaNs.
 
 # The "cray" mode uses the native Cray compiler on the supercomputers. It still requires testing.
 
 # ==================================================================================================================
 
 # Modifications: 
+#   Ed Chan, Nov 2020.
+#     - Added debugging options.
+#     - Added serial mode for ppp Intel compiler. 
 #   Ed Chan, Mar 2020.
 #     - Added separate serial modes for ppp and singularity container.
 #     - Updated supercomputer mode to use skylake specific compiler option.
@@ -88,8 +98,10 @@ else ifeq ($(mode), ppp)
 	COMPILER = mpif90
         # Fortran Flags.
 	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
-        # For debugging:
-        #FFLAGS = -DPARALLEL -r8 -g -O1 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -fpe0 -module $(ODIR)
+	#FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -DPARALLEL -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
+	endif
         # Library Flags for netCDF.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else ifeq ($(mode), parallel)
@@ -97,28 +109,47 @@ else ifeq ($(mode), parallel)
 	COMPILER = mpif90
         # Fortran Flags. The following is specific to the gfortran compiler.
 	FFLAGS = -DPARALLEL -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -DPARALLEL -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	endif
         # Include Flags.
 	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
         # Library Flags.
 	LFLAGS = -L/para_netcdf_hdf-4.6.3/MPI/lib -lnetcdff -lnetcdf -lhdf5_hl -lhdf5
 else ifeq ($(mode), ppp_serial)
-	# Serial compiler for ppp. 
+	# Serial gfortran compiler for ppp. 
 	COMPILER = gfortran
-	mode=serial
 	ODIR = objectFiles
 	# Fortran Flags.
-	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	endif
 	# Include Flags.
 	IFLAGS = -I$(CPATH)
 	# Library Flags
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
+else ifeq ($(mode), ppp_serial_intel)
+	# Serial compiler for ppp. 
+	COMPILER = ifort
+	ODIR = objectFiles_intel
+	# Fortran Flags.
+	FFLAGS = -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
+	endif
+	# Library Flags
+	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else
 	# Serial compiler.
 	COMPILER = gfortran
 	mode = serial
 	ODIR = objectFiles
 	# Fortran Flags.
-	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	endif
 	# Include Flags.
 	IFLAGS = -I/usr/include
 	# Library Flags
