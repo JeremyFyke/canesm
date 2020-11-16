@@ -4559,6 +4559,8 @@ contains
     ctem_tile%tcanoaccgat_t(:) = 0.0
     ctem_tile%tcansacc_t(:) = 0.0
     ctem_tile%taaccgat_t(:) = 0.0
+    ctem_tile%uvaccgat_t(:) = 0.0
+    ctem_tile%vvaccgat_t(:) = 0.0
     vgat%altotacc_gat(:) = 0.0
     vgat%altotcount_ctm(:) = 0
     ctem_tile%thliqacc_t(:,:) = 0.0
