@@ -86,11 +86,32 @@ To do so, follow the steps below:
 
    The last step is to repeat this for the submodules!
 
-Interacting With the Main Repo
--------------------------------
+Interacting With the Main Repo (and other remotes)
+--------------------------------------------------
 
-Launching Runs from Your Fork
------------------------------
+Adding a new remote to your on-disk repo
+""""""""""""""""""""""""""""""""""""""""
 
-Comparing to and Merging From Another User's Fork
--------------------------------------------------
+Fetching changes from another remote
+""""""""""""""""""""""""""""""""""""
+
+Comparing across remotes
+""""""""""""""""""""""""
+
+Updating your branches with changes from another remote
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Merging from another remote
+"""""""""""""""""""""""""""
+
+Other Considerations
+--------------------
+
+(Internal Use Only) Launching runs from your fork
+"""""""""""""""""""""""""""""""""""""""""""""""""
+
+(Internal Use Only) Retrieving old branches from pre-forking repo
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Allowing other developers/accounts to push to your fork
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
