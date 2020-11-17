@@ -17,42 +17,15 @@ contains
   !> \ingroup main_main_driver
   !> @{
   !>
-  !! ## Dimension statements.
-  !!
-  !!     ### First set of definitions:
-  !!     Background variables, and prognostic and diagnostic
-  !!     variables normally provided by and/or used by the GCM.
-  !!     The suffix "rot" refers to variables existing on the
-  !!     mosaic grid on the current latitude circle.  The suffix
-  !!     "gat" refers to the same variables after they have undergone
-  !!     a "gather" operation in which the two mosaic dimensions
-  !!     are collapsed into one.  The suffix "row" refers both to
-  !!     grid-constant input variables. and to grid-averaged
-  !!     diagnostic variables.
-  !!
-  !!     The first dimension element of the "rot" variables
-  !!     refers to the number of grid cells on the current
-  !!     latitude circle.  In this stand-alone version, this
-  !!     number is set to 1, the second dimension
-  !!     element of the "rot" variables refers to the maximum
-  !!     number of tiles in the mosaic.  The first
-  !!     dimension element in the "gat" variables is given by
-  !!     the product of the first two dimension elements in the
-  !!     "rot" variables.
-  !!
-  !!     The majority of CTEM parameters are stored in classicParams.f90.
-  !!     Also the CLASS and CTEM variables are stored in modules that we point to
-  !!     in this driver. We access the variables and parameters
-  !!     through use statements for modules:
-
   subroutine main_driver (longitude, latitude, lonIndex, latIndex, lonLocalIndex, latLocalIndex)
 
     use mainCore,           only : main_core_driver
 
     use classicParams,      only : nlat, nmos, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
-    use ctemStateVars,      only : vrot, vgat, c_switch, initRowVars, resetMonthEnd, resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr
+    use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
+                                   resetYearEnd, resetMosaicAccum
+    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics 
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
@@ -136,9 +109,9 @@ contains
     doMonthOutput     => c_switch%doMonthOutput,        & !< logical: 
     doDayOutput       => c_switch%doDayOutput,          & !< logical: 
     doHhOutput        => c_switch%doHhOutput,           & !< logical: 
-    projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
-                                                          !!          regions referenced by the indexes, not coordinates, when running a sub-region 
-
+    projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. 
+                                                          !!          Projected grids can only have regions referenced by the indexes,  
+                                                          !!          not coordinates, when running a sub-region 
     ! ROW:
     ipeatlandrow     => vrot%ipeatland,                 & !< integer, dimension(:,:) : This is first set in read_from_ctm. 
     latIndexROW      => class_rot%latIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (latitude)
@@ -187,8 +160,6 @@ contains
     !!  The value is read in from the job options file.
     ZBLDROW = zbldJobOpt
 
-    !    =================================================================================
-
     !> The timestep counter N for the run is initialized to 0, the daily
     !! averaging counter NCOUNT is set to 1, and the total number of
     !! timesteps in the day NDAY is calculated as the number of seconds
@@ -204,11 +175,12 @@ contains
     lopcount = 1
     lastDOY = 365
     wetfrac_presgat = - 9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
-    !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
-    !! wetland extent is used instead of the prescribed.
+                              !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
+                              !! wetland extent is used instead of the prescribed.
 
     !> Initialize variables in preparation for the run
-    call initRowVars
+    call initRowVarsBioGeoChem
+    call initRowVarsPhysics
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum
 

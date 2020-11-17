@@ -1559,39 +1559,39 @@ contains
                    rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                    bleafmasgat, fcancmxgat, zbtwgat, & ! Out
                    dlzwgat, sdepgat, ailcggat, & ! Out
-                           ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
-                           rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
-                           veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
-                           paicgat, slaicgat, faregat, & ! Out
-                           ipeatlandgat, maxAnnualActLyrGAT, & ! Out
-                           tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
-                           tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
-                           tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
-                           twarmmgat, tcoldmgat, gdd5gat, & ! Out
-                           ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
-                           annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                           litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
-                           pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
-                           pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
-                           ilmos, jlmos, iwmos, jwmos, nml, &! In
-                           gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
-                           stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
-                           rootmassrow, rootmass_NSrow, rootmasssrow, &! In
-                           bleafmasrow, fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
-                           ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
-                           rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
-                           cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
-                           alirctmrow, paicrow, slaicrow, FAREROT, &! In
-                           ipeatlandrow, maxAnnualActLyrROT, &! In
-                           tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
-                           tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
-                           tracerMossCMassrot, tracerMossLitrMassrot, & ! In
-                           twarmmrow, tcoldmrow, gdd5row, & ! In
-                           aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
-                           annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                           litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
-                           pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                           pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
+                   ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
+                   rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
+                   veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
+                   paicgat, slaicgat, faregat, & ! Out
+                   ipeatlandgat, maxAnnualActLyrGAT, & ! Out
+                   tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
+                   tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
+                   tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
+                   twarmmgat, tcoldmgat, gdd5gat, & ! Out
+                   ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
+                   annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
+                   litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
+                   pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
+                   pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
+                   ilmos, jlmos, iwmos, jwmos, nml, &! In
+                   gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
+                   stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
+                   rootmassrow, rootmass_NSrow, rootmasssrow, &! In
+                   bleafmasrow, fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
+                   ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
+                   rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
+                   cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
+                   alirctmrow, paicrow, slaicrow, FAREROT, &! In
+                   ipeatlandrow, maxAnnualActLyrROT, &! In
+                   tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
+                   tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
+                   tracerMossCMassrot, tracerMossLitrMassrot, & ! In
+                   twarmmrow, tcoldmrow, gdd5row, & ! In
+                   aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
+                   annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
+                   litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
+                   pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
+                   pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
   
         !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
         !! Set growth efficiency to some large number so that no growth related mortality
@@ -1615,16 +1615,6 @@ contains
   
     end if ! if (N == 0)
 
-    ! EC - start of time loop moved to main.f90
-    !
-    !     **** LAUNCH RUN. **** 
-    !> The do while loop marks the beginning of the time stepping loop
-    !! for the actual run.  N is incremented by 1, and the atmospheric forcing
-    !! data for the current time step are updated for each grid cell or modelled
-    !! area (see the manual section on “Data Requirements”).
-    ! start up the main model loop
-    !mainModelLoop: do while (run_model)
-
     !
     !> Update the meteorological forcing data for current time step
     !
@@ -1642,7 +1632,7 @@ contains
     !! The air temperature TAROW is converted from degrees C to K.  The zonal
     !! (ULROW) and meridional (VLROW) components of the wind speed are generally not
     !! used; only the overall wind speed UVROW is
-    !! measured.  However, CLASS does not require wind direction for its calculations,
+    !! measured.  However, CLASSIC does not require wind direction for its calculations,
     !! so ULROW is arbitrarily assigned the value of UVROW and VLROW is set to zero for
     !! this run.  The input wind speed VMODROW is assigned the value of UVROW.
 
@@ -1661,7 +1651,6 @@ contains
 
     ! Check if we are on the first timestep of the day
     if (ihour == 0 .and. imin == 0) then
-
 
       ! Find the daylength of this day
       daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
@@ -2246,8 +2235,8 @@ contains
                   nimmobil_no3gat, nimmobilveg_no3gat, fNnetlandgat, &! Out
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
-        !     reset mosaic accumulator arrays. These are scattered in ctems2 so we need
-        !     to reset here,prior to ctems2.
+        ! Reset mosaic accumulator arrays. These are scattered in ctems2 so we need
+        ! to reset here,prior to ctems2.
         do i = 1,nml
           vvaccgat_t(i) = 0.0  !
           uvaccgat_t(i) = 0.0  !

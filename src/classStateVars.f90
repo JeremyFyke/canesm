@@ -19,7 +19,7 @@ module classStateVars
   public :: resetClassYr
   public :: resetAccVars
   public :: initDiagnosticVars
-  public :: initRowVars
+  public :: initRowVarsPhysics
 
   !=================================================================================
   !> Physics variables in the 'gather' structure
@@ -1807,10 +1807,10 @@ contains
   end subroutine initDiagnosticVars
   !! @}
 
-  !> \ingroup classstatevars_initRowVars
+  !> \ingroup classstatevars_initRowVarsPhysics
   !! @{
   !> Initialization of diagnostic variables split out of classGather for consistency with gcm applications.
-  subroutine initRowVars()
+  subroutine initRowVarsPhysics()
 
     implicit none
 
@@ -1899,7 +1899,7 @@ contains
     ! Initialize to 0 for the start of a run.
     class_rot%actLyrThisYrROT = 0.
 
-  end subroutine initRowVars
+  end subroutine initRowVarsPhysics
   !! @}
 
   !> \namespace classstatevars
