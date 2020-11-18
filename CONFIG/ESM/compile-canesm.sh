@@ -282,11 +282,11 @@ if (( compile_diags == 1 )) ; then
     rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
 
-#===========================================================
-# Bundle Execs into tar file and save for archiving purposes
-#===========================================================
+#========================================================================
+# Bundle Execs into directory on $RUNPATH and save for archiving purposes
+#========================================================================
 # NOTE: this is only done to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
 if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
 
     # check that the target exists, else skip bundling
@@ -315,18 +315,17 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
 
-    # create exetar file and save
-    #-----------------------------
+    # create exe directory and save
+    #------------------------------
     cd $exec_strg_dir
-    cp $nemo_target exetar_nemo.exe
-    cp $agcm_target exetar_GCM
-    cp $cpl_target exetar_cpl_main
-    tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
-    save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
-    rm -f ${tar_prefix}_exetar.tar.gz
-    rm -f exetar_*
+    mkdir $stored_exe_dir
+    cp $nemo_target $stored_exe_dir
+    cp $agcm_target $stored_exe_dir
+    cp $cpl_target $stored_exe_dir
+    save $stored_exe_dir $stored_exe_dir
+    rm -rf $stored_exe_dir
     cd -
 fi
 
