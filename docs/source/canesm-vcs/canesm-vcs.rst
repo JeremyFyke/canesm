@@ -4,12 +4,12 @@ CanESM Version Control System
 .. note::
 
     this document is not meant to replace the vast amount of ``git``
-    documentation that exists online. ``git`` is an extensive, yet will
+    documentation that exists online. ``git`` is an extensive, yet well
     documented tool that is utilized by millions of people a day. As a result, many of
     the questions and problems users may run into have already been asked and
     solved online.
 
-Due to the complexities and size of the CanESM code-base, combined with the collaborative 
+Due to the complexities and size of the ``CanESM`` code-base, combined with the collaborative 
 nature of the respository, interacting with and contributing to it requires users and developers
 to be aware of some additional ``git`` topics, over and above basic concepts. This document aims to 
 provide guidance in this regard, which specific focus on applying them to ``CanESM``. 
@@ -20,7 +20,7 @@ provide guidance in this regard, which specific focus on applying them to ``CanE
 
 Git Resources and Important Terms 
 ---------------------------------
-In order to work with the CanESM code-base effectively, it the resposibility of developers to have at least a
+In order to work with the ``CanESM`` code-base effectively, it the resposibility of developers to have at least a
 working understanding of various ``git`` concepts. Specifically, developers should be comfortable with the following
 terms:
 
@@ -48,9 +48,9 @@ Forking Workflow
 ----------------
 One of the key things contributers should be aware of is that to keep the
 "central" repository clean and provide developers a more isolated workspace,
-the CanESM development workflow uses a forking model, or a "Forking Workflow".
+the ``CanESM`` development workflow uses a forking model, or a "Forking Workflow".
 In addition to keeping the central repository cleaner and more controlled, this
-workflow also brings CanESM development more inline with open source
+workflow also brings ``CanESM`` development more inline with open source
 development methods.
 
 For developers who are not familiar with this workflow, they are encouraged to take
@@ -70,7 +70,7 @@ in the ``CanESM`` system.
 What is an Forking Workflow?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Prior to discussing what a "fork" is, it is worth laying out what a "remote"
-repository is compared a local one. For most of us, the repos we
+repository is compared to a local one. For most of us, the repos we
 typically interact with are on-disk or "local" repositories which we can
 navigate to and manually modify. In contrast, a remote respository (hereafter
 referred to as a "remote"), as laid out in the ``git``
@@ -278,7 +278,6 @@ When working with the ``CanESM`` source code, developers should be aware of the 
    should be created across **all** repositories (i.e. your branch ``feature1`` should exist in 
    each repository).
 
-
 Now, with the above stated, developers/contributers are obviously able to
 interact with the super-repo and submodules using raw ``git`` comands, however,
 to aid in working across the various submodules, the technical development
@@ -296,12 +295,18 @@ Specifically, these scripts are:
 - ``git sadd``:
 
     used to execute ``git add -A`` across all repos, which stages all *possible* changes. 
-    *When used in combination with* ``git scommit``, *can be used to easily stage/commit all changes
-    across the repositories*.
+    
+    As discussed :ref:`here <Making Changes>`, when used in combination with ``git scommit``, 
+    can be used to easily stage/commit all changes across the repositories.
+
 - ``git scommit ARGS``:
 
-    used to execute ``git commit -a ARGS`` across all repos. *When used in combination with**
-    ``git sadd``, *can be used to easily stage/commit all changes across the repositories*.
+    used to execute ``git commit -a ARGS`` across all repos. 
+    
+    As discussed :ref:`here <Making Changes>`, when used in combination with
+    ``git sadd``, can be used to easily stage/commit all changes across the
+    repositories.
+
 - ``git spush remote-name branch-name``:
 
     used to execute ``git push remote-name branch-name`` across all repos.
@@ -312,24 +317,95 @@ Specifically, these scripts are:
 
 - ``git smerge branch1 branch2``:
 
-    used to merge ``branch1`` **into** ``branch2`` across all repos. *Note that before merging
-    this tool checkouts* ``branch2``.
+    used to merge ``branch1`` **into** ``branch2`` across all repos. 
 
-- ``git sremote namespace <remote-name>``:
+    **Note**: before merging this tool checkouts ``branch2``.
 
-    used to add a new remote for all repos. Specifically, it constructs a new ``git`` url address
-    (e.g. ``git@gitlab.com:user123/canesm.git``) by using the ``git@url.com`` address from the 
-    current remotes of the project, where ``namespace`` is the ``git`` user or group that the 
-    remotes belongs too, and ``remote-name`` is an optional argument that can be used to set the
-    name for said remote - if not given, ``git-sremote`` sets ``remote-name=namespace``. 
+- ``git sdel branch-name``:
+    
+    used to delete branch ``branch-name`` across all repos locally and attempts to delete
+    remote versions on ``origin`` (the default remote)
 
-    ADD EXAMPLE
+- ``git sfed ARGS``:
 
-- ``git sdel``      :
-- ``git sfed``      :
+    executes ``ARGS`` (which could be another command) across all submodules, taking
+    a bottom up approach. 
 
-For information additional information on how to use these tools, readers are directed to the
-:ref:`s-script documentation <The S-Scripts>`.
+    **Note**: this script is mainly used within other *s-scripts*.
+
+- ``git sremote username <remote-name>``:
+
+    used to add a new remote for all repos, where it assumes that the new
+    remote url follows the same structure as that of the *existing* remote 
+    urls in the project (i.e. ``git@gitlab.com:user123/canesm.git`` 
+    or ``git@gitlab.science.gc.ca:user123/CanESM5.git``), but switches 
+    out the existing user/group-name with ``username``. If the optional
+    argument ``remote-name`` is given, ``git sremote`` sets it to be the new
+    remote's name, else it makes the name ``username``.
+
+    As an example, lets say we have super-repo with the following remote setup: 
+
+    .. code-block:: text
+
+        >> git remote -v
+        origin  git@gitlab.com:cseinen/canesm.git (fetch)
+        origin  git@gitlab.com:cseinen/canesm.git (push)
+
+    .. note::
+
+       for developers who cloned from the internal ECCC ``gitlab`` server,
+       the remote url would look like:
+
+       .. code-block:: text
+
+            git@gitlab.science.gc.ca:user123/CanESM5.git
+
+    Then, by executing:
+
+    .. code-block:: text
+
+        >> # at the super repo level
+        >> git sremote nswart remote2
+
+    ``git sremote`` would add remotes for *each* repo with urls that look like:
+
+    .. code-block:: text
+
+        git@gitlab.com:nswart/${REPO_NAME}.git
+        
+    where ``${REPO_NAME}`` is replaced with the project name of the repo (i.e.
+    ``canesm``, or ``candiag``). ``git sremote`` would also set the remote-name
+    to ``remote2``, so the output of ``git remote -v`` would look like:
+
+    .. code-block:: text
+
+        >> git remote -v
+        origin  git@gitlab.com:cseinen/canesm.git (fetch)
+        origin  git@gitlab.com:cseinen/canesm.git (push)
+        remote2 git@gitlab.com:nswart/canesm.git (fetch)
+        remote2 git@gitlab.com:nswart/canesm.git (push)
+
+    If the second argument was not provided, ``remote2`` would be replaced
+    with the ``username`` argument, which was ``nswart``.
+
+    .. note::
+
+        for developers using the internal ECCC ``gitlab`` server, the
+        new url would look like:
+
+        .. code-block:: text
+
+            git@gitlab.science.gc.ca:nswart/CanESM5.git
+
+To gain access to all the ``git s*`` scripts mentioned above, you can manually 
+add the path to them to your ``PATH`` variable, or if operating on the internal
+ECCC machines, you can run:
+
+.. code-block::
+
+    . /home/scrd102/generic/sc_cccma_setup_profile
+
+which setup the "CCCma Environment".
 
 CanESM VCS Tutorials and Screencasts
 ------------------------------------

@@ -88,27 +88,195 @@ To do so, follow the steps below:
 
 Interacting With the Main Repo (and other remotes)
 --------------------------------------------------
+.. note:: 
+
+    Should we add a section on altering remotes of an existing repo?
+
+Due to using a forked workflow model, ``CanESM`` contributors need to be comfortable 
+interacting with multiple remotes. This section provides specific examples and details
+about some of the common operations developers will need to do. 
+
+It should be noted that in the below sections, while it is assumed that the
+on-disk repos have been cloned from user forks on the internal ECCC ``gitlab``
+server, i.e.
+
+.. code-block:: text
+
+    git@gitlab.science.gc.ca:user123/CanESM5.git
+
+and that the "other" remote we use as an example is the central repository at
+
+.. code-block:: text
+
+    git@gitlab.science.gc.ca:CanESM/CanESM5.git
+
+these directions can easily be applied to other, more generic remotes
+
+
+Additionally, the instructions below utilize many of the internally made
+`s-scripts`. For information on these scripts, and how to accessed pre-installed
+versions on the ECCC machines, interested readers are directed
+:ref:`here <Interacting With the CanESM Submodules>`.
 
 Adding a new remote to your on-disk repo
 """"""""""""""""""""""""""""""""""""""""
+By default, when you clone down *any* repository ``git`` sets up the remote
+url/name for you, where the default remote name is ``origin`` and it points
+to the url you cloned from. For example if we clone down the ``CanESM`` repo
+via
+
+.. code-block:: text
+
+    >> git clone --recursive git@gitlab.science.gc.ca:user123/CanESM5.git
+
+then the default remote setup will be
+
+.. code-block:: text
+
+    >> git remote -v
+    origin git@gitlab.science.gc.ca:user123/CanESM5.git (fetch)
+    origin git@gitlab.science.gc.ca:user123/CanESM5.git (push)
+
+Now this setup is all great and good if you only care about the versions
+contained in *your fork*. However, you will likely want to be able to do
+things like:
+
+- update your code from the central repo, or
+- compare, merge code from another user's fork
+
+To do this, you will need to add new remotes!
+
+**To add new remotes across all submodules and the super-repo**, developers can
+manually navigate to each directory and run the raw ``git remote add <name>
+<url>``, or to make things easier, they can utilize ``git sremote``. Specifically, **if
+we want to add the central (internal) repository as a remote**, noting that it 
+belongs to the ``CanESM`` group, all the you need to run is:
+
+.. code-block:: text
+
+    >> # at the super-repo level
+    >> git sremote CanESM
+
+.. note::
+    
+    replace ``CanESM`` with another git user/group name if you want to add a differnent
+    remote.
+
+After that, in the super-repo (and each submodule), you should now see
+
+.. code-block:: text
+
+    >> git remote -v
+    origin git@gitlab.science.gc.ca:user123/CanESM5.git (fetch)
+    origin git@gitlab.science.gc.ca:user123/CanESM5.git (push)
+    CanESM git@gitlab.science.gc.ca:CanESM/CanESM5.git (fetch)
+    CanESM git@gitlab.science.gc.ca:CanESM/CanESM5.git (push)
+
+.. note::
+
+    if you would prefer to reference this new remote with a different name (as opposed to ``CanESM``), 
+    add the desired name as the second argument to ``git sremote``.
 
 Fetching changes from another remote
 """"""""""""""""""""""""""""""""""""
+The easily fetch changes across all repos, we utilize the ``git sfetch`` command. By default, 
+it fetches changes from ``origin``, however you can easily fetch changes from a specific 
+remote by providing arguments to ``git sfetch``. For example, to fetch changes from the 
+remote we added :ref:`above<Adding a new remote to your on-disk repo>`, we would execute:
+
+.. code-block:: 
+
+    git sfetch CanESM
+
+if we want to update the remote references for *all* branches that live on the main repo. **If we
+only care about one branch**, we can add a second argument, i.e.
+
+.. code-block::
+
+    git sfetch CanESM develop_canesm
+
+will only fetch updates to ``develop_canesm``.
 
 Comparing across remotes
 """"""""""""""""""""""""
+Assuming you've already added the necessary remote, you can easily compare your branches 
+across remotes by simply executing
 
-Updating your branches with changes from another remote
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+.. code-blocK::
 
-Merging from another remote
-"""""""""""""""""""""""""""
+    git diff <remote-name>/<branch-to-compare-to>
+
+in each repository. For example, if we want to compare our current branch to ``develop_canesm`` on the
+central repo, we would execute
+
+.. code-block:: 
+    
+    git sfetch CanESM develop_canesm # if not already done
+    git diff CanESM/develop_canesm
+
+Merging in updates from other remotes
+"""""""""""""""""""""""""""""""""""""
+To illustrate how to merge in changes from another remote, lets consider
+the case where we want to update our local version of ``develop_canesm``, with that from the 
+central repository, which has been added as a remote with the name ``CanESM`` (see 
+:ref:`here<Adding a new remote to your on-disk repo>`). All that needs to be done is
+
+.. code-block::
+
+    git scheckout develop_canesm     # checkout your local version
+    git sfetch CanESM develop_canesm # update what your repo knows about the central develop_canesm
+    git smerge CanESM/develop_canesm develop_canesm # merge!
+
+The ``push`` the updated branch to your fork via
+
+.. code-block:: 
+
+    git spush origin develop_canesm # assuming your fork's remote name is set to 'origin'
+
+.. warning:: 
+
+    While merging is **required** by developers, it *can go sideways*. To reduce the chance 
+    for problems, it is recommended that:
+
+    1. developers use ``git status`` and ``git log`` to confirm that their repo
+       is in the expected state **before** executing the merge and,
+    2. developers use ``git status`` **after** the merge to confirm that the
+       merge executed correctly and completed before performing any other ``git`` 
+       operations
+
+For the general case, where a developer might want to merge in changes from ``branchA``
+on remote ``remote2``, onto their local ``branchB``, the sequence of commands would look like:
+
+.. code-block::
+    
+    git scheckout branchA
+    git sfetch remote2 branchB
+    git smerge remote2/branchB branchA
 
 Other Considerations
 --------------------
 
 (Internal Use Only) Launching runs from your fork
 """""""""""""""""""""""""""""""""""""""""""""""""
+As stated :ref:`here <Working with CanESM Forks>`, all production runs are still required
+to happen from the main repository, after user updates have been merged into ``develop_canesm``.
+However, during the development process, developers will want to test the changes on their forks. 
+
+Fortunately, the process for doing so remains almost identical to that laid out
+:ref:`here <Setting up a run>`, except that an additional argument must be given 
+to ``setup-canesm``. Specifically, the remote url must be given via the ``repo=``
+argument, for example:
+
+.. code-block:: text
+
+    setup-canesm runid=myrun config=ESM ver=mybranch repo=git@gitlab.science.gc.ca:sci123/CanESM5.git
+
+After this one difference, the rest of the instructions remaing the same. 
+
+.. note::
+
+    If the ``repo=`` flag is not given to ``setup-canesm``, it defaults to using
+    ``repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git``.
 
 (Internal Use Only) Retrieving old branches from pre-forking repo
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
