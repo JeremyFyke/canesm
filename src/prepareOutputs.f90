@@ -26,7 +26,7 @@ contains
   !! @author J. Melton
   subroutine class_hh_w (lonLocalIndex, latLocalIndex, nltest, nmtest, ncount, nday, iday, realyr)
 
-    use classStateVars, only : class_rot, class_gat, initRowVars
+    use classStateVars, only : class_rot, class_gat, initRowVarsPhysics
     use ctemStateVars, only : c_switch, vrot
     use classicParams, only : ignd, icc, SBC, TFREZ, convertkgC
     use outputManager, only : writeOutput1D, consecDays
@@ -241,7 +241,7 @@ contains
     ! Calculate grid cell average diagnostic fields.
 
     ! First set all to zero
-    call initRowVars(nltest)
+    call initRowVarsPhysics
 
     do I = 1,NLTEST
       do M = 1,NMTEST

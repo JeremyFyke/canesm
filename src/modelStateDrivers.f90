@@ -2224,7 +2224,7 @@ contains
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
 
-    integer :: i, numsteps
+    integer :: i, numsteps, stepPerHour
     real, dimension(5) :: theTime
     real :: dayfrac, month, dom, minute
 
@@ -2251,8 +2251,9 @@ contains
 
     !> The dayfrac can then be parsed to give the hour and minute.
     numsteps = nint(dayfrac * 24. / (delt / 3600.))
-    ihour = floor(real(numsteps) / 2.)
-    minute = mod(numsteps,2)
+    stepPerHour = nint(3600./delt)
+    ihour = floor(real(numsteps) / stepPerHour)
+    minute = mod(numsteps,stepPerHour)
     imin = nint(minute) * int((delt / 60.))
 
     !> The meteorological data is then passed to the instantaneous variables

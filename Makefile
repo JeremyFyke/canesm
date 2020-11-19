@@ -83,7 +83,7 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
 else ifeq ($(mode), cray)
 	# Wrapper to the default Fortran compiler loaded via a module. The following is specific to the Cray compiler.
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.

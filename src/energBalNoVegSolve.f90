@@ -680,6 +680,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
           else
             DCFLUX = 0.
           end if
+          ! These are used below so determine their values now.
+          if (TZERO(I) >= TFREZ) then
+            A(I) = 17.269
+            B(I) = 35.86
+          else
+            A(I) = 21.874
+            B(I) = 7.66
+          end if
           DRDT0 = - 4.0 * SBC * TZERO(I) ** 3 &
                   - RHOAIR(I) * SPHAIR * (CFLUX(I) + MAX(0.,TZERO(I) - TPOTA(I)) &
                   * DCFLUX) - GCOEFF(I) &

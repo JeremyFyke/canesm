@@ -24,7 +24,7 @@ module ctemStateVars
   implicit none
 
   public :: allocCtemVars ! Allocate the biogeochemistry (CTEM) variables in preparation for a simulation
-  public :: initRowVars     ! Initializes 'row' variables
+  public :: initRowVarsBioGeoChem     ! Initializes 'row' variables
   public :: resetMonthEnd   ! Resets monthly variables at month end in preparation for next month
   public :: resetYearEnd    ! Resets annual variables in preparation for next year
   public :: resetMosaicAccum ! Resets physics accumulator variables (used as input to CTEM) after CTEM has been called
@@ -3380,10 +3380,10 @@ contains
 
   ! -----------------------------------------------------
 
-  !> \ingroup ctemstatevars_initRowVars
+  !> \ingroup ctemstatevars_initRowVarsBioGeoChem
   !! @{
   !> Initializes 'row' variables
-  subroutine initRowVars
+  subroutine initRowVarsBioGeoChem
 
     implicit none
 
@@ -3633,7 +3633,7 @@ contains
     vrot%fNnetlandveg    = 0.0
     vrot%redcoeff_vcmax  = 0.0
 
-  end subroutine initRowVars
+  end subroutine initRowVarsBioGeoChem
   !! @}
 
   !==================================================
@@ -4559,6 +4559,8 @@ contains
     ctem_tile%tcanoaccgat_t(:) = 0.0
     ctem_tile%tcansacc_t(:) = 0.0
     ctem_tile%taaccgat_t(:) = 0.0
+    ctem_tile%uvaccgat_t(:) = 0.0
+    ctem_tile%vvaccgat_t(:) = 0.0
     vgat%altotacc_gat(:) = 0.0
     vgat%altotcount_ctm(:) = 0
     ctem_tile%thliqacc_t(:,:) = 0.0
