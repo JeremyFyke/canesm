@@ -12,7 +12,7 @@ Usage='Usage:
   -n compile CanNEMO
   -f force a clean compilation
 
-  If none of the flags are specified, compile all components reusing files that 
+  If none of the flags are specified, compile all components reusing files that
   may have already been generated.
 
   MODEL_JOB job must be specified and exist.
@@ -68,7 +68,7 @@ echo MODEL_JOB=$MODEL_JOB
 #=======================
 # Setup Run Environment
 #=======================
-# Source the environment file. 
+# Source the environment file.
 #   - The path to the proper file is set when setup-canesm is called
 . REPLACEMENT_PATH_TO_SOURCE
 
@@ -109,7 +109,7 @@ fi
 # generate cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
     printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-    cat $cppdefs_file > $cppdef_config_file 
+    cat $cppdefs_file > $cppdef_config_file
     cat $cppdefs_diag >> $cppdef_config_file
 else
     printf "\n$cppdef_config_file already exists ...\n"
@@ -161,7 +161,7 @@ if (( compile_diags == 1 )) ; then
         fi
 
         # clean if user requested it
-        if (( clean_compile == 1 )); then 
+        if (( clean_compile == 1 )); then
             make clean
         fi
 
@@ -182,7 +182,7 @@ if (( compile_diags == 1 )) ; then
 fi
 
 #---------------
-# Compile CanAM 
+# Compile CanAM
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
@@ -238,7 +238,7 @@ if (( compile_cpl == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (( clean_compile == 1 )) && make clean
-    make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    make ESMF_LDFLAGS=$ESMF_LDFLAGS ESMF_INCLUDE=$ESMF_INCLUDE > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd $WRK_DIR
 fi
 
