@@ -278,13 +278,24 @@ When working with the ``CanESM`` source code, developers should be aware of the 
    should be created across **all** repositories (i.e. your branch ``feature1`` should exist in 
    each repository).
 
+The S-Scripts
+"""""""""""""
 Now, with the above stated, developers/contributers are obviously able to
 interact with the super-repo and submodules using raw ``git`` comands, however,
 to aid in working across the various submodules, the technical development
 team has created a suite of ``git-s*`` scripts (or "*s-scripts*"), that are
 version controlled `here
 <https://gitlab.com/cccma/cccma_tools/-/tree/develop_canesm/tools>`_.
-Specifically, these scripts are:
+
+To gain access them, you can manually add the path to them to your ``PATH``
+variable, or if operating on the internal ECCC machines, you can run:
+
+.. code-block::
+
+    . /home/scrd102/generic/sc_cccma_setup_profile
+
+which setups the "CCCma Environment". Once done you should be able to 
+utilize the following helper scripts.
 
 - ``git sbranch ARGS``:
     
@@ -397,15 +408,6 @@ Specifically, these scripts are:
 
             git@gitlab.science.gc.ca:nswart/CanESM5.git
 
-To gain access to all the ``git s*`` scripts mentioned above, you can manually 
-add the path to them to your ``PATH`` variable, or if operating on the internal
-ECCC machines, you can run:
-
-.. code-block::
-
-    . /home/scrd102/generic/sc_cccma_setup_profile
-
-which setup the "CCCma Environment".
 
 CanESM VCS Tutorials and Screencasts
 ------------------------------------

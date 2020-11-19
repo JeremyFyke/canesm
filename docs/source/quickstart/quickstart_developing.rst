@@ -13,7 +13,7 @@ as a "super-repo", where various components are tracked as "sub-repositories"
 or "submodules". To help interact with these submodules, special ``git s*`` scripts
 have been added to the super-repo, under ``CCCma_tools/tools``, and are shown below
 in various command examples - the suite of these tools, known as "*s-scripts*" are 
-described :ref:`here <Interacting With the CanESM Submodules>`.
+described :ref:`here <The S-Scripts>`.
 
 Making Changes
 ++++++++++++++
@@ -120,7 +120,7 @@ Making Changes
     where ``REMOTE-NAME`` is the name of the remote you wish to push too. In
     most cases ``REMOTE-NAME``, will be ``origin``, which by default points to
     the remote from which you cloned the respository in the first place - more
-    on this can be found :ref:`here <CanESM Version Control System>`.
+    on this can be found :ref:`here <The S-Scripts>`.
 
 6. **Launch a test run from gitlab**
     
