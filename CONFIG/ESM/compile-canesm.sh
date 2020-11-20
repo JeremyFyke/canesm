@@ -238,7 +238,7 @@ if (( compile_cpl == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (( clean_compile == 1 )) && make clean
-    make ESMF_LDFLAGS=$ESMF_LDFLAGS ESMF_INCLUDE=$ESMF_INCLUDE > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    make ESMF_LDFLAGS="$ESMF_LDFLAGS" ESMF_INCLUDE="$ESMF_INCLUDE" ESMF_V8=$ESMF_V8 > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd $WRK_DIR
 fi
 
