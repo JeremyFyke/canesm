@@ -15,6 +15,8 @@ function error_model_variant {
     *)
       echo "Generic error in model_variants.sh"
       exit 99
+      ;;
+  esac
 }
 
 # Set the shell variables that set the compile and runtime options that determine the model variant
@@ -40,8 +42,10 @@ function set_model_variant {
           momentum_flux='bilinear'
           ;;
         *)
-          error_model_variant "variant"
+          error_model_variant 'variant'
           ;;
+      esac
+      ;;
     5.1-p1)
         landfrac_bug=.false.
         momentum_flux='patch'
@@ -53,8 +57,10 @@ function set_model_variant {
         tracer='patch'
         ESMF_LDFLAGS='-L/home/ras003/dev/esmf/lib/libO/Unicos.intel.64.mpi.default/ -lesmf'
         ESMF_INCLUDE='-I/home/ras003/dev/esmf/mod/modO/Unicos.intel.64.mpi.default/'
+        ESMF_V8=1
+        ;;
     *)
-        error_model_variant "variant"
+        error_model_variant 'variant'
         ;;
   esac
 }
