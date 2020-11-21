@@ -205,9 +205,6 @@ if [ "$config" != "AMIP" ] ; then
 fi
 
 # Deal with the coupler restart
-# mkdir mc_${runid_out}_${date_out}_cplrs
-# mv cplrs* mc_${runid_out}_${date_out}_cplrs/
-#mv *_cpl.exe mc_${runid_out}_${date_out}_cplrs/ # SK: do we need to move this file?
 save mc_${runid_in}_${date_in}_cplrs mc_${runid_out}_${date_out}_cplrs
 
 # save environment and jobstring
