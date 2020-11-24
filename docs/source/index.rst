@@ -26,7 +26,7 @@ in the overview section.
    infrastructure
    diagnostics
    contributing
-   advanced 
+   advanced
 	     
 .. WARNING::
    This is a test of a documentation system. It is not official documentation.
