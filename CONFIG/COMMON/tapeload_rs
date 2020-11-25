@@ -166,7 +166,9 @@ hpcarcname=${hpcarchive##* }
 # Retrive full tape archive
 echo hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
      hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
-mv ${hpcarcname}/* .
+if [ -d ${hpcarcname} ] ; then
+  mv ${hpcarcname}/* .
+fi
 
 # # Save AN file
 # save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
@@ -205,6 +207,10 @@ if [ "$config" != "AMIP" ] ; then
 fi
 
 # Deal with the coupler restart
+if [ ! -d mc_${runid_in}_${date_in}_cplrs ] ; then
+  mkdir mc_${runid_in}_${date_in}_cplrs
+  mv cplrs_* mc_${runid_in}_${date_in}_cplrs
+fi
 save mc_${runid_in}_${date_in}_cplrs mc_${runid_out}_${date_out}_cplrs
 
 # save environment and jobstring
