@@ -85,10 +85,49 @@ mv $jobdefs.rev $jobdefs
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
 
+#------------------------------------------------------
 # Extract, modify, and save namelists used in this run
+#------------------------------------------------------
 pushd $make_job_temp_dir
 
-# CanCPL namelist
+#-- AGCM namelist
+target_agcm_nl=${WRK_DIR}/modl.dat_${runid}
+target_agcm_nl_basename=$(basename ${target_agcm_nl})
+
+# determine the number of radiative forcing calls
+# 	Note: this is currently duplicated in the basefile
+case $RF_SCENARIO in
+   	SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
+     				2XCO2) NRFP=1 ;;
+   				  2X4XCO2) NRFP=2 ;;
+			   4XCO2_GHAN) NRFP=2 ;;
+    		  	   CFMIPA) NRFP=3 ;;
+    			   AERORF) NRFP=6 ;;
+     			    PAMRF) NRFP=6 ;;
+         			    *) NRFP=1 ;;
+esac
+
+# make the modifications
+cp $target_agcm_nl $target_agcm_nl_basename
+mod_nl $target_agcm_nl_basename ioztyp     \
+                                ioxtyp     \
+                                NRFP       \
+                                nnode_a    \
+                                lndcvrmod
+
+# save modified namelist and overwrite the original (unmod'd version)
+cp -f $target_agcm_nl_basename $target_agcm_nl
+save $target_agcm_nl_basename $target_agcm_nl_basename
+unset NRFP
+
+#-- CanCPL namelist
+# determine the ocean dimensions
+case $nemo_config in
+	  *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
+	*_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
+esac
+
+# make the modifications
 env_runid=$runid # Make a copy to match variable in CanCPL namelist
 cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./
 mod_nl nl_coupler_par windstress_remap              \
@@ -96,13 +135,22 @@ mod_nl nl_coupler_par windstress_remap              \
                       cpl_rs_abort_if_missing_field \
                       bulk_in_cpl                   \
                       _char_env_runid               \
-                      couple_serial
+                      couple_serial                 \
+                      nlon_o                        \
+                      nlat_o
 save nl_coupler_par nl_coupler_par
 unset env_runid
+unset nlon_o
+unset nlat_o
+
+#TODO: add namelist configuration from other tools here
+# (i.e. inline nl and phys parm nl in save/tapeload restarts)
 
 popd
 
+#------------------------------------------------------------------
 # print out some parameters affecting dumping and deletion of files
+#------------------------------------------------------------------
 echo ""
 if [ $with_dump_rs -eq 1 ] ; then
   if [ "$canesm_dump_histRS_short_term" = "on" ] ; then

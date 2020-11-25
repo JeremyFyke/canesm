@@ -22,9 +22,6 @@ in the overview section.
    quickstart/quickstarts	     
    overview
    code
-   configuration	     
-   infrastructure
-   diagnostics
    contributing
    advanced
 	     
