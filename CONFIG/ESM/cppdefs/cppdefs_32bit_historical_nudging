@@ -224,7 +224,8 @@
 
 !   ---- Set the use of relaxation/nudging
 #define relax
-! ---- include AGCM mpi, coupler activation keys
+
+!   ---- include AGCM mpi, coupler activation keys
 #define with_MPI_
 #define with_COUPLED_
 

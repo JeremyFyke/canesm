@@ -104,11 +104,11 @@
 !   ---- NOTE! For this option, or for "free_co2", one must "deke" the
 !   ----       the conservation constants for CO2 if starting from a
 !   ----       "specified_co2" restart!!!!!!!!!!!!!!!
-#undef specified_anncycle_co2_lowlev
+#define specified_anncycle_co2_lowlev
 
 !   ---- Flag for using inverse calculation of emissions from concentrations
 !   ---- NOTE: Only active when "carbon" switch is!!!
-#define specified_co2
+#undef specified_co2
 
 !   ---- Flag for using decoupled radiation (ie GHG constant) in full
 !   ---- carbon cycle model
@@ -224,7 +224,8 @@
 
 !   ---- Set the use of relaxation/nudging
 #define relax
-! ---- include AGCM mpi, coupler activation keys
+
+!   ---- include AGCM mpi, coupler activation keys
 #define with_MPI_
 #define with_COUPLED_
 
