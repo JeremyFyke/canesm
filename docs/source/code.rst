@@ -1,5 +1,5 @@
-CanESM code structure and version control
-=========================================
+CanESM code structure
+=====================
 
 Availablity and licensing
 +++++++++++++++++++++++++
@@ -12,17 +12,17 @@ and is available at https://gitlab.com/cccma/canesm.
 Download the source code
 ++++++++++++++++++++++++
 
-The CanESM source code is version controlled using `git <https://git-scm.com/>`_. 
-The most effective way to get the CanESM source code is to recursively clone the super repo:
+The CanESM source code is version controlled using `git <https://git-scm.com/>`_, where it is 
+built as a "super-repo" containing multiple sub-repositories, as described :ref:`below<Code Structure>`
+Therefore, the most effective way to get the CanESM source code is to recursively clone the super repo:
 
-```
-git clone --recursive git@gitlab.com:cccma/canesm.git
-```
+.. code-block:: shell
 
-Once the code has been obtained, users must be careful to keep the submodules consistent. A
-series of special commands referred to here as `s-commands` have been developed to help
-users work with the submodule structure efficiently. More details are provided in the `usage`
-sections of this guide, and in the Contributors guide.
+    git clone --recursive git@gitlab.com:cccma/canesm.git               # to clone from the public facing repository
+    git clone --recursive git@gitlab.science.gc.ca:CanESM/CanESM5.git   # to clone from the ECCC gitlab server
+
+For users who wish to contribute to the development of CanESM are directed to the 
+:ref:`contributing guide<Contributing to CanESM (Developers guide)>`.
 
 Languages and dependencies
 ++++++++++++++++++++++++++
@@ -48,7 +48,6 @@ together to form a functional version of CanESM. A commit of the CanESM
 super-repo., which is representable by an eight-character truncated SHA1 checksum,
 hence uniquely defines a version of the full CanESM source code.
 
-
 This CanESM5 repository is referred to as the super-repo. There are six directories
 at the top level of the super-repo:
 
@@ -71,4 +70,4 @@ Component     Description
 The first five directories (CanAM, CanDIAG, CanCPL, CanNEMO and CCCma_tools) are git submodules.
 That means each of these directories is an independent git repository, and is tracked by
 git in the super-repo. The code in each submodule and the super-repo must be treated as separate
-repositories, as described in the development instructions below. 
+repositories, as described in the :ref:`contributing guide<Contributing to CanESM (Developers guide)>`. 
