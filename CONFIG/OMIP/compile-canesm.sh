@@ -4,12 +4,20 @@ set -e
 
 Usage='Usage:
 
-  compile-canesm.sh [-f]
+  compile-canesm.sh [-f] [-h]
 
   -f force a clean compilation
+  -h display this usage message!
 
   Compile CanNEMO for CanESM OMIP configuration
 '
+#=======================================
+# Make sure the environment has been set
+#=======================================
+if [[ -z "$CCRNSRC" ]]; then
+    echo "The run code directory, CCRNSRC has not been set! Source env_setup_file and try again!"
+    exit 1
+fi
 
 #======================
 # Set Default variables
@@ -24,19 +32,14 @@ clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
         -f) clean_compile=1 ;;
-         *) extra_args=$1 ;;
+         *) echo "Ignoring $1! The compilation script does not need any arguments!" ;;
     esac
     shift
 done
-[[ -n "$extra_args" ]] && echo "WARNING: the compilation script need any arguments! Ignoring $extra_args" 
 
 #======================
 # Setup Run Environment
 #======================
-# Source the environment file. 
-#   - The path to the proper file is set when setup-canesm is called
-. REPLACEMENT_PATH_TO_SOURCE
-
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -71,16 +74,17 @@ build-nemo -p $exec_strg_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-cane
 echo "DONE!"
 echo "Check for compilation errors in .compile-canesm-* !"
 
-#===========================================================
-# Bundle Execs into tar file and save for archiving purposes
-#===========================================================
+#========================================================================
+# Bundle Execs into directory on $RUNPATH and save for archiving purposes
+#========================================================================
 # NOTE: this is ONLY done to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
 
 # check that the target exists, else skip bundling
 #-------------------------------------------------
 if ! [[ -f $nemo_target ]]; then
-    echo "$nemo_target doesn't exist or points to a broken link! Skipping exec bundling..."
+    echo "$nemo_target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
+    echo "It is likely that the compilation failed for $target!"
     exit 1
 fi
 
@@ -99,14 +103,13 @@ else
     save_year=$start_year
     save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
 fi
-tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
 
-# create exetar file and save
-#-----------------------------
+# create exe directory and save
+#------------------------------
 cd $exec_strg_dir
-cp $nemo_target exetar_nemo.exe
-tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
-save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
-rm -f ${tar_prefix}_exetar.tar.gz
-rm -f exetar_*
+mkdir $stored_exe_dir
+cp $nemo_target $stored_exe_dir
+save $stored_exe_dir $stored_exe_dir
+rm -rf $stored_exe_dir
 cd -
