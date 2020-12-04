@@ -366,7 +366,7 @@ contains
     character(8)  :: today
     character(10) :: now
     character(80) :: format_string
-    integer                     :: ncid, varid, suffix,i,timeLength
+    integer                     :: ncid, varid, suffix,i,timeLength, nc_type
     integer                     :: DimId,lonDimId,latDimId,tileDimId,pftDimId,layerDimId,timeDimId
     real, dimension(2)          :: xrange, yrange
     integer, dimension(:), allocatable :: intArray
@@ -508,13 +508,19 @@ contains
       call ncPutVar(ncid, 'lat', realValues = myDomain%latUnique,start = [1,1], count = [myDomain%cntx,myDomain%cnty])
     end if
 
+    if (kind(1.0) == 8) then ! FLAG: EC - should replace 8 with real64 from intrinsic function
+      nc_type=nf90_double
+    else
+      nc_type=nf90_float
+    endif
+
     select case (trim(outputForm))
     case ("tile")       ! Per tile outputs
       allocate(intArray(nmos))
       intArray = identityVector(nmos)
       call ncPutDimValues(ncid, 'tile', intValues = intArray, count = (/nmos/))
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,tileDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,tileDimId,timeDimId])
 
     case ("pft")         ! Per PFT outputs
 
@@ -538,7 +544,7 @@ contains
         ! do something for cells that don't have bare ground
         suffix = suffix
       end if
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,pftDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,pftDimId,timeDimId])
 
     case ("layer")      ! Per layer outputs
 
@@ -546,12 +552,12 @@ contains
       intArray = identityVector(ignd)
       call ncPutDimValues(ncid, 'layer',intValues = intArray, count = (/ignd/))
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,layerDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,layerDimId,timeDimId])
 
     case default        ! Grid average outputs
 
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,timeDimId])
 
     end select
 
@@ -921,20 +927,37 @@ contains
   !> \ingroup outputmanager_checkForTime
   !> @{
   !> Find if a time period is already in the timeIndex of the file
-  integer function checkForTime (timeIndex,timeWritten,timeStamp)
+  integer function checkForTime (timeIndex,timeWritten,timeStamp,timeWritten64,timeStamp64)
+
+    use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 
-    real, intent(in)   :: timeStamp
     integer, intent(in) :: timeIndex
-    real, dimension(:), intent(in) :: timeWritten
+    real, optional, dimension(:), intent(in) :: timeWritten
+    real, optional, intent(in)   :: timeStamp
+    real(r8), optional, dimension(:), intent(in) :: timeWritten64
+    real(r8), optional, intent(in)   :: timeStamp64
+
     integer :: i
+
+    if (present(timeWritten)) then
     do i = 1, timeIndex
       if (timeWritten(i) == timeStamp) then
         checkForTime = i
         return
       end if
     end do
+    !else if (present(timeWritten64)) then
+    else
+    do i = 1, timeIndex
+      if (timeWritten64(i) == timeStamp64) then
+        checkForTime = i
+        return
+      end if
+    end do
+    endif
+
     checkForTime = 0
   end function checkForTime
 

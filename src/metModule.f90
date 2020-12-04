@@ -108,12 +108,14 @@ contains
   subroutine makebig(vcount, vcountPlus)
 
     use classicParams, only : delt
+    use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 
     integer, intent(in) :: vcount
     integer, intent(in) :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres, tmpTime
+    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
 
     !> Transfer the present contents of the met*** arrays to temp ones.

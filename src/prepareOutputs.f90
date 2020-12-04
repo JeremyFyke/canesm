@@ -137,7 +137,7 @@ contains
     GFLXROT => class_rot%GFLXROT,                       & !< real, dimension(:,:,:) : Heat conduction between soil layers \f$[W m^{-2} ]\f$ 
     HTCROT => class_rot%HTCROT,                         & !< real, dimension(:,:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
     QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
-    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    TBARROT=> class_rot%TBARROT,                        & !< real(r8), dimension(:,:,:) : Temperature of soil layers [K] 
     THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ 
@@ -448,7 +448,12 @@ contains
                     + QFGROT(I,M) + QFCROT(I,M,1) + QFCROT(I,M,2) + QFCROT(I,M,3) ! FLAG this only considers the top 3 layers !!
           call writeOutput1D(lonLocalIndex,latLocalIndex,'evspsbl_hh_t'   ,timeStamp,'evspsbl', [EVAPSUM])
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [TBARROT(I,M,:)])
+          !call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [TBARROT(I,M,:)])
+          ! Convert 64-bit precision TBARROT to default real type in writeOutput1D.
+          ! FLAG, EC: This means TBARROT will be output as 32-bit reals if compiled in 32-bit mode. 
+          !           Need to change if want to always output 64-bit reals instead.
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [real(TBARROT(I,M,:))])
+
           ! For mrsll and mrsfl, add in conversion from m3/m3 to kg/m2
           call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh_t',timeStamp,'mrsll', [THLQROT(I,M,:) * 1000. * DLZWROT(I,M,J)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh_t',timeStamp,'mrsfl', [THICROT(I,M,:) * 1000. * DLZWROT(I,M,J)])
@@ -616,7 +621,7 @@ contains
     FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:): Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$ 
     FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
-    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    TBARROT=> class_rot%TBARROT,                        & !< real(r8), dimension(:,:,:) : Temperature of soil layers [K] 
     THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
@@ -1051,7 +1056,7 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
-    TBARROT         => class_rot%TBARROT,               & !< real, dimension(:,:,:): 
+    TBARROT         => class_rot%TBARROT,               & !< real(r8), dimension(:,:,:): 
     THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:): 
     THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:): 
     QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:): 

@@ -73,6 +73,14 @@ OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsM
 # compiler case, these are placed into the "objectFiles" directory.
 ODIR = objectFiles_$(mode)
 
+# Compile with 32 bit precision, if switch is enabled.
+ifeq ($(r4), on)
+	label=_32bit
+	ODIR=objectFiles_$(mode)_32bit
+else
+	R8 = -r8
+endif
+
 # Set variables based on the "mode" specified.
 
 # *** NB: These settings are particular to the ECCC platforms. Other users will need to find their own recipes.
@@ -83,7 +91,11 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	#FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -traceback -module $(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -DPARALLEL -r8 -g -O0 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
+	endif
 else ifeq ($(mode), cray)
 	# Wrapper to the default Fortran compiler loaded via a module. The following is specific to the Cray compiler.
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
@@ -97,10 +109,10 @@ else ifeq ($(mode), ppp)
         # Include/library flags for Open MPI should NOT be specified as the appropriate ones should be available via the wrapper.
 	COMPILER = mpif90
         # Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
 	#FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -DPARALLEL -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
+		FFLAGS = -DPARALLEL $(R8) -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	endif
         # Library Flags for netCDF.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
@@ -132,11 +144,11 @@ else ifeq ($(mode), ppp_serial)
 else ifeq ($(mode), ppp_serial_intel)
 	# Serial compiler for ppp. 
 	COMPILER = ifort
-	ODIR = objectFiles_intel
+	ODIR = objectFiles_intel$(label)
 	# Fortran Flags.
-	FFLAGS = -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	FFLAGS = $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
+		FFLAGS = $(R8) -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	endif
 	# Library Flags
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
@@ -178,7 +190,7 @@ OBJD = $(patsubst %,$(ODIR)/%,$(OBJ))
 
 # Link objects together and put executable in the bin/ directory
 CLASSIC: $(OBJD)
-	$(COMPILER) $(FFLAGS) $(IFLAGS) -o bin/CLASSIC_$(mode) $(OBJD) $(LFLAGS)
+	$(COMPILER) $(FFLAGS) $(IFLAGS) -o bin/CLASSIC_$(mode)$(label) $(OBJD) $(LFLAGS)
 
 # "make clean mode=supercomputer" removes all object files in objectFiles_supercomputer
 clean:
