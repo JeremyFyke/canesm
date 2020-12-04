@@ -213,19 +213,18 @@
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
 
-
 !   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
 
 !   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
-#define use_canam_32bit
+#undef use_canam_32bit
 
 !   ---- Set the use of relaxation/nudging
-#define relax
+#undef relax
 
 !   ---- include AGCM mpi, coupler activation keys
 #define with_MPI_
 #define with_COUPLED_
 
-! ---- include mpi cpp key for the coupler
+!   ---- include mpi cpp key for the coupler
 #define use_mpi

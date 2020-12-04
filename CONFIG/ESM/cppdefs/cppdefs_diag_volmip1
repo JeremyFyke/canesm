@@ -1,4 +1,4 @@
-!   ---- Various model cpp directives that control diagnostic output in
+!!   ---- Various model cpp directives that control diagnostic output in
 !        the AGCM.
 
 !   ---- Set the saving of extra chemical diagnostic fields.
@@ -83,5 +83,5 @@
 #define with_MPI_
 #define with_COUPLED_
 
-! ---- include mpi cpp key for the coupler
+!   ---- include mpi cpp key for the coupler
 #define use_mpi

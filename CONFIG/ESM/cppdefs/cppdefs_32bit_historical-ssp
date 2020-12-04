@@ -108,7 +108,7 @@
 
 !   ---- Flag for using inverse calculation of emissions from concentrations
 !   ---- NOTE: Only active when "carbon" switch is!!!
-#undef specified_co2
+#define specified_co2
 
 !   ---- Flag for using decoupled radiation (ie GHG constant) in full
 !   ---- carbon cycle model
@@ -212,7 +212,6 @@
 !   ----    ctem_read_spec_type = 2  means read daily data ...one month per file
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
-
 
 !   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
