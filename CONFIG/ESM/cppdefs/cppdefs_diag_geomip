@@ -1,4 +1,4 @@
-!!   ---- Various model cpp directives that control diagnostic output in
+!   ---- Various model cpp directives that control diagnostic output in
 !        the AGCM.
 
 !   ---- Set the saving of extra chemical diagnostic fields.
