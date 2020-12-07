@@ -97,7 +97,7 @@ if [[ ! -f "$cppdef_sizes_file" ]]; then
     printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
     source activate py3_canesm-inf_beta
     set_sizes $agcm_namelist $cppdef_sizes_file
-    source deactivate
+    conda deactivate
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
     printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist \n\n"
