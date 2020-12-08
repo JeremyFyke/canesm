@@ -4,19 +4,26 @@ set -e
 
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] MODEL_JOB
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h]
 
   -d compile CanDIAG
   -a compile CanAM
   -c compile CanCPL
   -n compile CanNEMO
   -f force a clean compilation
+  -h display this usage message!
 
   If none of the flags are specified, compile all components reusing files that 
   may have already been generated.
-
-  MODEL_JOB job must be specified and exist.
 '
+#=======================================
+# Make sure the environment has been set
+#=======================================
+if [[ -z "$CCRNSRC" ]]; then
+    echo "The run code directory, CCRNSRC has not been set! Source env_setup_file and try again!"
+    exit 1
+fi
+
 #======================
 # Set Default variables
 #======================
@@ -40,17 +47,11 @@ while [[ "$#" -gt 0 ]] ; do
         -c) compile_cpl=1 ;;
         -n) compile_nemo=1 ;;
         -f) clean_compile=1 ;;
-         *) MODEL_JOB=$1 ;;
+        -h) echo $Usage; exit ;;
+         *) echo "Ignoring $1! The jobstring is no longer required!" ;;
     esac
     shift
 done
-
-# user must provide a jobstring file that is non-zero in size
-if [[ -z "$MODEL_JOB" ]] || [[ ! -s "$MODEL_JOB" ]]; then
-    echo "MODEL_JOB must be provided as a command line argument and be a file of non-zero size!"
-    echo "$Usage"
-    exit 1
-fi
 
 # set all compile flags to 1 if they are all 0.
 if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
@@ -63,15 +64,10 @@ echo compile_diags=$compile_diags
 echo compile_atmos=$compile_atmos
 echo compile_cpl=$compile_cpl
 echo compile_nemo=$compile_nemo
-echo MODEL_JOB=$MODEL_JOB
 
 #=======================
 # Setup Run Environment
 #=======================
-# Source the environment file. 
-#   - The path to the proper file is set when setup-canesm is called
-. REPLACEMENT_PATH_TO_SOURCE
-
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -80,6 +76,11 @@ agcm_target=${exec_strg_dir}/mc_${runid}_ab
 cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
 nemo_target=${exec_strg_dir}/${nemo_exec}
 diag_bin_dir=${exec_strg_dir}/bin_diag
+
+# define the namelist that contains AGCM settings
+#   - this is used to generate the cpp "sizes" file, but eventually the AGCM
+#     should be updated to truely read these params in via a namelist read
+agcm_namelist=modl.dat_${runid}
 
 #==================================
 # Run code checking and update logs
@@ -97,13 +98,15 @@ if (( clean_compile == 1 )); then
     [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
 fi
 
-# generate sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
+# generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
 if [[ ! -f "$cppdef_sizes_file" ]]; then
-    printf "\ngenerating $cppdef_sizes_file from $MODEL_JOB\n"
-    set_sizes $MODEL_JOB $cppdef_sizes_file
+    printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
+    source activate py3_canesm-inf_beta
+    set_sizes $agcm_namelist $cppdef_sizes_file
+    conda deactivate
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
-    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $MODEL_JOB \n\n"
+    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
 fi
 
 # generate cpp file from canesm.cfg definitions
@@ -170,7 +173,7 @@ if (( compile_diags == 1 )) ; then
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
-        make clean # remove existing dirs/links
+        make clean # clean existing dirs/links
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
         ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
         ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
