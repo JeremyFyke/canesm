@@ -213,7 +213,7 @@
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
 
-!   --- If use_NEMO is defined then the ocean model is NEMO!
+!   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
 
 !   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
