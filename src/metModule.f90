@@ -7,6 +7,8 @@ module metDisaggModule
   use generalUtils,      only : closeEnough, parseTimeStamp
   use classicParams,     only : pi
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
 
   public :: disaggMet
@@ -108,7 +110,6 @@ contains
   subroutine makebig(vcount, vcountPlus)
 
     use classicParams, only : delt
-    use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 
@@ -248,7 +249,7 @@ contains
 
     real, intent(inout)                :: var(:)
     integer                            :: i, j, k, T, start, endpt, countr, wetpds, attempts
-    real                               :: temp, startpre
+    real                               :: temp, startpre, tolerance
     real, allocatable, dimension(:)    :: random
     integer, allocatable, dimension(:) :: sort_ind
     real, allocatable, dimension(:)    :: incomingPre, tmpvar
@@ -355,9 +356,17 @@ contains
       tmpvar = tmpvar * 1E-6 ! bump back down so it back in expected units.
 
       ! Balance check that we have conserved our precip
-      if ((sum(tmpvar) - sum(incomingPre)) > 1.0e-5) then
+
+      if (kind(1.0) == r8) then
+        tolerance=1.0e-5
+      else
+        tolerance=5.0e-3
+      endif
+
+      !if ((sum(tmpvar) - sum(incomingPre)) > 1.0e-5) then
+      if ((sum(tmpvar) - sum(incomingPre)) > tolerance) then ! FLAG: EC - need to review ...
         if (attempts > 3) then
-          print * ,'Warning: In precipDistribution,precip is not being conserved',sum(var),sum(incomingPre)
+          print * ,'Warning: In precipDistribution,precip is not being conserved',sum(tmpvar),sum(incomingPre),sum(tmpvar)-sum(incomingPre)
           call errorHandler('metModule', - 1)
           return ! this is needed here as it ensures we don't get caught in a loop where it keeps failing but not moving on.
         else ! retry, could have just been a bad draw.

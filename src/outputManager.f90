@@ -7,6 +7,8 @@ module outputManager
 
   use ctemStateVars, only : c_switch
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
 
   public :: generateOutputFiles
@@ -354,6 +356,7 @@ contains
     use ctemStateVars,     only : c_switch
     use classicParams,        only : ignd,icc,nmos,iccp1
 
+
     implicit none
 
     character( * ), intent(in)              :: fileName
@@ -508,7 +511,8 @@ contains
       call ncPutVar(ncid, 'lat', realValues = myDomain%latUnique,start = [1,1], count = [myDomain%cntx,myDomain%cnty])
     end if
 
-    if (kind(1.0) == 8) then ! FLAG: EC - should replace 8 with real64 from intrinsic function
+    ! Set precision of output.
+    if (kind(1.0) == r8) then
       nc_type=nf90_double
     else
       nc_type=nf90_float
@@ -928,8 +932,6 @@ contains
   !> @{
   !> Find if a time period is already in the timeIndex of the file
   integer function checkForTime (timeIndex,timeWritten,timeStamp,timeWritten64,timeStamp64)
-
-    use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 

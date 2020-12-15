@@ -39,6 +39,8 @@ contains
 
     use classicParams,      only : tolrance, icc, deltat, &
                                    iccp2, ignd, iccp1
+
+    use, intrinsic :: iso_fortran_env, only: r8=>real64
     !
     implicit none
     !
@@ -115,10 +117,15 @@ contains
     real ::  humtrstemp
     real :: scresveg_temp
     real :: litrestemp
-    real :: diff1
-    real :: diff2
-    real :: diff3
+    real :: diff1,diff2,diff3,tolerance2
     !
+    ! Set precision dependent tolerance.
+    !
+    if (kind(1.0) == r8) then
+      tolerance2=tolrance
+    else
+      tolerance2=tolrance*5.
+    endif
     !>
     !! To check C budget we go through each pool for each vegetation type.
     !!
@@ -159,14 +166,14 @@ contains
         diff3 = stemmass_ns(i,j) + stemmass_s(i,j) - stemmass(i,j)
         if ((abs(diff1 - diff2)) > tolrance) then
           write(6,2001)i,j,abs(diff1 - diff2),tolrance
-2001      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
-  than our tolerance of ',f12.6,' for stem')
+2001      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater than our tolerance of ',f12.6,' for stem')
           call errorHandler('balcar', - 3)
         end if
-        if (abs(diff3) > tolrance) then
-          write(6,1001)i,j,abs(diff3),tolrance
-1001      format('at (i)= (',i3,'),pft = ',i2,', ',f12.6,' is greater &
-  than our tolerance of ',f12.6,' for stem')
+        !if (abs(diff3) > tolrance) then
+        !  write(6,1001)i,j,abs(diff3),tolrance
+        if (abs(diff3) > tolerance2) then ! FLAG: EC - Adjusted for 32-bit, need to review ...
+          write(6,1001)i,j,abs(diff3),tolerance2
+1001      format('at (i)= (',i3,'),pft = ',i2,', ',f12.6,' is greater than our tolerance of ',f12.6,' for stem')
           call errorHandler('balcar', - 4)
         end if
         !         end if
