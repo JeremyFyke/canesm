@@ -1211,43 +1211,37 @@
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>gleafmasns_yr_g</nameInCode>
+                <nameInCode>gleafmas_NS_yr_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>gleafmasns_yr_t</nameInCode>
+                <nameInCode>gleafmas_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>gleafmasns_mo_g</nameInCode>
+                <nameInCode>gleafmas_NS_mo_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>gleafmasns_mo_t</nameInCode>
+                <nameInCode>gleafmas_NS_mo_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>gleafmasns_d_g</nameInCode>
-                <units>kg/m$^2$</units>
-            </variant>
-            <variant>
-                <timeFrequency>daily</timeFrequency>
-                <outputForm>pft</outputForm>
-                <nameInCode>gleafmasns_d</nameInCode>
+                <nameInCode>gleafmas_NS_d_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>gleafmasns_d_t</nameInCode>
+                <nameInCode>gleafmas_NS_d_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
@@ -1655,43 +1649,37 @@
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>stemmassns_yr_g</nameInCode>
+                <nameInCode>stemmass_NS_yr_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>stemmassns_yr_t</nameInCode>
+                <nameInCode>stemmass_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>stemmassns_mo_g</nameInCode>
+                <nameInCode>stemmass_NS_mo_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>stemmassns_mo_t</nameInCode>
+                <nameInCode>stemmass_NS_mo_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>stemmassns_d_g</nameInCode>
-                <units>kg/m$^2$</units>
-            </variant>
-            <variant>
-                <timeFrequency>daily</timeFrequency>
-                <outputForm>pft</outputForm>
-                <nameInCode>stemmassns_d</nameInCode>
+                <nameInCode>stemmass_NS_d_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>stemmassns_d_t</nameInCode>
+                <nameInCode>stemmass_NS_d_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
@@ -1811,43 +1799,37 @@
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>rootmassns_yr_g</nameInCode>
+                <nameInCode>rootmass_NS_yr_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>rootmassns_yr_t</nameInCode>
+                <nameInCode>rootmass_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>rootmassns_mo_g</nameInCode>
+                <nameInCode>rootmass_NS_mo_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>rootmassns_mo_t</nameInCode>
+                <nameInCode>rootmass_NS_mo_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>rootmassns_d_g</nameInCode>
-                <units>kg/m$^2$</units>
-            </variant>
-            <variant>
-                <timeFrequency>daily</timeFrequency>
-                <outputForm>pft</outputForm>
-                <nameInCode>rootmassns_d</nameInCode>
+                <nameInCode>rootmass_NS_d_g</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>rootmassns_d_t</nameInCode>
+                <nameInCode>rootmass_NS_d_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
@@ -4176,43 +4158,37 @@
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>ngleafmasns_yr_g</nameInCode>
+              <nameInCode>ngleafmas_NS_yr_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>ngleafmasns_yr_t</nameInCode>
+              <nameInCode>ngleafmas_NS_yr_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>ngleafmasns_mo_g</nameInCode>
+              <nameInCode>ngleafmas_NS_mo_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>ngleafmasns_mo_t</nameInCode>
+              <nameInCode>ngleafmas_NS_mo_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>ngleafmasns_d_g</nameInCode>
-              <units>g N m$^{-2}$</units>
-          </variant>
-          <variant>
-              <timeFrequency>daily</timeFrequency>
-              <outputForm>pft</outputForm>
-              <nameInCode>ngleafmasns_d</nameInCode>
+              <nameInCode>ngleafmas_NS_d_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>ngleafmasns_d_t</nameInCode>
+              <nameInCode>ngleafmas_NS_d_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
       </variable>
@@ -4392,43 +4368,37 @@
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nstemmassns_yr_g</nameInCode>
+              <nameInCode>nstemmass_NS_yr_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nstemmassns_yr_t</nameInCode>
+              <nameInCode>nstemmass_NS_yr_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nstemmassns_mo_g</nameInCode>
+              <nameInCode>nstemmass_NS_mo_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nstemmassns_mo_t</nameInCode>
+              <nameInCode>nstemmass_NS_mo_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nstemmassns_d_g</nameInCode>
-              <units>g N m$^{-2}$</units>
-          </variant>
-          <variant>
-              <timeFrequency>daily</timeFrequency>
-              <outputForm>pft</outputForm>
-              <nameInCode>nstemmassns_d</nameInCode>
+              <nameInCode>nstemmass_NS_d_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nstemmassns_d_t</nameInCode>
+              <nameInCode>nstemmass_NS_d_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
       </variable>
@@ -4548,43 +4518,37 @@
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nrootmassns_yr_g</nameInCode>
+              <nameInCode>nrootmass_NS_yr_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>annually</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nrootmassns_yr_t</nameInCode>
+              <nameInCode>nrootmass_NS_yr_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nrootmassns_mo_g</nameInCode>
+              <nameInCode>nrootmass_NS_mo_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>monthly</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nrootmassns_mo_t</nameInCode>
+              <nameInCode>nrootmass_NS_mo_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>grid</outputForm>
-              <nameInCode>nrootmassns_d_g</nameInCode>
-              <units>g N m$^{-2}$</units>
-          </variant>
-          <variant>
-              <timeFrequency>daily</timeFrequency>
-              <outputForm>pft</outputForm>
-              <nameInCode>nrootmassns_d</nameInCode>
+              <nameInCode>nrootmass_NS_d_g</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
           <variant>
               <timeFrequency>daily</timeFrequency>
               <outputForm>tile</outputForm>
-              <nameInCode>nrootmassns_d_t</nameInCode>
+              <nameInCode>nrootmass_NS_d_t</nameInCode>
               <units>g N m$^{-2}$</units>
           </variant>
       </variable>
