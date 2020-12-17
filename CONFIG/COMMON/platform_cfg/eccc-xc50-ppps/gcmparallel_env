@@ -23,9 +23,6 @@ export KMP_AFFINITY=disabled
 export PMI_NO_FORK=1
 export ALPS_STDOUTERR_SPEC=$(pwd)
 
-# -- abort with core dump upon internal MPI-related error encounter
-# export MPICH_ABORT_ON_ERROR=1 
-
 # -- Potential workaround for hang in MPI_Init
 export PMI_MMAP_SYNC_WAIT_TIME=180
 export PMI_CONNECT_RETRIES=100
@@ -40,16 +37,5 @@ export MPICH_CPUMASK_DISPLAY=1
 export MPICH_RANK_REORDER_DISPLAY=1
 
 #### === MAY BE USEFUL; needs to be tested
-# module load cray-mpich || : # activate if need be
 # Controls the threshold for switching from eager to rendezvous protocols for inter-node messaging.
-# export MPICH_GNI_MAX_EAGER_MSG_SIZE=65536
-  export MPICH_GNI_MAX_EAGER_MSG_SIZE=131072
-# -- Hold off on using these 2 unless they're needed:
-# export APRUN_XFER_LIMITS=1 # for propagating "rlimit" settings to compute nodes
-# export APRUN_XFER_STACK_LIMIT=1 # for propagating "limit" settings to compute nodes
-# -- For improved performance
-# module load craype-hugepages4M
-# export HUGETLB_DEFAULT_PAGE_SIZE=4M
-# -- Better to load "craype-hugepages" than these 2:
-# export HUGETLB_FORCE_ELFMAP=yes
-# export HUGETLB_MORECORE=yes
+export MPICH_GNI_MAX_EAGER_MSG_SIZE=131072

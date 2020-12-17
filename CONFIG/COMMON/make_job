@@ -87,6 +87,17 @@ mv $jobdefs.rev $jobdefs
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
 
+#-----------------------
+# Setup config directory
+#-----------------------
+mkdir ${WRK_DIR}/config
+
+# get parallel run-time environment file for this platform
+cp ${CCRNSRC}/CanESM/CONFIG/COMMON/platform_cfg/${platform}/gcmparallel_env ${WRK_DIR}/config
+
+# To do:
+#   - namelists should be added into this config directory, as well as cppfiles, and comp_env file
+
 #------------------------------------------------------
 # Extract, modify, and save namelists used in this run
 #------------------------------------------------------
