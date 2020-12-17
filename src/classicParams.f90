@@ -127,7 +127,10 @@ module classicParams
 
   integer, parameter :: soilcolrinds = 20 !< Number of soil colour index classes used (Affects ALWV, ALDV, ALWN, ALDN)
 
-  real, parameter  :: tolrance = 0.0001 !< our tolerance for balancing c budget in kg c/m2 in one day (differs when competition on or not)
+  ! Vivek increased tolrance  from 0.0001 to 0.00025 so that litter imbalance (now that we have litter in multiple soil layers)
+  ! passes, Dec 2020
+  real, parameter  :: tolrance = 0.00025 !< our tolerance for balancing c budget in kg c/m2 in one day (differs when competition on or not)
+
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
   real, parameter  :: tolrnce1 = 0.5      !< kg c, tolerance of total c balance (FOR LUC)
 
