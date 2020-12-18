@@ -84,14 +84,17 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
     end do ! loop 115
   end do ! loop 110
 
-  !> Number of top soil layers used to calculate averaged tbar.
+  !> **A.** Find in which layer does the nitdenitdpth (currently 0.5 m) lies
   do k = 1,ignd-1
     do i = il1,il2
       if (nitdenitdpth > zbotw(i,k) .and. nitdenitdpth <= zbotw(i,k+1)) ntsl(i) = k
     end do ! loop 140
   end do ! loop 130
 
-  !> soil temperature averaged over the soil layers above nitdenitdpth
+  !> **B.** Find soil temperature averaged over the soil layers above and including nitdenitdpth (\f$T_{0.5m}\f$)
+  !! and weighing soil temperature by \f$ exp(-3Z) \f$ like it is done for several other soil
+  !! quantities. This is based on the assumption that all soil biological processes happen near
+  !! the surface so more weight is allocated to near surface layers.
   do j = 1,icc
    do i = il1,il2
       if (fcancmx(i,j) > 0.0) then
@@ -129,7 +132,13 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
        solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 180
 
-  !> temperature function averaged over the soil layers above nitdenitdpth
+  !> **C.** Use the averaged soil temperature found in Step B (\f$T_{0.5m}\f$) to calculate the soil temperature function
+  !! that modulates nitrification.<br>
+  !! \f$ f_{T} = Q_{10}^{(T_{0.5m}-20.)/10.} \f$ <br>
+  !! where \f$ Q_{10}\f$ itself is found as a function of temperature following CTEM's logic used in the
+  !! heterotrophic respiration module. <br>
+  !! \f$ Q_{10}=1.44 +  0.56(tanh(0.075(46-T_{0.5m})))\f$ .
+ 
   do j = 1,iccp1
      do i = il1,il2
         tempq10s(i,j) = solctempavg(i,j) - 273.16
@@ -138,7 +147,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
      end do ! loop 200
   end do ! loop 190
 
-  !> soil moisture function averaged over the soil layers above nitdenitdpth
+  !> **D.** Find the soil moisture function \f$ f_{\psi} \f$ which is based on matric potential \f$ (\psi) \f$ for each soil layer similar to
+  !! what is done for the heterotrophic respiration for soil carbon respiration. 
+  !! (see equation 21 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do k = 1, ignd
      do i = il1, il2
 
@@ -178,11 +189,18 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
      end do ! loop 220
   end do ! loop 210
 
+  
+  !> **E.** Find average soil moisture function \f$ f_{\psi, avg} \f$ for layers above and including nitdenitdpth (0.5m)
   do i = il1,il2
        fnit_sw(i) = sum(scmotrm(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 230
 
-  !> Nitrification & nitrification-induced NO and N2O losses
+  !> **F.** Find nitrification flux (\f$ I_{NO3}\f$) and the associated NO (\f$ I_{NO}\f$) and N2O (\f$ I_{N2O}\f$) losses
+  !! 
+  !!\f$ I_{NO3} = \eta \ f(T_{0.5m}) \ f_{\psi,avg} \ N_{NH4}    \f$ 
+  !! where \f$ N_{NH4} \f$ is the NH4 pool size, \f$ \eta \f$ is the nitrification coefficient (1/day).
+  !!
+  !! \f$ I_{NO}\f$ and \f$ I_{N2O}\f$ are calculated as a fraction of (\f$ I_{NO3}\f$)
   do i = il1,il2
     do j = 1,icc
 
@@ -210,7 +228,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   end do ! loop 240
 
-  !> Updating pools and checking the mass conservation
+  !> **E.** Update pools and check mass conservation
   do j = 1,iccp1
    do i = il1,il2
 
