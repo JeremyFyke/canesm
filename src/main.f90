@@ -17,52 +17,19 @@ contains
   !> \ingroup main_main_driver
   !> @{
   !>
-  !! ## Dimension statements.
-  !!
-  !!     ### First set of definitions:
-  !!     Background variables, and prognostic and diagnostic
-  !!     variables normally provided by and/or used by the GCM.
-  !!     The suffix "rot" refers to variables existing on the
-  !!     mosaic grid on the current latitude circle.  The suffix
-  !!     "gat" refers to the same variables after they have undergone
-  !!     a "gather" operation in which the two mosaic dimensions
-  !!     are collapsed into one.  The suffix "row" refers both to
-  !!     grid-constant input variables. and to grid-averaged
-  !!     diagnostic variables.
-  !!
-  !!     The first dimension element of the "rot" variables
-  !!     refers to the number of grid cells on the current
-  !!     latitude circle.  In this stand-alone version, this
-  !!     number is set to 1, the second dimension
-  !!     element of the "rot" variables refers to the maximum
-  !!     number of tiles in the mosaic.  The first
-  !!     dimension element in the "gat" variables is given by
-  !!     the product of the first two dimension elements in the
-  !!     "rot" variables.
-  !!
-  !!     The majority of CTEM parameters are stored in classicParams.f90.
-  !!     Also the CLASS and CTEM variables are stored in modules that we point to
-  !!     in this driver. We access the variables and parameters
-  !!     through use statements for modules:
-
   subroutine main_driver (longitude, latitude, lonIndex, latIndex, lonLocalIndex, latLocalIndex)
 
     use mainCore,           only : main_core_driver
 
-    use classicParams,      only : nlat, nmos, nmon, monthend, &
-                                   DELT
+    use classicParams,      only : nlat, nmos, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
-    use ctemStateVars,      only : vrot, vgat, c_switch, initRowVars, &
-                                   resetMonthEnd, resetYearEnd, &
-                                   resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, &
-                                   resetClassMon, resetClassYr
+    use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
+                                   resetYearEnd, resetMosaicAccum
+    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics 
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
-                                   ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, &
-                                   convertUnitsCTEM
+                                   ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
-    use generalUtils,       only : run_model, &
-                                   findPermafrostVars, initRandomSeed, checksumCalc
+    use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc
     use metDisaggModule,    only : disaggMet
     use outputManager,      only : consecDays
 
@@ -79,8 +46,6 @@ contains
     logical :: metDone             !< Logical switch when the end of the stored meteorological array is reached.
     integer :: runyr               !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
 
-    integer :: NLTEST  !< Number of grid cells being modelled for this run
-    integer :: NMTEST  !< Number of mosaic tiles per grid cell being modelled for this run
     integer :: NCOUNT  !< Counter for daily averaging
     integer :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
     integer :: IMONTH  !< Month of the year simulation is in.
@@ -90,69 +55,19 @@ contains
     integer :: IYEAR   !< Year of run
     integer :: N       !< Timestep counter
 
-    ! Pointers
-    !integer, pointer :: readMetStartYear    !< First year of meteorological forcing to read in from the met file
-
-    ! EC - No longer needed?
-    !real :: CUMSNO
-
-    !================= CTEM array declaration ===============================\
-    !
-    !     Local variables for coupling CLASS and CTEM
-    !
     integer   :: lopcount ! xday, month1, month2,
-
-    !integer, pointer :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
-    !integer, pointer :: metLoop !< no. of times the .met file is to be read. this
-    !! option is useful to see how ctem's c pools
-    !! equilibrate when driven with same climate data
-    !! over and over again.
-    !integer, pointer :: jhhstd  !< day of the year to start writing the half-hourly output
-    !integer, pointer :: jhhendd !< day of the year to stop writing the half-hourly output
-    !integer, pointer :: jdstd   !< day of the year to start writing the daily output
-    !integer, pointer :: jdendd  !< day of the year to stop writing the daily output
-    !integer, pointer :: jhhsty  !< simulation year (runyr) to start writing the half-hourly output
-    !integer, pointer :: jhhendy !< simulation year (runyr) to stop writing the half-hourly output
-    !integer, pointer :: jdsty   !< simulation year (runyr) to start writing the daily output
-    !integer, pointer :: jdendy  !< simulation year (runyr) to stop writing the daily output
-    !integer, pointer :: jmosty    !< Year to start writing out the monthly output files. If you want to write monthly outputs right
-    !integer, pointer :: fixedYearLUC  !< Set the year to use for land cover if lnduseon is false. If set to -9999,
-    !! we use the PFT distribution found in the initialization file. Any other year
-    !! we search for that year in the LUCFile
-    !integer, pointer :: fixedYearOBSWETF !< set the year to use for observed wetland fraction if transientOBSWETF is false.
-
-    ! Model switches:
-    !logical, pointer :: ctem_on
-    !logical, pointer :: dofire
-    !logical, pointer :: lnduseon
-    !logical, pointer :: doMethane
-    !logical, pointer :: transientOBSWETF
-    !logical, pointer :: doAnnualOutput
-    !logical, pointer :: doMonthOutput
-    !logical, pointer :: doDayOutput
-    !logical, pointer :: doHhOutput
-    !logical, pointer :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
-                                          !! regions referenced by the indexes, not coordinates, when running a sub-region
-
-    ! ROW vars:
-    !real, pointer, dimension(:) :: grclarea
-
-    ! GAT version:
-    !real, pointer, dimension(:) :: wetfrac_presgat
-
-    !============= CTEM array declaration done =============================/
-
-    !integer, pointer, dimension(:,:) :: ipeatlandrow !< This is first set in read_from_ctm.
 
     !    =================================================================================
 
-    ! Point CTEM pointers
-
     associate( &
+
+    ! This driver is set up to handle one grid cell with any number of mosaic tiles.
+
+    nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
+    nmtest            => nmos,                          & !< integer: Number of mosaic tiles per grid cell being modelled for this run
+
+    ! Associate names with variables defined in derived types.
+
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
 
     useTracer         => c_switch%useTracer,            & !< integer: Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
@@ -164,6 +79,7 @@ contains
     metLoop           => c_switch%metLoop,              & !< integer: no. of times the .met file is to be read. this
                                                           !!          option is useful to see how ctem's c pools
                                                           !!          equilibrate when driven with same climate data
+                                                          !!          over and over again. 
     jhhstd            => c_switch%jhhstd,               & !< integer: day of the year to start writing the half-hourly output 
     jhhendd           => c_switch%jhhendd,              & !< integer: day of the year to stop writing the half-hourly output 
     jdstd             => c_switch%jdstd,                & !< integer: day of the year to start writing the daily output 
@@ -179,7 +95,7 @@ contains
     fixedYearFER      => c_switch%fixedYearFER,         & !< integer: Set the year to use for fertilizer if fertilizeron is false.
     fixedYearDEP      => c_switch%fixedYearDEP,         & !< integer, Set the year to use for deposition if depositionon is false.
     fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
-                                                          !!          over and over again. 
+
     ! Model switches:
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
@@ -193,13 +109,20 @@ contains
     doMonthOutput     => c_switch%doMonthOutput,        & !< logical: 
     doDayOutput       => c_switch%doDayOutput,          & !< logical: 
     doHhOutput        => c_switch%doHhOutput,           & !< logical: 
-    projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
-                                                          !!          regions referenced by the indexes, not coordinates, when running a sub-region 
-
+    projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. 
+                                                          !!          Projected grids can only have regions referenced by the indexes,  
+                                                          !!          not coordinates, when running a sub-region 
     ! ROW:
     ipeatlandrow     => vrot%ipeatland,                 & !< integer, dimension(:,:) : This is first set in read_from_ctm. 
-    latIndexROW      => class_rot%latIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (longitude)
-    lonIndexROW      => class_rot%lonIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (latitude)
+    latIndexROW      => class_rot%latIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (latitude)
+    lonIndexROW      => class_rot%lonIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (longitude)
+    DLONROW          => class_rot%DLONROW,              & !< real, dimension(:) : 
+    DLATROW          => class_rot%DLATROW,              & !< real, dimension(:) : 
+    ZBLDROW          => class_rot%ZBLDROW,              & !< real, dimension(:) : 
+    ZDHROW           => class_rot%ZDHROW,               & !< real, dimension(:) : 
+    ZDMROW           => class_rot%ZDMROW,               & !< real, dimension(:) : 
+    ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
+    ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
 
     ! GAT:
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
@@ -208,17 +131,34 @@ contains
 
     !    =================================================================================
 
-    !> NLTEST and NMTEST are the number of grid cells and the number of mosaic tiles per grid cell for this test run, respectively.
-    !! This driver is set up to handle one grid cell with any number of mosaic tiles. These are given the values then
-    !! of nlat and nmos.
+    ! Variables set in this section are stored via derived types defined in modules, Although they are not used
+    ! explicitly in this routine, they need to initialized before being used in other routines.
 
-    nltest = nlat
-    nmtest = nmos
+    DLATROW = latitude
+    DLONROW = longitude
 
     !! Store the index of the cell so that it can be used for a more informative error message
     !! during projected grid simulations. It is much easier to find the problematic cells this way.
     latIndexROW = latIndex
     lonIndexROW = lonIndex
+
+    !> The grid-average height for the momentum diagnostic variables, ZDMROW, and for the
+    !! energy diagnostic variables, ZDHROW, are hard-coded to the standard anemometer
+    !! height of 10 m and to the screen height of 2 m respectively.
+    ZDMROW(:) = 10.0
+    ZDHROW(:) = 2.0
+
+    !> ZRFMROW and ZRFHROW, the reference heights at which the momentum variables (wind speed) and energy variables
+    !! (temperature and specific humidity) are provided.  In a run using atmospheric model forcing data, these heights
+    !! would vary by time step, but since this version of the driver is set up to use field data, ZRFMROW and ZRFHROW
+    !! refer to the measurement height of these variables, which is fixed. The value is read in from the job options file.
+    ZRFMROW = zrfmJobOpt
+    ZRFHROW = zrfhJobOpt
+
+    !> ZBLDROW, the atmospheric blending height.  Technically this variable depends on the length scale of the
+    !! patches of roughness elements on the land surface, but this is difficult to ascertain.  Usually it is assigned a value of 50 m.
+    !!  The value is read in from the job options file.
+    ZBLDROW = zbldJobOpt
 
     !> The timestep counter N for the run is initialized to 0, the daily
     !! averaging counter NCOUNT is set to 1, and the total number of
@@ -232,23 +172,20 @@ contains
     run_model = .true.  !< Simple logical switch to either keep run going or finish
     IMONTH = 0          !< Month of the year simulation is in.
     DOM = 1             !< Day of month counter
-    !CUMSNO = 0.0
     lopcount = 1
     lastDOY = 365
     wetfrac_presgat = - 9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
-    !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
-    !! wetland extent is used instead of the prescribed.
+                              !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
+                              !! wetland extent is used instead of the prescribed.
 
     !> Initialize variables in preparation for the run
-    call initRowVars
+    call initRowVarsBioGeoChem
+    call initRowVarsPhysics
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum
 
     !> Read in the model initial state. 
-    !! EC - FLAG: DLATROW was set in this routine and used in read_initialstate! 
-    !!            To avoid confusion, pass in and use latitude explicitly instead.
-    !call read_initialstate(lonIndex, latIndex)
-    call read_initialstate(latitude, lonIndex, latIndex)
+    call read_initialstate(lonIndex, latIndex)
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on
@@ -319,9 +256,8 @@ contains
 
     mainModelLoop: do while (run_model)
 
-      call main_core_driver(longitude,latitude,runyr,IMONTH,DOM,NDAY, & ! in
-                            NLTEST,NMTEST,metTimeIndex,ncount, & ! in 
-                            IYEAR,IDAY,lastDOY,metDone,N) ! out/inout
+      call main_core_driver(runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
+                            IYEAR, IDAY, lastDOY, metDone, N) ! out/inout
 
       if (ncount == nday) then
 

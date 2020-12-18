@@ -767,6 +767,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !
     do I = IL1,IL2 ! loop 175
       if (FI(I) > 0. .and. ITER(I) == 1) then
+        ! These are used below so determine their values now.
+        if (TZERO(I) >= TFREZ) then
+          A(I) = 17.269
+          B(I) = 35.86
+        else
+          A(I) = 21.874
+          B(I) = 7.66
+        end if
         DQ0DT = - WZERO(I) * A(I) * (B(I) - TFREZ) / ((TZERO(I) - B(I)) * &
                 (1.0 + WZERO(I))) ** 2 * EVBETA(I)
         DRDT0 = - 4.0 * SBC * TZERO(I) ** 3 &
@@ -1351,6 +1359,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
           XEVAPM(I) = XEVAP(I)
           CFLUXM(I) = CFLX(I)
           DCFLXM(I) = DCFLUX
+          ! These are used below so determine their values now.
+          if (TZERO(I) >= TFREZ) then
+            A(I) = 17.269
+            B(I) = 35.86
+          else
+            A(I) = 21.874
+            B(I) = 7.66
+          end if
           DRDT0 = - 4.0 * SBC * TCAN(I) * TCAN(I) * TCAN(I) * &
                   (1.0 - FSVF(I)) * 2.0 - RHOAIR(I) * SPHAIR * (CFLX(I) + MAX(0., &
                   TCAN(I) - TPOTA(I)) * DCFLUX) + real(IEVAPC(I)) * CPHCHC(I) * &

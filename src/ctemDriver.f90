@@ -875,7 +875,7 @@ contains
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
-                                  useTracer, tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, & ! In
+                                  useTracer, tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, leapnow, & ! In
                                   lambda, afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/out
                                   gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In /Out
                                   rootmass, rootmass_ns, rootmass_s, lygleafmasmax, & ! In/Out

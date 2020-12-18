@@ -29,7 +29,6 @@ contains
   subroutine loadoutputDescriptor
     use ctemStateVars, only : c_switch
     implicit none
-    !character(:),pointer :: xmlFile
     logical              :: fileExists
     associate( &
     xmlFile         => c_switch%xmlFile                 & !< character(:): 

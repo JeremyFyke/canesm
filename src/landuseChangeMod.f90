@@ -54,15 +54,6 @@ contains
 
     implicit none
 
-    ! pointers
-
-    !logical, pointer :: start_bare
-    !logical, pointer :: PFTCompetition
-    !real, dimension(:,:,:), pointer :: FCANROT
-    !real, dimension(:,:,:), pointer :: pfcancmxrow
-    !real, dimension(:,:,:), pointer :: fcancmxrow
-    !real, dimension(:,:,:), pointer :: nfcancmxrow
-
     ! local variables:
     real, dimension(nlat,nmos) :: barfm  !< bare fraction, used in competition runs to ensure that the bare ground fraction is at least seed.
     integer, dimension(1) :: bigpft
@@ -256,7 +247,6 @@ contains
     logical, intent(in) :: PFTCompetition   !< true if the competition subroutine is on.
     real, intent(in) :: todfrac(nilg,icc)    !< today's fractional coverage of all pfts
     real, intent(in) :: yesfrac(nilg,icc)    !< yesterday's fractional coverage of all pfts
-    !logical, pointer :: Ncycle_on            !< true if nitrogen cycle is on.
 
     real, intent(inout) :: gleafmas(nilg,icc)   !< green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(inout) :: gleafmas_ns(nilg,icc) !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts

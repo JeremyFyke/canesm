@@ -349,14 +349,6 @@ end subroutine updateMossC
     integer :: i, k
     integer :: botlyr
 
-    !real, pointer, dimension(:)    :: taaccgat_t     !< Daily mean air temperature [K]
-    !real, pointer, dimension(:)    :: pddgat         !< peatland degree days above 0 deg C.
-    !integer, pointer, dimension(:) :: ipeatlandgat   !< peatland flag, 0 = not peatland, 1 = bog, 2 = fen
-    !real, pointer, dimension(:,:)  :: dlzwgat        !< Permeable thickness of soil layer [m]
-    !real, pointer, dimension(:)    :: peatdepgat     !< Depth of peat column [m]
-    !real, pointer, dimension(:)    :: sdepgat        !< Depth to bedrock in the soil profile [m]
-    !real, pointer, dimension(:)    :: zbot           !< Bottom of soil layers (m)
-    
     associate( &
     taaccgat_t       => ctem_tile%taaccgat_t,           & !< real, dimension(:)    : Daily mean air temperature [K] 
     pddgat           => vgat%pdd,                       & !< real, dimension(:)    : peatland degree days above 0 deg C. 
