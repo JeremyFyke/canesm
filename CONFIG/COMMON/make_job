@@ -107,10 +107,14 @@ case $RF_SCENARIO in
          			    *) NRFP=1 ;;
 esac
 
+# if iyear is populated make name consistent with namelist param
+[[ -n $iyear ]] && IYEAR=$iyear
+
 # make the modifications
 cp $target_agcm_nl $target_agcm_nl_basename
 mod_nl $target_agcm_nl_basename ioztyp     \
                                 ioxtyp     \
+                                IYEAR      \
                                 NRFP       \
                                 nnode_a    \
                                 lndcvrmod
@@ -119,6 +123,7 @@ mod_nl $target_agcm_nl_basename ioztyp     \
 cp -f $target_agcm_nl_basename $target_agcm_nl
 save $target_agcm_nl_basename $target_agcm_nl_basename
 unset NRFP
+unset IYEAR
 
 #-- CanCPL namelist
 # determine the ocean dimensions
