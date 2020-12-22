@@ -12,9 +12,7 @@ This document describes the five basic steps required to run
 ``CanESM``/``CanAM`` from Version Control. If this is your first run, see the
 section "One time setup" :ref:`below <One Time Setup>`. For instructions on how
 to modify the code see :ref:`the developers guide <Contributing to CanESM
-(Developers guide)>`. For more information on the system and its rationale see
-[README.md](README.md) and
-[twiki](http://wiki.cccma.ec.gc.ca/~acrnncs/CanESM5_development_guide.pdf).
+(Developers guide)>`. 
 
 Runid Guidance
 ^^^^^^^^^^^^^^
@@ -57,20 +55,22 @@ with differences noted below. Setup is done on banting or daley.
     and ``runid`` is the unique runid. 
 
     .. note:: 
-        
-        If you want to setup the run from a user fork, you will need to provide
-        the ``repo=`` argument. See information 
-        :ref:`here <(Internal Use Only) Launching runs from your fork>` for more info.
+
+        - If you not have access to `setup_canesm`, see the :ref:`one time
+          setup documentation below <One Time Setup>`.
+        - If you want to setup the run from a user fork, you will need to provide
+          the ``repo=`` argument. See information 
+          :ref:`here <(Internal Use Only) Launching runs from your fork>` for more info.
+        - **If you plan on doing development using the code cloned for this run**, 
+          be sure to refer to 
+          :ref:`the quickstart guide on modifying CanESM <Modifying CanESM>` noting
+          that the CanESM source code has been cloned into ``CanESM_source_link``
+          within the setup directory. 
 
     .. warning::
 
         **Do not** re-use runids of existing runs, even if setting up from a different
         account! 
-
-    .. note::
-
-        If you not have access to `setup_canesm`, see the :ref:`one time
-        setup documentation below <One Time Setup>`.
 
 2. **Source the run-time environment**
 
