@@ -577,7 +577,7 @@ fi
 
 # Convert subset of output to netcdf files
 if [ $with_netcdf_conv -eq 1 ]; then
-  NETCDFCONV="canesm_netcdf_conv:12m"
+  NETCDFCONV="canesm_netcdf_conv:${chunk_size}m"
 else
   NETCDFCONV=""
 fi
