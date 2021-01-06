@@ -392,13 +392,14 @@
                 "CHEM",
                 "BGC"
             ],
-            "description":"CCCma seasonal hindcasts.",
+            "description":"seasonal hindcasts",
             "end_year":"12 months after start date",
-            "experiment":"hindcasts initialized based on observations and using historical forcing",
+            "experiment":"seasonal hindcasts initialized based on observations and using historical forcing",
             "experiment_id":"chfp3a-hindcast",
             "min_number_yrs_per_sim":"1",
             "parent_activity_id":[
                 "no parent",
+                "DCPP",
                 "CanSIPS"
             ],
             "parent_experiment_id":[
