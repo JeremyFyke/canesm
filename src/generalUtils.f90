@@ -287,31 +287,21 @@ contains
   !! 5) day of year
   !! @author Joe Melton, Ed Wisernig
   !!
-  function parseTimeStamp (timeStamp,timeStamp64)
+  function parseTimeStamp (timeStamp)
 
     use classicParams, only : monthdays
     use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 
-    real, dimension(5) :: parseTimeStamp
-    !real, intent(in)   :: timeStamp
-    real, optional, intent(in)   :: timeStamp
-    real(r8), optional, intent(in)   :: timeStamp64
-    real               :: date 
-    real(r8)           :: date64
-    integer            :: intdate, day, month, year, totdays, t
+    real, dimension(5)   :: parseTimeStamp
+    real(r8), intent(in) :: timeStamp
+    real(r8)             :: date
+    integer              :: intdate, day, month, year, totdays, t
 
-    if (present(timeStamp64)) then
-      date64 = floor(timeStamp64) ! remove the part days
-      parseTimeStamp(4) = timeStamp64 - date64 ! save the part days
-      intdate = int(date64)
-    else
-      date = floor(timeStamp) ! remove the part days
-      parseTimeStamp(4) = timeStamp - date ! save the part days
-      intdate = int(date)
-    endif
-
+    date = floor(timeStamp) ! remove the part days
+    parseTimeStamp(4) = timeStamp - date ! save the part days
+    intdate = int(date)
     day = mod(intdate,100);   intdate = intdate / 100
     month = mod(intdate,100); intdate = intdate / 100
     year = intdate

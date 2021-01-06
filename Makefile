@@ -2,7 +2,7 @@
 
 # Usage:
 
-# make mode=<mode> debug=<debug>
+# make mode=<mode> debug=<debug> r4=<r4>
 
 #   or, for the default mode, just:
 
@@ -30,11 +30,18 @@
 #                    *** NB: Intel compiler may catch more uninitialized variables than gfortran since it 
 #                            supports the initialization of allocatable arrays to NaNs.
 
+# where <r4> is:
+# on               - compiles the code with default real type set to 4-bytes long, 
+#                    otherwise "off" if not defined (i.e. 8-bytes is the default)
+#                    *** NB: Only supported for Intel compilers on the ppp/supercomputer.
+
 # The "cray" mode uses the native Cray compiler on the supercomputers. It still requires testing.
 
 # ==================================================================================================================
 
 # Modifications: 
+#   Ed Chan, Dec 2020.
+#     - Added option to compile 32-bit reals instead of 64-bit for Intel compilers.
 #   Ed Chan, Nov 2020.
 #     - Added debugging options.
 #     - Added serial mode for ppp Intel compiler. 
@@ -91,10 +98,10 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-	FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
-	#FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -DPARALLEL -r8 -g -O0 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
+		FFLAGS = -DPARALLEL $(R8) -g -O0 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
 	endif
 else ifeq ($(mode), cray)
 	# Wrapper to the default Fortran compiler loaded via a module. The following is specific to the Cray compiler.
@@ -110,7 +117,7 @@ else ifeq ($(mode), ppp)
 	COMPILER = mpif90
         # Fortran Flags.
 	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
-	#FFLAGS = -DPARALLEL -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
 		FFLAGS = -DPARALLEL $(R8) -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	endif

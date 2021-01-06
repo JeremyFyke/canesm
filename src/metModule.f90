@@ -4,7 +4,7 @@
 module metDisaggModule
 
   use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metFdl, metPre, metTa, metQa, metUv, metPres
-  use generalUtils,      only : closeEnough, parseTimeStamp
+  use generalUtils,      only : closeEnough
   use classicParams,     only : pi
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64

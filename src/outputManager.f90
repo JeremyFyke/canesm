@@ -356,7 +356,6 @@ contains
     use ctemStateVars,     only : c_switch
     use classicParams,        only : ignd,icc,nmos,iccp1
 
-
     implicit none
 
     character( * ), intent(in)              :: fileName
@@ -931,35 +930,20 @@ contains
   !> \ingroup outputmanager_checkForTime
   !> @{
   !> Find if a time period is already in the timeIndex of the file
-  integer function checkForTime (timeIndex,timeWritten,timeStamp,timeWritten64,timeStamp64)
+    integer function checkForTime (timeIndex,timeWritten,timeStamp)
 
     implicit none
 
+    real, intent(in)   :: timeStamp
     integer, intent(in) :: timeIndex
-    real, optional, dimension(:), intent(in) :: timeWritten
-    real, optional, intent(in)   :: timeStamp
-    real(r8), optional, dimension(:), intent(in) :: timeWritten64
-    real(r8), optional, intent(in)   :: timeStamp64
-
+    real, dimension(:), intent(in) :: timeWritten
     integer :: i
-
-    if (present(timeWritten)) then
     do i = 1, timeIndex
       if (timeWritten(i) == timeStamp) then
         checkForTime = i
         return
       end if
     end do
-    !else if (present(timeWritten64)) then
-    else
-    do i = 1, timeIndex
-      if (timeWritten64(i) == timeStamp64) then
-        checkForTime = i
-        return
-      end if
-    end do
-    endif
-
     checkForTime = 0
   end function checkForTime
 
