@@ -113,7 +113,7 @@ contains
         status = nf90_inq_varid(fileId, trim(templabel), ncGetVarId)
       end if 
     end if 
-    if (status /= nf90_noerr) call checkNC(status, tag = 'ncGetVarId(' // trim(label) // ') hint - check if nameInCode is in the xml file, or perhaps you have a duplicate')
+    if (status /= nf90_noerr) call checkNC(status, tag = 'ncGetVarId(' // trim(label) // ') check if nameInCode is in the xml file, perhaps you have a duplicate, or if this is a model input check the input file')
     
   end function ncGetVarId
   !! @}
@@ -365,7 +365,7 @@ contains
     case default
       stop ("Only up to 5 dimensions have been implemented !")
     end select
-
+    
   end function ncGetVar
   !! @}
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
