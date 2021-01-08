@@ -40,6 +40,12 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   !
   temp = 0.0
 
+
+  !> **A.** Calculate \f$ K_{H} \f$ (Henry’s law constant), \f$ K_{NH4} \f$ (dissociation
+  !!  equilibrium constant for aqueous NH3), and the denominator term \f$ D=1+ K_{H} + [H^{+}] (K_{H}/K_{NH4}) \f$ 
+  !! (see equation 29, 30 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+
+
   do i = il1,il2
      soilw(i) = thliq(i,1) * delzw(i,1) !water in the 1st soil layer (m)
      KH(i) = 4.59 * tbar(i,1)*exp(4092.* ( (1./tbar(i,1)) - (1./298.15) ) ) !dimensionless
@@ -53,19 +59,12 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
 
   do j = 1,iccp1
    do i = il1,il2
+
+      !> **B.** Find \f$ r_{b} = 6.2 u_{*}^{-0.67} \f$, boundary layer resistance (s/m) as a function of friction velocity
+      !! \f$ u_{*} \f$ (m/s). The aerodynamic resistance \f$ r_{a}\f$ (m/s) comes from CLASS.  
+      !! (see equation 28 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
       rb(i) = 6.2 * USTARBS_GA(i)**(-0.67)
       ra(i) = CFLUX_GA(i)**(-1.)
-
-      !!--- Behera et al. (2013)'s formulation:
-      ! nh3l(i,j) = nh4_mass(i,j)/(1.+10.**(0.09018+(2729.92/tbar(i,1))-soilPH(i)))
-      ! chi(i,j)  = nh3l(i,j)*10.**((1477.7/tbar(i,1))-1.69)
-      !
-      ! if (ra(i)+rb(i).gt.0.0) then
-      !    nvolveg(i,j) = nvol_coeff*(1./(ra(i)+rb(i)))*(chi(i,j)-nh3atm)
-      !    nvolveg(i,j) = min(max(nvolveg(i,j),0.),nh4_mass(i,j))
-      ! else
-      !    nvolveg(i,j) = 0.0
-      ! endif
 
       !!--- Riddick et al. (2016)'s formulation:
       !! 0.259 = integral(exp(-3Z),0,0.1) / integral(exp(-3Z),0,infinity) which finds
@@ -74,8 +73,21 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
       !! the fertilizer deeper into soil. Similar to Vira et al. (2019), the effect of incorporation
       !! is simulated by reducing the fertilizer N available for volatilization.
 
+      !> **C.** Find \f$ \chi = 0.259 N_{NH4} / D \f$ <br> \f$ \chi\f$ is the NH4 concentration (g/m3) at the surface of top soil layer
+      !! as a function of D found above, NH4 pool size, and the multipler 0.259 (which is equal to
+      !! fraction of NH4 pool size in the top 0.1 m soil layer asssuming NH4 is exponentially 
+      !! distributed along the soil depth following \f$ exp(-3Z)\f$ where Z is the soil depth. 
+
+
       !nh3g(i,j) = (0.259*nh4_mass(i,j)/soilw(i))/D(i) !(g.N/m3)
       nh3g(i,j) = 0.259*nh4_mass(i,j)/D(i) !(g.N/m3)
+
+      !> **D.** Finally, find NH3 emissions as follows ... <br>
+      !! \f$ V_{NH4} = \nu. 86400. (\chi - [NH_{3,a}]) (1/(r_a{} + r_{b})) \f$ <br>
+      !! where \f$\nu\f$ is a coefficient less than 1 to account for the fact that some of the
+      !! ammonia is captured by plants, \f$ [NH_{3,a}]\f$ is the specified atmospheric NH3
+      !! concentration (\f$ 0.3 \times 10^{-6} \f$ g/m2), and 86400 converts flux units from gN/m2.s to gN/m2.day
+  
 
       if (ra(i) + rb(i) > 0.0) then
         nvolveg(i,j) = (nh3g(i,j) - nh3atm) * (1. / (ra(i) + rb(i))) * 86400. !(g.N/m2.day)
@@ -85,11 +97,11 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
         nvolveg(i,j) = 0.0
       end if
 
-      !> Updating pools and checking the mass conservation
+      !Updating pools and checking the mass conservation
       nh4_mass_in(i,j) = nh4_mass(i,j)  !to check the balance
       nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast) * nvolveg(i,j)
 
-      !> Adjusting outfluxes to prevent negative nh4_mass(i,j)
+      ! Adjusting outfluxes to prevent negative nh4_mass(i,j)
       if (nh4_mass(i,j) < 0.0) then
           write(*,*)'nh4_mass lt zero in nvolatil.f90 at i=',i,' for pft=',j,''
           write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
@@ -101,7 +113,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
           temp = 0.0
       end if
 
-      !> Checking mass conservation for nh4_mass(i,j)
+      ! Checking mass conservation for nh4_mass(i,j)
       if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - real(spinfast) * nvolveg(i,j)) &
                                          > ntolerance .and. spinfast == 1) then
            write(*,*)'imbalance in NH4+ pool at (i)=',i,'pft=',j  !j=10 is bareground
