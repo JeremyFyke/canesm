@@ -124,7 +124,8 @@ contains
     if (kind(1.0) == r8) then
       tolerance2=tolrance
     else
-      tolerance2=tolrance*5.
+      !tolerance2=tolrance*5. ! for tolrance=0.0001
+      tolerance2=tolrance*2.  ! for tolrance=0.00025
     endif
     !>
     !! To check C budget we go through each pool for each vegetation type.
