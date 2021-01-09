@@ -122,7 +122,7 @@ fi
 #-------------------------------
 if (( compile_diags == 1 )) ; then
 
-    # compare against reference library 
+    # compare against reference library at CANDIAG_REF_PATH
     user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
     user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
     ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
