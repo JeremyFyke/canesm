@@ -3,6 +3,8 @@
 !!
 module classGatherScatter
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
 
   public :: classGather
@@ -121,11 +123,12 @@ contains
     !
     !     * LAND SURFACE PROGNOSTIC VARIABLES.
     !
-    real, intent(in) :: TBARROT(NL,NT,IG)    !< Temperature of soil layers [K]
-    real, intent(in) :: THLQROT(NL,NT,IG)    !< Volumetric liquid water content of soil
-    !! layers \f$[m^3 m^{-3}]\f$
-    real, intent(in) :: THICROT(NL,NT,IG)    !< Frozen water content of soil layers
-    !! under vegetation \f$[m^3 m^{-3}]\f$
+    real(r8), intent(in) :: TBARROT(NL,NT,IG) !< Temperature of soil layers [K]
+
+    real, intent(in) :: THLQROT(NL,NT,IG)     !< Volumetric liquid water content of soil
+                                              !! layers \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: THICROT(NL,NT,IG)     !< Frozen water content of soil layers
+                                              !! under vegetation \f$[m^3 m^{-3}]\f$
     real, intent(in) :: TPNDROT(NL,NT)   !< Temperature of ponded water [K]
     real, intent(in) :: ZPNDROT(NL,NT)   !< Depth of ponded water on surface [m]
     real, intent(in) :: TBASROT(NL,NT)   !< Temperature of bedrock in third soil layer [K]
@@ -147,7 +150,9 @@ contains
     real, intent(in) :: BCSNROT(NL,NM)   !< Black carbon mixing ratio (for ISNOALB=1 option)  [kg m-3]
     real, intent(in) :: maxAnnualActLyrROT(NL,NT)  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     !
-    real, intent(out)   :: TBARGAT(ILG,IG), THLQGAT(ILG,IG), THICGAT(ILG,IG), &
+    real(r8), intent(out)   :: TBARGAT(ILG,IG)
+
+    real, intent(out)   :: THLQGAT(ILG,IG), THICGAT(ILG,IG), &
                            TPNDGAT(ILG), ZPNDGAT(ILG), TBASGAT(ILG), &
                            ALBSGAT(ILG), TSNOGAT(ILG), RHOSGAT(ILG), &
                            SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG), &
@@ -680,7 +685,9 @@ contains
     !! Suffix ROT refers to variables on original two-dimensional arrays.
     real, intent(out)    :: SALBROT(NL,NM,NBS) !< All-sky albedo  [  ]
     real, intent(out)    :: CSALROT(NL,NM,NBS) !< Clear-sky albedo  [  ]
-    real, intent(out)    :: TBARROT(NL,NT,IG) !< Temperature of soil layers [K]
+
+    real(r8), intent(out):: TBARROT(NL,NT,IG) !< Temperature of soil layers [K]
+
     real, intent(out)    :: THLQROT(NL,NT,IG) !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, intent(out)    :: THICROT(NL,NT,IG) !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, intent(out)    :: TSFSROT(NL,NT,4) !< Ground surface temperature over subarea [K]
@@ -707,7 +714,9 @@ contains
     !
     real, intent(in)     :: SALBGAT(ILG,NBS) !< All-sky albedo  [  ]
     real, intent(in)     :: CSALGAT(ILG,NBS) !< Clear-sky albedo  [  ]
-    real, intent(in)     :: TBARGAT(ILG,IG) !< Temperature of soil layers [K]
+
+    real(r8), intent(in) :: TBARGAT(ILG,IG) !< Temperature of soil layers [K]
+
     real, intent(in)     :: THLQGAT(ILG,IG) !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, intent(in)     :: THICGAT(ILG,IG) !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, intent(in)     :: TSFSGAT(ILG,4) !< Ground surface temperature over subarea [K]

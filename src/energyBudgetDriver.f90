@@ -182,10 +182,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !     * NOV 05/93 - M.LAZARE.   ADD NEW DIAGNOSTIC OUTPUT FIELD: DRAG.
   !     * JUL 27/93 - D.VERSEGHY/M.LAZARE. PREVIOUS VERSION energyBudgetDriverO.
   !
-  use classicParams,      only : DELT, TFREZ, GRAV, SBC, VKC, VMIN, HCPICE, &
-                                 HCPW, SPHAIR, RHOW, RHOICE
+  use classicParams, only : DELT, TFREZ, GRAV, SBC, VKC, VMIN, HCPICE, &
+                            HCPW, SPHAIR, RHOW, RHOICE
   use generalutils,  only : calcEsat
   
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -309,10 +311,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: SV    (ILG) !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
 
   real, intent(out) :: TAC   (ILG)    !< Temperature of air within vegetation canopy [K]
-  real, intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+
+  real(r8), intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+
   real, intent(out) :: TCANO (ILG)    !< Temperature of canopy over ground [K]
   real, intent(out) :: TCANS (ILG)    !< Temperature of canopy over snow [K]
   real, intent(out) :: TCBOTC(ILG,IG) !< Thermal conductivity of soil at bottom of layer \f$[W m^{-1} K^{-1} ]\f$
@@ -418,7 +422,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: RADJ  (ILG) !< Latitude of grid cell (positive north of equator) [rad] \f$(\varphi)\f$
   real, intent(in) :: PCPR  (ILG) !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
   real, intent(in) :: FSSB(ILG,NBS)  !< Total solar radiation in each modelled wavelength band  \f$[W m^{-2} ]\f$
-  real, intent(in) :: TBAR  (ILG,IG) !< Temperature of soil layers [K]
+
+  real(r8), intent(in) :: TBAR  (ILG,IG) !< Temperature of soil layers [K]
+
   real, intent(inout) :: THLIQ (ILG,IG) !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
   real, intent(inout) :: THICE (ILG,IG) !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
   !

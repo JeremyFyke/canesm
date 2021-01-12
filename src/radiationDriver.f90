@@ -124,6 +124,9 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !     *                         TRANSMISSIVITIES FOR COMPONENTS OF
   !     *                         LAND SURFACE.
   !
+
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -287,7 +290,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !! layers \f$[m^3 m^{-3}]\f$
   real, intent(in) :: THICE (ILG,IG)   !< Volumetric frozen water content of soil
   !! layers \f$[m^3 m^{-3}]\f$
-  real, intent(in) :: TBAR  (ILG,IG)   !< Temperature of soil layers [K]
+
+  real(r8), intent(in) :: TBAR(ILG,IG) !< Temperature of soil layers [K]
   !
   real, intent(in) :: ASVDAT(ILG)  !< Optional user-specified value of snow visible
   !! albedo to override CLASS-calculated value [ ]
