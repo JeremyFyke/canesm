@@ -120,7 +120,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     [[ -n $iyear ]] && IYEAR=$iyear
 
     # make the modifications
-    cp $agcm_nl
+    cp $agcm_nl $agcm_nl_basename
     mod_nl ${agcm_nl_basename} ntld             \
                                ntlk             \
                                ntwt             \
@@ -145,7 +145,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                NRFP
 
     # save modified namelist and overwrite the original (unmod'd version)
-    save ${agcm_nl_basename}_${runid} $agcm_nl_basename 
+    save ${agcm_nl_basename} ${agcm_nl_basename}_${runid}
     unset NRFP
     unset IYEAR
 
