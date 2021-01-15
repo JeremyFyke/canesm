@@ -4,31 +4,31 @@
 
 ! Variables read in by ingcm
 &INGCM
-  KSTEPS=12
-  KFINAL=$kfinal
-  NEWRUN=0
-  LEVS1=49
-  INCD=1
-  ISSP=24
-  ISGG=24
-  ISRAD=96
-  ISEN=1
-  IEPR=0
-  ICSW=4
-  ICLW=4
-  ISBEG=12
-  JLATPR=0
-  ISTR=24
-  ISHF=4
-  ISST=2
-  IOCEAN=00001
-  ICEMOD=00001
-  ITRVARC="QHYB"
-  DELT=900.0
-  IFDIFF=0
-  ICOORDC="ET15"
-  MOISTC="QHYB"
-  IYEAR=1850
+  KSTEPS=12,
+  KFINAL=$kfinal,
+  NEWRUN=0,
+  LEVS1=49,
+  INCD=1,
+  ISSP=24,
+  ISGG=24,
+  ISRAD=96,
+  ISEN=1,
+  IEPR=0,
+  ICSW=4,
+  ICLW=4,
+  ISBEG=12,
+  JLATPR=0,
+  ISTR=24,
+  ISHF=4,
+  ISST=2,
+  IOCEAN=00001,
+  ICEMOD=00001,
+  ITRVARC="QHYB",
+  DELT=900.0,
+  IFDIFF=0,
+  ICOORDC="ET15",
+  MOISTC="QHYB",
+  IYEAR=1850,
 /
  
 ! Variables related to hybrid transfer for moisture
