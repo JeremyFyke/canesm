@@ -94,10 +94,6 @@ start_date=(${start_time//:/ }) # replace : with " " and turn into array
 start_year=${start_date[0]}     # first element will always be the year
 start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
 
-shopt -s extglob # turn on extended globbing needed for expressions below
-start_year=${start_year##+(0)} # strip off leading zeros
-start_month=${start_month##+(0)} # strip off leading zeros
-
 if (( start_month == 1 )); then
     # we start from a restart from start_year-1, at the end of the 12 month
     save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
