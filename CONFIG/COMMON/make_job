@@ -92,8 +92,14 @@ pushd $make_job_temp_dir
 
 #-- AGCM namelist
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-    target_agcm_nl=${WRK_DIR}/modl.dat_${runid}
-    target_agcm_nl_basename=$(basename ${target_agcm_nl})
+    # determine if we need the MAM namelist or not
+    agcm_nl_strg_location=${CCRNSRC}/CanESM/CONFIG/${config}
+    agcm_nl_basename="modl.dat"
+    if [[ "$runmode" == *"MAM"* ]]; then
+        agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename}_MAM
+    else 
+        agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename} 
+    fi
 
     # determine the number of radiative forcing calls
     # 	Note: this is currently duplicated in the basefile
@@ -112,17 +118,32 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     [[ -n $iyear ]] && IYEAR=$iyear
 
     # make the modifications
-    cp $target_agcm_nl $target_agcm_nl_basename
-    mod_nl $target_agcm_nl_basename ioztyp     \
-                                    ioxtyp     \
-                                    IYEAR      \
-                                    NRFP       \
-                                    nnode_a    \
-                                    lndcvrmod
+    cp $agcm_nl
+    mod_nl ${agcm_nl_basename} ntld             \
+                               ntlk             \
+                               ntwt             \
+                               initpool         \
+                               lndcvrmod        \
+                               lndcvr_offset    \
+                               ilev             \
+                               levs             \
+                               lmt              \
+                               lonsld           \
+                               nlatd            \
+                               lond             \
+                               lonsl            \
+                               nlat             \
+                               lon              \
+                               ntrac            \
+                               ntraca           \
+                               ioztyp           \
+                               ioxtyp           \
+                               IYEAR            \
+                               nnode_a          \
+                               NRFP
 
     # save modified namelist and overwrite the original (unmod'd version)
-    cp -f $target_agcm_nl_basename $target_agcm_nl
-    save $target_agcm_nl_basename $target_agcm_nl_basename
+    save ${agcm_nl_basename}_${runid} $agcm_nl_basename 
     unset NRFP
     unset IYEAR
 
