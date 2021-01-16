@@ -94,14 +94,21 @@ pushd $make_job_temp_dir
 
 #-- AGCM namelist
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-    # determine if we need the MAM namelist or not
-    agcm_nl_strg_location=${CCRNSRC}/CanESM/CONFIG/${config}
+    # determine which namelist we are using and copy into temp directory
     agcm_nl_basename="modl.dat"
-    if [[ "$runmode" == *"MAM"* ]]; then
-        agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename}_MAM
-    else 
-        agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename} 
+    if [[ -f "${WRKDIR}/${agcm_nl_basename}_${runid}" ]]; then
+        # there is an existing namelist in the run directory - use that
+        agcm_nl=${WRKDIR}/${agcm_nl_basename}_${runid} 
+    else
+        # we need to extract 'modl.dat' from repo
+        agcm_nl_strg_location=${CCRNSRC}/CanESM/CONFIG/${config}
+        if [[ "$runmode" == *"MAM"* ]]; then
+            agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename}_MAM
+        else 
+            agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename} 
+        fi
     fi
+    cp $agcm_nl $agcm_nl_basename
 
     # determine the number of radiative forcing calls
     # 	Note: this is currently duplicated in the basefile
@@ -120,31 +127,31 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     [[ -n $iyear ]] && IYEAR=$iyear
 
     # make the modifications
-    cp $agcm_nl $agcm_nl_basename
-    mod_nl ${agcm_nl_basename} ntld             \
-                               ntlk             \
-                               ntwt             \
-                               initpool         \
-                               lndcvrmod        \
-                               lndcvr_offset    \
-                               ilev             \
-                               levs             \
-                               lmt              \
-                               lonsld           \
-                               nlatd            \
-                               lond             \
-                               lonsl            \
-                               nlat             \
-                               lon              \
-                               ntrac            \
-                               ntraca           \
-                               ioztyp           \
-                               ioxtyp           \
-                               IYEAR            \
-                               nnode_a          \
-                               NRFP
+    mod_nl ${agcm_nl_basename}  ntld             \
+                                ntlk             \
+                                ntwt             \
+                                initpool         \
+                                lndcvrmod        \
+                                lndcvr_offset    \
+                                ilev             \
+                                levs             \
+                                lmt              \
+                                lonsld           \
+                                nlatd            \
+                                lond             \
+                                lonsl            \
+                                nlat             \
+                                lon              \
+                                ntrac            \
+                                ntraca           \
+                                ioztyp           \
+                                ioxtyp           \
+                                IYEAR            \
+                                nnode_a          \
+                                NRFP
 
-    # save modified namelist and overwrite the original (unmod'd version)
+    # save modified namelist and store copy in working directory
+    cp ${agcm_nl_basename} ${WRK_DIR}/${agcm_nl_basename}_${runid}
     save ${agcm_nl_basename} ${agcm_nl_basename}_${runid}
     unset NRFP
     unset IYEAR
