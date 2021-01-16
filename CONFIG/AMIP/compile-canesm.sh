@@ -1,6 +1,6 @@
 #! /bin/bash
 set -e
-# Compilation script for CanESM5
+# Compilation script for CanESM5 - AMIP configuration
 
 Usage='Usage:
 
@@ -100,7 +100,7 @@ if [[ ! -f "$cppdef_sizes_file" ]]; then
     conda deactivate
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
-    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist \n\n"
+    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
 fi
 
 # generate cpp file from canesm.cfg definitions
@@ -122,13 +122,12 @@ fi
 #-------------------------------
 if (( compile_diags == 1 )) ; then
 
-    # compare against reference library 
+    # compare against reference library at CANDIAG_REF_PATH
     user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
     user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
     ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
     candiag_updates=0
 
-    # create checksum files
     # create checksum files
     get_candiag_checksum_file(){
         src_dir=$1
@@ -213,7 +212,7 @@ if (( compile_cpl == 1 )) ; then
 
     if (( clean_compile == 1 )); then
         # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$CPL_cppdef_sizes_link" ]] && rm $CPL_cppdef_sizes_link
+        [[ -f "$CPL_cppdef_sizes_link" ]]  && rm $CPL_cppdef_sizes_link
         [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
     fi
 
@@ -279,7 +278,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )); then
         fi
     done
 
-	# derive date string and set file prefix
+    # derive date string and set file prefix
     #---------------------------------------
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
@@ -306,4 +305,3 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )); then
     rm -rf $stored_exe_dir
     cd -
 fi
-
