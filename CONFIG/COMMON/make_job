@@ -96,9 +96,9 @@ pushd $make_job_temp_dir
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     # determine which namelist we are using and copy into temp directory
     agcm_nl_basename="modl.dat"
-    if [[ -f "${WRKDIR}/${agcm_nl_basename}_${runid}" ]]; then
+    if [[ -f "${WRK_DIR}/${agcm_nl_basename}_${runid}" ]]; then
         # there is an existing namelist in the run directory - use that
-        agcm_nl=${WRKDIR}/${agcm_nl_basename}_${runid} 
+        agcm_nl=${WRK_DIR}/${agcm_nl_basename}_${runid} 
     else
         # we need to extract 'modl.dat' from repo
         agcm_nl_strg_location=${CCRNSRC}/CanESM/CONFIG/${config}
