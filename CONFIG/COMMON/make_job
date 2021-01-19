@@ -123,38 +123,45 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                             *) NRFP=1 ;;
     esac
 
-    # if iyear is populated make name consistent with namelist param
-    [[ -n $iyear ]] && IYEAR=$iyear
-
     # make the modifications
-    mod_nl ${agcm_nl_basename}  ntld             \
-                                ntlk             \
-                                ntwt             \
-                                initpool         \
-                                lndcvrmod        \
-                                lndcvr_offset    \
-                                ilev             \
-                                levs             \
-                                lmt              \
-                                lonsld           \
-                                nlatd            \
-                                lond             \
-                                lonsl            \
-                                nlat             \
-                                lon              \
-                                ntrac            \
-                                ntraca           \
-                                ioztyp           \
-                                ioxtyp           \
-                                IYEAR            \
-                                nnode_a          \
-                                NRFP
+    mod_nl ${agcm_nl_basename}  ntld            \
+                                ntlk            \
+                                ntwt            \
+                                initpool        \
+                                lndcvrmod       \
+                                lndcvr_offset   \
+                                ilev            \
+                                levs            \
+                                lmt             \
+                                lonsld          \
+                                nlatd           \
+                                lond            \
+                                lonsl           \
+                                nlat            \
+                                lon             \
+                                ntrac           \
+                                ntraca          \
+                                ioztyp          \
+                                ioxtyp          \
+                                iyear           \
+                                nnode_a         \
+                                NRFP            \
+                                delt            \
+                                ksteps          \
+                                isbeg           \
+                                israd           \
+                                issp            \
+                                isgg            \
+                                istr            \
+                                icsw            \
+                                iclw            \
+                                ishf            \
+                                isst        
 
     # save modified namelist and store copy in working directory
     cp ${agcm_nl_basename} ${WRK_DIR}/${agcm_nl_basename}_${runid}
     save ${agcm_nl_basename} ${agcm_nl_basename}_${runid}
     unset NRFP
-    unset IYEAR
 
     #-- CanCPL namelist
     # determine the ocean dimensions
