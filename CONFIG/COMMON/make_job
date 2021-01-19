@@ -87,6 +87,9 @@ mv $jobdefs.rev $jobdefs
 cccjob --out=$fout --job="${model_basefile}:m" --start=$start_time --stop=$stop_time crawork=${runid}_${modljob_sfx} $jobdefs
 rm -f $jobdefs
 
+# create merged diag_script
+make_merged_diag_script
+
 #-----------------------
 # Setup config directory
 #-----------------------
