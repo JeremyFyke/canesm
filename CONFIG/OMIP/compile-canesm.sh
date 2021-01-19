@@ -37,9 +37,9 @@ while [[ "$#" -gt 0 ]] ; do
     shift
 done
 
-#=======================
-# Setup Run Environment
-#=======================
+#===================
+# Setup Environment
+#===================
 # Source the config file
 . ${canesm_cfg_file}
 

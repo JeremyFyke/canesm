@@ -60,11 +60,14 @@ echo compile_diags=$compile_diags
 echo compile_atmos=$compile_atmos
 echo compile_cpl=$compile_cpl
 
-#=======================
-# Setup Run Environment
-#=======================
+#===================
+# Setup Environment
+#===================
 # Source the config file
 . ${canesm_cfg_file}
+
+# Source the compilation env
+source ${WRK_DIR}/config/comp_env
 
 # define target names
 agcm_target=${exec_strg_dir}/mc_${runid}_ab
@@ -162,7 +165,6 @@ if (( compile_diags == 1 )) ; then
             make clean
         fi
 
-        source comp_env
         make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
         echo "Compiling CanDIAG - DONE!"
     else
@@ -193,7 +195,6 @@ if (( compile_atmos == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (   cd $AGCM_build_dir;                                 \
-        source comp_env;                                    \
         make agcm32bit=$agcm32bit                           \
              CPP_CONFIG_FILE=$cppdef_config_file            \
              CPP_SIZES_FILE=$cppdef_sizes_file              \
@@ -230,7 +231,6 @@ if (( compile_cpl == 1 )) ; then
 
     # setup build environment
     cd $CPL_build_dir
-    source comp_env
 
     # compile and place into background
     #   - save happens below
