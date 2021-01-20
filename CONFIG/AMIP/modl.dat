@@ -33,7 +33,7 @@
 
 ! Variables related to hybrid transfer for moisture
 &INGEN
-  SREF=   7.18E-3,
+  SREF=   7.29E-3,
   SPOW=        1.,
   ILAUN=0,
 /
@@ -241,17 +241,17 @@
 &REFLIST
   XREF(1)=0.,
   XREF(2)=0.,
-  XREF(3)=4.48e-10,
-  XREF(4)=4.13e-10,
-  XREF(5)=1.34e-09,
-  XREF(6)=2.45e-09,
+  XREF(3)=4.50e-10,
+  XREF(4)=4.09e-10,
+  XREF(5)=1.35e-09,
+  XREF(6)=2.35e-09,
   XREF(7)=1.21e-08,
   XREF(8)=1.01e-07,
-  XREF(9)=6.43e-07,
-  XREF(10)=5.86e-06,
-  XREF(11)=1.25e-10,
-  XREF(12)=6.92e-09,
-  XREF(13)=1.37e-09,
+  XREF(9)=6.36e-07,
+  XREF(10)=5.90e-06,
+  XREF(11)=1.26e-10,
+  XREF(12)=6.84e-09,
+  XREF(13)=1.42e-09,
   XREF(14)=0.0,
   XREF(15)=0.0,
   XREF(16)=0.0,
