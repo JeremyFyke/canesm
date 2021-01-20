@@ -1933,9 +1933,9 @@ contains
     burnfracrow       => vrot%burnfrac,                       & !< real, dimension(:,:) : 
     burnvegfrow       => vrot%burnvegf,                       & !< real, dimension(:,:,:) : 
     smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) : 
-    btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) : 
-    ltermrow          => vrot%lterm,                          & !< real, dimension(:,:) : 
-    mtermrow          => vrot%mterm,                          & !< real, dimension(:,:,:) : 
+    ! btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) : 
+    ! ltermrow          => vrot%lterm,                          & !< real, dimension(:,:) : 
+    ! mtermrow          => vrot%mterm,                          & !< real, dimension(:,:,:) : 
     lucemcomrow       => vrot%lucemcom,                       & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                       & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                       & !< real, dimension(:,:) : 
@@ -2931,8 +2931,8 @@ contains
     emit_tc_mo            =>ctem_mo%emit_tc_mo,                    & !< real, dimension(:,:,:) : 
     emit_oc_mo            =>ctem_mo%emit_oc_mo,                    & !< real, dimension(:,:,:) : 
     emit_bc_mo            =>ctem_mo%emit_bc_mo,                    & !< real, dimension(:,:,:) : 
-    bterm_mo              =>ctem_mo%bterm_mo,                      & !< real, dimension(:,:,:) : 
-    mterm_mo              =>ctem_mo%mterm_mo,                      & !< real, dimension(:,:,:) : 
+    ! bterm_mo              =>ctem_mo%bterm_mo,                      & !< real, dimension(:,:,:) : 
+    ! mterm_mo              =>ctem_mo%mterm_mo,                      & !< real, dimension(:,:,:) : 
     burnfrac_mo           =>ctem_mo%burnfrac_mo,                   & !< real, dimension(:,:,:) : 
     smfuncveg_mo          =>ctem_mo%smfuncveg_mo,                  & !< real, dimension(:,:,:) : 
 
@@ -3048,11 +3048,11 @@ contains
     emit_bc_mo_t          =>ctem_tile_mo%emit_bc_mo_t,             & !< real, dimension(:,:) : 
     burnfrac_mo_t         =>ctem_tile_mo%burnfrac_mo_t,            & !< real, dimension(:,:) : 
     smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t,           & !< real, dimension(:,:) : 
-    bterm_mo_t            =>ctem_tile_mo%bterm_mo_t,               & !< real, dimension(:,:) : 
+    ! bterm_mo_t            =>ctem_tile_mo%bterm_mo_t,               & !< real, dimension(:,:) : 
     luc_emc_mo_t          =>ctem_tile_mo%luc_emc_mo_t,             & !< real, dimension(:,:) : 
-    lterm_mo_t            =>ctem_tile_mo%lterm_mo_t,               & !< real, dimension(:,:) : 
+    ! lterm_mo_t            =>ctem_tile_mo%lterm_mo_t,               & !< real, dimension(:,:) : 
     lucsocin_mo_t         =>ctem_tile_mo%lucsocin_mo_t,            & !< real, dimension(:,:) : 
-    mterm_mo_t            =>ctem_tile_mo%mterm_mo_t,               & !< real, dimension(:,:) : 
+    ! mterm_mo_t            =>ctem_tile_mo%mterm_mo_t,               & !< real, dimension(:,:) : 
     lucltrin_mo_t         =>ctem_tile_mo%lucltrin_mo_t,            & !< real, dimension(:,:) : 
     ch4WetSpec_mo_t       =>ctem_tile_mo%ch4WetSpec_mo_t,          & !< real, dimension(:,:) : 
     wetfdyn_mo_t          =>ctem_tile_mo%wetfdyn_mo_t,             & !< real, dimension(:,:) : 
@@ -3143,9 +3143,9 @@ contains
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) : 
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) : 
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) : 
-    btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
-    ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
-    mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
+    ! btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
+    ! ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
+    ! mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
     lucemcomrow       => vrot%lucemcom,                            & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                            & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                            & !< real, dimension(:,:) : 
@@ -3353,9 +3353,9 @@ contains
     lucltrin_mo_g       =>ctem_grd_mo%lucltrin_mo_g,               & !< real, dimension(:) : 
     lucsocin_mo_g       =>ctem_grd_mo%lucsocin_mo_g,               & !< real, dimension(:) : 
     burnfrac_mo_g       =>ctem_grd_mo%burnfrac_mo_g,               & !< real, dimension(:) : 
-    bterm_mo_g          =>ctem_grd_mo%bterm_mo_g,                  & !< real, dimension(:) : 
-    lterm_mo_g          =>ctem_grd_mo%lterm_mo_g,                  & !< real, dimension(:) : 
-    mterm_mo_g          =>ctem_grd_mo%mterm_mo_g,                  & !< real, dimension(:) : 
+    ! bterm_mo_g          =>ctem_grd_mo%bterm_mo_g,                  & !< real, dimension(:) : 
+    ! lterm_mo_g          =>ctem_grd_mo%lterm_mo_g,                  & !< real, dimension(:) : 
+    ! mterm_mo_g          =>ctem_grd_mo%mterm_mo_g,                  & !< real, dimension(:) : 
     ch4WetSpec_mo_g     =>ctem_grd_mo%ch4WetSpec_mo_g,             & !< real, dimension(:) : 
     wetfdyn_mo_g        =>ctem_grd_mo%wetfdyn_mo_g,                & !< real, dimension(:) : 
     wetfpres_mo_g       =>ctem_grd_mo%wetfpres_mo_g,               & !< real, dimension(:) : 
@@ -3467,8 +3467,8 @@ contains
         emit_tc_mo(i,m,j) = emit_tc_mo(i,m,j) + emit_tcrow(i,m,j) * oneOverDPM
         emit_oc_mo(i,m,j) = emit_oc_mo(i,m,j) + emit_ocrow(i,m,j) * oneOverDPM
         emit_bc_mo(i,m,j) = emit_bc_mo(i,m,j) + emit_bcrow(i,m,j) * oneOverDPM
-        bterm_mo(i,m,j) = bterm_mo(i,m,j) + btermrow(i,m,j) * oneOverDPM
-        mterm_mo(i,m,j) = mterm_mo(i,m,j) + mtermrow(i,m,j) * oneOverDPM
+        ! bterm_mo(i,m,j) = bterm_mo(i,m,j) + btermrow(i,m,j) * oneOverDPM
+        ! mterm_mo(i,m,j) = mterm_mo(i,m,j) + mtermrow(i,m,j) * oneOverDPM
         smfuncveg_mo(i,m,j) = smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPM
 
         ! Let accumulate,not fluxes nor meant to be mean values.
@@ -3563,7 +3563,7 @@ contains
       wetfpres_mo_t(i,m) = wetfpres_mo_t(i,m) + wetfrac_presrow(i,m) * oneOverDPM
       ch4WetDyn_mo_t(i,m) = ch4WetDyn_mo_t(i,m) + ch4WetDynrow(i,m) * oneOverDPM
       ch4soills_mo_t(i,m) = ch4soills_mo_t(i,m) + ch4soillsrow(i,m) * oneOverDPM
-      lterm_mo_t(i,m) = lterm_mo_t(i,m) + ltermrow(i,m) * oneOverDPM
+      ! lterm_mo_t(i,m) = lterm_mo_t(i,m) + ltermrow(i,m) * oneOverDPM
       ! wind_mo_t(i,m) = wind_mo_t(i,m) + (sqrt(uvaccrow_m(i,m)**2.0 + vvaccrow_m(i,m)**2.0))*3.6 !> take mean wind speed and convert to km/h
 
       ! NOTE: LUC product pools are kept in layer 1.
@@ -3779,7 +3779,7 @@ contains
             !> Convert some quantities into per day values
             !wetfdyn_mo_t(i,m)=wetfdyn_mo_t(i,m)*(1./real(monthdays(nt)))
             !wetfpres_mo_t(i,m)=wetfpres_mo_t(i,m)*(1./real(monthdays(nt)))
-            !lterm_mo_t(i,m)=lterm_mo_t(i,m)*(1./real(monthdays(nt)))
+            ! lterm_mo_t(i,m)=lterm_mo_t(i,m)*(1./real(monthdays(nt)))
             !wind_mo_t(i,m) = wind_mo_t(i,m)*(1./real(monthdays(nt)))
 
           barefrac = 1.0
@@ -3817,8 +3817,8 @@ contains
             emit_tc_mo_t(i,m) = emit_tc_mo_t(i,m) + emit_tc_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_oc_mo_t(i,m) = emit_oc_mo_t(i,m) + emit_oc_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_bc_mo_t(i,m) = emit_bc_mo_t(i,m) + emit_bc_mo(i,m,j) * fcancmxrow(i,m,j)
-            bterm_mo_t(i,m) = bterm_mo_t(i,m) + bterm_mo(i,m,j) * fcancmxrow(i,m,j)
-            mterm_mo_t(i,m) = mterm_mo_t(i,m) + mterm_mo(i,m,j) * fcancmxrow(i,m,j)
+            ! bterm_mo_t(i,m) = bterm_mo_t(i,m) + bterm_mo(i,m,j) * fcancmxrow(i,m,j)
+            ! mterm_mo_t(i,m) = mterm_mo_t(i,m) + mterm_mo(i,m,j) * fcancmxrow(i,m,j)
             smfuncveg_mo_t(i,m) = smfuncveg_mo_t(i,m) + smfuncveg_mo(i,m,j) * fcancmxrow(i,m,j)
             burnfrac_mo_t(i,m) = burnfrac_mo_t(i,m) + burnfrac_mo(i,m,j) * fcancmxrow(i,m,j)
             laimaxg_mo_t(i,m) = laimaxg_mo_t(i,m) + laimaxg_mo(i,m,j) * fcancmxrow(i,m,j)
@@ -3974,9 +3974,9 @@ contains
           ch4WetDyn_mo_g(i) = ch4WetDyn_mo_g(i) + ch4WetDyn_mo_t(i,m) * FAREROT(i,m)
           ch4soills_mo_g(i) = ch4soills_mo_g(i) + ch4soills_mo_t(i,m) * FAREROT(i,m)
           smfuncveg_mo_g(i) = smfuncveg_mo_g(i) + smfuncveg_mo_t(i,m) * FAREROT(i,m)
-          bterm_mo_g(i) = bterm_mo_g(i) + bterm_mo_t(i,m) * FAREROT(i,m)
-          lterm_mo_g(i) = lterm_mo_g(i) + lterm_mo_t(i,m) * FAREROT(i,m)
-          mterm_mo_g(i) = mterm_mo_g(i) + mterm_mo_t(i,m) * FAREROT(i,m)
+          ! bterm_mo_g(i) = bterm_mo_g(i) + bterm_mo_t(i,m) * FAREROT(i,m)
+          ! lterm_mo_g(i) = lterm_mo_g(i) + lterm_mo_t(i,m) * FAREROT(i,m)
+          ! mterm_mo_g(i) = mterm_mo_g(i) + mterm_mo_t(i,m) * FAREROT(i,m)
           litrfall_mo_g(i) = litrfall_mo_g(i) + litrfall_mo_t(i,m) * FAREROT(i,m)
           humiftrs_mo_g(i) = humiftrs_mo_g(i) + humiftrs_mo_t(i,m) * FAREROT(i,m)
           vcmax0_mo_g(i) = vcmax0_mo_g(i) + vcmax0_mo_t(i,m) * FAREROT(i,m)
@@ -4545,8 +4545,8 @@ contains
     emit_tc_yr          =>ctem_yr%emit_tc_yr,                      & !< real, dimension(:,:,:) : 
     emit_oc_yr          =>ctem_yr%emit_oc_yr,                      & !< real, dimension(:,:,:) : 
     emit_bc_yr          =>ctem_yr%emit_bc_yr,                      & !< real, dimension(:,:,:) : 
-    bterm_yr            =>ctem_yr%bterm_yr,                        & !< real, dimension(:,:,:) : 
-    mterm_yr            =>ctem_yr%mterm_yr,                        & !< real, dimension(:,:,:) : 
+    ! bterm_yr            =>ctem_yr%bterm_yr,                        & !< real, dimension(:,:,:) : 
+    ! mterm_yr            =>ctem_yr%mterm_yr,                        & !< real, dimension(:,:,:) : 
     burnfrac_yr         =>ctem_yr%burnfrac_yr,                     & !< real, dimension(:,:,:) : 
     smfuncveg_yr        =>ctem_yr%smfuncveg_yr,                    & !< real, dimension(:,:,:) : 
     veghght_yr          =>ctem_yr%veghght_yr,                      & !< real, dimension(:,:,:) : 
@@ -4661,11 +4661,11 @@ contains
     emit_bc_yr_t          =>ctem_tile_yr%emit_bc_yr_t,             & !< real, dimension(:,:) : 
     burnfrac_yr_t         =>ctem_tile_yr%burnfrac_yr_t,            & !< real, dimension(:,:) : 
     smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t,           & !< real, dimension(:,:) : 
-    bterm_yr_t            =>ctem_tile_yr%bterm_yr_t,               & !< real, dimension(:,:) : 
+    ! bterm_yr_t            =>ctem_tile_yr%bterm_yr_t,               & !< real, dimension(:,:) : 
     luc_emc_yr_t          =>ctem_tile_yr%luc_emc_yr_t,             & !< real, dimension(:,:) : 
-    lterm_yr_t            =>ctem_tile_yr%lterm_yr_t,               & !< real, dimension(:,:) : 
+    ! lterm_yr_t            =>ctem_tile_yr%lterm_yr_t,               & !< real, dimension(:,:) : 
     lucsocin_yr_t         =>ctem_tile_yr%lucsocin_yr_t,            & !< real, dimension(:,:) : 
-    mterm_yr_t            =>ctem_tile_yr%mterm_yr_t,               & !< real, dimension(:,:) : 
+    ! mterm_yr_t            =>ctem_tile_yr%mterm_yr_t,               & !< real, dimension(:,:) : 
     lucltrin_yr_t         =>ctem_tile_yr%lucltrin_yr_t,            & !< real, dimension(:,:) : 
     ch4WetSpec_yr_t       =>ctem_tile_yr%ch4WetSpec_yr_t,          & !< real, dimension(:,:) : 
     wetfdyn_yr_t          =>ctem_tile_yr%wetfdyn_yr_t,             & !< real, dimension(:,:) : 
@@ -4756,9 +4756,9 @@ contains
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) : 
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) : 
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) : 
-    btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
-    ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
-    mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
+    ! btermrow          => vrot%bterm,                               & !< real, dimension(:,:,:) : 
+    ! ltermrow          => vrot%lterm,                               & !< real, dimension(:,:) : 
+    ! mtermrow          => vrot%mterm,                               & !< real, dimension(:,:,:) : 
     lucemcomrow       => vrot%lucemcom,                            & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                            & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                            & !< real, dimension(:,:) : 
@@ -4953,9 +4953,9 @@ contains
     lucltrin_yr_g         =>ctem_grd_yr%lucltrin_yr_g,             & !< real, dimension(:) : 
     lucsocin_yr_g         =>ctem_grd_yr%lucsocin_yr_g,             & !< real, dimension(:) : 
     burnfrac_yr_g         =>ctem_grd_yr%burnfrac_yr_g,             & !< real, dimension(:) : 
-    bterm_yr_g            =>ctem_grd_yr%bterm_yr_g,                & !< real, dimension(:) : 
-    lterm_yr_g            =>ctem_grd_yr%lterm_yr_g,                & !< real, dimension(:) : 
-    mterm_yr_g            =>ctem_grd_yr%mterm_yr_g,                & !< real, dimension(:) : 
+    ! bterm_yr_g            =>ctem_grd_yr%bterm_yr_g,                & !< real, dimension(:) : 
+    ! lterm_yr_g            =>ctem_grd_yr%lterm_yr_g,                & !< real, dimension(:) : 
+    ! mterm_yr_g            =>ctem_grd_yr%mterm_yr_g,                & !< real, dimension(:) : 
     ch4WetSpec_yr_g       =>ctem_grd_yr%ch4WetSpec_yr_g,           & !< real, dimension(:) : 
     wetfdyn_yr_g          =>ctem_grd_yr%wetfdyn_yr_g,              & !< real, dimension(:) : 
     ch4WetDyn_yr_g        =>ctem_grd_yr%ch4WetDyn_yr_g,            & !< real, dimension(:) : 
@@ -5047,8 +5047,8 @@ contains
         emit_oc_yr(i,m,j) = emit_oc_yr(i,m,j) + emit_ocrow(i,m,j) * oneOverDPY
         emit_bc_yr(i,m,j) = emit_bc_yr(i,m,j) + emit_bcrow(i,m,j) * oneOverDPY
 
-        bterm_yr(i,m,j) = bterm_yr(i,m,j) + btermrow(i,m,j) * oneOverDPY
-        mterm_yr(i,m,j) = mterm_yr(i,m,j) + mtermrow(i,m,j) * oneOverDPY
+        ! bterm_yr(i,m,j) = bterm_yr(i,m,j) + btermrow(i,m,j) * oneOverDPY
+        ! mterm_yr(i,m,j) = mterm_yr(i,m,j) + mtermrow(i,m,j) * oneOverDPY
         smfuncveg_yr(i,m,j) = smfuncveg_yr(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPY
         hetrores_yr(i,m,j) = hetrores_yr(i,m,j) + hetroresvegrow(i,m,j) * oneOverDPY
         autores_yr(i,m,j) = autores_yr(i,m,j) + autoresvegrow(i,m,j) * oneOverDPY
@@ -5143,7 +5143,7 @@ contains
       peatdep_yr_t(i,m) = peatdeprow(i,m)      ! YW September 04,2015
 
       !> Accumulate the variables at the per tile level
-      lterm_yr_t(i,m) = lterm_yr_t(i,m) + ltermrow(i,m) * oneOverDPY
+      ! lterm_yr_t(i,m) = lterm_yr_t(i,m) + ltermrow(i,m) * oneOverDPY
       wetfdyn_yr_t(i,m) = wetfdyn_yr_t(i,m) + wetfdynrow(i,m) * oneOverDPY
       luc_emc_yr_t(i,m) = luc_emc_yr_t(i,m) + lucemcomrow(i,m) * oneOverDPY
       lucsocin_yr_t(i,m) = lucsocin_yr_t(i,m) + lucsocinrow(i,m) * oneOverDPY
@@ -5367,8 +5367,8 @@ contains
           emit_tc_yr_t(i,m) = emit_tc_yr_t(i,m) + emit_tc_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_oc_yr_t(i,m) = emit_oc_yr_t(i,m) + emit_oc_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_bc_yr_t(i,m) = emit_bc_yr_t(i,m) + emit_bc_yr(i,m,j) * fcancmxrow(i,m,j)
-          bterm_yr_t(i,m) = bterm_yr_t(i,m) + bterm_yr(i,m,j) * fcancmxrow(i,m,j)
-          mterm_yr_t(i,m) = mterm_yr_t(i,m) + mterm_yr(i,m,j) * fcancmxrow(i,m,j)
+          ! bterm_yr_t(i,m) = bterm_yr_t(i,m) + bterm_yr(i,m,j) * fcancmxrow(i,m,j)
+          ! mterm_yr_t(i,m) = mterm_yr_t(i,m) + mterm_yr(i,m,j) * fcancmxrow(i,m,j)
           smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m) + smfuncveg_yr(i,m,j) * fcancmxrow(i,m,j)
           hetrores_yr_t(i,m) = hetrores_yr_t(i,m) + hetrores_yr(i,m,j) * fcancmxrow(i,m,j)
           autores_yr_t(i,m) = autores_yr_t(i,m) + autores_yr(i,m,j) * fcancmxrow(i,m,j)
@@ -5480,9 +5480,9 @@ contains
         litrfall_yr_g(i) = litrfall_yr_g(i) + litrfall_yr_t(i,m) * FAREROT(i,m)
         burnfrac_yr_g(i) = burnfrac_yr_g(i) + burnfrac_yr_t(i,m) * FAREROT(i,m)
         smfuncveg_yr_g(i) = smfuncveg_yr_g(i) + smfuncveg_yr_t(i,m) * FAREROT(i,m)
-        bterm_yr_g(i) = bterm_yr_g(i) + bterm_yr_t(i,m) * FAREROT(i,m)
-        lterm_yr_g(i) = lterm_yr_g(i) + lterm_yr_t(i,m) * FAREROT(i,m)
-        mterm_yr_g(i) = mterm_yr_g(i) + mterm_yr_t(i,m) * FAREROT(i,m)
+        ! bterm_yr_g(i) = bterm_yr_g(i) + bterm_yr_t(i,m) * FAREROT(i,m)
+        ! lterm_yr_g(i) = lterm_yr_g(i) + lterm_yr_t(i,m) * FAREROT(i,m)
+        ! mterm_yr_g(i) = mterm_yr_g(i) + mterm_yr_t(i,m) * FAREROT(i,m)
         luc_emc_yr_g(i) = luc_emc_yr_g(i) + luc_emc_yr_t(i,m) * FAREROT(i,m)
         lucsocin_yr_g(i) = lucsocin_yr_g(i) + lucsocin_yr_t(i,m) * FAREROT(i,m)
         lucltrin_yr_g(i) = lucltrin_yr_g(i) + lucltrin_yr_t(i,m) * FAREROT(i,m)
