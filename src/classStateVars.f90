@@ -702,6 +702,10 @@ module classStateVars
     real, allocatable, dimension(:,:) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:,:) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFCACC_M              !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFNACC_M              !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: WTBLACC_M             !< Depth of water table in soil [m]
     real, allocatable, dimension(:,:) :: ALVSACC_M             !< Diagnosed total visible albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: ALIRACC_M             !< Diagnosed total near-infrared albedo of land surface [ ]
@@ -721,7 +725,11 @@ module classStateVars
     real, allocatable, dimension(:,:) :: PRESACC_M             !< Surface air pressure [Pa]
     real, allocatable, dimension(:,:) :: QAACC_M               !< Specific humidity at reference height \f$[kg kg^{-1} ]\f$
     real, allocatable, dimension(:,:) :: EVAPACC_M             !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:,:) :: GROUNDEVAP_M
+    real, allocatable, dimension(:,:) :: CANOPYEVAP_M
+    real, allocatable, dimension(:,:) :: TRANSPACC_M
     real, allocatable, dimension(:,:) :: FLUTACC_M             !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:,:) :: ZPNDACC_M             !< Depth of ponded water [m]
 
   end type class_rotated
 
@@ -1450,6 +1458,10 @@ contains
              class_rot%ROFACC_M(nlat,nmos), &
              class_rot%SNOACC_M(nlat,nmos), &
              class_rot%OVRACC_M(nlat,nmos), &
+             class_rot%ROFSACC_M(nlat,nmos),&
+             class_rot%ROFBACC_M(nlat,nmos),&
+             class_rot%ROFCACC_M(nlat,nmos),&
+             class_rot%ROFNACC_M(nlat,nmos),&
              class_rot%WTBLACC_M(nlat,nmos), &
              class_rot%ALVSACC_M(nlat,nmos), &
              class_rot%ALIRACC_M(nlat,nmos), &
@@ -1469,6 +1481,10 @@ contains
              class_rot%PRESACC_M (nlat,nmos), &
              class_rot%QAACC_M (nlat,nmos), &
              class_rot%EVAPACC_M (nlat,nmos), &
+             class_rot%GROUNDEVAP_M (nlat,nmos),&
+             class_rot%CANOPYEVAP_M (nlat,nmos),&
+             class_rot%TRANSPACC_M (nlat,nmos),&
+             class_rot%ZPNDACC_M(nlat,nmos),&
              class_rot%FLUTACC_M(nlat,nmos))
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
@@ -1676,6 +1692,10 @@ contains
         class_rot%ROFACC_M(i,m) = 0.
         class_rot%SNOACC_M(i,m) = 0.
         class_rot%OVRACC_M(i,m) = 0.
+        class_rot%ROFSACC_M(i,m) = 0.
+        class_rot%ROFBACC_M(i,m) = 0.
+        class_rot%ROFCACC_M(i,m) = 0.
+        class_rot%ROFNACC_M(i,m) = 0.
         class_rot%WTBLACC_M(i,m) = 0.
         class_rot%ALVSACC_M(i,m) = 0.
         class_rot%ALIRACC_M(i,m) = 0.
@@ -1695,6 +1715,10 @@ contains
         class_rot%ALTOTACC_M(i,m) = 0.
         class_rot%ALSNOACC_M(i,m) = 0.
         class_rot%EVAPACC_M(i,m) = 0.
+        class_rot%GROUNDEVAP_M(i,m) = 0.
+        class_rot%CANOPYEVAP_M(i,m) = 0.
+        class_rot%TRANSPACC_M(i,m) = 0.
+        class_rot%ZPNDACC_M(i,m) = 0.
         class_rot%FLUTACC_M(i,m) = 0.
 
         do J = 1,IGND

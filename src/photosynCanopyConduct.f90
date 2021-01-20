@@ -19,7 +19,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                             GAMMA_W, GAMMA_M, TFREZ, ZERO, STD_PRESS, &
                             ALPHA_VCMAX, BETA_VCMAX
   use generalutils,  only : calcEsat
-  
+
   implicit none
   !
   integer, DIMENSION(:,:), ALLOCATABLE  :: USESLAI
@@ -554,8 +554,11 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
           !! not affected by the dayl. \cite Alton2017-pd seems to indicate that all PFTs except
           !! BDL-EVG tropical should vary intra-annually (see their figure 8).
           !!
+          !!Also included seasonally varying Vmax for shrubs for tundra (G. Meyer, June 2019)
 
           if ((m == 2 .or. m == 4)) then
+            vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
+          else if ((m == 11 .or. m == 12)) then ! shrubs
             vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
           else ! evergreens,crops,and grasses
             vcmax0(i,m) = vcmax0(i,m)

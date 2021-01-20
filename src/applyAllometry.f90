@@ -46,7 +46,7 @@ contains
 
     implicit none
 
-    integer, intent(in) :: ilg !< nlat * nmos 
+    integer, intent(in) :: ilg !< nlat * nmos
     integer, intent(in) :: il1 !< il1=1
     integer, intent(in) :: il2 !< il2=ilg
     integer :: i, j, k, m, n
@@ -286,6 +286,7 @@ contains
           case ('BdlSh')
             if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
               veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
+              veghght(i,m) = min(4.0,0.25 * (stemmass(i,m) ** 0.2)) !Changed to shrubs like peatland, but they can be taller, shrub edit**
             else ! peatland shrubs
               veghght(i,m) = min(1.0,0.25 * (stemmass(i,m) ** 0.2))
             end if
@@ -637,15 +638,15 @@ contains
   !! yr^{0.5}\f$. The vegetation height (\f$H\f$; \f$m\f$) is calculated for tree, crop
   !! and grass PFTs as for trees
   !!
-  !! \f[ H = \min (10.0C_S^{0.385}, 45) \f] 
+  !! \f[ H = \min (10.0C_S^{0.385}, 45) \f]
   !!
   !! for crops,
   !!
-  !! \f[ H = (C_S + C_L)^{0.385} \f] 
+  !! \f[ H = (C_S + C_L)^{0.385} \f]
   !!
   !!for  grasses,
   !!
-  !! \f[ H = 3.5 (C_{L, g} + 0.55C_{L, b})^{0.5} \f] 
+  !! \f[ H = 3.5 (C_{L, g} + 0.55C_{L, b})^{0.5} \f]
   !!
   !! where \f$C_{L, g}\f$ is the green leaf biomass and \f$C_{L, b}\f$ is the brown
   !! leaf biomass that is scaled by 0.55 to reduce its contribution to the plant
@@ -660,7 +661,7 @@ contains
   !!
   !! \f[ H = \min(1.0, 0.25(C_S^{0.2})) \f] and for grasses and sedges,
   !!
-  !! \f[ H = = min(1.0, (C_{L, g}+0.55C_{L, b})^{0.3}) \f] 
+  !! \f[ H = = min(1.0, (C_{L, g}+0.55C_{L, b})^{0.3}) \f]
   !!
   !! CTEM dynamically simulates root distribution and depth in soil following (Arora and Boer, 2003) \cite Arora2003838. The root distribution takes an exponential form and roots grow and deepen with increasing root biomass. The cumulative root fraction at depth \f$z\f$ is given by
   !!
