@@ -15,13 +15,6 @@ Usage='Usage:
   If none of the flags are specified, compile all components reusing files that 
   may have already been generated.
 '
-#=======================================
-# Make sure the environment has been set
-#=======================================
-if [[ -z "$CCRNSRC" ]]; then
-    echo "The run code directory, CCRNSRC has not been set! Source env_setup_file and try again!"
-    exit 1
-fi
 
 #======================
 # Set Default variables
@@ -29,7 +22,6 @@ fi
 canesm_cfg_file=canesm.cfg
 cppdef_config_file=$(pwd)/cppdef_config.h
 cppdef_sizes_file=$(pwd)/cppdef_sizes.h
-exec_strg_dir=${CCRNSRC}/executables
 
 #==============
 # Parse CL Args
@@ -66,13 +58,19 @@ echo compile_cpl=$compile_cpl
 # Source the config file
 . ${canesm_cfg_file}
 
+# Make sure the compilation script has the correct variables
+[[ -z "$WRK_DIR" ]] && {echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1;}
+[[ -z "$exec_storage_dir" ]] && {echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1;}
+[[ -z "$canesm_source" ]] && {echo "canesm_source must be defined! Check your config/environment files"; exit 1;}
+[[ -z "$runid" ]] && {echo "runid must be defined! Check your config/environment files"; exit 1;}
+
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
 
 # define target names
-agcm_target=${exec_strg_dir}/mc_${runid}_ab
-cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
-diag_bin_dir=${exec_strg_dir}/bin_diag
+agcm_target=${exec_storage_dir}/mc_${runid}_ab
+cpl_target=${exec_storage_dir}/mc_${runid}_cpl.exe
+diag_bin_dir=${exec_storage_dir}/bin_diag
 
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file, but eventually the AGCM
@@ -82,7 +80,7 @@ agcm_namelist=modl.dat_${runid}
 #==========================================================
 # Run code checking and update logs for ECCC platforms
 #==========================================================
-if [[ "$platform" == "eccc-"* ]]; then 
+if (( code_checks == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $runid compile canesm.cfg compile_${runid}
     [[ $? -ne 0 ]] && exit 1
@@ -136,7 +134,7 @@ if (( compile_diags == 1 )) ; then
 
     if (( candiag_ref_exists == 1 )); then
         # compare against reference library at CANDIAG_REF_PATH
-        user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
+        user_candiag_src=${canesm_source}/CanDIAG
         user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
         ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
         candiag_updates=0
@@ -161,7 +159,7 @@ if (( compile_diags == 1 )) ; then
     fi
 
     # if there are differences, recompile, else use precompiled version
-    CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+    CanDIAG_build_dir=${canesm_source}/CanDIAG/build
     cd $CanDIAG_build_dir
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
@@ -196,7 +194,7 @@ fi
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
-    AGCM_build_dir=${CCRNSRC}/CanESM/CanAM/build
+    AGCM_build_dir=${canesm_source}/CanAM/build
 
     if (( clean_compile == 1 )); then
         ( cd $AGCM_build_dir; make clean )
@@ -218,7 +216,7 @@ fi
 #----------------
 if (( compile_cpl == 1 )) ; then
     echo "Compiling CanCPL..."
-    CPL_build_dir=${CCRNSRC}/CanESM/CanCPL/build
+    CPL_build_dir=${canesm_source}/CanCPL/build
     CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
     CPL_cppdef_sizes_link=${CPL_build_dir}/$(basename $cppdef_sizes_file)
 
@@ -275,8 +273,8 @@ fi
 # Bundle Execs into directory on $RUNPATH and save for archiving purposes
 #========================================================================
 # NOTE: this is only done on ECCC platforms to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
-if [[ "$platform" == "eccc-"* ]] && (( compile_atmos == 1 || compile_cpl == 1 )); then
+#   - during the run, executables are always retrieved from $exec_storage_dir - NOT the saved directory on runpath
+if (( exec_bundle == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 )); then
 
     # check that the target exists, else skip bundling
     #-------------------------------------------------
@@ -308,7 +306,7 @@ if [[ "$platform" == "eccc-"* ]] && (( compile_atmos == 1 || compile_cpl == 1 ))
 
     # create exe directory and save
     #------------------------------
-    cd $exec_strg_dir
+    cd $exec_storage_dir
     mkdir $stored_exe_dir
     cp $agcm_target $stored_exe_dir
     cp $cpl_target $stored_exe_dir
