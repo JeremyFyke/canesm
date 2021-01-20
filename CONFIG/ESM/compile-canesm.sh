@@ -85,16 +85,19 @@ diag_bin_dir=${exec_strg_dir}/bin_diag
 #     should be updated to truely read these params in via a namelist read
 agcm_namelist=modl.dat_${runid}
 
-#==================================
-# Run code checking and update logs
-#==================================
-[[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid compile canesm.cfg compile_${runid}
-[[ $? -ne 0 ]] && exit 1
+#==========================================================
+# Run code checking and update logs for ECCC platforms
+#==========================================================
+if [[ "$platform" == "eccc-"* ]]; then 
+    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid compile canesm.cfg compile_${runid}
+    [[ $? -ne 0 ]] && exit 1
+fi
 
 #======================
 # Generate cppdef files
 #======================
+# QUESTION: should this be moved to `make_job`?
 # clean existing cppfiles if clean compile is requested
 if (( clean_compile == 1 )); then
     [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
@@ -125,40 +128,47 @@ fi
 #===========================
 # Compile Desired Components
 #===========================
-# Note: the order IS important. Diags must be compiled first
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
 
-    # compare against reference library at CANDIAG_REF_PATH
-    user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
-    user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
-    ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
-    candiag_updates=0
+    # compare against reference library at CANDIAG_REF_PATH if it exists
+    if [[ -n $CANDIAG_REF_PATH ]] && [[ -d $CANDIAG_REF_PATH ]]; then
+        candiag_ref_exists=1
+    else
+        candiag_ref_exists=0
+    fi
 
-    # create checksum files
-    get_candiag_checksum_file(){
-        src_dir=$1
-        md5sum_file=$2
-        invoke_dir=$(pwd)
-        cd $src_dir
-        find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $md5sum_file
-        md5sum diag_sizes.f90 >> $md5sum_file
-        cd $invoke_dir
-    }
-    get_candiag_checksum_file $user_candiag_src $user_tmp_md5sum_file
-    get_candiag_checksum_file $CANDIAG_REF_PATH $ref_tmp_md5sum_file
+    if (( candiag_ref_exists == 1 )); then
+        user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
+        user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
+        ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
+        candiag_updates=0
 
-    # check for differences
-    diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
-    rm -f $user_tmp_md5sum_file
-    rm -f $ref_tmp_md5sum_file
+        # create checksum files
+        get_candiag_checksum_file(){
+            src_dir=$1
+            md5sum_file=$2
+            invoke_dir=$(pwd)
+            cd $src_dir
+            find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $md5sum_file
+            md5sum diag_sizes.f90 >> $md5sum_file
+            cd $invoke_dir
+        }
+        get_candiag_checksum_file $user_candiag_src $user_tmp_md5sum_file
+        get_candiag_checksum_file $CANDIAG_REF_PATH $ref_tmp_md5sum_file
+
+        # check for differences
+        diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
+        rm -f $user_tmp_md5sum_file
+        rm -f $ref_tmp_md5sum_file
+    fi
 
     # if there are differences, recompile, else use precompiled version
     CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
     cd $CanDIAG_build_dir
-    if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
+    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
 
         # check if the reference library was previously linked in
@@ -285,9 +295,9 @@ fi
 #========================================================================
 # Bundle Execs into directory on $RUNPATH and save for archiving purposes
 #========================================================================
-# NOTE: this is only done to maintain convention with the restart archiving system
+# NOTE: this is only done on ECCC platforms to maintain convention with the restart archiving system
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
-if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
+if [[ "$platform" == "eccc-"* ]] && (( compile_atmos == 1 || compile_cpl == 1 || compile_nemo == 1  )); then
 
     # check that the target exists, else skip bundling
     #-------------------------------------------------

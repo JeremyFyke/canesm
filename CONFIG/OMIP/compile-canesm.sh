@@ -46,12 +46,14 @@ done
 # define target names
 nemo_target=${exec_strg_dir}/${nemo_exec}
 
-#==================================
-# Run code checking and update logs
-#==================================
-[[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid compile canesm.cfg compile_${runid}
-[[ $? -ne 0 ]] && exit 1
+#==========================================================
+# Run code checking and update logs for ECCC platforms
+#==========================================================
+if [[ "$platform" == "eccc-"* ]]; then 
+    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid compile canesm.cfg compile_${runid}
+    [[ $? -ne 0 ]] && exit 1
+fi
 
 #================
 # Compile CanNEMO
