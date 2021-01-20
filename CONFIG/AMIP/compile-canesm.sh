@@ -59,10 +59,10 @@ echo compile_cpl=$compile_cpl
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
-[[ -z "$WRK_DIR" ]] && {echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1;}
-[[ -z "$exec_storage_dir" ]] && {echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1;}
-[[ -z "$canesm_source" ]] && {echo "canesm_source must be defined! Check your config/environment files"; exit 1;}
-[[ -z "$runid" ]] && {echo "runid must be defined! Check your config/environment files"; exit 1;}
+[[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
+[[ -z "$exec_storage_dir" ]] && { echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$canesm_source" ]] && { echo "canesm_source must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
