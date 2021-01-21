@@ -1044,17 +1044,11 @@ kn(13:15) = 0.50, 0.50, 0.00,
             ! when a = 2, b = 0, we get the constant q10 of 2. if b is non
             ! zero then q10 becomes temperature dependent
 
-    !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
-    alpha_hetres = 0.7,
-
     !< bare ground litter respiration rate at 15 c in kg c/kg c.year
     bsratelt_g = 0.5605,
 
     !< bare ground soil c respiration rates at 15 c in kg c/kg c.year
     bsratesc_g = 0.02258,
-
-    !< parameter describing exponential soil carbon profile. used for estimating temperature of the carbon pool
-    a_hetr = 4.0,
 
     !< Following Lawrence et al. Environ. Res. Lett.,2015. we adopt 10.0 as our value, controls
     !!  decomposition at depth to account for observed reductions that are independent of temp and moisture.
