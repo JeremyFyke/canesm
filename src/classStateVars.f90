@@ -1766,6 +1766,7 @@ contains
       class_gat%SFCUGAT(K) = 0.0
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
+      class_gat%SFRHGAT(K) = 0.0
       class_gat%FSNOGAT(K) = 0.0
       class_gat%FSGVGAT(K) = 0.0
       class_gat%FSGSGAT(K) = 0.0

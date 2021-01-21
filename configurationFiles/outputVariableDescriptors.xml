@@ -380,7 +380,7 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>grid</outputForm>
+                <outputForm>layer</outputForm>
                 <nameInCode>tbar_hh</nameInCode>
                 <units>K</units>
             </variant>
