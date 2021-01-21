@@ -3409,6 +3409,10 @@ contains
     nvgbiomas_mo_g      =>ctem_grd_mo%nvgbiomas_mo_g               & !< real, dimension(:) : 
     )
 
+
+
+
+
     !> ------------
 
     !> Accumulate monthly outputs
@@ -3475,7 +3479,7 @@ contains
         burnfrac_mo(i,m,j) = burnfrac_mo(i,m,j) + burnvegfrow(i,m,j)
         litrfallveg_mo(i,m,j) = litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
 
-        vcmax0_mo(i,m,j) = vcmax0_mo(i,m,j) + vcmax0row(i,m,j)
+        vcmax0_mo(i,m,j) = vcmax0_mo(i,m,j) + vcmax0row(i,m,j)*oneOverDPM
         if (Ncycle_on) then
            bnf_mo(i,m,j) = bnf_mo(i,m,j) + bnfvegrow(i,m,j)
            nitrif_mo(i,m,j) = nitrif_mo(i,m,j) + nitrifvegrow(i,m,j)
@@ -4070,6 +4074,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_mo_g',timeStamp,'realloc_s2l',[re_alloc_s2l_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_mo_g',timeStamp,'realloc_r2l',[re_alloc_r2l_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_sr2l_mo_g',timeStamp,'realloc_sr2l',[re_alloc_sr2l_mo_g(i)])
+
         call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
 
         ! Make the bulk litter and soil C pool and respiration temporary variables:
@@ -5023,7 +5028,7 @@ contains
         end if
         npp_yr(i,m,j) = npp_yr(i,m,j) + nppvegrow(i,m,j) * oneOverDPY
         gpp_yr(i,m,j) = gpp_yr(i,m,j) + gppvegrow(i,m,j) * oneOverDPY
-        vcmax0_yr(i,m,j) = vcmax0_yr(i,m,j) + vcmax0row(i,m,j)
+        vcmax0_yr(i,m,j) = vcmax0_yr(i,m,j) + vcmax0row(i,m,j) * oneOverDPY
         leafns2s_yr(i,m,j) = leafns2s_yr(i,m,j) + leafns2srow(i,m,j) * oneOverDPY
         stemns2s_yr(i,m,j) = stemns2s_yr(i,m,j) + stemns2srow(i,m,j) * oneOverDPY
         rootns2s_yr(i,m,j) = rootns2s_yr(i,m,j) + rootns2srow(i,m,j) * oneOverDPY
