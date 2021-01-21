@@ -1539,8 +1539,11 @@ contains
       ! Occurs once per day, usually, but need a value to start off run with.
       call findPermafrostVars(nmtest, nltest, iday)
   
-      ! ctem initializations.
-      if (ctem_on) then
+      ! ctem initializations. FLAG: EC - CLASS only runs won't work properly w/o 
+      !                             at least some of what is included in the if-block.
+      !                             E.g. ipeatlandgat is used in CLASS routines.
+      !                             Should review what can be skipped when running CLASS only.
+      !if (ctem_on) then
   
         call ctemInit(nltest, nmtest)
   
@@ -1609,7 +1612,7 @@ contains
                        cmasvegcgat, veghghtgat, rootdpthgat, alvsctmgat, & ! Out
                        alirctmgat, paicgat, slaicgat) ! Out
   
-      end if   ! if (ctem_on)
+      !end if   ! if (ctem_on)
   
       !     ctem initial preparation done
   
@@ -2299,6 +2302,7 @@ contains
       SFCUROT(ILMOS(K),JLMOS(K)) = SFCUGAT(K)
       SFCVROT(ILMOS(K),JLMOS(K)) = SFCVGAT(K)
       SFCQROT(ILMOS(K),JLMOS(K)) = SFCQGAT(K)
+      SFRHROT(ILMOS(K),JLMOS(K)) = SFRHGAT(K)
       FSNOROT(ILMOS(K),JLMOS(K)) = FSNOGAT(K)
       FSGVROT(ILMOS(K),JLMOS(K)) = FSGVGAT(K)
       FSGSROT(ILMOS(K),JLMOS(K)) = FSGSGAT(K)

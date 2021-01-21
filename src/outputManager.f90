@@ -815,7 +815,7 @@ contains
       ! Find the number of running days since the run start but prior to outputting 
       ! the model results.
       if (jhhsty > readMetStartYear) then 
-        do i = readMetStartYear, jdsty - 1
+        do i = readMetStartYear, jhhsty - 1
           if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
