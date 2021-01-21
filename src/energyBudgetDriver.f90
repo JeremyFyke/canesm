@@ -1271,8 +1271,6 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           VCMAX0_GA(I,J) = VCMAX0_CG(I,J)*FCANC(I,J) + VCMAX0_CS(I,J)*FCANCS(I,J)
           VCMAX0_GA(I,J) = VCMAX0_GA(I,J)/(FCANC(I,J)+FCANCS(I,J))
         end if
-!        write(*,99919)'IDAY I J FC CG FCS CS GA = ',IDAY,I,J,FCANC(I,J),VCMAX0_CG(I,J)*1E6,FCANCS(I,J),VCMAX0_CS(I,J)*1E6,VCMAX0_GA(I,J)*1E+6
-!99919   format(a28,i4,i4,i4,f9.5,f8.2,f9.5,f8.2,f8.2)
       enddo 
     enddo ! loop 51
 
