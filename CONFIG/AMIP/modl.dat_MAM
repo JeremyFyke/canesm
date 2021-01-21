@@ -7,7 +7,7 @@
   ksteps=288,           ! number of time-steps between coupling cycles
   kfinal=$kfinal,
   newrun=0,
-  levs1=49,
+  levs1=71,             ! TODO: assess removing this variable as its redudant and need to be equal to levs if this namelist is used (kount=0 only)
   incd=1,
   issp=72,
   isgg=72,
@@ -48,8 +48,8 @@
   lonsl=128,            ! number of longitudes on the physics grid
   lon=128,              ! number of grid points per slice for physics
   lay=2,                 
-  ilev=49,              ! number of vertical model levels
-  levs=49,              ! number of vertical moisture levels
+  ilev=71,              ! number of vertical model levels
+  levs=71,              ! number of vertical moisture levels
   ntrac=16,             ! total number of tracers in the AGCM
   ntraca=12,            ! number of advected tracers in the AGCM
   coord=ET15,           
