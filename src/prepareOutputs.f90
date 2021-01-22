@@ -118,8 +118,6 @@ contains
     QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
-    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
     QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
     ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -636,6 +634,8 @@ contains
     QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
     QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
     GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K]
     ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ]
     ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ]
