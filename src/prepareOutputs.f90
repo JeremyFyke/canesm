@@ -118,6 +118,8 @@ contains
     QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
+    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
     QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
     ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -631,6 +633,9 @@ contains
     HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
     QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
     QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
+    QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
     GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K]
     ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ]
     ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ]
@@ -704,6 +709,8 @@ contains
           ALTOTACC_M(I,M) = ALTOTACC_M(I,M) + (FSSROW(I) - (FSGVROT(I,M) &
                             + FSGSROT(I,M) + FSGGROT(I,M)))/FSSROW(I)
           ALSNOACC_M(I,M) = ALSNOACC_M(I,M) + ALBSROT(I,M)
+          ALVSACC_M(I,M) = ALVSACC_M(I,M) + ALVSROT(I,M)
+          ALIRACC_M(I,M) = ALIRACC_M(I,M) + ALIRROT(I,M)
           if (i == 1) altotcntr_d(i) = altotcntr_d(i) + 1 ! only count once per gridcell, not per tile
         end if
 
@@ -714,10 +721,10 @@ contains
         HFSACC_M(I,M) = HFSACC_M(I,M) + HFSROT(I,M)
         HMFNACC_M(I,M) = HMFNACC_M(I,M) + HMFNROT(I,M)
         ROFACC_M(I,M) = ROFACC_M(I,M) + ROFROT(I,M)
-        ROFSACC_M(I,M) = ROFSACC_M(I,M) + ROFSROT(I,M)  
-        ROFBACC_M(I,M) = ROFBACC_M(I,M) + ROFBROT(I,M)  
-        ROFCACC_M(I,M) = ROFCACC_M(I,M) + ROFCROT(I,M) 
-        ROFNACC_M(I,M) = ROFNACC_M(I,M) + ROFNROT(I,M)   
+        ROFSACC_M(I,M) = ROFSACC_M(I,M) + ROFSROT(I,M)
+        ROFBACC_M(I,M) = ROFBACC_M(I,M) + ROFBROT(I,M)
+        ROFCACC_M(I,M) = ROFCACC_M(I,M) + ROFCROT(I,M)
+        ROFNACC_M(I,M) = ROFNACC_M(I,M) + ROFNROT(I,M)
         OVRACC_M(I,M) = OVRACC_M(I,M) + ROFOROT(I,M)
         ! WTBLACC_M(I,M)=WTBLACC_M(I,M)+wtableROT(I,M)  ! FLAG fix !
         do J = 1,IGND
@@ -726,8 +733,8 @@ contains
           THLQACC_M(I,M,J) = THLQACC_M(I,M,J) + THLQROT(I,M,J) * 1000. * DLZWROT(I,M,J) ! converted to kg/m2
           THICACC_M(I,M,J) = THICACC_M(I,M,J) + THICROT(I,M,J) * 1000. * DLZWROT(I,M,J) ! converted to kg/m2
         end do
-        ALVSACC_M(I,M) = ALVSACC_M(I,M) + ALVSROT(I,M) * FSVHROW(I)
-        ALIRACC_M(I,M) = ALIRACC_M(I,M) + ALIRROT(I,M) * FSIHROW(I)
+        !ALVSACC_M(I,M) = ALVSACC_M(I,M) + ALVSROT(I,M) * FSVHROW(I)
+        !ALIRACC_M(I,M) = ALIRACC_M(I,M) + ALIRROT(I,M) * FSIHROW(I)
         if (SNOROT(I,M) > 0.0) then
           RHOSACC_M(I,M) = RHOSACC_M(I,M) + RHOSROT(I,M)
           TSNOACC_M(I,M) = TSNOACC_M(I,M) + TSNOROT(I,M)
@@ -3259,6 +3266,7 @@ contains
     rootmassrow       => vrot%rootmass,                            & !< real, dimension(:,:,:) :
     rootmass_NSrow     => vrot%rootmass_ns,                        & !< real, dimension(:,:,:) :
     rootmasssrow      => vrot%rootmass_s,                          & !< real, dimension(:,:,:) :
+    rootdpthrow       => vrot%rootdpth,                            & !< real, dimension(:,:,:) :
     uvaccrow_m        => vrot%uvaccrow_m,                          & !< real, dimension(:,:) :
     vvaccrow_m        => vrot%vvaccrow_m,                          & !< real, dimension(:,:) :
     litrfallvegrow    => vrot%litrfallveg,                         & !< real, dimension(:,:,:) :
