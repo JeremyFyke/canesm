@@ -1267,12 +1267,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     !
     do J = 1, ICTEM ! loop 51
       do I = IL1,IL2 
-        if ( (FCANC(I,J)+FCANCS(I,J)).GT.0 ) then
-          VCMAX0_GA(I,J) = VCMAX0_CG(I,J)*FCANC(I,J) + VCMAX0_CS(I,J)*FCANCS(I,J)
-          VCMAX0_GA(I,J) = VCMAX0_GA(I,J)/(FCANC(I,J)+FCANCS(I,J))
+        if ((FCANC(I,J) + FCANCS(I,J)) > 0.) then
+          VCMAX0_GA(I,J) = VCMAX0_CG(I,J) * FCANC(I,J) + VCMAX0_CS(I,J) * FCANCS(I,J)
+          VCMAX0_GA(I,J) = VCMAX0_GA(I,J) / (FCANC(I,J) + FCANCS(I,J))
         end if
-      enddo 
-    enddo ! loop 51
+      end do 
+    end do ! loop 51
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPC, TCBOTC, HCPC, ZPOND, TSURX, &
