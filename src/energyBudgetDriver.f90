@@ -43,7 +43,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA)
 
   !
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO energBalNoVegSolve CALLS.
@@ -532,13 +532,14 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !    Nitrogen cycle related variables
   real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
   real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
-  real, intent(in) :: VCMAX0(ILG,ICTEM)         !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(inout) :: VCMAX0_GA(ILG,ICTEM)  !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
   logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   !
   !     * TEMPORARY VARIABLES.
   !
   real :: THTOT, CA, CB, WACSAT, QACSAT, RATIOM, RATIOH, FACTM, FACTH
+  real :: VCMAX0_CS(ILG,ICTEM), VCMAX0_CG(ILG,ICTEM)                  !< Vcmax over canopy/snow and canopy/ground subareas
   !
   !----------------------------------------------------------------------
   !
@@ -725,6 +726,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     CFLUX_GA(I) = 0.0
   end do ! loop 50
   !
+  do J = 1, ICTEM ! loop 51
+    do I = IL1,IL2 
+      VCMAX0_GA(I,J) = 0.0
+    enddo 
+  enddo ! loop 51
+  !
   !     * CHECK LIQUID AND FROZEN SOIL MOISTURE CONTENTS FOR SMALL
   !     * ABERRATIONS CAUSED BY PACKING/UNPACKING.
   !
@@ -900,7 +907,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1252,8 +1259,20 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG)
 
+    !
+    !  * CALCULATE GRID AVERAGED VCMAX0 USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
+    !  * SUBAREAS
+    !
+    do J = 1, ICTEM ! loop 51
+      do I = IL1,IL2 
+        if ((FCANC(I,J) + FCANCS(I,J)) > 0.) then
+          VCMAX0_GA(I,J) = VCMAX0_CG(I,J) * FCANC(I,J) + VCMAX0_CS(I,J) * FCANCS(I,J)
+          VCMAX0_GA(I,J) = VCMAX0_GA(I,J) / (FCANC(I,J) + FCANCS(I,J))
+        end if
+      end do 
+    end do ! loop 51
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPC, TCBOTC, HCPC, ZPOND, TSURX, &
