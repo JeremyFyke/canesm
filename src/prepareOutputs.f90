@@ -1429,6 +1429,9 @@ contains
     PREROW          => class_rot%PREROW,                & !< real, dimension(:):
     ftable          => class_rot%ftable,                & !< real, dimension(:,:)  : Depth to frozen water table (m)
     actlyr          => class_rot%actlyr,                & !< real, dimension(:,:)  : Active layer depth (m)
+    dlzwrot         => class_rot%dlzwrot,               & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m]
+    THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:):
+    THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:):
     ALVSACC_YR        => class_out%ALVSACC_YR,          & !< real, dimension(:) :
     ALIRACC_YR        => class_out%ALIRACC_YR,          & !< real, dimension(:) :
     FLUTACC_YR        => class_out%FLUTACC_YR,          & !< real, dimension(:) :
@@ -1441,6 +1444,8 @@ contains
     EVAPACC_YR        => class_out%EVAPACC_YR,          & !< real, dimension(:) :
     TRANSPACC_YR      => class_out%TRANSPACC_YR,        & !< real, dimension(:) :
     TAACC_YR          => class_out%TAACC_YR,            & !< real, dimension(:) :
+    THLQACC_YR        => class_out%THLQACC_YR,          & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
+    THICACC_YR        => class_out%THICACC_YR,          & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
     ACTLYR_YR         => class_out%ACTLYR_YR,           & !< real, dimension(:) :
     ACTLYR_MIN_YR     => class_out%ACTLYR_MIN_YR,       & !< real, dimension(:) :
     ACTLYR_MAX_YR     => class_out%ACTLYR_MAX_YR,       & !< real, dimension(:) :
@@ -1483,6 +1488,9 @@ contains
 
       do J = 1,IGND
         TRANSPACC_YR(I) = TRANSPACC_YR(I) + QFCROT(I,M,J) * FAREROT(I,M)
+        ! Convert from m3/m3 to kg/m2
+        THLQACC_YR(I,J) = THLQACC_YR(I,J) + THLQROT(I,M,J) * FAREROT(I,M) * 1000. * DLZWROT(I,M,J)
+        THICACC_YR(I,J) = THICACC_YR(I,J) + THICROT(I,M,J) * FAREROT(I,M) * 1000. * DLZWROT(I,M,J)
       end do
 
       if (FSSROW(I) > 0.0) then
@@ -1523,6 +1531,11 @@ contains
       ACTLYR_YR(I) = ACTLYR_YR(I)/(real(NDAY) * real(lastDOY))
       FTABLE_YR(I) = FTABLE_YR(I)/(real(NDAY) * real(lastDOY))
 
+      do J = 1,IGND
+        THLQACC_YR(I,J) = THLQACC_YR(I,J)/(real(NDAY) * real(lastDOY))
+        THICACC_YR(I,J) = THICACC_YR(I,J)/(real(NDAY) * real(lastDOY))
+      end do
+
       ! Albedo is only counted when sun is above horizon so it uses its own counter.
       if (altotcntr_yr(i) > 0) ALTOTACC_YR(I) = ALTOTACC_YR(I)/(real(altotcntr_yr(i)))
 
@@ -1552,6 +1565,8 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_max_yr' ,timeStamp,'ftablemax', [ftable_max_yr(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'actlyr_min_yr' ,timeStamp,'actlyrmin', [actlyr_min_yr(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_yr' ,timeStamp,'ftablemin', [ftable_min_yr(i)])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'thlqacc_yr',timeStamp,'mrsll', [THLQACC_YR(I,:)])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_yr',timeStamp,'mrsfl', [THICACC_YR(I,:)])
 
       !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS
       call resetClassYr(nltest)

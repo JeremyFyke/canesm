@@ -385,7 +385,7 @@ module classStateVars
     real, allocatable, dimension(:) :: DLONROW !< Longitude of grid cell (east of Greenwich) [degrees]
     real, allocatable, dimension(:) :: DLATROW !< Latitude of grid cell [degrees]
     real, allocatable, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
-    real, allocatable, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
+    real, allocatable, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)
     real, allocatable, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
     real, allocatable, dimension(:) :: RHOSROW !< Density of snow \f$[kg m^{-3}]\f$
     real, allocatable, dimension(:) :: FDLROW  !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
@@ -799,6 +799,10 @@ module classStateVars
     real, allocatable, dimension(:) :: FTABLE_MAX_YR
     real, allocatable, dimension(:) :: ALTOTACC_YR !< Broadband albedo
     integer, allocatable, dimension(:) :: altotcntr_yr !< Used to count the number of time steps with the sun above the horizon
+
+    ! allocated with nlat,ignd:
+    real, allocatable, dimension(:,:) :: THLQACC_YR !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
+    real, allocatable, dimension(:,:) :: THICACC_YR !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
 
   end type class_moyr_output
 
@@ -1334,7 +1338,11 @@ contains
              class_out%FTABLE_MIN_YR (nlat), &
              class_out%FTABLE_MAX_YR (nlat), &
              class_out%ALTOTACC_YR (nlat), &
-             class_out%altotcntr_yr (nlat))
+             class_out%altotcntr_yr (nlat), &
+
+      ! allocated with nlat,ignd:
+             class_out%THLQACC_YR (nlat,ignd), &
+             class_out%THICACC_YR (nlat,ignd))
 
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -1630,11 +1638,13 @@ contains
   !> Resets the CLASS (physics) annual variables in preparation for the next year
   subroutine resetClassYr (nltest)
 
+    use classicParams,         only : ignd
+
     implicit none
 
     integer, intent(in) :: nltest
 
-    integer :: i
+    integer :: i, j
 
     do i = 1,nltest
       class_out%ALVSACC_YR(I) = 0.
@@ -1658,6 +1668,10 @@ contains
       class_out%ACTLYR_MAX_yr(I) = 0.
       class_out%FTABLE_MAX_yr(I) = 0.
 
+      do J = 1,IGND
+        class_out%THLQACC_YR(I,J) = 0.
+        class_out%THICACC_YR(I,J) = 0.
+      end do
     end do
 
   end subroutine resetClassYr
