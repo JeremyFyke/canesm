@@ -360,7 +360,8 @@ contains
       if (kind(1.0) == r8) then
         tolerance=1.0e-5
       else
-        tolerance=5.0e-3
+        !tolerance=5.0e-3
+        tolerance=1.5e-1
       endif
 
       !if ((sum(tmpvar) - sum(incomingPre)) > 1.0e-5) then

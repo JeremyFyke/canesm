@@ -35,7 +35,7 @@ module classicParams
   real, parameter :: zero     = 1.0e-20                  !< Defintion of zero
   real, parameter :: abszero  = 1e-12                    !< Defintion of zero, this one is for allocateCarbon.f90 and applyAllometry.f90
   !real, parameter :: epszero  = max(epsilon(0.),abszero) !< Precision dependent definition of zero.
-  real, parameter :: epszero  = max(2*epsilon(0.),abszero) !< Precision dependent definition of zero.
+  real, parameter :: epszero  = max(3*epsilon(0.),abszero) !< Precision dependent definition of zero.
                                                          !! FLAG: EC - Only in allocateCarbon.f90 and applyAllometry.f90, but consider 
                                                          !!            using for comparisons of real residuals against zero.
 
