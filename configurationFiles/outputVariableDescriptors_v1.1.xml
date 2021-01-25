@@ -457,6 +457,12 @@
             <shortName>mrsll</shortName>
             <defaultUnits>kg m$^{-2}$</defaultUnits>
             <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>layer</outputForm>
+                <nameInCode>thlqacc_yr</nameInCode>
+                <units>kg m$^{-2}$</units>
+            </variant>
+            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>layer</outputForm>
                 <nameInCode>thlqacc_mo</nameInCode>
