@@ -46,7 +46,7 @@ contains
 
     implicit none
 
-    integer, intent(in) :: ilg !< nlat * nmos 
+    integer, intent(in) :: ilg !< nlat * nmos
     integer, intent(in) :: il1 !< il1=1
     integer, intent(in) :: il2 !< il2=ilg
     integer :: i, j, k, m, n
@@ -59,7 +59,7 @@ contains
     !! (which may vary with snow depth). fcancmx doesn't change, unless of course its changed by
     !! land use change or dynamic vegetation.
     real, intent(in)    :: gleafmas(ilg,icc)     !< green or live leaf mass in kg c/m2, for the 9 pfts
-    real, intent(in)    :: gleafmas_ns(ilg,icc)  !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts 
+    real, intent(in)    :: gleafmas_ns(ilg,icc)  !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: gleafmas_s(ilg,icc)   !< structural green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: bleafmas(ilg,icc)     !< brown or dead leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)    :: stemmass(ilg,icc)     !< stem biomass in kg c/m2, for the 9 pfts
@@ -271,28 +271,29 @@ contains
     !! forb is all non-graminoids herbaceous plants
     !! shrubs dwarf <0.1m, low (0.1 to 0.5), medium 0.5 to 1.5, tall >1.5
     !! trees > 5 m
-    
+
     !FLAG chk use structural this loop JM 2020
     do j = 1,ican ! loop 250
       do m = reindexPFTs(j,1),reindexPFTs(j,2) ! loop 260
         do i = il1,il2 ! loop 270
           select case (classpfts(j))
           case ('NdlTr','BdlTr') ! Trees
-            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
               veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0)
             else ! peatland trees have a different relation than normal. Max height 10 m.
               veghght(i,m) = min(3.0 * stemmass(i,m) ** 0.385,10.0)
             end if
           case ('BdlSh')
-            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
-              veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
+              !veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
+              veghght(i,m) = min(4.0,0.25 * (stemmass(i,m) ** 0.2)) !Changed to shrubs like peatland, but they can be taller than 1m, shrub edit**
             else ! peatland shrubs
               veghght(i,m) = min(1.0,0.25 * (stemmass(i,m) ** 0.2))
             end if
           case ('Crops') ! <Crops
             veghght(i,m) = 1.0 * (stemmass(i,m) + gleafmas(i,m)) ** 0.385
           case ('Grass') ! <Grass
-            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands 
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
               veghght(i,m) = 3.5 * (gleafmas(i,m) + fracbofg * bleafmas(i,m)) ** 0.50
             else ! peatland grasses and sedges
               veghght(i,m) = min(1.0, (gleafmas(i,m) + fracbofg * bleafmas(i,m)) ** 0.3)
@@ -530,7 +531,7 @@ contains
         !> If there is no vegetation canopy mass will be abszero. this should
         !! essentially mean more bare ground, but since we are not changing
         !! fractional coverages at present, we pass a minimum canopy mass
-        !! to class so that it doesn't run into numerical problems.        
+        !! to class so that it doesn't run into numerical problems.
         cmasvegc(i,j) = max(cmasvegc(i,j),0.1)
       end do ! loop 640
     end do ! loop 630
@@ -634,18 +635,23 @@ contains
   !! \f[ \label{sla} SLA= \gamma_L\tau_L^{-0.5}\\ LAI = C_LSLA\nonumber \f]
   !!
   !! where \f$\gamma_L\f$ is a constant with value equal to \f$25\, m^2\, (kg\, C)^{-1}\,
-  !! yr^{0.5}\f$. The vegetation height (\f$H\f$; \f$m\f$) is calculated for tree, crop
-  !! and grass PFTs as for trees
+  !! yr^{0.5}\f$. The vegetation height (\f$H\f$; \f$m\f$) for tree, crop,
+  !! grass and shrub PFTs is caluclated as follows:
+  !! for trees
   !!
-  !! \f[ H = \min (10.0C_S^{0.385}, 45) \f] 
+  !! \f[ H = \min (10.0C_S^{0.385}, 45) \f],
   !!
-  !! for crops,
+  !! for crops
   !!
-  !! \f[ H = (C_S + C_L)^{0.385} \f] 
+  !! \f[ H = (C_S + C_L)^{0.385} \f],
   !!
-  !!for  grasses,
+  !! for  grasses
   !!
-  !! \f[ H = 3.5 (C_{L, g} + 0.55C_{L, b})^{0.5} \f] 
+  !! \f[ H = 3.5 (C_{L, g} + 0.55C_{L, b})^{0.5} \f],
+  !!
+  !! and for shrubs
+  !!
+  !! \f[ H = \min(4.0, 0.25(C_S^{0.2})) \f],
   !!
   !! where \f$C_{L, g}\f$ is the green leaf biomass and \f$C_{L, b}\f$ is the brown
   !! leaf biomass that is scaled by 0.55 to reduce its contribution to the plant
@@ -654,13 +660,13 @@ contains
   !! not contribute to litter pool directly as the leaves first turn brown. The brown
   !! leaves themselves turnover to litter relatively rapidly \f$(\tau_{L, b} = 0.1\, \tau_L\f$).
   !!
-  !! In peatlands the vegetation height is calculated as (Wu et al. 2016) \cite Wu2016-zt for trees,
+  !! In peatlands the vegetation height is calculated as (Wu et al. 2016) \cite Wu2016-zt for trees
   !!
-  !! \f[ H = \min(10.0, 3.0C_S^{0.385}) \f] for shrubs,
+  !! \f[ H = \min(10.0, 3.0C_S^{0.385}) \f], for shrubs
   !!
-  !! \f[ H = \min(1.0, 0.25(C_S^{0.2})) \f] and for grasses and sedges,
+  !! \f[ H = \min(1.0, 0.25(C_S^{0.2})) \f], and for grasses and sedges
   !!
-  !! \f[ H = = min(1.0, (C_{L, g}+0.55C_{L, b})^{0.3}) \f] 
+  !! \f[ H = \min(1.0, (C_{L, g}+0.55C_{L, b})^{0.3}) \f].
   !!
   !! CTEM dynamically simulates root distribution and depth in soil following (Arora and Boer, 2003) \cite Arora2003838. The root distribution takes an exponential form and roots grow and deepen with increasing root biomass. The cumulative root fraction at depth \f$z\f$ is given by
   !!

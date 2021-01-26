@@ -367,6 +367,7 @@ end subroutine updateMossC
 
       !> Update peatland bottom layer depth for fens and bogs 
       if (ipeatlandgat(i) == 1 .or. ipeatlandgat(i) == 2) then
+        botlyr = 1
         do k = 1,ignd
           if (peatdepgat(i) < zbot(k)) exit
           botlyr = k
@@ -374,11 +375,11 @@ end subroutine updateMossC
         
         ! Small error checking, don't let it set dlzwgat to less than the second layer (generally 20 cm).
         ! if 1 is kept it will cause cause an indexing issue below.
-        if (k == 1) k = 2
+        if (botlyr == 1) botlyr = 2
         
         ! The permeable thickness of the soil layer just above the peat is set to the 
         ! difference between the peat depth and the bottom of the layer above.
-        dlzwgat(i,k) = peatdepgat(i) - zbot(k-1)
+        dlzwgat(i,botlyr) = peatdepgat(i) - zbot(botlyr-1)
         
         ! NOTE: The soil permeable depth is just the peat depth as we assume that the 
         ! total soil column in peatlands is peat.

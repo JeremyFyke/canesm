@@ -380,7 +380,7 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>grid</outputForm>
+                <outputForm>layer</outputForm>
                 <nameInCode>tbar_hh</nameInCode>
                 <units>K</units>
             </variant>
@@ -410,7 +410,7 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>grid</outputForm>
+                <outputForm>layer</outputForm>
                 <nameInCode>thlq_hh</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>
@@ -440,7 +440,7 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>grid</outputForm>
+                <outputForm>layer</outputForm>
                 <nameInCode>thic_hh</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>

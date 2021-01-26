@@ -385,7 +385,7 @@ module classStateVars
     real, allocatable, dimension(:) :: DLONROW !< Longitude of grid cell (east of Greenwich) [degrees]
     real, allocatable, dimension(:) :: DLATROW !< Latitude of grid cell [degrees]
     real, allocatable, dimension(:) :: lonIndexROW!< Index of grid cell being run on the input files grid (longitude)
-    real, allocatable, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)    
+    real, allocatable, dimension(:) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)
     real, allocatable, dimension(:) :: FCLOROW !< Fractional cloud cover [ ]
     real, allocatable, dimension(:) :: RHOSROW !< Density of snow \f$[kg m^{-3}]\f$
     real, allocatable, dimension(:) :: FDLROW  !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
@@ -702,6 +702,10 @@ module classStateVars
     real, allocatable, dimension(:,:) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:,:) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFCACC_M              !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ROFNACC_M              !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: WTBLACC_M             !< Depth of water table in soil [m]
     real, allocatable, dimension(:,:) :: ALVSACC_M             !< Diagnosed total visible albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: ALIRACC_M             !< Diagnosed total near-infrared albedo of land surface [ ]
@@ -721,7 +725,11 @@ module classStateVars
     real, allocatable, dimension(:,:) :: PRESACC_M             !< Surface air pressure [Pa]
     real, allocatable, dimension(:,:) :: QAACC_M               !< Specific humidity at reference height \f$[kg kg^{-1} ]\f$
     real, allocatable, dimension(:,:) :: EVAPACC_M             !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:,:) :: GROUNDEVAP_M
+    real, allocatable, dimension(:,:) :: CANOPYEVAP_M
+    real, allocatable, dimension(:,:) :: TRANSPACC_M
     real, allocatable, dimension(:,:) :: FLUTACC_M             !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:,:) :: ZPNDACC_M             !< Depth of ponded water [m]
 
   end type class_rotated
 
@@ -791,6 +799,10 @@ module classStateVars
     real, allocatable, dimension(:) :: FTABLE_MAX_YR
     real, allocatable, dimension(:) :: ALTOTACC_YR !< Broadband albedo
     integer, allocatable, dimension(:) :: altotcntr_yr !< Used to count the number of time steps with the sun above the horizon
+
+    ! allocated with nlat,ignd:
+    real, allocatable, dimension(:,:) :: THLQACC_YR !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
+    real, allocatable, dimension(:,:) :: THICACC_YR !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
 
   end type class_moyr_output
 
@@ -1326,7 +1338,11 @@ contains
              class_out%FTABLE_MIN_YR (nlat), &
              class_out%FTABLE_MAX_YR (nlat), &
              class_out%ALTOTACC_YR (nlat), &
-             class_out%altotcntr_yr (nlat))
+             class_out%altotcntr_yr (nlat), &
+
+      ! allocated with nlat,ignd:
+             class_out%THLQACC_YR (nlat,ignd), &
+             class_out%THICACC_YR (nlat,ignd))
 
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -1450,6 +1466,10 @@ contains
              class_rot%ROFACC_M(nlat,nmos), &
              class_rot%SNOACC_M(nlat,nmos), &
              class_rot%OVRACC_M(nlat,nmos), &
+             class_rot%ROFSACC_M(nlat,nmos),&
+             class_rot%ROFBACC_M(nlat,nmos),&
+             class_rot%ROFCACC_M(nlat,nmos),&
+             class_rot%ROFNACC_M(nlat,nmos),&
              class_rot%WTBLACC_M(nlat,nmos), &
              class_rot%ALVSACC_M(nlat,nmos), &
              class_rot%ALIRACC_M(nlat,nmos), &
@@ -1469,6 +1489,10 @@ contains
              class_rot%PRESACC_M (nlat,nmos), &
              class_rot%QAACC_M (nlat,nmos), &
              class_rot%EVAPACC_M (nlat,nmos), &
+             class_rot%GROUNDEVAP_M (nlat,nmos),&
+             class_rot%CANOPYEVAP_M (nlat,nmos),&
+             class_rot%TRANSPACC_M (nlat,nmos),&
+             class_rot%ZPNDACC_M(nlat,nmos),&
              class_rot%FLUTACC_M(nlat,nmos))
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
@@ -1614,11 +1638,13 @@ contains
   !> Resets the CLASS (physics) annual variables in preparation for the next year
   subroutine resetClassYr (nltest)
 
+    use classicParams,         only : ignd
+
     implicit none
 
     integer, intent(in) :: nltest
 
-    integer :: i
+    integer :: i, j
 
     do i = 1,nltest
       class_out%ALVSACC_YR(I) = 0.
@@ -1642,6 +1668,10 @@ contains
       class_out%ACTLYR_MAX_yr(I) = 0.
       class_out%FTABLE_MAX_yr(I) = 0.
 
+      do J = 1,IGND
+        class_out%THLQACC_YR(I,J) = 0.
+        class_out%THICACC_YR(I,J) = 0.
+      end do
     end do
 
   end subroutine resetClassYr
@@ -1676,6 +1706,10 @@ contains
         class_rot%ROFACC_M(i,m) = 0.
         class_rot%SNOACC_M(i,m) = 0.
         class_rot%OVRACC_M(i,m) = 0.
+        class_rot%ROFSACC_M(i,m) = 0.
+        class_rot%ROFBACC_M(i,m) = 0.
+        class_rot%ROFCACC_M(i,m) = 0.
+        class_rot%ROFNACC_M(i,m) = 0.
         class_rot%WTBLACC_M(i,m) = 0.
         class_rot%ALVSACC_M(i,m) = 0.
         class_rot%ALIRACC_M(i,m) = 0.
@@ -1695,6 +1729,10 @@ contains
         class_rot%ALTOTACC_M(i,m) = 0.
         class_rot%ALSNOACC_M(i,m) = 0.
         class_rot%EVAPACC_M(i,m) = 0.
+        class_rot%GROUNDEVAP_M(i,m) = 0.
+        class_rot%CANOPYEVAP_M(i,m) = 0.
+        class_rot%TRANSPACC_M(i,m) = 0.
+        class_rot%ZPNDACC_M(i,m) = 0.
         class_rot%FLUTACC_M(i,m) = 0.
 
         do J = 1,IGND

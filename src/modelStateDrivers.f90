@@ -410,7 +410,8 @@ contains
 
     !> Add global attribute to restart file, storing the rows overwritten.
     !> Could be used in the future to simplify stitching of the restart file when the run is split across multiple nodes.
-    write(row_bounds,'(I0,x,I0)') ypos
+    !write(row_bounds,'(I0,x,I0)') ypos
+    write(row_bounds,'(I0,x,I0)') myDomain%srty,myDomain%srty+myDomain%cnty-1
     call ncReDef(rsid)
     call ncPutAtt(rsid,nf90_global,'row_bounds',charvalues = trim(row_bounds))
     call ncEndDef(rsid)
@@ -876,7 +877,6 @@ contains
       ! FLAG the order in the function ncGet4DVar should be checked carefully once this is turned on.
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-
 
       ! If a tracer is being used, read in those values.
       if (useTracer > 0) then

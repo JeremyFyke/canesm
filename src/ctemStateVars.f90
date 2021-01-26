@@ -58,7 +58,7 @@ module ctemStateVars
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
-    logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the 
+    logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
     character(350) :: CH4File   !< Location of the netcdf file containing atmospheric \f$CH_4\f$ values
@@ -1105,7 +1105,8 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: stemmasss_mo  !<
     real, allocatable, dimension(:,:,:) :: rootmass_mo   !<
     real, allocatable, dimension(:,:,:) :: rootmass_NS_mo !<
-    real, allocatable, dimension(:,:,:) :: rootmasss_mo  !<
+    real, allocatable, dimension(:,:,:) :: rootmasss_mo  !<    
+    real, allocatable, dimension(:,:,:) :: rootdpth_mo   !<
     real, allocatable, dimension(:,:,:) :: litrfallveg_mo !<
     real, allocatable, dimension(:,:,:) :: humiftrsveg_mo !<
     real, allocatable, dimension(:,:,:) :: npp_mo        !<
@@ -2657,6 +2658,7 @@ contains
              ctem_mo%rootmass_mo (nlat,nmos,icc), &
              ctem_mo%rootmass_NS_mo (nlat,nmos,icc), &
              ctem_mo%rootmasss_mo (nlat,nmos,icc), &
+             ctem_mo%rootdpth_mo (nlat,nmos,icc), &
              ctem_mo%litrfallveg_mo (nlat,nmos,icc), &
              ctem_mo%npp_mo (nlat,nmos,icc), &
              ctem_mo%gpp_mo (nlat,nmos,icc), &
@@ -3742,6 +3744,7 @@ contains
           ctem_mo%rootmass_mo(i,m,j) = 0.0
           ctem_mo%rootmass_NS_mo(i,m,j) = 0.0
           ctem_mo%rootmasss_mo(i,m,j) = 0.0
+          ctem_mo%rootdpth_mo(i,m,j) = 0.0
           ctem_mo%litrmass_mo(i,m,j,1:ignd)=0.0
           ctem_mo%soilcmas_mo(i,m,j,1:ignd)=0.0
           ctem_mo%vgbiomas_mo(i,m,j) = 0.0
