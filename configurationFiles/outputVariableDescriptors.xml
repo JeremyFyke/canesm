@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<variableSet type="CLASS" version="1.2" created="2019/10/4">
+<variableSet type="CLASS" version="1.2" created="2021/1/24">
     <group type="class">
         <variable id="0" includeBareGround="false" dormant="false">
             <standardName>Net Shortwave Surface Radiation</standardName>
@@ -157,6 +157,12 @@
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>snoacc_d</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>sno_hh</nameInCode>
@@ -178,6 +184,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>wsnoacc_mo</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>wsnoacc_d</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
@@ -211,6 +223,12 @@
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rofacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>rof_hh</nameInCode>
@@ -241,6 +259,12 @@
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>preacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>pre_hh</nameInCode>
@@ -248,8 +272,8 @@
             </variant>
         </variable>
         <variable id="8" includeBareGround="false" dormant="false">
-            <standardName>Evaporation</standardName>
-            <longName>Evaporation at surface: flux of water into the atmosphere due to conversion of both liquid and solid phases to vapor (from    underlying surface and vegetation)</longName>
+            <standardName>Evaporation Including Sublimation and Transpiration</standardName>
+            <longName>Evaporation at surface (also known as evapotranspiration): flux of water into the atmosphere due to conversion of both liquid and solid phases to vapor (from underlying surface and vegetation)</longName>
             <shortName>evspsbl</shortName>
             <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
             <variant>
@@ -261,7 +285,19 @@
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>evapacc_mo</nameInCode>
+                <nameInCode>evspsbl_mo</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>evspsbl_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
+                <timeFrequency>halfhourly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>evspsbl_hh_t</nameInCode>
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
@@ -276,6 +312,12 @@
                 <nameInCode>groundevap</nameInCode>
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>groundevap_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
         </variable>
         <variable id="10" includeBareGround="false" dormant="false">
             <standardName>Water Evaporation from Canopy</standardName>
@@ -286,6 +328,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>canopyevap</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>canopyevap_d</nameInCode>
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
@@ -306,6 +354,12 @@
                 <nameInCode>transpacc_mo</nameInCode>
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>transpacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
         </variable>
         <variable id="12" includeBareGround="false" dormant="false">
             <standardName>Surface Air Temperature</standardName>
@@ -316,6 +370,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>taacc_mo</nameInCode>
+                <units>K</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>taacc_d</nameInCode>
                 <units>K</units>
             </variant>
             <variant>
@@ -380,14 +440,14 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>layer</outputForm>
-                <nameInCode>tbar_hh</nameInCode>
+                <outputForm>tile</outputForm>
+                <nameInCode>tbar_hh_t</nameInCode>
                 <units>K</units>
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>tbar_hh_t</nameInCode>
+                <outputForm>layer</outputForm>
+                <nameInCode>tbar_hh</nameInCode>
                 <units>K</units>
             </variant>
         </variable>
@@ -396,6 +456,12 @@
             <longName>In each soil layer, the mass of water in liquid phase. Reported as "missing" for grid cells occupied entirely by "sea"</longName>
             <shortName>mrsll</shortName>
             <defaultUnits>kg m$^{-2}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>layer</outputForm>
+                <nameInCode>thlqacc_yr</nameInCode>
+                <units>kg m$^{-2}$</units>
+            </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>layer</outputForm>
@@ -410,14 +476,14 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>layer</outputForm>
-                <nameInCode>thlq_hh</nameInCode>
+                <outputForm>tile</outputForm>
+                <nameInCode>thlq_hh_t</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>thlq_hh_t</nameInCode>
+                <outputForm>layer</outputForm>
+                <nameInCode>thlq_hh</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>
         </variable>
@@ -426,6 +492,12 @@
             <longName>In each soil layer, the mass of water in ice phase. Reported as "missing" for grid cells occupied entirely by "sea"</longName>
             <shortName>mrsfl</shortName>
             <defaultUnits>kg m$^{-2}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>layer</outputForm>
+                <nameInCode>thicacc_yr</nameInCode>
+                <units>kg m$^{-2}$</units>
+            </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>layer</outputForm>
@@ -440,14 +512,14 @@
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>layer</outputForm>
-                <nameInCode>thic_hh</nameInCode>
+                <outputForm>tile</outputForm>
+                <nameInCode>thic_hh_t</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>thic_hh_t</nameInCode>
+                <outputForm>layer</outputForm>
+                <nameInCode>thic_hh</nameInCode>
                 <units>kg m$^{-2}$</units>
             </variant>
         </variable>
@@ -745,6 +817,12 @@
             <shortName>tsn</shortName>
             <defaultUnits>$^\circ$C</defaultUnits>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tsnoacc_d</nameInCode>
+                <units>$^\circ$C</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>tsno_hh</nameInCode>
@@ -780,6 +858,12 @@
             <longName>Depth of water ponded on the soil surface</longName>
             <shortName>zpond</shortName>
             <defaultUnits>m</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>zpndacc_d</nameInCode>
+                <units>m</units>
+            </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -817,6 +901,12 @@
             <shortName>snwdens</shortName>
             <defaultUnits>[kg m$^{-3}$]</defaultUnits>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rhosacc_d</nameInCode>
+                <units>[kg m$^{-3}$]</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>snodens_hh</nameInCode>
@@ -834,6 +924,12 @@
             <longName>The total surface run off leaving the land portion of the grid cell (excluding drainage through the base of the soil model).</longName>
             <shortName>mrros</shortName>
             <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>ovracc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -853,6 +949,12 @@
             <shortName>mrroi</shortName>
             <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
             <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rofsacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>rofs_hh</nameInCode>
@@ -870,6 +972,12 @@
             <longName>Subsurface runoff (baseflow, not including interflow)</longName>
             <shortName>mrrob</shortName>
             <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rofbacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -979,24 +1087,6 @@
                 <units>-</units>
             </variant>
         </variable>
-        <variable id="90" includeBareGround="false" dormant="false">
-            <standardName>Evaporation Including Sublimation and Transpiration</standardName>
-            <longName>Evaporation at surface (also known as evapotranspiration): flux of water into the atmosphere due to conversion of both liquid and solid phases to vapor (from underlying surface and vegetation)</longName>
-            <shortName>evspsbl</shortName>
-            <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>evspsbl_mo</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>evspsbl_hh_t</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-        </variable>
         <variable id="92" includeBareGround="true" dormant="false">
             <standardName>Ground heat flux</standardName>
             <longName>Ground heat flux accounts for the energy gained or lost during belowground warming or cooling.</longName>
@@ -1007,6 +1097,54 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>hfg_mo</nameInCode>
                 <units>W m$^{-2}$</units>
+            </variant>
+        </variable>
+        <variable id="100" includeBareGround="false" dormant="false">
+            <standardName>Visible surface albedo</standardName>
+            <longName>Visible surface albedo</longName>
+            <shortName>albsvis</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>alvsacc</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="101" includeBareGround="false" dormant="false">
+            <standardName>Near infrared surface albedo</standardName>
+            <longName>Near infrared surface albedo</longName>
+            <shortName>albsir</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>aliracc</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="102" includeBareGround="false" dormant="false">
+            <standardName>Runoff from vegetation</standardName>
+            <longName>Liquid/frozen water runoff from vegetation</longName>
+            <shortName>mrroc</shortName>
+            <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rofcacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+        </variable>
+        <variable id="103" includeBareGround="false" dormant="false">
+            <standardName>Runoff from snowpack</standardName>
+            <longName>Liquid water runoff from snowpack</longName>
+            <shortName>mrron</shortName>
+            <defaultUnits>[kg m$^{-2}$ s$^{-1}$ ]</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rofnacc_d</nameInCode>
+                <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
     </group>
@@ -1843,6 +1981,30 @@
                 <outputForm>tile</outputForm>
                 <nameInCode>soilres_mo_t</nameInCode>
                 <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="105" includeBareGround="false" dormant="false">
+            <standardName>Root depth</standardName>
+            <longName>Root depth</longName>
+            <shortName>rootdpth</shortName>
+            <defaultUnits>m</defaultUnits>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>rootdpth_mo</nameInCode>
+                <units>m</units>
+            </variant>
+        </variable>
+        <variable id="105" includeBareGround="false" dormant="false">
+            <standardName>Carbon mass in brown leaves</standardName>
+            <longName>Carbon mass in brown leaves</longName>
+            <shortName>bleafmas</shortName>
+            <defaultUnits>kg m${-2}$</defaultUnits>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>rootdpth_mo</nameInCode>
+                <units>m</units>
             </variant>
         </variable>
     </group>
