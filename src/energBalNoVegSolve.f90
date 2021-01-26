@@ -20,6 +20,8 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                ipeatland, co2conc, pressg, coszs, Cmossmas, &
                                dmoss, anmoss, rmlmoss, iday, daylength, pdd)
   !
+  !     * OCT 29/20 - G. MEYER. Include effects of dry surface layer (DSL)
+  !                             parameterization on  latent heat flux.
   !     * OCT 30/16 - J. MELTON. Finish implementation of peatland code by
   !                              Yuanqiao Wu.
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO CALCULATION OF EVPMAX.
@@ -311,7 +313,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     do I = IL1,IL2
       if (FI(I) > 0.) then
         TRTOP(I,1) = 0.
-        QSWNV(i) = FSSB(I,1) * (1.0 - ALVISG(I)) 
+        QSWNV(i) = FSSB(I,1) * (1.0 - ALVISG(I))
         if (ISNOALB == 0) then
           QSWNI = FSSB(I,2) * (1.0 - ALNIRG(I))
         else if (ISNOALB == 1) then
@@ -332,7 +334,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       do I = IL1,IL2
         if (FI(I) > 0.) then
           TRTOP(I,1) = TRSNOWG(I,1)
-          QSWNV(i) = FSSB(I,1) * (1.0 - ALSNO(I,1))  
+          QSWNV(i) = FSSB(I,1) * (1.0 - ALSNO(I,1))
           QSWNI = FSSB(I,2) * (1.0 - ALSNO(I,2))
           QSWNET(I) = QSWNV(i) + QSWNI
           QTRANS(I) = QSWNET(I) * TRTOP(I,1)
@@ -386,7 +388,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
 
   !    Do moss photosynthesis:
   !!   Moss subroutine finds ground evaporation rate and photosynthesis
-  call mossPht(il1, il2, iday, qswnv, thliq, co2conc, tstart, zsnow, & 
+  call mossPht(il1, il2, iday, qswnv, thliq, co2conc, tstart, zsnow, &
                pressg, Cmossmas, dmoss, anmoss, rmlmoss, &
                cevapmoss, ievapmoss, ipeatland, daylength, pdd)
   !>
@@ -462,11 +464,13 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
         EVBETA(I) = 1.0
         QZERO(I) = Q0SAT(I)
       else
-        
-        if (ipeatland(i) == 0) then ! uplands 
-          EVBETA(I) = CEVAP(I)
+
+        if (ipeatland(i) == 0) then ! uplands
+          ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
+          EVBETA(I) = 1 / (CFLUX(I) * CEVAP(I) + 1)
+          !EVBETA(I) = CEVAP(I)
         else
-          ! Evaporation coefficient, evbeta, is controled by moss in peatlands          
+          ! Evaporation coefficient, evbeta, is controled by moss in peatlands
           evbeta(i) = cevapmoss(i)
           ievap(i) = ievapmoss(i)
           if (ipeatland(i) > 2) print*,'Warning: energBalNoVegSolve - check if correctly setup for ipeatland > 2'

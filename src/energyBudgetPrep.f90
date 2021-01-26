@@ -27,8 +27,12 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                              FC, FCS, DELZ, DELZW, ZBOTW, &
                              ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                              FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
-                             FVAPX, RIB, RIBX)
+                             FVAPX, RIB, RIBX, &
+                             CFLUX, PSISAT, BI, CEVAPC)  ! added variable DSL (GM, 2020)
   !
+  !     * Sep 08/20 - G. Meyer.   Use a dry surface layer parameterization
+  !                               (Swenson and Lawrence, 2014) instead of CEVAP
+  !     *                         calculation following Merlin et al. (2011)
   !     * Aug 21/19 - G. Meyer, E. Humphreys, J. Melton.  Change calculation of
   !     *                         CEVAP to Merlin et al. (2011)
   !     * JUN 21/13 - M.LAZARE.   PASS IN AND INITIALIZE TO ZERO "GSNOW".
@@ -298,12 +302,23 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !
   real, intent(inout) :: FVEG(ILG), TCSATU(ILG), TCSATF(ILG)
   !
+  ! added these variables, as they're required for new DSL parameterization (G. Meyer, Sept2020)
+  real, intent(in) :: CFLUX (ILG) !< Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
+  real, intent(in) :: PSISAT(ILG,IG)   !< Soil moisture suction at saturation [m]
+  real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
+  real, intent(out) :: CEVAPC (ILG)    !< Soil evaporation efficiency coefficient under canopy \f$[ ] (\beta)\f$
   !
   !     * TEMPORARY VARIABLES.
   !
   real :: SATRAT, THLSAT, THISAT, TCDRY, TCKAPU, TCKAPF, TCRATU, TCRATF, &
           TCSOLU, TCSOLF, TCSOIL, TSUM1, TSUM2, ZSUM
   integer :: IWTABL(ILG)
+  ! added variables for dry surface layer (DSL) parameterization (G.Meyer, Sept2020)
+  real :: THDSL0(ILG), K, PSIAIR, Dv(ILG),THAIR(ILG), PHIAIR(ILG), TAU(ILG), &
+          DELTAZ, RSOIL(ILG), RSOILC(ILG), DSL(ILG), DSLC(ILG)
+  K = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
+  DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
+  PSIAIR = 1E4   !<air dry matric potential [m]
   !
   !----------------------------------------------------------------------
   !
@@ -419,7 +434,67 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
     RIBX  (I) = 0.
     WTABLE(I) = 9999.
     IWTABL(I) = 0
+    ! add new variables here
+    THDSL0(I) = 0.
+    THAIR(I)  = 0.
+    Dv(I)     = 0.
+    PHIAIR(I) = 0.
+    TAU(I)    = 0.
+    DSL(I)    = 0.
+    RSOIL(I)  = 0.
+    DSLC(I)    = 0.
+    RSOILC(I)  = 0.
   end do ! loop 100
+  !
+  !     * SURFACE EVAPORATION EFFICIENCY FOR BARE SOIL ENERGY BALANCE
+  !     * CALCULATIONS - New Section included to determine the dry surface
+  !       layer (DSL) following Swenson and Lawrence (2014) (G.Meyer, Sept2020)
+  !
+  !>
+  do I = IL1,IL2 ! loop DSL
+    THDSL0(I) = K * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
+  ! molecular diffusivity of water vapour in the air Dv [m^2 s^{-1}]
+  ! (Kimball et al., 1976)
+    !print *, 'in energyBudgetPrep', CFLUX(I)
+    Dv(I) = 2.12 * 1E-5 * (TBAR(I,1) / 273.15) ** 1.75 !used in CLM5.0
+    !Dv(I) = 2.17 * 1E-7 * (TBAR(I,1) / 273.15) ** 1.88 !Kimball et al., 1976
+    ! "air-dry" soil moisture value THAIR [m^3 m^{-3}] (Dingman, 2002)
+    THAIR(I) = THPOR(I,1) * (PSISAT(I,1) / PSIAIR) ** (1 / BI(I,1))
+    !print *, THPOR(I,1), TBAR(I,1), PSISAT(I,1), BI(I,1), THLIQG(I,1)
+    ! air-filled pore space PHIAIR [m^3 m^{-3}]
+    PHIAIR(I) = THPOR(I,1) - THAIR(I)
+    ! tortuosity of the vapour flow paths through the soil TAU (Moldrup et al., 2003)
+    TAU(I) = PHIAIR(I) ** 2 * (PHIAIR(I) / THPOR(I,1)) ** (3 / BI(I,1))
+    ! determine DSL thickness / whether it exists (Swenson & Lawrence, 2014)
+    if ((THLIQG(I,1) + THICEG(I,1)) < THDSL0(I)) then
+      DSL(I) = DELTAZ * (THDSL0(I) - (THLIQG(I,1) + THICEG(I,1))) / (THDSL0(I) - THAIR(I))
+    else
+      DSL(I) = 0
+    end if
+    if ((THLIQC(I,1) + THICEC(I,1)) < THDSL0(I)) then
+      DSLC(I) = DELTAZ * (THDSL0(I) - (THLIQC(I,1) + THICEC(I,1))) / (THDSL0(I) - THAIR(I))
+    else
+      DSLC(I) = 0
+    end if
+    !print *, DSL(I), DSLC(I)
+    RSOIL(I) = DSL(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for bare ground [s m^{-1}]
+    RSOILC(I) = DSLC(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for ground under canopy [s m^{-1}]
+    ! determine CEVAP from RSOIL
+    if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
+      IEVAP(I) = 0
+      CEVAP(I) = 0.0
+      CEVAPC(I) = 0.0
+    else
+      IEVAP(I) = 1
+      CEVAP(I) = RSOIL(I)
+      CEVAPC(I) = RSOILC(I)
+      !CEVAP(I) = 1 / (3.7024788741208604E-002 * RSOIL(I) + 1)
+      !CEVAP(I) = 1 / (CFLUX(I) * RSOIL(I) + 1)
+    end if
+    !print *, CEVAP(I)
+    !print *,TBAR(I,1),',', Dv(I),',',THLIQG(I,1),',',RSOIL(I),',',DSL(I)
+  end do ! loop DSL
+  !!
   !
   !     * SURFACE EVAPORATION EFFICIENCY FOR BARE SOIL ENERGY BALANCE
   !     * CALCULATIONS.
@@ -441,18 +516,20 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! and \f$\theta_{p}\f$ is its porosity. We follow Merlin et al. in using a
   !! 'P' value (their terminology for exponent term) of 2.
   !!
-  do I = IL1,IL2 ! loop 200
-    if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
-      IEVAP(I) = 0
-      CEVAP(I) = 0.0
-    else if (THLIQG(I,1) > THPOR(I,1)) then
-      IEVAP(I) = 1
-      CEVAP(I) = 1.0
-    else
-      IEVAP(I) = 1
-      CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
-    end if
-  end do ! loop 200
+  !! remove loop 200, as it is replaced by the dry surface layer (DSL)
+  !! calculation of the resistance to ground evaporation (G.Meyer, Sept2020)
+  !do I = IL1,IL2 ! loop 200
+  !  if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
+  !    IEVAP(I) = 0
+  !    CEVAP(I) = 0.0
+  !  else if (THLIQG(I,1) > THPOR(I,1)) then
+  !    IEVAP(I) = 1
+  !    CEVAP(I) = 1.0
+  !  else
+  !    IEVAP(I) = 1
+  !    CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
+  !  end if
+  !end do ! loop 200
   !
   !     * VOLUMETRIC HEAT CAPACITIES OF SOIL LAYERS.
   !
@@ -660,7 +737,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
         TCTOPG(I,J) = TCSAND
         TCBOTC(I,J) = TCSAND
         TCBOTG(I,J) = TCSAND
-      else if (ISAND(I,J) == - 2) then ! peat        
+      else if (ISAND(I,J) == - 2) then ! peat
         !             FLAG - Needs to be reviewed.   EC Feb 032017.
         !                    For some peatland cases, thliqg+thiceg > thpor-0.01 at bottom layer
         !                    and wtable remains 9999, causing wrong values of socres_peat
@@ -791,10 +868,10 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
       end if
     end do
   end do ! loop 500
-  
+
   do i = il1, IL2
     if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then ! peatlands
-      ! Find the water table depth for the fen and bog tiles.  
+      ! Find the water table depth for the fen and bog tiles.
       WTABLE(I) = findWaterTable(ig,THLIQG(I,:),thiceg(I,:),thpor(I,:),zbotw(I,:),delzw(I,:),thlret(I,:))
     end if
   end do

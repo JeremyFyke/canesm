@@ -43,9 +43,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
+				                       PSISAT, BI)  ! added variables for DSL (GM, 2020)
 
   !
+  !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep
+  !     *                         for DSL ground evaporation parameterization.
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO energBalNoVegSolve CALLS.
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
@@ -185,7 +188,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   use classicParams,      only : DELT, TFREZ, GRAV, SBC, VKC, VMIN, HCPICE, &
                                  HCPW, SPHAIR, RHOW, RHOICE
   use generalutils,  only : calcEsat
-  
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -438,6 +441,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: FROOTS(ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-covered subarea  [  ]
   !
   integer, intent(in) :: ISAND (ILG,IG) !< Sand content flag
+  ! added these variables, as they're required for new DSL parameterization (G. Meyer, Sept2020)
+  real, intent(in) :: PSISAT(ILG,IG)   !< Soil moisture suction at saturation [m]
+  real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
   !
   !     * CTEM-RELATED I/O FIELDS.
   !
@@ -477,7 +483,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real :: VA    (ILG), ZRSLDM(ILG), ZRSLDH(ILG), ZRSLFM(ILG), &
           ZRSLFH(ILG), ZDSLM (ILG), ZDSLH (ILG), TPOTA (ILG), &
           TVIRTA(ILG), CRIB  (ILG), CPHCHC(ILG), CPHCHG(ILG), &
-          HCPSCS(ILG), HCPSGS(ILG), CEVAP (ILG), &
+          HCPSCS(ILG), HCPSGS(ILG), CEVAP (ILG), CEVAPC (ILG), &
           TBAR1P(ILG), GSNOWC(ILG), GSNOWG(ILG), &
           GDENOM(ILG), GCOEFF(ILG), GCONST(ILG), &
           TSNBOT(ILG), GCOEFFS(ILG), GCONSTS(ILG), &
@@ -513,7 +519,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           LZZ0  (ILG), LZZ0T (ILG), FM    (ILG), FH    (ILG), &
           DCFLXM(ILG), CFLUXM(ILG), WZERO (ILG), XEVAPM(ILG), &
           WC    (ILG), DRAGIN(ILG), CFSENS(ILG), CFEVAP(ILG), &
-          QSGADD(ILG), CFLX  (ILG), &
+          QSGADD(ILG), CFLX  (ILG), TAU(ILG), &
           FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG)
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
@@ -803,7 +809,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          FC, FCS, DELZ, DELZW, ZBOTW, &
                          ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
-                         FVAPX, RIB, RIBX)
+                         FVAPX, RIB, RIBX, &
+                         CFLUX, PSISAT, BI, CEVAPC)   !added variables for DSL(GM, 2020)
   !
   !     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
   !     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND
@@ -900,7 +907,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, CEVAPC)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1252,7 +1259,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, CEVAPC)
 
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
@@ -1535,8 +1542,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
       QAC(I) = QA(I)
     end if
     ! Calculate the ground heat flux across the sub-regions.
-    groundHeatFlux(I) = FC(I) * GZEROC(I) & !vegetated 
-                       + FG(I) * GZEROG(I) & !bare ground 
+    groundHeatFlux(I) = FC(I) * GZEROC(I) & !vegetated
+                       + FG(I) * GZEROG(I) & !bare ground
                        + FCS(I) * GZROCS(I) & ! snow covered vegetated
                        + FGS(I) * GZROGS(I) ! bare ground snow covered.
     USTARBS_GA(I) = VA(I) * SQRT(CDM(I))
