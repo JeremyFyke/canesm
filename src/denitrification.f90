@@ -70,16 +70,20 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   end do ! loop 100
 
 
-  !> Number of top soil layers used to calculate averaged tbar.
+  !> **A.** Find in which layer does the nitdenitdpth (currently 0.5 m) lies
   do k = 1,ignd-1
    do i = il1,il2
       if (nitdenitdpth > zbotw(i,k) .and. nitdenitdpth <= zbotw(i,k+1)) ntsl(i) = k
    end do ! loop 140
   end do ! loop 130
 
-  !> Temperature function averaged over the soil layers above nitdenitdpth
-  ! same soil depth (nitdenitdpth) is used in the nitrification subroutine,
-  ! so no need to recalculate the solctempavg.
+  !> **B.** Using average soil temperature found in nitrification.f90 (\f$T_{0.5m}\f$) calculate the soil temperature function
+  !! that modulates denitrification (this is exactly same as for nitrification)<br>
+  !! \f$ f(T) = Q_{10}^{(T_{0.5m}-20.)/10.} \f$ <br>
+  !! where \f$ Q_{10}\f$ itself is found as a function of temperature following CTEM's logic used in the
+  !! heterotrophic respiration module. <br>
+  !! \f$ Q_{10}=1.44 +  0.56(tanh(0.075(46-T_{0.5m})))\f$ .
+
   do j = 1,iccp1
    do i = il1,il2
       tempq10s(i,j) = solctempavg(i,j) - 273.16
@@ -89,7 +93,13 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
    end do ! loop 160
   end do ! loop 150
 
-  !> Soil moisture function averaged over the soil layers above nitdenitdpth
+  !> **C.** Find the soil moisture function \f$ f_{\theta} \f$ average over all soil layers above and including
+  !! nitdenitdpth. <br>
+  !!
+  !! Soil wetness as a function of soil moisture, \f$ w(\theta) = \max(0, \min(1, \frac{(\theta - \theta_{w})}{(\theta_{f}-\theta_{w})} )) \f$ <br>
+  !! Dependence on soil wetness, \f$ f(\theta) = 1 - tanh( 2.5 ( \frac{1-w(\theta)}{1 - w_{d}} )^{2} ) \f$ <br>
+  !! <br>where \f$ w_{d} \f$ is the soil wetness threshold below which denitification doesn't occur.
+
   do i = il1,il2
     do k = 1,ignd
       if (isand(i,k) /= -4 .and. isand(i,k) /= -3) then !exclude glacier & bedrock
@@ -101,7 +111,16 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
        fdenit_sw(i) = 1.-tanh(2.5* ((1 - soilwavg(i)) / (1. - denitswthrsh))**2)
   end do ! loop 170
 
-  !> Denitrification losses (N2, N2O, and NO)
+  !> **D.** With the soil moisture and soil temperature scalars calculated the 
+  !!  \f$ NO, N_{2}O \f$ and \f$ N_{2} \f$ gaseous losses can now be found. <br><br>
+  !!  
+  !! \f$ E_{NO} = \mu_{NO} f(T)  f(\theta) N_{NO3} \f$	<br>
+  !! \f$ E_{N2O} = \mu_{N2O} f(T)  f(\theta) N_{NO3} \f$	<br>
+  !! \f$ E_{N2} = \mu_{N2} f(T)  f(\theta) N_{NO3} \f$	<br>
+  !!
+  !! <br> where \f$\mu_{NO}, \mu_{N2O}, \f$ and \f$ \mu_{N2} \f$ are coefficients. In the model
+  !! code, however, things are done slighly differently. First a total denitification flux is calculated which
+  !! is then divided into gaseous losses associated with \f$ NO, N_{2}O \f$ and \f$ N_{2}\f$.
   do i = il1,il2
     do j = 1,icc
       ! individual PTFs
@@ -132,7 +151,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
 
   end do ! loop 190
 
-  !> Updating pools and checking the mass conservation
+  !> **E.** Update pools and check mass conservation
   do j = 1,iccp1
      do i = il1,il2
 

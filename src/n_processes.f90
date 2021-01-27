@@ -319,6 +319,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: soilcmas_g             !< grid avg. soil carbon mass (\f$kg C/m^2\f$)
 
   !***************************************************************************************************************
+  !> **A.** Initialize all variables 
   temp = 0.0
   temp1 = 0.0
   temp2 = 0.0
@@ -423,7 +424,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         c2nveg_humus(i,j) = initial_c2n
         no_nitdenitveg(i,j) = 0.0
         n2o_nitdenitveg(i,j) = 0.0
-        !> Convert u mol co2/m2.sec -> \f$kg c/m^2\f$ respired over the model time step
+        !! Convert u mol co2/m2.sec -> \f$kg c/m^2\f$ respired over the model time step
         ltrestep(i,j) = ltresveg(i,j) * (deltat/963.62)
         screstep(i,j) = scresveg(i,j) * (deltat/963.62)
 
@@ -452,8 +453,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           ly_nstemmassmax(i,j) = 0.0
           ly_nrootmassmax(i,j) = 0.0
 
-          !> c2n ratios are initially set to a large number to avoid zero ratios
-          !! that might occur when initializing the model the very first time
+          !> **A.1** initial c2n ratios are set to a large number and updated only when pools
+          !> are a reasonable size
 
           !! C:N for gleaf mass
           if (ngleafmas(i,j) > 1.E-3 .and. lfstatus(i,j) /= 4 .and. &
@@ -501,8 +502,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      end do ! loop 90
   end do ! loop 80
 
-  !> Store Nitrogen pools to check the conservation of mass within balnit.f90,
-  !! knowing initial sizes of all pools and final sizes at the end of this subroutine.
+  !> **B.** Store incoming initial pool sizes so that conservation of N can be checked with
+  !! balnit.f90 and at the end of this subroutine using initial and updated
+  !! pool sizes
+
   do j = 1,iccp1
      do i = il1,il2
 
@@ -536,7 +539,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      end do ! loop 110
   end do ! loop 100
 
-  !> Calculate and save grid average of the initial pools
+  !> **C.** Calculate and save grid averaged values of the initial pools
 
   do i = il1,il2
      do j = 1,icc
@@ -563,16 +566,22 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   end do ! loop 120
 
 
-  !> Biological Nitrogen Fixation (BNF) influx into nh4_mass pool
+  !> **D.** Call the biological N fixation subroutine
+
   call bnfix(il1,  il2, spinfast, thliq,  zbotw, tbar, isand, & ! In
              delzw, iday, sort, THFC, THLW, fcancmx, & ! In
              nh4_mass, & ! In/Out
              bnf, bnf_anthrop, bnf_natural, bnfveg) ! Out
 
-  !> N Fertlizer and Deposition:
-  !! Fertilizer influx only to the nh4_mass pool and N deposition influx into both
-  !! nh4_mass and no3_mass pools. For non-tropical regions fertilizer has been
-  !! applied during spring and autumn equinoxes for > 30 degrees N/S
+  !> **E.** Handle N fertilizer application and deposition <br> 
+  !! Fertilizer input is only to the nh4_mass pool and N deposition influx into both
+  !! nh4_mass and no3_mass pools. For tropical regions between 30 N and 30 N fertilizer
+  !! is applied daily such that the annual rate read from the external file is spread
+  !! equally over all days of the year. For non-tropical regions (> 30 N and > 30 S) fertilizer is
+  !! applied during spring and autumn equinoxes. Knowing the dates before hand helps
+  !! because it means we can calculate before hand how much fertilizer is to be applied
+  !! on each day such that the annual rate read from the external file is preserved.
+
   do j = 1,iccp1
      do i = il1,il2
 
@@ -692,30 +701,30 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      end do ! loop 150
   end do ! loop 140
 
-  !> NH3 volatilization from the NH4+ (i.e., ammonium) pool
+  !> **F.** Call the NH3 volatilization subroutine which calculates NH3 loss from the NH4+ (i.e. ammonium) pool
   call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
                   soilPH, thliq, delzw, & ! In
                   nh4_mass, & ! In/Out
                   nvolveg) ! Out
 
-  !> Nitrification
+  !> **G.** Call the nitrification subroutine
   call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
                 THFC, fcancmx, delzw, sort, isand, ipeatland, & ! In
                 nh4_mass, no3_mass, & ! In/Out
                 solctempavg, nitrifveg, no_nitveg, n2o_nitveg) ! Out
 
-  !> Denitrification
+  !> **H.** Call the denitrification subroutine
   call denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, THFC, & ! In
                   THLW, solctempavg, no_nitveg, n2o_nitveg, & ! In
                   no3_mass, & ! In/Out
                   no_denitveg, n2o_denitveg, n2_denitveg, denitveg) ! Out
 
-  !> Leaching
+  !> **I.** Call the leaching subroutine
   call leaching(il1, il2, spinfast, ROFB, & ! In
                 no3_mass, & ! In/Out
                 nleachveg) ! Out
 
-  !> Nitrogen uptake by vegetation
+  !> **J.** Call the plant N uptake subroutine
   call nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, & ! In
                gleafmas, stemmass, rootmass, ngleafmas, nstemmass, & ! In
@@ -726,7 +735,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, & !Out
                nuptakeveg_a_actl_no3, nuptakeveg_nh4, nuptakeveg_no3) ! Out
 
-  !> Nitrogen allocation to different plant's components
+  !> **K.** Call the plant N allocation subroutine to allocate N to different plant components
   call nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, & ! In
                  lfthrs, radj, iday, dayl, dayl_max, ntchlveg, & ! In
                  ntchsveg, ntchrveg, tltrleaf, ndemandveg_l_npp, & ! In
@@ -742,7 +751,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                  nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
                  nre_allocveg_r2l) ! Out
 
-  !> Nitrogen litterfall from L, S, and R pools
+  !> **L.** Call the nitrogen litterfall subroutine to calculate litter N loss from the L, S, and R pools
   call nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, tltrleaf, & ! In
                tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
                gleafmas, bleafmas, stemmass, rootmass, c2nveg_l, & ! In
@@ -751,19 +760,19 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                nrootmass_ns, nrootmass_s, nlitrmass, & ! In/Out
                gl2bl_grass_nflux, nlitrveg_l, nlitrveg_s, nlitrveg_r) !Out
 
-  !> Nitrogen humification from nlitter pool to humus pool
+  !> **M.** Call the N humification subroutine to calculate transfer of N from the litter to humus (soil organic matter) pool
   call nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, c2nveg_litr, & ! In
                 nlitrmass, soilnmas, & ! In/Out
                 nhumtrsveg) ! Out
 
-  !> Nitrogen Mineralization & Immobilization
+  !> **N.** Call the N mineralization & immobilization subroutine
   call nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, & ! In
                    ltrestep, screstep, litrmass, co2conc, & ! In
                    nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out
                    nmineralveg_litr, nmineralveg_humus, & ! Out
                    nimmobilveg_nh4, nimmobilveg_no3) ! Out
 
-  !> Nitrogen vegetation biomass & net terrestrial nitrogen flux
+  !> **O.** Update vegetation N biomass & calculate net terrestrial nitrogen flux
   do j = 1,iccp1
      do i = il1,il2
 
@@ -791,7 +800,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      end do ! loop 170
   end do ! loop 160
 
-  !> Calculate grid-averaged values
+  !> **P.** Calculate grid-averaged pool sizes and fluxes
+
   do i = il1,il2
      barefrac(i) = 1.0
      do j = 1,icc
@@ -891,7 +901,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   end do ! loop 180
 
-  !> Calculate C:N ratios
+  !> **Q.** Calculate updated C:N ratios
 
   do i = il1,il2
      barefrac(i) = 1.0
@@ -992,7 +1002,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
       if (soilnmas_g(i) /= 0.0) c2n_humus(i) = soilcmas_g(i) * 1000. / soilnmas_g(i)
   end do ! loop 200
 
-  !> avoid vegetation C:N ratios crossing their maximum assigned values
+  !> **R.** Vc,max reduction coefficient based on C:N ratios of vegetation components <br>
+  !! If C:N ratios of pools exceed their maximum specified values, calculate how much they went up
+  !! and use this info to calculate how much we need to reduce Vc,max in the next time step using 
+  !! redcoeff_vcmax
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
@@ -1043,10 +1056,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
 
 
-  !> At this stage we have all required N fluxes and updated sizes of all pools.
-  !! Now we call the balnit subroutine to make sure that N in leaves, stem, root,
-  !! litter, soil organic nitrogen, ammonium, and nitrate pools balance within
-  !! a certain tolerance.
+  !> **S.** Check if all N pools and fluxes are in balance and we are conserving N to within some specified tolerance
+  !> The pools are, of course - leaves, stem, root, litter, soil organic matter, ammonium, and nitrate pools 
 
   if (spinfast == 1) then
      call balnit(il1, il2, iday, leapnow, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,   &
