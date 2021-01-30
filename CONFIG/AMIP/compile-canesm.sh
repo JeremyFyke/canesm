@@ -62,6 +62,7 @@ echo compile_cpl=$compile_cpl
 [[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$exec_storage_dir" ]] && { echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$canesm_source" ]] && { echo "canesm_source must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$compiler_template" ]] && { echo "compiler_template must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
@@ -99,9 +100,7 @@ fi
 # generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
 if [[ ! -f "$cppdef_sizes_file" ]]; then
     printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
-    source activate py3_canesm-inf_beta
-    set_sizes $agcm_namelist $cppdef_sizes_file
-    conda deactivate
+    $infrastructure_python set_sizes $agcm_namelist $cppdef_sizes_file
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
     printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
@@ -174,7 +173,9 @@ if (( compile_diags == 1 )) ; then
             make clean
         fi
 
-        make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        make COMPILER_TEMPLATE=compile.${compiler_template} \
+            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
@@ -207,6 +208,7 @@ if (( compile_atmos == 1 )) ; then
         make agcm32bit=$agcm32bit                           \
              CPP_CONFIG_FILE=$cppdef_config_file            \
              CPP_SIZES_FILE=$cppdef_sizes_file              \
+             MKMF_TEMPLATE=mkmf.${compiler_template}        \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
     ) &
 fi
@@ -244,7 +246,8 @@ if (( compile_cpl == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (( clean_compile == 1 )) && make clean
-    make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    make MKMF_TEMPLATE=mkmf.${compiler_template} \
+        > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd $WRK_DIR
 fi
 
