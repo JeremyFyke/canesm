@@ -480,17 +480,18 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
     RSOIL(I) = DSL(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for bare ground [s m^{-1}]
     RSOILC(I) = DSLC(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for ground under canopy [s m^{-1}]
     ! determine CEVAP from RSOIL
-    if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
-      IEVAP(I) = 0
-      CEVAP(I) = 0.0
-      CEVAPC(I) = 0.0
-    else
-      IEVAP(I) = 1
-      CEVAP(I) = RSOIL(I)
-      CEVAPC(I) = RSOILC(I)
-      !CEVAP(I) = 1 / (3.7024788741208604E-002 * RSOIL(I) + 1)
-      !CEVAP(I) = 1 / (CFLUX(I) * RSOIL(I) + 1)
-    end if
+    !if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
+    !  IEVAP(I) = 0
+    !  CEVAP(I) = 0.0
+    !  CEVAPC(I) = 0.0
+    !else
+    !  IEVAP(I) = 1
+    !  CEVAP(I) = RSOIL(I)
+    !  CEVAPC(I) = RSOILC(I)
+    !  !CEVAP(I) = 1 / (3.7024788741208604E-002 * RSOIL(I) + 1)
+    !  !CEVAP(I) = 1 / (CFLUX(I) * RSOIL(I) + 1)
+    !end if
+  ! I've removed the above if-statement, as it's done in loop 200 now (GM, Jan2021)
     !print *, CEVAP(I)
     !print *,TBAR(I,1),',', Dv(I),',',THLIQG(I,1),',',RSOIL(I),',',DSL(I)
   end do ! loop DSL
@@ -516,20 +517,26 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! and \f$\theta_{p}\f$ is its porosity. We follow Merlin et al. in using a
   !! 'P' value (their terminology for exponent term) of 2.
   !!
-  !! remove loop 200, as it is replaced by the dry surface layer (DSL)
-  !! calculation of the resistance to ground evaporation (G.Meyer, Sept2020)
-  !do I = IL1,IL2 ! loop 200
-  !  if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
-  !    IEVAP(I) = 0
-  !    CEVAP(I) = 0.0
-  !  else if (THLIQG(I,1) > THPOR(I,1)) then
-  !    IEVAP(I) = 1
-  !    CEVAP(I) = 1.0
-  !  else
-  !    IEVAP(I) = 1
-  !    CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
-  !  end if
-  !end do ! loop 200
+  ! remove loop 200, as it is replaced by the dry surface layer (DSL)
+  ! calculation of the resistance to ground evaporation (G.Meyer, Sept2020)
+  ! Modified it that I don't remove loop 200, but take the minimum of Rsoil and
+  ! CEVAP (GM, Jan 2021)
+  do I = IL1,IL2 ! loop 200
+    if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
+      IEVAP(I) = 0
+      CEVAP(I) = 0.0
+      CEVAPC(I) = 0.0
+    else if (THLIQG(I,1) > THPOR(I,1)) then
+      IEVAP(I) = 1
+      CEVAP(I) = 1.0
+      CEVAPC(I) = 1.0
+    else
+      IEVAP(I) = 1
+      !CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
+      CEVAP(I) = MIN(RSOIL(I), 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2)
+      CEVAPC(I) = MIN(RSOILC(I), 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2)
+    end if
+  end do ! loop 200
   !
   !     * VOLUMETRIC HEAT CAPACITIES OF SOIL LAYERS.
   !
