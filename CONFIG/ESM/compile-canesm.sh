@@ -20,8 +20,6 @@ Usage='Usage:
 # Set Default variables
 #======================
 canesm_cfg_file=canesm.cfg
-cppdef_config_file=$(pwd)/cppdef_config.h
-cppdef_sizes_file=$(pwd)/cppdef_sizes.h
 
 #==============
 # Parse CL Args
@@ -63,32 +61,36 @@ echo compile_nemo=$compile_nemo
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
-[[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
-[[ -z "$exec_storage_dir" ]] && { echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$compiler_template" ]] && { echo "compiler_template must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
+[[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$COMPILER_TEMPLATE" ]]   && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
 
 # define target names
-agcm_target=${exec_storage_dir}/mc_${runid}_ab
-cpl_target=${exec_storage_dir}/mc_${runid}_cpl.exe
-nemo_target=${exec_storage_dir}/${nemo_exec}
-diag_bin_dir=${exec_storage_dir}/bin_diag
+agcm_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_ab
+cpl_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_cpl.exe
+nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
+diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
-agcm_namelist=modl.dat_${runid}
+agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
+
+# define cpp key files
+cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
+cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 
 #==========================================================
 # Run code checking and update logs for ECCC platforms
 #==========================================================
-if (( code_checks == 1 )) ; then 
+if (( CODE_CHECKS == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $runid compile canesm.cfg compile_${runid}
+    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
 
@@ -177,7 +179,7 @@ if (( compile_diags == 1 )) ; then
             make clean
         fi
 
-        make COMPILER_TEMPLATE=compile.${compiler_template} \
+        make COMPILER_TEMPLATE=compile.${COMPILER_TEMPLATE} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
 
         echo "Compiling CanDIAG - DONE!"
@@ -209,7 +211,7 @@ if (( compile_atmos == 1 )) ; then
         make agcm32bit=$agcm32bit                           \
              CPP_CONFIG_FILE=$cppdef_config_file            \
              CPP_SIZES_FILE=$cppdef_sizes_file              \
-             MKMF_TEMPLATE=mkmf.${compiler_template}        \
+             MKMF_TEMPLATE=mkmf.${COMPILER_TEMPLATE}        \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
     ) &
 fi
@@ -247,7 +249,7 @@ if (( compile_cpl == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (( clean_compile == 1 )) && make clean
-    make MKMF_TEMPLATE=mkmf.${compiler_template} \
+    make MKMF_TEMPLATE=mkmf.${COMPILER_TEMPLATE} \
         > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
     cd $WRK_DIR
 fi
@@ -260,15 +262,15 @@ if (( compile_nemo == 1 )) ; then
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
-    nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${compiler_template} )
+    nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${COMPILER_TEMPLATE} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
 
     # compile and save nemo executable
     # Note: we may prefer to save the executable in the same way as the other executables
-    echo 'build-nemo -p $exec_storage_dir -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -p $exec_storage_dir -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
@@ -296,8 +298,8 @@ fi
 # Bundle Execs into directory on $RUNPATH and save for archiving purposes
 #========================================================================
 # NOTE: this is only done on ECCC platforms to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $exec_storage_dir - NOT the saved directory on runpath
-if (( exec_bundle == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compile_nemo == 1  )); then
+#   - during the run, executables are always retrieved from $EXEC_STORAGE_DIR - NOT the saved directory on runpath
+if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compile_nemo == 1  )); then
 
     # check that the target exists, else skip bundling
     #-------------------------------------------------
@@ -325,11 +327,11 @@ if (( exec_bundle == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compil
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
+    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
 
     # create exe directory and save
     #------------------------------
-    cd $exec_storage_dir
+    cd $EXEC_STORAGE_DIR
     mkdir $stored_exe_dir
     cp $nemo_target $stored_exe_dir
     cp $agcm_target $stored_exe_dir
