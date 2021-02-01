@@ -65,7 +65,7 @@ echo compile_nemo=$compile_nemo
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$exec_storage_dir" ]] && { echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$canesm_source" ]] && { echo "canesm_source must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$compiler_template" ]] && { echo "compiler_template must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
@@ -137,7 +137,7 @@ if (( compile_diags == 1 )) ; then
     fi
 
     if (( candiag_ref_exists == 1 )); then
-        user_candiag_src=${canesm_source}/CanDIAG
+        user_candiag_src=${CANESM_SRC_ROOT}/CanDIAG
         user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
         ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
         candiag_updates=0
@@ -162,7 +162,7 @@ if (( compile_diags == 1 )) ; then
     fi
 
     # if there are differences, recompile, else use precompiled version
-    CanDIAG_build_dir=${canesm_source}/CanDIAG/build
+    CanDIAG_build_dir=${CANESM_SRC_ROOT}/CanDIAG/build
     cd $CanDIAG_build_dir
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
@@ -196,7 +196,7 @@ fi
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
-    AGCM_build_dir=${canesm_source}/CanAM/build
+    AGCM_build_dir=${CANESM_SRC_ROOT}/CanAM/build
 
     if (( clean_compile == 1 )); then
         ( cd $AGCM_build_dir; make clean )
@@ -219,7 +219,7 @@ fi
 #----------------
 if (( compile_cpl == 1 )) ; then
     echo "Compiling CanCPL..."
-    CPL_build_dir=${canesm_source}/CanCPL/build
+    CPL_build_dir=${CANESM_SRC_ROOT}/CanCPL/build
     CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
     CPL_cppdef_sizes_link=${CPL_build_dir}/$(basename $cppdef_sizes_file)
 
@@ -259,7 +259,7 @@ if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
-    NEMO_repo_path=${canesm_source}/CanNEMO
+    NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
     nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${compiler_template} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
