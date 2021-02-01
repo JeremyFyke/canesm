@@ -105,7 +105,7 @@ fi
 # generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
 if [[ ! -f "$cppdef_sizes_file" ]]; then
     printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
-    $infrastructure_python set_sizes $agcm_namelist $cppdef_sizes_file
+    set_sizes $agcm_namelist $cppdef_sizes_file
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
     printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
