@@ -38,7 +38,7 @@ done
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$exec_storage_dir" ]] && { echo "exec_storage_dir must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$canesm_source" ]] && { echo "canesm_source must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$compiler_template" ]] && { echo "compiler_template must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
@@ -61,7 +61,7 @@ echo "Compiling CanNEMO..."
 
 # build array of arguments for build-nemo 
 #   -> array needed to handle space delimited list that may come from add_key/del_key
-NEMO_repo_path=${canesm_source}/CanNEMO
+NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
 nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${compiler_template} )
 [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
 [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
