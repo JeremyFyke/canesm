@@ -18,7 +18,8 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                DCFLXM, CFLUXM, WZERO, TRTOP, A, B, &
                                LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                                ipeatland, co2conc, pressg, coszs, Cmossmas, &
-                               dmoss, anmoss, rmlmoss, iday, daylength, pdd)
+                               dmoss, anmoss, rmlmoss, iday, daylength, pdd, &
+                               DSL, TAU, RSOIL) !added variable DSL (GM, Oct2020)
   !
   !     * OCT 29/20 - G. MEYER. Include effects of dry surface layer (DSL)
   !                             parameterization on  latent heat flux.
@@ -224,6 +225,9 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   real, intent(in) :: dmoss(ilg)
   real, intent(in) :: daylength(ilg)
   real, intent(inout) :: pdd(ilg)
+  real, intent(inout) :: DSL (ILG)  !< Thickness of dry surface layer (GM, Oct2020)
+  real, intent(in) :: TAU (ILG)  !< Tortuosity of dry surface layer (GM, Dec2020)
+  real, intent(in) :: RSOIL (ILG)
   !
   !     * INTERNAL WORK ARRAYS.
   !
@@ -467,7 +471,8 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
 
         if (ipeatland(i) == 0) then ! uplands
           ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
-          EVBETA(I) = 1 / (CFLUX(I) * CEVAP(I) + 1)
+          !EVBETA(I) = 1 / (CFLUX(I) * CEVAP(I) + 1)
+          EVBETA(I) = MIN(1 / (CFLUX(I) * RSOIL(I) + 1), CEVAP(I))
           !EVBETA(I) = CEVAP(I)
         else
           ! Evaporation coefficient, evbeta, is controled by moss in peatlands

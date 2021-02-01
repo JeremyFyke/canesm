@@ -520,7 +520,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           DCFLXM(ILG), CFLUXM(ILG), WZERO (ILG), XEVAPM(ILG), &
           WC    (ILG), DRAGIN(ILG), CFSENS(ILG), CFEVAP(ILG), &
           QSGADD(ILG), CFLX  (ILG), TAU(ILG), &
-          FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG)
+          FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG), &
+          RSOIL(ILG), RSOILC(ILG)
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
               KF    (ILG), KF1   (ILG), KF2   (ILG), &
@@ -811,7 +812,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                          FVAPX, RIB, RIBX, &
-                         CFLUX, PSISAT, BI, CEVAPC)   !added variables for DSL(GM, 2020)
+                         CFLUX, PSISAT, BI, DSL, DSLC, CEVAPC, TAU, &  !added variables for DSL(GM, 2020)
+                         RSOIL, RSOILC)   !added variables for DSL(GM, 2020)
   !
   !     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
   !     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND
@@ -908,7 +910,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, CEVAPC)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
+                          DSLC, CEVAPC, TAU, RSOILC)	!added variable DSL (GM, Nov2020)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1083,7 +1086,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
-                            angsmoss, rmlgsmoss, iday, DAYL, pdd)
+                            angsmoss, rmlgsmoss, iday, DAYL, pdd, DSL, TAU, RSOIL)
     !
     call snowTempUpdate(GSNOWG, TSNOGS, WSNOGS, RHOSGS, QMELTG, & ! Formerly TSPOST
                         GZROGS, TSNBOT, HTCS, HMFN, &
@@ -1260,7 +1263,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
+                          DSLC, CEVAPC, TAU, RSOILC)	!added variable DSL (GM, Nov2020)
 
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
@@ -1422,7 +1426,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
-                            angmoss, rmlgmoss, iday, DAYL, pdd)
+                            angmoss, rmlgmoss, iday, DAYL, pdd, DSL, TAU, RSOIL)
     !
     call soilHeatFluxCleanup(TBARG, G12G, G23G, TPONDG, GZEROG, QFREZG, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPG, TCBOTG, HCPG, ZPOND, TSURX, &

@@ -28,7 +28,8 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                              ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                              FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                              FVAPX, RIB, RIBX, &
-                             CFLUX, PSISAT, BI, CEVAPC)  ! added variable DSL (GM, 2020)
+                             CFLUX, PSISAT, BI, DSL, DSLC, CEVAPC, TAU, &
+                             RSOIL, RSOILC)  ! added variable DSL (GM, 2020)
   !
   !     * Sep 08/20 - G. Meyer.   Use a dry surface layer parameterization
   !                               (Swenson and Lawrence, 2014) instead of CEVAP
@@ -306,7 +307,12 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   real, intent(in) :: CFLUX (ILG) !< Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
   real, intent(in) :: PSISAT(ILG,IG)   !< Soil moisture suction at saturation [m]
   real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
+  real, intent(out) :: DSL  (ILG)  !< Thickness of dry surface layer [m]
+  real, intent(out) :: DSLC  (ILG)  !< Thickness of dry surface layer under canopy [m]
   real, intent(out) :: CEVAPC (ILG)    !< Soil evaporation efficiency coefficient under canopy \f$[ ] (\beta)\f$
+  real, intent(out) :: TAU  (ILG)  !< Tortuosity of dry surface layer
+  real, intent(out) :: RSOIL  (ILG)  !< Resistance to ground evaporation due to the dry surface layer \f$[s m^{-1} ]\f$
+  real, intent(out) :: RSOILC  (ILG)  !< Resistance to ground evaporation under canopy due to the dry surface layer \f$[s m^{-1} ]\f$
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -314,8 +320,9 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCSOLU, TCSOLF, TCSOIL, TSUM1, TSUM2, ZSUM
   integer :: IWTABL(ILG)
   ! added variables for dry surface layer (DSL) parameterization (G.Meyer, Sept2020)
-  real :: THDSL0(ILG), K, PSIAIR, Dv(ILG),THAIR(ILG), PHIAIR(ILG), TAU(ILG), &
-          DELTAZ, RSOIL(ILG), RSOILC(ILG), DSL(ILG), DSLC(ILG)
+  real :: THDSL0(ILG), K, PSIAIR, Dv(ILG),THAIR(ILG), PHIAIR(ILG), &
+          DELTAZ
+  !        DSL(ILG), DELTAZ, RSOIL(ILG), RSOILC(ILG), TAU(ILG)
   K = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
   DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
   PSIAIR = 1E4   !<air dry matric potential [m]
@@ -532,9 +539,10 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
       CEVAPC(I) = 1.0
     else
       IEVAP(I) = 1
-      !CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
-      CEVAP(I) = MIN(RSOIL(I), 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2)
-      CEVAPC(I) = MIN(RSOILC(I), 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2)
+      CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
+      CEVAPC(I) = 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2
+      !CEVAP(I) = MIN(RSOIL(I), 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2)
+      !CEVAPC(I) = MIN(RSOILC(I), 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2)
     end if
   end do ! loop 200
   !

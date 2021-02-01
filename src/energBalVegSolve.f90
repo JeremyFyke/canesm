@@ -29,7 +29,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              NOL2PFTS, CFLUXV, ANVEG, RMLVEG, &
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
-                             NGLEAFMAS, Ncycle_on, VCMAX0, CEVAPC) !added variable DSL (GM, Dec2020)
+                             NGLEAFMAS, Ncycle_on, VCMAX0, &
+			     DSLC, CEVAPC, TAU, RSOILC) !added variable DSL (GM, Dec2020)
   !
   !     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -282,7 +283,10 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: Cmossmas(ilg)    !<
   real, intent(in) :: dmoss(ilg)       !<
   real, intent(inout) :: pdd(ilg)         !<
-  real, intent(in) :: CEVAPC (ILG) !< Soil evaporation efficiency coefficient under canopy [ ] (GM, Dec2020)
+  real, intent(inout) :: DSLC (ILG)  !< Thickness of dry surface layer (GM, Nov2020)
+  real, intent(in) :: CEVAPC (ILG) !< Soil evaporation efficiency coefficient under canopy [ ] (GM, Nov2020)
+  real, intent(in) :: TAU (ILG)  !< Tortuosity of dry surface layer (GM, Dec2020)
+  real, intent(in) :: RSOILC (ILG)
   !
   !     * ARRAYS FOR CTEM.
   !
@@ -697,7 +701,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
         !    evaporation coefficient is moss-controlled for peatland--
         if (ipeatland(i) == 0) then
           ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
-          EVBETA(I) = 1 / (CFLUX(I) * CEVAPC(I) + 1)
+          EVBETA(I) = MIN(1 / (CFLUX(I) * RSOILC(I) + 1), CEVAPC(I))
+          !EVBETA(I) = 1 / (CFLUX(I) * CEVAPC(I) + 1)
           !EVBETA(I) = CEVAP(I)
         else
           ievap(i) = ievapmoss(i)
