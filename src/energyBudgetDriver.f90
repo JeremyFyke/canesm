@@ -44,7 +44,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
-			       PSISAT, BI)  ! added variables for DSL (GM, 2020)
+			                         PSISAT, BI)  ! added variables for DSL (GM, 2020)
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep
@@ -521,7 +521,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           WC    (ILG), DRAGIN(ILG), CFSENS(ILG), CFEVAP(ILG), &
           QSGADD(ILG), CFLX  (ILG), TAU(ILG), &
           FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG), &
-          RSOIL(ILG), RSOILC(ILG)
+          RSOIL(ILG), RSOILC(ILG), DSL(ILG), DSLC(ILG)
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
               KF    (ILG), KF1   (ILG), KF2   (ILG), &
