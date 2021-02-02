@@ -96,7 +96,7 @@ make_merged_diag_script
 mkdir ${WRK_DIR}/config
 
 # get environment files for this platform
-cp ${CCRNSRC}/CanESM/CONFIG/COMMON/platform_cfg/${platform}/*_env ${WRK_DIR}/config
+cp ${CCRNSRC}/CanESM/CONFIG/COMMON/platform_cfg/${PLATFORM}/*_env ${WRK_DIR}/config
 
 # To do:
 #   - namelists should be added into this config directory, as well as cppfiles
