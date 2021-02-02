@@ -70,7 +70,8 @@ echo compile_nemo=$compile_nemo
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
 
-# define target names
+# define target names and create storage dir if needed
+mkdir -p ${EXEC_STORAGE_DIR}
 agcm_target=${EXEC_STORAGE_DIR}/mc_${runid}_ab
 cpl_target=${EXEC_STORAGE_DIR}/mc_${runid}_cpl.exe
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}

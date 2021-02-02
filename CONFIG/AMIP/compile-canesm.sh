@@ -66,7 +66,8 @@ echo compile_cpl=$compile_cpl
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
 
-# define target names
+# define target names and create storage dir if needed
+mkdir -p ${EXEC_STORAGE_DIR}
 agcm_target=${EXEC_STORAGE_DIR}/mc_${runid}_ab
 cpl_target=${EXEC_STORAGE_DIR}/mc_${runid}_cpl.exe
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag

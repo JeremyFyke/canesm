@@ -42,7 +42,8 @@ done
 [[ -z "$COMPILER_TEMPLATE" ]] && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
-# define target names
+# define target name and create storage dir if needed
+mkdir -p ${EXEC_STORAGE_DIR}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 
 #==========================================================
