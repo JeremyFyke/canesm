@@ -40,7 +40,7 @@ done
 [[ -z "$EXEC_STORAGE_DIR" ]] && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$COMPILER_TEMPLATE" ]] && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$RUNID" ]] && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # define target names
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
@@ -50,7 +50,7 @@ nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
+    strict_check $flgs $runid compile canesm.cfg compile_${runid}
     [[ $? -ne 0 ]] && exit 1
 fi
 
@@ -104,7 +104,7 @@ if (( EXEC_BUNDLE == 1 )); then
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
+    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
 
     # create exe directory and save
     #------------------------------

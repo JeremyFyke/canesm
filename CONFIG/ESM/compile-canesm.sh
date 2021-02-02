@@ -65,21 +65,21 @@ echo compile_nemo=$compile_nemo
 [[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$COMPILER_TEMPLATE" ]]   && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
 source ${WRK_DIR}/config/comp_env
 
 # define target names
-agcm_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_ab
-cpl_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_cpl.exe
+agcm_target=${EXEC_STORAGE_DIR}/mc_${runid}_ab
+cpl_target=${EXEC_STORAGE_DIR}/mc_${runid}_cpl.exe
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
-agcm_namelist=${WRK_DIR}/modl.dat_${RUNID}
+agcm_namelist=${WRK_DIR}/modl.dat_${runid}
 
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
@@ -90,7 +90,7 @@ cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
+    strict_check $flgs $runid compile canesm.cfg compile_${runid}
     [[ $? -ne 0 ]] && exit 1
 fi
 
@@ -327,7 +327,7 @@ if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compil
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
+    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
 
     # create exe directory and save
     #------------------------------
