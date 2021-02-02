@@ -107,7 +107,7 @@ cp ${CCRNSRC}/CanESM/CONFIG/COMMON/platform_cfg/${platform}/*_env ${WRK_DIR}/con
 pushd $make_job_temp_dir
 
 #-- AGCM namelist
-target_agcm_nl=${WRK_DIR}/config/modl.dat_${runid}
+target_agcm_nl=${WRK_DIR}/modl.dat_${runid}
 target_agcm_nl_basename=$(basename ${target_agcm_nl})
 
 # determine the number of radiative forcing calls
