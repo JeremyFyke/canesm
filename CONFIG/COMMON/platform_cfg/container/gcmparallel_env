@@ -1,1 +1,9 @@
-# add run-time considerations for run-time environment
+# run-time considerations for the containerized ESM
+# -- "big endian format conversion"
+export F_UFMTENDIAN='big'
+# -- likely for stack size per thread
+export OMP_STACKSIZE=1G
+# -- Increase stack size limit
+ulimit -s unlimited
+#
+export OMP_NUM_THREADS=2
