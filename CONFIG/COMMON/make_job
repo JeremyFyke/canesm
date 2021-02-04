@@ -106,7 +106,7 @@ cp ${CCRNSRC}/CanESM/CONFIG/COMMON/platform_cfg/${PLATFORM}/*_env ${WRK_DIR}/con
 #   - do we need to store the 'runid' in the name?
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     cp ${CCRNSRC}/CanESM/CONFIG/${config}/modl.dat ${WRK_DIR}/config/modl.dat_${runid}
-    cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./${WRK_DIR}/config/nl_coupler_par_${runid}
+    cp ${CCRNSRC}/CanESM/CanCPL/lib/nl_coupler_par ${WRK_DIR}/config/nl_coupler_par_${runid}
 fi
 
 #---------------------------------------------
