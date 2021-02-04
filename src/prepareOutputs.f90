@@ -1357,6 +1357,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_mo',timeStamp,'ftable', [FTABLE_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_max_mo',timeStamp,'ftablemax', [FTABLE_MAX_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_mo',timeStamp,'ftablemin', [FTABLE_MIN_MO(I)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'wue_mo' ,timeStamp,'wue', [tovere])
         ! tovere
 
         call resetClassMon(nltest)
@@ -1567,7 +1568,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_yr' ,timeStamp,'ftablemin', [ftable_min_yr(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thlqacc_yr',timeStamp,'mrsll', [THLQACC_YR(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_yr',timeStamp,'mrsfl', [THICACC_YR(I,:)])
-
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'wue_yr' ,timeStamp,'wue', [tovere])
       !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS
       call resetClassYr(nltest)
 
