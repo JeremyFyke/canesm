@@ -75,7 +75,7 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
-agcm_namelist=${WRK_DIR}/modl.dat_${runid}
+agcm_namelist=${WRK_DIR}/config/modl.dat_${runid}
 
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
