@@ -14,7 +14,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
                        re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
                        lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltresveg, & ! In
-                       scresveg, dayl, dayl_max, & ! In
+                       scresveg, dayl, dayl_max, psisat, bi, & ! In
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
                        nbleafmas_g, nstemmass, nstemmass_g, nstemmass_ns, nstemmass_s, & ! In/Out
                        nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s, nlitrmass, & ! In/Out
@@ -68,6 +68,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg) :: radj               !< latitude in radians
   real,intent(in), dimension(ilg) :: daylngth           !< day length as a function of latitude
   real,intent(in), dimension(ilg) :: dayl_max           !< maximum daylength for at each location
+  real,intent(in), dimension(ilg,ignd) :: psisat        !< Saturated soil matric potential (m)
+  real,intent(in), dimension(ilg,ignd) :: bi            !< Brooks and Corey/Clapp and Hornberger b term
   real,intent(in), dimension(ilg) :: dayl               !< daylength at each location
   real,intent(in), dimension(ilg,ignd) :: tbar          !< soil temperature, k
   real,intent(in), dimension(ilg,ignd) :: thliq         !< liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
@@ -710,6 +712,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   !> **G.** Call the nitrification subroutine
   call nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
                 THFC, fcancmx, delzw, sort, isand, ipeatland, & ! In
+                psisat, bi,   & ! In
                 nh4_mass, no3_mass, & ! In/Out
                 solctempavg, nitrifveg, no_nitveg, n2o_nitveg) ! Out
 

@@ -6,6 +6,7 @@
 
 subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
                     THFC, fcancmx, delzw, sort, isand, ipeatland, & ! In
+                    psisat, bi,   & ! In
                     nh4_mass, no3_mass, & ! In/Out
                     solctempavg, nitrifveg, no_nitveg, n2o_nitveg) ! Out
 
@@ -31,6 +32,8 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,intent(in),dimension(ilg,icc)  :: fcancmx   !< max. fractional coverage of ctem's 9 pfts, but this can be
   real,intent(in),dimension(ilg,ignd) :: zbotw     !< bottom of soil layers
   real,intent(in),dimension(ilg,ignd) :: delzw     !< thicknesses of the soil layers
+  real,intent(in),dimension(ilg,ignd) :: psisat         !< saturation matric potential
+  real,intent(in),dimension(ilg,ignd) :: bi              !< parameter b of clapp and hornberger
 
   real,intent(inout),dimension(ilg,iccp1) :: nh4_mass  !< ammonium (NH4+) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass  !< nitrate (NO3-) pool for individual 9 pfts + bare (\f$g N/m^2\f$)
@@ -49,8 +52,6 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,dimension(ilg,iccp1) :: fnit_t        !< function of soil temperature: fnit(T)=Q10**((T-20)/10)
   real,dimension(ilg) :: fnit_sw             !< function of soil water content averaged over the soil layers above nitdenitdpth
   real,dimension(ilg,ignd) :: psi            !< matric potential
-  real,dimension(ilg,ignd) :: psisat         !< saturation matric potential
-  real,dimension(ilg,ignd) :: b              !< parameter b of clapp and hornberger
   real,dimension(ilg,iccp1) :: no3_mass_in   !< incoming nitrate (NO3-) pool before being updated (\f$g N/m^2\f$)
   real,dimension(ilg,iccp1) :: nh4_mass_in   !< incoming ammonium (NH4+) pool before being updated (\f$g N/m^2\f$)
   real,dimension(ilg,iccp1,ignd) :: fracarb  !< fraction of carbon in each soil layer for individual pfts + bare ground
@@ -163,11 +164,11 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
              else if ( thice(i,k) > thpor(i,k) ) then
                 psi(i,k) = 0.001   !set to saturation
              else
-                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-b(i,k))
+                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-bi(i,k))
              end if
            else
            ! the 0.005 below prevents division by 0.
-                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-b(i,k))
+                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-bi(i,k))
            end if
 
            if (psi(i,k) >= 10000.0) then

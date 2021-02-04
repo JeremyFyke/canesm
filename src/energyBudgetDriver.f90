@@ -532,7 +532,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !    Nitrogen cycle related variables
   real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
   real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
-  real, intent(inout) :: VCMAX0_GA(ILG,ICTEM)  !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(inout) :: VCMAX0_GA(ILG,ICTEM)   !< Grid averaged max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
   logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   !
@@ -729,6 +729,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   do J = 1, ICTEM ! loop 51
     do I = IL1,IL2 
       VCMAX0_GA(I,J) = 0.0
+      VCMAX0_CS(I,J) = 0.0
+      VCMAX0_CG(I,J) = 0.0
     enddo 
   enddo ! loop 51
   !
