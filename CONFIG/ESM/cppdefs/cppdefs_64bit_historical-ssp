@@ -104,11 +104,11 @@
 !   ---- NOTE! For this option, or for "free_co2", one must "deke" the
 !   ----       the conservation constants for CO2 if starting from a
 !   ----       "specified_co2" restart!!!!!!!!!!!!!!!
-#define specified_anncycle_co2_lowlev
+#undef specified_anncycle_co2_lowlev
 
 !   ---- Flag for using inverse calculation of emissions from concentrations
 !   ---- NOTE: Only active when "carbon" switch is!!!
-#undef specified_co2
+#define specified_co2
 
 !   ---- Flag for using decoupled radiation (ie GHG constant) in full
 !   ---- carbon cycle model
@@ -213,12 +213,11 @@
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
 
-
 !   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
 
 !   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
-#define use_canam_32bit
+#undef use_canam_32bit
 
 !   ---- Set the use of relaxation/nudging
 #undef relax
@@ -229,7 +228,3 @@
 
 !   ---- include mpi cpp key for the coupler
 #define use_mpi
-
-! ---- set dyncore
-#define use_spectral
-#undef use_gem

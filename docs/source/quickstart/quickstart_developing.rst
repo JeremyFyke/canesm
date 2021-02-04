@@ -75,6 +75,33 @@ Making Changes
             git sbranch BRANCH-NAME     # create the branch without checking it out
             git scheckout BRANCH-NAME  # check it out
 
+    .. warning::
+
+        It is important that developers are aware of the branches/commits that 
+        are checked-out in the submodules before proceding with development, 
+        **particularly just after cloning the code** (whether through ``git clone`` 
+        or any of the ``setup-*`` scripts). Right after the clone, the 
+        **submodules are NOT checked out to a specific branch** and are instead
+        in a "Detached Head State", which means that instead of a branch the 
+        sub-repo is checked out to the *specific commit* that are registered to 
+        the super-repo branch. To alleviate this, developers **must** checkout
+        the desired branch (across all repos) before proceding with development. 
+        
+        To make it easier to check branches across all repos, developers can use
+
+        .. code-block:: shell
+
+            git sbranch 
+
+        which affords output like:
+        
+        .. code-block:: text 
+
+           * (HEAD detached at 6b95543)
+
+        if any repo is in a detached head state.
+ 
+
 4. **Add and commit the changes**
 
     - **using s-scripts:**

@@ -108,12 +108,17 @@
 
 !   ---- Flag for using inverse calculation of emissions from concentrations
 !   ---- NOTE: Only active when "carbon" switch is!!!
-#undef specified_co2
+#define specified_co2
 
 !   ---- Flag for using decoupled radiation (ie GHG constant) in full
 !   ---- carbon cycle model
 !   ---- NOTE: Only active when "carbon" switch is!!!
-#undef decoupled_rad_co2
+#define decoupled_rad_co2
+
+!   ---- Flag for using decoupled biogeochemistry (ie PI CO2) in full
+!   ---- carbon cycle model. I.E in radiatively coupled simulation
+!   ---- NOTE: Only active when "carbon" switch is!!!
+#undef decoupled_bgc_co2
 #endif
 
 !   ---- Flag to set instantaneous doubling of CO2
@@ -212,7 +217,6 @@
 !   ----    ctem_read_spec_type = 2  means read daily data ...one month per file
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
-
 
 !   --- If use_NEMO is defined then the ocean model is NEMO
 #define use_NEMO
