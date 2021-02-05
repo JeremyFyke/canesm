@@ -1722,12 +1722,6 @@ contains
     real, intent(in), dimension(:) :: grclarea ! use pointer FLAG
     integer, intent(in), dimension(:,:) :: ipeatlandrow ! use pointer FLAG
 
-    ! pointers - EC: FLAG: These are declared AND used, but no targets are specified.
-    !                      This is a bug. Once targets are determined, then should
-    !                      convert and use associate construct.
-    real, pointer, dimension(:,:)   :: ndemand_wprow
-    real, pointer, dimension(:,:)   :: ndemand_wp_npprow
-
     ! local vars
     real, allocatable, dimension(:) :: gpp_g      !<
     real, allocatable, dimension(:) :: npp_g      !<
@@ -2297,6 +2291,7 @@ contains
     nstemmass_s_g(:) = 0.0 ; nrootmass_g(:) = 0.0 ; nrootmass_ns_g(:) = 0.0
     nrootmass_s_g(:) = 0.0 ; nlitrmass_g(:) = 0.0 ; soilnmas_g(:) = 0.0
     ndemand_wp_g(:) = 0.0 ; ndemand_wp_npp_g(:) = 0.0 ;nuptake_p_nh4_g(:) = 0.0
+    ndemand_wp_t(:,:) = 0.0 ; ndemand_wp_npp_t(:,:) = 0.0 
     nuptake_p_no3_g(:) = 0.0 ; nuptake_a_actl_nh4_g(:) = 0.0
     nuptake_a_actl_no3_g(:) = 0.0
     nalloc_l_g(:) = 0.0 ; nalloc_s_g(:) = 0.0 ; nalloc_r_g(:) = 0.0
@@ -2377,7 +2372,9 @@ contains
              nlitrmass_t(i,m) = nlitrmass_t(i,m) + nlitrmassrow(i,m,j) * fcancmxrow(i,m,j)
              soilnmas_t(i,m) = soilnmas_t(i,m) + soilnmasrow(i,m,j) * fcancmxrow(i,m,j)
              nvgbiomas_t(i,m) = nvgbiomas_t(i,m) + nvgbiomas_vegrow(i,m,j) * fcancmxrow(i,m,j)
-             ndemand_wp_t(i,m) = ndemand_wp_t(i,m) + ndemand_wprow(i,m) * fcancmxrow(i,m,j)
+             ndemand_wp_t(i,m) = ndemand_wp_t(i,m) + ndemandveg_wprow(i,m,j) * fcancmxrow(i,m,j)
+             ndemand_wp_npp_t(i,m) = ndemand_wp_npp_t(i,m) + ndemandveg_wp_npprow(i,m,j) * fcancmxrow(i,m,j)
+
              if ((ngleafmas_t(i,m) + nbleafmas_t(i,m)) /= 0.0) c2n_l_t(i,m) = &
                  (gleafmas_t(i,m) + bleafmas_t(i,m)) * 1000. / (ngleafmas_t(i,m) + nbleafmas_t(i,m))
              if (nstemmass_t(i,m) /= 0.0) c2n_s_t(i,m) = stemmass_t(i,m) * 1000. / nstemmass_t(i,m)
@@ -2390,6 +2387,9 @@ contains
           end if !for Ncycle_on
 
         end do ! icc
+
+        ! Following variables come out of CTEM with their per PFT values already multiplied by
+        ! fcancmx so they are already tile averaged.
 
         if (Ncycle_on) then
            bnf_t(i,m) = bnfrow(i,m)
@@ -2405,7 +2405,6 @@ contains
            n2_denit_t(i,m) = n2_denitrow(i,m)
            nvol_t(i,m) = nvolrow(i,m)
            nleach_t(i,m) = nleachrow(i,m)
-           ndemand_wp_npp_t(i,m) = ndemand_wp_npprow(i,m)
            nuptake_p_nh4_t(i,m) = nuptake_p_nh4row(i,m)
            nuptake_p_no3_t(i,m) = nuptake_p_no3row(i,m)
            nuptake_a_actl_nh4_t(i,m) = nuptake_a_actl_nh4row(i,m)
@@ -2584,6 +2583,7 @@ contains
            ndep_nh4_g(i) = ndep_nh4_g(i) + ndep_nh4_t(i,m) * FAREROT(i,m)
            ndep_no3_g(i) = ndep_no3_g(i) + ndep_no3_t(i,m) * FAREROT(i,m)
            ndemand_wp_g(i) = ndemand_wp_g(i) + ndemand_wp_t(i,m) * FAREROT(i,m)
+           ndemand_wp_npp_g(i) = ndemand_wp_npp_g(i) + ndemand_wp_npp_t(i,m) * FAREROT(i,m)
            nuptake_p_nh4_g(i) = nuptake_p_nh4_g(i) + nuptake_p_nh4_t(i,m) * FAREROT(i,m)
            nuptake_p_no3_g(i) = nuptake_p_no3_g(i) + nuptake_p_no3_t(i,m) * FAREROT(i,m)
            nuptake_a_actl_nh4_g(i) = nuptake_a_actl_nh4_g(i) + nuptake_a_actl_nh4_t(i,m) * FAREROT(i,m)
@@ -2665,6 +2665,7 @@ contains
        call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_NS_d_g',timeStamp,'nRoot_ns',[nrootmass_ns_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_d_g',timeStamp,'nRoot_s',[nrootmass_s_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_d_g' ,timeStamp,'ndemand', [ndemand_wp_g(i)])
+       call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_d_g' ,timeStamp,'ndemand_npp', [ndemand_wp_npp_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d_g' ,timeStamp,'c2n_l', [c2n_l_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d_g' ,timeStamp,'c2n_s', [c2n_s_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d_g' ,timeStamp,'c2n_r', [c2n_r_g(i)])
@@ -2795,6 +2796,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_d_t',timeStamp,'nRoot_s',[nrootmass_s_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_d_t',timeStamp,'nVeg',[nvgbiomas_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_d_t',timeStamp,'ndemand',[ndemand_wp_t(i,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_d_t',timeStamp,'ndemand_npp',[ndemand_wp_npp_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_d_t' ,timeStamp,'c2n_l', [c2n_l_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_s_d_t' ,timeStamp,'c2n_s', [c2n_s_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_r_d_t' ,timeStamp,'c2n_r', [c2n_r_t(i,:)])
