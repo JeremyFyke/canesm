@@ -188,9 +188,6 @@ if (( compile_diags == 1 )) ; then
         ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
     fi
     cd $WRK_DIR
-
-    # create merged diagnostic script
-    make_merged_diag_script
 fi
 
 #---------------
