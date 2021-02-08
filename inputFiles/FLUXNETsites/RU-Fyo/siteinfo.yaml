@@ -1,0 +1,24 @@
+name: "RU-Fyo"
+full_name: "Fyodorovskoye"
+biome: "WET"
+lon: 32.9220833
+lat: 56.4615278
+soilcolour: 15
+start: 2009
+end: 2010
+ZRFH: 5.6
+ZRFM: 5.6   
+notes: "
+
+http://www.europe-fluxdata.eu/home/site-details?id=RU-Fyo
+
+IGBP: ENF
+Mean Annual Temperature: 3.9
+Mean Annual Precipitation: 711.00
+Slope: Flat
+Exposure: FLAT
+Prevailing Wind Direction: NW
+Mean Water Table Depth: 0.2000
+Days with snow co
+"
+# Comments are started with the pound sign, as per usual.

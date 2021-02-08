@@ -1,0 +1,24 @@
+name: "SE-Faj"
+full_name: "Fäjemyr"
+biome: "WET"
+lon: 13.55351389
+lat: 56.26546944
+soilcolour: 16
+start: 2006
+end: 2009
+ZRFH: 1.8
+ZRFM: 4.0   
+notes: "
+
+http://www.europe-fluxdata.eu/home/site-details?id=SE-Faj
+
+Mean Annual Temperature: 6.2
+Mean Annual Precipitation: 700.00
+Climate: dfc 
+Land cover: Permanent wetalnds
+Dominant veg: Evergreen needleleaf trees 
+Max LAI: 1.0
+Peat depth: 4-5 m
+Peatland type: ombrotrophic bog 
+"
+# Comments are started with the pound sign, as per usual.

@@ -14,10 +14,10 @@ benchmark/*
 oldcode
 *.nc
 outputFiles/*
-inputFiles/*
 src/backups/
 bib*
 cite*
 *_pycache_*
+make_classic.sh
 *.simg
 

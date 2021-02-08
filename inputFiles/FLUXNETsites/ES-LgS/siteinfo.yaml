@@ -1,0 +1,38 @@
+name: "ES-LgS"
+full_name: "Laguna Seca"
+biome: "OSH"
+lon: -2.97
+lat: 37.10
+soilcolour: 15
+start: 2007
+end: 2009
+ZRFH: 2.25
+ZRFM: 2.25
+notes: "
+Alpine Shrubland - Sierra Nevada, Southern (coastal) Spain
+
+
+Vegetation:
+
+- dominant plant species: Festuca indigesta (C3 grass) cover 45%, Cystisus purgans (shrub)
+
+- litter covers 35%
+
+- 20% bare soil
+
+- presence of other plant species intermittent thorught the years and very sparse
+
+- average LAI: 1.23m2/m2, approximately constant over the seasons
+
+
+Climate:
+
+- mean annual precipitation: 800 mm
+
+- mean annual temperature: 5.5
+
+- snow covered from December to March
+
+-> subsequent snow melt causes water to flow across the basin and accumulate at the bottom creating a small lagoon which remains for ~ 1 month during onset of the growing season
+"
+principal_refs: "R. Reverter, B & Sanchez-Canete, Enrique & Resco, Victor & Serrano-Ortiz, Penelope & Oyonarte, Cecilio & S. Kowalski, A. (2010). Analyzing the major drivers of NEE in a Mediterranean alpine shrubland. Biogeosciences. 7. 2601-2611. 10.5194/bg-7-2601-2010."
