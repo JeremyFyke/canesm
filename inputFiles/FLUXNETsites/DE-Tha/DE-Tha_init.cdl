@@ -9,7 +9,6 @@ dimensions:
 	icctem = 9 ;
 	iccp2 = 11 ;
 	slope = 8 ;
-	icc = 9 ;
 variables:
 	double ALBS(tile, lat, lon) ;
 		ALBS:_FillValue = -999. ;
@@ -182,8 +181,8 @@ variables:
 		lfstatus:_FillValue = -999. ;
 		lfstatus:units = "-" ;
 		lfstatus:long_name = "Leaf status, see Phenology" ;
-	double litrmass(tile, layer, iccp2, lat, lon) ;
-		litrmass:_FillValue = NaN ;
+	double litrmass(tile, iccp2, lat, lon) ;
+		litrmass:_FillValue = -999. ;
 		litrmass:units = "kgC/m2" ;
 		litrmass:long_name = "Litter mass per soil layer" ;
 	double litrmsmoss(tile, lat, lon) ;
@@ -213,8 +212,8 @@ variables:
 		slopefrac:_FillValue = -999. ;
 		slopefrac:units = "-" ;
 		slopefrac:long_name = "Slope-based fraction for dynamic wetlands" ;
-	double soilcmas(tile, layer, iccp2, lat, lon) ;
-		soilcmas:_FillValue = NaN ;
+	double soilcmas(tile, iccp2, lat, lon) ;
+		soilcmas:_FillValue = -999. ;
 		soilcmas:units = "kgC/m2" ;
 		soilcmas:long_name = "Soil C mass per soil layer" ;
 	double stemmass(tile, icctem, lat, lon) ;
@@ -231,36 +230,6 @@ variables:
 		maxAnnualActLyr:_FillValue = -999. ;
 		maxAnnualActLyr:long_name = "Active layer thickness maximum over the e-folding period specified by parameter eftime" ;
 		maxAnnualActLyr:units = "m" ;
-	double peatSoilC(tile, lat, lon) ;
-		peatSoilC:_FillValue = -999. ;
-		peatSoilC:long_name = "Peat soil C for peatland tiles" ;
-		peatSoilC:units = "kg C/m^2" ;
-	int icc(icc) ;
-		icc:standard_name = "biogeochemical (CTEM) PFTs" ;
-	double gleafmas_ns(tile, icc, lat, lon) ;
-		gleafmas_ns:_FillValue = -999. ;
-		gleafmas_ns:long_name = "Non-structural green leaf mass" ;
-		gleafmas_ns:units = "kg C/m^2" ;
-	double gleafmas_s(tile, icc, lat, lon) ;
-		gleafmas_s:_FillValue = -999. ;
-		gleafmas_s:long_name = "Structural green leaf mass" ;
-		gleafmas_s:units = "kg C/m^2" ;
-	double stemmass_ns(tile, icc, lat, lon) ;
-		stemmass_ns:_FillValue = -999. ;
-		stemmass_ns:long_name = "Non-structural stem mass" ;
-		stemmass_ns:units = "kg C/m^2" ;
-	double stemmass_s(tile, icc, lat, lon) ;
-		stemmass_s:_FillValue = -999. ;
-		stemmass_s:long_name = "Structural stem mass" ;
-		stemmass_s:units = "kg C/m^2" ;
-	double rootmass_ns(tile, icc, lat, lon) ;
-		rootmass_ns:_FillValue = -999. ;
-		rootmass_ns:long_name = "Non-structural root mass" ;
-		rootmass_ns:units = "kg C/m^2" ;
-	double rootmass_s(tile, icc, lat, lon) ;
-		rootmass_s:_FillValue = -999. ;
-		rootmass_s:long_name = "Structural root mass" ;
-		rootmass_s:units = "kg C/m^2" ;
 
 // global attributes:
 		:title = "CLASSIC initialization file created from: /raid/rd40/data/CTEM/OBSERVATION_DATASETS/Site_Level/Processed_Sites/DE-Tha_excl_understory/DE-Tha_excl_understory.INI" ;
@@ -428,28 +397,9 @@ layer =
 lfstatus = 
 1.0, 2.0, 1.0, 4.0, 4.0, 4.0, 4.0, 1.0, 1.0 ;
 
-// Litter mass per soil layer (layer, iccp2)
+// Litter mass per soil layer (iccp2)
 litrmass = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+2.3096989643745296, 0.1352436922080692, 0.0796004, 0.059679, 0.0809782, 0.204081, 0.0, 2.362108160350939, 0.192696, 0.0, 0.0 ;
 
 // Moss litter mass
 litrmsmoss = 0.0 ;
@@ -476,28 +426,9 @@ slope =
 slopefrac = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Soil C mass per soil layer (layer, iccp2)
+// Soil C mass per soil layer (iccp2)
 soilcmas = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+19.48887606911997, 1.5582584970665976, 0.864307, 0.612518, 0.834275, 0.198911, 0.0, 48.03703044705512, 2.34586, 0.0, 0.0 ;
 
 // Stem mass (icctem)
 stemmass = 
@@ -512,36 +443,5 @@ grwtheff =
 
 // Active layer thickness maximum over the e-folding period specified by parameter eftime
 maxAnnualActLyr = 61.399999999999935 ;
-
-// Peat soil C for peatland tiles
-peatSoilC = 0.0 ;
-
-// biogeochemical (CTEM) PFTs (icc)
-icc = 
-1, 2, 3, 4, 5, 6, 7, 8, 9 ;
-
-// Non-structural green leaf mass (icc)
-gleafmas_ns = 
-0.061859647717151856, 0.00044437527086881186, 1.4618300000000002e-05, 2.15013e-13, 1.5974500000000003e-06, 0.0, 0.0, 0.006970675985579763, 2.6827200000000003e-06 ;
-
-// Structural green leaf mass (icc)
-gleafmas_s = 
-0.5567368294543668, 0.003999377437819306, 0.0001315647, 1.935117e-12, 1.4377050000000002e-05, 0.0, 0.0, 0.06273608387021785, 2.414448e-05 ;
-
-// Non-structural stem mass (icc)
-stemmass_ns = 
-1.622833537914129, 0.024951431318228048, 0.00478616, 0.0049864, 0.00441595, 0.0, 0.0, 0.0, 0.0 ;
-
-// Structural stem mass (icc)
-stemmass_s = 
-1.622833537914129, 0.024951431318228048, 0.00478616, 0.0049864, 0.00441595, 0.0, 0.0, 0.0, 0.0 ;
-
-// Non-structural root mass (icc)
-rootmass_ns = 
-0.3906196184227996, 0.07572163680698063, 0.00490216, 0.00502867, 0.0076040100000000005, 0.0, 0.0, 0.3349290262528797, 0.0170421 ;
-
-// Structural root mass (icc)
-rootmass_s = 
-0.3906196184227996, 0.07572163680698063, 0.00490216, 0.00502867, 0.0076040100000000005, 0.0, 0.0, 0.3349290262528797, 0.0170421 ;
 
 }
