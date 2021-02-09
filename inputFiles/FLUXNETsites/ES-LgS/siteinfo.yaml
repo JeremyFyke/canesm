@@ -8,6 +8,8 @@ start: 2007
 end: 2009
 ZRFH: 2.25
 ZRFM: 2.25
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Alpine Shrubland - Sierra Nevada, Southern (coastal) Spain
 

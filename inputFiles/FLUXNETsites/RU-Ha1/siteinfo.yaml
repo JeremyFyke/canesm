@@ -8,6 +8,8 @@ start: 2002
 end: 2004
 ZRFH: 4.5
 ZRFM: 4.5
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Steppe - Southern Siberia
 

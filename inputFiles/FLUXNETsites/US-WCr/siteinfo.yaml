@@ -8,6 +8,8 @@ start: 1999
 end: 2014
 ZRFH: 29.6
 ZRFM: 29.6
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Upland Deciduous Forest - Northern Wisconsin, US
 

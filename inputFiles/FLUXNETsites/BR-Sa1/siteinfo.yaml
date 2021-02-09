@@ -8,6 +8,8 @@ start: 2002
 end: 2011
 ZRFH: 58
 ZRFM: 58
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Amazon Forest - Brazil
 

@@ -8,11 +8,10 @@ start: 2001
 end: 2013
 ZRFH: 71.5
 ZRFM: 71.5
-PFTs: "0.58 BdlEvgTr, 0.2646 GrassC3, 0.1554 GrassC4" #please use same names as in run_parameters.txt.
-md5sum_versions: "471a036a8b960df6818b71badb4cb0d5  CLASSIC v1.0"
+PFTs: "0.58 BdlEvgTr, 0.2646 GrassC3, 0.1554 GrassC4" # use same naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Temperate Eucalyptus forest and tropical wet/dry savanna - Australia
-
 
 General:
 

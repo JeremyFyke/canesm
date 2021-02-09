@@ -8,6 +8,8 @@ start: 2003
 end: 2010
 ZRFH: 24
 ZRFM: 24
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Boreal black spruce forest - Canada
 

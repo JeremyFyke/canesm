@@ -8,6 +8,8 @@ start: 2012
 end: 2014
 ZRFH: 32
 ZRFM: 32
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Larch Forest - Eastern Siberia
 

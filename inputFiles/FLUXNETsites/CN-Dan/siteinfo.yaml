@@ -8,6 +8,8 @@ start: 2004
 end: 2005
 ZRFH: 2.1
 ZRFM: 2.1
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Alpine steppe meadow - Tibetan Plateau
 

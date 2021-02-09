@@ -8,6 +8,8 @@ start: 2007
 end: 2009
 ZRFH: 3
 ZRFM: 3
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Tropical Grassland - Panama
 

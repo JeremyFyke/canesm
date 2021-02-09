@@ -8,6 +8,8 @@ start: 2005
 end: 2009
 ZRFH: 9
 ZRFM: 9
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Sparse Savanna - Sudan
 

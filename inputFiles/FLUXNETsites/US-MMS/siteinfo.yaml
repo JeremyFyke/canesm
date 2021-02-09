@@ -1,0 +1,15 @@
+name: "US-MMS"
+full_name: ""
+biome: "DBF"
+lon: -90.0799
+lat: 45.8059
+soilcolour: 18
+start: 1999
+end: 2014
+ZRFH: 29.6
+ZRFM: 29.6
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
+notes: "
+"
+principal_refs: ""

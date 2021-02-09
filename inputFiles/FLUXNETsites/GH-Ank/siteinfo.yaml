@@ -8,6 +8,8 @@ start: 2011
 end: 2014
 ZRFH: 65
 ZRFM: 65
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Primary Tropical Forest - Southwest Ghana
 

@@ -8,6 +8,8 @@ start: 2000
 end: 2014
 ZRFH: 20
 ZRFM: 20
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Mediterranean Forest - Southern France
 

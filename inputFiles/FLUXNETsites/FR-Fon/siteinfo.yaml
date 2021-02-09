@@ -8,6 +8,8 @@ start: 2005
 end: 2014
 ZRFH: 35
 ZRFM: 35
+PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Temperate Oak Forest - Central Northern France
 
