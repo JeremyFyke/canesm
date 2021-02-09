@@ -1,19 +1,33 @@
 netcdf DE-Kli_init {
 dimensions:
-	tile = 1 ;
 	lat = 1 ;
 	lon = 1 ;
-	icp1 = 5 ;
+	tile = 1 ;
+	icp1 = 6 ;
 	layer = 20 ;
-	ic = 4 ;
-	icctem = 9 ;
-	iccp2 = 11 ;
+	ic = 5 ;
+	icc = 12 ;
+	iccp2 = 14 ;
 	slope = 8 ;
 variables:
+	double lat(lat) ;
+		lat:_FillValue = NaN ;
+		lat:standard_name = "Latitude" ;
+		lat:units = "degrees_north" ;
+		lat:axis = "Y" ;
+	double lon(lon) ;
+		lon:_FillValue = NaN ;
+		lon:standard_name = "Longitude" ;
+		lon:units = "degrees_east" ;
+		lon:axis = "X" ;
+	int tile(tile) ;
+		tile:standard_name = "land surface tile" ;
 	double ALBS(tile, lat, lon) ;
 		ALBS:_FillValue = -999. ;
 		ALBS:units = "-" ;
 		ALBS:long_name = "Soil drainage index" ;
+	int icp1(icp1) ;
+		icp1:standard_name = "physics (CLASS) PFTs plus bareground" ;
 	double ALIC(tile, icp1, lat, lon) ;
 		ALIC:_FillValue = -999. ;
 		ALIC:units = "-" ;
@@ -22,10 +36,14 @@ variables:
 		ALVC:_FillValue = -999. ;
 		ALVC:units = "-" ;
 		ALVC:long_name = "Average visible albedo of vegetation category when fully-leafed" ;
+	int layer(layer) ;
+		layer:standard_name = "ground layers" ;
 	double CLAY(tile, layer, lat, lon) ;
 		CLAY:_FillValue = NaN ;
 		CLAY:units = "%" ;
 		CLAY:long_name = "Percentage clay content" ;
+	int ic(ic) ;
+		ic:standard_name = "physics (CLASS) PFTs" ;
 	double CMAS(tile, ic, lat, lon) ;
 		CMAS:_FillValue = -999. ;
 		CMAS:units = "$[kg m^{-2} ]$" ;
@@ -138,7 +156,9 @@ variables:
 		ZPND:_FillValue = -999. ;
 		ZPND:units = "m" ;
 		ZPND:long_name = "Depth of ponded water on surface" ;
-	double bleafmas(tile, icctem, lat, lon) ;
+	int icc(icc) ;
+		icc:standard_name = "biogeochemical (CTEM) PFTs" ;
+	double bleafmas(tile, icc, lat, lon) ;
 		bleafmas:_FillValue = -999. ;
 		bleafmas:units = "kgC/m2" ;
 		bleafmas:long_name = "Brown leaf mass" ;
@@ -146,11 +166,11 @@ variables:
 		dmoss:_FillValue = -999. ;
 		dmoss:units = "m" ;
 		dmoss:long_name = "Depth of living moss" ;
-	double fcancmx(tile, icctem, lat, lon) ;
+	double fcancmx(tile, icc, lat, lon) ;
 		fcancmx:_FillValue = -999. ;
 		fcancmx:units = "-" ;
 		fcancmx:long_name = "PFT fractional coverage per grid cell" ;
-	double gleafmas(tile, icctem, lat, lon) ;
+	double gleafmas(tile, icc, lat, lon) ;
 		gleafmas:_FillValue = -999. ;
 		gleafmas:units = "kgC/m2" ;
 		gleafmas:long_name = "Green leaf mass" ;
@@ -158,51 +178,33 @@ variables:
 		grclarea:_FillValue = -999. ;
 		grclarea:units = "km2" ;
 		grclarea:long_name = "Area of grid cell" ;
-	int ic(ic) ;
-		ic:standard_name = "physics (CLASS) PFTs" ;
-	int iccp2(iccp2) ;
-		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and land use change product pools" ;
-	int icctem(icctem) ;
-		icctem:standard_name = "biogeochemical (CTEM) PFTs" ;
-	int icp1(icp1) ;
-		icp1:standard_name = "physics (CLASS) PFTs plus bareground" ;
 	double ipeatland(tile, lat, lon) ;
 		ipeatland:_FillValue = -999. ;
 		ipeatland:units = "-" ;
 		ipeatland:long_name = "Peatland flag: 0 = not a peatland, 1= bog, 2 = fen" ;
-	double lat(lat) ;
-		lat:_FillValue = NaN ;
-		lat:standard_name = "Latitude" ;
-		lat:units = "degrees_north" ;
-		lat:axis = "Y" ;
-	int layer(layer) ;
-		layer:standard_name = "ground layers" ;
-	double lfstatus(tile, icctem, lat, lon) ;
+	double lfstatus(tile, icc, lat, lon) ;
 		lfstatus:_FillValue = -999. ;
 		lfstatus:units = "-" ;
 		lfstatus:long_name = "Leaf status, see Phenology" ;
-	double litrmass(tile, iccp2, lat, lon) ;
-		litrmass:_FillValue = -999. ;
+	int iccp2(iccp2) ;
+		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and land use change product pools" ;
+	double litrmass(tile, layer, iccp2, lat, lon) ;
+		litrmass:_FillValue = NaN ;
 		litrmass:units = "kgC/m2" ;
 		litrmass:long_name = "Litter mass per soil layer" ;
 	double litrmsmoss(tile, lat, lon) ;
 		litrmsmoss:_FillValue = -999. ;
 		litrmsmoss:units = "kgC/m2" ;
 		litrmsmoss:long_name = "Moss litter mass" ;
-	double lon(lon) ;
-		lon:_FillValue = NaN ;
-		lon:standard_name = "Longitude" ;
-		lon:units = "degrees_east" ;
-		lon:axis = "X" ;
 	double nmtest(lat, lon) ;
 		nmtest:_FillValue = -999. ;
 		nmtest:units = "-" ;
 		nmtest:long_name = "Number of tiles in each grid cell" ;
-	double pandays(tile, icctem, lat, lon) ;
+	double pandays(tile, icc, lat, lon) ;
 		pandays:_FillValue = -999. ;
 		pandays:units = "-" ;
 		pandays:long_name = "Days with +ve new photosynthesis, see Phenology" ;
-	double rootmass(tile, icctem, lat, lon) ;
+	double rootmass(tile, icc, lat, lon) ;
 		rootmass:_FillValue = -999. ;
 		rootmass:units = "kgC/m2" ;
 		rootmass:long_name = "Root mass" ;
@@ -212,24 +214,50 @@ variables:
 		slopefrac:_FillValue = -999. ;
 		slopefrac:units = "-" ;
 		slopefrac:long_name = "Slope-based fraction for dynamic wetlands" ;
-	double soilcmas(tile, iccp2, lat, lon) ;
-		soilcmas:_FillValue = -999. ;
+	double soilcmas(tile, layer, iccp2, lat, lon) ;
+		soilcmas:_FillValue = NaN ;
 		soilcmas:units = "kgC/m2" ;
 		soilcmas:long_name = "Soil C mass per soil layer" ;
-	double stemmass(tile, icctem, lat, lon) ;
+	double stemmass(tile, icc, lat, lon) ;
 		stemmass:_FillValue = -999. ;
 		stemmass:units = "kgC/m2" ;
 		stemmass:long_name = "Stem mass" ;
-	int tile(tile) ;
-		tile:standard_name = "land surface tile" ;
 	double maxAnnualActLyr(tile, lat, lon) ;
 		maxAnnualActLyr:_FillValue = -999. ;
 		maxAnnualActLyr:long_name = "Active layer thickness maximum over the e-folding period specified by parameter eftime" ;
 		maxAnnualActLyr:units = "m" ;
-	double grwtheff(tile, icctem, lat, lon) ;
+	double grwtheff(tile, icc, lat, lon) ;
 		grwtheff:_FillValue = -999. ;
 		grwtheff:long_name = "Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine" ;
 		grwtheff:units = "(kg C/m^2)/(m2/m2)" ;
+	double gleafmas_ns(tile, icc, lat, lon) ;
+		gleafmas_ns:_FillValue = -999. ;
+		gleafmas_ns:long_name = "Non-structural green leaf mass" ;
+		gleafmas_ns:units = "kg C/m^2" ;
+	double gleafmas_s(tile, icc, lat, lon) ;
+		gleafmas_s:_FillValue = -999. ;
+		gleafmas_s:long_name = "Structural green leaf mass" ;
+		gleafmas_s:units = "kg C/m^2" ;
+	double stemmass_ns(tile, icc, lat, lon) ;
+		stemmass_ns:_FillValue = -999. ;
+		stemmass_ns:long_name = "Non-structural stem mass" ;
+		stemmass_ns:units = "kg C/m^2" ;
+	double stemmass_s(tile, icc, lat, lon) ;
+		stemmass_s:_FillValue = -999. ;
+		stemmass_s:long_name = "Structural stem mass" ;
+		stemmass_s:units = "kg C/m^2" ;
+	double rootmass_ns(tile, icc, lat, lon) ;
+		rootmass_ns:_FillValue = -999. ;
+		rootmass_ns:long_name = "Non-structural root mass" ;
+		rootmass_ns:units = "kg C/m^2" ;
+	double rootmass_s(tile, icc, lat, lon) ;
+		rootmass_s:_FillValue = -999. ;
+		rootmass_s:long_name = "Structural root mass" ;
+		rootmass_s:units = "kg C/m^2" ;
+	double peatSoilC(tile, lat, lon) ;
+		peatSoilC:_FillValue = -999. ;
+		peatSoilC:long_name = "Peat soil C for peatland tiles" ;
+		peatSoilC:units = "kg C/m^2" ;
 
 // global attributes:
 		:title = "CLASSIC initialization file created from: /home/acrp001/mattFortier2019/code/CLASSIC/tools/initFileConverter/DE-Kli.INI" ;
@@ -238,24 +266,45 @@ variables:
 		:NCO = "4.4.2" ;
 		:row_bounds = "1 1" ;
 data:
+// Latitude
+lat = 50.89 ;
+
+// Longitude
+lon = 13.52 ;
+
+// land surface tile
+tile = 1 ;
+
 // Soil drainage index
 ALBS = 0.8030644889283225 ;
 
+// physics (CLASS) PFTs plus bareground (icp1)
+icp1 = 
+1, 2, 3, 4, 5, 6 ;
+
 // Average near-IR albedo of vegetation category when fully-leafed (icp1)
 ALIC = 
-0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Average visible albedo of vegetation category when fully-leafed (icp1)
 ALVC = 
-0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// ground layers (layer)
+layer = 
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 ;
 
 // Percentage clay content (layer)
 CLAY = 
 19.0, 20.2, 21.400000000000002, 21.973333333333333, 21.92, 21.866666666666667, 21.813333333333333, 21.76, 21.706666666666667, 21.653333333333332, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
+// physics (CLASS) PFTs (ic)
+ic = 
+1, 2, 3, 4, 5 ;
+
 // Annual maximum canopy mass for vegetation category (ic)
 CMAS = 
-0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // C in moss biomass
 Cmossmas = 0.0 ;
@@ -272,7 +321,7 @@ FARE = 1.0 ;
 
 // Annual maximum fractional coverage of modelled area (read in for CLASS only runs) (icp1)
 FCAN = 
-0.0, 0.0, 1.0, 0.0, 0.0 ;
+0.0, 0.0, 1.0, 0.0, 0.0, 0.0 ;
 
 // GCM surface descriptor - land surfaces (inc. inland water) is -1
 GC = -1.0 ;
@@ -282,7 +331,7 @@ GRO = 0.0 ;
 
 // Natural logarithm of maximum vegetation roughness length (icp1)
 LNZ0 = 
-0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Mosaic tile type identifier (1 for land surface, 0 for inland lake)
 MID = 1.0 ;
@@ -293,11 +342,11 @@ ORGM =
 
 // Annual minimum plant area index of vegetation category (ic)
 PAMN = 
-0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Annual maximum plant area index of vegetation category (ic)
 PAMX = 
-0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Intercepted liquid water stored on canopy
 RCAN = 0.055568138693818964 ;
@@ -307,7 +356,7 @@ RHOS = 158.1823700378096 ;
 
 // Annual maximum rooting depth of vegetation category (ic)
 ROOT = 
-0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Percentage sand content (layer)
 SAND = 
@@ -349,74 +398,75 @@ TSNO = 5.684341886080802e-14 ;
 // Depth of ponded water on surface
 ZPND = 0.0 ;
 
-// Brown leaf mass (icctem)
+// biogeochemical (CTEM) PFTs (icc)
+icc = 
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ;
+
+// Brown leaf mass (icc)
 bleafmas = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.00507949, 0.00289123 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.00507949, 0.00289123, 0.0, 0.0, 0.0 ;
 
 // Depth of living moss
 dmoss = 0.0 ;
 
-// PFT fractional coverage per grid cell (icctem)
+// PFT fractional coverage per grid cell (icc)
 fcancmx = 
-0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Green leaf mass (icctem)
+// Green leaf mass (icc)
 gleafmas = 
-0.0306911, 0.0, 0.000146183, 2.15013e-12, 1.59745e-05, 0.0006617048183644876, 0.0, 0.000651167, 2.68272e-05 ;
+0.0306911, 0.0, 0.000146183, 2.15013e-12, 1.59745e-05, 0.0006617048183644876, 0.0, 0.000651167, 2.68272e-05, 0.0, 0.0, 0.0 ;
 
 // Area of grid cell
 grclarea = 100.0 ;
 
-// physics (CLASS) PFTs (ic)
-ic = 
-1, 2, 3, 4 ;
-
-// biogeochemical (CTEM) PFTs plus bareground and land use change product pools (iccp2)
-iccp2 = 
-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 ;
-
-// biogeochemical (CTEM) PFTs (icctem)
-icctem = 
-1, 2, 3, 4, 5, 6, 7, 8, 9 ;
-
-// physics (CLASS) PFTs plus bareground (icp1)
-icp1 = 
-1, 2, 3, 4, 5 ;
-
 // Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
 ipeatland = 0.0 ;
 
-// Latitude
-lat = 50.89 ;
-
-// ground layers (layer)
-layer = 
-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 ;
-
-// Leaf status, see Phenology (icctem)
+// Leaf status, see Phenology (icc)
 lfstatus = 
-1.0, 4.0, 1.0, 4.0, 4.0, 1.0, 4.0, 1.0, 1.0 ;
+1.0, 4.0, 1.0, 4.0, 4.0, 1.0, 4.0, 1.0, 1.0, 0.0, 0.0, 0.0 ;
 
-// Litter mass per soil layer (iccp2)
+// biogeochemical (CTEM) PFTs plus bareground and land use change product pools (iccp2)
+iccp2 = 
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 ;
+
+// Litter mass per soil layer (layer, iccp2)
 litrmass = 
-0.091671, 0.0, 0.0796004, 0.059679, 0.0809782, 0.6436307602904869, 0.0, 0.198293, 0.192696, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Moss litter mass
 litrmsmoss = 0.0 ;
 
-// Longitude
-lon = 13.52 ;
-
 // Number of tiles in each grid cell
 nmtest = 1.0 ;
 
-// Days with +ve new photosynthesis, see Phenology (icctem)
+// Days with +ve new photosynthesis, see Phenology (icc)
 pandays = 
-0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Root mass (icctem)
+// Root mass (icc)
 rootmass = 
-0.0797411, 0.0, 0.0490216, 0.0502867, 0.0760401, 0.033586108448251044, 0.0, 0.174378, 0.170421 ;
+0.0797411, 0.0, 0.0490216, 0.0502867, 0.0760401, 0.033586108448251044, 0.0, 0.174378, 0.170421, 0.0, 0.0, 0.0 ;
 
 // wetland slope fractions for 0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope threshold (slope)
 slope = 
@@ -426,22 +476,65 @@ slope =
 slopefrac = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Soil C mass per soil layer (iccp2)
+// Soil C mass per soil layer (layer, iccp2)
 soilcmas = 
-0.510139, 0.0, 0.864307, 0.612518, 0.834275, 2.085572700943229, 0.0, 2.51525, 2.34586, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Stem mass (icctem)
+// Stem mass (icc)
 stemmass = 
-0.125347, 0.0, 0.0478616, 0.049864, 0.0441595, 0.11203222192622031, 0.0, 0.0, 0.0 ;
-
-// land surface tile
-tile = 1 ;
+0.125347, 0.0, 0.0478616, 0.049864, 0.0441595, 0.11203222192622031, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Active layer thickness maximum over the e-folding period specified by parameter eftime
 maxAnnualActLyr = 61.399999999999935 ;
 
-// Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icctem)
+// Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icc)
 grwtheff = 
-100.0, 100.0, 100.0, 100.0, 100.0, 1263.0426945286888, 100.0, 100.0, 100.0 ;
+100.0, 100.0, 100.0, 100.0, 100.0, 1263.0426945286888, 100.0, 100.0, 100.0, 0.0, 0.0, 0.0 ;
+
+// Non-structural green leaf mass (icc)
+gleafmas_ns = 
+0.00306911, 0.0, 1.4618300000000002e-05, 2.15013e-13, 1.5974500000000003e-06, 6.617048183644876e-05, 0.0, 6.51167e-05, 2.6827200000000003e-06, 0.0, 0.0, 0.0 ;
+
+// Structural green leaf mass (icc)
+gleafmas_s = 
+0.02762199, 0.0, 0.0001315647, 1.935117e-12, 1.4377050000000002e-05, 0.0005955343365280388, 0.0, 0.0005860503000000001, 2.414448e-05, 0.0, 0.0, 0.0 ;
+
+// Non-structural stem mass (icc)
+stemmass_ns = 
+0.0125347, 0.0, 0.00478616, 0.0049864, 0.00441595, 0.011203222192622032, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Structural stem mass (icc)
+stemmass_s = 
+0.11281229999999999, 0.0, 0.04307544, 0.0448776, 0.039743549999999996, 0.10082899973359828, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Non-structural root mass (icc)
+rootmass_ns = 
+0.00797411, 0.0, 0.00490216, 0.00502867, 0.0076040100000000005, 0.0033586108448251046, 0.0, 0.0174378, 0.0170421, 0.0, 0.0, 0.0 ;
+
+// Structural root mass (icc)
+rootmass_s = 
+0.07176699, 0.0, 0.04411944, 0.04525803, 0.06843609, 0.03022749760342594, 0.0, 0.1569402, 0.15337889999999998, 0.0, 0.0, 0.0 ;
+
+// Peat soil C for peatland tiles
+peatSoilC = 0.0 ;
 
 }
