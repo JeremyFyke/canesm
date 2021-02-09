@@ -1,0 +1,20 @@
+name: "FI-Kaa"
+full_name: "Kaamanen fen"
+biome: "WET"
+lon: 27.26985
+lat: 69.14057
+soilcolour: 12
+start: 2000
+end: 2008
+ZRFH: 3
+ZRFM: 5
+notes: "
+
+http://www.europe-fluxdata.eu/home/site-details?id=FI-Kaa
+
+Elevation (m): 155, Climate: Dfc, Land cover: woody savannas, Dominant vegetation: grass,
+Vegetation coverage: 0.15, Max. LAI (m−2m−2): 0.7, MAP (mm): 474, MAT (◦C): -1.1, 
+Peat depth (m): 0.3 - 1.4, Peatland type: poor fen.
+
+"
+# Comments are started with the pound sign, as per usual.
