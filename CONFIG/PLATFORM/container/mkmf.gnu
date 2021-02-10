@@ -25,14 +25,14 @@ include $(COMPONENT_TEMPLATE)
 
 # Build the FFLAGS variable based on requested configurations
 FFLAGS_DEFAULT = -fbacktrace -cpp
-FFLAGS = $(FFLAGS_DEFAULT)
+FFLAGS = $(FFLAGS_DEFAULT) $(COMPONENT_FFLAGS_DEFAULT)
 FFLAGS_64BIT = -fdefault-real-8 -fdefault-integer-8
 FFLAGS_OPENMP = -fopenmp
 
 # Set the options for various levels of optimizations
 FFLAGS_OPT  = -D_IMPI_=4 -g3 -fbacktrace -fPIC -fconvert=big-endian 
-FFLAGS_OPT += -D_IMPI_=4 -static-libgfortran -cpp -w -std=legacy -fautomatic 
-FFLAGS_OPT += -finit-real=zero -mcmodel=medium -pthread -O3 $(COMPONENT_FFLAGS_OPT)
+FFLAGS_OPT += -static-libgfortran -w -std=legacy -fautomatic 
+FFLAGS_OPT += -finit-real=zero -mcmodel=medium -pthread $(COMPONENT_FFLAGS_OPT)
 # For now the following is just set to the OPT flags, but this needs to be tested for reproducibility
 FFLAGS_REPRO = $(FFLAGS_OPT) $(COMPONENT_FFLAGS_REPRO)
 
@@ -53,10 +53,13 @@ endif
 ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
+
+# Include flags
+INCLUDE_FLAGS = -I./ $(COMPONENT_INCLUDE_FLAGS)
+
 FFLAGS += $(FFLAGS_OPENMP)
 FFLAGS += $(INCLUDE_FLAGS)
-FFLAGS += $(COMPONENT_INCLUDE_FLAGS)
 
 # Build the LDFLAGS varibles
-LDFLAGS += -lmpich -lblas -llapack -static-libgfortran -fopenmp 
+LDFLAGS = -lmpich -lblas -llapack -static-libgfortran -fopenmp 
 LDFLAGS += $(COMPONENT_LDFLAGS)
