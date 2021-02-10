@@ -1,3 +1,5 @@
+# MKMF template for the intel compiler 
+#=====================================
 # Define compiler and linker
 FC := ftn
 LD := ftn
@@ -19,8 +21,11 @@ endif
 endif
 endif
 
+# Get component based template for component specific flags
+include $(COMPONENT_TEMPLATE)
+
 # Build the FFLAGS variable based on requested configurations
-FFLAGS_DEFAULT = -traceback -mkl
+FFLAGS_DEFAULT = -traceback 
 FFLAGS = $(FFLAGS_DEFAULT)
 FFLAGS_64BIT = -r8 -i8
 FFLAGS_OPENMP = -openmp
@@ -28,11 +33,11 @@ FFLAGS_OPENMP = -openmp
 # Set the options for various levels of optimizations
 FFLAGS_OPT  = -fpp -D_IMPI_=4 -D_Cray_XC30 -Qoption,link,--noinhibit-exec -list -O2 -mp1 -static-intel
 FFLAGS_OPT += -assume buffered_stdout,protect_parens -convert big_endian -threads
-FFLAGS_OPT += -axSKYLAKE-AVX512 -align array64byte -DIntelFTN -mkl
+FFLAGS_OPT += -axSKYLAKE-AVX512 -align array64byte -DIntelFTN $(COMPONENT_FFLAGS_OPT)
 # For now the following is just set to the OPT flags, but this needs to be tested for reproducibility
-FFLAGS_REPRO = $(FFLAGS_OPT)
+FFLAGS_REPRO = $(FFLAGS_OPT) $(COMPONENT_FFLAGS_REPRO)
 
-FFLAGS_DEBUG = -O0 -g
+FFLAGS_DEBUG = -O0 -g $(COMPONENT_FFLAGS_DEBUG)
 
 # Optimization flags
 ifeq ($(OPT),1)
@@ -53,6 +58,7 @@ endif
 # Remaining flags
 FFLAGS += $(FFLAGS_OPENMP)
 FFLAGS += $(INCLUDE_FLAGS)
+FFLAGS += $(COMPONENT_INCLUDE_FLAGS)
 
 # Build the LDFLAGS varibles
-LDFLAGS += -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -openmp -mkl
+LDFLAGS += -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -openmp $(COMPONENT_LDFLAGS)

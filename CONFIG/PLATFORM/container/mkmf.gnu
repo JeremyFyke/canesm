@@ -20,18 +20,23 @@ endif
 endif
 endif
 
+# Get component based template for component specific flags
+include $(COMPONENT_TEMPLATE)
+
 # Build the FFLAGS variable based on requested configurations
-FFLAGS_DEFAULT = -fbacktrace -cpp -I/localscratch/nswart.50803911.0/canesm/CanAM/build/include
+FFLAGS_DEFAULT = -fbacktrace -cpp
 FFLAGS = $(FFLAGS_DEFAULT)
 FFLAGS_64BIT = -fdefault-real-8 -fdefault-integer-8
 FFLAGS_OPENMP = -fopenmp
 
 # Set the options for various levels of optimizations
-FFLAGS_OPT  = -D_IMPI_=4 -g3 -fbacktrace -fPIC -fconvert=big-endian -D_IMPI_=4 -static-libgfortran -cpp -w -std=legacy -fautomatic -finit-real=zero -mcmodel=medium -pthread -O3
-
-FFLAGS_DEBUG = -O0 -g
+FFLAGS_OPT  = -D_IMPI_=4 -g3 -fbacktrace -fPIC -fconvert=big-endian 
+FFLAGS_OPT += -D_IMPI_=4 -static-libgfortran -cpp -w -std=legacy -fautomatic 
+FFLAGS_OPT += -finit-real=zero -mcmodel=medium -pthread -O3 $(COMPONENT_FFLAGS_OPT)
 # For now the following is just set to the OPT flags, but this needs to be tested for reproducibility
-FFLAGS_REPRO = $(FFLAGS_OPT)
+FFLAGS_REPRO = $(FFLAGS_OPT) $(COMPONENT_FFLAGS_REPRO)
+
+FFLAGS_DEBUG = -O0 -g $(COMPONENT_FFLAGS_DEBUG)
 
 # Add the optimization flags
 ifeq ($(OPT),1)
@@ -49,7 +54,9 @@ ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
 FFLAGS += $(FFLAGS_OPENMP)
+FFLAGS += $(INCLUDE_FLAGS)
+FFLAGS += $(COMPONENT_INCLUDE_FLAGS)
 
 # Build the LDFLAGS varibles
-LDFLAGS += -lmpich -lblas -llapack -static-libgfortran -fopenmp
-FFLAGS += $(INCLUDE_FLAGS)
+LDFLAGS += -lmpich -lblas -llapack -static-libgfortran -fopenmp 
+LDFLAGS += $(COMPONENT_LDFLAGS)
