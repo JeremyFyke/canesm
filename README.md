@@ -35,6 +35,10 @@ and is tracked by git in the super-repo. The code in each submodule and the supe
 The purpose of the super-repo is to keep track of which versions of the (submodule) code define a consistent and working version of the ESM (or AMIP configuration). Hence, a version of the 
 ESM is completely defined by a commit (SHA1 checksum) or tag of the super-repo.
 
+## Documentation
+
+[![Documentation Status](https://readthedocs.org/projects/canesm/badge/?version=latest)](https://canesm.readthedocs.io/en/latest/?badge=latest)
+
 ## License
 
 CanESM is distributed under the [Open Government License - Canada version 2.0](https://open.canada.ca/en/open-government-licence-canada)
