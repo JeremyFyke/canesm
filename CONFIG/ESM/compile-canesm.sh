@@ -202,7 +202,7 @@ if (( compile_atmos == 1 )) ; then
     AGCM_build_dir=${CANESM_SRC_ROOT}/CanAM/build
 
     if (( clean_compile == 1 )); then
-        ( cd $AGCM_build_dir; make clean )
+        ( cd $AGCM_build_dir; make clean 2> /dev/null) # hide warnings from make caused by zero arguments
     fi
 
     # compile and place into background
@@ -225,7 +225,8 @@ if (( compile_cpl == 1 )) ; then
     CPL_build_dir=${CANESM_SRC_ROOT}/CanCPL/build
 
     if (( clean_compile == 1 )); then
-        ( cd $CPL_build_dir; make clean )
+        ( cd $CPL_build_dir; make clean 2> /dev/null ) # hide warnings from make caused by zero arguments
+
     fi
 
     # compile and place into background
