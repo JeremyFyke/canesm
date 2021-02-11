@@ -233,7 +233,7 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                              \
         make CPP_CONFIG_FILE=$cppdef_config_file                        \
              CPP_SIZES_FILE=$cppdef_sizes_file                          \
-             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.agcm.${COMPILER} \
+             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.cpl.${COMPILER} \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.${COMPILER}           \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1            \
     ) &
