@@ -57,14 +57,15 @@ echo compile_cpl=$compile_cpl
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
-[[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
-[[ -z "$EXEC_STORAGE_DIR" ]] && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$COMPILER_TEMPLATE" ]] && { echo "COMPILER_TEMPLATE Must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
+[[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$PLATFORM" ]]            && { echo "PLATFOMR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
-source ${WRK_DIR}/config/comp_env
+source ${WRK_DIR}/config/compilation_environment
 
 # define target names and create storage dir if needed
 mkdir -p ${EXEC_STORAGE_DIR}
@@ -176,7 +177,7 @@ if (( compile_diags == 1 )) ; then
             make clean
         fi
 
-        make COMPILER_TEMPLATE=compile.${COMPILER_TEMPLATE} \
+        make COMPILER_TEMPLATE=compile.${COMPILER}.${PLATFORM} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
 
         echo "Compiling CanDIAG - DONE!"
@@ -198,18 +199,18 @@ if (( compile_atmos == 1 )) ; then
     AGCM_build_dir=${CANESM_SRC_ROOT}/CanAM/build
 
     if (( clean_compile == 1 )); then
-        ( cd $AGCM_build_dir; make clean )
+        ( cd $AGCM_build_dir; make clean 2> /dev/null) # hide warnings from make caused by zero arguments
     fi
 
-    # setup build environment
     # compile and place into background
     #   - save happens below
-    (   cd $AGCM_build_dir;                                 \
-        make agcm32bit=$agcm32bit                           \
-             CPP_CONFIG_FILE=$cppdef_config_file            \
-             CPP_SIZES_FILE=$cppdef_sizes_file              \
-             MKMF_TEMPLATE=mkmf.${COMPILER_TEMPLATE}        \
-             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
+    (   cd $AGCM_build_dir;                                             \
+        make agcm32bit=$agcm32bit                                       \
+             CPP_CONFIG_FILE=$cppdef_config_file                        \
+             CPP_SIZES_FILE=$cppdef_sizes_file                          \
+             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.agcm.${COMPILER} \
+             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.${COMPILER}           \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1             \
     ) &
 fi
 
@@ -219,36 +220,20 @@ fi
 if (( compile_cpl == 1 )) ; then
     echo "Compiling CanCPL..."
     CPL_build_dir=${CANESM_SRC_ROOT}/CanCPL/build
-    CPL_cppdef_config_link=${CPL_build_dir}/$(basename $cppdef_config_file)
-    CPL_cppdef_sizes_link=${CPL_build_dir}/$(basename $cppdef_sizes_file)
 
     if (( clean_compile == 1 )); then
-        # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$CPL_cppdef_sizes_link" ]]  && rm $CPL_cppdef_sizes_link
-        [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
+        ( cd $CPL_build_dir ; make clean 2> /dev/null)  # hide warnings from make caused by zero arguments
     fi
-
-    # handle cpp sizes file
-    if [[ ! -f "$CPL_cppdef_sizes_link" ]]; then
-        # link in file
-        ln -s $cppdef_sizes_file $CPL_cppdef_sizes_link
-    fi
-
-    # handle cpp config file
-    if [[ ! -f "$CPL_cppdef_config_link" ]]; then
-        # link in file
-        ln -s $cppdef_config_file $CPL_cppdef_config_link
-    fi
-
-    # setup build environment
-    cd $CPL_build_dir
 
     # compile and place into background
     #   - save happens below
-    (( clean_compile == 1 )) && make clean
-    make MKMF_TEMPLATE=mkmf.${COMPILER_TEMPLATE} \
-        > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
-    cd $WRK_DIR
+    (   cd $CPL_build_dir;                                              \
+        make CPP_CONFIG_FILE=$cppdef_config_file                        \
+             CPP_SIZES_FILE=$cppdef_sizes_file                          \
+             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.cpl.${COMPILER}  \
+             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.${COMPILER}           \
+             > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1            \
+    ) &
 fi
 
 wait

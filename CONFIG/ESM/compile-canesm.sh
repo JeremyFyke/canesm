@@ -64,7 +64,8 @@ echo compile_nemo=$compile_nemo
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$COMPILER" ]]            && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$PLATFORM" ]]            && { echo "PLATFOMR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # Source the compilation env
@@ -234,7 +235,7 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                              \
         make CPP_CONFIG_FILE=$cppdef_config_file                        \
              CPP_SIZES_FILE=$cppdef_sizes_file                          \
-             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.cpl.${COMPILER} \
+             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.cpl.${COMPILER}  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.${COMPILER}           \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1            \
     ) &

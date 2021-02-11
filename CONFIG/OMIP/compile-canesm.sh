@@ -36,11 +36,12 @@ done
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
-[[ -z "$WRK_DIR" ]] && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
-[[ -z "$EXEC_STORAGE_DIR" ]] && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$CANESM_SRC_ROOT" ]] && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$COMPILER_TEMPLATE" ]] && { echo "COMPILER_TEMPLATE must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$runid" ]] && { echo "runid must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
+[[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$PLATFORM" ]]            && { echo "PLATFOMR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
 # define target name and create storage dir if needed
 mkdir -p ${EXEC_STORAGE_DIR}
@@ -63,7 +64,7 @@ echo "Compiling CanNEMO..."
 # build array of arguments for build-nemo 
 #   -> array needed to handle space delimited list that may come from add_key/del_key
 NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
-nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${COMPILER_TEMPLATE} )
+nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${COMPILER}.${PLATFORM} )
 [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
 [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
 (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
