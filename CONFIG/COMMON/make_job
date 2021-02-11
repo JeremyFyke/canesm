@@ -98,7 +98,7 @@ mkdir ${WRK_DIR}/config
 # get environment/compilation files for this platform
 platform_cfg=${CCRNSRC}/CanESM/CONFIG/PLATFORM/${PLATFORM}
 cp ${platform_cfg}/*_environment ${WRK_DIR}/config/
-cp ${platform_cfg}/*_${COMPILER} ${WRK_DIR}/config/
+cp ${platform_cfg}/*.${COMPILER} ${WRK_DIR}/config/
 
 # To do:
 #   - all namelist should be treated in a consistent way and have a predictable names so 
