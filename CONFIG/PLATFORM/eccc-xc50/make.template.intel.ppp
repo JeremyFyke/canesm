@@ -1,0 +1,30 @@
+# Make variables for the intel compiler on the ppps
+#==================================================
+
+# Fortran
+FC = ifort
+FFLAGS_OPT = -O2
+FFLAGS_DEBUG = -O0 -g -traceback
+FFLAGS_FLOAT_CONTROL = -mp1 -fp-model strict
+FFLAGS_64BIT = -r8 -i8
+FFLAGS_MOD = -module
+FFLAGS_CPP = -fpp
+FFLAGS_OMP = -qopenmp
+FFLAGS_NETCDF = 
+FFLAGS_MPI = 
+FFLAGS_STATIC = -static
+FFLAGS_CANDIAG = -fpic
+FFLAGS =
+
+# C 
+CC = icc
+CFLAGS = 
+
+# Include Flags
+INCLUDEFLAGS =
+
+# Linking Flags
+LDFLAGS = 
+LDFLAGS_NETCDF = 
+LDFLAGS_CANDIAG_PLT = -L/space/hall3/sitestore/eccc/crd/ppp_src/ncar_lnx64_32_ifort_193/ncarg_4.4.2/lib -lncarg -lncarg_gks -lncarg_c -lX11 -lXext -lXau -lXdmcp
+
