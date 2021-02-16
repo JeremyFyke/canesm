@@ -1,0 +1,45 @@
+stages:
+  - merge
+  - dependencies
+  - build
+
+variables:
+  BUILD_CACHE: $CI_PROJECT_DIR/builds/
+  CI_TOOLS: $CI_PROJECT_DIR/ci_tools/
+  BUILDER: $CI_PROJECT_DIR/ci_tools/canesm-public-ci/canesm-ci/build-ci.py
+  UPSTREAM_BRANCH: gcc-compile
+
+before_script:
+
+cache:
+  paths:
+    - builds/
+    - ci_tools/
+
+merge_upstream:
+  before_script: &setup_upstream
+    - git submodule update --init --recursive
+    - git remote add upstream https://gitlab.com/cccma/canesm.git
+    - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$name.git'
+    - git fetch upstream
+    - git submodule foreach --recursive "git fetch upstream"
+  stage: merge
+  script:
+    - git merge upstream/$UPSTREAM_BRANCH
+    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
+
+get_canesm_ci_tools:
+  stage: dependencies
+  script:
+    - rm -rf $CI_TOOLS; mkdir -p $CI_TOOLS;
+    - cd $CI_TOOLS; git clone git@gitlab.com:aeshao/canesm-public-ci.git
+    - export PYTHONPATH=$CI_TOOLS/canesm-public-ci/canesm-ci/
+
+build:
+  before_script:
+    - *setup_upstream
+    - git merge upstream/$UPSTREAM_BRANCH
+    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
+  stage: build
+  script:
+    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 1 1
