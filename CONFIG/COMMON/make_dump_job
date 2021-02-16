@@ -42,8 +42,8 @@ month_rtdiag_start=${start_rtdiag_time[1]:-1}
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2003
-stop=2003
+start=2003:01
+stop=2003:12
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -354,7 +354,7 @@ fi
 
 # Archive/Delete netcdf files
 if [ $with_dump_nc -eq 1 ] || [ $with_del_nc -eq 1 ] ; then
-  DUMPDELNC="canesm_dumpdel_netcdf:12m"
+  DUMPDELNC="canesm_dumpdel_netcdf:${chunk_size}m"
 else
   DUMPDELNC=''
 fi

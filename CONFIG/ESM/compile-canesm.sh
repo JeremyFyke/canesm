@@ -1,22 +1,29 @@
 #! /bin/bash
 set -e
-# Compilation script for CanESM5
+# Compilation script for CanESM5 - ESM configuration
 
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] MODEL_JOB
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h]
 
   -d compile CanDIAG
   -a compile CanAM
   -c compile CanCPL
   -n compile CanNEMO
   -f force a clean compilation
+  -h display this usage message!
 
   If none of the flags are specified, compile all components reusing files that 
   may have already been generated.
-
-  MODEL_JOB job must be specified and exist.
 '
+#=======================================
+# Make sure the environment has been set
+#=======================================
+if [[ -z "$CCRNSRC" ]]; then
+    echo "The run code directory, CCRNSRC has not been set! Source env_setup_file and try again!"
+    exit 1
+fi
+
 #======================
 # Set Default variables
 #======================
@@ -40,17 +47,11 @@ while [[ "$#" -gt 0 ]] ; do
         -c) compile_cpl=1 ;;
         -n) compile_nemo=1 ;;
         -f) clean_compile=1 ;;
-         *) MODEL_JOB=$1 ;;
+        -h) echo $Usage; exit ;;
+         *) echo "Ignoring $1! The jobstring is no longer required!" ;;
     esac
     shift
 done
-
-# user must provide a jobstring file that is non-zero in size
-if [[ -z "$MODEL_JOB" ]] || [[ ! -s "$MODEL_JOB" ]]; then
-    echo "MODEL_JOB must be provided as a command line argument and be a file of non-zero size!"
-    echo "$Usage"
-    exit 1
-fi
 
 # set all compile flags to 1 if they are all 0.
 if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
@@ -63,15 +64,10 @@ echo compile_diags=$compile_diags
 echo compile_atmos=$compile_atmos
 echo compile_cpl=$compile_cpl
 echo compile_nemo=$compile_nemo
-echo MODEL_JOB=$MODEL_JOB
 
 #=======================
 # Setup Run Environment
 #=======================
-# Source the environment file. 
-#   - The path to the proper file is set when setup-canesm is called
-. REPLACEMENT_PATH_TO_SOURCE
-
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -79,6 +75,12 @@ echo MODEL_JOB=$MODEL_JOB
 agcm_target=${exec_strg_dir}/mc_${runid}_ab
 cpl_target=${exec_strg_dir}/mc_${runid}_cpl.exe
 nemo_target=${exec_strg_dir}/${nemo_exec}
+diag_bin_dir=${exec_strg_dir}/bin_diag
+
+# define the namelist that contains AGCM settings
+#   - this is used to generate the cpp "sizes" file, but eventually the AGCM
+#     should be updated to truely read these params in via a namelist read
+agcm_namelist=modl.dat_${runid}
 
 #==================================
 # Run code checking and update logs
@@ -96,13 +98,15 @@ if (( clean_compile == 1 )); then
     [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
 fi
 
-# generate sizes file to be used by AGCM, Coupler, and external coupler code in NEMO
+# generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
 if [[ ! -f "$cppdef_sizes_file" ]]; then
-    printf "\ngenerating $cppdef_sizes_file from $MODEL_JOB\n"
-    set_sizes $MODEL_JOB $cppdef_sizes_file
+    printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
+    source activate py3_canesm-inf_beta
+    set_sizes $agcm_namelist $cppdef_sizes_file
+    conda deactivate
 else
     printf "\n$cppdef_sizes_file already exists ...\n"
-    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $MODEL_JOB \n\n"
+    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
 fi
 
 # generate cpp file from canesm.cfg definitions
@@ -123,19 +127,65 @@ fi
 # Compile Diagnostics / Programs
 #-------------------------------
 if (( compile_diags == 1 )) ; then
-    # "clean" compile is not currently supported with diag programs, warn user
-    if (( clean_compile == 1 )); then 
-        printf "\nWarning: clean compile option is currently not supported by the diag program compilation\n\n"
+
+    # compare against reference library at CANDIAG_REF_PATH
+    user_candiag_src=${CCRNSRC}/CanESM/CanDIAG
+    user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
+    ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
+    candiag_updates=0
+
+    # create checksum files
+    get_candiag_checksum_file(){
+        src_dir=$1
+        md5sum_file=$2
+        invoke_dir=$(pwd)
+        cd $src_dir
+        find lssub lspgm -type f -exec md5sum {} + | sort -k 2 > $md5sum_file
+        md5sum diag_sizes.f90 >> $md5sum_file
+        cd $invoke_dir
+    }
+    get_candiag_checksum_file $user_candiag_src $user_tmp_md5sum_file
+    get_candiag_checksum_file $CANDIAG_REF_PATH $ref_tmp_md5sum_file
+
+    # check for differences
+    diff -u $user_tmp_md5sum_file $ref_tmp_md5sum_file > /dev/null 2>&1 || candiag_updates=1
+    rm -f $user_tmp_md5sum_file
+    rm -f $ref_tmp_md5sum_file
+
+    # if there are differences, recompile, else use precompiled version
+    CanDIAG_build_dir=${CCRNSRC}/CanESM/CanDIAG/build
+    cd $CanDIAG_build_dir
+    if (( candiag_updates == 1 )) || (( clean_compile == 1 )) ; then
+        echo "Compiling CanDIAG..."
+
+        # check if the reference library was previously linked in
+        if [[ -L "bin" ]]; then
+            make clean
+        fi
+
+        # clean if user requested it
+        if (( clean_compile == 1 )); then 
+            make clean
+        fi
+
+        source comp_env
+        make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        echo "Compiling CanDIAG - DONE!"
+    else
+        echo "Using CanDIAG Reference Library..."
+        make clean # clean existing dirs/links
+        ln -s ${CANDIAG_REF_PATH}/build/bin bin
+        ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
+        ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
     fi
-    echo "Compiling CanDIAG..."
-    compile_CanDIAG > .compile-canesm-candiag-$$.log 2>&1
+    cd $WRK_DIR
+
     # create merged diagnostic script
     make_merged_diag_script
-    echo "Compiling CanDIAG - DONE!"
 fi
 
 #---------------
-# Compile CanAM 
+# Compile CanAM
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
@@ -148,12 +198,12 @@ if (( compile_atmos == 1 )) ; then
     # setup build environment
     # compile and place into background
     #   - save happens below
-    (   cd $AGCM_build_dir;                                   \
-        source comp_env;                                      \
-        make agcm32bit=$agcm32bit                             \
-             CPP_CONFIG_FILE=$cppdef_config_file              \
-             CPP_SIZES_FILE=$cppdef_sizes_file                \
-             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1   \
+    (   cd $AGCM_build_dir;                                 \
+        source comp_env;                                    \
+        make agcm32bit=$agcm32bit                           \
+             CPP_CONFIG_FILE=$cppdef_config_file            \
+             CPP_SIZES_FILE=$cppdef_sizes_file              \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
     ) &
 fi
 
@@ -168,7 +218,7 @@ if (( compile_cpl == 1 )) ; then
 
     if (( clean_compile == 1 )); then
         # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$CPL_cppdef_sizes_link" ]] && rm $CPL_cppdef_sizes_link
+        [[ -f "$CPL_cppdef_sizes_link" ]]  && rm $CPL_cppdef_sizes_link
         [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
     fi
 
@@ -223,19 +273,23 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 # create symlinks to build directories and store required executables
 if (( compile_atmos == 1 )) ; then
-    rm -f build_agcm ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target
+    rm -f build_agcm    ; ln -s $AGCM_build_dir build_agcm
+    rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target
 fi
 if (( compile_cpl == 1 )) ; then
     rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    rm -f $cpl_target ; ln -s ${CPL_build_dir}/CPL $cpl_target
+    rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target
+fi
+if (( compile_diags == 1 )) ; then
+    rm -f build_diag    ; ln -s $CanDIAG_build_dir build_diag
+    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
 fi
 
-#===========================================================
-# Bundle Execs into tar file and save for archiving purposes
-#===========================================================
+#========================================================================
+# Bundle Execs into directory on $RUNPATH and save for archiving purposes
+#========================================================================
 # NOTE: this is only done to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved tar file
+#   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
 if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 )); then
 
     # check that the target exists, else skip bundling
@@ -243,12 +297,13 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     targets="$agcm_target $cpl_target $nemo_target"
     for target in $targets; do
         if ! [[ -f $target ]]; then
-            echo "$target doesn't exist or points to a broken link! Skipping exec bundling..."
+            echo "$target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
+            echo "It is likely that the compilation failed for $target!"
             exit
         fi
     done
 
-	# derive date string and set file prefix
+    # derive date string and set file prefix
     #---------------------------------------
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
@@ -263,18 +318,16 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    tar_prefix=mc_${runid}_${save_year}_m${save_mnth}
+    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
 
-    # create exetar file and save
-    #-----------------------------
+    # create exe directory and save
+    #------------------------------
     cd $exec_strg_dir
-    cp $nemo_target exetar_nemo.exe
-    cp $agcm_target exetar_GCM
-    cp $cpl_target exetar_cpl_main
-    tar -czvf ${tar_prefix}_exetar.tar.gz exetar_*
-    save ${tar_prefix}_exetar.tar.gz ${tar_prefix}_exetar.tar.gz
-    rm -f ${tar_prefix}_exetar.tar.gz
-    rm -f exetar_*
+    mkdir $stored_exe_dir
+    cp $nemo_target $stored_exe_dir
+    cp $agcm_target $stored_exe_dir
+    cp $cpl_target $stored_exe_dir
+    save $stored_exe_dir $stored_exe_dir
+    rm -rf $stored_exe_dir
     cd -
 fi
-

@@ -39,8 +39,8 @@ month_rtdiag_start=${start_rtdiag_time[1]:-1}
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2003
-stop=2003
+start=2003:01
+stop=2003:12
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -238,6 +238,8 @@ cat >> $jobdefs << end_jobdefs
   months_run=$months_run
   months_gcm=$months_gcm
   chunk_size=$chunk_size
+  start=$start
+  stop=$stop
   rtd_xtrachem=$rtd_xtrachem
   rtd_ssvars=$rtd_ssvars
   keep_old_rtdiag=$keep_old_rtdiag
@@ -556,7 +558,7 @@ fi
 
 # Convert subset of output to netcdf files
 if [ $with_netcdf_conv -eq 1 ]; then
-  NETCDFCONV="canesm_netcdf_conv:12m"
+  NETCDFCONV="canesm_netcdf_conv:${chunk_size}m"
 else
   NETCDFCONV=""
 fi
