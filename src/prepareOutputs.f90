@@ -1706,7 +1706,7 @@ contains
 
     use classStateVars, only : class_rot
     use ctemStateVars,  only : vrot, c_switch !, resetdaily, ctem_grd ctem_tile,
-    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, seed, convertkgC
+    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, seed, convertkgC, iccp2
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -2743,6 +2743,12 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
+                do k = 1,iccp2
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_d',timeStamp,'cSoilperlay',[soilcmasrow(i,m,k,:)])
+                end do
+
                 if (Ncycle_on) then
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d',timeStamp,'nLeaf',[ngleafmasrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_d',timeStamp,'nbLeaf',[nbleafmasrow(i,m,:)])
@@ -5907,7 +5913,7 @@ contains
           deallocate(bulkSoilCarbon)
           deallocate(bulkLitterResp)
           deallocate(bulkSoilResp)
-
+        
           call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr'  ,timeStamp,'vcmax0',[vcmax0_yr(i,m,:)])
           if (Ncycle_on) then
             !call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_yr',timeStamp,'bnf',[bnf_yr(i,m,:)])

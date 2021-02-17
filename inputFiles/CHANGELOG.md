@@ -2,6 +2,13 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+## 1.0.3
+
+### Add in the temperate deciduous broadleaf sites from Asaadi et al. (2018): US-MMS, US-Ha1, US-UMB
+
+- To check on the non-structural carbohydrates parameterization we need to have the US-MMS, US-Ha1, US-UMB sites integrated into the benchmarking. 
+- Note that the sites are not setup exactly the same if better information was found or errors were corrected. See each sites yaml file for any relevant info.
+
 ## 1.0.2
 
 ### Expand PFT arrays from 9 PFTs to 12 (Feb 9 2021)

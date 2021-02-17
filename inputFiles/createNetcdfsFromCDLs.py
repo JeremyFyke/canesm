@@ -2,7 +2,9 @@ import os, fnmatch
 from os.path import splitext
 import sys
 
-# NOTE: Thisassumes you have nco installed and available (uses ncgen)
+# NOTE: This assumes you have nco installed and available (uses ncgen)
+
+# JM Feb 2021
 
 # This script is used to convert the cdl files tracked by git into 
 # netcdf files for model ingestion. 

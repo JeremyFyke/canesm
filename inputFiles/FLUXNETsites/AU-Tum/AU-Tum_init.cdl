@@ -25,7 +25,7 @@ variables:
 	double ALBS(tile, lat, lon) ;
 		ALBS:_FillValue = -999. ;
 		ALBS:units = "-" ;
-		ALBS:long_name = "Soil drainage index" ;
+		ALBS:long_name = "Snow albedo" ;
 	int icp1(icp1) ;
 		icp1:standard_name = "physics (CLASS) PFTs plus bareground" ;
 	double ALIC(tile, icp1, lat, lon) ;
