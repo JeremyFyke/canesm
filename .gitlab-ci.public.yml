@@ -1,3 +1,5 @@
+image: swartn/canesm-docker
+
 stages:
   - merge
   - dependencies
@@ -32,7 +34,7 @@ get_canesm_ci_tools:
   stage: dependencies
   script:
     - rm -rf $CI_TOOLS; mkdir -p $CI_TOOLS;
-    - cd $CI_TOOLS; git clone git@gitlab.com:aeshao/canesm-public-ci.git
+    - cd $CI_TOOLS; git clone https://gitlab.com/aeshao/canesm-public-ci.git 
     - export PYTHONPATH=$CI_TOOLS/canesm-public-ci/canesm-ci/
 
 build:
