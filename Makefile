@@ -135,6 +135,7 @@ else ifeq ($(mode), ppp_serial_intel)
 	ODIR = objectFiles_intel
 	# Fortran Flags.
 	FFLAGS = -r8 -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	FFLAGS = -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	ifeq ($(debug), on)
 		FFLAGS = -r8 -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	endif

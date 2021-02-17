@@ -1116,7 +1116,7 @@ contains
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
                         ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &
-                        ltresveg, scresveg, dayl, dayl_max, ngleafmas, ngleafmas_g, &
+                        ltresveg, scresveg, dayl, dayl_max, psisat, bi, ngleafmas, ngleafmas_g, &
                         ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, &
                         nstemmass, nstemmass_g, nstemmass_ns, nstemmass_s, &
                         nrootmass, nrootmass_g, nrootmass_ns, nrootmass_s, &
