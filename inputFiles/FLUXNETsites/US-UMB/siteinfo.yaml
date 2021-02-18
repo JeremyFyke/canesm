@@ -9,7 +9,7 @@ end: 2014
 ZRFH: 46
 ZRFM: 46
 PFTs: "1.0 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
 notes: "US-UMB site is located within a protected forest owned by the University of Michigan and consists of mid-aged northern hardwoods, conifer understory, aspen, and old-growth hemlock.
 
 Note: This is different soil textures (sand/clay) than Asaadi et al. (2018) since I found textures in Gough et al. (2002). Also I increase the ZRFM and ZRFH from 40 to 46 m due to value in Gough et al. (2000). The SDEP was 2.5 m but SoilGrids250m predicts 32.72 m. Gough et al. does say that it is 'on a level to gently sloping high outwash plain derived from glacial drift', so the deeper value seems probable.

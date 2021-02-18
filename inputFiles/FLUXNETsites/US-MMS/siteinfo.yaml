@@ -9,7 +9,7 @@ end: 2014
 ZRFH: 46
 ZRFM: 46
 PFTs: "1.0 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
 notes: "The US-MMS site is owned by the Indiana Department ofNatural Resources. Many of the trees in the tower footprintare  60–80  years  old.  Today,  the  forest  is  a  secondary  suc-cessional  broadleaf  forest  within  the  maple–beech  to  oak–hickory transition zone of the eastern deciduous forest.
 
 Note: This is different soil textures (sand/clay) than Asaadi et al. (2018) since I found textures in Curtis et al. (2002). Also I increase the ZRFM and ZRFH from 40 to 46 m due to value in Schmid et al. (2000). The SDEP was 2.5 m but SoilGrids250m predicts 10.02 m. Schmid et al. does say that it was just south of the limit of the Wisconsian glaciation. Since it was not glaciated but at the edge, the deeper value seems probable.

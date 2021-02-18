@@ -9,7 +9,7 @@ end: 2012
 ZRFH: 29.0
 ZRFM: 29.0
 PFTs: "0.95 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
 notes: "The US-Ha1 site is owned by Harvard University. Most of its surrounding area was cleared for agriculture during European settlement in 1600–1700. The trees at the site have been regrowing since before 1900. Climate measurements have been made at the Harvard Forest since 1964.
 
 The area surrounding the tower is dominated by red oak (Quercus rubra) and redmaple (Acer rubrum), with scattered stands of Easternhemlock (Tsuga canadensis), white pine (Pinus strobus)and red pine (P. resinosa).
