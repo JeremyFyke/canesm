@@ -2,6 +2,14 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+## 1.0.4 
+
+### Add in 7 shrub sites from the FLUXNET2015 dataset (DK-ZaH, ES-Amo, ES-LJu, IT-Noe, US-SRC, US-Sta, US-Whs) and the Daring Lake dwarf-shrub tundra site (CA-DL1)
+
+### Correct setup for the Siberian deciduous needleleaf forest site RU-SkP 
+
+- The site is a Larch forest, but was previously set up as 100% DCD-CLD BdlTr. Now it is changed to 100% DCD NdlTr.
+
 ## 1.0.3
 
 ### Add in the temperate deciduous broadleaf sites from Asaadi et al. (2018): US-MMS, US-Ha1, US-UMB
