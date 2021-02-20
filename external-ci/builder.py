@@ -75,7 +75,7 @@ class ocean_stage(stage):
     build_directory = f'{platform.ocean_source}/nemo/CONFIG/{experiment.ocean_config}/BLD/bin'
 
     if (os.path.exists(f'{build_directory}/nemo.exe')):
-      shutil.copy(f'{build_directory}/nemo.exe',experiment.exe_paths['ocean'])
+      shutil.copy(f'{build_directory}/nemo.exe',experiment.built_exes['ocean'])
     else:
       print(output.stdout)
       print(output.stderr)

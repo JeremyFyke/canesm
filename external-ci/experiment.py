@@ -38,14 +38,18 @@ class experiment(ABC):
   run_command = None
 
   def setup_run_directory(self, platform):
-    files = os.listdir(f'{platform.data_directory}/{self.data_directory_name}')
+    print(platform.data_directory)
+    source_data = f'{platform.data_directory}/{self.data_directory_name}'
+    files = os.listdir(source_data)
+    if os.path.exists(self.run_directory):
+      shutil.rmtree(self.run_directory)
     os.makedirs(self.run_directory,exist_ok=True)
     for file in files:
       basename = os.path.basename(file)
       if basename in self.modifiable_files.keys():
-        shutil.copyfile(file,self.run_directory)
+        shutil.copy(f'{source_data}/{file}',self.run_directory)
       else:
-        os.symlink(file, f'{self.run_directory}/{basename}')
+        os.symlink(f'{source_data}/{file}', f'{self.run_directory}/{basename}')
 
   def configure(self):
     """
@@ -58,8 +62,9 @@ class experiment(ABC):
 
     for file, values in self.modifiable_files.items():
       for key, replacement in values.items():
+        value = replacement['replacement']
         subprocess.run(
-          f"sed -i 's/{key}/{replacement}/' {self.run_directory}/{file}",
+          [f"sed -i 's/{key}/{value}/' {self.run_directory}/{file}"],
           shell=True
         )
 
@@ -73,14 +78,18 @@ class experiment(ABC):
     """
 
     run_command = self.run_command.format(
+      agcm_exe = self.cached_exes['atmosphere'],
+      cpl_exe  = self.cached_exes['coupler'],
+      ocn_exe  = self.cached_exes['ocean'],
       num_atm_ranks = num_atmosphere_nodes,
       cpl_ranks = 1,
       ocn_ranks = num_ocean_ranks
     )
+    print(platform.unlimit_stacksize_cmd, run_command)
     output = subprocess.run(
-      f'{self.unlimit_stacksize_cmd}; {run_command}',
+      [f'{platform.unlimit_stacksize_cmd}; {run_command}'],
       cwd=self.run_directory,
-      capture_out=True,
+      capture_output=True,
       shell=True,
       text=True)
 
@@ -93,7 +102,7 @@ class experiment(ABC):
 
   def test_regression(self, platform):
     check_regression = {}
-    for checksum_file in checksum_files:
+    for checksum_file in self.checksum_files:
       check_regression[checksum_file] = not filecmp.cmp(
         f'{self.run_directory}/{checksum_file}',
         f'{platform.canesm_source}/external-ci/answers/{platform.name}/{checksum_file}'

@@ -27,7 +27,7 @@ def main( args ):
 
   # Copy the builds to a cached directory
   for exp in experiments:
-    for exe in exp.exe_paths.keys():
+    for exe in exp.built_exes.keys():
       shutil.copyfile(exp.built_exes[exe], exp.cached_exes[exe])
 
   print(f'All builds completed in: {time.time()-start:.2f} seconds')

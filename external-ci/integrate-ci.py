@@ -24,9 +24,10 @@ def main( args ):
 
   for exp in experiments:
     start_exp = time.time()
-    exp.setup_run_directory(platform)
-    exp.configure(platform)
-    exp.test_regression()
+    exp.setup_run_directory(this_platform)
+    exp.configure()
+    exp.integrate(this_platform,args.num_atmosphere_nodes,args.num_ocean_ranks)
+    exp.test_regression(this_platform)
     print(f'{exp.name} completed in {time.time()-start_exp} seconds')
 
   print(f'All builds completed in: {time.time()-start:.2f} seconds')
@@ -34,6 +35,7 @@ def main( args ):
 if __name__ == '__main__':
   parser = argparse.ArgumentParser(description='Handles the build stage of the Gitlab CI')
   parser.add_argument('cache_dir', help='Path to the Gitlab CI cache')
+  parser.add_argument('canesm_source', help='The path where the CanESM source code is located')
   parser.add_argument('platform', help='The identifier for the platform to run on')
   parser.add_argument('experiments', help='Experiment names to run')
   parser.add_argument('num_atmosphere_nodes', help='Number of atmosphere nodes')
