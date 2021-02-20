@@ -67,7 +67,9 @@ class ocean_stage(stage):
       './makenemo',
       f'-j {os.cpu_count()}',
       f'-n {experiment.ocean_config}',
-      f'-m {platform.nemo_arch}']),
+      f'-m {platform.nemo_arch}',
+       'add_key "key_nosignedzero"'
+      ]),
       cwd=f'{platform.ocean_source}/nemo/CONFIG/',
       capture_output=True,
       shell=True,

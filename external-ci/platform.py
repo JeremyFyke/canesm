@@ -48,7 +48,7 @@ class gcp_ubuntu_gnu(platform):
   env_vars_run = {
     'F_UFMTENDIAN':'big',
     'OMP_STACKSIZE':'1G',
-    'OMP_NUM_THREADS':2
+    'OMP_NUM_THREADS':'2'
   }
   unlimit_stacksize_cmd = 'ulimit -s unlimited'
 

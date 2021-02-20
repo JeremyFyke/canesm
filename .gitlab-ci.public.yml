@@ -11,20 +11,13 @@ variables:
   INTEGRATOR: $CI_PROJECT_DIR/external-ci/integrate-ci.py
   UPSTREAM_BRANCH: gcc-compile
 
-before_script:
-
-cache:
-  paths:
-    - builds/
-    - ci_tools/
-
 merge_upstream:
   before_script: &setup_upstream
-    - git submodule update --init --recursive
+    - git submodule update --init --recursive > /dev/null
     - git remote add upstream https://gitlab.com/cccma/canesm.git
     - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$name.git'
-    - git fetch upstream
-    - git submodule foreach --recursive "git fetch upstream"
+    - git fetch upstream > /dev/null
+    - git submodule foreach --recursive "git fetch upstream" > /dev/null
   stage: merge
   script:
     - git merge upstream/$UPSTREAM_BRANCH
@@ -34,16 +27,21 @@ merge_upstream:
 build:
   before_script: &merge_upstream
     - *setup_upstream
+    - mkdir $BUILD_CACHE
     - git merge upstream/$UPSTREAM_BRANCH
     - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
     - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
   stage: build
+  artifacts:
+    paths:
+      - $BUILD_CACHE/
+    expire_in: 1 week
   script:
-    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 1
+    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
 
 regression:
   before_script:
     - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
   stage: regression
   script:
-    - python 3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 1
+    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6

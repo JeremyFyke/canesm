@@ -38,7 +38,6 @@ class experiment(ABC):
   run_command = None
 
   def setup_run_directory(self, platform):
-    print(platform.data_directory)
     source_data = f'{platform.data_directory}/{self.data_directory_name}'
     files = os.listdir(source_data)
     if os.path.exists(self.run_directory):
@@ -76,16 +75,18 @@ class experiment(ABC):
     :param num_ocean_ranks: Number of MPI ranks of the ocean
     :raises ExperimentError: Raised if integration failed
     """
+    for key, value in platform.env_vars_run.items():
+        os.environ[key] = value
 
-    run_command = self.run_command.format(
-      agcm_exe = self.cached_exes['atmosphere'],
-      cpl_exe  = self.cached_exes['coupler'],
-      ocn_exe  = self.cached_exes['ocean'],
-      num_atm_ranks = num_atmosphere_nodes,
-      cpl_ranks = 1,
-      ocn_ranks = num_ocean_ranks
-    )
-    print(platform.unlimit_stacksize_cmd, run_command)
+    if self.is_coupled:
+        run_command = self.run_command.format(
+          agcm_exe = self.cached_exes['atmosphere'],
+          cpl_exe  = self.cached_exes['coupler'],
+          ocn_exe  = self.cached_exes['ocean'],
+          num_atm_ranks = num_atmosphere_nodes,
+          cpl_ranks = 1,
+          ocn_ranks = num_ocean_ranks
+        )
     output = subprocess.run(
       [f'{platform.unlimit_stacksize_cmd}; {run_command}'],
       cwd=self.run_directory,
@@ -97,6 +98,7 @@ class experiment(ABC):
       output.check_returncode()
       print(f'Experiment {self.name} completed successfully', flush=True)
     except:
+      print(output.stdout)
       print(output.stderr, flush=True)
       raise IntegrationError(f'Experiment {self.name} FAILED')
 
@@ -129,8 +131,8 @@ class coupled_experiment(experiment):
   )
 
   checksum_files = [
-    'ocean.final.state',
-    'atmosphere.final.state'
+    'final.state',
+    'agcm.final.state'
   ]
 
   # Choose all the files that can be modified. The nested directory specifies
@@ -139,7 +141,7 @@ class coupled_experiment(experiment):
     'modl.dat':{
       '194472000':{
         'description':'KFINAL: the final timestep of the atmosphere (6 hours)',
-        'replacement':'194472000'
+        'replacement':'194436984'
       }
     },
     'namelist':{

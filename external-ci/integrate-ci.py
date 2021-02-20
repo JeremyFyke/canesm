@@ -28,9 +28,10 @@ def main( args ):
     exp.configure()
     exp.integrate(this_platform,args.num_atmosphere_nodes,args.num_ocean_ranks)
     exp.test_regression(this_platform)
-    print(f'{exp.name} completed in {time.time()-start_exp} seconds')
+    print(f'{exp.name} completed in {time.time()-start_exp:.2f} seconds')
 
-  print(f'All builds completed in: {time.time()-start:.2f} seconds')
+  print('---')
+  print(f'All experiments completed in: {time.time()-start:.2f} seconds')
 
 if __name__ == '__main__':
   parser = argparse.ArgumentParser(description='Handles the build stage of the Gitlab CI')
