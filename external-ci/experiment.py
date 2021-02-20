@@ -99,7 +99,7 @@ class experiment(ABC):
       )
 
     if any(check_regression.values()):
-      for checksum_file, regression in checksum_files.items:
+      for checksum_file, regression in self.checksum_files.items():
         if regression:
           with open(f'{self.run_directory}/{checksum_file}') as f:
             lines = f.readlines()
