@@ -808,6 +808,13 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                           MIN(ZPOND(I),1.0E-2) * 100.0
             TCTOPG(I,J) = TCTOPC(I,J)
           end if
+          ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0.005) then
+            TCTOPG(I,J) = TCDRY
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0.005) then
+            TCTOPC(I,J) = TCDRY
+          end if
         else
           SATRAT = MIN((THLIQG(I,J) + THICEG(I,J)) / &
                    THPOR(I,J),1.0)
@@ -839,6 +846,13 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
             TCTOPC(I,J) = TCTOPC(I,J) + (TCW - TCTOPC(I,J)) * &
                           MIN(ZPOND(I),1.0E-2) * 100.0
             TCTOPG(I,J) = TCTOPC(I,J)
+          end if
+          ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0.005) then
+            TCTOPG(I,J) = TCDRY
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0.005) then
+            TCTOPC(I,J) = TCDRY
           end if
         end if
 
@@ -879,6 +893,13 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCTOPC(I,J) = TCTOPC(I,J) + (TCW - TCTOPC(I,J)) * &
                         MIN(ZPOND(I),1.0E-2) * 100.0
           TCTOPG(I,J) = TCTOPC(I,J)
+        end if
+        ! include effect of DSL on thermal conductivity of the top soil layer 
+        if (J == 1 .and. DSL(I) > 0.005) then
+          TCTOPG(I,J) = TCDRY
+        end if
+        if (J == 1 .and. DSLC(I) > 0.005) then
+          TCTOPC(I,J) = TCDRY
         end if
       end if
     end do
