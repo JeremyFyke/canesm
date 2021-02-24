@@ -770,6 +770,7 @@ module classStateVars
     real, allocatable, dimension(:) :: ALSNOACC_MO  !< Snow albedo [ ]
     real, allocatable, dimension(:) :: GROUNDEVAP   !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
     real, allocatable, dimension(:) :: CANOPYEVAP   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, allocatable, dimension(:) :: TSURFACC_MO     !< Ground surface temperature [K]
     integer, allocatable, dimension(:) :: altotcntr_m !< Used to count the number of time steps with the sun above the horizon
 
     ! allocated with nlat,ignd:
@@ -1312,6 +1313,7 @@ contains
              class_out%GROUNDEVAP (nlat), &
              class_out%CANOPYEVAP (nlat), &
              class_out%altotcntr_m (nlat), &
+             class_out%TSURFACC_MO (nlat), &
 
     ! allocated with nlat,ignd:
              class_out%TBARACC_MO (nlat,ignd), &
@@ -1620,6 +1622,7 @@ contains
       class_out%ALSNOACC_MO(I) = 0.
       class_out%altotcntr_m(i) = 0
       class_out%MRSO_MO(i) = 0.
+      class_out%TSURFACC_MO(I) = 0.
 
       do J = 1,IGND
         class_out%TBARACC_MO(I,J) = 0.
