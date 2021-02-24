@@ -1093,7 +1093,7 @@ contains
 
   subroutine class_monthly_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, NDAY, nltest, nmtest, lastDOY)
 
-    use classStateVars, only : class_out, resetClassMon, class_rot
+    use classStateVars, only : class_out, resetClassMon, class_rot, class_gat
     use classicParams,  only : nmon, monthend, nmos, ignd, SBC, DELT, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
@@ -1126,6 +1126,11 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
+    TSFSGAT => class_gat%TSFSGAT,                       & !< real, dimension(:,:) : Ground surface temperature over subarea [K]
+    FG => class_gat%FG,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - bare ground [ ]
+    FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ]
+    FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
+    FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
     TBARROT         => class_rot%TBARROT,               & !< real, dimension(:,:,:):
     THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:):
     THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:):
@@ -1190,7 +1195,8 @@ contains
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) :
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) :
     MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) :
-    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) :
+    MRSOL_MO          => class_out%MRSOL_MO,            & !< real, dimension(:,:) :
+    TSURFACC_MO       => class_out%TSURFACC_MO          & !< real, dimension(:) : Ground surface temperature[K]
     )
 
     ! ------------
@@ -1228,6 +1234,8 @@ contains
       FTABLE_tmp = FTABLE_tmp + FTABLE(I,M) * FAREROT(I,M)
       GROUNDEVAP(I) = GROUNDEVAP(I) + (QFGROT(I,M) + QFNROT(I,M)) * FAREROT(I,M) ! ground evap includes both evap and sublimation from snow
       CANOPYEVAP(I) = CANOPYEVAP(I) + (QFCLROT(I,M) + QFCFROT(I,M)) * FAREROT(I,M) ! canopy evap includes both evap and sublimation
+      ! Find the surface temperature for the grid average over all subareas (1-4)
+      TSURFACC_MO(I) = TSURFACC_MO(I) + FCS(I) * TSFSGAT(I,1) + FGS(I) * TSFSGAT(I,2) + FC(I) * TSFSGAT(I,3) + FG(I) * TSFSGAT(I,4)
 
       if (SNOROT(I,M) > 0.0) then
         WSNOACC_MO(I) = WSNOACC_MO(I) + WSNOROT(I,M) * FAREROT(I,M)
@@ -1308,6 +1316,7 @@ contains
         TRANSPACC_MO(I) = TRANSPACC_MO(I)/real(NDMONTH)
         GROUNDEVAP(I) = GROUNDEVAP(I) /real(NDMONTH)
         CANOPYEVAP(I) = CANOPYEVAP(I) /real(NDMONTH)
+        TSURFACC_MO(I) = TSURFACC_MO(I)/real(NDMONTH)
 
         do J = 1,IGND
           TBARACC_MO(I,J) = TBARACC_MO(I,J)/real(NDMONTH)
@@ -1359,6 +1368,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_mo',timeStamp,'ftablemin', [FTABLE_MIN_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wue_mo' ,timeStamp,'wue', [tovere])
         ! tovere
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'tsurf_mo'  ,timeStamp,'ts', [TSURFACC_MO(I)])
 
         call resetClassMon(nltest)
 
