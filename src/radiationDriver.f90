@@ -35,7 +35,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                             IDAY, ILG, IL1, IL2, NBS, &
                             JL, N, IC, ICP1, IG, IDISP, IZREF, &
                             IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                            ISNOALB, ALVSCTM, ALIRCTM, ipeatland)
+                            ISNOALB, ALVSCTM, ALIRCTM, ipeatland, &
+                            DSL, DSLC)  !added variables for DSL effect on albedo
 
   !     * OCT  3/16 - J.Melton    Implementing Yuanqiao Wu's peatland code, added
   !                               ipeatland
@@ -344,6 +345,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
   real, intent(in) :: PSIWLT(ILG,IG)   !< Soil moisture suction at wilting point [m]
   real, intent(in) :: HCPS  (ILG,IG)   !< Volumetric heat capacity of soil particles \f$[J m^{-3}]\f$
+  real, intent(in) :: DSL (ILG)        !< Thickness of dry surface layer (GM, Feb2021)
+  real, intent(in) :: DSLC (ILG)       !< Thickness of dry surface layer under canopy (GM, Feb2021)
   !
   integer, intent(in)   :: ISAND (ILG,IG)  !< Sand content flag
   !
@@ -495,7 +498,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                     ALGWV, ALGWN, ALGDV, ALGDN, &
                     THLIQ, FSNOW, ALVSC(1,ICP1), ALIRC(1,ICP1), &
                     FCANMX(1, ICP1), AGVDAT, AGIDAT, FG, ISAND, &
-                    ILG, IG, IL1, IL2, JL, IALG)
+                    ILG, IG, IL1, IL2, JL, IALG, &
+                    DSL, DSLC)
 
 
   !     * SNOW ALBEDOS AND TRANSMISSIVITY.

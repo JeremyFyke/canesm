@@ -6,7 +6,8 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
                          ALGWV, ALGWN, ALGDV, ALGDN, &
                          THLIQ, FSNOW, ALVSU, ALIRU, FCMXU, &
                          AGVDAT, AGIDAT, FG, ISAND, &
-                         ILG, IG, IL1, IL2, JL, IALG)
+                         ILG, IG, IL1, IL2, JL, IALG, &
+                         DSL, DSLC)
   !
   !     * DEC 15/16 - D.VERSEGHY. ASSIGN ROCK ALBEDO USING SOIL COLOUR
   !     *                         INDEX INSTEAD OF VIA LOOKUP TABLE.
@@ -84,6 +85,8 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   real, intent(in) :: AGIDAT(ILG)    !< Assigned value of near-IR albedo of ground – optional [ ]
   real, intent(in) :: FG    (ILG)    !< Fractional coverage of bare soil on modelled area \f$[ ] (X_g)\f$
   real, intent(in) :: FSNOW (ILG)    !< Fractional coverage of snow on modelled area  [  ]
+  real, intent(in) :: DSL (ILG)      !< Thickness of dry surface layer (GM, Feb2021)
+  real, intent(in) :: DSLC (ILG)     !< Thickness of dry surface layer under canopy (GM, Feb2021)
   !
   integer, intent(in) :: ISAND (ILG, IG)!< Soil type flag based on sand content, assigned in subroutine soilProperties
   !
@@ -164,6 +167,10 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
         else if (THLIQ(I,1) <= 0.22) then
           ALVSG(I) = ALGDV(I)
           ALIRG(I) = ALGDN(I)
+        ! added effect of DSL on albedo due to drying of the surface (GM, Feb2021)  
+        else if (DSL(I) > 0.005) then
+          ALVSG(I) = ALGDV(I)
+          ALIRG(I) = ALGDN(I)  
         else
           ALVSG(I) = THLIQ(I,1) * (ALGWV(I) - ALGDV(I)) / 0.04 + &
                      ALGDV(I) - 5.50 * (ALGWV(I) - ALGDV(I))
