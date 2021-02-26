@@ -33,15 +33,16 @@
 # where <r4> is:
 # on               - compiles the code with default real type set to 4-bytes long, 
 #                    otherwise "off" if not defined (i.e. 8-bytes is the default)
-#                    *** NB: Only supported for Intel compilers on the ppp/supercomputer.
 
-# The "cray" mode uses the native Cray compiler on the supercomputers. It still requires testing.
+# The "cray" mode uses the native Cray compiler on the supercomputers. 
+# It still requires testing and debug/r4 switches are not yet supported.
 
 # ==================================================================================================================
 
 # Modifications: 
-#   Ed Chan, Dec 2020.
-#     - Added option to compile 32-bit reals instead of 64-bit for Intel compilers.
+#   Ed Chan, Feb 2021.
+#     - Added option to compile reals in 32-bit precision instead of 64-bit.
+#     - Stopped initializing variables to zero by the compiler.
 #   Ed Chan, Nov 2020.
 #     - Added debugging options.
 #     - Added serial mode for ppp Intel compiler. 
@@ -85,7 +86,15 @@ ifeq ($(r4), on)
 	label=_32bit
 	ODIR=objectFiles_$(mode)_32bit
 else
-	R8 = -r8
+	ifeq ($(mode), parallel)
+                R8 = -fdefault-real-8
+        else ifeq ($(mode), serial)
+                R8 = -fdefault-real-8
+        else ifeq ($(mode), ppp_serial)
+		R8 = -fdefault-real-8
+	else
+		R8 = -r8
+	endif
 endif
 
 # Set variables based on the "mode" specified.
@@ -98,8 +107,8 @@ ifeq ($(mode), supercomputer)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags.
-	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
-	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -traceback -module $(ODIR)
+	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
 		FFLAGS = -DPARALLEL $(R8) -g -O0 -mp1 -axSKYLAKE-AVX512 -align array64byte -init=snan,arrays -traceback -module $(ODIR)
 	endif
@@ -108,7 +117,8 @@ else ifeq ($(mode), cray)
 	# Include/library flags should NOT be specified as the appropriate ones should be available via the loaded module.
 	COMPILER = ftn
 	# Fortran Flags. Note: -g prevents most optimizations, -rm gives listings.
-	FFLAGS = -DPARALLEL -s real64 -e0 -ez -O2 -g
+	#FFLAGS = -DPARALLEL -s real64 -e0 -ez -O2 -g
+	FFLAGS = -DPARALLEL -s real64 -O2 -g
 else ifeq ($(mode), ppp)
         # NB: Support for parallel netCDF library must first be enabled prior to running make via:
         #     . ssmuse-sh -x hpco/exp/hdf5-netcdf4/parallel/openmpi-3.1.2/static/intel-19.0.3.199/01
@@ -116,8 +126,8 @@ else ifeq ($(mode), ppp)
         # Include/library flags for Open MPI should NOT be specified as the appropriate ones should be available via the wrapper.
 	COMPILER = mpif90
         # Fortran Flags.
-	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
-	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
+	#FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -init=arrays -init=zero -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL $(R8) -g -O2 -mp1 -xCORE-AVX2 -align array64byte -traceback -module $(ODIR)
 	ifeq ($(debug), on)
 		FFLAGS = -DPARALLEL $(R8) -g -O0 -init=snan,arrays -traceback -fpe0 -module $(ODIR)
 	endif
@@ -127,9 +137,9 @@ else ifeq ($(mode), parallel)
         # Parallel compiler.
 	COMPILER = mpif90
         # Fortran Flags. The following is specific to the gfortran compiler.
-	FFLAGS = -DPARALLEL -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -DPARALLEL -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -DPARALLEL -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+		FFLAGS = -DPARALLEL -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	endif
         # Include Flags.
 	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
@@ -138,11 +148,11 @@ else ifeq ($(mode), parallel)
 else ifeq ($(mode), ppp_serial)
 	# Serial gfortran compiler for ppp. 
 	COMPILER = gfortran
-	ODIR = objectFiles
+	ODIR = objectFiles$(label)
 	# Fortran Flags.
-	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
 	IFLAGS = -I$(CPATH)
@@ -163,11 +173,11 @@ else
 	# Serial compiler.
 	COMPILER = gfortran
 	mode = serial
-	ODIR = objectFiles
+	ODIR = objectFiles$(label)
 	# Fortran Flags.
-	FFLAGS = -O3 -g -fdefault-real-8 -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
 	IFLAGS = -I/usr/include
