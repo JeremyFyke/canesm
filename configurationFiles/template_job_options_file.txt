@@ -199,6 +199,7 @@
     JDENDD = 30 ,              ! day of the year to stop writing the daily output
     JDSTY = 1902 ,              ! simulation year (iyear) to start writing the daily output
                                 ! **If metLoop > 1, this must equal readMetStartYear**
+                                ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**
     JDENDY = 1903 ,             ! simulation year (iyear) to stop writing the daily output
 
     domonthoutput = .true. ,    ! Switch for making monthly output files 
