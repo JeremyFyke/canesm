@@ -8,16 +8,16 @@ start: 2003
 end: 2010
 ZRFH: 24
 ZRFM: 24
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.9801 NdlEvgTr, 0.0099 NdlDcdTr, 0.01 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Boreal black spruce forest - Canada
-
 
 General:
 
 - 24 m tower, canopy at 13.8 m
 
+Organic layers are 15–40 cm deep except where bedrock is apparent near the surface (<5 cm) and where intermittent creeks flow (>40 cm). The parent material has a silty‐sand texture with a moderate stone content. Drainage is good to moderate and the water table is usually at least 50 cm deep.
 
 Vegetation:
 

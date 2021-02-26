@@ -8,11 +8,10 @@ start: 2004
 end: 2014
 ZRFH: 25
 ZRFM: 25
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "NdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Czech Republic
-
 
 Vegetation:
 

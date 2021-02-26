@@ -8,7 +8,7 @@ start: 1996
 end: 2014
 ZRFH: 42
 ZRFM: 42
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.85347 NdlEvgTr, 0.12753 NdlDcdTr, 0.019 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Evergreen Needleleaf Forest - East Germany
@@ -89,6 +89,9 @@ Climate:
 - area subject to episodic summer droughts with re-occurence of about 10 years; extremely dry summer in 2003
 
 - mean wind direction: SW
+
+A loamy skeleton podsol‐brown earth. The soil depth is around 1 m, the depth of the main rooting zone is 35 cm. The soil water field capacity and the wilting point were estimated to 16 Vol‐% and 7 Vol‐%.
+
 "
 principal_refs: "
 Grunwald, T. and Bernhofer, C. (2006). A Decade of Carbon, Water, and Energy Flux Measurements of an Old Spruce Forest at the Anchor Station Tharandt. Tellus, 59B, 387-396"

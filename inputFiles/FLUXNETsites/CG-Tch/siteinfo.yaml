@@ -8,11 +8,10 @@ start: 2006
 end: 2009
 ZRFH: 3.8
 ZRFM: 3.8
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.9 GrassC4" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Coastal woody savannah - Republic of the Congo
-
 
 Vegetation:
 
@@ -25,7 +24,6 @@ Vegetation:
 - some shrubs present (height 1 - 2 m), extensive fires every year mid-June to mid-July
 
 - Loudetia simplex makes up more than 50% of above-ground biomass that reached about 3.8 Mg/ha of dry matter at the end of rainy season in 2008
-
 
 Climate:
 

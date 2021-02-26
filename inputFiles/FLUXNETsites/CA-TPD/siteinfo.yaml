@@ -8,11 +8,10 @@ start: 2012
 end: 2014
 ZRFH: 28
 ZRFM: 28
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.05 NdlEvgTr, 0.95 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Temperate pine plantation - Southeastern Canada
-
 
 Vegetation:
 

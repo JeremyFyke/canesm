@@ -8,11 +8,10 @@ start: 2003
 end: 2009
 ZRFH: 52
 ZRFM: 52
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "1.0 BdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Tropical Rainforest - Southern Central Malaysia
-
 
 Vegetation:
 

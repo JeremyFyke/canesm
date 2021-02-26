@@ -2166,7 +2166,12 @@ contains
     ! Determine the time step of the met data and
     ! convert from fraction of day to period in seconds
     secondTime =  parseTimeStamp(metTime(2))
+    
     metInputTimeStep = (secondTime(4) - firstTime(4)) * 86400.
+    
+    ! It is extremely unlikely that met data would be in timesteps that are 
+    ! fractions of  a second. So make sure to round to the nearest whole value 
+    metInputTimeStep = float(int(metInputTimeStep))
 
     ! Find the closest cell to our lon and lat
     if (.not. projectedGrid) then

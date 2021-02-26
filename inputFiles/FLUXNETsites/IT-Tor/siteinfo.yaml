@@ -8,11 +8,10 @@ start: 2008
 end: 2013
 ZRFH: 2.5
 ZRFM: 2.5
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "1.0 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Grasslands - Northern Mountainous Italy
-
 
 Vegetation:
 

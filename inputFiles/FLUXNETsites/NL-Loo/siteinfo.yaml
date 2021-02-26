@@ -8,11 +8,10 @@ start: 1996
 end: 2014
 ZRFH: 26
 ZRFM: 26
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.98 NdlEvgTr, 0.02 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Pine Forest - Central Netherlands
-
 
 Vegetation:
 

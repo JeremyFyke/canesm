@@ -61,7 +61,7 @@ contains
 
     !> Determine how many metInputTimeStep fit into a day
     numberMetInputinDay = int(86400./metInputTimeStep)
-
+    
     !> Determine the number of physics timesteps that fit in a day
     shortSteps = numberPhysInMet * numberMetInputinDay
 

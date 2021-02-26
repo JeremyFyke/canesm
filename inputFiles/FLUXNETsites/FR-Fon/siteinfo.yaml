@@ -8,11 +8,10 @@ start: 2005
 end: 2014
 ZRFH: 35
 ZRFM: 35
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.01 NdlEvgTr, 0.99 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Temperate Oak Forest - Central Northern France
-
 
 Vegetation:
 
@@ -25,7 +24,6 @@ Vegetation:
 - commercial thinning began in winter 2010/2011 and was pursued up to following winter
 
   -> LAI fully recovered in 2012
-
 
 Climate
 

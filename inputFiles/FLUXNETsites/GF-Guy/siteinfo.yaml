@@ -8,11 +8,10 @@ start: 2004
 end: 2014
 ZRFH: 58
 ZRFM: 58
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "1.0 BdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Neotropical Rainforest - Coastal French Guiana
-
 
 Vegetation:
 

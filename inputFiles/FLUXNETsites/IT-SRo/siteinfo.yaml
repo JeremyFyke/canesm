@@ -8,7 +8,7 @@ start: 1999
 end: 2012
 ZRFH: 37.5
 ZRFM: 37.5
-PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.96 NdlEvgTr, 0.04 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 notes: "
 Pinus Pinaster Forest - Coastal West Italy
@@ -49,6 +49,8 @@ Climate:
 
 - average temperature 15.6
 
-- wind regime characterized by land-sea-breeze circulation with air flows from the west during the day and the east during the night"
+- wind regime characterized by land-sea-breeze circulation with air flows from the west during the day and the east during the night
+
+Soil in the pinewood is a regosol with a 93% sand texture extending down to 4m depth. The top 10 cm of soil is characterized by pH (H2O) of 6.5 and C/N ratio of 25.2; rooting depth is limited by the water table varying between 100 cm in winter and 200 cm in summer."
 principal_refs: "
 The Greenhouse Gas Balanca of Italy. An Insight on Managed and Natural Terrestrial Ecosystems, Chapter 2. Valentini et al., 2015 (book)"
