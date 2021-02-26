@@ -192,6 +192,7 @@
     JHHENDD = 185 ,             ! day of the year to stop writing the half-hourly output
     JHHSTY = 1901 ,             ! simulation year (iyear) to start writing the half-hourly output
                                 ! **If metLoop > 1, this must equal readMetStartYear**
+                                ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**
     JHHENDY = 1901 ,            ! simulation year (iyear) to stop writing the half-hourly output
 
     dodayoutput = .false. ,     ! Switch for making daily output files 
