@@ -1087,24 +1087,6 @@
                 <units>-</units>
             </variant>
         </variable>
-        <variable id="48" includeBareGround="false" dormant="false">
-            <standardName>Evaporation Including Sublimation and Transpiration</standardName>
-            <longName>Evaporation at surface (also known as evapotranspiration): flux of water into the atmosphere due to conversion of both liquid and solid phases to vapor (from underlying surface and vegetation)</longName>
-            <shortName>evspsbl</shortName>
-            <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>evspsbl_mo</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>halfhourly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>evspsbl_hh_t</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-        </variable>
         <variable id="49" includeBareGround="true" dormant="false">
             <standardName>Ground heat flux</standardName>
             <longName>Ground heat flux accounts for the energy gained or lost during belowground warming or cooling.</longName>
