@@ -895,10 +895,10 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCTOPG(I,J) = TCTOPC(I,J)
         end if
         ! include effect of DSL on thermal conductivity of the top soil layer 
-        if (J == 1 .and. DSL(I) > 0.003) then
+        if (J == 1 .and. DSL(I) > 0.010) then
           TCTOPG(I,J) = TCDRY
         end if
-        if (J == 1 .and. DSLC(I) > 0.003) then
+        if (J == 1 .and. DSLC(I) > 0.010) then
           TCTOPC(I,J) = TCDRY
         end if
       end if

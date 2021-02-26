@@ -168,7 +168,7 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
           ALVSG(I) = ALGDV(I)
           ALIRG(I) = ALGDN(I)
         ! added effect of DSL on albedo due to drying of the surface (GM, Feb2021)  
-        else if (DSL(I) > 0.005) then
+      else if (DSL(I) > 0.010) then
           ALVSG(I) = ALGDV(I)
           ALIRG(I) = ALGDN(I)  
         else
