@@ -1,6 +1,6 @@
 #! /bin/bash
 set -e
-# Compilation script for CanESM5
+# Compilation script for CanESM5 - ESM configuration
 
 Usage='Usage:
 
@@ -122,7 +122,7 @@ fi
 #===========================
 # Compile Desired Components
 #===========================
-
+# Note: the order IS important. Diags must be compiled first
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
@@ -185,7 +185,7 @@ if (( compile_diags == 1 )) ; then
 fi
 
 #---------------
-# Compile CanAM 
+# Compile CanAM
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
@@ -198,12 +198,12 @@ if (( compile_atmos == 1 )) ; then
     # setup build environment
     # compile and place into background
     #   - save happens below
-    (   cd $AGCM_build_dir;                                   \
-        source comp_env;                                      \
-        make agcm32bit=$agcm32bit                             \
-             CPP_CONFIG_FILE=$cppdef_config_file              \
-             CPP_SIZES_FILE=$cppdef_sizes_file                \
-             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1   \
+    (   cd $AGCM_build_dir;                                 \
+        source comp_env;                                    \
+        make agcm32bit=$agcm32bit                           \
+             CPP_CONFIG_FILE=$cppdef_config_file            \
+             CPP_SIZES_FILE=$cppdef_sizes_file              \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
     ) &
 fi
 
@@ -218,8 +218,8 @@ if (( compile_cpl == 1 )) ; then
 
     if (( clean_compile == 1 )); then
         # clean files/links in build dirs such that newly generated ones will be used
-        [[ -f "$CPL_cppdef_sizes_link" ]]   && rm $CPL_cppdef_sizes_link
-        [[ -f "$CPL_cppdef_config_link" ]]  && rm $CPL_cppdef_config_link
+        [[ -f "$CPL_cppdef_sizes_link" ]]  && rm $CPL_cppdef_sizes_link
+        [[ -f "$CPL_cppdef_config_link" ]] && rm $CPL_cppdef_config_link
     fi
 
     # handle cpp sizes file
@@ -303,7 +303,7 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
         fi
     done
 
-	# derive date string and set file prefix
+    # derive date string and set file prefix
     #---------------------------------------
     start_date=(${start_time//:/ }) # replace : with " " and turn into array
     start_year=${start_date[0]}     # first element will always be the year
@@ -331,4 +331,3 @@ if (( compile_atmos == 1 )) || (( compile_cpl == 1 )) || (( compile_nemo == 1 ))
     rm -rf $stored_exe_dir
     cd -
 fi
-

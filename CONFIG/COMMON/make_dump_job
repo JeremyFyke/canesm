@@ -354,7 +354,7 @@ fi
 
 # Archive/Delete netcdf files
 if [ $with_dump_nc -eq 1 ] || [ $with_del_nc -eq 1 ] ; then
-  DUMPDELNC="canesm_dumpdel_netcdf:12m"
+  DUMPDELNC="canesm_dumpdel_netcdf:${chunk_size}m"
 else
   DUMPDELNC=''
 fi

@@ -1,4 +1,4 @@
-#! /bin/sh
+#! /bin/bash
 set -e
 # Compilation script for CanESM - OMIP configuration
 
@@ -37,9 +37,9 @@ while [[ "$#" -gt 0 ]] ; do
     shift
 done
 
-#======================
+#=======================
 # Setup Run Environment
-#======================
+#=======================
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -77,7 +77,7 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #========================================================================
 # Bundle Execs into directory on $RUNPATH and save for archiving purposes
 #========================================================================
-# NOTE: this is ONLY done to maintain convention with the restart archiving system
+# NOTE: this is only done to maintain convention with the restart archiving system
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
 
 # check that the target exists, else skip bundling
@@ -96,11 +96,11 @@ start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
 
 if (( start_month == 1 )); then
     # we start from a restart from start_year-1, at the end of the 12 month
-    save_year=$(( start_year - 1 ))
+    save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
     save_mnth=12
 else
     # just use previous month
-    save_year=$start_year
+    save_year=$(echo $start_year | awk '{printf "%04d", $1}')
     save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
 fi
 stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
