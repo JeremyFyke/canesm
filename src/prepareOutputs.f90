@@ -1606,6 +1606,7 @@ contains
     rgvegrow          => vrot%rgveg,                    & !< real, dimension(:,:,:) :
     litresvegrow      => vrot%litresveg,                & !< real, dimension(:,:,:,:) :
     soilcresvegrow    => vrot%soilcresveg,              & !< real, dimension(:,:,:,:) :
+    litrfallvegrow    => vrot%litrfallveg,              & !< real, dimension(:,:,:,:) :litterfall for each pft
     npprow            => vrot%npp,                      & !< real, dimension(:,:) :
     neprow            => vrot%nep,                      & !< real, dimension(:,:) :
     nbprow            => vrot%nbp,                      & !< real, dimension(:,:) :
@@ -1645,6 +1646,8 @@ contains
             nppvegrow(i,m,j) = nppvegrow(i,m,j) * convertkgC
             nepvegrow(i,m,j) = nepvegrow(i,m,j) * convertkgC
             nbpvegrow(i,m,j) = nbpvegrow(i,m,j) * convertkgC
+            litrfallvegrow(i,m,j) = litrfallvegrow(i,m,j) * convertkgC
+            
             hetroresvegrow(i,m,j) = hetroresvegrow(i,m,j) * convertkgC
             autoresvegrow(i,m,j) = autoresvegrow(i,m,j) * convertkgC
             rmrvegrow(i,m,j) = rmrvegrow(i,m,j) * convertkgC
@@ -1995,6 +1998,7 @@ contains
     hetroresvegrow    => vrot%hetroresveg,                    & !< real, dimension(:,:,:) :
     autoresvegrow     => vrot%autoresveg,                     & !< real, dimension(:,:,:) :
     litresvegrow      => vrot%litresveg,                      & !< real, dimension(:,:,:,:) :
+    litrfallvegrow    => vrot%litrfallveg,                    & !< real, dimension(:,:,:,:) :
     soilcresvegrow    => vrot%soilcresveg,                    & !< real, dimension(:,:,:,:) :
     rmlvegaccrow      => vrot%rmlvegacc,                      & !< real, dimension(:,:,:) :
     rmsvegrow         => vrot%rmsveg,                         & !< real, dimension(:,:,:) :
@@ -2481,7 +2485,7 @@ contains
         socres_g(i) = socres_g(i) + socresrow(i,m) * FAREROT(i,m)
         dstcemls_g(i) = dstcemls_g(i) + dstcemlsrow(i,m) * FAREROT(i,m)
         dstcemls3_g(i) = dstcemls3_g(i) + dstcemls3row(i,m) * FAREROT(i,m)
-        litrfall_g(i) = litrfall_g(i) + litrfallrow(i,m) * FAREROT(i,m)
+        litrfall_g(i) = litrfall_g(i) + litrfallrow(i,m) * FAREROT(i,m) !(NOTE:umol CO_2 /m2/s, litrfallveg is kgC/m2/s)
         humiftrs_g(i) = humiftrs_g(i) + humiftrsrow(i,m) * FAREROT(i,m)
         rml_g(i) = rml_g(i) + rmlrow(i,m) * FAREROT(i,m)
         rms_g(i) = rms_g(i) + rmsrow(i,m) * FAREROT(i,m)
@@ -2744,11 +2748,7 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
-                do k = 1,iccp2
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_d',timeStamp,'cSoilperlay',[soilcmasrow(i,m,k,:)])
-                end do
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[litrfallvegrow(i,m,:)])
 
                 if (Ncycle_on) then
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d',timeStamp,'nLeaf',[ngleafmasrow(i,m,:)])
