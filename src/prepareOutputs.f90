@@ -2745,10 +2745,10 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
-                do k = 1,iccp2
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_d',timeStamp,'cSoilperlay',[soilcmasrow(i,m,k,:)])
-                end do
+                !do k = 1,iccp2
+                !  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
+                !  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_d',timeStamp,'cSoilperlay',[soilcmasrow(i,m,k,:)])
+                !end do
 
                 if (Ncycle_on) then
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d',timeStamp,'nLeaf',[ngleafmasrow(i,m,:)])
