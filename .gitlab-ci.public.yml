@@ -3,7 +3,7 @@ image: swartn/canesm-docker
 stages:
   - merge
   - build
-  - regression
+#  - regression
 
 variables:
   BUILD_CACHE: $CI_PROJECT_DIR/builds/
@@ -39,9 +39,10 @@ build:
   script:
     - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
 
-regression:
-  before_script:
-    - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
-  stage: regression
-  script:
-    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
+# Comment this out for now since only compilation is being tested using the Gitlab shared runner
+#regression:
+#  before_script:
+#    - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
+#  stage: regression
+#  script:
+#    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
