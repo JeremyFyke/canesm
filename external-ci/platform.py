@@ -48,15 +48,7 @@ class gcp_ubuntu_gnu(platform):
   env_vars_run = {
     'F_UFMTENDIAN':'big',
     'OMP_STACKSIZE':'1G',
-<<<<<<< HEAD
-<<<<<<< HEAD
     'OMP_NUM_THREADS':'2'
-=======
-    'OMP_NUM_THREADS':2
->>>>>>> gitlab-ci
-=======
-    'OMP_NUM_THREADS':2
->>>>>>> c7145e7d40206a9092696383bfd1f03b9248156e
   }
   unlimit_stacksize_cmd = 'ulimit -s unlimited'
 

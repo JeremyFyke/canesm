@@ -67,17 +67,8 @@ class ocean_stage(stage):
       './makenemo',
       f'-j {os.cpu_count()}',
       f'-n {experiment.ocean_config}',
-<<<<<<< HEAD
-<<<<<<< HEAD
       f'-m {platform.nemo_arch}',
-       'add_key "key_nosignedzero"'
-      ]),
-=======
-      f'-m {platform.nemo_arch}']),
->>>>>>> gitlab-ci
-=======
-      f'-m {platform.nemo_arch}']),
->>>>>>> c7145e7d40206a9092696383bfd1f03b9248156e
+       'add_key "key_nosignedzero"']),
       cwd=f'{platform.ocean_source}/nemo/CONFIG/',
       capture_output=True,
       shell=True,
@@ -85,15 +76,7 @@ class ocean_stage(stage):
     build_directory = f'{platform.ocean_source}/nemo/CONFIG/{experiment.ocean_config}/BLD/bin'
 
     if (os.path.exists(f'{build_directory}/nemo.exe')):
-<<<<<<< HEAD
-<<<<<<< HEAD
       shutil.copy(f'{build_directory}/nemo.exe',experiment.built_exes['ocean'])
-=======
-      shutil.copy(f'{build_directory}/nemo.exe',experiment.exe_paths['ocean'])
->>>>>>> gitlab-ci
-=======
-      shutil.copy(f'{build_directory}/nemo.exe',experiment.exe_paths['ocean'])
->>>>>>> c7145e7d40206a9092696383bfd1f03b9248156e
     else:
       print(output.stdout)
       print(output.stderr)
