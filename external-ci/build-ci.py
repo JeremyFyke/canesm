@@ -28,7 +28,11 @@ def main( args ):
   # Copy the builds to a cached directory
   for exp in experiments:
     for exe in exp.built_exes.keys():
+<<<<<<< HEAD
       shutil.copy(exp.built_exes[exe], exp.cached_exes[exe])
+=======
+      shutil.copyfile(exp.built_exes[exe], exp.cached_exes[exe])
+>>>>>>> gitlab-ci
 
   print(f'All builds completed in: {time.time()-start:.2f} seconds')
 
@@ -42,4 +46,8 @@ if __name__ == '__main__':
   parser.add_argument('num_ocean_ranks', help='Number of ocean MPI ranks')
 
   args = parser.parse_args()
+<<<<<<< HEAD
   main(args)
+=======
+  main(args)
+>>>>>>> gitlab-ci
