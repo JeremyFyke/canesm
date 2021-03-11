@@ -518,19 +518,20 @@ contains
 
   !> \ingroup classgatherscatter_classGatherPrep
   !! @{
-  !> Assigns values to pointer vectors relating the location of elements on the "gathered" variable
-  !! vectors to elements on the original two-dimensional arrays (latitude circle x mosaic tiles) for land grid
-  !! cells.
+  !> Assigns values to index vectors relating the location of elements on the "gathered" variable
+  !! vectors to elements on the scattered arrays.
   !> @author D. Verseghy, M. Lazare, E. Chan
-  subroutine classGatherPrep (ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
-                              NML, NMW, GCROW, FAREA, MOSID, &
-                              NL, NM, ILG, IL1, IL2, IM)
+  subroutine classGatherPrep (IMOS, JMOS, FAREA, & ! Formerly GATPREP
+                              NM, NTSTART, NTEND, IM, NL, ILG, IL1, IL2)
     !
-    !     * JAN 12/17 - D.VERSEGHY. NOTE: THIS VERSION OF classGatherPrep
-    !     *                         IS DESIGNED SPECIFICALLY FOR LAND.
-    !     *                         THE VERSION CURRENTLY USED IN THE AGCM
-    !     *                         (SINCE JAN. 2014) HAS BEEN GENERALIZED
-    !     *                         FOR LAND, LAKES AND WATER/ICE.
+    !     * JAN 25/14 - M.LAZARE.  New version for gcm18+:
+    !     *             E.CHAN.    - Generalized version to be called
+    !     *                          for EACH of {land,lake,water}
+    !     *                          based on input number of tiles 
+    !     *                          and the fractional area of each tile FAREA.
+    !     *                        - Order of loops are reversed.
+    !     *                        - MIDROT and GCROW are therefore no longer
+    !     *                          needed and are removed.
     !     * DEC 28/11 - D.VERSEGHY. CHANGE ILGM BACK TO ILG AND
     !     *                         ILG TO NL FOR CONSISTENCY WITH
     !     *                         BOTH STAND-ALONE AND GCM
@@ -550,64 +551,44 @@ contains
     !
     !     * INTEGER CONSTANTS.
     !
-    integer, intent(inout)  :: NML  !< Total number of mosaic tiles in land surface gather vectors
-    integer, intent(inout)  :: NMW  !< Total number of mosaic tiles in inland water gather vectors
-    integer, intent(in)  :: NL   !< Number of latitude grid cells in land surface scatter vectors
-    integer, intent(in)  :: NM   !< Total number of CLASS mosaic tiles in land surface gather vectors
-    integer, intent(in)  :: ILG  !< Total number of mosaic tiles per latitude grid cell in land surface scatter vector
+    integer, intent(inout)  :: NM    !< Total number of mosaic tiles in each land surface gather vector
+    integer, intent(in)  :: NTSTART  !< First index of land tiles in land surface scatter vector
+    integer, intent(in)  :: NTEND    !< Last index of land tiles in land surface scatter vector
+    integer, intent(in)  :: IM       !< Maximum number of mosaic tiles within any given grid cell
+    integer, intent(in)  :: NL       !< Number of grid cells in each land surface scatter vector
+    integer, intent(in)  :: ILG      !< Total number of mosaic tiles in each land surface scatter vector
     integer, intent(in)  :: IL1,IL2  !<
-    integer, intent(in)  :: IM   !< Maximum number of mosaic tiles within the grid cells in the array under consideration
     integer  :: I,J
     !
     !     * OUTPUT FIELDS.
     !
-    integer, intent(out)  :: ILMOS  (ILG) !< Index of grid cell corresponding to current element
-    !< of gathered vector of land surface variables [ ]
-    integer, intent(out)  :: JLMOS  (ILG) !< Index of mosaic tile corresponding to current element
-    !< of gathered vector of land surface variables [ ]
-    integer, intent(out)  :: IWMOS  (ILG) !< Index of grid cell corresponding to current element of gathered vector
-    !< of inland water body variables [ ]
-    integer, intent(out)  :: JWMOS  (ILG) !< Index of mosaic tile corresponding to current element of gathered vector
-    !< of inland water body variables [ ]
+    integer, intent(out)  :: IMOS  (ILG) !< Index of grid cell corresponding to current element
+                                         !< of gathered vector of land surface variables [ ]
+    integer, intent(out)  :: JMOS  (ILG) !< Index of mosaic tile corresponding to current element
+                                         !< of gathered vector of land surface variables [ ]
     !
     !     * INPUT FIELDS.
     !
-    real     :: GCROW (NL)    !< Real number identifier indicating whether the grid cell
-    !< is land (-1.0), sea ice (+1.0), or ocean (0.0)
-    real     :: FAREA (NL,NM) !< Fractional coverage of mosaic tile on grid cell [ ]
+    real     :: FAREA (NL,IM) !< Fractional coverage of mosaic tile on grid cell [ ]
     !
-    integer  :: MOSID (NL,NM) !< Mosaic tile type identifier (1 for land, 0 for inland water)
     !---------------------------------------------------------------------
-    NML = 0
-    NMW = 0
+    NM = 0
     !>
-    !! A looping operation is performed over the latitude circle, or array of grid cells, under consideration. If
-    !! the grid cell is a land one (GCROW = -1.0), an additional internal loop is performed over all the mosaic
-    !! tiles present. For each mosaic tile, if its fractional coverage is greater than zero, then if the mosaic type
-    !! identifier MOSID is equal to 1 (indicating land), the counter of total mosaic tiles in the land surface gather
-    !! vectors, NML, is incremented by one, and the elements of the vectors ILMOS and JLMOS corresponding
-    !! to NML are set to the indices of the current grid cell and mosaic tile respectively. If MOSID is equal to
-    !! zero (indicating inland water), the counter of total mosaic tiles in the inland water gather vectors, NMW,
-    !! is incremented by one, and the elements of the vectors IWMOS and JWMOS corresponding to NMW are
-    !! set to the indices of the current grid cell and mosaic tile respectively.
+    !! A looping operation is performed over the array of grid cells, under consideration. 
+    !! An additional internal loop is performed over all the mosaic tiles present. For each mosaic tile, 
+    !! if its fractional coverage is greater than zero, the counter of total mosaic tiles in the land surface gather
+    !! vectors, NM, is incremented by one, and the elements of the vectors ILMOS and JLMOS corresponding
+    !! to NM are set to the indices of the current grid cell and mosaic tile respectively. 
     !!
-    do I = IL1,IL2 ! loop 200
-      if (GCROW(I) <= - 0.5) then
-        do J = 1,IM ! loop 100
-          if (FAREA(I,J) > 0.0) then
-            if (MOSID(I,J) > 0) then
-              NML = NML + 1
-              ILMOS(NML) = I
-              JLMOS(NML) = J
-            else
-              NMW = NMW + 1
-              IWMOS(NMW) = I
-              JWMOS(NMW) = J
-            end if
-          end if
-        end do ! loop 100
-      end if
-    end do ! loop 200
+    do J = NTSTART,NTEND
+      do I = IL1,IL2 
+        if (FAREA(I,J) > 0.0) then
+          NM = NM + 1
+          IMOS(NM) = I
+          JMOS(NM) = J
+        end if
+      end do 
+    end do 
 
     return
   end subroutine classGatherPrep

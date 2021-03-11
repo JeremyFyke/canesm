@@ -1547,10 +1547,9 @@ contains
   
         call ctemInit(nltest, nmtest)
   
-        call classGatherPrep(ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
-                             NML, NMW, GCROW, FAREROT, MIDROT, &
-                             NLAT, NMOS, ILG, 1, NLTEST, NMTEST)
-  
+        call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
+                              NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
+
         ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
         ! to the 'gat' format (ilg, ...) which is what the model calculations
         ! are performed on. The ctemg1 subroutine is used to transform the
@@ -1720,9 +1719,8 @@ contains
 
     !> classGatherPrep assigns values to vectors governing the gather-scatter operations
 
-    call classGatherPrep(ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
-                         NML, NMW, GCROW, FAREROT, MIDROT, &
-                         NLAT, NMOS, ILG, 1, NLTEST, NMTEST)
+    call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
+                          NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
