@@ -148,7 +148,7 @@ mod_nl nl_coupler_par landfrac_bug                  \
                       _char_windspeed               \
                       _char_ice_melt                \
                       _char_pressure                \
-                      _char_tracer
+                      _char_tracer                  \
                       nlon_o                        \
                       nlat_o
 save nl_coupler_par nl_coupler_par
