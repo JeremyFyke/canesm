@@ -146,7 +146,7 @@ if (( compile_diags == 1 )) ; then
         ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
         candiag_updates=0
 
-        # create checksum files
+        # create a file that contains the checksum info for every file in user/reference diag source dir
         get_candiag_checksum_file(){
             src_dir=$1
             md5sum_file=$2
