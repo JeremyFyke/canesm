@@ -414,10 +414,13 @@ CanESM VCS Tutorials and Screencasts
 To aid contributors in working with the ``CanESM`` version control system, the technical development
 team has prepared the following screencasts tutorials:
 
-- Overview of the ``CanESM`` repo structure and philosophy
-- Establishing on disk repositories for the ``CanESM`` source code
-- Making and submitting code changes to the ``CanESM`` source code
 
-   - Making changes to the code
-   - Submitting a merge request
-- Merges, conflicts, and error handling strategies
+- CanESM version control 1: Repository layout and philosophy: https://youtu.be/h6cEF-Q7-Qw
+- CanESM version control 2: Establishing and navigating on disk repos: https://youtu.be/BXrqdJVsTQI
+- CanESM version control 3: Remotes and forks: https://youtu.be/BA21xRcqFLg
+- CanESM version control 3b: Clarification on forks: https://youtu.be/D4qQr-n9Z7E
+- CanESM version control 4: Making changes to the source code: https://youtu.be/YIjYPJFD-QE
+- CanESM version control 5: Merge request: https://youtu.be/tCYNiP3oD5o
+- CanESM version control 6: Merging branches: https://youtu.be/tst-hxAysgQ
+- CanESM version control 7: Handling merge conflicts: https://youtu.be/8by7Qo53tdU
+- CanESM version control 8: Undoing a merge: https://youtu.be/CLiMO09Ve3M
