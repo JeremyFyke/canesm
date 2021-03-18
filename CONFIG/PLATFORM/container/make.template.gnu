@@ -14,16 +14,15 @@ FFLAGS_NETCDF =
 FFLAGS_MPI = 
 FFLAGS_STATIC = 
 FFLAGS_CANDIAG = -fPIC -fconvert=big-endian -fno-range-check
-FFLAGS = 
 
 # C 
 CC = gcc
-CFLAGS = 
+### add C flags as necessary
 
 # Include Flags
-INCLUDEFLAGS = -I/usr/include
+INCLUDEFLAGS_USR = -I/usr/include
 
 # Linking Flags
-LDFLAGS = -L/usr/lib
+LDFLAGS_USR = -L/usr/lib
 LDFLAGS_NETCDF = -lnetcdf -lnetcdff
 LDFLAGS_CANDIAG_PLT =

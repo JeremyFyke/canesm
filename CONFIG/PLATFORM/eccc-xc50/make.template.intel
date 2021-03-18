@@ -12,18 +12,18 @@ FFLAGS_CPP = -fpp
 FFLAGS_OMP = -qopenmp
 FFLAGS_NETCDF = 
 FFLAGS_MPI = 
-FFLAGS_STATIC = 
+FFLAGS_STATIC = -static
 FFLAGS_CANDIAG = -fpic
-FFLAGS = 
 
 # C 
 CC = cc
-CFLAGS = 
+### add C flags as necessary
 
+# Note: we let the module system handle linking/includes on the xc50s
 # Include Flags
-INCLUDEFLAGS =
+INCLUDEFLAGS_USR =
 
-# Linking Flags (we let the module system handle linking on the xc50s)
-LDFLAGS =
+# Linking Flags 
+LDFLAGS_USR =
 LDFLAGS_NETCDF = 
 LDFLAGS_CANDIAG_PLT =

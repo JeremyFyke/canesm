@@ -14,17 +14,17 @@ FFLAGS_NETCDF =
 FFLAGS_MPI = 
 FFLAGS_STATIC = -static
 FFLAGS_CANDIAG = -fpic
-FFLAGS =
 
 # C 
 CC = icc
-CFLAGS = 
+### add C flags as necessary
 
+# Note: we let the module system handle linking/includes on the xc50s
 # Include Flags
-INCLUDEFLAGS =
+INCLUDEFLAGS_USR =
 
 # Linking Flags
-LDFLAGS = 
+LDFLAGS_USR =
 LDFLAGS_NETCDF = 
 LDFLAGS_CANDIAG_PLT = -L/space/hall3/sitestore/eccc/crd/ppp_src/ncar_lnx64_32_ifort_193/ncarg_4.4.2/lib -lncarg -lncarg_gks -lncarg_c -lX11 -lXext -lXau -lXdmcp
 
