@@ -57,7 +57,7 @@ contains
     end if
 
     !> Determine how many physics timesteps fit into a metInputTimeStep
-    numberPhysInMet = int(metInputTimeStep / delt)
+    numberPhysInMet = nint(metInputTimeStep / delt)
 
     !> Determine how many metInputTimeStep fit into a day
     numberMetInputinDay = int(86400./metInputTimeStep)
