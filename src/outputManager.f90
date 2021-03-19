@@ -714,6 +714,12 @@ contains
         print*,'** addTime says: You cannot output daily files with metLoop > 1 and jdsty /= readMetStartYear'
         stop 
       end if 
+      
+      if (jdsty /= readMetStartYear .and. (leap)) then 
+        print*,'** addTime says: You cannot output daily files with leap years and jdsty /= readMetStartYear'
+        stop 
+      end if 
+      
       ! Take the possible number of years then trim based on jdsty and jdendy
       styr = readMetStartYear
 
@@ -778,6 +784,11 @@ contains
 
       if (jhhsty /= readMetStartYear .and. metLoop /= 1) then 
         print*,'** addTime says: You cannot output halfhourly files with metLoop > 1 and jhhsty /= readMetStartYear'
+        stop 
+      end if 
+      
+      if (jhhsty /= readMetStartYear .and. (leap)) then 
+        print*,'** addTime says: You cannot output halfhourly files with leap years and jhhsty /= readMetStartYear'
         stop 
       end if 
       
