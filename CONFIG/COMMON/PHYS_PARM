@@ -2,7 +2,9 @@
       pp_solar_const = 1360.747        ! solar constant, W/m2
       pp_rdm_num_pert = 0              ! random number perturbation, unitless
       pp_mam_damp_gw_time = 32745600.0 ! for MAM simulation, use enhanced damping of gravity waves, seconds
-      
+/
+&phys_debug
+      print_phys_checksums = .false. ! If true, turn on checksumming of fields in physici
 /
 &relax_parm
       !--- Set the relaxation parameters
