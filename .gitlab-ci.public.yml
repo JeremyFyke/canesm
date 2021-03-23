@@ -2,10 +2,7 @@ image: swartn/canesm-docker
 
 stages:
   - merge
-<<<<<<< HEAD
   - lint
-=======
->>>>>>> 4f91867e0072beb9814883f38982f83fd2636757
   - build
 #  - regression
 
@@ -27,7 +24,6 @@ merge_upstream:
     - git merge upstream/$UPSTREAM_BRANCH
     - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
 
-<<<<<<< HEAD
 lint:
   before_script:    
     - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
@@ -40,8 +36,6 @@ lint:
   only:
     - gcc-compile
     - triggers
-=======
->>>>>>> 4f91867e0072beb9814883f38982f83fd2636757
 
 build:
   before_script: &merge_upstream
