@@ -1,6 +1,7 @@
 # image: continuumio/miniconda3:latest - not usable on shell runner
 
 stages:
+  - lint
   - build
   - gcmrun
   - diag
@@ -15,6 +16,15 @@ before_script:
 
 after_script:
   - source deactivate
+
+lint:
+  stage: lint
+  script:
+    - cd CanAM
+    - python3 ../linter/fast.py
+  only:
+    - gcc-compile
+    - triggers
 
 build:
   stage: build
