@@ -41,7 +41,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        fNnetlandveg, fNnetland, redcoeff_vcmax) ! Out
 
 
-  use classicParams, only : ilg, ignd, ican, icc, iccp1, ctempfts, pi, fertstd, deltat, &
+  use classicParams, only : ilg, ignd, ican, icc, iccp1, ctempfts, pi, fertstd, deltat, iccp2, &
                             fertend, zero, c2n_lmin, c2n_smin, c2n_rmin, c2n_lmax, &
                             c2n_smax, c2n_rmax, min_ns2t_l, min_ns2t_s, min_ns2t_r, &
                             gleafmasmax, stemmassmax, rootmassmax, initial_c2n, ntolerance
@@ -102,8 +102,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: rootmass       !< root carbon mass for individual PFTs \f$kg C/m^2\f$
   real,intent(in), dimension(ilg,icc) :: rootmass_ns    !< non-structural root carbon mass for individual PFTs (\f$kg c/m^2\f$)
   real,intent(in), dimension(ilg,icc) :: rootmass_s     !< structural root carbon mass for individual PFTs (\f$kg c/m^2\f$)
-  real,intent(in), dimension(ilg,iccp1) :: litrmass     !< litter carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
-  real,intent(in), dimension(ilg,iccp1) :: soilcmas     !< soil carbon mass for individual PFTs + bare (\f$kg c/m^2\f$)
+  real,intent(in), dimension(ilg,iccp2,ignd) :: litrmass !< litter carbon mass for individual PFTs + bare + LUC pools per layer (\f$kg c/m^2\f$)
+  real,intent(in), dimension(ilg,iccp2,ignd) :: soilcmas !< soil carbon mass for individual PFTs + bare + LUC pools per layer (\f$kg c/m^2\f$)
   real,intent(in), dimension(ilg,icc) :: tltrleaf       !< total carbon leaf litter fall rate (u-mol co2/m2.sec)
   real,intent(in), dimension(ilg,icc) :: tltrstem       !< total carbon stem litter fall rate (u-mol co2/m2.sec)
   real,intent(in), dimension(ilg,icc) :: tltrroot       !< total carbon root litter fall rate (u-mol co2/m2.sec)
@@ -247,6 +247,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real :: ns2t_nleaf_ratio  !< ratio of non-structural to total N leaf pools for individual PFTs
   real :: ns2t_nstem_ratio  !< ratio of non-structural to total N stem pools for individual PFTs
   real :: ns2t_nroot_ratio  !< ratio of non-structural to total N root pools for individual PFTs
+  real,dimension(ilg,iccp2) :: soilcmas_bulk     !< bulk soil carbon mass for individual PFTs + bare + LUC pool (\f$kg c/m^2\f$)
+  real,dimension(ilg,iccp2) :: litrmass_bulk     !< bulk litter mass for individual PFTs + bare + LUC pool (\f$kg c/m^2\f$)
   real,dimension(ilg) :: ngleafmas_ns_g         !< grid avg. non-structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
   real,dimension(ilg) :: ngleafmas_s_g          !< grid avg. structural green leaf nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
   real,dimension(ilg) :: nstemmass_ns_g         !< grid avg. non-structural stem nitrogen mass after being updated in n_processes (\f$g N/m^2\f$)
@@ -317,10 +319,20 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: bleafmas_g             !< grid avg. brown leaf carbon mass (\f$kg C/m^2\f$)
   real,dimension(ilg) :: stemmass_g             !< grid avg. stem carbon mass (\f$kg C/m^2\f$)
   real,dimension(ilg) :: rootmass_g             !< grid avg. root carbon mass (\f$kg C/m^2\f$)
-  real,dimension(ilg) :: litrmass_g             !< grid avg. litter carbon mass (\f$kg C/m^2\f$)
-  real,dimension(ilg) :: soilcmas_g             !< grid avg. soil carbon mass (\f$kg C/m^2\f$)
+  real,dimension(ilg) :: litrmass_bulk_g             !< grid avg. litter carbon mass (\f$kg C/m^2\f$)
+  real,dimension(ilg) :: soilcmas_bulk_g             !< grid avg. soil carbon mass (\f$kg C/m^2\f$)
 
   !***************************************************************************************************************
+
+  ! since litrmass and soilcmas were made per layer we need to convert them back to a bulk layered variable for use
+  ! by N cycle modules
+
+  soilcmas_bulk(:,:)=0.0 ! initialize bulk layer soilcmas to zero
+  soilcmas_bulk=sum(soilcmas,dim=3) ! now add over all ignd soil layers 
+
+  litrmass_bulk(:,:)=0.0 ! initialize bulk layer litrmass to zero
+  litrmass_bulk=sum(litrmass,dim=3) ! now add over all ignd soil layers 
+
   !> **A.** Initialize all variables 
   temp = 0.0
   temp1 = 0.0
@@ -413,8 +425,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      bleafmas_g(i) = 0.0
      stemmass_g(i) = 0.0
      rootmass_g(i) = 0.0
-     litrmass_g(i) = 0.0
-     soilcmas_g(i) = 0.0
+     litrmass_bulk_g(i) = 0.0
+     soilcmas_bulk_g(i) = 0.0
      do j = 1,iccp1
         appl_fert(i,j) = 0.0
         ndep_nh4(i,j) = 0.0
@@ -494,12 +506,12 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         end if ! (j<=icc)
 
         !! C:N for litter mass
-        if (nlitrmass(i,j) > 1.E-3 .and. 1000. * litrmass(i,j) > 1.E-3) &
-           c2nveg_litr(i,j) = litrmass(i,j) * 1000. / nlitrmass(i,j)
+        if (nlitrmass(i,j) > 1.E-3 .and. 1000. * litrmass_bulk(i,j) > 1.E-3) &
+           c2nveg_litr(i,j) = litrmass_bulk(i,j) * 1000. / nlitrmass(i,j)
 
         !! C:N for humus mass
-        if (soilnmas(i,j) > 1.E-3 .and. 1000. * soilcmas(i,j) > 1.E-3) &
-            c2nveg_humus(i,j) = soilcmas(i,j) * 1000. / soilnmas(i,j)
+        if (soilnmas(i,j) > 1.E-3 .and. 1000. * soilcmas_bulk(i,j) > 1.E-3) &
+            c2nveg_humus(i,j) = soilcmas_bulk(i,j) * 1000. / soilnmas(i,j)
 
      end do ! loop 90
   end do ! loop 80
@@ -769,8 +781,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                 nhumtrsveg) ! Out
 
   !> **N.** Call the N mineralization & immobilization subroutine
-  call nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, & ! In
-                   ltrestep, screstep, litrmass, co2conc, & ! In
+  call nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_humus, & ! In
+                   ltrestep, screstep, litrmass_bulk, co2conc, & ! In
                    nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out
                    nmineralveg_litr, nmineralveg_humus, & ! Out
                    nimmobilveg_nh4, nimmobilveg_no3) ! Out
@@ -870,8 +882,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         bleafmas_g(i) = bleafmas_g(i) + bleafmas(i,j) * fcancmx(i,j)
         stemmass_g(i) = stemmass_g(i) + stemmass(i,j) * fcancmx(i,j)
         rootmass_g(i) = rootmass_g(i) + rootmass(i,j) * fcancmx(i,j)
-        litrmass_g(i) = litrmass_g(i) + litrmass(i,j) * fcancmx(i,j)
-        soilcmas_g(i) = soilcmas_g(i) + soilcmas(i,j) * fcancmx(i,j)
+        litrmass_bulk_g(i) = litrmass_bulk_g(i) + litrmass_bulk(i,j) * fcancmx(i,j)
+        soilcmas_bulk_g(i) = soilcmas_bulk_g(i) + soilcmas_bulk(i,j) * fcancmx(i,j)
         barefrac(i) = barefrac(i) - fcancmx(i,j)
 
      end do ! loop 190
@@ -899,8 +911,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      fNnetland(i) = fNnetland(i) + fNnetlandveg(i,iccp1) * barefrac(i)
      no_nitdenit(i) = no_nit(i) + no_denit(i)
      n2o_nitdenit(i) = n2o_nit(i) + n2o_denit(i)
-     litrmass_g(i) = litrmass_g(i) + litrmass(i,iccp1) * barefrac(i)
-     soilcmas_g(i) = soilcmas_g(i) + soilcmas(i,iccp1) * barefrac(i)
+     litrmass_bulk_g(i) = litrmass_bulk_g(i) + litrmass_bulk(i,iccp1) * barefrac(i)
+     soilcmas_bulk_g(i) = soilcmas_bulk_g(i) + soilcmas_bulk(i,iccp1) * barefrac(i)
 
   end do ! loop 180
 
@@ -946,13 +958,13 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
       temp2 = 0.0
 
       !! litter C:N ratio
-      if (nlitrmass(i,j) > 1.E-3 .and. 1000.*litrmass(i,j) > 1.E-3) then
-         c2nveg_litr(i,j) = litrmass(i,j) * 1000. / nlitrmass(i,j)
+      if (nlitrmass(i,j) > 1.E-3 .and. 1000.*litrmass_bulk(i,j) > 1.E-3) then
+         c2nveg_litr(i,j) = litrmass_bulk(i,j) * 1000. / nlitrmass(i,j)
       end if
 
       !! humus C:N ratio
-      if (soilnmas(i,j) > 1.E-3 .and. 1000.*soilcmas(i,j) > 1.E-3) then
-         c2nveg_humus(i,j) = soilcmas(i,j) * 1000. / soilnmas(i,j)
+      if (soilnmas(i,j) > 1.E-3 .and. 1000.*soilcmas_bulk(i,j) > 1.E-3) then
+         c2nveg_humus(i,j) = soilcmas_bulk(i,j) * 1000. / soilnmas(i,j)
       end if
 
       !! check for negative ratios
@@ -976,11 +988,11 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      end do ! loop 210
 
      ! bare fraction
-     if (nlitrmass(i,iccp1) > 1.E-3 .and. 1000. * litrmass(i,iccp1) > 1.E-3) then
-        c2nveg_litr(i,iccp1) = litrmass(i,iccp1) * 1000. / nlitrmass(i,iccp1)
+     if (nlitrmass(i,iccp1) > 1.E-3 .and. 1000. * litrmass_bulk(i,iccp1) > 1.E-3) then
+        c2nveg_litr(i,iccp1) = litrmass_bulk(i,iccp1) * 1000. / nlitrmass(i,iccp1)
      end if
-     if (soilnmas(i,iccp1) > 1.E-3 .and. 1000.*soilcmas(i,iccp1) > 1.E-3) then
-        c2nveg_humus(i,iccp1) = soilcmas(i,iccp1) * 1000. / soilnmas(i,iccp1)
+     if (soilnmas(i,iccp1) > 1.E-3 .and. 1000.*soilcmas_bulk(i,iccp1) > 1.E-3) then
+        c2nveg_humus(i,iccp1) = soilcmas_bulk(i,iccp1) * 1000. / soilnmas(i,iccp1)
      end if
 
      !! Grid average C:N ratios
@@ -1001,8 +1013,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
       if (temp1 /= 0.0) c2n_wp(i) = temp2 / temp1
       temp1 = 0.0
       temp2 = 0.0
-      if (nlitrmass_g(i) /= 0.0) c2n_litr(i) = litrmass_g(i) * 1000. / nlitrmass_g(i)
-      if (soilnmas_g(i) /= 0.0) c2n_humus(i) = soilcmas_g(i) * 1000. / soilnmas_g(i)
+      if (nlitrmass_g(i) /= 0.0) c2n_litr(i) = litrmass_bulk_g(i) * 1000. / nlitrmass_g(i)
+      if (soilnmas_g(i) /= 0.0) c2n_humus(i) = soilcmas_bulk_g(i) * 1000. / soilnmas_g(i)
   end do ! loop 200
 
   !> **R.** Vc,max reduction coefficient based on C:N ratios of vegetation components <br>

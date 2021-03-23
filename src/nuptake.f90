@@ -233,9 +233,9 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
         if (fcancmx(i,j) > 0.0) then
 
            !! we need two coeffs to control how much of the NH4/NO3 is accessible
-           nuptakeveg_p_nh4(i,j) = 0.5 * qfc_rz(i,j) * coeff_p_nh4 &
+           nuptakeveg_p_nh4(i,j) = 1.0 * qfc_rz(i,j) * coeff_p_nh4 &
                                    * nconc_rzw_nh4(i,j) ! in (g N/m2 day)
-           nuptakeveg_p_no3(i,j) = 0.5 * qfc_rz(i,j) * coeff_p_no3 &
+           nuptakeveg_p_no3(i,j) = 1.0 * qfc_rz(i,j) * coeff_p_no3 &
                                    * nconc_rzw_no3(i,j) ! in (g N/m2 day)
 
           if (nuptakeveg_p_nh4(i,j) < 0.0) then
