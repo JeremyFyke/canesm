@@ -80,8 +80,14 @@ def run_restore(files):
 def run_linter(yaml_file=None):
     if yaml_file is None:
         yaml_file = f'{os.getcwd()}/linter.yml'
-    with open(yaml_file, 'r') as f:
-        yaml_specs = yaml.load(f, Loader=yaml.FullLoader)
+    try:
+        with open(yaml_file, 'r') as f:
+            yaml_specs = yaml.load(f, Loader=yaml.FullLoader)
+    except:
+        print('No linter spec file found, using default...')
+        yaml_file = f'{os.path.dirname(os.path.realpath(__file__))}/linter.yml'
+        with open(yaml_file, 'r') as f:
+            yaml_specs = yaml.load(f, Loader=yaml.FullLoader)
     filelist = []
     for root, dirs, files in os.walk('.'):
         for name in files:
