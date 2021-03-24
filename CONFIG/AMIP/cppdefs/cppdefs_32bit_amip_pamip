@@ -2,7 +2,7 @@
 !        directives
 
 !   ---- Set the use of solar variability.
-#define with_solvar
+#undef with_solvar
 
 !   ---- Set the use of explosive volcanoes.
 #define explvol
@@ -77,7 +77,7 @@
 #undef coupler_debug
 
 !   ---- Flag for selecting use of the biogeochem option
-#define biogeochem
+!#undef biogeochem
 
 !   ---- Flag for using the ctem code
 #define agcm_ctem
@@ -170,7 +170,7 @@
 !   ----   2 - climatological boundary conditions (365 daily averages)
 !   ----   3 - multi-year boundary conditions (monthly averages)
 !   ----   4 - multi-year boundary conditions (daily averages)
-#define coupler_specified_bc 0
+#define coupler_specified_bc 3
 
 !   ---- If defined, coupler_specified_bc_file must be the name of the file
 !   ---- containing specified boundary conditions read through the coupler.
@@ -178,7 +178,7 @@
 !   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 !   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 !   ---- Choose one of the following if activating:
-!#undef coupler_specified_bc_file coupler_specified_bc_file
+#define coupler_specified_bc_file coupler_specified_bc_file
 
 !   ---- If defined, ctem_write_spec_file forms part of a file name for a file
 !   ---- containing the daily CTEM data that is passed back to the atm at each
@@ -213,20 +213,18 @@
 !   ----    ctem_read_spec_type = 3  means read daily data ...one year per file
 !#undef ctem_read_spec_type 1
 
-!   --- If use_cancpl is defined then use the CanCPL coupler
-#define use_cancpl
-
 !   --- If use_NEMO is defined then the ocean model is NEMO
-#define use_NEMO
+#undef use_NEMO
 
 !   --- If use_canam_32bit is defined then use CanAM in 32-bit mode
-#undef use_canam_32bit
+#define use_canam_32bit
 
 !   ---- Set the use of relaxation/nudging
 #undef relax
-! ---- include AGCM mpi, coupler activation keys
+
+!   ---- include AGCM mpi, coupler activation keys
 #define with_MPI_
 #define with_COUPLED_
 
-! ---- include mpi cpp key for the coupler
+!   ---- include mpi cpp key for the coupler
 #define use_mpi
