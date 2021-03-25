@@ -27,6 +27,7 @@ merge_upstream:
 lint:
   before_script:    
     - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
+    - git submodule update --init --recursive > /dev/null
   stage: lint
   script:
     - cd linter
