@@ -8,25 +8,30 @@ stages:
   - output
   - cleanup
 
+variables:
+    CONDA_PATH: /home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2
+    ENSEMBLE_ENV: py3_ensemble-cli_v2
+    LINTER_ENV: py3_canesm-inf_v1
+
 before_script:
   - git submodule sync --recursive
   - git submodule update --init --recursive
   - export PATH="/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:$PATH"
-  - source activate py3_ensemble-cli_v2
 
 after_script:
-  - source deactivate
+  - conda deactivate
 
 lint:
+  before_script:
+    - source activate $LINTER_ENV
   stage: lint
   script:
     - cd CanAM
-    - python3 ../linter/fast.py
-  only:
-    - gcc-compile
-    - triggers
+    - python3 ../CCCma_tools/linter/fast.py
 
 build:
+  before_script:
+    - source activate $ENSEMBLE_ENV
   stage: build
   script:
     - python -m pytest tests/test_build.py -s
@@ -35,6 +40,8 @@ build:
     - triggers
 
 gcmrun:
+  before_script:
+    - source activate $ENSEMBLE_ENV
   stage: gcmrun
   script:
     - python -m pytest tests/test_gcmrun.py -s
@@ -45,6 +52,8 @@ gcmrun:
   allow_failure: true
 
 diag:
+  before_script:
+    - source activate $ENSEMBLE_ENV
   stage: diag
   script:
     - python -m pytest tests/test_diag.py -s
@@ -54,6 +63,8 @@ diag:
   allow_failure: true
 
 output:
+  before_script:
+    - source activate $ENSEMBLE_ENV
   stage: output
   script:
     - python -m pytest tests/test_output.py -s
@@ -62,6 +73,8 @@ output:
     - triggers
 
 cleanup:
+  before_script:
+    - source activate $ENSEMBLE_ENV
   stage: cleanup
   script:
     - if [ -z "${NO_CLEAN}" ]; then python -m tests.cleanup; fi

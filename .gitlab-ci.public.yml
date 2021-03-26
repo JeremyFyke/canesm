@@ -33,10 +33,7 @@ lint:
     - cd linter
     - git clone https://github.com/yaml/pyyaml.git
     - cd ../CanAM
-    - python3.8 ../linter/fast.py
-  only:
-    - gcc-compile
-    - triggers
+    - python3.8 ../CCCma_tools/linter/fast.py
 
 build:
   before_script: &merge_upstream
