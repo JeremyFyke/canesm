@@ -8,8 +8,9 @@
       pp_decay_rate_strat_aerosol = 1.0  ! Rate of decay for stratospheric aerosols. Value here should be exp(-rate), unitless
 /
 &switches
-      !--- Switches to control branches in CanAM.  Needs to start with "switches_"
+      !--- Switches to control branches in CanAM.  Needs to start with "switch_"
       switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+/      
 &relax_parm
       !--- Set the relaxation parameters
       relax_spc = 1             ! spectral nudging
