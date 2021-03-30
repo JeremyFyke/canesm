@@ -4,7 +4,7 @@
       pp_rdm_num_pert = 0                ! random number perturbation, unitless
       pp_mam_damp_gw_time = 32745600.0   ! for MAM simulation, use enhanced damping of gravity waves, seconds
       pp_vtau_background = 1.0E-4        ! Target background stratospheric optical depth at 550 nm, unitless
-      pp_ext_sa_background = 0.0         ! Target background stratospheric extinction for all wavelengths, m^-1
+      pp_ext_sa_background = 0.0         ! Target background stratospheric extinction at 550 nm, m^-1
       pp_decay_rate_strat_aerosol = 1.0  ! Rate of decay for stratospheric aerosols. Value here should be exp(-rate), unitless
 /
 &switches
