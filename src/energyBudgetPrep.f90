@@ -893,13 +893,23 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCTOPC(I,J) = TCTOPC(I,J) + (TCW - TCTOPC(I,J)) * &
                         MIN(ZPOND(I),1.0E-2) * 100.0
           TCTOPG(I,J) = TCTOPC(I,J)
+          !print *, THPOR(I,1), TCTOPG(I,1), TCDRY, TCSOIL, ZPOND, TCSAND, DSL(I)
+          !print *, DSL(I), DSLC(I), TCTOPG(I,1), TCDRY, TCSOIL
         end if
         ! include effect of DSL on thermal conductivity of the top soil layer 
-        if (J == 1 .and. DSL(I) > 0.010) then
-          TCTOPG(I,J) = TCDRY
+        !if (J == 1 .and. DSL(I) > 0.010) then
+        !  TCTOPG(I,J) = TCDRY
+        !end if
+        !if (J == 1 .and. DSLC(I) > 0.010) then
+        !  TCTOPC(I,J) = TCDRY
+        !end if
+        if (J == 1 .and. DSL(I) > 0) then
+          !TCTOPG(I,J) = TCDRY
+          TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
         end if
-        if (J == 1 .and. DSLC(I) > 0.010) then
-          TCTOPC(I,J) = TCDRY
+        if (J == 1 .and. DSLC(I) > 0) then
+          !TCTOPC(I,J) = TCDRY
+          TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
         end if
       end if
     end do
