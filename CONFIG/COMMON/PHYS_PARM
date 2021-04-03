@@ -5,7 +5,7 @@
       pp_mam_damp_gw_time = 32745600.0   ! for MAM simulation, use enhanced damping of gravity waves, seconds
       pp_vtau_background = 1.0E-4        ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5     ! Target background stratospheric extinction at 550 nm, m^-1
-      pp_decay_rate_strat_aerosol = 0.9999715  ! Increment for decay of stratospheric aerosols. Default value is exp(-900/(3600*24*365)), unitless
+      pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
 /
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
