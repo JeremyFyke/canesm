@@ -51,9 +51,9 @@ contains
     real :: TCN, TPN, TSN, TSURF, ZSN
     real :: an_grd, rml_grd, totvegarea
     real :: temp
-    real, dimension(:), allocatable :: anveggrd, rmlveggrd, fcanctot
+    real, dimension(:), allocatable :: anveggrd, rmlveggrd, fcanctot, groundHeatFluxROW
     integer :: i, j, m
-
+    
     ! Associate names with variables defined in derived types.
     associate( &
     ctem_on           => c_switch%ctem_on,              & !< logical: True if this run includes the biogeochemistry parameterizations (CTEM)
@@ -150,7 +150,8 @@ contains
     TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K]
     ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m]
     dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m]
-
+    groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$
+        
     PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
     UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$
     TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K]
@@ -235,8 +236,14 @@ contains
     WSNOROW => class_rot%WSNOROW,                       & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     TPNDROW => class_rot%TPNDROW,                       & !< real, dimension(:) : Temperature of ponded water [K]
     ZPNDROW => class_rot%ZPNDROW,                       & !< real, dimension(:) : Depth of ponded water [m]
+    ! groundHeatFluxROW => class_rot%groundHeatFluxROW,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$
     fcancmxrow => vrot%fcancmx                          & !< real, dimension(:,:,:) :
     )
+
+    allocate(groundHeatFluxROW(nltest))
+
+    groundHeatFluxROW(:) = 0.0 ;
+
 
     ! Calculate grid cell average diagnostic fields.
 
@@ -305,6 +312,8 @@ contains
         ILMOROW(I) = ILMOROW(I) + ILMOROT(I,M) * FAREROT(I,M)
         UEROW(I) = UEROW(I) + UEROT(I,M) * FAREROT(I,M)
         HBLROW(I) = HBLROW(I) + HBLROT(I,M) * FAREROT(I,M)
+        groundHeatFluxROW(I) = groundHeatFluxROW(I) + groundHeatFluxROT(I,M) * FAREROT(I,M)
+        
         do J = 1,IGND
           HMFGROW(I,J) = HMFGROW(I,J) + HMFGROT(I,M,J) * FAREROT(I,M)
           HTCROW(I,J) = HTCROW(I,J) + HTCROT(I,M,J) * FAREROT(I,M)
@@ -390,6 +399,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh',timeStamp,'mrsll', [THLQROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh',timeStamp,'mrsfl', [THICROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'gflx_hh',timeStamp,'gflx', [GFLXROW(I,:)])  ! name
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'hfg_hh',timeStamp,'hfg', [groundHeatFluxROW(I)]) 
 
       ! If requested also prepare and write out the per tile physics variables
       if (dopertileoutput) then
