@@ -495,6 +495,7 @@ module classStateVars
     real, allocatable, dimension(:) :: SNOROW  !< Mass of snow pack \f$[kg m^{-2}]\f$
     real, allocatable, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: wtableROW !< Depth of water table in soil [m]
+    ! real, allocatable, dimension(:) :: groundHeatFluxROW  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
     integer, allocatable, dimension(:) :: altotcntr_d     !< Used to count the number of time steps with the sun above the horizon
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -1283,6 +1284,7 @@ contains
              class_rot% SNOROW (nlat), &
              class_rot% wtableROW (nlat), &
              class_rot%altotcntr_d(nlat), &
+             ! class_rot% groundHeatFluxROW (nlat), &
 
     ! allocated with nlat:
              class_out%ALVSACC_MO(nlat), &
@@ -1926,6 +1928,7 @@ contains
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.
     class_rot%HBLROW = 0.
+    ! class_rot%groundHeatFluxROW = 0.
 
     ! These are nml,ignd
     class_rot%HMFGROW = 0.
