@@ -38,7 +38,7 @@ contains
 
     use classicParams,    only : ignd, icc, ican, abszero, &
                                  l2max, kk, eta, kappa, kn, lfespany, &
-                                 fracbofg, specsla, abar, avertmas, &
+                                 fracbofg, specsla, abar, abar_peat, avertmas, &
                                  alpha, prcnslai, minslai, mxrtdpth, &
                                  albvis, albnir, classpfts, nol2pfts, &
                                  reindexPFTs
@@ -327,6 +327,7 @@ contains
     !!
     !! Estimate parameter b of variable root profile parameterization
     !!
+    
     do j = 1,icc
       if (deeproots) then
         b(j) = (abar(sort(j)) - 1.5) * (avertmas(sort(j)) ** alpha(sort(j)))
@@ -344,7 +345,7 @@ contains
           useb(i,m) = b(m)
           usealpha(i,m) = alpha(sort(m))
           rootdpth(i,m) = (4.605 * (rootmass(i,m) ** alpha(sort(m)))) / b(m)  !FLAG chk use structural JM 2020
-
+          
           !> If estimated rooting depth is greater than the perennially-frozen
           !! soil depth, the permeable soil depth or the maximum rooting depth
           !! then adjust rooting depth and parameter alpha. The soildepth is

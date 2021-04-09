@@ -8,9 +8,9 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                   IL1, IL2, IG, ICC, ISNOW, SLAI, & !In
                                   THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & !In
                                   REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & !In
-                                  VCMAX0, & !In/Out
-                                  CO2I1, CO2I2, & ! In/Out
-                                  RC, AN_VEG, RML_VEG, DAYL, DAYL_MAX) ! Out
+                                  DAYL, DAYL_MAX, & ! In 
+                                  VCMAX0, CO2I1, CO2I2, & ! In/Out
+                                  RC, AN_VEG, RML_VEG) ! Out
 
   !
   use classicParams, only : KN, TUP, TLOW, alpha_phtsyn, omega_phtsyn, &

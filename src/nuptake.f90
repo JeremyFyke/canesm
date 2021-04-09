@@ -7,7 +7,6 @@
 subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                    thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, & ! In
                    stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, & ! In
-                   afrleaf_redu_nh, afrleaf_redu_sh, & ! In
                    nrootmass, nh4_mass, no3_mass, & ! In/Out
                    ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
                    ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4, & !Out
@@ -43,8 +42,6 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,intent(in),dimension(ilg,icc) :: ngleafmas       !< green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
   real,intent(in),dimension(ilg,icc) :: nstemmass       !< stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
   real,intent(in),dimension(ilg,icc) :: nrootmass       !< root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(in),dimension(ilg) :: afrleaf_redu_nh     !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in),dimension(ilg) :: afrleaf_redu_sh     !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
 
   real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< ammonium (NH4+) mass for individual PFTs + bare (\f$g N/m^2\f$)
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< nitrate (NO3-) mass for individual PFTs + bare (\f$g N/m^2\f$)

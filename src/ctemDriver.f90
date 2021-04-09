@@ -600,7 +600,7 @@ contains
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
     real :: afrleaf_redu_sh(ilg)  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
     real :: deficit
-    real :: daylngth(ilg)         !< day length as a function of latitude
+    !real :: daylngth(ilg)         !< day length as a function of latitude
     real :: lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
     real :: lystemmassmax(ilg,icc)!< last year maximum of the stemmass
     real :: lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
@@ -868,10 +868,10 @@ contains
                   stemmass, stemmass_ns, stemmass_s, & ! In
                   rootmass, rootmass_ns,rootmass_s, & ! In
                   radj, sort, fcancmx, & ! In
-                  isand, THFC, THLW, & ! In
-                  afrleaf, afrstem, afrroot, & ! Out
-                  wtstatus, ltstatus, afrleaf_redu_nh, & ! Out
-                  afrleaf_redu_sh, daylngth) ! Out
+                  isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
+                  afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
+                  !afrleaf_redu_nh, afrleaf_redu_sh) ! Out
+!                  afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
@@ -1105,7 +1105,8 @@ contains
     if (Ncycle_on) then
 
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
-                        isand, iday, radj, daylngth, lfstatus, THFC, &
+                        isand, iday, radj, dayl, lfstatus, THFC, &
+                        !isand, iday, radj, daylngth, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
                         CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilPH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &
