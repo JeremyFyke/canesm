@@ -1,9 +1,16 @@
 &phys_parm
-      pp_solar_const = 1360.747        ! solar constant, W/m2
-      pp_rdm_num_pert = 0              ! random number perturbation, unitless
-      pp_mam_damp_gw_time = 32745600.0 ! for MAM simulation, use enhanced damping of gravity waves, seconds
-      
+      !--- Physical parameters used in the model.  Needs to start with "pp_"
+      pp_solar_const = 1360.747          ! solar constant, W/m2
+      pp_rdm_num_pert = 0                ! random number perturbation, unitless
+      pp_mam_damp_gw_time = 32745600.0   ! for MAM simulation, use enhanced damping of gravity waves, seconds
+      pp_vtau_background = 1.0E-4        ! Target background stratospheric optical depth at 550 nm, unitless
+      pp_ext_sa_background = 14.0E-5     ! Target background stratospheric extinction at 550 nm, m^-1
+      pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
 /
+&switches
+      !--- Switches to control branches in CanAM.  Needs to start with "switch_"
+      switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+/      
 &relax_parm
       !--- Set the relaxation parameters
       relax_spc = 1             ! spectral nudging
