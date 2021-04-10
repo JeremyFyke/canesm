@@ -143,6 +143,9 @@ contains
 1000      format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for leaves')
           call errorHandler('balcar', - 2)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 110
@@ -168,6 +171,9 @@ contains
 1001      format('at (i)= (',i3,'),pft = ',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for stem')
           call errorHandler('balcar', - 4)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 160
@@ -193,6 +199,9 @@ contains
 1002      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater & 
   than our tolerance of ',f12.6,' for root')
           call errorHandler('balcar', - 6)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 210

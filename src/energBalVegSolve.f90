@@ -545,7 +545,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                                IL1, IL2, IG, ICTEM, ISNOW, SLAI, & ! In
                                THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & ! In
                                REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & ! In
-                               DAYL, DAYL_MAX, & ! In 
+                               DAYL, DAYL_MAX, ipeatland, & ! In 
                                VCMAX0, CO2I1, CO2I2, & ! In/Out
                                RCPHTSYN, ANVEG, RMLVEG) ! Out
     !

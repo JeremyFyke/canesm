@@ -39,7 +39,30 @@ contains
 
   end function genSortIndex
   !! @}
+  ! --------------------------------------------------------------------------------------------------------------------
+  !> \ingroup ctemutilities_genSortIndex
+  !! @{
+  !> Calculates the specific leaf area based on leaf life span.
+  function calcSLA(ipeatland,sort)
 
+    use classicParams, only : icc, lfespany, lfespany_peat, &
+                              ilg, specsla, abszero
+
+    implicit none
+
+    real :: calcSLA
+    integer, intent(in) :: ipeatland !< Peatland flag, non-peatlands are 0.
+    integer, intent(in) :: sort      !< index for correspondence between 9 pfts and the 12 values in parameters vectors
+
+    if (ipeatland /= 1 .and. ipeatland /= 2) then ! Uplands
+      calcSLA = 25.0 * (lfespany(sort) ** ( -0.50))
+    else ! peatlands
+      calcSLA = 25.0 * (lfespany_peat(sort) ** ( -0.50))
+    end if 
+    if (specsla(sort) > abszero) calcSLA = specsla(sort)
+
+  end function calcSLA
+  !! @}
   ! --------------------------------------------------------------------------------------------------------------------
   !> \ingroup ctemutilities_dayEndCTEMPreparation
   !! @{

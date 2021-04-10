@@ -892,7 +892,7 @@ contains
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
     call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, &! In
+                  thliq, THLW, THFC, ta, ipeatland, &! In
                   pheanveg, iday, radj, roottemp, useTracer, &! In
                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
@@ -945,7 +945,7 @@ contains
                   rootmass_ns, rootmass_s, ailcg, gleafmas, & ! In
                   gleafmas_ns, gleafmas_s, & ! In
                   bleafmas, il1, il2, ilg, & ! In
-                  leapnow, iday, sort, fcancmx, & ! In
+                  leapnow, iday, sort, fcancmx, ipeatland, & ! In
                   useTracer, tracerStemMass, tracerRootMass, tracerGLeafMass, & ! In
                   lystmmas, lyrotmas, tymaxlai, grwtheff, & ! In/Out
                   stemltrm, stemltrm_ns, stemltrm_s, rootltrm, & ! Out

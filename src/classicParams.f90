@@ -1269,6 +1269,8 @@ contains
     end do
 
     ! Overwrite the prescribed vars with the compete ones if competition is on.
+    ! NOTE: maxage has a peatland specific parameter set. This one below is 
+    ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
       omega = omega_compete
       epsilonl = epsilonl_compete

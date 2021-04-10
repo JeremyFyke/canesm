@@ -20,58 +20,52 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                      rootmass_ns, rootmass_s, radl, sort, fcancmx, & ! In
                      isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
                      afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! Out
-                     !afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
                      
-    use classicParams, only : eta, kappa, kn, abszero, icc, &
+    use classicParams, only : eta, kappa, eta_peat, kappa_peat, kn, abszero, icc, &
                              ignd, ican, omega, epsilonl, &
                              epsilons, epsilonr, caleaf, castem, &
                              caroot, consallo, rtsrmin, rtsrmin_peat, aldrlfon, &
                              classpfts, nol2pfts, reindexPFTs, pi, ctempfts
     implicit none
 
-    integer, intent(in) :: ilg !<
-    integer, intent(in) :: il1 !< il1=1
-    integer, intent(in) :: il2 !< il2=ilg
+    integer, intent(in) :: ilg                 !< nlat * nmos
+    integer, intent(in) :: il1                 !< il1=1
+    integer, intent(in) :: il2                 !< il2=ilg
     integer :: i, j, k, m, n
-    integer, intent(in) :: iday !< day of year
-    integer, intent(in) :: lfstatus(ilg,icc) !< leaf status. an integer :: indicating if leaves are
-    !! in "max. growth", "normal growth", "fall/harvest",
-    !! or "no leaves" mode. see phenolgy subroutine for more details.
-    integer, intent(in) :: ipeatland(ilg) !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
-    integer, intent(in) :: sort(icc) !< index for correspondence between 9 pfts and the
-    !! 12 values in parameters vectors
+    integer, intent(in) :: iday                !< day of year
+    integer, intent(in) :: lfstatus(ilg,icc)   !< leaf status. an integer :: indicating if leaves are
+                                               !! in "max. growth", "normal growth", "fall/harvest",
+                                               !! or "no leaves" mode. see phenolgy subroutine for more details.
+    integer, intent(in) :: ipeatland(ilg)      !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
+    integer, intent(in) :: sort(icc)           !< index for correspondence between 9 pfts and the
+                                               !! 12 values in parameters vectors
     integer, intent(in) :: isand(ilg,ignd)
-    !
-    real, intent(in)   :: ailcg(ilg,icc) !< green or live leaf area index
-    real, intent(in)   :: thliq(ilg,ignd) !< liquid soil moisture content in 3 soil layers
-    real, intent(in)   :: THLW(ilg,ignd) !< wilting point soil moisture content
-    real, intent(in)   :: THFC(ilg,ignd) !< field capacity soil moisture content
-    real, intent(in)   :: rootmass(ilg,icc) !< root mass for each of the 9 ctem pfts, kg c/m2
+    real, intent(in)   :: ailcg(ilg,icc)       !< green or live leaf area index
+    real, intent(in)   :: thliq(ilg,ignd)      !< liquid soil moisture content in 3 soil layers
+    real, intent(in)   :: THLW(ilg,ignd)       !< wilting point soil moisture content
+    real, intent(in)   :: THFC(ilg,ignd)       !< field capacity soil moisture content
+    real, intent(in)   :: rootmass(ilg,icc)    !< root mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: rootmass_ns(ilg,icc) !< non-structural root mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: rootmass_s(ilg,icc)  !< structural root mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
-    real, intent(in)   :: gleafmas(ilg,icc) !< green or live leaf mass in kg c/m2, for the 9 pfts
+    real, intent(in)   :: gleafmas(ilg,icc)    !< green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)   :: gleafmas_ns(ilg,icc) !< non-structural green or live leaf mass in kg c/m2, for the 9 pfts
     real, intent(in)   :: gleafmas_s(ilg,icc)  !< structural green or live leaf mass in kg c/m2, for the 9 pfts
-    real, intent(in)   :: stemmass(ilg,icc) !< stem mass for each of the 9 ctem pfts, kg c/m2
+    real, intent(in)   :: stemmass(ilg,icc)    !< stem mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: stemmass_ns(ilg,icc) !< non-structural stem mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: stemmass_s(ilg,icc)  !< structural stem mass for each of the 9 ctem pfts, kg c/m2
     real, intent(in)   :: dayl_max(ilg)        !< maximum daylength at each location (hours)
     real, intent(in)   :: dayl(ilg)            !< daylength at each location (hours)
-    !
-    real, intent(inout)   :: afrleaf(ilg,icc) !< allocation fraction for leaves
-    real, intent(inout)   :: afrstem(ilg,icc) !< allocation fraction for stem
-    real, intent(inout)   :: afrroot(ilg,icc) !< allocation fraction for root
-    real, intent(inout)  :: wtstatus(ilg,icc) !< soil water status (0 dry -> 1 wet)
-    real, intent(inout)  :: ltstatus(ilg,icc) !< light status
-    real, intent(in)      :: fcancmx(ilg,icc) !< max. fractional coverage of ctem's 9 pfts, but this can be
-    !! modified by land-use change,and competition between pfts
+    real, intent(in)   :: fcancmx(ilg,icc)     !< max. fractional coverage of ctem's 9 pfts, but this can be
+                                               !! modified by land-use change,and competition between pfts
     real, intent(in)   :: radl(ilg)            !<latitude in radians
-    
-    ! real, intent(out)  :: afrleaf_redu_nh(ilg) !< coeff. for reducing afrleaf after summer solstice in N. hemisphere
-    ! real, intent(out)  :: afrleaf_redu_sh(ilg) !< coeff. for reducing afrleaf after summer solstice in S. hemisphere
-    ! real, intent(out)  :: daylngth(ilg)        !<
     !
+    real, intent(out)   :: afrleaf(ilg,icc) !< allocation fraction for leaves
+    real, intent(out)   :: afrstem(ilg,icc) !< allocation fraction for stem
+    real, intent(out)   :: afrroot(ilg,icc) !< allocation fraction for root
+    real, intent(out)  :: wtstatus(ilg,icc) !< soil water status (0 dry -> 1 wet)
+    real, intent(out)  :: ltstatus(ilg,icc) !< light status
+    
     real  :: afrleaf_redu(ilg) !< coeff. for reducing afrleaf after solstice
     real  :: avTHLW(ilg,icc), aTHFC(ilg,icc), avthliq(ilg,icc)
     real  :: nstatus(ilg,icc)
@@ -79,21 +73,10 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
              diff, term1, term2, &
              aleaf(ilg,icc), astem(ilg,icc), aroot(ilg,icc), &
              tot_rmat_ctem(ilg,icc)
-
-    ! real  :: day
-    ! real  :: theta, thetamax_nh, thetamax_sh
-    ! real  :: decli, declimax_nh, declimax_sh
-    ! real  :: term, termmax_nh, termmax_sh 
-    ! !real  :: daylngthmax_nh(ilg), daylngthmax_sh(ilg)
     character(8) :: pftkind
 
     ! --------------
     ! initialize required arrays to 0
-    ! do i = il1,il2 ! loop 130
-    !     afrleaf_redu_nh(i) = 0.0
-    !     afrleaf_redu_sh(i) = 0.0
-    ! end do ! loop 130 
-    ! !
     do j = 1,icc ! loop 140
       do i = il1,il2 ! loop 150
         afrleaf(i,j) = 0.0    !< allocation fraction for leaves
@@ -329,7 +312,11 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         if (fcancmx(i,j) > 0.0) then
           !         find min. stem+root biomass needed to support the green leaf
           !         biomass.
-          mnstrtms(i,j) = eta(n) * (gleafmas(i,j) ** kappa(n))
+          if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then !uplands 
+            mnstrtms(i,j) = eta(n) * (gleafmas(i,j) ** kappa(n))
+          else !peatland 
+            mnstrtms(i,j) = eta_peat(n) * (gleafmas(i,j) ** kappa_peat(n))
+          end if 
           !
           if ( (stemmass_s(i,j) + rootmass_s(i,j)) < mnstrtms(i,j)) then
             if ( (afrstem(i,j) + afrroot(i,j)) > abszero) then
@@ -362,15 +349,15 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
       do i = il1,il2 ! loop 542
         if (fcancmx(i,j) > 0.0) then
           if ((stemmass(i,j) + gleafmas(i,j)) > 0.05) then
-            if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then !peatlands          
-              if ((rootmass(i,j) / (stemmass(i,j) + gleafmas(i,j))) < rtsrmin_peat(n)) then
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then !uplands          
+              if ((rootmass(i,j) / (stemmass(i,j) + gleafmas(i,j))) < rtsrmin(n)) then
                 astem(i,j) = min(0.05,afrstem(i,j))
                 diff = afrstem(i,j) - astem(i,j)
                 afrstem(i,j) = afrstem(i,j) - diff
                 afrroot(i,j) = afrroot(i,j) + diff
               end if
-            else ! uplands
-              if ((rootmass(i,j) / (stemmass(i,j) + gleafmas(i,j))) < rtsrmin(n)) then
+            else ! peatlands
+              if ((rootmass(i,j) / (stemmass(i,j) + gleafmas(i,j))) < rtsrmin_peat(n)) then
                 astem(i,j) = min(0.05,afrstem(i,j))
                 diff = afrstem(i,j) - astem(i,j)
                 afrstem(i,j) = afrstem(i,j) - diff
@@ -384,35 +371,8 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     !>
     !> Reducing allocation fraction to leaf after summer solstice for 
     !! ndl-dcd, bdl-dcd-cold, and c3 grasses.
-    !! This is part of our model improvement to obtain an earlier leafout
-    !! similar to observation.
-    !
-    !! Find day length using day of year and latitude
-    !day = real(iday)
-    !theta = 0.2163108 + 2.0 * atan(0.9671396 * tan(0.0086 * (day-186.0)))
-    !thetamax_nh = 0.2163108 + 2.0 * atan(0.9671396 * &
-    !                                 tan(0.0086 * (172 - 186.0)))
-    ! thetamax_sh = 0.2163108 + 2.0 * atan(0.9671396 * &
-    !                                 tan(0.0086 * (356 - 186.0)))
-    ! decli = asin(0.39795 * cos(theta))  ! solar declination
-    ! declimax_nh = asin(0.39795 * cos(thetamax_nh))
-    ! declimax_sh = asin(0.39795 * cos(thetamax_sh))
 
     do i = il1,il2 ! loop 543
-
-       ! term = (sin(radl(i)) * sin(decli))/(cos(radl(i)) * cos(decli))
-       ! term = max(-1.0,min(term,1.0))
-       ! termmax_nh = (sin(radl(i)) * sin(declimax_nh))/ &
-       !                              (cos(radl(i)) * cos(declimax_nh))
-       ! termmax_sh = (sin(radl(i)) * sin(declimax_sh))/ &
-       !                              (cos(radl(i)) * cos(declimax_sh))
-       ! termmax_nh = max(-1.0,min(termmax_nh,1.0))
-       ! termmax_sh = max(-1.0,min(termmax_sh,1.0))
-       ! 
-       ! daylngth(i) = 24.0 - (24.0/pi) * acos(term)
-       ! daylngthmax_nh(i) = 24.0 - (24.0/pi) * acos(termmax_nh)
-       ! daylngthmax_sh(i) = 24.0 - (24.0/pi) * acos(termmax_sh)
-       ! 
        do j = 1, icc ! loop 544
           pftkind = ctempfts(j)
           select case (pftkind)
@@ -422,35 +382,16 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if ( ailcg(i,j) > 0.0 ) then
  
             aleaf(i,j) = afrleaf(i,j)
-            !astem(i,j) = afrstem(i,j)
-            !aroot(i,j) = afrroot(i,j)
 
             if ( (iday >= 172 .and. radl(i) > 0.) .or. & ! N. Hemi past summer solstice
                  ((iday >= 356 .or. iday <= 172) .and. radl(i) < 0.) .and. &  ! S. Hemi past summer solstice
                  lfstatus(i,j) /= 4 ) then
-                !if (daylngth(i) > daylngthmax_nh(i)) daylngthmax_nh(i) = daylngth(i)
+
                 afrleaf_redu(i) = min(1.0, (dayl(i)/(dayl(i) + &
                                      (dayl_max(i) - dayl(i)) * 0.5 * &
                                      (tanh(20.*(abs(radl(i)) - 0.698131)) + 1.)))**20)
-                ! afrleaf_redu_nh(i) = min(1.0, (daylngth(i)/(daylngth(i) + &
-                !                     (daylngthmax_nh(i) - daylngth(i)) * 0.5 * &
-                !                     (tanh(20.*(radl(i) - 0.698131)) + 1.)))**20)                                     
                 aleaf(i,j) = afrleaf(i,j) * afrleaf_redu(i)
 
-             ! ! Southern hemisphere, after summer solstice 
-             ! else if( (iday >= 356 .or. iday <= 172) .and. radl(i) < 0..and. &
-             !          lfstatus(i,j) /= 4) then
-             ! 
-             !  !  if (daylngth(i) > daylngthmax_sh(i)) daylngthmax_sh(i) = daylngth(i) 
-             !    ! afrleaf_redu_sh(i) = min(1.0, (daylngth(i)/(daylngth(i) + &
-             !    !                      (daylngthmax_sh(i) - daylngth(i)) * 0.5 * &
-             !    !                      (tanh(20.*(-radl(i) - 0.698131)) + 1.)))**20)
-             !    ! aleaf(i,j)=  afrleaf(i,j) * afrleaf_redu_sh(i)
-             !    afrleaf_redu(i) = min(1.0, (dayl(i)/(dayl(i) + &
-             !                         (dayl_max(i) - dayl(i)) * 0.5 * &
-             !                         (tanh(20.*(-radl(i) - 0.698131)) + 1.)))**20)
-             !    aleaf(i,j)=  afrleaf(i,j) * afrleaf_redu(i)
-                
              end if !N/S solstice
  
              diff = afrleaf(i,j) - aleaf(i,j)
@@ -733,14 +674,14 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           !! should be zero because we set maintenance respiration from storage/imaginary
           !! leaves equal to zero. in loop 180
           !!
-          ntchlveg(i,j) = - rmlvgstp(i,j)
-          ntchsveg(i,j) = - rmsvgstp(i,j)
-          ntchrveg(i,j) = - rmrvgstp(i,j)
+          ntchlveg(i,j) = -rmlvgstp(i,j)
+          ntchsveg(i,j) = -rmsvgstp(i,j)
+          ntchrveg(i,j) = -rmrvgstp(i,j)
 
           if (useTracer > 0) then
-            ntchlTracer = - tracerRMLstp
-            ntchsTracer = - rmsTracerstp
-            ntchrTracer = - rmrTracerstp
+            ntchlTracer = -tracerRMLstp
+            ntchsTracer = -rmsTracerstp
+            ntchrTracer = -rmrTracerstp
           end if
 
           !> Since no real leaves are on, make allocation fractions equal to zero.
@@ -820,7 +761,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
 
         !> Preventing negative pools for two situations that happens during positive
         !! and negative net change. This does not happen very frequently.
-        !A) -ve _ns pool when leafns2s = 0 & netchange < 0
+        !A) negative non-structural pool when leafns2s = 0 & netchange < 0
         if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0.0 .and. &
            leafns2s_stp(i,j) == 0.0 .and. ntchlveg(i,j) < 0.0 ) then
            if ((gleafmas_s(i,j) + ntchlveg(i,j)) >= 0.0) then
@@ -832,13 +773,13 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               gleafmas_ns(i,j) = gleafmas_ns(i,j)
               gleafmas_s(i,j)  = gleafmas_s(i,j)
            end if
-        !B) -ve _ns pool when leafns2s > netchange
+        !B) negative non-structural pool when leafns2s > netchange
         else if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0.0 .and. &
            leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j) > 0.0 ) then
            leafns2s_stp(i,j)= ntchlveg(i,j)
            gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
            gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
-        !C) normal situation: net change will be subtracted out from _ns pool
+        !C) normal situation: net change will be subtracted out from non-structural pool
         else
            gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
            gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
