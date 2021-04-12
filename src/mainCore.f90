@@ -372,6 +372,8 @@ contains
     ZPLMGS => class_gat%ZPLMGS,                         & !< real, dimension(:) :
     ZPLIMC => class_gat%ZPLIMC,                         & !< real, dimension(:) :
     ZPLIMG => class_gat%ZPLIMG,                         & !< real, dimension(:) :
+    DSL    => class_gat%DSL,                            & !< real, dimension(:) : Thickness of dry surface layer (GM, Apr2021)
+    DSLC   => class_gat%DSLC,                           & !< real, dimension(:) : Thickness of dry surface layer under canopy (GM, Apr2021)
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -2019,7 +2021,8 @@ contains
                          IDAY, ILG, 1, NML, NBS, &
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat)
+                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
+                         DSL, DSLC)
 
     !-----------------------------------------------------------------------
     !          * SURFACE TEMPERATURE AND FLUX CALCULATIONS.
@@ -2067,7 +2070,8 @@ contains
                             ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss, &
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
-                            GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT)
+                            GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
+                            DSL, DSLC)
 
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.

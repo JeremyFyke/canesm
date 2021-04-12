@@ -274,6 +274,8 @@ module classStateVars
     real, allocatable, dimension(:) :: ZPLMGS  !<
     real, allocatable, dimension(:) :: ZPLIMC  !<
     real, allocatable, dimension(:) :: ZPLIMG  !<
+    real, allocatable, dimension(:) :: DSL     !< Thickness of dry surface layer (GM, Apr2021)
+    real, allocatable, dimension(:) :: DSLC    !< Thickness of dry surface layer under canopy (GM, Apr2021)
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -1079,7 +1081,9 @@ contains
              class_gat%CT3STP (ilg), &
              class_gat%WTVSTP (ilg), &
              class_gat%WTSSTP (ilg), &
-             class_gat%WTGSTP (ilg))
+             class_gat%WTGSTP (ilg), &
+             class_gat%DSL (ilg), &
+             class_gat%DSLC (ilg))
 
     ! These will be allocated the dimension: 'ignd'
     allocate(class_gat% DELZ   (ignd), &

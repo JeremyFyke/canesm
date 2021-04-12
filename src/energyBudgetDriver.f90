@@ -44,7 +44,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
-			                         PSISAT, BI)  ! added variables for DSL (GM, 2020)
+			                         PSISAT, BI, DSL, DSLC)  ! added variables for DSL (GM, 2020)
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep
@@ -444,6 +444,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   ! added these variables, as they're required for new DSL parameterization (G. Meyer, Sept2020)
   real, intent(in) :: PSISAT(ILG,IG)   !< Soil moisture suction at saturation [m]
   real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
+  real, intent(inout) :: DSL (ILG)     !< Thickness of dry surface layer (GM, Feb2021)
+  real, intent(inout) :: DSLC (ILG)    !< Thickness of dry surface layer under canopy (GM, Feb2021)
+
   !
   !     * CTEM-RELATED I/O FIELDS.
   !
@@ -521,7 +524,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           WC    (ILG), DRAGIN(ILG), CFSENS(ILG), CFEVAP(ILG), &
           QSGADD(ILG), CFLX  (ILG), TAU(ILG), &
           FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG), &
-          RSOIL(ILG), RSOILC(ILG), DSL(ILG), DSLC(ILG)
+          RSOIL(ILG), RSOILC(ILG)
+  !       DSL(ILG), DSLC(ILG)
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
               KF    (ILG), KF1   (ILG), KF2   (ILG), &

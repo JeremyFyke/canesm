@@ -55,7 +55,7 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   !     *                         WETNESS. (SET TO ICE ALBEDOS OVER
   !     *                         CONTINENTAL ICE SHEETS.)
   !
-  use classicParams, only : ALVSI, ALIRI, ALVSO, ALIRO
+  use classicParams, only : ALVSI, ALIRI, ALVSO, ALIRO, DELTAZ   !(added DELTAZ here for DSL, GM Apr2021)
 
   implicit none
   !
@@ -157,6 +157,7 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   !!
   IPTBAD = 0
   do I = IL1,IL2
+    !print *, DSL(I), DSLC(I), DELTAZ
     if (IALG == 0) then
       if (ISAND(I,1) >= 0) then
         FURB = FCMXU(I) * (1.0 - FSNOW(I))
@@ -168,9 +169,12 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
           ALVSG(I) = ALGDV(I)
           ALIRG(I) = ALGDN(I)
         ! added effect of DSL on albedo due to drying of the surface (GM, Feb2021)  
-      else if (DSL(I) > 0.010) then
+        else if (DSL(I) > 0.010) then
           ALVSG(I) = ALGDV(I)
-          ALIRG(I) = ALGDN(I)  
+          ALIRG(I) = ALGDN(I) 
+          !ALVSG(I) = - ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I) 
+          !ALIRG(I) = - ((ALGWN(I) - ALGDN(I)) / DELTAZ) * DSL(I) + ALGWN(I)
+          !ALVSG(I) = ALGWV(I) / 0 
         else
           ALVSG(I) = THLIQ(I,1) * (ALGWV(I) - ALGDV(I)) / 0.04 + &
                      ALGDV(I) - 5.50 * (ALGWV(I) - ALGDV(I))
