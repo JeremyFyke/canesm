@@ -49,6 +49,7 @@ contains
     real :: FLSTAR
     real :: FSSTAR
     real :: TCN, TPN, TSN, TSURF, ZSN
+    ! real :: DSLav
     real :: an_grd, rml_grd, totvegarea
     real :: temp
     real, dimension(:), allocatable :: anveggrd, rmlveggrd, fcanctot, groundHeatFluxROW
@@ -65,6 +66,8 @@ contains
     FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ]
     FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
     FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
+    DSL => class_gat%DSL,                               & !< real, dimension(:) : Dry surface layer thickness [m]
+    DSLC => class_gat%DSLC,                             & !< real, dimension(:) : Dry surface layer thickness under canopy [m]
 
     ailcgrow => vrot%ailcg,                             & !< real, dimension(:,:,:) : Green LAI for CTEM's pfts
     anvegrow => vrot%anveg,                             & !< real, dimension(:,:,:) : Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
@@ -400,6 +403,10 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh',timeStamp,'mrsfl', [THICROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'gflx_hh',timeStamp,'gflx', [GFLXROW(I,:)])  ! name
       call writeOutput1D(lonLocalIndex,latLocalIndex,'hfg_hh',timeStamp,'hfg', [groundHeatFluxROW(I)]) 
+      
+      ! Find the surface temperature for the grid average over all subareas (1-4)
+      !DSLav = FCS(I) * DSLC(I) + FGS(I) * DSL(I) + FC(I) * DSLC(I) + FG(I) * DSL(I)
+      !call writeOutput1D(lonLocalIndex,latLocalIndex,'dsl_hh'  ,timeStamp,'dsl', [DSL(I)])
 
       ! If requested also prepare and write out the per tile physics variables
       if (dopertileoutput) then
