@@ -136,7 +136,8 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !     *                         CALCULATIONS.
   !
   use classicParams,       only : TCW, TCICE, TCSAND, HCPW, HCPICE, &
-                                  HCPSND, RHOW, RHOICE, TCGLAC, PI
+                                  HCPSND, RHOW, RHOICE, TCGLAC, PI, &
+                                  DSLinit, DELTAZ, PSIAIR !(added DSL parameters here)
   use generalUtils,        only : findWaterTable
 
   implicit none
@@ -320,12 +321,12 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCSOLU, TCSOLF, TCSOIL, TSUM1, TSUM2, ZSUM
   integer :: IWTABL(ILG)
   ! added variables for dry surface layer (DSL) parameterization (G.Meyer, Sept2020)
-  real :: THDSL0(ILG), K, PSIAIR, Dv(ILG),THAIR(ILG), PHIAIR(ILG), &
-          DELTAZ
+  real :: THDSL0(ILG), Dv(ILG),THAIR(ILG), PHIAIR(ILG)
+  !        DSLinit, DELTAZ, PSIAIR (moved these to classicParams.f90, as they're constants and are accessible everywhere then)
   !        DSL(ILG), DELTAZ, RSOIL(ILG), RSOILC(ILG), TAU(ILG)
-  K = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
-  DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
-  PSIAIR = 1E4   !<air dry matric potential [m]
+  !DSLinit = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
+  !DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
+  !PSIAIR = 1E4   !<air dry matric potential [m]
   !
   !----------------------------------------------------------------------
   !
@@ -459,7 +460,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !
   !>
   do I = IL1,IL2 ! loop DSL
-    THDSL0(I) = K * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
+    THDSL0(I) = DSLinit * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
   ! molecular diffusivity of water vapour in the air Dv [m^2 s^{-1}]
   ! (Kimball et al., 1976)
     !print *, 'in energyBudgetPrep', CFLUX(I)
@@ -809,6 +810,14 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
             TCTOPG(I,J) = TCTOPC(I,J)
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
+            !TCTOPG(I,J) = TCDRY
+            TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
+            !TCTOPC(I,J) = TCDRY
+            TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
+          end if
           !if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0.005) then
           !  TCTOPG(I,J) = TCDRY
           !end if
@@ -848,6 +857,14 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
             TCTOPG(I,J) = TCTOPC(I,J)
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
+            !TCTOPG(I,J) = TCDRY
+            TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
+            !TCTOPC(I,J) = TCDRY
+            TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
+          end if
           !if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0.005) then
           !  TCTOPG(I,J) = TCDRY
           !end if
