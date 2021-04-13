@@ -137,6 +137,11 @@ module classicParams
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
 
+  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  real, parameter  :: DSLinit = 0.8   !<fraction of the porosity that determines at which moisture value the DSL initiates
+  real, parameter  :: DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
+  real, parameter  :: PSIAIR = 1E4    !<air dry matric potential [m]
+
   ! --------------------------------------------------------------
 
   ! Read in from the netcdf initialization file:
