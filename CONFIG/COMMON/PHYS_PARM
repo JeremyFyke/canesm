@@ -7,6 +7,9 @@
       pp_ext_sa_background = 14.0E-5     ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
 /
+&phys_debug
+      print_phys_checksums = .false. ! If true, turn on checksumming of fields in physici
+/
 
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
