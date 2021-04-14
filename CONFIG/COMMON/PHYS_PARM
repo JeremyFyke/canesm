@@ -11,6 +11,7 @@
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
       switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+      switch_use_tke = .false.             ! Turn on TKE scheme
 /      
 
 &adjustable_parm
