@@ -20,7 +20,7 @@ bail(){
 # Source the config file
 . ${canesm_cfg_file}
 
-# Create a scratch directory for this file 
+# Create a scratch directory for this file
 make_job_temp_dir=make_job_temp_dir
 mkdir -p $make_job_temp_dir
 
@@ -137,12 +137,18 @@ esac
 # make the modifications
 env_runid=$runid # Make a copy to match variable in CanCPL namelist
 cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./
-mod_nl nl_coupler_par windstress_remap              \
-                      landfrac_bug                  \
+mod_nl nl_coupler_par landfrac_bug                  \
                       cpl_rs_abort_if_missing_field \
                       bulk_in_cpl                   \
                       _char_env_runid               \
                       couple_serial                 \
+                      _char_momentum_flux           \
+                      _char_water_flux              \
+                      _char_heat_flux               \
+                      _char_windspeed               \
+                      _char_ice_melt                \
+                      _char_pressure                \
+                      _char_tracer                  \
                       nlon_o                        \
                       nlat_o
 save nl_coupler_par nl_coupler_par
