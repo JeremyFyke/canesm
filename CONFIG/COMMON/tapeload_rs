@@ -12,8 +12,8 @@ canesm_cfg_file=canesm.cfg	# config file
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 
-runid_in=${parent_runid}        # Parent runid to be used as restart
-date_in=${parent_branch_time}   # Restart date in the parent run as YYYY_m12
+runid_in=${override_restart_runid:-$parent_runid}       # Parent runid to be used as restart
+date_in=${override_restart_time:-$parent_branch_time}   # Restart date in the parent run as YYYY_m12
 
 # use parent arhive settings from canesm.cfg but can be overwritten below
 archive_user=${parent_archive_user}     # username of the RS archive, if you know (e.g cpd103)
