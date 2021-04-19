@@ -810,14 +810,14 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
             TCTOPG(I,J) = TCTOPC(I,J)
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
-          !if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
-          !  !TCTOPG(I,J) = TCDRY
-          !  TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
-          !end if
-          !if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
-          !  !TCTOPC(I,J) = TCDRY
-          !  TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
-          !end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
+            !TCTOPG(I,J) = TCDRY
+            TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
+            !TCTOPC(I,J) = TCDRY
+            TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
+          end if
         else
           SATRAT = MIN((THLIQG(I,J) + THICEG(I,J)) / &
                    THPOR(I,J),1.0)
@@ -851,14 +851,14 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
             TCTOPG(I,J) = TCTOPC(I,J)
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
-          !if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
-          !  !TCTOPG(I,J) = TCDRY
-          !  TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
-          !end if
-          !if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
-          !  !TCTOPC(I,J) = TCDRY
-          !  TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
-          !end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
+            !TCTOPG(I,J) = TCDRY
+            TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
+          end if
+          if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
+            !TCTOPC(I,J) = TCDRY
+            TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
+          end if
         end if
 
       else !mineral soils
