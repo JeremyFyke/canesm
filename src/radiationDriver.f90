@@ -409,6 +409,11 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !! Finally, the overall visible, near-infrared and total albedos for the
   !! modelled area are determined as weighted averages over the four subareas.
   !!
+  !! The exact wavelength ranges used to determine the albedos depend on the input data
+  !! (atmospheric forcing files or the atmospheric model for coupled simulations),
+  !! but the parameterizations assumed wavelengths of 300-700 nm for the 
+  !! visible part of the spectrum and 700-3000 nm for the near-infrared. 
+  !!
   !     * CALCULATION OF SNOW DEPTH ZSNOW AND FRACTIONAL SNOW COVER
   !     * FSNOW; INITIALIZATION OF COMPUTATIONAL ARRAYS.
   !
