@@ -235,9 +235,9 @@ An interim series of diagnostics has been put it place to provide a basic level 
 
 - `canesm/CCCma_tools/container/tools/batch_diag_cedar` is a batch script that will run these diagnostics.
 - `canesm/CCCma_tools/container/tools/basic_diag` is the underlying diagnostics script that will:
-    - rebuild the NEMO NetCDF files from individual tiles to global files (requires obtaining `rebuild_nemo.exe`).
+    - rebuild the NEMO NetCDF files from individual tiles to global files (via `rebuild_nemo.exe`).
     - rebuild the CanAM CCCma binary formatted output from individual tiles to global files (via `candiag_mwe.exe`).
     - Compute monthly mean 2D variables output in NetCDF (via `candiag_mwe.exe`).
     - Use modified CCCma diagnostic recipes to compute monthly mean 3D temperature and wind fields (via `temp_recipe` and `winds_recipe`).
-    - Convert the 3D CCCma binary files to NetCDF format, using the `ccc2nc_linux` utility (note, this is currently not compiled, and must be obtained)   
+    - Convert the 3D CCCma binary files to NetCDF format, using the `ccc2nc_linux` utility (note, this is currently not compiled, and a container-compatiable compiled version can temporarily be obtained from: ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/ccc2nc_linux)   
   
