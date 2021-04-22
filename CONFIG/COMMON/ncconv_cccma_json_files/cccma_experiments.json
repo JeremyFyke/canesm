@@ -324,5 +324,34 @@
                 "none"
             ],
             "tier":"1"
-        }
+        },
+        "ssp245-base":{
+            "activity_id":[
+                "ScenarioMIP"
+            ],
+            "additional_allowed_model_components":[
+                "AER",
+                "CHEM",
+                "BGC"
+            ],
+            "description":"Future scenario with medium radiative forcing by the end of century. Following approximately RCP4.5 global forcing pathway but with new forcing based on SSP2. Concentration-driven",
+            "end_year":"2050",
+            "experiment":"update of RCP4.5 based on SSP2",
+            "experiment_id":"ssp245-base",
+            "min_number_yrs_per_sim":"31",
+            "parent_activity_id":[
+                "ScenarioMIP"
+            ],
+            "parent_experiment_id":[
+                "ssp245"
+            ],
+            "required_model_components":[
+                "AOGCM"
+            ],
+            "start_year":"2020",
+            "sub_experiment_id":[
+                "none"
+            ],
+            "tier":"2"
+	}
 }

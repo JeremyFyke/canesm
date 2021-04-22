@@ -39,8 +39,8 @@ month_rtdiag_start=${start_rtdiag_time[1]:-1}
 #   -if month is missing then it will default to 1 for start and 12 for stop
 #   -if year is missing then it will default to 1 for start and start_year for stop
 # With the year only format, start month will be 1 and stop month will be 12
-start=2003
-stop=2003
+start=2003:01
+stop=2003:12
 
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 #=#=# BEGIN preamble...do not modify
@@ -184,7 +184,7 @@ echo months_ab=$months_ab
 
 # Year of the restart files for the first year
 if [ $start_mon -eq 1 ] ;then
-  start_year_rs=`expr $start_year - 1`
+  start_year_rs=`echo $start_year | awk '{printf "%04d",$1-1}'`
   start_mon_rs=12
 else
   start_year_rs=$start_year
@@ -238,6 +238,8 @@ cat >> $jobdefs << end_jobdefs
   months_run=$months_run
   months_gcm=$months_gcm
   chunk_size=$chunk_size
+  start=$start
+  stop=$stop
   rtd_xtrachem=$rtd_xtrachem
   rtd_ssvars=$rtd_ssvars
   keep_old_rtdiag=$keep_old_rtdiag
@@ -451,13 +453,13 @@ cat >> $jobdefs << end_jobdefs
 end_jobdefs
 
 # Define the name of the file to contain the output job string
-date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
-date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%3.3dm%2.2d",$1,$2}'`
+date1=`echo ${start_time[0]:-1} ${start_time[1]:-1} | awk '{printf "%04dm%02d",$1,$2}'`
+date2=`echo ${stop_time[0]:-1} ${stop_time[1]:-12} | awk '{printf "%04dm%02d",$1,$2}'`
 if [[ ${#start_time[@]} -gt 2 ]]; then
-  [ -n "${start_time[2]}" ] && printf -v d1 "d%2.2d" ${start_time[2]} && date1+="$d1"
+  [ -n "${start_time[2]}" ] && printf -v d1 "d%02d" ${start_time[2]} && date1+="$d1"
 fi
 if [[ ${#stop_time[@]} -gt 2 ]]; then
-  [ -n  "${stop_time[2]}" ] && printf -v d2 "d%2.2d" ${stop_time[2]}  && date2+="$d2"
+  [ -n  "${stop_time[2]}" ] && printf -v d2 "d%02d" ${stop_time[2]}  && date2+="$d2"
 fi
 
 # Define job descriptions for components of the job string
