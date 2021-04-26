@@ -1,7 +1,9 @@
 *~
 .#*
 \#*#
+*.swo
 *.swp
 tests/default_test_ver.yaml
-*__pycache__*
+tests/__pycache__/
 docs/build/
+

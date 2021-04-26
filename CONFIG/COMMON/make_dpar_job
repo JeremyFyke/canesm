@@ -242,6 +242,7 @@ cat >> $jobdefs << end_jobdefs
   stop=$stop
   rtd_xtrachem=$rtd_xtrachem
   rtd_ssvars=$rtd_ssvars
+  rtd_sstrac=$rtd_sstrac
   keep_old_rtdiag=$keep_old_rtdiag
   noprint=$noprint
   debug=$debug
@@ -258,6 +259,7 @@ cat >> $jobdefs << end_jobdefs
   spsave=$spsave
   gpxsave=$gpxsave
   wxstats=$wxstats
+  vorstat=$vorstat
   nocleanup=$nocleanup
   tdfiles=$tdfiles
   daily_cmip6_tiers=$daily_cmip6_tiers
@@ -577,7 +579,7 @@ fi
 
 # Convert subset of output to netcdf files
 if [ $with_netcdf_conv -eq 1 ]; then
-  NETCDFCONV="canesm_netcdf_conv:12m"
+  NETCDFCONV="canesm_netcdf_conv:${chunk_size}m"
 else
   NETCDFCONV=""
 fi
