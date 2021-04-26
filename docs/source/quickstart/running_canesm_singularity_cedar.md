@@ -55,7 +55,7 @@ salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per
 cd $SLURM_TMPDIR
 
 # Build the singualrity image from the public Docker hub image
-singularity build canesm-docker_latest.sif docker://swartn/canesm-docker
+singularity build canesm-docker_latest.sif docker://cccma/canesm-docker
 
 # Create a director to store the image for future use
 mkdir -p ~/project/$USER/singularity_images
@@ -98,9 +98,9 @@ The `canesm/CanAM/build/cppdef_config.h` file defines the model configuration be
 ### Batch compile the model using utility scripts
 
 Some utility scripts have been developed to assist with compiling the model. These are examples, not infallible systems. The script
-`canesm/CCCma_tools/tools/container_tools/batch_compile_cedar` will compile the model automatically as a batch job, and return the
+`canesm/CCCma_tools/container/tools/batch_compile_cedar` will compile the model automatically as a batch job, and return the
 executable for later use. Some basic information must be provided. This information must be supplied in the file `canesm.cfg`. An example
-of this file can be found at `canesm/CCCma_tools/tools/container_tools/canesm.cfg`. You must edit the paths in this file to reflect the location
+of this file can be found at `canesm/CCCma_tools/container/tools/canesm.cfg`. You must edit the paths in this file to reflect the location
 where you have put your code, etc. On Cedar, batch jobs must be launched from `~/scratch`. The following shows an example of launching the
 batch compilation. Note we use a directory called `canesm-test-run`. This is the RUNID we are using for this run, and this RUNID appears in the `canesm.cfg` configuration file. We can change the RUNID, but the paths in the configuration file must be adjusted accordingly.
 
@@ -111,9 +111,10 @@ mkdir canesm-test-run   # Note this "runid" is arbitrary. You can use another na
 cd canesm-test-run
 
 # Copy in the config file, and edit the paths to point to the correct places. 
-cp ~/canesm/CCCma_tools/tools/container_tools/canesm.cfg .
+cp ~/canesm/CCCma_tools/container/tools/canesm.cfg .
 
 # Launch the bash compilation script
+
 sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_compile_cedar
 ```
 

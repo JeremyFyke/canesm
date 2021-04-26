@@ -12,8 +12,8 @@ canesm_cfg_file=canesm.cfg	# config file
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 
-runid_in=${parent_runid}        # Parent runid to be used as restart
-date_in=${parent_branch_time}   # Restart date in the parent run as YYYY_m12
+runid_in=${override_restart_runid:-$parent_runid}       # Parent runid to be used as restart
+date_in=${override_restart_time:-$parent_branch_time}   # Restart date in the parent run as YYYY_m12
 
 # use parent arhive settings from canesm.cfg but can be overwritten below
 archive_user=${parent_archive_user}     # username of the RS archive, if you know (e.g cpd103)
@@ -166,7 +166,9 @@ hpcarcname=${hpcarchive##* }
 # Retrive full tape archive
 echo hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
      hpcarchive -p $archive_class -u ${hpcarcuser} -r -c ${hpcarcname}
-mv ${hpcarcname}/* .
+if [ -d ${hpcarcname} ] ; then
+  mv ${hpcarcname}/* .
+fi
 
 # # Save AN file
 # save mc_${runid_in}_${date_in}_an mc_${runid_out}_${date_out}_an
@@ -205,6 +207,10 @@ if [ "$config" != "AMIP" ] ; then
 fi
 
 # Deal with the coupler restart
+if [ ! -d mc_${runid_in}_${date_in}_cplrs ] ; then
+  mkdir mc_${runid_in}_${date_in}_cplrs
+  mv cplrs_* mc_${runid_in}_${date_in}_cplrs
+fi
 save mc_${runid_in}_${date_in}_cplrs mc_${runid_out}_${date_out}_cplrs
 
 # save environment and jobstring

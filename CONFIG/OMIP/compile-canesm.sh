@@ -1,15 +1,23 @@
-#! /bin/sh
+#! /bin/bash
 set -e
 # Compilation script for CanESM - OMIP configuration
 
 Usage='Usage:
 
-  compile-canesm.sh [-f]
+  compile-canesm.sh [-f] [-h]
 
   -f force a clean compilation
+  -h display this usage message!
 
   Compile CanNEMO for CanESM OMIP configuration
 '
+#=======================================
+# Make sure the environment has been set
+#=======================================
+if [[ -z "$CCRNSRC" ]]; then
+    echo "The run code directory, CCRNSRC has not been set! Source env_setup_file and try again!"
+    exit 1
+fi
 
 #======================
 # Set Default variables
@@ -24,19 +32,14 @@ clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
         -f) clean_compile=1 ;;
-         *) extra_args=$1 ;;
+         *) echo "Ignoring $1! The compilation script does not need any arguments!" ;;
     esac
     shift
 done
-[[ -n "$extra_args" ]] && echo "WARNING: the compilation script need any arguments! Ignoring $extra_args" 
 
-#======================
+#=======================
 # Setup Run Environment
-#======================
-# Source the environment file. 
-#   - The path to the proper file is set when setup-canesm is called
-. REPLACEMENT_PATH_TO_SOURCE
-
+#=======================
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -74,7 +77,7 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #========================================================================
 # Bundle Execs into directory on $RUNPATH and save for archiving purposes
 #========================================================================
-# NOTE: this is ONLY done to maintain convention with the restart archiving system
+# NOTE: this is only done to maintain convention with the restart archiving system
 #   - during the run, executables are always retrieved from $exec_strg_dir - NOT the saved directory on runpath
 
 # check that the target exists, else skip bundling
@@ -93,11 +96,11 @@ start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
 
 if (( start_month == 1 )); then
     # we start from a restart from start_year-1, at the end of the 12 month
-    save_year=$(( start_year - 1 ))
+    save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
     save_mnth=12
 else
     # just use previous month
-    save_year=$start_year
+    save_year=$(echo $start_year | awk '{printf "%04d", $1}')
     save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
 fi
 stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
