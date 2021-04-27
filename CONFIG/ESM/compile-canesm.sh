@@ -188,7 +188,7 @@ if (( compile_diags == 1 )) ; then
         fi
 
         source comp_env
-        $MAKE_CMD -j 4 DEBUG=$DEBUG OPT=$OPT REPRO=$REPRO > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        $MAKE_CMD -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
