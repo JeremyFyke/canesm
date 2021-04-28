@@ -10,7 +10,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
                        ntchrveg, gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, & ! In
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
-                       litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, & ! In
+                       litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
                        re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
                        lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltresveg, & ! In
@@ -54,7 +54,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   logical,intent(in) :: leapnow   !< true if this year is a leap year. Only used if the switch 'leap' is true.
   integer,intent(in), dimension(icc) :: sort           !< index for correspondence between 9 pfts and the 12 values in parameters vectors
-  integer,intent(in), dimension(ican) :: nol2pfts      !< number of level 2 ctem pfts
   integer,intent(in), dimension(ilg) :: ipeatland      !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
   integer,intent(in), dimension(ilg,ignd) :: isand     !< flag for bedrock or ice in a soil layer
   integer,intent(in), dimension(ilg,icc) :: lfstatus   !< integer indicating leaf status or mode
@@ -301,9 +300,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: nntch_l                !< grid avg. net change in ngleafmas_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
   real,dimension(ilg) :: nntch_s                !< grid avg. net change in nstemmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
   real,dimension(ilg) :: nntch_r                !< grid avg. net change in nrootmass_ns after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: ly_ngleafmasmax    !< last year maximum of the N gleafmas for individual PFTs (\f$g N/m^2\f$)
-  real,dimension(ilg,icc) :: ly_nstemmassmax    !< last year maximum of the N stemmass for individual PFTs (\f$g N/m^2\f$)
-  real,dimension(ilg,icc) :: ly_nrootmassmax    !< last year maximum of the N rootmass for individual PFTs (\f$g N/m^2\f$)
   real,dimension(ilg,iccp1) :: nh4_mass_in      !< temporary variable to check the mass conservation of NH4+ pool (\f$g N/m^2\f$)
   real,dimension(ilg,iccp1) :: no3_mass_in      !< temporary variable to check the mass conservation of NO3- pool (\f$g N/m^2\f$)
   real,dimension(ilg,iccp1) :: ltrestep         !< litter c respiration rate for individual PFTs + bare (\f$kg C/m^2 day\f$)
@@ -463,9 +459,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           c2nveg_s(i,j) = initial_c2n
           c2nveg_r(i,j) = initial_c2n
           c2nveg_wp(i,j) = initial_c2n
-          ly_ngleafmasmax(i,j) = 0.0
-          ly_nstemmassmax(i,j) = 0.0
-          ly_nrootmassmax(i,j) = 0.0
 
           !> **A.1** initial c2n ratios are set to a large number and updated only when pools
           !> are a reasonable size
@@ -730,7 +723,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   !> **H.** Call the denitrification subroutine
   call denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, THFC, & ! In
-                  THLW, solctempavg, no_nitveg, n2o_nitveg, & ! In
+                  THLW, solctempavg, & ! In
                   no3_mass, & ! In/Out
                   no_denitveg, n2o_denitveg, n2_denitveg, denitveg) ! Out
 

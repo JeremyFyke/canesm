@@ -124,7 +124,7 @@ contains
                                           Fmax_root, min_ns2t_r, rootmassmax, &
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
-                                          nol2pfts, deltat, tolrance
+                                          deltat, tolrance
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturb
@@ -1112,7 +1112,7 @@ contains
                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, &
                         stemmass_ns, stemmass_s, rootmass, rootmass_ns, &
                         rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, &
-                        rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot, &
+                        rootns2s, tltrleaf, tltrstem, tltrroot, &
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
                         ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &

@@ -86,22 +86,17 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   ! local variables
   integer :: i, j
   character(8) :: pftkind
-  real :: temp, diff
+  real :: temp
   real :: gleafltr_fr         !< fraction of gleafmas C falling as litter
   real :: ns2t_nleaf_ratio    !< ratio of non-structural to total N leaf pools for individual PFTs
   real :: ns2t_nstem_ratio    !< ratio of non-structural to total N stem pools for individual PFTs
   real :: ns2t_nroot_ratio    !< ratio of non-structural to total N root pools for individual PFTs
-  real :: ns2t_cleaf_ratio    !< ratio of non-structural to total C leaf pools for individual PFTs
   real :: ngleafmas_resorped  !< resorped N from leaves in fall to be allocated to stem and roots
   real :: nstemns2t           !< temporary ratio for non-structural to total S pool
   real :: nrootns2t           !< temporary ratio for non-structural to total R pool
   real :: ns_r2sr             !< temporary ratio for non-structural S to non-structural S+R pools
   real :: ns_s2sr             !< temporary ratio for non-structural R to non-structural S+R pools
-  real,dimension(ilg,icc) :: nlitrveg_l        !< leaf N litterfall (\f$g N/m^2 day\f$)
   real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total N to be reallocated from S and R to L during leaf out (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: naleaf            !< reduced allocation to leaves (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: nastem            !< reduced allocation to stem (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: naroot            !< reduced allocation to root (\f$g N/m^2 day\f$)
   real,dimension(ilg,icc) :: ngleafmas_in      !< incoming green leaf N mass before being updated (\f$g N/m^2\f$)
   real,dimension(ilg,icc) :: nstemmass_in      !< incoming stem N mass before being updated (\f$g N/m^2\f$)
   real,dimension(ilg,icc) :: nrootmass_in      !< incoming root N mass before being updated (\f$g N/m^2\f$)
@@ -121,27 +116,21 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   ! 5) ncrespveg_l = N flux generated when C respiration reduces C:N ratio.
 
   !
-  diff = 0.0
   temp = 0.0
   gleafltr_fr = 0.0
   ngleafmas_resorped = 0.0
   ns2t_nleaf_ratio = 0.0
   ns2t_nstem_ratio = 0.0
   ns2t_nroot_ratio = 0.0
-  ns2t_cleaf_ratio = 0.0
   !
   do i = il1,il2
      do j = 1,icc
         pftkind = ctempfts(j)
         temp_ns(i,j) = 0.0
         temp_s(i,j) = 0.0
-        naleaf(i,j) = 0.0
-        nastem(i,j) = 0.0
-        naroot(i,j) = 0.0
         nallocveg_l(i,j) = 0.0
         nallocveg_s(i,j) = 0.0
         nallocveg_r(i,j) = 0.0
-        nlitrveg_l(i,j) = 0.0
         nntchveg_l(i,j) = 0.0
         nntchveg_s(i,j) = 0.0
         nntchveg_r(i,j) = 0.0

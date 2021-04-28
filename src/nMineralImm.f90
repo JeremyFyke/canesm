@@ -70,11 +70,11 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, 
   do i = il1,il2
      do j = 1,iccp1
 
-        if (nlitrmass(i,j) /= 0.0) nmineralveg_litr(i,j) = 1000.*ltrestep(i,j) / &
-                                   (1000. * litrmass(i,j) / nlitrmass(i,j))
+        if (nlitrmass(i,j) /= 0.0) nmineralveg_litr(i,j) = ltrestep(i,j) / &
+                                   (litrmass(i,j) / nlitrmass(i,j))
 
-        if (soilnmas(i,j) /= 0.0) nmineralveg_humus(i,j) = 1000. * screstep(i,j) / &
-                                  (1000. * soilcmas(i,j) / soilnmas(i,j))
+        if (soilnmas(i,j) /= 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
+                                  (soilcmas(i,j) / soilnmas(i,j))
 
         ! The following two lines might not be needed when the N cycle is completed
         ! and all the fluxes/pools are adjusted

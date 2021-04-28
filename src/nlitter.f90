@@ -24,7 +24,6 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   integer,intent(in) :: spinfast !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus  !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   integer,intent(in),dimension(icc) :: sort          !< index for correspondence between 9 pfts and the 12 values in parameters vectors
-  real,dimension(ilg) :: afrleaf_redu_sh  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
   real,intent(in),dimension(ilg,icc)  :: fcancmx            !< max. fractional coverage of ctem's 9 pfts
   real,intent(in),dimension(ilg,icc)  :: tltrleaf           !< total carbon leaf litter fall rate (u-mol co2/m2.sec)
   real,intent(in),dimension(ilg,icc)  :: tltrstem           !< total carbon stem litter fall rate (u-mol co2/m2.sec)
@@ -142,6 +141,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
                 nlitrveg_l(i,j) = gleafltr_fr * ngleafmas(i,j)
              end if
              gleafltr_fr = 0.0
+             temp1 = 0.0
 
           case default
              print * ,'Unknown CTEM PFT in nlitter ',pftkind

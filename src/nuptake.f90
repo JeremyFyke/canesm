@@ -64,9 +64,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   ! local variables
   integer :: i, j, k, m
   character(8) :: pftkind
-  real :: temp, temp_nh4, temp_no3, temp_mineral
+  real :: temp, temp_mineral
   real :: total_nuptake_p, total_nuptake_a_ptnl
-  real :: temp_s, temp_r, diff
   real,dimension(ilg,icc) :: qfc_rz                 !< water removed from rooting zone soil layers by transpiration \f$[g m^{-2} day^{-1}]\f$
   real,dimension(ilg,icc) :: rootzw                 !< water content in rooting zone (\f$g/m2\f$)
   real,dimension(ilg,icc) :: nconc_rzw_nh4          !< ammonium concentration in rooting zone for individual PFTs (\f$ g N/g water \f$)
@@ -81,15 +80,9 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,dimension(ilg) :: nuptake_a_ptnl_nh4         !< grid avg. potential active nh4+ uptake (\f$g N/m^2 day\f$)
   real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_no3  !< potential active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
   real,dimension(ilg) :: nuptake_a_ptnl_no3         !< grid avg. potential active no3- uptake (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: ndeffrac_wp            !< N deficit fraction used to calculate nuptake_a_coeff
   !
   temp = 0.0
-  temp_s = 0.0
-  temp_r = 0.0
-  temp_nh4 = 0.0
-  temp_no3 = 0.0
   temp_mineral = 0.0
-  diff = 0.0
   total_nuptake_p = 0.0
   total_nuptake_a_ptnl = 0.0
 
@@ -118,7 +111,6 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
        nuptakeveg_nh4(i,j) = 0.0
        nuptakeveg_no3(i,j) = 0.0
        finerootfr(i,j) = 0.0
-       ndeffrac_wp(i,j) = 0.0
     end do ! loop 110
     do j = 1,iccp1
       no3_mass_in(i,j) = 0.0
@@ -208,13 +200,12 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
          if (zbotw(i,k) <= rootdpth(i,j)) then
             !! water in rooting zone (mm or kg/m2).
             !! qfc unit is kg/m2.sec = mm/s (average daily transpiration)
-            rootzw(i,j) = rootzw(i,j) + 1000. * thliq(i,k) * delzw(i,k)
+            rootzw(i,j) = rootzw(i,j) + 1000. * 1000. * thliq(i,k) * delzw(i,k)
             !! total water removed (g/m2.day or 10^(-3) mm/day)
             qfc_rz(i,j) = qfc_rz(i,j) + 1000. * 86400. * qfc(i,k)
          end if
 
       end do ! loop 190
-      rootzw(i,j) = rootzw(i,j) * 1000. ! convert to (g/m2)
 
       !! NH4+ & NO3- concentrations in rooting zone water (g.N/g.water)
       if (rootzw(i,j) /= 0.0) then

@@ -1,10 +1,10 @@
 !> \file
-!! Calculate nitrification.
+!! Calculate denitrification.
 !> @author A. Asaadi
 
 
 subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
-                      THFC, THLW, solctempavg, no_nitveg, n2o_nitveg, & ! In
+                      THFC, THLW, solctempavg, & ! In
                       no3_mass, & ! In/Out
                       no_denitveg, n2o_denitveg, n2_denitveg, denitveg) ! Out
 
@@ -20,27 +20,25 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   integer,intent(in) :: il2        !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast   !< spinup factor for soil carbon & nitrogen pools.
   integer,intent(in),dimension(ilg,ignd) :: isand        !< flag for bedrock or ice in a soil layer
-  integer,dimension(icc) :: sort                         !< index for correspondence between 9 pfts and the 12 values in parameters vectors
-  real,intent(in),dimension(ilg,ignd) :: tbar            !< soil temperature, k
-  real,intent(in),dimension(ilg,ignd) :: thliq           !< liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
-  real,intent(in),dimension(ilg,ignd) :: zbotw           !< bottom of soil layers
-  real,intent(in),dimension(ilg,ignd) :: THLW            !< wilting point soil moisture content
-  real,intent(in),dimension(ilg,ignd) :: THFC            !< field capacity soil moisture content
-  real,intent(in),dimension(ilg,iccp1) :: no_nitveg      !< nitrification-induced NO loss for individual pfts + bare (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,iccp1) :: n2o_nitveg     !< nitrification-induced N2O loss for individual pfts + bare (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,iccp1) :: solctempavg    !< soil carbon pool temperature (K) averaged over the soil layers above nitdenitdpth
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass    !< nitrate (NO3-) pool for individual pfts + bare (\f$g N/m^2\f$)
-  real,intent(out),dimension(ilg,iccp1) :: n2_denitveg   !< N2 loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
-  real,intent(out),dimension(ilg,iccp1) :: denitveg      !< denitrification outflux from no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
-  real,intent(out),dimension(ilg,iccp1) :: no_denitveg   !< NO loss (for individual pfts + bare) through denitrification (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg  !< N2O loss (for individual pfts + bare) through denitrification (\f$g N/m^2 day\f$)
+  integer,dimension(icc) :: sort                         !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  real,intent(in),dimension(ilg,ignd) :: tbar            !< soil temperature, K 
+  real,intent(in),dimension(ilg,ignd) :: thliq           !< volumetric soil moisture, m^3 m^-3 
+  real,intent(in),dimension(ilg,ignd) :: zbotw           !< bottom of each soil layer, m 
+  real,intent(in),dimension(ilg,ignd) :: THLW            !< volumetric soil moisture at wilting point, m^3 m^-3 
+  real,intent(in),dimension(ilg,ignd) :: THFC            !< volumetric soil moisture at field capacity, m^3 m^-3
+  real,intent(in),dimension(ilg,iccp1) :: solctempavg    !< average soil temperature over soil layers in which denitrification occurs, K
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass    !< NO3- for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(out),dimension(ilg,iccp1) :: n2_denitveg   !< denitrification N2 loss for individual 9 PFTs + bare soil, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,iccp1) :: denitveg      !< denitrification flux from NO3- for individual 9 PFTs + bare soil, g N m^-2 day^-1
+  real,intent(out),dimension(ilg,iccp1) :: no_denitveg   !< denitrification NO loss for individual 9 PFTs + bare soil, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg  !< denitrification N2O loss for individual 9 PFTs + bare soil, g N m^-2 day^-1 
 
   ! local variables
   integer :: i, j, k
-  integer,dimension(ignd) :: ntsl           !< number of upper soil layers to be averaged
-  real,dimension(ilg,iccp1) :: soilcq10     !< temperature dependent Q10 function in the form of a hyperbolic tan function
-  real,dimension(ilg,iccp1) :: tempq10s     !< soil temperature used in the Q10 function (C)
-  real,dimension(ilg,iccp1) :: fdenit_t     !< function of avg. (over the soil layers above nitdenitdpth) soil temperature: fdenit(T)=Q10**((T-22.5)/10)
+  integer,dimension(ilg) :: ntsl            !< number of soil layers in which denitrification occurs 
+  real,dimension(ilg,iccp1) :: soilcq10     !< Q10 for denitrification
+  real,dimension(ilg,iccp1) :: tempq10s     !< average soil temperature over soil layers in which denitrification occurs, C 
+  real,dimension(ilg,iccp1) :: fdenit_t     !< soil temperature dependence over soil layers in which denitrification occurs 
   real,dimension(ilg) :: fdenit_sw          !< function of avg. (over the soil layers above nitdenitdpth) soil water content
   real,dimension(ilg,ignd) :: soilw         !< soil wetness: soilw=(thliq-THLW)/(THFC-THLW)
   real,dimension(ilg) :: soilwavg           !< soilw averaged over soil layers above nitdenitdpth
