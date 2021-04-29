@@ -277,8 +277,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                                * ngleafmas(i,j)
 
           !! For now, we use the following condition to allow resorption
-          !! only after summer solstice and avoid it on occasions in the
-          !! spring season when lfstatus becomes 3.
+          !! only after summer solstice and before winter solstice: 
           temp = nstemmass_ns(i,j) + nrootmass_ns(i,j)
           if (ngleafmas_resorped > 0.0 .and. ( (radj(i) > 0. .and. iday >= 172) .or. &
                             (radj(i) < 0. .and. (iday >= 356 .or. iday <= 172)))) then

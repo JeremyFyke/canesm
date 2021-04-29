@@ -299,8 +299,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: nntch_l                !< grid avg. nitrogen net change in ngleafmas_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nntch_s                !< grid avg. nitrogen net change in nstemmass_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nntch_r                !< grid avg. nitrogen net change in nrootmass_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
-  real,dimension(ilg,iccp1) :: nh4_mass_in      !< previous NH4+, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1) :: no3_mass_in      !< previous NO3-, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: nh4_mass_in      !< previous NH4+ (for N fertilizer & N deposition), \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: no3_mass_in      !< previous NO3- (for N fertilizer & N deposition), \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1) :: ltrestep         !< litter carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
   real,dimension(ilg,iccp1) :: screstep         !< soil carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
   real,dimension(ilg,icc)   :: exsc2n_l         !< leaf C:N ratio excess above maximum, \f$g C g N^{-1}\f$
