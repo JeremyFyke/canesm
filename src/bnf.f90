@@ -26,11 +26,11 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   real,dimension(ilg,ignd) :: THLW        !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
   real,dimension(ilg,ignd) :: delzw       !< thickness of each soil layer, \f$m\f$
 
-  real,intent(out),dimension(ilg,iccp1) :: bnfveg     !< total biological nitrogen fixation (natural+anthropogenic) for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: bnfveg     !< total biological nitrogen fixation (natural+anthropogenic) for 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg) :: bnf_anthrop      !< grid avg. anthropogenic biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg) :: bnf_natural      !< grid avg. natural biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg) :: bnf              !< grid avg. total biological nitrogen fixation (natural+anthropogenic), \f$g N m^{-2} day^{-1}\f$ 
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass !< NH4+ for 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j, k
@@ -40,13 +40,13 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   real,dimension(ilg)      :: barefrac       !< bare soil fractional coverage 
   real,dimension(ilg,iccp1):: fbnf_t         !< soil temperature dependence over soil layers in which BNF occurs 
   real,dimension(ilg,ignd) :: fbnf_sw        !< volumetric soil moisture dependence 
-  real,dimension(ilg,iccp1):: nh4_mass_in    !< initial NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1):: nh4_mass_in    !< initial NH4+ for 9 PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1):: solctempavg    !< average soil temperature over soil layers in which BNF occurs, K
-  real,dimension(ilg,iccp1,ignd):: fracarb   !< fraction of carbon in each soil layer for 9 PFTs + bare soil
-  real :: zcarbon
-  real :: zcarb_g
-  real :: fcoeff
-  !
+  real,dimension(ilg,iccp1,ignd):: fracarb   !< fraction of root in each soil layer for 9 PFTs + bare soil
+  real :: zcarbon !< min. between max. soil depth and rooting depth (contains 95% of root C), \f$m\f$
+  real :: zcarb_g !< max. soil depth, \f$m\f$
+  real :: fcoeff  !< cumulative root fraction for zcarbon
+  
   do i = il1,il2
     bnf_anthrop(i) = 0.0
     bnf_natural(i) = 0.0
@@ -86,7 +86,6 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
 
   !> **C.** Calculate volumetric soil moisture dependence over soil layers in which BNF occurs: 
   !! 
-
   do i = il1,il2
    do k = 1,ignd
     if (isand(i,k) /= -4 .and. isand(i,k) /= -3) then !exclude bedrock or ice
@@ -97,14 +96,13 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
     fbnf_swavg(i) = sum(fbnf_sw(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 170
 
-  !> **D.** Find average temperature over ntsl layers and do this by weighing the individual
-  !! layers assuming exonponential distn. of BNF bacteria using exp(-3z) (where z is the depth) 
-  !! just like it is done for finding averaging rooting zone soil temperature.
+  !> **D.** Calculate average temperature over soil layers in which BNF occurs by weighing
+  !! each soil layer with the PFT-specific root distribution profile (exp(-abar*z), where z is depth): 
   !! 
   do j = 1,icc
    do i = il1,il2
       if (fcancmx(i,j) > 0.0) then
-        zcarbon = 3.0 / abar(sort(j))
+        zcarbon = 3.0 / abar(sort(j)) ! rooting depth (contains 95% of root C)
         zcarb_g = 0.0
         do k = 1,ignd
           zcarb_g = zcarb_g + delzw(i,k)
@@ -197,14 +195,14 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
    end do ! loop 270
 end do ! loop 260
 
-  !> **H.** Add bare soil BNF to grid average natural BNF (zero) and find grid average total BNF: 
+  !> **H.** Add bare soil BNF (zero) to grid average natural BNF and find grid average total BNF: 
   !!
   do i = il1,il2
      bnf_natural(i) = bnf_natural(i) + barefrac(i) * bnfveg(i,iccp1)
      bnf(i) = bnf_anthrop(i) + bnf_natural(i)
   end do ! loop 280
 
-  !> **I.** Update NH4+ for individual 9 pfts + bare soil and check conservation: 
+  !> **I.** Update NH4+ for 9 PFTs + bare soil and check conservation: 
   !!
   do j = 1,iccp1
    do i = il1,il2

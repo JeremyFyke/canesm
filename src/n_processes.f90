@@ -456,7 +456,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           c2nveg_r(i,j) = initial_c2n
           c2nveg_wp(i,j) = initial_c2n
 
-          !> **A.1** initial c2n ratios are set to a large number and updated only when pools
+          !> **A.1** Initial C:N ratios are set to an arbitrary large number and are updated when N pools
           !> are a reasonable size
 
           !! C:N for gleaf mass
@@ -1002,7 +1002,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         select case (pftkind)
 
         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
-           !! Excesses above maximum C:N ratios
+           !! Excesses above maximum C:N ratios (2000 is an arbitrary large number):
            if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
       	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j))) exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
            if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
@@ -1019,7 +1019,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                              + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
 
         case ('GrassC3 ','GrassC4 ')
-           !! Excesses above maximum C:N ratios
+           !! Excesses above maximum C:N ratios (2000 is an arbitrary large number):
            if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
            if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 

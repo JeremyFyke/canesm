@@ -54,12 +54,12 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,dimension(ilg,ignd) :: psi            !< soil matric potential, MPa 
   real,dimension(ilg,iccp1) :: no3_mass_in   !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1) :: nh4_mass_in   !< previous NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1,ignd) :: fracarb  !< fraction of carbon in each soil layer for individual pfts + bare ground
-  real :: zcarbon
-  real :: zcarb_g
-  real :: fcoeff , temp
+  real,dimension(ilg,iccp1,ignd) :: fracarb  !< fraction of root in each soil layer for 9 PFTs + bare soil
+  real :: zcarbon !< min. between max. soil depth and rooting depth (contains 95% of root C), \f$m\f$
+  real :: zcarb_g !< max. soil depth, \f$m\f$
+  real :: fcoeff  !< cumulative root fraction for zcarbon
+  real :: temp
 
-  !
   temp = 0.0
   do i = il1,il2
     ntsl(i) = 0
@@ -88,14 +88,12 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
     end do ! loop 140
   end do ! loop 130
 
-  !> **B.** Find soil temperature averaged over the soil layers above and including nitdenitdpth (\f$T_{0.5m}\f$)
-  !! and weighing soil temperature by \f$ exp(-3Z) \f$ like it is done for several other soil
-  !! quantities. This is based on the assumption that all soil biological processes happen near
-  !! the surface so more weight is allocated to near surface layers.
+  !> **B.** Calculate average temperature over soil layers in which nitrification occurs by weighing
+  !! each soil layer with the PFT-specific root distribution profile (exp(-abar*z), where z is depth):
   do j = 1,icc
    do i = il1,il2
       if (fcancmx(i,j) > 0.0) then
-        zcarbon = 3.0 / abar(sort(j))
+        zcarbon = 3.0 / abar(sort(j)) ! rooting depth (contains 95% of root C)
         zcarb_g = 0.0
         do k = 1,ignd
           zcarb_g = zcarb_g + delzw(i,k)
@@ -152,10 +150,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
              else if ( thice(i,k) > thpor(i,k) ) then
                 psi(i,k) = 0.001
              else
-                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-bi(i,k))
+                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-bi(i,k))
              end if
            else
-           ! the 0.005 below prevents division by 0.
                 psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-bi(i,k))
            end if
 
