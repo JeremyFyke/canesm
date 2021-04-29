@@ -22,7 +22,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                      afrroot, wtstatus, ltstatus, & ! Out
                      afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
-    use classicParams, only : eta, kappa, kn, abszero, icc, &
+    use classicParams, only : eta, kappa, kn, abszero, epszero, icc, &
                              ignd, ican, omega, epsilonl, &
                              epsilons, epsilonr, caleaf, castem, &
                              caroot, consallo, rtsrmin, aldrlfon, &
@@ -237,11 +237,10 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     do j = 1,icc ! loop 430
       do i = il1,il2 ! loop 440
         if (fcancmx(i,j) > 0.0) then
-          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) &
-              then
+          !if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) then
+          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! FLAG: EC - precision dependent
             write(6,2000) i,j,(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j))
-2000        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions &
- not adding to one. sum  = ',e12.7)
+2000        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions not adding to one. sum  = ',e14.7)
             call errorHandler('allocate', - 3)
           end if
         end if
@@ -485,8 +484,8 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     do j = 1,icc ! loop 580
       do i = il1,il2 ! loop 590
         if (fcancmx(i,j) > 0.0) then
-          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) &
-              then
+          !if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) then
+          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! FLAG: EC - precision dependent
             write(6,2300) i,j,(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j))
 2300        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions &
  not adding to one. sum  = ',f12.7)

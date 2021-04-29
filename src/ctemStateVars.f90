@@ -19,7 +19,7 @@ module ctemStateVars
   ! J. Melton Apr 2015
 
   use classicParams,  only : nlat, nmos, ilg, ican, ignd, icp1, icc, iccp2, iccp1, monthend, &
-                             mmday, modelpft, l2max, deltat, abszero, monthdays, seed, crop, NBS
+                             mmday, modelpft, l2max, deltat, monthdays, seed, crop, NBS
 
   implicit none
 

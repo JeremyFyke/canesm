@@ -290,13 +290,14 @@ contains
   function parseTimeStamp (timeStamp)
 
     use classicParams, only : monthdays
+    use, intrinsic :: iso_fortran_env, only: r8=>real64
 
     implicit none
 
-    real, dimension(5) :: parseTimeStamp
-    real, intent(in)   :: timeStamp
-    real               :: date, moment
-    integer            :: intdate, day, month, year, totdays, t
+    real, dimension(5)   :: parseTimeStamp
+    real(r8), intent(in) :: timeStamp
+    real(r8)             :: date
+    integer              :: intdate, day, month, year, totdays, t
 
     date = floor(timeStamp) ! remove the part days
     parseTimeStamp(4) = timeStamp - date ! save the part days
@@ -341,7 +342,7 @@ contains
     actlyr  => class_rot%actlyr,                        & !< real, dimension(:,:)  : Active layer depth (m) 
     maxAnnualActLyr => class_rot%maxAnnualActLyrROT,    & !< real, dimension(:,:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
     actLyrThisYr => class_rot%actLyrThisYrROT,          & !< real, dimension(:,:) : Annual active layer depth maximum starting from summer solstice for the present year (m) 
-    tbarrot => class_rot%tbarrot,                       & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    tbarrot => class_rot%tbarrot,                       & !< real(r8), dimension(:,:,:) : Temperature of soil layers [K] 
     thlqrot => class_rot%thlqrot,                       & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     thicrot => class_rot%thicrot,                       & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     isndrot => class_rot%isndrot,                       & !< integer, dimension(:,:,:) : Sand content flag, used to delineate non-soils. 
@@ -502,7 +503,7 @@ contains
     peatSoilC         => vrot%peatSoilC,                & !< real, dimension(:,:) : peat soil C mass, \f$kg C/m^2\f$ 
     FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : 
     FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
-    TBARROT           => class_rot%TBARROT,             & !< real, dimension(:,:,:) : 
+    TBARROT           => class_rot%TBARROT,             & !< real(r8), dimension(:,:,:) : 
     THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
     THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
     TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
