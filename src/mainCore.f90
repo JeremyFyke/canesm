@@ -516,7 +516,6 @@ contains
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
     DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : 
-    wtableROW => class_rot%wtableROW,                   & !< real, dimension(:) : Depth of water table in soil [m] ! FLAG
 
     ! These are allocated the dimension: 'nlat,nmos'
 
