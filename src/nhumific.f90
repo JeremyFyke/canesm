@@ -60,7 +60,8 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
   !! bare ground
   do i = il1,il2
    if (nlitrmass(i,iccp1) /= 0.0 .and. c2nveg_litr(i,iccp1) /= 0.0) then
-      nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1) / c2nveg_litr(i,iccp1)
+      nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)  * (deltat/963.62) &
+                            * 1000. / c2nveg_litr(i,iccp1)
       nhumtrsveg(i,iccp1) = max(0.0, min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)))
    endif
   end do ! loop 135
