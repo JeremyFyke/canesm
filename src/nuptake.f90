@@ -28,59 +28,59 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   integer,intent(in) :: spinfast        !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(icc) :: sort             !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
   integer,intent(in),dimension(ilg,icc) :: lfstatus     !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-  real,intent(in),dimension(ilg,icc) :: ntchlveg        !< C allocation to leaf, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc) :: ntchsveg        !< C allocation to stem, umol CO2 m^-2 sec^-1
-  real,intent(in),dimension(ilg,icc) :: ntchrveg        !< C allocation to root, umol CO2 m^-2 sec^-1 
+  real,intent(in),dimension(ilg,icc) :: ntchlveg        !< C allocation to leaf, \f$umol CO2 m^{-2} sec^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc) :: ntchsveg        !< C allocation to stem, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: ntchrveg        !< C allocation to root, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: fcancmx         !< max. fractional coverage of 9 PFTs 
-  real,intent(in),dimension(ilg,ignd) :: delzw          !< thicknesses of each soil layer, m 
-  real,intent(in),dimension(ilg,ignd) :: thliq          !< volumetric soil moisture, m^3 m^-3
-  real,intent(in),dimension(ilg,ignd) :: zbotw          !< bottom of each soil layer, m
-  real,intent(in),dimension(ilg,ignd) :: QFC            !< water removed from each soil layer by transpiration, kg H2O m^-2 s^-1 
-  real,intent(in),dimension(ilg,icc) :: rootdpth        !< rooting depth (contains 99% of rootmass), m
-  real,intent(in),dimension(ilg,icc) :: gleafmas        !< green leaf carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc) :: stemmass        !< stem carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc) :: rootmass        !< root carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc) :: ngleafmas       !< green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(in),dimension(ilg,icc) :: nstemmass       !< stem nitrogen for each PFT, g N m^-2 
-  real,intent(in),dimension(ilg,icc) :: nrootmass       !< root nitrogen for each PFT, g N m^-2 
+  real,intent(in),dimension(ilg,ignd) :: delzw          !< thicknesses of each soil layer, \f$m\f$
+  real,intent(in),dimension(ilg,ignd) :: thliq          !< volumetric soil moisture, \f$m^3 m^{-3}\f$
+  real,intent(in),dimension(ilg,ignd) :: zbotw          !< bottom of each soil layer, \f$m\f$
+  real,intent(in),dimension(ilg,ignd) :: QFC            !< water removed from each soil layer by transpiration, \f$kg H2O m^{-2} s^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc) :: rootdpth        !< rooting depth (contains 99% of rootmass), \f$m\f$
+  real,intent(in),dimension(ilg,icc) :: gleafmas        !< green leaf carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc) :: stemmass        !< stem carbon for each PFT, \f$kg C m^{-2}\f$ 
+  real,intent(in),dimension(ilg,icc) :: rootmass        !< root carbon for each PFT,  \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc) :: ngleafmas       !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(in),dimension(ilg,icc) :: nstemmass       !< stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(in),dimension(ilg,icc) :: nrootmass       !< root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(in),dimension(ilg) :: afrleaf_redu_nh     !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
   real,intent(in),dimension(ilg) :: afrleaf_redu_sh     !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
 
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual 9 PFTs + bare soil, g N m^-2 
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_l_npp       !< leaf nitrogen demand for each PFT based on NPP, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_s_npp       !< stem nitrogen demand for each PFT based on NPP, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_r_npp       !< root nitrogen demand for each PFT based on NPP, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_wp          !< whole plant nitrogen demand for each PFT  based on plant carbon pools, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_wp_npp      !< whole plant nitrogen demand for each PFT  based on NPP, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_nh4         !< total nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_no3         !< total no3- uptake for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_p_nh4       !< passive nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_p_no3       !< passive no3- uptake for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_a_actl_nh4  !< actual active nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nuptakeveg_a_actl_no3  !< actual active no3- uptake for each PFT, g N m^-2 day^-1
+  real,intent(out),dimension(ilg,icc) :: ndemandveg_l_npp       !< leaf nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: ndemandveg_s_npp       !< stem nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: ndemandveg_r_npp       !< root nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: ndemandveg_wp          !< whole plant nitrogen demand for each PFT  based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: ndemandveg_wp_npp      !< whole plant nitrogen demand for each PFT  based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_nh4         !< total nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_no3         !< total no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_p_nh4       !< passive nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_p_no3       !< passive no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_a_actl_nh4  !< actual active nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nuptakeveg_a_actl_no3  !< actual active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
 
   ! local variables
   integer :: i, j, k, m
   character(8) :: pftkind
   real :: temp, temp_mineral
-  real :: total_nuptake_p                           !< passive nitrogen uptake for each PFT, g N m^-2 day^-1
-  real :: total_nuptake_a_ptnl                      !< potential active nitrogen uptake for each PFT, g N m^-2 day^-1
-  real,dimension(ilg,icc) :: qfc_rz                 !< water removed from rooting zone by transpiration, g H2O m^-2 day^-1 
-  real,dimension(ilg,icc) :: rootzw                 !< water content in rooting zone, g m^-2 
-  real,dimension(ilg,icc) :: nconc_rzw_nh4          !< ammonium concentration in rooting zone for each PFT, g N g H2O^-1 
-  real,dimension(ilg,icc) :: nconc_rzw_no3          !< nitrate concentration in rooting zone for each PFT, g N g H2O^-1 
-  real,dimension(ilg,iccp1) :: nh4_mass_in          !< previous NH4+ for individual 9 PFTs + bare soil, g N m^-2 
-  real,dimension(ilg,iccp1) :: no3_mass_in          !< previous NO3- for individual 9 PFTs + bare soil, g N m^-2 
+  real :: total_nuptake_p                           !< passive nitrogen uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real :: total_nuptake_a_ptnl                      !< potential active nitrogen uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: qfc_rz                 !< water removed from rooting zone by transpiration, \f$g H2O m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: rootzw                 !< water content in rooting zone, \f$g H2O m^{-2}\f$
+  real,dimension(ilg,icc) :: nconc_rzw_nh4          !< ammonium concentration in rooting zone for each PFT, \f$g N g H2O^{-1}\f$ 
+  real,dimension(ilg,icc) :: nconc_rzw_no3          !< nitrate concentration in rooting zone for each PFT, \f$g N g H2O^{-1}\f$
+  real,dimension(ilg,iccp1) :: nh4_mass_in          !< previous NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: no3_mass_in          !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,icc) :: finerootfr             !< fraction of fine roots in root carbon for each PFT 
-  real,dimension(ilg,icc) :: ndemandveg_l           !< leaf nitrogen demand for each PFT based on plant carbon pools, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: ndemandveg_s           !< stem nitrogen demand for each PFT based on plant carbon pools, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: ndemandveg_r           !< root nitrogen demand for each PFT based on plant carbon pools, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_nh4  !< potential active nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,dimension(ilg) :: nuptake_a_ptnl_nh4         !< grid avg. potential active nh4+ uptake, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_no3  !< potential active no3- uptake for each PFT, g N m^-2 day^-1 
-  real,dimension(ilg) :: nuptake_a_ptnl_no3         !< grid avg. potential active no3- uptake, g N m^-2 day^-1 
+  real,dimension(ilg,icc) :: ndemandveg_l           !< leaf nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ndemandveg_s           !< stem nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ndemandveg_r           !< root nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_nh4  !< potential active nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg) :: nuptake_a_ptnl_nh4         !< grid avg. potential active nh4+ uptake, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_no3  !< potential active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg) :: nuptake_a_ptnl_no3         !< grid avg. potential active no3- uptake, \f$g N m^{-2} day^{-1}\f$
   !
   temp = 0.0
   temp_mineral = 0.0

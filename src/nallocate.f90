@@ -35,53 +35,53 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   real,intent(in),dimension(ilg) :: dayl_max                 !< maximum daylength
   real,intent(in),dimension(ilg) :: dayl                     !< daylength
   real,intent(in),dimension(ilg,icc) :: fcancmx              !< max. fractional coverage of 9 PFTs
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_l_npp     !< leaf nitrogen demand for each PFT based on NPP, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_s_npp     !< stem nitrogen demand for each PFT based on NPP, g N m^-2 day^-1
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_r_npp     !< root nitrogen demand for each PFT based on NPP, g N m^-2 day^-1
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_wp_npp    !< whole plant nitrogen demand for each PFT  based on NPP, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_nh4     !< passive nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_nh4       !< total nh4+ uptake for each PFT, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_no3     !< passive no3- uptake for each PFT, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_no3       !< total no3- uptake for each PFT, g N m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: gleafmas             !< green leaf carbon for each PFT, kg C m^-2
-  real,intent(in),dimension(ilg,icc) :: gleafmas_ns          !< non-structural green leaf carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc) :: re_alloc_sr2l        !< carbon from stem and root allocated to leaf during leaf onset for each PFT, g C m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_l_npp     !< leaf nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_s_npp     !< stem nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_r_npp     !< root nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_wp_npp    !< whole plant nitrogen demand for each PFT  based on NPP, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_nh4     !< passive nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_nh4       !< total nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_no3     !< passive no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_no3       !< total no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: gleafmas             !< green leaf carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc) :: gleafmas_ns          !< non-structural green leaf carbon for each PFT, \f$kg C m^{-2}\f$ 
+  real,intent(in),dimension(ilg,icc) :: re_alloc_sr2l        !< carbon from stem and root allocated to leaf during leaf onset for each PFT, \f$g C m^{-2} day^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: ailcg                !< green lai
   real,intent(in),dimension(ilg,icc) :: lfthrs               !< threshold lai to determine leaf status 
-  real,intent(in),dimension(ilg,icc) :: c2nveg_l             !< simulated C:N ratio for leaf, g C g N^-1 
-  real,intent(in),dimension(ilg,icc) :: c2nveg_s             !< simulated C:N ratio for stem, g C g N^-1 
-  real,intent(in),dimension(ilg,icc) :: c2nveg_r             !< simulated C:N ratio for root, g C g N^-1 
-  real,intent(in),dimension(ilg,icc) :: leafns2s             !< carbon flux from non-structural to structural leaf carbon, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc) :: stemns2s             !< carbon flux from non-structural to structural stem carbon, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc) :: rootns2s             !< carbon flux from non-structural to structural root carbon, umol CO2 m^-2 sec^-1
-  real,intent(in),dimension(ilg,icc) :: ntchlveg             !< C allocation to leaf, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: ntchsveg             !< C allocation to stem, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: ntchrveg             !< C allocation to root, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc) :: tltrleaf             !< total leaf carbon litter fall rate, umol CO2 m^-2 sec^-1 
+  real,intent(in),dimension(ilg,icc) :: c2nveg_l             !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc) :: c2nveg_s             !< simulated C:N ratio for stem, \f$g C g N^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: c2nveg_r             !< simulated C:N ratio for root, \f$g C g N^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: leafns2s             !< carbon flux from non-structural to structural leaf carbon, \f$umol CO2 m^{-2} sec^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc) :: stemns2s             !< carbon flux from non-structural to structural stem carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: rootns2s             !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in),dimension(ilg,icc) :: ntchlveg             !< C allocation to leaf, \f$kg C m^{-2} day^{-1}/f$
+  real,intent(in),dimension(ilg,icc) :: ntchsveg             !< C allocation to stem, \f$kg C m^{-2} day^{-1}/f$
+  real,intent(in),dimension(ilg,icc) :: ntchrveg             !< C allocation to root, \f$kg C m^{-2} day^{-1}/f$
+  real,intent(in),dimension(ilg,icc) :: tltrleaf             !< total leaf carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas         !< green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns      !< non-structural green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s       !< structural green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass         !< stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns      !< non-structural stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_s       !< structural stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass         !< root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns      !< non-structural root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_s       !< structural root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nleafns2sveg      !< nitrogen flux from non-structural to structural leaf nitrogen, g N m^-2 day^-1 
-  real,intent(inout),dimension(ilg,icc) :: nstemns2sveg      !< nitrogen flux from non-structural to structural stem nitrogen, g N m^-2 day^-1 
-  real,intent(inout),dimension(ilg,icc) :: nrootns2sveg      !< nitrogen flux from non-structural to structural root nitrogen, g N m^-2 day^-1 
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas         !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$ 
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns      !< non-structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s       !< structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass         !< stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns      !< non-structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_s       !< structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass         !< root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns      !< non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_s       !< structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nleafns2sveg      !< nitrogen flux from non-structural to structural leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemns2sveg      !< nitrogen flux from non-structural to structural stem nitrogen, \f$g N m^{-2} day^{-1}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootns2sveg      !< nitrogen flux from non-structural to structural root nitrogen, \f$g N m^{-2} day^{-1}\f$
 
-  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< nitrogen allocation to leaf for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< nitrogen allocation to stem for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< nitrogen allocation to root for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nresorpedveg_s      !< nitrogen from leaf allocated to stem during leaf offset for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nresorpedveg_r      !< nitrogen from leaf allocated to root during leaf offset for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< nitrogen from stem allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< nitrogen from root allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nntchveg_l          !< nitrogen net change in ngleafmas_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nntchveg_s          !< nitrogen net change in nstemmass_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nntchveg_r          !< nitrogen net change in nrootmass_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nresorpedveg_s      !< nitrogen from leaf allocated to stem during leaf offset for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nresorpedveg_r      !< nitrogen from leaf allocated to root during leaf offset for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< nitrogen from stem allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< nitrogen from root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nntchveg_l          !< nitrogen net change in ngleafmas_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nntchveg_s          !< nitrogen net change in nstemmass_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nntchveg_r          !< nitrogen net change in nrootmass_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
 
   ! local variables
   integer :: i, j
@@ -91,18 +91,18 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   real :: ns2t_nleaf_ratio    !< temporary ratio of non-structural leaf nitrogen to total leaf nitrogen 
   real :: ns2t_nstem_ratio    !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
   real :: ns2t_nroot_ratio    !< temporary ratio of non-structural root nitrogen to total root nitrogen 
-  real :: ngleafmas_resorped  !< nitrogen from leaf allocated to stem and root during leaf offset, g N m^-2
+  real :: ngleafmas_resorped  !< nitrogen from leaf allocated to stem and root during leaf offset, \f$g N m^{-2}\f$
   real :: nstemns2t           !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
   real :: nrootns2t           !< temporary ratio of non-structural root nitrogen to total root nitrogen
   real :: ns_r2sr             !< temporary ratio of non-structural stem nitrogen to non-structural stem and root nitrogen 
   real :: ns_s2sr             !< temporary ratio of non-structural root nitrogen to non-structural stem and root nitrogen 
-  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total nitrogen from stem and root allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: ngleafmas_in      !< previous green leaf nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: nstemmass_in      !< previous stem nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: nrootmass_in      !< previous root nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: ncrespveg_l       !< nitrogen from leaf allocated to stem and root when leaf C:N < minimum leaf C:N, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: ncrespveg_s       !< nitrogen from leaf allocated to stem when leaf C:N < minimum leaf C:N, g N m^-2 day^-1 
-  real,dimension(ilg,icc) :: ncrespveg_r       !< nitrogen from leaf allocated to root when leaf C:N < minimum leaf C:N, g N m^-2 day^-1
+  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total nitrogen from stem and root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ngleafmas_in      !< previous green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nstemmass_in      !< previous stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nrootmass_in      !< previous root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: ncrespveg_l       !< nitrogen from leaf allocated to stem and root when leaf C:N < minimum leaf C:N, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ncrespveg_s       !< nitrogen from leaf allocated to stem when leaf C:N < minimum leaf C:N, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ncrespveg_r       !< nitrogen from leaf allocated to root when leaf C:N < minimum leaf C:N, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: temp_ns           !< temporary nitrogen flux to non-structural nitrogen 
   real,dimension(ilg,icc) :: temp_s            !< temporary nitrogen flux to structural nitrogen
 

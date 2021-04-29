@@ -19,20 +19,20 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
   integer,intent(in) :: spinfast       !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(icc) :: sort            !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg,icc) :: fcancmx        !< max. fractional coverage of 9 PFTs
-  real,intent(in),dimension(ilg,iccp1) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr  !< simulated C:N ratio for litter, g C g N^-1 
+  real,intent(in),dimension(ilg,iccp1) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil, \f$umol CO2 m^{-2} sec^{-1 }\f$
+  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr  !< simulated C:N ratio for litter, \f$g C g N^{-1}\f$
 
-  real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< litter nitrogen for individual 9 PFTs + bare soil, g N m^-2 
-  real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< soil nitrogen for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j
   real :: temp
   character(8) :: pftkind
-  real,dimension(ilg,iccp1) :: nlitrmass_in !< previous litter nitrogen for individual 9 PFTs + bare soil, g N m^-2
-  real,dimension(ilg,iccp1) :: soilnmas_in  !< previous soil nitrogen for individual 9 PFTs + bare soil, g N m^-2
+  real,dimension(ilg,iccp1) :: nlitrmass_in !< previous litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: soilnmas_in  !< previous soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
  temp = 0.0
 

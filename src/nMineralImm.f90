@@ -17,33 +17,33 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, 
   integer,intent(in) :: il1       !< il1=1
   integer,intent(in) :: il2       !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
-  real,intent(in),dimension(ilg,iccp1) :: ltrestep       !< litter carbon respiration rate for individual 9 PFTs + bare soil, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,iccp1) :: screstep       !< soil carbon respiration rate for individual 9 PFTs + bare soil, kg C m^-2 day^-1
-  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr    !< simulated C:N ratio for litter, g C g N^-1
-  real,intent(in),dimension(ilg,iccp1) :: c2nveg_humus   !< simulated C:N ratio for soil, g C g N^-1
-  real,intent(in),dimension(ilg,iccp1) :: soilcmas       !< soil carbon for each PFT + bare soil, kg C m^-2
-  real,intent(in),dimension(ilg,iccp1) :: litrmass       !< litter carbon for each PFT + bare soil, kg C m^-2
+  real,intent(in),dimension(ilg,iccp1) :: ltrestep       !< litter carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$ 
+  real,intent(in),dimension(ilg,iccp1) :: screstep       !< soil carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
+  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr    !< simulated C:N ratio for litter, \f$g C g N^{-1}\f$
+  real,intent(in),dimension(ilg,iccp1) :: c2nveg_humus   !< simulated C:N ratio for soil, \f$g C g N^{-1}\f$
+  real,intent(in),dimension(ilg,iccp1) :: soilcmas       !< soil carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,iccp1) :: litrmass       !< litter carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
   real,intent(in),dimension(ilg) :: co2conc              !< atmospheric CO2 concentration, ppm
 
-  real,intent(out),dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from litter, g N m^-2 day^-1
-  real,intent(out),dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from soil, g N m^-2 day^-1
-  real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, g N m^-2 day^-1
-  real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, g N m^-2 day^-1
+  real,intent(out),dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from litter, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass       !< litter nitrogen for individual 9 PFTs + bare soil, g N m^-2
-  real,intent(inout),dimension(ilg,iccp1) :: soilnmas        !< soil nitrogen for individual 9 PFTs + bare soil, g N m^-2
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass        !< NH4+ for individual 9 PFTs + bare soil, g N m^-2
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass        !< NO3- for individual 9 PFTs + bare soil, g N m^-2
+  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass       !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: soilnmas        !< soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass        !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass        !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j
   character(8) :: pftkind
   real :: frac_of_nh4, frac_of_no3               !< fractions of NH4+ & NO3- in total inorganic nitrogen 
   real :: temp,scale_factor
-  real,dimension(ilg,iccp1)   :: nlitrmass_in    !< previous litter nitrogen for individual 9 PFTs + bare soil, g N m^-2 
-  real,dimension(ilg,iccp1)   :: soilnmas_in     !< previous soil nitrogen for individual 9 PFTs + bare soil, g N m^-2
-  real,dimension(ilg,iccp1)   :: nh4_mass_in     !< previous NH4+ for individual 9 PFTs + bare soil, g N m^-2
-  real,dimension(ilg,iccp1)   :: no3_mass_in     !< previous NO3- for individual 9 PFTs + bare soil, g N m^-2
+  real,dimension(ilg,iccp1)   :: nlitrmass_in    !< previous litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1)   :: soilnmas_in     !< previous soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1)   :: nh4_mass_in     !< previous NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1)   :: no3_mass_in     !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   !
   temp = 0.0

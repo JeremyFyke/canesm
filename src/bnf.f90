@@ -20,17 +20,17 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   integer,dimension(ilg,ignd) :: isand    !< flag for bedrock or ice in a soil layer
   real,dimension(ilg,icc) :: fcancmx      !< max. fractional coverage of 9 PFTs
   real,dimension(ilg,ignd) :: tbar        !< soil temperature, K 
-  real,dimension(ilg,ignd) :: thliq       !< volumetric soil moisture, m^3 m^-3
-  real,dimension(ilg,ignd) :: zbotw       !< bottom of each soil layer, m 
-  real,dimension(ilg,ignd) :: THFC        !< volumetric soil moisture at field capacity, m^3 m^-3
-  real,dimension(ilg,ignd) :: THLW        !< volumetric soil moisture at wilting point, m^3 m^-3
-  real,dimension(ilg,ignd) :: delzw       !< thickness of each soil layer, m 
+  real,dimension(ilg,ignd) :: thliq       !< volumetric soil moisture, \f$m^3 m^{-3}\f$
+  real,dimension(ilg,ignd) :: zbotw       !< bottom of each soil layer, \f$m\f$ 
+  real,dimension(ilg,ignd) :: THFC        !< volumetric soil moisture at field capacity, \f$m^3 m^{-3}\f$
+  real,dimension(ilg,ignd) :: THLW        !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
+  real,dimension(ilg,ignd) :: delzw       !< thickness of each soil layer, \f$m\f$
 
-  real,intent(out),dimension(ilg,iccp1) :: bnfveg     !< total biological nitrogen fixation (natural+anthropogenic) for individual 9 PFTs + bare soil, g N m^-2 day^-1
-  real,intent(out),dimension(ilg) :: bnf_anthrop      !< grid avg. anthropogenic biological nitrogen fixation, g N m^-2 day^-1
-  real,intent(out),dimension(ilg) :: bnf_natural      !< grid avg. natural biological nitrogen fixation, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg) :: bnf              !< grid avg. total biological nitrogen fixation (natural+anthropogenic), g N m^-2 day^-1 
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass !< NH4+ for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(out),dimension(ilg,iccp1) :: bnfveg     !< total biological nitrogen fixation (natural+anthropogenic) for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg) :: bnf_anthrop      !< grid avg. anthropogenic biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg) :: bnf_natural      !< grid avg. natural biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg) :: bnf              !< grid avg. total biological nitrogen fixation (natural+anthropogenic), \f$g N m^{-2} day^{-1}\f$ 
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j, k
@@ -40,7 +40,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   real,dimension(ilg)      :: barefrac       !< bare soil fractional coverage 
   real,dimension(ilg,iccp1):: fbnf_t         !< soil temperature dependence over soil layers in which BNF occurs 
   real,dimension(ilg,ignd) :: fbnf_sw        !< volumetric soil moisture dependence 
-  real,dimension(ilg,iccp1):: nh4_mass_in    !< initial NH4+ for individual 9 PFTs + bare soil (g N m^-2) 
+  real,dimension(ilg,iccp1):: nh4_mass_in    !< initial NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1):: solctempavg    !< average soil temperature over soil layers in which BNF occurs, K
   real,dimension(ilg,iccp1,ignd):: fracarb   !< fraction of carbon in each soil layer for 9 PFTs + bare soil
   real :: zcarbon

@@ -17,23 +17,23 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   real,dimension(ilg,ignd),intent(in) :: tbar          !< soil temperature, K 
   real,dimension(ilg),intent(in) :: soilPH             !< soil PH
-  real,dimension(ilg),intent(in) :: CFLUX_GA           !< aerodynamic conductance, inverse of aerodynamic resistance, m s^-1 
-  real,dimension(ilg),intent(in) :: USTARBS_GA         !< friction velocity, m s^-1 
-  real,dimension(ilg,ignd),intent(in) :: thliq         !< volumetric soil moisture, m^3 m^-3 
-  real,dimension(ilg,ignd),intent(in) :: delzw         !< thickness of each soil layer, m
-  real,dimension(ilg,iccp1),intent(inout) :: nh4_mass  !< NH4+ for individual 9 PFTs + bare soil, g N m^-2
-  real,dimension(ilg,iccp1),intent(out) :: nvolveg     !< NH3 volatilization loss from NH4+, g N m^-2 day^-1 
+  real,dimension(ilg),intent(in) :: CFLUX_GA           !< aerodynamic conductance, inverse of aerodynamic resistance, \f$m s^{-1}\f$ 
+  real,dimension(ilg),intent(in) :: USTARBS_GA         !< friction velocity, \f$m s^{-1}\f$ 
+  real,dimension(ilg,ignd),intent(in) :: thliq         !< volumetric soil moisture, \f$m^3 m^{-3}\f$
+  real,dimension(ilg,ignd),intent(in) :: delzw         !< thickness of each soil layer,\f$m\f$
+  real,dimension(ilg,iccp1),intent(inout) :: nh4_mass  !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1),intent(out) :: nvolveg     !< NH3 volatilization loss from NH4+, \f$g N m^{-2} day^{-1}\f$ 
 
   ! local variables
   integer :: i, j
   real :: temp
-  real,dimension(ilg) :: rb                 !< boundary layer resistance, s m^-1 
-  real,dimension(ilg) :: ra                 !< aerodynamic resistance, s m^-1
+  real,dimension(ilg) :: rb                 !< boundary layer resistance, \f$s m^{-1}\f$
+  real,dimension(ilg) :: ra                 !< aerodynamic resistance, \f$s m^{-1}\f$
   real,dimension(ilg) :: KH                 !< Henry's law constant for NH3, following Riddick et al. (2016) 
-  real,dimension(ilg) :: KNH4               !< dissociation equilibrium constant for NH4, following Riddick et al. (2016), mol L^-1
+  real,dimension(ilg) :: KNH4               !< dissociation equilibrium constant for NH4, following Riddick et al. (2016), \f$mol L^{-1}\f$
   real,dimension(ilg) :: D                  !< denominator variable 
-  real,dimension(ilg,iccp1) :: nh3g         !< NH3 concentration at the soil-atmosphere interface, g N m^-3 
-  real,dimension(ilg,iccp1) :: nh4_mass_in  !< previous NH4+, g N m^-2  
+  real,dimension(ilg,iccp1) :: nh3g         !< NH3 concentration at the soil-atmosphere interface, \f$g N m^{-3}\f$
+  real,dimension(ilg,iccp1) :: nh4_mass_in  !< previous NH4+, \f$g N m^{-2}\f$
   !
   temp = 0.0
 

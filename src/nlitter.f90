@@ -24,33 +24,33 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   integer,intent(in),dimension(ilg,icc) :: lfstatus  !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   integer,intent(in),dimension(icc) :: sort          !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg,icc)  :: fcancmx            !< max. fractional coverage of 9 PFTs
-  real,intent(in),dimension(ilg,icc)  :: tltrleaf           !< total leaf carbon litter fall rate, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc)  :: tltrstem           !< total stem carbon litter fall rate, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc)  :: tltrroot           !< total root carbon litter fall rate, umol CO2 m^-2 sec^-1 
-  real,intent(in),dimension(ilg,icc)  :: gleafmas           !< green leaf carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc)  :: bleafmas           !< brown leaf carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc)  :: stemmass           !< stem carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc)  :: rootmass           !< root carbon for each PFT, kg C m^-2 
-  real,intent(in),dimension(ilg,icc)  :: gl2bl_grass_cflux  !< carbon flux from green to brown leaf carbon, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc)  :: bl2ltr_grass_cflux !< carbon flux from brown leaf carbon to litter carbon, kg C m^-2 day^-1 
-  real,intent(in),dimension(ilg,icc)  :: c2nveg_l           !< simulated C:N ratio for leaf, g C g N^-1 
+  real,intent(in),dimension(ilg,icc)  :: tltrleaf           !< total leaf carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc)  :: tltrstem           !< total stem carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in),dimension(ilg,icc)  :: tltrroot           !< total root carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in),dimension(ilg,icc)  :: gleafmas           !< green leaf carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc)  :: bleafmas           !< brown leaf carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc)  :: stemmass           !< stem carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc)  :: rootmass           !< root carbon for each PFT, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,icc)  :: gl2bl_grass_cflux  !< carbon flux from green to brown leaf carbon, \f$kg C m^{-2} day^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc)  :: bl2ltr_grass_cflux !< carbon flux from brown leaf carbon to litter carbon, \f$kg C m^{-2} day^{-1}\f$ 
+  real,intent(in),dimension(ilg,icc)  :: c2nveg_l           !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
 
-  real,intent(out),dimension(ilg,icc) :: nlitrveg_l         !< total leaf nitrogen litter fall rate, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nlitrveg_s         !< total stem nitrogen litter fall rate, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: nlitrveg_r         !< total root nitrogen litter fall rate, g N m^-2 day^-1 
-  real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !< grid avg. nitrogen flux from green to brown leaf nitrogen, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nlitrveg_l         !< total leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nlitrveg_s         !< total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: nlitrveg_r         !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !< grid avg. nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas        !< green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns     !< non-structural green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s      !< structural green leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nbleafmas        !< brown leaf nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass        !< stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns     !< non-structural stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_s      !< structural stem nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass        !< root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns     !< non-structural root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_s      !< structural root nitrogen for each PFT, g N m^-2 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !< litter nitrogen for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas        !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns     !< non-structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s      !< structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nbleafmas        !< brown leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass        !< stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns     !< non-structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_s      !< structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass        !< root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns     !< non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_s      !< structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j
@@ -59,17 +59,17 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real :: gleafltr_fr  !< fraction of gleafmas becoming litter 
   real :: stemltr_fr   !< fraction of stemmass becoming litter 
   real :: rootltr_fr   !< fraction of rootmass becoming litter 
-  real,dimension(ilg,icc) :: ngleafmas_ns_in  !< previous non-structural green leaf nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: ngleafmas_s_in   !< previous structural green leaf nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: ngleafmas_in     !< previous green leaf nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: nbleafmas_in     !< previous brown leaf nitrogen for each PFT, g N m^-2 
-  real,dimension(ilg,icc) :: nstemmass_ns_in  !< previous non-structural stem nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,icc) :: nstemmass_s_in   !< previous structural stem nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,icc) :: nstemmass_in     !< previous stem nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,icc) :: nrootmass_ns_in  !< previous non-structural root nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,icc) :: nrootmass_s_in   !< previous structural root nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,icc) :: nrootmass_in     !< previous root nitrogen for each PFT, g N m^-2
-  real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual 9 PFTs + bare soil, g N m^-2
+  real,dimension(ilg,icc) :: ngleafmas_ns_in  !< previous non-structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: ngleafmas_s_in   !< previous structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: ngleafmas_in     !< previous green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nbleafmas_in     !< previous brown leaf nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nstemmass_ns_in  !< previous non-structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nstemmass_s_in   !< previous structural stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nstemmass_in     !< previous stem nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nrootmass_ns_in  !< previous non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nrootmass_s_in   !< previous structural root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nrootmass_in     !< previous root nitrogen for each PFT, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   temp = 0.0
   temp1 = 0.0
