@@ -1,5 +1,5 @@
 !> \file
-!! Performs allocation of nitrogen uptaken by plant into its different components.
+!! Performs allocation of nitrogen taken up by the plant into its different tissues.
 !> @author A. Asaadi
 !!
 
@@ -30,99 +30,88 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   integer,intent(in) :: iday      !< day of year
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus          !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-  integer,intent(in),dimension(icc) :: sort                  !< index for correspondence between 9 pfts and the 12 values in parameters vectors
+  integer,intent(in),dimension(icc) :: sort                  !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg) :: radj                     !< latitude in radians
-  real,intent(in),dimension(ilg) :: dayl_max                 !< maximum daylength for at each location
-  real,intent(in),dimension(ilg) :: dayl                     !< daylength at each location
-  real,intent(in),dimension(ilg,icc) :: fcancmx              !< max. fractional coverage of ctem's 9 pfts
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_l_npp     !< leaf nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_s_npp     !< stem nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_r_npp     !< root nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: ndemandveg_wp_npp    !< whole plant nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_nh4     !< passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_nh4       !< total nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_no3     !< passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: nuptakeveg_no3       !< total no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: gleafmas             !< green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-  real,intent(in),dimension(ilg,icc) :: gleafmas_ns          !< non-structural green leaf carbon mass for individual PFTs (\f$kg C/m^2\f$)
-  real,intent(in),dimension(ilg,icc) :: re_alloc_sr2l        !< reallocated non-structural C (i.e. NSC) from stem and root to leaves during leaf out
-  real,intent(in),dimension(ilg,icc) :: ailcg                !< green lai for ctem's 9 pfts
-  real,intent(in),dimension(ilg,icc) :: lfthrs               !< threshold lai to determine leaf status
-  real,intent(in),dimension(ilg,icc) :: c2nveg_l             !< simulated daily C:N ratio for leaves
-  real,intent(in),dimension(ilg,icc) :: c2nveg_s             !< simulated daily C:N ratio for stem
-  real,intent(in),dimension(ilg,icc) :: c2nveg_r             !< simulated daily C:N ratio for roots
-  real,intent(in),dimension(ilg,icc) :: leafns2s             !< carbon flux from non-structural to structural leaf pool (\f$kg C/m^2.day\f$)
-  real,intent(in),dimension(ilg,icc) :: stemns2s             !< carbon flux from non-structural to structural stem pool (\f$kg C/m^2.day\f$)
-  real,intent(in),dimension(ilg,icc) :: rootns2s             !< carbon flux from non-structural to structural root pool (\f$kg C/m^2.day\f$)
-  real,intent(in),dimension(ilg,icc) :: ntchlveg             !< net change in gleaf biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: ntchsveg             !< net change in stem biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: ntchrveg             !< net change in root biomass after auto. resp. & allocation (\f$kg C/m^2 day\f$)
-  real,intent(in),dimension(ilg,icc) :: tltrleaf             !< total carbon leaf litter fall rate (u-mol co2/m2.sec)
+  real,intent(in),dimension(ilg) :: dayl_max                 !< maximum daylength
+  real,intent(in),dimension(ilg) :: dayl                     !< daylength
+  real,intent(in),dimension(ilg,icc) :: fcancmx              !< max. fractional coverage of 9 PFTs
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_l_npp     !< leaf nitrogen demand for each PFT based on NPP, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_s_npp     !< stem nitrogen demand for each PFT based on NPP, g N m^-2 day^-1
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_r_npp     !< root nitrogen demand for each PFT based on NPP, g N m^-2 day^-1
+  real,intent(in),dimension(ilg,icc) :: ndemandveg_wp_npp    !< whole plant nitrogen demand for each PFT  based on NPP, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_nh4     !< passive nh4+ uptake for each PFT, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_nh4       !< total nh4+ uptake for each PFT, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_p_no3     !< passive no3- uptake for each PFT, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: nuptakeveg_no3       !< total no3- uptake for each PFT, g N m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: gleafmas             !< green leaf carbon for each PFT, kg C m^-2
+  real,intent(in),dimension(ilg,icc) :: gleafmas_ns          !< non-structural green leaf carbon for each PFT, kg C m^-2 
+  real,intent(in),dimension(ilg,icc) :: re_alloc_sr2l        !< carbon from stem and root allocated to leaf during leaf onset for each PFT, g C m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: ailcg                !< green lai
+  real,intent(in),dimension(ilg,icc) :: lfthrs               !< threshold lai to determine leaf status 
+  real,intent(in),dimension(ilg,icc) :: c2nveg_l             !< simulated C:N ratio for leaf, g C g N^-1 
+  real,intent(in),dimension(ilg,icc) :: c2nveg_s             !< simulated C:N ratio for stem, g C g N^-1 
+  real,intent(in),dimension(ilg,icc) :: c2nveg_r             !< simulated C:N ratio for root, g C g N^-1 
+  real,intent(in),dimension(ilg,icc) :: leafns2s             !< carbon flux from non-structural to structural leaf carbon, umol CO2 m^-2 sec^-1 
+  real,intent(in),dimension(ilg,icc) :: stemns2s             !< carbon flux from non-structural to structural stem carbon, umol CO2 m^-2 sec^-1 
+  real,intent(in),dimension(ilg,icc) :: rootns2s             !< carbon flux from non-structural to structural root carbon, umol CO2 m^-2 sec^-1
+  real,intent(in),dimension(ilg,icc) :: ntchlveg             !< C allocation to leaf, kg C m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: ntchsveg             !< C allocation to stem, kg C m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: ntchrveg             !< C allocation to root, kg C m^-2 day^-1 
+  real,intent(in),dimension(ilg,icc) :: tltrleaf             !< total leaf carbon litter fall rate, umol CO2 m^-2 sec^-1 
 
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas         !< green leaf N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns      !< non-structural green leaf N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s       !< structural green leaf N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nstemmass         !< stem nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns      !< non-structural stem N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nstemmass_s       !< structural stem N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nrootmass         !< root nitrogen mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns      !< non-structural root N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nrootmass_s       !< structural root N mass for individual PFTs (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,icc) :: nleafns2sveg      !< N flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-  real,intent(inout),dimension(ilg,icc) :: nstemns2sveg      !< N flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-  real,intent(inout),dimension(ilg,icc) :: nrootns2sveg      !< N flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas         !< green leaf nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns      !< non-structural green leaf nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: ngleafmas_s       !< structural green leaf nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nstemmass         !< stem nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_ns      !< non-structural stem nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nstemmass_s       !< structural stem nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nrootmass         !< root nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_ns      !< non-structural root nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nrootmass_s       !< structural root nitrogen for each PFT, g N m^-2 
+  real,intent(inout),dimension(ilg,icc) :: nleafns2sveg      !< nitrogen flux from non-structural to structural leaf nitrogen, g N m^-2 day^-1 
+  real,intent(inout),dimension(ilg,icc) :: nstemns2sveg      !< nitrogen flux from non-structural to structural stem nitrogen, g N m^-2 day^-1 
+  real,intent(inout),dimension(ilg,icc) :: nrootns2sveg      !< nitrogen flux from non-structural to structural root nitrogen, g N m^-2 day^-1 
 
-  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< N allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< N allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< N allocation to root for individual PFTs (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nresorpedveg_s      !< N resorped from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nresorpedveg_r      !< N resorped from leaves to be allocated to root (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< N reallocated from S to L during leaf out period (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< N reallocated from R to L during leaf out period (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nntchveg_l          !< N net change in ngleafmas after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nntchveg_s          !< N net change in nstemmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
-  real,intent(out),dimension(ilg,icc) :: nntchveg_r          !< N net change in nrootmass after allocation, re_allocation & resorption (\f$g N/m^2 day\f$)
+  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< nitrogen allocation to leaf for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< nitrogen allocation to stem for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< nitrogen allocation to root for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nresorpedveg_s      !< nitrogen from leaf allocated to stem during leaf offset for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nresorpedveg_r      !< nitrogen from leaf allocated to root during leaf offset for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< nitrogen from stem allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< nitrogen from root allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nntchveg_l          !< nitrogen net change in ngleafmas_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nntchveg_s          !< nitrogen net change in nstemmass_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
+  real,intent(out),dimension(ilg,icc) :: nntchveg_r          !< nitrogen net change in nrootmass_ns after nitrogen allocation and reallocation for each PFT, g N m^-2 day^-1 
 
   ! local variables
   integer :: i, j
   character(8) :: pftkind
   real :: temp
-  real :: gleafltr_fr         !< fraction of gleafmas C falling as litter
-  real :: ns2t_nleaf_ratio    !< ratio of non-structural to total N leaf pools for individual PFTs
-  real :: ns2t_nstem_ratio    !< ratio of non-structural to total N stem pools for individual PFTs
-  real :: ns2t_nroot_ratio    !< ratio of non-structural to total N root pools for individual PFTs
-  real :: ngleafmas_resorped  !< resorped N from leaves in fall to be allocated to stem and roots
-  real :: nstemns2t           !< temporary ratio for non-structural to total S pool
-  real :: nrootns2t           !< temporary ratio for non-structural to total R pool
-  real :: ns_r2sr             !< temporary ratio for non-structural S to non-structural S+R pools
-  real :: ns_s2sr             !< temporary ratio for non-structural R to non-structural S+R pools
-  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total N to be reallocated from S and R to L during leaf out (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: ngleafmas_in      !< incoming green leaf N mass before being updated (\f$g N/m^2\f$)
-  real,dimension(ilg,icc) :: nstemmass_in      !< incoming stem N mass before being updated (\f$g N/m^2\f$)
-  real,dimension(ilg,icc) :: nrootmass_in      !< incoming root N mass before being updated (\f$g N/m^2\f$)
-  real,dimension(ilg,icc) :: ncrespveg_l       !< total leaf nitrogen resorped back to S & R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: ncrespveg_s       !< leaf N resorped back to S to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: ncrespveg_r       !< leaf N resorped back to R to compensate for C respiration during -ve netchange (\f$g N/m^2 day\f$)
-  real,dimension(ilg,icc) :: temp_ns           !< temporary variable to store N netchange associated with non-structural pools
-  real,dimension(ilg,icc) :: temp_s            !< temporary variable to store N netchange associated with structural pools
+  real :: gleafltr_fr         !< total leaf carbon litter fall as a fraction of green leaf carbon 
+  real :: ns2t_nleaf_ratio    !< temporary ratio of non-structural leaf nitrogen to total leaf nitrogen 
+  real :: ns2t_nstem_ratio    !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
+  real :: ns2t_nroot_ratio    !< temporary ratio of non-structural root nitrogen to total root nitrogen 
+  real :: ngleafmas_resorped  !< nitrogen from leaf allocated to stem and root during leaf offset, g N m^-2
+  real :: nstemns2t           !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
+  real :: nrootns2t           !< temporary ratio of non-structural root nitrogen to total root nitrogen
+  real :: ns_r2sr             !< temporary ratio of non-structural stem nitrogen to non-structural stem and root nitrogen 
+  real :: ns_s2sr             !< temporary ratio of non-structural root nitrogen to non-structural stem and root nitrogen 
+  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total nitrogen from stem and root allocated to leaf during leaf onset for each PFT, g N m^-2 day^-1 
+  real,dimension(ilg,icc) :: ngleafmas_in      !< previous green leaf nitrogen for each PFT, g N m^-2 
+  real,dimension(ilg,icc) :: nstemmass_in      !< previous stem nitrogen for each PFT, g N m^-2 
+  real,dimension(ilg,icc) :: nrootmass_in      !< previous root nitrogen for each PFT, g N m^-2 
+  real,dimension(ilg,icc) :: ncrespveg_l       !< nitrogen from leaf allocated to stem and root when leaf C:N < minimum leaf C:N, g N m^-2 day^-1 
+  real,dimension(ilg,icc) :: ncrespveg_s       !< nitrogen from leaf allocated to stem when leaf C:N < minimum leaf C:N, g N m^-2 day^-1 
+  real,dimension(ilg,icc) :: ncrespveg_r       !< nitrogen from leaf allocated to root when leaf C:N < minimum leaf C:N, g N m^-2 day^-1
+  real,dimension(ilg,icc) :: temp_ns           !< temporary nitrogen flux to non-structural nitrogen 
+  real,dimension(ilg,icc) :: temp_s            !< temporary nitrogen flux to structural nitrogen
 
-  !-----
-
-  ! Allocation of N:
-  ! 1) N uptake to be divided into L, S and R in proportion to their demand or min C:N ratios
-  ! 2) NO N aloocation to L during fall
-  ! 3) resorp L nitrogen during fall
-  ! 4) reallocate of N from S and R to L during leaf out period
-  ! 5) ncrespveg_l = N flux generated when C respiration reduces C:N ratio.
-
-  !
   temp = 0.0
   gleafltr_fr = 0.0
   ngleafmas_resorped = 0.0
   ns2t_nleaf_ratio = 0.0
   ns2t_nstem_ratio = 0.0
   ns2t_nroot_ratio = 0.0
-  !
   do i = il1,il2
      do j = 1,icc
         pftkind = ctempfts(j)
@@ -155,12 +144,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      pftkind = ctempfts(j)
      do i = il1,il2 ! loop 130
 
-     !> 1) NITROGEN ALLOCATION: total N uptake will be distributed among L, S, R
+        !> 1) NITROGEN ALLOCATION TO ALL TISSUES: N uptake is distributed to leaf, stem, and root:
         if (fcancmx(i,j) > 0.0) then
 
-          !! A) in proportion to their demands:
+          !! A) in proportion to their N demand (NPP > 0):
           if (ndemandveg_wp_npp(i,j) > 0.0) then
-             ! if ndemandveg_l/s/r(i,j) is zero then nallocveg_l/s/r(i,j) will be zero as well
 
              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                 * (ndemandveg_l_npp(i,j) / ndemandveg_wp_npp(i,j))
@@ -179,7 +167,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                 * (ndemandveg_r_npp(i,j) / ndemandveg_wp_npp(i,j))
 
-          !! B) in proportion to their minimum C:N ratios
+          !! B) in proportion to their minimum C:N ratio (NPP < 0):
           else
 
              select case (pftkind)
@@ -232,22 +220,20 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              end select
              temp = 0.0
 
-          end if !for ndemand/C:Nmin proportions
+          end if
 
         end if !fcancmx
 
-     !> 2) NO NITROGEN ALLOCATION TO LEAVES DURING LEAF FALL
-     !! No allocation to leaves during fall season for dcd trees thus
-     !! adjusting nallocveg_s and nallocveg_r.
+     !> 2) NO NITROGEN ALLOCATION TO LEAF DURING LEAF OFFSET
      if (lfstatus(i,j) == 3  .and. nallocveg_l(i,j) /= 0.0) then
 
         select case (pftkind)
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
 
-           nallocveg_l(i,j) = 0.0 ! no allocation to leaves during fall season
+           nallocveg_l(i,j) = 0.0
 
-           ! Adjust nallocveg_s and nallocveg_r
+           ! Adjust nallocveg_s and nallocveg_r (N uptake distributed to stem and root):
            temp = ndemandveg_s_npp(i,j) + ndemandveg_r_npp(i,j)
            if (temp > 0.0) then
               nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
@@ -256,7 +242,6 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                                  * ndemandveg_r_npp(i,j) / temp
               temp = 0.0
            else
-              ! Passive N uptake still has to be distributed between stem and root
               temp = nstemmass(i,j) + nrootmass(i,j)
               if (temp /= 0.0) then
                  nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
@@ -276,31 +261,21 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
      end if
 
-     !> 3) RESORPTION OF LEAF NITROGEN DURING FALL
-     !! leaf N resorption (i.e., reallocation of leaf N to stem and root during
-     !! fall phenology mode) for deciduous trees is set to 54% (following
-     !! Yasumura et al., 2005) of the total gleafmas N falling as litter.
-     !! We might need to replace the fixed value of 54% in future by a time
-     !! varying PFT-dependent resorption efficiency coefficient (nresorp_coeff)
-
+     !> 3) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT DURING LEAF OFFSET
      if (lfstatus(i,j) == 3) then
 
         select case (pftkind)
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
 
-          !! Fraction of gleafmas C falling as litter
           if (gleafmas(i,j) /= 0.0) then
              gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
-                            /gleafmas(i,j) !tltrleaf is converted to (kg C/m^2.day)
+                            /gleafmas(i,j)
           end if
 
-          !! Gleafmas N resorped back
           ngleafmas_resorped = nresorp_coeff(sort(j)) * gleafltr_fr &
                                * ngleafmas(i,j)
 
-          !! Resorped N from leaves to be allocated to stem and roots
-          !! in proportion to their existing pool sizes.
           !! For now, we use the following condition to allow resorption
           !! only after summer solstice and avoid it on occasions in the
           !! spring season when lfstatus becomes 3.
@@ -312,8 +287,6 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                 nresorpedveg_r(i,j) = ngleafmas_resorped * nrootmass_ns(i,j) / temp
                 temp = 0.0
              else if (temp == 0.0) then
-                ! since stem and root N pools are zero we can't proportionally
-                ! split resorped N based on predetermined ratios
                 nresorpedveg_s(i,j) = ngleafmas_resorped * 0.75
                 nresorpedveg_r(i,j) = ngleafmas_resorped * 0.25
              end if
@@ -326,24 +299,18 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            call errorHandler('nallocate', - 4)
         end select
 
-     end if ! for lfstatus(i,j)
+     end if
 
      end do ! for i, loop 130
   end do ! for j, loop 120
-  !
-  !> 4) REALLOCATION OF N FROM STEM AND ROOTS TO LEAVES DURING LEAF OUT
-  !! Similar to what we have done in C cycle for dcd trees and grasses,
-  !! non-structural N will be reallocated from S and R to L during early
-  !! spring (max. growth mode) in order to push out leaves faster, following observation.
 
+  !> 4) REALLOCATION OF NITROGEN FROM STEM AND ROOT TO LEAVES DURING LEAF ONSET
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
 
         if (lfstatus(i,j) == 1 .and. re_alloc_sr2l(i,j) > 0.0 .and. &
             ailcg(i,j) < lfthrs(i,j) .and. gleafmas(i,j) /= 0.0) then
-            ! when C reallocation happens (in phenology subroutine), we reallocate N as well, without
-            ! changing the current C:N ratio of leaves.
             if (c2nveg_l(i,j) /= 0.0) then
                nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2nveg_l(i,j)
             else
@@ -352,7 +319,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr') ! for dcd trees
+            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
 
               if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
                   nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
@@ -394,19 +361,19 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                           nre_allocveg_s2l(i,j) = 0.0
                           nre_allocveg_r2l(i,j) = 0.0
 
-                      end if ! for {nstemns2t > min_ns2t_s ...}
+                      end if
 
                       nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
-                  end if ! for {nstemns2t < 1.0 ...}
-              end if ! for {nstemmass(i,j) > 0.0 ...}
+                  end if
+              end if
 
-            case ('GrassC3 ','GrassC4 ') ! for grasses
+            case ('GrassC3 ','GrassC4 ')
 
               if (nrootmass(i,j) > 0.0) then
                   nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
 
-                  if (nrootns2t /= 1.0) then ! if it's not all non-structural
+                  if (nrootns2t /= 1.0) then
 
                      if (nrootns2t > min_ns2t_r(sort(j)) .and. &
                          nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then
@@ -420,7 +387,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
                   end if
 
-              end if ! for {nrootmass(i,j) > 0.0 ...}
+              end if
 
             case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ')
               ! do nothing
@@ -430,17 +397,13 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
               call errorHandler('nallocate', - 5)
 
             end select
-        end if !for {lfstatus(i,j) == 1 ...}
+        end if
 
      end do ! for i, loop 150
   end do ! for j, loop 140
 
-  !> 5 ) ncrespveg_l = N flux generated when C respiration reduces C:N ratio.
-  !! This situation is more apparent in leaf pool especially for the broad-leaf
-  !! EVG trees during negative NPP when ntchlveg(i,j) becomes negative.
-  !! As a solution, we relocate N from both non-structural and structural leaf pools
-  !! to non-structural stem & root pools. It is not an unreasonable assumption to
-  !! think of leaf as all being non-structural N.
+  !> 5) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT WHEN LEAF C:N RATIO
+  !! LESS THAN MINIMUM LEAF C:N RATIO
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1, il2
@@ -454,7 +417,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('GrassC3 ','GrassC4 ') ! for grasses
+            case ('GrassC3 ','GrassC4 ')
 
                ncrespveg_s(i,j) = 0.0
                ncrespveg_r(i,j) = ncrespveg_l(i,j)
@@ -473,12 +436,12 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             end select
             temp = 0.0
 
-        end if ! for {ntchlveg(i,j) < 0.0 ...}
+        end if
 
      end do ! loop 170
   end do ! loop 160
 
-  !> N netchange including all the above 5 allocation types
+  !> Nitrogen net change with the above 5 allocation types  
   do j = 1,icc
      do i = il1,il2
 
@@ -493,7 +456,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
     end do ! loop 190
   end do ! loop 180
 
-  !> Updating pools and checking the mass conservation
+  !> Updating vegetation pools and checking conservation
+
   !! 1) N GREEN LEAF MASS
   do j = 1,icc
      pftkind = ctempfts(j)
@@ -501,22 +465,20 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
        select case (pftkind)
        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
               'CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
-         ngleafmas_in(i,j) = ngleafmas(i,j) !to check the balance
+         ngleafmas_in(i,j) = ngleafmas(i,j)
 
          if (ngleafmas(i,j) /= 0.0)  ns2t_nleaf_ratio = ngleafmas_ns(i,j) / ngleafmas(i,j)
 
-         !! Nitrogen from non-structural L pool to its structural counterpart
+         !! Nitrogen flux from non-structural to structural leaf nitrogen
          if (nntchveg_l(i,j) > 0.0) nleafns2sveg(i,j) = 16. * nntchveg_l(i,j) * &
                                     max(0., ns2t_nleaf_ratio - min_ns2t_l(sort(j)))
 
-         !! A) preventing negative ngleafmas_ns(i,j) resulting from negative
-         !! nntchveg_l(i,j) during fall season for dcd trees
+         !! A) Preventing negative ngleafmas_ns(i,j) resulting from negative
+         !! nntchveg_l(i,j) during leaf offset for dcd trees
          if (lfstatus(i,j) == 3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
              .or. pftkind == 'NdlDcdTr ') .and. ngleafmas(i,j) > 0.0) then
 
-            ! If it is fall for dcd species, L netchange (i.e., nntchveg_l) represents
-            ! resorption and we cannot take it out of NS pool alone. It needs to come
-            ! out of both S and NS nitrogen pools.
+            ! nresorpedveg_s and nresorpedveg_r are from both non-structural and structural leaf nitrogen
             temp_ns(i,j) = nntchveg_l(i,j) * (ngleafmas_ns(i,j) / ngleafmas(i,j))
             temp_s(i,j) = nntchveg_l(i,j) * (ngleafmas_s(i,j) / ngleafmas(i,j))
 
@@ -530,16 +492,18 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             temp_ns(i,j) = nntchveg_l(i,j)
             temp_s(i,j) = 0.0
 
-         !! C) preventing negative ngleafmas_ns(i,j) when ntchlveg(i,j) is negative
-         !! and ncrespveg_l(i,j) is non-zero.
+         !! C) Preventing negative ngleafmas_ns(i,j) when ntchlveg(i,j) is negative
+         !! (i.e., ncrespveg_l(i,j) is positive), nntchveg_l(i,j) is negative, and
+	 !! zero nleafns2sveg(i,j)
          else if (ntchlveg(i,j) < 0.0 .and. nntchveg_l(i,j) < 0.0 .and. &
                   nleafns2sveg(i,j) == 0.0 .and. ngleafmas(i,j) /= 0.0) then
 
             temp_ns(i,j) = nntchveg_l(i,j) * (ngleafmas_ns(i,j) / ngleafmas(i,j))
             temp_s(i,j) = nntchveg_l(i,j) * (ngleafmas_s(i,j) / ngleafmas(i,j))
 
-         !! D) preventing negative ngleafmas_ns(i,j) when ntchlveg(i,j) and
-         !! nntchveg_l(i,j) are both negative and ncrespveg_l(i,j) > 0
+         !! D) Preventing negative ngleafmas_ns(i,j) when ntchlveg(i,j) is negative
+	 !! (i.e., ncrespveg_l(i,j) is positive), nntchveg_l(i,j) is negative, and
+	 !! ncrespveg_l(i,j) > ngleafmas_ns(i,j) during leaf onset
          else if (lfstatus(i,j) == 1 .and. ntchlveg(i,j) < 0.0 .and. &
                   nntchveg_l(i,j) < 0.0 .and. abs(ncrespveg_l(i,j)) > ngleafmas_ns(i,j)) then
 
@@ -575,7 +539,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            call errorHandler('nallocate', - 8)
        end if
 
-       !! Checking mass conservation for ngleafmas(i,j)
+       !! Checking conservation for ngleafmas(i,j)
        if ((ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j) &
             + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
             - nresorpedveg_s(i,j) - nresorpedveg_r(i,j) &
@@ -592,11 +556,10 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   do j = 1,icc
      do i = il1,il2
 
-       nstemmass_in(i,j) = nstemmass(i,j) !to check the balance
+       nstemmass_in(i,j) = nstemmass(i,j) 
 
+       !! Nitrogen flux from non-structural to structural stem nitrogen
        if (nstemmass(i,j) > 0.0) ns2t_nstem_ratio = nstemmass_ns(i,j) / nstemmass(i,j)
-
-       !! N flux from non-structural S pool to its structural counterpart
        if (nntchveg_s(i,j) > 0.0) nstemns2sveg(i,j) = 16. * nntchveg_s(i,j) * &
                                   max(0., ns2t_nstem_ratio - min_ns2t_s(sort(j)))
 
@@ -660,7 +623,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
            call errorHandler('nallocate', - 10)
        end if
 
-       !! Checking mass conservation for nstemmass(i,j)
+       !! Checking conservation for nstemmass(i,j)
        if ((nstemmass_in(i,j) - nstemmass(i,j) + nallocveg_s(i,j) &
             - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) &
             + ncrespveg_s(i,j)) > ntolerance .and. spinfast == 1) then
@@ -677,12 +640,10 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      pftkind = ctempfts(j)
      do i = il1,il2
 
-       nrootmass_in(i,j) = nrootmass(i,j) !to check the balance
+       nrootmass_in(i,j) = nrootmass(i,j)
 
-       ! ratio of non-structural to total root pool
+       !! Nitrogen flux from non-structural to structural root nitrogen
        if (nrootmass(i,j) > 0.0) ns2t_nroot_ratio = nrootmass_ns(i,j) / nrootmass(i,j)
-
-       !! N flux from non-structural R pool to its structural counterpart
        if (nntchveg_r(i,j) > 0.0) nrootns2sveg(i,j) = 16. * nntchveg_r(i,j) * &
                                   max(0., ns2t_nroot_ratio - min_ns2t_r(sort(j)))
 
@@ -703,7 +664,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
               temp_s(i,j) = nntchveg_r(i,j) * (nrootmass_s(i,j) / nrootmass(i,j))
           end if
 
-       !! B) preventing negative nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j)
+       !! B) Preventing negative nrootmass_ns(i,j) when nntchveg_r(i,j) & nrootns2sveg(i,j)
        !! are both positive and nntchveg_r(i,j) < nrootns2sveg(i,j)
        else if (nntchveg_r(i,j) > 0.0 .and. nntchveg_r(i,j) < nrootns2sveg(i,j)) then
 
@@ -743,7 +704,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
          call errorHandler('nallocate', - 12)
      end if
 
-     !! Checking mass conservation for nrootmass(i,j)
+     !! Checking conservation for nrootmass(i,j)
      if ((nrootmass_in(i,j) - nrootmass(i,j) + nallocveg_r(i,j) &
          - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) &
          + ncrespveg_r(i,j)) > ntolerance .and. spinfast == 1) then

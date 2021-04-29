@@ -1,5 +1,5 @@
 !> \file
-!! Calculates N humification flux from N litter pool to N humus pool.
+!! Calculates N flux from litter pool to soil N pool.
 !> @author A. Asaadi
 !!
 
@@ -17,24 +17,23 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
   integer,intent(in) :: il1            !< il1=1
   integer,intent(in) :: il2            !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast       !< spinup factor for soil carbon & nitrogen pools
-  integer,intent(in),dimension(icc) :: sort            !< index for correspondence between 9 pfts and the 12 values in parameters vectors
-  real,intent(in),dimension(ilg,icc) :: fcancmx        !< max. fractional coverage of ctem's 9 pfts
-  real,intent(in),dimension(ilg,iccp1) :: humtrsvg     !< c humification rate individual PFTs + bare (\f$kg c/m^2\f$)
-  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr  !< simulated C:N ratio for litter mass (\f$g C/g N\f$)
+  integer,intent(in),dimension(icc) :: sort            !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  real,intent(in),dimension(ilg,icc) :: fcancmx        !< max. fractional coverage of 9 PFTs
+  real,intent(in),dimension(ilg,iccp1) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil, umol CO2 m^-2 sec^-1 
+  real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr  !< simulated C:N ratio for litter, g C g N^-1 
 
-  real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg  !< N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
+  real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil, g N m^-2 day^-1 
 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< N litter mass for individual PFTs + bare (\f$g N/m^2\f$)
-  real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< N soil organic mass for individual PFTs + bare (\f$g N/m^2\f$)
+  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< litter nitrogen for individual 9 PFTs + bare soil, g N m^-2 
+  real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< soil nitrogen for individual 9 PFTs + bare soil, g N m^-2 
 
   ! local variables
   integer :: i, j
   real :: temp
   character(8) :: pftkind
-  real,dimension(ilg,iccp1) :: nlitrmass_in !< incoming N litter mass before being updated (\f$g N/m^2\f$)
-  real,dimension(ilg,iccp1) :: soilnmas_in  !< incoming N soil organic mass before being updated (\f$g N/m^2\f$)
+  real,dimension(ilg,iccp1) :: nlitrmass_in !< previous litter nitrogen for individual 9 PFTs + bare soil, g N m^-2
+  real,dimension(ilg,iccp1) :: soilnmas_in  !< previous soil nitrogen for individual 9 PFTs + bare soil, g N m^-2
 
-  !
  temp = 0.0
 
   do i = il1,il2
@@ -45,7 +44,6 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
      end do ! loop 110
   end do ! loop 100
 
-  !> N humification is calculated based on its counterpart in carbon cycle.
   do j = 1,icc
      do i = il1,il2
 
@@ -67,23 +65,23 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
    endif
   end do ! loop 135
 
-  !> Updating pools and checking the mass conservation
+  !> Updating litter and soil nitrogen and checking conservation 
   do j = 1,iccp1
      do i = il1,il2
 
-      nlitrmass_in(i,j) = nlitrmass(i,j) ! to check the balance
-      soilnmas_in(i,j) = soilnmas(i,j)  ! to check the balance
+      nlitrmass_in(i,j) = nlitrmass(i,j)
+      soilnmas_in(i,j) = soilnmas(i,j)
 
       !! 1) nlitrmass
 
       nlitrmass(i,j)= nlitrmass(i,j) - nhumtrsveg(i,j)
 
-      !! Adjusting outfluxes to prevent negative nlitrmass(i,j)
+      !! Adjusting to prevent negative nlitrmass(i,j)
       if (nlitrmass(i,j) < 0.0) then
          write(*,*)'nlitrmass lt zero in nhumific.f90 at i=',i,' for pft=',j
          ! write(*,*)'nlitrmass(i,j)  = ',nlitrmass(i,j)
          ! write(*,*)'nhumtrsveg(i,j) = ',nhumtrsveg(i,j)
-         write(*,*)'adjusting outfluxes to prevent negative nlitrmass(i,j)'
+         write(*,*)'adjusting to prevent negative nlitrmass(i,j)'
          temp = nhumtrsveg(i,j)
          nhumtrsveg(i,j) = nhumtrsveg(i,j) - nhumtrsveg(i,j) &
                            * abs(nlitrmass(i,j) / temp)
@@ -91,7 +89,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
          temp = 0.0
       end if
 
-      !! Checking mass conservation for nlitrmass(i,j)
+      !! Checking conservation for nlitrmass(i,j)
       if ((nlitrmass_in(i,j) - nlitrmass(i,j) - nhumtrsveg(i,j)) &
                             > ntolerance .and. spinfast == 1) then
          write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
@@ -110,7 +108,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
          call errorHandler('nhumific', - 2)
       end if
 
-      !checking mass conservation for soilnmas(i,j)
+      ! Checking conservation for soilnmas(i,j)
       if ((soilnmas_in(i,j) - soilnmas(i,j) + nhumtrsveg(i,j)) &
                          > ntolerance .and. spinfast == 1 ) then
          write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
