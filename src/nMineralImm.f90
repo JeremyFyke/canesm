@@ -3,13 +3,13 @@
 !> @author A. Asaadi
 !!
 
-subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, & ! In
-                       ltrestep, screstep, litrmass, co2conc, & ! In
+subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_humus, & ! In
+                       ltrestep, screstep, litrmass_bulk, co2conc, & ! In
                        nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out
                        nmineralveg_litr, nmineralveg_humus, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3) ! Out
 
-  use classicParams, only : ilg, ignd, icc, iccp1, ctempfts, ntolerance, &
+  use classicParams, only : ilg, ignd, icc, iccp1, iccp2, ctempfts, ntolerance, &
                             const_c2n_humus, initial_c2n
 
   implicit none
@@ -21,8 +21,8 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, 
   real,intent(in),dimension(ilg,iccp1) :: screstep       !< soil carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
   real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr    !< simulated C:N ratio for litter, \f$g C g N^{-1}\f$
   real,intent(in),dimension(ilg,iccp1) :: c2nveg_humus   !< simulated C:N ratio for soil, \f$g C g N^{-1}\f$
-  real,intent(in),dimension(ilg,iccp1) :: soilcmas       !< soil carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
-  real,intent(in),dimension(ilg,iccp1) :: litrmass       !< litter carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,iccp2) :: soilcmas_bulk  !< soil carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
+  real,intent(in),dimension(ilg,iccp2) :: litrmass_bulk  !< litter carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
   real,intent(in),dimension(ilg) :: co2conc              !< atmospheric CO2 concentration, ppm
 
   real,intent(out),dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from litter, \f$g N m^{-2} day^{-1}\f$
@@ -69,10 +69,10 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, 
      do j = 1,iccp1
 
         if (nlitrmass(i,j) /= 0.0) nmineralveg_litr(i,j) = ltrestep(i,j) / &
-                                   (litrmass(i,j) / nlitrmass(i,j))
+                                   (litrmass_bulk(i,j) / nlitrmass(i,j))
 
         if (soilnmas(i,j) /= 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
-                                  (soilcmas(i,j) / soilnmas(i,j))
+                                  (soilcmas_bulk(i,j) / soilnmas(i,j))
 
         nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j), nlitrmass(i,j))
         nmineralveg_humus(i,j) = min(nmineralveg_humus(i,j), soilnmas(i,j))
@@ -112,9 +112,9 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas, c2nveg_litr, c2nveg_humus, 
                scale_factor= 1.0
             end if
 
-            nimmobilveg_nh4(i,j) = ((1000. * soilcmas(i,j) / (const_c2n_humus * scale_factor)) &
+            nimmobilveg_nh4(i,j) = ((1000. * soilcmas_bulk(i,j) / (const_c2n_humus * scale_factor)) &
                                    - soilnmas(i,j)) * frac_of_nh4
-            nimmobilveg_no3(i,j) = ((1000. * soilcmas(i,j) / (const_c2n_humus * scale_factor)) &
+            nimmobilveg_no3(i,j) = ((1000. * soilcmas_bulk(i,j) / (const_c2n_humus * scale_factor)) &
                                    - soilnmas(i,j)) * frac_of_no3
 
             nimmobilveg_nh4(i,j) = max (nimmobilveg_nh4(i,j), 0.0)

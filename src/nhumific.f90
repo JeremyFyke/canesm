@@ -9,7 +9,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
                     nhumtrsveg) ! Out
 
 
-  use classicParams, only : ilg, ignd, icc, iccp1, ctempfts, &
+  use classicParams, only : ilg, ignd, icc, iccp1, iccp2, ctempfts, &
                             deltat, ntolerance
 
   implicit none
@@ -22,7 +22,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
   real,intent(in),dimension(ilg,iccp1) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil, \f$umol CO2 m^{-2} sec^{-1 }\f$
   real,intent(in),dimension(ilg,iccp1) :: c2nveg_litr  !< simulated C:N ratio for litter, \f$g C g N^{-1}\f$
 
-  real,intent(out),dimension(ilg,iccp1) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
+  real,intent(out),dimension(ilg,iccp2) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil + LUC product, \f$g N m^{-2} day^{-1}\f$ 
 
   real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$

@@ -100,8 +100,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: rootmass       !< root carbon for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg,icc) :: rootmass_ns    !< non-structural root carbon for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg,icc) :: rootmass_s     !< structural root carbon for each PFT, \f$kg C m^{-2}\f$
-  real,intent(in), dimension(ilg,iccp2,ignd) :: litrmass !< litter carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
-  real,intent(in), dimension(ilg,iccp2,ignd) :: soilcmas !< soil carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
+  real,intent(in), dimension(ilg,iccp2,ignd) :: litrmass !< litter carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
+  real,intent(in), dimension(ilg,iccp2,ignd) :: soilcmas !< soil carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg,icc) :: tltrleaf       !< total leaf carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: tltrstem       !< total stem carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: tltrroot       !< total root carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
@@ -115,9 +115,9 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: rootns2s       !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: gl2bl_grass_cflux  !< carbon flux from green to brown leaf carbon, \f$kg C m^{-2} day^{-1}\f$ 
   real,intent(in), dimension(ilg,icc) :: bl2ltr_grass_cflux !< carbon flux from brown leaf carbon to litter carbon, \f$kg C m^{-2} day^{-1}\f$
-  real,intent(in), dimension(ilg,iccp1) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil, \f$umol CO2 m^{-2} sec^{-1}\f$
-  real,intent(in), dimension(ilg,iccp1) :: ltresveg     !< litter carbon respiration rate, \f$kg C m^{-2} day^{-1}\f$
-  real,intent(in), dimension(ilg,iccp1) :: scresveg     !< soil carbon respiration rate, \f$kg C m^{-2} day^{-1}\f$
+  real,intent(in), dimension(ilg,iccp2) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil + LUC product, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in), dimension(ilg,iccp2) :: ltresveg     !< litter carbon respiration rate + LUC product, \f$kg C m^{-2} day^{-1}\f$
+  real,intent(in), dimension(ilg,iccp2) :: scresveg     !< soil carbon respiration rate + LUC product, \f$kg C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg) :: co2conc            !< atmospheric CO2 concentration, ppm
 
   real,intent(out), dimension(ilg) :: bnf_anthrop          !< grid avg. anthropogenic biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
@@ -245,8 +245,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real :: ns2t_nleaf_ratio  !< ratio of non-structural to total leaf nitrogen for each PFT
   real :: ns2t_nstem_ratio  !< ratio of non-structural to total stem nitrogen for each PFT
   real :: ns2t_nroot_ratio  !< ratio of non-structural to total root nitrogen for each PFT
-  real,dimension(ilg,iccp2) :: soilcmas_bulk    !< litter carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
-  real,dimension(ilg,iccp2) :: litrmass_bulk    !< soil carbon for each PFT + bare soil, \f$kg C m^{-2}\f$
+  real,dimension(ilg,iccp2) :: soilcmas_bulk    !< litter carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
+  real,dimension(ilg,iccp2) :: litrmass_bulk    !< soil carbon for each PFT + bare soil + LUC product, \f$kg C m^{-2}\f$
   real,dimension(ilg) :: ngleafmas_ns_g         !< grid avg. non-structural green leaf nitrogen, \f$g N m^{-2}\f$
   real,dimension(ilg) :: ngleafmas_s_g          !< grid avg. structural green leaf nitrogen, \f$g N m^{-2}\f$
   real,dimension(ilg) :: nstemmass_ns_g         !< grid avg. non-structural stem nitrogen, \f$g N m^{-2}\f$
