@@ -16,15 +16,15 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   integer,intent(in) :: il2               !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: iday              !< day of year
   integer,intent(in) :: spinfast          !< spinup factor for soil carbon & nitrogen pools
-  integer,dimension(icc) :: sort          !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
-  integer,dimension(ilg,ignd) :: isand    !< flag for bedrock or ice in a soil layer
-  real,dimension(ilg,icc) :: fcancmx      !< max. fractional coverage of 9 PFTs
-  real,dimension(ilg,ignd) :: tbar        !< soil temperature, K 
-  real,dimension(ilg,ignd) :: thliq       !< volumetric soil moisture, \f$m^3 m^{-3}\f$
-  real,dimension(ilg,ignd) :: zbotw       !< bottom of each soil layer, \f$m\f$ 
-  real,dimension(ilg,ignd) :: THFC        !< volumetric soil moisture at field capacity, \f$m^3 m^{-3}\f$
-  real,dimension(ilg,ignd) :: THLW        !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
-  real,dimension(ilg,ignd) :: delzw       !< thickness of each soil layer, \f$m\f$
+  integer,intent(in),dimension(icc) :: sort          !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  integer,intent(in),dimension(ilg,ignd) :: isand    !< flag for bedrock or ice in a soil layer
+  real,intent(in),dimension(ilg,icc) :: fcancmx      !< max. fractional coverage of 9 PFTs
+  real,intent(in),dimension(ilg,ignd) :: tbar        !< soil temperature, K 
+  real,intent(in),dimension(ilg,ignd) :: thliq       !< volumetric soil moisture, \f$m^3 m^{-3}\f$
+  real,intent(in),dimension(ilg,ignd) :: zbotw       !< bottom of each soil layer, \f$m\f$ 
+  real,intent(in),dimension(ilg,ignd) :: THFC        !< volumetric soil moisture at field capacity, \f$m^3 m^{-3}\f$
+  real,intent(in),dimension(ilg,ignd) :: THLW        !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
+  real,intent(in),dimension(ilg,ignd) :: delzw       !< thickness of each soil layer, \f$m\f$
 
   real,intent(out),dimension(ilg,iccp1) :: bnfveg     !< total biological nitrogen fixation (natural+anthropogenic) for 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg) :: bnf_anthrop      !< grid avg. anthropogenic biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$

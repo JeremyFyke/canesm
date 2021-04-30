@@ -19,7 +19,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
   integer,intent(in) :: il1      !< il1=1
   integer,intent(in) :: il2      !< il2=ilg (no. of grid cells in latitude circle)
-  integer :: iday                !< day of year
+  integer,intent(in) :: iday                !< day of year
   integer,intent(in) :: spinfast !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus  !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   integer,intent(in),dimension(icc) :: sort          !< index for correspondence between 9 PFTs and the 12 values in parameters vectors

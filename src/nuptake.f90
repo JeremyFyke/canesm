@@ -22,8 +22,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   implicit none
 
-  integer :: il1             !< il1=1
-  integer :: il2             !< il2=ilg (no. of grid cells in latitude circle)
+  integer,intent(in) :: il1             !< il1=1
+  integer,intent(in) :: il2             !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: iday            !< day of year
   integer,intent(in) :: spinfast        !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(icc) :: sort             !< index for correspondence between 9 PFTs and the 12 values in parameters vectors

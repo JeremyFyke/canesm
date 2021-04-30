@@ -20,7 +20,6 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   integer,intent(in) :: il2        !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast   !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,ignd) :: isand        !< flag for bedrock or ice in a soil layer
-  integer,dimension(icc) :: sort                         !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg,ignd) :: tbar            !< soil temperature, K 
   real,intent(in),dimension(ilg,ignd) :: thliq           !< volumetric soil moisture, \f$m^3 m^{-3}\f$ 
   real,intent(in),dimension(ilg,ignd) :: zbotw           !< bottom of each soil layer, \f$m\f$ 
