@@ -440,7 +440,7 @@ contains
                            blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
                            ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                            ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
-                           litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
+                           litrmass, soilCmas, stemmass, bleafmas, & ! In
                            gleafmas, socrestep, fg, litrfallmoss, & ! In
                            leaflitr, Cmossmas, litrmsmoss, & ! In/Out
                            tltrleaf, tltrstem, tltrroot, vgbiomas, litrfall, & ! Out
@@ -470,7 +470,6 @@ contains
     real, intent(in) :: stemmass(:,:) !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: litrmass(:,:,:) ! litter mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(in) :: soilCmas(:,:,:) ! soil C mass for each of the ctem pfts, \f$(kg C/m^2)\f$
-    real, intent(in) :: hutrstep_g(:) !< grid sum of humification from vascualr litter \f$(kg C/m^2/timestep)\f$
     real, intent(in) :: socrestep(:) !< heterotrophic respiration from soil \f$(kg C/m^2/timestep)\f$
     integer, intent(in) :: ipeatland(:) !< Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen    
     real, intent(in) :: humstepmoss(:) !< moss humification \f$(kg C/m^2/timestep)\f$

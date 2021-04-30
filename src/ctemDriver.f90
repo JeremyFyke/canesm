@@ -594,7 +594,6 @@ contains
     real :: plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
     real :: nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
     real :: socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
-    real :: hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
     real :: nblfltrdt(ilg,icc) !< N brown leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nglfltrdt(ilg,icc) !< N green leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
@@ -836,7 +835,7 @@ contains
                             litrmass, soilcmas, Cmossmas, litrmsmoss, peatSoilC, & ! In / Out
                             tracerLitrMass, tracerSoilCMass, tracerMossCMass, & ! In / Out
                             hetrsveg, litres, socres, hetrores, humtrsvg, soilresp, & ! Out
-                            humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, &
+                            humiftrs, litrfallmoss, ltrestepmoss, &
                             humstepmoss, socrestep) ! Out
 
     !> Calculate NEP (net ecosystem productivity), difference between NPP and
@@ -1034,7 +1033,7 @@ contains
                       blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
                       ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                       ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
-                      litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
+                      litrmass, soilCmas, stemmass, bleafmas, & ! In
                       gleafmas, socrestep, fg, litrfallmoss, & ! In
                       leaflitr, Cmossmas, litrmsmoss, & ! In/Out
                       tltrleaf, tltrstem, tltrroot, & ! Out
