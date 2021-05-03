@@ -55,7 +55,10 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   ! local variables
   integer :: i, j
   character(8) :: pftkind
-  real :: temp, temp1, temp2, temp3  !< temporary variable
+  real :: temp         !< temporary variable
+  real :: temp_leaf    !< temporary tltrleaf in \f$kg C m^{-2}\f$
+  real :: temp_stem    !< temporary tltrstem in \f$kg C m^{-2}\f$
+  real :: temp_root    !< temporary tltrroot in \f$kg C m^{-2}\f$
   real :: gleafltr_fr  !< fraction of gleafmas becoming litter 
   real :: stemltr_fr   !< fraction of stemmass becoming litter 
   real :: rootltr_fr   !< fraction of rootmass becoming litter 
@@ -72,9 +75,9 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
 
   temp = 0.0
-  temp1 = 0.0
-  temp2 = 0.0
-  temp3 = 0.0
+  temp_leaf = 0.0
+  temp_stem = 0.0
+  temp_root = 0.0
   gleafltr_fr = 0.0
   stemltr_fr  = 0.0
   rootltr_fr  = 0.0
@@ -120,8 +123,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ') ! trees and crops   
    
              if (gleafmas(i,j) /= 0.0) then
-                temp1 = (deltat/963.62) * tltrleaf(i,j)
-                gleafltr_fr = min(temp1 / (temp1 + gleafmas(i,j)), 1.0)
+                temp_leaf = (deltat/963.62) * tltrleaf(i,j)
+                gleafltr_fr = min(temp_leaf / (temp_leaf + gleafmas(i,j)), 1.0)
              end if
 
              if (lfstatus(i,j) == 3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
@@ -132,8 +135,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
              else
                 nlitrveg_l(i,j) = gleafltr_fr * ngleafmas(i,j)
              end if
+             temp_leaf = 0.0
              gleafltr_fr = 0.0
-             temp1 = 0.0
 
           case default
              print * ,'Unknown CTEM PFT in nlitter ',pftkind
@@ -142,20 +145,20 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
    
           !! Stem litter fall nitrogen: 
           if (stemmass(i,j) /= 0.0) then
-             temp2 = (deltat/963.62) * tltrstem(i,j)
-             stemltr_fr = min(temp2 / (temp2 + stemmass(i,j)), 1.0)
+             temp_stem = (deltat/963.62) * tltrstem(i,j)
+             stemltr_fr = min(temp_stem / (temp_stem + stemmass(i,j)), 1.0)
           end if
           nlitrveg_s(i,j) = stemltr_fr * nstemmass(i,j)
-          temp2 = 0.0
           stemltr_fr = 0.0
+          temp_stem = 0.0
 
           !! Root litter fall nitrogen: 
           if (rootmass(i,j).ne.0.0) then
-             temp3 = (deltat/963.62) * tltrroot(i,j)
-             rootltr_fr = min(temp3 / (temp3 + rootmass(i,j)), 1.0)
+             temp_root = (deltat/963.62) * tltrroot(i,j)
+             rootltr_fr = min(temp_root / (temp_root + rootmass(i,j)), 1.0)
           end if
           nlitrveg_r(i,j) = rootltr_fr * nrootmass(i,j)
-          temp3 = 0.0
+          temp_root = 0.0
           rootltr_fr = 0.0
 
       end if !for fcancmx

@@ -64,7 +64,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   ! local variables
   integer :: i, j, k, m
   character(8) :: pftkind
-  real :: temp, temp_mineral
+  real :: temp
+  real :: temp_mineral                              !< temporary denominator of potential active nitrogen uptake
   real :: total_nuptake_p                           !< passive nitrogen uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real :: total_nuptake_a_ptnl                      !< potential active nitrogen uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: qfc_rz                 !< water removed from rooting zone by transpiration, \f$g H2O m^{-2} day^{-1}\f$
@@ -259,17 +260,15 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
        if (fcancmx(i,j) > 0.0) then
 
-          temp = coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.)
           temp_mineral = kphalf * rootdpth(i,j) + (nh4_mass(i,j)/b_nh4) &
                          + (no3_mass(i,j)/b_no3)
 
           if (rootdpth(i,j) /= 0.0 .and. temp_mineral /= 0.0) then
              nuptakeveg_a_ptnl_nh4(i,j) = 1.0 * (nh4_mass(i,j)/b_nh4) &
-                                          * temp / temp_mineral
+                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.)/ temp_mineral
              nuptakeveg_a_ptnl_no3(i,j) = 1.0 * (no3_mass(i,j)/b_no3) &
-                                          * temp / temp_mineral
+                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.)/ temp_mineral
           end if
-          temp = 0.0
           temp_mineral = 0.0
 
           nuptake_a_ptnl_nh4(i) = nuptake_a_ptnl_nh4(i) + nuptakeveg_a_ptnl_nh4(i,j) &
