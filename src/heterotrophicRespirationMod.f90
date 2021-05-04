@@ -294,12 +294,12 @@ contains
             ltresveg(i,j,k) = ltrmoscl(i,k) * litrmass(i,j,k) * bsratelt(sort(j)) * 2.64 &
                                             * q10funcLitr(i,k) * reduceatdepth(i,k)
             if (useTracer > 0) ltResTracer(i,j,k) = ltrmoscl(i,k) * tracerLitrMass(i,j,k)&
-                                                    * bsratelt(sort(j)) * 2.64 * q10funcLitr(i,j) &
-                                                    * reduceatdepth(i,j)
+                                                    * bsratelt(sort(j)) * 2.64 * q10funcLitr(i,k) &
+                                                    * reduceatdepth(i,k)
             scresveg(i,j,k) = socmoscl(i,k) * soilcmas(i,j,k) * bsratesc(sort(j)) * 2.64 &
-                              * q10funcSoilC(i,j) * reduceatdepth(i,j)
+                              * q10funcSoilC(i,k) * reduceatdepth(i,k)
             if (useTracer > 0) sCResTracer(i,j,k) = socmoscl(i,k) * tracerSoilCMass(i,j,k) &
-                                                  * bsratesc(sort(j)) * 2.64 * q10funcSoilC(i,j) * reduceatdepth(i,j)
+                                                  * bsratesc(sort(j)) * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
           end if
         end do
       end do 
