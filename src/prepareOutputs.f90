@@ -452,7 +452,8 @@ contains
           ! Convert 64-bit precision TBARROT to default real type in writeOutput1D.
           ! FLAG, EC: This means TBARROT will be output as 32-bit reals if compiled in 32-bit mode. 
           !           Need to change if want to always output 64-bit reals instead.
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [real(TBARROT(I,M,:))])
+          !call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [real(TBARROT(I,M,:))])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', real(TBARROT(I,M,:)))
 
           ! For mrsll and mrsfl, add in conversion from m3/m3 to kg/m2
           call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh_t',timeStamp,'mrsll', [THLQROT(I,M,:) * 1000. * DLZWROT(I,M,:)])

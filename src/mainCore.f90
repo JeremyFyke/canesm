@@ -73,9 +73,9 @@ contains
     integer, intent(in) :: metTimeIndex  !< Counter used to move through the meteorological input arrays
     integer, intent(in) :: NCOUNT        !< Counter for daily averaging
 
-    integer, intent(out) :: IYEAR        !< Year of run
-    integer, intent(out) :: IDAY         !< Julian day of the year
+    integer, intent(out)   :: IYEAR      !< Year of run
 
+    integer, intent(inout) :: IDAY       !< Julian day of the year (computed in updateMet, which is not done for CanESM, so must be passed in).
     integer, intent(inout) :: lastDOY    !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(inout) :: metDone    !< Logical switch when the end of the stored meteorological array is reached.
     integer, intent(inout) :: N          !< Time loop counter
@@ -1522,6 +1522,13 @@ contains
 
     leapnow = .false.
 
+    !
+    !> Update the meteorological forcing data for current time step
+    !
+    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
+
+    !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
+
     if (N == 0) then
   
       ! EC - This section has been moved here from the main driver, but should only execute 
@@ -1616,13 +1623,6 @@ contains
       !     ctem initial preparation done
   
     end if ! if (N == 0)
-
-    !
-    !> Update the meteorological forcing data for current time step
-    !
-    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
-
-    !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
     N = N + 1
 
