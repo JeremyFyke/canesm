@@ -3,8 +3,10 @@
 !!
 module generalUtils
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
   implicit none
 
+  public :: fndloc
   public :: abandonCell
   public :: findDaylength
   public :: findWaterTable
@@ -21,6 +23,58 @@ module generalUtils
 
 contains
 
+  !---------------------------------------------------------------------------------------
+  !> \ingroup generalutils_fndloc
+  !! @{
+  !> Mimics the functionality of the intrinsic "findloc" which is included in the 
+  !! Fortran 2008 standard, but missing from gfortran below version 9. This is intended 
+  !! only for use with 64-bit real and integer inputs. And only for searches of 1D arrays. 
+  !! This function should be replaced by "findloc", if it is available (by substituting 
+  !! all instances of "fndloc" with "findloc"). The argument list should be the same for both.
+  !! @author Ed Chan
+  !!
+  function fndloc(array,value,axis)
+
+    implicit none
+
+    integer :: fndloc
+    class(*), intent(in) :: array(:)
+    class(*), intent(in) :: value
+    integer, optional, intent(in) :: axis ! not used, only for compatibility with findloc
+    integer :: i
+
+    fndloc=-1
+
+    select type (value) 
+      type is (integer)
+        select type (array)
+          type is (integer)   ! both array/value are integer
+            fndloc = 0
+            do i = 1, size(array)
+              if (array(i) == value) then
+                fndloc = i
+                exit
+              end if
+            end do
+        end select
+      type is (real(r8))
+        select type (array)
+          type is (real(r8)) ! both array/value are r8
+            fndloc = 0
+            do i = 1, size(array)
+              if (array(i) == value) then
+                fndloc = i
+                exit
+              end if
+            end do
+        end select
+    end select
+
+    if ( fndloc == -1 ) stop 'Both input variables must be either real64 or integer'
+
+  end function fndloc
+
+  !! @}
   !---------------------------------------------------------------------------------------
   !> \ingroup generalutils_abandonCell
   !! @{

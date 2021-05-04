@@ -6,7 +6,7 @@
 module modelStateDrivers
 
   use fileIOModule
-  use generalUtils, only : closeEnough
+  use generalUtils, only : closeEnough, fndloc
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -1338,7 +1338,7 @@ contains
 
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain first requested year')
 
         ! Sometimes it is correct to have transient CO2 but otherwise have constant conditiions (recycling MET),
@@ -1346,7 +1346,7 @@ contains
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1364,7 +1364,7 @@ contains
       else
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCO2))
-        arrindex = findloc(fileTime,real(fixedYearCO2,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearCO2,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain requested year')
 
         ! We read in only the suggested year
@@ -1414,7 +1414,7 @@ contains
       else
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,real(tracerCO2Time),real(fixedYearCO2))
-        arrindex = findloc(tracerCO2Time,readMetStartYear,dim=1)
+        arrindex = fndloc(tracerCO2Time,readMetStartYear,1)
         if (arrindex == 0) stop ('getInput says: The tracer CO2 file does not contain requested year')
 
         ! We read in only the suggested year
@@ -1446,14 +1446,14 @@ contains
       if (transientCH4) then
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain first requested year')
         ! Sometimes it is correct to have transient CH4 but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientCH4 is true. So grab the full length of the CH4 file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1471,7 +1471,7 @@ contains
       else
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCH4))
-        arrindex = findloc(fileTime,real(fixedYearCH4,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearCH4,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain requested year')
 
         ! We read in only the suggested year
@@ -1509,14 +1509,14 @@ contains
       if (transientPOPD) then
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
         ! Sometimes it is correct to have transient POPD but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientPOPD is true. So grab the full length of the POPD file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1534,7 +1534,7 @@ contains
       else
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearPOPD))
-        arrindex = findloc(fileTime,real(fixedYearPOPD,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearPOPD,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain requested year')
 
         ! We read in only the suggested year
@@ -1578,10 +1578,10 @@ contains
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
         !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
-        arrindex = findloc(fileTime,startTime,dim=1)
+        arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
         !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
-        arrindex2 = findloc(fileTime,endTime,dim=1)
+        arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
 
@@ -1598,7 +1598,7 @@ contains
         startTime = real(fixedYearLGHT,kind=r8) * 10000. + 1. * 100. + 1.
 
         !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
-        arrindex = findloc(fileTime,startTime,dim=1)
+        arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain requested year')
 
         ! We read in only the suggested year of daily inputs
@@ -1648,14 +1648,14 @@ contains
       if (lnduseon) then
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain first requested year')
         ! Sometimes it is correct to have transient LUC but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but lnduseon is true. So grab the full length of the LUC file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1672,7 +1672,7 @@ contains
       else
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearLUC))
-        arrindex = findloc(fileTime,real(fixedYearLUC,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearLUC,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain requested year')
 
         ! We read in only the suggested year
@@ -1718,10 +1718,10 @@ contains
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
         !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
-        arrindex = findloc(fileTime,startTime,dim=1)
+        arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain first requested day')
         !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
-        arrindex2 = findloc(fileTime,endTime,dim=1)
+        arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
 
@@ -1739,7 +1739,7 @@ contains
 
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
-        arrindex = findloc(fileTime,startTime,dim=1)
+        arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain requested year')
 
         ! We read in only the suggested year's worth of daily data
@@ -1785,7 +1785,7 @@ contains
 
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
 
         ! Sometimes it is correct to have transient FER but otherwise have constant conditiions (recycling MET),
@@ -1793,7 +1793,7 @@ contains
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1812,7 +1812,7 @@ contains
 
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearFER))
-        arrindex = findloc(fileTime,real(fixedYearFER,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearFER,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
         ! We read in only the suggested year
         i = 1 ! offline nlat is always 1 so just set
@@ -1848,7 +1848,7 @@ contains
 
         ! Find the requested years in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
-        arrindex = findloc(fileTime,real(readMetStartYear,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
 
         ! Sometimes it is correct to have transient DEP but otherwise have constant conditiions (recycling MET),
@@ -1856,7 +1856,7 @@ contains
         ! the years requested for the met.
         if (metLoop == 1) then
           !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
-          arrindex2 = findloc(fileTime,real(readMetEndYear,kind=r8),dim=1)
+          arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
         end if
@@ -1875,7 +1875,7 @@ contains
 
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearDEP))
-        arrindex = findloc(fileTime,real(fixedYearDEP,kind=r8),dim=1)
+        arrindex = fndloc(fileTime,real(fixedYearDEP,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
         ! We read in only the suggested year
         i = 1 ! offline nlat is always 1 so just set
@@ -1949,7 +1949,7 @@ contains
       
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,real(CO2Time),real(yearNeeded))
-      arrindex = findloc(CO2Time,yearNeeded,dim=1)
+      arrindex = fndloc(CO2Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
         call abandonCell('updateInput says: The CO2 file does not contain requested year: '//seqstring)
@@ -1964,7 +1964,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,real(tracerCO2Time),real(yearNeeded))
-      arrindex = findloc(tracerCO2Time,yearNeeded,dim=1)
+      arrindex = fndloc(tracerCO2Time,yearNeeded,1)
 
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -1983,7 +1983,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,real(CH4Time),real(yearNeeded))
-      arrindex = findloc(CH4Time,yearNeeded,dim=1)
+      arrindex = fndloc(CH4Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
         call abandonCell('updateInput says: The CH4 file does not contain requested year: '//seqstring)
@@ -1998,7 +1998,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,real(POPDTime),real(yearNeeded))
-      arrindex = findloc(POPDTime,yearNeeded,dim=1)
+      arrindex = fndloc(POPDTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
         call abandonCell('updateInput says: The POPD file does not contain requested year: '//seqstring)
@@ -2013,7 +2013,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,real(LUCTime),real(yearNeeded))
-      arrindex = findloc(LUCTime,yearNeeded,dim=1)
+      arrindex = fndloc(LUCTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
         call abandonCell('updateInput says: The LUC file does not contain requested year: '//seqstring)
@@ -2029,7 +2029,7 @@ contains
         !lengthTime = size(FERTime)
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
-        arrindex = findloc(FERTime,yearNeeded,dim=1)
+        arrindex = fndloc(FERTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
           call abandonCell('updateInput says: The FER file does not contain requested year: '//seqstring)
@@ -2043,7 +2043,7 @@ contains
         !lengthTime = size(DEPTime)
         ! Find the requested year in the file.
         !arrindex = checkForTime(lengthTime,real(DEPTime),real(yearNeeded))
-        arrindex = findloc(DEPTime,yearNeeded,dim=1)
+        arrindex = fndloc(DEPTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
           call abandonCell('updateInput says: The DEP file does not contain requested year: '//seqstring)
@@ -2068,7 +2068,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,timeWritten64=LGHTTime,timeStamp64=LGHTTimeNow)
-      arrindex = findloc(LGHTTime,LGHTTimeNow,dim=1)
+      arrindex = fndloc(LGHTTime,LGHTTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') LGHTTimeNow
         call abandonCell('updateInput says: The LGHT file does not contain requested time: '//seqstring)
@@ -2096,7 +2096,7 @@ contains
 
       ! Find the requested year in the file.
       !arrindex = checkForTime(lengthTime,timeWritten64=OBSWETFTime,timeStamp64=OBSWTimeNow)
-      arrindex = findloc(OBSWETFTime,OBSWTimeNow,dim=1)
+      arrindex = fndloc(OBSWETFTime,OBSWTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
         call abandonCell('updateInput says: The OBSWETF file does not contain requested year: '//seqstring)
