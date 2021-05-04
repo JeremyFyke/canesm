@@ -131,12 +131,14 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
       end if
    end do ! loop 200
   end do ! loop 190
+  ! Calculate average temperature over soil layers in which BNF for bare soil:
+  do i = il1,il2
+     solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
+  end do
 
   !> **E.** Calculate soil temperature dependence over soil layers in which BNF occurs: 
   !!
-
   do i = il1,il2
-      solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
       do j = 1,iccp1
          fbnf_t(i,j) = 2.**((solctempavg(i,j) - 273.16 - topt_bnf) / 10.)
       end do ! loop 230

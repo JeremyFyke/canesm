@@ -122,7 +122,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
       end if
    end do ! loop 160
   end do ! loop 150
-
+  ! Calculate average temperature over soil layers in which BNF for bare soil:
   do i = il1,il2
        solctempavg(i,iccp1) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 180
