@@ -42,8 +42,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
 
   use classicParams, only : ilg, ignd, ican, icc, iccp1, ctempfts, pi, fertstd, deltat, iccp2, &
-                            fertend, zero, c2n_lmin, c2n_smin, c2n_rmin, c2n_lmax, &
-                            c2n_smax, c2n_rmax, min_ns2t_l, min_ns2t_s, min_ns2t_r, &
+                            fertend, zero, c2n_lmax, c2n_smax, c2n_rmax, min_ns2t_l, min_ns2t_s, min_ns2t_r, &
                             gleafmasmax, stemmassmax, rootmassmax, initial_c2n, ntolerance
 
   implicit none

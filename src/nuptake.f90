@@ -16,8 +16,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
 
   use classicParams, only : ilg, ignd, icc, iccp1, ican, ctempfts, ntolerance, &
-                            coeff_a, b_nh4, b_no3, kphalf, c2n_lmax, c2n_smax, &
-                            c2n_rmax, c2n_lmin, c2n_smin, c2n_rmin, coeff_p_nh4, &
+                            coeff_a, b_nh4, b_no3, kphalf, &
+                            c2n_lmin, c2n_smin, c2n_rmin, coeff_p_nh4, &
                             coeff_p_no3, zero, classpfts, reindexPFTs, deltat
 
   implicit none

@@ -409,7 +409,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   end do ! for j, loop 140
 
   !> 5) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT WHEN LEAF C:N RATIO
-  !! LESS THAN MINIMUM LEAF C:N RATIO
+  !! LESS THAN MINIMUM LEAF C:N RATIO WHEN C ALLOCATION TO LEAF IS NEGATIVE:
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1, il2
