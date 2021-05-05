@@ -127,7 +127,6 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
             nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),no3_mass(i,j)/real(spinfast))
 
         end if
-        temp = 0.0
      end do ! loop 150
   end do ! loop 140
 

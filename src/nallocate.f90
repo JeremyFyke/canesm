@@ -86,7 +86,6 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   ! local variables
   integer :: i, j
   character(8) :: pftkind
-  real :: temp
   real :: temp_cn             !< temporary denominator of nitrogen allocation (for NPP < 0)
   real :: temp_ndemand        !< temporary denominator of nitrogen allocation (during leaf offset)
   real :: temp_reallocation_onset   !< temporary denominator of nitrogen reallocation during leaf onset
@@ -111,7 +110,6 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   real,dimension(ilg,icc) :: temp_ns           !< temporary nitrogen flux to non-structural nitrogen 
   real,dimension(ilg,icc) :: temp_s            !< temporary nitrogen flux to structural nitrogen
 
-  temp = 0.0
   temp_cn = 0.0
   temp_ndemand = 0.0
   temp_reallocation_onset = 0.0
