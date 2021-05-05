@@ -52,7 +52,7 @@
 
 !   ---- Set the saving of results for extra PLA output.
 #undef xtraplafrc
-#undef xtrapla1
+#define xtrapla1
 #undef xtrapla2
 #endif
 
