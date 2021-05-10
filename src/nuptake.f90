@@ -188,6 +188,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   !> Calculate ammonium and nitrate concentrations in the rooting zone for each PFT
   !! and water removed from rooting zone by transpiration:
+  !! (see equation 5 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
     do i = il1,il2
       do k = 1, ignd
@@ -208,6 +209,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   end do ! loop 170
 
   !> Calculate passive nitrogen uptake
+  !! (see equation 6 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      do i = il1,il2
 
@@ -237,6 +239,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   end do ! loop 200
 
   !> Calculate fraction of fine roots in root carbon:
+  !! (see equation 7 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,ican
      do m = reindexPFTs(j,1),reindexPFTs(j,2)
         do i = il1,il2
@@ -255,6 +258,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   end do ! loop 220
 
   !> Calculate potential active nitrogen uptake (i.e., max.)
+  !! (see equation 8 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      do i = il1,il2
 
@@ -292,6 +296,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   end do ! loop 250
 
   !> Calculate actual active nitrogen uptake
+  !! (see equation 9 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      do i = il1,il2
 

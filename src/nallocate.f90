@@ -156,6 +156,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
         if (fcancmx(i,j) > 0.0) then
 
           !! A) in proportion to their N demand (NPP > 0):
+          !! (see equations 4 and 12 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
           if (ndemandveg_wp_npp(i,j) > 0.0) then
 
              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
@@ -176,6 +177,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                                 * (ndemandveg_r_npp(i,j) / ndemandveg_wp_npp(i,j))
 
           !! B) in proportion to their minimum C:N ratio (NPP < 0):
+          !! (see equations 4 and 13 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
           else
 
              select case (pftkind)
@@ -267,6 +269,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      end if
 
      !> 3) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT DURING LEAF OFFSET
+     !! (see equation 14 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
      if (lfstatus(i,j) == 3) then
 
         select case (pftkind)
@@ -309,6 +312,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   end do ! for j, loop 120
 
   !> 4) REALLOCATION OF NITROGEN FROM STEM AND ROOT TO LEAVES DURING LEAF ONSET
+  !! (see equation 15 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
@@ -445,7 +449,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      end do ! loop 170
   end do ! loop 160
 
-  !> Nitrogen net change with the above 5 allocation types  
+
+  !> Calculate nitrogen net change with the above 5 allocation types  
   do j = 1,icc
      do i = il1,il2
 
@@ -460,7 +465,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
     end do ! loop 190
   end do ! loop 180
 
-  !> Updating vegetation pools and checking conservation
+
+  !> Update vegetation pools and checking conservation
 
   !! 1) N GREEN LEAF MASS
   do j = 1,icc
@@ -486,7 +492,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
             temp_ns(i,j) = nntchveg_l(i,j) * (ngleafmas_ns(i,j) / ngleafmas(i,j))
             temp_s(i,j) = nntchveg_l(i,j) * (ngleafmas_s(i,j) / ngleafmas(i,j))
 
-         !! B) preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j)
+         !! B) Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j)
          !! and nleafns2sveg(i,j) are both positive and nntchveg_l(i,j) is
          !! less than nleafns2sveg(i,j)
          else if (nntchveg_l(i,j) > 0.0 .and. nntchveg_l(i,j) < nleafns2sveg(i,j) &
@@ -567,7 +573,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
        if (nntchveg_s(i,j) > 0.0) nstemns2sveg(i,j) = 16. * nntchveg_s(i,j) * &
                                   max(0., ns2t_nstem_ratio - min_ns2t_s(sort(j)))
 
-       !! A) preventing negative nstemmass_ns(i,j) resulting from negative nntchveg_s(i,j)
+       !! A) Preventing negative nstemmass_ns(i,j) resulting from negative nntchveg_s(i,j)
        !! and zero nstemns2sveg(i,j)
        if (nntchveg_s(i,j) < 0.0 .and. nstemns2sveg(i,j) == 0.0 .and. &
            nstemmass(i,j) > 0.0 .and. (nstemmass_ns(i,j) + nntchveg_s(i,j)) < 0.0)  then
@@ -586,7 +592,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
               temp_s(i,j) = nntchveg_s(i,j) * (nstemmass_s(i,j) / nstemmass(i,j))
           endif
 
-       !! B) preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j)
+       !! B) Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) & nstemns2sveg(i,j)
        !! are both positive  and nntchveg_s(i,j) < nstemns2sveg(i,j)
        else if (nntchveg_s(i,j) > 0.0 .and. nntchveg_s(i,j) < nstemns2sveg(i,j)) then
 
@@ -651,7 +657,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
        if (nntchveg_r(i,j) > 0.0) nrootns2sveg(i,j) = 16. * nntchveg_r(i,j) * &
                                   max(0., ns2t_nroot_ratio - min_ns2t_r(sort(j)))
 
-       !! A) preventing negative nrootmass_ns(i,j) resulting from negative
+       !! A) Preventing negative nrootmass_ns(i,j) resulting from negative
        !! nntchveg_r(i,j) & zero nrootns2sveg(i,j)
        if (nntchveg_r(i,j) < 0.0 .and. nrootns2sveg(i,j) == 0.0 .and. &
            nrootmass(i,j) > 0.0 .and. (nrootmass_ns(i,j) + nntchveg_r(i,j)) < 0.0)  then

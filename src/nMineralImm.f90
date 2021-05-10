@@ -65,6 +65,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
   end do ! loop 100
 
   !> N mineralization:
+  !! (see equation 16 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
      do j = 1,iccp1
 
@@ -92,6 +93,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
   end do ! loop 120
 
   !> N immobilization:
+  !! (see equation 17 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
      do j = 1,iccp1
 

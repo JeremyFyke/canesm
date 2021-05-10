@@ -35,6 +35,8 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
   do j = 1,iccp1
      do i = il1,il2
 
+        !! Calculate NO3- leaching
+        !! (see equation 26 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
         nleachveg(i,j) = nleach_coeff * ROFB(i) * 86400. * no3_mass(i,j)
 
         if (nleachveg(i,j) .lt. 0.0) then
@@ -43,7 +45,7 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
            call errorHandler('nleach', - 1)
         end if
 
-        !> Updating NO3- and check conservation
+        !! Updating NO3- and check conservation
         no3_mass_in(i,j) = no3_mass(i,j)
         no3_mass(i,j) = no3_mass(i,j) - real(spinfast) * nleachveg(i,j)
 

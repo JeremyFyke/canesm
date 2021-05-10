@@ -994,6 +994,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   end do ! loop 200
 
   !> **R.** Calculate reduction coefficient of V_c,max
+  !! (see equations 31-33 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2

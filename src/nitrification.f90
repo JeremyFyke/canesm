@@ -128,6 +128,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   end do ! loop 180
 
   !> **C.** Calculate soil temperature dependence over soil layers in which nitrification occurs: 
+  !! (see equation 20 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,iccp1
      do i = il1,il2
         tempq10s(i,j) = solctempavg(i,j) - 273.16
@@ -137,6 +138,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   end do ! loop 190
 
   !> **D.** Calculate soil matric potential dependence for each soil layer in which nitrification occurs:
+  !! (see equation 21 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do k = 1, ignd
      do i = il1, il2
 
@@ -174,14 +176,13 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
      end do ! loop 220
   end do ! loop 210
-
-  
-  !> **E.** Find average soil matric potential dependence over soil layers in which nitrification occurs:
+  !> Calculate average soil matric potential dependence over soil layers in which nitrification occurs:
   do i = il1,il2
        fnit_sw(i) = sum(scmotrm(i,1:ntsl(i))) / ntsl(i)
   end do ! loop 230
 
-  !> **F.** Find net nitrification and NO and N2O emissions during nitrification:
+  !> **E.** Find net nitrification and NO and N2O emissions during nitrification:
+  !! (see equation 19 and 23 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
     do j = 1,icc
 
@@ -209,7 +210,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   end do ! loop 240
 
-  !> **G.** Update NH4+ and NO3- and check conservation: 
+  !> **F.** Update NH4+ and NO3- and check conservation: 
   do j = 1,iccp1
    do i = il1,il2
 

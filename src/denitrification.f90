@@ -86,6 +86,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   end do ! loop 150
 
   !> **C.** Calculate volumetric soil moisture dependence over soil layers in which denitrification occurs:
+  !! (see equation 25 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
     do k = 1,ignd
       if (isand(i,k) /= -4 .and. isand(i,k) /= -3) then !exclude ice & bedrock
@@ -98,6 +99,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   end do ! loop 170
 
   !> **D.** Find denitrification and NO and N2O emissions during denitrification:
+  !! (see equation 24 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
     do j = 1,icc
       

@@ -64,6 +64,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
       nh3g(i,j) = 0.259*nh4_mass(i,j)/D(i)
 
       !> **D.** Calculate NH3 volatilization
+      !! (see equation 27 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
       if (ra(i) + rb(i) > 0.0) then
         nvolveg(i,j) = (nh3g(i,j) - nh3atm) * (1. / (ra(i) + rb(i))) * 86400.
         nvolveg(i,j) = nvol_coeff * (1.0 - 0.7) * nvolveg(i,j) !fcapture=0.7 following Table A1 of Riddick et al. (2016)

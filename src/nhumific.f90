@@ -44,6 +44,8 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
      end do ! loop 110
   end do ! loop 100
 
+  !! Calculate N flux from litter pool to soil N pool
+  !! (see equation 18 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do j = 1,icc
      do i = il1,il2
 
