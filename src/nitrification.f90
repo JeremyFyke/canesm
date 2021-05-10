@@ -21,7 +21,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   integer,intent(in) :: il1         !< il1=1
   integer,intent(in) :: il2         !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast    !< spinup factor for soil carbon & nitrogen pools.
-  integer,intent(in),dimension(icc) :: sort        !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  integer,intent(in),dimension(icc) :: sort        !< index for correspondence between PFTs and the 12 values in parameters vectors
   integer,intent(in),dimension(ilg) :: ipeatland   !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
   integer,intent(in),dimension(ilg,ignd) :: isand  !< flag for bedrock or ice in a soil layer
   real,intent(in),dimension(ilg,ignd) :: tbar      !< soil temperature, K 
@@ -35,12 +35,12 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,intent(in),dimension(ilg,ignd) :: psisat    !< soil matric potential at saturation, Mpa
   real,intent(in),dimension(ilg,ignd) :: bi        !< parameter B of Clapp and Hornberger 1978 
 
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass  !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$ 
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass  !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass  !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$ 
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass  !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
-  real,intent(out),dimension(ilg,iccp1) :: nitrifveg   !< nitrification flux from NH4+ to NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out),dimension(ilg,iccp1) :: no_nitveg   !< nitrification NO loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
-  real,intent(out),dimension(ilg,iccp1) :: n2o_nitveg  !< nitrification N2O loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: nitrifveg   !< nitrification flux from NH4+ to NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: no_nitveg   !< nitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
+  real,intent(out),dimension(ilg,iccp1) :: n2o_nitveg  !< nitrification N2O loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,iccp1) :: solctempavg !< average soil temperature over soil layers in which nitrification occurs, K 
 
   ! local variables
@@ -52,9 +52,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
   real,dimension(ilg,iccp1) :: fnit_t        !< soil temperature dependence over soil layers in which nitrification occurs 
   real,dimension(ilg) :: fnit_sw             !< average soil matric potential dependence over soil layers in which nitrification occurs
   real,dimension(ilg,ignd) :: psi            !< soil matric potential, MPa 
-  real,dimension(ilg,iccp1) :: no3_mass_in   !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1) :: nh4_mass_in   !< previous NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1,ignd) :: fracarb  !< fraction of root in each soil layer for 9 PFTs + bare soil
+  real,dimension(ilg,iccp1) :: no3_mass_in   !< previous NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: nh4_mass_in   !< previous NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1,ignd) :: fracarb  !< fraction of root in each soil layer for PFTs + bare soil
   real :: zcarbon !< min. between max. soil depth and rooting depth (contains 95% of root C), \f$m\f$
   real :: zcarb_g !< max. soil depth, \f$m\f$
   real :: fcoeff  !< cumulative root fraction for zcarbon

@@ -52,7 +52,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   integer,intent(in) :: iday      !< day of year
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   logical,intent(in) :: leapnow   !< true if this year is a leap year
-  integer,intent(in), dimension(icc) :: sort           !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  integer,intent(in), dimension(icc) :: sort           !< index for correspondence between PFTs and the 12 values in parameters vectors
   integer,intent(in), dimension(ilg) :: ipeatland      !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
   integer,intent(in), dimension(ilg,ignd) :: isand     !< flag for bedrock or ice in a soil layer
   integer,intent(in), dimension(ilg,icc) :: lfstatus   !< integer indicating leaf status or mode
@@ -114,7 +114,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: rootns2s       !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: gl2bl_grass_cflux  !< carbon flux from green to brown leaf carbon, \f$kg C m^{-2} day^{-1}\f$ 
   real,intent(in), dimension(ilg,icc) :: bl2ltr_grass_cflux !< carbon flux from brown leaf carbon to litter carbon, \f$kg C m^{-2} day^{-1}\f$
-  real,intent(in), dimension(ilg,iccp2) :: humtrsvg     !< carbon flux from litter to soil for individual 9 PFTs + bare soil + LUC product, \f$umol CO2 m^{-2} sec^{-1}\f$
+  real,intent(in), dimension(ilg,iccp2) :: humtrsvg     !< carbon flux from litter to soil for individual PFTs + bare soil + LUC product, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,iccp2) :: ltresveg     !< litter carbon respiration rate + LUC product, \f$kg C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg,iccp2) :: scresveg     !< soil carbon respiration rate + LUC product, \f$kg C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg) :: co2conc            !< atmospheric CO2 concentration, ppm
@@ -122,30 +122,30 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg) :: bnf_anthrop          !< grid avg. anthropogenic biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: bnf_natural          !< grid avg. natural biological nitrogen fixation, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: bnf                  !< grid avg. total biological nitrogen fixation (natural+anthropogenic), \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: bnfveg         !< total biological nitrogen fixation (natural+anthropogenic) for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !< nitrification flux from NH4+ to NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: bnfveg         !< total biological nitrogen fixation (natural+anthropogenic) for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !< nitrification flux from NH4+ to NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: nitrif               !< grid avg. nitrification flux, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: no_nit               !< grid avg. nitrification NO loss, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1)  :: no_nitveg     !< nitrification NO loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1)  :: no_nitveg     !< nitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: no_denit             !< grid avg. denitrification NO loss, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: no_denitveg    !< denitrification NO loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: no_denitveg    !< denitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: no_nitdenit          !< grid avg. total NO loss from denitrification and nitrification, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: no_nitdenitveg !< total NO loss from denitrification and nitrification for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: no_nitdenitveg !< total NO loss from denitrification and nitrification for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: n2o_nit              !< grid avg. nitrification N2O loss, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: n2o_nitveg     !< nitrification N2O loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: n2o_nitveg     !< nitrification N2O loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: n2o_denit            !< grid avg. denitrification N2O loss, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: n2o_denitveg   !< denitrification N2O loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: n2o_denitveg   !< denitrification N2O loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: n2o_nitdenit         !< grid avg. total N2O loss from denitrification and nitrification, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: n2o_nitdenitveg!< total N2O loss from denitrification and nitrification for individual 9 PFTs + bare, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: n2o_nitdenitveg!< total N2O loss from denitrification and nitrification for individual PFTs + bare, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: n2_denit             !< grid avg. N2 loss from denitrification, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: n2_denitveg    !< N2 loss from denitrification for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: n2_denitveg    !< N2 loss from denitrification for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nvolveg        !< NH3 volatilization loss from NH4+, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: nvol                 !< grid avg. nitrogen volatilization loss from NH4+, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nleachveg      !< nitrogen leaching from NO3-, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: nleach               !< grid avg. nitrogen leaching from NO3-, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: appl_fert      !< daily nitrogen fertilizer for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: ndep_nh4       !< daily nitrogen deposition into NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: ndep_no3       !< daily nitrogen deposition into NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: appl_fert      !< daily nitrogen fertilizer for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: ndep_nh4       !< daily nitrogen deposition into NH4+ for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: ndep_no3       !< daily nitrogen deposition into NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: ndemandveg_wp    !< whole plant nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: ndemandveg_wp_npp!< whole plant nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: ndemand_wp           !< grid avg. whole plant nitrogen demand for each PFT, \f$g N m^{-2} day^{-1}\f$
@@ -197,7 +197,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg) :: c2n_litr             !< grid avg. simulated C:N ratio for litter, \f$g C g N^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: c2nveg_humus   !< simulated C:N ratio for soil, \f$g C g N^{-1}\f$
   real,intent(out), dimension(ilg) :: c2n_humus            !< grid avg. simulated C:N ratio for soil, \f$g C g N^{-1}\f$
-  real,intent(out), dimension(ilg,iccp1) :: nhumtrsveg     !< nitrogen flux from litter to soil for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: nhumtrsveg     !< nitrogen flux from litter to soil for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg) :: nhumtrs              !< grid avg. nitrogen flux from litter to soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from litter, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from soil, \f$g N m^{-2} day^{-1}\f$
@@ -213,8 +213,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
 
   real,intent(inout), dimension(ilg) :: nvgbiomas          !< grid avg. vegetation nitrogen, \f$g N m^{-2}\f$
-  real,intent(inout), dimension(ilg,iccp1) :: nh4_mass     !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,intent(inout), dimension(ilg,iccp1) :: no3_mass     !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout), dimension(ilg,iccp1) :: nh4_mass     !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout), dimension(ilg,iccp1) :: no3_mass     !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg) :: nh4_mass_g         !< grid avg. NH4+, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg) :: no3_mass_g         !< grid avg. NO3+, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg,icc) :: ngleafmas      !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
@@ -231,9 +231,9 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(inout), dimension(ilg) :: nrootmass_g        !< grid avg. root nitrogen, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg,icc) :: nrootmass_ns   !< non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg,icc) :: nrootmass_s    !< structural root nitrogen for each PFT, \f$g N m^{-2}\f$
-  real,intent(inout), dimension(ilg,iccp1) :: nlitrmass    !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout), dimension(ilg,iccp1) :: nlitrmass    !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg) :: nlitrmass_g        !< grid avg. litter nitrogen, \f$g N m^{-2}\f$
-  real,intent(inout), dimension(ilg,iccp1) :: soilnmas     !< soil nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout), dimension(ilg,iccp1) :: soilnmas     !< soil nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout), dimension(ilg) :: soilnmas_g         !< grid avg. soil organic nitrogen, \f$g N m^{-2}\f$
 
   ! local variables
@@ -282,7 +282,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: psoilnmas_g            !< previous grid avg. soil nitrogen, \f$g N m^{-2}\f$
   real,dimension(ilg) :: barefrac               !< bare fraction of each grid cell
   real,dimension(ilg,iccp1) :: solctempavg      !< average soil temperature over soil layers in which a process occurs, K
-  real,dimension(ilg,iccp1) :: denitveg         !< total denitrification outflux from NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,iccp1) :: denitveg         !< total denitrification outflux from NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: denit                  !< grid avg. total denitrification outflux from NO3-, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: appl_fert_g            !< grid avg. nitrogen fertilizer, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: nuptakeveg_nh4     !< total nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
@@ -300,8 +300,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: nntch_r                !< grid avg. nitrogen net change in nrootmass_ns after nitrogen allocation and reallocation for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,iccp1) :: nh4_mass_in      !< previous NH4+ (for N fertilizer & N deposition), \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1) :: no3_mass_in      !< previous NO3- (for N fertilizer & N deposition), \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1) :: ltrestep         !< litter carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
-  real,dimension(ilg,iccp1) :: screstep         !< soil carbon respiration rate for individual 9 PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
+  real,dimension(ilg,iccp1) :: ltrestep         !< litter carbon respiration rate for individual PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
+  real,dimension(ilg,iccp1) :: screstep         !< soil carbon respiration rate for individual PFTs + bare soil, \f$kg C m^{-2} day^{-1}\f$
   real,dimension(ilg,icc)   :: exsc2n_l         !< leaf C:N ratio excess above maximum, \f$g C g N^{-1}\f$
   real,dimension(ilg,icc)   :: exsc2n_s         !< stem C:N ratio excess above maximum, \f$g C g N^{-1}\f$
   real,dimension(ilg,icc)   :: exsc2n_r         !< root C:N ratio excess above maximum, \f$g C g N^{-1}\f$

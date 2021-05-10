@@ -26,11 +26,11 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   real,intent(in),dimension(ilg,ignd) :: THLW            !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
   real,intent(in),dimension(ilg,ignd) :: THFC            !< volumetric soil moisture at field capacity, \f$m^3 m^{-3}\f$
   real,intent(in),dimension(ilg,iccp1) :: solctempavg    !< average soil temperature over soil layers in which denitrification occurs, K
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass    !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,intent(out),dimension(ilg,iccp1) :: n2_denitveg   !< denitrification N2 loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
-  real,intent(out),dimension(ilg,iccp1) :: denitveg      !< denitrification flux from NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out),dimension(ilg,iccp1) :: no_denitveg   !< denitrification NO loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg  !< denitrification N2O loss for individual 9 PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass    !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(out),dimension(ilg,iccp1) :: n2_denitveg   !< denitrification N2 loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
+  real,intent(out),dimension(ilg,iccp1) :: denitveg      !< denitrification flux from NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: no_denitveg   !< denitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,iccp1) :: n2o_denitveg  !< denitrification N2O loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
 
   ! local variables
   integer :: i, j, k
@@ -41,7 +41,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
   real,dimension(ilg) :: fdenit_sw          !< volumetric soil moisture dependence over soil layers in which denitrification occurs
   real,dimension(ilg,ignd) :: soilw         !< soil wetness 
   real,dimension(ilg) :: soilwavg           !< average soil wetness over soil layers in which denitrification occurs 
-  real,dimension(ilg,iccp1) :: no3_mass_in  !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: no3_mass_in  !< previous NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   real :: temp
 
@@ -109,9 +109,9 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
          write(*,*)'denitveg = ',denitveg(i,j)
          call errorHandler('denitrification', - 1)
       end if
-      no_denitveg(i,j) = mu_no_denit * denitveg(i,j)   ! NO emission during nitrification 
+      no_denitveg(i,j) = mu_no_denit * denitveg(i,j)   ! NO emission during denitrification 
       n2o_denitveg(i,j) = mu_n2o_denit * denitveg(i,j) ! N2O emission during denitrification
-      n2_denitveg(i,j) = denitveg(i,j) - no_denitveg(i,j) - n2o_denitveg(i,j)  ! N2 emission during nitrification
+      n2_denitveg(i,j) = denitveg(i,j) - no_denitveg(i,j) - n2o_denitveg(i,j)  ! N2 emission during denitrification
 
     end do ! loop 200
     

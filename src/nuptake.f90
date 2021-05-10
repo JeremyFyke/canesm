@@ -26,12 +26,12 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   integer,intent(in) :: il2             !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: iday            !< day of year
   integer,intent(in) :: spinfast        !< spinup factor for soil carbon & nitrogen pools
-  integer,intent(in),dimension(icc) :: sort             !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  integer,intent(in),dimension(icc) :: sort             !< index for correspondence between PFTs and the 12 values in parameters vectors
   integer,intent(in),dimension(ilg,icc) :: lfstatus     !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   real,intent(in),dimension(ilg,icc) :: ntchlveg        !< C allocation to leaf, \f$umol CO2 m^{-2} sec^{-1}\f$ 
   real,intent(in),dimension(ilg,icc) :: ntchsveg        !< C allocation to stem, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: ntchrveg        !< C allocation to root, \f$umol CO2 m^{-2} sec^{-1}\f$
-  real,intent(in),dimension(ilg,icc) :: fcancmx         !< max. fractional coverage of 9 PFTs 
+  real,intent(in),dimension(ilg,icc) :: fcancmx         !< max. fractional coverage of PFTs 
   real,intent(in),dimension(ilg,ignd) :: delzw          !< thicknesses of each soil layer, \f$m\f$
   real,intent(in),dimension(ilg,ignd) :: thliq          !< volumetric soil moisture, \f$m^3 m^{-3}\f$
   real,intent(in),dimension(ilg,ignd) :: zbotw          !< bottom of each soil layer, \f$m\f$
@@ -46,8 +46,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,intent(in),dimension(ilg) :: afrleaf_redu_nh     !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
   real,intent(in),dimension(ilg) :: afrleaf_redu_sh     !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
 
-  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   real,intent(out),dimension(ilg,icc) :: ndemandveg_l_npp       !< leaf nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: ndemandveg_s_npp       !< stem nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
@@ -72,8 +72,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,dimension(ilg,icc) :: rootzw                 !< water content in rooting zone, \f$g H2O m^{-2}\f$
   real,dimension(ilg,icc) :: nconc_rzw_nh4          !< ammonium concentration in rooting zone for each PFT, \f$g N g H2O^{-1}\f$ 
   real,dimension(ilg,icc) :: nconc_rzw_no3          !< nitrate concentration in rooting zone for each PFT, \f$g N g H2O^{-1}\f$
-  real,dimension(ilg,iccp1) :: nh4_mass_in          !< previous NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1) :: no3_mass_in          !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: nh4_mass_in          !< previous NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: no3_mass_in          !< previous NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,icc) :: finerootfr             !< fraction of fine roots in root carbon for each PFT 
   real,dimension(ilg,icc) :: ndemandveg_l           !< leaf nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: ndemandveg_s           !< stem nitrogen demand for each PFT based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$

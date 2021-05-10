@@ -22,8 +22,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   integer,intent(in) :: iday                !< day of year
   integer,intent(in) :: spinfast !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus  !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-  integer,intent(in),dimension(icc) :: sort          !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
-  real,intent(in),dimension(ilg,icc)  :: fcancmx            !< max. fractional coverage of 9 PFTs
+  integer,intent(in),dimension(icc) :: sort          !< index for correspondence between PFTs and the 12 values in parameters vectors
+  real,intent(in),dimension(ilg,icc)  :: fcancmx            !< max. fractional coverage of PFTs
   real,intent(in),dimension(ilg,icc)  :: tltrleaf           !< total leaf carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$ 
   real,intent(in),dimension(ilg,icc)  :: tltrstem           !< total stem carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in),dimension(ilg,icc)  :: tltrroot           !< total root carbon litter fall rate, \f$umol CO2 m^{-2} sec^{-1}\f$
@@ -50,7 +50,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real,intent(inout),dimension(ilg,icc) :: nrootmass        !< root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,icc) :: nrootmass_ns     !< non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,icc) :: nrootmass_s      !< structural root nitrogen for each PFT, \f$g N m^{-2}\f$
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !< litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass      !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j
@@ -72,7 +72,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real,dimension(ilg,icc) :: nrootmass_ns_in  !< previous non-structural root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,dimension(ilg,icc) :: nrootmass_s_in   !< previous structural root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,dimension(ilg,icc) :: nrootmass_in     !< previous root nitrogen for each PFT, \f$g N m^{-2}\f$
-  real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   temp = 0.0
   temp_leaf = 0.0

@@ -30,11 +30,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   integer,intent(in) :: iday      !< day of year
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus          !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
-  integer,intent(in),dimension(icc) :: sort                  !< index for correspondence between 9 PFTs and the 12 values in parameters vectors
+  integer,intent(in),dimension(icc) :: sort                  !< index for correspondence between PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg) :: radj                     !< latitude in radians
   real,intent(in),dimension(ilg) :: dayl_max                 !< maximum daylength
   real,intent(in),dimension(ilg) :: dayl                     !< daylength
-  real,intent(in),dimension(ilg,icc) :: fcancmx              !< max. fractional coverage of 9 PFTs
+  real,intent(in),dimension(ilg,icc) :: fcancmx              !< max. fractional coverage of PFTs
   real,intent(in),dimension(ilg,icc) :: ndemandveg_l_npp     !< leaf nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$ 
   real,intent(in),dimension(ilg,icc) :: ndemandveg_s_npp     !< stem nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: ndemandveg_r_npp     !< root nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$

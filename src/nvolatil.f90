@@ -21,7 +21,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   real,dimension(ilg),intent(in) :: USTARBS_GA         !< friction velocity, \f$m s^{-1}\f$ 
   real,dimension(ilg,ignd),intent(in) :: thliq         !< volumetric soil moisture, \f$m^3 m^{-3}\f$
   real,dimension(ilg,ignd),intent(in) :: delzw         !< thickness of each soil layer,\f$m\f$
-  real,dimension(ilg,iccp1),intent(inout) :: nh4_mass  !< NH4+ for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1),intent(inout) :: nh4_mass  !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1),intent(out) :: nvolveg     !< NH3 volatilization loss from NH4+, \f$g N m^{-2} day^{-1}\f$ 
 
   ! local variables

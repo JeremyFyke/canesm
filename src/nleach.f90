@@ -17,13 +17,13 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
   integer,intent(in) :: il2       !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   real,intent(in),dimension(ilg) :: ROFB                !< base flow from bottom of soil column, \f$kg H2O m^{-2} s^{-1}\f$ 
-  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(out),dimension(ilg,iccp1)   :: nleachveg  !< leaching from NO3-, \f$g N m^{-2} day^{-1}\f$
 
   ! local variables
   integer :: i, j
   real :: temp
-  real,dimension(ilg,iccp1) :: no3_mass_in !< previous NO3- for individual 9 PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,iccp1) :: no3_mass_in !< previous NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   do j = 1,iccp1
     do i = il1,il2
