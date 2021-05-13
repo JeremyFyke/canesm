@@ -114,8 +114,11 @@ cd canesm-test-run
 cp ~/canesm/CCCma_tools/container/tools/canesm.cfg .
 
 # Launch the bash compilation script
-sbatch ~/canesm/CCCma_tools/container/tools/batch_compile_cedar
+
+sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_compile_cedar
 ```
+
+where `XXX` is your account or resource allocation.
 
 - You can monitor the progress of this job with `sq` command. Upon compeletion, we should expect to see in
  `~/scratch/canesm-test-run/bin` the three model executables:
@@ -185,8 +188,9 @@ The specified length of the simulation must match between CanNEMO and CanAM.
    # $BIN_DIR
 
    # If needed, copy this file and modify it for your case. Submit to the queue with `sbatch`.
-   sbatch ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
+   sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
 ```
+where `XXX` is your account or resource allocation.
 
 - The outputs will appear in the location defined in `canesm.cfg` by thge variable `OUTPUT_DIR`. These are unpacked raw model history files on tiles.
 
@@ -207,13 +211,17 @@ cd $SLURM_TMPDIR
 cp ~/project/$USER/canesm_input_data/piControl/* .
 cp ~/project/$USER/canesm_exes/* .                  # must have AGCM, CPL and nemo.exe
 
+# Load the correct modules
+module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+module unload intel openmpi
+
 # Create a conf. file that allows us to run the model in multiple program multiple data mode. 
 # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
 # number cannot exceed the resource request.
 
 CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif
 
-echo -e "0-15 singularity exec ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec $CONTAINER_IMAGE} ./nemo.exe" > run.conf
+echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
 
 # Launch the run
 export OMP_NUM_THREADS=1
@@ -224,3 +232,13 @@ time srun -n 42 -l --multi-prog run.conf
 
 - Creating usable output from the raw model history files requires several steps (repacking, joining tiles, computing diagnostics, converting to timeseries, and finally conversion to CMOR compliant NetCDF). Within ECCC, this is achieved by a diagnostic string, which comprises many jobs, and relies on several pieces of software, including the CanAM diagnostics package (CanDIAG). At this time, this processing pipeline has not been ported to Cedar, but work is ongoing.
 
+An interim series of diagnostics has been put it place to provide a basic level of usable netcdf output from the model. In summary:
+
+- `canesm/CCCma_tools/container/tools/batch_diag_cedar` is a batch script that will run these diagnostics.
+- `canesm/CCCma_tools/container/tools/basic_diag` is the underlying diagnostics script that will:
+    - rebuild the NEMO NetCDF files from individual tiles to global files (via `rebuild_nemo.exe`).
+    - rebuild the CanAM CCCma binary formatted output from individual tiles to global files (via `candiag_mwe.exe`).
+    - Compute monthly mean 2D variables output in NetCDF (via `candiag_mwe.exe`).
+    - Use modified CCCma diagnostic recipes to compute monthly mean 3D temperature and wind fields (via `temp_recipe` and `winds_recipe`).
+    - Convert the 3D CCCma binary files to NetCDF format, using the `ccc2nc_linux` utility (note, this is currently not compiled, and a container-compatiable compiled version can temporarily be obtained from: ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/ccc2nc_linux)   
+  
