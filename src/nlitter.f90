@@ -105,6 +105,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
   !> Litter fall nitrogen is calculated based on litter fall carbon multiplied by the C:N ratio:
   !! (see equation 11 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ LF_i = \frac{(1-r_i)LF_{i,C}}{C:N_i} \f$
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2

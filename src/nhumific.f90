@@ -46,6 +46,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
 
   !! Calculate N flux from litter pool to soil N pool
   !! (see equation 18 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ H_{N,D2H} = \frac{H_{C,D2H}}{C:N_D} \f$
   do j = 1,icc
      do i = il1,il2
 

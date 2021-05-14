@@ -157,6 +157,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
           !! A) in proportion to their N demand (NPP > 0):
           !! (see equations 4 and 12 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+          !! \f$ a_i = \frac{\Delta_i}{\Delta_{WP}} \f$
+          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$
+          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$
           if (ndemandveg_wp_npp(i,j) > 0.0) then
 
              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
@@ -178,6 +181,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
           !! B) in proportion to their minimum C:N ratio (NPP < 0):
           !! (see equations 4 and 13 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+          !! \f$ a_i = frac{1/C:N_{i,min}}{1/C:N_{L,min}+1/C:N_{S,min}+1/C:N_{R,min}} \f$
+          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$
+          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$
           else
 
              select case (pftkind)
@@ -270,6 +276,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
      !> 3) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT DURING LEAF OFFSET
      !! (see equation 14 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+     !! \f$ R_{L2R} = r_LLF_L\frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$
+     !! \f$ R_{L2S} = r_LLF_L\frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
      if (lfstatus(i,j) == 3) then
 
         select case (pftkind)
@@ -313,6 +321,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
   !> 4) REALLOCATION OF NITROGEN FROM STEM AND ROOT TO LEAVES DURING LEAF ONSET
   !! (see equation 15 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ R_{R2L} = \frac{R_{R2L,C}}{C:N_L} \frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$
+  !! \f$ R_{S2L} = \frac{R_{S2L,C}}{C:N_L} \frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2

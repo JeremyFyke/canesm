@@ -66,6 +66,8 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
   !> N mineralization:
   !! (see equation 16 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ M_{D,NH_4} = \frac{R_{h,D}}{C:N_D} \f$
+  !! \f$ M_{H,NH_4} = \frac{R_{h,H}}{C:N_H} \f$
   do i = il1,il2
      do j = 1,iccp1
 
@@ -94,6 +96,8 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
   !> N immobilization:
   !! (see equation 17 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ O_{NH_4} = max(0,(\frac{C_H}{C:N_H}-N_H)\frac{N_{NH_4}}{N_{NH_4}+N_{NO_3}}) k_O \f$
+  !! \f$ O_{NO_3} = max(0,(\frac{C_H}{C:N_H}-N_H)\frac{N_{NO_3}}{N_{NH_4}+N_{NO_3}}) k_O \f$
   do i = il1,il2
      do j = 1,iccp1
 

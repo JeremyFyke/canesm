@@ -129,6 +129,8 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   !> **C.** Calculate soil temperature dependence over soil layers in which nitrification occurs: 
   !! (see equation 20 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ f_I(T_{0.5}) = Q_{10,I}^{\frac{T_{0.5}-20}{10}} \f$
+  !! \f$ Q_{10,I} = 1.44 + 0.56(tanh(0.075(46-T_{0.5}))) \f$
   do j = 1,iccp1
      do i = il1,il2
         tempq10s(i,j) = solctempavg(i,j) - 273.16
@@ -139,6 +141,10 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   !> **D.** Calculate soil matric potential dependence for each soil layer in which nitrification occurs:
   !! (see equation 21 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ f_I(\psi) = 0.5 \f$ if \f$ \psi \leq \psi_{sat} \f$
+  !! \f$ f_I(\psi) = 1-0.5\frac{log(0.4)-log(\psi)}{log(0.4)-log(\psi_{sat})} \f$ if \f$ 0.4 > \psi \geq \psi_{sat} \f$
+  !! \f$ f_I(\psi) = 1-0.8\frac{log(\psi)-log(0.6)}{log(100)-log(0.6)} \f$ if \f$ 100 > \psi > 0.6 \f$
+  !! \f$ f_I(\psi) = 0.2 \f$ if \f$ \psi > 100 \f$
   do k = 1, ignd
      do i = il1, il2
 
@@ -183,6 +189,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   !> **E.** Find net nitrification and NO and N2O emissions during nitrification:
   !! (see equation 19 and 23 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ I_{NO_3} = \eta f_I(T_{0.5}) f_I(\psi) N_{NH_4} \f$
+  !! \f$ I_{NO} = \eta_{NO} I_{NO_3} \f$
+  !! \f$ I_{N_2O} = \eta_{N_2O} I_{NO_3} \f$
   do i = il1,il2
     do j = 1,icc
 

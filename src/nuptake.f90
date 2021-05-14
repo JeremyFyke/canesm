@@ -189,6 +189,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   !> Calculate ammonium and nitrate concentrations in the rooting zone for each PFT
   !! and water removed from rooting zone by transpiration:
   !! (see equation 5 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ NH_4 = \frac{N_{NH_4}}{\sum_{i=1}^{i \leq r_I} 10^6 \theta_i z_i} \f$
+  !! \f$ NO_3 = \frac{N_{NO_3}}{\sum_{i=1}^{i \leq r_I} 10^6 \theta_i z_i} \f$
   do j = 1,icc
     do i = il1,il2
       do k = 1, ignd
@@ -210,6 +212,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   !> Calculate passive nitrogen uptake
   !! (see equation 6 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ U_{p,NH_4} = 86400 \times 10^3 \beta q_t [NH_4] \f$
+  !! \f$ U_{p,NO_3} = 86400 \times 10^3 \beta q_t [NO_3] \f$
   do j = 1,icc
      do i = il1,il2
 
@@ -240,6 +244,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   !> Calculate fraction of fine roots in root carbon:
   !! (see equation 7 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ f = 1-\frac{C_R}{C_R+0.6}\f$
   do j = 1,ican
      do m = reindexPFTs(j,1),reindexPFTs(j,2)
         do i = il1,il2
@@ -259,6 +264,8 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   !> Calculate potential active nitrogen uptake (i.e., max.)
   !! (see equation 8 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ U_{a,pot,NH_4} = \frac{\varepsilon f_r C_R N_{NH_4}}{k_{p,1/2}r_d + N_{NH_4} + N_{NO_3}} \f$
+  !! \f$ U_{a,pot,NO_3} = \frac{\varepsilon f_r C_R N_{NO_3}}{k_{p,1/2}r_d + N_{NH_4} + N_{NO_3}} \f$
   do j = 1,icc
      do i = il1,il2
 
@@ -297,6 +304,11 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
   !> Calculate actual active nitrogen uptake
   !! (see equation 9 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ U_{a,actual,NH_4} = 0, U_{a,actual,NO_3} = 0\f$ if \f$ \Delta_{WP} \leq U_{p,NH_4} + U_{p,NO_3} \f$
+  !! \f$ U_{a,actual,NH_4} = (\Delta_{WP} - U_{p,NH_4} - U_{p,NO_3} \frac{U_{a,pot,NH_4}} {U_{a,pot,NH_4} + U_{a,pot,NO_3}}),\f$
+  !! \f$ U_{a,actual,NO_3} = (\Delta_{WP} - U_{p,NH_4} - U_{p,NO_3} \frac{U_{a,pot,NO_3}} {U_{a,pot,NH_4} + U_{a,pot,NO_3}})\f$
+  !! if \f$ (\Delta_{WP} > U_{p,NH_4} + U_{p,NO_3}) \cap (\Delta_{WP} < U_{p,NH_4} + U_{p,NO_3} + U_{a,pot,NH_4} + U_{a,pot,NO_3}) \f$
+  !! \f$ U_{a,actual,NH_4} = \frac{U_{a,pot,NH_4}}, U_{a,actual,NO_3} = \frac{U_{a,pot,NO_3}} \f$ if \f$ (\Delta_{WP} \geq U_{p,NH_4} + U_{p,NO_3} + U_{a,pot,NH_4} + U_{a,pot,NO_3})\f$
   do j = 1,icc
      do i = il1,il2
 

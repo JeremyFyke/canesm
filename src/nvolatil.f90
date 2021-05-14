@@ -40,7 +40,9 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
 
   !> **A.** Calculate K_H, K_NH4 and the denominator 1+ K_H + [H^+]*(K_H/K_NH4)
   !! (see equation 29, 30 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-
+  !! \f$ \chi = 0.26 \frac{N_{NH_4}}{1+K_H+K_H[H^+] / K_{NH_4}} \f$
+  !! \f$ K_H = 4.59 T_{0.1} exp(4092 (\frac{1}{T_{0.1}} - \frac{1}{T_{ref,v}})) \f$
+  !! \f$ K_{NH_4} = 5.67 \times 10^{-10} exp(-6286(\frac{1}{T_{0.1}} - \frac{1}{T_{ref,v}})) \f$
   do i = il1,il2
      KH(i) = 4.59 * tbar(i,1)*exp(4092.* ( (1./tbar(i,1)) - (1./298.15) ) )
      KNH4(i) = 5.67*1.E-10*exp(-6286.*((1. / tbar(i,1)) - (1. / 298.15)))
@@ -56,15 +58,18 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
 
       !> **B.** Calculate r_b and r_a  
       !! (see equation 28 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+      !! \f$ r_b = 6.2u_*^{-0.67}\f$
       rb(i) = 6.2 * USTARBS_GA(i)**(-0.67)
       ra(i) = CFLUX_GA(i)**(-1.)
 
       !> **C.** Calculate chi
       !! (see equation 29 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+      !! \f$ \chi = 0.26 \frac{N_{NH_4}}{1+K_H+K_H[H^+] / K_{NH_4}} \f$
       nh3g(i,j) = 0.259*nh4_mass(i,j)/D(i)
 
       !> **D.** Calculate NH3 volatilization
       !! (see equation 27 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+      !! \f$ V_{NH_4} = \vartheta 86400 \frac{1}{r_a + r_b}(\chi - [NH_{3,a}]) \f$
       if (ra(i) + rb(i) > 0.0) then
         nvolveg(i,j) = (nh3g(i,j) - nh3atm) * (1. / (ra(i) + rb(i))) * 86400.
         nvolveg(i,j) = nvol_coeff * (1.0 - 0.7) * nvolveg(i,j) !fcapture=0.7 following Table A1 of Riddick et al. (2016)

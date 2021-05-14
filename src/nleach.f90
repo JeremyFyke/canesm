@@ -37,6 +37,7 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
 
         !! Calculate NO3- leaching
         !! (see equation 26 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+        !! \f$ L_{NO_3} = 86400 \varphi b_t N_{NO_3} \f$
         nleachveg(i,j) = nleach_coeff * ROFB(i) * 86400. * no3_mass(i,j)
 
         if (nleachveg(i,j) .lt. 0.0) then

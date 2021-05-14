@@ -995,6 +995,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   !> **R.** Calculate reduction coefficient of V_c,max
   !! (see equations 31-33 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
+  !! \f$ V_{cmax} = \Lambda(\frac{\Gamma_1N_L}{3} + \Gamma_2) \f$
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
