@@ -79,8 +79,15 @@ def delete_ensembles():
         ens = ensemble.ensemble
         for job in ens.jobs:
 
-            # delete files from ppp
-            runpath = job.runpath.replace('work', 'sitestore')
+            # first, try to delete files from ppp
+            try: 
+                runpath = job.runpath.replace('work', 'sitestore')
+            except RemoteError as exc:
+                # if job.runpath isn't populated, the ensemble tool tries to get it by 
+                # sourcing the env_setup_file. This will trigger a remote error if the file does
+                # not exist, which (likely) means that the ensemble has already been cleaned/wasn't setup yet
+                raise FileNotFoundError
+                
             datapath = os.path.dirname(runpath)  # drop the /data folder
             job.run_command(f'chmod -R u+w {datapath}', setup_env=False)
             job.run_command(f'rm -rf {datapath}', setup_env=False)
