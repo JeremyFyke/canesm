@@ -13,24 +13,12 @@ with the following exceptions:
 The source code is now required to use the free-form
 format introduced in `Fortran 90 <https://en.wikipedia.org/wiki/Fortran#Fortran_90>`_;
 fixed form (Fortran Fortran 77 and earlier) code will not be accepted.
-
-Style Enforcement
-^^^^^^^^^^^^^^^^^
-As of the release of ``5.1rc1``, all code within ``CanAM`` was updated to free-format
-Fortran and checked for compliance with the ``CLASSIC`` style guidelines with the 
-two exceptions noted above. All new code contribution are examined
-
-- automatically by a code analysis tool (referred to as a linter) that checks for most
-  style violations
-- manually during merge request review
-
-.. note::
-   Contributions with style violations will **not** be accepted into the main branch
+See `Style Enforcement`_ for info on how the standard is enforced.
 
 Notable differences
 ^^^^^^^^^^^^^^^^^^^
 
-For most CanAM developers, the following is a brief (not exhaustive) guide to the more
+For most ``CanAM`` developers, the following is a brief (not exhaustive) guide to the more
 pervasive style changes:
 
 #. Use free-format Fortran and not fixed form.
@@ -118,7 +106,12 @@ pervasive style changes:
        integer foo    ! WRONG
        integer :: foo ! Correct
 
-#. No new Holleriths can be introduced.
+#. No new Holleriths can be introduced - developers should use ``character`` arrays to store strings instead, e.g.
+
+   .. code-block:: fortran
+
+       integer :: string_var = 3HPSL            ! WRONG
+       character(len=3) :: string_var = 'PSL'   ! Correct
 
 #. No new ``go to`` statements can be added.
 
@@ -131,6 +124,49 @@ pervasive style changes:
      should be used to avoid the need for these statements. For additional guidance on these structures
      see ``Fortran - Loops`` and ``Fortran - Decisions`` 
      `here <https://www.tutorialspoint.com/fortran/index.htm>`_
+
+Style Enforcement
+^^^^^^^^^^^^^^^^^
+During the initial syntax upgrade, all code within ``CanAM`` was updated to free-format
+Fortran and checked for compliance with the ``CLASSIC`` style guidelines with the 
+two exceptions noted above. Going forward, all new code will be assessed to confirm that 
+it meets the standards laid out above.
+
+.. note::
+   Contributions with style violations will **not** be accepted into the main branch
+
+To make sure the code meets the required standards, it will be checked both
+
+- *automatically* by a code analysis tool (referred to as a linter) that checks for obvious
+  style violations, and
+- *manually* during merge request review
+
+Linter Checks
+"""""""""""""
+A large portion of the style requirements will need to be enforced through the code review process,
+but during the automatic checking, the linter breaks things into "Warnings" and "Errors", where the 
+errors cause the checks to "Fail", and the warnings do not, but the code reviewers may still 
+ask the developer to fix the code to avoid the warnings.
+
+**Errors**:
+
+* implicit variables - i.e. the code does not use ``implicit none``
+* ``intent`` missing from required variables
+* variables defined without the ``::`` separator
+* fixed form specific syntax is used - i.e. using ``C`` or ``c`` for comment lines
+* new arithmetic ``if`` statements added
+* new hollerith variables added
+* new ``go to`` statements added
+
+   * note that ``go to`` statements that were not able to be trivially removed were left and will be
+     kept until work is done to remove them. **New go to statements are not accepted.**
+
+**Warnings**:
+
+* multiple variables defined on one line
+
+   * this is acceptable for local variables, such as index vars like ``i``, ``j``, ``k``,
+     which is why it is just a warning.
 
 Notes on Newer Fortran Standards
 --------------------------------
