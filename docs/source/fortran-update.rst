@@ -189,6 +189,32 @@ ask the developer to fix the code to avoid the warnings.
    * this is acceptable for local variables, such as index vars like ``i``, ``j``, ``k``,
      which is why it is just a warning.
 
+
+**Using the linter manually**
+
+For developers who would like to check their code manually, the linter can also be invoked interactively, and 
+`documentation <https://gitlab.com/cccma/cccma_tools/-/tree/develop_canesm/linter>`_ has been provided in 
+to help in this process. As an example, to check the code within ``CanAM``, provided the developer is working
+within a suitable ``python`` environment, all that needs to be done is:
+
+.. code-block:: bash
+    
+    cd path/to/CanAM
+    python ../CCCma_tools/linter/fast.py    # or python3, depending on your environment
+
+.. note::
+   If working on the Science Network machines, developers can get a suitable ``python`` environment by
+   using the CCCma wide ``conda``, as laid out 
+   `here <https://gitlab.science.gc.ca/CanESM/Python_Envs/blob/master/README.md>`_, and using the
+   ``py3_canesm-inf_v1`` environment - i.e.
+
+   .. code-block:: 
+
+       source activate py3_canesm-inf_v1 # assumes you have access to cccma conda
+
+   If on another system, the developer will need to make sure their environment contains the necessary ``python``
+   version and packages laid out `here <https://gitlab.com/cccma/cccma_tools/-/tree/develop_canesm/linter>`_
+
 Notes on Newer Fortran Standards
 --------------------------------
 It should be noted that while Fortran 90 represents a major revision to Fortran
