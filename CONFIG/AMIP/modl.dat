@@ -30,9 +30,9 @@
   moistc="QHYB",
   iyear=1850,
 /
- 
+
 ! Variables related to hybrid transfer for moisture
-&INGEN 
+&INGEN
   SREF=   7.18E-3,
   SPOW=        1.,
   ILAUN=0,
@@ -47,12 +47,12 @@
   nlat=64,              ! number of gaussian latitudes on the physics grid
   lonsl=128,            ! number of longitudes on the physics grid
   lon=128,              ! number of grid points per slice for physics
-  lay=2,                 
+  lay=2,
   ilev=49,              ! number of vertical model levels
   levs=49,              ! number of vertical moisture levels
   ntrac=16,             ! total number of tracers in the AGCM
   ntraca=12,            ! number of advected tracers in the AGCM
-  coord=ET15,           
+  coord=ET15,
   plid=50.0,
   ntld=1,               ! number of land tiles in CLASS
   ntlk=3,               ! number of lake tiles in CLASS
@@ -70,56 +70,55 @@
   lndcvrmod="12345",    ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
   lndcvr_offset="00000",! offset between model year and calendar year
 /
-  
-    
-! Used to pass information from the submission job into the model related to 
+
+! Used to pass information from the submission job into the model related to
 ! the physical parameterizations that employ the tracer logic.
- 
-&NLINFOLIST 
+
+&NLINFOLIST
 /
-  
+
 ! The following namelists are related to tiling
 
 ! Tile indices (for land?)
-&ILTLIST 
+&ILTLIST
   ILTGEN=1,
 /
-  
+
 ! Names for land(?) tiles?
-&NAMLTILIST 
+&NAMLTILIST
   LTILNAM(1)=" GEN",
 /
-  
+
 ! Tile indices (for land water bodies?)
-&IKTLIST 
+&IKTLIST
   IKTULK=1,
   IKTRWT=2,
   IKTRIC=3,
 /
 
 ! Names for land water bodies? tiles?
-&NAMKTILIST 
+&NAMKTILIST
   KTILNAM(1)=" ULK",
   KTILNAM(2)=" RWT",
   KTILNAM(3)=" RIC",
 /
-  
-! Tile indices for ocean(?) 
-&IWTLIST 
+
+! Tile indices for ocean(?)
+&IWTLIST
   IWTWAT=1,
   IWTSIC=2,
 /
-  
+
 ! Names for ocean? tiles?
-&NAMWTILIST 
+&NAMWTILIST
   WTILNAM(1)=" WAT",
   WTILNAM(2)=" SIC",
-/ 
-  
+/
+
 ! The following namelists are related to tracers in CanAM
- 
+
 ! Relationship between index number and tracer
-&INDLIST 
+&INDLIST
   ITLWC=1,
   ITIWC=2,
   ITBCO=3,
@@ -137,9 +136,9 @@
   ITH2O=15,
   ITCO2=16,
 /
-  
+
 ! Name for the tracer
-&NAMLIST 
+&NAMLIST
   CHMNAM(1)=" LWC",
   CHMNAM(2)=" IWC",
   CHMNAM(3)=" BCO",
@@ -159,7 +158,7 @@
 /
 
 ! Determine if the tracer is advected (1) or not (0)
-&ADVLIST 
+&ADVLIST
   ITRADV(1)=0,
   ITRADV(2)=0,
   ITRADV(3)=1,
@@ -176,12 +175,12 @@
   ITRADV(14)=0,
   ITRADV(15)=0,
   ITRADV(16)=1,
-/ 
- 
+/
+
 ! Are physics applied to tracer (1) or not (0)
-&PHSLIST 
+&PHSLIST
   ITRPHS(1)=0,
-  ITRPHS(2)=0, 
+  ITRPHS(2)=0,
   ITRPHS(3)=1,
   ITRPHS(4)=1,
   ITRPHS(5)=1,
@@ -199,7 +198,7 @@
 /
 
 ! Surface fluxes for tracers (what do the numbers mean?)
-&SRFLIST 
+&SRFLIST
   ITRSRF(1)=0,
   ITRSRF(2)=0,
   ITRSRF(3)=0,
@@ -217,7 +216,7 @@
   ITRSRF(15)=0,
   ITRSRF(16)=2,
 /
-  
+
 ! Not sure what this is
 &CONLIST
   CONTRAC(1)=0,
@@ -237,9 +236,9 @@
   CONTRAC(15)=0,
   CONTRAC(16)=0,
 /
-  
+
 ! Reference values for tracer (default is 0.0)
-&REFLIST 
+&REFLIST
   XREF(1)=0.,
   XREF(2)=0.,
   XREF(3)=5.03e-10,
@@ -257,7 +256,7 @@
   XREF(15)=0.0,
   XREF(16)=0.0,
 /
-  
+
 ! Power value to use for the tracer (default=1.0)
 &POWLIST
   XPOW(1)=1.,
@@ -277,9 +276,9 @@
   XPOW(15)=1.,
   XPOW(16)=1.,
 /
-  
+
 ! Can the the tracer have wet deposition (what does the numbers mean?)
-&WETLIST 
+&WETLIST
   ITRWET(1)=0,
   ITRWET(2)=0,
   ITRWET(3)=-1,
@@ -297,9 +296,9 @@
   ITRWET(15)=0,
   ITRWET(16)=0,
 /
-  
+
 ! Can the the tracer have dry deposition (what does the numbers mean?)
-&DRYLIST 
+&DRYLIST
   ITRDRY(1)=0,
   ITRDRY(2)=0,
   ITRDRY(3)=1,
@@ -317,9 +316,9 @@
   ITRDRY(15)=0,
   ITRDRY(16)=0,
 /
- 
+
 ! Something about convective chemistry (default=0, what does the numbers mean?)
-&CCHLIST 
+&CCHLIST
   ITRCCH(1)=0,
   ITRCCH(2)=0,
   ITRCCH(3)=-1,
@@ -337,7 +336,7 @@
   ITRCCH(15)=0,
   ITRCCH(16)=0,
 /
-  
+
 ! No idea what this is
 &ICLIST
   ITRIC(1)=0,
@@ -357,9 +356,9 @@
   ITRIC(15)=0,
   ITRIC(16)=0,
 /
-  
+
 ! Molecular weights for the tracers in g/mole (-1 means no chemistry applied to tracer so not used)
-&MWLIST 
+&MWLIST
   MW(1)=18.015,
   MW(2)=18.015,
   MW(3)=-1.,
@@ -381,7 +380,7 @@
 ! Details about the vertical layer information (from the critical parameters)
 
 ! Momentum levels (note that some of the upper levels are encoded)
-! Empty values are present since the code is writen such that there 
+! Empty values are present since the code is writen such that there
 ! is current a maximum array size of 100 for the level information
 &CANAM_LEVEL_MOMENTUM
   g(1)=-0108,

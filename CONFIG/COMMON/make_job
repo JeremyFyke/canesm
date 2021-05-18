@@ -65,10 +65,10 @@ shopt -s extglob # turn on extended globbing needed for expressions below
 printf -v date1 "%04dm%02d" ${start_year##+(0)} ${start_month##+(0)}
 printf -v date2 "%04dm%02d" ${stop_year##+(0)} ${stop_month##+(0)}
 if [[ ${#start_list[@]} -gt 2 ]]; then
-  [ -n "${start_list[2]}" ] && printf -v d1 "d%02d" ${start_list[2]##+(0)}} && date1+="$d1"
+  [ -n "${start_list[2]}" ] && printf -v d1 "d%02d" ${start_list[2]##+(0)} && date1+="$d1"
 fi
 if [[ ${#stop_list[@]} -gt 2 ]]; then
-  [ -n  "${stop_list[2]}" ] && printf -v d2 "d%02d" ${stop_list[2]##+(0)}}  && date2+="$d2"
+  [ -n  "${stop_list[2]}" ] && printf -v d2 "d%02d" ${stop_list[2]##+(0)}  && date2+="$d2"
 fi
 range="${date1}_${date2}"
 fout="${runid}_${range}_${TRUEHOST}_job"
