@@ -196,10 +196,62 @@ variables:
 		litrmsmoss:_FillValue = -999. ;
 		litrmsmoss:units = "kgC/m2" ;
 		litrmsmoss:long_name = "Moss litter mass" ;
-	double nmtest(lat, lon) ;
-		nmtest:_FillValue = -999. ;
-		nmtest:units = "-" ;
+	double nbleafmas(tile, icc, lat, lon) ;
+		nbleafmas:_FillValue = -999. ;
+		nbleafmas:units = "g N/m2" ;
+        nbleafmas:long_name = "Brown leaf nitrogen mass" ;
+	double ngleafmas(tile, icc, lat, lon) ;
+		ngleafmas:_FillValue = -999. ;
+		ngleafmas:units = "g N/m2" ;
+        ngleafmas:long_name = "Green leaf nitrogen mass" ;
+	double ngleafmas_ns(tile, icc, lat, lon) ;
+		ngleafmas_ns:_FillValue = -999. ;
+		ngleafmas_ns:units = "g N/m2" ;
+        ngleafmas_ns:long_name = "non-structural green leaf nitrogen mass" ;
+	double ngleafmas_s(tile, icc, lat, lon) ;
+		ngleafmas_s:_FillValue = -999. ;
+		ngleafmas_s:units = "g N/m2" ;
+        ngleafmas_s:long_name = "structural green leaf nitrogen mass" ;
+	float nh4_mass(tile, iccp2, lat, lon) ;
+		nh4_mass:_FillValue = -999.f ;
+		nh4_mass:units = "g N/m2" ;
+        nh4_mass:long_name = "Nitrogen Mass in Model Ammonium Pool" ;
+	double nlitrmass(tile, layer, iccp2, lat, lon) ;
+		nlitrmass:_FillValue = -999. ;
+		nlitrmass:units = "g N/m2" ;
+        nlitrmass:long_name = "Litter nitrogen mass per soil layer" ;
+	int nmtest(lat, lon) ;
+		nmtest:_FillValue = -999 ;
+        nmtest:units = "-" ;
 		nmtest:long_name = "Number of tiles in each grid cell" ;
+	float no3_mass(tile, iccp2, lat, lon) ;
+		no3_mass:_FillValue = -999.f ;
+		no3_mass:units = "g N/m2" ;
+        no3_mass:long_name = "Nitrogen Mass in Model Nitrate Pool" ;
+	double nrootmass(tile, icc, lat, lon) ;
+		nrootmass:_FillValue = -999. ;
+		nrootmass:units = "g N/m2" ;
+        nrootmass:long_name = "root nitrogen mass" ;
+	double nrootmass_ns(tile, icc, lat, lon) ;
+		nrootmass_ns:_FillValue = -999. ;
+		nrootmass_ns:units = "g N/m2" ;
+        nrootmass_ns:long_name = "non-structural root nitrogen mass" ;
+	double nrootmass_s(tile, icc, lat, lon) ;
+		nrootmass_s:_FillValue = -999. ;
+		nrootmass_s:units = "g N/m2" ;
+        nrootmass_s:long_name = "structural root nitrogen mass" ;
+	double nstemmass(tile, icc, lat, lon) ;
+		nstemmass:_FillValue = -999. ;
+		nstemmass:units = "g N/m2" ;
+        nstemmass:long_name = "stem nitrogen mass" ;
+	double nstemmass_ns(tile, icc, lat, lon) ;
+		nstemmass_ns:_FillValue = -999. ;
+		nstemmass_ns:units = "g N/m2" ;
+        nstemmass_ns:long_name = "non-structural stem nitrogen mass" ;
+	double nstemmass_s(tile, icc, lat, lon) ;
+		nstemmass_s:_FillValue = -999. ;
+		nstemmass_s:units = "g N/m2" ;
+        nstemmass_s:long_name = "structural stem nitrogen mass" ;
 	double pandays(tile, icc, lat, lon) ;
 		pandays:_FillValue = -999. ;
 		pandays:units = "-" ;
@@ -457,8 +509,79 @@ litrmass =
 // Moss litter mass
 litrmsmoss = 0.0 ;
 
+// Brown leaf nitrogen mass (icc)
+nbleafmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Green leaf nitrogen mass (icc)
+ngleafmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural green leaf nitrogen mass (icc)
+ngleafmas_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural green leaf nitrogen mass (icc)
+ngleafmas_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Nitrogen Mass in Model Ammonium Pool (iccp2)
+nh4_mass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Litter nitrogen mass per soil layer (layer, iccp2)
+nlitrmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
 // Number of tiles in each grid cell
 nmtest = 1.0 ;
+
+// Nitrogen Mass in Model Nitrate Pool (iccp2)
+no3_mass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// root nitrogen mass (icc)
+nrootmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural root nitrogen mass (icc)
+nrootmass_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural root nitrogen mass (icc)
+nrootmass_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// stem nitrogen mass (icc)
+nstemmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural stem nitrogen mass (icc)
+nstemmass_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural stem nitrogen mass (icc)
+nstemmass_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Days with +ve new photosynthesis, see Phenology (icc)
 pandays = 
