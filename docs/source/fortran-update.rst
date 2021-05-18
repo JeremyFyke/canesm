@@ -13,24 +13,12 @@ with the following exceptions:
 The source code is now required to use the free-form
 format introduced in `Fortran 90 <https://en.wikipedia.org/wiki/Fortran#Fortran_90>`_;
 fixed form (Fortran Fortran 77 and earlier) code will not be accepted.
-
-Style Enforcement
-^^^^^^^^^^^^^^^^^
-As of the release of ``5.1rc1``, all code within ``CanAM`` was updated to free-format
-Fortran and checked for compliance with the ``CLASSIC`` style guidelines with the 
-two exceptions noted above. All new code contribution are examined
-
-- automatically by a code analysis tool (referred to as a linter) that checks for most
-  style violations
-- manually during merge request review
-
-.. note::
-   Contributions with style violations will **not** be accepted into the main branch
+See `Style Enforcement`_ for info on how the standard is enforced.
 
 Notable differences
 ^^^^^^^^^^^^^^^^^^^
 
-For most CanAM developers, the following is a brief (not exhaustive) guide to the more
+For most ``CanAM`` developers, the following is a brief (not exhaustive) guide to the more
 pervasive style changes:
 
 #. Use free-format Fortran and not fixed form.
@@ -89,8 +77,9 @@ pervasive style changes:
    * Subroutines and functions outside of modules must have ``implicit none``
    * Custom implicit rules (e.g. ``implicit real, (a-b)`` are not allowed)
 
-#. Variables in a subroutine or function signature* must be declared on their own line
-   with explicit type, ``intent``, and documentation
+#. Variables in a subroutine or function signature must be declared on their own line
+   with explicit type, ``intent``, and documentation (where "signature" refers to 
+   variables/objects sent in through the ``subroutine``/``function`` call.)
 
    .. code-block:: fortran
 
@@ -102,7 +91,27 @@ pervasive style changes:
                                        !! at the midpoint of the cell.
        end subroutine mysub
 
-   * "*signature*" refers to the variables/objects sent in through the ``subroutine``/``function`` call
+   Developers unfamiliar with the ``intent`` keyword are encouraged to reference online resources for
+   detailed examples or explanations (i.e. see `here <https://software.intel.com/content/www/us/en/develop/documentation/fortran-compiler-oneapi-dev-guide-and-reference/top/language-reference/a-to-z-reference/h-to-i/intent.html>`_, `here <http://www.personal.psu.edu/jhm/f90/statements/intent.html>`_
+   or `here <https://pages.mtu.edu/~shene/COURSES/cs201/NOTES/chap07/intent.html>`_)
+   but in summary, ``intent`` is used to define the *intended* use of an argument within a ``function`` or ``subroutine``,
+   and helps the compiler pick up potential bugs. When defining the ``intent``, it can take the following three values - 
+   ``in``, ``out``, or ``inout``, where:
+
+      * ``intent(in)`` - the argument should *only* be used to pass information **into** the routine (i.e. the value should not be changed)
+      * ``intent(out)`` - the argument should *only* be used to pass information **out** of the routine (i.e. it is meant to **just** hold a result)
+      * ``intent(inout)``- the argument can be used to carry information **into and out** of the routine (i.e. sending a variable that is used in a calculation and then updated)
+
+   Additionally, it should be noted that:
+        
+      * while ``intent`` *helps* compilers pick up potential bugs, when routines don't have explicit ``interface`` blocks, or 
+        exist within a ``module``, they are unable to pick up ``intent`` violations in nested routine calls as they have 
+        no way of checking that the routine signatures match.
+
+      * when *not used*, the compilers *generally* assume that the variables should be *treated* as ``intent(inout)`` - but it
+        must be explicitly stated that they are **not exactly equivalent** (interested readers who wish to go down a 
+        technical rabbit hole can being 
+        `here <https://stackoverflow.com/questions/2880537/fortran-intentinout-versus-omitting-intent>`_) .
 
 #. Array variables should be declared using the ``dimension`` attribute
 
@@ -118,7 +127,12 @@ pervasive style changes:
        integer foo    ! WRONG
        integer :: foo ! Correct
 
-#. No new Holleriths can be introduced.
+#. No new Holleriths can be introduced - developers should use ``character`` arrays to store strings instead, e.g.
+
+   .. code-block:: fortran
+
+       integer :: string_var = 3HPSL            ! WRONG
+       character(len=3) :: string_var = 'PSL'   ! Correct
 
 #. No new ``go to`` statements can be added.
 
@@ -131,6 +145,49 @@ pervasive style changes:
      should be used to avoid the need for these statements. For additional guidance on these structures
      see ``Fortran - Loops`` and ``Fortran - Decisions`` 
      `here <https://www.tutorialspoint.com/fortran/index.htm>`_
+
+Style Enforcement
+^^^^^^^^^^^^^^^^^
+During the initial syntax upgrade, all code within ``CanAM`` was updated to free-format
+Fortran and checked for compliance with the ``CLASSIC`` style guidelines with the 
+two exceptions noted above. Going forward, all new code will be assessed to confirm that 
+it meets the standards laid out above.
+
+.. note::
+   Contributions with style violations will **not** be accepted into the main branch
+
+To make sure the code meets the required standards, it will be checked both
+
+- *automatically* by a code analysis tool (referred to as a linter) that checks for obvious
+  style violations, and
+- *manually* during merge request review
+
+Linter Checks
+"""""""""""""
+A large portion of the style requirements will need to be enforced through the code review process,
+but during the automatic checking, the linter breaks things into "Warnings" and "Errors", where the 
+errors cause the checks to "Fail", and the warnings do not, but the code reviewers may still 
+ask the developer to fix the code to avoid the warnings.
+
+**Errors**:
+
+* implicit variables - i.e. the code does not use ``implicit none``
+* ``intent`` missing from required variables
+* variables defined without the ``::`` separator
+* fixed form specific syntax is used - i.e. using ``C`` or ``c`` for comment lines
+* new arithmetic ``if`` statements added
+* new hollerith variables added
+* new ``go to`` statements added
+
+   * note that ``go to`` statements that were not able to be trivially removed were left and will be
+     kept until work is done to remove them. **New go to statements are not accepted.**
+
+**Warnings**:
+
+* multiple variables defined on one line
+
+   * this is acceptable for local variables, such as index vars like ``i``, ``j``, ``k``,
+     which is why it is just a warning.
 
 Notes on Newer Fortran Standards
 --------------------------------
