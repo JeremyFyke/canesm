@@ -11,6 +11,7 @@
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
       switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+      switch_gas_chem=.false.    ! logical flag to run with gas phase chemistry
 /      
 
 &adjustable_parm
