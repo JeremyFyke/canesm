@@ -16,7 +16,7 @@
             "none"
         ]
     },
-
+    
     "hist-noCFC-noO3":{
         "activity_id":[
             "CMIP",
@@ -35,6 +35,43 @@
         ]
     },
 
+    "hist-noaerosol":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"historical with aerosol emissions fixed to 1955 values",
+        "experiment_id": "hist-noaerosol",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+
+    "hist-noCO2":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"historical with CO2 emissions fixed to 1955 values",
+        "experiment_id": "hist-noCO2",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+
+    
     "hist-GHG-aer":{
         "activity_id":[
             "DAMIP"
