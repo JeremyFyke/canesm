@@ -7,7 +7,7 @@
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, & ! In
                        iday, radj, daylngth, lfstatus, THFC, THLW, fcancmx, & ! In
                        delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, leapnow, & ! In
-                       QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
+                       QFC, rootdpth, soilpH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
                        ntchrveg, gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, & ! In
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, nol2pfts, & ! In
@@ -80,7 +80,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   !! modified by land-use change, and competition between pfts.
   real,intent(in), dimension(ilg,ignd) :: THFC          !< input: field capacity soil moisture content
   real,intent(in), dimension(ilg,ignd) :: THLW          !< input: wilting point soil moisture content
-  real,intent(in), dimension(ilg) :: soilPH             !< soil PH
+  real,intent(in), dimension(ilg) :: soilpH             !< soil PH
   real,intent(in), dimension(ilg) :: nfertil            !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
   real,intent(in), dimension(ilg) :: ndeposit           !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
   real,intent(in), dimension(ilg) :: CFLUX_GA           !< aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
@@ -705,7 +705,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   !> **F.** Call the NH3 volatilization subroutine which calculates NH3 loss from the NH4+ (i.e. ammonium) pool
   call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
-                  soilPH, thliq, delzw, & ! In
+                  soilpH, thliq, delzw, & ! In
                   nh4_mass, & ! In/Out
                   nvolveg) ! Out
 

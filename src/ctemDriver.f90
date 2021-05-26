@@ -32,7 +32,7 @@ contains
                    PFTCompetition, dofire, lnduseon, inibioclim, & ! In
                    leapnow, useTracer, tracerCO2, & ! In
                    pfcancmx, nfcancmx, & ! In/Out
-                   Ncycle_on, CFLUX_GA, soilPH, & ! In
+                   Ncycle_on, CFLUX_GA, soilpH, & ! In
                    USTARBS_GA, nfertil, ndeposit, & !In
                    ROFB, QFC, co2conc, dayl, dayl_max, & ! In
                    stemmass, stemmass_ns, stemmass_s, & ! In/ Out
@@ -418,7 +418,7 @@ contains
 
     real, intent(in) :: nfertil(ilg)                !< N fertilizer \f$(g N m^{-2} cropland yr^{-1})\f$
     real, intent(in) :: ndeposit(ilg)               !< N deposition \f$(g N m^{-2} yr^{-1})\f$
-    real, intent(in) :: soilPH(ilg)                 !< Soil PH
+    real, intent(in) :: soilpH(ilg)                 !< Soil PH
     real, intent(inout) :: nh4_mass(ilg,iccp1)      !< ammonium mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: no3_mass(ilg,iccp1)      !< nitrate mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: ngleafmas(ilg,icc)       !< green leaf nitrogen mass for individual PFTs (\f$g N/m^2\f$)
@@ -1107,7 +1107,7 @@ contains
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
                         isand, iday, radj, daylngth, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
-                        CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilPH, nfertil, &
+                        CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilpH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &
                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, &
                         stemmass_ns, stemmass_s, rootmass, rootmass_ns, &

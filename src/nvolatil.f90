@@ -3,7 +3,7 @@
 !> @author A. Asaadi
 
 subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
-                      soilPH, thliq, delzw, & ! In
+                      soilpH, thliq, delzw, & ! In
                       nh4_mass, & ! In/Out
                       nvolveg) ! Out
 
@@ -16,7 +16,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   integer,intent(in) :: il2       !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   real,dimension(ilg,ignd),intent(in) :: tbar          !< soil temperature, k
-  real,dimension(ilg),intent(in) :: soilPH             !< soil PH at its first 4.5 cm layer, should be multiplied by 0.1
+  real,dimension(ilg),intent(in) :: soilpH             !< soil PH at its first 4.5 cm layer, should be multiplied by 0.1
   real,dimension(ilg),intent(in) :: CFLUX_GA           !< aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
   real,dimension(ilg),intent(in) :: USTARBS_GA         !< friction velocity \f$[m s^{-1} ]\f$
   real,dimension(ilg,ignd),intent(in) :: thliq         !< liquid moisture content of soil layers \f$[m^3 m^{-3} ]\f$
@@ -50,7 +50,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
      soilw(i) = thliq(i,1) * delzw(i,1) !water in the 1st soil layer (m)
      KH(i) = 4.59 * tbar(i,1)*exp(4092.* ( (1./tbar(i,1)) - (1./298.15) ) ) !dimensionless
      KNH4(i) = 5.67*1.E-10*exp(-6286.*((1. / tbar(i,1)) - (1. / 298.15)))   !(mol/litre)
-     D(i) = 1.0 + KH(i) + 10.**(- soilPH(i)) * (KH(i) / KNH4(i)) !dimensionless denominator
+     D(i) = 1.0 + KH(i) + 10.**(- soilpH(i)) * (KH(i) / KNH4(i)) !dimensionless denominator
      do j = 1,iccp1
         nvolveg(i,j) = 0.0
         nh4_mass_in(i,j) = 0.0

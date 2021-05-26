@@ -592,7 +592,7 @@ contains
     nrootmassrow      => vrot%nrootmass,                & !< real, dimension(:,:,:) :root nitrogen mass (\f$g N/m^2\f$) 
     nrootmass_NSrow    => vrot%nrootmass_ns,            & !< real, dimension(:,:,:) :non-structural root nitrogen mass (\f$g N/m^2\f$) 
     nrootmasssrow     => vrot%nrootmass_s,              & !< real, dimension(:,:,:) :structural root nitrogen mass (\f$g N/m^2\f$) 
-    soilPHrow         => vrot%soilPH,                   & !< real, dimension(:,:)   : 
+    soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
 
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
     tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
@@ -908,7 +908,7 @@ contains
           no3_massrow    = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
           nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp1, nmos], format = [nlat, nmos, iccp1])
           soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-          soilPHrow      = ncGet2DVar(initid, 'soilPH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+          soilpHrow      = ncGet2DVar(initid, 'soilpH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
       end if
 
       if (PFTCompetition .and. inibioclim) then  ! read in the bioclimatic parameters
