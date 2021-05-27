@@ -173,7 +173,8 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
 
          bnfveg(i,j) = alpha_a * fbnf_t(i,j) * fbnf_swavg(i)
 
-      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ','bare    ')
+      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+            'GrassC3 ','GrassC4 ','bare    ','Sedge   ','BdlEvgSh','BdlDCoSh')
 
          bnfveg(i,j) = alpha_n * fbnf_t(i,j) * fbnf_swavg(i)
 
@@ -196,7 +197,8 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
 
          bnf_anthrop(i) = bnf_anthrop(i) + fcancmx(i,j) * bnfveg(i,j)
 
-      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
+      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+            'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')
 
          bnf_natural(i) = bnf_natural(i) + fcancmx(i,j) * bnfveg(i,j)
 

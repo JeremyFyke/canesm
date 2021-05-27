@@ -145,10 +145,11 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
            if (ntchsveg(i,j) > 0.0) then
               select case (pftkind)
-              case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+              case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr',&
+                    'BdlDDrTr','CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
                  ndemandveg_s_npp(i,j) = ntchsveg(i,j) * (deltat / 963.62) * 1000. &
                                        / c2n_smin(sort(j)) ! in (g N/m^2 day)
-              case ('GrassC3 ','GrassC4 ')
+              case ('GrassC3 ','GrassC4 ','Sedge   ')
                  ! do nothing
               case default
                  print * ,'Unknown CTEM PFT in nuptake ',pftkind
@@ -262,7 +263,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
         do i = il1,il2
            select case (classpfts(j))
 
-           case ('NdlTr','BdlTr','Crops')
+           case ('NdlTr','BdlTr','Crops','BdlSh')
                finerootfr(i,m) = 1.0 - rootmass(i,m) / (0.6 + rootmass(i,m))
            case ('Grass')  ! grasses
                finerootfr(i,m) = 1.0

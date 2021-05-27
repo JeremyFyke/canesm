@@ -467,12 +467,13 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           !! C:N for stem mass
           select case (pftkind)
 
-          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ') !non-grass
+          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh') !non-grass
 
             if (nstemmass(i,j) > 1.E-3 .and. 1000. * stemmass(i,j) > 1.E-3) &
                 c2nveg_s(i,j) = stemmass(i,j) * 1000. / nstemmass(i,j)
 
-          case ('GrassC3 ','GrassC4 ')
+          case ('GrassC3 ','GrassC4 ','Sedge   ')
             ! do nothing
           case default
             print * ,'Unknown CTEM PFT in n_processes ',pftkind
@@ -613,7 +614,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
               end if
            end if
 
-         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
+         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')
            ! other pfts and bareground, do nothing.
 
          case default
@@ -920,11 +922,12 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
       !! stem C:N ratio
       select case (pftkind)
-      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr',&
+            'BdlDDrTr','CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
          if (nstemmass(i,j) > 1.E-3 .and. 1000.*stemmass(i,j) > 1.E-3) then
             c2nveg_s(i,j) = stemmass(i,j) * 1000. / nstemmass(i,j)
          end if
-      case ('GrassC3 ','GrassC4 ')
+      case ('GrassC3 ','GrassC4 ','Sedge   ')
            ! do nothing
       case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
@@ -987,9 +990,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      if ((ngleafmas_g(i) + nbleafmas_g(i)) /= 0.0) c2n_l(i) = (gleafmas_g(i) + bleafmas_g(i))* 1000. &
                                                             / (ngleafmas_g(i) + nbleafmas_g(i))
      select case (pftkind)
-     case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+     case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+           'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
        if (nstemmass_g(i) /= 0.0) c2n_s(i) = stemmass_g(i) * 1000. / nstemmass_g(i)
-     case ('GrassC3 ','GrassC4 ')
+     case ('GrassC3 ','GrassC4 ','Sedge   ')
           ! do nothing
      case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
@@ -1015,11 +1019,15 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
         select case (pftkind)
 
-        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
            !! Excesses above maximum C:N ratios
-           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
-      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j))) exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
-           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
+           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j)))&
+                            exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
+      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j)))&
+                            exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
+           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j)))&
+                            exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 
            temp3 = (1. / c2n_lmax(sort(j))) + (1. / c2n_smax(sort(j))) + (1. / c2n_rmax(sort(j)))
            if (temp3 /= 0.0) then
@@ -1029,13 +1037,16 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
            end if
 
            !! Whole plant's weighted excess-above max C:N
-           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_s(i,j) * nallocf_maxc2n_s(i,j)) &
+           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) &
+                             + (exsc2n_s(i,j) * nallocf_maxc2n_s(i,j)) &
                              + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
 
-        case ('GrassC3 ','GrassC4 ')
+        case ('GrassC3 ','GrassC4 ','Sedge   ')
            !! Excesses above maximum C:N ratios
-           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
-           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
+           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j)))&
+                            exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
+           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j)))&
+                            exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 
            temp3= (1. / c2n_lmax(sort(j))) + (1. / c2n_rmax(sort(j)))
            if (temp3 /= 0.0) then
@@ -1044,7 +1055,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
            end if
 
            !! Whole plant's weighted excess-above max C:N
-           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
+           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j))&
+                            + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
 
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -1059,8 +1071,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
 
 
-  !> **S.** Check if all N pools and fluxes are in balance and we are conserving N to within some specified tolerance
-  !> The pools are, of course - leaves, stem, root, litter, soil organic matter, ammonium, and nitrate pools 
+  !> **S.** Check if all N pools and fluxes are in balance and we are 
+  !! conserving N to within some specified tolerance
+  !> The pools are, of course - leaves, stem, root, litter, 
+  !! soil organic matter, ammonium, and nitrate pools 
 
   if (spinfast == 1) then
      call balnit(il1, il2, iday, leapnow, radj, nfertil, appl_fert, appl_fert_g, ndeposit, bnfveg, bnf,   &

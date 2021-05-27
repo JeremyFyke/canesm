@@ -113,7 +113,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
           !! Leaf N mass falling as litter    
           select case (pftkind)
-          case ('GrassC3 ','GrassC4 ')
+          case ('GrassC3 ','GrassC4 ','Sedge   ')
 
              if (ngleafmas(i,j) > 0.0 .and. gleafmas(i,j) /= 0.0) gl2bl_grass_nflux(i,j) = &
                        (gl2bl_grass_cflux(i,j) / (gl2bl_grass_cflux(i,j) + gleafmas(i,j))) &
@@ -121,7 +121,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
              if (bleafmas(i,j) /= 0.0)  nlitrveg_l(i,j) = &
                                   (bl2ltr_grass_cflux(i,j) / bleafmas(i,j)) * nbleafmas(i,j)           
 
-          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ') ! trees and crops   
+          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh') ! trees and crops   
    
              if (gleafmas(i,j) /= 0.0) then
                 temp1 = (deltat/963.62) * tltrleaf(i,j) ! tltrleaf converted to (kg C/m^2 .day)
@@ -134,7 +135,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
              !! resorption of N for BdlDCoTr, BdlDDrTr, NdlDcTr PFTs during leaf fall
              if (lfstatus(i,j) == 3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
-                                                             .or. pftkind == 'NdlDcTr ')) then
+                                          .or. pftkind == 'NdlDcTr ' .or. pftkind == 'BdlDCoSh')) then
                 nlitrveg_l(i,j) = (1.0 - nresorp_coeff(sort(j))) * gleafltr_fr &
                                   * ngleafmas(i,j) ! in (g N/m^2 day)
 
@@ -193,13 +194,14 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
            select case (pftkind)
 
-           case ('GrassC3 ','GrassC4 ')
+           case ('GrassC3 ','GrassC4 ','Sedge   ')
               ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux(i,j) &
                                   * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux(i,j) &
                                  * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
 
-           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                 'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
               ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - nlitrveg_l(i,j) &
                                   * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - nlitrveg_l(i,j) &
@@ -224,14 +226,15 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
            select case (pftkind)
 
-           case ('GrassC3 ','GrassC4 ')
+           case ('GrassC3 ','GrassC4 ','Sedge   ')
               temp = gl2bl_grass_nflux(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               gl2bl_grass_nflux(i,j) = gl2bl_grass_nflux(i,j) - gl2bl_grass_nflux(i,j) &
                                        * abs(ngleafmas_ns(i,j) / temp)
               ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux(i,j) &
                                  * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
             
-           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                 'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
               temp = nlitrveg_l(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
                                 * abs(ngleafmas_ns(i,j) / temp)
@@ -259,14 +262,15 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
          
            select case (pftkind)
 
-           case ('GrassC3 ','GrassC4 ')
+           case ('GrassC3 ','GrassC4 ','Sedge   ')
               temp = gl2bl_grass_nflux(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
               gl2bl_grass_nflux(i,j) = gl2bl_grass_nflux(i,j) - gl2bl_grass_nflux(i,j) &
                                        * abs(ngleafmas_s(i,j) / temp)
               ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux(i,j) &
                                   *(ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
             
-           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                 'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
               temp = nlitrveg_l(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
                                 * abs(ngleafmas_s(i,j) / temp)
@@ -287,14 +291,15 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
         select case (pftkind)
 
-        case ('GrassC3 ','GrassC4 ')
+        case ('GrassC3 ','GrassC4 ','Sedge   ')
            if ((ngleafmas_in(i,j) - ngleafmas(i,j) - gl2bl_grass_nflux(i,j)) > &
                ntolerance .and. spinfast == 1) then
                write(*,*)'imbalance in ngleafmas at (i)=',i,'pft=',j
                call errorHandler('nlitter', - 5)
            end if
          
-        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
            if ((ngleafmas_in(i,j) - ngleafmas(i,j) - nlitrveg_l(i,j)) > ntolerance &
                                                           .and. spinfast == 1) then
               write(*,*)'imbalance in ngleafmas at (i)=',i,'pft=',j
@@ -310,10 +315,11 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
         select case (pftkind)
 
-        case ('GrassC3 ','GrassC4 ')
+        case ('GrassC3 ','GrassC4 ','Sedge   ')
            nbleafmas(i,j) = nbleafmas(i,j) + gl2bl_grass_nflux(i,j) - nlitrveg_l(i,j)
          
-        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
            nbleafmas(i,j) = 0.0
          
         case default
@@ -331,12 +337,13 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
            select case (pftkind)
 
-           case ('GrassC3 ','GrassC4 ')
+           case ('GrassC3 ','GrassC4 ','Sedge   ')
               temp = nlitrveg_l(i,j)
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
                                 * abs(nbleafmas(i,j) / temp)
             
-           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                 'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
               ! tress and crops, do nothing.
             

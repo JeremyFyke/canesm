@@ -177,10 +177,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                                 * (ndemandveg_l_npp(i,j) / ndemandveg_wp_npp(i,j))
 
              select case (pftkind)
-             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                   'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
                 nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                    * (ndemandveg_s_npp(i,j) / ndemandveg_wp_npp(i,j))
-             case ('GrassC3 ','GrassC4 ')
+             case ('GrassC3 ','GrassC4 ','Sedge   ')
                 ! do nothing
              case default
                 print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -195,7 +196,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
              select case (pftkind)
 
-             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                   'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
                  temp = (1. / c2n_lmin(sort(j))) + (1. / c2n_smin(sort(j))) &
                         + (1. / c2n_rmin(sort(j)))
@@ -222,7 +224,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
                  end if
 
-             case ('GrassC3 ','GrassC4 ')
+             case ('GrassC3 ','GrassC4 ','Sedge   ')
 
                  temp = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
                  if (temp /= 0.0) then
@@ -254,7 +256,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         select case (pftkind)
 
-        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
            nallocveg_l(i,j) = 0.0 ! no allocation to leaves during fall season
 
@@ -278,7 +280,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
               temp = 0.0
            end if
 
-        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
            ! do nothing
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -298,7 +301,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         select case (pftkind)
 
-        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
           !! Fraction of gleafmas C falling as litter
           if (gleafmas(i,j) /= 0.0) then
@@ -330,7 +333,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              end if
           end if
 
-        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
            ! do nothing
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -363,7 +367,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr') ! for dcd trees
+            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh') ! for dcd trees
 
               if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
                   nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
@@ -412,7 +416,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                   end if ! for {nstemns2t < 1.0 ...}
               end if ! for {nstemmass(i,j) > 0.0 ...}
 
-            case ('GrassC3 ','GrassC4 ') ! for grasses
+            case ('GrassC3 ','GrassC4 ','Sedge   ') ! for grasses
 
               if (nrootmass(i,j) > 0.0) then
                   nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
@@ -433,7 +437,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
               end if ! for {nrootmass(i,j) > 0.0 ...}
 
-            case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ')
+            case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','BdlEvgSh')
               ! do nothing
 
             case default
@@ -465,12 +469,13 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('GrassC3 ','GrassC4 ') ! for grasses
+            case ('GrassC3 ','GrassC4 ','Sedge   ') ! for grasses
 
                ncrespveg_s(i,j) = 0.0
                ncrespveg_r(i,j) = ncrespveg_l(i,j)
 
-            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
                if (c2nveg_s(i,j) /= 0.0 .and. c2nveg_r(i,j) /= 0.0) then
                   temp = (1. / c2nveg_s(i,j)) + (1. / c2nveg_r(i,j))
@@ -511,7 +516,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      do i = il1,il2
        select case (pftkind)
        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
-              'CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+              'CropC3  ','CropC4  ','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')
          ngleafmas_in(i,j) = ngleafmas(i,j) !to check the balance
 
          if (ngleafmas(i,j) /= 0.0)  ns2t_nleaf_ratio = ngleafmas_ns(i,j) / ngleafmas(i,j)
@@ -523,7 +528,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
          !! A) preventing negative ngleafmas_ns(i,j) resulting from negative
          !! nntchveg_l(i,j) during fall season for dcd trees
          if (lfstatus(i,j) == 3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
-             .or. pftkind == 'NdlDcdTr ') .and. ngleafmas(i,j) > 0.0) then
+             .or. pftkind == 'NdlDcdTr ' .or. pftkind == 'BdlDCoSh') .and. ngleafmas(i,j) > 0.0) then
 
             ! If it is fall for dcd species, L netchange (i.e., nntchveg_l) represents
             ! resorption and we cannot take it out of NS pool alone. It needs to come
