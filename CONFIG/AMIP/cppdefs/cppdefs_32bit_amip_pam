@@ -53,7 +53,7 @@
 !   ---- Set the saving of results for extra PLA output.
 #undef xtraplafrc
 #define xtrapla1
-#undef xtrapla2
+#define xtrapla2
 #endif
 
 #undef rcm
