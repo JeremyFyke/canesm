@@ -19,6 +19,7 @@ after_script:
 build:
   stage: build
   script:
+    - python -m tests.cleanup
     - python -m pytest tests/test_build.py -s
   only:
     - develop_canesm

@@ -12,11 +12,11 @@ canesm_cfg_file=canesm.cfg	# config file
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 
-runid_in_a=${parent_runid}	# Parent runid to be used as AGCM restart
-date_in_a=${parent_branch_time}	# Restart date in the parent run for AGCM
+runid_in_a=${override_restart_runid:-$parent_runid}     # Parent runid to be used as AGCM restart
+date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for AGCM
 
-runid_in_c=${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
-date_in_c=${parent_branch_time}	# Restart date in the parent run for Coupler/NEMO
+runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler/NEMO restart
+date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler/NEMO
 
 # optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
