@@ -9,7 +9,7 @@ The new docker container for canesm (note alpha, not functional) can be used to 
 - Under Google Cloud Console go to [Google Compute Engine](https://console.cloud.google.com/compute/)
 - I create a compute engine instance (region us-west1), with 16 cores and 60GB of memory. 
 - Select "Deploy a container image to this VM instance."
-- Specify the container image as `swartn/canesm-docker:latest`
+- Specify the container image as `cccma/canesm-docker:latest`
 - Expand "Advanced container options"
 - Select "Allocate a buffer for STDIN" AND "Allocate a pseudo-TTY" (needed for interactive access).
 - Under "Volume mounts" select "Add volume", then specify *Volume type* as disk, *Mount path* as `/home/canesm/data`, *Host path* as `/home/canesm/data`, and *Mode* as `Read/Write`.
@@ -41,6 +41,6 @@ The new docker container for canesm (note alpha, not functional) can be used to 
 
    ```mpirun -n 1 AGCM : -n 1 CPL : -n 1 nemo.exe```
 
-- At `canesm/CCCma_tools/tools/container_tools/` you will find `compile` and `run` commands which give examples of how to compile and run the model in the container.
+- At `canesm/CCCma_tools/container/tools/` you will find `compile` and `run` commands which give examples of how to compile and run the model in the container.
 
 
