@@ -17,7 +17,7 @@
   icsw=4,
   iclw=4,
   isbeg=96,
-  jlatpR=0,
+  jlatpr=0,
   istr=24,
   ishf=4,
   isst=2,
