@@ -95,20 +95,20 @@ pushd $make_job_temp_dir
 #-- AGCM namelist
 if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     # determine which namelist we are using and copy into temp directory
-    agcm_nl_basename="modl.dat"
-    if [[ -f "${WRK_DIR}/${agcm_nl_basename}_${runid}" ]]; then
+    agcm_namelist_basename="modl.dat"
+    if [[ -f "${WRK_DIR}/${agcm_namelist_basename}_${runid}" ]]; then
         # there is an existing namelist in the run directory - use that
-        agcm_nl=${WRK_DIR}/${agcm_nl_basename}_${runid} 
+        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid} 
     else
         # we need to extract 'modl.dat' from repo
-        agcm_nl_strg_location=${CCRNSRC}/CanESM/CONFIG/${config}
+        agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
         if [[ "$runmode" == *"MAM"* ]]; then
-            agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename}_MAM
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
         else 
-            agcm_nl=${agcm_nl_strg_location}/${agcm_nl_basename} 
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename} 
         fi
     fi
-    cp $agcm_nl $agcm_nl_basename
+    cp $agcm_namelist $agcm_namelist_basename
 
     # determine the number of radiative forcing calls
     # 	Note: this is currently duplicated in the basefile
@@ -124,7 +124,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     esac
 
     # make the modifications
-    mod_nl ${agcm_nl_basename}  ntld            \
+    mod_nl ${agcm_namelist_basename}  ntld            \
                                 ntlk            \
                                 ntwt            \
                                 initpool        \
@@ -159,8 +159,8 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                 isst        
 
     # save modified namelist and store copy in working directory
-    cp ${agcm_nl_basename} ${WRK_DIR}/${agcm_nl_basename}_${runid}
-    save ${agcm_nl_basename} ${agcm_nl_basename}_${runid}
+    cp ${agcm_namelist_basename} ${WRK_DIR}/${agcm_namelist_basename}_${runid}
+    save ${agcm_namelist_basename} ${agcm_namelist_basename}_${runid}
     unset NRFP
 
     #-- CanCPL namelist
