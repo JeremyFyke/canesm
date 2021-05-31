@@ -1,10 +1,10 @@
 # ensemble yaml file for test runs to test for bit identity against reference runs
-config: ESM
+config: AMIP
 ver: develop_canesm
 setup_flags: cmip=1
-user: cpd103
+user: USERNAME
 machine: daley
-run_directory: PRODUCTION
-config_table: ref-ensemble-table.txt
+run_directory: PATH/TO/ENSEMBLE/LOC
+config_table: ref-ensemble-table-AMIP.txt
 share_member_code: false
 share_member_executables: false
