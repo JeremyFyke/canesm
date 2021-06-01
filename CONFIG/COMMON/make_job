@@ -205,13 +205,14 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                     couple_serial                 \
                                     nlon_o                        \
                                     nlat_o
-    save ${run_coupler_namelist} ${run_coupler_namelist}
+    save ${run_coupler_namelist} ${run_coupler_namelist} 
     unset env_runid
     unset nlon_o
     unset nlat_o
 
     #TODO: add namelist configuration from other tools here
     # (i.e. inline nl and phys parm nl in save/tapeload restarts)
+    rm *.bak
 fi
 popd
 
