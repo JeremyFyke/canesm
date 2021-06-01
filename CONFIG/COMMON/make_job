@@ -121,11 +121,11 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
         # we need to extract 'modl.dat' from repo
         agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
         if [[ "$runmode" == *"MAM"* ]]; then
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_name}_MAM
         else 
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename} 
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_name}
         fi
-        cp $agcm_namelist $agcm_namelist_basename
+        cp $agcm_namelist $run_agcm_namelist
     fi
 
     # determine the number of radiative forcing calls
