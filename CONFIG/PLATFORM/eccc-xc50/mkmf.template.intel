@@ -21,23 +21,24 @@ endif
 endif
 endif
 
-# Get component based template for component specific flags
-include $(COMPONENT_TEMPLATE)
+# Set additional compilation options
+# COMPILE_32BIT:        1 => compile with 64bit
+# COMPILE_WITH_ESMF:    1 => compile with ESMF libraries
+COMPILE_32BIT       ?= 0
+COMPILE_WITH_ESMF   ?= 0
 
-# Build the FFLAGS variable based on requested configurations
-FFLAGS_DEFAULT = -traceback -fpp
-FFLAGS = $(FFLAGS_DEFAULT) $(COMPONENT_FFLAGS_DEFAULT)
+# FFLAGS
+#-------
+FFLAGS_DEFAULT  = -traceback -mkl -fpp -D_IMPI_=4 -D_Cray_XC30 -Qoption,link,--noinhibit-exec -list -static-intel
+FFLAGS_DEFAULT += -assume buffered_stdout,protect_parens -convert big_endian -threads -DIntelFTN -mkl
+FFLAGS = $(FFLAGS_DEFAULT)
 FFLAGS_64BIT = -r8 -i8
 FFLAGS_OPENMP = -openmp
 
 # Set the options for various levels of optimizations
-FFLAGS_OPT  = -D_IMPI_=4 -D_Cray_XC30 -Qoption,link,--noinhibit-exec -list -O2 -mp1 -static-intel
-FFLAGS_OPT += -assume buffered_stdout,protect_parens -convert big_endian -threads
-FFLAGS_OPT += -axSKYLAKE-AVX512 -align array64byte -DIntelFTN $(COMPONENT_FFLAGS_OPT)
-
-# For now the following is just set to the OPT flags, but this needs to be tested for reproducibility
-FFLAGS_REPRO = $(FFLAGS_OPT) $(COMPONENT_FFLAGS_REPRO)
-FFLAGS_DEBUG = -O0 -g $(COMPONENT_FFLAGS_DEBUG)
+FFLAGS_OPT  = -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte
+FFLAGS_REPRO = -O2 - fp-model precise
+FFLAGS_DEBUG = -O0 -g
 
 # Optimization flags
 ifeq ($(OPT),1)
@@ -55,12 +56,24 @@ ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
 
-# Include flags
-INCLUDE_FLAGS = -I./ $(COMPONENT_INCLUDE_FLAGS)
+# INCLUDE_FLAGS
+#---------------
+INCLUDE_FLAGS_DEFAULT = -I./
+INCLUDE_FLAGS_ESMF = -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include
+INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
+ifeq ($(COMPILE_WITH_ESMF),1)
+INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
+endif
 
-# Put FFLAGS together
-FFLAGS += $(FFLAGS_OPENMP)
+# append to FFLAGS
 FFLAGS += $(INCLUDE_FLAGS)
 
-# Build the LDFLAGS varibles
-LDFLAGS = -openmp $(COMPONENT_LDFLAGS)
+# LDFLAGS
+#--------
+LDFLAGS_DEFAULT = -mkl
+LDFLAGS_OPENMP = -openmp
+LDFLAGS_ESMF = -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++
+LDFLAGS = $(LDFLAGS_DEFAULT) $(LDFLAGS_OPENMP)
+ifeq ($(COMPILE_WITH_ESMF),1)
+LDFLAGS += $(LDFLAGS_ESMF)
+endif

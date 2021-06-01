@@ -212,7 +212,6 @@ if (( compile_atmos == 1 )) ; then
         make agcm32bit=$agcm32bit                                               \
              CPP_CONFIG_FILE=$cppdef_config_file                                \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.template.agcm.${COMPILER}\
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
     ) &
@@ -235,7 +234,6 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                                      \
         make CPP_CONFIG_FILE=$cppdef_config_file                                \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             COMPONENT_TEMPLATE=${WRK_DIR}/config/mkmf.template.cpl.${COMPILER} \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
     ) &
