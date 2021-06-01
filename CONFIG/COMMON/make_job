@@ -101,7 +101,6 @@ platform_cfg=${CCRNSRC}/CanESM/CONFIG/PLATFORM/${PLATFORM}
 cp ${platform_cfg}/*_environment .
 cp ${platform_cfg}/*.${COMPILER} .
 
-
 #~~~~ Modify, and save namelists used in this run
 # To do:
 #   - all namelist should be treated in a consistent way and have a predictable names so 
@@ -176,8 +175,9 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                 ishf            \
                                 isst        
 
-    # save modified namelist
-    save ${run_agcm_namelist} ${run_agcm_namelist}
+    # save namelist to runpath
+    cp ${run_agcm_namelist} tmp_nl
+    save tmp_nl ${run_agcm_namelist} && rm tmp_nl
     unset NRFP
 
     # -- CanCPL: coupler parameters
@@ -205,7 +205,9 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                     couple_serial                 \
                                     nlon_o                        \
                                     nlat_o
-    save ${run_coupler_namelist} ${run_coupler_namelist} 
+    # save namelist to runpath
+    cp ${run_coupler_namelist} tmp_nl
+    save tmp_nl ${run_coupler_namelist} && rm tmp_nl
     unset env_runid
     unset nlon_o
     unset nlat_o
