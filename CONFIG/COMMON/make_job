@@ -99,7 +99,7 @@ pushd ${WRK_DIR}/config
 # get environment/compilation files for this platform
 platform_cfg=${CCRNSRC}/CanESM/CONFIG/PLATFORM/${PLATFORM}
 cp ${platform_cfg}/*_environment .
-cp ${platform_cfg}/*.${COMPILER} .
+cp ${platform_cfg}/*.${COMPILER}* .
 
 #~~~~ Modify, and save namelists used in this run
 # To do:

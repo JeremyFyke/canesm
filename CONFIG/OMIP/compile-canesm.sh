@@ -43,6 +43,9 @@ done
 [[ -z "$PLATFORM" ]]            && { echo "PLATFOMR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
+# set compilation env
+compilation_env_file=${WRK_DIR}/config/compilation_environment
+
 # define target name and create storage dir if needed
 mkdir -p ${EXEC_STORAGE_DIR}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
@@ -64,7 +67,12 @@ echo "Compiling CanNEMO..."
 # build array of arguments for build-nemo 
 #   -> array needed to handle space delimited list that may come from add_key/del_key
 NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
-nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${COMPILER}.${PLATFORM} )
+nemo_opts=(     srcpath=${NEMO_repo_path} )
+nemo_opts+=(    exec=${nemo_exec} )
+nemo_opts+=(    cfg=${nemo_config} )
+nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM} )
+nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
+nemo_opts+=(    compilation_env=${compilation_env_file} )
 [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
 [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
 (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
