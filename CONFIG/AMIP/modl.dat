@@ -4,31 +4,31 @@
 
 ! Variables read in by ingcm
 &INGCM
-  KSTEPS=96,
-  KFINAL=$kfinal,
-  NEWRUN=0,
-  LEVS1=49,
-  INCD=1,
-  ISSP=24,
-  ISGG=24,
-  ISRAD=96,
-  ISEN=1,
-  IEPR=0,     ! use this for debugging: write output every IEPR timesteps
-  ICSW=4,
-  ICLW=4,
-  ISBEG=96,
-  JLATPR=0,
-  ISTR=24,
-  ISHF=4,
-  ISST=2,
-  IOCEAN=00001,
-  ICEMOD=00001,
-  ITRVARC="QHYB",
-  DELT=900.0,
-  IFDIFF=0,
-  ICOORDC="ET15",
-  MOISTC="QHYB",
-  IYEAR=1850,
+  ksteps=96,            ! number of time-steps between coupling cycle
+  kfinal=$kfinal,
+  newrun=0,
+  levs1=49,
+  incd=1,
+  issp=24,
+  isgg=24,
+  israd=96,
+  isen=1,
+  iepr=0,
+  icsw=4,
+  iclw=4,
+  isbeg=96,
+  jlatpr=0,
+  istr=24,
+  ishf=4,
+  isst=2,
+  iocean=00001,
+  icemod=00001,
+  itrvarc="QHYB",
+  delt=900.0,           ! AGCM time-step
+  ifdiff=0,
+  icoordc="ET15",
+  moistc="QHYB",
+  iyear=1850,
 /
 
 ! Variables related to hybrid transfer for moisture
@@ -262,7 +262,7 @@
   XREF(16)=0.0,
 /
 
-! Power value to use for the tracer (default=1.0)
+! Power value to use for the tracer. Default=1.0 for all tracers.
 &POWLIST
   XPOW(1)=1.,
   XPOW(2)=1.,

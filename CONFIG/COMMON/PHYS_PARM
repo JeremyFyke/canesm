@@ -11,6 +11,8 @@
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
       switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+      switch_solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
+      switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
       switch_gas_chem=.false.    ! logical flag to run with gas phase chemistry
 /      
 
