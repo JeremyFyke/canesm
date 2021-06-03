@@ -19,6 +19,7 @@ FFLAGS_PIC = -fpic
 # C 
 CC = icc
 ### add C flags as necessary
+CFLAGS = 
 
 # Include Flags
 INCLUDEFLAGS_USR =

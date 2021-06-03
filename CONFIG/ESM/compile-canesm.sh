@@ -182,7 +182,12 @@ if (( compile_diags == 1 )) ; then
             make clean
         fi
 
-        make COMPILER_TEMPLATE=compile.${COMPILER}.${PLATFORM} \
+        # link in necessary make template
+        make_template=make.template.${COMPILER}
+        [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
+
+        # compile
+        make COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
 
         echo "Compiling CanDIAG - DONE!"

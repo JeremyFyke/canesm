@@ -19,6 +19,7 @@ FFLAGS_PIC = -fpic
 # C 
 CC = cc
 ### add C flags as necessary
+CFLAGS =
 
 # Note: we let the module system handle linking/includes on the xc50s
 # Include Flags
