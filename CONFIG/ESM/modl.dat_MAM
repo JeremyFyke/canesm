@@ -120,22 +120,22 @@
 
 ! Relationship between index number and tracer
 &INDLIST 
-  ITLWC=1,
-  ITIWC=2,
-  ITBCO=3,
-  ITBCY=4,
-  ITOCO=5,
-  ITOCY=6,
-  ITSSA=7,
-  ITSSC=8,
-  ITDUA=9,
-  ITDUC=10,
-  ITDMS=11,
-  ITSO2=12,
-  ITSO4=13,
-  ITHPO=14,
-  ITH2O=15,
-  ITCO2=16,
+  ILWC=1,
+  IIWC=2,
+  IBCO=3,
+  IBCY=4,
+  IOCO=5,
+  IOCY=6,
+  ISSA=7,
+  ISSC=8,
+  IDUA=9,
+  IDUC=10,
+  IDMS=11,
+  ISO2=12,
+  ISO4=13,
+  IHPO=14,
+  IH2O=15,
+  ICO2=16,
 /
    
 ! Name for the tracer
