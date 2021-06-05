@@ -29,6 +29,7 @@ build:
   stage: build
   script:
     - source activate $ENSEMBLE_ENV
+    - python -m tests.cleanup
     - python -m pytest tests/test_build.py -s
   only:
     - develop_canesm

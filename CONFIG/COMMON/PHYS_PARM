@@ -1,9 +1,45 @@
 &phys_parm
-      pp_solar_const = 1360.747        ! solar constant, W/m2
-      pp_rdm_num_pert = 0              ! random number perturbation, unitless
-      pp_mam_damp_gw_time = 32745600.0 ! for MAM simulation, use enhanced damping of gravity waves, seconds
-      
+      !--- Physical parameters used in the model.  Needs to start with "pp_"
+      pp_solar_const = 1360.747          ! solar constant, W/m2
+      pp_rdm_num_pert = 0                ! random number perturbation, unitless
+      pp_mam_damp_gw_time = 32745600.0   ! for MAM simulation, use enhanced damping of gravity waves, seconds
+      pp_vtau_background = 1.0E-4        ! Target background stratospheric optical depth at 550 nm, unitless
+      pp_ext_sa_background = 14.0E-5     ! Target background stratospheric extinction at 550 nm, m^-1
+      pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
 /
+
+&switches
+      !--- Switches to control branches in CanAM.  Needs to start with "switch_"
+      switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+      switch_solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
+      switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
+/      
+
+&adjustable_parm
+      ap_uicefac = 4200.0       ! Ice fall speed in cond11.f
+      ap_facaut = 0.1203704     ! Autoconversion rate factor for ipam=0 (1.3E+09/1.08E+10) in cond11.f
+      ap_facacc = 15.0          ! Accretion rate factor for ipam=0 in cond11.f
+      ap_cdnc_fac = 100.0       ! Factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_exp = 0.2         ! Exponent for cloud droplet number concentration in cond11.f
+      ap_cdnc_scale = 0.6       ! Scaling for cloud droplet number concentration in cond11.f
+      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
+      ap_scale_scmbf = 0.03     ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
+      ap_weight = 0.75          ! downdraft evaporation efficiency in cldprpc.f
+      ap_fmax = 0.0002          ! maximum updraft fractional entrainment rate in cldprpc.f
+      ap_alf = 5.0E8            ! Prognostic closure limiting value of convective mass flux in closur10.f
+      ap_taus1 = 21600.0        ! dissipation timescale in closur10.f
+      ap_c0fac = 0.02           ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
+      ap_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
+      ap_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
+      ap_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
+      ap_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
+      ap_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
+      ap_almc_min = 600.0       ! Asymptotic cloudy mixing length in vrtdf22.f
+      ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
+      ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
+      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+/
+
 &relax_parm
       !--- Set the relaxation parameters
       relax_spc = 1             ! spectral nudging

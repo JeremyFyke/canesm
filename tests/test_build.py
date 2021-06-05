@@ -2,10 +2,9 @@ import sys
 import os
 from .util import get_test_ensembles
 
-
+# add ensemble tool, within CCCma tools, to the python path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'CCCma_tools', 'ensemble'))
 from canesm import CanESMensemble, CanESMsetup
-
 
 def test_build():
     """

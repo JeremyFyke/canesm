@@ -12,11 +12,11 @@ canesm_cfg_file=canesm.cfg	# config file
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 
-runid_in_a=${parent_runid}	# Parent runid to be used as AGCM restart
-date_in_a=${parent_branch_time}	# Restart date in the parent run for AGCM
+runid_in_a=${override_restart_runid:-$parent_runid}     # Parent runid to be used as AGCM restart
+date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for AGCM
 
-runid_in_c=${parent_runid}	# Parent runid to be used as Coupler/NEMO restart
-date_in_c=${parent_branch_time}	# Restart date in the parent run for Coupler/NEMO
+runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler/NEMO restart
+date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler/NEMO
 
 # optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
@@ -205,6 +205,10 @@ diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_par
 
 # Save PHYS_PARM file
 save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+
+# Save modl.dat
+cp -f $curdir/modl.dat_${runid_out} .
+save modl.dat_${runid_out} mc_${runid_out}_${date_out}_modl.dat
 
 # Access INLINE_DIAG_NL file
 if [ $use_local_inline_diag_nl -eq 0 ] ; then
