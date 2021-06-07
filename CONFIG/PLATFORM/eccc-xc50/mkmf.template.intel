@@ -22,10 +22,12 @@ endif
 endif
 
 # Set additional compilation options
-# COMPILE_32BIT:        1 => compile with 64bit
-# COMPILE_WITH_ESMF:    1 => compile with ESMF libraries
+# COMPILE_32BIT:        1 => compile with 64bit          (default off)
+# COMPILE_WITH_ESMF:    1 => compile with ESMF libraries (default off)
+# COMPILE_WITH_OPENMP:  1 => compile with openmp support (default on)
 COMPILE_32BIT       ?= 0
 COMPILE_WITH_ESMF   ?= 0
+COMPILE_WITH_OPENMP ?= 1
 
 # FFLAGS
 #-------
@@ -34,6 +36,11 @@ FFLAGS_DEFAULT += -assume buffered_stdout,protect_parens -convert big_endian -th
 FFLAGS = $(FFLAGS_DEFAULT)
 FFLAGS_64BIT = -r8 -i8
 FFLAGS_OPENMP = -openmp
+
+# Openmp support
+ifeq ($(COMPILE_WITH_OPENMP),1)
+FFLAGS += $(FFLAGS_OPENMP)
+endif
 
 # Set the options for various levels of optimizations
 FFLAGS_OPT  = -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte
