@@ -13,8 +13,8 @@ Usage='Usage:
   -f force a clean compilation
   -h display this usage message!
 
-  If none of the flags are specified, compile all components reusing files that 
-  may have already been generated.
+  If none of the flags are specified, compile all components for the config specified in the 
+  configuration file, reusing files that may have already been generated.
 '
 #======================
 # Set Default variables
@@ -42,22 +42,9 @@ while [[ "$#" -gt 0 ]] ; do
     shift
 done
 
-# set all compile flags to 1 if they are all 0.
-if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
-    compile_diags=1
-    compile_atmos=1
-    compile_cpl=1
-    compile_nemo=1
-fi
-echo compile_diags=$compile_diags
-echo compile_atmos=$compile_atmos
-echo compile_cpl=$compile_cpl
-echo compile_nemo=$compile_nemo
-
-#===================
-# Setup Environment
-#===================
-# Source the config file
+#========================
+# Source config settings 
+#========================
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
@@ -65,12 +52,30 @@ echo compile_nemo=$compile_nemo
 [[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$PLATFORM" ]]            && { echo "PLATFOMR must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 
-# Source the compilation env
-compilation_env_file=${WRK_DIR}/config/compilation_environment
-source $compilation_env_file
+#=========================
+# Set inherited variables
+#=========================
+# determine what we are compiling
+if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
+    
+    # if user hasn't specified any specific executables, use the 'config' value 
+    [[ -z "$config" ]] && 
+        { echo "'config' wasn't inherited by from ${canesm_cfg_file}, but its needed to determine what to compile!";
+          echo " Check your config/environment files"; exit 1; }
+    case $config in
+        ESM) compile_diags=1; compile_atmos=1; compile_cpl=1; compile_nemo=1;;
+       AMIP) compile_diags=1; compile_atmos=1; compile_cpl=1; compile_nemo=0;;
+       OMIP) compile_diags=0; compile_atmos=0; compile_cpl=0; compile_nemo=0;;
+          *) echo "Unknown 'config' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
+    esac
+fi
+echo compile_diags=$compile_diags
+echo compile_atmos=$compile_atmos
+echo compile_cpl=$compile_cpl
+echo compile_nemo=$compile_nemo
 
 # define target names and create storage dir if needed
 mkdir -p ${EXEC_STORAGE_DIR}
@@ -87,6 +92,12 @@ agcm_namelist=${WRK_DIR}/config/modl.dat_${runid}
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
 cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
+
+#==================================
+# Setup the compilation environment
+#==================================
+compilation_env_file=${WRK_DIR}/config/compilation_environment
+source $compilation_env_file
 
 #==========================================================
 # Run code checking and update logs for ECCC platforms
