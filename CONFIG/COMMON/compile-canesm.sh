@@ -28,13 +28,14 @@ compile_diags=0
 compile_atmos=0
 compile_cpl=0
 compile_nemo=0
+user_defined_compilation=0
 clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
-        -d) compile_diags=1 ;;
-        -a) compile_atmos=1 ;;
-        -c) compile_cpl=1 ;;
-        -n) compile_nemo=1 ;;
+        -d) compile_diags=1; user_defined_compilation=1 ;;
+        -a) compile_atmos=1; user_defined_compilation=1 ;;
+        -c) compile_cpl=1;   user_defined_compilation=1 ;;
+        -n) compile_nemo=1;  user_defined_compilation=1 ;;
         -f) clean_compile=1 ;;
         -h) echo $Usage; exit ;;
          *) echo "Ignoring $1! The jobstring is no longer required!" ;;
@@ -54,31 +55,12 @@ done
 [[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$config" ]]              && { echo "config must be defined! Check you confi/environment files"; exit 1; }
 
 #=========================
 # Set inherited variables
 #=========================
-# determine what we are compiling
-if (( compile_diags == 0 )) && (( compile_atmos == 0 )) && (( compile_cpl == 0 )) && (( compile_nemo == 0 )); then
-    
-    # if user hasn't specified any specific executables, use the 'config' value 
-    [[ -z "$config" ]] && 
-        { echo "'config' wasn't inherited by from ${canesm_cfg_file}, but its needed to determine what to compile!";
-          echo " Check your config/environment files"; exit 1; }
-    case $config in
-        ESM) compile_diags=1; compile_atmos=1; compile_cpl=1; compile_nemo=1;;
-       AMIP) compile_diags=1; compile_atmos=1; compile_cpl=1; compile_nemo=0;;
-       OMIP) compile_diags=0; compile_atmos=0; compile_cpl=0; compile_nemo=0;;
-          *) echo "Unknown 'config' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
-    esac
-fi
-echo compile_diags=$compile_diags
-echo compile_atmos=$compile_atmos
-echo compile_cpl=$compile_cpl
-echo compile_nemo=$compile_nemo
-
-# define target names and create storage dir if needed
-mkdir -p ${EXEC_STORAGE_DIR}
+# define target names
 agcm_target=${EXEC_STORAGE_DIR}/mc_${runid}_ab
 cpl_target=${EXEC_STORAGE_DIR}/mc_${runid}_cpl.exe
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
@@ -92,6 +74,17 @@ agcm_namelist=${WRK_DIR}/config/modl.dat_${runid}
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
 cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
+
+# determine the targets for this config, and if necessary, determine what to compile
+case $config in
+    ESM) targets="$agcm_target $cpl_target $nemo_target";
+         [[ $user_defined_compilation -eq 1 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
+   AMIP) targets="$agcm_target $cpl_target";
+         [[ $user_defined_compilation -eq 1 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
+   OMIP) targets="$nemo_target";
+         [[ $user_defined_compilation -eq 1 ]] && compile_nemo=1 ;;
+      *) echo "Unknown 'config' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
+esac
 
 #==================================
 # Setup the compilation environment
@@ -140,6 +133,7 @@ fi
 #===========================
 # Compile Desired Components
 #===========================
+mkdir -p ${EXEC_STORAGE_DIR}
 #-------------------------------
 # Compile Diagnostics / Programs
 #-------------------------------
@@ -309,7 +303,6 @@ if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compil
 
     # check that the target exists, else skip bundling
     #-------------------------------------------------
-    targets="$agcm_target $cpl_target $nemo_target"
     for target in $targets; do
         if ! [[ -f $target ]]; then
             echo "$target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
@@ -339,9 +332,9 @@ if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compil
     #------------------------------
     cd $EXEC_STORAGE_DIR
     mkdir $stored_exe_dir
-    cp $nemo_target $stored_exe_dir
-    cp $agcm_target $stored_exe_dir
-    cp $cpl_target $stored_exe_dir
+    for target in $targets; do 
+        cp $target $stored_exe_dir
+    done
     save $stored_exe_dir $stored_exe_dir
     rm -rf $stored_exe_dir
     cd -
