@@ -10,7 +10,7 @@ variables:
   BUILD_CACHE: $CI_PROJECT_DIR/builds/
   BUILDER: $CI_PROJECT_DIR/external-ci/build-ci.py
   INTEGRATOR: $CI_PROJECT_DIR/external-ci/integrate-ci.py
-  UPSTREAM_BRANCH: gcc-compile
+  UPSTREAM_BRANCH: develop_canesm
 
 merge_upstream:
   before_script: &setup_upstream
@@ -21,12 +21,14 @@ merge_upstream:
     - git submodule foreach --recursive "git fetch upstream" > /dev/null
   stage: merge
   script:
-    - git merge upstream/$UPSTREAM_BRANCH
-    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
+    - git merge upstream/$UPSTREAM_BRANCH 
+        || echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."
+    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH" 
+        || echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."
 
 lint:
   before_script:    
-    - git submodule update --init --recursive > /dev/null
+    - git submodule update --init --recrsive > /dev/null
   stage: lint
   script:
     - cd CanAM
