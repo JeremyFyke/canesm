@@ -155,11 +155,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
         !> 1) NITROGEN ALLOCATION TO ALL TISSUES: N uptake is distributed to leaf, stem, and root:
         if (fcancmx(i,j) > 0.0) then
 
-          !! A) in proportion to their N demand (NPP > 0):
-          !! (see equations 4 and 12 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-          !! \f$ a_i = \frac{\Delta_i}{\Delta_{WP}} \f$
-          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$
-          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$
+          !! A) in proportion to their N demand (NPP > 0): <br>
+          !! (see equations 4 and 12 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147) <br>
+          !! \f$ a_i = \frac{\Delta_i}{\Delta_{WP}} \f$ <br>
+          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$ <br>
+          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$ <br>
           if (ndemandveg_wp_npp(i,j) > 0.0) then
 
              nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
@@ -179,11 +179,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                 * (ndemandveg_r_npp(i,j) / ndemandveg_wp_npp(i,j))
 
-          !! B) in proportion to their minimum C:N ratio (NPP < 0):
-          !! (see equations 4 and 13 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-          !! \f$ a_i = frac{1/C:N_{i,min}}{1/C:N_{L,min}+1/C:N_{S,min}+1/C:N_{R,min}} \f$
-          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$
-          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$
+          !! B) in proportion to their minimum C:N ratio (NPP < 0): <br>
+          !! (see equations 4 and 13 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147) <br>
+          !! \f$ a_i = frac{1/C:N_{i,min}}{1/C:N_{L,min}+1/C:N_{S,min}+1/C:N_{R,min}} \f$ <br>
+          !! \f$ A_{R2L} = a_L(U_{NH_4}+U_{NO_3}) \f$ <br>
+          !! \f$ A_{R2S} = a_S(U_{NH_4}+U_{NO_3}) \f$ <br>
           else
 
              select case (pftkind)
@@ -237,7 +237,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         end if !fcancmx
 
-     !> 2) NITROGEN ALLOCATION TO TISSUES DURING LEAF OFFSET: N uptake is distributed to stem and root during leaf offset 
+     !> 2) NITROGEN ALLOCATION TO TISSUES DURING LEAF OFFSET: 
+     !! N uptake is distributed to stem and root during leaf offset but not to leaves
      if (lfstatus(i,j) == 3  .and. nallocveg_l(i,j) /= 0.0) then
 
         select case (pftkind)
@@ -274,10 +275,13 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
      end if
 
-     !> 3) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT DURING LEAF OFFSET
-     !! (see equation 14 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-     !! \f$ R_{L2R} = r_LLF_L\frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$
-     !! \f$ R_{L2S} = r_LLF_L\frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
+     !> 3) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT DURING LEAF OFFSET <br>
+     !! Leaf N resorption (i.e., reallocation of leaf N to stem and root during
+     !! fall phenology mode) for deciduous trees is set to 54% (following
+     !! Yasumura et al., 2005) of the total gleafmas N falling as litter.
+     !! (see equation 14 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147) <br>
+     !! \f$ R_{L2R} = r_L LF_L\frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$ <br>
+     !! \f$ R_{L2S} = r_L LF_L\frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$ <br>
      if (lfstatus(i,j) == 3) then
 
         select case (pftkind)
@@ -292,8 +296,13 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
           ngleafmas_resorped = nresorp_coeff(sort(j)) * gleafltr_fr &
                                * ngleafmas(i,j)
 
+          !! Resorped N from leaves to be allocated to stem and roots
+          !! in proportion to their existing pool sizes.
           !! For now, we use the following condition to allow resorption
-          !! only after summer solstice and before winter solstice: 
+          !! only after summer solstice in each hemisphere (indicated by radj, latitude in radians) 
+          !! and before winter solstice.
+          !! This avoids N resorption on occasions in the spring season when lfstatus becomes 3.
+
           temp_reallocation_offset = nstemmass_ns(i,j) + nrootmass_ns(i,j)
           if (ngleafmas_resorped > 0.0 .and. ( (radj(i) > 0. .and. iday >= 172) .or. &
                             (radj(i) < 0. .and. (iday >= 356 .or. iday <= 172)))) then
@@ -320,9 +329,12 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   end do ! for j, loop 120
 
   !> 4) REALLOCATION OF NITROGEN FROM STEM AND ROOT TO LEAVES DURING LEAF ONSET
-  !! (see equation 15 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-  !! \f$ R_{R2L} = \frac{R_{R2L,C}}{C:N_L} \frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$
-  !! \f$ R_{S2L} = \frac{R_{S2L,C}}{C:N_L} \frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
+  !! Similar to what has been done in C cycle for deciduous trees and grasses,
+  !! Non-structural N is reallocated from stem and root to leaves during early
+  !! spring (max. growth mode) in order to push out leaves faster. <br>
+  !! (see equation 15 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147) <br>
+  !! \f$ R_{R2L} = \frac{R_{R2L,C}}{C:N_L} \frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$ <br>
+  !! \f$ R_{S2L} = \frac{R_{S2L,C}}{C:N_L} \frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$ <br>
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1,il2
@@ -337,7 +349,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr') ! Deciduous trees
 
               if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
                   nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
@@ -421,7 +433,12 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
   end do ! for j, loop 140
 
   !> 5) REALLOCATION OF NITROGEN FROM LEAF TO STEM AND ROOT WHEN LEAF C:N RATIO
-  !! LESS THAN MINIMUM LEAF C:N RATIO WHEN C ALLOCATION TO LEAF IS NEGATIVE:
+  !! LESS THAN MINIMUM LEAF C:N RATIO 
+  !! This situation occurrs especially for EVG trees during periods of
+  !! negative NPP (i.e. when ntchlveg(i,j) is negative)
+  !! To account for this N s reallocated from both non-structural and structural leaf pools
+  !! to non-structural stem & root pools. 
+
   do j = 1,icc
      pftkind = ctempfts(j)
      do i = il1, il2

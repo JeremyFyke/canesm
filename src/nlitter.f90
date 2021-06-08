@@ -129,6 +129,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
                 gleafltr_fr = min(temp_leaf / (temp_leaf + gleafmas(i,j)), 1.0)
              end if
 
+             !! resorption of N for deciduous PFTs during leaf fall
              if (lfstatus(i,j) == 3  .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
                                                              .or. pftkind == 'NdlDcTr ')) then
                 nlitrveg_l(i,j) = (1.0 - nresorp_coeff(sort(j))) * gleafltr_fr &

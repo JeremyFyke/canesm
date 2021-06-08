@@ -320,10 +320,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   ! Convert litrmass and soilcmas from layered to bulk for use in N cycling:
   soilcmas_bulk(:,:)=0.0
-  soilcmas_bulk=sum(soilcmas,dim=3)  ! add over ignd  
+  soilcmas_bulk=sum(soilcmas,dim=3)  ! add over all ignd soil layers
 
   litrmass_bulk(:,:)=0.0 
-  litrmass_bulk=sum(litrmass,dim=3)  ! add over ignd 
+  litrmass_bulk=sum(litrmass,dim=3)  ! add over all ignd soil layers
 
   !> **A.** Initialize all variables 
   temp = 0.0
@@ -430,6 +430,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         c2nveg_humus(i,j) = initial_c2n
         no_nitdenitveg(i,j) = 0.0
         n2o_nitdenitveg(i,j) = 0.0
+        !! Convert u mol co2/m2.sec -> \f$kg c/m^2\f$ respired over the model time step
         ltrestep(i,j) = ltresveg(i,j) * (deltat/963.62)
         screstep(i,j) = scresveg(i,j) * (deltat/963.62)
 
@@ -993,7 +994,8 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
       if (soilnmas_g(i) /= 0.0) c2n_humus(i) = soilcmas_bulk_g(i) * 1000. / soilnmas_g(i)
   end do ! loop 200
 
-  !> **R.** Calculate reduction coefficient of V_c,max
+  !> **R.** Calculate reduction coefficient of V_c,max when C:N ratios for the leaves
+  !! stem, and root components exceed their maximum specified values.
   !! (see equations 31-33 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   !! \f$ V_{cmax} = \Lambda(\frac{\Gamma_1N_L}{3} + \Gamma_2) \f$
   do j = 1,icc

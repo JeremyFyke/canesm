@@ -76,6 +76,10 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
 
   !> **B.** Using average soil temperature found in nitrification.f90,
   !! calculate soil temperature dependence over soil layers in which denitrification occurs:
+  !! \f$ f(T) = Q_{10}^{(T_{0.5m}-20.)/10.} \f$ <br>
+  !! where \f$ Q_{10}\f$ itself is found as a function of temperature following CTEM's logic used in the
+  !! heterotrophic respiration module. <br>
+  !! \f$ Q_{10}=1.44 +  0.56(tanh(0.075(46-T_{0.5m})))\f$ .
   do j = 1,iccp1
    do i = il1,il2
       tempq10s(i,j) = solctempavg(i,j) - 273.16
@@ -87,7 +91,11 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
 
   !> **C.** Calculate volumetric soil moisture dependence over soil layers in which denitrification occurs:
   !! (see equation 25 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-  !! \f$ f_E(\theta)=1-tanh(2.5(\frac{1-w(\theta)}{1-w_d})^2) \f$
+  !! Soil wetness as a function of soil moisture, <br>
+  !! \f$ w(\theta) = \max(0, \min(1, \frac{(\theta - \theta_{w})}{(\theta_{f}-\theta_{w})} )) \f$ <br>
+  !! Dependence on soil wetness, <br>
+  !! \f$ f(\theta) = 1 - tanh( 2.5 ( \frac{1-w(\theta)}{1 - w_{d}} )^{2} ) \f$ <br>
+  !! where \f$ w_{d} \f$ is the soil wetness threshold below which denitification doesn't occur.
   do i = il1,il2
     do k = 1,ignd
       if (isand(i,k) /= -4 .and. isand(i,k) /= -3) then !exclude ice & bedrock
@@ -99,11 +107,17 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
        fdenit_sw(i) = 1.-tanh(2.5* ((1 - soilwavg(i)) / (1. - denitswthrsh))**2)
   end do ! loop 170
 
-  !> **D.** Find denitrification and NO and N2O emissions during denitrification:
-  !! (see equation 24 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
-  !! \f$ E_{NO} = \mu_{NO} f_E(T_{0.5}) f_E(\theta) N_{NO_3} \f$
-  !! \f$ E_{N_2O} = \mu_{N_2O} f_E(T_{0.5}) f_E(\theta) N_{NO_3} \f$
-  !! \f$ E_{N_2} = \mu_{N_2} f_E(T_{0.5}) f_E(\theta) N_{NO_3} \f$
+  !> **D.** With the soil moisture and soil temperature scalars calculated the 
+  !!  \f$ NO, N_{2}O \f$ and \f$ N_{2} \f$ gaseous losses can now be found. <br><br>
+  !!  
+  !! \f$ E_{NO} = \mu_{NO} f(T)  f(\theta) N_{NO3} \f$ <br>
+  !! \f$ E_{N2O} = \mu_{N2O} f(T)  f(\theta) N_{NO3} \f$       <br>
+  !! \f$ E_{N2} = \mu_{N2} f(T)  f(\theta) N_{NO3} \f$ <br>
+  !!
+  !! <br> where \f$\mu_{NO}, \mu_{N2O}, \f$ and \f$ \mu_{N2} \f$ are coefficients. In the model
+  !! code, however, things are done slighly differently. First a total denitification flux is calculated which
+  !! is then divided into gaseous losses associated with \f$ NO, N_{2}O \f$ and \f$ N_{2}\f$.
+  !! (see equation 24 and 25 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   do i = il1,il2
     do j = 1,icc
       

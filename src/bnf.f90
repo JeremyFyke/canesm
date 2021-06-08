@@ -85,6 +85,12 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   end do ! loop 150
 
   !> **C.** Calculate volumetric soil moisture dependence over soil layers in which BNF occurs: 
+  !! The soil moisture function is given by
+  !!
+  !! \f$ f(\theta) =  max(0., min(1., \frac{\theta - \theta_{w}}{\theta_{fc} - \theta_{w}} ))      \f$ \n
+  !!
+  !! where \f$ \theta \f$ is the volumetric soil moisture, \f$ \theta_{fc} \f$ is the field capacity soil
+  !! moisture content, and \f$ \theta_{w} \f$ is the wilting point soil moisture content.
   !! 
   do i = il1,il2
    do k = 1,ignd
@@ -137,6 +143,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
   end do
 
   !> **E.** Calculate soil temperature dependence over soil layers in which BNF occurs: 
+  !! \f$ f(T) =  2^{(T-T_{opt,BNF})/10. } \f$
   !!
   do i = il1,il2
       do j = 1,iccp1
@@ -146,6 +153,9 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
 
   !> **F.** Find BNF over natural PFTs and crop PFTs separately using two different base rates 
   !! multiplied by the volumetric soil moisture dependence and soil temperature dependence: 
+  !! \f$ B_{NH4} =  \alpha_{c} f_{\theta} f(T) \f$ over crop PFTs, and \n
+  !! \f$ B_{NH4} =  \alpha_{n} f_{\theta} f(T) \f$ over natural PFTs, and \n
+  !! The subscript NH4 implies that BNF contributes to the ammonium pool.
   !!
 
   do j = 1,iccp1

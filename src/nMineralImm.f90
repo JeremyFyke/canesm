@@ -64,7 +64,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
     end do ! loop 110
   end do ! loop 100
 
-  !> N mineralization:
+  !> N mineralization from litter and soil N pools to the NH4 pool:
   !! (see equation 16 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   !! \f$ M_{D,NH_4} = \frac{R_{h,D}}{C:N_D} \f$
   !! \f$ M_{H,NH_4} = \frac{R_{h,H}}{C:N_H} \f$
@@ -94,7 +94,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
      end do ! loop 130
   end do ! loop 120
 
-  !> N immobilization:
+  !> N immobilization from NH4 and NO3 pools to soil organic N pool:
   !! (see equation 17 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
   !! \f$ O_{NH_4} = max(0,(\frac{C_H}{C:N_H}-N_H)\frac{N_{NH_4}}{N_{NH_4}+N_{NO_3}}) k_O \f$
   !! \f$ O_{NO_3} = max(0,(\frac{C_H}{C:N_H}-N_H)\frac{N_{NO_3}}{N_{NH_4}+N_{NO_3}}) k_O \f$
