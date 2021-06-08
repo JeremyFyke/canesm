@@ -1,6 +1,6 @@
 #! /bin/bash
 set -e
-# Compilation script for CanESM5 - ESM configuration
+# Compilation script for CanESM5
 
 Usage='Usage:
 
@@ -78,13 +78,17 @@ cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 # determine the targets for this config, and if necessary, determine what to compile
 case $config in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
-         [[ $user_defined_compilation -eq 1 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
    AMIP) targets="$agcm_target $cpl_target";
-         [[ $user_defined_compilation -eq 1 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
    OMIP) targets="$nemo_target";
-         [[ $user_defined_compilation -eq 1 ]] && compile_nemo=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && compile_nemo=1 ;;
       *) echo "Unknown 'config' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
+echo "compile_diags=$compile_diags"
+echo "compile_atmos=$compile_atmos"
+echo "compile_cpl=$compile_cpl"
+echo "compile_nemo=$compile_nemo"
 
 #==================================
 # Setup the compilation environment
