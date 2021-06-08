@@ -344,19 +344,22 @@ subroutine waterFlowNonInfiltrate (IVEG, THLIQ, THICE, TBARW, FDT, TFDT, BASFLW,
         if (J < IGDR(I)) then
           if (THPOR(I,J) > 0.0 .and. THPOR(I,J + 1) > 0.0 .and. &
               ISAND(I,J + 1) > - 3) then
-            if (DELZW(I,J + 1) > DELZW(I,J)) then
-              THPBND = (THPORF(I,J) + THPORF(I,J + 1)) / 2.0
-              THLBND = (THLIQ(I,J) + THLIQ(I,J + 1)) / 2.0
-              DTHLDZ = (THLIQ(I,J + 1) - THLBND) / DELZW(I,J + 1) + &
-                       (THLBND - THLIQ(I,J)) / DELZW(I,J)
-            else
+  ! -------- MACKAY TEST1  APRIL 2021 -----------------------------
+  !  Force Lagrange linear interpolation            
+  !          if (DELZW(I,J + 1) > DELZW(I,J)) then
+  !            THPBND = (THPORF(I,J) + THPORF(I,J + 1)) / 2.0
+  !            THLBND = (THLIQ(I,J) + THLIQ(I,J + 1)) / 2.0
+  !            DTHLDZ = (THLIQ(I,J + 1) - THLBND) / DELZW(I,J + 1) + &
+  !                     (THLBND - THLIQ(I,J)) / DELZW(I,J)
+  !          else
               DTHLDZ = 2.0 * (THLIQ(I,J + 1) - THLIQ(I,J)) / &
                        (DELZW(I,J + 1) + DELZW(I,J))
               THLBND = THLIQ(I,J) + 0.5 * DTHLDZ * DELZW(I,J)
               DTHPDZ = 2.0 * (THPORF(I,J + 1) - THPORF(I,J)) / &
                        (DELZW(I,J + 1) + DELZW(I,J))
               THPBND = THPORF(I,J) + 0.5 * DTHPDZ * DELZW(I,J)
-            end if
+  !          end if
+  !---------- END TEST 1 ------------------------------------------
             BBND = (BI(I,J) + BI(I,J + 1)) / 2.0
             !                  GRSBND=GRKSAT(I,J)**(DELZW(I,J)/(DELZW(I,J)+
             !     1                DELZW(I,J+1)))*GRKSAT(I,J+1)**(DELZW(I,J+1)/
