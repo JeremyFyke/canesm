@@ -29,6 +29,7 @@ compile_atmos=0
 compile_cpl=0
 compile_nemo=0
 user_defined_compilation=0
+generate_cpp_files=0
 clean_compile=0
 while [[ "$#" -gt 0 ]] ; do
     case $1 in
@@ -67,7 +68,7 @@ nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
 # define the namelist that contains AGCM settings
-#   - this is used to generate the cpp "sizes" file, but eventually the AGCM
+#   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
 agcm_namelist=${WRK_DIR}/config/modl.dat_${runid}
 
@@ -78,8 +79,10 @@ cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 # determine the targets for this config, and if necessary, determine what to compile
 case $config in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
+         generate_cpp_files=1; 
          [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
    AMIP) targets="$agcm_target $cpl_target";
+         generate_cpp_files=1; 
          [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
    OMIP) targets="$nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && compile_nemo=1 ;;
@@ -109,29 +112,33 @@ fi
 # Generate cppdef files
 #======================
 # QUESTION: should this be moved to `make_job`?
-# clean existing cppfiles if clean compile is requested
-if (( clean_compile == 1 )); then
-    [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
-    [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
-fi
+if (( generate_cpp_files == 1 )); then 
 
-# generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
-if [[ ! -f "$cppdef_sizes_file" ]]; then
-    printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
-    set_sizes $agcm_namelist $cppdef_sizes_file
-else
-    printf "\n$cppdef_sizes_file already exists ...\n"
-    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
-fi
+    # clean existing cppfiles if clean compile is requested
+    if (( clean_compile == 1 )); then
+        [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
+        [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
+    fi
 
-# generate cpp file from canesm.cfg definitions
-if [[ ! -f "$cppdef_config_file" ]]; then
-    printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-    cat $cppdefs_file > $cppdef_config_file 
-    cat $cppdefs_diag >> $cppdef_config_file
-else
-    printf "\n$cppdef_config_file already exists ...\n"
-    printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
+    # generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
+    if [[ ! -f "$cppdef_sizes_file" ]]; then
+        printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
+        set_sizes $agcm_namelist $cppdef_sizes_file
+    else
+        printf "\n$cppdef_sizes_file already exists ...\n"
+        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
+    fi
+
+    # generate cpp file from canesm.cfg definitions
+    if [[ ! -f "$cppdef_config_file" ]]; then
+        printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
+        cat $cppdefs_file > $cppdef_config_file 
+        cat $cppdefs_diag >> $cppdef_config_file
+    else
+        printf "\n$cppdef_config_file already exists ...\n"
+        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
+    fi
+
 fi
 
 #===========================
