@@ -63,11 +63,12 @@ class ocean_stage(stage):
       shutil.copy(f'{cpp_config_file}', f'{external_path}/cppdef_config.h90')
       shutil.copy(f'{cpp_sizes_file}',  f'{external_path}/cppdef_sizes.h90')
 
+    nemo_arch = f'{platform.compiler_toolchain}.{platform.name}'
     output = subprocess.run(' '.join([
       './makenemo',
       f'-j {os.cpu_count()}',
       f'-n {experiment.ocean_config}',
-      f'-m {platform.nemo_arch}',
+      f'-m {nemo_arch}',
        'add_key "key_nosignedzero"']),
       cwd=f'{platform.ocean_source}/nemo/CONFIG/',
       capture_output=True,

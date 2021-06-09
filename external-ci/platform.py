@@ -38,7 +38,6 @@ class ubuntu_container(platform):
 
   name = 'ubuntu_container'
   data_directory = '/mnt/canesm-inputs/'
-  nemo_arch = 'gfortran_linux'
   compiler_toolchain = 'gnu'
 
   def __init__(self, *args):
