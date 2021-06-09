@@ -121,9 +121,13 @@ class coupler_stage(stage):
   """
   def build(self, platform, experiment):
 
+    cpp_config_file = experiment.atmosphere_config_file
+    cpp_sizes_file = experiment.atmosphere_sizes_file
     build_target = f'CPL.{experiment.name}'
     mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
     make_arguments = ' '.join([
+      f'CPP_CONFIG_FILE={cpp_config_file}',
+      f'CPP_SIZES_FILE={cpp_sizes_file}',
       f'MKMF_TEMPLATE={mkmf_template}',
       f'CPL_EXE={build_target}'
     ])
