@@ -43,7 +43,7 @@ endif
 
 # Set the options for various levels of optimizations
 #   - Note: For now we just set the REPO flags set to the OPT flags, but this needs to be tested for reproducibility
-FFLAGS_OPT = O3
+FFLAGS_OPT = -O3
 FFLAGS_REPRO = $(FFLAGS_OPT)
 FFLAGS_DEBUG = -O0 -g3
 
