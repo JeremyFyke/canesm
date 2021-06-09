@@ -47,7 +47,7 @@ build:
       - $BUILD_CACHE/
     expire_in: 1 week
   script:
-    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
+    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR ubuntu_container piControl 4 6
 
 # Comment this out for now since only compilation is being tested using the Gitlab shared runner
 #regression:
@@ -55,4 +55,4 @@ build:
 #    - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
 #  stage: regression
 #  script:
-#    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
+#    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR ubuntu_container piControl 4 6

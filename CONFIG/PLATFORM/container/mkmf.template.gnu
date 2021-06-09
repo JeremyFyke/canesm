@@ -20,23 +20,32 @@ endif
 endif
 endif
 
-# Get component based template for component specific flags
-include $(COMPONENT_TEMPLATE)
+# Set additional compilation options
+# COMPILE_32BIT:        1 => compile with 64bit          (default off)
+# COMPILE_WITH_ESMF:    1 => compile with ESMF libraries (default off)
+# COMPILE_WITH_OPENMP:  1 => compile with openmp support (default on)
+COMPILE_32BIT       ?= 0
+COMPILE_WITH_ESMF   ?= 0
+COMPILE_WITH_OPENMP ?= 1
 
-# Build the FFLAGS variable based on requested configurations
-FFLAGS_DEFAULT = -fbacktrace -cpp
-FFLAGS = $(FFLAGS_DEFAULT) $(COMPONENT_FFLAGS_DEFAULT)
+# FFLAGS
+#-------
+FFLAGS_DEFAULT = -fbacktrace -cpp -fPIC -fconvert=big-endian -D_IMPI_=4 -static-libgfortran -mcmodel=medium
+FFLAGS_DEFAULT += -fautomatic -pthread -w -std=legacy -finit-real=zero 
+FFLAGS = $(FFLAGS_DEFAULT) 
 FFLAGS_64BIT = -fdefault-real-8 -fdefault-integer-8
 FFLAGS_OPENMP = -fopenmp
 
-# Set the options for various levels of optimizations
-FFLAGS_OPT  = -D_IMPI_=4 -g3 -fbacktrace -fPIC -fconvert=big-endian 
-FFLAGS_OPT += -static-libgfortran -w -std=legacy -fautomatic 
-FFLAGS_OPT += -finit-real=zero -mcmodel=medium -pthread $(COMPONENT_FFLAGS_OPT)
-# For now the following is just set to the OPT flags, but this needs to be tested for reproducibility
-FFLAGS_REPRO = $(FFLAGS_OPT) $(COMPONENT_FFLAGS_REPRO)
+# Openmp support
+ifeq ($(COMPILE_WITH_OPENMP),1)
+FFLAGS += $(FFLAGS_OPENMP)
+endif
 
-FFLAGS_DEBUG = -O0 -g $(COMPONENT_FFLAGS_DEBUG)
+# Set the options for various levels of optimizations
+#   - Note: For now we just set the REPO flags set to the OPT flags, but this needs to be tested for reproducibility
+FFLAGS_OPT = O3
+FFLAGS_REPRO = $(FFLAGS_OPT)
+FFLAGS_DEBUG = -O0 -g3
 
 # Add the optimization flags
 ifeq ($(OPT),1)
@@ -54,12 +63,24 @@ ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
 
-# Include flags
-INCLUDE_FLAGS = -I./ $(COMPONENT_INCLUDE_FLAGS)
+# INCLUDE FLAGS
+#---------------
+INCLUDE_FLAGS_DEFAULT = -I./ -I/usr/include -I/usr/local/include -I/usr/local/mod
+INCLUDE_FLAGS_ESMF =
+INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
+ifeq ($(COMPILE_WITH_ESMF),1)
+INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
+endif
 
-FFLAGS += $(FFLAGS_OPENMP)
+# append to FFLAGS
 FFLAGS += $(INCLUDE_FLAGS)
 
 # Build the LDFLAGS varibles
-LDFLAGS = -lmpich -lblas -llapack -static-libgfortran -fopenmp 
-LDFLAGS += $(COMPONENT_LDFLAGS)
+LDFLAGS_OPENMP = -fopenmp 
+LDFLAGS_ESMF = -lesmf
+LDFLAGS_NETCDF = -lnetcdf  -lnetcdff -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -lnetcdf -flinker-output=exec # from nconfig
+LDFLAGS_DEFAULT =  -L/usr/local/lib -lmpich -lblas -llapack -static-libgfortran $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
+LDFLAGS = $(LDFLAGS_DEFAULT) 
+ifeq ($(COMPILE_WITH_ESMF),1)
+LDFLAGS += $(LDFLAGS_ESMF)
+endif

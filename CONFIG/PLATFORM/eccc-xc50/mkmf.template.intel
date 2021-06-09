@@ -44,7 +44,7 @@ endif
 
 # Set the options for various levels of optimizations
 FFLAGS_OPT  = -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte
-FFLAGS_REPRO = -O2 - fp-model precise
+FFLAGS_REPRO = -O2 -fp-model precise
 FFLAGS_DEBUG = -O0 -g
 
 # Optimization flags
@@ -77,10 +77,11 @@ FFLAGS += $(INCLUDE_FLAGS)
 
 # LDFLAGS
 #--------
-LDFLAGS_DEFAULT = -mkl
 LDFLAGS_OPENMP = -openmp
 LDFLAGS_ESMF = -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++
-LDFLAGS = $(LDFLAGS_DEFAULT) $(LDFLAGS_OPENMP)
+LDFLAGS_NETCDF = # let module system handle this on xc50s
+LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
+LDFLAGS = $(LDFLAGS_DEFAULT) 
 ifeq ($(COMPILE_WITH_ESMF),1)
 LDFLAGS += $(LDFLAGS_ESMF)
 endif

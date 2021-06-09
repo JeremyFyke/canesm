@@ -90,10 +90,11 @@ class atmosphere_stage(stage):
 
     cpp_config_file = experiment.atmosphere_config_file
     cpp_sizes_file = experiment.atmosphere_sizes_file
+    mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
     build_target = f'AGCM.{experiment.name}'
     make_arguments = ' '.join([
       '-j',
-      f'MKMF_TEMPLATE={platform.mkmf_template}',
+      f'MKMF_TEMPLATE={mkmf_template}',
       f'CPP_CONFIG_FILE={cpp_config_file}',
       f'CPP_SIZES_FILE={cpp_sizes_file}',
       f'AGCM_EXE={build_target}'
@@ -120,8 +121,9 @@ class coupler_stage(stage):
   def build(self, platform, experiment):
 
     build_target = f'CPL.{experiment.name}'
+    mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
     make_arguments = ' '.join([
-      f'MKMF_TEMPLATE={platform.mkmf_template}',
+      f'MKMF_TEMPLATE={mkmf_template}',
       f'CPL_EXE={build_target}'
     ])
 
