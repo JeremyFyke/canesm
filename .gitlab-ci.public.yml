@@ -1,7 +1,7 @@
 image: cccma/canesm-docker
 
 stages:
-#  - merge
+  - merge
 #  - lint
   - build
 #  - regression
@@ -12,20 +12,20 @@ variables:
   INTEGRATOR: $CI_PROJECT_DIR/external-ci/integrate-ci.py
   UPSTREAM_BRANCH: develop_canesm
 
-#merge_upstream:
-#  before_script: &setup_upstream
-#    - git submodule update --init --recursive > /dev/null
-#    - git remote add upstream https://gitlab.com/cccma/canesm.git
-#    - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$name.git'
-#    - git fetch upstream > /dev/null
-#    - git submodule foreach --recursive "git fetch upstream" > /dev/null
-#  stage: merge
-#  script:
-#    - git merge upstream/$UPSTREAM_BRANCH 
-#        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
-#    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH" 
-#        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
-#
+merge_upstream:
+  before_script: &setup_upstream
+    - git submodule update --init --recursive > /dev/null
+    - git remote add upstream https://gitlab.com/cccma/canesm.git
+    - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$name.git'
+    - git fetch upstream > /dev/null
+    - git submodule foreach --recursive "git fetch upstream" > /dev/null
+  stage: merge
+  script:
+    - git merge upstream/$UPSTREAM_BRANCH 
+        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
+    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH" 
+        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
+
 #lint:
 #  before_script:    
 #    - git submodule update --init --recursive > /dev/null
