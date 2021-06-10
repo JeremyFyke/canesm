@@ -115,7 +115,7 @@ cp ~/canesm/CCCma_tools/container/tools/canesm.cfg .
 
 # Launch the bash compilation script
 
-sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_compile_cedar
+sbatch --account=XXX ~/canesm/CCCma_tools/container/tools/batch_compile_cedar
 ```
 
 where `XXX` is your account or resource allocation.
