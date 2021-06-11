@@ -172,9 +172,14 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
         else if (DSL(I) > 0.0) then
           !ALVSG(I) = ALGDV(I)
           !ALIRG(I) = ALGDN(I) 
-          ALVSG(I) = - ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I) 
-          ALIRG(I) = - ((ALGWN(I) - ALGDN(I)) / DELTAZ) * DSL(I) + ALGWN(I)
-          !ALVSG(I) = ALGWV(I) / 0 
+          ! ALVSG(I) = - ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I) 
+          ! ALIRG(I) = - ((ALGWN(I) - ALGDN(I)) / DELTAZ) * DSL(I) + ALGWN(I)
+          ALVSG(I) = MAX(- ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I), &
+                     THLIQ(I,1) * (ALGWV(I) - ALGDV(I)) / 0.04 + &
+                     ALGDV(I) - 5.50 * (ALGWV(I) - ALGDV(I))) 
+          ALIRG(I) = MAX(- ((ALGWN(I) - ALGDN(I)) / DELTAZ) * DSL(I) + ALGWN(I), &
+                     THLIQ(I,1) * (ALGWN(I) - ALGDN(I)) / 0.04 + &
+                     ALGDN(I) - 5.50 * (ALGWN(I) - ALGDN(I)))
         else
           ALVSG(I) = THLIQ(I,1) * (ALGWV(I) - ALGDV(I)) / 0.04 + &
                      ALGDV(I) - 5.50 * (ALGWV(I) - ALGDV(I))
