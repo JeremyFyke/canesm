@@ -55,29 +55,29 @@ done
 [[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$runid" ]]               && { echo "runid must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$config" ]]              && { echo "config must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
 
 #=========================
 # Set inherited variables
 #=========================
 # define target names
-agcm_target=${EXEC_STORAGE_DIR}/mc_${runid}_ab
-cpl_target=${EXEC_STORAGE_DIR}/mc_${runid}_cpl.exe
+agcm_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_ab
+cpl_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_cpl.exe
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
-agcm_namelist=${WRK_DIR}/config/modl.dat_${runid}
+agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
 
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
 cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 
 # determine the targets for this config, and if necessary, determine what to compile
-case $config in
+case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
          generate_cpp_files=1; 
          [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
@@ -86,7 +86,7 @@ case $config in
          [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
    OMIP) targets="$nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && compile_nemo=1 ;;
-      *) echo "Unknown 'config' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
+      *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
 echo "compile_diags=$compile_diags"
 echo "compile_atmos=$compile_atmos"
@@ -104,7 +104,7 @@ source $compilation_env_file
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $runid compile canesm.cfg compile_${runid}
+    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
 
@@ -337,7 +337,7 @@ if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compil
         save_year=$(echo $start_year | awk '{printf "%04d", $1}')
         save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
     fi
-    stored_exe_dir=mc_${runid}_${save_year}_m${save_mnth}_exes
+    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
 
     # create exe directory and save
     #------------------------------
