@@ -5,5 +5,7 @@ export F_UFMTENDIAN='big'
 export OMP_STACKSIZE=1G
 # -- Increase stack size limit
 ulimit -s unlimited
-#
-export OMP_NUM_THREADS=2
+
+export PMI_NO_FORK=1
+export PMI_NO_PREINITIALIZE=1
+export OMP_NUM_THREADS=1

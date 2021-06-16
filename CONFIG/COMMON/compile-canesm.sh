@@ -11,6 +11,7 @@ Usage='Usage:
   -c compile CanCPL
   -n compile CanNEMO
   -f force a clean compilation
+  -l copy the code compile code locally, as opposed to in the source repository
   -h display this usage message!
 
   If none of the flags are specified, compile all components for the config specified in the 
@@ -28,6 +29,7 @@ compile_diags=0
 compile_atmos=0
 compile_cpl=0
 compile_nemo=0
+local_compilation=0
 user_defined_compilation=0
 generate_cpp_files=0
 clean_compile=0
@@ -38,6 +40,7 @@ while [[ "$#" -gt 0 ]] ; do
         -c) compile_cpl=1;   user_defined_compilation=1 ;;
         -n) compile_nemo=1;  user_defined_compilation=1 ;;
         -f) clean_compile=1 ;;
+        -l) local_compilation=1 ;;
         -h) echo $Usage; exit ;;
          *) echo "Ignoring $1! The jobstring is no longer required!" ;;
     esac
@@ -92,6 +95,16 @@ echo "compile_diags=$compile_diags"
 echo "compile_atmos=$compile_atmos"
 echo "compile_cpl=$compile_cpl"
 echo "compile_nemo=$compile_nemo"
+
+# determine where the compilation will happen
+if (( local_compilation == 1 )); then
+    # compile locally
+    canesm_src="$(pwd)/canesm"
+    cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
+else 
+    # compile in the source location
+    canesm_src=${CANESM_SRC_ROOT}
+fi
 
 #==================================
 # Setup the compilation environment
@@ -158,7 +171,7 @@ if (( compile_diags == 1 )) ; then
     fi
 
     if (( candiag_ref_exists == 1 )); then
-        user_candiag_src=${CANESM_SRC_ROOT}/CanDIAG
+        user_candiag_src=${canesm_src}/CanDIAG
         user_tmp_md5sum_file=${WRK_DIR}/.user_candiag_md5sums
         ref_tmp_md5sum_file=${WRK_DIR}/.ref_candiag_md5sums
         candiag_updates=0
@@ -183,7 +196,7 @@ if (( compile_diags == 1 )) ; then
     fi
 
     # if there are differences, recompile, else use precompiled version
-    CanDIAG_build_dir=${CANESM_SRC_ROOT}/CanDIAG/build
+    CanDIAG_build_dir=${canesm_src}/CanDIAG/build
     cd $CanDIAG_build_dir
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
@@ -222,7 +235,7 @@ fi
 #---------------
 if (( compile_atmos == 1 )) ; then
     echo "Compiling CanAM..."
-    AGCM_build_dir=${CANESM_SRC_ROOT}/CanAM/build
+    AGCM_build_dir=${canesm_src}/CanAM/build
 
     if (( clean_compile == 1 )); then
         ( cd $AGCM_build_dir; make clean 2> /dev/null) # hide warnings from make caused by zero arguments
@@ -244,7 +257,7 @@ fi
 #----------------
 if (( compile_cpl == 1 )) ; then
     echo "Compiling CanCPL..."
-    CPL_build_dir=${CANESM_SRC_ROOT}/CanCPL/build
+    CPL_build_dir=${canesm_src}/CanCPL/build
 
     if (( clean_compile == 1 )); then
         ( cd $CPL_build_dir; make clean 2> /dev/null ) # hide warnings from make caused by zero arguments
@@ -267,7 +280,7 @@ if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
-    NEMO_repo_path=${CANESM_SRC_ROOT}/CanNEMO
+    NEMO_repo_path=${canesm_src}/CanNEMO
     nemo_opts=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
     nemo_opts+=(    cfg=${nemo_config} )
@@ -277,6 +290,7 @@ if (( compile_nemo == 1 )) ; then
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
+    (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
     # compile and save nemo executable
     # Note: we may prefer to save the executable in the same way as the other executables
@@ -291,18 +305,19 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 # Store Executables (ocean done within build-nemo)
 #================================================
-# create symlinks to build directories and store required executables
-if (( compile_atmos == 1 )) ; then
-    rm -f build_agcm    ; ln -s $AGCM_build_dir build_agcm
-    rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target
-fi
-if (( compile_cpl == 1 )) ; then
-    rm -f build_coupler ; ln -s $CPL_build_dir build_coupler
-    rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target
-fi
-if (( compile_diags == 1 )) ; then
-    rm -f build_diag    ; ln -s $CanDIAG_build_dir build_diag
-    rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir
+if (( local_compilation == 1 )); then
+    # hard copy executables 
+    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/AGCM $agcm_target
+    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/CPL $cpl_target
+    (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
+
+    # clean up temporary local repo
+    rm -rf ${canesm_src} 
+else
+    # use links
+    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target ; }
+    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target ; }
+    (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 
 #========================================================================
