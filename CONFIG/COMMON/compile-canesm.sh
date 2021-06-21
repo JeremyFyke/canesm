@@ -4,27 +4,30 @@ set -e
 
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [agcm_nl=/path/to/agcm/crit/parm/namelist]
 
-  -d compile CanDIAG
-  -a compile CanAM
-  -c compile CanCPL
-  -n compile CanNEMO
-  -f force a clean compilation
-  -l copy the code compile code locally, as opposed to in the source repository
-  -h display this usage message!
+  Flags:
+      -d compile CanDIAG
+      -a compile CanAM
+      -c compile CanCPL
+      -n compile CanNEMO
+      -f force a clean compilation
+      -l copy the code compile code locally, as opposed to in the source repository
+      -h display this usage message!
 
   If none of the flags are specified, compile all components for the config specified in the 
-  configuration file, reusing files that may have already been generated.
-'
-#======================
-# Set Default variables
-#======================
-canesm_cfg_file=canesm.cfg
+  main config file, reusing files that may have already been generated.
 
-#==============
-# Parse CL Args
-#==============
+  Arguments:
+    config_file :   (optional) file containing the configuration parameters to be used in this compilation.
+                               Defaults to canesm.cfg in the current working directory.
+    agcm_nl     :   (optional) namelist file containing critical agcm parameters that is used to generate
+                               a consistent cpp key "sizes" file to be used in the agcm compilation.
+                               Defaults to config/modl.dat_${runid} in the current working directory.
+'
+#=====================
+# Set Default Options
+#=====================
 compile_diags=0
 compile_atmos=0
 compile_cpl=0
@@ -33,23 +36,52 @@ local_compilation=0
 user_defined_compilation=0
 generate_cpp_files=0
 clean_compile=0
-while [[ "$#" -gt 0 ]] ; do
-    case $1 in
-        -d) compile_diags=1; user_defined_compilation=1 ;;
-        -a) compile_atmos=1; user_defined_compilation=1 ;;
-        -c) compile_cpl=1;   user_defined_compilation=1 ;;
-        -n) compile_nemo=1;  user_defined_compilation=1 ;;
-        -f) clean_compile=1 ;;
-        -l) local_compilation=1 ;;
-        -h) echo $Usage; exit ;;
-         *) echo "Ignoring $1! The jobstring is no longer required!" ;;
+
+#==============
+# Parse CL Args
+#==============
+# FLAGS
+while getopts dacnflh opt; do
+    case $opt in
+        d) compile_diags=1; user_defined_compilation=1 ;;
+        a) compile_atmos=1; user_defined_compilation=1 ;;
+        c) compile_cpl=1;   user_defined_compilation=1 ;;
+        n) compile_nemo=1;  user_defined_compilation=1 ;;
+        f) clean_compile=1      ;;
+        l) local_compilation=1  ;;
+        h) echo $Usage; exit    ;;
+        ?) echo $Usage; exit 1  ;;
     esac
-    shift
+done
+shift $(( OPTIND - 1 ))
+
+# ARGUMENTS
+for arg in "$@"; do
+    case $arg in
+        *=*)
+            var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+            val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+            case $var in
+                config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
+                    agcm_nl) user_agcm_namelist="$val"   ;; # user defined agcm_namelist file
+                          *) echo "Invalid command line arg --> $arg <--"
+                             echo $Usage
+                             exit 1 ;;
+            esac ;;
+          *) echo "Invalid command line arg --> $arg <--"
+             echo $Usage
+             exit 1 ;;
+    esac
 done
 
-#========================
-# Source config settings 
-#========================
+#===================================
+# Source high level config settings 
+#===================================
+if [[ -z "$user_canesm_cfg_file" ]]; then
+    canesm_cfg_file=canesm.cfg
+else
+    canesm_cfg_file=$user_canesm_cfg_file
+fi
 . ${canesm_cfg_file}
 
 # Make sure the compilation script has the correct variables
@@ -73,7 +105,11 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 # define the namelist that contains AGCM settings
 #   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
-agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
+if [[ -z "$user_agcm_namelist" ]]; then
+    agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
+else
+    agcm_namelist=${user_agcm_namelist}
+fi
 
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
@@ -100,6 +136,7 @@ echo "compile_nemo=$compile_nemo"
 if (( local_compilation == 1 )); then
     # compile locally
     canesm_src="$(pwd)/canesm"
+    echo "compiling in a local, temporary, source location: $canesm_src"
     cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
 else 
     # compile in the source location
