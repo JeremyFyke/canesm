@@ -77,8 +77,9 @@ pervasive style changes:
    * Subroutines and functions outside of modules must have ``implicit none``
    * Custom implicit rules (e.g. ``implicit real, (a-b)`` are not allowed)
 
-#. Variables in a subroutine or function signature* must be declared on their own line
-   with explicit type, ``intent``, and documentation
+#. Variables in a subroutine or function signature must be declared on their own line
+   with explicit type, ``intent``, and documentation (where "signature" refers to 
+   variables/objects sent in through the ``subroutine``/``function`` call.)
 
    .. code-block:: fortran
 
@@ -90,7 +91,27 @@ pervasive style changes:
                                        !! at the midpoint of the cell.
        end subroutine mysub
 
-   * "*signature*" refers to the variables/objects sent in through the ``subroutine``/``function`` call
+   Developers unfamiliar with the ``intent`` keyword are encouraged to reference online resources for
+   detailed examples or explanations (i.e. see `here <https://software.intel.com/content/www/us/en/develop/documentation/fortran-compiler-oneapi-dev-guide-and-reference/top/language-reference/a-to-z-reference/h-to-i/intent.html>`_, `here <http://www.personal.psu.edu/jhm/f90/statements/intent.html>`_
+   or `here <https://pages.mtu.edu/~shene/COURSES/cs201/NOTES/chap07/intent.html>`_)
+   but in summary, ``intent`` is used to define the *intended* use of an argument within a ``function`` or ``subroutine``,
+   and helps the compiler pick up potential bugs. When defining the ``intent``, it can take the following three values - 
+   ``in``, ``out``, or ``inout``, where:
+
+      * ``intent(in)`` - the argument should *only* be used to pass information **into** the routine (i.e. the value should not be changed)
+      * ``intent(out)`` - the argument should *only* be used to pass information **out** of the routine (i.e. it is meant to **just** hold a result)
+      * ``intent(inout)``- the argument can be used to carry information **into and out** of the routine (i.e. sending a variable that is used in a calculation and then updated)
+
+   Additionally, it should be noted that:
+        
+      * while ``intent`` *helps* compilers pick up potential bugs, when routines don't have explicit ``interface`` blocks, or 
+        exist within a ``module``, they are unable to pick up ``intent`` violations in nested routine calls as they have 
+        no way of checking that the routine signatures match.
+
+      * when *not used*, the compilers *generally* assume that the variables should be *treated* as ``intent(inout)`` - but it
+        must be explicitly stated that they are **not exactly equivalent** (interested readers who wish to go down a 
+        technical rabbit hole can being 
+        `here <https://stackoverflow.com/questions/2880537/fortran-intentinout-versus-omitting-intent>`_) .
 
 #. Array variables should be declared using the ``dimension`` attribute
 
