@@ -308,7 +308,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   !! \f$ U_{a,actual,NH_4} = (\Delta_{WP} - U_{p,NH_4} - U_{p,NO_3} \frac{U_{a,pot,NH_4}} {U_{a,pot,NH_4} + U_{a,pot,NO_3}}),\f$
   !! \f$ U_{a,actual,NO_3} = (\Delta_{WP} - U_{p,NH_4} - U_{p,NO_3} \frac{U_{a,pot,NO_3}} {U_{a,pot,NH_4} + U_{a,pot,NO_3}})\f$
   !! if \f$ (\Delta_{WP} > U_{p,NH_4} + U_{p,NO_3}) \cap (\Delta_{WP} < U_{p,NH_4} + U_{p,NO_3} + U_{a,pot,NH_4} + U_{a,pot,NO_3}) \f$
-  !! \f$ U_{a,actual,NH_4} = \frac{U_{a,pot,NH_4}}, U_{a,actual,NO_3} = \frac{U_{a,pot,NO_3}} \f$ if \f$ (\Delta_{WP} \geq U_{p,NH_4} + U_{p,NO_3} + U_{a,pot,NH_4} + U_{a,pot,NO_3})\f$
+  !! \f$ U_{a,actual,NH_4} = U_{a,pot,NH_4}, U_{a,actual,NO_3} = U_{a,pot,NO_3} \f$ if \f$ (\Delta_{WP} \geq U_{p,NH_4} + U_{p,NO_3} + U_{a,pot,NH_4} + U_{a,pot,NO_3})\f$
   do j = 1,icc
      do i = il1,il2
 
