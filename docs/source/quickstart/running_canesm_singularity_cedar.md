@@ -4,8 +4,8 @@
 
 This document provides instructions for running the CanESM5 model on the Compute Canada machine *Cedar*. It is an opinionated guide that suggests a recommended approach. These instructions are likely relevant to other Compute Canada systems, but it has not been tested.
 
-To enable external use of the model, CanESM5 has been ported to compile with the GNU compiler, and a Docker container established. At 
-the time of writing, the relevant CanESM5 branch is `gcc-compile`. 
+To enable external use of the model, CanESM5 has been ported to compile with the GNU compiler, and a Docker container established. Tagged versions of 
+the model should have been tested to function on Cedar. There is no guarantee for non-tagged versions. At the time of writing, the latest tagged version verfied on Cedar is v5.0.9.
 
 Working on Cedar requires converting the CanESM Docker container to singularity, and also interacting with the SLURM workload 
 manage, as well as several other customizations to sequencing required to run on Compute Canada. 
@@ -21,7 +21,7 @@ the code runs correctly. This is strictly an alpha testing project with no guara
 
 ### Get the source code
 
-- Recursively clone the CanESM source code and checkout the `gcc-compile` branch. We'll put the source code in our home directory as it is small, we want to keep it permanently, and home has relatively fast access.
+- Recursively clone the CanESM source code and checkout the commit for `v5.0.9`. We'll put the source code in our home directory as it is small, we want to keep it permanently, and home has relatively fast access.
 
 ```
 cd ~/
@@ -29,7 +29,7 @@ git clone --recursive https://gitlab.com/cccma/canesm
 cd canesm
 
 # Use a utility script to checkout the same branch across submodules
-CCCma_tools/tools/git-scheckout gcc-compile
+CCCma_tools/tools/git-scheckout v5.0.9
 ```
 
 - Note, you might want to clone from `git@gitlab.com:cccma/canesm.git` instead. This will avoid having to enter your password on every push. It requires setting up SSH keys and entering your public SSH key into gitlab ([see here](https://docs.gitlab.com/ee/ssh/)). 
@@ -77,8 +77,11 @@ of the image from existing users).
 cd ~/project/$USER
 mkdir -p canesm_input_data/piControl
 cd canesm_input_data/piControl
-wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config/*
+wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config_04-06-2021/*
 ```
+
+The `pdSST-pdSIC` experiment from PAMIP is also available (ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_pamip_config/). Forcing for other
+CMIP6 experiments can be made available.
 
 ## Compiling the source code
 
@@ -168,7 +171,7 @@ The runtime configuration of the model must match the compilation options, input
 
 ### Configuring simulation length
 
-The specified length of the simulation must match between CanNEMO and CanAM. 
+Note, if you use the `batch_run_cedar` script below, the timers will be configured automatically. The information below is provded to help users customize the simulation step-size, if they so desire. The specified length of the simulation must match between CanNEMO and CanAM. 
 
 - The number of CanNEMO steps is specified in the NEMO `namelist` file (found in the input directory). For CanESM5, the nemo timestep is 1 hour, and the number of steps is specified in hours (e.g. 8760 steps for 1 year). 
 
@@ -234,11 +237,12 @@ time srun -n 42 -l --multi-prog run.conf
 
 An interim series of diagnostics has been put it place to provide a basic level of usable netcdf output from the model. In summary:
 
-- `canesm/CCCma_tools/container/tools/batch_diag_cedar` is a batch script that will run these diagnostics.
+- `canesm/CCCma_tools/container/tools/batch_diag_cedar` is a batch script that will run these diagnostics. This is automatically launched by
+`batch_run_cedar` at the end of each year of simulation, but it can also be submitted by itself, if the output is available.
 - `canesm/CCCma_tools/container/tools/basic_diag` is the underlying diagnostics script that will:
     - rebuild the NEMO NetCDF files from individual tiles to global files (via `rebuild_nemo.exe`).
     - rebuild the CanAM CCCma binary formatted output from individual tiles to global files (via `candiag_mwe.exe`).
     - Compute monthly mean 2D variables output in NetCDF (via `candiag_mwe.exe`).
     - Use modified CCCma diagnostic recipes to compute monthly mean 3D temperature and wind fields (via `temp_recipe` and `winds_recipe`).
-    - Convert the 3D CCCma binary files to NetCDF format, using the `ccc2nc_linux` utility (note, this is currently not compiled, and a container-compatiable compiled version can temporarily be obtained from: ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/ccc2nc_linux)   
+    - Convert the 3D CCCma binary files to NetCDF format, using the `ccc2nc_linux` utility (note, this is currently not compiled, and a container-compatiable compiled version can temporarily be obtained from: ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/ccc2nc_linux, and placed in the run bin directory)   
   
