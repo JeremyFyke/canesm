@@ -240,12 +240,12 @@ if (( compile_diags == 1 )) ; then
 
         # check if the reference library was previously linked in
         if [[ -L "bin" ]]; then
-            make clean
+            make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
         # clean if user requested it
         if (( clean_compile == 1 )); then 
-            make clean
+            make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
         # link in necessary make template
@@ -259,7 +259,7 @@ if (( compile_diags == 1 )) ; then
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
-        make clean # clean existing dirs/links
+        make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
         ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
         ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
