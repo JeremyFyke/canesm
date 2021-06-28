@@ -189,9 +189,31 @@ Making Changes
            As part of this merge request, please provide a link to the submodule 
            MRs as part of the *main* MR at the super repo level. 
 
+    To help in writing up a clear merge request, the ``CanESM_Merge_Request``
+    template has been provided and can be selected from the "Choose a template"
+    drop down menu.
+
+    For additional guidance on opening and writing merge requests, please
+    consult the following documentation:
+
+      1. (internal use only) From ``gitlab.science``: `How to create a merge request <https://gitlab.science.gc.ca/help/gitlab-basics/add-merge-request.md>`_.
+         
+           * *Note* that when making a merge request from a user fork, the
+             merge request should be initiated *from the fork*. Confirm that the
+             target branch is on the upstream/central repository (see 'Select
+             target project' drop down menu).
+      2. From ``gitlab``: `How to create a merge request <https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html>`_. 
+
+           * *Note* that this documentation is more comprehensive than that on
+             ``gitlab.science``, but not all the features laid out here are
+             available for internal merge requests
+
+      3. `Markdown Guide <https://about.gitlab.com/handbook/markdown-guide/>`_ - for formatting your merge request
+
     Upon approval of your changes, and a passing of a Continuous
     Integration (CI) pipeline, your code may be officially
     accepted and merged into ``develop_canesm``.
+
 
 Deleting old branches
 ^^^^^^^^^^^^^^^^^^^^^

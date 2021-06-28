@@ -74,7 +74,7 @@ range="${date1}_${date2}"
 fout="${runid}_${range}_${TRUEHOST}_job"
 
 # Create the job
-stamp=`date "+%j%H%M%S"$$`
+stamp=$(date "+%j%H%M%S"$$)
 jobdefs=jobdefs_modljob_$stamp
 modljob_sfx=modljob_${TRUEHOST}_$stamp
 
@@ -93,66 +93,104 @@ rm -f $jobdefs
 pushd $make_job_temp_dir
 
 #-- AGCM namelist
-target_agcm_nl=${WRK_DIR}/modl.dat_${runid}
-target_agcm_nl_basename=$(basename ${target_agcm_nl})
+if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
+    # determine which namelist we are using and copy into temp directory
+    agcm_namelist_basename="modl.dat"
+    if [[ -f "${WRK_DIR}/${agcm_namelist_basename}_${runid}" ]]; then
+        # there is an existing namelist in the run directory - use that
+        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid} 
+    else
+        # we need to extract 'modl.dat' from repo
+        agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
+        if [[ "$runmode" == *"MAM"* ]]; then
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
+        elif [[ "$runmode" == "CanESM-chem-init" ]]; then
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_canesm_chem_init
+        else 
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename} 
+        fi
+    fi
+    cp $agcm_namelist $agcm_namelist_basename
 
-# determine the number of radiative forcing calls
-# 	Note: this is currently duplicated in the basefile
-case $RF_SCENARIO in
-   	SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
-     				2XCO2) NRFP=1 ;;
-   				  2X4XCO2) NRFP=2 ;;
-			   4XCO2_GHAN) NRFP=2 ;;
-    		  	   CFMIPA) NRFP=3 ;;
-    			   AERORF) NRFP=6 ;;
-     			    PAMRF) NRFP=6 ;;
-         			    *) NRFP=1 ;;
-esac
+    # determine the number of radiative forcing calls
+    # 	Note: this is currently duplicated in the basefile
+    case $RF_SCENARIO in
+        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
+                        2XCO2) NRFP=1 ;;
+                      2X4XCO2) NRFP=2 ;;
+                   4XCO2_GHAN) NRFP=2 ;;
+                       CFMIPA) NRFP=3 ;;
+                       AERORF) NRFP=6 ;;
+                        PAMRF) NRFP=6 ;;
+                            *) NRFP=1 ;;
+    esac
 
-# if iyear is populated make name consistent with namelist param
-[[ -n $iyear ]] && IYEAR=$iyear
+    # make the modifications
+    mod_nl ${agcm_namelist_basename}  ntld            \
+                                ntlk            \
+                                ntwt            \
+                                initpool        \
+                                lndcvrmod       \
+                                lndcvr_offset   \
+                                ilev            \
+                                levs            \
+                                lmt             \
+                                lonsld          \
+                                nlatd           \
+                                lond            \
+                                lonsl           \
+                                nlat            \
+                                lon             \
+                                ntrac           \
+                                ntraca          \
+                                ioztyp          \
+                                ioxtyp          \
+                                iyear           \
+                                nnode_a         \
+                                NRFP            \
+                                delt            \
+                                ksteps          \
+                                isbeg           \
+                                israd           \
+                                issp            \
+                                isgg            \
+                                istr            \
+                                icsw            \
+                                iclw            \
+                                ishf            \
+                                isst        
 
-# make the modifications
-cp $target_agcm_nl $target_agcm_nl_basename
-mod_nl $target_agcm_nl_basename ioztyp     \
-                                ioxtyp     \
-                                IYEAR      \
-                                NRFP       \
-                                nnode_a    \
-                                lndcvrmod
+    # save modified namelist and store copy in working directory
+    cp ${agcm_namelist_basename} ${WRK_DIR}/${agcm_namelist_basename}_${runid}
+    save ${agcm_namelist_basename} ${agcm_namelist_basename}_${runid}
+    unset NRFP
 
-# save modified namelist and overwrite the original (unmod'd version)
-cp -f $target_agcm_nl_basename $target_agcm_nl
-save $target_agcm_nl_basename $target_agcm_nl_basename
-unset NRFP
-unset IYEAR
+    #-- CanCPL namelist
+    # determine the ocean dimensions
+    case $nemo_config in
+          *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
+        *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
+    esac
 
-#-- CanCPL namelist
-# determine the ocean dimensions
-case $nemo_config in
-	  *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
-	*_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
-esac
+    # make the modifications
+    env_runid=$runid # Make a copy to match variable in CanCPL namelist
+    cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./
+    mod_nl nl_coupler_par windstress_remap              \
+                          landfrac_bug                  \
+                          cpl_rs_abort_if_missing_field \
+                          bulk_in_cpl                   \
+                          _char_env_runid               \
+                          couple_serial                 \
+                          nlon_o                        \
+                          nlat_o
+    save nl_coupler_par nl_coupler_par
+    unset env_runid
+    unset nlon_o
+    unset nlat_o
 
-# make the modifications
-env_runid=$runid # Make a copy to match variable in CanCPL namelist
-cp $CCRNSRC/CanESM/CanCPL/lib/nl_coupler_par ./
-mod_nl nl_coupler_par windstress_remap              \
-                      landfrac_bug                  \
-                      cpl_rs_abort_if_missing_field \
-                      bulk_in_cpl                   \
-                      _char_env_runid               \
-                      couple_serial                 \
-                      nlon_o                        \
-                      nlat_o
-save nl_coupler_par nl_coupler_par
-unset env_runid
-unset nlon_o
-unset nlat_o
-
-#TODO: add namelist configuration from other tools here
-# (i.e. inline nl and phys parm nl in save/tapeload restarts)
-
+    #TODO: add namelist configuration from other tools here
+    # (i.e. inline nl and phys parm nl in save/tapeload restarts)
+fi
 popd
 
 #------------------------------------------------------------------
