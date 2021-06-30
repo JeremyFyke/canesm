@@ -7,15 +7,17 @@ Compute Canada machine *Cedar*. It is an opinionated guide that suggests a
 recommended approach. These instructions are likely relevant to other Compute
 Canada systems, but it has not been tested.
 
-To enable external use of the model, CanESM5 has been ported to compile with
-the GNU compiler, and a Docker container established. Tagged versions of the
-model should have been tested to function on Cedar. There is no guarantee for
-non-tagged versions. At the time of writing, the latest tagged version verfied
-on Cedar is v5.0.9.
+To enable external use of the model, `CanESM` has been ported to compile with
+the GNU compiler, and suitable `Docker` and `Singularity` containers created.
+Tagged versions of the model should have been tested to function on Cedar.
+There is no guarantee for non-tagged versions. At the time of writing, the
+latest tagged version verfied on Cedar is v5.0.9.
 
-Working on Cedar requires converting the CanESM Docker container to
-singularity, and also interacting with the SLURM workload manage, as well as
-several other customizations to sequencing required to run on Compute Canada. 
+Working with `CanESM` on Cedar requires working with [singularity](https://sylabs.io/) and
+interacting with the [SLURM workload manage](https://slurm.schedmd.com/documentation.html).
+For information on these software, interested readers are directored to the provided links, as
+as the [Cedar specific](https://docs.computecanada.ca/wiki/Cedar) and more general 
+[Compute Canada](https://docs.computecanada.ca/wiki/Compute_Canada_Documentation) wiki. 
 
 We are going to use the space `~/project/$USER` to store some persistent data,
 and we'll put some important files in `$HOME`. You may changes this if you so
@@ -24,7 +26,7 @@ periodically deleted).
 
 For setting up a model run, we are going to use the `~/scratch` space, which is
 temporary space that can handle lots of data (note, data here will be deleted
-after 60 days or so). For CanESM, we often use the concept of a `RUNID` as a
+after 60 days or so). For `CanESM`, we often use the concept of a `RUNID` as a
 unique identifier of an individual run. We normally create a dedicated
 directory to work in for each `RUNID`.
 
@@ -32,95 +34,176 @@ directory to work in for each `RUNID`.
 no support whatsoever available for using CanESM. We do not certify that
 the code runs correctly. This is strictly an alpha testing project with no guarantees whatsoever.**
 
-## Basic requirements
+## Initial Setup (One Time)
 
 ### Get the source code
 
-- Recursively clone the CanESM source code and checkout the commit for
-  `v5.0.9`. We'll put the source code in our home directory as it is small, we
+- Recursively clone the CanESM source code and checkout the desired _tag_ for
+  the model. We'll put the source code in our home directory as it is small, we
   want to keep it permanently, and home has relatively fast access.
 
-   ```
+   ```bash
    cd ~/
+   # clone the code and the desired submodules
    git clone --recursive https://gitlab.com/cccma/canesm
+   ```
+
+   - Note, you might want to clone from `git@gitlab.com:cccma/canesm.git` instead.
+     This will avoid having to enter your password on every push. It requires
+     setting up SSH keys and entering your public SSH key into gitlab 
+     ([see here](https://docs.gitlab.com/ee/ssh/)). 
+
+  <br/>
+
+  Once the code is cloned, you should check out an appropriate tag. To see what
+  tags are available run `git tag` within the repository, or check the tags
+  [on the gitlab repository](https://gitlab.com/cccma/canesm/-/tags). It should be noted
+  that by convention, tags are created across all sub-repos, as well as the
+  `canesm` super-repo. The tags are the most tested versions of `CanESM` and 
+  represent stable versions of the model. However, only tags `v5.0.9` and newer are 
+  suitable to be ran on Cedar, and as of writing this,`v5.0.9` is the 
+  recommended tag for use on Cedar.
+
+   ```bash
+   # checkout the desired tag across the submodules
    cd canesm
 
    # Use a utility script to checkout the same branch across submodules
    CCCma_tools/tools/git-scheckout v5.0.9
    ```
 
-- Note, you might want to clone from `git@gitlab.com:cccma/canesm.git` instead.
-  This will avoid having to enter your password on every push. It requires
-  setting up SSH keys and entering your public SSH key into gitlab 
-  ([see here](https://docs.gitlab.com/ee/ssh/)). 
+### Add Tools to your `$PATH`
+To help with the setup/development and running of `CanESM`, it is advised to 
+add a few things to your environment.
 
-- You may wish to modify your path variable to include the locations of useful
-  CanESM scripts. For example in `~/.bashrc` you can set path:
+1. CCCma "_s scripts_"
 
-  ```
-  export PATH=$PATH:$HOME/canesm/CCCma_tools/tools
-  ```
-  which will afford you access to many useful tools used to manage the `canesm` 
-  super repository
+   As discussed,[here](https://canesm.readthedocs.io/en/latest/canesm-vcs/canesm-vcs.html),
+   these scripts help manage all the sub-repos across the super-repo. To get these, add the
+   following to your `.bashrc` (or execute every time you log in)
 
-- this will mean utilities like the git `s` commands (see `scheckout` above),
-  and other utility scripts are available.
+   ```bash
+   export PATH=${PATH}:/path/to/cloned/canesm/CCCma_tools/tools
+   ```
 
-### Build the singularity image (once)
+2. `setup-containerized-canesm`
 
-- The model is compiled and run inside a Docker or Singularity container, which
-  provides all the required dependencies. Using the container alleviates the
-  need to port the model dependencies to each individual HPC system. It is in
-  principle possible to compile the model on the native HPC. However, then all
-  dependencies must be met, including the ESMF library. We do not provide
-  instructions for this, and assume use of the container. Singularity is
-  available on Compute Canada machines, is designed for HPC, and does not
-  significantly degrade performance relative to bare metal.
+   This tool was specifically designed to setup a _self-contained_ run, with
+   independent source code and a configured "run directory". This tool exists
+   at `/path/to/cloned/canesm/CCCma_tools/container/tools`, which _could_ be added
+   to your `$PATH`. However, that will add _all_ executable scripts in said 
+   directory, which could have unintented consequences. As such, the recommended
+   solution is to copy or link the file to your `~/bin` directory (making sure
+   that that directory is on your `PATH`). For example:
 
-The first step is to build the singularity image from the public Docker Hub
-image that we provide.  In order to build the container, you should create an
-interactive session on a compute-node first. We'll build the image in an
-interactive session, and since it is large we will save it in the project
-space.
+   ```bash
+    ln -s /path/to/cloned/canesm/CCCma_tools/container/tools/setup-containerized-canesm ~/bin/
+   ```
+
+### Get the Singularity image (once)
+
+The model is compiled and run inside a Docker or Singularity container, which
+provides all the required dependencies. Using the container alleviates the
+need to port the model dependencies to each individual HPC system. It is in
+principle possible to compile the model on the native HPC. However, then all
+dependencies must be met, including the ESMF library. We do not provide
+instructions for this, and assume use of the container. 
+  
+Singularity is available on Compute Canada machines, is designed for HPC, and
+does not significantly degrade performance relative to bare metal, and thus this guide
+recommends the use of Singularity - the `CanESM` container can be accessed 
+[here](https://cloud.sylabs.io/library/cccma/canesm/canesm-singularity) or
+by simply executing
 
 ```
-# start an interactive session and go to a tmpdir 
-salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
-cd $SLURM_TMPDIR
-
-# Build the singualrity image from the public Docker hub image
-singularity build canesm-docker_latest.sif docker://cccma/canesm-docker
-
-# Create a director to store the image for future use
-mkdir -p ~/project/$USER/singularity_images
-mv canesm-docker_latest.sif ~/project/$USER/singularity_images
-exit
+singularity pull --arch amd64 library://cccma/canesm/canesm-singularity:latest 
 ```
-
-- You only need to build the image once. From then on you can simply use this
-  image. (You might also be able to get a version
-  of the image from existing users).
 
 ### Download the Basic required input data
 
-- The basic input data needed to run CanESM is available on FTP for some
-  selected experiments. You need to download the data for the experiment that
-  you want to run. We typically use standard, CMIP define experiment names. The
-  example below is for the `piControl` experiment. This data also contains a
-  default restart file.
+The basic input data needed to run CanESM is available on FTP for some
+selected experiments. You need to download the data for the experiment that
+you want to run. We typically use standard, CMIP define experiment names. The
+example below is for the `piControl` experiment. This data also contains a
+default restart file.
 
-   ```
-   cd ~/project/$USER
-   mkdir -p canesm_input_data/piControl
-   cd canesm_input_data/piControl
-   wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config_04-06-2021/*
-   ```
+```
+cd ~/project/$USER
+mkdir -p canesm_input_data/piControl
+cd canesm_input_data/piControl
+wget ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_piControl_config_04-06-2021/*
+```
 
-  The `pdSST-pdSIC` experiment from PAMIP is also available
-  (ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_pamip_config/). Forcing
-  for other CMIP6 experiments can be made available.
+The `pdSST-pdSIC` experiment from PAMIP is also available
+(ftp://ftp.cccma.ec.gc.ca/pub/CCCMA/nswart/canesm5_pamip_config/). Forcing
+for other CMIP6 experiments can be made available.
 
-## Compiling the source code
+## Executing a Run
+Once you a stored version of `canesm`, the input data, and the required `singularity`
+image, you are ready to setup your first run. Which can be done by:
+
+### 1. Setup your run directory
+Provided you've added `setup-containerized-canesm` to a suitable location, it can be used to
+easily setup a suitable, _self-contained_ run directory for a desired `RUNID`. For details on using
+this script, see the interface via `-h`:
+
+```
+$ setup-containerized-canesm -h
+Setup containerized canesm run
+
+Creates a run directory for the given runid, using the defined repository/version, in the present working directory
+
+Usage: setup-containerized-canesm [-h] runid=RUNID repo=SOURCE_REPOSITORY version=VERSION
+
+RUNID                     : the alphanumeric string identifier for the given run.
+SOURCE_REPOSITORY         : the repository address/path that be cloned and used for the run.
+VERSION                   : the commit hash or branch-name to checkout for this run.
+```
+
+For example, to setup a run from `v5.0.9` from the main gitlab repository:
+```bash
+setup-containerized-canesm runid=canesm-test-run01 repo=git@gitlab.com:cccma/canesm.git version=v5.0.9
+
+```
+which would create a directory name `canesm-test-run01` in the `PWD`, with some useful directories and high level
+configuration files, such as `canesm.cfg`.
+
+_Note:_ this script clones down _another_ copy of the `canesm` source repository within the run directory. This 
+is done to allow the user to make changes/develop the source code with out affecting other on-going runs.
+
+### 2. Configure the run
+Once you run directory is setup, navigate into it and modify `canesm.cfg` as
+necessary for your run. As of writing this only two experiments are supported,
+`piControl` or `pdSST-pdSIC`, where the former is an ESM simulation using the
+ocean, atmosphere, and the coupler, while the latter is an AMIP simulation and
+only uses the atmosphere and ocean. To set which run you want, simply set the 
+`EXPERIMENT` variable within `canesm.cfg`. 
+
+Including `EXPERIMENT`, the most imporant variables to set are:
+
+- `CONTAINER_IMAGE`
+- `CC_ACCOUNT`
+- `EXPERIMENT`
+- `INPUT_DIR`
+- `START_YEAR` 
+- `STOP_YEAR`
+
+Once you have decided on these settings, pull in the necessary configuration files 
+by running:
+```bash
+bin/config-canesm
+```
+which will populate `${WRK_DIR}/config` with many different configuration files that 
+are used to compile/run the model.
+
+Note that informed/curious users can go into the resulting files in `config/` and 
+modify them further for their needs - some of the more important settings will
+be discussed below. With that said, to simply get one of the two experiments running,
+users can leave them as they are.
+
+### 3. Compile the source code
+
+COME BACK TO AFTER CREATING A GENERAL COMPILATION PAGE
 
 ### Compilation settings
 
