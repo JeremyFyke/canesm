@@ -1,5 +1,4 @@
-!   ---- Various model run-time parameters converted from update
-!        directives
+!   ---- Various model run-time parameters converted from update directives
 
 !   ---- Set the use of solar variability.
 #define with_solvar
@@ -8,19 +7,17 @@
 #define explvol
 
 !   ---- Set the (possible) use of modeling inland lakes.
-!   ---- These two choices are mutually exclusive and
-!   ---- an abort condition in the model checks for this.
-!   ---- In addition, neither should be set if not running
-!   ---- with a lake tile and an abort condition in the
-!   ---- model also checks for this.
+!   ---- These two choices are mutually exclusive and an abort condition in 
+!   ---- the model checks for this. In addition, neither should be set if not 
+!   ---- running with a lake tile and an abort condition in the model checks 
+!   ---- for this also.
 #undef flake
 #define cslm
 
 !   ---- Set the use of McICA
 #define use_mcica
 
-!   ---- Set the choice for surface albedo calculation (NOTE:
-!        mutually exclusive!).
+!   ---- Set choice for surface albedo calculation (NB: mutually exclusive!).
 #define salbtable
 #undef salbform1
 
