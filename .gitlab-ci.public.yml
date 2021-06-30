@@ -2,7 +2,7 @@ image: cccma/canesm-docker
 
 stages:
   - merge
-#  - lint
+  - lint
   - build
 #  - regression
 
@@ -26,13 +26,13 @@ merge_upstream:
     - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH" 
         || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
 
-#lint:
-#  before_script:    
-#    - git submodule update --init --recursive > /dev/null
-#  stage: lint
-#  script:
-#    - cd CanAM
-#    - python ../CCCma_tools/linter/fast.py
+lint:
+  before_script:    
+    - git submodule update --init --recursive > /dev/null
+  stage: lint
+  script:
+    - cd CanAM
+    - python ../CCCma_tools/linter/fast.py
 
 build:
   before_script: &merge_upstream
