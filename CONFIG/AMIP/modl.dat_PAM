@@ -4,7 +4,7 @@
 
 ! Variables read in by ingcm
 &INGCM
-  ksteps=12,        ! number of time-steps between coupling cycles
+  ksteps=96,        ! number of time-steps between coupling cycles
   kfinal=$kfinal,
   newrun=0,
   levs1=49,
@@ -13,10 +13,10 @@
   isgg=24,
   israd=96,
   isen=1,
-  iepr=0,          ! use this for debugging: write output every IEPR timesteps
+  iepr=0,           ! use this for debugging: write output every IEPR timesteps
   icsw=4,
   iclw=4,
-  isbeg=12,
+  isbeg=96,
   jlatpr=0,
   istr=24,
   ishf=4,
@@ -37,7 +37,7 @@
   SPOW=        1.,
   ILAUN=0,
 /
-   
+
 ! Other critical scalar parameters need to define the structure of CanAM
 &CRIT_PARAM_CANAM_SCALAR
   lmt=63,               ! spectral truncation wave number
@@ -50,8 +50,8 @@
   lay=2,                 
   ilev=49,              ! number of vertical model levels
   levs=49,              ! number of vertical moisture levels
-  ntrac = 16            ! total number of tracers
-  ntraca = 12           ! number of advected tracers
+  ntrac=33,             ! total number of tracers
+  ntraca=29,            ! number of advected tracers
   coord=ET15,           
   plid=50.0,
   ntld=1,               ! number of land tiles in CLASS
@@ -59,36 +59,37 @@
   ntwt=2,               ! number of water tiles in CLASS
   iflm=1,               ! integer switch to control fractional land mask (1->on)
   ioztyp = "    6"
-  ioxtyp = 1
+  ioxtyp = 0 
   nnode_a = 32
   NRFP = 1
-  sdn=1,
+  sdn=0,
 /
 
 &CTEM_PARAMS
   initpool=-1000,       ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
-  lndcvrmod = 01850
+  lndcvrmod = 12345
   lndcvr_offset="00000",! offset between model year and calendar year
 /
-     
+  
+    
 ! Used to pass information from the submission job into the model related to 
 ! the physical parameterizations that employ the tracer logic.
-  
+ 
 &NLINFOLIST 
 /
-   
-! The following namelists are related to tiling
   
+! The following namelists are related to tiling
+
 ! Tile indices (for land?)
 &ILTLIST 
   ILTGEN=1,
 /
-   
+  
 ! Names for land(?) tiles?
 &NAMLTILIST 
   LTILNAM(1)=" GEN",
 /
-   
+  
 ! Tile indices (for land water bodies?)
 &IKTLIST 
   IKTULK=1,
@@ -108,176 +109,87 @@
   IWTWAT=1,
   IWTSIC=2,
 /
-   
+  
 ! Names for ocean? tiles?
 &NAMWTILIST 
   WTILNAM(1)=" WAT",
   WTILNAM(2)=" SIC",
 / 
-   
-! The following namelists are related to tracers in CanAM. Indices higher than
-! 16 represent chemical tracers required by gas phase chemistry.
+  
+! The following namelists are related to tracers in CanAM. 
 !
 ! Relationship between index number and tracer.
 &INDLIST 
   ILWC=1,
   IIWC=2,
-  IBCO=3,
-  IBCY=4,
-  IOCO=5,
-  IOCY=6,
-  ISSA=7,
-  ISSC=8,
-  IDUA=9,
-  IDUC=10,
-  IDMS=11,
-  ISO2=12,
-  ISO4=13,
-  IHPO=14,
-  IH2O=15,
-  ICO2=16,
-  ITOX=17,
-  ITNX=18,
-  ITC9=19,
-  ITBX=20,
-  ITN5=21,
-  ITHX=22,
-  ITN7=23,
-  ITT5=24,
-  ITHB=25,
-  ITMM=26,
-  ITCO=27,
-  ITHA=28,
-  ITMH=29,
-  ITHD=30,
-  ITC7=31,
-  ITC4=32,
-  ITF1=33,
-  ITF2=34,
-  ITF3=35,
-  ITF4=36,
-  ITF5=37,
-  ITF6=38,
-  ITCB=39,
-  ITBF=40,
-  ITDB=41,
-  ITNY=42,
-  ITCY=43,
-  ITCZ=44,
-  ITBZ=45,
-  ITTA=46,
-  ITTB=47,
-  ITX1=48,
-  ITX2=49,
-  ITX3=50,
-  ITO1=51,
-  ITOO=52,
-  ITO3=53,
-  ITN1=54,
-  ITN2=55,
-  ITN3=56,
-  ITN4=57,
-  ITC1=58,
-  ITC6=59,
-  ITOC=60,
-  ITC3=61,
-  ITC5=62,
-  ITBR=63,
-  ITBO=64,
-  ITOB=65,
-  ITBC=66,
-  ITBN=67,
-  ITT6=68,
-  ITH0=69,
-  ITHH=70,
-  ITH1=71,
-  ITH2=72,
-  ITM2=73,
-  ITC2=74,
-  ITBGA1=75,
-  ITSHNO=76,
-  ITSH2O=77
+  IDMS=3,
+  ISO2=4,
+  IHPO=5,
+  IH2O=6,
+  IA01=7,
+  IA02=8,
+  IA03=9,
+  IA04=10,
+  IA05=11,
+  IA06=12,
+  IA07=13,
+  IA08=14,
+  IA09=15,
+  IA10=16,
+  IA11=17,
+  IA12=18,
+  IA13=19,
+  IA14=20,
+  IA15=21,
+  IA16=22,
+  IA17=23,
+  IA18=24,
+  IA19=25,
+  IA20=26,
+  IA21=27,
+  IA22=28,
+  IA23=29,
+  IA24=30,
+  IGS6=31,
+  IGSP=32,
+  ICO2=33,
 /
- 
-! Name for tracers. Indices higher than 16 are names of chemical gas species.
+  
+! Name for tracers.
 &NAMLIST 
   CHMNAM(1)=" LWC",
   CHMNAM(2)=" IWC",
-  CHMNAM(3)=" BCO",
-  CHMNAM(4)=" BCY",
-  CHMNAM(5)=" OCO",
-  CHMNAM(6)=" OCY",
-  CHMNAM(7)=" SSA",
-  CHMNAM(8)=" SSC",
-  CHMNAM(9)=" DUA",
-  CHMNAM(10)=" DUC",
-  CHMNAM(11)=" DMS",
-  CHMNAM(12)=" SO2",
-  CHMNAM(13)=" SO4",
-  CHMNAM(14)=" HPO",
-  CHMNAM(15)=" H2O",
-  CHMNAM(16)=" CO2",
-  CHMNAM(17)="  OX",
-  CHMNAM(18)="  NX",
-  CHMNAM(19)="  C9",
-  CHMNAM(20)="  BX",
-  CHMNAM(21)="  N5",
-  CHMNAM(22)="  HX",
-  CHMNAM(23)="  N7",
-  CHMNAM(24)="  T5",
-  CHMNAM(25)="  HB",
-  CHMNAM(26)="  MM",
-  CHMNAM(27)="  CO",
-  CHMNAM(28)="  HA",
-  CHMNAM(29)="  MH",
-  CHMNAM(30)="  HD",
-  CHMNAM(31)="  C7",
-  CHMNAM(32)="  C4",
-  CHMNAM(33)="  F1",
-  CHMNAM(34)="  F2",
-  CHMNAM(35)="  F3",
-  CHMNAM(36)="  F4",
-  CHMNAM(37)="  F5",
-  CHMNAM(38)="  F6",
-  CHMNAM(39)="  CB",
-  CHMNAM(40)="  BF",
-  CHMNAM(41)="  DB",
-  CHMNAM(42)="  NY",
-  CHMNAM(43)="  CY",
-  CHMNAM(44)="  CZ",
-  CHMNAM(45)="  BZ",
-  CHMNAM(46)="  TA",
-  CHMNAM(47)="  TB",
-  CHMNAM(48)="  X1",
-  CHMNAM(49)="  X2",
-  CHMNAM(50)="  X3",
-  CHMNAM(51)="  O1",
-  CHMNAM(52)="  OO",
-  CHMNAM(53)="  O3",
-  CHMNAM(54)="  N1",
-  CHMNAM(55)="  N2",
-  CHMNAM(56)="  N3",
-  CHMNAM(57)="  N4",
-  CHMNAM(58)="  C1",
-  CHMNAM(59)="  C6",
-  CHMNAM(60)="  OC",
-  CHMNAM(61)="  C3",
-  CHMNAM(62)="  C5",
-  CHMNAM(63)="  BR",
-  CHMNAM(64)="  BO",
-  CHMNAM(65)="  OB",
-  CHMNAM(66)="  BC",
-  CHMNAM(67)="  BN",
-  CHMNAM(68)="  T6",
-  CHMNAM(69)="  H0",
-  CHMNAM(70)="  HH",
-  CHMNAM(71)="  H1",
-  CHMNAM(72)="  H2",
-  CHMNAM(73)="  M2",
-  CHMNAM(74)="  C2",
-  CHMNAM(75)="BGA1",
-  CHMNAM(76)="SHNO",
-  CHMNAM(77)="SH2O"
+  CHMNAM(3)=" DMS",
+  CHMNAM(4)=" SO2",
+  CHMNAM(5)=" HPO",
+  CHMNAM(6)=" H2O",
+  CHMNAM(7)=" A01",
+  CHMNAM(8)=" A02",
+  CHMNAM(9)=" A03",
+  CHMNAM(10)=" A04",
+  CHMNAM(11)=" A05",
+  CHMNAM(12)=" A06",
+  CHMNAM(13)=" A07",
+  CHMNAM(14)=" A08",
+  CHMNAM(15)=" A09",
+  CHMNAM(16)=" A10",
+  CHMNAM(17)=" A11",
+  CHMNAM(18)=" A12",
+  CHMNAM(19)=" A13",
+  CHMNAM(20)=" A14",
+  CHMNAM(21)=" A15",
+  CHMNAM(22)=" A16",
+  CHMNAM(23)=" A17",
+  CHMNAM(24)=" A18",
+  CHMNAM(25)=" A19",
+  CHMNAM(26)=" A20",
+  CHMNAM(27)=" A21",
+  CHMNAM(28)=" A22",
+  CHMNAM(29)=" A23",
+  CHMNAM(30)=" A24",
+  CHMNAM(31)=" GS6",
+  CHMNAM(32)=" GSP",
+  CHMNAM(33)=" CO2",
 /
 
 ! Determine whether the tracer is advected (1) or not (0).
@@ -286,8 +198,8 @@
   ITRADV(2)=0,
   ITRADV(3)=1,
   ITRADV(4)=1,
-  ITRADV(5)=1,
-  ITRADV(6)=1,
+  ITRADV(5)=0,
+  ITRADV(6)=0,
   ITRADV(7)=1,
   ITRADV(8)=1,
   ITRADV(9)=1,
@@ -295,8 +207,8 @@
   ITRADV(11)=1,
   ITRADV(12)=1,
   ITRADV(13)=1,
-  ITRADV(14)=0,
-  ITRADV(15)=0,
+  ITRADV(14)=1,
+  ITRADV(15)=1,
   ITRADV(16)=1,
   ITRADV(17)=1,
   ITRADV(18)=1,
@@ -315,62 +227,48 @@
   ITRADV(31)=1,
   ITRADV(32)=1,
   ITRADV(33)=1,
-  ITRADV(34)=1,
-  ITRADV(35)=1,
-  ITRADV(36)=1,
-  ITRADV(37)=1,
-  ITRADV(38)=1,
-  ITRADV(39)=1,
-  ITRADV(40)=1,
-  ITRADV(41)=1,
-  ITRADV(42)=1,
-  ITRADV(43)=1,
-  ITRADV(44)=1,
-  ITRADV(45)=1,
-  ITRADV(46)=1,
-  ITRADV(47)=1,
-  ITRADV(48)=1,
-  ITRADV(49)=1,
-  ITRADV(50)=1
 / 
-  
-! Are physics applied to tracer (1) or not (0). Default set as 1 by trinfo10.F.
+ 
+! Are physics applied to the tracer (1) or not (0). Default set as 1 by trinfo10.F90.
 &PHSLIST 
   ITRPHS(1)=0,
-  ITRPHS(2)=0, 
-  ITRPHS(15)=-1,
-  ITRPHS(51)=0,
-  ITRPHS(52)=0,
-  ITRPHS(53)=0,
-  ITRPHS(54)=0,
-  ITRPHS(55)=0,
-  ITRPHS(56)=0,
-  ITRPHS(57)=0,
-  ITRPHS(58)=0,
-  ITRPHS(59)=0,
-  ITRPHS(60)=0,
-  ITRPHS(61)=0,
-  ITRPHS(62)=0,
-  ITRPHS(63)=0,
-  ITRPHS(64)=0,
-  ITRPHS(65)=0,
-  ITRPHS(66)=0,
-  ITRPHS(67)=0,
-  ITRPHS(68)=0,
-  ITRPHS(69)=0,
-  ITRPHS(70)=0,
-  ITRPHS(71)=0,
-  ITRPHS(72)=0,
-  ITRPHS(73)=0,
-  ITRPHS(74)=0,
-  ITRPHS(75)=0,
-  ITRPHS(76)=0,
-  ITRPHS(77)=0
+  ITRPHS(2)=0,
+  ITRPHS(3)=1,
+  ITRPHS(4)=1,
+  ITRPHS(5)=1,
+  ITRPHS(6)=-1,
+  ITRPHS(7)=1,
+  ITRPHS(8)=1,
+  ITRPHS(9)=1,
+  ITRPHS(10)=1,
+  ITRPHS(11)=1,
+  ITRPHS(12)=1,
+  ITRPHS(13)=1,
+  ITRPHS(14)=1,
+  ITRPHS(15)=1,
+  ITRPHS(16)=1,
+  ITRPHS(17)=1,
+  ITRPHS(18)=1,
+  ITRPHS(19)=1,
+  ITRPHS(20)=1,
+  ITRPHS(21)=1,
+  ITRPHS(22)=1,
+  ITRPHS(23)=1,
+  ITRPHS(24)=1,
+  ITRPHS(25)=1,
+  ITRPHS(26)=1,
+  ITRPHS(27)=1,
+  ITRPHS(28)=1,
+  ITRPHS(29)=1,
+  ITRPHS(30)=1,
+  ITRPHS(31)=1,
+  ITRPHS(32)=1,
+  ITRPHS(33)=1,
 /
 
 ! Is a prescribed surface flux available for the tracer (1) or not (0)? If no
 ! prescribed surface fluxes exist at all, parts of the code can be skipped.
-! Default is 0, set by trinfo10.F. Flags -1 and -2 are reserved for chemical
+! Default is 0, set by trinfo10.F90. Flags -1 and -2 are reserved for chemical
 ! species.
 &SRFLIST 
   ITRSRF(1)=0,
@@ -388,187 +286,397 @@
   ITRSRF(13)=0,
   ITRSRF(14)=0,
   ITRSRF(15)=0,
-  ITRSRF(16)=2,
-  ITRSRF(17)=-2,
-  ITRSRF(18)=-2,
-  ITRSRF(24)=-1,
-  ITRSRF(26)=-1,
-  ITRSRF(27)=-1,
-  ITRSRF(30)=-1,
-  ITRSRF(33)=-1,
-  ITRSRF(34)=-1,
-  ITRSRF(35)=-1,
-  ITRSRF(36)=-1,
-  ITRSRF(37)=-1,
-  ITRSRF(38)=-1,
-  ITRSRF(39)=-1,
-  ITRSRF(40)=-1,
-  ITRSRF(41)=-1
+  ITRSRF(16)=0,
+  ITRSRF(17)=0,
+  ITRSRF(18)=0,
+  ITRSRF(19)=0,
+  ITRSRF(20)=0,
+  ITRSRF(21)=0,
+  ITRSRF(22)=0,
+  ITRSRF(23)=0,
+  ITRSRF(24)=0,
+  ITRSRF(25)=0,
+  ITRSRF(26)=0,
+  ITRSRF(27)=0,
+  ITRSRF(28)=0,
+  ITRSRF(29)=0,
+  ITRSRF(30)=0,
+  ITRSRF(31)=0,
+  ITRSRF(32)=0,
+  ITRSRF(33)=2,
 /
-   
-! Tracer concentration, set to 0.0 as default by trinfo10.F.
+  
+! Tracer concentration, set to 0.0 as default by trinfo10.F90.
 &CONLIST
-  CONTRAC(17)=1.0000E-06,    ! OX - modified for lower lid
-  CONTRAC(18)=1.0000E-08,    ! NX - modified for lower lid
-  CONTRAC(24)=3.1585E-07,    ! T5  N2O - year 2000
-  CONTRAC(26)=1.7510E-06,    ! MM  CH4 - year 2000
-  CONTRAC(27)=6.0000E-08,    ! CO
-  CONTRAC(30)=5.0000E-07,    ! HD  H2
-  CONTRAC(33)=2.6345E-10,    ! F1  CFC-11 - year 2000
-  CONTRAC(34)=6.6082E-10,    ! F2  CFC-12 - year 2000
-  CONTRAC(35)=9.9370E-11,    ! F3  CCl4 - year 2000
-  CONTRAC(36)=5.6148E-11,    ! F4  CH3CCl3 - year 2000
-  CONTRAC(37)=2.1337E-10,    ! F5  HCFC-22 - year 2000
-  CONTRAC(38)=5.5001E-10,    ! F6  CH3Cl - year 2000
-  CONTRAC(39)=1.6653E-11,    ! CB  CH3Br - year 2000
-  CONTRAC(40)=1.2000E-12,    ! BF  CHBr3
-  CONTRAC(41)=1.2000E-12     ! DB  CH2Br2
+  CONTRAC(1)=0,
+  CONTRAC(2)=0,
+  CONTRAC(3)=0,
+  CONTRAC(4)=0,
+  CONTRAC(5)=0,
+  CONTRAC(6)=0,
+  CONTRAC(7)=0,
+  CONTRAC(8)=0,
+  CONTRAC(9)=0,
+  CONTRAC(10)=0,
+  CONTRAC(11)=0,
+  CONTRAC(12)=0,
+  CONTRAC(13)=0,
+  CONTRAC(14)=0,
+  CONTRAC(15)=0,
+  CONTRAC(16)=0,
+  CONTRAC(17)=0,
+  CONTRAC(18)=0,
+  CONTRAC(19)=0,
+  CONTRAC(20)=0,
+  CONTRAC(21)=0,
+  CONTRAC(22)=0,
+  CONTRAC(23)=0,
+  CONTRAC(24)=0,
+  CONTRAC(25)=0,
+  CONTRAC(26)=0,
+  CONTRAC(27)=0,
+  CONTRAC(28)=0,
+  CONTRAC(29)=0,
+  CONTRAC(30)=0,
+  CONTRAC(31)=0,
+  CONTRAC(32)=0,
+  CONTRAC(33)=0,
 /
-   
+  
 ! Reference values for tracers (default is 0.0).
 &REFLIST 
-  XREF(01)=0.0,              !   LWC
-  XREF(02)=0.0,              !   IWC
-  XREF(03)=5.03e-10,         !   BCO
-  XREF(04)=3.93e-10,         !   BCY
-  XREF(05)=2.27e-09,         !   OCO
-  XREF(06)=3.35e-09,         !   OCY
-  XREF(07)=1.35e-08,         !   SSA
-  XREF(08)=1.07e-07,         !   SSC
-  XREF(09)=3.57e-06,         !   DUA
-  XREF(10)=2.79e-05,         !   DUC
-  XREF(11)=2.91e-10,         !   DMS
-  XREF(12)=5.72e-09,         !   SO2
-  XREF(13)=1.41e-09,         !   SO4
-  XREF(14)=0.0,              !   HPO
-  XREF(15)=0.0,              !   H2O
-  XREF(16)=0.0,              !   CO2
-  XREF(46)=1.50E-08,         !   TA - tropospheric NOx
-  XREF(47)=5.00E-09          !   TB - tropospheric HNO3
+  XREF(1)=0.0,
+  XREF(2)=0.0,
+  XREF(3)=4.9733E-10
+  XREF(4)=4.6639E-09
+  XREF(5)=0.0,
+  XREF(6)=0.0,
+  XREF(7)=2.00E-09,
+  XREF(8)=2.80E-08,
+  XREF(9)=5.50E-07,
+  XREF(10)=1.60E-06,
+  XREF(11)=1.40E-10,
+  XREF(12)=1.60E-10,
+  XREF(13)=2.80E-10,
+  XREF(14)=4.00E-11,
+  XREF(15)=2.40E-10,
+  XREF(16)=8.00E-09,
+  XREF(17)=8.00E-10,
+  XREF(18)=4.10E-09,
+  XREF(19)=2.40E-10,
+  XREF(20)=5.20E-11,
+  XREF(21)=2.80E-09,
+  XREF(22)=1.30E+08,
+  XREF(23)=8.60E+06,
+  XREF(24)=8.00E+08,
+  XREF(25)=4.80E+07,
+  XREF(26)=4.00E+08,
+  XREF(27)=5.00E+08,
+  XREF(28)=1.80E+09,
+  XREF(29)=3.60E+09,
+  XREF(30)=1.50E+07,
+  XREF(31)=2.00E-11,
+  XREF(32)=2.20E-10,
+  XREF(33)=0.0,
 /
-   
+  
 ! Power value to use for the tracer. Default=1.0 for all tracers.
 &POWLIST
+  XPOW(1)=1.,
+  XPOW(2)=1.,
+  XPOW(3)=1.,
+  XPOW(4)=1.,
+  XPOW(5)=1.,
+  XPOW(6)=1.,
+  XPOW(7)=1.,
+  XPOW(8)=1.,
+  XPOW(9)=1.,
+  XPOW(10)=1.,
+  XPOW(11)=1.,
+  XPOW(12)=1.,
+  XPOW(13)=1.,
+  XPOW(14)=1.,
+  XPOW(15)=1.,
+  XPOW(16)=1.,
+  XPOW(17)=1.,
+  XPOW(18)=1.,
+  XPOW(19)=1.,
+  XPOW(20)=1.,
+  XPOW(21)=1.,
+  XPOW(22)=1.,
+  XPOW(23)=1.,
+  XPOW(24)=1.,
+  XPOW(25)=1.,
+  XPOW(26)=1.,
+  XPOW(27)=1.,
+  XPOW(28)=1.,
+  XPOW(29)=1.,
+  XPOW(30)=1.,
+  XPOW(31)=1.,
+  XPOW(32)=1.,
+  XPOW(33)=1.,
 /
- 
-! DOES THE TRACER UNDERGO WET DEPOSITION (1) OR NOT (0). DEFAULT 0 (TRINFO10.F).
-! => WHAT DOES -1 MEAN?
+  
+! Does the tracer undergo wet deposition (1) or not (0). Default 0 (trinfo10.F90).
+! => what does -1 mean?
 &WETLIST 
   ITRWET(1)=0,
   ITRWET(2)=0,
-  ITRWET(3)=-1,
+  ITRWET(3)=0,
   ITRWET(4)=1,
-  ITRWET(5)=-1,
-  ITRWET(6)=1,
+  ITRWET(5)=0,
+  ITRWET(6)=0,
   ITRWET(7)=1,
   ITRWET(8)=1,
   ITRWET(9)=1,
   ITRWET(10)=1,
-  ITRWET(11)=0,
-  ITRWET(12)=1,
+  ITRWET(11)=-1,
+  ITRWET(12)=-1,
   ITRWET(13)=1,
-  ITRWET(14)=0,
-  ITRWET(15)=0,
-  ITRWET(16)=0,
+  ITRWET(14)=1,
+  ITRWET(15)=1,
+  ITRWET(16)=1,
+  ITRWET(17)=1,
+  ITRWET(18)=1,
+  ITRWET(19)=1,
+  ITRWET(20)=1,
+  ITRWET(21)=1,
+  ITRWET(22)=1,
+  ITRWET(23)=1,
+  ITRWET(24)=1,
+  ITRWET(25)=1,
+  ITRWET(26)=-1,
+  ITRWET(27)=-1,
+  ITRWET(28)=1,
+  ITRWET(29)=1,
+  ITRWET(30)=1,
+  ITRWET(31)=1,
+  ITRWET(32)=1,
+  ITRWET(33)=0,
 /
-   
-! Does the tracer undergo dry deposition (1) or not (0). Default 0 (trinfo10.F).
+  
+! Does the tracer undergo dry deposition (1) or not (0). Default 0 (trinfo10.F90).
 &DRYLIST 
   ITRDRY(1)=0,
   ITRDRY(2)=0,
-  ITRDRY(3)=1,
+  ITRDRY(3)=0,
   ITRDRY(4)=1,
-  ITRDRY(5)=1,
-  ITRDRY(6)=1,
+  ITRDRY(5)=0,
+  ITRDRY(6)=0,
   ITRDRY(7)=1,
   ITRDRY(8)=1,
   ITRDRY(9)=1,
   ITRDRY(10)=1,
-  ITRDRY(11)=0,
+  ITRDRY(11)=1,
   ITRDRY(12)=1,
   ITRDRY(13)=1,
-  ITRDRY(14)=0,
-  ITRDRY(15)=0,
-  ITRDRY(16)=0,
+  ITRDRY(14)=1,
+  ITRDRY(15)=1,
+  ITRDRY(16)=1,
+  ITRDRY(17)=1,
+  ITRDRY(18)=1,
+  ITRDRY(19)=1,
+  ITRDRY(20)=1,
+  ITRDRY(21)=1,
+  ITRDRY(22)=1,
+  ITRDRY(23)=1,
+  ITRDRY(24)=1,
+  ITRDRY(25)=1,
+  ITRDRY(26)=1,
+  ITRDRY(27)=1,
+  ITRDRY(28)=1,
+  ITRDRY(29)=1,
+  ITRDRY(30)=1,
+  ITRDRY(31)=1,
+  ITRDRY(32)=1,
+  ITRDRY(33)=0,
 /
-  
+ 
 ! Something about convective chemistry (default=0, what does the numbers mean?)
 &CCHLIST 
   ITRCCH(1)=0,
   ITRCCH(2)=0,
-  ITRCCH(3)=-1,
+  ITRCCH(3)=0,
   ITRCCH(4)=1,
-  ITRCCH(5)=-1,
-  ITRCCH(6)=1,
+  ITRCCH(5)=1,
+  ITRCCH(6)=0,
   ITRCCH(7)=1,
   ITRCCH(8)=1,
   ITRCCH(9)=1,
   ITRCCH(10)=1,
-  ITRCCH(11)=0,
-  ITRCCH(12)=1,
+  ITRCCH(11)=-1,
+  ITRCCH(12)=-1,
   ITRCCH(13)=1,
   ITRCCH(14)=1,
-  ITRCCH(15)=0,
-  ITRCCH(16)=0,
+  ITRCCH(15)=1,
+  ITRCCH(16)=1,
+  ITRCCH(17)=1,
+  ITRCCH(18)=1,
+  ITRCCH(19)=1,
+  ITRCCH(20)=1,
+  ITRCCH(21)=1,
+  ITRCCH(22)=1,
+  ITRCCH(23)=1,
+  ITRCCH(24)=1,
+  ITRCCH(25)=1,
+  ITRCCH(26)=-1,
+  ITRCCH(27)=-1,
+  ITRCCH(28)=1,
+  ITRCCH(29)=1,
+  ITRCCH(30)=1,
+  ITRCCH(31)=1,
+  ITRCCH(32)=1,
+  ITRCCH(33)=0,
 /
-   
-! Are there initial conditions for tracers? Default no (0). Mainly used to set
-! starting values for chemical tracers; set 1 for all advected chem tracers.
+  
+! Are there initial conditions for tracers? Default no (0). 
 &ICLIST
-  ITRIC(17)=1,
-  ITRIC(18)=1,
-  ITRIC(19)=1,
-  ITRIC(20)=1,
-  ITRIC(21)=1,
-  ITRIC(22)=1,
-  ITRIC(23)=1,
-  ITRIC(24)=1,
-  ITRIC(25)=1,
-  ITRIC(26)=1,
-  ITRIC(27)=1,
-  ITRIC(28)=1,
-  ITRIC(29)=1,
-  ITRIC(30)=1,
-  ITRIC(31)=1,
-  ITRIC(32)=1,
-  ITRIC(33)=1,
-  ITRIC(34)=1,
-  ITRIC(35)=1,
-  ITRIC(36)=1,
-  ITRIC(37)=1,
-  ITRIC(38)=1,
-  ITRIC(39)=1,
-  ITRIC(40)=1,
-  ITRIC(41)=1,
-  ITRIC(42)=1,
-  ITRIC(43)=1,
-  ITRIC(44)=1,
-  ITRIC(45)=1,
-  ITRIC(46)=1,
-  ITRIC(47)=1,
-  ITRIC(48)=1,
-  ITRIC(49)=1,
-  ITRIC(50)=1
+  ITRIC(1)=0,
+  ITRIC(2)=0,
+  ITRIC(3)=0,
+  ITRIC(4)=0,
+  ITRIC(5)=0,
+  ITRIC(6)=0,
+  ITRIC(7)=0,
+  ITRIC(9)=0,
+  ITRIC(8)=0,
+  ITRIC(10)=0,
+  ITRIC(11)=0,
+  ITRIC(12)=0,
+  ITRIC(13)=0,
+  ITRIC(14)=0,
+  ITRIC(15)=0,
+  ITRIC(16)=0,
 /
-
+  
 ! Tracer molecular weights (g/mole). -1 means no chemistry applied and not used.
 &MWLIST 
   MW(1)=18.015,
   MW(2)=18.015,
-  MW(3)=-1.,
-  MW(4)=-1.,
+  MW(3)=32.064,
+  MW(4)=32.064,
   MW(5)=-1.,
-  MW(6)=-1.,
-  MW(7)=58.443,
-  MW(8)=58.443,
+  MW(6)=18.015,
+  MW(7)=-1.,
+  MW(8)=-1.,
   MW(9)=-1.,
   MW(10)=-1.,
-  MW(11)=32.064,
-  MW(12)=32.064,
-  MW(13)=32.064,
+  MW(11)=-1.,
+  MW(12)=-1.,
+  MW(13)=-1.,
   MW(14)=-1.,
-  MW(15)=18.015,
-  MW(16)=44.011,
+  MW(15)=-1.,
+  MW(16)=-1.,
+  MW(17)=-1.,
+  MW(18)=-1.,
+  MW(19)=-1.,
+  MW(20)=-1.,
+  MW(21)=-1.,
+  MW(22)=-1.,
+  MW(23)=-1.,
+  MW(24)=-1.,
+  MW(25)=-1.,
+  MW(26)=-1.,
+  MW(27)=-1.,
+  MW(28)=-1.,
+  MW(29)=-1.,
+  MW(30)=-1.,
+  MW(31)=-1.,
+  MW(32)=-1.,
+  MW(33)=44.011,
+/
+
+! SDBPAR contains aerosol information needed for PAM/PLA
+
+&SDBPAR
+
+! *** Properties of the aerosol ***
+!
+! Parameter dictionary:
+!    dens  - dry aerosol density
+!    dpst  - pla section width
+!    iscb  - index of first section for pla calculations
+!    isce  - index of last section for pla calculations
+!    isec  - number of sections for pla calculations
+!    kappa - kappa parameter
+!    molw  - dry aerosol molecular weight
+!    name  - name of the aerosol type
+!    nuio  - number of ions from dissociation
+!    psim  - pla distribution width parameter
+!    radb  - radius of the smallest particle of the distribution
+!
+! Mandatory parameters: name,isec,radb,psim,dens,
+!                       (molw, nuio) or kappa
+!
+! Optional parameters: 
+!    external mixtures: dpst
+!    internal mixtures: dpst,isce,iscb
+!
+! Note: SI-units are required.
+
+! Internally mixed aerosol
+aint%isec=3
+aint%radb=0.008e-06
+aint%dpst=1.61734342
+aint%psim=2.,2.,2.
+aint%stick=1.
+
+! First internally mixed aerosol type
+aint%tp(1)%name='orgcarb'
+aint%tp(1)%dens=1400.
+aint%tp(1)%kappa=0.2
+
+! Second internally mixed aerosol type
+aint%tp(2)%name='blccarb'
+aint%tp(2)%dens=1700.
+aint%tp(2)%kappa=0.
+
+! Third internally mixed aerosol type
+aint%tp(3)%name='(nh4)2so4'
+aint%tp(3)%dens=1769.
+aint%tp(3)%kappa=0.61
+aint%tp(3)%molw=.132133
+
+! First externally mixed aerosol type
+aext%tp(1)%name='seasalt'
+aext%tp(1)%isec=2
+aext%tp(1)%radb=0.017e-06
+aext%tp(1)%dpst=2.80000000
+aext%tp(1)%psim=2.,2.
+aext%tp(1)%dens=2165.
+aext%tp(1)%kappa=1.28
+aext%tp(1)%stick=1.
+
+! Second externally mixed aerosol type
+aext%tp(2)%name='mindust'
+aext%tp(2)%isec=2
+aext%tp(2)%radb=0.05e-06
+aext%tp(2)%dpst=2.80000000
+aext%tp(2)%psim=2.,2.
+aext%tp(2)%dens=2650.
+aext%tp(2)%kappa=0.05
+aext%tp(2)%stick=1.
+
+! Third externally mixed aerosol type
+aext%tp(3)%name='blccarb'
+aext%tp(3)%isec=1
+aext%tp(3)%radb=0.008e-06
+aext%tp(3)%dpst=4.85203026 !2.80000000    
+aext%tp(3)%psim=2.
+aext%tp(3)%dens=1700.
+aext%tp(3)%kappa=0.
+aext%tp(3)%stick=0.1
+
+! Fourth externally mixed aerosol type
+aext%tp(4)%name='orgcarb'
+aext%tp(4)%isec=1
+aext%tp(4)%radb=0.008e-06
+aext%tp(4)%dpst=4.85203026
+aext%tp(4)%psim=2.
+aext%tp(4)%dens=1400.
+aext%tp(4)%kappa=0.
+aext%tp(4)%stick=0.1
+
 /
 
 ! Details about the vertical layer information (from the critical parameters)
