@@ -1,34 +1,34 @@
-! The following variables are related to the "critical parameters" for the CanAM
-! Only the scalars are listed here.  The lists, e.g., level information, are listed
+! The following variables are related to the "critical parameters" for CanAM.
+! Only the scalars are listed here.  The lists, for e.g. level information, are
 ! at the end of the file since they can get pretty long.
 
 ! Variables read in by ingcm
 &INGCM
-  KSTEPS=96,
-  KFINAL=$kfinal,
-  NEWRUN=0,
-  LEVS1=49,
-  INCD=1,
-  ISSP=24,
-  ISGG=24,
-  ISRAD=96,
-  ISEN=1,
-  IEPR=0,
-  ICSW=4,
-  ICLW=4,
-  ISBEG=96,
-  JLATPR=0,
-  ISTR=24,
-  ISHF=4,
-  ISST=2,
-  IOCEAN=00001,
-  ICEMOD=00001,
-  ITRVARC="QHYB",
-  DELT=900.0,
-  IFDIFF=0,
-  ICOORDC="ET15",
-  MOISTC="QHYB",
-  IYEAR=1850,
+  ksteps=96,            ! number of time-steps between coupling cycle
+  kfinal=$kfinal,
+  newrun=0,
+  levs1=49,
+  incd=1,
+  issp=24,
+  isgg=24,
+  israd=96,
+  isen=1,
+  iepr=0,
+  icsw=4,
+  iclw=4,
+  isbeg=96,
+  jlatpr=0,
+  istr=24,
+  ishf=4,
+  isst=2,
+  iocean=00001,
+  icemod=00001,
+  itrvarc="QHYB",
+  delt=900.0,           ! AGCM time-step
+  ifdiff=0,
+  icoordc="ET15",
+  moistc="QHYB",
+  iyear=1850,
 /
 
 ! Variables related to hybrid transfer for moisture
@@ -115,29 +115,31 @@
   WTILNAM(2)=" SIC",
 /
 
-! The following namelists are related to tracers in CanAM
-
-! Relationship between index number and tracer
+! The following namelists are related to tracers in CanAM. Indices higher than
+! 16 are used for gas-phase tracers or aerosols.
+!
+! Relationship between index number and tracer. Tracer identifiers must be the
+! letter I followed by the tracer name exactly as in namelist CHMNAM below.
 &INDLIST
-  ITLWC=1,
-  ITIWC=2,
-  ITBCO=3,
-  ITBCY=4,
-  ITOCO=5,
-  ITOCY=6,
-  ITSSA=7,
-  ITSSC=8,
-  ITDUA=9,
-  ITDUC=10,
-  ITDMS=11,
-  ITSO2=12,
-  ITSO4=13,
-  ITHPO=14,
-  ITH2O=15,
-  ITCO2=16,
+  ILWC=1,
+  IIWC=2,
+  IBCO=3,
+  IBCY=4,
+  IOCO=5,
+  IOCY=6,
+  ISSA=7,
+  ISSC=8,
+  IDUA=9,
+  IDUC=10,
+  IDMS=11,
+  ISO2=12,
+  ISO4=13,
+  IHPO=14,
+  IH2O=15,
+  ICO2=16,
 /
 
-! Name for the tracer
+! Names for tracers
 &NAMLIST
   CHMNAM(1)=" LWC",
   CHMNAM(2)=" IWC",
@@ -157,7 +159,7 @@
   CHMNAM(16)=" CO2",
 /
 
-! Determine if the tracer is advected (1) or not (0)
+! Determine whether the tracer is advected (1) or not (0)
 &ADVLIST
   ITRADV(1)=0,
   ITRADV(2)=0,
@@ -177,7 +179,7 @@
   ITRADV(16)=1,
 /
 
-! Are physics applied to tracer (1) or not (0)
+! Are physics applied to tracer (1) or not (0). Default set as 1 by trinfo10.F90
 &PHSLIST
   ITRPHS(1)=0,
   ITRPHS(2)=0,
@@ -197,7 +199,10 @@
   ITRPHS(16)=1
 /
 
-! Surface fluxes for tracers (what do the numbers mean?)
+! Is a prescribed surface flux available for the tracer (1) or not (0)? If no
+! prescribed surface fluxes exist at all, parts of the code can be skipped.
+! Default is 0, set by trinfo10.F90. 
+! Flags -1 and -2 are reserved for chemical species.
 &SRFLIST
   ITRSRF(1)=0,
   ITRSRF(2)=0,
@@ -217,7 +222,7 @@
   ITRSRF(16)=2,
 /
 
-! Not sure what this is
+! Tracer concentration, set to 0.0 as default by trinfo10.F90.
 &CONLIST
   CONTRAC(1)=0,
   CONTRAC(2)=0,
@@ -257,7 +262,7 @@
   XREF(16)=0.0,
 /
 
-! Power value to use for the tracer (default=1.0)
+! Power value to use for the tracer. Default=1.0 for all tracers.
 &POWLIST
   XPOW(1)=1.,
   XPOW(2)=1.,
@@ -277,7 +282,8 @@
   XPOW(16)=1.,
 /
 
-! Can the the tracer have wet deposition (what does the numbers mean?)
+! Does the tracer undergo wet deposition (1) or not (0). Default 0 (trinfo10.F).
+! => what does -1 mean?
 &WETLIST
   ITRWET(1)=0,
   ITRWET(2)=0,
@@ -297,7 +303,7 @@
   ITRWET(16)=0,
 /
 
-! Can the the tracer have dry deposition (what does the numbers mean?)
+! Does the tracer undergo dry deposition (1) or not (0). Default 0 (trinfo10.F)
 &DRYLIST
   ITRDRY(1)=0,
   ITRDRY(2)=0,
@@ -337,7 +343,8 @@
   ITRCCH(16)=0,
 /
 
-! No idea what this is
+! Are there initial conditions for tracers? Default no (0). Mainly used to set
+! starting values for chemical tracers.
 &ICLIST
   ITRIC(1)=0,
   ITRIC(2)=0,
