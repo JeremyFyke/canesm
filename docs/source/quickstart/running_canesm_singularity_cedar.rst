@@ -43,9 +43,10 @@ Initial Setup (One Time)
 Get the source code
 *******************
 
-Recursively clone the ``CanESM`` source code and checkout the desired *tag* for
-the model. We'll put the source code in our home directory as it is small, we
-want to keep it permanently, and home has relatively fast access::
+Recursively clone the ``CanESM`` source code and checkout the desired version
+for the model, and its helper tools. We'll put the source code in our home
+directory as it is small, we want to keep it permanently, and home has
+relatively fast access::
 
       cd ~/
       # clone the code and the desired submodules
@@ -53,25 +54,35 @@ want to keep it permanently, and home has relatively fast access::
 
 .. note::  
 
-   you might want to clone from `git@gitlab.com:cccma/canesm.git` instead.
+   you might want to clone from ``git@gitlab.com:cccma/canesm.git`` instead.
    This will avoid having to enter your password on every push. It requires
    setting up SSH keys and entering your public SSH key into gitlab 
    (`see here <https://docs.gitlab.com/ee/ssh/>`_). 
 
-Once the code is cloned, you should check out an appropriate tag. To see what
-tags are available run ``git tag`` within the repository, or check the tags
-`on the gitlab repository <https://gitlab.com/cccma/canesm/-/tags>`_. It should be noted
-that by convention, tags are created across all sub-repos, as well as the
-``canesm`` super-repo. The tags are the most tested versions of ``CanESM`` and 
-represent stable versions of the model. However, only tags ``v5.0.9`` and newer are 
-suitable to be ran on Cedar, and as of writing this, ``v5.0.9`` is the 
-recommended tag for use on Cedar.::
+Once this repository is cloned, it allows you a place to inspect/make changes to the 
+source code, as well as gain access to various helper tools that will make it 
+easier to setup and run self-contained experiments. It should be noted that the 
+default branch, ``develop_canesm`` is continually updated. If you would like to 
+be sure you are using a stable version of the codes, it is recommended that you
+use one of the available tags, which by convention are created across all sub-repos in 
+addition to the super repo. To see the available tags, see `here
+<https://gitlab.com/cccma/canesm/-/tags>`_ or run ``git tag`` within the repo. 
 
-   # checkout the desired tag across the submodules
-   cd canesm
+.. note::
 
-   # Use a utility script to checkout the same branch across submodules
-   CCCma_tools/tools/git-scheckout v5.0.9
+   Only tags newer than ``v5.0.10`` support the functionality discussed in this 
+   document.
+
+.. note:: 
+
+   To easily checkout a consistent version across all submodules and the super-repo, 
+   you can use ``CCCma_tools/tools/git-scheckout BRANCH_OR_TAG``::
+
+       CCCma_tools/tools/git-scheckout v5.0.10
+
+   Or if already on your ``$PATH``, you can simply run ::
+
+       git scheckout v5.0.10
 
 Add Tools to your $PATH
 ***********************
@@ -90,13 +101,15 @@ add a few things to your environment.
 
    This tool was specifically designed to setup a *self-contained* run, with
    independent source code and a configured "run directory". This tool exists
-   at ``/path/to/cloned/canesm/CCCma_tools/container/tools``, which _could_ be added
-   to your ``$PATH``. However, that will add _all_ executable scripts in said 
+   at ``/path/to/cloned/canesm/CCCma_tools/container/tools``, which *could* be added
+   to your ``$PATH``. However, that will add *all* executable scripts in said 
    directory, which could have unintented consequences. As such, the recommended
    solution is to copy or link the file to your ``~/bin`` directory (making sure
    that that directory is on your ``PATH``). For example::
 
        ln -s /path/to/cloned/canesm/CCCma_tools/container/tools/setup-containerized-canesm ~/bin/
+
+   See :ref:`here <1. Setup your run directory>` for more information on this tool.
 
 Get the Singularity image (once)
 ********************************
@@ -166,21 +179,31 @@ this script, see the interface via ``-h``:
 
 For example, to setup a run from ``v5.0.9`` from the main gitlab repository:
 
-.. code-block::
+.. code-block:: text
 
-    setup-containerized-canesm runid=canesm-test-run01 repo=git@gitlab.com:cccma/canesm.git version=v5.0.9
+    setup-containerized-canesm runid=canesm-test-run01 repo=git@gitlab.com:cccma/canesm.git version=v5.0.10
+
+or if you've setup your own forks of ``CanESM`` (*and the submodules*), and want to use your development 
+version
+
+.. code-block:: text
+
+    setup-containerized-canesm runid=canesm-dev-run01 repo=git@gitlab.com:user123/canesm.git version=my-dev-version
 
 which would create a directory name ``canesm-test-run01`` in the ``PWD``, with some useful directories and high level
 configuration files, such as ``canesm.cfg``.
 
-*Note:* this script clones down *another* copy of the ``canesm`` source repository within the run directory. This 
-is done to allow the user to make changes/develop the source code with out affecting other on-going runs.
+For both of these examples, ``setup-containerized-canesm`` will create "run directory" in ``PWD`` and clone down
+a *new* version of ``CanESM`` from the given repo (and checking out the desired version) and will setup 
+some useful directories and bring in some useful files, like ``canesm.cfg``, which contains high level 
+configuration settings for the model.
+
 
 2. Configure the run
 ********************
 
 Once you run directory is setup, navigate into it and modify ``canesm.cfg`` as
-necessary for your run. As of writing this only two experiments are supported,
+necessary for your run. As of writing this only two experiments are available,
 ``piControl`` or ``pdSST-pdSIC``, where the former is an ESM simulation using the
 ocean, atmosphere, and the coupler, while the latter is an AMIP simulation and
 only uses the atmosphere and ocean. To set which run you want, simply set the 
@@ -199,6 +222,7 @@ Once you have decided on these settings, pull in the necessary configuration fil
 by running:
 
 .. code-block::
+
     bin/config-canesm
 
 which will populate ``${WRK_DIR}/config`` with many different configuration files that 
@@ -212,143 +236,218 @@ users can leave them as they are.
 3. Compile the source code
 **************************
 
-COME BACK TO AFTER CREATING A GENERAL COMPILATION PAGE
+To compile ``CanESM`` and supporting diagnostic/utility programs, the
+recommended method is to utilize
+``/path/to/canesm/CONFIG/COMMON/compile-canesm.sh``. However, as discussed
+:ref:`above <Get the Singularity image (once)>`, on ``cedar``, the compilation
+must happen within the aforementioned ``singularity`` image. Concise, ``cedar`` specific
+compilation information is discussed below, but for detailed information 
+on the compilation system, see the documentation :ref:`here <CanESM Compilation>`.
 
-Compilation settings
+.. note::
+
+    Users may attempt to compile the model on "bare metal" without the container, but 
+    this requires compiling all the dependencies including ESMF
+
+Compiling in batch mode
+^^^^^^^^^^^^^^^^^^^^^^^
+The easiest way to compile the code is to use the batch compilation script, ``batch_compile_cedar``.
+Which will use ``compile-canesm.sh`` to automatically pull a copy of the source code into 
+``$SLURM_TMPDIR``, build all the necessary executables and send them back to ``EXEC_STORAGE_DIR``
+(``canesm.cfg``). This can be easily achieved via::
+
+    sbatch --account=XXX canesm/CCCma_tools/container/tools/batch_compile_cedar
+
+where ``XXX`` should be replaced by your allocation account. You can monitor the progress
+of this job using ``squeue -u $(whoami)``. Upon completion you should see the desired
+executables within ``EXEC_STORAGE_DIR``, and can inspect the hidden ``.compile-canesm*.log``
+files in ``PWD``.
+
+.. note:: 
+
+   ``$SLURM_TMPDIR`` is used to take advantage of faster I/O on the local scratch space.
+
+Interactively compile the source code manually
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+It is also possible for users to compile the model interactively. Since we need
+to singularity container to meet the dependencies, it is generally not possible
+to compile Interactively on the cedar headnodes.
+
+As such, to compile interatively, you will want to:
+
+1. Launch an interactive session, move to a tmp directory, and launch an
+   interactive ``singularity`` container from the image built earlier::
+
+       salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=8 --mem-per-cpu=5000 --account=XXX
+       cd $SLURM_TMPDIR
+       singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch --env APPEND_PATH=/path/to/canesm/CCCma_tools/scripts/comm/ ~/project/$USER/singularity_images/canesm-singularity_latest.sif
+
+2. Copy in the source code and compile the model using the provided utility script::
+
+       # copy in the high level configuration file
+       cp /path/to/run/dir/canesm.cfg .
+
+       # source the config file to get some needed settings
+       source canesm.cfg
+
+       # call the compilation script (from within SLURM_TMPDIR)
+       ${CANESM_SRC_ROOT}/CONFIG/COMMON/compile-canesm.sh -l agcm_nl=${WRK_DIR}/config/modl.dat
+
+   where the ``-l`` flag forces ``compile-canesm.sh`` to copy the source code localy, and will automatically 
+   copy the final executables to ``EXEC_STORAGE_DIR``, while the ``agcm_nl`` is necessary to specify which 
+   namelist file will be used to generate ``cppdef_sizes.h``.
+
+3. Confirm the necessary executables were created within ``EXEC_STORAGE_DIR``, and then exit the container **and** the 
+   interactive session. See ``.compile-canesm*`` for compilation errors.
+
+4. Run the Model
+****************
+
+Once the excutables are compiled and stored in ``EXEC_STORAGE_DIR``, you are
+then ready to compile the model, which must be done in batch mode, within the
+singularity container. It should be noted that the run time configuration of
+the model must match the compilation options, input data, and so on. Some basic
+runtime configuration is set in the ``canesm.cfg`` file (including relevant
+paths for binaries, input data, outputs, etc). This section assumes you have
+edited the ``canesm.cfg`` file appropriately, and ran ``bin/config-canesm``.
+
+Using the job script
 ********************
 
-Any required compilation time settings must be applied before compilation.
-These might include setting the correct cpp keys for the experiment, and
-setting the correct model sizes. 
+The easiest way to launch to job is to simply submit the provided ``batch_run_cedar`` from within
+your run-directory (must be in ``~/scratch``)::
 
-MPI size of CanAM
-^^^^^^^^^^^^^^^^^
-The number of MPI tasks to be used for CanAM must currently be specified at
-compile time. This value  is set in ``canesm/CanAM/build/cppdef_sizes.h`` using
-the variable ``_PAR_NNODE_A``. The default value in testing on Cedar was ``32``.
-Note this specifies the number of MPI tasks - but CanAM also uses openmp, so
-this is not the total number of cores. The total number of cores used is
-``_PAR_NNODE_A x OMP_NUM_THREADS``, where ``OMP_NUM_THREADS`` is specified in the
-runtime script (see below). Also note, the number of MPI tasks specified must
-match with the resources supplied at runtime. 
+   cd ~/scratch/canesm-test-run
 
-Model / experiment configuration of CanAM
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   # Assumes that canesm.cfg is here; the paths are configured appropriately; and the executables must 
+   # be pre-compiled and available in EXEC_STORAGE_DIR
 
-The ``canesm/CanAM/build/cppdef_config.h`` file defines the model configuration
-being used for CanAM. This varies between experiments. The default ``cppdef``
-files are for the piControl experiment. The nominal procedure is simply to
-replace the contents of ``cppdef_config.h`` with that from the relevant file.
-Various different ``cppdef`` files can be found in ``canesm/CONFIG/ESM/cppdefs`` or
-``canesm/CONFIG/AMIP/cppdefs``, and these can be copied into
-``canesm/CanAM/build/cppdef_config.h`` to configure a different experiment. Some
-experiments might require modification of ``canesm/CanAM/build/cppdef_sizes.h``
-(e.g. free CO2 experiments), however this is less common, and no current
-guidance exists for this. Further work will be done to enable more easily
-selecting different experiment types (Note, within ECCC machines, cppdefs are
-typically specified by the ``runmode`` construct, and the sizes are computed and
-set by the compilation script. It might be helpful looking in
-``canesm/CONFIG/ESM/canesm.cfg`` to determine the correct ``cppdef`` file to use
-for an experiment).
-
-Batch compile the model using utility scripts
-*********************************************
-
-Some utility scripts have been developed to assist with compiling the model.
-These are examples, not infallible systems. The script
-``canesm/CCCma_tools/container/tools/batch_compile_cedar`` will compile the model
-automatically as a batch job, and return the executable for later use. Some
-basic information must be provided. This information must be supplied in the
-file ``canesm.cfg``. An example of this file can be found at
-``canesm/CCCma_tools/container/tools/canesm.cfg``. You must edit the paths in
-this file to reflect the location where you have put your code, etc. On Cedar,
-batch jobs must be launched from ``~/scratch``. The following shows an example of
-launching the batch compilation. Note we use a directory called
-``canesm-test-run``. This is the RUNID we are using for this run, and this RUNID
-appears in the ``canesm.cfg`` configuration file. We can change the RUNID, but
-the paths in the configuration file must be adjusted accordingly.
-
-.. code-block:: 
-
-    # Go to the scratch space and make a directory to work in
-    cd ~/scratch
-    mkdir canesm-test-run   # Note this "runid" is arbitrary. You can use another name.
-    cd canesm-test-run
-
-    # Copy in the config file, and edit the paths to point to the correct places. 
-    cp ~/canesm/CCCma_tools/container/tools/canesm.cfg .
-
-    # Launch the bash compilation script
-
-    sbatch --account=XXX ~/canesm/CCCma_tools/container/tools/batch_compile_cedar
+   # If needed, copy this file and modify it for your case. Submit to the queue with `sbatch`.
+   sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
 
 where ``XXX`` is your account or resource allocation.
 
-You can monitor the progress of this job with ``sq`` command (or ``squeue``). Upon
-compeletion, we should expect to see in ``~/scratch/canesm-test-run/bin`` the
-three model executables:
+Outputs will appear in the location defined in ``canesm.cfg`` by the
+variable ``OUTPUT_DIR``. These are unpacked raw model history files on tiles.
 
-.. code-block::
+Launching an interactive run
+****************************
 
-    AGCM
-    CPL
-    nemo.exe
+When running with the ``batch_run_cedar`` script, getting the inputs and environment setup
+are taken care of. However, it is still possible by, starting an interactive batch session
+(with the appropriate resources), copy in the inputs/executables, start the container, and then
+run the model.
 
-Interactively compile the source code manually
-**********************************************
+As of now, guidance is very miminal on this and it is not recommended. However, an example of 
+what this might look like is::
 
-Compiling the source code manually requires launching an interactive session,
-running the singularity container, and then compiling and saving the model
-executables. Since we need to singularity container to meet the dependencies,
-it is generally not possible to compile Interactively on the cedar headnodes.
-Note, users may attempt to compile the model on the native machine with the
-container (but this requires compiling all the dependencies including ESMF).
-
-- Launch an interactive session, move to a tmp directory, and launch an
-  interactive singularity container from the image built earlier::
-
-
-   salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=8 --mem-per-cpu=5000
-   cd $SLURM_TMPDIR
-   singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch ~/project/$USER/singularity_images/canesm-docker_latest.sif
-
-
-- Copy in the source code and compile the model using the provided utility script::
-
-   # Alternatively, reclone and scheckout gcc-compile. It might be faster given how slow ~/project is!
-   cp -rp ~/canesm . 
-    
-   # Compile the code with the utility script provided. See the script for individual steps. 
-   canesm/CCCma_tools/tools/container_tools/compile_cedar
-
-- Remember to copy the executables for later usage, because the ``$SLURM_TMPDIR`` will be deleted after the session ends. e.g::
-
-   mkdir -p ~/project/$USER/canesm_exes/
-   cp AGCM CPL nemo.exe ~/project/$USER/canesm_exes/
+   # Launch interactive session
+   salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=48 --mem-per-cpu=1000 --account=XXX
    
-   # exit the container & the interactive session
-   exit ; exit 
+   # Move to SLURM_TMPDIR to run
+   cd $SLURM_TMPDIR
 
-Running a job
-#############
+   # get high level config file and source the settings
+   cp /path/to/run/dir/canesm.cfg .
+   source canesm.cfg
+   
+   # Copy in the input files and executables
+   cp $INPUT_DIR/* .
+   cp $EXEC_STORAGE_DIR/* . 
+   
+   # Load the correct modules
+   module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+   module unload intel openmpi
+   
+   # Create a conf. file that allows us to run the model in multiple program multiple data mode. 
+   # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
+   # number cannot exceed the resource request.
+   
+   echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
+   
+   # Launch the run
+   export OMP_NUM_THREADS=1
+   time srun -n 42 -l --multi-prog run.conf 
 
-The runtime configuration of the model must match the compilation options,
-input data, and so on. The model is run in batch mode, within the singularity
-container. Some basic runtime configuration is set in the ``canesm.cfg`` file
-(including relevant paths for binaries, input data, outputs, etc). This section
-assumes you have edited the ``canesm.cfg`` file appropriately.
-
-Configuring simulation length
+Notable Configurable Settings
 *****************************
 
-Note, if you use the ``batch_run_cedar`` script below, the timers will be
-configured automatically. The information below is provded to help users
-customize the simulation step-size, if they so desire. The specified length of
-the simulation must match between CanNEMO and CanAM. 
+``CanESM`` is a complex system with a multitude of configurable options, ranging from 
+physical/numerical parameters and input data fields, to MPI topology and infrastructure/sequencing 
+settings. Due to this complexity, this *beta* guide can not begin to attempt to cover
+all the options comprehensively; nevertheless, some of the more settings are discussed here.
 
-- The number of CanNEMO steps is specified in the NEMO ``namelist`` file (found
-  in the input directory). For CanESM5, the nemo timestep is 1 hour, and the
-  number of steps is specified in hours (e.g. 8760 steps for 1 year). 
+Compile Time Setting: MPI size of CanAM 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The number of MPI tasks to be used for CanAM **must currently be specified at
+compile time.** This value  is set in ``config/cppdef_sizes.h`` using
+the variable ``_PAR_NNODE_A``. As discussed :ref:`here <Generating the cppdef files>`
+``compile-canesm.sh`` generates ``config/cppdef_sizes.h`` (which is called as part
+of ``batch_compile_cedar``) from the settings contained in ``config/modl.dat``.
+
+If a user wishes to change the value used for the ``_PAR_NNODE_A`` ``cpp`` macro,
+there are two options:
+
+1. change ``nnode_a`` in ``config/modl.dat`` after it is exctracted with ``bin/config-canesm``
+2. submit ``batch_compile_cedar`` once, and they alter the generated ``config/cppdef_sizes.h`` file directly and resubmit the compilation
+
+.. note:: 
+   
+    this specifies the number of MPI tasks - but CanAM also uses openmp, so
+    this is not the total number of cores. The total number of cores used is
+    ``_PAR_NNODE_A x OMP_NUM_THREADS``, where ``OMP_NUM_THREADS`` is specified in the
+    runtime script (see below). Also note, the number of MPI tasks specified must
+    match with the resources supplied at runtime. 
+
+Compile Time Setting: Model/Experiment specific cpp macros for CanAM/CanCPL
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For Atmosphere and Coupler component of ``CanESM`` (and the coupler interface
+for the Ocean), many source code files rely of a ``cppdef_config.h`` file to
+set many model/experiment specific ``cpp`` macros. As discussed :ref:`here
+<Generating the cppdef files>`, this file is generated by ``compile-canesm.sh``
+according to the values of ``cppdef_file`` and ``cppdef_diag``. As of now, these
+get set within the ``EXPERIMENT`` specific ``*.cfg`` file at
+``path/to/canesm/CCCma_tools/container/tools/config``. If you would like to use
+another set of ``cpp`` definitions, the available files can be found in
+``/path/to/canesm/CONFIG/[AMIP|ESM]/cppdefs``. Alternatively, you can point to your
+*own* ``cpp`` files, *or* simply alter the generated ``config/cppdef_config.h`` 
+and submit another compilation job.
+
+.. note::
+
+   Less commonly, you may want to modify the settings in ``config/cppdef_sizes.h``. 
+   If this is the case, either alter the generated version directly and recompile, or 
+   inspect ``/path/to/canesm/CCCma_tools/scripts/comm/set_sizes`` for an idea
+   on what values to tweak within ``config/modl.dat``.
+
+.. note::
+
+    within ECCC machines, cppdefs are typically specified by the ``runmode``
+    construct, and the sizes are computed and set by the compilation script. It
+    might be helpful looking in ``canesm/CONFIG/ESM/canesm.cfg`` to determine
+    the correct ``cppdef`` file to use for an experiment
+
+Compile Time Setting: Compilation Flags
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For information on altering compilation flags, see the detailed information
+:ref:`here <Compiling CanESM>` noting that the compilation environment file,
+and ``make``/``mkmf`` templates get extracted into the local ``config`` directory.
+
+Run Time Setting: Simulation length
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Note, if you use the ``config-canesm`` and ``batch_run_cedar`` scripts, the
+timers will be configured automatically. The information below is provded to
+help users customize the simulation step-size, if they so desire. **The specified
+length of the simulation must match between CanNEMO and CanAM.**
+
+- The number of CanNEMO steps is specified in the NEMO ``namelist`` file
+  (typically extracted from the input directory into ``config``). For CanESM5,
+  the nemo timestep is 1 hour, and the number of steps is specified in hours
+  (e.g. 8760 steps for 1 year). 
 
 - In the CanAM, the timers are configured both by the date in the restart
   (known as kstart), and by the ``kfinal`` value given in the namelist file
@@ -364,60 +463,6 @@ the simulation must match between CanNEMO and CanAM.
   timesteps and 12 CanAM steps. Below we rely on the default values having been
   set correctly. If the timers in model.dat and namelist are not set correctly,
   the run with not work.
-
-Launching a batch run
-*********************
-
-- Launch the run in a batch session (batch jobs must be launched from ``~/scratch``)::
-
-   cd ~/scratch/canesm-test-run
-
-   # Assume that canesm.cfg is here, and the paths are configured appropriately. The executables must be pre-compiled and available in
-   # $BIN_DIR
-
-   # If needed, copy this file and modify it for your case. Submit to the queue with `sbatch`.
-   sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
-
-  where ``XXX`` is your account or resource allocation.
-
-- The outputs will appear in the location defined in ``canesm.cfg`` by thge
-  variable ``OUTPUT_DIR``. These are unpacked raw model history files on tiles.
-
-Launching an interactive run
-****************************
-
-- As with compilation, users can launch an interactive batch session, and then
-  run the model interactively. Simply start the batch session with the
-  appropriate resources, copy in the inputs and executables, start the
-  container, and run the model. This might look something like::
-
-   cd ~/scratch
-
-   # Launch interactive session
-   salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=48 --mem-per-cpu=1000
-   
-   # Move to SLURM_TMPDIR to run, since ~
-   cd $SLURM_TMPDIR
-   
-   # Copy in the input files and executables
-   cp ~/project/$USER/canesm_input_data/piControl/* .
-   cp ~/project/$USER/canesm_exes/* .                  # must have AGCM, CPL and nemo.exe
-   
-   # Load the correct modules
-   module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
-   module unload intel openmpi
-   
-   # Create a conf. file that allows us to run the model in multiple program multiple data mode. 
-   # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
-   # number cannot exceed the resource request.
-   
-   CONTAINER_IMAGE=~/project/$USER/singularity_images/canesm-docker_latest.sif
-   
-   echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
-   
-   # Launch the run
-   export OMP_NUM_THREADS=1
-   time srun -n 42 -l --multi-prog run.conf 
 
 Post-processing model data
 ##########################
