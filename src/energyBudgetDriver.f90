@@ -44,7 +44,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
-			                         PSISAT, BI, DSL, DSLC)  ! added variables for DSL (GM, 2020)
+			                         PSISAT, BI, DSL, DSLC, RB)  ! added variables for DSL (GM, 2020)
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep
@@ -392,6 +392,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: TRIRCS(ILG) !< Visible/near-IR transmissivity of vegetation over snow [ ]
   real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$
   real, intent(in) :: RCS   (ILG) !< Stomatal resistance of vegetation over snow \f$[s m^{-1} ]\f$
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; moved here (GM, July2021)
   real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
   real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
   real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
@@ -514,7 +515,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   real :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), TVIRTS(ILG), &
           EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-          RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
+          RA    (ILG), RAGINV(ILG), RBINV (ILG), &
           RBTINV(ILG), RBCINV(ILG), &
           TVRTAC(ILG), TPOTG (ILG), RESID (ILG), &
           TCANP (ILG), TRTOP (ILG), TRTOPG(ILG, NBS), QSTOR (ILG), &
@@ -526,6 +527,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG), &
           RSOIL(ILG), RSOILC(ILG)
   !       DSL(ILG), DSLC(ILG)
+  !       RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
               KF    (ILG), KF1   (ILG), KF2   (ILG), &

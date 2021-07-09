@@ -374,6 +374,7 @@ contains
     ZPLIMG => class_gat%ZPLIMG,                         & !< real, dimension(:) :
     DSL    => class_gat%DSL,                            & !< real, dimension(:) : Thickness of dry surface layer (GM, Apr2021)
     DSLC   => class_gat%DSLC,                           & !< real, dimension(:) : Thickness of dry surface layer under canopy (GM, Apr2021)
+    RB     => class_gat%RB,                             & !< real, dimension(:) : Leaf boundary resistance of vegetation (GM, July2021)
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -2071,7 +2072,7 @@ contains
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
-                            DSL, DSLC)
+                            DSL, DSLC, RB)
 
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.
@@ -2106,7 +2107,8 @@ contains
                            ISNDGAT, IGDRGAT, &
                            IWF, ILG, 1, NML, N, &
                            JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
-                           NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
+                           NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
+                           RB, RC, RCS)  !added here (GM, July2021)
 
     !========================================================================
 

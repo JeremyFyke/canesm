@@ -30,7 +30,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
                              NGLEAFMAS, Ncycle_on, VCMAX0, &
-			     DSLC, CEVAPC, TAU, RSOILC) !added variable DSL (GM, Dec2020)
+			                       DSLC, CEVAPC, TAU, RSOILC) !added variable DSL (GM, Dec2020)
   !
   !     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -242,6 +242,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: TADP  (ILG) !< Dew point of air at reference height [K]
   real, intent(in) :: TVIRTA(ILG) !< Virtual potential temperature of air at reference height \f$[K] (T_{a,v} )\f$
   real, intent(inout) :: RC    (ILG) !< Stomatal resistance of vegetation \f$[s m^{-1}] (r_c)\f$
+  real, intent(inout) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; moved here (GM, July2021)
   real, intent(in) :: RBCOEF(ILG) !< Parameter for calculation of leaf boundary resistance
   real, intent(in) :: ZOSCLH(ILG) !< Ratio of roughness length for heat to reference height
   !< for temperature and humidity [ ]
@@ -338,7 +339,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !
   real, intent(inout) :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), &
                          EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-                         RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
+                         RA    (ILG), RAGINV(ILG), RBINV (ILG), &
                          RBTINV(ILG), RBCINV(ILG), TVRTAC(ILG), &
                          TPOTG (ILG), RESID (ILG), TCANO (ILG), &
                          TRTOP (ILG), QSTOR (ILG), A     (ILG), B     (ILG), &
@@ -346,6 +347,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                          FM    (ILG), FH    (ILG), WZERO (ILG), XEVAPM(ILG), &
                          DCFLXM(ILG), WC    (ILG), DRAGIN(ILG), CFLUXM(ILG), &
                          CFSENS(ILG), CFEVAP(ILG), QSGADD(ILG), CFLX  (ILG)
+                         !RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
 
   !
   real :: WAVAIL(ILG,IG), WROOT(ILG,IG), WTRTOT(ILG), EVPMAX(ILG)

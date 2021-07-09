@@ -8,7 +8,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
                               WLOST, CHCAP, QFCF, QFCL, QFN, QFC, HTCC, HTCS, HTC, &
                               FI, CMASS, TSNOW, HCPSNO, RHOSNO, FROOT, THPOR, &
                               THLMIN, DELZW, EVLOST, RLOST, IROOT, &
-                              IG, ILG, IL1, IL2, JL, N)
+                              IG, ILG, IL1, IL2, JL, N, &
+                              RB, RC) !added here (GM, July2021)
 
   !     * SEP 15/05 - D.VERSEGHY. REMOVE HARD CODING OF IG=3.
   !     * SEP 13/04 - D.VERSEGHY. ADD "IMPLICIT NONE" COMMAND.
@@ -92,6 +93,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real, intent(in) :: TSNOW (ILG)  !< Temperature of the snow pack [C]
   real, intent(in) :: HCPSNO(ILG)  !< Heat capacity of snow pack \f$[J m^{-3} K^{-1}] (C_s)\f$
   real, intent(in) :: RHOSNO(ILG)  !< Density of snow pack \f$[kg m^{-3}]\f$
+  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ ; added here (GM, July2021)
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; added here (GM, July2021)
   !
   !     * WORK ARRAYS.
   !
@@ -101,7 +104,9 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: SLOST, THTRAN, THLLIM
+  real :: SLOST, THTRAN, THLLIM, RBRCperc(ILG) !added RBRCperc (GM, July2021)
+  ! RBRCperc determines the contribution of the leaf boundary layer resistance to the leaf boundary and stomatal resistance; used to
+  ! determine when canopy evaporation is dominant and when transpiration can occur
 
   ! C-----------------------------------------------------------------------
   !>
@@ -232,12 +237,15 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !     * DEMAND, ASSIGN RESIDUAL TO TRANSPIRATION.
   !
   do I = IL1,IL2 ! loop 300
+    RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+    if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   ! check what threshold I want to use !!! (GM, July2021)
     if (FI(I) > 0. .and. EVAP(I) > 0.) then
       RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I)
+      if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+        RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
         EVAP  (I) = 0.
-        RLOST (I) = 0.
+        RLOST (I) = RLOST(I) * RBRCperc(I)
+        if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
       else
         RLOST(I) = RLOST(I) - RAICAN(I)
         QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
@@ -247,6 +255,23 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
       end if
     end if
   end do ! loop 300
+  !
+  ! do I = IL1,IL2 ! loop 300
+  !   if (FI(I) > 0. .and. EVAP(I) > 0.) then
+  !     RLOST(I) = EVAP(I) * RHOW * DELT
+  !     if (RLOST(I) <= RAICAN(I)) then
+  !       RAICAN(I) = RAICAN(I) - RLOST(I)
+  !       EVAP  (I) = 0.
+  !       RLOST (I) = 0.
+  !     else
+  !       RLOST(I) = RLOST(I) - RAICAN(I)
+  !       QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+  !       if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+  !       EVAP  (I) = 0.
+  !       RAICAN(I) = 0.
+  !     end if
+  !   end if
+  ! end do ! loop 300
   !>
   !! The next loop is performed if IROOT=1, i.e. if transpiration is
   !! possible. For each soil layer, the volumetric water content that
