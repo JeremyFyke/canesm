@@ -206,7 +206,7 @@ Once you run directory is setup, navigate into it and modify ``canesm.cfg`` as
 necessary for your run. As of writing this only two experiments are available,
 ``piControl`` or ``pdSST-pdSIC``, where the former is an ESM simulation using the
 ocean, atmosphere, and the coupler, while the latter is an AMIP simulation and
-only uses the atmosphere and ocean. To set which run you want, simply set the 
+only uses the atmosphere and coupler. To set which run you want, simply set the 
 ``EXPERIMENT`` variable within ``canesm.cfg``. 
 
 Including ``EXPERIMENT``, the most imporant variables to set are:
