@@ -107,6 +107,11 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real :: SLOST, THTRAN, THLLIM, RBRCperc(ILG) !added RBRCperc (GM, July2021)
   ! RBRCperc determines the contribution of the leaf boundary layer resistance to the leaf boundary and stomatal resistance; used to
   ! determine when canopy evaporation is dominant and when transpiration can occur
+  logical :: EcTResistancePartSwitch
+  
+  EcTResistancePartSwitch = .True.  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine 
+  ! the partitioning into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
+  ! there is no intercepted water on the canopy; set to false for original calculation
 
   ! C-----------------------------------------------------------------------
   !>
@@ -236,42 +241,44 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !     * EVAPORATION.  IF WATER ON CANOPY IS INSUFFICIENT TO SUPPLY
   !     * DEMAND, ASSIGN RESIDUAL TO TRANSPIRATION.
   !
-  do I = IL1,IL2 ! loop 300
-    RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
-    if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   ! check what threshold I want to use !!! (GM, July2021)
-    if (FI(I) > 0. .and. EVAP(I) > 0.) then
-      RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
-        EVAP  (I) = 0.
-        RLOST (I) = RLOST(I) * RBRCperc(I)
-        if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-      else
-        RLOST(I) = RLOST(I) - RAICAN(I)
-        QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-        if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-        EVAP  (I) = 0.
-        RAICAN(I) = 0.
+  if (EcTResistancePartSwitch) then
+    do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; GM, July2021)  
+      RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+      if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
+          EVAP  (I) = 0.
+          RLOST (I) = RLOST(I) * RBRCperc(I)
+          if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+        end if
       end if
-    end if
-  end do ! loop 300
-  !
-  ! do I = IL1,IL2 ! loop 300
-  !   if (FI(I) > 0. .and. EVAP(I) > 0.) then
-  !     RLOST(I) = EVAP(I) * RHOW * DELT
-  !     if (RLOST(I) <= RAICAN(I)) then
-  !       RAICAN(I) = RAICAN(I) - RLOST(I)
-  !       EVAP  (I) = 0.
-  !       RLOST (I) = 0.
-  !     else
-  !       RLOST(I) = RLOST(I) - RAICAN(I)
-  !       QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-  !       if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-  !       EVAP  (I) = 0.
-  !       RAICAN(I) = 0.
-  !     end if
-  !   end if
-  ! end do ! loop 300
+    end do ! loop 300
+  else
+    do I = IL1,IL2 ! loop 300 (original way)
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I)
+          EVAP  (I) = 0.
+          RLOST (I) = 0.
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+        end if
+      end if
+    end do ! loop 300
+  end if
   !>
   !! The next loop is performed if IROOT=1, i.e. if transpiration is
   !! possible. For each soil layer, the volumetric water content that
