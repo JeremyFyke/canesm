@@ -238,7 +238,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   do I = IL1,IL2 ! loop 300
     RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
-    if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   ! check what threshold I want to use !!! (GM, July2021)
+    if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   
     if (FI(I) > 0. .and. EVAP(I) > 0.) then
       RLOST(I) = EVAP(I) * RHOW * DELT
       if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
