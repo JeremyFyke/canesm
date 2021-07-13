@@ -124,7 +124,7 @@ contains
                                           Fmax_root, min_ns2t_r, rootmassmax, &
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
-                                          nol2pfts, deltat, tolrance
+                                          deltat, tolrance
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturb
@@ -594,7 +594,6 @@ contains
     real :: plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
     real :: nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
     real :: socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
-    real :: hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
     real :: nblfltrdt(ilg,icc) !< N brown leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nglfltrdt(ilg,icc) !< N green leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
@@ -836,7 +835,7 @@ contains
                             litrmass, soilcmas, Cmossmas, litrmsmoss, peatSoilC, & ! In / Out
                             tracerLitrMass, tracerSoilCMass, tracerMossCMass, & ! In / Out
                             hetrsveg, litres, socres, hetrores, humtrsvg, soilresp, & ! Out
-                            humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, &
+                            humiftrs, litrfallmoss, ltrestepmoss, &
                             humstepmoss, socrestep) ! Out
 
     !> Calculate NEP (net ecosystem productivity), difference between NPP and
@@ -1034,7 +1033,7 @@ contains
                       blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
                       ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                       ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
-                      litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
+                      litrmass, soilCmas, stemmass, bleafmas, & ! In
                       gleafmas, socrestep, fg, litrfallmoss, & ! In
                       leaflitr, Cmossmas, litrmsmoss, & ! In/Out
                       tltrleaf, tltrstem, tltrroot, & ! Out
@@ -1112,7 +1111,7 @@ contains
                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, &
                         stemmass_ns, stemmass_s, rootmass, rootmass_ns, &
                         rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, &
-                        rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot, &
+                        rootns2s, tltrleaf, tltrstem, tltrroot, &
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
                         ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &
