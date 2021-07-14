@@ -392,7 +392,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: gavgscms              !< grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: burnfrac              !< areal :: fraction burned due to fire for every grid cell (%)
     real, allocatable, dimension(:,:) :: popdin                !< population density \f$(people / km^2)\f$
-    real, allocatable, dimension(:,:) :: soilPH                !< soil PH
+    real, allocatable, dimension(:,:) :: soilpH                !< soil PH
     real, allocatable, dimension(:,:) :: nfertil               !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:,:) :: ndeposit              !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: lterm                 !< lightning term for fire probabilty calc
@@ -669,7 +669,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: burnvegf   !< per PFT fraction burned of that PFT's area
     real, allocatable, dimension(:,:) :: smfuncveg  !<
     real, allocatable, dimension(:)   :: popdin     !< population density (people / \f$km^2\f$)
-    real, allocatable, dimension(:)   :: soilPH     !< soil PH
+    real, allocatable, dimension(:)   :: soilpH     !< soil PH
     real, allocatable, dimension(:)   :: nfertil    !< nitrogen fertilizer \f$(g N m^{-2} cropland yr^{-1}\f$
     real, allocatable, dimension(:)   :: ndeposit   !< nitrogen deposition \f$(g N m^{-2} yr^{-1}\f$
     real, allocatable, dimension(:,:) :: bterm      !< biomass term for fire probabilty calc
@@ -2067,7 +2067,7 @@ contains
              vrot%gavgscms(nlat,nmos), &
              vrot%burnfrac(nlat,nmos), &
              vrot%popdin  (nlat,nmos), &
-             vrot%soilPH (nlat,nmos), &
+             vrot%soilpH (nlat,nmos), &
              vrot%nfertil (nlat,nmos), &
              vrot%ndeposit (nlat,nmos), &
              vrot%lterm   (nlat,nmos), &
@@ -2294,7 +2294,7 @@ contains
              vgat%rmr (ilg), &
              vgat%burnfrac (ilg), &
              vgat%popdin (ilg), &
-             vgat%soilPH (ilg), &
+             vgat%soilpH (ilg), &
              vgat%nfertil (ilg), &
              vgat%ndeposit (ilg), &
              vgat%extnprob (ilg), &

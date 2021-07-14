@@ -7,7 +7,7 @@
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, & ! In
                        iday, radj, daylngth, lfstatus, THFC, THLW, fcancmx, & ! In
                        delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, leapnow, & ! In
-                       QFC, rootdpth, soilPH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
+                       QFC, rootdpth, soilpH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
                        ntchrveg, gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, & ! In
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
@@ -468,13 +468,14 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           !! C:N for stem mass
           select case (pftkind)
 
-          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ') !non-grass
+          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh') !non-grass
 
             if (nstemmass(i,j) > 1.E-3 .and. 1000. * stemmass(i,j) > 1.E-3) &
                 c2nveg_s(i,j) = stemmass(i,j) * 1000. / nstemmass(i,j)
 
-          case ('GrassC3 ','GrassC4 ')
-            ! nothing
+          case ('GrassC3 ','GrassC4 ','Sedge   ')
+            ! do nothing
           case default
             print * ,'Unknown CTEM PFT in n_processes ',pftkind
            call errorHandler('n_processes', - 1)
@@ -604,8 +605,9 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
               end if
            end if
 
-         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
-           ! nothing.
+         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')
+           ! other pfts and bareground, do nothing.
 
          case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
@@ -696,7 +698,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   !> **F.** Call the NH3 volatilization subroutine
   call volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
-                  soilPH, thliq, delzw, & ! In
+                  soilpH, thliq, delzw, & ! In
                   nh4_mass, & ! In/Out
                   nvolveg) ! Out
 
@@ -909,12 +911,13 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
       !! stem C:N ratio
       select case (pftkind)
-      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+      case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr',&
+            'BdlDDrTr','CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
          if (nstemmass(i,j) > 1.E-3 .and. 1000.*stemmass(i,j) > 1.E-3) then
             c2nveg_s(i,j) = stemmass(i,j) * 1000. / nstemmass(i,j)
          end if
-      case ('GrassC3 ','GrassC4 ')
-           ! nothing
+      case ('GrassC3 ','GrassC4 ','Sedge   ')
+           ! do nothing
       case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
            call errorHandler('nprocesses', - 7)
@@ -976,10 +979,11 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      if ((ngleafmas_g(i) + nbleafmas_g(i)) /= 0.0) c2n_l(i) = (gleafmas_g(i) + bleafmas_g(i))* 1000. &
                                                             / (ngleafmas_g(i) + nbleafmas_g(i))
      select case (pftkind)
-     case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+     case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+           'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
        if (nstemmass_g(i) /= 0.0) c2n_s(i) = stemmass_g(i) * 1000. / nstemmass_g(i)
-     case ('GrassC3 ','GrassC4 ')
-          ! nothing
+     case ('GrassC3 ','GrassC4 ','Sedge   ')
+          ! do nothing
      case default
            print * ,'Unknown CTEM PFT in n_processes ',pftkind
            call errorHandler('nprocesses', - 13)
@@ -1004,11 +1008,15 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
         select case (pftkind)
 
-        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
-           !! Excesses above maximum C:N ratios (2000 is an arbitrary large number):
-           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
-      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j))) exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
-           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
+        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+              'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
+           !! Excesses above maximum C:N ratios
+           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j)))&
+                            exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
+      	   if (c2nveg_s(i,j) < 2000. .and. c2nveg_s(i,j) > c2n_smax(sort(j)))&
+                            exsc2n_s(i,j) = c2nveg_s(i,j) - c2n_smax(sort(j))
+           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j)))&
+                            exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 
            !! Whole plant weighted excess above maximum C:N ratio
            temp3 = (1. / c2n_lmax(sort(j))) + (1. / c2n_smax(sort(j))) + (1. / c2n_rmax(sort(j)))
@@ -1018,13 +1026,17 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
               nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp3
            end if
 
-           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_s(i,j) * nallocf_maxc2n_s(i,j)) &
+           !! Whole plant's weighted excess-above max C:N
+           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) &
+                             + (exsc2n_s(i,j) * nallocf_maxc2n_s(i,j)) &
                              + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
 
-        case ('GrassC3 ','GrassC4 ')
-           !! Excesses above maximum C:N ratios (2000 is an arbitrary large number):
-           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j))) exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
-           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j))) exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
+        case ('GrassC3 ','GrassC4 ','Sedge   ')
+           !! Excesses above maximum C:N ratios
+           if (c2nveg_l(i,j) < 2000. .and. c2nveg_l(i,j) > c2n_lmax(sort(j)))&
+                            exsc2n_l(i,j) = c2nveg_l(i,j) - c2n_lmax(sort(j))
+           if (c2nveg_r(i,j) < 2000. .and. c2nveg_r(i,j) > c2n_rmax(sort(j)))&
+                            exsc2n_r(i,j) = c2nveg_r(i,j) - c2n_rmax(sort(j))
 
            !! Whole plant weighted excess above maximum C:N ratio
            temp3= (1. / c2n_lmax(sort(j))) + (1. / c2n_rmax(sort(j)))
@@ -1032,7 +1044,10 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
               nallocf_maxc2n_l(i,j) = (1. / c2n_lmax(sort(j))) / temp3
               nallocf_maxc2n_r(i,j) = (1. / c2n_rmax(sort(j))) / temp3
            end if
-           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j)) + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
+
+           !! Whole plant's weighted excess-above max C:N
+           wexsc2n_wp(i,j) = (exsc2n_l(i,j) * nallocf_maxc2n_l(i,j))&
+                            + (exsc2n_r(i,j) * nallocf_maxc2n_r(i,j))
 
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind

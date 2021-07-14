@@ -892,7 +892,7 @@ contains
     soilnmasrow       => vrot%soilnmas,                 & !< real, dimension(:,:,:) :
     nvgbiomas_vegrow  => vrot%nvgbiomas_veg,            & !< real, dimension(:,:,:) :
     nvgbiomasrow      => vrot%nvgbiomas,                & !< real, dimension(:,:) :
-    soilPHrow         => vrot%soilPH,                   & !< real, dimension(:,:) :
+    soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:) :
     nfertilrow        => vrot%nfertil,                  & !< real, dimension(:,:) :
     ndepositrow       => vrot%ndeposit,                 & !< real, dimension(:,:) :
     vgbiomas_vegrow   => vrot%vgbiomas_veg,             & !< real, dimension(:,:,:) : 
@@ -1221,7 +1221,7 @@ contains
     burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
     burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
     popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
-    soilPHgat         => vgat%soilPH,                   & !< real, dimension(:) : 
+    soilpHgat         => vgat%soilpH,                   & !< real, dimension(:) : 
     nfertilgat        => vgat%nfertil,                  & !< real, dimension(:) : 
     ndepositgat       => vgat%ndeposit,                 & !< real, dimension(:) : 
     smfuncveggat      => vgat%smfuncveg,                & !< real, dimension(:,:) : 
@@ -1861,7 +1861,7 @@ contains
                 peatSoilCgat, pddgat, tracerCO2gat, &
                 !          thicaccgat_m, ipeatlandgat, pddgat, & this line commented out.
                 bnfgat, bnfveggat, bnf_anthropgat, &
-                bnf_naturalgat, soilPHgat, nfertilgat, ndepositgat, &
+                bnf_naturalgat, soilpHgat, nfertilgat, ndepositgat, &
                 nh4_massgat, no3_massgat, nitrifgat, nitrifveggat, &
                 no_nitgat, no_nitveggat, no_denitgat, no_denitveggat, &
                 no_nitdenitgat, no_nitdenitveggat, n2o_nitgat, &
@@ -1945,7 +1945,7 @@ contains
                 litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
                 peatSoilCrow, pddrow, tracerCO2rot, &
                 bnfrow, bnfvegrow, bnf_anthroprow, &
-                bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow, &
+                bnf_naturalrow, soilpHrow, nfertilrow, ndepositrow, &
                 nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow, &
                 no_nitrow, no_nitvegrow, no_denitrow, no_denitvegrow, &
                 no_nitdenitrow, no_nitdenitvegrow, n2o_nitrow, &
@@ -2150,7 +2150,7 @@ contains
                   PFTCompetition, dofire, lnduseon, inibioclim, & ! In
                   leapnow, useTracer, tracerCO2gat, &! In
                   pfcancmxgat, nfcancmxgat, & ! In
-                  Ncycle_on, CFLUX_GAacc_t, soilPHgat, & ! In
+                  Ncycle_on, CFLUX_GAacc_t, soilpHgat, & ! In
                   USTARBS_GAacc_t, nfertilgat, ndepositgat, & ! In
                   ROFBacc_t, QFCacc_t, co2concgat, daylgat, dayl_maxgat, & ! In
                   stemmassgat, stemmassgat_ns, stemmassgat_s, & ! In/Out
@@ -2425,7 +2425,7 @@ contains
                 tracerMossCMassrot, tracerMossLitrMassrot, &
                 bnfrow, bnfvegrow, bnf_anthroprow, &
                 bnf_naturalrow, nh4_massrow, no3_massrow, &
-                nitrifrow, nitrifvegrow, soilPHrow, &
+                nitrifrow, nitrifvegrow, soilpHrow, &
                 no_nitrow, no_nitvegrow, no_denitrow, &
                 no_denitvegrow, no_nitdenitrow, no_nitdenitvegrow, &
                 n2o_nitrow, n2o_nitvegrow, n2o_denitrow, &
@@ -2520,7 +2520,7 @@ contains
                 tracerMossCMassgat, tracerMossLitrMassgat, &
                 bnfgat, bnfveggat, bnf_anthropgat, &
                 bnf_naturalgat, nh4_massgat, no3_massgat, &
-                nitrifgat, nitrifveggat, soilPHgat, &
+                nitrifgat, nitrifveggat, soilpHgat, &
                 no_nitgat, no_nitveggat, no_denitgat, &
                 no_denitveggat, no_nitdenitgat, no_nitdenitveggat, &
                 n2o_nitgat, n2o_nitveggat, n2o_denitgat, &

@@ -7,6 +7,7 @@ dimensions:
 	layer = 20 ;
 	ic = 5 ;
 	icc = 12 ;
+	iccp1 = 13 ;
 	iccp2 = 14 ;
 	slope = 8 ;
 variables:
@@ -186,8 +187,10 @@ variables:
 		lfstatus:_FillValue = -999. ;
 		lfstatus:units = "-" ;
 		lfstatus:long_name = "Leaf status, see Phenology" ;
+	int iccp1(iccp1) ;
+		iccp1:standard_name = "biogeochemical (CTEM) PFTs plus bareground" ;
 	int iccp2(iccp2) ;
-		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and land use change product pools" ;
+		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and LUC product pools" ;
 	double litrmass(tile, layer, iccp2, lat, lon) ;
 		litrmass:_FillValue = NaN ;
 		litrmass:units = "kgC/m2" ;
@@ -196,10 +199,70 @@ variables:
 		litrmsmoss:_FillValue = -999. ;
 		litrmsmoss:units = "kgC/m2" ;
 		litrmsmoss:long_name = "Moss litter mass" ;
-	double nmtest(lat, lon) ;
-		nmtest:_FillValue = -999. ;
+	double nbleafmas(tile, icc, lat, lon) ;
+		nbleafmas:_FillValue = -999. ;
+		nbleafmas:units = "g N/m2" ;
+		nbleafmas:long_name = "Brown leaf nitrogen mass" ;
+	double ngleafmas(tile, icc, lat, lon) ;
+		ngleafmas:_FillValue = -999. ;
+		ngleafmas:units = "g N/m2" ;
+		ngleafmas:long_name = "Green leaf nitrogen mass" ;
+	double ngleafmas_ns(tile, icc, lat, lon) ;
+		ngleafmas_ns:_FillValue = -999. ;
+		ngleafmas_ns:units = "g N/m2" ;
+		ngleafmas_ns:long_name = "non-structural green leaf nitrogen mass" ;
+	double ngleafmas_s(tile, icc, lat, lon) ;
+		ngleafmas_s:_FillValue = -999. ;
+		ngleafmas_s:units = "g N/m2" ;
+		ngleafmas_s:long_name = "structural green leaf nitrogen mass" ;
+	float nh4_mass(tile, iccp1, lat, lon) ;
+		nh4_mass:_FillValue = -999.f ;
+		nh4_mass:units = "g N/m2" ;
+		nh4_mass:long_name = "Nitrogen Mass in Model Ammonium Pool" ;
+	double nlitrmass(tile, iccp1, lat, lon) ;
+		nlitrmass:_FillValue = -999. ;
+		nlitrmass:units = "g N/m2" ;
+		nlitrmass:long_name = "Litter nitrogen mass" ;
+	double soilnmas(tile, iccp1, lat, lon) ;
+		soilnmas:_FillValue = -999. ;
+		soilnmas:long_name = "Soil N mass" ;
+		soilnmas:units = "g N/m2" ;
+	int nmtest(lat, lon) ;
+		nmtest:_FillValue = -999 ;
 		nmtest:units = "-" ;
 		nmtest:long_name = "Number of tiles in each grid cell" ;
+	float no3_mass(tile, iccp1, lat, lon) ;
+		no3_mass:_FillValue = -999.f ;
+		no3_mass:units = "g N/m2" ;
+		no3_mass:long_name = "Nitrogen Mass in Model Nitrate Pool" ;
+	float soilpH(tile, lat, lon) ;
+		soilpH:_FillValue = -999.f ;
+		soilpH:units = "pH units" ;
+		soilpH:long_name = "soil pH" ;
+	double nrootmass(tile, icc, lat, lon) ;
+		nrootmass:_FillValue = -999. ;
+		nrootmass:units = "g N/m2" ;
+		nrootmass:long_name = "root nitrogen mass" ;
+	double nrootmass_ns(tile, icc, lat, lon) ;
+		nrootmass_ns:_FillValue = -999. ;
+		nrootmass_ns:units = "g N/m2" ;
+		nrootmass_ns:long_name = "non-structural root nitrogen mass" ;
+	double nrootmass_s(tile, icc, lat, lon) ;
+		nrootmass_s:_FillValue = -999. ;
+		nrootmass_s:units = "g N/m2" ;
+		nrootmass_s:long_name = "structural root nitrogen mass" ;
+	double nstemmass(tile, icc, lat, lon) ;
+		nstemmass:_FillValue = -999. ;
+		nstemmass:units = "g N/m2" ;
+		nstemmass:long_name = "stem nitrogen mass" ;
+	double nstemmass_ns(tile, icc, lat, lon) ;
+		nstemmass_ns:_FillValue = -999. ;
+		nstemmass_ns:units = "g N/m2" ;
+		nstemmass_ns:long_name = "non-structural stem nitrogen mass" ;
+	double nstemmass_s(tile, icc, lat, lon) ;
+		nstemmass_s:_FillValue = -999. ;
+		nstemmass_s:units = "g N/m2" ;
+		nstemmass_s:long_name = "structural stem nitrogen mass" ;
 	double pandays(tile, icc, lat, lon) ;
 		pandays:_FillValue = -999. ;
 		pandays:units = "-" ;
@@ -296,7 +359,7 @@ layer =
 
 // Percentage clay content (layer)
 CLAY = 
-4.15, 5.32, 5.70, 5.33, 5.33, 5.33, 5.05, 5.05, 5.05, 5.05, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22 ;
+4.15, 5.32, 5.7, 5.33, 5.33, 5.33, 5.05, 5.05, 5.05, 5.05, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22, 5.22 ;
 
 // physics (CLASS) PFTs (ic)
 ic = 
@@ -427,7 +490,11 @@ ipeatland = 0.0 ;
 lfstatus = 
 1.0, 4.0, 1.0, 4.0, 4.0, 4.0, 4.0, 1.0, 1.0, 0.0, 0.0, 0.0 ;
 
-// biogeochemical (CTEM) PFTs plus bareground and land use change product pools (iccp2)
+// biogeochemical (CTEM) PFTs plus bareground (iccp1)
+iccp1 = 
+-2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647 ;
+
+// biogeochemical (CTEM) PFTs plus bareground and LUC product pools (iccp2)
 iccp2 = 
 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 ;
 
@@ -457,8 +524,67 @@ litrmass =
 // Moss litter mass
 litrmsmoss = 0.0 ;
 
+// Brown leaf nitrogen mass (icc)
+nbleafmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Green leaf nitrogen mass (icc)
+ngleafmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural green leaf nitrogen mass (icc)
+ngleafmas_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural green leaf nitrogen mass (icc)
+ngleafmas_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Nitrogen Mass in Model Ammonium Pool (iccp1)
+nh4_mass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Litter nitrogen mass (iccp1)
+nlitrmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Soil N mass (iccp1)
+soilnmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
 // Number of tiles in each grid cell
 nmtest = 1.0 ;
+
+// Nitrogen Mass in Model Nitrate Pool (iccp1)
+no3_mass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// soil pH
+soilpH = 4.81;
+
+// root nitrogen mass (icc)
+nrootmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural root nitrogen mass (icc)
+nrootmass_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural root nitrogen mass (icc)
+nrootmass_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// stem nitrogen mass (icc)
+nstemmass = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// non-structural stem nitrogen mass (icc)
+nstemmass_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// structural stem nitrogen mass (icc)
+nstemmass_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Days with +ve new photosynthesis, see Phenology (icc)
 pandays = 
@@ -501,7 +627,7 @@ soilcmas =
 
 // Stem mass (icc)
 stemmass = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Active layer thickness maximum over the e-folding period specified by parameter eftime
 maxAnnualActLyr = 61.399999999999935 ;
@@ -512,27 +638,27 @@ grwtheff =
 
 // Non-structural green leaf mass (icc)
 gleafmas_ns = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Structural green leaf mass (icc)
 gleafmas_s = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Non-structural stem mass (icc)
 stemmass_ns = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Structural stem mass (icc)
 stemmass_s = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Non-structural root mass (icc)
 rootmass_ns = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Structural root mass (icc)
 rootmass_s = 
-0.0, 0.0, 0.00, 0.0, 0.00, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Peat soil C for peatland tiles
 peatSoilC = 0.0 ;

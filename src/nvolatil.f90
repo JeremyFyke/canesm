@@ -3,7 +3,7 @@
 !> @author A. Asaadi
 
 subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
-                      soilPH, thliq, delzw, & ! In
+                      soilpH, thliq, delzw, & ! In
                       nh4_mass, & ! In/Out
                       nvolveg) ! Out
 

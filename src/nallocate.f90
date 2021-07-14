@@ -166,10 +166,11 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                                 * (ndemandveg_l_npp(i,j) / ndemandveg_wp_npp(i,j))
 
              select case (pftkind)
-             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                   'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
                 nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j)) &
                                    * (ndemandveg_s_npp(i,j) / ndemandveg_wp_npp(i,j))
-             case ('GrassC3 ','GrassC4 ')
+             case ('GrassC3 ','GrassC4 ','Sedge   ')
                 ! do nothing
              case default
                 print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -188,7 +189,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
              select case (pftkind)
 
-             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+             case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                   'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
                    if (gleafmas(i,j) == 0.0 .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
                       nallocveg_l(i,j) = 0.0
@@ -212,7 +214,9 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                       end if
                    end if
 
-             case ('GrassC3 ','GrassC4 ')
+                 end if
+
+             case ('GrassC3 ','GrassC4 ','Sedge   ')
 
                  temp_cn = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
                  if (temp_cn /= 0.0) then
@@ -243,7 +247,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         select case (pftkind)
 
-        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
            nallocveg_l(i,j) = 0.0
 
@@ -266,7 +270,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
               temp_ndemand = 0.0
            end if
 
-        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
            ! do nothing
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -286,7 +291,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         select case (pftkind)
 
-        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr')
+        case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
           if (gleafmas(i,j) /= 0.0) then
              gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
@@ -316,7 +321,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              end if
           end if
 
-        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
+        case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ',&
+              'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
            ! do nothing
         case default
            print * ,'Unknown CTEM PFT in nallocate ',pftkind
@@ -349,7 +355,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr') ! Deciduous trees
+            case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh') ! for dcd trees
 
               if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
                   nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
@@ -398,7 +404,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                   end if
               end if
 
-            case ('GrassC3 ','GrassC4 ')
+            case ('GrassC3 ','GrassC4 ','Sedge   ') ! for grasses
 
               if (nrootmass(i,j) > 0.0) then
                   nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
@@ -419,7 +425,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
               end if
 
-            case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ')
+            case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','BdlEvgSh')
               ! do nothing
 
             case default
@@ -452,12 +458,13 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
             select case (pftkind)
 
-            case ('GrassC3 ','GrassC4 ')
+            case ('GrassC3 ','GrassC4 ','Sedge   ') ! for grasses
 
                ncrespveg_s(i,j) = 0.0
                ncrespveg_r(i,j) = ncrespveg_l(i,j)
 
-            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','CropC3  ','CropC4  ')
+            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
+                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
                if (c2nveg_s(i,j) /= 0.0 .and. c2nveg_r(i,j) /= 0.0) then
                   temp_reallocation = (1. / c2nveg_s(i,j)) + (1. / c2nveg_r(i,j))
@@ -501,8 +508,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      do i = il1,il2
        select case (pftkind)
        case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
-              'CropC3  ','CropC4  ','GrassC3 ','GrassC4 ')
-         ngleafmas_in(i,j) = ngleafmas(i,j)
+              'CropC3  ','CropC4  ','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')
+         ngleafmas_in(i,j) = ngleafmas(i,j) !to check the balance
 
          if (ngleafmas(i,j) /= 0.0)  ns2t_nleaf_ratio = ngleafmas_ns(i,j) / ngleafmas(i,j)
 
@@ -513,7 +520,7 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
          !! A) Preventing negative ngleafmas_ns(i,j) resulting from negative
          !! nntchveg_l(i,j) during leaf offset for dcd trees
          if (lfstatus(i,j) == 3 .and. (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr' &
-             .or. pftkind == 'NdlDcdTr ') .and. ngleafmas(i,j) > 0.0) then
+             .or. pftkind == 'NdlDcdTr ' .or. pftkind == 'BdlDCoSh') .and. ngleafmas(i,j) > 0.0) then
 
             ! nresorpedveg_s and nresorpedveg_r are from both non-structural and structural leaf nitrogen
             temp_ns(i,j) = nntchveg_l(i,j) * (ngleafmas_ns(i,j) / ngleafmas(i,j))
