@@ -9,7 +9,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
                               FI, CMASS, TSNOW, HCPSNO, RHOSNO, FROOT, THPOR, &
                               THLMIN, DELZW, EVLOST, RLOST, IROOT, &
                               IG, ILG, IL1, IL2, JL, N, &
-                              RB, RC) !added here (GM, July2021)
+                              RB, RC, FRAINC, FSNOWC) !added here (GM, July2021)
 
   !     * SEP 15/05 - D.VERSEGHY. REMOVE HARD CODING OF IG=3.
   !     * SEP 13/04 - D.VERSEGHY. ADD "IMPLICIT NONE" COMMAND.
@@ -95,6 +95,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real, intent(in) :: RHOSNO(ILG)  !< Density of snow pack \f$[kg m^{-3}]\f$
   real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ ; added here (GM, July2021)
   real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; added here (GM, July2021)
+  real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
+  real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
   !
   !     * WORK ARRAYS.
   !
@@ -104,9 +106,9 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: SLOST, THTRAN, THLLIM, RBRCperc(ILG) !added RBRCperc (GM, July2021)
-  ! RBRCperc determines the contribution of the leaf boundary layer resistance to the leaf boundary and stomatal resistance; used to
-  ! determine when canopy evaporation is dominant and when transpiration can occur
+  real :: SLOST, THTRAN, THLLIM, fWet(ILG) !added fWet (GM, July2021)
+  ! fWet determines the contribution of the fraction of the canopy that is wet (covered by liquid or frozen water); used to
+  ! determine the contributions of canopy evaporation and transpiration
 
   ! C-----------------------------------------------------------------------
   !>
@@ -236,15 +238,36 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !     * EVAPORATION.  IF WATER ON CANOPY IS INSUFFICIENT TO SUPPLY
   !     * DEMAND, ASSIGN RESIDUAL TO TRANSPIRATION.
   !
+  ! do I = IL1,IL2 ! loop 300
+  !   RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+  !   if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   
+  !   if (FI(I) > 0. .and. EVAP(I) > 0.) then
+  !     RLOST(I) = EVAP(I) * RHOW * DELT
+  !     if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+  !       RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
+  !       EVAP  (I) = 0.
+  !       RLOST (I) = RLOST(I) * RBRCperc(I)
+  !       if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+  !     else
+  !       RLOST(I) = RLOST(I) - RAICAN(I)
+  !       QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+  !       if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+  !       EVAP  (I) = 0.
+  !       RAICAN(I) = 0.
+  !     end if
+  !   end if
+  ! end do ! loop 300
   do I = IL1,IL2 ! loop 300
-    RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
-    if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   
+    fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
+    !print *, fWet(I), FRAINC(I), FSNOWC(I)
+    if (fWet(I) < 0.01) fWet(I) = 0.  
+    if (fWet(I) > 0.99 .or. IROOT(I) == 0) fWet(I) = 1.   
     if (FI(I) > 0. .and. EVAP(I) > 0.) then
       RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
+      if (RLOST(I) * fWet(I) <= RAICAN(I)) then
+        RAICAN(I) = RAICAN(I) - RLOST(I) * fWet(I)
         EVAP  (I) = 0.
-        RLOST (I) = RLOST(I) * RBRCperc(I)
+        RLOST (I) = RLOST(I) * (1.0 - fWet(I))
         if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
       else
         RLOST(I) = RLOST(I) - RAICAN(I)

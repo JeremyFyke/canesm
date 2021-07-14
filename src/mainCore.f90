@@ -2108,7 +2108,7 @@ contains
                            IWF, ILG, 1, NML, N, &
                            JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                           RB, RC, RCS)  !added here (GM, July2021)
+                           RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS)  !added here (GM, July2021)
 
     !========================================================================
 
