@@ -375,6 +375,8 @@ contains
     DSL    => class_gat%DSL,                            & !< real, dimension(:) : Thickness of dry surface layer (GM, Apr2021)
     DSLC   => class_gat%DSLC,                           & !< real, dimension(:) : Thickness of dry surface layer under canopy (GM, Apr2021)
     RB     => class_gat%RB,                             & !< real, dimension(:) : Leaf boundary resistance of vegetation (GM, July2021)
+    LAIPAIRatio => class_gat%LAIPAIRatio,               & !< real, dimension(:) : LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
+    LAISPAISRatio => class_gat%LAISPAISRatio,           & !< real, dimension(:) : LAI to PAI ratio for canopy over snow [] (GM, July2021)
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -2023,7 +2025,7 @@ contains
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
                          ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
-                         DSL, DSLC)
+                         DSL, DSLC, LAIPAIRatio, LAISPAISRatio)
 
     !-----------------------------------------------------------------------
     !          * SURFACE TEMPERATURE AND FLUX CALCULATIONS.
@@ -2108,7 +2110,8 @@ contains
                            IWF, ILG, 1, NML, N, &
                            JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                           RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS)  !added here (GM, July2021)
+                           RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  !added here (GM, July2021)
+                           LAIPAIRatio, LAISPAISRatio)  !added here (GM, July2021)
 
     !========================================================================
 

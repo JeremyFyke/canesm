@@ -277,6 +277,8 @@ module classStateVars
     real, allocatable, dimension(:) :: DSL     !< Thickness of dry surface layer (GM, Apr2021)
     real, allocatable, dimension(:) :: DSLC    !< Thickness of dry surface layer under canopy (GM, Apr2021)
     real, allocatable, dimension(:) :: RB      !< Leaf boundary resistance of vegetation (GM, July2021)
+    real, allocatable, dimension(:) :: LAIPAIRatio   !< LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
+    real, allocatable, dimension(:) :: LAISPAISRatio !< LAI to PAI ratio for canopy over snow [] (GM, July2021)
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -1085,7 +1087,9 @@ contains
              class_gat%WTGSTP (ilg), &
              class_gat%DSL (ilg), &
              class_gat%DSLC (ilg), &
-             class_gat%RB (ilg))
+             class_gat%RB (ilg), &
+             class_gat%LAIPAIRatio (ilg), &
+             class_gat%LAISPAISRatio (ilg))
 
     ! These will be allocated the dimension: 'ignd'
     allocate(class_gat% DELZ   (ignd), &

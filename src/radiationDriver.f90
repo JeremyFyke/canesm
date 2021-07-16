@@ -36,7 +36,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                             JL, N, IC, ICP1, IG, IDISP, IZREF, &
                             IWF, IPAI, IHGT, IALC, IALS, IALG, &
                             ISNOALB, ALVSCTM, ALIRCTM, ipeatland, &
-                            DSL, DSLC)  !added variables for DSL effect on albedo
+                            DSL, DSLC, LAIPAIRatio, LAISPAISRatio)  !added variables for DSL effect on albedo
 
   !     * OCT  3/16 - J.Melton    Implementing Yuanqiao Wu's peatland code, added
   !                               ipeatland
@@ -347,6 +347,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(in) :: HCPS  (ILG,IG)   !< Volumetric heat capacity of soil particles \f$[J m^{-3}]\f$
   real, intent(in) :: DSL (ILG)        !< Thickness of dry surface layer (GM, Feb2021)
   real, intent(in) :: DSLC (ILG)       !< Thickness of dry surface layer under canopy (GM, Feb2021)
+  real, intent(in) :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
+  real, intent(in) :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow [] (GM, July2021)
   !
   integer, intent(in)   :: ISAND (ILG,IG)  !< Sand content flag
   !
@@ -490,7 +492,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                           FCANCMX, ICTEM, ctem_on, RMATC, &
                           AILC, PAIC, AILCG, NOL2PFTS, &
                           AILCGS, FCANCS, FCANC, ZOLNC, CMASVEGC, SLAIC, &
-                          ipeatland)
+                          ipeatland, LAIPAIRatio, LAISPAISRatio)
   !
   !     * BARE SOIL ALBEDOS.
   !

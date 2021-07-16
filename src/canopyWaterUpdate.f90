@@ -9,7 +9,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
                               FI, CMASS, TSNOW, HCPSNO, RHOSNO, FROOT, THPOR, &
                               THLMIN, DELZW, EVLOST, RLOST, IROOT, &
                               IG, ILG, IL1, IL2, JL, N, &
-                              RB, RC, FRAINC, FSNOWC) !added here (GM, July2021)
+                              RB, RC, FRAINC, FSNOWC, LAIPAIRatio) !added here (GM, July2021)
 
   !     * SEP 15/05 - D.VERSEGHY. REMOVE HARD CODING OF IG=3.
   !     * SEP 13/04 - D.VERSEGHY. ADD "IMPLICIT NONE" COMMAND.
@@ -97,6 +97,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; added here (GM, July2021)
   real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
   real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
+  real, intent(in) :: LAIPAIRatio(ILG)  !< LAI to PAI ratio for canopy over bare ground or snow [] (GM, July2021)
   !
   !     * WORK ARRAYS.
   !
@@ -106,7 +107,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: SLOST, THTRAN, THLLIM, fWet(ILG) !added fWet (GM, July2021)
+  real :: SLOST, THTRAN, THLLIM, fWet(ILG), fDry(ILG) !added fWet and fDry (GM, July2021)
   ! fWet determines the contribution of the fraction of the canopy that is wet (covered by liquid or frozen water); used to
   ! determine the contributions of canopy evaporation and transpiration
 
@@ -259,15 +260,22 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   ! end do ! loop 300
   do I = IL1,IL2 ! loop 300
     fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
-    !print *, fWet(I), FRAINC(I), FSNOWC(I)
-    if (fWet(I) < 0.01) fWet(I) = 0.  
-    if (fWet(I) > 0.99 .or. IROOT(I) == 0) fWet(I) = 1.   
+    fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
+    !print *, fWet(I), fDry(I), LAIPAIRatio(I)
+    if (fWet(I) < 0.01) then
+      fWet(I) = 0.  
+      fDry(I) = 1.
+    end if  
+    if (fWet(I) > 0.99 .or. IROOT(I) == 0) then
+      fWet(I) = 1.   
+      fDry(I) = 0.
+    end if
     if (FI(I) > 0. .and. EVAP(I) > 0.) then
       RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) * fWet(I) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I) * fWet(I)
+      if (RLOST(I) * (1 - fDry(I)) <= RAICAN(I)) then
+        RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I))
         EVAP  (I) = 0.
-        RLOST (I) = RLOST(I) * (1.0 - fWet(I))
+        RLOST (I) = RLOST(I) * fDry(I)
         if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
       else
         RLOST(I) = RLOST(I) - RAICAN(I)

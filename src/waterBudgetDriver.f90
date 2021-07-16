@@ -31,7 +31,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               IWF, ILG, IL1, IL2, N, &
                               JL, IC, IG, IGP1, IGP2, &
                               NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                              RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS) !added here (GM, July2021)
+                              RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  !added here (GM, July2021)
+                              LAIPAIRatio, LAISPAISRatio) !added here (GM, July2021)
   !
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
   !     *                         AREAS WITH AND WITHOUT SNOW.
@@ -335,6 +336,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
   real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
   real, intent(in) :: FSNOCS(ILG) !< Fractional coverage of canopy by frozen water over snow-covered subarea [ ]
+  real, intent(in) :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
+  real, intent(in) :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow [] (GM, July2021)
   !
   integer, intent(in) :: ISAND(ILG,IG) !< Sand content flag
   integer, intent(in) :: IGDR  (ILG)   !< Index of soil layer in which bedrock is encountered
@@ -496,7 +499,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            HTCC, HTCS, HTC, FCS, CMASCS, TSNOCS, HCPSCS, RHOSCS, &
                            FROOTS, THPOR, THLMIN, DELZW, EVLOST, RLOST, IROOT, &
                            IG, ILG, IL1, IL2, JL, N, &
-                           RB, RCS, FRAICS, FSNOCS)
+                           RB, RCS, FRAICS, FSNOCS, LAISPAISRatio)
     call canopyInterception(2, RPCCS, TRPCCS, SPCCS, TSPCCS, RAICNS, SNOCNS, & ! Formerly CANADD
                             TCANS, CHCAPS, HTCC, ROFC, ROVG, PCPN, PCPG, &
                             FCS, FSVFS, CWLCPS, CWFCPS, CMASCS, RHOSNI, &
@@ -637,7 +640,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            HTCC, HTCS, HTC, FC, CMASSC, TSNOWC, HCPSC, RHOSC, &
                            FROOT, THPOR, THLMIN, DELZW, EVLOST, RLOST, IROOT, &
                            IG, ILG, IL1, IL2, JL, N, &
-                           RB, RC, FRAINC, FSNOWC)
+                           RB, RC, FRAINC, FSNOWC, LAIPAIRatio)
     call canopyInterception(1, RPCC, TRPCC, SPCC, TSPCC, RAICAN, SNOCAN, & ! Formerly CANADD
                             TCANO, CHCAP, HTCC, ROFC, ROVG, PCPN, PCPG, &
                             FC, FSVF, CWLCAP, CWFCAP, CMASSC, RHOSNI, &
