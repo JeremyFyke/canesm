@@ -736,6 +736,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     if (ZPOND(I) < 1.0E-8) ZPOND(I) = 0.0
     QG(I) = 0.0
     CFLUX_GA(I) = 0.0
+    CFLUX(I) = 0.0  !initialize to 0 (GM, July2021)
   end do ! loop 50
   !
   !
