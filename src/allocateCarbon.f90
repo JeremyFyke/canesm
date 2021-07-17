@@ -620,14 +620,10 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     real :: rootns2s_stp(ilg,icc)  !< carbon flux from non-structural to structural leaf pool, (\f$mu mol CO_2 m^{-2} s^{-1}\f)$
 
     !> initialize required arrays to zero
-    do j = 1,icc
-        do i = il1, il2
-           leafns2s_stp(i,j) = 0.0 
-           stemns2s_stp(i,j) = 0.0
-           rootns2s_stp(i,j) = 0.0
-           nppvgstp(i,j)     = 0.0
-        end do ! loop 120
-    end do ! loop 110
+    leafns2s_stp(:,:) = 0.0 
+    stemns2s_stp(:,:) = 0.0
+    rootns2s_stp(:,:) = 0.0
+    !nppvgstp(:,:)     = 0.0
 
     convertUnits = deltat / 963.62
 
@@ -652,21 +648,13 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         !! from units of u mol co2/m2.sec -> \f$(kg C/m^2)\f$ sequestered
         !! or respired over the model time step (deltat)
 
-        gppvgstp(i,j) = gppveg(i,j) * convertUnits !+ add2allo(i,j)
+        gppvgstp(i,j) = gppveg(i,j) * convertUnits
 
         !> Remove the cost of making reproductive tissues. This cost can
         !! only be removed when NPP is positive.
         reprocost(i,j) = max(0., nppveg(i,j) * repro_fraction)
 
-        ! Not in use. We now use a constant reproductive cost as the prior formulation
-        ! produces perturbations that do not allow closing of the C balance. JM Jun 2014.
-        ! nppvgstp(i,j)=nppveg(i,j)*(1.0/963.62)*deltat*(1.-lambda(i,j))
-        !     &                  + add2allo(i,j)
         nppvgstp(i,j) = (nppveg(i,j) - reprocost(i,j)) * convertUnits
-
-        ! Amount of c related to horizontal expansion
-        ! Not in use. JM Jun 2014
-        ! expbalvg(i,j)=-1.0*nppveg(i,j)*deltat*lambda(i,j)+ add2allo(i,j)*(963.62/1.0)
 
         rmlvgstp(i,j) = rmlveg(i,j) * convertUnits
         rmsvgstp(i,j) = rmsveg(i,j) * convertUnits
@@ -693,15 +681,15 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               ntchrTracer = afrroot(i,j) * tracerNPPstp
             end if
           else ! We lose C,not gain.
-            ntchlveg(i,j) = - rmlvgstp(i,j) + afrleaf(i,j) * gppvgstp(i,j)
-            ntchsveg(i,j) = - rmsvgstp(i,j) + afrstem(i,j) * gppvgstp(i,j)
-            ntchrveg(i,j) = - rmrvgstp(i,j) + afrroot(i,j) * gppvgstp(i,j)
+            ntchlveg(i,j) = -rmlvgstp(i,j) + afrleaf(i,j) * gppvgstp(i,j)
+            ntchsveg(i,j) = -rmsvgstp(i,j) + afrstem(i,j) * gppvgstp(i,j)
+            ntchrveg(i,j) = -rmrvgstp(i,j) + afrroot(i,j) * gppvgstp(i,j)
 
             if (useTracer > 0) then ! If tracer in use,do the same for the tracer. Note
               ! the tracerGPP units are converted in place.
-              ntchlTracer = - tracerRMLstp + afrleaf(i,j) * (tracerGPP(i,j) * convertUnits)
-              ntchsTracer = - rmsTracerstp + afrstem(i,j) * (tracerGPP(i,j) * convertUnits)
-              ntchrTracer = - rmrTracerstp + afrroot(i,j) * (tracerGPP(i,j) * convertUnits)
+              ntchlTracer = -tracerRMLstp + afrleaf(i,j) * (tracerGPP(i,j) * convertUnits)
+              ntchsTracer = -rmsTracerstp + afrstem(i,j) * (tracerGPP(i,j) * convertUnits)
+              ntchrTracer = -rmrTracerstp + afrroot(i,j) * (tracerGPP(i,j) * convertUnits)
             end if
 
           end if
@@ -712,14 +700,14 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           !! should be zero because we set maintenance respiration from storage/imaginary
           !! leaves equal to zero. in loop 180
           !!
-          ntchlveg(i,j) = - rmlvgstp(i,j)
-          ntchsveg(i,j) = - rmsvgstp(i,j)
-          ntchrveg(i,j) = - rmrvgstp(i,j)
+          ntchlveg(i,j) = -rmlvgstp(i,j)
+          ntchsveg(i,j) = -rmsvgstp(i,j)
+          ntchrveg(i,j) = -rmrvgstp(i,j)
 
           if (useTracer > 0) then
-            ntchlTracer = - tracerRMLstp
-            ntchsTracer = - rmsTracerstp
-            ntchrTracer = - rmrTracerstp
+            ntchlTracer = -tracerRMLstp
+            ntchsTracer = -rmsTracerstp
+            ntchrTracer = -rmrTracerstp
           end if
 
           !> Since no real leaves are on, make allocation fractions equal to zero.
@@ -731,48 +719,45 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
 
         !> Ratio of the non-structural leaf pool to its approximate maximum during
         !! normal growth mode         
-        if ((.not. leapnow .and. mod(iday,365) == 1) .or. &
-            (leapnow .and. mod(iday,366) == 1)) then ! at the begining of each year
+        if ((.not. leapnow .and. iday == 365) .or. (leapnow .and. iday == 366)) then ! at the begining of each year
            lygleafmasmax(i,j) = lmaxt(i,j)
            lystemmassmax(i,j) = smaxt(i,j)
            lyrootmassmax(i,j) = rmaxt(i,j)
-           lmaxt(i,j) = 0.
-           smaxt(i,j) = 0.
-           rmaxt(i,j) = 0.
+           lmaxt(i,j) = gleafmas(i,j)
+           smaxt(i,j) = stemmass(i,j)
+           rmaxt(i,j) = rootmass(i,j)
         end if
-        if (gleafmas(i,j) > lmaxt(i,j)) lmaxt(i,j) = gleafmas(i,j)
-        if (stemmass(i,j) > smaxt(i,j)) smaxt(i,j) = stemmass(i,j)
-        if (rootmass(i,j) > rmaxt(i,j)) rmaxt(i,j) = rootmass(i,j)
-
-        if (lygleafmasmax(i,j) == 0.) then
-           ns2t_l_ratio = gleafmas_ns(i,j) / gleafmasmax(sort(j))
+      
+        if (lygleafmasmax(i,j) > zero) then
+          ns2t_l_ratio = gleafmas_ns(i,j) / lygleafmasmax(i,j)
         else
-           ns2t_l_ratio = gleafmas_ns(i,j) / lygleafmasmax(i,j)
+          ns2t_l_ratio = gleafmas_ns(i,j) / gleafmasmax(sort(j))
         end if
 
-        if (lystemmassmax(i,j) == 0.) then
-           select case (pftkind)
-           case ('NdlEvgTr' , 'NdlDcdTr', 'BdlEvgTr','BdlDCoTr', 'BdlDDrTr', &
-                 'CropC3  ','CropC4  ', 'BdlEvgSh', 'BdlDCoSh') ! trees and crops
-                 ns2t_s_ratio = stemmass_ns(i,j) / stemmassmax(sort(j))
-           case ('GrassC3 ','GrassC4 ', 'Sedge   ')
-                 ns2t_s_ratio = 0.0
-           case default
-                 print * ,'Unknown CTEM PFT in updatePoolsAllocateRepro ',ctempfts(j)
-                !call errorHandler('ctem', - 1)
-           end select
-        else
-           ns2t_s_ratio = stemmass_ns(i,j) / lystemmassmax(i,j)
-        end if
+        select case (pftkind)
+        case ('NdlEvgTr' , 'NdlDcdTr', 'BdlEvgTr','BdlDCoTr', 'BdlDDrTr', &
+              'CropC3  ','CropC4  ', 'BdlEvgSh', 'BdlDCoSh') ! trees and crops
+              if (lystemmassmax(i,j) > zero) then
+                ns2t_s_ratio = stemmass_ns(i,j) / lystemmassmax(i,j)
+              else
+                ns2t_s_ratio = stemmass_ns(i,j) / stemmassmax(sort(j))
+              end if
+        case ('GrassC3 ','GrassC4 ', 'Sedge   ') ! grasses with no stem component
+              ns2t_s_ratio = 0.0
+        case default
+              print *,'Unknown CTEM PFT in updatePoolsAllocateRepro ',ctempfts(j)
+              call errorHandler('updatePoolsAllocateRepro', - 1)
+        end select          
+        
 
-        if (lyrootmassmax(i,j) == 0.) then
-           ns2t_r_ratio = rootmass_ns(i,j) / rootmassmax(sort(j))
+        if (lyrootmassmax(i,j) > zero) then
+          ns2t_r_ratio = rootmass_ns(i,j) / lyrootmassmax(i,j)
         else
-           ns2t_r_ratio = rootmass_ns(i,j) / lyrootmassmax(i,j)
+          ns2t_r_ratio = rootmass_ns(i,j) / rootmassmax(sort(j))
         end if
 
         !> Carbon flux from non-structural to structural pools
-        if (lfstatus(i,j) /= 4 .and. nppvgstp(i,j) > 0.0 ) then
+        if (lfstatus(i,j) /= 4 .and. nppvgstp(i,j) > zero ) then
            leafns2s_stp(i,j) = Fmax_leaf(sort(j)) * ntchlveg(i,j) &
                                * max(0.,ns2t_l_ratio - min_ns2t_l(sort(j)))
            stemns2s_stp(i,j) = Fmax_stem(sort(j)) * ntchsveg(i,j) &
@@ -782,9 +767,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         end if
 
         ! Converting units to u-mol C/m^2.day
-        leafns2s(i,j) = leafns2s_stp(i,j)*(1./convertUnits)
-        stemns2s(i,j) = stemns2s_stp(i,j)*(1./convertUnits)
-        rootns2s(i,j) = rootns2s_stp(i,j)*(1./convertUnits)
+        leafns2s(i,j) = leafns2s_stp(i,j) * (1. / convertUnits)
+        stemns2s(i,j) = stemns2s_stp(i,j) * (1. / convertUnits)
+        rootns2s(i,j) = rootns2s_stp(i,j) * (1. / convertUnits)
 
         ! updating pools
         gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
@@ -799,25 +784,26 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
 
         !> Preventing negative pools for two situations that happens during positive
         !! and negative net change. This does not happen very frequently.
-        !A) -ve _ns pool when leafns2s = 0 & netchange < 0
-        if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0.0 .and. &
-           leafns2s_stp(i,j) == 0.0 .and. ntchlveg(i,j) < 0.0 ) then
-           if ((gleafmas_s(i,j) + ntchlveg(i,j)) >= 0.0) then
-              gleafmas_ns(i,j) = gleafmas_ns(i,j)
+
+        !A) negative non-structural pool when leafns2s = 0 & netchange < 0
+        if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0. .and. &
+           leafns2s_stp(i,j) < zero .and. ntchlveg(i,j) < 0. ) then
+           if ((gleafmas_s(i,j) + ntchlveg(i,j)) >= 0.) then
+              !gleafmas_ns(i,j) = gleafmas_ns(i,j)
               gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
            else if ((gleafmas_s(i,j) + ntchlveg(i,j)) < 0.0 .and. abs(ntchlveg(i,j)) < zero) then
               gleafmas(i,j)    = gleafmas(i,j)- ntchlveg(i,j)
               ntchlveg(i,j)    = 0.0
-              gleafmas_ns(i,j) = gleafmas_ns(i,j)
-              gleafmas_s(i,j)  = gleafmas_s(i,j)
+             ! gleafmas_ns(i,j) = gleafmas_ns(i,j)
+             ! gleafmas_s(i,j)  = gleafmas_s(i,j)
            end if
-        !B) -ve _ns pool when leafns2s > netchange
-        else if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0.0 .and. &
-           leafns2s_stp(i,j).gt.0.0 .and. ntchlveg(i,j) > 0.0 ) then
+        !B) negative non-structural pool pool when leafns2s > netchange
+        else if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0. .and. &
+           leafns2s_stp(i,j) > zero .and. ntchlveg(i,j) > 0.) then
            leafns2s_stp(i,j)= ntchlveg(i,j)
            gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
            gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
-        !C) normal situation: net change will be subtracted out from _ns pool
+        !C) normal situation: net change will be subtracted out from non-structural pool
         else
            gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
            gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
