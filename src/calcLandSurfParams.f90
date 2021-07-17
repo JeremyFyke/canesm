@@ -154,6 +154,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
                                nonSoilPondLim, bareSoilPondLim, buriedGrassPondLim, &
                                treePondLim, grassPondLim
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -250,7 +252,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
   !! vegetation categories to override CLASS-calculated values [m]
   real, intent(inout) :: THLIQ (ILG,IG)   !< Volumetric liquid water content of soil layers (\f$\theta\f$ l) [\f$m^3 m^{-3}\f$]
   real, intent(inout) :: THICE (ILG,IG)   !< Frozen water content of soil layers under vegetation [\f$m^3 m^{-3}\f$]
-  real, intent(inout) :: TBAR  (ILG,IG)   !< Temperature of soil layers [K]
+
+  real(r8), intent(inout) :: TBAR(ILG,IG) !< Temperature of soil layers [K]
 
   real, intent(inout) :: RCAN  (ILG) !< Intercepted liquid water stored on canopy (\f$W_l\f$) [\f$kg m^{-2}\f$]
   real, intent(inout) :: SNCAN (ILG) !< Intercepted frozen water stored on canopy (\f$W_f\f$) [\f$kg m^{-2}\f$]

@@ -381,7 +381,7 @@ contains
                      tracerMossCMassrot, tracerMossLitrMassrot, &
                      bnfrow, bnfvegrow, bnf_anthroprow, &
                      bnf_naturalrow, nh4_massrow, no3_massrow, &
-                     nitrifrow, nitrifvegrow, soilPHrow, &
+                     nitrifrow, nitrifvegrow, soilpHrow, &
                      no_nitrow, no_nitvegrow, no_denitrow, &
                      no_denitvegrow, no_nitdenitrow, no_nitdenitvegrow, &
                      n2o_nitrow, n2o_nitvegrow, n2o_denitrow, &
@@ -475,7 +475,7 @@ contains
                      tracerMossCMassgat, tracerMossLitrMassgat, &
                      bnfgat, bnfveggat, bnf_anthropgat, &
                      bnf_naturalgat, nh4_massgat, no3_massgat, &
-                     nitrifgat, nitrifveggat, soilPHgat, &
+                     nitrifgat, nitrifveggat, soilpHgat, &
                      no_nitgat, no_nitveggat, no_denitgat, &
                      no_denitveggat, no_nitdenitgat, no_nitdenitveggat, &
                      n2o_nitgat, n2o_nitveggat, n2o_denitgat, &
@@ -789,7 +789,7 @@ contains
                         n2o_nitveggat(ilg,iccp1), n2o_denitgat(ilg), &
                         n2o_denitveggat(ilg,iccp1), n2o_nitdenitgat(ilg), &
                         n2o_nitdenitveggat(ilg,iccp1), n2_denitgat(ilg), &
-                        n2_denitveggat(ilg,iccp1), soilPHgat(ilg), &
+                        n2_denitveggat(ilg,iccp1), soilpHgat(ilg), &
                         nvolgat(ilg), nvolveggat(ilg,iccp1), &
                         nleachgat(ilg), nleachveggat(ilg,iccp1), &
                         appl_fertgat(ilg,iccp1), ndep_nh4gat(ilg,iccp1), &
@@ -837,7 +837,7 @@ contains
                          bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), &
                          nh4_massrow(nlat,nmos,iccp1), &
                          no3_massrow(nlat,nmos,iccp1), nitrifrow(nlat,nmos), &
-                         nitrifvegrow(nlat,nmos,iccp1), soilPHrow(nlat,nmos), &
+                         nitrifvegrow(nlat,nmos,iccp1), soilpHrow(nlat,nmos), &
                          no_nitrow(nlat,nmos), no_denitrow(nlat,nmos), &
                          no_nitdenitrow(nlat,nmos), nvolrow(nlat,nmos), &
                          no_nitvegrow(nlat,nmos,iccp1), &
@@ -958,7 +958,7 @@ contains
       bnfrow(ilmos(k),jlmos(k))         = bnfgat(k)
       bnf_anthroprow(ilmos(k),jlmos(k)) = bnf_anthropgat(k)
       bnf_naturalrow(ilmos(k),jlmos(k)) = bnf_naturalgat(k)
-      soilPHrow(ilmos(k),jlmos(k))      = soilPHgat(k)
+      soilpHrow(ilmos(k),jlmos(k))      = soilpHgat(k)
       nitrifrow(ilmos(k),jlmos(k))      = nitrifgat(k)
       no_nitrow(ilmos(k),jlmos(k))      = no_nitgat(k)
       no_denitrow(ilmos(k),jlmos(k))    = no_denitgat(k)
@@ -1323,7 +1323,7 @@ contains
                      litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
                      peatSoilCgat, pddgat, tracerCO2gat, &
                      bnfgat, bnfveggat, bnf_anthropgat, bnf_naturalgat, &
-                     soilPHgat, nfertilgat, ndepositgat, nh4_massgat, &
+                     soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
                      no3_massgat, nitrifgat, nitrifveggat, no_nitgat, &
                      no_nitveggat, no_denitgat, no_denitveggat, &
                      no_nitdenitgat, no_nitdenitveggat, n2o_nitgat, &
@@ -1406,7 +1406,7 @@ contains
                      litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
                      peatSoilCrow, pddrow, tracerCO2rot, &
                      bnfrow, bnfvegrow, bnf_anthroprow, &
-                     bnf_naturalrow, soilPHrow, nfertilrow, ndepositrow, &
+                     bnf_naturalrow, soilpHrow, nfertilrow, ndepositrow, &
                      nh4_massrow, no3_massrow, nitrifrow, nitrifvegrow, &
                      no_nitrow, no_nitvegrow, no_denitrow, no_denitvegrow, &
                      no_nitdenitrow, no_nitdenitvegrow, n2o_nitrow, &
@@ -1689,7 +1689,7 @@ contains
 
     ! Nitrogen-cycle related variables
     real, intent(out) :: bnfgat(ilg), bnfveggat(ilg,iccp1), bnf_anthropgat(ilg), &
-                         bnf_naturalgat(ilg), soilPHgat(ilg), nfertilgat(ilg), &
+                         bnf_naturalgat(ilg), soilpHgat(ilg), nfertilgat(ilg), &
                          ndepositgat(ilg), nh4_massgat(ilg,iccp1), &
                          no3_massgat(ilg,iccp1), nitrifgat(ilg), &
                          nitrifveggat(ilg,iccp1), no_nitgat(ilg), no_nitveggat(ilg,iccp1), &
@@ -1734,7 +1734,7 @@ contains
                          redcoeff_vcmaxgat(ilg,icc)
      real, intent(in) :: bnfrow(nlat,nmos), bnfvegrow(nlat,nmos,iccp1), &
                          bnf_anthroprow(nlat,nmos), bnf_naturalrow(nlat,nmos), &
-                         soilPHrow(nlat,nmos), nfertilrow(nlat,nmos), ndepositrow(nlat,nmos), &
+                         soilpHrow(nlat,nmos), nfertilrow(nlat,nmos), ndepositrow(nlat,nmos), &
                          nh4_massrow(nlat,nmos,iccp1), no3_massrow(nlat,nmos,iccp1), &
                          nitrifrow(nlat,nmos), nitrifvegrow(nlat,nmos,iccp1), &
                          no_nitrow(nlat,nmos), no_nitvegrow(nlat,nmos,iccp1), &
@@ -1831,7 +1831,7 @@ contains
       bnfgat(k)       = bnfrow(ilmos(k),jlmos(k))
       bnf_anthropgat(k) = bnf_anthroprow(ilmos(k),jlmos(k))
       bnf_naturalgat(k) = bnf_naturalrow(ilmos(k),jlmos(k))
-      soilPHgat(k)    = soilPHrow(ilmos(k),jlmos(k))
+      soilpHgat(k)    = soilpHrow(ilmos(k),jlmos(k))
       nfertilgat(k)   = nfertilrow(ilmos(k),jlmos(k))
       ndepositgat(k)  = ndepositrow(ilmos(k),jlmos(k))
       nitrifgat(k)    = nitrifrow(ilmos(k),jlmos(k))
