@@ -13,7 +13,7 @@ Usage='Usage:
   -f force a clean compilation
   -h display this usage message!
 
-  If none of the flags are specified, compile all components reusing files that 
+  If none of the flags are specified, compile all components reusing files that
   may have already been generated.
 '
 #=======================================
@@ -112,12 +112,31 @@ fi
 # generate cpp file from canesm.cfg definitions
 if [[ ! -f "$cppdef_config_file" ]]; then
     printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-    cat $cppdefs_file > $cppdef_config_file 
+    cat $cppdefs_file > $cppdef_config_file
     cat $cppdefs_diag >> $cppdef_config_file
 else
     printf "\n$cppdef_config_file already exists ...\n"
     printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
 fi
+
+# Detect the optimization level for mkmf-based builds
+case $optimization_level in
+    'debug')
+        MAKE_CMD="make DEBUG=1"
+        nemo_opt_suffix="-debug"
+        ;;
+    'repro')
+        MAKE_CMD="make REPRO=1"
+        nemo_opt_suffix="-repro"
+        ;;
+    'opt')
+        MAKE_CMD="make OPT=1"
+        nemo_opt_suffix=""
+        ;;
+    *)
+        MAKE_CMD="make"
+        ;;
+esac
 
 #===========================
 # Compile Desired Components
@@ -164,12 +183,12 @@ if (( compile_diags == 1 )) ; then
         fi
 
         # clean if user requested it
-        if (( clean_compile == 1 )); then 
+        if (( clean_compile == 1 )); then
             make clean
         fi
 
         source comp_env
-        make -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
+        $MAKE_CMD -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
         echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
@@ -200,7 +219,7 @@ if (( compile_atmos == 1 )) ; then
     #   - save happens below
     (   cd $AGCM_build_dir;                                 \
         source comp_env;                                    \
-        make agcm32bit=$agcm32bit                           \
+        $MAKE_CMD agcm32bit=$agcm32bit                      \
              CPP_CONFIG_FILE=$cppdef_config_file            \
              CPP_SIZES_FILE=$cppdef_sizes_file              \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
@@ -241,7 +260,11 @@ if (( compile_cpl == 1 )) ; then
     # compile and place into background
     #   - save happens below
     (( clean_compile == 1 )) && make clean
-    make > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    if [[ -z "$ESMF_LDFLAGS" && -z "$ESMF_INCLUDE" && -z "$ESMF_V8" ]]; then
+      $MAKE_CMD > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    else
+      $MAKE_CMD ESMF_LDFLAGS="$ESMF_LDFLAGS" ESMF_INCLUDE="$ESMF_INCLUDE" ESMF_V8=$ESMF_V8 > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1 &
+    fi
     cd $WRK_DIR
 fi
 
@@ -253,7 +276,7 @@ if (( compile_nemo == 1 )) ; then
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
-    nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch} )
+    nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch}${nemo_opt_suffix} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")

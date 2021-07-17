@@ -1,0 +1,10 @@
+# ensemble yaml file for test runs to test for bit identity against reference runs
+config: OMIP
+ver: develop_canesm
+setup_flags: cmip=1
+user: USERNAME
+machine: daley
+run_directory: PATH/TO/ENSEMBLE/LOC
+config_table: ref-ensemble-table-OMIP.txt
+share_member_code: false
+share_member_executables: false

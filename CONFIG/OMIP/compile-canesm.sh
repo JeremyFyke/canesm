@@ -53,15 +53,33 @@ nemo_target=${exec_strg_dir}/${nemo_exec}
 strict_check $flgs $runid compile canesm.cfg compile_${runid}
 [[ $? -ne 0 ]] && exit 1
 
+#==================================
+# Detect the optimization level for mkmf-based builds
+#==================================
+case $optimization_level in
+    'debug')
+        nemo_opt_suffix="-debug"
+        ;;
+    'repro')
+        nemo_opt_suffix="-repro"
+        ;;
+    'opt')
+        nemo_opt_suffix=""
+        ;;
+    *)
+        nemo_opt_suffix=""
+        ;;
+esac
+
 #================
 # Compile CanNEMO
 #================
 echo "Compiling CanNEMO..."
 
-# build array of arguments for build-nemo 
+# build array of arguments for build-nemo
 #   -> array needed to handle space delimited list that may come from add_key/del_key
 NEMO_repo_path=${CCRNSRC}/CanESM/CanNEMO
-nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch} )
+nemo_opts=( srcpath=${NEMO_repo_path} exec=${nemo_exec} cfg=${nemo_config} arch=${nemo_arch}${nemo_opt_suffix )
 [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
 [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
 (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
