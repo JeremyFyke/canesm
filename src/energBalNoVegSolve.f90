@@ -378,7 +378,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       QMELT(I) = 0.0
       RESID(I) = 999999.
       DCFLXM(I) = 0.0
-      CFLUX(I) = 0.0
+      !CFLUX(I) = 0.0
       if (ISNOW == 1) then
         KF(I) = 3
         EVPMAX(I) = RHOSNO(I) * ZSNOW(I) / DELT

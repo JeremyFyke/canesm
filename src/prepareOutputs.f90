@@ -1210,7 +1210,8 @@ contains
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) :
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) :
     MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) :
-    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) :
+    MRSOL_MO          => class_out%MRSOL_MO,            & !< real, dimension(:,:) :
+    TSURFACC_MO       => class_out%TSURFACC_MO          & !< real, dimension(:) : Ground surface temperature[K]
     )
 
     ! ------------
