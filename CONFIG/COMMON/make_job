@@ -14,9 +14,6 @@ bail(){
     exit 1
 }
 
-# Import any other bash functions needed
-. $CCRNSRC/CanESM/CCCma_tools/tools/mod_nl.sh
-
 # Source the config file
 . ${canesm_cfg_file}
 
@@ -93,132 +90,7 @@ make_merged_diag_script
 #-----------------------
 # Setup config directory
 #-----------------------
-mkdir -p ${WRK_DIR}/config
-pushd ${WRK_DIR}/config
-
-# get environment/compilation files for this platform
-platform_cfg=${CCRNSRC}/CanESM/CONFIG/PLATFORM/${PLATFORM}
-cp ${platform_cfg}/*_environment .
-cp ${platform_cfg}/*.${COMPILER}* .
-
-#~~~~ Modify, and save namelists used in this run
-# To do:
-#   - all namelist should be treated in a consistent way and have a predictable names so 
-#     we can avoid unessary branching when extracting
-#   - eventually, we should be mimicking this behaviour for ALL namelists
-#   - decide how we want to consistently log/store namelists used 
-#   - do we need to store the 'runid' in the name?
-#   - do we need to save the namelists?
-
-if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
-
-    # -- CanAM: modl.dat
-    # if not already done, extract appropriate namelist from repo 
-    agcm_namelist_name="modl.dat"
-    run_agcm_namelist="${agcm_namelist_name}_${runid}"
-    if [[ ! -f "${run_agcm_namelist}" ]]; then
-        # we need to extract 'modl.dat' from repo
-        agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
-        if [[ "$runmode" == *"MAM"* ]]; then
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_name}_MAM
-        elif [[ "$runmode" == "CanESM-chem-init" ]]; then
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_name}_canesm_chem_init
-        else 
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_name}
-        fi
-        cp $agcm_namelist $run_agcm_namelist
-    fi
-
-    # determine the number of radiative forcing calls
-    # 	Note: this is currently duplicated in the basefile
-    case $RF_SCENARIO in
-        SRESA1B|SRESA2|SRESB1) NRFP=1 ;;
-                        2XCO2) NRFP=1 ;;
-                      2X4XCO2) NRFP=2 ;;
-                   4XCO2_GHAN) NRFP=2 ;;
-                       CFMIPA) NRFP=3 ;;
-                       AERORF) NRFP=6 ;;
-                        PAMRF) NRFP=6 ;;
-                            *) NRFP=1 ;;
-    esac
-
-    # make the modifications
-    mod_nl ${run_agcm_namelist} ntld            \
-                                ntlk            \
-                                ntwt            \
-                                initpool        \
-                                lndcvrmod       \
-                                lndcvr_offset   \
-                                ilev            \
-                                levs            \
-                                lmt             \
-                                lonsld          \
-                                nlatd           \
-                                lond            \
-                                lonsl           \
-                                nlat            \
-                                lon             \
-                                ntrac           \
-                                ntraca          \
-                                ioztyp          \
-                                ioxtyp          \
-                                iyear           \
-                                nnode_a         \
-                                NRFP            \
-                                delt            \
-                                ksteps          \
-                                isbeg           \
-                                israd           \
-                                issp            \
-                                isgg            \
-                                istr            \
-                                icsw            \
-                                iclw            \
-                                ishf            \
-                                isst        
-
-    # save namelist to runpath
-    cp ${run_agcm_namelist} tmp_nl
-    save tmp_nl ${run_agcm_namelist} && rm tmp_nl
-    unset NRFP
-
-    # -- CanCPL: coupler parameters
-    # if not already done extract appropriate namelist
-    coupler_par_namelist_name="nl_coupler_par"
-    run_coupler_namelist="${coupler_par_namelist_name}_${runid}"
-    coupler_namelist_storage_location=${CCRNSRC}/CanESM/CanCPL/lib
-    if [[ ! -f "${run_coupler_namelist}" ]]; then
-        cp ${coupler_namelist_storage_location}/${coupler_par_namelist_name} ${run_coupler_namelist}
-    fi
-
-    # determine the ocean dimensions
-    case $nemo_config in
-          *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
-        *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
-    esac
-
-    # make the modifications
-    env_runid=$runid # Make a copy to match variable in CanCPL namelist
-    mod_nl ${run_coupler_namelist}  windstress_remap              \
-                                    landfrac_bug                  \
-                                    cpl_rs_abort_if_missing_field \
-                                    bulk_in_cpl                   \
-                                    _char_env_runid               \
-                                    couple_serial                 \
-                                    nlon_o                        \
-                                    nlat_o
-    # save namelist to runpath
-    cp ${run_coupler_namelist} tmp_nl
-    save tmp_nl ${run_coupler_namelist} && rm tmp_nl
-    unset env_runid
-    unset nlon_o
-    unset nlat_o
-
-    #TODO: add namelist configuration from other tools here
-    # (i.e. inline nl and phys parm nl in save/tapeload restarts)
-    rm *.bak
-fi
-popd
+config-canesm config_file=$canesm_cfg_file
 
 #------------------------------------------------------------------
 # print out some parameters affecting dumping and deletion of files
@@ -289,5 +161,4 @@ else
 fi
 
 # Remove any imported functions
-unset -f mod_nl
 rm -rf $make_job_temp_dir
