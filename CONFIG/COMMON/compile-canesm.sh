@@ -106,7 +106,7 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 #   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
 if [[ -z "$user_agcm_namelist" ]]; then
-    agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
+    agcm_namelist=${WRK_DIR}/config/namelists/modl.dat
 else
     agcm_namelist=${user_agcm_namelist}
 fi
