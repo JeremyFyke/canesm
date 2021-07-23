@@ -36,7 +36,7 @@ contains
                         ailcg, ailcb, ailc, zolnc, rmatc, rmatctem, slai, bmasveg, & ! Out
                         cmasvegc, veghght, rootdpth, alvisc, alnirc, paic, slaic)    ! Out
 
-    use classicParams,    only : ignd, icc, ican, abszero, &
+    use classicParams,    only : ignd, icc, ican, abszero, epszero, &
                                  l2max, kk, eta, kappa, kn, lfespany, &
                                  fracbofg, specsla, abar, avertmas, &
                                  alpha, prcnslai, minslai, mxrtdpth, &
@@ -447,7 +447,8 @@ contains
           do k = 1,ignd
             rmat_sum = rmat_sum + rmatctem(i,j,k)
           end do
-          if (abs(rmat_sum - 1.0) > 1e-10) then
+          !if (abs(rmat_sum - 1.0) > 1e-10) then
+          if (abs(rmat_sum - 1.0) > epszero) then ! FLAG: EC - precision dependent
             write(6,2300) i,j,rmat_sum
 2300        format(' at (i) = (',i3,'),pft = ',i2,' fractions of roots &
             not adding to one. sum  = ',f12.7)

@@ -32,8 +32,13 @@ module classicParams
 
   ! Constants
 
-  real, parameter :: zero     = 1.0e-20   !< Defintion of zero
-  real, parameter :: abszero  = 1e-12     !< Defintion of zero, this one is for main.f90 and allocate.f
+  real, parameter :: zero     = 1.0e-20                  !< Defintion of zero
+  real, parameter :: abszero  = 1e-12                    !< Defintion of zero, this one is for allocateCarbon.f90 and applyAllometry.f90
+  !real, parameter :: epszero  = max(epsilon(0.),abszero) !< Precision dependent definition of zero.
+  real, parameter :: epszero  = max(3*epsilon(0.),abszero) !< Precision dependent definition of zero.
+                                                         !! FLAG: EC - Only in allocateCarbon.f90 and applyAllometry.f90, but consider 
+                                                         !!            using for comparisons of real residuals against zero.
+
   real, parameter :: earthrad = 6371.22   !< Radius of Earth, km
   real, parameter :: km2tom2  = 1.0e+06   !< Conversion factor from \f$km^2\f$ to \f$m^2\f$
   real, parameter :: gasc = 8.314         !< Gas constant (\f$J mol^{-1} K^{-1}\f$)
@@ -137,6 +142,11 @@ module classicParams
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
   
+  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  real, parameter  :: DSLinit = 0.8   !<fraction of the porosity that determines at which moisture value the DSL initiates
+  real, parameter  :: DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
+  real, parameter  :: PSIAIR = 1E4    !<air dry matric potential [m]
+
   ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
   real, parameter  :: DSLinit = 0.8   !<fraction of the porosity that determines at which moisture value the DSL initiates
   real, parameter  :: DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)

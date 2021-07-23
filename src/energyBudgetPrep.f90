@@ -140,6 +140,8 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                                   DSLinit, DELTAZ, PSIAIR !(added DSL parameters here)
   use generalUtils,        only : findWaterTable
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -152,10 +154,11 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !     (Suffix CS = vegetation over snow cover; GS = bare snow cover; C
   !     or CO = vegetation over ground; G or GO = bare ground.)
   !
-  real, intent(out)   :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out)   :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out)   :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out)   :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out)   :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out)   :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out)   :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out)   :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+
   real, intent(inout) :: THLIQC(ILG,IG) !< Liquid water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
   real, intent(inout) :: THLIQG(ILG,IG) !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
   real, intent(inout) :: THICEC(ILG,IG) !< Frozen water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
@@ -268,10 +271,12 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !     * INPUT ARRAYS.
   !
   real, intent(in) :: THLIQ (ILG,IG)   !< Volumetric liquid water content of soil
-  !< layers \f$[m^3 m^{-3}] (\theta_l)\f$
+                                       !! layers \f$[m^3 m^{-3}] (\theta_l)\f$
   real, intent(in) :: THICE (ILG,IG)   !< Volumetric frozen water content of soil
-  !< layers \f$[m^3 m^{-3}] (\theta_i)\f$
-  real, intent(in) :: TBAR  (ILG,IG)   !< Temperature of soil layers [K]
+                                       !! layers \f$[m^3 m^{-3}] (\theta_i)\f$
+
+  real(r8), intent(in) :: TBAR(ILG,IG) !< Temperature of soil layers [K]
+
   real, intent(in) :: ZPOND (ILG)      !< Depth of ponded water on surface [m]
   real, intent(in) :: TPOND (ILG)      !< Temperature of ponded water [K]
   !
@@ -323,7 +328,6 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   ! added variables for dry surface layer (DSL) parameterization (G.Meyer, Sept2020)
   real :: THDSL0(ILG), Dv(ILG),THAIR(ILG), PHIAIR(ILG)
   !        DSLinit, DELTAZ, PSIAIR (moved these to classicParams.f90, as they're constants and are accessible everywhere then)
-  !        DSL(ILG), DELTAZ, RSOIL(ILG), RSOILC(ILG), TAU(ILG)
   !DSLinit = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
   !DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
   !PSIAIR = 1E4   !<air dry matric potential [m]

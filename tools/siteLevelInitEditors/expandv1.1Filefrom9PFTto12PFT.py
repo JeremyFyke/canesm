@@ -8,7 +8,7 @@ import sys
 # M. Brady. Jan 2021
 
 # This script assumes you are trying to convert CLASSIC v 1.01.x initialization
-# files to be able to run with two shrub and one sedge PFTs. 
+# files to be able to run with two shrub and one sedge PFTs.
 
 #Coordinate variables that are to be changed:
 #Increase icp1 coordinate by 1
@@ -22,7 +22,7 @@ import sys
 # - This is the number of CTEM (biogeochem) PFTs . In CLASSIC 1.0
 #   this is 9 but we add two shrubs and sedges in CLASSIC 1.1 so this becomes 12.
 #Increase iccp2 coordinate by 3
-# - Same as above but this one includes 2 extra spots. One for bareground 
+# - Same as above but this one includes 2 extra spots. One for bareground
 #   and the other for land use change C.
 
 # NOTE: it expects the init files to have the form ??-???_init.nc, e.g. AU-Tum_init.nc
@@ -40,15 +40,15 @@ def find_files(directory, pattern):
 
 
 for filename in find_files(dir_path, '??-???_init.nc'):
-    
+
     print (filename)
-            
+
     ds = xr.open_dataset(filename)
-    
+
     # maintain same variable order as source file
     variable_order = list(ds.data_vars)
     new_das = {k:None for k in variable_order}
-    
+
     icp1_vars = [var for var in ds.data_vars if 'icp1' in ds[var].coords]
     #print(icp1_vars)
     # create the new icp1 array
@@ -105,7 +105,7 @@ for filename in find_files(dir_path, '??-???_init.nc'):
         new_da.encoding = data.encoding
         # append to our dict of "new" dataarrays
         new_das[var] = new_da.to_dataset(name=var)
-        
+
     icc_vars = [var for var in ds.data_vars if 'icc' in ds[var].coords]
     #print(icc_vars)
     # create the new icc array
@@ -114,10 +114,8 @@ for filename in find_files(dir_path, '??-???_init.nc'):
         data = ds[var]
         # preallocate the correct-size array for variable data
         new_data = np.zeros((1,12,1,1))
-        # copy data from original array, first 7 indexes
-        new_data[:,:7,:,:] = data.data[:,:7,:,:]
-        # copy data, 8th and 9th
-        new_data[:,8:10,:,:] = data.data[:,7:,:,:]
+        # copy data from original array, leaving a zero in the last 3 indexes
+        new_data[:,:9,:,:] = data.data
         # instantiate a new DataArray using as much from the old one as possible
         new_da = xr.DataArray(
             data=new_data,
@@ -133,7 +131,7 @@ for filename in find_files(dir_path, '??-???_init.nc'):
         # copy encoding from source
         new_da.encoding = data.encoding
         # append to our dict of "new" dataarrays
-        new_das[var] = new_da.to_dataset(name=var) 
+        new_das[var] = new_da.to_dataset(name=var)
         
     iccp2_vars = [var for var in ds.data_vars if 'iccp2' in ds[var].coords]
     #print(iccp2_vars)
@@ -143,10 +141,8 @@ for filename in find_files(dir_path, '??-???_init.nc'):
         data = ds[var]
         # preallocate the correct-size array for variable data
         new_data = np.zeros((1,20,14,1,1))
-        # copy data from original array, first 7 indexes
-        new_data[:,:,:7,:,:] = data.data[:,:,:7,:,:]
-        # copy data, 8th and 9th
-        new_data[:,:,8:10,:,:] = data.data[:,:,7:9:,:,:]
+        # copy data from original array, first 9 indexes
+        new_data[:,:,:9,:,:] = data.data[:,:,:9,:,:]
         # copy data, 10th and 11th
         new_data[:,:,12:14:,:,:] = data.data[:,:,9:,:,:]
         # instantiate a new DataArray using as much from the old one as possible
@@ -166,21 +162,21 @@ for filename in find_files(dir_path, '??-???_init.nc'):
         new_da.encoding = data.encoding
         # append to our dict of "new" dataarrays
         new_das[var] = new_da.to_dataset(name=var)
-                    
+
     # now just copy the variables that don't need adjustment
     other_vars = [var for var in ds.data_vars if var not in icp1_vars + icc_vars + ic_vars + iccp2_vars]
     #print(other_vars)
     for var in other_vars:
-        new_das[var] = ds[var]     
-        
+        new_das[var] = ds[var]
+
     # create the new Dataset with variables ordered the same as source Dataset
     new_ds = xr.merge(new_das.values())
     new_ds.attrs = ds.attrs
-    #new_ds                                  
-    
-    # Rename the old file  to show that it is the 9 PFT version. 
+    #new_ds
+
+    # Rename the old file  to show that it is the 9 PFT version.
     os.rename(filename, filename.replace('.nc', '_orig_nine_pfts.nc'))
 
-    # Write this to netcdf. We keep the same name so it is not necessary to update all the 
+    # Write this to netcdf. We keep the same name so it is not necessary to update all the
     # joboptions files.
     new_ds.to_netcdf(filename)
