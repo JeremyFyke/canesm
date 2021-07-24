@@ -30,7 +30,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
                              NGLEAFMAS, Ncycle_on, VCMAX0, &
-			     DSLC, CEVAPC, TAU, RSOILC) !added variable DSL (GM, Dec2020)
+                             DSLC, CEVAPC, TAU, RSOILC) !added variable DSL (GM, Dec2020)
   !
   !     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).

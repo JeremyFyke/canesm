@@ -294,7 +294,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !! find no. of days when temperature is below -5 c. we need this to
   !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
   !!
-  !! also estimate no. of days below 8 c. we use these days to decide
+  !! also estimate no. of days below 8 C. we use these days to decide
   !! if its cold enough to harvest crops.
   do k = 1,2
     do i = il1,il2
@@ -1045,7 +1045,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       n = sort(j)
       do i = il1,il2
         if (fcancmx(i,j) > 0.0) then
-          gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j)
+          gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
           gleafmas_ns(i,j) = gleafmas_ns(i,j) - nrmlloss_ns(i,j) - drgtloss_ns(i,j) &
                             - coldloss_ns(i,j)- daylgtloss_ns(i,j)
           gleafmas_s(i,j)  = gleafmas_s(i,j)  - nrmlloss_s(i,j)  - drgtloss_s(i,j) &

@@ -43,8 +43,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
-			                         PSISAT, BI, DSL, DSLC)  ! added variables for DSL (GM, 2020)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA, &
+                               PSISAT, BI)  ! added variables for DSL (GM, 2020)
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep
@@ -185,9 +185,11 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !     * NOV 05/93 - M.LAZARE.   ADD NEW DIAGNOSTIC OUTPUT FIELD: DRAG.
   !     * JUL 27/93 - D.VERSEGHY/M.LAZARE. PREVIOUS VERSION energyBudgetDriverO.
   !
-  use classicParams,      only : DELT, TFREZ, GRAV, SBC, VKC, VMIN, HCPICE, &
-                                 HCPW, SPHAIR, RHOW, RHOICE
+  use classicParams, only : DELT, TFREZ, GRAV, SBC, VKC, VMIN, HCPICE, &
+                            HCPW, SPHAIR, RHOW, RHOICE
   use generalutils,  only : calcEsat
+  
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
 
   implicit none
   !
@@ -312,10 +314,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: SV    (ILG) !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
 
   real, intent(out) :: TAC   (ILG)    !< Temperature of air within vegetation canopy [K]
-  real, intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
-  real, intent(out) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+
+  real(r8), intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARG (ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(out) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+
   real, intent(out) :: TCANO (ILG)    !< Temperature of canopy over ground [K]
   real, intent(out) :: TCANS (ILG)    !< Temperature of canopy over snow [K]
   real, intent(out) :: TCBOTC(ILG,IG) !< Thermal conductivity of soil at bottom of layer \f$[W m^{-1} K^{-1} ]\f$
@@ -421,7 +425,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: RADJ  (ILG) !< Latitude of grid cell (positive north of equator) [rad] \f$(\varphi)\f$
   real, intent(in) :: PCPR  (ILG) !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
   real, intent(in) :: FSSB(ILG,NBS)  !< Total solar radiation in each modelled wavelength band  \f$[W m^{-2} ]\f$
-  real, intent(in) :: TBAR  (ILG,IG) !< Temperature of soil layers [K]
+
+  real(r8), intent(in) :: TBAR  (ILG,IG) !< Temperature of soil layers [K]
+
   real, intent(inout) :: THLIQ (ILG,IG) !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
   real, intent(inout) :: THICE (ILG,IG) !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
   !
@@ -543,13 +549,14 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !    Nitrogen cycle related variables
   real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
   real, intent(in) :: GLEAFMAS(ILG,ICTEM)       !< Green leaf nitrogen mass for individual PFTS (\f$kg C/m^2\f$)
-  real, intent(inout) :: VCMAX0(ILG,ICTEM)  !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(inout) :: VCMAX0_GA(ILG,ICTEM)   !< Grid averaged max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
   logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   !
   !     * TEMPORARY VARIABLES.
   !
   real :: THTOT, CA, CB, WACSAT, QACSAT, RATIOM, RATIOH, FACTM, FACTH
+  real :: VCMAX0_CS(ILG,ICTEM), VCMAX0_CG(ILG,ICTEM)                  !< Vcmax over canopy/snow and canopy/ground subareas
   !
   !----------------------------------------------------------------------
   !
@@ -734,8 +741,16 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     if (ZPOND(I) < 1.0E-8) ZPOND(I) = 0.0
     QG(I) = 0.0
     CFLUX_GA(I) = 0.0
+    CFLUX(I) = 0.0  !initialize to 0 (GM, July2021)
   end do ! loop 50
   !
+  do J = 1, ICTEM ! loop 51
+    do I = IL1,IL2 
+      VCMAX0_GA(I,J) = 0.0
+      VCMAX0_CS(I,J) = 0.0
+      VCMAX0_CG(I,J) = 0.0
+    enddo 
+  enddo ! loop 51
   !
   !     * CHECK LIQUID AND FROZEN SOIL MOISTURE CONTENTS FOR SMALL
   !     * ABERRATIONS CAUSED BY PACKING/UNPACKING.
@@ -914,7 +929,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS, &
                           DSLC, CEVAPC, TAU, RSOILC)	!added variable DSL (GM, Nov2020)
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
@@ -1267,9 +1282,21 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0, &
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG, &
                           DSLC, CEVAPC, TAU, RSOILC)	!added variable DSL (GM, Nov2020)
 
+    !
+    !  * CALCULATE GRID AVERAGED VCMAX0 USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
+    !  * SUBAREAS
+    !
+    do J = 1, ICTEM ! loop 51
+      do I = IL1,IL2 
+        if ((FCANC(I,J) + FCANCS(I,J)) > 0.) then
+          VCMAX0_GA(I,J) = VCMAX0_CG(I,J) * FCANC(I,J) + VCMAX0_CS(I,J) * FCANCS(I,J)
+          VCMAX0_GA(I,J) = VCMAX0_GA(I,J) / (FCANC(I,J) + FCANCS(I,J))
+        end if
+      end do 
+    end do ! loop 51
 
     call soilHeatFluxCleanup(TBARC, G12C, G23C, TPONDC, GZEROC, QFREZC, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPC, TCBOTC, HCPC, ZPOND, TSURX, &
@@ -1551,8 +1578,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
       QAC(I) = QA(I)
     end if
     ! Calculate the ground heat flux across the sub-regions.
-    groundHeatFlux(I) = FC(I) * GZEROC(I) & !vegetated
-                       + FG(I) * GZEROG(I) & !bare ground
+    groundHeatFlux(I) = FC(I) * GZEROC(I) & !vegetated 
+                       + FG(I) * GZEROG(I) & !bare ground 
                        + FCS(I) * GZROCS(I) & ! snow covered vegetated
                        + FGS(I) * GZROGS(I) ! bare ground snow covered.
     USTARBS_GA(I) = VA(I) * SQRT(CDM(I))
