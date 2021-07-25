@@ -125,6 +125,9 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !     *                         TRANSMISSIVITIES FOR COMPONENTS OF
   !     *                         LAND SURFACE.
   !
+
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -288,7 +291,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !! layers \f$[m^3 m^{-3}]\f$
   real, intent(in) :: THICE (ILG,IG)   !< Volumetric frozen water content of soil
   !! layers \f$[m^3 m^{-3}]\f$
-  real, intent(in) :: TBAR  (ILG,IG)   !< Temperature of soil layers [K]
+
+  real(r8), intent(in) :: TBAR(ILG,IG) !< Temperature of soil layers [K]
   !
   real, intent(in) :: ASVDAT(ILG)  !< Optional user-specified value of snow visible
   !! albedo to override CLASS-calculated value [ ]
@@ -413,6 +417,11 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !! to calculate the canopy albedo, transmissivity and stomatal resistance.
   !! Finally, the overall visible, near-infrared and total albedos for the
   !! modelled area are determined as weighted averages over the four subareas.
+  !!
+  !! The exact wavelength ranges used to determine the albedos depend on the input data
+  !! (atmospheric forcing files or the atmospheric model for coupled simulations),
+  !! but the parameterizations assumed wavelengths of 300-700 nm for the 
+  !! visible part of the spectrum and 700-3000 nm for the near-infrared. 
   !!
   !     * CALCULATION OF SNOW DEPTH ZSNOW AND FRACTIONAL SNOW COVER
   !     * FSNOW; INITIALIZATION OF COMPUTATIONAL ARRAYS.

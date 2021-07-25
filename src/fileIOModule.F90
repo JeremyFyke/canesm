@@ -27,6 +27,7 @@ module fileIOModule
   public  :: ncPutAtt           !> Writes an attribute to a file. Can take in attributes of the char/int/real :: types. Only one type can be used at a time.
   public  :: ncGetVar           !> Returns the variable content
   public  :: ncGetDimValues     !> Returns the values stored in a dimension (e.g. get Lon, Lat or Time values)
+  public  :: ncGetTime          !> Returns a 1D array of times/timesteps from a file.
   public  :: ncGet1DVar         !> Returns a 1D array from a variable, based on file id, label and coordinates
   public  :: ncGet2DVar         !> Returns a 2D array from a variable, based on file id, label and coordinates
   public  :: ncGet3DVar         !> Returns a 3D array from a variable, based on file id, label and coordinates
@@ -402,6 +403,25 @@ contains
     end select
 
   end function ncGetDimValues
+  !! @}
+  !-----------------------------------------------------------------------------------------------------------------------------------------------------
+  !> \ingroup fileIOMOdule_ncGetTime
+  !! @{
+  !> Returns the 1D time variable in 64-bit precision.
+  function ncGetTime (fileId, label, start, count)
+    use, intrinsic :: iso_fortran_env, only: r8=>real64
+    implicit none
+    integer, intent(in)                         :: fileId
+    character(*), intent(in)                    :: label
+    integer, intent(in)                         :: start
+    integer, intent(in)                         :: count
+    real(r8)                                    :: ncGetTime(count)
+    integer                                     :: varId
+
+    varId = ncGetVarId(fileId, label)
+    call checkNC(nf90_get_var(fileId, varId, ncGetTime, start = [start], count = [count]), tag = 'ncGetTime(' // trim(label) // ') ')
+
+  end function ncGetTime
   !! @}
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
   !> \ingroup fileIOMOdule_ncGet1DVar

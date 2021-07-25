@@ -42,6 +42,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   use classicParams,       only : DELT, TFREZ, HCPW, SPHW, SPHICE, SPHVEG, &
                                   RHOW, CLHMLT, CLHVAP
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
 
   implicit none
   !
@@ -52,12 +53,13 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * INPUT/OUTPUT ARRAYS.
   !
+  real(r8), intent(inout) :: TBAR(ILG,IG) !< Temperature of soil layer \f$[K] (T_g)\f$
+
   real, intent(inout) :: THLIQ (ILG,IG)   !< Volumetric liquid water content of soil
-  ! layer \f$[m^3 m^{-3}] (\theta_l)\f$
-  real, intent(inout) :: TBAR  (ILG,IG)   !< Temperature of soil layer \f$[K] (T_g)\f$
+                                          !! layer \f$[m^3 m^{-3}] (\theta_l)\f$
   real, intent(inout) :: QFC   (ILG,IG)   !< Transpired water removed from soil layer \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: HTC   (ILG,IG)   !< Internal energy change of soil layer due to
-  !! conduction and/or change in mass \f$[W m^{-2}] (I_g)\f$
+                                          !! conduction and/or change in mass \f$[W m^{-2}] (I_g)\f$
   !
   real, intent(inout) :: EVAP  (ILG)  !< Evapotranspiration rate from vegetation canopy \f$[m s^{-1}]\f$
   real, intent(inout) :: SUBL  (ILG)  !< Calculated sublimation rate from vegetation canopy \f$[m s^{-1}]\f$
@@ -110,6 +112,11 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real :: SLOST, THTRAN, THLLIM, fWet(ILG), fDry(ILG) !added fWet and fDry (GM, July2021)
   ! fWet determines the contribution of the fraction of the canopy that is wet (covered by liquid or frozen water); used to
   ! determine the contributions of canopy evaporation and transpiration
+  logical :: EcTResistancePartSwitch
+  
+  EcTResistancePartSwitch = .True.  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine 
+  ! the partitioning into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
+  ! there is no intercepted water on the canopy; set to false for original calculation
 
   ! C-----------------------------------------------------------------------
   !>
@@ -239,70 +246,44 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !     * EVAPORATION.  IF WATER ON CANOPY IS INSUFFICIENT TO SUPPLY
   !     * DEMAND, ASSIGN RESIDUAL TO TRANSPIRATION.
   !
-  ! do I = IL1,IL2 ! loop 300
-  !   RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
-  !   if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0.   
-  !   if (FI(I) > 0. .and. EVAP(I) > 0.) then
-  !     RLOST(I) = EVAP(I) * RHOW * DELT
-  !     if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
-  !       RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
-  !       EVAP  (I) = 0.
-  !       RLOST (I) = RLOST(I) * RBRCperc(I)
-  !       if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-  !     else
-  !       RLOST(I) = RLOST(I) - RAICAN(I)
-  !       QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-  !       if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-  !       EVAP  (I) = 0.
-  !       RAICAN(I) = 0.
-  !     end if
-  !   end if
-  ! end do ! loop 300
-  do I = IL1,IL2 ! loop 300
-    fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
-    fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
-    !print *, fWet(I), fDry(I), LAIPAIRatio(I)
-    if (fWet(I) < 0.01) then
-      fWet(I) = 0.  
-      fDry(I) = 1.
-    end if  
-    if (fWet(I) > 0.99 .or. IROOT(I) == 0) then
-      fWet(I) = 1.   
-      fDry(I) = 0.
-    end if
-    if (FI(I) > 0. .and. EVAP(I) > 0.) then
-      RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) * (1 - fDry(I)) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I))
-        EVAP  (I) = 0.
-        RLOST (I) = RLOST(I) * fDry(I)
-        if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-      else
-        RLOST(I) = RLOST(I) - RAICAN(I)
-        QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-        if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-        EVAP  (I) = 0.
-        RAICAN(I) = 0.
+  if (EcTResistancePartSwitch) then
+    do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; GM, July2021)  
+      RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+      if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I) * (1.0 - RBRCperc(I))
+          EVAP  (I) = 0.
+          RLOST (I) = RLOST(I) * RBRCperc(I)
+          if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+        end if
       end if
-    end if
-  end do ! loop 300
-  !
-  ! do I = IL1,IL2 ! loop 300
-  !   if (FI(I) > 0. .and. EVAP(I) > 0.) then
-  !     RLOST(I) = EVAP(I) * RHOW * DELT
-  !     if (RLOST(I) <= RAICAN(I)) then
-  !       RAICAN(I) = RAICAN(I) - RLOST(I)
-  !       EVAP  (I) = 0.
-  !       RLOST (I) = 0.
-  !     else
-  !       RLOST(I) = RLOST(I) - RAICAN(I)
-  !       QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-  !       if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-  !       EVAP  (I) = 0.
-  !       RAICAN(I) = 0.
-  !     end if
-  !   end if
-  ! end do ! loop 300
+    end do ! loop 300
+  else
+    do I = IL1,IL2 ! loop 300 (original way)
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I)
+          EVAP  (I) = 0.
+          RLOST (I) = 0.
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+        end if
+      end if
+    end do ! loop 300
+  end if
   !>
   !! The next loop is performed if IROOT=1, i.e. if transpiration is
   !! possible. For each soil layer, the volumetric water content that

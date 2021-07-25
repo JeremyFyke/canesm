@@ -8,9 +8,24 @@
 
 module classStateVars
 
+  ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
+  ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
+  !                        See Harvey & Verseghy (2016): https://doi.org/10.1007/s00382-015-2809-5
+  !                      - Subroutines must also have these variables declared internally as 64-bit reals 
+  !                        if they are passed in via the call.
+  !                      - The 64-bit precision is specified using the named constant "real64" from the 
+  !                        intrinsic module "iso_fortran_env", renamed to "r8".
+  !                      - FLAG: R. Harvey also implemented a method of maintaining 64-bit versions of these
+  !                              variables internal to CLASSIC, while being called from within a host model
+  !                              which uses only a 32-bit version of the soil temperature TBARROT.
+  !                              This has not been implemented since it is not needed when running off-line, 
+  !                              but needs to be addressed when running coupled to a host model.
+  !                              See Dawson et al. (2018): https://doi.org/10.1007/s00382-017-4034-x
   ! J. Melton Nov 2016
 
   use classicParams,       only : ican, icp1, NBS
+
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
 
   implicit none
 
@@ -298,7 +313,9 @@ module classStateVars
 
     ! These will be allocated the dimension: 'ilg,ignd'
     integer, allocatable, dimension(:,:) :: ISNDGAT !< Integer identifier associated with sand content
-    real, allocatable, dimension(:,:) :: TBARGAT !< Temperature of soil layers [K]
+
+    real(r8), allocatable, dimension(:,:) :: TBARGAT !< Temperature of soil layers [K]
+
     real, allocatable, dimension(:,:) :: THICGAT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:) :: THLQGAT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:) :: BIGAT   !< Clapp and Hornberger empirical “b” parameter [ ]
@@ -319,10 +336,12 @@ module classStateVars
     real, allocatable, dimension(:,:) :: HMFGGAT !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: HTCGAT  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: QFCGAT  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:,:) :: TBARC  !<
-    real, allocatable, dimension(:,:) :: TBARG  !<
-    real, allocatable, dimension(:,:) :: TBARCS !<
-    real, allocatable, dimension(:,:) :: TBARGS !<
+
+    real(r8), allocatable, dimension(:,:) :: TBARC  !<
+    real(r8), allocatable, dimension(:,:) :: TBARG  !<
+    real(r8), allocatable, dimension(:,:) :: TBARCS !<
+    real(r8), allocatable, dimension(:,:) :: TBARGS !<
+
     real, allocatable, dimension(:,:) :: THLIQC !<
     real, allocatable, dimension(:,:) :: THLIQG !<
     real, allocatable, dimension(:,:) :: THICEC !<
@@ -619,7 +638,9 @@ module classStateVars
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
     integer, allocatable, dimension(:,:,:) :: ISNDROT !< Sand content flag, used to delineate non-soils.
-    real, allocatable, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
+
+    real(r8), allocatable, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
+
     real, allocatable, dimension(:,:,:) :: THICROT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:,:) :: THLQROT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:,:) :: BIROT   !<
@@ -1798,6 +1819,7 @@ contains
       class_gat%SFCUGAT(K) = 0.0
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
+      class_gat%SFRHGAT(K) = 0.0
       class_gat%FSNOGAT(K) = 0.0
       class_gat%FSGVGAT(K) = 0.0
       class_gat%FSGSGAT(K) = 0.0
