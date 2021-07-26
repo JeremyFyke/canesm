@@ -723,10 +723,15 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
            lygleafmasmax(i,j) = lmaxt(i,j)
            lystemmassmax(i,j) = smaxt(i,j)
            lyrootmassmax(i,j) = rmaxt(i,j)
-           lmaxt(i,j) = gleafmas(i,j)
-           smaxt(i,j) = stemmass(i,j)
-           rmaxt(i,j) = rootmass(i,j)
+           lmaxt(i,j) = 0.
+           smaxt(i,j) = 0.
+           rmaxt(i,j) = 0.
         end if
+
+        ! Now do the updates in case the new values are larger than the presently stored.
+        if (gleafmas(i,j) > lmaxt(i,j)) lmaxt(i,j) = gleafmas(i,j)
+        if (stemmass(i,j) > smaxt(i,j)) smaxt(i,j) = stemmass(i,j)
+        if (rootmass(i,j) > rmaxt(i,j)) rmaxt(i,j) = rootmass(i,j)
       
         if (lygleafmasmax(i,j) > zero) then
           ns2t_l_ratio = gleafmas_ns(i,j) / lygleafmasmax(i,j)
