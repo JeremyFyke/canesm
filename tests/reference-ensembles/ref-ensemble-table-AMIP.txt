@@ -1,3 +1,5 @@
-runid           restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode          canesm_cfg:months
-adev-REF        p2-amip-ru01    2002_m12        False       2003                        2003                        2003_m01        2003_m12    CanAM-Dev-2003-2008         12
-mam-adev-REF    jcl-init15      0001_m12        False       2003                        2003                        2003_m01        2003_m12    CanAM-MAM-Dev-2003-2008     6
+runid           restart_files            restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode          canesm_cfg:months
+adev-REF        restart-canesm5d1rc1-01  5549_m12        False       2003                        2003                        2003_m01        2003_m12    CanAM-Dev-2003-2008         12
+
+# The following are not yet working
+# mam-adev-REF    restart-canesm5d1rc1-01  5549_m12        False       2003                        2003                        2003_m01        2003_m12    CanAM-MAM-Dev-2003-2008     6

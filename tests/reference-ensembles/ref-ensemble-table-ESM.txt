@@ -1,11 +1,13 @@
-runid       restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode
-pict-REF    p2-pictrl       5549_m12        False       5550                        5550                        5550_m01        5550_m12    NEMO-AGCM-pi
-hist-REF    p2-pictrl       5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist
-ssp-REF     p2-his01        2014_m12        False       2015                        2015                        2015_m01        2015_m12    NEMO-AGCM-ssp585
-rco2-REF    p2-pictrl       5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist-relaxed-co2
-fco2-REF    p2-pictrl       5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist-free-co2
-4xco2-REF   p2-pictrl       5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-4xCO2
-1ppy-REF    p2-pictrl       5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-1ppy
-dcpp-REF    qev1            1957_m12        False       1958                        1958                        1958_m01        1958_m12    NEMO-AGCM-dcpp-assim
-init-REF    p2-pictrl       5549_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-init
-maminit-REF p2-pictrl       5549_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-dynMAM-init
+runid       restart_files             restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode
+pict-REF    restart-canesm5d1rc1-01   5549_m12        False       5550                        5550                        5550_m01        5550_m12    NEMO-AGCM-pi
+hist-REF    restart-canesm5d1rc1-01   5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist
+ssp-REF     restart-canesm5d1rc1-01   5549_m12        False       2015                        2015                        2015_m01        2015_m12    NEMO-AGCM-ssp585
+rco2-REF    restart-canesm5d1rc1-01   5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist-relaxed-co2
+fco2-REF    restart-canesm5d1rc1-01   5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist-free-co2
+4xco2-REF   restart-canesm5d1rc1-01   5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-4xCO2
+1ppy-REF    restart-canesm5d1rc1-01   5549_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-1ppy
+init-REF    restart-canesm5d1rc1-01   5549_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-init
+maminit-REF restart-canesm5d1rc1-01   5549_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-dynMAM-init
+
+# The following configurations do not yet work
+# dcpp-REF    restart-canesm5d1rc1-01   5549_m12        False       1958                        1958                        1958_m01        1958_m12    NEMO-AGCM-dcpp-assim
