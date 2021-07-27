@@ -92,9 +92,6 @@ contains
     integer :: NLANDI  !< Number of modelled areas that are ice sheets
     integer :: I, J, K, L, M
 
-    ! EC - No longer needed?
-    !real :: CUMSNO
-
     ! leap year flag (if the switch 'leap' is true, this will be used, otherwise it remains false)
     logical :: leapnow
 
@@ -118,10 +115,8 @@ contains
     ! they are allocatted in allocClassVars in the classStateVars
     ! module and associated with a different name here.
 
-    ! These are allocated the dimension: 'ignd'
-    
-    DELZ    => class_gat%DELZ,                          & !< real, dimension(:) : 
-    ZBOT    => class_gat%ZBOT,                          & !< real, dimension(:) : 
+    DELZ    => class_gat%DELZ,                          & !< real, dimension(ignd) : 
+    ZBOT    => class_gat%ZBOT,                          & !< real, dimension(ignd) : 
 
     ! These are allocated the dimension: 'ilg'
 
@@ -478,8 +473,8 @@ contains
     DLATROW => class_rot%DLATROW,                       & !< real, dimension(:) : 
     FCLOROW => class_rot%FCLOROW,                       & !< real, dimension(:) : Fractional cloud cover [ ] 
     FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : 
-    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : 
-    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : 
+    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
@@ -497,16 +492,16 @@ contains
     TADPROW => class_rot%TADPROW,                       & !< real, dimension(:) : 
     TRPCROW => class_rot%TRPCROW,                       & !< real, dimension(:) : 
     TSPCROW => class_rot%TSPCROW,                       & !< real, dimension(:) : 
-    ULROW => class_rot%ULROW,                           & !< real, dimension(:) : 
-    VLROW => class_rot%VLROW,                           & !< real, dimension(:) : 
-    VMODROW => class_rot%VMODROW,                       & !< real, dimension(:) : 
+    ULROW => class_rot%ULROW,                           & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
+    VLROW => class_rot%VLROW,                           & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
+    VMODROW => class_rot%VMODROW,                       & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
     VPDROW => class_rot%VPDROW,                         & !< real, dimension(:) : 
     ZBLDROW => class_rot%ZBLDROW,                       & !< real, dimension(:) : 
     ZDHROW => class_rot%ZDHROW,                         & !< real, dimension(:) : 
     ZDMROW => class_rot%ZDMROW,                         & !< real, dimension(:) : 
     ZRFHROW => class_rot%ZRFHROW,                       & !< real, dimension(:) : 
     ZRFMROW => class_rot%ZRFMROW,                       & !< real, dimension(:) : 
-    UVROW => class_rot%UVROW,                           & !< real, dimension(:) : 
+    UVROW => class_rot%UVROW,                           & !< real, dimension(:) : Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
     XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:) : Fraction of diffused radiation 
     Z0ORROW => class_rot%Z0ORROW,                       & !< real, dimension(:) : The orographic roughness length 
     FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
@@ -684,10 +679,9 @@ contains
     SALBROT => class_rot%SALBROT,                       & !< real, dimension(:,:,:)  : 
     CSALROT => class_rot%CSALROT,                       & !< real, dimension(:,:,:)  : 
 
-    ! These are allocated the dimension: 'nlat,nbs'
-    FSDBROL => class_rot%FSDBROL,                       & !< real, dimension(:,:) : 
-    FSFBROL => class_rot%FSFBROL,                       & !< real, dimension(:,:) : 
-    FSSBROL => class_rot%FSSBROL,                       & !< real, dimension(:,:) : 
+    FSDBROL => class_rot%FSDBROL,                       & !< real(nlat,nbs) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSFBROL => class_rot%FSFBROL,                       & !< real(nlat,nbs) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,                       & !< real(nlat,nbs) : Total solar radiation in each modelled wavelength band  [W m-2]
 
     ! These are allocated the dimension: 'nlat,nmos,6,50'
     ITCTROT => class_rot%ITCTROT,                       & !< integer, dimension(:,:,:,:) : 
@@ -1624,30 +1618,30 @@ contains
 
     N = N + 1
 
-    !> Generally only the total incoming shortwave radiation FSDOWN
-    !! is available; so it is partitioned 50:50 between the incoming visible (FSVHROW)
-    !! and near-infrared (FSIHROW) radiation.  The first two elements of the
-    !! generalized incoming radiation array, FSSBROL (used for both the ISNOALB=0
-    !! and ISNOALB=1 options) are set to FSVHROW and FSIHROW respectively.
-    !! The air temperature TAROW is converted from degrees C to K.  The zonal
-    !! (ULROW) and meridional (VLROW) components of the wind speed are generally not
-    !! used; only the overall wind speed UVROW is
-    !! measured.  However, CLASSIC does not require wind direction for its calculations,
-    !! so ULROW is arbitrarily assigned the value of UVROW and VLROW is set to zero for
-    !! this run.  The input wind speed VMODROW is assigned the value of UVROW.
+    ! !> Generally only the total incoming shortwave radiation FSDOWN
+    ! !! is available; so it is partitioned 50:50 between the incoming visible (FSVHROW)
+    ! !! and near-infrared (FSIHROW) radiation.  The first two elements of the
+    ! !! generalized incoming radiation array, FSSBROL (used for both the ISNOALB=0
+    ! !! and ISNOALB=1 options) are set to FSVHROW and FSIHROW respectively.
+    ! !! The air temperature TAROW is converted from degrees C to K.  The zonal
+    ! !! (ULROW) and meridional (VLROW) components of the wind speed are generally not
+    ! !! used; only the overall wind speed UVROW is
+    ! !! measured.  However, CLASSIC does not require wind direction for its calculations,
+    ! !! so ULROW is arbitrarily assigned the value of UVROW and VLROW is set to zero for
+    ! !! this run.  The input wind speed VMODROW is assigned the value of UVROW.
 
-    do I = 1,NLTEST
+    ! do I = 1,NLTEST
 
-      FSVHROW(I) = 0.5 * FSSROW(I)
-      FSIHROW(I) = 0.5 * FSSROW(I)
-      TAROW(I) = TAROW(I) + TFREZ
-      ULROW(I) = UVROW(I)
-      VLROW(I) = 0.0
-      VMODROW(I) = UVROW(I)
-      FSSBROL(I,1) = FSVHROW(I)
-      FSSBROL(I,2) = FSIHROW(I)
+    !   FSVHROW(I) = 0.5 * FSSROW(I)
+    !   FSIHROW(I) = 0.5 * FSSROW(I)
+    !   TAROW(I) = TAROW(I) + TFREZ
+    !   ULROW(I) = UVROW(I)
+    !   VLROW(I) = 0.0
+    !   VMODROW(I) = UVROW(I)
+    !   FSSBROL(I,1) = FSVHROW(I)
+    !   FSSBROL(I,2) = FSIHROW(I)
 
-    end do ! loop 250
+    ! end do ! loop 250
 
     ! Check if we are on the first timestep of the day
     if (ihour == 0 .and. imin == 0) then

@@ -423,10 +423,11 @@ module classStateVars
     real, allocatable, dimension(:) :: ZDMROW  !<
     real, allocatable, dimension(:) :: ZRFHROW !< Reference height associated with forcing air temperature and humidity [m]
     real, allocatable, dimension(:) :: ZRFMROW !< Reference height associated with forcing wind speed [m]
-    real, allocatable, dimension(:) :: UVROW   !< Wind speed at reference height \f$[m s^{-1} ]\f$
+    real, allocatable, dimension(:) :: UVROW   !< Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:) :: XDIFFUS !<
     real, allocatable, dimension(:) :: Z0ORROW !<
-    real, allocatable, dimension(:) :: FSSROW  !< Shortwave radiation \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: FSSROW  !< Total shortwave radiation \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: FSFROW  !< Diffuse shortwave radiation (if provided) \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: PRENROW !<
     real, allocatable, dimension(:) :: CLDTROW !<
     real, allocatable, dimension(:) :: FSGROL  !<
@@ -672,9 +673,9 @@ module classStateVars
     real, allocatable, dimension(:,:,:)  :: CSALROT  !<
 
     ! These will be allocated the dimension: 'nlat,nbs'
-    real, allocatable, dimension(:,:) :: FSDBROL  !<
-    real, allocatable, dimension(:,:) :: FSFBROL  !<
-    real, allocatable, dimension(:,:) :: FSSBROL  !<
+    real, allocatable, dimension(:,:) :: FSDBROL  !< Direct solar radiation in each modelled wavelength band  [W m-2]
+    real, allocatable, dimension(:,:) :: FSFBROL  !< Diffuse solar radiation in each modelled wavelength band  [W m-2]
+    real, allocatable, dimension(:,:) :: FSSBROL  !< Total solar radiation in each modelled wavelength band  [W m-2]
 
     ! These will be allocated the dimension: 'nlat,ignd'
 
@@ -1214,6 +1215,7 @@ contains
              class_rot% XDIFFUS (nlat), &
              class_rot% Z0ORROW (nlat), &
              class_rot% FSSROW  (nlat), &
+             class_rot% FSFROW  (nlat), &
              class_rot% PRENROW (nlat), &
              class_rot% CLDTROW (nlat), &
              class_rot% FSGROL  (nlat), &
