@@ -8,10 +8,12 @@ canesm_cfg_file=canesm.cfg	# config file
 #=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
 
 # Source the config file
-. ${canesm_cfg_file}
+source ${canesm_cfg_file}
+
+# get useful shell functions
+source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # parent information is taken from canesm.cfg file but can be overwritten below
-
 runid_in_a=${override_restart_runid:-$parent_runid}     # Parent runid to be used as AGCM restart
 date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for AGCM
 
@@ -46,12 +48,12 @@ while [[ "$#" -gt 0 ]]; do
   shift
 done
 # check that the model job is provided and exists
-if [ -z "$MODEL_JOB" -o ! -s "$MODEL_JOB" ] ; then
+if ! is_defined $MODEL_JOB || is_zero_size $MODEL_JOB; then
   echo "$Usage"
   exit 1
 fi
 # check that $runid=$runid_env
-if [ "$runid" != "$runid_env" ]; then
+if [[ $runid != $runid_env ]]; then
   echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
   echo "Make sure to source env_setup_file."
   exit 1
@@ -76,12 +78,14 @@ start_year=${start_date[0]:-1}
 start_month=${start_date[1]:-1}
 
 # derive date_out from start_year/start_month
-if [ $start_month -eq 1 ] ; then
-  year_out=`echo $start_year | awk '{printf "%04d",$1-1}'`
+if (( $start_month == 1 )) ; then
+  year_out=$(( start_year - 1 ))
+  year_out=$(pad_integer $year_out 4 )
   month_out=12
 else
   year_out=$start_year
-  month_out=`echo $start_month  | awk '{printf "%02d",$1-1}'`
+  month_out=$(( start_month - 1 ))
+  month_out=$(pad_integer $month_out 2 )
 fi
 
 runid_out=${runid}                 # runid of your run
@@ -92,7 +96,7 @@ echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
 echo runid_out=${runid_out} date_out=${date_out}
 
 # Run code checking and update logs
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+(( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
 strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
 [ $? -ne 0 ] && exit 1
 
@@ -106,27 +110,28 @@ DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_`e
 echo $DATAPATH_DB1
 
 # extract year from date_out
-year_out=`echo $date_out | cut -f1 -d'_'`
-month_out=`echo $date_out | cut -f2 -d'_' | cut -c2-3`
+year_out=$(echo $date_out | cut -f1 -d'_')
+month_out=$(echo $date_out | cut -f2 -d'_' | cut -c2-3)
 # initial year
-if [ $month_out -eq 12 ] ; then
-  iyear=`expr $year_out + 1`
+if (( month_out == 12 )) ; then
+  iyear=$(( year_out + 1 ))
 else
   iyear=$year_out
 fi
 echo year_out=$year_out month_out=$month_out iyear=$iyear
 
 # compare restart months
-month_in_a=`echo $date_in_a | cut -f2 -d'_' | cut -c2-3`
-month_in_c=`echo $date_in_c | cut -f2 -d'_' | cut -c2-3`
+month_in_a=$(echo $date_in_a | cut -f2 -d'_' | cut -c2-3)
+month_in_c=$(echo $date_in_c | cut -f2 -d'_' | cut -c2-3)
 if [ $month_in_a -ne $month_out -o $month_in_a -ne $month_in_c ] ; then
+if (( month_in_a != month_out )) || (( month_in_a != month_in_c )); then
   echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
   echo "ERROR in save_restart_files: Input and output restart months must be the same."
   exit 1
 fi
 
 # create a temp dir not to interfere with files in local directory
-curdir=`pwd`
+curdir=$(pwd)
 tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
@@ -140,7 +145,7 @@ cleanup()
   echo "Caught Signal ... cleaning up."
   rm -rf $tmpdir
   echo "Done cleanup ... quitting."
-  if [ $exit_status -ne 0 ] ; then
+  if (( exit_status != 0 )) ; then
     echo "*** ERROR in the save_restart_files script!!! ***"
     echo "Please verify input restart files are accessible:"
     echo "$required_restarts"
@@ -156,8 +161,8 @@ if (( save_agcm_files == 1 )); then
     xtrct_parmc MODEL_JOB
 
     # extract value of delt
-    eval `grep delt parc_out`
-    delt=`echo $delt | tr -d ' '`
+    eval $(grep delt parc_out)
+    delt=$(trim_whitespace $delt)
     echo delt=$delt
 
     # Save PARMC
@@ -169,7 +174,7 @@ if (( save_agcm_files == 1 )); then
     env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
     # Adjust time step
     rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-    if [ "$agcm32bit" = "off" ] ; then
+    if [[ $agcm32bit == off ]] ; then
       pakrs_float1 y z ; rm -f y ; mv z y
     fi
     # Save RS file
@@ -178,17 +183,17 @@ if (( save_agcm_files == 1 )); then
 
     # Access and save CTEM restart
     env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
-    if [ "$agcm32bit" = "off" ] ; then
+    if [[ $agcm32bit == off ]] ; then
       pakrs_float1 x y ; rm -f x ; mv y x
     fi
     save x mc_${runid_out}_${date_out}_ts_nmf
     release x
 
     # Access PHYS_PARM file
-    if [ $use_local_phys_parm -eq 0 ] ; then
+    if (( use_local_phys_parm == 0 )) ; then
       env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
     fi
-    if [ -s mc_${runid_in_a}_${date_in_a}_phys_parm ] ; then
+    if ! is_zero_size mc_${runid_in_a}_${date_in_a}_phys_parm ; then
       echo "*** Use PHYS_PARM from the parent run! ***"
     else
       echo "*** Use PHYS_PARM from the local run directory! ***"
@@ -202,10 +207,10 @@ if (( save_agcm_files == 1 )); then
     save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
 
     # Access INLINE_DIAG_NL file
-    if [ $use_local_inline_diag_nl -eq 0 ] ; then
+    if (( use_local_inline_diag_nl == 0 )) ; then
       env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
     fi
-    if [ -s mc_${runid_in_a}_${date_in_a}_inline_diag_nl ] ; then
+    if ! is_zero_size mc_${runid_in_a}_${date_in_a}_inline_diag_nl ; then
       echo "*** Use INLINE_DIAG_NL from the parent run! ***"
     else
       echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
@@ -219,13 +224,13 @@ if (( save_agcm_files == 1 )); then
     save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
 
     # print a warning if parameter files differ
-    if [ $status_phys_parm -ne 0 -o $status_inline_diag_nl -ne 0 ] ; then
-      if [ $status_phys_parm -ne 0 ] ; then
+    if (( status_phys_parm != 0 )) || (( status_inline_diag_nl != 0 )) ; then
+      if (( status_phys_parm != 0 )) ; then
         echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
         echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
         echo "*** Use -p option to use PHYS_PARM_${runid_out} in the local run directory. ***"
       fi
-      if [ $status_inline_diag_nl -ne 0 ] ; then
+      if (( status_inline_diag_nl != 0 )) ; then
         echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
         echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
         echo "*** Use -d option to use INLINE_DIAG_NL_${runid_out} in the local run directory. ***"
@@ -245,10 +250,11 @@ fi
 if (( save_nemo_files == 1 )) ; then
     # Access and save NEMO restart
     env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
-    if [ ! -s x ] ; then
+    if is_zero_size x ; then
+      # file not found - try .tar file
       env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
     fi
-    if [ -d x ] ; then
+    if is_directory x ; then
       echo "nemors is a directory"
       save x mc_${runid_out}_${date_out}_nemors
       release x
