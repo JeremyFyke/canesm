@@ -49,8 +49,8 @@ while getopts dacnflh opt; do
         n) compile_nemo=1;  user_defined_compilation=1 ;;
         f) clean_compile=1      ;;
         l) local_compilation=1  ;;
-        h) echo $Usage; exit    ;;
-        ?) echo $Usage; exit 1  ;;
+        h) echo "$Usage"; exit    ;;
+        ?) echo "$Usage"; exit 1  ;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -65,11 +65,11 @@ for arg in "$@"; do
                 config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
                     agcm_nl) user_agcm_namelist="$val"   ;; # user defined agcm_namelist file
                           *) echo "Invalid command line arg --> $arg <--"
-                             echo $Usage
+                             echo "$Usage"
                              exit 1 ;;
             esac ;;
           *) echo "Invalid command line arg --> $arg <--"
-             echo $Usage
+             echo "$Usage"
              exit 1 ;;
     esac
 done
