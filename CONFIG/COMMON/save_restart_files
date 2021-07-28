@@ -157,86 +157,106 @@ cleanup()
 cp -p $curdir/$MODEL_JOB MODEL_JOB
 
 if (( save_agcm_files == 1 )); then
+
     # extract PARM/PARC from model job
     xtrct_parmc MODEL_JOB
-
-    # extract value of delt
-    eval $(grep delt parc_out)
-    delt=$(trim_whitespace $delt)
-    echo delt=$delt
 
     # Save PARMC
     cat PARM PARC > PARMC
     save PARMC mc_${runid_out}_${date_out}_par
     release PARMC
 
+    # extract value of delt (this likely isn't needed)
+    eval $(grep delt parc_out)
+    delt=$(trim_whitespace $delt)
+    echo delt=$delt
+
     # Access and save AGCM restart
-    env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf
-    # Adjust time step
-    rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-    if [[ $agcm32bit == off ]] ; then
-      pakrs_float1 y z ; rm -f y ; mv z y
-    fi
-    # Save RS file
-    save y mc_${runid_out}_${date_out}_rs_nmf
-    release x y
+    #   - Attempt to get new format bundle file
+    agcm_restart=mc_${runid_out}_${date_out}_${agcm_restart_identifier}
+    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na
+    if is_directory ${agcm_restart_identifier}; then
+        # got new bundled format
+        mv ${agcm_restart_identifier} ${agcm_restart}
 
-    # Access and save CTEM restart
-    env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf
-    if [[ $agcm32bit == off ]] ; then
-      pakrs_float1 x y ; rm -f x ; mv y x
-    fi
-    save x mc_${runid_out}_${date_out}_ts_nmf
-    release x
-
-    # Access PHYS_PARM file
-    if (( use_local_phys_parm == 0 )) ; then
-      env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
-    fi
-    if ! is_zero_size mc_${runid_in_a}_${date_in_a}_phys_parm ; then
-      echo "*** Use PHYS_PARM from the parent run! ***"
     else
-      echo "*** Use PHYS_PARM from the local run directory! ***"
-      cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
-    fi
+        # failed to get bundled format - this is an old restart so we retrieve each file and bundle
+        mkdir ${agcm_restart}
+        cd ${agcm_restart}
 
-    # Compare PHYS_PARM parameters
-    diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+        # --- get RS (AGCM) file
+        env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf nocp=no
 
-    # Save PHYS_PARM file
-    save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+        # ------ Adjust time step
+        rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
 
-    # Access INLINE_DIAG_NL file
-    if (( use_local_inline_diag_nl == 0 )) ; then
-      env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
-    fi
-    if ! is_zero_size mc_${runid_in_a}_${date_in_a}_inline_diag_nl ; then
-      echo "*** Use INLINE_DIAG_NL from the parent run! ***"
-    else
-      echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
-      cp -f $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
-    fi
+        # ------ Pack (if necessary)
+        if [[ $agcm32bit == off ]] ; then
+            pakrs_float1 y z ; rm -f y ; mv z y
+        fi
+        # ------ Rename to generic name
+        mv y ${agcm_restart_identifier}_OLDRS
 
-    # Compare INLINE_DIAG_NL parameters
-    diff -E -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+        # --- get TS (CTEM) file
+        env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf nocp=no
 
-    # Save INLINE_DIAG_NL file
-    save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
+        # ------ Pack (if necessary)
+        if [[ $agcm32bit == off ]] ; then
+          pakrs_float1 x y ; rm -f x ; mv y x
+        fi
 
-    # print a warning if parameter files differ
-    if (( status_phys_parm != 0 )) || (( status_inline_diag_nl != 0 )) ; then
-      if (( status_phys_parm != 0 )) ; then
-        echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
-        echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
-        echo "*** Use -p option to use PHYS_PARM_${runid_out} in the local run directory. ***"
-      fi
-      if (( status_inline_diag_nl != 0 )) ; then
-        echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
-        echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
-        echo "*** Use -d option to use INLINE_DIAG_NL_${runid_out} in the local run directory. ***"
-      fi
-      read -p "Press Enter to continue? " -n 1 -r
-      echo
+        # --- Rename to generic name
+        mv x ${agcm_restart_identifier}_OLDTS
+
+        # Access PHYS_PARM file
+        if (( use_restart_phys_parm == 1 )) ; then
+          env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
+        fi
+        if ! is_zero_size mc_${runid_in_a}_${date_in_a}_phys_parm ; then
+          echo "*** Use PHYS_PARM from the parent run! ***"
+        else
+          echo "*** Use PHYS_PARM from the local run directory! ***"
+          cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
+        fi
+
+        # Compare PHYS_PARM parameters
+        diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
+
+        # Save PHYS_PARM file
+        save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
+
+        # Access INLINE_DIAG_NL file
+        if (( use_local_inline_diag_nl == 0 )) ; then
+          env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
+        fi
+        if ! is_zero_size mc_${runid_in_a}_${date_in_a}_inline_diag_nl ; then
+          echo "*** Use INLINE_DIAG_NL from the parent run! ***"
+        else
+          echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
+          cp -f $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
+        fi
+
+        # Compare INLINE_DIAG_NL parameters
+        diff -E -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
+
+        # Save INLINE_DIAG_NL file
+        save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
+
+        # print a warning if parameter files differ
+        if (( status_phys_parm != 0 )) || (( status_inline_diag_nl != 0 )) ; then
+          if (( status_phys_parm != 0 )) ; then
+            echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
+            echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
+            echo "*** Use -p option to use PHYS_PARM_${runid_out} in the local run directory. ***"
+          fi
+          if (( status_inline_diag_nl != 0 )) ; then
+            echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
+            echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
+            echo "*** Use -d option to use INLINE_DIAG_NL_${runid_out} in the local run directory. ***"
+          fi
+          read -p "Press Enter to continue? " -n 1 -r
+          echo
+        fi
     fi
 fi
 
