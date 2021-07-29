@@ -3,22 +3,6 @@ set -e
 #
 # save restart files script
 #==========================
-# first, lets set a trap to remove $tmpdir on exit
-trap "cleanup" 0 1 2 3 6 15
-cleanup()
-{
-  exit_status=$?
-  echo exit_status=$exit_status
-  echo "Caught Signal ... cleaning up."
-  rm -rf $tmpdir
-  echo "Done cleanup ... quitting."
-  if (( exit_status != 0 )) ; then
-    echo "*** ERROR in the save_restart_files script!!! ***"
-    echo "Please verify input restart files are accessible:"
-    echo "$required_restarts"
-  fi
-  exit $exit_status
-}
 
 # define usage message
 Usage='
@@ -29,6 +13,7 @@ Usage='
 
     MODEL_JOB   : defines the jobstring used to extract critical model parameters
     config_file : [optional] path to file containing the high level config settings for this run (i.e. parent runid)
+                    defaults to `canesm.cfg` in the working directory.
 '
 config_file="canesm.cfg" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
@@ -36,11 +21,13 @@ call_dir=$(pwd)
 # Parse Options
 #~~~~~~~~~~~~~~~
 # build arrays of namelist files to pull from the restarts and use for the run
-while getopts a:n:c: opt; do
+while getopts a:n:c:h opt; do
     case $opt in
         a) agcm_restart_namelists_to_use+=("$OPTARG");;
         n) nemo_restart_namelists_to_use+=("$OPTARG");;
         c) coupler_restart_namelists_to_use+=("$OPTARG");;
+        h) echo "$Usage"; exit 0;;
+        *) echo "$Usage"; exit 1;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -173,6 +160,23 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~
 # create a temp dir not to interfere with files in local directory
 tmpdir=$RUNPATH/tmp.restart.$$
+
+# create a trap to remove $tmpdir on exit
+trap "cleanup" 0 1 2 3 6 15
+cleanup()
+{
+  exit_status=$?
+  echo exit_status=$exit_status
+  echo "Caught Signal ... cleaning up."
+  rm -rf $tmpdir
+  echo "Done cleanup ... quitting."
+  if (( exit_status != 0 )) ; then
+    echo "*** ERROR in the save_restart_files script!!! ***"
+    echo "Please verify input restart files are accessible:"
+    echo "$required_restarts"
+  fi
+  exit $exit_status
+}
 mkdir -p $tmpdir
 cd $tmpdir
 
@@ -278,7 +282,7 @@ fi
 
 if (( save_coupler_files == 1 )); then
     # get coupler restart bundle
-    coupler_restart=mc_${run_out}_${date_out}_cplrs
+    coupler_restart=mc_${runid_out}_${date_out}_cplrs
     env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
 
     # if desired, pull namelists from restart and use for this run
@@ -309,18 +313,21 @@ fi
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
     nemo_restart=mc_${runid_out}_${date_out}_nemors
-    env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
-    if ! is_directory ${nemo_restart} ; then
-        # file not found - try .tar file
-        env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart}.tar mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+    env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
+    if ! is_file tmp_${nemo_restart} ; then
+        # file not found - try with .tar extension
+        env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
     fi
-    if is_file ${nemo_restart}.tar; then
-        # only found the tar file - need to extract it into directory
+    if ! is_directory tmp_${nemo_restart}; then
+        # we got a tar file - extract
         echo "nemors is a (tar) file"
         mkdir $nemo_restart
         cd $nemo_restart
-        tar -xvf ../${nemo_restart}.tar
+        tar -xvf ../tmp_${nemo_restart}
         cd $tmpdir
+    else
+        # we got a directory, simply rename
+        mv tmp_${nemo_restart} ${nemo_restart}
     fi
 
     # if desired, pull namelists from restart and use for this run
