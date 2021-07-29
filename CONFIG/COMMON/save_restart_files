@@ -2,16 +2,96 @@
 set -e
 #
 # save restart files script
-#
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
-canesm_cfg_file=canesm.cfg	# config file
-#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#=#
+#==========================
+# first, lets set a trap to remove $tmpdir on exit
+trap "cleanup" 0 1 2 3 6 15
+cleanup()
+{
+  exit_status=$?
+  echo exit_status=$exit_status
+  echo "Caught Signal ... cleaning up."
+  rm -rf $tmpdir
+  echo "Done cleanup ... quitting."
+  if (( exit_status != 0 )) ; then
+    echo "*** ERROR in the save_restart_files script!!! ***"
+    echo "Please verify input restart files are accessible:"
+    echo "$required_restarts"
+  fi
+  exit $exit_status
+}
 
-# Source the config file
-source ${canesm_cfg_file}
+# define usage message
+Usage='
+  Usage:
+
+  save_restart_files [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
+                     [config_file=/path/to/file.cfg]
+
+    MODEL_JOB   : defines the jobstring used to extract critical model parameters
+    config_file : [optional] path to file containing the high level config settings for this run (i.e. parent runid)
+'
+config_file="canesm.cfg" # unless user specifies this file assume it is present in calling directory
+call_dir=$(pwd)
+#~~~~~~~~~~~~~~~
+# Parse Options
+#~~~~~~~~~~~~~~~
+# build arrays of namelist files to pull from the restarts and use for the run
+while getopts a:n:c: opt; do
+    case $opt in
+        a) agcm_restart_namelists_to_use+=("$OPTARG");;
+        n) nemo_restart_namelists_to_use+=("$OPTARG");;
+        c) coupler_restart_namelists_to_use+=("$OPTARG");;
+    esac
+done
+shift $(( OPTIND - 1 ))
+
+#~~~~~~~~~~~~~~~~~
+# Parse Arguments
+#~~~~~~~~~~~~~~~~~
+for arg in "$@"; do
+    case $arg in
+        *=*)
+            var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+            val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+            case $var in
+                config_file) config_file="$val" ;; # file containing high level config settings
+                          *) bail "Invalid command line arg --> $arg <--" ;;
+            esac ;;
+          *) MODEL_JOB=$arg ;;
+    esac
+done
+[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
+source ${config_file}
 
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Perform some sanity checks
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# check that the model job is provided and exists
+if ! is_defined $MODEL_JOB || is_zero_size $MODEL_JOB; then
+  echo "$Usage"
+  exit 1
+fi
+echo MODEL_JOB=$MODEL_JOB
+
+# check that $runid=$runid_env
+if [[ $runid != $runid_env ]]; then
+  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
+  exit 1
+fi
+
+# Run code checking and update logs
+(( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
+strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
+[ $? -ne 0 ] && exit 1
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+# Set inherited variables
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+run_namelist_dir=${WRK_DIR}/config/namelists
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 runid_in_a=${override_restart_runid:-$parent_runid}     # Parent runid to be used as AGCM restart
@@ -24,52 +104,17 @@ date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the pa
 # edit $USER of the input runid, if it comes from a different user.
 DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 
-Usage='Usage:
-
-  save_restart_files [-p] [-d] MODEL_JOB
-
-  If -p is specified, save PHYS_PARM from the local run directory in
-  RUNPATH. Otherwise, use the file from the parent run, if exists.
-
-  If -d is specified, save INLINE_DIAG_NL from the local run directory
-  in RUNPATH. Otherwise, use the file from the parent run, if exists.
-'
-use_local_phys_parm=0
-use_local_inline_diag_nl=0
-while [[ "$#" -gt 0 ]]; do
-  case $1 in
-    -p) use_local_phys_parm=1
-      ;;
-    -d) use_local_inline_diag_nl=1
-      ;;
-    *) MODEL_JOB=$1
-      ;;
-  esac
-  shift
-done
-# check that the model job is provided and exists
-if ! is_defined $MODEL_JOB || is_zero_size $MODEL_JOB; then
-  echo "$Usage"
-  exit 1
-fi
-# check that $runid=$runid_env
-if [[ $runid != $runid_env ]]; then
-  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
-  echo "Make sure to source env_setup_file."
-  exit 1
-fi
-echo use_local_phys_parm=$use_local_phys_parm
-echo use_local_inline_diag_nl=$use_local_inline_diag_nl
-echo MODEL_JOB=$MODEL_JOB
-
-# check what restarts are needed
+# check what restarts are needed and throw errors if user provided erroneous options for namelists
 case $config in
      ESM) save_agcm_files=1; save_coupler_files=1; save_nemo_files=1;
           required_restarts="CanAM: mc_${runid_in_a}_${date_in_a} CanCPL: mc_${runid_in_c}_${date_in_c} CanNEMO: mc_${runid_in_c}_${date_in_c}";;
     AMIP) save_agcm_files=1; save_coupler_files=1; save_nemo_files=0;
-          required_restarts="CanAM: mc_${runid_in_a}_${date_in_a} CanCPL: mc_${runid_in_c}_${date_in_c}" ;;
+          required_restarts="CanAM: mc_${runid_in_a}_${date_in_a} CanCPL: mc_${runid_in_c}_${date_in_c}";
+          (( ${#nemo_restart_namelists_to_use[@]} )) && bail "The use of nemo namelists isn't valid for an AMIP run!" ;;
     OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1;
-          required_restarts="CanNEMO: mc_${runid_in_c}_${date_in_c}" ;;
+          required_restarts="CanNEMO: mc_${runid_in_c}_${date_in_c}"; 
+          (( ${#agcm_restart_namelists_to_use[@]} ))    && bail "The use of agcm namelists isn't valid for an OMIP run!";
+          (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
 
 # derive start_year and start_month
@@ -90,15 +135,9 @@ fi
 
 runid_out=${runid}                 # runid of your run
 date_out=${year_out}_m${month_out} # restart date of your run
-
 echo runid_in_a=${runid_in_a} date_in_a=${date_in_a}
 echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
 echo runid_out=${runid_out} date_out=${date_out}
-
-# Run code checking and update logs
-(( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-[ $? -ne 0 ] && exit 1
 
 DATAPATH_DB1=$DATAPATH_DB
 # append optional local database from another run
@@ -123,40 +162,24 @@ echo year_out=$year_out month_out=$month_out iyear=$iyear
 # compare restart months
 month_in_a=$(echo $date_in_a | cut -f2 -d'_' | cut -c2-3)
 month_in_c=$(echo $date_in_c | cut -f2 -d'_' | cut -c2-3)
-if [ $month_in_a -ne $month_out -o $month_in_a -ne $month_in_c ] ; then
 if (( month_in_a != month_out )) || (( month_in_a != month_in_c )); then
   echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
   echo "ERROR in save_restart_files: Input and output restart months must be the same."
   exit 1
 fi
 
+#~~~~~~~~~~~~~~~~~~~~~~~
+# Process restart files
+#~~~~~~~~~~~~~~~~~~~~~~~
 # create a temp dir not to interfere with files in local directory
-curdir=$(pwd)
 tmpdir=$RUNPATH/tmp.restart.$$
 mkdir -p $tmpdir
 cd $tmpdir
 
-# set a trap to remove $tmpdir on exit
-trap "cleanup" 0 1 2 3 6 15
-cleanup()
-{
-  exit_status=$?
-  echo exit_status=$exit_status
-  echo "Caught Signal ... cleaning up."
-  rm -rf $tmpdir
-  echo "Done cleanup ... quitting."
-  if (( exit_status != 0 )) ; then
-    echo "*** ERROR in the save_restart_files script!!! ***"
-    echo "Please verify input restart files are accessible:"
-    echo "$required_restarts"
-  fi
-  exit $exit_status
-}
-
-# copy model job string into current directory
-cp -p $curdir/$MODEL_JOB MODEL_JOB
-
 if (( save_agcm_files == 1 )); then
+
+    # copy model job string into current directory
+    cp -p $call_dir/$MODEL_JOB MODEL_JOB
 
     # extract PARM/PARC from model job
     xtrct_parmc MODEL_JOB
@@ -171,122 +194,158 @@ if (( save_agcm_files == 1 )); then
     delt=$(trim_whitespace $delt)
     echo delt=$delt
 
-    # Access and save AGCM restart
-    #   - Attempt to get new format bundle file
+    # get restart
+    #--------------
     agcm_restart=mc_${runid_out}_${date_out}_${agcm_restart_identifier}
-    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na
-    if is_directory ${agcm_restart_identifier}; then
-        # got new bundled format
-        mv ${agcm_restart_identifier} ${agcm_restart}
+    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na
+    if ! is_directory ${agcm_restart}; then
+        # THIS IS FOR LEGACY RESTARTS AND SHOULD BE REMOVED ONCE ALL RESTARTS ARE IN NEW FORMAT
 
-    else
         # failed to get bundled format - this is an old restart so we retrieve each file and bundle
         mkdir ${agcm_restart}
         cd ${agcm_restart}
 
-        # --- get RS (AGCM) file
-        env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_rs_nmf nocp=no
+        # get RS (AGCM) file
+        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDRS mc_${runid_in_a}_${date_in_a}_rs_nmf nocp=no
 
-        # ------ Adjust time step
-        rstime_float1 x y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+        # get TS (CTEM) file
+        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDTS mc_${runid_in_a}_${date_in_a}_ts_nmf nocp=no
 
-        # ------ Pack (if necessary)
-        if [[ $agcm32bit == off ]] ; then
-            pakrs_float1 y z ; rm -f y ; mv z y
+        # If explicitly asked for, we try to access the namelists from the parent runid 
+        #   - note: if not asked for, we only pull in the _required_ files 
+        if (( ${#agcm_restart_namelists_to_use[@]} )); then                     # if this array has elements
+            for nl_file in "${agcm_restart_namelists_to_use[@]}"; do
+                # need to convert to lower name for access to function properly
+                nl_file_lower=$(echo $nl_file | tr '[:upper:]' '[:lower:]')
+                nl_file_in_restart_bundle=${agcm_restart_identifier}_${nl_file}
+                file_to_access="mc_${runid_in_a}_${date_in_a}_${nl_file_lower}"
+
+                # attempt access
+                env DATAPATH_DB=$DATAPATH_DB1 access $nl_file_in_restart_bundle $file_to_access nocp=no na
+
+                if ! is_file $file_to_access; then
+                    echo "Failed to retrieve $nl_file from $runid_in_a! Will use the namelists that were already configured for this run."
+                else
+                    echo "Successfully pulled $nl_file from $runid_in_a!"
+                fi
+            done
         fi
-        # ------ Rename to generic name
-        mv y ${agcm_restart_identifier}_OLDRS
-
-        # --- get TS (CTEM) file
-        env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_a}_${date_in_a}_ts_nmf nocp=no
-
-        # ------ Pack (if necessary)
-        if [[ $agcm32bit == off ]] ; then
-          pakrs_float1 x y ; rm -f x ; mv y x
-        fi
-
-        # --- Rename to generic name
-        mv x ${agcm_restart_identifier}_OLDTS
-
-        # Access PHYS_PARM file
-        if (( use_restart_phys_parm == 1 )) ; then
-          env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_in_a}_${date_in_a}_phys_parm na
-        fi
-        if ! is_zero_size mc_${runid_in_a}_${date_in_a}_phys_parm ; then
-          echo "*** Use PHYS_PARM from the parent run! ***"
-        else
-          echo "*** Use PHYS_PARM from the local run directory! ***"
-          cp -f $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm
-        fi
-
-        # Compare PHYS_PARM parameters
-        diff -E -B $curdir/PHYS_PARM_${runid_out} mc_${runid_in_a}_${date_in_a}_phys_parm && status_phys_parm=$? || status_phys_parm=$?
-
-        # Save PHYS_PARM file
-        save mc_${runid_in_a}_${date_in_a}_phys_parm mc_${runid_out}_${date_out}_phys_parm
-
-        # Access INLINE_DIAG_NL file
-        if (( use_local_inline_diag_nl == 0 )) ; then
-          env DATAPATH_DB=$DATAPATH_DB1 access mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_in_a}_${date_in_a}_inline_diag_nl na
-        fi
-        if ! is_zero_size mc_${runid_in_a}_${date_in_a}_inline_diag_nl ; then
-          echo "*** Use INLINE_DIAG_NL from the parent run! ***"
-        else
-          echo "*** Use INLINE_DIAG_NL from the local run directory! ***"
-          cp -f $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl
-        fi
-
-        # Compare INLINE_DIAG_NL parameters
-        diff -E -B $curdir/INLINE_DIAG_NL_${runid_out} mc_${runid_in_a}_${date_in_a}_inline_diag_nl && status_inline_diag_nl=$? || status_inline_diag_nl=$?
-
-        # Save INLINE_DIAG_NL file
-        save mc_${runid_in_a}_${date_in_a}_inline_diag_nl mc_${runid_out}_${date_out}_inline_diag_nl
-
-        # print a warning if parameter files differ
-        if (( status_phys_parm != 0 )) || (( status_inline_diag_nl != 0 )) ; then
-          if (( status_phys_parm != 0 )) ; then
-            echo "*** WARNING: local PHYS_PARM_${runid_out} differs from the PHYS_PARM file in \$RUNPATH ! ***"
-            echo "*** Please review and edit PHYS_PARM file in \$RUNPATH, if needed. ***"
-            echo "*** Use -p option to use PHYS_PARM_${runid_out} in the local run directory. ***"
-          fi
-          if (( status_inline_diag_nl != 0 )) ; then
-            echo "*** WARNING: local INLINE_DIAG_NL_${runid_out} differs from the INLINE_DIAG_NL file in \$RUNPATH ! ***"
-            echo "*** Please review and edit INLINE_DIAG_NL file in \$RUNPATH, if needed. ***"
-            echo "*** Use -d option to use INLINE_DIAG_NL_${runid_out} in the local run directory. ***"
-          fi
-          read -p "Press Enter to continue? " -n 1 -r
-          echo
-        fi
+        cd $tmpdir
     fi
+
+    # prep files 
+    #-----------
+    cd $agcm_restart
+    # pack files if necessary
+    if [[ $agcm32bit == off ]]; then
+        # pack TS and RS file
+        for file_type in OLDTS OLDRS; do
+            packrs_float1 ${agcm_restart_identifier}_${file_type} tmp_${file_type}
+            rm -f ${agcm_restart_identifier}_${file_type} 
+            mv tmp_${file_type} ${agcm_restart_identifier}_${file_type} 
+        done
+    fi
+
+    # change timestep
+    rstime_float1 ${agcm_restart_identifier}_OLDRS tmp_OLDRS restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+    rm -f ${agcm_restart_identifier}_OLDRS 
+    mv tmp_OLDRS ${agcm_restart_identifier}_OLDRS 
+
+    # store restart namelist files and use for this run, if requested
+    if (( ${#agcm_restart_namelists_to_use[@]} )); then           # if this array has elements
+        for nl_file in "${agcm_restart_namelists_to_use[@]}"; do
+            nl_file_in_restart_bundle=${agcm_restart_identifier}_${nl_file}
+            if ! is_file $nl_file_in_restart_bundle; then
+                echo "$nl_file requested from user but it isn't present in restart bundle!"
+                echo "Unable to use $nl_file from $runid_in_a!"
+            else
+                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+
+                # print warning if this file isn't in the agcm namelist file list
+                if [[ $agcm_namelists != *${nl_file}* ]]; then
+                    echo "WARNING: $nl_file was extracted from $runid_in_a but its not contained in \$agcm_namelists!"
+                fi
+            fi
+        done
+    fi
+    cd $tmpdir
+
+    # save restart
+    #--------------
+    save $agcm_restart $agcm_restart 
+    release $agcm_restart
 fi
 
 if (( save_coupler_files == 1 )); then
-    # Access and save Coupler restart
-    env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
-    save x mc_${runid_out}_${date_out}_cplrs
-    release x
+    # get coupler restart bundle
+    coupler_restart=mc_${run_out}_${date_out}_cplrs
+    env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
+
+    # if desired, pull namelists from restart and use for this run
+    if (( ${#coupler_restart_namelists_to_use[@]} )); then
+        cd $coupler_restart
+        for nl_file in "${coupler_restart_namelists_to_use[@]}"; do
+            nl_file_in_restart_bundle=cplrs_${nl_file}
+            if ! is_file $nl_file_in_restart_bundle; then
+                echo "$nl_file requested from user but it isn't present in restart bundle!"
+                echo "Unable to use $nl_file from $runid_in_c!"
+            else
+                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+
+                # print warning if this file isn't in the agcm namelist file list
+                if [[ $coupler_namelists != *${nl_file}* ]]; then
+                    echo "WARNING: $nl_file was extracted from $runid_in_c but its not contained in \$coupler_namelists!"
+                fi
+            fi
+        done
+        cd $tmpdir
+    fi
+
+    # save
+    save ${coupler_restart} ${coupler_restart}
+    release ${coupler_restart}
 fi
 
 if (( save_nemo_files == 1 )) ; then
-    # Access and save NEMO restart
-    env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
-    if is_zero_size x ; then
-      # file not found - try .tar file
-      env DATAPATH_DB=$DATAPATH_DB1 access x mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+    # get NEMO restart bundle
+    nemo_restart=mc_${runid_out}_${date_out}_nemors
+    env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
+    if ! is_directory ${nemo_restart} ; then
+        # file not found - try .tar file
+        env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart}.tar mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
     fi
-    if is_directory x ; then
-      echo "nemors is a directory"
-      save x mc_${runid_out}_${date_out}_nemors
-      release x
-    else
-      echo "nemors is a (tar) file"
-      mkdir mc_${runid_out}_${date_out}_nemors
-      cd mc_${runid_out}_${date_out}_nemors
-      tar -xvf ../x
-      cd ../
-      save mc_${runid_out}_${date_out}_nemors mc_${runid_out}_${date_out}_nemors
-      release x mc_${runid_out}_${date_out}_nemors
+    if is_file ${nemo_restart}.tar; then
+        # only found the tar file - need to extract it into directory
+        echo "nemors is a (tar) file"
+        mkdir $nemo_restart
+        cd $nemo_restart
+        tar -xvf ../${nemo_restart}.tar
+        cd $tmpdir
     fi
+
+    # if desired, pull namelists from restart and use for this run
+    if (( ${#nemo_restart_namelists_to_use[@]} )); then
+        cd $nemo_restart
+        for nl_file in "${nemo_restart_namelists_to_use[@]}"; do
+            nl_file_in_restart_bundle=rs_${nl_file}
+            if ! is_file $nl_file_in_restart_bundle; then
+                echo "$nl_file requested from user but it isn't present in restart bundle!"
+                echo "Unable to use $nl_file from $runid_in_c!"
+            else
+                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+
+                # print warning if this file isn't in the agcm namelist file list
+                if [[ $nemo_namelists != *${nl_file}* ]]; then
+                    echo "WARNING: $nl_file was extracted from $runid_in_c but its not contained in \$nemo_namelists!"
+                fi
+            fi
+        done
+        cd $tmpdir
+    fi
+
+    # save
+    save ${nemo_restart} ${nemo_restart}
+    release $nemo_restart
 fi
 
 # save environment and jobstring
@@ -294,4 +353,4 @@ env > MODEL_ENV
 save  MODEL_ENV mc_${runid_out}_${date_out}_env
 save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
-cd $curdir
+cd $call_dir
