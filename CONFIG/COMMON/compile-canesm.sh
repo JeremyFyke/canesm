@@ -2,6 +2,9 @@
 set -e
 # Compilation script for CanESM5
 
+#==============
+# Define usage
+#==============
 Usage='Usage:
 
   compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [agcm_nl=/path/to/agcm/crit/parm/namelist]
@@ -25,6 +28,7 @@ Usage='Usage:
                                a consistent cpp key "sizes" file to be used in the agcm compilation.
                                Defaults to config/modl.dat_${runid} in the current working directory.
 '
+
 #=====================
 # Set Default Options
 #=====================
@@ -357,48 +361,33 @@ else
     (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 
-#========================================================================
-# Bundle Execs into directory on $RUNPATH and save for archiving purposes
-#========================================================================
-# NOTE: this is only done on ECCC platforms to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $EXEC_STORAGE_DIR - NOT the saved directory on runpath
-if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compile_nemo == 1  )); then
-
-    # check that the target exists, else skip bundling
-    #-------------------------------------------------
-    for target in $targets; do
-        if ! [[ -f $target ]]; then
-            echo "$target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
-            echo "It is likely that the compilation failed for $target!"
-            exit
-        fi
-    done
-
-    # derive date string and set file prefix
-    #---------------------------------------
-    start_date=(${start_time//:/ }) # replace : with " " and turn into array
-    start_year=${start_date[0]}     # first element will always be the year
-    start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
-
-    if (( start_month == 1 )); then
-        # we start from a restart from start_year-1, at the end of the 12 month
-        save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
-        save_mnth=12
-    else
-        # just use previous month
-        save_year=$(echo $start_year | awk '{printf "%04d", $1}')
-        save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+#============================================
+# Make sure all desired targets were created
+#============================================
+function is_file_or_valid_link(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -L $obj ]]; then
+        obj=$(readlink $obj)
     fi
-    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
-
-    # create exe directory and save
-    #------------------------------
-    cd $EXEC_STORAGE_DIR
-    mkdir $stored_exe_dir
-    for target in $targets; do 
-        cp $target $stored_exe_dir
-    done
-    save $stored_exe_dir $stored_exe_dir
-    rm -rf $stored_exe_dir
-    cd -
+    if [[ -e $obj ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+    }
+if (( compile_atmos == 1 )); then
+    is_file_or_valid_link ${agcm_target} || echo "Failed to build agcm target!"
 fi
+if (( compile_nemo == 1 )); then
+    is_file_or_valid_link ${nemo_target} || echo "Failed to build nemo target!"
+fi
+if (( compile_cpl == 1 )); then
+    is_file_or_valid_link ${cpl_target} || echo "Failed to build coupler target!"
+fi
+if (( compile_diags == 1 )); then
+    is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
+fi
+
