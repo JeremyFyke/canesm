@@ -227,7 +227,7 @@ if (( save_agcm_files == 1 )); then
                 # attempt access
                 env DATAPATH_DB=$DATAPATH_DB1 access $nl_file_in_restart_bundle $file_to_access nocp=no na
 
-                if ! is_file $file_to_access; then
+                if ! is_file $nl_file_in_restart_bundle; then
                     echo "Failed to retrieve $nl_file from $runid_in_a! Will use the namelists that were already configured for this run."
                 else
                     echo "Successfully pulled $nl_file from $runid_in_a!"
