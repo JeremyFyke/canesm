@@ -17,6 +17,7 @@ Usage='
 '
 config_file="canesm.cfg" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
+access_log_file="${call_dir}/.save_restarts_$$_access.log"
 #~~~~~~~~~~~~~~~
 # Parse Options
 #~~~~~~~~~~~~~~~
@@ -174,6 +175,8 @@ cleanup()
     echo "*** ERROR in the save_restart_files script!!! ***"
     echo "Please verify input restart files are accessible:"
     echo "$required_restarts"
+
+    echo "For access errors, see ${access_log_file}"
   fi
   exit $exit_status
 }
@@ -201,7 +204,7 @@ if (( save_agcm_files == 1 )); then
     # get restart
     #--------------
     agcm_restart=mc_${runid_out}_${date_out}_${agcm_restart_identifier}
-    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na
+    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na >> ${access_log_file} 2>&1
     if ! is_directory ${agcm_restart}; then
         # THIS IS FOR LEGACY RESTARTS AND SHOULD BE REMOVED ONCE ALL RESTARTS ARE IN NEW FORMAT
 
@@ -210,10 +213,10 @@ if (( save_agcm_files == 1 )); then
         cd ${agcm_restart}
 
         # get RS (AGCM) file
-        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDRS mc_${runid_in_a}_${date_in_a}_rs_nmf nocp=no
+        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDRS mc_${runid_in_a}_${date_in_a}_rs_nmf nocp=no >> ${access_log_file} 2>&1
 
         # get TS (CTEM) file
-        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDTS mc_${runid_in_a}_${date_in_a}_ts_nmf nocp=no
+        env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart_identifier}_OLDTS mc_${runid_in_a}_${date_in_a}_ts_nmf nocp=no >> ${access_log_file} 2>&1
 
         # If explicitly asked for, we try to access the namelists from the parent runid 
         #   - note: if not asked for, we only pull in the _required_ files 
@@ -225,7 +228,7 @@ if (( save_agcm_files == 1 )); then
                 file_to_access="mc_${runid_in_a}_${date_in_a}_${nl_file_lower}"
 
                 # attempt access
-                env DATAPATH_DB=$DATAPATH_DB1 access $nl_file_in_restart_bundle $file_to_access nocp=no na
+                env DATAPATH_DB=$DATAPATH_DB1 access $nl_file_in_restart_bundle $file_to_access nocp=no na >> ${access_log_file} 2>&1
 
                 if ! is_file $nl_file_in_restart_bundle; then
                     echo "Failed to retrieve $nl_file from $runid_in_a! Will use the namelists that were already configured for this run."
@@ -243,6 +246,7 @@ if (( save_agcm_files == 1 )); then
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file
+        echo "Packing RS and TS file!"
         for file_type in OLDTS OLDRS; do
             packrs_float1 ${agcm_restart_identifier}_${file_type} tmp_${file_type}
             rm -f ${agcm_restart_identifier}_${file_type} 
@@ -283,7 +287,7 @@ fi
 if (( save_coupler_files == 1 )); then
     # get coupler restart bundle
     coupler_restart=mc_${runid_out}_${date_out}_cplrs
-    env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off
+    env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off >> ${access_log_file} 2>&1
 
     # if desired, pull namelists from restart and use for this run
     if (( ${#coupler_restart_namelists_to_use[@]} )); then
@@ -313,17 +317,17 @@ fi
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
     nemo_restart=mc_${runid_out}_${date_out}_nemors
-    env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na
+    env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na >> ${access_log_file} 2>&1
     if ! is_file tmp_${nemo_restart} ; then
         # file not found - try with .tar extension
-        env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+        env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off >> ${access_log_file} 2>&1
     fi
     if ! is_directory tmp_${nemo_restart}; then
         # we got a tar file - extract
-        echo "nemors is a (tar) file"
+        echo "Accessed nemors is a tar file! Extracting contents into $nemo_restart"
         mkdir $nemo_restart
         cd $nemo_restart
-        tar -xvf ../tmp_${nemo_restart}
+        tar -xvf ../tmp_${nemo_restart} >> /dev/null 2>&1
         cd $tmpdir
     else
         # we got a directory, simply rename
