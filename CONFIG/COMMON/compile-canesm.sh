@@ -101,8 +101,8 @@ fi
 # Set inherited variables
 #=========================
 # define target names
-agcm_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_ab
-cpl_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_cpl.exe
+agcm_target=${EXEC_STORAGE_DIR}/${agcm_exec}
+cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
@@ -348,16 +348,16 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 if (( local_compilation == 1 )); then
     # hard copy executables 
-    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/AGCM $agcm_target
-    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/CPL $cpl_target
+    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
+    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
     rm -rf ${canesm_src} 
 else
     # use links
-    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target ; }
-    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target ; }
+    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
+    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ; }
     (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 
