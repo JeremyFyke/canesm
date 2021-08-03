@@ -14,6 +14,7 @@ within ``CanESM``, readers should refer to the
    quickstart/quickstart_developing
    canesm-vcs/canesm-vcs
    fortran-update
+   dev-cycle
 
 
 
