@@ -162,39 +162,6 @@ if (( CODE_CHECKS == 1 )) ; then
     [[ $? -ne 0 ]] && exit 1
 fi
 
-#======================
-# Generate cppdef files
-#======================
-# QUESTION: should this be moved to `make_job`?
-if (( generate_cpp_files == 1 )); then 
-
-    # clean existing cppfiles if clean compile is requested
-    if (( clean_compile == 1 )); then
-        [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
-        [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
-    fi
-
-    # generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
-    if [[ ! -f "$cppdef_sizes_file" ]]; then
-        printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
-        set_sizes $agcm_namelist $cppdef_sizes_file
-    else
-        printf "\n$cppdef_sizes_file already exists ...\n"
-        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
-    fi
-
-    # generate cpp file from canesm.cfg definitions
-    if [[ ! -f "$cppdef_config_file" ]]; then
-        printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-        cat $cppdefs_file > $cppdef_config_file 
-        cat $cppdefs_diag >> $cppdef_config_file
-    else
-        printf "\n$cppdef_config_file already exists ...\n"
-        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
-    fi
-
-fi
-
 #===========================
 # Compile Desired Components
 #===========================
