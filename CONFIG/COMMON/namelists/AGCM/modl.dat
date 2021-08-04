@@ -5,8 +5,8 @@
 ! Variables read in by ingcm
 &INGCM
   ksteps=12,        ! number of time-steps between coupling cycles
-  kstart=1,         ! starting iteration count for the AGCM
-  kfinal=2,         ! ending iteration count for the AGCM
+  kstart=0,         ! final step counter for the previous run
+  kfinal=999,       ! ending step counter for the AGCM
   newrun=0,
   levs1=49,
   incd=1,
