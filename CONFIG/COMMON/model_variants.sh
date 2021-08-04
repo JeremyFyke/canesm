@@ -48,13 +48,13 @@ function set_model_variant {
       ;;
     5.1-p1)
         landfrac_bug=.false.
-        momentum_flux='patch'
+        momentum_flux='bilinear'
         water_flux='conservative'
         heat_flux='conserve_2nd'
-        windspeed='patch'
+        windspeed='bilinear'
         ice_melt='conserve_2nd'
-        pressure='patch'
-        tracer='patch'
+        pressure='bilinear'
+        tracer='bilinear'
         ESMF_LDFLAGS='-L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf'
         ESMF_INCLUDE='-I/home/scrd102/package/esmfv8_repro/mod/modO/Unicos.intel.64.mpi.default/'
         ESMF_V8=1
