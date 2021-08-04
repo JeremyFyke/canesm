@@ -254,11 +254,6 @@ if (( save_agcm_files == 1 )); then
         done
     fi
 
-    # change timestep
-    rstime_float1 ${agcm_restart_identifier}_OLDRS tmp_OLDRS restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
-    rm -f ${agcm_restart_identifier}_OLDRS 
-    mv tmp_OLDRS ${agcm_restart_identifier}_OLDRS 
-
     # store restart namelist files and use for this run, if requested
     if (( ${#agcm_restart_namelists_to_use[@]} )); then           # if this array has elements
         for nl_file in "${agcm_restart_namelists_to_use[@]}"; do
