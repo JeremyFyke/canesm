@@ -5,7 +5,8 @@
 ! Variables read in by ingcm
 &INGCM
   ksteps=288,       ! number of time-steps between coupling cycles
-  kfinal=$kfinal,
+  kstart=0,         ! final step counter for the previous run
+  kfinal=999,       ! ending step counter for the AGCM
   newrun=0,
   levs1=71,         ! TODO: assess removing this variable as its redudant and need to be equal to levs if this namelist is used (kount=0 only)
 
