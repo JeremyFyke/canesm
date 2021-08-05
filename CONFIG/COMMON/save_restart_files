@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-#
 # save restart files script
 #==========================
 
@@ -11,9 +10,22 @@ Usage='
   save_restart_files [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
                      [config_file=/path/to/file.cfg]
 
-    MODEL_JOB   : defines the jobstring used to extract critical model parameters
-    config_file : [optional] path to file containing the high level config settings for this run (i.e. parent runid)
-                    defaults to `canesm.cfg` in the working directory.
+    Args:
+        MODEL_JOB   : defines the jobstring used to extract critical model parameters
+        config_file : [optional] path to file containing the high level config settings
+                        for this run (i.e. parent runid) defaults to `canesm.cfg` in the
+                        working directory.
+
+    Flags:
+        -a : tells the script to pull the given agcm namelist file from the extracted agcm
+             restart and use it for the run. Must be used multiple times if multple namelists are
+             desired.
+        -c : tells the script to pull the given coupler namelist file from the extracted coupler
+             restart and use it for the run. Must be used multiple times if multiple namelists are
+             desired.
+        -n : tells the script to pull the given nemo namelist file from the extracted nemo
+             restart and use it for the run. Must be used multiple times if multiple namelists are
+             desired.
 '
 config_file="canesm.cfg" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
@@ -156,9 +168,9 @@ if (( month_in_a != month_out )) || (( month_in_a != month_in_c )); then
   exit 1
 fi
 
-#~~~~~~~~~~~~~~~~~~~~~~~
-# Process restart files
-#~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Retrieve, Process, and Save restart files
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # create a temp dir not to interfere with files in local directory
 tmpdir=$RUNPATH/tmp.restart.$$
 
