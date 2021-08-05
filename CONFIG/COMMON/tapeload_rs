@@ -10,6 +10,8 @@ Usage='Usage:
   tapeload_rs [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
               [config_file=/path/to/file.cfg]
 
+    Retrieve restart archives from tape and save processed version for this run.
+
     Args: 
         MODEL_JOB   : defines the jobstring used to extract critical model parameters
         config_file : [optional] path to file containing the high level config settings 
@@ -217,7 +219,7 @@ fi
 if (( save_agcm_files == 1 )); then
 
     # copy model job string into current directory
-    cp -p $curdir/$MODEL_JOB MODEL_JOB
+    cp -p $call_dir/$MODEL_JOB MODEL_JOB
 
     # extract PARM/PARC from model job
     xtrct_parmc MODEL_JOB
@@ -255,12 +257,12 @@ if (( save_agcm_files == 1 )); then
                 # need to convert to lower name due to access/save behaviour that lowercases all letters
                 nl_file_lower=$(echo $nl_file | tr '[:upper:]' '[:lower:]')
                 nl_file_in_restart_bundle=${agcm_restart_identifier}_${nl_file}
-                file_in_restart_archive="mc_${runid_in}_${date_in}_${nl_file_lower}"
+                file_in_restart_archive="../mc_${runid_in}_${date_in}_${nl_file_lower}"
 
                 # pull requested namelist file in so it can be extracted and used in the run (happens below)
                 if is_file $file_in_restart_archive; then
                     echo "$nl_file available in retrieved archive!"
-                    cp ../${file_in_restart_archive} $nl_file_in_restart_bundle
+                    cp ${file_in_restart_archive} $nl_file_in_restart_bundle
                 else
                     echo "$nl_file not available in retrieved archive! Will use the namelists that were already configured for this run"
                 fi
@@ -274,7 +276,7 @@ if (( save_agcm_files == 1 )); then
 
     # prep files 
     #-----------
-    cd $agcm_restart_in
+    cd $agcm_restart_out
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file
@@ -294,6 +296,7 @@ if (( save_agcm_files == 1 )); then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
+                echo "Using $nl_file from agcm restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
@@ -334,6 +337,7 @@ if (( save_coupler_files == 1 )); then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
+                echo "Using $nl_file from coupler restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
@@ -372,6 +376,7 @@ if (( save_nemo_files == 1 )) ; then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
+                echo "Using $nl_file from nemo restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list

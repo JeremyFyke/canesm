@@ -10,6 +10,8 @@ Usage='
   save_restart_files [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
                      [config_file=/path/to/file.cfg]
 
+    Accessed saved restart files, process them and save for this run.
+
     Args:
         MODEL_JOB   : defines the jobstring used to extract critical model parameters
         config_file : [optional] path to file containing the high level config settings
@@ -274,6 +276,7 @@ if (( save_agcm_files == 1 )); then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in_a!"
             else
+                echo "Using $nl_file from agcm restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
@@ -305,6 +308,7 @@ if (( save_coupler_files == 1 )); then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in_c!"
             else
+                echo "Using $nl_file from coupler restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
@@ -350,6 +354,7 @@ if (( save_nemo_files == 1 )) ; then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in_c!"
             else
+                echo "Using $nl_file from nemo restart bundle"
                 cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
