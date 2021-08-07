@@ -42,8 +42,8 @@ Model versioning and official releases
 An official model version is one that has been nominally validated and released by the CanESM
 working group for scientific applications and futher development. An official model version is
 also referred to as a `tagged release`, because each official version is associated with a tag 
-(e.g. `v5.0.9`) in the CanESM repositories. Official versions are easily locatable on the
-branch named `canesm` (See :ref:`branches <Official branches in CanESM>`). 
+(e.g. ``v5.0.9``) in the CanESM repositories. Official versions are easily locatable on the
+branch named ``canesm`` (See :ref:`branches <Official branches in CanESM>`). 
 
 Version numbering for CanESM follows the standard [#f1]_ of **M.m.p**, where:
 
@@ -69,21 +69,21 @@ Bit-identity preserving patch releases will occasionally be minted by the CanESM
 for ease of reference. The process for creating and releasing more significant changes found under 
 minor versions is as follows:
 
-- The starting point is a previously tagged minor release, and integration of changes is done on the branch `develop_canesm`.
+- The starting point is a previously tagged minor release, and integration of changes is done on the branch ``develop_canesm``.
 
 - Features and infrastructure are developed as described below, at the leisure of developers, and merged 
-  into `develop_canesm` as they become available, maintaining the bit-pattern of the model (i.e. any new physics 
+  into ``develop_canesm`` as they become available, maintaining the bit-pattern of the model (i.e. any new physics 
   has a switch which is deactivate).
 
-- At the beginning of a development cycle, the CanESM working group will mint a new release branch (e.g. `v5.2_release`).
+- At the beginning of a development cycle, the CanESM working group will mint a new release branch (e.g. ``v5.2_release``).
   The release branch is used to i) activate new physics (via switches) and ii) incorporate any unavoidable bit-altering changes.
   New physics will be activated on the release branch based on the guidance of the sub-component working group leads 
-  in conjuction with the CanESM development team. Release branches will be kept up to date with `develop_canesm` for the
+  in conjuction with the CanESM development team. Release branches will be kept up to date with ``develop_canesm`` for the
   duration of their existance.
 
 - Over the course of the development cycle, new features will accumulate on the release branch. Tags on the release branch
   will be used to indicate milestone progress. Tags will proceed from alpha, beta through to release candidates. For example,
-  `v5.2.a1`, `v5.2.a2`, `v5.2.b`, `v5.2.rc1`. Alpha releases will indicate raw combinations, beta releases will reflect 
+  ``v5.2.a1``, ``v5.2.a2``, ``v5.2.b``, ``v5.2.rc1``. Alpha releases will indicate raw combinations, beta releases will reflect 
   harmonized combinations of code, and release candidate releases indicate a near final version of the official version.  
 
 - Release candidates on the release branch will be used by the CanESM group to create a new tuned version of the coupled model,
@@ -94,7 +94,7 @@ minor versions is as follows:
   possible publication via appropriate channels (such as ESGF or other open data platforms).
 
 - Once a validated release candiate is accepted, the CanESM group will mint the official new minor verion of
-  CanESM. The release branch will be merged back to the `develop_canesm` and `canesm` branches. The new release will then
+  CanESM. The release branch will be merged back to the ``develop_canesm`` and ``canesm`` branches. The new release will then
   be the official model version. The temperory release branch will be deleted.  
 
 - The process above will naturally create a continuous progression of tuned models, that can be deployed for science 
