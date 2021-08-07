@@ -8,7 +8,7 @@ Introduction
 
 This document describes the basic steps required to modify the CanESM repository.
 It should be noted that, as described in the :ref:`CanESM version control
-guidance <Forking Workflow>`, the ``CanESM`` repository is built
+guidance <CanESM development workflow>`, the ``CanESM`` repository is built
 as a "super-repo", where various components are tracked as "sub-repositories"
 or "submodules". To help interact with these submodules, special ``git s*`` scripts
 have been added to the super-repo, under ``CCCma_tools/tools``, and are shown below
@@ -17,6 +17,10 @@ described :ref:`here <The S-Scripts>`.
 
 Making Changes
 ++++++++++++++
+
+0. **Fork repos** 
+   
+    (ONLY ONCE) create forks of the CanESM repositories (as described :ref:`here <Forking CanESM>>`).
 
 1. **Create an issue**
 

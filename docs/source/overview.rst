@@ -23,7 +23,7 @@ and Assessment Program Reports, amongst others.
 
 Selected CanESM output for official CanESM simulations is publicly available on the
 `ESGF <https://esgf-node.llnl.gov/projects/esgf-llnl/>`_, and on the
-`CCCma website <https://esgf-node.llnl.gov/projects/esgf-llnl/>`_.
+`CCCma website <https://climate-modelling.canada.ca/climatemodeldata/data.shtml>`_.
 
 Model description
 +++++++++++++++++

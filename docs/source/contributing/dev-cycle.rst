@@ -1,9 +1,5 @@
-
 CanESM Development Cycle
 ========================
-
-.. toctree::
-   :maxdepth: 3
 
 Overview
 --------
@@ -41,8 +37,8 @@ The development cycle strives to seek a balance between making the latest
 improvements availble, while maintaining stability for developers and avoiding code divergence 
 or stagnation.   
 
-Modelling versioning and official releases
-------------------------------------------
+Model versioning and official releases
+--------------------------------------
 An official model version is one that has been nominally validated and released by the CanESM
 working group for scientific applications and futher development. An official model version is
 also referred to as a `tagged release`, because each official version is associated with a tag 
@@ -55,6 +51,9 @@ Version numbering for CanESM follows the standard [#f1]_ of **M.m.p**, where:
 - **m** is a minor version number, generally reflecting incremental scientific and technical changes.
 - **p** is a patch version number, generally reflecting smaller changes and bugfixes. In general,
   the bit pattern of the model should not change with patch versions, especially at low optimization levels.
+
+There is no fixed release schedule, however, minor release versions might be anticipated on a timescale of
+roughly 1 year, with patch release versions being minted every several months.
 
 CanESM release workflow
 ------------------------
@@ -101,80 +100,34 @@ minor versions is as follows:
 - The process above will naturally create a continuous progression of tuned models, that can be deployed for science 
   applications. 
 
-
-Feature development workflow
-----------------------------
-At the lowest level, the process that developers follow to alter the CanESM code follows a 
-feature development workflow. The specific technical steps for altering and pushing code changes 
-are given in :ref:`Modifying CanESM <Modifying CanESM>`. Below some broader context is provided,
-and users might also refer to the :ref:`Screencast videos <CanESM VCS Tutorials and Screencasts>`. 
-
-
-- The main development integration branch is `develop_canesm`. The "official" version lives in the central 
-  repository on gitlab, and mirrors reside on users forks.
-
-- All development is done on `feature branches`, which exist only in user forks, which branch off `develop_canesm`, 
-  and perhaps a tagged commit.
-
-- Infrastructure code changes will be merged onto `develop_canesm`, as they become available.
-
-- Development of model features (physics), must adhere to the CanESM coding standards, and 
-
-- Developers must isolate any bit-pattern altering code changes using namelist switches and in-code branches. 
-  This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to `develop_canesm`. 
-  That is, changes that alter the bit pattern of the model will generally not be accepted. Here, bit-identity means bit-identical 
-  with the same simulation from the current official minor version of the model, under the production level compilation flags. 
-  Changes that maintain the bit pattern using a lower (non-optimized) compilation, will be considered - but might experience
-  delays in their integration. Bit-altering changes at the debug-optimization level will require significantly more extensive 
-  vetting and justification before being accepted, and this will only occur in exceptional cases. 
-  
-- `develop_canesm` must be merged into a feature branch *before* a merge request can be made back to `develop_canesm`, and the 
-  developer must resolve the conflicts in consultation with others if needed.
-
-- Feature branches should be merged back *early* and *often*, so that any emerging code conflicts can be resolved. Feature 
-  branches should not diverge from `develop_canesm` for long periods. At a maximum, `feature_branches` must be updated using the 
-  `tagged release` made at the end of each development cycle - as the starting point for the next cycle.
-
-- Note that there is no requirement whatsoever that a feature be finished or functional in order to be merged back. As long as the 
-  feature is appropriately isolated by a namelist switch, even a bare stub can be merged back to `develop_canesm`. In fact, frequent 
-  small merges back are highly encouraged (as above). 
-
-- The readiness for feature branches to be merged back is indicated by making a Merge Request (MR) from the users fork and 
-  `feature branch`, to `develop_canesm` in the central repository.
-
-- Before being merged back, feature branches will have their code reviewed, normally by experts from the relevant area. Developers 
-  should expect feedback. MR's must pass Continuous Integration testing prior to being merged (must be functional and bit identical). 
-  Ultimately, acceptance of a feature into the code base falls to the lead of the relevant model component working group.
-
 Official branches in CanESM
 ---------------------------
-
-.. note::
-     * ``canesm``: 
-     
-        this persistent branch is kept completely stable between tagged versions of the
-        model. Prior updating this branch with a new tag, it is confirmed that a
-        comprehensive set of experiments/configurations are operational using the
-        version in question.
   
-     * ``develop_canesm``: 
-     
-        this persitent branch is considered "bleeding-edge" and is version that the
-        majority of development is based on.  This branch is updated regularly
-        with technical fixes/updates, along with deactivated physical changes.
-        Due to this continuous integration, this branch *may not always fully
-        functional* - while effort is made to keep it so, users are encouraged to
-        use ``canesm`` or a tagged version of the model for their scientific
-        applications.
-  
-     * ``vM.m_release``
-        this is a tempory branch, used to activate new physics and any bit-altering
-        code changes. The release branch is created from the previous minor release,
-        and kept up to date with `develop_canesm` during its life. After the official
-        release tag is minted, the release branch is merged back to `canesm` and 
-        `develop_canesm`, and is then deleted.
+  .. note::
+       * ``canesm``: 
        
-
+          this persistent branch is kept completely stable between tagged versions of the
+          model. Prior updating this branch with a new tag, it is confirmed that a
+          comprehensive set of experiments/configurations are operational using the
+          version in question.
+    
+       * ``develop_canesm``: 
+       
+          this persitent branch is considered "bleeding-edge" and is version that the
+          majority of development is based on.  This branch is updated regularly
+          with technical fixes/updates, along with deactivated physical changes.
+          Due to this continuous integration, this branch *may not always fully
+          functional* - while effort is made to keep it so, users are encouraged to
+          use ``canesm`` or a tagged version of the model for their scientific
+          applications.
+    
+       * ``vM.m_release``
+          this is a tempory branch, used to activate new physics and any bit-altering
+          code changes. The release branch is created from the previous minor release,
+          and kept up to date with `develop_canesm` during its life. After the official
+          release tag is minted, the release branch is merged back to `canesm` and 
+          `develop_canesm`, and is then deleted.
+    
 
 .. rubric:: Footnotes
 

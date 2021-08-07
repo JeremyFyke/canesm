@@ -2,7 +2,8 @@
 Fortran Style Guide 
 ===================
 
-``CanESM`` largely adopts the Fortran style guidelines used for ``CLASSIC``
+``NEMO`` should be developed consistent with the NEMO contributors guide.
+``CanAM`` and ``CanCPL`` adopt the Fortran style guidelines used for ``CLASSIC``
 `model <https://cccma.gitlab.io/classic_pages/info/conventions/>`_,
 with the following exceptions:
 
