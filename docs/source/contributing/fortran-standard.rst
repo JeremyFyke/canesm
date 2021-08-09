@@ -111,7 +111,7 @@ pervasive style changes:
 
       * when *not used*, the compilers *generally* assume that the variables should be *treated* as ``intent(inout)`` - but it
         must be explicitly stated that they are **not exactly equivalent** (interested readers who wish to go down a 
-        technical rabbit hole can being 
+        technical rabbit hole can begin
         `here <https://stackoverflow.com/questions/2880537/fortran-intentinout-versus-omitting-intent>`_) .
 
 #. Array variables should be declared using the ``dimension`` attribute

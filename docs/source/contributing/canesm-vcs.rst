@@ -67,7 +67,7 @@ Code changes
 - Developers must follow the :ref:`Fortran Style Guide <Fortran Style Guide>` when implementing code changes.
 
 - Developers must also isolate any bit-pattern altering code changes using namelist switches and in-code branches. 
-  This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to `develop_canesm`. 
+  This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to ``develop_canesm``.
   That is, changes that alter the bit pattern of the model will generally not be accepted. Here, bit-identity means bit-identical 
   with the same simulation from the current official minor version of the model, under the production level compilation flags. 
   Changes that maintain the bit pattern using a lower (non-optimized) compilation, will be considered, but might experience
@@ -78,16 +78,16 @@ Merging back
 ^^^^^^^^^^^^
   
 - Feature branches should be merged back *early* and *often*, so that any emerging code conflicts can be resolved. Feature 
-  branches should not diverge from `develop_canesm` for long periods. At a maximum, `feature_branches` must be updated using the 
+  branches should not diverge from ``develop_canesm`` for long periods. At a maximum, `feature_branches` must be updated using the
   `tagged release` made at the end of each development cycle - as the starting point for the next cycle.
   
 - Note that there is no requirement whatsoever that a feature be finished or functional in order to be merged back. As long as the 
-  feature is appropriately isolated by a namelist switch, even a bare stub can be merged back to `develop_canesm`. In fact, frequent 
+  feature is appropriately isolated by a namelist switch, even a bare stub can be merged back to ``develop_canesm``. In fact, frequent
   small merges back are highly encouraged (as above). Any merge back must be tested to maintain the bit pattern of the current
   recent minor model version, with the switches for the new feature deactivated.
   
 - The readiness for feature branches to be merged back is indicated by making a Merge Request (MR) from the users fork and 
-  `feature branch`, to `develop_canesm` in the central repository.
+  `feature branch`, to ``develop_canesm`` in the central repository.
   
 - Before being merged back, feature branches will have their code reviewed, normally by experts from the relevant area. Developers 
   should expect feedback. MR's must pass Continuous Integration testing prior to being merged (must be functional and bit identical). 

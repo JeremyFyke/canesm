@@ -73,7 +73,7 @@ minor versions is as follows:
 
 - Features and infrastructure are developed as described below, at the leisure of developers, and merged 
   into ``develop_canesm`` as they become available, maintaining the bit-pattern of the model (i.e. any new physics 
-  has a switch which is deactivate).
+  has a switch which is deactivated).
 
 - At the beginning of a development cycle, the CanESM working group will mint a new release branch (e.g. ``v5.2_release``).
   The release branch is used to i) activate new physics (via switches) and ii) incorporate any unavoidable bit-altering changes.
@@ -107,16 +107,16 @@ Official branches in CanESM
        * ``canesm``: 
        
           this persistent branch is kept completely stable between tagged versions of the
-          model. Prior updating this branch with a new tag, it is confirmed that a
+          model. Prior to updating this branch with a new tag, it is confirmed that a
           comprehensive set of experiments/configurations are operational using the
           version in question.
     
        * ``develop_canesm``: 
        
-          this persitent branch is considered "bleeding-edge" and is version that the
+          this persistent branch is considered "bleeding-edge" and is the version that the
           majority of development is based on.  This branch is updated regularly
           with technical fixes/updates, along with deactivated physical changes.
-          Due to this continuous integration, this branch *may not always fully
+          Due to this continuous integration, this branch *may not always be fully
           functional* - while effort is made to keep it so, users are encouraged to
           use ``canesm`` or a tagged version of the model for their scientific
           applications.
@@ -126,7 +126,7 @@ Official branches in CanESM
           code changes. The release branch is created from the previous minor release,
           and kept up to date with `develop_canesm` during its life. After the official
           release tag is minted, the release branch is merged back to `canesm` and 
-          `develop_canesm`, and is then deleted.
+          ``develop_canesm``, and is then deleted.
     
 
 .. rubric:: Footnotes
