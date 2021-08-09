@@ -11,7 +11,7 @@ with the CanESM version control system, and applicable code standards.
    :maxdepth: 1
    :caption: Contents:
 
-   developing-canesm
+   canesm-vcs
    fortran-standard
    dev-cycle
 

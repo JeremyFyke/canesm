@@ -7,7 +7,9 @@ Creating Your Forks
 -------------------
 As part of a forking workflow, the first thing you need to do is create your forks! whether
 you intend to modify them or not, forks must be taken for each and every submodule.
-To do so, follow the steps below:
+To do so, follow the steps below. 
+
+.. note:: You only need to fork the repositories once! Thereafter you can interact with you forks as needed. 
 
 1. Navigate to the `CanESM Repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_ 
    and fork the repository into your namespace by clicking the "Fork" button on the project dashboard
@@ -293,7 +295,7 @@ and thats it! **Again, this need to be done for each repo.**
 
 (Internal Use Only) Launching runs from your fork
 """""""""""""""""""""""""""""""""""""""""""""""""
-As stated :ref:`here <Working with CanESM Forks>`, all production runs are still required
+As stated :ref:`here <CanESM development workflow>`, all production runs are still required
 to happen from the main repository, after user updates have been merged into ``develop_canesm``.
 However, during the development process, developers will want to test the changes on their forks. 
 

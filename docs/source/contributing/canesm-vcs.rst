@@ -1,5 +1,5 @@
-Developing CanESM
-=================
+CanESM version control
+======================
 
 The section :ref:`CanESM source code <CanESM source code>`, provides
 an overview of the source code repositories and structure.
@@ -24,58 +24,67 @@ following the CanESM development workflow. This section provides a broader conce
 picture of the workflow and further practical guidelines. For context on how changes
 are brought together to form a new model version, see :ref:`CanESM Development Cycle <CanESM Development Cycle>`.
 
-.. figure:: /images/workflow.jpg
+.. figure:: /images/workflow3.jpg
     :align: center
 
     The CanESM development workflow
 
+Forking
+^^^^^^^
 
-1. Users must (once off), fork the CanESM repositories on gitlab (:ref:`Using forks <Using forks>`).  
-    
-   - The main development integration branch is `develop_canesm`. The "official" version lives in the central 
-     repository on gitlab, and mirrors reside on users forks.
+The CanESM development uses a forking workflow model.  This means that
+individual developers create forks (copies) of the official repositories on 
+gitlab, rather than all sharing a single central repository. This approach 
+helps to prevent branch clutter in the central repository. 
+
+Detailed practical guidance is provided on :ref:`Forking CanESM <Forking CanESM>`.
+In working with forks in the ``CanESM`` context, there are a few things to note:
+
+1. User forks are to be used for development, however CCCma production runs MUST continue to occur 
+   from clones/setups off the central repo.
+2. Issues should continue to be posted on the central repository.
+
+Feature branches
+^^^^^^^^^^^^^^^^
+
+In CanESM development we also use feature branch development. What this means is that users create named
+branches for each discrete piece of development that they undertake. The resulting branches are pushed
+to the users forks, and merge requests are made back to the central repository. We encourage users to
+use new branches / MRs for each discrete piece of working, rather than bundling many changes together,
+since discrete blocks of work make merges and code reviews easier. An example branching diagram can be 
+seen in :ref:`CanESM release workflow <CanESM release workflow>`.
+
+Submodules
+^^^^^^^^^^
+
+The CanESM development workflow is complicated by the fact that the CanESM code base includes submodules.
+It is critical that the submodules and super repository are handled in a consistent manner, and this is 
+further detailed in the :ref:`following section <Interacting with the CanESM submodules>`. 
+
+Code changes
+^^^^^^^^^^^^
+
+- Developers must follow the :ref:`Fortran Style Guide <Fortran Style Guide>` when implementing code changes.
+
+- Developers must also isolate any bit-pattern altering code changes using namelist switches and in-code branches. 
+  This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to `develop_canesm`. 
+  That is, changes that alter the bit pattern of the model will generally not be accepted. Here, bit-identity means bit-identical 
+  with the same simulation from the current official minor version of the model, under the production level compilation flags. 
+  Changes that maintain the bit pattern using a lower (non-optimized) compilation, will be considered, but might experience
+  delays in their integration. Bit-altering changes at the debug-optimization level will require significantly more extensive 
+  vetting and justification before being accepted, and this will only occur in exceptional cases. 
+
+Merging back
+^^^^^^^^^^^^
   
-2.  Developers recursively clone CanESM from their fork to local disk. 
-
-3. All development is done on `feature branches`. Use `sbranch` from the :ref:`S-Scripts <The S-Scripts>` to create 
-   a new branch feature branch across all submodules. A different branch should be used for each discrete piece of 
-   development, rather than grouping large amounts of unrelated changes onto one branch.
-  
-4. Developers follows the :ref:`Fortran Style Guide <Fortran Style Guide>` when implementing code changes.
-   
-   - Developers must isolate any bit-pattern altering code changes using namelist switches and in-code branches. 
-     This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to `develop_canesm`. 
-     That is, changes that alter the bit pattern of the model will generally not be accepted. Here, bit-identity means bit-identical 
-     with the same simulation from the current official minor version of the model, under the production level compilation flags. 
-     Changes that maintain the bit pattern using a lower (non-optimized) compilation, will be considered, but might experience
-     delays in their integration. Bit-altering changes at the debug-optimization level will require significantly more extensive 
-     vetting and justification before being accepted, and this will only occur in exceptional cases. 
-
-5.  Use `sbranch` from the :ref:`S-Scripts <The S-Scripts>` to add changes across all submodules.
-6.  Use `scommit` from the :ref:`S-Scripts <The S-Scripts>` to commit changes across all submodules, leaving a 
-    `meaningful commit message <https://chris.beams.io/posts/git-commit/>`_.
-      
-7. The latest version of `develop_canesm` from the central repo must be merged into a feature branch *before* a merge request can 
-   be made back to `develop_canesm`, and the developer must resolve the conflicts in consultation with others if needed.
-  
-8. Use `spush` from the :ref:`S-Scripts <The S-Scripts>` to push changes back to your fork. 
-   
-9. Make a merge request from your feature branch on your fork back to ``develop_canesm`` in the central repo. Do this for the
-   super repo and ALSO for each submodule that you have modified. In the super-repo merge request, insert links to the merge
-   requests in each submodule that you have altered, to assist the merging process.
-
-
-Some general considerations:
-
-- See :ref:`CanESM release workflow <CanESM release workflow>` for diagram indicating the branching flow of the code.
-
 - Feature branches should be merged back *early* and *often*, so that any emerging code conflicts can be resolved. Feature 
   branches should not diverge from `develop_canesm` for long periods. At a maximum, `feature_branches` must be updated using the 
   `tagged release` made at the end of each development cycle - as the starting point for the next cycle.
   
 - Note that there is no requirement whatsoever that a feature be finished or functional in order to be merged back. As long as the 
   feature is appropriately isolated by a namelist switch, even a bare stub can be merged back to `develop_canesm`. In fact, frequent 
-  small merges back are highly encouraged (as above). 
+  small merges back are highly encouraged (as above). Any merge back must be tested to maintain the bit pattern of the current
+  recent minor model version, with the switches for the new feature deactivated.
   
 - The readiness for feature branches to be merged back is indicated by making a Merge Request (MR) from the users fork and 
   `feature branch`, to `develop_canesm` in the central repository.
@@ -84,24 +93,6 @@ Some general considerations:
   should expect feedback. MR's must pass Continuous Integration testing prior to being merged (must be functional and bit identical). 
   Ultimately, acceptance of a feature into the code base falls to the lead of the relevant model component working group.
      
-
-Using forks
------------
-
-``CanESM`` development is done using a forks. This means that
-individual developers create forks (copies) of the official repositories on 
-gitlab, rather than all sharing a single central repository. This approach 
-helps to prevent branch clutter in the central repository. 
-
-Detailed practical guidance is provided on :ref:`Forking CanESM <Forking CanESM>`.
-
-In working with forks in the ``CanESM`` context, there are a few things to note:
-
-1. User forks are to be used for development, however CCCma production runs MUST continue to occur 
-   from clones/setups off the central repo.
-2. Issues should continue to be posted on the central repository.
-
-
 Interacting with the CanESM submodules
 --------------------------------------
 
