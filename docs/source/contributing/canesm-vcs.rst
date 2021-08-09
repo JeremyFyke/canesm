@@ -113,7 +113,8 @@ When working with the ``CanESM`` source code, developers should be aware of the 
    each repository).
 
 The S-Scripts
-"""""""""""""
+-------------
+
 To aid in working across the various submodules, the technical development
 team has created a suite of ``git-s*`` scripts (or "*s-scripts*"), that are
 version controlled `here
