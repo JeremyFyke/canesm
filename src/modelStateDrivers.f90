@@ -2224,7 +2224,7 @@ contains
     metTa(validTimestep),metQa(validTimestep),metUv(validTimestep),metPres(validTimestep))
 
     ! Only allocate the metFsf if we actually have that as an input file.
-    if (trim(metFileFsf) /= 'NIL') allocate(metFsf(validTimestep))
+    if (trim(metFileFsf) /= 'NIL' .and. .not. allocated(metFsf)) allocate(metFsf(validTimestep))
 
     ! NOTE: Carefully check that your incoming inputs are in the expected units !
 

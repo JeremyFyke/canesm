@@ -344,7 +344,7 @@ contains
     open(10,file = jobfile,action = 'read',status = 'old')
 
     read(10,nml = joboptions)
-    print*,metFileFsf
+    
     close(10)
 
     !> Parse the 2nd argument to get the domain that the simulation should be run over
