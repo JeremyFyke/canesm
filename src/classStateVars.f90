@@ -8,9 +8,24 @@
 
 module classStateVars
 
+  ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
+  ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
+  !                        See Harvey & Verseghy (2016): https://doi.org/10.1007/s00382-015-2809-5
+  !                      - Subroutines must also have these variables declared internally as 64-bit reals 
+  !                        if they are passed in via the call.
+  !                      - The 64-bit precision is specified using the named constant "real64" from the 
+  !                        intrinsic module "iso_fortran_env", renamed to "r8".
+  !                      - FLAG: R. Harvey also implemented a method of maintaining 64-bit versions of these
+  !                              variables internal to CLASSIC, while being called from within a host model
+  !                              which uses only a 32-bit version of the soil temperature TBARROT.
+  !                              This has not been implemented since it is not needed when running off-line, 
+  !                              but needs to be addressed when running coupled to a host model.
+  !                              See Dawson et al. (2018): https://doi.org/10.1007/s00382-017-4034-x
   ! J. Melton Nov 2016
 
   use classicParams,       only : ican, icp1, NBS
+
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
 
   implicit none
 
@@ -172,7 +187,6 @@ module classStateVars
     real, allocatable, dimension(:) :: TROOGAT !< Temperature of overland flow from top of soil column [K]
     real, allocatable, dimension(:) :: TROSGAT !< Temperature of interflow from sides of soil column [K]
     real, allocatable, dimension(:) :: UEGAT   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    ! real, allocatable, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: WTRCGAT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRGGAT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRSGAT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
@@ -293,7 +307,9 @@ module classStateVars
 
     ! These will be allocated the dimension: 'ilg,ignd'
     integer, allocatable, dimension(:,:) :: ISNDGAT !< Integer identifier associated with sand content
-    real, allocatable, dimension(:,:) :: TBARGAT !< Temperature of soil layers [K]
+
+    real(r8), allocatable, dimension(:,:) :: TBARGAT !< Temperature of soil layers [K]
+
     real, allocatable, dimension(:,:) :: THICGAT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:) :: THLQGAT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:) :: BIGAT   !< Clapp and Hornberger empirical “b” parameter [ ]
@@ -314,10 +330,12 @@ module classStateVars
     real, allocatable, dimension(:,:) :: HMFGGAT !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: HTCGAT  !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: QFCGAT  !< Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:,:) :: TBARC  !<
-    real, allocatable, dimension(:,:) :: TBARG  !<
-    real, allocatable, dimension(:,:) :: TBARCS !<
-    real, allocatable, dimension(:,:) :: TBARGS !<
+
+    real(r8), allocatable, dimension(:,:) :: TBARC  !<
+    real(r8), allocatable, dimension(:,:) :: TBARG  !<
+    real(r8), allocatable, dimension(:,:) :: TBARCS !<
+    real(r8), allocatable, dimension(:,:) :: TBARGS !<
+
     real, allocatable, dimension(:,:) :: THLIQC !<
     real, allocatable, dimension(:,:) :: THLIQG !<
     real, allocatable, dimension(:,:) :: THICEC !<
@@ -380,7 +398,6 @@ module classStateVars
 
     ! These will be allocated the dimension: 'nlat'
 
-    real, allocatable, dimension(:) :: WTBLACC !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: CSZROW  !<
     real, allocatable, dimension(:) :: DLONROW !< Longitude of grid cell (east of Greenwich) [degrees]
     real, allocatable, dimension(:) :: DLATROW !< Latitude of grid cell [degrees]
@@ -488,14 +505,12 @@ module classStateVars
     real, allocatable, dimension(:) :: SFCVROW !<
     real, allocatable, dimension(:) :: TFXROW  !<
     real, allocatable, dimension(:) :: UEROW   !<
-    ! real, allocatable, dimension(:) :: WTABROW !<
     real, allocatable, dimension(:) :: WTRCROW !<
     real, allocatable, dimension(:) :: WTRGROW !<
     real, allocatable, dimension(:) :: WTRSROW !<
     real, allocatable, dimension(:) :: SFRHROW !<
     real, allocatable, dimension(:) :: SNOROW  !< Mass of snow pack \f$[kg m^{-2}]\f$
     real, allocatable, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: wtableROW !< Depth of water table in soil [m]
     integer, allocatable, dimension(:) :: altotcntr_d     !< Used to count the number of time steps with the sun above the horizon
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -600,7 +615,6 @@ module classStateVars
     real, allocatable, dimension(:,:) :: TROOROT !<
     real, allocatable, dimension(:,:) :: TROSROT !<
     real, allocatable, dimension(:,:) :: UEROT   !<
-    ! real, allocatable, dimension(:,:) :: WTABROT !<
     real, allocatable, dimension(:,:) :: WTRCROT !<
     real, allocatable, dimension(:,:) :: WTRGROT !<
     real, allocatable, dimension(:,:) :: WTRSROT !<
@@ -614,7 +628,9 @@ module classStateVars
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
     integer, allocatable, dimension(:,:,:) :: ISNDROT !< Sand content flag, used to delineate non-soils.
-    real, allocatable, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
+
+    real(r8), allocatable, dimension(:,:,:) :: TBARROT !< Temperature of soil layers [K]
+
     real, allocatable, dimension(:,:,:) :: THICROT !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:,:) :: THLQROT !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
     real, allocatable, dimension(:,:,:) :: BIROT   !<
@@ -707,7 +723,7 @@ module classStateVars
     real, allocatable, dimension(:,:) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: ROFCACC_M              !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: ROFNACC_M              !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
-    real, allocatable, dimension(:,:) :: WTBLACC_M             !< Depth of water table in soil [m]
+    real, allocatable, dimension(:,:) :: wtableACC_M             !< Depth of water table in soil [m]
     real, allocatable, dimension(:,:) :: ALVSACC_M             !< Diagnosed total visible albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: ALIRACC_M             !< Diagnosed total near-infrared albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: RHOSACC_M             !< Density of snow \f$[kg m^{-3} ]\f$
@@ -969,7 +985,6 @@ contains
              class_gat% TROOGAT (ilg), &
              class_gat% TROSGAT (ilg), &
              class_gat% UEGAT   (ilg), &
-             ! class_gat% WTABGAT (ilg), &
              class_gat% WTRCGAT (ilg), &
              class_gat% WTRGGAT (ilg), &
              class_gat% WTRSGAT (ilg), &
@@ -1276,13 +1291,11 @@ contains
              class_rot% SFCVROW (nlat), &
              class_rot% TFXROW  (nlat), &
              class_rot% UEROW   (nlat), &
-             ! class_rot% WTABROW (nlat), &
              class_rot% WTRCROW (nlat), &
              class_rot% WTRGROW (nlat), &
              class_rot% WTRSROW (nlat), &
              class_rot% SFRHROW (nlat), &
              class_rot% SNOROW (nlat), &
-             class_rot% wtableROW (nlat), &
              class_rot%altotcntr_d(nlat), &
 
     ! allocated with nlat:
@@ -1449,7 +1462,6 @@ contains
              class_rot% TROOROT (nlat,nmos), &
              class_rot% TROSROT (nlat,nmos), &
              class_rot% UEROT   (nlat,nmos), &
-             ! class_rot% WTABROT (nlat,nmos), &
              class_rot% WTRCROT (nlat,nmos), &
              class_rot% WTRGROT (nlat,nmos), &
              class_rot% WTRSROT (nlat,nmos), &
@@ -1472,7 +1484,7 @@ contains
              class_rot%ROFBACC_M(nlat,nmos),&
              class_rot%ROFCACC_M(nlat,nmos),&
              class_rot%ROFNACC_M(nlat,nmos),&
-             class_rot%WTBLACC_M(nlat,nmos), &
+             class_rot%wtableACC_M(nlat,nmos), &
              class_rot%ALVSACC_M(nlat,nmos), &
              class_rot%ALIRACC_M(nlat,nmos), &
              class_rot%RHOSACC_M(nlat,nmos), &
@@ -1712,7 +1724,7 @@ contains
         class_rot%ROFBACC_M(i,m) = 0.
         class_rot%ROFCACC_M(i,m) = 0.
         class_rot%ROFNACC_M(i,m) = 0.
-        class_rot%WTBLACC_M(i,m) = 0.
+        class_rot%wtableACC_M(i,m) = 0.
         class_rot%ALVSACC_M(i,m) = 0.
         class_rot%ALIRACC_M(i,m) = 0.
         class_rot%RHOSACC_M(i,m) = 0.
@@ -1785,6 +1797,7 @@ contains
       class_gat%SFCUGAT(K) = 0.0
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
+      class_gat%SFRHGAT(K) = 0.0
       class_gat%FSNOGAT(K) = 0.0
       class_gat%FSGVGAT(K) = 0.0
       class_gat%FSGSGAT(K) = 0.0
@@ -1919,8 +1932,6 @@ contains
     class_rot%WSNOROW = 0.
     class_rot%TPNDROW = 0.
     class_rot%ZPNDROW = 0.
-
-    class_rot%wtableROW = 9999. ! FLAG
 
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.

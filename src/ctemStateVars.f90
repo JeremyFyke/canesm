@@ -19,7 +19,7 @@ module ctemStateVars
   ! J. Melton Apr 2015
 
   use classicParams,  only : nlat, nmos, ilg, ican, ignd, icp1, icc, iccp2, iccp1, monthend, &
-                             mmday, modelpft, l2max, deltat, abszero, monthdays, seed, crop, NBS
+                             mmday, modelpft, l2max, deltat, monthdays, seed, crop, NBS
 
   implicit none
 
@@ -325,7 +325,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: rmsveg       !< stem maintenance resp. rate for each pft
     real, allocatable, dimension(:,:,:) :: rmrveg       !< root maintenance resp. rate for each pft
     real, allocatable, dimension(:,:,:) :: rgveg        !< growth resp. rate for each pft
-    real, allocatable, dimension(:,:,:) :: litrfallveg  !< litter fall in \f$kg c/m^2\f$ for each pft
+    real, allocatable, dimension(:,:,:) :: litrfallveg  !< litter fall in for each pft (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:,:) :: rothrlos     !< root death as crops are harvested, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:,:) :: pfcancmx     !< previous year's fractional coverages of pfts
     real, allocatable, dimension(:,:,:) :: nfcancmx     !< next year's fractional coverages of pfts
@@ -423,17 +423,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: socres                !< soil carbon respiration
     real, allocatable, dimension(:,:) :: dstcemls              !< carbon emission losses due to disturbance, mainly fire
     real, allocatable, dimension(:,:) :: litrfall              !< total litter fall (from leaves, stem, and root) due to
-    !< all causes (mortality,turnover,and disturbance)
+    !< all causes (mortality,turnover,and disturbance)(\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: humiftrs              !< transfer of humidified litter from litter to soil c pool
     real, allocatable, dimension(:,:) :: cfluxcg               !<
     real, allocatable, dimension(:,:) :: cfluxcs               !<
-    real, allocatable, dimension(:,:) :: CFLUX_GA              !< boundary layer aerodynamic conductance (\f$[m s^{-1} ]\f$)
     real, allocatable, dimension(:,:) :: ROFB                  !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, allocatable, dimension(:,:,:) :: QFC                 !< Water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:,:) :: dstcemls3             !< carbon emission losses due to disturbance (fire at present) from litter pool
-    real, allocatable, dimension(:,:) :: tcanrs                !<
-    real, allocatable, dimension(:,:) :: tsnors                !<
-    real, allocatable, dimension(:,:) :: tpndrs                !<
     real, allocatable, dimension(:,:) :: uvaccrow_m            !<
     real, allocatable, dimension(:,:) :: vvaccrow_m            !<
     real, allocatable, dimension(:,:) :: qevpacc_m_save        !<
@@ -519,7 +514,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: slaic            !< storage lai. this will be used as min. lai that class sees
     !< so that it doesn't blow up in its stomatal conductance calculations.
     real, allocatable, dimension(:,:,:) :: alirctm          !<
-    real, allocatable, dimension(:,:,:) :: csum             !<
 
     ! allocated with nlat,nmos,ican,ignd:
     real, allocatable, dimension(:,:,:,:) :: rmatc       !< fraction of roots for each of class' 4 pfts in each soil layer
@@ -742,7 +736,7 @@ module ctemStateVars
     real, allocatable, dimension(:)   :: socres     !< soil carbon respiration
     real, allocatable, dimension(:)   :: dstcemls   !< carbon emission losses due to disturbance, mainly fire
     real, allocatable, dimension(:)   :: litrfall   !< total litter fall (from leaves, stem, and root) due to
-    !< all causes (mortality,turnover,and disturbance)
+    !< all causes (mortality,turnover,and disturbance)(\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:)   :: humiftrs   !< transfer of humidified litter from litter to soil c pool
 
     real, allocatable, dimension(:) :: bnf_anthrop  !< anthropogenic bnf (\f$g N/m^2day\f$)
@@ -876,7 +870,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: rmsveg     !< stem maintenance resp. rate for each pft
     real, allocatable, dimension(:,:) :: rmrveg     !< root maintenance resp. rate for each pft
     real, allocatable, dimension(:,:) :: rgveg      !< growth resp. rate for each pft
-    real, allocatable, dimension(:,:) :: litrfallveg !< litter fall in \f$kg c/m^2\f$ for each pft
+    real, allocatable, dimension(:,:) :: litrfallveg !< litter fall for each pft (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: reprocost   !< Cost of making reproductive tissues, only non-zero when NPP is positive (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
 
     real, allocatable, dimension(:,:) :: rothrlos !< root death as crops are harvested, \f$kg c/m^2\f$
@@ -893,7 +887,6 @@ module ctemStateVars
     real, allocatable, dimension(:)   :: CFLUX_GA !< Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:)   :: USTARBS_GA !< Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:)   :: ROFB     !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, allocatable, dimension(:,:) :: QFC      !< Water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:)   :: dstcemls3 !< carbon emission losses due to disturbance (fire at present) from litter pool
     real, allocatable, dimension(:,:) :: anveg    !< net photosynthesis rate for each pft
     real, allocatable, dimension(:,:) :: rmlveg   !< leaf maintenance resp. rate for each pft
@@ -2101,12 +2094,8 @@ contains
              vrot%humiftrs(nlat,nmos), &
              vrot%cfluxcg (nlat,nmos), &
              vrot%cfluxcs (nlat,nmos), &
-             vrot%CFLUX_GA (nlat,nmos), &
              vrot%ROFB (nlat,nmos), &
              vrot%dstcemls3 (nlat,nmos), &
-             vrot%tcanrs  (nlat,nmos), &
-             vrot%tsnors  (nlat,nmos), &
-             vrot%tpndrs  (nlat,nmos), &
              vrot%uvaccrow_m(nlat,nmos), &
              vrot%vvaccrow_m (nlat,nmos), &
              vrot%qevpacc_m_save(nlat,nmos), &
@@ -2192,8 +2181,6 @@ contains
              vrot%paic(nlat,nmos,ican), &
              vrot%slaic(nlat,nmos,ican), &
              vrot%alirctm(nlat,nmos,ican), &
-             vrot%csum(nlat,nmos,ican), &
-
     ! allocated with nlat, nmos, ican, ignd:
              vrot%rmatc(nlat,nmos,ican,ignd), &
 
@@ -3418,7 +3405,6 @@ contains
     vrot%lterm      = 0.0
     vrot%cfluxcg    = 0.0
     vrot%cfluxcs    = 0.0
-    vrot%CFLUX_GA   = 0.0
     vrot%ROFB       = 0.0
     vrot%ch4WetSpec = 0.0
     vrot%wetfdyn    = 0.0
@@ -3480,7 +3466,6 @@ contains
     vrot%CMASVEGC   = 0.0
     vrot%ALVSCTM    = 0.0
     vrot%ALIRCTM    = 0.0
-    vrot%CSUM       = 0.0
     vrot%PAIC       = 0.0
     vrot%SLAIC      = 0.0
     vrot%RMATC      = 0.0

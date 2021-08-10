@@ -7,6 +7,8 @@ module outputManager
 
   use ctemStateVars, only : c_switch
 
+  use, intrinsic :: iso_fortran_env, only: r8=>real64
+
   implicit none
 
   public :: generateOutputFiles
@@ -366,7 +368,7 @@ contains
     character(8)  :: today
     character(10) :: now
     character(80) :: format_string
-    integer                     :: ncid, varid, suffix,i,timeLength
+    integer                     :: ncid, varid, suffix,i,timeLength, nc_type
     integer                     :: DimId,lonDimId,latDimId,tileDimId,pftDimId,layerDimId,timeDimId
     real, dimension(2)          :: xrange, yrange
     integer, dimension(:), allocatable :: intArray
@@ -508,13 +510,20 @@ contains
       call ncPutVar(ncid, 'lat', realValues = myDomain%latUnique,start = [1,1], count = [myDomain%cntx,myDomain%cnty])
     end if
 
+    ! Set precision of output.
+    if (kind(1.0) == r8) then
+      nc_type=nf90_double
+    else
+      nc_type=nf90_float
+    endif
+
     select case (trim(outputForm))
     case ("tile")       ! Per tile outputs
       allocate(intArray(nmos))
       intArray = identityVector(nmos)
       call ncPutDimValues(ncid, 'tile', intValues = intArray, count = (/nmos/))
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,tileDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,tileDimId,timeDimId])
 
     case ("pft")         ! Per PFT outputs
 
@@ -538,7 +547,7 @@ contains
         ! do something for cells that don't have bare ground
         suffix = suffix
       end if
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,pftDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,pftDimId,timeDimId])
 
     case ("layer")      ! Per layer outputs
 
@@ -546,12 +555,12 @@ contains
       intArray = identityVector(ignd)
       call ncPutDimValues(ncid, 'layer',intValues = intArray, count = (/ignd/))
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,layerDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,layerDimId,timeDimId])
 
     case default        ! Grid average outputs
 
       call ncReDef(ncid)
-      varid = ncDefVar(ncid, trim(descriptor%shortName), nf90_double, [lonDimId,latDimId,timeDimId])
+      varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,timeDimId])
 
     end select
 
@@ -817,7 +826,7 @@ contains
       ! Find the number of running days since the run start but prior to outputting 
       ! the model results.
       if (jhhsty > readMetStartYear) then 
-        do i = readMetStartYear, jdsty - 1
+        do i = readMetStartYear, jhhsty - 1
           if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
@@ -932,7 +941,7 @@ contains
   !> \ingroup outputmanager_checkForTime
   !> @{
   !> Find if a time period is already in the timeIndex of the file
-  integer function checkForTime (timeIndex,timeWritten,timeStamp)
+    integer function checkForTime (timeIndex,timeWritten,timeStamp)
 
     implicit none
 

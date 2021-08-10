@@ -56,106 +56,106 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
-    ctem_on           => c_switch%ctem_on,              & !< logical: True if this run includes the biogeochemistry parameterizations (CTEM)
-    Ncycle_on         => c_switch%Ncycle_on,            & !< logical: True if this run includes Nitrogen Cycle processes
-    dopertileoutput   => c_switch%dopertileoutput,      & !< logical: Switch for making extra output files that are at the per tile level
-    doperpftoutput    => c_switch%doperpftoutput,       & !< logical: Switch for making extra output files that are at the per pft level
-    TSFSGAT => class_gat%TSFSGAT,                       & !< real, dimension(:,:) : Ground surface temperature over subarea [K]
-    FG => class_gat%FG,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - bare ground [ ]
-    FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ]
-    FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
-    FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
+    ctem_on           => c_switch%ctem_on,              & !< logical: True if this run includes the biogeochemistry parameterizations (CTEM) 
+    Ncycle_on         => c_switch%Ncycle_on,            & !< logical: True if this run includes Nitrogen Cycle processes 
+    dopertileoutput   => c_switch%dopertileoutput,      & !< logical: Switch for making extra output files that are at the per tile level 
+    doperpftoutput    => c_switch%doperpftoutput,       & !< logical: Switch for making extra output files that are at the per pft level 
+    TSFSGAT => class_gat%TSFSGAT,                       & !< real, dimension(:,:) : Ground surface temperature over subarea [K] 
+    FG => class_gat%FG,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - bare ground [ ] 
+    FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ] 
+    FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ] 
+    FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ] 
 
-    ailcgrow => vrot%ailcg,                             & !< real, dimension(:,:,:) : Green LAI for CTEM's pfts
-    anvegrow => vrot%anveg,                             & !< real, dimension(:,:,:) : Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
-    rmlvegrow=> vrot%rmlveg,                            & !< real, dimension(:,:,:) : Leaf maintenance respiration rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$
-    ancsvegrow  => vrot%ancsveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    ancgvegrow  => vrot%ancgveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    rmlcsvegrow => vrot%rmlcsveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
-    rmlcgvegrow => vrot%rmlcgveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$
+    ailcgrow => vrot%ailcg,                             & !< real, dimension(:,:,:) : Green LAI for CTEM's pfts 
+    anvegrow => vrot%anveg,                             & !< real, dimension(:,:,:) : Net photosynthesis rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$ 
+    rmlvegrow=> vrot%rmlveg,                            & !< real, dimension(:,:,:) : Leaf maintenance respiration rate for each pft \f$[kg C m^{-2} s^{-1} ]\f$ 
+    ancsvegrow  => vrot%ancsveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    ancgvegrow  => vrot%ancgveg,                        & !< real, dimension(:,:,:) : Net photosynthetic rate for CTEM's pfts for canopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    rmlcsvegrow => vrot%rmlcsveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over snow subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
+    rmlcgvegrow => vrot%rmlcgveg,                       & !< real, dimension(:,:,:) : Leaf respiration rate for CTEM' pfts forcanopy over ground subarea \f$[\mu mol CO_2 m^{-2} s^{-1} ]\f$ 
 
-    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area
-    CDHROT => class_rot%CDHROT,                         & !< real, dimension(:,:) : Surface drag coefficient for heat [ ]
-    CDMROT => class_rot%CDMROT,                         & !< real, dimension(:,:) : Surface drag coefficient for momentum [ ]
-    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    TFXROT => class_rot%TFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
-    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    QFXROT => class_rot%QFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$
-    PETROT => class_rot%PETROT,                         & !< real, dimension(:,:) : Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$
-    GAROT => class_rot%GAROT,                           & !< real, dimension(:,:) : Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
-    EFROT => class_rot%EFROT,                           & !< real, dimension(:,:) : Evaporation efficiency at ground surface [ ]
-    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K]
-    QGROT => class_rot%QGROT,                           & !< real, dimension(:,:) : Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$
-    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ]
-    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ]
-    SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
-    SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : Diagnosed screen-level air temperature [K]
-    SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
-    SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
-    SFRHROT => class_rot%SFRHROT,                       & !< real, dimension(:,:) :
-    FSNOROT => class_rot%FSNOROT,                       & !< real, dimension(:,:) : Diagnosed fractional snow coverage [ ]
-    FLGGROT => class_rot%FLGGROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
-    FLGSROT => class_rot%FLGSROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$
-    FLGVROT => class_rot%FLGVROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
-    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    HEVCROT => class_rot%HEVCROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    HEVGROT => class_rot%HEVGROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$
-    HEVSROT => class_rot%HEVSROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$
-    HFSCROT => class_rot%HFSCROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$
-    HFSGROT => class_rot%HFSGROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$
-    HFSSROT => class_rot%HFSSROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$
-    HMFCROT => class_rot%HMFCROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$
-    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    HTCCROT => class_rot%HTCCROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    HTCSROT => class_rot%HTCSROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    PCFCROT => class_rot%PCFCROT,                       & !< real, dimension(:,:) : Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    PCLCROT => class_rot%PCLCROT,                       & !< real, dimension(:,:) : Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    PCPGROT => class_rot%PCPGROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$
-    PCPNROT => class_rot%PCPNROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
-    QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    ROFCROT => class_rot%ROFCROT,                       & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    ROFNROT => class_rot%ROFNROT,                       & !< real, dimension(:,:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    ROFSROT => class_rot%ROFSROT,                       & !< real, dimension(:,:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    ROVGROT => class_rot%ROVGROT,                       & !< real, dimension(:,:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
-    WTRCROT => class_rot%WTRCROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
-    WTRGROT => class_rot%WTRGROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
-    WTRSROT => class_rot%WTRSROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
-    DRROT => class_rot%DRROT,                           & !< real, dimension(:,:) : Surface drag coefficient under neutral stability [ ]
-    ILMOROT => class_rot%ILMOROT,                       & !< real, dimension(:,:) : Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
-    UEROT => class_rot%UEROT,                           & !< real, dimension(:,:) : Friction velocity of air \f$[m s^{-1} ]\f$
-    HBLROT => class_rot%HBLROT,                         & !< real, dimension(:,:) : Height of the atmospheric boundary layer [m]
-    HMFGROT => class_rot%HMFGROT,                       & !< real, dimension(:,:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$
-    GFLXROT => class_rot%GFLXROT,                       & !< real, dimension(:,:,:) : Heat conduction between soil layers \f$[W m^{-2} ]\f$
-    HTCROT => class_rot%HTCROT,                         & !< real, dimension(:,:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$
-    QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
-    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K]
-    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$
-    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$
-    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K]
-    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K]
-    TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K]
-    ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m]
-    dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m]
+    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
+    CDHROT => class_rot%CDHROT,                         & !< real, dimension(:,:) : Surface drag coefficient for heat [ ] 
+    CDMROT => class_rot%CDMROT,                         & !< real, dimension(:,:) : Surface drag coefficient for momentum [ ] 
+    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    TFXROT => class_rot%TFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$ 
+    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFXROT => class_rot%QFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1} ]\f$ 
+    PETROT => class_rot%PETROT,                         & !< real, dimension(:,:) : Diagnosed potential evapotranspiration \f$[kg m^{-2} s^{-1} ]\f$ 
+    GAROT => class_rot%GAROT,                           & !< real, dimension(:,:) : Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$ 
+    EFROT => class_rot%EFROT,                           & !< real, dimension(:,:) : Evaporation efficiency at ground surface [ ] 
+    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] 
+    QGROT => class_rot%QGROT,                           & !< real, dimension(:,:) : Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$ 
+    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] 
+    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
+    SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
+    SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : Diagnosed screen-level air temperature [K] 
+    SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
+    SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
+    SFRHROT => class_rot%SFRHROT,                       & !< real, dimension(:,:) : 
+    FSNOROT => class_rot%FSNOROT,                       & !< real, dimension(:,:) : Diagnosed fractional snow coverage [ ] 
+    FLGGROT => class_rot%FLGGROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FLGSROT => class_rot%FLGSROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FLGVROT => class_rot%FLGVROT,                       & !< real, dimension(:,:) : Diagnosed net longwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVCROT => class_rot%HEVCROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HEVGROT => class_rot%HEVGROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HEVSROT => class_rot%HEVSROT,                       & !< real, dimension(:,:) : Diagnosed latent heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HFSCROT => class_rot%HFSCROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HFSGROT => class_rot%HFSGROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    HFSSROT => class_rot%HFSSROT,                       & !< real, dimension(:,:) : Diagnosed sensible heat flux at snow surface \f$[W m^{-2} ]\f$ 
+    HMFCROT => class_rot%HMFCROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water on vegetation \f$[W m^{-2} ]\f$ 
+    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ 
+    HTCCROT => class_rot%HTCCROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of vegetation canopy due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    HTCSROT => class_rot%HTCSROT,                       & !< real, dimension(:,:) : Diagnosed internal energy change of snow pack due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    PCFCROT => class_rot%PCFCROT,                       & !< real, dimension(:,:) : Diagnosed frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCLCROT => class_rot%PCLCROT,                       & !< real, dimension(:,:) : Diagnosed liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPGROT => class_rot%PCPGROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    PCPNROT => class_rot%PCPNROT,                       & !< real, dimension(:,:) : Diagnosed precipitation incident on snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$ 
+    QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFCROT => class_rot%ROFCROT,                       & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFNROT => class_rot%ROFNROT,                       & !< real, dimension(:,:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFSROT => class_rot%ROFSROT,                       & !< real, dimension(:,:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROVGROT => class_rot%ROVGROT,                       & !< real, dimension(:,:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRCROT => class_rot%WTRCROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRGROT => class_rot%WTRGROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    WTRSROT => class_rot%WTRSROT,                       & !< real, dimension(:,:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
+    DRROT => class_rot%DRROT,                           & !< real, dimension(:,:) : Surface drag coefficient under neutral stability [ ] 
+    ILMOROT => class_rot%ILMOROT,                       & !< real, dimension(:,:) : Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$ 
+    UEROT => class_rot%UEROT,                           & !< real, dimension(:,:) : Friction velocity of air \f$[m s^{-1} ]\f$ 
+    HBLROT => class_rot%HBLROT,                         & !< real, dimension(:,:) : Height of the atmospheric boundary layer [m] 
+    HMFGROT => class_rot%HMFGROT,                       & !< real, dimension(:,:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$ 
+    GFLXROT => class_rot%GFLXROT,                       & !< real, dimension(:,:,:) : Heat conduction between soil layers \f$[W m^{-2} ]\f$ 
+    HTCROT => class_rot%HTCROT,                         & !< real, dimension(:,:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
+    QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
+    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ 
+    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
+    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
+    TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K] 
+    ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m] 
+    dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
 
-    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
-    UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$
-    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K]
-    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$
-    PRESROW => class_rot%PRESROW,                       & !< real, dimension(:) : Surface air pressure [Pa]
+    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$ 
+    UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$ 
+    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
+    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
+    PRESROW => class_rot%PRESROW,                       & !< real, dimension(:) : Surface air pressure [Pa] 
 
     ! FLAG some of the row variables here can probably be moved to local vars. JM Nov 2017.
     FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$
@@ -301,7 +301,6 @@ contains
         WTRSROW(I) = WTRSROW(I) + WTRSROT(I,M) * FAREROT(I,M)
         WTRGROW(I) = WTRGROW(I) + WTRGROT(I,M) * FAREROT(I,M)
         DRROW(I) = DRROW(I) + DRROT(I,M) * FAREROT(I,M)
-        ! wtableROW(I)=wtableROW(I)+wtableROT(I,M)*FAREROT(I,M)  ! FLAG
         ILMOROW(I) = ILMOROW(I) + ILMOROT(I,M) * FAREROT(I,M)
         UEROW(I) = UEROW(I) + UEROT(I,M) * FAREROT(I,M)
         HBLROW(I) = HBLROW(I) + HBLROT(I,M) * FAREROT(I,M)
@@ -448,7 +447,13 @@ contains
                     + QFGROT(I,M) + QFCROT(I,M,1) + QFCROT(I,M,2) + QFCROT(I,M,3) ! FLAG this only considers the top 3 layers !!
           call writeOutput1D(lonLocalIndex,latLocalIndex,'evspsbl_hh_t'   ,timeStamp,'evspsbl', [EVAPSUM])
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [TBARROT(I,M,:)])
+          !call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [TBARROT(I,M,:)])
+          ! Convert 64-bit precision TBARROT to default real type in writeOutput1D.
+          ! FLAG, EC: This means TBARROT will be output as 32-bit reals if compiled in 32-bit mode. 
+          !           Need to change if want to always output 64-bit reals instead.
+          !call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', [real(TBARROT(I,M,:))])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh_t',timeStamp,'tsl', real(TBARROT(I,M,:)))
+
           ! For mrsll and mrsfl, add in conversion from m3/m3 to kg/m2
           call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh_t',timeStamp,'mrsll', [THLQROT(I,M,:) * 1000. * DLZWROT(I,M,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh_t',timeStamp,'mrsfl', [THICROT(I,M,:) * 1000. * DLZWROT(I,M,:)])
@@ -604,7 +609,7 @@ contains
     real, allocatable, dimension(:) :: TSNOACC !< Snowpack temperature [K]
     real, allocatable, dimension(:) :: UVACC   !< Wind speed \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:) :: WSNOACC !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: WTBLACC !< Depth of water table in soil [m]
+    real, allocatable, dimension(:) :: wtableACC !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: ALTOTACC !< Broadband albedo [-]
     real, allocatable, dimension(:) :: ALSNOACC !< Snow albedo [-]
     real, allocatable, dimension(:,:) :: TBARACC  !< Temperature of soil layers [K] (accumulated)
@@ -618,48 +623,49 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
-    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$
-    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
-    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:): Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
-    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:): Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
-    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K]
-    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K]
-    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$
-    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$
-    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$
-    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
+    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$ 
+    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:): Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$ 
+    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:): Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$ 
+    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
+    TBARROT=> class_rot%TBARROT,                        & !< real, dimension(:,:,:) : Temperature of soil layers [K] 
+    THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
+    SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
+    QFSROT => class_rot%QFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
     QFCROT => class_rot%QFCROT,                         & !< real, dimension(:,:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$
     QFCFROT => class_rot%QFCFROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFNROT => class_rot%QFNROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from snow pack \f$[kg m^{-2} s^{-1} ]\f$
     QFCLROT => class_rot%QFCLROT,                       & !< real, dimension(:,:) : Diagnosed vapour flux from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
     QFGROT => class_rot%QFGROT,                         & !< real, dimension(:,:) : Diagnosed water vapour flux from ground \f$[kg m^{-2} s^{-1} ]\f$
-    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K]
-    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ]
-    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ]
-    ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : Snow albedo [ ]
-    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$
-    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
-    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
-    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : Vegetation growth index [ ]
-    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    GTROT => class_rot%GTROT,                           & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] 
+    ALIRROT => class_rot%ALIRROT,                       & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] 
+    ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
+    ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : Snow albedo [ ] 
+    FSGGROT => class_rot%FSGGROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
+    FSGSROT => class_rot%FSGSROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
+    FSGVROT => class_rot%FSGVROT,                       & !< real, dimension(:,:) : Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
+    HMFNROT => class_rot%HMFNROT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ 
+    ROFROT => class_rot%ROFROT,                         & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : Vegetation growth index [ ] 
+    ROFOROT => class_rot%ROFOROT,                       & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
     ROFBROT => class_rot%ROFBROT,                       & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     ROFCROT => class_rot%ROFCROT,                       & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
     ROFNROT => class_rot%ROFNROT,                       & !< real, dimension(:,:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
     ROFSROT => class_rot%ROFSROT,                       & !< real, dimension(:,:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$
-    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K]
-    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K]
-    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area
-    dlzwrot   => class_rot%dlzwrot,                     & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m]
+    RHOSROT => class_rot%RHOSROT,                       & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ 
+    TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
+    WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
+    RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
+    dlzwrot   => class_rot%dlzwrot,                     & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
     ZPNDROT   => class_rot%ZPNDROT,                     & !< real, dimension(:,:) : Depth of ponded water [m]
+    wtableROT => class_rot%wtableROT,                   & !< real, dimension(:,:) : Depth to water table [m]
     PREACC_M  => class_rot%PREACC_M,                    & !< real, dimension(:,:) : Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated)
     GTACC_M   => class_rot%GTACC_M,                     & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] (accumulated)
     QEVPACC_M => class_rot%QEVPACC_M,                   & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
@@ -672,7 +678,7 @@ contains
     ROFNACC_M => class_rot%ROFNACC_M,                   & !< real, dimension(:,:) : Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
     OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    WTBLACC_M => class_rot%WTBLACC_M,                   & !< real, dimension(:,:) :
+    wtableACC_M => class_rot%wtableACC_M,                   & !< real, dimension(:,:) : Depth of water table in soil [m]
     TBARACC_M => class_rot%TBARACC_M,                   & !< real, dimension(:,:,:) : Temperature of soil layers [K] (accumulated)
     THLQACC_M => class_rot%THLQACC_M,                   & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
     THICACC_M => class_rot%THICACC_M,                   & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
@@ -689,17 +695,17 @@ contains
     FLINACC_M => class_rot%FLINACC_M,                   & !< real, dimension(:,:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated)
     TAACC_M   => class_rot%TAACC_M,                     & !< real, dimension(:,:) : Air temperature at reference height [K] (accumulated)
     ZPNDACC_M => class_rot%ZPNDACC_M,                   & !< real, dimension(:,:) : Depth of ponded water [m] (accumulated)
-    !         UVACC_M  => class_rot%UVACC_M,            & !< real, dimension(:,:) :
-    !         PRESACC_M => class_rot%PRESACC_M,         & !< real, dimension(:,:) :
-    !         QAACC_M  => class_rot%QAACC_M,            & !< real, dimension(:,:) :
-    ALTOTACC_M => class_rot%ALTOTACC_M,                 & !< real, dimension(:,:) : Broadband albedo [-] (accumulated)
-    ALSNOACC_M => class_rot%ALSNOACC_M,                 & !< real, dimension(:,:) : Snow albedo [-] (accumulated)
-    EVAPACC_M   => class_rot%EVAPACC_M,                 & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    !         UVACC_M  => class_rot%UVACC_M,            & !< real, dimension(:,:) : 
+    !         PRESACC_M => class_rot%PRESACC_M,         & !< real, dimension(:,:) : 
+    !         QAACC_M  => class_rot%QAACC_M,            & !< real, dimension(:,:) : 
+    ALTOTACC_M => class_rot%ALTOTACC_M,                 & !< real, dimension(:,:) : Broadband albedo [-] (accumulated) 
+    ALSNOACC_M => class_rot%ALSNOACC_M,                 & !< real, dimension(:,:) : Snow albedo [-] (accumulated) 
+    EVAPACC_M   => class_rot%EVAPACC_M,                 & !< real, dimension(:,:) : Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
     TRANSPACC_M => class_rot%TRANSPACC_M,               & !< real, dimension(:,:) : Transpiration over modelled area \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    FLUTACC_M   => class_rot%FLUTACC_M,                 & !< real, dimension(:,:) : Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated)
+    FLUTACC_M   => class_rot%FLUTACC_M,                 & !< real, dimension(:,:) : Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$ (accumulated) 
     GROUNDEVAP_M => class_rot%GROUNDEVAP_M,             & !< real, dimension(:,:) : Surface water vapour flux over ground area \f$[kg m^{-2} ]\f$ (accumulated)
     CANOPYEVAP_M => class_rot%CANOPYEVAP_M,             & !< real, dimension(:,:) : Water vapour flux from the canopy \f$[kg m^{-2} ]\f$ (accumulated)
-    altotcntr_d => class_rot%altotcntr_d                & !< integer, dimension(:) : Used to count the number of time steps with the sun above the horizon
+    altotcntr_d => class_rot%altotcntr_d                & !< integer, dimension(:) : Used to count the number of time steps with the sun above the horizon 
     )
 
     ! Accumulate output data for diurnally averaged fields. Both grid mean and mosaic mean
@@ -726,7 +732,7 @@ contains
         ROFCACC_M(I,M) = ROFCACC_M(I,M) + ROFCROT(I,M)
         ROFNACC_M(I,M) = ROFNACC_M(I,M) + ROFNROT(I,M)
         OVRACC_M(I,M) = OVRACC_M(I,M) + ROFOROT(I,M)
-        ! WTBLACC_M(I,M)=WTBLACC_M(I,M)+wtableROT(I,M)  ! FLAG fix !
+        wtableACC_M(I,M)=wtableACC_M(I,M)+wtableROT(I,M)  
         do J = 1,IGND
           TRANSPACC_M(I,M) = TRANSPACC_M(I,M) + QFCROT(I,M,J)
           TBARACC_M(I,M,J) = TBARACC_M(I,M,J) + TBARROT(I,M,J)
@@ -770,7 +776,7 @@ contains
         RHOSACC(nltest),ROFACC(nltest),ROFBACC(nltest),ROFCACC(nltest), &
         ROFNACC(nltest),ROFSACC(nltest),SCANACC(nltest),SNOACC(nltest), &
         TAACC(nltest),TCANACC(nltest),TRANSPACC(nltest),TSNOACC(nltest), &
-        UVACC(nltest),WSNOACC(nltest),WTBLACC(nltest),ALTOTACC(nltest), &
+        UVACC(nltest),WSNOACC(nltest),wtableACC(nltest),ALTOTACC(nltest), &
         ZPNDACC(nltest),TBARACC(nltest,ignd),THLQACC(nltest,ignd), &
         THICACC(nltest,ignd),ALSNOACC(nltest))
       ! UVACC_M,PRESACC_M,QAACC_M
@@ -783,7 +789,7 @@ contains
       ROFSACC(:) = 0.0 ;  ROFBACC(:) = 0.0 ; ROFCACC(:) = 0.0 ;  ROFNACC(:) = 0.0
       SCANACC(:) = 0.0 ;   SNOACC(:) = 0.0 ; TAACC(:) = 0.0   ; TCANACC(:) = 0.0
       TRANSPACC(:) = 0.0 ; TSNOACC(:) = 0.0 ; UVACC(:) = 0.0 ;   WSNOACC(:) = 0.0
-      WTBLACC(:) = 0.0 ; ALTOTACC(:) = 0.0 ; THLQACC(:,:) = 0.0 ; THICACC(:,:) = 0.0
+      wtableACC(:) = 0.0 ; ALTOTACC(:) = 0.0 ; THLQACC(:,:) = 0.0 ; THICACC(:,:) = 0.0
       TBARACC(:,:) = 0.0 ; ZPNDACC(:) = 0.0 ;   ALSNOACC(:) = 0.0
 
 
@@ -804,7 +810,7 @@ contains
           ROFBACC(I) = ROFBACC(I) + ROFBACC_M(I,M) * FAREROT(I,M)
           ROFCACC(I) = ROFCACC(I) + ROFCACC_M(I,M) * FAREROT(I,M)
           ROFNACC(I) = ROFNACC(I) + ROFNACC_M(I,M) * FAREROT(I,M)
-          WTBLACC(I) = WTBLACC(I) + WTBLACC_M(I,M) * FAREROT(I,M)
+          wtableACC(I) = wtableACC(I) + wtableACC_M(I,M) * FAREROT(I,M)
           ALTOTACC(I) = ALTOTACC(I) + ALTOTACC_M(I,M) * FAREROT(I,M)
           ALSNOACC(I) = ALSNOACC(I) + ALSNOACC_M(I,M) * FAREROT(I,M)
           do J = 1,IGND
@@ -883,6 +889,8 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofnacc_d',timeStamp,'mrron', [ROFNACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'zpndacc_d',timeStamp,'zpond', [ZPNDACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snm_d' ,timeStamp,'snm', [HMFNACC(I)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'wtdacc_d',timeStamp,'wtd', [wtableACC(I)/REAL(NDAY)])
+        
         !                 !                 BEG=FSSTAR+FLSTAR-QH-QE
 
         ! Below are obviously not daily ones but I copy in as a reminder of what likely will be put out daily.
@@ -935,7 +943,6 @@ contains
       ! !                 HMFNACC(I)=HMFNACC(I)/REAL(NDAY)
       ! !                 ROFACC(I)=ROFACC(I)
       ! !                 OVRACC(I)=OVRACC(I)
-      ! !                 WTBLACC(I)=WTBLACC(I)/REAL(NDAY)
       ! !                 do J=1,IGND
       ! !                     TBARACC(I,J)=TBARACC(I,J)/REAL(NDAY)
       ! !                     THLQACC(I,J)=THLQACC(I,J)/REAL(NDAY)
@@ -999,7 +1006,6 @@ contains
       ! !                     HMFNACC_M(I,M)=HMFNACC_M(I,M)/REAL(NDAY)
       ! !                     ROFACC_M(I,M)=ROFACC_M(I,M)   ! became [kg m-2 day-1] instead of [kg m-2 s-1
       ! !                     OVRACC_M(I,M)=OVRACC_M(I,M)   ! became [kg m-2 day-1] instead of [kg m-2 s-1]
-      ! !                     WTBLACC_M(I,M)=WTBLACC_M(I,M)/REAL(NDAY)
       ! !
       ! !                     IF (FSINACC_M(I,M)>0.0) THEN
       ! !                         ALVSACC_M(I,M)=ALVSACC_M(I,M)/(FSINACC_M(I,M)*0.5)
@@ -1069,7 +1075,7 @@ contains
       deallocate(ALIRACC, ALVSACC, EVAPACC, FLINACC, FLUTACC, FSINACC, GROACC, GTACC, &
       HFSACC, HMFNACC, OVRACC, PREACC, PRESACC, QAACC, QEVPACC, RCANACC, &
       RHOSACC, ROFACC, SCANACC, SNOACC, TAACC, TCANACC, TSNOACC, UVACC, &
-      WSNOACC, WTBLACC, ALTOTACC, GROUNDEVAP, CANOPYEVAP, TRANSPACC, ZPNDACC, &
+      WSNOACC, wtableACC, ALTOTACC, GROUNDEVAP, CANOPYEVAP, TRANSPACC, ZPNDACC, &
       ROFBACC, ROFCACC, ROFNACC, ROFSACC, TBARACC, THLQACC, THICACC, ALSNOACC)
       ! UVACC_M, PRESACC_M, QAACC_M
 
@@ -1126,71 +1132,71 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
-    TBARROT         => class_rot%TBARROT,               & !< real, dimension(:,:,:):
-    THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:):
-    THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:):
-    QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:):
-    ALVSROT         => class_rot%ALVSROT,               & !< real, dimension(:,:):
-    ALBSROT         => class_rot%ALBSROT,               & !< real, dimension(:,:):
-    FAREROT         => class_rot%FAREROT,               & !< real, dimension(:,:):
-    ALIRROT         => class_rot%ALIRROT,               & !< real, dimension(:,:):
-    GTROT           => class_rot%GTROT,                 & !< real, dimension(:,:):
-    HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:):
-    QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:):
-    groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$
-    SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:):
-    WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:):
-    RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$
-    ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:):
-    QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:):
-    QFGROT          => class_rot%QFGROT,                & !< real, dimension(:,:):
-    QFNROT          => class_rot%QFNROT,                & !< real, dimension(:,:):
-    QFCLROT         => class_rot%QFCLROT,               & !< real, dimension(:,:):
-    QFCFROT         => class_rot%QFCFROT,               & !< real, dimension(:,:):
-    FSGVROT         => class_rot%FSGVROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on vegetation canopy
-    FSGSROT         => class_rot%FSGSROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground snow surface
-    FSGGROT         => class_rot%FSGGROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground surface
-    FSSROW          => class_rot%FSSROW,                & !< real, dimension(:):
-    FDLROW          => class_rot%FDLROW,                & !< real, dimension(:):
-    FSVHROW         => class_rot%FSVHROW,               & !< real, dimension(:):
-    FSIHROW         => class_rot%FSIHROW,               & !< real, dimension(:):
-    TAROW           => class_rot%TAROW,                 & !< real, dimension(:):
-    PREROW          => class_rot%PREROW,                & !< real, dimension(:):
-    ftable          => class_rot%ftable,                & !< real, dimension(:,:)  : Depth to frozen water table (m)
-    actlyr          => class_rot%actlyr,                & !< real, dimension(:,:)  : Active layer depth (m)
-    dlzwrot         => class_rot%dlzwrot,               & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m]
-    ALVSACC_MO        => class_out%ALVSACC_MO,          & !< real, dimension(:) :
-    ALIRACC_MO        => class_out%ALIRACC_MO,          & !< real, dimension(:) :
-    FLUTACC_MO        => class_out%FLUTACC_MO,          & !< real, dimension(:) :
-    FSINACC_MO        => class_out%FSINACC_MO,          & !< real, dimension(:) : Surface Downwelling Shortwave Radiative flux in air [$W m^{-2}$]
-    FLINACC_MO        => class_out%FLINACC_MO,          & !< real, dimension(:) :
-    HFSACC_MO         => class_out%HFSACC_MO,           & !< real, dimension(:) :
-    QEVPACC_MO        => class_out%QEVPACC_MO,          & !< real, dimension(:) :
-    groundHeatFlux_MO => class_out%groundHeatFlux_MO,   & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$
-    SNOACC_MO         => class_out%SNOACC_MO,           & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2} ]\f$
-    ZSNACC_MO         => class_out%ZSNACC_MO,           & !< real, dimension(:) : Depth of snow pack \f$[ m ]\f$
-    WSNOACC_MO        => class_out%WSNOACC_MO,          & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    ROFACC_MO         => class_out%ROFACC_MO,           & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    PREACC_MO         => class_out%PREACC_MO,           & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
-    EVAPACC_MO        => class_out%EVAPACC_MO,          & !< real, dimension(:) : Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$
-    TRANSPACC_MO      => class_out%TRANSPACC_MO,        & !< real, dimension(:) :
-    TAACC_MO          => class_out%TAACC_MO,            & !< real, dimension(:) : Air temperature at reference height [K]
-    TBARACC_MO        => class_out%TBARACC_MO,          & !< real, dimension(:,:) :
-    THLQACC_MO        => class_out%THLQACC_MO,          & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    THICACC_MO        => class_out%THICACC_MO,          & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    ACTLYR_MO         => class_out%ACTLYR_MO,           & !< real, dimension(:) :
-    FTABLE_MO         => class_out%FTABLE_MO,           & !< real, dimension(:) :
-    ACTLYR_MIN_MO     => class_out%ACTLYR_MIN_MO,       & !< real, dimension(:) :
-    FTABLE_MIN_MO     => class_out%FTABLE_MIN_MO,       & !< real, dimension(:) :
-    ACTLYR_MAX_MO     => class_out%ACTLYR_MAX_MO,       & !< real, dimension(:) :
-    FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) :
-    GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) :
-    CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) :
-    ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) :
-    ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) :
-    altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) :
-    MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) :
-    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) :
+    TBARROT         => class_rot%TBARROT,               & !< real(r8), dimension(:,:,:): 
+    THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:): 
+    THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:): 
+    QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:): 
+    ALVSROT         => class_rot%ALVSROT,               & !< real, dimension(:,:): 
+    ALBSROT         => class_rot%ALBSROT,               & !< real, dimension(:,:): 
+    FAREROT         => class_rot%FAREROT,               & !< real, dimension(:,:): 
+    ALIRROT         => class_rot%ALIRROT,               & !< real, dimension(:,:): 
+    GTROT           => class_rot%GTROT,                 & !< real, dimension(:,:): 
+    HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
+    QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
+    groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
+    WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
+    RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$ 
+    ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:): 
+    QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:): 
+    QFGROT          => class_rot%QFGROT,                & !< real, dimension(:,:): 
+    QFNROT          => class_rot%QFNROT,                & !< real, dimension(:,:): 
+    QFCLROT         => class_rot%QFCLROT,               & !< real, dimension(:,:): 
+    QFCFROT         => class_rot%QFCFROT,               & !< real, dimension(:,:): 
+    FSGVROT         => class_rot%FSGVROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on vegetation canopy 
+    FSGSROT         => class_rot%FSGSROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground snow surface 
+    FSGGROT         => class_rot%FSGGROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground surface 
+    FSSROW          => class_rot%FSSROW,                & !< real, dimension(:): 
+    FDLROW          => class_rot%FDLROW,                & !< real, dimension(:): 
+    FSVHROW         => class_rot%FSVHROW,               & !< real, dimension(:): 
+    FSIHROW         => class_rot%FSIHROW,               & !< real, dimension(:): 
+    TAROW           => class_rot%TAROW,                 & !< real, dimension(:): 
+    PREROW          => class_rot%PREROW,                & !< real, dimension(:): 
+    ftable          => class_rot%ftable,                & !< real, dimension(:,:)  : Depth to frozen water table (m) 
+    actlyr          => class_rot%actlyr,                & !< real, dimension(:,:)  : Active layer depth (m) 
+    dlzwrot         => class_rot%dlzwrot,               & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
+    ALVSACC_MO        => class_out%ALVSACC_MO,          & !< real, dimension(:) : 
+    ALIRACC_MO        => class_out%ALIRACC_MO,          & !< real, dimension(:) : 
+    FLUTACC_MO        => class_out%FLUTACC_MO,          & !< real, dimension(:) : 
+    FSINACC_MO        => class_out%FSINACC_MO,          & !< real, dimension(:) : Surface Downwelling Shortwave Radiative flux in air [$W m^{-2}$] 
+    FLINACC_MO        => class_out%FLINACC_MO,          & !< real, dimension(:) : 
+    HFSACC_MO         => class_out%HFSACC_MO,           & !< real, dimension(:) : 
+    QEVPACC_MO        => class_out%QEVPACC_MO,          & !< real, dimension(:) : 
+    groundHeatFlux_MO => class_out%groundHeatFlux_MO,   & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    SNOACC_MO         => class_out%SNOACC_MO,           & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2} ]\f$ 
+    ZSNACC_MO         => class_out%ZSNACC_MO,           & !< real, dimension(:) : Depth of snow pack \f$[ m ]\f$ 
+    WSNOACC_MO        => class_out%WSNOACC_MO,          & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
+    ROFACC_MO         => class_out%ROFACC_MO,           & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
+    PREACC_MO         => class_out%PREACC_MO,           & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$ 
+    EVAPACC_MO        => class_out%EVAPACC_MO,          & !< real, dimension(:) : Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    TRANSPACC_MO      => class_out%TRANSPACC_MO,        & !< real, dimension(:) : 
+    TAACC_MO          => class_out%TAACC_MO,            & !< real, dimension(:) : Air temperature at reference height [K] 
+    TBARACC_MO        => class_out%TBARACC_MO,          & !< real, dimension(:,:) : 
+    THLQACC_MO        => class_out%THLQACC_MO,          & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means) 
+    THICACC_MO        => class_out%THICACC_MO,          & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means) 
+    ACTLYR_MO         => class_out%ACTLYR_MO,           & !< real, dimension(:) : 
+    FTABLE_MO         => class_out%FTABLE_MO,           & !< real, dimension(:) : 
+    ACTLYR_MIN_MO     => class_out%ACTLYR_MIN_MO,       & !< real, dimension(:) : 
+    FTABLE_MIN_MO     => class_out%FTABLE_MIN_MO,       & !< real, dimension(:) : 
+    ACTLYR_MAX_MO     => class_out%ACTLYR_MAX_MO,       & !< real, dimension(:) : 
+    FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) : 
+    GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) : 
+    CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) : 
+    ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) : 
+    ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
+    altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
+    MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) : 
+    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) : 
     )
 
     ! ------------
@@ -1606,6 +1612,7 @@ contains
     rgvegrow          => vrot%rgveg,                    & !< real, dimension(:,:,:) :
     litresvegrow      => vrot%litresveg,                & !< real, dimension(:,:,:,:) :
     soilcresvegrow    => vrot%soilcresveg,              & !< real, dimension(:,:,:,:) :
+    litrfallvegrow    => vrot%litrfallveg,              & !< real, dimension(:,:,:,:) :litterfall for each pft
     npprow            => vrot%npp,                      & !< real, dimension(:,:) :
     neprow            => vrot%nep,                      & !< real, dimension(:,:) :
     nbprow            => vrot%nbp,                      & !< real, dimension(:,:) :
@@ -1645,6 +1652,8 @@ contains
             nppvegrow(i,m,j) = nppvegrow(i,m,j) * convertkgC
             nepvegrow(i,m,j) = nepvegrow(i,m,j) * convertkgC
             nbpvegrow(i,m,j) = nbpvegrow(i,m,j) * convertkgC
+            litrfallvegrow(i,m,j) = litrfallvegrow(i,m,j) * convertkgC
+            
             hetroresvegrow(i,m,j) = hetroresvegrow(i,m,j) * convertkgC
             autoresvegrow(i,m,j) = autoresvegrow(i,m,j) * convertkgC
             rmrvegrow(i,m,j) = rmrvegrow(i,m,j) * convertkgC
@@ -1995,6 +2004,7 @@ contains
     hetroresvegrow    => vrot%hetroresveg,                    & !< real, dimension(:,:,:) :
     autoresvegrow     => vrot%autoresveg,                     & !< real, dimension(:,:,:) :
     litresvegrow      => vrot%litresveg,                      & !< real, dimension(:,:,:,:) :
+    litrfallvegrow    => vrot%litrfallveg,                    & !< real, dimension(:,:,:,:) :
     soilcresvegrow    => vrot%soilcresveg,                    & !< real, dimension(:,:,:,:) :
     rmlvegaccrow      => vrot%rmlvegacc,                      & !< real, dimension(:,:,:) :
     rmsvegrow         => vrot%rmsveg,                         & !< real, dimension(:,:,:) :
@@ -2481,7 +2491,7 @@ contains
         socres_g(i) = socres_g(i) + socresrow(i,m) * FAREROT(i,m)
         dstcemls_g(i) = dstcemls_g(i) + dstcemlsrow(i,m) * FAREROT(i,m)
         dstcemls3_g(i) = dstcemls3_g(i) + dstcemls3row(i,m) * FAREROT(i,m)
-        litrfall_g(i) = litrfall_g(i) + litrfallrow(i,m) * FAREROT(i,m)
+        litrfall_g(i) = litrfall_g(i) + litrfallrow(i,m) * FAREROT(i,m) !(NOTE:umol CO_2 /m2/s, litrfallveg is kgC/m2/s)
         humiftrs_g(i) = humiftrs_g(i) + humiftrsrow(i,m) * FAREROT(i,m)
         rml_g(i) = rml_g(i) + rmlrow(i,m) * FAREROT(i,m)
         rms_g(i) = rms_g(i) + rmsrow(i,m) * FAREROT(i,m)

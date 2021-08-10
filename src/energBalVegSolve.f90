@@ -315,15 +315,11 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                       THFC(ILG,IG), THLW(ILG,IG)
   real, intent(inout) :: CFLUXV(ILG)
   real :: CFLUXV_IN(ILG)
-
   real, intent(in) :: DAYL_MAX(ILG)      ! MAXIMUM DAYLENGTH FOR THAT LOCATION
   real, intent(in) :: DAYL(ILG)          ! DAYLENGTH FOR THAT LOCATION
-
-
   integer, intent(in) :: ISAND(ILG,IG)
   !
   logical, intent(in) :: ctem_on
-
   integer, intent(in) :: ICTEM, L2MAX, NOL2PFTS(IC), IC, IG
   !
   !     * LOCAL WORK ARRAYS FOR CTEM.
@@ -549,8 +545,9 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                                IL1, IL2, IG, ICTEM, ISNOW, SLAI, & ! In
                                THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & ! In
                                REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & ! In
+                               DAYL, DAYL_MAX, ipeatland, & ! In 
                                VCMAX0, CO2I1, CO2I2, & ! In/Out
-                               RCPHTSYN, ANVEG, RMLVEG, DAYL, DAYL_MAX) ! Out
+                               RCPHTSYN, ANVEG, RMLVEG) ! Out
     !
     !       * KEEP CLASS RC FOR BONEDRY POINTS (DIANA'S FLAG OF 1.E20) SUCH
     !       * THAT WE GET (BALT-BEG) CONSERVATION.

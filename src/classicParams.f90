@@ -32,8 +32,13 @@ module classicParams
 
   ! Constants
 
-  real, parameter :: zero     = 1.0e-20   !< Defintion of zero
-  real, parameter :: abszero  = 1e-12     !< Defintion of zero, this one is for main.f90 and allocate.f
+  real, parameter :: zero     = 1.0e-20                  !< Defintion of zero
+  real, parameter :: abszero  = 1e-12                    !< Defintion of zero, this one is for allocateCarbon.f90 and applyAllometry.f90
+  !real, parameter :: epszero  = max(epsilon(0.),abszero) !< Precision dependent definition of zero.
+  real, parameter :: epszero  = max(3*epsilon(0.),abszero) !< Precision dependent definition of zero.
+                                                         !! FLAG: EC - Only in allocateCarbon.f90 and applyAllometry.f90, but consider 
+                                                         !!            using for comparisons of real residuals against zero.
+
   real, parameter :: earthrad = 6371.22   !< Radius of Earth, km
   real, parameter :: km2tom2  = 1.0e+06   !< Conversion factor from \f$km^2\f$ to \f$m^2\f$
   real, parameter :: gasc = 8.314         !< Gas constant (\f$J mol^{-1} K^{-1}\f$)
@@ -308,6 +313,7 @@ module classicParams
   real, dimension(:), allocatable :: epsilons         !< Epsilon stem, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: epsilonr         !< Epsilon root, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: rtsrmin          !< Minimum root:shoot ratio mostly for support and stability
+  real, dimension(:), allocatable :: rtsrmin_peat          !< Peatland values for minimum root:shoot ratio mostly for support and stability 
   real, dimension(:), allocatable :: aldrlfon         !< Allocation to leaves during leaf onset
   real, dimension(:), allocatable :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
   !! (NOT thoroughly tested, and using dynamic allocation is preferable)
@@ -319,6 +325,7 @@ module classicParams
   ! bio2str.f90 parameters: ---------
 
   real, dimension(:), allocatable :: abar             !< parameter determining average root profile
+  real, dimension(:), allocatable :: abar_peat        !< Peatland values for parameter determining average root profile
   real, dimension(:), allocatable :: avertmas         !< average root biomass (kg c/m2) for ctem's 8 pfts used for estimating rooting profile
   real, dimension(:), allocatable :: alpha            !< parameter determining how the roots grow
   real, dimension(:), allocatable :: prcnslai         !< storage/imaginary lai is this percentage of maximum leaf area index that a given root+stem biomass can support
@@ -499,8 +506,10 @@ module classicParams
 
   integer, dimension(:), allocatable :: dayschk       !< Number of days over which to check if net photosynthetic rate is positive before initiating leaf onset
   real, dimension(:), allocatable :: drgta            !< Parameter determining how fast soil dryness causes leaves to fall
-  real, dimension(:), allocatable :: eta              !< eta and kappa, parameters for estimating min. stem+root biomass
-  real, dimension(:), allocatable :: kappa            !< required to support green leaf biomass. kappa is 1.6 for trees and crops, and 1.2 for grasses.
+  real, dimension(:), allocatable :: eta              !< eta, parameter for estimating min. stem+root biomass
+  real, dimension(:), allocatable :: eta_peat         !< Peatland values for eta, parameters for estimating min. stem+root biomass
+  real, dimension(:), allocatable :: kappa            !< required to support green leaf biomass.
+  real, dimension(:), allocatable :: kappa_peat       !< Peatland values for required to support green leaf biomass. 
   real, dimension(2) :: flhrspan          !< Harvest span (time in days over which crops are harvested, 15 days),
   !< and  fall span (time in days over which bdl cold dcd plants shed their leaves, 30 days)
   real :: fracbofg                        !< Parameter used to estimate lai of brown leaves. We assume that SLA of brown leaves is this fraction of SLA of green leaves
@@ -512,12 +521,14 @@ module classicParams
   real :: kmort1                                      !< kmort1, parameter used in growth efficiency mortality formulation
 
   real, dimension(:), allocatable :: mxmortge !< Maximum mortality when growth efficiency is zero (1/year) (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: maxage   !< Maximum plant age. used to calculate intrinsic mortality rate.
+  real, dimension(:), allocatable :: maxage   !< Maximum plant age. used to calculate intrinsic mortality rate. (yrs)
   !< maximum age for crops is set to zero since they will be harvested
   !< anyway. grasses are treated the same way since the turnover time
   !< for grass leaves is 1 year and for roots is 2 years. (values differ if using prescribed vs. competition run)
+  real, dimension(:), allocatable :: maxage_peat   !< Peatland values for maximum plant age (yrs)
 
-  real, dimension(:), allocatable :: lfespany !< Leaf life span (in years) for CTEM's pfts
+  real, dimension(:), allocatable :: lfespany !< Leaf life span (in years) for biogeochemical pfts
+  real, dimension(:), allocatable :: lfespany_peat !< Peatland values for leaf life span (in years) for biogeochemical pfts
   real, dimension(:), allocatable :: drlsrtmx !< Max. loss rate for drought stress for all 9 pfts, (1/day) (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: colda    !< Parameter determining how fast cold temperatures causes leaves to fall
   integer, dimension(2) :: coldlmt !< No. of days for which some temperature has to remain below a given threshold for initiating a process, days
@@ -585,6 +596,7 @@ module classicParams
   !! to simulate the effect of irrigation for crops.
   real, dimension(:), allocatable :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
   !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
+  real, dimension(:), allocatable :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   integer :: reqiter                              !< no. of iterations for calculating intercellular co2 concentration
   real :: co2imax                                 !< max. intercellular co2 concentration (Pa)
   real :: beta1, beta2                            !< photosynthesis coupling or curvature coefficients
@@ -729,11 +741,13 @@ contains
              epsilons(kk), &
              epsilonr(kk), &
              rtsrmin(kk), &
+             rtsrmin_peat(kk), &
              aldrlfon(kk), &
              caleaf(kk), &
              castem(kk), &
              caroot(kk), &
              abar(kk), &
+             abar_peat(kk), &
              avertmas(kk), &
              alpha(kk), &
              prcnslai(kk), &
@@ -782,7 +796,9 @@ contains
              dayschk(kk), &
              drgta(kk), &
              eta(kk), &
+             eta_peat(kk), &
              kappa(kk), &
+             kappa_peat(kk), &
              harvthrs(kk), &
              specsla(kk), &
              thrprcnt(kk), &
@@ -790,7 +806,9 @@ contains
              cdlsrtmx(kk), &
              mxmortge(kk), &
              maxage(kk), &
+             maxage_peat(kk), &
              lfespany(kk), &
+             lfespany_peat(kk), &
              drlsrtmx(kk), &
              colda(kk), &
              stemlife(kk), &
@@ -806,6 +824,7 @@ contains
              sn(kk), &
              smscale(kk), &
              vmax(kk), &
+             vmax_peat(kk), &
              inico2i(kk), &
              chi(kk), &
              rmlcoeff(kk), &
@@ -966,11 +985,13 @@ contains
         epsilonr, &
         epsilonr_compete, &
         rtsrmin, &
+        rtsrmin_peat, &
         aldrlfon, &
         caleaf, &
         castem, &
         caroot, &
         abar, &
+        abar_peat, &
         avertmas, &
         alpha, &
         prcnslai, &
@@ -1076,7 +1097,9 @@ contains
         dayschk, &
         drgta, &
         eta, &
+        eta_peat, &
         kappa, &
+        kappa_peat, &
         flhrspan, &
         fracbofg, &
         harvthrs, &
@@ -1088,8 +1111,10 @@ contains
         mxmortge, &
         mxmortge_compete, &
         maxage, &
+        maxage_peat, &
         maxage_compete, &
         lfespany, &
+        lfespany_peat, &
         drlsrtmx, &
         drlsrtmx_compete, &
         colda, &
@@ -1126,6 +1151,7 @@ contains
         sn, &
         smscale, &
         vmax, &
+        vmax_peat, &
         reqiter, &
         co2imax, &
         beta1, &
@@ -1248,6 +1274,8 @@ contains
     end do
 
     ! Overwrite the prescribed vars with the compete ones if competition is on.
+    ! NOTE: maxage has a peatland specific parameter set. This one below is 
+    ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
       omega = omega_compete
       epsilonl = epsilonl_compete

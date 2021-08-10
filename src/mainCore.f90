@@ -1,10 +1,9 @@
 !> \file
-!> Main model driver for CLASSIC in stand-alone mode using specified boundary
+!> Time stepping driver for CLASSIC in stand-alone mode using specified boundary
 !! conditions and atmospheric forcing.
 !! @author D. Verseghy, V. Arora, J. Melton, E. Chan
-!! This driver program initializes the run, reads in CLASSIC input files,
-!! manages the run and the coupling between CLASS and CTEM, calls subroutines
-!! that aggregate and write outputs, and closes the run for this grid cell.
+!! This driver program calls the model physics and biogeochemical subroutines,
+!! manages the run and the coupling between CLASS and CTEM.
 
 module mainCore
 
@@ -73,9 +72,9 @@ contains
     integer, intent(in) :: metTimeIndex  !< Counter used to move through the meteorological input arrays
     integer, intent(in) :: NCOUNT        !< Counter for daily averaging
 
-    integer, intent(out) :: IYEAR        !< Year of run
-    integer, intent(out) :: IDAY         !< Julian day of the year
+    integer, intent(out)   :: IYEAR      !< Year of run
 
+    integer, intent(inout) :: IDAY       !< Julian day of the year (computed in updateMet, which is not done for CanESM, so must be passed in).
     integer, intent(inout) :: lastDOY    !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(inout) :: metDone    !< Logical switch when the end of the stored meteorological array is reached.
     integer, intent(inout) :: N          !< Time loop counter
@@ -102,10 +101,6 @@ contains
     nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
     nmtest            => nmos,                          & !< integer: Number of mosaic tiles per grid cell being modelled for this run
     NTLD              => nmos,                          & !< integer: Number of mosaic tiles, read in from the initialization file
-
-    !> As the last step in the initialization sequence, the subroutine soilProperties is
-    !! called, to assign soil thermal and hydraulic properties on the basis of the
-    !! textural information read in for each of the soil layers.
 
     ! Associate names with CLASS variables defined in derived types.
 
@@ -383,7 +378,7 @@ contains
     ! These are allocated the dimension: 'ilg,ignd'
 
     ISNDGAT => class_gat%ISNDGAT,                       & !< integer, dimension(:,:) : Integer identifier associated with sand content 
-    TBARGAT => class_gat%TBARGAT,                       & !< real, dimension(:,:) : Temperature of soil layers [K] 
+    TBARGAT => class_gat%TBARGAT,                       & !< real(r8), dimension(:,:) : Temperature of soil layers [K] 
     THICGAT => class_gat%THICGAT,                       & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQGAT => class_gat%THLQGAT,                       & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     BIGAT => class_gat%BIGAT,                           & !< real, dimension(:,:) : Clapp and Hornberger empirical “b” parameter [ ] 
@@ -404,10 +399,10 @@ contains
     HMFGGAT => class_gat%HMFGGAT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$ 
     HTCGAT => class_gat%HTCGAT,                         & !< real, dimension(:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
     QFCGAT => class_gat%QFCGAT,                         & !< real, dimension(:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
-    TBARC => class_gat%TBARC,                           & !< real, dimension(:,:) : Temperature of soil layers for ground under canopy subarea [K] 
-    TBARG => class_gat%TBARG,                           & !< real, dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
-    TBARCS => class_gat%TBARCS,                         & !< real, dimension(:,:) : Temperature of soil layers for snow-covered ground under canopy subarea [K] 
-    TBARGS => class_gat%TBARGS,                         & !< real, dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
+    TBARC => class_gat%TBARC,                           & !< real(r8), dimension(:,:) : Temperature of soil layers for ground under canopy subarea [K] 
+    TBARG => class_gat%TBARG,                           & !< real(r8), dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
+    TBARCS => class_gat%TBARCS,                         & !< real(r8), dimension(:,:) : Temperature of soil layers for snow-covered ground under canopy subarea [K] 
+    TBARGS => class_gat%TBARGS,                         & !< real(r8), dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
     THLIQC => class_gat%THLIQC,                         & !< real, dimension(:,:) : Volumetric liquid water content of soil layers for ground under canopy subarea \f$[m^3 m^{-3} ]\f$ 
     THLIQG => class_gat%THLIQG,                         & !< real, dimension(:,:) : Volumetric liquid water content of soil layers for bareground subarea \f$[m^3 m^{-3} ]\f$ 
     THICEC => class_gat%THICEC,                         & !< real, dimension(:,:) : Volumetric ice content of soil layers for ground under canopy subarea \f$[m^3 m^{-3} ]\f$ 
@@ -511,7 +506,6 @@ contains
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
     DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : 
-    wtableROW => class_rot%wtableROW,                   & !< real, dimension(:) : Depth of water table in soil [m] ! FLAG
 
     ! These are allocated the dimension: 'nlat,nmos'
 
@@ -615,7 +609,6 @@ contains
     TROOROT => class_rot%TROOROT,                       & !< real, dimension(:,:) : 
     TROSROT => class_rot%TROSROT,                       & !< real, dimension(:,:) : 
     UEROT => class_rot%UEROT,                           & !< real, dimension(:,:) : 
-    ! WTABROT => class_rot%WTABROT,                       & !< real, dimension(:,:) : 
     WTRCROT => class_rot%WTRCROT,                       & !< real, dimension(:,:) : 
     WTRGROT => class_rot%WTRGROT,                       & !< real, dimension(:,:) : 
     WTRSROT => class_rot%WTRSROT,                       & !< real, dimension(:,:) : 
@@ -627,7 +620,7 @@ contains
     ! There are allocated the dimension: 'nlat,nmos,ignd'
 
     ISNDROT => class_rot%ISNDROT,                       & !< integer, dimension(:,:,:) : 
-    TBARROT => class_rot%TBARROT,                       & !< real, dimension(:,:,:) : 
+    TBARROT => class_rot%TBARROT,                       & !< real(r8), dimension(:,:,:) : 
     THICROT => class_rot%THICROT,                       & !< real, dimension(:,:,:) : 
     THLQROT => class_rot%THLQROT,                       & !< real, dimension(:,:,:) : 
     BIROT => class_rot%BIROT,                           & !< real, dimension(:,:,:) : 
@@ -765,12 +758,7 @@ contains
                                                           !!          a user-supplied input value. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used. 
-    !altotcount_ctm    => vgat%altotcount_ctm,          & !< integer, dimension(:) :! nlat ! FLAG: not used? 
     todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
-    !fsinacc_gat       => vgat%fsinacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !flutacc_gat       => vgat%flutacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !flinacc_gat       => vgat%flinacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !altotacc_gat      => vgat%altotacc_gat,            & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
     netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
     preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
     sdepgat           => vgat%sdepgat,                  & !< real, dimension(:)    :!(ilg) 
@@ -785,7 +773,6 @@ contains
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
     PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
-    !start_bare        => c_switch%start_bare,          & !< logical:! FLAG: not used? 
     lnduseon          => c_switch%lnduseon,             & !< logical: 
     fertilizeron      => c_switch%fertilizeron,         & !< logical:
     depositionon      => c_switch%depositionon,         & !< logical: 
@@ -793,7 +780,6 @@ contains
     doMethane         => c_switch%doMethane,            & !< logical: 
     transientCH4      => c_switch%transientCH4,         & !< logical: 
     transientPOPD     => c_switch%transientPOPD,        & !< logical: 
-    !transientLGHT     => c_switch%transientLGHT,       & !< logical:! FLAG: not used? 
     transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
     transientFER      => c_switch%transientFER,         & !< logical:
     transientDEP      => c_switch%transientDEP,         & !< logical:
@@ -806,10 +792,6 @@ contains
     colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
-    !tcanrs            => vrot%tcanrs,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !tsnors            => vrot%tsnors,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !tpndrs            => vrot%tpndrs,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !csum              => vrot%csum,                     & !< real, dimension(:,:,:) : ! FLAG: not used? 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
@@ -989,9 +971,7 @@ contains
     alirctmrow        => vrot%alirctm,                  & !< real, dimension(:,:,:) : 
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) : 
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) : 
-    !CFLUX_GArow       => vrot%CFLUX_GA,                 & !< real, dimension(:,:) : ! FLAG not used?
     vcmax0row         => vrot%vcmax0,                   & !< real, dimension(:,:,:) :
-    !QFCrow            => vrot%QFC,                      & !< real, dimension(:,:,:) : FLAG not used?
     dstcemls3row      => vrot%dstcemls3,                & !< real, dimension(:,:) : 
     anvegrow          => vrot%anveg,                    & !< real, dimension(:,:,:) : 
     rmlvegrow         => vrot%rmlveg,                   & !< real, dimension(:,:,:) : 
@@ -1516,11 +1496,19 @@ contains
 
     leapnow = .false.
 
+    !
+    !> Update the meteorological forcing data for current time step
+    !
+    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
+
+    !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
+
     if (N == 0) then
   
-      ! EC - This section has been moved here from the main driver, but should only execute 
-      !      the first time through the time loop.
+      ! This section should only execute the first time through the time loop.
   
+      !> Assign soil thermal and hydraulic properties on the basis of the
+      !! textural information read in for each of the soil layers.
       call soilProperties(THPROT, THRROT, THMROT, BIROT, PSISROT, GRKSROT, & ! Formerly CLASSB
                           THRAROT, HCPSROT, TCSROT, THFCROT, THLWROT, PSIWROT, &
                           DLZWROT, ZBTWROT, &
@@ -1533,15 +1521,17 @@ contains
       ! Occurs once per day, usually, but need a value to start off run with.
       call findPermafrostVars(nmtest, nltest, iday)
   
-      ! ctem initializations.
-      if (ctem_on) then
+      ! ctem initializations. FLAG: EC - CLASS only runs won't work properly w/o 
+      !                             at least some of what is included in the if-block.
+      !                             E.g. ipeatlandgat is used in CLASS routines.
+      !                             Should review what can be skipped when running CLASS only.
+      !if (ctem_on) then
   
         call ctemInit(nltest, nmtest)
   
-        call classGatherPrep(ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
-                             NML, NMW, GCROW, FAREROT, MIDROT, &
-                             NLAT, NMOS, ILG, 1, NLTEST, NMTEST)
-  
+        call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
+                              NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
+
         ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
         ! to the 'gat' format (ilg, ...) which is what the model calculations
         ! are performed on. The ctemg1 subroutine is used to transform the
@@ -1591,7 +1581,8 @@ contains
         !! Set growth efficiency to some large number so that no growth related mortality
         !! occurs in first year. For peatlands determine the peatdepth and the peat soil 
         !! carbon amounts. Lastly find the maximum daylength for this location.
-        
+        ! NOTE: All of the non-structural/structural C pools are not 
+        ! presently in use but remain passed in for future use!
         call allometry(gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In
                        bleafmasgat, stemmassgat, stemmassgat_ns, & ! In
                        stemmassgat_s, rootmassgat, rootmassgat_ns, & ! In
@@ -1603,18 +1594,11 @@ contains
                        cmasvegcgat, veghghtgat, rootdpthgat, alvsctmgat, & ! Out
                        alirctmgat, paicgat, slaicgat) ! Out
   
-      end if   ! if (ctem_on)
+      !end if   ! if (ctem_on)
   
       !     ctem initial preparation done
   
     end if ! if (N == 0)
-
-    !
-    !> Update the meteorological forcing data for current time step
-    !
-    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
-
-    !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
     N = N + 1
 
@@ -1711,9 +1695,8 @@ contains
 
     !> classGatherPrep assigns values to vectors governing the gather-scatter operations
 
-    call classGatherPrep(ILMOS, JLMOS, IWMOS, JWMOS, & ! Formerly GATPREP
-                         NML, NMW, GCROW, FAREROT, MIDROT, &
-                         NLAT, NMOS, ILG, 1, NLTEST, NMTEST)
+    call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
+                          NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
@@ -2293,6 +2276,7 @@ contains
       SFCUROT(ILMOS(K),JLMOS(K)) = SFCUGAT(K)
       SFCVROT(ILMOS(K),JLMOS(K)) = SFCVGAT(K)
       SFCQROT(ILMOS(K),JLMOS(K)) = SFCQGAT(K)
+      SFRHROT(ILMOS(K),JLMOS(K)) = SFRHGAT(K)
       FSNOROT(ILMOS(K),JLMOS(K)) = FSNOGAT(K)
       FSGVROT(ILMOS(K),JLMOS(K)) = FSGVGAT(K)
       FSGSROT(ILMOS(K),JLMOS(K)) = FSGSGAT(K)

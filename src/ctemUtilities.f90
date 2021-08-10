@@ -39,7 +39,30 @@ contains
 
   end function genSortIndex
   !! @}
+  ! --------------------------------------------------------------------------------------------------------------------
+  !> \ingroup ctemutilities_genSortIndex
+  !! @{
+  !> Calculates the specific leaf area based on leaf life span.
+  function calcSLA(ipeatland,sort)
 
+    use classicParams, only : icc, lfespany, lfespany_peat, &
+                              ilg, specsla, abszero
+
+    implicit none
+
+    real :: calcSLA
+    integer, intent(in) :: ipeatland !< Peatland flag, non-peatlands are 0.
+    integer, intent(in) :: sort      !< index for correspondence between 9 pfts and the 12 values in parameters vectors
+
+    if (ipeatland /= 1 .and. ipeatland /= 2) then ! Uplands
+      calcSLA = 25.0 * (lfespany(sort) ** ( -0.50))
+    else ! peatlands
+      calcSLA = 25.0 * (lfespany_peat(sort) ** ( -0.50))
+    end if 
+    if (specsla(sort) > abszero) calcSLA = specsla(sort)
+
+  end function calcSLA
+  !! @}
   ! --------------------------------------------------------------------------------------------------------------------
   !> \ingroup ctemutilities_dayEndCTEMPreparation
   !! @{
@@ -207,7 +230,7 @@ contains
     VLGAT => class_gat%VLGAT,                           & !< real(:): Meridional component of wind velocity \f$[m s^{-1} ]\f$ 
     ULGAT => class_gat%ULGAT,                           & !< real(:): Zonal component of wind velocity \f$[m s^{-1} ]\f$ 
     FSGGGAT => class_gat%FSGGGAT,                       & !< real(:): Diagnosed net shortwave radiation at soil surface \f$[W m^{-2} ]\f$ 
-    TBARGAT => class_gat%TBARGAT,                       & !< real(:,:): Temperature of soil layers [K] 
+    TBARGAT => class_gat%TBARGAT,                       & !< real(r8), dimension(:,:): Temperature of soil layers [K] 
     FSGSGAT => class_gat%FSGSGAT,                       & !< real(:): Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$ 
     FSGVGAT => class_gat%FSGVGAT,                       & !< real(:): Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$ 
     THICGAT => class_gat%THICGAT,                       & !< real(:,:): Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 

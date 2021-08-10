@@ -1,5 +1,5 @@
 !> \file
-!> Principle driver for CTEM
+!> Principle driver for CLASSIC's biogeochemistry (the CTEM sub-model)
 !! @author V. Arora, J. Melton, Y. Peng, R. Shrestha, A. Asaadi
 !!
 module ctemDriver
@@ -124,7 +124,7 @@ contains
                                           Fmax_root, min_ns2t_r, rootmassmax, &
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
-                                          nol2pfts, deltat, tolrance
+                                          deltat, tolrance
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturb
@@ -594,13 +594,12 @@ contains
     real :: plitrmsmoss(ilg)   !< moss litter C at the previous time step (kgC/m2)
     real :: nppmosstep(ilg)    !< moss npp (kgC/m2/timestep)
     real :: socrestep(ilg)     !< heterotrophic respiration from soil (kgC/m2/timestep)
-    real :: hutrstep_g(ilg)    !< grid sum of humification from vascualr litter (kgC/m2/timestep)
     real :: nblfltrdt(ilg,icc) !< N brown leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nglfltrdt(ilg,icc) !< N green leaf litter generated due to disturbance \f$(g N/m^2)\f$
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
     real :: afrleaf_redu_sh(ilg)  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
     real :: deficit
-    real :: daylngth(ilg)         !< day length as a function of latitude
+    !real :: daylngth(ilg)         !< day length as a function of latitude
     real :: lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
     real :: lystemmassmax(ilg,icc)!< last year maximum of the stemmass
     real :: lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
@@ -628,9 +627,6 @@ contains
     real :: tracerValue(ilg)       !< Tracer CO2 value updated from the prepTracer subroutine, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     real :: tracerRML(ilg,icc)     !< Tracer leaf maintenance respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real :: tracerGPP(ilg,icc) !< Tracer GPP (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-
-!    write(*,*)'iday =',iday,'-----------------------------------'
-
 
     !> initialize required arrays to zero
     do i = il1,il2
@@ -836,7 +832,7 @@ contains
                             litrmass, soilcmas, Cmossmas, litrmsmoss, peatSoilC, & ! In / Out
                             tracerLitrMass, tracerSoilCMass, tracerMossCMass, & ! In / Out
                             hetrsveg, litres, socres, hetrores, humtrsvg, soilresp, & ! Out
-                            humiftrs, hutrstep_g, litrfallmoss, ltrestepmoss, &
+                            humiftrs, litrfallmoss, ltrestepmoss, &
                             humstepmoss, socrestep) ! Out
 
     !> Calculate NEP (net ecosystem productivity), difference between NPP and
@@ -868,10 +864,10 @@ contains
                   stemmass, stemmass_ns, stemmass_s, & ! In
                   rootmass, rootmass_ns,rootmass_s, & ! In
                   radj, sort, fcancmx, & ! In
-                  isand, THFC, THLW, & ! In
-                  afrleaf, afrstem, afrroot, & ! Out
-                  wtstatus, ltstatus, afrleaf_redu_nh, & ! Out
-                  afrleaf_redu_sh, daylngth) ! Out
+                  isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
+                  afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
+                  !afrleaf_redu_nh, afrleaf_redu_sh) ! Out
+!                  afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
@@ -892,7 +888,7 @@ contains
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
     call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, &! In
+                  thliq, THLW, THFC, ta, ipeatland, &! In
                   pheanveg, iday, radj, roottemp, useTracer, &! In
                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
@@ -945,7 +941,7 @@ contains
                   rootmass_ns, rootmass_s, ailcg, gleafmas, & ! In
                   gleafmas_ns, gleafmas_s, & ! In
                   bleafmas, il1, il2, ilg, & ! In
-                  leapnow, iday, sort, fcancmx, & ! In
+                  leapnow, iday, sort, fcancmx, ipeatland, & ! In
                   useTracer, tracerStemMass, tracerRootMass, tracerGLeafMass, & ! In
                   lystmmas, lyrotmas, tymaxlai, grwtheff, & ! In/Out
                   stemltrm, stemltrm_ns, stemltrm_s, rootltrm, & ! Out
@@ -1034,7 +1030,7 @@ contains
                       blfltrdt, stemltrm, stemltdt, rootltrm, rootltdt, & ! In
                       ipeatland, pgavscms, humstepmoss, peatSoilC, & ! In
                       ltrestepmoss, stemlitr, rootlitr, rootmass, & ! In
-                      litrmass, soilCmas, hutrstep_g, stemmass, bleafmas, & ! In
+                      litrmass, soilCmas, stemmass, bleafmas, & ! In
                       gleafmas, socrestep, fg, litrfallmoss, & ! In
                       leaflitr, Cmossmas, litrmsmoss, & ! In/Out
                       tltrleaf, tltrstem, tltrroot, & ! Out
@@ -1105,14 +1101,15 @@ contains
     if (Ncycle_on) then
 
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
-                        isand, iday, radj, daylngth, lfstatus, THFC, &
+                        isand, iday, radj, dayl, lfstatus, THFC, &
+                        !isand, iday, radj, daylngth, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
                         CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilpH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &
                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, &
                         stemmass_ns, stemmass_s, rootmass, rootmass_ns, &
                         rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, &
-                        rootns2s, nol2pfts, tltrleaf, tltrstem, tltrroot, &
+                        rootns2s, tltrleaf, tltrstem, tltrroot, &
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
                         ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &
