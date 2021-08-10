@@ -29,6 +29,8 @@ contains
   !! vegetated fraction are updated
   !!
   !> @author V. Arora, J. Melton, Y. Peng, S. Sun
+  ! NOTE: All of the non-structural/structural C pools are not 
+  ! presently in use but remain passed in for future use!
   subroutine allometry (gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In  ! Formerly bio2str
                         stemmass, stemmass_ns, stemmass_s, rootmass, & ! In
                         rootmass_ns, rootmass_s, il1, il2, ilg, & ! In

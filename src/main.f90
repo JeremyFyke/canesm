@@ -3,7 +3,7 @@
 !! conditions and atmospheric forcing.
 !! @author D. Verseghy, V. Arora, J. Melton, E. Chan
 !! This driver program initializes the run, reads in CLASSIC input files,
-!! manages the run and the coupling between CLASS and CTEM, calls subroutines
+!! calls the time-stepping subroutine, calls subroutines
 !! that aggregate and write outputs, and closes the run for this grid cell.
 
 module main
@@ -396,7 +396,7 @@ contains
   !! conditions and atmospheric forcing.
   !!
   !! This driver program initializes the run, reads in CLASSIC input files,
-  !! manages the run and the coupling between CLASS and CTEM, calls subroutines
+  !! calls the time-stepping subroutine (mainCore), calls subroutines
   !! that aggregate and write outputs, and closes the run for this grid cell.
 
 end module main

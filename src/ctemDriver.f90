@@ -1,5 +1,5 @@
 !> \file
-!> Principle driver for CTEM
+!> Principle driver for CLASSIC's biogeochemistry (the CTEM sub-model)
 !! @author V. Arora, J. Melton, Y. Peng, R. Shrestha, A. Asaadi
 !!
 module ctemDriver
@@ -627,9 +627,6 @@ contains
     real :: tracerValue(ilg)       !< Tracer CO2 value updated from the prepTracer subroutine, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     real :: tracerRML(ilg,icc)     !< Tracer leaf maintenance respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real :: tracerGPP(ilg,icc) !< Tracer GPP (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-
-!    write(*,*)'iday =',iday,'-----------------------------------'
-
 
     !> initialize required arrays to zero
     do i = il1,il2

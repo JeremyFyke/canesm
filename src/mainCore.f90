@@ -1,10 +1,9 @@
 !> \file
-!> Main model driver for CLASSIC in stand-alone mode using specified boundary
+!> Time stepping driver for CLASSIC in stand-alone mode using specified boundary
 !! conditions and atmospheric forcing.
 !! @author D. Verseghy, V. Arora, J. Melton, E. Chan
-!! This driver program initializes the run, reads in CLASSIC input files,
-!! manages the run and the coupling between CLASS and CTEM, calls subroutines
-!! that aggregate and write outputs, and closes the run for this grid cell.
+!! This driver program calls the model physics and biogeochemical subroutines,
+!! manages the run and the coupling between CLASS and CTEM.
 
 module mainCore
 
@@ -92,9 +91,6 @@ contains
     integer :: NLANDI  !< Number of modelled areas that are ice sheets
     integer :: I, J, K, L, M
 
-    ! EC - No longer needed?
-    !real :: CUMSNO
-
     ! leap year flag (if the switch 'leap' is true, this will be used, otherwise it remains false)
     logical :: leapnow
 
@@ -105,10 +101,6 @@ contains
     nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
     nmtest            => nmos,                          & !< integer: Number of mosaic tiles per grid cell being modelled for this run
     NTLD              => nmos,                          & !< integer: Number of mosaic tiles, read in from the initialization file
-
-    !> As the last step in the initialization sequence, the subroutine soilProperties is
-    !! called, to assign soil thermal and hydraulic properties on the basis of the
-    !! textural information read in for each of the soil layers.
 
     ! Associate names with CLASS variables defined in derived types.
 
@@ -619,7 +611,6 @@ contains
     TROOROT => class_rot%TROOROT,                       & !< real, dimension(:,:) : 
     TROSROT => class_rot%TROSROT,                       & !< real, dimension(:,:) : 
     UEROT => class_rot%UEROT,                           & !< real, dimension(:,:) : 
-    ! WTABROT => class_rot%WTABROT,                       & !< real, dimension(:,:) : 
     WTRCROT => class_rot%WTRCROT,                       & !< real, dimension(:,:) : 
     WTRGROT => class_rot%WTRGROT,                       & !< real, dimension(:,:) : 
     WTRSROT => class_rot%WTRSROT,                       & !< real, dimension(:,:) : 
@@ -770,12 +761,7 @@ contains
                                                           !!          a user-supplied input value. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used. 
-    !altotcount_ctm    => vgat%altotcount_ctm,          & !< integer, dimension(:) :! nlat ! FLAG: not used? 
     todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
-    !fsinacc_gat       => vgat%fsinacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !flutacc_gat       => vgat%flutacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !flinacc_gat       => vgat%flinacc_gat,             & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
-    !altotacc_gat      => vgat%altotacc_gat,            & !< real, dimension(:)    :!(ilg) ! FLAG: not used? 
     netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
     preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
     sdepgat           => vgat%sdepgat,                  & !< real, dimension(:)    :!(ilg) 
@@ -790,7 +776,6 @@ contains
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
     PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
-    !start_bare        => c_switch%start_bare,          & !< logical:! FLAG: not used? 
     lnduseon          => c_switch%lnduseon,             & !< logical: 
     fertilizeron      => c_switch%fertilizeron,         & !< logical:
     depositionon      => c_switch%depositionon,         & !< logical: 
@@ -798,7 +783,6 @@ contains
     doMethane         => c_switch%doMethane,            & !< logical: 
     transientCH4      => c_switch%transientCH4,         & !< logical: 
     transientPOPD     => c_switch%transientPOPD,        & !< logical: 
-    !transientLGHT     => c_switch%transientLGHT,       & !< logical:! FLAG: not used? 
     transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
     transientFER      => c_switch%transientFER,         & !< logical:
     transientDEP      => c_switch%transientDEP,         & !< logical:
@@ -811,10 +795,6 @@ contains
     colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
-    !tcanrs            => vrot%tcanrs,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !tsnors            => vrot%tsnors,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !tpndrs            => vrot%tpndrs,                   & !< real, dimension(:,:) : ! FLAG: not used? 
-    !csum              => vrot%csum,                     & !< real, dimension(:,:,:) : ! FLAG: not used? 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
@@ -994,9 +974,7 @@ contains
     alirctmrow        => vrot%alirctm,                  & !< real, dimension(:,:,:) : 
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) : 
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) : 
-    !CFLUX_GArow       => vrot%CFLUX_GA,                 & !< real, dimension(:,:) : ! FLAG not used?
     vcmax0row         => vrot%vcmax0,                   & !< real, dimension(:,:,:) :
-    !QFCrow            => vrot%QFC,                      & !< real, dimension(:,:,:) : FLAG not used?
     dstcemls3row      => vrot%dstcemls3,                & !< real, dimension(:,:) : 
     anvegrow          => vrot%anveg,                    & !< real, dimension(:,:,:) : 
     rmlvegrow         => vrot%rmlveg,                   & !< real, dimension(:,:,:) : 
@@ -1530,9 +1508,10 @@ contains
 
     if (N == 0) then
   
-      ! EC - This section has been moved here from the main driver, but should only execute 
-      !      the first time through the time loop.
+      ! This section should only execute the first time through the time loop.
   
+      !> Assign soil thermal and hydraulic properties on the basis of the
+      !! textural information read in for each of the soil layers.
       call soilProperties(THPROT, THRROT, THMROT, BIROT, PSISROT, GRKSROT, & ! Formerly CLASSB
                           THRAROT, HCPSROT, TCSROT, THFCROT, THLWROT, PSIWROT, &
                           DLZWROT, ZBTWROT, &
@@ -1605,7 +1584,8 @@ contains
         !! Set growth efficiency to some large number so that no growth related mortality
         !! occurs in first year. For peatlands determine the peatdepth and the peat soil 
         !! carbon amounts. Lastly find the maximum daylength for this location.
-        
+        ! NOTE: All of the non-structural/structural C pools are not 
+        ! presently in use but remain passed in for future use!
         call allometry(gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In
                        bleafmasgat, stemmassgat, stemmassgat_ns, & ! In
                        stemmassgat_s, rootmassgat, rootmassgat_ns, & ! In
