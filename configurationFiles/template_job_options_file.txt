@@ -16,7 +16,7 @@
     ! For site-level simulations as long as you provide meteorology on the same timestep as the model physics (typically 
     ! 30 minutes) your meteorology will be used as is. If you have no diffuse shortwave radiation file use 'NIL'.
       metFileFss = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/dswrf_v2_T63_1700_2018.nc',        !< location of the incoming total shortwave radiation meteorology file
-      metFileFsf = 'NIL',        !< location of the incoming diffuse shortwave radiation meteorology file (if none use 'NIL')
+      metFilefracFsf = 'NIL',        !< location of the incoming diffuse shortwave radiation meteorology file (if none use 'NIL')
       metFileFdl = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/dlwrf_v2_T63_1700_2018.nc',        !< location of the incoming longwave radiation meteorology file
       metFilePre = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/pre_v2_T63_1700_2018.nc',        !< location of the precipitation meteorology file
       metFileTa = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/tmp_v2_T63_1700_2018.nc'         !< location of the air temperature meteorology file

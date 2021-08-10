@@ -44,7 +44,7 @@ module modelStateDrivers
 
   real, dimension(:), allocatable :: metTime              !< The time from the Met file
   real, dimension(:), allocatable :: metFss               !< Incoming total shortwave radiation from metFile \f$[W m^{-2} ]\f$
-  real, dimension(:), allocatable :: metFsf               !< Incoming diffuse shortwave radiation from metFile \f$[W m^{-2} ]\f$
+  real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metPre               !< Precipitation from metFile \f$[kg m^{-2} s^{-1} ]\f$
   real, dimension(:), allocatable :: metTa                !< Air temperature from metFile (Celsius)
@@ -54,8 +54,8 @@ module modelStateDrivers
 
   integer :: metFssId                             !> netcdf file id for the incoming total shortwave radiation meteorology file
   character(80) :: metFssVarName                  !> Name of variable in file
-  integer :: metFsfId                             !> netcdf file id for the incoming total shortwave radiation meteorology file
-  character(80) :: metFsfVarName                  !> Name of variable in file
+  integer :: metfracFsfId                         !> netcdf file id for the incoming diffuse fraction of shortwave radiation meteorology file
+  character(80) :: metfracFsfVarName              !> Name of variable in file
   integer :: metFdlId                             !> netcdf file id for the incoming longwave radiation meteorology file
   character(80) :: metFdlVarName                  !> Name of variable in file
   integer :: metPreId                             !> netcdf file id for the precipitation meteorology file
@@ -126,7 +126,7 @@ contains
     init_file               => c_switch%init_file,            & !< character(350): 
     rs_file_to_overwrite    => c_switch%rs_file_to_overwrite, & !< character(350): 
     metFileFss              => c_switch%metFileFss,           & !< character(350): 
-    metFileFsf              => c_switch%metFileFsf,           & !< character(350): File name for the diffuse shortwave radiation input file
+    metFilefracFsf          => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     metFileFdl              => c_switch%metFileFdl,           & !< character(350): 
     metFilePre              => c_switch%metFilePre,           & !< character(350): 
     metFileTa               => c_switch%metFileTa,            & !< character(350): 
@@ -479,10 +479,10 @@ contains
     metFssVarName = ncGetVarName(metFssId)
 
     !> Check if we have a diffuse shortwave radiation file, if so do as the rest of the met vars
-    if (trim(metFileFsf) /= 'NIL') then
-      metFsfId    = ncOpen(metFileFsf,nf90_nowrite)
-      call checkTimeUnits(metFsfId,metFileFsf)  ! Check that the file has the expected time units      
-      metFsfVarName = ncGetVarName(metFsfId)
+    if (trim(metFilefracFsf) /= 'NIL') then
+      metfracFsfId    = ncOpen(metFilefracFsf,nf90_nowrite)
+      call checkTimeUnits(metfracFsfId,metFilefracFsf)  ! Check that the file has the expected time units      
+      metfracFsfVarName = ncGetVarName(metfracFsfId)
     end if 
 
     metFdlId    = ncOpen(metFileFdl,nf90_nowrite)
@@ -2190,7 +2190,7 @@ contains
     associate( &
     projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
                                                           !!          regions referenced by the indexes, not coordinates, when running a sub-region
-    metFileFsf        => c_switch%metFileFsf,           & !< character(350): File name for the diffuse shortwave radiation input file 
+    metFilefracFsf    => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file 
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
     readMetEndYear    => c_switch%readMetEndYear        & !< integer: Last year of meteorological forcing to read in from the met file 
     )
@@ -2303,7 +2303,7 @@ contains
     metTa(validTimestep),metQa(validTimestep),metUv(validTimestep),metPres(validTimestep))
 
     ! Only allocate the metFsf if we actually have that as an input file.
-    if (trim(metFileFsf) /= 'NIL' .and. .not. allocated(metFsf)) allocate(metFsf(validTimestep))
+    if (trim(metFilefracFsf) /= 'NIL' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
 
     ! NOTE: Carefully check that your incoming inputs are in the expected units !
 
@@ -2312,8 +2312,8 @@ contains
     ! var(time,lon,lat) from the perspective of fortran. Pay careful attention!
 
     metFss = ncGet1DVar(metFssId,trim(metFssVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
-    if (allocated(metFsf)) then
-      metFsf = ncGet1DVar(metFsfId,trim(metFsfVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
+    if (allocated(metfracFsf)) then
+      metfracFsf = ncGet1DVar(metfracFsfId,trim(metfracFsfVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     end if 
     metFdl = ncGet1DVar(metFdlId,trim(metFdlVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metPre = ncGet1DVar(metPreId,trim(metPreVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
@@ -2355,7 +2355,7 @@ contains
 
     associate( &
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
-    FSFROW => class_rot%FSFROW,      & !< real, dimension(:) : Diffuse shortwave radiation (if provided) \f$[W m^{-2} ]\f$ 
+    fracFSFROW => class_rot%fracFSFROW, & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$ 
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
@@ -2392,10 +2392,10 @@ contains
     !! from the larger variables that store the run's met data read in earlier.
     i = 1 ! always 1 offline
     FSSROW(I)   = metFss(metTimeIndex)
-    if (allocated(metFsf)) then 
-      FSFROW(I)  = metFsf(metTimeIndex)
+    if (allocated(metfracFsf)) then 
+      fracFSFROW(I)  = metfracFsf(metTimeIndex) 
     else
-      FSFROW(I) = -9999. ! Flag used to denote no real value. 
+      fracFSFROW(I) = -9999. ! Flag used to denote no real value. 
     end if 
     FDLROW(i)   = metFdl(metTimeIndex)
     PREROW(i)   = metPre(metTimeIndex)
@@ -2437,7 +2437,7 @@ contains
     FSSBROL(I,1) = FSVHROW(I)
     FSSBROL(I,2) = FSIHROW(I)
 
-    !if (allocated(metFsf)) then
+    !if (allocated(metfracFsf)) then
       ! If we have the diffuse radiation read in from an external file, we could assign it to the 
       ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
       ! I am not sure what would make the most sense for its various bands... JM July 2021

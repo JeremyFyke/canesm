@@ -22,7 +22,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                      afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! Out
                      
     use classicParams, only : eta, kappa, eta_peat, kappa_peat, kn, abszero, icc, &
-                             ignd, ican, omega, epsilonl, &
+                             ignd, ican, omega, epsilonl, epszero, &
                              epsilons, epsilonr, caleaf, castem, &
                              caroot, consallo, rtsrmin, rtsrmin_peat, aldrlfon, &
                              classpfts, nol2pfts, reindexPFTs, pi, ctempfts

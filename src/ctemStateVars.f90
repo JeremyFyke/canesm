@@ -104,7 +104,7 @@ module ctemStateVars
     integer :: fixedYearOBSWETF    !< set the year to use for observed wetland fraction if transientOBSWETF is false.
 
     character(350) :: metFileFss        !< location of the incoming total shortwave radiation meteorology file
-    character(350) :: metFileFsf        !< location of the incoming diffuse shortwave radiation meteorology file
+    character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
     character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
     character(350) :: metFilePre        !< location of the precipitation meteorology file
     character(350) :: metFileTa         !< location of the air temperature meteorology file

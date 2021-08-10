@@ -42,9 +42,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,intent(in),dimension(ilg,icc) :: ngleafmas       !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(in),dimension(ilg,icc) :: nstemmass       !< stem nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(in),dimension(ilg,icc) :: nrootmass       !< root nitrogen for each PFT, \f$g N m^{-2}\f$
-  real,intent(in),dimension(ilg) :: afrleaf_redu_nh     !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in),dimension(ilg) :: afrleaf_redu_sh     !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
-
+  
   real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
