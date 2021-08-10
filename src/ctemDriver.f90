@@ -599,7 +599,7 @@ contains
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
     real :: afrleaf_redu_sh(ilg)  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
     real :: deficit
-    real :: daylngth(ilg)         !< day length as a function of latitude
+    !real :: daylngth(ilg)         !< day length as a function of latitude
     real :: lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
     real :: lystemmassmax(ilg,icc)!< last year maximum of the stemmass
     real :: lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
@@ -867,10 +867,10 @@ contains
                   stemmass, stemmass_ns, stemmass_s, & ! In
                   rootmass, rootmass_ns,rootmass_s, & ! In
                   radj, sort, fcancmx, & ! In
-                  isand, THFC, THLW, & ! In
-                  afrleaf, afrstem, afrroot, & ! Out
-                  wtstatus, ltstatus, afrleaf_redu_nh, & ! Out
-                  afrleaf_redu_sh, daylngth) ! Out
+                  isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
+                  afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
+                  !afrleaf_redu_nh, afrleaf_redu_sh) ! Out
+!                  afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
@@ -891,7 +891,7 @@ contains
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
     call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, &! In
+                  thliq, THLW, THFC, ta, ipeatland, &! In
                   pheanveg, iday, radj, roottemp, useTracer, &! In
                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
@@ -944,7 +944,7 @@ contains
                   rootmass_ns, rootmass_s, ailcg, gleafmas, & ! In
                   gleafmas_ns, gleafmas_s, & ! In
                   bleafmas, il1, il2, ilg, & ! In
-                  leapnow, iday, sort, fcancmx, & ! In
+                  leapnow, iday, sort, fcancmx, ipeatland, & ! In
                   useTracer, tracerStemMass, tracerRootMass, tracerGLeafMass, & ! In
                   lystmmas, lyrotmas, tymaxlai, grwtheff, & ! In/Out
                   stemltrm, stemltrm_ns, stemltrm_s, rootltrm, & ! Out
@@ -1104,7 +1104,8 @@ contains
     if (Ncycle_on) then
 
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
-                        isand, iday, radj, daylngth, lfstatus, THFC, &
+                        isand, iday, radj, dayl, lfstatus, THFC, &
+                        !isand, iday, radj, daylngth, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
                         CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilpH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &

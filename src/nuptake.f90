@@ -7,7 +7,6 @@
 subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                    thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, & ! In
                    stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, & ! In
-                   afrleaf_redu_nh, afrleaf_redu_sh, & ! In
                    nrootmass, nh4_mass, no3_mass, & ! In/Out
                    ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
                    ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4, & !Out

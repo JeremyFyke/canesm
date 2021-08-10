@@ -301,7 +301,6 @@ contains
         WTRSROW(I) = WTRSROW(I) + WTRSROT(I,M) * FAREROT(I,M)
         WTRGROW(I) = WTRGROW(I) + WTRGROT(I,M) * FAREROT(I,M)
         DRROW(I) = DRROW(I) + DRROT(I,M) * FAREROT(I,M)
-        ! wtableROW(I)=wtableROW(I)+wtableROT(I,M)*FAREROT(I,M)  ! FLAG
         ILMOROW(I) = ILMOROW(I) + ILMOROT(I,M) * FAREROT(I,M)
         UEROW(I) = UEROW(I) + UEROT(I,M) * FAREROT(I,M)
         HBLROW(I) = HBLROW(I) + HBLROT(I,M) * FAREROT(I,M)
@@ -610,7 +609,7 @@ contains
     real, allocatable, dimension(:) :: TSNOACC !< Snowpack temperature [K]
     real, allocatable, dimension(:) :: UVACC   !< Wind speed \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:) :: WSNOACC !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: WTBLACC !< Depth of water table in soil [m]
+    real, allocatable, dimension(:) :: wtableACC !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: ALTOTACC !< Broadband albedo [-]
     real, allocatable, dimension(:) :: ALSNOACC !< Snow albedo [-]
     real, allocatable, dimension(:,:) :: TBARACC  !< Temperature of soil layers [K] (accumulated)
@@ -666,34 +665,35 @@ contains
     FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
     dlzwrot   => class_rot%dlzwrot,                     & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
     ZPNDROT   => class_rot%ZPNDROT,                     & !< real, dimension(:,:) : Depth of ponded water [m]
-    PREACC_M  => class_rot%PREACC_M,                    & !< real, dimension(:,:) : Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated) 
-    GTACC_M   => class_rot%GTACC_M,                     & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] (accumulated) 
-    QEVPACC_M => class_rot%QEVPACC_M,                   & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated) 
-    HFSACC_M  => class_rot%HFSACC_M,                    & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated) 
-    HMFNACC_M => class_rot%HMFNACC_M,                   & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ (accumulated) 
-    ROFACC_M  => class_rot%ROFACC_M,                    & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
+    wtableROT => class_rot%wtableROT,                   & !< real, dimension(:,:) : Depth to water table [m]
+    PREACC_M  => class_rot%PREACC_M,                    & !< real, dimension(:,:) : Surface precipitation rate \f$[kg m^{-2} ]\f$ (accumulated)
+    GTACC_M   => class_rot%GTACC_M,                     & !< real, dimension(:,:) : Diagnosed effective surface black-body temperature [K] (accumulated)
+    QEVPACC_M => class_rot%QEVPACC_M,                   & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
+    HFSACC_M  => class_rot%HFSACC_M,                    & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ (accumulated)
+    HMFNACC_M => class_rot%HMFNACC_M,                   & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$ (accumulated)
+    ROFACC_M  => class_rot%ROFACC_M,                    & !< real, dimension(:,:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFSACC_M => class_rot%ROFSACC_M,                   & !< real, dimension(:,:) : Interflow from sides of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFBACC_M => class_rot%ROFBACC_M,                   & !< real, dimension(:,:) : Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFCACC_M => class_rot%ROFCACC_M,                   & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFNACC_M => class_rot%ROFNACC_M,                   & !< real, dimension(:,:) : Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated) 
-    OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated) 
-    WTBLACC_M => class_rot%WTBLACC_M,                   & !< real, dimension(:,:) : 
-    TBARACC_M => class_rot%TBARACC_M,                   & !< real, dimension(:,:,:) : Temperature of soil layers [K] (accumulated) 
-    THLQACC_M => class_rot%THLQACC_M,                   & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated) 
-    THICACC_M => class_rot%THICACC_M,                   & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated) 
-    ALVSACC_M => class_rot%ALVSACC_M,                   & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] (accumulated) 
-    ALIRACC_M => class_rot%ALIRACC_M,                   & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] (accumulated) 
-    RHOSACC_M => class_rot%RHOSACC_M,                   & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ (accumulated) 
-    TSNOACC_M => class_rot%TSNOACC_M,                   & !< real, dimension(:,:) : Snowpack temperature [K] (accumulated) 
-    WSNOACC_M => class_rot%WSNOACC_M,                   & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ (accumulated) 
-    TCANACC_M => class_rot%TCANACC_M,                   & !< real, dimension(:,:) : Vegetation canopy temperature [K] (accumulated) 
-    RCANACC_M => class_rot%RCANACC_M,                   & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated) 
-    SCANACC_M => class_rot%SCANACC_M,                   & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated) 
-    GROACC_M  => class_rot%GROACC_M,                    & !< real, dimension(:,:) : Vegetation growth index [ ] (accumulated) 
-    FSINACC_M => class_rot%FSINACC_M,                   & !< real, dimension(:,:) : Shortwave radiation \f$[W m^{-2} ]\f$ (accumulated) 
-    FLINACC_M => class_rot%FLINACC_M,                   & !< real, dimension(:,:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated) 
-    TAACC_M   => class_rot%TAACC_M,                     & !< real, dimension(:,:) : Air temperature at reference height [K] (accumulated) 
+    SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
+    OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    wtableACC_M => class_rot%wtableACC_M,                   & !< real, dimension(:,:) : Depth of water table in soil [m]
+    TBARACC_M => class_rot%TBARACC_M,                   & !< real, dimension(:,:,:) : Temperature of soil layers [K] (accumulated)
+    THLQACC_M => class_rot%THLQACC_M,                   & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
+    THICACC_M => class_rot%THICACC_M,                   & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated)
+    ALVSACC_M => class_rot%ALVSACC_M,                   & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] (accumulated)
+    ALIRACC_M => class_rot%ALIRACC_M,                   & !< real, dimension(:,:) : Diagnosed total near-infrared albedo of land surface [ ] (accumulated)
+    RHOSACC_M => class_rot%RHOSACC_M,                   & !< real, dimension(:,:) : Density of snow \f$[kg m^{-3}]\f$ (accumulated)
+    TSNOACC_M => class_rot%TSNOACC_M,                   & !< real, dimension(:,:) : Snowpack temperature [K] (accumulated)
+    WSNOACC_M => class_rot%WSNOACC_M,                   & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ (accumulated)
+    TCANACC_M => class_rot%TCANACC_M,                   & !< real, dimension(:,:) : Vegetation canopy temperature [K] (accumulated)
+    RCANACC_M => class_rot%RCANACC_M,                   & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
+    SCANACC_M => class_rot%SCANACC_M,                   & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ (accumulated)
+    GROACC_M  => class_rot%GROACC_M,                    & !< real, dimension(:,:) : Vegetation growth index [ ] (accumulated)
+    FSINACC_M => class_rot%FSINACC_M,                   & !< real, dimension(:,:) : Shortwave radiation \f$[W m^{-2} ]\f$ (accumulated)
+    FLINACC_M => class_rot%FLINACC_M,                   & !< real, dimension(:,:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ (accumulated)
+    TAACC_M   => class_rot%TAACC_M,                     & !< real, dimension(:,:) : Air temperature at reference height [K] (accumulated)
     ZPNDACC_M => class_rot%ZPNDACC_M,                   & !< real, dimension(:,:) : Depth of ponded water [m] (accumulated)
     !         UVACC_M  => class_rot%UVACC_M,            & !< real, dimension(:,:) : 
     !         PRESACC_M => class_rot%PRESACC_M,         & !< real, dimension(:,:) : 
@@ -732,7 +732,7 @@ contains
         ROFCACC_M(I,M) = ROFCACC_M(I,M) + ROFCROT(I,M)
         ROFNACC_M(I,M) = ROFNACC_M(I,M) + ROFNROT(I,M)
         OVRACC_M(I,M) = OVRACC_M(I,M) + ROFOROT(I,M)
-        ! WTBLACC_M(I,M)=WTBLACC_M(I,M)+wtableROT(I,M)  ! FLAG fix !
+        wtableACC_M(I,M)=wtableACC_M(I,M)+wtableROT(I,M)  
         do J = 1,IGND
           TRANSPACC_M(I,M) = TRANSPACC_M(I,M) + QFCROT(I,M,J)
           TBARACC_M(I,M,J) = TBARACC_M(I,M,J) + TBARROT(I,M,J)
@@ -776,7 +776,7 @@ contains
         RHOSACC(nltest),ROFACC(nltest),ROFBACC(nltest),ROFCACC(nltest), &
         ROFNACC(nltest),ROFSACC(nltest),SCANACC(nltest),SNOACC(nltest), &
         TAACC(nltest),TCANACC(nltest),TRANSPACC(nltest),TSNOACC(nltest), &
-        UVACC(nltest),WSNOACC(nltest),WTBLACC(nltest),ALTOTACC(nltest), &
+        UVACC(nltest),WSNOACC(nltest),wtableACC(nltest),ALTOTACC(nltest), &
         ZPNDACC(nltest),TBARACC(nltest,ignd),THLQACC(nltest,ignd), &
         THICACC(nltest,ignd),ALSNOACC(nltest))
       ! UVACC_M,PRESACC_M,QAACC_M
@@ -789,7 +789,7 @@ contains
       ROFSACC(:) = 0.0 ;  ROFBACC(:) = 0.0 ; ROFCACC(:) = 0.0 ;  ROFNACC(:) = 0.0
       SCANACC(:) = 0.0 ;   SNOACC(:) = 0.0 ; TAACC(:) = 0.0   ; TCANACC(:) = 0.0
       TRANSPACC(:) = 0.0 ; TSNOACC(:) = 0.0 ; UVACC(:) = 0.0 ;   WSNOACC(:) = 0.0
-      WTBLACC(:) = 0.0 ; ALTOTACC(:) = 0.0 ; THLQACC(:,:) = 0.0 ; THICACC(:,:) = 0.0
+      wtableACC(:) = 0.0 ; ALTOTACC(:) = 0.0 ; THLQACC(:,:) = 0.0 ; THICACC(:,:) = 0.0
       TBARACC(:,:) = 0.0 ; ZPNDACC(:) = 0.0 ;   ALSNOACC(:) = 0.0
 
 
@@ -810,7 +810,7 @@ contains
           ROFBACC(I) = ROFBACC(I) + ROFBACC_M(I,M) * FAREROT(I,M)
           ROFCACC(I) = ROFCACC(I) + ROFCACC_M(I,M) * FAREROT(I,M)
           ROFNACC(I) = ROFNACC(I) + ROFNACC_M(I,M) * FAREROT(I,M)
-          WTBLACC(I) = WTBLACC(I) + WTBLACC_M(I,M) * FAREROT(I,M)
+          wtableACC(I) = wtableACC(I) + wtableACC_M(I,M) * FAREROT(I,M)
           ALTOTACC(I) = ALTOTACC(I) + ALTOTACC_M(I,M) * FAREROT(I,M)
           ALSNOACC(I) = ALSNOACC(I) + ALSNOACC_M(I,M) * FAREROT(I,M)
           do J = 1,IGND
@@ -889,6 +889,8 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofnacc_d',timeStamp,'mrron', [ROFNACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'zpndacc_d',timeStamp,'zpond', [ZPNDACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snm_d' ,timeStamp,'snm', [HMFNACC(I)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'wtdacc_d',timeStamp,'wtd', [wtableACC(I)/REAL(NDAY)])
+        
         !                 !                 BEG=FSSTAR+FLSTAR-QH-QE
 
         ! Below are obviously not daily ones but I copy in as a reminder of what likely will be put out daily.
@@ -941,7 +943,6 @@ contains
       ! !                 HMFNACC(I)=HMFNACC(I)/REAL(NDAY)
       ! !                 ROFACC(I)=ROFACC(I)
       ! !                 OVRACC(I)=OVRACC(I)
-      ! !                 WTBLACC(I)=WTBLACC(I)/REAL(NDAY)
       ! !                 do J=1,IGND
       ! !                     TBARACC(I,J)=TBARACC(I,J)/REAL(NDAY)
       ! !                     THLQACC(I,J)=THLQACC(I,J)/REAL(NDAY)
@@ -1005,7 +1006,6 @@ contains
       ! !                     HMFNACC_M(I,M)=HMFNACC_M(I,M)/REAL(NDAY)
       ! !                     ROFACC_M(I,M)=ROFACC_M(I,M)   ! became [kg m-2 day-1] instead of [kg m-2 s-1
       ! !                     OVRACC_M(I,M)=OVRACC_M(I,M)   ! became [kg m-2 day-1] instead of [kg m-2 s-1]
-      ! !                     WTBLACC_M(I,M)=WTBLACC_M(I,M)/REAL(NDAY)
       ! !
       ! !                     IF (FSINACC_M(I,M)>0.0) THEN
       ! !                         ALVSACC_M(I,M)=ALVSACC_M(I,M)/(FSINACC_M(I,M)*0.5)
@@ -1075,7 +1075,7 @@ contains
       deallocate(ALIRACC, ALVSACC, EVAPACC, FLINACC, FLUTACC, FSINACC, GROACC, GTACC, &
       HFSACC, HMFNACC, OVRACC, PREACC, PRESACC, QAACC, QEVPACC, RCANACC, &
       RHOSACC, ROFACC, SCANACC, SNOACC, TAACC, TCANACC, TSNOACC, UVACC, &
-      WSNOACC, WTBLACC, ALTOTACC, GROUNDEVAP, CANOPYEVAP, TRANSPACC, ZPNDACC, &
+      WSNOACC, wtableACC, ALTOTACC, GROUNDEVAP, CANOPYEVAP, TRANSPACC, ZPNDACC, &
       ROFBACC, ROFCACC, ROFNACC, ROFSACC, TBARACC, THLQACC, THICACC, ALSNOACC)
       ! UVACC_M, PRESACC_M, QAACC_M
 

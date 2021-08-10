@@ -19,7 +19,7 @@ contains
                        rootmass, rootmass_ns, rootmass_s, & ! In
                        ailcg, gleafmas, gleafmas_ns, gleafmas_s, & ! In
                        bleafmas, il1, il2, ilg, & ! In
-                       leapnow, iday, sort, fcancmx, & ! In
+                       leapnow, iday, sort, fcancmx, ipeatland, & ! In
                        useTracer, tracerStemMass, tracerRootMass, tracerGLeafMass, & ! In
                        lystmmas, lyrotmas, tymaxlai, grwtheff, & ! In/Out
                        stemltrm, stemltrm_ns, stemltrm_s, & ! Out
@@ -44,7 +44,7 @@ contains
     !                     vegetation dies due to reduced growth efficiency
     !                     or due to aging (the intrinsic mortality)
     !
-    use classicParams, only : icc, kk, zero, mxmortge, kmort1, maxage
+    use classicParams, only : icc, kk, zero, mxmortge, kmort1, maxage, maxage_peat
 
     implicit none
 
@@ -52,6 +52,7 @@ contains
     integer, intent(in) :: il1    !< il1=1
     integer, intent(in) :: il2    !< il2=ilg
     integer, intent(in) :: iday   !< day of the year
+    integer, intent(in) :: ipeatland(ilg) !< Peatland flag, non-peatlands are 0.
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
     !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
     !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
@@ -164,7 +165,11 @@ contains
       do i = il1,il2
         if (fcancmx(i,j) > 0.0) then
           if (maxage(n) > zero) then
-            intrmort(i,j) = 1.0 - exp( - 4.605 / maxage(n))
+            if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
+              intrmort(i,j) = 1.0 - exp( - 4.605 / maxage(n))
+            else !peatlands
+              intrmort(i,j) = 1.0 - exp( - 4.605 / maxage_peat(n))
+            end if 
           else
             intrmort(i,j) = 0.0
           end if

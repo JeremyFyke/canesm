@@ -12,7 +12,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
-                       re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
+                       re_alloc_sr2l, ailcg, lfthrs, co2conc,  & ! In
                        lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltresveg, & ! In
                        scresveg, dayl, dayl_max, psisat, bi, & ! In
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
@@ -724,7 +724,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   call nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, & ! In
                gleafmas, stemmass, rootmass, ngleafmas, nstemmass, & ! In
-               lfstatus, iday, afrleaf_redu_nh,  afrleaf_redu_sh, & ! In
+               lfstatus, iday, & ! In
                nrootmass, nh4_mass, no3_mass, & ! In/Out
                ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
                ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4, & !Out
