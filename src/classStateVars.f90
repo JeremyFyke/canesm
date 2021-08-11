@@ -1860,6 +1860,8 @@ contains
       class_gat%WTRSGAT(K) = 0.0
       class_gat%WTRGGAT(K) = 0.0
       class_gat%DRGAT  (K) = 0.0
+      class_gat%DSL    (K) = 0.0
+      class_gat%DSLC   (K) = 0.0
     end do ! loop 330
 
     do L = 1,IGND ! loop 334

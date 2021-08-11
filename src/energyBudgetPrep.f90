@@ -452,9 +452,9 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
     Dv(I)     = 0.
     PHIAIR(I) = 0.
     TAU(I)    = 0.
-    DSL(I)    = 0.
+    ! DSL(I)    = 0.
     RSOIL(I)  = 0.
-    DSLC(I)    = 0.
+    ! DSLC(I)    = 0.
     RSOILC(I)  = 0.
   end do ! loop 100
   !
