@@ -866,8 +866,6 @@ contains
                   radj, sort, fcancmx, & ! In
                   isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
                   afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
-                  !afrleaf_redu_nh, afrleaf_redu_sh) ! Out
-!                  afrleaf_redu_nh, afrleaf_redu_sh, daylngth) ! Out
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In

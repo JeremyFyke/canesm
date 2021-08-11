@@ -224,7 +224,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     do j = 1,icc ! loop 430
       do i = il1,il2 ! loop 440
         if (fcancmx(i,j) > 0.0) then
-          !if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) then
           if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! FLAG: EC - precision dependent
             write(6,2000) i,j,(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j))
 2000        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions not adding to one. sum  = ',e14.7)
@@ -584,8 +583,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     leafns2s_stp(:,:) = 0.0 
     stemns2s_stp(:,:) = 0.0
     rootns2s_stp(:,:) = 0.0
-    !nppvgstp(:,:)     = 0.0
-
+   
     convertUnits = deltat / 963.62
 
     !>
@@ -738,9 +736,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         rootns2s(i,j) = rootns2s_stp(i,j) * (1. / convertUnits)
 
         ! updating pools
-        gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
-        stemmass(i,j) = stemmass(i,j) + ntchsveg(i,j)
-        rootmass(i,j) = rootmass(i,j) + ntchrveg(i,j)
+        !gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
+        !stemmass(i,j) = stemmass(i,j) + ntchsveg(i,j)
+        !rootmass(i,j) = rootmass(i,j) + ntchrveg(i,j)
 
         if (useTracer > 0) then
           tracerGLeafMass(i,j) = tracerGLeafMass(i,j) + ntchlTracer
@@ -758,7 +756,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               !gleafmas_ns(i,j) = gleafmas_ns(i,j)
               gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
            else if ((gleafmas_s(i,j) + ntchlveg(i,j)) < 0.0 .and. abs(ntchlveg(i,j)) < zero) then
-              gleafmas(i,j)    = gleafmas(i,j)- ntchlveg(i,j)
+              gleafmas(i,j)    = gleafmas(i,j) - ntchlveg(i,j)
               ntchlveg(i,j)    = 0.0
              ! gleafmas_ns(i,j) = gleafmas_ns(i,j)
              ! gleafmas_s(i,j)  = gleafmas_s(i,j)
@@ -775,6 +773,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
            gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
         end if
         !
+        !> Leaf updates are now complete so recreate the total leaf pool
+        gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
         if (stemmass_ns(i,j) - stemns2s_stp(i,j) + ntchsveg(i,j) < 0.0 .and. &
            stemns2s_stp(i,j) == 0.0 .and. ntchsveg(i,j) < 0.0 ) then
            if ((stemmass_s(i,j) + ntchsveg(i,j)) >= 0.0) then
@@ -796,6 +797,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
            stemmass_s(i,j)  = stemmass_s(i,j)  + stemns2s_stp(i,j)
         end if
         !
+        !> Stem updates are now complete so recreate the total stem pool
+        stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
+
         if (rootmass_ns(i,j) - rootns2s_stp(i,j) + ntchrveg(i,j) < 0.0 .and. &
            rootns2s_stp(i,j) == 0.0 .and. ntchrveg(i,j) < 0.0 ) then
            if ((rootmass_s(i,j) + ntchrveg(i,j)) >= 0.0) then
@@ -817,6 +821,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
            rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
         end if
         !
+        !> Root updates are now complete so recreate the total root pool
+        rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
+
         ! Converting  to u-mol c/m^2.day
            leafns2s(i,j) = leafns2s_stp(i,j) * 963.62
            stemns2s(i,j) = stemns2s_stp(i,j) * 963.62
@@ -871,15 +878,42 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         !! rootmass to zero if they get too small
         !!
         if (bleafmas(i,j) < zero) bleafmas(i,j) = 0.0
-        if (gleafmas(i,j) < zero) gleafmas(i,j) = 0.0
-        if (gleafmas_ns(i,j) < zero) gleafmas_ns(i,j) = 0.0
-        if (gleafmas_s(i,j) < zero) gleafmas_s(i,j) = 0.0
-        if (stemmass(i,j) < zero) stemmass(i,j) = 0.0
-        if (stemmass_ns(i,j) < zero) stemmass_ns(i,j) = 0.0
-        if (stemmass_s(i,j) < zero) stemmass_s(i,j) = 0.0
-        if (rootmass(i,j) < zero) rootmass(i,j) = 0.0
-        if (rootmass_ns(i,j) < zero) rootmass_ns(i,j) = 0.0
-        if (rootmass_s(i,j) < zero) rootmass_s(i,j) = 0.0
+        ! green leaf
+        if (gleafmas_ns(i,j) < zero) then 
+          gleafmas(i,j) = gleafmas(i,j) - gleafmas_ns(i,j)
+          gleafmas_ns(i,j) = 0.0
+        end if 
+        if (gleafmas_s(i,j) < zero) then 
+          gleafmas(i,j) = gleafmas(i,j) - gleafmas_s(i,j)
+          gleafmas_s(i,j) = 0.0
+        end if       
+        if (gleafmas(i,j) < zero) then 
+          gleafmas(i,j) = 0.0 ; gleafmas_ns(i,j) = 0.0 ; gleafmas_s(i,j) = 0.0
+        end if 
+        ! stem
+        if (stemmass_ns(i,j) < zero) then 
+          stemmass(i,j) = stemmass(i,j) - stemmass_ns(i,j)
+          stemmass_ns(i,j) = 0.0
+        end if 
+        if (stemmass_s(i,j) < zero) then 
+          stemmass(i,j) = stemmass(i,j) - stemmass_s(i,j)
+          stemmass_s(i,j) = 0.0
+        end if       
+        if (stemmass(i,j) < zero) then 
+          stemmass(i,j) = 0.0 ; stemmass_ns(i,j) = 0.0 ; stemmass_s(i,j) = 0.0
+        end if 
+        ! root
+        if (rootmass_ns(i,j) < zero) then 
+          rootmass(i,j) = rootmass(i,j) - rootmass_ns(i,j)
+          rootmass_ns(i,j) = 0.0
+        end if 
+        if (rootmass_s(i,j) < zero) then 
+          rootmass(i,j) = rootmass(i,j) - rootmass_s(i,j)
+          rootmass_s(i,j) = 0.0
+        end if       
+        if (rootmass(i,j) < zero) then 
+          rootmass(i,j) = 0.0 ; rootmass_ns(i,j) = 0.0 ; rootmass_s(i,j) = 0.0
+        end if 
 
         if (useTracer > 0) then
           if (bleafmas(i,j) < zero) tracerBLeafMass(i,j) = 0.0
@@ -887,7 +921,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (stemmass(i,j) < zero) tracerStemMass(i,j) = 0.0
           if (rootmass(i,j) < zero) tracerRootMass(i,j) = 0.0
         end if
-
 
       end do ! loop 610
     end do ! loop 600

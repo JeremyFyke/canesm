@@ -170,7 +170,7 @@ contains
 
       totlon = ncGetDimLen(initid,'lon')
       totlat = ncGetDimLen(initid,'lat')
-
+     
       allocate(myDomain%allLonValues(totlon),myDomain%allLatValues(totlat))
 
       !> Read in the coordinate variables from the initialization file.      
@@ -421,11 +421,12 @@ contains
     call ncReDef(rsid)
     call ncPutAtt(rsid,nf90_global,'row_bounds',charvalues = trim(row_bounds))
     call ncEndDef(rsid)
-
+    
     if (ctem_on) then
       co2id = ncOpen(CO2File,nf90_nowrite)
       call checkTimeUnits(co2id,CO2File)  ! Check that the file has the expected time units      
       co2VarName = ncGetVarName(co2id)
+      
       if (doMethane) then
         ch4id = ncOpen(CH4File,nf90_nowrite)
         call checkTimeUnits(ch4id,CH4File)  ! Check that the file has the expected time units      
@@ -447,6 +448,7 @@ contains
         popid = ncOpen(POPDFile,nf90_nowrite)
         call checkTimeUnits(popid,POPDFile)  ! Check that the file has the expected time units      
         popVarName = ncGetVarName(popid)
+      
         lghtid = ncOpen(LGHTFile,nf90_nowrite)
         call checkTimeUnits(lghtid,LGHTFile)  ! Check that the file has the expected time units      
         lghtVarName = ncGetVarName(lghtid)
@@ -472,14 +474,14 @@ contains
         depVarName = ncGetVarName(depid)
       end if
     end if
-
+    
     !> Open the meteorological forcing files and find the variable name in the file
     metFssId    = ncOpen(metFileFss,nf90_nowrite)
     call checkTimeUnits(metFssId,metFileFss)  ! Check that the file has the expected time units      
     metFssVarName = ncGetVarName(metFssId)
 
     !> Check if we have a diffuse shortwave radiation file, if so do as the rest of the met vars
-    if (trim(metFilefracFsf) /= 'NIL') then
+    if (trim(metFilefracFsf) /= '') then
       metfracFsfId    = ncOpen(metFilefracFsf,nf90_nowrite)
       call checkTimeUnits(metfracFsfId,metFilefracFsf)  ! Check that the file has the expected time units      
       metfracFsfVarName = ncGetVarName(metfracFsfId)
@@ -2303,7 +2305,7 @@ contains
     metTa(validTimestep),metQa(validTimestep),metUv(validTimestep),metPres(validTimestep))
 
     ! Only allocate the metFsf if we actually have that as an input file.
-    if (trim(metFilefracFsf) /= 'NIL' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
+    if (trim(metFilefracFsf) /= '' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
 
     ! NOTE: Carefully check that your incoming inputs are in the expected units !
 
