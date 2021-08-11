@@ -139,7 +139,7 @@ echo "compile_nemo=$compile_nemo"
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
-    canesm_src="$(pwd)/canesm"
+    canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
     cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
 else 
