@@ -1,7 +1,15 @@
+Forking CanESM
+==============
+
+For generic information on forking, see :ref:`Forking workflow references <Forking workflow references>`.
+
 Creating Your Forks
 -------------------
-As part of a forking workflow, the first thing you need to do is create your forks! 
-To do so, follow the steps below:
+As part of a forking workflow, the first thing you need to do is create your forks! whether
+you intend to modify them or not, forks must be taken for each and every submodule.
+To do so, follow the steps below. 
+
+.. note:: You only need to fork the repositories once! Thereafter you can interact with you forks as needed. 
 
 1. Navigate to the `CanESM Repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_ 
    and fork the repository into your namespace by clicking the "Fork" button on the project dashboard
@@ -41,9 +49,11 @@ To do so, follow the steps below:
    - `CanDIAG <https://gitlab.science.gc.ca/CanESM/CanDIAG>`_
    - `CanNEMO <https://gitlab.science.gc.ca/CanESM/CanNEMO>`_
 
-   and repeating the above process. **Note**: if you do not do this, and
-   you try to navigate to the submodules from within your fork, you will
-   see a "Not Found" error, as the pages haven't been created yet.
+.. WARNING::
+
+   If you fail to fork all of the submodules, this will be fatal for 
+   usability. If you try to navigate to a submodule from within your
+   fork and you get a "Not Found" error, you haven't forked the repository.
 
 3. (*recommended*) Disable the build feature for your forks.
 
@@ -88,10 +98,6 @@ To do so, follow the steps below:
 
 Interacting With the Main Repo (and other remotes)
 --------------------------------------------------
-.. note:: 
-
-    Should we add a section on altering remotes of an existing repo?
-
 Due to using a forked workflow model, ``CanESM`` contributors need to be comfortable 
 interacting with multiple remotes. This section provides specific examples and details
 about some of the common operations developers will need to do. 
@@ -256,132 +262,6 @@ on remote ``remote2``, onto their local ``branchB``, the sequence of commands wo
 Other Considerations
 --------------------
 
-(Internal Use Only) Launching runs from your fork
-"""""""""""""""""""""""""""""""""""""""""""""""""
-As stated :ref:`here <Working with CanESM Forks>`, all production runs are still required
-to happen from the main repository, after user updates have been merged into ``develop_canesm``.
-However, during the development process, developers will want to test the changes on their forks. 
-
-Fortunately, the process for doing so remains almost identical to that laid out
-:ref:`here <Setting up a run>`, except that an additional argument must be given 
-to ``setup-canesm``. Specifically, the remote url must be given via the ``repo=``
-argument, for example:
-
-.. code-block:: text
-
-    setup-canesm runid=myrun config=ESM ver=mybranch repo=git@gitlab.science.gc.ca:sci123/CanESM5.git
-
-After this one difference, the rest of the instructions remaing the same. 
-
-.. note::
-
-    If the ``repo=`` flag is not given to ``setup-canesm``, it defaults to using
-    ``repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git``.
-
-(Internal Use Only) Retrieving old branches from pre-forking repo
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-The ``CanESM`` development team moved to a forked workflow in the summer of
-2020. As part of this effort the main repo has had all user branches removed,
-as users should now be creating their own branches on their personal fork.
-Nevertheless, many users may have branches that were on the main repo which
-they'd like to retrieve and place in their personal fork. Fortunately, prior to
-deleting all user branches, the main repository was backed up by forking it
-into `scrd105's namespace <https://gitlab.science.gc.ca/scrd105/CanESM5>`_
-
-As such, **if internal developers would like to retrieve old branches from this
-repo, they should**
-
-**1**. Add the backup as a new remote:
-
-   .. code-block:: text
-
-       git sremote scrd105 backup
-
-   at this point, if the desired branch exists in **all** repos, proceed
-   with the "**\*a**" steps directly below. If it only exists in a subset, jump to the 
-   "**\*b**" steps.
-
-**2a**. Fetch information on the desired branch:
-
-    .. code-block:: text
-
-        git sfetch backup desired_branch
-
-    .. note::
-
-        If you see:
-
-        .. code-block:: text
-
-            fatal: Couldn't find remote ref desired_branch
-
-        jump to the "**\*b**" steps, as your branch must not exist in all repos.
-
-**3a**. Checkout the desired branch across all repos:
-
-    .. code-block:: text
-
-        git scheckout desired_branch
-
-    which should produce messages like
-
-    .. code-block:: text
-
-        Branch 'desired_branch' set up to track remote branch 'desired_branch' from 'backup'.
-
-**4a**. Push the branch to your fork and set the tracking branch.
-
-    By checking out the branch, all you've done is make the branch exist in your local on-disk repository.
-    You need to push to your fork, which here we assume is ``origin``.
-
-    .. code-block:: text
-
-        git spush origin desired_branch
-
-    After this, the branch will now exist on your fork and you can use it to create new branches/runs. However,
-    it should be noted that when checking out this branch locally, your on-disk repo will think the 
-    "remote tracking branch" still exists on the ``backup`` remote. This can be seen through ``git status``:
-
-    .. code-block:: shell
-
-         >> git status
-         On branch desired_branch
-         Your branch is up to date with 'backup/desired_branch'. # note the presence of 'backup' here
-
-    To make it so the local branch now tracks the version you pushed up to your fork, you need to run
-
-    .. code-block:: shell
-
-        # at the super repo level
-        git branch desired_branch -u origin/desired_branch # set the "upstream" branch in the super repo
-        git submodule foreach "git branch desired_branch -u origin/desired_branch" # for each submodule
-
-**2b**. Determine what repos your branch exists in.
-
-    If your branch doesn't exist in all repos (if it *does* you only need to follow the "**\*a**" steps above)
-    you first need to determine what repos it *does* exist in. To do this, execute
-
-    .. code-block::
-
-        # at the super repo level
-        branch_name=desired_branch
-        git fetch backup $branch_name > /dev/null 2>&1 && echo "fetched $branch_name in the super repo" || echo "$branch_name doesn't exist in the super repo"
-        git submodule foreach "git fetch backup $branch_name 2> /dev/null && echo fetched $branch_name in \$name || echo $branch_name DOESNT EXIST IN \$name"
-
-    **taking note of where the branch exists!**
-
-**3b**. For each repo that the branch *does* exist in, checkout, push, and set the upstream branch
-
-    Using the results from **2b** above, you will need to navigate to *each* repo manually and run
-    the following commands:
-
-    .. code-block::
-
-        cd REPO_NAME # the super repo, or any of the components
-        git checkout $branch_name                           # check it out
-        git push origin $branch_name                        # push to new remote
-        git branch $branch_name -u origin/${branch_name}    # update the tracking branch
-
 Allowing other developers/accounts to push to your fork
 """""""""""""""""""""""""""""""""""""""""""""""""""""""
 Some users often end up using multiple accounts to interact with the same
@@ -412,3 +292,25 @@ With that said, to add additional accounts:
 4. Select "Add to Project"
 
 and thats it! **Again, this need to be done for each repo.**
+
+(Internal Use Only) Launching runs from your fork
+"""""""""""""""""""""""""""""""""""""""""""""""""
+As stated :ref:`here <CanESM development workflow>`, all production runs are still required
+to happen from the main repository, after user updates have been merged into ``develop_canesm``.
+However, during the development process, developers will want to test the changes on their forks. 
+
+Fortunately, the process for doing so remains almost identical to that laid out
+:ref:`here <Setting up a run>`, except that an additional argument must be given 
+to ``setup-canesm``. Specifically, the remote url must be given via the ``repo=``
+argument, for example:
+
+.. code-block:: text
+
+    setup-canesm runid=myrun config=ESM ver=mybranch repo=git@gitlab.science.gc.ca:sci123/CanESM5.git
+
+After this one difference, the rest of the instructions remaing the same. 
+
+.. note::
+
+    If the ``repo=`` flag is not given to ``setup-canesm``, it defaults to using
+    ``repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git``.
