@@ -505,7 +505,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
       RBINV(I) = RBCOEF(I) * SQRT(VAC(I))
       if (RBINV(I) <= 0.) call errorHandler('energBalVegSolve',0)
       ! If RBINV is <= 0, it is possible your INI file is missing
-      ! the PAIMIN and PAIMAX values.
+      ! the PAIMIN and PAIMAX values. Or your vegetation height is 
+      ! taller than the measurement height (ZRFM)
       RB(I) = 1.0 / RBINV(I)
       TZERO(I) = TGND(I)
       TCANO(I) = TCAN(I)
