@@ -214,8 +214,6 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
                       end if
                    end if
 
-                 !end if
-
              case ('GrassC3 ','GrassC4 ','Sedge   ')
 
                  temp_cn = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
