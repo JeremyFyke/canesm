@@ -5,7 +5,7 @@
 
 
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, & ! In
-                       iday, radj, daylngth, lfstatus, THFC, THLW, fcancmx, & ! In
+                       iday, radj, lfstatus, THFC, THLW, fcancmx, & ! In
                        delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, leapnow, & ! In
                        QFC, rootdpth, soilpH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
                        ntchrveg, gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, & ! In
@@ -64,7 +64,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: lystemmassmax  !< last year maximum of stemmass for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg,icc) :: lyrootmassmax  !< last year maximum of rootmass for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg) :: radj               !< latitude in radians
-  real,intent(in), dimension(ilg) :: daylngth           !< day length as a function of latitude
   real,intent(in), dimension(ilg) :: dayl_max           !< maximum daylength
   real,intent(in), dimension(ilg,ignd) :: psisat        !< soil matric potential at saturation, Mpa
   real,intent(in), dimension(ilg,ignd) :: bi            !< parameter B of Clapp and Hornberger 1978

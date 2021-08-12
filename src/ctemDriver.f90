@@ -1099,8 +1099,7 @@ contains
     if (Ncycle_on) then
 
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
-                        isand, iday, radj, dayl, lfstatus, THFC, &
-                        !isand, iday, radj, daylngth, lfstatus, THFC, &
+                        isand, iday, radj, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
                         CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilpH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &
@@ -1109,7 +1108,7 @@ contains
                         rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, &
                         rootns2s, tltrleaf, tltrstem, tltrroot, &
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
-                        ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
+                        ailcg, lfthrs, co2conc, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &
                         ltresveg, scresveg, dayl, dayl_max, psisat, bi, ngleafmas, ngleafmas_g, &
                         ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, &
