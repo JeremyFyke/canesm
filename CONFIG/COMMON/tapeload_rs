@@ -189,6 +189,9 @@ cleanup()
 mkdir -p $tmpdir
 cd $tmpdir
 
+# copy model job string into current directory
+cp -p $call_dir/$MODEL_JOB MODEL_JOB
+
 # pull archive that contains the restarts
 #-----------------------------------------
 # first check for new archive type
@@ -217,9 +220,6 @@ if is_directory ${hpcarcname}; then
 fi
 
 if (( save_agcm_files == 1 )); then
-
-    # copy model job string into current directory
-    cp -p $call_dir/$MODEL_JOB MODEL_JOB
 
     # extract PARM/PARC from model job
     xtrct_parmc MODEL_JOB

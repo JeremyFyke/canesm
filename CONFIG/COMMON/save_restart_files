@@ -197,10 +197,10 @@ cleanup()
 mkdir -p $tmpdir
 cd $tmpdir
 
-if (( save_agcm_files == 1 )); then
+# copy model job string into current directory
+cp -p $call_dir/$MODEL_JOB MODEL_JOB
 
-    # copy model job string into current directory
-    cp -p $call_dir/$MODEL_JOB MODEL_JOB
+if (( save_agcm_files == 1 )); then
 
     # extract PARM/PARC from model job
     xtrct_parmc MODEL_JOB
