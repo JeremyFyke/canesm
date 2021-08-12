@@ -572,6 +572,8 @@ contains
         ntotdnms1(i) = 0.0         ! total N mass (dead) litter
         ntotdms2(i) = 0.0          ! total c mass (dead) soil c
         ntotdnms2(i)   = 0.0       ! total N mass (dead) soil N
+        ntotdnh4ms(i) = 0.0
+        ntotdno3ms(i) = 0.0
         ntotdnh4ms2(i) = 0.0
         ntotdno3ms2(i) = 0.0
 
