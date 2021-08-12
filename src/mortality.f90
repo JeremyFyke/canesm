@@ -296,17 +296,23 @@ contains
 
           case ('NdlTr' , 'BdlTr', 'Crops', 'BdlSh')
 
-            gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
+            ! gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
             gleafmas_ns(i,m) = gleafmas_ns(i,m) - glealtrm_ns(i,m)
             gleafmas_s(i,m) = gleafmas_s(i,m) - glealtrm_s(i,m)
+
+            ! refind the total
+            gleafmas(i,m) = gleafmas_ns(i,m) + gleafmas_s(i,m)
 
             if (useTracer > 0) tracerGLeafMass(i,m) = tracerGLeafMass(i,m) - tracerGLeafMort(i,m)
 
           case ('Grass')    ! grasses
 
-            gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
+            !gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
             gleafmas_ns(i,m) = gleafmas_ns(i,m) - glealtrm_ns(i,m)
             gleafmas_s(i,m) = gleafmas_s(i,m) - glealtrm_s(i,m)
+            ! refind the total
+            gleafmas(i,m) = gleafmas_ns(i,m) + gleafmas_s(i,m)
+            
             bleafmas(i,m) = bleafmas(i,m) + glealtrm(i,m)
             glealtrm(i,m) = 0.0
             glealtrm_ns(i,m) = 0.0

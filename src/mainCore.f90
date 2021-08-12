@@ -1602,31 +1602,6 @@ contains
 
     N = N + 1
 
-    ! !> Generally only the total incoming shortwave radiation FSDOWN
-    ! !! is available; so it is partitioned 50:50 between the incoming visible (FSVHROW)
-    ! !! and near-infrared (FSIHROW) radiation.  The first two elements of the
-    ! !! generalized incoming radiation array, FSSBROL (used for both the ISNOALB=0
-    ! !! and ISNOALB=1 options) are set to FSVHROW and FSIHROW respectively.
-    ! !! The air temperature TAROW is converted from degrees C to K.  The zonal
-    ! !! (ULROW) and meridional (VLROW) components of the wind speed are generally not
-    ! !! used; only the overall wind speed UVROW is
-    ! !! measured.  However, CLASSIC does not require wind direction for its calculations,
-    ! !! so ULROW is arbitrarily assigned the value of UVROW and VLROW is set to zero for
-    ! !! this run.  The input wind speed VMODROW is assigned the value of UVROW.
-
-    ! do I = 1,NLTEST
-
-    !   FSVHROW(I) = 0.5 * FSSROW(I)
-    !   FSIHROW(I) = 0.5 * FSSROW(I)
-    !   TAROW(I) = TAROW(I) + TFREZ
-    !   ULROW(I) = UVROW(I)
-    !   VLROW(I) = 0.0
-    !   VMODROW(I) = UVROW(I)
-    !   FSSBROL(I,1) = FSVHROW(I)
-    !   FSSBROL(I,2) = FSIHROW(I)
-
-    ! end do ! loop 250
-
     ! Check if we are on the first timestep of the day
     if (ihour == 0 .and. imin == 0) then
 

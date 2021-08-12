@@ -479,24 +479,32 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
          end if !before summer solstice
         end if ! lfstatus == 1
 
-        !! Update pools 
+        !! Update the non-structural pools and refind the total pool sizes
         gleafmas_ns(i,j) = gleafmas_ns(i,j) + re_alloc_sr2l(i,j) / 1000.
-        gleafmas(i,j)    = gleafmas(i,j)    + re_alloc_sr2l(i,j) / 1000.
+        !gleafmas(i,j)    = gleafmas(i,j)    + re_alloc_sr2l(i,j) / 1000.
+        gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
         stemmass_ns(i,j) = stemmass_ns(i,j) - re_alloc_s2l(i,j) / 1000.
-        stemmass(i,j)    = stemmass(i,j)    - re_alloc_s2l(i,j) / 1000.
+        !stemmass(i,j)    = stemmass(i,j)    - re_alloc_s2l(i,j) / 1000.
+        stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+
         rootmass_ns(i,j) = rootmass_ns(i,j) - re_alloc_r2l(i,j) / 1000.
-        rootmass(i,j)    = rootmass(i,j)    - re_alloc_r2l(i,j) / 1000.
+        !rootmass(i,j)    = rootmass(i,j)    - re_alloc_r2l(i,j) / 1000.
+        rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
  
         !! Undo the reallocation if it leads to negative pools
         if (gleafmas_ns(i,j) < 0.0 .or. gleafmas(i,j) < 0.0 .or.  &
             stemmass_ns(i,j) < 0.0 .or. stemmass(i,j) < 0.0 .or.  &
             rootmass_ns(i,j) < 0.0 .or. rootmass(i,j) < 0.0) then
             gleafmas_ns(i,j) = gleafmas_ns(i,j) - re_alloc_sr2l(i,j) / 1000.
-            gleafmas(i,j)    = gleafmas(i,j)    - re_alloc_sr2l(i,j)/ 1000.
+            !gleafmas(i,j)    = gleafmas(i,j)    - re_alloc_sr2l(i,j)/ 1000.
+             gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
             stemmass_ns(i,j) = stemmass_ns(i,j) + re_alloc_s2l(i,j) / 1000.
-            stemmass(i,j)    = stemmass(i,j)    + re_alloc_s2l(i,j) / 1000.
+            !stemmass(i,j)    = stemmass(i,j)    + re_alloc_s2l(i,j) / 1000.
+            stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
             rootmass_ns(i,j) = rootmass_ns(i,j) + re_alloc_r2l(i,j) / 1000.
-            rootmass(i,j)    = rootmass(i,j)    + re_alloc_r2l(i,j) / 1000.
+            !rootmass(i,j)    = rootmass(i,j)    + re_alloc_r2l(i,j) / 1000.
+            rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
             re_alloc_sr2l(i,j) = 0.0
             re_alloc_s2l(i,j)  = 0.0
             re_alloc_r2l(i,j)  = 0.0
