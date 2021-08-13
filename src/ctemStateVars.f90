@@ -531,7 +531,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:,:) :: soilcmas    !< soil carbon mass for each of the 9 ctem pfts + bare, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:,:,:) :: litresveg   !<
     real, allocatable, dimension(:,:,:,:) :: soilcresveg !<
-    real, allocatable, dimension(:,:,:,:) :: humiftrsveg !<
+    real, allocatable, dimension(:,:,:,:) :: humiftrsveg !< Transfer of humidified litter from litter to soil C pool 
 
     real, allocatable, dimension(:,:,:) :: nh4_mass    !< ammonium mass for individual PFTs + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:,:) :: no3_mass    !< nitrate mass for individual PFTs + bare, \f$g N/m^2\f$

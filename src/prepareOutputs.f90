@@ -1613,6 +1613,7 @@ contains
     litresvegrow      => vrot%litresveg,                & !< real, dimension(:,:,:,:) :
     soilcresvegrow    => vrot%soilcresveg,              & !< real, dimension(:,:,:,:) :
     litrfallvegrow    => vrot%litrfallveg,              & !< real, dimension(:,:,:,:) :litterfall for each pft
+    humiftrsvegrow    => vrot%humiftrsveg,              & !< real, dimension(:,:,:,:) : Transfer of humidified litter from litter to soil C pool 
     npprow            => vrot%npp,                      & !< real, dimension(:,:) :
     neprow            => vrot%nep,                      & !< real, dimension(:,:) :
     nbprow            => vrot%nbp,                      & !< real, dimension(:,:) :
@@ -1653,7 +1654,7 @@ contains
             nepvegrow(i,m,j) = nepvegrow(i,m,j) * convertkgC
             nbpvegrow(i,m,j) = nbpvegrow(i,m,j) * convertkgC
             litrfallvegrow(i,m,j) = litrfallvegrow(i,m,j) * convertkgC
-            
+            humiftrsvegrow(i,m,j) = humiftrsvegrow(i,m,j) * convertkgC
             hetroresvegrow(i,m,j) = hetroresvegrow(i,m,j) * convertkgC
             autoresvegrow(i,m,j) = autoresvegrow(i,m,j) * convertkgC
             rmrvegrow(i,m,j) = rmrvegrow(i,m,j) * convertkgC
@@ -3566,8 +3567,7 @@ contains
         do k = 1,ignd
           litres_mo(i,m,j,k) = litres_mo(i,m,j,k) + litresvegrow(i,m,j,k)*oneOverDPM
           soilcres_mo(i,m,j,k) = soilcres_mo(i,m,j,k) + soilcresvegrow(i,m,j,k)*oneOverDPM
-          ! Let accumulate,not fluxes nor meant to be mean values.
-          humiftrsveg_mo(i,m,j) = humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j,k)
+          humiftrsveg_mo(i,m,j) = humiftrsveg_mo(i,m,j) + humiftrsvegrow(i,m,j,k)*oneOverDPM
         end do
         emit_co2_mo(i,m,j) = emit_co2_mo(i,m,j) + emit_co2row(i,m,j) * oneOverDPM
         emit_co_mo(i,m,j) = emit_co_mo(i,m,j) + emit_corow(i,m,j) * oneOverDPM
