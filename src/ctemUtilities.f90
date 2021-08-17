@@ -312,8 +312,6 @@ contains
     thliqacc_t        => ctem_tile%thliqacc_t,          & !< real, dimension(:,:) : 
     thiceacc_t        => ctem_tile%thiceacc_t,          & !< real, dimension(:,:) : 
     vgbiomasrow       => vrot%vgbiomas,                 & !< real, dimension(:,:) : 
-    vgbiomasnsrow     => vrot%vgbiomas_ns,              & !< real, dimension(:,:) : 
-    vgbiomassrow      => vrot%vgbiomas_s,               & !< real, dimension(:,:) : 
     gavglairow        => vrot%gavglai,                  & !< real, dimension(:,:) : 
     gavgltmsrow       => vrot%gavgltms,                 & !< real, dimension(:,:) : 
     gavgscmsrow       => vrot%gavgscms,                 & !< real, dimension(:,:) : 
@@ -393,8 +391,6 @@ contains
     thliqacc_t(:,:) = 0.0
     thiceacc_t(:,:) = 0.0
     vgbiomasrow(:,:) = 0.0
-    vgbiomasnsrow(:,:) = 0.0
-    vgbiomassrow(:,:) = 0.0
     gavglairow(:,:) = 0.0
     gavgltmsrow(:,:) = 0.0
     gavgscmsrow(:,:) = 0.0
@@ -420,12 +416,6 @@ contains
             vgbiomasrow(i,m) = vgbiomasrow(i,m) + fcancmxrow(i,m,j) * &
                                (gleafmasrow(i,m,j) + stemmassrow(i,m,j) + &
                                rootmassrow(i,m,j) + bleafmasrow(i,m,j))
-            vgbiomasnsrow(i,m) = vgbiomasnsrow(i,m) + fcancmxrow(i,m,j) * &
-                                  (gleafmas_NSrow(i,m,j) + stemmass_NSrow(i,m,j) + &
-                                  rootmass_NSrow(i,m,j))
-            vgbiomassrow(i,m) = vgbiomassrow(i,m) + fcancmxrow(i,m,j) * &
-                                 (gleafmassrow(i,m,j) + stemmasssrow(i,m,j) + &
-                                 rootmasssrow(i,m,j) + bleafmasrow(i,m,j))
              
             do k = 1,ignd
               gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)* &

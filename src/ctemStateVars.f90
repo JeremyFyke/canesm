@@ -282,8 +282,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: tymaxlai     !< this year's maximum lai
     real, allocatable, dimension(:,:,:) :: stmhrlos     !< stem harvest loss for crops, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:,:) :: vgbiomas_veg !< vegetation biomass for each pft
-    real, allocatable, dimension(:,:,:) :: vgbiomasns_veg !< non-structural vegetation biomass for each pft
-    real, allocatable, dimension(:,:,:) :: vgbiomass_veg  !< structural vegetation biomass for each pft
     real, allocatable, dimension(:,:,:) :: emit_co2     !< carbon dioxide
     real, allocatable, dimension(:,:,:) :: emit_co      !< carbon monoxide
     real, allocatable, dimension(:,:,:) :: emit_ch4     !< methane
@@ -386,8 +384,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: ch4conc               !<
     real, allocatable, dimension(:,:) :: canres                !<
     real, allocatable, dimension(:,:) :: vgbiomas              !< grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:,:) :: vgbiomas_ns           !< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:,:) :: vgbiomas_s            !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: gavgltms              !< grid averaged litter mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: gavgscms              !< grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: burnfrac              !< areal :: fraction burned due to fire for every grid cell (%)
@@ -635,8 +631,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: lyrotmas   !< root mass at the end of last year
     real, allocatable, dimension(:,:) :: tymaxlai   !< this year's maximum lai
     real, allocatable, dimension(:)   :: vgbiomas   !< grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:)   :: vgbiomas_ns!< non-structural grid averaged vegetation biomass, \f$kg c/m^2\f$
-    real, allocatable, dimension(:)   :: vgbiomas_s !< structural grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, allocatable, dimension(:)   :: gavgltms   !< grid averaged litter mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:)   :: gavgscms   !< grid averaged soil c mass, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: stmhrlos   !< stem harvest loss for crops, \f$kg c/m^2\f$
@@ -645,8 +639,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: litrmass   !< Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:,:) :: soilcmas   !< Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$
     real, allocatable, dimension(:,:) :: vgbiomas_veg !< vegetation biomass for each pft
-    real, allocatable, dimension(:,:) :: vgbiomasns_veg !< non-structural vegetation biomass for each pft
-    real, allocatable, dimension(:,:) :: vgbiomass_veg  !< structural vegetation biomass for each pft
     real, allocatable, dimension(:,:) :: nh4_mass   !< ammonium mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: no3_mass   !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nlitrmass  !< litter nitrogen mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
@@ -1113,8 +1105,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: gpp_mo        !<
     real, allocatable, dimension(:,:,:) :: vcmax0_mo     !<
     real, allocatable, dimension(:,:,:) :: vgbiomas_mo   !<
-    real, allocatable, dimension(:,:,:) :: vgbiomasns_mo !<
-    real, allocatable, dimension(:,:,:) :: vgbiomass_mo  !<
     real, allocatable, dimension(:,:,:) :: autores_mo    !<
     real, allocatable, dimension(:,:,:) :: soilres_mo    !<
     real, allocatable, dimension(:,:,:) :: totcmass_mo   !<
@@ -1261,8 +1251,6 @@ module ctemStateVars
     real, allocatable, dimension(:) :: autores_mo_g  !<
     real, allocatable, dimension(:) :: soilres_mo_g  !<
     real, allocatable, dimension(:) :: vgbiomas_mo_g !<
-    real, allocatable, dimension(:) :: vgbiomasns_mo_g !<
-    real, allocatable, dimension(:) :: vgbiomass_mo_g  !<
     real, allocatable, dimension(:) :: totcmass_mo_g !<
     real, allocatable, dimension(:) :: emit_co2_mo_g !<
     real, allocatable, dimension(:) :: emit_co_mo_g  !<
@@ -1380,8 +1368,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: gpp_mo_t      !<
     real, allocatable, dimension(:,:) :: vcmax0_mo_t      !<
     real, allocatable, dimension(:,:) :: vgbiomas_mo_t !<
-    real, allocatable, dimension(:,:) :: vgbiomasns_mo_t  !<
-    real, allocatable, dimension(:,:) :: vgbiomass_mo_t   !<
     real, allocatable, dimension(:,:) :: autores_mo_t  !<
     real, allocatable, dimension(:,:) :: soilres_mo_t  !<
     real, allocatable, dimension(:,:) :: totcmass_mo_t !<
@@ -1526,8 +1512,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: re_alloc_r2l_yr  !<
     real, allocatable, dimension(:,:,:) :: re_alloc_sr2l_yr !<
     real, allocatable, dimension(:,:,:) :: vgbiomas_yr  !<
-    real, allocatable, dimension(:,:,:) :: vgbiomasns_yr  !<
-    real, allocatable, dimension(:,:,:) :: vgbiomass_yr   !<
     real, allocatable, dimension(:,:,:) :: autores_yr   !<
     real, allocatable, dimension(:,:,:) :: totcmass_yr !<
     real, allocatable, dimension(:,:,:) :: nh4_mass_yr     !<
@@ -1674,8 +1658,6 @@ module ctemStateVars
     real, allocatable, dimension(:) :: autores_yr_g  !<
     real, allocatable, dimension(:) :: litrfall_yr_g    !<
     real, allocatable, dimension(:) :: vgbiomas_yr_g !<
-    real, allocatable, dimension(:) :: vgbiomasns_yr_g  !<
-    real, allocatable, dimension(:) :: vgbiomass_yr_g   !<
     real, allocatable, dimension(:) :: totcmass_yr_g !<
     real, allocatable, dimension(:) :: emit_co2_yr_g !<
     real, allocatable, dimension(:) :: emit_co_yr_g  !<
@@ -1793,8 +1775,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: re_alloc_r2l_yr_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_sr2l_yr_t !<
     real, allocatable, dimension(:,:) :: vgbiomas_yr_t !<
-    real, allocatable, dimension(:,:) :: vgbiomasns_yr_t !<
-    real, allocatable, dimension(:,:) :: vgbiomass_yr_t  !<
     real, allocatable, dimension(:,:) :: autores_yr_t  !<
     real, allocatable, dimension(:,:) :: totcmass_yr_t !<
     real, allocatable, dimension(:,:) :: nh4_mass_yr_t    !<
@@ -1955,8 +1935,6 @@ contains
              vrot%tymaxlai(nlat,nmos,icc), &
              vrot%stmhrlos(nlat,nmos,icc), &
              vrot%vgbiomas_veg(nlat,nmos,icc), &
-             vrot%vgbiomasns_veg(nlat,nmos,icc), &
-             vrot%vgbiomass_veg(nlat,nmos,icc), &
              vrot%emit_co2(nlat,nmos,icc), &
              vrot%emit_co (nlat,nmos,icc), &
              vrot%emit_ch4(nlat,nmos,icc), &
@@ -2061,8 +2039,6 @@ contains
              vrot%ch4conc (nlat,nmos), &
              vrot%canres  (nlat,nmos), &
              vrot%vgbiomas(nlat,nmos), &
-             vrot%vgbiomas_ns(nlat,nmos), &
-             vrot%vgbiomas_s(nlat,nmos), &
              vrot%gavgltms(nlat,nmos), &
              vrot%gavgscms(nlat,nmos), &
              vrot%burnfrac(nlat,nmos), &
@@ -2262,8 +2238,6 @@ contains
              vgat%ch4conc (ilg), &
              vgat%canres (ilg), &
              vgat%vgbiomas (ilg), &
-             vgat%vgbiomas_ns (ilg), &
-             vgat%vgbiomas_s (ilg), &
              vgat%gavgltms (ilg), &
              vgat%gavgscms (ilg), &
              vgat%lterm (ilg), &
@@ -2443,8 +2417,6 @@ contains
              vgat%tymaxlai (ilg,icc), &
              vgat%stmhrlos (ilg,icc), &
              vgat%vgbiomas_veg (ilg,icc), &
-             vgat%vgbiomasns_veg (ilg,icc), &
-             vgat%vgbiomass_veg (ilg,icc), &
              vgat%emit_co2 (ilg,icc), &
              vgat%emit_co (ilg,icc), &
              vgat%emit_ch4 (ilg,icc), &
@@ -2670,8 +2642,6 @@ contains
              ctem_mo%re_alloc_r2l_mo (nlat,nmos,icc), &
              ctem_mo%re_alloc_sr2l_mo (nlat,nmos,icc), &
              ctem_mo%vgbiomas_mo (nlat,nmos,icc), &
-             ctem_mo%vgbiomasns_mo (nlat,nmos,icc), &
-             ctem_mo%vgbiomass_mo (nlat,nmos,icc), &
              ctem_mo%autores_mo (nlat,nmos,icc), &
              ctem_mo%soilres_mo (nlat,nmos,icc), &
              ctem_mo%humiftrsveg_mo (nlat,nmos,iccp2), &
@@ -2812,8 +2782,6 @@ contains
              ctem_grd_mo%autores_mo_g (nlat), &
              ctem_grd_mo%soilres_mo_g (nlat), &
              ctem_grd_mo%vgbiomas_mo_g (nlat), &
-             ctem_grd_mo%vgbiomasns_mo_g (nlat), &
-             ctem_grd_mo%vgbiomass_mo_g (nlat), &
              ctem_grd_mo%totcmass_mo_g (nlat), &
              ctem_grd_mo%emit_co2_mo_g (nlat), &
              ctem_grd_mo%emit_co_mo_g (nlat), &
@@ -2911,8 +2879,6 @@ contains
              ctem_tile_mo%re_alloc_r2l_mo_t (nlat,nmos), &
              ctem_tile_mo%re_alloc_sr2l_mo_t (nlat,nmos), &
              ctem_tile_mo%vgbiomas_mo_t (nlat,nmos), &
-             ctem_tile_mo%vgbiomasns_mo_t (nlat,nmos), &
-             ctem_tile_mo%vgbiomass_mo_t (nlat,nmos), &
              ctem_tile_mo%autores_mo_t (nlat,nmos), &
              ctem_tile_mo%soilres_mo_t (nlat,nmos), &
              ctem_tile_mo%totcmass_mo_t (nlat,nmos), &
@@ -3035,8 +3001,6 @@ contains
              ctem_yr%re_alloc_r2l_yr (nlat,nmos,icc), &
              ctem_yr%re_alloc_sr2l_yr (nlat,nmos,icc), &
              ctem_yr%vgbiomas_yr (nlat,nmos,icc), &
-             ctem_yr%vgbiomasns_yr (nlat,nmos,icc), &
-             ctem_yr%vgbiomass_yr (nlat,nmos,icc), &
              ctem_yr%autores_yr (nlat,nmos,icc), &
              ctem_yr%totcmass_yr (nlat,nmos,iccp1), &
              ctem_yr%litrmass_yr (nlat,nmos,iccp2,ignd), &
@@ -3174,8 +3138,6 @@ contains
              ctem_grd_yr%hetrores_yr_g (nlat), &
              ctem_grd_yr%autores_yr_g (nlat), &
              ctem_grd_yr%vgbiomas_yr_g (nlat), &
-             ctem_grd_yr%vgbiomasns_yr_g (nlat), &
-             ctem_grd_yr%vgbiomass_yr_g (nlat), &
              ctem_grd_yr%totcmass_yr_g (nlat), &
              ctem_grd_yr%emit_co2_yr_g (nlat), &
              ctem_grd_yr%emit_co_yr_g (nlat), &
@@ -3274,8 +3236,6 @@ contains
              ctem_tile_yr%re_alloc_r2l_yr_t (nlat,nmos), &
              ctem_tile_yr%re_alloc_sr2l_yr_t (nlat,nmos), &
              ctem_tile_yr%vgbiomas_yr_t (nlat,nmos), &
-             ctem_tile_yr%vgbiomasns_yr_t (nlat,nmos), &
-             ctem_tile_yr%vgbiomass_yr_t (nlat,nmos), &
              ctem_tile_yr%autores_yr_t (nlat,nmos), &
              ctem_tile_yr%totcmass_yr_t (nlat,nmos), &
              ctem_tile_yr%nh4_mass_yr_t (nlat,nmos), &
@@ -3538,8 +3498,6 @@ contains
     vrot%rmrveg      = 0.0
     vrot%rgveg       = 0.0
     vrot%vgbiomas_veg = 0.0
-    vrot%vgbiomasns_veg = 0.0
-    vrot%vgbiomass_veg  = 0.0
     vrot%gppveg      = 0.0
     vrot%vcmax0      = 0.0
     vrot%autoresveg  = 0.0
@@ -3669,8 +3627,6 @@ contains
       ctem_grd_mo%litrmass_mo_g(i,1:ignd)=0.0
       ctem_grd_mo%soilcmas_mo_g(i,1:ignd)=0.0
       ctem_grd_mo%vgbiomas_mo_g(i) = 0.0
-      ctem_grd_mo%vgbiomasns_mo_g(i) = 0.0
-      ctem_grd_mo%vgbiomass_mo_g(i) = 0.0
       ctem_grd_mo%totcmass_mo_g(i) = 0.0
       ctem_grd_mo%nh4_mass_mo_g(i) = 0.0
       ctem_grd_mo%no3_mass_mo_g(i) = 0.0
@@ -3708,8 +3664,6 @@ contains
         ctem_tile_mo%litrmass_mo_t(i,m,1:ignd)=0.0
         ctem_tile_mo%soilcmas_mo_t(i,m,1:ignd)=0.0
         ctem_tile_mo%vgbiomas_mo_t(i,m) = 0.0
-        ctem_tile_mo%vgbiomasns_mo_t(i,m) = 0.0
-        ctem_tile_mo%vgbiomass_mo_t(i,m) = 0.0
         ctem_tile_mo%totcmass_mo_t(i,m) = 0.0
         ctem_tile_mo%nh4_mass_mo_t(i,m) = 0.0
         ctem_tile_mo%no3_mass_mo_t(i,m) = 0.0
@@ -3748,8 +3702,6 @@ contains
           ctem_mo%litrmass_mo(i,m,j,1:ignd)=0.0
           ctem_mo%soilcmas_mo(i,m,j,1:ignd)=0.0
           ctem_mo%vgbiomas_mo(i,m,j) = 0.0
-          ctem_mo%vgbiomasns_mo(i,m,j) = 0.0
-          ctem_mo%vgbiomass_mo(i,m,j) = 0.0
           ctem_mo%totcmass_mo(i,m,j) = 0.0
           ctem_mo%nh4_mass_mo(i,m,j) = 0.0
           ctem_mo%no3_mass_mo(i,m,j) = 0.0
@@ -4166,8 +4118,6 @@ contains
       ctem_grd_yr%nlitrmass_yr_g(i) = 0.0
       ctem_grd_yr%soilnmas_yr_g(i) = 0.0
       ctem_grd_yr%vgbiomas_yr_g(i) = 0.0
-      ctem_grd_yr%vgbiomasns_yr_g(i) = 0.0
-      ctem_grd_yr%vgbiomass_yr_g(i) = 0.0
       ctem_grd_yr%totcmass_yr_g(i) = 0.0
       ctem_grd_yr%veghght_yr_g(i) = 0.0
       ctem_grd_yr%npp_yr_g(i) = 0.0
@@ -4293,8 +4243,6 @@ contains
         ctem_tile_yr%nlitrmass_yr_t(i,m) = 0.0
         ctem_tile_yr%soilnmas_yr_t(i,m) = 0.0
         ctem_tile_yr%vgbiomas_yr_t(i,m) = 0.0
-        ctem_tile_yr%vgbiomasns_yr_t(i,m) = 0.0
-        ctem_tile_yr%vgbiomass_yr_t(i,m) = 0.0
         ctem_tile_yr%totcmass_yr_t(i,m) = 0.0
         ctem_tile_yr%veghght_yr_t(i,m) = 0.0
         ctem_tile_yr%npp_yr_t(i,m) = 0.0
@@ -4419,8 +4367,6 @@ contains
           ctem_yr%nlitrmass_yr(i,m,j) = 0.0
           ctem_yr%soilnmas_yr(i,m,j) = 0.0
           ctem_yr%vgbiomas_yr(i,m,j) = 0.0
-          ctem_yr%vgbiomasns_yr(i,m,j) = 0.0
-          ctem_yr%vgbiomass_yr(i,m,j)  = 0.0
           ctem_yr%totcmass_yr(i,m,j) = 0.0
           ctem_yr%veghght_yr(i,m,j) = 0.0
           ctem_yr%npp_yr(i,m,j) = 0.0

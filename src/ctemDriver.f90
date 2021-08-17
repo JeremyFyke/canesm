@@ -43,7 +43,7 @@ contains
                    flhrloss, pandays, lfstatus, grwtheff, & ! In/ Out
                    lystmmas, lyrotmas, lmaxt, smaxt, rmaxt, & ! In/ Out
                    lygleafmasmax, lystemmassmax, lyrootmassmax, & ! In/ Out
-                   tymaxlai, vgbiomas, vgbiomas_ns, vgbiomas_s, & ! In/ Out
+                   tymaxlai, vgbiomas, & ! In/ Out
                    gavgltms, gavgscms, stmhrlos, slai, & ! In/ Out
                    bmasveg, cmasvegc, colddays, rothrlos, & ! In/ Out
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
@@ -79,7 +79,7 @@ contains
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
                    afrleaf, afrstem, afrroot, wtstatus, & ! Out (Secondary)
                    rmlveg, rmsveg, rmrveg, rgveg, & ! Out (Secondary)
-                   vgbiomas_veg, vgbiomasns_veg, vgbiomass_veg, & ! Out (Secondary)
+                   vgbiomas_veg, & ! Out (Secondary)
                    gppveg, nepveg, nbpveg, & ! Out (Secondary)
                    hetrsveg, autoresveg, ltresveg, scresveg, & ! Out (Secondary)
                    nppmoss, armoss, & ! Out (Secondary)
@@ -266,8 +266,6 @@ contains
     real, dimension(ilg,ican), intent(inout) :: zolnc       !< lumped log of roughness length for class' 4 pfts
     real, dimension(ilg,icc), intent(inout) :: ailcb        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
     real, dimension(ilg), intent(inout) :: vgbiomas         !< grid averaged vegetation biomass, \f$(kg C/m^2)\f$
-    real, dimension(ilg), intent(inout) :: vgbiomas_ns      !< non-structural grid averaged vegetation biomass, \f$(kg C/m^2)\f$
-    real, dimension(ilg), intent(inout) :: vgbiomas_s       !< structural grid averaged vegetation biomass, \f$(kg C/m^2)\f$
     real, dimension(ilg), intent(inout) :: gavgltms         !< grid averaged litter mass, \f$(kg C/m^2)\f$
     real, dimension(ilg), intent(inout) :: gavgscms         !< grid averaged soil c mass, \f$(kg C/m^2)\f$
     real, dimension(ilg), intent(inout) :: gavglai          !< grid averaged green leaf area index
@@ -392,8 +390,6 @@ contains
     real, dimension(ilg,ican), intent(out) :: paicgat       !<
     real, dimension(ilg,ican), intent(out) :: slaicgat      !<
     real, dimension(ilg,icc), intent(out) :: vgbiomas_veg   !<
-    real, dimension(ilg,icc), intent(out) :: vgbiomasns_veg !<
-    real, dimension(ilg,icc), intent(out) :: vgbiomass_veg  !<
     real, dimension(ilg), intent(out) :: armoss             !< autotrophic respiration of moss (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg), intent(out) :: nppmoss            !< net primary production of moss (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: reprocost(ilg,icc) !< Cost of making reproductive tissues, only non-zero when NPP is positive (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
@@ -639,8 +635,6 @@ contains
          if (j <= icc) then
            litrfallveg(i,j) = 0.0
            vgbiomas_veg(i,j) = 0.0
-           vgbiomasns_veg(i,j) = 0.0
-           vgbiomass_veg(i,j) = 0.0
          end if
        end do
     end do
@@ -756,8 +750,6 @@ contains
     do i = il1,il2
       pvgbioms(i) = vgbiomas(i)          !< vegetation biomass from last time step
       vgbiomas(i) = 0.0
-      vgbiomas_ns(i) = 0.0
-      vgbiomas_s(i) = 0.0
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
       do j = iccp1,iccp2 ! do over the bare fraction and the LUC pool
