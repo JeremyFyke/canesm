@@ -43,6 +43,7 @@ contains
                      litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
+                     lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
                      ilmos, jlmos, iwmos, jwmos, nml, &! In
                      gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                      stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
@@ -62,7 +63,8 @@ contains
                      annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
                      litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
                      pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                     pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
+                     pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow, & ! In
+                     lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow)! In
 
     use classicParams, only : nlat, nmos, ilg, ignd, ican, icp1, icc, iccp2
 
@@ -130,6 +132,9 @@ contains
     real, intent(out)  :: soilcmasgat(ilg,iccp2,ignd)
     real, intent(out)  :: litrmassgat(ilg,iccp2,ignd)
     real, intent(out) :: grwtheffgat(ilg,icc)
+    real, intent(out) :: lygleafmasmaxgat(ilg,icc)
+    real, intent(out) :: lystemmassmaxgat(ilg,icc)
+    real, intent(out) :: lyrootmassmaxgat(ilg,icc)
 
     integer, intent(in) :: ilmos (ilg)
     integer, intent(in) :: jlmos  (ilg)
@@ -198,6 +203,9 @@ contains
     real, intent(in)  :: soilcmasrow(nlat,nmos,iccp2,ignd)
     real, intent(in)  :: litrmassrow(nlat,nmos,iccp2,ignd)
     real, intent(in) :: grwtheffrow(nlat,nmos,icc)
+    real, intent(in) :: lygleafmasmaxrow(nlat,nmos,icc)
+    real, intent(in) :: lystemmassmaxrow(nlat,nmos,icc)
+    real, intent(in) :: lyrootmassmaxrow(nlat,nmos,icc)
 
     ! Local
     integer ::  k, l, m, n
@@ -259,6 +267,9 @@ contains
         pstemmassgat(k,l) = pstemmassrow(ilmos(k),jlmos(k),l)
         pgleafmassgat(k,l) = pgleafmassrow(ilmos(k),jlmos(k),l)
         grwtheffgat(k,l) = grwtheffrow(ilmos(k),jlmos(k),l)
+        lygleafmasmaxgat(k,l) = lygleafmasmaxrow(ilmos(k),jlmos(k),l)
+        lystemmassmaxgat(k,l) = lystemmassmaxrow(ilmos(k),jlmos(k),l)
+        lyrootmassmaxgat(k,l) = lyrootmassmaxrow(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 101
 

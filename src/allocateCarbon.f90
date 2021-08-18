@@ -79,12 +79,15 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     ! initialize required arrays to 0
     do j = 1,icc ! loop 140
       do i = il1,il2 ! loop 150
-        afrleaf(i,j) = 0.0    !< allocation fraction for leaves
-        afrstem(i,j) = 0.0    !< allocation fraction for stem
-        afrroot(i,j) = 0.0    !< allocation fraction for root
-        aleaf(i,j) = 0.0    !< temporary variable
-        astem(i,j) = 0.0    !< temporary variable
-        aroot(i,j) = 0.0    !< temporary variable
+        ! Set the allocation fractions to a large negative number
+        ! to ensure it will trigger the error checks at the end
+        ! if not written to.
+        afrleaf(i,j) = -9999.    !< allocation fraction for leaves
+        afrstem(i,j) = -9999.    !< allocation fraction for stem
+        afrroot(i,j) = -9999.    !< allocation fraction for root
+        aleaf(i,j) = -9999.    !< temporary variable
+        astem(i,j) = -9999.    !< temporary variable
+        aroot(i,j) = -9999.    !< temporary variable
         !! averaged over the root zone
         avTHLW(i,j) = 0.0   !< wilting point soil moisture
         aTHFC(i,j) = 0.0   !< field capacity soil moisture
@@ -92,11 +95,9 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         tot_rmat_ctem(i,j) = 0.0 !< temp var.
         wtstatus(i,j) = 0.0   !< water status
         ltstatus(i,j) = 0.0   !< light status
-        nstatus(i,j) = 0.0   !< nitrogen status, if and when we
-        !< will have n cycle in the model
+        nstatus(i,j) = 0.0   !< nitrogen status, if and when we will have n cycle in the model
         wnstatus(i,j) = 0.0   !< min. of water & n status
-        mnstrtms(i,j) = 0.0   !< min. (stem+root) biomass needed to
-        !! support leaves
+        mnstrtms(i,j) = 0.0   !< min. (stem+root) biomass needed to support leaves
       end do ! loop 150
     end do ! loop 140
 
@@ -224,7 +225,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     do j = 1,icc ! loop 430
       do i = il1,il2 ! loop 440
         if (fcancmx(i,j) > 0.0) then
-          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! FLAG: EC - precision dependent
+          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! precision dependent (epszero)
             write(6,2000) i,j,(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j))
 2000        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions not adding to one. sum  = ',e14.7)
             call errorHandler('allocate', - 3)
@@ -237,7 +238,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     !! rules.
     !!
     !! rule 1 which states that at the time of leaf onset which corresponds
-    !! to leaf status equal to 1, more c is allocated to leaves so
+    !! to leaf status equal to 1, more C is allocated to leaves so
     !! that they can grow asap. in addition when leaf status is
     !! "fall/harvest" then nothing is allocated to leaves.
     !!
@@ -245,7 +246,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
       do m = reindexPFTs(j,1),reindexPFTs(j,2) ! loop 505
         do i = il1,il2 ! loop 510
           if (fcancmx(i,m) > 0.0) then
-            if (lfstatus(i,m) == 1) then
+            if (lfstatus(i,m) == 1) then !leaf out (leaf onset)
               aleaf(i,m) = aldrlfon(sort(m))
 
               !> for grasses we use the usual allocation even at leaf onset
@@ -254,12 +255,13 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               case ('Grass')
                 aleaf(i,m) = afrleaf(i,m)
               case ('NdlTr' , 'BdlTr', 'Crops', 'BdlSh')
-                ! Do nothing for non-grass
+                ! Non-grass keep the default value (aldrlfon)
               case default
                 print * ,'Unknown CLASS PFT in allocate ',classpfts(j)
                 call errorHandler('allocate', - 4)
               end select
 
+              ! now adjust the stem/root for the new leaf
               diff  = afrleaf(i,m) - aleaf(i,m)
               if ((afrstem(i,m) + afrroot(i,m)) > abszero) then
                 term1 = afrstem(i,m)/(afrstem(i,m) + afrroot(i,m))
@@ -268,14 +270,20 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                 term1 = 0.0
                 term2 = 0.0
               end if
+
               astem(i,m) = afrstem(i,m) + diff * term1
               aroot(i,m) = afrroot(i,m) + diff * term2
               afrleaf(i,m) = aleaf(i,m)
               afrstem(i,m) = max(0.0,astem(i,m))
               afrroot(i,m) = max(0.0,aroot(i,m))
-            else if (lfstatus(i,m) == 3) then
+
+            else if (lfstatus(i,m) == 3) then ! leaf off (fall/harvest)
+
+              ! don't put any C into the leaves so set to 0 and adjust
+              ! the stem/root accordingly.
               aleaf(i,m) = 0.0
               diff  = afrleaf(i,m) - aleaf(i,m)
+
               if ((afrstem(i,m) + afrroot(i,m)) > abszero) then
                 term1 = afrstem(i,m)/(afrstem(i,m) + afrroot(i,m))
                 term2 = afrroot(i,m)/(afrstem(i,m) + afrroot(i,m))
@@ -283,6 +291,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                 term1 = 0.0
                 term2 = 0.0
               end if
+
               astem(i,m) = afrstem(i,m) + diff * term1
               aroot(i,m) = afrroot(i,m) + diff * term2
               afrleaf(i,m) = aleaf(i,m)
@@ -295,12 +304,12 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     end do ! loop 500
 
     !>
-    !! rule 2 overrides rule 1 above and makes sure that we do not allow the
-    !! amount of leaves on trees and crops (i.e. pfts 1 to 7) to exceed
+    !! Rule 2 overrides rule 1 above and makes sure that we do not allow the
+    !! amount of leaves on trees and crops to exceed
     !! an amount such that the remaining woody biomass cannot support.
     !! if this happens, allocation to leaves is reduced and most npp
     !! is allocated to stem and roots, in a proportion based on calculated
-    !! afrstem and afrroot. for grasses this rule essentially constrains
+    !! afrstem and afrroot. For grasses this rule essentially constrains
     !! the root:shoot ratio, meaning that the model grasses can't have
     !! lots of leaves without having a reasonable amount of roots.
     !!
@@ -308,17 +317,20 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
       n = sort(j)
       do i = il1,il2 ! loop 540
         if (fcancmx(i,j) > 0.0) then
-          !         find min. stem+root biomass needed to support the green leaf
-          !         biomass.
+
+          ! Find min. stem and root biomass needed to support the green leaf biomass.
           if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then !uplands 
             mnstrtms(i,j) = eta(n) * (gleafmas(i,j) ** kappa(n))
           else !peatland 
             mnstrtms(i,j) = eta_peat(n) * (gleafmas(i,j) ** kappa_peat(n))
           end if 
           !
-          if ( (stemmass_s(i,j) + rootmass_s(i,j)) < mnstrtms(i,j)) then
+          if ( (stemmass_s(i,j) + rootmass_s(i,j)) < mnstrtms(i,j)) then ! FLAG - why use the _s here but not other places? JM Aug 2021
+            ! if the stem and root mass is below that need to support
+            ! the leaf mass, then reduce the leaf allocation and increase
+            ! the stem and root.
             if ( (afrstem(i,j) + afrroot(i,j)) > abszero) then
-              aleaf(i,j) = min(0.05,afrleaf(i,j))
+              aleaf(i,j) = min(0.05,afrleaf(i,j)) !set to a max of 0.05
               diff  = afrleaf(i,j) - aleaf(i,j)
               term1 = afrstem(i,j)/(afrstem(i,j) + afrroot(i,j))
               term2 = afrroot(i,j)/(afrstem(i,j) + afrroot(i,j))
@@ -339,14 +351,14 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
       end do ! loop 540
     end do ! loop 530
     !>
-    !! make sure that root:shoot ratio is at least equal to rtsrmin. if not
+    !! Make sure that root to shoot ratio is at least equal to rtsrmin. if not
     !! allocate more to root and decrease allocation to stem.
     !!
     do j = 1,icc ! loop 541
       n = sort(j)
       do i = il1,il2 ! loop 542
         if (fcancmx(i,j) > 0.0) then
-          if ((stemmass(i,j) + gleafmas(i,j)) > 0.05) then
+          if ((stemmass(i,j) + gleafmas(i,j)) > 0.05) then ! only do so if have some amount of stem and green leaf
             if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then !uplands          
               if ((rootmass(i,j) / (stemmass(i,j) + gleafmas(i,j))) < rtsrmin(n)) then
                 astem(i,j) = min(0.05,afrstem(i,j))
@@ -371,8 +383,8 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     !! ndl-dcd, bdl-dcd-cold, and c3 grasses.
 
     do i = il1,il2 ! loop 543
-       do j = 1, icc ! loop 544
-          pftkind = ctempfts(j)
+      do j = 1, icc ! loop 544
+        pftkind = ctempfts(j)
           select case (pftkind)
 
           case ('NdlDcdTr','BdlDCoTr','GrassC3 ','BdlDCoSh','Sedge   ')
@@ -445,8 +457,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     do j = 1,icc ! loop 580
       do i = il1,il2 ! loop 590
         if (fcancmx(i,j) > 0.0) then
-          !if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > abszero) then
-          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then ! FLAG: EC - precision dependent
+          if (abs(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j) - 1.0) > epszero) then !  precision dependent (epszero)
             write(6,2300) i,j,(afrstem(i,j) + afrroot(i,j) + afrleaf(i,j))
 2300        format(' at (i) = (',i3,'),pft = ',i2,'  allocation fractions &
  not adding to one. sum  = ',f12.7)
@@ -713,7 +724,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               call errorHandler('updatePoolsAllocateRepro', - 1)
         end select          
         
-
         if (lyrootmassmax(i,j) > zero) then
           ns2t_r_ratio = rootmass_ns(i,j) / lyrootmassmax(i,j)
         else
@@ -734,7 +744,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         leafns2s(i,j) = leafns2s_stp(i,j) * (1. / convertUnits)
         stemns2s(i,j) = stemns2s_stp(i,j) * (1. / convertUnits)
         rootns2s(i,j) = rootns2s_stp(i,j) * (1. / convertUnits)
-
+        
         ! updating pools
         !gleafmas(i,j) = gleafmas(i,j) + ntchlveg(i,j)
         !stemmass(i,j) = stemmass(i,j) + ntchsveg(i,j)

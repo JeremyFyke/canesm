@@ -1537,7 +1537,7 @@ contains
         ! are performed on. The ctemg1 subroutine is used to transform the
         ! read in state variables (which come in with the 'row' format from the
         ! various input files).
-  
+        
         call ctemg1(gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! Out
                    stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                    rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
@@ -1557,6 +1557,7 @@ contains
                    litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
                    pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                    pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
+                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
                    ilmos, jlmos, iwmos, jwmos, nml, &! In
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
@@ -1575,7 +1576,8 @@ contains
                    annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
                    litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
                    pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                   pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
+                   pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow, &
+                   lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow)! In
   
         !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
         !! Set growth efficiency to some large number so that no growth related mortality

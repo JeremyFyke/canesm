@@ -1654,7 +1654,7 @@ contains
             nepvegrow(i,m,j) = nepvegrow(i,m,j) * convertkgC
             nbpvegrow(i,m,j) = nbpvegrow(i,m,j) * convertkgC
             litrfallvegrow(i,m,j) = litrfallvegrow(i,m,j) * convertkgC
-            humiftrsvegrow(i,m,j) = humiftrsvegrow(i,m,j) * convertkgC
+            
             hetroresvegrow(i,m,j) = hetroresvegrow(i,m,j) * convertkgC
             autoresvegrow(i,m,j) = autoresvegrow(i,m,j) * convertkgC
             rmrvegrow(i,m,j) = rmrvegrow(i,m,j) * convertkgC
@@ -1662,6 +1662,7 @@ contains
             do k = 1,ignd
               litresvegrow(i,m,j,k)=litresvegrow(i,m,j,k)*convertkgC
               soilcresvegrow(i,m,j,k)=soilcresvegrow(i,m,j,k)*convertkgC
+              humiftrsvegrow(i,m,j,k) = humiftrsvegrow(i,m,j,k) * convertkgC
             end do
 
             ! emit_co2,like all fire gas fluxes is in kg {species} / m2 / s. So we need

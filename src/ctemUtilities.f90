@@ -354,9 +354,6 @@ contains
     lmaxtrow          => vrot%lmaxt,                    & !< real, dimension(:,:,:) : 
     smaxtrow          => vrot%smaxt,                    & !< real, dimension(:,:,:) : 
     rmaxtrow          => vrot%rmaxt,                    & !< real, dimension(:,:,:) : 
-    lygleafmasmaxrow  => vrot%lygleafmasmax,            & !< real, dimension(:,:,:) : 
-    lystemmassmaxrow  => vrot%lystemmassmax,            & !< real, dimension(:,:,:) : 
-    lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) : 
     fcanrot           => class_rot%fcanrot,             & !< real, dimension(:,:,:) : 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
     gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
@@ -432,9 +429,6 @@ contains
     lmaxtrow(:,:,:) = 0.0
     smaxtrow(:,:,:) = 0.0
     rmaxtrow(:,:,:) = 0.0
-    lygleafmasmaxrow(:,:,:) = 0.0
-    lystemmassmaxrow(:,:,:) = 0.0
-    lyrootmassmaxrow(:,:,:) = 0.0
 
     do i = 1,nltest ! loop 115
       do m = 1,nmtest

@@ -280,12 +280,15 @@ contains
       do m = reindexPFTs(j,1),reindexPFTs(j,2)
         do i = il1,il2
 
-          stemmass(i,m) = stemmass(i,m) - stemltrm(i,m)
+          !stemmass(i,m) = stemmass(i,m) - stemltrm(i,m)
           stemmass_ns(i,m) = stemmass_ns(i,m) - stemltrm_ns(i,m)
           stemmass_s(i,m) = stemmass_s(i,m) - stemltrm_s(i,m)
-          rootmass(i,m) = rootmass(i,m) - rootltrm(i,m)
+          stemmass(i,m) = stemmass_ns(i,m) + stemmass(i,m)
+          
+          !rootmass(i,m) = rootmass(i,m) - rootltrm(i,m)
           rootmass_ns(i,m) = rootmass_ns(i,m) - rootltrm_ns(i,m)
           rootmass_s(i,m) = rootmass_s(i,m) - rootltrm_s(i,m)
+          rootmass(i,m) = rootmass_ns(i,m) + rootmass_s(i,m)
 
           if (useTracer > 0) then ! Update the tracer pools if being used.
             tracerStemMass(i,m) = tracerStemMass(i,m) - tracerStemMort(i,m)

@@ -174,11 +174,11 @@ contains
                 if (rothrlos(i,m) <= zero .and. rootmass(i,m) > zero) rothrlos(i,m) = rootmass(i,m) * (1.0 / stmhrspn)
               end if
 
-              if (stemmass(i,m) /= 0.0) then
+              if (stemmass(i,m) > zero) then
                 stmhrlos_ns(i,m) = stmhrlos(i,m) * (stemmass_ns(i,m)/stemmass(i,m))
                 stmhrlos_s(i,m)  = stmhrlos(i,m) * (stemmass_s(i,m)/stemmass(i,m))
               end if
-              if (rootmass(i,m) /= 0.0) then
+              if (rootmass(i,m) > zero) then
                 rothrlos_ns(i,m) = rothrlos(i,m) * (rootmass_ns(i,m)/rootmass(i,m))
                 rothrlos_s(i,m)  = rothrlos(i,m) * (rootmass_s(i,m)/rootmass(i,m))
               end if

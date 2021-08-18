@@ -1070,12 +1070,13 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       n = sort(j)
       do i = il1,il2
         if (fcancmx(i,j) > 0.0) then
-          gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
+          !gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
           gleafmas_ns(i,j) = gleafmas_ns(i,j) - nrmlloss_ns(i,j) - drgtloss_ns(i,j) &
                             - coldloss_ns(i,j)- daylgtloss_ns(i,j)
           gleafmas_s(i,j)  = gleafmas_s(i,j)  - nrmlloss_s(i,j)  - drgtloss_s(i,j) &
                             - coldloss_s(i,j) - daylgtloss_s(i,j)
-
+          gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
+          
           if (useTracer > 0) tracerGLeafMass(i,j) = tracerGLeafMass(i,j) - tracerNrmlLoss(i,j) &
               - tracerDrgtLoss(i,j) - tracerColdLoss(i,j)
 
