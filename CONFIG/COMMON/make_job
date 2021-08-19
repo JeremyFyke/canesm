@@ -20,7 +20,7 @@ bail(){
 # Source the config file
 . ${canesm_cfg_file}
 
-# Create a scratch directory for this file 
+# Create a scratch directory for this file
 make_job_temp_dir=make_job_temp_dir
 mkdir -p $make_job_temp_dir
 
@@ -98,7 +98,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     agcm_namelist_basename="modl.dat"
     if [[ -f "${WRK_DIR}/${agcm_namelist_basename}_${runid}" ]]; then
         # there is an existing namelist in the run directory - use that
-        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid} 
+        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid}
     else
         # we need to extract 'modl.dat' from repo
         agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
@@ -106,8 +106,8 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
         elif [[ "$runmode" == "CanESM-chem-init" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_canesm_chem_init
-        else 
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename} 
+        else
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}
         fi
     fi
     cp $agcm_namelist $agcm_namelist_basename
@@ -146,6 +146,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                 ioztyp          \
                                 ioxtyp          \
                                 iyear           \
+                                ilaun           \
                                 nnode_a         \
                                 NRFP            \
                                 delt            \
@@ -158,7 +159,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
                                 icsw            \
                                 iclw            \
                                 ishf            \
-                                isst        
+                                isst
 
     # save modified namelist and store copy in working directory
     cp ${agcm_namelist_basename} ${WRK_DIR}/${agcm_namelist_basename}_${runid}
