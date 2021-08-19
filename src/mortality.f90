@@ -283,7 +283,7 @@ contains
           !stemmass(i,m) = stemmass(i,m) - stemltrm(i,m)
           stemmass_ns(i,m) = stemmass_ns(i,m) - stemltrm_ns(i,m)
           stemmass_s(i,m) = stemmass_s(i,m) - stemltrm_s(i,m)
-          stemmass(i,m) = stemmass_ns(i,m) + stemmass(i,m)
+          stemmass(i,m) = stemmass_ns(i,m) + stemmass_s(i,m)
           
           !rootmass(i,m) = rootmass(i,m) - rootltrm(i,m)
           rootmass_ns(i,m) = rootmass_ns(i,m) - rootltrm_ns(i,m)
