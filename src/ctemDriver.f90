@@ -54,7 +54,7 @@ contains
                    surmncur, defmncur, srplscur, defctcur, &! In/ Out
                    aridity, srplsmon, defctmon, anndefct, &! In/ Out
                    annsrpls, annpcp, dry_season_length, &! In/ Out
-                   pftexist, twarmm, tcoldm, gdd5, nppveg,&! In/ Out
+                   pftexist, twarmm, tcoldm, gdd5, nppveg, &! In/ Out
                    tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, & ! In/Out
                    tracerSoilCMass, tracerLitrMass, tracerMossCMass, tracerMossLitrMass, & ! In/Out
                    leafns2s, stemns2s, rootns2s, &! In/Out
@@ -997,7 +997,7 @@ contains
     !! tile as it is no longer associated with any one PFT. To calculate the NBP
     !! we do not subtract LUC emissions from the PFT-level NBP but we do subtract
     !! it from the per tile NBP.
-    call calcNBP(il1, il2, ilg, deltat, nepveg, fcancmx, & ! In
+    call calcNBP(il1, il2, ilg, nepveg, fcancmx, & ! In
                  lucemcom, ltresveg, scresveg, nep, & ! In
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                  nbpveg, dstcemls1, dstcemls3, nbp) ! Out
@@ -1443,12 +1443,12 @@ contains
   !! we do not subtract LUC emissions from the PFT-level NBP but we do subtract
   !! it from the per tile NBP.
   !! @author V. Arora, J. Melton
-  subroutine calcNBP (il1, il2, ilg, deltat, nepveg, fcancmx, & ! In
+  subroutine calcNBP (il1, il2, ilg, nepveg, fcancmx, & ! In
                       lucemcom, ltresveg, scresveg, nep, & ! In
                       glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                       nbpveg, dstcemls1, dstcemls3, nbp) ! Out
 
-    use classicParams, only : icc, iccp1, iccp2
+    use classicParams, only : icc, iccp1, iccp2, deltat
 
     implicit none
 
@@ -1458,7 +1458,7 @@ contains
     integer, intent(in) :: ilg
     real, intent(in)    :: fcancmx(:,:)    !< max. fractional coverage of ctem's 9 pfts, but this can be
     !! modified by land-use change,and competition between pfts
-    real, intent(in) :: deltat             !< CTEM (biogeochemical) time step (days)
+    !real, intent(in) :: deltat             !< CTEM (biogeochemical) time step (days)
     real, intent(in) :: nepveg(:,:)        !< Net ecosystem productivity,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(in) :: lucemcom(:)        !< Land use change (LUC) related combustion emission losses,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(in) :: ltresveg(:,:,:)    !< Litter respiration for each pft, bare fraction, and LUC product pool, \f$\mu mol CO_2 m^{-2} s^{-1}\f$

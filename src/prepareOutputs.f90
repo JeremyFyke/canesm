@@ -2315,7 +2315,13 @@ contains
     c2n_wp_g(:) = 0.0 ; c2n_litr_g(:) = 0.0 ; c2n_humus_g(:) = 0.0
     nhumtrs_g(:) = 0.0 ; nmineral_litr_g(:) = 0.0 ; nmineral_humus_g(:) = 0.0
     nimmobil_nh4_g(:) = 0.0 ; nimmobil_no3_g(:) = 0.0 ; nvgbiomas_g(:) = 0.0
-    fNnetland_g(:) = 0.0
+    fNnetland_g(:) = 0.0 ; leafns2s_t(:,:) = 0.0 ; stemns2s_t(:,:) = 0.0 
+    rootns2s_t(:,:) = 0.0 ; re_alloc_s2l_t (:,:) = 0.0 ; vgbiomas_t(:,:) = 0.0
+    re_alloc_r2l_t(:,:) = 0.0 ; re_alloc_sr2l_t(:,:) = 0.0; emit_ch4_t(:,:) = 0.0
+    gleafmas_ns_t(:,:) = 0.0 ; gleafmas_s_t(:,:) = 0.0 ; emit_co2_t(:,:) = 0.0
+    vgbiomas_ns_t(:,:) = 0.0 ; vgbiomas_s_t(:,:) = 0.0 ; smfuncveg_t(:,:) = 0.0
+    stemmass_ns_t(:,:) = 0.0 ; stemmass_s_t(:,:) = 0.0 ; emit_ch4_g(:) = 0.0
+    rootmass_ns_t(:,:) = 0.0 ; rootmass_s_t(:,:) = 0.0
 
     !> Aggregate to the tile avg vars:
     do i = 1,nltest
