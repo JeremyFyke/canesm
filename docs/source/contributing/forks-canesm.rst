@@ -23,7 +23,7 @@ To do so, follow the steps below.
    .. image:: /images/NameSpaceButton.png
         :align: center
         :width: 150
-        :alt: Name Space Buttong
+        :alt: Name Space Button
 
    At this stage, you should then be on your own personal version of the CanESM
    super repository. In the top left you should see something similar to,   
@@ -48,6 +48,7 @@ To do so, follow the steps below.
    - `CanCPL <https://gitlab.science.gc.ca/CanESM/CanCPL>`_
    - `CanDIAG <https://gitlab.science.gc.ca/CanESM/CanDIAG>`_
    - `CanNEMO <https://gitlab.science.gc.ca/CanESM/CanNEMO>`_
+   - `PAM <https://gitlab.science.gc.ca/CanESM/PAM>`_
 
 .. WARNING::
 
