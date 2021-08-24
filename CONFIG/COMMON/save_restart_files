@@ -119,17 +119,6 @@ case $config in
           (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
 
-# make sure the the counter container namelists AREN'T requested
-if [[ " ${agcm_restart_namelist_to_use[@]} " =~ " modl.dat " ]]; then
-    bail "Using 'modl.dat' from agcm restart is not supported"
-fi
-if [[ " ${nemo_restart_namelists_to_use[@]} " =~ " namelist " ]]; then
-    bail "Using 'namelist' from the ocean restart is not supported"
-fi
-if [[ " ${coupler_restart_namelists_to_use[@]} " =~ " nl_coupler_par " ]]; then
-    bail "Using 'nl_coupler_par' from coupler restart is not supported"
-fi
-
 # derive start_year and start_month
 start_date=(${start_time//:/ })
 start_year=${start_date[0]:-1}
