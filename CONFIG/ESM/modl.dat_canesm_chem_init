@@ -50,8 +50,8 @@
   lay=2,                 
   ilev=49,              ! number of vertical model levels
   levs=49,              ! number of vertical moisture levels
-  ntrac = 16            ! total number of tracers
-  ntraca = 12           ! number of advected tracers
+  ntrac = 16            ! total number of tracers, including chem trace gases
+  ntraca = 12           ! number of advected tracers, including chem trace gases
   coord=ET15,           
   plid=50.0,
   ntld=1,               ! number of land tiles in CLASS
@@ -118,7 +118,8 @@
 ! The following namelists are related to tracers in CanAM. Indices higher than
 ! 16 represent chemical tracers required by gas phase chemistry.
 !
-! Relationship between index number and tracer.
+! Relationship between index number and tracer. Tracer identifiers must be the
+! letter I followed by the tracer name exactly as in namelist CHMNAM below. 
 &INDLIST 
   ILWC=1,
   IIWC=2,
