@@ -7,6 +7,9 @@
   ksteps=288,       ! number of time-steps between coupling cycles
   kstart=0,         ! final step counter for the previous run
   kfinal=999,       ! ending step counter for the AGCM
+  agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
+                    !   0 -> just outputs the input variables 
+                    !   1 -> if bails if there are inconsistencies
   newrun=0,
   levs1=71,         ! TODO: assess removing this variable as its redudant and need to be equal to levs if this namelist is used (kount=0 only)
 
