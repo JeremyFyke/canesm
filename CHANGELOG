@@ -1,3 +1,16 @@
+- 2021-08-24: PAM has officially been added as a submodule underneath CanAM/external. To keep
+              developing on personal forks, developers must fork the new submodule 
+              (https://gitlab.science.gc.ca/CanESM/PAM) into their personal namespace. Once 
+              this is done, users can update their fork's develop_canesm as normal. However,
+              they will need to navigate into 'CanAM' and run git submodule update --init to 
+              populate the new submodule and optionally check out the named branch. I.e.
+              
+                cd CanAM
+                git submodule update --init 
+                # optional
+                cd external/PAM
+                git checkout develop_canesm
+
 - 2020-10-21: CanDIAG build system has been significantly overhauled and the Compile_CanDIAG* 
               scripts have all been deprecated and removed. As part of this, when running a 
               simulation, CCRNSRC/executables no longer contains many candiag libraries and now has 
