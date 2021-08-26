@@ -1,3 +1,4 @@
+
 {"header": {
     "experiment_id": "piControl",
     "inherits_from": "",
@@ -19,8 +20,8 @@
     "vtau_scn_mode"  :  "-185001",
     "lndcvrmod"  :  "01850",
     "vtaufile_type"  :  "2",
-    "ioztyp"  :  "6",
-},              
+    "ioztyp"  :  "6"
+                },              
 
 "input_files" : {
     "oz_rad_trans"  :  "cmip6_radozone_picontrol_1850_monthly_128_64",
@@ -31,6 +32,6 @@
     "em_co2"  :  "-185001",
     "ghg_scenario"  :  "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
     "solvarfile"  :  "solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1"
-}
+                }
 
 }
