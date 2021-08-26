@@ -1,5 +1,9 @@
-CanESM code structure
-=====================
+CanESM source code 
+==================
+
+.. note::
+    This content is convered in `Screencast 1 <https://www.youtube.com/watch?v=h6cEF-Q7-Qw>`_
+
 
 Availablity and licensing
 +++++++++++++++++++++++++
@@ -13,7 +17,7 @@ Download the source code
 ++++++++++++++++++++++++
 
 The CanESM source code is version controlled using `git <https://git-scm.com/>`_, where it is 
-built as a "super-repo" containing multiple sub-repositories, as described :ref:`below<Code Structure>`
+structured as a "super-repo" containing multiple sub-repositories, as described :ref:`below<Code Structure>`
 Therefore, the most effective way to get the CanESM source code is to recursively clone the super repo:
 
 .. code-block:: shell
@@ -71,3 +75,4 @@ The first five directories (CanAM, CanDIAG, CanCPL, CanNEMO and CCCma_tools) are
 That means each of these directories is an independent git repository, and is tracked by
 git in the super-repo. The code in each submodule and the super-repo must be treated as separate
 repositories, as described in the :ref:`contributing guide<Contributing to CanESM (Developers guide)>`. 
+
