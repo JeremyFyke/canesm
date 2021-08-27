@@ -65,8 +65,7 @@
   ioztyp=6,             ! integer switch to control input ozone distribution
   ioxtyp=0,             ! integer switch to control input oxidant distribution
   nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
-  NRFP=1,
-  sdn=1,
+  NRFP=1
 /
 
 &CTEM_PARAMS

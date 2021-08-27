@@ -62,7 +62,6 @@
   ioxtyp = 0 
   nnode_a = 32
   NRFP = 1
-  sdn=0,
 /
 
 &CTEM_PARAMS
