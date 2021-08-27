@@ -10,7 +10,7 @@ variables:
   BUILD_CACHE: $CI_PROJECT_DIR/builds/
   BUILDER: $CI_PROJECT_DIR/external-ci/build-ci.py
   INTEGRATOR: $CI_PROJECT_DIR/external-ci/integrate-ci.py
-  UPSTREAM_BRANCH: gcc-compile
+  UPSTREAM_BRANCH: develop_canesm
 
 merge_upstream:
   before_script: &setup_upstream
@@ -21,8 +21,10 @@ merge_upstream:
     - git submodule foreach --recursive "git fetch upstream" > /dev/null
   stage: merge
   script:
-    - git merge upstream/$UPSTREAM_BRANCH
-    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH"
+    - git merge upstream/$UPSTREAM_BRANCH 
+        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
+    - git submodule foreach --recursive "git merge upstream/$UPSTREAM_BRANCH" 
+        || { echo "Automatic merging failed - Merging of $UPSTREAM_BRANCH must be done manually."; exit 1;}
 
 lint:
   before_script:    
@@ -45,7 +47,7 @@ build:
       - $BUILD_CACHE/
     expire_in: 1 week
   script:
-    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
+    - python3.8 $BUILDER $BUILD_CACHE $CI_PROJECT_DIR ubuntu_container piControl 4 6
 
 # Comment this out for now since only compilation is being tested using the Gitlab shared runner
 #regression:
@@ -53,4 +55,4 @@ build:
 #    - export PYTHONPATH=$PYTHONPATH:$CI_PROJECT_DIR/external-ci
 #  stage: regression
 #  script:
-#    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR gcp_ubuntu_gnu piControl 4 6
+#    - python3.8 $INTEGRATOR $BUILD_CACHE $CI_PROJECT_DIR ubuntu_container piControl 4 6
