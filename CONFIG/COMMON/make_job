@@ -106,6 +106,8 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
         elif [[ "$runmode" == "CanESM-chem-init" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_canesm_chem_init
+        elif [[ "$runmode" == "CanAM-PAM" ]]; then
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_PAM
         else
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}
         fi
