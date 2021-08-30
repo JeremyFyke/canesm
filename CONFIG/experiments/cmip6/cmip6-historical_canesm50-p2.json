@@ -1,7 +1,7 @@
 {"header": {
     "experiment_id": "historical",
     "inherits_from": "piControl",
-    "components": "CanESM",
+    "components": "canesm50_p2",
     "start_year": "2015",
     "end_year":"2100",
     "activity_id": "CMIP"

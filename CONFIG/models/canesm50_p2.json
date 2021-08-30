@@ -1,0 +1,62 @@
+{
+    "info": {
+        "source_id" : "CanESM5",
+        "variant_id" : "i1p2f1",
+        "short_name": "canesm5_p2",
+        "inherits_from": "None",
+        "description" : "Canadian Earth System Model version 5",
+        "Scientifically_validated" : "True",
+        "repository_tag": "v5.0.9"
+    },
+    "components": {
+        "CanAM": {
+            "config_dir" : "config/canesm5_p2",
+            "namelists" : {
+                "AEROSOL_CONFIG":{"key":"value"}, 
+                "EM_CONFIG": {}, 
+                "GHG_CONFIG": {}, 
+                "INLINE_DIAG_NL": {}, 
+                "OZONE_CONFIG": {}, 
+                "PHYS_PARM": {}, 
+                "modl.dat":{}
+                          },
+            "cpp_defs" : {
+                "path/cppdef_config" :{
+                    "add_keys" : {},
+                    "rm_keys" : {}
+                },
+                "path/cppdef_sizes" :{
+                    "add_keys" : {},
+                    "rm_keys" : {}
+                }
+            }              
+        },
+        "CanCPL": {
+            "config_dir" : "nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC",
+            "namelists" : {
+                "nl_coupler_par":{
+                "landfrac_bug": ".false.",
+                "windstress_remap": "bilinear"
+                }, 
+            },
+        },
+        "CanDIAG":"",
+        "CCCma_tools":"",
+        "CanNEMO":{
+            "config_dir" : "nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC",
+            "namelists" : {
+                "namelist":{}, 
+                "namelist_ice":{}, 
+                "namelist_cmoc":{}, 
+                "namelist_pisces":{}, 
+                "namelist_top":{}, 
+                          },
+            "cpp_defs" : {
+                "path/cppdef_config" :{
+                    "add_keys" : {},
+                    "rm_keys" : {}
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "info": {
+        "source_id" : "CanESM5",
+        "variant_id" : "i1p1f1",
+        "short_name": "canesm5_p1",
+        "inherits_from": "canesm5_p2",
+        "description" : "Canadian Earth System Model version 5",
+        "Scientifically_validated" : "True"
+    },
+    "components": {
+        
+
+    }
+    
+}
