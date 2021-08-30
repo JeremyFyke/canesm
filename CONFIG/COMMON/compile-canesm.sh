@@ -2,6 +2,9 @@
 set -e
 # Compilation script for CanESM5
 
+#==============
+# Define usage
+#==============
 Usage='Usage:
 
   compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [agcm_nl=/path/to/agcm/crit/parm/namelist]
@@ -25,6 +28,7 @@ Usage='Usage:
                                a consistent cpp key "sizes" file to be used in the agcm compilation.
                                Defaults to config/modl.dat_${runid} in the current working directory.
 '
+
 #=====================
 # Set Default Options
 #=====================
@@ -49,8 +53,8 @@ while getopts dacnflh opt; do
         n) compile_nemo=1;  user_defined_compilation=1 ;;
         f) clean_compile=1      ;;
         l) local_compilation=1  ;;
-        h) echo $Usage; exit    ;;
-        ?) echo $Usage; exit 1  ;;
+        h) echo "$Usage"; exit    ;;
+        ?) echo "$Usage"; exit 1  ;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -65,11 +69,11 @@ for arg in "$@"; do
                 config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
                     agcm_nl) user_agcm_namelist="$val"   ;; # user defined agcm_namelist file
                           *) echo "Invalid command line arg --> $arg <--"
-                             echo $Usage
+                             echo "$Usage"
                              exit 1 ;;
             esac ;;
           *) echo "Invalid command line arg --> $arg <--"
-             echo $Usage
+             echo "$Usage"
              exit 1 ;;
     esac
 done
@@ -97,8 +101,8 @@ fi
 # Set inherited variables
 #=========================
 # define target names
-agcm_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_ab
-cpl_target=${EXEC_STORAGE_DIR}/mc_${RUNID}_cpl.exe
+agcm_target=${EXEC_STORAGE_DIR}/${agcm_exec}
+cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
@@ -106,7 +110,7 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 #   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
 #     should be updated to truely read these params in via a namelist read
 if [[ -z "$user_agcm_namelist" ]]; then
-    agcm_namelist=${WRK_DIR}/config/modl.dat_${RUNID}
+    agcm_namelist=${WRK_DIR}/config/namelists/modl.dat
 else
     agcm_namelist=${user_agcm_namelist}
 fi
@@ -135,7 +139,7 @@ echo "compile_nemo=$compile_nemo"
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
-    canesm_src="$(pwd)/canesm"
+    canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
     cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
 else 
@@ -156,39 +160,6 @@ if (( CODE_CHECKS == 1 )) ; then
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
-fi
-
-#======================
-# Generate cppdef files
-#======================
-# QUESTION: should this be moved to `make_job`?
-if (( generate_cpp_files == 1 )); then 
-
-    # clean existing cppfiles if clean compile is requested
-    if (( clean_compile == 1 )); then
-        [[ -f "$cppdef_sizes_file" ]] && rm $cppdef_sizes_file
-        [[ -f "$cppdef_config_file" ]] && rm $cppdef_config_file
-    fi
-
-    # generate AGCM sizes file, which is (in addition to the AGCM) is used in the compilation of CanCPL and CanNEMO due to coupling interfaces
-    if [[ ! -f "$cppdef_sizes_file" ]]; then
-        printf "\ngenerating $cppdef_sizes_file from $agcm_namelist\n"
-        set_sizes $agcm_namelist $cppdef_sizes_file
-    else
-        printf "\n$cppdef_sizes_file already exists ...\n"
-        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $agcm_namelist\n\n"
-    fi
-
-    # generate cpp file from canesm.cfg definitions
-    if [[ ! -f "$cppdef_config_file" ]]; then
-        printf "\ngenerating $cppdef_config_file from $canesm_cfg_file\n"
-        cat $cppdefs_file > $cppdef_config_file 
-        cat $cppdefs_diag >> $cppdef_config_file
-    else
-        printf "\n$cppdef_config_file already exists ...\n"
-        printf "Using existing copy... delete it or compile with '-f' if you want a new one created from $canesm_cfg_file settings\n\n"
-    fi
-
 fi
 
 #===========================
@@ -344,61 +315,46 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 if (( local_compilation == 1 )); then
     # hard copy executables 
-    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/AGCM $agcm_target
-    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/CPL $cpl_target
+    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
+    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
     rm -rf ${canesm_src} 
 else
     # use links
-    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/AGCM $agcm_target ; }
-    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/CPL $cpl_target ; }
+    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
+    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ; }
     (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 
-#========================================================================
-# Bundle Execs into directory on $RUNPATH and save for archiving purposes
-#========================================================================
-# NOTE: this is only done on ECCC platforms to maintain convention with the restart archiving system
-#   - during the run, executables are always retrieved from $EXEC_STORAGE_DIR - NOT the saved directory on runpath
-if (( EXEC_BUNDLE == 1 )) && (( compile_atmos == 1 || compile_cpl == 1 || compile_nemo == 1  )); then
-
-    # check that the target exists, else skip bundling
-    #-------------------------------------------------
-    for target in $targets; do
-        if ! [[ -f $target ]]; then
-            echo "$target doesn't exist or points to a broken link! Check the hidden compilation logs (ls -a)!"
-            echo "It is likely that the compilation failed for $target!"
-            exit
-        fi
-    done
-
-    # derive date string and set file prefix
-    #---------------------------------------
-    start_date=(${start_time//:/ }) # replace : with " " and turn into array
-    start_year=${start_date[0]}     # first element will always be the year
-    start_month=${start_date[1]:-1} # IF a mnth was given use it, else default to 1
-
-    if (( start_month == 1 )); then
-        # we start from a restart from start_year-1, at the end of the 12 month
-        save_year=$(echo $start_year | awk '{printf "%04d", $1-1}')
-        save_mnth=12
-    else
-        # just use previous month
-        save_year=$(echo $start_year | awk '{printf "%04d", $1}')
-        save_mnth=$(echo $start_month | awk '{printf "%02d", $1-1}')
+#============================================
+# Make sure all desired targets were created
+#============================================
+function is_file_or_valid_link(){
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -L $obj ]]; then
+        obj=$(readlink $obj)
     fi
-    stored_exe_dir=mc_${RUNID}_${save_year}_m${save_mnth}_exes
-
-    # create exe directory and save
-    #------------------------------
-    cd $EXEC_STORAGE_DIR
-    mkdir $stored_exe_dir
-    for target in $targets; do 
-        cp $target $stored_exe_dir
-    done
-    save $stored_exe_dir $stored_exe_dir
-    rm -rf $stored_exe_dir
-    cd -
+    if [[ -e $obj ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+    }
+if (( compile_atmos == 1 )); then
+    is_file_or_valid_link ${agcm_target} || echo "Failed to build agcm target!"
 fi
+if (( compile_nemo == 1 )); then
+    is_file_or_valid_link ${nemo_target} || echo "Failed to build nemo target!"
+fi
+if (( compile_cpl == 1 )); then
+    is_file_or_valid_link ${cpl_target} || echo "Failed to build coupler target!"
+fi
+if (( compile_diags == 1 )); then
+    is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
+fi
+

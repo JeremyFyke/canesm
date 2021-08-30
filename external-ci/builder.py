@@ -92,7 +92,7 @@ class atmosphere_stage(stage):
     cpp_config_file = experiment.atmosphere_config_file
     cpp_sizes_file = experiment.atmosphere_sizes_file
     mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
-    build_target = f'AGCM.{experiment.name}'
+    build_target = f'canam.exe.{experiment.name}'
     make_arguments = ' '.join([
       '-j',
       f'MKMF_TEMPLATE={mkmf_template}',
@@ -123,7 +123,7 @@ class coupler_stage(stage):
 
     cpp_config_file = experiment.atmosphere_config_file
     cpp_sizes_file = experiment.atmosphere_sizes_file
-    build_target = f'CPL.{experiment.name}'
+    build_target = f'cancpl.exe.{experiment.name}'
     mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
     make_arguments = ' '.join([
       f'CPP_CONFIG_FILE={cpp_config_file}',
