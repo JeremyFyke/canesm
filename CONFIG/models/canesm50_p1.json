@@ -3,13 +3,20 @@
         "source_id" : "CanESM5",
         "variant_id" : "i1p1f1",
         "short_name": "canesm5_p1",
-        "inherits_from": "canesm5_p2",
+        "inherits_from": "None",
         "description" : "Canadian Earth System Model version 5",
-        "Scientifically_validated" : "True"
+        "Scientifically_validated" : "True",
+        "repository_tag": "v5.0.9"
     },
     "components": {
-        
-
+        "CanCPL": {
+            "config_dir" : "config/canesm5_p2",
+            "namelists" : {
+                "nl_coupler_par":{
+                "landfrac_bug": ".true.",
+                "windstress_remap": "conservative"
+                }, 
+            },
+        },
     }
-    
 }
