@@ -1,3 +1,5 @@
+- 2021-09-01: *final.state files can now be found in their respective component restart bundles
+
 - 2021-09-01: Various scripting/configuration updates:
                 
                 - ESM/OMIP/AMIP configs now use the same compile-canesm.sh, save_restart_files, 
