@@ -277,6 +277,13 @@ if (( save_agcm_files == 1 )); then
     # prep files 
     #-----------
     cd $agcm_restart_out
+
+    # hack time parameters in restart (delt, kount, iday, lday, mday, mdayt, ndays, nsecs, iyear, imdh)
+    #   TO BE REMOVED ONCED ALL ARE SET IN NAMELISTS
+    rstime_float1 ${agcm_restart_identifier}_OLDRS tmp_OLDRS y restart_year=$year_out restart_month=$month_out iyear=$iyear delt=$delt
+    rm -f ${agcm_restart_identifier}_OLDRS
+    mv tmp_OLDRS ${agcm_restart_identifier}_OLDRS
+
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file
