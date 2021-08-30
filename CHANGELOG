@@ -1,3 +1,15 @@
+- 2021-09-01: Various scripting/configuration updates:
+                
+                - ESM/OMIP/AMIP configs now use the same compile-canesm.sh, save_restart_files, 
+                  and tapeload_rs scripts
+                - the compilation tool chain now gets the make/mkmf templates, along with
+                  compilation environment files from 'CONFIG/PLATFORM/' according to
+                  the new PLATFORM/COMPILER variables
+                - The AGCM now uses a bundled restart file
+                - namelists now get routed through a run specific config directory and can
+                  be manually modified by users before launching their run
+                - component executables now use generic names
+
 - 2021-08-24: PAM has officially been added as a submodule underneath CanAM/external. To keep
               developing on personal forks, developers must fork the new submodule 
               (https://gitlab.science.gc.ca/CanESM/PAM) into their personal namespace. Once 
