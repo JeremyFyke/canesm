@@ -32,27 +32,27 @@
                     "rm_keys" : {}
                 }
             },
-            "input_files" : [
-                "OLDRS",
-                "OLDTS",
-                "ALBTABLE", 
-                "CHEM",
-                "CTEM_AN_FILE",
-                "EMCO2S",
-                "LAKES",
-                "LNDCVR18502100",
-                "GHG_SCENARIO",
-                "HISTOZ_RAD",
-                "OXI",
-                "RF_RTP",
-                "SNOWRTLUT",
-                "SOLVAR",
-                "SPFILT",
-                "TARGET",
-                "TRANS",
-                "TROPC",
-                "VTAU"
-            ]              
+            "input_files" : {
+                "OLDRS":"",
+                "OLDTS":"",
+                "ALBTABLE":"", 
+                "CHEM":"",
+                "CTEM_AN_FILE":"",
+                "EMCO2S":"",
+                "LAKES":"",
+                "LNDCVR18502100":"",
+                "GHG_SCENARIO":"",
+                "HISTOZ_RAD":"",
+                "OXI":"",
+                "RF_RTP":"",
+                "SNOWRTLUT":"",
+                "SOLVAR":"",
+                "SPFILT":"",
+                "TARGET":"",
+                "TRANS":"",
+                "TROPC":"",
+                "VTAU:":""
+            }              
         },
         "CanCPL": {
             "config_dir" : "config/canesm5_p2",
@@ -63,7 +63,7 @@
                 }
             },     
             "cpp_defs" : "",
-            "input_files" : ["cpl_restart.nc"]
+            "input_files" : {"cpl_restart.nc":""}
         },
         "CanDIAG":"",
         "CCCma_tools":"",
@@ -84,28 +84,27 @@
                     "rm_keys" : {}
                 }
             },
-            "input_files" : [
-                "restart_ice_in.nc",
-                "restart.nc",
-                "restart_trc_in.nc",
-                "ahmcoef", 
-                "bathy_meter.nc",
-                "bathy.orca.nc",
-                "chlorophyll.nc",
-                "coordinates.nc",
-                "dust.orca.nc",
-                "Eddyengf.nc",
-                "fermask.orca.nc",
-                "K1rowdrg.nc",
-                "M2rowdrg.nc",
-                "mask_itf.nc",
-                "ndeposition.orca.nc",
-                "presatm.nc",
-                "river.orca.nc",
-                "runoff_core_monthly.nc",
-                "subbasins.nc",
-                ""
-            ]              
+            "input_files" : {
+                "restart_ice_in.nc":"",
+                "restart.nc":"",
+                "restart_trc_in.nc":"",
+                "ahmcoef":"", 
+                "bathy_meter.nc":"",
+                "bathy.orca.nc":"",
+                "chlorophyll.nc":"",
+                "coordinates.nc":"",
+                "dust.orca.nc":"",
+                "Eddyengf.nc":"",
+                "fermask.orca.nc":"",
+                "K1rowdrg.nc":"",
+                "M2rowdrg.nc":"",
+                "mask_itf.nc":"",
+                "ndeposition.orca.nc":"",
+                "presatm.nc":"",
+                "river.orca.nc":"",
+                "runoff_core_monthly.nc":"",
+                "subbasins.nc":""
+            }              
         }
     }
 }

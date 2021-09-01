@@ -6,7 +6,7 @@
         "inherits_from": "canesm50_p2",
         "description" : "Canadian Earth System Model version 5",
         "Scientifically_validated" : "True",
-        "repository_tag": "v5.0.9"
+        "repository_tag": "v5.0.0"
     },
     "components": {
         "CanCPL": {

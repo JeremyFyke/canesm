@@ -1,8 +1,8 @@
 
-{"header": {
+{"info": {
     "experiment_id": "piControl",
     "inherits_from": "",
-    "components": "CanESM",
+    "model": "canesm50_p2",
     "start_year": "",
     "end_year":"",
     "activity_id": "CMIP"
@@ -21,7 +21,7 @@
     "lndcvrmod"  :  "01850",
     "vtaufile_type"  :  "2",
     "ioztyp"  :  "6"
-                },              
+},              
 
 "input_files" : {
     "oz_rad_trans"  :  "cmip6_radozone_picontrol_1850_monthly_128_64",
