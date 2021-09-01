@@ -3,13 +3,14 @@
         "source_id" : "CanESM5",
         "variant_id" : "i1p2f1",
         "short_name": "canesm5_p2",
-        "inherits_from": "None",
+        "inherits_from": "",
         "description" : "Canadian Earth System Model version 5",
         "Scientifically_validated" : "True",
         "repository_tag": "v5.0.9"
     },
     "components": {
         "CanAM": {
+            "repo_dir" : "CanAM",
             "config_dir" : "config/canesm5_p2",
             "namelists" : {
                 "AEROSOL_CONFIG":{"key":"value"}, 
@@ -17,7 +18,8 @@
                 "GHG_CONFIG": {}, 
                 "INLINE_DIAG_NL": {}, 
                 "OZONE_CONFIG": {}, 
-                "PHYS_PARM": {}, 
+                "PHYS_PARM": {},
+                "VTAU_CONFIG":{}, 
                 "modl.dat":{}
                           },
             "cpp_defs" : {
@@ -30,16 +32,38 @@
                     "rm_keys" : {}
                 }
             },
-            "input_files" : ["ic1.cccma", "boundary_value.cccma"]              
+            "input_files" : [
+                "OLDRS",
+                "OLDTS",
+                "ALBTABLE", 
+                "CHEM",
+                "CTEM_AN_FILE",
+                "EMCO2S",
+                "LAKES",
+                "LNDCVR18502100",
+                "GHG_SCENARIO",
+                "HISTOZ_RAD",
+                "OXI",
+                "RF_RTP",
+                "SNOWRTLUT",
+                "SOLVAR",
+                "SPFILT",
+                "TARGET",
+                "TRANS",
+                "TROPC",
+                "VTAU"
+            ]              
         },
         "CanCPL": {
             "config_dir" : "config/canesm5_p2",
             "namelists" : {
                 "nl_coupler_par":{
-                "landfrac_bug": ".false.",
-                "windstress_remap": "bilinear"
-                }, 
-            },
+                    "landfrac_bug": ".false.",
+                    "windstress_remap": "bilinear"
+                }
+            },     
+            "cpp_defs" : "",
+            "input_files" : ["cpl_restart.nc"]
         },
         "CanDIAG":"",
         "CCCma_tools":"",
@@ -51,6 +75,8 @@
                 "namelist_cmoc":{}, 
                 "namelist_pisces":{}, 
                 "namelist_top":{}, 
+                "xmlio_server.def" :{},
+                "iodef.xml":{}
                           },
             "cpp_defs" : {
                 "path/cppdef_config" :{
@@ -58,7 +84,28 @@
                     "rm_keys" : {}
                 }
             },
-            "input_files" : ["file1.nc", "file2.nc"]              
+            "input_files" : [
+                "restart_ice_in.nc",
+                "restart.nc",
+                "restart_trc_in.nc",
+                "ahmcoef", 
+                "bathy_meter.nc",
+                "bathy.orca.nc",
+                "chlorophyll.nc",
+                "coordinates.nc",
+                "dust.orca.nc",
+                "Eddyengf.nc",
+                "fermask.orca.nc",
+                "K1rowdrg.nc",
+                "M2rowdrg.nc",
+                "mask_itf.nc",
+                "ndeposition.orca.nc",
+                "presatm.nc",
+                "river.orca.nc",
+                "runoff_core_monthly.nc",
+                "subbasins.nc",
+                ""
+            ]              
         }
     }
 }
