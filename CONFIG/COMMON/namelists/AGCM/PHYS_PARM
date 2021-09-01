@@ -15,7 +15,7 @@
       switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
       switch_gas_chem=.false.    ! logical flag to run with gas phase chemistry
       switch_new_duinit = .false.          ! Control if using updated version of routine to initialize soil fields for dust emission
-/      
+/
 
 &adjustable_parm
       ap_uicefac = 4200.0       ! Ice fall speed in cond11.f
@@ -139,10 +139,4 @@
       rlc_sbeg=0.               ! turn on/off (1/0) sbeg heat clim. tendency
       rlc_sbei=0.               ! turn on/off (1/0) sbei heat clim. tendency
       rlc_sbes=0.               ! turn on/off (1/0) sbes heat clim. tendency
-/
-&tracer_corr
-      reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
-                                ! (typically the kount value in the 1st restart file of the run)
-      reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
-      reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /

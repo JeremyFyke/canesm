@@ -17,7 +17,7 @@ bail(){
 # Source the config file
 . ${canesm_cfg_file}
 
-# Create a scratch directory for this file 
+# Create a scratch directory for this file
 make_job_temp_dir=make_job_temp_dir
 mkdir -p $make_job_temp_dir
 
