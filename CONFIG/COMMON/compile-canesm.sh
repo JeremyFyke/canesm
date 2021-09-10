@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [agcm_nl=/path/to/agcm/crit/parm/namelist]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file]
 
   Flags:
       -d compile CanDIAG
@@ -24,9 +24,6 @@ Usage='Usage:
   Arguments:
     config_file :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    agcm_nl     :   (optional) namelist file containing critical agcm parameters that is used to generate
-                               a consistent cpp key "sizes" file to be used in the agcm compilation.
-                               Defaults to config/modl.dat_${runid} in the current working directory.
 '
 
 #=====================
@@ -67,7 +64,6 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
-                    agcm_nl) user_agcm_namelist="$val"   ;; # user defined agcm_namelist file
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
