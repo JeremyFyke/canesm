@@ -35,7 +35,6 @@ compile_cpl=0
 compile_nemo=0
 local_compilation=0
 user_defined_compilation=0
-generate_cpp_files=0
 clean_compile=0
 
 #==============
@@ -118,13 +117,11 @@ cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 # determine the targets for this config, and if necessary, determine what to compile
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
-         generate_cpp_files=1; 
-         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
    AMIP) targets="$agcm_target $cpl_target";
-         generate_cpp_files=1; 
-         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
    OMIP) targets="$nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && compile_nemo=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
 echo "compile_diags=$compile_diags"
