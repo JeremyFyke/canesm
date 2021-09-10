@@ -109,9 +109,10 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: SLOST, THTRAN, THLLIM, fWet(ILG), fDry(ILG) !added fWet and fDry (GM, July2021)
+  real :: SLOST, THTRAN, THLLIM, fWet(ILG), fDry(ILG), RBRCperc(ILG) !added fWet, fDry and RBRCperc (GM, July2021)
   ! fWet determines the contribution of the fraction of the canopy that is wet (covered by liquid or frozen water); used to
-  ! determine the contributions of canopy evaporation and transpiration
+  ! determine the contributions of canopy evaporation and transpiration; RBRCperc determines the contribution of the leaf 
+  ! boundary layer resistance to the leaf boundary and stomatal resistance
   logical :: EcTResistancePartSwitch
   
   EcTResistancePartSwitch = .True.  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine 
@@ -248,6 +249,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   if (EcTResistancePartSwitch) then
     do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; GM, July2021)  
+      RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+      if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
       fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
       fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
       if (fWet(I) < 0.01) then
@@ -260,10 +263,10 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
       end if
       if (FI(I) > 0. .and. EVAP(I) > 0.) then
         RLOST(I) = EVAP(I) * RHOW * DELT
-        if (RLOST(I) * (1 - fDry(I)) <= RAICAN(I)) then
-          RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I))
+        if (RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I))
           EVAP  (I) = 0.
-          RLOST (I) = RLOST(I) * fDry(I)
+          RLOST (I) = RLOST(I) * (RBRCperc(I) + fDry(I) - fDry(I) * RBRCperc(I))
           if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
         else
           RLOST(I) = RLOST(I) - RAICAN(I)
