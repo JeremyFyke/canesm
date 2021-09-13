@@ -251,7 +251,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
     do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; GM, July2021)  
       RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
       if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
-      fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
+      !fWet(I) = MIN(FRAINC(I) + FSNOWC(I),1.0)
+      fWet(I) = FRAINC(I)
       fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
       if (fWet(I) < 0.01) then
       fWet(I) = 0.  
