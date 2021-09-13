@@ -1,5 +1,5 @@
 ! The following variables are related to the "critical parameters" for CanAM.
-! Only the scalars are listed here.  The lists, for e.g. level information, are 
+! Only the scalars are listed here.  The lists, for e.g. level information, are
 ! at the end of the file since they can get pretty long.
 
 ! Variables read in by ingcm
@@ -23,21 +23,13 @@
   isst=2,
   iocean=00001,
   icemod=00001,
-  itrvarc="QHYB",
   delt=900.0,       ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
-  moistc="QHYB",
   iyear=1850,
+  ilaun=0,
 /
- 
-! Variables related to hybrid transfer for moisture
-&INGEN 
-  SREF=   7.18E-3,
-  SPOW=        1.,
-  ILAUN=0,
-/
-   
+
 ! Other critical scalar parameters need to define the structure of CanAM
 &CRIT_PARAM_CANAM_SCALAR
   lmt=63,               ! spectral truncation wave number
@@ -47,12 +39,12 @@
   nlat=64,              ! number of gaussian latitudes on the physics grid
   lonsl=128,            ! number of longitudes on the physics grid
   lon=128,              ! number of grid points per slice for physics
-  lay=2,                 
+  lay=2,
   ilev=49,              ! number of vertical model levels
   levs=49,              ! number of vertical moisture levels
   ntrac = 16            ! total number of tracers
   ntraca = 12           ! number of advected tracers
-  coord=ET15,           
+  coord=ET15,
   plid=50.0,
   ntld=1,               ! number of land tiles in CLASS
   ntlk=3,               ! number of lake tiles in CLASS
@@ -70,511 +62,87 @@
   lndcvrmod = 01850
   lndcvr_offset="00000",! offset between model year and calendar year
 /
-     
-! Used to pass information from the submission job into the model related to 
+
+! Used to pass information from the submission job into the model related to
 ! the physical parameterizations that employ the tracer logic.
-  
-&NLINFOLIST 
+
+&NLINFOLIST
 /
-   
+
 ! The following namelists are related to tiling
-  
+
 ! Tile indices (for land?)
-&ILTLIST 
+&ILTLIST
   ILTGEN=1,
 /
-   
+
 ! Names for land(?) tiles?
-&NAMLTILIST 
+&NAMLTILIST
   LTILNAM(1)=" GEN",
 /
-   
+
 ! Tile indices (for land water bodies?)
-&IKTLIST 
+&IKTLIST
   IKTULK=1,
   IKTRWT=2,
   IKTRIC=3,
 /
 
 ! Names for land water bodies? tiles?
-&NAMKTILIST 
+&NAMKTILIST
   KTILNAM(1)=" ULK",
   KTILNAM(2)=" RWT",
   KTILNAM(3)=" RIC",
 /
-   
-! Tile indices for ocean(?) 
-&IWTLIST 
+
+! Tile indices for ocean(?)
+&IWTLIST
   IWTWAT=1,
   IWTSIC=2,
 /
-   
+
 ! Names for ocean? tiles?
-&NAMWTILIST 
+&NAMWTILIST
   WTILNAM(1)=" WAT",
   WTILNAM(2)=" SIC",
-/ 
-   
-! The following namelists are related to tracers in CanAM. Indices higher than
-! 16 represent chemical tracers required by gas phase chemistry.
+/
+
+! Configurations related to tracers' attributes and corrections
+! Eg. tracers_inp_list = ' CO2,ADV=1,PHS=1,SRF=2,WET=0,DRY=0,CCH=0,IC=0,XREF=0.0,XPOW=1.0,MW=44.011,BNDC=0.0'
+          ! NAME: Tracer short name (4-letter characters)
+          ! ADV:  Integer flag to indicate if tracer is to be advected or not
+          ! PHS:  Integer flag to indicate if physics is applied to the tracer (I/0)
+          ! SRF:  Integer flag to indicate availability of surface fluxes;
+          !       chem (generic?) tracers have special flags -1 and -2
+          ! WET:  Integer flag to indicate if tracer undergoes wet deposition
+          ! DRY:  Integer flag to indicate if tracer undergoes dry deposition
+          ! CCH:  Integer flag to indicate if tracer undergoes convective transport
+          ! XREF: Reference value for hybrid tracer
+          ! XPOW: Reference power value for hybrid tracer
+          ! MW:   Molecular weight (-1 means no chemistry and not used)
+          ! BNDC: Real-valued tracer boundary condition concentration (for generic/passive tracers)
+          !       (formerly contrac)
 !
-! Relationship between index number and tracer.
-&INDLIST 
-  ILWC=1,
-  IIWC=2,
-  IBCO=3,
-  IBCY=4,
-  IOCO=5,
-  IOCY=6,
-  ISSA=7,
-  ISSC=8,
-  IDUA=9,
-  IDUC=10,
-  IDMS=11,
-  ISO2=12,
-  ISO4=13,
-  IHPO=14,
-  IH2O=15,
-  ICO2=16,
-  ITOX=17,
-  ITNX=18,
-  ITC9=19,
-  ITBX=20,
-  ITN5=21,
-  ITHX=22,
-  ITN7=23,
-  ITT5=24,
-  ITHB=25,
-  ITMM=26,
-  ITCO=27,
-  ITHA=28,
-  ITMH=29,
-  ITHD=30,
-  ITC7=31,
-  ITC4=32,
-  ITF1=33,
-  ITF2=34,
-  ITF3=35,
-  ITF4=36,
-  ITF5=37,
-  ITF6=38,
-  ITCB=39,
-  ITBF=40,
-  ITDB=41,
-  ITNY=42,
-  ITCY=43,
-  ITCZ=44,
-  ITBZ=45,
-  ITTA=46,
-  ITTB=47,
-  ITX1=48,
-  ITX2=49,
-  ITX3=50,
-  ITO1=51,
-  ITOO=52,
-  ITO3=53,
-  ITN1=54,
-  ITN2=55,
-  ITN3=56,
-  ITN4=57,
-  ITC1=58,
-  ITC6=59,
-  ITOC=60,
-  ITC3=61,
-  ITC5=62,
-  ITBR=63,
-  ITBO=64,
-  ITOB=65,
-  ITBC=66,
-  ITBN=67,
-  ITT6=68,
-  ITH0=69,
-  ITHH=70,
-  ITH1=71,
-  ITH2=72,
-  ITM2=73,
-  ITC2=74,
-  ITBGA1=75,
-  ITSHNO=76,
-  ITSH2O=77
-/
- 
-! Name for tracers. Indices higher than 16 are names of chemical gas species.
-&NAMLIST 
-  CHMNAM(1)=" LWC",
-  CHMNAM(2)=" IWC",
-  CHMNAM(3)=" BCO",
-  CHMNAM(4)=" BCY",
-  CHMNAM(5)=" OCO",
-  CHMNAM(6)=" OCY",
-  CHMNAM(7)=" SSA",
-  CHMNAM(8)=" SSC",
-  CHMNAM(9)=" DUA",
-  CHMNAM(10)=" DUC",
-  CHMNAM(11)=" DMS",
-  CHMNAM(12)=" SO2",
-  CHMNAM(13)=" SO4",
-  CHMNAM(14)=" HPO",
-  CHMNAM(15)=" H2O",
-  CHMNAM(16)=" CO2",
-  CHMNAM(17)="  OX",
-  CHMNAM(18)="  NX",
-  CHMNAM(19)="  C9",
-  CHMNAM(20)="  BX",
-  CHMNAM(21)="  N5",
-  CHMNAM(22)="  HX",
-  CHMNAM(23)="  N7",
-  CHMNAM(24)="  T5",
-  CHMNAM(25)="  HB",
-  CHMNAM(26)="  MM",
-  CHMNAM(27)="  CO",
-  CHMNAM(28)="  HA",
-  CHMNAM(29)="  MH",
-  CHMNAM(30)="  HD",
-  CHMNAM(31)="  C7",
-  CHMNAM(32)="  C4",
-  CHMNAM(33)="  F1",
-  CHMNAM(34)="  F2",
-  CHMNAM(35)="  F3",
-  CHMNAM(36)="  F4",
-  CHMNAM(37)="  F5",
-  CHMNAM(38)="  F6",
-  CHMNAM(39)="  CB",
-  CHMNAM(40)="  BF",
-  CHMNAM(41)="  DB",
-  CHMNAM(42)="  NY",
-  CHMNAM(43)="  CY",
-  CHMNAM(44)="  CZ",
-  CHMNAM(45)="  BZ",
-  CHMNAM(46)="  TA",
-  CHMNAM(47)="  TB",
-  CHMNAM(48)="  X1",
-  CHMNAM(49)="  X2",
-  CHMNAM(50)="  X3",
-  CHMNAM(51)="  O1",
-  CHMNAM(52)="  OO",
-  CHMNAM(53)="  O3",
-  CHMNAM(54)="  N1",
-  CHMNAM(55)="  N2",
-  CHMNAM(56)="  N3",
-  CHMNAM(57)="  N4",
-  CHMNAM(58)="  C1",
-  CHMNAM(59)="  C6",
-  CHMNAM(60)="  OC",
-  CHMNAM(61)="  C3",
-  CHMNAM(62)="  C5",
-  CHMNAM(63)="  BR",
-  CHMNAM(64)="  BO",
-  CHMNAM(65)="  OB",
-  CHMNAM(66)="  BC",
-  CHMNAM(67)="  BN",
-  CHMNAM(68)="  T6",
-  CHMNAM(69)="  H0",
-  CHMNAM(70)="  HH",
-  CHMNAM(71)="  H1",
-  CHMNAM(72)="  H2",
-  CHMNAM(73)="  M2",
-  CHMNAM(74)="  C2",
-  CHMNAM(75)="BGA1",
-  CHMNAM(76)="SHNO",
-  CHMNAM(77)="SH2O"
+&tracer_config
+      tracers_inp_list = ' ',
+
+      ! Variables related to hybrid transfer for moisture
+      sref=   7.18E-3,
+      spow=        1.,
+      itrvarc="QHYB",
+      moistc="QHYB",
+
+      reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
+                                ! (typically the kount value in the 1st restart file of the run)
+      reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
+      reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /
 
-! Determine whether the tracer is advected (1) or not (0).
-&ADVLIST 
-  ITRADV(1)=0,
-  ITRADV(2)=0,
-  ITRADV(3)=1,
-  ITRADV(4)=1,
-  ITRADV(5)=1,
-  ITRADV(6)=1,
-  ITRADV(7)=1,
-  ITRADV(8)=1,
-  ITRADV(9)=1,
-  ITRADV(10)=1,
-  ITRADV(11)=1,
-  ITRADV(12)=1,
-  ITRADV(13)=1,
-  ITRADV(14)=0,
-  ITRADV(15)=0,
-  ITRADV(16)=1,
-  ITRADV(17)=1,
-  ITRADV(18)=1,
-  ITRADV(19)=1,
-  ITRADV(20)=1,
-  ITRADV(21)=1,
-  ITRADV(22)=1,
-  ITRADV(23)=1,
-  ITRADV(24)=1,
-  ITRADV(25)=1,
-  ITRADV(26)=1,
-  ITRADV(27)=1,
-  ITRADV(28)=1,
-  ITRADV(29)=1,
-  ITRADV(30)=1,
-  ITRADV(31)=1,
-  ITRADV(32)=1,
-  ITRADV(33)=1,
-  ITRADV(34)=1,
-  ITRADV(35)=1,
-  ITRADV(36)=1,
-  ITRADV(37)=1,
-  ITRADV(38)=1,
-  ITRADV(39)=1,
-  ITRADV(40)=1,
-  ITRADV(41)=1,
-  ITRADV(42)=1,
-  ITRADV(43)=1,
-  ITRADV(44)=1,
-  ITRADV(45)=1,
-  ITRADV(46)=1,
-  ITRADV(47)=1,
-  ITRADV(48)=1,
-  ITRADV(49)=1,
-  ITRADV(50)=1
-/ 
-  
-! Are physics applied to tracer (1) or not (0). Default set as 1 by trinfo10.F.
-&PHSLIST 
-  ITRPHS(1)=0,
-  ITRPHS(2)=0, 
-  ITRPHS(15)=-1,
-  ITRPHS(51)=0,
-  ITRPHS(52)=0,
-  ITRPHS(53)=0,
-  ITRPHS(54)=0,
-  ITRPHS(55)=0,
-  ITRPHS(56)=0,
-  ITRPHS(57)=0,
-  ITRPHS(58)=0,
-  ITRPHS(59)=0,
-  ITRPHS(60)=0,
-  ITRPHS(61)=0,
-  ITRPHS(62)=0,
-  ITRPHS(63)=0,
-  ITRPHS(64)=0,
-  ITRPHS(65)=0,
-  ITRPHS(66)=0,
-  ITRPHS(67)=0,
-  ITRPHS(68)=0,
-  ITRPHS(69)=0,
-  ITRPHS(70)=0,
-  ITRPHS(71)=0,
-  ITRPHS(72)=0,
-  ITRPHS(73)=0,
-  ITRPHS(74)=0,
-  ITRPHS(75)=0,
-  ITRPHS(76)=0,
-  ITRPHS(77)=0
-/
-
-! Is a prescribed surface flux available for the tracer (1) or not (0)? If no
-! prescribed surface fluxes exist at all, parts of the code can be skipped.
-! Default is 0, set by trinfo10.F. Flags -1 and -2 are reserved for chemical
-! species.
-&SRFLIST 
-  ITRSRF(1)=0,
-  ITRSRF(2)=0,
-  ITRSRF(3)=0,
-  ITRSRF(4)=0,
-  ITRSRF(5)=0,
-  ITRSRF(6)=0,
-  ITRSRF(7)=0,
-  ITRSRF(8)=0,
-  ITRSRF(9)=0,
-  ITRSRF(10)=0,
-  ITRSRF(11)=0,
-  ITRSRF(12)=0,
-  ITRSRF(13)=0,
-  ITRSRF(14)=0,
-  ITRSRF(15)=0,
-  ITRSRF(16)=2,
-  ITRSRF(17)=-2,
-  ITRSRF(18)=-2,
-  ITRSRF(24)=-1,
-  ITRSRF(26)=-1,
-  ITRSRF(27)=-1,
-  ITRSRF(30)=-1,
-  ITRSRF(33)=-1,
-  ITRSRF(34)=-1,
-  ITRSRF(35)=-1,
-  ITRSRF(36)=-1,
-  ITRSRF(37)=-1,
-  ITRSRF(38)=-1,
-  ITRSRF(39)=-1,
-  ITRSRF(40)=-1,
-  ITRSRF(41)=-1
-/
-   
-! Tracer concentration, set to 0.0 as default by trinfo10.F.
-&CONLIST
-  CONTRAC(17)=1.0000E-06,    ! OX - modified for lower lid
-  CONTRAC(18)=1.0000E-08,    ! NX - modified for lower lid
-  CONTRAC(24)=3.1585E-07,    ! T5  N2O - year 2000
-  CONTRAC(26)=1.7510E-06,    ! MM  CH4 - year 2000
-  CONTRAC(27)=6.0000E-08,    ! CO
-  CONTRAC(30)=5.0000E-07,    ! HD  H2
-  CONTRAC(33)=2.6345E-10,    ! F1  CFC-11 - year 2000
-  CONTRAC(34)=6.6082E-10,    ! F2  CFC-12 - year 2000
-  CONTRAC(35)=9.9370E-11,    ! F3  CCl4 - year 2000
-  CONTRAC(36)=5.6148E-11,    ! F4  CH3CCl3 - year 2000
-  CONTRAC(37)=2.1337E-10,    ! F5  HCFC-22 - year 2000
-  CONTRAC(38)=5.5001E-10,    ! F6  CH3Cl - year 2000
-  CONTRAC(39)=1.6653E-11,    ! CB  CH3Br - year 2000
-  CONTRAC(40)=1.2000E-12,    ! BF  CHBr3
-  CONTRAC(41)=1.2000E-12     ! DB  CH2Br2
-/
-   
-! Reference values for tracers (default is 0.0).
-&REFLIST 
-  XREF(01)=0.0,              !   LWC
-  XREF(02)=0.0,              !   IWC
-  XREF(03)=5.03e-10,         !   BCO
-  XREF(04)=3.93e-10,         !   BCY
-  XREF(05)=2.27e-09,         !   OCO
-  XREF(06)=3.35e-09,         !   OCY
-  XREF(07)=1.35e-08,         !   SSA
-  XREF(08)=1.07e-07,         !   SSC
-  XREF(09)=3.57e-06,         !   DUA
-  XREF(10)=2.79e-05,         !   DUC
-  XREF(11)=2.91e-10,         !   DMS
-  XREF(12)=5.72e-09,         !   SO2
-  XREF(13)=1.41e-09,         !   SO4
-  XREF(14)=0.0,              !   HPO
-  XREF(15)=0.0,              !   H2O
-  XREF(16)=0.0,              !   CO2
-  XREF(46)=1.50E-08,         !   TA - tropospheric NOx
-  XREF(47)=5.00E-09          !   TB - tropospheric HNO3
-/
-   
-! Power value to use for the tracer. Default=1.0 for all tracers.
-&POWLIST
-/
- 
-! Does the tracer undergo wet deposition (1) or not (0). Default 0 (trinfo10.F).
-! => what does -1 mean?
-&WETLIST 
-  ITRWET(1)=0,
-  ITRWET(2)=0,
-  ITRWET(3)=-1,
-  ITRWET(4)=1,
-  ITRWET(5)=-1,
-  ITRWET(6)=1,
-  ITRWET(7)=1,
-  ITRWET(8)=1,
-  ITRWET(9)=1,
-  ITRWET(10)=1,
-  ITRWET(11)=0,
-  ITRWET(12)=1,
-  ITRWET(13)=1,
-  ITRWET(14)=0,
-  ITRWET(15)=0,
-  ITRWET(16)=0,
-/
-   
-! Does the tracer undergo dry deposition (1) or not (0). Default 0 (trinfo10.F).
-&DRYLIST 
-  ITRDRY(1)=0,
-  ITRDRY(2)=0,
-  ITRDRY(3)=1,
-  ITRDRY(4)=1,
-  ITRDRY(5)=1,
-  ITRDRY(6)=1,
-  ITRDRY(7)=1,
-  ITRDRY(8)=1,
-  ITRDRY(9)=1,
-  ITRDRY(10)=1,
-  ITRDRY(11)=0,
-  ITRDRY(12)=1,
-  ITRDRY(13)=1,
-  ITRDRY(14)=0,
-  ITRDRY(15)=0,
-  ITRDRY(16)=0,
-/
-  
-! Something about convective chemistry (default=0, what does the numbers mean?)
-&CCHLIST 
-  ITRCCH(1)=0,
-  ITRCCH(2)=0,
-  ITRCCH(3)=-1,
-  ITRCCH(4)=1,
-  ITRCCH(5)=-1,
-  ITRCCH(6)=1,
-  ITRCCH(7)=1,
-  ITRCCH(8)=1,
-  ITRCCH(9)=1,
-  ITRCCH(10)=1,
-  ITRCCH(11)=0,
-  ITRCCH(12)=1,
-  ITRCCH(13)=1,
-  ITRCCH(14)=1,
-  ITRCCH(15)=0,
-  ITRCCH(16)=0,
-/
-   
-! Are there initial conditions for tracers? Default no (0). Mainly used to set
-! starting values for chemical tracers; set 1 for all advected chem tracers.
-&ICLIST
-  ITRIC(17)=1,
-  ITRIC(18)=1,
-  ITRIC(19)=1,
-  ITRIC(20)=1,
-  ITRIC(21)=1,
-  ITRIC(22)=1,
-  ITRIC(23)=1,
-  ITRIC(24)=1,
-  ITRIC(25)=1,
-  ITRIC(26)=1,
-  ITRIC(27)=1,
-  ITRIC(28)=1,
-  ITRIC(29)=1,
-  ITRIC(30)=1,
-  ITRIC(31)=1,
-  ITRIC(32)=1,
-  ITRIC(33)=1,
-  ITRIC(34)=1,
-  ITRIC(35)=1,
-  ITRIC(36)=1,
-  ITRIC(37)=1,
-  ITRIC(38)=1,
-  ITRIC(39)=1,
-  ITRIC(40)=1,
-  ITRIC(41)=1,
-  ITRIC(42)=1,
-  ITRIC(43)=1,
-  ITRIC(44)=1,
-  ITRIC(45)=1,
-  ITRIC(46)=1,
-  ITRIC(47)=1,
-  ITRIC(48)=1,
-  ITRIC(49)=1,
-  ITRIC(50)=1
-/
-
-! Tracer molecular weights (g/mole). -1 means no chemistry applied and not used.
-&MWLIST 
-  MW(1)=18.015,
-  MW(2)=18.015,
-  MW(3)=-1.,
-  MW(4)=-1.,
-  MW(5)=-1.,
-  MW(6)=-1.,
-  MW(7)=58.443,
-  MW(8)=58.443,
-  MW(9)=-1.,
-  MW(10)=-1.,
-  MW(11)=32.064,
-  MW(12)=32.064,
-  MW(13)=32.064,
-  MW(14)=-1.,
-  MW(15)=18.015,
-  MW(16)=44.011,
-/
 
 ! Details about the vertical layer information (from the critical parameters)
 
 ! Momentum levels (note that some of the upper levels are encoded)
-! Empty values are present since the code is writen such that there 
+! Empty values are present since the code is writen such that there
 ! is current a maximum array size of 100 for the level information
 &CANAM_LEVEL_MOMENTUM
   g(1)=-0108,
