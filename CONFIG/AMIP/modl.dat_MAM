@@ -23,19 +23,11 @@
   isst=6,
   iocean=00001,
   icemod=00001,
-  itrvarc="QHYB",
   delt=300.0,           ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
-  moistc="QHYB",
   iyear=1850,
-/
- 
-! Variables related to hybrid transfer for moisture
-&INGEN 
-  SREF=   7.18E-3,
-  SPOW=        1.,
-  ILAUN=43,
+  ilaun=43,
 /
 
 ! Other critical scalar parameters need to define the structure of CanAM
@@ -47,12 +39,12 @@
   nlat=64,              ! number of gaussian latitudes on the physics grid
   lonsl=128,            ! number of longitudes on the physics grid
   lon=128,              ! number of grid points per slice for physics
-  lay=2,                 
+  lay=2,
   ilev=71,              ! number of vertical model levels
   levs=71,              ! number of vertical moisture levels
   ntrac=16,             ! total number of tracers in the AGCM
   ntraca=12,            ! number of advected tracers in the AGCM
-  coord=ET15,           
+  coord=ET15,
   plid=.0575,
   ntld=1,               ! number of land tiles in CLASS
   ntlk=3,               ! number of lake tiles in CLASS
@@ -70,389 +62,160 @@
   lndcvrmod="12345",    ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
   lndcvr_offset="00000",! offset between model year and calendar year
 /
-  
-    
-! Used to pass information from the submission job into the model related to 
+
+
+! Used to pass information from the submission job into the model related to
 ! the physical parameterizations that employ the tracer logic.
- 
-&NLINFOLIST 
+
+&NLINFOLIST
 /
-  
+
 ! The following namelists are related to tiling
 
 ! Tile indices (for land?)
-&ILTLIST 
+&ILTLIST
   ILTGEN=1,
 /
-  
+
 ! Names for land(?) tiles?
-&NAMLTILIST 
+&NAMLTILIST
   LTILNAM(1)=" GEN",
 /
-  
+
 ! Tile indices (for land water bodies?)
-&IKTLIST 
+&IKTLIST
   IKTULK=1,
   IKTRWT=2,
   IKTRIC=3,
 /
 
 ! Names for land water bodies? tiles?
-&NAMKTILIST 
+&NAMKTILIST
   KTILNAM(1)=" ULK",
   KTILNAM(2)=" RWT",
   KTILNAM(3)=" RIC",
 /
-  
-! Tile indices for ocean(?) 
-&IWTLIST 
+
+! Tile indices for ocean(?)
+&IWTLIST
   IWTWAT=1,
   IWTSIC=2,
 /
-  
+
 ! Names for ocean? tiles?
-&NAMWTILIST 
+&NAMWTILIST
   WTILNAM(1)=" WAT",
   WTILNAM(2)=" SIC",
-/ 
-  
-! The following namelists are related to tracers in CanAM
- 
-! Relationship between index number and tracer
-&INDLIST 
-  ILWC=1,
-  IIWC=2,
-  IBCO=3,
-  IBCY=4,
-  IOCO=5,
-  IOCY=6,
-  ISSA=7,
-  ISSC=8,
-  IDUA=9,
-  IDUC=10,
-  IDMS=11,
-  ISO2=12,
-  ISO4=13,
-  IHPO=14,
-  IH2O=15,
-  ICO2=16,
-/
-  
-! Name for the tracer
-&NAMLIST 
-  CHMNAM(1)=" LWC",
-  CHMNAM(2)=" IWC",
-  CHMNAM(3)=" BCO",
-  CHMNAM(4)=" BCY",
-  CHMNAM(5)=" OCO",
-  CHMNAM(6)=" OCY",
-  CHMNAM(7)=" SSA",
-  CHMNAM(8)=" SSC",
-  CHMNAM(9)=" DUA",
-  CHMNAM(10)=" DUC",
-  CHMNAM(11)=" DMS",
-  CHMNAM(12)=" SO2",
-  CHMNAM(13)=" SO4",
-  CHMNAM(14)=" HPO",
-  CHMNAM(15)=" H2O",
-  CHMNAM(16)=" CO2",
 /
 
-! Determine if the tracer is advected (1) or not (0)
-&ADVLIST 
-  ITRADV(1)=0,
-  ITRADV(2)=0,
-  ITRADV(3)=1,
-  ITRADV(4)=1,
-  ITRADV(5)=1,
-  ITRADV(6)=1,
-  ITRADV(7)=1,
-  ITRADV(8)=1,
-  ITRADV(9)=1,
-  ITRADV(10)=1,
-  ITRADV(11)=1,
-  ITRADV(12)=1,
-  ITRADV(13)=1,
-  ITRADV(14)=0,
-  ITRADV(15)=0,
-  ITRADV(16)=1,
-/ 
- 
-! Are physics applied to tracer (1) or not (0)
-&PHSLIST 
-  ITRPHS(1)=0,
-  ITRPHS(2)=0, 
-  ITRPHS(3)=1,
-  ITRPHS(4)=1,
-  ITRPHS(5)=1,
-  ITRPHS(6)=1,
-  ITRPHS(7)=1,
-  ITRPHS(8)=1,
-  ITRPHS(9)=1,
-  ITRPHS(10)=1,
-  ITRPHS(11)=1,
-  ITRPHS(12)=1,
-  ITRPHS(13)=1,
-  ITRPHS(14)=1
-  ITRPHS(15)=-1,
-  ITRPHS(16)=1
+! The following namelist is related to tracers specifications in CanAM
+! Configurations related to tracers' attributes and corrections
+! Eg. tracers_inp_list = ' CO2,ADV=1,PHS=1,SRF=2,WET=0,DRY=0,CCH=0,IC=0,XREF=0.0,XPOW=1.0,MW=44.011,BNDC=0.0'
+          ! NAME: Tracer short name (4-letter characters)
+          ! ADV:  Integer flag to indicate if tracer is to be advected or not
+          ! PHS:  Integer flag to indicate if physics is applied to the tracer (I/0)
+          ! SRF:  Integer flag to indicate availability of surface fluxes;
+          !       chem (generic?) tracers have special flags -1 and -2
+          ! WET:  Integer flag to indicate if tracer undergoes wet deposition
+          ! DRY:  Integer flag to indicate if tracer undergoes dry deposition
+          ! CCH:  Integer flag to indicate if tracer undergoes convective transport
+          ! XREF: Reference value for hybrid tracer
+          ! XPOW: Reference power value for hybrid tracer
+          ! MW:   Molecular weight (-1 means no chemistry and not used)
+          ! BNDC: Real-valued tracer boundary condition concentration (for generic/passive tracers)
+          !       (formerly contrac)
+!
+&tracer_config
+      tracers_inp_list = ' ',
+
+      ! Variables related to hybrid transfer for moisture
+      sref=   7.18E-3,
+      spow=        1.,
+      itrvarc="QHYB",
+      moistc="QHYB",
+
+      reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
+                                ! (typically the kount value in the 1st restart file of the run)
+      reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
+      reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /
 
-! Surface fluxes for tracers (what do the numbers mean?)
-&SRFLIST 
-  ITRSRF(1)=0,
-  ITRSRF(2)=0,
-  ITRSRF(3)=0,
-  ITRSRF(4)=0,
-  ITRSRF(5)=0,
-  ITRSRF(6)=0,
-  ITRSRF(7)=0,
-  ITRSRF(8)=0,
-  ITRSRF(9)=0,
-  ITRSRF(10)=0,
-  ITRSRF(11)=0,
-  ITRSRF(12)=0,
-  ITRSRF(13)=0,
-  ITRSRF(14)=0,
-  ITRSRF(15)=0,
-  ITRSRF(16)=2,
-/
-  
-! Not sure what this is
-&CONLIST
-  CONTRAC(1)=0,
-  CONTRAC(2)=0,
-  CONTRAC(3)=0,
-  CONTRAC(4)=0,
-  CONTRAC(5)=0,
-  CONTRAC(6)=0,
-  CONTRAC(7)=0,
-  CONTRAC(8)=0,
-  CONTRAC(9)=0,
-  CONTRAC(10)=0,
-  CONTRAC(11)=0,
-  CONTRAC(12)=0,
-  CONTRAC(13)=0,
-  CONTRAC(14)=0,
-  CONTRAC(15)=0,
-  CONTRAC(16)=0,
-/
-  
-! Reference values for tracer (default is 0.0)
-&REFLIST 
-  XREF(1)=0.,
-  XREF(2)=0.,
-  XREF(3)=5.03e-10,
-  XREF(4)=3.93e-10,
-  XREF(5)=2.27e-09,
-  XREF(6)=3.35e-09,
-  XREF(7)=1.35e-08,
-  XREF(8)=1.07e-07,
-  XREF(9)=3.57e-06,
-  XREF(10)=2.79e-05,
-  XREF(11)=2.91e-10,
-  XREF(12)=5.72e-09,
-  XREF(13)=1.41e-09,
-  XREF(14)=0.0,
-  XREF(15)=0.0,
-  XREF(16)=0.0,
-/
-  
-! Power value to use for the tracer (default=1.0)
-&POWLIST
-  XPOW(1)=1.,
-  XPOW(2)=1.,
-  XPOW(3)=1.,
-  XPOW(4)=1.,
-  XPOW(5)=1.,
-  XPOW(6)=1.,
-  XPOW(7)=1.,
-  XPOW(9)=1.,
-  XPOW(8)=1.,
-  XPOW(10)=1.,
-  XPOW(11)=1.,
-  XPOW(12)=1.,
-  XPOW(13)=1.,
-  XPOW(14)=1.,
-  XPOW(15)=1.,
-  XPOW(16)=1.,
-/
-  
-! Can the the tracer have wet deposition (what does the numbers mean?)
-&WETLIST 
-  ITRWET(1)=0,
-  ITRWET(2)=0,
-  ITRWET(3)=-1,
-  ITRWET(4)=1,
-  ITRWET(5)=-1,
-  ITRWET(6)=1,
-  ITRWET(7)=1,
-  ITRWET(8)=1,
-  ITRWET(9)=1,
-  ITRWET(10)=1,
-  ITRWET(11)=0,
-  ITRWET(12)=1,
-  ITRWET(13)=1,
-  ITRWET(14)=0,
-  ITRWET(15)=0,
-  ITRWET(16)=0,
-/
-  
-! Can the the tracer have dry deposition (what does the numbers mean?)
-&DRYLIST 
-  ITRDRY(1)=0,
-  ITRDRY(2)=0,
-  ITRDRY(3)=1,
-  ITRDRY(4)=1,
-  ITRDRY(5)=1,
-  ITRDRY(6)=1,
-  ITRDRY(7)=1,
-  ITRDRY(8)=1,
-  ITRDRY(9)=1,
-  ITRDRY(10)=1,
-  ITRDRY(11)=0,
-  ITRDRY(12)=1,
-  ITRDRY(13)=1,
-  ITRDRY(14)=0,
-  ITRDRY(15)=0,
-  ITRDRY(16)=0,
-/
- 
-! Something about convective chemistry (default=0, what does the numbers mean?)
-&CCHLIST 
-  ITRCCH(1)=0,
-  ITRCCH(2)=0,
-  ITRCCH(3)=-1,
-  ITRCCH(4)=1,
-  ITRCCH(5)=-1,
-  ITRCCH(6)=1,
-  ITRCCH(7)=1,
-  ITRCCH(8)=1,
-  ITRCCH(9)=1,
-  ITRCCH(10)=1,
-  ITRCCH(11)=0,
-  ITRCCH(12)=1,
-  ITRCCH(13)=1,
-  ITRCCH(14)=1,
-  ITRCCH(15)=0,
-  ITRCCH(16)=0,
-/
-  
-! No idea what this is
-&ICLIST
-  ITRIC(1)=0,
-  ITRIC(2)=0,
-  ITRIC(3)=0,
-  ITRIC(4)=0,
-  ITRIC(5)=0,
-  ITRIC(6)=0,
-  ITRIC(7)=0,
-  ITRIC(9)=0,
-  ITRIC(8)=0,
-  ITRIC(10)=0,
-  ITRIC(11)=0,
-  ITRIC(12)=0,
-  ITRIC(13)=0,
-  ITRIC(14)=0,
-  ITRIC(15)=0,
-  ITRIC(16)=0,
-/
-  
-! Molecular weights for the tracers in g/mole (-1 means no chemistry applied to tracer so not used)
-&MWLIST 
-  MW(1)=18.015,
-  MW(2)=18.015,
-  MW(3)=-1.,
-  MW(4)=-1.,
-  MW(5)=-1.,
-  MW(6)=-1.,
-  MW(7)=58.443,
-  MW(8)=58.443,
-  MW(9)=-1.,
-  MW(10)=-1.,
-  MW(11)=32.064,
-  MW(12)=32.064,
-  MW(13)=32.064,
-  MW(14)=-1.,
-  MW(15)=18.015,
-  MW(16)=44.011,
-/
 
 ! Details about the vertical layer information (from the critical parameters)
 
 ! Momentum levels (note that some of the upper levels are encoded)
-! Empty values are present since the code is writen such that there 
+! Empty values are present since the code is writen such that there
 ! is current a maximum array size of 100 for the level information
 &CANAM_LEVEL_MOMENTUM
-  g(1)=-4810,  
-  g(2)=-3113,  
-  g(3)=-3159,  
-  g(4)=-3222,  
+  g(1)=-4810,
+  g(2)=-3113,
+  g(3)=-3159,
+  g(4)=-3222,
   g(5)=-3311,
-  g(6)=-3436,  
-  g(7)=-3610,  
-  g(8)=-3854,  
-  g(9)=-2120,  
+  g(6)=-3436,
+  g(7)=-3610,
+  g(8)=-3854,
+  g(9)=-2120,
   g(10)=-2167,
-  g(11)=-2234,  
-  g(12)=-2328,  
-  g(13)=-2459,  
-  g(14)=-2643,  
+  g(11)=-2234,
+  g(12)=-2328,
+  g(13)=-2459,
+  g(14)=-2643,
   g(15)=-2901,
-  g(16)=-1125,  
-  g(17)=-1174,  
-  g(18)=-1239,  
-  g(19)=-1327,  
+  g(16)=-1125,
+  g(17)=-1174,
+  g(18)=-1239,
+  g(19)=-1327,
   g(20)=-1445,
-  g(21)=-1602,  
-  g(22)=-1809,  
-  g(23)=-0108,  
-  g(24)=-0144,  
+  g(21)=-1602,
+  g(22)=-1809,
+  g(23)=-0108,
+  g(24)=-0144,
   g(25)=-0190,
-  g(26)=-0250,  
-  g(27)=-0327,  
-  g(28)=-0426,  
-  g(29)=-0550,  
+  g(26)=-0250,
+  g(27)=-0327,
+  g(28)=-0426,
+  g(29)=-0550,
   g(30)=-0708,
-  g(31)=-0904,  
-  g(32)=11,  
-  g(33)=15,  
-  g(34)=18,  
+  g(31)=-0904,
+  g(32)=11,
+  g(33)=15,
+  g(34)=18,
   g(35)=23,
-  g(36)=28,  
-  g(37)=35,  
-  g(38)=43,  
-  g(39)=52,  
+  g(36)=28,
+  g(37)=35,
+  g(38)=43,
+  g(39)=52,
   g(40)=64,
-  g(41)=77,  
-  g(42)=92,  
-  g(43)=110,  
-  g(44)=131,  
+  g(41)=77,
+  g(42)=92,
+  g(43)=110,
+  g(44)=131,
   g(45)=154,
-  g(46)=181,  
-  g(47)=211,  
-  g(48)=245,  
-  g(49)=283,  
+  g(46)=181,
+  g(47)=211,
+  g(48)=245,
+  g(49)=283,
   g(50)=325,
-  g(51)=370,  
-  g(52)=420,  
-  g(53)=474,  
-  g(54)=531,  
+  g(51)=370,
+  g(52)=420,
+  g(53)=474,
+  g(54)=531,
   g(55)=592,
-  g(56)=648,  
-  g(57)=698,  
-  g(58)=742,  
-  g(59)=780,  
+  g(56)=648,
+  g(57)=698,
+  g(58)=742,
+  g(59)=780,
   g(60)=813,
-  g(61)=841,  
-  g(62)=865,  
-  g(63)=885,  
-  g(64)=902,  
+  g(61)=841,
+  g(62)=865,
+  g(63)=885,
+  g(64)=902,
   g(65)=916,
-  g(66)=930,  
-  g(67)=944,  
-  g(68)=958,  
-  g(69)=972,  
+  g(66)=930,
+  g(67)=944,
+  g(68)=958,
+  g(69)=972,
   g(70)=986,
   g(71)=995,
   g(72)=0,
@@ -488,75 +251,75 @@
 
 ! Thermodynamic levels (note that some of the upper levels are encoded)
 &CANAM_LEVEL_THERMO
-  h(1)=-4810,  
-  h(2)=-3113,  
-  h(3)=-3159,  
-  h(4)=-3222,  
+  h(1)=-4810,
+  h(2)=-3113,
+  h(3)=-3159,
+  h(4)=-3222,
   h(5)=-3311,
-  h(6)=-3436,  
-  h(7)=-3610,  
-  h(8)=-3854,  
-  h(9)=-2120,  
+  h(6)=-3436,
+  h(7)=-3610,
+  h(8)=-3854,
+  h(9)=-2120,
   h(10)=-2167,
-  h(11)=-2234,  
-  h(12)=-2328,  
-  h(13)=-2459,  
-  h(14)=-2643,  
+  h(11)=-2234,
+  h(12)=-2328,
+  h(13)=-2459,
+  h(14)=-2643,
   h(15)=-2901,
-  h(16)=-1125,  
-  h(17)=-1174,  
-  h(18)=-1239,  
-  h(19)=-1327,  
+  h(16)=-1125,
+  h(17)=-1174,
+  h(18)=-1239,
+  h(19)=-1327,
   h(20)=-1445,
-  h(21)=-1602,  
-  h(22)=-1809,  
-  h(23)=-0108,  
-  h(24)=-0144,  
+  h(21)=-1602,
+  h(22)=-1809,
+  h(23)=-0108,
+  h(24)=-0144,
   h(25)=-0190,
-  h(26)=-0250,  
-  h(27)=-0327,  
-  h(28)=-0426,  
-  h(29)=-0550,  
+  h(26)=-0250,
+  h(27)=-0327,
+  h(28)=-0426,
+  h(29)=-0550,
   h(30)=-0708,
-  h(31)=-0904,  
-  h(32)=11,  
-  h(33)=15,  
-  h(34)=18,  
+  h(31)=-0904,
+  h(32)=11,
+  h(33)=15,
+  h(34)=18,
   h(35)=23,
-  h(36)=28,  
-  h(37)=35,  
-  h(38)=43,  
-  h(39)=52,  
+  h(36)=28,
+  h(37)=35,
+  h(38)=43,
+  h(39)=52,
   h(40)=64,
-  h(41)=77,  
-  h(42)=92,  
-  h(43)=110,  
-  h(44)=131,  
+  h(41)=77,
+  h(42)=92,
+  h(43)=110,
+  h(44)=131,
   h(45)=154,
-  h(46)=181,  
-  h(47)=211,  
-  h(48)=245,  
-  h(49)=283,  
+  h(46)=181,
+  h(47)=211,
+  h(48)=245,
+  h(49)=283,
   h(50)=325,
-  h(51)=370,  
-  h(52)=420,  
-  h(53)=474,  
-  h(54)=531,  
+  h(51)=370,
+  h(52)=420,
+  h(53)=474,
+  h(54)=531,
   h(55)=592,
-  h(56)=648,  
-  h(57)=698,  
-  h(58)=742,  
-  h(59)=780,  
+  h(56)=648,
+  h(57)=698,
+  h(58)=742,
+  h(59)=780,
   h(60)=813,
-  h(61)=841,  
-  h(62)=865,  
-  h(63)=885,  
-  h(64)=902,  
+  h(61)=841,
+  h(62)=865,
+  h(63)=885,
+  h(64)=902,
   h(65)=916,
-  h(66)=930,  
-  h(67)=944,  
-  h(68)=958,  
-  h(69)=972,  
+  h(66)=930,
+  h(67)=944,
+  h(68)=958,
+  h(69)=972,
   h(70)=986,
   h(71)=995,
   h(72)=0,
