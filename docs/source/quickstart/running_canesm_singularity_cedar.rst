@@ -111,6 +111,23 @@ add a few things to your environment.
 
    See :ref:`here <1. Setup your run directory>` for more information on this tool.
 
+Create a python environment to run infrastructure scripts
+*********************************************************
+
+For some of the supporting scripts around ``CanESM``, specific ``python`` packages
+are required. To easily install the necessary packages, it is recommended that users
+utilize a ``python`` virtual environment. There are multiple ways to create/use
+virtual environments, but when working on ``cedar``, users should follow 
+`the Compute Canada recommended method <https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment>`_
+to build a python 3.8 environment. 
+
+Once the environment is created and activated, simply install the packages via ``pip`` using
+``path/to/canesm/CCCma_tools/container/tools/python-requirements.txt``
+
+.. code-block:: 
+
+   pip install -r path/to/canesm/CCCma_tools/container/tools/python-requirements.txt
+
 Get the Singularity image (once)
 ********************************
 
@@ -223,14 +240,20 @@ by running:
 
 .. code-block::
 
-    bin/config-canesm
+    bin/config-containerized-canesm
 
-which will populate ``${WRK_DIR}/config`` with many different configuration files that 
+.. note::
+
+    To run this script, you have the ``python``` environment, discussed 
+    :ref:`above <Create a python environment to run infrastructure scripts>`,
+    activated
+
+This will populate ``${WRK_DIR}/config`` with many different configuration files that 
 are used to compile/run the model.
 
 Note that informed/curious users can go into the resulting files in ``config/`` and 
 modify them further for their needs - some of the more important settings will
-be discussed below. With that said, to simply get one of the two experiments running,
+be discussed below. With that said, to simply get one of the two given experiments running,
 users can leave them as they are.
 
 3. Compile the source code
