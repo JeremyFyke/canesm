@@ -3,7 +3,7 @@
 !> @author A. Asaadi
 
 
-subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
+subroutine denitrific(il1, il2, zbotw, isand, tbar, thliq, & ! In
                       THFC, THLW, solctempavg, & ! In
                       no3_mass, & ! In/Out
                       no_denitveg, n2o_denitveg, n2_denitveg, denitveg) ! Out
@@ -18,7 +18,6 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
 
   integer,intent(in) :: il1        !< il1=1
   integer,intent(in) :: il2        !< il2=ilg (no. of grid cells in latitude circle)
-  integer,intent(in) :: spinfast   !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,ignd) :: isand        !< flag for bedrock or ice in a soil layer
   real,intent(in),dimension(ilg,ignd) :: tbar            !< soil temperature, K 
   real,intent(in),dimension(ilg,ignd) :: thliq           !< volumetric soil moisture, \f$m^3 m^{-3}\f$ 
@@ -155,7 +154,7 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
      do i = il1,il2
 
         no3_mass_in(i,j) = no3_mass(i,j)
-        no3_mass(i,j) = no3_mass_in(i,j) - real(spinfast) * denitveg(i,j)
+        no3_mass(i,j) = no3_mass_in(i,j) - denitveg(i,j)
 
         !! Adjusting to prevent negative no3_mass(i,j)
         if (no3_mass(i,j) < 0.0) then
@@ -163,15 +162,15 @@ subroutine denitrific(il1, il2, spinfast, zbotw, isand, tbar, thliq, & ! In
            write(*,*)'no3_mass(i,j) = ',no3_mass(i,j)
            write(*,*)'denitveg(i,j) = ',denitveg(i,j)
            write(*,*)'adjusting to prevent negative no3_mass(i,j)'
-           temp = real(spinfast) * denitveg(i,j)
+           temp = denitveg(i,j)
            denitveg(i,j) = denitveg(i,j) - denitveg(i,j) * abs(no3_mass(i,j) / temp)
            no3_mass(i,j) = 0.0
            temp = 0.0
         end if
 
         !! Checking conservation for no3_mass(i,j)
-        if ( (no3_mass_in(i,j) - no3_mass(i,j) - real(spinfast) * denitveg(i,j)) &
-                                          >  ntolerance .and. spinfast == 1 ) then
+        if ( (no3_mass_in(i,j) - no3_mass(i,j) - denitveg(i,j)) &
+                                          >  ntolerance) then
            write(*,*)'imbalance in NO3- in denitrification  &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bare soil
            call errorHandler('denitrification', - 3)

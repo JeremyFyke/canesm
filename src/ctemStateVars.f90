@@ -331,7 +331,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: anveg        !< net photosynthesis rate for each pft
     real, allocatable, dimension(:,:,:) :: rmlveg       !< leaf maintenance resp. rate for each pft
 
-    real, allocatable, dimension(:,:,:) :: bnfveg                 !< biological nitrogen fixation for individual pfts (\f$g N/m^2day\f$) + bareground
+    real, allocatable, dimension(:,:,:) :: bnf_free         !< free-living biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:,:) :: bnf_ant          !< anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:,:) :: bnf_nat          !< natural biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:,:) :: bnf_tot          !< total biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation (\f$g N kg C^{-1} day^{-1}\f$)
+    real, allocatable, dimension(:,:,:) :: nstress          !< N stress
     real, allocatable, dimension(:,:,:) :: nitrifveg              !< nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:,:) :: no_nitveg              !< NO loss through nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:,:) :: no_denitveg            !< NO loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -345,7 +350,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: appl_fert              !< applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_nh4               !< deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:,:) :: ndep_no3               !< deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    real, allocatable, dimension(:,:,:) :: ndemandveg_wp          !< whole plant pool-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: ndemandveg_wp_npp      !< whole plant npp-based nitrogen demand for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_p_nh4       !< passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:,:) :: nuptakeveg_p_no3       !< passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -459,53 +463,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: armoss
     real, allocatable, dimension(:,:) :: peatdep
     real, allocatable, dimension(:,:) :: pdd
-
-    real, allocatable, dimension(:,:) :: bnf_anthrop        !< grid avg. anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:,:) :: bnf_natural        !< grid avg. natural biological nitrogen fixation (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:,:) :: bnf                !< grid avg. total biological nitrogen fixation (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:,:) :: nitrif             !< grid avg. nitrification flux (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: no_nit             !< grid avg. NO loss through nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: no_denit           !< grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: no_nitdenit        !< grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: n2o_nit            !< grid avg. N2O loss through nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: n2o_denit          !< grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: n2o_nitdenit       !< grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: n2_denit           !< grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nvol               !< grid avg. volatilization loss from nh4_mass (i.e., ammonium) pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nleach             !< grid avg. leaching from no3_mass (i.e., nitrate) pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: ndemand_wp         !< grid avg. pool-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: ndemand_wp_npp     !< grid avg. npp-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nuptake_p_nh4      !< grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nuptake_p_no3      !< grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4 !< grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_no3 !< grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nleafns2s          !< grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nstemns2s          !< grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nrootns2s          !< grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nalloc_l           !< grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nalloc_s           !< grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nalloc_r           !< grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nresorped_s        !< grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nresorped_r        !< grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nre_alloc_s2l      !< grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nre_alloc_r2l      !< grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nlitr_l            !< grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nlitr_s            !< grid avg. stem N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nlitr_r            !< grid avg. root N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_gavg !< grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: c2n_l              !< grid avg. simulated C:N ratio for leaves (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: c2n_s              !< grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: c2n_r              !< grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: c2n_wp             !< grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: c2n_litr           !< grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: c2n_humus          !< grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
-    real, allocatable, dimension(:,:) :: nhumtrs            !< grid avg. N humification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nmineral_litr      !< grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nmineral_humus     !< grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nimmobil_nh4       !< grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nimmobil_no3       !< grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:,:) :: nvgbiomas          !< grid avg. N vegetation biomass (\f$g N/m^2\f$)
-    real, allocatable, dimension(:,:) :: fNnetland          !< grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
 
     ! allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc            !< lumped log of roughness length for class' 4 pfts
@@ -651,7 +608,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: no3_mass   !< nitrate mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: nlitrmass  !< litter nitrogen mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
     real, allocatable, dimension(:,:) :: soilnmas   !< soil nitrogen mass for each of the 9 ctem pfts + bare, \f$g N/m^2\f$
-    real, allocatable, dimension(:)   :: nvgbiomas  !< grid avg. N vegetation biomass, \f$g N/m^2\f$
 
     real, allocatable, dimension(:,:) :: emit_co2   !< carbon dioxide (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_co    !< carbon monoxide (kg <species> $m^{-2}$$s^{-1}$)
@@ -744,58 +700,18 @@ module ctemStateVars
     !< all causes (mortality,turnover,and disturbance)
     real, allocatable, dimension(:)   :: humiftrs   !< transfer of humidified litter from litter to soil c pool
 
-    real, allocatable, dimension(:) :: bnf_anthrop  !< anthropogenic bnf (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:) :: bnf_natural  !< natural bnf (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:) :: bnf          !< total grid avg. bnf (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:) :: nitrif       !< grid avg. nitrification flux (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: no_nit       !< grid avg. NO loss through nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: no_denit     !< grid avg. NO loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: no_nitdenit  !< grid avg. total NO loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: n2o_nit      !< grid avg. N2O loss through nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: n2o_denit    !< grid avg. N2O loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: n2o_nitdenit !< grid avg. total N2O loss from denitrification and nitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: n2_denit     !< grid avg. N2 loss through denitrification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nvol         !< grid avg. volatilization loss from ammonium pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nleach       !< grid avg. leaching from nitrate pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: ndemand_wp   !< grid avg. pool-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: ndemand_wp_npp     !< grid avg. npp-based whole plant nitrogen demand (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nuptake_p_nh4      !< grid avg. passive nh4+ uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nuptake_p_no3      !< grid avg. passive no3- uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nuptake_a_actl_nh4 !< grid avg. actual active nh4+ uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nuptake_a_actl_no3 !< grid avg. actual active no3- uptake (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nleafns2s          !< grid avg. nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nstemns2s          !< grid avg. nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nrootns2s          !< grid avg. nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nalloc_l           !< grid avg. nitrogen allocation to leaves (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nalloc_s           !< grid avg. nitrogen allocation to stem (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nalloc_r           !< grid avg. nitrogen allocation to root (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nresorped_s        !< grid avg. resorped N from leaves to be allocated to stem (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nresorped_r        !< grid avg. resorped N from leaves to be allocated to root (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nre_alloc_s2l      !< grid avg. reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nre_alloc_r2l      !< grid avg. reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nlitr_l            !< grid avg. leaf N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nlitr_s            !< grid avg. stem N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nlitr_r            !< grid avg. root N litterfall (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: gl2bl_grass_nflux_gavg !< grid avg. N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: c2n_l              !< grid avg. simulated C:N ratio for leaves (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: c2n_s              !< grid avg. simulated C:N ratio for stem (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: c2n_r              !< grid avg. simulated C:N ratio for roots (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: c2n_wp             !< grid avg. simulated C:N ratio for the whole plant (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: c2n_litr           !< grid avg. simulated C:N ratio for litter mass (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: c2n_humus          !< grid avg. simulated C:N ratio for humus mass (\f$g C/g N\f$)
-    real, allocatable, dimension(:) :: nhumtrs            !< grid avg. N humification (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nmineral_litr      !< grid avg. N mineralization from litter pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nmineral_humus     !< grid avg. N mineralization from organic soil pool (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nimmobil_nh4       !< grid avg. N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: nimmobil_no3       !< grid avg. N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
-    real, allocatable, dimension(:) :: fNnetland          !< grid avg. net terrestrial N flux (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: gppveg     !< gross primary productity for each pft
     real, allocatable, dimension(:,:) :: vcmax0     !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
     real, allocatable, dimension(:,:) :: nepveg     !< net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
     !< of c related to spatial expansion Not used JM Jun 2014
     !< OR net ecosystem productity for each pft
 
-    real, allocatable, dimension(:,:) :: bnfveg                !< total bnf for individual pfts (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:) :: bnf_free         !< free-living biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:) :: bnf_ant          !< anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:) :: bnf_nat          !< natural biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:) :: bnf_tot          !< total biological nitrogen fixation (\f$g N/m^2day\f$)
+    real, allocatable, dimension(:,:) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation (\f$g N kg C^{-1} day^{-1}\f$)
+    real, allocatable, dimension(:,:) :: nstress          !< N stress
     real, allocatable, dimension(:,:) :: nitrifveg             !< nitrification for individual PFTs + bareground (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: no_nitveg             !< NO loss through nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:) :: no_denitveg           !< NO loss through denitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -809,7 +725,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: appl_fert             !< applied nitrogen fertilizer \f$(g N m^{-2} cropland day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_nh4              !< deposition influx into the Ammonium pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
     real, allocatable, dimension(:,:) :: ndep_no3              !< deposition influx into the Nitrate pool for individual PFTs + bareground \f$(g N m^{-2} day^{-1}\f$
-    real, allocatable, dimension(:,:) :: ndemandveg_wp         !< whole plant pool-based nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: ndemandveg_wp_npp     !< whole plant npp-based nitrogen demand for each of the 9 ctem pfts (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_p_nh4      !< passive nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: nuptakeveg_p_no3      !< passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
@@ -1034,9 +949,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: re_alloc_s2l_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_r2l_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_sr2l_t !<
-    real, allocatable, dimension(:,:) :: bnf_t           !<
-    real, allocatable, dimension(:,:) :: bnf_anthrop_t   !<
-    real, allocatable, dimension(:,:) :: bnf_natural_t   !<
+    real, allocatable, dimension(:,:) :: bnf_tot_t     !<
+    real, allocatable, dimension(:,:) :: bnf_s_Cveg_t     !<
+    real, allocatable, dimension(:,:) :: bnf_free_t   !<
+    real, allocatable, dimension(:,:) :: bnf_ant_t   !<
+    real, allocatable, dimension(:,:) :: bnf_nat_t   !<
+    real, allocatable, dimension(:,:) :: nstress_t         !<
     real, allocatable, dimension(:,:) :: nitrif_t        !<
     real, allocatable, dimension(:,:) :: no_nit_t        !<
     real, allocatable, dimension(:,:) :: no_denit_t      !<
@@ -1050,7 +968,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: appl_fert_t     !<
     real, allocatable, dimension(:,:) :: ndep_nh4_t      !<
     real, allocatable, dimension(:,:) :: ndep_no3_t      !<
-    real, allocatable, dimension(:,:) :: ndemand_wp_t    !<
     real, allocatable, dimension(:,:) :: ndemand_wp_npp_t!<
     real, allocatable, dimension(:,:) :: nuptake_p_nh4_t !<
     real, allocatable, dimension(:,:) :: nuptake_p_no3_t !<
@@ -1164,9 +1081,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: re_alloc_s2l_mo  !<
     real, allocatable, dimension(:,:,:) :: re_alloc_r2l_mo  !<
     real, allocatable, dimension(:,:,:) :: re_alloc_sr2l_mo !<
-    real, allocatable, dimension(:,:,:) :: bnf_mo           !<
-    real, allocatable, dimension(:,:,:) :: bnf_anthrop_mo   !<
-    real, allocatable, dimension(:,:,:) :: bnf_natural_mo   !<
+    real, allocatable, dimension(:,:,:) :: bnf_tot_mo     !<
+    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg_mo     !<
+    real, allocatable, dimension(:,:,:) :: bnf_free_mo     !<
+    real, allocatable, dimension(:,:,:) :: bnf_ant_mo     !<
+    real, allocatable, dimension(:,:,:) :: bnf_nat_mo     !<
+    real, allocatable, dimension(:,:,:) :: nstress_mo
     real, allocatable, dimension(:,:,:) :: nitrif_mo        !<
     real, allocatable, dimension(:,:,:) :: no_nit_mo        !<
     real, allocatable, dimension(:,:,:) :: no_denit_mo      !<
@@ -1180,7 +1100,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: appl_fert_mo     !<
     real, allocatable, dimension(:,:,:) :: ndep_nh4_mo      !<
     real, allocatable, dimension(:,:,:) :: ndep_no3_mo      !<
-    real, allocatable, dimension(:,:,:) :: ndemand_wp_mo    !<
     real, allocatable, dimension(:,:,:) :: ndemand_wp_npp_mo!<
     real, allocatable, dimension(:,:,:) :: nuptake_p_nh4_mo !<
     real, allocatable, dimension(:,:,:) :: nuptake_p_no3_mo !<
@@ -1290,6 +1209,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: ch4WetDyn_mo_g  !<
     real, allocatable, dimension(:) :: ch4soills_mo_g !<
     real, allocatable, dimension(:) :: cProduct_mo_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
+    real, allocatable, dimension(:) :: nProduct_mo_g          !< Nitrogen in the LUC product pools (litter and soil N iccp2 position) \f$[g N m^{-2}]\f$
     real, allocatable, dimension(:) :: fProductDecomp_mo_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
     ! allocated with nlat, ignd:
@@ -1303,9 +1223,12 @@ module ctemStateVars
     real, allocatable, dimension(:) :: re_alloc_s2l_mo_g  !<
     real, allocatable, dimension(:) :: re_alloc_r2l_mo_g  !<
     real, allocatable, dimension(:) :: re_alloc_sr2l_mo_g !<
-    real, allocatable, dimension(:) :: bnf_mo_g           !<
-    real, allocatable, dimension(:) :: bnf_anthrop_mo_g   !<
-    real, allocatable, dimension(:) :: bnf_natural_mo_g   !<
+    real, allocatable, dimension(:) :: bnf_tot_mo_g     !<
+    real, allocatable, dimension(:) :: bnf_s_Cveg_mo_g     !<
+    real, allocatable, dimension(:) :: bnf_free_mo_g     !<
+    real, allocatable, dimension(:) :: bnf_ant_mo_g     !<
+    real, allocatable, dimension(:) :: bnf_nat_mo_g     !<
+    real, allocatable, dimension(:) :: nstress_mo_g
     real, allocatable, dimension(:) :: nitrif_mo_g        !<
     real, allocatable, dimension(:) :: no_nit_mo_g        !<
     real, allocatable, dimension(:) :: no_denit_mo_g      !<
@@ -1319,7 +1242,6 @@ module ctemStateVars
     real, allocatable, dimension(:) :: appl_fert_mo_g     !<
     real, allocatable, dimension(:) :: ndep_nh4_mo_g      !<
     real, allocatable, dimension(:) :: ndep_no3_mo_g      !<
-    real, allocatable, dimension(:) :: ndemand_wp_mo_g    !<
     real, allocatable, dimension(:) :: ndemand_wp_npp_mo_g!<
     real, allocatable, dimension(:) :: nuptake_p_nh4_mo_g !<
     real, allocatable, dimension(:) :: nuptake_p_no3_mo_g !<
@@ -1442,9 +1364,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: re_alloc_s2l_mo_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_r2l_mo_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_sr2l_mo_t !<
-    real, allocatable, dimension(:,:) :: bnf_mo_t           !<
-    real, allocatable, dimension(:,:) :: bnf_anthrop_mo_t   !<
-    real, allocatable, dimension(:,:) :: bnf_natural_mo_t   !<
+    real, allocatable, dimension(:,:) :: bnf_tot_mo_t     !<
+    real, allocatable, dimension(:,:) :: bnf_s_Cveg_mo_t     !<
+    real, allocatable, dimension(:,:) :: bnf_free_mo_t     !<
+    real, allocatable, dimension(:,:) :: bnf_ant_mo_t     !<
+    real, allocatable, dimension(:,:) :: bnf_nat_mo_t     !<
+    real, allocatable, dimension(:,:) :: nstress_mo_t
     real, allocatable, dimension(:,:) :: nitrif_mo_t        !<
     real, allocatable, dimension(:,:) :: no_nit_mo_t        !<
     real, allocatable, dimension(:,:) :: no_denit_mo_t      !<
@@ -1458,7 +1383,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: appl_fert_mo_t     !<
     real, allocatable, dimension(:,:) :: ndep_nh4_mo_t      !<
     real, allocatable, dimension(:,:) :: ndep_no3_mo_t      !<
-    real, allocatable, dimension(:,:) :: ndemand_wp_mo_t    !<
     real, allocatable, dimension(:,:) :: ndemand_wp_npp_mo_t!<
     real, allocatable, dimension(:,:) :: nuptake_p_nh4_mo_t !<
     real, allocatable, dimension(:,:) :: nuptake_p_no3_mo_t !<
@@ -1572,9 +1496,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:,:) :: soilcmas_yr !<
     real, allocatable, dimension(:,:,:,:) :: litres_yr  !<
     real, allocatable, dimension(:,:,:,:) :: soilcres_yr !<
-    real, allocatable, dimension(:,:,:) :: bnf_yr           !<
-    real, allocatable, dimension(:,:,:) :: bnf_anthrop_yr !<
-    real, allocatable, dimension(:,:,:) :: bnf_natural_yr !<
+    real, allocatable, dimension(:,:,:) :: bnf_tot_yr   !<
+    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg_yr   !<
+    real, allocatable, dimension(:,:,:) :: bnf_free_yr   !<
+    real, allocatable, dimension(:,:,:) :: bnf_ant_yr   !<
+    real, allocatable, dimension(:,:,:) :: bnf_nat_yr   !<
+    real, allocatable, dimension(:,:,:) :: nstress_yr
     real, allocatable, dimension(:,:,:) :: nitrif_yr      !<
     real, allocatable, dimension(:,:,:) :: no_nit_yr      !<
     real, allocatable, dimension(:,:,:) :: no_denit_yr    !<
@@ -1588,7 +1515,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: appl_fert_yr   !<
     real, allocatable, dimension(:,:,:) :: ndep_nh4_yr    !<
     real, allocatable, dimension(:,:,:) :: ndep_no3_yr    !<
-    real, allocatable, dimension(:,:,:) :: ndemand_wp_yr  !<
     real, allocatable, dimension(:,:,:) :: ndemand_wp_npp_yr     !<
     real, allocatable, dimension(:,:,:) :: nuptake_p_nh4_yr      !<
     real, allocatable, dimension(:,:,:) :: nuptake_p_no3_yr      !<
@@ -1704,6 +1630,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: veghght_yr_g  !<
     real, allocatable, dimension(:) :: peatdep_yr_g  !<
     real, allocatable, dimension(:) :: cProduct_yr_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
+    real, allocatable, dimension(:) :: nProduct_yr_g          !< Nitrogen in the LUC product pools (litter and soil N iccp2 position) \f$[g N m^{-2}]\f$
     real, allocatable, dimension(:) :: fProductDecomp_yr_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
     ! allocated with nlat, ignd:
@@ -1711,9 +1638,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: soilcmas_yr_g !<
     real, allocatable, dimension(:,:) :: litres_yr_g   !<
     real, allocatable, dimension(:,:) :: soilcres_yr_g !<
-    real, allocatable, dimension(:) :: bnf_yr_g         !<
-    real, allocatable, dimension(:) :: bnf_anthrop_yr_g !<
-    real, allocatable, dimension(:) :: bnf_natural_yr_g !<
+    real, allocatable, dimension(:) :: bnf_tot_yr_g  !<
+    real, allocatable, dimension(:) :: bnf_s_Cveg_yr_g  !<
+    real, allocatable, dimension(:) :: bnf_free_yr_g  !<
+    real, allocatable, dimension(:) :: bnf_ant_yr_g  !<
+    real, allocatable, dimension(:) :: bnf_nat_yr_g  !<
+    real, allocatable, dimension(:) :: nstress_yr_g
     real, allocatable, dimension(:) :: nitrif_yr_g      !<
     real, allocatable, dimension(:) :: no_nit_yr_g      !<
     real, allocatable, dimension(:) :: no_denit_yr_g    !<
@@ -1727,7 +1657,6 @@ module ctemStateVars
     real, allocatable, dimension(:) :: appl_fert_yr_g   !<
     real, allocatable, dimension(:) :: ndep_nh4_yr_g    !<
     real, allocatable, dimension(:) :: ndep_no3_yr_g    !<
-    real, allocatable, dimension(:) :: ndemand_wp_yr_g  !<
     real, allocatable, dimension(:) :: ndemand_wp_npp_yr_g     !<
     real, allocatable, dimension(:) :: nuptake_p_nh4_yr_g      !<
     real, allocatable, dimension(:) :: nuptake_p_no3_yr_g      !<
@@ -1849,9 +1778,12 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: soilcmas_yr_t !<
     real, allocatable, dimension(:,:,:) :: litres_yr_t   !<
     real, allocatable, dimension(:,:,:) :: soilcres_yr_t !<
-    real, allocatable, dimension(:,:) :: bnf_yr_t         !<
-    real, allocatable, dimension(:,:) :: bnf_anthrop_yr_t !<
-    real, allocatable, dimension(:,:) :: bnf_natural_yr_t !<
+    real, allocatable, dimension(:,:) :: bnf_tot_yr_t  !<
+    real, allocatable, dimension(:,:) :: bnf_s_Cveg_yr_t  !<
+    real, allocatable, dimension(:,:) :: bnf_free_yr_t  !<
+    real, allocatable, dimension(:,:) :: bnf_ant_yr_t  !<
+    real, allocatable, dimension(:,:) :: bnf_nat_yr_t  !<
+    real, allocatable, dimension(:,:) :: nstress_yr_t
     real, allocatable, dimension(:,:) :: nitrif_yr_t      !<
     real, allocatable, dimension(:,:) :: no_nit_yr_t      !<
     real, allocatable, dimension(:,:) :: no_denit_yr_t    !<
@@ -1865,7 +1797,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: appl_fert_yr_t   !<
     real, allocatable, dimension(:,:) :: ndep_nh4_yr_t    !<
     real, allocatable, dimension(:,:) :: ndep_no3_yr_t    !<
-    real, allocatable, dimension(:,:) :: ndemand_wp_yr_t  !<
     real, allocatable, dimension(:,:) :: ndemand_wp_npp_yr_t     !<
     real, allocatable, dimension(:,:) :: nuptake_p_nh4_yr_t      !<
     real, allocatable, dimension(:,:) :: nuptake_p_no3_yr_t      !<
@@ -2029,7 +1960,6 @@ contains
              vrot%nrootmass_ns(nlat,nmos,icc), &
              vrot%nrootmass_s(nlat,nmos,icc), &
              vrot%nvgbiomas_veg(nlat,nmos,icc), &
-             vrot%ndemandveg_wp(nlat,nmos,icc), &
              vrot%ndemandveg_wp_npp(nlat,nmos,icc), &
              vrot%nuptakeveg_p_nh4(nlat,nmos,icc), &
              vrot%nuptakeveg_p_no3(nlat,nmos,icc), &
@@ -2136,53 +2066,6 @@ contains
              tracer%mossCMassrot(nlat,nmos), &
              tracer%mossLitrMassrot(nlat,nmos), &
 
-             vrot%bnf(nlat,nmos), &
-             vrot%bnf_anthrop(nlat,nmos), &
-             vrot%bnf_natural(nlat,nmos), &
-             vrot%nitrif(nlat,nmos), &
-             vrot%no_nit(nlat,nmos), &
-             vrot%no_denit(nlat,nmos), &
-             vrot%no_nitdenit(nlat,nmos), &
-             vrot%n2o_nit(nlat,nmos), &
-             vrot%n2o_denit(nlat,nmos), &
-             vrot%n2o_nitdenit(nlat,nmos), &
-             vrot%n2_denit(nlat,nmos), &
-             vrot%nvol(nlat,nmos), &
-             vrot%nleach(nlat,nmos), &
-             vrot%ndemand_wp(nlat,nmos), &
-             vrot%ndemand_wp_npp(nlat,nmos), &
-             vrot%nuptake_p_nh4(nlat,nmos), &
-             vrot%nuptake_p_no3(nlat,nmos), &
-             vrot%nuptake_a_actl_nh4(nlat,nmos), &
-             vrot%nuptake_a_actl_no3(nlat,nmos), &
-             vrot%nalloc_l(nlat,nmos), &
-             vrot%nalloc_s(nlat,nmos), &
-             vrot%nalloc_r(nlat,nmos), &
-             vrot%nresorped_s(nlat,nmos), &
-             vrot%nresorped_r(nlat,nmos), &
-             vrot%nre_alloc_s2l(nlat,nmos), &
-             vrot%nre_alloc_r2l(nlat,nmos), &
-             vrot%nleafns2s(nlat,nmos), &
-             vrot%nstemns2s(nlat,nmos), &
-             vrot%nrootns2s(nlat,nmos), &
-             vrot%nlitr_l(nlat,nmos), &
-             vrot%nlitr_s(nlat,nmos), &
-             vrot%nlitr_r(nlat,nmos), &
-             vrot%gl2bl_grass_nflux_gavg(nlat,nmos), &
-             vrot%c2n_l(nlat,nmos), &
-             vrot%c2n_s(nlat,nmos), &
-             vrot%c2n_r(nlat,nmos), &
-             vrot%c2n_wp(nlat,nmos), &
-             vrot%c2n_litr(nlat,nmos), &
-             vrot%c2n_humus(nlat,nmos), &
-             vrot%nhumtrs(nlat,nmos), &
-             vrot%nmineral_litr(nlat,nmos), &
-             vrot%nmineral_humus(nlat,nmos), &
-             vrot%nimmobil_nh4(nlat,nmos), &
-             vrot%nimmobil_no3(nlat,nmos), &
-             vrot%nvgbiomas(nlat,nmos), &
-             vrot%fNnetland(nlat,nmos), &
-
     ! allocated with nlat, nmos, ican:
              vrot%zolnc(nlat,nmos,ican), &
              vrot%ailc(nlat,nmos,ican), &
@@ -2205,9 +2088,14 @@ contains
              vrot%hetroresveg(nlat,nmos,iccp1), &
              vrot%nh4_mass(nlat,nmos,iccp1), &
              vrot%no3_mass(nlat,nmos,iccp1), &
-             vrot%nlitrmass(nlat,nmos,iccp1), &
-             vrot%soilnmas(nlat,nmos,iccp1), &
-             vrot%bnfveg(nlat,nmos,iccp1), &
+             vrot%nlitrmass(nlat,nmos,iccp2), &
+             vrot%soilnmas(nlat,nmos,iccp2), &
+             vrot%bnf_free(nlat,nmos,iccp1), &
+             vrot%bnf_ant(nlat,nmos,icc), &
+             vrot%bnf_nat(nlat,nmos,icc), &
+             vrot%bnf_tot(nlat,nmos,iccp1), &
+             vrot%bnf_s_Cveg(nlat,nmos,icc), &
+             vrot%nstress(nlat,nmos,icc), &
              vrot%nitrifveg(nlat,nmos,iccp1), &
              vrot%no_nitveg(nlat,nmos,iccp1), &
              vrot%no_denitveg(nlat,nmos,iccp1), &
@@ -2361,53 +2249,6 @@ contains
              tracer%mossLitrMassgat(ilg), &
              tracer%tracerCO2gat(ilg), &
 
-             vgat%bnf (ilg), &
-             vgat%bnf_anthrop (ilg), &
-             vgat%bnf_natural (ilg), &
-             vgat%nitrif (ilg), &
-             vgat%no_nit (ilg), &
-             vgat%no_denit (ilg),&
-             vgat%no_nitdenit (ilg), &
-             vgat%n2o_nit (ilg), &
-             vgat%n2o_denit (ilg), &
-             vgat%n2o_nitdenit (ilg), &
-             vgat%n2_denit (ilg), &
-             vgat%nvol (ilg), &
-             vgat%nleach (ilg), &
-             vgat%ndemand_wp (ilg), &
-             vgat%ndemand_wp_npp (ilg), &
-             vgat%nuptake_p_nh4 (ilg), &
-             vgat%nuptake_p_no3 (ilg), &
-             vgat%nuptake_a_actl_nh4 (ilg), &
-             vgat%nuptake_a_actl_no3 (ilg), &
-             vgat%nalloc_l(ilg), &
-             vgat%nalloc_s(ilg), &
-             vgat%nalloc_r(ilg), &
-             vgat%nresorped_s(ilg), &
-             vgat%nresorped_r(ilg), &
-             vgat%nre_alloc_s2l(ilg), &
-             vgat%nre_alloc_r2l(ilg), &
-             vgat%nleafns2s(ilg), &
-             vgat%nstemns2s(ilg), &
-             vgat%nrootns2s(ilg), &
-             vgat%nlitr_l(ilg), &
-             vgat%nlitr_s(ilg), &
-             vgat%nlitr_r(ilg), &
-             vgat%gl2bl_grass_nflux_gavg(ilg), &
-             vgat%c2n_l(ilg), &
-             vgat%c2n_s(ilg), &
-             vgat%c2n_r(ilg), &
-             vgat%c2n_wp(ilg), &
-             vgat%c2n_litr(ilg), &
-             vgat%c2n_humus(ilg), &
-             vgat%nhumtrs(ilg), &
-             vgat%nmineral_litr(ilg), &
-             vgat%nmineral_humus(ilg), &
-             vgat%nimmobil_nh4(ilg), &
-             vgat%nimmobil_no3(ilg), &
-             vgat%nvgbiomas (ilg), &
-             vgat%fNnetland(ilg), &
-
              ! allocated with ilg, icc
              vgat%gleafmas (ilg,icc), &
              vgat%gleafmas_ns (ilg,icc), &
@@ -2536,7 +2377,6 @@ contains
              vgat%nrootmass_ns (ilg,icc), &
              vgat%nrootmass_s (ilg,icc), &
              vgat%nvgbiomas_veg (ilg,icc), &
-             vgat%ndemandveg_wp(ilg,icc), &
              vgat%ndemandveg_wp_npp(ilg,icc), &
              vgat%nuptakeveg_p_nh4(ilg,icc), &
              vgat%nuptakeveg_p_no3(ilg,icc), &
@@ -2577,9 +2417,14 @@ contains
              vgat%hetroresveg (ilg,iccp1), &
              vgat%nh4_mass (ilg,iccp1), &
              vgat%no3_mass (ilg,iccp1), &
-             vgat%nlitrmass (ilg,iccp1), &
-             vgat%soilnmas (ilg,iccp1), &
-             vgat%bnfveg(ilg,iccp1), &
+             vgat%nlitrmass (ilg,iccp2), &
+             vgat%soilnmas (ilg,iccp2), &
+             vgat%bnf_free(ilg,iccp1), &
+             vgat%bnf_ant(ilg,icc), &
+             vgat%bnf_nat(ilg,icc), &
+             vgat%bnf_tot(ilg,iccp1), &
+             vgat%bnf_s_Cveg(ilg,icc), &
+             vgat%nstress(ilg,icc), &
              vgat%nitrifveg(ilg,iccp1), &
              vgat%no_nitveg(ilg,iccp1), &
              vgat%no_denitveg(ilg,iccp1), &
@@ -2691,7 +2536,6 @@ contains
              ctem_mo%nrootmass_NS_mo (nlat,nmos,icc), &
              ctem_mo%nrootmasss_mo (nlat,nmos,icc), &
              ctem_mo%nvgbiomas_mo (nlat,nmos,icc), &
-             ctem_mo%ndemand_wp_mo (nlat,nmos,icc), &
              ctem_mo%ndemand_wp_npp_mo (nlat,nmos,icc), &
              ctem_mo%nuptake_p_nh4_mo (nlat,nmos,icc), &
              ctem_mo%nuptake_p_no3_mo (nlat,nmos,icc), &
@@ -2745,11 +2589,14 @@ contains
 
              ctem_mo%nh4_mass_mo (nlat,nmos,iccp1), &
              ctem_mo%no3_mass_mo (nlat,nmos,iccp1), &
-             ctem_mo%nlitrmass_mo (nlat,nmos,iccp1), &
-             ctem_mo%soilnmas_mo (nlat,nmos,iccp1), &
-             ctem_mo%bnf_mo (nlat,nmos,iccp1), &
-             ctem_mo%bnf_anthrop_mo (nlat,nmos,icc), &
-             ctem_mo%bnf_natural_mo (nlat,nmos,iccp1), &
+             ctem_mo%nlitrmass_mo (nlat,nmos,iccp2), &
+             ctem_mo%soilnmas_mo (nlat,nmos,iccp2), &
+             ctem_mo%bnf_tot_mo (nlat,nmos,iccp1), &
+             ctem_mo%bnf_s_Cveg_mo (nlat,nmos,icc), &
+             ctem_mo%bnf_free_mo (nlat,nmos,iccp1), &
+             ctem_mo%bnf_ant_mo (nlat,nmos,icc), &
+             ctem_mo%bnf_nat_mo (nlat,nmos,icc), &
+             ctem_mo%nstress_mo (nlat,nmos,icc), &
              ctem_mo%nitrif_mo (nlat,nmos,iccp1), &
              ctem_mo%no_nit_mo (nlat,nmos,iccp1), &
              ctem_mo%no_denit_mo (nlat,nmos,iccp1), &
@@ -2790,7 +2637,6 @@ contains
              ctem_grd_mo%nrootmass_mo_g (nlat), &
              ctem_grd_mo%nrootmass_NS_mo_g (nlat), &
              ctem_grd_mo%nrootmasss_mo_g (nlat), &
-             ctem_grd_mo%ndemand_wp_mo_g (nlat), &
              ctem_grd_mo%ndemand_wp_npp_mo_g (nlat), &
              ctem_grd_mo%nlitrmass_mo_g (nlat), &
              ctem_grd_mo%soilnmas_mo_g (nlat), &
@@ -2841,10 +2687,14 @@ contains
              ctem_grd_mo%ch4WetDyn_mo_g (nlat), &
              ctem_grd_mo%ch4soills_mo_g (nlat), &
              ctem_grd_mo%cProduct_mo_g (nlat), &
+             ctem_grd_mo%nProduct_mo_g (nlat), &
              ctem_grd_mo%fProductDecomp_mo_g (nlat), &
-             ctem_grd_mo%bnf_mo_g (nlat), &
-             ctem_grd_mo%bnf_anthrop_mo_g (nlat), &
-             ctem_grd_mo%bnf_natural_mo_g (nlat), &
+             ctem_grd_mo%bnf_tot_mo_g (nlat), &
+             ctem_grd_mo%bnf_s_Cveg_mo_g (nlat), &
+             ctem_grd_mo%bnf_free_mo_g (nlat), &
+             ctem_grd_mo%bnf_ant_mo_g (nlat), &
+             ctem_grd_mo%bnf_nat_mo_g (nlat), &
+             ctem_grd_mo%nstress_mo_g (nlat), &
              ctem_grd_mo%nitrif_mo_g (nlat), &
              ctem_grd_mo%no_nit_mo_g (nlat), &
              ctem_grd_mo%no_denit_mo_g (nlat), &
@@ -2928,7 +2778,6 @@ contains
              ctem_tile_mo%nrootmass_mo_t (nlat,nmos), &
              ctem_tile_mo%nrootmass_NS_mo_t (nlat,nmos), &
              ctem_tile_mo%nrootmasss_mo_t (nlat,nmos), &
-             ctem_tile_mo%ndemand_wp_mo_t (nlat,nmos), &
              ctem_tile_mo%ndemand_wp_npp_mo_t (nlat,nmos), &
              ctem_tile_mo%nlitrmass_mo_t (nlat,nmos), &
              ctem_tile_mo%soilnmas_mo_t (nlat,nmos), &
@@ -2967,9 +2816,12 @@ contains
              ctem_tile_mo%ch4soills_mo_t (nlat,nmos), &
              ctem_tile_mo%wind_mo_t (nlat,nmos), &
              ctem_tile_mo%fProductDecomp_mo_t (nlat,nmos), &
-             ctem_tile_mo%bnf_mo_t (nlat,nmos), &
-             ctem_tile_mo%bnf_anthrop_mo_t (nlat,nmos), &
-             ctem_tile_mo%bnf_natural_mo_t (nlat,nmos), &
+             ctem_tile_mo%bnf_tot_mo_t (nlat,nmos), &
+             ctem_tile_mo%bnf_s_Cveg_mo_t (nlat,nmos), &
+             ctem_tile_mo%bnf_free_mo_t (nlat,nmos), &
+             ctem_tile_mo%bnf_ant_mo_t (nlat,nmos), &
+             ctem_tile_mo%bnf_nat_mo_t (nlat,nmos), &
+             ctem_tile_mo%nstress_mo_t (nlat,nmos), &
              ctem_tile_mo%nitrif_mo_t (nlat,nmos), &
              ctem_tile_mo%no_nit_mo_t (nlat,nmos), &
              ctem_tile_mo%no_denit_mo_t (nlat,nmos), &
@@ -3054,7 +2906,6 @@ contains
              ctem_yr%nrootmass_NS_yr (nlat,nmos,icc), &
              ctem_yr%nrootmasss_yr (nlat,nmos,icc), &
              ctem_yr%nvgbiomas_yr (nlat,nmos,icc), &
-             ctem_yr%ndemand_wp_yr (nlat,nmos,icc), &
              ctem_yr%ndemand_wp_npp_yr (nlat,nmos,icc), &
              ctem_yr%nuptake_p_nh4_yr (nlat,nmos,icc), &
              ctem_yr%nuptake_p_no3_yr (nlat,nmos,icc), &
@@ -3086,8 +2937,8 @@ contains
              ctem_yr%nimmobil_nh4_yr(nlat,nmos,iccp1), &
              ctem_yr%nimmobil_no3_yr(nlat,nmos,iccp1), &
              ctem_yr%fNnetland_yr(nlat,nmos,iccp1), &
-             ctem_yr%nlitrmass_yr (nlat,nmos,iccp1), &
-             ctem_yr%soilnmas_yr (nlat,nmos,iccp1), &
+             ctem_yr%nlitrmass_yr (nlat,nmos,iccp2), &
+             ctem_yr%soilnmas_yr (nlat,nmos,iccp2), &
              ctem_yr%nh4_mass_yr (nlat,nmos,iccp1), &
              ctem_yr%no3_mass_yr (nlat,nmos,iccp1), &
              ctem_yr%nep_yr (nlat,nmos,iccp1), &
@@ -3111,9 +2962,12 @@ contains
              ctem_yr%smfuncveg_yr (nlat,nmos,icc), &
              ctem_yr%veghght_yr (nlat,nmos,icc), &
              ctem_yr%litrfall_yr (nlat,nmos,icc), &
-             ctem_yr%bnf_yr (nlat,nmos,iccp1), &
-             ctem_yr%bnf_anthrop_yr (nlat,nmos,icc), &
-             ctem_yr%bnf_natural_yr (nlat,nmos,iccp1), &
+             ctem_yr%bnf_tot_yr (nlat,nmos,iccp1), &
+             ctem_yr%bnf_s_Cveg_yr (nlat,nmos,icc), &
+             ctem_yr%bnf_free_yr (nlat,nmos,iccp1), &
+             ctem_yr%bnf_ant_yr (nlat,nmos,icc), &
+             ctem_yr%bnf_nat_yr (nlat,nmos,icc), &
+             ctem_yr%nstress_yr (nlat,nmos,icc), &
              ctem_yr%nitrif_yr (nlat,nmos,iccp1), &
              ctem_yr%no_nit_yr (nlat,nmos,iccp1), &
              ctem_yr%no_denit_yr (nlat,nmos,iccp1), &
@@ -3156,7 +3010,6 @@ contains
              ctem_grd_yr%nrootmass_NS_yr_g (nlat), &
              ctem_grd_yr%nrootmasss_yr_g (nlat), &
              ctem_grd_yr%nvgbiomas_yr_g (nlat), &
-             ctem_grd_yr%ndemand_wp_yr_g (nlat), &
              ctem_grd_yr%ndemand_wp_npp_yr_g (nlat), &
              ctem_grd_yr%nlitrmass_yr_g (nlat), &
              ctem_grd_yr%soilnmas_yr_g (nlat), &
@@ -3204,11 +3057,15 @@ contains
              ctem_grd_yr%veghght_yr_g (nlat), &
              ctem_grd_yr%peatdep_yr_g (nlat), &
              ctem_grd_yr%cProduct_yr_g (nlat), &
+             ctem_grd_yr%nProduct_yr_g (nlat), &
              ctem_grd_yr%fProductDecomp_yr_g (nlat), &
              ctem_grd_yr%litrfall_yr_g (nlat), &
-             ctem_grd_yr%bnf_yr_g (nlat), &
-             ctem_grd_yr%bnf_anthrop_yr_g (nlat), &
-             ctem_grd_yr%bnf_natural_yr_g (nlat), &
+             ctem_grd_yr%bnf_tot_yr_g (nlat), &
+             ctem_grd_yr%bnf_s_Cveg_yr_g (nlat), &
+             ctem_grd_yr%bnf_free_yr_g (nlat), &
+             ctem_grd_yr%bnf_ant_yr_g (nlat), &
+             ctem_grd_yr%bnf_nat_yr_g (nlat), &
+             ctem_grd_yr%nstress_yr_g (nlat), &
              ctem_grd_yr%nitrif_yr_g (nlat), &
              ctem_grd_yr%no_nit_yr_g (nlat), &
              ctem_grd_yr%no_denit_yr_g (nlat), &
@@ -3290,7 +3147,6 @@ contains
              ctem_tile_yr%nrootmass_yr_t (nlat,nmos), &
              ctem_tile_yr%nrootmass_NS_yr_t (nlat,nmos), &
              ctem_tile_yr%nrootmasss_yr_t (nlat,nmos), &
-             ctem_tile_yr%ndemand_wp_yr_t (nlat,nmos), &
              ctem_tile_yr%ndemand_wp_npp_yr_t (nlat,nmos), &
              ctem_tile_yr%nlitrmass_yr_t (nlat,nmos), &
              ctem_tile_yr%soilnmas_yr_t (nlat,nmos), &
@@ -3330,9 +3186,12 @@ contains
              ctem_tile_yr%peatdep_yr_t (nlat,nmos), &
              ctem_tile_yr%fProductDecomp_yr_t (nlat,nmos), &
              ctem_tile_yr%litrfall_yr_t (nlat,nmos), &
-             ctem_tile_yr%bnf_yr_t (nlat,nmos), &
-             ctem_tile_yr%bnf_anthrop_yr_t (nlat,nmos), &
-             ctem_tile_yr%bnf_natural_yr_t (nlat,nmos), &
+             ctem_tile_yr%bnf_tot_yr_t (nlat,nmos), &
+             ctem_tile_yr%bnf_s_Cveg_yr_t (nlat,nmos), &
+             ctem_tile_yr%bnf_free_yr_t (nlat,nmos), &
+             ctem_tile_yr%bnf_ant_yr_t (nlat,nmos), &
+             ctem_tile_yr%bnf_nat_yr_t (nlat,nmos), &
+             ctem_tile_yr%nstress_yr_t (nlat,nmos), &
              ctem_tile_yr%nitrif_yr_t (nlat,nmos), &
              ctem_tile_yr%no_nit_yr_t (nlat,nmos), &
              ctem_tile_yr%no_denit_yr_t (nlat,nmos), &
@@ -3430,49 +3289,6 @@ contains
     vrot%armoss     = 0.0
     vrot%peatdep    = 0.0
     vrot%pdd        = 0.0
-    vrot%bnf               = 0.0
-    vrot%bnf_anthrop       = 0.0
-    vrot%bnf_natural       = 0.0
-    vrot%nitrif            = 0.0
-    vrot%no_nit            = 0.0
-    vrot%no_denit          = 0.0
-    vrot%no_nitdenit       = 0.0
-    vrot%n2o_nit           = 0.0
-    vrot%n2o_denit         = 0.0
-    vrot%n2o_nitdenit      = 0.0
-    vrot%n2_denit          = 0.0
-    vrot%nvol              = 0.0
-    vrot%nleach            = 0.0
-    vrot%nuptake_p_nh4     = 0.0
-    vrot%nuptake_p_no3     = 0.0
-    vrot%nuptake_a_actl_nh4= 0.0
-    vrot%nuptake_a_actl_no3= 0.0
-    vrot%nalloc_l          = 0.0
-    vrot%nalloc_s          = 0.0
-    vrot%nalloc_r          = 0.0
-    vrot%nresorped_s       = 0.0
-    vrot%nresorped_r       = 0.0
-    vrot%nre_alloc_s2l     = 0.0
-    vrot%nre_alloc_r2l     = 0.0
-    vrot%nleafns2s         = 0.0
-    vrot%nstemns2s         = 0.0
-    vrot%nrootns2s         = 0.0
-    vrot%nlitr_l           = 0.0
-    vrot%nlitr_s           = 0.0
-    vrot%nlitr_r           = 0.0
-    vrot%gl2bl_grass_nflux_gavg= 0.0
-    vrot%c2n_l             = 0.0
-    vrot%c2n_s             = 0.0
-    vrot%c2n_r             = 0.0
-    vrot%c2n_wp            = 0.0
-    vrot%c2n_litr          = 0.0
-    vrot%c2n_humus         = 0.0
-    vrot%nhumtrs           = 0.0
-    vrot%nmineral_litr     = 0.0
-    vrot%nmineral_humus    = 0.0
-    vrot%nimmobil_nh4      = 0.0
-    vrot%nimmobil_no3      = 0.0
-    vrot%fNnetland         = 0.0
 
     vrot%ZOLNC      = 0.0
     vrot%AILC       = 0.0
@@ -3574,7 +3390,6 @@ contains
     vrot%nrootmass_ns  = 0.0
     vrot%nrootmass_s   = 0.0
     vrot%nvgbiomas_veg = 0.0
-    vrot%ndemandveg_wp = 0.0
     vrot%ndemandveg_wp_npp = 0.0
     vrot%nuptakeveg_p_nh4  = 0.0
     vrot%nuptakeveg_p_no3  = 0.0
@@ -3607,7 +3422,12 @@ contains
     vrot%litresveg   = 0.0
     vrot%soilcresveg = 0.0
     vrot%humiftrsveg = 0.0
-    vrot%bnfveg          = 0.0
+    vrot%bnf_free        = 0.0
+    vrot%bnf_ant         = 0.0
+    vrot%bnf_nat         = 0.0
+    vrot%bnf_tot         = 0.0
+    vrot%bnf_s_Cveg      = 0.0
+    vrot%nstress         = 0.0
     vrot%nitrifveg       = 0.0
     vrot%no_nitveg       = 0.0
     vrot%no_denitveg     = 0.0
@@ -3685,7 +3505,6 @@ contains
       ctem_grd_mo%nrootmass_NS_mo_g(i) = 0.0
       ctem_grd_mo%nrootmasss_mo_g(i) = 0.0
       ctem_grd_mo%nvgbiomas_mo_g(i) = 0.0
-      ctem_grd_mo%ndemand_wp_mo_g(i) = 0.0
       ctem_grd_mo%ndemand_wp_npp_mo_g(i) = 0.0
       ctem_grd_mo%c2n_l_mo_g(i) = 0.0
       ctem_grd_mo%c2n_s_mo_g(i) = 0.0
@@ -3723,7 +3542,6 @@ contains
         ctem_tile_mo%nrootmass_mo_t(i,m) = 0.0
         ctem_tile_mo%nrootmass_NS_mo_t(i,m) = 0.0
         ctem_tile_mo%nrootmasss_mo_t(i,m) = 0.0
-        ctem_tile_mo%ndemand_wp_mo_t(i,m) = 0.0
         ctem_tile_mo%ndemand_wp_npp_mo_t(i,m) = 0.0
         ctem_tile_mo%c2n_l_mo_t(i,m) = 0.0
         ctem_tile_mo%c2n_s_mo_t(i,m) = 0.0
@@ -3763,7 +3581,6 @@ contains
           ctem_mo%nrootmass_mo(i,m,j) = 0.0
           ctem_mo%nrootmass_NS_mo(i,m,j)= 0.0
           ctem_mo%nrootmasss_mo(i,m,j) = 0.0
-          ctem_mo%ndemand_wp_mo(i,m,j) = 0.0
           ctem_mo%ndemand_wp_npp_mo(i,m,j) = 0.0
           ctem_mo%c2n_l_mo(i,m,j) = 0.0
           ctem_mo%c2n_s_mo(i,m,j) = 0.0
@@ -3784,6 +3601,8 @@ contains
         ctem_mo%no3_mass_mo(i,m,iccp1) = 0.0
         ctem_mo%nlitrmass_mo(i,m,iccp1)= 0.0
         ctem_mo%soilnmas_mo(i,m,iccp1) = 0.0
+        ctem_mo%nlitrmass_mo(i,m,iccp2)= 0.0
+        ctem_mo%soilnmas_mo(i,m,iccp2) = 0.0
         ctem_mo%c2n_litr_mo(i,m,iccp1) = 0.0
         ctem_mo%c2n_humus_mo(i,m,iccp1)= 0.0
       end do
@@ -3837,10 +3656,14 @@ contains
       ctem_grd_mo%ch4WetDyn_mo_g(i)  = 0.0
       ctem_grd_mo%ch4soills_mo_g(i)  = 0.0
       ctem_grd_mo%cProduct_mo_g(i)  = 0.0
+      ctem_grd_mo%nProduct_mo_g(i)  = 0.0
       ctem_grd_mo%fProductDecomp_mo_g(i)  = 0.0
-      ctem_grd_mo%bnf_mo_g(i) = 0.0
-      ctem_grd_mo%bnf_anthrop_mo_g(i) = 0.0
-      ctem_grd_mo%bnf_natural_mo_g(i) = 0.0
+      ctem_grd_mo%bnf_tot_mo_g(i) = 0.0
+      ctem_grd_mo%bnf_s_Cveg_mo_g(i) = 0.0
+      ctem_grd_mo%bnf_free_mo_g(i) = 0.0
+      ctem_grd_mo%bnf_ant_mo_g(i) = 0.0
+      ctem_grd_mo%bnf_nat_mo_g(i) = 0.0
+      ctem_grd_mo%nstress_mo_g(i) = 0.0
       ctem_grd_mo%nitrif_mo_g(i) = 0.0
       ctem_grd_mo%no_nit_mo_g(i) = 0.0
       ctem_grd_mo%no_denit_mo_g(i) = 0.0
@@ -3933,9 +3756,12 @@ contains
         ctem_tile_mo%ch4soills_mo_t(i,m)  = 0.0
         ctem_tile_mo%wind_mo_t(i,m) = 0.0
         ctem_tile_mo%fProductDecomp_mo_t(i,m) = 0.0
-        ctem_tile_mo%bnf_mo_t(i,m) = 0.0
-        ctem_tile_mo%bnf_anthrop_mo_t(i,m) = 0.0
-        ctem_tile_mo%bnf_natural_mo_t(i,m) = 0.0
+        ctem_tile_mo%bnf_tot_mo_t(i,m) = 0.0
+        ctem_tile_mo%bnf_s_Cveg_mo_t(i,m) = 0.0
+        ctem_tile_mo%bnf_free_mo_t(i,m) = 0.0
+        ctem_tile_mo%bnf_ant_mo_t(i,m) = 0.0
+        ctem_tile_mo%bnf_nat_mo_t(i,m) = 0.0
+        ctem_tile_mo%nstress_mo_t(i,m) = 0.0
         ctem_tile_mo%nitrif_mo_t(i,m) = 0.0
         ctem_tile_mo%no_nit_mo_t(i,m) = 0.0
         ctem_tile_mo%no_denit_mo_t(i,m) = 0.0
@@ -4017,9 +3843,12 @@ contains
           ctem_mo%bterm_mo(i,m,j) = 0.0
           ctem_mo%mterm_mo(i,m,j) = 0.0
           ctem_mo%smfuncveg_mo(i,m,j) = 0.0
-          ctem_mo%bnf_mo(i,m,j) = 0.0
-          ctem_mo%bnf_anthrop_mo(i,m,j) = 0.0
-          ctem_mo%bnf_natural_mo(i,m,j) = 0.0
+          ctem_mo%bnf_tot_mo(i,m,j) = 0.0
+          ctem_mo%bnf_s_Cveg_mo(i,m,j) = 0.0
+          ctem_mo%bnf_free_mo(i,m,j) = 0.0
+          ctem_mo%bnf_ant_mo(i,m,j) = 0.0
+          ctem_mo%bnf_nat_mo(i,m,j) = 0.0
+          ctem_mo%nstress_mo(i,m,j) = 0.0
           ctem_mo%nitrif_mo(i,m,j) = 0.0
           ctem_mo%no_nit_mo(i,m,j) = 0.0
           ctem_mo%no_denit_mo(i,m,j) = 0.0
@@ -4072,8 +3901,8 @@ contains
         ctem_mo%humiftrsveg_mo(i,m,iccp2) = 0.0
 
 
-        ctem_mo%bnf_mo(i,m,iccp1) = 0.0
-        ctem_mo%bnf_natural_mo(i,m,iccp1) = 0.0
+        ctem_mo%bnf_tot_mo(i,m,iccp1) = 0.0
+        ctem_mo%bnf_free_mo(i,m,iccp1) = 0.0
         ctem_mo%nitrif_mo(i,m,iccp1) = 0.0
         ctem_mo%no_nit_mo(i,m,iccp1) = 0.0
         ctem_mo%no_denit_mo(i,m,iccp1) = 0.0
@@ -4155,7 +3984,6 @@ contains
       ctem_grd_yr%nrootmass_NS_yr_g(i) = 0.0
       ctem_grd_yr%nrootmasss_yr_g(i) = 0.0
       ctem_grd_yr%nvgbiomas_yr_g(i) = 0.0
-      ctem_grd_yr%ndemand_wp_yr_g(i) = 0.0
       ctem_grd_yr%ndemand_wp_npp_yr_g(i) = 0.0
       ctem_grd_yr%c2n_l_yr_g(i) = 0.0
       ctem_grd_yr%c2n_s_yr_g(i) = 0.0
@@ -4210,10 +4038,14 @@ contains
       ctem_grd_yr%ch4soills_yr_g(i)  = 0.0
       ctem_grd_yr%peatdep_yr_g(i)  = 0.0
       ctem_grd_yr%cProduct_yr_g(i)  = 0.0
+      ctem_grd_yr%nProduct_yr_g(i)  = 0.0
       ctem_grd_yr%fProductDecomp_yr_g(i)  = 0.0
-      ctem_grd_yr%bnf_yr_g(i) = 0.0
-      ctem_grd_yr%bnf_anthrop_yr_g(i) = 0.0
-      ctem_grd_yr%bnf_natural_yr_g(i) = 0.0
+      ctem_grd_yr%bnf_tot_yr_g(i) = 0.0
+      ctem_grd_yr%bnf_s_Cveg_yr_g(i) = 0.0
+      ctem_grd_yr%bnf_free_yr_g(i) = 0.0
+      ctem_grd_yr%bnf_ant_yr_g(i) = 0.0
+      ctem_grd_yr%bnf_nat_yr_g(i) = 0.0
+      ctem_grd_yr%nstress_yr_g(i) = 0.0
       ctem_grd_yr%nitrif_yr_g(i) = 0.0
       ctem_grd_yr%no_nit_yr_g(i) = 0.0
       ctem_grd_yr%no_denit_yr_g(i) = 0.0
@@ -4282,7 +4114,6 @@ contains
         ctem_tile_yr%nrootmass_NS_yr_t(i,m)= 0.0
         ctem_tile_yr%nrootmasss_yr_t(i,m) = 0.0
         ctem_tile_yr%nvgbiomas_yr_t(i,m) = 0.0
-        ctem_tile_yr%ndemand_wp_yr_t(i,m) = 0.0
         ctem_tile_yr%ndemand_wp_npp_yr_t(i,m) = 0.0
         ctem_tile_yr%c2n_l_yr_t(i,m) = 0.0
         ctem_tile_yr%c2n_s_yr_t(i,m) = 0.0
@@ -4337,9 +4168,12 @@ contains
         ctem_tile_yr%ch4soills_yr_t(i,m)  = 0.0
         ctem_tile_yr%peatdep_yr_t(i,m)  = 0.0
         ctem_tile_yr%fProductDecomp_yr_t(i,m) = 0.0
-        ctem_tile_yr%bnf_yr_t(i,m) = 0.0
-        ctem_tile_yr%bnf_anthrop_yr_t(i,m) = 0.0
-        ctem_tile_yr%bnf_natural_yr_t(i,m) = 0.0
+        ctem_tile_yr%bnf_tot_yr_t(i,m) = 0.0
+        ctem_tile_yr%bnf_s_Cveg_yr_t(i,m) = 0.0
+        ctem_tile_yr%bnf_free_yr_t(i,m) = 0.0
+        ctem_tile_yr%bnf_ant_yr_t(i,m) = 0.0
+        ctem_tile_yr%bnf_nat_yr_t(i,m) = 0.0
+        ctem_tile_yr%nstress_yr_t(i,m) = 0.0
         ctem_tile_yr%nitrif_yr_t(i,m) = 0.0
         ctem_tile_yr%no_nit_yr_t(i,m) = 0.0
         ctem_tile_yr%no_denit_yr_t(i,m) = 0.0
@@ -4408,7 +4242,6 @@ contains
           ctem_yr%nrootmass_NS_yr(i,m,j) = 0.0
           ctem_yr%nrootmasss_yr(i,m,j) = 0.0
           ctem_yr%nvgbiomas_yr(i,m,j) = 0.0
-          ctem_yr%ndemand_wp_yr(i,m,j) = 0.0
           ctem_yr%ndemand_wp_npp_yr(i,m,j) = 0.0
           ctem_yr%c2n_l_yr(i,m,j) = 0.0
           ctem_yr%c2n_s_yr(i,m,j) = 0.0
@@ -4453,9 +4286,12 @@ contains
           ctem_yr%mterm_yr(i,m,j) = 0.0
           ctem_yr%burnfrac_yr(i,m,j) = 0.0
           ctem_yr%smfuncveg_yr(i,m,j) = 0.0
-          ctem_yr%bnf_yr(i,m,j) = 0.0
-          ctem_yr%bnf_anthrop_yr(i,m,j) = 0.0
-          ctem_yr%bnf_natural_yr(i,m,j) = 0.0
+          ctem_yr%bnf_tot_yr(i,m,j) = 0.0
+          ctem_yr%bnf_s_Cveg_yr(i,m,j) = 0.0
+          ctem_yr%bnf_free_yr(i,m,j) = 0.0
+          ctem_yr%bnf_ant_yr(i,m,j) = 0.0
+          ctem_yr%bnf_nat_yr(i,m,j) = 0.0
+          ctem_yr%nstress_yr(i,m,j) = 0.0
           ctem_yr%nitrif_yr(i,m,j) = 0.0
           ctem_yr%no_nit_yr(i,m,j) = 0.0
           ctem_yr%no_denit_yr(i,m,j) = 0.0
@@ -4509,8 +4345,8 @@ contains
         ctem_yr%soilcmas_yr(i,m,iccp2,1:ignd)=0.0
         ctem_yr%litres_yr(i,m,iccp2,1:ignd)=0.0
         ctem_yr%soilcres_yr(i,m,iccp2,1:ignd)=0.0
-        ctem_yr%bnf_yr(i,m,iccp1) = 0.0
-        ctem_yr%bnf_natural_yr(i,m,iccp1) = 0.0
+        ctem_yr%bnf_tot_yr(i,m,iccp1) = 0.0
+        ctem_yr%bnf_free_yr(i,m,iccp1) = 0.0
         ctem_yr%nitrif_yr(i,m,iccp1) = 0.0
         ctem_yr%no_nit_yr(i,m,iccp1) = 0.0
         ctem_yr%no_denit_yr(i,m,iccp1) = 0.0
@@ -4525,6 +4361,8 @@ contains
         ctem_yr%no3_mass_yr(i,m,iccp1) = 0.0
         ctem_yr%nlitrmass_yr(i,m,iccp1) = 0.0
         ctem_yr%soilnmas_yr(i,m,iccp1) = 0.0
+        ctem_yr%nlitrmass_yr(i,m,iccp2) = 0.0
+        ctem_yr%soilnmas_yr(i,m,iccp2) = 0.0
         ctem_yr%appl_fert_yr(i,m,iccp1) = 0.0
         ctem_yr%ndep_nh4_yr(i,m,iccp1) = 0.0
         ctem_yr%ndep_no3_yr(i,m,iccp1) = 0.0

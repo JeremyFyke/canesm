@@ -512,7 +512,7 @@ contains
 
     use ctemStateVars,  only : c_switch, vrot
     use classStateVars, only : class_rot
-    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, iccp2, TFREZ
+    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, TFREZ
 
     implicit none
 
