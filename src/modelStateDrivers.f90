@@ -908,8 +908,8 @@ contains
           nrootmasssrow  = ncGet3DVar(initid, 'nrootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nh4_massrow    = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
           no3_massrow    = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-          nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp1, nmos], format = [nlat, nmos, iccp1])
-          soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+          nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp2, nmos], format = [nlat, nmos, iccp2])
+          soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp2, nmos], format = [nlat, nmos,iccp2])
           soilpHrow      = ncGet2DVar(initid, 'soilpH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
       end if
 
@@ -992,18 +992,23 @@ contains
             end do
 
             lfstatusrow(i,m,1) = 2
+
             do j = 1,iccp2
               litrmassrow(i,m,j,1:ignd)=0.0
               soilcmasrow(i,m,j,1:ignd)=0.0
-            end do
-            do j = 1,iccp1
                if (Ncycle_on) then
-                  nh4_massrow(i,m,j) = 0.0
-                  no3_massrow(i,m,j) = 0.0
                   nlitrmassrow(i,m,j)= 0.0
                   soilnmasrow(i,m,j) = 0.0
                end if
             end do
+
+            do j = 1,iccp1
+              if (Ncycle_on) then
+                  nh4_massrow(i,m,j) = 0.0
+                  no3_massrow(i,m,j) = 0.0
+              end if
+            end do
+
           end do ! nmtest
         end do ! nltest
 
@@ -1211,8 +1216,8 @@ contains
         call ncPut3DVar(rsid, 'nrootmass', nrootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nrootmass_ns', nrootmass_NSrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nrootmass_s', nrootmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-        call ncPut3DVar(rsid, 'nlitrmass', nlitrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
-        call ncPut3DVar(rsid, 'soilnmas', soilnmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+        call ncPut3DVar(rsid, 'nlitrmass', nlitrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp2, nmos])
+        call ncPut3DVar(rsid, 'soilnmas', soilnmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp2, nmos])
       end if
 
       if (PFTCompetition) then

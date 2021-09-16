@@ -24,8 +24,8 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
 
   real,intent(out),dimension(ilg,iccp2) :: nhumtrsveg  !< nitrogen flux from litter to soil for individual PFTs + bare soil + LUC product, \f$g N m^{-2} day^{-1}\f$ 
 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
-  real,intent(inout),dimension(ilg,iccp1) :: soilnmas  !< soil nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp2) :: nlitrmass !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp2) :: soilnmas  !< soil nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   ! local variables
   integer :: i, j
@@ -50,8 +50,8 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
   do j = 1,icc
      do i = il1,il2
 
-      if (nlitrmass(i,j) /= 0.0 .and. fcancmx(i,j) > 0.0 .and. &
-                                   c2nveg_litr(i,j) /= 0.0) then
+      if (nlitrmass(i,j) > 0.0 .and. fcancmx(i,j) > 0.0 .and. &
+                                   c2nveg_litr(i,j) > 0.0) then
          nhumtrsveg(i,j) = humtrsvg(i,j) * (deltat/963.62) &
                            * 1000. / c2nveg_litr(i,j)
          nhumtrsveg(i,j) = max(0.0, min(nhumtrsveg(i,j) , nlitrmass(i,j)))
@@ -62,7 +62,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
 
   !! bare ground
   do i = il1,il2
-   if (nlitrmass(i,iccp1) /= 0.0 .and. c2nveg_litr(i,iccp1) /= 0.0) then
+   if (nlitrmass(i,iccp1) > 0.0 .and. c2nveg_litr(i,iccp1) > 0.0) then
       nhumtrsveg(i,iccp1) = humtrsvg(i,iccp1)  * (deltat/963.62) &
                             * 1000. / c2nveg_litr(i,iccp1)
       nhumtrsveg(i,iccp1) = max(0.0, min(nhumtrsveg(i,iccp1) , nlitrmass(i,iccp1)))
@@ -95,7 +95,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
 
       !! Checking conservation for nlitrmass(i,j)
       if ((nlitrmass_in(i,j) - nlitrmass(i,j) - nhumtrsveg(i,j)) &
-                            > ntolerance .and. spinfast == 1) then
+                            > ntolerance) then
          write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
          call errorHandler('nhumific', - 1)
       end if
@@ -114,7 +114,7 @@ subroutine nhumific(il1, il2, sort, fcancmx, spinfast, humtrsvg, & ! In
 
       ! Checking conservation for soilnmas(i,j)
       if ((soilnmas_in(i,j) - soilnmas(i,j) + nhumtrsveg(i,j)) &
-                         > ntolerance .and. spinfast == 1 ) then
+                         > ntolerance .and. spinfast == 1) then
          write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
          call errorHandler('nhumific', - 3)
       end if

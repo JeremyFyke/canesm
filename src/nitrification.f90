@@ -4,7 +4,7 @@
 !!
 
 
-subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
+subroutine nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, & ! In
                     THFC, fcancmx, delzw, sort, isand, ipeatland, & ! In
                     psisat, bi,   & ! In
                     nh4_mass, no3_mass, & ! In/Out
@@ -20,7 +20,6 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
   integer,intent(in) :: il1         !< il1=1
   integer,intent(in) :: il2         !< il2=ilg (no. of grid cells in latitude circle)
-  integer,intent(in) :: spinfast    !< spinup factor for soil carbon & nitrogen pools.
   integer,intent(in),dimension(icc) :: sort        !< index for correspondence between PFTs and the 12 values in parameters vectors
   integer,intent(in),dimension(ilg) :: ipeatland   !< Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
   integer,intent(in),dimension(ilg,ignd) :: isand  !< flag for bedrock or ice in a soil layer
@@ -100,23 +99,27 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
         end do
         zcarbon = min(zcarbon,zcarb_g)
         fcoeff = exp( - abar(sort(j)) * zcarbon)
+        if (fcoeff /= 1.0) then
         fracarb(i,j,1) = 1.0 - (exp(- abar(sort(j)) * zbotw(i,1)) - fcoeff) &
                                 / (1.0 - fcoeff)
+        end if
         do k = 2,ignd
           if (zcarbon <= zbotw(i,k) - delzw(i,k) + 0.0001) then
              fracarb(i,j,k) = 0.0
-          else if (zcarbon <= zbotw(i,k)) then
+          else if (zcarbon <= zbotw(i,k) .and. exp(-abar(sort(j))*zcarbon) /= 1.0) then
              fracarb(i,j,k) = (exp(- abar(sort(j)) * zbotw(i,k) - delzw(i,k)) - &
                                exp(- abar(sort(j)) * zcarbon)) &
                                / (1. - exp(-abar(sort(j))*zcarbon))
-          else
+          else if (exp(-abar(sort(j))*zcarbon) /= 1.0) then
              fracarb(i,j,k) = (exp(- abar(sort(j)) * zbotw(i,k) - delzw(i,k))- &
                                exp(- abar(sort(j)) * zbotw(i,k))) &
                                / (1. - exp(-abar(sort(j))*zcarbon))
           end if
         end do ! loop 170
+        if (sum(fracarb(i,j,1:ntsl(i))) > 0.0) then
         solctempavg(i,j) = sum(tbar(i,1:ntsl(i)) * fracarb(i,j,1:ntsl(i))) &
                            / sum(fracarb(i,j,1:ntsl(i)))
+        end if
       else
         solctempavg(i,j) = sum(tbar(i,1:ntsl(i))) / ntsl(i)
       end if
@@ -158,10 +161,14 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
              else if ( thice(i,k) > thpor(i,k) ) then
                 psi(i,k) = 0.001
              else
-                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-bi(i,k))
+                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-bi(i,k))
              end if
            else
-                psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) + 0.005 - thice(i,k)))**(-bi(i,k))
+            if (thice(i,j) < thpor(i,j)) then
+               psi(i,j) = psisat(i,j) * (thliq(i,j) / (thpor(i,j) - thice(i,j)))**(-bi(i,j))
+            else
+               psi(i,j) = 10000.0
+            end if
            end if
 
            if (psi(i,k) >= 10000.0) then
@@ -225,9 +232,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
 
       no3_mass_in(i,j) = no3_mass(i,j)
       nh4_mass_in(i,j) = nh4_mass(i,j)
-      nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast) * &
+      nh4_mass(i,j) = nh4_mass(i,j) - &
                       (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j))
-      no3_mass(i,j) = no3_mass(i,j) + real(spinfast) * nitrifveg(i,j)
+      no3_mass(i,j) = no3_mass(i,j) + nitrifveg(i,j)
 
       !! Adjusting to prevent negative nh4_mass(i,j)
       if (nh4_mass(i,j) < 0.0) then
@@ -237,7 +244,7 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
           write(*,*)'no_nitveg(i,j) = ',no_nitveg(i,j)
           write(*,*)'n2o_nitveg(i,j)= ',n2o_nitveg(i,j)
           write(*,*)'adjusting to prevent negative nh4_mass(i,j)'
-          temp = real(spinfast) * (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j))
+          temp = nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j)
           nitrifveg(i,j) = nitrifveg(i,j) - nitrifveg(i,j) &
                            * abs(nh4_mass(i,j) / temp)
           no_nitveg(i,j) = no_nitveg(i,j) - no_nitveg(i,j) &
@@ -249,9 +256,9 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
       end if
 
       !! Checking conservation for nh4_mass(i,j)
-      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - real(spinfast) *  &
+      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - &
            (nitrifveg(i,j) + no_nitveg(i,j) + n2o_nitveg(i,j)))  &
-                            > ntolerance .and. spinfast == 1) then
+                            > ntolerance) then
            write(*,*)'imbalance in NH4+ in nitrification &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call errorHandler('nitrification', - 2)
@@ -266,8 +273,8 @@ subroutine nitrific(il1, il2, spinfast, zbotw, tbar, thliq, thice, thpor, & ! In
       end if
 
       !! Checking conservation for no3_mass(i,j)
-      if ( (no3_mass_in(i,j) - no3_mass(i,j) + real(spinfast) * nitrifveg(i,j)) &
-                                           > ntolerance .and. spinfast == 1) then
+      if ( (no3_mass_in(i,j) - no3_mass(i,j) + nitrifveg(i,j)) &
+                                           > ntolerance) then
            write(*,*)'imbalance in NO3- in nitrification &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call errorHandler('nitrification', - 4)

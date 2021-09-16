@@ -526,12 +526,12 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M) / FPAR(I,M)
  
             if (NGLEAFMAS0(I,M) < 1.E-20) NGLEAFMAS0(I,M) = 0.0
-            if (GLEAFMAS(I,M) /= 0.0 .and. AILCG(I,M) > 0.0) then
- 
-               VCMAX0(I,M) = ALPHA_VCMAX(SORT(M)) * NGLEAFMAS0(I,M) + &
+            if (GLEAFMAS(I,M) /= 0.0 .and. AILCG(I,M) > 0.0 .and. NGLEAFMAS0(I,M) > 0.0) then
+
+               VCMAX0(I,M) = ALPHA_VCMAX(SORT(M)) * NGLEAFMAS0(I,M) /AILCG(I,M) + & 
                              BETA_VCMAX(SORT(M))
                VCMAX0(I,M) = MAX(VCMAX0(I,M),0.5 * VMAX(SORT(M)))
-               VCMAX0(I,M) = MIN(VCMAX0(I,M),2.0 * VMAX(SORT(M)))
+               VCMAX0(I,M) = MIN(VCMAX0(I,M),1.5 * VMAX(SORT(M)))
                if (REDCOEFF_VCMAX(I,M) /= 0.0) VCMAX0(I,M) = VCMAX0(I,M) * REDCOEFF_VCMAX(I,M)
 
             else
