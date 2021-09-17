@@ -244,7 +244,7 @@ by running:
 
 .. note::
 
-    To run this script, you have the ``python``` environment, discussed 
+    To run this script, you have the ``python`` environment, discussed 
     :ref:`above <Create a python environment to run infrastructure scripts>`,
     activated
 
