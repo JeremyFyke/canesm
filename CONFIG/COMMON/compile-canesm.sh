@@ -101,15 +101,6 @@ cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
-# define the namelist that contains AGCM settings
-#   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
-#     should be updated to truely read these params in via a namelist read
-if [[ -z "$user_agcm_namelist" ]]; then
-    agcm_namelist=${WRK_DIR}/config/namelists/modl.dat
-else
-    agcm_namelist=${user_agcm_namelist}
-fi
-
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
 cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
