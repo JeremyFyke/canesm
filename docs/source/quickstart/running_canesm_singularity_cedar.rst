@@ -142,9 +142,10 @@ Singularity is available on Compute Canada machines, is designed for HPC, and
 does not significantly degrade performance relative to bare metal, and thus this guide
 recommends the use of Singularity. 
 
-To run ``CanESM`` in a Singularity container, the first step is to build the image
-from the ``CanESM`` docker container. To do this, first request an interactive session 
-on a compute-node and then utilize the ``singularity build`` command - i.e.
+To run ``CanESM`` in a Singularity container, you first need to build the image
+from the ``CanESM`` docker container. To do this, request an interactive session 
+on a compute-node and then utilize the ``singularity build`` command to convert
+the docker singularity to a singularity image - i.e.
 
 .. code-block::
 
