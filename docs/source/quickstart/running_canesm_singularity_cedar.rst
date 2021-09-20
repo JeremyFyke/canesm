@@ -140,13 +140,29 @@ instructions for this, and assume use of the container.
   
 Singularity is available on Compute Canada machines, is designed for HPC, and
 does not significantly degrade performance relative to bare metal, and thus this guide
-recommends the use of Singularity - the ``CanESM`` container can be accessed 
-`here <https://cloud.sylabs.io/library/cccma/canesm/canesm-singularity>`_ or
-by simply executing
+recommends the use of Singularity. 
+
+To run ``CanESM`` in a Singularity container, the first step is to build the image
+from the ``CanESM`` docker container. To do this, first request an interactive session 
+on a compute-node and then utilize the ``singularity build`` command - i.e.
 
 .. code-block::
 
-    singularity pull --arch amd64 library://cccma/canesm/canesm-singularity:latest 
+   # start an interactive session and go to a tmpdir
+   salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
+   cd $SLURM_TMPDIR
+
+   # Build the singualrity image from the public Docker hub image
+   singularity build canesm-docker_latest.sif docker://cccma/canesm-docker
+
+   # Create a director to store the image for future use
+   mkdir -p ~/project/$USER/singularity_images
+   mv canesm-docker_latest.sif ~/project/$USER/singularity_images
+   exit
+
+**This only needs to be done once** - after
+you (or another existing user) build and store the image, you can simply point to it
+when running ``CanESM``.
 
 Download the Basic required input data
 **************************************
