@@ -26,9 +26,8 @@ each component timestep must divide equally into a coupling cycle.
 
 **CanAM**
 
-* Start timestep is controlled by ``kstart``, which comes in from the restart (``RS``)
-* End timestep is controlled by ``kfinal``, which is specified as one of the formatted
-  reads at the top of the ``modl.dat`` namelist.
+* Start timestep is controlled by ``kstart``, which is specified in ``modl.dat`` namelist
+* End timestep is controlled by ``kfinal``, which is also specified in ``modl.dat`` namelist
 * Timestep is specified by ``delt``. In general, the model iteration in steps from year
   1.
 
