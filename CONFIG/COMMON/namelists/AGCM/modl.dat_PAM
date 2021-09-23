@@ -4,8 +4,12 @@
 
 ! Variables read in by ingcm
 &INGCM
-  ksteps=96,        ! number of time-steps between coupling cycles
-  kfinal=$kfinal,
+  ksteps=96,            ! number of time-steps between coupling cycle
+  kstart=0,         ! final step counter for the previous run
+  kfinal=999,       ! ending step counter for the AGCM
+  agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
+                    !   0 -> just outputs the input variables 
+                    !   1 -> if bails if there are inconsistencies
   newrun=0,
   levs1=49,
   incd=1,
@@ -13,7 +17,7 @@
   isgg=24,
   israd=96,
   isen=1,
-  iepr=0,           ! use this for debugging: write output every IEPR timesteps
+  iepr=0,
   icsw=4,
   iclw=4,
   isbeg=96,
@@ -23,19 +27,11 @@
   isst=2,
   iocean=00001,
   icemod=00001,
-  itrvarc="QHYB",
-  delt=900.0,       ! AGCM time-step
+  delt=900.0,           ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
-  moistc="QHYB",
   iyear=1850,
-/
-
-! Variables related to hybrid transfer for moisture
-&INGEN
-  SREF=   7.18E-3,
-  SPOW=        1.,
-  ILAUN=0,
+  ilaun=0,
 /
 
 ! Other critical scalar parameters need to define the structure of CanAM
@@ -50,26 +46,25 @@
   lay=2,
   ilev=49,              ! number of vertical model levels
   levs=49,              ! number of vertical moisture levels
-  ntrac=33,             ! total number of tracers
-  ntraca=29,            ! number of advected tracers
+  ntrac=33,             ! total number of tracers in the AGCM
+  ntraca=29,            ! number of advected tracers in the AGCM
   coord=ET15,
   plid=50.0,
   ntld=1,               ! number of land tiles in CLASS
   ntlk=3,               ! number of lake tiles in CLASS
   ntwt=2,               ! number of water tiles in CLASS
-  iflm=1,               ! integer switch to control fractional land mask (1->on)
-  ioztyp = "    6"
-  ioxtyp = 0
-  nnode_a = 32
-  NRFP = 1
+  iflm=1,               ! integer switch to control fractional land mask (1 -> on)
+  ioztyp=6,             ! integer switch to control input ozone distribution
+  ioxtyp=0,             ! integer switch to control input oxidant distribution
+  nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
+  NRFP=1
 /
 
 &CTEM_PARAMS
   initpool=-1000,       ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
-  lndcvrmod = 12345
+  lndcvrmod="12345",    ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
   lndcvr_offset="00000",! offset between model year and calendar year
 /
-
 
 ! Used to pass information from the submission job into the model related to
 ! the physical parameterizations that employ the tracer logic.
@@ -146,7 +141,6 @@
       reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
       reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /
-
 
 ! Details about the vertical layer information (from the critical parameters)
 
