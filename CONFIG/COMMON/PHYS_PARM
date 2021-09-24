@@ -18,6 +18,7 @@
       switch_solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
       switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
       switch_gas_chem=.false.              ! logical flag to run with gas phase chemistry
+      switch_new_duinit = .false.          ! Control if using updated version of routine to initialize soil fields for dust emission
 /
 
 &adjustable_parm

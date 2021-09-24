@@ -98,7 +98,7 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     agcm_namelist_basename="modl.dat"
     if [[ -f "${WRK_DIR}/${agcm_namelist_basename}_${runid}" ]]; then
         # there is an existing namelist in the run directory - use that
-        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid} 
+        agcm_namelist=${WRK_DIR}/${agcm_namelist_basename}_${runid}
     else
         # we need to extract 'modl.dat' from repo
         agcm_namelist_storage_location=${CCRNSRC}/CanESM/CONFIG/${config}
@@ -106,8 +106,10 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_MAM
         elif [[ "$runmode" == "CanESM-chem-init" ]]; then
             agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_canesm_chem_init
-        else 
-            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename} 
+        elif [[ "$runmode" == "CanAM-PAM" ]]; then
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}_PAM
+        else
+            agcm_namelist=${agcm_namelist_storage_location}/${agcm_namelist_basename}
         fi
     fi
     cp $agcm_namelist $agcm_namelist_basename
@@ -126,39 +128,40 @@ if [[ "$config" == "ESM" || "$config" == "AMIP" ]]; then
     esac
 
     # make the modifications
-    mod_nl ${agcm_namelist_basename}    ntld            \
-                                        ntlk            \
-                                        ntwt            \
-                                        initpool        \
-                                        lndcvrmod       \
-                                        lndcvr_offset   \
-                                        ilev            \
-                                        levs            \
-                                        lmt             \
-                                        lonsld          \
-                                        nlatd           \
-                                        lond            \
-                                        lonsl           \
-                                        nlat            \
-                                        lon             \
-                                        ntrac           \
-                                        ntraca          \
-                                        ioztyp          \
-                                        ioxtyp          \
-                                        iyear           \
-                                        nnode_a         \
-                                        NRFP            \
-                                        delt            \
-                                        ksteps          \
-                                        isbeg           \
-                                        israd           \
-                                        issp            \
-                                        isgg            \
-                                        istr            \
-                                        icsw            \
-                                        iclw            \
-                                        ishf            \
-                                        isst
+    mod_nl ${agcm_namelist_basename}  ntld            \
+                                ntlk            \
+                                ntwt            \
+                                initpool        \
+                                lndcvrmod       \
+                                lndcvr_offset   \
+                                ilev            \
+                                levs            \
+                                lmt             \
+                                lonsld          \
+                                nlatd           \
+                                lond            \
+                                lonsl           \
+                                nlat            \
+                                lon             \
+                                ntrac           \
+                                ntraca          \
+                                ioztyp          \
+                                ioxtyp          \
+                                iyear           \
+                                ilaun           \
+                                nnode_a         \
+                                NRFP            \
+                                delt            \
+                                ksteps          \
+                                isbeg           \
+                                israd           \
+                                issp            \
+                                isgg            \
+                                istr            \
+                                icsw            \
+                                iclw            \
+                                ishf            \
+                                isst
 
     # save modified namelist and store copy in working directory
     cp ${agcm_namelist_basename} ${WRK_DIR}/${agcm_namelist_basename}_${runid}

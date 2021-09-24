@@ -23,19 +23,11 @@
   isst=2,
   iocean=00001,
   icemod=00001,
-  itrvarc="QHYB",
   delt=900.0,       ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
-  moistc="QHYB",
   iyear=1850,
-/
-
-! Variables related to hybrid transfer for moisture
-&INGEN
-  SREF=   7.18E-3,
-  SPOW=        1.,
-  ILAUN=0,
+  ilaun=0,
 /
 
 ! Other critical scalar parameters need to define the structure of CanAM
@@ -133,6 +125,12 @@
 !
 &tracer_config
       tracers_inp_list = ' ',
+
+      ! Variables related to hybrid transfer for moisture
+      sref=   7.18E-3,
+      spow=        1.,
+      itrvarc="QHYB",
+      moistc="QHYB",
 
       reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
                                 ! (typically the kount value in the 1st restart file of the run)
