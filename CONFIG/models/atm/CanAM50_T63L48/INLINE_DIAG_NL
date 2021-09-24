@@ -1,0 +1,96 @@
+&cosp_nl
+! ISCCP simulator
+! By default these ISCCP simulator options are true when COSP turned on
+  Lisccp_sim=.false.
+  Lalbisccp=.true. ! Cloud albedo
+  Lcltisccp=.true. ! Total cloud fraction
+  Lpctisccp=.true. ! Cloud top pressure
+  Ltauisccp=.true. ! Cloud optical thickness (linear average)
+  Lclisccp=.true. ! Cloud top pressure/optical thickness frequency
+
+! CALIPSO
+! By default CALIPSO is turned off
+  Llidar_sim=.false.
+  Lclcalipso=.true.      ! Cloud amount profile from lidar
+  Lclcalipsoliq=.true.   ! Cloud phase profiles from lidar
+  Lclcalipsoice=.true.
+  Lclcalipsoun=.true.
+  Lclcalipsotmp=.false.
+  Lclcalipsotmpliq=.false.
+  Lclcalipsotmpice=.false.
+  Lclcalipsotmpun=.false.
+  Lclhcalipso=.true.     ! High cloud fraction lidar
+  Lclmcalipso=.true.     ! Middle cloud fraction lidar
+  Lcllcalipso=.true.     ! Low cloud fraction lidar
+  Lcltcalipso=.true.     ! Total cloud fraction lidar
+  Lclhcalipsoliq=.true.  ! Liquid, ice and undefined cloud fractions
+  Lcllcalipsoliq=.true.
+  Lclmcalipsoliq=.true.
+  Lclhcalipsoliq=.true.
+  Lcltcalipsoliq=.true.
+  Lclhcalipsoice=.true.
+  Lcllcalipsoice=.true.
+  Lclmcalipsoice=.true.
+  Lclhcalipsoice=.true.
+  Lcltcalipsoice=.true.
+  Lclhcalipsoun=.true.
+  Lcllcalipsoun=.true.
+  Lclmcalipsoun=.true.
+  Lclhcalipsoun=.true.
+  Lcltcalipsoun=.true.
+  LparasolRefl=.true.    ! Parasol reflectances at 5 angles
+  LcfadLidarsr532=.false. ! Backscatter-height histogram
+
+! CloudSat
+! By default CloudSat is turned off
+! !!!WARNING!!! Turning this on is VERY expensive
+  Lradar_sim=.false.
+  Lclcalipso2=.true.    ! Cloud fraction detected by lidar but not radar
+  Lcltlidarradar=.true. ! Total cloud detected by lidar and radar
+  LcfadDbze94=.false.    ! Radar reflectivity-height histogram
+
+! MISR
+! By default the MISR simulator is turned off
+  Lmisr_sim=.false.
+  LclMISR=.true.    ! .true. turns on all of the MISR output
+
+! MODIS
+! By default the MODIS simulator is turned off
+  Lmodis_sim=.false.
+  Lcltmodis=.true.        ! Total cloud fraction
+  Lclwmodis=.true.        ! Water cloud fraction
+  Lclimodis=.true.        ! Ice cloud fraction
+  Lclhmodis=.true.        ! High cloud fraction
+  Lclmmodis=.true.        ! Middle cloud fraction
+  Lcllmodis=.true.        ! Low cloud fraction
+  Ltautmodis=.true.       ! Total optical thickness (linear)
+  Ltauwmodis=.true.       ! Water optical thickness (linear)
+  Ltauimodis=.true.       ! Ice optical thickness (linear)
+  Ltautlogmodis=.true.    ! Total optical thickness (log)
+  Ltauwlogmodis=.true.    ! Water optical thickness (log)
+  Ltauilogmodis=.true.    ! Ice optical thickness (log)
+  Lreffclwmodis=.true.    ! Liquid particle size
+  Lreffclimodis=.true.    ! Ice particle size
+  Lpctmodis=.true.        ! Cloud top pressure
+  Llwpmodis=.true.        ! Liquid water path
+  Liwpmodis=.true.        ! Ice water path
+  Lclmodis=.true.         ! Pressure-tau histogram
+  Lcrimodis=.true.        ! Tau-ice particle radius histogram
+  Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
+
+  Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
+  Lsimplereffmodis=.true. ! How to compute effective radii in the MODIS simulator
+  Ltwotaumodis=.true.     ! How optical thicknesses are passed to the MODIS simulator
+
+! CERES simulator
+  Lceres_sim=.false. ! If set to .true. then Lisccp_sim is also set to .true.
+                    ! and all of the output from the simulator is saved.
+
+! Extra fields
+  use_vgrid=.true. ! True interpolates vertical profiles to heights for Calipso and CloudSat
+  Lswath=.false.   ! Sampling along an orbital "swath" (dummy variable for now)
+  Linstant=.false. ! Instantaneous sampling of the fields
+
+! COSP calling frequency, can be multiples of ISRAD
+  ISCOSP=4
+/
