@@ -3,8 +3,8 @@
     "experiment_id": "piControl",
     "inherits_from": "",
     "model": "canesm50_p2",
-    "start_year": "",
-    "end_year":"",
+    "start_year": "1000",
+    "end_year":"1010",
     "activity_id": "CMIP"
             },
             
@@ -12,11 +12,6 @@
     "cppdefs_file": "$CCRNSRC/CanESM/CONFIG/ESM/cppdefs/cppdefs_${precision}_picontrol",
     "em_aerosols"  :  "-185001",
     "conc_ozone"  :  "-185001",
-    "ghg_co2"  :  "18500702",
-    "ghg_ch4"  :  "18500702",
-    "ghg_n2o"  :  "18500702",
-    "ghg_cfc11"  :  "18500702",
-    "ghg_cfc12"  :  "18500702",
     "vtau_scn_mode"  :  "-185001",
     "lndcvrmod"  :  "01850",
     "vtaufile_type"  :  "2",
@@ -32,6 +27,110 @@
     "em_co2"  :  "-185001",
     "ghg_scenario"  :  "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
     "solvarfile"  :  "solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1"
-                }
+                },
 
+"components": {
+    "CanAM": {
+        "repo_dir" : "CanAM",
+        "config_dir" : "config/canesm5_p2",
+        "namelists" : {
+            "AEROSOL_CONFIG":{"key":"value"}, 
+            "EM_CONFIG": {}, 
+            "GHG_CONFIG": {"co2_scn_mode":"18500702",
+                           "ch4_scn_mode":"18500702",
+                           "n2o_scn_mode":"18500702",
+                           "f11_scn_mode":"18500702",
+                           "f12_scn_mode":"18500702"
+                        }, 
+            "INLINE_DIAG_NL": {}, 
+            "OZONE_CONFIG": {}, 
+            "PHYS_PARM": {},
+            "VTAU_CONFIG":{}, 
+            "modl.dat":{}
+                      },
+        "cpp_defs" : {
+            "path/cppdef_config" :{
+                "add_keys" : {},
+                "rm_keys" : {}
+            },
+            "path/cppdef_sizes" :{
+                "add_keys" : {},
+                "rm_keys" : {}
+            }
+        },
+        "input_files" : {
+            "OLDRS":"",
+            "OLDTS":"",
+            "ALBTABLE":"", 
+            "CHEM":"",
+            "CTEM_AN_FILE":"",
+            "EMCO2S":"",
+            "LAKES":"",
+            "LNDCVR18502100":"",
+            "GHG_SCENARIO":"",
+            "HISTOZ_RAD":"",
+            "OXI":"",
+            "RF_RTP":"",
+            "SNOWRTLUT":"",
+            "SOLVAR":"",
+            "SPFILT":"",
+            "TARGET":"",
+            "TRANS":"",
+            "TROPC":"",
+            "VTAU:":""
+        }              
+    },
+    "CanCPL": {
+        "config_dir" : "config/canesm5_p2",
+        "namelists" : {
+            "nl_coupler_par":{
+                "landfrac_bug": ".false.",
+                "windstress_remap": "bilinear"
+            }
+        },     
+        "cpp_defs" : "",
+        "input_files" : {"cpl_restart.nc":""}
+    },
+    "CanDIAG":"",
+    "CCCma_tools":"",
+    "CanNEMO":{
+        "config_dir" : "nemo/CONFIG/CCC_CANCPL_ORCA1_LIM_CMOC",
+        "namelists" : {
+            "namelist":{}, 
+            "namelist_ice":{}, 
+            "namelist_cmoc":{}, 
+            "namelist_pisces":{}, 
+            "namelist_top":{}, 
+            "xmlio_server.def" :{},
+            "iodef.xml":{}
+                      },
+        "cpp_defs" : {
+            "path/cppdef_config" :{
+                "add_keys" : {},
+                "rm_keys" : {}
+            }
+        },
+        "input_files" : {
+            "restart_ice_in.nc":"",
+            "restart.nc":"",
+            "restart_trc_in.nc":"",
+            "ahmcoef":"", 
+            "bathy_meter.nc":"",
+            "bathy.orca.nc":"",
+            "chlorophyll.nc":"",
+            "coordinates.nc":"",
+            "dust.orca.nc":"",
+            "Eddyengf.nc":"",
+            "fermask.orca.nc":"",
+            "K1rowdrg.nc":"",
+            "M2rowdrg.nc":"",
+            "mask_itf.nc":"",
+            "ndeposition.orca.nc":"",
+            "presatm.nc":"",
+            "river.orca.nc":"",
+            "runoff_core_monthly.nc":"",
+            "subbasins.nc":""
+        }              
+    }
+}
 }
