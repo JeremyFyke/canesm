@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [agcm_nl=/path/to/agcm/crit/parm/namelist]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file]
 
   Flags:
       -d compile CanDIAG
@@ -24,9 +24,6 @@ Usage='Usage:
   Arguments:
     config_file :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    agcm_nl     :   (optional) namelist file containing critical agcm parameters that is used to generate
-                               a consistent cpp key "sizes" file to be used in the agcm compilation.
-                               Defaults to config/modl.dat_${runid} in the current working directory.
 '
 
 #=====================
@@ -38,7 +35,6 @@ compile_cpl=0
 compile_nemo=0
 local_compilation=0
 user_defined_compilation=0
-generate_cpp_files=0
 clean_compile=0
 
 #==============
@@ -67,7 +63,6 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
-                    agcm_nl) user_agcm_namelist="$val"   ;; # user defined agcm_namelist file
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -106,15 +101,6 @@ cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
-# define the namelist that contains AGCM settings
-#   - this is used to generate the cpp "sizes" file for the AGCM, but eventually the AGCM
-#     should be updated to truely read these params in via a namelist read
-if [[ -z "$user_agcm_namelist" ]]; then
-    agcm_namelist=${WRK_DIR}/config/namelists/modl.dat
-else
-    agcm_namelist=${user_agcm_namelist}
-fi
-
 # define cpp key files
 cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
 cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
@@ -122,13 +108,11 @@ cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
 # determine the targets for this config, and if necessary, determine what to compile
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
-         generate_cpp_files=1; 
-         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
    AMIP) targets="$agcm_target $cpl_target";
-         generate_cpp_files=1; 
-         [[ $user_defined_compilation -eq 0 ]] && compile_atmos=1; compile_cpl=1; compile_diags=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
    OMIP) targets="$nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && compile_nemo=1 ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
 echo "compile_diags=$compile_diags"

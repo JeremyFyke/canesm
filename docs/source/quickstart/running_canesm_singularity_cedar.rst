@@ -111,6 +111,23 @@ add a few things to your environment.
 
    See :ref:`here <1. Setup your run directory>` for more information on this tool.
 
+Create a python environment to run infrastructure scripts
+*********************************************************
+
+For some of the supporting scripts around ``CanESM``, specific ``python`` packages
+are required. To easily install the necessary packages, it is recommended that users
+utilize a ``python`` virtual environment. There are multiple ways to create/use
+virtual environments, but when working on ``cedar``, users should follow 
+`the Compute Canada recommended method <https://docs.computecanada.ca/wiki/Python#Creating_and_using_a_virtual_environment>`_
+to build a python 3.8 environment. 
+
+Once the environment is created and activated, simply install the packages via ``pip`` using
+``path/to/canesm/CCCma_tools/container/tools/python-requirements.txt``
+
+.. code-block:: 
+
+   pip install -r path/to/canesm/CCCma_tools/container/tools/python-requirements.txt
+
 Get the Singularity image (once)
 ********************************
 
@@ -123,13 +140,30 @@ instructions for this, and assume use of the container.
   
 Singularity is available on Compute Canada machines, is designed for HPC, and
 does not significantly degrade performance relative to bare metal, and thus this guide
-recommends the use of Singularity - the ``CanESM`` container can be accessed 
-`here <https://cloud.sylabs.io/library/cccma/canesm/canesm-singularity>`_ or
-by simply executing
+recommends the use of Singularity. 
+
+To run ``CanESM`` in a Singularity container, you first need to build the image
+from the ``CanESM`` docker container. To do this, request an interactive session 
+on a compute-node and then utilize the ``singularity build`` command to convert
+the docker singularity to a singularity image - i.e.
 
 .. code-block::
 
-    singularity pull --arch amd64 library://cccma/canesm/canesm-singularity:latest 
+   # start an interactive session and go to a tmpdir
+   salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=1 --mem-per-cpu=5000
+   cd $SLURM_TMPDIR
+
+   # Build the singualrity image from the public Docker hub image
+   singularity build canesm-docker_latest.sif docker://cccma/canesm-docker
+
+   # Create a director to store the image for future use
+   mkdir -p ~/project/$USER/singularity_images
+   mv canesm-docker_latest.sif ~/project/$USER/singularity_images
+   exit
+
+**This only needs to be done once** - after
+you (or another existing user) build and store the image, you can simply point to it
+when running ``CanESM``.
 
 Download the Basic required input data
 **************************************
@@ -223,14 +257,20 @@ by running:
 
 .. code-block::
 
-    bin/config-canesm
+    bin/config-containerized-canesm
 
-which will populate ``${WRK_DIR}/config`` with many different configuration files that 
+.. note::
+
+    To run this script, you have the ``python`` environment, discussed 
+    :ref:`above <Create a python environment to run infrastructure scripts>`,
+    activated
+
+This will populate ``${WRK_DIR}/config`` with many different configuration files that 
 are used to compile/run the model.
 
 Note that informed/curious users can go into the resulting files in ``config/`` and 
 modify them further for their needs - some of the more important settings will
-be discussed below. With that said, to simply get one of the two experiments running,
+be discussed below. With that said, to simply get one of the two given experiments running,
 users can leave them as they are.
 
 3. Compile the source code
@@ -291,11 +331,10 @@ As such, to compile interatively, you will want to:
        source canesm.cfg
 
        # call the compilation script (from within SLURM_TMPDIR)
-       ${CANESM_SRC_ROOT}/CONFIG/COMMON/compile-canesm.sh -l agcm_nl=${WRK_DIR}/config/modl.dat
+       ${CANESM_SRC_ROOT}/CONFIG/COMMON/compile-canesm.sh -l
 
    where the ``-l`` flag forces ``compile-canesm.sh`` to copy the source code localy, and will automatically 
-   copy the final executables to ``EXEC_STORAGE_DIR``, while the ``agcm_nl`` is necessary to specify which 
-   namelist file will be used to generate ``cppdef_sizes.h``.
+   copy the final executables to ``EXEC_STORAGE_DIR``.
 
 3. Confirm the necessary executables were created within ``EXEC_STORAGE_DIR``, and then exit the container **and** the 
    interactive session. See ``.compile-canesm*`` for compilation errors.
@@ -353,6 +392,7 @@ what this might look like is::
    
    # Copy in the input files and executables
    cp $INPUT_DIR/* .
+   cp $WRK_DIR/config/namelists/* .
    cp $EXEC_STORAGE_DIR/* . 
    
    # Load the correct modules
@@ -363,7 +403,7 @@ what this might look like is::
    # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
    # number cannot exceed the resource request.
    
-   echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./AGCM \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./CPL \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
+   echo -e "0-15 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./canam.exe \n 16 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./cancpl.exe \n 17-41 singularity exec -B /localscratch ${CONTAINER_IMAGE} ./nemo.exe" > run.conf
    
    # Launch the run
    export OMP_NUM_THREADS=1
@@ -383,14 +423,11 @@ Compile Time Setting: MPI size of CanAM
 The number of MPI tasks to be used for CanAM **must currently be specified at
 compile time.** This value  is set in ``config/cppdef_sizes.h`` using
 the variable ``_PAR_NNODE_A``. As discussed :ref:`here <Generating the cppdef files>`
-``compile-canesm.sh`` generates ``config/cppdef_sizes.h`` (which is called as part
-of ``batch_compile_cedar``) from the settings contained in ``config/modl.dat``.
+``config-canesm`` generates ``config/cppdef_sizes.h`` (which is called as part
+of ``config-containerized-canesm``) from the settings contained in ``config/namelists/modl.dat``.
 
-If a user wishes to change the value used for the ``_PAR_NNODE_A`` ``cpp`` macro,
-there are two options:
-
-1. change ``nnode_a`` in ``config/modl.dat`` after it is exctracted with ``bin/config-canesm``
-2. submit ``batch_compile_cedar`` once, and they alter the generated ``config/cppdef_sizes.h`` file directly and resubmit the compilation
+If a user wishes to changes this, after running ``config-containerized-canesm``, they can
+simply modify ``config/cppdef_sizes.h`` **before executing the compilation**.
 
 .. note:: 
    
@@ -406,7 +443,7 @@ Compile Time Setting: Model/Experiment specific cpp macros for CanAM/CanCPL
 For Atmosphere and Coupler component of ``CanESM`` (and the coupler interface
 for the Ocean), many source code files rely of a ``cppdef_config.h`` file to
 set many model/experiment specific ``cpp`` macros. As discussed :ref:`here
-<Generating the cppdef files>`, this file is generated by ``compile-canesm.sh``
+<Generating the cppdef files>`, this file is generated by ``config-canesm``
 according to the values of ``cppdef_file`` and ``cppdef_diag``. As of now, these
 get set within the ``EXPERIMENT`` specific ``*.cfg`` file at
 ``path/to/canesm/CCCma_tools/container/tools/config``. If you would like to use
@@ -417,10 +454,9 @@ and submit another compilation job.
 
 .. note::
 
-   Less commonly, you may want to modify the settings in ``config/cppdef_sizes.h``. 
-   If this is the case, either alter the generated version directly and recompile, or 
-   inspect ``/path/to/canesm/CCCma_tools/scripts/comm/set_sizes`` for an idea
-   on what values to tweak within ``config/modl.dat``.
+   If a user wishes to modify any of the values in these ``cppdef_*`` files, the easiest way
+   is to modify the the values in the generated ``config/cppdef_*`` files **before executing
+   the compilation**
 
 .. note::
 
@@ -439,26 +475,42 @@ and ``make``/``mkmf`` templates get extracted into the local ``config`` director
 Run Time Setting: Simulation length
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Note, if you use the ``config-canesm`` and ``batch_run_cedar`` scripts, the
-timers will be configured automatically. The information below is provded to
-help users customize the simulation step-size, if they so desire. **The specified
-length of the simulation must match between CanNEMO and CanAM.**
+Note, if you use the ``config-containerized-canesm`` and ``batch_run_cedar``
+scripts, the timers will be configured automatically from ``START_YEAR``
+and ``STOP_YEAR`` in ``canesm.cfg``. The information below is
+provded to help users customize the simulation step-size, if they so desire.
+**The specified length of the simulation must match between CanNEMO and
+CanAM.**
 
 - The number of CanNEMO steps is specified in the NEMO ``namelist`` file
-  (typically extracted from the input directory into ``config``). For CanESM5,
-  the nemo timestep is 1 hour, and the number of steps is specified in hours
+  (typically extracted via ``config-containerized-canesm`` into ``config/namelists``).
+  For CanESM5, the nemo timestep is 1 hour, and the number of steps is specified in hours
   (e.g. 8760 steps for 1 year). 
 
-- In the CanAM, the timers are configured both by the date in the restart
-  (known as kstart), and by the ``kfinal`` value given in the namelist file
-  ``modl.dat``. The default restart ``kstart`` value is ``194436960`` (which
-  corresponds to 31 December 5549). In CanESM the CanAM timestep is 15 minutes.
-  The desired ``kfinal`` value can be set in modl.dat as ``4 x 24 x 365 x
-  year_end``, where ``year_end`` corresponds to the end date of the simulation
-  (shorter periods can also be run, but again, the number of steps must be
-  consistent between NEMO and CanAM.)
+- In the CanAM, the timers are configured
+  by ``kstart``, ``kfinal``, and ``delt`` in the ``modl.dat`` file that also
+  gets extracted into ``config/namelists`` via the configuration tool.
+  ``kstart`` and ``kfinal`` represent the start and final step counters
+  *since year 1*, and ``delt`` represents the time-step in seconds.
+  For example, with a time-step of ``900`` seconds, if you want the model
+  to start from January 1st, 5550 and go to the end of the year, then
 
-- Note in CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO
+     .. code-block:: fortran
+
+        kstart = (900/3600) * 24 * 365 * 5549 ! where 5549 is used because we are start from the END of 5549
+
+  and
+
+     .. code-block:: fortran
+
+        kfinal = (900/3600) * 24 * 365 * 5550
+
+  Note that shorter periods can also be run, but again, the number of steps must be
+  consistent between NEMO and CanAM.
+
+.. note::
+
+  In CanESM5, CanAM takes 4 steps (15 m each) for each single NEMO
   timestep (1hr each). Coupling occurs every three hours, which is 3 NEMO
   timesteps and 12 CanAM steps. Below we rely on the default values having been
   set correctly. If the timers in model.dat and namelist are not set correctly,

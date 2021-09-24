@@ -16,7 +16,7 @@ merge_upstream:
   before_script: &setup_upstream
     - git submodule update --init --recursive > /dev/null
     - git remote add upstream https://gitlab.com/cccma/canesm.git
-    - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$name.git'
+    - git submodule foreach --recursive 'git remote add upstream https://gitlab.com/cccma/$(basename $name).git'
     - git fetch upstream > /dev/null
     - git submodule foreach --recursive "git fetch upstream" > /dev/null
   stage: merge

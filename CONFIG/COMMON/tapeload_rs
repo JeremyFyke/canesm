@@ -277,6 +277,7 @@ if (( save_agcm_files == 1 )); then
     # prep files 
     #-----------
     cd $agcm_restart_out
+
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file

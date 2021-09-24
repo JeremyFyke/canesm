@@ -27,19 +27,11 @@
   isst=2,
   iocean=00001,
   icemod=00001,
-  itrvarc="QHYB",
   delt=900.0,       ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
-  moistc="QHYB",
   iyear=1850,
-/
-
-! Variables related to hybrid transfer for moisture
-&INGEN
-  SREF=   7.18E-3,
-  SPOW=        1.,
-  ILAUN=0,
+  ilaun=0,
 /
 
 ! Other critical scalar parameters need to define the structure of CanAM
@@ -65,8 +57,7 @@
   ioztyp=6,             ! integer switch to control input ozone distribution
   ioxtyp=0,             ! integer switch to control input oxidant distribution
   nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
-  NRFP=1,
-  sdn=1,
+  NRFP=1
 /
 
 &CTEM_PARAMS
@@ -119,273 +110,36 @@
   WTILNAM(2)=" SIC",
 /
 
-! The following namelists are related to tracers in CanAM. Indices higher than
-! 16 are used for gas-phase tracers or aerosols.
+! The following namelist is related to tracers specifications in CanAM
+! Configurations related to tracers' attributes and corrections
+! Eg. tracers_inp_list = ' CO2,ADV=1,PHS=1,SRF=2,WET=0,DRY=0,CCH=0,IC=0,XREF=0.0,XPOW=1.0,MW=44.011,BNDC=0.0'
+          ! NAME: Tracer short name (4-letter characters)
+          ! ADV:  Integer flag to indicate if tracer is to be advected or not
+          ! PHS:  Integer flag to indicate if physics is applied to the tracer (I/0)
+          ! SRF:  Integer flag to indicate availability of surface fluxes;
+          !       chem (generic?) tracers have special flags -1 and -2
+          ! WET:  Integer flag to indicate if tracer undergoes wet deposition
+          ! DRY:  Integer flag to indicate if tracer undergoes dry deposition
+          ! CCH:  Integer flag to indicate if tracer undergoes convective transport
+          ! XREF: Reference value for hybrid tracer
+          ! XPOW: Reference power value for hybrid tracer
+          ! MW:   Molecular weight (-1 means no chemistry and not used)
+          ! BNDC: Real-valued tracer boundary condition concentration (for generic/passive tracers)
+          !       (formerly contrac)
 !
-! Relationship between index number and tracer. Tracer identifiers must be the
-! letter I followed by the tracer name exactly as in namelist CHMNAM below.
-&INDLIST
-  ILWC=1,
-  IIWC=2,
-  IBCO=3,
-  IBCY=4,
-  IOCO=5,
-  IOCY=6,
-  ISSA=7,
-  ISSC=8,
-  IDUA=9,
-  IDUC=10,
-  IDMS=11,
-  ISO2=12,
-  ISO4=13,
-  IHPO=14,
-  IH2O=15,
-  ICO2=16,
-/
+&tracer_config
+      tracers_inp_list = ' ',
 
-! Names for tracers
-&NAMLIST
-  CHMNAM(1)=" LWC",
-  CHMNAM(2)=" IWC",
-  CHMNAM(3)=" BCO",
-  CHMNAM(4)=" BCY",
-  CHMNAM(5)=" OCO",
-  CHMNAM(6)=" OCY",
-  CHMNAM(7)=" SSA",
-  CHMNAM(8)=" SSC",
-  CHMNAM(9)=" DUA",
-  CHMNAM(10)=" DUC",
-  CHMNAM(11)=" DMS",
-  CHMNAM(12)=" SO2",
-  CHMNAM(13)=" SO4",
-  CHMNAM(14)=" HPO",
-  CHMNAM(15)=" H2O",
-  CHMNAM(16)=" CO2",
-/
+      ! Variables related to hybrid transfer for moisture
+      sref=   7.18E-3,
+      spow=        1.,
+      itrvarc="QHYB",
+      moistc="QHYB",
 
-! Determine whether the tracer is advected (1) or not (0)
-&ADVLIST
-  ITRADV(1)=0,
-  ITRADV(2)=0,
-  ITRADV(3)=1,
-  ITRADV(4)=1,
-  ITRADV(5)=1,
-  ITRADV(6)=1,
-  ITRADV(7)=1,
-  ITRADV(8)=1,
-  ITRADV(9)=1,
-  ITRADV(10)=1,
-  ITRADV(11)=1,
-  ITRADV(12)=1,
-  ITRADV(13)=1,
-  ITRADV(14)=0,
-  ITRADV(15)=0,
-  ITRADV(16)=1,
-/
-
-! Are physics applied to tracer (1) or not (0). Default set as 1 by trinfo10.F90
-&PHSLIST
-  ITRPHS(1)=0,
-  ITRPHS(2)=0,
-  ITRPHS(3)=1,
-  ITRPHS(4)=1,
-  ITRPHS(5)=1,
-  ITRPHS(6)=1,
-  ITRPHS(7)=1,
-  ITRPHS(8)=1,
-  ITRPHS(9)=1,
-  ITRPHS(10)=1,
-  ITRPHS(11)=1,
-  ITRPHS(12)=1,
-  ITRPHS(13)=1,
-  ITRPHS(14)=1
-  ITRPHS(15)=-1,
-  ITRPHS(16)=1
-/
-
-! Is a prescribed surface flux available for the tracer (1) or not (0)? If no
-! prescribed surface fluxes exist at all, parts of the code can be skipped.
-! Default is 0, set by trinfo10.F90. 
-! Flags -1 and -2 are reserved for chemical species.
-&SRFLIST
-  ITRSRF(1)=0,
-  ITRSRF(2)=0,
-  ITRSRF(3)=0,
-  ITRSRF(4)=0,
-  ITRSRF(5)=0,
-  ITRSRF(6)=0,
-  ITRSRF(7)=0,
-  ITRSRF(8)=0,
-  ITRSRF(9)=0,
-  ITRSRF(10)=0,
-  ITRSRF(11)=0,
-  ITRSRF(12)=0,
-  ITRSRF(13)=0,
-  ITRSRF(14)=0,
-  ITRSRF(15)=0,
-  ITRSRF(16)=2,
-/
-
-! Tracer concentration, set to 0.0 as default by trinfo10.F90.
-&CONLIST
-  CONTRAC(1)=0,
-  CONTRAC(2)=0,
-  CONTRAC(3)=0,
-  CONTRAC(4)=0,
-  CONTRAC(5)=0,
-  CONTRAC(6)=0,
-  CONTRAC(7)=0,
-  CONTRAC(8)=0,
-  CONTRAC(9)=0,
-  CONTRAC(10)=0,
-  CONTRAC(11)=0,
-  CONTRAC(12)=0,
-  CONTRAC(13)=0,
-  CONTRAC(14)=0,
-  CONTRAC(15)=0,
-  CONTRAC(16)=0,
-/
-
-! Reference values for tracer (default is 0.0)
-&REFLIST
-  XREF(1)=0.,
-  XREF(2)=0.,
-  XREF(3)=5.03e-10,
-  XREF(4)=3.93e-10,
-  XREF(5)=2.27e-09,
-  XREF(6)=3.35e-09,
-  XREF(7)=1.35e-08,
-  XREF(8)=1.07e-07,
-  XREF(9)=3.57e-06,
-  XREF(10)=2.79e-05,
-  XREF(11)=2.91e-10,
-  XREF(12)=5.72e-09,
-  XREF(13)=1.41e-09,
-  XREF(14)=0.0,
-  XREF(15)=0.0,
-  XREF(16)=0.0,
-/
-
-! Power value to use for the tracer. Default=1.0 for all tracers.
-&POWLIST
-  XPOW(1)=1.,
-  XPOW(2)=1.,
-  XPOW(3)=1.,
-  XPOW(4)=1.,
-  XPOW(5)=1.,
-  XPOW(6)=1.,
-  XPOW(7)=1.,
-  XPOW(9)=1.,
-  XPOW(8)=1.,
-  XPOW(10)=1.,
-  XPOW(11)=1.,
-  XPOW(12)=1.,
-  XPOW(13)=1.,
-  XPOW(14)=1.,
-  XPOW(15)=1.,
-  XPOW(16)=1.,
-/
-
-! Does the tracer undergo wet deposition (1) or not (0). Default 0 (trinfo10.F).
-! => what does -1 mean?
-&WETLIST
-  ITRWET(1)=0,
-  ITRWET(2)=0,
-  ITRWET(3)=-1,
-  ITRWET(4)=1,
-  ITRWET(5)=-1,
-  ITRWET(6)=1,
-  ITRWET(7)=1,
-  ITRWET(8)=1,
-  ITRWET(9)=1,
-  ITRWET(10)=1,
-  ITRWET(11)=0,
-  ITRWET(12)=1,
-  ITRWET(13)=1,
-  ITRWET(14)=0,
-  ITRWET(15)=0,
-  ITRWET(16)=0,
-/
-
-! Does the tracer undergo dry deposition (1) or not (0). Default 0 (trinfo10.F)
-&DRYLIST
-  ITRDRY(1)=0,
-  ITRDRY(2)=0,
-  ITRDRY(3)=1,
-  ITRDRY(4)=1,
-  ITRDRY(5)=1,
-  ITRDRY(6)=1,
-  ITRDRY(7)=1,
-  ITRDRY(8)=1,
-  ITRDRY(9)=1,
-  ITRDRY(10)=1,
-  ITRDRY(11)=0,
-  ITRDRY(12)=1,
-  ITRDRY(13)=1,
-  ITRDRY(14)=0,
-  ITRDRY(15)=0,
-  ITRDRY(16)=0,
-/
-
-! Something about convective chemistry (default=0, what does the numbers mean?)
-&CCHLIST
-  ITRCCH(1)=0,
-  ITRCCH(2)=0,
-  ITRCCH(3)=-1,
-  ITRCCH(4)=1,
-  ITRCCH(5)=-1,
-  ITRCCH(6)=1,
-  ITRCCH(7)=1,
-  ITRCCH(8)=1,
-  ITRCCH(9)=1,
-  ITRCCH(10)=1,
-  ITRCCH(11)=0,
-  ITRCCH(12)=1,
-  ITRCCH(13)=1,
-  ITRCCH(14)=1,
-  ITRCCH(15)=0,
-  ITRCCH(16)=0,
-/
-
-! Are there initial conditions for tracers? Default no (0). Mainly used to set
-! starting values for chemical tracers.
-&ICLIST
-  ITRIC(1)=0,
-  ITRIC(2)=0,
-  ITRIC(3)=0,
-  ITRIC(4)=0,
-  ITRIC(5)=0,
-  ITRIC(6)=0,
-  ITRIC(7)=0,
-  ITRIC(9)=0,
-  ITRIC(8)=0,
-  ITRIC(10)=0,
-  ITRIC(11)=0,
-  ITRIC(12)=0,
-  ITRIC(13)=0,
-  ITRIC(14)=0,
-  ITRIC(15)=0,
-  ITRIC(16)=0,
-/
-
-! Molecular weights for the tracers in g/mole (-1 means no chemistry applied to tracer so not used)
-&MWLIST
-  MW(1)=18.015,
-  MW(2)=18.015,
-  MW(3)=-1.,
-  MW(4)=-1.,
-  MW(5)=-1.,
-  MW(6)=-1.,
-  MW(7)=58.443,
-  MW(8)=58.443,
-  MW(9)=-1.,
-  MW(10)=-1.,
-  MW(11)=32.064,
-  MW(12)=32.064,
-  MW(13)=32.064,
-  MW(14)=-1.,
-  MW(15)=18.015,
-  MW(16)=44.011,
+      reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
+                                ! (typically the kount value in the 1st restart file of the run)
+      reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
+      reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /
 
 ! Details about the vertical layer information (from the critical parameters)

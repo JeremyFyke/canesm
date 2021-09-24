@@ -257,6 +257,7 @@ if (( save_agcm_files == 1 )); then
     # prep files 
     #-----------
     cd $agcm_restart
+
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file
@@ -329,7 +330,7 @@ if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
     nemo_restart=mc_${runid_out}_${date_out}_nemors
     env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na >> ${access_log_file} 2>&1
-    if ! is_file tmp_${nemo_restart} ; then
+    if ! exists tmp_${nemo_restart} ; then
         # file not found - try with .tar extension
         env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off >> ${access_log_file} 2>&1
     fi

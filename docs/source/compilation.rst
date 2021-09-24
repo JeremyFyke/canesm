@@ -69,21 +69,13 @@ directories as ``compile_${RUNID}``) which:
 
 1. determines what needs to be compiled according to ``CONFIG`` (``AMIP`` | ``OMIP`` | ``ESM``), which comes
    from ``canesm.cfg``.
-2. generates ``cppdef_config.h`` from settings in ``canesm.cfg`` - see additional information 
-3. generates ``cppdef_sizes.h`` from settings in ``modl.dat``
-4. sources the necessary ``compilation_environment`` file, which should be in
+2. sources the necessary ``compilation_environment`` file, which should be in
    the local ``config/`` directory before running the compilation. For information on where
    this file comes from, see :ref:`here <Platform/Compiler Dependent Configuration>`.
-5. compiles the required components using the suitable compiler/platform
+3. compiles the required components using the suitable compiler/platform
    configuration files, which should also be in the local ``config/`` directory before
    running the compilation. For information on the platform/compiler configuration settings, 
    or compilation of specific components, see :ref:`here <Platform/Compiler Dependent Configuration>`.
-
-.. note::
-
-   After being called the first time, ``compile-canesm.sh`` leaves the generated ``cppdef*`` files 
-   in the ``config`` directory, and will avoid overwritting them unless the ``-f`` flag is used. Deleting
-   the files before the next compilation call will also allow the script to regenerate the files.
 
 .. note::
 
@@ -91,18 +83,25 @@ directories as ``compile_${RUNID}``) which:
 
 Generating the cppdef files
 =============================
-To generate the ``cppdef_*`` files, ``compile-canesm.sh`` does the following:
 
-* simply uses ``cat`` to join the contents of the files defined by ``cppdef_file`` and ``cppdef_diag`` in ``canesm.cfg``, to create
-  ``cppdef_config.h``
-* executes the program ``set_sizes``, which extracts various size parameters from the Atmosphere namelist file (``modl.dat``) to 
-  generate ``cppdef_sizes.h``
+Prior to running the compilation tool, the necessary ``cppdef_*`` files must be generated, which is
+done via ``config-canesm`` (found in ``CCCma_tools/scripts/comm``). Users rarely need to
+execute this script manually, but it is ran via
+
+.. code-block::
+
+    config-canesm config_file=/path/to/canesm.cfg
+
+To generate the ``cppdef_*`` files, this script:
+
+* simply uses ``cat`` to join the contents of the files defined by ``cppdef_file`` and ``cppdef_diag`` in ``canesm.cfg``, to create ``cppdef_config.h``
+* executes the program ``set_sizes``, which extracts various size parameters from the Atmosphere namelist file (``modl.dat``) to generate ``cppdef_sizes.h``
 
 .. note::
 
    The use of ``cppdef_sizes.h`` is slated for removal with the hope to have the model read in the size parameters from
    suitable namelists. However, as of writing this many of the variables that get placed into ``cppdef_sizes.h`` are used
-   to defined array dimensions without legacy ``common`` blocks, which need static dimensions which is why they can't 
+   to defined array dimensions within legacy ``common`` blocks, which need static dimensions which is why they can't
    be read at run-time.
 
 .. note::
