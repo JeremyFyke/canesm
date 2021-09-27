@@ -1,15 +1,15 @@
-{"compiler_id":{
+{"compilers":{
     "intel":{
         "fortran":{
-            "FC" : "ftn",
-            "LD" : "ftn",
+            "FC" : "",
+            "LD" : "",
             "FFLAGS":{
-                "FFLAGS_DEFAULT" : ["-traceback", "-mkl", "-fpp", "-D_IMPI_=4", "-D_Cray_XC30", 
+                "FFLAGS_DEFAULT" : ["-traceback", "-fpp", "-D_IMPI_=4", 
                                     "-Qoption,link,--noinhibit-exec", "-list", "-assume buffered_stdout,protect_parens",
-                                    "-convert big_endian", "-threads", "-DIntelFTN", "-mkl"],
+                                    "-convert big_endian", "-threads", "-DIntelFTN"],
                 "FFLAGS_64BIT" : ["-r8 -i8"],
                 "FFLAGS_OPENMP" : ["-qopenmp"],
-                "FFLAGS_OPT"  : ["-O2 -mp1 -axSKYLAKE-AVX512 -align array64byte"],
+                "FFLAGS_OPT"  : ["-O2 -mp1 -align array64byte"],
                 "FFLAGS_REPRO" : ["-O2 -fp-model precise"],
                 "FFLAGS_DEBUG" : ["-O0 -g -traceback"],
                 "FFLAGS_FLOAT_CONTROL" : ["-mp1 -fp-model strict"],
@@ -20,18 +20,43 @@
                 "FFLAGS_STATIC" : ["-static-intel"],
                 "FFLAGS_PIC" : ["-fpic"],
                 "FFLAGS_INCLUDE_DEFAULT" : ["-I."],
-                "FFLAGS_INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
-                                         "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
+                "FFLAGS_INCLUDE_ESMF" : []
             },
             "LDFLAGS" :{        
-                "LDFLAGS_ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"],
+                "LDFLAGS_ESMF" : [],
                 "LDFLAGS_NETCDF" : [],
             }
         },
         "c":{
-            "CC" : "cc",
+            "CC" : "",
             "CFLAGS" : []
-        }
+        },
     }
-
+},
+"machine_overrides": {
+    "intel":{
+        "banting":{
+            "fortran":{
+                "FC" : "ftn",
+                "LD" : "ftn",
+                "FFLAGS":{
+                    "FFLAGS_DEFAULT" : ["-mkl","-D_Cray_XC30", "-assume buffered_stdout,protect_parens",
+                                         "-mkl"
+                                        ],
+                    "FFLAGS_OPT"  : ["-axSKYLAKE-AVX512"],
+                    "FFLAGS_INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
+                                         "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
+                },
+                "LDFLAGS" :{        
+                    "LDFLAGS_ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"],
+                    "LDFLAGS_NETCDF" : [],
+                }
+            },
+            "c":{
+                "CC" : "cc",
+                "CFLAGS" : []
+            }
+        }            
+    }
+}
 }
