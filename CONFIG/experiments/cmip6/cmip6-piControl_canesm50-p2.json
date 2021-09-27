@@ -1,11 +1,11 @@
 
 {"info": {
     "experiment_id": "piControl",
+    "activity_id": "CMIP",    
     "inherits_from": "",
-    "model": "canesm50_p2",
     "start_year": "1000",
     "end_year":"1010",
-    "activity_id": "CMIP"
+    "models": ["canesm50_p2", "canesm50_p1"]
             },            
 "components": {
     "CanAM": {
