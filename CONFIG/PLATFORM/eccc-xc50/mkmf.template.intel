@@ -86,7 +86,7 @@ FFLAGS += $(INCLUDE_FLAGS)
 #--------
 LDFLAGS_OPENMP = -openmp
 LDFLAGS_ESMF = -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++
-LDFLAGS_ESMFV8 = -L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf
+LDFLAGS_ESMFV8 = -L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf -lstdc++
 LDFLAGS_NETCDF = # let module system handle this on xc50s
 LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
 LDFLAGS = $(LDFLAGS_DEFAULT) 
