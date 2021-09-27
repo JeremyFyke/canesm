@@ -56,10 +56,7 @@
     "CanCPL": {
         "config_dir" : "CONFIG/models/cpl/CanCPL50_T63_ORCA1",
         "namelists" : {
-            "nl_coupler_par":{
-                "landfrac_bug": ".false.",
-                "windstress_remap": "bilinear"
-            }
+            "nl_coupler_par":{}
         },     
         "cpp_defs" : {
             "cppdef_config.h" :{
