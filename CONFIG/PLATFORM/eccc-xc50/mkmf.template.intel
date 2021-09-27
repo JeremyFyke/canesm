@@ -1,0 +1,101 @@
+# MKMF template for the intel compiler 
+#=====================================
+# Define compiler and linker
+FC := ftn
+LD := ftn
+
+# Set potential optimization levels
+## OPT:   The fastest possible
+## DEBUG: Enable debug-compatible flags
+## REPRO: Ensures reproducibility while retaining some speed
+OPT   ?= 0
+DEBUG ?= 0
+REPRO ?= 0
+
+# By default, choose the fastest settings to compile
+ifeq ($(OPT),0)
+ifeq ($(DEBUG),0)
+ifeq ($(REPRO),0)
+OPT = 1
+endif
+endif
+endif
+
+# Set additional compilation options
+# COMPILE_32BIT:        1 => compile with 64bit          (default off)
+# COMPILE_WITH_ESMF:    1 => compile with ESMF libraries (default off)
+# COMPILE_WITH_OPENMP:  1 => compile with openmp support (default on)
+COMPILE_32BIT       ?= 0
+COMPILE_WITH_ESMF   ?= 0
+COMPILE_WITH_OPENMP ?= 1
+
+# FFLAGS
+#-------
+FFLAGS_DEFAULT  = -traceback -mkl -fpp -D_IMPI_=4 -D_Cray_XC30 -Qoption,link,--noinhibit-exec -list -static-intel
+FFLAGS_DEFAULT += -assume buffered_stdout,protect_parens -convert big_endian -threads -DIntelFTN -mkl
+FFLAGS = $(FFLAGS_DEFAULT)
+FFLAGS_64BIT = -r8 -i8
+FFLAGS_OPENMP = -openmp
+
+# Openmp support
+ifeq ($(COMPILE_WITH_OPENMP),1)
+FFLAGS += $(FFLAGS_OPENMP)
+endif
+
+# Set the options for various levels of optimizations
+FFLAGS_OPT  = -O2 -mp1 -axSKYLAKE-AVX512 -align array64byte
+FFLAGS_REPRO = -O2 -fp-model precise
+FFLAGS_DEBUG = -O0 -g
+
+# Optimization flags
+ifeq ($(OPT),1)
+FFLAGS += $(FFLAGS_OPT)
+endif
+ifeq ($(REPRO),1)
+FFLAGS += $(FFLAGS_REPRO)
+endif
+ifeq ($(DEBUG),1)
+FFLAGS += $(FFLAGS_DEBUG)
+endif
+
+# 64-bit flags if requested
+ifeq ($(COMPILE_32BIT),0)
+FFLAGS += $(FFLAGS_64BIT)
+endif
+
+# INCLUDE_FLAGS
+#---------------
+INCLUDE_FLAGS_DEFAULT = -I./
+INCLUDE_FLAGS_ESMF = -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include
+INCLUDE_FLAGS_ESMFV8 = -I/home/scrd102/package/esmfv8_repro/mod/modO/Unicos.intel.64.mpi.default/
+INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
+ifeq ($(COMPILE_WITH_ESMF),1)
+ifeq ($(ESMF_V8),1)
+# use new ESMF version 8 library
+INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMFV8)
+else
+# use default ESMF library
+INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
+endif
+endif
+
+# append to FFLAGS
+FFLAGS += $(INCLUDE_FLAGS)
+
+# LDFLAGS
+#--------
+LDFLAGS_OPENMP = -openmp
+LDFLAGS_ESMF = -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++
+LDFLAGS_ESMFV8 = -L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf
+LDFLAGS_NETCDF = # let module system handle this on xc50s
+LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
+LDFLAGS = $(LDFLAGS_DEFAULT) 
+ifeq ($(COMPILE_WITH_ESMF),1)
+ifeq ($(ESMF_V8),1)
+# use new ESMF version 8 library
+LDFLAGS += $(LDFLAGS_ESMFV8)
+else
+# use default ESMF library
+LDFLAGS += $(LDFLAGS_ESMF)
+endif
+endif

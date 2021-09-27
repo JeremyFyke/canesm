@@ -55,8 +55,6 @@ function set_model_variant {
         ice_melt='conserve_2nd'
         pressure='bilinear'
         tracer='bilinear'
-        ESMF_LDFLAGS='-L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf'
-        ESMF_INCLUDE='-I/home/scrd102/package/esmfv8_repro/mod/modO/Unicos.intel.64.mpi.default/'
         ESMF_V8=1
         ;;
     *)

@@ -27,34 +27,22 @@ class platform(ABC):
     self.coupler_source = f'{canesm_source}/CanCPL'
     self.atmosphere_source = f'{canesm_source}/CanAM'
     self.ocean_source = f'{canesm_source}/CanNEMO'
+    self.config_dir = f'{canesm_source}/CONFIG'
     self.num_atmosphere_nodes = num_atmosphere_nodes
     self.num_ocean_ranks = num_ocean_ranks
 
-class gcp_ubuntu_gnu(platform):
+class ubuntu_container(platform):
   """Defines all platform-specific options for
      running an Ubuntu 18.04 container using GNU compilers
   """
 
-  name = 'gcp_ubuntu_gnu'
+  name = 'ubuntu_container'
   data_directory = '/mnt/canesm-inputs/'
-  compilers = {
-    'fortran':'mpif90',
-    'c++':'mpicxx',
-    'c':'mpicc'
-  }
-  nemo_arch = 'gfortran_linux'
-  mkmf_template = 'mkmf.gcc'
-
-  env_vars_run = {
-    'F_UFMTENDIAN':'big',
-    'OMP_STACKSIZE':'1G',
-    'OMP_NUM_THREADS':'2'
-  }
-  unlimit_stacksize_cmd = 'ulimit -s unlimited'
+  compiler_toolchain = 'gnu'
 
   def __init__(self, *args):
     super().__init__(*args)
 
 supported_platforms = {
-  'gcp_ubuntu_gnu':gcp_ubuntu_gnu
+  'ubuntu_container':ubuntu_container
 }
