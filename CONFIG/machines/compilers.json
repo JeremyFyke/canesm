@@ -1,4 +1,6 @@
 {
+    "description":["Generic compiler settings are provded under 'compilers', while machine specific overrides are provided below.", 
+                   "Model component specific overrides might occur within the models definition"],
     "compilers":{
         "intel":{
             "fortran":{
@@ -23,15 +25,50 @@
                     "FFLAGS_INCLUDE_DEFAULT" : ["-I."],
                     "FFLAGS_INCLUDE_ESMF" : []
                 },
-                "LDFLAGS" :{        
+                "LDFLAGS" :{    
+                    "LDFLAGS_DEFAULT" : [],      
                     "LDFLAGS_ESMF" : [],
-                    "LDFLAGS_NETCDF" : [],
+                    "LDFLAGS_NETCDF" : []
                 }
             },
             "c":{
                 "CC" : "",
                 "CFLAGS" : []
+            }
+        },
+        "gnu":{
+            "fortran":{
+                "FC" : "mpifort",
+                "LD" : "mpifort",
+                "FFLAGS":{
+                    "FFLAGS_DEFAULT" : ["-fbacktrace -cpp -fPIC -fconvert=big-endian -D_IMPI_=4 -static-libgfortran -mcmodel=medium",
+                                        "-fautomatic -pthread -w -std=legacy -finit-real=zero"    
+                                    ],
+                    "FFLAGS_64BIT" : ["-fdefault-real-8 -fdefault-integer-8"],
+                    "FFLAGS_OPENMP" : ["-fopenmp"],
+                    "FFLAGS_OPT"  : ["-O3"],
+                    "FFLAGS_REPRO" : ["-O3"],
+                    "FFLAGS_DEBUG" : ["-O0 -g3"],
+                    "FFLAGS_FLOAT_CONTROL" : [],
+                    "FFLAGS_MOD" : ["-J"],
+                    "FFLAGS_CPP" : ["-cpp"],
+                    "FFLAGS_NETCDF" : [],
+                    "FFLAGS_MPI" : [],
+                    "FFLAGS_STATIC" : ["-static"],
+                    "FFLAGS_PIC" : ["-fpic"],
+                    "FFLAGS_INCLUDE_DEFAULT" : ["-I."],
+                    "FFLAGS_INCLUDE_ESMF" : []
+                },
+                "LDFLAGS" :{    
+                    "LDFLAGS_DEFAULT" : [],      
+                    "LDFLAGS_ESMF" : [],
+                    "LDFLAGS_NETCDF" : []
+                }
             },
+            "c":{
+                "CC" : "gcc",
+                "CFLAGS" : []
+            }
         }
     },  
     "machine_overrides": {
@@ -50,9 +87,10 @@
                             "FFLAGS_INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
                                                  "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
                         },
-                        "LDFLAGS" :{        
+                        "LDFLAGS" :{   
+                            "LDFLAGS_DEFAULT" : [],     
                             "LDFLAGS_ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"],
-                            "LDFLAGS_NETCDF" : [],
+                            "LDFLAGS_NETCDF" : []
                         }
                     },
                     "c":{
@@ -61,6 +99,34 @@
                     }
                 }
             }            
+        },
+        "daley":{
+            "inherits_from":"banting"
+        },
+        "container":{
+            "inherits_from":"",
+            "compilers":{
+                "gnu":{
+                    "fortran":{
+                        "FC" : "mpifort",
+                        "LD" : "mpifort",
+                        "FFLAGS":{
+                            "FFLAGS_INCLUDE_DEFAULT" : ["-I -I/usr/include -I/usr/local/include -I/usr/local/mod"],
+                            "FFLAGS_INCLUDE_ESMF" : []
+                        },
+                        "LDFLAGS" :{     
+                            "LDFLAGS_DEFAULT" : ["-L/usr/local/lib -lmpich -lblas -llapack -static-libgfortran"],   
+                            "LDFLAGS_ESMF" : ["-lesmf"],
+                            "LDFLAGS_NETCDF" : ["-lnetcdf  -lnetcdff -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -lnetcdf -flinker-output=exec"]
+                        }
+                    },
+                    "c":{
+                        "CC" : "gcc",
+                        "CFLAGS" : []
+                    }
+                }
+            }
+
         }
     }
 }

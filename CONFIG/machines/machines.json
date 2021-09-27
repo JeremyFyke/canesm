@@ -1,8 +1,8 @@
 {
-    "machine_id" : {
+    "machines" : {
         "banting" :{
-            "inherts_from" : {},
-            "nodename_regex" : "*xc3*",
+            "inherts_from" : "",
+            "nodename_regex" : "xc3.*",
             "compilers": ["intel"],
             "modules" :{
                 "all":{
@@ -42,7 +42,7 @@
         },
         "daley" :{
             "inherts_from" : "banting",
-            "nodename_regex" : "*xc4*"
+            "nodename_regex" : ".xc4.*"
         }
     }
 }
