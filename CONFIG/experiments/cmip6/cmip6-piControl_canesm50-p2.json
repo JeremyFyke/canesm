@@ -54,19 +54,6 @@
         }              
     },
     "CanCPL": {
-        "config_dir" : "CONFIG/models/cpl/CanCPL50_T63_ORCA1",
-        "namelists" : {
-        },     
-        "cpp_defs" : {
-            "cppdef_config.h" :{
-                "add_keys" : {},
-                "rm_keys" : {}
-            },
-            "cppdef_sizes.h" :{
-                "add_keys" : {},
-                "rm_keys" : {}
-            }
-        },
         "input_files" : {"cpl_restart.nc":""}
     },
     "CanDIAG":"",
