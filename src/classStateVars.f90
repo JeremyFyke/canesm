@@ -187,7 +187,6 @@ module classStateVars
     real, allocatable, dimension(:) :: TROOGAT !< Temperature of overland flow from top of soil column [K]
     real, allocatable, dimension(:) :: TROSGAT !< Temperature of interflow from sides of soil column [K]
     real, allocatable, dimension(:) :: UEGAT   !< Friction velocity of air \f$[m s^{-1} ]\f$
-    ! real, allocatable, dimension(:) :: WTABGAT !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: WTRCGAT !< Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRGGAT !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: WTRSGAT !< Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
@@ -399,7 +398,6 @@ module classStateVars
 
     ! These will be allocated the dimension: 'nlat'
 
-    real, allocatable, dimension(:) :: WTBLACC !< Depth of water table in soil [m]
     real, allocatable, dimension(:) :: CSZROW  !<
     real, allocatable, dimension(:) :: DLONROW !< Longitude of grid cell (east of Greenwich) [degrees]
     real, allocatable, dimension(:) :: DLATROW !< Latitude of grid cell [degrees]
@@ -442,10 +440,12 @@ module classStateVars
     real, allocatable, dimension(:) :: ZDMROW  !<
     real, allocatable, dimension(:) :: ZRFHROW !< Reference height associated with forcing air temperature and humidity [m]
     real, allocatable, dimension(:) :: ZRFMROW !< Reference height associated with forcing wind speed [m]
-    real, allocatable, dimension(:) :: UVROW   !< Wind speed at reference height \f$[m s^{-1} ]\f$
+    real, allocatable, dimension(:) :: UVROW   !< Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
     real, allocatable, dimension(:) :: XDIFFUS !<
     real, allocatable, dimension(:) :: Z0ORROW !<
-    real, allocatable, dimension(:) :: FSSROW  !< Shortwave radiation \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: FSSROW  !< Total shortwave radiation \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: fracFSFROW  !< Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$
+    real, allocatable, dimension(:) :: FSFROW  !< Diffuse shortwave radiation \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: PRENROW !<
     real, allocatable, dimension(:) :: CLDTROW !<
     real, allocatable, dimension(:) :: FSGROL  !<
@@ -506,14 +506,12 @@ module classStateVars
     real, allocatable, dimension(:) :: SFCVROW !<
     real, allocatable, dimension(:) :: TFXROW  !<
     real, allocatable, dimension(:) :: UEROW   !<
-    ! real, allocatable, dimension(:) :: WTABROW !<
     real, allocatable, dimension(:) :: WTRCROW !<
     real, allocatable, dimension(:) :: WTRGROW !<
     real, allocatable, dimension(:) :: WTRSROW !<
     real, allocatable, dimension(:) :: SFRHROW !<
     real, allocatable, dimension(:) :: SNOROW  !< Mass of snow pack \f$[kg m^{-2}]\f$
     real, allocatable, dimension(:) :: WSNOROW !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: wtableROW !< Depth of water table in soil [m]
     integer, allocatable, dimension(:) :: altotcntr_d     !< Used to count the number of time steps with the sun above the horizon
 
     ! These will be allocated the dimension: 'nlat,nmos'
@@ -618,7 +616,6 @@ module classStateVars
     real, allocatable, dimension(:,:) :: TROOROT !<
     real, allocatable, dimension(:,:) :: TROSROT !<
     real, allocatable, dimension(:,:) :: UEROT   !<
-    ! real, allocatable, dimension(:,:) :: WTABROT !<
     real, allocatable, dimension(:,:) :: WTRCROT !<
     real, allocatable, dimension(:,:) :: WTRGROT !<
     real, allocatable, dimension(:,:) :: WTRSROT !<
@@ -693,9 +690,9 @@ module classStateVars
     real, allocatable, dimension(:,:,:)  :: CSALROT  !<
 
     ! These will be allocated the dimension: 'nlat,nbs'
-    real, allocatable, dimension(:,:) :: FSDBROL  !<
-    real, allocatable, dimension(:,:) :: FSFBROL  !<
-    real, allocatable, dimension(:,:) :: FSSBROL  !<
+    real, allocatable, dimension(:,:) :: FSDBROL  !< Direct solar radiation in each modelled wavelength band  [W m-2]
+    real, allocatable, dimension(:,:) :: FSFBROL  !< Diffuse solar radiation in each modelled wavelength band  [W m-2]
+    real, allocatable, dimension(:,:) :: FSSBROL  !< Total solar radiation in each modelled wavelength band  [W m-2]
 
     ! These will be allocated the dimension: 'nlat,ignd'
 
@@ -727,7 +724,7 @@ module classStateVars
     real, allocatable, dimension(:,:) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: ROFCACC_M              !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:,:) :: ROFNACC_M              !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
-    real, allocatable, dimension(:,:) :: WTBLACC_M             !< Depth of water table in soil [m]
+    real, allocatable, dimension(:,:) :: wtableACC_M             !< Depth of water table in soil [m]
     real, allocatable, dimension(:,:) :: ALVSACC_M             !< Diagnosed total visible albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: ALIRACC_M             !< Diagnosed total near-infrared albedo of land surface [ ]
     real, allocatable, dimension(:,:) :: RHOSACC_M             !< Density of snow \f$[kg m^{-3} ]\f$
@@ -989,7 +986,6 @@ contains
              class_gat% TROOGAT (ilg), &
              class_gat% TROSGAT (ilg), &
              class_gat% UEGAT   (ilg), &
-             ! class_gat% WTABGAT (ilg), &
              class_gat% WTRCGAT (ilg), &
              class_gat% WTRGGAT (ilg), &
              class_gat% WTRSGAT (ilg), &
@@ -1235,6 +1231,8 @@ contains
              class_rot% XDIFFUS (nlat), &
              class_rot% Z0ORROW (nlat), &
              class_rot% FSSROW  (nlat), &
+             class_rot% FSFROW  (nlat), &
+             class_rot% fracFSFROW  (nlat), &
              class_rot% PRENROW (nlat), &
              class_rot% CLDTROW (nlat), &
              class_rot% FSGROL  (nlat), &
@@ -1295,13 +1293,11 @@ contains
              class_rot% SFCVROW (nlat), &
              class_rot% TFXROW  (nlat), &
              class_rot% UEROW   (nlat), &
-             ! class_rot% WTABROW (nlat), &
              class_rot% WTRCROW (nlat), &
              class_rot% WTRGROW (nlat), &
              class_rot% WTRSROW (nlat), &
              class_rot% SFRHROW (nlat), &
              class_rot% SNOROW (nlat), &
-             class_rot% wtableROW (nlat), &
              class_rot%altotcntr_d(nlat), &
 
     ! allocated with nlat:
@@ -1468,7 +1464,6 @@ contains
              class_rot% TROOROT (nlat,nmos), &
              class_rot% TROSROT (nlat,nmos), &
              class_rot% UEROT   (nlat,nmos), &
-             ! class_rot% WTABROT (nlat,nmos), &
              class_rot% WTRCROT (nlat,nmos), &
              class_rot% WTRGROT (nlat,nmos), &
              class_rot% WTRSROT (nlat,nmos), &
@@ -1491,7 +1486,7 @@ contains
              class_rot%ROFBACC_M(nlat,nmos),&
              class_rot%ROFCACC_M(nlat,nmos),&
              class_rot%ROFNACC_M(nlat,nmos),&
-             class_rot%WTBLACC_M(nlat,nmos), &
+             class_rot%wtableACC_M(nlat,nmos), &
              class_rot%ALVSACC_M(nlat,nmos), &
              class_rot%ALIRACC_M(nlat,nmos), &
              class_rot%RHOSACC_M(nlat,nmos), &
@@ -1731,7 +1726,7 @@ contains
         class_rot%ROFBACC_M(i,m) = 0.
         class_rot%ROFCACC_M(i,m) = 0.
         class_rot%ROFNACC_M(i,m) = 0.
-        class_rot%WTBLACC_M(i,m) = 0.
+        class_rot%wtableACC_M(i,m) = 0.
         class_rot%ALVSACC_M(i,m) = 0.
         class_rot%ALIRACC_M(i,m) = 0.
         class_rot%RHOSACC_M(i,m) = 0.
@@ -1939,8 +1934,6 @@ contains
     class_rot%WSNOROW = 0.
     class_rot%TPNDROW = 0.
     class_rot%ZPNDROW = 0.
-
-    class_rot%wtableROW = 9999. ! FLAG
 
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.

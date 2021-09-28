@@ -192,7 +192,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
              case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                    'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
 
-                   if (gleafmas(i,j) == 0.0 .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
+                   !if (gleafmas(i,j) == 0.0 .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
+                   if (gleafmas(i,j) < zero .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
                       nallocveg_l(i,j) = 0.0
                       temp_cn = (1. / c2n_smin(sort(j))) + (1. / c2n_rmin(sort(j)))
                       if (temp_cn /= 0.0) then
@@ -218,7 +219,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
                  temp_cn = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
                  if (temp_cn /= 0.0) then
-                   if (gleafmas(i,j) == 0.0 .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
+                   !if (gleafmas(i,j) == 0.0 .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
+                   if (gleafmas(i,j) <  zero .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
                       nallocveg_l(i,j) = 0.0
                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j))
                    else
@@ -291,7 +293,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
-          if (gleafmas(i,j) /= 0.0) then
+          !if (gleafmas(i,j) /= 0.0) then
+          if (gleafmas(i,j) < zero) then
              gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
                             /gleafmas(i,j)
           end if
@@ -344,7 +347,8 @@ subroutine nallocate(il1, il2, fcancmx, spinfast, lfstatus, sort, ailcg, lfthrs,
      do i = il1,il2
 
         if (lfstatus(i,j) == 1 .and. re_alloc_sr2l(i,j) > 0.0 .and. &
-            ailcg(i,j) < lfthrs(i,j) .and. gleafmas(i,j) /= 0.0) then
+            !ailcg(i,j) < lfthrs(i,j) .and. gleafmas(i,j) /= 0.0) then
+            ailcg(i,j) < lfthrs(i,j) .and. gleafmas(i,j) > zero) then
             if (c2nveg_l(i,j) /= 0.0) then
                nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2nveg_l(i,j)
             else

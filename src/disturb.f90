@@ -757,16 +757,19 @@ contains
             end if !for Ncycle_on
 
           !> Update the pools:
-          gleafmas(i,j) = gleafmas(i,j) - glfltrdt(i,j) - glcaemls(i,j)
+          !gleafmas(i,j) = gleafmas(i,j) - glfltrdt(i,j) - glcaemls(i,j)
           gleafmas_ns(i,j) = gleafmas_ns(i,j)- glfltrdt_ns(i,j)- glcaemls_ns(i,j)
           gleafmas_s(i,j)  = gleafmas_s(i,j) - glfltrdt_s(i,j) - glcaemls_s(i,j)
+          gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
           bleafmas(i,j) = bleafmas(i,j) - blfltrdt(i,j) - blcaemls(i,j)
-          stemmass(i,j) = stemmass(i,j) - stemltdt(i,j) - stcaemls(i,j)
+          !stemmass(i,j) = stemmass(i,j) - stemltdt(i,j) - stcaemls(i,j)
           stemmass_ns(i,j) = stemmass_ns(i,j)- stemltdt_ns(i,j)- stcaemls_ns(i,j)
           stemmass_s(i,j)  = stemmass_s(i,j) - stemltdt_s(i,j) - stcaemls_s(i,j)
-          rootmass(i,j) = rootmass(i,j) - rootltdt(i,j) - rtcaemls(i,j)
+          stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
+          !rootmass(i,j) = rootmass(i,j) - rootltdt(i,j) - rtcaemls(i,j)
           rootmass_ns(i,j) = rootmass_ns(i,j)- rootltdt_ns(i,j)- rtcaemls_ns(i,j)
           rootmass_s(i,j)  = rootmass_s(i,j) - rootltdt_s(i,j) - rtcaemls_s(i,j)
+          rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
 
           ! The burned litter is placed on the top litter layer except for the root litter which
           ! goes into litter layers according to the root distribution.
@@ -1123,16 +1126,19 @@ contains
             end if
 
             term = pftfracb(i,j)/pftfraca(i,j)
-            gleafmas(i,j) = gleafmas(i,j) * term
+            !gleafmas(i,j) = gleafmas(i,j) * term
             gleafmas_ns(i,j) = gleafmas_ns(i,j) * term
             gleafmas_s(i,j)  = gleafmas_s(i,j)  * term
+            gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
             bleafmas(i,j) = bleafmas(i,j) * term
-            stemmass(i,j) = stemmass(i,j) * term
+            !stemmass(i,j) = stemmass(i,j) * term
             stemmass_ns(i,j) = stemmass_ns(i,j) * term
             stemmass_s(i,j)  = stemmass_s(i,j)  * term
-            rootmass(i,j) = rootmass(i,j) * term
+            stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
+            !rootmass(i,j) = rootmass(i,j) * term
             rootmass_ns(i,j) = rootmass_ns(i,j) * term
             rootmass_s(i,j)  = rootmass_s(i,j)  * term
+            rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
             nppveg(i,j)  = nppveg(i,j) * term
             ngleafmas(i,j)    = ngleafmas(i,j)    * term
             ngleafmas_ns(i,j) = ngleafmas_ns(i,j) * term

@@ -1,5 +1,5 @@
 !> \file
-!> Principle driver for CTEM
+!> Principle driver for CLASSIC's biogeochemistry (the CTEM sub-model)
 !! @author V. Arora, J. Melton, Y. Peng, R. Shrestha, A. Asaadi
 !!
 module ctemDriver
@@ -54,7 +54,7 @@ contains
                    surmncur, defmncur, srplscur, defctcur, &! In/ Out
                    aridity, srplsmon, defctmon, anndefct, &! In/ Out
                    annsrpls, annpcp, dry_season_length, &! In/ Out
-                   pftexist, twarmm, tcoldm, gdd5, nppveg,&! In/ Out
+                   pftexist, twarmm, tcoldm, gdd5, nppveg, &! In/ Out
                    tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, & ! In/Out
                    tracerSoilCMass, tracerLitrMass, tracerMossCMass, tracerMossLitrMass, & ! In/Out
                    leafns2s, stemns2s, rootns2s, &! In/Out
@@ -595,7 +595,7 @@ contains
     real :: afrleaf_redu_nh(ilg)  !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
     real :: afrleaf_redu_sh(ilg)  !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
     real :: deficit
-    real :: daylngth(ilg)         !< day length as a function of latitude
+    !real :: daylngth(ilg)         !< day length as a function of latitude
     real :: lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
     real :: lystemmassmax(ilg,icc)!< last year maximum of the stemmass
     real :: lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
@@ -623,9 +623,6 @@ contains
     real :: tracerValue(ilg)       !< Tracer CO2 value updated from the prepTracer subroutine, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     real :: tracerRML(ilg,icc)     !< Tracer leaf maintenance respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real :: tracerGPP(ilg,icc) !< Tracer GPP (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-
-!    write(*,*)'iday =',iday,'-----------------------------------'
-
 
     !> initialize required arrays to zero
     do i = il1,il2
@@ -859,10 +856,8 @@ contains
                   stemmass, stemmass_ns, stemmass_s, & ! In
                   rootmass, rootmass_ns,rootmass_s, & ! In
                   radj, sort, fcancmx, & ! In
-                  isand, THFC, THLW, & ! In
-                  afrleaf, afrstem, afrroot, & ! Out
-                  wtstatus, ltstatus, afrleaf_redu_nh, & ! Out
-                  afrleaf_redu_sh, daylngth) ! Out
+                  isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
+                  afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
 
     call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
@@ -883,7 +878,7 @@ contains
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
     call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, &! In
+                  thliq, THLW, THFC, ta, ipeatland, &! In
                   pheanveg, iday, radj, roottemp, useTracer, &! In
                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
@@ -936,7 +931,7 @@ contains
                   rootmass_ns, rootmass_s, ailcg, gleafmas, & ! In
                   gleafmas_ns, gleafmas_s, & ! In
                   bleafmas, il1, il2, ilg, & ! In
-                  leapnow, iday, sort, fcancmx, & ! In
+                  leapnow, iday, sort, fcancmx, ipeatland, & ! In
                   useTracer, tracerStemMass, tracerRootMass, tracerGLeafMass, & ! In
                   lystmmas, lyrotmas, tymaxlai, grwtheff, & ! In/Out
                   stemltrm, stemltrm_ns, stemltrm_s, rootltrm, & ! Out
@@ -994,7 +989,7 @@ contains
     !! tile as it is no longer associated with any one PFT. To calculate the NBP
     !! we do not subtract LUC emissions from the PFT-level NBP but we do subtract
     !! it from the per tile NBP.
-    call calcNBP(il1, il2, ilg, deltat, nepveg, fcancmx, & ! In
+    call calcNBP(il1, il2, ilg, nepveg, fcancmx, & ! In
                  lucemcom, ltresveg, scresveg, nep, & ! In
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                  nbpveg, dstcemls1, dstcemls3, nbp) ! Out
@@ -1096,7 +1091,7 @@ contains
     if (Ncycle_on) then
 
        call n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, &
-                        isand, iday, radj, daylngth, lfstatus, THFC, &
+                        isand, iday, radj, lfstatus, THFC, &
                         THLW, fcancmx, delzw, sort, ipeatland, ROFB, &
                         CFLUX_GA, USTARBS_GA, leapnow, QFC, rootdpth, soilpH, nfertil, &
                         ndeposit, ntchlveg, ntchsveg, ntchrveg, &
@@ -1105,7 +1100,7 @@ contains
                         rootmass_s, litrmass, soilcmas, leafns2s, stemns2s, &
                         rootns2s, tltrleaf, tltrstem, tltrroot, &
                         gl2bl_grass_cflux, bl2ltr_grass_cflux, re_alloc_sr2l, &
-                        ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, &
+                        ailcg, lfthrs, co2conc, &
                         lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, &
                         ltresveg, scresveg, dayl, dayl_max, psisat, bi, ngleafmas, ngleafmas_g, &
                         ngleafmas_ns, ngleafmas_s, nbleafmas, nbleafmas_g, &
@@ -1139,6 +1134,35 @@ contains
                         nvgbiomas_veg, nvgbiomas, fNnetlandveg, fNnetlandveg, &
                         redcoeff_vcmax)
     end if ! N cycle
+
+    ! Final error check to make sure the non-structural and structural
+    ! are summing to the total.
+    if ((sum(gleafmas) - sum(gleafmas_ns + gleafmas_s)) > zero) then
+      print*,'gleafmas total != gleafmas_ns + gleafmas_s'
+      print*,'gleafmas=',gleafmas
+      print*,'gleafmas_ns=',gleafmas_ns
+      print*,'gleafmas_s=',gleafmas_s
+      print*,'diff',(sum(gleafmas) - sum(gleafmas_ns + gleafmas_s))
+      call errorHandler('ctemDriver', 1)
+    end if 
+ 
+    if ((sum(stemmass) - sum(stemmass_ns + stemmass_s)) > zero) then
+      print*,'stemmass total != stemmass_ns + stemmass_s!'
+      print*,'stemmass=',stemmass
+      print*,'stemmass_ns=',stemmass_ns
+      print*,'stemmass_s=',stemmass_s
+      print*,'diff',(sum(stemmass) - sum(stemmass_ns + stemmass_s))
+      call errorHandler('ctemDriver', 2)
+    end if
+
+    if ((sum(rootmass) - sum(rootmass_ns + rootmass_s)) > zero) then
+      print*,'rootmass total != rootmass_ns + rootmass_s!'
+      print*,'rootmass=',rootmass
+      print*,'rootmass_ns=',rootmass_ns
+      print*,'rootmass_s=',rootmass_s
+      print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
+      call errorHandler('ctemDriver', 3)
+    end if
 
     return
 
@@ -1411,12 +1435,12 @@ contains
   !! we do not subtract LUC emissions from the PFT-level NBP but we do subtract
   !! it from the per tile NBP.
   !! @author V. Arora, J. Melton
-  subroutine calcNBP (il1, il2, ilg, deltat, nepveg, fcancmx, & ! In
+  subroutine calcNBP (il1, il2, ilg, nepveg, fcancmx, & ! In
                       lucemcom, ltresveg, scresveg, nep, & ! In
                       glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                       nbpveg, dstcemls1, dstcemls3, nbp) ! Out
 
-    use classicParams, only : icc, iccp1, iccp2
+    use classicParams, only : icc, iccp1, iccp2, deltat
 
     implicit none
 
@@ -1426,7 +1450,7 @@ contains
     integer, intent(in) :: ilg
     real, intent(in)    :: fcancmx(:,:)    !< max. fractional coverage of ctem's 9 pfts, but this can be
     !! modified by land-use change,and competition between pfts
-    real, intent(in) :: deltat             !< CTEM (biogeochemical) time step (days)
+    !real, intent(in) :: deltat             !< CTEM (biogeochemical) time step (days)
     real, intent(in) :: nepveg(:,:)        !< Net ecosystem productivity,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(in) :: lucemcom(:)        !< Land use change (LUC) related combustion emission losses,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(in) :: ltresveg(:,:,:)    !< Litter respiration for each pft, bare fraction, and LUC product pool, \f$\mu mol CO_2 m^{-2} s^{-1}\f$
