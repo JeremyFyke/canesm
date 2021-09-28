@@ -1751,8 +1751,6 @@ contains
     real, allocatable, dimension(:) :: tltrleaf_g !<
     real, allocatable, dimension(:) :: gavgltms_g !<
     real, allocatable, dimension(:) :: vgbiomas_g !<
-    real, allocatable, dimension(:) :: vgbiomas_ns_g !<
-    real, allocatable, dimension(:) :: vgbiomas_s_g  !<
     real, allocatable, dimension(:) :: gavglai_g  !<
     real, allocatable, dimension(:) :: gavgscms_g !<
     real, allocatable, dimension(:) :: leafns2s_g !<
@@ -1917,8 +1915,6 @@ contains
     real, allocatable, dimension(:,:) :: emit_ch4_t !<
     real, allocatable, dimension(:,:) :: smfuncveg_t !<
     real, allocatable, dimension(:,:) :: vgbiomas_t       !<
-    real, allocatable, dimension(:,:) :: vgbiomas_ns_t    !<
-    real, allocatable, dimension(:,:) :: vgbiomas_s_t     !<
     real, allocatable, dimension(:,:) :: leafns2s_t       !<
     real, allocatable, dimension(:,:) :: stemns2s_t       !<
     real, allocatable, dimension(:,:) :: rootns2s_t       !<
@@ -2056,8 +2052,6 @@ contains
     c2nveg_litrrow    => vrot%c2nveg_litr,                    & !< real, dimension(:,:,:) :
     c2nveg_humusrow   => vrot%c2nveg_humus,                   & !< real, dimension(:,:,:) :
     vgbiomas_vegrow   => vrot%vgbiomas_veg,                   & !< real, dimension(:,:,:) :
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                 & !< real, dimension(:,:,:) :
-    vgbiomass_vegrow  => vrot%vgbiomass_veg,                  & !< real, dimension(:,:,:) :
     stemmassrow       => vrot%stemmass,                       & !< real, dimension(:,:,:) :
     stemmass_NSrow     => vrot%stemmass_ns,                   & !< real, dimension(:,:,:) :
     stemmasssrow      => vrot%stemmass_s,                     & !< real, dimension(:,:,:) :
@@ -2078,8 +2072,6 @@ contains
     litresrow         => vrot%litres,                         & !< real, dimension(:,:) :
     socresrow         => vrot%socres,                         & !< real, dimension(:,:) :
     vgbiomasrow       => vrot%vgbiomas,                       & !< real, dimension(:,:) :
-    vgbiomasnsrow     => vrot%vgbiomas_ns,                    & !< real, dimension(:,:) :
-    vgbiomassrow      => vrot%vgbiomas_s,                     & !< real, dimension(:,:) :
     gavgltmsrow       => vrot%gavgltms,                       & !< real, dimension(:,:) :
     gavgscmsrow       => vrot%gavgscms,                       & !< real, dimension(:,:) :
 
@@ -2202,7 +2194,7 @@ contains
              rml_g (nltest),rms_g (nltest),rg_g (nltest),leaflitr_g (nltest),tltrstem_g (nltest), &
              tltrroot_g (nltest),nep_g (nltest),hetrores_g (nltest),dstcemls_g (nltest), &
              humiftrs_g (nltest),rmr_g (nltest),tltrleaf_g (nltest),gavgltms_g (nltest), &
-             vgbiomas_g (nltest),vgbiomas_ns_g (nltest),vgbiomas_s_g (nltest), gavglai_g (nltest), &
+             vgbiomas_g (nltest), gavglai_g (nltest), &
              gavgscms_g (nltest),gleafmas_g (nltest),gleafmas_ns_g (nltest),gleafmas_s_g (nltest), &
              bleafmas_g (nltest),stemmass_g (nltest),stemmass_ns_g (nltest),stemmass_s_g (nltest), &
              rootmass_g (nltest),rootmass_ns_g (nltest),rootmass_s_g (nltest),litrmass_g (nltest), &
@@ -2235,7 +2227,7 @@ contains
              rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t (nltest,nmtest), &
              afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t (nltest,nmtest),stemmass_t (nltest,nmtest), &
              stemmass_ns_t(nltest,nmtest),stemmass_s_t(nltest,nmtest),vgbiomas_t(nltest,nmtest), &
-             vgbiomas_ns_t(nltest,nmtest),vgbiomas_s_t(nltest,nmtest),nvgbiomas_t(nltest,nmtest), &
+             nvgbiomas_t(nltest,nmtest), &
              rootmass_t(nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest,ignd), &
              gleafmas_t(nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest), &
              soilcmas_t(nltest,nmtest,ignd),emit_co2_t (nltest,nmtest),emit_ch4_t (nltest,nmtest),smfuncveg_t (nltest,nmtest), &
@@ -2282,7 +2274,7 @@ contains
     stemmass_t(:,:) = 0.0 ; rootmass_t(:,:) = 0.0
     emit_co2_t(:,:) = 0.0; rmatctem_t(:,:,:) = 0.0
     soilcmas_t(:,:,:) = 0.0 ; litrmass_t(:,:,:) = 0.0
-    vgbiomas_ns_g(:) = 0.0 ; vgbiomas_s_g(:) = 0.0 ; bnf_g(:) = 0.0
+    bnf_g(:) = 0.0
     gleafmas_ns_g(:) = 0.0 ; gleafmas_s_g(:) = 0.0 ; stemmass_ns_g(:) = 0.0
     stemmass_s_g(:) = 0.0 ; rootmass_ns_g(:) = 0.0 ; rootmass_s_g(:) = 0.0
     leafns2s_g(:) = 0.0 ; stemns2s_g(:) = 0.0 ; rootns2s_g(:) = 0.0
@@ -2340,8 +2332,6 @@ contains
           gleafmas_ns_t(i,m) = gleafmas_ns_t(i,m) + gleafmas_NSrow(i,m,j) * fcancmxrow(i,m,j)
           gleafmas_s_t(i,m) = gleafmas_s_t(i,m) + gleafmassrow(i,m,j) * fcancmxrow(i,m,j)
           vgbiomas_t(i,m) = vgbiomas_t(i,m) + vgbiomas_vegrow(i,m,j) * fcancmxrow(i,m,j)
-          vgbiomas_ns_t(i,m) = vgbiomas_ns_t(i,m) + vgbiomasns_vegrow(i,m,j) * fcancmxrow(i,m,j)
-          vgbiomas_s_t(i,m) = vgbiomas_s_t(i,m) + vgbiomass_vegrow(i,m,j) * fcancmxrow(i,m,j)
           bleafmas_t(i,m) = bleafmas_t(i,m) + bleafmasrow(i,m,j) * fcancmxrow(i,m,j)
           stemmass_t(i,m) = stemmass_t(i,m) + stemmassrow(i,m,j) * fcancmxrow(i,m,j)
           stemmass_ns_t(i,m) = stemmass_ns_t(i,m) + stemmass_NSrow(i,m,j) * fcancmxrow(i,m,j)
@@ -2501,8 +2491,6 @@ contains
         ailcg_g(i) = ailcg_g(i) + ailcg_t(i,m) * FAREROT(i,m)
         ailcb_g(i) = ailcb_g(i) + ailcb_t(i,m) * FAREROT(i,m)
         vgbiomas_g(i) = vgbiomas_g(i) + vgbiomasrow(i,m) * FAREROT(i,m)
-        vgbiomas_ns_g(i) = vgbiomas_ns_g(i) + vgbiomasnsrow(i,m) * FAREROT(i,m)
-        vgbiomas_s_g(i) = vgbiomas_s_g(i) + vgbiomassrow(i,m) * FAREROT(i,m)
         veghght_g(i) = veghght_g(i) + veghght_t(i,m) * FAREROT(i,m)
         gavglai_g(i) = gavglai_g(i) + gavglairow(i,m) * FAREROT(i,m)
         gavgltms_g(i) = gavgltms_g(i) + gavgltmsrow(i,m) * FAREROT(i,m)
@@ -2871,7 +2859,7 @@ contains
                rootdpth_g,roottemp_g,totcmass_g,tcanoacc_out_g,burnfrac_g,smfuncveg_g , &
                lucemcom_g,lucltrin_g,lucsocin_g,emit_co2_g,emit_ch4_g,ch4WetSpec_g,wetfdyn_g,ch4WetDyn_g , &
                ch4soills_g,afrleaf_g,afrstem_g,afrroot_g,lfstatus_g,rmlvegrow_g,anvegrow_g, &
-               vgbiomas_ns_g,vgbiomas_s_g,gleafmas_ns_g ,gleafmas_s_g,stemmass_ns_g ,stemmass_s_g , &
+               gleafmas_ns_g ,gleafmas_s_g,stemmass_ns_g ,stemmass_s_g , &
                rootmass_ns_g,rootmass_s_g,leafns2s_g,stemns2s_g,rootns2s_g,re_alloc_s2l_g,re_alloc_r2l_g , &
                re_alloc_sr2l_g,bnf_g,bnf_anthrop_g,bnf_natural_g,nh4_mass_g,no3_mass_g,nitrif_g,no_nit_g , &
                no_denit_g,no_nitdenit_g,n2o_nit_g,n2o_denit_g,n2o_nitdenit_g,n2_denit_g,nvol_g,nleach_g , &
@@ -2886,7 +2874,7 @@ contains
 
     deallocate(leaflitr_t,tltrleaf_t,tltrstem_t,tltrroot_t,ailcg_t,ailcb_t,rmatctem_t,veghght_t , &
                rootdpth_t,roottemp_t,slai_t,afrroot_t,afrleaf_t,afrstem_t,laimaxg_t,stemmass_t , &
-               vgbiomas_ns_t,vgbiomas_s_t,gleafmas_ns_t,gleafmas_s_t,stemmass_ns_t,stemmass_s_t , &
+               gleafmas_ns_t,gleafmas_s_t,stemmass_ns_t,stemmass_s_t , &
                rootmass_ns_t,rootmass_s_t,leafns2s_t,stemns2s_t,rootns2s_t,re_alloc_s2l_t,re_alloc_r2l_t , &
                re_alloc_sr2l_t,bnf_t,bnf_anthrop_t,bnf_natural_t,nh4_mass_t,no3_mass_t,nitrif_t , &
                no_nit_t,no_denit_t,no_nitdenit_t,n2o_nit_t,n2o_denit_t,n2o_nitdenit_t,n2_denit_t , &
@@ -2992,8 +2980,6 @@ contains
     re_alloc_r2l_mo       =>ctem_mo%re_alloc_r2l_mo,               & !< real, dimension(:,:,:) :
     re_alloc_sr2l_mo      =>ctem_mo%re_alloc_sr2l_mo,              & !< real, dimension(:,:,:) :
     vgbiomas_mo           =>ctem_mo%vgbiomas_mo,                   & !< real, dimension(:,:,:) :
-    vgbiomasns_mo         =>ctem_mo%vgbiomasns_mo,                 & !< real, dimension(:,:,:) :
-    vgbiomass_mo          =>ctem_mo%vgbiomass_mo,                  & !< real, dimension(:,:,:) :
     autores_mo            =>ctem_mo%autores_mo,                    & !< real, dimension(:,:,:) :
     soilres_mo            =>ctem_mo%soilres_mo,                    & !< real, dimension(:,:,:) :
     totcmass_mo           =>ctem_mo%totcmass_mo,                   & !< real, dimension(:,:,:) :
@@ -3107,8 +3093,6 @@ contains
     re_alloc_r2l_mo_t     =>ctem_tile_mo%re_alloc_r2l_mo_t,        & !< real, dimension(:,:) :
     re_alloc_sr2l_mo_t    =>ctem_tile_mo%re_alloc_sr2l_mo_t,       & !< real, dimension(:,:) :
     vgbiomas_mo_t         =>ctem_tile_mo%vgbiomas_mo_t,            & !< real, dimension(:,:) :
-    vgbiomasns_mo_t       =>ctem_tile_mo%vgbiomasns_mo_t,          & !< real, dimension(:,:) :
-    vgbiomass_mo_t        =>ctem_tile_mo%vgbiomass_mo_t,           & !< real, dimension(:,:) :
     autores_mo_t          =>ctem_tile_mo%autores_mo_t,             & !< real, dimension(:,:) :
     soilres_mo_t          =>ctem_tile_mo%soilres_mo_t,             & !< real, dimension(:,:) :
     totcmass_mo_t         =>ctem_tile_mo%totcmass_mo_t,            & !< real, dimension(:,:) :
@@ -3283,8 +3267,6 @@ contains
     c2nveg_litrrow    => vrot%c2nveg_litr,                         & !< real, dimension(:,:,:) :
     c2nveg_humusrow   => vrot%c2nveg_humus,                        & !< real, dimension(:,:,:) :
     vgbiomas_vegrow   => vrot%vgbiomas_veg,                        & !< real, dimension(:,:,:) :
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                      & !< real, dimension(:,:,:) :
-    vgbiomass_vegrow  => vrot%vgbiomass_veg,                       & !< real, dimension(:,:,:) :
     gleafmasrow       => vrot%gleafmas,                            & !< real, dimension(:,:,:) :
     gleafmas_NSrow     => vrot%gleafmas_ns,                        & !< real, dimension(:,:,:) :
     gleafmassrow      => vrot%gleafmas_s,                          & !< real, dimension(:,:,:) :
@@ -3439,8 +3421,6 @@ contains
     litres_mo_g         =>ctem_grd_mo%litres_mo_g,                 & !< real, dimension(:,:) :
     soilcres_mo_g       =>ctem_grd_mo%soilcres_mo_g,               & !< real, dimension(:,:) :
     vgbiomas_mo_g       =>ctem_grd_mo%vgbiomas_mo_g,               & !< real, dimension(:) :
-    vgbiomasns_mo_g     =>ctem_grd_mo%vgbiomasns_mo_g,             & !< real, dimension(:) :
-    vgbiomass_mo_g      =>ctem_grd_mo%vgbiomass_mo_g,              & !< real, dimension(:) :
     totcmass_mo_g       =>ctem_grd_mo%totcmass_mo_g,               & !< real, dimension(:) :
     emit_co2_mo_g       =>ctem_grd_mo%emit_co2_mo_g,               & !< real, dimension(:) :
     emit_co_mo_g        =>ctem_grd_mo%emit_co_mo_g,                & !< real, dimension(:) :
@@ -3692,8 +3672,6 @@ contains
           do j = 1,icc
 
             vgbiomas_mo(i,m,j) = vgbiomas_vegrow(i,m,j)
-            vgbiomasns_mo(i,m,j) = vgbiomasns_vegrow(i,m,j)
-            vgbiomass_mo(i,m,j) = vgbiomass_vegrow(i,m,j)
             stemmass_mo(i,m,j) = stemmassrow(i,m,j)
             stemmass_NS_mo(i,m,j) = stemmass_NSrow(i,m,j)
             stemmasss_mo(i,m,j) = stemmasssrow(i,m,j)
@@ -3761,8 +3739,6 @@ contains
           !> Now find the per tile values:
           do j = 1,icc
             vgbiomas_mo_t(i,m) = vgbiomas_mo_t(i,m) + vgbiomas_mo(i,m,j) * fcancmxrow(i,m,j)
-            vgbiomasns_mo_t(i,m) = vgbiomasns_mo_t(i,m) + vgbiomasns_mo(i,m,j) * fcancmxrow(i,m,j)
-            vgbiomass_mo_t(i,m) = vgbiomass_mo_t(i,m) + vgbiomass_mo(i,m,j) * fcancmxrow(i,m,j)
             do k = 1,ignd
               litrmass_mo_t(i,m,k) = litrmass_mo_t(i,m,k) + litrmass_mo(i,m,j,k) * fcancmxrow(i,m,j)
               soilcmas_mo_t(i,m,k) = soilcmas_mo_t(i,m,k) + soilcmas_mo(i,m,j,k) * fcancmxrow(i,m,j)
@@ -3825,8 +3801,6 @@ contains
 
           !> Now find the gridcell level values:
           vgbiomas_mo_g(i) = vgbiomas_mo_g(i) + vgbiomas_mo_t(i,m) * FAREROT(i,m)
-          vgbiomasns_mo_g(i) = vgbiomasns_mo_g(i) + vgbiomasns_mo_t(i,m) * FAREROT(i,m)
-          vgbiomass_mo_g(i) = vgbiomass_mo_g(i) + vgbiomass_mo_t(i,m) * FAREROT(i,m)
           do k = 1,ignd
             litrmass_mo_g(i,k) = litrmass_mo_g(i,k) + litrmass_mo_t(i,m,k) * FAREROT(i,m)
             soilcmas_mo_g(i,k) = soilcmas_mo_g(i,k) + soilcmas_mo_t(i,m,k) * FAREROT(i,m)
@@ -4619,8 +4593,6 @@ contains
     re_alloc_r2l_yr     =>ctem_yr%re_alloc_r2l_yr,                 & !< real, dimension(:,:,:) :
     re_alloc_sr2l_yr    =>ctem_yr%re_alloc_sr2l_yr,                & !< real, dimension(:,:,:) :
     vgbiomas_yr         =>ctem_yr%vgbiomas_yr,                     & !< real, dimension(:,:,:) :
-    vgbiomasns_yr       =>ctem_yr%vgbiomasns_yr,                   & !< real, dimension(:,:,:) :
-    vgbiomass_yr        =>ctem_yr%vgbiomass_yr,                    & !< real, dimension(:,:,:) :
     autores_yr          =>ctem_yr%autores_yr,                      & !< real, dimension(:,:,:) :
     totcmass_yr         =>ctem_yr%totcmass_yr,                     & !< real, dimension(:,:,:) :
     litrmass_yr         =>ctem_yr%litrmass_yr,                     & !< real, dimension(:,:,:,:) :
@@ -4733,8 +4705,6 @@ contains
     re_alloc_r2l_yr_t     =>ctem_tile_yr%re_alloc_r2l_yr_t,        & !< real, dimension(:,:) :
     re_alloc_sr2l_yr_t    =>ctem_tile_yr%re_alloc_sr2l_yr_t,       & !< real, dimension(:,:) :
     vgbiomas_yr_t         =>ctem_tile_yr%vgbiomas_yr_t,            & !< real, dimension(:,:) :
-    vgbiomasns_yr_t       =>ctem_tile_yr%vgbiomasns_yr_t,          & !< real, dimension(:,:) :
-    vgbiomass_yr_t        =>ctem_tile_yr%vgbiomass_yr_t,           & !< real, dimension(:,:) :
     autores_yr_t          =>ctem_tile_yr%autores_yr_t,             & !< real, dimension(:,:) :
     totcmass_yr_t         =>ctem_tile_yr%totcmass_yr_t,            & !< real, dimension(:,:) :
     litrmass_yr_t         =>ctem_tile_yr%litrmass_yr_t,            & !< real, dimension(:,:,:) :
@@ -4896,8 +4866,6 @@ contains
     nrootmass_NSrow    => vrot%nrootmass_ns,                       & !< real, dimension(:,:,:) :
     nrootmasssrow     => vrot%nrootmass_s,                         & !< real, dimension(:,:,:) :
     vgbiomas_vegrow   => vrot%vgbiomas_veg,                        & !< real, dimension(:,:,:) :
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg,                      & !< real, dimension(:,:,:) :
-    vgbiomass_vegrow  => vrot%vgbiomass_veg,                       & !< real, dimension(:,:,:) :
     gleafmasrow       => vrot%gleafmas,                            & !< real, dimension(:,:,:) :
     gleafmas_NSrow     => vrot%gleafmas_ns,                        & !< real, dimension(:,:,:) :
     gleafmassrow      => vrot%gleafmas_s,                          & !< real, dimension(:,:,:) :
@@ -5046,8 +5014,6 @@ contains
     soilcres_yr_g         =>ctem_grd_yr%soilcres_yr_g,             & !< real, dimension(:,:) :
     litrfall_yr_g         =>ctem_grd_yr%litrfall_yr_g,             & !< real, dimension(:) :
     vgbiomas_yr_g         =>ctem_grd_yr%vgbiomas_yr_g,             & !< real, dimension(:) :
-    vgbiomasns_yr_g       =>ctem_grd_yr%vgbiomasns_yr_g,           & !< real, dimension(:) :
-    vgbiomass_yr_g        =>ctem_grd_yr%vgbiomass_yr_g,            & !< real, dimension(:) :
     totcmass_yr_g         =>ctem_grd_yr%totcmass_yr_g,             & !< real, dimension(:) :
     emit_co2_yr_g         =>ctem_grd_yr%emit_co2_yr_g,             & !< real, dimension(:) :
     emit_co_yr_g          =>ctem_grd_yr%emit_co_yr_g,              & !< real, dimension(:) :
@@ -5295,8 +5261,6 @@ contains
           rootmasss_yr(i,m,j) = rootmasssrow(i,m,j)
           veghght_yr(i,m,j) = veghghtrow(i,m,j)
           vgbiomas_yr(i,m,j) = vgbiomas_vegrow(i,m,j)
-          vgbiomasns_yr(i,m,j) = vgbiomasns_vegrow(i,m,j)
-          vgbiomass_yr(i,m,j) = vgbiomass_vegrow(i,m,j)
           totcmass_yr(i,m,j) = vgbiomas_yr(i,m,j)
           do k = 1,ignd
             litrmass_yr(i,m,j,k) = litrmassrow(i,m,j,k)
@@ -5454,8 +5418,6 @@ contains
             fNnetland_yr_t(i,m) = fNnetland_yr_t(i,m) + fNnetland_yr(i,m,j) * fcancmxrow(i,m,j)
           end if !for Ncycle_on
           vgbiomas_yr_t(i,m) = vgbiomas_yr_t(i,m) + vgbiomas_yr(i,m,j) * fcancmxrow(i,m,j)
-          vgbiomasns_yr_t(i,m) = vgbiomasns_yr_t(i,m) + vgbiomasns_yr(i,m,j) * fcancmxrow(i,m,j)
-          vgbiomass_yr_t(i,m) = vgbiomass_yr_t(i,m) + vgbiomass_yr(i,m,j) * fcancmxrow(i,m,j)
           totcmass_yr_t(i,m) = totcmass_yr_t(i,m) + totcmass_yr(i,m,j) * fcancmxrow(i,m,j)
           npp_yr_t(i,m) = npp_yr_t(i,m) + npp_yr(i,m,j) * fcancmxrow(i,m,j)
           gpp_yr_t(i,m) = gpp_yr_t(i,m) + gpp_yr(i,m,j) * fcancmxrow(i,m,j)
@@ -5562,8 +5524,6 @@ contains
           soilcres_yr_g(i,k) = soilcres_yr_g(i,k) + soilcres_yr_t(i,m,k) * FAREROT(i,m)
         end do
         vgbiomas_yr_g(i) = vgbiomas_yr_g(i) + vgbiomas_yr_t(i,m) * FAREROT(i,m)
-        vgbiomasns_yr_g(i) = vgbiomasns_yr_g(i) + vgbiomasns_yr_t(i,m) * FAREROT(i,m)
-        vgbiomass_yr_g(i) = vgbiomass_yr_g(i) + vgbiomass_yr_t(i,m) * FAREROT(i,m)
         totcmass_yr_g(i) = totcmass_yr_g(i) + totcmass_yr_t(i,m) * FAREROT(i,m)
         npp_yr_g(i) = npp_yr_g(i) + npp_yr_t(i,m) * FAREROT(i,m)
         gpp_yr_g(i) = gpp_yr_g(i) + gpp_yr_t(i,m) * FAREROT(i,m)

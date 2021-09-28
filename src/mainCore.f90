@@ -864,8 +864,6 @@ contains
     lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) :
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) : 
     vgbiomasrow       => vrot%vgbiomas,                 & !< real, dimension(:,:) : 
-    vgbiomasnsrow     => vrot%vgbiomas_ns,              & !< real, dimension(:,:) :
-    vgbiomassrow      => vrot%vgbiomas_s,               & !< real, dimension(:,:) :
     gavgltmsrow       => vrot%gavgltms,                 & !< real, dimension(:,:) : 
     gavgscmsrow       => vrot%gavgscms,                 & !< real, dimension(:,:) : 
     stmhrlosrow       => vrot%stmhrlos,                 & !< real, dimension(:,:,:) : 
@@ -896,8 +894,6 @@ contains
     nfertilrow        => vrot%nfertil,                  & !< real, dimension(:,:) :
     ndepositrow       => vrot%ndeposit,                 & !< real, dimension(:,:) :
     vgbiomas_vegrow   => vrot%vgbiomas_veg,             & !< real, dimension(:,:,:) : 
-    vgbiomasns_vegrow => vrot%vgbiomasns_veg,           & !< real, dimension(:,:,:) :
-    vgbiomass_vegrow  => vrot%vgbiomass_veg,            & !< real, dimension(:,:,:) :
 
     emit_co2row       => vrot%emit_co2,                 & !< real, dimension(:,:,:) : 
     emit_corow        => vrot%emit_co,                  & !< real, dimension(:,:,:) : 
@@ -1174,8 +1170,6 @@ contains
     lyrootmassmaxgat  => vgat%lyrootmassmax,            & !< real, dimension(:,:) : 
     tymaxlaigat       => vgat%tymaxlai,                 & !< real, dimension(:,:) : 
     vgbiomasgat       => vgat%vgbiomas,                 & !< real, dimension(:) : 
-    vgbiomasgat_ns    => vgat%vgbiomas_ns,              & !< real, dimension(:) :
-    vgbiomasgat_s     => vgat%vgbiomas_s,               & !< real, dimension(:) :
     gavgltmsgat       => vgat%gavgltms,                 & !< real, dimension(:) : 
     gavgscmsgat       => vgat%gavgscms,                 & !< real, dimension(:) : 
     stmhrlosgat       => vgat%stmhrlos,                 & !< real, dimension(:,:) : 
@@ -1203,8 +1197,6 @@ contains
     nvgbiomas_veggat  => vgat%nvgbiomas_veg,            & !< real, dimension(:,:) : 
     nvgbiomasgat      => vgat%nvgbiomas,                & !< real, dimension(:) : 
     vgbiomas_veggat   => vgat%vgbiomas_veg,             & !< real, dimension(:,:) : 
-    vgbiomasns_veggat => vgat%vgbiomasns_veg,           & !< real, dimension(:,:) : 
-    vgbiomass_veggat  => vgat%vgbiomass_veg,            & !< real, dimension(:,:) : 
 
     emit_co2gat       => vgat%emit_co2,                 & !< real, dimension(:,:) : 
     emit_cogat        => vgat%emit_co,                  & !< real, dimension(:,:) : 
@@ -1827,7 +1819,7 @@ contains
                 pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
-                tymaxlaigat, vgbiomasgat, vgbiomasgat_ns, vgbiomasgat_s, &
+                tymaxlaigat, vgbiomasgat, &
                 gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
                 gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
@@ -1841,7 +1833,6 @@ contains
                 lucsocingat, dstcemls3gat, popdingat, &
                 faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
                 rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
-                vgbiomasns_veggat, vgbiomass_veggat, &
                 gppveggat, nepveggat, nppveggat, vcmax0gat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
@@ -1912,7 +1903,7 @@ contains
                 pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
-                tymaxlairow, vgbiomasrow, vgbiomasnsrow, vgbiomassrow, &
+                tymaxlairow, vgbiomasrow, &
                 gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
                 gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
@@ -1926,7 +1917,6 @@ contains
                 lucsocinrow, dstcemls3row, popdinrow, &
                 FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, &
                 rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
-                vgbiomasns_vegrow, vgbiomass_vegrow, &
                 gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
@@ -2161,7 +2151,7 @@ contains
                   flhrlossgat, pandaysgat, lfstatusgat, grwtheffgat, & ! In/Out
                   lystmmasgat, lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, & ! In/Out
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
-                  tymaxlaigat, vgbiomasgat, vgbiomasgat_ns, vgbiomasgat_s, & ! In/Out
+                  tymaxlaigat, vgbiomasgat, & ! In/Out
                   gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
                   bmasveggat, cmasvegcgat, colddaysgat, rothrlosgat, & ! In/Out
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
@@ -2197,7 +2187,7 @@ contains
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
                   rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &! Out (Secondary)
-                  vgbiomas_veggat, vgbiomasns_veggat, vgbiomass_veggat, &! Out (Secondary)
+                  vgbiomas_veggat, &! Out (Secondary)
                   gppveggat, nepveggat, nbpveggat, &! Out (Secondary)
                   hetroresveggat, autoresveggat, litresveggat, soilcresveggat, &! Out (Secondary)
                   nppmossgat, armossgat, &! Out (Secondary)
@@ -2386,8 +2376,8 @@ contains
                 pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
-                tymaxlairow, vgbiomasrow, vgbiomasnsrow, &
-                vgbiomassrow, gavgltmsrow, &
+                tymaxlairow, vgbiomasrow, &
+                gavgltmsrow, &
                 stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
                 alvsctmrow, alirctmrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
@@ -2402,7 +2392,7 @@ contains
                 lucsocinrow, nppvegrow, dstcemls3row, &
                 FAREROT, gavgscmsrow, &
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
-                vgbiomas_vegrow, vgbiomasns_vegrow, vgbiomass_vegrow, &
+                vgbiomas_vegrow, &
                 gppvegrow, vcmax0row, nepvegrow, &
                 FCANROT, pftexistrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -2481,8 +2471,8 @@ contains
                 pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
-                tymaxlaigat, vgbiomasgat, vgbiomasgat_ns, &
-                vgbiomasgat_s, gavgltmsgat, &
+                tymaxlaigat, vgbiomasgat, &
+                gavgltmsgat, &
                 stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
                 alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
@@ -2497,7 +2487,7 @@ contains
                 lucsocingat, nppveggat, dstcemls3gat, &
                 faregat, gavgscmsgat, &
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
-                vgbiomas_veggat, vgbiomasns_veggat, vgbiomass_veggat, &
+                vgbiomas_veggat, &
                 gppveggat, vcmax0gat, nepveggat, &
                 fcangat, pftexistgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
