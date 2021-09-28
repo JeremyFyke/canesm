@@ -43,6 +43,10 @@
         "daley" :{
             "inherts_from" : "banting",
             "nodename_regex" : ".xc4.*"
+        },
+        "hpcr-vis" :{
+            "inherts_from" : "banting",
+            "nodename_regex" : "hpcr.*-vis"
         }
     }
 }
