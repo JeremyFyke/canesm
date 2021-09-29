@@ -367,6 +367,12 @@
             <shortName>tas</shortName>
             <defaultUnits>K</defaultUnits>
             <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>taacc_yr</nameInCode>
+                <units>K</units>
+            </variant>
+            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>taacc_mo</nameInCode>
@@ -6164,6 +6170,12 @@
               <timeFrequency>monthly</timeFrequency>
               <outputForm>grid</outputForm>
               <nameInCode>nstress_mo_g</nameInCode>
+              <units>unitless</units>
+          </variant>
+          <variant>
+              <timeFrequency>monthly</timeFrequency>
+              <outputForm>pft</outputForm>
+              <nameInCode>nstress_mo</nameInCode>
               <units>unitless</units>
           </variant>
           <variant>
