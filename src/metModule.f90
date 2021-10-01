@@ -3,7 +3,8 @@
 !! @author V. Arora, J. Melton
 module metDisaggModule
 
-  use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metFdl, metPre, metTa, metQa, metUv, metPres
+  use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metfracFsf,&
+                                metFdl, metPre, metTa, metQa, metUv, metPres
   use generalUtils,      only : closeEnough
   use classicParams,     only : pi
 
@@ -45,11 +46,14 @@ contains
   subroutine disaggMet (longitude, latitude) ! longitude, latitude
 
     use classicParams, only : delt
+    use ctemStateVars, only : c_switch
 
     implicit none
 
     real, intent(in) :: longitude, latitude  ! in degrees
     integer          :: vcount, vcountPlus
+
+    associate(leap => c_switch%leap)    !< logical: True if the met files contain leap years.
 
     !> First check that we should be doing the disaggregation. If we are already
     !! at the needed timestep (delt) then we can return to the main. The limit
@@ -91,12 +95,24 @@ contains
     call linearInterpolation(metUv)
     call linearInterpolation(metPres)
     call precipDistribution(metPre)
-    call diurnalDistribution(metFss, latitude)
+
+    if (.not. leap) then
+      call diurnalDistribution(metFss, latitude)
+    else
+      print*,'disaggMet cannot deal with leap met files yet. The disaggregation has'
+      print*,'to be done offline. Aborting.'
+      call errorHandler('metModule', - 1)
+    end if 
+
+    !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
+    !! linear interpolation
+    if (allocated(metfracFsf))call linearInterpolation(metfracFsf)
 
     !> Adjust the met arrays for the timezone relative to Greenwich and also
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
 
+    end associate
   end subroutine disaggMet
   !! @}
 
@@ -115,12 +131,17 @@ contains
 
     integer, intent(in) :: vcount
     integer, intent(in) :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
     real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
+    logical :: diffusAvail  !< True if we have read in incoming diffuse shortwave radiation from a file.
+
+    !> Check if we have the diffuse radiation field
+    if (allocated(metfracFsf)) diffusAvail = .true.
 
     !> Transfer the present contents of the met*** arrays to temp ones.
     call move_alloc(metFss, tmpFss)
+    if (diffusAvail) call move_alloc(metfracFsf, tmpfracFsf)
     call move_alloc(metFdl, tmpFdl)
     call move_alloc(metPre, tmpPre)
     call move_alloc(metTa, tmpTa)
@@ -139,6 +160,11 @@ contains
     ! initialize to zero so they are not filled in with random value by the compiler
     metFdl = 0. ; metFss = 0. ; metPre = 0. ; metTa = 0. ; metQa = 0. ; metUv = 0. ; metPres = 0.
 
+    ! Do the same for the diffuse (if needed)
+    if (diffusAvail) then
+      allocate(metfracFsf(vcountPlus))
+      metfracFsf = 0.
+    end if 
     !> The remainder of the meteorological variables need to have a couple extra
     !! days pinned on,one at the start and one at the end.
     timePlusTwoDays = tslongCount + 2 * numberMetInputinDay
@@ -155,6 +181,7 @@ contains
       end if
       metFdl ((j - 1) * numberPhysInMet + 1) = tmpFdl(i)
       metFss ((j - 1) * numberPhysInMet + 1) = tmpFss(i)
+      if (diffusAvail) metfracFsf ((j - 1) * numberPhysInMet + 1) = tmpfracFsf(i)
       metPre ((j - 1) * numberPhysInMet + 1) = tmpPre(i)
       metTa  ((j - 1) * numberPhysInMet + 1) = tmpTa(i)
       metQa  ((j - 1) * numberPhysInMet + 1) = tmpQa(i)
@@ -171,6 +198,7 @@ contains
     end do
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres,tmpTime)
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 
   end subroutine makebig
   !! @}
@@ -368,7 +396,7 @@ contains
       if ((sum(tmpvar) - sum(incomingPre)) > tolerance) then ! FLAG: EC - need to review ...
         if (attempts > 3) then
           print * ,'Warning: In precipDistribution,precip is not being conserved',sum(tmpvar),sum(incomingPre),sum(tmpvar)-sum(incomingPre)
-          call errorHandler('metModule', - 1)
+          call errorHandler('metModule', - 2)
           return ! this is needed here as it ensures we don't get caught in a loop where it keeps failing but not moving on.
         else ! retry, could have just been a bad draw.
           needDistrib = .true.

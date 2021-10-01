@@ -151,6 +151,9 @@ contains
 1000      format('at (i)= (',i3,'), pft=',i2,', ',f12.6,' is greater &
   than our tolerance of ',f12.6,' for leaves')
           call errorHandler('balcar', - 2)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 110
@@ -176,6 +179,9 @@ contains
           write(6,1001)i,j,abs(diff3),tolerance2
 1001      format('at (i)= (',i3,'),pft = ',i2,', ',f12.6,' is greater than our tolerance of ',f12.6,' for stem')
           call errorHandler('balcar', - 4)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 160
@@ -201,6 +207,9 @@ contains
 1002      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater & 
   than our tolerance of ',f12.6,' for root')
           call errorHandler('balcar', - 6)
+          ! If this error is flagged and the run has just started, check the 
+          ! non-structural+structural matches total, it is likely just the 
+          ! initial values.
         end if
         !         end if
       end do ! loop 210
@@ -494,11 +503,11 @@ contains
     real, intent(out) :: tltrleaf(ilg,icc) !< total leaf litter fall rate (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: tltrstem(ilg,icc) !< total stem litter fall rate (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: tltrroot(ilg,icc) !< total root litter fall rate (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, intent(out) :: litrfallveg(ilg,icc) !< litter fall for each pft (\f$kg c/m^2\f$)
+    real, intent(out) :: litrfallveg(ilg,icc) !< litter fall for each pft (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: vgbiomas(ilg) !< grid averaged vegetation biomass (\f$kg C/m^2\f$)
     real, intent(out) :: vgbiomas_veg(ilg,icc) !< vegetation biomass for each pft
     real, intent(out) :: litrfall(ilg) !< total litter fall (from leaves, stem, and root) due to
-    !! all causes (mortality,turnover,and disturbance)
+    !! all causes (mortality,turnover,and disturbance)(\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, intent(out) :: gavgltms(ilg) !< grid averaged litter mass including the LUC product pool, (\f$kg C/m^2\f$)
     real, intent(out) :: gavgscms(ilg) !< grid averaged soil c mass, (\f$kg C/m^2\f$)
 

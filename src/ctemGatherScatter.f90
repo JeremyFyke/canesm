@@ -43,6 +43,7 @@ contains
                      litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
+                     lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
                      ilmos, jlmos, iwmos, jwmos, nml, &! In
                      gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                      stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
@@ -62,7 +63,8 @@ contains
                      annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
                      litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
                      pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                     pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow)! In
+                     pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow, & ! In
+                     lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow)! In
 
     use classicParams, only : nlat, nmos, ilg, ignd, ican, icp1, icc, iccp2
 
@@ -130,6 +132,9 @@ contains
     real, intent(out)  :: soilcmasgat(ilg,iccp2,ignd)
     real, intent(out)  :: litrmassgat(ilg,iccp2,ignd)
     real, intent(out) :: grwtheffgat(ilg,icc)
+    real, intent(out) :: lygleafmasmaxgat(ilg,icc)
+    real, intent(out) :: lystemmassmaxgat(ilg,icc)
+    real, intent(out) :: lyrootmassmaxgat(ilg,icc)
 
     integer, intent(in) :: ilmos (ilg)
     integer, intent(in) :: jlmos  (ilg)
@@ -198,6 +203,9 @@ contains
     real, intent(in)  :: soilcmasrow(nlat,nmos,iccp2,ignd)
     real, intent(in)  :: litrmassrow(nlat,nmos,iccp2,ignd)
     real, intent(in) :: grwtheffrow(nlat,nmos,icc)
+    real, intent(in) :: lygleafmasmaxrow(nlat,nmos,icc)
+    real, intent(in) :: lystemmassmaxrow(nlat,nmos,icc)
+    real, intent(in) :: lyrootmassmaxrow(nlat,nmos,icc)
 
     ! Local
     integer ::  k, l, m, n
@@ -259,6 +267,9 @@ contains
         pstemmassgat(k,l) = pstemmassrow(ilmos(k),jlmos(k),l)
         pgleafmassgat(k,l) = pgleafmassrow(ilmos(k),jlmos(k),l)
         grwtheffgat(k,l) = grwtheffrow(ilmos(k),jlmos(k),l)
+        lygleafmasmaxgat(k,l) = lygleafmasmaxrow(ilmos(k),jlmos(k),l)
+        lystemmassmaxgat(k,l) = lystemmassmaxrow(ilmos(k),jlmos(k),l)
+        lyrootmassmaxgat(k,l) = lyrootmassmaxrow(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 101
 
@@ -342,8 +353,8 @@ contains
                      pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
-                     tymaxlairow, vgbiomasrow, vgbiomasnsrow, &
-                     vgbiomassrow, gavgltmsrow, &
+                     tymaxlairow, vgbiomasrow, &
+                     gavgltmsrow, &
                      stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
                      alvsctmrow, alirctmrow, gavglairow, npprow, &
                      neprow, hetroresrow, autoresrow, soilresprow, &
@@ -358,7 +369,7 @@ contains
                      lucsocinrow, nppvegrow, dstcemls3row, &
                      farerow, gavgscmsrow, &
                      rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
-                     vgbiomas_vegrow, vgbiomasns_vegrow, vgbiomass_vegrow, &
+                     vgbiomas_vegrow, &
                      gppvegrow, vcmax0row, nepvegrow, &
                      fcanrow, pftexistrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -436,8 +447,8 @@ contains
                      pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
-                     tymaxlaigat, vgbiomasgat, vgbiomasgat_ns, &
-                     vgbiomasgat_s, gavgltmsgat, &
+                     tymaxlaigat, vgbiomasgat, &
+                     gavgltmsgat, &
                      stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
                      alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                      nepgat, hetroresgat, autoresgat, soilrespgat, &
@@ -452,7 +463,7 @@ contains
                      lucsocingat, nppveggat, dstcemls3gat, &
                      faregat, gavgscmsgat, &
                      rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
-                     vgbiomas_veggat, vgbiomasns_veggat, vgbiomass_veggat, &
+                     vgbiomas_veggat, &
                      gppveggat, vcmax0gat, nepveggat, &
                      fcangat, pftexistgat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -565,8 +576,8 @@ contains
                          lystemmassmaxrow(nlat,nmos,icc), &
                          lyrootmassmaxrow(nlat,nmos,icc), &
                          tymaxlairow(nlat,nmos,icc), &
-                         vgbiomasrow(nlat,nmos), vgbiomasnsrow(nlat,nmos), &
-                         vgbiomassrow(nlat,nmos), gavgltmsrow(nlat,nmos), &
+                         vgbiomasrow(nlat,nmos), &
+                         gavgltmsrow(nlat,nmos), &
                          stmhrlosrow(nlat,nmos,icc), bmasvegrow(nlat,nmos,icc), &
                          rothrlosrow(nlat,nmos,icc), &
                          alvsctmrow(nlat,nmos,ican), alirctmrow(nlat,nmos,ican), &
@@ -609,9 +620,7 @@ contains
     real, intent(out) :: rmlvegaccrow(nlat,nmos,icc), rmsvegrow(nlat,nmos,icc), &
                          rmrvegrow(nlat,nmos,icc), rgvegrow(nlat,nmos,icc)
     !
-    real, intent(out) :: vgbiomas_vegrow(nlat,nmos,icc), &
-                         vgbiomasns_vegrow(nlat,nmos,icc), &
-                         vgbiomass_vegrow(nlat,nmos,icc)
+    real, intent(out) :: vgbiomas_vegrow(nlat,nmos,icc)
     !
     real, intent(out) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                          nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
@@ -667,8 +676,8 @@ contains
                         smaxtgat(ilg,icc), rmaxtgat(ilg,icc), &
                         lygleafmasmaxgat(ilg,icc), lystemmassmaxgat(ilg,icc), &
                         lyrootmassmaxgat(ilg,icc), tymaxlaigat(ilg,icc), &
-                        vgbiomasgat(ilg), vgbiomasgat_ns(ilg), &
-                        vgbiomasgat_s(ilg), gavgltmsgat(ilg), &
+                        vgbiomasgat(ilg), &
+                        gavgltmsgat(ilg), &
                         stmhrlosgat(ilg,icc), bmasveggat(ilg,icc), &
                         rothrlosgat(ilg,icc), alvsctmgat(ilg,ican), &
                         alirctmgat(ilg,ican), gavglaigat(ilg)
@@ -711,9 +720,7 @@ contains
     real, intent(in) :: rmlvegaccgat(ilg,icc), rmsveggat(ilg,icc), &
                         rmrveggat(ilg,icc), rgveggat(ilg,icc)
     !
-    real, intent(in) :: vgbiomas_veggat(ilg,icc), &
-                        vgbiomasns_veggat(ilg,icc), &
-                        vgbiomass_veggat(ilg,icc)
+    real, intent(in) :: vgbiomas_veggat(ilg,icc)
     !
     real, intent(in) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                         nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
@@ -904,8 +911,6 @@ contains
       prbfrhucgrd(ilmos(k))             = prbfrhucgat(k)
       extnprobgrd(ilmos(k))             = extnprobgat(k)
       vgbiomasrow(ilmos(k),jlmos(k))    = vgbiomasgat(k)
-      vgbiomasnsrow(ilmos(k),jlmos(k))  = vgbiomasgat_ns(k)
-      vgbiomassrow(ilmos(k),jlmos(k))   = vgbiomasgat_s(k)
       gavgltmsrow(ilmos(k),jlmos(k))    = gavgltmsgat(k)
       gavglairow(ilmos(k),jlmos(k))     = gavglaigat(k)
       npprow(ilmos(k),jlmos(k))         = nppgat(k)
@@ -1069,8 +1074,6 @@ contains
         re_alloc_r2lrow(ilmos(k),jlmos(k),l) = re_alloc_r2lgat(k,l)
         re_alloc_sr2lrow(ilmos(k),jlmos(k),l) = re_alloc_sr2lgat(k,l)
         vgbiomas_vegrow(ilmos(k),jlmos(k),l) = vgbiomas_veggat(k,l)
-        vgbiomasns_vegrow(ilmos(k),jlmos(k),l) = vgbiomasns_veggat(k,l)
-        vgbiomass_vegrow(ilmos(k),jlmos(k),l) = vgbiomass_veggat(k,l)
         autoresvegrow(ilmos(k),jlmos(k),l) = autoresveggat(k,l)
         pftexistrow(ilmos(k),jlmos(k),l) = pftexistgat(k,l)
         ancsvegrow(ilmos(k),jlmos(k),l) = ancsveggat(k,l)
@@ -1290,7 +1293,7 @@ contains
                      pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
-                     tymaxlaigat, vgbiomasgat, vgbiomasgat_ns, vgbiomasgat_s, &
+                     tymaxlaigat, vgbiomasgat, &
                      gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
                      gavglaigat, nppgat, &
                      nepgat, hetroresgat, autoresgat, soilrespgat, &
@@ -1304,7 +1307,6 @@ contains
                      lucsocingat, dstcemls3gat, popdingat, &
                      faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
-                     vgbiomasns_veggat, vgbiomass_veggat, &
                      gppveggat, nepveggat, nppveggat, vcmax0gat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                      emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
@@ -1373,7 +1375,7 @@ contains
                      pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
-                     tymaxlairow, vgbiomasrow, vgbiomasnsrow, vgbiomassrow, &
+                     tymaxlairow, vgbiomasrow, &
                      gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
                      gavglairow, npprow, &
                      neprow, hetroresrow, autoresrow, soilresprow, &
@@ -1387,7 +1389,6 @@ contains
                      lucsocinrow, dstcemls3row, popdinrow, &
                      farerow, gavgscmsrow, rmlvegaccrow, pftexistrow, &
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
-                     vgbiomasns_vegrow, vgbiomass_vegrow, &
                      gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                      emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
@@ -1506,8 +1507,8 @@ contains
                          lygleafmasmaxgat(ilg,icc), lystemmassmaxgat(ilg,icc), &
                          lyrootmassmaxgat(ilg,icc), &
                          tymaxlaigat(ilg,icc), &
-                         vgbiomasgat(ilg), vgbiomasgat_ns(ilg), &
-                         vgbiomasgat_s(ilg), gavgltmsgat(ilg), &
+                         vgbiomasgat(ilg), &
+                         gavgltmsgat(ilg), &
                          stmhrlosgat(ilg,icc), &
                          rothrlosgat(ilg,icc), &
                          gavglaigat(ilg)
@@ -1551,8 +1552,7 @@ contains
     real, intent(out) :: rmlvegaccgat(ilg,icc), rmsveggat(ilg,icc), &
                          rmrveggat(ilg,icc), rgveggat(ilg,icc)
     !
-    real, intent(out) :: vgbiomas_veggat(ilg,icc), vgbiomasns_veggat(ilg,icc), &
-                         vgbiomass_veggat(ilg,icc)
+    real, intent(out) :: vgbiomas_veggat(ilg,icc)
     !
     real, intent(out) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                          nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
@@ -1606,8 +1606,8 @@ contains
                         lystemmassmaxrow(nlat,nmos,icc), &
                         lyrootmassmaxrow(nlat,nmos,icc), &
                         tymaxlairow(nlat,nmos,icc), &
-                        vgbiomasrow(nlat,nmos), vgbiomasnsrow(nlat,nmos), &
-                        vgbiomassrow(nlat,nmos), gavgltmsrow(nlat,nmos), &
+                        vgbiomasrow(nlat,nmos), &
+                        gavgltmsrow(nlat,nmos), &
                         stmhrlosrow(nlat,nmos,icc), &
                         rothrlosrow(nlat,nmos,icc), &
                         gavglairow(nlat,nmos)
@@ -1651,8 +1651,7 @@ contains
     real, intent(in) :: rmlvegaccrow(nlat,nmos,icc), rmsvegrow(nlat,nmos,icc), &
                         rmrvegrow(nlat,nmos,icc), rgvegrow(nlat,nmos,icc)
     !
-    real, intent(in) :: vgbiomas_vegrow(nlat,nmos,icc), vgbiomasns_vegrow(nlat,nmos,icc), &
-                        vgbiomass_vegrow(nlat,nmos,icc)
+    real, intent(in) :: vgbiomas_vegrow(nlat,nmos,icc)
     !
     real, intent(in) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                         nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
@@ -1799,8 +1798,6 @@ contains
       daylgat(k)      = daylrow(ilmos(k))
       dayl_maxgat(k)  = dayl_maxrow(ilmos(k))
       vgbiomasgat(k)  = vgbiomasrow(ilmos(k),jlmos(k))
-      vgbiomasgat_ns(k) = vgbiomasnsrow(ilmos(k),jlmos(k))
-      vgbiomasgat_s(k)  = vgbiomassrow(ilmos(k),jlmos(k))
       gavgltmsgat(k)  = gavgltmsrow(ilmos(k),jlmos(k))
       gavglaigat(k)   = gavglairow(ilmos(k),jlmos(k))
       nppgat(k)       = npprow(ilmos(k),jlmos(k))
@@ -1965,8 +1962,6 @@ contains
         re_alloc_sr2lgat(k,l) = re_alloc_sr2lrow(ilmos(k),jlmos(k),l)
         autoresveggat(k,l) = autoresvegrow(ilmos(k),jlmos(k),l)
         vgbiomas_veggat(k,l) = vgbiomas_vegrow(ilmos(k),jlmos(k),l)
-        vgbiomasns_veggat(k,l) = vgbiomasns_vegrow(ilmos(k),jlmos(k),l)
-        vgbiomass_veggat(k,l)  = vgbiomass_vegrow(ilmos(k),jlmos(k),l)
         pftexistgat(k,l) = pftexistrow(ilmos(k),jlmos(k),l)
         litrfallveggat(k,l)   = litrfallvegrow(ilmos(k),jlmos(k),l)
         ngleafmasgat(k,l)     = ngleafmasrow(ilmos(k),jlmos(k),l)

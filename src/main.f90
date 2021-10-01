@@ -3,7 +3,7 @@
 !! conditions and atmospheric forcing.
 !! @author D. Verseghy, V. Arora, J. Melton, E. Chan
 !! This driver program initializes the run, reads in CLASSIC input files,
-!! manages the run and the coupling between CLASS and CTEM, calls subroutines
+!! calls the time-stepping subroutine, calls subroutines
 !! that aggregate and write outputs, and closes the run for this grid cell.
 
 module main
@@ -97,7 +97,7 @@ contains
     fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
 
     ! Model switches:
-    ctem_on           => c_switch%ctem_on,              & !< logical: 
+    ctem_on           => c_switch%ctem_on,              & !< logical:
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
     lnduseon          => c_switch%lnduseon,             & !< logical: 
@@ -233,6 +233,8 @@ contains
 
     !> Now disaggregate the meteorological forcing to the right timestep
     !! for this model run (if needed; this is checked for in the subroutine)
+    !! NOTE: At present this can't handle leap years as you need to then
+    !! change diurnalDistribution to know which years are which 
     call disaggMet(longitude, latitude)
 
     ! Initialize accumulated array for monthly & yearly outputs
@@ -396,7 +398,7 @@ contains
   !! conditions and atmospheric forcing.
   !!
   !! This driver program initializes the run, reads in CLASSIC input files,
-  !! manages the run and the coupling between CLASS and CTEM, calls subroutines
+  !! calls the time-stepping subroutine (mainCore), calls subroutines
   !! that aggregate and write outputs, and closes the run for this grid cell.
 
 end module main

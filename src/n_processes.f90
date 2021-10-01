@@ -5,14 +5,14 @@
 
 
 subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isand, & ! In
-                       iday, radj, daylngth, lfstatus, THFC, THLW, fcancmx, & ! In
+                       iday, radj, lfstatus, THFC, THLW, fcancmx, & ! In
                        delzw, sort, ipeatland, ROFB, CFLUX_GA, USTARBS_GA, leapnow, & ! In
                        QFC, rootdpth, soilpH, nfertil, ndeposit, ntchlveg, ntchsveg, & ! In
                        ntchrveg, gleafmas, gleafmas_ns, gleafmas_s, bleafmas, stemmass, & ! In
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
-                       re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
+                       re_alloc_sr2l, ailcg, lfthrs, co2conc,  & ! In
                        lygleafmasmax, lystemmassmax, lyrootmassmax, humtrsvg, ltresveg, & ! In
                        scresveg, dayl, dayl_max, psisat, bi, & ! In
                        ngleafmas, ngleafmas_g, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
@@ -64,7 +64,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: lystemmassmax  !< last year maximum of stemmass for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg,icc) :: lyrootmassmax  !< last year maximum of rootmass for each PFT, \f$kg C m^{-2}\f$
   real,intent(in), dimension(ilg) :: radj               !< latitude in radians
-  real,intent(in), dimension(ilg) :: daylngth           !< day length as a function of latitude
   real,intent(in), dimension(ilg) :: dayl_max           !< maximum daylength
   real,intent(in), dimension(ilg,ignd) :: psisat        !< soil matric potential at saturation, Mpa
   real,intent(in), dimension(ilg,ignd) :: bi            !< parameter B of Clapp and Hornberger 1978
@@ -107,8 +106,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: re_alloc_sr2l  !< carbon from stem and root allocated to leaf during leaf onset for each PFT, \f$g C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: ailcg          !< green lai
   real,intent(in), dimension(ilg,icc) :: lfthrs         !< threshold lai to determine leaf status
-  real,intent(in), dimension(ilg) :: afrleaf_redu_nh    !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in), dimension(ilg) :: afrleaf_redu_sh    !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
   real,intent(in), dimension(ilg,icc) :: leafns2s       !< carbon flux from non-structural to structural leaf carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: stemns2s       !< carbon flux from non-structural to structural stem carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: rootns2s       !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
@@ -724,7 +721,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   call nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
                thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, & ! In
                gleafmas, stemmass, rootmass, ngleafmas, nstemmass, & ! In
-               lfstatus, iday, afrleaf_redu_nh,  afrleaf_redu_sh, & ! In
+               lfstatus, iday, & ! In
                nrootmass, nh4_mass, no3_mass, & ! In/Out
                ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
                ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4, & !Out
