@@ -25,13 +25,13 @@ def test_build():
         # initiate information about potential executables
         atmos   = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}',
-                    'file_pattern' : 'mc_*_ab' }
+                    'file_pattern' : 'canam.exe' }
         coupler = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
-                    'file_pattern' : 'mc_*_cpl.exe'}
+                    'file_pattern' : 'cancpl.exe'}
         ocean   = { 'exists'   : False, 
                     'location' : f'{os.path.join(job.ccrnsrc,"executables")}', 
-                    'file_pattern' : 'mc_*_nemo.exe' }
+                    'file_pattern' : 'nemo.exe' }
 
         if job.config == 'ESM':
             exes = {'atmos': atmos, 'coupler' : coupler, 'ocean' : ocean }
