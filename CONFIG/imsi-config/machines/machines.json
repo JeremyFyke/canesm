@@ -1,7 +1,7 @@
 {
     "machines" : {
         "banting" :{
-            "inherts_from" : "",
+            "inherits_from" : "",
             "nodename_regex" : "xc3.*",
             "compilers": ["intel"],
             "modules" :{
@@ -41,11 +41,11 @@
 
         },
         "daley" :{
-            "inherts_from" : "banting",
+            "inherits_from" : "banting",
             "nodename_regex" : "xc4.*"
         },
         "hpcr-vis" :{
-            "inherts_from" : "banting",
+            "inherits_from" : "banting",
             "nodename_regex" : "hpcr.*-vis"
         }
     }

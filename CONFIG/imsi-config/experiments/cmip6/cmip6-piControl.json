@@ -1,0 +1,116 @@
+{
+    "experiments" : {
+        "cmip6-piControl":{
+            "experiment_id": "piControl",
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",    
+            "inherits_from": "",
+            "start_year": "1000",
+            "end_year":"1010",
+            "supported_models": ["canesm50_p2", "canesm50_p1"],            
+            "components": {
+                "CanAM": {
+                    "config_dir" : "atm/CanAM50_T63L48",
+                    "namelists" : {
+                        "AEROSOL_CONFIG":{}, 
+                        "EM_CONFIG": {}, 
+                        "GHG_CONFIG": {}, 
+                        "INLINE_DIAG_NL": {}, 
+                        "modl.dat": {},
+                        "OZONE_CONFIG": {}, 
+                        "PHYS_PARM": {},
+                        "RF_RTP": {},
+                        "VTAU_CONFIG":{} 
+                                  },
+                    "cpp_defs" : {
+                        "cppdef_config.h" :{
+                            "add_keys" : {},
+                            "rm_keys" : {}
+                        },
+                        "cppdef_sizes.h" :{
+                            "add_keys" : {},
+                            "rm_keys" : {}
+                        }
+                    },
+                    "input_files" : {
+                        "OLDRS":"",
+                        "OLDTS":"",
+                        "ALBTABLE":"nasa_albedo_lookup_table_v3", 
+                        "CHEM":"ipemi_cl_128_64_duemi_orilai_l10_suz0",
+                        "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
+                        "EMCO2S":"zero_emissions",
+                        "EM_CO2":"zero_emissions",
+                        "LAKES":"gcm3.5_128x64_v5_lake_parameters_v2",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850",
+                        "GHG_SCENARIO":"mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
+                        "HISTOZ_RAD":"cmip6_radozone_picontrol_1850_monthly_128_64",
+                        "OXI":"iphoxlp_cmam-961v_128_64",
+                        "SNOWRTLUT":"snow_rt_lut2",
+                        "SOLVAR":"solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1",
+                        "SPFILT":"hoskfilt_r_12_n61_t63_tst",
+                        "TARGET":"uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
+                        "TRANS":"historical_slcf_em_input4mips_1850_1869_clim_v3",
+                        "TROPC":"trop_clim_ms_z_t63_monthly",
+                        "VTAU:":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
+                    }              
+                },
+                "CanCPL": {
+                    "config_dir" : "cpl/CanCPL50_T63_ORCA1",
+                    "namelists" : {
+                        "nl_coupler_par":{}
+                    },     
+                    "cpp_defs" : {
+                        "cppdef_config.h" :{
+                            "add_keys" : {},
+                            "rm_keys" : {}
+                        },
+                        "cppdef_sizes.h" :{
+                            "add_keys" : {},
+                            "rm_keys" : {}
+                        }
+                    },
+                    "input_files" : {"cpl_restart.nc":""}
+                },
+                "CanDIAG":"",
+                "CCCma_tools":"",
+                "CanNEMO":{
+                    "config_dir" : "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+                    "namelists" : {
+                        "namelist":{}, 
+                        "namelist_ice":{}, 
+                        "namelist_cmoc":{}, 
+                        "namelist_pisces":{}, 
+                        "namelist_top":{}, 
+                        "xmlio_server.def" :{},
+                        "iodef.xml":{}
+                                  },
+                    "cpp_defs" : {
+                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{
+                            "add_keys" : {},
+                            "rm_keys" : {}
+                        }
+                    },
+                    "input_files" : {
+                        "restart_ice_in.nc":"",
+                        "restart.nc":"",
+                        "restart_trc_in.nc":"",
+                        "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
+                        "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
+                        "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
+                        "chlorophyll.nc":"nemo_3.4_orca1_chlorophyll-orca1_1m.nc",
+                        "coordinates.nc":"nemo_3.4_orca1_coordinates_ukorca1.nc",
+                        "dust.orca.nc":"uncs_orca1_dust.orca.nc",
+                        "Eddyengf.nc":"nemo_3.4_orca1_eddy_mix.nc",
+                        "fermask.orca.nc":"nemo_3.4_orca1_femask.orca.nc",
+                        "K1rowdrg.nc":"nemo_3.4_orca1_k1rowdrg_r1_modif.nc",
+                        "M2rowdrg.nc":"nemo_3.4_orca1_m2rowdrg_r1_modif.nc",
+                        "mask_itf.nc":"nemo_3.4_orca1_mask_itf_orca1_new.nc",
+                        "ndeposition.orca.nc":"uncs_orca1_ndeposition.orca.nc",
+                        "runoff_core_monthly.nc":"nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc",
+                        "subbasins.nc":"nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc"
+                    }              
+                }
+            }
+        }
+    }
+}

@@ -1,7 +1,7 @@
 {
-    "description":["Generic compiler settings are provded under 'compilers', while machine specific overrides are provided below.", 
-                   "Model component specific overrides might occur within the models definition"],
     "compilers":{
+        "description":["Generic compiler settings are provded under 'compilers', while machine specific overrides are provided below.", 
+            "Model component specific overrides might occur within the models definition"],
         "intel":{
             "fortran":{
                 "FC" : "",
@@ -34,6 +34,35 @@
             "c":{
                 "CC" : "",
                 "CFLAGS" : []
+            },
+            "machine_overrides": {
+                "banting":{
+                    "inherits_from":"",
+                    "fortran":{
+                        "FC" : "ftn",
+                        "LD" : "ftn",
+                        "FFLAGS":{
+                            "FFLAGS_DEFAULT" : ["-mkl","-D_Cray_XC30", "-assume buffered_stdout,protect_parens",
+                                                 "-mkl"
+                                                ],
+                            "FFLAGS_OPT"  : ["-axSKYLAKE-AVX512"],
+                            "FFLAGS_INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
+                                                 "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
+                        },
+                        "LDFLAGS" :{   
+                            "LDFLAGS_DEFAULT" : [],     
+                            "LDFLAGS_ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"],
+                            "LDFLAGS_NETCDF" : []
+                        }
+                    },
+                    "c":{
+                        "CC" : "cc",
+                        "CFLAGS" : []
+                    }            
+                },
+                "daley":{
+                    "inherits_from":"banting"
+                }
             }
         },
         "gnu":{
@@ -68,45 +97,9 @@
             "c":{
                 "CC" : "gcc",
                 "CFLAGS" : []
-            }
-        }
-    },  
-    "machine_overrides": {
-        "banting":{
-            "inherits_from":"",
-            "compilers":{
-                "intel": {
-                    "fortran":{
-                        "FC" : "ftn",
-                        "LD" : "ftn",
-                        "FFLAGS":{
-                            "FFLAGS_DEFAULT" : ["-mkl","-D_Cray_XC30", "-assume buffered_stdout,protect_parens",
-                                                 "-mkl"
-                                                ],
-                            "FFLAGS_OPT"  : ["-axSKYLAKE-AVX512"],
-                            "FFLAGS_INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
-                                                 "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
-                        },
-                        "LDFLAGS" :{   
-                            "LDFLAGS_DEFAULT" : [],     
-                            "LDFLAGS_ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"],
-                            "LDFLAGS_NETCDF" : []
-                        }
-                    },
-                    "c":{
-                        "CC" : "cc",
-                        "CFLAGS" : []
-                    }
-                }
-            }            
-        },
-        "daley":{
-            "inherits_from":"banting"
-        },
-        "container":{
-            "inherits_from":"",
-            "compilers":{
-                "gnu":{
+            },
+            "machine_overrides": {
+                "container": {
                     "fortran":{
                         "FC" : "mpifort",
                         "LD" : "mpifort",
@@ -126,7 +119,6 @@
                     }
                 }
             }
-
         }
-    }
+    }  
 }
