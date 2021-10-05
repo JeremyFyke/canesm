@@ -130,7 +130,7 @@
       tracers_inp_list = ' ',
 
       ! Variables related to hybrid transfer for moisture
-      sref=   7.18E-3,
+      sref=   7.27E-3,
       spow=        1.,
       itrvarc="QHYB",
       moistc="QHYB",
