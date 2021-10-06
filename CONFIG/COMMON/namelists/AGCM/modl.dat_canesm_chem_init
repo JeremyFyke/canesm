@@ -5,7 +5,11 @@
 ! Variables read in by ingcm
 &INGCM
   ksteps=12,        ! number of time-steps between coupling cycles
-  kfinal=$kfinal,
+  kstart=0,         ! final step counter for the previous run
+  kfinal=999,       ! ending step counter for the AGCM
+  agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
+                    !   0 -> just outputs the input variables 
+                    !   1 -> if bails if there are inconsistencies
   newrun=0,
   levs1=49,
   incd=1,
@@ -54,7 +58,6 @@
   ioxtyp = 1
   nnode_a = 32
   NRFP = 1
-  sdn=1,
 /
 
 &CTEM_PARAMS

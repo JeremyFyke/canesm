@@ -153,11 +153,11 @@ class coupled_experiment(experiment):
   }
 
   def __init__(self, cached_dir, platform):
-    self.built_exes['atmosphere'] = f'{platform.atmosphere_source}/build/bin/AGCM.{self.name}'
-    self.built_exes['coupler'] = f'{platform.coupler_source}/build/CPL.{self.name}'
+    self.built_exes['atmosphere'] = f'{platform.atmosphere_source}/build/bin/canam.exe.{self.name}'
+    self.built_exes['coupler'] = f'{platform.coupler_source}/build/cancpl.exe.{self.name}'
     self.built_exes['ocean'] = f'{platform.ocean_source}/nemo/CONFIG/{self.ocean_config}/nemo.exe.{self.name}'
-    self.cached_exes['atmosphere'] = f'{cached_dir}/AGCM.{self.name}'
-    self.cached_exes['coupler'] = f'{cached_dir}/CPL.{self.name}'
+    self.cached_exes['atmosphere'] = f'{cached_dir}/canam.exe.{self.name}'
+    self.cached_exes['coupler'] = f'{cached_dir}/cancpl.exe.{self.name}'
     self.cached_exes['ocean'] = f'{cached_dir}/nemo.exe.{self.name}'
     self.run_directory = f'{platform.temp_directory}/{self.data_directory_name}'
 
