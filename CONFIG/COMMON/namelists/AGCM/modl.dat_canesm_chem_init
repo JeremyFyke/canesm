@@ -8,7 +8,7 @@
   kstart=0,         ! final step counter for the previous run
   kfinal=999,       ! ending step counter for the AGCM
   agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
-                    !   0 -> just outputs the input variables 
+                    !   0 -> just outputs the input variables
                     !   1 -> if bails if there are inconsistencies
   newrun=0,
   levs1=49,
@@ -66,48 +66,17 @@
   lndcvr_offset="00000",! offset between model year and calendar year
 /
 
-! Used to pass information from the submission job into the model related to
-! the physical parameterizations that employ the tracer logic.
-
-&NLINFOLIST
-/
-
-! The following namelists are related to tiling
-
-! Tile indices (for land?)
-&ILTLIST
-  ILTGEN=1,
-/
-
-! Names for land(?) tiles?
-&NAMLTILIST
-  LTILNAM(1)=" GEN",
-/
-
-! Tile indices (for land water bodies?)
-&IKTLIST
-  IKTULK=1,
-  IKTRWT=2,
-  IKTRIC=3,
-/
-
-! Names for land water bodies? tiles?
-&NAMKTILIST
-  KTILNAM(1)=" ULK",
-  KTILNAM(2)=" RWT",
-  KTILNAM(3)=" RIC",
-/
-
-! Tile indices for ocean(?)
-&IWTLIST
-  IWTWAT=1,
-  IWTSIC=2,
-/
-
-! Names for ocean? tiles?
-&NAMWTILIST
-  WTILNAM(1)=" WAT",
-  WTILNAM(2)=" SIC",
+! The following namelist is related to surface tiling
+&SURFACE_TILES_LIST
+! Tile indices (for land)
+  iltgen=1,
+! Tile indices for in-land water bodies (un-resolved lakes, resolved water, and resolved ice)
+  iktulk=1,
+  iktrwt=2,
+  iktric=3,
+! Tile indices for ocean(open ocean and sea-ice)
+  iwtwat=1,
+  iwtsic=2,
 /
 
 ! Configurations related to tracers' attributes and corrections
