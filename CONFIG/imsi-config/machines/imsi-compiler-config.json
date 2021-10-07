@@ -1,0 +1,133 @@
+{
+    "compilers":{
+        "description":["Generic compiler settings are provded under 'compilers', while machine specific overrides are provided below.", 
+            "Model component specific overrides might occur within the models definition"],
+        "intel":{
+            "fortran":{
+                "FC" : "",
+                "LD" : "",
+                "FFLAGS":{
+                    "DEFAULT" : ["-traceback", "-fpp", "-D_IMPI_=4", "-Qoption,link,--noinhibit-exec", "-list", 
+                                 "-assume buffered_stdout,protect_parens", "-convert big_endian", "-threads", "-DIntelFTN"],
+                    "64BIT" : ["-r8 -i8"],
+                    "OPENMP" : ["-qopenmp"],
+                    "OPT"  : ["-O2 -mp1 -align array64byte"],
+                    "REPRO" : ["-O2 -fp-model precise"],
+                    "DEBUG" : ["-O0 -g -traceback"],
+                    "FLOAT_CONTROL" : ["-mp1 -fp-model strict"],
+                    "MOD" : ["-module"],
+                    "CPP" : ["-fpp"],
+                    "NETCDF" : [],
+                    "MPI" : [],
+                    "STATIC" : ["-static-intel"],
+                    "PIC" : ["-fpic"],
+                    "INCLUDE_DEFAULT" : ["-I."],
+                    "INCLUDE_ESMF" : []
+                    
+                },
+                "LDFLAGS" :{    
+                    "DEFAULT" : [],
+                    "ESMF" : [],
+                    "NETCDF" : []
+                }
+            },
+            "c":{
+                "CC" : "",
+                "CFLAGS" : []
+            },
+            "machine_specific": {
+                "banting":{
+                    "inherits_from":"",
+                    "fortran":{
+                        "FC" : "ftn",
+                        "LD" : "ftn",
+                        "FFLAGS":{
+                            "APPEND": {
+                                "DEFAULT" : ["-mkl","-D_Cray_XC30", "-assume buffered_stdout,protect_parens",
+                                    "-mkl"
+                                   ],
+                                "OPT"  : ["-axSKYLAKE-AVX512"],
+                                "INCLUDE_ESMF" : ["-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod", 
+                                                     "-I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include"]
+                            }
+                        },
+                        "LDFLAGS" :{   
+                            "APPEND":{     
+                                "ESMF" : ["-L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++"]
+                            }
+                        }
+                    },
+                    "c":{
+                        "CC" : "cc",
+                        "CFLAGS" : []
+                    }            
+                },
+                "daley":{
+                    "inherits_from":"banting"
+                },
+                "hpcr-vis":{
+                    "inherits_from":"banting"
+                }
+            }
+        },
+        "gnu":{
+            "fortran":{
+                "FC" : "mpifort",
+                "LD" : "mpifort",
+                "FFLAGS":{
+                    "DEFAULT" : ["-fbacktrace -cpp -fPIC -fconvert=big-endian -D_IMPI_=4 -static-libgfortran -mcmodel=medium",
+                                        "-fautomatic -pthread -w -std=legacy -finit-real=zero"    
+                                    ],
+                    "64BIT" : ["-fdefault-real-8 -fdefault-integer-8"],
+                    "OPENMP" : ["-fopenmp"],
+                    "OPT"  : ["-O3"],
+                    "REPRO" : ["-O3"],
+                    "DEBUG" : ["-O0 -g3"],
+                    "FLOAT_CONTROL" : [],
+                    "MOD" : ["-J"],
+                    "CPP" : ["-cpp"],
+                    "NETCDF" : [],
+                    "MPI" : [],
+                    "STATIC" : ["-static"],
+                    "PIC" : ["-fpic"],
+                    "INCLUDE_DEFAULT" : ["-I."],
+                    "INCLUDE_ESMF" : []
+                            }
+                },
+                "LDFLAGS" :{    
+                    "DEFAULT" : [],      
+                    "ESMF" : [],
+                    "NETCDF" : []
+                },
+            "c":{
+                "CC" : "gcc",
+                "CFLAGS" : []
+            },
+            "machine_specific": {
+                "container": {
+                    "fortran":{
+                        "FC" : "mpifort",
+                        "LD" : "mpifort",
+                        "FFLAGS":{
+                            "APPEND" :{
+                                "INCLUDE_DEFAULT" : ["-I -I/usr/include -I/usr/local/include -I/usr/local/mod"],
+                                "INCLUDE_ESMF" : []
+                            }
+                        },
+                        "LDFLAGS" :{     
+                            "DEFAULT" : ["-L/usr/local/lib -lmpich -lblas -llapack -static-libgfortran"],   
+                            "APPEND": {
+                                "ESMF" : ["-lesmf"],
+                                "NETCDF" : ["-lnetcdf  -lnetcdff -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -lnetcdf -flinker-output=exec"]
+                            }
+                        }
+                    },
+                    "c":{
+                        "CC" : "gcc",
+                        "CFLAGS" : []
+                    }
+                }
+            }
+        }
+    }  
+}
