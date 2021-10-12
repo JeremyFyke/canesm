@@ -610,6 +610,9 @@ module classicParams
   real, dimension(:), allocatable :: Fmax_leaf    !> Maximum flux from leaf nsc pool to leaf structural pool.
   real, dimension(:), allocatable :: Fmax_stem    !> Maximum flux from stem nsc pool to stem structural pool.
   real, dimension(:), allocatable :: Fmax_root    !> Maximum flux from root nsc pool to root structural pool.
+  real, dimension(:), allocatable :: Fmax_leaf_N  !> Maximum flux from leaf non-structural N pool to leaf structural N pool.
+  real, dimension(:), allocatable :: Fmax_stem_N  !> Maximum flux from stem non-structural N pool to stem structural N pool.
+  real, dimension(:), allocatable :: Fmax_root_N  !> Maximum flux from root non-structural N pool to root structural N pool.
   real, dimension(:), allocatable :: min_ns2t_l   !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
   real, dimension(:), allocatable :: min_ns2t_s   !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
   real, dimension(:), allocatable :: min_ns2t_r   !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
@@ -621,9 +624,10 @@ module classicParams
   ! nitrogen cycle parameters: -------------------------------------------------
   integer :: fertstd           !< start day of applying fertilizer (or end day if Southern Hemisphere)
   integer :: fertend           !< end day of applying fertilizer (or start day if Souther Hemisphere)
+  real :: k_redcoeff_vcmax     !< parameter describing reduction of V_cmax
   real :: bnfdpth              !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
-  real :: alpha_a              !< coeff. for anthropogenic BNF
-  real :: alpha_n              !< coeff. for natural BNF
+  real :: r_bnf_f              !< rate of free-living BNF
+  real :: C_cost_bnf_s         !< carbon cost of symbiotic BNF
   real :: topt_bnf             !< optimum temperature for BNF in degree C
   real :: nvol_coeff           !< coeff. for nitrogen volatilization
   real :: nh3atm               !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
@@ -660,6 +664,9 @@ module classicParams
   real, dimension(:), allocatable :: ngleafmasmax !> L pool's max for each PFT estimated from model values during normal growth mode.
   real, dimension(:), allocatable :: nstemmassmax !> S pool's max for each PFT estimated from model values during normal growth mode.
   real, dimension(:), allocatable :: nrootmassmax !> R pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(:), allocatable :: r_bnf_s      !< rate of symbiotic BNF for each PFT
+  real, dimension(:), allocatable :: max_frac_bnf      !< max. fraction of gleafmas_ns allocated to symbiotic BNF
+  real, dimension(:), allocatable :: b_bnf                !< intercept of symbiotic BNF
 
   ! Passed variables:
 
@@ -839,6 +846,9 @@ contains
              Fmax_leaf(kk), &
              Fmax_stem(kk), &
              Fmax_root(kk), &
+             Fmax_leaf_N(kk), &
+             Fmax_stem_N(kk), &
+             Fmax_root_N(kk), &
              min_ns2t_l(kk), &
              min_ns2t_s(kk), &
              min_ns2t_r(kk), &
@@ -858,6 +868,9 @@ contains
              c2n_rmin(kk), &
              alpha_vcmax(kk), &
              beta_vcmax(kk), &
+             r_bnf_s(kk), &
+             max_frac_bnf(kk), &
+             b_bnf(kk), &
              drlsrtmx_compete(kk))
 
     allocate(GROWYR(18,4,2), &
@@ -1164,6 +1177,9 @@ contains
         Fmax_leaf, &
         Fmax_stem, &
         Fmax_root, &
+        Fmax_leaf_N, &
+        Fmax_stem_N, &
+        Fmax_root_N, &
         min_ns2t_l, &
         min_ns2t_s, &
         min_ns2t_r, &
@@ -1183,11 +1199,15 @@ contains
         c2n_rmin, &
         alpha_vcmax, &
         beta_vcmax, &
+        r_bnf_s, &
+        max_frac_bnf, &
+        b_bnf, &
         fertstd, &
         fertend, &
+        k_redcoeff_vcmax, &
         bnfdpth, &
-        alpha_a, &
-        alpha_n, &
+        r_bnf_f, &
+        C_cost_bnf_s, &
         topt_bnf, &
         nvol_coeff, &
         nh3atm, &
