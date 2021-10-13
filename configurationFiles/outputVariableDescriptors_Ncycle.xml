@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<variableSet type="CLASS" version="1.2" created="2019/10/4">
+<variableSet type="CLASS" version="1.2" created="2021/10/14">
     <group type="class">
         <variable id="0" includeBareGround="false" dormant="false">
             <standardName>Net Shortwave Surface Radiation</standardName>
@@ -1151,6 +1151,18 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>rofnacc_d</nameInCode>
                 <units>[kg m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+        </variable>
+        <variable id="182" includeBareGround="false" dormant="false">
+            <standardName>Water Table Depth</standardName>
+            <longName>Depth is the vertical distance below the surface. The water table is the surface below which the soil is saturated with water such that all pore spaces are filled.</longName>
+            <shortName>wtd</shortName>
+            <defaultUnits>m</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>wtdacc_d</nameInCode>
+                <units>m</units>
             </variant>
         </variable>
     </group>
@@ -2648,18 +2660,6 @@
                 <nameInCode>fProductDecomp_mo_g</nameInCode>
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_yr_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_mo_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
         </variable>
         <variable id="94" includeBareGround="true" dormant="true">
             <standardName>Carbon Mass in Model Litter Pool per layer</standardName>
@@ -2877,36 +2877,6 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>cProduct_mo_g</nameInCode>
                 <units>kg C m$^{-2}$</units>
-            </variant>
-        </variable>
-        <variable id="113" includeBareGround="false" dormant="false">
-            <standardName>Decomposition out of Product Pools to CO2 in Atmosphere</standardName>
-            <longName>Flux of CO2 from product pools into the atmosphere. Examples of "forestry and agricultural products" are paper, cardboard, furniture, timber for construction, biofuels and food for both humans and livestock. Models that simulate land use changes have one or more pools of carbon that represent these products in order to conserve carbon and allow its eventual release into the atmosphere, for example, when the products decompose in landfill sites.</longName>
-            <shortName>fProductDecomp</shortName>
-            <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_yr_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_mo_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_yr_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>fProductDecomp_mo_g</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
     </group>

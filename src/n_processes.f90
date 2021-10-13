@@ -12,7 +12,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
-                       re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
+                       re_alloc_sr2l, ailcg, lfthrs, co2conc, & ! In
                        humtrsvg, ltresveg, & ! In
                        scresveg, psisat, bi, & ! In
                        ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
@@ -39,7 +39,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nmineralveg_humus, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
-
 
   use classicParams, only : ilg, ignd, ican, icc, iccp1, ctempfts, pi, fertstd, deltat, iccp2, &
                             fertend, zero, c2n_lmax, c2n_smax, c2n_rmax, min_ns2t_l, min_ns2t_s, min_ns2t_r, &
@@ -101,8 +100,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: re_alloc_sr2l  !< carbon from stem and root allocated to leaf during leaf onset for each PFT, \f$g C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: ailcg          !< green lai
   real,intent(in), dimension(ilg,icc) :: lfthrs         !< threshold lai to determine leaf status
-  real,intent(in), dimension(ilg) :: afrleaf_redu_nh    !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in), dimension(ilg) :: afrleaf_redu_sh    !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
   real,intent(in), dimension(ilg,icc) :: leafns2s       !< carbon flux from non-structural to structural leaf carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: stemns2s       !< carbon flux from non-structural to structural stem carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: rootns2s       !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
@@ -703,7 +700,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   call nuptake(il1, il2, sort, fcancmx, zbotw, delzw, & ! In
                thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, & ! In
                gleafmas, stemmass, rootmass, ngleafmas, nstemmass, & ! In
-               lfstatus, iday, afrleaf_redu_nh,  afrleaf_redu_sh, & ! In
+               lfstatus, iday, & ! In
                nrootmass, nh4_mass, no3_mass, & ! In/Out
                ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
                ndemandveg_wp_npp, nuptakeveg_p_nh4, & !Out
