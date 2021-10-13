@@ -72,6 +72,7 @@ contains
     logical, pointer :: inibioclim
     logical, pointer :: start_bare
     character(:), pointer :: metFileFss
+    character(:), pointer :: metFilefracFsf     !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     character(:), pointer :: metFileFdl
     character(:), pointer :: metFilePre
     character(:), pointer :: metFileTa
@@ -174,6 +175,7 @@ contains
         OBSWETFFile, &
         fixedYearOBSWETF, &
         metFileFss, &
+        metFilefracFsf, &
         metFileFdl, &
         metFilePre, &
         metFileTa, &
@@ -265,6 +267,7 @@ contains
     output_directory => c_switch%output_directory
     xmlFile         => c_switch%xmlFile
     metFileFss      => c_switch%metFileFss
+    metFilefracFsf  => c_switch%metFilefracFsf
     metFileFdl      => c_switch%metFileFdl
     metFilePre      => c_switch%metFilePre
     metFileTa       => c_switch%metFileTa
@@ -341,7 +344,7 @@ contains
     open(10,file = jobfile,action = 'read',status = 'old')
 
     read(10,nml = joboptions)
-
+    
     close(10)
 
     !> Parse the 2nd argument to get the domain that the simulation should be run over

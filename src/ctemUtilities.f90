@@ -39,7 +39,30 @@ contains
 
   end function genSortIndex
   !! @}
+  ! --------------------------------------------------------------------------------------------------------------------
+  !> \ingroup ctemutilities_genSortIndex
+  !! @{
+  !> Calculates the specific leaf area based on leaf life span.
+  function calcSLA(ipeatland,sort)
 
+    use classicParams, only : icc, lfespany, lfespany_peat, &
+                              ilg, specsla, abszero
+
+    implicit none
+
+    real :: calcSLA
+    integer, intent(in) :: ipeatland !< Peatland flag, non-peatlands are 0.
+    integer, intent(in) :: sort      !< index for correspondence between 9 pfts and the 12 values in parameters vectors
+
+    if (ipeatland /= 1 .and. ipeatland /= 2) then ! Uplands
+      calcSLA = 25.0 * (lfespany(sort) ** ( -0.50))
+    else ! peatlands
+      calcSLA = 25.0 * (lfespany_peat(sort) ** ( -0.50))
+    end if 
+    if (specsla(sort) > abszero) calcSLA = specsla(sort)
+
+  end function calcSLA
+  !! @}
   ! --------------------------------------------------------------------------------------------------------------------
   !> \ingroup ctemutilities_dayEndCTEMPreparation
   !! @{
@@ -312,8 +335,6 @@ contains
     thliqacc_t        => ctem_tile%thliqacc_t,          & !< real, dimension(:,:) : 
     thiceacc_t        => ctem_tile%thiceacc_t,          & !< real, dimension(:,:) : 
     vgbiomasrow       => vrot%vgbiomas,                 & !< real, dimension(:,:) : 
-    vgbiomasnsrow     => vrot%vgbiomas_ns,              & !< real, dimension(:,:) : 
-    vgbiomassrow      => vrot%vgbiomas_s,               & !< real, dimension(:,:) : 
     gavglairow        => vrot%gavglai,                  & !< real, dimension(:,:) : 
     gavgltmsrow       => vrot%gavgltms,                 & !< real, dimension(:,:) : 
     gavgscmsrow       => vrot%gavgscms,                 & !< real, dimension(:,:) : 
@@ -331,9 +352,6 @@ contains
     lmaxtrow          => vrot%lmaxt,                    & !< real, dimension(:,:,:) : 
     smaxtrow          => vrot%smaxt,                    & !< real, dimension(:,:,:) : 
     rmaxtrow          => vrot%rmaxt,                    & !< real, dimension(:,:,:) : 
-    lygleafmasmaxrow  => vrot%lygleafmasmax,            & !< real, dimension(:,:,:) : 
-    lystemmassmaxrow  => vrot%lystemmassmax,            & !< real, dimension(:,:,:) : 
-    lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) : 
     fcanrot           => class_rot%fcanrot,             & !< real, dimension(:,:,:) : 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
     gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
@@ -393,8 +411,6 @@ contains
     thliqacc_t(:,:) = 0.0
     thiceacc_t(:,:) = 0.0
     vgbiomasrow(:,:) = 0.0
-    vgbiomasnsrow(:,:) = 0.0
-    vgbiomassrow(:,:) = 0.0
     gavglairow(:,:) = 0.0
     gavgltmsrow(:,:) = 0.0
     gavgscmsrow(:,:) = 0.0
@@ -409,9 +425,6 @@ contains
     lmaxtrow(:,:,:) = 0.0
     smaxtrow(:,:,:) = 0.0
     rmaxtrow(:,:,:) = 0.0
-    lygleafmasmaxrow(:,:,:) = 0.0
-    lystemmassmaxrow(:,:,:) = 0.0
-    lyrootmassmaxrow(:,:,:) = 0.0
 
     do i = 1,nltest ! loop 115
       do m = 1,nmtest
@@ -420,12 +433,6 @@ contains
             vgbiomasrow(i,m) = vgbiomasrow(i,m) + fcancmxrow(i,m,j) * &
                                (gleafmasrow(i,m,j) + stemmassrow(i,m,j) + &
                                rootmassrow(i,m,j) + bleafmasrow(i,m,j))
-            vgbiomasnsrow(i,m) = vgbiomasnsrow(i,m) + fcancmxrow(i,m,j) * &
-                                  (gleafmas_NSrow(i,m,j) + stemmass_NSrow(i,m,j) + &
-                                  rootmass_NSrow(i,m,j))
-            vgbiomassrow(i,m) = vgbiomassrow(i,m) + fcancmxrow(i,m,j) * &
-                                 (gleafmassrow(i,m,j) + stemmasssrow(i,m,j) + &
-                                 rootmasssrow(i,m,j) + bleafmasrow(i,m,j))
              
             do k = 1,ignd
               gavgltmsrow(i,m)=gavgltmsrow(i,m)+fcancmxrow(i,m,j)* &
