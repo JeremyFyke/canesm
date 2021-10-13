@@ -332,7 +332,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
-             gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
+          gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
                             /gleafmas(i,j)
 
           ngleafmas_resorped = nresorp_coeff(sort(j)) * gleafltr_fr &

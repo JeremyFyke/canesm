@@ -101,8 +101,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(in), dimension(ilg,icc) :: re_alloc_sr2l  !< carbon from stem and root allocated to leaf during leaf onset for each PFT, \f$g C m^{-2} day^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: ailcg          !< green lai
   real,intent(in), dimension(ilg,icc) :: lfthrs         !< threshold lai to determine leaf status
-  real,intent(in), dimension(ilg) :: afrleaf_redu_nh    !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in), dimension(ilg) :: afrleaf_redu_sh    !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
   real,intent(in), dimension(ilg,icc) :: leafns2s       !< carbon flux from non-structural to structural leaf carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: stemns2s       !< carbon flux from non-structural to structural stem carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in), dimension(ilg,icc) :: rootns2s       !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$

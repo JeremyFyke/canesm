@@ -479,24 +479,32 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
          end if !before summer solstice
         end if ! lfstatus == 1
 
-        !! Update pools 
+        !! Update the non-structural pools and refind the total pool sizes
         gleafmas_ns(i,j) = gleafmas_ns(i,j) + re_alloc_sr2l(i,j) / 1000.
-        gleafmas(i,j)    = gleafmas(i,j)    + re_alloc_sr2l(i,j) / 1000.
+        !gleafmas(i,j)    = gleafmas(i,j)    + re_alloc_sr2l(i,j) / 1000.
+        gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
         stemmass_ns(i,j) = stemmass_ns(i,j) - re_alloc_s2l(i,j) / 1000.
-        stemmass(i,j)    = stemmass(i,j)    - re_alloc_s2l(i,j) / 1000.
+        !stemmass(i,j)    = stemmass(i,j)    - re_alloc_s2l(i,j) / 1000.
+        stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+
         rootmass_ns(i,j) = rootmass_ns(i,j) - re_alloc_r2l(i,j) / 1000.
-        rootmass(i,j)    = rootmass(i,j)    - re_alloc_r2l(i,j) / 1000.
+        !rootmass(i,j)    = rootmass(i,j)    - re_alloc_r2l(i,j) / 1000.
+        rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
  
         !! Undo the reallocation if it leads to negative pools
         if (gleafmas_ns(i,j) < 0.0 .or. gleafmas(i,j) < 0.0 .or.  &
             stemmass_ns(i,j) < 0.0 .or. stemmass(i,j) < 0.0 .or.  &
             rootmass_ns(i,j) < 0.0 .or. rootmass(i,j) < 0.0) then
             gleafmas_ns(i,j) = gleafmas_ns(i,j) - re_alloc_sr2l(i,j) / 1000.
-            gleafmas(i,j)    = gleafmas(i,j)    - re_alloc_sr2l(i,j)/ 1000.
+            !gleafmas(i,j)    = gleafmas(i,j)    - re_alloc_sr2l(i,j)/ 1000.
+             gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
             stemmass_ns(i,j) = stemmass_ns(i,j) + re_alloc_s2l(i,j) / 1000.
-            stemmass(i,j)    = stemmass(i,j)    + re_alloc_s2l(i,j) / 1000.
+            !stemmass(i,j)    = stemmass(i,j)    + re_alloc_s2l(i,j) / 1000.
+            stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
             rootmass_ns(i,j) = rootmass_ns(i,j) + re_alloc_r2l(i,j) / 1000.
-            rootmass(i,j)    = rootmass(i,j)    + re_alloc_r2l(i,j) / 1000.
+            !rootmass(i,j)    = rootmass(i,j)    + re_alloc_r2l(i,j) / 1000.
+            rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
             re_alloc_sr2l(i,j) = 0.0
             re_alloc_s2l(i,j)  = 0.0
             re_alloc_r2l(i,j)  = 0.0
@@ -1062,12 +1070,13 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       n = sort(j)
       do i = il1,il2
         if (fcancmx(i,j) > 0.0) then
-          gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
+          !gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
           gleafmas_ns(i,j) = gleafmas_ns(i,j) - nrmlloss_ns(i,j) - drgtloss_ns(i,j) &
                             - coldloss_ns(i,j)- daylgtloss_ns(i,j)
           gleafmas_s(i,j)  = gleafmas_s(i,j)  - nrmlloss_s(i,j)  - drgtloss_s(i,j) &
                             - coldloss_s(i,j) - daylgtloss_s(i,j)
-
+          gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
+          
           if (useTracer > 0) tracerGLeafMass(i,j) = tracerGLeafMass(i,j) - tracerNrmlLoss(i,j) &
               - tracerDrgtLoss(i,j) - tracerColdLoss(i,j)
 

@@ -38,7 +38,7 @@ contains
                         ailcg, ailcb, ailc, zolnc, rmatc, rmatctem, slai, bmasveg, & ! Out
                         cmasvegc, veghght, rootdpth, alvisc, alnirc, paic, slaic)    ! Out
 
-    use classicParams,    only : ignd, icc, ican, abszero, &
+    use classicParams,    only : ignd, icc, ican, abszero, epszero, &
                                  l2max, kk, eta , eta_peat, kappa, &
                                  kappa_peat, kn, lfespany, lfespany_peat, &
                                  fracbofg, specsla, abar, abar_peat, avertmas, &

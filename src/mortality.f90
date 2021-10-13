@@ -362,12 +362,15 @@ contains
       do m = reindexPFTs(j,1),reindexPFTs(j,2)
         do i = il1,il2
 
-          stemmass(i,m) = stemmass(i,m) - stemltrm(i,m)
+          !stemmass(i,m) = stemmass(i,m) - stemltrm(i,m)
           stemmass_ns(i,m) = stemmass_ns(i,m) - stemltrm_ns(i,m)
           stemmass_s(i,m) = stemmass_s(i,m) - stemltrm_s(i,m)
-          rootmass(i,m) = rootmass(i,m) - rootltrm(i,m)
+          stemmass(i,m) = stemmass_ns(i,m) + stemmass_s(i,m)
+          
+          !rootmass(i,m) = rootmass(i,m) - rootltrm(i,m)
           rootmass_ns(i,m) = rootmass_ns(i,m) - rootltrm_ns(i,m)
           rootmass_s(i,m) = rootmass_s(i,m) - rootltrm_s(i,m)
+          rootmass(i,m) = rootmass_ns(i,m) + rootmass_s(i,m)
 
           if (useTracer > 0) then ! Update the tracer pools if being used.
             tracerStemMass(i,m) = tracerStemMass(i,m) - tracerStemMort(i,m)
@@ -387,9 +390,12 @@ contains
 
           case ('NdlTr' , 'BdlTr', 'Crops', 'BdlSh')
 
-            gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
+            ! gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
             gleafmas_ns(i,m) = gleafmas_ns(i,m) - glealtrm_ns(i,m)
             gleafmas_s(i,m) = gleafmas_s(i,m) - glealtrm_s(i,m)
+
+            ! refind the total
+            gleafmas(i,m) = gleafmas_ns(i,m) + gleafmas_s(i,m)
 
             if (useTracer > 0) tracerGLeafMass(i,m) = tracerGLeafMass(i,m) - tracerGLeafMort(i,m)
 
@@ -401,9 +407,12 @@ contains
 
           case ('Grass')    ! grasses
 
-            gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
+            !gleafmas(i,m) = gleafmas(i,m) - glealtrm(i,m)
             gleafmas_ns(i,m) = gleafmas_ns(i,m) - glealtrm_ns(i,m)
             gleafmas_s(i,m) = gleafmas_s(i,m) - glealtrm_s(i,m)
+            ! refind the total
+            gleafmas(i,m) = gleafmas_ns(i,m) + gleafmas_s(i,m)
+            
             bleafmas(i,m) = bleafmas(i,m) + glealtrm(i,m)
             glealtrm(i,m) = 0.0
             glealtrm_ns(i,m) = 0.0
