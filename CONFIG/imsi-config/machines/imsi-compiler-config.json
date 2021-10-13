@@ -23,10 +23,10 @@
                     "PIC" : ["-fpic"],
                     "INCLUDE_DEFAULT" : ["-I."],
                     "INCLUDE_ESMF" : []
-                    
                 },
                 "LDFLAGS" :{    
-                    "DEFAULT" : [],
+                    "DEFAULT" : ["-mkl"],
+                    "OPENMP": ["-openmp"],
                     "ESMF" : [],
                     "NETCDF" : []
                 }
