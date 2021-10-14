@@ -138,7 +138,7 @@ fi
 #==================================
 # Setup the compilation environment
 #==================================
-compilation_env_file=config/computational_environment
+compilation_env_file=${PWD}/config/computational_environment
 source $compilation_env_file
 
 #==========================================================
@@ -294,8 +294,8 @@ cat > $2 << EOM
 %NCDF_INC            
 %NCDF_LIB            
 %FC                 ${FC}
-%FCFLAGS            -free ${FFLAGS_DEFAULT} ${FFLAGS_OPT}
-%FFLAGS             -fixed ${FFLAGS_DEFAULT} ${FFLAGS_OPT}
+%FCFLAGS            -free ${FFLAGS_DEFAULT} ${FFLAGS_64BIT_REAL} ${FFLAGS_OPT}
+%FFLAGS             -fixed ${FFLAGS_DEFAULT} ${FFLAGS_64BIT_REAL} ${FFLAGS_OPT}
 %LD                 ${LD}
 %LDFLAGS            ${LDFLAGS_DEFAULT}
 %FPPFLAGS           -P -C
@@ -318,7 +318,12 @@ if (( compile_nemo == 1 )) ; then
     # System. 
     make_to_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
     cp ${WRK_DIR}/config/arch-imsi.fcm ${canesm_src}/CanNEMO/nemo/ARCH
-
+    nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC
+    
+    # Annoyingly, build-nemo requires this. Think about soft linking them into the
+    # NEMO config directory, or getting rid of them.
+    cp ${cppdef_config_file}  ${WRK_DIR}/config/
+    cp ${cppdef_sizes_file}  ${WRK_DIR}/config/
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
@@ -364,6 +369,7 @@ fi
 #============================================
 # Make sure all desired targets were created
 #============================================
+
 function is_file_or_valid_link(){
     local obj
     local exit_status

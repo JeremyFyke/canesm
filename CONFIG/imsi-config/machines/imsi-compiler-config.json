@@ -8,7 +8,9 @@
                 "LD" : "",
                 "FFLAGS":{
                     "DEFAULT" : ["-traceback", "-fpp", "-D_IMPI_=4", "-Qoption,link,--noinhibit-exec", "-list", 
-                                 "-assume buffered_stdout,protect_parens", "-convert big_endian", "-threads", "-DIntelFTN"],
+                                 "-convert big_endian", "-threads", "-DIntelFTN"],
+                    "64BIT_REAL" : ["-r8"],
+                    "64BIT_INT" : ["-i8"],
                     "64BIT" : ["-r8 -i8"],
                     "OPENMP" : ["-qopenmp"],
                     "OPT"  : ["-O2 -mp1 -align array64byte"],
