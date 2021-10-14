@@ -2,7 +2,7 @@
 #==============
 
 # Get the defined compiler options from imsi
-. compilation_template_*
+include compilation_template
 
 
 # Set potential optimization levels
@@ -52,9 +52,9 @@ ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
 
-INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
+INCLUDE_FLAGS = $(FFLAGS_INCLUDE_DEFAULT)
 ifeq ($(COMPILE_WITH_ESMF),1)
-INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
+INCLUDE_FLAGS += $(FFLAGS_INCLUDE_ESMF)
 endif
 
 # append to FFLAGS

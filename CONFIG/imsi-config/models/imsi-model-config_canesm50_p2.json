@@ -30,7 +30,8 @@
                         "cppdef_sizes.h" :{
                             "add_keys" : {},
                             "rm_keys" : {}
-                        }
+                        },
+                        "mkmf.template" :{}
                     },
                     "input_files" : {
                         "OLDRS":"",
@@ -70,7 +71,8 @@
                         "../../atm/CanAM50_T63L48/cppdef_sizes.h" :{
                             "add_keys" : {},
                             "rm_keys" : {}
-                        }
+                        },
+                        "../../atm/CanAM50_T63L48/mkmf.template" :{}
                     },
                     "input_files" : {"cpl_restart.nc":""}
                 },
