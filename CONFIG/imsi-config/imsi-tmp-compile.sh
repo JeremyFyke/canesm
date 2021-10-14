@@ -322,8 +322,8 @@ if (( compile_nemo == 1 )) ; then
     
     # Annoyingly, build-nemo requires this. Think about soft linking them into the
     # NEMO config directory, or getting rid of them.
-    cp ${cppdef_config_file}  ${WRK_DIR}/config/
-    cp ${cppdef_sizes_file}  ${WRK_DIR}/config/
+    ln -sf ${cppdef_config_file}  ${WRK_DIR}/config/CanNEMO/compilation
+    ln -sf ${cppdef_sizes_file}  ${WRK_DIR}/config/CanNEMO/compilation
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
