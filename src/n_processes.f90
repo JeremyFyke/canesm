@@ -12,7 +12,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
-                       re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
+                       re_alloc_sr2l, ailcg, lfthrs, co2conc, & ! In
                        humtrsvg, ltresveg, & ! In
                        scresveg, psisat, bi, & ! In
                        ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
@@ -39,7 +39,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nmineralveg_humus, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
-
 
   use classicParams, only : ilg, ignd, ican, icc, iccp1, ctempfts, pi, fertstd, deltat, iccp2, &
                             fertend, zero, c2n_lmax, c2n_smax, c2n_rmax, min_ns2t_l, min_ns2t_s, min_ns2t_r, &

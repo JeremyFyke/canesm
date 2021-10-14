@@ -530,10 +530,10 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                              BETA_VCMAX(SORT(M))
                if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
                   VCMAX0(I,M) = MAX(VCMAX0(I,M),0.5 * VMAX(SORT(M)))
-                  VCMAX0(I,M) = MIN(VCMAX0(I,M),2.0 * VMAX(SORT(M)))
+                  VCMAX0(I,M) = MIN(VCMAX0(I,M),1.5 * VMAX(SORT(M)))
                else !peatlands
                   VCMAX0(I,M) = MAX(VCMAX0(I,M),0.5 * VMAX_peat(SORT(M)))
-                  VCMAX0(I,M) = MIN(VCMAX0(I,M),2.0 * VMAX_peat(SORT(M)))
+                  VCMAX0(I,M) = MIN(VCMAX0(I,M),1.5 * VMAX_peat(SORT(M)))
                end if 
                if (REDCOEFF_VCMAX(I,M) /= 0.0) VCMAX0(I,M) = VCMAX0(I,M) * REDCOEFF_VCMAX(I,M)
 

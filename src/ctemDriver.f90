@@ -598,8 +598,6 @@ contains
        no3_mass_g(i) = 0.0
        do j = 1,icc
            vgbiomas_veg(i,j) = 0.0
-           vgbiomasns_veg(i,j) = 0.0
-           vgbiomass_veg(i,j) = 0.0
        end do
     end do
 
@@ -1100,7 +1098,7 @@ contains
                        stemmass_ns, stemmass_s, rootmass, rootmass_ns, rootmass_s, & ! In
                        litrmass, soilcmas, leafns2s, stemns2s, rootns2s, & ! In
                        tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! In
-                       re_alloc_sr2l, ailcg, lfthrs, co2conc, afrleaf_redu_nh, afrleaf_redu_sh, & ! In
+                       re_alloc_sr2l, ailcg, lfthrs, co2conc, & ! In
                        humtrsvg, ltresveg, & ! In
                        scresveg, psisat, bi, & ! In
                        ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
@@ -1127,7 +1125,6 @@ contains
                        nmineralveg_humus, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
-
     end if ! N cycle
 
     ! Final error check to make sure the non-structural and structural
