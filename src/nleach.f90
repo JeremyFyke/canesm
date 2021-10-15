@@ -2,7 +2,7 @@
 !! Calculates N leaching from NO3-. 
 !> @author A. Asaadi
 
-subroutine leaching(il1, il2, spinfast, ROFB, & ! In
+subroutine leaching(il1, il2, ROFB, & ! In
                     no3_mass, & ! In/Out
                     nleachveg) ! Out
 
@@ -15,7 +15,6 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
 
   integer,intent(in) :: il1       !< il1=1
   integer,intent(in) :: il2       !< il2=ilg (no. of grid cells in latitude circle)
-  integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   real,intent(in),dimension(ilg) :: ROFB                !< base flow from bottom of soil column, \f$kg H2O m^{-2} s^{-1}\f$ 
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(out),dimension(ilg,iccp1)   :: nleachveg  !< leaching from NO3-, \f$g N m^{-2} day^{-1}\f$
@@ -48,7 +47,7 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
 
         !! Updating NO3- and check conservation
         no3_mass_in(i,j) = no3_mass(i,j)
-        no3_mass(i,j) = no3_mass(i,j) - real(spinfast) * nleachveg(i,j)
+        no3_mass(i,j) = no3_mass(i,j) - nleachveg(i,j)
 
         !! Adjusting to prevent negative no3_mass(i,j)
         if (no3_mass(i,j) .lt. 0.0) then
@@ -56,7 +55,7 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
            write(*,*)'no3_mass(i,j)  = ',no3_mass(i,j)
            write(*,*)'nleachveg(i,j) = ',nleachveg(i,j)
            write(*,*)'adjusting to prevent negative no3_mass(i,j)'
-           temp = real(spinfast) * nleachveg(i,j)
+           temp = nleachveg(i,j)
            nleachveg(i,j) = nleachveg(i,j) - nleachveg(i,j) &
                             * abs(no3_mass(i,j) / temp)
            no3_mass(i,j)  = 0.0
@@ -64,8 +63,7 @@ subroutine leaching(il1, il2, spinfast, ROFB, & ! In
         end if
 
         !! Checking conservation for no3_mass(i,j)
-        if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) >  ntolerance  &
-                                                        .and. spinfast == 1) then
+        if ( (no3_mass_in(i,j) - no3_mass(i,j) - nleachveg(i,j)) >  ntolerance) then
            write(*,*)'imbalance in NO3- in leaching &
                       subroutine at (i)=',i,'pft=',j  !j=10 is bareground
            call errorHandler('nleach', - 2)

@@ -19,7 +19,7 @@ contains
   subroutine disturb (thliq, THLW, THFC, uwind, useTracer, & ! In
                       vwind, lightng, fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
-                      grclarea, thice, popdin, lucemcom, & ! In
+                      grclarea, thice, popdin, lucemcom, lucemnom, & ! In
                       dofire, currlat, iday, fsnow, & ! In
                       stemmass, stemmass_ns, stemmass_s, & ! In/Out
                       rootmass, rootmass_ns, rootmass_s, & ! In/Out
@@ -119,7 +119,8 @@ contains
     real, intent(in) :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
-    real, intent(in) :: lucemcom(ilg)     !< land use change (luc) related combustion emission losses, \f$u-mol co2/m2.sec\f$
+    real, intent(in) :: lucemcom(ilg)     !< land use change (luc) carbon related combustion emission losses, \f$u-mol co2/m2.sec\f$
+    real, intent(in) :: lucemnom(ilg)     !< land use change (luc) nitrogen related combustion emission losses, \f$g n/m^2\f$
     real, intent(in) :: currlat(ilg)      !<
     real, intent(in) :: fsnow(ilg)        !< fraction of snow simulated by class
 
@@ -909,16 +910,13 @@ contains
 
         if (Ncycle_on) then 
           ! Change (Kg {species} / m2 / s) to g {species} / m2 / s
-          ! N lucemcom(i) is already added to the nlitrmass in landuseChangeMod.f90
 
-          tot_emit     = tot_emit - (lucemcom(i) / 963.62 * 1000.0)
-          tot_emit_dom = tot_emit / c2dom
-          emit_nox(i,j) = emif_nox(n) * tot_emit_dom * 1.1574e-8
-          emit_n2o(i,j) = emif_n2o(n) * tot_emit_dom * 1.1574e-8
+          emit_nox(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
+          emit_n2o(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
 
-          if ((nlitrmass(i,j) > (emit_nox(i,j) + emit_n2o(i,j))*1000.0)) then
-             nlitrmass(i,j) = nlitrmass(i,j) - (emit_nox(i,j) + emit_n2o(i,j)) * 1000.0
-          end if
+          !if ((nlitrmass(i,j) > (emit_nox(i,j) + emit_n2o(i,j))*1000.0)) then
+          !   nlitrmass(i,j) = nlitrmass(i,j) - (emit_nox(i,j) + emit_n2o(i,j)) * 1000.0
+          !end if
 
         end if !Ncycle_on
  
