@@ -5,6 +5,7 @@ module readJobOpts
   implicit none
 
   public :: readFromJobOptions
+  public :: readOptions
   public :: parsecoords
 
 contains
@@ -12,19 +13,80 @@ contains
   ! ---------------------------------------------------
   !> \ingroup readjobopts_readFromJobOptions
   !! @{
-  !> Reads from the joboptions file, assigns the model switches, and determines the geographic domain
-  !! of the simulation. All switches are described in the configurationFiles/template_job_options_file.txt file
-  !! and also the user manual (housed in type ctem_switches in ctemStateVars.f90.
-  !> @author Joe Melton
+  !> Opens the joboptions file, calls readOptions, and determines the geographic domain
+  !! of the simulation. 
+  !> @author Joe Melton, Ed Chan
 
   subroutine readFromJobOptions
 
     use outputManager, only : myDomain
+
+    implicit none
+
+    character(350) :: jobfile
+    character(350) :: argbuff
+    integer :: argcount, iargc
+
+    !-------------------------
+    ! read the joboptions
+
+    argcount = iargc()
+
+    if (argcount /= 2) then
+      write( * , * )'Usage is as follows'
+      write( * , * )' '
+      write( * , * )'bin/CLASSIC joboptions_file longitude/{longitude}/latitude/{latitude}'
+      write( * , * )' '
+      write( * , * )' - joboptions_file - an example is '
+      write( * , * )'  configurationFiles/template_job_options_file.txt.'
+      write( * , * )' '
+      write( * , * )' - longitude/latitude '
+      write( * , * )'  e.g. 105.23/40.91 '
+      write( * , * )' '
+      write( * , * )' * OR * '
+      write( * , * )' if you wish to run a region then you give '
+      write( * , * )' the corners of the box you wish to run '
+      write( * , * )' '
+      write( * , * )' - longitude/longitude/latitude/latitude '
+      write( * , * )'  e.g. 90/105/30/45'
+      write( * , * )' '
+      write( * , * )' ** If you are running a projected grid you must'
+      write( * , * )' use the grid cell indices, not coordinates !** '
+      write( * , * )' '
+      stop
+    end if
+
+    !> Argument 1 is the jobfile, which is openned and the namelist is read
+    call getarg(1,jobfile)
+
+    open(10,file = jobfile,action = 'read',status = 'old')
+    call readOptions(10)
+    close(10)
+
+    !> Parse the 2nd argument to get the domain that the simulation should be run over
+    call getarg(2, argbuff)
+    call parsecoords(argbuff, myDomain%domainBounds)
+
+  end subroutine readFromJobOptions
+  !! @}
+  ! ----------------------------------------------------------------------------------
+
+  !> \ingroup readOptions_readFromJobOptions
+  !! @{
+  !> Reads from the joboptions file and assigns the model switches. 
+  !! All switches are described in the configurationFiles/template_job_options_file.txt file
+  !! and also the user manual (housed in type ctem_switches in ctemStateVars.f90).
+  !> @author Joe Melton, Ed Chan
+
+  subroutine readOptions(input_unit)
+
     use ctemStateVars, only : c_switch
     use classicParams, only : runParamsFile, PFTCompetitionSwitch, &
                               zbldJobOpt, zrfhJobOpt, zrfmJobOpt
-
     implicit none
+
+    integer :: input_unit 
+    real :: ZBLD, ZRFH, ZRFM
 
     ! -------------
 
@@ -124,11 +186,6 @@ contains
     logical, pointer :: doHhOutput    !< Switch for making half hourly output files
     logical, pointer :: doChecksums
     character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
-
-    character(350) :: jobfile
-    character(350) :: argbuff
-    integer :: argcount, iargc
-    real :: ZBLD, ZRFH, ZRFM
 
     ! Order of the namelist and order in the file don't have to match.
 
@@ -309,47 +366,8 @@ contains
     doChecksums     => c_switch%doChecksums
     Comment         => c_switch%Comment
 
-    !-------------------------
-    ! read the joboptions
-
-    argcount = iargc()
-
-    if (argcount /= 2) then
-      write( * , * )'Usage is as follows'
-      write( * , * )' '
-      write( * , * )'bin/CLASSIC joboptions_file longitude/{longitude}/latitude/{latitude}'
-      write( * , * )' '
-      write( * , * )' - joboptions_file - an example is '
-      write( * , * )'  configurationFiles/template_job_options_file.txt.'
-      write( * , * )' '
-      write( * , * )' - longitude/latitude '
-      write( * , * )'  e.g. 105.23/40.91 '
-      write( * , * )' '
-      write( * , * )' * OR * '
-      write( * , * )' if you wish to run a region then you give '
-      write( * , * )' the corners of the box you wish to run '
-      write( * , * )' '
-      write( * , * )' - longitude/longitude/latitude/latitude '
-      write( * , * )'  e.g. 90/105/30/45'
-      write( * , * )' '
-      write( * , * )' ** If you are running a projected grid you must'
-      write( * , * )' use the grid cell indices, not coordinates !** '
-      write( * , * )' '
-      stop
-    end if
-
-    !> Argument 1 is the jobfile, which is openned and the namelist is read
-    call getarg(1,jobfile)
-
-    open(10,file = jobfile,action = 'read',status = 'old')
-
-    read(10,nml = joboptions)
-    
-    close(10)
-
-    !> Parse the 2nd argument to get the domain that the simulation should be run over
-    call getarg(2, argbuff)
-    call parsecoords(argbuff, myDomain%domainBounds)
+    ! Read the options.
+    read(input_unit,nml = joboptions)
 
     ! Assign some vars that are passed out
     runParamsFile = runparams_file
@@ -358,7 +376,7 @@ contains
     zrfhJobOpt = ZRFH
     zrfmJobOpt = ZRFM
 
-  end subroutine readFromJobOptions
+  end subroutine readOptions
   !! @}
   ! ----------------------------------------------------------------------------------
 

@@ -1280,7 +1280,7 @@ contains
   !! @{
   !>  Read in a model input from a netcdf file and store the file's time array
   !! as well as the input values into memory.
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine getInput (inputRequested, longitude, latitude, projLonInd, projLatInd)
 
@@ -1288,7 +1288,6 @@ contains
     use generalUtils,  only : findLeapYears
     use ctemStateVars, only : c_switch, vrot, tracer
     use classicParams, only : icc, nmos
-    !use outputManager, only : checkForTime
     use tracerModule, only : convertTracerUnits
 
     implicit none
@@ -1360,7 +1359,6 @@ contains
       lengthOfFile = ncGetDimLen(co2id, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(CO2id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(CO2id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1373,7 +1371,6 @@ contains
       if (transientCO2) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain first requested year')
 
@@ -1381,7 +1378,6 @@ contains
         ! in this case metloop is >1 but transientCO2 is true. So grab the full length of the CO2 file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1399,7 +1395,6 @@ contains
         CO2Time = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCO2))
         arrindex = fndloc(fileTime,real(fixedYearCO2,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain requested year')
 
@@ -1417,7 +1412,6 @@ contains
       allocate(fileTime(lengthOfFile))
       allocate(tracerCO2Time(lengthOfFile))
 
-      !fileTime = ncGet1DVar(tracerCO2id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(tracerCO2id, 'time', start = 1, count = lengthOfFile)
 
       if (useTracer == 2) then
@@ -1449,7 +1443,6 @@ contains
 
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,real(tracerCO2Time),real(fixedYearCO2))
         arrindex = fndloc(tracerCO2Time,readMetStartYear,1)
         if (arrindex == 0) stop ('getInput says: The tracer CO2 file does not contain requested year')
 
@@ -1469,7 +1462,6 @@ contains
       lengthOfFile = ncGetDimLen(ch4id, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(ch4id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(ch4id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1481,14 +1473,12 @@ contains
 
       if (transientCH4) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain first requested year')
         ! Sometimes it is correct to have transient CH4 but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientCH4 is true. So grab the full length of the CH4 file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1506,7 +1496,6 @@ contains
         CH4Time = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCH4))
         arrindex = fndloc(fileTime,real(fixedYearCH4,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain requested year')
 
@@ -1523,7 +1512,6 @@ contains
       lengthOfFile = ncGetDimLen(popid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(popid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(popid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1544,14 +1532,12 @@ contains
 
       if (transientPOPD) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
         ! Sometimes it is correct to have transient POPD but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientPOPD is true. So grab the full length of the POPD file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1569,7 +1555,6 @@ contains
         POPDTime = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearPOPD))
         arrindex = fndloc(fileTime,real(fixedYearPOPD,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain requested year')
 
@@ -1584,7 +1569,6 @@ contains
       lengthOfFile = ncGetDimLen(lghtid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(lghtid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(lghtid, 'time', start = 1, count = lengthOfFile)
 
       ! The lightning file is daily (expected format is "day as %Y%m%d.%f")
@@ -1613,10 +1597,8 @@ contains
         startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
-        !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
         arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
@@ -1633,7 +1615,6 @@ contains
         ! Assume we are grabbing from day 1
         startTime = real(fixedYearLGHT,kind=r8) * 10000. + 1. * 100. + 1.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain requested year')
 
@@ -1658,7 +1639,6 @@ contains
       lengthOfFile = ncGetDimLen(lucid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(lucid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(lucid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1683,14 +1663,12 @@ contains
 
       if (lnduseon) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain first requested year')
         ! Sometimes it is correct to have transient LUC but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but lnduseon is true. So grab the full length of the LUC file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1707,7 +1685,6 @@ contains
         LUCTime = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearLUC))
         arrindex = fndloc(fileTime,real(fixedYearLUC,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain requested year')
 
@@ -1726,7 +1703,6 @@ contains
       lengthOfFile = ncGetDimLen(obswetid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(obswetid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(obswetid, 'time', start = 1, count = lengthOfFile)
 
       ! The obswetf file is daily (expected format is "day as %Y%m%d.%f")
@@ -1753,10 +1729,8 @@ contains
         startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain first requested day')
-        !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
         arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
@@ -1774,7 +1748,6 @@ contains
         startTime = real(fixedYearOBSWETF,kind=r8) * 10000. + 1. * 100. + 1.
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain requested year')
 
@@ -1798,7 +1771,6 @@ contains
       lengthOfFile = ncGetDimLen(ferid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(ferid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(ferid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1820,7 +1792,6 @@ contains
       if (fertilizeron .and. transientFER) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
 
@@ -1828,7 +1799,6 @@ contains
         ! in this case metloop is >1 but transientFER is true. So grab the full length of the FER file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1847,7 +1817,6 @@ contains
       else
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearFER))
         arrindex = fndloc(fileTime,real(fixedYearFER,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
         ! We read in only the suggested year
@@ -1861,7 +1830,6 @@ contains
       lengthOfFile = ncGetDimLen(depid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(depid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(depid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1883,7 +1851,6 @@ contains
       if (depositionon .and. transientDEP) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
 
@@ -1891,7 +1858,6 @@ contains
         ! in this case metloop is >1 but transientDEP is true. So grab the full length of the DEP file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1910,7 +1876,6 @@ contains
       else
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearDEP))
         arrindex = fndloc(fileTime,real(fixedYearDEP,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
         ! We read in only the suggested year
@@ -1935,11 +1900,10 @@ contains
   !> \ingroup modelstatedrivers_updateInput
   !! @{
   !> Update the input field variable based on the present model timestep
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
-    !use outputManager, only : checkForTime
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
     use classicParams, only : nmos
     use generalUtils,  only : abandonCell
@@ -1981,10 +1945,7 @@ contains
 
     case ('CO2')
 
-      !lengthTime = size(CO2Time)
-      
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(CO2Time),real(yearNeeded))
       arrindex = fndloc(CO2Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -1996,10 +1957,7 @@ contains
 
     case ('tracerCO2')
 
-      !lengthTime = size(tracerCO2Time)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(tracerCO2Time),real(yearNeeded))
       arrindex = fndloc(tracerCO2Time,yearNeeded,1)
 
       if (arrindex == 0) then
@@ -2015,10 +1973,7 @@ contains
 
     case ('CH4')
 
-      !lengthTime = size(CH4Time)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(CH4Time),real(yearNeeded))
       arrindex = fndloc(CH4Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2030,10 +1985,7 @@ contains
 
     case ('POPD')
 
-      !lengthTime = size(POPDTime)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(POPDTime),real(yearNeeded))
       arrindex = fndloc(POPDTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2045,10 +1997,7 @@ contains
 
     case ('LUC')
 
-      !lengthTime = size(LUCTime)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(LUCTime),real(yearNeeded))
       arrindex = fndloc(LUCTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2062,9 +2011,7 @@ contains
 
     case ('FER') ! Nitrogen Fertilizer
       if (fertilizeron .and. transientFER) then
-        !lengthTime = size(FERTime)
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
         arrindex = fndloc(FERTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
@@ -2076,9 +2023,7 @@ contains
       end if
     case ('DEP') ! Nitrogen Deposition
       if (depositionon .and. transientDEP) then ! Deposition
-        !lengthTime = size(DEPTime)
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthTime,real(DEPTime),real(yearNeeded))
         arrindex = fndloc(DEPTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
@@ -2094,8 +2039,6 @@ contains
       ! This file is daily so we need to find the day we are looking for.
       ! imonth is starting at 0 so add 1 always.
 
-      !lengthTime = size(LGHTTime)
-
       if (transientLGHT) then
         LGHTTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
       else ! we only need the day
@@ -2103,7 +2046,6 @@ contains
       end if
 
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,timeWritten64=LGHTTime,timeStamp64=LGHTTimeNow)
       arrindex = fndloc(LGHTTime,LGHTTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') LGHTTimeNow
@@ -2122,8 +2064,6 @@ contains
       ! This file is daily so we need to find the day we are looking for.
       ! imonth is starting at 0 so add 1 always.
 
-      !lengthTime = size(OBSWETFTime)
-
       if (transientOBSWETF) then
         OBSWTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
       else ! we only need the day
@@ -2131,7 +2071,6 @@ contains
       end if
 
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,timeWritten64=OBSWETFTime,timeStamp64=OBSWTimeNow)
       arrindex = fndloc(OBSWETFTime,OBSWTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2161,7 +2100,7 @@ contains
   !> Read in the meteorological input from a netcdf file
   !! It is **very** important that the files are chunked correctly (for global and regional runs).
   !! There is an orders of magnitude slow-up otherwise !
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine getMet (longitude, latitude, nday, projLonInd, projLatInd)
 
@@ -2184,7 +2123,6 @@ contains
     integer :: lengthOfFile
     integer :: lonloc, latloc, i
     real(r8), dimension(:), allocatable :: fileTime
-    !real, dimension(:), allocatable :: tempTime
     integer :: validTimestep
     integer :: firstIndex, lastIndex
     real, dimension(5) :: firstTime, secondTime
@@ -2205,7 +2143,6 @@ contains
     ! across all met files!
     lengthOfFile = ncGetDimLen(metFssId, 'time')
     allocate(fileTime(lengthOfFile))
-    !fileTime = ncGet1DVar(metFssId, 'time', start = [1], count = [lengthOfFile])
     fileTime = ncGetTime(metFssId, 'time', start = 1, count = lengthOfFile)
 
     ! Construct the time bounds that we will look for in the file.
@@ -2226,23 +2163,6 @@ contains
       print * ,'as it appears to be in conflict with your met file'
       call errorHandler('modelStateDrivers:getMet', - 1)
     endif
-
-    ! Now we read in and append the metTime the timesteps from the time variable of the met file. This
-    ! uses the intrinsic move_alloc, but it simply appends to the array.
-    !allocate(metTime(0))
-    !validTimestep = 0
-    !firstIndex = 999999999 ! set to large value
-
-    !do i = 1,lengthOfFile
-    !  if (fileTime(i) >= timeStart .and. fileTime(i) <= timeEnd) then
-    !    validTimestep = validTimestep + 1
-    !    allocate(tempTime(validTimestep))
-    !    tempTime(1:validTimestep - 1) = metTime(1 : validTimestep - 1)
-    !    call move_alloc(tempTime,metTime)
-    !    metTime(validTimestep) = fileTime(i)
-    !    firstIndex = min(firstIndex,i)
-    !  end if
-    !end do
 
     ! Find the array indices closest to the given start/end times
     ! and use these to extract the times from the time variable of the met file.
@@ -2359,17 +2279,18 @@ contains
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
     fracFSFROW => class_rot%fracFSFROW, & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$ 
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    FDLROT => class_rot%FDLROT,      & !< real, dimension(:,:) : Downwelling longwave sky radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
     PRESROW => class_rot%PRESROW,     & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
-    FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
     VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
     VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
-    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
     )
 
     metDone = .false.
@@ -2430,14 +2351,15 @@ contains
 
     i = 1 ! always 1 offline
 
-    FSVHROW(I) = 0.5 * FSSROW(I)
-    FSIHROW(I) = 0.5 * FSSROW(I)
+    FDLROT(I,:) = FDLROW(I)
+    FSVHROW(I,:) = 0.5 * FSSROW(I)
+    FSIHROW(I,:) = 0.5 * FSSROW(I)
     TAROW(I) = TAROW(I) + TFREZ
     ULROW(I) = UVROW(I)
     VLROW(I) = 0.0
     VMODROW(I) = UVROW(I)
-    FSSBROL(I,1) = FSVHROW(I)
-    FSSBROL(I,2) = FSIHROW(I)
+    FSSBROL(I,:,1) = FSVHROW(I,:)
+    FSSBROL(I,:,2) = FSIHROW(I,:)
 
     !if (allocated(metfracFsf)) then
       ! If we have the diffuse radiation read in from an external file, we could assign it to the 

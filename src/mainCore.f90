@@ -467,9 +467,9 @@ contains
     DLONROW => class_rot%DLONROW,                       & !< real, dimension(:) : 
     DLATROW => class_rot%DLATROW,                       & !< real, dimension(:) : 
     FCLOROW => class_rot%FCLOROW,                       & !< real, dimension(:) : Fractional cloud cover [ ] 
-    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : 
-    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FDLROT => class_rot%FDLROT,                         & !< real, dimension(:) : 
+    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
@@ -497,11 +497,11 @@ contains
     ZRFHROW => class_rot%ZRFHROW,                       & !< real, dimension(:) : 
     ZRFMROW => class_rot%ZRFMROW,                       & !< real, dimension(:) : 
     UVROW => class_rot%UVROW,                           & !< real, dimension(:) : Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
-    XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:) : Fraction of diffused radiation 
+    XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:,:) : Fraction of diffused radiation 
     Z0ORROW => class_rot%Z0ORROW,                       & !< real, dimension(:) : The orographic roughness length 
-    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    !FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
     PRENROW => class_rot%PRENROW,                       & !< real, dimension(:) : 
-    CLDTROW => class_rot%CLDTROW,                       & !< real, dimension(:) : 
+    !CLDTROW => class_rot%CLDTROW,                       & !< real, dimension(:) : 
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
@@ -671,10 +671,9 @@ contains
     ! These are allocated the dimension: 'nlat,nmos,nbs'
     SALBROT => class_rot%SALBROT,                       & !< real, dimension(:,:,:)  : 
     CSALROT => class_rot%CSALROT,                       & !< real, dimension(:,:,:)  : 
-
-    FSDBROL => class_rot%FSDBROL,                       & !< real(nlat,nbs) : Direct solar radiation in each modelled wavelength band  [W m-2]
-    FSFBROL => class_rot%FSFBROL,                       & !< real(nlat,nbs) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
-    FSSBROL => class_rot%FSSBROL,                       & !< real(nlat,nbs) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSDBROL => class_rot%FSDBROL,                       & !< real(nlat,nmos,nbs) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSFBROL => class_rot%FSFBROL,                       & !< real(nlat,nmos,nbs) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,                       & !< real(nlat,nmos,nbs) : Total solar radiation in each modelled wavelength band  [W m-2]
 
     ! These are allocated the dimension: 'nlat,nmos,6,50'
     ITCTROT => class_rot%ITCTROT,                       & !< integer, dimension(:,:,:,:) : 
@@ -1711,7 +1710,7 @@ contains
                      AGIDROT, ISNDROT, RADJROW, ZBLDROW, Z0ORROW, &
                      ZRFMROW, ZRFHROW, ZDMROW, ZDHROW, FSVHROW, &
                      FSIHROW, FSDBROL, FSFBROL, FSSBROL, CSZROW, &
-                     FSGROL, FLGROL, FDLROW, ULROW, VLROW, &
+                     FSGROL, FLGROL, FDLROT, ULROW, VLROW, &
                      TAROW, QAROW, PRESROW, PREROW, PADRROW, &
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
