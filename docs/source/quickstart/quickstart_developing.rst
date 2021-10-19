@@ -1,14 +1,12 @@
-Modifying CanESM
+Modifying CanESM 
 ================
-
-This content is adapted from the `Developing_readme.md` in the CanESM super repository.
 
 Introduction
 ++++++++++++
 
-This document describes the basic steps required to modify the CanESM repository.
-It should be noted that, as described in the :ref:`CanESM version control
-guidance <Forking Workflow>`, the ``CanESM`` repository is built
+This document describes the fundamental steps required to modify the CanESM repository.
+Further details can be found in :ref:`CanESM version control <CanESM version control>`.
+It should be noted that the ``CanESM`` repository is built
 as a "super-repo", where various components are tracked as "sub-repositories"
 or "submodules". To help interact with these submodules, special ``git s*`` scripts
 have been added to the super-repo, under ``CCCma_tools/tools``, and are shown below
@@ -18,10 +16,19 @@ described :ref:`here <The S-Scripts>`.
 Making Changes
 ++++++++++++++
 
+.. figure:: /images/workflow3.jpg
+    :align: center
+
+    The CanESM development workflow
+
+0. **Fork repos** 
+   
+    (ONLY ONCE) create forks of the CanESM repositories (as described :ref:`here <Forking CanESM>`).
+
 1. **Create an issue**
 
-    Before beginning work you should create an issue describing your intentions
-    in the CanESM issue tracker. This allows us to keep track of what was done
+    Before beginning work you should create a new issue or update an existing issue in the central
+    repository describing your intentions. This allows us to keep track of what was done
     when and why. When setting up the issue, you should have a clear starting
     point (i.e. super-repo SHA1).
 
@@ -39,9 +46,8 @@ Making Changes
     - ``git@gitlab.science.gc.ca:user123/CanESM5.git``: ``user123``'s fork, internal ECCC repository
     - ``git@gitlab.com:user123/canesm.git``: ``user123``'s fork, public repository
 
-    |
-    .. note:: As described in the :ref:`version control guidance <Forking Workflow>`, the CanESM
-              development workflow operates as a "forked workflow", meaning that developers
+    .. note:: The :ref:`CanESM development workflow <CanESM development workflow>`
+              operates as a "forked workflow", meaning that developers
               are **not** able to push to the central repositories. Therefore, it is 
               recommended that developers clone directly from their user fork.
 
@@ -101,8 +107,12 @@ Making Changes
 
         if any repo is in a detached head state.
  
+4. **Apply code changes**
 
-4. **Add and commit the changes**
+    Change any required source code following the :ref:`Fortran Style Guide <Fortran Style Guide>`.
+    Also ensure you :ref:`use switches <Code changes>` as necessary to maintain the bit pattern of the model.
+
+5. **Add the changes**
 
     - **using s-scripts:**
 
@@ -114,13 +124,6 @@ Making Changes
             git sadd
         
         which will navigate into each submodule and stage ``any`` new files or changes. 
-        Once this is done, developers can then commit all the changes by executing:
-
-        .. code-block:: shell
-
-            git scommit 
-            
-        which will then require you to leave custom commit messages for each repo modified.
 
     - **using raw git commands:**
     
@@ -133,8 +136,32 @@ Making Changes
         2. ``git add``/``git commit`` the desired changes.
         3. Navigate back to the super-repo.
         4. ``git add``/``git commit`` the new sub-module commit.
+   
+6. **Commit the changes**
 
-5. **Push changes back to gitlab**
+    Once required changes are added, developers can then commit all the changes by executing:
+
+    .. code-block:: shell
+
+        git scommit 
+    
+    which will then require you to leave custom commit messages for each repo modified.
+
+7.  **Merge in the main branch and handle any conflicts.**
+
+    Once you are satisfied with your changes, **you are responsible for
+    confirming that your changes do not conflict with other work done to**
+    **the main branch**, ``develop_canesm``. To do this, you must merge in
+    ``develop_canesm`` (from the central repository) into your development
+    branch, handle any conflicts, and commit/push the updated branch. 
+
+    The process for handling mergers, and accompanying documentation, can be
+    found :ref:`here <CanESM version control>`. In practise, users may 
+    wish to perform steps 4-9 several times during development, 
+    skipping this merging step. However, the final, conflict free merge request (10) 
+    must have been tested.
+
+8. **Push changes back to gitlab**
 
     The easiest way to push changes back to the desired remote is to use the
     s-script version of ``git push``. Specifically:
@@ -149,7 +176,7 @@ Making Changes
     the remote from which you cloned the respository in the first place - more
     on this can be found :ref:`here <The S-Scripts>`.
 
-6. **Launch a test run from gitlab**
+9. **Launch a test run from gitlab**
     
     Once the changes are committed and pushed, developers should then launch 
     a test run from scratch, using the modified code. To do this, see the running guides
@@ -159,20 +186,8 @@ Making Changes
         - :ref:`Running CanESM on Compute Canada / Cedar (Singularity)` - *in beta*
         - :ref:`Running CanESM on Google Cloud Platform (Docker)` - *in beta*
        
-7. **Merge in the main branch and handle any conflicts.**
 
-    Once you are satisfied with your changes, **you are responsible for
-    confirming that your changes do not conflict with other work done to**
-    **the main branch**, ``develop_canesm``. To do this, you must merge in
-    ``develop_canesm`` (from the central repository) into your development
-    branch, handle any conflicts, and commit/push the updated branch. If any
-    *new* changes were brought in via this merge, you should then launch
-    another test to make sure the code is still operational. 
-
-    The process for handling mergers, and accompanying documentation, can be
-    found :ref:`here <CanESM Version Control System>`
-
-8. **Create a merge request upon completion** 
+10. **Create a merge request upon completion** 
 
     Once you have determined that your updates work with the ``HEAD`` of
     ``develop_canesm`` merged into your branch, you should then make a merge

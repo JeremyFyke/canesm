@@ -22,12 +22,9 @@ in the overview section.
    quickstart/quickstarts	     
    overview
    code
-   contributing
+   contributing/contributing
    advanced
 	     
-.. WARNING::
-   This is a test of a documentation system. It is not official documentation.
-   There is currently no support available whatsoever for using CanESM, and we
-   do not endorse or certify any use external to ECCC at this time.
+
 
 

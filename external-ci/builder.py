@@ -63,11 +63,12 @@ class ocean_stage(stage):
       shutil.copy(f'{cpp_config_file}', f'{external_path}/cppdef_config.h90')
       shutil.copy(f'{cpp_sizes_file}',  f'{external_path}/cppdef_sizes.h90')
 
+    nemo_arch = f'{platform.compiler_toolchain}.{platform.name}'
     output = subprocess.run(' '.join([
       './makenemo',
       f'-j {os.cpu_count()}',
       f'-n {experiment.ocean_config}',
-      f'-m {platform.nemo_arch}',
+      f'-m {nemo_arch}',
        'add_key "key_nosignedzero"']),
       cwd=f'{platform.ocean_source}/nemo/CONFIG/',
       capture_output=True,
@@ -90,10 +91,11 @@ class atmosphere_stage(stage):
 
     cpp_config_file = experiment.atmosphere_config_file
     cpp_sizes_file = experiment.atmosphere_sizes_file
-    build_target = f'AGCM.{experiment.name}'
+    mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
+    build_target = f'canam.exe.{experiment.name}'
     make_arguments = ' '.join([
       '-j',
-      f'MKMF_TEMPLATE={platform.mkmf_template}',
+      f'MKMF_TEMPLATE={mkmf_template}',
       f'CPP_CONFIG_FILE={cpp_config_file}',
       f'CPP_SIZES_FILE={cpp_sizes_file}',
       f'AGCM_EXE={build_target}'
@@ -119,9 +121,14 @@ class coupler_stage(stage):
   """
   def build(self, platform, experiment):
 
-    build_target = f'CPL.{experiment.name}'
+    cpp_config_file = experiment.atmosphere_config_file
+    cpp_sizes_file = experiment.atmosphere_sizes_file
+    build_target = f'cancpl.exe.{experiment.name}'
+    mkmf_template = f'{platform.config_dir}/PLATFORM/{platform.name}/mkmf.template.{platform.compiler_toolchain}'
     make_arguments = ' '.join([
-      f'MKMF_TEMPLATE={platform.mkmf_template}',
+      f'CPP_CONFIG_FILE={cpp_config_file}',
+      f'CPP_SIZES_FILE={cpp_sizes_file}',
+      f'MKMF_TEMPLATE={mkmf_template}',
       f'CPL_EXE={build_target}'
     ])
 

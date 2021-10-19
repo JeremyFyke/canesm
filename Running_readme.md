@@ -58,19 +58,21 @@ on hare or brooks.
 
         ./make_job_XXX   # Create the job string by executing the make_job
 
-    This creates a jobstring which is needed for compilation, and which is ultimately submitted to start the run. <br><br>
+    This creates a jobstring which is needed for compilation, and which is ultimately submitted to start the run. Additionally
+    this script also generates the AGCM merged diagnostic deck by executing the `make_merged_diag_deck` script, which 
+    dumps `merged_diag_deck.dk` in `$CCRNSRC/bin/merged_diag_deck.dk`. Lastly, this script _also_ executes `config-canesm`
+    which dumps various configuration files (i.e. namelists, cpp files, etc) in `config/` <br><br>
 
 3. **Compile the executables and submit the job**
 
     Executables are compiled interactively by the user. `setup-canesm` will have extracted a file called
-    `compile_XXX` (where XXX is the runid). Execute the compile script to do the compilation, specifying the model job as the first command line argument:
+    `compile_XXX` (where XXX is the runid). To generate the executables, simply run
 
-        ./compile_XXX XXX_2652m01_2656m12_job
+        ./compile_XXX
     
-    The compilation will take about 10 minutes. The executables are automatically saved with the correct name onto RUNPATH. See Notes below for further tips on fast compiling.
-
-    The AGCM merged diagnostic deck is now created during the compilation step by executing the `make_merged_diag_deck` script. 
-    The output merged diagnostic deck `merged_diag_deck.dk` is now placed in $CCRNSRC/bin/merged_diag_deck.dk, outside of the CanESM5 repository. <br><br>
+    The compilation will take a few minutes and, if successful, leave the resulting executables in `$CCRNSRC/executables`
+    For additional information on the compilation system and how to potentially compile individual components manually, 
+    see the documentation [here](https://canesm.readthedocs.io/en/latest/compilation.html)
 
 4. **Save restarts to RUNPATH**
 
@@ -79,8 +81,9 @@ on hare or brooks.
 
         save_restart_files_XXX XXX_2652m01_2656m12_job
 
-    The save_restart_file script contains a hacker job to reset the count value in the restart file to correspond to model year.
-    Alternatively, use the `tapeload_rs` script to load restart files for a given runid/year off tape. The jobstring is provided as an argument. <br><br>
+    Alternatively, use the `tapeload_rs` script to load restart files for a given runid/year off tape. The jobstring is provided as an argument. 
+    Note if a user would like to also use namelists from the desired restart, they should call these scripts with additional options - see 
+    the `-h` output for additional information <br><br>
 
 
 5. **Submit the job.**
@@ -180,32 +183,4 @@ NOTE: `setup-canesm` will optionally compile, save restarts and submit the job f
 
 CAUTION: you can specify a branch as a `ver`. This is somewhat dangerous to reproducibility, because branches change in time.
          By using a SHA1 checksum, you are guaranteed to be able to use the exact same code in the future.
-
-
-### Tips for compiling
-
-### AGCM
-When debugging AGCM code, it is useful to go directly to the build directory
-
-    cd /home/ords/crd/ccrn/$USER/$runid/code/build/agcm/build/
-
-There should be a makefile created by the compilation script. After modifying your code, you can do the following:
-
-    release mc_${runid}_${rsyear}_m12_ab    # remove the existing model binary, if it exists
-    make                                    # create a new model binary
-    save mc_${runid}_${rsyear}_m12_ab mc_${runid}_${rsyear}_m12_ab # save the binary in $RUNPATH
-    release mc_${runid}_${rsyear}_m12_ab    # clean up again
-
-If only a few subroutines are modified, the compilation process should take much less time.
-When testing compilation flags, they can be modified in `makefile` (search for FFLAGS variable).
-Please note that after changing the compilation flags, a clean recompile may be required:
-
-    make clean
-
-After that, repeat the above steps.
-
-### NEMO
-
-Note that NEMO does an "in source" compilation. If you make a change to NEMO, only the change and it's dependencies
-will be recompiled.
 

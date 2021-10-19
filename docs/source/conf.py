@@ -18,8 +18,8 @@ import sphinx_rtd_theme
 # -- Project information -----------------------------------------------------
 
 project = 'CanESM user guide'
-copyright = '2020, Neil C. Swart et al.'
-author = 'Neil C. Swart et al.'
+copyright = '2021, Canadian Centre for Climate Modelling and Analysis'
+author = 'Canadian Centre for Climate Modelling and Analysis'
 
 # The full version, including alpha/beta/rc tags
 release = '5'
