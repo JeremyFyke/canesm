@@ -1,13 +1,13 @@
 output:
   shas:
-    - {sha: 820436d699a231290e7b3975c7c0cf6f523b7a7b,  file: "sc_{runid}_199001_199012_zp_t.001"}
-    - {sha: 6ed505fd3cf674c4e1f3f093113caa4c2bec55e4,  file: "sc_{runid}_199001_199012_zp_u.001"}
-    - {sha: a21f45193466f329cdb968222d138fb5f2c7fd2d,  file: "sc_{runid}_199001_199012_zp_v.001"}
+    - {sha: da7294a6023faec9368c9cb5b6858e796a2097b1,  file: "sc_{runid}_199001_199012_zp_t.001"}
+    - {sha: d9c9a49fcc3bb555574344a4ce24af74cf5d4b54,  file: "sc_{runid}_199001_199012_zp_u.001"}
+    - {sha: 58a6e8655e20598c7a2e193a68314202679a40a0,  file: "sc_{runid}_199001_199012_zp_v.001"}
 
 gcmrun:
   shas:
-    - {sha: abe21a458e8887e17525a8e93f28c28c532c67d3,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
-    - {sha: d074bdbee582f603ba42a9b3e299d5745d3cee3f,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
+    - {sha: 14ed7e992efb5063ec0c9e6fac757797afc17853,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
+    - {sha: 83c3b2175939659d08e2988d13e7761d993f6093,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
   files:
     - mc_{runid}_1990_m01_gcmrun.{*}_mc_{runid}_1990_m01_gcmrun_{*}
 
