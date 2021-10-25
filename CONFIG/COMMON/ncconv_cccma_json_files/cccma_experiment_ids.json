@@ -17,6 +17,25 @@
         ]
     },
     
+    "hist-noO3":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"historical with stratospheric ozone fixed to 1955 values",
+        "experiment_id": "hist-noO3",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+
+    
     "hist-noCFC-noO3":{
         "activity_id":[
             "CMIP",
