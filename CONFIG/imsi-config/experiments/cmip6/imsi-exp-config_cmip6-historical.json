@@ -24,12 +24,12 @@
                                   },
                     "cpp_defs" : {
                         "cppdef_config.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
+                            "add" : {},
+                            "replace" : {}
                         },
                         "cppdef_sizes.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
+                            "add" : {},
+                            "replace" : {}
                         }
                     },
                     "input_files" : {
@@ -61,12 +61,12 @@
                     },     
                     "cpp_defs" : {
                         "cppdef_config.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
+                            "add" : {},
+                            "replace" : {}
                         },
                         "cppdef_sizes.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
+                            "add" : {},
+                            "replace" : {}
                         }
                     },
                     "input_files" : {"cpl_restart.nc":""}
@@ -86,8 +86,8 @@
                                   },
                     "cpp_defs" : {
                         "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
+                            "add" : {},
+                            "replace" : {}
                         }
                     },
                     "input_files" : {

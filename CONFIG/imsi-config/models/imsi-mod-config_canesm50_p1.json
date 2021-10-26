@@ -13,8 +13,10 @@
                     "config_dir" : "config/canesm5_p2",
                     "namelists" : {
                         "nl_coupler_par":{
-                        "landfrac_bug": ".true.",
-                        "windstress_remap": "conservative"
+                            "main_coupler_par" : {
+                                "landfrac_bug": ".true.",
+                                "windstress_remap": "conservative"
+                            }
                         }
                     }
                 }

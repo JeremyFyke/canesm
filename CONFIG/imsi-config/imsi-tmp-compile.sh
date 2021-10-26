@@ -79,7 +79,6 @@ done
 
 source config/shell_parameters
 
-echo $CANESM_SRC_ROOT
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
@@ -87,19 +86,18 @@ echo $CANESM_SRC_ROOT
 #[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 #[[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
-#[[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$CanNEMO_CONFIG" ]]              && { echo "CanNEMO_CONFIG must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$CanNEMO_EXEC" ]]              && { echo "CanNEMO_EXEC must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$CanCPL_EXEC" ]]              && { echo "CanCPL_EXEC must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$CanAM_EXEC" ]]              && { echo "CanAM_EXEC must be defined! Check you confi/environment files"; exit 1; }
+
 CONFIG=ESM
 #=========================
 # Set inherited variables
 #=========================
-# define target names
-agcm_exec=canam.exe
-coupler_exec=cancpl.exe
-nemo_exec=nemo.exe
-
-agcm_target=${EXEC_STORAGE_DIR}/${agcm_exec}
-cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
-nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
+agcm_target=${EXEC_STORAGE_DIR}/${CanAM_EXEC}
+cpl_target=${EXEC_STORAGE_DIR}/${CanCPL_EXEC}
+nemo_target=${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
 # define cpp key files
@@ -318,7 +316,6 @@ if (( compile_nemo == 1 )) ; then
     # System. 
     make_to_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
     cp ${WRK_DIR}/config/arch-imsi.fcm ${canesm_src}/CanNEMO/nemo/ARCH
-    nemo_config=CCC_CANCPL_ORCA1_LIM_CMOC
     
     # Annoyingly, build-nemo requires this. Think about soft linking them into the
     # NEMO config directory, or getting rid of them.
@@ -328,8 +325,8 @@ if (( compile_nemo == 1 )) ; then
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
     nemo_opts=(     srcpath=${NEMO_repo_path} )
-    nemo_opts+=(    exec=${nemo_exec} )
-    nemo_opts+=(    cfg=${nemo_config} )
+    nemo_opts+=(    exec=${CanNEMO_EXEC} )
+    nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=imsi )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/compilation_template)
     nemo_opts+=(    comp_env=${compilation_env_file} )
@@ -353,16 +350,16 @@ echo "Check for compilation errors in .compile-canesm-* !"
 #================================================
 if (( local_compilation == 1 )); then
     # hard copy executables 
-    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
-    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
+    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${CanAM_EXEC} $agcm_target
+    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${CanCPL_EXEC} $cpl_target
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
     rm -rf ${canesm_src} 
 else
     # use links
-    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
-    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ; }
+    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${CanAM_EXEC} $agcm_target ; }
+    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${CanCPL_EXEC} $cpl_target ; }
     (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 

@@ -1,0 +1,6 @@
+#!/bin/bash
+if [ $ALPS_APP_PE -eq 32 ] ; then
+ exec ./${CanCPL_EXEC}
+else
+exec ./${CanAM_EXEC}
+fi

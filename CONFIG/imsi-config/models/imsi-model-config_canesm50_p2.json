@@ -10,6 +10,8 @@
             "repository_tag": "v5.0.9",
             "components": {
                 "CanAM": {
+                    "exec" : "canam.exe",
+                    "config" : "CanAM50_T63L48",
                     "config_dir" : "CONFIG/models/atm/CanAM50_T63L48",
                     "namelists" : {
                         "AEROSOL_CONFIG":{}, 
@@ -20,17 +22,12 @@
                         "OZONE_CONFIG": {}, 
                         "PHYS_PARM": {},
                         "RF_RTP": {},
-                        "VTAU_CONFIG":{} 
+                        "VTAU_CONFIG":{}, 
+                        "gcmcpl_script" : {}
                                   },
                     "cpp_defs" : {
-                        "cppdef_config.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
-                        },
-                        "cppdef_sizes.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
-                        },
+                        "cppdef_config.h" :{},
+                        "cppdef_sizes.h" :{},
                         "mkmf.template" :{}
                     },
                     "input_files" : {
@@ -52,33 +49,33 @@
                         "TARGET":"uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
                         "TRANS":"historical_slcf_em_input4mips_1850_1869_clim_v3",
                         "TROPC":"trop_clim_ms_z_t63_monthly",
-                        "VTAU:":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
+                        "VTAU":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
                     }              
                 },
                 "CanCPL": {
+                    "exec" : "cancpl.exe",
+                    "config" : "CanCPL50_T63_ORCA1",
                     "config_dir" : "CONFIG/models/cpl/CanCPL50_T63_ORCA1",
                     "namelists" : {
                         "nl_coupler_par":{
-                            "landfrac_bug": ".false.",
-                            "windstress_remap": "bilinear"
+                            "main_coupler_par" : {
+                                "landfrac_bug": ".false.",
+                                "windstress_remap": "bilinear"
+                            }
                         }
                     },     
                     "cpp_defs" : {
-                        "../../atm/CanAM50_T63L48/cppdef_config.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
-                        },
-                        "../../atm/CanAM50_T63L48/cppdef_sizes.h" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
-                        },
+                        "../../atm/CanAM50_T63L48/cppdef_config.h" :{},
+                        "../../atm/CanAM50_T63L48/cppdef_sizes.h" :{},
                         "../../atm/CanAM50_T63L48/mkmf.template" :{}
                     },
                     "input_files" : {"cpl_restart.nc":""}
                 },
-                "CanDIAG":"",
-                "CCCma_tools":"",
+                "CanDIAG": {},
+                "CCCma_tools": {},
                 "CanNEMO":{
+                    "exec" : "nemo.exe",
+                    "config" : "CCC_CANCPL_ORCA1_LIM_CMOC",
                     "config_dir" : "CONFIG/models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
                     "namelists" : {
                         "namelist":{}, 
@@ -90,10 +87,7 @@
                         "iodef.xml":{}
                                   },
                     "cpp_defs" : {
-                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{
-                            "add_keys" : {},
-                            "rm_keys" : {}
-                        }
+                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },
                     "input_files" : {
                         "restart_ice_in.nc":"",

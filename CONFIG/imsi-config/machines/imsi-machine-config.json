@@ -6,7 +6,6 @@
             "compilers": ["intel"],
             "modules" :{
                 "all":{
-                    "purge": [],
                     "load" :[
                              "craype-x86-skylake", 
                              "cray-hdf5/1.10.2.0",
@@ -40,12 +39,31 @@
                     "MPICH_RANK_REORDER_DISPLAY":"1",
                     "MPICH_GNI_MAX_EAGER_MSG_SIZE":"131072"
                         }
-            }   
-
+            },
+            "environment_commands" :{
+                "all": {
+                    "ulimit" : "-all -s unlimited || :"
+                }
+            },
+            "input_file_database" : "/space/hall3/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_banting.db",
+            "batch_commands" : {
+                "scheduler" : "pbs",
+                "directives" : [
+                    "-S /bin/bash",
+                    "-q development",
+                    "-j oe",
+                    "-l walltime=03:00:00",
+                    "-l select=6:vntype=cray_compute,place=scatter"
+                ]
+            },
+            "run_commands" :["chmod +x gcmcpl_script",
+                "PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 17 -N 17 -S 9 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 160 -N 40 -d 1 -cc none ./nemo.exe"
+            ]
         },
         "daley" :{
             "inherits_from" : "banting",
-            "nodename_regex" : "xc4.*"
+            "nodename_regex" : "xc4.*",
+            "input_file_database" : "/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db"
         },
         "hpcr-vis" :{
             "inherits_from" : "banting",
