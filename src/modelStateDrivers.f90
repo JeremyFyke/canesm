@@ -614,8 +614,8 @@ contains
     bnf_natrow        => vrot%bnf_nat,                  & !< real, dimension(:,:,:) :natural bnf (\f$g N/m^2/d\f$) 
     bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :anthropogenic bnf (\f$g N/m^2/d\f$) 
     soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
+    grclarearow       => vrot%grclarearow,              & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
 
-    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
     tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
     tracerBLeafMass   => tracer%bLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
     tracerStemMass    => tracer%stemMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
@@ -870,11 +870,12 @@ contains
 
     if (ctem_on) then
 
-      grclarea = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
+      grclarearow = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
 
-      do i = 1,nmos
-        grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
-      end do
+      ! FLAG: grclarearow is now gathered to grclarea
+      !do i = 1,nmos
+      !  grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
+      !end do
 
       slopefrac = ncGet3DVar(initid, 'slopefrac', start = [lonIndex,latIndex,1,1], count = [1,1,8,nmos], format = [nlat,nmos,8])
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])

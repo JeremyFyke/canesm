@@ -893,6 +893,7 @@ contains
     prbfrhucrow       => vrot%prbfrhuc,                 & !< real, dimension(:,:) : 
     daylrow           => vrot%dayl,                     & !< real, dimension(:) : 
     dayl_maxrow       => vrot%dayl_max,                 & !< real, dimension(:) : 
+    grclarearow       => vrot%grclarearow,              & !< real, dimension(:) : 
 
     bmasvegrow        => vrot%bmasveg,                  & !< real, dimension(:,:,:) : 
     cmasvegcrow       => vrot%cmasvegc,                 & !< real, dimension(:,:,:) : 
@@ -1055,7 +1056,6 @@ contains
     lfstatusgat       => vgat%lfstatus,                 & !< integer, dimension(:,:) : 
     pandaysgat        => vgat%pandays,                  & !< integer, dimension(:,:) : 
     lightng           => vgat%lightng,                  & !< real, dimension(:) : 
-    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
 
     gleafmasgat       => vgat%gleafmas,                 & !< real, dimension(:,:) :! 
     gleafmasgat_ns    => vgat%gleafmas_ns,              & !< real, dimension(:,:) :
@@ -1168,6 +1168,7 @@ contains
     prbfrhucgat       => vgat%prbfrhuc,                 & !< real, dimension(:) : 
     daylgat           => vgat%dayl,                     & !< real, dimension(:) : 
     dayl_maxgat       => vgat%dayl_max,                 & !< real, dimension(:) : 
+    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
 
     bmasveggat        => vgat%bmasveg,                  & !< real, dimension(:,:) : 
     cmasvegcgat       => vgat%cmasvegc,                 & !< real, dimension(:,:) : 
@@ -1407,10 +1408,12 @@ contains
 
     leapnow = .false.
 
+#ifndef agcm_classic
     !
     !> Update the meteorological forcing data for current time step
     !
     call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
+#endif
 
     !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
@@ -1453,7 +1456,7 @@ contains
                    stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                    rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                    bleafmasgat, fcancmxgat, zbtwgat, & ! Out
-                   dlzwgat, sdepgat, ailcggat, & ! Out
+                   dlzwgat, sdepgat, grclarea, ailcggat, & ! Out
                    ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
                    rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
                    veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
@@ -1473,7 +1476,8 @@ contains
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                    rootmassrow, rootmass_NSrow, rootmasssrow, &! In
-                   bleafmasrow, fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
+                   bleafmasrow, fcancmxrow, zbtwrot, &! In 
+                   dlzwrot, sdeprot, grclarearow, &! In
                    ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
                    rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
                    cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
@@ -1521,6 +1525,7 @@ contains
       ! Find the daylength of this day
       daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
       
+#ifndef agcm_classic
       ! Update the lightning if fire is on and transientLGHT is true
       if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
 
@@ -1559,6 +1564,7 @@ contains
 
         end if
       end if ! first day
+#endif
     end if   ! first timestep
 
     !> The cosine of the solar zenith angle COSZ is calculated from the day of
@@ -1570,7 +1576,9 @@ contains
     !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
     !> done in findCloudiness
 
+#ifndef agcm_classic
     call findCloudiness(nltest, imin, ihour, iday, lastDOY)
+#endif
 
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 

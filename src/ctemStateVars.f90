@@ -500,6 +500,7 @@ module ctemStateVars
     ! allocated with nlat:
     real, allocatable, dimension(:)    :: dayl_max        !< maximum daylength for that location (hours)
     real, allocatable, dimension(:)    :: dayl            !< daylength for that location (hours)
+    real, allocatable, dimension(:)    :: grclarearow     !< area of the grid cell, \f$km^2\f$
 
     ! allocated with nlat,nmos,icc:
     real, allocatable, dimension(:,:,:) :: lygleafmasmax        !< last year maximum of the gleafmas
@@ -2099,7 +2100,9 @@ contains
              ! allocated with nlat:
              vrot%dayl_max(nlat), &
              vrot%dayl(nlat), &
-             vgat%altotcount_ctm(nlat))
+             vrot%grclarearow(nlat), &
+             vgat%altotcount_ctm(nlat)) ! FLAG, EC: should be vrot?
+
 
     ! Now on to the veg_gat vars
 
