@@ -8,8 +8,15 @@
                   compilation environment files from 'CONFIG/PLATFORM/' according to
                   the new PLATFORM/COMPILER variables
                 - The AGCM now uses a bundled restart file
-                - namelists now get routed through a run specific config directory and can
-                  be manually modified by users before launching their run
+                - namelists now get routed through a run specific config directory, config/namelists,
+                  and can be manually modified by users before launching their run
+                    - this means various namelists are no longer saved on $RUNPATH, as the
+                      running scripts now pull directly from config/namelists
+                - when calling save_restart_files/tapeload_rs, users no longer need to 
+                  specify that they would like to use their version of PHYS_PARM or
+                  INLINE_DIAG_NL - this happens automatically. 
+                    - if users wish to use namelists from the restarts, they can 
+                      call these updated scripts with additional scripts (see -h output)
                 - component executables now use generic names
 
 - 2021-08-24: PAM has officially been added as a submodule underneath CanAM/external. To keep
