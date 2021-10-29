@@ -7,13 +7,12 @@ set -e
 Usage='
   Usage:
 
-  save_restart_files [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
+  save_restart_files [-a nl_file1] [-c nl_file2] [-n nl_file3]
                      [config_file=/path/to/file.cfg]
 
     Accessed saved restart files, process them and save for this run.
 
     Args:
-        MODEL_JOB   : defines the jobstring used to extract critical model parameters
         config_file : [optional] path to file containing the high level config settings
                         for this run (i.e. parent runid) defaults to `canesm.cfg` in the
                         working directory.
@@ -57,9 +56,9 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) bail "Invalid command line arg --> $arg <--" ;;
+                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
             esac ;;
-          *) MODEL_JOB=$arg ;;
+          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
     esac
 done
 [[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
@@ -71,12 +70,6 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Perform some sanity checks
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# check that the model job is provided and exists
-if ! is_defined $MODEL_JOB || is_zero_size $MODEL_JOB; then
-  echo "$Usage"
-  exit 1
-fi
-echo MODEL_JOB=$MODEL_JOB
 
 # check that $runid=$runid_env
 if [[ $runid != $runid_env ]]; then
@@ -86,9 +79,11 @@ if [[ $runid != $runid_env ]]; then
 fi
 
 # Run code checking and update logs
-(( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-[ $? -ne 0 ] && exit 1
+if (( CODE_CHECKS == 1 )) ; then
+    (( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
+    [[ $? -ne 0 ]] && exit 1
+fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
@@ -197,23 +192,7 @@ cleanup()
 mkdir -p $tmpdir
 cd $tmpdir
 
-# copy model job string into current directory
-cp -p $call_dir/$MODEL_JOB MODEL_JOB
-
 if (( save_agcm_files == 1 )); then
-
-    # extract PARM/PARC from model job
-    xtrct_parmc MODEL_JOB
-
-    # Save PARMC
-    cat PARM PARC > PARMC
-    save PARMC mc_${runid_out}_${date_out}_par
-    release PARMC
-
-    # extract value of delt (this likely isn't needed)
-    eval $(grep delt parc_out)
-    delt=$(trim_whitespace $delt)
-    echo delt=$delt
 
     # get restart
     #--------------
@@ -375,6 +354,5 @@ fi
 # save environment and jobstring
 env > MODEL_ENV
 save  MODEL_ENV mc_${runid_out}_${date_out}_env
-save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 cd $call_dir
