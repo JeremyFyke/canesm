@@ -1,0 +1,34 @@
+runid_env=canmaestro01 ; export runid_env
+CUSTOM_ENV_FILE=/home/rcs001/DEVELOPMENT/2021-10_cccjob_free_runs/canmaestro01/env_setup_file ; export CUSTOM_ENV_FILE
+CCRNSRC=/home/ords/crd/ccrn/rcs001/canmaestro01 ; export CCRNSRC
+WRK_DIR=/home/rcs001/DEVELOPMENT/2021-10_cccjob_free_runs/canmaestro01 ; export WRK_DIR
+SEQ_EXP_HOME=/home/rcs001/DEVELOPMENT/2021-10_cccjob_free_runs/canmaestro01 ; export SEQ_EXP_HOME
+# "raw_env_setup_file" 
+
+CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd105/ref_envs/CanESM-REFLIB_baa870db/CanDIAG ; export CANDIAG_REF_PATH
+PATH=/home/ords/crd/ccrn/scrd102/ccc_conda/4.6.14/miniconda2/bin:${PATH} ; export PATH
+
+HOSTID=`hostname | cut -d'.' -f1 `
+HOSTID=${HOSTID:-`/usr/bin/hostname | cut -d'.' -f1 `}
+HOSTID=`echo $HOSTID | sed -e 's/hpcr4-in/ppp4/' -e 's/hpcr3-in/ppp3/' `
+export HOSTID
+if [ -n "${HOSTID}" ] ; then
+  case ${HOSTID} in
+         mom*) if [ -s "/fs/xc3lustre1/eccc/crd/." ] ; then
+                . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile
+               elif [ -s "/fs/xc4lustre1/eccc/crd/." ] ; then
+                . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile
+               fi                                                                                          ;;
+         xc3*) . $CCRNSRC/CanESM/CCCma_tools/generic/banting_linux_setup_profile ;;
+         xc4*) . $CCRNSRC/CanESM/CCCma_tools/generic/daley_linux_setup_profile ;;
+        hpcr3*|cs3*|ppp3*|eccc*-ppp3*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp3_linux_setup_profile ;;
+        hpcr4*|cs4*|ppp4*|eccc*-ppp4*) . $CCRNSRC/CanESM/CCCma_tools/generic/ppp4_linux_setup_profile ;;
+            *) echo "env_setup_file: Sorry, no standard setup support yet for hostname --> $HOSTID  <-- !" ;;
+  esac
+else
+  echo "env_setup_file: Sorry, not able to continue !"
+  exit 2
+fi
+
+# activate python infrastructure environment
+source activate py3_canesm-inf_v1
