@@ -54,7 +54,7 @@ with differences noted below. Setup is done on banting or daley.
     ``config=AMIP`` (default) OR ``config=ESM`` for a coupled run 
     and ``runid`` is the unique runid. 
 
-    .. note:: 
+    .. note::
 
         - If you not have access to `setup_canesm`, see the :ref:`one time
           setup documentation below <One Time Setup>`.
@@ -84,7 +84,7 @@ with differences noted below. Setup is done on banting or daley.
 
     Follow these directions to get the proper run-time environment.
 
-    .. note:: 
+    .. note::
 
         If you log out, you will need to source this file again when you return.
 
@@ -101,6 +101,14 @@ with differences noted below. Setup is done on banting or daley.
 
         ./make_job_XXX   # Create the job string by executing the make_job
 
+    .. note::
+
+        the AGCM merged diagnostic deck is now created within ``make_job_XXX``,
+        where it executes the ``make_merged_diag_deck`` script.  The output
+        merged diagnostic deck ``merged_diag_deck.dk`` is now placed in
+        ``$CCRNSRC/bin/merged_diag_deck.dk``, outside of the CanESM5
+        repository.
+
 4. **Compile the executables**
 
     Executables are compiled interactively by the user. ``setup-canesm`` will
@@ -110,17 +118,13 @@ with differences noted below. Setup is done on banting or daley.
 
     .. code-block:: text
 
-        ./compile_XXX XXX_2652m01_2656m12_job
+        ./compile_XXX
     
     The compilation will take a few minutes. All executables are now compiled
-    in the source trees, but links to them will be created at 
-    ``$CCRNSRC/executables``. See the notes 
-    :ref:`below <Tips for Compiling>` if your compilation is failing.
-
-    Note that the AGCM merged diagnostic deck is now created during the
-    compilation step by executing the ``make_merged_diag_deck`` script.  The
-    output merged diagnostic deck ``merged_diag_deck.dk`` is now placed in
-    ``$CCRNSRC/bin/merged_diag_deck.dk``, outside of the CanESM5 repository.
+    in the source trees, but links to them will be created at
+    ``$CCRNSRC/executables``. See the notes :ref:`below <Tips for Compiling>`
+    if your compilation is failing or if you would like more information on the
+    options.
 
 4. **Save restarts to RUNPATH**
 
@@ -137,6 +141,11 @@ with differences noted below. Setup is done on banting or daley.
     the ``tapeload_rs`` script to load restart files for a given runid/year off
     tape. The jobstring is provided as an argument.
 
+    .. note::
+
+       By _default_ namelists from restarts are not used, but if you would like to 
+       do so, see ``save_restart_files_XXX -h`` (or ``tapeload_rs_XXX -h``) for
+       information on how to do so.
 
 5. **Submit the job.**
 
@@ -148,14 +157,13 @@ with differences noted below. Setup is done on banting or daley.
     submit the job to be submitted automatically after compilation finishes, do
     the following:
 
-
     .. code-block:: text
 
-        ./compile_XXX XXX_2652m01_2656m12_job ; ./save_restart_files_XXX ; rsub brooks XXX_2652m01_2656m12_job
+        ./compile_XXX ; ./save_restart_files_XXX XXX_2652m01_2656m12_job ; rsub brooks XXX_2652m01_2656m12_job
         
-    .. note:: 
+    .. note::
         
-        ``rsub`` should become availabe once you've source the run-time environment
+        ``rsub`` should become available once you've source the run-time environment
 
 Continuing an existing run
 --------------------------
@@ -272,7 +280,7 @@ this file. This may seem onerous, but it is being done to try and ensure that
 each run in self-contained and repeatable.
 
 
-    .. note:: 
+    .. note::
 
         ``setup-canesm`` will optionally compile, save restarts and submit the
         job for you (see options -a, -c)
