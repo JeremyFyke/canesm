@@ -218,7 +218,7 @@ if (( save_agcm_files == 1 )); then
     # get restart
     #--------------
     agcm_restart=mc_${runid_out}_${date_out}_${agcm_restart_identifier}
-    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} na >> ${access_log_file} 2>&1
+    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
     if ! is_directory ${agcm_restart}; then
         # THIS IS FOR LEGACY RESTARTS AND SHOULD BE REMOVED ONCE ALL RESTARTS ARE IN NEW FORMAT
 
