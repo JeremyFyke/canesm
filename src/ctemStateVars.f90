@@ -103,6 +103,12 @@ module ctemStateVars
     character(350) :: OBSWETFFile  !< Location of the netcdf file containing observed wetland fraction
     integer :: fixedYearOBSWETF    !< set the year to use for observed wetland fraction if transientOBSWETF is false.
 
+    logical :: allLocalTime     !< If your gridded meteorology is relative to Greenwich then set this 
+                                !! to false. If the meteorology is all in local time set it to true. To
+                                !! determine which, look at your shortwave radiation. As you move through time 
+                                !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
+                                !! latitudes (allLocalTime = .true.). It seems reanalysis will generally be false 
+                                !! while climate model outputs are generally true.
     character(350) :: metFileFss        !< location of the incoming total shortwave radiation meteorology file
     character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
     character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
