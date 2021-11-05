@@ -16,7 +16,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                             ISC4, MM, BB, VPD0, SN, SMSCALE, VMAX, VMAX_peat, &
                             CO2IMAX, BETA1, BETA2, INICO2I, CHI, RMLCOEFF, &
                             GAMMA_W, GAMMA_M, TFREZ, ZERO, STD_PRESS, &
-                            ALPHA_VCMAX, BETA_VCMAX, REQITER
+                            ALPHA_VCMAX, BETA_VCMAX, REQITER, ctempfts
   use generalutils,  only : calcEsat
 
   implicit none
@@ -564,13 +564,19 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
           !! BDL-EVG tropical should vary intra-annually (see their figure 8).
           !!
           !!Also included seasonally varying Vmax for shrubs for tundra (G. Meyer, June 2019)
+          !!Edited to ensure compatibility with new PFTs (S. Curasi, November 2021) 
 
-          if ((m == 2 .or. m == 4)) then
-            vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
-          else if ((m == 11 .or. m == 12)) then ! shrubs
-            vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
-          else ! evergreens,crops,and grasses
-            vcmax0(i,m) = vcmax0(i,m)
+          if ((ctempfts(m) == 'NdlDcdTr') .or. (ctempfts(m) == 'BdlDCoTr')) then !deciduous trees
+	          vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
+          else if ((ctempfts(m) == 'BdlEvgSh') .or. (ctempfts(m) == 'BdlDCoSh')) then ! shrubs
+	          vcmax0(i,m) = vcmax0(i,m) * (dayl(i) / dayl_max(i)) ** 2
+          else if ((ctempfts(m) == 'NdlEvgTr') .or. (ctempfts(m) == 'BdlEvgTr') .or. (ctempfts(m) == 'BdlDDrTr') .or. &
+          (ctempfts(m) == 'CropC3') .or. (ctempfts(m) == 'CropC4') .or. (ctempfts(m) == 'GrassC3') .or. (ctempfts(m) == 'GrassC4') .or. &
+          (ctempfts(m) == 'Sedge')) then !evergreens,crops,and grasses
+	          vcmax0(i,m) = vcmax0(i,m)
+          else
+	          print * ,'Unknown CTEM PFT in photosynCanopyConduct ',ctempfts(m)
+	          call errorHandler('PHTSYN', - 1)
           end if
 
           vmaxc(i,m) = vcmax0(i,m) * fpar(i,m)
