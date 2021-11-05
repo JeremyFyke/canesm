@@ -1,0 +1,20 @@
+{
+    "experiments" : {
+        "cmip6-abrupt-4xCO2":{
+            "experiment_id": "abrupt-4xCO2", 
+            "inherits_from": "cmip6-piControl",
+            "start_year": "1850",
+            "end_year":"1919",
+            "components": {
+                "CanAM": {
+                    "cpp_defs" : {
+                        "cppdef_config.h" :{
+                            "add" : {},
+                            "replace" :{"#undef co2_x4":"#define co2_x4"}
+                        }
+                    }              
+                }
+            }
+        }
+    }
+}

@@ -2,12 +2,9 @@
     "experiments" : {
         "cmip6-historical":{
             "experiment_id": "historical",
-            "activity_id": "CMIP",
-            "mip_era": "CMIP6",    
             "inherits_from": "cmip6-piControl",
             "start_year": "1850",
             "end_year":"2014",
-            "supported_models": ["canesm50_p2", "canesm50_p1"],            
             "components": {
                 "CanAM": {
                     "config_dir" : "atm/CanAM50_T63L48",
@@ -23,18 +20,12 @@
                         "VTAU_CONFIG":{} 
                                   },
                     "cpp_defs" : {
-                        "cppdef_config.h" :{
-                            "add" : {},
-                            "replace" : {}
-                        },
-                        "cppdef_sizes.h" :{
-                            "add" : {},
-                            "replace" : {}
-                        }
+                        "cppdef_config.h" :{},
+                        "cppdef_sizes.h" :{}
                     },
                     "input_files" : {
-                        "OLDRS":"",
-                        "OLDTS":"",
+                        "OLDRS":"ncs_oldrs_picontrol_24092021",
+                        "OLDTS":"ncs_oldts_picontrol_24092021",
                         "ALBTABLE":"nasa_albedo_lookup_table_v3", 
                         "CHEM":"ipemi_cl_128_64_duemi_orilai_l10_suz0",
                         "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
@@ -51,7 +42,7 @@
                         "TARGET":"uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
                         "TRANS":"historical_slcf_em_input4mips_1850_1869_clim_v3",
                         "TROPC":"trop_clim_ms_z_t63_monthly",
-                        "VTAU:":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
+                        "VTAU":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
                     }              
                 },
                 "CanCPL": {
@@ -60,40 +51,47 @@
                         "nl_coupler_par":{}
                     },     
                     "cpp_defs" : {
-                        "cppdef_config.h" :{
-                            "add" : {},
-                            "replace" : {}
-                        },
-                        "cppdef_sizes.h" :{
-                            "add" : {},
-                            "replace" : {}
-                        }
+                        "cppdef_config.h" :{},
+                        "cppdef_sizes.h" :{}
                     },
-                    "input_files" : {"cpl_restart.nc":""}
+                    "input_files" : {"cpl_restart.nc":"ncs_cpl_restart_picontrol_24092021.nc"}
                 },
-                "CanDIAG":"",
-                "CCCma_tools":"",
+                "CanDIAG":{},
+                "CCCma_tools":{},
                 "CanNEMO":{
                     "config_dir" : "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
                     "namelists" : {
-                        "namelist":{}, 
+                        "namelist":{"namdom": {"nn_closea" : "1"},
+                                    "namsbc": {"ln_rnf" : ".true."},
+                                    "namsbc_cpl" :{"sn_snd_co2": "'none' , 'no' , '' , '' , ''",
+                                                   "sn_rcv_co2": "'none' , 'no' , '' , '' , ''" 
+                                    },
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    },
+                                    "namctl": {"ln_ctl" : ".true."},
+                                    "namptr":{
+                                        "ln_diaptr" : ".true.",
+                                        "ln_diaznl" : ".false.",
+                                        "nn_fwri" : "24"
+                                    }
+                                }, 
                         "namelist_ice":{}, 
                         "namelist_cmoc":{}, 
                         "namelist_pisces":{}, 
-                        "namelist_top":{}, 
+                        "namelist_top":{"namtrc": {"ln_rsttr" : ".true."}}, 
                         "xmlio_server.def" :{},
                         "iodef.xml":{}
                                   },
                     "cpp_defs" : {
-                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{
-                            "add" : {},
-                            "replace" : {}
-                        }
+                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },
                     "input_files" : {
-                        "restart_ice_in.nc":"",
-                        "restart.nc":"",
-                        "restart_trc_in.nc":"",
+                        "restart_ice_in.nc":"ncs_restart_ice_in_picontrol_24092021.nc",
+                        "restart.nc":"ncs_restart_picontrol_24092021.nc",
+                        "restart_trc_in.nc":"ncs_restart_trc_in_picontrol_24092021.nc",
                         "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
                         "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
                         "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
@@ -107,7 +105,11 @@
                         "mask_itf.nc":"nemo_3.4_orca1_mask_itf_orca1_new.nc",
                         "ndeposition.orca.nc":"uncs_orca1_ndeposition.orca.nc",
                         "runoff_core_monthly.nc":"nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc",
-                        "subbasins.nc":"nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc"
+                        "subbasins.nc":"nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc",
+                        "data_si_nomask.nc":  "uncs_orca1_data_si_nomask.nc",
+                        "presatm.nc" : "uncs_orca1_presatm.nc",
+                        "data_1m_salinity_nomask.nc":"omip6_orca1_data_salt_nomask.nc"
+
                     }              
                 }
             }
