@@ -270,24 +270,24 @@ fi
 #-----------------
 if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
+    nemo_opts=()
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
-    NEMO_repo_path=${canesm_src}/CanNEMO
-    nemo_opts=(     srcpath=${NEMO_repo_path} )
-    nemo_opts+=(    exec=${nemo_exec} )
-    nemo_opts+=(    cfg=${nemo_config} )
-    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM} )
-    nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    nemo_opts+=(    comp_env=${compilation_env_file} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
     (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
+    nemo_opts+=("-p $EXEC_STORAGE_DIR" "-j 12" "-c")
+    nemo_opts+=( xios_comp_np=12 xios_arch=$xios_arch )
+    nemo_opts+=( srcpath=$PWD/CanESM_source_link/CanNEMO cfg=${nemo_config} refcfg=${nemo_config} exec=${nemo_exec} nemo_arch=${nemo_arch} )
+    nemo_opts+=(  util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
+    nemo_opts+=( "is_coupled=1" )
+
     # compile and save nemo executable
     # Note: we may prefer to save the executable in the same way as the other executables
-    echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
