@@ -263,7 +263,7 @@ if (( save_agcm_files == 1 )); then
         # pack TS and RS file
         echo "Packing RS and TS file!"
         for file_type in OLDTS OLDRS; do
-            packrs_float1 ${agcm_restart_identifier}_${file_type} tmp_${file_type}
+            pakrs_float1 ${agcm_restart_identifier}_${file_type} tmp_${file_type}
             rm -f ${agcm_restart_identifier}_${file_type} 
             mv tmp_${file_type} ${agcm_restart_identifier}_${file_type} 
         done
