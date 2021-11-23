@@ -761,7 +761,8 @@ contains
       end if 
       
       do i = jdsty + 1, totyrs2 + jdsty
-        if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)
+        !if (leap) call findLeapYears(styr + i - 1,leapnow,lastDOY)
+        if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
         st = max(1, jdstd)
         en = min(jdendd, lastDOY)
         totsteps = totsteps + (en - st + 1)
