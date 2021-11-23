@@ -392,7 +392,7 @@ run the model.
 
 .. warning:: 
 
-   Running the model interactively less frequently than batch mode. Guidance
+   Running the model interactively is tested less frequently than batch mode. Guidance
    is provided for interested readers, but problems may occur due to on-going changes with
    ``CanESM``, as such the recommended method is to run the model in batch mode.
 
