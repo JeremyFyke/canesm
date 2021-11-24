@@ -6,8 +6,8 @@ output:
 
 gcmrun:
   shas:
-    - {sha: fb68a18639144100a4330b7e418c07417f368711,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
-    - {sha: 4614af134fb0e2aedef75c77eec1eeb2ae0efc48,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
+    - {sha: 6627ded1436c240890a732f5136152e68ee0d685,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199001_00"}
+    - {sha: 73399d8912b212d37a409114ac176e8cb2c70c45,  file: "mc_{runid}_1990_m01_gcm.001/OUTGCM199012_31"}
   files:
     - mc_{runid}_1990_m01_gcmrun.{*}_mc_{runid}_1990_m01_gcmrun_{*}
 
