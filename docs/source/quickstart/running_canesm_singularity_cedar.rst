@@ -6,7 +6,7 @@ Overview and resources
 ######################
 
 This document provides instructions for running the CanESM5 model on the
-Compute Canada machine *Cedar*. It is an opinionated guide that suggests a
+Compute Canada machine ``Cedar``. It is an opinionated guide that suggests a
 recommended approach. These instructions are likely relevant to other Compute
 Canada systems, but it has not been tested.
 
@@ -14,9 +14,9 @@ To enable external use of the model, ``CanESM`` has been ported to compile with
 the GNU compiler, and suitable ``Docker`` and ``Singularity`` containers created.
 Tagged versions of the model should have been tested to function on Cedar.
 There is no guarantee for non-tagged versions. At the time of writing, the
-latest tagged version verfied on Cedar is ``v5.0.9``.
+latest tagged version verfied on Cedar is ``v5.0.10``.
 
-Working with ``CanESM`` on Cedar requires working with `singularity <https://sylabs.io/>`_ and
+Working with ``CanESM`` on ``Cedar`` requires working with `singularity <https://sylabs.io/>`_ and
 interacting with the `SLURM workload manager <https://slurm.schedmd.com/documentation.html>`_.
 For information on these software, interested readers are directored to the provided links, as
 as the `Cedar specific <https://docs.computecanada.ca/wiki/Cedar>`_ and more general 
@@ -33,9 +33,12 @@ after 60 days or so). For ``CanESM``, we often use the concept of a ``RUNID`` as
 unique identifier of an individual run. We normally create a dedicated
 directory to work in for each ``RUNID``.
 
-**NB: Only a small number of model configurations are made available. There is
-no support whatsoever available for using CanESM. We do not certify that
-the code runs correctly. This is strictly an alpha testing project with no guarantees whatsoever.**
+.. note::
+
+    Only a small number of model configurations are made available. There is
+    no support whatsoever available for using CanESM. We do not certify that
+    the code runs correctly. This is strictly an alpha testing project with no 
+    guarantees whatsoever.
 
 Initial Setup (One Time)
 ########################
@@ -126,10 +129,10 @@ Once the environment is created and activated, simply install the packages via `
 
 .. code-block:: 
 
-   pip install -r path/to/canesm/CCCma_tools/container/tools/python-requirements.txt
+   pip install -r path/to/canesm/CCCma_tools/container/python-requirements.txt
 
-Get the Singularity image (once)
-********************************
+Build the Singularity image (once)
+**********************************
 
 The model is compiled and run inside a Docker or Singularity container, which
 provides all the required dependencies. Using the container alleviates the
@@ -211,7 +214,7 @@ this script, see the interface via ``-h``:
     VERSION                   : the commit hash or branch-name to checkout for this run.
 
 
-For example, to setup a run from ``v5.0.9`` from the main gitlab repository:
+For example, to setup a run from ``v5.0.10`` from the main gitlab repository:
 
 .. code-block:: text
 
@@ -252,7 +255,15 @@ Including ``EXPERIMENT``, the most imporant variables to set are:
 - ``START_YEAR`` 
 - ``STOP_YEAR``
 
-Once you have decided on these settings, pull in the necessary configuration files 
+.. note::
+
+    The currently acceptable values for ``EXPERIMENT`` are ``piControl`` and
+    ``pdSST-pdSIC``, and it should be noted that ``piControl`` is tested more
+    frequently than ``pdSST-pdSIC``.
+
+Once you have decided on these settings, assuming you've built and activated
+the ``python`` environment (discussed :ref:`above <Create a python environment
+to run infrastructure scripts>`), pull in the necessary configuration files
 by running:
 
 .. code-block::
@@ -261,9 +272,11 @@ by running:
 
 .. note::
 
-    To run this script, you have the ``python`` environment, discussed 
-    :ref:`above <Create a python environment to run infrastructure scripts>`,
-    activated
+    If you don't have the correct ``python`` environment activated, you will see
+
+    .. code-block::
+
+        ModuleNotFoundError: No module named 'f90nml'
 
 This will populate ``${WRK_DIR}/config`` with many different configuration files that 
 are used to compile/run the model.
@@ -280,7 +293,7 @@ To compile ``CanESM`` and supporting diagnostic/utility programs, the
 recommended method is to utilize
 ``/path/to/canesm/CONFIG/COMMON/compile-canesm.sh``. However, as discussed
 :ref:`above <Get the Singularity image (once)>`, on ``cedar``, the compilation
-must happen within the aforementioned ``singularity`` image. Concise, ``cedar`` specific
+must happen within the aforementioned ``singularity`` image. Concise, ``cedar`` specific,
 compilation information is discussed below, but for detailed information 
 on the compilation system, see the documentation :ref:`here <CanESM Compilation>`.
 
@@ -294,7 +307,7 @@ Compiling in batch mode
 The easiest way to compile the code is to use the batch compilation script, ``batch_compile_cedar``.
 Which will use ``compile-canesm.sh`` to automatically pull a copy of the source code into 
 ``$SLURM_TMPDIR``, build all the necessary executables and send them back to ``EXEC_STORAGE_DIR``
-(``canesm.cfg``). This can be easily achieved via::
+(see ``canesm.cfg``). This can be easily achieved via::
 
     sbatch --account=XXX canesm/CCCma_tools/container/tools/batch_compile_cedar
 
@@ -320,7 +333,7 @@ As such, to compile interatively, you will want to:
 
        salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=8 --mem-per-cpu=5000 --account=XXX
        cd $SLURM_TMPDIR
-       singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch --env APPEND_PATH=/path/to/canesm/CCCma_tools/scripts/comm/ ~/project/$USER/singularity_images/canesm-singularity_latest.sif
+       singularity shell --cleanenv -B /home -B /project -B /scratch -B /localscratch --env APPEND_PATH=/path/to/canesm/CCCma_tools/scripts/comm/ ~/project/$USER/singularity_images/canesm-docker_latest.sif
 
 2. Copy in the source code and compile the model using the provided utility script::
 
@@ -343,7 +356,7 @@ As such, to compile interatively, you will want to:
 ****************
 
 Once the excutables are compiled and stored in ``EXEC_STORAGE_DIR``, you are
-then ready to compile the model, which must be done in batch mode, within the
+then ready to run the model, which must be done in batch mode within the
 singularity container. It should be noted that the run time configuration of
 the model must match the compilation options, input data, and so on. Some basic
 runtime configuration is set in the ``canesm.cfg`` file (including relevant
@@ -362,7 +375,7 @@ your run-directory (must be in ``~/scratch``)::
    # be pre-compiled and available in EXEC_STORAGE_DIR
 
    # If needed, copy this file and modify it for your case. Submit to the queue with `sbatch`.
-   sbatch --account=XXX ~/canesm/CCCma_tools/tools/container_tools/batch_run_cedar
+   sbatch --account=XXX canesm/CCCma_tools/container/tools/batch_run_cedar
 
 where ``XXX`` is your account or resource allocation.
 
@@ -377,8 +390,36 @@ are taken care of. However, it is still possible by, starting an interactive bat
 (with the appropriate resources), copy in the inputs/executables, start the container, and then
 run the model.
 
-As of now, guidance is very miminal on this and it is not recommended. However, an example of 
-what this might look like is::
+.. warning:: 
+
+   Running the model interactively is tested less frequently than batch mode. Guidance
+   is provided for interested readers, but problems may occur due to on-going changes with
+   ``CanESM``, as such the recommended method is to run the model in batch mode.
+
+Prior to anything, it is worth noting that in order for ``CanESM`` to run, the simulation length
+**must be set consistently for all components**. When ran as part of the job script, this is automatically
+handled for the user according to the ``CURRENT_YEAR`` setting in ``canesm.cfg``. However, 
+when running interactively, this must be handled by the user. Details on the parameters that control this 
+are discussed :ref:`below <Run Time Setting: Simulation length>`, but its is also possible for users to
+mimic the behaviour in the job script by executing the following
+
+.. code-block:: bash
+
+   source canesm.cfg # get configuration settings
+   source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh # get helper functions
+   update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 \
+                        namelist_file=config/namelists/modl.dat || :
+   update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 \
+                        namelist_file=config/namelists/namelist || :
+   update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$RUNID \
+                        namelist_file=config/namelists/nl_coupler_par || :
+
+where ``|| :`` behind the ``update_*`` calls will stop your shell session from exiting if an error occurs.
+
+Once these commands are executed, the namelists will have the correct settings to run the current year. After
+this, an interactive run can be achieved via
+
+.. code-block:: bash
 
    # Launch interactive session
    salloc --time=1:0:0 --constraint=cascade --nodes=1 --ntasks-per-node=48 --mem-per-cpu=1000 --account=XXX
@@ -389,16 +430,23 @@ what this might look like is::
    # get high level config file and source the settings
    cp /path/to/run/dir/canesm.cfg .
    source canesm.cfg
-   
+
    # Copy in the input files and executables
    cp $INPUT_DIR/* .
+   cp $WRK_DIR/config/* .               # note that this will avoid capturing sub-directories
    cp $WRK_DIR/config/namelists/* .
-   cp $EXEC_STORAGE_DIR/* . 
+   cp $EXEC_STORAGE_DIR/*.exe .
+   chmod +x *.exe
+
+   # Load runtime environment
+   source runtime_environment
    
    # Load the correct modules
-   module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+   module --force purge
    module unload intel openmpi
-   
+   module load StdEnv/2016.4 nixpkgs/16.09 gcc/7.3.0 mpich/3.2.1 netcdf-fortran/4.4.4
+   module load singularity
+
    # Create a conf. file that allows us to run the model in multiple program multiple data mode. 
    # SLURM does not support this very well. Note the specification of CPUs for each exe. The total
    # number cannot exceed the resource request.
@@ -469,7 +517,7 @@ Compile Time Setting: Compilation Flags
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 For information on altering compilation flags, see the detailed information
-:ref:`here <Compiling CanESM>` noting that the compilation environment file,
+:ref:`here <CanESM Compilation>` noting that the compilation environment file,
 and ``make``/``mkmf`` templates get extracted into the local ``config`` directory.
 
 Run Time Setting: Simulation length
@@ -519,16 +567,16 @@ CanAM.**
 Post-processing model data
 ##########################
 
-- Creating usable output from the raw model history files requires several
-  steps (repacking, joining tiles, computing diagnostics, converting to
-  timeseries, and finally conversion to CMOR compliant NetCDF). Within ECCC,
-  this is achieved by a diagnostic string, which comprises many jobs, and
-  relies on several pieces of software, including the CanAM diagnostics package
-  (CanDIAG). At this time, this processing pipeline has not been ported to
-  Cedar, but work is ongoing.
+Creating usable output from the raw model history files requires several
+steps (repacking, joining tiles, computing diagnostics, converting to
+timeseries, and finally conversion to CMOR compliant NetCDF). Within ECCC,
+this is achieved by a diagnostic string, which comprises many jobs, and
+relies on several pieces of software, including the CanAM diagnostics package
+(CanDIAG). At this time, this processing pipeline has not been ported to
+Cedar, but work is ongoing.
 
-  An interim series of diagnostics has been put it place to provide a basic level
-  of usable netcdf output from the model. In summary:
+However, an interim series of diagnostics has been put it place to provide a basic level
+of usable netcdf output from the model. In summary:
 
 - ``canesm/CCCma_tools/container/tools/batch_diag_cedar`` is a batch script that
   will run these diagnostics. This is automatically launched by
