@@ -43,7 +43,7 @@ module modelStateDrivers
   real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
   real(r8), dimension(:), allocatable :: metTime          !< The time from the Met file
-  real, dimension(:), allocatable :: metFss               !< Incoming shortwave radiation from metFile \f$[W m^{-2} ]\f$
+  real, dimension(:), allocatable :: metFss               !< Incoming total shortwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metPre               !< Precipitation from metFile \f$[kg m^{-2} s^{-1} ]\f$
@@ -52,7 +52,7 @@ module modelStateDrivers
   real, dimension(:), allocatable :: metUv                !< Wind speed from metFile
   real, dimension(:), allocatable :: metPres              !< Atmospheric pressure from metFile
 
-  integer :: metFssId                             !> netcdf file id for the incoming shortwave radiation meteorology file
+  integer :: metFssId                             !> netcdf file id for the incoming total shortwave radiation meteorology file
   character(80) :: metFssVarName                  !> Name of variable in file
   integer :: metfracFsfId                         !> netcdf file id for the incoming diffuse fraction of shortwave radiation meteorology file
   character(80) :: metfracFsfVarName              !> Name of variable in file
@@ -447,6 +447,7 @@ contains
         popid = ncOpen(POPDFile,nf90_nowrite)
         call checkTimeUnits(popid,POPDFile)  ! Check that the file has the expected time units      
         popVarName = ncGetVarName(popid)
+        
         lghtid = ncOpen(LGHTFile,nf90_nowrite)
         call checkTimeUnits(lghtid,LGHTFile)  ! Check that the file has the expected time units      
         lghtVarName = ncGetVarName(lghtid)
