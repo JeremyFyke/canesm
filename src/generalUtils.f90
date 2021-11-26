@@ -310,7 +310,9 @@ contains
     CSZROW => class_rot%CSZROW,                         & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
     PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
     XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:) : Fraction of diffused radiation 
-    FCLOROW => class_rot%FCLOROW                        & !< real, dimension(:) : Fractional cloud cover [ ] 
+    FCLOROW => class_rot%FCLOROW,                       & !< real, dimension(:) : Fractional cloud cover [ ] 
+    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
+    fracFSFROW => class_rot%fracFSFROW                  & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ - ]\f$ 
     )
 
     day = real(iday) + (real(ihour) + real(imin)/60.)/24.
@@ -322,11 +324,24 @@ contains
       cosz = sin(radjrow(i)) * sin(decl) + cos(radjrow(i)) * cos(decl) * cos(hour)
 
       cszrow(i) = sign(max(abs(cosz),1.0e-3),cosz)
-      if (prerow(i) > 0.) then
-        xdiffus(i) = 1.0
-      else
-        xdiffus(i) = max(0.0,min(1.0 - 0.9 * cosz,1.0))
-      end if
+
+      if (fracfsfrow(i) < -9998.) then
+        ! There is no read in diffuse radiation field so we will construct the xdiffus using 
+        ! precipitation and zenith angle
+        if (prerow(i) > 0.) then
+          xdiffus(i) = 1.0
+        else
+          xdiffus(i) = max(0.0,min(1.0 - 0.9 * cosz,1.0))
+        end if
+      else 
+        ! there is read-in fraction of incoming diffuse shortwave radiation so use it.
+        if (fssrow(i) > 0.) then
+          xdiffus(i) = fracfsfrow(i)
+        else
+          xdiffus(i) = 0.
+        end if 
+      end if 
+      
       fclorow(i) = xdiffus(i)
     end do
 
