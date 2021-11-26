@@ -451,6 +451,7 @@ module classStateVars
     real, allocatable, dimension(:) :: XDIFFUS !<
     real, allocatable, dimension(:) :: Z0ORROW !<
     real, allocatable, dimension(:) :: FSSROW  !< Shortwave radiation \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: fracFSFROW  !< Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$
     real, allocatable, dimension(:) :: PRENROW !<
     real, allocatable, dimension(:) :: CLDTROW !<
     real, allocatable, dimension(:) :: FSGROL  !<
@@ -1247,6 +1248,7 @@ contains
              class_rot% XDIFFUS (nlat), &
              class_rot% Z0ORROW (nlat), &
              class_rot% FSSROW  (nlat), &
+             class_rot% fracFSFROW  (nlat), &
              class_rot% PRENROW (nlat), &
              class_rot% CLDTROW (nlat), &
              class_rot% FSGROL  (nlat), &

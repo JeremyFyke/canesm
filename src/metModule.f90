@@ -3,7 +3,8 @@
 !! @author V. Arora, J. Melton
 module metDisaggModule
 
-  use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metFdl, metPre, metTa, metQa, metUv, metPres
+  use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metfracFsf,&
+                                metFdl, metPre, metTa, metQa, metUv, metPres
   use generalUtils,      only : closeEnough
   use classicParams,     only : pi
 
@@ -93,6 +94,10 @@ contains
     call precipDistribution(metPre)
     call diurnalDistribution(metFss, latitude)
 
+        !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
+    !! linear interpolation
+    if (allocated(metfracFsf))call linearInterpolation(metfracFsf)
+
     !> Adjust the met arrays for the timezone relative to Greenwich and also
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
@@ -115,12 +120,17 @@ contains
 
     integer, intent(in) :: vcount
     integer, intent(in) :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
     real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
+    logical :: diffusAvail  !< True if we have read in incoming diffuse shortwave radiation from a file.
+
+    !> Check if we have the diffuse radiation field
+    if (allocated(metfracFsf)) diffusAvail = .true.
 
     !> Transfer the present contents of the met*** arrays to temp ones.
     call move_alloc(metFss, tmpFss)
+    if (diffusAvail) call move_alloc(metfracFsf, tmpfracFsf)
     call move_alloc(metFdl, tmpFdl)
     call move_alloc(metPre, tmpPre)
     call move_alloc(metTa, tmpTa)
@@ -139,6 +149,11 @@ contains
     ! initialize to zero so they are not filled in with random value by the compiler
     metFdl = 0. ; metFss = 0. ; metPre = 0. ; metTa = 0. ; metQa = 0. ; metUv = 0. ; metPres = 0.
 
+    ! Do the same for the diffuse (if needed)
+    if (diffusAvail) then
+      allocate(metfracFsf(vcountPlus))
+      metfracFsf = 0.
+    end if 
     !> The remainder of the meteorological variables need to have a couple extra
     !! days pinned on,one at the start and one at the end.
     timePlusTwoDays = tslongCount + 2 * numberMetInputinDay
@@ -155,6 +170,7 @@ contains
       end if
       metFdl ((j - 1) * numberPhysInMet + 1) = tmpFdl(i)
       metFss ((j - 1) * numberPhysInMet + 1) = tmpFss(i)
+      if (diffusAvail) metfracFsf ((j - 1) * numberPhysInMet + 1) = tmpfracFsf(i)
       metPre ((j - 1) * numberPhysInMet + 1) = tmpPre(i)
       metTa  ((j - 1) * numberPhysInMet + 1) = tmpTa(i)
       metQa  ((j - 1) * numberPhysInMet + 1) = tmpQa(i)
@@ -171,6 +187,7 @@ contains
     end do
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres,tmpTime)
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 
   end subroutine makebig
   !! @}
@@ -368,7 +385,7 @@ contains
       if ((sum(tmpvar) - sum(incomingPre)) > tolerance) then ! FLAG: EC - need to review ...
         if (attempts > 3) then
           print * ,'Warning: In precipDistribution,precip is not being conserved',sum(tmpvar),sum(incomingPre),sum(tmpvar)-sum(incomingPre)
-          call errorHandler('metModule', - 1)
+          call errorHandler('metModule', - 2)
           return ! this is needed here as it ensures we don't get caught in a loop where it keeps failing but not moving on.
         else ! retry, could have just been a bad draw.
           needDistrib = .true.
@@ -602,7 +619,8 @@ contains
     real, intent(in)                :: timeZoneOffset
     integer, intent(in)             :: vcount
     integer, intent(in)             :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, &
+                                       tmpQa, tmpUv, tmpPres, tmpfracFsf
 
     !> Do a circular shift to the arrays (except Fss !) to adjust for the timezone
     !! but only if you have the meteorology relative to Greenwich.
@@ -613,6 +631,7 @@ contains
       metQa = cshift(metQa,int(timeZoneOffset))
       metUv = cshift(metUv,int(timeZoneOffset))
       metPres = cshift(metPres,int(timeZoneOffset))
+    if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
     end if 
 
     !> Transfer the present contents of the met*** arrays to temp ones.
@@ -627,6 +646,11 @@ contains
     allocate(metFss(vcount),metFdl(vcount),metPre(vcount),metTa(vcount), &
                  metQa(vcount),metUv(vcount),metPres(vcount))
 
+    ! Do this now for metfracFsf:
+    if (allocated(metfracFsf)) then 
+      call move_alloc(metfracFsf,tmpfracFsf)
+      allocate(metfracFsf(vcount))
+    end if
     metFss = tmpFss(shortSteps:vcountPlus - shortSteps)
     metFdl = tmpFdl(shortSteps:vcountPlus - shortSteps)
     metPre = tmpPre(shortSteps:vcountPlus - shortSteps)
@@ -634,8 +658,11 @@ contains
     metQa = tmpQa(shortSteps:vcountPlus - shortSteps)
     metUv = tmpUv(shortSteps:vcountPlus - shortSteps)
     metPres = tmpPres(shortSteps:vcountPlus - shortSteps)
+    if (allocated(metfracFsf)) metfracFsf = tmpfracFsf(shortSteps:vcountPlus - shortSteps)
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres)
+    
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 
   end subroutine timeShift
   !! @}
