@@ -73,13 +73,15 @@ addition to the super repo. To see the available tags, see `here
 
 .. note::
 
-   Only tags newer than ``v5.0.10`` support the functionality discussed in this 
-   document.
+   Only commits after than ``f2bc0438`` on (``develop_canesm``) support the
+   functionality discussed in this document. It should be noted that a new
+   tag, ``v5.0.10``, will created shortly, and once it is, it should be noted
+   that tags are more reliable than branches.
 
 .. note:: 
 
    To easily checkout a consistent version across all submodules and the super-repo, 
-   you can use ``CCCma_tools/tools/git-scheckout BRANCH_OR_TAG``::
+   you can use ``CCCma_tools/tools/git-scheckout BRANCH_OR_TAG_COMMIT``::
 
        CCCma_tools/tools/git-scheckout v5.0.10
 
