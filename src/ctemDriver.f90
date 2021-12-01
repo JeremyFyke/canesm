@@ -40,7 +40,7 @@ contains
                    gleafmas, gleafmas_ns, gleafmas_s, & ! In/ Out
                    bleafmas, soilcmas, ailcg, ailc, & ! In/ Out
                    zolnc, rmatctem, rmatc, ailcb, & ! In/ Out
-                   flhrloss, pandays, lfstatus, grwtheff, & ! In/ Out
+                   flhrloss, flhrloss_ns, flhrloss_s, pandays, lfstatus, grwtheff, & ! In/ Out
                    lystmmas, lyrotmas, lmaxt, smaxt, rmaxt, & ! In/ Out
                    lygleafmasmax, lystemmassmax, lyrootmassmax, & ! In/ Out
                    tymaxlai, vgbiomas, & ! In/ Out
@@ -275,7 +275,9 @@ contains
     real, dimension(ilg,ican), intent(inout) :: alnirc      !< near ir albedo for class' 4 pfts
     real, dimension(ilg,icc), intent(inout) :: pstemmass    !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
     real, dimension(ilg,icc), intent(inout) :: pgleafmass   !< root mass from previous timestep, is value before fire. used by burntobare subroutine
-    real, dimension(ilg,icc), intent(inout) :: flhrloss     !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(inout) :: flhrloss     !< fall or harvest loss for deciduous trees and crops, respectively \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(inout) :: flhrloss_ns  !< fall or harvest loss for deciduous trees and crops, respectively, non-structural \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(inout) :: flhrloss_s   !< fall or harvest loss for deciduous trees and crops, respectively, structural \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: stmhrlos     !< stem harvest loss for crops, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: rothrlos     !< root death as crops are harvested, \f$(kg C/m^2)\f$
     real, dimension(ilg,icc), intent(inout) :: grwtheff     !< growth efficiency. change in biomass per year per unit max. lai (\f$(kg C/m^2)\f$)/(m2/m2),
@@ -588,6 +590,7 @@ contains
     real :: bl2ltr_grass_cflux(ilg,icc)              !< litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
     real :: barefrac(ilg)                            !< bare fraction of each grid cell
 
+
     !> initialize required arrays to zero
     do i = il1,il2
        barefrac(i) = 1.0
@@ -874,8 +877,9 @@ contains
                   tracerGLeafMass, tracerBLeafMass, & ! In/Out
                   re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
                   gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out
-                  flhrloss, leaflitr, leaflitr_ns, leaflitr_s, & !Out
+                  flhrloss, flhrloss_ns, flhrloss_s, leaflitr, leaflitr_ns, leaflitr_s, & !In/Out
                   tracerLeafLitr) ! Out
+
 
     !> While leaf litter is calculated in the phenology subroutine, stem
     !! and root turnover is calculated in the turnoverStemRoot subroutine.
@@ -1155,7 +1159,6 @@ contains
       print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
       call errorHandler('ctemDriver', 3)
     end if
-
     return
 
   end subroutine ctem
