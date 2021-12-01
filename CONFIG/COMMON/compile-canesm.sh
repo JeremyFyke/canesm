@@ -233,14 +233,15 @@ if (( compile_atmos == 1 )) ; then
         ( cd $AGCM_build_dir; make clean 2> /dev/null) # hide warnings from make caused by zero arguments
     fi
 
+    make_args=(  agcm32bit=$agcm32bit )
+    make_args+=( CPP_CONFIG_FILE=$cppdef_config_file CPP_SIZES_FILE=$cppdef_sizes_file )
+    make_args+=( MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} )
+    (( reproducible_compile == 1 )) && make_args+=( REPRO=$reproducible_compile )
+
     # compile and place into background
-    #   - save happens below
-    (   cd $AGCM_build_dir;                                                     \
-        make agcm32bit=$agcm32bit                                               \
-             CPP_CONFIG_FILE=$cppdef_config_file                                \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
-             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
+    (   cd $AGCM_build_dir;                                 \
+        make ${make_args[@]}                                \
+             > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1 \
     ) &
 fi
 
@@ -255,13 +256,14 @@ if (( compile_cpl == 1 )) ; then
         ( cd $CPL_build_dir; make clean 2> /dev/null ) # hide warnings from make caused by zero arguments
     fi
 
+    make_args=(  CPP_CONFIG_FILE=$cppdef_config_file CPP_SIZES_FILE=$cppdef_sizes_file )
+    make_args+=( MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} )
+    (( reproducible_compile == 1 )) && make_args+=( REPRO=$reproducible_compile )
+
     # compile and place into background
-    #   - save happens below
-    (   cd $CPL_build_dir;                                                      \
-        make CPP_CONFIG_FILE=$cppdef_config_file                                \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
-             > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
+    (   cd $CPL_build_dir;                                      \
+        make ${make_args[@]}                                    \
+             > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1    \
     ) &
 fi
 
@@ -273,10 +275,14 @@ if (( compile_nemo == 1 )) ; then
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
+    NEMO_arch_file=${COMPILER}.${PLATFORM}
+    if (( reproducible_compile == 1 )); then
+        NEMO_arch_file=${NEMO_arch_file}-repro
+    fi
     nemo_opts=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
     nemo_opts+=(    cfg=${nemo_config} )
-    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM} )
+    nemo_opts+=(    nemo_arch=$NEMO_arch_file )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=(    comp_env=${compilation_env_file} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
@@ -284,8 +290,7 @@ if (( compile_nemo == 1 )) ; then
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
     (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
-    # compile and save nemo executable
-    # Note: we may prefer to save the executable in the same way as the other executables
+    # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
