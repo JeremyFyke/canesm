@@ -603,6 +603,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       if (fcancmx(i,j) > 0.0) then
         if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 2) then
           pftkind = ctempfts(j)
+
           select case (pftkind)
 
           case ('NdlEvgTr') ! needle leaf evg tree
@@ -649,18 +650,16 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           case ('BdlDCoTr') ! Broadleaf deciduous cold tree
-
             ! we use daylength and roottemp to initiate leaf offset
             if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. &
                 roottemp(i,j) < (11.15 + 273.16)) .or. &
-                roottemp(i,4) < (roothrsh + 273.16))) then
+                roottemp(i,j) < (roothrsh + 273.16))) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
               chkmode(i,j) = 1
               flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
               flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
               flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
               if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
-
             else if (ailcg(i,j) > zero .and. ailcg(i,j) < lfthrs(i,j)) then
               lfstatus(i,j) = 1         ! switch to "max. growth" mode
               chkmode(i,j) = 1
@@ -851,7 +850,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
                 chkmode(i,j) = 1
               end if
             else if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr') then
-              if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,4) > (roothrsh + 273.16)) .and. &
+              if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,j) > (roothrsh + 273.16)) .and. &
                   (daylngth(i) > 11.0))) then
                 if (ailcg(i,j) < lfthrs(i,j)) then
                   lfstatus(i,j) = 1      ! go into "max. growth" mode
