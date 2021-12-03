@@ -1,24 +1,18 @@
 This directory contains the output 'final.state' and 'agcm.final.state' files, for two
 reference ensembles produced using the ensemble files one directory up. These files contain
 checksum representations of the prognostic state of the ocean ('final.state') and the atmosphere
-at the given dates, for the given runids, where the files are named accordingly:
+('agcm.final.state') at the given dates, for the given run types, where the files are named accordingly:
 
-    RUNID_OUTPUTDATE_FILETYPE
+    RUNTYPE.FLAGS.OUTPUTDATE.FILETYPE
 
-where FILETYPE is replaced by either 'final.state' or 'agcm.final.state' and OUTPUTDATE
-represents the model date for which the files were produced. 
+        RUNTYPE     -> the type of run ran (see below)
+        FLAGS       -> grouping of compiler flags used (repro/prod)
+        OUTPUTDATE  -> the model date that output the given file
+        FILETYPE    -> either final.state (ocean) or agcm.final.state (agcm)
 
-For reference:
-    - both ensembles were launched and ran from dfc4d877 from develop_canesm, on 2021-12-01
-    - both ensembles were setup here, /home/cpd103/PRODUCTION/dfc4d877, on cpd103
-    - the *-prod runs were produced using the default, production compilation flags
-    - the *-repro runs were produced using the compilation flags activated via 'reproducible_compile',
-      which forces the compiler to be more conservative, reducing likelihood of answer changes
-      caused by compiler optimization
+Where RUNTYPE maps onto runmode/configs in the following manner:
 
-For the ensembles, each run has a "run prefix", which maps onto the runmode used. Specifically:
-
-    RUN PREFIX     RUNMODE                     CONFIG
+    RUNTYPE         RUNMODE                     CONFIG
     omip        :   OMIP                        OMIP
     adev        :   CanAM-Dev-2003-2008         AMIP
     mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP 
@@ -32,5 +26,16 @@ For the ensembles, each run has a "run prefix", which maps onto the runmode used
     dcpp        :   NEMO-AGCM-dcpp-assim        ESM
     init        :   CanESM-init                 ESM
     maminit     :   CanESM-dynMAM-init          ESM
+
+and the two FLAGS options represent:
+
+    prod    -> the default flags used for production simulations
+    repro   -> more conservative flags that limit the amount of optimization the compiler might do,
+                thereby improving reproducibility 
+
+For reference:
+    - both ensembles were launched and ran from dfc4d877 from develop_canesm, on 2021-12-01
+    - both ensembles were setup here, /home/cpd103/PRODUCTION/dfc4d877, on cpd103 and ran
+      banting
 
 For information on what restarts were used to produce these runs, see the reference ensemble tables
