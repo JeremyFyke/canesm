@@ -1,0 +1,36 @@
+This directory contains the output 'final.state' and 'agcm.final.state' files, for two
+reference ensembles produced using the ensemble files one directory up. These files contain
+checksum representations of the prognostic state of the ocean ('final.state') and the atmosphere
+at the given dates, for the given runids, where the files are named accordingly:
+
+    RUNID_OUTPUTDATE_FILETYPE
+
+where FILETYPE is replaced by either 'final.state' or 'agcm.final.state' and OUTPUTDATE
+represents the model date for which the files were produced. 
+
+For reference:
+    - both ensembles were launched and ran from dfc4d877 from develop_canesm, on 2021-12-01
+    - both ensembles were setup here, /home/cpd103/PRODUCTION/dfc4d877, on cpd103
+    - the *-prod runs were produced using the default, production compilation flags
+    - the *-repro runs were produced using the compilation flags activated via 'reproducible_compile',
+      which forces the compiler to be more conservative, reducing likelihood of answer changes
+      caused by compiler optimization
+
+For the ensembles, each run has a "run prefix", which maps onto the runmode used. Specifically:
+
+    RUN PREFIX     RUNMODE                     CONFIG
+    omip        :   OMIP                        OMIP
+    adev        :   CanAM-Dev-2003-2008         AMIP
+    mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP 
+    pict        :   NEMO-AGCM-pi                ESM
+    hist        :   NEMO-AGCM-hist              ESM
+    ssp         :   NEMO-AGCM-ssp585            ESM
+    rco2        :   NEMO-AGCM-hist-relaxed-co2  ESM
+    fco2        :   NEMO-AGCM-hist-free-co2     ESM 
+    4xco2       :   NEMO-AGCM-4xCO2             ESM
+    1ppy        :   NEMO-AGCM-1ppy              ESM
+    dcpp        :   NEMO-AGCM-dcpp-assim        ESM
+    init        :   CanESM-init                 ESM
+    maminit     :   CanESM-dynMAM-init          ESM
+
+For information on what restarts were used to produce these runs, see the reference ensemble tables
