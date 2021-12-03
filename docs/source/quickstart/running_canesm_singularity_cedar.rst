@@ -73,10 +73,8 @@ addition to the super repo. To see the available tags, see `here
 
 .. note::
 
-   Only commits after than ``f2bc0438`` on (``develop_canesm``) support the
-   functionality discussed in this document. It should be noted that a new
-   tag, ``v5.0.10``, will created shortly, and once it is, it should be noted
-   that tags are more reliable than branches.
+   Only tags including and after ``v5.0.10`` support the functionality discussed
+   in this document.
 
 .. note:: 
 
