@@ -41,6 +41,7 @@ compile_nemo=0
 local_compilation=0
 user_defined_compilation=0
 clean_compile=0
+optimization_level="default" # can be overwritten at CLI or in the config_file
 
 #==============
 # Parse CL Args
@@ -67,8 +68,8 @@ for arg in "$@"; do
             var=$(echo $arg | awk -F\= '{printf "%s",$1}')
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
-                config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
-                    opt_lvl) optimization_level="$val"   ;; # optimization level
+                config_file) user_canesm_cfg_file="$val"   ;; # user/CLI defined config file
+                    opt_lvl) optimization_level="$val"     ;;
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -128,7 +129,7 @@ echo "compile_nemo=$compile_nemo"
 
 # Detect the optimization level for mkmf-based builds
 case $optimization_level in
-    'debug')
+    'debug'|'none')
         MAKE_CMD="make DEBUG=1"
         nemo_opt_suffix="-debug"
         ;;
@@ -136,13 +137,12 @@ case $optimization_level in
         MAKE_CMD="make REPRO=1"
         nemo_opt_suffix="-repro"
         ;;
-    'opt')
+    'opt'|'default')
         MAKE_CMD="make OPT=1"
         nemo_opt_suffix=""
         ;;
     *)
-        MAKE_CMD="make"
-        nemo_opt_suffix=""
+        echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
         ;;
 esac
 
@@ -261,7 +261,6 @@ if (( compile_atmos == 1 )) ; then
     fi
 
     # compile and place into background
-    #   - save happens below
     (   cd $AGCM_build_dir;                                                     \
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
              CPP_CONFIG_FILE=$cppdef_config_file                                \
@@ -283,7 +282,6 @@ if (( compile_cpl == 1 )) ; then
     fi
 
     # compile and place into background
-    #   - save happens below
     (   cd $CPL_build_dir;                                                      \
         $MAKE_CMD CPP_CONFIG_FILE=$cppdef_config_file                           \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
@@ -312,8 +310,7 @@ if (( compile_nemo == 1 )) ; then
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
     (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
-    # compile and save nemo executable
-    # Note: we may prefer to save the executable in the same way as the other executables
+    # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
