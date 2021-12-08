@@ -68,8 +68,8 @@ for arg in "$@"; do
             var=$(echo $arg | awk -F\= '{printf "%s",$1}')
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
-                config_file) user_canesm_cfg_file="$val"   ;; # user/CLI defined config file
-                    opt_lvl) optimization_level="$val"     ;;
+                config_file) user_defined_canesm_cfg_file="$val"        ;; # user/CLI defined config file
+                    opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -83,12 +83,17 @@ done
 #===================================
 # Source high level config settings 
 #===================================
-if [[ -z "$user_canesm_cfg_file" ]]; then
+if [[ -z "$user_defined_canesm_cfg_file" ]]; then
     canesm_cfg_file=canesm.cfg
 else
-    canesm_cfg_file=$user_canesm_cfg_file
+    canesm_cfg_file=$user_defined_canesm_cfg_file
 fi
 . ${canesm_cfg_file}
+
+# override the optimization level with CLI option, if necessary
+if ! [[ -z "$user_defined_optimization_level" ]]; then
+    optimization_level=$user_defined_optimization_level
+fi
 
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
