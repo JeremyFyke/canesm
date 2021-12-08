@@ -848,19 +848,19 @@ contains
     ! Set the counter for the number of iterations required to solve surface energy balance for the elements of the four subareas to zero.
     ITCTROT = 0
 
-    ! Check that the THIC and THLQ values are set to zero for soil layers
-    ! that are non-permeable (bedrock).
-    do i = 1,nlat
-      do j = 1,nmos
-        do m = 1,ignd - 1
-          if (zbot(m) > SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then
-            THLQROT(i,j,m:ignd) = 0.
-            THICROT(i,j,m:ignd) = 0.
-            exit
-          end if
-        end do
-      end do
-    end do
+    ! ! Check that the THIC and THLQ values are set to zero for soil layers
+    ! ! that are non-permeable (bedrock).
+    ! do i = 1,nlat
+    !   do j = 1,nmos
+    !     do m = 1,ignd - 1
+    !       if (zbot(m) > SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then
+    !         THLQROT(i,j,m:ignd) = 0.
+    !         THICROT(i,j,m:ignd) = 0.
+    !         exit
+    !       end if
+    !     end do
+    !   end do
+    ! end do
 
     if (ctem_on) then
 
