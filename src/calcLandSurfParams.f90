@@ -153,7 +153,7 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
                                PI, ZOLNG, ZOLNS, ZOLNI, ZORATG, GROWYR, ZORAT, &
                                CANEXT, XLEAF, classpfts, CL4CTEM, ctempfts, &
                                nonSoilPondLim, bareSoilPondLim, buriedGrassPondLim, &
-                               treePondLim, grassPondLim
+                               treePondLim, grassPondLim, ICAPCWL
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -906,8 +906,10 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
       PAICNS(I) = PAICNS(I) / FCS(I)
     end if
     !
-    CWLCAP(I) = 0.20 * PAICAN(I)
-    CWLCPS(I) = 0.20 * PAICNS(I)
+    ! CWLCAP(I) = 0.20 * PAICAN(I)
+    ! CWLCPS(I) = 0.20 * PAICNS(I)
+    CWLCAP(I) = ICAPCWL * PAICAN(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (GM, Dec2021)
+    CWLCPS(I) = ICAPCWL * PAICNS(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (GM, Dec2021)
     !
     RRESID(I) = 0.0
     if (RCAN(I) < 1.0E-5 .or. (FC(I) + FCS(I)) < 1.0E-5) then

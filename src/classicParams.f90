@@ -142,10 +142,10 @@ module classicParams
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
   
-  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
-  real, parameter  :: DSLinit = 0.8   !<fraction of the porosity that determines at which moisture value the DSL initiates
-  real, parameter  :: DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
-  real, parameter  :: PSIAIR = 1E4    !<air dry matric potential [m]
+  ! ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  ! real, parameter  :: DSLinit = 0.8   !<fraction of the porosity that determines at which moisture value the DSL initiates
+  ! real, parameter  :: DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
+  ! real, parameter  :: PSIAIR = 1E4    !<air dry matric potential [m]
   
   ! --------------------------------------------------------------
 
@@ -286,11 +286,17 @@ module classicParams
   real :: buriedGrassPondLim  !< Buried grass under snow ponding limit (m)
   real :: treePondLim         !< Treed area ponding limit (m)  
   real :: grassPondLim        !< Grass area ponding  limit (m)  
+  real :: ICAPCWL             !< Interception capacity of canopy over bare ground for liquid water (unitless) 
 
   ! Four-band albedo information
   real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
   real :: ZSNMIN
   real :: ZSNMAX2
+
+  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  real :: DSLinit    !< Fraction of the porosity that determines at which moisture value the DSL initiates
+  real :: DELTAZ     !< Maximum DSL thickness (m) from Swenson and Lawrence (2014)
+  real :: PSIAIR     !< Air dry matric potential (m)
 
   ! ----------------------
   ! ----------------------
@@ -960,9 +966,13 @@ contains
         buriedGrassPondLim, &
         treePondLim, &
         grassPondLim, &
+        ICAPCWL, &
         REFF0_LAND, &
         ZSNMIN, &
         ZSNMAX2, &
+        DSLinit, &
+        DELTAZ, &
+        PSIAIR, &
         modelpft, &
         classpfts, &
         ctempfts, &
