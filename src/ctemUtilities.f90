@@ -343,6 +343,8 @@ contains
     lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
     colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
     flhrlossrow       => vrot%flhrloss,                 & !< real, dimension(:,:,:) : 
+    flhrloss_nsrow    => vrot%flhrloss_ns,              & !< real, dimension(:,:,:) : 
+    flhrloss_srow     => vrot%flhrloss_s,               & !< real, dimension(:,:,:) : 
     stmhrlosrow       => vrot%stmhrlos,                 & !< real, dimension(:,:,:) : 
     rothrlosrow       => vrot%rothrlos,                 & !< real, dimension(:,:,:) : 
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) : 
@@ -395,10 +397,10 @@ contains
     ! ------
 
     ! Initialize to zero:
-    co2i1csrow(:,:,:) = 0.0     ! intercellular co2 concentrations
-    co2i1cgrow(:,:,:) = 0.0
-    co2i2csrow(:,:,:) = 0.0
-    co2i2cgrow(:,:,:) = 0.0
+    ! co2i1csrow(:,:,:) = 0.0     ! intercellular co2 concentrations
+    ! co2i1cgrow(:,:,:) = 0.0
+    ! co2i2csrow(:,:,:) = 0.0
+    ! co2i2cgrow(:,:,:) = 0.0
     slairow(:,:,:) = 0.0        ! if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:) = 0.0         ! daily accu. fraction of snow
     CFLUX_GAacc_t(:) = 0.0      ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
@@ -417,11 +419,13 @@ contains
     lucemcomrow(:,:) = 0.0      ! land use change combustion emission losses
     lucltrinrow(:,:) = 0.0      ! land use change inputs to litter pool
     lucsocinrow(:,:) = 0.0      ! land use change inputs to soil c pool
-    colddaysrow(:,:,:) = 0      ! cold days counter for ndl dcd and crops
-    flhrlossrow(:,:,:) = 0.0     ! fall/harvest loss
-    stmhrlosrow(:,:,:) = 0.0     ! stem harvest loss for crops
-    rothrlosrow(:,:,:) = 0.0     ! root death for crops
-    tymaxlairow(:,:,:) = 0.0
+!   colddaysrow(:,:,:) = 0      ! cold days counter for ndl dcd and crops
+!   flhrlossrow(:,:,:) = 0.0     ! fall/harvest loss
+!   flhrloss_nsrow(:,:,:) = 0.0
+!   flhrloss_srow(:,:,:) = 0.0
+!   stmhrlosrow(:,:,:) = 0.0     ! stem harvest loss for crops
+!   rothrlosrow(:,:,:) = 0.0     ! root death for crops
+!   tymaxlairow(:,:,:) = 0.0
     lmaxtrow(:,:,:) = 0.0
     smaxtrow(:,:,:) = 0.0
     rmaxtrow(:,:,:) = 0.0
@@ -441,8 +445,8 @@ contains
                   &         soilcmasrow(i,m,j,k)
             end do ! ignd
           
-            lystmmasrow(i,m,j) = stemmassrow(i,m,j)
-            lyrotmasrow(i,m,j) = rootmassrow(i,m,j)
+            ! lystmmasrow(i,m,j) = stemmassrow(i,m,j)
+            ! lyrotmasrow(i,m,j) = rootmassrow(i,m,j)
             
           else ! bareground or consider peatland pools 
             if (ipeatlandrow(i,m) == 0) then ! NON-peatland tile
