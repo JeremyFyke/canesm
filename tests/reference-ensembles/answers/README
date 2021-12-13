@@ -1,0 +1,51 @@
+This directory contains the output 'final.state' and 'agcm.final.state' files, for
+reference ensembles produced using the ensemble files one directory up. These files contain
+checksum representations of the prognostic state of the ocean ('final.state') and the atmosphere
+('agcm.final.state') at the given dates, for the given run types, where the files are named accordingly:
+
+    RUNTYPE.FLAGS.OUTPUTDATE.FILETYPE
+
+        RUNTYPE     -> the type of run ran (see below)
+        FLAGS       -> grouping of compiler flags used (repro/prod)
+        OUTPUTDATE  -> the model date that output the given file
+        FILETYPE    -> either final.state (ocean) or agcm.final.state (agcm)
+
+Where RUNTYPE maps onto runmode/configs in the following manner:
+
+    RUNTYPE         RUNMODE                     CONFIG
+    omip        :   OMIP                        OMIP
+    adev        :   CanAM-Dev-2003-2008         AMIP
+    mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP 
+    pict        :   NEMO-AGCM-pi                ESM
+    pifree      :   NEMO-AGCM-relaxed-co2       ESM
+    pirlx       :   NEMO-AGCM-pi-free-co2       ESM
+    hist        :   NEMO-AGCM-hist              ESM
+    ssp         :   NEMO-AGCM-ssp585            ESM
+    rco2        :   NEMO-AGCM-hist-relaxed-co2  ESM
+    fco2        :   NEMO-AGCM-hist-free-co2     ESM 
+    4xco2       :   NEMO-AGCM-4xCO2             ESM
+    1ppy        :   NEMO-AGCM-1ppy              ESM
+    dcpp        :   NEMO-AGCM-dcpp-assim        ESM
+    init        :   CanESM-init                 ESM
+    maminit     :   CanESM-dynMAM-init          ESM
+
+and the two FLAGS options represent:
+
+    prod    -> the default flags used for production simulations
+    repro   -> more conservative flags that limit the amount of optimization the compiler might do,
+                thereby improving reproducibility 
+
+For reference:
+    - the omip run was launched and ran from dfc4d877 from develop_canesm, on 2021-12-01, out of /home/cpd103/PRODUCTION/dfc4d877, on cpd103.
+        It was also ran on banting. The omip mode hasn't really changed in the 5.1 release cycle and it thus the same 
+        as that from the 5.0 cycle.
+    - the ESM/AMIP answers were only done in production mode, at the moment, while the 5.1 release branch is being 
+        assessed. They were also:
+            1. ran from rcs001
+            2. setup here /home/rcs001/REFERENCE-RUNS/v510-f8d8baa
+            3. ran on daley for the ESM runmodes, and ran on daley for the AMIP runmodes
+            4. used unofficial restarts on rcs001 RUNPATH
+        Once 5.1 is released, new "official" restarts should be used and both a production and
+        repro ensemble produced.
+        
+For specifics on what restarts were used to produce these runs, see the reference ensemble tables

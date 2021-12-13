@@ -4,7 +4,7 @@
 
 ! Variables read in by ingcm
 &INGCM
-  ksteps=96,            ! number of time-steps between coupling cycle
+  ksteps=96,        ! number of time-steps between coupling cycle
   kstart=0,         ! final step counter for the previous run
   kfinal=999,       ! ending step counter for the AGCM
   agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
