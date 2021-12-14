@@ -106,7 +106,8 @@
                     "-l walltime=03:00:00",
                     "-l select=4:ncpus=80:mpiprocs=40:ompthreads=2:mem=160gb",
                     "-N CanESM5"
-                ],
+                ]
+            },
             "run_commands" :["export OMP_NUM_THREADS=2",
                     "mpirun -n 32 ./AGCM : -n 1 ./CPL : -n 120 ./nemo.exe"
                 ]
