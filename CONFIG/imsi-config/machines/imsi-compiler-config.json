@@ -27,8 +27,8 @@
                     "INCLUDE_ESMF" : []
                 },
                 "LDFLAGS" :{    
-                    "DEFAULT" : ["-mkl"],
-                    "OPENMP": ["-openmp"],
+                    "DEFAULT" : ["-qmkl"],
+                    "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
                     "NETCDF" : []
                 }
@@ -69,7 +69,32 @@
                 },
                 "hpcr-vis":{
                     "inherits_from":"banting"
-                }
+                },
+                "robert":{
+                    "inherits_from":"",
+                    "fortran":{
+                        "FC" : "mpif90",
+                        "LD" : "mpif90",
+                        "FFLAGS":{
+                            "APPEND": {
+                                "DEFAULT" : ["-qmkl"],
+                                "OPT"  : [""],
+                                "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2021.3.0-serial-static_rhel-8-amd64-64/include"],
+                                "INCLUDE_ESMF" : ["-I/home/ncs001/ords/canesm_testing_robert/esmf_lib/mod -I/home/ncs001/ords/canesm_testing_robert/esmf_lib/include"]
+                            }
+                        },
+                        "LDFLAGS" :{   
+                            "APPEND":{     
+                                "ESMF" : ["-L/home/ncs001/ords/canesm_testing_robert/esmf_lib/lib -lesmf"],
+                                "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2021.3.0-serial-static_rhel-8-amd64-64/lib -lnetcdff  -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
+                            }
+                        }
+                    },
+                    "c":{
+                        "CC" : "cc",
+                        "CFLAGS" : []
+                    }            
+                },
             }
         },
         "gnu":{
