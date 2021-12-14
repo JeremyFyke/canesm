@@ -603,7 +603,7 @@ contains
     real, allocatable, dimension(:) :: ROFCACC !< liquid/frozen water runoff from vegetation \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: ROFNACC !< liquid water runoff from snowpack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: SCANACC !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ZSNACC  !< 
+    real, allocatable, dimension(:) :: ZSNACC  !< Depth of snow pack \f$[ m ]\f$
     real, allocatable, dimension(:) :: SNOACC  !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: TAACC   !< Air temperature at reference height [K]
     real, allocatable, dimension(:) :: TCANACC !< Vegetation canopy temperature [K]
@@ -677,7 +677,7 @@ contains
     ROFBACC_M => class_rot%ROFBACC_M,                   & !< real, dimension(:,:) : Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFCACC_M => class_rot%ROFCACC_M,                   & !< real, dimension(:,:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFNACC_M => class_rot%ROFNACC_M,                   & !< real, dimension(:,:) : Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    ZSNACC_M  => class_rot%ZSNACC_M,                    & !< real, dimension(:,:) : 
+    ZSNACC_M  => class_rot%ZSNACC_M,                    & !< real, dimension(:,:) : Depth of snow pack \f$[ m ]\f$
     SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
     OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     wtableACC_M => class_rot%wtableACC_M,                   & !< real, dimension(:,:) : Depth of water table in soil [m]
@@ -1149,13 +1149,13 @@ contains
     HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
     QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    SCANROT         => class_rot%SCANROT,                & !< real, dimension(:,:): 
-    RCANROT         => class_rot%RCANROT,                & !< real, dimension(:,:): 
+    SCANROT         => class_rot%SCANROT,                & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROT         => class_rot%RCANROT,                & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
     SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
     WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
     RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$ 
-    ROFOROT         => class_rot%ROFOROT,               & !< real, dimension(:,:): 
-    ROFBROT         => class_rot%ROFBROT,               & !< real, dimension(:,:): 
+    ROFOROT         => class_rot%ROFOROT,               & !< real, dimension(:,:): Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    ROFBROT         => class_rot%ROFBROT,               & !< real, dimension(:,:): Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:): 
     QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:): 
     QFGROT          => class_rot%QFGROT,                & !< real, dimension(:,:): 
@@ -1183,12 +1183,12 @@ contains
     QEVPACC_MO        => class_out%QEVPACC_MO,          & !< real, dimension(:) : 
     groundHeatFlux_MO => class_out%groundHeatFlux_MO,   & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
     SNOACC_MO         => class_out%SNOACC_MO,           & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2} ]\f$
-    SCAN_MO           => class_out%SCAN_MO,             & !< real, dimension(:) : 
-    RCAN_MO           => class_out%RCAN_MO,             & !< real, dimension(:) : 
+    SCAN_MO           => class_out%SCAN_MO,             & !< real, dimension(:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCAN_MO           => class_out%RCAN_MO,             & !< real, dimension(:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
     ZSNACC_MO         => class_out%ZSNACC_MO,           & !< real, dimension(:) : Depth of snow pack \f$[ m ]\f$ 
     WSNOACC_MO        => class_out%WSNOACC_MO,          & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
-    OVRACC_MO         => class_out%OVRACC_MO,           & !< real, dimension(:) : 
-    ROFBACC_MO        => class_out%ROFBACC_MO,          & !< real, dimension(:) : 
+    OVRACC_MO         => class_out%OVRACC_MO,           & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    ROFBACC_MO        => class_out%ROFBACC_MO,          & !< real, dimension(:) : Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFACC_MO         => class_out%ROFACC_MO,           & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
     PREACC_MO         => class_out%PREACC_MO,           & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$ 
     EVAPACC_MO        => class_out%EVAPACC_MO,          & !< real, dimension(:) : Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 

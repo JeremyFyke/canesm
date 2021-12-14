@@ -718,7 +718,7 @@ module classStateVars
     real, allocatable, dimension(:,:) :: HFSACC_M              !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: HMFNACC_M             !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
-    real, allocatable, dimension(:,:) :: ZSNACC_M              !< 
+    real, allocatable, dimension(:,:) :: ZSNACC_M              !< Depth of snow pack \f$[ m ]\f$
     real, allocatable, dimension(:,:) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:,:) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -769,13 +769,13 @@ module classStateVars
     real, allocatable, dimension(:) :: HFSACC_MO    !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: QEVPACC_MO   !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: groundHeatFlux_MO  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: RCAN_MO
-    real, allocatable, dimension(:) :: SCAN_MO
+    real, allocatable, dimension(:) :: RCAN_MO      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    real, allocatable, dimension(:) :: SCAN_MO      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: SNOACC_MO    !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: WSNOACC_MO   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ZSNACC_MO   !< Depth of snow pack \f$[ m ]\f$
-    real, allocatable, dimension(:) :: OVRACC_MO    !< 
-    real, allocatable, dimension(:) :: ROFBACC_MO   !<
+    real, allocatable, dimension(:) :: ZSNACC_MO    !< Depth of snow pack \f$[ m ]\f$
+    real, allocatable, dimension(:) :: OVRACC_MO    !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:) :: ROFBACC_MO   !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: ROFACC_MO    !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: PREACC_MO    !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:) :: EVAPACC_MO   !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
