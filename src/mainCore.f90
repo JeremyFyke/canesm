@@ -828,7 +828,8 @@ contains
     ailcbrow          => vrot%ailcb,                    & !< real, dimension(:,:,:) : 
     canresrow         => vrot%canres,                   & !< real, dimension(:,:) : 
     flhrlossrow       => vrot%flhrloss,                 & !< real, dimension(:,:,:) : 
-
+    flhrloss_nsrow    => vrot%flhrloss_ns,              & !< real, dimension(:,:,:) : 
+    flhrloss_srow     => vrot%flhrloss_s,               & !< real, dimension(:,:,:) : 
     grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : 
     lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
     lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
@@ -1092,7 +1093,8 @@ contains
     ailcbgat          => vgat%ailcb,                    & !< real, dimension(:,:) : 
     canresgat         => vgat%canres,                   & !< real, dimension(:) : 
     flhrlossgat       => vgat%flhrloss,                 & !< real, dimension(:,:) : 
-
+    flhrloss_nsgat    => vgat%flhrloss_ns,              & !< real, dimension(:,:) : 
+    flhrloss_sgat     => vgat%flhrloss_s,               & !< real, dimension(:,:) : 
     grwtheffgat       => vgat%grwtheff,                 & !< real, dimension(:,:) : 
     lystmmasgat       => vgat%lystmmas,                 & !< real, dimension(:,:) : 
     lyrotmasgat       => vgat%lyrotmas,                 & !< real, dimension(:,:) : 
@@ -1688,7 +1690,7 @@ contains
                 stemmassgat, stemmassgat_ns, stemmassgat_s, &
                 rootmassgat, rootmassgat_ns, rootmassgat_s, &
                 litrmassgat, gleafmasgat, gleafmasgat_ns, gleafmasgat_s, &
-                bleafmasgat, soilcmasgat, flhrlossgat, &
+                bleafmasgat, soilcmasgat, flhrlossgat, flhrloss_nsgat, flhrloss_sgat, &
                 pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
@@ -1770,7 +1772,7 @@ contains
                 extnprobrow, pfcancmxrow, nfcancmxrow, &
                 stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
                 rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
-                gleafmas_NSrow, gleafmassrow, bleafmasrow, soilcmasrow, flhrlossrow, &
+                gleafmas_NSrow, gleafmassrow, bleafmasrow, soilcmasrow, flhrlossrow, flhrloss_nsrow, flhrloss_srow, &
                 pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
@@ -1893,6 +1895,7 @@ contains
 
     !> energyBudgetDriver calls the subroutines associated with the surface energy balance calculations
 
+
     call energyBudgetDriver(TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & ! Formerly CLASST
                             THICEC, THICEG, HCPC, HCPG, TCTOPC, TCBOTC, TCTOPG, TCBOTG, &
                             GZEROC, GZEROG, GZROCS, GZROGS, G12C, G12G, G12CS, G12GS, &
@@ -1932,7 +1935,6 @@ contains
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat)
-
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.
 
@@ -2021,7 +2023,7 @@ contains
                   gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In/Out
                   bleafmasgat, soilcmasgat, ailcggat, ailcgat, & ! In/Out
                   zolncgat, rmatctemgat, rmatcgat, ailcbgat, & ! In/Out
-                  flhrlossgat, pandaysgat, lfstatusgat, grwtheffgat, & ! In/Out
+                  flhrlossgat, flhrloss_nsgat, flhrloss_sgat, pandaysgat, lfstatusgat, grwtheffgat, & ! In/Out
                   lystmmasgat, lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, & ! In/Out
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
                   tymaxlaigat, vgbiomasgat, & ! In/Out
@@ -2248,7 +2250,7 @@ contains
                 stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
                 rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
                 gleafmas_NSrow, gleafmassrow, &
-                bleafmasrow, soilcmasrow, ailcbrow, flhrlossrow, &
+                bleafmasrow, soilcmasrow, ailcbrow, flhrlossrow, flhrloss_nsrow, flhrloss_srow, &
                 pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
@@ -2343,7 +2345,7 @@ contains
                 rootmassgat, rootmassgat_ns, rootmassgat_s, &
                 litrmassgat, gleafmasgat, &
                 gleafmasgat_ns, gleafmasgat_s, &
-                bleafmasgat, soilcmasgat, ailcbgat, flhrlossgat, &
+                bleafmasgat, soilcmasgat, ailcbgat, flhrlossgat, flhrloss_nsgat, flhrloss_sgat, &
                 pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &

@@ -282,6 +282,8 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: slai         !< storage/imaginary lai for phenology purposes
     real, allocatable, dimension(:,:,:) :: ailcb        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
     real, allocatable, dimension(:,:,:) :: flhrloss     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
+    real, allocatable, dimension(:,:,:) :: flhrloss_ns     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
+    real, allocatable, dimension(:,:,:) :: flhrloss_s     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
     real, allocatable, dimension(:,:,:) :: grwtheff     !< growth efficiency. change in biomass per year per unit max.
     !< lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
     real, allocatable, dimension(:,:,:) :: lystmmas     !< stem mass at the end of last year
@@ -582,7 +584,8 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: ailcb      !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown lai
     real, allocatable, dimension(:)   :: canres     !<
     real, allocatable, dimension(:,:) :: flhrloss   !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
-
+    real, allocatable, dimension(:,:) :: flhrloss_ns     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
+    real, allocatable, dimension(:,:) :: flhrloss_s     !< fall or harvest loss for deciduous trees and crops, respectively, \f$kg c/m^2\f$il1
     real, allocatable, dimension(:,:) :: grwtheff   !< growth efficiency. change in biomass per year per unit max.
     !< lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine
     real, allocatable, dimension(:,:) :: lystmmas   !< stem mass at the end of last year
@@ -1860,6 +1863,8 @@ contains
              vrot%slai    (nlat,nmos,icc), &
              vrot%ailcb   (nlat,nmos,icc), &
              vrot%flhrloss(nlat,nmos,icc), &
+             vrot%flhrloss_ns(nlat,nmos,icc), &
+             vrot%flhrloss_s(nlat,nmos,icc), &
              vrot%grwtheff(nlat,nmos,icc), &
              vrot%lystmmas(nlat,nmos,icc), &
              vrot%lyrotmas(nlat,nmos,icc), &
@@ -2246,6 +2251,8 @@ contains
              vgat%slai (ilg,icc), &
              vgat%ailcb (ilg,icc), &
              vgat%flhrloss (ilg,icc), &
+             vgat%flhrloss_ns (ilg,icc), &
+             vgat%flhrloss_s (ilg,icc), &
              vgat%grwtheff (ilg,icc), &
              vgat%lystmmas (ilg,icc), &
              vgat%lyrotmas (ilg,icc), &
@@ -3228,8 +3235,8 @@ contains
     vrot%lucsocin   = 0.0
     vrot%burnfrac   = 0.0
     vrot%lterm      = 0.0
-    vrot%cfluxcg    = 0.0
-    vrot%cfluxcs    = 0.0
+!   vrot%cfluxcg    = 0.0
+!   vrot%cfluxcs    = 0.0
     vrot%ROFB       = 0.0
     vrot%ch4WetSpec = 0.0
     vrot%wetfdyn    = 0.0
@@ -3273,10 +3280,10 @@ contains
     vrot%fcancs      = 0.0
     vrot%fcanc       = 0.0
     vrot%fcancmx     = 0.0
-    vrot%co2i1cg     = 0.0
-    vrot%co2i1cs     = 0.0
-    vrot%co2i2cg     = 0.0
-    vrot%co2i2cs     = 0.0
+    ! vrot%co2i1cg     = 0.0
+    ! vrot%co2i1cs     = 0.0
+    ! vrot%co2i2cg     = 0.0
+    ! vrot%co2i2cs     = 0.0
     vrot%ancsveg     = 0.0
     vrot%ancgveg     = 0.0
     vrot%rmlcsveg    = 0.0
