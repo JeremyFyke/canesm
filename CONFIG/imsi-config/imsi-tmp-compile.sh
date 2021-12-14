@@ -1,5 +1,5 @@
 #! /bin/bash
-set -e
+#set -e
 # Compilation script for CanESM5
 
 #==============
@@ -289,8 +289,8 @@ function make_to_fcm_template () {
     [ -f "$2" ] || ( echo "make to_fcm:  Could not create output file $2" ; exit 1 )
 
 cat > $2 << EOM
-%NCDF_INC            
-%NCDF_LIB            
+%NCDF_INC           ${FFLAGS_NETCDF} 
+%NCDF_LIB           ${LDFLAGS_NETCDF}
 %FC                 ${FC}
 %FCFLAGS            -free ${FFLAGS_DEFAULT} ${FFLAGS_64BIT_REAL} ${FFLAGS_OPT}
 %FFLAGS             -fixed ${FFLAGS_DEFAULT} ${FFLAGS_64BIT_REAL} ${FFLAGS_OPT}
