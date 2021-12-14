@@ -9,19 +9,45 @@
                 "CanAM": {
                     "config_dir" : "atm/CanAM50_T63L48",
                     "namelists" : {
-                        "AEROSOL_CONFIG":{}, 
+                        "AEROSOL_CONFIG":{
+                            "aerosol_config" : {"aerosol_scn_mode" : "-1"}
+                        }, 
                         "EM_CONFIG": {}, 
-                        "GHG_CONFIG": {}, 
+                        "GHG_CONFIG": {
+                            "ghg_config" : {
+                                "co2_scn_mode" : "-1",
+                                "ch4_scn_mode" : "-1",
+                                "n2o_scn_mode" : "-1",
+                                "f11_scn_mode" : "-1",
+                                "f12_scn_mode" : "-1"
+                            }
+                        }, 
                         "INLINE_DIAG_NL": {}, 
-                        "modl.dat": {},
-                        "OZONE_CONFIG": {}, 
+                        "modl.dat": {
+                            "INGCM" : {
+                                "lndcvrmod" : "12345"
+                            }
+                        },
+                        "OZONE_CONFIG": {
+                            "ozone_config" : {"ozone_scn_mode" : "-1"}
+                        }, 
                         "PHYS_PARM": {},
                         "RF_RTP": {},
-                        "VTAU_CONFIG":{} 
-                                  },
+                        "VTAU_CONFIG":{ 
+                            "vtau_config" : {"vtau_scn_mode" : "-1"}
+                        }
+                    },
                     "cpp_defs" : {
-                        "cppdef_config.h" :{},
-                        "cppdef_sizes.h" :{}
+                        "cppdef_config.h" :{
+                            "replace" :{
+                                "#undef with_solvar":"#define with_solvar"
+                            }
+                        },
+                        "cppdef_sizes.h" :{
+                            "replace" :{
+                                "#define _PAR_LNDCVRMOD           1850":"#define _PAR_LNDCVRMOD           12345"
+                            }
+                        }
                     },
                     "input_files" : {
                         "OLDRS":"ncs_oldrs_picontrol_24092021",
@@ -31,18 +57,18 @@
                         "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
                         "EMCO2S":"zero_emissions",
                         "EM_CO2":"zero_emissions",
+                        "GHG_SCENARIO" : "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
+                        "HISTOZ_RAD" : "cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_${year}",
                         "LAKES":"gcm3.5_128x64_v5_lake_parameters_v2",
-                        "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850",
-                        "GHG_SCENARIO":"mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
-                        "HISTOZ_RAD":"cmip6_radozone_picontrol_1850_monthly_128_64",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_${year}",
                         "OXI":"iphoxlp_cmam-961v_128_64",
                         "SNOWRTLUT":"snow_rt_lut2",
                         "SOLVAR":"solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1",
                         "SPFILT":"hoskfilt_r_12_n61_t63_tst",
                         "TARGET":"uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
-                        "TRANS":"historical_slcf_em_input4mips_1850_1869_clim_v3",
+                        "TRANS":"historical_slcf_em_input4mips_1850_2014_v3_${year}",
                         "TROPC":"trop_clim_ms_z_t63_monthly",
-                        "VTAU":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
+                        "VTAU":"cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_${year}"
                     }              
                 },
                 "CanCPL": {

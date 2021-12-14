@@ -8,6 +8,7 @@
             "description" : "Canadian Earth System Model version 5",
             "Scientifically_validated" : "True",
             "repository_tag": "v5.0.9",
+            "model_run_script" : "imsi_run_canesm.sh",
             "components": {
                 "CanAM": {
                     "exec" : "canam.exe",

@@ -38,7 +38,7 @@
                     "MPICH_CPUMASK_DISPLAY":"1",
                     "MPICH_RANK_REORDER_DISPLAY":"1",
                     "MPICH_GNI_MAX_EAGER_MSG_SIZE":"131072"
-                        }
+                }
             },
             "environment_commands" :{
                 "all": {
@@ -46,6 +46,7 @@
                 }
             },
             "input_file_database" : "/space/hall3/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_banting.db",
+            "scratch_dir" : "/space/hall3/work/eccc/crd/ccrn_tmp/${USER}",
             "batch_commands" : {
                 "scheduler" : "pbs",
                 "directives" : [
@@ -63,11 +64,53 @@
         "daley" :{
             "inherits_from" : "banting",
             "nodename_regex" : "xc4.*",
-            "input_file_database" : "/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db"
+            "input_file_database" : "/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db",
+            "scratch_dir" : "/space/hall4/work/eccc/crd/ccrn_tmp/${USER}"
         },
         "hpcr-vis" :{
             "inherits_from" : "banting",
             "nodename_regex" : "hpcr.*-vis"
+        },
+        "robert" :{
+            "inherits_from" : "",
+            "nodename_regex" : "sc6.*",
+            "compilers": ["intel"],
+            "modules" :{      
+            },
+            "environment_variables" : {
+                "all": {
+                    "UCX_NET_DEVICES" : "mlx5_0:1",
+                    "I_MPI_HYDRA_BOOTSTRAP": "ssh",
+                    "I_MPI_JOB_RESPECT_PROCESS_PLACEMENT" : "no",
+                    "I_MPI_PIN_DOMAIN" : "auto:scatter" ,
+                    "F_UFMTENDIAN" : "big",
+                    "OMP_STACKSIZE" : "1G",
+                    "LD_LIBRARY_PATH" :"${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing_robert/esmf_lib/lib/"
+                }
+            },
+            "environment_commands" :{
+                "all": {
+                    "ulimit" : "-all -s unlimited || :",
+                    ". ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2021.4.0" : "",
+                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2021.3.0/01" : "" 
+                }
+            },
+            "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
+            "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn_tmp/${USER}",
+            "batch_commands" : {
+                "scheduler" : "pbs",
+                "directives" : [
+                    "-S /bin/bash",
+                    "-q development",
+                    "-j oe",
+                    "-l walltime=03:00:00",
+                    "-l select=4:ncpus=80:mpiprocs=40:ompthreads=2:mem=160gb",
+                    "-N CanESM5"
+                ],
+            "run_commands" :["export OMP_NUM_THREADS=2",
+                    "mpirun -n 32 ./AGCM : -n 1 ./CPL : -n 120 ./nemo.exe"
+                ]
+            }
         }
     }
 }
