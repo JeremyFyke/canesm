@@ -111,7 +111,6 @@
             "run_commands" :["export OMP_NUM_THREADS=2",
                     "mpirun -n 32 ./AGCM : -n 1 ./CPL : -n 120 ./nemo.exe"
                 ]
-            }
         }
     }
 }
