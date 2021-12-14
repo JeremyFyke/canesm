@@ -75,7 +75,7 @@
             "inherits_from" : "",
             "nodename_regex" : "sc6.*",
             "compilers": ["intel"],
-            "modules" :{      
+            "modules" :{ "all" : ""     
             },
             "environment_variables" : {
                 "all": {
