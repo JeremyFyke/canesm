@@ -104,13 +104,11 @@
                     "-q development",
                     "-j oe",
                     "-l walltime=03:00:00",
-                    "-l select=4:ncpus=80:mpiprocs=40:ompthreads=2:mem=160gb",
+                    "-l select=5:ncpus=80:mpiprocs=40:ompthreads=2:mem=160gb",
                     "-N CanESM5"
                 ]
             },
-            "run_commands" :["export OMP_NUM_THREADS=2",
-                             "mpirun -n 32 -env OMP_NUM_THREADS 2 ./AGCM : -n 1 -env OMP_NUM_THREADS  1 ./CPL : -n 120 -env OMP_NUM_THREADS 1 ./nemo.exe"
-            ]
+            "run_commands" :["mpirun -n 32 ./${CanAM_EXEC} : -n 1  ./${CanCPL_EXEC} : -n 160 ./${CanNEMO_EXEC}"]
         }
     }
 }
