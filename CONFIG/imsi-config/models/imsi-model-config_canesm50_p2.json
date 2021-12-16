@@ -14,6 +14,10 @@
                     "exec" : "canam.exe",
                     "config" : "CanAM50_T63L48",
                     "config_dir" : "CONFIG/models/atm/CanAM50_T63L48",
+                    "resources" : {
+                        "mpiprocs" : 32,
+                        "ompthreads" : 2
+                    },
                     "namelists" : {
                         "AEROSOL_CONFIG":{}, 
                         "EM_CONFIG": {}, 
@@ -51,12 +55,17 @@
                         "TRANS":"historical_slcf_em_input4mips_1850_1869_clim_v3",
                         "TROPC":"trop_clim_ms_z_t63_monthly",
                         "VTAU":"cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
-                    }              
+                    }, 
+                    "output_files" : {}             
                 },
                 "CanCPL": {
                     "exec" : "cancpl.exe",
                     "config" : "CanCPL50_T63_ORCA1",
                     "config_dir" : "CONFIG/models/cpl/CanCPL50_T63_ORCA1",
+                    "resources" : {
+                        "mpiprocs" : 1,
+                        "ompthreads" : 1
+                    },
                     "namelists" : {
                         "nl_coupler_par":{
                             "main_coupler_par" : {
@@ -70,7 +79,8 @@
                         "../../atm/CanAM50_T63L48/cppdef_sizes.h" :{},
                         "../../atm/CanAM50_T63L48/mkmf.template" :{}
                     },
-                    "input_files" : {"cpl_restart.nc":""}
+                    "input_files" : {"cpl_restart.nc":""},
+                    "output_files" : {}
                 },
                 "CanDIAG": {},
                 "CCCma_tools": {},
@@ -78,6 +88,10 @@
                     "exec" : "nemo.exe",
                     "config" : "CCC_CANCPL_ORCA1_LIM_CMOC",
                     "config_dir" : "CONFIG/models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+                    "resources" : {
+                        "mpiprocs" : 160,
+                        "ompthreads" : 1
+                    },
                     "namelists" : {
                         "namelist":{}, 
                         "namelist_ice":{}, 
@@ -108,7 +122,8 @@
                         "ndeposition.orca.nc":"uncs_orca1_ndeposition.orca.nc",
                         "runoff_core_monthly.nc":"nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc",
                         "subbasins.nc":"nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc"
-                    }              
+                    },              
+                    "output_files" : {}
                 }
             }
         }
