@@ -35,6 +35,10 @@ and the two FLAGS options represent:
     repro   -> more conservative flags that limit the amount of optimization the compiler might do,
                 thereby improving reproducibility 
 
+Note that a CanAM-PAM runmode has been added to the AMIP DECK+ ensemble. This is purely to make sure 
+this runmode remains functional. However, due to issues on the PAM side, bit patterns are currently
+not reproducible, and thus this runmode shouldn't be used for bit identity tests.
+
 For reference:
     - the omip run was launched and ran from dfc4d877 from develop_canesm, on 2021-12-01, out of /home/cpd103/PRODUCTION/dfc4d877, on cpd103.
         It was also ran on banting. The omip mode hasn't really changed in the 5.1 release cycle and it thus the same 
