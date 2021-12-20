@@ -718,6 +718,7 @@ module classStateVars
     real, allocatable, dimension(:,:) :: HFSACC_M              !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: HMFNACC_M             !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
+    real, allocatable, dimension(:,:) :: ZSNACC_M              !< Depth of snow pack \f$[ m ]\f$
     real, allocatable, dimension(:,:) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:,:) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:,:) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -768,9 +769,13 @@ module classStateVars
     real, allocatable, dimension(:) :: HFSACC_MO    !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: QEVPACC_MO   !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: groundHeatFlux_MO  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
+    real, allocatable, dimension(:) :: RCAN_MO      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    real, allocatable, dimension(:) :: SCAN_MO      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: SNOACC_MO    !< Mass of snow pack \f$[kg m^{-2} ]\f$
     real, allocatable, dimension(:) :: WSNOACC_MO   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ZSNACC_MO   !< Depth of snow pack \f$[ m ]\f$
+    real, allocatable, dimension(:) :: ZSNACC_MO    !< Depth of snow pack \f$[ m ]\f$
+    real, allocatable, dimension(:) :: OVRACC_MO    !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
+    real, allocatable, dimension(:) :: ROFBACC_MO   !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: ROFACC_MO    !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: PREACC_MO    !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
     real, allocatable, dimension(:) :: EVAPACC_MO   !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
@@ -1309,9 +1314,13 @@ contains
              class_out%HFSACC_MO (nlat), &
              class_out%QEVPACC_MO (nlat), &
              class_out%groundHeatFlux_MO (nlat), &
+             class_out%SCAN_MO (nlat), &
+             class_out%RCAN_MO (nlat), &
              class_out%SNOACC_MO (nlat), &
              class_out%WSNOACC_MO (nlat), &
              class_out%ZSNACC_MO (nlat), &
+             class_out%OVRACC_MO (nlat), &
+             class_out%ROFBACC_MO (nlat), &
              class_out%ROFACC_MO (nlat), &
              class_out%PREACC_MO (nlat), &
              class_out%EVAPACC_MO (nlat), &
@@ -1480,6 +1489,7 @@ contains
              class_rot%HFSACC_M(nlat,nmos), &
              class_rot%HMFNACC_M (nlat,nmos), &
              class_rot%ROFACC_M(nlat,nmos), &
+             class_rot%ZSNACC_M(nlat,nmos), &
              class_rot%SNOACC_M(nlat,nmos), &
              class_rot%OVRACC_M(nlat,nmos), &
              class_rot%ROFSACC_M(nlat,nmos),&
@@ -1617,9 +1627,13 @@ contains
       class_out%QEVPACC_MO(I) = 0.
       class_out%groundHeatFlux_MO(I) = 0.
       class_out%TRANSPACC_MO(I) = 0.
+      class_out%SCAN_MO(I) = 0.
+      class_out%RCAN_MO(I) = 0.
       class_out%SNOACC_MO(I) = 0.
       class_out%WSNOACC_MO(I) = 0.
       class_out%ZSNACC_MO(I) = 0.
+      class_out%OVRACC_MO(I) = 0.
+      class_out%ROFBACC_MO(I) = 0.
       class_out%ROFACC_MO(I) = 0.
       class_out%PREACC_MO(I) = 0.
       class_out%EVAPACC_MO(I) = 0.
@@ -1720,6 +1734,7 @@ contains
         class_rot%HFSACC_M(i,m) = 0.
         class_rot%HMFNACC_M(i,m) = 0.
         class_rot%ROFACC_M(i,m) = 0.
+        class_rot%ZSNACC_M(i,m) = 0.
         class_rot%SNOACC_M(i,m) = 0.
         class_rot%OVRACC_M(i,m) = 0.
         class_rot%ROFSACC_M(i,m) = 0.

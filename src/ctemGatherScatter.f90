@@ -349,7 +349,7 @@ contains
                      stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
                      rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
                      gleafmas_NSrow, gleafmassrow, &
-                     bleafmasrow, soilcmasrow, ailcbrow, flhrlossrow, &
+                     bleafmasrow, soilcmasrow, ailcbrow, flhrlossrow, flhrloss_nsrow, flhrloss_srow, &
                      pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
@@ -443,7 +443,7 @@ contains
                      rootmassgat, rootmassgat_ns, rootmassgat_s, &
                      litrmassgat, gleafmasgat, &
                      gleafmasgat_ns, gleafmasgat_s, &
-                     bleafmasgat, soilcmasgat, ailcbgat, flhrlossgat, &
+                     bleafmasgat, soilcmasgat, ailcbgat, flhrlossgat, flhrloss_nsgat, flhrloss_sgat, &
                      pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
@@ -560,6 +560,7 @@ contains
                          gleafmasrow(nlat,nmos,icc), gleafmas_NSrow(nlat,nmos,icc), &
                          gleafmassrow(nlat,nmos,icc), bleafmasrow(nlat,nmos,icc), &
                          ailcbrow(nlat,nmos,icc), flhrlossrow(nlat,nmos,icc), &
+                         flhrloss_nsrow(nlat,nmos,icc), flhrloss_srow(nlat,nmos,icc), &
                          litrmassrow(nlat,nmos,iccp2,ignd), &
                          soilcmasrow(nlat,nmos,iccp2,ignd)
 
@@ -663,6 +664,7 @@ contains
                         gleafmasgat(ilg,icc), gleafmasgat_ns(ilg,icc), &
                         gleafmasgat_s(ilg,icc), bleafmasgat(ilg,icc), &
                         ailcbgat(ilg,icc), flhrlossgat(ilg,icc), &
+                        flhrloss_nsgat(ilg,icc), flhrloss_sgat(ilg,icc), &
                         litrmassgat(ilg,iccp2,ignd), &
                         soilcmasgat(ilg,iccp2,ignd)
 
@@ -988,6 +990,8 @@ contains
         bleafmasrow(ilmos(k),jlmos(k),l)  = bleafmasgat(k,l)
         ailcbrow(ilmos(k),jlmos(k),l)     = ailcbgat(k,l)
         flhrlossrow(ilmos(k),jlmos(k),l)  = flhrlossgat(k,l)
+        flhrloss_nsrow(ilmos(k),jlmos(k),l)  = flhrloss_nsgat(k,l)
+        flhrloss_srow(ilmos(k),jlmos(k),l)  = flhrloss_sgat(k,l)
         pandaysrow(ilmos(k),jlmos(k),l)   = pandaysgat(k,l)
         lfstatusrow(ilmos(k),jlmos(k),l)  = lfstatusgat(k,l)
         grwtheffrow(ilmos(k),jlmos(k),l)  = grwtheffgat(k,l)
@@ -1248,7 +1252,7 @@ contains
                      stemmassgat, stemmassgat_ns, stemmassgat_s, &
                      rootmassgat, rootmassgat_ns, rootmassgat_s, &
                      litrmassgat, gleafmasgat, gleafmasgat_ns, gleafmasgat_s, &
-                     bleafmasgat, soilcmasgat, flhrlossgat, &
+                     bleafmasgat, soilcmasgat, flhrlossgat, flhrloss_nsgat, flhrloss_sgat, &
                      pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
@@ -1330,7 +1334,7 @@ contains
                      extnprobrow, pfcancmxrow, nfcancmxrow, &
                      stemmassrow, stemmassnsrow, stemmasssrow, rootmassrow, &
                      rootmassnsrow, rootmasssrow, litrmassrow, gleafmasrow, &
-                     gleafmasnsrow, gleafmassrow, bleafmasrow, soilcmasrow, flhrlossrow, &
+                     gleafmasnsrow, gleafmassrow, bleafmasrow, soilcmasrow, flhrlossrow, flhrloss_nsrow, flhrloss_srow, &
                      pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
@@ -1454,7 +1458,7 @@ contains
                          pstemmassgat(ilg,icc), pgleafmassgat(ilg,icc), &
                          gleafmasgat(ilg,icc), gleafmasgat_ns(ilg,icc), &
                          gleafmasgat_s(ilg,icc), bleafmasgat(ilg,icc), &
-                         flhrlossgat(ilg,icc), &
+                         flhrlossgat(ilg,icc), flhrloss_nsgat(ilg,icc), flhrloss_sgat(ilg,icc), &
      			 soilcmasgat(ilg,iccp2,ignd), litrmassgat(ilg,iccp2,ignd)
 
     integer, intent(out) :: pandaysgat(ilg,icc), lfstatusgat(ilg,icc), &
@@ -1551,7 +1555,7 @@ contains
                         pstemmassrow(nlat,nmos,icc), pgleafmassrow(nlat,nmos,icc), &
                         gleafmasrow(nlat,nmos,icc), gleafmasnsrow(nlat,nmos,icc), &
                         gleafmassrow(nlat,nmos,icc), bleafmasrow(nlat,nmos,icc), &
-                        flhrlossrow(nlat,nmos,icc), &
+                        flhrlossrow(nlat,nmos,icc), flhrloss_nsrow(nlat,nmos,icc), flhrloss_srow(nlat,nmos,icc), &
                         soilcmasrow(nlat,nmos,iccp2,ignd), &
                         litrmassrow(nlat,nmos,iccp2,ignd)
     !
@@ -1844,6 +1848,8 @@ contains
         gleafmasgat_s(k,l)  = gleafmassrow(ilmos(k),jlmos(k),l)
         bleafmasgat(k,l) = bleafmasrow(ilmos(k),jlmos(k),l)
         flhrlossgat(k,l) = flhrlossrow(ilmos(k),jlmos(k),l)
+        flhrloss_nsgat(k,l) = flhrloss_nsrow(ilmos(k),jlmos(k),l)
+        flhrloss_sgat(k,l) = flhrloss_srow(ilmos(k),jlmos(k),l)
         pandaysgat(k,l)  = pandaysrow(ilmos(k),jlmos(k),l)
         lfstatusgat(k,l) = lfstatusrow(ilmos(k),jlmos(k),l)
         grwtheffgat(k,l) = grwtheffrow(ilmos(k),jlmos(k),l)
