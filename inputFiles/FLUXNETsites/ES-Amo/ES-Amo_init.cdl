@@ -9,7 +9,9 @@ dimensions:
 	icc = 12 ;
 	iccp1 = 13 ;
 	iccp2 = 14 ;
+	months = 12 ;
 	slope = 8 ;
+	cold = 2 ;
 variables:
 	double lon(lon) ;
 		lon:_FillValue = NaN ;
@@ -357,6 +359,89 @@ variables:
 		rootmass_s:_FillValue = -999. ;
 		rootmass_s:long_name = "Structural root mass" ;
 		rootmass_s:units = "kg C/m^2" ;
+	float lygleafmasmax(tile, icc, lat, lon) ;
+		lygleafmasmax:_FillValue = -999.f ;
+		lygleafmasmax:units = "kg C/m^2" ;
+		lygleafmasmax:long_name = "last year maximum of the green leaf mass for each PFT" ;
+	float lystemmassmax(tile, icc, lat, lon) ;
+		lystemmassmax:_FillValue = -999.f ;
+		lystemmassmax:units = "kg C/m^2" ;
+		lystemmassmax:long_name = "last year maximum of the stem mass for each PFT" ;
+	float lyrootmassmax(tile, icc, lat, lon) ;
+		lyrootmassmax:_FillValue = -999.f ;
+		lyrootmassmax:units = "kg C/m^2" ;
+		lyrootmassmax:long_name = "last year maximum of the root mass for each PFT" ;
+	double flhrloss(tile, icc, lat, lon) ;
+		flhrloss:_FillValue = -999. ;
+		flhrloss:long_name = "Fall and harvest loss rate for dcd trees and crops" ;
+		flhrloss:units = "1/day" ;
+	double flhrloss_ns(tile, icc, lat, lon) ;
+		flhrloss_ns:_FillValue = -999. ;
+		flhrloss_ns:long_name = "Fall and harvest loss rate for dcd trees and crops (non structural)" ;
+		flhrloss_ns:units = "1/day" ;
+	double flhrloss_s(tile, icc, lat, lon) ;
+		flhrloss_s:_FillValue = -999. ;
+		flhrloss_s:long_name = "Fall and harvest loss rate for dcd trees and crops (structural)" ;
+		flhrloss_s:units = "1/day" ;
+	double stmhrlos(tile, icc, lat, lon) ;
+		stmhrlos:_FillValue = -999. ;
+		stmhrlos:long_name = "Stem harvest loss rate for crops" ;
+		stmhrlos:units = "1/day" ;
+	double rothrlos(tile, icc, lat, lon) ;
+		rothrlos:_FillValue = -999. ;
+		rothrlos:long_name = "Root harvest loss rate for crops" ;
+		rothrlos:units = "1/day" ;
+	double lystmmas(tile, icc, lat, lon) ;
+		lystmmas:_FillValue = -999. ;
+		lystmmas:long_name = "Stem mass at the end of last year" ;
+		lystmmas:units = "Kg C/m2" ;
+	double lyrotmas(tile, icc, lat, lon) ;
+		lyrotmas:_FillValue = -999. ;
+		lyrotmas:long_name = "Root mass at the end of last year" ;
+		lyrotmas:units = "Kg C/m2" ;
+	double tymaxlai(tile, icc, lat, lon) ;
+		tymaxlai:_FillValue = -999. ;
+		tymaxlai:long_name = "This year\'s maximum LAI" ;
+		tymaxlai:units = "m2/m2" ;
+	double cold(cold) ;
+		cold:_FillValue = NaN ;
+		cold:axis = "Z" ;
+		cold:long_name = "The two indices 1 and 2 for tracking nuber of cold days below two temperature thresholds" ;
+	double colddays(tile, cold, lat, lon) ;
+		colddays:_FillValue = -999. ;
+		colddays:long_name = "Cold days counters for NDL DCD TREES and CROPS" ;
+		colddays:units = "-" ;
+	double cfluxcg(tile, lat, lon) ;
+		cfluxcg:_FillValue = -999. ;
+		cfluxcg:long_name = "Aerodynamic conductance, canopy over ground" ;
+		cfluxcg:units = "m/s" ;
+	double cfluxcs(tile, lat, lon) ;
+		cfluxcs:_FillValue = -999. ;
+		cfluxcs:long_name = "Aerodynamic conductance, canopy over snow" ;
+		cfluxcs:units = "m/s" ;
+	double co2i1cg(tile, icc, lat, lon) ;
+		co2i1cg:_FillValue = -999. ;
+		co2i1cg:long_name = "Intercellular CO2, single/sunlit leaf, canopy over ground" ;
+		co2i1cg:units = "Pascals" ;
+	double co2i2cg(tile, icc, lat, lon) ;
+		co2i2cg:_FillValue = -999. ;
+		co2i2cg:long_name = "Intercellular CO2, shaded leaf, canopy over ground" ;
+		co2i2cg:units = "Pascals" ;
+	double co2i1cs(tile, icc, lat, lon) ;
+		co2i1cs:_FillValue = -999. ;
+		co2i1cs:long_name = "Intercellular CO2, single/sunlit leaf, canopy over snow" ;
+		co2i1cs:units = "Pascals" ;
+	double co2i2cs(tile, icc, lat, lon) ;
+		co2i2cs:_FillValue = -999. ;
+		co2i2cs:long_name = "Intercellular CO2, shaded leaf, canopy over snow" ;
+		co2i2cs:units = "Pascals" ;
+	double fcol(lat, lon) ;
+		fcol:_FillValue = -999. ;
+		fcol:long_name = "Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only" ;
+		fcol:units = "mol CO2/m2.s" ;
+	double months(months) ;
+		months:_FillValue = NaN ;
+		months:long_name = "Months" ;
 	double peatSoilC(tile, lat, lon) ;
 		peatSoilC:_FillValue = -999. ;
 		peatSoilC:long_name = "Peat soil C for peatland tiles" ;
@@ -442,7 +527,7 @@ no3_mass =
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // soil pH
-soilpH = 0.0;
+soilpH = 0.0 ;
 
 // root nitrogen mass (icc)
 nrootmass = 
@@ -726,6 +811,87 @@ rootmass_ns =
 // Structural root mass (icc)
 rootmass_s = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.09000000000000001, 0.0, 0.0, 0.09000000000000001, 0.09000000000000001 ;
+
+// last year maximum of the green leaf mass for each PFT (icc)
+lygleafmasmax = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// last year maximum of the stem mass for each PFT (icc)
+lystemmassmax = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// last year maximum of the root mass for each PFT (icc)
+lyrootmassmax = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Fall and harvest loss rate for dcd trees and crops (icc)
+flhrloss = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Fall and harvest loss rate for dcd trees and crops (non structural) (icc)
+flhrloss_ns = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Fall and harvest loss rate for dcd trees and crops (structural) (icc)
+flhrloss_s = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Stem harvest loss rate for crops (icc)
+stmhrlos = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Root harvest loss rate for crops (icc)
+rothrlos = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Stem mass at the end of last year (icc)
+lystmmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Root mass at the end of last year (icc)
+lyrotmas = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// This year's maximum LAI (icc)
+tymaxlai = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// The two indices 1 and 2 for tracking nuber of cold days below two temperature thresholds (cold)
+cold = 
+1.0, 2.0 ;
+
+// Cold days counters for NDL DCD TREES and CROPS (cold)
+colddays = 
+0.0, 0.0 ;
+
+// Aerodynamic conductance, canopy over ground
+cfluxcg = 0.0 ;
+
+// Aerodynamic conductance, canopy over snow
+cfluxcs = 0.0 ;
+
+// Intercellular CO2, single/sunlit leaf, canopy over ground (icc)
+co2i1cg = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Intercellular CO2, shaded leaf, canopy over ground (icc)
+co2i2cg = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Intercellular CO2, single/sunlit leaf, canopy over snow (icc)
+co2i1cs = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Intercellular CO2, shaded leaf, canopy over snow (icc)
+co2i2cs = 
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only
+fcol = 0.0 ;
+
+// Months (months)
+months = 
+1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ;
 
 // Peat soil C for peatland tiles
 peatSoilC = 0.0 ;
