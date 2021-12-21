@@ -104,7 +104,7 @@
                     "-q development",
                     "-j oe",
                     "-l walltime=03:00:00",
-                    "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=60:ompthreads=1:mem=120gb",
+                    "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb",
                     "-N CanESM5"
                 ]
             },

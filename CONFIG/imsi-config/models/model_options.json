@@ -1,56 +1,59 @@
 {
     "model_options" :{
         "pe_config": {
-            "2+4" :{
-                "components": {
-                    "CanAM": {
-                        "resources" : {
-                            "mpiprocs" : 32,
-                            "ompthreads" : 2
-                        },
-                        "cpp_defs" : {
-                            "cppdef_sizes.h" :{
-                                "add" : {},
-                                "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+            "config" : "compset_config",
+            "options" : {
+                "2+4" :{
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
                             }
-                        }
-                    },
-                    "CanNEMO":{
-                        "resources" : {
-                            "mpiprocs" : 160,
-                            "ompthreads" : 1
                         },
-                        "namelists" : {
-                            "namelist":{
-                                "jpni" : "16",
-                                "jpnj" : "10",
-                                "jpnij" : "160"
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "jpni" : "16",
+                                    "jpnj" : "10",
+                                    "jpnij" : "160"
+                                }
                             }
                         }
                     }
-                }
-            },
-            "3+5" :{
-                "components": {
-                    "CanAM": {
-                        "resources" : {
-                            "mpiprocs" : 32,
-                            "ompthreads" : 3
+                },
+                "3+5" :{
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 3
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{}
+                            }
                         },
-                        "cpp_defs" : {
-                            "cppdef_sizes.h" :{}
-                        }
-                    },
-                    "CanNEMO":{
-                        "resources" : {
-                            "mpiprocs" : 180,
-                            "ompthreads" : 1
-                        },
-                        "namelists" : {
-                            "namelist":{
-                                "jpni" : "15",
-                                "jpnj" : "12",
-                                "jpnij" : "180"
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 180,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "jpni" : "15",
+                                    "jpnj" : "12",
+                                    "jpnij" : "180"
+                                }
                             }
                         }
                     }
