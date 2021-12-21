@@ -545,13 +545,13 @@ CanAM.**
 
      .. code-block:: fortran
 
-        kstart = (900/3600) * 24 * 365 * 5549 ! where 5549 is used because we are start from the END of 5549
+        kstart = (3600/900) * 24 * 365 * 5549 ! where 5549 is used because we are start from the END of 5549
 
   and
 
      .. code-block:: fortran
 
-        kfinal = (900/3600) * 24 * 365 * 5550
+        kfinal = (3600/900) * 24 * 365 * 5550
 
   Note that shorter periods can also be run, but again, the number of steps must be
   consistent between NEMO and CanAM.
