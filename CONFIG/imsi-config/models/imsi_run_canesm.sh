@@ -125,10 +125,10 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
         # update current year
         sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${NEXT_YEAR}/" ${WRK_DIR}/config/.simulation.time.state
 
-        # launch next year
-        export IMSI_RESUBMIT=TRUE       
+        # Set launch state for next year
+        sed -i "s/IMSI_RESUBMIT=.*/IMSI_RESUBMIT=TRUE/" ${WRK_DIR}/config/.simulation.time.state      
     else
-        export IMSI_RESUBMIT=FALSE
+        sed -i "s/IMSI_RESUBMIT=.*/IMSI_RESUBMIT=FALSE/" ${WRK_DIR}/config/.simulation.time.state
     fi
 
 else

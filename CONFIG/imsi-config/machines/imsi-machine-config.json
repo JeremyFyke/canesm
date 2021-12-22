@@ -109,6 +109,57 @@
                 ]
             },
             "run_commands" :["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"]
+        },
+        "niagara" :{
+            "inherits_from" : "",
+            "nodename_regex" : "nia-.*",
+            "compilers": ["intel"],
+            "modules" :{
+                "all":{
+                    "load" :[
+                             "CCEnv arch/avx512",
+                             "StdEnv/2020",
+                             "intel/2020.1.217",
+                             "openmpi/4.0.3", 
+                             "netcdf-fortran-mpi/4.5.2",
+                             "esmf/8.0.1"
+                            ],
+                    "unload": []
+                },
+                "intel": {
+                    "load" :[]
+                }        
+            },
+            "environment_variables" : {
+                "all": {
+                    "ATP_ENABLED" : "1",
+                    "FOR_IGNORE_EXCEPTIONS": "true",
+                    "F_UFMTENDIAN" :"big",
+                    "OMP_STACKSIZE" : "1G",
+                    "FORT_BUFFERED" : "TRUE",
+                    "BUFFERED" : "yes",
+                    "KMP_AFFINITY" : "disabled", 
+                    "PMI_NO_FORK" : "1"
+                }
+            },
+            "environment_commands" :{
+                "all": {
+                    "ulimit" : "-all -s unlimited || :"
+                }
+            },
+            "input_file_database" : "/home/n/nswart/nswart/forcing/databases/datapath.db",
+            "scratch_dir" : "${SCRATCH}",
+            "batch_commands" : {
+                "scheduler" : "slurm",
+                "directives" : [
+                    "--time=08:00:00",
+                    "--nodes=5",
+                    "--ntasks-per-node=40",
+                    "--job-name=run_canesm"
+                ]
+            },
+            "run_commands" :["export OMP_NUM_THREADS=2",
+                "mpirun -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}"]
         }
     }
 }

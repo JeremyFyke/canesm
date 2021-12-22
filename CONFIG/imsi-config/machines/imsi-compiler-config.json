@@ -94,6 +94,32 @@
                         "CC" : "cc",
                         "CFLAGS" : []
                     }            
+                },
+                "niagara":{
+                    "inherits_from":"",
+                    "fortran":{
+                        "FC" : "mpif90",
+                        "LD" : "mpif90",
+                        "FFLAGS":{
+                            "APPEND": {
+                                "DEFAULT" : ["-mkl"],
+                                "OPT"  : [""],
+                                "NETCDF" : [""],
+                                "INCLUDE_ESMF" : ["-I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/mod/ -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/include"]
+                            }
+                        },
+                        "LDFLAGS" :{  
+                            "DEFAULT" : ["-mkl"], 
+                            "APPEND":{     
+                                "ESMF" : ["-lesmf"],
+                                "NETCDF" : ["-lnetcdff"]
+                            }
+                        }
+                    },
+                    "c":{
+                        "CC" : "cc",
+                        "CFLAGS" : []
+                    }            
                 }
             }
         },
