@@ -24,9 +24,11 @@
                             },
                             "namelists" : {
                                 "namelist":{
-                                    "jpni" : "16",
-                                    "jpnj" : "10",
-                                    "jpnij" : "160"
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
                                 }
                             }
                         }
@@ -50,9 +52,11 @@
                             },
                             "namelists" : {
                                 "namelist":{
-                                    "jpni" : "15",
-                                    "jpnj" : "12",
-                                    "jpnij" : "180"
+                                    "nammpp" :{
+                                        "jpni" : "15",
+                                        "jpnj" : "12",
+                                        "jpnij" : "180"
+                                    }
                                 }
                             }
                         }

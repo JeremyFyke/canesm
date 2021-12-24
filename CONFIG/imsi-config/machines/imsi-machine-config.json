@@ -58,7 +58,7 @@
                 ]
             },
             "run_commands" :["chmod +x gcmcpl_script",
-                "PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 17 -N 17 -S 9 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 160 -N 40 -d 1 -cc none ./nemo.exe"
+                "PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 17 -N 17 -S 9 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n ${CanNEMO_MPIPROCS} -N 40 -d 1 -cc none ./${CanNEMO_EXEC}"
             ]
         },
         "daley" :{
