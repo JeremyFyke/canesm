@@ -13,7 +13,7 @@
                 "CanAM": {
                     "exec" : "canam.exe",
                     "config" : "CanAM50_T63L48",
-                    "config_dir" : "CONFIG/models/atm/CanAM50_T63L48",
+                    "config_dir" : "atm/CanAM50_T63L48",
                     "resources" : {
                         "mpiprocs" : 32,
                         "ompthreads" : 2
@@ -61,7 +61,7 @@
                 "CanCPL": {
                     "exec" : "cancpl.exe",
                     "config" : "CanCPL50_T63_ORCA1",
-                    "config_dir" : "CONFIG/models/cpl/CanCPL50_T63_ORCA1",
+                    "config_dir" : "cpl/CanCPL50_T63_ORCA1",
                     "resources" : {
                         "mpiprocs" : 1,
                         "ompthreads" : 1
@@ -87,20 +87,36 @@
                 "CanNEMO":{
                     "exec" : "nemo.exe",
                     "config" : "CCC_CANCPL_ORCA1_LIM_CMOC",
-                    "config_dir" : "CONFIG/models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+                    "config_dir" : "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
                     "resources" : {
                         "mpiprocs" : 160,
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist":{}, 
+                        "namelist":{"namdom": {"nn_closea" : "1"},
+                                    "namsbc": {"ln_rnf" : ".true."},
+                                    "namsbc_cpl" :{"sn_snd_co2": "'none' , 'no' , '' , '' , ''",
+                                                   "sn_rcv_co2": "'none' , 'no' , '' , '' , ''" 
+                                    },
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    },
+                                    "namctl": {"ln_ctl" : ".true."},
+                                    "namptr":{
+                                        "ln_diaptr" : ".true.",
+                                        "ln_diaznl" : ".false.",
+                                        "nn_fwri" : "24"
+                                    }
+                                }, 
                         "namelist_ice":{}, 
                         "namelist_cmoc":{}, 
                         "namelist_pisces":{}, 
-                        "namelist_top":{}, 
+                        "namelist_top":{"namtrc": {"ln_rsttr" : ".true."}}, 
                         "xmlio_server.def" :{},
                         "iodef.xml":{}
-                                  },
+                    },
                     "cpp_defs" : {
                         "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },

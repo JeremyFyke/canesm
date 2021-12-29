@@ -1,5 +1,22 @@
 {
     "model_options" :{
+        "output_config": {
+            "config" : "compset_config",
+            "options" : {
+                "level1" :{
+                    "components": {
+                        "CanAM": {
+                            "output_files" : {
+                                "file1" : "OUTGCM",
+                                "file2" : "OUT3HR"
+                            }
+
+                        }
+                    }
+                }
+            }
+
+        },
         "pe_config": {
             "config" : "compset_config",
             "options" : {
