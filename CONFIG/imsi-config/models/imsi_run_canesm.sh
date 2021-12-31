@@ -35,27 +35,35 @@ config_dir="${WRK_DIR}/config"
 
 # GET required files and data
 
+#<<<<
+# component execs and namelists could be copied in by imsi, as well as the dynamic files.
+
 # Generic / static inputs
 cp -rp ${WRK_DIR}/run/* .
 
 # Dynamic inputs
 export year=${CURRENT_YEAR}
 source ${WRK_DIR}/config/input_files
+#>>>>>
 
 # Get new restarts if we are not in the first year
 if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
     LAST_YEAR=$(( CURRENT_YEAR -1 )) 
 
-   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/cpl_restart_out.nc ./cpl_restart.nc
-   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/NEWRS ./OLDRS
-   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/NEWTS ./OLDTS
+    rm -rf *restart*.nc
+    rm -rf cpl_restart.nc
+    rm -rf OLDRS OLDTS
+
+   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/*cplrs*/cpl_restart_out.nc ./cpl_restart.nc
+   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/*agcmrs*/OLDRS ./OLDRS
+   cp -rp ${OUTPUT_DIR}/${LAST_YEAR}/*agcmrs*/OLDTS ./OLDTS
    
    # Ocean restart files
    # Do we really need this much code just to get some restarts?
    cn_ocerst_in='restart'
    cn_ocerst_out='restart'
    rm -f ${cn_ocerst_in}*
-   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*_${cn_ocerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_ocerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        #[ "x$sfx" = "x$rsfile" ] && sfx=`echo $rsfile|sed 's/^.*\(\.nc\).*$/\1/'`
@@ -66,7 +74,7 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    cn_icerst_out='restart_ice'
    cn_icerst_in='restart_ice_in'
    rm -f ${cn_icerst_in}*
-   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*_${cn_icerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_icerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        cp -rp $rsfile ./${cn_icerst_in}$sfx
@@ -76,7 +84,7 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    cn_trcrst_out='restart_trc'
    cn_trcrst_in='restart_trc_in'
    rm -f ${cn_trcrst_in}*
-   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*_${cn_trcrst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_trcrst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        cp -rp $rsfile ./${cn_trcrst_in}$sfx
@@ -96,27 +104,50 @@ update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEA
 for i in $(seq -f "%05g" 0 33)
 do
   touch oe$i
+  chmod a+r oe$i
 done
-
-# This should rather be constructed programatically from imsi input.
-#chmod +x gcmcpl_script
-#PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 17 -N 17 -S 9 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 160 -N 40 -d 1 -cc none ./nemo.exe
 
 # First, weak attempt at programatic construction. More like just a copy from machine_config, but can be improved.
 # To improve it, programatically fill in things like size of each component.
 chmod +x imsi-model-run.sh
 source imsi-model-run.sh
+echo "Finshed run for ${CURRENT_YEAR}"
 
 # check things completed as expected and resubmit for the next chunk if necessary
 time_step=$(cat time.step)
 nemo_end_step=`get_namelist_var nn_itend namelist`
 
+# This is the CCCma output naming convention (suboptimal)
+run_prefix="mc_${RUNID}_"
+mon=01
+mon_rs=12
+tail_suffix="_"
+
+  # model/restart names
+  model=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon $tail_suffix )
+  model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon_rs $tail_suffix )
+  echo model=$model
+  echo model_rs=$model_rs
+
 if (( ${time_step} == ${nemo_end_step} )) ; then
-   
+
+    # Move the AGCM RS names around. Should make this (or rather lack of it) more consistent across components.
+    # A reasonable restart name would have kfinal in it, making this uncessary.
+     release  OLDRS
+     mv NEWRS OLDRS
+     release  OLDTS
+     mv NEWTS OLDTS
+     
     # copy the output files back
-    export OUTPUT_DIR=${OUTPUT_DIR}/${CURRENT_YEAR}
-    mkdir -p ${OUTPUT_DIR}
-    cp -rp * ${OUTPUT_DIR}
+    source ${WRK_DIR}/config/imsi_directory_packing.sh
+
+    DATAPATH_LOCAL=${OUTPUT_DIR}/datapath.db
+    [ -s "$DATAPATH_LOCAL" ] || mkdir -p ${OUTPUT_DIR} ; DATAPATH_DB=${DATAPATH_LOCAL} fdb empty 
+    export DATAPATH_DB=${DATAPATH_LOCAL}:$DATAPATH_DB
+
+    mkdir -p ${OUTPUT_DIR}/${CURRENT_YEAR}
+    export RUNPATH=${OUTPUT_DIR}/${CURRENT_YEAR}
+    source ${WRK_DIR}/config/imsi_save_output_files.sh
 
     # Increment CURRENT_YEAR. If <= $STOP_YEAR, resubmit
     NEXT_YEAR=$(( $CURRENT_YEAR + 1 ))
@@ -127,8 +158,10 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
 
         # Set launch state for next year
         sed -i "s/IMSI_RESUBMIT=.*/IMSI_RESUBMIT=TRUE/" ${WRK_DIR}/config/.simulation.time.state      
+        echo "Resubmit for ${NEXT_YEAR}"
     else
         sed -i "s/IMSI_RESUBMIT=.*/IMSI_RESUBMIT=FALSE/" ${WRK_DIR}/config/.simulation.time.state
+        echo "Run complete in ${CURRENT_YEAR}"
     fi
 
 else
