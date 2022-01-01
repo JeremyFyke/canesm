@@ -1,0 +1,7 @@
+{
+    "sequencing" :{
+        "model_sequencing_chunk_size" : "12m",
+        "production" : 0,
+        "" : ""
+    }
+}

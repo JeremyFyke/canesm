@@ -13,7 +13,7 @@
 #   6. Run CanESM
 #   7. Copy outputs to ${OUTPUT}/${CURRENT_YEAR}
 #   8. If ${CURRENT_YEAR} < ${STOP_YEAR}, set RESUMBIT=TRUE
-
+set -x
 
 # Check required variables are defined
 # there should be a function defined to just do this on a list of vars!
@@ -24,30 +24,21 @@
 [[ -z "${CanCPL_EXEC}" ]]            && ( echo "CanAM_CPL must be defined"; exit 1 )
 
 
-# Time state
-source ${WRK_DIR}/config/.simulation.time.state
-
 # Get useful CanESM shell functions. Is it still worth constructing an external environment file?
+# Could be defined in configs if we can figure out internal references.
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm
 
-config_dir="${WRK_DIR}/config"
-
-# GET required files and data
-
-#<<<<
-# component execs and namelists could be copied in by imsi, as well as the dynamic files.
-
-# Generic / static inputs
-cp -rp ${WRK_DIR}/run/* .
-
-# Dynamic inputs
-export year=${CURRENT_YEAR}
-source ${WRK_DIR}/config/input_files
-#>>>>>
+# Get inputs
+export YEAR=$CURRENT_YEAR # should not be necessary - make consistent use of time info everywhere!!!!
+source ${WRK_DIR}/config/imsi_get_input_files.sh
 
 # Get new restarts if we are not in the first year
+# This is kind of stupid. The default CanESM5 way of just accessing files for the previous year makes more
+# sense. We should return to that. However, the rs would still need "renaming". This could also be solved
+# but requires looking at how the model outputs rs names.
 if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
+    echo "Beyond first year, getting new restarts"
     LAST_YEAR=$(( CURRENT_YEAR -1 )) 
 
     rm -rf *restart*.nc
@@ -60,6 +51,7 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    
    # Ocean restart files
    # Do we really need this much code just to get some restarts?
+   # In part needed only due to the choice to make cn_ocerst_in different from cn_ocerst_out for the physical model.
    cn_ocerst_in='restart'
    cn_ocerst_out='restart'
    rm -f ${cn_ocerst_in}*
@@ -109,9 +101,8 @@ done
 
 # First, weak attempt at programatic construction. More like just a copy from machine_config, but can be improved.
 # To improve it, programatically fill in things like size of each component.
-chmod +x imsi-model-run.sh
-source imsi-model-run.sh
-echo "Finshed run for ${CURRENT_YEAR}"
+source  ${WRK_DIR}/config/imsi-model-run.sh
+echo "Finished run for ${CURRENT_YEAR}"
 
 # check things completed as expected and resubmit for the next chunk if necessary
 time_step=$(cat time.step)
@@ -142,7 +133,7 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
     source ${WRK_DIR}/config/imsi_directory_packing.sh
 
     DATAPATH_LOCAL=${OUTPUT_DIR}/datapath.db
-    [ -s "$DATAPATH_LOCAL" ] || mkdir -p ${OUTPUT_DIR} ; DATAPATH_DB=${DATAPATH_LOCAL} fdb empty 
+    [ -s "$DATAPATH_LOCAL" ] || ( mkdir -p ${OUTPUT_DIR} ; DATAPATH_DB=${DATAPATH_LOCAL} fdb empty )
     export DATAPATH_DB=${DATAPATH_LOCAL}:$DATAPATH_DB
 
     mkdir -p ${OUTPUT_DIR}/${CURRENT_YEAR}

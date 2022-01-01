@@ -1,0 +1,20 @@
+{
+    "diagnostics" : {
+        "perform_diagnostics" : {
+            "value":"False",
+            "desciption": "Whether to perform diagnostics or not. Options are True or False."
+        }, 
+        "output_level" : {
+            "value": "1",
+            "description": "Legacy nemo option to be improved"
+        },
+        "with_rtds_only" : 0,
+        "with_postprocessing" : 1,
+        "agcm_diag_parallel" : 1,
+        "diag_basefile" : "canesm_diag_parallel",
+        "memory_agcm_diag" : "48gb", 
+        "with_rtd" : 1,
+        "nemo_rbld_hist_file_suffix_list" : "'grid_T grid_U grid_V grid_W icemod ptrc_T diad_T grid_T_ar6 grid_U_ar6 grid_V_ar6 grid_W_ar6 grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr grid_T_ar6 grid_T_ar6'",
+        "nemo_rbld_hist_file_freq_list" : "'1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d 1y 3h'"
+    }
+}

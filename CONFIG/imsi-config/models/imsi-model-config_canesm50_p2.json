@@ -112,7 +112,10 @@
                     },
                     "namelists" : {
                         "namelist":{"namrun" : {"cn_exp": "runid"},
-                                    "namdom": {"nn_closea" : "1"},
+                                    "namdom": {
+                                        "nn_closea" : "1",
+                                        "nn_msh" : "1"
+                                    },
                                     "namsbc": {"ln_rnf" : ".true."},
                                     "namsbc_cpl" :{"sn_snd_co2": "'none' , 'no' , '' , '' , ''",
                                                    "sn_rcv_co2": "'none' , 'no' , '' , '' , ''" 
@@ -179,7 +182,8 @@
                         "3h_grid_T_ar6" : "runid_3h_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
                         "1d_icemod" : "runid_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
                         "1d_diaptr" : "runid_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc",
-                        "nemors" : "runid_*[0]${nemo_end_step}_restart*.nc ocean.output namelist* timing.output final.state ${CanNEMO_EXEC}"
+                        "mesh_mask" : "mesh_mask_[0-9][0-9][0-9][0-9].nc",
+                        "nemors" : "runid_*[0]${nemo_end_step}_restart*.nc ocean.output namelist* timing.output final.state ${CanNEMO_EXEC} time.step"
                     },       
                     "output_files" : {
                         "1m_grid_T" : "${model}1m_grid_t",
@@ -199,6 +203,7 @@
                         "3h_grid_T_ar6" : "${model}3h_grid_t_ar6",
                         "1d_icemod" : "${model}1d_icemod",
                         "1d_diaptr" : "${model}1d_diaptr",
+                        "mesh_mask" : "${model}mesh_mask",
                         "nemors" : "${model_rs}nemors"
                     }
                 }
