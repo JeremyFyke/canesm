@@ -1,7 +1,20 @@
 {
     "sequencing" :{
-        "model_sequencing_chunk_size" : "12m",
         "production" : 0,
-        "" : ""
+        "time" : {
+            "months" : "12",
+            "months_run" : "",
+            "start_time" : "",
+            "stop_time" : ""
+        },
+        "restart" : {
+            "parent_runid" :  "p2-pictrl",         
+            "parent_branch_time" :  "5549_m12",    
+            "override_restart_runid" :  "",      
+            "override_restart_time" :  "",       
+            "parent_archive_user" :  "unknown",    
+            "parent_archive_class" :  "crd_cccma" 
+        }
+
     }
 }
