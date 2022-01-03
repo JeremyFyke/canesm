@@ -936,7 +936,6 @@ contains
       cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,2])
-      ! colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,icc])
       co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
