@@ -2,7 +2,7 @@
 !! Calculates NH3 (ammonia) volatilization from NH4+.
 !> @author A. Asaadi
 
-subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
+subroutine volatilnh3(il1, il2, tbar, CFLUX_GA, USTARBS_GA, & ! In
                       soilpH, thliq, delzw, & ! In
                       nh4_mass, & ! In/Out
                       nvolveg) ! Out
@@ -14,9 +14,8 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
 
   integer,intent(in) :: il1       !< il1=1
   integer,intent(in) :: il2       !< il2=ilg (no. of grid cells in latitude circle)
-  integer,intent(in) :: spinfast  !< spinup factor for soil carbon & nitrogen pools
   real,dimension(ilg,ignd),intent(in) :: tbar          !< soil temperature, K 
-  real,dimension(ilg),intent(in) :: soilPH             !< soil PH
+  real,dimension(ilg),intent(in) :: soilpH             !< soil PH
   real,dimension(ilg),intent(in) :: CFLUX_GA           !< aerodynamic conductance, inverse of aerodynamic resistance, \f$m s^{-1}\f$ 
   real,dimension(ilg),intent(in) :: USTARBS_GA         !< friction velocity, \f$m s^{-1}\f$ 
   real,dimension(ilg,ignd),intent(in) :: thliq         !< volumetric soil moisture, \f$m^3 m^{-3}\f$
@@ -46,7 +45,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
   do i = il1,il2
      KH(i) = 4.59 * tbar(i,1)*exp(4092.* ( (1./tbar(i,1)) - (1./298.15) ) )
      KNH4(i) = 5.67*1.E-10*exp(-6286.*((1. / tbar(i,1)) - (1. / 298.15)))
-     D(i) = 1.0 + KH(i) + 10.**(- soilPH(i)) * (KH(i) / KNH4(i))
+     D(i) = 1.0 + KH(i) + 10.**(- soilpH(i)) * (KH(i) / KNH4(i))
      do j = 1,iccp1
         nvolveg(i,j) = 0.0
         nh4_mass_in(i,j) = 0.0
@@ -80,7 +79,7 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
 
       ! Updating NH4+
       nh4_mass_in(i,j) = nh4_mass(i,j)
-      nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast) * nvolveg(i,j)
+      nh4_mass(i,j) = nh4_mass(i,j) - nvolveg(i,j)
 
       ! Adjusting to prevent negative nh4_mass(i,j)
       if (nh4_mass(i,j) < 0.0) then
@@ -88,15 +87,15 @@ subroutine volatilnh3(il1, il2, spinfast, tbar, CFLUX_GA, USTARBS_GA, & ! In
           write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
           write(*,*)'nvolveg(i,j)  = ',nvolveg(i,j)
           write(*,*)'adjusting nvolveg(i,j) to prevent negative nh4_mass(i,j)'
-          temp = real(spinfast) * nvolveg(i,j)
+          temp = nvolveg(i,j)
           nvolveg(i,j) = nvolveg(i,j) - nvolveg(i,j) * abs(nh4_mass(i,j)) / temp
           nh4_mass(i,j) = 0.0
           temp = 0.0
       end if
 
       ! Checking conservation of N
-      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - real(spinfast) * nvolveg(i,j)) &
-                                         > ntolerance .and. spinfast == 1) then
+      if ( (nh4_mass_in(i,j) - nh4_mass(i,j) - nvolveg(i,j)) &
+                                         > ntolerance) then
            write(*,*)'imbalance in NH4+ at (i)=',i,'pft=',j  !j=10 is bare soil
            call errorHandler('nvolatil', - 1)
       end if

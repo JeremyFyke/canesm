@@ -29,13 +29,6 @@ module metDisaggModule
   integer :: tslongCount          !< Number of physics timesteps in the original met arrays
   integer :: shortSteps           !< Number of physics timesteps in one day
   
-  logical, parameter :: allLocalTime = .false.  !< If your gridded meteorology is relative to Greenwich then set this 
-                                                !! to false. If the meteorology is all in local time set it to true. To
-                                                !! determine which, look at your shortwave radiation. As you move through time 
-                                                !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
-                                                !! latitudes (allLocalTime = .true.). It seems reanalysis will generally be false 
-                                                !! while climate model outputs are generally true.
-
 contains
 
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -46,11 +39,14 @@ contains
   subroutine disaggMet (longitude, latitude) ! longitude, latitude
 
     use classicParams, only : delt
+    use ctemStateVars, only : c_switch
 
     implicit none
 
     real, intent(in) :: longitude, latitude  ! in degrees
     integer          :: vcount, vcountPlus
+
+    associate(leap => c_switch%leap)    !< logical: True if the met files contain leap years.
 
     !> First check that we should be doing the disaggregation. If we are already
     !! at the needed timestep (delt) then we can return to the main. The limit
@@ -92,7 +88,18 @@ contains
     call linearInterpolation(metUv)
     call linearInterpolation(metPres)
     call precipDistribution(metPre)
-    call diurnalDistribution(metFss, latitude)
+
+    if (.not. leap) then
+      call diurnalDistribution(metFss, latitude)
+    else
+      print*,'disaggMet cannot deal with leap met files yet. The disaggregation has'
+      print*,'to be done offline. Aborting.'
+      call errorHandler('metModule', - 1)
+    end if 
+
+    !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
+    !! linear interpolation
+    if (allocated(metfracFsf))call linearInterpolation(metfracFsf)
 
         !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
     !! linear interpolation
@@ -102,6 +109,7 @@ contains
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
 
+    end associate
   end subroutine disaggMet
   !! @}
 
@@ -614,6 +622,8 @@ contains
   !! Also trims the met arrays to remove the two extra days added for the interpolations
   subroutine timeShift (timeZoneOffset, vcount, vcountPlus)
 
+    use ctemStateVars, only : c_switch
+
     implicit none
 
     real, intent(in)                :: timeZoneOffset
@@ -622,7 +632,9 @@ contains
     real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, &
                                        tmpQa, tmpUv, tmpPres, tmpfracFsf
 
-    !> Do a circular shift to the arrays (except Fss !) to adjust for the timezone
+    associate(allLocalTime => c_switch%allLocalTime)   !< Switch that determines if the timezone is shifted for the met data. Set in job options file.
+
+    !> Do a circular shift to the arrays (except Fss!) to adjust for the timezone
     !! but only if you have the meteorology relative to Greenwich.
     if (.not. allLocalTime) then 
       metFdl = cshift(metFdl,int(timeZoneOffset))
@@ -631,7 +643,7 @@ contains
       metQa = cshift(metQa,int(timeZoneOffset))
       metUv = cshift(metUv,int(timeZoneOffset))
       metPres = cshift(metPres,int(timeZoneOffset))
-    if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
+      if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
     end if 
 
     !> Transfer the present contents of the met*** arrays to temp ones.
@@ -642,9 +654,9 @@ contains
     call move_alloc(metQa,tmpQa)
     call move_alloc(metUv,tmpUv)
     call move_alloc(metPres,tmpPres)
-
+    
     allocate(metFss(vcount),metFdl(vcount),metPre(vcount),metTa(vcount), &
-                 metQa(vcount),metUv(vcount),metPres(vcount))
+             metQa(vcount),metUv(vcount),metPres(vcount))
 
     ! Do this now for metfracFsf:
     if (allocated(metfracFsf)) then 
@@ -664,6 +676,9 @@ contains
     
     if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
+
+    end associate
   end subroutine timeShift
   !! @}
   !> \namespace metdisaggmodule

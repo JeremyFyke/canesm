@@ -343,7 +343,6 @@ contains
           xdiffus(i) = 0.
         end if 
       end if 
-      
       fclorow(i) = xdiffus(i)
     end do
 
@@ -529,7 +528,7 @@ contains
 
     use ctemStateVars,  only : c_switch, vrot
     use classStateVars, only : class_rot
-    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, iccp2, TFREZ
+    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, TFREZ
 
     implicit none
 

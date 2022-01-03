@@ -170,7 +170,7 @@ contains
 
       totlon = ncGetDimLen(initid,'lon')
       totlat = ncGetDimLen(initid,'lat')
-
+     
       allocate(myDomain%allLonValues(totlon),myDomain%allLatValues(totlat))
 
       !> Read in the coordinate variables from the initialization file.      
@@ -421,11 +421,12 @@ contains
     call ncReDef(rsid)
     call ncPutAtt(rsid,nf90_global,'row_bounds',charvalues = trim(row_bounds))
     call ncEndDef(rsid)
-
+    
     if (ctem_on) then
       co2id = ncOpen(CO2File,nf90_nowrite)
       call checkTimeUnits(co2id,CO2File)  ! Check that the file has the expected time units      
       co2VarName = ncGetVarName(co2id)
+      
       if (doMethane) then
         ch4id = ncOpen(CH4File,nf90_nowrite)
         call checkTimeUnits(ch4id,CH4File)  ! Check that the file has the expected time units      
@@ -447,7 +448,7 @@ contains
         popid = ncOpen(POPDFile,nf90_nowrite)
         call checkTimeUnits(popid,POPDFile)  ! Check that the file has the expected time units      
         popVarName = ncGetVarName(popid)
-        
+      
         lghtid = ncOpen(LGHTFile,nf90_nowrite)
         call checkTimeUnits(lghtid,LGHTFile)  ! Check that the file has the expected time units      
         lghtVarName = ncGetVarName(lghtid)
@@ -473,12 +474,11 @@ contains
         depVarName = ncGetVarName(depid)
       end if
     end if
-
+    
     !> Open the meteorological forcing files and find the variable name in the file
     metFssId    = ncOpen(metFileFss,nf90_nowrite)
     call checkTimeUnits(metFssId,metFileFss)  ! Check that the file has the expected time units      
     metFssVarName = ncGetVarName(metFssId)
-    
     !> Check if we have a diffuse shortwave radiation file, if so do as the rest of the met vars
     if (trim(metFilefracFsf) /= '') then
       metfracFsfId    = ncOpen(metFilefracFsf,nf90_nowrite)
@@ -569,6 +569,9 @@ contains
     rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) : Root mass for each of the CTEM pfts, \f$kg c/m^2\f$ 
     rootmass_NSrow     => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
     rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :! 
+    lygleafmasmaxrow  => vrot%lygleafmasmax,            & !< real, dimension(:,:,:) : last year maximum of the green leaf mass for each PFT, \f$kg c/m^2\f$ 
+    lystemmassmaxrow  => vrot%lystemmassmax,            & !< real, dimension(:,:,:) : last year maximum of the stem mass for each PFT, \f$kg c/m^2\f$ 
+    lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) : last year maximum of the root mass for each PFT, \f$kg c/m^2\f$ 
     pstemmassrow      => vrot%pstemmass,                & !< real, dimension(:,:,:) : Stem mass from previous timestep, is value before fire. used by burntobare subroutine 
     pgleafmassrow     => vrot%pgleafmass,               & !< real, dimension(:,:,:) : Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine 
     grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : growth efficiency. change in biomass per year per unit max.
@@ -607,7 +610,25 @@ contains
     nrootmassrow      => vrot%nrootmass,                & !< real, dimension(:,:,:) :root nitrogen mass (\f$g N/m^2\f$) 
     nrootmass_NSrow    => vrot%nrootmass_ns,            & !< real, dimension(:,:,:) :non-structural root nitrogen mass (\f$g N/m^2\f$) 
     nrootmasssrow     => vrot%nrootmass_s,              & !< real, dimension(:,:,:) :structural root nitrogen mass (\f$g N/m^2\f$) 
+    bnf_natrow        => vrot%bnf_nat,                  & !< real, dimension(:,:,:) :natural bnf (\f$g N/m^2/d\f$) 
+    bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :anthropogenic bnf (\f$g N/m^2/d\f$) 
     soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
+    flhrlossrow        => vrot%flhrloss,                   & !< real, dimension(:,:) : 
+    flhrloss_nsrow  => vrot%flhrloss_ns,                & !< real, dimension(:,:) : 
+    flhrloss_srow   => vrot%flhrloss_s,                 & !< real, dimension(:,:) : 
+    stmhrlosrow        => vrot%stmhrlos,                 & !< real, dimension(:,:) : 
+    rothrlosrow        => vrot%rothrlos,                 & !< real, dimension(:,:) : 
+    lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
+    lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
+    tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
+    cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
+    cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
+    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
+    co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
+    co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
+    co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) :
+
 
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
     tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
@@ -848,19 +869,29 @@ contains
     ! Set the counter for the number of iterations required to solve surface energy balance for the elements of the four subareas to zero.
     ITCTROT = 0
 
-    ! ! Check that the THIC and THLQ values are set to zero for soil layers
-    ! ! that are non-permeable (bedrock).
-    ! do i = 1,nlat
-    !   do j = 1,nmos
-    !     do m = 1,ignd - 1
-    !       if (zbot(m) > SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then
-    !         THLQROT(i,j,m:ignd) = 0.
-    !         THICROT(i,j,m:ignd) = 0.
-    !         exit
-    !       end if
-    !     end do
-    !   end do
-    ! end do
+    ! Check that the THIC and THLQ values are set to zero for soil layers
+    ! that are non-permeable (bedrock).
+     do i = 1,nlat
+       do j = 1,nmos
+         do m = 1,ignd - 1
+           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+             if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
+               write(*,*)' '
+               write(*,*)'For ground layer ',m+2,' and onwards ...'
+               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+               write(*,*)' '
+               SANDROT(i,j,m+2:ignd) = -3.0
+               CLAYROT(i,j,m+2:ignd) = -3.0
+               ORGMROT(i,j,m+2:ignd) = -3.0
+               THLQROT(i,j,m+2:ignd) = 0.
+               THICROT(i,j,m+2:ignd) = 0.
+             endif 
+             exit
+           end if
+         end do
+       end do
+     end do
 
     if (ctem_on) then
 
@@ -877,21 +908,42 @@ contains
 
       peatSoilC = ncGet2DVar(initid, 'peatSoilC', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      !gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmas_NSrow = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmassrow  = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lygleafmasmaxrow = ncGet3DVar(initid, 'lygleafmasmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      stemmassrow = ncGet3DVar(initid, 'stemmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      !stemmassrow = ncGet3DVar(initid, 'stemmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmass_NSrow = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmasssrow = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lystemmassmaxrow = ncGet3DVar(initid, 'lystemmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      !rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmass_NSrow = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmasssrow = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lyrootmassmaxrow = ncGet3DVar(initid, 'lyrootmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
-
-      ! FLAG the order in the function ncGet4DVar should be checked carefully once this is turned on.
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
+      flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      rothrlosrow = ncGet3DVar(initid, 'rothrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lystmmasrow = ncGet3DVar(initid, 'lystmmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lyrotmasrow = ncGet3DVar(initid, 'lyrotmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      tymaxlairow = ncGet3DVar(initid, 'tymaxlai', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,2])
+      co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i2csrow = ncGet3DVar(initid, 'co2i2cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      ! Since the green leaf mass, stem mass, and root mass are no longer read in, make
+      ! the values here
+      gleafmasrow = gleafmas_NSrow + gleafmassrow
+      stemmassrow = stemmass_NSrow + stemmasssrow
+      rootmassrow = rootmass_NSrow + rootmasssrow
 
       ! If a tracer is being used, read in those values.
       if (useTracer > 0) then
@@ -909,21 +961,29 @@ contains
       pandaysrow = ncGet3DVar(initid, 'pandays', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
 
       if (Ncycle_on) then
-          ngleafmasrow   = ncGet3DVar(initid, 'ngleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+          !ngleafmasrow   = ncGet3DVar(initid, 'ngleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           ngleafmas_NSrow = ncGet3DVar(initid, 'ngleafmas_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           ngleafmassrow  = ncGet3DVar(initid, 'ngleafmas_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nbleafmasrow   = ncGet3DVar(initid, 'nbleafmas', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-          nstemmassrow   = ncGet3DVar(initid, 'nstemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+          !nstemmassrow   = ncGet3DVar(initid, 'nstemmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nstemmass_NSrow = ncGet3DVar(initid, 'nstemmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nstemmasssrow  = ncGet3DVar(initid, 'nstemmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
-          nrootmassrow   = ncGet3DVar(initid, 'nrootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+          !nrootmassrow   = ncGet3DVar(initid, 'nrootmass', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nrootmass_NSrow = ncGet3DVar(initid, 'nrootmass_ns', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nrootmasssrow  = ncGet3DVar(initid, 'nrootmass_s', start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+          bnf_natrow    = ncGet3DVar(initid, 'bnf_nat', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
+          bnf_antrow    = ncGet3DVar(initid, 'bnf_ant', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, icc, nmos], format = [nlat, nmos,icc])
           nh4_massrow    = ncGet3DVar(initid, 'nh4_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
           no3_massrow    = ncGet3DVar(initid, 'no3_mass', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
-          nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp1, nmos], format = [nlat, nmos, iccp1])
-          soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp1, nmos], format = [nlat, nmos,iccp1])
+          nlitrmassrow   = ncGet3DVar(initid, 'nlitrmass', start = [lonIndex, latIndex, 1, 1, 1], count = [1, 1, iccp2, nmos], format = [nlat, nmos, iccp2])
+          soilnmasrow    = ncGet3DVar(initid, 'soilnmas', start = [lonIndex, latIndex, 1, 1,1], count = [1, 1, iccp2, nmos], format = [nlat, nmos,iccp2])
           soilpHrow      = ncGet2DVar(initid, 'soilpH', start = [lonIndex, latIndex, 1], count = [1, 1, nmos], format = [nlat, nmos])
+
+        ! Since the green leaf mass, stem mass, and root mass are no longer read in, make
+        ! the values here 
+        ngleafmasrow = ngleafmas_NSrow + ngleafmassrow
+        nstemmassrow = nstemmass_NSrow + nstemmasssrow
+        nrootmassrow = nrootmass_NSrow + nrootmasssrow
       end if
 
       if (PFTCompetition .and. inibioclim) then  ! read in the bioclimatic parameters
@@ -1001,22 +1061,29 @@ contains
                  nrootmassrow(i,m,j) = 0.0
                  nrootmass_NSrow(i,m,j) = 0.0
                  nrootmasssrow(i,m,j) = 0.0
+                 bnf_natrow(i,m,j) = 0.0
+                 bnf_antrow(i,m,j) = 0.0
               end if
             end do
 
             lfstatusrow(i,m,1) = 2
+
             do j = 1,iccp2
               litrmassrow(i,m,j,1:ignd)=0.0
               soilcmasrow(i,m,j,1:ignd)=0.0
-            end do
-            do j = 1,iccp1
                if (Ncycle_on) then
-                  nh4_massrow(i,m,j) = 0.0
-                  no3_massrow(i,m,j) = 0.0
                   nlitrmassrow(i,m,j)= 0.0
                   soilnmasrow(i,m,j) = 0.0
                end if
             end do
+
+            do j = 1,iccp1
+              if (Ncycle_on) then
+                  nh4_massrow(i,m,j) = 0.0
+                  no3_massrow(i,m,j) = 0.0
+              end if
+            end do
+
           end do ! nmtest
         end do ! nltest
 
@@ -1074,15 +1141,34 @@ contains
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen 
     fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) :! 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
-    gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
+    gleafmas_NSrow    => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
     gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) :! 
     bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) :! 
     stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) :! 
-    stemmass_NSrow     => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
+    stemmass_NSrow    => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
     stemmasssrow      => vrot%stemmass_s,               & !< real, dimension(:,:,:) :! 
     rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) :! 
-    rootmass_NSrow     => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
-    rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :! 
+    rootmass_NSrow    => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
+    rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :!
+    flhrlossrow       => vrot%flhrloss,                 & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    flhrloss_nsrow    => vrot%flhrloss_ns,              & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    flhrloss_srow     => vrot%flhrloss_s,               & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    stmhrlosrow       => vrot%stmhrlos,                 & !< real, dimension(:,:) : 
+    rothrlosrow       => vrot%rothrlos,                 & !< real, dimension(:,:) : 
+    lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
+    lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
+    tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
+    cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
+    cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
+    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
+    co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
+    co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
+    co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) :
+
+    lygleafmasmaxrow  => vrot%lygleafmasmax,            & !< real, dimension(:,:,:) : last year maximum of the green leaf mass for each PFT, \f$kg c/m^2\f$ 
+    lystemmassmaxrow  => vrot%lystemmassmax,            & !< real, dimension(:,:,:) : last year maximum of the stem mass for each PFT, \f$kg c/m^2\f$ 
+    lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) : last year maximum of the root mass for each PFT, \f$kg c/m^2\f$ 
     twarmm            => vrot%twarmm,                   & !< real, dimension(:,:) : temperature of the warmest month (c) 
     tcoldm            => vrot%tcoldm,                   & !< real, dimension(:,:) : temperature of the coldest month (c) 
     gdd5              => vrot%gdd5,                     & !< real, dimension(:,:) : growing degree days above 5 c 
@@ -1123,6 +1209,8 @@ contains
     nrootmassrow      => vrot%nrootmass,                & !< real, dimension(:,:,:) : 
     nrootmass_NSrow    => vrot%nrootmass_ns,            & !< real, dimension(:,:,:) : 
     nrootmasssrow     => vrot%nrootmass_s,              & !< real, dimension(:,:,:) : 
+    bnf_natrow        => vrot%bnf_nat,                  & !< real, dimension(:,:,:) :
+    bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :
     nlitrmassrow      => vrot%nlitrmass,                & !< real, dimension(:,:,:) : 
     soilnmasrow       => vrot%soilnmas,                 & !< real, dimension(:,:,:) : 
     FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : 
@@ -1174,17 +1262,37 @@ contains
     
     if (ctem_on) then
       call ncPut3DVar(rsid, 'fcancmx', fcancmxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      call ncPut3DVar(rsid, 'gleafmas', gleafmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'gleafmas', gleafmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lygleafmasmax', lygleafmasmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'gleafmas_ns', gleafmas_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'gleafmas_s', gleafmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'bleafmas', bleafmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      call ncPut3DVar(rsid, 'stemmass', stemmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'stemmass', stemmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lystemmassmax', lystemmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stemmass_ns', stemmass_NSrow, start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stemmass_s', stemmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      call ncPut3DVar(rsid, 'rootmass', rootmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'rootmass', rootmassrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+
+      call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'stmhrlos', stmhrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'rothrlos', rothrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lystmmas', lystmmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lyrotmas', lyrotmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'tymaxlai', tymaxlairow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut2DVar(rsid, 'cfluxcg', cfluxcgrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'cfluxcs', cfluxcsrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut3DVar(rsid, 'colddays', real(colddaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos])
+      call ncPut3DVar(rsid, 'co2i1cg', co2i1cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i2cs', co2i2csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      
       do k = 1,ignd
         call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
         call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
@@ -1214,18 +1322,20 @@ contains
       if (Ncycle_on) then
         call ncPut3DVar(rsid, 'nh4_mass', nh4_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
         call ncPut3DVar(rsid, 'no3_mass', no3_massrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
-        call ncPut3DVar(rsid, 'ngleafmas', ngleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+        !call ncPut3DVar(rsid, 'ngleafmas', ngleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'ngleafmas_ns', ngleafmas_NSrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'ngleafmas_s', ngleafmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nbleafmas', nbleafmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-        call ncPut3DVar(rsid, 'nstemmass', nstemmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+        !call ncPut3DVar(rsid, 'nstemmass', nstemmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nstemmass_ns', nstemmass_NSrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nstemmass_s', nstemmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-        call ncPut3DVar(rsid, 'nrootmass', nrootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+        !call ncPut3DVar(rsid, 'nrootmass', nrootmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nrootmass_ns', nrootmass_NSrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
         call ncPut3DVar(rsid, 'nrootmass_s', nrootmasssrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
-        call ncPut3DVar(rsid, 'nlitrmass', nlitrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
-        call ncPut3DVar(rsid, 'soilnmas', soilnmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp1, nmos])
+        call ncPut3DVar(rsid, 'bnf_nat', bnf_natrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+        call ncPut3DVar(rsid, 'bnf_ant', bnf_antrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, icc, nmos])
+        call ncPut3DVar(rsid, 'nlitrmass', nlitrmassrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp2, nmos])
+        call ncPut3DVar(rsid, 'soilnmas', soilnmasrow, start = [lonIndex, latIndex, 1, 1], count = [1, 1, iccp2, nmos])
       end if
 
       if (PFTCompetition) then
@@ -2168,7 +2278,7 @@ contains
 
     associate( &
     projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
-                                                          !!          regions referenced by the indexes, not coordinates, when running a sub-region 
+                                                          !!          regions referenced by the indexes, not coordinates, when running a sub-region
     metFilefracFsf    => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file 
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
     readMetEndYear    => c_switch%readMetEndYear        & !< integer: Last year of meteorological forcing to read in from the met file 
@@ -2177,9 +2287,9 @@ contains
     !! It is very important that the files have time as the fastest varying dimension.
     !! There is a orders of magnitude slow-up if the dimensions are out of order.
 
-    ! Grab the length of time dimension from the SW met file and write it to an array.
+    ! Grab the length of time dimension from the total SW met file and write it to an array.
     ! NOTE: We assume the user is careful enough to ensure the time array is the same
-    ! across all met files !
+    ! across all met files!
     lengthOfFile = ncGetDimLen(metFssId, 'time')
     allocate(fileTime(lengthOfFile))
     !fileTime = ncGet1DVar(metFssId, 'time', start = [1], count = [lengthOfFile])
@@ -2315,7 +2425,7 @@ contains
 
   subroutine updateMet (metTimeIndex, iyear, iday, ihour, imin, metDone)
 
-    use classicParams,  only : delt
+    use classicParams,  only : delt,tfrez
     use classStateVars, only : class_rot
     use generalUtils,   only : parseTimeStamp
 
@@ -2333,14 +2443,20 @@ contains
     real :: dayfrac, month, dom, minute
 
     associate( &
-    FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$ 
+    FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
     fracFSFROW => class_rot%fracFSFROW, & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$ 
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
-    PRESROW => class_rot%PRESROW     & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
+    PRESROW => class_rot%PRESROW,     & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
+    FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
+    VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
+    VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
+    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
     )
 
     metDone = .false.
@@ -2386,6 +2502,35 @@ contains
 
     !> If the end of the timeseries is reached, change the metDone switch to true.
     if (metTimeIndex ==  size(metTime)) metDone = .true.
+
+    !> Generally only the total incoming shortwave radiation FSDOWN
+    !! is available; so it is partitioned 50:50 between the incoming visible (FSVHROW)
+    !! and near-infrared (FSIHROW) radiation.  The first two elements of the
+    !! generalized incoming radiation array, FSSBROL (used for both the ISNOALB=0
+    !! and ISNOALB=1 options) are set to FSVHROW and FSIHROW respectively.
+    !! The air temperature TAROW is converted from degrees C to K.  The zonal
+    !! (ULROW) and meridional (VLROW) components of the wind speed are generally not
+    !! used; only the overall wind speed UVROW is
+    !! measured.  However, CLASSIC does not require wind direction for its calculations,
+    !! so ULROW is arbitrarily assigned the value of UVROW and VLROW is set to zero for
+    !! this run.  The input wind speed VMODROW is assigned the value of UVROW.
+
+    i = 1 ! always 1 offline
+
+    FSVHROW(I) = 0.5 * FSSROW(I)
+    FSIHROW(I) = 0.5 * FSSROW(I)
+    TAROW(I) = TAROW(I) + TFREZ
+    ULROW(I) = UVROW(I)
+    VLROW(I) = 0.0
+    VMODROW(I) = UVROW(I)
+    FSSBROL(I,1) = FSVHROW(I)
+    FSSBROL(I,2) = FSIHROW(I)
+
+    !if (allocated(metfracFsf)) then
+      ! If we have the diffuse radiation read in from an external file, we could assign it to the 
+      ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
+      ! I am not sure what would make the most sense for its various bands... JM July 2021
+    !end if
 
     end associate
     return

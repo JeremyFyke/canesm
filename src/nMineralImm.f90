@@ -30,8 +30,8 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
   real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
 
-  real,intent(inout),dimension(ilg,iccp1) :: nlitrmass       !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
-  real,intent(inout),dimension(ilg,iccp1) :: soilnmas        !< soil nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp2) :: nlitrmass       !< litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,intent(inout),dimension(ilg,iccp2) :: soilnmas        !< soil nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,iccp1) :: nh4_mass        !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass        !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
@@ -71,14 +71,14 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
   do i = il1,il2
      do j = 1,iccp1
 
-        if (nlitrmass(i,j) /= 0.0) nmineralveg_litr(i,j) = ltrestep(i,j) / &
+        if (nlitrmass(i,j) > 0.0) nmineralveg_litr(i,j) = ltrestep(i,j) / &
                                    (litrmass_bulk(i,j) / nlitrmass(i,j))
 
-        if (soilnmas(i,j) /= 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
+        if (soilnmas(i,j) > 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
                                   (soilcmas_bulk(i,j) / soilnmas(i,j))
 
         nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j), nlitrmass(i,j))
-        nmineralveg_humus(i,j) = min(nmineralveg_humus(i,j), soilnmas(i,j))
+        nmineralveg_humus(i,j) = min(nmineralveg_humus(i,j), soilnmas(i,j)/real(spinfast))
 
         if (nmineralveg_litr(i,j) < 0.0)then
             write(*,*)'nmineralveg_litr lt zero at i=',i,' for pft=',j
@@ -101,7 +101,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
   do i = il1,il2
      do j = 1,iccp1
 
-        if (nh4_mass(i,j)+no3_mass(i,j) /= 0.0) then
+        if (nh4_mass(i,j)+no3_mass(i,j) > 0.0) then
             frac_of_nh4 = nh4_mass(i,j) / (nh4_mass(i,j) + no3_mass(i,j))
             frac_of_no3 = no3_mass(i,j) / (nh4_mass(i,j) + no3_mass(i,j))
 
@@ -112,7 +112,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
             ! seen in the NH4+ pool which leads to reduction in N uptake by plant despite the increase
             ! seen in the plant N demand under elevated co2.
 
-            if (nlitrmass(i,j) /= 0.0) then
+            if (nlitrmass(i,j) > 0.0) then
                scale_factor= 1.0 !(c2nveg_litr(i,j)/52.)**0.05
             else
                scale_factor= 1.0
@@ -128,7 +128,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
             ! Prevent negative NH4+ and NO3-: 
             if (nimmobilveg_nh4(i,j).gt.(nmineralveg_litr(i,j)+nmineralveg_humus(i,j)) ) then
-               nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j)/real(spinfast))
+              nimmobilveg_nh4(i,j) = min(nimmobilveg_nh4(i,j),nh4_mass(i,j)/real(spinfast))
             end if
             nimmobilveg_no3(i,j) = min(nimmobilveg_no3(i,j),no3_mass(i,j)/real(spinfast))
 
@@ -147,11 +147,8 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
        soilnmas_in(i,j) = soilnmas(i,j)
 
        !! 1) nh4_mass
-       nh4_mass(i,j)= nh4_mass(i,j) + real(spinfast) * (nmineralveg_litr(i,j) &
-                               + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j))
-
-       if (spinfast > 1 .and. nh4_mass(i,j) < 0.0 .and. &
-           abs(nh4_mass(i,j)) < 1.E-15) nh4_mass(i,j) = 0.0
+       nh4_mass(i,j)= nh4_mass(i,j) + nmineralveg_litr(i,j) &
+                               + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j)
 
        !! Adjusting to prevent negative nh4_mass(i,j)
        if (nh4_mass(i,j) < 0.0) then
@@ -161,7 +158,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
           ! write(*,*)'nmineralveg_humus(i,j)= ',nmineralveg_humus(i,j)
           ! write(*,*)'nimmobilveg_nh4(i,j)  = ',nimmobilveg_nh4(i,j)
           write(*,*)'adjusting to prevent negative nh4_mass(i,j)'
-          temp = real(spinfast) * nimmobilveg_nh4(i,j)
+          temp = nimmobilveg_nh4(i,j)
           nimmobilveg_nh4(i,j) = nimmobilveg_nh4(i,j) - nimmobilveg_nh4(i,j) &
                                  * abs(nh4_mass(i,j) / temp)
           nh4_mass(i,j) = 0.0
@@ -171,16 +168,13 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
       !! Checking conservation for nh4_mass(i,j)
        if ((nh4_mass_in(i,j) - nh4_mass(i,j) + nmineralveg_litr(i,j)   &
           + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j)) &
-          > ntolerance .and. spinfast == 1 ) then
+          > ntolerance) then
           write(*,*)'imbalance in nh4_mass pool at (i)=',i,'pft=',j
           call errorHandler('nmineralization', - 3)
        end if
 
        !! 2) no3_mass
-       no3_mass(i,j) = no3_mass(i,j) - real(spinfast) * nimmobilveg_no3(i,j)
-
-       if (spinfast > 1 .and. no3_mass(i,j) < 0.0 .and. &
-           abs(no3_mass(i,j)) < 1.E-15) no3_mass(i,j) = 0.0
+       no3_mass(i,j) = no3_mass(i,j) - nimmobilveg_no3(i,j)
 
        !! Adjusting to prevent negative no3_mass(i,j)
        if (no3_mass(i,j) < 0.0) then
@@ -188,7 +182,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
           ! write(*,*)'no3_mass        = ',no3_mass(i,j)
           ! write(*,*)'nimmobilveg_no3 = ',nimmobilveg_no3(i,j)
           write(*,*)'adjusting to prevent negative no3_mass(i,j)'
-          temp = real(spinfast) * nimmobilveg_no3(i,j)
+          temp = nimmobilveg_no3(i,j)
           nimmobilveg_no3(i,j) = nimmobilveg_no3(i,j) - nimmobilveg_no3(i,j) &
                                  * abs(no3_mass(i,j) / temp)
           no3_mass(i,j) = 0.0
@@ -197,7 +191,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
        !! Checking conservation for no3_mass(i,j)
        if ((no3_mass_in(i,j) - no3_mass(i,j) - nimmobilveg_no3(i,j)) &
-                                > ntolerance .and. spinfast == 1) then
+                                > ntolerance) then
           write(*,*)'imbalance in no3_mass pool at (i)=',i,'pft=',j
           call errorHandler('nmineralization', - 4)
        end if
@@ -205,9 +199,6 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
        !! 3) nlitrmass
        nlitrmass(i,j) = nlitrmass(i,j) - nmineralveg_litr(i,j)
-
-       if (spinfast > 1 .and. nlitrmass(i,j) < 0.0 .and. &
-           abs(nlitrmass(i,j)) < 1.E-15) nlitrmass(i,j) = 0.0
 
       !! Adjusting to prevent negative nlitrmass(i,j)
       if (nlitrmass(i,j) .lt. 0.0) then
@@ -224,7 +215,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
 
       !! Checking conservation for nlitrmass(i,j)
       if ((nlitrmass_in(i,j) - nlitrmass(i,j) - nmineralveg_litr(i,j)) &
-                                 > ntolerance .and. spinfast == 1 ) then
+                                 > ntolerance) then
          write(*,*)'imbalance in nlitrmass pool at (i)=',i,'pft=',j
          call errorHandler('nmineralization', - 5)
       end if
@@ -252,9 +243,9 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
       end if
 
       !! Checking conservation for soilnmas(i,j)
-      if ((soilnmas_in(i,j) - soilnmas(i,j) - nmineralveg_humus(i,j) &
-          + nimmobilveg_nh4(i,j) + nimmobilveg_no3(i,j)) &
-          > ntolerance .and. spinfast == 1 ) then
+      if ((soilnmas_in(i,j) - soilnmas(i,j) - (nmineralveg_humus(i,j) &
+          + nimmobilveg_nh4(i,j) + nimmobilveg_no3(i,j))) &
+          > ntolerance .and. spinfast == 1) then
          write(*,*)'imbalance in soilnmas pool at (i)=',i,'pft=',j
          call errorHandler('nmineralization', - 6)
       end if

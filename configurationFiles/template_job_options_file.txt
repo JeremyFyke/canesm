@@ -11,11 +11,20 @@
     metLoop = 8 ,            ! no. of times to cycle over the read-in meteorology
     leap = .false. ,         ! True if your meteorological forcing includes leap years
 
-    ! Meteorological forcing files. If you are using gridded meteorology and it all in local time you will need to
-    ! set allLocalTime = .true. in metModule.f90.  This will prevent it from adjusting the timezone of your meteorology.
+    allLocalTime = .false.,  !< If your gridded meteorology is relative to Greenwich then set this 
+                             !! to false. If the meteorology is all in local time set it to true. To
+                             !! determine which, look at your shortwave radiation. As you move through time 
+                             !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
+                             !! latitudes (allLocalTime = .true.). It seems reanalysis (e.g. CRU-based or MERRA)
+                             !! will generally be false while climate model outputs (e.g. those from ISIMIP3 or 
+                             !! GSWP3) are generally true. This won't be used for site-level simulations 
+                             !! since your met will be coming into the model on a 30 min timestep.
+
+    ! Meteorological forcing files. 
     ! For site-level simulations as long as you provide meteorology on the same timestep as the model physics (typically 
-    ! 30 minutes) your meteorology will be used as is.
-      metFileFss = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/dswrf_v2_T63_1700_2018.nc',        !< location of the incoming shortwave radiation meteorology file
+    ! 30 minutes) your meteorology will be used as is. If you have no diffuse shortwave radiation file use 'NIL'.
+      metFileFss = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/dswrf_v2_T63_1700_2018.nc',        !< location of the incoming total shortwave radiation meteorology file
+      metFilefracFsf = '',        !< location of the incoming diffuse fraction of total shortwave radiation meteorology file (if none set empty like '')
       metFileFdl = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/dlwrf_v2_T63_1700_2018.nc',        !< location of the incoming longwave radiation meteorology file
       metFilePre = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/pre_v2_T63_1700_2018.nc',        !< location of the precipitation meteorology file
       metFileTa = '/space/hall1/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/CRUJRAv2/tmp_v2_T63_1700_2018.nc'         !< location of the air temperature meteorology file

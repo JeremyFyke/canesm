@@ -4,13 +4,12 @@
 !!
 
 
-subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
+subroutine nuptake(il1, il2, sort, fcancmx, zbotw, delzw, & ! In
                    thliq, rootdpth, QFC, ntchlveg, ntchsveg, ntchrveg, gleafmas, & ! In
                    stemmass, rootmass, ngleafmas, nstemmass, lfstatus, iday, & ! In
-                   afrleaf_redu_nh, afrleaf_redu_sh, & ! In
                    nrootmass, nh4_mass, no3_mass, & ! In/Out
                    ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & !Out
-                   ndemandveg_wp_npp, ndemandveg_wp, nuptakeveg_p_nh4, & !Out
+                   ndemandveg_wp_npp, nuptakeveg_p_nh4, & !Out
                    nuptakeveg_p_no3, nuptakeveg_a_actl_nh4, nuptakeveg_a_actl_no3, & !Out
                    nuptakeveg_nh4, nuptakeveg_no3) !Out
 
@@ -25,7 +24,6 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   integer,intent(in) :: il1             !< il1=1
   integer,intent(in) :: il2             !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: iday            !< day of year
-  integer,intent(in) :: spinfast        !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(icc) :: sort             !< index for correspondence between PFTs and the 12 values in parameters vectors
   integer,intent(in),dimension(ilg,icc) :: lfstatus     !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   real,intent(in),dimension(ilg,icc) :: ntchlveg        !< C allocation to leaf, \f$umol CO2 m^{-2} sec^{-1}\f$ 
@@ -43,16 +41,13 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,intent(in),dimension(ilg,icc) :: ngleafmas       !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(in),dimension(ilg,icc) :: nstemmass       !< stem nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(in),dimension(ilg,icc) :: nrootmass       !< root nitrogen for each PFT, \f$g N m^{-2}\f$
-  real,intent(in),dimension(ilg) :: afrleaf_redu_nh     !< coeff. for reducing afrleaf after summer solstice in northern hemisphere
-  real,intent(in),dimension(ilg) :: afrleaf_redu_sh     !< coeff. for reducing afrleaf after summer solstice in southern hemisphere
-
+  
   real,intent(inout),dimension(ilg,iccp1) :: nh4_mass   !< NH4+ for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass   !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
 
   real,intent(out),dimension(ilg,icc) :: ndemandveg_l_npp       !< leaf nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: ndemandveg_s_npp       !< stem nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: ndemandveg_r_npp       !< root nitrogen demand for each PFT based on NPP, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out),dimension(ilg,icc) :: ndemandveg_wp          !< whole plant nitrogen demand for each PFT  based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: ndemandveg_wp_npp      !< whole plant nitrogen demand for each PFT  based on NPP, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: nuptakeveg_nh4         !< total nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: nuptakeveg_no3         !< total no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
@@ -82,6 +77,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
   real,dimension(ilg) :: nuptake_a_ptnl_nh4         !< grid avg. potential active nh4+ uptake, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: nuptakeveg_a_ptnl_no3  !< potential active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nuptake_a_ptnl_no3         !< grid avg. potential active no3- uptake, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: ndemandveg_wp          !< whole plant nitrogen demand for each PFT  based on plant carbon pools, \f$g N m^{-2} day^{-1}\f$
   !
   temp = 0.0
   temp_mineral = 0.0
@@ -203,9 +199,9 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
       end do ! loop 190
 
-      if (rootzw(i,j) /= 0.0) then
-        nconc_rzw_nh4(i,j) = nh4_mass(i,j) / rootzw(i,j)
-        nconc_rzw_no3(i,j) = no3_mass(i,j) / rootzw(i,j)
+      if (rootzw(i,j) > 0.0) then
+        nconc_rzw_nh4(i,j) = nh4_mass(i,j) / b_nh4 / rootzw(i,j)
+        nconc_rzw_no3(i,j) = no3_mass(i,j) / b_no3 / rootzw(i,j)
       end if
 
     end do ! loop 180
@@ -252,7 +248,7 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
            select case (classpfts(j))
 
            case ('NdlTr','BdlTr','Crops','BdlSh')
-               finerootfr(i,m) = 1.0 - rootmass(i,m) / (0.6 + rootmass(i,m))
+               finerootfr(i,m) = 0.16!1.0 - rootmass(i,m) / (0.6 + rootmass(i,m))
            case ('Grass')  ! grasses
                finerootfr(i,m) = 1.0
            case default
@@ -272,14 +268,14 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
        if (fcancmx(i,j) > 0.0) then
 
-          temp_mineral = kphalf * rootdpth(i,j) + (nh4_mass(i,j)/b_nh4) &
-                         + (no3_mass(i,j)/b_no3)
+          temp_mineral = kphalf + nh4_mass(i,j) / b_nh4 &
+                         + no3_mass(i,j) / b_no3
 
-          if (rootdpth(i,j) /= 0.0 .and. temp_mineral /= 0.0) then
-             nuptakeveg_a_ptnl_nh4(i,j) = 1.0 * (nh4_mass(i,j)/b_nh4) &
-                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.)/ temp_mineral
-             nuptakeveg_a_ptnl_no3(i,j) = 1.0 * (no3_mass(i,j)/b_no3) &
-                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j) * 1000.)/ temp_mineral
+          if (temp_mineral > 0.0) then
+             nuptakeveg_a_ptnl_nh4(i,j) = nh4_mass(i,j) / b_nh4 &
+                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
+             nuptakeveg_a_ptnl_no3(i,j) = no3_mass(i,j) / b_no3 &
+                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
           end if
           temp_mineral = 0.0
 
@@ -352,17 +348,17 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
         no3_mass_in(i,j) = no3_mass(i,j)
         nh4_mass_in(i,j) = nh4_mass(i,j)
 
-        nh4_mass(i,j) = nh4_mass(i,j) - real(spinfast) * nuptakeveg_nh4(i,j)
-        no3_mass(i,j) = no3_mass(i,j) - real(spinfast) * nuptakeveg_no3(i,j)
+        nh4_mass(i,j) = nh4_mass(i,j) - nuptakeveg_nh4(i,j)
+        no3_mass(i,j) = no3_mass(i,j) - nuptakeveg_no3(i,j)
 
         !! Adjusting to prevent negative nh4_mass(i,j)
         if (nh4_mass(i,j) < 0.0) then
-            write(*,*)'nh4_mass lt zero in nuptake.f90 at i=',i,' for pft=',j
+            ! write(*,*)'nh4_mass lt zero in nuptake.f90 at i=',i,' for pft=',j
             ! write(*,*)'nh4_mass_in(i,j) = ',nh4_mass_in(i,j)
             ! write(*,*)'nh4_mass(i,j) = ',nh4_mass(i,j)
-            ! write(*,*)'nuptakeveg_nh4(i,j) = ',real(spinfast) * nuptakeveg_nh4(i,j)
-            write(*,*)'adjusting to prevent negative nh4_mass(i,j)'
-            temp = real(spinfast) * nuptakeveg_nh4(i,j)
+            ! write(*,*)'nuptakeveg_nh4(i,j) = ',nuptakeveg_nh4(i,j)
+            ! write(*,*)'adjusting to prevent negative nh4_mass(i,j)'
+            temp = nuptakeveg_nh4(i,j)
             nuptakeveg_nh4(i,j) = nuptakeveg_nh4(i,j) - nuptakeveg_nh4(i,j) &
                                                   * abs(nh4_mass(i,j)/temp)
             nh4_mass(i,j) = 0.0
@@ -371,11 +367,11 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
 
         !! Adjusting to prevent negative no3_mass(i,j)
         if (no3_mass(i,j) < 0.0) then
-            write(*,*)'no3_mass lt in nuptake.f90 zero at i=',i,' for pft=',j
+            ! write(*,*)'no3_mass lt in nuptake.f90 zero at i=',i,' for pft=',j
             ! write(*,*)'no3_mass(i,j) = ',no3_mass(i,j)
             ! write(*,*)'nuptakeveg_no3(i,j) = ',nuptakeveg_no3(i,j)
-            write(*,*)'adjusting to prevent negative no3_mass(i,j)'
-            temp = real(spinfast) * nuptakeveg_no3(i,j)
+            ! write(*,*)'adjusting to prevent negative no3_mass(i,j)'
+            temp = nuptakeveg_no3(i,j)
             nuptakeveg_no3(i,j) = nuptakeveg_no3(i,j) - nuptakeveg_no3(i,j) &
                                                   * abs(no3_mass(i,j)/temp)
             no3_mass(i,j) = 0.0
@@ -383,15 +379,13 @@ subroutine nuptake(il1, il2, spinfast, sort, fcancmx, zbotw, delzw, & ! In
         end if
 
         !! Checking conservation for nh4_mass(i,j)
-        if ((nh4_mass_in(i,j) - nh4_mass(i,j) - nuptakeveg_nh4(i,j)) > ntolerance &
-                                                        .and. spinfast == 1) then
+        if ((nh4_mass_in(i,j) - nh4_mass(i,j) - nuptakeveg_nh4(i,j)) > ntolerance) then
             write(*,*)'imbalance in NH4+ at (i)=',i,'pft=',j
             call errorHandler('nuptake', - 7)
         end if
 
         !! Checking conservation for no3_mass(i,j)
-        if ((no3_mass_in(i,j) - no3_mass(i,j) - nuptakeveg_no3(i,j)) > ntolerance &
-                                                        .and. spinfast == 1) then
+        if ((no3_mass_in(i,j) - no3_mass(i,j) - nuptakeveg_no3(i,j)) > ntolerance) then
             write(*,*)'imbalance in NO3- at (i)=',i,'pft=',j
             call errorHandler('nuptake', - 8)
         end if

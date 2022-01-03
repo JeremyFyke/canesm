@@ -3,10 +3,10 @@
 !> @author A. Asaadi
 !!
 
-subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
+subroutine nlitter(il1, il2, sort, fcancmx, lfstatus, iday, & !In
                    tltrleaf, tltrstem, tltrroot, gl2bl_grass_cflux, & !In
                    bl2ltr_grass_cflux, gleafmas, bleafmas, stemmass, & !In
-                   rootmass, c2nveg_l, & !In
+                   rootmass, & !In
                    ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & !In/Out
                    nstemmass, nstemmass_ns, nstemmass_s, nrootmass, & !In/Out
                    nrootmass_ns, nrootmass_s, nlitrmass, & ! In/Out
@@ -20,7 +20,6 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   integer,intent(in) :: il1      !< il1=1
   integer,intent(in) :: il2      !< il2=ilg (no. of grid cells in latitude circle)
   integer,intent(in) :: iday                !< day of year
-  integer,intent(in) :: spinfast !< spinup factor for soil carbon & nitrogen pools
   integer,intent(in),dimension(ilg,icc) :: lfstatus  !< integer indicating leaf status or mode (max. growth=1, normal growth=2, fall=3, no leaves=4)
   integer,intent(in),dimension(icc) :: sort          !< index for correspondence between PFTs and the 12 values in parameters vectors
   real,intent(in),dimension(ilg,icc)  :: fcancmx            !< max. fractional coverage of PFTs
@@ -33,12 +32,11 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real,intent(in),dimension(ilg,icc)  :: rootmass           !< root carbon for each PFT, \f$kg C m^{-2}\f$
   real,intent(in),dimension(ilg,icc)  :: gl2bl_grass_cflux  !< carbon flux from green to brown leaf carbon, \f$kg C m^{-2} day^{-1}\f$ 
   real,intent(in),dimension(ilg,icc)  :: bl2ltr_grass_cflux !< carbon flux from brown leaf carbon to litter carbon, \f$kg C m^{-2} day^{-1}\f$ 
-  real,intent(in),dimension(ilg,icc)  :: c2nveg_l           !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
 
   real,intent(out),dimension(ilg,icc) :: nlitrveg_l         !< total leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: nlitrveg_s         !< total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,intent(out),dimension(ilg,icc) :: nlitrveg_r         !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !< grid avg. nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out),dimension(ilg,icc) :: gl2bl_grass_nflux  !< nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
 
   real,intent(inout),dimension(ilg,icc) :: ngleafmas        !< green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(inout),dimension(ilg,icc) :: ngleafmas_ns     !< non-structural green leaf nitrogen for each PFT, \f$g N m^{-2}\f$
@@ -55,7 +53,6 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   ! local variables
   integer :: i, j
   character(8) :: pftkind
-  real :: temp         !< temporary variable
   real :: temp_leaf    !< temporary tltrleaf in \f$kg C m^{-2}\f$
   real :: temp_stem    !< temporary tltrstem in \f$kg C m^{-2}\f$
   real :: temp_root    !< temporary tltrroot in \f$kg C m^{-2}\f$
@@ -73,8 +70,15 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
   real,dimension(ilg,icc) :: nrootmass_s_in   !< previous structural root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,dimension(ilg,icc) :: nrootmass_in     !< previous root nitrogen for each PFT, \f$g N m^{-2}\f$
   real,dimension(ilg,iccp1) :: nlitrmass_in   !< previous litter nitrogen for individual PFTs + bare soil, \f$g N m^{-2}\f$
+  real,dimension(ilg,icc) :: nlitrveg_l_ns      !< non-structural leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nlitrveg_l_s       !< structural leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: gl2bl_grass_nflux_ns  !< non-structural nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: gl2bl_grass_nflux_s   !< structural nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nlitrveg_s_ns      !< non-structural stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nlitrveg_s_s       !< structural stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nlitrveg_r_ns      !< non-structural root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,dimension(ilg,icc) :: nlitrveg_r_s       !< structural root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
 
-  temp = 0.0
   temp_leaf = 0.0
   temp_stem = 0.0
   temp_root = 0.0
@@ -87,6 +91,12 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
         nlitrveg_l(i,j) = 0.0
         nlitrveg_s(i,j) = 0.0
         nlitrveg_r(i,j) = 0.0
+        nlitrveg_l_ns(i,j) = 0.0
+        nlitrveg_l_s(i,j) = 0.0
+        nlitrveg_s_ns(i,j) = 0.0
+        nlitrveg_s_s(i,j) = 0.0
+        nlitrveg_r_ns(i,j) = 0.0
+        nlitrveg_r_s(i,j) = 0.0
         ngleafmas_ns_in(i,j) = 0.0
         ngleafmas_s_in(i,j) = 0.0
         ngleafmas_in(i,j) = 0.0
@@ -99,6 +109,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
         nrootmass_in(i,j) = 0.0
         nlitrmass_in(i,j) = 0.0
         gl2bl_grass_nflux(i,j) = 0.0
+        gl2bl_grass_nflux_ns(i,j) = 0.0
+        gl2bl_grass_nflux_s(i,j) = 0.0
      end do ! loop 110
         nlitrmass_in(i,iccp1) = 0.0
   end do ! loop 100
@@ -116,16 +128,16 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
           select case (pftkind)
           case ('GrassC3 ','GrassC4 ','Sedge   ')
 
-             if (ngleafmas(i,j) > 0.0 .and. gleafmas(i,j) /= 0.0) gl2bl_grass_nflux(i,j) = &
+             if (ngleafmas(i,j) > 0.0 .and. gleafmas(i,j) > 0.0) gl2bl_grass_nflux(i,j) = &
                        (gl2bl_grass_cflux(i,j) / (gl2bl_grass_cflux(i,j) + gleafmas(i,j))) &
                        * ngleafmas(i,j)
-             if (bleafmas(i,j) /= 0.0)  nlitrveg_l(i,j) = &
+             if (bleafmas(i,j) > 0.0)  nlitrveg_l(i,j) = &
                                   (bl2ltr_grass_cflux(i,j) / bleafmas(i,j)) * nbleafmas(i,j)           
 
           case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                 'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh') ! trees and crops   
    
-             if (gleafmas(i,j) /= 0.0) then
+             if (gleafmas(i,j) > 0.0) then
                 temp_leaf = (deltat/963.62) * tltrleaf(i,j)
                 gleafltr_fr = min(temp_leaf / (temp_leaf + gleafmas(i,j)), 1.0)
              end if
@@ -148,7 +160,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
           end select
    
           !! Stem litter fall nitrogen: 
-          if (stemmass(i,j) /= 0.0) then
+          if (stemmass(i,j) > 0.0) then
              temp_stem = (deltat/963.62) * tltrstem(i,j)
              stemltr_fr = min(temp_stem / (temp_stem + stemmass(i,j)), 1.0)
           end if
@@ -188,22 +200,22 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
         !! 1) ngleafmas
 
-        if (ngleafmas_in(i,j) /= 0.0) then
+        if (ngleafmas_in(i,j) > 0.0) then
 
            select case (pftkind)
 
            case ('GrassC3 ','GrassC4 ','Sedge   ')
-              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux(i,j) &
-                                  * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
-              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux(i,j) &
-                                 * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              gl2bl_grass_nflux_ns(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              gl2bl_grass_nflux_s(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux_ns(i,j) 
+              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux_s(i,j) 
 
            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
-              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - nlitrveg_l(i,j) &
-                                  * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
-              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - nlitrveg_l(i,j) &
-                                 *(ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              nlitrveg_l_ns(i,j) = nlitrveg_l(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              nlitrveg_l_s(i,j) = nlitrveg_l(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - nlitrveg_l_ns(i,j)
+              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - nlitrveg_l_s(i,j) 
             
            case default
               print * ,'Unknown CTEM PFT in nlitter ',pftkind
@@ -225,27 +237,24 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            select case (pftkind)
 
            case ('GrassC3 ','GrassC4 ','Sedge   ')
-              temp = gl2bl_grass_nflux(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               gl2bl_grass_nflux(i,j) = gl2bl_grass_nflux(i,j) - gl2bl_grass_nflux(i,j) &
-                                       * abs(ngleafmas_ns(i,j) / temp)
-              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux(i,j) &
-                                 * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
-            
+                                       * abs(ngleafmas_ns(i,j) / gl2bl_grass_nflux_ns(i,j))
+              gl2bl_grass_nflux_ns(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              gl2bl_grass_nflux_s(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - gl2bl_grass_nflux_s(i,j) 
            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
-              temp = nlitrveg_l(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
-                                * abs(ngleafmas_ns(i,j) / temp)
-              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - nlitrveg_l(i,j) &
-                                 * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
-            
+                                * abs(ngleafmas_ns(i,j) / nlitrveg_l_ns(i,j))
+              nlitrveg_l_ns(i,j) = nlitrveg_l(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              nlitrveg_l_s(i,j) = nlitrveg_l(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_s(i,j) = ngleafmas_s_in(i,j) - nlitrveg_l_s(i,j)
            case default
               print * ,'Unknown CTEM PFT in nlitter ',pftkind
               call errorHandler('nlitter', - 3)
            end select
          
            ngleafmas_ns(i,j) = 0.0
-           temp = 0.0
            ngleafmas(i,j) = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
          
         end if ! for ngleafmas_ns
@@ -261,26 +270,24 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            select case (pftkind)
 
            case ('GrassC3 ','GrassC4 ','Sedge   ')
-              temp = gl2bl_grass_nflux(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
               gl2bl_grass_nflux(i,j) = gl2bl_grass_nflux(i,j) - gl2bl_grass_nflux(i,j) &
-                                       * abs(ngleafmas_s(i,j) / temp)
-              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux(i,j) &
-                                  *(ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
-            
+                                       * abs(ngleafmas_s(i,j) / gl2bl_grass_nflux_s(i,j))
+              gl2bl_grass_nflux_ns(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              gl2bl_grass_nflux_s(i,j) = gl2bl_grass_nflux(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - gl2bl_grass_nflux_ns(i,j) 
            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
-              temp = nlitrveg_l(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
-                                * abs(ngleafmas_s(i,j) / temp)
-              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - nlitrveg_l(i,j) &
-                                  * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+                                * abs(ngleafmas_s(i,j) / nlitrveg_l_s(i,j))
+              nlitrveg_l_ns(i,j) = nlitrveg_l(i,j) * (ngleafmas_ns_in(i,j) / ngleafmas_in(i,j))
+              nlitrveg_l_s(i,j) = nlitrveg_l(i,j) * (ngleafmas_s_in(i,j) / ngleafmas_in(i,j))
+              ngleafmas_ns(i,j) = ngleafmas_ns_in(i,j) - nlitrveg_l_ns(i,j)
            case default
               print * ,'Unknown CTEM PFT in nlitter ',pftkind
               call errorHandler('nlitter', - 4)
            end select
          
            ngleafmas_s(i,j) = 0.0
-           temp = 0.0
            ngleafmas(i,j) = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
          
         end if ! for ngleafmas_s
@@ -290,16 +297,36 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
 
         case ('GrassC3 ','GrassC4 ','Sedge   ')
            if ((ngleafmas_in(i,j) - ngleafmas(i,j) - gl2bl_grass_nflux(i,j)) > &
-               ntolerance .and. spinfast == 1) then
+               ntolerance) then
                write(*,*)'imbalance in ngleafmas at (i)=',i,'pft=',j
                call errorHandler('nlitter', - 5)
            end if
-         
+           if ((ngleafmas_ns_in(i,j) - ngleafmas_ns(i,j) - gl2bl_grass_nflux_ns(i,j)) > &
+               ntolerance) then
+               write(*,*)'imbalance in ngleafmas_ns at (i)=',i,'pft=',j
+               call errorHandler('nlitter', - 5)
+           end if
+           if ((ngleafmas_s_in(i,j) - ngleafmas_s(i,j) - gl2bl_grass_nflux_s(i,j)) > &
+               ntolerance) then
+               write(*,*)'imbalance in ngleafmas_s at (i)=',i,'pft=',j
+               call errorHandler('nlitter', - 5)
+           end if
+
         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
               'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
            if ((ngleafmas_in(i,j) - ngleafmas(i,j) - nlitrveg_l(i,j)) > ntolerance &
-                                                          .and. spinfast == 1) then
+                                                         ) then
               write(*,*)'imbalance in ngleafmas at (i)=',i,'pft=',j
+              call errorHandler('nlitter', - 6)
+           end if
+           if ((ngleafmas_ns_in(i,j) - ngleafmas_ns(i,j) - nlitrveg_l_ns(i,j)) > ntolerance &
+                                                         ) then
+              write(*,*)'imbalance in ngleafmas_ns at (i)=',i,'pft=',j
+              call errorHandler('nlitter', - 6)
+           end if
+           if ((ngleafmas_s_in(i,j) - ngleafmas_s(i,j) - nlitrveg_l_s(i,j)) > ntolerance &
+                                                         ) then
+              write(*,*)'imbalance in ngleafmas_s at (i)=',i,'pft=',j
               call errorHandler('nlitter', - 6)
            end if
 
@@ -335,9 +362,8 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            select case (pftkind)
 
            case ('GrassC3 ','GrassC4 ','Sedge   ')
-              temp = nlitrveg_l(i,j)
               nlitrveg_l(i,j) = nlitrveg_l(i,j) - nlitrveg_l(i,j) &
-                                * abs(nbleafmas(i,j) / temp)
+                                * abs(nbleafmas(i,j) / nlitrveg_l(i,j))
             
            case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
                  'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
@@ -350,23 +376,22 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            end select
          
            nbleafmas(i,j) = 0.0
-           temp = 0.0
         end if
 
         !! Checking conservation for nbleafmas(i,j)
         if ((nbleafmas_in(i,j) - nbleafmas(i,j) + gl2bl_grass_nflux(i,j) &
-             - nlitrveg_l(i,j)) > ntolerance .and. spinfast == 1) then
+             - nlitrveg_l(i,j)) > ntolerance) then
            write(*,*)'imbalance in nbleafmas at (i)=',i,'pft=',j
            call errorHandler('nlitter', - 10)
         end if
 
         !! 3) nstemmass
 
-        if (nstemmass(i,j) /= 0.0) then
-           nstemmass_ns(i,j) = nstemmass_ns_in(i,j) - nlitrveg_s(i,j) &
-                               * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
-           nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s(i,j) &
-                              * (nstemmass_s_in(i,j) / nstemmass_in(i,j))
+        if (nstemmass(i,j) > 0.0) then
+           nlitrveg_s_ns(i,j) = nlitrveg_s(i,j) * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
+           nlitrveg_s_s(i,j) = nlitrveg_s(i,j) * (nstemmass_s_in(i,j) / nstemmass_in(i,j)) 
+           nstemmass_ns(i,j) = nstemmass_ns_in(i,j) - nlitrveg_s_ns(i,j)
+           nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s_s(i,j)
         end if
 
         nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
@@ -378,13 +403,12 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            ! write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
            write(*,*)'adjusting to prevent negative nstemmass_ns(i,j)'
 
-           temp = nlitrveg_s(i,j) * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
            nlitrveg_s(i,j) = nlitrveg_s(i,j) - nlitrveg_s(i,j) &
-                             * abs(nstemmass_ns(i,j) / temp)
+                             * abs(nstemmass_ns(i,j) / nlitrveg_s_ns(i,j))
+           nlitrveg_s_ns(i,j) = nlitrveg_s(i,j) * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
+           nlitrveg_s_s(i,j) = nlitrveg_s(i,j) * (nstemmass_s_in(i,j) / nstemmass_in(i,j))
            nstemmass_ns(i,j) = 0.0
-           temp = 0.0
-           nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s(i,j)  &
-                              * (nstemmass_s_in(i,j) / nstemmass_in(i,j))
+           nstemmass_s(i,j) = nstemmass_s_in(i,j) - nlitrveg_s_s(i,j) 
            nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
         end if
 
@@ -395,30 +419,29 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            !write(*,*)'nlitrveg_s(i,j)  = ',nlitrveg_s(i,j)
            write(*,*)'adjusting to prevent negative nstemmass_s(i,j)'
 
-           temp = nlitrveg_s(i,j) * (nstemmass_s_in(i,j) / nstemmass_in(i,j))
            nlitrveg_s(i,j) = nlitrveg_s(i,j) - nlitrveg_s(i,j) &
-                             * abs(nstemmass_s(i,j) / temp)
+                             * abs(nstemmass_s(i,j) / nlitrveg_s_s(i,j))
+           nlitrveg_s_ns(i,j) = nlitrveg_s(i,j) * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
+           nlitrveg_s_s(i,j) = nlitrveg_s(i,j) * (nstemmass_s_in(i,j) / nstemmass_in(i,j))
            nstemmass_s(i,j) = 0.0
-           temp = 0.0
-           nstemmass_ns(i,j) = nstemmass_ns_in(i,j) - nlitrveg_s(i,j) &
-                               * (nstemmass_ns_in(i,j) / nstemmass_in(i,j))
+           nstemmass_ns(i,j) = nstemmass_ns_in(i,j) - nlitrveg_s_ns(i,j)
            nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
         end if
 
         !! Checking conservation for nstemmass(i,j)
         if ((nstemmass_in(i,j) - nstemmass(i,j) - nlitrveg_s(i,j)) > ntolerance &
-            .and. spinfast == 1) then
+           ) then
            write(*,*)'imbalance in nstemmass at (i)=',i,'pft=',j
            call errorHandler('nlitter', - 11)
         end if
 
         !! 4) nrootmass
 
-        if (nrootmass(i,j) /= 0.0) then
-           nrootmass_ns(i,j) = nrootmass_ns(i,j) - nlitrveg_r(i,j) &
-                               * (nrootmass_ns(i,j) / nrootmass(i,j))
-           nrootmass_s(i,j) = nrootmass_s(i,j) - nlitrveg_r(i,j) &
-                              * (nrootmass_s(i,j) / nrootmass(i,j))
+        if (nrootmass(i,j) > 0.0) then
+           nlitrveg_r_ns(i,j) = nlitrveg_r(i,j) * (nrootmass_ns_in(i,j) / nrootmass_in(i,j))
+           nlitrveg_r_s(i,j) = nlitrveg_r(i,j) * (nrootmass_s_in(i,j) / nrootmass_in(i,j)) 
+           nrootmass_ns(i,j) = nrootmass_ns(i,j) - nlitrveg_r_ns(i,j)
+           nrootmass_s(i,j) = nrootmass_s(i,j) - nlitrveg_r_s(i,j) 
         end if
 
         nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
@@ -430,13 +453,12 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
            write(*,*)'adjusting to prevent negative nrootmass_ns(i,j)'
 
-           temp = nlitrveg_r(i,j)*(nrootmass_ns(i,j)/nrootmass(i,j))
            nlitrveg_r(i,j) = nlitrveg_r(i,j) - nlitrveg_r(i,j) &
-                             * abs(nrootmass_ns(i,j)/temp)
+                             * abs(nrootmass_ns(i,j)/nlitrveg_r_ns(i,j))
+           nlitrveg_r_ns(i,j) = nlitrveg_r(i,j) * (nrootmass_ns_in(i,j) / nrootmass_in(i,j))
+           nlitrveg_r_s(i,j) = nlitrveg_r(i,j) * (nrootmass_s_in(i,j) / nrootmass_in(i,j))
            nrootmass_ns(i,j) = 0.0
-           temp = 0.0
-           nrootmass_s(i,j) = nrootmass_s(i,j) - nlitrveg_r(i,j) &
-                              * (nrootmass_s(i,j) / nrootmass(i,j))
+           nrootmass_s(i,j) = nrootmass_s(i,j) - nlitrveg_r_s(i,j) 
            nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
         end if
 
@@ -447,18 +469,18 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
            ! write(*,*)'nlitrveg_r(i,j)  = ',nlitrveg_r(i,j)
            write(*,*)'adjusting to prevent negative nrootmass_s(i,j)'
 
-           temp = nlitrveg_r(i,j) * (nrootmass_s(i,j) / nrootmass(i,j))
-           nlitrveg_r(i,j) = nlitrveg_r(i,j) - nlitrveg_r(i,j) * abs(nrootmass_s(i,j)/temp)
+           nlitrveg_r(i,j) = nlitrveg_r(i,j) - nlitrveg_r(i,j) &
+                             * abs(nrootmass_s(i,j)/nlitrveg_r_s(i,j))
+           nlitrveg_r_ns(i,j) = nlitrveg_r(i,j) * (nrootmass_ns_in(i,j) / nrootmass_in(i,j))
+           nlitrveg_r_s(i,j) = nlitrveg_r(i,j) * (nrootmass_s_in(i,j) / nrootmass_in(i,j))
            nrootmass_s(i,j) = 0.0
-           temp = 0.0
-           nrootmass_ns(i,j) = nrootmass_ns(i,j) - nlitrveg_r(i,j) &
-                               * (nrootmass_ns(i,j) / nrootmass(i,j))
+           nrootmass_ns(i,j) = nrootmass_ns(i,j) - nlitrveg_r_ns(i,j) 
            nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
         end if
 
         !! Checking conservation for nrootmass(i,j)
         if ((nrootmass_in(i,j) - nrootmass(i,j) - nlitrveg_r(i,j)) > ntolerance &
-            .and. spinfast == 1) then
+           ) then
            write(*,*)'imbalance in nrootmass at (i)=',i,'pft=',j
            call errorHandler('nlitter', - 12)
         end if
@@ -481,7 +503,7 @@ subroutine nlitter(il1, il2, sort, fcancmx, spinfast, lfstatus, iday, & !In
                                                 + nlitrveg_s(i,j)    &
                                                 + nlitrveg_r(i,j) )  &
                                                 > ntolerance         &
-                                                .and. spinfast == 1) then
+                                               ) then
            write(*,*)'imbalance in nlitrmass at (i)=',i,'pft=',j
            write(*,*)'nlitrmass_in(i,j) = ',nlitrmass_in(i,j)
            write(*,*)'nlitrmass(i,j)    = ',nlitrmass(i,j)
