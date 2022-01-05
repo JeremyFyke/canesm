@@ -2,6 +2,12 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+## 1.0.6
+
+### Addition of new variables (Jan 5 2022)
+
+- Added new variables required to fix the restart bug.
+- Added competition variables to init-files that did not include them yet.
 ## 1.0.5
 
 ### Add in 8 peatland sites originally published in Wu et al. GMD (2016)
