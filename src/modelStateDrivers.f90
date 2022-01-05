@@ -2374,7 +2374,7 @@ contains
     
     ! It is extremely unlikely that met data would be in timesteps that are 
     ! fractions of  a second. So make sure to round to the nearest whole value 
-    metInputTimeStep = float(int(metInputTimeStep))
+    metInputTimeStep = float(nint(metInputTimeStep))
 
     ! Find the closest cell to our lon and lat
     if (.not. projectedGrid) then
