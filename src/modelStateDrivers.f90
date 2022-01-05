@@ -614,7 +614,22 @@ contains
     bnf_natrow        => vrot%bnf_nat,                  & !< real, dimension(:,:,:) :natural bnf (\f$g N/m^2/d\f$) 
     bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :anthropogenic bnf (\f$g N/m^2/d\f$) 
     soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
-    grclarearow       => vrot%grclarearow,              & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
+    grclarearow       => vrot%grclarearow,              & !< real, dimension(:)     : area of the grid cell, \f$km^2\f$ 
+    flhrlossrow        => vrot%flhrloss,                   & !< real, dimension(:,:) : 
+    flhrloss_nsrow  => vrot%flhrloss_ns,                & !< real, dimension(:,:) : 
+    flhrloss_srow   => vrot%flhrloss_s,                 & !< real, dimension(:,:) : 
+    stmhrlosrow        => vrot%stmhrlos,                 & !< real, dimension(:,:) : 
+    rothrlosrow        => vrot%rothrlos,                 & !< real, dimension(:,:) : 
+    lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
+    lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
+    tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
+    cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
+    cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
+    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
+    co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
+    co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
+    co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) :
 
     tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
     tracerBLeafMass   => tracer%bLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
@@ -856,17 +871,27 @@ contains
 
     ! Check that the THIC and THLQ values are set to zero for soil layers
     ! that are non-permeable (bedrock).
-    do i = 1,nlat
-      do j = 1,nmos
-        do m = 1,ignd - 1
-          if (zbot(m) > SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then
-            THLQROT(i,j,m:ignd) = 0.
-            THICROT(i,j,m:ignd) = 0.
-            exit
-          end if
-        end do
-      end do
-    end do
+     do i = 1,nlat
+       do j = 1,nmos
+         do m = 1,ignd - 1
+           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+             if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
+               write(*,*)' '
+               write(*,*)'For ground layer ',m+2,' and onwards ...'
+               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+               write(*,*)' '
+               SANDROT(i,j,m+2:ignd) = -3.0
+               CLAYROT(i,j,m+2:ignd) = -3.0
+               ORGMROT(i,j,m+2:ignd) = -3.0
+               THLQROT(i,j,m+2:ignd) = 0.
+               THICROT(i,j,m+2:ignd) = 0.
+             endif 
+             exit
+           end if
+         end do
+       end do
+     end do
 
     if (ctem_on) then
 
@@ -900,7 +925,21 @@ contains
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-
+      flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      rothrlosrow = ncGet3DVar(initid, 'rothrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lystmmasrow = ncGet3DVar(initid, 'lystmmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      lyrotmasrow = ncGet3DVar(initid, 'lyrotmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      tymaxlairow = ncGet3DVar(initid, 'tymaxlai', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,icc])
+      co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      co2i2csrow = ncGet3DVar(initid, 'co2i2cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       ! Since the green leaf mass, stem mass, and root mass are no longer read in, make
       ! the values here
       gleafmasrow = gleafmas_NSrow + gleafmassrow
@@ -1103,15 +1142,31 @@ contains
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen 
     fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) :! 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
-    gleafmas_NSrow     => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
+    gleafmas_NSrow    => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
     gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) :! 
     bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) :! 
     stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) :! 
-    stemmass_NSrow     => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
+    stemmass_NSrow    => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
     stemmasssrow      => vrot%stemmass_s,               & !< real, dimension(:,:,:) :! 
     rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) :! 
-    rootmass_NSrow     => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
+    rootmass_NSrow    => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
     rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :!
+    flhrlossrow       => vrot%flhrloss,                 & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    flhrloss_nsrow    => vrot%flhrloss_ns,              & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    flhrloss_srow     => vrot%flhrloss_s,               & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
+    stmhrlosrow       => vrot%stmhrlos,                 & !< real, dimension(:,:) : 
+    rothrlosrow       => vrot%rothrlos,                 & !< real, dimension(:,:) : 
+    lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
+    lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
+    tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
+    cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
+    cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
+    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
+    co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
+    co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
+    co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) :
+
     lygleafmasmaxrow  => vrot%lygleafmasmax,            & !< real, dimension(:,:,:) : last year maximum of the green leaf mass for each PFT, \f$kg c/m^2\f$ 
     lystemmassmaxrow  => vrot%lystemmassmax,            & !< real, dimension(:,:,:) : last year maximum of the stem mass for each PFT, \f$kg c/m^2\f$ 
     lyrootmassmaxrow  => vrot%lyrootmassmax,            & !< real, dimension(:,:,:) : last year maximum of the root mass for each PFT, \f$kg c/m^2\f$ 
@@ -1221,7 +1276,24 @@ contains
       call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+
+      call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'stmhrlos', stmhrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'rothrlos', rothrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lystmmas', lystmmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'lyrotmas', lyrotmasrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'tymaxlai', tymaxlairow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut2DVar(rsid, 'cfluxcg', cfluxcgrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'cfluxcs', cfluxcsrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut3DVar(rsid, 'colddays', real(colddaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos])
+      call ncPut3DVar(rsid, 'co2i1cg', co2i1cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut3DVar(rsid, 'co2i2cs', co2i2csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      
       do k = 1,ignd
         call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
         call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])

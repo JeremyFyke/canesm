@@ -29,13 +29,6 @@ module metDisaggModule
   integer :: tslongCount          !< Number of physics timesteps in the original met arrays
   integer :: shortSteps           !< Number of physics timesteps in one day
   
-  logical, parameter :: allLocalTime = .false.  !< If your gridded meteorology is relative to Greenwich then set this 
-                                                !! to false. If the meteorology is all in local time set it to true. To
-                                                !! determine which, look at your shortwave radiation. As you move through time 
-                                                !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
-                                                !! latitudes (allLocalTime = .true.). It seems reanalysis will generally be false 
-                                                !! while climate model outputs are generally true.
-
 contains
 
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -625,14 +618,19 @@ contains
   !! Also trims the met arrays to remove the two extra days added for the interpolations
   subroutine timeShift (timeZoneOffset, vcount, vcountPlus)
 
+    use ctemStateVars, only : c_switch
+
     implicit none
 
     real, intent(in)                :: timeZoneOffset
     integer, intent(in)             :: vcount
     integer, intent(in)             :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, &
+                                       tmpQa, tmpUv, tmpPres, tmpfracFsf
 
-    !> Do a circular shift to the arrays (except Fss !) to adjust for the timezone
+    associate(allLocalTime => c_switch%allLocalTime)   !< Switch that determines if the timezone is shifted for the met data. Set in job options file.
+
+    !> Do a circular shift to the arrays (except Fss!) to adjust for the timezone
     !! but only if you have the meteorology relative to Greenwich.
     if (.not. allLocalTime) then 
       metFdl = cshift(metFdl,int(timeZoneOffset))
@@ -641,6 +639,7 @@ contains
       metQa = cshift(metQa,int(timeZoneOffset))
       metUv = cshift(metUv,int(timeZoneOffset))
       metPres = cshift(metPres,int(timeZoneOffset))
+      if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
     end if 
 
     !> Transfer the present contents of the met*** arrays to temp ones.
@@ -651,10 +650,15 @@ contains
     call move_alloc(metQa,tmpQa)
     call move_alloc(metUv,tmpUv)
     call move_alloc(metPres,tmpPres)
-
+    
     allocate(metFss(vcount),metFdl(vcount),metPre(vcount),metTa(vcount), &
-                 metQa(vcount),metUv(vcount),metPres(vcount))
+             metQa(vcount),metUv(vcount),metPres(vcount))
 
+    ! Do this now for metfracFsf:
+    if (allocated(metfracFsf)) then 
+      call move_alloc(metfracFsf,tmpfracFsf)
+      allocate(metfracFsf(vcount))
+    end if
     metFss = tmpFss(shortSteps:vcountPlus - shortSteps)
     metFdl = tmpFdl(shortSteps:vcountPlus - shortSteps)
     metPre = tmpPre(shortSteps:vcountPlus - shortSteps)
@@ -662,9 +666,13 @@ contains
     metQa = tmpQa(shortSteps:vcountPlus - shortSteps)
     metUv = tmpUv(shortSteps:vcountPlus - shortSteps)
     metPres = tmpPres(shortSteps:vcountPlus - shortSteps)
+    if (allocated(metfracFsf)) metfracFsf = tmpfracFsf(shortSteps:vcountPlus - shortSteps)
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres)
 
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
+
+    end associate
   end subroutine timeShift
   !! @}
   !> \namespace metdisaggmodule

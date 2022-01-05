@@ -42,7 +42,8 @@ module classicParams
   real, parameter :: km2tom2  = 1.0e+06   !< Conversion factor from \f$km^2\f$ to \f$m^2\f$
   real, parameter :: gasc = 8.314         !< Gas constant (\f$J mol^{-1} K^{-1}\f$)
   real, parameter :: convertkgC = 1.201e-8 !< Converts from \f$ \mu molCO2/m2/s\f$ to \f$kgC/m2/s\f$
-
+  real, parameter :: convertkgN = 1.15740740741e-08 !< Converts from \f$ g/(m2.day) \f$ to \f$ (kg/m2.s) \f$
+  real, parameter :: convertg2kg = 0.001
   ! The next parameters are normally assigned in the GCM but need to be assigned here since this
   ! is an offline run. The names used below are the same as those in the GCM.
   real, parameter :: TFREZ = 273.16       !< Freezing point of water (K) (GCM name: CELZRO)

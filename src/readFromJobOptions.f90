@@ -133,6 +133,12 @@ contains
     logical, pointer :: PFTCompetition
     logical, pointer :: inibioclim
     logical, pointer :: start_bare
+    logical, pointer :: allLocalTime            !< If your gridded meteorology is relative to Greenwich then set this 
+                                                !! to false. If the meteorology is all in local time set it to true. To
+                                                !! determine which, look at your shortwave radiation. As you move through time 
+                                                !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
+                                                !! latitudes (allLocalTime = .true.). It seems reanalysis will generally be false 
+                                                !! while climate model outputs are generally true.
     character(:), pointer :: metFileFss
     character(:), pointer :: metFilefracFsf     !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     character(:), pointer :: metFileFdl
@@ -231,6 +237,7 @@ contains
         transientOBSWETF, &
         OBSWETFFile, &
         fixedYearOBSWETF, &
+        allLocalTime, &
         metFileFss, &
         metFilefracFsf, &
         metFileFdl, &
@@ -323,6 +330,7 @@ contains
     rs_file_to_overwrite => c_switch%rs_file_to_overwrite
     output_directory => c_switch%output_directory
     xmlFile         => c_switch%xmlFile
+    allLocalTime    => c_switch%allLocalTime
     metFileFss      => c_switch%metFileFss
     metFilefracFsf  => c_switch%metFilefracFsf
     metFileFdl      => c_switch%metFileFdl
