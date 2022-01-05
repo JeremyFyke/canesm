@@ -174,7 +174,7 @@ contains
     DOM = 1             !< Day of month counter
     lopcount = 1
     lastDOY = 365
-    wetfrac_presgat = - 9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
+    wetfrac_presgat = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 

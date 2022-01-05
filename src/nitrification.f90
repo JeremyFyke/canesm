@@ -164,10 +164,10 @@ subroutine nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, & ! In
                 psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-bi(i,k))
              end if
            else
-            if (thice(i,j) < thpor(i,j)) then
-               psi(i,j) = psisat(i,j) * (thliq(i,j) / (thpor(i,j) - thice(i,j)))**(-bi(i,j))
+            if (thice(i,k) < thpor(i,k)) then
+               psi(i,k) = psisat(i,k) * (thliq(i,k) / (thpor(i,k) - thice(i,k)))**(-bi(i,k))
             else
-               psi(i,j) = 10000.0
+               psi(i,k) = 10000.0
             end if
            end if
 
