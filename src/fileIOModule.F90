@@ -589,7 +589,7 @@ contains
 
     fixedFormat = localFormat
     allocate(ncGet4DVar(fixedFormat(1), fixedFormat(2), fixedFormat(3), fixedFormat(4)))
-    ncGet4DVar = reshape(ncGetVar(fileId, label, start, localCount), fixedFormat)
+    ncGet4DVar = reshape(ncGetVar(fileId, label, start, localCount), fixedFormat, order = [1,3,4,2]) !s.r.c added order argument to ensure soil and litter C are read in correctly
   end function ncGet4DVar
   !! @}
   !-----------------------------------------------------------------------------------------------------------------------------------------------------

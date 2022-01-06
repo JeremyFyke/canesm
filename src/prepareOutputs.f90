@@ -719,7 +719,7 @@ contains
           ALSNOACC_M(I,M) = ALSNOACC_M(I,M) + ALBSROT(I,M)
           ALVSACC_M(I,M) = ALVSACC_M(I,M) + ALVSROT(I,M)
           ALIRACC_M(I,M) = ALIRACC_M(I,M) + ALIRROT(I,M)
-          if (i == 1) altotcntr_d(i) = altotcntr_d(i) + 1 ! only count once per gridcell, not per tile
+          if (m == 1) altotcntr_d(i) = altotcntr_d(i) + 1 ! s.r.c. altered if statement to prevent per-tile indexing
         end if
 
         PREACC_M(I,M) = PREACC_M(I,M) + PREROW(I)
@@ -1264,7 +1264,7 @@ contains
         ALTOTACC_MO(I) = ALTOTACC_MO(I) + ( (FSSROW(I) - (FSGVROT(I,M) + FSGSROT(I,M) + FSGGROT(I,M))) &
                          /FSSROW(I) ) * FAREROT(I,M)
         ALSNOACC_MO(I) = ALSNOACC_MO(I) + ALBSROT(I,M)
-        altotcntr_m(i) = altotcntr_m(i) + 1
+        if (M == 1) altotcntr_m(i) = altotcntr_m(i) + 1 ! s.r.c. added if statement to prevent per-tile indexing
       end if
 
       do J = 1,IGND
@@ -1527,7 +1527,7 @@ contains
       if (FSSROW(I) > 0.0) then
         ALTOTACC_YR(I) = ALTOTACC_YR(I) + ((FSSROW(I) - (FSGVROT(I,M) + FSGSROT(I,M) + FSGGROT(I,M))) &
                          /FSSROW(I) ) * FAREROT(I,M)
-        altotcntr_yr(i) = altotcntr_yr(i) + 1
+        if (M == 1) altotcntr_yr(i) = altotcntr_yr(i) + 1 ! s.r.c. added if statement to prevent per-tile indexing
       end if
 
       ! Check if the active layer has become more shallow or deepened.

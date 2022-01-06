@@ -755,7 +755,7 @@ contains
       ! the model results.
       if (jdsty > readMetStartYear) then 
         do i = readMetStartYear, jdsty - 1
-          if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
+          if (leap) call findLeapYears(i,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
       end if 
@@ -827,7 +827,7 @@ contains
       ! the model results.
       if (jhhsty > readMetStartYear) then 
         do i = readMetStartYear, jhhsty - 1
-          if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
+          if (leap) call findLeapYears(i,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
       end if 
