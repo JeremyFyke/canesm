@@ -188,9 +188,6 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   coldloss_ns = 0.0
   coldloss_s = 0.0
   lfthrs = 0.0
-  ! flhrloss = 0.0
-  ! flhrloss_ns = 0.0
-  ! flhrloss_s = 0.0
   daylgtloss = 0.0
   daylgtloss_ns = 0.0
   daylgtloss_s = 0.0
