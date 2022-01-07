@@ -68,10 +68,10 @@ Courtesy of A. Mavrovic.
 
 Additional notes by S.R. Curasi.
 
-- Singularity doesn't work on WSL1 so you must use WSL2.
-- Running the "cow" example (https://singularity-tutorial.github.io/02-basic-usage/) will help to diagnose if singularity is working correctly.
-- Singularity and classics won't work 100% of the time if the model run files are located in the Windows file system as opposed to the Linux file system created by WSL2, which is basicually just a folder within windows. If you're at /mnt/c/Users/ in WSL2 that means you're in the Windows file system. Bringing files from the windows system over to the Linux system might also cause problems so it's better to pull them straight in through WSL2.
-- After I installed WSL2 I had a lot of persistent network connection issues within WSL2, which caused further issues with singularity and installing software. Some combination of ping www.google.com, sudo apt-get install --reinstall resolvconf and opening /etc/resolv.conf and editing nameserver to 8.8.8.8 resolved these issues.
+1. Singularity doesn't work on WSL1 so you must use WSL2.
+2. Running the "cow" example (https://singularity-tutorial.github.io/02-basic-usage/) will help to diagnose if singularity is working correctly.
+3. Singularity and classics won't work 100% of the time if the model run files are located in the Windows file system as opposed to the Linux file system created by WSL2, which is basicually just a folder within windows. If you're at /mnt/c/Users/ in WSL2 that means you're in the Windows file system. Bringing files from the windows system over to the Linux system might also cause problems so it's better to pull them straight in through WSL2.
+4. After I installed WSL2 I had a lot of persistent network connection issues within WSL2, which caused further issues with singularity and installing software. Some combination of ping www.google.com, sudo apt-get install --reinstall resolvconf and opening /etc/resolv.conf and editing nameserver to 8.8.8.8 resolved these issues.
 
 # Gotcha for Windows users {#windowsEndings}
 
