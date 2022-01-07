@@ -120,7 +120,7 @@ contains
     IWMOS   => class_gat%IWMOS,                         & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of inland water body variables [ ] 
     JWMOS   => class_gat%JWMOS,                         & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ] 
     IGDRGAT => class_gat%IGDRGAT,                       & !< integer, dimension(:) : Index of soil layer in which bedrock is encountered 
-    GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     TZSGAT  => class_gat%TZSGAT,                        & !< real, dimension(:) : Vertical temperature gradient in a snow pack 
     PCSNGAT => class_gat%PCSNGAT,                       & !< real, dimension(:) : Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$ 
     ALBSGAT => class_gat%ALBSGAT,                       & !< real, dimension(:) : Snow albedo [ ] 
@@ -470,7 +470,7 @@ contains
     FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : 
     FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
     PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -510,7 +510,7 @@ contains
     ! These are allocated the dimension: 'nlat,nmos'
 
     IGDRROT => class_rot%IGDRROT,                       & !< integer, dimension(:,:) : 
-    MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
+    !MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
     ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : 
     CMAIROT => class_rot%CMAIROT,                       & !< real, dimension(:,:) : 
     GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : 
@@ -2122,7 +2122,7 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, GCGAT, TSNOGAT, & ! in
+      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
                           ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
                           ALBSGAT, RHOSGAT, & ! in/out
                           TZSGAT, REFGAT) ! out

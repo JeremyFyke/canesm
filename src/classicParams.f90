@@ -179,7 +179,7 @@ module classicParams
   integer, PARAMETER :: nreff    = 10
   integer, PARAMETER :: nswe     = 11
   integer, PARAMETER :: nbnd_lut = 4
-
+  ! The following are look up tables that are filled in modelStateDrivers:getInput.
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: albdif_lut
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: albdir_lut
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: trandif_lut

@@ -97,6 +97,7 @@ contains
     fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
 
     ! Model switches:
+    isnoalb           => c_switch%isnoalb,              & !< integer: 
     ctem_on           => c_switch%ctem_on,              & !< logical:
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
@@ -186,6 +187,10 @@ contains
 
     !> Read in the model initial state. 
     call read_initialstate(lonIndex, latIndex)
+
+    !> If using the four band albedo parameterization, read in the look up table for the 
+    !! parameters.
+    if (isnoalb == 1) call getInput('FourBandAlbedo')
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on

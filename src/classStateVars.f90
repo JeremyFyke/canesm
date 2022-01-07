@@ -48,7 +48,7 @@ module classStateVars
     integer, allocatable, dimension(:) :: JWMOS     !< Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ]
     integer, allocatable, dimension(:) :: IGDRGAT   !< Index of soil layer in which bedrock is encountered
 
-    real, allocatable, dimension(:) :: GCGAT   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
+    !real, allocatable, dimension(:) :: GCGAT   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, allocatable, dimension(:) :: TZSGAT  !< Vertical temperature gradient in a snow pack
     real, allocatable, dimension(:) :: PCSNGAT !< Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$
     real, allocatable, dimension(:) :: ALBSGAT !< Snow albedo [ ]
@@ -408,7 +408,7 @@ module classStateVars
     real, allocatable, dimension(:) :: FDLROW  !< Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: FSIHROW !< Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     real, allocatable, dimension(:) :: FSVHROW !< Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
+    !real, allocatable, dimension(:) :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, allocatable, dimension(:) :: GGEOROW !<
     real, allocatable, dimension(:) :: PADRROW !<
     real, allocatable, dimension(:) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
@@ -517,7 +517,7 @@ module classStateVars
     ! These will be allocated the dimension: 'nlat,nmos'
 
     integer, allocatable, dimension(:,:) :: IGDRROT !<
-    integer, allocatable, dimension(:,:) :: MIDROT  !< Mosaic tile type identifier (1 for land surface, 0 for inland lake)
+    !integer, allocatable, dimension(:,:) :: MIDROT  !< Mosaic tile type identifier (1 for land surface, 0 for inland lake)
     real, allocatable, dimension(:,:) :: ALBSROT !< Snow albedo [ ]
     real, allocatable, dimension(:,:) :: CMAIROT !<
     real, allocatable, dimension(:,:) :: GROROT  !< Vegetation growth index [ ]
@@ -848,7 +848,7 @@ contains
              class_gat%JWMOS   (ilg), &
              class_gat%IGDRGAT  (ilg), &
              class_gat%ALBSGAT (ilg), &
-             class_gat%GCGAT (ilg), &
+             !class_gat%GCGAT (ilg), &
              class_gat%TZSGAT (ilg), &
              class_gat%PCSNGAT (ilg), &
              class_gat%CMAIGAT (ilg), &
@@ -1194,7 +1194,7 @@ contains
              class_rot% FDLROW  (nlat), &
              class_rot% FSIHROW (nlat), &
              class_rot% FSVHROW (nlat), &
-             class_rot% GCROW   (nlat), &
+             !class_rot% GCROW   (nlat), &
              class_rot% GGEOROW (nlat), &
              class_rot% PADRROW (nlat), &
              class_rot% PREROW  (nlat), &
@@ -1365,7 +1365,7 @@ contains
     ! These will be allocated the dimension: 'nlat,nmos'
 
     allocate(class_rot% IGDRROT (nlat,nmos), &
-             class_rot% MIDROT  (nlat,nmos), &
+             !class_rot% MIDROT  (nlat,nmos), &
              class_rot% ALBSROT (nlat,nmos), &
              class_rot% CMAIROT (nlat,nmos), &
              class_rot% GROROT  (nlat,nmos), &
