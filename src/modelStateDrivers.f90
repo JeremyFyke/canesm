@@ -633,7 +633,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
@@ -932,7 +933,8 @@ contains
       tymaxlairow = ncGet3DVar(initid, 'tymaxlai', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-      colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      colddays_leaffallrow = ncGet2DVar(initid, 'colddays_leaffall', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      colddays_harvestrow = ncGet2DVar(initid, 'colddays_harvest', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -1159,7 +1161,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:,:) : 
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
@@ -1274,7 +1277,7 @@ contains
       call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      !grep call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stmhrlos', stmhrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1285,7 +1288,8 @@ contains
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'cfluxcg', cfluxcgrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'cfluxcs', cfluxcsrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
-      call ncPut3DVar(rsid, 'colddays', real(colddaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      call ncPut2DVar(rsid, 'colddays_leaffall', real(colddays_leaffallrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'colddays_harvest', real(colddays_harvestrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut3DVar(rsid, 'co2i1cg', co2i1cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])

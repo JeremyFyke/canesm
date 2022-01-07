@@ -789,7 +789,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
@@ -1053,7 +1054,8 @@ contains
     ! GAT:
 
     pftexistgat       => vgat%pftexist,                 & !< logical, dimension(:,:) : 
-    colddaysgat       => vgat%colddays,                 & !< integer, dimension(:,:) : 
+    colddays_leaffallgat => vgat%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestgat  => vgat%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusgat       => vgat%lfstatus,                 & !< integer, dimension(:,:) : 
     pandaysgat        => vgat%pandays,                  & !< integer, dimension(:,:) : 
     lightng           => vgat%lightng,                  & !< real, dimension(:) : 
@@ -1695,8 +1697,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
-                gavglaigat, nppgat, &
+                gavgltmsgat, stmhrlosgat, colddays_leaffallgat, colddays_harvestgat, &
+                rothrlosgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &
                 socresgat, gppgat, dstcemlsgat, litrfallgat, &
@@ -1777,8 +1779,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
-                gavglairow, npprow, &
+                gavgltmsrow, stmhrlosrow, colddays_leaffallrow, colddays_harvestrow, &
+                rothrlosrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
                 socresrow, gpprow, dstcemlsrow, litrfallrow, &
@@ -2028,7 +2030,7 @@ contains
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
                   tymaxlaigat, vgbiomasgat, & ! In/Out
                   gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
-                  bmasveggat, cmasvegcgat, colddaysgat, rothrlosgat, & ! In/Out
+                  bmasveggat, cmasvegcgat, colddays_leaffallgat, colddays_harvestgat, rothrlosgat, & ! In/Out
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
@@ -2255,8 +2257,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, &
-                stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
+                gavgltmsrow, stmhrlosrow, bmasvegrow, &
+                colddays_leaffallrow, colddays_harvestrow, rothrlosrow, &
                 alvsctmrow, alirctmrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
@@ -2350,8 +2352,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, &
-                stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
+                gavgltmsgat, stmhrlosgat, bmasveggat, &
+                colddays_leaffallgat, colddays_harvestgat, rothrlosgat, &
                 alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &

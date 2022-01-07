@@ -12,7 +12,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
                      gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
                      bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                      rootmass, rootmass_ns, rootmass_s, & ! In/Out
-                     lfstatus, pandays, colddays, lfthrs, & ! In/Out
+                     lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
                      tracerGLeafMass, tracerBLeafMass, & ! In/Out
                      re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & ! Out
                      gl2bl_grass_cflux, bl2ltr_grass_cflux, & ! Out
@@ -108,8 +108,10 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !< 4 - no leaves
   real, intent(in) :: dayl_max(ilg)             !< maximum daylength for at each location
 
-  integer, intent(inout) :: colddays(ilg,2)     !< cold days counter for tracking days below a certain temperature threshold
-  !< for ndl dcd and crop pfts.
+  integer, intent(inout) :: colddays_leaffall(ilg)     !< cold days counter for tracking days below a certain temperature threshold
+  !< for ndl dcd
+  integer, intent(inout) :: colddays_harvest(ilg)     !< cold days counter for tracking days below a certain temperature threshold
+  !< for crop pfts.
   real, intent(inout) :: flhrloss(ilg,icc)      !< fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
   real, intent(inout) :: flhrloss_ns(ilg,icc)   !< non-structural fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
   real, intent(inout) :: flhrloss_s(ilg,icc)    !< structural fall & harvest loss for bdl dcd plants and crops, respectively, \f$kg c/m^2\f$.
@@ -313,18 +315,42 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !!
   !! also estimate no. of days below 8 C. we use these days to decide
   !! if its cold enough to harvest crops.
-  do k = 1,2
-    do i = il1,il2
-      if (ta(i) < (coldthrs(k) + 273.16)) then
-        colddays(i,k) = colddays(i,k) + 1
-        if (colddays(i,k) > coldlmt(k)) then
-          colddays(i,k) = coldlmt(k)
-        end if
-      else
-        colddays(i,k) = 0
+  ! do k = 1,2
+  !   do i = il1,il2
+  !     if (ta(i) < (coldthrs(k) + 273.16)) then
+  !       colddays(i,k) = colddays(i,k) + 1
+  !       if (colddays(i,k) > coldlmt(k)) then
+  !         colddays(i,k) = coldlmt(k)
+  !       end if
+  !     else
+  !       colddays(i,k) = 0
+  !     end if
+  !   end do ! loop 290
+  ! end do ! loop 280
+  do i = il1,il2
+    !! similar to the way we count no. of days when AN is positive, we
+    !! find number of days when temperature is below -5 C. we need this to
+    !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
+    if (ta(i) < (coldthrs(1) + 273.16)) then
+      colddays_leaffall(i) = colddays_leaffall(i) + 1
+      if (colddays_leaffall(i) > coldlmt(1)) then
+        colddays_leaffall(i) = coldlmt(1)
       end if
-    end do ! loop 290
-  end do ! loop 280
+    else
+      colddays_leaffall(i) = 0
+    end if
+
+    !! also estimate number of days below 8 C. we use these days to decide
+    !! if its cold enough to harvest crops.
+    if (ta(i) < (coldthrs(2) + 273.16)) then
+      colddays_harvest(i) = colddays_harvest(i) + 1
+      if (colddays_harvest(i) > coldlmt(2)) then
+        colddays_harvest(i) = coldlmt(2)
+      end if
+    else
+      colddays_harvest(i) = 0
+    end if
+  end do ! loop 290
 
   !> Even if pandays criteria has been satisfied do not go into max. growth
   !! mode if environmental conditions are such that they will force leaf
@@ -540,7 +566,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           select case (pftkind)
           case ('NdlDcdTr')
 
-            if (ailcg(i,j) < lfthrs(i,j) .and. colddays(i,1) >= coldlmt(1) .and. &
+            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
                 ailcg(i,j) > zero) then
               lfstatus(i,j) = 3
               chkmode(i,j) = 1
@@ -621,7 +647,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           case ('NdlDcdTr') ! Needle leaf deciduous tree
 
-            if (ailcg(i,j) < lfthrs(i,j) .and. colddays(i,1) > coldlmt(1) &
+            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) > coldlmt(1) &
                 .and. ailcg(i,j) > zero) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
               chkmode(i,j) = 1
@@ -715,7 +741,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
               flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
               if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
 
-            else if (ailcg(i,j) > zero .and. colddays(i,2) >= coldlmt(2)) then
+            else if (ailcg(i,j) > zero .and. colddays_harvest(i) >= coldlmt(2)) then
               lfstatus(i,j) = 3        ! go into "harvest" mode
               chkmode(i,j) = 1          ! regardless of lai
               flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
@@ -768,7 +794,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           case ('BdlDCoSh') ! DCD-SHRUB     treated the same as needle leaf dcd
 
-            if (ailcg(i,j) < lfthrs(i,j) .and. colddays(i,1) >= coldlmt(1) .and. &
+            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
                 ailcg(i,j) > zero) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
               chkmode(i,j) = 1
