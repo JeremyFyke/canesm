@@ -41,10 +41,12 @@ source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh
 source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh
 
 next_year=$(( $DIAG_YEAR + 1 ))
+completed_year=$(( $CURRENT_YEAR - 1 ))
 
-# Under this condition, diagnostics remain immediately behind the model,
-# and will resubmit themselves until they are as close as possible to model time.
-if [ "$next_year" -le "$END_YEAR" ] && [ "$next_year" -lt "$CURRENT_YEAR" ]; then
+# Under this condition, diagnostics remain immediately behind the model,                                                                                                  
+# and will resubmit themselves until they are as close as possible to model time.                                                                                         
+if [ "$next_year" -le "$END_YEAR" ] && [ "$next_year" -lt "$completed_year" ]; then
+    echo "REsubmitting diagnostics for $NEXT_YEAR"
     sed -i "s/DIAG_YEAR=.*/DIAG_YEAR=${next_year}/" ${WRK_DIR}/config/.simulation.time.state
     sed -i "s/DIAG_RESUBMIT=.*/DIAG_RESUBMIT=TRUE/" ${WRK_DIR}/config/.simulation.time.state
 fi
