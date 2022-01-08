@@ -4,11 +4,7 @@
                   "This can be done much better. *** >>> A new, imsi consistent philosophy is needed <<< ***"],
         "with_rtds_only" : 0,
         "with_postprocessing" : 1,
-
-        "nemo_rbld_hist_file_suffix_list" : "'grid_T grid_U grid_V grid_W icemod ptrc_T diad_T grid_T_ar6 grid_U_ar6 grid_V_ar6 grid_W_ar6 grid_T_ar6 grid_U_ar6 grid_V_ar6 icemod diaptr grid_T_ar6 grid_T_ar6'",
-        "nemo_rbld_hist_file_freq_list" : "'1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1m 1d 1d 1d 1d 1d 1y 3h'",
-
-        "keep_vartab_pairs" :  "",
+        "float1" : "on",
 
         "netcdf_conversion" : {
             "with_netcdf_conv" :  "1",
@@ -25,7 +21,8 @@
             "ncconv_exptab_repo" : "git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git",
             "ncconv_exptab" : "${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt",
             "ncconv_exptab_cmmt" : "master",
-            "ncconv_tabs2conv" : ""
+            "ncconv_tabs2conv" : "",
+            "keep_vartab_pairs" :  ""
         },
 
         "runtime_diagnostics" : {
@@ -59,6 +56,8 @@
         "nemo_diagnostics" : {
             "output_level" : 1,
             "with_rbld_nemo" :  1,
+            "canesm_nemo_rbld_save_hist": "1",
+            "canesm_nemo_rbld1st_save_hist" : "0",
             "with_nemo_diag" :  1,
             "with_nemo_bgc_diag" :  1,
             "with_nemoval_diag" :  0,
@@ -171,7 +170,12 @@
 
                 "mdeleteDIAG_suffix_list" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"],
 
-                "mdeleteDIAG_prefix_list" :  ["dc"]                   
+                "mdeleteDIAG_prefix_list" :  ["dc"],          
+                
+                "nemo_rbld_hist_file_suffix_list" : ["grid_T", "grid_U", "grid_V", "grid_W", "icemod", "ptrc_T", "diad_T", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", 
+                                                     "grid_W_ar6", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", "icemod", "diaptr", "grid_T_ar6", "grid_T_ar6"
+                                                    ],
+                "nemo_rbld_hist_file_freq_list" : ["1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1d", "1d", "1d", "1d", "1d", "1y", "3h"]
             }
 
         }

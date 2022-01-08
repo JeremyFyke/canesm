@@ -9,6 +9,7 @@
             "Scientifically_validated" : "True",
             "repository_tag": "v5.0.9",
             "model_run_script" : "imsi_run_canesm.sh",
+            "diagnostic_run_script" : "imsi_diag_canesm.sh",
             "components": {
                 "CanAM": {
                     "exec" : "canam.exe",
@@ -171,6 +172,7 @@
                         "1m_grid_W" : "runid_1m_*[0-9]_*[0-9]*_grid_W_[0-9][0-9][0-9][0-9].nc",
                         "1m_ptrc_T" : "runid_1m_*[0-9]_*[0-9]*_ptrc_T_[0-9][0-9][0-9][0-9].nc",
                         "1m_diad_T" : "runid_1m_*[0-9]_*[0-9]*_diad_T_[0-9][0-9][0-9][0-9].nc",
+                        "1m_icemod" : "runid_1m_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
                         "1m_grid_T_ar6" : "runid_1m_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
                         "1m_grid_U_ar6" : "runid_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc",
                         "1m_grid_V_ar6" : "runid_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc",
@@ -192,6 +194,7 @@
                         "1m_grid_W" : "${model}1m_grid_w",
                         "1m_ptrc_T" : "${model}1m_ptrc_t",
                         "1m_diad_T" : "${model}1m_diad_t",
+                        "1m_icemod" : "${model}1m_icemod",
                         "1m_grid_T_ar6" : "${model}1m_grid_t_ar6",
                         "1m_grid_U_ar6" : "${model}1m_grid_u_ar6",
                         "1m_grid_V_ar6" : "${model}1m_grid_v_ar6",

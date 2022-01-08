@@ -3,9 +3,11 @@
         "production" : 0,
         "time" : {
             "months" : "12",
-            "months_run" : "",
-            "start_time" : "",
-            "stop_time" : ""
+            "months_run" : "${months}",
+            "start_time" : "${start_year}:01",
+            "stop_time" : "${end_year}:12",
+            "run_start_time" : "${start_year}:01",
+            "run_stop_time" : "${end_year}:12"           
         },
         "restart" : {
             "parent_runid" :  "p2-pictrl",         
@@ -14,6 +16,11 @@
             "override_restart_time" :  "",       
             "parent_archive_user" :  "unknown",    
             "parent_archive_class" :  "crd_cccma" 
+        },
+        "file_patterns" : {
+            "model" : "mc_${runid}_year4_m${mon2}_",
+            "model_rs" : "mc_${runid}_year4_m${mon_rs2}_",
+            "model1" : "mc_${runid}_year4_m${mon2}"
         }
 
     }

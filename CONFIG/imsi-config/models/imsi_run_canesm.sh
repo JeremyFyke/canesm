@@ -30,7 +30,7 @@ source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm
 
 # Get inputs
-export YEAR=$CURRENT_YEAR # should not be necessary - make consistent use of time info everywhere!!!!
+export year=$CURRENT_YEAR # should not be necessary - make consistent use of time info everywhere!!!!
 source ${WRK_DIR}/config/imsi_get_input_files.sh
 
 # Get new restarts if we are not in the first year

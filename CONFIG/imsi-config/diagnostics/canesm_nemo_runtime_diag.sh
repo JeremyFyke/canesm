@@ -114,10 +114,7 @@
    done # month loop end
    # Cleanup
    release orca_mesh_mask
-#   Modify attributes
-    [ -s nemo_physical_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${physical_rtd_exe}\n" nemo_physical_rtd.nc
-    [ -s nemo_ice_rtd.nc ] && ncatted  -a RTD_version,global,o,c,"${ice_rtd_exe}\n" nemo_ice_rtd.nc
-    [ -s nemo_carbon_rtd.nc ] && ncatted -a RTD_version,global,o,c,"${carbon_rtd_exe}\n" nemo_carbon_rtd.nc
+
 #   Move RTD files for staging back to Victoria
     #rtd_staging nemo_physical_rtd.nc $physical_rtdfile
     #rtd_staging nemo_ice_rtd.nc      $ice_rtdfile
