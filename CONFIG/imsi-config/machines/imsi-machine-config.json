@@ -110,6 +110,10 @@
             },
             "run_commands" :["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"]
         },
+        "ppp6" :{
+            "inherits_from" : "robert",
+            "nodename_regex" : "ppp6.*"  
+            },      
         "niagara" :{
             "inherits_from" : "",
             "nodename_regex" : "nia-.*",
