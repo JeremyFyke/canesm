@@ -71,7 +71,8 @@
                         "OUT3HR" : "${model}3hr",
                         "OUTEND" : "${model}tnd",
                         "OUTCTM" : "${model}ctm",
-                        "AGCMRS" : "${model_rs}agcmrs"
+                        "AGCMRS" : "${model_rs}agcmrs",
+                        "TRACERS_INFO" : "${model_rs}tracers_info"
                     }             
                 },
                 "CanCPL": {
