@@ -2052,7 +2052,6 @@ contains
     emit_ocrow        => vrot%emit_oc,                        & !< real, dimension(:,:,:) :
     emit_bcrow        => vrot%emit_bc,                        & !< real, dimension(:,:,:) :
     burnfracrow       => vrot%burnfrac,                       & !< real, dimension(:,:) :
-    burnvegfrow       => vrot%burnvegf,                       & !< real, dimension(:,:,:) :
     smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) :
     ! btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) :
     ! ltermrow          => vrot%lterm,                          & !< real, dimension(:,:) :
@@ -2684,6 +2683,7 @@ contains
     call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_NS_d_g',timeStamp,'cRoot_ns',[rootmass_ns_g(i)])
     call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_d_g',timeStamp,'cRoot_s',[rootmass_s_g(i)])
     call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d_g',timeStamp,'lai',[ailcg_g(i)])
+    call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_d_g',timeStamp,'burntFractionAll',[burnfrac_g(i)])
     if (Ncycle_on) then
        call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_d_g',timeStamp,'nLeaf',[ngleafmas_g(i)])
        call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_NS_d_g',timeStamp,'nLeaf_ns',[ngleafmas_ns_g(i)])
@@ -2776,7 +2776,6 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_d',timeStamp,'burntFractionAll',[burnvegfrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
                 !do k = 1,iccp2
                 !  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
