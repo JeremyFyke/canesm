@@ -118,7 +118,7 @@ dir_del_list+=" $inrs"
 cd $inrs
 ln -s ../rebuild_nemo.exe .
 # Figure out the last time step, which is needed for the rs tile names.
-nn_itend=$(cat rs_time.step)
+nn_itend=$(cat time.step)
 end_step=$(echo $nn_itend | awk '{printf "%8.8d",$1}')
 # The physics rs file
 pfx=${runid}_${end_step}_restart

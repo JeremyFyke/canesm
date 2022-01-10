@@ -23,7 +23,10 @@ nemo_rtd_mons=01 #`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%0
 
 start_rtdiag_time=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_time[0]:-1}
+year_rtdiag_start=$( printf "%04d" $year_rtdiag_start)
+
 month_rtdiag_start=${start_rtdiag_time[1]:-1}
+month_rtdiag_start=$( printf "%02d" $month_rtdiag_start)
 
 # This should be backported into the imsi setup
 export RUNPATH=${OUTPUT_DIR}/$year
