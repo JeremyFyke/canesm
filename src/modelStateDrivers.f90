@@ -880,17 +880,27 @@ contains
 
     ! Check that the THIC and THLQ values are set to zero for soil layers
     ! that are non-permeable (bedrock).
-    do i = 1,nlat
-      do j = 1,nmos
-        do m = 1,ignd - 1
-          if (zbot(m) > SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then
-            THLQROT(i,j,m:ignd) = 0.
-            THICROT(i,j,m:ignd) = 0.
-            exit
-          end if
-        end do
-      end do
-    end do
+     do i = 1,nlat
+       do j = 1,nmos
+         do m = 1,ignd - 1
+           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+             if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
+               write(*,*)' '
+               write(*,*)'For ground layer ',m+2,' and onwards ...'
+               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+               write(*,*)' '
+               SANDROT(i,j,m+2:ignd) = -3.0
+               CLAYROT(i,j,m+2:ignd) = -3.0
+               ORGMROT(i,j,m+2:ignd) = -3.0
+               THLQROT(i,j,m+2:ignd) = 0.
+               THICROT(i,j,m+2:ignd) = 0.
+             endif 
+             exit
+           end if
+         end do
+       end do
+     end do
 
     if (ctem_on) then
 

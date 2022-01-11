@@ -292,7 +292,7 @@ contains
     real, intent(out) :: lucemcom(nilg) !< luc related carbon emission losses from combustion u-mol co2/m2.sec
     real, intent(out) :: lucltrin(nilg) !< luc related input to litter pool, u-mol co2/m2.sec
     real, intent(out) :: lucsocin(nilg) !< luc related input to soil carbon pool, u-mol co2/m2.sec
-    real, intent(out) :: lucemnom(nilg) !< luc related nitrogen emission losses from combustion, g N/m2
+    real, intent(out) :: lucemnom(nilg) !< luc related nitrogen emission losses from combustion, g N/m2.day
 
     ! Local variables
     real :: delfrac(nilg,icc)    !<
