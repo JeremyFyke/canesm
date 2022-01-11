@@ -120,7 +120,7 @@ contains
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
     real, intent(in) :: lucemcom(ilg)     !< land use change (luc) carbon related combustion emission losses, \f$u-mol co2/m2.sec\f$
-    real, intent(in) :: lucemnom(ilg)     !< land use change (luc) nitrogen related combustion emission losses, \f$g n/m^2\f$
+    real, intent(in) :: lucemnom(ilg)     !< land use change (luc) nitrogen related combustion emission losses, \f$g n/m^2.day\f$
     real, intent(in) :: currlat(ilg)      !<
     real, intent(in) :: fsnow(ilg)        !< fraction of snow simulated by class
 
@@ -909,7 +909,7 @@ contains
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
 
         if (Ncycle_on) then 
-          ! Change (Kg {species} / m2 / s) to g {species} / m2 / s
+          ! Change (g N {species} / m2 / day) to g N {species} / m2 / s
 
           emit_nox(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
           emit_n2o(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
