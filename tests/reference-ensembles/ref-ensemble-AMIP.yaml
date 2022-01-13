@@ -1,9 +1,9 @@
 # ensemble yaml file for test runs to test for bit identity against reference runs
 config: AMIP
-ver: develop_canesm
-setup_flags: cmip=1
+ver: BRANCH_OR_COMMIT
+repo: DESIRED_REPO
 user: USERNAME
-machine: daley
+machine: MACH
 run_directory: PATH/TO/ENSEMBLE/LOC
 config_table: ref-ensemble-table-AMIP.txt
 share_member_code: false
