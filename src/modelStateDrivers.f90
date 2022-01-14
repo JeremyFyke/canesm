@@ -113,7 +113,7 @@ contains
     implicit none
 
     ! Local vars
-    integer, allocatable, dimension(:,:) :: mask
+    real, allocatable, dimension(:,:) :: mask
     integer :: i, j
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
@@ -408,7 +408,7 @@ contains
     nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
               count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
     nmos = maxval(nmarray)
-
+    
     !> Determine the size of ilg which is nlat times nmos
 
     ilg = nlat * nmos
@@ -536,7 +536,7 @@ contains
     use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, pi, crop, TFREZ, &
                                RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
                                albdif_lut, albdir_lut, trandif_lut, trandir_lut, &
-                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut
+                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, zero
 
     implicit none
 
@@ -885,16 +885,20 @@ contains
          do m = 1,ignd - 1
            if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
-               write(*,*)' '
-               write(*,*)'For ground layer ',m+2,' and onwards ...'
-               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
-               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
-               write(*,*)' '
-               SANDROT(i,j,m+2:ignd) = -3.0
-               CLAYROT(i,j,m+2:ignd) = -3.0
-               ORGMROT(i,j,m+2:ignd) = -3.0
-               THLQROT(i,j,m+2:ignd) = 0.
-               THICROT(i,j,m+2:ignd) = 0.
+               if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
+                   any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
+                   any(THICROT(i,j,m+2:ignd) > zero)) then
+                  write(*,*)' '
+                  write(*,*)'For ground layer ',m+2,' and onwards ...'
+                  write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+                  write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+                  write(*,*)' '
+                  SANDROT(i,j,m+2:ignd) = -3.0
+                  CLAYROT(i,j,m+2:ignd) = -3.0
+                  ORGMROT(i,j,m+2:ignd) = -3.0
+                  THLQROT(i,j,m+2:ignd) = 0.
+                  THICROT(i,j,m+2:ignd) = 0.
+               end if 
              endif 
              exit
            end if
