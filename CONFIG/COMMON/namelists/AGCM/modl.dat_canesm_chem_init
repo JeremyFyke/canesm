@@ -99,16 +99,16 @@
 &tracer_config
   tracers_inp_list = ' ',
 
-  ! Variables related to hybrid transfer for moisture
-  sref=   7.18E-3,
-  spow=        1.,
-  itrvarc="QHYB",
-  moistc="QHYB",
+    ! Variables related to hybrid transfer for moisture
+    sref=   7.27E-3,
+    spow=        1.,
+    itrvarc="QHYB",
+    moistc="QHYB",
 
-  reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
+    reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
                ! (typically the kount value in the 1st restart file of the run)
-  reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
-  reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
+    reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
+    reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 /
 
 ! Emission scenario modes:
