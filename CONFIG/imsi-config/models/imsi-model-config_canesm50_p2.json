@@ -63,7 +63,7 @@
                         "OUT3HR": "OUT3HR[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTEND": "OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTCTM": "OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
-                        "AGCMRS": "OLDRS OLDTS ${CanAM_EXEC} agcm.final.state ${CanAM_NAMELISTS}"
+                        "AGCMRS": "OLDRS OLDTS ${CanAM_EXEC} agcm.final.state ${CanAM_NAMELISTS} modl.dat PHYS_PARM RF_RTP"
                     },
                     "output_files" : {
                         "OUTGCM" : "${model}gcm",

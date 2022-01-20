@@ -5,7 +5,7 @@ DATAPATH_LOCAL=${OUTPUT_DIR}/datapath.db
 export DATAPATH_DB=${DATAPATH_LOCAL}:$DATAPATH_DB
 
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:${EXEC_STORAGE_DIR}
+export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:${EXEC_STORAGE_DIR}:${WRK_DIR}/bin/bin_diag
 
 source ${WRK_DIR}/config/diag_parameters
 
@@ -32,6 +32,8 @@ month_rtdiag_start=$( printf "%02d" $month_rtdiag_start)
 export RUNPATH=${OUTPUT_DIR}/$year
 runid=${RUNID}
 
+uxxx=mc
+parallel_io=on
 run_prefix="mc_${RUNID}_"
 mon_rs=12
 tail_suffix="_"
@@ -40,8 +42,11 @@ tail_suffix="_"
 model1=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon )
 model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon_rs $tail_suffix )
 
+# These are the actual diagnostic shell scripts
 source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh
 source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh
+source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/gcmpak.sh
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh
 
 next_year=$(( $DIAG_YEAR + 1 ))
 completed_year=$(( $CURRENT_YEAR - 1 ))

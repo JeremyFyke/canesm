@@ -49,8 +49,10 @@
             "diag2ts_prefix_list" :  "'dc:mc'",
             "diag2ts_suffix_list" :  "'gp zp tp dd dp 6h 1h dx:3h'",
             "agcm_diag_parallel" : 1,
+            "parallel_io": "on",
             "diag_basefile" : "canesm_diag_parallel",
-            "memory_agcm_diag" : "48gb" 
+            "memory_agcm_diag" : "48gb",
+            "uxxx": "mc" 
         },
 
         "nemo_diagnostics" : {
