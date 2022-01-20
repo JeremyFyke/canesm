@@ -227,3 +227,7 @@
 
 !   ---- include mpi cpp key for the coupler
 #define use_mpi
+
+! ---- set dyncore
+#define use_spectral
+#undef use_gem

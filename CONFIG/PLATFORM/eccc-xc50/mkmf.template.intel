@@ -67,9 +67,16 @@ endif
 #---------------
 INCLUDE_FLAGS_DEFAULT = -I./
 INCLUDE_FLAGS_ESMF = -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/mod -I/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/include
+INCLUDE_FLAGS_ESMFV8 = -I/home/scrd102/package/esmfv8_repro/mod/modO/Unicos.intel.64.mpi.default/
 INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
 ifeq ($(COMPILE_WITH_ESMF),1)
+ifeq ($(ESMF_V8),1)
+# use new ESMF version 8 library
+INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMFV8)
+else
+# use default ESMF library
 INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
+endif
 endif
 
 # append to FFLAGS
@@ -79,9 +86,16 @@ FFLAGS += $(INCLUDE_FLAGS)
 #--------
 LDFLAGS_OPENMP = -openmp
 LDFLAGS_ESMF = -L/home/scrd102/package/esmf/linux64-hare-esmf-7.0.1-intel-ftn/lib -lesmf -lstdc++
+LDFLAGS_ESMFV8 = -L/home/scrd102/package/esmfv8_repro/lib/libO/Unicos.intel.64.mpi.default/ -lesmf -lstdc++
 LDFLAGS_NETCDF = # let module system handle this on xc50s
 LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
 LDFLAGS = $(LDFLAGS_DEFAULT) 
 ifeq ($(COMPILE_WITH_ESMF),1)
+ifeq ($(ESMF_V8),1)
+# use new ESMF version 8 library
+LDFLAGS += $(LDFLAGS_ESMFV8)
+else
+# use default ESMF library
 LDFLAGS += $(LDFLAGS_ESMF)
+endif
 endif

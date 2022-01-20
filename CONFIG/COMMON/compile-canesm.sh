@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_level=debug/repro/opt]
 
   Flags:
       -d compile CanDIAG
@@ -24,6 +24,11 @@ Usage='Usage:
   Arguments:
     config_file :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
+    opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
+                                "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
+                                "repro" -> reduce optimization to allow for reproducible settings 
+                                "opt"   -> use optimization compilation settings 
+                               If not specified, compilation defaults to using settings equivalent to "opt".
 '
 
 #=====================
@@ -36,6 +41,7 @@ compile_nemo=0
 local_compilation=0
 user_defined_compilation=0
 clean_compile=0
+optimization_level="default" # can be overwritten at CLI or in the config_file
 
 #==============
 # Parse CL Args
@@ -62,7 +68,8 @@ for arg in "$@"; do
             var=$(echo $arg | awk -F\= '{printf "%s",$1}')
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
-                config_file) user_canesm_cfg_file="$val" ;; # user defined config file 
+                config_file) user_defined_canesm_cfg_file="$val"        ;; # user/CLI defined config file
+                    opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -76,12 +83,17 @@ done
 #===================================
 # Source high level config settings 
 #===================================
-if [[ -z "$user_canesm_cfg_file" ]]; then
+if [[ -z "$user_defined_canesm_cfg_file" ]]; then
     canesm_cfg_file=canesm.cfg
 else
-    canesm_cfg_file=$user_canesm_cfg_file
+    canesm_cfg_file=$user_defined_canesm_cfg_file
 fi
 . ${canesm_cfg_file}
+
+# override the optimization level with CLI option, if necessary
+if ! [[ -z "$user_defined_optimization_level" ]]; then
+    optimization_level=$user_defined_optimization_level
+fi
 
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
@@ -119,6 +131,26 @@ echo "compile_diags=$compile_diags"
 echo "compile_atmos=$compile_atmos"
 echo "compile_cpl=$compile_cpl"
 echo "compile_nemo=$compile_nemo"
+
+# Detect the optimization level for mkmf-based builds
+case $optimization_level in
+    'debug'|'none')
+        MAKE_CMD="make DEBUG=1"
+        nemo_opt_suffix="-debug"
+        ;;
+    'repro')
+        MAKE_CMD="make REPRO=1"
+        nemo_opt_suffix="-repro"
+        ;;
+    'opt'|'default')
+        MAKE_CMD="make OPT=1"
+        nemo_opt_suffix=""
+        ;;
+    *)
+        echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
+        ;;
+esac
+
 
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
@@ -234,9 +266,8 @@ if (( compile_atmos == 1 )) ; then
     fi
 
     # compile and place into background
-    #   - save happens below
     (   cd $AGCM_build_dir;                                                     \
-        make agcm32bit=$agcm32bit                                               \
+        $MAKE_CMD agcm32bit=$agcm32bit                                          \
              CPP_CONFIG_FILE=$cppdef_config_file                                \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
@@ -256,10 +287,10 @@ if (( compile_cpl == 1 )) ; then
     fi
 
     # compile and place into background
-    #   - save happens below
     (   cd $CPL_build_dir;                                                      \
-        make CPP_CONFIG_FILE=$cppdef_config_file                                \
+        $MAKE_CMD CPP_CONFIG_FILE=$cppdef_config_file                           \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
+             ESMF_V8=$ESMF_V8                                                   \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
     ) &
@@ -276,7 +307,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
     nemo_opts+=(    cfg=${nemo_config} )
-    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM} )
+    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM}${nemo_opt_suffix} )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=(    comp_env=${compilation_env_file} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
@@ -284,8 +315,7 @@ if (( compile_nemo == 1 )) ; then
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
     (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
-    # compile and save nemo executable
-    # Note: we may prefer to save the executable in the same way as the other executables
+    # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
