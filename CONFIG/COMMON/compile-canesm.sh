@@ -90,7 +90,8 @@ fi
 [[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$nemo_config" ]]         && { echo "nemo_config must be defined! Check you confi/environment files"; exit 1; }
+
 
 #=========================
 # Set inherited variables
