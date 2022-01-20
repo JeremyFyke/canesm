@@ -658,24 +658,24 @@
         <variable id="24" includeBareGround="false" dormant="false">
             <standardName>Snow thickness</standardName>
             <longName>Snow thickness (snorow/rhosnow)</longName>
-            <shortName>sisnthick</shortName>
+            <shortName>snd</shortName>
             <defaultUnits>m</defaultUnits>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>sisnthick_mo</nameInCode>
+                <nameInCode>snd_mo</nameInCode>
                 <units>m</units>
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>sisnthick_hh</nameInCode>
+                <nameInCode>snd_hh</nameInCode>
                 <units>m</units>
             </variant>
             <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>sisnthick_hh_t</nameInCode>
+                <nameInCode>snd_hh_t</nameInCode>
                 <units>m</units>
             </variant>
         </variable>
