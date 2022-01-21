@@ -37,8 +37,7 @@
                         "mkmf.template" :{}
                     },
                     "input_files" : {
-                        "OLDRS":"",
-                        "OLDTS":"",
+                        "AGCMRS_IN":"mc_${runid}_${LAST_YEAR}_m12_agcmrs",
                         "ALBTABLE":"nasa_albedo_lookup_table_v3", 
                         "CHEM":"ipemi_cl_128_64_duemi_orilai_l10_suz0",
                         "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
@@ -95,7 +94,7 @@
                         "../../atm/CanAM50_T63L48/cppdef_sizes.h" :{},
                         "../../atm/CanAM50_T63L48/mkmf.template" :{}
                     },
-                    "input_files" : {"cpl_restart.nc":""},
+                    "input_files" : {"CPLRS_IN":"mc_${runid}_${LAST_YEAR}_m12_cplrs"},
                     "directory_packing":{
                         "CPLRS" : "cpl_restart_out.nc nl_coupler_par ${CanCPL_EXEC}"
                     },
@@ -112,7 +111,11 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist":{"namrun" : {"cn_exp": "runid"},
+                        "namelist":{"namrun" : {
+                                        "cn_exp": "runid",
+                                        "cn_ocerst_in" : "restart",
+                                        "cn_ocerst_out" : "restart"
+                                    },
                                     "namdom": {
                                         "nn_closea" : "1",
                                         "nn_msh" : "1"
@@ -133,10 +136,21 @@
                                         "nn_fwri" : "24"
                                     }
                                 }, 
-                        "namelist_ice":{}, 
+                        "namelist_ice":{
+                            "namicerun" : {
+                                "cn_icerst_in" : "restart_ice",
+                                "cn_icerst_out" : "restart_ice"
+                            }
+                        }, 
                         "namelist_cmoc":{}, 
                         "namelist_pisces":{}, 
-                        "namelist_top":{"namtrc": {"ln_rsttr" : ".true."}}, 
+                        "namelist_top":{
+                            "namtrc": {
+                                "ln_rsttr" : ".true.",
+                                "cn_trcrst_in" : "restart_trc",
+                                "cn_trcrst_out" : "restart_trc"
+                            }
+                        }, 
                         "xmlio_server.def" :{},
                         "iodef.xml":{}
                     },
@@ -144,9 +158,7 @@
                         "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },
                     "input_files" : {
-                        "restart_ice_in.nc":"",
-                        "restart.nc":"",
-                        "restart_trc_in.nc":"",
+                        "NEMORS_IN":"mc_${runid}_${LAST_YEAR}_m12_nemors",
                         "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
                         "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
                         "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
