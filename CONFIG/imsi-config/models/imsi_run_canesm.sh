@@ -4,15 +4,14 @@
 # It assumes the input of certain variables. Typically these comes from
 # files created by imsi, but they could come from elsewhere.
 #
-# The sequencer does as follows
-#   1. Check expected variables exist (typical incoming from `computational_environment` and `shell_parameters`)
-#   2. Copy in the contents of ${WRK_DIR}/run
-#   3. Copy in required forcing files for ${CURRENT_YEAR}
-#   4. If ${CURRENT_YEAR} > ${START_YEAR}, copy in restarts from ${OUTPUT}/${LAST_YEAR}
-#   5. Set namelist counters based on ${CURRENT_YEAR}
-#   6. Run CanESM
-#   7. Copy outputs to ${OUTPUT}/${CURRENT_YEAR}
-#   8. If ${CURRENT_YEAR} < ${STOP_YEAR}, set RESUMBIT=TRUE
+#
+# TODO:
+#   - Restart files should be accessed not copied. This requires an input file definition change in imsi model/exp
+#   - The resubmission from the compute node does not work on all machines, e.g. niagara. Might need an ssh step. Annoyingly.
+#   - NEMO should have consistent conventions for the restart naming. Decide whether to change the names or keep the same same and apply across all.
+#   - NEMO restarts should be able to handle tiled and rebuilt restarts. Should move away from tar archives.
+#   - It is inconsistent that input files are deleted in rebuild_nemo. This means if diagnostics are re-run, they will fail as input files are missing.
+
 set -x
 
 # Check required variables are defined
@@ -56,6 +55,9 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    cn_ocerst_out='restart'
    rm -f ${cn_ocerst_in}*
    found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_ocerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   [[ -z "$found_rs" ]] && found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_ocerst_out}.nc || : ) 2>/dev/null`
+   [[ -z "${found_rs}" ]]            && ( echo "Could not find valid ocean restart files"; exit 1 )
+
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        #[ "x$sfx" = "x$rsfile" ] && sfx=`echo $rsfile|sed 's/^.*\(\.nc\).*$/\1/'`
@@ -67,6 +69,8 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    cn_icerst_in='restart_ice_in'
    rm -f ${cn_icerst_in}*
    found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_icerst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   [[ -z "$found_rs" ]] && found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_icerst_out}.nc || : ) 2>/dev/null`
+   [[ -z "${found_rs}" ]]            && ( echo "Could not find valid ice restart files"; exit 1 )
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        cp -rp $rsfile ./${cn_icerst_in}$sfx
@@ -77,6 +81,8 @@ if [ "$CURRENT_YEAR" -gt "$START_YEAR" ]; then
    cn_trcrst_in='restart_trc_in'
    rm -f ${cn_trcrst_in}*
    found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_trcrst_out}_[0-9][0-9][0-9][0-9].nc || : ) 2>/dev/null`
+   [[ -z "$found_rs" ]] && found_rs=`(ls -1 ${OUTPUT_DIR}/${LAST_YEAR}/*nemors*/*_${cn_trcrst_out}.nc || : ) 2>/dev/null`
+   [[ -z "${found_rs}" ]]            && ( echo "Could not find valid ocean bgc restart files"; exit 1 )
    for rsfile in $found_rs; do
        sfx=`echo $rsfile|sed 's/^.*\(_[0-9][0-9][0-9][0-9].nc\).*$/\1/'`
        cp -rp $rsfile ./${cn_trcrst_in}$sfx
