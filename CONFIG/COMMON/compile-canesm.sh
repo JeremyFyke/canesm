@@ -313,6 +313,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=( refcfg=${nemo_config} )
     nemo_opts+=( nemo_arch=${NEMO_PLATFORM}_${COMPILER}_${NETCDF_TYPE}${nemo_opt_suffix} )
     nemo_opts+=( xios_arch=${NEMO_PLATFORM}_${COMPILER}_xios_${NETCDF_TYPE}${nemo_opt_suffix} )
+    nemo_opts+=( xios_netcdf_lib=netcdf4_${NETCDF_TYPE} )
     nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
