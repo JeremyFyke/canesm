@@ -114,7 +114,7 @@ fi
 modellast="mc_${runid}_${yearlast}_m${monlast}";
 inrs=${modellast}_nemors
 access $inrs $inrs nocp=off
-dir_del_list+=" $inrs"
+#dir_del_list+=" $inrs"
 cd $inrs
 ln -s ../rebuild_nemo.exe .
 # Figure out the last time step, which is needed for the rs tile names.
@@ -180,13 +180,17 @@ if [ -s "$fnpatt" ]; then
 fi
 # Create the tar archive for the nemors and save it.
 release rebuild_nemo.exe $rbnl_file
-#tar -cf ${inrs}.tar *
-cp -rp * ${inrs}_rebuilt
-# preserve time stamp from restart.nc
-touch -r ${runid}_${end_step}_restart.nc $fnpatt ${inrs}_rebuilt
-save ${inrs}.tar ${inrs}_rebuilt || bail "Could not save ${indir}_rebuilt"
+cd ../
+mv ${inrs} nemo_rs_out
+
+# Access and delete the old tiled version
+access ${inrs} ${inrs}
+delete $inrs
+
+# save the new version
+save nemo_rs_out ${inrs} || bail "Could not save ${inrs}"
 cd $wrkdir
-rm -rf $inrs
+
 # since everything has gone successfully, cleanup tile directories from RUNPATH
 mkdir cleanup
 cd cleanup

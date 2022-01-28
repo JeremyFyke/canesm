@@ -7,27 +7,10 @@
             "inherits_from": "",
             "start_year": "1000",
             "end_year":"1010",
+            "parent_runid" : "p2-pictrl-imsi",
+            "parent_branch_time" : "5549_m12",
             "supported_models": ["canesm50_p2", "canesm50_p1"],            
-            "components": {
-                "CanAM": {
-                    "input_files" : {
-                        "OLDRS":"ncs_oldrs_picontrol_24092021",
-                        "OLDTS":"ncs_oldts_picontrol_24092021"
-                    }              
-                },
-                "CanCPL": {
-                    "input_files" : {"cpl_restart.nc":"ncs_cpl_restart_picontrol_24092021.nc"}
-                },
-                "CanDIAG":{},
-                "CCCma_tools":{},
-                "CanNEMO":{
-                    "input_files" : {
-                        "restart_ice_in.nc":"ncs_restart_ice_in_picontrol_24092021.nc",
-                        "restart.nc":"ncs_restart_picontrol_24092021.nc",
-                        "restart_trc_in.nc":"ncs_restart_trc_in_picontrol_24092021.nc"
-                    }              
-                }
-            }
+            "components": {}
         }
     }
 }

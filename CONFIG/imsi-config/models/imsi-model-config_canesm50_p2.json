@@ -114,7 +114,8 @@
                         "namelist":{"namrun" : {
                                         "cn_exp": "runid",
                                         "cn_ocerst_in" : "restart",
-                                        "cn_ocerst_out" : "restart"
+                                        "cn_ocerst_out" : "restart",
+                                        "ln_clobber" : ".true."
                                     },
                                     "namdom": {
                                         "nn_closea" : "1",

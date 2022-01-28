@@ -45,8 +45,6 @@
                         }
                     },
                     "input_files" : {
-                        "OLDRS":"ncs_oldrs_picontrol_24092021",
-                        "OLDTS":"ncs_oldts_picontrol_24092021",
                         "GHG_SCENARIO" : "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
                         "HISTOZ_RAD" : "cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_${year}",
                         "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_${year}",
@@ -55,18 +53,10 @@
                         "VTAU":"cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_${year}"
                     }              
                 },
-                "CanCPL": {
-                    "input_files" : {"cpl_restart.nc":"ncs_cpl_restart_picontrol_24092021.nc"}
-                },
+                "CanCPL": {},
                 "CanDIAG":{},
                 "CCCma_tools":{},
-                "CanNEMO":{
-                    "input_files" : {
-                        "restart_ice_in.nc":"ncs_restart_ice_in_picontrol_24092021.nc",
-                        "restart.nc":"ncs_restart_picontrol_24092021.nc",
-                        "restart_trc_in.nc":"ncs_restart_trc_in_picontrol_24092021.nc"
-                    }              
-                }
+                "CanNEMO":{}
             }
         }
     }

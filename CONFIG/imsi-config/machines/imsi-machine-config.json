@@ -47,8 +47,10 @@
             },
             "input_file_database" : "/space/hall3/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_banting.db",
             "scratch_dir" : "/space/hall3/work/eccc/crd/ccrn_tmp/${USER}",
+            "storage_dir" : "/space/hall3/work/eccc/crd/ccrn/users/${USER}",
             "batch_commands" : {
                 "scheduler" : "pbs",
+                "mpi_exec" : "aprun",
                 "directives" : [
                     "-S /bin/bash",
                     "-q development",
@@ -65,7 +67,8 @@
             "inherits_from" : "banting",
             "nodename_regex" : "xc4.*",
             "input_file_database" : "/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db",
-            "scratch_dir" : "/space/hall4/work/eccc/crd/ccrn_tmp/${USER}"
+            "scratch_dir" : "/space/hall4/work/eccc/crd/ccrn_tmp/${USER}",
+            "storage_dir" : "/space/hall4/work/eccc/crd/ccrn/users/${USER}"
         },
         "hpcr-vis" :{
             "inherits_from" : "banting",
@@ -97,8 +100,10 @@
             },
             "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
             "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn_tmp/${USER}",
+            "storage_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
             "batch_commands" : {
                 "scheduler" : "pbs",
+                "mpi_exec" : "mpirun",
                 "directives" : [
                     "-S /bin/bash",
                     "-q development",
@@ -153,8 +158,10 @@
             },
             "input_file_database" : "/home/n/nswart/nswart/forcing/databases/datapath.db",
             "scratch_dir" : "${SCRATCH}",
+            "storage_dir" : "${SCRATCH}",
             "batch_commands" : {
                 "scheduler" : "slurm",
+                "mpi_exec" : "aprun",
                 "directives" : [
                     "--time=08:00:00",
                     "--nodes=5",

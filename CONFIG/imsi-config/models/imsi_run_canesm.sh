@@ -15,23 +15,16 @@ set -x
 # Check required variables are defined
 # there should be a function defined to just do this on a list of vars!
 [[ ! -d "${CANESM_SRC_ROOT}" ]]     && ( echo "Required code CANESM_SRC_ROOT does not exist" ; exit 1 )
-[[ -z "${OUTPUT_DIR}" ]]            && ( echo "OUTPUT_DIR must be defined" ; exit 1 )
+[[ -z "${RUNPATH}" ]]               && ( echo "RUNPATH must be defined" ; exit 1 )
+[[ -z "${DATAPATH_DB}" ]]           && ( echo "DATAPATH_DB must be defined" ; exit 1 )
 [[ -z "${WRK_DIR}" ]]               && ( echo "WRK_DIR must be defined"; exit 1 )
 [[ -z "${CanAM_EXEC}" ]]            && ( echo "CanAM_EXEC must be defined"; exit 1 )
-[[ -z "${CanCPL_EXEC}" ]]            && ( echo "CanAM_CPL must be defined"; exit 1 )
+[[ -z "${CanCPL_EXEC}" ]]           && ( echo "CanAM_CPL must be defined"; exit 1 )
 
-
-# Should not be necessary here. Should have environment properly set.
-DATAPATH_LOCAL=${OUTPUT_DIR}/datapath.db
-export DATAPATH_DB=${DATAPATH_LOCAL}:$DATAPATH_DB
-
-# Super annoying - be consistent
-export runid=$RUNID
 
 # Get useful CanESM shell functions. Is it still worth constructing an external environment file?
 # Could be defined in configs if we can figure out internal references.
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
-export PATH=$PATH:${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm
 
 # Get inputs
 export year=$CURRENT_YEAR               # should not be necessary - make consistent use of time info everywhere!!!!
@@ -53,7 +46,7 @@ cp -Lr NEMORS_IN/*restart*.nc .
 
 # Update nemo namelists to recognize the restart input prefix?
 # Untiled pattern
-nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart.nc`
+nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart.nc 2>/dev/null` || nemo_rs_files=""
 
 if [ -z "$nemo_rs_files" ] ; then 
     # Tiled pattern
@@ -71,8 +64,9 @@ sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" 
 
 # update counters
 # Consider re-implementing as an imsi utility
+echo "Update counters: $runid"
 update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
-update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$RUNID namelist_file=nl_coupler_par
+update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$runid namelist_file=nl_coupler_par
 #if [[ $CONFIG == "ESM" ]]; then
     update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 namelist_file=namelist
 #fi
@@ -95,7 +89,7 @@ time_step=$(cat time.step)
 nemo_end_step=`get_namelist_var nn_itend namelist`
 
 # This is the CCCma output naming convention (suboptimal)
-run_prefix="mc_${RUNID}_"
+run_prefix="mc_${runid}_"
 mon=01
 mon_rs=12
 tail_suffix="_"
@@ -118,12 +112,8 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
     # copy the output files back
     source ${WRK_DIR}/config/imsi_directory_packing.sh
 
-    DATAPATH_LOCAL=${OUTPUT_DIR}/datapath.db
-    [ -s "$DATAPATH_LOCAL" ] || ( mkdir -p ${OUTPUT_DIR} ; DATAPATH_DB=${DATAPATH_LOCAL} fdb empty )
-    export DATAPATH_DB=${DATAPATH_LOCAL}:$DATAPATH_DB
-
-    mkdir -p ${OUTPUT_DIR}/${CURRENT_YEAR}
-    export RUNPATH=${OUTPUT_DIR}/${CURRENT_YEAR}
+    export RUNPATH=${RUNPATH}/${CURRENT_YEAR}
+    mkdir -p ${RUNPATH}
     source ${WRK_DIR}/config/imsi_save_output_files.sh
 
     # Increment CURRENT_YEAR. If <= $STOP_YEAR, resubmit
@@ -142,7 +132,7 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
     fi
 
 else
-    bail "IT LOOKS LIKE THE MODEL CRASHED AND DIDN'T PROPERLY COMPLETE! Check the output files in $OUTPUT_DIR"
+    bail "IT LOOKS LIKE THE MODEL CRASHED AND DIDN'T PROPERLY COMPLETE!"
     
 fi
 

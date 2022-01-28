@@ -1,26 +1,16 @@
 {
     "model_options" :{
-        "output_config": {
-            "config" : "compset_config",
-            "options" : {
-                "level1" :{
-                    "components": {
-                        "CanAM": {
-                            "output_files" : {
-                                "file1" : "OUTGCM",
-                                "file2" : "OUT3HR"
-                            }
-
-                        }
-                    }
+        "restart_config": {
+            "p2-pictrl" :{
+                "compset_config" : {
+                    "parent_runid" : "p2-pictrl",
+                    "parent_branch_time" : "5549_m12"
                 }
             }
-
         },
         "pe_config": {
-            "config" : "compset_config",
-            "options" : {
-                "2+4" :{
+            "2+4" :{
+                "compset_config" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -50,8 +40,10 @@
                             }
                         }
                     }
-                },
-                "3+5" :{
+                }
+            },
+            "3+5" :{
+                "compset_config" : {
                     "components": {
                         "CanAM": {
                             "resources" : {

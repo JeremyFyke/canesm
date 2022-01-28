@@ -85,7 +85,7 @@ source config/shell_parameters
 [[ -z "$CANESM_SRC_ROOT" ]]     && { echo "CANESM_SRC_ROOT must be defined! Check your config/environment files"; exit 1; }
 #[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 #[[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
+[[ -z "$runid" ]]                && { echo "runid must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CanNEMO_CONFIG" ]]              && { echo "CanNEMO_CONFIG must be defined! Check you confi/environment files"; exit 1; }
 [[ -z "$CanNEMO_EXEC" ]]              && { echo "CanNEMO_EXEC must be defined! Check you confi/environment files"; exit 1; }
 [[ -z "$CanCPL_EXEC" ]]              && { echo "CanCPL_EXEC must be defined! Check you confi/environment files"; exit 1; }
@@ -144,7 +144,7 @@ source $compilation_env_file
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
     [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
+    strict_check $flgs $runid compile canesm.cfg compile_${runid}
     [[ $? -ne 0 ]] && exit 1
 fi
 

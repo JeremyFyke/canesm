@@ -10,8 +10,8 @@
             "run_stop_time" : "${end_year}:12"           
         },
         "restart" : {
-            "parent_runid" :  "p2-pictrl",         
-            "parent_branch_time" :  "5549_m12",    
+            "parent_runid" :  "",         
+            "parent_branch_time" :  "",    
             "override_restart_runid" :  "",      
             "override_restart_time" :  "",       
             "parent_archive_user" :  "unknown",    

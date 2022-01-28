@@ -10,7 +10,7 @@
             "repository_tag": "v5.0.0",
             "components": {
                 "CanCPL": {
-                    "config_dir" : "config/canesm5_p2",
+                    "config_dir" : "cpl/CanCPL50_T63_ORCA1",
                     "namelists" : {
                         "nl_coupler_par":{
                             "main_coupler_par" : {
