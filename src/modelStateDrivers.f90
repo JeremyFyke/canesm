@@ -1175,8 +1175,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:,:) : 
-    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) : 
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :

@@ -789,8 +789,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
-    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:,:) :
-    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
@@ -1054,8 +1054,8 @@ contains
     ! GAT:
 
     pftexistgat       => vgat%pftexist,                 & !< logical, dimension(:,:) : 
-    colddays_leaffallgat => vgat%colddays_leaffall,     & !< integer, dimension(:,:) :
-    colddays_harvestgat  => vgat%colddays_harvest,      & !< integer, dimension(:,:) : 
+    colddays_leaffallgat => vgat%colddays_leaffall,     & !< integer, dimension(:) :
+    colddays_harvestgat  => vgat%colddays_harvest,      & !< integer, dimension(:) : 
     lfstatusgat       => vgat%lfstatus,                 & !< integer, dimension(:,:) : 
     pandaysgat        => vgat%pandays,                  & !< integer, dimension(:,:) : 
     lightng           => vgat%lightng,                  & !< real, dimension(:) : 
