@@ -11,7 +11,6 @@ dimensions:
 	iccp2 = 14 ;
 	months = 12 ;
 	slope = 8 ;
-	cold = 2 ;
 variables:
 	double lon(lon) ;
 		lon:_FillValue = NaN ;
@@ -403,14 +402,14 @@ variables:
 		tymaxlai:_FillValue = -999. ;
 		tymaxlai:long_name = "This year\'s maximum LAI" ;
 		tymaxlai:units = "m2/m2" ;
-	double cold(cold) ;
-		cold:_FillValue = NaN ;
-		cold:axis = "Z" ;
-		cold:long_name = "The two indices 1 and 2 for tracking nuber of cold days below two temperature thresholds" ;
-	double colddays(tile, cold, lat, lon) ;
-		colddays:_FillValue = -999. ;
-		colddays:long_name = "Cold days counters for NDL DCD TREES and CROPS" ;
-		colddays:units = "-" ;
+	double colddays_leaffall(tile, lat, lon) ;
+		colddays_leaffall:_FillValue = -999. ;
+		colddays_leaffall:long_name = "Cold days counters for NDL DCD TREES (days below temperature threshold for leaf fall)" ;
+		colddays_leaffall:units = "-" ;
+	double colddays_harvest(tile, lat, lon) ;
+		colddays_harvest:_FillValue = -999. ;
+		colddays_harvest:long_name = "Cold days counters for CROPS (days below temperature threshold for harvest)" ;
+		colddays_harvest:units = "-" ;
 	double cfluxcg(tile, lat, lon) ;
 		cfluxcg:_FillValue = -999. ;
 		cfluxcg:long_name = "Aerodynamic conductance, canopy over ground" ;
@@ -860,13 +859,13 @@ lyrotmas =
 tymaxlai = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// The two indices 1 and 2 for tracking nuber of cold days below two temperature thresholds (cold)
-cold = 
-1.0, 2.0 ;
+// Cold days counters for NDL DCD TREES (days below temperature threshold for leaf fall)
+colddays_leaffall = 
+0.0 ;
 
-// Cold days counters for NDL DCD TREES and CROPS (cold)
-colddays = 
-0.0, 0.0 ;
+// Cold days counters for CROPS (days below temperature threshold for harvest)
+colddays_harvest = 
+0.0 ;
 
 // Aerodynamic conductance, canopy over ground
 cfluxcg = 0.0 ;
