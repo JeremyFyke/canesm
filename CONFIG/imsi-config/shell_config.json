@@ -11,6 +11,7 @@
         "RUNPATH" : "{storage_dir}/{runid}/output",
         "DATAPATH_DB" : "{storage_dir}/{runid}/output/database_{runid}.db:{input_file_database}",
         "PATH" : "$PATH:$CANESM_SRC_ROOT/CCCma_tools/scripts/subproc/:$CANESM_SRC_ROOT/CCCma_tools/scripts/comm:$EXEC_STORAGE_DIR:$WRK_DIR/bin/bin_diag" ,
-        "MPI_EXEC" : "{mpi_exec}"
+        "MPI_EXEC" : "{mpi_exec}",
+        "start_time" : "{start_year}:01"
     }
 }

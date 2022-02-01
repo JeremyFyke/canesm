@@ -26,6 +26,9 @@ Usage='
 config_file="config/shell_parameters" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
 access_log_file="${call_dir}/.save_restarts_$$_access.log"
+
+config=ESM # hardcode hack for now.
+
 #~~~~~~~~~~~~~~~
 # Parse Options
 #~~~~~~~~~~~~~~~
