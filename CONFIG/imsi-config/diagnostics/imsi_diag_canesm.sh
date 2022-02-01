@@ -49,15 +49,15 @@ cat > parallel_diag.sh << EOF
 #!/bin/bash
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 echo "Run nemo_rebuild:"
-source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh &
+bash ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh &
 echo "Run gcmpak:"
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh &
+bash ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh &
 wait
 
 echo "Run nemo RTD:"
-source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh &
+bash ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh &
 echo "Run rtdiag74:"
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh &
+bash ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh &
 wait
 EOF
 
