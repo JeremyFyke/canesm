@@ -42,6 +42,204 @@
                     }
                 }
             },
+			"2+1" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 40,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "8",
+                                        "jpnj" : "5",
+                                        "jpnij" : "40"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+			"2+2" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 80,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "10",
+                                        "jpnj" : "8",
+                                        "jpnij" : "80"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+			"2+3" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 120,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "12",
+                                        "jpnj" : "10",
+                                        "jpnij" : "120"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+			"2+5" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 200,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "20",
+                                        "jpnj" : "10",
+                                        "jpnij" : "200"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+			"2+10" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 400,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "20",
+                                        "jpnj" : "20",
+                                        "jpnij" : "400"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+			"2+20" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 800,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "40",
+                                        "jpnj" : "20",
+                                        "jpnij" : "800"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "3+5" :{
                 "compset_config" : {
                     "components": {
