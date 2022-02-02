@@ -172,9 +172,9 @@
 !   ----   4 - multi-year boundary conditions (daily averages)
 #define coupler_specified_bc 3
 
-!   ---- If defined, coupler_specified_bc_file must be the name of the file
+!   ---- If defined, "coupler_specified_bc_file" must be the name of the file
 !   ---- containing specified boundary conditions read through the coupler.
-!   ---- If coupler_specified_bc_file is not defined and monthly averaged
+!   ---- If "coupler_specified_bc_file" is not defined and monthly averaged
 !   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 !   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 !   ---- Choose one of the following if activating:
@@ -228,3 +228,7 @@
 
 !   ---- include mpi cpp key for the coupler
 #define use_mpi
+
+! ---- set dyncore
+#define use_spectral
+#undef use_gem
