@@ -3,6 +3,7 @@
 # Function Defs
 #~~~~~~~~~~~~~~~
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+
 function rebuild_nemo_tiles(){
    # Function to rebuild NEMO tiles, for files matching
    # the pattern in $pfx. The number of tiles is specified

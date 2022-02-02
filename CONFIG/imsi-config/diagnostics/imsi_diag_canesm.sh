@@ -14,55 +14,49 @@ export month_rtdiag_start=1
 export year=$DIAG_YEAR
 export mon=01
 export months_gcm=12
-
 export rtd_dest_dir=$WRK_DIR/output/
-
 # Months for which to execute NEMO RTD
 export start_mon=01  # These are derived with a complex function in the make diag job. Needs to be revisited with global timers.
 export last_mon=12
 export months_run=12
 export months_gs="+`seq $start_mon $months_run $last_month | awk '{print ($1-1)%12+1}'|tr '\n' ','`"
 export nemo_rtd_mons=01 #`echo $months_gs | sed 's/+//' | tr ',' ' ' | xargs printf "%02d "`
-
-
 # This should be backported into the imsi setup
 export RUNPATH=${RUNPATH}/$year
-
 export uxxx=mc
 export parallel_io=on
 export run_prefix="mc_${runid}_"
 export mon_rs=12
 export tail_suffix="_"
-
 # model/restart names
 export model1=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon )
 export model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon_rs $tail_suffix )
-
 export job_stop_year=$year
 export job_stop_month=12
-
 export AWK=awk
+
 
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 
-cat > parallel_diag.sh << EOF
-#!/bin/bash
-source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
+export cwd=$PWD
+mkdir nemo_rebuild
+
 echo "Run nemo_rebuild:"
-source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh &
+( cd nemo_rebuild ; ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/imsi-config/diagnostics/nemo_rebuild.sh )
+
 echo "Run gcmpak:"
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh &
-wait
+mkdir gcmpak
+
+( cd gcmpak ; ${MPI_EXEC} -n 1  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
 
 echo "Run nemo RTD:"
-source ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh &
-echo "Run rtdiag74:"
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh &
-wait
-EOF
+mkdir nemo_rtd
+(cd nemo_rtd ; ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/imsi-config/diagnostics/canesm_nemo_runtime_diag.sh )
 
-chmod +x parallel_diag.sh
-${MPI_EXEC} -n 1  ./parallel_diag.sh
+echo "Run rtdiag74:"
+mkdir canam_rtd
+(cd canam_rtd ;  ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
+
 
 next_year=$(( $DIAG_YEAR + 1 ))
 completed_year=$(( $CURRENT_YEAR - 1 ))
