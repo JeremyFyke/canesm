@@ -1128,7 +1128,7 @@ contains
     integer, intent(in) :: lonIndex, latIndex
 
     ! local
-    integer :: k
+    integer :: k,m
 
     ! Associate names with variables defined in derived types.
     associate( &
@@ -1293,11 +1293,14 @@ contains
       call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cs', co2i2csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      
-      do k = 1,ignd
-        call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-        call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+
+      do m = 1,nmos !s.r.c added outer nmos loop to ensure tiles are written in correct order       
+        do k = 1,ignd
+          call ncPut2DVar(rsid, 'litrmass', litrmassrow(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+          call ncPut2DVar(rsid, 'soilcmas', soilcmasrow(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+        end do
       end do
+
       call ncPut3DVar(rsid, 'lfstatus', real(lfstatusrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'pandays', real(pandaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'Cmossmas', Cmossmas,start = [lonIndex,latIndex,1], count = [1,1,nmos])
@@ -1312,9 +1315,11 @@ contains
         call ncPut3DVar(rsid, 'tracerBLeafMass', tracerBLeafMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
         call ncPut3DVar(rsid, 'tracerStemMass', tracerStemMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
         call ncPut3DVar(rsid, 'tracerRootMass', tracerRootMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-        do k = 1,ignd
-          call ncPut3DVar(rsid, 'tracerLitrMass', tracerLitrMass(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-          call ncPut3DVar(rsid, 'tracerSoilCMass', tracerSoilCMass(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+        do m = 1,nmos !s.r.c added outer nmos loop to ensure tiles are written in correct order
+          do k = 1,ignd
+            call ncPut2DVar(rsid, 'tracerLitrMass', tracerLitrMass(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+            call ncPut2DVar(rsid, 'tracerSoilCMass', tracerSoilCMass(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+          end do
         end do
         call ncPut2DVar(rsid, 'tracerMossCMass', tracerMossCMass,start = [lonIndex,latIndex,1], count = [1,1,nmos])
         call ncPut2DVar(rsid, 'tracerMossLitrMass', tracerMossLitrMass,start = [lonIndex,latIndex,1], count = [1,1,nmos])
