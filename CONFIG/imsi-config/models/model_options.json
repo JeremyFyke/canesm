@@ -42,6 +42,39 @@
                     }
                 }
             },
+            "2(2)+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 64,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             64"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
 			"2+1" :{
                 "compset_config" : { 
                     "components": {
