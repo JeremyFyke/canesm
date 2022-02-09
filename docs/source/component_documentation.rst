@@ -1,6 +1,6 @@
-========================
-Component Documenntation
-========================
+=======================
+Component Documentation
+=======================
 
 The more detailed and technical documentation for each model component are listed here
 
