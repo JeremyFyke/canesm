@@ -1614,6 +1614,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: ch4soills_yr_g !<
     real, allocatable, dimension(:) :: veghght_yr_g  !<
     real, allocatable, dimension(:) :: peatdep_yr_g  !<
+    real, allocatable, dimension(:) :: peatSoilC_yr_g  !<
     real, allocatable, dimension(:) :: cProduct_yr_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
     real, allocatable, dimension(:) :: nProduct_yr_g          !< Nitrogen in the LUC product pools (litter and soil N iccp2 position) \f$[g N m^{-2}]\f$
     real, allocatable, dimension(:) :: fProductDecomp_yr_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
@@ -1754,6 +1755,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: ch4soills_yr_t !<
     real, allocatable, dimension(:,:) :: veghght_yr_t  !<
     real, allocatable, dimension(:,:) :: peatdep_yr_t  !<
+    real, allocatable, dimension(:,:) :: peatSoilC_yr_t  !<
     real, allocatable, dimension(:,:) :: fProductDecomp_yr_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
     ! allocated with nlat, nmos, ignd:
@@ -3019,6 +3021,7 @@ contains
              ctem_grd_yr%ch4soills_yr_g (nlat), &
              ctem_grd_yr%veghght_yr_g (nlat), &
              ctem_grd_yr%peatdep_yr_g (nlat), &
+             ctem_grd_yr%peatSoilC_yr_g (nlat), & 
              ctem_grd_yr%cProduct_yr_g (nlat), &
              ctem_grd_yr%nProduct_yr_g (nlat), &
              ctem_grd_yr%fProductDecomp_yr_g (nlat), &
@@ -3145,6 +3148,7 @@ contains
              ctem_tile_yr%ch4soills_yr_t (nlat,nmos), &
              ctem_tile_yr%veghght_yr_t (nlat,nmos), &
              ctem_tile_yr%peatdep_yr_t (nlat,nmos), &
+             ctem_tile_yr%peatSoilC_yr_t (nlat,nmos), &
              ctem_tile_yr%fProductDecomp_yr_t (nlat,nmos), &
              ctem_tile_yr%litrfall_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_tot_yr_t (nlat,nmos), &
@@ -3248,6 +3252,7 @@ contains
     vrot%anmoss     = 0.0
     vrot%armoss     = 0.0
     vrot%peatdep    = 0.0
+    vrot%peatSoilC  = 0.0
     vrot%pdd        = 0.0
 
     vrot%ZOLNC      = 0.0
@@ -3986,6 +3991,7 @@ contains
       ctem_grd_yr%ch4WetDyn_yr_g(i)  = 0.0
       ctem_grd_yr%ch4soills_yr_g(i)  = 0.0
       ctem_grd_yr%peatdep_yr_g(i)  = 0.0
+      ctem_grd_yr%peatSoilC_yr_g(i)  = 0.0
       ctem_grd_yr%cProduct_yr_g(i)  = 0.0
       ctem_grd_yr%nProduct_yr_g(i)  = 0.0
       ctem_grd_yr%fProductDecomp_yr_g(i)  = 0.0
@@ -4114,6 +4120,7 @@ contains
         ctem_tile_yr%ch4WetDyn_yr_t(i,m)  = 0.0
         ctem_tile_yr%ch4soills_yr_t(i,m)  = 0.0
         ctem_tile_yr%peatdep_yr_t(i,m)  = 0.0
+        ctem_tile_yr%peatSoilC_yr_t(i,m)  = 0.0
         ctem_tile_yr%fProductDecomp_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_tot_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_s_Cveg_yr_t(i,m) = 0.0
