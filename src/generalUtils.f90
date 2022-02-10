@@ -12,6 +12,7 @@ module generalUtils
   public :: findWaterTable
   public :: calcEsat
   public :: findCloudiness
+  public :: makeDOYArray
   public :: findLeapYears
   public :: findPermafrostVars
   public :: parseTimeStamp
@@ -225,6 +226,36 @@ contains
       
   end function calcEsat
   !! @}
+
+  !---------------------------------------------------------------------------------------
+  !> \ingroup generalutils_makeDOYArray
+  !! @{
+  !> Create an array of the number of days in each year for the model run.
+  !! @author Joe Melton
+  !!
+  subroutine makeDOYArray(readMetStartYear, readMetEndYear, arrayDOYs)
+
+    implicit none
+
+    integer, intent(in)    :: readMetStartYear  !< First year of met read in
+    integer, intent(in)    :: readMetEndYear    !< Last year of met read in
+    integer, intent(inout) :: arrayDOYs(:)      !< Array to fill with last days of year
+
+    integer :: i, k
+    logical :: leapnow
+    integer :: lastDOY
+
+    k = 1
+    do i = readMetStartYear,readMetEndYear
+      call findLeapYears(i,leapnow,lastDOY)
+      arrayDOYs(k) = lastDOY
+      k = k + 1
+    end do
+
+  end subroutine makeDOYArray
+
+    !! @}
+
   !---------------------------------------------------------------------------------------
   !> \ingroup generalutils_findLeapYears
   !! @{

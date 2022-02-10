@@ -120,7 +120,7 @@ contains
     IWMOS   => class_gat%IWMOS,                         & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of inland water body variables [ ] 
     JWMOS   => class_gat%JWMOS,                         & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ] 
     IGDRGAT => class_gat%IGDRGAT,                       & !< integer, dimension(:) : Index of soil layer in which bedrock is encountered 
-    GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     TZSGAT  => class_gat%TZSGAT,                        & !< real, dimension(:) : Vertical temperature gradient in a snow pack 
     PCSNGAT => class_gat%PCSNGAT,                       & !< real, dimension(:) : Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$ 
     ALBSGAT => class_gat%ALBSGAT,                       & !< real, dimension(:) : Snow albedo [ ] 
@@ -470,7 +470,7 @@ contains
     FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : 
     FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
     PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -510,7 +510,7 @@ contains
     ! These are allocated the dimension: 'nlat,nmos'
 
     IGDRROT => class_rot%IGDRROT,                       & !< integer, dimension(:,:) : 
-    MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
+    !MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
     ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : 
     CMAIROT => class_rot%CMAIROT,                       & !< real, dimension(:,:) : 
     GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : 
@@ -789,7 +789,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
@@ -1053,7 +1054,8 @@ contains
     ! GAT:
 
     pftexistgat       => vgat%pftexist,                 & !< logical, dimension(:,:) : 
-    colddaysgat       => vgat%colddays,                 & !< integer, dimension(:,:) : 
+    colddays_leaffallgat => vgat%colddays_leaffall,     & !< integer, dimension(:) :
+    colddays_harvestgat  => vgat%colddays_harvest,      & !< integer, dimension(:) : 
     lfstatusgat       => vgat%lfstatus,                 & !< integer, dimension(:,:) : 
     pandaysgat        => vgat%pandays,                  & !< integer, dimension(:,:) : 
     lightng           => vgat%lightng,                  & !< real, dimension(:) : 
@@ -1695,8 +1697,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
-                gavglaigat, nppgat, &
+                gavgltmsgat, stmhrlosgat, colddays_leaffallgat, colddays_harvestgat, &
+                rothrlosgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &
                 socresgat, gppgat, dstcemlsgat, litrfallgat, &
@@ -1777,8 +1779,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
-                gavglairow, npprow, &
+                gavgltmsrow, stmhrlosrow, colddays_leaffallrow, colddays_harvestrow, &
+                rothrlosrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
                 socresrow, gpprow, dstcemlsrow, litrfallrow, &
@@ -2028,7 +2030,7 @@ contains
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
                   tymaxlaigat, vgbiomasgat, & ! In/Out
                   gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
-                  bmasveggat, cmasvegcgat, colddaysgat, rothrlosgat, & ! In/Out
+                  bmasveggat, cmasvegcgat, colddays_leaffallgat, colddays_harvestgat, rothrlosgat, & ! In/Out
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
@@ -2122,7 +2124,7 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, GCGAT, TSNOGAT, & ! in
+      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
                           ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
                           ALBSGAT, RHOSGAT, & ! in/out
                           TZSGAT, REFGAT) ! out
@@ -2255,8 +2257,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, &
-                stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
+                gavgltmsrow, stmhrlosrow, bmasvegrow, &
+                colddays_leaffallrow, colddays_harvestrow, rothrlosrow, &
                 alvsctmrow, alirctmrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
@@ -2350,8 +2352,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, &
-                stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
+                gavgltmsgat, stmhrlosgat, bmasveggat, &
+                colddays_leaffallgat, colddays_harvestgat, rothrlosgat, &
                 alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &

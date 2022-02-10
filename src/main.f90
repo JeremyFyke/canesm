@@ -29,7 +29,7 @@ contains
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
-    use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc
+    use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc, makeDOYArray
     use metDisaggModule,    only : disaggMet
     use outputManager,      only : consecDays
 
@@ -57,6 +57,8 @@ contains
 
     integer   :: lopcount ! xday, month1, month2,
 
+    integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
+
     !    =================================================================================
 
     associate( &
@@ -69,6 +71,7 @@ contains
     ! Associate names with variables defined in derived types.
 
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
+    readMetEndYear    => c_switch%readMetEndYear,       & !< integer: Last year of meteorological forcing to read in from the met file 
 
     useTracer         => c_switch%useTracer,            & !< integer: Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
                                                           !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple 
@@ -97,7 +100,9 @@ contains
     fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
 
     ! Model switches:
+    isnoalb           => c_switch%isnoalb,              & !< integer: 
     ctem_on           => c_switch%ctem_on,              & !< logical:
+    leap              => c_switch%leap,                 & !< logical:
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
     lnduseon          => c_switch%lnduseon,             & !< logical: 
@@ -174,7 +179,7 @@ contains
     DOM = 1             !< Day of month counter
     lopcount = 1
     lastDOY = 365
-    wetfrac_presgat = - 9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
+    wetfrac_presgat = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 
@@ -186,6 +191,10 @@ contains
 
     !> Read in the model initial state. 
     call read_initialstate(lonIndex, latIndex)
+
+    !> If using the four band albedo parameterization, read in the look up table for the 
+    !! parameters.
+    if (isnoalb == 1) call getInput('FourBandAlbedo')
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on
@@ -231,11 +240,22 @@ contains
     !! we need to provide a seed to allow repeatable results.
     call initRandomSeed()
 
+    !> Create an array of the year length in days for each year from 
+    !! readMetStartYear to readMetEndYear. First, allocate the size of the array
+    !! that will be filled with the last DOY information. If not leap, then just fill the 
+    !! array with 365s.
+    allocate(arrayDOYs(readMetEndYear - readMetStartYear + 1))
+    if (leap) then
+      call makeDOYArray(readMetStartYear, readMetEndYear,arrayDOYs)
+    else
+      arrayDOYs = 365
+    end if 
+
     !> Now disaggregate the meteorological forcing to the right timestep
     !! for this model run (if needed; this is checked for in the subroutine)
     !! NOTE: At present this can't handle leap years as you need to then
     !! change diurnalDistribution to know which years are which 
-    call disaggMet(longitude, latitude)
+    call disaggMet(longitude, latitude, arrayDOYs)
 
     ! Initialize accumulated array for monthly & yearly outputs
     call resetClassMon(nltest)
@@ -387,6 +407,8 @@ contains
     ! grid cells run. It must be reset here to ensure the value doesn't carry over to
     ! the next grid cell !
     consecDays = 1.
+
+    deallocate(arrayDOYs)
 
     end associate
     return

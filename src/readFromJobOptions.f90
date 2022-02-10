@@ -109,6 +109,7 @@ contains
     integer, pointer :: IALS
     integer, pointer :: IALG
     integer, pointer :: isnoalb
+    character(:), pointer :: alb4BandParamsFile
 
     ! -------------
     ! Output switches
@@ -209,6 +210,7 @@ contains
         IALS, &
         IALG, &
         isnoalb, &
+        alb4BandParamsFile, &
         output_directory, &
         xmlFile, &
         doperpftoutput, &
@@ -298,6 +300,7 @@ contains
     IALS            => c_switch%IALS
     IALG            => c_switch%IALG
     isnoalb         => c_switch%isnoalb
+    alb4BandParamsFile => c_switch%alb4BandParamsFile
     leap            => c_switch%leap
     jhhstd          => c_switch%jhhstd
     jhhendd         => c_switch%jhhendd

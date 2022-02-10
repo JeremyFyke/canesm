@@ -179,7 +179,7 @@ module classicParams
   integer, PARAMETER :: nreff    = 10
   integer, PARAMETER :: nswe     = 11
   integer, PARAMETER :: nbnd_lut = 4
-
+  ! The following are look up tables that are filled in modelStateDrivers:getInput.
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: albdif_lut
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: albdir_lut
   real, DIMENSION(NBC,NSWE,NREFF,NSMU,NSALB,NBND_LUT) :: trandif_lut
@@ -534,7 +534,7 @@ module classicParams
   real, dimension(:), allocatable :: colda    !< Parameter determining how fast cold temperatures causes leaves to fall
   integer, dimension(2) :: coldlmt !< No. of days for which some temperature has to remain below a given threshold for initiating a process, days
   real, dimension(2) :: coldthrs  !< 1. -5 c threshold for initiating "leaf fall" mode for ndl dcd trees \n
-  !! 2.  8 c threshold for initiating "harvest" for crops, the array colddays tracks days corresponding to these thresholds
+  !! 2.  8 c threshold for initiating "harvest" for crops, the array colddays_leaffall and colddays_harvest tracks days corresponding to these thresholds, respectively.
   real :: roothrsh                !< Root temperature threshold for initiating leaf onset for cold broadleaf deciduous pft, degrees celcius
 
   ! Turbation (in soilCProcesses.f90) parameters: ---------------------------------

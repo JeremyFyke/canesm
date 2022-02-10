@@ -719,13 +719,8 @@ contains
         stop
       end if
 
-      if (jdsty /= readMetStartYear .and. metLoop /= 1) then 
-        print*,'** addTime says: You cannot output daily files with metLoop > 1 and jdsty /= readMetStartYear'
-        stop 
-      end if 
-      
-      if (jdsty /= readMetStartYear .and. (leap)) then 
-        print*,'** addTime says: You cannot output daily files with leap years and jdsty /= readMetStartYear'
+      if ((leap) .and. metLoop /= 1) then 
+        print*,'** addTime says: You cannot output daily files with metLoop > 1 and leap=true'
         stop 
       end if 
       
@@ -739,7 +734,7 @@ contains
         write( * , * )styr,' to ',endyr
         print * ,'Requested was:'
         print * ,jdsty,' to ',jdendy
-        stop
+        print*,'proceeding with simulation but verify outputs'
       end if
 
       totyrs2 = jdendy - jdsty + 1
@@ -755,7 +750,7 @@ contains
       ! the model results.
       if (jdsty > readMetStartYear) then 
         do i = readMetStartYear, jdsty - 1
-          if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
+          if (leap) call findLeapYears(i,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
       end if 
@@ -827,13 +822,13 @@ contains
       ! the model results.
       if (jhhsty > readMetStartYear) then 
         do i = readMetStartYear, jhhsty - 1
-          if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
+          if (leap) call findLeapYears(i,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do   
       end if 
 
       do i = jhhsty + 1, totyrs2 + jhhsty
-        if (leap) call findLeapYears(i - 1,leapnow,lastDOY)
+        if (leap) call findLeapYears(i,leapnow,lastDOY)
         st = max(1, jhhstd) 
         en = min(jhhendd, lastDOY) 
         totsteps = totsteps + (en - st + 1) * numsteps

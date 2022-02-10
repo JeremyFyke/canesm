@@ -88,6 +88,7 @@ module modelStateDrivers
   character(80) :: depVarName                     !> Name of variable in file
   integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
   character(80) :: obswetVarName                  !> Name of variable in file
+  integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
 
@@ -106,13 +107,13 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, nlat, ignd, ilg  ! These are set in this subroutine !
+    use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
     use outputManager, only : myDomain
 
     implicit none
 
     ! Local vars
-    integer, allocatable, dimension(:,:) :: mask
+    real, allocatable, dimension(:,:) :: mask
     integer :: i, j
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
@@ -155,7 +156,9 @@ contains
     fixedYearLUC            => c_switch%fixedYearLUC,         & !< integer: 
     fixedYearFER            => c_switch%fixedYearFER,         & !< integer: 
     fixedYearDEP            => c_switch%fixedYearDEP,         & !< integer: 
-    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF      & !< integer: 
+    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF,     & !< integer: 
+    isnoalb                 => c_switch%isnoalb,              & !< integer: 
+    alb4BandParamsFile      => c_switch%alb4BandParamsFile    & !< character(350):
     )
 
     ! ------------
@@ -334,15 +337,15 @@ contains
     !> Retrieve the number of soil layers (set ignd !)
     ignd = ncGetDimLen(initid, 'layer')
 
-    !> Grab the model domain. We use GC since it is the land cells we want to run the model over.
-    !! the 'Mask' variable is all land (but we don't run over Antarctica).
+    !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
+    !! the 'Mask' variable is all land.
     allocate(mask(myDomain%cntx,myDomain%cnty))
-    mask = ncGet2DVar(initid, 'GC', start = [myDomain%srtx,myDomain%srty], &
+    mask = ncGet2DVar(initid, 'FLND', start = [myDomain%srtx,myDomain%srty], &
            count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
     myDomain%LandCellCount = 0
     do i = 1,myDomain%cntx
       do j = 1,myDomain%cnty
-        if (mask(i,j) == - 1) then
+        if (mask(i,j) > zero) then  ! Can choose a higher threshold but set to model default zero for now.
           ! print*, "(", i, ",", j, ") or (", myDomain%allLonValues(i + myDomain%srtx - 1) &
           ! , ",", myDomain%allLatValues(j + myDomain%srty - 1), ") is land"
           myDomain%LandCellCount = myDomain%LandCellCount + 1
@@ -405,7 +408,7 @@ contains
     nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
               count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
     nmos = maxval(nmarray)
-
+    
     !> Determine the size of ilg which is nlat times nmos
 
     ilg = nlat * nmos
@@ -422,6 +425,12 @@ contains
     call ncPutAtt(rsid,nf90_global,'row_bounds',charvalues = trim(row_bounds))
     call ncEndDef(rsid)
     
+    !> If using the four band albedo parameterization, open the file containing the look up table for the 
+    !! parameters.
+    if (isnoalb == 1) then 
+      albid = ncOpen(alb4BandParamsFile,nf90_nowrite)
+    end if 
+
     if (ctem_on) then
       co2id = ncOpen(CO2File,nf90_nowrite)
       call checkTimeUnits(co2id,CO2File)  ! Check that the file has the expected time units      
@@ -527,7 +536,7 @@ contains
     use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, pi, crop, TFREZ, &
                                RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
                                albdif_lut, albdir_lut, trandif_lut, trandir_lut, &
-                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut
+                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, zero
 
     implicit none
 
@@ -538,9 +547,9 @@ contains
 
     integer :: i, m, j, n
     real :: bots
-    integer :: ipnt, albdim
-    integer :: isalb, ismu, isgs, iswe, ibc
-    real, dimension(:,:,:), allocatable :: tmpalb
+    ! integer :: ipnt !, albdim
+    ! integer :: isalb, ismu, isgs, iswe, ibc
+    ! real, dimension(:,:,:), allocatable :: tmpalb
 
     ! Associate names with variables defined in derived types.
     associate( &
@@ -624,7 +633,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
@@ -654,7 +664,7 @@ contains
     GRKFROT           => class_rot%GRKFROT,             & !< real, dimension(:,:)   : 
     WFSFROT           => class_rot%WFSFROT,             & !< real, dimension(:,:)   : 
     WFCIROT           => class_rot%WFCIROT,             & !< real, dimension(:,:)   : 
-    MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
+    !MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
     DELZ              => class_gat%DELZ,                & !< real, dimension(:)     : 
     ZBOT              => class_gat%ZBOT,                & !< real, dimension(:)     : 
     SANDROT           => class_rot%SANDROT,             & !< real, dimension(:,:,:) : 
@@ -673,7 +683,7 @@ contains
     ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
     RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
     GROROT            => class_rot%GROROT,              & !< real, dimension(:,:)   : 
-    GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     ALVCROT           => class_rot%ALVCROT,             & !< real, dimension(:,:,:) : 
     ALICROT           => class_rot%ALICROT,             & !< real, dimension(:,:,:) : 
     PAMNROT           => class_rot%PAMNROT,             & !< real, dimension(:,:,:) : 
@@ -706,9 +716,7 @@ contains
       GGEOROW(i) = 0.0
     end do
 
-    !> GCROW,the GCM surface descriptor variable.  For land surfaces (including inland water) it has a value of -1.
-
-    GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
+    !GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -728,7 +736,7 @@ contains
     ALBSROT = ncGet2DVar(initid, 'ALBS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     RHOSROT = ncGet2DVar(initid, 'RHOS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     GROROT = ncGet2DVar(initid, 'GRO', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+    !MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     maxAnnualActLyr = ncGet2DVar(initid, 'maxAnnualActLyr', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     LNZ0ROT = ncGet3DVar(initid, 'LNZ0', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
     ALVCROT = ncGet3DVar(initid, 'ALVC', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
@@ -775,59 +783,59 @@ contains
       ZBOT(n) = bots
     end do
 
-    if (isnoalb == 1) then
-      ! Read in the look up table that is used by the four-band albedo parameterization
+    ! if (isnoalb == 1) then
+    !   ! Read in the look up table that is used by the four-band albedo parameterization
 
-      ! Determine the size of the arrays to be read in.
-      albdim = NSWE * NREFF * NSMU * NSALB * NBC
-      allocate(tmpalb(4,4,albdim))
+    !   ! Determine the size of the arrays to be read in.
+    !   albdim = NSWE * NREFF * NSMU * NSALB * NBC
+    !   allocate(tmpalb(4,4,albdim))
 
-      ! Diffuse albedo
-      tmpalb(1,1,:) = ncGet1DVar(initid, 'albedoDiffuse1', start = [1], count = [albdim])
-      tmpalb(1,2,:) = ncGet1DVar(initid, 'albedoDiffuse2', start = [1], count = [albdim])
-      tmpalb(1,3,:) = ncGet1DVar(initid, 'albedoDiffuse3', start = [1], count = [albdim])
-      tmpalb(1,4,:) = ncGet1DVar(initid, 'albedoDiffuse4', start = [1], count = [albdim])
+    !   ! Diffuse albedo
+    !   tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
+    !   tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
+    !   tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
+    !   tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
 
-      ! Direct albedo
-      tmpalb(2,1,:) = ncGet1DVar(initid, 'albedoDirect1', start = [1], count = [albdim])
-      tmpalb(2,2,:) = ncGet1DVar(initid, 'albedoDirect2', start = [1], count = [albdim])
-      tmpalb(2,3,:) = ncGet1DVar(initid, 'albedoDirect3', start = [1], count = [albdim])
-      tmpalb(2,4,:) = ncGet1DVar(initid, 'albedoDirect4', start = [1], count = [albdim])
+    !   ! Direct albedo
+    !   tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
+    !   tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
+    !   tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
+    !   tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
 
-      ! Diffuse transmissivity
-      tmpalb(3,1,:) = ncGet1DVar(initid, 'transmisDiffuse1', start = [1], count = [albdim])
-      tmpalb(3,2,:) = ncGet1DVar(initid, 'transmisDiffuse2', start = [1], count = [albdim])
-      tmpalb(3,3,:) = ncGet1DVar(initid, 'transmisDiffuse3', start = [1], count = [albdim])
-      tmpalb(3,4,:) = ncGet1DVar(initid, 'transmisDiffuse4', start = [1], count = [albdim])
+    !   ! Diffuse transmissivity
+    !   tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
+    !   tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
+    !   tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
+    !   tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
 
-      ! Direct transmissivity
-      tmpalb(4,1,:) = ncGet1DVar(initid, 'transmisDirect1', start = [1], count = [albdim])
-      tmpalb(4,2,:) = ncGet1DVar(initid, 'transmisDirect2', start = [1], count = [albdim])
-      tmpalb(4,3,:) = ncGet1DVar(initid, 'transmisDirect3', start = [1], count = [albdim])
-      tmpalb(4,4,:) = ncGet1DVar(initid, 'transmisDirect4', start = [1], count = [albdim])
+    !   ! Direct transmissivity
+    !   tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
+    !   tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
+    !   tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
+    !   tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
 
-      do i = 1,nbnd_lut
-        ipnt = 1
-        do isalb = 1,nsalb ! nsfa
-          do ismu = 1,nsmu
-            do isgs = 1,nreff ! nsgs
-              do iswe = 1,nswe
-                do ibc = 1,nbc
-                  albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
-                  albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
-                  trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
-                  trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
-                  ipnt = ipnt + 1
-                end do ! ibc
-              end do ! iswe
-            end do ! isgs
-          end do ! ismu
-        end do ! isalb
-      end do ! nbnd
+    !   do i = 1,nbnd_lut
+    !     ipnt = 1
+    !     do isalb = 1,nsalb ! nsfa
+    !       do ismu = 1,nsmu
+    !         do isgs = 1,nreff ! nsgs
+    !           do iswe = 1,nswe
+    !             do ibc = 1,nbc
+    !               albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
+    !               albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
+    !               trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
+    !               trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
+    !               ipnt = ipnt + 1
+    !             end do ! ibc
+    !           end do ! iswe
+    !         end do ! isgs
+    !       end do ! ismu
+    !     end do ! isalb
+    !   end do ! nbnd
 
-      deallocate(tmpalb)
+    !   deallocate(tmpalb)
 
-    end if ! isnoalb
+    ! end if ! isnoalb
 
 
     if (.not. ctem_on) then
@@ -877,16 +885,20 @@ contains
          do m = 1,ignd - 1
            if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
-               write(*,*)' '
-               write(*,*)'For ground layer ',m+2,' and onwards ...'
-               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
-               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
-               write(*,*)' '
-               SANDROT(i,j,m+2:ignd) = -3.0
-               CLAYROT(i,j,m+2:ignd) = -3.0
-               ORGMROT(i,j,m+2:ignd) = -3.0
-               THLQROT(i,j,m+2:ignd) = 0.
-               THICROT(i,j,m+2:ignd) = 0.
+               if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
+                   any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
+                   any(THICROT(i,j,m+2:ignd) > zero)) then
+                  write(*,*)' '
+                  write(*,*)'For ground layer ',m+2,' and onwards ...'
+                  write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+                  write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+                  write(*,*)' '
+                  SANDROT(i,j,m+2:ignd) = -3.0
+                  CLAYROT(i,j,m+2:ignd) = -3.0
+                  ORGMROT(i,j,m+2:ignd) = -3.0
+                  THLQROT(i,j,m+2:ignd) = 0.
+                  THICROT(i,j,m+2:ignd) = 0.
+               end if 
              endif 
              exit
            end if
@@ -925,7 +937,7 @@ contains
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      !flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -935,7 +947,8 @@ contains
       tymaxlairow = ncGet3DVar(initid, 'tymaxlai', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-      colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,2])
+      colddays_leaffallrow = ncGet2DVar(initid, 'colddays_leaffall', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      colddays_harvestrow = ncGet2DVar(initid, 'colddays_harvest', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -945,6 +958,7 @@ contains
       gleafmasrow = gleafmas_NSrow + gleafmassrow
       stemmassrow = stemmass_NSrow + stemmasssrow
       rootmassrow = rootmass_NSrow + rootmasssrow
+      flhrlossrow = flhrloss_nsrow + flhrloss_srow
 
       ! If a tracer is being used, read in those values.
       if (useTracer > 0) then
@@ -1161,7 +1175,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) : 
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
@@ -1276,8 +1291,7 @@ contains
       call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-
-      call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stmhrlos', stmhrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1288,7 +1302,8 @@ contains
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'cfluxcg', cfluxcgrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'cfluxcs', cfluxcsrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
-      call ncPut3DVar(rsid, 'colddays', real(colddaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos])
+      call ncPut2DVar(rsid, 'colddays_leaffall', real(colddays_leaffallrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'colddays_harvest', real(colddays_harvestrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut3DVar(rsid, 'co2i1cg', co2i1cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1380,7 +1395,8 @@ contains
     use fileIOModule
     use generalUtils,  only : findLeapYears
     use ctemStateVars, only : c_switch, vrot, tracer
-    use classicParams, only : icc, nmos
+    use classicParams, only : icc, nmos, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
+                              albdif_lut, albdir_lut, trandif_lut, trandir_lut
     !use outputManager, only : checkForTime
     use tracerModule, only : convertTracerUnits
 
@@ -1400,6 +1416,9 @@ contains
     real(r8) :: startTime, endTime
     logical :: dummyVar
     integer :: lastDOY
+    integer :: ipnt, albdim
+    real, dimension(:,:,:), allocatable :: tmpalb
+    integer :: isalb, ismu, isgs, iswe, ibc
 
     associate( &
     readMetStartYear => c_switch%readMetStartYear,      & !< integer: First year of meteorological forcing to read in from the met file 
@@ -2011,6 +2030,59 @@ contains
         ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
 
       end if
+
+    case ('FourBandAlbedo') ! Four-band albedo parameters
+
+      ! Read in the look up table that is used by the four-band albedo parameterization
+
+      ! Determine the size of the arrays to be read in.
+      albdim = NSWE * NREFF * NSMU * NSALB * NBC
+      allocate(tmpalb(4,4,albdim))
+
+      ! Diffuse albedo
+      tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
+      tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
+      tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
+      tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
+
+      ! Direct albedo
+      tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
+      tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
+      tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
+      tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
+
+      ! Diffuse transmissivity
+      tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
+      tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
+      tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
+      tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
+
+      ! Direct transmissivity
+      tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
+      tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
+      tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
+      tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
+
+      do i = 1,nbnd_lut
+        ipnt = 1
+        do isalb = 1,nsalb ! nsfa
+          do ismu = 1,nsmu
+            do isgs = 1,nreff ! nsgs
+              do iswe = 1,nswe
+                do ibc = 1,nbc
+                  albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
+                  albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
+                  trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
+                  trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
+                  ipnt = ipnt + 1
+                end do ! ibc
+              end do ! iswe
+            end do ! isgs
+          end do ! ismu
+        end do ! isalb
+      end do ! nbnd
+
+      deallocate(tmpalb)
 
     case default
       stop ('Specify an input kind for getInput')

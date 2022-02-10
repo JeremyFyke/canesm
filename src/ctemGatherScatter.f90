@@ -354,8 +354,8 @@ contains
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                      tymaxlairow, vgbiomasrow, &
-                     gavgltmsrow, &
-                     stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
+                     gavgltmsrow, stmhrlosrow, bmasvegrow, &
+                     colddays_leaffallrow, colddays_harvestrow, rothrlosrow, &
                      alvsctmrow, alirctmrow, gavglairow, npprow, &
                      neprow, hetroresrow, autoresrow, soilresprow, &
                      rmrow, rgrow, nbprow, litresrow, &
@@ -448,8 +448,8 @@ contains
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                      tymaxlaigat, vgbiomasgat, &
-                     gavgltmsgat, &
-                     stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
+                     gavgltmsgat, stmhrlosgat, bmasveggat, &
+                     colddays_leaffallgat, colddays_harvestgat, rothrlosgat, &
                      alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                      nepgat, hetroresgat, autoresgat, soilrespgat, &
                      rmgat, rggat, nbpgat, litresgat, &
@@ -566,7 +566,7 @@ contains
 
     !
     integer, intent(out) :: pandaysrow(nlat,nmos,icc), lfstatusrow(nlat,nmos,icc), &
-                            colddaysrow(nlat,nmos,2)
+                            colddays_leaffallrow(nlat,nmos), colddays_harvestrow(nlat,nmos)
 
     logical, intent(out) :: pftexistrow(nlat,nmos,icc)
     !
@@ -669,7 +669,7 @@ contains
                         soilcmasgat(ilg,iccp2,ignd)
 
     integer, intent(in) :: pandaysgat(ilg,icc), lfstatusgat(ilg,icc), &
-                           colddaysgat(ilg,2)
+                           colddays_leaffallgat(ilg), colddays_harvestgat(ilg)
 
     logical, intent(in) :: pftexistgat(ilg,icc)
     !
@@ -932,8 +932,6 @@ contains
       dstcemls3row(ilmos(k),jlmos(k))   = dstcemls3gat(k)
       farerow(ilmos(k),jlmos(k))        = faregat(k)
       gavgscmsrow(ilmos(k),jlmos(k))    = gavgscmsgat(k)
-      !          wetfracrow(ilmos(k))              = wetfracgat(k)
-      !          slopefrac_row(ilmos(k))            = slopefrac_gat(k)
       ch4WetSpecrow(ilmos(k),jlmos(k))     = ch4WetSpecgat(k)
       wetfdynrow(ilmos(k),jlmos(k))     = wetfdyngat(k)
       ch4WetDynrow(ilmos(k),jlmos(k))     = ch4WetDyngat(k)
@@ -955,8 +953,8 @@ contains
       tracermossLitrMassrot(ilmos(k),jlmos(k)) = tracermossLitrMassgat(k)
 
       soilpHrow(ilmos(k),jlmos(k))      = soilpHgat(k)
-
-      !
+      colddays_leaffallrow(ilmos(k),jlmos(k)) = colddays_leaffallgat(k)
+      colddays_harvestrow(ilmos(k),jlmos(k)) = colddays_harvestgat(k)
     end do ! loop 100
     !
     do l = 1,icc ! loop 101
@@ -1150,12 +1148,6 @@ contains
         soilnmasrow(ilmos(k),jlmos(k),l)  = soilnmasgat(k,l)
       end do
     end do ! loop 103
-
-    do l = 1,2 ! loop 106
-      do k = 1,nml
-        colddaysrow(ilmos(k),jlmos(k),l) = colddaysgat(k,l)
-      end do
-    end do ! loop 106
     !
     do l = 1,ican ! loop 201
       do k = 1,nml
@@ -1257,8 +1249,8 @@ contains
                      lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                      tymaxlaigat, vgbiomasgat, &
-                     gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
-                     gavglaigat, nppgat, &
+                     gavgltmsgat, stmhrlosgat, colddays_leaffallgat, colddays_harvestgat,  &
+                     rothrlosgat,gavglaigat, nppgat, &
                      nepgat, hetroresgat, autoresgat, soilrespgat, &
                      rmgat, rggat, nbpgat, litresgat, &
                      socresgat, gppgat, dstcemlsgat, litrfallgat, &
@@ -1339,8 +1331,8 @@ contains
                      lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                      lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                      tymaxlairow, vgbiomasrow, &
-                     gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
-                     gavglairow, npprow, &
+                     gavgltmsrow, stmhrlosrow, colddays_leaffallrow, colddays_harvestrow, &
+                     rothrlosrow, gavglairow, npprow, &
                      neprow, hetroresrow, autoresrow, soilresprow, &
                      rmrow, rgrow, nbprow, litresrow, &
                      socresrow, gpprow, dstcemlsrow, litrfallrow, &
@@ -1462,7 +1454,7 @@ contains
      			 soilcmasgat(ilg,iccp2,ignd), litrmassgat(ilg,iccp2,ignd)
 
     integer, intent(out) :: pandaysgat(ilg,icc), lfstatusgat(ilg,icc), &
-                            colddaysgat(ilg,2)
+                            colddays_leaffallgat(ilg), colddays_harvestgat(ilg)
     logical, intent(out) :: pftexistgat(ilg,icc)
     !
     real, intent(out) :: grwtheffgat(ilg,icc), lystmmasgat(ilg,icc), &
@@ -1560,7 +1552,7 @@ contains
                         litrmassrow(nlat,nmos,iccp2,ignd)
     !
     integer, intent(in) :: pandaysrow(nlat,nmos,icc), lfstatusrow(nlat,nmos,icc), &
-                           colddaysrow(nlat,nmos,2)
+                           colddays_leaffallrow(nlat,nmos), colddays_harvestrow(nlat,nmos)
     logical, intent(in) :: pftexistrow(nlat,nmos,icc)
     !
     real, intent(in) :: grwtheffrow(nlat,nmos,icc), lystmmasrow(nlat,nmos,icc), &
@@ -1810,7 +1802,8 @@ contains
       popdingat(k)    = popdinrow(ilmos(k),jlmos(k))
       dry_season_lengthgat(k) = &
                                 dry_season_lengthrow(ilmos(k),jlmos(k))
-      !
+      colddays_leaffallgat(k) = colddays_leaffallrow(ilmos(k),jlmos(k))
+      colddays_harvestgat(k) = colddays_harvestrow(ilmos(k),jlmos(k))
     end do ! loop 100
 
     do l = 1,icc ! loop 101
@@ -1993,12 +1986,6 @@ contains
         soilnmasgat(k,l)    = soilnmasrow(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 103
-    !
-    do l = 1,2 ! loop 106
-      do k = 1,nml
-        colddaysgat(k,l) = colddaysrow(ilmos(k),jlmos(k),l)
-      end do
-    end do ! loop 106
     !
     do l = 1,ignd ! loop 250
       do k = 1,nml
