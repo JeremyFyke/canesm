@@ -34,7 +34,6 @@ module classicParams
 
   real, parameter :: zero     = 1.0e-20                  !< Defintion of zero
   real, parameter :: abszero  = 1e-12                    !< Defintion of zero, this one is for allocateCarbon.f90 and applyAllometry.f90
-  !real, parameter :: epszero  = max(epsilon(0.),abszero) !< Precision dependent definition of zero.
   real, parameter :: epszero  = max(3*epsilon(0.),abszero) !< Precision dependent definition of zero.
                                                          !! FLAG: EC - Only in allocateCarbon.f90 and applyAllometry.f90, but consider 
                                                          !!            using for comparisons of real residuals against zero.
@@ -151,11 +150,11 @@ module classicParams
   integer :: ilg         !< nlat x nmos
   integer :: ignd        !< Number of soil layers, read in from the initialization file
 
-  ! Read in from the job options file:
-  integer :: ican              !< Number of CLASS (physics) pfts, read in from the job options file.
-  integer :: icc               !< Number of CTEM (biogeochemical) pfts, read in from the job options file.
+  ! Read in from the run parameters file:
+  integer :: ican              !< Number of CLASS (physics) pfts.
+  integer :: icc               !< Number of CTEM (biogeochemical) pfts.
   integer :: l2max             !< Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs
-  !! associated with a single CLASS PFT. Read in from the job options file.
+                               !! associated with a single CLASS PFT.
   ! ----
   ! Plant-related parameters that are calculated based on job options or parameters
   integer :: icp1              !< ican + 1
@@ -233,9 +232,9 @@ module classicParams
   real, dimension(:,:,:), allocatable  :: GROWYR !< The crop growth descriptor array (see calcLandSurfParams.f90 for description)
   real, dimension(:), allocatable  :: ZORAT   !< the ratio of the roughness length for momentum to the roughness length for heat
   real, dimension(:), allocatable  :: CANEXT  !< an attenuation coefficient used in calculating the sky view factor for
-  !! vegetation canopies (variable c in the documentation for subroutine canopyAlbedoTransmiss)
-  real, dimension(:), allocatable  :: XLEAF  !< a leaf dimension factor used in calculating the leaf boundary resistance
-  !! (variable Cl in the documentation for subroutine calcLandSurfParams.f90)
+                                              !! vegetation canopies (variable c in the documentation for subroutine canopyAlbedoTransmiss)
+  real, dimension(:), allocatable  :: XLEAF   !< a leaf dimension factor used in calculating the leaf boundary resistance
+                                              !! (variable Cl in the documentation for subroutine calcLandSurfParams.f90)
 
   !! Six hydraulic parameters associated with the three basic types of organic soils (fibric, hemic and sapric), see the documentation for subroutine soilProperties.
 
@@ -317,11 +316,11 @@ module classicParams
   real, dimension(:), allocatable :: rtsrmin_peat          !< Peatland values for minimum root:shoot ratio mostly for support and stability 
   real, dimension(:), allocatable :: aldrlfon         !< Allocation to leaves during leaf onset
   real, dimension(:), allocatable :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
-  !! (NOT thoroughly tested, and using dynamic allocation is preferable)
+                                                      !! (NOT thoroughly tested, and using dynamic allocation is preferable)
   real, dimension(:), allocatable :: castem           !< Constant allocation fractions to stem if not using dynamic allocation.
-  !! (NOT thoroughly tested, and using dynamic allocation is preferable)
+                                                      !! (NOT thoroughly tested, and using dynamic allocation is preferable)
   real, dimension(:), allocatable :: caroot           !< Constant allocation fractions to roots if not using dynamic allocation.
-  !! (NOT thoroughly tested, and using dynamic allocation is preferable)
+                                                      !! (NOT thoroughly tested, and using dynamic allocation is preferable)
 
   ! bio2str.f90 parameters: ---------
 
@@ -331,9 +330,9 @@ module classicParams
   real, dimension(:), allocatable :: alpha            !< parameter determining how the roots grow
   real, dimension(:), allocatable :: prcnslai         !< storage/imaginary lai is this percentage of maximum leaf area index that a given root+stem biomass can support
   real, dimension(:), allocatable :: minslai          !< minimum storage lai. this is what the model uses as lai when growing
-  !! vegetation for scratch. consider these as model seeds.
+                                                      !! vegetation for scratch. consider these as model seeds.
   real, dimension(:), allocatable :: mxrtdpth         !< maximum rooting depth. this is used so that the rooting depths simulated by ctem's variable rooting depth
-  !! parameterzation are constrained to realistic values
+                                                      !! parameterzation are constrained to realistic values
   real, dimension(:), allocatable :: albvis           !< visible albedos of the ctem pfts
   real, dimension(:), allocatable :: albnir           !< near IR albedos of the 9 ctem pfts
 
@@ -355,15 +354,15 @@ module classicParams
   real, dimension(:), allocatable :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
   real, dimension(:), allocatable :: dryseasonlmt     !< minimum length of dry season for PFT to exist
   real, dimension(:), allocatable :: bio2sap          !< multiplying factor for converting biomass density to sapling density
-  !! smaller numbers give faster colonization rates.
-  real :: bioclimrt                       !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
+                                                      !! smaller numbers give faster colonization rates.
+  real :: bioclimrt                                   !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
 
   ! ctem.f90 parameters: ----------
 
   real, dimension(:), allocatable :: grescoef         !< Growth respiration coefficient
   real, dimension(:), allocatable :: humicfac         !< Humification factor - used for transferring carbon from litter into soil c pool
-  real :: humicfac_bg                                   !> Humification factor - used for transferring carbon from litter into soil c pool. This is the
-  !! value used for bare ground or LUC pools.
+  real :: humicfac_bg                                 !< Humification factor - used for transferring carbon from litter into soil c pool. This is the
+                                                      !! value used for bare ground or LUC pools.
   real, dimension(:), allocatable :: laimin           !< Minimum lai below which a pft doesn't expand
   real, dimension(:), allocatable :: laimax           !< Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
   real :: lambdamax                       !< Max. fraction of npp that is allocated for reproduction/colonization
@@ -420,9 +419,9 @@ module classicParams
   real :: alpha_hetres                !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
   real :: bsratelt_g                  !< bare ground litter respiration rate at 15 c in kg c/kg c.year
   real :: bsratesc_g                  !< bare ground soil c respiration rates at 15 c in kg c/kg c.year
-  real :: a_hetr                           !< parameter describing exponential soil carbon profile. used for estimating temperature of the carbon pool
+  real :: a_hetr                      !< parameter describing exponential soil carbon profile. used for estimating temperature of the carbon pool
   real :: r_depthredu                 !< Following Lawrence et al. Environ. Res. Lett., 2015. we adopt 10.0 as our value, controls
-  !!  decomposition at depth to account for observed reductions that are independent of temp and moisture.
+                                      !! decomposition at depth to account for observed reductions that are independent of temp and moisture.
   real :: tcrit                       !< temperature below which respiration is inhibited. [ C ]
   real :: frozered                    !< factor to reduce respiration by for temps below tcrit
 
@@ -453,8 +452,7 @@ module classicParams
   real :: mossMinTemp                 !< Minimum ground surface temperature under which moss photosynthesis is allowed to occur (deg C)
   real :: rmlmoss25                   !< Base dark respiration rate of moss umol CO2/m2/s
   real :: tau25m                      !< tau coefficient (rate at 25 Celcius) iscomputed on the basis of the specificity
-  !! factor (102.33) times Kco2/Kh2o (28.38) to convert for value in solution to that
-  !! based in air.
+                                      !! factor (102.33) times Kco2/Kh2o (28.38) to convert for value in solution to that based in air.
   real :: ektau                       !< \f$J mol^{-1}\f$  ! FLAG this is???
   real :: kc25                        !< kinetic coef for CO2 at 25 C (Pa)
   real :: ko25                        !< kinetic coef for O2 at 25C (rate)  (Pa)
@@ -511,9 +509,9 @@ module classicParams
   real, dimension(:), allocatable :: eta_peat         !< Peatland values for eta, parameters for estimating min. stem+root biomass
   real, dimension(:), allocatable :: kappa            !< required to support green leaf biomass.
   real, dimension(:), allocatable :: kappa_peat       !< Peatland values for required to support green leaf biomass. 
-  real, dimension(2) :: flhrspan          !< Harvest span (time in days over which crops are harvested, 15 days),
-  !< and  fall span (time in days over which bdl cold dcd plants shed their leaves, 30 days)
-  real :: fracbofg                        !< Parameter used to estimate lai of brown leaves. We assume that SLA of brown leaves is this fraction of SLA of green leaves
+  real, dimension(2) :: flhrspan                      !< Harvest span (time in days over which crops are harvested, 15 days),
+                                                      !! and fall span (time in days over which bdl cold dcd plants shed their leaves, 30 days)
+  real :: fracbofg                                    !< Parameter used to estimate lai of brown leaves. We assume that SLA of brown leaves is this fraction of SLA of green leaves
   real, dimension(:), allocatable :: harvthrs         !< LAI threshold for harvesting crops. values are zero for all pftsother than c3 and c4 crops.
   real, dimension(:), allocatable :: specsla          !< CTEM can use user-specified specific leaf areas (SLA) if the following specified values are greater than zero
   real, dimension(:), allocatable :: thrprcnt         !< Percentage of max. LAI that can be supported which is used as a threshold for determining leaf phenology status
@@ -523,9 +521,9 @@ module classicParams
 
   real, dimension(:), allocatable :: mxmortge !< Maximum mortality when growth efficiency is zero (1/year) (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: maxage   !< Maximum plant age. used to calculate intrinsic mortality rate. (yrs)
-  !< maximum age for crops is set to zero since they will be harvested
-  !< anyway. grasses are treated the same way since the turnover time
-  !< for grass leaves is 1 year and for roots is 2 years. (values differ if using prescribed vs. competition run)
+                                              !! maximum age for crops is set to zero since they will be harvested
+                                              !! anyway. grasses are treated the same way since the turnover time
+                                              !! for grass leaves is 1 year and for roots is 2 years. (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: maxage_peat   !< Peatland values for maximum plant age (yrs)
 
   real, dimension(:), allocatable :: lfespany !< Leaf life span (in years) for biogeochemical pfts
@@ -540,15 +538,15 @@ module classicParams
   ! Turbation (in soilCProcesses.f90) parameters: ---------------------------------
 
   real :: cryodiffus            !< Diffusivity (or simply the rate of the cryoturbation) \f$(m^2/d)\f$
-  !! value from \cite Koven2011-796 - 5 cm2/yr.
+                                !! value from \cite Koven2011-796 - 5 cm2/yr.
   real :: biodiffus             !< Diffusivity (or simply the rate of the bioturbation) \f$(m^2/d)\f$
-  !! value from \cite Koven2011-796 - 1 cm2/yr.
+                                !! value from \cite Koven2011-796 - 1 cm2/yr.
   real :: kterm                 !< Constant used in determination of depth at which cryoturbation ceases
   real :: eftime                !< e-folding time scale for updating mean active layer depth used in determining the depth
-  !! roots can penetrate. (years)
+                                !! roots can penetrate. (years)
 
   real :: efoldfact             !< Calculated factor used in determining the e-folding time of average active layer depth.
-  !! this is calculated based on the eftime parameter.
+                                !! this is calculated based on the eftime parameter.
 
 
   ! soil_ch4uptake parameters: -----------------------------
@@ -581,7 +579,7 @@ module classicParams
 
   ! Photosynthesis parameters: --------------------------------------------------
 
-  logical, dimension(:), allocatable :: isc4     !< Array telling which vegetation type is c4
+  logical, dimension(:), allocatable :: isc4      !< Array telling which vegetation type is c4
   real, dimension(:), allocatable :: tlow         !< lower temperature limits for photosynthesis, (kelvin)
   real, dimension(:), allocatable :: tup          !< upper temperature limits for photosynthesis, (kelvin)
   real, dimension(:), allocatable :: alpha_phtsyn !< quantum efficiencies, values of 0.08 & 0.04 are used for c3 and c4 plants, respectively
@@ -590,13 +588,13 @@ module classicParams
   real, dimension(:), allocatable :: bb           !< parameter b used in photosynthesis-stomatal conductance coupling.
   real, dimension(:), allocatable :: vpd0         !< parameter vpd0 used in leuning type photosynthesis - stomatal conductance coupling, (Pa)
   integer, dimension(:), allocatable :: sn        !< exponent for soil moisture stress. for sn equal to 1, photosynthesis decreases
-  !! linearly with soil moisture, and of course non-linearly for values higher than 1.
-  !! when sn is about 10, photosynthesis does not start decreasing until soil moisture
-  !! is about half way between wilting point and field capacity.
+                                                  !! linearly with soil moisture, and of course non-linearly for values higher than 1.
+                                                  !! when sn is about 10, photosynthesis does not start decreasing until soil moisture
+                                                  !! is about half way between wilting point and field capacity.
   real, dimension(:), allocatable :: smscale      !< additional constrain of soil moisture stress on photosynthesis. this can be used
-  !! to simulate the effect of irrigation for crops.
+                                                  !! to simulate the effect of irrigation for crops.
   real, dimension(:), allocatable :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
-  !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
+                                                  !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
   real, dimension(:), allocatable :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   integer :: reqiter                              !< no. of iterations for calculating intercellular co2 concentration
   real :: co2imax                                 !< max. intercellular co2 concentration (Pa)
@@ -674,8 +672,8 @@ module classicParams
   character(350)    :: runParamsFile
   logical          :: PFTCompetitionSwitch
   real :: zbldJobOpt, zrfhJobOpt, zrfmJobOpt
-  real, dimension(:), allocatable :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB ! These are temporary variables storing these parameters until they are
-  ! transfered into their ROT structure in read_initialstate
+  real, dimension(:), allocatable :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB !< These are temporary variables storing these parameters until they are
+                                                                        !! transfered into their ROT structure in read_initialstate
   !! @}
 
   ! --------------------------------------------------------------------------
@@ -690,13 +688,17 @@ contains
     implicit none
 
     !> Read in the number of PFTs to be used, this reads them in from the namelist file.
-    call readInPFTNums
+    open(10,file = trim(runParamsFile),action = 'read',status = 'old')
+    call readInPFTNums(10)
+    close(10)
 
     !> Allocate the arrays that store the CTEM parameter values
     call allocateParamsCLASSIC
 
     !> Initialize the CTEM parameters, this reads them in from a namelist file.
-    call readInParams
+    open(10,file = trim(runParamsFile),action = 'read',status = 'old')
+    call readInParams(10)
+    close(10)
 
   end subroutine prepareGlobalParams
   !! @}
@@ -706,22 +708,19 @@ contains
   !> \ingroup classicParams_readInPFTNums
   !! @{
   !> Read in the number of PFTs from the parameters namelist file.
-  subroutine readInPFTNums
+  subroutine readInPFTNums(inunit)
 
     implicit none
+    integer :: inunit
 
     namelist /classicPFTbasic/ &
       ican, &
       icc, &
       l2max
 
-    open(10,file = trim(runParamsFile),action = 'read',status = 'old')
+    read(inunit,nml = classicPFTbasic)
 
-    read(10,nml = classicPFTbasic)
-
-    close(10)
-
-    !> Assign iccp1 and icp1. icc and ican are read in from the job options file.
+    !> Assign variables based on icc and ican.
     iccp1 = icc + 1
     iccp2 = icc + 2
     icp1 = ican + 1
@@ -910,13 +909,13 @@ contains
   !> Read in the CLASSIC parameters from a namelist file. Populate a few parameters
   !! based on what was read in.
 
-  subroutine readInParams
+  subroutine readInParams(inunit)
 
     implicit none
 
     integer :: i, n, m
     character(8) :: pftkind
-    integer :: isumc, k1c, k2c
+    integer :: isumc, k1c, k2c, inunit
 
     namelist /classicparams/ &
         VKC, &
@@ -1237,11 +1236,7 @@ contains
 
     ! ----------
 
-    open(10,file = trim(runParamsFile),action = 'read',status = 'old')
-
-    read(10,nml = classicparams)
-
-    close(10)
+    read(inunit,nml = classicparams)
 
     numcrops    = 0        !< number of crop pfts
     numtreepfts = 0        !< number of tree pfts
