@@ -28,7 +28,7 @@ contains
                      stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                      rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                      bleafmasgat, fcancmxgat, zbtwgat, & ! Out
-                     dlzwgat, sdepgat, ailcggat, & ! Out
+                     dlzwgat, sdepgat, grclarea, ailcggat, & ! Out
                      ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
                      rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
                      veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
@@ -49,7 +49,7 @@ contains
                      stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                      rootmassrow, rootmass_NSrow, rootmasssrow, &! In
                      bleafmasrow, fcancmxrow, zbtwrot, & ! In
-                     dlzwrot, sdeprot, &! In
+                     dlzwrot, sdeprot, grclarearow, &! In
                      ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
                      rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
                      cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
@@ -84,6 +84,7 @@ contains
     real, intent(out) :: zbtwgat(ilg,ignd)
     real, intent(out) :: dlzwgat(ilg,ignd)
     real, intent(out) :: sdepgat(ilg)
+    real, intent(out) :: grclarea(ilg)
     real, intent(out) :: ailcggat(ilg,icc)
     real, intent(out) :: ailcbgat(ilg,icc)
     real, intent(out) :: ailcgat(ilg,ican)
@@ -207,11 +208,14 @@ contains
     real, intent(in) :: lystemmassmaxrow(nlat,nmos,icc)
     real, intent(in) :: lyrootmassmaxrow(nlat,nmos,icc)
 
+    real, intent(in) :: grclarearow(nlat)
+
     ! Local
     integer ::  k, l, m, n
 
     !----------------------------------------------------------------------
     do k = 1,nml ! loop 100
+      grclarea(k) = grclarearow(ilmos(k))
       sdepgat(k) = sdeprot(ilmos(k),jlmos(k))
       ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
       faregat(k) = FAREROT(ilmos(k),jlmos(k))
@@ -227,8 +231,7 @@ contains
       anndefctgat(k)  = anndefctrow(ilmos(k),jlmos(k))
       annsrplsgat(k)  = annsrplsrow(ilmos(k),jlmos(k))
       annpcpgat(k)    = annpcprow(ilmos(k),jlmos(k))
-      dry_season_lengthgat(k) = &
-                                dry_season_lengthrow(ilmos(k),jlmos(k))
+      dry_season_lengthgat(k) = dry_season_lengthrow(ilmos(k),jlmos(k))
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
       dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
@@ -335,6 +338,8 @@ contains
   !! correct format for model calclations ('gat').
   !!
   !! @author R. Li, J. Melton, E. Chan
+
+  ! FLAG: Should be able to remove: xdiffus/xdiffusgat 
   
   subroutine ctems2 (fcancmxrow, rmatcrow, zolncrow, paicrow, &
                      ailcrow, ailcgrow, cmasvegcrow, slaicrow, &
@@ -537,7 +542,7 @@ contains
                          ailcgsrow(nlat,nmos,icc), rmatctemrow(nlat,nmos,icc,ignd),&
                          co2concrow(nlat,nmos), co2i1cgrow(nlat,nmos,icc), &
                          co2i1csrow(nlat,nmos,icc), co2i2cgrow(nlat,nmos,icc), &
-                         co2i2csrow(nlat,nmos,icc), xdiffus(nlat), &
+                         co2i2csrow(nlat,nmos,icc), xdiffus(nlat,nmos), &
                          slairow(nlat,nmos,icc), cfluxcgrow(nlat,nmos), &
                          cfluxcsrow(nlat,nmos), ancsvegrow(nlat,nmos,icc), &
                          ancgvegrow(nlat,nmos,icc), rmlcsvegrow(nlat,nmos,icc), &
@@ -901,7 +906,7 @@ contains
       cfluxcgrow(ilmos(k),jlmos(k))     = cfluxcggat(k)
       cfluxcsrow(ilmos(k),jlmos(k))     = cfluxcsgat(k)
       canresrow(ilmos(k),jlmos(k))      = canresgat(k)
-      xdiffus(ilmos(k))                 = xdiffusgat(k)
+      xdiffus(ilmos(k),jlmos(k))        = xdiffusgat(k)
       prbfrhucgrd(ilmos(k))             = prbfrhucgat(k)
       extnprobgrd(ilmos(k))             = extnprobgat(k)
       vgbiomasrow(ilmos(k),jlmos(k))    = vgbiomasgat(k)
@@ -1525,7 +1530,7 @@ contains
                         fcancrow(nlat,nmos,icc), &
                         co2concrow(nlat,nmos), co2i1cgrow(nlat,nmos,icc), &
                         co2i1csrow(nlat,nmos,icc), co2i2cgrow(nlat,nmos,icc), &
-                        co2i2csrow(nlat,nmos,icc), xdiffus(nlat), &
+                        co2i2csrow(nlat,nmos,icc), xdiffus(nlat,nmos), &
                         cfluxcgrow(nlat,nmos), &
                         cfluxcsrow(nlat,nmos), ancsvegrow(nlat,nmos,icc), &
                         ancgvegrow(nlat,nmos,icc), rmlcsvegrow(nlat,nmos,icc), &
@@ -1747,7 +1752,7 @@ contains
       cfluxcggat(k)   = cfluxcgrow(ilmos(k),jlmos(k))
       cfluxcsgat(k)   = cfluxcsrow(ilmos(k),jlmos(k))
       canresgat(k)    = canresrow(ilmos(k),jlmos(k))
-      xdiffusgat(k)   = xdiffus(ilmos(k))
+      xdiffusgat(k)   = xdiffus(ilmos(k),jlmos(k))
       prbfrhucgat(k)  = prbfrhucrow(ilmos(k),jlmos(k))
       extnprobgat(k)  = extnprobrow(ilmos(k),jlmos(k))
       daylgat(k)      = daylrow(ilmos(k))
