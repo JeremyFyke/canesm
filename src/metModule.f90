@@ -118,10 +118,10 @@ contains
     real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
     real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
-    logical :: diffusAvail  !< True if we have read in incoming diffuse shortwave radiation from a file.
+    logical :: diffusAvail = .false.  !< True if we have read in incoming diffuse shortwave radiation from a file.
 
     !> Check if we have the diffuse radiation field
-    if (allocated(metfracFsf)) diffusAvail = .false.
+    if (allocated(metfracFsf)) diffusAvail = .true.
 
     !> Transfer the present contents of the met*** arrays to temp ones.
     call move_alloc(metFss, tmpFss)
