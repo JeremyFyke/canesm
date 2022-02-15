@@ -42,6 +42,72 @@
                     }
                 }
             },
+            "3+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 3
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "4+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 4
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "2(2)+4" :{
                 "compset_config" : { 
                     "components": {
@@ -87,6 +153,138 @@
                                 "cppdef_sizes.h" :{
                                     "add" : {},
                                     "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             16"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "8c+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 8,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             8"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "4c+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 4,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             4"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "2c+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 2,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             2"}
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "1+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 1,
+                                "ompthreads" : 2
+                            },
+                            "cpp_defs" : {
+                                "cppdef_sizes.h" :{
+                                    "add" : {},
+                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             1"}
                                 }
                             }
                         },
