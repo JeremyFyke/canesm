@@ -62,7 +62,6 @@ program CLASSIC
   call generateOutputFiles
   
   ! Run model over the land grid cells, in parallel or serial
-  print*,'start process'
   call processLandCells
   
   ! Close all of the output netcdf files and the restart file

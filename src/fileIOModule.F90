@@ -659,7 +659,7 @@ contains
   !> \ingroup fileIOMOdule_ncPut2DVar
   !! @{
   !> Writes a local variable of 2D input values
-  !! Takes in a 2D array (of either real :: or int elements) and writes it into a netCDF structure, according to start and count
+  !! Takes in a 2D array (of either real or int elements) and writes it into a netCDF structure, according to start and count
   subroutine ncPut2DVar (fileId, label, realValues, intValues, start, count)
     implicit none
     integer, intent(in)                                     :: fileId   !< File id

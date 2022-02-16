@@ -108,7 +108,7 @@ contains
 
     use ctemStateVars, only : c_switch
     use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
-    use outputManager, only : myDomain
+    use outputManager, only : myDomain, writeStaticVars
 
     implicit none
 
@@ -514,6 +514,13 @@ contains
     metPresId   = ncOpen(metFilePres,nf90_nowrite)
     call checkTimeUnits(metPresId,metFilePres)  ! Check that the file has the expected time units      
     metPresVarName = ncGetVarName(metPresId)
+
+
+    ! Lastly, create an output file for the model domain (FLND) so that it is readily
+    ! accessible for plotting/processing model outputs.
+    call writeStaticVars('sftlf', 'Percentage of the grid cell occupied by land (including lakes)', '%', mask * 100.)
+
+    deallocate(mask)
 
     end associate
   end subroutine read_modelsetup
