@@ -323,8 +323,8 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=( "is_coupled=1" )
 
     # compile nemo executable
-    echo 'build-nemo -c -p ${EXEC_STORAGE_DIR} -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-          build-nemo -c -p ${EXEC_STORAGE_DIR} -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    echo 'build-nemo -p ${EXEC_STORAGE_DIR} -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+          build-nemo -p ${EXEC_STORAGE_DIR} -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
