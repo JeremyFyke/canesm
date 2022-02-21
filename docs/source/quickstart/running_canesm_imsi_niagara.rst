@@ -21,7 +21,7 @@ To get a pre-installed, stable version of imsi, and some required modules:
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
-overview of how the tools works.
+overview of how the tools work.
 
 Setup a piControl run
 #####################
