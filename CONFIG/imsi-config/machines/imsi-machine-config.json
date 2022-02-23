@@ -161,7 +161,7 @@
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {
                 "scheduler" : "slurm",
-                "mpi_exec" : "aprun",
+                "mpi_exec" : "mpirun",
                 "directives" : [
                     "--time=08:00:00",
                     "--nodes=5",
