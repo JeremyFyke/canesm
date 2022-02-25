@@ -122,6 +122,11 @@
         "niagara" :{
             "inherits_from" : "",
             "nodename_regex" : "nia-.*",
+            "login_nodes" : [
+                            "nia-login01",
+                            "nia-login02",
+                            "nia-login06"
+                            ],
             "compilers": ["intel"],
             "modules" :{
                 "all":{
@@ -162,6 +167,8 @@
             "batch_commands" : {
                 "scheduler" : "slurm",
                 "mpi_exec" : "mpirun",
+                "pes_per_node" : 40,
+                "submit_prefix" : "ssh nia-login01 ",
                 "directives" : [
                     "--time=08:00:00",
                     "--nodes=5",

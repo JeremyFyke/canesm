@@ -1,0 +1,23 @@
+{
+    "job_resources" :{
+        "description" : "Define resources required by discrete batch jobs. All possible jobs are defined, but not necessarily used.",
+        "imsi_run_canesm" : {
+            "machine" : "${BACKEND}",
+            "memory" : "120GB",
+            "wallclock" : "120",
+            "nodes" : "",
+            "cpus" : "",
+            "mpiprocs" : "",
+            "ompthreads" : ""
+        },
+        "imsi_diag_canesm" : {
+            "machine" : "${BACKEND}",
+            "memory" : "120GB",
+            "wallclock" : "120",
+            "nodes" : "1",
+            "cpus" : "12",
+            "mpiprocs" : "1",
+            "ompthreads" : "12"
+        }
+    }
+}
