@@ -66,7 +66,6 @@
 
 #undef rcm
 #undef mam
-#undef mamchem
 
 #undef timers
 #define parallel_io
