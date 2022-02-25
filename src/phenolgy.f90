@@ -215,12 +215,6 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !! area \f$(sla, m^2 /kg c)\f$ estimated using leaf life span. see bio2str
   !! subroutine for more details.
   do j = 1,icc
-    ! if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
-    !   sla(j) = 25.0 * (lfespany(sort(j)) ** ( -0.50))
-    ! else ! peatlands
-    !   sla(j) = 25.0 * (lfespany_peat(sort(j)) ** ( -0.50))
-    ! end if 
-    ! if (specsla(sort(j)) > zero) sla(j) = specsla(sort(j))
     n = sort(j)
     do i = il1,il2
       sla(j) = calcSLA(ipeatland(i),sort(j))

@@ -313,7 +313,7 @@ module classicParams
   real, dimension(:), allocatable :: epsilons         !< Epsilon stem, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: epsilonr         !< Epsilon root, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(:), allocatable :: rtsrmin          !< Minimum root:shoot ratio mostly for support and stability
-  real, dimension(:), allocatable :: rtsrmin_peat          !< Peatland values for minimum root:shoot ratio mostly for support and stability 
+  real, dimension(:), allocatable :: rtsrmin_peat     !< Peatland values for minimum root:shoot ratio mostly for support and stability 
   real, dimension(:), allocatable :: aldrlfon         !< Allocation to leaves during leaf onset
   real, dimension(:), allocatable :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
                                                       !! (NOT thoroughly tested, and using dynamic allocation is preferable)
@@ -415,6 +415,7 @@ module classicParams
 
   real, dimension(:), allocatable :: bsratelt     !< litter respiration rates at 15 c in in kg c/kg c.year
   real, dimension(:), allocatable :: bsratesc     !< soil carbon respiration rates at 15 c in kg c/kg c.year
+  real, dimension(:), allocatable :: bsratesc_peat !< Peatland values for soil carbon respiration rates at 15 c in kg c/kg c.year
   real, dimension(4) :: tanhq10       !< Constants used in tanh formulation of respiration Q10 determination
   real :: alpha_hetres                !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
   real :: bsratelt_g                  !< bare ground litter respiration rate at 15 c in kg c/kg c.year
@@ -798,6 +799,7 @@ contains
              emif_bc(kk), &
              bsratelt(kk), &
              bsratesc(kk), &
+             bsratesc_peat(kk), &
              bsrtstem(kk), &
              bsrtroot(kk), &
              dayschk(kk), &
@@ -1062,6 +1064,7 @@ contains
         emif_bc, &
         bsratelt, &
         bsratesc, &
+        bsratesc_peat, &
         tanhq10, &
         alpha_hetres, &
         bsratelt_g, &
