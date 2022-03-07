@@ -206,8 +206,9 @@
     JHHENDY = 1901 ,            ! simulation year (iyear) to stop writing the half-hourly output
 
     dodayoutput = .false. ,     ! Switch for making daily output files 
-    JDSTD = 20 ,                 ! day of the year to start writing the daily output
-    JDENDD = 30 ,              ! day of the year to stop writing the daily output
+    JDSTD = 20 ,                ! day of the year to start writing the daily output
+    JDENDD = 30 ,               ! day of the year to stop writing the daily output (NOTE: if you have leap = .true.,
+                                ! and you want all days written, this needs to be 366 to get the final day of the year written!)
     JDSTY = 1902 ,              ! simulation year (iyear) to start writing the daily output
                                 ! **If metLoop > 1, this must equal readMetStartYear**
                                 ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**
