@@ -35,17 +35,23 @@ and the two FLAGS options represent:
     repro   -> more conservative flags that limit the amount of optimization the compiler might do,
                 thereby improving reproducibility 
 
+Note that the CanAM-PAM runmode CAN be ran as part of the AMIP DECK+ ensemble, but there are currently 
+three issues:
+    1. the PAM run leaves ~1TB of data on disk
+    2. the year test takes 8+ hours to complete and
+    3. bit reproducibility has not yet been confirmed for PAM
+As such, users should not run this runmode in their default tests. However, during the review process,
+developers may be asked to confirm that this runmode still works
+
 For reference:
-    - the omip run was launched and ran from dfc4d877 from develop_canesm, on 2021-12-01, out of /home/cpd103/PRODUCTION/dfc4d877, on cpd103.
+    - the omip run was launched and ran from dfc4d877 from develop_canesm, on 2021-12-01.
         It was also ran on banting. The omip mode hasn't really changed in the 5.1 release cycle and it thus the same 
         as that from the 5.0 cycle.
-    - the ESM/AMIP answers were only done in production mode, at the moment, while the 5.1 release branch is being 
-        assessed. They were also:
-            1. ran from rcs001
-            2. setup here /home/rcs001/REFERENCE-RUNS/v510-f8d8baa
-            3. ran on daley for the ESM runmodes, and ran on daley for the AMIP runmodes
-            4. used unofficial restarts on rcs001 RUNPATH
-        Once 5.1 is released, new "official" restarts should be used and both a production and
-        repro ensemble produced.
+    - the ESM/AMIP answers were only done in production mode, for commit ec7d234c
         
-For specifics on what restarts were used to produce these runs, see the reference ensemble tables
+For specifics on what restarts were used to produce these runs, see the reference ensemble tables. 
+
+***********************************************************
+* For information on how to launch your own deck+ ensemble
+***********************************************************
+    - see https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/how-to-launch-a-deck-plus-ensemble
