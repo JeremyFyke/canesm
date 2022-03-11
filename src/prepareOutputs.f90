@@ -349,7 +349,7 @@ contains
 
       ZSN = 0.0
       if (RHOSROW(I) > 0.0) ZSN = SNOROW(I)/RHOSROW(I)
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'sisnthick_hh'   ,timeStamp,'sisnthick', [ZSN])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'snd_hh'   ,timeStamp,'snd', [ZSN])
 
       TCN = 0.0
       if (TCANROW(I) > 0.01) TCN = TCANROW(I) - TFREZ
@@ -411,7 +411,7 @@ contains
 
           ZSN = 0.0
           if (RHOSROT(I,M) > 0.0) ZSN = SNOROT(I,M) / RHOSROT(I,M)
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'sisnthick_hh_t'   ,timeStamp,'sisnthick', [ZSN])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'snd_hh_t'   ,timeStamp,'snd', [ZSN])
 
           TCN = 0.0
           if (TCANROT(I,M) > 0.01) TCN = TCANROT(I,M) - TFREZ
@@ -875,7 +875,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'thlqacc_d',timeStamp,'mrsll', [THLQACC(I,:)/real(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_d',timeStamp,'mrsfl', [THICACC(I,:)/real(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'taacc_d',timeStamp,'tas', [(TAACC(I)/REAL(NDAY))-TFREZ])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'sisnthick_d',timeStamp,'sisnthick', [ZSNACC(I)/REAL(NDAY)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'snd_d',timeStamp,'snd', [ZSNACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snoacc_d',timeStamp,'snw', [SNOACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wsnoacc_d',timeStamp,'wsnw', [WSNOACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'tsnoacc_d',timeStamp,'tsn', [TSNOACC(I)/REAL(NDAY)])
@@ -1356,7 +1356,7 @@ contains
 
         call writeOutput1D(lonLocalIndex,latLocalIndex,'scan_mo'   ,timeStamp,'scanopy', [SCAN_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rcan_mo'   ,timeStamp,'rcanopy', [RCAN_MO(I)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'sisnthick_mo'   ,timeStamp,'sisnthick', [ZSNACC_MO(I)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'snd_mo'   ,timeStamp,'snd', [ZSNACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fsinacc_mo' ,timeStamp,'rsds', [FSINACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fsstar_mo' ,timeStamp,'rss', [FSSTAR_MO])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'flstar_mo' ,timeStamp,'rls', [FLSTAR_MO])
@@ -2800,6 +2800,12 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
+                
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_d',timeStamp,'fLeafLitter',[tltrleafrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_d',timeStamp,'fStemLitter',[tltrstemrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',[tltrrootrow(i,m,:)])
+               
+
                 !do k = 1,iccp2
                 !  call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_d',timeStamp,'cLitterperlay',[litrmassrow(i,m,k,:)])
                 !  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_d',timeStamp,'cSoilperlay',[soilcmasrow(i,m,k,:)])
@@ -4849,6 +4855,7 @@ contains
     ch4soills_yr_t        =>ctem_tile_yr%ch4soills_yr_t,           & !< real, dimension(:,:) :
     veghght_yr_t          =>ctem_tile_yr%veghght_yr_t,             & !< real, dimension(:,:) :
     peatdep_yr_t          =>ctem_tile_yr%peatdep_yr_t,             & !< real, dimension(:,:) :
+    peatSoilC_yr_t        =>ctem_tile_yr%peatSoilC_yr_t,           & !< real, dimension(:,:) :
     fProductDecomp_yr_t   =>ctem_tile_yr%fProductDecomp_yr_t,      & !< real, dimension(:,:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
     bnf_tot_yr_t        =>ctem_tile_yr%bnf_tot_yr_t,               & !< real, dimension(:,:) :
@@ -4976,6 +4983,7 @@ contains
     fcancmxrow        => vrot%fcancmx,                             & !< real, dimension(:,:,:) :
     veghghtrow        => vrot%veghght,                             & !< real, dimension(:,:,:) :
     peatdeprow        => vrot%peatdep,                             & !< real, dimension(:,:) :
+    peatSoilC        => vrot%peatSoilC,                            & !< real, dimension(:,:) :
 
     bnftotrow        => vrot%bnf_tot,                           & !< real, dimension(:,:,:)   :
     bnfsCvegrow      => vrot%bnf_s_Cveg,                        & !< real, dimension(:,:,:)   :
@@ -5108,6 +5116,7 @@ contains
     ch4soills_yr_g        =>ctem_grd_yr%ch4soills_yr_g,            & !< real, dimension(:) :
     veghght_yr_g          =>ctem_grd_yr%veghght_yr_g,              & !< real, dimension(:) :
     peatdep_yr_g          =>ctem_grd_yr%peatdep_yr_g,              & !< real, dimension(:) :
+    peatSoilC_yr_g        =>ctem_grd_yr%peatSoilC_yr_g,            & !< real, dimension(:) :
     cProduct_yr_g         =>ctem_grd_yr%cProduct_yr_g,             & !< real, dimension(:) : Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
     nProduct_yr_g         =>ctem_grd_yr%nProduct_yr_g,             & !< real, dimension(:) : Nitrogen in the LUC product pools (litter and soil N iccp2 position) \f$[g N m^{-2}]\f$
     fProductDecomp_yr_g   =>ctem_grd_yr%fProductDecomp_yr_g,       & !< real, dimension(:) : Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
@@ -5294,6 +5303,7 @@ contains
         end if
 
       peatdep_yr_t(i,m) = peatdeprow(i,m)      ! YW September 04,2015
+      peatSoilC_yr_t(i,m) = peatSoilC(i,m)     !s.r.c added peat carbon output
 
       !> Accumulate the variables at the per tile level
       ! lterm_yr_t(i,m) = lterm_yr_t(i,m) + ltermrow(i,m) * oneOverDPY
@@ -5377,6 +5387,7 @@ contains
         end do ! j 
 
         peatdep_yr_g(i) = peatdep_yr_g(i) + peatdep_yr_t(i,m) * farerot(i,m)    ! YW September 04,2015
+        peatSoilC_yr_g(i) = peatSoilC_yr_g(i) + peatSoilC_yr_t(i,m) * farerot(i,m)    !s.r.c added peat carbon output
 
         do k = 1,ignd
           litrmass_yr(i,m,iccp1,k) = litrmassrow(i,m,iccp1,k)
@@ -5838,6 +5849,9 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_yr_g',timeStamp,'fNnetland',[fNnetland_yr_g(i)])
       end if ! Ncycle
 
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'peatdep_yr_g' ,timeStamp,'peatdep', [peatdep_yr_g(i)]) !s.r.c added peat depth output
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'peatSoilC_yr_g' ,timeStamp,'peatSoilC', [peatSoilC_yr_g(i)]) !s.r.c added peat carbon output
+      
       call writeOutput1D(lonLocalIndex,latLocalIndex,'litrMassPerLay_yr_g',timeStamp,'cLitterperlay',[litrmass_yr_g(i,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_yr_g',timeStamp,'cSoilperlay',[soilcmas_yr_g(i,:)])
 
@@ -6136,6 +6150,9 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr_t',timeStamp,'nimmobil_no3',[nimmobil_no3_yr_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'fNnetland_yr_t',timeStamp,'fNnetland',[fNnetland_yr_t(i,:)])
           end if ! Ncycle
+
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'peatdep_yr_t' ,timeStamp,'peatdep', [peatdep_yr_t(i,:)]) !s.r.c added peat depth output
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'peatSoilC_yr_t' ,timeStamp,'peatSoilC', [peatSoilC_yr_t(i,:)]) !s.r.c added peat carbon output
 
           if (transientOBSWETF .or. fixedYearOBSWETF /= - 9999) then
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_yr_t' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_yr_t(i,:)])

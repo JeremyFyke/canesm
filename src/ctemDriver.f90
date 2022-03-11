@@ -45,7 +45,7 @@ contains
                    lygleafmasmax, lystemmassmax, lyrootmassmax, & ! In/ Out
                    tymaxlai, vgbiomas, & ! In/ Out
                    gavgltms, gavgscms, stmhrlos, slai, & ! In/ Out
-                   bmasveg, cmasvegc, colddays, rothrlos, & ! In/ Out
+                   bmasveg, cmasvegc, colddays_leaffall, colddays_harvest, rothrlos, & ! In/ Out
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
                    Cmossmas, litrmsmoss, peatdep, peatSoilC, fcancmx, &! In/ Out
                    geremort, intrmort, pstemmass, pgleafmass, &! In/ Out
@@ -214,7 +214,8 @@ contains
     logical, intent(inout) :: inibioclim                    !< switch telling if bioclimatic parameters are being initialized from scratch (false)
     !< or being initialized from some spun up values(true).
     integer, dimension(ilg,icc), intent(inout) :: pandays   !< days with positive net photosynthesis (an) for use in the phenology subroutine
-    integer, dimension(ilg,2), intent(inout) :: colddays    !< cold days counter for tracking days below a certain temperature threshold for ndl dcd and crop pfts.
+    integer, dimension(ilg), intent(inout) :: colddays_leaffall !< cold days counter for tracking days below a certain temperature threshold for ndl dcd 
+    integer, dimension(ilg), intent(inout) :: colddays_harvest  !< cold days counter for tracking days below a certain temperature threshold for crops
     integer, dimension(ilg,icc), intent(inout) :: lfstatus  !< leaf phenology status
     real, dimension(ilg,icc), intent(inout) :: fcancmx      !< max. fractional coverage of CTEM's pfts, but this can be
     !< modified by land-use change,and competition between pfts
@@ -877,7 +878,7 @@ contains
                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
                   bleafmas, stemmass, stemmass_ns, stemmass_s, &! In/Out
                   rootmass, rootmass_ns, rootmass_s, &! In/Out
-                  lfstatus, pandays, colddays, lfthrs, & ! In/Out
+                  lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
                   tracerGLeafMass, tracerBLeafMass, & ! In/Out
                   re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
                   gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out

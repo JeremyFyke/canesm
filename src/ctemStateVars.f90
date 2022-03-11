@@ -223,6 +223,7 @@ module ctemStateVars
     !< a user-supplied input value.
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
+    character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
 
   end type ctem_switches
 
@@ -466,6 +467,10 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: armoss
     real, allocatable, dimension(:,:) :: peatdep
     real, allocatable, dimension(:,:) :: pdd
+    integer, allocatable, dimension(:,:) :: colddays_leaffall          !< cold days counter for tracking days below a certain
+    !< temperature threshold for ndl dcd tree.
+    integer, allocatable, dimension(:,:) :: colddays_harvest          !< cold days counter for tracking days below a certain
+    !< temperature threshold for crops.
 
     ! allocated with nlat,nmos,ican:
     real, allocatable, dimension(:,:,:) :: zolnc            !< lumped log of roughness length for class' 4 pfts
@@ -503,14 +508,13 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: soilnmas    !< soil organic nitrogen mass for individual PFTs + bare, \f$g N/m^2\f$
 
     ! allocated with nlat,nmos,{some number}:
-    integer, allocatable, dimension(:,:,:) :: colddays          !< cold days counter for tracking days below a certain
-    !< temperature threshold for ndl dcd and crop pfts.
     real, allocatable, dimension(:,:,:)  :: slopefrac          !< prescribed fraction of wetlands based on slope
     !< only(0.025,0.05,0.1,0.15,0.20,0.25,0.3 and 0.35 percent slope thresholds)
 
     ! allocated with nlat:
     real, allocatable, dimension(:)    :: dayl_max        !< maximum daylength for that location (hours)
     real, allocatable, dimension(:)    :: dayl            !< daylength for that location (hours)
+    real, allocatable, dimension(:)    :: grclarearow     !< area of the grid cell, \f$km^2\f$
 
     ! allocated with nlat,nmos,icc:
     real, allocatable, dimension(:,:,:) :: lygleafmasmax        !< last year maximum of the gleafmas
@@ -823,6 +827,10 @@ module ctemStateVars
     real, allocatable, dimension(:) :: annsrpls          !< annual water surplus (mm)
     real, allocatable, dimension(:) :: annpcp            !< annual precipitation (mm)
     real, allocatable, dimension(:) :: dry_season_length !< length of dry season (months)
+    integer, allocatable, dimension(:) :: colddays_leaffall !< cold days counter for tracking days below a certain
+    !< temperature threshold for ndl dcd.
+    integer, allocatable, dimension(:) :: colddays_harvest !< cold days counter for tracking days below a certain
+    !< temperature threshold for crop.
 
     ! These go into CTEM and are used to keep track of the bioclim limits.
     real, allocatable, dimension(:) :: tcurm     !< temperature of the current month (c)
@@ -844,8 +852,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: mm       !< colonization rate & mortality rate
 
     logical, allocatable, dimension(:,:) :: pftexist !< logical array indicating pfts exist (t) or not (f)
-    integer, allocatable, dimension(:,:) :: colddays !< cold days counter for tracking days below a certain
-    !< temperature threshold for ndl dcd and crop pfts.
     integer, allocatable, dimension(:,:) :: lfstatus !< leaf phenology status
     integer, allocatable, dimension(:,:) :: pandays  !< days with positive net photosynthesis (an) for use in
     !< the phenology subroutine
@@ -1629,6 +1635,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: ch4soills_yr_g !<
     real, allocatable, dimension(:) :: veghght_yr_g  !<
     real, allocatable, dimension(:) :: peatdep_yr_g  !<
+    real, allocatable, dimension(:) :: peatSoilC_yr_g  !<
     real, allocatable, dimension(:) :: cProduct_yr_g          !< Carbon in the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2}]\f$
     real, allocatable, dimension(:) :: nProduct_yr_g          !< Nitrogen in the LUC product pools (litter and soil N iccp2 position) \f$[g N m^{-2}]\f$
     real, allocatable, dimension(:) :: fProductDecomp_yr_g    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
@@ -1772,6 +1779,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: ch4soills_yr_t !<
     real, allocatable, dimension(:,:) :: veghght_yr_t  !<
     real, allocatable, dimension(:,:) :: peatdep_yr_t  !<
+    real, allocatable, dimension(:,:) :: peatSoilC_yr_t  !<
     real, allocatable, dimension(:,:) :: fProductDecomp_yr_t    !< Respiration of carbon from the LUC product pools (litter and soil C iccp2 position) \f$[kg C m^{-2} s^{-1}]\f$
 
     ! allocated with nlat, nmos, ignd:
@@ -2059,6 +2067,8 @@ contains
              vrot%armoss(nlat,nmos), &
              vrot%peatdep(nlat,nmos), &
              vrot%pdd(nlat,nmos), &
+             vrot%colddays_leaffall(nlat,nmos), &
+             vrot%colddays_harvest(nlat,nmos), &
 
              tracer%tracerCO2rot(nlat,nmos), &
              tracer%mossCMassrot(nlat,nmos), &
@@ -2125,13 +2135,14 @@ contains
              tracer%soilCMassrot(nlat,nmos,iccp2,ignd), &
 
              ! allocated with nlat, nmos, {some number}:
-             vrot%colddays(nlat,nmos,2), &
              vrot%slopefrac(nlat,nmos,8), &
 
              ! allocated with nlat:
              vrot%dayl_max(nlat), &
              vrot%dayl(nlat), &
-             vgat%altotcount_ctm(nlat))
+             vrot%grclarearow(nlat), &
+             vgat%altotcount_ctm(nlat)) ! FLAG, EC: should be vrot?
+
 
     ! Now on to the veg_gat vars
 
@@ -2245,6 +2256,8 @@ contains
              tracer%mossCMassgat(ilg), &
              tracer%mossLitrMassgat(ilg), &
              tracer%tracerCO2gat(ilg), &
+             vgat%colddays_leaffall (ilg), &
+             vgat%colddays_harvest (ilg), &
 
              ! allocated with ilg, icc
              vgat%gleafmas (ilg,icc), &
@@ -2465,8 +2478,7 @@ contains
              ! allocated with ilg, icc, ignd:
              vgat%rmatctem (ilg,icc,ignd), &
 
-             ! allocated with ilg, icc, {some number}:
-             vgat%colddays (ilg,2), &
+             ! allocated with ilg, icc, {some number}:             
              vgat%slopefrac (ilg,8), &
              vgat%tmonth (12,ilg), &
 
@@ -3052,6 +3064,7 @@ contains
              ctem_grd_yr%ch4soills_yr_g (nlat), &
              ctem_grd_yr%veghght_yr_g (nlat), &
              ctem_grd_yr%peatdep_yr_g (nlat), &
+             ctem_grd_yr%peatSoilC_yr_g (nlat), & 
              ctem_grd_yr%cProduct_yr_g (nlat), &
              ctem_grd_yr%nProduct_yr_g (nlat), &
              ctem_grd_yr%fProductDecomp_yr_g (nlat), &
@@ -3181,6 +3194,7 @@ contains
              ctem_tile_yr%ch4soills_yr_t (nlat,nmos), &
              ctem_tile_yr%veghght_yr_t (nlat,nmos), &
              ctem_tile_yr%peatdep_yr_t (nlat,nmos), &
+             ctem_tile_yr%peatSoilC_yr_t (nlat,nmos), &
              ctem_tile_yr%fProductDecomp_yr_t (nlat,nmos), &
              ctem_tile_yr%litrfall_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_tot_yr_t (nlat,nmos), &
@@ -3287,6 +3301,7 @@ contains
     vrot%anmoss     = 0.0
     vrot%armoss     = 0.0
     vrot%peatdep    = 0.0
+    vrot%peatSoilC  = 0.0
     vrot%pdd        = 0.0
 
     vrot%ZOLNC      = 0.0
@@ -4034,6 +4049,7 @@ contains
       ctem_grd_yr%ch4WetDyn_yr_g(i)  = 0.0
       ctem_grd_yr%ch4soills_yr_g(i)  = 0.0
       ctem_grd_yr%peatdep_yr_g(i)  = 0.0
+      ctem_grd_yr%peatSoilC_yr_g(i)  = 0.0
       ctem_grd_yr%cProduct_yr_g(i)  = 0.0
       ctem_grd_yr%nProduct_yr_g(i)  = 0.0
       ctem_grd_yr%fProductDecomp_yr_g(i)  = 0.0
@@ -4165,6 +4181,7 @@ contains
         ctem_tile_yr%ch4WetDyn_yr_t(i,m)  = 0.0
         ctem_tile_yr%ch4soills_yr_t(i,m)  = 0.0
         ctem_tile_yr%peatdep_yr_t(i,m)  = 0.0
+        ctem_tile_yr%peatSoilC_yr_t(i,m)  = 0.0
         ctem_tile_yr%fProductDecomp_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_tot_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_s_Cveg_yr_t(i,m) = 0.0

@@ -88,6 +88,7 @@ module modelStateDrivers
   character(80) :: depVarName                     !> Name of variable in file
   integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
   character(80) :: obswetVarName                  !> Name of variable in file
+  integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
 
@@ -106,13 +107,13 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, nlat, ignd, ilg  ! These are set in this subroutine !
-    use outputManager, only : myDomain
+    use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
+    use outputManager, only : myDomain, writeStaticVars
 
     implicit none
 
     ! Local vars
-    integer, allocatable, dimension(:,:) :: mask
+    real, allocatable, dimension(:,:) :: mask
     integer :: i, j
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
@@ -155,7 +156,9 @@ contains
     fixedYearLUC            => c_switch%fixedYearLUC,         & !< integer: 
     fixedYearFER            => c_switch%fixedYearFER,         & !< integer: 
     fixedYearDEP            => c_switch%fixedYearDEP,         & !< integer: 
-    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF      & !< integer: 
+    fixedYearOBSWETF        => c_switch%fixedYearOBSWETF,     & !< integer: 
+    isnoalb                 => c_switch%isnoalb,              & !< integer: 
+    alb4BandParamsFile      => c_switch%alb4BandParamsFile    & !< character(350):
     )
 
     ! ------------
@@ -334,15 +337,15 @@ contains
     !> Retrieve the number of soil layers (set ignd !)
     ignd = ncGetDimLen(initid, 'layer')
 
-    !> Grab the model domain. We use GC since it is the land cells we want to run the model over.
-    !! the 'Mask' variable is all land (but we don't run over Antarctica).
+    !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
+    !! the 'Mask' variable is all land.
     allocate(mask(myDomain%cntx,myDomain%cnty))
-    mask = ncGet2DVar(initid, 'GC', start = [myDomain%srtx,myDomain%srty], &
+    mask = ncGet2DVar(initid, 'FLND', start = [myDomain%srtx,myDomain%srty], &
            count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
     myDomain%LandCellCount = 0
     do i = 1,myDomain%cntx
       do j = 1,myDomain%cnty
-        if (mask(i,j) == - 1) then
+        if (mask(i,j) > zero) then  ! Can choose a higher threshold but set to model default zero for now.
           ! print*, "(", i, ",", j, ") or (", myDomain%allLonValues(i + myDomain%srtx - 1) &
           ! , ",", myDomain%allLatValues(j + myDomain%srty - 1), ") is land"
           myDomain%LandCellCount = myDomain%LandCellCount + 1
@@ -405,7 +408,7 @@ contains
     nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
               count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
     nmos = maxval(nmarray)
-
+    
     !> Determine the size of ilg which is nlat times nmos
 
     ilg = nlat * nmos
@@ -422,6 +425,12 @@ contains
     call ncPutAtt(rsid,nf90_global,'row_bounds',charvalues = trim(row_bounds))
     call ncEndDef(rsid)
     
+    !> If using the four band albedo parameterization, open the file containing the look up table for the 
+    !! parameters.
+    if (isnoalb == 1) then 
+      albid = ncOpen(alb4BandParamsFile,nf90_nowrite)
+    end if 
+
     if (ctem_on) then
       co2id = ncOpen(CO2File,nf90_nowrite)
       call checkTimeUnits(co2id,CO2File)  ! Check that the file has the expected time units      
@@ -506,6 +515,13 @@ contains
     call checkTimeUnits(metPresId,metFilePres)  ! Check that the file has the expected time units      
     metPresVarName = ncGetVarName(metPresId)
 
+
+    ! Lastly, create an output file for the model domain (FLND) so that it is readily
+    ! accessible for plotting/processing model outputs.
+    call writeStaticVars('sftlf', 'Percentage of the grid cell occupied by land (including lakes)', '%', mask * 100.)
+
+    deallocate(mask)
+
     end associate
   end subroutine read_modelsetup
 
@@ -527,7 +543,7 @@ contains
     use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, pi, crop, TFREZ, &
                                RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
                                albdif_lut, albdir_lut, trandif_lut, trandir_lut, &
-                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut
+                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, zero
 
     implicit none
 
@@ -538,9 +554,9 @@ contains
 
     integer :: i, m, j, n
     real :: bots
-    integer :: ipnt, albdim
-    integer :: isalb, ismu, isgs, iswe, ibc
-    real, dimension(:,:,:), allocatable :: tmpalb
+    ! integer :: ipnt !, albdim
+    ! integer :: isalb, ismu, isgs, iswe, ibc
+    ! real, dimension(:,:,:), allocatable :: tmpalb
 
     ! Associate names with variables defined in derived types.
     associate( &
@@ -614,6 +630,7 @@ contains
     bnf_natrow        => vrot%bnf_nat,                  & !< real, dimension(:,:,:) :natural bnf (\f$g N/m^2/d\f$) 
     bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :anthropogenic bnf (\f$g N/m^2/d\f$) 
     soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
+    grclarearow       => vrot%grclarearow,              & !< real, dimension(:)     : area of the grid cell, \f$km^2\f$ 
     flhrlossrow        => vrot%flhrloss,                   & !< real, dimension(:,:) : 
     flhrloss_nsrow  => vrot%flhrloss_ns,                & !< real, dimension(:,:) : 
     flhrloss_srow   => vrot%flhrloss_s,                 & !< real, dimension(:,:) : 
@@ -624,14 +641,13 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
     co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) :
 
-
-    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : area of the grid cell, \f$km^2\f$ 
     tracerGLeafMass   => tracer%gLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
     tracerBLeafMass   => tracer%bLeafMassrot,           & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
     tracerStemMass    => tracer%stemMassrot,            & !< real, dimension(:,:,:) : Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
@@ -654,7 +670,7 @@ contains
     GRKFROT           => class_rot%GRKFROT,             & !< real, dimension(:,:)   : 
     WFSFROT           => class_rot%WFSFROT,             & !< real, dimension(:,:)   : 
     WFCIROT           => class_rot%WFCIROT,             & !< real, dimension(:,:)   : 
-    MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
+    !MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
     DELZ              => class_gat%DELZ,                & !< real, dimension(:)     : 
     ZBOT              => class_gat%ZBOT,                & !< real, dimension(:)     : 
     SANDROT           => class_rot%SANDROT,             & !< real, dimension(:,:,:) : 
@@ -673,7 +689,7 @@ contains
     ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
     RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
     GROROT            => class_rot%GROROT,              & !< real, dimension(:,:)   : 
-    GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     ALVCROT           => class_rot%ALVCROT,             & !< real, dimension(:,:,:) : 
     ALICROT           => class_rot%ALICROT,             & !< real, dimension(:,:,:) : 
     PAMNROT           => class_rot%PAMNROT,             & !< real, dimension(:,:,:) : 
@@ -706,9 +722,7 @@ contains
       GGEOROW(i) = 0.0
     end do
 
-    !> GCROW,the GCM surface descriptor variable.  For land surfaces (including inland water) it has a value of -1.
-
-    GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
+    !GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -728,7 +742,7 @@ contains
     ALBSROT = ncGet2DVar(initid, 'ALBS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     RHOSROT = ncGet2DVar(initid, 'RHOS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     GROROT = ncGet2DVar(initid, 'GRO', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+    !MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     maxAnnualActLyr = ncGet2DVar(initid, 'maxAnnualActLyr', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     LNZ0ROT = ncGet3DVar(initid, 'LNZ0', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
     ALVCROT = ncGet3DVar(initid, 'ALVC', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
@@ -775,59 +789,59 @@ contains
       ZBOT(n) = bots
     end do
 
-    if (isnoalb == 1) then
-      ! Read in the look up table that is used by the four-band albedo parameterization
+    ! if (isnoalb == 1) then
+    !   ! Read in the look up table that is used by the four-band albedo parameterization
 
-      ! Determine the size of the arrays to be read in.
-      albdim = NSWE * NREFF * NSMU * NSALB * NBC
-      allocate(tmpalb(4,4,albdim))
+    !   ! Determine the size of the arrays to be read in.
+    !   albdim = NSWE * NREFF * NSMU * NSALB * NBC
+    !   allocate(tmpalb(4,4,albdim))
 
-      ! Diffuse albedo
-      tmpalb(1,1,:) = ncGet1DVar(initid, 'albedoDiffuse1', start = [1], count = [albdim])
-      tmpalb(1,2,:) = ncGet1DVar(initid, 'albedoDiffuse2', start = [1], count = [albdim])
-      tmpalb(1,3,:) = ncGet1DVar(initid, 'albedoDiffuse3', start = [1], count = [albdim])
-      tmpalb(1,4,:) = ncGet1DVar(initid, 'albedoDiffuse4', start = [1], count = [albdim])
+    !   ! Diffuse albedo
+    !   tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
+    !   tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
+    !   tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
+    !   tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
 
-      ! Direct albedo
-      tmpalb(2,1,:) = ncGet1DVar(initid, 'albedoDirect1', start = [1], count = [albdim])
-      tmpalb(2,2,:) = ncGet1DVar(initid, 'albedoDirect2', start = [1], count = [albdim])
-      tmpalb(2,3,:) = ncGet1DVar(initid, 'albedoDirect3', start = [1], count = [albdim])
-      tmpalb(2,4,:) = ncGet1DVar(initid, 'albedoDirect4', start = [1], count = [albdim])
+    !   ! Direct albedo
+    !   tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
+    !   tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
+    !   tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
+    !   tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
 
-      ! Diffuse transmissivity
-      tmpalb(3,1,:) = ncGet1DVar(initid, 'transmisDiffuse1', start = [1], count = [albdim])
-      tmpalb(3,2,:) = ncGet1DVar(initid, 'transmisDiffuse2', start = [1], count = [albdim])
-      tmpalb(3,3,:) = ncGet1DVar(initid, 'transmisDiffuse3', start = [1], count = [albdim])
-      tmpalb(3,4,:) = ncGet1DVar(initid, 'transmisDiffuse4', start = [1], count = [albdim])
+    !   ! Diffuse transmissivity
+    !   tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
+    !   tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
+    !   tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
+    !   tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
 
-      ! Direct transmissivity
-      tmpalb(4,1,:) = ncGet1DVar(initid, 'transmisDirect1', start = [1], count = [albdim])
-      tmpalb(4,2,:) = ncGet1DVar(initid, 'transmisDirect2', start = [1], count = [albdim])
-      tmpalb(4,3,:) = ncGet1DVar(initid, 'transmisDirect3', start = [1], count = [albdim])
-      tmpalb(4,4,:) = ncGet1DVar(initid, 'transmisDirect4', start = [1], count = [albdim])
+    !   ! Direct transmissivity
+    !   tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
+    !   tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
+    !   tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
+    !   tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
 
-      do i = 1,nbnd_lut
-        ipnt = 1
-        do isalb = 1,nsalb ! nsfa
-          do ismu = 1,nsmu
-            do isgs = 1,nreff ! nsgs
-              do iswe = 1,nswe
-                do ibc = 1,nbc
-                  albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
-                  albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
-                  trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
-                  trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
-                  ipnt = ipnt + 1
-                end do ! ibc
-              end do ! iswe
-            end do ! isgs
-          end do ! ismu
-        end do ! isalb
-      end do ! nbnd
+    !   do i = 1,nbnd_lut
+    !     ipnt = 1
+    !     do isalb = 1,nsalb ! nsfa
+    !       do ismu = 1,nsmu
+    !         do isgs = 1,nreff ! nsgs
+    !           do iswe = 1,nswe
+    !             do ibc = 1,nbc
+    !               albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
+    !               albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
+    !               trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
+    !               trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
+    !               ipnt = ipnt + 1
+    !             end do ! ibc
+    !           end do ! iswe
+    !         end do ! isgs
+    !       end do ! ismu
+    !     end do ! isalb
+    !   end do ! nbnd
 
-      deallocate(tmpalb)
+    !   deallocate(tmpalb)
 
-    end if ! isnoalb
+    ! end if ! isnoalb
 
 
     if (.not. ctem_on) then
@@ -877,16 +891,20 @@ contains
          do m = 1,ignd - 1
            if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
-               write(*,*)' '
-               write(*,*)'For ground layer ',m+2,' and onwards ...'
-               write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
-               write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
-               write(*,*)' '
-               SANDROT(i,j,m+2:ignd) = -3.0
-               CLAYROT(i,j,m+2:ignd) = -3.0
-               ORGMROT(i,j,m+2:ignd) = -3.0
-               THLQROT(i,j,m+2:ignd) = 0.
-               THICROT(i,j,m+2:ignd) = 0.
+               if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
+                   any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
+                   any(THICROT(i,j,m+2:ignd) > zero)) then
+                  write(*,*)' '
+                  write(*,*)'For ground layer ',m+2,' and onwards ...'
+                  write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+                  write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+                  write(*,*)' '
+                  SANDROT(i,j,m+2:ignd) = -3.0
+                  CLAYROT(i,j,m+2:ignd) = -3.0
+                  ORGMROT(i,j,m+2:ignd) = -3.0
+                  THLQROT(i,j,m+2:ignd) = 0.
+                  THICROT(i,j,m+2:ignd) = 0.
+               end if 
              endif 
              exit
            end if
@@ -896,11 +914,12 @@ contains
 
     if (ctem_on) then
 
-      grclarea = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
+      grclarearow = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
 
-      do i = 1,nmos
-        grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
-      end do
+      ! FLAG: grclarearow is now gathered to grclarea
+      !do i = 1,nmos
+      !  grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
+      !end do
 
       slopefrac = ncGet3DVar(initid, 'slopefrac', start = [lonIndex,latIndex,1,1], count = [1,1,8,nmos], format = [nlat,nmos,8])
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -925,7 +944,7 @@ contains
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
+      !flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -935,7 +954,8 @@ contains
       tymaxlairow = ncGet3DVar(initid, 'tymaxlai', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       cfluxcgrow = ncGet2DVar(initid, 'cfluxcg', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       cfluxcsrow = ncGet2DVar(initid, 'cfluxcs', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-      colddaysrow = ncGet3DVar(initid, 'colddays', start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos], format = [nlat,nmos,2])
+      colddays_leaffallrow = ncGet2DVar(initid, 'colddays_leaffall', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+      colddays_harvestrow = ncGet2DVar(initid, 'colddays_harvest', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       co2i1cgrow = ncGet3DVar(initid, 'co2i1cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i1csrow = ncGet3DVar(initid, 'co2i1cs', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       co2i2cgrow = ncGet3DVar(initid, 'co2i2cg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -945,6 +965,7 @@ contains
       gleafmasrow = gleafmas_NSrow + gleafmassrow
       stemmassrow = stemmass_NSrow + stemmasssrow
       rootmassrow = rootmass_NSrow + rootmasssrow
+      flhrlossrow = flhrloss_nsrow + flhrloss_srow
 
       ! If a tracer is being used, read in those values.
       if (useTracer > 0) then
@@ -1128,7 +1149,7 @@ contains
     integer, intent(in) :: lonIndex, latIndex
 
     ! local
-    integer :: k
+    integer :: k,m
 
     ! Associate names with variables defined in derived types.
     associate( &
@@ -1161,7 +1182,8 @@ contains
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) :
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) :
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) : 
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) :
     co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) :
     co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) :
@@ -1276,8 +1298,7 @@ contains
       call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-
-      call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
+      !call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'stmhrlos', stmhrlosrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1288,16 +1309,20 @@ contains
       call ncPut3DVar(rsid, 'grwtheff', grwtheffrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'cfluxcg', cfluxcgrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut2DVar(rsid, 'cfluxcs', cfluxcsrow,start = [lonIndex,latIndex,1], count = [1,1,nmos])
-      call ncPut3DVar(rsid, 'colddays', real(colddaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,2,nmos])
+      call ncPut2DVar(rsid, 'colddays_leaffall', real(colddays_leaffallrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
+      call ncPut2DVar(rsid, 'colddays_harvest', real(colddays_harvestrow),start = [lonIndex,latIndex,1], count = [1,1,nmos])
       call ncPut3DVar(rsid, 'co2i1cg', co2i1cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i1cs', co2i1csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cg', co2i2cgrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'co2i2cs', co2i2csrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      
-      do k = 1,ignd
-        call ncPut3DVar(rsid, 'litrmass', litrmassrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-        call ncPut3DVar(rsid, 'soilcmas', soilcmasrow(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+
+      do m = 1,nmos !s.r.c added outer nmos loop to ensure tiles are written in correct order       
+        do k = 1,ignd
+          call ncPut2DVar(rsid, 'litrmass', litrmassrow(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+          call ncPut2DVar(rsid, 'soilcmas', soilcmasrow(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+        end do
       end do
+
       call ncPut3DVar(rsid, 'lfstatus', real(lfstatusrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'pandays', real(pandaysrow),start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut2DVar(rsid, 'Cmossmas', Cmossmas,start = [lonIndex,latIndex,1], count = [1,1,nmos])
@@ -1312,9 +1337,11 @@ contains
         call ncPut3DVar(rsid, 'tracerBLeafMass', tracerBLeafMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
         call ncPut3DVar(rsid, 'tracerStemMass', tracerStemMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
         call ncPut3DVar(rsid, 'tracerRootMass', tracerRootMass,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-        do k = 1,ignd
-          call ncPut3DVar(rsid, 'tracerLitrMass', tracerLitrMass(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
-          call ncPut3DVar(rsid, 'tracerSoilCMass', tracerSoilCMass(:,:,:,k),start = [lonIndex,latIndex,1,k,1], count = [1,1,iccp2,1,nmos])
+        do m = 1,nmos !s.r.c added outer nmos loop to ensure tiles are written in correct order
+          do k = 1,ignd
+            call ncPut2DVar(rsid, 'tracerLitrMass', tracerLitrMass(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+            call ncPut2DVar(rsid, 'tracerSoilCMass', tracerSoilCMass(:,m,:,k),start = [lonIndex,latIndex,1,k,m], count = [1,1,iccp2,1,1])
+          end do
         end do
         call ncPut2DVar(rsid, 'tracerMossCMass', tracerMossCMass,start = [lonIndex,latIndex,1], count = [1,1,nmos])
         call ncPut2DVar(rsid, 'tracerMossLitrMass', tracerMossLitrMass,start = [lonIndex,latIndex,1], count = [1,1,nmos])
@@ -1368,14 +1395,15 @@ contains
   !! @{
   !>  Read in a model input from a netcdf file and store the file's time array
   !! as well as the input values into memory.
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine getInput (inputRequested, longitude, latitude, projLonInd, projLatInd)
 
     use fileIOModule
     use generalUtils,  only : findLeapYears
     use ctemStateVars, only : c_switch, vrot, tracer
-    use classicParams, only : icc, nmos
+    use classicParams, only : icc, nmos, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
+                              albdif_lut, albdir_lut, trandif_lut, trandir_lut
     !use outputManager, only : checkForTime
     use tracerModule, only : convertTracerUnits
 
@@ -1395,6 +1423,9 @@ contains
     real(r8) :: startTime, endTime
     logical :: dummyVar
     integer :: lastDOY
+    integer :: ipnt, albdim
+    real, dimension(:,:,:), allocatable :: tmpalb
+    integer :: isalb, ismu, isgs, iswe, ibc
 
     associate( &
     readMetStartYear => c_switch%readMetStartYear,      & !< integer: First year of meteorological forcing to read in from the met file 
@@ -1448,7 +1479,6 @@ contains
       lengthOfFile = ncGetDimLen(co2id, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(CO2id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(CO2id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1461,7 +1491,6 @@ contains
       if (transientCO2) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain first requested year')
 
@@ -1469,7 +1498,6 @@ contains
         ! in this case metloop is >1 but transientCO2 is true. So grab the full length of the CO2 file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1487,7 +1515,6 @@ contains
         CO2Time = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCO2))
         arrindex = fndloc(fileTime,real(fixedYearCO2,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CO2 file does not contain requested year')
 
@@ -1505,7 +1532,6 @@ contains
       allocate(fileTime(lengthOfFile))
       allocate(tracerCO2Time(lengthOfFile))
 
-      !fileTime = ncGet1DVar(tracerCO2id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(tracerCO2id, 'time', start = 1, count = lengthOfFile)
 
       if (useTracer == 2) then
@@ -1537,7 +1563,6 @@ contains
 
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,real(tracerCO2Time),real(fixedYearCO2))
         arrindex = fndloc(tracerCO2Time,readMetStartYear,1)
         if (arrindex == 0) stop ('getInput says: The tracer CO2 file does not contain requested year')
 
@@ -1557,7 +1582,6 @@ contains
       lengthOfFile = ncGetDimLen(ch4id, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(ch4id, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(ch4id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1569,14 +1593,12 @@ contains
 
       if (transientCH4) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain first requested year')
         ! Sometimes it is correct to have transient CH4 but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientCH4 is true. So grab the full length of the CH4 file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1594,7 +1616,6 @@ contains
         CH4Time = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearCH4))
         arrindex = fndloc(fileTime,real(fixedYearCH4,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The CH4 file does not contain requested year')
 
@@ -1611,7 +1632,6 @@ contains
       lengthOfFile = ncGetDimLen(popid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(popid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(popid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1632,14 +1652,12 @@ contains
 
       if (transientPOPD) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain first requested year')
         ! Sometimes it is correct to have transient POPD but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but transientPOPD is true. So grab the full length of the POPD file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1657,7 +1675,6 @@ contains
         POPDTime = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearPOPD))
         arrindex = fndloc(fileTime,real(fixedYearPOPD,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The POPD file does not contain requested year')
 
@@ -1672,7 +1689,6 @@ contains
       lengthOfFile = ncGetDimLen(lghtid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(lghtid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(lghtid, 'time', start = 1, count = lengthOfFile)
 
       ! The lightning file is daily (expected format is "day as %Y%m%d.%f")
@@ -1701,10 +1717,8 @@ contains
         startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
-        !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
         arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
@@ -1721,7 +1735,6 @@ contains
         ! Assume we are grabbing from day 1
         startTime = real(fixedYearLGHT,kind=r8) * 10000. + 1. * 100. + 1.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain requested year')
 
@@ -1746,7 +1759,6 @@ contains
       lengthOfFile = ncGetDimLen(lucid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(lucid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(lucid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1771,14 +1783,12 @@ contains
 
       if (lnduseon) then
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain first requested year')
         ! Sometimes it is correct to have transient LUC but otherwise have constant conditiions (recycling MET),
         ! in this case metloop is >1 but lnduseon is true. So grab the full length of the LUC file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1795,7 +1805,6 @@ contains
         LUCTime = int(fileTime(arrindex:arrindex2))
       else
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearLUC))
         arrindex = fndloc(fileTime,real(fixedYearLUC,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The LUC file does not contain requested year')
 
@@ -1814,7 +1823,6 @@ contains
       lengthOfFile = ncGetDimLen(obswetid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(obswetid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(obswetid, 'time', start = 1, count = lengthOfFile)
 
       ! The obswetf file is daily (expected format is "day as %Y%m%d.%f")
@@ -1841,10 +1849,8 @@ contains
         startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
         endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
 
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain first requested day')
-        !arrindex2 = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=endTime)
         arrindex2 = fndloc(fileTime,endTime,1)
         if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
         ntimes = arrindex2 - arrindex + 1
@@ -1862,7 +1868,6 @@ contains
         startTime = real(fixedYearOBSWETF,kind=r8) * 10000. + 1. * 100. + 1.
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,timeWritten64=fileTime64,timeStamp64=startTime)
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain requested year')
 
@@ -1886,7 +1891,6 @@ contains
       lengthOfFile = ncGetDimLen(ferid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(ferid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(ferid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1908,7 +1912,6 @@ contains
       if (fertilizeron .and. transientFER) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
 
@@ -1916,7 +1919,6 @@ contains
         ! in this case metloop is >1 but transientFER is true. So grab the full length of the FER file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1935,7 +1937,6 @@ contains
       else
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearFER))
         arrindex = fndloc(fileTime,real(fixedYearFER,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The FER file does not contain first requested year')
         ! We read in only the suggested year
@@ -1949,7 +1950,6 @@ contains
       lengthOfFile = ncGetDimLen(depid, 'time')
       allocate(fileTime(lengthOfFile))
 
-      !fileTime = ncGet1DVar(depid, 'time', start = [1], count = [lengthOfFile])
       fileTime = ncGetTime(depid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
@@ -1971,7 +1971,6 @@ contains
       if (depositionon .and. transientDEP) then
 
         ! Find the requested years in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(readMetStartYear))
         arrindex = fndloc(fileTime,real(readMetStartYear,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
 
@@ -1979,7 +1978,6 @@ contains
         ! in this case metloop is >1 but transientDEP is true. So grab the full length of the DEP file rather than only
         ! the years requested for the met.
         if (metLoop == 1) then
-          !arrindex2 = checkForTime(lengthOfFile,fileTime,real(readMetEndYear))
           arrindex2 = fndloc(fileTime,real(readMetEndYear,kind=r8),1)
         else
           arrindex2 = lengthOfFile
@@ -1998,7 +1996,6 @@ contains
       else
 
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthOfFile,fileTime,real(fixedYearDEP))
         arrindex = fndloc(fileTime,real(fixedYearDEP,kind=r8),1)
         if (arrindex == 0) stop ('getInput says: The DEP file does not contain first requested year')
         ! We read in only the suggested year
@@ -2006,6 +2003,59 @@ contains
         ndepositrow(:,i) = ncGet1DVar(depid, trim(depVarName), start = [lonloc,latloc,arrindex], count = [1,1,1])
 
       end if
+
+    case ('FourBandAlbedo') ! Four-band albedo parameters
+
+      ! Read in the look up table that is used by the four-band albedo parameterization
+
+      ! Determine the size of the arrays to be read in.
+      albdim = NSWE * NREFF * NSMU * NSALB * NBC
+      allocate(tmpalb(4,4,albdim))
+
+      ! Diffuse albedo
+      tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
+      tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
+      tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
+      tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
+
+      ! Direct albedo
+      tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
+      tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
+      tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
+      tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
+
+      ! Diffuse transmissivity
+      tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
+      tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
+      tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
+      tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
+
+      ! Direct transmissivity
+      tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
+      tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
+      tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
+      tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
+
+      do i = 1,nbnd_lut
+        ipnt = 1
+        do isalb = 1,nsalb ! nsfa
+          do ismu = 1,nsmu
+            do isgs = 1,nreff ! nsgs
+              do iswe = 1,nswe
+                do ibc = 1,nbc
+                  albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
+                  albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
+                  trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
+                  trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
+                  ipnt = ipnt + 1
+                end do ! ibc
+              end do ! iswe
+            end do ! isgs
+          end do ! ismu
+        end do ! isalb
+      end do ! nbnd
+
+      deallocate(tmpalb)
 
     case default
       stop ('Specify an input kind for getInput')
@@ -2023,11 +2073,10 @@ contains
   !> \ingroup modelstatedrivers_updateInput
   !! @{
   !> Update the input field variable based on the present model timestep
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
-    !use outputManager, only : checkForTime
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
     use classicParams, only : nmos
     use generalUtils,  only : abandonCell
@@ -2069,10 +2118,7 @@ contains
 
     case ('CO2')
 
-      !lengthTime = size(CO2Time)
-      
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(CO2Time),real(yearNeeded))
       arrindex = fndloc(CO2Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2084,10 +2130,7 @@ contains
 
     case ('tracerCO2')
 
-      !lengthTime = size(tracerCO2Time)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(tracerCO2Time),real(yearNeeded))
       arrindex = fndloc(tracerCO2Time,yearNeeded,1)
 
       if (arrindex == 0) then
@@ -2103,10 +2146,7 @@ contains
 
     case ('CH4')
 
-      !lengthTime = size(CH4Time)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(CH4Time),real(yearNeeded))
       arrindex = fndloc(CH4Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2118,10 +2158,7 @@ contains
 
     case ('POPD')
 
-      !lengthTime = size(POPDTime)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(POPDTime),real(yearNeeded))
       arrindex = fndloc(POPDTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2133,10 +2170,7 @@ contains
 
     case ('LUC')
 
-      !lengthTime = size(LUCTime)
-
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,real(LUCTime),real(yearNeeded))
       arrindex = fndloc(LUCTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2150,9 +2184,7 @@ contains
 
     case ('FER') ! Nitrogen Fertilizer
       if (fertilizeron .and. transientFER) then
-        !lengthTime = size(FERTime)
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthTime,real(FERTime),real(yearNeeded))
         arrindex = fndloc(FERTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
@@ -2164,9 +2196,7 @@ contains
       end if
     case ('DEP') ! Nitrogen Deposition
       if (depositionon .and. transientDEP) then ! Deposition
-        !lengthTime = size(DEPTime)
         ! Find the requested year in the file.
-        !arrindex = checkForTime(lengthTime,real(DEPTime),real(yearNeeded))
         arrindex = fndloc(DEPTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
@@ -2182,8 +2212,6 @@ contains
       ! This file is daily so we need to find the day we are looking for.
       ! imonth is starting at 0 so add 1 always.
 
-      !lengthTime = size(LGHTTime)
-
       if (transientLGHT) then
         LGHTTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
       else ! we only need the day
@@ -2191,7 +2219,6 @@ contains
       end if
 
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,timeWritten64=LGHTTime,timeStamp64=LGHTTimeNow)
       arrindex = fndloc(LGHTTime,LGHTTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') LGHTTimeNow
@@ -2210,8 +2237,6 @@ contains
       ! This file is daily so we need to find the day we are looking for.
       ! imonth is starting at 0 so add 1 always.
 
-      !lengthTime = size(OBSWETFTime)
-
       if (transientOBSWETF) then
         OBSWTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
       else ! we only need the day
@@ -2219,7 +2244,6 @@ contains
       end if
 
       ! Find the requested year in the file.
-      !arrindex = checkForTime(lengthTime,timeWritten64=OBSWETFTime,timeStamp64=OBSWTimeNow)
       arrindex = fndloc(OBSWETFTime,OBSWTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
@@ -2249,7 +2273,7 @@ contains
   !> Read in the meteorological input from a netcdf file
   !! It is **very** important that the files are chunked correctly (for global and regional runs).
   !! There is an orders of magnitude slow-up otherwise !
-  !> @author Joe Melton
+  !> @author Joe Melton, Ed Chan
 
   subroutine getMet (longitude, latitude, nday, projLonInd, projLatInd)
 
@@ -2272,7 +2296,6 @@ contains
     integer :: lengthOfFile
     integer :: lonloc, latloc, i
     real(r8), dimension(:), allocatable :: fileTime
-    !real, dimension(:), allocatable :: tempTime
     integer :: validTimestep
     integer :: firstIndex, lastIndex
     real, dimension(5) :: firstTime, secondTime
@@ -2293,7 +2316,6 @@ contains
     ! across all met files!
     lengthOfFile = ncGetDimLen(metFssId, 'time')
     allocate(fileTime(lengthOfFile))
-    !fileTime = ncGet1DVar(metFssId, 'time', start = [1], count = [lengthOfFile])
     fileTime = ncGetTime(metFssId, 'time', start = 1, count = lengthOfFile)
 
     ! Construct the time bounds that we will look for in the file.
@@ -2314,23 +2336,6 @@ contains
       print * ,'as it appears to be in conflict with your met file'
       call errorHandler('modelStateDrivers:getMet', - 1)
     endif
-
-    ! Now we read in and append the metTime the timesteps from the time variable of the met file. This
-    ! uses the intrinsic move_alloc, but it simply appends to the array.
-    !allocate(metTime(0))
-    !validTimestep = 0
-    !firstIndex = 999999999 ! set to large value
-
-    !do i = 1,lengthOfFile
-    !  if (fileTime(i) >= timeStart .and. fileTime(i) <= timeEnd) then
-    !    validTimestep = validTimestep + 1
-    !    allocate(tempTime(validTimestep))
-    !    tempTime(1:validTimestep - 1) = metTime(1 : validTimestep - 1)
-    !    call move_alloc(tempTime,metTime)
-    !    metTime(validTimestep) = fileTime(i)
-    !    firstIndex = min(firstIndex,i)
-    !  end if
-    !end do
 
     ! Find the array indices closest to the given start/end times
     ! and use these to extract the times from the time variable of the met file.
@@ -2375,7 +2380,7 @@ contains
     
     ! It is extremely unlikely that met data would be in timesteps that are 
     ! fractions of  a second. So make sure to round to the nearest whole value 
-    metInputTimeStep = float(int(metInputTimeStep))
+    metInputTimeStep = float(nint(metInputTimeStep))
 
     ! Find the closest cell to our lon and lat
     if (.not. projectedGrid) then
@@ -2447,17 +2452,18 @@ contains
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
     fracFSFROW => class_rot%fracFSFROW, & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$ 
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
+    FDLROT => class_rot%FDLROT,      & !< real, dimension(:,:) : Downwelling longwave sky radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
     PRESROW => class_rot%PRESROW,     & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
-    FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
     VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
     VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
-    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
     )
 
     metDone = .false.
@@ -2518,14 +2524,15 @@ contains
 
     i = 1 ! always 1 offline
 
-    FSVHROW(I) = 0.5 * FSSROW(I)
-    FSIHROW(I) = 0.5 * FSSROW(I)
+    FDLROT(I,:) = FDLROW(I)
+    FSVHROW(I,:) = 0.5 * FSSROW(I)
+    FSIHROW(I,:) = 0.5 * FSSROW(I)
     TAROW(I) = TAROW(I) + TFREZ
     ULROW(I) = UVROW(I)
     VLROW(I) = 0.0
     VMODROW(I) = UVROW(I)
-    FSSBROL(I,1) = FSVHROW(I)
-    FSSBROL(I,2) = FSIHROW(I)
+    FSSBROL(I,:,1) = FSVHROW(I,:)
+    FSSBROL(I,:,2) = FSIHROW(I,:)
 
     !if (allocated(metfracFsf)) then
       ! If we have the diffuse radiation read in from an external file, we could assign it to the 

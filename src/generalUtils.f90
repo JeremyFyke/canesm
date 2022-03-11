@@ -12,6 +12,7 @@ module generalUtils
   public :: findWaterTable
   public :: calcEsat
   public :: findCloudiness
+  public :: makeDOYArray
   public :: findLeapYears
   public :: findPermafrostVars
   public :: parseTimeStamp
@@ -225,6 +226,36 @@ contains
       
   end function calcEsat
   !! @}
+
+  !---------------------------------------------------------------------------------------
+  !> \ingroup generalutils_makeDOYArray
+  !! @{
+  !> Create an array of the number of days in each year for the model run.
+  !! @author Joe Melton
+  !!
+  subroutine makeDOYArray(readMetStartYear, readMetEndYear, arrayDOYs)
+
+    implicit none
+
+    integer, intent(in)    :: readMetStartYear  !< First year of met read in
+    integer, intent(in)    :: readMetEndYear    !< Last year of met read in
+    integer, intent(inout) :: arrayDOYs(:)      !< Array to fill with last days of year
+
+    integer :: i, k
+    logical :: leapnow
+    integer :: lastDOY
+
+    k = 1
+    do i = readMetStartYear,readMetEndYear
+      call findLeapYears(i,leapnow,lastDOY)
+      arrayDOYs(k) = lastDOY
+      k = k + 1
+    end do
+
+  end subroutine makeDOYArray
+
+    !! @}
+
   !---------------------------------------------------------------------------------------
   !> \ingroup generalutils_findLeapYears
   !! @{
@@ -311,7 +342,7 @@ contains
     RADJROW => class_rot%RADJROW,    & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
     CSZROW => class_rot%CSZROW,      & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
-    XDIFFUS => class_rot%XDIFFUS,    & !< real, dimension(:) : Fraction of diffused radiation 
+    XDIFFUS => class_rot%XDIFFUS,    & !< real, dimension(:,:) : Fraction of diffused radiation 
     FCLOROW => class_rot%FCLOROW,    & !< real, dimension(:) : Fractional cloud cover [ ] 
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
     fracFSFROW => class_rot%fracFSFROW   & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ - ]\f$ 
@@ -331,20 +362,20 @@ contains
         ! There is no read in diffuse radiation field so we will construct the xdiffus using 
         ! precipitation and zenith angle
         if (prerow(i) > 0.) then
-          xdiffus(i) = 1.0
+          xdiffus(i,:) = 1.0
         else
-          xdiffus(i) = max(0.0,min(1.0 - 0.9 * cosz,1.0))
+          xdiffus(i,:) = max(0.0,min(1.0 - 0.9 * cosz,1.0))
         end if
       else 
         ! there is read-in fraction of incoming diffuse shortwave radiation so use it.
         if (fssrow(i) > 0.) then
-          xdiffus(i) = fracfsfrow(i)
+          xdiffus(i,:) = fracfsfrow(i)
         else
-          xdiffus(i) = 0.
+          xdiffus(i,:) = 0.
         end if 
       end if 
 
-      fclorow(i) = xdiffus(i)
+      fclorow(i) = xdiffus(i,1) ! all tiles are the same for offline
     end do
 
     end associate

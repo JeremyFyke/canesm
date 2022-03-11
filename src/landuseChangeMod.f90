@@ -599,15 +599,7 @@ contains
 
         !> if land use change has taken place then get fcanmxs for use by class based on the new fcancmxs
 
-        ! k1=0
         do j = 1,ican
-          ! if (j==1) then
-          !   k1 = k1 + 1
-          ! else
-          !   k1 = k1 + nol2pfts(j-1)
-          ! end if
-          ! k2 = k1 + nol2pfts(j) - 1
-          ! do m = k1,k2
           do m = reindexPFTs(j,1),reindexPFTs(j,2)
             fcanmx(i,j) = fcanmx(i,j) + fcancmx(i,m)
             barefrac(i) = barefrac(i) - fcancmx(i,m)
@@ -804,14 +796,11 @@ contains
         do j = 1,icc
           if (fraciord(i,j) == 1) then
             term = fcancmy(i,j)/fcancmx(i,j)
-            !gleafmas(i,j) = gleafmas(i,j) * term
             gleafmas_ns(i,j) = gleafmas_ns(i,j) * term
             gleafmas_s(i,j)  = gleafmas_s(i,j)  * term
             bleafmas(i,j) = bleafmas(i,j) * term
-            !stemmass(i,j) = stemmass(i,j) * term
             stemmass_ns(i,j) = stemmass_ns(i,j) *term
             stemmass_s(i,j)  = stemmass_s(i,j)  *term
-            !rootmass(i,j) = rootmass(i,j) * term
             rootmass_ns(i,j) = rootmass_ns(i,j) *term
             rootmass_s(i,j)  = rootmass_s(i,j)  *term
 
@@ -825,14 +814,11 @@ contains
               soilcmas(i,j,k)=soilcmas(i,j,k)*term
             end do 
             if (Ncycle_on) then
-               !ngleafmas(i,j)   = ngleafmas(i,j)   * term
                ngleafmas_ns(i,j)= ngleafmas_ns(i,j)* term
                ngleafmas_s(i,j) = ngleafmas_s(i,j) * term
                nbleafmas(i,j)   = nbleafmas(i,j)   * term
-               !nstemmass(i,j)   = nstemmass(i,j)   * term
                nstemmass_ns(i,j)= nstemmass_ns(i,j)* term
                nstemmass_s(i,j) = nstemmass_s(i,j) * term
-               !nrootmass(i,j)   = nrootmass(i,j)   * term
                nrootmass_ns(i,j)= nrootmass_ns(i,j)* term
                nrootmass_s(i,j) = nrootmass_s(i,j) * term
                nlitrmass(i,j)   = nlitrmass(i,j)   * term

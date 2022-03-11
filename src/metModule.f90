@@ -17,7 +17,7 @@ module metDisaggModule
   public :: stepInterpolation
   public :: linearInterpolation
   public :: precipDistribution
-  public :: diurnalDistribution, diurnalDistribution_leap
+  public :: diurnalDistribution
   public :: zenithAngles
   public :: daylightIndices
   public :: distributeDiurnally
@@ -36,17 +36,16 @@ contains
   !! @{
   !> Main subroutine to disaggregate input meteorology to that of the physics timestep
 
-  subroutine disaggMet (longitude, latitude) ! longitude, latitude
+  subroutine disaggMet (longitude, latitude,arrayDOYs) ! longitude, latitude
 
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
 
     implicit none
 
-    real, intent(in) :: longitude, latitude  ! in degrees
-    integer          :: vcount, vcountPlus
-
-    associate(leap => c_switch%leap)    !< logical: True if the met files contain leap years.
+    real, intent(in)    :: longitude, latitude  ! in degrees
+    integer, intent(inout) :: arrayDOYs(:)   !< Array to fill with last days of year
+    integer             :: vcount, vcountPlus
 
     !> First check that we should be doing the disaggregation. If we are already
     !! at the needed timestep (delt) then we can return to the main. The limit
@@ -66,10 +65,10 @@ contains
 
     !> Compute the timestep count (both original timestep and the needed one)
     tslongCount = size(metTime)              ! original timesteps
-
+    
     ! needed number of timesteps at the physics timestep
     vcount = tslongCount * numberPhysInMet
-
+    
     !> Add two extra days to the vcount since we need them for interpolation of the
     !! first and last days of our time period
     vcountPlus = vcount + 2 * numberPhysInMet * numberMetInputinDay
@@ -88,12 +87,7 @@ contains
     call linearInterpolation(metUv)
     call linearInterpolation(metPres)
     call precipDistribution(metPre)
-
-    if (.not. leap) then
-      call diurnalDistribution(metFss, latitude)
-    else
-      call diurnalDistribution_leap(metFss, latitude)
-    end if 
+    call diurnalDistribution(metFss, latitude, arrayDOYs)
 
     !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
     !! linear interpolation
@@ -103,7 +97,6 @@ contains
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
 
-    end associate
   end subroutine disaggMet
   !! @}
 
@@ -125,7 +118,7 @@ contains
     real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
     real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
-    logical :: diffusAvail  !< True if we have read in incoming diffuse shortwave radiation from a file.
+    logical :: diffusAvail = .false.  !< True if we have read in incoming diffuse shortwave radiation from a file.
 
     !> Check if we have the diffuse radiation field
     if (allocated(metfracFsf)) diffusAvail = .true.
@@ -413,67 +406,7 @@ contains
   !> \ingroup metdisaggmodule_diurnalDistribution
   !! @{
   !> Diurnal distribution over the entire timespan
-  subroutine diurnalDistribution (shortWave, latitude)
-
-    use classicParams, only : delt
-
-    implicit none
-
-    real, intent(inout)                         :: shortWave(:)
-    real, intent(in)                            :: latitude
-    integer                                     :: i, d, start, endpt, midday
-    integer, allocatable                        :: daylightIndYear(:,:)
-    real, allocatable                           :: zenithAngYear(:,:)
-    real, allocatable                           :: zenithNoon(:)
-    real                                        :: latRad
-    real                                        :: swMean
-    real, allocatable, dimension(:)             :: timesteps
-
-    midday = shortSteps / 2 + 1
-
-    allocate(timesteps(shortSteps))
-
-    do i = 1,shortSteps       ! Creates the time steps in physics timesteps (in seconds)
-      timesteps(i) = real(i - 1) * delt
-    end do
-
-    allocate(daylightIndYear(365,shortSteps),zenithAngYear(365,shortSteps), &
-                    zenithNoon(365))
-
-    latRad = latitude * pi / 180.00
-
-    ! Assume we are going to run the model for at least one full year so just find the
-    ! zenith angles and daylight timesteps for one year and store the values.
-    do d = 1,365 ! FLAG not set up for leap yet !
-      zenithAngYear(d,:) = zenithAngles(timesteps,d,latRad,365,shortSteps)
-      ! Find the zenith angle at noon
-      zenithNoon(d) = zenithAngYear(d,midday)
-      daylightIndYear(d,:) = daylightIndices(zenithAngYear(d,:),shortSteps)
-    end do
-
-    d = 365 ! We start on day 365 since we have the extra day added on the start
-    do i = 1,size(shortWave) / shortSteps      ! Once, every day
-      start = (i - 1) * shortSteps + 1
-      endpt = i * shortSteps
-
-      swMean = sum(shortWave(start:endpt)) / numberMetInputinDay ! Finds the mean of this day's values
-
-      shortWave(start:endpt) = distributeDiurnally(zenithAngYear(d,:),daylightIndYear(d,:),zenithNoon(d),swMean,shortSteps)
-      d = d + 1
-      if (d > 365) d = 1
-    end do
-
-    deallocate(daylightIndYear,zenithAngYear,zenithNoon)
-    deallocate(timesteps)
-
-  end subroutine diurnalDistribution
-  !! @}
-
-!-----------------------------------------------------------------------------------------------------------------------------------------------------
-  !> \ingroup metdisaggmodule_diurnalDistribution_leap
-  !! @{
-  !> Diurnal distribution over the entire timespan
-  subroutine diurnalDistribution_leap (shortWave, latitude)
+  subroutine diurnalDistribution (shortWave, latitude, arrayDOYs)
 
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
@@ -482,83 +415,83 @@ contains
 
     real, intent(inout)                         :: shortWave(:)
     real, intent(in)                            :: latitude
-    integer                                     :: i, d, start, endpt, midday
-    integer, allocatable                        :: daylightIndYear(:,:)
-    integer, allocatable                        :: daylightIndYear_leap(:,:)
-    real, allocatable                           :: zenithAngYear(:,:)
-    real, allocatable                           :: zenithAngYear_leap(:,:)
-    real, allocatable                           :: zenithNoon(:)
-    real, allocatable                           :: zenithNoon_leap(:)
+    integer, intent(in)                         :: arrayDOYs(:)   !< Array to fill with last days of year
+    integer                                     :: i, d, start, endpt, midday, k
+    integer, allocatable                        :: daylightIndYear(:,:,:)
+    real, allocatable                           :: zenithAngYear(:,:,:)
+    real, allocatable                           :: zenithNoon(:,:)
     real                                        :: latRad
     real                                        :: swMean
-    real, allocatable, dimension(:)             :: timesteps
-    integer                                     :: year
-    logical                                     :: leapnow
-    integer                                     :: lastDOY
-    lastDOY=365
+    real, allocatable                           :: timesteps(:)
+    logical                                     :: leapnow 
+    integer, allocatable                        :: arrayDOYsplustwo(:)
 
     associate(readMetStartYear  => c_switch%readMetStartYear)
-
+      
     midday = shortSteps / 2 + 1
 
     allocate(timesteps(shortSteps))
+    allocate(arrayDOYsplustwo(size(arrayDOYs) + 2))
 
     do i = 1,shortSteps       ! Creates the time steps in physics timesteps (in seconds)
       timesteps(i) = real(i - 1) * delt
     end do
-
-    allocate(daylightIndYear(365,shortSteps),zenithAngYear(365,shortSteps), &
-                    zenithNoon(365))
-    allocate(daylightIndYear_leap(366,shortSteps),zenithAngYear_leap(366,shortSteps), &
-                    zenithNoon_leap(366))
+    
+    allocate(daylightIndYear(2,366,shortSteps),zenithAngYear(2,366,shortSteps), &
+                    zenithNoon(2,366))
 
     latRad = latitude * pi / 180.00
 
     ! Assume we are going to run the model for at least one full year so just find the
     ! zenith angles and daylight timesteps for one year and store the values.
-    do d = 1,365 ! FLAG not set up for leap yet !
-      zenithAngYear(d,:) = zenithAngles(timesteps,d,latRad,365,shortSteps)
+    ! First do the non-leap years
+    do d = 1,365 
+      zenithAngYear(1,d,:) = zenithAngles(timesteps,d,latRad,365,shortSteps)
       ! Find the zenith angle at noon
-      zenithNoon(d) = zenithAngYear(d,midday)
-      daylightIndYear(d,:) = daylightIndices(zenithAngYear(d,:),shortSteps)
+      zenithNoon(1,d) = zenithAngYear(1,d,midday)
+      daylightIndYear(1,d,:) = daylightIndices(zenithAngYear(1,d,:),shortSteps)
     end do
 
-    ! Assume we are going to run the model for at least one full year so just find the
-    ! zenith angles and daylight timesteps for one year and store the values.
-    do d = 1,366 ! FLAG not set up for leap yet !
-      zenithAngYear_leap(d,:) = zenithAngles(timesteps,d,latRad,366,shortSteps)
+     ! Now do the leap years (even if not running with leap, for simplicity)
+    do d = 1,366 
+      zenithAngYear(2,d,:) = zenithAngles(timesteps,d,latRad,366,shortSteps)
       ! Find the zenith angle at noon
-      zenithNoon_leap(d) = zenithAngYear_leap(d,midday)
-      daylightIndYear_leap(d,:) = daylightIndices(zenithAngYear_leap(d,:),shortSteps)
+      zenithNoon(2,d) = zenithAngYear(2,d,midday)
+      daylightIndYear(2,d,:) = daylightIndices(zenithAngYear(2,d,:),shortSteps)
     end do
 
-    year=readMetStartYear-1
-    call findLeapYears(year,leapnow,lastDOY)
-    d = lastDOY ! We start on day lastDOY since we have the extra day added on the start
+    call findLeapYears(readMetStartYear-1,leapnow,arrayDOYsplustwo(1))  ! We start on the last day of the year before since we have the extra day added on the start
+    
+    arrayDOYsplustwo(2:(ubound(arrayDOYsplustwo,1) - 1)) = arrayDOYs
+    arrayDOYsplustwo(ubound(arrayDOYsplustwo,1)) = 365 !arbitrary, just need for padding for the padded day.
+
+    d =  arrayDOYsplustwo(1)
+    k = 1
     do i = 1,size(shortWave) / shortSteps      ! Once, every day
       start = (i - 1) * shortSteps + 1
       endpt = i * shortSteps
 
       swMean = sum(shortWave(start:endpt)) / numberMetInputinDay ! Finds the mean of this day's values
 
-      call findLeapYears(year,leapnow,lastDOY)
-      if(leapnow) then
-          shortWave(start:endpt) = distributeDiurnally(zenithAngYear_leap(d,:),daylightIndYear_leap(d,:),zenithNoon_leap(d),swMean,shortSteps)
-      else
-          shortWave(start:endpt) = distributeDiurnally(zenithAngYear(d,:),daylightIndYear(d,:),zenithNoon(d),swMean,shortSteps)
-      end if
+      if (arrayDOYsplustwo(k) == 365) then
+        shortWave(start:endpt) = distributeDiurnally(zenithAngYear(1,d,:),daylightIndYear(1,d,:),zenithNoon(1,d),swMean,shortSteps)
+      else !leap year
+        shortWave(start:endpt) = distributeDiurnally(zenithAngYear(2,d,:),daylightIndYear(2,d,:),zenithNoon(2,d),swMean,shortSteps)
+      end if 
       d = d + 1
-      if (d > lastDOY) then
-          year = year + 1
-          d = 1
-      end if
+     
+      if (d > arrayDOYsplustwo(k)) then
+        d = 1
+        k = k + 1
+      end if 
     end do
 
-    deallocate(daylightIndYear,zenithAngYear,zenithNoon,daylightIndYear_leap,zenithAngYear_leap,zenithNoon_leap)
-    deallocate(timesteps)
+    deallocate(daylightIndYear,zenithAngYear,zenithNoon)
+    deallocate(arrayDOYsplustwo, timesteps)
+
     end associate
 
-  end subroutine diurnalDistribution_leap
+  end subroutine diurnalDistribution
   !! @}
 
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
