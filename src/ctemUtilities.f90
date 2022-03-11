@@ -341,6 +341,9 @@ contains
     lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
+    lucemcomnrow       => vrot%lucemcomn,                 & !< real, dimension(:,:) : 
+    lucltrinnrow       => vrot%lucltrinn,                 & !< real, dimension(:,:) : 
+    lucsocinnrow       => vrot%lucsocinn,                 & !< real, dimension(:,:) : 
     colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
     flhrlossrow       => vrot%flhrloss,                 & !< real, dimension(:,:,:) : 
     flhrloss_nsrow    => vrot%flhrloss_ns,              & !< real, dimension(:,:,:) : 
@@ -419,6 +422,9 @@ contains
     lucemcomrow(:,:) = 0.0      ! land use change combustion emission losses
     lucltrinrow(:,:) = 0.0      ! land use change inputs to litter pool
     lucsocinrow(:,:) = 0.0      ! land use change inputs to soil c pool
+    lucemcomnrow(:,:) = 0.0      ! land use change combustion emission losses of N
+    lucltrinnrow(:,:) = 0.0      ! land use change inputs to litter pool of N
+    lucsocinnrow(:,:) = 0.0      ! land use change inputs to soil N pool of N
 !   colddaysrow(:,:,:) = 0      ! cold days counter for ndl dcd and crops
 !   flhrlossrow(:,:,:) = 0.0     ! fall/harvest loss
 !   flhrloss_nsrow(:,:,:) = 0.0

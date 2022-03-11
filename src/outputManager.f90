@@ -636,7 +636,7 @@ contains
     ! Consecutive days counter is initialized at 1.
     consecDays = 1.
 
-    if (leap) call findLeapYears(readMetStartYear + i - 1,leapnow,lastDOY)
+    if (leap) call findLeapYears(readMetStartYear,leapnow,lastDOY)
     
     select case (trim(timeFreq))
 
@@ -673,7 +673,7 @@ contains
         ! Find the number of running days since the run start but prior to outputting 
         ! the model results.
         do i = readMetStartYear, jmosty - 1
-          if (leap) call findLeapYears(styr + n - 1,leapnow,lastDOY)
+          if (leap) call findLeapYears(i,leapnow,lastDOY)
             runningDays = runningDays + lastDOY
         end do     
        

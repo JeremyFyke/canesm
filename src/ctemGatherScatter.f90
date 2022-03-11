@@ -366,7 +366,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                     lucsocinrow, nppvegrow, dstcemls3row, &
+                     lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                      farerow, gavgscmsrow, &
                      rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                      vgbiomas_vegrow, &
@@ -460,7 +460,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                     lucsocingat, nppveggat, dstcemls3gat, &
+                     lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                      faregat, gavgscmsgat, &
                      rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                      vgbiomas_veggat, &
@@ -602,7 +602,8 @@ contains
                          wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                          burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                          lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
-                         lucsocinrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
+                         lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
+                         lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                          dstcemls3row(nlat,nmos)
     !
     !     fire variables
@@ -702,7 +703,8 @@ contains
                         wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
                         lucemcomgat(ilg), lucltringat(ilg), &
-                        lucsocingat(ilg), nppveggat(ilg,icc), &
+                        lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), &
+                        lucsocinngat(ilg), nppveggat(ilg,icc), &
                         dstcemls3gat(ilg)
     !
     !      fire variables
@@ -929,6 +931,9 @@ contains
       lucemcomrow(ilmos(k),jlmos(k))    = lucemcomgat(k)
       lucltrinrow(ilmos(k),jlmos(k))    = lucltringat(k)
       lucsocinrow(ilmos(k),jlmos(k))    = lucsocingat(k)
+      lucemcomnrow(ilmos(k),jlmos(k))    = lucemcomngat(k)
+      lucltrinnrow(ilmos(k),jlmos(k))    = lucltrinngat(k)
+      lucsocinnrow(ilmos(k),jlmos(k))    = lucsocinngat(k)
       dstcemls3row(ilmos(k),jlmos(k))   = dstcemls3gat(k)
       farerow(ilmos(k),jlmos(k))        = faregat(k)
       gavgscmsrow(ilmos(k),jlmos(k))    = gavgscmsgat(k)
@@ -1267,7 +1272,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                     lucsocingat, dstcemls3gat, popdingat, &
+                     lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                      faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                      gppveggat, nepveggat, nppveggat, vcmax0gat, &
@@ -1349,7 +1354,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                     lucsocinrow, dstcemls3row, popdinrow, &
+                     lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                      farerow, gavgscmsrow, rmlvegaccrow, pftexistrow, &
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                      gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
@@ -1494,7 +1499,7 @@ contains
                          wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                          burnfracgat(ilg), smfuncveggat(ilg,icc), &
                          lucemcomgat(ilg), lucltringat(ilg), &
-                         lucsocingat(ilg), &
+                         lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), lucsocinngat(ilg),&
                          nppveggat(ilg,icc), &
                          dstcemls3gat(ilg), &
                          tracerCO2gat(ilg)
@@ -1594,7 +1599,8 @@ contains
                         wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                         lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
-                        lucsocinrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
+                        lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
+                        lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                         dstcemls3row(nlat,nmos), tracerCO2rot(nlat,nmos)
     !
     !     fire variables
@@ -1784,6 +1790,9 @@ contains
       lucemcomgat(k)  = lucemcomrow(ilmos(k),jlmos(k))
       lucltringat(k)  = lucltrinrow(ilmos(k),jlmos(k))
       lucsocingat(k)  = lucsocinrow(ilmos(k),jlmos(k))
+      lucemcomngat(k)  = lucemcomnrow(ilmos(k),jlmos(k))
+      lucltrinngat(k)  = lucltrinnrow(ilmos(k),jlmos(k))
+      lucsocinngat(k)  = lucsocinnrow(ilmos(k),jlmos(k))
       dstcemls3gat(k) = dstcemls3row(ilmos(k),jlmos(k))
       tracerCO2gat(k) = tracerCO2rot(ilmos(k),jlmos(k))
       faregat(k)      = farerow(ilmos(k),jlmos(k))
