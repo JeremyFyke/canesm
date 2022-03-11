@@ -9,7 +9,8 @@
     readMetStartYear = 1850  ! First year of meteorological forcing to read in from the met file
     readMetEndYear = 1870    ! Last year of meteorological forcing to read in from the met file
     metLoop = 8 ,            ! no. of times to cycle over the read-in meteorology
-    leap = .false. ,         ! True if your meteorological forcing includes leap years
+    leap = .false. ,         ! True if your meteorological forcing includes leap years. Note: If you intend to turn on 
+                             ! fire and leap is true, you need to ensure your lightning file (LGHTFile) has leap days.
 
     allLocalTime = .false.,  !< If your gridded meteorology is relative to Greenwich then set this 
                              !! to false. If the meteorology is all in local time set it to true. To
