@@ -3579,6 +3579,7 @@ contains
         nep_mo(i,m,j) = nep_mo(i,m,j) + nepvegrow(i,m,j) * oneOverDPM
         ! NOTE: This NBP does not include LUC product pool contributions since they are
         ! not per PFT but rather per tile
+        litrfallveg_mo(i,m,j) = litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j) * oneOverDPM
         nbp_mo(i,m,j) = nbp_mo(i,m,j) + nbpvegrow(i,m,j) * oneOverDPM
         hetrores_mo(i,m,j) = hetrores_mo(i,m,j) + hetroresvegrow(i,m,j) * oneOverDPM
         autores_mo(i,m,j) = autores_mo(i,m,j) + autoresvegrow(i,m,j) * oneOverDPM
@@ -3608,7 +3609,6 @@ contains
 
         ! Let accumulate,not fluxes nor meant to be mean values.
         burnfrac_mo(i,m,j) = burnfrac_mo(i,m,j) + burnvegfrow(i,m,j)
-        litrfallveg_mo(i,m,j) = litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j)
 
         vcmax0_mo(i,m,j) = vcmax0_mo(i,m,j) + vcmax0row(i,m,j)*oneOverDPM
 
@@ -5182,6 +5182,7 @@ contains
         ! NOTE: This NBP does not include LUC product pool contributions since they are
         ! not per PFT but rather per tile
         nbp_yr(i,m,j) = nbp_yr(i,m,j) + nbpvegrow(i,m,j) * oneOverDPY
+        litrfall_yr(i,m,j) = litrfall_yr(i,m,j) + litrfallvegrow(i,m,j) * oneOverDPY
         emit_co2_yr(i,m,j) = emit_co2_yr(i,m,j) + emit_co2row(i,m,j) * oneOverDPY
         emit_co_yr(i,m,j) = emit_co_yr(i,m,j) + emit_corow(i,m,j) * oneOverDPY
         emit_ch4_yr(i,m,j) = emit_ch4_yr(i,m,j) + emit_ch4row(i,m,j) * oneOverDPY
@@ -5206,7 +5207,6 @@ contains
         end do
         ! Let accumulate, not a flux or a mean value.
         burnfrac_yr(i,m,j) = burnfrac_yr(i,m,j) + burnvegfrow(i,m,j)
-        litrfall_yr(i,m,j) = litrfall_yr(i,m,j) + litrfallvegrow(i,m,j)
 
         ! Note that the following are recorded in units of g N m^-2 yr^-1:
         if (Ncycle_on) then
