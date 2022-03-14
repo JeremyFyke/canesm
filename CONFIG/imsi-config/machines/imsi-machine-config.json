@@ -163,14 +163,37 @@
                 "scheduler" : "slurm",
                 "mpi_exec" : "aprun",
                 "directives" : [
-                    "--time=08:00:00",
-                    "--nodes=5",
+                    "--time=02:00:00",
+                    "--nodes=6",
                     "--ntasks-per-node=40",
                     "--job-name=run_canesm"
                 ]
             },
-            "run_commands" :["export OMP_NUM_THREADS=2",
-                "mpirun -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}"]
+            "run_commands" :[['export OMP_NUM_THREADS=2',
+                '',
+                'hostfile_canam=$(mktemp)',
+                'host_arr=( $(scontrol show hostnames $SLURM_NODELIST) )',
+                '',
+                'CPU_PER_NODE=40',
+                '',
+                'N=${#host_arr[@]}',
+                'N1=$(($N - (${CanNEMO_MPIPROCS} - 1) / ${CPU_PER_NODE} - 1))',
+                'slots=$(((${CanAM_MPIPROCS} + ${CanCPL_MPIPROCS} - 1) / ${N1} + 1))',
+                'host1=(${host_arr[@]:0:${N1}})',
+                'host2_str=${host_arr[@]:${N1}:${N}}',
+                '',
+                'for i in "${host1[@]}"',
+                'do',
+                '  echo "${i} slots=${slots} max_slots=${CPU_PER_NODE}" >> ${hostfile_canam}',
+                'done',
+                '',
+                'cat ${hostfile_canam}',
+                '',
+                'mpirun --hostfile ${hostfile_canam} --map-by slot -x OMP_NUM_THREADS=${CanAM_OMPTHREADS} -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : \\',
+                '      --host ${host1[-1]} -x OMP_NUM_THREADS=${CanCPL_OMPTHREADS} -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : \\',
+                '      --host ${host2_str// /,} -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}',
+                '',
+                'rm ${hostfile_canam}']
         }
     }
 }
