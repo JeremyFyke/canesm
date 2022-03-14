@@ -191,8 +191,7 @@
                 "",
                 "mpirun --hostfile ${hostfile_canam} --map-by slot -x OMP_NUM_THREADS=${CanAM_OMPTHREADS} -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : \\",
                 "      --host ${host1[-1]} -x OMP_NUM_THREADS=${CanCPL_OMPTHREADS} -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : \\",
-                "      --host ${host2_str// /,
-                } -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}",
+                "      --host ${host2_str// /,} -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}",
                 "",
                 "rm ${hostfile_canam}"]
         }
