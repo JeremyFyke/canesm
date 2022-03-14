@@ -169,7 +169,7 @@
                     "--job-name=run_canesm"
                 ]
             },
-            "run_commands" :[['export OMP_NUM_THREADS=2',
+            "run_commands" :['export OMP_NUM_THREADS=2',
                 '',
                 'hostfile_canam=$(mktemp)',
                 'host_arr=( $(scontrol show hostnames $SLURM_NODELIST) )',
