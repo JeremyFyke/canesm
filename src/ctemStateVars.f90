@@ -343,7 +343,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: bnf_ant          !< anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)
     real, allocatable, dimension(:,:,:) :: bnf_nat          !< natural biological nitrogen fixation (\f$g N/m^2day\f$)
     real, allocatable, dimension(:,:,:) :: bnf_tot          !< total biological nitrogen fixation (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation (\f$g N kg C^{-1} day^{-1}\f$)
     real, allocatable, dimension(:,:,:) :: nstress          !< N stress
     real, allocatable, dimension(:,:,:) :: nitrifveg              !< nitrification flux from nh4_mass to no3_mass pool (\f$g N/m^2 day\f$) for individual PFTs + bareground
     real, allocatable, dimension(:,:,:) :: no_nitveg              !< NO loss through nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -716,7 +715,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: bnf_ant          !< anthropogenic biological nitrogen fixation (\f$g N/m^2day\f$)
     real, allocatable, dimension(:,:) :: bnf_nat          !< natural biological nitrogen fixation (\f$g N/m^2day\f$)
     real, allocatable, dimension(:,:) :: bnf_tot          !< total biological nitrogen fixation (\f$g N/m^2day\f$)
-    real, allocatable, dimension(:,:) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation (\f$g N kg C^{-1} day^{-1}\f$)
     real, allocatable, dimension(:,:) :: nstress          !< N stress
     real, allocatable, dimension(:,:) :: nitrifveg             !< nitrification for individual PFTs + bareground (\f$g N/m^2 day\f$)
     real, allocatable, dimension(:,:) :: no_nitveg             !< NO loss through nitrification (\f$g N/m^2 day\f$) for individual PFTs + bareground
@@ -957,7 +955,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: re_alloc_r2l_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_sr2l_t !<
     real, allocatable, dimension(:,:) :: bnf_tot_t     !<
-    real, allocatable, dimension(:,:) :: bnf_s_Cveg_t     !<
     real, allocatable, dimension(:,:) :: bnf_free_t   !<
     real, allocatable, dimension(:,:) :: bnf_ant_t   !<
     real, allocatable, dimension(:,:) :: bnf_nat_t   !<
@@ -1087,7 +1084,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: re_alloc_r2l_mo  !<
     real, allocatable, dimension(:,:,:) :: re_alloc_sr2l_mo !<
     real, allocatable, dimension(:,:,:) :: bnf_tot_mo     !<
-    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg_mo     !<
     real, allocatable, dimension(:,:,:) :: bnf_free_mo     !<
     real, allocatable, dimension(:,:,:) :: bnf_ant_mo     !<
     real, allocatable, dimension(:,:,:) :: bnf_nat_mo     !<
@@ -1230,7 +1226,6 @@ module ctemStateVars
     real, allocatable, dimension(:) :: re_alloc_r2l_mo_g  !<
     real, allocatable, dimension(:) :: re_alloc_sr2l_mo_g !<
     real, allocatable, dimension(:) :: bnf_tot_mo_g     !<
-    real, allocatable, dimension(:) :: bnf_s_Cveg_mo_g     !<
     real, allocatable, dimension(:) :: bnf_free_mo_g     !<
     real, allocatable, dimension(:) :: bnf_ant_mo_g     !<
     real, allocatable, dimension(:) :: bnf_nat_mo_g     !<
@@ -1372,7 +1367,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: re_alloc_r2l_mo_t  !<
     real, allocatable, dimension(:,:) :: re_alloc_sr2l_mo_t !<
     real, allocatable, dimension(:,:) :: bnf_tot_mo_t     !<
-    real, allocatable, dimension(:,:) :: bnf_s_Cveg_mo_t     !<
     real, allocatable, dimension(:,:) :: bnf_free_mo_t     !<
     real, allocatable, dimension(:,:) :: bnf_ant_mo_t     !<
     real, allocatable, dimension(:,:) :: bnf_nat_mo_t     !<
@@ -1502,7 +1496,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:,:) :: litres_yr  !<
     real, allocatable, dimension(:,:,:,:) :: soilcres_yr !<
     real, allocatable, dimension(:,:,:) :: bnf_tot_yr   !<
-    real, allocatable, dimension(:,:,:) :: bnf_s_Cveg_yr   !<
     real, allocatable, dimension(:,:,:) :: bnf_free_yr   !<
     real, allocatable, dimension(:,:,:) :: bnf_ant_yr   !<
     real, allocatable, dimension(:,:,:) :: bnf_nat_yr   !<
@@ -1646,7 +1639,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: litres_yr_g   !<
     real, allocatable, dimension(:,:) :: soilcres_yr_g !<
     real, allocatable, dimension(:) :: bnf_tot_yr_g  !<
-    real, allocatable, dimension(:) :: bnf_s_Cveg_yr_g  !<
     real, allocatable, dimension(:) :: bnf_free_yr_g  !<
     real, allocatable, dimension(:) :: bnf_ant_yr_g  !<
     real, allocatable, dimension(:) :: bnf_nat_yr_g  !<
@@ -1788,7 +1780,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: litres_yr_t   !<
     real, allocatable, dimension(:,:,:) :: soilcres_yr_t !<
     real, allocatable, dimension(:,:) :: bnf_tot_yr_t  !<
-    real, allocatable, dimension(:,:) :: bnf_s_Cveg_yr_t  !<
     real, allocatable, dimension(:,:) :: bnf_free_yr_t  !<
     real, allocatable, dimension(:,:) :: bnf_ant_yr_t  !<
     real, allocatable, dimension(:,:) :: bnf_nat_yr_t  !<
@@ -2100,7 +2091,6 @@ contains
              vrot%bnf_ant(nlat,nmos,icc), &
              vrot%bnf_nat(nlat,nmos,icc), &
              vrot%bnf_tot(nlat,nmos,iccp1), &
-             vrot%bnf_s_Cveg(nlat,nmos,icc), &
              vrot%nstress(nlat,nmos,icc), &
              vrot%nitrifveg(nlat,nmos,iccp1), &
              vrot%no_nitveg(nlat,nmos,iccp1), &
@@ -2433,7 +2423,6 @@ contains
              vgat%bnf_ant(ilg,icc), &
              vgat%bnf_nat(ilg,icc), &
              vgat%bnf_tot(ilg,iccp1), &
-             vgat%bnf_s_Cveg(ilg,icc), &
              vgat%nstress(ilg,icc), &
              vgat%nitrifveg(ilg,iccp1), &
              vgat%no_nitveg(ilg,iccp1), &
@@ -2599,7 +2588,6 @@ contains
              ctem_mo%nlitrmass_mo (nlat,nmos,iccp2), &
              ctem_mo%soilnmas_mo (nlat,nmos,iccp2), &
              ctem_mo%bnf_tot_mo (nlat,nmos,iccp1), &
-             ctem_mo%bnf_s_Cveg_mo (nlat,nmos,icc), &
              ctem_mo%bnf_free_mo (nlat,nmos,iccp1), &
              ctem_mo%bnf_ant_mo (nlat,nmos,icc), &
              ctem_mo%bnf_nat_mo (nlat,nmos,icc), &
@@ -2698,7 +2686,6 @@ contains
              ctem_grd_mo%nProduct_mo_g (nlat), &
              ctem_grd_mo%fProductDecomp_mo_g (nlat), &
              ctem_grd_mo%bnf_tot_mo_g (nlat), &
-             ctem_grd_mo%bnf_s_Cveg_mo_g (nlat), &
              ctem_grd_mo%bnf_free_mo_g (nlat), &
              ctem_grd_mo%bnf_ant_mo_g (nlat), &
              ctem_grd_mo%bnf_nat_mo_g (nlat), &
@@ -2826,7 +2813,6 @@ contains
              ctem_tile_mo%wind_mo_t (nlat,nmos), &
              ctem_tile_mo%fProductDecomp_mo_t (nlat,nmos), &
              ctem_tile_mo%bnf_tot_mo_t (nlat,nmos), &
-             ctem_tile_mo%bnf_s_Cveg_mo_t (nlat,nmos), &
              ctem_tile_mo%bnf_free_mo_t (nlat,nmos), &
              ctem_tile_mo%bnf_ant_mo_t (nlat,nmos), &
              ctem_tile_mo%bnf_nat_mo_t (nlat,nmos), &
@@ -2970,7 +2956,6 @@ contains
              ctem_yr%veghght_yr (nlat,nmos,icc), &
              ctem_yr%litrfall_yr (nlat,nmos,icc), &
              ctem_yr%bnf_tot_yr (nlat,nmos,iccp1), &
-             ctem_yr%bnf_s_Cveg_yr (nlat,nmos,icc), &
              ctem_yr%bnf_free_yr (nlat,nmos,iccp1), &
              ctem_yr%bnf_ant_yr (nlat,nmos,icc), &
              ctem_yr%bnf_nat_yr (nlat,nmos,icc), &
@@ -3070,7 +3055,6 @@ contains
              ctem_grd_yr%fProductDecomp_yr_g (nlat), &
              ctem_grd_yr%litrfall_yr_g (nlat), &
              ctem_grd_yr%bnf_tot_yr_g (nlat), &
-             ctem_grd_yr%bnf_s_Cveg_yr_g (nlat), &
              ctem_grd_yr%bnf_free_yr_g (nlat), &
              ctem_grd_yr%bnf_ant_yr_g (nlat), &
              ctem_grd_yr%bnf_nat_yr_g (nlat), &
@@ -3198,7 +3182,6 @@ contains
              ctem_tile_yr%fProductDecomp_yr_t (nlat,nmos), &
              ctem_tile_yr%litrfall_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_tot_yr_t (nlat,nmos), &
-             ctem_tile_yr%bnf_s_Cveg_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_free_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_ant_yr_t (nlat,nmos), &
              ctem_tile_yr%bnf_nat_yr_t (nlat,nmos), &
@@ -3437,7 +3420,6 @@ contains
     vrot%bnf_ant         = 0.0
     vrot%bnf_nat         = 0.0
     vrot%bnf_tot         = 0.0
-    vrot%bnf_s_Cveg      = 0.0
     vrot%nstress         = 0.0
     vrot%nitrifveg       = 0.0
     vrot%no_nitveg       = 0.0
@@ -3667,7 +3649,6 @@ contains
       ctem_grd_mo%nProduct_mo_g(i)  = 0.0
       ctem_grd_mo%fProductDecomp_mo_g(i)  = 0.0
       ctem_grd_mo%bnf_tot_mo_g(i) = 0.0
-      ctem_grd_mo%bnf_s_Cveg_mo_g(i) = 0.0
       ctem_grd_mo%bnf_free_mo_g(i) = 0.0
       ctem_grd_mo%bnf_ant_mo_g(i) = 0.0
       ctem_grd_mo%bnf_nat_mo_g(i) = 0.0
@@ -3768,7 +3749,6 @@ contains
         ctem_tile_mo%wind_mo_t(i,m) = 0.0
         ctem_tile_mo%fProductDecomp_mo_t(i,m) = 0.0
         ctem_tile_mo%bnf_tot_mo_t(i,m) = 0.0
-        ctem_tile_mo%bnf_s_Cveg_mo_t(i,m) = 0.0
         ctem_tile_mo%bnf_free_mo_t(i,m) = 0.0
         ctem_tile_mo%bnf_ant_mo_t(i,m) = 0.0
         ctem_tile_mo%bnf_nat_mo_t(i,m) = 0.0
@@ -3855,7 +3835,6 @@ contains
           ctem_mo%mterm_mo(i,m,j) = 0.0
           ctem_mo%smfuncveg_mo(i,m,j) = 0.0
           ctem_mo%bnf_tot_mo(i,m,j) = 0.0
-          ctem_mo%bnf_s_Cveg_mo(i,m,j) = 0.0
           ctem_mo%bnf_free_mo(i,m,j) = 0.0
           ctem_mo%bnf_ant_mo(i,m,j) = 0.0
           ctem_mo%bnf_nat_mo(i,m,j) = 0.0
@@ -4054,7 +4033,6 @@ contains
       ctem_grd_yr%nProduct_yr_g(i)  = 0.0
       ctem_grd_yr%fProductDecomp_yr_g(i)  = 0.0
       ctem_grd_yr%bnf_tot_yr_g(i) = 0.0
-      ctem_grd_yr%bnf_s_Cveg_yr_g(i) = 0.0
       ctem_grd_yr%bnf_free_yr_g(i) = 0.0
       ctem_grd_yr%bnf_ant_yr_g(i) = 0.0
       ctem_grd_yr%bnf_nat_yr_g(i) = 0.0
@@ -4184,7 +4162,6 @@ contains
         ctem_tile_yr%peatSoilC_yr_t(i,m)  = 0.0
         ctem_tile_yr%fProductDecomp_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_tot_yr_t(i,m) = 0.0
-        ctem_tile_yr%bnf_s_Cveg_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_free_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_ant_yr_t(i,m) = 0.0
         ctem_tile_yr%bnf_nat_yr_t(i,m) = 0.0
@@ -4300,7 +4277,6 @@ contains
           ctem_yr%burnfrac_yr(i,m,j) = 0.0
           ctem_yr%smfuncveg_yr(i,m,j) = 0.0
           ctem_yr%bnf_tot_yr(i,m,j) = 0.0
-          ctem_yr%bnf_s_Cveg_yr(i,m,j) = 0.0
           ctem_yr%bnf_free_yr(i,m,j) = 0.0
           ctem_yr%bnf_ant_yr(i,m,j) = 0.0
           ctem_yr%bnf_nat_yr(i,m,j) = 0.0

@@ -395,7 +395,7 @@ contains
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                      tracerMossCMassrot, tracerMossLitrMassrot, &
-                     bnffreerow, bnfnatrow, bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                     bnffreerow, bnfnatrow, bnfantrow, bnftotrow, nstressrow, &
                      nh4_massrow, no3_massrow, &
                      nitrifvegrow, soilpHrow, &
                      no_nitvegrow, &
@@ -489,7 +489,7 @@ contains
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                      tracerMossCMassgat, tracerMossLitrMassgat, &
-                     bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                     bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                      nh4_massgat, no3_massgat, &
                      nitrifveggat, soilpHgat, &
                      no_nitveggat, &
@@ -795,7 +795,7 @@ contains
     integer ::  k,l,m
 
     ! Nitrogen cycle related variables
-    real, intent(in) :: bnftotgat(ilg,iccp1), bnfsCveggat(ilg,icc), bnffreegat(ilg,iccp1), bnfantgat(ilg,icc), bnfnatgat(ilg,icc), &
+    real, intent(in) :: bnftotgat(ilg,iccp1), bnffreegat(ilg,iccp1), bnfantgat(ilg,icc), bnfnatgat(ilg,icc), &
                         nstressgat(ilg,icc), & 
                         nh4_massgat(ilg,iccp1), &
                         no3_massgat(ilg,iccp1), &
@@ -847,7 +847,7 @@ contains
                         nimmobilveg_no3gat(ilg,iccp1), &
                         fNnetlandveggat(ilg,iccp1)
 
-    real, intent(out) :: bnftotrow(nlat,nmos,iccp1), bnfsCvegrow(nlat,nmos,icc), &
+    real, intent(out) :: bnftotrow(nlat,nmos,iccp1), &
                          bnffreerow(nlat,nmos,iccp1), bnfantrow(nlat,nmos,icc), bnfnatrow(nlat,nmos,icc), &
                          nstressrow(nlat,nmos,icc), &
                          nh4_massrow(nlat,nmos,iccp1), &
@@ -1103,7 +1103,6 @@ contains
         tracerbLeafMassrot(ilmos(k),jlmos(k),l) = tracerbLeafMassgat(k,l)
         tracerStemMassrot(ilmos(k),jlmos(k),l) = tracerStemMassgat(k,l)
         tracerRootMassrot(ilmos(k),jlmos(k),l) = tracerRootMassgat(k,l)
-        bnfsCvegrow(ilmos(k),jlmos(k),l)  = bnfsCveggat(k,l)
         bnfantrow(ilmos(k),jlmos(k),l)    = bnfantgat(k,l)
         bnfnatrow(ilmos(k),jlmos(k),l)    = bnfnatgat(k,l)
         nstressrow(ilmos(k),jlmos(k),l)    = nstressgat(k,l)
@@ -1289,7 +1288,7 @@ contains
                      anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                      litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
                      peatSoilCgat, pddgat, tracerCO2gat, &
-                     bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                     bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                      soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
                      no3_massgat, nitrifveggat, &
                      no_nitveggat, no_denitveggat, &
@@ -1372,7 +1371,7 @@ contains
                      litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
                      peatSoilCrow, pddrow, tracerCO2rot, &
                      bnffreerow, bnfnatrow, &
-                     bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                     bnfantrow, bnftotrow, nstressrow, &
                      soilpHrow, nfertilrow, ndepositrow, &
                      nh4_massrow, no3_massrow, nitrifvegrow, &
                      no_nitvegrow, no_denitvegrow, &
@@ -1654,7 +1653,7 @@ contains
                          peatSoilCgat(ilg), pddgat(ilg)
 
     ! Nitrogen-cycle related variables
-    real, intent(out) :: bnftotgat(ilg,iccp1), bnfsCveggat(ilg,icc), bnffreegat(ilg,iccp1), bnfantgat(ilg,icc), bnfnatgat(ilg,icc), &
+    real, intent(out) :: bnftotgat(ilg,iccp1), bnffreegat(ilg,iccp1), bnfantgat(ilg,icc), bnfnatgat(ilg,icc), &
                          nstressgat(ilg,icc), &
                          soilpHgat(ilg), nfertilgat(ilg), &
                          ndepositgat(ilg), nh4_massgat(ilg,iccp1), &
@@ -1699,7 +1698,7 @@ contains
                          nimmobilveg_no3gat(ilg,iccp1), &
                          fNnetlandveggat(ilg,iccp1), &
                          redcoeff_vcmaxgat(ilg,icc)
-     real, intent(in) :: bnftotrow(nlat,nmos,iccp1), bnfsCvegrow(nlat,nmos,icc), &
+     real, intent(in) :: bnftotrow(nlat,nmos,iccp1), &
                          bnffreerow(nlat,nmos,iccp1), bnfantrow(nlat,nmos,icc), bnfnatrow(nlat,nmos,icc), &
                          nstressrow(nlat,nmos,icc), &
                          soilpHrow(nlat,nmos), nfertilrow(nlat,nmos), ndepositrow(nlat,nmos), &
@@ -1947,7 +1946,6 @@ contains
         emit_ocgat(k,l)   = emit_ocrow(ilmos(k),jlmos(k),l)
         emit_bcgat(k,l)   = emit_bcrow(ilmos(k),jlmos(k),l)
         burnvegfgat(k,l)  = burnvegfrow(ilmos(k),jlmos(k),l)
-        bnfsCveggat(k,l)   = bnfsCvegrow(ilmos(k),jlmos(k),l)
         bnfantgat(k,l)   = bnfantrow(ilmos(k),jlmos(k),l)
         bnfnatgat(k,l)   = bnfnatrow(ilmos(k),jlmos(k),l)
         nstressgat(k,l)  = nstressrow(ilmos(k),jlmos(k),l)

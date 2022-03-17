@@ -6143,48 +6143,6 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="263" includeBareGround="false" dormant="false">
-            <standardName>Symbiotic Biological Nitrogen Fixation</standardName>
-            <longName>Symbiotic Biological Nitrogen Fixation</longName>
-            <shortName>bnf_s_Cveg</shortName>
-            <defaultUnits>g N kg C$^{-1}$ d$^{-1}$</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>bnf_s_Cveg_yr_g</nameInCode>
-                <units>g N kg C$^{-1}$ yr$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>bnf_s_Cveg_yr_t</nameInCode>
-                <units>g N kg C$^{-1}$ yr$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>bnf_s_Cveg_mo_g</nameInCode>
-                <units>g N kg C$^{-1}$ mo$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>bnf_s_Cveg_mo_t</nameInCode>
-                <units>g N kg C$^{-1}$ mo$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>daily</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>bnf_s_Cveg_d_g</nameInCode>
-                <units>g N kg C$^{-1}$ d$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>daily</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>bnf_s_Cveg_d_t</nameInCode>
-                <units>g N kg C$^{-1}$ d$^{-1}$</units>
-            </variant>
-        </variable>
         <variable id="264" includeBareGround="false" dormant="true">
             <standardName>Nitrogen stress</standardName>
             <longName>Nitrogen stress</longName>

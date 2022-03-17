@@ -89,7 +89,7 @@ contains
                    nstemmass, nstemmass_ns, nstemmass_s, & ! Out
                    nrootmass, nrootmass_ns, nrootmass_s, & ! Out
                    nlitrmass, soilnmas, & ! Out
-                   bnf_free, bnf_tot, bnf_s_Cveg, & !Out
+                   bnf_free, bnf_tot, & !Out
                    nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
                    nitrifveg, no_nitveg, no_denitveg, & ! Out
                    no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out
@@ -437,7 +437,6 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: bnf_free         !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_ant          !< anthropogenic symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-    real,intent(out), dimension(ilg,icc) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation, \f$g N kg C^{-1} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: nstress          !< plant nitrogen stress
     real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !< nitrification flux from NH4+ to NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1)  :: no_nitveg     !< nitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -1114,7 +1113,7 @@ contains
                        nstemmass, nstemmass_ns, nstemmass_s, & ! In/Out
                        nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
                        nlitrmass, soilnmas, & ! In/Out
-                       bnf_free, bnf_nat, bnf_ant, bnf_tot, bnf_s_Cveg, nstress, & !Out
+                       bnf_free, bnf_nat, bnf_ant, bnf_tot, nstress, & !Out
                        nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
                        nitrifveg, no_nitveg, no_denitveg, & ! Out
                        no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out

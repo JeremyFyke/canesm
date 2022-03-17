@@ -1003,7 +1003,6 @@ contains
     bnfnatrow           => vrot%bnf_nat,               & !< real, dimension(:,:,:) :
     bnfantrow           => vrot%bnf_ant,               & !< real, dimension(:,:,:) :
     bnftotrow           => vrot%bnf_tot,               & !< real, dimension(:,:,:) :
-    bnfsCvegrow         => vrot%bnf_s_Cveg,            & !< real, dimension(:,:,:) :
     nstressrow          => vrot%nstress,            & !< real, dimension(:,:,:) :
     nitrifvegrow        => vrot%nitrifveg,              & !< real, dimension(:,:,:) :
     no_nitvegrow        => vrot%no_nitveg,              & !< real, dimension(:,:,:) :
@@ -1274,7 +1273,6 @@ contains
     bnfnatgat           => vgat%bnf_nat,              & !< real, dimension(:,:) :
     bnfantgat           => vgat%bnf_ant,              & !< real, dimension(:,:) : 
     bnftotgat           => vgat%bnf_tot,              & !< real, dimension(:,:) :
-    bnfsCveggat         => vgat%bnf_s_Cveg,           & !< real, dimension(:,:) :
     nstressgat          => vgat%nstress,           & !< real, dimension(:,:) :
     nitrifveggat        => vgat%nitrifveg,              & !< real, dimension(:,:) : 
     no_nitveggat        => vgat%no_nitveg,              & !< real, dimension(:,:) : 
@@ -1740,7 +1738,7 @@ contains
                 anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                 litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
                 peatSoilCgat, pddgat, tracerCO2gat, &
-                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                 soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
                 no3_massgat, nitrifveggat, &
                 no_nitveggat, no_denitveggat, &
@@ -1823,7 +1821,7 @@ contains
                 litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
                 peatSoilCrow, pddrow, tracerCO2rot, &
                 bnffreerow, bnfnatrow, &
-                bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                bnfantrow, bnftotrow, nstressrow, &
                 soilpHrow, nfertilrow, ndepositrow, &
                 nh4_massrow, no3_massrow, nitrifvegrow, &
                 no_nitvegrow, no_denitvegrow, &
@@ -2087,7 +2085,7 @@ contains
                   nbleafmasgat, nstemmassgat, nstemmassgat_ns, &! Out
                   nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &! Out
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
-                  bnffreegat, bnftotgat, bnfsCveggat, &! Out
+                  bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
                   nvolveggat, nleachveggat, &! Out
                   nitrifveggat, no_nitveggat, &! Out
@@ -2306,7 +2304,7 @@ contains
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                 tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                 tracerMossCMassrot, tracerMossLitrMassrot, &
-                bnffreerow, bnfnatrow, bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                bnffreerow, bnfnatrow, bnfantrow, bnftotrow, nstressrow, &
                 nh4_massrow, no3_massrow, &
                 nitrifvegrow, soilpHrow, &
                 no_nitvegrow, &
@@ -2401,7 +2399,7 @@ contains
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                 tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                 tracerMossCMassgat, tracerMossLitrMassgat, &
-                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                 nh4_massgat, no3_massgat, &
                 nitrifveggat, soilpHgat, &
                 no_nitveggat, &
