@@ -335,7 +335,7 @@ contains
     end if
 
     !> Retrieve the number of soil layers (set ignd !)
-    ignd = ncGetDimLen(initid, 'layer')
+    ! ignd = ncGetDimLen(initid, 'layer')
 
     !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
     !! the 'Mask' variable is all land.
@@ -400,18 +400,18 @@ contains
       end if
     end if
 
-    nlat = 1
+    !nlat = 1 !S.R.C commented out for testing
 
     !> To determine nmos, we use the largest number in the input file variable nmtest
     !! for the region we are running.
     allocate(nmarray(myDomain%cntx,myDomain%cnty))
     nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
               count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    nmos = maxval(nmarray)
+    !nmos = maxval(nmarray) !S.R.C. commented out for testing
     
     !> Determine the size of ilg which is nlat times nmos
 
-    ilg = nlat * nmos
+    !ilg = nlat * nmos !S.R.C commented out for testing
 
     !> Lastly, open some files so they are ready
 

@@ -95,7 +95,7 @@ contains
     ! Since we know the nlat, nmos, ignd, and ilg we can allocate the CLASS and
     ! CTEM variable structures. This has to be done before call to main_driver.
     call allocClassVars()
-    call allocCtemVars()
+    !call allocCtemVars() !S.R.C. removed for testing
 
     blocks = myDomain%LandCellCount / size + 1          ! The number of processing blocks
     remainder = mod(myDomain%LandCellCount,size)       ! The number of cells for the last block

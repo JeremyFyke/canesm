@@ -184,7 +184,7 @@ contains
                               !! wetland extent is used instead of the prescribed.
 
     !> Initialize variables in preparation for the run
-    call initRowVarsBioGeoChem
+    !call initRowVarsBioGeoChem
     call initRowVarsPhysics
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum

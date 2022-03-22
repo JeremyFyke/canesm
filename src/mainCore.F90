@@ -982,7 +982,7 @@ contains
     anndefctrow          => vrot%anndefct,              & !< real, dimension(:,:) : 
     annsrplsrow          => vrot%annsrpls,              & !< real, dimension(:,:) : 
     annpcprow            => vrot%annpcp,                & !< real, dimension(:,:) : 
-    dry_season_lengthrow => vrot%dry_season_length,     & !< real, dimension(:,:) : 
+    dry_season_lengthrow => vrot%dry_season_length,      & !< real, dimension(:,:) : 
 
     ipeatlandrow     => vrot%ipeatland,                 & !< integer, dimension(:,:) :! This is first set in read_from_ctm. 
     anmossrow        => vrot%anmoss,                    & !< real, dimension(:,:) : 
