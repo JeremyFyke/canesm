@@ -1,15 +1,15 @@
 #!/bin/bash
-HOSTIDf=$(echo $HOSTID | sed -e 's/eccc.*-ppp/cs/g' -e 's/^ppp/cs/g' | cut -c 1-3) 
-export HOSTIDf
 
-#### === ESSENTIAL
 # -- "big endian format conversion"
 export F_UFMTENDIAN='big'
 # -- likely for stack size per thread
 export OMP_STACKSIZE=1G
-# -- Increase stack size limit
-ulimit -all
-ulimit -s unlimited || :
+
+export UCX_NET_DEVICES="mlx5_0:1"
+export I_MPI_HYDRA_BOOTSTRAP="ssh"
+export I_MPI_JOB_RESPECT_PROCESS_PLACEMENT="no"
+export I_MPI_PIN_DOMAIN="auto:scatter"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing_robert/esmf_lib/lib/"
 
 #### === ADVANTAGEOUS
 # -- enable "ifort" buffered I/O
@@ -39,3 +39,11 @@ export MPICH_RANK_REORDER_DISPLAY=1
 #### === MAY BE USEFUL; needs to be tested
 # Controls the threshold for switching from eager to rendezvous protocols for inter-node messaging.
 export MPICH_GNI_MAX_EAGER_MSG_SIZE=131072
+
+# -- Increase stack size limit
+ulimit -all
+ulimit -s unlimited || :
+
+# load compiler and netcdf libraries 
+. ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2                      # intel compiler
+. ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01  # netcdf libraries
