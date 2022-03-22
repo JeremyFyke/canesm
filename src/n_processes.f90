@@ -19,7 +19,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        nstemmass, nstemmass_ns, nstemmass_s, & ! In/Out
                        nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
                        nlitrmass, soilnmas, & ! In/Out
-                       bnf_free, bnf_nat, bnf_ant, bnf_tot, bnf_s_Cveg, nstress, & !Out 
+                       bnf_free, bnf_nat, bnf_ant, bnf_tot, nstress, & !Out 
                        nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
                        nitrifveg, no_nitveg, no_denitveg, & ! Out
                        no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out
@@ -114,7 +114,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,iccp1) :: bnf_free       !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: bnf_ant          !< anthropogenic symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-  real,intent(out), dimension(ilg,icc) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation, \f$g N kg C^{-1} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nstress          !< plant nitrogen stress
   real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !< nitrification flux from NH4+ to NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1)  :: no_nitveg     !< nitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -433,7 +432,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
           pftkind = ctempfts(j)
           bnf_nat(i,j) = 0.0
           bnf_ant(i,j) = 0.0
-          bnf_s_Cveg(i,j) = 0.0
           nstress(i,j) = 0.0
           exsc2n_l(i,j) = 0.0
           exsc2n_s(i,j) = 0.0
@@ -749,9 +747,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
     do j = 1,icc
       nvgbiomas_veg(i,j) = ngleafmas(i,j) + nbleafmas(i,j) &
                            + nstemmass(i,j) + nrootmass(i,j)
-      if (gleafmas(i,j)+bleafmas(i,j)+stemmass(i,j)+rootmass(i,j) > 0.0) then
-         bnf_s_Cveg(i,j) = (bnf_nat(i,j) + bnf_ant(i,j))/(gleafmas(i,j)+bleafmas(i,j)+stemmass(i,j)+rootmass(i,j))
-      end if
       bnf_tot(i,j) = bnf_free(i,j) + bnf_nat(i,j) + bnf_ant(i,j)
       fNnetlandveg(i,j) = bnf_tot(i,j) &
                          + appl_fert(i,j) &
