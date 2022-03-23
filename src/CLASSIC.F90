@@ -16,8 +16,8 @@ program CLASSIC
   use outputManager,        only : generateOutputFiles, closeNCFiles
   use readJobOpts,          only : readFromJobOptions
   use main,                 only : main_driver
-  use ctemStateVars,        only : allocCtemVars
-  use classStateVars,       only : allocClassVars
+  ! use ctemStateVars,        only : allocCtemVars !S.R.C. removed for testing
+  ! use classStateVars,       only : allocClassVars !S.R.C. removed for testing
   use classicParams,        only : prepareGlobalParams
 
   implicit none
@@ -94,7 +94,7 @@ contains
         
     ! Since we know the nlat, nmos, ignd, and ilg we can allocate the CLASS and
     ! CTEM variable structures. This has to be done before call to main_driver.
-    call allocClassVars()
+    ! call allocClassVars() !S.R.C. removed for testing
     !call allocCtemVars() !S.R.C. removed for testing
 
     blocks = myDomain%LandCellCount / size + 1          ! The number of processing blocks

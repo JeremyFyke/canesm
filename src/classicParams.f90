@@ -157,15 +157,19 @@ module classicParams
                                !! associated with a single CLASS PFT.
 
   ! Originally read from netcdf initialization made static for testing S.R.C.
-  integer, parameter :: nlat = 1        !< Number of cells we are running, read in from the initialization file. Offline this always 1.
-  integer, parameter :: nmos = 1        !< Number of mosaic tiles, read in from the initialization file
+  integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
+  integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
   integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
-  integer, parameter :: ignd = 20        !< Number of soil layers, read in from the initialization file
+  integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
+
+  ! These are used to control over allocation of tiles
+  integer, parameter :: nmosmax = nmos     !< Max number of mosaic tiles, set in the code
+  integer, parameter :: ilgmax = nlat * nmosmax         !< Max ilg value, set in the code
 
   ! Originally read in from the run parameters file made static for testing S.R.C.
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts.
-  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts.
-  integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs
+  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! ----
   ! Plant-related parameters that are calculated based on job options or parameters
