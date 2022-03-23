@@ -2055,8 +2055,6 @@ contains
     emit_ch4row       => vrot%emit_ch4,                       & !< real, dimension(:,:,:) :
     emit_nmhcrow      => vrot%emit_nmhc,                      & !< real, dimension(:,:,:) :
     emit_h2row        => vrot%emit_h2,                        & !< real, dimension(:,:,:) :
-    emit_noxrow       => vrot%emit_nox,                       & !< real, dimension(:,:,:) :
-    emit_n2orow       => vrot%emit_n2o,                       & !< real, dimension(:,:,:) :
     emit_pm25row      => vrot%emit_pm25,                      & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                       & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                        & !< real, dimension(:,:,:) :
@@ -2492,14 +2490,14 @@ contains
           nimmobil_no3_t(i,m) = nimmobil_no3_t(i,m) + nimmobilveg_no3row(i,m,iccp1) * barefrac * convertkgN
           fNnetland_t(i,m) = fNnetland_t(i,m) + fNnetlandvegrow(i,m,iccp1) * barefrac * convertkgN
           if ((ngleafmas_t(i,m) + nbleafmas_t(i,m)) /= 0.0) c2n_l_t(i,m) = &
-             (gleafmas_t(i,m) + bleafmas_t(i,m)) * 1000. / (ngleafmas_t(i,m) + nbleafmas_t(i,m))
-          if (nstemmass_t(i,m) /= 0.0) c2n_s_t(i,m) = stemmass_t(i,m) * 1000. / nstemmass_t(i,m)
-          if (nrootmass_t(i,m) /= 0.0) c2n_r_t(i,m) = rootmass_t(i,m) * 1000. / nrootmass_t(i,m)
+             (gleafmas_t(i,m) + bleafmas_t(i,m)) / (ngleafmas_t(i,m) + nbleafmas_t(i,m))
+          if (nstemmass_t(i,m) /= 0.0) c2n_s_t(i,m) = stemmass_t(i,m) / nstemmass_t(i,m)
+          if (nrootmass_t(i,m) /= 0.0) c2n_r_t(i,m) = rootmass_t(i,m) / nrootmass_t(i,m)
           if ((ngleafmas_t(i,m) + nbleafmas_t(i,m) + nstemmass_t(i,m) + nrootmass_t(i,m)) /= 0.0) &
-             c2n_wp_t(i,m) = (gleafmas_t(i,m) + bleafmas_t(i,m) + stemmass_t(i,m) + rootmass_t(i,m)) * 1000. &
+             c2n_wp_t(i,m) = (gleafmas_t(i,m) + bleafmas_t(i,m) + stemmass_t(i,m) + rootmass_t(i,m)) &
                              / (ngleafmas_t(i,m) + nbleafmas_t(i,m) + nstemmass_t(i,m) + nrootmass_t(i,m))
-          if (nlitrmass_t(i,m) /= 0.0) c2n_litr_t(i,m) = sum(litrmass_t(i,m,:)) * 1000. / nlitrmass_t(i,m)
-          if (soilnmas_t(i,m) /= 0.0) c2n_humus_t(i,m) = sum(soilcmas_t(i,m,:)) * 1000. / soilnmas_t(i,m)
+          if (nlitrmass_t(i,m) /= 0.0) c2n_litr_t(i,m) = sum(litrmass_t(i,m,:)) / nlitrmass_t(i,m)
+          if (soilnmas_t(i,m) /= 0.0) c2n_humus_t(i,m) = sum(soilcmas_t(i,m,:)) / soilnmas_t(i,m)
         end if !for Ncycle_on
 
         !> Calculation of grid averaged variables
@@ -2647,14 +2645,14 @@ contains
 
       if (Ncycle_on) then
          if ((ngleafmas_g(i) + nbleafmas_g(i)) /= 0.0) c2n_l_g(i) = &
-             (gleafmas_g(i) + bleafmas_g(i)) * 1000. / (ngleafmas_g(i) + nbleafmas_g(i))
-         if (nstemmass_g(i) /= 0.0) c2n_s_g(i) = stemmass_g(i) * 1000. / nstemmass_g(i)
-         if (nrootmass_g(i) /= 0.0) c2n_r_g(i) = rootmass_g(i) * 1000. / nrootmass_g(i)
+             (gleafmas_g(i) + bleafmas_g(i)) / (ngleafmas_g(i) + nbleafmas_g(i))
+         if (nstemmass_g(i) /= 0.0) c2n_s_g(i) = stemmass_g(i) / nstemmass_g(i)
+         if (nrootmass_g(i) /= 0.0) c2n_r_g(i) = rootmass_g(i) / nrootmass_g(i)
          if ((ngleafmas_g(i) + nbleafmas_g(i) + nstemmass_g(i) + nrootmass_g(i)) /= 0.0) &
-              c2n_wp_g(i) = (gleafmas_g(i) + bleafmas_g(i) + stemmass_g(i) + rootmass_g(i)) * 1000. &
+              c2n_wp_g(i) = (gleafmas_g(i) + bleafmas_g(i) + stemmass_g(i) + rootmass_g(i)) &
                            / (ngleafmas_g(i) + nbleafmas_g(i) + nstemmass_g(i) + nrootmass_g(i))
-         if (nlitrmass_g(i) /= 0.0) c2n_litr_g(i) = litrmass_g(i) * 1000. / nlitrmass_g(i)
-         if (soilnmas_g(i) /= 0.0) c2n_humus_g(i) = soilcmas_g(i) * 1000. / soilnmas_g(i)
+         if (nlitrmass_g(i) /= 0.0) c2n_litr_g(i) = litrmass_g(i) / nlitrmass_g(i)
+         if (soilnmas_g(i) /= 0.0) c2n_humus_g(i) = soilcmas_g(i) / soilnmas_g(i)
       end if
 
     end do ! loop 60 ! nltest
@@ -3078,6 +3076,7 @@ contains
     emit_h2_mo            =>ctem_mo%emit_h2_mo,                    & !< real, dimension(:,:,:) :
     emit_nox_mo           =>ctem_mo%emit_nox_mo,                   & !< real, dimension(:,:,:) :
     emit_n2o_mo           =>ctem_mo%emit_n2o_mo,                   & !< real, dimension(:,:,:) :
+    emit_nh3_mo           =>ctem_mo%emit_nh3_mo,                   & !< real, dimension(:,:,:) :
     emit_pm25_mo          =>ctem_mo%emit_pm25_mo,                  & !< real, dimension(:,:,:) :
     emit_tpm_mo           =>ctem_mo%emit_tpm_mo,                   & !< real, dimension(:,:,:) :
     emit_tc_mo            =>ctem_mo%emit_tc_mo,                    & !< real, dimension(:,:,:) :
@@ -3192,6 +3191,7 @@ contains
     emit_h2_mo_t          =>ctem_tile_mo%emit_h2_mo_t,             & !< real, dimension(:,:) :
     emit_nox_mo_t         =>ctem_tile_mo%emit_nox_mo_t,            & !< real, dimension(:,:) :
     emit_n2o_mo_t         =>ctem_tile_mo%emit_n2o_mo_t,            & !< real, dimension(:,:) :
+    emit_nh3_mo_t         =>ctem_tile_mo%emit_nh3_mo_t,            & !< real, dimension(:,:) :
     emit_pm25_mo_t        =>ctem_tile_mo%emit_pm25_mo_t,           & !< real, dimension(:,:) :
     emit_tpm_mo_t         =>ctem_tile_mo%emit_tpm_mo_t,            & !< real, dimension(:,:) :
     emit_tc_mo_t          =>ctem_tile_mo%emit_tc_mo_t,             & !< real, dimension(:,:) :
@@ -3290,6 +3290,7 @@ contains
     emit_h2row        => vrot%emit_h2,                             & !< real, dimension(:,:,:) :
     emit_noxrow       => vrot%emit_nox,                            & !< real, dimension(:,:,:) :
     emit_n2orow       => vrot%emit_n2o,                            & !< real, dimension(:,:,:) :
+    emit_nh3row       => vrot%emit_nh3,                            & !< real, dimension(:,:,:) :
     emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) :
@@ -3465,6 +3466,7 @@ contains
     emit_h2_mo_g        =>ctem_grd_mo%emit_h2_mo_g,                & !< real, dimension(:) :
     emit_nox_mo_g       =>ctem_grd_mo%emit_nox_mo_g,               & !< real, dimension(:) :
     emit_n2o_mo_g       =>ctem_grd_mo%emit_n2o_mo_g,               & !< real, dimension(:) :
+    emit_nh3_mo_g       =>ctem_grd_mo%emit_nh3_mo_g,               & !< real, dimension(:) :
     emit_pm25_mo_g      =>ctem_grd_mo%emit_pm25_mo_g,              & !< real, dimension(:) :
     emit_tpm_mo_g       =>ctem_grd_mo%emit_tpm_mo_g,               & !< real, dimension(:) :
     emit_tc_mo_g        =>ctem_grd_mo%emit_tc_mo_g,                & !< real, dimension(:) :
@@ -3593,6 +3595,7 @@ contains
         emit_h2_mo(i,m,j) = emit_h2_mo(i,m,j) + emit_h2row(i,m,j) * oneOverDPM
         emit_nox_mo(i,m,j) = emit_nox_mo(i,m,j) + emit_noxrow(i,m,j) * oneOverDPM
         emit_n2o_mo(i,m,j) = emit_n2o_mo(i,m,j) + emit_n2orow(i,m,j) * oneOverDPM
+        emit_nh3_mo(i,m,j) = emit_nh3_mo(i,m,j) + emit_nh3row(i,m,j) * oneOverDPM
         emit_pm25_mo(i,m,j) = emit_pm25_mo(i,m,j) + emit_pm25row(i,m,j) * oneOverDPM
         emit_tpm_mo(i,m,j) = emit_tpm_mo(i,m,j) + emit_tpmrow(i,m,j) * oneOverDPM
         emit_tc_mo(i,m,j) = emit_tc_mo(i,m,j) + emit_tcrow(i,m,j) * oneOverDPM
@@ -3754,14 +3757,14 @@ contains
                nlitrmass_mo(i,m,j) = nlitrmassrow(i,m,j) * convertg2kg
                soilnmas_mo(i,m,j) = soilnmasrow(i,m,j) * convertg2kg
                nvgbiomas_mo(i,m,j) = nvgbiomas_vegrow(i,m,j) * convertg2kg
-               if (ngleafmas_mo(i,m,j) /= 0.0) c2n_l_mo(i,m,j) = gleafmas_mo(i,m,j) * 1000. / ngleafmas_mo(i,m,j)
-               if (nstemmass_mo(i,m,j) /= 0.0) c2n_s_mo(i,m,j) = stemmass_mo(i,m,j) * 1000. / nstemmass_mo(i,m,j)
-               if (nrootmass_mo(i,m,j) /= 0.0) c2n_r_mo(i,m,j) = rootmass_mo(i,m,j) * 1000. / nrootmass_mo(i,m,j)
+               if (ngleafmas_mo(i,m,j) /= 0.0) c2n_l_mo(i,m,j) = gleafmas_mo(i,m,j) / ngleafmas_mo(i,m,j)
+               if (nstemmass_mo(i,m,j) /= 0.0) c2n_s_mo(i,m,j) = stemmass_mo(i,m,j) / nstemmass_mo(i,m,j)
+               if (nrootmass_mo(i,m,j) /= 0.0) c2n_r_mo(i,m,j) = rootmass_mo(i,m,j) / nrootmass_mo(i,m,j)
                if ((ngleafmas_mo(i,m,j) + nstemmass_mo(i,m,j) + nrootmass_mo(i,m,j)) /= 0.0) &
-                    c2n_wp_mo(i,m,j) = (gleafmas_mo(i,m,j) + stemmass_mo(i,m,j) + rootmass_mo(i,m,j)) * 1000. &
+                    c2n_wp_mo(i,m,j) = (gleafmas_mo(i,m,j) + stemmass_mo(i,m,j) + rootmass_mo(i,m,j)) &
                                  / (ngleafmas_mo(i,m,j) + nstemmass_mo(i,m,j) + nrootmass_mo(i,m,j))
-               if (nlitrmass_mo(i,m,j) /= 0.0) c2n_litr_mo(i,m,j) = sum(litrmass_mo(i,m,j,:)) * 1000. / nlitrmass_mo(i,m,j)
-               if (soilnmas_mo(i,m,j) /= 0.0) c2n_humus_mo(i,m,j) = sum(soilcmas_mo(i,m,j,:)) * 1000. / soilnmas_mo(i,m,j)
+               if (nlitrmass_mo(i,m,j) /= 0.0) c2n_litr_mo(i,m,j) = sum(litrmass_mo(i,m,j,:)) / nlitrmass_mo(i,m,j)
+               if (soilnmas_mo(i,m,j) /= 0.0) c2n_humus_mo(i,m,j) = sum(soilcmas_mo(i,m,j,:)) / soilnmas_mo(i,m,j)
             end if
 
           end do ! j
@@ -3778,8 +3781,8 @@ contains
             no3_mass_mo(i,m,iccp1) = no3_massrow(i,m,iccp1) * convertg2kg
             nlitrmass_mo(i,m,iccp1) = nlitrmassrow(i,m,iccp1) * convertg2kg
             soilnmas_mo(i,m,iccp1) = soilnmasrow(i,m,iccp1) * convertg2kg
-            if (nlitrmass_mo(i,m,iccp1) /= 0.0) c2n_litr_mo(i,m,iccp1) = sum(litrmass_mo(i,m,iccp1,:)) * 1000. / nlitrmass_mo(i,m,iccp1)
-            if (soilnmas_mo(i,m,iccp1) /= 0.0) c2n_humus_mo(i,m,iccp1) = sum(soilcmas_mo(i,m,iccp1,:)) * 1000. / soilnmas_mo(i,m,iccp1)
+            if (nlitrmass_mo(i,m,iccp1) /= 0.0) c2n_litr_mo(i,m,iccp1) = sum(litrmass_mo(i,m,iccp1,:)) / nlitrmass_mo(i,m,iccp1)
+            if (soilnmas_mo(i,m,iccp1) /= 0.0) c2n_humus_mo(i,m,iccp1) = sum(soilcmas_mo(i,m,iccp1,:)) / soilnmas_mo(i,m,iccp1)
           end if
 
           barefrac = 1.0
@@ -3821,11 +3824,11 @@ contains
             barefrac = barefrac - fcancmxrow(i,m,j)
           end do !j
           if(Ncycle_on) then
-            if (ngleafmas_mo_t(i,m) /= 0.0) c2n_l_mo_t(i,m) = gleafmas_mo_t(i,m) * 1000. / ngleafmas_mo_t(i,m)
-            if (nstemmass_mo_t(i,m) /= 0.0) c2n_s_mo_t(i,m) = stemmass_mo_t(i,m) * 1000. / nstemmass_mo_t(i,m)
-            if (nrootmass_mo_t(i,m) /= 0.0) c2n_r_mo_t(i,m) = rootmass_mo_t(i,m) * 1000. / nrootmass_mo_t(i,m)
+            if (ngleafmas_mo_t(i,m) /= 0.0) c2n_l_mo_t(i,m) = gleafmas_mo_t(i,m) / ngleafmas_mo_t(i,m)
+            if (nstemmass_mo_t(i,m) /= 0.0) c2n_s_mo_t(i,m) = stemmass_mo_t(i,m) / nstemmass_mo_t(i,m)
+            if (nrootmass_mo_t(i,m) /= 0.0) c2n_r_mo_t(i,m) = rootmass_mo_t(i,m) / nrootmass_mo_t(i,m)
             if ((ngleafmas_mo_t(i,m) + nstemmass_mo_t(i,m) + nrootmass_mo_t(i,m)) /= 0.0) &
-                 c2n_wp_mo_t(i,m) = (gleafmas_mo_t(i,m) + stemmass_mo_t(i,m) + rootmass_mo_t(i,m)) * 1000. &
+                 c2n_wp_mo_t(i,m) = (gleafmas_mo_t(i,m) + stemmass_mo_t(i,m) + rootmass_mo_t(i,m)) &
                             / (ngleafmas_mo_t(i,m) + nstemmass_mo_t(i,m) + nrootmass_mo_t(i,m))
           end if
 
@@ -3841,8 +3844,8 @@ contains
             no3_mass_mo_t(i,m) = no3_mass_mo_t(i,m) + no3_mass_mo(i,m,iccp1) * barefrac
             nlitrmass_mo_t(i,m)= nlitrmass_mo_t(i,m)+ nlitrmass_mo(i,m,iccp1) * barefrac
             soilnmas_mo_t(i,m) = soilnmas_mo_t(i,m) + soilnmas_mo(i,m,iccp1) * barefrac
-            if (nlitrmass_mo_t(i,m) /= 0.0) c2n_litr_mo_t(i,m) = sum(litrmass_mo_t(i,m,:)) * 1000. / nlitrmass_mo_t(i,m)
-            if (soilnmas_mo_t(i,m) /= 0.0) c2n_humus_mo_t(i,m) = sum(soilcmas_mo_t(i,m,:)) * 1000. / soilnmas_mo_t(i,m)
+            if (nlitrmass_mo_t(i,m) /= 0.0) c2n_litr_mo_t(i,m) = sum(litrmass_mo_t(i,m,:)) / nlitrmass_mo_t(i,m)
+            if (soilnmas_mo_t(i,m) /= 0.0) c2n_humus_mo_t(i,m) = sum(soilcmas_mo_t(i,m,:)) / soilnmas_mo_t(i,m)
           end if
 
           !> Now find the gridcell level values:
@@ -3890,14 +3893,14 @@ contains
 
         end do ! m 
         if(Ncycle_on) then
-          if (ngleafmas_mo_g(i) /= 0.0) c2n_l_mo_g(i) = gleafmas_mo_g(i) * 1000. / ngleafmas_mo_g(i)
-          if (nstemmass_mo_g(i) /= 0.0) c2n_s_mo_g(i) = stemmass_mo_g(i) * 1000. / nstemmass_mo_g(i)
-          if (nrootmass_mo_g(i) /= 0.0) c2n_r_mo_g(i) = rootmass_mo_g(i) * 1000. / nrootmass_mo_g(i)
+          if (ngleafmas_mo_g(i) /= 0.0) c2n_l_mo_g(i) = gleafmas_mo_g(i) / ngleafmas_mo_g(i)
+          if (nstemmass_mo_g(i) /= 0.0) c2n_s_mo_g(i) = stemmass_mo_g(i) / nstemmass_mo_g(i)
+          if (nrootmass_mo_g(i) /= 0.0) c2n_r_mo_g(i) = rootmass_mo_g(i) / nrootmass_mo_g(i)
           if ((ngleafmas_mo_g(i) + nstemmass_mo_g(i) + nrootmass_mo_g(i)) /= 0.0) &
-              c2n_wp_mo_g(i) = (gleafmas_mo_g(i) + stemmass_mo_g(i) + rootmass_mo_g(i)) * 1000. &
+              c2n_wp_mo_g(i) = (gleafmas_mo_g(i) + stemmass_mo_g(i) + rootmass_mo_g(i)) &
                            / (ngleafmas_mo_g(i) + nstemmass_mo_g(i) + nrootmass_mo_g(i))
-          if (nlitrmass_mo_g(i) /= 0.0) c2n_litr_mo_g(i) = sum(litrmass_mo_g(i,:)) * 1000. / nlitrmass_mo_g(i)
-          if (soilnmas_mo_g(i) /= 0.0) c2n_humus_mo_g(i) = sum(soilcmas_mo_g(i,:)) * 1000. / soilnmas_mo_g(i)
+          if (nlitrmass_mo_g(i) /= 0.0) c2n_litr_mo_g(i) = sum(litrmass_mo_g(i,:)) / nlitrmass_mo_g(i)
+          if (soilnmas_mo_g(i) /= 0.0) c2n_humus_mo_g(i) = sum(soilcmas_mo_g(i,:)) / soilnmas_mo_g(i)
         end if
 
       end if ! mmday (mid-month instantaneous value)
@@ -3946,6 +3949,7 @@ contains
             emit_h2_mo_t(i,m) = emit_h2_mo_t(i,m) + emit_h2_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_nox_mo_t(i,m) = emit_nox_mo_t(i,m) + emit_nox_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_n2o_mo_t(i,m) = emit_n2o_mo_t(i,m) + emit_n2o_mo(i,m,j) * fcancmxrow(i,m,j)
+            emit_nh3_mo_t(i,m) = emit_nh3_mo_t(i,m) + emit_nh3_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_pm25_mo_t(i,m) = emit_pm25_mo_t(i,m) + emit_pm25_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_tpm_mo_t(i,m) = emit_tpm_mo_t(i,m) + emit_tpm_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_tc_mo_t(i,m) = emit_tc_mo_t(i,m) + emit_tc_mo(i,m,j) * fcancmxrow(i,m,j)
@@ -4099,6 +4103,7 @@ contains
           emit_h2_mo_g(i) = emit_h2_mo_g(i) + emit_h2_mo_t(i,m) * FAREROT(i,m)
           emit_nox_mo_g(i) = emit_nox_mo_g(i) + emit_nox_mo_t(i,m) * FAREROT(i,m)
           emit_n2o_mo_g(i) = emit_n2o_mo_g(i) + emit_n2o_mo_t(i,m) * FAREROT(i,m)
+          emit_nh3_mo_g(i) = emit_nh3_mo_g(i) + emit_nh3_mo_t(i,m) * FAREROT(i,m)
           emit_pm25_mo_g(i) = emit_pm25_mo_g(i) + emit_pm25_mo_t(i,m) * FAREROT(i,m)
           emit_tpm_mo_g(i) = emit_tpm_mo_g(i) + emit_tpm_mo_t(i,m) * FAREROT(i,m)
           emit_tc_mo_g(i) = emit_tc_mo_g(i) + emit_tc_mo_t(i,m) * FAREROT(i,m)
@@ -4323,6 +4328,8 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_bc_mo_g' ,timeStamp,'fFireBC',[emit_bc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_oc_mo_g' ,timeStamp,'fFireOC',[emit_oc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nox_mo_g' ,timeStamp,'fFireNOX',[emit_nox_mo_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_n2o_mo_g' ,timeStamp,'fFireN2O',[emit_n2o_mo_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nh3_mo_g' ,timeStamp,'fFireNH3',[emit_nh3_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nmhc_mo_g' ,timeStamp,'fFireNMHC',[emit_nmhc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_mo_g' ,timeStamp,'burntFractionAll',[burnfrac_mo_g(i)])
         end if
@@ -4703,6 +4710,7 @@ contains
     emit_h2_yr          =>ctem_yr%emit_h2_yr,                      & !< real, dimension(:,:,:) :
     emit_nox_yr         =>ctem_yr%emit_nox_yr,                     & !< real, dimension(:,:,:) :
     emit_n2o_yr         =>ctem_yr%emit_n2o_yr,                     & !< real, dimension(:,:,:) :
+    emit_nh3_yr         =>ctem_yr%emit_nh3_yr,                     & !< real, dimension(:,:,:) :
     emit_pm25_yr        =>ctem_yr%emit_pm25_yr,                    & !< real, dimension(:,:,:) :
     emit_tpm_yr         =>ctem_yr%emit_tpm_yr,                     & !< real, dimension(:,:,:) :
     emit_tc_yr          =>ctem_yr%emit_tc_yr,                      & !< real, dimension(:,:,:) :
@@ -4815,6 +4823,7 @@ contains
     emit_h2_yr_t          =>ctem_tile_yr%emit_h2_yr_t,             & !< real, dimension(:,:) :
     emit_nox_yr_t         =>ctem_tile_yr%emit_nox_yr_t,            & !< real, dimension(:,:) :
     emit_n2o_yr_t         =>ctem_tile_yr%emit_n2o_yr_t,            & !< real, dimension(:,:) :
+    emit_nh3_yr_t         =>ctem_tile_yr%emit_nh3_yr_t,            & !< real, dimension(:,:) :
     emit_pm25_yr_t        =>ctem_tile_yr%emit_pm25_yr_t,           & !< real, dimension(:,:) :
     emit_tpm_yr_t         =>ctem_tile_yr%emit_tpm_yr_t,            & !< real, dimension(:,:) :
     emit_tc_yr_t          =>ctem_tile_yr%emit_tc_yr_t,             & !< real, dimension(:,:) :
@@ -4913,6 +4922,7 @@ contains
     emit_h2row        => vrot%emit_h2,                             & !< real, dimension(:,:,:) :
     emit_noxrow       => vrot%emit_nox,                            & !< real, dimension(:,:,:) :
     emit_n2orow       => vrot%emit_n2o,                            & !< real, dimension(:,:,:) :
+    emit_nh3row       => vrot%emit_nh3,                            & !< real, dimension(:,:,:) :
     emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) :
@@ -5074,6 +5084,7 @@ contains
     emit_h2_yr_g          =>ctem_grd_yr%emit_h2_yr_g,              & !< real, dimension(:) :
     emit_nox_yr_g         =>ctem_grd_yr%emit_nox_yr_g,             & !< real, dimension(:) :
     emit_n2o_yr_g         =>ctem_grd_yr%emit_n2o_yr_g,             & !< real, dimension(:) :
+    emit_nh3_yr_g         =>ctem_grd_yr%emit_nh3_yr_g,             & !< real, dimension(:) :
     emit_pm25_yr_g        =>ctem_grd_yr%emit_pm25_yr_g,            & !< real, dimension(:) :
     emit_tpm_yr_g         =>ctem_grd_yr%emit_tpm_yr_g,             & !< real, dimension(:) :
     emit_tc_yr_g          =>ctem_grd_yr%emit_tc_yr_g,              & !< real, dimension(:) :
@@ -5178,6 +5189,7 @@ contains
         emit_h2_yr(i,m,j) = emit_h2_yr(i,m,j) + emit_h2row(i,m,j) * oneOverDPY
         emit_nox_yr(i,m,j) = emit_nox_yr(i,m,j) + emit_noxrow(i,m,j) * oneOverDPY
         emit_n2o_yr(i,m,j) = emit_n2o_yr(i,m,j) + emit_n2orow(i,m,j) * oneOverDPY
+        emit_nh3_yr(i,m,j) = emit_nh3_yr(i,m,j) + emit_nh3row(i,m,j) * oneOverDPY
         emit_pm25_yr(i,m,j) = emit_pm25_yr(i,m,j) + emit_pm25row(i,m,j) * oneOverDPY
         emit_tpm_yr(i,m,j) = emit_tpm_yr(i,m,j) + emit_tpmrow(i,m,j) * oneOverDPY
         emit_tc_yr(i,m,j) = emit_tc_yr(i,m,j) + emit_tcrow(i,m,j) * oneOverDPY
@@ -5353,14 +5365,14 @@ contains
               soilnmas_yr(i,m,j) = soilnmasrow(i,m,j) * convertg2kg
               nvgbiomas_yr(i,m,j) = nvgbiomas_vegrow(i,m,j) * convertg2kg
               if ((ngleafmas_yr(i,m,j) + nbleafmas_yr(i,m,j)) /= 0.0) c2n_l_yr(i,m,j) = &
-                  (gleafmas_yr(i,m,j) + bleafmas_yr(i,m,j)) * 1000. / (ngleafmas_yr(i,m,j) + nbleafmas_yr(i,m,j))
-              if (nstemmass_yr(i,m,j) /= 0.0) c2n_s_yr(i,m,j) = stemmass_yr(i,m,j) * 1000. / nstemmass_yr(i,m,j)
-              if (nrootmass_yr(i,m,j) /= 0.0) c2n_r_yr(i,m,j) = rootmass_yr(i,m,j) * 1000. / nrootmass_yr(i,m,j)
+                  (gleafmas_yr(i,m,j) + bleafmas_yr(i,m,j)) / (ngleafmas_yr(i,m,j) + nbleafmas_yr(i,m,j))
+              if (nstemmass_yr(i,m,j) /= 0.0) c2n_s_yr(i,m,j) = stemmass_yr(i,m,j) / nstemmass_yr(i,m,j)
+              if (nrootmass_yr(i,m,j) /= 0.0) c2n_r_yr(i,m,j) = rootmass_yr(i,m,j) / nrootmass_yr(i,m,j)
               if ((ngleafmas_yr(i,m,j) + nbleafmas_yr(i,m,j) + nstemmass_yr(i,m,j) + nrootmass_yr(i,m,j)) /= 0.0) &
-                c2n_wp_yr(i,m,j) = (gleafmas_yr(i,m,j) + bleafmas_yr(i,m,j) + stemmass_yr(i,m,j) + rootmass_yr(i,m,j)) * 1000. &
+                c2n_wp_yr(i,m,j) = (gleafmas_yr(i,m,j) + bleafmas_yr(i,m,j) + stemmass_yr(i,m,j) + rootmass_yr(i,m,j)) &
                                  / (ngleafmas_yr(i,m,j) + nbleafmas_yr(i,m,j) + nstemmass_yr(i,m,j) + nrootmass_yr(i,m,j))
-              if (nlitrmass_yr(i,m,j) /= 0.0) c2n_litr_yr(i,m,j) = sum(litrmass_yr(i,m,j,:)) * 1000. / nlitrmass_yr(i,m,j)
-              if (soilnmas_yr(i,m,j) /= 0.0) c2n_humus_yr(i,m,j) = sum(soilcmas_yr(i,m,j,:)) * 1000. / soilnmas_yr(i,m,j)
+              if (nlitrmass_yr(i,m,j) /= 0.0) c2n_litr_yr(i,m,j) = sum(litrmass_yr(i,m,j,:)) / nlitrmass_yr(i,m,j)
+              if (soilnmas_yr(i,m,j) /= 0.0) c2n_humus_yr(i,m,j) = sum(soilcmas_yr(i,m,j,:)) / soilnmas_yr(i,m,j)
             end if ! Ncycle_on
         end do ! j 
 
@@ -5379,9 +5391,9 @@ contains
           nlitrmass_yr(i,m,iccp1)= nlitrmassrow(i,m,iccp1) * convertg2kg
           soilnmas_yr(i,m,iccp1) = soilnmasrow(i,m,iccp1) * convertg2kg
           if (nlitrmass_yr(i,m,iccp1) /= 0.0) c2n_litr_yr(i,m,iccp1) = &
-              sum(litrmass_yr(i,m,iccp1,:)) * 1000. / nlitrmass_yr(i,m,iccp1)
+              sum(litrmass_yr(i,m,iccp1,:)) / nlitrmass_yr(i,m,iccp1)
           if (soilnmas_yr(i,m,iccp1) /= 0.0) c2n_humus_yr(i,m,iccp1) = &
-              sum(soilcmas_yr(i,m,iccp1,:)) * 1000. / soilnmas_yr(i,m,iccp1)
+              sum(soilcmas_yr(i,m,iccp1,:)) / soilnmas_yr(i,m,iccp1)
         end if ! Ncycle_on
 
         !> Add values to the per tile vars
@@ -5495,6 +5507,7 @@ contains
           emit_h2_yr_t(i,m) = emit_h2_yr_t(i,m) + emit_h2_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_nox_yr_t(i,m) = emit_nox_yr_t(i,m) + emit_nox_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_n2o_yr_t(i,m) = emit_n2o_yr_t(i,m) + emit_n2o_yr(i,m,j) * fcancmxrow(i,m,j)
+          emit_nh3_yr_t(i,m) = emit_nh3_yr_t(i,m) + emit_nh3_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_pm25_yr_t(i,m) = emit_pm25_yr_t(i,m) + emit_pm25_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_tpm_yr_t(i,m) = emit_tpm_yr_t(i,m) + emit_tpm_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_tc_yr_t(i,m) = emit_tc_yr_t(i,m) + emit_tc_yr(i,m,j) * fcancmxrow(i,m,j)
@@ -5520,11 +5533,11 @@ contains
         end do ! j
         if(Ncycle_on) then
           if ((ngleafmas_yr_t(i,m) + nbleafmas_yr_t(i,m)) /= 0.0) c2n_l_yr_t(i,m) = &
-              (gleafmas_yr_t(i,m) + bleafmas_yr_t(i,m)) * 1000. / (ngleafmas_yr_t(i,m) + nbleafmas_yr_t(i,m))
-          if (nstemmass_yr_t(i,m) /= 0.0) c2n_s_yr_t(i,m) = stemmass_yr_t(i,m) * 1000. / nstemmass_yr_t(i,m)
-          if (nrootmass_yr_t(i,m) /= 0.0) c2n_r_yr_t(i,m) = rootmass_yr_t(i,m) * 1000. / nrootmass_yr_t(i,m)
+              (gleafmas_yr_t(i,m) + bleafmas_yr_t(i,m)) / (ngleafmas_yr_t(i,m) + nbleafmas_yr_t(i,m))
+          if (nstemmass_yr_t(i,m) /= 0.0) c2n_s_yr_t(i,m) = stemmass_yr_t(i,m) / nstemmass_yr_t(i,m)
+          if (nrootmass_yr_t(i,m) /= 0.0) c2n_r_yr_t(i,m) = rootmass_yr_t(i,m) / nrootmass_yr_t(i,m)
           if ((ngleafmas_yr_t(i,m) + nbleafmas_yr_t(i,m) + nstemmass_yr_t(i,m) + nrootmass_yr_t(i,m)) /= 0.0) &
-              c2n_wp_yr_t(i,m) = (gleafmas_yr_t(i,m) + bleafmas_yr_t(i,m) + stemmass_yr_t(i,m) + rootmass_yr_t(i,m)) * 1000. &
+              c2n_wp_yr_t(i,m) = (gleafmas_yr_t(i,m) + bleafmas_yr_t(i,m) + stemmass_yr_t(i,m) + rootmass_yr_t(i,m)) &
                                 / (ngleafmas_yr_t(i,m) + nbleafmas_yr_t(i,m) + nstemmass_yr_t(i,m) + nrootmass_yr_t(i,m))
         end if
 
@@ -5569,8 +5582,8 @@ contains
           nimmobil_nh4_yr_t(i,m) = nimmobil_nh4_yr_t(i,m) + nimmobil_nh4_yr(i,m,iccp1) * barefrac
           nimmobil_no3_yr_t(i,m) = nimmobil_no3_yr_t(i,m) + nimmobil_no3_yr(i,m,iccp1) * barefrac
           fNnetland_yr_t(i,m) = fNnetland_yr_t(i,m) + fNnetland_yr(i,m,iccp1) * barefrac
-          if (nlitrmass_yr_t(i,m) /= 0.0) c2n_litr_yr_t(i,m) = sum(litrmass_yr_t(i,m,:)) * 1000. / nlitrmass_yr_t(i,m)
-          if (soilnmas_yr_t(i,m) /= 0.0) c2n_humus_yr_t(i,m) = sum(soilcmas_yr_t(i,m,:)) * 1000. / soilnmas_yr_t(i,m)
+          if (nlitrmass_yr_t(i,m) /= 0.0) c2n_litr_yr_t(i,m) = sum(litrmass_yr_t(i,m,:)) / nlitrmass_yr_t(i,m)
+          if (soilnmas_yr_t(i,m) /= 0.0) c2n_humus_yr_t(i,m) = sum(soilcmas_yr_t(i,m,:)) / soilnmas_yr_t(i,m)
         end if !for Ncycle_on
 
         !> Add values to the per gridcell vars
@@ -5611,6 +5624,7 @@ contains
         emit_h2_yr_g(i) = emit_h2_yr_g(i) + emit_h2_yr_t(i,m) * FAREROT(i,m)
         emit_nox_yr_g(i) = emit_nox_yr_g(i) + emit_nox_yr_t(i,m) * FAREROT(i,m)
         emit_n2o_yr_g(i) = emit_n2o_yr_g(i) + emit_n2o_yr_t(i,m) * FAREROT(i,m)
+        emit_nh3_yr_g(i) = emit_nh3_yr_g(i) + emit_nh3_yr_t(i,m) * FAREROT(i,m)
         emit_pm25_yr_g(i) = emit_pm25_yr_g(i) + emit_pm25_yr_t(i,m) * FAREROT(i,m)
         emit_tpm_yr_g(i) = emit_tpm_yr_g(i) + emit_tpm_yr_t(i,m) * FAREROT(i,m)
         emit_tc_yr_g(i) = emit_tc_yr_g(i) + emit_tc_yr_t(i,m) * FAREROT(i,m)
@@ -5711,14 +5725,14 @@ contains
 
       if (Ncycle_on) then
         if ((ngleafmas_yr_g(i) + nbleafmas_yr_g(i)) /= 0.0) c2n_l_yr_g(i) = &
-            (gleafmas_yr_g(i) + bleafmas_yr_g(i)) * 1000. / (ngleafmas_yr_g(i) + nbleafmas_yr_g(i))
-        if (nstemmass_yr_g(i) /= 0.0) c2n_s_yr_g(i) = stemmass_yr_g(i) * 1000. / nstemmass_yr_g(i)
-        if (nrootmass_yr_g(i) /= 0.0) c2n_r_yr_g(i) = rootmass_yr_g(i) * 1000. / nrootmass_yr_g(i)
+            (gleafmas_yr_g(i) + bleafmas_yr_g(i)) / (ngleafmas_yr_g(i) + nbleafmas_yr_g(i))
+        if (nstemmass_yr_g(i) /= 0.0) c2n_s_yr_g(i) = stemmass_yr_g(i) / nstemmass_yr_g(i)
+        if (nrootmass_yr_g(i) /= 0.0) c2n_r_yr_g(i) = rootmass_yr_g(i) / nrootmass_yr_g(i)
         if ((ngleafmas_yr_g(i) + nbleafmas_yr_g(i) + nstemmass_yr_g(i) + nrootmass_yr_g(i)) /= 0.0) &
-            c2n_wp_yr_g(i) = (gleafmas_yr_g(i) + bleafmas_yr_g(i) + stemmass_yr_g(i) + rootmass_yr_g(i)) * 1000. &
+            c2n_wp_yr_g(i) = (gleafmas_yr_g(i) + bleafmas_yr_g(i) + stemmass_yr_g(i) + rootmass_yr_g(i)) &
                               / (ngleafmas_yr_g(i) + nbleafmas_yr_g(i) + nstemmass_yr_g(i) + nrootmass_yr_g(i))
-        if (nlitrmass_yr_g(i) /= 0.0) c2n_litr_yr_g(i) = sum(litrmass_yr_g(i,:)) * 1000. / nlitrmass_yr_g(i)
-        if (soilnmas_yr_g(i) /= 0.0) c2n_humus_yr_g(i) = sum(soilcmas_yr_g(i,:)) * 1000. / soilnmas_yr_g(i)
+        if (nlitrmass_yr_g(i) /= 0.0) c2n_litr_yr_g(i) = sum(litrmass_yr_g(i,:)) / nlitrmass_yr_g(i)
+        if (soilnmas_yr_g(i) /= 0.0) c2n_humus_yr_g(i) = sum(soilcmas_yr_g(i,:)) / soilnmas_yr_g(i)
       end if
 
       !> Write to annual output files:
@@ -5880,6 +5894,9 @@ contains
       if (dofire .or. lnduseon) then
         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_ch4_yr_g' ,timeStamp,'fFireCH4',[emit_ch4_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_yr_g' ,timeStamp,'fFire',[emit_co2_yr_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nox_yr_g' ,timeStamp,'fFireNOX',[emit_nox_yr_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nh3_yr_g' ,timeStamp,'fFireNH3',[emit_nh3_yr_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_n2o_yr_g' ,timeStamp,'fFireN2O',[emit_n2o_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'burnfrac_yr_g' ,timeStamp,'burntFractionAll',[burnfrac_yr_g(i)])
       end if
       if (lnduseon) then

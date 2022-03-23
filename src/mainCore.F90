@@ -878,6 +878,7 @@ contains
     emit_h2row        => vrot%emit_h2,                  & !< real, dimension(:,:,:) : 
     emit_noxrow       => vrot%emit_nox,                 & !< real, dimension(:,:,:) : 
     emit_n2orow       => vrot%emit_n2o,                 & !< real, dimension(:,:,:) : 
+    emit_nh3row       => vrot%emit_nh3,                 & !< real, dimension(:,:,:) : 
     emit_pm25row      => vrot%emit_pm25,                & !< real, dimension(:,:,:) : 
     emit_tpmrow       => vrot%emit_tpm,                 & !< real, dimension(:,:,:) : 
     emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
@@ -1143,6 +1144,7 @@ contains
     emit_h2gat        => vgat%emit_h2,                  & !< real, dimension(:,:) : 
     emit_noxgat       => vgat%emit_nox,                 & !< real, dimension(:,:) : 
     emit_n2ogat       => vgat%emit_n2o,                 & !< real, dimension(:,:) : 
+    emit_nh3gat       => vgat%emit_nh3,                 & !< real, dimension(:,:) : 
     emit_pm25gat      => vgat%emit_pm25,                & !< real, dimension(:,:) : 
     emit_tpmgat       => vgat%emit_tpm,                 & !< real, dimension(:,:) : 
     emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
@@ -1723,7 +1725,7 @@ contains
                 rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                 gppveggat, nepveggat, nppveggat, vcmax0gat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                 btermgat, ltermgat, mtermgat, daylgat, dayl_maxgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -1805,7 +1807,7 @@ contains
                 rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                 gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                 btermrow, ltermrow, mtermrow, daylrow, dayl_maxrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -2070,7 +2072,7 @@ contains
                   glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                   ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
-                  emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &! Out (Secondary)
+                  emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
@@ -2287,7 +2289,7 @@ contains
                 gppvegrow, vcmax0row, nepvegrow, &
                 FCANROT, pftexistrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                 btermrow, ltermrow, mtermrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -2382,7 +2384,7 @@ contains
                 gppveggat, vcmax0gat, nepveggat, &
                 fcangat, pftexistgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                 btermgat, ltermgat, mtermgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &

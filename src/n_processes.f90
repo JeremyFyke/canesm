@@ -285,12 +285,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: nlitr_s              !< grid avg. total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nlitr_r              !< grid avg. total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: gl2bl_grass_nflux_gavg!< grid avg. nitrogen flux from green to brown leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
-  real,dimension(ilg) :: c2n_l                !< grid avg. simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
-  real,dimension(ilg) :: c2n_s                !< grid avg. simulated C:N ratio for stem, \f$g C g N^{-1}\f$
-  real,dimension(ilg) :: c2n_r                !< grid avg. simulated C:N ratio for root, \f$g C g N^{-1}\f$
-  real,dimension(ilg) :: c2n_wp               !< grid avg. simulated C:N ratio for the whole plant, \f$g C g N^{-1}\f$
-  real,dimension(ilg) :: c2n_litr             !< grid avg. simulated C:N ratio for detritus, \f$g C g N^{-1}\f$
-  real,dimension(ilg) :: c2n_humus            !< grid avg. simulated C:N ratio for SOM, \f$g C g N^{-1}\f$
   real,dimension(ilg) :: nhumtrs              !< grid avg. nitrogen flux from detritus to SOM, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nmineral_litr        !< grid avg. nitrogen mineralization from detritus, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: nmineral_humus       !< grid avg. nitrogen mineralization from SOM, \f$g N m^{-2} day^{-1}\f$
@@ -388,12 +382,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      no_nitdenit(i) = 0.0
      n2o_nitdenit(i) = 0.0
      denit(i) = 0.0
-     c2n_l(i) = initial_c2n
-     c2n_s(i) = initial_c2n
-     c2n_r(i) = initial_c2n
-     c2n_wp(i) = initial_c2n
-     c2n_litr(i) = initial_c2n
-     c2n_humus(i) = initial_c2n
      nuptake_a_actl_nh4(i) = 0.0
      nuptake_a_actl_no3(i) = 0.0
      gl2bl_grass_nflux_gavg(i) = 0.0
@@ -961,27 +949,6 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         c2nveg_humus(i,iccp1) = soilcmas_bulk(i,iccp1) * 1000. / soilnmas(i,iccp1)
      end if
 
-     !! Grid average C:N ratios
-     if ((ngleafmas_g(i) + nbleafmas_g(i)) > 0.0) c2n_l(i) = (gleafmas_g(i) + bleafmas_g(i))* 1000. &
-                                                            / (ngleafmas_g(i) + nbleafmas_g(i))
-     select case (pftkind)
-     case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr',&
-           'CropC3  ','CropC4  ','BdlEvgSh','BdlDCoSh')
-       if (nstemmass_g(i) > 0.0) c2n_s(i) = stemmass_g(i) * 1000. / nstemmass_g(i)
-     case ('GrassC3 ','GrassC4 ','Sedge   ')
-          ! do nothing
-     case default
-           print * ,'Unknown CTEM PFT in n_processes ',pftkind
-           call errorHandler('nprocesses', - 13)
-      end select
-      if (nrootmass_g(i) > 0.0) c2n_r(i) = rootmass_g(i) * 1000. / nrootmass_g(i)
-      temp1 = ngleafmas_g(i) + nbleafmas_g(i) + nstemmass_g(i) + nrootmass_g(i)
-      temp2 = 1000. * (gleafmas_g(i) + bleafmas_g(i) + stemmass_g(i) + rootmass_g(i))
-      if (temp1 > 0.0) c2n_wp(i) = temp2 / temp1
-      temp1 = 0.0
-      temp2 = 0.0
-      if (nlitrmass_g(i) > 0.0) c2n_litr(i) = litrmass_bulk_g(i) * 1000. / nlitrmass_g(i)
-      if (soilnmas_g(i) > 0.0) c2n_humus(i) = soilcmas_bulk_g(i) * 1000. / soilnmas_g(i)
   end do ! loop 200
 
   !> **R.** Calculate reduction coefficient of V_c,max when C:N ratios for the leaves
