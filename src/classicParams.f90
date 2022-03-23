@@ -167,8 +167,8 @@ module classicParams
   integer, parameter :: ilgmax = nlat * nmosmax         !< Max ilg value, set in the code
 
   ! Originally read in from the run parameters file made static for testing S.R.C.
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
   integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! ----
