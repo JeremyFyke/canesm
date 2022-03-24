@@ -2987,7 +2987,7 @@ contains
     real, dimension(iccp1) :: bulkSoilResp_mo     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the monthly timestep \f$[kg C m^{-2} s^{-1}]\f$
 
     real, dimension(nmtest) :: bulkLitterCarbon_mo_t !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the tile level \f$[kg C m^{-2}]\f$
-    real, dimension(nmtest1) :: bulkSoilCarbon_mo_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the tile level  \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkSoilCarbon_mo_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the tile level  \f$[kg C m^{-2}]\f$
     real, dimension(nmtest) :: bulkLitterResp_mo_t   !< Temporary variable used to produce the bulk litter respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
     real, dimension(nmtest) :: bulkSoilResp_mo_t     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
 

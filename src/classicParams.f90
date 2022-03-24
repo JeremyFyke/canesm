@@ -182,7 +182,7 @@ module classicParams
   integer, parameter :: iccp1 = icc + 1
   integer, parameter :: iccp2 = icc + 2
 
-  integer :: kk                !< product of class pfts and l2max
+  integer, parameter :: kk = l2max * ican !< product of class pfts and l2max
   integer :: numcrops          !< number of crop pfts
   integer :: numtreepfts       !< number of tree pfts
   integer :: numgrass          !< number of grass pfts
