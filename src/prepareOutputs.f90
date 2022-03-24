@@ -2976,10 +2976,21 @@ contains
     real, dimension(1) :: timeStamp
     real, dimension(icc) :: pftExist
     real :: oneOverDPM
-    real, dimension(:), allocatable :: bulkLitterCarbon !< Temporary variable used to produce the bulk soil litter carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkSoilCarbon   !< Temporary variable used to produce the bulk soil carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkLitterResp   !< Temporary variable used to produce the bulk litter respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
-    real, dimension(:), allocatable :: bulkSoilResp     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkLitterCarbon_mo_g !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the grid level \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkSoilCarbon_mo_g   !< Temporary variable used to produce the bulk soil carbon quantity for output at the grid level \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkLitterResp_mo_g   !< Temporary variable used to produce the bulk litter respiration quantity for output at the grid level \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkSoilResp_mo_g     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the grid level \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(iccp1) :: bulkLitterCarbon_mo !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the monthly timestep \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkSoilCarbon_mo   !< Temporary variable used to produce the bulk soil carbon quantity for output at the monthly timestep \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkLitterResp_mo   !< Temporary variable used to produce the bulk litter respiration quantity for output at the monthly timestep \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(iccp1) :: bulkSoilResp_mo     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the monthly timestep \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(nmtest) :: bulkLitterCarbon_mo_t !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the tile level \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest1) :: bulkSoilCarbon_mo_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the tile level  \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkLitterResp_mo_t   !< Temporary variable used to produce the bulk litter respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(nmtest) :: bulkSoilResp_mo_t     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
+
 
     ! Associate names with variables defined in derived types.
 
@@ -4194,22 +4205,14 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
 
         ! Make the bulk litter and soil C pool and respiration temporary variables:
-        allocate(bulkLitterCarbon(1))
-        allocate(bulkSoilCarbon(1))
-        allocate(bulkLitterResp(1))
-        allocate(bulkSoilResp(1))
-        bulkLitterCarbon(1) = sum(litrmass_mo_g(i,:))
-        bulkSoilCarbon(1) = sum(soilcmas_mo_g(i,:))
-        bulkLitterResp(1) = sum(litres_mo_g(i,:))
-        bulkSoilResp(1) = sum(soilcres_mo_g(i,:))
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[bulkLitterCarbon])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[bulkSoilCarbon])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_g'  ,timeStamp,'rhLitter',[bulkLitterResp])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_g',timeStamp,'rhSoil',[bulkSoilResp])
-        deallocate(bulkLitterCarbon)
-        deallocate(bulkSoilCarbon)
-        deallocate(bulkLitterResp)
-        deallocate(bulkSoilResp)
+        bulkLitterCarbon_mo_g(1) = sum(litrmass_mo_g(i,:))
+        bulkSoilCarbon_mo_g(1) = sum(soilcmas_mo_g(i,:))
+        bulkLitterResp_mo_g(1) = sum(litres_mo_g(i,:))
+        bulkSoilResp_mo_g(1) = sum(soilcres_mo_g(i,:))
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[bulkLitterCarbon_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[bulkSoilCarbon_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_g'  ,timeStamp,'rhLitter',[bulkLitterResp_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_g',timeStamp,'rhSoil',[bulkSoilResp_mo_g])
 
         if (transientOBSWETF .or. fixedYearOBSWETF /= - 9999) then
           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_mo_g' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_mo_g(i)])
@@ -4346,24 +4349,16 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,1:iccp1)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
-            allocate(bulkLitterCarbon(iccp1))
-            allocate(bulkSoilCarbon(iccp1))
-            allocate(bulkLitterResp(iccp1))
-            allocate(bulkSoilResp(iccp1))
             do k = 1,iccp1
-              bulkLitterCarbon(k) = sum(litrmass_mo(i,m,k,:))
-              bulkSoilCarbon(k) = sum(soilcmas_mo(i,m,k,:))
-              bulkLitterResp(k) = sum(litres_mo(i,m,k,:))
-              bulkSoilResp(k) = sum(soilcres_mo(i,m,k,:))
+              bulkLitterCarbon_mo(k) = sum(litrmass_mo(i,m,k,:))
+              bulkSoilCarbon_mo(k) = sum(soilcmas_mo(i,m,k,:))
+              bulkLitterResp_mo(k) = sum(litres_mo(i,m,k,:))
+              bulkSoilResp_mo(k) = sum(soilcres_mo(i,m,k,:))
             end do
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo',timeStamp,'cLitter',[bulkLitterCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo',timeStamp,'cSoil',[bulkSoilCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo'  ,timeStamp,'rhLitter',[bulkLitterResp])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[bulkSoilResp])
-            deallocate(bulkLitterCarbon)
-            deallocate(bulkSoilCarbon)
-            deallocate(bulkLitterResp)
-            deallocate(bulkSoilResp)
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo',timeStamp,'cLitter',[bulkLitterCarbon_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo',timeStamp,'cSoil',[bulkSoilCarbon_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo'  ,timeStamp,'rhLitter',[bulkLitterResp_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[bulkSoilResp_mo])
 
             call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
             if (Ncycle_on) then
@@ -4432,27 +4427,18 @@ contains
             !call writeOutput1D(lonLocalIndex,latLocalIndex,'leafmass_mo_t',timeStamp,'cLeaf',[leafmass_mo_t(i,:)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
-            allocate(bulkLitterCarbon(nmtest))
-            allocate(bulkSoilCarbon(nmtest))
-            allocate(bulkLitterResp(nmtest))
-            allocate(bulkSoilResp(nmtest))
 
             do m = 1,nmtest
-              bulkLitterCarbon(m) = sum(litrmass_mo_t(i,m,:))
-              bulkSoilCarbon(m) = sum(soilcmas_mo_t(i,m,:))
-              bulkLitterResp(m) = sum(litres_mo_t(i,m,:))
-              bulkSoilResp(m) = sum(soilcres_mo_t(i,m,:))
+              bulkLitterCarbon_mo_t(m) = sum(litrmass_mo_t(i,m,:))
+              bulkSoilCarbon_mo_t(m) = sum(soilcmas_mo_t(i,m,:))
+              bulkLitterResp_mo_t(m) = sum(litres_mo_t(i,m,:))
+              bulkSoilResp_mo_t(m) = sum(soilcres_mo_t(i,m,:))
             end do
 
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_t',timeStamp,'cLitter',[bulkLitterCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_t',timeStamp,'cSoil',[bulkSoilCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_t'  ,timeStamp,'rhLitter',[bulkLitterResp])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_t',timeStamp,'rhSoil',[bulkSoilResp])
-
-            deallocate(bulkLitterCarbon)
-            deallocate(bulkSoilCarbon)
-            deallocate(bulkLitterResp)
-            deallocate(bulkSoilResp)
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_t',timeStamp,'cLitter',[bulkLitterCarbon_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_t',timeStamp,'cSoil',[bulkSoilCarbon_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_t'  ,timeStamp,'rhLitter',[bulkLitterResp_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_t',timeStamp,'rhSoil',[bulkSoilResp_mo_t])
 
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_mo_t' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_mo_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_t' ,timeStamp,'wetlandFrac',[wetfdyn_mo_t(i,:)])
@@ -4592,10 +4578,21 @@ contains
     real, dimension(1) :: timeStamp
     real, dimension(icc) :: pftExist
     real, dimension(icc) :: fcancmxNoSeed
-    real, dimension(:), allocatable :: bulkLitterCarbon !< Temporary variable used to produce the bulk soil litter carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkSoilCarbon   !< Temporary variable used to produce the bulk soil carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkLitterResp   !< Temporary variable used to produce the bulk litter respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
-    real, dimension(:), allocatable :: bulkSoilResp     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(1) :: bulkLitterCarbon_yr_g !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the grid annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkSoilCarbon_yr_g   !< Temporary variable used to produce the bulk soil carbon quantity for output at the grid annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkLitterResp_yr_g   !< Temporary variable used to produce the bulk litter respiration quantity for output at the grid annual scale \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkSoilResp_yr_g     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the grid annual scale \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(iccp1) :: bulkLitterCarbon_yr !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkSoilCarbon_yr   !< Temporary variable used to produce the bulk soil carbon quantity for output at the annual scale  \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkLitterResp_yr   !< Temporary variable used to produce the bulk litter respiration quantity for output at the annual scale  \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(iccp1) :: bulkSoilResp_yr     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the annual scale  \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(nmtest) :: bulkLitterCarbon_yr_t !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the annual tile scale \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkSoilCarbon_yr_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the annual tile scale  \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkLitterResp_yr_t   !< Temporary variable used to produce the bulk litter respiration quantity for output at the annual tile scale  \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(nmtest) :: bulkSoilResp_yr_t     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the annual tile scale  \f$[kg C m^{-2} s^{-1}]\f$
 
     real :: oneOverDPY
 
@@ -5793,22 +5790,14 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_yr_g',timeStamp,'cSoilperlay',[soilcmas_yr_g(i,:)])
 
       ! Make the bulk litter and soil C pool and respiration temporary variables:
-      allocate(bulkLitterCarbon(1))
-      allocate(bulkSoilCarbon(1))
-      allocate(bulkLitterResp(1))
-      allocate(bulkSoilResp(1))
-      bulkLitterCarbon(1) = sum(litrmass_yr_g(i,:))
-      bulkSoilCarbon(1) = sum(soilcmas_yr_g(i,:))
-      bulkLitterResp(1) = sum(litres_yr_g(i,:))
-      bulkSoilResp(1) = sum(soilcres_yr_g(i,:))
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_g',timeStamp,'cLitter',[bulkLitterCarbon])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_g',timeStamp,'cSoil',[bulkSoilCarbon])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_g'  ,timeStamp,'rhLitter',[bulkLitterResp])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_g',timeStamp,'rhSoil',[bulkSoilResp])
-      deallocate(bulkLitterCarbon)
-      deallocate(bulkSoilCarbon)
-      deallocate(bulkLitterResp)
-      deallocate(bulkSoilResp)
+      bulkLitterCarbon_yr_g(1) = sum(litrmass_yr_g(i,:))
+      bulkSoilCarbon_yr_g(1) = sum(soilcmas_yr_g(i,:))
+      bulkLitterResp_yr_g(1) = sum(litres_yr_g(i,:))
+      bulkSoilResp_yr_g(1) = sum(soilcres_yr_g(i,:))
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_g',timeStamp,'cLitter',[bulkLitterCarbon_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_g',timeStamp,'cSoil',[bulkSoilCarbon_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_g'  ,timeStamp,'rhLitter',[bulkLitterResp_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_g',timeStamp,'rhSoil',[bulkSoilResp_yr_g])
 
       if (transientOBSWETF .or. fixedYearOBSWETF /= - 9999) then
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_yr_g' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_yr_g(i)])
@@ -5904,27 +5893,17 @@ contains
 
 
           ! Make the bulk litter and soil C pool and respiration temporary variables:
-          allocate(bulkLitterCarbon(iccp1))
-          allocate(bulkSoilCarbon(iccp1))
-          allocate(bulkLitterResp(iccp1))
-          allocate(bulkSoilResp(iccp1))
-
           do k = 1,iccp1
-            bulkLitterCarbon(k) = sum(litrmass_yr(i,m,k,:))
-            bulkSoilCarbon(k) = sum(soilcmas_yr(i,m,k,:))
-            bulkLitterResp(k) = sum(litres_yr(i,m,k,:))
-            bulkSoilResp(k) = sum(soilcres_yr(i,m,k,:))
+            bulkLitterCarbon_yr(k) = sum(litrmass_yr(i,m,k,:))
+            bulkSoilCarbon_yr(k) = sum(soilcmas_yr(i,m,k,:))
+            bulkLitterResp_yr(k) = sum(litres_yr(i,m,k,:))
+            bulkSoilResp_yr(k) = sum(soilcres_yr(i,m,k,:))
           end do
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr',timeStamp,'cLitter',[bulkLitterCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr',timeStamp,'cSoil',[bulkSoilCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr'  ,timeStamp,'rhLitter',[bulkLitterResp])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[bulkSoilResp])
-
-          deallocate(bulkLitterCarbon)
-          deallocate(bulkSoilCarbon)
-          deallocate(bulkLitterResp)
-          deallocate(bulkSoilResp)
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr',timeStamp,'cLitter',[bulkLitterCarbon_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr',timeStamp,'cSoil',[bulkSoilCarbon_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr'  ,timeStamp,'rhLitter',[bulkLitterResp_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[bulkSoilResp_yr])
         
           call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr'  ,timeStamp,'vcmax0',[vcmax0_yr(i,m,:)])
           if (Ncycle_on) then
@@ -5996,27 +5975,17 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_yr_t' ,timeStamp,'soilCH4cons',[ch4soills_yr_t(i,:)])
 
           ! Make the bulk litter and soil C pool and respiration temporary variables:
-          allocate(bulkLitterCarbon(nmtest))
-          allocate(bulkSoilCarbon(nmtest))
-          allocate(bulkLitterResp(nmtest))
-          allocate(bulkSoilResp(nmtest))
-
           do m = 1,nmtest
-            bulkLitterCarbon(m) = sum(litrmass_yr_t(i,m,:))
-            bulkSoilCarbon(m) = sum(soilcmas_yr_t(i,m,:))
-            bulkLitterResp(m) = sum(litres_yr_t(i,m,:))
-            bulkSoilResp(m) = sum(soilcres_yr_t(i,m,:))
+            bulkLitterCarbon_yr_t(m) = sum(litrmass_yr_t(i,m,:))
+            bulkSoilCarbon_yr_t(m) = sum(soilcmas_yr_t(i,m,:))
+            bulkLitterResp_yr_t(m) = sum(litres_yr_t(i,m,:))
+            bulkSoilResp_yr_t(m) = sum(soilcres_yr_t(i,m,:))
           end do
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_t',timeStamp,'cLitter',[bulkLitterCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_t',timeStamp,'cSoil',[bulkSoilCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_t'  ,timeStamp,'rhLitter',[bulkLitterResp])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_t',timeStamp,'rhSoil',[bulkSoilResp])
-
-          deallocate(bulkLitterCarbon)
-          deallocate(bulkSoilCarbon)
-          deallocate(bulkLitterResp)
-          deallocate(bulkSoilResp)
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_t',timeStamp,'cLitter',[bulkLitterCarbon_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_t',timeStamp,'cSoil',[bulkSoilCarbon_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_t'  ,timeStamp,'rhLitter',[bulkLitterResp_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_t',timeStamp,'rhSoil',[bulkSoilResp_yr_t])
 
           if (Ncycle_on) then
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_yr_t',timeStamp,'bnf_tot',[bnf_tot_yr_t(i,:)])
