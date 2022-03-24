@@ -1101,9 +1101,6 @@ contains
     numtreepfts = 0        !< number of tree pfts
     numgrass    = 0        !< number of grass pfts
     numshrubs   = 0        !< number of shrubs pfts
-    allocate(grass(icc))
-    allocate(crop(icc))
-    allocate(nol2pfts(ican))
     grass = .false.
     crop = .false.
 
