@@ -29,7 +29,6 @@ module classStateVars
 
   implicit none
 
-  public :: allocClassVars
   public :: resetClassMon
   public :: resetClassYr
   public :: resetAccVars
@@ -835,23 +834,6 @@ module classStateVars
   !=================================================================================
 
 contains
-
-  !> \ingroup classstatevars_alloc
-  !! @{
-  !> Allocates the CLASS (physics) variables in preparation for the simulation
-  subroutine allocClassVars
-
-    use classicParams,     only : ican, nbs, icp1, nlat, nmos, ignd, ilg
-
-    implicit none
-
-    ! ------------------
-
-    ! ilg
-
-  end subroutine allocClassVars
-  !! @}
-  !==================================================
 
   !> \ingroup classstatevars_resetClassMon
   !! @{

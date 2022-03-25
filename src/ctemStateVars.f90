@@ -23,7 +23,6 @@ module ctemStateVars
 
   implicit none
 
-  public :: allocCtemVars ! Allocate the biogeochemistry (CTEM) variables in preparation for a simulation
   public :: initRowVarsBioGeoChem     ! Initializes 'row' variables
   public :: resetMonthEnd   ! Resets monthly variables at month end in preparation for next month
   public :: resetYearEnd    ! Resets annual variables in preparation for next year
@@ -1825,19 +1824,6 @@ module ctemStateVars
   type (ctem_tileavg_annual), save, target :: ctem_tile_yr
 
 contains
-
-  !=================================================================================
-  !> \ingroup ctemstatevars_allocCtemVars
-  !! @{
-  !> Allocate the biogeochemistry (CTEM) variables in preparation for a simulation
-  subroutine allocCtemVars
-
-    use classicParams,    only : ican, icc, iccp2, iccp1, ilg, nlat, nmos, ignd
-
-    implicit none
-
-  end subroutine allocCtemVars
-  !! @}
 
   ! -----------------------------------------------------
 

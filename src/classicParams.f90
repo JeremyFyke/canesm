@@ -24,7 +24,6 @@ module classicParams
 
   implicit none
 
-  public :: allocateParamsCLASSIC
   public :: readInPFTNums
   public :: readInParams
   public :: prepareGlobalParams
@@ -144,40 +143,26 @@ module classicParams
 
   ! --------------------------------------------------------------
 
-  ! Read in from the netcdf initialization file:
-  !integer :: nlat        !< Number of cells we are running, read in from the initialization file. Offline this always 1.
-  !integer :: nmos        !< Number of mosaic tiles, read in from the initialization file
-  !integer :: ilg         !< nlat x nmos
-  !integer :: ignd        !< Number of soil layers, read in from the initialization file
-
-  ! Read in from the run parameters file:
-  !integer :: ican              !< Number of CLASS (physics) pfts.
-  !integer :: icc               !< Number of CTEM (biogeochemical) pfts.
-  !integer :: l2max             !< Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs
-                               !! associated with a single CLASS PFT.
-
-  ! Originally read from netcdf initialization made static for testing S.R.C.
+  ! Originally read from netcdf initialization now made static
   integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
   integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
   integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
   integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
 
-  ! These are used to control over allocation of tiles
-  integer, parameter :: nmosmax = nmos     !< Max number of mosaic tiles, set in the code
-  integer, parameter :: ilgmax = nlat * nmosmax         !< Max ilg value, set in the code
-
-  ! Originally read in from the run parameters file made static for testing S.R.C.
+  ! Originally read in from the run parameters file now made static
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
   integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
   integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
-  ! ----
-  ! Plant-related parameters that are calculated based on job options or parameters
-  !integer :: icp1              !< ican + 1
-  !integer :: iccp1             !< icc + 1
-  !integer :: iccp2             !< icc + 2
+  ! These are used for the model checks for these parameters
+  integer :: testnmos        !< Used to test the number of mosaic tiles, read in from the initialization file
+  integer :: testignd        !< Used to test the number of soil layers, read in from the initialization file
+  integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the initialization file
+  integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the initialization file
+  integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the initialization file
 
-  ! Orginally calculated plant related parameters, made static for testing S.R.C.
+  ! ----
+  ! Orginally calculated plant related parameters, now made static
   integer, parameter :: icp1 = ican + 1
   integer, parameter :: iccp1 = icc + 1
   integer, parameter :: iccp2 = icc + 2
@@ -709,13 +694,10 @@ contains
 
     implicit none
 
-    !> Read in the number of PFTs to be used, this reads them in from the namelist file.
+    !> Read in the number of PFTs to check against whats set in this file, this reads them in from the namelist file.
     open(10,file = trim(runParamsFile),action = 'read',status = 'old')
     call readInPFTNums(10)
     close(10)
-
-    !> Allocate the arrays that store the CTEM parameter values
-    call allocateParamsCLASSIC
 
     !> Initialize the CTEM parameters, this reads them in from a namelist file.
     open(10,file = trim(runParamsFile),action = 'read',status = 'old')
@@ -729,39 +711,46 @@ contains
   ! --------------------------------------------------------------------------
   !> \ingroup classicParams_readInPFTNums
   !! @{
-  !> Read in the number of PFTs from the parameters namelist file.
+  !> Read in the number of PFTs from the parameters namelist file and test whats set in classicParams.f90.
   subroutine readInPFTNums(inunit)
 
     implicit none
     integer :: inunit
 
-   ! namelist /classicPFTbasic/ & !S.R.C. commented out
-   !   ican, &
-   !   icc, &
-   !   l2max
+   namelist /classicPFTbasic/ &
+      testican, &
+      testicc, &
+      testl2max
 
-   ! read(inunit,nml = classicPFTbasic) !S.R.C. commented out
+   read(inunit,nml = classicPFTbasic)
 
-    !> Assign variables based on icc and ican. !S.R.C. commented out
-   ! iccp1 = icc + 1
-   ! iccp2 = icc + 2
-   ! icp1 = ican + 1
+   IF (testican /= ican) THEN
+    write(6, * ) 'MISMATCH IN NUMBER OF CLASS PFTs'
+    write(6, * ) ican, 'set in classicParams.f90'
+    write(6, * ) testican, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
+
+   IF (testicc /= icc) THEN
+    write(6, * ) 'MISMATCH IN NUMBER OF CTEM PFTs'
+    write(6, * ) icc, 'set in classicParams.f90'
+    write(6, * ) testicc, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
+
+   IF (testl2max /= l2max) THEN
+    write(6, * ) 'MISMATCH IN MAX NUMBER OF LEVEL 2 CTEM PFTs'
+    write(6, * ) l2max, 'set in classicParams.f90'
+    write(6, * ) testl2max, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
 
   end subroutine readInPFTNums
   !! @}
   ! --------------------------------------------------------------------------
-
-  !> \ingroup classicParams_allocateParamsCLASSIC
-  !! @{
-  !> Allocate the arrays for CTEM params that require it.
-
-  subroutine allocateParamsCLASSIC
-
-    implicit none
-
-  end subroutine allocateParamsCLASSIC
-  !! @}
-
 
   !> \ingroup classicParams_readInParams
   !! @{

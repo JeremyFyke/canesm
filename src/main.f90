@@ -183,9 +183,7 @@ contains
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 
-    !> Initialize variables in preparation for the run
-    !call initRowVarsBioGeoChem !S.R.C. removed for testing
-    !call initRowVarsPhysics !S.R.C. removed for testing
+    !> Reset variables in preparation for the run
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum
 

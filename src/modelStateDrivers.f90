@@ -107,7 +107,7 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
+    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero  ! These are set in this subroutine !
     use outputManager, only : myDomain, writeStaticVars
 
     implicit none
@@ -335,7 +335,15 @@ contains
     end if
 
     !> Retrieve the number of soil layers (set ignd !)
-    ! ignd = ncGetDimLen(initid, 'layer')
+    testignd = ncGetDimLen(initid, 'layer')
+
+    IF (testignd /= ignd) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF SOIL LAYERS'
+      write(6, * ) ignd, 'set in classicParams.f90'
+      write(6, * ) testignd, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
     !! the 'Mask' variable is all land.
@@ -400,18 +408,20 @@ contains
       end if
     end if
 
-    !nlat = 1 !S.R.C commented out for testing
-
     !> To determine nmos, we use the largest number in the input file variable nmtest
     !! for the region we are running.
     allocate(nmarray(myDomain%cntx,myDomain%cnty))
     nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
               count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    !nmos = maxval(nmarray) !S.R.C. commented out for testing
-    
-    !> Determine the size of ilg which is nlat times nmos
+    testnmos = maxval(nmarray)
 
-    !ilg = nlat * nmos !S.R.C commented out for testing
+    IF (testnmos /= nmos) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF MOSAIC TILES'
+      write(6, * ) nmos, 'set in classicParams.f90'
+      write(6, * ) testnmos, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Lastly, open some files so they are ready
 
@@ -2078,7 +2088,7 @@ contains
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
-    use classicParams, only : nmos
+    use classicParams, only : nmos, testnmos
     use generalUtils,  only : abandonCell
     use tracerModule, only : convertTracerUnits
 
