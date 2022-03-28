@@ -242,8 +242,6 @@ if (( compile_diags == 1 )) ; then
         # compile
         make COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
-
-        echo "Compiling CanDIAG - DONE!"
     else
         echo "Using CanDIAG Reference Library..."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
