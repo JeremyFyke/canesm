@@ -2,7 +2,7 @@
 #=======================================================
 
 # Fortran
-FC = ftn
+FC = mpif90
 FFLAGS_OPT = -O2
 FFLAGS_DEBUG = -O0 -g -traceback
 FFLAGS_FLOAT_CONTROL = -mp1 -fp-model strict
@@ -11,9 +11,9 @@ FFLAGS_64BIT_INT = -i8
 FFLAGS_MOD = -module
 FFLAGS_CPP = -fpp
 FFLAGS_OMP = -qopenmp
-FFLAGS_NETCDF =
+FFLAGS_NETCDF = $(shell nf-config --fflags)
 FFLAGS_MPI =
-FFLAGS_STATIC = -static
+FFLAGS_STATIC = -static-intel
 FFLAGS_PIC = -fpic
 
 # Unique/Implementation/Component Flags
@@ -33,5 +33,5 @@ INCLUDEFLAGS_USR =
 
 # Linking Flags 
 LDFLAGS_USR =
-LDFLAGS_NETCDF = 
+LDFLAGS_NETCDF = $(shell nf-config --flibs)
 LDFLAGS_CANDIAG_PLT =
