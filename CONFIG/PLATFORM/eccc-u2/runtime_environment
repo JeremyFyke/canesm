@@ -9,7 +9,7 @@ export UCX_NET_DEVICES="mlx5_0:1"
 export I_MPI_HYDRA_BOOTSTRAP="ssh"
 export I_MPI_JOB_RESPECT_PROCESS_PLACEMENT="no"
 export I_MPI_PIN_DOMAIN="auto:scatter"
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing_robert/esmf_lib/lib/"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing/esmf_lib/lib/"
 
 #### === ADVANTAGEOUS
 # -- enable "ifort" buffered I/O
