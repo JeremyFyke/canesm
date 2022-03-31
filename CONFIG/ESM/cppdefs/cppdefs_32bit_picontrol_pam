@@ -35,12 +35,23 @@
 #define isnoalb
 
 !   ---- Use PAM aerosol model.
+!   ---- Note:  "pla" switches between the bulk and PLA size distributions in CanAM. The bulk aerosol scheme will always be used if pla=off.
 #define pla
+
+!   ---- Use prognostic PAM aerosols.
+!   ---- Note:  "pam" turns the prognostic aerosol on ("pla" must be on)
 #define pam
+
 #if defined pla
 !   ---- Use aerosol and cloud droplet forcing data set.
+!   ---- Note:  "pfrc" turns the specified PLA aerosol size distributions on. The following combinations of "pam" and "pfrc" are possible:
+!   ----            - pam=on and pfrc=off (fully prognostic aerosols and climate interactions)
+!   ----            - pam=off and pfrc=on (all aerosol/climate interactions are specified, using the specified fields)
+!   ----            - pam=on and pfrc=on  (additional switches below determine the aerosol/climate interactions)
 #undef pfrc
+
 !   ---- Switches for individual forcing agents.
+!   ---- Note:  if "pfrc" is on, different combinations of specified and prognostic fields can be used and are controlled by the switches below
 #undef amradfrc
 #undef ssradfrc
 #undef dsradfrc
@@ -52,8 +63,8 @@
 
 !   ---- Set the saving of results for extra PLA output.
 #undef xtraplafrc
-#undef xtrapla1
-#undef xtrapla2
+#define xtrapla1
+#define xtrapla2
 #endif
 
 #undef rcm
