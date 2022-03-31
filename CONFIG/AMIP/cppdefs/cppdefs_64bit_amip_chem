@@ -54,11 +54,13 @@
 #endif
 
 #undef rcm
-#undef mam
-#undef mamchem
 
-!   ---- Set (define) or not (undef) using gas-phase chemistry.
+!   ---- Set (define) or not (undef, the default) gas-phase chemistry.
 #define gaschem
+!   ---- Set (define) or not (undef, the default) the MAM configuration.
+!   ---- At present (jan 2022) this is done independently from gas-phase chem
+!   ---- unless the combined runmode CanESM-chemMAM-init is selected.
+#undef mam
 
 #undef timers
 #define parallel_io
