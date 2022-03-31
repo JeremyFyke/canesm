@@ -732,9 +732,9 @@ contains
     real, intent(in) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                         nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                         autoresveggat(ilg,icc), &
-                        leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                        rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                        re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                        leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                        rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                        re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                         vcmax0gat(ilg,icc), &
                         litresveggat(ilg,iccp2,ignd), &
                         soilcresveggat(ilg,iccp2,ignd)
@@ -1518,9 +1518,9 @@ contains
     real, intent(out) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                          nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                          autoresveggat(ilg,icc), &
-                         leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                         rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                         re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                         leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                         rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                         re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                          vcmax0gat(ilg,icc), &
                          litresveggat(ilg,iccp2,ignd), &
                          soilcresveggat(ilg,iccp2,ignd)

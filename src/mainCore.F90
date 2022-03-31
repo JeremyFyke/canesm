@@ -49,8 +49,8 @@ contains
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    DELT, TFREZ
-    use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
-    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars
+    use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer !, ctemdump
+    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out !, classdump
     use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classGatherPrep, classScatter
@@ -1522,6 +1522,13 @@ contains
     end if ! if (N == 0)
 
     N = N + 1
+
+    !S.R.C If commented in along with the use statements
+    !this should dump the model after just over one year
+    !if (N == 17525) then
+    !  call classdump()
+    !  call ctemdump()
+    !end if
 
     ! Check if we are on the first timestep of the day
     if (ihour == 0 .and. imin == 0) then
