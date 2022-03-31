@@ -24,8 +24,8 @@ contains
     use classicParams,      only : nlat, nmos, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
     use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
-                                   resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics 
+                                   resetYearEnd, resetMosaicAccum,ctemdump
+    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics,classdump 
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
@@ -184,6 +184,8 @@ contains
                               !! wetland extent is used instead of the prescribed.
 
     !> Reset variables in preparation for the run
+    call initRowVarsBioGeoChem
+    call initRowVarsPhysics
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum
 
@@ -273,6 +275,13 @@ contains
     runyr = readMetStartYear  ! Initialize the runyr as the first year of met forcing.
 
     ! start up the main model loop
+
+    !S.R.C If commented in along with the use statements
+    !this should dump the model after setup for one lat lon index
+    !if (lonIndex == 7 .and. latIndex == 50) then
+    !  call classdump()
+    !  call ctemdump()
+    !end if
 
     mainModelLoop: do while (run_model)
 
