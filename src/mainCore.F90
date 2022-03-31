@@ -50,7 +50,7 @@ contains
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
-    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
+    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars
     use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classGatherPrep, classScatter
