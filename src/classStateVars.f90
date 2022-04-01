@@ -8,6 +8,7 @@
 
 module classStateVars
 
+  ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
   ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
   ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
   !                        See Harvey & Verseghy (2016): https://doi.org/10.1007/s00382-015-2809-5

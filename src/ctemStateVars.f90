@@ -16,6 +16,8 @@
 
 module ctemStateVars
 
+  ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
+
   ! J. Melton Apr 2015
 
   use classicParams,  only : nlat, nmos, ilg, ican, ignd, icp1, icc, iccp2, iccp1, monthend, &
