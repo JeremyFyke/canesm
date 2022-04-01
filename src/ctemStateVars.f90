@@ -2038,6 +2038,17 @@ contains
     vrot%fNnetlandveg    = 0.0
     vrot%redcoeff_vcmax  = 0.0
 
+    vrot%twarmm = 0.0
+    vrot%tcoldm = 0.0
+    vrot%gdd5 = 0.0
+    vrot%aridity = 0.0
+    vrot%srplsmon = 0.0
+    vrot%defctmon = 0.0
+    vrot%anndefct = 0.0
+    vrot%annsrpls = 0.0
+    vrot%annpcp = 0.0
+    vrot%dry_season_length = 0.0
+
   end subroutine initRowVarsBioGeoChem
   !! @}
 
