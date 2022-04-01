@@ -157,9 +157,11 @@ module classicParams
   ! These are used for the model checks for these parameters
   integer :: testnmos        !< Used to test the number of mosaic tiles, read in from the initialization file
   integer :: testignd        !< Used to test the number of soil layers, read in from the initialization file
-  integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the initialization file
-  integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the initialization file
-  integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the initialization file
+  integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the parameters namelist
+  integer :: test2ican        !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
+  integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the parameters namelist
+  integer :: test2icc         !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
+  integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the parameters namelist
 
   ! ----
   ! Orginally calculated plant related parameters, now made static

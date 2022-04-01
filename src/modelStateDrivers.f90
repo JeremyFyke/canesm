@@ -107,7 +107,7 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero  ! These are set in this subroutine !
+    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
     use outputManager, only : myDomain, writeStaticVars
 
     implicit none
@@ -419,6 +419,28 @@ contains
       write(6, * ) 'MISMATCH IN NUMBER OF MOSAIC TILES'
       write(6, * ) nmos, 'set in classicParams.f90'
       write(6, * ) testnmos, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
+
+    !> implement two new checks for ican and icc
+
+    test2ican = ncGetDimLen(initid, 'ic')
+
+    IF (ican /= test2ican) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CLASS PFTs'
+      write(6, * ) ican, 'set in classicParams.f90'
+      write(6, * ) test2ican, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
+
+    test2icc = ncGetDimLen(initid, 'icc')
+
+    IF (icc /= test2icc) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CTEM PFTs'
+      write(6, * ) icc, 'set in classicParams.f90'
+      write(6, * ) test2icc, 'in the initialization file'
       print*,'----- Run aborting. -----'
       stop
     END IF
