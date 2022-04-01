@@ -631,11 +631,11 @@ contains
     real, intent(out) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                          nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                          autoresvegrow(nlat,nmos,icc), &
-                         leafns2srow(nlat,nmos,iccp1), stemns2srow(nlat,nmos,iccp1), &
-                         rootns2srow(nlat,nmos,iccp1), vcmax0row(nlat,nmos,icc), &
-                         re_alloc_s2lrow(nlat,nmos,iccp1), &
-                         re_alloc_r2lrow(nlat,nmos,iccp1), &
-                         re_alloc_sr2lrow(nlat,nmos,iccp1), &
+                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
+                         rootns2srow(nlat,nmos,icc), vcmax0row(nlat,nmos,icc), &
+                         re_alloc_s2lrow(nlat,nmos,icc), &
+                         re_alloc_r2lrow(nlat,nmos,icc), &
+                         re_alloc_sr2lrow(nlat,nmos,icc), &
                          litresvegrow(nlat,nmos,iccp2,ignd), &
                          soilcresvegrow(nlat,nmos,iccp2,ignd)
 
