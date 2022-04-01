@@ -6,7 +6,8 @@
 4. @ref soilColourIndex
 5. @ref runInWindows
 6. @ref windowsEndings
-7. @ref izrefsite
+7. @ref macrun
+8. @ref izrefsite
 
 
 ----
@@ -78,6 +79,32 @@ Additional notes by S.R. Curasi.
 Text files created on DOS/Windows machines have different line endings than files created on Unix/Linux. DOS uses carriage return and line feed ("\r\n") as a line ending, which Unix uses just line feed ("\n"). You need to be careful about transferring files between Windows machines and Unix machines to make sure the line endings are translated properly.(from http://www.cs.toronto.edu/~krueger/csc209h/tut/line-endings.html)
 
 Any CLASSIC tool that reads in ASCII expects the Linux/Unix line endings.
+
+# Run on a mac via virtual machine {#macrun}
+
+This was adapted from https://sylabs.io/guides/3.0/user-guide/installation.html by S.R. Curasi and tested on macOS Catalina 10.15.7
+
+1. Install Homebrew, virtual box, and other dependencies
+  1. in terminal, type: >/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+  2. in terminal, type: >brew install virtualbox --cask
+  3. in terminal, type: >brew install vagrant --cask
+  4. in terminal, type: >brew install vagrant-manager --cask
+2. Install singularity in the virtual machine and start it
+  1. in terminal, type: >mkdir vm-singularity
+  2. in terminal, type: >cd vm-singularity
+  3. in terminal, type: >vagrant destroy
+  4. in terminal, type: >rm Vagrantfile
+  5. in terminal, type: >export VM=sylabs/singularity-3.0-ubuntu-bionic64
+  6. in terminal, type: >vagrant init $VM
+  7. in terminal, type: >vagrant up
+  8. in terminal, type: >vagrant ssh
+3. check if singularity is installed
+  1. in terminal, type: >singularity version
+
+Note 1: To copy files to the VM you can use the example code below (the default password which is "vagrant"). It’s also possible to copy files using the shared vm-singularity folder, or pulling them directly into the VM from git.
+  1. in terminal, type: >scp -P 2222 -o StrictHostKeyChecking=no -r CLASSIC_container.simg vagrant@127.0.0.1:
+
+Note 2: It’s easy to set up vs code to work with the VM on mac using the instructions at https://medium.com/@lopezgand/connect-visual-studio-code-with-vagrant-in-your-local-machine-24903fb4a9de
 
 # My site-level run fails with IZREF = 1 but is okay with IZREF = 2 {#izrefsite}
 
