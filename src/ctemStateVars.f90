@@ -16,7 +16,7 @@
 
 module ctemStateVars
 
-  ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
+  ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocCtemVars
 
   ! J. Melton Apr 2015
 
