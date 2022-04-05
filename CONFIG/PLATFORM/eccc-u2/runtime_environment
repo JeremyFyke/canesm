@@ -16,7 +16,7 @@ export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing/esmf
 export FORT_BUFFERED=TRUE # "-assume buffered_stdout"
 export BUFFERED=yes #  "-assume buffered_io"
 # -- beneficial with "-cc depth" use in "aprun" command
-export KMP_AFFINITY=disabled 
+export KMP_AFFINITY=compact 
 
 #### === DESIRABLE
 # -- Recipe to separate output by task_id:
