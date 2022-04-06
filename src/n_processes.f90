@@ -218,7 +218,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,dimension(ilg) :: pnlitrmass_g           !< previous grid avg. detritus nitrogen, \f$g N m^{-2}\f$
   real,dimension(ilg) :: psoilnmas_g            !< previous grid avg. SOM nitrogen, \f$g N m^{-2}\f$
   real,dimension(ilg) :: barefrac               !< bare fraction of each grid cell
-  real,dimension(ilg,iccp1) :: solctempavg      !< average soil temperature over soil layers in which a process occurs, K
+  real,dimension(ilg) :: solctempavg      !< average soil temperature over soil layers in which a process occurs, K
   real,dimension(ilg,iccp1) :: denitveg         !< total denitrification outflux from NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg) :: denit                  !< grid avg. total denitrification outflux from NO3-, \f$g N m^{-2} day^{-1}\f$
   real,dimension(ilg,icc) :: nuptakeveg_nh4     !< total nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
@@ -666,7 +666,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   !> **G.** Call the nitrification subroutine 
   call nitrific(il1, il2, zbotw, tbar, thliq, thice, thpor, & ! In
-                THFC, fcancmx, delzw, sort, isand, ipeatland, & ! In
+                THFC, sort, isand, ipeatland, & ! In
                 psisat, bi,   & ! In
                 nh4_mass, no3_mass, & ! In/Out
                 solctempavg, nitrifveg, no_nitveg, n2o_nitveg) ! Out

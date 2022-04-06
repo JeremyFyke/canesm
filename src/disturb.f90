@@ -931,12 +931,12 @@ contains
             !emit_nh3(i,j)  = emif_nh3(n)/(emif_nox(n) + emif_n2o(n) + emif_nh3(n)) * tot_emitN * 1.1574e-8 * 17.03/14.01
 
           ! Recalculate tot_emit_dom without luc emissions:
-          tot_emit_dom = (glcaemls(i,j) + blcaemls(i,j) + rtcaemls(i,j) + stcaemls(i,j) + ltrcemls(i,j)) * 1000.0 / c2dom
+          !tot_emit_dom = (glcaemls(i,j) + blcaemls(i,j) + rtcaemls(i,j) + stcaemls(i,j) + ltrcemls(i,j)) * 1000.0 / c2dom
           ! Remove N emissions from litter N:
-          nlitrmass(i,j) = max(0.0,nlitrmass(i,j) &
-                          - emif_nox(n)*tot_emit_dom*14.01/30.01 &
-                          - emif_n2o(n)*tot_emit_dom*14.01*2/44.01 &
-                          - emif_nh3(n)*tot_emit_dom*14.01/17.03)
+          !nlitrmass(i,j) = max(0.0,nlitrmass(i,j) &
+          !                - emif_nox(n)*tot_emit_dom*14.01/30.01 &
+          !                - emif_n2o(n)*tot_emit_dom*14.01*2/44.01 &
+          !                - emif_nh3(n)*tot_emit_dom*14.01/17.03)
           
         end if
  
