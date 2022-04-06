@@ -25,7 +25,7 @@ contains
     use landuseChange,      only : initializeLandCover
     use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
                                    resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics 
+    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
@@ -59,7 +59,7 @@ contains
 
     integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
 
-    !    =================================================================================
+    !    ================================================================================= 
 
     associate( &
 
