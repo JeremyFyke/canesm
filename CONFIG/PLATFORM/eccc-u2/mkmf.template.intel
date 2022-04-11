@@ -43,7 +43,7 @@ FFLAGS += $(FFLAGS_OPENMP)
 endif
 
 # Set the options for various levels of optimizations
-FFLAGS_OPT  = -O2 -mp1 -CORE-AVX512 -align array64byte
+FFLAGS_OPT  = -O2 -mp1 -xCORE-AVX512 -align array64byte
 FFLAGS_REPRO = -O2 -fp-model precise
 FFLAGS_DEBUG = -O0 -g
 
