@@ -43,7 +43,7 @@ FFLAGS += $(FFLAGS_OPENMP)
 endif
 
 # Set the options for various levels of optimizations
-FFLAGS_OPT  = -O2 -mp1 -CORE-AVX512 -align array64byte
+FFLAGS_OPT  = -O2 -mp1 -xCORE-AVX512 -align array64byte
 FFLAGS_REPRO = -O2 -fp-model precise
 FFLAGS_DEBUG = -O0 -g
 
@@ -67,16 +67,9 @@ endif
 #---------------
 INCLUDE_FLAGS_DEFAULT = -I./
 INCLUDE_FLAGS_ESMF = -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/include
-INCLUDE_FLAGS_ESMFV8 = -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/include
 INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
 ifeq ($(COMPILE_WITH_ESMF),1)
-ifeq ($(ESMF_V8),1)
-# use new ESMF version 8 library
-INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMFV8)
-else
-# use default ESMF library
 INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
-endif
 endif
 
 # append to FFLAGS
@@ -86,16 +79,10 @@ FFLAGS += $(INCLUDE_FLAGS)
 #--------
 LDFLAGS_OPENMP = -qopenmp
 LDFLAGS_ESMF = -L/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/lib -lesmf
-LDFLAGS_ESMFV8 = -L/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/lib -lesmf
 LDFLAGS_NETCDF = $(shell nf-config --flibs)
 LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
 LDFLAGS = $(LDFLAGS_DEFAULT) 
 ifeq ($(COMPILE_WITH_ESMF),1)
-ifeq ($(ESMF_V8),1)
-# use new ESMF version 8 library
-LDFLAGS += $(LDFLAGS_ESMFV8)
-else
 # use default ESMF library
 LDFLAGS += $(LDFLAGS_ESMF)
-endif
 endif
