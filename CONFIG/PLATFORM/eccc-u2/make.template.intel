@@ -1,5 +1,5 @@
-# Make variables for the intel compiler on the Cray XC50
-#=======================================================
+# Make variables for the intel compiler 
+#=======================================
 
 # Fortran
 FC = mpif90
@@ -34,4 +34,5 @@ INCLUDEFLAGS_USR =
 # Linking Flags 
 LDFLAGS_USR =
 LDFLAGS_NETCDF = $(shell nf-config --flibs)
-LDFLAGS_CANDIAG_PLT =
+LDFLAGS_CANDIAG_PLT =-L/PATHU2 -lncarg -lncarg_gks -lncarg_c -lX11 -lXext -lXau -lXdmcp
+
