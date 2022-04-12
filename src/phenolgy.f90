@@ -22,6 +22,9 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !               Canadian Terrestrial Ecosystem Model (CTEM)
   !               Phenology, Leaf Turnover & Mortality Subroutine
   !
+  !     12 Apr 2022   - Rewrite to improve logical flow and aid understanding. Readjust after the flhrloss bug
+  !     J. Melton       removed, fix merge problem with Ali's NSC code.
+  !                     
   !     28 Jun 2017   - Incorporate non-structural and structural carbohydrates
   !     A. Asaadi     
   !
@@ -57,7 +60,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
                                coldthrs, harvthrs, flhrspan, &
                                thrprcnt, roothrsh, ctempfts, nlat, nmos, &
                                nol2pfts, min_ns2t_s, min_ns2t_r, re_alloc, &
-                               classpfts, reindexPFTs
+                               classpfts, reindexPFTs, TFREZ
   use generalUtils,     only : findDaylength
   use ctemUtilities,    only : calcSLA
 
@@ -127,7 +130,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   real, intent(out) :: gl2bl_grass_cflux(ilg,icc)  !< carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle
   real, intent(out) :: bl2ltr_grass_cflux(ilg,icc) !< litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle
 
-  real :: day                    !<
+  !real :: day                    !<
   real :: daylngth(ilg)          !<
   real :: nrmlloss(ilg,icc)      !< leaf loss due to normal turnover
   real :: nrmlloss_ns(ilg,icc)   !< non-structural leaf loss due to normal turnover
@@ -150,10 +153,13 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   real :: lfthrs(ilg,icc)        !< threshold lai for finding leaf status
   character(8) :: pftkind
   integer :: i, j, k, m, n
-  integer :: chkmode(ilg,icc)    !< indicator for making sure that leaf status is updated
+  !integer :: chkmode(ilg,icc)    !< indicator for making sure that leaf status is updated
   real :: sla(icc)               !< specific leaf area
   real :: ailcg(ilg,icc)         !< green lai
   real :: ailcb(ilg,icc)         !< brown lai
+  logical :: reallocateWoody(ilg,icc) !< check whether to permit reallocation of C for trees/shrubs
+  logical :: reallocateHerb(ilg,icc)  !< check whether to permit reallocation of C for grasses/sedges
+  logical :: beforeSolstice(ilg)      !< Check if this location is before summer solstice.
   real :: frac                   !< temp var.
   real :: lastDOY                !< last day of the year 
   real :: lwrtemp                !< temp var. to set two different lwrthrsh before and after summer solstice.
@@ -169,7 +175,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   sla = 0.0
   ailcg = 0.0
   ailcb = 0.0
-  chkmode = 0.0
+  !chkmode = 0 !integer
   leaflitr = 0.0
   leaflitr_ns = 0.0
   leaflitr_s = 0.0
@@ -201,6 +207,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   tracerNrmlLoss = 0.
   tracerDrgtLoss = 0.
   tracerColdLoss = 0.
+  
   ! Initialization ends
 
   !------------------------------------------------------------------
@@ -211,13 +218,55 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
     lastDOY = 366.
   end if 
   
+  !> First check some climate indices to see whether limits have been passed
+  !> find day length using day of year and latitude. this is to be used for
+  !! initiating leaf offset for broad leaf dcd trees.
+  !day = real(iday)
+  do i = il1,il2
+    daylngth(i) = findDaylength(real(iday),radl(i))
+  ! end do
+
+  !! Similar to the way we count number of days when an is positive, we
+  !! find number of days when temperature is below -5 C. We need this to
+  !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
+  !!
+  !! Also estimate number of days below 8 C. We use these days to decide
+  !! if its cold enough to harvest crops.
+  
+  ! do i = il1,il2
+    !! similar to the way we count no. of days when An is positive, we
+    !! find number of days when temperature is below -5 C. we need this to
+    !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
+    if (ta(i) < (coldthrs(1) + TFREZ)) then
+      colddays_leaffall(i) = colddays_leaffall(i) + 1
+      if (colddays_leaffall(i) > coldlmt(1)) then
+        colddays_leaffall(i) = coldlmt(1)
+      end if
+    else
+      colddays_leaffall(i) = 0
+    end if
+
+    !! also estimate number of days below 8 C. we use these days to decide
+    !! if its cold enough to harvest crops.
+    if (ta(i) < (coldthrs(2) + TFREZ)) then
+      colddays_harvest(i) = colddays_harvest(i) + 1
+      if (colddays_harvest(i) > coldlmt(2)) then
+        colddays_harvest(i) = coldlmt(2)
+      end if
+    else
+      colddays_harvest(i) = 0
+    end if
+  end do 
+
+  !> Next calculate some vegetation state basics (LAI, threshold LAI)
+
   !> Convert green leaf mass into leaf area index using specific leaf
   !! area \f$(sla, m^2 /kg c)\f$ estimated using leaf life span. see bio2str
   !! subroutine for more details.
   do j = 1,icc
     n = sort(j)
     do i = il1,il2
-      sla(j) = calcSLA(ipeatland(i),sort(j))
+      sla(j) = calcSLA(ipeatland(i),sort(j))  !FLAG - why do this every time step when it is based upon parameters that are set at run start? JM 2022
       if (fcancmx(i,j) > 0.0) then
         ailcg(i,j) = sla(j) * gleafmas(i,j)
         ailcb(i,j) = sla(j) * bleafmas(i,j) * fracbofg
@@ -233,10 +282,10 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
         end if 
         lfthrs(i,j) = (thrprcnt(n) / 100.0) * sla(j) * lfthrs(i,j)
 
-        !> using green leaf area index (ailcg) determine the leaf status for
-        !! each pft. loops 190 and 200 thus initialize lfstatus, if this
-        !! this information is not passed specifically as an initialization quantity.
+        !> Check that we have a lfstatus. If none valid, call error.
         if (lfstatus(i,j) == 0) then
+            ! print * ,'no valid value given for lfstatus in phenolgy ',lfstatus(i,j)
+            ! call errorHandler('phenolgy', 0)
           if (ailcg(i,j) <= zero) then
             lfstatus(i,j) = 4                      ! no leaves
           else if (ailcg(i,j) > lfthrs(i,j)) then
@@ -244,7 +293,17 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           else
             lfstatus(i,j) = 4                   ! treat this as no leaves
           end if                                  ! so that we start growing
-        end if                                   ! if possible
+        end if 
+
+        ! Add one to pandays(i,j) if daily An is positive, otherwise set it to zero.
+        if (anveg(i,j) > zero) then
+          pandays(i,j) = pandays(i,j) + 1
+          if (pandays(i,j) > dayschk(n)) then
+            pandays(i,j) = dayschk(n)
+          end if
+        else
+          pandays(i,j) = 0
+        end if                                  
       end if ! fcancmx
     end do ! loop 180
   end do ! loop 170
@@ -253,471 +312,350 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !! from previous time step) we decide if we stay in a given leaf
   !! mode or we move to some other mode.
   !!
-  !! we start with the "no leaves" mode
+  !! we start with the "no leaves" mode (lftstatus == 4)
   !! ----------------------------------
   !!
-  !! add one to pandays(i,j) if daily an is positive, otherwise set it to zero.
-  do j = 1,icc
-    n = sort(j)
-    do i = il1,il2
-      if (fcancmx(i,j) > 0.0) then
-        if (anveg(i,j) > zero) then
-          pandays(i,j) = pandays(i,j) + 1
-          if (pandays(i,j) > dayschk(n)) then
-            pandays(i,j) = dayschk(n)
-          end if
-        else
-          pandays(i,j) = 0
-        end if
-      end if
-    end do ! loop 230
-  end do ! loop 220
-
-  !> if in "no leaves" mode check if an has been positive over last
-  !! dayschk(j) days to move into "max. growth" mode. if not we stay
-  !! in "no leaves" mode. also set the chkmode(i,j) switch to 1.
-  do j = 1,icc
-    n = sort(j)
-    do i = il1,il2
-      if (fcancmx(i,j) > 0.0) then
-        if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 4) then
-          if (pandays(i,j) >= dayschk(n)) then
-            lfstatus(i,j) = 1        ! switch to "max. growth" mode
-            chkmode(i,j) = 1         ! mode checked, no more checks further down
-          else
-            lfstatus(i,j) = 4        ! stay in "no leaves" mode
-            chkmode(i,j) = 1         ! mode checked, no more checks further down
-          end if
-        end if
-      end if
-    end do ! loop 250
-  end do ! loop 240
-
-  !> find day length using day of year and latitude. this is to be used for
-  !! initiating leaf offset for broad leaf dcd trees.
-  day = real(iday)
-  do i = il1,il2
-    daylngth(i) = findDaylength(day,radl(i))
-  end do
-
-  !! similar to the way we count no. of days when an is positive, we
-  !! find no. of days when temperature is below -5 c. we need this to
-  !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
-  !!
-  !! also estimate no. of days below 8 C. we use these days to decide
-  !! if its cold enough to harvest crops.
-  ! do k = 1,2
+  !! add one to pandays(i,j) if daily An is positive, otherwise set it to zero.
+  ! do j = 1,icc
+  !   n = sort(j)
   !   do i = il1,il2
-  !     if (ta(i) < (coldthrs(k) + 273.16)) then
-  !       colddays(i,k) = colddays(i,k) + 1
-  !       if (colddays(i,k) > coldlmt(k)) then
-  !         colddays(i,k) = coldlmt(k)
+  !     if (fcancmx(i,j) > 0.0) then
+  !       if (anveg(i,j) > zero) then
+  !         pandays(i,j) = pandays(i,j) + 1
+  !         if (pandays(i,j) > dayschk(n)) then
+  !           pandays(i,j) = dayschk(n)
+  !         end if
+  !       else
+  !         pandays(i,j) = 0
   !       end if
-  !     else
-  !       colddays(i,k) = 0
   !     end if
-  !   end do ! loop 290
-  ! end do ! loop 280
-  do i = il1,il2
-    !! similar to the way we count no. of days when AN is positive, we
-    !! find number of days when temperature is below -5 C. we need this to
-    !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
-    if (ta(i) < (coldthrs(1) + 273.16)) then
-      colddays_leaffall(i) = colddays_leaffall(i) + 1
-      if (colddays_leaffall(i) > coldlmt(1)) then
-        colddays_leaffall(i) = coldlmt(1)
-      end if
-    else
-      colddays_leaffall(i) = 0
-    end if
+  !   end do ! loop 230
+  ! end do ! loop 220
 
-    !! also estimate number of days below 8 C. we use these days to decide
-    !! if its cold enough to harvest crops.
-    if (ta(i) < (coldthrs(2) + 273.16)) then
-      colddays_harvest(i) = colddays_harvest(i) + 1
-      if (colddays_harvest(i) > coldlmt(2)) then
-        colddays_harvest(i) = coldlmt(2)
-      end if
-    else
-      colddays_harvest(i) = 0
-    end if
-  end do ! loop 290
 
-  !> Even if pandays criteria has been satisfied do not go into max. growth
-  !! mode if environmental conditions are such that they will force leaf
-  !! fall or harvest mode.
-  do i = il1,il2
-    do j = 1,icc
-      if (fcancmx(i,j) > 0.0) then
-        if (lfstatus(i,j) == 1 .and. chkmode(i,j) == 1) then
-          pftkind = ctempfts(j)
-          select case (pftkind)
+  !> Now we start to check on whether the leaf status should be changing by going through each
+  !! PFT that is present
+  !----------- TEST
 
-          case ('NdlDcdTr') ! Needle leaf deciduous tree
-
-            if (ta(i) < (coldthrs(1) + 273.16)) lfstatus(i,j) = 4
-
-          case ('BdlDCoTr') ! Broadleaf deciduous cold tree
-
-            if (roottemp(i,j) < (roothrsh + 273.16) .or. &
-                (daylngth(i) < 11.0 .and. &
-                roottemp(i,j) < (11.15 + 273.16))) lfstatus(i,j) = 4
-
-          case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree
-
-            if (roottemp(i,j) < (roothrsh + 273.16) .or. &
-                (daylngth(i) < 11.0 .and. &
-                roottemp(i,j) < (11.15 + 273.16))) lfstatus(i,j) = 4
-
-          case ('CropC3  ')
-
-            if (ta(i) < (coldthrs(2) + 273.16)) lfstatus(i,j) = 4
-
-          case ('CropC4  ')
-
-            if (ta(i) < (coldthrs(2) + 273.16)) lfstatus(i,j) = 4
-
-          case ('BdlDCoSh') ! Broadleaf deciduous shrub
-
-            !           if (roottemp(i,j)<(roothrsh+273.16).or.
-            !     &    (daylngth(i)<11.0.and.roottemp(i,j)<(11.15+273.16))) then
-            if (ta(i) < (coldthrs(1) + 273.16)) lfstatus(i,j) = 4
-
-          case ('GrassC3 ','Sedge   ')
-
-            if (ta(i) < (coldthrs(2) + 273.16)) lfstatus(i,j) = 4
-
-          case ('GrassC4 ')
-
-            if (ta(i) < (coldthrs(2) + 273.16)) lfstatus(i,j) = 4
-
-          case ('NdlEvgTr','BdlEvgTr','BdlEvgSh')
-
-            ! Evergreen, leave unchanged.
-
-          case default
-
-            print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
-
-          end select
-        end if
-      end if
-    end do
-  end do ! loop 270
-
-  !> if in "max growth" mode
-  !! ------------------------
-  !!
-  !> Re-allocating non-structural carbon from stem and root ns pools (for dcd trees and grasses)
-  !! during early spring (max growth mode) in order to push out leaf faster following
-  !! observation. For grasses, stemmass is equal to zero thus a different loop is used.
-  do j = 1,icc
-       pftkind = ctempfts(j)
-       do i = il1,il2
-        if (lfstatus(i,j) == 1 .and. ailcg(i,j) < lfthrs(i,j) .and. &
-                                             fcancmx(i,j) > 0.0) then
- 
-         ! For now, we use the following condition to allow reallocation only before
-         ! summer solstice and aviod it on occasions in the fall season when lfstatus=1.
-         ! This model bug (lfstatus=1 in fall) might need to be fixed in future.
-         if ((radl(i) > 0. .and. iday < 172 ) .or. &
-             (radl(i) < 0. .and. (iday >= 172 .and. iday < 356))) then
- 
-          select case (pftkind)
-
-          case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
-          
-            if (stemmass(i,j) > 0.0 .and. rootmass(i,j) > 0.0) then
-
-               stemns2t = stemmass_ns(i,j) / stemmass(i,j)
-               rootns2t = rootmass_ns(i,j) / rootmass(i,j)
-
-               if (stemns2t < 1.0 .and. rootns2t < 1.0) then
-                 ns_s2sr = stemmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
-                 ns_r2sr = rootmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
-                 re_alloc_sr2l(i,j) = re_alloc(sort(j)) * lfthrs(i,j) &
-                                      * 1000. / (sla(j)*15.)
-
-                 if (stemns2t > min_ns2t_s(sort(j)) .and. rootns2t > min_ns2t_r(sort(j))) then
-                  re_alloc_s2l(i,j) = re_alloc_sr2l(i,j) * ns_s2sr
-                  re_alloc_r2l(i,j) = re_alloc_sr2l(i,j) * ns_r2sr
-                 else if (stemns2t > min_ns2t_s(sort(j)) .and. &
-                          rootns2t <= min_ns2t_r(sort(j))) then
-                  re_alloc_s2l(i,j) = re_alloc_sr2l(i,j)
-                  re_alloc_r2l(i,j) = 0.0
-                 else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
-                          rootns2t > min_ns2t_r(sort(j))) then
-                  re_alloc_s2l(i,j) = 0.0
-                  re_alloc_r2l(i,j) = re_alloc_sr2l(i,j)
-                 else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
-                          rootns2t <= min_ns2t_r(sort(j))) then
-                  re_alloc_sr2l(i,j)= 0.0
-                  re_alloc_s2l(i,j) = 0.0
-                  re_alloc_r2l(i,j) = 0.0
-                 end if
-
-               end if
-
-            end if
-          
-          case ('GrassC3 ','GrassC4 ','Sedge   ')
-    
-            if (rootmass(i,j) > 0.0) then
-
-               rootns2t = rootmass_ns(i,j) / rootmass(i,j)
-               
-               if (rootns2t /= 1.0) then
- 
-                 re_alloc_sr2l(i,j) = re_alloc(sort(j))* lfthrs(i,j)*1000./(sla(j)*15.)
- 
-                 if (rootns2t .gt. min_ns2t_r(sort(j))) then
-                   re_alloc_s2l(i,j)  = 0.0
-                   re_alloc_r2l(i,j)  = re_alloc_sr2l(i,j)
-                 else
-                   re_alloc_sr2l(i,j) = 0.0
-                   re_alloc_s2l(i,j)  = 0.0
-                   re_alloc_r2l(i,j)  = 0.0
-                 end if
-
-               end if
-
-           end if
-
-         case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','BdlEvgSh')
-
-            ! Evergreen and crops leave unchanged.
-          case default
-
-            print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 2)
-
-          end select
-         end if !before summer solstice
-        end if ! lfstatus == 1
-
-        !! Update the non-structural pools and refind the total pool sizes
-        gleafmas_ns(i,j) = gleafmas_ns(i,j) + re_alloc_sr2l(i,j) / 1000.
-        !gleafmas(i,j)    = gleafmas(i,j)    + re_alloc_sr2l(i,j) / 1000.
-        gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
-
-        stemmass_ns(i,j) = stemmass_ns(i,j) - re_alloc_s2l(i,j) / 1000.
-        !stemmass(i,j)    = stemmass(i,j)    - re_alloc_s2l(i,j) / 1000.
-        stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
-
-        rootmass_ns(i,j) = rootmass_ns(i,j) - re_alloc_r2l(i,j) / 1000.
-        !rootmass(i,j)    = rootmass(i,j)    - re_alloc_r2l(i,j) / 1000.
-        rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
- 
-        !! Undo the reallocation if it leads to negative pools
-        if (gleafmas_ns(i,j) < 0.0 .or. gleafmas(i,j) < 0.0 .or.  &
-            stemmass_ns(i,j) < 0.0 .or. stemmass(i,j) < 0.0 .or.  &
-            rootmass_ns(i,j) < 0.0 .or. rootmass(i,j) < 0.0) then
-            gleafmas_ns(i,j) = gleafmas_ns(i,j) - re_alloc_sr2l(i,j) / 1000.
-            !gleafmas(i,j)    = gleafmas(i,j)    - re_alloc_sr2l(i,j)/ 1000.
-             gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
-            stemmass_ns(i,j) = stemmass_ns(i,j) + re_alloc_s2l(i,j) / 1000.
-            !stemmass(i,j)    = stemmass(i,j)    + re_alloc_s2l(i,j) / 1000.
-            stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
-            rootmass_ns(i,j) = rootmass_ns(i,j) + re_alloc_r2l(i,j) / 1000.
-            !rootmass(i,j)    = rootmass(i,j)    + re_alloc_r2l(i,j) / 1000.
-            rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
-            re_alloc_sr2l(i,j) = 0.0
-            re_alloc_s2l(i,j)  = 0.0
-            re_alloc_r2l(i,j)  = 0.0
-         end if
- 
-       end do ! loop 290
-  end do ! loop 280
-  !!
-  !! if mode hasn't been checked and we are in "max. growth" mode, then
-  !! check if we are above pft-dependent lai threshold. if lai is more
-  !! then this threshold we move into "normal growth" mode, otherwise
-  !! we stay in "max growth" mode so that leaves can grow at their
-  !! max. climate-dependent rate
-  do j = 1,icc
-    do i = il1,il2
-      if (fcancmx(i,j) > 0.0) then
-        if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 1) then
-          if (ailcg(i,j) >= lfthrs(i,j)) then
-            lfstatus(i,j) = 2        ! switch to "normal growth" mode
-            chkmode(i,j) = 1
-          else if (ailcg(i,j) <= zero) then
-            lfstatus(i,j) = 4        ! switch to "no leaves" mode
-            chkmode(i,j) = 1
-            pandays(i,j) = 0
-          else
-            lfstatus(i,j) = 1        ! stay in "max. growth" mode
-            chkmode(i,j) = 1
-          end if
-
-          !> for dcd trees we also need to go into "leaf fall" mode
-          !! directly from "max. growth" mode.
-          pftkind = ctempfts(j)
-          select case (pftkind)
-          case ('NdlDcdTr')
-
-            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
-                ailcg(i,j) > zero) then
-              lfstatus(i,j) = 3
-              chkmode(i,j) = 1
-            end if
-
-          case ('BdlDCoTr')
-
-            if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + 273.16)) & ! FLAG put 11.15 in param !
-                .or. roottemp(i,j) < (roothrsh + 273.16))) then
-              lfstatus(i,j) = 3
-              chkmode(i,j) = 1
-              flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
-              flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
-              flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
-              if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
-
-            end if
-
-          case ('BdlDDrTr')
-
-            if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + 273.16)) &
-                .or. roottemp(i,j) < (roothrsh + 273.16))) then
-              lfstatus(i,j) = 3        ! go into "leaf fall" mode
-              chkmode(i,j) = 1
-            end if
-
-          case ('BdlDCoSh') ! Shrub
-
-            if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + 273.16)) & ! FLAG param to move out.
-                .or. roottemp(i,j) < (roothrsh + 273.16))) then
-              lfstatus(i,j) = 3        ! go into "leaf fall" mode
-              chkmode(i,j) = 1
-              flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
-              flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
-              flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
-              if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
-
-            end if
-
-          case ('NdlEvgTr' , 'BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ','BdlEvgSh','Sedge   ')
-
-            ! Evergreen,crop or grass so do nothing.
-
-          case default
-
-            print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 3)
-
-          end select
-        end if
-      end if
-    end do ! loop 310
-  end do ! loop 300
-  !>
-  !! if in "normal growth" mode then go through every pft individually
-  !! and follow set of rules to determine if we go into "fall/harvest" mode
-  !!
+  ! initialize reallocation flag to false for all PFTs
+  reallocateWoody = .false.
+  reallocateHerb = .false.
+  
   do i =  il1,il2
+    ! For now, we use the following condition to allow reallocation only before
+    ! summer solstice and avoid it on occasions in the fall season when lfstatus=1.
+    ! This model bug (lfstatus=1 in fall) might need to be fixed in future.
+    if ((radl(i) > 0. .and. iday < 172 ) .or. &
+        (radl(i) < 0. .and. (iday >= 172 .and. iday < 356))) then 
+      beforeSolstice(i) = .true.
+    else 
+      beforeSolstice(i) = .false.
+    end if 
+
     do j = 1,icc
       if (fcancmx(i,j) > 0.0) then
-        if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 2) then
-          pftkind = ctempfts(j)
-          select case (pftkind)
+        pftkind = ctempfts(j)
+        select case (pftkind)
 
-          case ('NdlEvgTr') ! needle leaf evg tree
+        case ('NdlEvgTr') ! needleaf evergreen tree ========================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode
+            end if  
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
-              lfstatus(i,j) = 1         ! go back to "max. growth" mode
-              chkmode(i,j) = 1
+              lfstatus(i,j) = 1         ! go back to "max. growth" mode              
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('NdlDcdTr') ! Needle leaf deciduous tree
+          else if (lfstatus(i,j) == 4) then ! no leaves
+            ! FLAG is there nothing to get them out of 4???
+
+          else ! bad lfstatus value
+            !Evergreens do not enter (lfstatus(i,j) == 3) 
+            print * ,'Bad NdlEvgTr lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('NdlDcdTr') ! Needle leaf deciduous tree ======================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else ! leaves are present
+              !> For dcd trees we also need to be able to go into "leaf fall" mode (lfstatus = 3)
+              !! directly from "max. growth" mode. So check if conditions are bad
+              if ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG put 11.15 in param !
+                  .or. roottemp(i,j) < (roothrsh + TFREZ)) then
+                lfstatus(i,j) = 3
+                flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+                flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+                flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+                if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+              else ! conditions are good
+                if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+                  if (beforeSolstice(i)) then
+                    ! Set reallocation to true for later calculations.
+                    reallocateWoody(i,j) = .true.
+                  end if 
+                else if (ailcg(i,j) >= lfthrs(i,j)) then
+                  lfstatus(i,j) = 2 ! switch to "normal growth" mode
+                end if
+              end if 
+            end if 
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) > coldlmt(1) &
                 .and. ailcg(i,j) > zero) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('BdlEvgTr') ! broad leaf evg tree
+          else if (lfstatus(i,j) == 3) then ! leaf fall 
+
+            if (ailcg(i,j) <= 0.01) then ! leaves are gone
+              lfstatus(i,j) = 4            ! go into "no leaves" mode
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0  ! reset to 0.
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            else ! still have leaves
+              if (pandays(i,j) >= dayschk(j) .and. ta(i) > (coldthrs(1) + TFREZ)) then
+                if (ailcg(i,j) < lfthrs(i,j)) then
+                  lfstatus(i,j) = 1      ! go into "max. growth" mode
+                else
+                  lfstatus(i,j) = 2      ! go into "normal growth" mode
+                end if
+              end if
+            end if
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(1) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            print * ,'Bad NdlDcdTr lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if 
+
+        case ('BdlEvgTr') ! broadleaf evergreen tree ==========================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode
+            end if       
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
               lfstatus(i,j) = 1         ! go back to "max. growth" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('BdlDCoTr') ! Broadleaf deciduous cold tree
+          else if (lfstatus(i,j) == 4) then ! no leaves
 
-            ! we use daylength and roottemp to initiate leaf offset
+          else ! bad lfstatus value
+            !Evergreens do not enter (lfstatus(i,j) == 3)
+            print * ,'Bad BdlEvgTr lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('BdlDCoTr') ! Broadleaf deciduous cold tree ==================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else ! leaves are present
+              !> For dcd trees we also need to be able to go into "leaf fall" mode (lfstatus = 3)
+              !! directly from "max. growth" mode. So check if conditions are bad
+              if ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG put 11.15 in param !
+                  .or. roottemp(i,j) < (roothrsh + TFREZ)) then
+                lfstatus(i,j) = 3
+                flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+                flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+                flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+                if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+              else ! conditions are good
+                if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+                  if (beforeSolstice(i)) then
+                    ! Set reallocation to true for later calculations.
+                    reallocateWoody(i,j) = .true.
+                  end if 
+                else if (ailcg(i,j) >= lfthrs(i,j)) then
+                  lfstatus(i,j) = 2 ! switch to "normal growth" mode
+                end if
+              end if 
+            end if 
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
+
+            ! we use daylength and roottemp to initiate leaf offset if needed
             if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. &
-                roottemp(i,j) < (11.15 + 273.16)) .or. &
-                roottemp(i,j) < (roothrsh + 273.16))) then
+                roottemp(i,j) < (11.15 + TFREZ)) .or. roottemp(i,j) < (roothrsh + TFREZ))) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
-              chkmode(i,j) = 1
               flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
               flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
               flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
               if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
-
             else if (ailcg(i,j) > zero .and. ailcg(i,j) < lfthrs(i,j)) then
               lfstatus(i,j) = 1         ! switch to "max. growth" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0 ! reset to 0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            end if
+
+          else if (lfstatus(i,j) == 3) then ! leaf fall
+
+            if (ailcg(i,j) <= 0.01) then ! no leaves
+              lfstatus(i,j) = 4            ! go into "no leaves" mode
               pandays(i,j) = 0
               flhrloss(i,j) = 0.0
               flhrloss_ns(i,j) = 0.0
               flhrloss_s(i,j)  = 0.0
               if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
-            end if
+            else ! still have leaves
+              if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,j) > (roothrsh + TFREZ)) .and. &
+                (daylngth(i) > 11.0))) then
+                if (ailcg(i,j) < lfthrs(i,j)) then
+                  lfstatus(i,j) = 1      ! go into "max. growth" mode
+                else
+                  lfstatus(i,j) = 2      ! go into "normal growth" mode
+                end if
+              end if
+            end if 
 
-          case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree
+          else if (lfstatus(i,j) == 4) then ! no leaves
+            if (pandays(i,j) >= dayschk(n) .and. roottemp(i,j) > (roothrsh + TFREZ) .or. &
+                (daylngth(i) > 11.0 .and. roottemp(i,j) > (11.15 + TFREZ))) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+          else ! bad lfstatus value
+            print * ,'Bad BdlDCoTr lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+
+        case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree ========================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else ! leaves are present
+              !> For dcd trees we also need to be able to go into "leaf fall" mode (lfstatus = 3)
+              !! directly from "max. growth" mode. So check if conditions are bad
+              if ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG put 11.15 in param !
+                  .or. roottemp(i,j) < (roothrsh + TFREZ)) then
+                lfstatus(i,j) = 3
+                flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+                flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+                flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+                if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+              else ! conditions are good
+                if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+                  if (beforeSolstice(i)) then
+                    ! Set reallocation to true for later calculations.
+                    reallocateWoody(i,j) = .true.
+                  end if 
+                else if (ailcg(i,j) >= lfthrs(i,j)) then
+                  lfstatus(i,j) = 2 ! switch to "normal growth" mode
+                end if
+              end if 
+            end if 
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             !! We still use daylength and roottemp to initiate leaf offset,
             !! for the pathological cases of dry dcd trees being further
             !! away from the equator then we can imagine. other wise leaf
             !! loss will occur due to drought anyway.
-            if (ailcg(i,j) > zero .and. &
-                ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + 273.16)) .or. &
-                roottemp(i,j) < (roothrsh + 273.16))) then
+            if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) .or. &
+                roottemp(i,j) < (roothrsh + TFREZ))) then
               lfstatus(i,j) = 3         ! go into "leaf fall" mode
-              chkmode(i,j) =  1
             else if (ailcg(i,j) > zero .and. ailcg(i,j) < lfthrs(i,j)) then
               lfstatus(i,j) = 1         ! switch to "max. growth" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('CropC3  ','CropC4  ') ! Crops
+          else if (lfstatus(i,j) == 3) then ! leaf fall
+            
+            if (ailcg(i,j) <= 0.01) then ! no leaves left
+              lfstatus(i,j) = 4            ! go into "no leaves" mode              
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            else ! still have leaves
+              if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,j) > (roothrsh + TFREZ)) .and. &
+                (daylngth(i) > 11.0))) then
+                if (ailcg(i,j) < lfthrs(i,j)) then
+                  lfstatus(i,j) = 1      ! go into "max. growth" mode
+                else
+                  lfstatus(i,j) = 2      ! go into "normal growth" mode
+                end if
+              end if
+            end if 
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. roottemp(i,j) > (roothrsh + TFREZ) .or. &
+                (daylngth(i) > 11.0 .and. roottemp(i,j) > (11.15 + TFREZ))) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            print * ,'Bad BdlDDrTr lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('CropC3  ') !=================================================================
+          !print*,lfstatus(i,j),pandays(i,j),ta(i),fcancmx(i,j)
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode
+            end if             
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             !! "normal growth" to "fall/harvest" transition for crops is based on
             !! specified lai. we harvest if lai of crops reaches a threshold.
@@ -726,102 +664,974 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             n = sort(j)
             if (ailcg(i,j) >= harvthrs(n)) then
               lfstatus(i,j) = 3        ! go into "harvest" mode
-              chkmode(i,j) = 1
               flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
               flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
               flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
               if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
-
             else if (ailcg(i,j) > zero .and. colddays_harvest(i) >= coldlmt(2)) then
-              lfstatus(i,j) = 3        ! go into "harvest" mode
-              chkmode(i,j) = 1          ! regardless of lai
+              lfstatus(i,j) = 3        ! go into "harvest" mode regardless of lai
               flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
               flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
               flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
               if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
-
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4        ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
               flhrloss(i,j) = 0.0
               flhrloss_ns(i,j) = 0.0
               flhrloss_s(i,j)  = 0.0
               if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
-
-            else
-              lfstatus(i,j) = 2        ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('GrassC3 ','GrassC4 ') ! Grasses
+          else if (lfstatus(i,j) == 3) then ! harvest
+
+            if (ailcg(i,j) <= 0.01) then ! no leaves
+              lfstatus(i,j) = 4            ! go into "no leaves" mode
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            end if 
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            print * ,'Bad CropC3 lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('CropC4  ') !=================================================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode
+            end if    
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
+
+            !! "normal growth" to "fall/harvest" transition for crops is based on
+            !! specified lai. we harvest if lai of crops reaches a threshold.
+            !! if lai doesn't reach this threshold (say due to a bad year)
+            !! we harvest anyway if it starts getting cold, otherwise we don't harvest.
+            n = sort(j)
+            if (ailcg(i,j) >= harvthrs(n)) then
+              lfstatus(i,j) = 3        ! go into "harvest" mode
+              flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
+              flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
+              flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
+              if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
+            else if (ailcg(i,j) > zero .and. colddays_harvest(i) >= coldlmt(2)) then
+              lfstatus(i,j) = 3        ! go into "harvest" mode regardless of lai
+              flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
+              flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
+              flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
+              if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
+            else if (ailcg(i,j) <= zero) then
+              lfstatus(i,j) = 4        ! switch to "no leaves" mode
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            end if
+            
+          else if (lfstatus(i,j) == 3) then ! harvest
+
+            if (ailcg(i,j) <= 0.01) then ! no leaves
+              lfstatus(i,j) = 4            ! go into "no leaves" mode
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            end if 
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            print * ,'Bad CropC4 lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('GrassC3 ') !===========================================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+              if (beforeSolstice(i)) then
+                ! Set reallocation to true for later calculations.
+                reallocateHerb(i,j) = .true.
+              end if 
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode        
+            end if   
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             !! "normal growth" to "max. growth" transition for grasses
             if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
               lfstatus(i,j) = 1        ! switch back to "max. growth" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4        ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2        ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('BdlEvgSh') ! EVG-SHRUB, treated the same as needel leaf EVG
+          else if (lfstatus(i,j) == 4) then ! no leaves
 
-            if (ailcg(i,j) > lfthrs(i,j) .and. ailcg(i,j) > zero) then
-              lfstatus(i,j) = 1         ! go back to "max. growth" mode
-              chkmode(i,j) = 1
-            else if (ailcg(i,j) <= zero) then
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            !Grasses do not enter (lfstatus(i,j) == 3)
+            print * ,'Bad GrassC3 lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('GrassC4 ') !==========================================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
               lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
-            end if
+            else if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+              if (beforeSolstice(i)) then
+                ! Set reallocation to true for later calculations.
+                reallocateHerb(i,j) = .true.
+              end if 
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode             
+            end if        
 
-          case ('BdlDCoSh') ! DCD-SHRUB     treated the same as needle leaf dcd
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
-            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
-                ailcg(i,j) > zero) then
-              lfstatus(i,j) = 3         ! go into "leaf fall" mode
-              chkmode(i,j) = 1
+            !! "normal growth" to "max. growth" transition for grasses
+            if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
+              lfstatus(i,j) = 1        ! switch back to "max. growth" mode
             else if (ailcg(i,j) <= zero) then
-              lfstatus(i,j) = 4         ! switch to "no leaves" mode
-              chkmode(i,j) = 1
+              lfstatus(i,j) = 4        ! switch to "no leaves" mode
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2         ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case ('Sedge   ') ! Sedges
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            !Grasses do not enter (lfstatus(i,j) == 3)
+            print * ,'Bad GrassC4 lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('Sedge   ') ! ==========================================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+              if (beforeSolstice(i)) then
+                ! Set reallocation to true for later calculations.
+                reallocateHerb(i,j) = .true.
+              end if 
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode             
+            end if
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
 
             if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
               lfstatus(i,j) = 1        ! switch back to "max. growth" mode
-              chkmode(i,j) = 1
             else if (ailcg(i,j) <= zero) then
               lfstatus(i,j) = 4        ! switch to "no leaves" mode
-              chkmode(i,j) = 1
               pandays(i,j) = 0
-            else
-              lfstatus(i,j) = 2        ! stay in "normal growth" mode
-              chkmode(i,j) = 1
             end if
 
-          case default
+          else if (lfstatus(i,j) == 4) then ! no leaves
 
-            print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 4)
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
 
-          end select
+          else ! bad lfstatus value
+            !Sedges do not enter (lfstatus(i,j) == 3)
+            print * ,'Bad Sedge lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+
+        case ('BdlEvgSh') ! broadleaf evergreen shrub ==========================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else if (ailcg(i,j) >= lfthrs(i,j)) then
+              lfstatus(i,j) = 2 ! switch to "normal growth" mode
+            end if 
+
+          else if (lfstatus(i,j) == 2) then ! normal growth
+
+            ! Treated the same as needle leaf EVG tree
+            if (ailcg(i,j) > lfthrs(i,j) .and. ailcg(i,j) > zero) then
+              lfstatus(i,j) = 1         ! go back to "max. growth" mode
+            else if (ailcg(i,j) <= zero) then
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            end if
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+          else ! bad lfstatus value
+            !Evergreens do not enter (lfstatus(i,j) == 3)
+            print * ,'Bad BdlEvgSh lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case ('BdlDCoSh') ! Broadleaf deciduous shrub ====================================
+
+          if (lfstatus(i,j) == 1) then ! max growth
+
+            if (ailcg(i,j) <= zero) then ! no leaves
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            else ! leaves are present
+              !> For dcd trees we also need to be able to go into "leaf fall" mode (lfstatus = 3)
+              !! directly from "max. growth" mode. So check if conditions are bad
+              if ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG put 11.15 in param !
+                  .or. roottemp(i,j) < (roothrsh + TFREZ)) then
+                lfstatus(i,j) = 3
+                flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+                flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+                flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+                if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+              else ! conditions are good
+                if (ailcg(i,j) < lfthrs(i,j)) then ! check if LAI is below the threshold (lfthrs)
+                  if (beforeSolstice(i)) then
+                    ! Set reallocation to true for later calculations.
+                    reallocateWoody(i,j) = .true.
+                  end if 
+                else if (ailcg(i,j) >= lfthrs(i,j)) then
+                  lfstatus(i,j) = 2 ! switch to "normal growth" mode
+                end if
+              end if 
+            end if 
+            
+          else if (lfstatus(i,j) == 2) then ! normal growth
+
+            ! Treated the same as needle leaf dcd
+            if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
+                ailcg(i,j) > zero) then
+              lfstatus(i,j) = 3         ! go into "leaf fall" mode
+            else if (ailcg(i,j) <= zero) then
+              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              pandays(i,j) = 0
+            end if
+
+          else if (lfstatus(i,j) == 3) then ! leaf fall 
+
+            if (ailcg(i,j) <= 0.01) then ! leaves are gone
+              lfstatus(i,j) = 4            ! go into "no leaves" mode
+              pandays(i,j) = 0
+              flhrloss(i,j) = 0.0
+              flhrloss_ns(i,j) = 0.0
+              flhrloss_s(i,j)  = 0.0
+              if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            else ! still have leaves
+              if (pandays(i,j) >= dayschk(j) .and. ta(i) > (coldthrs(1) + TFREZ)) then
+                if (ailcg(i,j) < lfthrs(i,j)) then
+                  lfstatus(i,j) = 1      ! go into "max. growth" mode
+                else
+                  lfstatus(i,j) = 2      ! go into "normal growth" mode
+                end if
+              end if
+            end if
+
+          else if (lfstatus(i,j) == 4) then ! no leaves
+
+            if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(1) + TFREZ)) then
+              ! Ok to switch to "max. growth" mode
+              lfstatus(i,j) = 1  
+            end if 
+
+          else ! bad lfstatus value
+            print * ,'Bad BdlDCoSh lftstatus in phenolgy ',pftkind
+            call errorHandler('phenolgy', - 1)
+          end if
+
+        case default !=========================================================================
+
+          print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+          call errorHandler('phenolgy', - 1)
+        
+        end select
+      end if 
+
+      !> If in "max growth" mode (lftstatus == 1):
+      !> Re-allocating non-structural carbon from stem and root ns pools (for dcd trees and grasses)
+      !! during early spring (max growth mode) in order to push out leaf faster following
+      !! observation. For grasses, stemmass is equal to zero thus a different loop is used.
+      if (reallocateWoody(i,j)) then          
+        if (stemmass(i,j) > 0.0 .and. rootmass(i,j) > 0.0) then
+
+          stemns2t = stemmass_ns(i,j) / stemmass(i,j)
+          rootns2t = rootmass_ns(i,j) / rootmass(i,j)
+
+          if (stemns2t < 1.0 .and. rootns2t < 1.0) then
+            ns_s2sr = stemmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
+            ns_r2sr = rootmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
+            re_alloc_sr2l(i,j) = re_alloc(sort(j)) * lfthrs(i,j) &
+                                * 1000. / (sla(j)*15.)
+
+            if (stemns2t > min_ns2t_s(sort(j)) .and. rootns2t > min_ns2t_r(sort(j))) then
+              re_alloc_s2l(i,j) = re_alloc_sr2l(i,j) * ns_s2sr
+              re_alloc_r2l(i,j) = re_alloc_sr2l(i,j) * ns_r2sr
+            else if (stemns2t > min_ns2t_s(sort(j)) .and. &
+                    rootns2t <= min_ns2t_r(sort(j))) then
+              re_alloc_s2l(i,j) = re_alloc_sr2l(i,j)
+              re_alloc_r2l(i,j) = 0.0
+            else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
+                    rootns2t > min_ns2t_r(sort(j))) then
+              re_alloc_s2l(i,j) = 0.0
+              re_alloc_r2l(i,j) = re_alloc_sr2l(i,j)
+            else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
+                    rootns2t <= min_ns2t_r(sort(j))) then
+              re_alloc_sr2l(i,j)= 0.0
+              re_alloc_s2l(i,j) = 0.0
+              re_alloc_r2l(i,j) = 0.0
+            end if
+          end if
         end if
-      end if
+      end if     
+      
+      if (reallocateHerb(i,j)) then
+        if (rootmass(i,j) > 0.0) then
+          rootns2t = rootmass_ns(i,j) / rootmass(i,j)
+          if (rootns2t /= 1.0) then
+            re_alloc_sr2l(i,j) = re_alloc(sort(j))* lfthrs(i,j)*1000./(sla(j)*15.)
+            if (rootns2t .gt. min_ns2t_r(sort(j))) then
+              re_alloc_s2l(i,j)  = 0.0
+              re_alloc_r2l(i,j)  = re_alloc_sr2l(i,j)
+            else
+              re_alloc_sr2l(i,j) = 0.0
+              re_alloc_s2l(i,j)  = 0.0
+              re_alloc_r2l(i,j)  = 0.0
+            end if
+          end if
+        end if
+      end if 
+
+      !! Update the non-structural pools and refind the total pool sizes
+      !! for those PFTs that have been reallocated.
+      if (reallocateHerb(i,j) .or. reallocateWoody(i,j)) then
+        gleafmas_ns(i,j) = gleafmas_ns(i,j) + re_alloc_sr2l(i,j) / 1000.
+        gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
+        stemmass_ns(i,j) = stemmass_ns(i,j) - re_alloc_s2l(i,j) / 1000.
+        stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+
+        rootmass_ns(i,j) = rootmass_ns(i,j) - re_alloc_r2l(i,j) / 1000.
+        rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
+
+        !! Undo the reallocation if it leads to negative pools
+        if (gleafmas_ns(i,j) < 0.0 .or. gleafmas(i,j) < 0.0 .or.  &
+                stemmass_ns(i,j) < 0.0 .or. stemmass(i,j) < 0.0 .or.  &
+                rootmass_ns(i,j) < 0.0 .or. rootmass(i,j) < 0.0) then
+
+          gleafmas_ns(i,j) = gleafmas_ns(i,j) - re_alloc_sr2l(i,j) / 1000.
+          gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+          stemmass_ns(i,j) = stemmass_ns(i,j) + re_alloc_s2l(i,j) / 1000.
+          stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+          rootmass_ns(i,j) = rootmass_ns(i,j) + re_alloc_r2l(i,j) / 1000.
+          rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
+          re_alloc_sr2l(i,j) = 0.0
+          re_alloc_s2l(i,j)  = 0.0
+          re_alloc_r2l(i,j)  = 0.0
+
+        end if
+      end if  
     end do
-  end do ! loop 320
+  end do
+
+  ! -----------END TEST
+
+  !> If in "no leaves" mode check if An has been positive over last
+  !! dayschk days to move into "max. growth" mode (lfstatus = 1). If not we stay
+  !! in "no leaves" mode (lfstatus = 4). Also set the chkmode switch to 1.
+  ! do j = 1,icc
+  !   n = sort(j)
+  !   do i = il1,il2
+  !     if (fcancmx(i,j) > 0.0) then
+  !       if (lfstatus(i,j) == 4) then 
+  !         if (pandays(i,j) >= dayschk(n)) then
+  !           ! Ok to switch to "max. growth" mode
+  !           lfstatus(i,j) = 1        
+  !           chkmode(i,j) = 1        
+
+  !           !! But overwrite this if environmental conditions are such that they will force leaf
+  !           !! fall or harvest mode. If so, switch back to lfstatus == 4 (no leaves), but 
+  !           !! leave the chkmode in place so it won't be checked/changed further down.
+  !           pftkind = ctempfts(j)
+  !           select case (pftkind)
+
+  !           ! case ('NdlDcdTr') ! Needle leaf deciduous tree
+
+  !           !   if (ta(i) < (coldthrs(1) + TFREZ)) lfstatus(i,j) = 4
+
+  !           ! case ('BdlDCoTr') ! Broadleaf deciduous cold tree
+
+  !           !   if (roottemp(i,j) < (roothrsh + TFREZ) .or. &
+  !           !       (daylngth(i) < 11.0 .and. &
+  !           !       roottemp(i,j) < (11.15 + TFREZ))) lfstatus(i,j) = 4
+
+  !           ! case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree
+
+  !           !   if (roottemp(i,j) < (roothrsh + TFREZ) .or. &
+  !           !       (daylngth(i) < 11.0 .and. &
+  !           !       roottemp(i,j) < (11.15 + TFREZ))) lfstatus(i,j) = 4
+
+  !           ! case ('CropC3  ')
+
+  !           !   if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !           ! case ('CropC4  ')
+
+  !           !   if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !           ! case ('BdlDCoSh') ! Broadleaf deciduous shrub
+
+  !           !   !           if (roottemp(i,j)<(roothrsh+TFREZ).or.
+  !           !   !     &    (daylngth(i)<11.0.and.roottemp(i,j)<(11.15+TFREZ))) then
+  !           !   if (ta(i) < (coldthrs(1) + TFREZ)) lfstatus(i,j) = 4
+
+  !           ! case ('GrassC3 ','Sedge   ')
+
+  !           !   if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !           ! case ('GrassC4 ')
+
+  !           !   if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !           case ('NdlEvgTr','BdlEvgTr','BdlEvgSh')
+
+  !             ! Evergreen, leave unchanged.
+
+  !           case default
+
+  !             print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !             call errorHandler('phenolgy', - 1)
+
+  !           end select
+
+  !         else
+  !           lfstatus(i,j) = 4        ! stay in "no leaves" mode
+  !           chkmode(i,j) = 1         ! mode checked, no more checks further down
+  !         end if
+  !       end if
+  !     end if
+  !   end do ! loop 250
+  ! end do ! loop 240
+
+  !> Even if pandays criteria has been satisfied, do not go into max. growth
+  !! mode if environmental conditions are such that they will force leaf
+  !! fall or harvest mode.
+  ! do i = il1,il2
+  !   do j = 1,icc
+  !     if (fcancmx(i,j) > 0.0) then
+  !       if (lfstatus(i,j) == 1 .and. chkmode(i,j) == 1) then
+  !         pftkind = ctempfts(j)
+  !         select case (pftkind)
+
+  !         case ('NdlDcdTr') ! Needle leaf deciduous tree
+
+  !           if (ta(i) < (coldthrs(1) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('BdlDCoTr') ! Broadleaf deciduous cold tree
+
+  !           if (roottemp(i,j) < (roothrsh + TFREZ) .or. &
+  !               (daylngth(i) < 11.0 .and. &
+  !               roottemp(i,j) < (11.15 + TFREZ))) lfstatus(i,j) = 4
+
+  !         case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree
+
+  !           if (roottemp(i,j) < (roothrsh + TFREZ) .or. &
+  !               (daylngth(i) < 11.0 .and. &
+  !               roottemp(i,j) < (11.15 + TFREZ))) lfstatus(i,j) = 4
+
+  !         case ('CropC3  ')
+
+  !           if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('CropC4  ')
+
+  !           if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('BdlDCoSh') ! Broadleaf deciduous shrub
+
+  !           !           if (roottemp(i,j)<(roothrsh+TFREZ).or.
+  !           !     &    (daylngth(i)<11.0.and.roottemp(i,j)<(11.15+TFREZ))) then
+  !           if (ta(i) < (coldthrs(1) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('GrassC3 ','Sedge   ')
+
+  !           if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('GrassC4 ')
+
+  !           if (ta(i) < (coldthrs(2) + TFREZ)) lfstatus(i,j) = 4
+
+  !         case ('NdlEvgTr','BdlEvgTr','BdlEvgSh')
+
+  !           ! Evergreen, leave unchanged.
+
+  !         case default
+
+  !           print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !           call errorHandler('phenolgy', - 1)
+
+  !         end select
+  !       end if
+  !     end if
+  !   end do
+  ! end do ! loop 270
+
+  ! !> If in "max growth" mode (lftstatus == 1):
+  ! !> Re-allocating non-structural carbon from stem and root ns pools (for dcd trees and grasses)
+  ! !! during early spring (max growth mode) in order to push out leaf faster following
+  ! !! observation. For grasses, stemmass is equal to zero thus a different loop is used.
+  ! do j = 1,icc
+  !   pftkind = ctempfts(j)
+  !   do i = il1,il2
+  !     ! Check for max growth, LAI is below the threshold (lfthrs) and there is some of the 
+  !     ! PFT in the grid cell
+  !     if (lfstatus(i,j) == 1 .and. ailcg(i,j) < lfthrs(i,j) .and. &
+  !                                           fcancmx(i,j) > 0.0) then
+
+  !       ! For now, we use the following condition to allow reallocation only before
+  !       ! summer solstice and avoid it on occasions in the fall season when lfstatus=1.
+  !       ! This model bug (lfstatus=1 in fall) might need to be fixed in future.
+  !       if ((radl(i) > 0. .and. iday < 172 ) .or. &
+  !           (radl(i) < 0. .and. (iday >= 172 .and. iday < 356))) then
+
+  !         select case (pftkind)
+
+  !         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
+          
+  !           if (stemmass(i,j) > 0.0 .and. rootmass(i,j) > 0.0) then
+
+  !               stemns2t = stemmass_ns(i,j) / stemmass(i,j)
+  !               rootns2t = rootmass_ns(i,j) / rootmass(i,j)
+
+  !               if (stemns2t < 1.0 .and. rootns2t < 1.0) then
+  !                 ns_s2sr = stemmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
+  !                 ns_r2sr = rootmass_ns(i,j) / (stemmass_ns(i,j) + rootmass_ns(i,j))
+  !                 re_alloc_sr2l(i,j) = re_alloc(sort(j)) * lfthrs(i,j) &
+  !                                     * 1000. / (sla(j)*15.)
+
+  !                 if (stemns2t > min_ns2t_s(sort(j)) .and. rootns2t > min_ns2t_r(sort(j))) then
+  !                 re_alloc_s2l(i,j) = re_alloc_sr2l(i,j) * ns_s2sr
+  !                 re_alloc_r2l(i,j) = re_alloc_sr2l(i,j) * ns_r2sr
+  !                 else if (stemns2t > min_ns2t_s(sort(j)) .and. &
+  !                         rootns2t <= min_ns2t_r(sort(j))) then
+  !                 re_alloc_s2l(i,j) = re_alloc_sr2l(i,j)
+  !                 re_alloc_r2l(i,j) = 0.0
+  !                 else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
+  !                         rootns2t > min_ns2t_r(sort(j))) then
+  !                 re_alloc_s2l(i,j) = 0.0
+  !                 re_alloc_r2l(i,j) = re_alloc_sr2l(i,j)
+  !                 else if (stemns2t <= min_ns2t_s(sort(j)) .and. &
+  !                         rootns2t <= min_ns2t_r(sort(j))) then
+  !                 re_alloc_sr2l(i,j)= 0.0
+  !                 re_alloc_s2l(i,j) = 0.0
+  !                 re_alloc_r2l(i,j) = 0.0
+  !                 end if
+
+  !               end if
+
+  !           end if
+          
+  !         case ('GrassC3 ','GrassC4 ','Sedge   ')
+
+  !           if (rootmass(i,j) > 0.0) then
+
+  !               rootns2t = rootmass_ns(i,j) / rootmass(i,j)
+                
+  !               if (rootns2t /= 1.0) then
+
+  !                 re_alloc_sr2l(i,j) = re_alloc(sort(j))* lfthrs(i,j)*1000./(sla(j)*15.)
+
+  !                 if (rootns2t .gt. min_ns2t_r(sort(j))) then
+  !                   re_alloc_s2l(i,j)  = 0.0
+  !                   re_alloc_r2l(i,j)  = re_alloc_sr2l(i,j)
+  !                 else
+  !                   re_alloc_sr2l(i,j) = 0.0
+  !                   re_alloc_s2l(i,j)  = 0.0
+  !                   re_alloc_r2l(i,j)  = 0.0
+  !                 end if
+
+  !               end if
+
+  !           end if
+
+  !         case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ','BdlEvgSh')
+
+  !           ! Evergreen and crops leave unchanged.
+  !         case default
+
+  !           print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !           call errorHandler('phenolgy', - 2)
+
+  !         end select
+  !       end if !before summer solstice
+  !     end if ! lfstatus == 1
+
+  !     !! Update the non-structural pools and refind the total pool sizes
+  !     gleafmas_ns(i,j) = gleafmas_ns(i,j) + re_alloc_sr2l(i,j) / 1000.
+  !     gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
+  !     stemmass_ns(i,j) = stemmass_ns(i,j) - re_alloc_s2l(i,j) / 1000.
+  !     stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+
+  !     rootmass_ns(i,j) = rootmass_ns(i,j) - re_alloc_r2l(i,j) / 1000.
+  !     rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
+
+  !     !! Undo the reallocation if it leads to negative pools
+  !     if (gleafmas_ns(i,j) < 0.0 .or. gleafmas(i,j) < 0.0 .or.  &
+  !             stemmass_ns(i,j) < 0.0 .or. stemmass(i,j) < 0.0 .or.  &
+  !             rootmass_ns(i,j) < 0.0 .or. rootmass(i,j) < 0.0) then
+
+  !       gleafmas_ns(i,j) = gleafmas_ns(i,j) - re_alloc_sr2l(i,j) / 1000.
+  !       gleafmas(i,j)    = gleafmas_ns(i,j) + gleafmas_s(i,j)
+  !       stemmass_ns(i,j) = stemmass_ns(i,j) + re_alloc_s2l(i,j) / 1000.
+  !       stemmass(i,j)    = stemmass_ns(i,j) + stemmass_s(i,j)
+  !       rootmass_ns(i,j) = rootmass_ns(i,j) + re_alloc_r2l(i,j) / 1000.
+  !       rootmass(i,j)    = rootmass_ns(i,j) + rootmass_s(i,j)
+  !       re_alloc_sr2l(i,j) = 0.0
+  !       re_alloc_s2l(i,j)  = 0.0
+  !       re_alloc_r2l(i,j)  = 0.0
+
+  !     end if
+  !   end do ! loop 290
+  ! end do ! loop 280
+  ! !!
+  !! If mode hasn't been checked and we are in "max. growth" mode, then
+  !! check if we are above pft-dependent LAI threshold. If LAI is more
+  !! than this threshold we move into "normal growth" mode (lfstatus = 2), otherwise
+  !! we stay in "max growth" mode so that leaves can grow at their
+  !! max. climate-dependent rate
+  ! do j = 1,icc
+  !   do i = il1,il2
+  !     if (fcancmx(i,j) > 0.0) then
+  !       if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 1) then
+  !         if (ailcg(i,j) >= lfthrs(i,j)) then
+  !           lfstatus(i,j) = 2        ! switch to "normal growth" mode
+  !           chkmode(i,j) = 1
+  !         else if (ailcg(i,j) <= zero) then
+  !           lfstatus(i,j) = 4        ! switch to "no leaves" mode
+  !           chkmode(i,j) = 1
+  !           pandays(i,j) = 0
+  !         else
+  !           lfstatus(i,j) = 1        ! stay in "max. growth" mode
+  !           chkmode(i,j) = 1
+  !         end if
+
+  !         !> For dcd trees we also need to be able to go into "leaf fall" mode (lfstatus = 3)
+  !         !! directly from "max. growth" mode.
+  !         pftkind = ctempfts(j)
+  !         select case (pftkind)
+  !         case ('NdlDcdTr')
+
+  !           if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
+  !               ailcg(i,j) > zero) then
+  !             lfstatus(i,j) = 3
+  !             chkmode(i,j) = 1
+  !           end if
+
+  !         case ('BdlDCoTr')
+
+  !           if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG put 11.15 in param !
+  !               .or. roottemp(i,j) < (roothrsh + TFREZ))) then
+  !             lfstatus(i,j) = 3
+  !             chkmode(i,j) = 1
+  !             flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+  !             flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+  !             flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+  !             if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+
+  !           end if
+
+  !         case ('BdlDDrTr')
+
+  !           if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) &
+  !               .or. roottemp(i,j) < (roothrsh + TFREZ))) then
+  !             lfstatus(i,j) = 3        ! go into "leaf fall" mode
+  !             chkmode(i,j) = 1
+  !           end if
+
+          ! case ('BdlDCoSh') ! Shrub
+
+          !   if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) & ! FLAG param to move out.
+          !       .or. roottemp(i,j) < (roothrsh + TFREZ))) then
+          !     lfstatus(i,j) = 3        ! go into "leaf fall" mode
+          !     chkmode(i,j) = 1
+          !     flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+          !     flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+          !     flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+          !     if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+
+          !   end if
+
+  !         case ('NdlEvgTr' , 'BdlEvgTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ','BdlEvgSh','Sedge   ')
+
+  !           ! Evergreen,crop or grass so do nothing.
+
+  !         case default
+
+  !           print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !           call errorHandler('phenolgy', - 3)
+
+  !         end select
+  !       end if
+  !     end if
+  !   end do ! loop 310
+  ! end do ! loop 300
+  !>
+  !! If in "normal growth" mode (lfstatus = 2) then go through every pft individually
+  !! and follow set of rules to determine if we go into "fall/harvest" mode (lfstatus = 1)
+  !!
+  ! do i =  il1,il2
+  !   do j = 1,icc
+  !     if (fcancmx(i,j) > 0.0) then
+  !       if (chkmode(i,j) == 0 .and. lfstatus(i,j) == 2) then
+  !         pftkind = ctempfts(j)
+  !         select case (pftkind)
+
+  !         case ('NdlEvgTr') ! needle leaf evg tree
+
+  !           if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
+  !             lfstatus(i,j) = 1         ! go back to "max. growth" mode
+  !             chkmode(i,j) = 1
+  !           else if (ailcg(i,j) <= zero) then
+  !             lfstatus(i,j) = 4         ! switch to "no leaves" mode
+  !             chkmode(i,j) = 1
+  !             pandays(i,j) = 0
+  !           else
+  !             lfstatus(i,j) = 2         ! stay in "normal growth" mode
+  !             chkmode(i,j) = 1
+  !           end if
+
+  !         case ('NdlDcdTr') ! Needle leaf deciduous tree
+
+            ! if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) > coldlmt(1) &
+            !     .and. ailcg(i,j) > zero) then
+            !   lfstatus(i,j) = 3         ! go into "leaf fall" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4         ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            ! else
+            !   lfstatus(i,j) = 2         ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+          ! case ('BdlEvgTr') ! broad leaf evg tree
+
+          !   if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
+          !     lfstatus(i,j) = 1         ! go back to "max. growth" mode
+          !     chkmode(i,j) = 1
+          !   else if (ailcg(i,j) <= zero) then
+          !     lfstatus(i,j) = 4         ! switch to "no leaves" mode
+          !     chkmode(i,j) = 1
+          !     pandays(i,j) = 0
+          !   else
+          !     lfstatus(i,j) = 2         ! stay in "normal growth" mode
+          !     chkmode(i,j) = 1
+          !   end if
+
+          ! case ('BdlDCoTr') ! Broadleaf deciduous cold tree
+
+            ! ! we use daylength and roottemp to initiate leaf offset
+            ! if (ailcg(i,j) > zero .and. ((daylngth(i) < 11.0 .and. &
+            !     roottemp(i,j) < (11.15 + TFREZ)) .or. &
+            !     roottemp(i,j) < (roothrsh + TFREZ))) then
+            !   lfstatus(i,j) = 3         ! go into "leaf fall" mode
+            !   chkmode(i,j) = 1
+            !   flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(2))
+            !   flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(2))
+            !   flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(2))
+            !   if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(2))
+
+            ! else if (ailcg(i,j) > zero .and. ailcg(i,j) < lfthrs(i,j)) then
+            !   lfstatus(i,j) = 1         ! switch to "max. growth" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4         ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            !   flhrloss(i,j) = 0.0
+            !   flhrloss_ns(i,j) = 0.0
+            !   flhrloss_s(i,j)  = 0.0
+            !   if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+            ! else
+            !   lfstatus(i,j) = 2         ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+          ! case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree
+
+            ! !! We still use daylength and roottemp to initiate leaf offset,
+            ! !! for the pathological cases of dry dcd trees being further
+            ! !! away from the equator then we can imagine. other wise leaf
+            ! !! loss will occur due to drought anyway.
+            ! if (ailcg(i,j) > zero .and. &
+            !     ((daylngth(i) < 11.0 .and. roottemp(i,j) < (11.15 + TFREZ)) .or. &
+            !     roottemp(i,j) < (roothrsh + TFREZ))) then
+            !   lfstatus(i,j) = 3         ! go into "leaf fall" mode
+            !   chkmode(i,j) =  1
+            ! else if (ailcg(i,j) > zero .and. ailcg(i,j) < lfthrs(i,j)) then
+            !   lfstatus(i,j) = 1         ! switch to "max. growth" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4         ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            ! else
+            !   lfstatus(i,j) = 2         ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+          ! case ('CropC3  ','CropC4  ') ! Crops
+
+          !   !! "normal growth" to "fall/harvest" transition for crops is based on
+          !   !! specified lai. we harvest if lai of crops reaches a threshold.
+          !   !! if lai doesn't reach this threshold (say due to a bad year)
+          !   !! we harvest anyway if it starts getting cold, otherwise we don't harvest.
+          !   n = sort(j)
+          !   if (ailcg(i,j) >= harvthrs(n)) then
+          !     lfstatus(i,j) = 3        ! go into "harvest" mode
+          !     chkmode(i,j) = 1
+          !     flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
+          !     flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
+          !     flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
+          !     if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
+
+          !   else if (ailcg(i,j) > zero .and. colddays_harvest(i) >= coldlmt(2)) then
+          !     lfstatus(i,j) = 3        ! go into "harvest" mode
+          !     chkmode(i,j) = 1          ! regardless of lai
+          !     flhrloss(i,j) = gleafmas(i,j) * (1.0 / flhrspan(1))
+          !     flhrloss_ns(i,j) = gleafmas_ns(i,j) * (1.0 / flhrspan(1))
+          !     flhrloss_s(i,j)  = gleafmas_s(i,j)  * (1.0 / flhrspan(1))
+          !     if (useTracer > 0) tracerFlHrLoss(i,j) = tracerGLeafMass(i,j) * (1.0 / flhrspan(1))
+
+          !   else if (ailcg(i,j) <= zero) then
+          !     lfstatus(i,j) = 4        ! switch to "no leaves" mode
+          !     chkmode(i,j) = 1
+          !     pandays(i,j) = 0
+          !     flhrloss(i,j) = 0.0
+          !     flhrloss_ns(i,j) = 0.0
+          !     flhrloss_s(i,j)  = 0.0
+          !     if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+
+          !   else
+          !     lfstatus(i,j) = 2        ! stay in "normal growth" mode
+          !     chkmode(i,j) = 1
+          !   end if
+
+          ! case ('GrassC3 ','GrassC4 ') ! Grasses
+
+          !   !! "normal growth" to "max. growth" transition for grasses
+          !   if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
+          !     lfstatus(i,j) = 1        ! switch back to "max. growth" mode
+          !     chkmode(i,j) = 1
+          !   else if (ailcg(i,j) <= zero) then
+          !     lfstatus(i,j) = 4        ! switch to "no leaves" mode
+          !     chkmode(i,j) = 1
+          !     pandays(i,j) = 0
+          !   else
+          !     lfstatus(i,j) = 2        ! stay in "normal growth" mode
+          !     chkmode(i,j) = 1
+          !   end if
+
+          ! case ('BdlEvgSh') ! EVG-SHRUB, treated the same as needel leaf EVG
+
+            ! if (ailcg(i,j) > lfthrs(i,j) .and. ailcg(i,j) > zero) then
+            !   lfstatus(i,j) = 1         ! go back to "max. growth" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4         ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            ! else
+            !   lfstatus(i,j) = 2         ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+          ! case ('BdlDCoSh') ! DCD-SHRUB     treated the same as needle leaf dcd
+
+            ! if (ailcg(i,j) < lfthrs(i,j) .and. colddays_leaffall(i) >= coldlmt(1) .and. &
+            !     ailcg(i,j) > zero) then
+            !   lfstatus(i,j) = 3         ! go into "leaf fall" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4         ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            ! else
+            !   lfstatus(i,j) = 2         ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+          ! case ('Sedge   ') ! Sedges
+
+            ! if (ailcg(i,j) < lfthrs(i,j) .and. ailcg(i,j) > zero) then
+            !   lfstatus(i,j) = 1        ! switch back to "max. growth" mode
+            !   chkmode(i,j) = 1
+            ! else if (ailcg(i,j) <= zero) then
+            !   lfstatus(i,j) = 4        ! switch to "no leaves" mode
+            !   chkmode(i,j) = 1
+            !   pandays(i,j) = 0
+            ! else
+            !   lfstatus(i,j) = 2        ! stay in "normal growth" mode
+            !   chkmode(i,j) = 1
+            ! end if
+
+  !         case default
+
+  !           print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !           call errorHandler('phenolgy', - 4)
+
+  !         end select
+  !       end if
+  !     end if
+  !   end do
+  ! end do ! loop 320
 
 
   !> If in "fall/harvest" mode
@@ -836,83 +1646,83 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !! and crops stay in "leaf fall/harvest" model until all green leaves
   !! are gone at which time they switch into "no leaves" mode, and then
   !! wait for the climate to become favourable to go into "max. growth" mode
-  do i = il1,il2
-    do j = 1,icc
-      pftkind = ctempfts(j)
-      select case (pftkind)
+  ! do i = il1,il2
+  !   do j = 1,icc
+  !     pftkind = ctempfts(j)
+  !     select case (pftkind)
 
-      case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh','CropC3  ','CropC4  ') ! All deciduous PFTs
+  !     case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh','CropC3  ','CropC4  ') ! All deciduous PFTs
 
-        if (fcancmx(i,j) > 0.0 .and. chkmode(i,j) == 0 .and. lfstatus(i,j) == 3) then
-          if (ailcg(i,j) <= 0.01) then
-            lfstatus(i,j) = 4            ! go into "no leaves" mode
-            chkmode(i,j) = 1
-            pandays(i,j) = 0
-            flhrloss(i,j) = 0.0
-            flhrloss_ns(i,j) = 0.0
-            flhrloss_s(i,j)  = 0.0
-            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+  !       if (fcancmx(i,j) > 0.0 .and. chkmode(i,j) == 0 .and. lfstatus(i,j) == 3) then
+  !         if (ailcg(i,j) <= 0.01) then
+  !           lfstatus(i,j) = 4            ! go into "no leaves" mode
+  !           chkmode(i,j) = 1
+  !           pandays(i,j) = 0
+  !           flhrloss(i,j) = 0.0
+  !           flhrloss_ns(i,j) = 0.0
+  !           flhrloss_s(i,j)  = 0.0
+  !           if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
 
-          else
-            if (pftkind == 'NdlDcdTr' .or. pftkind == 'BdlDCoSh') then !
-              if (pandays(i,j) >= dayschk(j) .and. ta(i) > (coldthrs(1) + 273.16)) then
-                if (ailcg(i,j) < lfthrs(i,j)) then
-                  lfstatus(i,j) = 1      ! go into "max. growth" mode
-                  chkmode(i,j) = 1
-                else
-                  lfstatus(i,j) = 2      ! go into "normal growth" mode
-                  chkmode(i,j) = 1
-                end if
-              else
-                lfstatus(i,j) = 3        ! stay in "fall/harvest" mode
-                chkmode(i,j) = 1
-              end if
-            else if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr') then
-              if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,j) > (roothrsh + 273.16)) .and. &
-                  (daylngth(i) > 11.0))) then
-                if (ailcg(i,j) < lfthrs(i,j)) then
-                  lfstatus(i,j) = 1      ! go into "max. growth" mode
-                  chkmode(i,j) = 1
-                else
-                  lfstatus(i,j) = 2      ! go into "normal growth" mode
-                  chkmode(i,j) = 1
-                end if
-              else
-                lfstatus(i,j) = 3        ! stay in "fall/harvest" mode
-                chkmode(i,j) = 1
-              end if
-            else if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then  ! Crops
-              lfstatus(i,j) = 3          ! stay in "fall/harvest" mode
-              chkmode(i,j) = 1
-            end if ! pftkind
-          end if ! ailcg
-        end if ! fcancmax etc.
+  !         else
+            ! if (pftkind == 'NdlDcdTr' .or. pftkind == 'BdlDCoSh') then !
+            !   if (pandays(i,j) >= dayschk(j) .and. ta(i) > (coldthrs(1) + TFREZ)) then
+            !     if (ailcg(i,j) < lfthrs(i,j)) then
+            !       lfstatus(i,j) = 1      ! go into "max. growth" mode
+            !       chkmode(i,j) = 1
+            !     else
+            !       lfstatus(i,j) = 2      ! go into "normal growth" mode
+            !       chkmode(i,j) = 1
+            !     end if
+            !   else
+            !     lfstatus(i,j) = 3        ! stay in "fall/harvest" mode
+            !     chkmode(i,j) = 1
+            !   end if
+            ! else if (pftkind == 'BdlDCoTr' .or. pftkind == 'BdlDDrTr') then
+            !   if ((pandays(i,j) >= dayschk(j)) .and. ((roottemp(i,j) > (roothrsh + TFREZ)) .and. &
+            !       (daylngth(i) > 11.0))) then
+            !     if (ailcg(i,j) < lfthrs(i,j)) then
+            !       lfstatus(i,j) = 1      ! go into "max. growth" mode
+            !       chkmode(i,j) = 1
+            !     else
+            !       lfstatus(i,j) = 2      ! go into "normal growth" mode
+            !       chkmode(i,j) = 1
+            !     end if
+            !   else
+            !     lfstatus(i,j) = 3        ! stay in "fall/harvest" mode
+            !     chkmode(i,j) = 1
+            !   end if
+        !     else if (pftkind == 'CropC3  ' .or. pftkind == 'CropC4  ') then  ! Crops
+        !       lfstatus(i,j) = 3          ! stay in "fall/harvest" mode
+        !       chkmode(i,j) = 1
+        !     end if ! pftkind
+        !   end if ! ailcg
+        ! end if ! fcancmax etc.
 
-      case ('NdlEvgTr' ,'BdlEvgTr','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
+  !     case ('NdlEvgTr' ,'BdlEvgTr','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
 
-        ! Evergreens and grasses do not enter this mode.
+  !       ! Evergreens and grasses do not enter this mode.
 
-      case default
+  !     case default
 
-        print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-        call errorHandler('phenolgy', - 5)
+  !       print * ,'Unknown CTEM PFT in phenolgy ',pftkind
+  !       call errorHandler('phenolgy', - 5)
 
-      end select
-    end do ! loop 400
-  end do ! loop 410
+  !     end select
+  !   end do ! loop 400
+  ! end do ! loop 410
 
   !> Check that leaf status of all vegetation types in all grid cells has been updated
-  do j = 1,icc
-    do i = il1,il2
-      if (fcancmx(i,j) > 0.0) then
-        if (chkmode(i,j) == 0) then
-          write(6,2000) i,j
-2000      format(' at (i) = (',i3,'),pft = ',i2,' lfstatus not updated')
-          call errorHandler('phenolgy', - 6)
-        end if
-      end if
-    end do ! loop 412
-  end do ! loop 411
+!   do j = 1,icc
+!     do i = il1,il2
+!       if (fcancmx(i,j) > 0.0) then
+!         if (chkmode(i,j) == 0) then
+!           write(6,2000) i,j
+! 2000      format(' at (i) = (',i3,'),pft = ',i2,' lfstatus not updated')
+!           call errorHandler('phenolgy', - 6)
+!         end if
+!       end if
+!     end do ! loop 412
+!   end do ! loop 411
 
   !------------------------------------------------------------------
 
@@ -996,8 +1806,9 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
         case ('BdlDCoTr','BdlDCoSh')
 
-           if ((radl(i) > 0. .and. iday <= 172) .or. (radl(i) < 0. .and. &
-               (iday >= 356 .or. iday <= 172))) then ! before summer solstice
+          !  if ((radl(i) > 0. .and. iday <= 172) .or. (radl(i) < 0. .and. &
+          !      (iday >= 356 .or. iday <= 172))) then ! before summer solstice
+           if (beforeSolstice(i)) then
                lwrtemp = lwrthrsh(n) - 4.0
            end if
 
@@ -1015,11 +1826,11 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
         !> Similar to drgtstrs we find coldstrs for each pft. we assume that
         !! max. cold stress related leaf loss occurs when temperature is 5 c
         !! or more below pft's threshold
-        if (ta(i) <= (lwrthrsh(n) - 5.0 + 273.16)) then
+        if (ta(i) <= (lwrtemp - 5.0 + TFREZ)) then
           coldstrs(i,j) = 1.0
-        else if (ta(i) > (lwrthrsh(n) - 5.0 + 273.16) .and. &
-                     ta(i) < (lwrthrsh(n) + 273.16)) then
-          coldstrs(i,j) = 1.0 - ((ta(i) - (lwrthrsh(n) - 5.0 + 273.16)) / 5.0)
+        else if (ta(i) > (lwrtemp - 5.0 + TFREZ) .and. &
+                     ta(i) < (lwrtemp + TFREZ)) then
+          coldstrs(i,j) = 1.0 - ((ta(i) - (lwrtemp - 5.0 + TFREZ)) / 5.0)
         else
           coldstrs(i,j) = 0.0
         end if
@@ -1048,8 +1859,9 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
         case ('NdlDcdTr','BdlDCoTr','BdlDCoSh')
 
-          if ((radl(i) > 0. .and. iday >= 172) .or. &  ! NH, after summer solstice
-              (radl(i) < 0. .and. (iday >= 356 .or. iday <= 172))) then ! SH, after summer solstice
+          ! if ((radl(i) > 0. .and. iday >= 172) .or. &  ! NH, after summer solstice
+          !     (radl(i) < 0. .and. (iday >= 356 .or. iday <= 172))) then ! SH, after summer solstice
+          if (.not. beforeSolstice(i)) then
    
              tempdaylgtloss = 0.15 * max(0., (1. - max(((daylngth(i) - 8.0) &
                                            / (dayl_max(i) - 8.0)), 0.0))**1.0)
@@ -1087,7 +1899,6 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       n = sort(j)
       do i = il1,il2
         if (fcancmx(i,j) > 0.0) then
-          !gleafmas(i,j) = gleafmas(i,j) - nrmlloss(i,j) - drgtloss(i,j) - coldloss(i,j) - daylgtloss(i,j)
           gleafmas_ns(i,j) = gleafmas_ns(i,j) - nrmlloss_ns(i,j) - drgtloss_ns(i,j) &
                             - coldloss_ns(i,j)- daylgtloss_ns(i,j)
           gleafmas_s(i,j)  = gleafmas_s(i,j)  - nrmlloss_s(i,j)  - drgtloss_s(i,j) &
