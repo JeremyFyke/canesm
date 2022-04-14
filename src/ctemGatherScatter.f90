@@ -632,11 +632,11 @@ contains
     real, intent(out) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                          nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                          autoresvegrow(nlat,nmos,icc), &
-                         leafns2srow(nlat,nmos,iccp1), stemns2srow(nlat,nmos,iccp1), &
-                         rootns2srow(nlat,nmos,iccp1), vcmax0row(nlat,nmos,icc), &
-                         re_alloc_s2lrow(nlat,nmos,iccp1), &
-                         re_alloc_r2lrow(nlat,nmos,iccp1), &
-                         re_alloc_sr2lrow(nlat,nmos,iccp1), &
+                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
+                         rootns2srow(nlat,nmos,icc), vcmax0row(nlat,nmos,icc), &
+                         re_alloc_s2lrow(nlat,nmos,icc), &
+                         re_alloc_r2lrow(nlat,nmos,icc), &
+                         re_alloc_sr2lrow(nlat,nmos,icc), &
                          litresvegrow(nlat,nmos,iccp2,ignd), &
                          soilcresvegrow(nlat,nmos,iccp2,ignd)
 
@@ -734,9 +734,9 @@ contains
     real, intent(in) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                         nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                         autoresveggat(ilg,icc), &
-                        leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                        rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                        re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                        leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                        rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                        re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                         vcmax0gat(ilg,icc), &
                         litresveggat(ilg,iccp2,ignd), &
                         soilcresveggat(ilg,iccp2,ignd)
@@ -1523,9 +1523,9 @@ contains
     real, intent(out) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                          nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                          autoresveggat(ilg,icc), &
-                         leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                         rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                         re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                         leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                         rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                         re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                          vcmax0gat(ilg,icc), &
                          litresveggat(ilg,iccp2,ignd), &
                          soilcresveggat(ilg,iccp2,ignd)
