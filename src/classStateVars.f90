@@ -1028,7 +1028,7 @@ contains
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
 
-    do K = 1,ILG ! loop 330
+    do K = 1,nml ! loop 330
       class_gat%CDHGAT (K) = 0.0
       class_gat%CDMGAT (K) = 0.0
       class_gat%HFSGAT (K) = 0.0
@@ -1091,7 +1091,7 @@ contains
     end do ! loop 330
 
     do L = 1,IGND ! loop 334
-      do K = 1,ILG ! loop 332
+      do K = 1,nml ! loop 332
         class_gat%HMFGGAT(K,L) = 0.0
         class_gat%HTCGAT (K,L) = 0.0
         class_gat%QFCGAT (K,L) = 0.0
@@ -1116,6 +1116,8 @@ contains
   subroutine initRowVarsPhysics()
 
     implicit none
+
+    integer :: i,m
 
     ! These are nml variables.
     class_rot%CDHROW = 0.
@@ -1198,7 +1200,13 @@ contains
     class_rot%THLQROW = 0.
 
     ! Initialize to 0 for the start of a run.
-    class_rot%actLyrThisYrROT = 0.
+    do m = 1,nmos
+      do i = 1,nlat
+        if (class_rot%FAREROT(i,m) > 0) then
+          class_rot%actLyrThisYrROT(i,m) = 0.
+        end if
+      end do
+    end do
 
   end subroutine initRowVarsPhysics
   !! @}

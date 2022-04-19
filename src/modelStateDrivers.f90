@@ -118,7 +118,7 @@ contains
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
     integer, dimension(2) :: xpos, ypos
-    integer, dimension(:,:), allocatable :: nmarray
+    !integer, dimension(:,:), allocatable :: nmarray !probably eliminate S.R.C.
     integer :: lonloc, latloc, flattenedIndex, tempIndex
     character(30) :: row_bounds
 
@@ -410,10 +410,11 @@ contains
 
     !> To determine nmos, we use the largest number in the input file variable nmtest
     !! for the region we are running.
-    allocate(nmarray(myDomain%cntx,myDomain%cnty))
-    nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
-              count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    testnmos = maxval(nmarray)
+    !allocate(nmarray(myDomain%cntx,myDomain%cnty)) !probably eliminate here and in init S.R.C.
+    !nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
+    !          count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
+    !testnmos = maxval(nmarray)
+    testnmos = ncGetDimLen(initid, 'tile')
 
     IF (testnmos /= nmos) THEN
       write(6, * ) 'MISMATCH IN NUMBER OF MOSAIC TILES'
@@ -689,7 +690,7 @@ contains
     tracerMossCMass   => tracer%mossCMassrot,           & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
     tracerMossLitrMass => tracer%mossLitrMassrot,       & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
     FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : Maximum fractional coverage of modelled 
-    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   :
     RSMNROT           => class_rot%RSMNROT,             & !< real, dimension(:,:,:) : 
     QA50ROT           => class_rot%QA50ROT,             & !< real, dimension(:,:,:) : 
     VPDAROT           => class_rot%VPDAROT,             & !< real, dimension(:,:,:) : 
@@ -758,7 +759,7 @@ contains
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+    ! FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos]) !S.R.C can probably remove
     ! The following four variables are not presently in use. Comment out read so not needed to be in input file.
     ! XSLPROT = ncGet2DVar(initid, 'XSLP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     ! GRKFROT = ncGet2DVar(initid, 'GRKF', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -2669,6 +2670,32 @@ contains
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
   end subroutine deallocInput
+
+  !! @}
+  ! ------------------------------------------------------------------------------------
+
+  !> \ingroup modelstatedrivers_read_initialfare
+  !! @{
+  !> Reads in fare before the model is zeroed
+  !> @author S.R.C.
+
+  subroutine read_initialfare (lonIndex,latIndex)
+
+    use classStateVars, only : class_rot
+    use classicParams,  only : nmos, nlat
+
+    implicit none
+
+    ! arguments
+    integer, intent(in) :: lonIndex, latIndex
+
+    associate(FAREROT => class_rot%FAREROT)
+
+    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+
+    end associate
+  end subroutine read_initialfare
+
   !! @}
   !> \namespace modelstatedrivers
   !> Central driver to read in, and write out all model state variables (replacing INI and CTM files)

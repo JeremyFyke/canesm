@@ -28,7 +28,7 @@ contains
     use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
-    use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
+    use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet, read_initialfare
     use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc, makeDOYArray
     use metDisaggModule,    only : disaggMet
     use outputManager,      only : consecDays
@@ -55,7 +55,7 @@ contains
     integer :: IYEAR   !< Year of run
     integer :: N       !< Timestep counter
 
-    integer   :: lopcount ! xday, month1, month2,
+    integer   :: lopcount, m, i ! xday, month1, month2
 
     integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
 
@@ -128,6 +128,7 @@ contains
     ZDMROW           => class_rot%ZDMROW,               & !< real, dimension(:) : 
     ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
     ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
+    FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
 
     ! GAT:
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
@@ -183,8 +184,17 @@ contains
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 
+    !> read in FARE which is important for the next few steps
+    call read_initialfare(lonIndex, latIndex)
+
     !> Reset variables in preparation for the run
-    call initRowVarsBioGeoChem
+    do i =  1,nlat
+      do m = 1,nmos 
+        if (FAREROT(i,m) > 0) then
+          call initRowVarsBioGeoChem(i,m)
+        end if
+      end do
+    end do
     call initRowVarsPhysics
     call resetAccVars(nlat, nmos)
     call resetMosaicAccum
