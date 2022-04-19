@@ -2971,10 +2971,52 @@
             <shortName>fFireNOX</shortName>
             <defaultUnits>kg NOx m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>emit_nox_yr_g</nameInCode>
+                <units>kg NOx m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>emit_nox_mo_g</nameInCode>
                 <units>kg NOx m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="118" includeBareGround="false" dormant="false">
+            <standardName>N2O Flux into Atmosphere due to Fire</standardName>
+            <longName>N2O emissions (expressed as a N2O mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <shortName>fFireN2O</shortName>
+            <defaultUnits>kg N2O m$^{-2}$ s$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>emit_n2o_yr_g</nameInCode>
+                <units>kg N2O m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>emit_n2o_mo_g</nameInCode>
+                <units>kg N2O m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="118" includeBareGround="false" dormant="false">
+            <standardName>NH3 Flux into Atmosphere due to Fire</standardName>
+            <longName>NH3 emissions (expressed as a NH3 mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <shortName>fFireNH3</shortName>
+            <defaultUnits>kg NH3 m$^{-2}$ s$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>emit_nh3_yr_g</nameInCode>
+                <units>kg NH3 m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>emit_nh3_mo_g</nameInCode>
+                <units>kg NH3 m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
         <variable id="119" includeBareGround="false" dormant="false">
@@ -5549,7 +5591,7 @@
                 <units>g N m$^{-2}$ d$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="249" includeBareGround="false" dormant="true">
+        <variable id="249" includeBareGround="false" dormant="false">
             <standardName>Leaf C:N ratio</standardName>
             <longName>C:N ratio of leaves</longName>
             <shortName>c2n_l</shortName>
@@ -5927,7 +5969,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="258" includeBareGround="true" dormant="true">
+        <variable id="258" includeBareGround="true" dormant="false">
             <standardName>NH4 immobilization</standardName>
             <longName>Nitrogen immobilization from ammonium to soil organic matter</longName>
             <shortName>nimmobil_nh4</shortName>
@@ -5969,7 +6011,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="259" includeBareGround="true" dormant="true">
+        <variable id="259" includeBareGround="true" dormant="false">
             <standardName>NO3 immobilization</standardName>
             <longName>Nitrogen immobilization from nitrate to soil organic matter</longName>
             <shortName>nimmobil_no3</shortName>

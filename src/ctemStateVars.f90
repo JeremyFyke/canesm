@@ -299,6 +299,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: emit_h2      !< hydrogen gas
     real, allocatable, dimension(:,:,:) :: emit_nox     !< nitrogen oxides
     real, allocatable, dimension(:,:,:) :: emit_n2o     !< nitrous oxide
+    real, allocatable, dimension(:,:,:) :: emit_nh3     !< ammonia
     real, allocatable, dimension(:,:,:) :: emit_pm25    !< particulate matter less than 2.5 um in diameter
     real, allocatable, dimension(:,:,:) :: emit_tpm     !< total particulate matter
     real, allocatable, dimension(:,:,:) :: emit_tc      !< total carbon
@@ -618,6 +619,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: emit_h2    !< hydrogen gas (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_nox   !< nitrogen oxides (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_n2o   !< nitrous oxide (kg <species> $m^{-2}$$s^{-1}$)
+    real, allocatable, dimension(:,:) :: emit_nh3   !< ammonia (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_pm25  !< particulate matter less than 2.5 um in diameter (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_tpm   !< total particulate matter (kg <species> $m^{-2}$$s^{-1}$)
     real, allocatable, dimension(:,:) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
@@ -948,63 +950,6 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: ancgvgac_t  !<
     real, allocatable, dimension(:,:) :: rmlcgvga_t  !<
 
-    real, allocatable, dimension(:,:) :: leafns2s_t      !<
-    real, allocatable, dimension(:,:) :: stemns2s_t      !<
-    real, allocatable, dimension(:,:) :: rootns2s_t      !<
-    real, allocatable, dimension(:,:) :: re_alloc_s2l_t  !<
-    real, allocatable, dimension(:,:) :: re_alloc_r2l_t  !<
-    real, allocatable, dimension(:,:) :: re_alloc_sr2l_t !<
-    real, allocatable, dimension(:,:) :: bnf_tot_t     !<
-    real, allocatable, dimension(:,:) :: bnf_free_t   !<
-    real, allocatable, dimension(:,:) :: bnf_ant_t   !<
-    real, allocatable, dimension(:,:) :: bnf_nat_t   !<
-    real, allocatable, dimension(:,:) :: nstress_t         !<
-    real, allocatable, dimension(:,:) :: nitrif_t        !<
-    real, allocatable, dimension(:,:) :: no_nit_t        !<
-    real, allocatable, dimension(:,:) :: no_denit_t      !<
-    real, allocatable, dimension(:,:) :: no_nitdenit_t   !<
-    real, allocatable, dimension(:,:) :: n2o_nit_t       !<
-    real, allocatable, dimension(:,:) :: n2o_denit_t     !<
-    real, allocatable, dimension(:,:) :: n2o_nitdenit_t  !<
-    real, allocatable, dimension(:,:) :: n2_denit_t      !<
-    real, allocatable, dimension(:,:) :: nvol_t          !<
-    real, allocatable, dimension(:,:) :: nleach_t        !<
-    real, allocatable, dimension(:,:) :: appl_fert_t     !<
-    real, allocatable, dimension(:,:) :: ndep_nh4_t      !<
-    real, allocatable, dimension(:,:) :: ndep_no3_t      !<
-    real, allocatable, dimension(:,:) :: ndemand_wp_npp_t!<
-    real, allocatable, dimension(:,:) :: nuptake_p_nh4_t !<
-    real, allocatable, dimension(:,:) :: nuptake_p_no3_t !<
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_no3_t !<
-    real, allocatable, dimension(:,:) :: nleafns2s_t     !<
-    real, allocatable, dimension(:,:) :: nstemns2s_t     !<
-    real, allocatable, dimension(:,:) :: nrootns2s_t     !<
-    real, allocatable, dimension(:,:) :: nalloc_l_t      !<
-    real, allocatable, dimension(:,:) :: nalloc_s_t      !<
-    real, allocatable, dimension(:,:) :: nalloc_r_t      !<
-    real, allocatable, dimension(:,:) :: nresorped_s_t   !<
-    real, allocatable, dimension(:,:) :: nresorped_r_t   !<
-    real, allocatable, dimension(:,:) :: nre_alloc_s2l_t !<
-    real, allocatable, dimension(:,:) :: nre_alloc_r2l_t !<
-    real, allocatable, dimension(:,:) :: nlitr_l_t       !<
-    real, allocatable, dimension(:,:) :: nlitr_s_t       !<
-    real, allocatable, dimension(:,:) :: nlitr_r_t       !<
-    real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_t !<
-    real, allocatable, dimension(:,:) :: c2n_l_t         !<
-    real, allocatable, dimension(:,:) :: c2n_s_t         !<
-    real, allocatable, dimension(:,:) :: c2n_r_t         !<
-    real, allocatable, dimension(:,:) :: c2n_wp_t        !<
-    real, allocatable, dimension(:,:) :: c2n_litr_t      !<
-    real, allocatable, dimension(:,:) :: c2n_humus_t     !<
-    real, allocatable, dimension(:,:) :: nhumtrs_t       !<
-    real, allocatable, dimension(:,:) :: nmineral_litr_t !<
-    real, allocatable, dimension(:,:) :: nmineral_humus_t!<
-    real, allocatable, dimension(:,:) :: nimmobil_nh4_t  !<
-    real, allocatable, dimension(:,:) :: nimmobil_no3_t  !<
-    real, allocatable, dimension(:,:) :: fNnetland_t     !<
-    real, allocatable, dimension(:,:) :: vcmax0_t        !<
-
   end type ctem_tile_level
 
   type (ctem_tile_level), save, target :: ctem_tile
@@ -1047,6 +992,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: emit_h2_mo   !<
     real, allocatable, dimension(:,:,:) :: emit_nox_mo  !<
     real, allocatable, dimension(:,:,:) :: emit_n2o_mo  !<
+    real, allocatable, dimension(:,:,:) :: emit_nh3_mo  !<
     real, allocatable, dimension(:,:,:) :: emit_pm25_mo !<
     real, allocatable, dimension(:,:,:) :: emit_tpm_mo  !<
     real, allocatable, dimension(:,:,:) :: emit_tc_mo   !<
@@ -1189,6 +1135,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: emit_h2_mo_g  !<
     real, allocatable, dimension(:) :: emit_nox_mo_g !<
     real, allocatable, dimension(:) :: emit_n2o_mo_g !<
+    real, allocatable, dimension(:) :: emit_nh3_mo_g !<
     real, allocatable, dimension(:) :: emit_pm25_mo_g !<
     real, allocatable, dimension(:) :: emit_tpm_mo_g !<
     real, allocatable, dimension(:) :: emit_tc_mo_g  !<
@@ -1331,6 +1278,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: emit_h2_mo_t  !<
     real, allocatable, dimension(:,:) :: emit_nox_mo_t !<
     real, allocatable, dimension(:,:) :: emit_n2o_mo_t !<
+    real, allocatable, dimension(:,:) :: emit_nh3_mo_t !<
     real, allocatable, dimension(:,:) :: emit_pm25_mo_t !<
     real, allocatable, dimension(:,:) :: emit_tpm_mo_t !<
     real, allocatable, dimension(:,:) :: emit_tc_mo_t  !<
@@ -1479,6 +1427,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:,:) :: emit_h2_yr   !<
     real, allocatable, dimension(:,:,:) :: emit_nox_yr  !<
     real, allocatable, dimension(:,:,:) :: emit_n2o_yr  !<
+    real, allocatable, dimension(:,:,:) :: emit_nh3_yr  !<
     real, allocatable, dimension(:,:,:) :: emit_pm25_yr !<
     real, allocatable, dimension(:,:,:) :: emit_tpm_yr  !<
     real, allocatable, dimension(:,:,:) :: emit_tc_yr   !<
@@ -1606,6 +1555,7 @@ module ctemStateVars
     real, allocatable, dimension(:) :: emit_h2_yr_g  !<
     real, allocatable, dimension(:) :: emit_nox_yr_g !<
     real, allocatable, dimension(:) :: emit_n2o_yr_g !<
+    real, allocatable, dimension(:) :: emit_nh3_yr_g !<
     real, allocatable, dimension(:) :: emit_pm25_yr_g !<
     real, allocatable, dimension(:) :: emit_tpm_yr_g !<
     real, allocatable, dimension(:) :: emit_tc_yr_g  !<
@@ -1749,6 +1699,7 @@ module ctemStateVars
     real, allocatable, dimension(:,:) :: emit_h2_yr_t  !<
     real, allocatable, dimension(:,:) :: emit_nox_yr_t !<
     real, allocatable, dimension(:,:) :: emit_n2o_yr_t !<
+    real, allocatable, dimension(:,:) :: emit_nh3_yr_t !<
     real, allocatable, dimension(:,:) :: emit_pm25_yr_t !<
     real, allocatable, dimension(:,:) :: emit_tpm_yr_t !<
     real, allocatable, dimension(:,:) :: emit_tc_yr_t  !<
@@ -1895,6 +1846,7 @@ contains
              vrot%emit_h2 (nlat,nmos,icc), &
              vrot%emit_nox(nlat,nmos,icc), &
              vrot%emit_n2o(nlat,nmos,icc), &
+             vrot%emit_nh3(nlat,nmos,icc), &
              vrot%emit_pm25(nlat,nmos,icc), &
              vrot%emit_tpm(nlat,nmos,icc), &
              vrot%emit_tc (nlat,nmos,icc), &
@@ -2293,6 +2245,7 @@ contains
              vgat%emit_h2 (ilg,icc), &
              vgat%emit_nox (ilg,icc), &
              vgat%emit_n2o (ilg,icc), &
+             vgat%emit_nh3 (ilg,icc), &
              vgat%emit_pm25 (ilg,icc), &
              vgat%emit_tpm (ilg,icc), &
              vgat%emit_tc (ilg,icc), &
@@ -2573,6 +2526,7 @@ contains
              ctem_mo%emit_h2_mo (nlat,nmos,icc), &
              ctem_mo%emit_nox_mo (nlat,nmos,icc), &
              ctem_mo%emit_n2o_mo (nlat,nmos,icc), &
+             ctem_mo%emit_nh3_mo (nlat,nmos,icc), &
              ctem_mo%emit_pm25_mo (nlat,nmos,icc), &
              ctem_mo%emit_tpm_mo (nlat,nmos,icc), &
              ctem_mo%emit_tc_mo (nlat,nmos,icc), &
@@ -2661,6 +2615,7 @@ contains
              ctem_grd_mo%emit_h2_mo_g (nlat), &
              ctem_grd_mo%emit_nox_mo_g (nlat), &
              ctem_grd_mo%emit_n2o_mo_g (nlat), &
+             ctem_grd_mo%emit_nh3_mo_g (nlat), &
              ctem_grd_mo%emit_pm25_mo_g (nlat), &
              ctem_grd_mo%emit_tpm_mo_g (nlat), &
              ctem_grd_mo%emit_tc_mo_g (nlat), &
@@ -2789,6 +2744,7 @@ contains
              ctem_tile_mo%emit_h2_mo_t (nlat,nmos), &
              ctem_tile_mo%emit_nox_mo_t (nlat,nmos), &
              ctem_tile_mo%emit_n2o_mo_t (nlat,nmos), &
+             ctem_tile_mo%emit_nh3_mo_t (nlat,nmos), &
              ctem_tile_mo%emit_pm25_mo_t (nlat,nmos), &
              ctem_tile_mo%emit_tpm_mo_t (nlat,nmos), &
              ctem_tile_mo%emit_tc_mo_t (nlat,nmos), &
@@ -2944,6 +2900,7 @@ contains
              ctem_yr%emit_h2_yr (nlat,nmos,icc), &
              ctem_yr%emit_nox_yr (nlat,nmos,icc), &
              ctem_yr%emit_n2o_yr (nlat,nmos,icc), &
+             ctem_yr%emit_nh3_yr (nlat,nmos,icc), &
              ctem_yr%emit_pm25_yr (nlat,nmos,icc), &
              ctem_yr%emit_tpm_yr (nlat,nmos,icc), &
              ctem_yr%emit_tc_yr (nlat,nmos,icc), &
@@ -3027,6 +2984,7 @@ contains
              ctem_grd_yr%emit_h2_yr_g (nlat), &
              ctem_grd_yr%emit_nox_yr_g (nlat), &
              ctem_grd_yr%emit_n2o_yr_g (nlat), &
+             ctem_grd_yr%emit_nh3_yr_g (nlat), &
              ctem_grd_yr%emit_pm25_yr_g (nlat), &
              ctem_grd_yr%emit_tpm_yr_g (nlat), &
              ctem_grd_yr%emit_tc_yr_g (nlat), &
@@ -3156,6 +3114,7 @@ contains
              ctem_tile_yr%emit_h2_yr_t (nlat,nmos), &
              ctem_tile_yr%emit_nox_yr_t (nlat,nmos), &
              ctem_tile_yr%emit_n2o_yr_t (nlat,nmos), &
+             ctem_tile_yr%emit_nh3_yr_t (nlat,nmos), &
              ctem_tile_yr%emit_pm25_yr_t (nlat,nmos), &
              ctem_tile_yr%emit_tpm_yr_t (nlat,nmos), &
              ctem_tile_yr%emit_tc_yr_t (nlat,nmos), &
@@ -3360,6 +3319,7 @@ contains
     vrot%emit_h2     = 0.0
     vrot%emit_nox    = 0.0
     vrot%emit_n2o    = 0.0
+    vrot%emit_nh3    = 0.0
     vrot%emit_pm25   = 0.0
     vrot%emit_tpm    = 0.0
     vrot%emit_tc     = 0.0
@@ -3635,6 +3595,7 @@ contains
       ctem_grd_mo%emit_h2_mo_g(i) = 0.0
       ctem_grd_mo%emit_nox_mo_g(i) = 0.0
       ctem_grd_mo%emit_n2o_mo_g(i) = 0.0
+      ctem_grd_mo%emit_nh3_mo_g(i) = 0.0
       ctem_grd_mo%emit_pm25_mo_g(i) = 0.0
       ctem_grd_mo%emit_tpm_mo_g(i) = 0.0
       ctem_grd_mo%emit_tc_mo_g(i) = 0.0
@@ -3736,6 +3697,7 @@ contains
         ctem_tile_mo%emit_h2_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_nox_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_n2o_mo_t(i,m) = 0.0
+        ctem_tile_mo%emit_nh3_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_pm25_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_tpm_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_tc_mo_t(i,m) = 0.0
@@ -3836,6 +3798,7 @@ contains
           ctem_mo%emit_h2_mo(i,m,j) = 0.0
           ctem_mo%emit_nox_mo(i,m,j) = 0.0
           ctem_mo%emit_n2o_mo(i,m,j) = 0.0
+          ctem_mo%emit_nh3_mo(i,m,j) = 0.0
           ctem_mo%emit_pm25_mo(i,m,j) = 0.0
           ctem_mo%emit_tpm_mo(i,m,j) = 0.0
           ctem_mo%emit_tc_mo(i,m,j) = 0.0
@@ -4018,6 +3981,7 @@ contains
       ctem_grd_yr%emit_h2_yr_g(i) = 0.0
       ctem_grd_yr%emit_nox_yr_g(i) = 0.0
       ctem_grd_yr%emit_n2o_yr_g(i) = 0.0
+      ctem_grd_yr%emit_nh3_yr_g(i) = 0.0
       ctem_grd_yr%emit_pm25_yr_g(i) = 0.0
       ctem_grd_yr%emit_tpm_yr_g(i) = 0.0
       ctem_grd_yr%emit_tc_yr_g(i) = 0.0
@@ -4149,6 +4113,7 @@ contains
         ctem_tile_yr%emit_h2_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_nox_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_n2o_yr_t(i,m) = 0.0
+        ctem_tile_yr%emit_nh3_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_pm25_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_tpm_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_tc_yr_t(i,m) = 0.0
@@ -4278,6 +4243,7 @@ contains
           ctem_yr%emit_h2_yr(i,m,j) = 0.0
           ctem_yr%emit_nox_yr(i,m,j) = 0.0
           ctem_yr%emit_n2o_yr(i,m,j) = 0.0
+          ctem_yr%emit_nh3_yr(i,m,j) = 0.0
           ctem_yr%emit_pm25_yr(i,m,j) = 0.0
           ctem_yr%emit_tpm_yr(i,m,j) = 0.0
           ctem_yr%emit_tc_yr(i,m,j) = 0.0
@@ -4617,7 +4583,6 @@ contains
     print *, 'bnf_ant ', vrot%bnf_ant
     print *, 'bnf_nat ', vrot%bnf_nat
     print *, 'bnf_tot ', vrot%bnf_tot
-    print *, 'bnf_s_Cveg ', vrot%bnf_s_Cveg
     print *, 'nstress ', vrot%nstress
     print *, 'nitrifveg ', vrot%nitrifveg
     print *, 'no_nitveg ', vrot%no_nitveg
@@ -4921,7 +4886,6 @@ contains
     print *, 'bnf_ant ', vgat%bnf_ant
     print *, 'bnf_nat ', vgat%bnf_nat
     print *, 'bnf_tot ', vgat%bnf_tot
-    print *, 'bnf_s_Cveg ', vgat%bnf_s_Cveg
     print *, 'nstress ', vgat%nstress
     print *, 'nitrifveg ', vgat%nitrifveg
     print *, 'no_nitveg ', vgat%no_nitveg
@@ -5100,63 +5064,6 @@ contains
     print *, 'thiceacc_t ', ctem_tile%thiceacc_t
     print *, 'ancgvgac_t ', ctem_tile%ancgvgac_t
     print *, 'rmlcgvga_t ', ctem_tile%rmlcgvga_t
-    print *, 'leafns2s_t ', ctem_tile%leafns2s_t
-    print *, 'stemns2s_t ', ctem_tile%stemns2s_t
-    print *, 'rootns2s_t ', ctem_tile%rootns2s_t
-    print *, 're_alloc_s2l_t ', ctem_tile%re_alloc_s2l_t
-    print *, 're_alloc_r2l_t ', ctem_tile%re_alloc_r2l_t
-    print *, 're_alloc_sr2l_t ', ctem_tile%re_alloc_sr2l_t
-    print *, 'bnf_tot_t ', ctem_tile%bnf_tot_t
-    print *, 'bnf_s_Cveg_t ', ctem_tile%bnf_s_Cveg_t
-    print *, 'bnf_free_t ', ctem_tile%bnf_free_t
-    print *, 'bnf_ant_t ', ctem_tile%bnf_ant_t
-    print *, 'bnf_nat_t ', ctem_tile%bnf_nat_t
-    print *, 'nstress_t ', ctem_tile%nstress_t
-    print *, 'nitrif_t ', ctem_tile%nitrif_t
-    print *, 'no_nit_t ', ctem_tile%no_nit_t
-    print *, 'no_denit_t ', ctem_tile%no_denit_t
-    print *, 'no_nitdenit_t ', ctem_tile%no_nitdenit_t
-    print *, 'n2o_nit_t ', ctem_tile%n2o_nit_t
-    print *, 'n2o_denit_t ', ctem_tile%n2o_denit_t
-    print *, 'n2o_nitdenit_t ', ctem_tile%n2o_nitdenit_t
-    print *, 'n2_denit_t ', ctem_tile%n2_denit_t
-    print *, 'nvol_t ', ctem_tile%nvol_t
-    print *, 'nleach_t ', ctem_tile%nleach_t
-    print *, 'appl_fert_t ', ctem_tile%appl_fert_t
-    print *, 'ndep_nh4_t ', ctem_tile%ndep_nh4_t
-    print *, 'ndep_no3_t ', ctem_tile%ndep_no3_t
-    print *, 'ndemand_wp_npp_t ', ctem_tile%ndemand_wp_npp_t
-    print *, 'nuptake_p_nh4_t ', ctem_tile%nuptake_p_nh4_t
-    print *, 'nuptake_p_no3_t ', ctem_tile%nuptake_p_no3_t
-    print *, 'nuptake_a_actl_nh4_t ', ctem_tile%nuptake_a_actl_nh4_t
-    print *, 'nuptake_a_actl_no3_t ', ctem_tile%nuptake_a_actl_no3_t
-    print *, 'nleafns2s_t ', ctem_tile%nleafns2s_t
-    print *, 'nstemns2s_t ', ctem_tile%nstemns2s_t
-    print *, 'nrootns2s_t ', ctem_tile%nrootns2s_t
-    print *, 'nalloc_l_t ', ctem_tile%nalloc_l_t
-    print *, 'nalloc_s_t ', ctem_tile%nalloc_s_t
-    print *, 'nalloc_r_t ', ctem_tile%nalloc_r_t
-    print *, 'nresorped_s_t ', ctem_tile%nresorped_s_t
-    print *, 'nresorped_r_t ', ctem_tile%nresorped_r_t
-    print *, 'nre_alloc_s2l_t ', ctem_tile%nre_alloc_s2l_t
-    print *, 'nre_alloc_r2l_t ', ctem_tile%nre_alloc_r2l_t
-    print *, 'nlitr_l_t ', ctem_tile%nlitr_l_t
-    print *, 'nlitr_s_t ', ctem_tile%nlitr_s_t
-    print *, 'nlitr_r_t ', ctem_tile%nlitr_r_t
-    print *, 'gl2bl_grass_nflux_t ', ctem_tile%gl2bl_grass_nflux_t
-    print *, 'c2n_l_t ', ctem_tile%c2n_l_t
-    print *, 'c2n_s_t ', ctem_tile%c2n_s_t
-    print *, 'c2n_r_t ', ctem_tile%c2n_r_t
-    print *, 'c2n_wp_t ', ctem_tile%c2n_wp_t
-    print *, 'c2n_litr_t ', ctem_tile%c2n_litr_t
-    print *, 'c2n_humus_t ', ctem_tile%c2n_humus_t
-    print *, 'nhumtrs_t ', ctem_tile%nhumtrs_t
-    print *, 'nmineral_litr_t ', ctem_tile%nmineral_litr_t
-    print *, 'nmineral_humus_t ', ctem_tile%nmineral_humus_t
-    print *, 'nimmobil_nh4_t ', ctem_tile%nimmobil_nh4_t
-    print *, 'nimmobil_no3_t ', ctem_tile%nimmobil_no3_t
-    print *, 'fNnetland_t ', ctem_tile%fNnetland_t
-    print *, 'vcmax0_t ', ctem_tile%vcmax0_t
 
     print *, 'laimaxg_mo ', ctem_mo%laimaxg_mo
     print *, 'gleafmas_mo ', ctem_mo%gleafmas_mo
@@ -5223,7 +5130,6 @@ contains
     print *, 're_alloc_r2l_mo ', ctem_mo%re_alloc_r2l_mo
     print *, 're_alloc_sr2l_mo ', ctem_mo%re_alloc_sr2l_mo
     print *, 'bnf_tot_mo ', ctem_mo%bnf_tot_mo
-    print *, 'bnf_s_Cveg_mo ', ctem_mo%bnf_s_Cveg_mo
     print *, 'bnf_free_mo ', ctem_mo%bnf_free_mo
     print *, 'bnf_ant_mo ', ctem_mo%bnf_ant_mo
     print *, 'bnf_nat_mo ', ctem_mo%bnf_nat_mo
@@ -5349,7 +5255,6 @@ contains
     print *, 're_alloc_r2l_mo_g ', ctem_grd_mo%re_alloc_r2l_mo_g
     print *, 're_alloc_sr2l_mo_g ', ctem_grd_mo%re_alloc_sr2l_mo_g
     print *, 'bnf_tot_mo_g ', ctem_grd_mo%bnf_tot_mo_g
-    print *, 'bnf_s_Cveg_mo_g ', ctem_grd_mo%bnf_s_Cveg_mo_g
     print *, 'bnf_free_mo_g ', ctem_grd_mo%bnf_free_mo_g
     print *, 'bnf_ant_mo_g ', ctem_grd_mo%bnf_ant_mo_g
     print *, 'bnf_nat_mo_g ', ctem_grd_mo%bnf_nat_mo_g
@@ -5474,7 +5379,6 @@ contains
     print *, 're_alloc_r2l_mo_t ', ctem_tile_mo%re_alloc_r2l_mo_t
     print *, 're_alloc_sr2l_mo_t ', ctem_tile_mo%re_alloc_sr2l_mo_t
     print *, 'bnf_tot_mo_t ', ctem_tile_mo%bnf_tot_mo_t
-    print *, 'bnf_s_Cveg_mo_t ', ctem_tile_mo%bnf_s_Cveg_mo_t
     print *, 'bnf_free_mo_t ', ctem_tile_mo%bnf_free_mo_t
     print *, 'bnf_ant_mo_t ', ctem_tile_mo%bnf_ant_mo_t
     print *, 'bnf_nat_mo_t ', ctem_tile_mo%bnf_nat_mo_t
@@ -5588,7 +5492,6 @@ contains
     print *, 'litres_yr ', ctem_yr%litres_yr
     print *, 'soilcres_yr ', ctem_yr%soilcres_yr
     print *, 'bnf_tot_yr ', ctem_yr%bnf_tot_yr
-    print *, 'bnf_s_Cveg_yr ', ctem_yr%bnf_s_Cveg_yr
     print *, 'bnf_free_yr ', ctem_yr%bnf_free_yr
     print *, 'bnf_ant_yr ', ctem_yr%bnf_ant_yr
     print *, 'bnf_nat_yr ', ctem_yr%bnf_nat_yr
@@ -5752,7 +5655,6 @@ contains
     print *, 'litres_yr_t ', ctem_tile_yr%litres_yr_t
     print *, 'soilcres_yr_t ', ctem_tile_yr%soilcres_yr_t
     print *, 'bnf_tot_yr_t ', ctem_tile_yr%bnf_tot_yr_t
-    print *, 'bnf_s_Cveg_yr_t ', ctem_tile_yr%bnf_s_Cveg_yr_t
     print *, 'bnf_free_yr_t ', ctem_tile_yr%bnf_free_yr_t
     print *, 'bnf_ant_yr_t ', ctem_tile_yr%bnf_ant_yr_t
     print *, 'bnf_nat_yr_t ', ctem_tile_yr%bnf_nat_yr_t

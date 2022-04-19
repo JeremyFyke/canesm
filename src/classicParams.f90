@@ -405,6 +405,7 @@ module classicParams
   real, dimension(:), allocatable :: emif_h2      !< pft-specific emission factors for H2, g species / (kg DOM)
   real, dimension(:), allocatable :: emif_nox     !< pft-specific emission factors for NOx, g species / (kg DOM)
   real, dimension(:), allocatable :: emif_n2o     !< pft-specific emission factors for N2O, g species / (kg DOM)
+  real, dimension(:), allocatable :: emif_nh3     !< pft-specific emission factors for NH3, g species / (kg DOM)
   real, dimension(:), allocatable :: emif_pm25    !< pft-specific emission factors for particles <2.5 micrometers in diameter, g species / (kg DOM)
   real, dimension(:), allocatable :: emif_tpm     !< pft-specific emission factors for total particulate matter, g species / (kg DOM)
   real, dimension(:), allocatable :: emif_tc      !< pft-specific emission factors for total carbon, g species / (kg DOM)
@@ -627,7 +628,6 @@ module classicParams
   real :: bnfdpth              !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
   real :: r_bnf_f              !< rate of free-living BNF
   real :: C_cost_bnf_s         !< carbon cost of symbiotic BNF
-  real :: topt_bnf             !< optimum temperature for BNF in degree C
   real :: nvol_coeff           !< coeff. for nitrogen volatilization
   real :: nh3atm               !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
   real :: mu_nit               !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
@@ -791,6 +791,7 @@ contains
              emif_h2(kk), &
              emif_nox(kk), &
              emif_n2o(kk), &
+             emif_nh3(kk), &
              emif_pm25(kk), &
              emif_tpm(kk), &
              emif_tc(kk), &
@@ -1055,6 +1056,7 @@ contains
         emif_h2, &
         emif_nox, &
         emif_n2o, &
+        emif_nh3, &
         emif_pm25, &
         emif_tpm, &
         emif_tc, &
@@ -1208,7 +1210,6 @@ contains
         bnfdpth, &
         r_bnf_f, &
         C_cost_bnf_s, &
-        topt_bnf, &
         nvol_coeff, &
         nh3atm, &
         mu_nit, &      

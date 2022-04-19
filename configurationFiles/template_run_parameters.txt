@@ -668,7 +668,7 @@ kn(10:12)  =0.46, 0.44, 0.00,
   !< rate parameters for symbiotic BNF; \f$g N m^{-2} day{-1}\f$
     r_bnf_s(1:3)              = 0.02, 0.02,  0.,
     r_bnf_s(4:6)              = 0.03, 0.02,  0.03,
-    r_bnf_s(7:9)              = 0.1,  0.1,   0.,
+    r_bnf_s(7:9)              = 0.02, 0.02,  0.,
     r_bnf_s(10:12)            = 0.02, 0.02,  0.,
     
     b_bnf(1:3)              = -0.5, -0.5,  0.,
@@ -689,7 +689,6 @@ kn(10:12)  =0.46, 0.44, 0.00,
     k_redcoeff_vcmax = 0.01,   !< parameter describing reduction of V_cmax
     r_bnf_f = 0.0001,          !< rate parameter for free-living BNF; \f$g N kg C^{-1} day^{-1}\f$
     C_cost_bnf_s = 6.5,        !< unit C per unit N; \f$ g C g N^{-1}\f$
-    topt_bnf    = 25,          !< optimum temperature for BNF in degree C
     nvol_coeff  = 1.8,         !< coeff. for nitrogen volatilization
     nh3atm      = 3.E-7,       !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
     mu_nit      = 6.5E-4,      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
@@ -870,23 +869,23 @@ kn(10:12)  =0.46, 0.44, 0.00,
     emif_h2(7:9)   = 1.80, 0.98, 0.00,
     emif_h2(10:12)   = 1.80, 0.98, 0.00,
 
-    !> pft-specific emission factors for NOx,g species / (kg DOM)
-    emif_nox(1:3)     = 3.24, 3.24, 0.00,
-    emif_nox(4:6)    = 2.90, 3.24, 2.49,
-    emif_nox(7:9)   = 3.24, 2.49, 0.00,
-    emif_nox(10:12)   = 3.24, 2.49, 0.00,
+    !> pft-specific emission factors for NOx,g species / (kg DOM) from Bray et al. 2021
+    emif_nox(1:3)    = 1.80, 3.00, 0.00,
+    emif_nox(4:6)    = 2.60, 1.30, 1.30,
+    emif_nox(7:9)    = 3.50, 3.50, 0.00,
+    emif_nox(10:12)  = 2.80, 2.80, 0.00,
 
-    !    values from Wiedinmyer et al. 2011 (species: "NOx (as NO)" from Table 1)
-    !real, dimension(kk) :: emif_nox = [ 1.80, 2.30, 0.00, &
-    !             2.60, 1.30, 3.90, &
-    !             3.50, 3.50, 0.00, &
-    !             2.80, 2.80, 0.00 ]
+    !> pft-specific emission factors for N2O,g species / (kg DOM) from Bray et al. 2021
+    emif_n2o(1:3)   = 0.41, 0.41, 0.00,
+    emif_n2o(4:6)   = 0.20, 0.16, 0.16,
+    emif_n2o(7:9)   = 0.10, 0.10, 0.00,
+    emif_n2o(10:12) = 0.21, 0.21, 0.00,
 
-    !> pft-specific emission factors for N2O,g species / (kg DOM)
-    emif_n2o(1:3)     = 0.26, 0.26, 0.00,
-    emif_n2o(4:6)    = 0.23, 0.26, 0.20,
-    emif_n2o(7:9)   = 0.26, 0.20, 0.00,
-    emif_n2o(10:12)   = 0.26, 0.20, 0.00,
+    !> pft-specific emission factors for NH3,g species / (kg DOM) from Bray et al. 2021
+    emif_nh3(1:3)     = 3.50, 3.50, 0.00,
+    emif_nh3(4:6)     = 0.76, 1.50, 1.50,
+    emif_nh3(7:9)     = 2.30, 2.30, 0.00,
+    emif_nh3(10:12)   = 0.49, 0.49, 0.00,
 
     !     emission factors for aerosols
 

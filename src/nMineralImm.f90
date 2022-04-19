@@ -74,7 +74,7 @@ subroutine nmineralimm(il1, il2, spinfast, soilcmas_bulk, c2nveg_litr, c2nveg_hu
         if (nlitrmass(i,j) > 0.0 .and. litrmass_bulk(i,j) > 0.0) nmineralveg_litr(i,j) = ltrestep(i,j) / &
                                    (litrmass_bulk(i,j) / nlitrmass(i,j))
 
-        if (soilnmas(i,j) > 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
+        if (soilnmas(i,j) > 0.0 .and. soilcmas_bulk(i,j) > 0.0) nmineralveg_humus(i,j) = screstep(i,j) / &
                                   (soilcmas_bulk(i,j) / soilnmas(i,j))
 
         nmineralveg_litr(i,j) = min(nmineralveg_litr(i,j), nlitrmass(i,j))

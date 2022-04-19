@@ -74,7 +74,7 @@ contains
                    glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                    ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
-                   emit_h2, emit_nox, emit_n2o, emit_pm25, & ! Out (Secondary)
+                   emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
                    emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
                    bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
@@ -364,6 +364,7 @@ contains
     real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
@@ -986,7 +987,7 @@ contains
                  blniemls, ltrnemls, & ! Out (Primary)
                  pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                  emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
-                 emit_n2o, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
+                 emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                  emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                  mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
