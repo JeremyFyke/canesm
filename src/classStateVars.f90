@@ -1211,11 +1211,7 @@ contains
   end subroutine initRowVarsPhysics
   !! @}
 
-<<<<<<< HEAD
-    !> \ingroup classstatevars_classdump
-=======
   !> \ingroup classstatevars_classdump
->>>>>>> origin/sc_develop
   !! @{
   !> dumps all class statevars for diagnostic purposes.
   subroutine classdump()
