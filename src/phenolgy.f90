@@ -208,6 +208,10 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   tracerDrgtLoss = 0.
   tracerColdLoss = 0.
   
+   ! initialize reallocation flag to false for all PFTs
+  reallocateWoody = .false.
+  reallocateHerb = .false.
+
   ! Initialization ends
 
   !------------------------------------------------------------------
@@ -221,21 +225,11 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   !> First check some climate indices to see whether limits have been passed
   !> find day length using day of year and latitude. this is to be used for
   !! initiating leaf offset for broad leaf dcd trees.
-  !day = real(iday)
   do i = il1,il2
     daylngth(i) = findDaylength(real(iday),radl(i))
-  ! end do
 
-  !! Similar to the way we count number of days when an is positive, we
-  !! find number of days when temperature is below -5 C. We need this to
-  !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
-  !!
-  !! Also estimate number of days below 8 C. We use these days to decide
-  !! if its cold enough to harvest crops.
-  
-  ! do i = il1,il2
-    !! similar to the way we count no. of days when An is positive, we
-    !! find number of days when temperature is below -5 C. we need this to
+    !! Similar to the way we count number of days when an is positive, we
+    !! find number of days when temperature is below -5 C. We need this to
     !! determine if we go into "leaf fall" mode for needle leaf dcd trees.
     if (ta(i) < (coldthrs(1) + TFREZ)) then
       colddays_leaffall(i) = colddays_leaffall(i) + 1
@@ -246,7 +240,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
       colddays_leaffall(i) = 0
     end if
 
-    !! also estimate number of days below 8 C. we use these days to decide
+    !! Also estimate number of days below 8 C. We use these days to decide
     !! if its cold enough to harvest crops.
     if (ta(i) < (coldthrs(2) + TFREZ)) then
       colddays_harvest(i) = colddays_harvest(i) + 1
@@ -256,12 +250,21 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
     else
       colddays_harvest(i) = 0
     end if
+
+    ! Determine for each tile if we are before (true), or after (false) summer solstice.
+    if ((radl(i) > 0. .and. iday < 172 ) .or. &
+        (radl(i) < 0. .and. (iday >= 172 .and. iday < 356))) then 
+      beforeSolstice(i) = .true.
+    else 
+      beforeSolstice(i) = .false.
+    end if 
+
   end do 
 
   !> Next calculate some vegetation state basics (LAI, threshold LAI)
 
   !> Convert green leaf mass into leaf area index using specific leaf
-  !! area \f$(sla, m^2 /kg c)\f$ estimated using leaf life span. see bio2str
+  !! area \f$(sla, m^2 /kg c)\f$ estimated using leaf life span. see applyAllometry
   !! subroutine for more details.
   do j = 1,icc
     n = sort(j)
@@ -271,7 +274,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
         ailcg(i,j) = sla(j) * gleafmas(i,j)
         ailcb(i,j) = sla(j) * bleafmas(i,j) * fracbofg
 
-        !> also find threshold lai as a function of stem+root biomass
+        !> Also find threshold LAI as a function of stem + root biomass
         !! which is used to determine leaf status
         if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then !uplands
           lfthrs(i,j) = ((stemmass_s(i,j) + rootmass_s(i,j)) &
@@ -282,17 +285,22 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
         end if 
         lfthrs(i,j) = (thrprcnt(n) / 100.0) * sla(j) * lfthrs(i,j)
 
-        !> Check that we have a lfstatus. If none valid, call error.
+        !> Check that we have a lfstatus. It is possible to enter phenology with a leaf status
+        !! of 0. This could be due to land use change or competition bringing a new PFT into
+        !! a tile where it wasn't previously. If so, then follow the logic below to assign a value
+        !! If the lfstatus is 
         if (lfstatus(i,j) == 0) then
-            ! print * ,'no valid value given for lfstatus in phenolgy ',lfstatus(i,j)
-            ! call errorHandler('phenolgy', 0)
           if (ailcg(i,j) <= zero) then
-            lfstatus(i,j) = 4                      ! no leaves
+            lfstatus(i,j) = 4  ! no leaves
           else if (ailcg(i,j) > lfthrs(i,j)) then
-            lfstatus(i,j) = 2                      ! normal growth
+            lfstatus(i,j) = 2  ! normal growth
           else
-            lfstatus(i,j) = 4                   ! treat this as no leaves
-          end if                                  ! so that we start growing
+            lfstatus(i,j) = 4  ! treat this as no leaves so that we start growing
+          end if                                 
+        else if (lfstatus(i,j) < 0 .or. lfstatus(i,j) > 4) then 
+          ! Something has really gone wrong, kill the run and notify.
+          print * ,'no valid value given for lfstatus in phenolgy ',i,j,lfstatus(i,j)
+          call errorHandler('phenolgy', 0)          
         end if 
 
         ! Add one to pandays(i,j) if daily An is positive, otherwise set it to zero.
@@ -303,66 +311,28 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           end if
         else
           pandays(i,j) = 0
-        end if                                  
+        end if      
+
       end if ! fcancmx
     end do ! loop 180
   end do ! loop 170
 
-  !> Knowing lfstatus (after initialization above or using value from
-  !! from previous time step) we decide if we stay in a given leaf
-  !! mode or we move to some other mode.
-  !!
-  !! we start with the "no leaves" mode (lftstatus == 4)
-  !! ----------------------------------
-  !!
-  !! add one to pandays(i,j) if daily An is positive, otherwise set it to zero.
-  ! do j = 1,icc
-  !   n = sort(j)
-  !   do i = il1,il2
-  !     if (fcancmx(i,j) > 0.0) then
-  !       if (anveg(i,j) > zero) then
-  !         pandays(i,j) = pandays(i,j) + 1
-  !         if (pandays(i,j) > dayschk(n)) then
-  !           pandays(i,j) = dayschk(n)
-  !         end if
-  !       else
-  !         pandays(i,j) = 0
-  !       end if
-  !     end if
-  !   end do ! loop 230
-  ! end do ! loop 220
-
-
   !> Now we start to check on whether the leaf status should be changing by going through each
-  !! PFT that is present
-  !----------- TEST
-
-  ! initialize reallocation flag to false for all PFTs
-  reallocateWoody = .false.
-  reallocateHerb = .false.
-  
+  !! PFT that is present. Note that the code below only changes the lfstatus should there be a 
+  !! reason to update it. Otherwise the lfstatus value at the start of the subroutine are simply retained.
   do i =  il1,il2
-    ! For now, we use the following condition to allow reallocation only before
-    ! summer solstice and avoid it on occasions in the fall season when lfstatus=1.
-    ! This model bug (lfstatus=1 in fall) might need to be fixed in future.
-    if ((radl(i) > 0. .and. iday < 172 ) .or. &
-        (radl(i) < 0. .and. (iday >= 172 .and. iday < 356))) then 
-      beforeSolstice(i) = .true.
-    else 
-      beforeSolstice(i) = .false.
-    end if 
-
     do j = 1,icc
+      n = sort(j)
       if (fcancmx(i,j) > 0.0) then
         pftkind = ctempfts(j)
         select case (pftkind)
 
-        case ('NdlEvgTr') ! needleaf evergreen tree ========================================
+        case ('NdlEvgTr') ! Needleaf Evergreen Tree ==========================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
             if (ailcg(i,j) <= zero) then ! no leaves
-              lfstatus(i,j) = 4         ! switch to "no leaves" mode
+              lfstatus(i,j) = 4          ! so switch to "no leaves" mode
               pandays(i,j) = 0
             else if (ailcg(i,j) >= lfthrs(i,j)) then
               lfstatus(i,j) = 2 ! switch to "normal growth" mode
@@ -378,7 +348,11 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           else if (lfstatus(i,j) == 4) then ! no leaves
-            ! FLAG is there nothing to get them out of 4???
+
+            ! Start puttting out leaves if conditions have been good. 
+            if (pandays(i,j) >= dayschk(n)) then
+              lfstatus(i,j) = 1        ! switch to "max. growth" mode
+            end if
 
           else ! bad lfstatus value
             !Evergreens do not enter (lfstatus(i,j) == 3) 
@@ -386,7 +360,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('NdlDcdTr') ! Needle leaf deciduous tree ======================================
+        case ('NdlDcdTr') ! Needle leaf Deciduous Tree =======================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -456,7 +430,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if 
 
-        case ('BdlEvgTr') ! broadleaf evergreen tree ==========================
+        case ('BdlEvgTr') ! Broadleaf Evergreen Tree =========================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -478,13 +452,18 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! Start puttting out leaves if conditions have been good. 
+            if (pandays(i,j) >= dayschk(n)) then
+              lfstatus(i,j) = 1        ! switch to "max. growth" mode
+            end if
+
           else ! bad lfstatus value
             !Evergreens do not enter (lfstatus(i,j) == 3)
             print * ,'Bad BdlEvgTr lftstatus in phenolgy ',pftkind
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('BdlDCoTr') ! Broadleaf deciduous cold tree ==================================
+        case ('BdlDCoTr') ! Broadleaf Deciduous Cold Tree ==================================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -555,18 +534,20 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else if (lfstatus(i,j) == 4) then ! no leaves
+
             if (pandays(i,j) >= dayschk(n) .and. roottemp(i,j) > (roothrsh + TFREZ) .or. &
                 (daylngth(i) > 11.0 .and. roottemp(i,j) > (11.15 + TFREZ))) then
               ! Ok to switch to "max. growth" mode
               lfstatus(i,j) = 1  
             end if 
+
           else ! bad lfstatus value
             print * ,'Bad BdlDCoTr lftstatus in phenolgy ',pftkind
             call errorHandler('phenolgy', - 1)
           end if
 
 
-        case ('BdlDDrTr') ! Broadleaf deciduous drought dry tree ========================
+        case ('BdlDDrTr') ! Broadleaf Deciduous Drought Dry Tree ========================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -644,8 +625,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('CropC3  ') !=================================================================
-          !print*,lfstatus(i,j),pandays(i,j),ta(i),fcancmx(i,j)
+        case ('CropC3  ') ! =================================================================
+          
           if (lfstatus(i,j) == 1) then ! max growth
 
             if (ailcg(i,j) <= zero) then ! no leaves
@@ -706,7 +687,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('CropC4  ') !=================================================================
+        case ('CropC4  ') ! =================================================================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -768,7 +749,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('GrassC3 ') !===========================================================
+        case ('GrassC3 ') ! ===========================================================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -807,7 +788,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('GrassC4 ') !==========================================================
+        case ('GrassC4 ') ! ==========================================================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -885,7 +866,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           end if
 
 
-        case ('BdlEvgSh') ! broadleaf evergreen shrub ==========================
+        case ('BdlEvgSh') ! Broadleaf Evergreen Shrub ==========================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -908,13 +889,18 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! Start puttting out leaves if conditions have been good. 
+            if (pandays(i,j) >= dayschk(n)) then
+              lfstatus(i,j) = 1        ! switch to "max. growth" mode
+            end if
+
           else ! bad lfstatus value
             !Evergreens do not enter (lfstatus(i,j) == 3)
             print * ,'Bad BdlEvgSh lftstatus in phenolgy ',pftkind
             call errorHandler('phenolgy', - 1)
           end if
 
-        case ('BdlDCoSh') ! Broadleaf deciduous shrub ====================================
+        case ('BdlDCoSh') ! Broadleaf Deciduous Shrub ====================================
 
           if (lfstatus(i,j) == 1) then ! max growth
 
@@ -1824,7 +1810,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
         end select
         
         !> Similar to drgtstrs we find coldstrs for each pft. we assume that
-        !! max. cold stress related leaf loss occurs when temperature is 5 c
+        !! max. cold stress related leaf loss occurs when temperature is 5 C
         !! or more below pft's threshold
         if (ta(i) <= (lwrtemp - 5.0 + TFREZ)) then
           coldstrs(i,j) = 1.0
@@ -1863,8 +1849,10 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           !     (radl(i) < 0. .and. (iday >= 356 .or. iday <= 172))) then ! SH, after summer solstice
           if (.not. beforeSolstice(i)) then
    
-             tempdaylgtloss = 0.15 * max(0., (1. - max(((daylngth(i) - 8.0) &
+             tempdaylgtloss = 0.15 * max(0., (1. - max(((daylngth(i) - 8.0) & !original
                                            / (dayl_max(i) - 8.0)), 0.0))**1.0)
+             !tempdaylgtloss = 0.25 * max(0., (1. - max(((daylngth(i) - 8.0) & ! test JM April 14 2022
+             !                              / (dayl_max(i) - 8.0)), 0.0))**1.0)
              daylgtloss(i,j)    = tempdaylgtloss * gleafmas(i,j)
              daylgtloss_ns(i,j) = tempdaylgtloss * gleafmas_ns(i,j)
              daylgtloss_s(i,j)  = tempdaylgtloss * gleafmas_s(i,j)
