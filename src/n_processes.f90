@@ -27,16 +27,17 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                        ndep_nh4, ndep_no3, ndemandveg_wp_npp, & ! Out
                        nuptakeveg_p_nh4, nuptakeveg_p_no3, & ! Out
                        nuptakeveg_a_actl_nh4, & ! Out
-                       nuptakeveg_a_actl_no3, nallocveg_l, nallocveg_s, & ! Out
+                       nuptakeveg_a_actl_no3, nuptakeveg, &
+                       nallocveg_l, nallocveg_s, & ! Out
                        nallocveg_r, nresorpedveg_s, & ! Out
                        nresorpedveg_r, nre_allocveg_s2l, & ! Out
                        nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
                        nrootns2sveg, nlitrveg_l, nlitrveg_s, & ! Out
-                       nlitrveg_r, gl2bl_grass_nflux, & ! Out
+                       nlitrveg_r, nlitrveg, gl2bl_grass_nflux, & ! Out
                        c2nveg_l, c2nveg_s, c2nveg_r, & ! Out
                        c2nveg_wp, c2nveg_litr, c2nveg_humus, & ! Out
                        nhumtrsveg, nmineralveg_litr, & ! Out
-                       nmineralveg_humus, nimmobilveg_nh4, & ! Out
+                       nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
 
@@ -133,6 +134,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,icc) :: nuptakeveg_p_no3 !< passive no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_nh4 !< actual active nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_no3 !< actual active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,icc) :: nuptakeveg       !< nitrogen uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nleafns2sveg     !< nitrogen flux from non-structural to structural leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nstemns2sveg     !< nitrogen flux from non-structural to structural stem nitrogen, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nrootns2sveg     !< nitrogen flux from non-structural to structural root nitrogen, \f$g N m^{-2} day^{-1}\f$
@@ -146,6 +148,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,icc) :: nlitrveg_l       !< total leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nlitrveg_s       !< total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nlitrveg_r       !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,icc) :: nlitrveg       !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: gl2bl_grass_nflux!< nitrogen flux from green to brown leaf nitrogen for each PFT, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: c2nveg_l         !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: c2nveg_s         !< simulated C:N ratio for stem, \f$g C g N^{-1}\f$
@@ -158,6 +161,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
   real,intent(out), dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from SOM, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
+  real,intent(out), dimension(ilg,iccp1) :: netnmineralveg    !< nitrogen mineralization, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: nvgbiomas_veg    !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
   real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
   real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
@@ -804,6 +808,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         nuptake_a_actl_no3(i) = nuptake_a_actl_no3(i) + nuptakeveg_a_actl_no3(i,j) * fcancmx(i,j)
         nuptake_nh4(i) = nuptake_nh4(i) + nuptakeveg_nh4(i,j) * fcancmx(i,j)
         nuptake_no3(i) = nuptake_no3(i) + nuptakeveg_no3(i,j) * fcancmx(i,j)
+        nuptakeveg(i,j) = nuptakeveg_p_nh4(i,j) + nuptakeveg_p_no3(i,j) + nuptakeveg_a_actl_nh4(i,j) + nuptakeveg_a_actl_no3(i,j)
         nresorped_s(i) = nresorped_s(i) + nresorpedveg_s(i,j) * fcancmx(i,j)
         nresorped_r(i) = nresorped_r(i) + nresorpedveg_r(i,j) * fcancmx(i,j)
         nre_alloc_s2l(i) = nre_alloc_s2l(i) + nre_allocveg_s2l(i,j) * fcancmx(i,j)
@@ -817,6 +822,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         nlitr_l(i) = nlitr_l(i) + nlitrveg_l(i,j) * fcancmx(i,j)
         nlitr_s(i) = nlitr_s(i) + nlitrveg_s(i,j) * fcancmx(i,j)
         nlitr_r(i) = nlitr_r(i) + nlitrveg_r(i,j) * fcancmx(i,j)
+        nlitrveg(i,j) = nlitrveg_l(i,j) + nlitrveg_s(i,j) + nlitrveg_r(i,j)
         gl2bl_grass_nflux_gavg(i) = gl2bl_grass_nflux_gavg(i) &
                                     + gl2bl_grass_nflux(i,j) * fcancmx(i,j)
         nalloc_l(i) = nalloc_l(i) + nallocveg_l(i,j) * fcancmx(i,j)
@@ -826,6 +832,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
         nhumtrs(i) = nhumtrs(i) + nhumtrsveg(i,j) * fcancmx(i,j)
         nmineral_litr(i) = nmineral_litr(i) + nmineralveg_litr(i,j) * fcancmx(i,j)
         nmineral_humus(i) = nmineral_humus(i) + nmineralveg_humus(i,j) * fcancmx(i,j)
+        netnmineralveg(i,j) = nmineralveg_litr(i,j) + nmineralveg_humus(i,j) - nimmobilveg_nh4(i,j) - nimmobilveg_no3(i,j)
         nimmobil_nh4(i) = nimmobil_nh4(i) + nimmobilveg_nh4(i,j) * fcancmx(i,j)
         nimmobil_no3(i) = nimmobil_no3(i) + nimmobilveg_no3(i,j) * fcancmx(i,j)
         fNnetland(i) = fNnetland(i) + fNnetlandveg(i,j) * fcancmx(i,j)
@@ -860,6 +867,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
      n2_denit(i) = n2_denit(i) + n2_denitveg(i,iccp1) * barefrac(i)
      nmineral_litr(i) = nmineral_litr(i) + nmineralveg_litr(i,iccp1) * barefrac(i)
      nmineral_humus(i) = nmineral_humus(i) + nmineralveg_humus(i,iccp1) * barefrac(i)
+     netnmineralveg(i,iccp1) = nmineralveg_litr(i,iccp1) + nmineralveg_humus(i,iccp1) - nimmobilveg_nh4(i,iccp1) - nimmobilveg_no3(i,iccp1)
      nimmobil_nh4(i) = nimmobil_nh4(i) + nimmobilveg_nh4(i,iccp1) * barefrac(i)
      nimmobil_no3(i) = nimmobil_no3(i) + nimmobilveg_no3(i,iccp1) * barefrac(i)
      fNnetland(i) = fNnetland(i) + fNnetlandveg(i,iccp1) * barefrac(i)
