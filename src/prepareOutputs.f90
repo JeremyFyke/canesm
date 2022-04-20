@@ -51,7 +51,7 @@ contains
     real :: TCN, TPN, TSN, TSURF, ZSN
     real :: an_grd, rml_grd, totvegarea
     real :: temp
-    real, dimension(:), allocatable :: anveggrd, rmlveggrd, fcanctot
+    real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot
     integer :: i, j, m
 
     ! Associate names with variables defined in derived types.
@@ -498,7 +498,6 @@ contains
       ! are imaginary just like storage lai. note that anveg and rmlveg are not passed to ctem. rather ancsveg, ancgveg, rmlcsveg, and
       ! rmlcgveg are passed.
       !
-      allocate(anveggrd(icc),rmlveggrd(icc),fcanctot(icc))
       if (ctem_on) then
         do m = 1,nmtest
           do j = 1,icc
@@ -577,46 +576,46 @@ contains
     integer :: i, m, j, k
     real, dimension(1) :: timeStamp
     real :: FSSTAR, FLSTAR
-    real, allocatable, dimension(:) :: ALIRACC !< Diagnosed total near-infrared albedo of land surface [ ]
-    real, allocatable, dimension(:) :: ALVSACC !< Diagnosed total visible albedo of land surface [ ]
-    real, allocatable, dimension(:) :: EVAPACC !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: GROUNDEVAP  !< Surface water vapour flux over ground area \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: CANOPYEVAP  !< Water vapour flux from the canopy \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: TRANSPACC !<transpiration over modelled area \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: FLINACC !< Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: FLUTACC !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: FSINACC !< Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: GROACC  !< Vegetation growth index [ ]
-    real, allocatable, dimension(:) :: GTACC   !< Diagnosed effective surface black-body temperature [K]
-    real, allocatable, dimension(:) :: HFSACC  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: HMFNACC !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: OVRACC  !< Overland flow from top of soil column \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: PREACC  !< Surface precipitation rate \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: PRESACC !< Surface air pressure [Pa]
-    real, allocatable, dimension(:) :: QAACC   !< Specific humidity at reference height \f$[kg kg^{-1} ]\f$
-    real, allocatable, dimension(:) :: QEVPACC !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, allocatable, dimension(:) :: RCANACC !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: RHOSACC !< Density of snow \f$[kg m^{-3} ]\f$
-    real, allocatable, dimension(:) :: ROFACC  !< Total runoff from soil \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ROFSACC !< Interflow from sides of the soil column \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ROFBACC !< Base flow from bottom of soil column \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ROFCACC !< liquid/frozen water runoff from vegetation \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ROFNACC !< liquid water runoff from snowpack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: SCANACC !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: ZSNACC  !< Depth of snow pack \f$[ m ]\f$
-    real, allocatable, dimension(:) :: SNOACC  !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: TAACC   !< Air temperature at reference height [K]
-    real, allocatable, dimension(:) :: TCANACC !< Vegetation canopy temperature [K]
-    real, allocatable, dimension(:) :: TSNOACC !< Snowpack temperature [K]
-    real, allocatable, dimension(:) :: UVACC   !< Wind speed \f$[m s^{-1} ]\f$
-    real, allocatable, dimension(:) :: WSNOACC !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
-    real, allocatable, dimension(:) :: wtableACC !< Depth of water table in soil [m]
-    real, allocatable, dimension(:) :: ALTOTACC !< Broadband albedo [-]
-    real, allocatable, dimension(:) :: ALSNOACC !< Snow albedo [-]
-    real, allocatable, dimension(:,:) :: TBARACC  !< Temperature of soil layers [K] (accumulated)
-    real, allocatable, dimension(:,:) :: THLQACC  !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
-    real, allocatable, dimension(:,:) :: THICACC  !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
-    real, allocatable, dimension(:) :: ZPNDACC !<Depth of ponded water [m]
+    real, dimension(nltest) :: ALIRACC !< Diagnosed total near-infrared albedo of land surface [ ]
+    real, dimension(nltest) :: ALVSACC !< Diagnosed total visible albedo of land surface [ ]
+    real, dimension(nltest) :: EVAPACC !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: GROUNDEVAP  !< Surface water vapour flux over ground area \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: CANOPYEVAP  !< Water vapour flux from the canopy \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: TRANSPACC !<transpiration over modelled area \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: FLINACC !< Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: FLUTACC !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: FSINACC !< Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: GROACC  !< Vegetation growth index [ ]
+    real, dimension(nltest) :: GTACC   !< Diagnosed effective surface black-body temperature [K]
+    real, dimension(nltest) :: HFSACC  !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: HMFNACC !< Diagnosed energy associated with phase change of water in snow pack \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: OVRACC  !< Overland flow from top of soil column \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: PREACC  !< Surface precipitation rate \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: PRESACC !< Surface air pressure [Pa]
+    real, dimension(nltest) :: QAACC   !< Specific humidity at reference height \f$[kg kg^{-1} ]\f$
+    real, dimension(nltest) :: QEVPACC !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
+    real, dimension(nltest) :: RCANACC !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: RHOSACC !< Density of snow \f$[kg m^{-3} ]\f$
+    real, dimension(nltest) :: ROFACC  !< Total runoff from soil \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: ROFSACC !< Interflow from sides of the soil column \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: ROFBACC !< Base flow from bottom of soil column \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: ROFCACC !< liquid/frozen water runoff from vegetation \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: ROFNACC !< liquid water runoff from snowpack \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: SCANACC !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: ZSNACC  !< Depth of snow pack \f$[ m ]\f$
+    real, dimension(nltest) :: SNOACC  !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: TAACC   !< Air temperature at reference height [K]
+    real, dimension(nltest) :: TCANACC !< Vegetation canopy temperature [K]
+    real, dimension(nltest) :: TSNOACC !< Snowpack temperature [K]
+    real, dimension(nltest) :: UVACC   !< Wind speed \f$[m s^{-1} ]\f$
+    real, dimension(nltest) :: WSNOACC !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nltest) :: wtableACC !< Depth of water table in soil [m]
+    real, dimension(nltest) :: ALTOTACC !< Broadband albedo [-]
+    real, dimension(nltest) :: ALSNOACC !< Snow albedo [-]
+    real, dimension(nltest,ignd) :: TBARACC  !< Temperature of soil layers [K] (accumulated)
+    real, dimension(nltest,ignd) :: THLQACC  !< Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
+    real, dimension(nltest,ignd) :: THICACC  !< Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ (accumulated)
+    real, dimension(nltest) :: ZPNDACC !<Depth of ponded water [m]
 
     !!real, pointer, dimension(:,:) :: UVACC_M
     !!real, pointer, dimension(:,:) :: PRESACC_M
@@ -770,19 +769,6 @@ contains
     end do ! loop 75
 
     if (NCOUNT == NDAY) then
-
-      allocate(ALIRACC(nltest),ALVSACC(nltest), CANOPYEVAP(nltest), &
-        EVAPACC(nltest),FLINACC(nltest),FLUTACC(nltest),FSINACC(nltest), &
-        GROACC(nltest),GROUNDEVAP(nltest),GTACC(nltest), &
-        HFSACC(nltest),HMFNACC(nltest),OVRACC(nltest),PREACC(nltest), &
-        PRESACC(nltest),QAACC(nltest),QEVPACC(nltest),RCANACC(nltest), &
-        RHOSACC(nltest),ROFACC(nltest),ROFBACC(nltest),ROFCACC(nltest), &
-        ROFNACC(nltest),ROFSACC(nltest),SCANACC(nltest),SNOACC(nltest), &
-        TAACC(nltest),TCANACC(nltest),TRANSPACC(nltest),TSNOACC(nltest), &
-        UVACC(nltest),WSNOACC(nltest),wtableACC(nltest),ALTOTACC(nltest), &
-        ZPNDACC(nltest),TBARACC(nltest,ignd),THLQACC(nltest,ignd), &
-        THICACC(nltest,ignd),ALSNOACC(nltest),ZSNACC(nltest))
-      ! UVACC_M,PRESACC_M,QAACC_M
 
       ALIRACC(:) = 0.0 ; ALVSACC(:) = 0.0 ; CANOPYEVAP(:) = 0.0 ; EVAPACC(:) = 0.0
       FLINACC(:) = 0.0 ; FLUTACC(:) = 0.0 ; FSINACC(:) = 0.0 ; GROACC(:) = 0.0
@@ -1076,13 +1062,6 @@ contains
       ! !
       ! ! 809                     CONTINUE
       ! ! 808                 CONTINUE
-
-      deallocate(ALIRACC, ALVSACC, EVAPACC, FLINACC, FLUTACC, FSINACC, GROACC, GTACC, &
-      HFSACC, HMFNACC, OVRACC, PREACC, PRESACC, QAACC, QEVPACC, RCANACC, &
-      RHOSACC, ROFACC, SCANACC, SNOACC, TAACC, TCANACC, TSNOACC, UVACC, &
-      WSNOACC, wtableACC, ALTOTACC, GROUNDEVAP, CANOPYEVAP, TRANSPACC, ZPNDACC, &
-      ROFBACC, ROFCACC, ROFNACC, ROFSACC, TBARACC, THLQACC, THICACC, ALSNOACC)
-      ! UVACC_M, PRESACC_M, QAACC_M
 
       ! RESET ACCUMULATOR ARRAYS (*_M).
       call resetAccVars(nltest, nmtest)
@@ -1772,243 +1751,246 @@ contains
     integer, intent(in), dimension(:,:) :: ipeatlandrow ! use pointer FLAG
 
     ! local vars
-    real, allocatable, dimension(:) :: gpp_g      !<
-    real, allocatable, dimension(:) :: npp_g      !<
-    real, allocatable, dimension(:) :: nbp_g      !<
-    real, allocatable, dimension(:) :: socres_g   !<
-    real, allocatable, dimension(:) :: autores_g  !<
-    real, allocatable, dimension(:) :: litres_g   !<
-    real, allocatable, dimension(:) :: dstcemls3_g !<
-    real, allocatable, dimension(:) :: litrfall_g !<
-    real, allocatable, dimension(:) :: rml_g      !<
-    real, allocatable, dimension(:) :: rms_g      !<
-    real, allocatable, dimension(:) :: rg_g       !<
-    real, allocatable, dimension(:) :: leaflitr_g !<
-    real, allocatable, dimension(:) :: tltrstem_g !<
-    real, allocatable, dimension(:) :: tltrroot_g !<
-    real, allocatable, dimension(:) :: nep_g      !<
-    real, allocatable, dimension(:) :: hetrores_g !<
-    real, allocatable, dimension(:) :: dstcemls_g !<
-    real, allocatable, dimension(:) :: humiftrs_g !<
-    real, allocatable, dimension(:) :: rmr_g      !<
-    real, allocatable, dimension(:) :: tltrleaf_g !<
-    real, allocatable, dimension(:) :: gavgltms_g !<
-    real, allocatable, dimension(:) :: vgbiomas_g !<
-    real, allocatable, dimension(:) :: gavglai_g  !<
-    real, allocatable, dimension(:) :: gavgscms_g !<
-    real, allocatable, dimension(:) :: leafns2s_g !<
-    real, allocatable, dimension(:) :: stemns2s_g !<
-    real, allocatable, dimension(:) :: rootns2s_g !<
-    real, allocatable, dimension(:) :: re_alloc_s2l_g  !<
-    real, allocatable, dimension(:) :: re_alloc_r2l_g  !<
-    real, allocatable, dimension(:) :: re_alloc_sr2l_g !<
-    real, allocatable, dimension(:) :: gleafmas_g !<
-    real, allocatable, dimension(:) :: gleafmas_ns_g !<
-    real, allocatable, dimension(:) :: gleafmas_s_g  !<
-    real, allocatable, dimension(:) :: bleafmas_g !<
-    real, allocatable, dimension(:) :: stemmass_g !<
-    real, allocatable, dimension(:) :: stemmass_ns_g !<
-    real, allocatable, dimension(:) :: stemmass_s_g  !<
-    real, allocatable, dimension(:) :: rootmass_g !<
-    real, allocatable, dimension(:) :: rootmass_ns_g !<
-    real, allocatable, dimension(:) :: rootmass_s_g  !<
-    real, allocatable, dimension(:) :: litrmass_g !<
-    real, allocatable, dimension(:) :: soilcmas_g !<
-    real, allocatable, dimension(:) :: nh4_mass_g      !<
-    real, allocatable, dimension(:) :: no3_mass_g      !<
-    real, allocatable, dimension(:) :: ngleafmas_g     !<
-    real, allocatable, dimension(:) :: ngleafmas_ns_g  !<
-    real, allocatable, dimension(:) :: ngleafmas_s_g   !<
-    real, allocatable, dimension(:) :: nbleafmas_g     !<
-    real, allocatable, dimension(:) :: nstemmass_g     !<
-    real, allocatable, dimension(:) :: nstemmass_ns_g  !<
-    real, allocatable, dimension(:) :: nstemmass_s_g   !<
-    real, allocatable, dimension(:) :: nrootmass_g     !<
-    real, allocatable, dimension(:) :: nrootmass_ns_g  !<
-    real, allocatable, dimension(:) :: nrootmass_s_g   !<
-    real, allocatable, dimension(:) :: c2n_l_g         !<
-    real, allocatable, dimension(:) :: c2n_s_g         !<
-    real, allocatable, dimension(:) :: c2n_r_g         !<
-    real, allocatable, dimension(:) :: c2n_wp_g        !<
-    real, allocatable, dimension(:) :: c2n_litr_g      !<
-    real, allocatable, dimension(:) :: c2n_humus_g     !<
-    real, allocatable, dimension(:) :: nlitrmass_g     !<
-    real, allocatable, dimension(:) :: soilnmas_g      !<
-    real, allocatable, dimension(:) :: nvgbiomas_g     !<
-    real, allocatable, dimension(:) :: slai_g     !<
-    real, allocatable, dimension(:) :: ailcg_g    !<
-    real, allocatable, dimension(:) :: ailcb_g    !<
-    real, allocatable, dimension(:) :: veghght_g  !<
-    real, allocatable, dimension(:) :: rootdpth_g !<
-    real, allocatable, dimension(:) :: roottemp_g !<
-    real, allocatable, dimension(:) :: totcmass_g !<
-    real, allocatable, dimension(:) :: tcanoacc_out_g !<
-    real, allocatable, dimension(:) :: burnfrac_g !<
-    real, allocatable, dimension(:) :: smfuncveg_g !<
-    real, allocatable, dimension(:) :: lucemcom_g !<
-    real, allocatable, dimension(:) :: lucltrin_g !<
-    real, allocatable, dimension(:) :: lucsocin_g !<
-    real, allocatable, dimension(:) :: lucemcomn_g !<
-    real, allocatable, dimension(:) :: lucltrinn_g !<
-    real, allocatable, dimension(:) :: lucsocinn_g !<
-    real, allocatable, dimension(:) :: emit_co2_g !<
-    real, allocatable, dimension(:) :: emit_ch4_g !<
-    real, allocatable, dimension(:) :: ch4WetSpec_g  !<
-    real, allocatable, dimension(:) :: wetfdyn_g  !<
-    real, allocatable, dimension(:) :: ch4WetDyn_g  !<
-    real, allocatable, dimension(:) :: ch4soills_g   !<
-    real, allocatable, dimension(:,:) :: afrleaf_g  !<
-    real, allocatable, dimension(:,:) :: afrstem_g  !<
-    real, allocatable, dimension(:,:) :: afrroot_g  !<
-    real, allocatable, dimension(:,:) :: lfstatus_g !<
-    real, allocatable, dimension(:,:) :: rmlvegrow_g !<
-    real, allocatable, dimension(:,:) :: anvegrow_g !<
-    real, allocatable, dimension(:,:) :: rmatctem_g !<
+    real, dimension(nltest) :: gpp_g      !<
+    real, dimension(nltest) :: npp_g      !<
+    real, dimension(nltest) :: nbp_g      !<
+    real, dimension(nltest) :: socres_g   !<
+    real, dimension(nltest) :: autores_g  !<
+    real, dimension(nltest) :: litres_g   !<
+    real, dimension(nltest) :: dstcemls3_g !<
+    real, dimension(nltest) :: litrfall_g !<
+    real, dimension(nltest) :: rml_g      !<
+    real, dimension(nltest) :: rms_g      !<
+    real, dimension(nltest) :: rg_g       !<
+    real, dimension(nltest) :: leaflitr_g !<
+    real, dimension(nltest) :: tltrstem_g !<
+    real, dimension(nltest) :: tltrroot_g !<
+    real, dimension(nltest) :: nep_g      !<
+    real, dimension(nltest) :: hetrores_g !<
+    real, dimension(nltest) :: dstcemls_g !<
+    real, dimension(nltest) :: humiftrs_g !<
+    real, dimension(nltest) :: rmr_g      !<
+    real, dimension(nltest) :: tltrleaf_g !<
+    real, dimension(nltest) :: gavgltms_g !<
+    real, dimension(nltest) :: vgbiomas_g !<
+    real, dimension(nltest) :: gavglai_g  !<
+    real, dimension(nltest) :: gavgscms_g !<
 
-    real, allocatable, dimension(:)   :: bnf_tot_g     !<
-    real, allocatable, dimension(:)   :: bnf_free_g    !<
-    real, allocatable, dimension(:)   :: bnf_ant_g     !<
-    real, allocatable, dimension(:)   :: bnf_nat_g     !<
-    real, allocatable, dimension(:)   :: nitrif_g      !<
-    real, allocatable, dimension(:)   :: no_nit_g      !<
-    real, allocatable, dimension(:)   :: no_denit_g    !<
-    real, allocatable, dimension(:)   :: no_nitdenit_g !<
-    real, allocatable, dimension(:)   :: n2o_nit_g     !<
-    real, allocatable, dimension(:)   :: n2o_denit_g   !<
-    real, allocatable, dimension(:)   :: n2o_nitdenit_g!<
-    real, allocatable, dimension(:)   :: n2_denit_g    !<
-    real, allocatable, dimension(:)   :: nvol_g        !<
-    real, allocatable, dimension(:)   :: nleach_g      !<
-    real, allocatable, dimension(:)   :: appl_fert_g   !<
-    real, allocatable, dimension(:)   :: ndep_nh4_g    !<
-    real, allocatable, dimension(:)   :: ndep_no3_g    !<
-    real, allocatable, dimension(:)   :: ndemand_wp_npp_g     !<
-    real, allocatable, dimension(:)   :: nuptake_p_nh4_g      !<
-    real, allocatable, dimension(:)   :: nuptake_p_no3_g      !<
-    real, allocatable, dimension(:)   :: nuptake_a_actl_nh4_g !<
-    real, allocatable, dimension(:)   :: nuptake_a_actl_no3_g !<
-    real, allocatable, dimension(:)   :: nalloc_l_g      !<
-    real, allocatable, dimension(:)   :: nalloc_s_g      !<
-    real, allocatable, dimension(:)   :: nalloc_r_g      !<
-    real, allocatable, dimension(:)   :: nresorped_s_g   !<
-    real, allocatable, dimension(:)   :: nresorped_r_g   !<
-    real, allocatable, dimension(:)   :: nre_alloc_s2l_g !<
-    real, allocatable, dimension(:)   :: nre_alloc_r2l_g !<
-    real, allocatable, dimension(:)   :: nleafns2s_g     !<
-    real, allocatable, dimension(:)   :: nstemns2s_g     !<
-    real, allocatable, dimension(:)   :: nrootns2s_g     !<
-    real, allocatable, dimension(:)   :: nlitr_l_g       !<
-    real, allocatable, dimension(:)   :: nlitr_s_g       !<
-    real, allocatable, dimension(:)   :: nlitr_r_g       !<
-    real, allocatable, dimension(:)   :: gl2bl_grass_nflux_g !<
-    real, allocatable, dimension(:)   :: nhumtrs_g       !<
-    real, allocatable, dimension(:)   :: nmineral_litr_g !<
-    real, allocatable, dimension(:)   :: nmineral_humus_g!<
-    real, allocatable, dimension(:)   :: nimmobil_nh4_g  !<
-    real, allocatable, dimension(:)   :: nimmobil_no3_g  !<
-    real, allocatable, dimension(:)   :: fNnetland_g     !<
+    real, dimension(nltest) :: leafns2s_g !<
+    real, dimension(nltest) :: stemns2s_g !<
+    real, dimension(nltest) :: rootns2s_g !<
+    real, dimension(nltest) :: re_alloc_s2l_g  !<
+    real, dimension(nltest) :: re_alloc_r2l_g  !<
+    real, dimension(nltest) :: re_alloc_sr2l_g !<
+    real, dimension(nltest) :: gleafmas_g !<
+    real, dimension(nltest) :: gleafmas_ns_g !<
+    real, dimension(nltest) :: gleafmas_s_g  !<
+    real, dimension(nltest) :: bleafmas_g !<
+    real, dimension(nltest) :: stemmass_g !<
+    real, dimension(nltest) :: stemmass_ns_g !<
+    real, dimension(nltest) :: stemmass_s_g  !<
+    real, dimension(nltest) :: rootmass_g !<
+    real, dimension(nltest) :: rootmass_ns_g !<
+    real, dimension(nltest) :: rootmass_s_g  !<
+    real, dimension(nltest) :: litrmass_g !<
+    real, dimension(nltest) :: soilcmas_g !<
+    real, dimension(nltest) :: nh4_mass_g      !<
+    real, dimension(nltest) :: no3_mass_g      !<
+    real, dimension(nltest) :: ngleafmas_g     !<
+    real, dimension(nltest) :: ngleafmas_ns_g  !<
+    real, dimension(nltest) :: ngleafmas_s_g   !<
+    real, dimension(nltest) :: nbleafmas_g     !<
+    real, dimension(nltest) :: nstemmass_g     !<
+    real, dimension(nltest) :: nstemmass_ns_g  !<
+    real, dimension(nltest) :: nstemmass_s_g   !<
+    real, dimension(nltest) :: nrootmass_g     !<
+    real, dimension(nltest) :: nrootmass_ns_g  !<
+    real, dimension(nltest) :: nrootmass_s_g   !<
+    real, dimension(nltest) :: c2n_l_g         !<
+    real, dimension(nltest) :: c2n_s_g         !<
+    real, dimension(nltest) :: c2n_r_g         !<
+    real, dimension(nltest) :: c2n_wp_g        !<
+    real, dimension(nltest) :: c2n_litr_g      !<
+    real, dimension(nltest) :: c2n_humus_g     !<
+    real, dimension(nltest) :: nlitrmass_g     !<
+    real, dimension(nltest) :: soilnmas_g      !<
+    real, dimension(nltest) :: nvgbiomas_g     !<
+    real, dimension(nltest) :: slai_g     !<
+    real, dimension(nltest) :: ailcg_g    !<
+    real, dimension(nltest) :: ailcb_g    !<
+    real, dimension(nltest) :: veghght_g  !<
+    real, dimension(nltest) :: rootdpth_g !<
+    real, dimension(nltest) :: roottemp_g !<
+    real, dimension(nltest) :: totcmass_g !<
+    real, dimension(nltest) :: tcanoacc_out_g !<
+    real, dimension(nltest) :: burnfrac_g !<
+    real, dimension(nltest) :: smfuncveg_g !<
+    real, dimension(nltest) :: lucemcom_g !<
+    real, dimension(nltest) :: lucltrin_g !<
+    real, dimension(nltest) :: lucsocin_g !<
+    real, dimension(nltest) :: lucemcomn_g !<
+    real, dimension(nltest) :: lucltrinn_g !<
+    real, dimension(nltest) :: lucsocinn_g !<
+    real, dimension(nltest) :: emit_co2_g !<
+    real, dimension(nltest) :: emit_ch4_g !<
+    real, dimension(nltest) :: ch4WetSpec_g  !<
+    real, dimension(nltest) :: wetfdyn_g  !<
+    real, dimension(nltest) :: ch4WetDyn_g  !<
+    real, dimension(nltest) :: ch4soills_g   !<
+    real, dimension(nltest,icc) :: afrleaf_g  !<
+    real, dimension(nltest,icc) :: afrstem_g  !<
+    real, dimension(nltest,icc) :: afrroot_g  !<
+    real, dimension(nltest,icc) :: lfstatus_g !<
+    real, dimension(nltest,icc) :: rmlvegrow_g !<
+    real, dimension(nltest,icc) :: anvegrow_g !<
+    real, dimension(nltest,ignd) :: rmatctem_g !<
 
-    real, allocatable, dimension(:,:) :: leaflitr_t !<
-    real, allocatable, dimension(:,:) :: tltrleaf_t !<
-    real, allocatable, dimension(:,:) :: tltrstem_t !<
-    real, allocatable, dimension(:,:) :: tltrroot_t !<
-    real, allocatable, dimension(:,:) :: ailcg_t    !<
-    real, allocatable, dimension(:,:) :: ailcb_t    !<
-    real, allocatable, dimension(:,:,:) :: rmatctem_t !< nlat,nmos,ignd
-    real, allocatable, dimension(:,:) :: veghght_t  !<
-    real, allocatable, dimension(:,:) :: rootdpth_t !<
-    real, allocatable, dimension(:,:) :: roottemp_t !<
-    real, allocatable, dimension(:,:) :: slai_t     !<
-    real, allocatable, dimension(:,:) :: afrroot_t  !<
-    real, allocatable, dimension(:,:) :: afrleaf_t  !<
-    real, allocatable, dimension(:,:) :: afrstem_t  !<
-    real, allocatable, dimension(:,:) :: laimaxg_t  !<
-    real, allocatable, dimension(:,:) :: stemmass_t !<
-    real, allocatable, dimension(:,:) :: stemmass_ns_t !<
-    real, allocatable, dimension(:,:) :: stemmass_s_t  !<
-    real, allocatable, dimension(:,:) :: rootmass_t !<
-    real, allocatable, dimension(:,:) :: rootmass_ns_t !<
-    real, allocatable, dimension(:,:) :: rootmass_s_t  !<
-    real, allocatable, dimension(:,:,:) :: litrmass_t !<
-    real, allocatable, dimension(:,:,:) :: soilcmas_t !<
-    real, allocatable, dimension(:,:) :: gleafmas_t !<
-    real, allocatable, dimension(:,:) :: gleafmas_ns_t !<
-    real, allocatable, dimension(:,:) :: gleafmas_s_t  !<
-    real, allocatable, dimension(:,:) :: bleafmas_t !<
+    real, dimension(nltest)   :: bnf_tot_g     !<
+    real, dimension(nltest)   :: bnf_free_g    !<
+    real, dimension(nltest)   :: bnf_ant_g     !<
+    real, dimension(nltest)   :: bnf_nat_g     !<
+    real, dimension(nltest)   :: nitrif_g      !<
+    real, dimension(nltest)   :: no_nit_g      !<
+    real, dimension(nltest)   :: no_denit_g    !<
+    real, dimension(nltest)   :: no_nitdenit_g !<
+    real, dimension(nltest)   :: n2o_nit_g     !<
+    real, dimension(nltest)   :: n2o_denit_g   !<
+    real, dimension(nltest)   :: n2o_nitdenit_g!<
+    real, dimension(nltest)   :: n2_denit_g    !<
+    real, dimension(nltest)   :: nvol_g        !<
+    real, dimension(nltest)   :: nleach_g      !<
+    real, dimension(nltest)   :: appl_fert_g   !<
+    real, dimension(nltest)   :: ndep_nh4_g    !<
+    real, dimension(nltest)   :: ndep_no3_g    !<
+    real, dimension(nltest)   :: ndemand_wp_npp_g     !<
+    real, dimension(nltest)   :: nuptake_p_nh4_g      !<
+    real, dimension(nltest)   :: nuptake_p_no3_g      !<
+    real, dimension(nltest)   :: nuptake_a_actl_nh4_g !<
+    real, dimension(nltest)   :: nuptake_a_actl_no3_g !<
+    real, dimension(nltest)   :: nalloc_l_g      !<
+    real, dimension(nltest)   :: nalloc_s_g      !<
+    real, dimension(nltest)   :: nalloc_r_g      !<
+    real, dimension(nltest)   :: nresorped_s_g   !<
+    real, dimension(nltest)   :: nresorped_r_g   !<
+    real, dimension(nltest)   :: nre_alloc_s2l_g !<
+    real, dimension(nltest)   :: nre_alloc_r2l_g !<
+    real, dimension(nltest)   :: nleafns2s_g     !<
+    real, dimension(nltest)   :: nstemns2s_g     !<
+    real, dimension(nltest)   :: nrootns2s_g     !<
+    real, dimension(nltest)   :: nlitr_l_g       !<
+    real, dimension(nltest)   :: nlitr_s_g       !<
+    real, dimension(nltest)   :: nlitr_r_g       !<
+    real, dimension(nltest)   :: gl2bl_grass_nflux_g !<
+    real, dimension(nltest)   :: nhumtrs_g       !<
+    real, dimension(nltest)   :: nmineral_litr_g !<
+    real, dimension(nltest)   :: nmineral_humus_g!<
+    real, dimension(nltest)   :: nimmobil_nh4_g  !<
+    real, dimension(nltest)   :: nimmobil_no3_g  !<
+    real, dimension(nltest)   :: fNnetland_g     !<
 
-    real, allocatable, dimension(:,:) :: nh4_mass_t       !<
-    real, allocatable, dimension(:,:) :: no3_mass_t       !<
-    real, allocatable, dimension(:,:) :: ngleafmas_t      !<
-    real, allocatable, dimension(:,:) :: ngleafmas_ns_t   !<
-    real, allocatable, dimension(:,:) :: ngleafmas_s_t    !<
-    real, allocatable, dimension(:,:) :: nbleafmas_t      !<
-    real, allocatable, dimension(:,:) :: nstemmass_t      !<
-    real, allocatable, dimension(:,:) :: nstemmass_ns_t   !<
-    real, allocatable, dimension(:,:) :: nstemmass_s_t    !<
-    real, allocatable, dimension(:,:) :: nrootmass_t      !<
-    real, allocatable, dimension(:,:) :: nrootmass_ns_t   !<
-    real, allocatable, dimension(:,:) :: nrootmass_s_t    !<
-    real, allocatable, dimension(:,:) :: nvgbiomas_t      !<
-    real, allocatable, dimension(:,:) :: c2n_l_t          !<
-    real, allocatable, dimension(:,:) :: c2n_s_t          !<
-    real, allocatable, dimension(:,:) :: c2n_r_t          !<
-    real, allocatable, dimension(:,:) :: c2n_wp_t         !<
-    real, allocatable, dimension(:,:) :: c2n_litr_t       !<
-    real, allocatable, dimension(:,:) :: c2n_humus_t      !<
-    real, allocatable, dimension(:,:) :: nlitrmass_t      !<
-    real, allocatable, dimension(:,:) :: soilnmas_t       !<
-    real, allocatable, dimension(:,:) :: emit_co2_t !<
-    real, allocatable, dimension(:,:) :: emit_ch4_t !<
-    real, allocatable, dimension(:,:) :: smfuncveg_t !<
-    real, allocatable, dimension(:,:) :: vgbiomas_t       !<
-    real, allocatable, dimension(:,:) :: leafns2s_t       !<
-    real, allocatable, dimension(:,:) :: stemns2s_t       !<
-    real, allocatable, dimension(:,:) :: rootns2s_t       !<
-    real, allocatable, dimension(:,:) :: re_alloc_s2l_t   !<
-    real, allocatable, dimension(:,:) :: re_alloc_r2l_t   !<
-    real, allocatable, dimension(:,:) :: re_alloc_sr2l_t  !<
-    real, allocatable, dimension(:,:) :: bnf_tot_t        !<
-    real, allocatable, dimension(:,:) :: bnf_free_t       !<
-    real, allocatable, dimension(:,:) :: bnf_ant_t        !<
-    real, allocatable, dimension(:,:) :: bnf_nat_t        !<
-    real, allocatable, dimension(:,:) :: nitrif_t         !<
-    real, allocatable, dimension(:,:) :: no_nit_t         !<
-    real, allocatable, dimension(:,:) :: no_denit_t       !<
-    real, allocatable, dimension(:,:) :: no_nitdenit_t    !<
-    real, allocatable, dimension(:,:) :: n2o_nit_t        !<
-    real, allocatable, dimension(:,:) :: n2o_denit_t      !<
-    real, allocatable, dimension(:,:) :: n2o_nitdenit_t   !<
-    real, allocatable, dimension(:,:) :: n2_denit_t       !<
-    real, allocatable, dimension(:,:) :: nvol_t           !<
-    real, allocatable, dimension(:,:) :: nleach_t         !<
-    real, allocatable, dimension(:,:) :: appl_fert_t      !<
-    real, allocatable, dimension(:,:) :: ndep_nh4_t       !<
-    real, allocatable, dimension(:,:) :: ndep_no3_t       !<
-    real, allocatable, dimension(:,:) :: ndemand_wp_npp_t     !<
-    real, allocatable, dimension(:,:) :: nuptake_p_nh4_t      !<
-    real, allocatable, dimension(:,:) :: nuptake_p_no3_t      !<
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_nh4_t !<
-    real, allocatable, dimension(:,:) :: nuptake_a_actl_no3_t !<
-    real, allocatable, dimension(:,:) :: nalloc_l_t       !<
-    real, allocatable, dimension(:,:) :: nalloc_s_t       !<
-    real, allocatable, dimension(:,:) :: nalloc_r_t       !<
-    real, allocatable, dimension(:,:) :: nresorped_s_t    !<
-    real, allocatable, dimension(:,:) :: nresorped_r_t    !<
-    real, allocatable, dimension(:,:) :: nre_alloc_s2l_t  !<
-    real, allocatable, dimension(:,:) :: nre_alloc_r2l_t  !<
-    real, allocatable, dimension(:,:) :: nleafns2s_t      !<
-    real, allocatable, dimension(:,:) :: nstemns2s_t      !<
-    real, allocatable, dimension(:,:) :: nrootns2s_t      !<
-    real, allocatable, dimension(:,:) :: nlitr_l_t        !<
-    real, allocatable, dimension(:,:) :: nlitr_s_t        !<
-    real, allocatable, dimension(:,:) :: nlitr_r_t        !<
-    real, allocatable, dimension(:,:) :: gl2bl_grass_nflux_t !<
-    real, allocatable, dimension(:,:) :: nhumtrs_t        !<
-    real, allocatable, dimension(:,:) :: nmineral_litr_t  !<
-    real, allocatable, dimension(:,:) :: nmineral_humus_t !<
-    real, allocatable, dimension(:,:) :: nimmobil_nh4_t   !<
-    real, allocatable, dimension(:,:) :: nimmobil_no3_t   !<
-    real, allocatable, dimension(:,:) :: fNnetland_t      !<
+    real, dimension(nltest,nmtest) :: leaflitr_t !<
+    real, dimension(nltest,nmtest) :: tltrleaf_t !<
+    real, dimension(nltest,nmtest) :: tltrstem_t !<
+    real, dimension(nltest,nmtest) :: tltrroot_t !<
+    real, dimension(nltest,nmtest) :: ailcg_t    !<
+    real, dimension(nltest,nmtest) :: ailcb_t    !<
+    real, dimension(nltest,nmtest,ignd) :: rmatctem_t !< nlat,nmos,ignd
+    real, dimension(nltest,nmtest) :: veghght_t  !<
+    real, dimension(nltest,nmtest) :: rootdpth_t !<
+    real, dimension(nltest,nmtest) :: roottemp_t !<
+    real, dimension(nltest,nmtest) :: slai_t     !<
+    real, dimension(nltest,nmtest) :: afrroot_t  !<
+    real, dimension(nltest,nmtest) :: afrleaf_t  !<
+    real, dimension(nltest,nmtest) :: afrstem_t  !<
+    real, dimension(nltest,nmtest) :: laimaxg_t  !<
+    real, dimension(nltest,nmtest) :: stemmass_t !<
+    real, dimension(nltest,nmtest) :: stemmass_ns_t !<
+    real, dimension(nltest,nmtest) :: stemmass_s_t  !<
+    real, dimension(nltest,nmtest) :: rootmass_t !<
+    real, dimension(nltest,nmtest) :: rootmass_ns_t !<
+    real, dimension(nltest,nmtest) :: rootmass_s_t  !<
+    real, dimension(nltest,nmtest,ignd) :: litrmass_t !<
+    real, dimension(nltest,nmtest,ignd) :: soilcmas_t !<
+    real, dimension(nltest,nmtest) :: gleafmas_t !<
+    real, dimension(nltest,nmtest) :: gleafmas_ns_t !<
+    real, dimension(nltest,nmtest) :: gleafmas_s_t  !<
+    real, dimension(nltest,nmtest) :: bleafmas_t !<
+
+    real, dimension(nltest,nmtest) :: nh4_mass_t       !<
+    real, dimension(nltest,nmtest) :: no3_mass_t       !<
+
+
+    real, dimension(nltest,nmtest) :: ngleafmas_t      !<
+    real, dimension(nltest,nmtest) :: ngleafmas_ns_t   !<
+    real, dimension(nltest,nmtest) :: ngleafmas_s_t    !<
+    real, dimension(nltest,nmtest) :: nbleafmas_t      !<
+    real, dimension(nltest,nmtest) :: nstemmass_t      !<
+    real, dimension(nltest,nmtest) :: nstemmass_ns_t   !<
+    real, dimension(nltest,nmtest) :: nstemmass_s_t    !<
+    real, dimension(nltest,nmtest) :: nrootmass_t      !<
+    real, dimension(nltest,nmtest) :: nrootmass_ns_t   !<
+    real, dimension(nltest,nmtest) :: nrootmass_s_t    !<
+    real, dimension(nltest,nmtest) :: nvgbiomas_t      !<
+    real, dimension(nltest,nmtest) :: c2n_l_t          !<
+    real, dimension(nltest,nmtest) :: c2n_s_t          !<
+    real, dimension(nltest,nmtest) :: c2n_r_t          !<
+    real, dimension(nltest,nmtest) :: c2n_wp_t         !<
+    real, dimension(nltest,nmtest) :: c2n_litr_t       !<
+    real, dimension(nltest,nmtest) :: c2n_humus_t      !<
+    real, dimension(nltest,nmtest) :: nlitrmass_t      !<
+    real, dimension(nltest,nmtest) :: soilnmas_t       !<
+    real, dimension(nltest,nmtest) :: emit_co2_t !<
+    real, dimension(nltest,nmtest) :: emit_ch4_t !<
+    real, dimension(nltest,nmtest) :: smfuncveg_t !<
+    real, dimension(nltest,nmtest) :: vgbiomas_t       !<
+    real, dimension(nltest,nmtest) :: leafns2s_t       !<
+    real, dimension(nltest,nmtest) :: stemns2s_t       !<
+    real, dimension(nltest,nmtest) :: rootns2s_t       !<
+    real, dimension(nltest,nmtest) :: re_alloc_s2l_t   !<
+    real, dimension(nltest,nmtest) :: re_alloc_r2l_t   !<
+    real, dimension(nltest,nmtest) :: re_alloc_sr2l_t  !<
+    real, dimension(nltest,nmtest) :: bnf_tot_t        !<
+    real, dimension(nltest,nmtest) :: bnf_free_t       !<
+    real, dimension(nltest,nmtest) :: bnf_ant_t        !<
+    real, dimension(nltest,nmtest) :: bnf_nat_t        !<
+    real, dimension(nltest,nmtest) :: nitrif_t         !<
+    real, dimension(nltest,nmtest) :: no_nit_t         !<
+    real, dimension(nltest,nmtest) :: no_denit_t       !<
+    real, dimension(nltest,nmtest) :: no_nitdenit_t    !<
+    real, dimension(nltest,nmtest) :: n2o_nit_t        !<
+    real, dimension(nltest,nmtest) :: n2o_denit_t      !<
+    real, dimension(nltest,nmtest) :: n2o_nitdenit_t   !<
+    real, dimension(nltest,nmtest) :: n2_denit_t       !<
+    real, dimension(nltest,nmtest) :: nvol_t           !<
+    real, dimension(nltest,nmtest) :: nleach_t         !<
+    real, dimension(nltest,nmtest) :: appl_fert_t      !<
+    real, dimension(nltest,nmtest) :: ndep_nh4_t       !<
+    real, dimension(nltest,nmtest) :: ndep_no3_t       !<
+    real, dimension(nltest,nmtest) :: ndemand_wp_npp_t     !<
+    real, dimension(nltest,nmtest) :: nuptake_p_nh4_t      !<
+    real, dimension(nltest,nmtest) :: nuptake_p_no3_t      !<
+    real, dimension(nltest,nmtest) :: nuptake_a_actl_nh4_t !<
+    real, dimension(nltest,nmtest) :: nuptake_a_actl_no3_t !<
+    real, dimension(nltest,nmtest) :: nalloc_l_t       !<
+    real, dimension(nltest,nmtest) :: nalloc_s_t       !<
+    real, dimension(nltest,nmtest) :: nalloc_r_t       !<
+    real, dimension(nltest,nmtest) :: nresorped_s_t    !<
+    real, dimension(nltest,nmtest) :: nresorped_r_t    !<
+    real, dimension(nltest,nmtest) :: nre_alloc_s2l_t  !<
+    real, dimension(nltest,nmtest) :: nre_alloc_r2l_t  !<
+    real, dimension(nltest,nmtest) :: nleafns2s_t      !<
+    real, dimension(nltest,nmtest) :: nstemns2s_t      !<
+    real, dimension(nltest,nmtest) :: nrootns2s_t      !<
+    real, dimension(nltest,nmtest) :: nlitr_l_t        !<
+    real, dimension(nltest,nmtest) :: nlitr_s_t        !<
+    real, dimension(nltest,nmtest) :: nlitr_r_t        !<
+    real, dimension(nltest,nmtest) :: gl2bl_grass_nflux_t !<
+    real, dimension(nltest,nmtest) :: nhumtrs_t        !<
+    real, dimension(nltest,nmtest) :: nmineral_litr_t  !<
+    real, dimension(nltest,nmtest) :: nmineral_humus_t !<
+    real, dimension(nltest,nmtest) :: nimmobil_nh4_t   !<
+    real, dimension(nltest,nmtest) :: nimmobil_no3_t   !<
+    real, dimension(nltest,nmtest) :: fNnetland_t      !<
 
     integer :: i, m, j, nt, k
     real :: barefrac
@@ -2199,73 +2181,6 @@ contains
     fNnetlandvegrow      => vrot%fNnetlandveg                 & !< real, dimension(:,:,:) :
     )
     
-
-    ! Allocate the grid average and tile average structures
-    allocate(gpp_g (nltest),npp_g (nltest),nbp_g (nltest),socres_g (nltest), &
-             autores_g (nltest),litres_g (nltest),dstcemls3_g (nltest),litrfall_g (nltest), &
-             rml_g (nltest),rms_g (nltest),rg_g (nltest),leaflitr_g (nltest),tltrstem_g (nltest), &
-             tltrroot_g (nltest),nep_g (nltest),hetrores_g (nltest),dstcemls_g (nltest), &
-             humiftrs_g (nltest),rmr_g (nltest),tltrleaf_g (nltest),gavgltms_g (nltest), &
-             vgbiomas_g (nltest), gavglai_g (nltest), &
-             gavgscms_g (nltest),gleafmas_g (nltest),gleafmas_ns_g (nltest),gleafmas_s_g (nltest), &
-             bleafmas_g (nltest),stemmass_g (nltest),stemmass_ns_g (nltest),stemmass_s_g (nltest), &
-             rootmass_g (nltest),rootmass_ns_g (nltest),rootmass_s_g (nltest),litrmass_g (nltest), &
-             soilcmas_g (nltest),slai_g (nltest),ailcg_g (nltest),ailcb_g (nltest),veghght_g (nltest), &
-             rootdpth_g (nltest),roottemp_g (nltest),totcmass_g (nltest),tcanoacc_out_g (nltest), &
-             burnfrac_g (nltest),smfuncveg_g (nltest),lucemcom_g (nltest),lucltrin_g (nltest),lucsocin_g (nltest), &
-             lucemcomn_g (nltest),lucltrinn_g (nltest),lucsocinn_g (nltest), &
-             emit_co2_g (nltest),emit_ch4_g (nltest),ch4WetSpec_g (nltest),wetfdyn_g (nltest),ch4WetDyn_g (nltest), &
-             ch4soills_g (nltest),afrleaf_g (nltest,icc),afrstem_g (nltest,icc), &
-             afrroot_g (nltest,icc),lfstatus_g (nltest,icc),rmlvegrow_g (nltest,icc),anvegrow_g(nltest,icc), &
-             rmatctem_g (nltest,ignd),leafns2s_g (nltest),stemns2s_g (nltest),rootns2s_g (nltest), &
-             re_alloc_s2l_g(nltest),re_alloc_r2l_g(nltest),re_alloc_sr2l_g(nltest),bnf_tot_g (nltest),&
-             bnf_free_g (nltest),bnf_nat_g (nltest),bnf_ant_g (nltest), nh4_mass_g (nltest), no3_mass_g (nltest), &
-             nitrif_g(nltest), no_nit_g(nltest), no_denit_g(nltest), no_nitdenit_g(nltest), n2o_nit_g(nltest), &
-             n2o_denit_g(nltest), n2o_nitdenit_g(nltest), n2_denit_g(nltest), nvol_g(nltest), nleach_g(nltest), &
-             appl_fert_g(nltest), ndep_nh4_g(nltest), ndep_no3_g(nltest), ngleafmas_g (nltest), &
-             ngleafmas_ns_g (nltest), ngleafmas_s_g (nltest), nbleafmas_g (nltest), nstemmass_g (nltest), &
-             nstemmass_ns_g (nltest), nstemmass_s_g (nltest), nrootmass_g (nltest), nrootmass_ns_g (nltest), &
-             nrootmass_s_g (nltest),  nlitrmass_g (nltest), soilnmas_g (nltest), &
-             ndemand_wp_npp_g(nltest), nuptake_p_nh4_g(nltest), nuptake_p_no3_g(nltest), nuptake_a_actl_nh4_g(nltest), &
-             nuptake_a_actl_no3_g(nltest), nalloc_l_g(nltest), nalloc_s_g(nltest), nalloc_r_g(nltest), &
-             nresorped_s_g(nltest), nresorped_r_g(nltest), nre_alloc_s2l_g(nltest), nre_alloc_r2l_g(nltest), &
-             nleafns2s_g(nltest), nstemns2s_g(nltest), nrootns2s_g(nltest), nlitr_l_g(nltest), nlitr_s_g(nltest), &
-             nlitr_r_g(nltest), gl2bl_grass_nflux_g(nltest), c2n_l_g(nltest), c2n_s_g(nltest), c2n_r_g(nltest), &
-             c2n_wp_g(nltest), c2n_litr_g(nltest), c2n_humus_g(nltest), nhumtrs_g(nltest),nmineral_litr_g(nltest), &
-             nmineral_humus_g(nltest),nimmobil_nh4_g(nltest),nimmobil_no3_g(nltest), nvgbiomas_g(nltest), &
-             fNnetland_g(nltest) )
-
-    allocate(leaflitr_t (nltest,nmtest),tltrleaf_t (nltest,nmtest),tltrstem_t (nltest,nmtest),tltrroot_t (nltest,nmtest), &
-             ailcg_t (nltest,nmtest),ailcb_t (nltest,nmtest),rmatctem_t (nltest,nmtest,ignd),veghght_t (nltest,nmtest), &
-             rootdpth_t (nltest,nmtest),roottemp_t (nltest,nmtest),slai_t (nltest,nmtest),afrroot_t (nltest,nmtest), &
-             afrleaf_t (nltest,nmtest),afrstem_t (nltest,nmtest),laimaxg_t (nltest,nmtest),stemmass_t (nltest,nmtest), &
-             stemmass_ns_t(nltest,nmtest),stemmass_s_t(nltest,nmtest),vgbiomas_t(nltest,nmtest), &
-             nvgbiomas_t(nltest,nmtest), &
-             rootmass_t(nltest,nmtest),rootmass_ns_t (nltest,nmtest),rootmass_s_t (nltest,nmtest),litrmass_t (nltest,nmtest,ignd), &
-             gleafmas_t(nltest,nmtest),gleafmas_ns_t (nltest,nmtest),gleafmas_s_t (nltest,nmtest),bleafmas_t(nltest,nmtest), &
-             soilcmas_t(nltest,nmtest,ignd),emit_co2_t (nltest,nmtest),emit_ch4_t (nltest,nmtest),smfuncveg_t (nltest,nmtest), &
-             leafns2s_t(nltest,nmtest),stemns2s_t(nltest,nmtest),rootns2s_t (nltest,nmtest), &
-             re_alloc_s2l_t(nltest,nmtest),re_alloc_r2l_t(nltest,nmtest),re_alloc_sr2l_t(nltest,nmtest), &
-             bnf_tot_t(nltest,nmtest), &
-             bnf_free_t(nltest,nmtest),bnf_nat_t(nltest,nmtest),bnf_ant_t(nltest,nmtest), &
-             nh4_mass_t(nltest,nmtest),no3_mass_t(nltest,nmtest), &
-             nitrif_t(nltest,nmtest), no_nit_t(nltest,nmtest), no_denit_t(nltest,nmtest), no_nitdenit_t(nltest,nmtest), &
-             n2o_nit_t(nltest,nmtest), n2o_denit_t(nltest,nmtest), n2o_nitdenit_t(nltest,nmtest), n2_denit_t(nltest,nmtest), &
-             nvol_t(nltest,nmtest), nleach_t(nltest,nmtest), appl_fert_t(nltest,nmtest), ndep_nh4_t(nltest,nmtest), &
-             ndep_no3_t(nltest,nmtest),ngleafmas_t(nltest,nmtest),ngleafmas_ns_t(nltest,nmtest),ngleafmas_s_t(nltest,nmtest), &
-             nbleafmas_t(nltest,nmtest),nstemmass_t(nltest,nmtest),nstemmass_ns_t(nltest,nmtest),nstemmass_s_t(nltest,nmtest), &
-             nrootmass_t(nltest,nmtest),nrootmass_ns_t(nltest,nmtest), nrootmass_s_t(nltest,nmtest),soilnmas_t(nltest,nmtest), &
-             nlitrmass_t(nltest,nmtest), ndemand_wp_npp_t(nltest,nmtest), nuptake_p_nh4_t(nltest,nmtest), &
-             nuptake_p_no3_t(nltest,nmtest), nuptake_a_actl_nh4_t(nltest,nmtest), nuptake_a_actl_no3_t(nltest,nmtest), &
-             nalloc_l_t(nltest,nmtest), nalloc_s_t(nltest,nmtest), nalloc_r_t(nltest,nmtest), nresorped_s_t(nltest,nmtest), &
-             nresorped_r_t(nltest,nmtest), nre_alloc_s2l_t(nltest,nmtest), nre_alloc_r2l_t(nltest,nmtest), &
-             nleafns2s_t(nltest,nmtest), nstemns2s_t(nltest,nmtest), nrootns2s_t(nltest,nmtest), nlitr_l_t(nltest,nmtest), &
-             nlitr_s_t(nltest,nmtest), nlitr_r_t(nltest,nmtest), gl2bl_grass_nflux_t(nltest,nmtest), c2n_l_t(nltest,nmtest), &
-             c2n_s_t(nltest,nmtest), c2n_r_t(nltest,nmtest), c2n_wp_t(nltest,nmtest), c2n_litr_t(nltest,nmtest), &
-             c2n_humus_t(nltest,nmtest), nhumtrs_t(nltest,nmtest),nmineral_litr_t(nltest,nmtest), fNnetland_t(nltest,nmtest), &
-             nmineral_humus_t(nltest,nmtest),nimmobil_nh4_t(nltest,nmtest),nimmobil_no3_t(nltest,nmtest))
-
-
     ! First set the local variables to 0.
     gpp_g(:) = 0.0 ; npp_g(:) = 0.0 ; nep_g(:) = 0.0 ; nbp_g(:) = 0.0 ; autores_g(:) = 0.0
     hetrores_g(:) = 0.0 ; litres_g(:) = 0.0 ; socres_g(:) = 0.0 ; dstcemls_g(:) = 0.0
@@ -2348,7 +2263,7 @@ contains
     gleafmas_ns_t(:,:) = 0.0 ; gleafmas_s_t(:,:) = 0.0 ; emit_co2_t(:,:) = 0.0
     smfuncveg_t(:,:) = 0.0
     stemmass_ns_t(:,:) = 0.0 ; stemmass_s_t(:,:) = 0.0 ; emit_ch4_g(:) = 0.0
-    rootmass_ns_t(:,:) = 0.0 ; rootmass_s_t(:,:) = 0.0
+    rootmass_ns_t(:,:) = 0.0 ; rootmass_s_t(:,:) = 0.0 ; anvegrow_g = 0.0 ; laimaxg_t = 0.0 ; lfstatus_g = 0.0 ; 
 
     !> Aggregate to the tile avg vars:
     do i = 1,nltest
@@ -2910,43 +2825,6 @@ contains
       end if
     end if
 
-    ! Deallocate the grid average and tile average structures
-    deallocate(gpp_g,npp_g,nbp_g,socres_g,autores_g,litres_g,dstcemls3_g,litrfall_g , &
-               rml_g,rms_g,rg_g,leaflitr_g,tltrstem_g,tltrroot_g,nep_g,hetrores_g,dstcemls_g , &
-               humiftrs_g,rmr_g,tltrleaf_g,gavgltms_g,vgbiomas_g,gavglai_g,gavgscms_g,gleafmas_g , &
-               bleafmas_g,stemmass_g,rootmass_g,litrmass_g,soilcmas_g,slai_g,ailcg_g,ailcb_g,veghght_g , &
-               rootdpth_g,roottemp_g,totcmass_g,tcanoacc_out_g,burnfrac_g,smfuncveg_g , &
-               lucemcom_g,lucltrin_g,lucsocin_g,lucemcomn_g,lucltrinn_g,lucsocinn_g,emit_co2_g,emit_ch4_g,ch4WetSpec_g,wetfdyn_g,ch4WetDyn_g , &
-               ch4soills_g,afrleaf_g,afrstem_g,afrroot_g,lfstatus_g,rmlvegrow_g,anvegrow_g, &
-               gleafmas_ns_g ,gleafmas_s_g,stemmass_ns_g ,stemmass_s_g , &
-               rootmass_ns_g,rootmass_s_g,leafns2s_g,stemns2s_g,rootns2s_g,re_alloc_s2l_g,re_alloc_r2l_g , &
-               re_alloc_sr2l_g,bnf_tot_g,bnf_free_g,bnf_nat_g,bnf_ant_g,nh4_mass_g,no3_mass_g,nitrif_g,no_nit_g , &
-               no_denit_g,no_nitdenit_g,n2o_nit_g,n2o_denit_g,n2o_nitdenit_g,n2_denit_g,nvol_g,nleach_g , &
-               appl_fert_g,ndep_nh4_g,ndep_no3_g,ngleafmas_g ,ngleafmas_ns_g,ngleafmas_s_g,nbleafmas_g , &
-               nstemmass_g,nstemmass_ns_g,nstemmass_s_g,nrootmass_g,nrootmass_ns_g,nrootmass_s_g,nlitrmass_g, &
-               soilnmas_g,ndemand_wp_npp_g,nuptake_p_nh4_g,nuptake_p_no3_g,nuptake_a_actl_nh4_g, &
-               nuptake_a_actl_no3_g,nalloc_l_g,nalloc_s_g,nalloc_r_g,nresorped_s_g,nresorped_r_g , &
-               nre_alloc_s2l_g,nre_alloc_r2l_g,nlitr_l_g,nlitr_s_g,nlitr_r_g,gl2bl_grass_nflux_g,c2n_l_g , &
-               c2n_s_g,c2n_r_g,c2n_wp_g,c2n_litr_g,c2n_humus_g,nhumtrs_g,nmineral_litr_g,nmineral_humus_g , &
-               nimmobil_nh4_g,nimmobil_no3_g,fNnetland_g,nvgbiomas_g , &
-               rmatctem_g)
-
-    deallocate(leaflitr_t,tltrleaf_t,tltrstem_t,tltrroot_t,ailcg_t,ailcb_t,rmatctem_t,veghght_t , &
-               rootdpth_t,roottemp_t,slai_t,afrroot_t,afrleaf_t,afrstem_t,laimaxg_t,stemmass_t , &
-               gleafmas_ns_t,gleafmas_s_t,stemmass_ns_t,stemmass_s_t , &
-               rootmass_ns_t,rootmass_s_t,leafns2s_t,stemns2s_t,rootns2s_t,re_alloc_s2l_t,re_alloc_r2l_t , &
-               re_alloc_sr2l_t,bnf_tot_t,bnf_free_t,bnf_nat_t,bnf_ant_t,nh4_mass_t,no3_mass_t,nitrif_t , &
-               no_nit_t,no_denit_t,no_nitdenit_t,n2o_nit_t,n2o_denit_t,n2o_nitdenit_t,n2_denit_t , &
-               nvol_t,nleach_t,appl_fert_t,ndep_nh4_t,ndep_no3_t,ngleafmas_t,ngleafmas_ns_t , &
-               ngleafmas_s_t,nbleafmas_t ,nstemmass_t,nstemmass_ns_t,nstemmass_s_t,nrootmass_t , &
-               nrootmass_ns_t,nrootmass_s_t,nlitrmass_t,soilnmas_t,ndemand_wp_npp_t , &
-               nuptake_p_nh4_t,nuptake_p_no3_t,nuptake_a_actl_nh4_t,nuptake_a_actl_no3_t , &
-               nalloc_l_t,nalloc_s_t,nalloc_r_t,nresorped_s_t,nresorped_r_t,nre_alloc_s2l_t , &
-               nre_alloc_r2l_t,nlitr_l_t,nlitr_s_t,nlitr_r_t,gl2bl_grass_nflux_t , &
-               c2n_l_t,c2n_s_t,c2n_r_t,c2n_wp_t,c2n_litr_t,c2n_humus_t,nhumtrs_t, &
-               nmineral_litr_t,nmineral_humus_t,nimmobil_nh4_t,nimmobil_no3_t,nvgbiomas_t,fNnetland_t , &
-               rootmass_t,litrmass_t,gleafmas_t,bleafmas_t,soilcmas_t,emit_co2_t,emit_ch4_t,smfuncveg_t)
-
     end associate
   end subroutine ctem_daily_aw
   !! @}
@@ -2990,10 +2868,21 @@ contains
     real, dimension(1) :: timeStamp
     real, dimension(icc) :: pftExist
     real :: oneOverDPM
-    real, dimension(:), allocatable :: bulkLitterCarbon !< Temporary variable used to produce the bulk soil litter carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkSoilCarbon   !< Temporary variable used to produce the bulk soil carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkLitterResp   !< Temporary variable used to produce the bulk litter respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
-    real, dimension(:), allocatable :: bulkSoilResp     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkLitterCarbon_mo_g !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the grid level \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkSoilCarbon_mo_g   !< Temporary variable used to produce the bulk soil carbon quantity for output at the grid level \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkLitterResp_mo_g   !< Temporary variable used to produce the bulk litter respiration quantity for output at the grid level \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkSoilResp_mo_g     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the grid level \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(iccp1) :: bulkLitterCarbon_mo !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the monthly timestep \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkSoilCarbon_mo   !< Temporary variable used to produce the bulk soil carbon quantity for output at the monthly timestep \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkLitterResp_mo   !< Temporary variable used to produce the bulk litter respiration quantity for output at the monthly timestep \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(iccp1) :: bulkSoilResp_mo     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the monthly timestep \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(nmtest) :: bulkLitterCarbon_mo_t !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the tile level \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkSoilCarbon_mo_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the tile level  \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkLitterResp_mo_t   !< Temporary variable used to produce the bulk litter respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(nmtest) :: bulkSoilResp_mo_t     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the tile level \f$[kg C m^{-2} s^{-1}]\f$
+
 
     ! Associate names with variables defined in derived types.
 
@@ -4225,22 +4114,14 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo_g',timeStamp,'vcmax0',[vcmax0_mo_g(i)])
 
         ! Make the bulk litter and soil C pool and respiration temporary variables:
-        allocate(bulkLitterCarbon(1))
-        allocate(bulkSoilCarbon(1))
-        allocate(bulkLitterResp(1))
-        allocate(bulkSoilResp(1))
-        bulkLitterCarbon(1) = sum(litrmass_mo_g(i,:))
-        bulkSoilCarbon(1) = sum(soilcmas_mo_g(i,:))
-        bulkLitterResp(1) = sum(litres_mo_g(i,:))
-        bulkSoilResp(1) = sum(soilcres_mo_g(i,:))
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[bulkLitterCarbon])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[bulkSoilCarbon])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_g'  ,timeStamp,'rhLitter',[bulkLitterResp])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_g',timeStamp,'rhSoil',[bulkSoilResp])
-        deallocate(bulkLitterCarbon)
-        deallocate(bulkSoilCarbon)
-        deallocate(bulkLitterResp)
-        deallocate(bulkSoilResp)
+        bulkLitterCarbon_mo_g(1) = sum(litrmass_mo_g(i,:))
+        bulkSoilCarbon_mo_g(1) = sum(soilcmas_mo_g(i,:))
+        bulkLitterResp_mo_g(1) = sum(litres_mo_g(i,:))
+        bulkSoilResp_mo_g(1) = sum(soilcres_mo_g(i,:))
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_g',timeStamp,'cLitter',[bulkLitterCarbon_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_g',timeStamp,'cSoil',[bulkSoilCarbon_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_g'  ,timeStamp,'rhLitter',[bulkLitterResp_mo_g])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_g',timeStamp,'rhSoil',[bulkSoilResp_mo_g])
 
         if (transientOBSWETF .or. fixedYearOBSWETF /= - 9999) then
           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_mo_g' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_mo_g(i)])
@@ -4381,24 +4262,16 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,1:iccp1)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
-            allocate(bulkLitterCarbon(iccp1))
-            allocate(bulkSoilCarbon(iccp1))
-            allocate(bulkLitterResp(iccp1))
-            allocate(bulkSoilResp(iccp1))
             do k = 1,iccp1
-              bulkLitterCarbon(k) = sum(litrmass_mo(i,m,k,:))
-              bulkSoilCarbon(k) = sum(soilcmas_mo(i,m,k,:))
-              bulkLitterResp(k) = sum(litres_mo(i,m,k,:))
-              bulkSoilResp(k) = sum(soilcres_mo(i,m,k,:))
+              bulkLitterCarbon_mo(k) = sum(litrmass_mo(i,m,k,:))
+              bulkSoilCarbon_mo(k) = sum(soilcmas_mo(i,m,k,:))
+              bulkLitterResp_mo(k) = sum(litres_mo(i,m,k,:))
+              bulkSoilResp_mo(k) = sum(soilcres_mo(i,m,k,:))
             end do
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo',timeStamp,'cLitter',[bulkLitterCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo',timeStamp,'cSoil',[bulkSoilCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo'  ,timeStamp,'rhLitter',[bulkLitterResp])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[bulkSoilResp])
-            deallocate(bulkLitterCarbon)
-            deallocate(bulkSoilCarbon)
-            deallocate(bulkLitterResp)
-            deallocate(bulkSoilResp)
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo',timeStamp,'cLitter',[bulkLitterCarbon_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo',timeStamp,'cSoil',[bulkSoilCarbon_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo'  ,timeStamp,'rhLitter',[bulkLitterResp_mo])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[bulkSoilResp_mo])
 
             call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
             if (Ncycle_on) then
@@ -4466,27 +4339,18 @@ contains
             !call writeOutput1D(lonLocalIndex,latLocalIndex,'leafmass_mo_t',timeStamp,'cLeaf',[leafmass_mo_t(i,:)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
-            allocate(bulkLitterCarbon(nmtest))
-            allocate(bulkSoilCarbon(nmtest))
-            allocate(bulkLitterResp(nmtest))
-            allocate(bulkSoilResp(nmtest))
 
             do m = 1,nmtest
-              bulkLitterCarbon(m) = sum(litrmass_mo_t(i,m,:))
-              bulkSoilCarbon(m) = sum(soilcmas_mo_t(i,m,:))
-              bulkLitterResp(m) = sum(litres_mo_t(i,m,:))
-              bulkSoilResp(m) = sum(soilcres_mo_t(i,m,:))
+              bulkLitterCarbon_mo_t(m) = sum(litrmass_mo_t(i,m,:))
+              bulkSoilCarbon_mo_t(m) = sum(soilcmas_mo_t(i,m,:))
+              bulkLitterResp_mo_t(m) = sum(litres_mo_t(i,m,:))
+              bulkSoilResp_mo_t(m) = sum(soilcres_mo_t(i,m,:))
             end do
 
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_t',timeStamp,'cLitter',[bulkLitterCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_t',timeStamp,'cSoil',[bulkSoilCarbon])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_t'  ,timeStamp,'rhLitter',[bulkLitterResp])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_t',timeStamp,'rhSoil',[bulkSoilResp])
-
-            deallocate(bulkLitterCarbon)
-            deallocate(bulkSoilCarbon)
-            deallocate(bulkLitterResp)
-            deallocate(bulkSoilResp)
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_mo_t',timeStamp,'cLitter',[bulkLitterCarbon_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_mo_t',timeStamp,'cSoil',[bulkSoilCarbon_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_mo_t'  ,timeStamp,'rhLitter',[bulkLitterResp_mo_t])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo_t',timeStamp,'rhSoil',[bulkSoilResp_mo_t])
 
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_mo_t' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_mo_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_t' ,timeStamp,'wetlandFrac',[wetfdyn_mo_t(i,:)])
@@ -4628,10 +4492,21 @@ contains
     real, dimension(1) :: timeStamp
     real, dimension(icc) :: pftExist
     real, dimension(icc) :: fcancmxNoSeed
-    real, dimension(:), allocatable :: bulkLitterCarbon !< Temporary variable used to produce the bulk soil litter carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkSoilCarbon   !< Temporary variable used to produce the bulk soil carbon quantity for output \f$[kg C m^{-2}]\f$
-    real, dimension(:), allocatable :: bulkLitterResp   !< Temporary variable used to produce the bulk litter respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
-    real, dimension(:), allocatable :: bulkSoilResp     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(1) :: bulkLitterCarbon_yr_g !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the grid annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkSoilCarbon_yr_g   !< Temporary variable used to produce the bulk soil carbon quantity for output at the grid annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(1) :: bulkLitterResp_yr_g   !< Temporary variable used to produce the bulk litter respiration quantity for output at the grid annual scale \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(1) :: bulkSoilResp_yr_g     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the grid annual scale \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(iccp1) :: bulkLitterCarbon_yr !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the annual scale \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkSoilCarbon_yr   !< Temporary variable used to produce the bulk soil carbon quantity for output at the annual scale  \f$[kg C m^{-2}]\f$
+    real, dimension(iccp1) :: bulkLitterResp_yr   !< Temporary variable used to produce the bulk litter respiration quantity for output at the annual scale  \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(iccp1) :: bulkSoilResp_yr     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the annual scale  \f$[kg C m^{-2} s^{-1}]\f$
+
+    real, dimension(nmtest) :: bulkLitterCarbon_yr_t !< Temporary variable used to produce the bulk soil litter carbon quantity for output at the annual tile scale \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkSoilCarbon_yr_t   !< Temporary variable used to produce the bulk soil carbon quantity for output at the annual tile scale  \f$[kg C m^{-2}]\f$
+    real, dimension(nmtest) :: bulkLitterResp_yr_t   !< Temporary variable used to produce the bulk litter respiration quantity for output at the annual tile scale  \f$[kg C m^{-2} s^{-1}]\f$
+    real, dimension(nmtest) :: bulkSoilResp_yr_t     !< Temporary variable used to produce the bulk soil carbon respiration quantity for output at the annual tile scale  \f$[kg C m^{-2} s^{-1}]\f$
 
     real :: oneOverDPY
 
@@ -5845,22 +5720,14 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'soilCMasPerLay_yr_g',timeStamp,'cSoilperlay',[soilcmas_yr_g(i,:)])
 
       ! Make the bulk litter and soil C pool and respiration temporary variables:
-      allocate(bulkLitterCarbon(1))
-      allocate(bulkSoilCarbon(1))
-      allocate(bulkLitterResp(1))
-      allocate(bulkSoilResp(1))
-      bulkLitterCarbon(1) = sum(litrmass_yr_g(i,:))
-      bulkSoilCarbon(1) = sum(soilcmas_yr_g(i,:))
-      bulkLitterResp(1) = sum(litres_yr_g(i,:))
-      bulkSoilResp(1) = sum(soilcres_yr_g(i,:))
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_g',timeStamp,'cLitter',[bulkLitterCarbon])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_g',timeStamp,'cSoil',[bulkSoilCarbon])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_g'  ,timeStamp,'rhLitter',[bulkLitterResp])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_g',timeStamp,'rhSoil',[bulkSoilResp])
-      deallocate(bulkLitterCarbon)
-      deallocate(bulkSoilCarbon)
-      deallocate(bulkLitterResp)
-      deallocate(bulkSoilResp)
+      bulkLitterCarbon_yr_g(1) = sum(litrmass_yr_g(i,:))
+      bulkSoilCarbon_yr_g(1) = sum(soilcmas_yr_g(i,:))
+      bulkLitterResp_yr_g(1) = sum(litres_yr_g(i,:))
+      bulkSoilResp_yr_g(1) = sum(soilcres_yr_g(i,:))
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_g',timeStamp,'cLitter',[bulkLitterCarbon_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_g',timeStamp,'cSoil',[bulkSoilCarbon_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_g'  ,timeStamp,'rhLitter',[bulkLitterResp_yr_g])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_g',timeStamp,'rhSoil',[bulkSoilResp_yr_g])
 
       if (transientOBSWETF .or. fixedYearOBSWETF /= - 9999) then
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetSpec_yr_g' ,timeStamp,'wetlandCH4spec',[ch4WetSpec_yr_g(i)])
@@ -5962,27 +5829,17 @@ contains
 
 
           ! Make the bulk litter and soil C pool and respiration temporary variables:
-          allocate(bulkLitterCarbon(iccp1))
-          allocate(bulkSoilCarbon(iccp1))
-          allocate(bulkLitterResp(iccp1))
-          allocate(bulkSoilResp(iccp1))
-
           do k = 1,iccp1
-            bulkLitterCarbon(k) = sum(litrmass_yr(i,m,k,:))
-            bulkSoilCarbon(k) = sum(soilcmas_yr(i,m,k,:))
-            bulkLitterResp(k) = sum(litres_yr(i,m,k,:))
-            bulkSoilResp(k) = sum(soilcres_yr(i,m,k,:))
+            bulkLitterCarbon_yr(k) = sum(litrmass_yr(i,m,k,:))
+            bulkSoilCarbon_yr(k) = sum(soilcmas_yr(i,m,k,:))
+            bulkLitterResp_yr(k) = sum(litres_yr(i,m,k,:))
+            bulkSoilResp_yr(k) = sum(soilcres_yr(i,m,k,:))
           end do
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr',timeStamp,'cLitter',[bulkLitterCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr',timeStamp,'cSoil',[bulkSoilCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr'  ,timeStamp,'rhLitter',[bulkLitterResp])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[bulkSoilResp])
-
-          deallocate(bulkLitterCarbon)
-          deallocate(bulkSoilCarbon)
-          deallocate(bulkLitterResp)
-          deallocate(bulkSoilResp)
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr',timeStamp,'cLitter',[bulkLitterCarbon_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr',timeStamp,'cSoil',[bulkSoilCarbon_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr'  ,timeStamp,'rhLitter',[bulkLitterResp_yr])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[bulkSoilResp_yr])
         
           call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr'  ,timeStamp,'vcmax0',[vcmax0_yr(i,m,:)])
           if (Ncycle_on) then
@@ -6053,27 +5910,17 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_yr_t' ,timeStamp,'soilCH4cons',[ch4soills_yr_t(i,:)])
 
           ! Make the bulk litter and soil C pool and respiration temporary variables:
-          allocate(bulkLitterCarbon(nmtest))
-          allocate(bulkSoilCarbon(nmtest))
-          allocate(bulkLitterResp(nmtest))
-          allocate(bulkSoilResp(nmtest))
-
           do m = 1,nmtest
-            bulkLitterCarbon(m) = sum(litrmass_yr_t(i,m,:))
-            bulkSoilCarbon(m) = sum(soilcmas_yr_t(i,m,:))
-            bulkLitterResp(m) = sum(litres_yr_t(i,m,:))
-            bulkSoilResp(m) = sum(soilcres_yr_t(i,m,:))
+            bulkLitterCarbon_yr_t(m) = sum(litrmass_yr_t(i,m,:))
+            bulkSoilCarbon_yr_t(m) = sum(soilcmas_yr_t(i,m,:))
+            bulkLitterResp_yr_t(m) = sum(litres_yr_t(i,m,:))
+            bulkSoilResp_yr_t(m) = sum(soilcres_yr_t(i,m,:))
           end do
 
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_t',timeStamp,'cLitter',[bulkLitterCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_t',timeStamp,'cSoil',[bulkSoilCarbon])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_t'  ,timeStamp,'rhLitter',[bulkLitterResp])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_t',timeStamp,'rhSoil',[bulkSoilResp])
-
-          deallocate(bulkLitterCarbon)
-          deallocate(bulkSoilCarbon)
-          deallocate(bulkLitterResp)
-          deallocate(bulkSoilResp)
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litrmass_yr_t',timeStamp,'cLitter',[bulkLitterCarbon_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcmas_yr_t',timeStamp,'cSoil',[bulkSoilCarbon_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'litres_yr_t'  ,timeStamp,'rhLitter',[bulkLitterResp_yr_t])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr_t',timeStamp,'rhSoil',[bulkSoilResp_yr_t])
 
           if (Ncycle_on) then
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_yr_t',timeStamp,'bnf_tot',[bnf_tot_yr_t(i,:)])

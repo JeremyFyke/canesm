@@ -50,7 +50,7 @@ contains
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
-    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars
+    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
     use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classGatherPrep, classScatter
@@ -1524,7 +1524,7 @@ contains
       !end if   ! if (ctem_on)
   
       !     ctem initial preparation done
-  
+
     end if ! if (N == 0)
 
     N = N + 1

@@ -107,7 +107,7 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
+    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
     use outputManager, only : myDomain, writeStaticVars
 
     implicit none
@@ -118,7 +118,7 @@ contains
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
     integer, dimension(2) :: xpos, ypos
-    integer, dimension(:,:), allocatable :: nmarray
+    !integer, dimension(:,:), allocatable :: nmarray !probably eliminate S.R.C.
     integer :: lonloc, latloc, flattenedIndex, tempIndex
     character(30) :: row_bounds
 
@@ -335,7 +335,15 @@ contains
     end if
 
     !> Retrieve the number of soil layers (set ignd !)
-    ignd = ncGetDimLen(initid, 'layer')
+    testignd = ncGetDimLen(initid, 'layer')
+
+    IF (testignd /= ignd) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF SOIL LAYERS'
+      write(6, * ) ignd, 'set in classicParams.f90'
+      write(6, * ) testignd, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
     !! the 'Mask' variable is all land.
@@ -400,18 +408,43 @@ contains
       end if
     end if
 
-    nlat = 1
-
     !> To determine nmos, we use the largest number in the input file variable nmtest
     !! for the region we are running.
-    allocate(nmarray(myDomain%cntx,myDomain%cnty))
-    nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
-              count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    nmos = maxval(nmarray)
-    
-    !> Determine the size of ilg which is nlat times nmos
+    !allocate(nmarray(myDomain%cntx,myDomain%cnty)) !probably eliminate here and in init S.R.C.
+    !nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
+    !          count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
+    !testnmos = maxval(nmarray)
+    testnmos = ncGetDimLen(initid, 'tile')
 
-    ilg = nlat * nmos
+    IF (testnmos /= nmos) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF MOSAIC TILES'
+      write(6, * ) nmos, 'set in classicParams.f90'
+      write(6, * ) testnmos, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
+
+    !> implement two new checks for ican and icc
+
+    test2ican = ncGetDimLen(initid, 'ic')
+
+    IF (ican /= test2ican) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CLASS PFTs'
+      write(6, * ) ican, 'set in classicParams.f90'
+      write(6, * ) test2ican, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
+
+    test2icc = ncGetDimLen(initid, 'icc')
+
+    IF (icc /= test2icc) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CTEM PFTs'
+      write(6, * ) icc, 'set in classicParams.f90'
+      write(6, * ) test2icc, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Lastly, open some files so they are ready
 
@@ -657,7 +690,7 @@ contains
     tracerMossCMass   => tracer%mossCMassrot,           & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
     tracerMossLitrMass => tracer%mossLitrMassrot,       & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
     FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : Maximum fractional coverage of modelled 
-    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   :
     RSMNROT           => class_rot%RSMNROT,             & !< real, dimension(:,:,:) : 
     QA50ROT           => class_rot%QA50ROT,             & !< real, dimension(:,:,:) : 
     VPDAROT           => class_rot%VPDAROT,             & !< real, dimension(:,:,:) : 
@@ -726,7 +759,7 @@ contains
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+    ! FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos]) !S.R.C can probably remove
     ! The following four variables are not presently in use. Comment out read so not needed to be in input file.
     ! XSLPROT = ncGet2DVar(initid, 'XSLP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     ! GRKFROT = ncGet2DVar(initid, 'GRKF', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -2078,7 +2111,7 @@ contains
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
-    use classicParams, only : nmos
+    use classicParams, only : nmos, testnmos
     use generalUtils,  only : abandonCell
     use tracerModule, only : convertTracerUnits
 
@@ -2637,6 +2670,32 @@ contains
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
   end subroutine deallocInput
+
+  !! @}
+  ! ------------------------------------------------------------------------------------
+
+  !> \ingroup modelstatedrivers_read_initialfare
+  !! @{
+  !> Reads in fare before the model is zeroed
+  !> @author S.R.C.
+
+  subroutine read_initialfare (lonIndex,latIndex)
+
+    use classStateVars, only : class_rot
+    use classicParams,  only : nmos, nlat
+
+    implicit none
+
+    ! arguments
+    integer, intent(in) :: lonIndex, latIndex
+
+    associate(FAREROT => class_rot%FAREROT)
+
+    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+
+    end associate
+  end subroutine read_initialfare
+
   !! @}
   !> \namespace modelstatedrivers
   !> Central driver to read in, and write out all model state variables (replacing INI and CTM files)
