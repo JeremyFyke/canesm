@@ -408,12 +408,7 @@ contains
       end if
     end if
 
-    !> To determine nmos, we use the largest number in the input file variable nmtest
-    !! for the region we are running.
-    !allocate(nmarray(myDomain%cntx,myDomain%cnty)) !probably eliminate here and in init S.R.C.
-    !nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
-    !          count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    !testnmos = maxval(nmarray)
+    !> To determine testnmos, based on the tile dimension in init file
     testnmos = ncGetDimLen(initid, 'tile')
 
     IF (testnmos /= nmos) THEN
