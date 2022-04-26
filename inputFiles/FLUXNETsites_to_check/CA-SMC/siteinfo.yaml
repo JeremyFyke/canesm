@@ -1,0 +1,15 @@
+name: "CA-SMC"
+full_name: "Smith Creek"
+biome: "ENF"
+lon: -123.2522
+lat: 63.1534
+soilcolour: 18
+start: 2017
+end: 2019
+ZRFH: 20
+ZRFM: 20
+PFTs: "0.22 NdlEvgTr, 0.15 Sedge, 0.34 BdlEvgSh, 0.12 BdlDCoSh" # use same naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1767830"
+notes: ""

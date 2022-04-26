@@ -1,0 +1,15 @@
+name: "US-Prr"
+full_name: "Poker Flat Research Range Black Spruce Forest"
+biome: "ENF"
+lon: -147.4876
+lat: 65.1237
+soilcolour: 18
+start: 2011
+end: 2014
+ZRFH: 20
+ZRFM: 20
+PFTs: "0.2 NdlEvgTr, 0.24 Sedge, 0.14 BdlEvgSh, 0.13 BdlDCoSh" # use same naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1246153"
+notes: ""

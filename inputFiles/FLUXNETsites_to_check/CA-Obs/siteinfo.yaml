@@ -1,0 +1,15 @@
+name: "CA-Obs"
+full_name: "Saskatchewan-Western Boreal, Mature Black Spruce"
+biome: "ENF"
+lon: -105.1178
+lat: 53.9872
+soilcolour: 19
+start: 1999
+end: 2010
+ZRFH: 25
+ZRFM: 26
+PFTs: "0.9 NdlEvgTr, 0.1 NdlDcdTr" # use same naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1375198"
+notes: ""

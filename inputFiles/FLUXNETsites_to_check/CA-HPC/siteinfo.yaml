@@ -1,0 +1,15 @@
+name: "CA-HPC"
+full_name: "Havikpak Creek"
+biome: "ENF"
+lon: -133.5188
+lat: 68.3203
+soilcolour: 17
+start: 2016
+end: 2018
+ZRFH: 20
+ZRFM: 20
+PFTs: "0.15 NdlEvgTr, 0.04 GrassC3, 0.61 BdlEvgSh, 0.05 BdlDCoSh" # use same naming convention as in run_parameters.txt/model code.
+leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1773392"
+notes: ""
