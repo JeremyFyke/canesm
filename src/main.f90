@@ -55,7 +55,7 @@ contains
     integer :: IYEAR   !< Year of run
     integer :: N       !< Timestep counter
 
-    integer   :: lopcount ! xday, month1, month2,
+    integer   :: lopcount, m, i ! xday, month1, month2
 
     integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
 
@@ -128,6 +128,7 @@ contains
     ZDMROW           => class_rot%ZDMROW,               & !< real, dimension(:) : 
     ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
     ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
+    FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
 
     ! GAT:
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
@@ -183,7 +184,8 @@ contains
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 
-    !> Initialize variables in preparation for the run
+
+    !> Reset variables in preparation for the run
     call initRowVarsBioGeoChem
     call initRowVarsPhysics
     call resetAccVars(nlat, nmos)

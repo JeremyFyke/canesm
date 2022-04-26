@@ -4835,7 +4835,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="231" includeBareGround="false" dormant="true">
+        <variable id="231" includeBareGround="false" dormant="false">
             <standardName>passive ammonium uptake</standardName>
             <longName>Plant passive ammonium uptake</longName>
             <shortName>nuptake_p_nh4</shortName>
@@ -4883,7 +4883,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="232" includeBareGround="false" dormant="true">
+        <variable id="232" includeBareGround="false" dormant="false">
             <standardName>passive nitrate uptake</standardName>
             <longName>Plant passive nitrate uptake</longName>
             <shortName>nuptake_p_no3</shortName>
@@ -4931,7 +4931,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="233" includeBareGround="false" dormant="true">
+        <variable id="233" includeBareGround="false" dormant="false">
             <standardName>actual active ammonium uptake</standardName>
             <longName>Plant actual active ammonium uptake</longName>
             <shortName>nuptake_a_actl_nh4</shortName>
@@ -4979,7 +4979,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="234" includeBareGround="false" dormant="true">
+        <variable id="234" includeBareGround="false" dormant="false">
             <standardName>actual active nitrate uptake</standardName>
             <longName>Plant actual active nitrate uptake</longName>
             <shortName>nuptake_a_actl_no3</shortName>
@@ -5909,7 +5909,7 @@
                 <units>kg N m$^{-2} s${-1}$</units>
             </variant>
         </variable>
-        <variable id="256" includeBareGround="true" dormant="true">
+        <variable id="256" includeBareGround="true" dormant="false">
             <standardName>N mineralization from litter</standardName>
             <longName>N mineralization from litter to ammonium</longName>
             <shortName>nmineral_litr</shortName>
@@ -5951,7 +5951,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="257" includeBareGround="true" dormant="true">
+        <variable id="257" includeBareGround="true" dormant="false">
             <standardName>N mineralization from SOM</standardName>
             <longName>N mineralization from soil organic matter to ammonium</longName>
             <shortName>nmineral_humus</shortName>
@@ -5993,7 +5993,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="258" includeBareGround="true" dormant="true">
+        <variable id="258" includeBareGround="true" dormant="false">
             <standardName>NH4 immobilization</standardName>
             <longName>Nitrogen immobilization from ammonium to soil organic matter</longName>
             <shortName>nimmobil_nh4</shortName>
@@ -6035,7 +6035,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="259" includeBareGround="true" dormant="true">
+        <variable id="259" includeBareGround="true" dormant="false">
             <standardName>NO3 immobilization</standardName>
             <longName>Nitrogen immobilization from nitrate to soil organic matter</longName>
             <shortName>nimmobil_no3</shortName>
@@ -6312,8 +6312,8 @@
             </variant>
         </variable>
         <variable id="267" includeBareGround="false" dormant="false">
-            <standardName>nitrogen uptake</standardName>
-            <longName>Plant nitrogen uptake</longName>
+            <standardName>Total plant nitrogen uptake</standardName>
+            <longName>Total active+passive NH4+NO3 plant nitrogen uptake</longName>
             <shortName>nuptake</shortName>
             <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
             <variant>
