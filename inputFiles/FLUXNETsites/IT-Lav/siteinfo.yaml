@@ -10,6 +10,8 @@ ZRFH: 36
 ZRFM: 36
 PFTs: "0.85 NdlEvgTr, 0.15 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.18140/FLX/1440169"
 notes: "
 Mountain Region - Northern Italy
 

@@ -10,6 +10,8 @@ ZRFH: 4.5
 ZRFM: 4.5
 PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.18140/FLX/1440184"
 notes: "
 Steppe - Southern Siberia
 

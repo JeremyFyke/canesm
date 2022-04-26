@@ -10,6 +10,8 @@ ZRFH: 5
 ZRFM: 9
 PFTs: "42% NdlEvgTr, 18% NdlDcdTr, 18% BdlEvgSh, 12% BdlDCoSh, 6% GrassC3, 4% Sedge" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1436323"
 notes: "
 
 https://ameriflux.lbl.gov/sites/siteinfo/CA-WP1

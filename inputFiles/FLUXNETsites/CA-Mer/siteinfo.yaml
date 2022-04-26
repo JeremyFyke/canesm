@@ -10,6 +10,8 @@ ZRFH: 2
 ZRFM: 2
 PFTs: "40% BdlEvgSh, 10% BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "No DOIs available for CA-Mer"
 notes: "
 
 https://ameriflux.lbl.gov/sites/siteinfo/CA-Mer

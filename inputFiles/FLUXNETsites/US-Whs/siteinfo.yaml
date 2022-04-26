@@ -10,6 +10,8 @@ ZRFH: 2
 ZRFM: 4.5
 PFTs: "31 % BdlEvgSh, 20 % BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.17190/AMF/1246113"
 notes: " 
 Semiarid Chihuahuan Desert shrubland
 Elevation: 1370 m

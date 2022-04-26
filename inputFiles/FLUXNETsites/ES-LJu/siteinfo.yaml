@@ -10,6 +10,8 @@ ZRFH: 3
 ZRFM: 3
 PFTs: "31 % C3Grass, 11 % BdlEvgSh, 9 % BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "No DOIs available for ES-LJu"
 notes: "
 Mediterrranean Shrubland Plateau (Serrano-Ortiz et al., 2007) 25 km from the coast (southeast Spain)
 Elevation: 1600 m (Serrano-Ortiz et al., 2007)

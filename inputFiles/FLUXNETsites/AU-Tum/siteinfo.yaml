@@ -10,6 +10,8 @@ ZRFH: 71.5
 ZRFM: 71.5
 PFTs: "0.58 BdlEvgTr, 0.2646 GrassC3, 0.1554 GrassC4" # use same naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.18140/FLX/1440126"
 notes: "
 Temperate Eucalyptus forest and tropical wet/dry savanna - Australia
 

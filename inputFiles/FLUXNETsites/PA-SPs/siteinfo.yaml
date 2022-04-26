@@ -10,6 +10,8 @@ ZRFH: 3
 ZRFM: 3
 PFTs: "0.25 GrassC3, 0.75 GrassC4" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.18140/FLX/1440179"
 notes: "
 Tropical Grassland - Panama
 
