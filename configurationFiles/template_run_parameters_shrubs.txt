@@ -2,14 +2,15 @@
 
 ! In this header, the basic numbers of PFTs is listed. Below this initial namelist is the parameters for each PFT.
 
-! Number of PFTs considered by the physics subroutines. NOTE: The number specified here must match the data in your init netcdf file.
-ican = 5 ,
+! The three parameters below must not be set when the model is compiler in classicParams.f90 (near line 146)
+! Number of PFTs considered by the physics subroutines. This is just a test and must match the initialization file and classicParams.f90.
+testican = 5 ,
 
-! Number of CTEM level PFTs. NOTE: The number specified here must match the data in your init netcdf file.
-icc = 12 ,
+! Number of CTEM level PFTs. This is just a test and must match the initialization file and classicParams.f90.
+testicc = 12 ,
 
-! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT.
-l2max = 3 ,
+! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
+testl2max = 3 ,
 
 /
 
