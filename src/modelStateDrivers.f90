@@ -118,7 +118,6 @@ contains
     integer :: totlon, totlat, totsize
     integer, dimension(1) :: pos
     integer, dimension(2) :: xpos, ypos
-    !integer, dimension(:,:), allocatable :: nmarray !probably eliminate S.R.C.
     integer :: lonloc, latloc, flattenedIndex, tempIndex
     character(30) :: row_bounds
 
@@ -754,8 +753,7 @@ contains
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    !S.R.C this is read in earlier now in a seperate subroutine below called read_initialfare
-    ! FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
+    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     ! The following four variables are not presently in use. Comment out read so not needed to be in input file.
     ! XSLPROT = ncGet2DVar(initid, 'XSLP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     ! GRKFROT = ncGet2DVar(initid, 'GRKF', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -2666,31 +2664,6 @@ contains
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
   end subroutine deallocInput
-
-  !! @}
-  ! ------------------------------------------------------------------------------------
-
-  !> \ingroup modelstatedrivers_read_initialfare
-  !! @{
-  !> Reads in fare before the model is zeroed
-  !> @author S.R.C.
-
-  subroutine read_initialfare (lonIndex,latIndex)
-
-    use classStateVars, only : class_rot
-    use classicParams,  only : nmos, nlat
-
-    implicit none
-
-    ! arguments
-    integer, intent(in) :: lonIndex, latIndex
-
-    associate(FAREROT => class_rot%FAREROT)
-
-    FAREROT = ncGet2DVar(initid, 'FARE', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-
-    end associate
-  end subroutine read_initialfare
 
   !! @}
   !> \namespace modelstatedrivers
