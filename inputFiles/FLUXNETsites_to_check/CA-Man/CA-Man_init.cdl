@@ -31,6 +31,8 @@ variables:
 		ic:standard_name = "physics (CLASS) PFTs" ;
 	int icc(icc) ;
 		icc:standard_name = "biogeochemical (CTEM) PFTs" ;
+	int iccp1(iccp1) ;
+		iccp1:standard_name = "biogeochemical (CTEM) PFTs plus bareground" ;
 	int iccp2(iccp2) ;
 		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and land use change product pools" ;
 	int slope(slope) ;
@@ -429,8 +431,8 @@ variables:
 		tymaxlai:units = "m2/m2" ;
 
 // global attributes:
-		:title = "CLASSIC initialization file created from: CA-Man_vs13e.nml" ;
-		:creation_date = "20220305" ;
+		:title = "CLASSIC initialization file" ;
+		:creation_date = "20220428" ;
 data:
 // Longitude
 lon = -98.48081 ;
@@ -456,6 +458,10 @@ ic =
 // biogeochemical (CTEM) PFTs (icc)
 icc = 
 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 ;
+
+// biogeochemical (CTEM) PFTs plus bareground (iccp1)
+iccp1 = 
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ;
 
 // biogeochemical (CTEM) PFTs plus bareground and land use change product pools (iccp2)
 iccp2 = 
