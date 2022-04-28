@@ -411,8 +411,8 @@ variables:
 		peatSoilC:units = "kg C/m^2" ;
 
 // global attributes:
-		:title = "CLASSIC initialization file created from: /home/acrp001/mattFortier2019/code/CLASSIC/tools/initFileConverter/DE-Kli.INI" ;
-		:creation_date = "20190606" ;
+		:title = "CLASSIC initialization file" ;
+		:creation_date = "20220428" ;
 		:history = "Wed Jun 12 17:19:05 2019: ncks -4 ./rsfile.nc ./rsfile.nc" ;
 		:NCO = "4.4.2" ;
 		:row_bounds = "1 1" ;

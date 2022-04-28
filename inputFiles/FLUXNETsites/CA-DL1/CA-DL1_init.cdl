@@ -411,8 +411,8 @@ variables:
 		peatSoilC:units = "kg C/m^2" ;
 
 // global attributes:
-		:title = "CLASSIC initialization file created from: ../../../Gesa_DL/CA-DL1_shrub_v20200630.nml" ;
-		:creation_date = "20200701" ;
+		:title = "CLASSIC initialization file" ;
+		:creation_date = "20220428" ;
 data:
 // Longitude
 lon = 253.43 ;

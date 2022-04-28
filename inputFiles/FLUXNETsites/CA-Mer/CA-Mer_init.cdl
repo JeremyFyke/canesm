@@ -412,7 +412,7 @@ variables:
 
 // global attributes:
 		:title = "CLASSIC initialization file" ;
-		:creation_date = "20210322" ;
+		:creation_date = "20220428" ;
 		:row_bounds = "1 1" ;
 data:
 // Longitude

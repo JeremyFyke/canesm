@@ -412,7 +412,7 @@ variables:
 
 // global attributes:
 		:title = "CLASSIC initialization file based on Asaadi et al. Biogeosciences, 2018" ;
-		:creation_date = "20210209" ;
+		:creation_date = "20220428" ;
 		:history = "Wed Jun 12 17:19:14 2019: ncks -4 ./rsfile.nc ./rsfile.nc" ;
 		:NCO = "4.4.2" ;
 		:row_bounds = "1 1" ;

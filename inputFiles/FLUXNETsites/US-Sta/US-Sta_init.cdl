@@ -411,8 +411,8 @@ variables:
 		peatSoilC:units = "kg C/m^2" ;
 
 // global attributes:
-		:title = "CLASSIC initialization file created from: ../../../FLUXNET/Processed_sites/US-Sta/US-Sta.nml" ;
-		:creation_date = "20210106" ;
+		:title = "CLASSIC initialization file" ;
+		:creation_date = "20220428" ;
 data:
 // Longitude
 lon = -106.8024 ;
