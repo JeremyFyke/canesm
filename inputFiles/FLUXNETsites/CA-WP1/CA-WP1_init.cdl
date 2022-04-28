@@ -9,7 +9,6 @@ dimensions:
 	icc = 12 ;
 	iccp1 = 13 ;
 	iccp2 = 14 ;
-	months = 12 ;
 	slope = 8 ;
 variables:
 	double lon(lon) ;
@@ -406,9 +405,6 @@ variables:
 		fcol:_FillValue = -999. ;
 		fcol:long_name = "Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only" ;
 		fcol:units = "mol CO2/m2.s" ;
-	double months(months) ;
-		months:_FillValue = NaN ;
-		months:long_name = "Months" ;
 	double peatSoilC(tile, lat, lon) ;
 		peatSoilC:_FillValue = -999. ;
 		peatSoilC:long_name = "Peat soil C for peatland tiles" ;
@@ -446,7 +442,7 @@ icc =
 
 // biogeochemical (CTEM) PFTs plus bareground (iccp1)
 iccp1 = 
--2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647 ;
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ;
 
 // biogeochemical (CTEM) PFTs plus bareground and LUC product pools (iccp2)
 iccp2 = 
@@ -825,10 +821,6 @@ co2i2cs =
 
 // Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only
 fcol = 0.0 ;
-
-// Months (months)
-months = 
-1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ;
 
 // Peat soil C for peatland tiles
 peatSoilC = 194.93131694626874 ;
