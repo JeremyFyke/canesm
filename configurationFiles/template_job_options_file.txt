@@ -9,7 +9,8 @@
     readMetStartYear = 1850  ! First year of meteorological forcing to read in from the met file
     readMetEndYear = 1870    ! Last year of meteorological forcing to read in from the met file
     metLoop = 8 ,            ! no. of times to cycle over the read-in meteorology
-    leap = .false. ,         ! True if your meteorological forcing includes leap years
+    leap = .false. ,         ! True if your meteorological forcing includes leap years. Note: If you intend to turn on 
+                             ! fire and leap is true, you need to ensure your lightning file (LGHTFile) has leap days.
 
     allLocalTime = .false.,  !< If your gridded meteorology is relative to Greenwich then set this 
                              !! to false. If the meteorology is all in local time set it to true. To
@@ -164,7 +165,7 @@
     isnoalb = 0 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
-    alb4BandParamsFile = '',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
+    alb4BandParamsFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature
@@ -191,7 +192,7 @@
     output_directory = 'outputFiles' ,        !< Directory where the output netcdfs will be placed
     xmlFile = 'configurationFiles/outputVariableDescriptors.xml' ,  !< location of the xml file that outlines the possible netcdf output files
 
-    doperpftoutput = .true. ,   ! Switch for making extra output files that are at the per PFT level
+    doperpftoutput = .false. ,   ! Switch for making extra output files that are at the per PFT level
     dopertileoutput = .false. , ! Switch for making extra output files that are at the per tile level
 
     ! NOTE: the half hourly and daily output files will work for leap years OR metloop > 1 but not both of those
@@ -206,8 +207,9 @@
     JHHENDY = 1901 ,            ! simulation year (iyear) to stop writing the half-hourly output
 
     dodayoutput = .false. ,     ! Switch for making daily output files 
-    JDSTD = 20 ,                 ! day of the year to start writing the daily output
-    JDENDD = 30 ,              ! day of the year to stop writing the daily output
+    JDSTD = 20 ,                ! day of the year to start writing the daily output
+    JDENDD = 30 ,               ! day of the year to stop writing the daily output (NOTE: if you have leap = .true.,
+                                ! and you want all days written, this needs to be 366 to get the final day of the year written!)
     JDSTY = 1902 ,              ! simulation year (iyear) to start writing the daily output
                                 ! **If metLoop > 1, this must equal readMetStartYear**
                                 ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**

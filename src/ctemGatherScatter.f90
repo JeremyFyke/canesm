@@ -378,7 +378,7 @@ contains
                      gppvegrow, vcmax0row, nepvegrow, &
                      fcanrow, pftexistrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                     emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                     emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                      emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                      btermrow, ltermrow, mtermrow, &
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -472,7 +472,7 @@ contains
                      gppveggat, vcmax0gat, nepveggat, &
                      fcangat, pftexistgat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                     emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                     emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                      emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                      btermgat, ltermgat, mtermgat, &
                      nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -616,7 +616,7 @@ contains
     real, intent(out) :: emit_co2row(nlat,nmos,icc), emit_corow(nlat,nmos,icc), &
                          emit_ch4row(nlat,nmos,icc), emit_nmhcrow(nlat,nmos,icc), &
                          emit_h2row(nlat,nmos,icc), emit_noxrow(nlat,nmos,icc), &
-                         emit_n2orow(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
+                         emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                          emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
                          emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
                          burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
@@ -632,11 +632,11 @@ contains
     real, intent(out) :: gppvegrow(nlat,nmos,icc), nepvegrow(nlat,nmos,iccp1), &
                          nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                          autoresvegrow(nlat,nmos,icc), &
-                         leafns2srow(nlat,nmos,iccp1), stemns2srow(nlat,nmos,iccp1), &
-                         rootns2srow(nlat,nmos,iccp1), vcmax0row(nlat,nmos,icc), &
-                         re_alloc_s2lrow(nlat,nmos,iccp1), &
-                         re_alloc_r2lrow(nlat,nmos,iccp1), &
-                         re_alloc_sr2lrow(nlat,nmos,iccp1), &
+                         leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
+                         rootns2srow(nlat,nmos,icc), vcmax0row(nlat,nmos,icc), &
+                         re_alloc_s2lrow(nlat,nmos,icc), &
+                         re_alloc_r2lrow(nlat,nmos,icc), &
+                         re_alloc_sr2lrow(nlat,nmos,icc), &
                          litresvegrow(nlat,nmos,iccp2,ignd), &
                          soilcresvegrow(nlat,nmos,iccp2,ignd)
 
@@ -716,7 +716,7 @@ contains
     real, intent(in) :: emit_co2gat(ilg,icc), emit_cogat(ilg,icc), &
                         emit_ch4gat(ilg,icc), emit_nmhcgat(ilg,icc), &
                         emit_h2gat(ilg,icc), emit_noxgat(ilg,icc), &
-                        emit_n2ogat(ilg,icc), emit_pm25gat(ilg,icc), &
+                        emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                         emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
                         emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
                         burnvegfgat(ilg,icc), btermgat(ilg,icc), &
@@ -734,9 +734,9 @@ contains
     real, intent(in) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                         nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                         autoresveggat(ilg,icc), &
-                        leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                        rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                        re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                        leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                        rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                        re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                         vcmax0gat(ilg,icc), &
                         litresveggat(ilg,iccp2,ignd), &
                         soilcresveggat(ilg,iccp2,ignd)
@@ -1092,6 +1092,7 @@ contains
         emit_h2row(ilmos(k),jlmos(k),l)     = emit_h2gat(k,l)
         emit_noxrow(ilmos(k),jlmos(k),l)    = emit_noxgat(k,l)
         emit_n2orow(ilmos(k),jlmos(k),l)    = emit_n2ogat(k,l)
+        emit_nh3row(ilmos(k),jlmos(k),l)    = emit_nh3gat(k,l)
         emit_pm25row(ilmos(k),jlmos(k),l)   = emit_pm25gat(k,l)
         emit_tpmrow(ilmos(k),jlmos(k),l)    = emit_tpmgat(k,l)
         emit_tcrow(ilmos(k),jlmos(k),l)     = emit_tcgat(k,l)
@@ -1273,7 +1274,7 @@ contains
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                      gppveggat, nepveggat, nppveggat, vcmax0gat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                     emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                     emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                      emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                      btermgat, ltermgat, mtermgat, daylgat, dayl_maxgat, &
                      nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -1355,7 +1356,7 @@ contains
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                      gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                     emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                     emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                      emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                      btermrow, ltermrow, mtermrow, daylrow, dayl_maxrow, &
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -1504,7 +1505,7 @@ contains
     real, intent(out) :: emit_co2gat(ilg,icc), emit_cogat(ilg,icc), &
                          emit_ch4gat(ilg,icc), emit_nmhcgat(ilg,icc), &
                          emit_h2gat(ilg,icc), emit_noxgat(ilg,icc), &
-                         emit_n2ogat(ilg,icc), emit_pm25gat(ilg,icc), &
+                         emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                          emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
                          emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
                          burnvegfgat(ilg,icc), btermgat(ilg,icc), &
@@ -1522,9 +1523,9 @@ contains
     real, intent(out) :: gppveggat(ilg,icc), nepveggat(ilg,iccp1), &
                          nbpveggat(ilg,iccp1), hetroresveggat(ilg,iccp1), &
                          autoresveggat(ilg,icc), &
-                         leafns2sgat(ilg,iccp1), stemns2sgat(ilg,iccp1), &
-                         rootns2sgat(ilg,iccp1), re_alloc_s2lgat(ilg,iccp1), &
-                         re_alloc_r2lgat(ilg,iccp1), re_alloc_sr2lgat(ilg,iccp1), &
+                         leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
+                         rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
+                         re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
                          vcmax0gat(ilg,icc), &
                          litresveggat(ilg,iccp2,ignd), &
                          soilcresveggat(ilg,iccp2,ignd)
@@ -1603,7 +1604,7 @@ contains
     real, intent(in) :: emit_co2row(nlat,nmos,icc), emit_corow(nlat,nmos,icc), &
                         emit_ch4row(nlat,nmos,icc), emit_nmhcrow(nlat,nmos,icc), &
                         emit_h2row(nlat,nmos,icc), emit_noxrow(nlat,nmos,icc), &
-                        emit_n2orow(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
+                        emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                         emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
                         emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
                         burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
@@ -1940,6 +1941,7 @@ contains
         emit_h2gat(k,l)   = emit_h2row(ilmos(k),jlmos(k),l)
         emit_noxgat(k,l)  = emit_noxrow(ilmos(k),jlmos(k),l)
         emit_n2ogat(k,l)  = emit_n2orow(ilmos(k),jlmos(k),l)
+        emit_nh3gat(k,l)  = emit_nh3row(ilmos(k),jlmos(k),l)
         emit_pm25gat(k,l) = emit_pm25row(ilmos(k),jlmos(k),l)
         emit_tpmgat(k,l)  = emit_tpmrow(ilmos(k),jlmos(k),l)
         emit_tcgat(k,l)   = emit_tcrow(ilmos(k),jlmos(k),l)

@@ -426,7 +426,8 @@ contains
     logical                                     :: leapnow 
     integer, allocatable                        :: arrayDOYsplustwo(:)
 
-    associate(readMetStartYear  => c_switch%readMetStartYear)
+    associate(readMetStartYear  => c_switch%readMetStartYear, &
+              leap              => c_switch%leap)
       
     midday = shortSteps / 2 + 1
 
@@ -460,8 +461,12 @@ contains
       daylightIndYear(2,d,:) = daylightIndices(zenithAngYear(2,d,:),shortSteps)
     end do
 
-    call findLeapYears(readMetStartYear-1,leapnow,arrayDOYsplustwo(1))  ! We start on the last day of the year before since we have the extra day added on the start
-    
+    if (leap) then
+      call findLeapYears(readMetStartYear-1,leapnow,arrayDOYsplustwo(1))  ! We start on the last day of the year before since we have the extra day added on the start
+    else
+      arrayDOYsplustwo(1) = 365
+    end if 
+
     arrayDOYsplustwo(2:(ubound(arrayDOYsplustwo,1) - 1)) = arrayDOYs
     arrayDOYsplustwo(ubound(arrayDOYsplustwo,1)) = 365 !arbitrary, just need for padding for the padded day.
 

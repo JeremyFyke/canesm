@@ -40,7 +40,7 @@ contains
 
     use classicParams,    only : ignd, icc, ican, abszero, epszero, &
                                  l2max, kk, eta , eta_peat, kappa, &
-                                 kappa_peat, kn, lfespany, lfespany_peat, &
+                                 kappa_peat, kn, &
                                  fracbofg, specsla, abar, abar_peat, avertmas, &
                                  alpha, prcnslai, minslai, mxrtdpth, &
                                  albvis, albnir, classpfts, nol2pfts, &

@@ -24,7 +24,7 @@ subroutine denitrific(il1, il2, zbotw, isand, tbar, thliq, & ! In
   real,intent(in),dimension(ilg,ignd) :: zbotw           !< bottom of each soil layer, \f$m\f$ 
   real,intent(in),dimension(ilg,ignd) :: THLW            !< volumetric soil moisture at wilting point, \f$m^3 m^{-3}\f$
   real,intent(in),dimension(ilg,ignd) :: THFC            !< volumetric soil moisture at field capacity, \f$m^3 m^{-3}\f$
-  real,intent(in),dimension(ilg,iccp1) :: solctempavg    !< average soil temperature over soil layers in which denitrification occurs, K
+  real,intent(in),dimension(ilg) :: solctempavg          !< average soil temperature over soil layers in which denitrification occurs, K
   real,intent(inout),dimension(ilg,iccp1) :: no3_mass    !< NO3- for individual PFTs + bare soil, \f$g N m^{-2}\f$
   real,intent(out),dimension(ilg,iccp1) :: n2_denitveg   !< denitrification N2 loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$ 
   real,intent(out),dimension(ilg,iccp1) :: denitveg      !< denitrification flux from NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -81,10 +81,10 @@ subroutine denitrific(il1, il2, zbotw, isand, tbar, thliq, & ! In
   !! \f$ Q_{10}=1.44 +  0.56(tanh(0.075(46-T_{0.5m})))\f$ .
   do j = 1,iccp1
    do i = il1,il2
-      tempq10s(i,j) = solctempavg(i,j) - 273.16
+      tempq10s(i,j) = solctempavg(i) - 273.16
       soilcq10(i,j) = tanhq10(1) + tanhq10(2) * &
                       (tanh(tanhq10(3) * (tanhq10(4) - tempq10s(i,j))))
-      fdenit_t(i,j) = soilcq10(i,j)**((solctempavg(i,j) - 273.16 - topt_denit) / 10.)
+      fdenit_t(i,j) = soilcq10(i,j)**((solctempavg(i) - 273.16 - topt_denit) / 10.)
    end do ! loop 160
   end do ! loop 150
 
