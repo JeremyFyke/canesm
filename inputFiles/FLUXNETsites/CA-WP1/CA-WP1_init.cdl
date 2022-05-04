@@ -654,7 +654,7 @@ pandays =
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 3.0 ;
 
 // Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
-ipeatland = 1.0 ;
+ipeatland = 2.0 ;
 
 // C in moss biomass
 Cmossmas = 0.1252979724947084 ;

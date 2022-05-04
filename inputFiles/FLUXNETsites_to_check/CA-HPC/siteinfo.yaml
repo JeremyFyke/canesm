@@ -12,4 +12,12 @@ PFTs: "0.15 NdlEvgTr, 0.04 GrassC3, 0.61 BdlEvgSh, 0.05 BdlDCoSh" # use same nam
 leap: ".false." #.true. if the meteorology contains leap years
 peatland: "false"
 doi: "10.17190/AMF/1773392"
-notes: ""
+notes: "Southern Arctic boreal woodland (Picea mariana) site with sparse needleleaf vegetation > 2m, continuous permafrost 
+
+Vegetation IGBP:	ENF (Evergreen Needleleaf Forests: Lands dominated by woody vegetation with a percent cover >60% and height exceeding 2 meters. Almost all trees remain green all year. Canopy is never without green foliage.)
+
+Climate Koeppen:	Dfc (Subarctic: severe winter, no dry season, cool summer)
+Mean Annual Temp (°C):	-8.2
+Mean Annual Precip. (mm):	240.6
+Flux Species Measured:	CO2, CH4, H, H2O"
+principal_refs: "Oliver Sonnentag, Phil Marsh (2021), AmeriFlux BASE CA-HPC Havikpak Creek, Ver. 1-5, AmeriFlux AMP, (Dataset). https://doi.org/10.17190/AMF/1773392"
