@@ -1422,7 +1422,7 @@ contains
     !
     !> Update the meteorological forcing data for current time step
     !
-    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
+    call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
 #endif
 
     !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin

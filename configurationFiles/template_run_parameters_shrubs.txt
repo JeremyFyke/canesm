@@ -768,7 +768,6 @@ kn(13:15) = 0.50, 0.50, 0.00,
     k_redcoeff_vcmax = 0.01,   !< parameter describing reduction of V_cmax
     r_bnf_f = 0.0001,          !< rate parameter for free-living BNF; \f$g N kg C^{-1} day^{-1}\f$
     C_cost_bnf_s = 6.5,        !< unit C per unit N; \f$ g C g N^{-1}\f$
-    topt_bnf    = 25,          !< optimum temperature for BNF in degree C
     nvol_coeff  = 1.8,         !< coeff. for nitrogen volatilization
     nh3atm      = 3.E-7,       !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
     mu_nit      = 6.5E-4,      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
@@ -782,7 +781,7 @@ kn(13:15) = 0.50, 0.50, 0.00,
     mu_n2o_denit= 3.2E-2,      !< coeff. for N2O loss through denitrification
     denitswthrsh= 0.3,         !< soil wetness onset threshold for denitrification.
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
-                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
+                              !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
     nleach_coeff= 1.15E-3,     !< coeff. for nitrogen leaching
     coeff_a     = 0.04,        !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
     coeff_p_nh4 = 0.5,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
