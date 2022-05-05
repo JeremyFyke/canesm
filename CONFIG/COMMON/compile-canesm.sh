@@ -104,6 +104,13 @@ fi
 [[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
 
+# check that $runid=$runid_env
+if [[ $RUNID != $runid_env ]]; then
+  echo "ERROR: runid=$RUNID is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
+  exit 1
+fi
+
 #=========================
 # Set inherited variables
 #=========================
