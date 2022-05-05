@@ -415,6 +415,7 @@ contains
                      nuptakeveg_p_no3row, &
                      nuptakeveg_a_actl_nh4row, &
                      nuptakeveg_a_actl_no3row, &
+                     nuptakevegrow, &
                      nallocveg_lrow, nallocveg_srow, &
                      nallocveg_rrow, &
                      nresorpedveg_srow, nresorpedveg_rrow, &
@@ -423,13 +424,14 @@ contains
                      nleafns2svegrow, nstemns2svegrow, &
                      nrootns2svegrow, &
                      nlitrveg_lrow, nlitrveg_srow, &
-                     nlitrveg_rrow, &
+                     nlitrveg_rrow, nlitrvegrow, &
                      gl2bl_grass_nfluxrow, &
                      c2nveg_lrow, c2nveg_srow, c2nveg_rrow, &
                      c2nveg_wprow, c2nveg_litrrow, c2nveg_humusrow, &
                      nhumtrsvegrow, &
                      nmineralveg_litrrow, &
                      nmineralveg_humusrow, &
+                     netnmineralveg_row, &
                      nimmobilveg_nh4row, &
                      nimmobilveg_no3row, &
                      fNnetlandvegrow, redcoeff_vcmaxrow, &
@@ -509,6 +511,7 @@ contains
                      nuptakeveg_p_no3gat, &
                      nuptakeveg_a_actl_nh4gat, &
                      nuptakeveg_a_actl_no3gat, &
+                     nuptakeveggat, &
                      nallocveg_lgat, nallocveg_sgat, &
                      nallocveg_rgat, &
                      nresorpedveg_sgat,nresorpedveg_rgat, &
@@ -517,13 +520,14 @@ contains
                      nstemns2sveggat, &
                      nrootns2sveggat, nlitrveg_lgat, &
                      nlitrveg_sgat, &
-                     nlitrveg_rgat, &
+                     nlitrveg_rgat, nlitrveggat, &
                      gl2bl_grass_nfluxgat, c2nveg_lgat, &
                      c2nveg_sgat, c2nveg_rgat, c2nveg_wpgat, &
                      c2nveg_litrgat, c2nveg_humusgat, &
                      nhumtrsveggat, &
                      nmineralveg_litrgat, &
                      nmineralveg_humusgat, &
+                     netnmineralveg_gat, &
                      nimmobilveg_nh4gat, &
                      nimmobilveg_no3gat, &
                      fNnetlandveggat, redcoeff_vcmaxgat)
@@ -823,6 +827,7 @@ contains
                         nuptakeveg_p_no3gat(ilg,icc), &
                         nuptakeveg_a_actl_nh4gat(ilg,icc), &
                         nuptakeveg_a_actl_no3gat(ilg,icc), &
+                        nuptakeveggat(ilg,icc), &
                         nallocveg_lgat(ilg,icc), &
                         nallocveg_sgat(ilg,icc), &
                         nallocveg_rgat(ilg,icc), &
@@ -836,6 +841,7 @@ contains
                         nlitrveg_lgat(ilg,icc), &
                         nlitrveg_sgat(ilg,icc), &
                         nlitrveg_rgat(ilg,icc), &
+                        nlitrveggat(ilg,icc), &
                         gl2bl_grass_nfluxgat(ilg,icc), &
                         c2nveg_lgat(ilg,icc), c2nveg_sgat(ilg,icc), &
                         c2nveg_rgat(ilg,icc), c2nveg_wpgat(ilg,icc), &
@@ -843,6 +849,7 @@ contains
                         nhumtrsveggat(ilg,iccp1), &
                         nmineralveg_litrgat(ilg,iccp1), &
                         nmineralveg_humusgat(ilg,iccp1), &
+                        netnmineralveg_gat(ilg,iccp1), &
                         nimmobilveg_nh4gat(ilg,iccp1), &
                         nimmobilveg_no3gat(ilg,iccp1), &
                         fNnetlandveggat(ilg,iccp1)
@@ -876,6 +883,7 @@ contains
                          nuptakeveg_p_no3row(nlat,nmos,icc), &
                          nuptakeveg_a_actl_nh4row(nlat,nmos,icc), &
                          nuptakeveg_a_actl_no3row(nlat,nmos,icc), &
+                         nuptakevegrow(nlat,nmos,icc), &
                          nallocveg_lrow(nlat,nmos,icc), &
                          nallocveg_srow(nlat,nmos,icc), &
                          nallocveg_rrow(nlat,nmos,icc), &
@@ -889,6 +897,7 @@ contains
                          nlitrveg_lrow(nlat,nmos,icc), &
                          nlitrveg_srow(nlat,nmos,icc), &
                          nlitrveg_rrow(nlat,nmos,icc), &
+                         nlitrvegrow(nlat,nmos,icc), &
                          gl2bl_grass_nfluxrow(nlat,nmos,icc), &
                          c2nveg_lrow(nlat,nmos,icc), c2nveg_srow(nlat,nmos,icc), &
                          c2nveg_rrow(nlat,nmos,icc), c2nveg_wprow(nlat,nmos,icc), &
@@ -896,6 +905,7 @@ contains
                          nhumtrsvegrow(nlat,nmos,iccp1), &
                          nmineralveg_litrrow(nlat,nmos,iccp1), &
                          nmineralveg_humusrow(nlat,nmos,iccp1), &
+                         netnmineralveg_row(nlat,nmos,iccp1), &
                          nimmobilveg_nh4row(nlat,nmos,iccp1), &
                          nimmobilveg_no3row(nlat,nmos,iccp1), &
                          fNnetlandvegrow(nlat,nmos,iccp1), &
@@ -1069,6 +1079,7 @@ contains
         nuptakeveg_p_no3row(ilmos(k),jlmos(k),l) = nuptakeveg_p_no3gat(k,l)
         nuptakeveg_a_actl_nh4row(ilmos(k),jlmos(k),l) = nuptakeveg_a_actl_nh4gat(k,l)
         nuptakeveg_a_actl_no3row(ilmos(k),jlmos(k),l) = nuptakeveg_a_actl_no3gat(k,l)
+        nuptakevegrow(ilmos(k),jlmos(k),l) = nuptakeveggat(k,l)
         nallocveg_lrow(ilmos(k),jlmos(k),l) = nallocveg_lgat(k,l)
         nallocveg_srow(ilmos(k),jlmos(k),l) = nallocveg_sgat(k,l)
         nallocveg_rrow(ilmos(k),jlmos(k),l) = nallocveg_rgat(k,l)
@@ -1082,6 +1093,7 @@ contains
         nlitrveg_lrow(ilmos(k),jlmos(k),l)   = nlitrveg_lgat(k,l)
         nlitrveg_srow(ilmos(k),jlmos(k),l)   = nlitrveg_sgat(k,l)
         nlitrveg_rrow(ilmos(k),jlmos(k),l)   = nlitrveg_rgat(k,l)
+        nlitrvegrow(ilmos(k),jlmos(k),l)     = nlitrveggat(k,l)
         gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l) = gl2bl_grass_nfluxgat(k,l)
         redcoeff_vcmaxrow(ilmos(k),jlmos(k),l) = redcoeff_vcmaxgat(k,l)
         !         fire variables
@@ -1137,6 +1149,7 @@ contains
         nhumtrsvegrow(ilmos(k),jlmos(k),l) = nhumtrsveggat(k,l)
         nmineralveg_litrrow(ilmos(k),jlmos(k),l) = nmineralveg_litrgat(k,l)
         nmineralveg_humusrow(ilmos(k),jlmos(k),l) = nmineralveg_humusgat(k,l)
+        netnmineralveg_row(ilmos(k),jlmos(k),l) = netnmineralveg_gat(k,l)
         nimmobilveg_nh4row(ilmos(k),jlmos(k),l) = nimmobilveg_nh4gat(k,l)
         nimmobilveg_no3row(ilmos(k),jlmos(k),l) = nimmobilveg_no3gat(k,l)
         fNnetlandvegrow(ilmos(k),jlmos(k),l) = fNnetlandveggat(k,l)
@@ -1308,6 +1321,7 @@ contains
                      nuptakeveg_p_no3gat, &
                      nuptakeveg_a_actl_nh4gat, &
                      nuptakeveg_a_actl_no3gat, &
+                     nuptakeveggat, &
                      nallocveg_lgat, nallocveg_sgat, &
                      nallocveg_rgat, &
                      nresorpedveg_sgat, &
@@ -1317,12 +1331,13 @@ contains
                      nstemns2sveggat, &
                      nrootns2sveggat, nlitrveg_lgat, &
                      nlitrveg_sgat, nlitrveg_rgat, &
+                     nlitrveggat, &
                      gl2bl_grass_nfluxgat, &
                      c2nveg_lgat, c2nveg_sgat, c2nveg_rgat, &
                      c2nveg_wpgat, c2nveg_litrgat, c2nveg_humusgat, &
                      nhumtrsveggat, &
                      nmineralveg_litrgat, &
-                     nmineralveg_humusgat, nimmobilveg_nh4gat, &
+                     nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &
                      nimmobilveg_no3gat, &
                      fNnetlandveggat, redcoeff_vcmaxgat, &
                      ilmos, jlmos, iwmos, jwmos, &
@@ -1389,7 +1404,8 @@ contains
                      nuptakeveg_p_nh4row, &
                      nuptakeveg_p_no3row, &
                      nuptakeveg_a_actl_nh4row, &
-                     nuptakeveg_a_actl_no3row, nallocveg_lrow, &
+                     nuptakeveg_a_actl_no3row, &
+                     nuptakevegrow, nallocveg_lrow, &
                      nallocveg_srow, nallocveg_rrow, &
                      nresorpedveg_srow, &
                      nresorpedveg_rrow, nre_allocveg_s2lrow, &
@@ -1397,12 +1413,14 @@ contains
                      nleafns2svegrow, nstemns2svegrow, &
                      nrootns2svegrow, nlitrveg_lrow, &
                      nlitrveg_srow, nlitrveg_rrow, &
+                     nlitrvegrow, &
                      gl2bl_grass_nfluxrow, &
                      c2nveg_lrow, c2nveg_srow, c2nveg_rrow, &
                      c2nveg_wprow, c2nveg_litrrow, c2nveg_humusrow, &
                      nhumtrsvegrow, &
                      nmineralveg_litrrow, &
                      nmineralveg_humusrow, &
+                     netnmineralveg_row, &
                      nimmobilveg_nh4row, &
                      nimmobilveg_no3row, &
                      fNnetlandvegrow, redcoeff_vcmaxrow)
@@ -1679,6 +1697,7 @@ contains
                          nuptakeveg_p_no3gat(ilg,icc), &
                          nuptakeveg_a_actl_nh4gat(ilg,icc), &
                          nuptakeveg_a_actl_no3gat(ilg,icc), &
+                         nuptakeveggat(ilg,icc), &
                          nallocveg_lgat(ilg,icc), nallocveg_sgat(ilg,icc), &
                          nallocveg_rgat(ilg,icc), &
                          nresorpedveg_sgat(ilg,icc), &
@@ -1688,13 +1707,14 @@ contains
                          nleafns2sveggat(ilg,icc), nstemns2sveggat(ilg,icc), &
                          nrootns2sveggat(ilg,icc), &
                          nlitrveg_lgat(ilg,icc), nlitrveg_sgat(ilg,icc), &
-                         nlitrveg_rgat(ilg,icc), &
+                         nlitrveg_rgat(ilg,icc), nlitrveggat(ilg,icc), &
                          gl2bl_grass_nfluxgat(ilg,icc), c2nveg_lgat(ilg,icc), &
                          c2nveg_sgat(ilg,icc), c2nveg_rgat(ilg,icc), c2nveg_wpgat(ilg,icc), &
                          c2nveg_litrgat(ilg,iccp1), c2nveg_humusgat(ilg,iccp1), &
                          nhumtrsveggat(ilg,iccp1), &
                          nmineralveg_litrgat(ilg,iccp1), &
                          nmineralveg_humusgat(ilg,iccp1), &
+                         netnmineralveg_gat(ilg,iccp1), &
                          nimmobilveg_nh4gat(ilg,iccp1), &
                          nimmobilveg_no3gat(ilg,iccp1), &
                          fNnetlandveggat(ilg,iccp1), &
@@ -1727,6 +1747,7 @@ contains
                          nuptakeveg_p_no3row(nlat,nmos,icc), &
                          nuptakeveg_a_actl_nh4row(nlat,nmos,icc), &
                          nuptakeveg_a_actl_no3row(nlat,nmos,icc), &
+                         nuptakevegrow(nlat,nmos,icc), &
                          nallocveg_lrow(nlat,nmos,icc), &
                          nallocveg_srow(nlat,nmos,icc), &
                          nallocveg_rrow(nlat,nmos,icc), &
@@ -1740,6 +1761,7 @@ contains
                          nlitrveg_lrow(nlat,nmos,icc), &
                          nlitrveg_srow(nlat,nmos,icc), &
                          nlitrveg_rrow(nlat,nmos,icc), &
+                         nlitrvegrow(nlat,nmos,icc), &
                          gl2bl_grass_nfluxrow(nlat,nmos,icc), c2nveg_lrow(nlat,nmos,icc), &
                          c2nveg_srow(nlat,nmos,icc), c2nveg_rrow(nlat,nmos,icc), &
                          c2nveg_wprow(nlat,nmos,icc), c2nveg_litrrow(nlat,nmos,iccp1), &
@@ -1747,6 +1769,7 @@ contains
                          nhumtrsvegrow(nlat,nmos,iccp1), &
                          nmineralveg_litrrow(nlat,nmos,iccp1), &
                          nmineralveg_humusrow(nlat,nmos,iccp1), &
+                         netnmineralveg_row(nlat,nmos,iccp1), &
                          nimmobilveg_nh4row(nlat,nmos,iccp1), &
                          nimmobilveg_no3row(nlat,nmos,iccp1), & 
                          fNnetlandvegrow(nlat,nmos,iccp1), redcoeff_vcmaxrow(nlat,nmos,icc)
@@ -1918,6 +1941,7 @@ contains
         nuptakeveg_p_no3gat(k,l) = nuptakeveg_p_no3row(ilmos(k),jlmos(k),l)
         nuptakeveg_a_actl_nh4gat(k,l) = nuptakeveg_a_actl_nh4row(ilmos(k),jlmos(k),l)
         nuptakeveg_a_actl_no3gat(k,l) = nuptakeveg_a_actl_no3row(ilmos(k),jlmos(k),l)
+        nuptakeveggat(k,l) = nuptakevegrow(ilmos(k),jlmos(k),l)
         nallocveg_lgat(k,l) = nallocveg_lrow(ilmos(k),jlmos(k),l)
         nallocveg_sgat(k,l) = nallocveg_srow(ilmos(k),jlmos(k),l)
         nallocveg_rgat(k,l) = nallocveg_rrow(ilmos(k),jlmos(k),l)
@@ -1931,6 +1955,7 @@ contains
         nlitrveg_lgat(k,l)   = nlitrveg_lrow(ilmos(k),jlmos(k),l)
         nlitrveg_sgat(k,l)   = nlitrveg_srow(ilmos(k),jlmos(k),l)
         nlitrveg_rgat(k,l)   = nlitrveg_rrow(ilmos(k),jlmos(k),l)
+        nlitrveggat(k,l)   = nlitrvegrow(ilmos(k),jlmos(k),l)
         gl2bl_grass_nfluxgat(k,l) = gl2bl_grass_nfluxrow(ilmos(k),jlmos(k),l)
         redcoeff_vcmaxgat(k,l) = redcoeff_vcmaxrow(ilmos(k),jlmos(k),l)
         !         fire emission variables
@@ -1980,6 +2005,7 @@ contains
         nhumtrsveggat(k,l)  = nhumtrsvegrow(ilmos(k),jlmos(k),l)
         nmineralveg_litrgat(k,l) = nmineralveg_litrrow(ilmos(k),jlmos(k),l)
         nmineralveg_humusgat(k,l) = nmineralveg_humusrow(ilmos(k),jlmos(k),l)
+        netnmineralveg_gat(k,l) = netnmineralveg_row(ilmos(k),jlmos(k),l)
         nimmobilveg_nh4gat(k,l) = nimmobilveg_nh4row(ilmos(k),jlmos(k),l)
         nimmobilveg_no3gat(k,l) = nimmobilveg_no3row(ilmos(k),jlmos(k),l)
         fNnetlandveggat(k,l) = fNnetlandvegrow(ilmos(k),jlmos(k),l)
