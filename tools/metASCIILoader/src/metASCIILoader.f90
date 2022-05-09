@@ -45,8 +45,8 @@ contains
         
         ! Check if it is a fixed format old style file or a CSV. This uses MET in the name. This means 
         ! it can get confused by MET anywhere in the name!
-        if (index(inputFile,'MET') > 0) then
-          csvFileType=.false.
+        if (index(inputFile,'.MET') > 0) then
+         csvFileType=.false.
         end if 
           
         call getarg(2, charLon)
@@ -76,7 +76,7 @@ contains
           timesteps = timesteps + 1
         end do 
         11 rewind(10)
-        print*,timesteps
+        print*,timesteps,fileSize
         allocate(readinmet(timesteps))
         allocate(time(timesteps))
     end subroutine initializeData
