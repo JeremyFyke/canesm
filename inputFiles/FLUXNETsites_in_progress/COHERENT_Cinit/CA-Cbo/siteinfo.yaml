@@ -5,7 +5,7 @@ lon: -79.9333
 lat: 44.3167
 soilcolour: 14
 start: 1994
-end: 2020
+end: 2014
 ZRFH: 33.4
 ZRFM: 41
 PFTs: "0.17 NdlEvgTr, 0.83 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.

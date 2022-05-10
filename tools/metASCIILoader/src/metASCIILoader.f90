@@ -43,8 +43,8 @@ contains
 
         call getarg(1, inputFile)
         
-        ! Check if it is a fixed format old style file or a CSV. This uses MET in the name. This means 
-        ! it can get confused by MET anywhere in the name!
+        ! Check if it is a fixed format old style file or a CSV. This uses .MET in the suffix. This means 
+        ! it can get confused by .MET anywhere in the name!
         if (index(inputFile,'.MET') > 0) then
          csvFileType=.false.
         end if 
@@ -76,7 +76,7 @@ contains
           timesteps = timesteps + 1
         end do 
         11 rewind(10)
-        print*,timesteps,fileSize
+        print*,timesteps
         allocate(readinmet(timesteps))
         allocate(time(timesteps))
     end subroutine initializeData
@@ -273,6 +273,7 @@ contains
             call ncEndDef(fileId)
 
         else
+            print*,'metVar files already exist - careful this can lead to unexpected results in unintended.'
             fileId = ncOpen(filename, nf90_write)
         endif
 
