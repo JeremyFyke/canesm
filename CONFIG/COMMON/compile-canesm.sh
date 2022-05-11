@@ -92,6 +92,13 @@ fi
 [[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
 
+# check that $runid=$runid_env
+if [[ $RUNID != $runid_env ]]; then
+  echo "ERROR: runid=$RUNID is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
+  exit 1
+fi
+
 #=========================
 # Set inherited variables
 #=========================
@@ -209,9 +216,7 @@ if (( compile_diags == 1 )) ; then
 
         # compile
         make COMPILER_TEMPLATE=${make_template} \
-            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
-
-        echo "Compiling CanDIAG - DONE!"
+            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
     else
         echo "Using CanDIAG Reference Library..."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
