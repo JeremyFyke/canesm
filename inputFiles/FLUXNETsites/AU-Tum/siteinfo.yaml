@@ -5,11 +5,11 @@ lon: 148.1516
 lat: -35.6566
 soilcolour: 19
 start: 2001
-end: 2013
+end: 2014
 ZRFH: 71.5
 ZRFM: 71.5
 PFTs: "0.58 BdlEvgTr, 0.2646 GrassC3, 0.1554 GrassC4" # use same naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
 doi: "10.18140/FLX/1440126"
 notes: "
