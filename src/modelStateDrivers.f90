@@ -91,6 +91,7 @@ module modelStateDrivers
   integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
+  integer :: totlon,totlat                        !> Number of lons/lats in the init file.
 
 contains
 
@@ -115,7 +116,7 @@ contains
     ! Local vars
     real, allocatable, dimension(:,:) :: mask
     integer :: i, j
-    integer :: totlon, totlat, totsize
+    integer :: totsize
     integer, dimension(1) :: pos
     integer, dimension(2) :: xpos, ypos
     integer :: lonloc, latloc, flattenedIndex, tempIndex
@@ -2307,6 +2308,7 @@ contains
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
     use generalUtils,  only : parseTimeStamp, closeEnough
+    use outputManager, only : myDomain
 
     implicit none
 
@@ -2317,9 +2319,11 @@ contains
     integer, intent(in), optional :: projLonInd !< Longitude index of the cell for projected grid runs
     integer, intent(in), optional :: projLatInd !< Latitude index of the cell for projected grid runs
 
+
     real :: moStart, moEnd, domStart, domEnd !< Assumed start and end months and days of month
     real(r8) :: timeStart, timeEnd           !< Calculated start and end in the format:%Y%m%d.%f
     integer :: lengthOfFile
+    integer :: metlon,metlat
     integer :: lonloc, latloc, i
     real(r8), dimension(:), allocatable :: fileTime
     integer :: validTimestep
@@ -2416,7 +2420,14 @@ contains
       ! For projected grids, we use the index of the cells, not their coordinates.
       ! So the index has been passed in as a real, convert here to an integer.
       lonloc = projLonInd
-      latloc = projLatInd
+      latloc = projLatInd 
+      ! If the input met files are subsets of the domain, then the indices need to 
+      ! adjusted to match the correct columns/rows in the subsets. 
+      ! This is only the case if the lons or lats in the met files are less than in the init file.
+      metlon = ncGetDimLen(metFssId,'lon')
+      metlat = ncGetDimLen(metFssId,'lat')
+      if ( metlon < totlon ) lonloc = lonloc - myDomain%srtx + 1
+      if ( metlat < totlat ) latloc = latloc - myDomain%srty + 1
     end if
 
     ! Now read in the whole MET times series and store it for each variable
