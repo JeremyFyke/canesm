@@ -320,7 +320,7 @@ contains
 
           ! Calculate the soil matric potential for outputting
           PSI(I,M,J) = MAX(PSISROT(I,M,J) * (THLQROT(I,M,J) / (THPROT(I,M,J) - THICROT(i,m,j))) ** &
-                ( -BI(I,M,J)),PSISROT(I,M,J))
+                ( -BIROT(I,M,J)),PSISROT(I,M,J))
           PSI_grid(I,J) = PSI(I,M,J) * FAREROT(i,m)
 
         end do ! loop 550
