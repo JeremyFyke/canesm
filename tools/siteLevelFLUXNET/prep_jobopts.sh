@@ -71,7 +71,7 @@ for f in $inputs/*; do
     # Location of meteorological files is set based on whether or not the user is on HPC
     met_loc=$f
     if [ -n "$on_HPC" ] ; then
-      met_loc="/space/hall3/sitestore/eccc/crd/ccrp/scrd530/benchmark_classic/FLUXNET/FLUXNETsites/${current}"
+      met_loc="/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/benchmark_classic/CBC/sites/meteorology/${current}"
     fi
     
     # Replace all the meteorological files
