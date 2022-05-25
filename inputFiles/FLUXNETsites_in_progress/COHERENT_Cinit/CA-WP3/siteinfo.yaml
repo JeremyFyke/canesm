@@ -10,6 +10,9 @@ ZRFH: 3
 ZRFM: 2
 PFTs: "5%  BdlDCoSh, 47% Sedge" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "true"
+landscape_state: "undisturbed"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 A flat extreme-rich fen site dominated by sedge
 

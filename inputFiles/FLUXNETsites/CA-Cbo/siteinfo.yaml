@@ -11,6 +11,7 @@ ZRFM: 41
 PFTs: "0.17 NdlEvgTr, 0.83 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "undisturbed"
 doi: "10.17190/AMF/1854365"
 notes: "
 Mixed deciduous forest from natural regrowth in Ontario, Canada

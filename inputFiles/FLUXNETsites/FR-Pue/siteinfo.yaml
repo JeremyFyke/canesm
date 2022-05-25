@@ -11,6 +11,7 @@ ZRFM: 20
 PFTs: "1.0 BdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "disturbed"
 doi: "10.18140/FLX/1440164"
 notes: "
 Mediterranean Forest - Southern France

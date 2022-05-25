@@ -10,9 +10,12 @@ ZRFH: 20
 ZRFM: 20
 PFTs: "100% NdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "fire"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 
-- A a continental boreal forest, dominated by black spruce trees
+- A continental boreal forest, dominated by black spruce trees
 
 Vegetation:
 

@@ -11,6 +11,7 @@ ZRFM: 45
 PFTs: "1.00 NdlEvgTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "harvested"
 doi: "10.17190/AMF/1480300"
 notes: "
 Coastal Douglas-fir stand located on the east coast of Vancouver Island, BC, Canada

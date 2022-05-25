@@ -11,6 +11,7 @@ ZRFM: 41
 PFTs: "45% NdlEvgTr, 55% BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "undisturbed"
 doi: "10.17190/AMF/1245996"
 notes: "
 A typical boreal mixedwood forest in northeastern Ontario

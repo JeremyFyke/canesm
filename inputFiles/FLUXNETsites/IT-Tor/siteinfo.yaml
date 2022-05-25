@@ -11,6 +11,7 @@ ZRFM: 2.5
 PFTs: "1.0 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "undisturbed"
 doi: "10.18140/FLX/1440237"
 notes: "
 Grasslands - Northern Mountainous Italy

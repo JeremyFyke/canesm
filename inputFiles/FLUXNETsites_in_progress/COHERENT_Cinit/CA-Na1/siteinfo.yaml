@@ -10,6 +10,9 @@ ZRFH: 24
 ZRFM: 18
 PFTs: "95% NdlEvgTr, 5% BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "harvested"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 Mature balsam fir forest
 

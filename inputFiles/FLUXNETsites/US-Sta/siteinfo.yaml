@@ -11,6 +11,7 @@ ZRFM:  3.0
 PFTs: "18 % C3Grass, 18 % BdlEvgSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "undisturbed"
 doi: "10.17190/AMF/1246831"
 notes: " 
 Sagebrush steppe ecosystem

@@ -10,6 +10,9 @@ ZRFH: 15
 ZRFM: 15
 PFTs: "0.9 NdlEvgTr, 0.1 BdlEvgSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "harvest"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 
 Vegetation:

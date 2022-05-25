@@ -10,6 +10,9 @@ ZRFH: 1.8
 ZRFM: 2
 PFTs: "1% BdlDCoTr, 54% Sedge" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "true"
+landscape_state: "disturbed"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 
 Disturbed raised bog ecosystem (peat harvesting 1957 to 1963). Site has been restored and rewetted in 2007 by ditch blocking.

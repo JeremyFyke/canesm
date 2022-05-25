@@ -11,13 +11,15 @@ ZRFM: 35
 PFTs: "0.01 NdlEvgTr, 0.99 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "disturbed"
 doi: "10.18140/FLX/1440161"
 notes: "
 Temperate Oak Forest - Central Northern France
 
 Vegetation:
 
-- stand composed of: sessile oak (Quercus petraea, DCD BDL): 79% of basal area, hornbeam (Carpinus betulus, DCD BDL): 18% of basal area, dominates understory, Pinus sylvestris L., Sorbus torminalis, make up less than 3 % of basal area; put 1% to EVG NDL, Corylus avellana, Mespilus germanica 
+- stand composed of: sessile oak (Quercus petraea, DCD BDL): 79% of basal area, hornbeam (Carpinus betulus, DCD BDL): 18% of basal area, dominates understory,
+ Pinus sylvestris L., Sorbus torminalis, make up less than 3 % of basal area; put 1% to EVG NDL, Corylus avellana, Mespilus germanica 
 
 - dominant height: 25 m at age 100 year
 

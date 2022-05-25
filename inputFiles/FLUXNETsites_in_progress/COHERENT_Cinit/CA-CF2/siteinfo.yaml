@@ -10,6 +10,9 @@ ZRFH: 4.3
 ZRFM: 1.8
 PFTs: "55% Sedge" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "true"
+landscape_state: "undisturbed"
+doi: "10.3334/ORNLDAAC/1335"
 notes: "
 Peat development has occurred for over 6000 years in the area 
 

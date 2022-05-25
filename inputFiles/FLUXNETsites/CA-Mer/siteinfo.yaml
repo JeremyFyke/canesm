@@ -11,6 +11,7 @@ ZRFM: 2
 PFTs: "40% BdlEvgSh, 10% BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "true"
+landscape_state: "undisturbed"
 doi: "No DOIs available for CA-Mer"
 notes: "
 

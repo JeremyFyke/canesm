@@ -11,6 +11,7 @@ ZRFM: 17
 PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 peatland: "false"
+landscape_state: "undisturbed"
 doi: "10.18140/FLX/1440188"
 notes: "
 Savanna - Kruger National Park, South Africa
