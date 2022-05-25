@@ -11,7 +11,7 @@ ZRFM: 2.0
 PFTs: "70 % BdlEvgSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
-doi: "No DOIs available for IT-Noe"
+doi: "10.18140/FLX/1440171"
 notes: "
 Nature Reserve, Part of Capo Caccia peninsula in North-Western Sardinia (Papale et al., 2015); the site has a surface area of 1200 ha and is delimited by cliffs dropping into the sea on the north-western and western boundaries
 Elevation: 25 m

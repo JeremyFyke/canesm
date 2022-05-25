@@ -10,6 +10,8 @@ ZRFH: 28
 ZRFM: 28
 PFTs: "93% NdlEvgTr, 7% BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+doi: "10.18140/FLX/1440053"
 notes: "
 Plantation established in 1939 on a former sandy agricultural field
 

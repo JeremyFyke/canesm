@@ -11,7 +11,7 @@ ZRFM: 3.05
 PFTs: "23 % C3 grass" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
-doi: "No DOIs available for ES-Amo"
+doi: "10.18140/FLX/1440156"
 notes: "
 Dwarf shrubs
 Elevation: 65 m; slope: 2-6 %; SW orientation
