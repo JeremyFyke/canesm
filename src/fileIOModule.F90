@@ -62,9 +62,9 @@ contains
         ! call MPI_INFO_SET(info, "IBM_largeblock_io", "true", status) ! Obsolete and only for specific filesystems. EC, Sep, 2018.
         mode = ior(NF90_MPIIO, NF90_CLOBBER)
         mode = ior(mode, NF90_NETCDF4)
-        call checkNC(nf90_create_par(trim(fileName), mode, MPI_COMM_WORLD, info, ncCreate), tag = 'ncCreate(' // trim(filename) // ') ')
+        call checkNC(nf90_create_par(trim(fileName), mode, MPI_COMM_WORLD, info, ncCreate), tag = 'ncCreate(' // trim(filename) // ') -Is this an accessible location?')
 #else
-        call checkNC(nf90_create(trim(fileName), cmode, ncCreate), tag = 'ncCreate(' // trim(filename) // ') ')
+        call checkNC(nf90_create(trim(fileName), cmode, ncCreate), tag = 'ncCreate(' // trim(filename) // ') -Is this an accessible location?')
 #endif
   end function ncCreate
   !! @}

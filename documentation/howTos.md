@@ -8,7 +8,7 @@
 6. @ref windowsEndings
 7. @ref macrun
 8. @ref izrefsite
-
+9. @ref reff0
 
 ----
 
@@ -109,3 +109,28 @@ Note 2: It’s easy to set up vs code to work with the VM on mac using the instr
 # My site-level run fails with IZREF = 1 but is okay with IZREF = 2 {#izrefsite}
 
 Site-level runs should use IZREF = 1 with appropriate values of ZRFM and ZRFH for your site (described in @ref setupJobOpts). However it is possible, especially with CTEM (biogeochemistry) on that the vegetation will grow taller than ZRFM/ZRFH causing the model to crash. The model may simulate vegetation at the site taller than reality due to prior land use history at the site, model bias, etc. In this case you will need to raise the ZRFM/ZRFH heights to remain above the canopy. 
+
+# Strange compiler fail due to reff0 #reff0
+
+If you are compiling and you get a fail similar to below:
+
+        gfortran -O0 -g -fdefault-real-8 -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -JobjectFiles  -I/fs/ssm/hpco/exp/hdf5-netcdf4/serial/static/gnu-4.8.5/01/ubuntu-18.04-amd64-64/include -c src/fourBandAlbedo.f90 -o objectFiles/fourBandAlbedo.o
+          src/fourBandAlbedo.f90:79:67:
+
+                 GCGAT, REFF0_LAND, DELT, ILG, 1, NML, GCMIN, GCMAX)
+                                                                   1
+        Error: Type mismatch in argument ‘reff0’ at (1); passed REAL(4) to REAL(8)
+        src/fourBandAlbedo.f90:82:78:
+
+            call RDSWET(SNOGAT, WSNOGAT, REFGAT, GCGAT, REFF0_LAND, DELT, ILG, 1, NML)
+                                                                              1
+        Error: Type mismatch in argument ‘reff0’ at (1); passed REAL(4) to REAL(8)
+        src/fourBandAlbedo.f90:86:77:
+
+                 REFF0_LAND, DELT, ZSNMIN, ZSNMAX2, ILG, 1, NML, GCMIN, GCMAX)
+                                                                             1
+        Error: Type mismatch in argument ‘reff0’ at (1); passed REAL(4) to REAL(8)
+        Makefile:199: recipe for target 'objectFiles/fourBandAlbedo.o' failed
+        make: *** [objectFiles/fourBandAlbedo.o] Error 1
+
+It could be due to VSCode creating a `.mod` file in the `/src` directory. Remove any `.mod` files in `src` and recompile then the problem should resolve. It appears to be a bug in VSCode.

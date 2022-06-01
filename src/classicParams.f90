@@ -322,7 +322,7 @@ module classicParams
   real, dimension(kk) :: epsilons         !< Epsilon stem, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(kk) :: epsilonr         !< Epsilon root, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
   real, dimension(kk) :: rtsrmin          !< Minimum root:shoot ratio mostly for support and stability
-  real, dimension(kk) :: rtsrmin_peat          !< Peatland values for minimum root:shoot ratio mostly for support and stability 
+  real, dimension(kk) :: rtsrmin_peat     !< Peatland values for minimum root:shoot ratio mostly for support and stability 
   real, dimension(kk) :: aldrlfon         !< Allocation to leaves during leaf onset
   real, dimension(kk) :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
                                                       !! (NOT thoroughly tested, and using dynamic allocation is preferable)
@@ -423,8 +423,9 @@ module classicParams
 
   ! hetres parameters: ----------
 
-  real, dimension(kk) :: bsratelt     !< litter respiration rates at 15 c in in kg c/kg c.year
-  real, dimension(kk) :: bsratesc     !< soil carbon respiration rates at 15 c in kg c/kg c.year
+  real, dimension(kk) :: bsratelt     !< litter respiration rates at 15 C in in kg C/kg C.year
+  real, dimension(kk) :: bsratesc     !< soil carbon respiration rates at 15 C in kg C/kg C.year
+  real, dimension(kk) :: bsratesc_peat !< Peatland values for soil carbon respiration rates at 15 C in kg C/kg C.year
   real, dimension(4) :: tanhq10       !< Constants used in tanh formulation of respiration Q10 determination
   real :: alpha_hetres                !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
   real :: bsratelt_g                  !< bare ground litter respiration rate at 15 c in kg c/kg c.year
@@ -913,6 +914,7 @@ contains
         emif_bc, &
         bsratelt, &
         bsratesc, &
+        bsratesc_peat, &
         tanhq10, &
         alpha_hetres, &
         bsratelt_g, &

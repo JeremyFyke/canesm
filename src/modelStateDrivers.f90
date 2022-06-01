@@ -542,7 +542,6 @@ contains
     call checkTimeUnits(metPresId,metFilePres)  ! Check that the file has the expected time units      
     metPresVarName = ncGetVarName(metPresId)
 
-
     ! Lastly, create an output file for the model domain (FLND) so that it is readily
     ! accessible for plotting/processing model outputs.
     call writeStaticVars('sftlf', 'Percentage of the grid cell occupied by land (including lakes)', '%', mask * 100.)
