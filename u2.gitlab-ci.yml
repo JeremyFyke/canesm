@@ -1,0 +1,45 @@
+stages:
+    - lint
+    - setup
+    - build
+    - run
+    - test_output
+    - cleanup
+
+variables:
+    CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0
+    LINTER_ENV: py3_canesm-inf_v1
+
+before_script:
+    #- git submodule sync --recursive
+    #- git submodule update --init --recursive
+    - export PATH="${CONDA_PATH}/bin:$PATH"
+
+#lint:
+#    stage: lint
+#    script:
+#        - source activate $LINTER_ENV
+#        - cd CanAM 
+#        - python ../CCCma_tools/linter/fast.py
+
+# Define templates
+.setup_template: &setup_definition
+    stage: setup
+    script:
+        - echo $VAR1
+        - echo $VAR2
+        - echo $VAR3
+    
+test1:
+    variables:
+        VAR1: boo
+        VAR2: hoo
+        VAR3: zoo
+    <<: *setup_definition
+
+test2:
+    variables:
+        VAR1: car
+        VAR2: bar
+        VAR3: zar
+    <<: *setup_definition
