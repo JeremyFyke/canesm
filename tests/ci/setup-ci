@@ -1,9 +1,9 @@
 #!/bin/bash
-[[ -z $TEST_RUN_DIR ]]          || { echo "TEST_RUN_DIR must be defined"; exit 1; }
-[[ -z $SOURCE_DIR ]]            || { echo "SOURCE_DIR must be defined"; exit 1; }
-[[ -z $IDENTIFIER ]]            || { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $CONFIG ]]                || { echo "CONFIG must be defined"; exit 1; }
-[[ -z $RUNMODE ]]               || { echo "RUNMODE must be defined"; exit 1; }
-[[ -z $START_YEAR ]]            || { echo "START_YEAR must be defined"; exit 1; }
-[[ -z $RESTART_RUNID ]]         || { echo "RESTART_RUNID must be defined"; exit 1; }
-[[ -z $RESTART_BRANCH_TIME ]]   || { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }
+[[ -z $TEST_RUN_DIR ]]          && { echo "TEST_RUN_DIR must be defined"; exit 1; }
+[[ -z $CI_PROJECT_DIR ]]        && { echo "CI_PROJECT_DIR must be defined"; exit 1; }
+[[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
+[[ -z $CONFIG ]]                && { echo "CONFIG must be defined"; exit 1; }
+[[ -z $RUNMODE ]]               && { echo "RUNMODE must be defined"; exit 1; }
+[[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
+[[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
+[[ -z $RESTART_BRANCH_TIME ]]   && { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }

@@ -11,6 +11,7 @@ variables:
     CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0
     LINTER_ENV: py3_canesm-inf_v1
     TEST_RUN_DIR: ${HOME}/CanESM-CI-Runs
+    SOURCE_DIR: ${CI_PROJECT_DIR}
 
 before_script:
     - export PATH="${CONDA_PATH}/bin:$PATH"
@@ -35,10 +36,7 @@ init:
 .setup_template: &setup_definition
     stage: setup
     script:
-        - export IDENTIFIER CONFIG RUNMODE START_YEAR
-        - export RESTART_RUNID RESTART_BRANCH_TIME TEST_RUN_DIR
-        - export SOURCE_DIR=$CI_PROJECT_DIR
-        - ./tests/ci/setup-ci
+        - source ./tests/ci/setup-ci
     
 setup-ESM-piControl:
     variables:
