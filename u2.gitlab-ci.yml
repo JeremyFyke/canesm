@@ -1,4 +1,5 @@
 stages:
+    - init
     - lint
     - setup
     - build
@@ -9,11 +10,19 @@ stages:
 variables:
     CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0
     LINTER_ENV: py3_canesm-inf_v1
+    TEST_RUN_DIR: ${HOME}/CanESM-CI-Runs
 
 before_script:
-    #- git submodule sync --recursive
-    #- git submodule update --init --recursive
     - export PATH="${CONDA_PATH}/bin:$PATH"
+
+# attempt a merge of the desired branch
+# DEV STAGE:
+#   - just update the submodules
+init:
+    stage: init
+    script:
+        - git submodule sync --recursive
+        - git submodule update --init --recursive
 
 #lint:
 #    stage: lint
@@ -26,20 +35,24 @@ before_script:
 .setup_template: &setup_definition
     stage: setup
     script:
-        - echo $VAR1
-        - echo $VAR2
-        - echo $VAR3
+        - ./tests/ci/setup-ci
     
-test1:
+setup-ESM-piControl:
     variables:
-        VAR1: boo
-        VAR2: hoo
-        VAR3: zoo
+        IDENTIFIER: pict
+        CONFIG: ESM
+        RUNMODE: NEMO-AGCM-pi
+        START_YEAR: 6000
+        RESTART_RUNID: v510-pict
+        RESTART_BRANCH_TIME: 5999_m12
     <<: *setup_definition
 
-test2:
+setup-ESM-historical:
     variables:
-        VAR1: car
-        VAR2: bar
-        VAR3: zar
+        IDENTIFIER: hist
+        CONFIG: ESM
+        RUNMODE: NEMO-AGCM-hist
+        START_YEAR: 1850
+        RESTART_RUNID: v510-pict
+        RESTART_BRANCH_TIME: 5999_m12
     <<: *setup_definition
