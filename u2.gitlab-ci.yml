@@ -13,16 +13,18 @@ variables:
     SOURCE_DIR: ${CI_PROJECT_DIR}
 
 before_script:
+    - git submodule sync --recursive
+    - git submodule update --init --recursive
     - export PATH="${CONDA_PATH}/bin:$PATH"
 
 # attempt a merge of the desired branch
 # DEV STAGE:
 #   - just update the submodules
-init:
-    stage: init
-    script:
-        - git submodule sync --recursive
-        - git submodule update --init --recursive
+#init:
+#    stage: init
+#    script:
+#        - git submodule sync --recursive
+#        - git submodule update --init --recursive
 
 #lint:
 #    stage: lint

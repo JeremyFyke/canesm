@@ -8,7 +8,7 @@ set -ex
 [[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
 [[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
 [[ -z $RESTART_BRANCH_TIME ]]   && { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }
-RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA}
+RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 TEST_RUN_DIR=${HOME}/CanESM-CI-Runs
 
 # setup the test run's directory
