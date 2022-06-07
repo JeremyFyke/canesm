@@ -35,7 +35,10 @@ init:
 .setup_template: &setup_definition
     stage: setup
     script:
-        - source ./tests/ci/setup-ci
+        - export IDENTIFIER CONFIG RUNMODE START_YEAR
+        - export RESTART_RUNID RESTART_BRANCH_TIME TEST_RUN_DIR
+        - export SOURCE_DIR=$CI_PROJECT_DIR
+        - ./tests/ci/setup-ci
     
 setup-ESM-piControl:
     variables:
