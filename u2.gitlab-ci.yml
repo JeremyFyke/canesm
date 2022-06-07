@@ -35,7 +35,7 @@ init:
 .setup_template: &setup_definition
     stage: setup
     script:
-        - ./tests/ci/setup-ci
+        - source ./tests/ci/setup-ci
     
 setup-ESM-piControl:
     variables:
