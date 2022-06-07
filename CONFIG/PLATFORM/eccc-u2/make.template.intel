@@ -1,4 +1,4 @@
-# Make variables for the intel compiler 
+# Make variables for the intel compiler
 #=======================================
 
 # Fortran
@@ -20,9 +20,9 @@ FFLAGS_PIC = -fpic
 #   - Note: these are meant to allow for one off/easy additions of flags
 #           for specific components. If it decided that we want to apply
 #           them consistently, we make more evocative FFLAGS_* vars (as above)
-FFLAGS_CANDIAG = 
+FFLAGS_CANDIAG =
 
-# C 
+# C
 CC = cc
 ### add C flags as necessary
 CFLAGS =
@@ -31,8 +31,8 @@ CFLAGS =
 # Include Flags
 INCLUDEFLAGS_USR =
 
-# Linking Flags 
+# Linking Flags
 LDFLAGS_USR =
 LDFLAGS_NETCDF = $(shell nf-config --flibs)
-LDFLAGS_CANDIAG_PLT =-L/PATHU2 -lncarg -lncarg_gks -lncarg_c -lX11 -lXext -lXau -lXdmcp
+LDFLAGS_CANDIAG_PLT =-L/home/scrd102/cccma_libs/ncarg/lib -lncarg -lncarg_gks -lncarg_c -lX11 -lXext -lXau -lXdmcp -lcairo -lfreetype
 
