@@ -1,6 +1,6 @@
 #!/bin/bash
 set -ex
-[[ -z $TEST_RUN_DIR ]]          && { echo "TEST_RUN_DIR must be defined"; exit 1; }
+# set/check config vars
 [[ -z $SOURCE_DIR ]]            && { echo "SOURCE_DIR must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $CONFIG ]]                && { echo "CONFIG must be defined"; exit 1; }
@@ -8,9 +8,10 @@ set -ex
 [[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
 [[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
 [[ -z $RESTART_BRANCH_TIME ]]   && { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }
-mkdir -p $TEST_RUN_DIR
+RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA}
+TEST_RUN_DIR=${HOME}/CanESM-CI-Runs
 
 # setup the test run's directory
+mkdir -p $TEST_RUN_DIR
 cd $TEST_RUN_DIR
-RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA}
 setup-canesm runid=${RUNID} config=${CONFIG} repo=${SOURCE_DIR} fetch_method=copy

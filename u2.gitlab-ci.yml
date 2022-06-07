@@ -10,7 +10,6 @@ stages:
 variables:
     CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0
     LINTER_ENV: py3_canesm-inf_v1
-    TEST_RUN_DIR: ${HOME}/CanESM-CI-Runs
     SOURCE_DIR: ${CI_PROJECT_DIR}
 
 before_script:
