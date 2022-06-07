@@ -8,10 +8,31 @@ set -ex
 [[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
 [[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
 [[ -z $RESTART_BRANCH_TIME ]]   && { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }
+[[ -z $COMPUTE_SYSTEM ]]        && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 TEST_RUN_DIR=${HOME}/CanESM-CI-Runs
 
-# setup the test run's directory
+# setup the test run's directory and source the environment
 mkdir -p $TEST_RUN_DIR
 cd $TEST_RUN_DIR
 setup-canesm runid=${RUNID} config=${CONFIG} repo=${SOURCE_DIR} fetch_method=copy
+cd $RUNID
+source env_setup_file
+
+# set necessary configuration settings and then config the test run
+#   Notes:
+#       - we set run_start|stop_time and start|stop_time to be START_YEAR
+#           to get `config-canesm` to execute. In the run, we manually set
+#           the job stop date to execute a much shorter duration
+sed -i "s/^compute_system=.*/compute_system=${COMPUTE_SYSTEM}/" canesm.cfg
+sed -i "s/^run_start_time=.*/run_start_time=${START_YEAR}/" canesm.cfg
+sed -i "s/^run_stop_time=.*/run_stop_time=${START_YEAR}/" canesm.cfg
+sed -i "s/^start_time=.*/start_time=${START_YEAR}/" canesm.cfg
+sed -i "s/^stop_time=.*/stop_time=${START_YEAR}/" canesm.cfg
+sed -i "s/^runmode=.*/runmode=${RUMODE}/" canesm.cfg
+sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
+sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
+config-canesm
+
+# save the restarts
+save_restart_files
