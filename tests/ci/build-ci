@@ -2,7 +2,7 @@
 set -ex
 
 # source global ci config vars
-source ./tests/ci/ci-conf
+source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
 [[ -z $IDENTIFIER ]]    && { echo "IDENTIFIER must be defined"; exit 1; }

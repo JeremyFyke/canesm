@@ -1,7 +1,7 @@
 #!/bin/bash
 set -ex
 
-source ./tests/ci/ci-conf
+source ./tests/ci/ci.conf
 set +x; source activate $LINTER_ENV; set -x # avoid overly verbose conda output
 cd CanAM
 python ../CCCma_tools/linter/fast.py
