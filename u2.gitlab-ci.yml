@@ -64,6 +64,16 @@ build-ESM-piControl:
         CONFIG: ESM
     <<: *build_definition
 
+run-ESM-piControl:
+    variables:
+        IDENTIFIER: pict
+    <<: *run_definition
+
+run-ESM-historical:
+    variables:
+        IDENTIFIER: hist
+    <<: *run_definition
+
 setup-ESM-historical:
     variables:
         IDENTIFIER: hist
