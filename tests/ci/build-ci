@@ -1,4 +1,13 @@
 #!/bin/bash
+#
+#   BUILD CI
+#
+#       For a setup run, this script navigates to the
+#       run directory and compiles the executables using
+#       compile-canesm.sh. It then checks for the necessary
+#       executables and stores the compilation logs
+#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 
 # source global ci config vars

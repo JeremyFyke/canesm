@@ -1,0 +1,46 @@
+#!/bin/bash
+#PBS -j oe
+#PBS -l place=scatter
+#PBS -q development
+#PBS -W umask=022
+#PBS -S /bin/bash
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# RUN-CI.PBS
+#   
+#   Runs the model in batch mode.
+#
+#   This script inherits WRK_DIR, job_start_date, and job_stop_date from
+#   the submission script
+#
+#
+#   Notes:
+#       - we currently source the model_run.tsk file from maestro.. 
+#           while this DOES give us good testing of code that actually
+#           runs the model, it is very sequencer specific. 
+#               - it ALSO uses the nodefile hack
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+set -ex
+
+# setup the environment
+source ${WRK_DIR}/env_setup_file
+source ${WRK_DIR}/config/model_run_basefile_defaults.cfg
+source ${WRK_DIR}/config/canesm-shell-params.sh
+source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# set the necessary date params
+restart_date=$(increment_day $job_start_date -1)
+job_start_date_array=( ${job_start_date//-/ } )
+job_stop_date_array=( ${job_stop_date//-/ } )
+restart_date_array=( ${restart_date//-/ } )
+job_stop_year=$( strip_leading_zeros ${job_stop_date_array[0]} )
+job_stop_month=$( strip_leading_zeros ${job_stop_date_array[1]} )
+job_stop_day=$( strip_leading_zeros ${job_stop_date_array[2]} )
+job_start_year=$( strip_leading_zeros ${job_start_date_array[0]} )
+job_start_month=$( strip_leading_zeros ${job_start_date_array[1]} )
+job_start_day=$( strip_leading_zeros ${job_start_date_array[2]} )
+restart_year=$( strip_leading_zeros ${restart_date_array[0]} )
+restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
+restart_day=$( strip_leading_zeros ${restart_date_array[2]} )
+
+# run the model script!
+source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/model/model_loop/model_run.tsk

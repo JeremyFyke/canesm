@@ -1,4 +1,14 @@
 #!/bin/bash
+#
+#   SETUP CI
+#
+#       This script sets up a run using setup-canesm,
+#       and then configures the settings (via config-canesm)
+#       after making the necessary config changes. It
+#       then saves the restart files in prep for the run
+#       stage.
+#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 
 # source global ci config vars

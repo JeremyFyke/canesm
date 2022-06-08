@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+#   LINT CI
+#
+#       This script simply makes sure that CanAM meets
+#       required language standards.
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 
 source ./tests/ci/ci.conf
