@@ -26,7 +26,7 @@ cd $RUNID
 
 # turn off set -x output while environment is sourced as it 
 # will fill up the CI terminal
-set +x; source env_setup_file; set -x
+source env_setup_file 2> /dev/null
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set necessary configuration settings and then config the test run

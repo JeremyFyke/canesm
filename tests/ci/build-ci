@@ -11,16 +11,17 @@ source ./tests/ci/ci.conf
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
-#~~~~~~~~~~~~~~~~~~~~~~
-# setup run environment
-#~~~~~~~~~~~~~~~~~~~~~~
-cd $RUN_DIRECTORY
-set +x; source env_setup_file; set -x
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# attempt to build the executables for this run
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-compile-canesm.sh
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# On the build machine, navigate to the run directory, 
+#   source the environment, and build the executables
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+build_command="
+    cd $RUN_DIRECTORY
+    source env_setup_file
+    compile-canesm.sh
+    hostname
+"
+ssh $BUILD_MACH '$build_command'
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # check for executables and output log if any failures occurred
