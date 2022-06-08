@@ -47,6 +47,6 @@ backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' 
 resource_request="select=${phys_node}:ncpus=${backend_procs_per_node}:walltime=00:30:00"
 job_name=${RUNID}-model-run
 job_log=${CI_PROJECT_DIR}/${job_name}.log
-variables_to_pass_job="WRK_DIR=${RUN_DIR},job_start_date,job_stop_date"
+variables_to_pass_job="WRK_DIR=${RUN_DIRECTORY},job_start_date,job_stop_date"
 cp ${SOURCE_DIR}/tests/ci/run-ci.pbs .
-qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request 
+qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request run-ci.pbs
