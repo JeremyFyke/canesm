@@ -15,13 +15,11 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 # On the build machine, navigate to the run directory, 
 #   source the environment, and build the executables
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-build_command="
+ssh $BUILD_MACH << EOF
     cd $RUN_DIRECTORY
     source env_setup_file
     compile-canesm.sh
-    hostname
-"
-ssh $BUILD_MACH '$build_command'
+EOF
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # check for executables and output log if any failures occurred
