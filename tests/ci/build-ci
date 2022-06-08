@@ -48,14 +48,14 @@ function check_exec_list(){
             >&2 echo "$exe missing!"
         fi
     done
-    return execs_missing
+    return $execs_missing
 }
 
 # check for execs
 if (( need_agcm == 1 )); then
     check_exec_list $AGCM_EXECS || agcm_comp_errors=1
     if (( agcm_comp_errors == 1 )); then
-        >&2 echo "FAILURE IN AGCM COMPILATION!" 
+        >&2 echo "FAILURE IN AGCM COMPILATION!"
         compilation_errors=1
     fi
 fi
@@ -87,8 +87,11 @@ if (( need_agcm_diags == 1 )); then
 fi
 
 # store compilation logs
-mkdir ${CI_PROJECT_DIR}/compilation_logs_${RUNID}
-cp .compile-*.log ${CI_PROJECT_DIR}/compilation_logs_${RUNID}/
+log_storage_dir=${CI_PROJECT_DIR}/compilation_logs_${RUNID}
+mkdir $log_storage_dir
+for f in $(ls .compile-*.log); do
+    cp ${f} ${log_storage_dir}/${f#\.}
+done
 
 # lastly, throw non-zero exit status if anything failed
 if (( compilation_errors == 1 )); then
