@@ -8,8 +8,17 @@ source ./tests/ci/ci.conf
 [[ -z $IDENTIFIER ]]    && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]  && { echo "TEST_RUN_DIR must be defined"; exit 1; }
 [[ -z $BUILD_MACH ]]    && { echo "BUILD_MACH must be defined"; exit 1; }
+[[ -z $CONFIG ]]        && { echo "CONFIG must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
+OCEAN_EXECS="nemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_diag.exe nemo_diag_canoe.exe nemo_diag_cmoc.exe nemo_ice_rtd.exe nemo_physical_rtd.exe rebuild_nemo.exe rebuild_nemo_mpi.exe"
+AGCM_EXECS="canam.exe"
+COUPLER_EXECS="cancpl.exe"
+case $CONFIG in
+     ESM) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
+    AMIP) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
+    OMIP) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
+esac
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # On the build machine, navigate to the run directory, 
@@ -24,3 +33,64 @@ EOF
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # check for executables and output log if any failures occurred
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cd $RUN_DIRECTORY
+source env_setup_file 2> /dev/null
+compilation_errors=0
+exec_storage_dir=$(grep -Po --color=never '(?<=EXEC_STORAGE_DIR=).*' config/canesm-shell-params.sh)
+function check_exec_list(){
+    local exec_list=$@
+    local execs_missing=0
+    local true_path_exe
+    for exe in $exec_list; do
+        true_path_exe=$(readlink -e ${exec_storage_dir}/${exe})
+        if ! [[ -e $true_path_exe ]]; then
+            execs_missing=1
+            >&2 echo "$exe missing!"
+        fi
+    done
+    return execs_missing
+}
+
+# check for execs
+if (( need_agcm == 1 )); then
+    check_exec_list $AGCM_EXECS || agcm_comp_errors=1
+    if (( agcm_comp_errors == 1 )); then
+        >&2 echo "FAILURE IN AGCM COMPILATION!" 
+        compilation_errors=1
+    fi
+fi
+if (( need_coupler == 1 )); then
+    check_exec_list $COUPLER_EXECS || coupler_comp_errors=1
+    if (( coupler_comp_errors == 1 )); then
+        >&2 echo "FAILURE IN COUPLER COMPILATION!"
+        compilation_errors=1
+    fi
+fi
+if (( need_ocean == 1 )); then
+    check_exec_list $OCEAN_EXECS || ocean_comp_errors=1
+    if (( ocean_comp_errors == 1 )); then
+        >&2 echo "FAILURE IN OCEAN COMPILAION!"
+        compilation_errors=1
+    fi
+fi
+if (( need_agcm_diags == 1 )); then
+    true_agcm_diag_bin_path=$(readlink -e ${exec_storage_dir}/bin_diag)
+    true_ref_agcm_diag_path=$(readlink -e $CANDIAG_REF_PATH)
+    if ! [[ -d $true_agcm_diag_bin_path ]]; then
+        # this isn't a robust check - should be improved
+        >&2 echo "FAILED TO PRODUCE ANY AGCM DIAG BINS!"
+        compilation_errors=1
+    fi
+    if ! [[ $true_agcm_diag_bin_path/ == $true_ref_agcm_diag_path/* ]]; then
+        >&2 echo "Warning: Reference CanDIAG library not used!"
+    fi
+fi
+
+# store compilation logs
+mkdir ${CI_PROJECT_DIR}/compilation_logs_${RUNID}
+cp .compile-*.log ${CI_PROJECT_DIR}/compilation_logs_${RUNID}/
+
+# lastly, throw non-zero exit status if anything failed
+if (( compilation_errors == 1 )); then
+    exit 1
+fi

@@ -34,6 +34,10 @@ before_script:
     stage: build
     script:
         - source ./tests/ci/build-ci
+    artifacts:
+        paths:
+            - compilation_logs_*
+        expire_in: 1 week
     
 setup-ESM-piControl:
     variables:
@@ -48,6 +52,7 @@ setup-ESM-piControl:
 build-ESM-piControl:
     variables:
         IDENTIFIER: pict
+        CONFIG: ESM
     <<: *build_definition
 
 setup-ESM-historical:
@@ -63,4 +68,5 @@ setup-ESM-historical:
 build-ESM-historical:
     variables:
         IDENTIFIER: hist
+        CONFIG: ESM
     <<: *build_definition
