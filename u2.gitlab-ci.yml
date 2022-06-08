@@ -7,38 +7,34 @@ stages:
     - test_output
     - cleanup
 
-variables:
-    CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0
-    LINTER_ENV: py3_canesm-inf_v1
-    SOURCE_DIR: ${CI_PROJECT_DIR}
-    COMPUTE_SYSTEM: hall5
-
 before_script:
     - git submodule sync --recursive
     - git submodule update --init --recursive
     - export PATH="${CONDA_PATH}/bin:$PATH"
 
-# attempt a merge of the desired branch
-# DEV STAGE:
-#   - just update the submodules
+# Attempt a merge of the desired branch
 #init:
 #    stage: init
 #    script:
 #        - git submodule sync --recursive
 #        - git submodule update --init --recursive
 
+# Make sure CanAM passes linter standards
 #lint:
 #    stage: lint
 #    script:
-#        - source activate $LINTER_ENV
-#        - cd CanAM 
-#        - python ../CCCma_tools/linter/fast.py
+#        - source ./tests/ci/lint-ci
 
 # Define templates
 .setup_template: &setup_definition
     stage: setup
     script:
         - source ./tests/ci/setup-ci
+
+.build_template: &build_definition
+    stage: build
+    script:
+        - source ./tests/ci/build-ci
     
 setup-ESM-piControl:
     variables:
@@ -50,6 +46,11 @@ setup-ESM-piControl:
         RESTART_BRANCH_TIME: 5999_m12
     <<: *setup_definition
 
+build-ESM-piControl:
+    variables:
+        IDENTIFIER: pict
+    <<: *build_definition
+
 setup-ESM-historical:
     variables:
         IDENTIFIER: hist
@@ -59,3 +60,8 @@ setup-ESM-historical:
         RESTART_RUNID: v510-pict
         RESTART_BRANCH_TIME: 5999_m12
     <<: *setup_definition
+
+build-ESM-historical:
+    variables:
+        IDENTIFIER: hist
+    <<: *build_definition
