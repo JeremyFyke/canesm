@@ -7,11 +7,9 @@
 #define explvol
 
 !   ---- Set the (possible) use of modeling inland lakes.
-!   ---- These two choices are mutually exclusive and an abort condition in
-!   ---- the model checks for this. In addition, neither should be set if not
-!   ---- running with a lake tile and an abort condition in the model checks
-!   ---- for this also.
-#undef flake
+!   ---- It should not be set if not running
+!   ---- with a lake tile and an abort condition in the 
+!   ---- model checks for this also.
 #define cslm
 
 !   ---- Set the use of McICA
