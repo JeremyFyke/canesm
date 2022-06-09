@@ -17,13 +17,13 @@ source ./tests/ci/ci.conf
 [[ -z $IDENTIFIER ]]    && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]  && { echo "TEST_RUN_DIR must be defined"; exit 1; }
 [[ -z $BUILD_MACH ]]    && { echo "BUILD_MACH must be defined"; exit 1; }
-[[ -z $CONFIG ]]        && { echo "CONFIG must be defined"; exit 1; }
+[[ -z $RUN_CONFIG ]]    && { echo "RUN_CONFIG must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 OCEAN_EXECS="nemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_diag.exe nemo_diag_canoe.exe nemo_diag_cmoc.exe nemo_ice_rtd.exe nemo_physical_rtd.exe rebuild_nemo.exe rebuild_nemo_mpi.exe"
 AGCM_EXECS="canam.exe"
 COUPLER_EXECS="cancpl.exe"
-case $CONFIG in
+case $RUN_CONFIG in
      ESM) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
     AMIP) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
     OMIP) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;

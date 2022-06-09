@@ -17,7 +17,7 @@ source ./tests/ci/ci.conf
 # check for necessary config vars and set downstream ones
 [[ -z $SOURCE_DIR ]]            && { echo "SOURCE_DIR must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $CONFIG ]]                && { echo "CONFIG must be defined"; exit 1; }
+[[ -z $RUN_CONFIG ]]            && { echo "RUN_CONFIG must be defined"; exit 1; }
 [[ -z $RUNMODE ]]               && { echo "RUNMODE must be defined"; exit 1; }
 [[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
 [[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
@@ -31,7 +31,7 @@ RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 mkdir -p $TEST_RUN_DIR
 cd $TEST_RUN_DIR
-setup-canesm runid=${RUNID} config=${CONFIG} repo=${SOURCE_DIR} fetch_method=copy
+setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${SOURCE_DIR} fetch_method=copy
 cd $RUNID
 
 # turn off set -x output while environment is sourced as it 

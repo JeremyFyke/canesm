@@ -53,7 +53,7 @@ before_script:
 setup-ESM-piControl:
     variables:
         IDENTIFIER: pict
-        CONFIG: ESM
+        RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 6000
         RESTART_RUNID: v510-pict
@@ -63,7 +63,7 @@ setup-ESM-piControl:
 build-ESM-piControl:
     variables:
         IDENTIFIER: pict
-        CONFIG: ESM
+        RUN_CONFIG: ESM
     <<: *build_definition
 
 run-ESM-piControl:
@@ -79,7 +79,7 @@ run-ESM-historical:
 setup-ESM-historical:
     variables:
         IDENTIFIER: hist
-        CONFIG: ESM
+        RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-hist
         START_YEAR: 1850
         RESTART_RUNID: v510-pict
@@ -89,5 +89,5 @@ setup-ESM-historical:
 build-ESM-historical:
     variables:
         IDENTIFIER: hist
-        CONFIG: ESM
+        RUN_CONFIG: ESM
     <<: *build_definition
