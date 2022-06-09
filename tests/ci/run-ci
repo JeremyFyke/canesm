@@ -26,27 +26,42 @@ source ./tests/ci/ci.conf
 [[ -z $DAYS_TO_RUN ]]       && { echo "DAYS_TO_RUN must be defined"; exit 1; }
 [[ -z $COMPUTE_SYSTEM ]]    && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
 [[ -z $SOURCE_DIR ]]        && { echo "SOURCE_DIR must be defined"; exit 1; }
+[[ -z $CI_SCRATCH_SPACE ]]  && { echo "CI_SCRATCH_SPACE must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Determine run parameters
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Determine run parameters/qsub arguments
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cd $RUN_DIRECTORY
 source env_setup_file 2> /dev/null
 source config/canesm-shell-params.sh 2> /dev/null
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
+backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
+resource_request="select=${phys_node}:ncpus=${backend_procs_per_node}:walltime=00:30:00"    # see note above about resources
 job_start_date=$run_start_date
 job_stop_date=$(increment_day $job_start_date $DAYS_TO_RUN)
-backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Build qsub args and submit!
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# SEE NOTE ABOVE
-resource_request="select=${phys_node}:ncpus=${backend_procs_per_node}:walltime=00:30:00"
 job_name=${RUNID}-model-run
 job_log=${CI_PROJECT_DIR}/${job_name}.log
-variables_to_pass_job="WRK_DIR=${RUN_DIRECTORY},job_start_date,job_stop_date"
-cp ${SOURCE_DIR}/tests/ci/run-ci.pbs .
-qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request run-ci.pbs
+WRK_DIR=${RUN_DIRECTORY}
+SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
+variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Bring pbs script to remote mach and submit!
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/
+
+# ssh, export the environment vars (so they can be passed to the job) and submit
+ssh $RUN_MACH << EOF
+    export WRK_DIR=${WRK_DIR}
+    export job_start_date=${job_start_date}
+    export job_stop_date=${job_stop_date}
+    export SCRATCH_SPACE=${SCRATCH_SPACE}
+    qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request run-ci.pbs
+    rm run-ci.pbs
+EOF
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Monitor job for completion
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~

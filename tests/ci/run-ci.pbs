@@ -19,7 +19,24 @@
 #           runs the model, it is very sequencer specific. 
 #               - it ALSO uses the nodefile hack
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# setup exit behaviour so its easy to tell if the job failed
 set -ex
+function on_exit(){
+    # Note that in order for this trap to work properly, set -e
+    #   must be used
+    echo "Job ending... checking status..."
+    exit_status=$1
+    if (( exit_status != 0 )); then
+        >&2 echo "Job Failed!"
+    else
+        echo "Job Successful!"
+    fi
+}
+trap 'on_exit $?' EXIT
+
+# create/navigate to the job scratch space
+mkdir -p ${SCRATCH_SPACE}
+cd $SCRATCH_SPACE
 
 # setup the environment
 source ${WRK_DIR}/env_setup_file
