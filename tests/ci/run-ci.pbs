@@ -27,6 +27,7 @@ function on_exit(){
     exit_status=$1
     if (( exit_status != 0 )); then
         >&2 echo "Job Failed!"
+        echo "Job Failed!"
     else
         echo "Job Successful!"
     fi
