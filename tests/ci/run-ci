@@ -50,7 +50,8 @@ variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bring pbs script to remote mach and submit!
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/
+unique_jobscript=${job_name}.run-ci.pbs
+scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript}
 
 # ssh, export the environment vars (so they can be passed to the job) and submit
 ssh $RUN_MACH << EOF
@@ -58,8 +59,8 @@ ssh $RUN_MACH << EOF
     export job_start_date=${job_start_date}
     export job_stop_date=${job_stop_date}
     export SCRATCH_SPACE=${SCRATCH_SPACE}
-    qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request run-ci.pbs
-    rm run-ci.pbs
+    qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request ${unique_jobscript}
+    rm ${unique_jobscript}
 EOF
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
