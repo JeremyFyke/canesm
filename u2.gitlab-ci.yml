@@ -35,6 +35,7 @@ before_script:
     script:
         - source ./tests/ci/build-ci
     artifacts:
+        when: always
         paths:
             - compilation_logs_*
         expire_in: 1 week
@@ -44,6 +45,7 @@ before_script:
     script:
         - source ./tests/ci/run-ci
     artifacts:
+        when: always
         paths:
             - run_output_logs_*
         expire_in: 1 week
