@@ -42,7 +42,8 @@ resource_request="select=${phys_node}:ncpus=${backend_procs_per_node}:walltime=0
 job_start_date=$run_start_date
 job_stop_date=$(increment_day $job_start_date $DAYS_TO_RUN)
 job_name=${RUNID}-model-run
-job_log=${CI_PROJECT_DIR}/${job_name}.log
+job_stderr=${CI_SCRATCH_SPACE}/${job_name}.err
+job_stdout=${CI_SCRATCH_SPACE}/${job_name}.out
 WRK_DIR=${RUN_DIRECTORY}
 SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
 variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
@@ -55,11 +56,12 @@ scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript
 
 # ssh, export the environment vars (so they can be passed to the job) and submit
 ssh $RUN_MACH << EOF
+    set -ex
     export WRK_DIR=${WRK_DIR}
     export job_start_date=${job_start_date}
     export job_stop_date=${job_stop_date}
     export SCRATCH_SPACE=${SCRATCH_SPACE}
-    qsub -N $job_name -o $job_log -v $variables_to_pass_job -l $resource_request ${unique_jobscript}
+    qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job -l $resource_request ${unique_jobscript}
     rm ${unique_jobscript}
 EOF
 

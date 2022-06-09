@@ -1,5 +1,4 @@
 #!/bin/bash
-#PBS -j oe
 #PBS -l place=scatter
 #PBS -q development
 #PBS -W umask=022
