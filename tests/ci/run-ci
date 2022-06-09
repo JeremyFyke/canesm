@@ -56,15 +56,61 @@ scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript
 
 # ssh, export the environment vars (so they can be passed to the job) and submit
 ssh $RUN_MACH << EOF
-    set -ex
+    set -e
     export WRK_DIR=${WRK_DIR}
     export job_start_date=${job_start_date}
     export job_stop_date=${job_stop_date}
     export SCRATCH_SPACE=${SCRATCH_SPACE}
-    qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job $resource_request ${unique_jobscript}
+    qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job $resource_request ${unique_jobscript} > ${unique_jobscript}.jobid
     rm ${unique_jobscript}
 EOF
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Monitor job for completion
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Monitor job for completion, pull logs, and check status
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+function is_job_running(){
+    local _job_id=$1
+    local _mach=$2 
+    local _return_status
+    ssh ${_mach} << EOF
+        set -e
+        qstat ${_job_id}
+EOF
+    _return_status=$?
+    return ${_return_status}
+}
+function is_string_in_file(){
+    local _string=$1
+    local _file=$2
+    local _return_status=1
+    grep -q "${_string}" ${_file} && _return_status=0
+    return 0
+}
+
+# wait for job to end
+job_id=$(ssh underhill "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
+echo "Monitoring $job_id on $RUN_MACH ...."
+while true; do
+    if ! is_job_running ${job_id} ${RUN_MACH}; then
+        echo "Job Complete!"
+        break
+    fi
+    sleep 15
+done
+
+# pull job stderr/stdout and check for "Job Failed"
+output_storage_dir=${CI_PROJECT_DIR}/run_output_logs_${RUNID}
+stored_job_stderr=${output_storage_dir}/$(basename $job_stderr)
+stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
+mkdir $output_storage_dir
+scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
+scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
+if is_string_in_file "Job Failed" $stored_job_stdout; then
+    >&2 echo "Job Failed! Check logs (in the artifacts!)"     
+    exit 1
+elif is_string_in_file "Job Successful" $stored_job_stdout; then
+    echo "Job Successful! Comparing answers..."
+else
+    >&2 echo "UNABLE TO DETERMINE JOB STATUS!"
+    exit 1
+fi
