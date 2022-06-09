@@ -42,8 +42,8 @@ resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node} -l wall
 job_start_date=$run_start_date
 job_stop_date=$(increment_day $job_start_date $DAYS_TO_RUN)
 job_name=${RUNID}-model-run
-job_stderr=${CI_SCRATCH_SPACE}/${job_name}.err
-job_stdout=${CI_SCRATCH_SPACE}/${job_name}.out
+job_stderr=${CI_SCRATCH_SPACE}/${job_name}_err.txt
+job_stdout=${CI_SCRATCH_SPACE}/${job_name}_out.txt
 WRK_DIR=${RUN_DIRECTORY}
 SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
 variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
