@@ -114,3 +114,14 @@ else
     >&2 echo "UNABLE TO DETERMINE JOB STATUS!"
     exit 1
 fi
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Compare answers to stored results
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# get the final state files
+scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${output_storage_dir}/
+
+# rename them with the run duration for clarity
+for f in $(ls ${output_storage_dir}/*final.state); do
+    mv ${f} ${f}.${DAYS_TO_RUN}days
+done
