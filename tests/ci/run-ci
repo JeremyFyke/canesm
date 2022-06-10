@@ -120,6 +120,7 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # get the final state files
 stored_answer_dir=${RUN_DIRECTORY}/answers
+mkdir $stored_answer_dir
 scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
 
 # rename them with the run duration for clarity
