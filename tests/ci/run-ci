@@ -105,11 +105,11 @@ stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
 mkdir $output_storage_dir
 scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
 scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
-if is_string_in_file "Job Failed" $stored_job_stdout; then
-    >&2 echo "Job Failed! Check logs (in the artifacts!)"     
+if is_string_in_file "CI run failed" $stored_job_stdout; then
+    >&2 echo "CI run failed! Check logs (in the artifacts!)"     
     exit 1
-elif is_string_in_file "Job Successful" $stored_job_stdout; then
-    echo "Job Successful! Comparing answers..."
+elif is_string_in_file "CI run successful" $stored_job_stdout; then
+    echo "CI run successful! Comparing answers..."
 else
     >&2 echo "UNABLE TO DETERMINE JOB STATUS!"
     exit 1

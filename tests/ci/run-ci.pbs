@@ -23,13 +23,13 @@ set -ex
 function on_exit(){
     # Note that in order for this trap to work properly, set -e
     #   must be used
-    echo "Job ending... checking status..."
+    echo "CI run ending... checking status..."
     exit_status=$1
     if (( exit_status != 0 )); then
-        >&2 echo "Job Failed!"
-        echo "Job Failed!"
+        >&2 echo "CI run failed!"
+        echo "CI run failed!"
     else
-        echo "Job Successful!"
+        echo "CI run successful!"
     fi
 }
 trap 'on_exit $?' EXIT
