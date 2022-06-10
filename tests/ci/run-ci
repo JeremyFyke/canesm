@@ -84,7 +84,7 @@ function is_string_in_file(){
     local _file=$2
     local _return_status=1
     grep -q "${_string}" ${_file} && _return_status=0
-    return 0
+    return ${_return_status}
 }
 
 # wait for job to end
