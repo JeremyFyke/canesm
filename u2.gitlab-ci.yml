@@ -56,7 +56,7 @@ before_script:
         - source ./tests/ci/comp-answers-ci
     artifacts:
         when: always
-        path:
+        paths:
             - run_answers_*
         expire_in: 1 week
     
