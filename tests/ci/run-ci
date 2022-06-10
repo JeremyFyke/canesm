@@ -40,7 +40,7 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/nu
 backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
 resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=160G -l walltime=00:30:00"    # see note above about resources
 job_start_date=$run_start_date
-job_stop_date=$(increment_day $job_start_date $DAYS_TO_RUN)
+job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
 job_name=${RUNID}-model-run
 job_stderr=${CI_SCRATCH_SPACE}/${job_name}_err.txt
 job_stdout=${CI_SCRATCH_SPACE}/${job_name}_out.txt
