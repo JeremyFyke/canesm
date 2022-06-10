@@ -86,6 +86,10 @@ if (( comp_agcm == 1 )); then
         fi
     fi
 fi
+
+# Store answers in the project dir so they can be picked up as artifacts
+cp -r ${DEV_ANSWER_LOCATION} ${CI_PROJECT_DIR}/run_answers_${DEV_ID}
+
 if (( answer_diffs == 1 )) || (( ocean_files_missing == 1 )) || (( agcm_files_missing == 1 )); then
     # exit with non zero exit status if any problems detected
     exit 1
