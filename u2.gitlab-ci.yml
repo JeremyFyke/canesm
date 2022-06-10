@@ -4,7 +4,7 @@ stages:
     - setup
     - build
     - run
-    - test_output
+    - compare_outputs
     - cleanup
 
 before_script:
@@ -49,7 +49,19 @@ before_script:
         paths:
             - run_output_logs_*
         expire_in: 1 week
+
+.compare_answers_template: &compare_answers_definition
+    stage: compare_outputs
+    script:
+        - source ./tests/ci/comp-answers-ci
+    artifacts:
+        when: always
+            - run_answers_*
+        expire_in: 1 week
     
+#~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~
 setup-ESM-piControl:
     variables:
         IDENTIFIER: pict
@@ -71,11 +83,15 @@ run-ESM-piControl:
         IDENTIFIER: pict
     <<: *run_definition
 
-run-ESM-historical:
+comp-ans-ESM-piControl:
     variables:
-        IDENTIFIER: hist
-    <<: *run_definition
+        IDENTIFIER: pict
+        RUN_CONFIG: ESM
+    <<: *compare_answers_definition
 
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~
 setup-ESM-historical:
     variables:
         IDENTIFIER: hist
@@ -91,3 +107,14 @@ build-ESM-historical:
         IDENTIFIER: hist
         RUN_CONFIG: ESM
     <<: *build_definition
+
+run-ESM-historical:
+    variables:
+        IDENTIFIER: hist
+    <<: *run_definition
+
+comp-ans-ESM-historical:
+    variables:
+        IDENTIFIER: hist
+        RUN_CONFIG: ESM
+    <<: *compare_answers_definition

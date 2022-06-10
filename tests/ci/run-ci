@@ -115,13 +115,14 @@ else
     exit 1
 fi
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Compare answers to stored results
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Store results in setup directory
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # get the final state files
-scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${output_storage_dir}/
+stored_answer_dir=${RUN_DIRECTORY}/answers
+scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
 
 # rename them with the run duration for clarity
-for f in $(ls ${output_storage_dir}/*final.state); do
-    mv ${f} ${f}.${DAYS_TO_RUN}days
+for f in $(ls ${stored_answer_dir}/*final.state); do
+    mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
 done
