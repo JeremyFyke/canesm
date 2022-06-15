@@ -16,6 +16,7 @@ init:
     script:
         - ls
         - pwd
+        - echo $GITLAB_USER_ID
         - source ./tests/ci/init-ci
 
 # Make sure CanAM passes linter standards
