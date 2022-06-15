@@ -28,36 +28,43 @@ before_script:
 .setup_template: &setup_definition
     stage: setup
     script:
-        - source ./tests/ci/setup-ci
+        - source ./tests/ci/setup-ci 2> setup-stage-err.txt
+    artifacts:
+        when: always
+        paths:
+            - setup-stage-err.txt
 
 .build_template: &build_definition
     stage: build
     script:
-        - source ./tests/ci/build-ci
+        - source ./tests/ci/build-ci 2> build-stage-err.txt
     artifacts:
         when: always
         paths:
             - compilation_logs_*
+            - build-stage-err.txt
         expire_in: 1 week
 
 .run_template: &run_definition
     stage: run
     script:
-        - source ./tests/ci/run-ci
+        - source ./tests/ci/run-ci 2> run-stage-err.txt
     artifacts:
         when: always
         paths:
             - run_output_logs_*
+            - run-stage-err.txt
         expire_in: 1 week
 
 .compare_answers_template: &compare_answers_definition
     stage: compare_outputs
     script:
-        - source ./tests/ci/comp-answers-ci
+        - source ./tests/ci/comp-answers-ci 2> comp-answers-stage-err.txt
     artifacts:
         when: always
         paths:
             - run_answers_*
+            - comp-answers-stage-err.txt
         expire_in: 1 week
     
 #~~~~~~~~~~~~~~~~~~~~

@@ -54,7 +54,7 @@ function check_exec_list(){
         true_path_exe=$(readlink -e ${exec_storage_dir}/${exe})
         if ! [[ -e $true_path_exe ]]; then
             execs_missing=1
-            >&2 echo "$exe missing!"
+            echo "$exe missing!"
         fi
     done
     return $execs_missing
@@ -64,21 +64,21 @@ function check_exec_list(){
 if (( need_agcm == 1 )); then
     check_exec_list $AGCM_EXECS || agcm_comp_errors=1
     if (( agcm_comp_errors == 1 )); then
-        >&2 echo "FAILURE IN AGCM COMPILATION!"
+        echo "FAILURE IN AGCM COMPILATION!"
         compilation_errors=1
     fi
 fi
 if (( need_coupler == 1 )); then
     check_exec_list $COUPLER_EXECS || coupler_comp_errors=1
     if (( coupler_comp_errors == 1 )); then
-        >&2 echo "FAILURE IN COUPLER COMPILATION!"
+        echo "FAILURE IN COUPLER COMPILATION!"
         compilation_errors=1
     fi
 fi
 if (( need_ocean == 1 )); then
     check_exec_list $OCEAN_EXECS || ocean_comp_errors=1
     if (( ocean_comp_errors == 1 )); then
-        >&2 echo "FAILURE IN OCEAN COMPILAION!"
+        echo "FAILURE IN OCEAN COMPILAION!"
         compilation_errors=1
     fi
 fi
@@ -87,11 +87,11 @@ if (( need_agcm_diags == 1 )); then
     true_ref_agcm_diag_path=$(readlink -e $CANDIAG_REF_PATH)
     if ! [[ -d $true_agcm_diag_bin_path ]]; then
         # this isn't a robust check - should be improved
-        >&2 echo "FAILED TO PRODUCE ANY AGCM DIAG BINS!"
+        echo "FAILED TO PRODUCE ANY AGCM DIAG BINS!"
         compilation_errors=1
     fi
     if ! [[ $true_agcm_diag_bin_path/ == $true_ref_agcm_diag_path/* ]]; then
-        >&2 echo "Warning: Reference CanDIAG library not used!"
+        echo "Warning: Reference CanDIAG library not used!"
     fi
 fi
 
