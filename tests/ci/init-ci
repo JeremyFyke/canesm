@@ -11,7 +11,6 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 # define trap to output meaningful message is anything fails
-trap 'on_exit $?' EXIT
 function on_exit(){
     echo "Initialization ending. Checking exit status..."
     exit_status=$1
@@ -22,7 +21,9 @@ function on_exit(){
     else
         echo "Init successful!"
     fi
+    return $exit_status
 }
+trap 'on_exit $?' EXIT
 
 # source global ci config vars
 source ./tests/ci/ci.conf
@@ -61,7 +62,7 @@ fi
 git add --all
 staged_objects=$(git diff --name-only --staged)
 if [[ -n $staged_objects ]]; then
-    git commit -m "Updated $STAGED_OBJECTS"
+    git commit -m "Updated $staged_objects"
 fi
 
 # update super repo

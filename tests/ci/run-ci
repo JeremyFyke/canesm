@@ -20,13 +20,12 @@ set -ex
 source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
-[[ -z $IDENTIFIER ]]        && { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $TEST_RUN_DIR ]]      && { echo "TEST_RUN_DIR must be defined"; exit 1; }
-[[ -z $RUN_MACH ]]          && { echo "RUN_MACH must be defined"; exit 1; }
-[[ -z $DAYS_TO_RUN ]]       && { echo "DAYS_TO_RUN must be defined"; exit 1; }
-[[ -z $COMPUTE_SYSTEM ]]    && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
-[[ -z $SOURCE_DIR ]]        && { echo "SOURCE_DIR must be defined"; exit 1; }
-[[ -z $CI_SCRATCH_SPACE ]]  && { echo "CI_SCRATCH_SPACE must be defined"; exit 1; }
+[[ -z $IDENTIFIER ]]                && { echo "IDENTIFIER must be defined"; exit 1; }
+[[ -z $TEST_RUN_DIR ]]              && { echo "TEST_RUN_DIR must be defined"; exit 1; }
+[[ -z $RUN_MACH ]]                  && { echo "RUN_MACH must be defined"; exit 1; }
+[[ -z $DAYS_TO_RUN ]]               && { echo "DAYS_TO_RUN must be defined"; exit 1; }
+[[ -z $COMPUTE_SYSTEM ]]            && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
+[[ -z $CI_SCRATCH_SPACE ]]          && { echo "CI_SCRATCH_SPACE must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
@@ -52,7 +51,7 @@ variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
 # Bring pbs script to remote mach and submit!
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 unique_jobscript=${job_name}.run-ci.pbs
-scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript}
+scp ${CANESM_SRC_ROOT}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript}
 
 # ssh, export the environment vars (so they can be passed to the job) and submit
 echo ""

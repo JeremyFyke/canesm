@@ -15,7 +15,7 @@ set -ex
 source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
-[[ -z $SOURCE_DIR ]]            && { echo "SOURCE_DIR must be defined"; exit 1; }
+[[ -z $REPO_PATH ]]             && { echo "REPO_PATH must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $RUN_CONFIG ]]            && { echo "RUN_CONFIG must be defined"; exit 1; }
 [[ -z $RUNMODE ]]               && { echo "RUNMODE must be defined"; exit 1; }
@@ -34,7 +34,7 @@ cd $TEST_RUN_DIR
 echo ""
 echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
 echo ""
-setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${SOURCE_DIR} fetch_method=copy
+setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${REPO_PATH} fetch_method=copy
 cd $RUNID
 
 # turn off set -x output while environment is sourced as it 

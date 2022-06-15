@@ -31,6 +31,7 @@ function on_exit(){
     else
         echo "CI run successful!"
     fi
+    return $exit_status
 }
 trap 'on_exit $?' EXIT
 

@@ -27,28 +27,37 @@ init:
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
         - git submodule update --init --recursive
-        - source ./tests/ci/init-ci
+        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/init-stage-err.txt
+    artifacts:
+        when: always
 
 # Make sure CanAM passes linter standards
-#lint:
-#    stage: lint
-#    script:
-#        - source ./tests/ci/lint-ci
+lint:
+    stage: lint
+    script:
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/lint-ci
 
-# Define templates
+# template for setting up test runs
 .setup_template: &setup_definition
     stage: setup
     script:
-        - source ./tests/ci/setup-ci 2> setup-stage-err.txt
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/setup-stage-err.txt
     artifacts:
         when: always
         paths:
             - setup-stage-err.txt
 
+# template for building the executables
 .build_template: &build_definition
     stage: build
     script:
-        - source ./tests/ci/build-ci 2> build-stage-err.txt
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/build-stage-err.txt
     artifacts:
         when: always
         paths:
@@ -56,10 +65,13 @@ init:
             - build-stage-err.txt
         expire_in: 1 week
 
+# template for running the model
 .run_template: &run_definition
     stage: run
     script:
-        - source ./tests/ci/run-ci 2> run-stage-err.txt
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/run-stage-err.txt
     artifacts:
         when: always
         paths:
@@ -67,10 +79,13 @@ init:
             - run-stage-err.txt
         expire_in: 1 week
 
+# template for comparing answers
 .compare_answers_template: &compare_answers_definition
     stage: compare_outputs
     script:
-        - source ./tests/ci/comp-answers-ci 2> comp-answers-stage-err.txt
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/comp-answers-stage-err.txt
     artifacts:
         when: always
         paths:
@@ -78,10 +93,13 @@ init:
             - comp-answers-stage-err.txt
         expire_in: 1 week
 
+# template for cleaning up run locations
 .clean_template: &clean_definition
     stage: cleanup
     script:
-        - source ./tests/ci/cleanup-ci 2> clean-stage-err.txt
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - cd $REPO_PATH
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/clean-stage-err.txt
     artifacts:
         when: always
         paths:
