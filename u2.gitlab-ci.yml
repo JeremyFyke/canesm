@@ -8,7 +8,7 @@ stages:
     - cleanup
 
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to 
-#   define SOURCE_REPO_STORAGE_DIR here as we need to first close the code there
+#   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
 #   
 #   We manually handle the repo cloning like this, so we can keep a persistent over
 #   the course of the run, and test merging easily there. Additionally, it means
@@ -22,9 +22,9 @@ variables:
 init:
     stage: init
     script:
-        - cd $SOURCE_REPO_STORAGE_DIR
-        - git clone $CI_REPOSITORY_URL CanESM-${CI_COMMIT_SHA:0:7}
-        - cd CanESM-${CI_COMMIT_SHA:0:7}
+        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
+        - git clone $CI_REPOSITORY_URL $REPO_PATH
+        - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
         - git submodule update --init --recursive
         - source ./tests/ci/init-ci
