@@ -68,3 +68,7 @@ echo ""
 echo "Saving input restarts..."
 echo ""
 save_restart_files
+
+echo ""
+echo "Setup successful!"
+echo ""

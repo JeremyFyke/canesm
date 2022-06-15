@@ -112,3 +112,7 @@ done
 if (( compilation_errors == 1 )); then
     exit 1
 fi
+
+echo ""
+echo "Build Successful!"
+echo ""

@@ -133,3 +133,7 @@ scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
 for f in $(ls ${stored_answer_dir}/*final.state); do
     mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
 done
+
+echo ""
+echo "Run successful!"
+echo ""
