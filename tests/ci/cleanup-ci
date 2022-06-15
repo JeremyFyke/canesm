@@ -20,8 +20,8 @@ echo ""
 echo "Cleaning $RUNID..."
 echo ""
 for clean_entry in $CLEAN_LOCATIONS; do
-    host=${clean_entry##*:}
-    path_to_clean=${clean_entry%%:*}
+    host=${clean_entry%%:*}
+    path_to_clean=${clean_entry##*:}
     if [[ $host == 'localhost' ]]; then
         echo "ls -d -rf ${path_to_clean}/${RUNID}*"
     else
