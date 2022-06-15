@@ -62,7 +62,11 @@ if (( comp_ocean == 1 )); then
         if are_identical $dev_file $control_file; then
             echo "OCEAN STATE IDENTICAL"
         else
+            >&2 echo ""
+            >&2 echo ""
             >&2 echo "~~~~~~~~~~~ DIFFERENCES IN THE OCEAN STATE DETECTED ~~~~~~~~~~~~~"
+            >&2 echo ""
+            >&2 echo ""
             answer_diffs=1
         fi
     fi
@@ -73,18 +77,30 @@ if (( comp_agcm == 1 )); then
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
+        >&2 echo ""
+        >&2 echo "-----------------------------------"
         >&2 echo "$dev_file doesn't exist!"
+        >&2 echo "-----------------------------------"
+        >&2 echo ""
         agcm_files_missing=1
     fi
     if ! [[ -e $control_file ]]; then
+        >&2 echo ""
+        >&2 echo "-----------------------------------"
         >&2 echo "$control_file doesn't exist!"
+        >&2 echo "-----------------------------------"
+        >&2 echo ""
         agcm_files_missing=1
     fi
     if (( agcm_files_missing == 0 )); then
         if are_identical $dev_file $control_file; then
             echo "AGCM STATE IDENTICAL"
         else
+            >&2 echo ""
+            >&2 echo ""
             >&2 echo "~~~~~~~~~~~ DIFFERENCES IN THE AGCM STATE DETECTED ~~~~~~~~~~~~~"
+            >&2 echo ""
+            >&2 echo ""
             answer_diffs=1
         fi
     fi
