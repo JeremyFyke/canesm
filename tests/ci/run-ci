@@ -115,7 +115,7 @@ if is_string_in_file "CI run failed" $stored_job_stdout; then
     echo "CI run failed! Check logs (in the artifacts!)"     
     exit 1
 elif is_string_in_file "CI run successful" $stored_job_stdout; then
-    echo "CI run successful! Comparing answers..."
+    echo "CI run successful!"
 else
     echo "UNABLE TO DETERMINE JOB STATUS!"
     exit 1
@@ -127,13 +127,17 @@ fi
 # get the final state files
 stored_answer_dir=${RUN_DIRECTORY}/answers
 mkdir $stored_answer_dir
+echo ""
+echo "Storing answers at ${stored_answer_dir}..."
+echo ""
 scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
 
 # rename them with the run duration for clarity
 for f in $(ls ${stored_answer_dir}/*final.state); do
     mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
 done
+echo "Stored!"
 
 echo ""
-echo "Run successful!"
+echo "Run stage successful!"
 echo ""
