@@ -7,16 +7,22 @@ stages:
     - compare_outputs
     - cleanup
 
+# NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to 
+#   define SOURCE_REPO_STORAGE_DIR here as we need to first close the code there
+#   
+#   We manually handle the repo cloning like this, so we can keep a persistent over
+#   the course of the run, and test merging easily there. Additionally, it means
+#   we only do git operations in the init stage. After that, each stage procedes 
+#   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
+    SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
 
 # Setup the source repository
 init:
     stage: init
     script:
-        - ls
-        - pwd
-        - echo $GITLAB_USER_ID
+        - echo $SOURCE_REPO_STORAGE_DIR
         - source ./tests/ci/init-ci
 
 # Make sure CanAM passes linter standards
