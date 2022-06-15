@@ -22,7 +22,11 @@ variables:
 init:
     stage: init
     script:
-        - echo $SOURCE_REPO_STORAGE_DIR
+        - cd $SOURCE_REPO_STORAGE_DIR
+        - git clone $CI_REPOSITORY_URL CanESM-${CI_COMMIT_SHA:0:7}
+        - cd CanESM-${CI_COMMIT_SHA:0:7}
+        - git checkout $CI_COMMIT_SHA
+        - git submodule update --init --recursive
         - source ./tests/ci/init-ci
 
 # Make sure CanAM passes linter standards
