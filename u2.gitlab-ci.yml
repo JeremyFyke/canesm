@@ -7,16 +7,14 @@ stages:
     - compare_outputs
     - cleanup
 
-before_script:
-    - git submodule sync --recursive
-    - git submodule update --init --recursive
+variables:
+    GIT_STRATEGY: none # we manually handle the source repo
 
-# Attempt a merge of the desired branch
-#init:
-#    stage: init
-#    script:
-#        - git submodule sync --recursive
-#        - git submodule update --init --recursive
+# Setup the source repository
+init:
+    stage: init
+    script:
+        - source ./tests/ci/init-ci
 
 # Make sure CanAM passes linter standards
 #lint:
