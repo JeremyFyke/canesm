@@ -66,6 +66,16 @@ before_script:
             - run_answers_*
             - comp-answers-stage-err.txt
         expire_in: 1 week
+
+.clean_template: &clean_definition
+    stage: cleanup
+    script:
+        - source ./tests/ci/cleanup-ci 2> clean-stage-err.txt
+    artifacts:
+        when: always
+        paths:
+            - clean-stage-err.txt
+        expire_in: 1 week
     
 #~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST
@@ -97,6 +107,11 @@ comp-ans-ESM-piControl:
         RUN_CONFIG: ESM
     <<: *compare_answers_definition
 
+clean-ESM-piControl:
+    variables:
+        IDENTIFIER: pict
+    <<: *clean_definition 
+
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-HISTORICAL TEST
 #~~~~~~~~~~~~~~~~~~~~~
@@ -126,3 +141,8 @@ comp-ans-ESM-historical:
         IDENTIFIER: hist
         RUN_CONFIG: ESM
     <<: *compare_answers_definition
+
+clean-ESM-historical:
+    variables:
+        IDENTIFIER: hist
+    <<: *clean_definition 

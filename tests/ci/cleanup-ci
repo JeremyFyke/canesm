@@ -1,0 +1,34 @@
+#!/bin/bash
+#
+#   CLEANUP-CI
+#
+#       Removes setup/run directories for CI
+#       test runs. Should only be ran for
+#       successful pipelines
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+set -ex
+
+# source global ci config vars
+source ./tests/ci/ci.conf
+
+# check for necessary config vars and set downstream ones
+[[ -z $IDENTIFIER ]]        && { echo "IDENTIFIER must be defined"; exit 1; }
+[[ -z $CLEAN_LOCATIONS ]]   && { echo "CLEAN_LOCATIONS must be defined"; exit 1; }
+RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
+
+echo ""
+echo "Cleaning $RUNID..."
+echo ""
+for clean_entry in $CLEAN_LOCATIONS; do
+    host=${clean_entry##*:}
+    path_to_clean=${clean_entry%%:*}
+    if [[ $host == 'localhost' ]]; then
+        echo "ls -d -rf ${path_to_clean}/${RUNID}*"
+    else
+        echo "ls -d ${path_to_clean}/${RUNID}*"
+        #ssh $host "rm -rf ${path_to_clean}/${RUNID}*"
+    fi
+done
+echo ""
+echo "Done!"
+echo ""
