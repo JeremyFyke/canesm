@@ -8,12 +8,14 @@ stages:
     - cleanup
 
 variables:
-    GIT_STRATEGY: none # we manually handle the source repo
+    GIT_STRATEGY: none # we manually handle the source repo in a persistent location
 
 # Setup the source repository
 init:
     stage: init
     script:
+        - ls
+        - pwd
         - source ./tests/ci/init-ci
 
 # Make sure CanAM passes linter standards
