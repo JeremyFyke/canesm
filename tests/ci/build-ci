@@ -33,6 +33,9 @@ esac
 # On the build machine, navigate to the run directory, 
 #   source the environment, and build the executables
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+echo ""
+echo "Comping executables for $RUNID..."
+echo ""
 ssh $BUILD_MACH << EOF
     cd $RUN_DIRECTORY
     source env_setup_file
@@ -61,6 +64,9 @@ function check_exec_list(){
 }
 
 # check for execs
+echo ""
+echo "Checking for executables..."
+echo ""
 if (( need_agcm == 1 )); then
     check_exec_list $AGCM_EXECS || agcm_comp_errors=1
     if (( agcm_comp_errors == 1 )); then

@@ -31,6 +31,9 @@ RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 mkdir -p $TEST_RUN_DIR
 cd $TEST_RUN_DIR
+echo ""
+echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
+echo ""
 setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${SOURCE_DIR} fetch_method=copy
 cd $RUNID
 
@@ -45,6 +48,9 @@ source env_setup_file 2> /dev/null
 #       - we set run_start|stop_time and start|stop_time to be START_YEAR
 #           to get `config-canesm` to execute. In the run, we manually set
 #           the job stop date to execute a much shorter duration
+echo ""
+echo "Configuring test run..."
+echo ""
 sed -i "s/^compute_system=.*/compute_system=${COMPUTE_SYSTEM}/" canesm.cfg
 sed -i "s/^run_start_time=.*/run_start_time=${START_YEAR}/" canesm.cfg
 sed -i "s/^run_stop_time=.*/run_stop_time=${START_YEAR}/" canesm.cfg
@@ -58,4 +64,7 @@ config-canesm
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
 #~~~~~~~~~~~~~~~~~~
+echo ""
+echo "Saving input restarts..."
+echo ""
 save_restart_files

@@ -55,6 +55,9 @@ unique_jobscript=${job_name}.run-ci.pbs
 scp ${SOURCE_DIR}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript}
 
 # ssh, export the environment vars (so they can be passed to the job) and submit
+echo ""
+echo "Submitting test run to ${RUN_MACH}..."
+echo ""
 ssh $RUN_MACH << EOF
     set -e
     export WRK_DIR=${WRK_DIR}
@@ -89,7 +92,9 @@ function is_string_in_file(){
 
 # wait for job to end
 job_id=$(ssh underhill "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
-echo "Monitoring $job_id on $RUN_MACH ...."
+echo ""
+echo "Monitoring $job_id on $RUN_MACH..."
+echo ""
 while true; do
     if ! is_job_running ${job_id} ${RUN_MACH}; then
         echo "Job Complete!"
@@ -97,6 +102,7 @@ while true; do
     fi
     sleep 15
 done
+echo "$job_id complete! Checking status..."
 
 # pull job stderr/stdout and check for "Job Failed"
 output_storage_dir=${CI_PROJECT_DIR}/run_output_logs_${RUNID}

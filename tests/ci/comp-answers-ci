@@ -44,6 +44,9 @@ function are_identical(){
         _return_status=1
     fi
 }
+echo ""
+echo "Comparing answers..."
+echo ""
 answer_diffs=0
 if (( comp_ocean == 1 )); then
     ocean_files_missing=0
