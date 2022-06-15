@@ -11,6 +11,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 # define trap to output meaningful message is anything fails
+trap 'on_exit $?' EXIT
 function on_exit(){
     echo "Initialization ending. Checking exit status..."
     exit_status=$1
@@ -22,7 +23,6 @@ function on_exit(){
         echo "Init successful!"
     fi
 }
-trap 'on_exit $?' EXIT
 
 # source global ci config vars
 source ./tests/ci/ci.conf
