@@ -59,7 +59,7 @@
 OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsMod.o \
 	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o snowProcesses.o \
 	SNOW_ALBVAL.o SNOW_TRANVAL.o snowAlbedoTransmiss.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
-	canopyInterception.o waterFlowNonInfiltrate.o snowAging.o  energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
+	canopyInterception.o waterFlowNonInfiltrate.o energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
 	classGatherScatter.o waterFlowInfiltrate.o snowSublimation.o energBalVegSolve.o waterCalcPrep.o methaneProcesses.o \
 	ctemGatherScatter.o applyAllometry.o photosynCanopyConduct.o canopyWaterUpdate.o \
 	atmosphericVarsCalc.o canopyPhaseChange.o iceSheetBalance.o waterUnderCanopy.o energBalNoVegSolve.o errorHandler.o classGrowthIndex.o \
