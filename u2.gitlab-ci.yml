@@ -46,19 +46,6 @@ lint:
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
 
-# template for cleaning up run locations
-clean up: 
-    stage: cleanup
-    script:
-        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
-        - cd $REPO_PATH
-        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_clean_stage_err.txt
-    artifacts:
-        when: always
-        paths:
-            - ci_log_clean_stage_err.txt
-        expire_in: 1 week
-
 # template for setting up test runs
 .setup_template: &setup_definition
     stage: setup
@@ -113,6 +100,20 @@ clean up:
             - ci_logs_run_answers_*
             - ci_log_comp_answers_stage_err.txt
         expire_in: 1 week
+
+# clean up job
+clean up:
+    stage: cleanup
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_clean_stage_err.txt
+    artifacts:
+        when: always
+        paths:
+            - ci_log_clean_stage_err.txt
+        expire_in: 1 week
+
     
 #~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST
