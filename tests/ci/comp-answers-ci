@@ -22,7 +22,7 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 DEV_ID=${RUNID}.${DAYS_TO_RUN}days
 CONTROL_ID=${IDENTIFIER}.${DAYS_TO_RUN}days
 DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
-CONTROL_ANSWER_LOCATION=${CI_PROJECT_DIR}/tests/ci/answers
+CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/CanESM_source_link/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
 case $RUN_CONFIG in
