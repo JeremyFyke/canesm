@@ -17,12 +17,12 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
-    REPO_PATH: '${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo'
 
 # Setup the source repository
 init:
     stage: init
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - git clone $CI_REPOSITORY_URL $REPO_PATH
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
@@ -35,6 +35,7 @@ init:
 lint:
     stage: lint
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
 
@@ -42,6 +43,7 @@ lint:
 clean up: 
     stage: cleanup
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/clean-stage-err.txt
     artifacts:
@@ -54,6 +56,7 @@ clean up:
 .setup_template: &setup_definition
     stage: setup
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/setup-stage-err.txt
     artifacts:
@@ -65,6 +68,7 @@ clean up:
 .build_template: &build_definition
     stage: build
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/build-stage-err.txt
     artifacts:
@@ -78,6 +82,7 @@ clean up:
 .run_template: &run_definition
     stage: run
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/run-stage-err.txt
     artifacts:
@@ -91,6 +96,7 @@ clean up:
 .compare_answers_template: &compare_answers_definition
     stage: compare_outputs
     script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/comp-answers-stage-err.txt
     artifacts:
