@@ -10,6 +10,9 @@ ZRFH:  4
 ZRFM:  4
 PFTs: "18% Sedge, 30% BdlEvgSh, 12% BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.5281/zenodo.4301133"
 notes: "Southern Arctic tundra site, erect-shrub tundra, tundra dominated by low shrubs <40 cm, continuous permafrost
 Elevation: 425 m
 

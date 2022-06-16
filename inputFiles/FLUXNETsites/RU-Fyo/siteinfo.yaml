@@ -9,7 +9,10 @@ end: 2014
 ZRFH: 29
 ZRFM: 29
 PFTs: "0.705 NdlEvgTr, 0.115 BdlDCoTr, 0.18 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "disturbed"
+doi: "10.18140/FLX/1440183"
 notes: "
 Mixed Forest - West Russia
 

@@ -43,10 +43,10 @@ contains
 
         call getarg(1, inputFile)
         
-        ! Check if it is a fixed format old style file or a CSV. This uses MET in the name. This means 
-        ! it can get confused by MET anywhere in the name!
-        if (index(inputFile,'MET') > 0) then
-          csvFileType=.false.
+        ! Check if it is a fixed format old style file or a CSV. This uses .MET in the suffix. This means 
+        ! it can get confused by .MET anywhere in the name!
+        if (index(inputFile,'.MET') > 0) then
+         csvFileType=.false.
         end if 
           
         call getarg(2, charLon)
@@ -273,6 +273,7 @@ contains
             call ncEndDef(fileId)
 
         else
+            print*,'metVar files already exist - careful this can lead to unexpected results in unintended.'
             fileId = ncOpen(filename, nf90_write)
         endif
 

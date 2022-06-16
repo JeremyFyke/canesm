@@ -10,15 +10,21 @@ ZRFH: 2.0
 ZRFM: 2.0
 PFTs: "70 % BdlEvgSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "disturbed"
+doi: "10.18140/FLX/1440171"
 notes: "
-Nature Reserve, Part of Capo Caccia peninsula in North-Western Sardinia (Papale et al., 2015); the site has a surface area of 1200 ha and is delimited by cliffs dropping into the sea on the north-western and western boundaries
+Nature Reserve, Part of Capo Caccia peninsula in North-Western Sardinia (Papale et al., 2015); the site has a surface area of 1200 ha and is delimited by cliffs dropping into
+ the sea on the north-western and western boundaries
 Elevation: 25 m
 
 Vegetation:
 
-- plant species: for vegetated surface 53% juniper, 22% lentisk and 15% other species(tree phyllirea, dwarf fan palm) (Marras et al., 2011); sparsely vegetated shrubland, patches with bare ground in between (EVG BDL shrubs)
+- plant species: for vegetated surface 53% juniper, 22% lentisk and 15% other species(tree phyllirea, dwarf fan palm) (Marras et al., 2011); sparsely vegetated shrubland,
+ patches with bare ground in between (EVG BDL shrubs)
 
-- Other species present in the experimental site are rosemary (Rosmarinus officinalis L.), Genista corsica (Loisel) DC., Daphne gnidium L., Smilax aspera L., Euphorbia characias L., Helichrysum microphyllum DC., Asphodelus microcarpus Salzm., and Ferula communis L.
+- Other species present in the experimental site are rosemary (Rosmarinus officinalis L.), Genista corsica (Loisel) DC., Daphne gnidium L., Smilax aspera L., 
+Euphorbia characias L., Helichrysum microphyllum DC., Asphodelus microcarpus Salzm., and Ferula communis L.
 
 - vegetation is a secondary succession following a fire event occurred in 1963 and agricultural abandonment in 1970. Currently, this area has limited human activity.
 

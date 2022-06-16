@@ -9,7 +9,6 @@ dimensions:
 	icc = 12 ;
 	iccp1 = 13 ;
 	iccp2 = 14 ;
-	months = 12 ;
 	slope = 8 ;
 variables:
 	double lon(lon) ;
@@ -38,18 +37,10 @@ variables:
 		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and LUC product pools" ;
 	int slope(slope) ;
 		slope:standard_name = "wetland slope fractions for 0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope threshold" ;
-	double GC(lat, lon) ;
-		GC:_FillValue = -999. ;
-		GC:units = "-" ;
-		GC:long_name = "GCM surface descriptor - land surfaces (inc. inland water) is -1" ;
 	double nbleafmas(tile, icc, lat, lon) ;
 		nbleafmas:_FillValue = -999. ;
 		nbleafmas:units = "g N/m2" ;
 		nbleafmas:long_name = "Brown leaf nitrogen mass" ;
-	double ngleafmas(tile, icc, lat, lon) ;
-		ngleafmas:_FillValue = -999. ;
-		ngleafmas:units = "g N/m2" ;
-		ngleafmas:long_name = "Green leaf nitrogen mass" ;
 	double ngleafmas_ns(tile, icc, lat, lon) ;
 		ngleafmas_ns:_FillValue = -999. ;
 		ngleafmas_ns:units = "g N/m2" ;
@@ -82,10 +73,6 @@ variables:
 		soilpH:_FillValue = -999.f ;
 		soilpH:units = "pH units" ;
 		soilpH:long_name = "soil pH" ;
-	double nrootmass(tile, icc, lat, lon) ;
-		nrootmass:_FillValue = -999. ;
-		nrootmass:units = "g N/m2" ;
-		nrootmass:long_name = "root nitrogen mass" ;
 	double nrootmass_ns(tile, icc, lat, lon) ;
 		nrootmass_ns:_FillValue = -999. ;
 		nrootmass_ns:units = "g N/m2" ;
@@ -94,10 +81,6 @@ variables:
 		nrootmass_s:_FillValue = -999. ;
 		nrootmass_s:units = "g N/m2" ;
 		nrootmass_s:long_name = "structural root nitrogen mass" ;
-	double nstemmass(tile, icc, lat, lon) ;
-		nstemmass:_FillValue = -999. ;
-		nstemmass:units = "g N/m2" ;
-		nstemmass:long_name = "stem nitrogen mass" ;
 	double nstemmass_ns(tile, icc, lat, lon) ;
 		nstemmass_ns:_FillValue = -999. ;
 		nstemmass_ns:units = "g N/m2" ;
@@ -174,10 +157,6 @@ variables:
 		FARE:_FillValue = -999. ;
 		FARE:units = "fraction" ;
 		FARE:long_name = "Tile fractional area of gridcell" ;
-	double MID(tile, lat, lon) ;
-		MID:_FillValue = -999. ;
-		MID:units = "-" ;
-		MID:long_name = "Mosaic tile type identifier (1 for land surface, 0 for inland lake)" ;
 	double SDEP(tile, lat, lon) ;
 		SDEP:_FillValue = -999. ;
 		SDEP:units = "m" ;
@@ -274,18 +253,6 @@ variables:
 		bleafmas:_FillValue = -999. ;
 		bleafmas:units = "kgC/m2" ;
 		bleafmas:long_name = "Brown leaf mass" ;
-	double gleafmas(tile, icc, lat, lon) ;
-		gleafmas:_FillValue = -999. ;
-		gleafmas:units = "kgC/m2" ;
-		gleafmas:long_name = "Green leaf mass" ;
-	double stemmass(tile, icc, lat, lon) ;
-		stemmass:_FillValue = -999. ;
-		stemmass:units = "kgC/m2" ;
-		stemmass:long_name = "Stem mass" ;
-	double rootmass(tile, icc, lat, lon) ;
-		rootmass:_FillValue = -999. ;
-		rootmass:units = "kgC/m2" ;
-		rootmass:long_name = "Root mass" ;
 	double grwtheff(tile, icc, lat, lon) ;
 		grwtheff:_FillValue = -999. ;
 		grwtheff:units = "(kg C/m^2)/(m2/m2)" ;
@@ -370,10 +337,10 @@ variables:
 		lyrootmassmax:_FillValue = -999.f ;
 		lyrootmassmax:units = "kg C/m^2" ;
 		lyrootmassmax:long_name = "last year maximum of the root mass for each PFT" ;
-	double flhrloss(tile, icc, lat, lon) ;
-		flhrloss:_FillValue = -999. ;
-		flhrloss:long_name = "Fall and harvest loss rate for dcd trees and crops" ;
-		flhrloss:units = "1/day" ;
+	float FLND(lat, lon) ;
+		FLND:_FillValue = -999.f ;
+		FLND:long_name = "Fractional land cover. Excludes lakes, glaciers, and icesheets" ;
+		FLND:units = "-" ;
 	double flhrloss_ns(tile, icc, lat, lon) ;
 		flhrloss_ns:_FillValue = -999. ;
 		flhrloss_ns:long_name = "Fall and harvest loss rate for dcd trees and crops (non structural)" ;
@@ -438,9 +405,6 @@ variables:
 		fcol:_FillValue = -999. ;
 		fcol:long_name = "Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only" ;
 		fcol:units = "mol CO2/m2.s" ;
-	double months(months) ;
-		months:_FillValue = NaN ;
-		months:long_name = "Months" ;
 	double peatSoilC(tile, lat, lon) ;
 		peatSoilC:_FillValue = -999. ;
 		peatSoilC:long_name = "Peat soil C for peatland tiles" ;
@@ -448,7 +412,7 @@ variables:
 
 // global attributes:
 		:title = "CLASSIC initialization file" ;
-		:creation_date = "20210322" ;
+		:creation_date = "20220428" ;
 		:row_bounds = "1 1" ;
 data:
 // Longitude
@@ -478,7 +442,7 @@ icc =
 
 // biogeochemical (CTEM) PFTs plus bareground (iccp1)
 iccp1 = 
--2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647, -2147483647 ;
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 ;
 
 // biogeochemical (CTEM) PFTs plus bareground and LUC product pools (iccp2)
 iccp2 = 
@@ -488,15 +452,8 @@ iccp2 =
 slope = 
 1, 2, 3, 4, 5, 6, 7, 8 ;
 
-// GCM surface descriptor - land surfaces (inc. inland water) is -1
-GC = -1.0 ;
-
 // Brown leaf nitrogen mass (icc)
 nbleafmas = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Green leaf nitrogen mass (icc)
-ngleafmas = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // non-structural green leaf nitrogen mass (icc)
@@ -529,20 +486,12 @@ no3_mass =
 // soil pH
 soilpH = 5.270588397979736 ;
 
-// root nitrogen mass (icc)
-nrootmass = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
 // non-structural root nitrogen mass (icc)
 nrootmass_ns = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // structural root nitrogen mass (icc)
 nrootmass_s = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// stem nitrogen mass (icc)
-nstemmass = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // non-structural stem nitrogen mass (icc)
@@ -619,9 +568,6 @@ DRN = 0.001 ;
 // Tile fractional area of gridcell
 FARE = 1.0 ;
 
-// Mosaic tile type identifier (1 for land surface, 0 for inland lake)
-MID = 1.0 ;
-
 // Soil permeable depth
 SDEP = 4.442978444578085 ;
 
@@ -695,19 +641,7 @@ dry_season_length = -99.0 ;
 bleafmas = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Green leaf mass (icc)
-gleafmas = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7189600381083355, 5.757671977371138e-10 ;
-
-// Stem mass (icc)
-stemmass = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2729768404484512, 0.5737034915166047 ;
-
-// Root mass (icc)
-rootmass = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.360463713683589, 1.2062532732244278 ;
-
-// Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icc)
+//  Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icc)
 grwtheff = 
 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 17.061753485729376, 29.290462023391658 ;
 
@@ -720,7 +654,7 @@ pandays =
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 3.0 ;
 
 // Peatland flag: 0 = not a peatland, 1= bog, 2 = fen
-ipeatland = 1.0 ;
+ipeatland = 2.0 ;
 
 // C in moss biomass
 Cmossmas = 0.1252979724947084 ;
@@ -824,13 +758,12 @@ lystemmassmax =
 lyrootmassmax = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
-// Fall and harvest loss rate for dcd trees and crops (icc)
-flhrloss = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
 // Fall and harvest loss rate for dcd trees and crops (non structural) (icc)
 flhrloss_ns = 
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
+
+// Fractional land cover
+FLND = 1.0;
 
 // Fall and harvest loss rate for dcd trees and crops (structural) (icc)
 flhrloss_s = 
@@ -888,10 +821,6 @@ co2i2cs =
 
 // Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only
 fcol = 0.0 ;
-
-// Months (months)
-months = 
-1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0 ;
 
 // Peat soil C for peatland tiles
 peatSoilC = 194.93131694626874 ;

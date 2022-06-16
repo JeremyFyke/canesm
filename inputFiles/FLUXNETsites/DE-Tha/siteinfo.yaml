@@ -9,7 +9,10 @@ end: 2014
 ZRFH: 42
 ZRFM: 42
 PFTs: "0.85347 NdlEvgTr, 0.12753 NdlDcdTr, 0.019 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440152"
 notes: "
 Evergreen Needleleaf Forest - East Germany
 

@@ -9,7 +9,10 @@ end: 2009
 ZRFH: 19.5
 ZRFM: 19.5
 PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "disturbed"
+doi: "10.18140/FLX/1440189"
 notes: "
 Miombo Woodland - Western Zambia
 

@@ -10,6 +10,9 @@ ZRFH:  2.8
 ZRFM:  2.76
 PFTs: 56 % BdlEvgSh, 9% BdlDCoSh # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440224"
 notes: " 
 Greenland Heath tundra (renamed from DK-ZaH to GL-ZaH in 2020 update of FLUXNET2015)
 
