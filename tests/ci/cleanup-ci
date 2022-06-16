@@ -13,7 +13,7 @@ source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
 [[ -z $CLEAN_LOCATIONS ]]   && { echo "CLEAN_LOCATIONS must be defined"; exit 1; }
-FILE_PATTERN='ci-*-'${CI_COMMIT_SHA:0:7}'*'
+FILE_PATTERN='ci*-'${CI_COMMIT_SHA:0:7}'*'
 
 echo ""
 echo "Cleaning ci files matching ${FILE_PATTERN}..."
