@@ -123,7 +123,7 @@ module classStateVars
     real, dimension(ilg) :: FSGGAT  !<
     real, dimension(ilg) :: FLGGAT  !<
     real, dimension(ilg) :: GUSTGAT !<
-    real, dimension(ilg) :: DEPBGAT !<
+    real, dimension(ilg) :: DEPBGAT !< Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: GTBS    !<
     real, dimension(ilg) :: SFCUBS  !<
     real, dimension(ilg) :: SFCVBS  !<
@@ -443,7 +443,7 @@ module classStateVars
     real, dimension(nlat) :: PRENROW !<
     !real, dimension(nlat) :: CLDTROW !<
     real, dimension(nlat) :: GUSTROL !<
-    real, dimension(nlat) :: DEPBROW !<
+    real, dimension(nlat) :: DEPBROW !< Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat) :: ALIRROW !<
     real, dimension(nlat) :: ALVSROW !<
     real, dimension(nlat) :: CDHROW  !<

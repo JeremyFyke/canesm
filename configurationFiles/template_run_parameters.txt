@@ -291,14 +291,8 @@ DELT = 1800.0,
   REFF0_LAND = 5.452563E-5, 
   
   ZSNMIN=5.E-2,          !FLAG - JM adding in Jason Cole's Albedo.
+  ZSNMAX1=10.E-2,        !FLAG - JM adding in Jason Cole's Albedo.
   ZSNMAX2=25.E-2,        !FLAG - JM adding in Jason Cole's Albedo.                 
-  
-  ! Only needed when BCCONC is turned on.
-  ! #  if defined (pla)
-  !ZSNMIN=5.E-2,ZSNMAX1=20.E-2,ZSNMAX2=25.E-2
-  ! #  else
-  ! ZSNMIN=5.E-2,ZSNMAX1=10.E-2,ZSNMAX2=25.E-2
-  ! #  endif
 
 ! -------------------------------------
 

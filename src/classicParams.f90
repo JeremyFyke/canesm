@@ -150,8 +150,8 @@ module classicParams
   integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
   integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
@@ -294,6 +294,7 @@ module classicParams
   ! Four-band albedo information
   real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
   real :: ZSNMIN
+  real :: ZSNMAX1
   real :: ZSNMAX2
 
   ! ----------------------
@@ -835,6 +836,7 @@ contains
         grassPondLim, &
         REFF0_LAND, &
         ZSNMIN, &
+        ZSNMAX1, &
         ZSNMAX2, &
         modelpft, &
         classpfts, &

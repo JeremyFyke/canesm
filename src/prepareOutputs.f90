@@ -319,8 +319,12 @@ contains
           THICROW(i,j) = THICROW(i,j) + THICROT(i,m,j) * FAREROT(i,m)
 
           ! Calculate the soil matric potential for outputting
-          PSI(I,M,J) = MAX(PSISROT(I,M,J) * (THLQROT(I,M,J) / (THPROT(I,M,J) - THICROT(i,m,j))) ** &
-                ( -BIROT(I,M,J)),PSISROT(I,M,J))
+          if (THICROT(i,m,j) < THPROT(i,m,j)) then
+          	PSI(I,M,J) = MAX(PSISROT(I,M,J) * (THLQROT(I,M,J) / (THPROT(I,M,J) - THICROT(i,m,j))) ** &
+                		(-BIROT(I,M,J)), PSISROT(I,M,J)) 		
+          else
+          	PSI(I,M,J) = 10000.0 ! value used in heterotrophic respiration
+          end if  
           PSI_grid(I,J) = PSI(I,M,J) * FAREROT(i,m)
 
         end do ! loop 550
@@ -399,8 +403,8 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'tbar_hh',timeStamp,'tsl', [TBARROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh',timeStamp,'mrsll', [THLQROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh',timeStamp,'mrsfl', [THICROW(I,:)])
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'gflx_hh',timeStamp,'gflx', [GFLXROW(I,:)])  ! name
-      call writeOutput1D(lonLocalIndex,latLocalIndex,'psi_hh',timeStamp,'gflx', [PSI_grid(I,:)])  ! name
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'gflx_hh',timeStamp,'gflx', [GFLXROW(I,:)])  
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'psi_hh',timeStamp,'psi', [PSI_grid(I,:)]) 
 
       ! If requested also prepare and write out the per tile physics variables
       if (dopertileoutput) then

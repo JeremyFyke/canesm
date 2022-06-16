@@ -23,6 +23,8 @@ module modelStateDrivers
   public  :: deallocInput
   private :: closestCell
 
+  ! Note: the inputs that are daily should be defined r8 for the their time vectors to ensure precision is kept.
+
   integer, dimension(:), allocatable :: CO2Time           !< The time (years) from the CO2File
   real, dimension(:), allocatable :: CO2FromFile          !< The array of CO2 values (ppm) from the CO2File
   integer, dimension(:), allocatable :: tracerCO2Time     !< The time (years) from the tracerCO2File
@@ -33,6 +35,8 @@ module modelStateDrivers
   real, dimension(:), allocatable :: POPDFromFile         !< The array of CH4 values (ppm) from the POPDFile
   real(r8), dimension(:), allocatable :: LGHTTime         !< The time from the lightning density file (usually months)
   real, dimension(:), allocatable :: LGHTFromFile         !< The array of lightning density from the LGHTFile
+  real(r8), dimension(:), allocatable :: BCDepTime         !< The time from the lightning density file (usually months)
+  real, dimension(:), allocatable :: BCDepFromFile         !< The array of lightning density from the LGHTFile
   integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
   real, dimension(:,:), allocatable :: LUCFromFile        !< The array of LUC from the LUCFile
   integer, dimension(:), allocatable :: FERTime           !< The time from the FER file
@@ -89,6 +93,8 @@ module modelStateDrivers
   integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
   character(80) :: obswetVarName                  !> Name of variable in file
   integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
+  character(80) :: bcDepVarName                    !> Name of variable in file
+  integer :: bcid                                 !> netcdf file id for the black carbon deposition flux file (only used if isnoabl = 1 & blackCdepon = true)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
   integer :: totlon,totlat                        !> Number of lons/lats in the init file.
@@ -158,7 +164,9 @@ contains
     fixedYearDEP            => c_switch%fixedYearDEP,         & !< integer: 
     fixedYearOBSWETF        => c_switch%fixedYearOBSWETF,     & !< integer: 
     isnoalb                 => c_switch%isnoalb,              & !< integer: 
-    alb4BandParamsFile      => c_switch%alb4BandParamsFile    & !< character(350):
+    alb4BandParamsFile      => c_switch%alb4BandParamsFile,   & !< character(350):
+    blackCarbonFile         => c_switch%blackCarbonFile,      & !< character(350):
+    blackCdepon             => c_switch%blackCdepon          & !< integer
     )
 
     ! ------------
@@ -454,9 +462,14 @@ contains
     call ncEndDef(rsid)
     
     !> If using the four band albedo parameterization, open the file containing the look up table for the 
-    !! parameters.
+    !! parameters and possibly the black carbon deposition file.
     if (isnoalb == 1) then 
       albid = ncOpen(alb4BandParamsFile,nf90_nowrite)
+      if (blackCdepon) then
+        bcid = ncOpen(blackCarbonFile,nf90_nowrite)
+        call checkTimeUnits(bcid,blackCarbonFile)  ! Check that the file has the expected time units      
+        bcDepVarName = ncGetVarName(bcid)
+      end if 
     end if 
 
     if (ctem_on) then
@@ -815,61 +828,6 @@ contains
       bots = bots + delz(n)
       ZBOT(n) = bots
     end do
-
-    ! if (isnoalb == 1) then
-    !   ! Read in the look up table that is used by the four-band albedo parameterization
-
-    !   ! Determine the size of the arrays to be read in.
-    !   albdim = NSWE * NREFF * NSMU * NSALB * NBC
-    !   allocate(tmpalb(4,4,albdim))
-
-    !   ! Diffuse albedo
-    !   tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct albedo
-    !   tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
-    !   tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
-    !   tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
-    !   tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
-
-    !   ! Diffuse transmissivity
-    !   tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct transmissivity
-    !   tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
-    !   tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
-    !   tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
-    !   tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
-
-    !   do i = 1,nbnd_lut
-    !     ipnt = 1
-    !     do isalb = 1,nsalb ! nsfa
-    !       do ismu = 1,nsmu
-    !         do isgs = 1,nreff ! nsgs
-    !           do iswe = 1,nswe
-    !             do ibc = 1,nbc
-    !               albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
-    !               albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
-    !               trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
-    !               trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
-    !               ipnt = ipnt + 1
-    !             end do ! ibc
-    !           end do ! iswe
-    !         end do ! isgs
-    !       end do ! ismu
-    !     end do ! isalb
-    !   end do ! nbnd
-
-    !   deallocate(tmpalb)
-
-    ! end if ! isnoalb
-
 
     if (.not. ctem_on) then
       FCANROT = ncGet3DVar(initid, 'FCAN', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
@@ -1477,6 +1435,8 @@ contains
     depositionon    => c_switch%depositionon,           & !< logical: 
     fixedYearDEP    => c_switch%fixedYearDEP,           & !< integer: 
     transientDEP    => c_switch%transientDEP,           & !< logical: 
+    blackCtransientDep => c_switch%blackCtransientDep,  & ! logical: If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
+    fixedYearBCDep  => c_switch%fixedYearBCDep,         & ! integer: set the year to use for black carbon deposition flux if blackCtransientDep is false.
     leap            => c_switch%leap,                   & !< logical: 
     useTracer       => c_switch%useTracer,              & !< integer: useTracer = 0, the tracer code is not used.
                                                           !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
@@ -1509,10 +1469,6 @@ contains
       fileTime = ncGetTime(CO2id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (transientCO2) then
@@ -1577,11 +1533,7 @@ contains
       end if
       
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  tracerCO2Time(i) = int(dateTime(1)) ! Rewrite putting in the year
-      !end do
-      tracerCO2Time = int(fileTime)/10000
+      tracerCO2Time = aint(fileTime)/10000
 
       if (transientCO2) then
         ! We read in the whole CO2 times series and store it.
@@ -1612,10 +1564,6 @@ contains
       fileTime = ncGetTime(ch4id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (transientCH4) then
@@ -1662,10 +1610,6 @@ contains
       fileTime = ncGetTime(popid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -1720,10 +1664,6 @@ contains
 
       ! The lightning file is daily (expected format is "day as %Y%m%d.%f")
       ! We want to retain all except the partial day.
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime64(i) = dateTime(1) * 10000. + dateTime(2) * 100. + dateTime(3)
-      !end do
       fileTime=aint(fileTime)
 
       if (.not. projectedGrid) then
@@ -1746,8 +1686,13 @@ contains
 
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
-        arrindex2 = fndloc(fileTime,endTime,1)
-        if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
+        if (metLoop == 1) then
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
+        else
+          arrindex2 = lengthOfFile
+        end if
+        
         ntimes = arrindex2 - arrindex + 1
 
         ! Read in and keep only the required elements.
@@ -1789,10 +1734,6 @@ contains
       fileTime = ncGetTime(lucid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in only the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -1854,10 +1795,6 @@ contains
 
       ! The obswetf file is daily (expected format is "day as %Y%m%d.%f")
       ! We want to retain all except any partial day info.
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) * 10000. + dateTime(2) * 100. + dateTime(3)
-      !end do
       fileTime=aint(fileTime)
 
       if (.not. projectedGrid) then
@@ -1878,8 +1815,13 @@ contains
 
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain first requested day')
-        arrindex2 = fndloc(fileTime,endTime,1)
-        if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
+        
+        if (metLoop == 1) then
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
+        else
+          arrindex2 = lengthOfFile
+        end if
         ntimes = arrindex2 - arrindex + 1
 
         ! Read in and keep only the required elements.
@@ -1921,10 +1863,6 @@ contains
       fileTime = ncGetTime(ferid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime = aint(fileTime/10000)
    
       if (.not. projectedGrid) then
@@ -1980,10 +1918,6 @@ contains
       fileTime = ncGetTime(depid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1, lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime = aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -2084,6 +2018,81 @@ contains
 
       deallocate(tmpalb)
 
+    case ('BlackCarbon')
+
+      ! Black carbon is a daily input.
+      lengthOfFile = ncGetDimLen(bcid, 'time')
+      allocate(fileTime(lengthOfFile))
+      
+      fileTime = ncGetTime(bcid, 'time', start = 1, count = lengthOfFile)
+      
+      ! The BC deposition file is daily (expected format is "day as %Y%m%d.%f")
+      ! We want to retain all except the partial day.
+      fileTime=aint(fileTime)
+      
+      if (.not. projectedGrid) then
+        lonloc = closestCell(bcid,'lon',longitude)
+        latloc = closestCell(bcid,'lat',latitude)
+      else
+        ! For projected grids, we use the index of the cells, not their coordinates.
+        lonloc = projLonInd
+        latloc = projLatInd
+      end if
+
+      ! Units expected are "kg/m2/s"
+
+      if (blackCtransientDep) then  ! Get a multiyear timeseries of BC dep.    
+      
+        ! Find the beginning and end day in the file.
+        ! Assume we are grabbing from first day of start year to last day of last year.
+        ! If metLoop > 1 then just grab the whole file.
+
+        startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
+        arrindex = fndloc(fileTime,startTime,1)
+        if (arrindex == 0) stop ('getInput says: The BC dep file does not contain first requested day')
+        
+        if (metLoop == 1) then
+          endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The BC dep file does not contain last requested day')
+        else 
+          arrindex2 = lengthOfFile
+        end if
+        ntimes = arrindex2 - arrindex + 1
+
+        ! Read in and keep only the required elements.
+
+        allocate(BCDepFromFile(ntimes))
+        BCDepFromFile = ncGet1DVar(bcid,trim(bcDepVarName),start = [lonloc,latloc,arrindex], count = [1,1,ntimes])
+
+        allocate(BCDepTime(ntimes))
+        BCDepTime = fileTime(arrindex:arrindex2)
+
+      else ! Just get a single year of values
+
+        ! Find the requested day and year in the file.
+        ! Assume we are grabbing from day 1
+        startTime = real(fixedYearBCDep,kind=r8) * 10000. + 1. * 100. + 1.
+
+        arrindex = fndloc(fileTime,startTime,1)
+        if (arrindex == 0) stop ('getInput says: The BC dep. file does not contain requested year')
+
+        ! We read in only the suggested year of daily inputs
+
+        ! If we are using leap years, check if that year is a leap year
+        call findLeapYears(fixedYearBCDep, dummyVar, lastDOY)
+
+        allocate(BCDepFromFile(lastDOY))
+        BCDepFromFile = ncGet1DVar(bcid,trim(bcDepVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
+
+        ! Lastly, remake the BCDepTime to be only counting for one year for simplicity
+        allocate(BCDepTime(lastDOY))
+        do d = 1,lastDOY
+          BCDepTime(d) = d
+        end do
+
+      end if
+
     case default
       stop ('Specify an input kind for getInput')
 
@@ -2105,6 +2114,7 @@ contains
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
+    use classStateVars, only : class_rot
     use classicParams, only : nmos, testnmos
     use generalUtils,  only : abandonCell
     use tracerModule, only : convertTracerUnits
@@ -2117,7 +2127,7 @@ contains
     integer, intent(in), optional :: iday
     integer, intent(in), optional :: dom            ! day of month
     integer :: arrindex, lengthTime, i, m
-    real(r8) :: LGHTTimeNow, OBSWTimeNow
+    real(r8) :: LGHTTimeNow, OBSWTimeNow, BCdepTimeNow
     character(4) :: seqstring
 
     associate( &
@@ -2136,8 +2146,10 @@ contains
     transientDEP    => c_switch%transientDEP,           & !< logical: 
     depositionon    => c_switch%depositionon,           & !< logical: 
     Ncycle_on       => c_switch%Ncycle_on,              & !< logical: 
+    blackCtransientDep => c_switch%blackCtransientDep,  & ! logical: If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
     lightng         => vgat%lightng,                    & !< real, dimension(:) : total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
                                                           !!                      to ground lightning is some fixed fraction of total lightning. 
+    DEPBROW         => class_rot%DEPBROW,               & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
     wetfrac_presgat => vgat%wetfrac_pres                & !< real, dimension(:) : 
     )
 
@@ -2282,6 +2294,31 @@ contains
         ! always 1 offline, then we can just pass the same values across all ilg.
         do m = 1,size(wetfrac_presgat)
           wetfrac_presgat(m) = wetfrac_presgat(1)
+        end do
+      end if
+
+    case ('BlackCarbon')
+
+      ! This file is daily so we need to find the day we are looking for.
+      ! imonth is starting at 0 so add 1 always.
+
+      if (blackCtransientDep) then
+        BCdepTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
+      else ! we only need the day
+        BCdepTimeNow = iday
+      end if
+
+      ! Find the requested year in the file.
+      arrindex = fndloc(BCDepTime,BCdepTimeNow,1)
+      if (arrindex == 0) then
+        write (seqstring,'(I0)') BCdepTimeNow
+        call abandonCell('updateInput says: The BC dep file does not contain requested time: '//seqstring)
+      else
+        DEPBROW(1) = BCDepFromFile(arrindex)
+        ! Since BC dep is the same for all tiles, and nlat is always 1 offline, then we
+        ! can just pass the same values across all ilg.
+        do m = 1,size(DEPBROW)
+          DEPBROW(m) = DEPBROW(1)
         end do
       end if
 
@@ -2688,6 +2725,8 @@ contains
     if (allocated(DEPFromFile))   deallocate(DEPFromFile)
     if (allocated(OBSWETFTime)) deallocate(OBSWETFTime)
     if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
+    if (allocated(BCDepTime)) deallocate(BCDepTime)
+    if (allocated(BCDepFromFile)) deallocate(BCDepFromFile)
 
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 

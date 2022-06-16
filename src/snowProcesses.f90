@@ -1,47 +1,52 @@
 !> \file
-!> Driver for four band albedo scheme
+!> Driver for snow processes for the default two band and alternative (used in CanESM) four band albedo scheme
 !! @author M. Namazi, K. V. Salzen, M. Lazare, S. Kharin
-module fourBandAlbedo
+module snowProcesses
 
   implicit none
 
   ! subroutines contained in this module:
 
-  public  :: fourBandDriver
+  public  :: snowProcessesDriver
   public  :: RDSDRY
   public  :: RDSWET
   public  :: RDSDPS
   public  :: BCCONC
 
 contains
-  !> \ingroup fourbandalbedo_fourBandDriver
+  !> \ingroup snowProcesses_snowProcessesDriver
   !! @{
-  subroutine fourBandDriver (NML, SNOGAT, TSNOGAT, & ! in
-                             ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
-                             ALBSGAT, RHOSGAT, & ! in/out
+  subroutine snowProcessesDriver (NML, SNOGAT, TSNOGAT, DEPBGAT, ROFNGAT, & ! in
+                             ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, blackCdepon, & ! in
+                             ALBSGAT, RHOSGAT, BCSNGAT, & ! in/out
                              TZSGAT, REFGAT) ! out
 
-    use classicParams, only : REFF0_LAND, DELT, ilg, ZSNMAX2, ZSNMIN
+    use classicParams, only : REFF0_LAND, DELT, ilg, ZSNMAX2, ZSNMAX1, ZSNMIN
 
     implicit none
 
     integer, intent(in) :: nml
     real, intent(in) :: snogat(:)   !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    !real, intent(in) :: GCGAT(:)    !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, intent(in) :: TCSNOW(:)   !< Thermal conductivity of snow \f$[W m^{-1} K^{-1}]\f$
     real, intent(in) :: GSNOW(:)    !< Diagnostic heat flux at snow surface for use in CCCma black carbon deposition scheme \f$[W m^{-2}]\f$
     real, intent(in) :: ZSNOW(:)    !< Depth of snow pack \f$[m] (z_s)\f$
     real, intent(in) :: PCSNGAT(:)  !< Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$
     real, intent(in) :: TSNOGAT(:)  !< Snowpack temperature [K]
     real, intent(in) :: WSNOGAT(:)  !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    real, intent(in) :: DEPBGAT(:)  !< Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
+    real, intent(in) :: ROFNGAT(:)  !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1}]\f$
+    logical, intent(in) :: blackCdepon !< If true, include consideration of black carbon deposition in snow processes (4-band scheme)
 
     real, intent(inout) :: ALBSGAT(:)  !< Snow albedo \f$[ ]\f$
     real, intent(inout) :: RHOSGAT(:)  !< Density of snow \f$[kg m^{-3} ]\f$
+    real, intent(inout) :: BCSNGAT(:)  !< Black carbon mixing ratio in snow \f$[kg m^{-3} ]\f$
 
     real, intent(out) :: REFGAT(:)  !< Snow grain size (for ISNOALB=1 option)  \f$[m]\f$
     real, intent(out) :: TZSGAT(:)   !< Vertical temperature gradient in a snow pack
 
-    real :: GCMIN, GCMAX, GCGAT(ilg)
+    real :: GCMIN
+    real :: GCMAX
+    real :: GCGAT(ilg)
 
     ! ----------
 
@@ -55,7 +60,6 @@ contains
     ! GCGAT is no longer used. Set to -1 (land) so it allows this to work. JM Jan 6 2022
     GCGAT = -1
 
-    ! GCGAT(1:NML)=-1.
     ! ZSNOW is ZNGAT in CanAM code
     ! TZSGAT has dimensions ILGM, which is ILG
     ! TCSNOW is TCSNGAT in CanAM code.
@@ -67,6 +71,7 @@ contains
       TZSGAT(1:NML) = 0.0
     end WHERE
 
+    ! This just specifies it only happens on the land (-1)
     GCMIN = - 1.5
     GCMAX = - 0.5
 
@@ -85,46 +90,78 @@ contains
     call RDSDPS(SNOGAT, ZSNOW, PCSNGAT, RHOSGAT, REFGAT, GCGAT, &
                 REFF0_LAND, DELT, ZSNMIN, ZSNMAX2, ILG, 1, NML, GCMIN, GCMAX)
 
-    ! FLAG: when black carbon gets turned on need to check below.
-    ! CALL BCCONC(ZSNOW, GCGAT, BCSNGAT, DEPBGAT, PCSNGAT, ROFNGAT, &
-    !          &  RHOSGAT, DELT, ZSNMIN, ZSNMAX1, ILG, 1, NML, GCMIN, GCMAX)
-    ! End FLAG/
+    !> Include consideration of black carbon deposition (if desired)
+    if (blackCdepon) CALL BCCONC(ZSNOW, GCGAT, BCSNGAT, DEPBGAT, PCSNGAT, ROFNGAT, &
+                            &  RHOSGAT, DELT, ZSNMIN, ZSNMAX1, ILG, 1, NML, GCMIN, GCMAX)  
 
-  end subroutine fourBandDriver
+  end subroutine snowProcessesDriver
   !! @}
   ! ====================================================================
-  !> \ingroup fourbandalbedo_RDSDRY
+  !> \ingroup snowProcesses_RDSDRY
   !! @{
   !! Computes snow grain growth of dry snow
   !! @author M. Namazi, K. V. Salzen, M. Lazare, S. Kharin
   !!
   subroutine RDSDRY (SNOW, TSNOW, ZSNOW, TZSNOW, RHOSNO, REFF, &
                      GCROW, REFF0, DELT, ILG, IL1, IL2, GCMIN, GCMAX)
-    !
-    !     * FEB 22/2017 - S.KHARIN, M.LAZARE. MODIFIED TO ELIMINATE
-    !     *               POSSIBILITY OF NAN'S DEVELOPING DUE TO
-    !     *               CODE REORGANIZING WITH MORE AGGRESSIVE
-    !     *               OPTIMIZATION LEVELS.
-    !     * AUG 22/2013 - M.NAMAZI, K.VONSALZEN, M.LAZARE.
+  !
+  !     * feb 22/2017 - s.kharin, m.lazare. modified to eliminate
+  !     *               POSSIBILITY OF NAN'S DEVELOPING DUE TO
+  !     *               code reorganizing with more aggressive
+  !     *               optimization levels.
+  !     * aug 22/2013 - m.namazi, k.vonsalzen, m.lazare.
 
     implicit none
 
-    !     * INTEGER CONSTANTS.
-    integer :: K, I, L, M
-    integer, intent(in) :: ILG, IL1, IL2
-    real, intent(in) :: REFF0
-    integer, PARAMETER :: KMAX = 11, LMAX = 31, MMAX = 8
+  !     * integer :: constants.
+  integer, intent(in) :: ilg   !< Total number of atmospheric columns \f$[unitless]\f$
+  integer, intent(in) :: il1   !< Index of first atmospheric column for calculations \f$[unitless]\f$
+  integer, intent(in) :: il2   !< Index of last atmospheric column for calculations \f$[unitless]\f$
+  real, intent(in) :: reff0 !< Variable description\f$[units]\f$
 
-    !     * INPUT/OUTPUT ARRAYS.
-    real, DIMENSION(ILG), intent(inout) :: REFF
+  !     * input/output arrays.
+  real, intent(inout), dimension(ilg) :: reff !< Variable description\f$[units]\f$
 
-    !     * INPUT ARRAYS.
-    real, DIMENSION(ILG), intent(in) :: SNOW, TSNOW, ZSNOW, TZSNOW, RHOSNO, GCROW
+  !     * input arrays.
+  real, intent(in), dimension(ilg) :: snow !< Variable description\f$[units]\f$
+  real, intent(in), dimension(ilg) :: tsnow !< Variable description\f$[units]\f$
+  real, intent(in), dimension(ilg) :: zsnow !< Variable description\f$[units]\f$
+  real, intent(in), dimension(ilg) :: tzsnow !< Variable description\f$[units]\f$
+  real, intent(in), dimension(ilg) :: rhosno !< Variable description\f$[units]\f$
+  real, intent(in), dimension(ilg) :: gcrow !< Variable description\f$[units]\f$
 
-    real, intent(in) :: DELT, GCMIN, GCMAX
-    real * 8 KAPPA, TAU, DRDT, REFDIF, FACT
-    !     * DATA ARRAYS.
-    real, DIMENSION(KMAX,LMAX,MMAX) :: TAUS, KAPPAS, DRDTS
+  real, intent(in) :: delt   !< Timestep for atmospheric model \f$[seconds]\f$
+  real, intent(in) :: gcmin !< Variable description\f$[units]\f$
+  real, intent(in) :: gcmax !< Variable description\f$[units]\f$
+  !==================================================================
+  ! physical (adjustable) parameters
+  !
+  ! define and document here any adjustable parameters.
+  ! this should be variable described using the doxygen format above as
+  ! well as a description of its minimum/default/maximum.
+  !
+  ! here is an example,
+  !
+  ! real :: beta !< This is the adjustable factor for computing liquid cloud effective radius \f$[]\f$
+  !           !! It is compute differently when using bulk or PAM aerosols.
+  !           !! For bulk aerosols its minimum/default/maximum is (1.0/1.3/1.5).
+  !==================================================================
+  integer :: k
+  integer :: i
+  integer :: l
+  integer :: m
+  real*8 :: kappa
+  real*8 :: tau
+  real*8 :: drdt
+  real*8 :: refdif
+  real*8 :: fact
+  integer, parameter :: kmax = 11
+  integer, parameter :: lmax = 31
+  integer, parameter :: mmax = 8
+  !     * data arrays.
+  real, dimension(kmax,lmax,mmax) :: taus
+  real, dimension(kmax,lmax,mmax) :: kappas
+  real, dimension(kmax,lmax,mmax) :: drdts
 
     data KAPPAS(1:11,1:31,1:1) / &
  0.835018E+00,0.816677E+00,0.730343E+00,0.673962E+00,0.608244E+00, &
@@ -1809,37 +1846,37 @@ contains
  0.193210E+01,0.280843E+01,0.389545E+01,0.515664E+01,0.652645E+01, &
  0.792231E+01/
 
-    do I = IL1,IL2
-      if (GCROW(I) > GCMIN .and. GCROW(I) < GCMAX) then
-        if (SNOW(I) > 0.) then
-          REFF(I) = MAX(REFF(I),REFF0)
-          K = MIN(MAX(FLOOR((TSNOW(I) - 220.65)/5.) + 1,1),KMAX)
-          L = MIN(MAX(FLOOR((TZSNOW(I) + 5.)/10.) + 1,1),LMAX)
-          M = MIN(MAX(FLOOR((RHOSNO(I) - 25.)/50.) + 1,1),MMAX)
+  do i = il1,il2
+    if (gcrow(i) > gcmin .and. gcrow(i) < gcmax) then
+      if (snow(i) > 0.) then
+        reff(i) = max(reff(i),reff0)
+        k = min(max(floor((tsnow(i) - 220.65)/5.) + 1,1),kmax)
+        l = min(max(floor((tzsnow(i) + 5.)/10.) + 1  ,1),lmax)
+        m = min(max(floor((rhosno(i) - 25.)/50.) + 1 ,1),mmax)
 
-          KAPPA = KAPPAS(K,L,M)
-          TAU = TAUS(K,L,M) * 1.E-6
-          DRDT = DRDTS(K,L,M) * 0.1E-7/36.
-          REFDIF = REFF(I) - REFF0
-          !              FACT=(TAU/(REFDIF+TAU))**(1./KAPPA)
-          if (REFDif > 0.) then
-            FACT = (TAU/(REFDIF + TAU)) ** (1./KAPPA)
-          else
-            FACT = 1.
-          end if
-          REFF(I) = REFF(I) + DELT * DRDT * FACT
+        kappa = kappas(k,l,m)
+        tau = taus(k,l,m) * 1.e-6
+        drdt = drdts(k,l,m) * 0.1e-7/36.
+        refdif = reff(i) - reff0
+        !              fact=(tau/(refdif+tau))**(1./kappa)
+        if (refdif > 0.) then
+          fact = (tau/(refdif + tau)) ** (1./kappa)
         else
-          REFF(I) = 0.0
+          fact = 1.
         end if
+        reff(i) = reff(i) + delt * drdt * fact
+      else
+        reff(i) = 0.0
       end if
-    end do ! loop 395
+    end if
+  end do ! loop 395
 
     return
 
   end subroutine RDSDRY
   !! @}
   ! =======================================================================
-  !> \ingroup fourbandalbedo_RDSWET
+  !> \ingroup snowProcesses_RDSWET
   !! @{
   !! Computes snow grain growth due to wet aging
   !! @author M. Namazi, K. V. Salzen
@@ -1883,7 +1920,7 @@ contains
   end
   !! @}
   ! =====================================================================
-  !> \ingroup fourbandalbedo_RDSDPS
+  !> \ingroup snowProcesses_RDSDPS
   !! @{
   !! Computes snow grain growth due to deposition
   !! @author M. Namazi &  K. V. Salzen
@@ -1938,7 +1975,7 @@ contains
   end subroutine RDSDPS
   !! @}
   ! ========================================================================
-  !> \ingroup fourbandalbedo_BCCONC
+  !> \ingroup snowProcesses_BCCONC
   !! @{
   !! Black carbon concentration in snow due to deposition of BC and
   !! scavenging through melting
@@ -1967,15 +2004,30 @@ contains
     !     *              OF BC AND SCAVENGING THROUGH MELTING.
 
     implicit none
-    integer :: I, J
-    integer, intent(in) :: ILG, IL1, IL2
-    real, DIMENSION(ILG), intent(in) :: GCROW, DEPB, SPCP, RHOSNO, ZSNOW, ROFN
+    
+    integer, intent(in) :: ILG
+    integer, intent(in) :: IL1
+    integer, intent(in) :: IL2
+    real, DIMENSION(ILG), intent(in) :: GCROW
+    real, DIMENSION(ILG), intent(in) :: DEPB
+    real, DIMENSION(ILG), intent(in) :: SPCP
+    real, DIMENSION(ILG), intent(in) :: RHOSNO
+    real, DIMENSION(ILG), intent(in) :: ZSNOW
+    real, DIMENSION(ILG), intent(in) :: ROFN
+    real, intent(in)  :: DELT
+    real, intent(in)  :: ZSNMIN
+    real, intent(in)  :: ZSNMAX
+    real, intent(in)  :: GCMIN
+    real, intent(in)  :: GCMAX
     real, DIMENSION(ILG), intent(inout) :: BCSNO
-    !
-    real, intent(in)  :: DELT, ZSNMIN, ZSNMAX, GCMIN, GCMAX
+    
+    integer :: I, J
     real :: COEFF1, COEFF2, ZSN
-    !
-    real, PARAMETER :: K = 1.E-1, EPS1 = 1.E-5, DELM = 1.
+    
+    real, PARAMETER :: K = 1.E-1
+    real, PARAMETER :: EPS1 = 1.E-5
+    real, PARAMETER :: DELM = 1.
+
     !---------------------------------------
     do I = IL1,IL2
       if (GCROW(I) > GCMIN .and. GCROW(I) < GCMAX) then
@@ -2004,7 +2056,7 @@ contains
   end subroutine BCCONC
   !! @}
   ! ===========================================================================
-  !> \namespace fourbandalbedo
-  !> Central module that contains the fourBandAlbedo driver and associated subroutines.
+  !> \namespace snowProcesses
+  !> Central module that contains the snowProcesses driver and associated subroutines.
   !!
-end module fourBandAlbedo
+end module snowProcesses
