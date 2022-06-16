@@ -12,21 +12,20 @@ set -ex
 source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
-[[ -z $IDENTIFIER ]]        && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $CLEAN_LOCATIONS ]]   && { echo "CLEAN_LOCATIONS must be defined"; exit 1; }
-RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
+FILE_PATTERN='ci-*-'${CI_COMMIT_SHA:0:7}'*'
 
 echo ""
-echo "Cleaning $RUNID..."
+echo "Cleaning ci files matching ${FILE_PATTERN}..."
 echo ""
 for clean_entry in $CLEAN_LOCATIONS; do
     host=${clean_entry%%:*}
     path_to_clean=${clean_entry##*:}
     if [[ $host == 'localhost' ]]; then
-        chmod -R +w ${path_to_clean}/${RUNID}*
-        rm -rf ${path_to_clean}/${RUNID}*
+        chmod -R +w ${path_to_clean}/${FILE_PATTERN}
+        rm -rf ${path_to_clean}/${FILE_PATTERN}
     else
-        ssh $host "chmod -R +w ${path_to_clean}/${RUNID}*; rm -rf ${path_to_clean}/${RUNID}*"
+        ssh $host "chmod -R +w ${path_to_clean}/${FILE_PATTERN}; rm -rf ${path_to_clean}/${FILE_PATTERN}"
     fi
 done
 echo ""

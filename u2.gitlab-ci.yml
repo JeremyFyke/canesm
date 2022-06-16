@@ -17,12 +17,12 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
+    REPO_PATH: '${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo'
 
 # Setup the source repository
 init:
     stage: init
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - git clone $CI_REPOSITORY_URL $REPO_PATH
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
@@ -35,15 +35,25 @@ init:
 lint:
     stage: lint
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
+
+# template for cleaning up run locations
+clean up: 
+    stage: cleanup
+    script:
+        - cd $REPO_PATH
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/clean-stage-err.txt
+    artifacts:
+        when: always
+        paths:
+            - clean-stage-err.txt
+        expire_in: 1 week
 
 # template for setting up test runs
 .setup_template: &setup_definition
     stage: setup
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - cd $REPO_PATH
         - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/setup-stage-err.txt
     artifacts:
@@ -55,7 +65,6 @@ lint:
 .build_template: &build_definition
     stage: build
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - cd $REPO_PATH
         - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/build-stage-err.txt
     artifacts:
@@ -69,7 +78,6 @@ lint:
 .run_template: &run_definition
     stage: run
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - cd $REPO_PATH
         - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/run-stage-err.txt
     artifacts:
@@ -83,7 +91,6 @@ lint:
 .compare_answers_template: &compare_answers_definition
     stage: compare_outputs
     script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
         - cd $REPO_PATH
         - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/comp-answers-stage-err.txt
     artifacts:
@@ -93,18 +100,6 @@ lint:
             - comp-answers-stage-err.txt
         expire_in: 1 week
 
-# template for cleaning up run locations
-.clean_template: &clean_definition
-    stage: cleanup
-    script:
-        - export REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/CanESM-${CI_COMMIT_SHA:0:7}
-        - cd $REPO_PATH
-        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/clean-stage-err.txt
-    artifacts:
-        when: always
-        paths:
-            - clean-stage-err.txt
-        expire_in: 1 week
     
 #~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST
@@ -136,11 +131,6 @@ comp-ans-ESM-piControl:
         RUN_CONFIG: ESM
     <<: *compare_answers_definition
 
-clean-ESM-piControl:
-    variables:
-        IDENTIFIER: pict
-    <<: *clean_definition 
-
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-HISTORICAL TEST
 #~~~~~~~~~~~~~~~~~~~~~
@@ -170,8 +160,3 @@ comp-ans-ESM-historical:
         IDENTIFIER: hist
         RUN_CONFIG: ESM
     <<: *compare_answers_definition
-
-clean-ESM-historical:
-    variables:
-        IDENTIFIER: hist
-    <<: *clean_definition 
