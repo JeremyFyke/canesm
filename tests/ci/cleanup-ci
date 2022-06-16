@@ -15,6 +15,7 @@ source ./tests/ci/ci.conf
 [[ -z $CLEAN_LOCATIONS ]]   && { echo "CLEAN_LOCATIONS must be defined"; exit 1; }
 FILE_PATTERN='ci*-'${CI_COMMIT_SHA:0:7}'*'
 
+# Delete test run files
 echo ""
 echo "Cleaning ci files matching ${FILE_PATTERN}..."
 echo ""
@@ -31,3 +32,6 @@ done
 echo ""
 echo "Done!"
 echo ""
+
+# Delete artifact files in the project directory
+rm -rf ${CI_PROJECT_DIR}/*${FILE_PATTERN}*
