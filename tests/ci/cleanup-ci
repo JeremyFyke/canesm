@@ -32,6 +32,3 @@ done
 echo ""
 echo "Done!"
 echo ""
-
-# Delete artifact files in the project directory
-rm -rf ${CI_PROJECT_DIR}/*${FILE_PATTERN}*

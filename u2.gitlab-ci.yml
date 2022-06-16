@@ -18,6 +18,10 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
 
+# cleanup stale artifacts before running new tests
+before_script:
+    - rm -rf ci_log* # To achieve easy artifact cleaning, store artifacts in CI_PROJECT_DIR with ci_log* prefix
+
 # Setup the source repository
 init:
     stage: init
@@ -27,9 +31,12 @@ init:
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
         - git submodule update --init --recursive
-        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/init-stage-err.txt
+        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_init_stage_err.txt
     artifacts:
         when: always
+        paths:
+            - ci_log_init_stage_err.txt
+        expire_in: 1 week
 
 # Make sure CanAM passes linter standards
 lint:
@@ -45,11 +52,11 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/clean-stage-err.txt
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_clean_stage_err.txt
     artifacts:
         when: always
         paths:
-            - clean-stage-err.txt
+            - ci_log_clean_stage_err.txt
         expire_in: 1 week
 
 # template for setting up test runs
@@ -58,11 +65,12 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/setup-stage-err.txt
+        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_setup_stage_err.txt
     artifacts:
         when: always
         paths:
-            - setup-stage-err.txt
+            - ci_log_setup_stage_err.txt
+        expire_in: 1 week
 
 # template for building the executables
 .build_template: &build_definition
@@ -70,12 +78,12 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/build-stage-err.txt
+        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_build_stage_err.txt
     artifacts:
         when: always
         paths:
-            - compilation_logs_*
-            - build-stage-err.txt
+            - ci_logs_compilation_logs_*
+            - ci_log_build_stage_err.txt
         expire_in: 1 week
 
 # template for running the model
@@ -84,12 +92,12 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/run-stage-err.txt
+        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_run_stage_err.txt
     artifacts:
         when: always
         paths:
-            - run_output_logs_*
-            - run-stage-err.txt
+            - ci_logs_run_output_*
+            - ci_log_run_stage_err.txt
         expire_in: 1 week
 
 # template for comparing answers
@@ -98,12 +106,12 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/comp-answers-stage-err.txt
+        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/ci_log_comp_answers_stage_err.txt
     artifacts:
         when: always
         paths:
-            - run_answers_*
-            - comp-answers-stage-err.txt
+            - ci_logs_run_answers_*
+            - ci_log_comp_answers_stage_err.txt
         expire_in: 1 week
     
 #~~~~~~~~~~~~~~~~~~~~

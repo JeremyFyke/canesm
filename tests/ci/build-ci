@@ -102,7 +102,7 @@ if (( need_agcm_diags == 1 )); then
 fi
 
 # store compilation logs
-log_storage_dir=${CI_PROJECT_DIR}/compilation_logs_${RUNID}
+log_storage_dir=${CI_PROJECT_DIR}/ci_logs_compilation_logs_${RUNID}
 mkdir $log_storage_dir
 for f in $(ls .compile-*.log); do
     cp ${f} ${log_storage_dir}/${f#\.}
