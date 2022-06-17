@@ -102,7 +102,7 @@ lint:
         expire_in: 1 week
 
 # clean up job
-clean up:
+clean_up:
     stage: cleanup
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
