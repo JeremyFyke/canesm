@@ -96,12 +96,13 @@ echo "Monitoring $job_id on $RUN_MACH..."
 echo ""
 while true; do
     if ! is_job_running ${job_id} ${RUN_MACH}; then
-        echo "Job Complete!"
         break
     fi
     sleep 15
 done
+echo ""
 echo "$job_id complete! Checking status..."
+echo ""
 
 # pull job stderr/stdout and check for "Job Failed"
 output_storage_dir=${CI_PROJECT_DIR}/ci_logs_run_output_logs_${RUNID}
@@ -111,12 +112,22 @@ mkdir $output_storage_dir
 scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
 scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
 if is_string_in_file "CI run failed" $stored_job_stdout; then
+    echo ""
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
     echo "CI run failed! Check logs (in the artifacts!)"     
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+    echo ""
     exit 1
 elif is_string_in_file "CI run successful" $stored_job_stdout; then
+    echo ""
     echo "CI run successful!"
+    echo ""
 else
+    echo ""
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
     echo "UNABLE TO DETERMINE JOB STATUS!"
+    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+    echo ""
     exit 1
 fi
 
