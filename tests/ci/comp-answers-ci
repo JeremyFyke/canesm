@@ -43,6 +43,7 @@ function are_identical(){
     else
         _return_status=1
     fi
+    return ${_return_status}
 }
 echo ""
 echo "Comparing answers..."
