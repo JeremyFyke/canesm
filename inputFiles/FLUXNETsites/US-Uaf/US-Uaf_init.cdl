@@ -547,7 +547,7 @@ FARE = 1.0 ;
 MID = 1.0 ;
 
 // Soil permeable depth
-SDEP = 15.0 ; // originally 16.0
+SDEP = 16.0 ; 
 
 // Soil colour index
 SOCI = 17.0 ;
