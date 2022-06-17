@@ -104,7 +104,7 @@ echo ""
 echo "$job_id complete! Checking status..."
 echo ""
 
-# pull job stderr/stdout and check for "Job Failed"
+# pull job stderr/stdout and check for "CI run failed/successful"
 output_storage_dir=${CI_PROJECT_DIR}/ci_logs_run_output_logs_${RUNID}
 stored_job_stderr=${output_storage_dir}/$(basename $job_stderr)
 stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
