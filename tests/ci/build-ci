@@ -79,7 +79,7 @@ if (( need_agcm == 1 )); then
         compilation_errors=1
 
         echo "Abort messages in log..."
-        grep -oh "compilation aborted" ${log_prefix}-canam.*log
+        grep -oh "compilation aborted" ${log_prefix}-canam*.log
     fi
 fi
 if (( need_coupler == 1 )); then
@@ -93,7 +93,7 @@ if (( need_coupler == 1 )); then
         compilation_errors=1
 
         echo "Abort messages in log..."
-        grep -oh "compilation aborted" ${log_prefix}-cancpl.*log
+        grep -oh "compilation aborted" ${log_prefix}-cancpl*.log
     fi
 fi
 if (( need_ocean == 1 )); then
@@ -107,7 +107,7 @@ if (( need_ocean == 1 )); then
         compilation_errors=1
 
         echo "Abort messages in log..."
-        grep -oh "compilation aborted" ${log_prefix}-cannemo.*log
+        grep -oh "compilation aborted" ${log_prefix}-cannemo*.log
     fi
 fi
 if (( need_agcm_diags == 1 )); then
@@ -117,7 +117,7 @@ if (( need_agcm_diags == 1 )); then
         echo "Warning: Reference CanDIAG library not used!"
 
         # check for aborts in the compilation log
-        if grep -q "compilation aborted" ${log_prefix}-candiag.*log; then
+        if grep -q "compilation aborted" ${log_prefix}-candiag*.log; then
             echo ""
             echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
             echo "FAILURE IN CANDIAG COMPILATION!"
@@ -126,7 +126,7 @@ if (( need_agcm_diags == 1 )); then
             compilation_errors=1
 
             echo "Abort messages in log..."
-            grep -oh "compilation aborted" ${log_prefix}-candiag.*log
+            grep -oh "compilation aborted" ${log_prefix}-candiag*.log
         fi
     fi
 fi
