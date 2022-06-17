@@ -31,11 +31,11 @@ init:
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
         - git submodule update --init --recursive
-        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_init_stage_err.txt
+        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
-            - ci_log_init_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
 # Make sure CanAM passes linter standards
@@ -52,11 +52,11 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_setup_stage_err.txt
+        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
-            - ci_log_setup_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
 # template for building the executables
@@ -65,12 +65,12 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_build_stage_err.txt
+        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
             - ci_logs_compilation_logs_*
-            - ci_log_build_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
 # template for running the model
@@ -79,12 +79,12 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_run_stage_err.txt
+        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
             - ci_logs_run_output_*
-            - ci_log_run_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
 # template for comparing answers
@@ -93,12 +93,12 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/ci_log_comp_answers_stage_err.txt
+        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
             - ci_logs_run_answers_*
-            - ci_log_comp_answers_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
 # clean up job
@@ -107,11 +107,11 @@ clean up:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_clean_stage_err.txt
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_err.txt
     artifacts:
         when: always
         paths:
-            - ci_log_clean_stage_err.txt
+            - ci_log_${CI_JOB_NAME}_err.txt
         expire_in: 1 week
 
     
