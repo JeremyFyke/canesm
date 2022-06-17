@@ -70,21 +70,33 @@ echo ""
 if (( need_agcm == 1 )); then
     check_exec_list $AGCM_EXECS || agcm_comp_errors=1
     if (( agcm_comp_errors == 1 )); then
+        echo ""
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo "FAILURE IN AGCM COMPILATION!"
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo ""
         compilation_errors=1
     fi
 fi
 if (( need_coupler == 1 )); then
     check_exec_list $COUPLER_EXECS || coupler_comp_errors=1
     if (( coupler_comp_errors == 1 )); then
+        echo ""
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo "FAILURE IN COUPLER COMPILATION!"
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo ""
         compilation_errors=1
     fi
 fi
 if (( need_ocean == 1 )); then
     check_exec_list $OCEAN_EXECS || ocean_comp_errors=1
     if (( ocean_comp_errors == 1 )); then
+        echo ""
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo "FAILURE IN OCEAN COMPILAION!"
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo ""
         compilation_errors=1
     fi
 fi
@@ -93,7 +105,11 @@ if (( need_agcm_diags == 1 )); then
     true_ref_agcm_diag_path=$(readlink -e $CANDIAG_REF_PATH)
     if ! [[ -d $true_agcm_diag_bin_path ]]; then
         # this isn't a robust check - should be improved
-        echo "FAILED TO PRODUCE ANY AGCM DIAG BINS!"
+        echo ""
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo "FAILURE IN CANDIAG COMPILATION!"
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo ""
         compilation_errors=1
     fi
     if ! [[ $true_agcm_diag_bin_path/ == $true_ref_agcm_diag_path/* ]]; then
@@ -110,6 +126,7 @@ done
 
 # lastly, throw non-zero exit status if anything failed
 if (( compilation_errors == 1 )); then
+    echo "BUILD FAILURE! Check artifacts for build logs!"
     exit 1
 fi
 
