@@ -71,12 +71,14 @@ if (( comp_ocean == 1 )); then
     fi
     if (( ocean_files_missing == 0 )); then
         if are_identical $dev_file $control_file; then
+            echo ""
             echo "OCEAN STATE IDENTICAL"
+            echo ""
         else
             echo ""
-            echo ""
-            echo "~~~~~~~~~~~ DIFFERENCES IN THE OCEAN STATE DETECTED ~~~~~~~~~~~~~"
-            echo ""
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo "            DIFFERENCES IN THE OCEAN STATE DETECTED"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
             echo ""
             answer_diffs=1
         fi
@@ -105,11 +107,14 @@ if (( comp_agcm == 1 )); then
     fi
     if (( agcm_files_missing == 0 )); then
         if are_identical $dev_file $control_file; then
+            echo ""
             echo "AGCM STATE IDENTICAL"
+            echo ""
         else
             echo ""
-            echo ""
-            echo "~~~~~~~~~~~ DIFFERENCES IN THE AGCM STATE DETECTED ~~~~~~~~~~~~~"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo "             DIFFERENCES IN THE AGCM STATE DETECTED"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
             echo ""
             echo ""
             answer_diffs=1
