@@ -67,6 +67,7 @@ function check_exec_list(){
 echo ""
 echo "Checking for executables..."
 echo ""
+log_prefix=".compile-canesm"
 if (( need_agcm == 1 )); then
     check_exec_list $AGCM_EXECS || agcm_comp_errors=1
     if (( agcm_comp_errors == 1 )); then
@@ -76,6 +77,9 @@ if (( need_agcm == 1 )); then
         echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo ""
         compilation_errors=1
+
+        echo "Abort messages in log..."
+        grep -oh "compilation aborted" ${log_prefix}-canam.*log
     fi
 fi
 if (( need_coupler == 1 )); then
@@ -87,6 +91,9 @@ if (( need_coupler == 1 )); then
         echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo ""
         compilation_errors=1
+
+        echo "Abort messages in log..."
+        grep -oh "compilation aborted" ${log_prefix}-cancpl.*log
     fi
 fi
 if (( need_ocean == 1 )); then
@@ -98,29 +105,36 @@ if (( need_ocean == 1 )); then
         echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
         echo ""
         compilation_errors=1
+
+        echo "Abort messages in log..."
+        grep -oh "compilation aborted" ${log_prefix}-cannemo.*log
     fi
 fi
 if (( need_agcm_diags == 1 )); then
     true_agcm_diag_bin_path=$(readlink -e ${exec_storage_dir}/bin_diag)
     true_ref_agcm_diag_path=$(readlink -e $CANDIAG_REF_PATH)
-    if ! [[ -d $true_agcm_diag_bin_path ]]; then
-        # this isn't a robust check - should be improved
-        echo ""
-        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-        echo "FAILURE IN CANDIAG COMPILATION!"
-        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-        echo ""
-        compilation_errors=1
-    fi
     if ! [[ $true_agcm_diag_bin_path/ == $true_ref_agcm_diag_path/* ]]; then
         echo "Warning: Reference CanDIAG library not used!"
+
+        # check for aborts in the compilation log
+        if grep -q "compilation aborted" ${log_prefix}-candiag.*log; then
+            echo ""
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo "FAILURE IN CANDIAG COMPILATION!"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo ""
+            compilation_errors=1
+
+            echo "Abort messages in log..."
+            grep -oh "compilation aborted" ${log_prefix}-candiag.*log
+        fi
     fi
 fi
 
 # store compilation logs
 log_storage_dir=${CI_PROJECT_DIR}/ci_logs_compilation_logs_${RUNID}
 mkdir $log_storage_dir
-for f in $(ls .compile-*.log); do
+for f in $(ls ${log_prefix}*); do
     cp ${f} ${log_storage_dir}/${f#\.}
 done
 
