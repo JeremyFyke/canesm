@@ -18,14 +18,11 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
 
-# cleanup stale artifacts before running new tests
-before_script:
-    - rm -rf ci_log* # To achieve easy artifact cleaning, store artifacts in CI_PROJECT_DIR with ci_log* prefix
-
 # Setup the source repository
 init:
     stage: init
     script:
+        - rm -rf ci_log* # first clean old pipeline ci logs
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - git clone $CI_REPOSITORY_URL $REPO_PATH
         - cd $REPO_PATH
