@@ -208,19 +208,19 @@ comp-ans-ESM-ssp585:
         RESTART_BRANCH_TIME: 5999_m12
 
 setup-ESM-fco2-hist:
-    <<: *ESM-fco2-historical_config
+    <<: *ESM-fco2-hist_config
     <<: *setup_definition
 
 build-ESM-fco2-hist:
-    <<: *ESM-fco2-historical_config
+    <<: *ESM-fco2-hist_config
     <<: *build_definition
 
 run-ESM-fco2-hist:
-    <<: *ESM-fco2-historical_config
+    <<: *ESM-fco2-hist_config
     <<: *run_definition
 
 comp-ans-ESM-fco2-hist:
-    <<: *ESM-fco2-historical_config
+    <<: *ESM-fco2-hist_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~
