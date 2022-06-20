@@ -114,7 +114,7 @@ clean_up:
 #~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST
 #~~~~~~~~~~~~~~~~~~~~
-setup-ESM-piControl:
+.ESM-piControl_config_template: &ESM-piControl_config
     variables:
         IDENTIFIER: pict
         RUN_CONFIG: ESM
@@ -122,29 +122,27 @@ setup-ESM-piControl:
         START_YEAR: 6000
         RESTART_RUNID: v510-pict
         RESTART_BRANCH_TIME: 5999_m12
+    
+setup-ESM-piControl:
+    <<: *ESM-piControl_config
     <<: *setup_definition
 
 build-ESM-piControl:
-    variables:
-        IDENTIFIER: pict
-        RUN_CONFIG: ESM
+    <<: *ESM-piControl_config
     <<: *build_definition
 
 run-ESM-piControl:
-    variables:
-        IDENTIFIER: pict
+    <<: *ESM-piControl_config
     <<: *run_definition
 
 comp-ans-ESM-piControl:
-    variables:
-        IDENTIFIER: pict
-        RUN_CONFIG: ESM
+    <<: *ESM-piControl_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-HISTORICAL TEST
 #~~~~~~~~~~~~~~~~~~~~~
-setup-ESM-historical:
+.ESM-historical_config_template: &ESM-historical_config
     variables:
         IDENTIFIER: hist
         RUN_CONFIG: ESM
@@ -152,21 +150,186 @@ setup-ESM-historical:
         START_YEAR: 1850
         RESTART_RUNID: v510-pict
         RESTART_BRANCH_TIME: 5999_m12
+
+setup-ESM-historical:
+    <<: *ESM-historical_config
     <<: *setup_definition
 
 build-ESM-historical:
-    variables:
-        IDENTIFIER: hist
-        RUN_CONFIG: ESM
+    <<: *ESM-historical_config
     <<: *build_definition
 
 run-ESM-historical:
-    variables:
-        IDENTIFIER: hist
+    <<: *ESM-historical_config
     <<: *run_definition
 
 comp-ans-ESM-historical:
+    <<: *ESM-historical_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~
+# ESM-SSP585 TEST
+#~~~~~~~~~~~~~~~~~
+.ESM-ssp585_config_template: &ESM-ssp585_config
     variables:
-        IDENTIFIER: hist
+        IDENTIFIER: ssp585
         RUN_CONFIG: ESM
+        RUNMODE: NEMO-AGCM-ssp585
+        START_YEAR: 2015
+        RESTART_RUNID: v510-pict
+        RESTART_BRANCH_TIME: 5999_m12
+
+setup-ESM-ssp585:
+    <<: *ESM-ssp585_config
+    <<: *setup_definition
+
+build-ESM-ssp585:
+    <<: *ESM-ssp585_config
+    <<: *build_definition
+
+run-ESM-ssp585:
+    <<: *ESM-ssp585_config
+    <<: *run_definition
+
+comp-ans-ESM-ssp585:
+    <<: *ESM-ssp585_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-FCO2-HIST TEST
+#~~~~~~~~~~~~~~~~~~~~
+.ESM-fco2-hist_config_template: &ESM-fco2-hist_config
+    variables:
+        IDENTIFIER: fco2-hist
+        RUN_CONFIG: ESM
+        RUNMODE: NEMO-AGCM-hist-free-co2
+        START_YEAR: 1850
+        RESTART_RUNID: v510-pict
+        RESTART_BRANCH_TIME: 5999_m12
+
+setup-ESM-fco2-hist:
+    <<: *ESM-fco2-historical_config
+    <<: *setup_definition
+
+build-ESM-fco2-hist:
+    <<: *ESM-fco2-historical_config
+    <<: *build_definition
+
+run-ESM-fco2-hist:
+    <<: *ESM-fco2-historical_config
+    <<: *run_definition
+
+comp-ans-ESM-fco2-hist:
+    <<: *ESM-fco2-historical_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-DCPP-ASSIM TEST
+#~~~~~~~~~~~~~~~~~~~~~
+.ESM-dcpp-assim_config_template: &ESM-dcpp-assim_config
+    variables:
+        IDENTIFIER: dcpp-assim
+        RUN_CONFIG: ESM
+        RUNMODE: NEMO-AGCM-dcpp-assim
+        START_YEAR: 1958
+        RESTART_RUNID: v510-pict
+        RESTART_BRANCH_TIME: 5999_m12
+
+setup-ESM-dcpp-assim:
+    <<: *ESM-dcpp-assim_config
+    <<: *setup_definition
+
+build-ESM-dcpp-assim:
+    <<: *ESM-dcpp-assim_config
+    <<: *build_definition
+
+run-ESM-dcpp-assim:
+    <<: *ESM-dcpp-assim_config
+    <<: *run_definition
+
+comp-ans-ESM-dcpp-assim:
+    <<: *ESM-dcpp-assim_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~
+# AMIP-DEV TEST
+#~~~~~~~~~~~~~~~
+.AMIP-dev_config_template: &AMIP-dev_config
+        IDENTIFIER: adev
+        RUN_CONFIG: AMIP
+        RUNMODE: CanAM-Dev-2003-2008
+        START_YEAR: 2003
+        RESTART_RUNID: restart-canesm5d1rc1-01
+        RESTART_BRANCH_TIME: 0001_m12
+
+setup-AMIP-dev:
+    <<: *AMIP-dev_config
+    <<: *setup_definition
+
+build-AMIP-dev:
+    <<: *AMIP-dev_config
+    <<: *build_definition
+
+run-AMIP-dev:
+    <<: *AMIP-dev_config
+    <<: *run_definition
+
+comp-ans-AMIP-dev:
+    <<: *AMIP-dev_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~
+# AMIP-MAMDEV TEST
+#~~~~~~~~~~~~~~~~~~
+.AMIP-mamdev_config_template: &AMIP-mamdev_config
+    variables:
+        IDENTIFIER: mamadev
+        RUN_CONFIG: AMIP
+        RUNMODE: CanAM-MAM-Dev-2003-2008
+        START_YEAR: 1958
+        RESTART_RUNID: maminit-v510-26d1
+        RESTART_BRANCH_TIME: 0001_m12
+
+setup-AMIP-mamdev:
+    <<: *AMIP-mamdev_config
+    <<: *setup_definition
+
+build-AMIP-mamdev:
+    <<: *AMIP-mamdev_config
+    <<: *build_definition
+
+run-AMIP-mamdev:
+    <<: *AMIP-mamdev_config
+    <<: *run_definition
+
+comp-ans-AMIP-mamdev:
+    <<: *AMIP-mamdev_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~
+# OMIP TEST
+#~~~~~~~~~~~
+.OMIP_config_template: &OMIP_config
+    variables:
+        IDENTIFIER: omip
+        RUN_CONFIG: OMIP
+        RUNMODE: OMIP
+        START_YEAR: 1700
+        RESTART_RUNID: omip-cmoc08
+        RESTART_BRANCH_TIME: 1699_m12
+
+setup-OMIP:
+    <<: *OMIP_config
+    <<: *setup_definition
+
+build-OMIP:
+    <<: *OMIP_config
+    <<: *build_definition
+
+run-OMIP:
+    <<: *OMIP_config
+    <<: *run_definition
+
+comp-ans-OMIP:
+    <<: *OMIP_config
     <<: *compare_answers_definition
