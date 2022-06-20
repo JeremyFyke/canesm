@@ -85,7 +85,8 @@ module outputManager
   real, dimension(:), allocatable :: timeVect                  !< Array of the timesteps in days since refyr for this model run and output file
 
   real :: consecDays                                        !< Consecutive days since refyr in run. Set by setConsecDays
-
+  integer :: stepct                                         !< Met file timesteps in one year counter 
+  
 contains
 
   !---------------------------------------------------------------------------------------
@@ -592,9 +593,7 @@ contains
   !---------------------------------------------------------------------------------------
   !> \ingroup outputmanager_determineTime
   !> @{
-  !> Determines the time vector for this run. This implictly
-  !! assumes that leap year meteorological forcing is used for runs with metLoop = 1, otherwise
-  !! the timing of the leap years will be off in the output files.
+  !> Determines the time vector for this run.
   subroutine determineTime (timeFreq)
 
     use fileIOModule
@@ -640,7 +639,7 @@ contains
     if (leap) call findLeapYears(readMetStartYear,leapnow,lastDOY)
     
     select case (trim(timeFreq))
-
+      
     case ("annually")
       totyrs = (readMetEndYear - readMetStartYear + 1) * metLoop
       totsteps = totyrs
@@ -658,7 +657,7 @@ contains
           n = n + 1
         end if         
       end do
-
+      
     case ("monthly")
       ! Monthly may start writing later (after jmosty) so make sure to account for that.
       ! Also if leap years are on, it changes the timestamps. Note you can only use jmosty 

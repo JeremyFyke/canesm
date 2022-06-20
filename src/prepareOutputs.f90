@@ -50,6 +50,8 @@ contains
     real :: FSSTAR
     real :: TCN, TPN, TSN, TSURF, ZSN
     real :: an_grd, rml_grd, totvegarea
+    real, dimension(nltest,nmtest,ignd) :: PSI
+    real, dimension(nltest,ignd) :: PSI_grid
     real :: temp
     real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot
     integer :: i, j, m
@@ -235,7 +237,10 @@ contains
     WSNOROW => class_rot%WSNOROW,                       & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     TPNDROW => class_rot%TPNDROW,                       & !< real, dimension(:) : Temperature of ponded water [K]
     ZPNDROW => class_rot%ZPNDROW,                       & !< real, dimension(:) : Depth of ponded water [m]
-    fcancmxrow => vrot%fcancmx                          & !< real, dimension(:,:,:) :
+    fcancmxrow => vrot%fcancmx,                          & !< real, dimension(:,:,:) :
+    PSISROT => class_rot%PSISROT,                       & !< Soil moisture suction at saturation [m]
+    THPROT  => class_rot%THPROT,                        & !< Pore volume in soil layer \f$[m^3 m^{-3} ]\f$\
+    BIROT   => class_rot%BIROT                          & !< Clapp and Hornberger empirical “b” parameter [ ]
     )
 
     ! Calculate grid cell average diagnostic fields.
@@ -312,6 +317,12 @@ contains
           TBARROW(i,j) = TBARROW(i,j) + TBARROT(i,m,j) * FAREROT(i,m)
           THLQROW(i,j) = THLQROW(i,j) + THLQROT(i,m,j) * FAREROT(i,m)
           THICROW(i,j) = THICROW(i,j) + THICROT(i,m,j) * FAREROT(i,m)
+
+          ! Calculate the soil matric potential for outputting
+          PSI(I,M,J) = MAX(PSISROT(I,M,J) * (THLQROT(I,M,J) / (THPROT(I,M,J) - THICROT(i,m,j))) ** &
+                ( -BIROT(I,M,J)),PSISROT(I,M,J))
+          PSI_grid(I,J) = PSI(I,M,J) * FAREROT(i,m)
+
         end do ! loop 550
       end do ! loop 575
     end do ! loop 600
@@ -389,6 +400,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thlq_hh',timeStamp,'mrsll', [THLQROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thic_hh',timeStamp,'mrsfl', [THICROW(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'gflx_hh',timeStamp,'gflx', [GFLXROW(I,:)])  ! name
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'psi_hh',timeStamp,'gflx', [PSI_grid(I,:)])  ! name
 
       ! If requested also prepare and write out the per tile physics variables
       if (dopertileoutput) then

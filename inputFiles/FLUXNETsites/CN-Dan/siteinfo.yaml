@@ -9,7 +9,10 @@ end: 2005
 ZRFH: 2.1
 ZRFM: 2.1
 PFTs: "0.8 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440138"
 notes: "
 Alpine steppe meadow - Tibetan Plateau
 

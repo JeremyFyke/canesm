@@ -2409,7 +2409,7 @@ contains
     metInputTimeStep = (secondTime(4) - firstTime(4)) * 86400.
     
     ! It is extremely unlikely that met data would be in timesteps that are 
-    ! fractions of  a second. So make sure to round to the nearest whole value 
+    ! fractions of a second. So make sure to round to the nearest whole value 
     metInputTimeStep = float(nint(metInputTimeStep))
 
     ! Find the closest cell to our lon and lat
@@ -2466,24 +2466,27 @@ contains
   !! instantaneous variables. This also sets iyear to the present year of MET being read in.
   !> @author Joe Melton
 
-  subroutine updateMet (metTimeIndex, iyear, iday, ihour, imin, metDone)
+  subroutine updateMet (metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
 
     use classicParams,  only : delt,tfrez
     use classStateVars, only : class_rot
-    use generalUtils,   only : parseTimeStamp
+    use generalUtils,   only : parseTimeStamp,abandonCell
+    use outputManager,  only : stepct
 
     implicit none
 
     integer, intent(in)  :: metTimeIndex        !< Index to read from met file
-    integer, intent(out) :: iyear               !< Present year of simulation
+    integer, intent(in) :: lastDOY             !< Initialized to 365 days, can be overwritten later is leap = true and it is a leap year.
+    integer, intent(inout) :: iyear               !< Present year of simulation
     integer, intent(out) :: iday                !< Present day of simulation
     integer, intent(out) :: ihour               !< Present hour of simulation
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
-
+    
     integer :: i, numsteps, stepPerHour
     real, dimension(5) :: theTime
     real :: dayfrac, month, dom, minute
+    integer :: laststepyr !< iyear from the last timestep
 
     associate( &
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
@@ -2504,11 +2507,25 @@ contains
     )
 
     metDone = .false.
+    laststepyr = iyear
 
     ! Find the timestep info from the array already read in.
     theTime =  parseTimeStamp(metTime(metTimeIndex))
 
     iyear = int(theTime(1))
+
+    ! Check if we have begun a new year and if the year that just finished had the right amount of timesteps.
+    if (iyear /= laststepyr) then
+      if (laststepyr == 0) then 
+        stepct = 0
+      else if (nint(24. / (delt / 3600.)) * lastDOY /= stepct) then
+        print*,'Year ',laststepyr,'has only ',stepct,'timesteps instead of expected ', nint(24. / (delt / 3600.)) * lastDOY
+        call abandonCell('updateMet says: Check your met file')
+      else
+        stepct = 0
+      end if 
+    end if 
+    
     month = theTime(2)
     dom = theTime(3)
     dayfrac = theTime(4)
@@ -2576,6 +2593,7 @@ contains
       ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
       ! I am not sure what would make the most sense for its various bands... JM July 2021
     !end if
+    stepct = stepct + 1
 
     end associate
     return

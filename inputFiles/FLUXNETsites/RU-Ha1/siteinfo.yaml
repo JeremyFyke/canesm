@@ -9,7 +9,10 @@ end: 2004
 ZRFH: 4.5
 ZRFM: 4.5
 PFTs: "" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440184"
 notes: "
 Steppe - Southern Siberia
 
@@ -18,7 +21,8 @@ Vegetation:
 
 - natural graminoid small-tussock steppe
 
-- steppe wsa managed as a pasture until 2001 but because of the low grazing pressure, no major signs of disturbance over the vegetation composition and structure, compared to sites with no mangement history, were found
+- steppe wsa managed as a pasture until 2001 but because of the low grazing pressure, no major signs of disturbance over the vegetation composition and structure, 
+compared to sites with no mangement history, were found
 
 - plant composition counts 102 species of 26 families
 

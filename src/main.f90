@@ -178,6 +178,7 @@ contains
     run_model = .true.  !< Simple logical switch to either keep run going or finish
     IMONTH = 0          !< Month of the year simulation is in.
     DOM = 1             !< Day of month counter
+    iyear = 0           !< Year of simulation (based upon incoming meteorology), set to 0 to start.
     lopcount = 1
     lastDOY = 365
     wetfrac_presgat = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with

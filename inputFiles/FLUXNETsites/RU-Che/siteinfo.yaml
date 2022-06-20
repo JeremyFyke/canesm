@@ -9,7 +9,10 @@ end: 2005
 ZRFH: 5.3
 ZRFM: 5.3
 PFTs: "1.0 GrassC3" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440181"
 notes: "
 Siberian Tundra - Eastern Russia
 

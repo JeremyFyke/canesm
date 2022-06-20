@@ -10,6 +10,9 @@ ZRFH: 3.75
 ZRFM:  3.75
 PFTs: "10 % C3Grass, 14 % BdlEvgSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.17190/AMF/1246127"
 notes: " 
 Creosote bush dominated shrubland
 Elevation: 950 m
