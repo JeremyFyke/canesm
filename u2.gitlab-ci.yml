@@ -255,6 +255,7 @@ comp-ans-ESM-dcpp-assim:
 # AMIP-DEV TEST
 #~~~~~~~~~~~~~~~
 .AMIP-dev_config_template: &AMIP-dev_config
+    variables:
         IDENTIFIER: adev
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
