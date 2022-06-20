@@ -90,7 +90,7 @@ function is_string_in_file(){
 }
 
 # wait for job to end
-job_id=$(ssh underhill "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
+job_id=$(ssh ${RUN_MACH} "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
 echo ""
 echo "Monitoring $job_id on $RUN_MACH..."
 echo ""
