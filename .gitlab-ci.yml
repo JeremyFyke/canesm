@@ -34,6 +34,9 @@ init:
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
 
 # Make sure CanAM passes linter standards
 lint:
@@ -42,6 +45,9 @@ lint:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
+    only:
+        - develop_canesm
+        - triggers
 
 # template for setting up test runs
 .setup_template: &setup_definition
@@ -55,6 +61,9 @@ lint:
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
 
 # template for building the executables
 .build_template: &build_definition
@@ -69,6 +78,9 @@ lint:
             - ci_logs_compilation_logs_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
 
 # template for running the model
 .run_template: &run_definition
@@ -83,6 +95,9 @@ lint:
             - ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -97,6 +112,9 @@ lint:
             - ci_logs_run_answers_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
 
 # clean up job
 clean_up:
@@ -110,6 +128,9 @@ clean_up:
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
+    only:
+        - develop_canesm
+        - triggers
     
 #~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST
