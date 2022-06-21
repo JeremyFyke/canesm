@@ -55,7 +55,6 @@ function set_model_variant {
         ice_melt='conserve_2nd'
         pressure='bilinear'
         tracer='bilinear'
-        ESMF_V8=1
         ;;
     *)
         error_model_variant 'variant'

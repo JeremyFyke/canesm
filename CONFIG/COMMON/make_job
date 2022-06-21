@@ -23,7 +23,7 @@ mkdir -p $make_job_temp_dir
 
 # if netcdf conversion is on - check/update experiment table entry
 if (( with_netcdf_conv == 1 )) ; then
-  pop_nc_tables config=${canesm_cfg_file}
+  pop_nc_tables config=${canesm_cfg_file} srcdir=${CCRNSRC}
 fi
 
 # Run code checking and update logs
