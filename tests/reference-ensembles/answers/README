@@ -43,12 +43,6 @@ three issues:
 As such, users should not run this runmode in their default tests. However, during the review process,
 developers may be asked to confirm that this runmode still works
 
-For reference:
-    - the omip run was launched and ran from dfc4d877 from develop_canesm, on 2021-12-01.
-        It was also ran on banting. The omip mode hasn't really changed in the 5.1 release cycle and it thus the same 
-        as that from the 5.0 cycle.
-    - the ESM/AMIP answers were only done in production mode, for commit ec7d234c
-        
 For specifics on what restarts were used to produce these runs, see the reference ensemble tables. 
 
 ***********************************************************
