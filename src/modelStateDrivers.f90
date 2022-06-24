@@ -1768,7 +1768,11 @@ contains
         ! We read in only the suggested year of daily inputs
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        else 
+          lastDOY = 365
+        end if 
 
         allocate(LGHTFromFile(lastDOY))
         LGHTFromFile = ncGet1DVar(lghtid,trim(lghtVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -1901,7 +1905,11 @@ contains
         ! We read in only the suggested year's worth of daily data
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        else  
+          lastDOY = 365
+        end if 
 
         allocate(OBSWETFFromFile(lastDOY))
         OBSWETFFromFile = ncGet1DVar(obswetid,trim(obswetVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -2508,7 +2516,7 @@ contains
 
     metDone = .false.
     laststepyr = iyear
-
+    
     ! Find the timestep info from the array already read in.
     theTime =  parseTimeStamp(metTime(metTimeIndex))
 
@@ -2530,7 +2538,7 @@ contains
     dom = theTime(3)
     dayfrac = theTime(4)
     iday = int(theTime(5))
-
+    
     !> The dayfrac can then be parsed to give the hour and minute.
     numsteps = nint(dayfrac * 24. / (delt / 3600.))
     stepPerHour = nint(3600./delt)

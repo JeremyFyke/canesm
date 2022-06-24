@@ -270,7 +270,7 @@ contains
 
     logical, intent(out)   :: leapnow
     integer, intent(in)    :: iyear
-    integer, intent(inout) :: lastDOY
+    integer, intent(out) :: lastDOY
 
     if (mod(iyear,4) /= 0) then ! it is a common year
       leapnow = .false.
@@ -417,7 +417,7 @@ contains
       end do
     end if
     parseTimeStamp(5) = real(totdays + day)
-
+    
   end function parseTimeStamp
   !! @}
   !---------------------------------------------------------------------------------------
