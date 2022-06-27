@@ -43,10 +43,10 @@ contains
 
         call getarg(1, inputFile)
         
-        ! Check if it is a fixed format old style file or a CSV. This uses MET in the name. This means 
-        ! it can get confused by MET anywhere in the name!
-        if (index(inputFile,'MET') > 0) then
-          csvFileType=.false.
+        ! Check if it is a fixed format old style file or a CSV. This uses .MET in the suffix. This means 
+        ! it can get confused by .MET anywhere in the name!
+        if (index(inputFile,'.MET') > 0) then
+         csvFileType=.false.
         end if 
           
         call getarg(2, charLon)
@@ -187,7 +187,7 @@ contains
             ! Populate the variable with attribute content
             select case(label)
             case('sw')
-                units = 'J/m2'
+                units = 'W/m$^{2}$'
                 gridType = 'gaussian'
                 title = 'Incoming short wave radiation'
                 name = 'short wave'
@@ -197,17 +197,17 @@ contains
                 title = 'Atmospheric pressure'
                 name = 'athmospheric pressure'
             case('pr')
-                units = 'mm/hh'
+                units = 'kg m$^{-2}$ s$^{-1}$'
                 gridType = 'gaussian'
                 title = 'Total precipitation'
                 name = 'precipitation'
             case('qa')
-                units = 'g/g'
+                units = 'kg/kg'
                 gridType = 'gaussian'
                 title = 'Air specific humidity'
                 name = 'humidity'
             case('ta')
-                units = 'K'
+                units = '$^\circ$C'
                 gridType = 'gaussian'
                 title = 'Temperature'
                 name = 'temperature'
@@ -217,7 +217,7 @@ contains
                 title = 'Wind'
                 name = 'wind'
             case('lw')
-                units = ''
+                units = 'W/m$^{2}$'
                 gridType = 'gaussian'
                 title = 'Incoming long wave radiation'
                 name = 'long wave'
@@ -273,6 +273,7 @@ contains
             call ncEndDef(fileId)
 
         else
+            print*,'metVar files already exist - careful this can lead to unexpected results in unintended.'
             fileId = ncOpen(filename, nf90_write)
         endif
 

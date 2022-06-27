@@ -25,7 +25,7 @@ contains
     use landuseChange,      only : initializeLandCover
     use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
                                    resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics 
+    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
@@ -55,11 +55,11 @@ contains
     integer :: IYEAR   !< Year of run
     integer :: N       !< Timestep counter
 
-    integer   :: lopcount ! xday, month1, month2,
+    integer   :: lopcount, m, i ! xday, month1, month2
 
     integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
 
-    !    =================================================================================
+    !    ================================================================================= 
 
     associate( &
 
@@ -128,6 +128,7 @@ contains
     ZDMROW           => class_rot%ZDMROW,               & !< real, dimension(:) : 
     ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
     ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
+    FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
 
     ! GAT:
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
@@ -177,13 +178,15 @@ contains
     run_model = .true.  !< Simple logical switch to either keep run going or finish
     IMONTH = 0          !< Month of the year simulation is in.
     DOM = 1             !< Day of month counter
+    iyear = 0           !< Year of simulation (based upon incoming meteorology), set to 0 to start.
     lopcount = 1
     lastDOY = 365
     wetfrac_presgat = -9999. !< If transientOBSWETF or fixedYearOBSWETF != -9999 this variable will be overwritten with
                               !! real wetland fractions. Otherwise the negative is used as a switch so the dynamic
                               !! wetland extent is used instead of the prescribed.
 
-    !> Initialize variables in preparation for the run
+
+    !> Reset variables in preparation for the run
     call initRowVarsBioGeoChem
     call initRowVarsPhysics
     call resetAccVars(nlat, nmos)

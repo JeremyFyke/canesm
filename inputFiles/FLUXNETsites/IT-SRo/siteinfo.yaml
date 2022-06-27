@@ -9,7 +9,10 @@ end: 2012
 ZRFH: 37.5
 ZRFM: 37.5
 PFTs: "0.96 NdlEvgTr, 0.04 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "fire"
+doi: "10.18140/FLX/1440176"
 notes: "
 Pinus Pinaster Forest - Coastal West Italy
 

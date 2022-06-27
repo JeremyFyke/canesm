@@ -91,6 +91,7 @@ module modelStateDrivers
   integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
+  integer :: totlon,totlat                        !> Number of lons/lats in the init file.
 
 contains
 
@@ -107,18 +108,17 @@ contains
   subroutine read_modelsetup
 
     use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, nlat, ignd, ilg, zero  ! These are set in this subroutine !
-    use outputManager, only : myDomain
+    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
+    use outputManager, only : myDomain, writeStaticVars
 
     implicit none
 
     ! Local vars
     real, allocatable, dimension(:,:) :: mask
     integer :: i, j
-    integer :: totlon, totlat, totsize
+    integer :: totsize
     integer, dimension(1) :: pos
     integer, dimension(2) :: xpos, ypos
-    integer, dimension(:,:), allocatable :: nmarray
     integer :: lonloc, latloc, flattenedIndex, tempIndex
     character(30) :: row_bounds
 
@@ -335,7 +335,15 @@ contains
     end if
 
     !> Retrieve the number of soil layers (set ignd !)
-    ignd = ncGetDimLen(initid, 'layer')
+    testignd = ncGetDimLen(initid, 'layer')
+
+    IF (testignd /= ignd) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF SOIL LAYERS'
+      write(6, * ) ignd, 'set in classicParams.f90'
+      write(6, * ) testignd, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Grab the model domain. We use FLND since it is the land cells we want to run the model over.
     !! the 'Mask' variable is all land.
@@ -400,18 +408,38 @@ contains
       end if
     end if
 
-    nlat = 1
+    !> To determine testnmos, based on the tile dimension in init file
+    testnmos = ncGetDimLen(initid, 'tile')
 
-    !> To determine nmos, we use the largest number in the input file variable nmtest
-    !! for the region we are running.
-    allocate(nmarray(myDomain%cntx,myDomain%cnty))
-    nmarray = ncGet2DVar(initid, 'nmtest', start = [myDomain%srtx,myDomain%srty], &
-              count = [myDomain%cntx,myDomain%cnty],format = [myDomain%cntx,myDomain%cnty])
-    nmos = maxval(nmarray)
-    
-    !> Determine the size of ilg which is nlat times nmos
+    IF (testnmos /= nmos) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF MOSAIC TILES'
+      write(6, * ) nmos, 'set in classicParams.f90'
+      write(6, * ) testnmos, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
-    ilg = nlat * nmos
+    !> implement two new checks for ican and icc
+
+    test2ican = ncGetDimLen(initid, 'ic')
+
+    IF (ican /= test2ican) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CLASS PFTs'
+      write(6, * ) ican, 'set in classicParams.f90'
+      write(6, * ) test2ican, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
+
+    test2icc = ncGetDimLen(initid, 'icc')
+
+    IF (icc /= test2icc) THEN
+      write(6, * ) 'MISMATCH IN NUMBER OF CTEM PFTs'
+      write(6, * ) icc, 'set in classicParams.f90'
+      write(6, * ) test2icc, 'in the initialization file'
+      print*,'----- Run aborting. -----'
+      stop
+    END IF
 
     !> Lastly, open some files so they are ready
 
@@ -514,6 +542,12 @@ contains
     metPresId   = ncOpen(metFilePres,nf90_nowrite)
     call checkTimeUnits(metPresId,metFilePres)  ! Check that the file has the expected time units      
     metPresVarName = ncGetVarName(metPresId)
+
+    ! Lastly, create an output file for the model domain (FLND) so that it is readily
+    ! accessible for plotting/processing model outputs.
+    call writeStaticVars('sftlf', 'Percentage of the grid cell occupied by land (including lakes)', '%', mask * 100.)
+
+    deallocate(mask)
 
     end associate
   end subroutine read_modelsetup
@@ -650,7 +684,7 @@ contains
     tracerMossCMass   => tracer%mossCMassrot,           & !< real, dimension(:,:) : Tracer mass in moss biomass, \f$kg C/m^2\f$ 
     tracerMossLitrMass => tracer%mossLitrMassrot,       & !< real, dimension(:,:) : Tracer mass in moss litter, \f$kg C/m^2\f$ 
     FCANROT           => class_rot%FCANROT,             & !< real, dimension(:,:,:) : Maximum fractional coverage of modelled 
-    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   : 
+    FAREROT           => class_rot%FAREROT,             & !< real, dimension(:,:)   :
     RSMNROT           => class_rot%RSMNROT,             & !< real, dimension(:,:,:) : 
     QA50ROT           => class_rot%QA50ROT,             & !< real, dimension(:,:,:) : 
     VPDAROT           => class_rot%VPDAROT,             & !< real, dimension(:,:,:) : 
@@ -2071,7 +2105,7 @@ contains
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
-    use classicParams, only : nmos
+    use classicParams, only : nmos, testnmos
     use generalUtils,  only : abandonCell
     use tracerModule, only : convertTracerUnits
 
@@ -2274,6 +2308,7 @@ contains
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
     use generalUtils,  only : parseTimeStamp, closeEnough
+    use outputManager, only : myDomain
 
     implicit none
 
@@ -2284,9 +2319,11 @@ contains
     integer, intent(in), optional :: projLonInd !< Longitude index of the cell for projected grid runs
     integer, intent(in), optional :: projLatInd !< Latitude index of the cell for projected grid runs
 
+
     real :: moStart, moEnd, domStart, domEnd !< Assumed start and end months and days of month
     real(r8) :: timeStart, timeEnd           !< Calculated start and end in the format:%Y%m%d.%f
     integer :: lengthOfFile
+    integer :: metlon,metlat
     integer :: lonloc, latloc, i
     real(r8), dimension(:), allocatable :: fileTime
     integer :: validTimestep
@@ -2372,7 +2409,7 @@ contains
     metInputTimeStep = (secondTime(4) - firstTime(4)) * 86400.
     
     ! It is extremely unlikely that met data would be in timesteps that are 
-    ! fractions of  a second. So make sure to round to the nearest whole value 
+    ! fractions of a second. So make sure to round to the nearest whole value 
     metInputTimeStep = float(nint(metInputTimeStep))
 
     ! Find the closest cell to our lon and lat
@@ -2383,7 +2420,14 @@ contains
       ! For projected grids, we use the index of the cells, not their coordinates.
       ! So the index has been passed in as a real, convert here to an integer.
       lonloc = projLonInd
-      latloc = projLatInd
+      latloc = projLatInd 
+      ! If the input met files are subsets of the domain, then the indices need to 
+      ! adjusted to match the correct columns/rows in the subsets. 
+      ! This is only the case if the lons or lats in the met files are less than in the init file.
+      metlon = ncGetDimLen(metFssId,'lon')
+      metlat = ncGetDimLen(metFssId,'lat')
+      if ( metlon < totlon ) lonloc = lonloc - myDomain%srtx + 1
+      if ( metlat < totlat ) latloc = latloc - myDomain%srty + 1
     end if
 
     ! Now read in the whole MET times series and store it for each variable
@@ -2422,24 +2466,27 @@ contains
   !! instantaneous variables. This also sets iyear to the present year of MET being read in.
   !> @author Joe Melton
 
-  subroutine updateMet (metTimeIndex, iyear, iday, ihour, imin, metDone)
+  subroutine updateMet (metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
 
     use classicParams,  only : delt,tfrez
     use classStateVars, only : class_rot
-    use generalUtils,   only : parseTimeStamp
+    use generalUtils,   only : parseTimeStamp,abandonCell
+    use outputManager,  only : stepct
 
     implicit none
 
     integer, intent(in)  :: metTimeIndex        !< Index to read from met file
-    integer, intent(out) :: iyear               !< Present year of simulation
+    integer, intent(in) :: lastDOY             !< Initialized to 365 days, can be overwritten later is leap = true and it is a leap year.
+    integer, intent(inout) :: iyear               !< Present year of simulation
     integer, intent(out) :: iday                !< Present day of simulation
     integer, intent(out) :: ihour               !< Present hour of simulation
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
-
+    
     integer :: i, numsteps, stepPerHour
     real, dimension(5) :: theTime
     real :: dayfrac, month, dom, minute
+    integer :: laststepyr !< iyear from the last timestep
 
     associate( &
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
@@ -2460,11 +2507,25 @@ contains
     )
 
     metDone = .false.
+    laststepyr = iyear
 
     ! Find the timestep info from the array already read in.
     theTime =  parseTimeStamp(metTime(metTimeIndex))
 
     iyear = int(theTime(1))
+
+    ! Check if we have begun a new year and if the year that just finished had the right amount of timesteps.
+    if (iyear /= laststepyr) then
+      if (laststepyr == 0) then 
+        stepct = 0
+      else if (nint(24. / (delt / 3600.)) * lastDOY /= stepct) then
+        print*,'Year ',laststepyr,'has only ',stepct,'timesteps instead of expected ', nint(24. / (delt / 3600.)) * lastDOY
+        call abandonCell('updateMet says: Check your met file')
+      else
+        stepct = 0
+      end if 
+    end if 
+    
     month = theTime(2)
     dom = theTime(3)
     dayfrac = theTime(4)
@@ -2532,6 +2593,7 @@ contains
       ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
       ! I am not sure what would make the most sense for its various bands... JM July 2021
     !end if
+    stepct = stepct + 1
 
     end associate
     return
@@ -2630,6 +2692,7 @@ contains
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
   end subroutine deallocInput
+
   !! @}
   !> \namespace modelstatedrivers
   !> Central driver to read in, and write out all model state variables (replacing INI and CTM files)

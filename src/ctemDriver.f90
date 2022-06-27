@@ -67,14 +67,14 @@ contains
                    rml, rms, rmr, tltrleaf, & ! Out (Primary)
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
-                   lucsocin, dstcemls3, & ! Out (Primary)
+                   lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
                    ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
                    emit_co2, emit_ch4, reprocost, blfltrdt, glfltrdt, &  ! Out (Primary)
                    glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                    ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
-                   emit_h2, emit_nox, emit_n2o, emit_pm25, & ! Out (Secondary)
+                   emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
                    emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
                    bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
@@ -89,7 +89,7 @@ contains
                    nstemmass, nstemmass_ns, nstemmass_s, & ! Out
                    nrootmass, nrootmass_ns, nrootmass_s, & ! Out
                    nlitrmass, soilnmas, & ! Out
-                   bnf_free, bnf_tot, bnf_s_Cveg, & !Out
+                   bnf_free, bnf_tot, & !Out
                    nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
                    nitrifveg, no_nitveg, no_denitveg, & ! Out
                    no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out
@@ -97,16 +97,16 @@ contains
                    ndep_nh4, ndep_no3, ndemandveg_wp_npp, & ! Out
                    nuptakeveg_p_nh4, nuptakeveg_p_no3, & ! Out
                    nuptakeveg_a_actl_nh4, & ! Out
-                   nuptakeveg_a_actl_no3, nallocveg_l, nallocveg_s, & ! Out
+                   nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
                    nallocveg_r, nresorpedveg_s, & ! Out
                    nresorpedveg_r, nre_allocveg_s2l, & ! Out
                    nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
                    nrootns2sveg, nlitrveg_l, nlitrveg_s, & ! Out
-                   nlitrveg_r, gl2bl_grass_nflux, & ! Out
+                   nlitrveg_r, nlitrveg, gl2bl_grass_nflux, & ! Out
                    c2nveg_l, c2nveg_s, c2nveg_r, & ! Out
                    c2nveg_wp, c2nveg_litr, c2nveg_humus, & ! Out
                    nhumtrsveg, nmineralveg_litr, & ! Out
-                   nmineralveg_humus, nimmobilveg_nh4, & ! Out
+                   nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
                    fNnetlandveg, redcoeff_vcmax) ! Out
 
@@ -335,7 +335,9 @@ contains
     real, dimension(ilg), intent(out) :: lucemcom           !< land use change (luc) related combustion emission losses, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucltrin           !< luc related inputs to litter pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
-    real, dimension(ilg) :: lucemnom                        !< land use change (luc) related combustion emission losses, g N/m.day
+    real, dimension(ilg), intent(out) :: lucemcomn           !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
+    real, dimension(ilg), intent(out) :: lucltrinn           !< luc related inputs to litter pool of N (g N m^-2 day^-1)
+    real, dimension(ilg), intent(out) :: lucsocinn           !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: dstcemls3          !< carbon emission losses due to disturbance (fire at present) from litter pool
     real, dimension(ilg), intent(out) :: rms                !< Tile level stem maintenance respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg), intent(out) :: rmr                !< Tile level root maintenance respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
@@ -362,6 +364,7 @@ contains
     real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
@@ -435,7 +438,6 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: bnf_free         !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_ant          !< anthropogenic symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
-    real,intent(out), dimension(ilg,icc) :: bnf_s_Cveg       !< symbiotic biological nitrogen fixation, \f$g N kg C^{-1} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: nstress          !< plant nitrogen stress
     real,intent(out), dimension(ilg,iccp1) :: nitrifveg      !< nitrification flux from NH4+ to NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1)  :: no_nitveg     !< nitrification NO loss for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -455,6 +457,7 @@ contains
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_p_no3 !< passive no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_nh4 !< actual active nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_no3 !< actual active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,icc) :: nuptakeveg       !< total N uptake (active+passive, NH4+NO3) for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nleafns2sveg     !< nitrogen flux from non-structural to structural leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nstemns2sveg     !< nitrogen flux from non-structural to structural stem nitrogen, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nrootns2sveg     !< nitrogen flux from non-structural to structural root nitrogen, \f$g N m^{-2} day^{-1}\f$
@@ -468,6 +471,7 @@ contains
     real,intent(out), dimension(ilg,icc) :: nlitrveg_l       !< total leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nlitrveg_s       !< total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nlitrveg_r       !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,icc) :: nlitrveg         !< total nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: gl2bl_grass_nflux!< nitrogen flux from green to brown leaf nitrogen for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: c2nveg_l         !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: c2nveg_s         !< simulated C:N ratio for stem, \f$g C g N^{-1}\f$
@@ -478,6 +482,7 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: nhumtrsveg     !< nitrogen flux from detritus to SOM for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from detritus, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from SOM, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,iccp1) :: netnmineralveg       !< nitrogen mineralization, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
@@ -705,12 +710,14 @@ contains
                nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In / Out
                tracerLitrMass, tracerSoilCMass, & ! In/Out
                tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In / Out
-               lucemcom, lucltrin, lucsocin, lucemnom) ! Out
+               lucemcom, lucltrin, lucsocin, lucemcomn, lucltrinn, lucsocinn) ! Out
     else
       lucemcom = 0.
       lucltrin = 0.
       lucsocin = 0.
-      lucemnom = 0.
+      lucemcomn = 0.
+      lucltrinn = 0.
+      lucsocinn = 0.
     end if ! lnduseon
 
     !> Store green and brown leaf, stem, and root biomass, and litter and
@@ -965,7 +972,7 @@ contains
     call disturb(thliq, THLW, THFC, uwind, useTracer, & ! In
                  vwind, lightng, fcancmx, isand, & ! In
                  rmatctem, ilg, il1, il2, sort, & ! In
-                 grclarea, thice, popdin, lucemcom, lucemnom, & ! In
+                 grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                  dofire, currlat, iday, fsnow, & ! In
                  stemmass, stemmass_ns, stemmass_s, & ! In/Out
                  rootmass, rootmass_ns, rootmass_s, & ! In/Out
@@ -983,7 +990,7 @@ contains
                  blniemls, ltrnemls, & ! Out (Primary)
                  pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                  emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
-                 emit_n2o, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
+                 emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                  emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                  mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
@@ -1110,7 +1117,7 @@ contains
                        nstemmass, nstemmass_ns, nstemmass_s, & ! In/Out
                        nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
                        nlitrmass, soilnmas, & ! In/Out
-                       bnf_free, bnf_nat, bnf_ant, bnf_tot, bnf_s_Cveg, nstress, & !Out
+                       bnf_free, bnf_nat, bnf_ant, bnf_tot, nstress, & !Out
                        nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
                        nitrifveg, no_nitveg, no_denitveg, & ! Out
                        no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out
@@ -1118,16 +1125,16 @@ contains
                        ndep_nh4, ndep_no3, ndemandveg_wp_npp, & ! Out
                        nuptakeveg_p_nh4, nuptakeveg_p_no3, & ! Out
                        nuptakeveg_a_actl_nh4, & ! Out
-                       nuptakeveg_a_actl_no3, nallocveg_l, nallocveg_s, & ! Out
+                       nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
                        nallocveg_r, nresorpedveg_s, & ! Out
                        nresorpedveg_r, nre_allocveg_s2l, & ! Out
                        nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
                        nrootns2sveg, nlitrveg_l, nlitrveg_s, & ! Out
-                       nlitrveg_r, gl2bl_grass_nflux, & ! Out
+                       nlitrveg_r, nlitrveg, gl2bl_grass_nflux, & ! Out
                        c2nveg_l, c2nveg_s, c2nveg_r, & ! Out
                        c2nveg_wp, c2nveg_litr, c2nveg_humus, & ! Out
                        nhumtrsveg, nmineralveg_litr, & ! Out
-                       nmineralveg_humus, nimmobilveg_nh4, & ! Out
+                       nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
     end if ! N cycle

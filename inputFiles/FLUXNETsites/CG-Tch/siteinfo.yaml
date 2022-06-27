@@ -9,7 +9,10 @@ end: 2009
 ZRFH: 3.8
 ZRFM: 3.8
 PFTs: "0.9 GrassC4" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440142"
 notes: "
 Coastal woody savannah - Republic of the Congo
 

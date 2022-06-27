@@ -188,7 +188,7 @@ contains
                   nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In / Out
                   tracerLitrMass, tracerSoilCMass, & ! In/Out
                   tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In / Out
-                  lucemcom, lucltrin, lucsocin, lucemnom)                ! Out
+                  lucemcom, lucltrin, lucsocin, lucemcomn, lucltrinn, lucsocinn)                ! Out
     !
     !     ----------------------------------------------------------------
     !
@@ -292,7 +292,9 @@ contains
     real, intent(out) :: lucemcom(nilg) !< luc related carbon emission losses from combustion u-mol co2/m2.sec
     real, intent(out) :: lucltrin(nilg) !< luc related input to litter pool, u-mol co2/m2.sec
     real, intent(out) :: lucsocin(nilg) !< luc related input to soil carbon pool, u-mol co2/m2.sec
-    real, intent(out) :: lucemnom(nilg) !< luc related nitrogen emission losses from combustion, g N/m2.day
+    real, intent(out) :: lucemcomn(nilg) !< luc related carbon emission losses from combustion of N (g N m^-2 day^-1)
+    real, intent(out) :: lucltrinn(nilg) !< luc related input to litter pool of N (g N m^-2 day^-1)
+    real, intent(out) :: lucsocinn(nilg) !< luc related input to soil nitrogen pool of N (g N m^-2 day^-1)
 
     ! Local variables
     real :: delfrac(nilg,icc)    !<
@@ -486,12 +488,6 @@ contains
       end do ! loop 250
     end do ! loop 200
 
-    ! Initialize a few outputs to zero
-    lucemcom = 0.0
-    lucltrin = 0.0
-    lucsocin = 0.0
-    lucemnom = 0.0
-
     ! only perform the rest of the subroutine if any luc is actually taking
     ! place,otherwise exit.
     do i = il1,il2
@@ -586,10 +582,12 @@ contains
         ntotdno3ms2(i) = 0.0
         ntotdno3ms(i) = 0.0
 
-        ! lucemcom(i) = 0.0
-        ! lucltrin(i) = 0.0
-        ! lucsocin(i) = 0.0
-        ! lucemnom(i) = 0.0
+        lucemcom(i) = 0.0
+        lucltrin(i) = 0.0
+        lucsocin(i) = 0.0
+        lucemcomn(i) = 0.0
+        lucltrinn(i) = 0.0
+        lucsocinn(i) = 0.0
 
         bareiord(i) = 0
         chopedbm(i) = 0.0
@@ -1161,7 +1159,9 @@ contains
         lucemcom(i) = grdencom(i) ! this is flux in kg C/m2.day that will be emitted
         lucltrin(i) = grdenpap(i) ! flux in kg C/m2.day
         lucsocin(i) = grdenfur(i) ! flux in kg C/m2.day
-        lucemnom(i) = grdenncom(i)
+        lucemcomn(i) = grdenncom(i)
+        lucltrinn(i) = grdennpap(i)
+        lucsocinn(i) = grdennfur(i)
 
         !> convert all land use change fluxes to u-mol CO2-C/m2.sec
         lucemcom(i) = lucemcom(i) * 963.62

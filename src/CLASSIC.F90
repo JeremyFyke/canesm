@@ -16,8 +16,6 @@ program CLASSIC
   use outputManager,        only : generateOutputFiles, closeNCFiles
   use readJobOpts,          only : readFromJobOptions
   use main,                 only : main_driver
-  use ctemStateVars,        only : allocCtemVars
-  use classStateVars,       only : allocClassVars
   use classicParams,        only : prepareGlobalParams
 
   implicit none
@@ -62,7 +60,6 @@ program CLASSIC
   call generateOutputFiles
   
   ! Run model over the land grid cells, in parallel or serial
-  print*,'start process'
   call processLandCells
   
   ! Close all of the output netcdf files and the restart file
@@ -92,11 +89,6 @@ contains
     use fileIOModule
 
     implicit none
-        
-    ! Since we know the nlat, nmos, ignd, and ilg we can allocate the CLASS and
-    ! CTEM variable structures. This has to be done before call to main_driver.
-    call allocClassVars()
-    call allocCtemVars()
 
     blocks = myDomain%LandCellCount / size + 1          ! The number of processing blocks
     remainder = mod(myDomain%LandCellCount,size)       ! The number of cells for the last block

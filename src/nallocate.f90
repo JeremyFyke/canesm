@@ -175,9 +175,9 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ')
            if (ntchrveg(i,j) > 0.0 .and. isand(i,1) /= -4 .and. isand(i,1) /= -3) then
-             if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.3) then
+             if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.41) then
                bnf_nat(i,j) = max(0.,(r_bnf_s(sort(j)) * (nstress(i,j) + b_bnf(sort(j))))&
-                                     * max(0.,(44.83-(tbar(i,1)-273.16))/12.11*(((tbar(i,1)-273.16)-1.3)/31.42)**2.59))
+                                     * max(0.,(44.83-(tbar(i,1)-273.16))/(44.83-32.71)*(((tbar(i,1)-273.16)-1.41)/(32.71-1.41))**((32.71-1.41)/(44.83-32.71))))
                if(C_cost_bnf_s > 0.) bnf_nat(i,j) = min(bnf_nat(i,j),max_frac_bnf(sort(j))*1000*rootmass_ns(i,j)/C_cost_bnf_s)
              else
                bnf_nat(i,j) = 0.
@@ -188,7 +188,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
          case ('CropC3  ','CropC4  ')
            if (ntchrveg(i,j) > 0.0 .and. isand(i,1) /= -4 .and. isand(i,1) /= -3) then
              bnf_nat(i,j) = 0.
-             if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.3) then
+             if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.41) then
                bnf_ant(i,j) = max(0.,(r_bnf_s(sort(j)) * nstress(i,j) + b_bnf(sort(j)))) !&
                if(C_cost_bnf_s > 0.) bnf_ant(i,j) = min(bnf_ant(i,j),max_frac_bnf(sort(j))*1000*rootmass_ns(i,j)/C_cost_bnf_s)
              else

@@ -24,7 +24,6 @@ module classicParams
 
   implicit none
 
-  public :: allocateParamsCLASSIC
   public :: readInPFTNums
   public :: readInParams
   public :: prepareGlobalParams
@@ -144,32 +143,42 @@ module classicParams
 
   ! --------------------------------------------------------------
 
-  ! Read in from the netcdf initialization file:
-  integer :: nlat        !< Number of cells we are running, read in from the initialization file. Offline this always 1.
-  integer :: nmos        !< Number of mosaic tiles, read in from the initialization file
-  integer :: ilg         !< nlat x nmos
-  integer :: ignd        !< Number of soil layers, read in from the initialization file
+  ! Originally read from netcdf initialization now made static
+  integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
+  integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
+  integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
+  integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
 
-  ! Read in from the run parameters file:
-  integer :: ican              !< Number of CLASS (physics) pfts.
-  integer :: icc               !< Number of CTEM (biogeochemical) pfts.
-  integer :: l2max             !< Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs
-                               !! associated with a single CLASS PFT.
+  ! Originally read in from the run parameters file now made static
+  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
+
+  ! These are used for the model checks for these parameters
+  integer :: testnmos        !< Used to test the number of mosaic tiles, read in from the initialization file
+  integer :: testignd        !< Used to test the number of soil layers, read in from the initialization file
+  integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the parameters namelist
+  integer :: test2ican        !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
+  integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the parameters namelist
+  integer :: test2icc         !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
+  integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the parameters namelist
+
   ! ----
-  ! Plant-related parameters that are calculated based on job options or parameters
-  integer :: icp1              !< ican + 1
-  integer :: iccp1             !< icc + 1
-  integer :: iccp2             !< icc + 2
-  integer :: kk                !< product of class pfts and l2max
+  ! Orginally calculated plant related parameters, now made static
+  integer, parameter :: icp1 = ican + 1
+  integer, parameter :: iccp1 = icc + 1
+  integer, parameter :: iccp2 = icc + 2
+
+  integer, parameter :: kk = l2max * ican !< product of class pfts and l2max
   integer :: numcrops          !< number of crop pfts
   integer :: numtreepfts       !< number of tree pfts
   integer :: numgrass          !< number of grass pfts
   integer :: numshrubs         !< number of shrubs pfts
-  integer, dimension(:), allocatable :: nol2pfts !< Number of level 2 PFTs calculated in readInParams
-  logical, dimension(:), allocatable :: crop     !< simple crop matrix, define number and position of the crops (NOTE: dimension icc)
-  logical, dimension(:), allocatable :: grass    !< simple grass matric, define the number and position of grass (NOTE: dimension icc)
-  integer, dimension(:), allocatable :: CL4CTEM  !< Indexing of the CTEM-level PFTs into a CLASS PFT-level array.
-  integer, dimension(:,:), allocatable :: reindexPFTs !< Reindexing arrays of CLASS variables into the parameters arrays at the CTEM level.
+  integer, dimension(ican) :: nol2pfts !< Number of level 2 PFTs calculated in readInParams
+  logical, dimension(icc) :: crop     !< simple crop matrix, define number and position of the crops (NOTE: dimension icc)
+  logical, dimension(icc) :: grass    !< simple grass matric, define the number and position of grass (NOTE: dimension icc)
+  integer, dimension(kk) :: CL4CTEM  !< Indexing of the CTEM-level PFTs into a CLASS PFT-level array.
+  integer, dimension(ican,2) :: reindexPFTs !< Reindexing arrays of CLASS variables into the parameters arrays at the CTEM level.
 
   ! Four-band albedo information
   integer, PARAMETER :: nsmu     = 10
@@ -188,9 +197,9 @@ module classicParams
   ! Read in from the namelist: ---------------------------------
 
   ! Vegetation related parameters that define what PFTs are being simulated:
-  character(5), dimension(:), allocatable :: classpfts !< CLASS (physics) PFTs
-  integer, dimension(:), allocatable      :: modelpft  !< Separation of pfts into level 1 (for class) and level 2 (for ctem) pfts.
-  character(8), dimension(:), allocatable :: ctempfts  !< List of CTEM-level PFTs
+  character(5), dimension(ican) :: classpfts !< CLASS (physics) PFTs
+  integer, dimension(kk)      :: modelpft  !< Separation of pfts into level 1 (for class) and level 2 (for ctem) pfts.
+  character(8), dimension(kk) :: ctempfts  !< List of CTEM-level PFTs
 
   ! Physics (CLASS) parameters:
 
@@ -229,21 +238,21 @@ module classicParams
   real :: ALIRO  !< Near-infrared albedo of organic matter (-)
   real :: ALBRCK !< Albedo of rock (-)
 
-  real, dimension(:,:,:), allocatable  :: GROWYR !< The crop growth descriptor array (see calcLandSurfParams.f90 for description)
-  real, dimension(:), allocatable  :: ZORAT   !< the ratio of the roughness length for momentum to the roughness length for heat
-  real, dimension(:), allocatable  :: CANEXT  !< an attenuation coefficient used in calculating the sky view factor for
+  real, dimension(18,4,2)  :: GROWYR !< The crop growth descriptor array (see calcLandSurfParams.f90 for description)
+  real, dimension(ican)  :: ZORAT   !< the ratio of the roughness length for momentum to the roughness length for heat
+  real, dimension(ican)  :: CANEXT  !< an attenuation coefficient used in calculating the sky view factor for
                                               !! vegetation canopies (variable c in the documentation for subroutine canopyAlbedoTransmiss)
-  real, dimension(:), allocatable  :: XLEAF   !< a leaf dimension factor used in calculating the leaf boundary resistance
+  real, dimension(ican)  :: XLEAF   !< a leaf dimension factor used in calculating the leaf boundary resistance
                                               !! (variable Cl in the documentation for subroutine calcLandSurfParams.f90)
 
   !! Six hydraulic parameters associated with the three basic types of organic soils (fibric, hemic and sapric), see the documentation for subroutine soilProperties.
 
-  real, dimension(:), allocatable  :: THPORG !< Organic soils (peat) pore volume \f$[m^3 m^{-3} ] ( \theta_p)\f$
-  real, dimension(:), allocatable  :: THRORG !< Peat liquid water retention capacity for organic soil \f$[m^3 m^{-3} ] (\theta_{ret} )\f$
-  real, dimension(:), allocatable  :: THMORG !< Peat residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ] (\theta_{min} )\f$
-  real, dimension(:), allocatable  :: BORG !< Clapp and Hornberger 'b' value for peat soils [ ]
-  real, dimension(:), allocatable  :: PSISORG !< Peat soil moisture suction at saturation [m] \f$(\Psi_{sat} )\f$
-  real, dimension(:), allocatable  :: GRKSORG !< Peat hydraulic conductivity of soil at saturation \f$[m s^{-1} ] (K_{sat} )\f$
+  real, dimension(3)  :: THPORG !< Organic soils (peat) pore volume \f$[m^3 m^{-3} ] ( \theta_p)\f$
+  real, dimension(3)  :: THRORG !< Peat liquid water retention capacity for organic soil \f$[m^3 m^{-3} ] (\theta_{ret} )\f$
+  real, dimension(3)  :: THMORG !< Peat residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ] (\theta_{min} )\f$
+  real, dimension(3)  :: BORG !< Clapp and Hornberger 'b' value for peat soils [ ]
+  real, dimension(3)  :: PSISORG !< Peat soil moisture suction at saturation [m] \f$(\Psi_{sat} )\f$
+  real, dimension(3)  :: GRKSORG !< Peat hydraulic conductivity of soil at saturation \f$[m s^{-1} ] (K_{sat} )\f$
 
   ! Model physics timestep (s) (GCM name: DELTIM)
   real :: DELT
@@ -255,10 +264,10 @@ module classicParams
 
   ! soilProperties parameters:  ----------------------
 
-  real, dimension(:), allocatable  :: ALWV !< Lookup tables for wet visible soil albedos based on soil colour index
-  real, dimension(:), allocatable  :: ALWN !< Lookup tables for wet NIR soil albedos based on soil colour index
-  real, dimension(:), allocatable  :: ALDV !< Lookup tables for dry visible soil albedos based on soil colour index
-  real, dimension(:), allocatable  :: ALDN !< Lookup tables for dry NIR soil albedos based on soil colour index
+  real, dimension(soilcolrinds)  :: ALWV !< Lookup tables for wet visible soil albedos based on soil colour index
+  real, dimension(soilcolrinds)  :: ALWN !< Lookup tables for wet NIR soil albedos based on soil colour index
+  real, dimension(soilcolrinds)  :: ALDV !< Lookup tables for dry visible soil albedos based on soil colour index
+  real, dimension(soilcolrinds)  :: ALDN !< Lookup tables for dry NIR soil albedos based on soil colour index
 
   ! DRCOEF parameters: ----------------------
   ! FLAG has some but poorly documented COMBAK
@@ -292,49 +301,49 @@ module classicParams
 
   ! Biogeochemical (CTEM) parameters:
 
-  real, dimension(:), allocatable :: kn               !< Canopy light/nitrogen extinction coefficient
+  real, dimension(kk) :: kn               !< Canopy light/nitrogen extinction coefficient
 
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
 
-  real, dimension(:), allocatable :: omega_compete
-  real, dimension(:), allocatable :: epsilonl_compete
-  real, dimension(:), allocatable :: epsilons_compete
-  real, dimension(:), allocatable :: epsilonr_compete
-  real, dimension(:), allocatable :: bsrtstem_compete
-  real, dimension(:), allocatable :: bsrtroot_compete
-  real, dimension(:), allocatable :: mxmortge_compete
-  real, dimension(:), allocatable :: maxage_compete
-  real, dimension(:), allocatable :: drlsrtmx_compete
+  real, dimension(kk) :: omega_compete
+  real, dimension(kk) :: epsilonl_compete
+  real, dimension(kk) :: epsilons_compete
+  real, dimension(kk) :: epsilonr_compete
+  real, dimension(kk) :: bsrtstem_compete
+  real, dimension(kk) :: bsrtroot_compete
+  real, dimension(kk) :: mxmortge_compete
+  real, dimension(kk) :: maxage_compete
+  real, dimension(kk) :: drlsrtmx_compete
 
   ! allocate.f90 parameters: ----------
 
-  real, dimension(:), allocatable :: omega            !< omega, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: epsilonl         !< Epsilon leaf, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: epsilons         !< Epsilon stem, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: epsilonr         !< Epsilon root, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: rtsrmin          !< Minimum root:shoot ratio mostly for support and stability
-  real, dimension(:), allocatable :: rtsrmin_peat          !< Peatland values for minimum root:shoot ratio mostly for support and stability 
-  real, dimension(:), allocatable :: aldrlfon         !< Allocation to leaves during leaf onset
-  real, dimension(:), allocatable :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
+  real, dimension(kk) :: omega            !< omega, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: epsilonl         !< Epsilon leaf, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: epsilons         !< Epsilon stem, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: epsilonr         !< Epsilon root, parameter used in allocation formulae (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: rtsrmin          !< Minimum root:shoot ratio mostly for support and stability
+  real, dimension(kk) :: rtsrmin_peat     !< Peatland values for minimum root:shoot ratio mostly for support and stability 
+  real, dimension(kk) :: aldrlfon         !< Allocation to leaves during leaf onset
+  real, dimension(kk) :: caleaf           !< Constant allocation fractions to leaves if not using dynamic allocation.
                                                       !! (NOT thoroughly tested, and using dynamic allocation is preferable)
-  real, dimension(:), allocatable :: castem           !< Constant allocation fractions to stem if not using dynamic allocation.
+  real, dimension(kk) :: castem           !< Constant allocation fractions to stem if not using dynamic allocation.
                                                       !! (NOT thoroughly tested, and using dynamic allocation is preferable)
-  real, dimension(:), allocatable :: caroot           !< Constant allocation fractions to roots if not using dynamic allocation.
+  real, dimension(kk) :: caroot           !< Constant allocation fractions to roots if not using dynamic allocation.
                                                       !! (NOT thoroughly tested, and using dynamic allocation is preferable)
 
   ! bio2str.f90 parameters: ---------
 
-  real, dimension(:), allocatable :: abar             !< parameter determining average root profile
-  real, dimension(:), allocatable :: abar_peat        !< Peatland values for parameter determining average root profile
-  real, dimension(:), allocatable :: avertmas         !< average root biomass (kg c/m2) for ctem's 8 pfts used for estimating rooting profile
-  real, dimension(:), allocatable :: alpha            !< parameter determining how the roots grow
-  real, dimension(:), allocatable :: prcnslai         !< storage/imaginary lai is this percentage of maximum leaf area index that a given root+stem biomass can support
-  real, dimension(:), allocatable :: minslai          !< minimum storage lai. this is what the model uses as lai when growing
+  real, dimension(kk) :: abar             !< parameter determining average root profile
+  real, dimension(kk) :: abar_peat        !< Peatland values for parameter determining average root profile
+  real, dimension(kk) :: avertmas         !< average root biomass (kg c/m2) for ctem's 8 pfts used for estimating rooting profile
+  real, dimension(kk) :: alpha            !< parameter determining how the roots grow
+  real, dimension(kk) :: prcnslai         !< storage/imaginary lai is this percentage of maximum leaf area index that a given root+stem biomass can support
+  real, dimension(kk) :: minslai          !< minimum storage lai. this is what the model uses as lai when growing
                                                       !! vegetation for scratch. consider these as model seeds.
-  real, dimension(:), allocatable :: mxrtdpth         !< maximum rooting depth. this is used so that the rooting depths simulated by ctem's variable rooting depth
+  real, dimension(kk) :: mxrtdpth         !< maximum rooting depth. this is used so that the rooting depths simulated by ctem's variable rooting depth
                                                       !! parameterzation are constrained to realistic values
-  real, dimension(:), allocatable :: albvis           !< visible albedos of the ctem pfts
-  real, dimension(:), allocatable :: albnir           !< near IR albedos of the 9 ctem pfts
+  real, dimension(kk) :: albvis           !< visible albedos of the ctem pfts
+  real, dimension(kk) :: albnir           !< near IR albedos of the 9 ctem pfts
 
   !! competitionMod.f90 parameters: ------
 
@@ -347,24 +356,24 @@ module classicParams
 
   ! existence subroutine: ----------
 
-  real, dimension(:), allocatable :: tcoldmin         !< minimum coldest month temperature
-  real, dimension(:), allocatable :: tcoldmax         !< maximum coldest month temperature
-  real, dimension(:), allocatable :: twarmmax         !< maximum warmest month temperature
-  real, dimension(:), allocatable :: gdd5lmt          !< minimum gdd above 5 c required to exist
-  real, dimension(:), allocatable :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
-  real, dimension(:), allocatable :: dryseasonlmt     !< minimum length of dry season for PFT to exist
-  real, dimension(:), allocatable :: bio2sap          !< multiplying factor for converting biomass density to sapling density
+  real, dimension(kk) :: tcoldmin         !< minimum coldest month temperature
+  real, dimension(kk) :: tcoldmax         !< maximum coldest month temperature
+  real, dimension(kk) :: twarmmax         !< maximum warmest month temperature
+  real, dimension(kk) :: gdd5lmt          !< minimum gdd above 5 c required to exist
+  real, dimension(kk) :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
+  real, dimension(kk) :: dryseasonlmt     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: bio2sap          !< multiplying factor for converting biomass density to sapling density
                                                       !! smaller numbers give faster colonization rates.
   real :: bioclimrt                                   !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
 
   ! ctem.f90 parameters: ----------
 
-  real, dimension(:), allocatable :: grescoef         !< Growth respiration coefficient
-  real, dimension(:), allocatable :: humicfac         !< Humification factor - used for transferring carbon from litter into soil c pool
+  real, dimension(kk) :: grescoef         !< Growth respiration coefficient
+  real, dimension(kk) :: humicfac         !< Humification factor - used for transferring carbon from litter into soil c pool
   real :: humicfac_bg                                 !< Humification factor - used for transferring carbon from litter into soil c pool. This is the
                                                       !! value used for bare ground or LUC pools.
-  real, dimension(:), allocatable :: laimin           !< Minimum lai below which a pft doesn't expand
-  real, dimension(:), allocatable :: laimax           !< Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
+  real, dimension(kk) :: laimin           !< Minimum lai below which a pft doesn't expand
+  real, dimension(kk) :: laimax           !< Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
   real :: lambdamax                       !< Max. fraction of npp that is allocated for reproduction/colonization
   real :: repro_fraction                  !< Fraction of NPP that is used to create reproductive tissues
 
@@ -387,34 +396,36 @@ module classicParams
   real :: reparea                     !< typical area representing ctem's fire parameterization (km2)
   real :: popdthrshld                 !< threshold of population density (people/km2) [Kloster et al., biogeosci. 2010]
   real :: f0                          !< Fire spread rate in the absence of wind
-  real, dimension(:), allocatable :: maxsprd      !< max. fire spread rate, km/hr
-  real, dimension(:), allocatable :: frco2glf     !< fraction of green leaf biomass converted to gases due to combustion
-  real, dimension(:), allocatable :: frco2blf     !< fraction of brown leaf biomass converted to gases due to combustion
-  real, dimension(:), allocatable :: frltrglf     !< fraction of green leaf biomass becoming litter after combustion
-  real, dimension(:), allocatable :: frltrblf     !< fraction of brown leaf biomass becoming litter after combustion
-  real, dimension(:), allocatable :: frco2stm     !< fraction of stem biomass converted to gases due to combustion
-  real, dimension(:), allocatable :: frltrstm     !< fraction of stem biomass becoming litter after combustion
-  real, dimension(:), allocatable :: frco2rt      !< fraction of root biomass converted to gases due to combustion
-  real, dimension(:), allocatable :: frltrrt      !< fraction of root biomass becoming litter after combustion
-  real, dimension(:), allocatable :: frltrbrn     !< fraction of litter burned during fire and emitted as gases
-  real, dimension(:), allocatable :: standreplace !< pft prevalence for stand replacing fire events (based on resistance to fire damage, ie. cambial kill)(unitless)
-  real, dimension(:), allocatable :: emif_co2     !< pft-specific emission factors for CO2, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_co      !< pft-specific emission factors for CO, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_ch4     !< pft-specific emission factors for CH4, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_nmhc    !< pft-specific emission factors for non-methane hydrocarbons, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_h2      !< pft-specific emission factors for H2, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_nox     !< pft-specific emission factors for NOx, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_n2o     !< pft-specific emission factors for N2O, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_pm25    !< pft-specific emission factors for particles <2.5 micrometers in diameter, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_tpm     !< pft-specific emission factors for total particulate matter, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_tc      !< pft-specific emission factors for total carbon, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_oc      !< pft-specific emission factors for organic carbon, g species / (kg DOM)
-  real, dimension(:), allocatable :: emif_bc      !< pft-specific emission factors for black carbon, g species / (kg DOM)
+  real, dimension(kk) :: maxsprd      !< max. fire spread rate, km/hr
+  real, dimension(kk) :: frco2glf     !< fraction of green leaf biomass converted to gases due to combustion
+  real, dimension(kk) :: frco2blf     !< fraction of brown leaf biomass converted to gases due to combustion
+  real, dimension(kk) :: frltrglf     !< fraction of green leaf biomass becoming litter after combustion
+  real, dimension(kk) :: frltrblf     !< fraction of brown leaf biomass becoming litter after combustion
+  real, dimension(kk) :: frco2stm     !< fraction of stem biomass converted to gases due to combustion
+  real, dimension(kk) :: frltrstm     !< fraction of stem biomass becoming litter after combustion
+  real, dimension(kk) :: frco2rt      !< fraction of root biomass converted to gases due to combustion
+  real, dimension(kk) :: frltrrt      !< fraction of root biomass becoming litter after combustion
+  real, dimension(kk) :: frltrbrn     !< fraction of litter burned during fire and emitted as gases
+  real, dimension(kk) :: standreplace !< pft prevalence for stand replacing fire events (based on resistance to fire damage, ie. cambial kill)(unitless)
+  real, dimension(kk) :: emif_co2     !< pft-specific emission factors for CO2, g species / (kg DOM)
+  real, dimension(kk) :: emif_co      !< pft-specific emission factors for CO, g species / (kg DOM)
+  real, dimension(kk) :: emif_ch4     !< pft-specific emission factors for CH4, g species / (kg DOM)
+  real, dimension(kk) :: emif_nmhc    !< pft-specific emission factors for non-methane hydrocarbons, g species / (kg DOM)
+  real, dimension(kk) :: emif_h2      !< pft-specific emission factors for H2, g species / (kg DOM)
+  real, dimension(kk) :: emif_nox     !< pft-specific emission factors for NOx, g species / (kg DOM)
+  real, dimension(kk) :: emif_n2o     !< pft-specific emission factors for N2O, g species / (kg DOM)
+  real, dimension(kk) :: emif_nh3     !< pft-specific emission factors for NH3, g species / (kg DOM)
+  real, dimension(kk) :: emif_pm25    !< pft-specific emission factors for particles <2.5 micrometers in diameter, g species / (kg DOM)
+  real, dimension(kk) :: emif_tpm     !< pft-specific emission factors for total particulate matter, g species / (kg DOM)
+  real, dimension(kk) :: emif_tc      !< pft-specific emission factors for total carbon, g species / (kg DOM)
+  real, dimension(kk) :: emif_oc      !< pft-specific emission factors for organic carbon, g species / (kg DOM)
+  real, dimension(kk) :: emif_bc      !< pft-specific emission factors for black carbon, g species / (kg DOM)
 
   ! hetres parameters: ----------
 
-  real, dimension(:), allocatable :: bsratelt     !< litter respiration rates at 15 c in in kg c/kg c.year
-  real, dimension(:), allocatable :: bsratesc     !< soil carbon respiration rates at 15 c in kg c/kg c.year
+  real, dimension(kk) :: bsratelt     !< litter respiration rates at 15 C in in kg C/kg C.year
+  real, dimension(kk) :: bsratesc     !< soil carbon respiration rates at 15 C in kg C/kg C.year
+  real, dimension(kk) :: bsratesc_peat !< Peatland values for soil carbon respiration rates at 15 C in kg C/kg C.year
   real, dimension(4) :: tanhq10       !< Constants used in tanh formulation of respiration Q10 determination
   real :: alpha_hetres                !< parameter for finding litter temperature as a weighted average of top soil layer temperature and root temperature
   real :: bsratelt_g                  !< bare ground litter respiration rate at 15 c in kg c/kg c.year
@@ -440,8 +451,8 @@ module classicParams
   !    line with literature (zhang et al. 2009, luyssaert et al. gcb 2007)
   !    values changed for bsrtstem and bsrtroot. jm 06.2012
 
-  real, dimension(:), allocatable :: bsrtstem     !< Base respiration rates for stem in kg c/kg c.year at 15 degrees celcius (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: bsrtroot     !< Base respiration rates for root in kg c/kg c.year at 15 degrees celcius (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: bsrtstem     !< Base respiration rates for stem in kg c/kg c.year at 15 degrees celcius (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: bsrtroot     !< Base respiration rates for root in kg c/kg c.year at 15 degrees celcius (values differ if using prescribed vs. competition run)
   real :: minlvfr                     !< Minimum live wood fraction
 
   ! peatlandsMod.f90 parameters:
@@ -503,33 +514,33 @@ module classicParams
 
   ! phenology.f90 parameters: ----------
 
-  integer, dimension(:), allocatable :: dayschk       !< Number of days over which to check if net photosynthetic rate is positive before initiating leaf onset
-  real, dimension(:), allocatable :: drgta            !< Parameter determining how fast soil dryness causes leaves to fall
-  real, dimension(:), allocatable :: eta              !< eta, parameter for estimating min. stem+root biomass
-  real, dimension(:), allocatable :: eta_peat         !< Peatland values for eta, parameters for estimating min. stem+root biomass
-  real, dimension(:), allocatable :: kappa            !< required to support green leaf biomass.
-  real, dimension(:), allocatable :: kappa_peat       !< Peatland values for required to support green leaf biomass. 
+  integer, dimension(kk) :: dayschk       !< Number of days over which to check if net photosynthetic rate is positive before initiating leaf onset
+  real, dimension(kk) :: drgta            !< Parameter determining how fast soil dryness causes leaves to fall
+  real, dimension(kk) :: eta              !< eta, parameter for estimating min. stem+root biomass
+  real, dimension(kk) :: eta_peat         !< Peatland values for eta, parameters for estimating min. stem+root biomass
+  real, dimension(kk) :: kappa            !< required to support green leaf biomass.
+  real, dimension(kk) :: kappa_peat       !< Peatland values for required to support green leaf biomass. 
   real, dimension(2) :: flhrspan                      !< Harvest span (time in days over which crops are harvested, 15 days),
                                                       !! and fall span (time in days over which bdl cold dcd plants shed their leaves, 30 days)
   real :: fracbofg                                    !< Parameter used to estimate lai of brown leaves. We assume that SLA of brown leaves is this fraction of SLA of green leaves
-  real, dimension(:), allocatable :: harvthrs         !< LAI threshold for harvesting crops. values are zero for all pftsother than c3 and c4 crops.
-  real, dimension(:), allocatable :: specsla          !< CTEM can use user-specified specific leaf areas (SLA) if the following specified values are greater than zero
-  real, dimension(:), allocatable :: thrprcnt         !< Percentage of max. LAI that can be supported which is used as a threshold for determining leaf phenology status
-  real, dimension(:), allocatable :: lwrthrsh         !< Lower temperature threshold for ctem's 9 pfts. these are used to estimate cold stress related leaf loss rate (degree c)
-  real, dimension(:), allocatable :: cdlsrtmx         !< Max. loss rate for cold stress for all 9 pfts, (1/day)
+  real, dimension(kk) :: harvthrs         !< LAI threshold for harvesting crops. values are zero for all pftsother than c3 and c4 crops.
+  real, dimension(kk) :: specsla          !< CTEM can use user-specified specific leaf areas (SLA) if the following specified values are greater than zero
+  real, dimension(kk) :: thrprcnt         !< Percentage of max. LAI that can be supported which is used as a threshold for determining leaf phenology status
+  real, dimension(kk) :: lwrthrsh         !< Lower temperature threshold for ctem's 9 pfts. these are used to estimate cold stress related leaf loss rate (degree c)
+  real, dimension(kk) :: cdlsrtmx         !< Max. loss rate for cold stress for all 9 pfts, (1/day)
   real :: kmort1                                      !< kmort1, parameter used in growth efficiency mortality formulation
 
-  real, dimension(:), allocatable :: mxmortge !< Maximum mortality when growth efficiency is zero (1/year) (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: maxage   !< Maximum plant age. used to calculate intrinsic mortality rate. (yrs)
+  real, dimension(kk) :: mxmortge !< Maximum mortality when growth efficiency is zero (1/year) (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: maxage   !< Maximum plant age. used to calculate intrinsic mortality rate. (yrs)
                                               !! maximum age for crops is set to zero since they will be harvested
                                               !! anyway. grasses are treated the same way since the turnover time
                                               !! for grass leaves is 1 year and for roots is 2 years. (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: maxage_peat   !< Peatland values for maximum plant age (yrs)
+  real, dimension(kk) :: maxage_peat   !< Peatland values for maximum plant age (yrs)
 
-  real, dimension(:), allocatable :: lfespany !< Leaf life span (in years) for biogeochemical pfts
-  real, dimension(:), allocatable :: lfespany_peat !< Peatland values for leaf life span (in years) for biogeochemical pfts
-  real, dimension(:), allocatable :: drlsrtmx !< Max. loss rate for drought stress for all 9 pfts, (1/day) (values differ if using prescribed vs. competition run)
-  real, dimension(:), allocatable :: colda    !< Parameter determining how fast cold temperatures causes leaves to fall
+  real, dimension(kk) :: lfespany !< Leaf life span (in years) for biogeochemical pfts
+  real, dimension(kk) :: lfespany_peat !< Peatland values for leaf life span (in years) for biogeochemical pfts
+  real, dimension(kk) :: drlsrtmx !< Max. loss rate for drought stress for all 9 pfts, (1/day) (values differ if using prescribed vs. competition run)
+  real, dimension(kk) :: colda    !< Parameter determining how fast cold temperatures causes leaves to fall
   integer, dimension(2) :: coldlmt !< No. of days for which some temperature has to remain below a given threshold for initiating a process, days
   real, dimension(2) :: coldthrs  !< 1. -5 c threshold for initiating "leaf fall" mode for ndl dcd trees \n
   !! 2.  8 c threshold for initiating "harvest" for crops, the array colddays_leaffall and colddays_harvest tracks days corresponding to these thresholds, respectively.
@@ -558,8 +569,8 @@ module classicParams
 
   ! turnover.f90 parameters: ---------------------------------
 
-  real, dimension(:), allocatable :: stemlife !< Stemlife, turnover time scale for stem for different pfts
-  real, dimension(:), allocatable :: rootlife !< Rootlife, turnover time scale for root for different pfts
+  real, dimension(kk) :: stemlife !< Stemlife, turnover time scale for stem for different pfts
+  real, dimension(kk) :: rootlife !< Rootlife, turnover time scale for root for different pfts
   real :: stmhrspn                !< Stem harvest span. same as crop harvest span. period in days over which crops are harvested.
 
   ! wetland_methane.f90 parameters: ------------
@@ -570,55 +581,55 @@ module classicParams
   !> Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
   !> This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
   !> based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
-  real, dimension(:), allocatable :: wtdryres
+  real, dimension(3) :: wtdryres
   real :: lat_thrshld1   !< Northern zone for wetland determination (degrees North)
   real :: lat_thrshld2   !< Boundary with southern zone for wetland determination (degrees North)
-  real, dimension(:), allocatable :: soilw_thrshN   !< Soil wetness threshold in the North zone
-  real, dimension(:), allocatable :: soilw_thrshE   !< Soil wetness threshold in the Equatorial zone
-  real, dimension(:), allocatable :: soilw_thrshS   !< Soil wetness threshold in the South zone
+  real, dimension(2) :: soilw_thrshN   !< Soil wetness threshold in the North zone
+  real, dimension(2) :: soilw_thrshE   !< Soil wetness threshold in the Equatorial zone
+  real, dimension(2) :: soilw_thrshS   !< Soil wetness threshold in the South zone
 
   ! Photosynthesis parameters: --------------------------------------------------
 
-  logical, dimension(:), allocatable :: isc4      !< Array telling which vegetation type is c4
-  real, dimension(:), allocatable :: tlow         !< lower temperature limits for photosynthesis, (kelvin)
-  real, dimension(:), allocatable :: tup          !< upper temperature limits for photosynthesis, (kelvin)
-  real, dimension(:), allocatable :: alpha_phtsyn !< quantum efficiencies, values of 0.08 & 0.04 are used for c3 and c4 plants, respectively
-  real, dimension(:), allocatable :: omega_phtsyn !< leaf scattering coefficients, values of 0.15 & 0.17 are used for c3 and c4 plants, respectively
-  real, dimension(:), allocatable :: mm           !< parameter m used in photosynthesis-stomatal conductance coupling.
-  real, dimension(:), allocatable :: bb           !< parameter b used in photosynthesis-stomatal conductance coupling.
-  real, dimension(:), allocatable :: vpd0         !< parameter vpd0 used in leuning type photosynthesis - stomatal conductance coupling, (Pa)
-  integer, dimension(:), allocatable :: sn        !< exponent for soil moisture stress. for sn equal to 1, photosynthesis decreases
+  logical, dimension(kk) :: isc4      !< Array telling which vegetation type is c4
+  real, dimension(kk) :: tlow         !< lower temperature limits for photosynthesis, (kelvin)
+  real, dimension(kk) :: tup          !< upper temperature limits for photosynthesis, (kelvin)
+  real, dimension(kk) :: alpha_phtsyn !< quantum efficiencies, values of 0.08 & 0.04 are used for c3 and c4 plants, respectively
+  real, dimension(kk) :: omega_phtsyn !< leaf scattering coefficients, values of 0.15 & 0.17 are used for c3 and c4 plants, respectively
+  real, dimension(kk) :: mm           !< parameter m used in photosynthesis-stomatal conductance coupling.
+  real, dimension(kk) :: bb           !< parameter b used in photosynthesis-stomatal conductance coupling.
+  real, dimension(kk) :: vpd0         !< parameter vpd0 used in leuning type photosynthesis - stomatal conductance coupling, (Pa)
+  integer, dimension(kk) :: sn        !< exponent for soil moisture stress. for sn equal to 1, photosynthesis decreases
                                                   !! linearly with soil moisture, and of course non-linearly for values higher than 1.
                                                   !! when sn is about 10, photosynthesis does not start decreasing until soil moisture
                                                   !! is about half way between wilting point and field capacity.
-  real, dimension(:), allocatable :: smscale      !< additional constrain of soil moisture stress on photosynthesis. this can be used
+  real, dimension(kk) :: smscale      !< additional constrain of soil moisture stress on photosynthesis. this can be used
                                                   !! to simulate the effect of irrigation for crops.
-  real, dimension(:), allocatable :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
+  real, dimension(kk) :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
                                                   !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
-  real, dimension(:), allocatable :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, dimension(kk) :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   integer :: reqiter                              !< no. of iterations for calculating intercellular co2 concentration
   real :: co2imax                                 !< max. intercellular co2 concentration (Pa)
   real :: beta1, beta2                            !< photosynthesis coupling or curvature coefficients
-  real, dimension(:), allocatable :: inico2i      !< parameter to initialize intercellular co2 conc.
-  real, dimension(:), allocatable :: rmlcoeff     !< leaf maintenance respiration coefficients
-  real, dimension(:), allocatable :: chi          !< additional parameters for two-leaf model leaf angle distribution
+  real, dimension(kk) :: inico2i      !< parameter to initialize intercellular co2 conc.
+  real, dimension(kk) :: rmlcoeff     !< leaf maintenance respiration coefficients
+  real, dimension(kk) :: chi          !< additional parameters for two-leaf model leaf angle distribution
   real :: gamma_w                                 !< photosynthesis down regulation parameters equivalent co2 fertilization effect that we want model to yield
   real :: gamma_m                                 !< equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
 
   ! non-structural carbon parameters: ----------
-  real, dimension(:), allocatable :: Fmax_leaf    !> Maximum flux from leaf nsc pool to leaf structural pool.
-  real, dimension(:), allocatable :: Fmax_stem    !> Maximum flux from stem nsc pool to stem structural pool.
-  real, dimension(:), allocatable :: Fmax_root    !> Maximum flux from root nsc pool to root structural pool.
-  real, dimension(:), allocatable :: Fmax_leaf_N  !> Maximum flux from leaf non-structural N pool to leaf structural N pool.
-  real, dimension(:), allocatable :: Fmax_stem_N  !> Maximum flux from stem non-structural N pool to stem structural N pool.
-  real, dimension(:), allocatable :: Fmax_root_N  !> Maximum flux from root non-structural N pool to root structural N pool.
-  real, dimension(:), allocatable :: min_ns2t_l   !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(:), allocatable :: min_ns2t_s   !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(:), allocatable :: min_ns2t_r   !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(:), allocatable :: gleafmasmax  !> Leaf pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: stemmassmax  !> Stem pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: rootmassmax  !> Root pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: re_alloc     !> Coeff. used in the reallocation of non-structural C during leaf out period.
+  real, dimension(kk) :: Fmax_leaf    !> Maximum flux from leaf nsc pool to leaf structural pool.
+  real, dimension(kk) :: Fmax_stem    !> Maximum flux from stem nsc pool to stem structural pool.
+  real, dimension(kk) :: Fmax_root    !> Maximum flux from root nsc pool to root structural pool.
+  real, dimension(kk) :: Fmax_leaf_N  !> Maximum flux from leaf non-structural N pool to leaf structural N pool.
+  real, dimension(kk) :: Fmax_stem_N  !> Maximum flux from stem non-structural N pool to stem structural N pool.
+  real, dimension(kk) :: Fmax_root_N  !> Maximum flux from root non-structural N pool to root structural N pool.
+  real, dimension(kk) :: min_ns2t_l   !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: min_ns2t_s   !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: min_ns2t_r   !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: gleafmasmax  !> Leaf pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: stemmassmax  !> Stem pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: rootmassmax  !> Root pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: re_alloc     !> Coeff. used in the reallocation of non-structural C during leaf out period.
 
   ! nitrogen cycle parameters: -------------------------------------------------
   integer :: fertstd           !< start day of applying fertilizer (or end day if Southern Hemisphere)
@@ -627,7 +638,6 @@ module classicParams
   real :: bnfdpth              !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
   real :: r_bnf_f              !< rate of free-living BNF
   real :: C_cost_bnf_s         !< carbon cost of symbiotic BNF
-  real :: topt_bnf             !< optimum temperature for BNF in degree C
   real :: nvol_coeff           !< coeff. for nitrogen volatilization
   real :: nh3atm               !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
   real :: mu_nit               !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
@@ -651,28 +661,28 @@ module classicParams
   real :: const_c2n_humus      !< constant C:N ratio for the humus pool used in nMineralImm.f90
   real :: initial_c2n          !< arbitrary value for the initial C:N ratios
   real :: ccost_coeff          !< coeff. for carbon cost associated with nitrogen active uptake (\f$ kg C/kg N\f$)
-  real, dimension(:), allocatable :: nresorp_coeff !< leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
-  real, dimension(:), allocatable :: c2n_lmax     !> max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: c2n_smax     !> max stem C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: c2n_rmax     !> max root C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: c2n_lmin     !> min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: c2n_smin     !> min stem C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: c2n_rmin     !> min root C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(:), allocatable :: alpha_vcmax  !> PFT-dependent coeff. to relate Vcmax to leaf N content
-  real, dimension(:), allocatable :: beta_vcmax   !> PFT-dependent coeff. to relate Vcmax to leaf N content
-  real, dimension(:), allocatable :: ngleafmasmax !> L pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: nstemmassmax !> S pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: nrootmassmax !> R pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(:), allocatable :: r_bnf_s      !< rate of symbiotic BNF for each PFT
-  real, dimension(:), allocatable :: max_frac_bnf      !< max. fraction of gleafmas_ns allocated to symbiotic BNF
-  real, dimension(:), allocatable :: b_bnf                !< intercept of symbiotic BNF
+  real, dimension(kk) :: nresorp_coeff !< leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
+  real, dimension(kk) :: c2n_lmax     !> max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_smax     !> max stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_rmax     !> max root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_lmin     !> min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_smin     !> min stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_rmin     !> min root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: alpha_vcmax  !> PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(kk) :: beta_vcmax   !> PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(kk) :: ngleafmasmax !> L pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: nstemmassmax !> S pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: nrootmassmax !> R pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: r_bnf_s      !< rate of symbiotic BNF for each PFT
+  real, dimension(kk) :: max_frac_bnf      !< max. fraction of gleafmas_ns allocated to symbiotic BNF
+  real, dimension(kk) :: b_bnf                !< intercept of symbiotic BNF
 
   ! Passed variables:
 
   character(350)    :: runParamsFile
   logical          :: PFTCompetitionSwitch
   real :: zbldJobOpt, zrfhJobOpt, zrfmJobOpt
-  real, dimension(:), allocatable :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB !< These are temporary variables storing these parameters until they are
+  real, dimension(ican) :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB !< These are temporary variables storing these parameters until they are
                                                                         !! transfered into their ROT structure in read_initialstate
   !! @}
 
@@ -687,13 +697,10 @@ contains
 
     implicit none
 
-    !> Read in the number of PFTs to be used, this reads them in from the namelist file.
+    !> Read in the number of PFTs to check against whats set in this file, this reads them in from the namelist file.
     open(10,file = trim(runParamsFile),action = 'read',status = 'old')
     call readInPFTNums(10)
     close(10)
-
-    !> Allocate the arrays that store the CTEM parameter values
-    call allocateParamsCLASSIC
 
     !> Initialize the CTEM parameters, this reads them in from a namelist file.
     open(10,file = trim(runParamsFile),action = 'read',status = 'old')
@@ -707,202 +714,46 @@ contains
   ! --------------------------------------------------------------------------
   !> \ingroup classicParams_readInPFTNums
   !! @{
-  !> Read in the number of PFTs from the parameters namelist file.
+  !> Read in the number of PFTs from the parameters namelist file and test whats set in classicParams.f90.
   subroutine readInPFTNums(inunit)
 
     implicit none
     integer :: inunit
 
-    namelist /classicPFTbasic/ &
-      ican, &
-      icc, &
-      l2max
+   namelist /classicPFTbasic/ &
+      testican, &
+      testicc, &
+      testl2max
 
-    read(inunit,nml = classicPFTbasic)
+   read(inunit,nml = classicPFTbasic)
 
-    !> Assign variables based on icc and ican.
-    iccp1 = icc + 1
-    iccp2 = icc + 2
-    icp1 = ican + 1
+   IF (testican /= ican) THEN
+    write(6, * ) 'MISMATCH IN NUMBER OF CLASS PFTs'
+    write(6, * ) ican, 'set in classicParams.f90'
+    write(6, * ) testican, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
+
+   IF (testicc /= icc) THEN
+    write(6, * ) 'MISMATCH IN NUMBER OF CTEM PFTs'
+    write(6, * ) icc, 'set in classicParams.f90'
+    write(6, * ) testicc, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
+
+   IF (testl2max /= l2max) THEN
+    write(6, * ) 'MISMATCH IN MAX NUMBER OF LEVEL 2 CTEM PFTs'
+    write(6, * ) l2max, 'set in classicParams.f90'
+    write(6, * ) testl2max, 'set in the parameters file'
+    print*,'----- Run aborting. -----'
+    stop
+   END IF
 
   end subroutine readInPFTNums
   !! @}
   ! --------------------------------------------------------------------------
-
-  !> \ingroup classicParams_allocateParamsCLASSIC
-  !! @{
-  !> Allocate the arrays for CTEM params that require it.
-
-  subroutine allocateParamsCLASSIC
-
-    implicit none
-
-    kk = l2max * ican
-
-    allocate(modelpft(kk), &
-             ctempfts(kk), &
-             CL4CTEM(kk), &
-             kn(kk), &
-             omega(kk), &
-             epsilonl(kk), &
-             epsilons(kk), &
-             epsilonr(kk), &
-             rtsrmin(kk), &
-             rtsrmin_peat(kk), &
-             aldrlfon(kk), &
-             caleaf(kk), &
-             castem(kk), &
-             caroot(kk), &
-             abar(kk), &
-             abar_peat(kk), &
-             avertmas(kk), &
-             alpha(kk), &
-             prcnslai(kk), &
-             minslai(kk), &
-             mxrtdpth(kk), &
-             albvis(kk), &
-             albnir(kk), &
-             tcoldmin(kk), &
-             tcoldmax(kk), &
-             twarmmax(kk), &
-             gdd5lmt(kk), &
-             aridlmt(kk), &
-             dryseasonlmt(kk), &
-             bio2sap(kk), &
-             grescoef(kk), &
-             humicfac(kk), &
-             laimin(kk), &
-             laimax(kk), &
-             maxsprd(kk), &
-             frco2glf(kk), &
-             frco2blf(kk), &
-             frltrglf(kk), &
-             frltrblf(kk), &
-             frco2stm(kk), &
-             frltrstm(kk), &
-             frco2rt(kk), &
-             frltrrt(kk), &
-             frltrbrn(kk), &
-             standreplace(kk), &
-             emif_co2(kk), &
-             emif_co(kk), &
-             emif_ch4(kk), &
-             emif_nmhc(kk), &
-             emif_h2(kk), &
-             emif_nox(kk), &
-             emif_n2o(kk), &
-             emif_pm25(kk), &
-             emif_tpm(kk), &
-             emif_tc(kk), &
-             emif_oc(kk), &
-             emif_bc(kk), &
-             bsratelt(kk), &
-             bsratesc(kk), &
-             bsrtstem(kk), &
-             bsrtroot(kk), &
-             dayschk(kk), &
-             drgta(kk), &
-             eta(kk), &
-             eta_peat(kk), &
-             kappa(kk), &
-             kappa_peat(kk), &
-             harvthrs(kk), &
-             specsla(kk), &
-             thrprcnt(kk), &
-             lwrthrsh(kk), &
-             cdlsrtmx(kk), &
-             mxmortge(kk), &
-             maxage(kk), &
-             maxage_peat(kk), &
-             lfespany(kk), &
-             lfespany_peat(kk), &
-             drlsrtmx(kk), &
-             colda(kk), &
-             stemlife(kk), &
-             rootlife(kk), &
-             tup(kk), &
-             tlow(kk), &
-             alpha_phtsyn(kk), &
-             omega_phtsyn(kk), &
-             isc4(kk), &
-             mm(kk), &
-             bb(kk), &
-             vpd0(kk), &
-             sn(kk), &
-             smscale(kk), &
-             vmax(kk), &
-             vmax_peat(kk), &
-             inico2i(kk), &
-             chi(kk), &
-             rmlcoeff(kk), &
-             omega_compete(kk), &
-             epsilonl_compete(kk), &
-             epsilons_compete(kk), &
-             epsilonr_compete(kk), &
-             bsrtstem_compete(kk), &
-             bsrtroot_compete(kk), &
-             mxmortge_compete(kk), &
-             maxage_compete(kk), &
-             Fmax_leaf(kk), &
-             Fmax_stem(kk), &
-             Fmax_root(kk), &
-             Fmax_leaf_N(kk), &
-             Fmax_stem_N(kk), &
-             Fmax_root_N(kk), &
-             min_ns2t_l(kk), &
-             min_ns2t_s(kk), &
-             min_ns2t_r(kk), &
-             gleafmasmax(kk), &
-             stemmassmax(kk), &
-             rootmassmax(kk), &
-             ngleafmasmax(kk), &
-             nstemmassmax(kk), &
-             nrootmassmax(kk), &
-             re_alloc(kk), &
-             nresorp_coeff(kk), &
-             c2n_lmax(kk), &
-             c2n_smax(kk), &
-             c2n_rmax(kk), &
-             c2n_lmin(kk), &
-             c2n_smin(kk), &
-             c2n_rmin(kk), &
-             alpha_vcmax(kk), &
-             beta_vcmax(kk), &
-             r_bnf_s(kk), &
-             max_frac_bnf(kk), &
-             b_bnf(kk), &
-             drlsrtmx_compete(kk))
-
-    allocate(GROWYR(18,4,2), &
-             ZORAT(ican), &
-             classpfts(ican), &
-             reindexPFTs(ican,2), &
-             CANEXT(ican), &
-             XLEAF(ican), &
-             RSMN(ican), &
-             QA50(ican), &
-             PSGA(ican), &
-             PSGB(ican), &
-             VPDA(ican), &
-             VPDB(ican), &
-             THPORG(3), &
-             THRORG(3), &
-             THMORG(3), &
-             BORG(3), &
-             PSISORG(3), &
-             GRKSORG(3), &
-             wtdryres(3), &
-             soilw_thrshN(2), &
-             soilw_thrshE(2), &
-             soilw_thrshS(2), &
-             ALWV(soilcolrinds), &
-             ALWN(soilcolrinds), &
-             ALDV(soilcolrinds), &
-             ALDN(soilcolrinds))
-
-  end subroutine allocateParamsCLASSIC
-  !! @}
-
 
   !> \ingroup classicParams_readInParams
   !! @{
@@ -1055,6 +906,7 @@ contains
         emif_h2, &
         emif_nox, &
         emif_n2o, &
+        emif_nh3, &
         emif_pm25, &
         emif_tpm, &
         emif_tc, &
@@ -1062,6 +914,7 @@ contains
         emif_bc, &
         bsratelt, &
         bsratesc, &
+        bsratesc_peat, &
         tanhq10, &
         alpha_hetres, &
         bsratelt_g, &
@@ -1208,7 +1061,6 @@ contains
         bnfdpth, &
         r_bnf_f, &
         C_cost_bnf_s, &
-        topt_bnf, &
         nvol_coeff, &
         nh3atm, &
         mu_nit, &      
@@ -1242,9 +1094,6 @@ contains
     numtreepfts = 0        !< number of tree pfts
     numgrass    = 0        !< number of grass pfts
     numshrubs   = 0        !< number of shrubs pfts
-    allocate(grass(icc))
-    allocate(crop(icc))
-    allocate(nol2pfts(ican))
     grass = .false.
     crop = .false.
 
