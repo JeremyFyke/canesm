@@ -19,12 +19,13 @@ in the overview section.
    :maxdepth: 1
    :caption: Contents:
 
-   quickstart/quickstarts	     
+   quickstart/quickstarts
    overview
    code
    contributing/contributing
    advanced
-	     
+   component_documentation
+
 
 
 
