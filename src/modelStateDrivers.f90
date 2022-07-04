@@ -2559,6 +2559,7 @@ contains
     PREROW(i)   = metPre(metTimeIndex)
     TAROW(i)    = metTa(metTimeIndex) ! This is converted from the read-in degree C to K in main_driver !
     QAROW(i)    = metQa(metTimeIndex)
+    
     ! To prevent a divide by zero in atmosphericVarsCalc, we set this lower limit on the specific humidity.
     if (QAROW(i) == 0.) then
       QAROW(i) = 1.E-6
@@ -2568,6 +2569,19 @@ contains
 
     UVROW(i)    = metUv(metTimeIndex)
     PRESROW(i)  = metPres(metTimeIndex)
+
+    ! Sanity check the values read in. This is in C so > 100 or < -100 is unreasonable.
+    if (TAROW(i) > 100. .or. TAROW(i) < -100.) then
+      print*,'TAROW as read in by updateMet is unreasonable: ',TAROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
+
+    ! Sanity check the values read in. This is mm/s so > 100 mm/s or a negative value is unreasonable.
+    ! World record is apparently 38mm in 1 min.
+    if (PREROW(i) > 100. .or. PREROW(i) < 0.) then
+      print*,'PREROW as read in by updateMet is unreasonable: ',PREROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
 
     !> If the end of the timeseries is reached, change the metDone switch to true.
     if (metTimeIndex ==  size(metTime)) metDone = .true.
