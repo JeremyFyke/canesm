@@ -294,8 +294,11 @@ module classicParams
   ! Four-band albedo information
   real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
   real :: ZSNMIN
-  real :: ZSNMAX1
-  real :: ZSNMAX2
+  real :: ZSNMAX1     ! A shallow homogeneous layer of snow at the top of the snowpack, 
+                      ! below which there is no transfer of BC between the layer and 
+                      ! underlying snow except for removal of BC by meltwater scavenging (m)
+  real :: ZSNMAX2     ! The maximum depth of the surface snow layer in parameterizations of snow grain size, 
+                      ! corresponding to a typical depth of solar penetration in snow (m)
 
   ! ----------------------
   ! ----------------------

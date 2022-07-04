@@ -722,6 +722,7 @@ module classStateVars
     real, dimension(nlat,nmos) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat,nmos) :: ZSNACC_M              !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat,nmos) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nlat,nmos) :: FSNOACC_M              !< Fractional cover of snow pack \f$[fraction]\f$
     real, dimension(nlat,nmos) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
     real, dimension(nlat,nmos) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat,nmos) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -774,6 +775,7 @@ module classStateVars
     real, dimension(nlat) :: RCAN_MO      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SCAN_MO      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SNOACC_MO    !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nlat) :: FSNOACC_MO    !< Fractional cover snow pack \f$[fraction]\f$
     real, dimension(nlat) :: WSNOACC_MO   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: ZSNACC_MO    !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat) :: OVRACC_MO    !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
@@ -930,6 +932,7 @@ contains
       class_out%FTABLE_MIN_yr(I) = 100000.
       class_out%ACTLYR_MAX_yr(I) = 0.
       class_out%FTABLE_MAX_yr(I) = 0.
+      class_out%FSNOACC_MO(I) = 0.
 
       do J = 1,IGND
         class_out%THLQACC_YR(I,J) = 0.
@@ -969,6 +972,7 @@ contains
         class_rot%ROFACC_M(i,m) = 0.
         class_rot%ZSNACC_M(i,m) = 0.
         class_rot%SNOACC_M(i,m) = 0.
+        class_rot%FSNOACC_M(i,m) = 0.
         class_rot%OVRACC_M(i,m) = 0.
         class_rot%ROFSACC_M(i,m) = 0.
         class_rot%ROFBACC_M(i,m) = 0.

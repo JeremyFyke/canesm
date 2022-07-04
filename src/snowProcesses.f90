@@ -216,7 +216,7 @@ contains
     real, intent(inout) :: BCSNGAT(:)  !< Black carbon mixing ratio in snow \f$[kg m^{-3} ]\f$
 
     real, intent(out) :: REFGAT(:)  !< Snow grain size (for ISNOALB=1 option)  \f$[m]\f$
-    real, intent(out) :: TZSGAT(:)   !< Vertical temperature gradient in a snow pack
+    real, intent(out) :: TZSGAT(:)   !< Vertical temperature gradient in a snow pack \f$[ K m^{-1} ]\f$
 
     real :: GCMIN
     real :: GCMAX
@@ -291,22 +291,22 @@ contains
     integer, intent(in) :: ilg   !< Total number of atmospheric columns \f$[unitless]\f$
     integer, intent(in) :: il1   !< Index of first atmospheric column for calculations \f$[unitless]\f$
     integer, intent(in) :: il2   !< Index of last atmospheric column for calculations \f$[unitless]\f$
-    real, intent(in) :: reff0 !< Variable description\f$[units]\f$
+    real, intent(in) :: reff0 !< effective radius of fresh snow \f$[micrometer?]\f$ 
 
     !     * input/output arrays.
-    real, intent(inout), dimension(ilg) :: reff !< Variable description\f$[units]\f$
+    real, intent(inout), dimension(ilg) :: reff !< Effective radius of snow grain\f$[micrometer?]\f$
 
     !     * input arrays.
-    real, intent(in), dimension(ilg) :: snow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: tsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: zsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: tzsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: rhosno !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: gcrow !< Variable description\f$[units]\f$
+    real, intent(in), dimension(ilg) :: snow !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, intent(in), dimension(ilg) :: tsnow !< Snowpack temperature\f$[K]\f$
+    real, intent(in), dimension(ilg) :: zsnow !< Snow depth\f$[m]\f$
+    real, intent(in), dimension(ilg) :: tzsnow !< Vertical temperature gradient in snowpack\f$[K m^{-1} ]\f$
+    real, intent(in), dimension(ilg) :: rhosno !< Density of snow \f$[kg m^{-3} ]\f$
+    real, intent(in), dimension(ilg) :: gcrow !< Type identifier for grid cell \f$[ ]\f$ -- no longer used
 
     real, intent(in) :: delt   !< Timestep for atmospheric model \f$[seconds]\f$
-    real, intent(in) :: gcmin !< Variable description\f$[units]\f$
-    real, intent(in) :: gcmax !< Variable description\f$[units]\f$
+    real, intent(in) :: gcmin !< Variable description\f$[ ]\f$
+    real, intent(in) :: gcmax !< Variable description\f$[ ]\f$
     !==================================================================
     ! physical (adjustable) parameters
     !
@@ -2072,12 +2072,12 @@ contains
     real, intent(in) :: reff0 !< Variable description\f$[units]\f$
 
     !     * input arrays.
-    real, intent(in), dimension(ilg) :: snow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: wsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: gcrow !< Variable description\f$[units]\f$
+    real, intent(in), dimension(ilg) :: snow !<  Mass of snow pack \f$[kg m^{-2} ]\f$ -- mass of ice in Namazi et al (2015)
+    real, intent(in), dimension(ilg) :: wsnow !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
+    real, intent(in), dimension(ilg) :: gcrow !< Type identifier for grid cell \f$[ ]\f$
 
     !     * input/output arrays.
-    real, intent(inout), dimension(ilg) :: reff !< Variable description\f$[units]\f$
+    real, intent(inout), dimension(ilg) :: reff !<  Effective radius of snow grain\f$[micrometer?]\f$
     !==================================================================
     ! physical (adjustable) parameters
     !
@@ -2130,24 +2130,26 @@ contains
     !
     implicit none
 
-    real, intent(in) :: reff0
+    real, intent(in) :: reff0   !< The effective radius of fresh snow and is set to 54.53 um, corresponding to SSA0=60m^2/kg
     integer, intent(in) :: ilg  !< Total number of atmospheric columns \f$[unitless]\f$
     integer, intent(in) :: il1  !< Index of first atmospheric column for calculations \f$[unitless]\f$
     integer, intent(in) :: il2  !< Index of last atmospheric column for calculations \f$[unitless]\f$
     real, intent(in)  :: delt   !< Timestep for atmospheric model \f$[seconds]\f$
-    real, intent(in)  :: zsnmin !< Variable description\f$[units]\f$
-    real, intent(in)  :: zsnmax !< Variable description\f$[units]\f$
+    real, intent(in)  :: zsnmin !< The minimum depth of snowpack, below which the effective radius is kept constant\f$[m]\f$
+    real, intent(in)  :: zsnmax !< The maximum depth of the surface snow layer in parameterizations of snow grain size,
+                                !  corresponding to a typical depth of solar penetration in snow (0.25m)\f$[m]\f$
     real, intent(in)  :: gcmin !< Variable description\f$[units]\f$
     real, intent(in)  :: gcmax !< Variable description\f$[units]\f$
     !
+    
     !     * input/output arrays.
     !
-    real, intent(in), dimension(ilg) :: snow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: zsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: spcp !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: rhosno !< Variable description\f$[units]\f$
-    real, intent(inout), dimension(ilg) :: reff !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: gcrow !< Variable description\f$[units]\f$
+    real, intent(in), dimension(ilg) :: snow !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, intent(in), dimension(ilg) :: zsnow !< Depth of snow pack \f$[m] (z_s)\f$
+    real, intent(in), dimension(ilg) :: spcp !< Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$
+    real, intent(in), dimension(ilg) :: rhosno !< Density of snow \f$[kg m^{-3} ]\f$
+    real, intent(inout), dimension(ilg) :: reff !< The effective radius of snow grain\f$[micrometer?]\f$
+    real, intent(in), dimension(ilg) :: gcrow !<  Type identifier for grid cell \f$[ ]\f$
     !==================================================================
     ! physical (adjustable) parameters
     !
@@ -2162,7 +2164,7 @@ contains
     !           !! For bulk aerosols its minimum/default/maximum is (1.0/1.3/1.5).
     !==================================================================
     integer :: i
-    real, dimension(ilg) :: taud !< Variable description\f$[units]\f$
+    real, dimension(ilg) :: taud !< An adjustment time scale for changes in snow grain radius\f$[second]\f$
     real, parameter :: spcmin = 1.157407407e-8
     real, parameter :: tauinf = 1.e+20
     !------------------------------------------------------------------------------
@@ -2230,16 +2232,19 @@ contains
     integer, intent(in) :: il2   !< Index of last atmospheric column for calculations \f$[unitless]\f$
     real, intent(in)    :: delt  !< Timestep for atmospheric model \f$[seconds]\f$
     real, intent(in)    :: zsnmin
-    real, intent(in)    :: zsnmax
+    real, intent(in)    :: zsnmax !<  A shallow homogeneous layer of snow at the top of the snowpack,
+                                  ! below which there is no transfer of BC between the layer and
+                                  ! underlying snow except for removal of BC by meltwater scavenging \f$[m]\f$ 
+
     real, intent(in)    :: gcmin
     real, intent(in)    :: gcmax
-    real, intent(inout), dimension(ilg) :: bcsno !< Variable description\f$[units]\f$
+    real, intent(inout), dimension(ilg) :: bcsno !< BC concentration in snow \f$[kg m^{-3}]\f$
     real, intent(in), dimension(ilg) :: gcrow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: depb !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: spcp !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: rhosno !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: zsnow !< Variable description\f$[units]\f$
-    real, intent(in), dimension(ilg) :: rofn !< Variable description\f$[units]\f$
+    real, intent(in), dimension(ilg) :: depb !< The total BC deposition flux \f$[kg m^{-2} s^{-1}]\f$
+    real, intent(in), dimension(ilg) :: spcp !< Snow fall flux \f$[kg m^{-2} s^{-1}]\f$
+    real, intent(in), dimension(ilg) :: rhosno !< Density of snow \f$[kg m^{-3} ]\f$
+    real, intent(in), dimension(ilg) :: zsnow !< Depth of snow pack \f$[m]\f$
+    real, intent(in), dimension(ilg) :: rofn !< Liquid water runoff from snowpack \f$[kg m6{-2} s^{-1}]\f$
     !==================================================================
     ! physical (adjustable) parameters
     !
@@ -2260,7 +2265,7 @@ contains
     real  :: coeff2
     real  :: zsn
     !
-    real, parameter :: k = 1.e-1
+    real, parameter :: k = 1.e-1 !< The scavenging factor \f$[unitless]\f$
     real, parameter :: eps1 = 1.e-5
     real, parameter :: delm = 1.
     !--------------------------------------------------------------------
@@ -2293,4 +2298,5 @@ contains
   !> \namespace snowProcesses
   !> Central module that contains the snowProcesses driver and associated subroutines.
   !!
+
 end module snowProcesses
