@@ -1,4 +1,0 @@
-# file to specify what tests should be ran
-
-test_ensembles:
-  - historical

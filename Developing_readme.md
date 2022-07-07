@@ -3,12 +3,13 @@
 ### NB: These instructions are only relevant to development internal to CCCma. 
 
 ## Latest Updates
-Last updated: NCS, 19/06/2019
+Last updated: CSS, 22/06/2022
 
 
 ## Introduction
 This document describes the basic steps required to modify CanESM5/CanAM source code using the git Version Control System. 
-The git `s` commands referred to below are special scripts available in `CCCma_tools/tools`.
+The git `s` commands referred to below are special scripts available in `CCCma_tools/tools`. Readers can find more
+information on the system [here](https://canesm.readthedocs.io/en/latest/contributing/contributing.html)
 
 
 ## Modifying the code
@@ -21,7 +22,7 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
 
 2. **Clone the CanESM5 super-repo.**
 
-    If you have setup a run on the XC40s, `setup-canesm` will have made a clone of the code
+    If you have setup a run on the interal ECCC systems, `setup-canesm` will have made a clone of the code
     and provided a link to it (`CanESM_source_link`), and you could modify the code directly there - the easiest approach. However, you may want to work 
     on you laptop or elsewhere, in which case see the notes below on cloning the repository.
     <br><br>
@@ -69,7 +70,7 @@ The git `s` commands referred to below are special scripts available in `CCCma_t
 
     Lauch a test run from scratch using the modified code. To do this use your CanESM5 super repo commit obtained at the end of step 4 
     (you can use `git log` to look though recent commits, or look in the gitlab history to determine which commit you want to test).
-    Follow the instructions in [Running_readme.md](Running_readme.md). 
+    Follow the instructions in [Running_readme.md](Running_readme.md) or [here](https://canesm.readthedocs.io/en/latest/quickstart/running_canesm_eccc_hpc.html). 
 
        Iterate through 4-6 until you are satisfied that you changes are complete, and you want to hand them back for inclusion. At this
        point it is expected that you have a documenting run, done cleanly off a super-repo commit, which is stable.<br><br>
