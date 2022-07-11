@@ -308,12 +308,20 @@ if (( compile_nemo == 1 )) ; then
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
-    nemo_opts=(     srcpath=${NEMO_repo_path} )
+    nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix}
+    xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix}
+    nemo_env=arch-${nemo_arch}.env
+
+    nemo_opts=("-p ${EXEC_STORAGE_DIR}" "-j 12" )
+    nemo_opts+=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
+    nemo_opts+=( refcfg=${refconfig} )
     nemo_opts+=(    cfg=${nemo_config} )
-    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM}${nemo_opt_suffix} )
-    nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    nemo_opts+=(    comp_env=${compilation_env_file} )
+    nemo_opts+=(    nemo_arch=${nemo_arch} )
+    nemo_opts+=(    nemo_env=${nemo_env} )
+    nemo_opts+=( util_env=${UTIL_ENV} )
+    nemo_opts+=( util_arch=make.template.${COMPILER} )
+    nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
@@ -321,7 +329,7 @@ if (( compile_nemo == 1 )) ; then
 
     # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
