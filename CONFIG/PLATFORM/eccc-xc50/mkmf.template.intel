@@ -34,7 +34,7 @@ COMPILE_WITH_OPENMP ?= 1
 FFLAGS_DEFAULT  = -traceback -mkl -fpp -D_IMPI_=4 -D_Cray_XC30 -Qoption,link,--noinhibit-exec -list -static-intel
 FFLAGS_DEFAULT += -assume buffered_stdout,protect_parens -convert big_endian -threads -DIntelFTN -mkl
 FFLAGS = $(FFLAGS_DEFAULT)
-FFLAGS_64BIT = -r8 -i8
+FFLAGS_64BIT = -r8 -i8 -mcmodel=medium -shared-intel
 FFLAGS_OPENMP = -openmp
 
 # Openmp support
