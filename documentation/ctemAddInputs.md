@@ -5,7 +5,7 @@ CLASSIC can be run in several different configurations, some of which require ad
 1. Greenhouse gases
   1. @ref initCO2
   2. @ref initCH4
-2. Disturbrance (fire) inputs
+2. Disturbance (fire) inputs
   1. @ref initLightFire
   2. @ref initPopd
 3. [Competition for space between PFTs](@ref initClimComp)
@@ -15,31 +15,27 @@ CLASSIC can be run in several different configurations, some of which require ad
 5. [Peatlands](@ref initPeat)
 6. @ref inputLUC
 7. [Tracers](@ref tracers)
+8. [Nitrogen cycle](@ref Ncycle)
 
 ---
 
 # Atmospheric carbon dioxide concentration {#initCO2}
 
-**Annual** atmospheric carbon dioxide concentrations are needed for CLASS+CTEM runs. The annual values are read in from a netcdf file. If you use the NCO tool ncdump, and `ncdump -hs` on a properly formatted file you should yield something similar to below (only relevant sections shown here for a file with 318 years of data). Note the time units. **FLAG return to this!! The chunking should be listed here**
+**Annual** atmospheric carbon dioxide concentrations are needed for CLASS+CTEM runs. The annual values are read in from a netcdf file. If you use the NCO tool ncdump (included in CLASSIC Singularity container), and do `ncdump -hs` on a properly formatted file you should yield something similar to below (only relevant sections shown here for a file with 321 years of data). Note the time units. 
 
-        dimensions:
-            time = 318 ;
-        variables:
-            float mole_fraction_of_carbon_dioxide_in_air(time) ;
-                mole_fraction_of_carbon_dioxide_in_air:long_name = "mole" ;
-                mole_fraction_of_carbon_dioxide_in_air:units = "1.e-6" ;
-                mole_fraction_of_carbon_dioxide_in_air:_FillValue = 1.e+20f ;
-                mole_fraction_of_carbon_dioxide_in_air:missing_value = 1.e+20f ;
-                mole_fraction_of_carbon_dioxide_in_air:cell_methods = "time: mean area: mean" ;
-                mole_fraction_of_carbon_dioxide_in_air:_Storage = "contiguous" ;
-                mole_fraction_of_carbon_dioxide_in_air:_Endianness = "little" ;
-            double time(time) ;
-                time:standard_name = "time" ;
-                time:units = "**day as %Y%m%d.%f**" ;
-                time:calendar = "proleptic_gregorian" ;
-                time:axis = "T" ;
-                time:_Storage = "contiguous" ;
-                time:_Endianness = "little" ;
+        [scrd530@ppp5login-002 CO2]$ ncdump -h TRENDY_CO2_1700-2020_GCP2021.nc
+		netcdf TRENDY_CO2_1700-2020_GCP2021 {
+		dimensions:
+				time = 321 ;
+		variables:
+				double time(time) ;
+						time:standard_name = "time" ;
+						time:units = "day as YYYYMMDD.FFFF" ;
+						time:calendar = "proleptic_gregorian" ;
+				double CO2(time) ;
+						CO2:_FillValue = 1.e+38 ;
+						CO2:title = "Atmospheric Carbon Dioxide Concentration" ;
+						CO2:units = "ppmv" ;
 
  The variable name is not important as long as it is the only variable in the file besides time. Units expected are ppmv.
 
@@ -49,7 +45,7 @@ CLASSIC can be run in several different configurations, some of which require ad
 
 # Lightning frequency for fire ignition {#initLightFire}
 
-**Daily cloud-to-ground** lightning frequency is used by the disturbance subroutine for fire. The code at present is set to use daily lightning frequency. If you have mean monthly values you can interpolate them to daily values (cdo inttime is useful here). An `ncdump -hs` of a properly formatted file is below. Note the file is chunked for a T63 grid (128 x 64), other grids may require different chunk sizes for optimal performance. The variable name is not important as long as it is the only variable in the file besides lat ,lon, and time. Note the units of the lght_lisotd and time variables.
+**Daily cloud-to-ground** lightning frequency is used by the disturbance subroutine for fire. The code at present is set to use daily lightning frequency. If you have mean monthly values you can interpolate them to daily values (`cdo inttime` is useful here). An `ncdump -hs` of a properly formatted file is below. Note the file is chunked for a T63 grid (128 x 64), other grids may require different chunk sizes for optimal performance. The variable name is not important as long as it is the only variable in the file besides lat ,lon, and time. Note the units of the lght_lisotd and time variables.
 
         netcdf lisotd_1995_2014_climtlgl_lghtng_as_ts_1700_2050_chunked {
         dimensions:
@@ -131,7 +127,7 @@ Fire uses a time series of **annually** varying population density for fire supp
 
 # Climatic variables for PFT competition simulations {#initClimComp}
 
-The PFT competition scheme (@ref competition_scheme) uses bioclimatic variables to determine if a PFT can establish and attempt to colonize a grid cell (see @ref competition_scheme.bioclim and @ref competition_scheme.existence). These climatic variables are written to the model restart file for use to initialize a future run. They are also either read in from the initialization file or are determined during a model run (model switch *inibioclim* in the job options file). 
+The PFT competition scheme ( @ref competitionMod.f90 ) uses bioclimatic variables to determine if a PFT can establish and attempt to colonize a grid cell (see competitionMod.f90:bioclim and competitionMod.f90:existence). These climatic variables are written to the model restart file for use to initialize the next run. They are also either read in from the initialization file or are determined during a model run (see model switch *inibioclim* in the job options file). They can be set to values of 0 in the initial conditions file and then allow *inibioclim* to properly initialize them.
 
 - *anndefct* Annual water deficit, i.e. daily values of potential evaporation that exceed precipitation accumulated over a year [mm]
 - *annsrpls* Annual water deficit, i.e. daily values of precipitation that exceed potential evaporation accumulated over a year [mm]
@@ -146,7 +142,7 @@ The PFT competition scheme (@ref competition_scheme) uses bioclimatic variables 
 
 # Orographic information for dynamic wetland scheme {#initWetSlope}
 
-Eight slope based fractions are read in from the model initialization file for calculating dynamic wetland fractions. As the soil moisture in a grid cell increases above specified thresholds then the really flat portions of the grid cell are assumed to gradually turn into wetlands. The eight slope based fractions correspond to the fraction of the grid cell that have slope less than 0.025%, 0.05%, 0.1%, 0.15%, 0.20%, 0.25%, 0.3% and 0.35%. The numbers used by CLASSIC are based on 1/60th degree (1 minute) resolution digital elevation data. The relevant variables in the initialization file are shown below. In the file, *slope* is a dimension and *slopefrac* is a variable.
+Eight slope based fractions are read in from the model initialization file for calculating dynamic wetland fractions. As the soil moisture in a grid cell increases above specified thresholds then the really flat portions of the grid cell are assumed to gradually turn into wetlands. The eight slope based fractions correspond to the fraction of the grid cell that have slope less than 0.025%, 0.05%, 0.1%, 0.15%, 0.20%, 0.25%, 0.3% and 0.35%. The relevant variables in the initialization file are shown below. In the file, *slope* is a dimension and *slopefrac* is a variable.
 
         double slope(slope) ;
           slope:long_name = "wetland slope fractions for 0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope threshold" ;
@@ -156,6 +152,7 @@ Eight slope based fractions are read in from the model initialization file for c
           slopefrac:units = "-" ;
           slopefrac:long_name = "Slope-based fraction for dynamic wetlands" ;
 
+This formulation is sensible regionally but shouldn't be used at the site-level.
 # Prescribed wetland area {#initWetArea}
 
 **Daily** values of wetland fraction are used for modelling methane emissions from wetlands.
@@ -198,7 +195,7 @@ Eight slope based fractions are read in from the model initialization file for c
 
 # Peatland variables {#initPeat}
 
-Peatlands are simulated following the parameterization of Wu et al. (2016) \cite Wu2016-zt. The peatland areas are specified by the *ipeatland* flag in the initialization file:
+Peatlands are simulated following the parameterization of Wu et al. (2016) \cite Wu2016-zt. Please read about them [here](@ref peatlandC). The peatland areas are specified by the *ipeatland* flag in the initialization file:
 
         float ipeatland(tile, lat, lon) ;
           ipeatland:_FillValue = -999.f ;
@@ -221,6 +218,11 @@ There are several prognostic variables that are associated with the peatland are
           dmoss:_FillValue = -999.f ;
           dmoss:units = "m" ;
           dmoss:long_name = "Depth of living moss" ;
+
+        float peatSoilC(tile, lat, lon) ;
+		  peatSoilC:_FillValue = -999.f ;
+		  peatSoilC:long_name = "Peat soil C for peatland tiles" ;
+		  peatSoilC:units = "kg C/m^2" ;		
 
 If you are running a single site peatland then the peatland tile is the whole grid cell. If you are running large regions you may wish to have the peatlands as a separate tile. This is done by having an *nmtest* > 1 and setting up each tile appropriately.
 
@@ -276,3 +278,8 @@ The LUC file contains an **annual** time series of fractional coverage of each o
 # Tracers {#tracers}
 
 In development.
+
+# Nitrogen cycle {#Ncycle}
+
+- *bnf_nat* Natural Biological Nitrogen Fixation [kg N m\f$^{-2}\f$ s\f$^{-1}\f$]
+- *bnf_ant* Anthropogenic Biological Nitrogen Fixation [kg N m\f$^{-2}\f$ s\f$^{-1}\f$]

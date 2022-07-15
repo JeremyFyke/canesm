@@ -9,13 +9,16 @@ The Canadian Land Surface Scheme Including biogeochemical Cycles (CLASSIC) simul
 
 \image html CLASSIC_run_schematic.png "CLASSIC code structure" width=850px
 
-1. @subpage overviewCLASS
-   - @subpage devHistory
-2. @subpage overviewCTEM
-3. @subpage overviewCLASSIC
-3. @subpage PFTsCLASSIC
-4. @subpage compvsmosaic
-5. @subpage basicInputs "The five basic types of data that are required to run CLASSIC"
+1. @subpage overviewCLASSIC
+   - @subpage modelVers
+   - @subpage PFTsCLASSIC
+   - @subpage overviewCLASS "Historical overview of the Canadian Land Surface Scheme (CLASS)"
+     - @subpage devHistory
+   - @subpage overviewCTEM "Historical overview of the Canadian Terrestrial Ecosystem Model (CTEM)"
+2. @subpage tiles "Tiling for sub-grid heterogeneity"
+  - @subpage compvsmosaic
+  - @subpage dynTile
+3. @subpage basicInputs "The five basic types of data that are required to run CLASSIC"
   - @subpage modelParams
   - @subpage forcingData
   - @subpage vegetationData
@@ -25,7 +28,7 @@ The Canadian Land Surface Scheme Including biogeochemical Cycles (CLASSIC) simul
   - @subpage initProgVar
     - @subpage initPhysProgVar
     - @subpage initCTEMProgVar
-6. @subpage CTEMaddInputs
+4. @subpage CTEMaddInputs
   - Greenhouse gases
     - @subpage initCO2
     - @subpage initCH4
@@ -40,22 +43,22 @@ The Canadian Land Surface Scheme Including biogeochemical Cycles (CLASSIC) simul
   - @subpage inputLUC
   - @subpage tracers "Carbon tracers"
   - @subpage nitroData "Nitrogen cycle"
-7. @subpage makeInputFiles
+5. @subpage makeInputFiles
   - @subpage makeMet "Meteorological inputs"
   - @subpage makeInit "The model initialization and restart files"
   - @subpage ghgfiles "Greenhouse gas inputs"
   - @subpage makeOther "Other inputs"
-8. @subpage runPrep "Preparing a CLASSIC run"
+6. @subpage runPrep "Preparing a CLASSIC run"
   - @subpage Environ
       - @subpage Containers
   - @subpage compilingMod
   - @subpage setupJobOpts
   - @subpage xmlSystem "Configuring the model outputs"
-9. @subpage runCLASSIC "Running CLASSIC"
+7. @subpage runCLASSIC "Running CLASSIC"
   - @subpage runStandAloneMode "Running CLASSIC for a point location"
   - @subpage runGrid "Running CLASSIC over a grid (regional,global)"
-10. @subpage benchAmber
-11. Tools available   
+8. @subpage benchAmber
+9. Tools available   
   - @subpage makeGHGfiles
   - @subpage xmlSystem
   - @subpage asciiMet
@@ -63,6 +66,6 @@ The Canadian Land Surface Scheme Including biogeochemical Cycles (CLASSIC) simul
   - @subpage modifyRS
   - @subpage convertToCSV
   - @subpage regTest
-12. @subpage howDoI
-13. @subpage legacyFileNames
-14. [CLASSIC Code Conventions](http://cccma.gitlab.io/classic_pages/info/conventions/)
+10. @subpage howDoI
+11. @subpage legacyFileNames
+12. [CLASSIC Code Conventions](http://cccma.gitlab.io/classic_pages/info/conventions/)
