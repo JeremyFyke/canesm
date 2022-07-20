@@ -2,6 +2,7 @@
 
 export NETCDFDIR=$(pwd)
 
+
 export NUMCORE=${NUMCORE-$(( $(egrep ^processor /proc/cpuinfo | wc -l) - 2 ))}
 
 
@@ -11,7 +12,7 @@ case "$0" in
 	export CCCPARALLEL=true
 	export CC=mpicc.openmpi
 	export CPPFLAGS=
-	export CFLAGS="-I${NETCDFDIR}/include -fopenmp"
+	export CFLAGS="-I${NETCDFDIR}/include -fopenmp -fPIC"
 	export CXX=mpiCC.openmpi
 	export CXXFLAGS="${CFLAGS}"
 	export FC=mpif90.openmpi
@@ -27,7 +28,7 @@ case "$0" in
 	export CCCPARALLEL=false
 	export CC=gcc
 	export CPPFLAGS=
-	export CFLAGS="-I${NETCDFDIR}/include -fopenmp -O"
+	export CFLAGS="-I${NETCDFDIR}/include -fopenmp -O -fPIC"
 	export CXX=g++
 	export CXXFLAGS="${CFLAGS}"
 	export FC=gfortran
@@ -40,11 +41,11 @@ case "$0" in
 	;;
 esac
 
+
 export PATH=${NETCDFDIR}/bin:${PATH}
 
 
-
-for i in zlib-1.2.11 hdf5-1.10.5 netcdf-c-4.6.3 netcdf-fortran-4.4.5
+for i in zlib-1.2.12 hdf5-1.10.9 netcdf-c-4.9.0 netcdf-fortran-4.5.4
 do
-    (cd src/$i ; time ./dobuildsrc) || break
+    (cd setup/src/$i ; time ./dobuildsrc) || break
 done
