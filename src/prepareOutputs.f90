@@ -1196,6 +1196,7 @@ contains
     FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) : 
     GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) : 
     CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) : 
+    EVSPSBL_MO        => class_out%EVSPSBL_MO,          & !< real, dimension(:) : 
     ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) : 
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
