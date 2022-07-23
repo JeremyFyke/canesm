@@ -8,7 +8,7 @@ subroutine bnfix(il1, il2, spinfast, thliq, zbotw, tbar, isand, & ! In
                  bnf_free) ! Out
 
   use classicParams, only : ilg, ignd, icc, iccp1, iccp2, bnfdpth, &
-                            topt_bnf, ntolerance, r_bnf_f
+                            ntolerance, r_bnf_f
 
   implicit none
 

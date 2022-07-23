@@ -30,7 +30,7 @@ contains
     use classicParams,         only : icc, ignd, zero, tanhq10, &
                                       bsratelt_g, bsratesc_g, r_depthredu, &
                                       tcrit, frozered, kk, bsratelt, bsratesc, &
-                                      tfrez, bsrateltms, iccp2, iccp1
+                                      tfrez, bsrateltms, iccp2, iccp1, bsratesc_peat
 
     implicit none
 
@@ -296,10 +296,17 @@ contains
             if (useTracer > 0) ltResTracer(i,j,k) = ltrmoscl(i,k) * tracerLitrMass(i,j,k)&
                                                     * bsratelt(sort(j)) * 2.64 * q10funcLitr(i,k) &
                                                     * reduceatdepth(i,k)
-            scresveg(i,j,k) = socmoscl(i,k) * soilcmas(i,j,k) * bsratesc(sort(j)) * 2.64 &
+            if (ipeatland(i) == 0) then !uplands
+              scresveg(i,j,k) = socmoscl(i,k) * soilcmas(i,j,k) * bsratesc(sort(j)) * 2.64 &
                               * q10funcSoilC(i,k) * reduceatdepth(i,k)
-            if (useTracer > 0) sCResTracer(i,j,k) = socmoscl(i,k) * tracerSoilCMass(i,j,k) &
+              if (useTracer > 0) sCResTracer(i,j,k) = socmoscl(i,k) * tracerSoilCMass(i,j,k) &
                                                   * bsratesc(sort(j)) * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
+            else ! peatlands
+              scresveg(i,j,k) = socmoscl(i,k) * soilcmas(i,j,k) * bsratesc_peat(sort(j)) * 2.64 &
+                              * q10funcSoilC(i,k) * reduceatdepth(i,k)
+              if (useTracer > 0) sCResTracer(i,j,k) = socmoscl(i,k) * tracerSoilCMass(i,j,k) &
+                                                  * bsratesc_peat(sort(j)) * 2.64 * q10funcSoilC(i,k) * reduceatdepth(i,k)
+            end if
           end if
         end do
       end do 

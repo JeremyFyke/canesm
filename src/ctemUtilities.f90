@@ -319,10 +319,6 @@ contains
 
     associate( &
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : 
-    co2i1cgrow        => vrot%co2i1cg,                  & !< real, dimension(:,:,:) : 
-    co2i1csrow        => vrot%co2i1cs,                  & !< real, dimension(:,:,:) : 
-    co2i2cgrow        => vrot%co2i2cg,                  & !< real, dimension(:,:,:) : 
-    co2i2csrow        => vrot%co2i2cs,                  & !< real, dimension(:,:,:) : 
     slairow           => vrot%slai,                     & !< real, dimension(:,:,:) : 
     fsnowacc_t        => ctem_tile%fsnowacc_t,          & !< real, dimension(:) : 
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t,       & !< real, dimension(:) : 
@@ -341,13 +337,9 @@ contains
     lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
-    flhrlossrow       => vrot%flhrloss,                 & !< real, dimension(:,:,:) : 
-    flhrloss_nsrow    => vrot%flhrloss_ns,              & !< real, dimension(:,:,:) : 
-    flhrloss_srow     => vrot%flhrloss_s,               & !< real, dimension(:,:,:) : 
-    stmhrlosrow       => vrot%stmhrlos,                 & !< real, dimension(:,:,:) : 
-    rothrlosrow       => vrot%rothrlos,                 & !< real, dimension(:,:,:) : 
-    tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) : 
+    lucemcomnrow       => vrot%lucemcomn,                 & !< real, dimension(:,:) : 
+    lucltrinnrow       => vrot%lucltrinn,                 & !< real, dimension(:,:) : 
+    lucsocinnrow       => vrot%lucsocinn,                 & !< real, dimension(:,:) : 
     grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : 
     lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
     lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
@@ -397,10 +389,6 @@ contains
     ! ------
 
     ! Initialize to zero:
-    ! co2i1csrow(:,:,:) = 0.0     ! intercellular co2 concentrations
-    ! co2i1cgrow(:,:,:) = 0.0
-    ! co2i2csrow(:,:,:) = 0.0
-    ! co2i2cgrow(:,:,:) = 0.0
     slairow(:,:,:) = 0.0        ! if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:) = 0.0         ! daily accu. fraction of snow
     CFLUX_GAacc_t(:) = 0.0      ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
@@ -419,13 +407,9 @@ contains
     lucemcomrow(:,:) = 0.0      ! land use change combustion emission losses
     lucltrinrow(:,:) = 0.0      ! land use change inputs to litter pool
     lucsocinrow(:,:) = 0.0      ! land use change inputs to soil c pool
-!   colddaysrow(:,:,:) = 0      ! cold days counter for ndl dcd and crops
-!   flhrlossrow(:,:,:) = 0.0     ! fall/harvest loss
-!   flhrloss_nsrow(:,:,:) = 0.0
-!   flhrloss_srow(:,:,:) = 0.0
-!   stmhrlosrow(:,:,:) = 0.0     ! stem harvest loss for crops
-!   rothrlosrow(:,:,:) = 0.0     ! root death for crops
-!   tymaxlairow(:,:,:) = 0.0
+    lucemcomnrow(:,:) = 0.0      ! land use change combustion emission losses of N
+    lucltrinnrow(:,:) = 0.0      ! land use change inputs to litter pool of N
+    lucsocinnrow(:,:) = 0.0      ! land use change inputs to soil N pool of N
     lmaxtrow(:,:,:) = 0.0
     smaxtrow(:,:,:) = 0.0
     rmaxtrow(:,:,:) = 0.0
@@ -444,10 +428,7 @@ contains
               gavgscmsrow(i,m)=gavgscmsrow(i,m)+fcancmxrow(i,m,j)* &
                   &         soilcmasrow(i,m,j,k)
             end do ! ignd
-          
-            ! lystmmasrow(i,m,j) = stemmassrow(i,m,j)
-            ! lyrotmasrow(i,m,j) = rootmassrow(i,m,j)
-            
+                      
           else ! bareground or consider peatland pools 
             if (ipeatlandrow(i,m) == 0) then ! NON-peatland tile
               ! Only add the litter and soil C since this is bareground.

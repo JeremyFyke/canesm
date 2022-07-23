@@ -6,10 +6,13 @@ lat: 36.92659
 soilcolour: 16
 start: 2004
 end: 2013
-ZRFH: 1.5
-ZRFM: 2.5
+ZRFH: 3
+ZRFM: 3
 PFTs: "31 % C3Grass, 11 % BdlEvgSh, 9 % BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "undisturbed"
+doi: "10.18140/FLX/1440157"
 notes: "
 Mediterrranean Shrubland Plateau (Serrano-Ortiz et al., 2007) 25 km from the coast (southeast Spain)
 Elevation: 1600 m (Serrano-Ortiz et al., 2007)
@@ -52,7 +55,10 @@ Soils:
 
 Soil composition (sand/clay): 14.8% / 22.4% (Sun and Verseghy, 2019)
 Soil permeable depth: 0.15-1.0 m (highly variable) on karst limestone
+
+Original values ZRFH = 1.5 and ZRFM = 2.5 were raised to 3 m to account for CLASSIC growing a vegetation canopy that was taller than the measurement heights.
 "
+
 principal_refs: "Serrano-Ortiz, P., Kowalski, A.S., Domingo, F., Rey, A., Pegoraro, E., Villagarcía, L., Alados-Arboledas, L., 2007. Variations in daytime net carbon and water exchange in
 a montane shrubland ecosystem in southeast Spain. Photosynthetica 45 (1), 30–35.
 Serrano-Ortiz, P., Domingo, F., Cazorla, A., Were, A., Cuezva, S., Villagarcía, L.A.,

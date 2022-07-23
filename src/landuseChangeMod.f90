@@ -188,7 +188,7 @@ contains
                   nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In / Out
                   tracerLitrMass, tracerSoilCMass, & ! In/Out
                   tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In / Out
-                  lucemcom, lucltrin, lucsocin, lucemnom)                ! Out
+                  lucemcom, lucltrin, lucsocin, lucemcomn, lucltrinn, lucsocinn)                ! Out
     !
     !     ----------------------------------------------------------------
     !
@@ -292,7 +292,9 @@ contains
     real, intent(out) :: lucemcom(nilg) !< luc related carbon emission losses from combustion u-mol co2/m2.sec
     real, intent(out) :: lucltrin(nilg) !< luc related input to litter pool, u-mol co2/m2.sec
     real, intent(out) :: lucsocin(nilg) !< luc related input to soil carbon pool, u-mol co2/m2.sec
-    real, intent(out) :: lucemnom(nilg) !< luc related nitrogen emission losses from combustion, g N/m2
+    real, intent(out) :: lucemcomn(nilg) !< luc related carbon emission losses from combustion of N (g N m^-2 day^-1)
+    real, intent(out) :: lucltrinn(nilg) !< luc related input to litter pool of N (g N m^-2 day^-1)
+    real, intent(out) :: lucsocinn(nilg) !< luc related input to soil nitrogen pool of N (g N m^-2 day^-1)
 
     ! Local variables
     real :: delfrac(nilg,icc)    !<
@@ -583,7 +585,9 @@ contains
         lucemcom(i) = 0.0
         lucltrin(i) = 0.0
         lucsocin(i) = 0.0
-        lucemnom(i) = 0.0
+        lucemcomn(i) = 0.0
+        lucltrinn(i) = 0.0
+        lucsocinn(i) = 0.0
 
         bareiord(i) = 0
         chopedbm(i) = 0.0
@@ -595,15 +599,7 @@ contains
 
         !> if land use change has taken place then get fcanmxs for use by class based on the new fcancmxs
 
-        ! k1=0
         do j = 1,ican
-          ! if (j==1) then
-          !   k1 = k1 + 1
-          ! else
-          !   k1 = k1 + nol2pfts(j-1)
-          ! end if
-          ! k2 = k1 + nol2pfts(j) - 1
-          ! do m = k1,k2
           do m = reindexPFTs(j,1),reindexPFTs(j,2)
             fcanmx(i,j) = fcanmx(i,j) + fcancmx(i,m)
             barefrac(i) = barefrac(i) - fcancmx(i,m)
@@ -800,14 +796,11 @@ contains
         do j = 1,icc
           if (fraciord(i,j) == 1) then
             term = fcancmy(i,j)/fcancmx(i,j)
-            !gleafmas(i,j) = gleafmas(i,j) * term
             gleafmas_ns(i,j) = gleafmas_ns(i,j) * term
             gleafmas_s(i,j)  = gleafmas_s(i,j)  * term
             bleafmas(i,j) = bleafmas(i,j) * term
-            !stemmass(i,j) = stemmass(i,j) * term
             stemmass_ns(i,j) = stemmass_ns(i,j) *term
             stemmass_s(i,j)  = stemmass_s(i,j)  *term
-            !rootmass(i,j) = rootmass(i,j) * term
             rootmass_ns(i,j) = rootmass_ns(i,j) *term
             rootmass_s(i,j)  = rootmass_s(i,j)  *term
 
@@ -821,14 +814,11 @@ contains
               soilcmas(i,j,k)=soilcmas(i,j,k)*term
             end do 
             if (Ncycle_on) then
-               !ngleafmas(i,j)   = ngleafmas(i,j)   * term
                ngleafmas_ns(i,j)= ngleafmas_ns(i,j)* term
                ngleafmas_s(i,j) = ngleafmas_s(i,j) * term
                nbleafmas(i,j)   = nbleafmas(i,j)   * term
-               !nstemmass(i,j)   = nstemmass(i,j)   * term
                nstemmass_ns(i,j)= nstemmass_ns(i,j)* term
                nstemmass_s(i,j) = nstemmass_s(i,j) * term
-               !nrootmass(i,j)   = nrootmass(i,j)   * term
                nrootmass_ns(i,j)= nrootmass_ns(i,j)* term
                nrootmass_s(i,j) = nrootmass_s(i,j) * term
                nlitrmass(i,j)   = nlitrmass(i,j)   * term
@@ -1169,7 +1159,9 @@ contains
         lucemcom(i) = grdencom(i) ! this is flux in kg C/m2.day that will be emitted
         lucltrin(i) = grdenpap(i) ! flux in kg C/m2.day
         lucsocin(i) = grdenfur(i) ! flux in kg C/m2.day
-        lucemnom(i) = grdenncom(i)
+        lucemcomn(i) = grdenncom(i)
+        lucltrinn(i) = grdennpap(i)
+        lucsocinn(i) = grdennfur(i)
 
         !> convert all land use change fluxes to u-mol CO2-C/m2.sec
         lucemcom(i) = lucemcom(i) * 963.62

@@ -9,7 +9,10 @@ end: 2014
 ZRFH: 23.3
 ZRFM: 23.3
 PFTs: "0.99 NdlEvgTr, 0.01 BdlDCoTr" # use same PFT naming convention as in run_parameters.txt/model code.
-leap: ".false." #.true. if the meteorology contains leap years
+leap: ".true." #.true. if the meteorology contains leap years
+peatland: "false"
+landscape_state: "harvested"
+doi: "	10.18140/FLX/1440158"
 notes: "
 Boreal Forest - Finland
 

@@ -19,7 +19,7 @@ contains
   subroutine disturb (thliq, THLW, THFC, uwind, useTracer, & ! In
                       vwind, lightng, fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
-                      grclarea, thice, popdin, lucemcom, lucemnom, & ! In
+                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                       dofire, currlat, iday, fsnow, & ! In
                       stemmass, stemmass_ns, stemmass_s, & ! In/Out
                       rootmass, rootmass_ns, rootmass_s, & ! In/Out
@@ -37,7 +37,7 @@ contains
                       blniemls, ltrnemls, & ! Out (Primary)
                       pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                       emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
-                      emit_n2o, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
+                      emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                       emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                       mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
@@ -88,7 +88,7 @@ contains
                               f0, maxsprd, frco2glf, frco2blf, &
                               frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, &
                               frltrbrn, emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, &
-                              emif_nox, emif_n2o, emif_pm25, emif_tpm, emif_tc, emif_oc, emif_bc, &
+                              emif_nox, emif_n2o, emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_oc, emif_bc, &
                               grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts
 
     use ctemStatevars, only : c_switch
@@ -120,7 +120,7 @@ contains
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
     real, intent(in) :: lucemcom(ilg)     !< land use change (luc) carbon related combustion emission losses, \f$u-mol co2/m2.sec\f$
-    real, intent(in) :: lucemnom(ilg)     !< land use change (luc) nitrogen related combustion emission losses, \f$g n/m^2\f$
+    real, intent(in) :: lucemcomn(ilg)     !< land use change (luc) nitrogen related combustion emission losses of N, \f$g n/m^2.day\f$
     real, intent(in) :: currlat(ilg)      !<
     real, intent(in) :: fsnow(ilg)        !< fraction of snow simulated by class
 
@@ -191,6 +191,7 @@ contains
     real, intent(out) :: emit_h2(ilg,icc)  !< hydrogen gas
     real, intent(out) :: emit_nox(ilg,icc) !< nitrogen oxides
     real, intent(out) :: emit_n2o(ilg,icc) !< nitrous oxide
+    real, intent(out) :: emit_nh3(ilg,icc) !< ammonia
     real, intent(out) :: emit_pm25(ilg,icc)!< particulate matter less than 2.5 um in diameter
     real, intent(out) :: emit_tpm(ilg,icc) !< total particulate matter
     real, intent(out) :: emit_tc(ilg,icc)  !< total carbon
@@ -222,8 +223,9 @@ contains
     real :: areamult(ilg)     !< multiplier to find area burned
     real :: vegarea(ilg)      !< total vegetated area in a grid cell
     real :: grclarea(ilg)     !< gcm grid cell area, \f$km^2\f$
-    real :: tot_emit          !< sum of all pools to be converted to emissions/aerosols \f$(g c/m^2)\f$
-    real :: tot_emit_dom      !< tot_emit converted to \f$kg dom / m^2\f$
+    real :: tot_emit          !< sum of all C pools to be converted to emissions/aerosols \f$(g c/m^2/d)\f$
+    real :: tot_emit_dom      !< tot_emit converted to \f$kg dom / m^2 / d\f$
+    !real :: tot_emitN         !< sum of all N pools to be converted to emissions/aerosols \f$(g n/m^2/d)\f$
     real :: natural_ignitions(ilg) !<
     real :: anthro_ignitions(ilg)  !<
     real :: fire_supp(ilg)         !<
@@ -333,6 +335,7 @@ contains
         emit_h2(i,j) = 0.0
         emit_nox(i,j) = 0.0
         emit_n2o(i,j) = 0.0
+        emit_nh3(i,j) = 0.0
         emit_pm25(i,j) = 0.0
         emit_tpm(i,j) = 0.0
         emit_tc(i,j) = 0.0
@@ -800,9 +803,12 @@ contains
             nrootmass(i,j)   = nrootmass(i,j)   - nrootltdt(i,j)   - rtniemls(i,j)
             nrootmass_ns(i,j)= nrootmass_ns(i,j)- nrootltdt_ns(i,j)- rtniemls_ns(i,j)
             nrootmass_s(i,j) = nrootmass_s(i,j) - nrootltdt_s(i,j) - rtniemls_s(i,j)
+            ! Add "N emissions" (calculated following C emissions) to litter N.
+            ! Then, we re-calculate N emissions from emission factors and remove this from litter N below.
             nlitrmass(i,j)   = nlitrmass(i,j)   + nglfltrdt(i,j)   + nblfltrdt(i,j)+ &
-                               nstemltdt(i,j)   + nrootltdt(i,j)   + glniemls(i,j) + &
-                               blniemls(i,j)    + stniemls(i,j)    + rtniemls(i,j)
+                               nstemltdt(i,j)   + nrootltdt(i,j)   &
+                               + glniemls(i,j) + blniemls(i,j) + stniemls(i,j) + rtniemls(i,j)
+                               !- ltrnemls(i,j) + ltrnemls(i,j)
           end if !Ncycle_on
 
           if (useTracer > 0) then
@@ -902,23 +908,37 @@ contains
         emit_h2(i,j)   = emif_h2(n) * tot_emit_dom * 1.1574e-8
         emit_nox(i,j)  = emif_nox(n) * tot_emit_dom * 1.1574e-8
         emit_n2o(i,j)  = emif_n2o(n) * tot_emit_dom * 1.1574e-8
+        emit_nh3(i,j)  = emif_nh3(n) * tot_emit_dom * 1.1574e-8
         emit_pm25(i,j) = emif_pm25(n) * tot_emit_dom * 1.1574e-8
         emit_tpm(i,j)  = emif_tpm(n) * tot_emit_dom * 1.1574e-8
         emit_tc(i,j)   = emif_tc(n) * tot_emit_dom * 1.1574e-8
         emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
 
-        if (Ncycle_on) then 
-          ! Change (Kg {species} / m2 / s) to g {species} / m2 / s
+        if (Ncycle_on) then
 
-          emit_nox(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
-          emit_n2o(i,j) = 0.5 * lucemnom(i) * 1.1574e-5
+          !> Sum all pools that will be converted to emissions/aerosols \f$(g n/m^2 /day)\f$
+          !tot_emitN = glniemls(i,j) + blniemls(i,j) + rtniemls(i,j) + stniemls(i,j) + ltrnemls(i,j)
 
-          !if ((nlitrmass(i,j) > (emit_nox(i,j) + emit_n2o(i,j))*1000.0)) then
-          !   nlitrmass(i,j) = nlitrmass(i,j) - (emit_nox(i,j) + emit_n2o(i,j)) * 1000.0
-          !end if
+          !> Add in the emissions due to luc fires (deforestation)
+          !tot_emitN = tot_emitN + lucemcomn(i)
 
-        end if !Ncycle_on
+          !> Convert the dom to emissions/aerosols using emissions factors units: \f$g species / m^2 /d\f$
+          !> Also convert units to \f$kg species / m^2 / s^{-1}\f$
+          !> g {species} / m2 / d * d/86400s * 1kg/1000g = kg {species} / m2 / s
+            !emit_nox(i,j)  = emif_nox(n)/(emif_nox(n) + emif_n2o(n) + emif_nh3(n)) * tot_emitN * 1.1574e-8 * 30.01/14.01
+            !emit_n2o(i,j)  = emif_n2o(n)/(emif_nox(n) + emif_n2o(n) + emif_nh3(n)) * tot_emitN * 1.1574e-8 * 44.01/(14.01*2)
+            !emit_nh3(i,j)  = emif_nh3(n)/(emif_nox(n) + emif_n2o(n) + emif_nh3(n)) * tot_emitN * 1.1574e-8 * 17.03/14.01
+
+          ! Recalculate tot_emit_dom without luc emissions:
+          !tot_emit_dom = (glcaemls(i,j) + blcaemls(i,j) + rtcaemls(i,j) + stcaemls(i,j) + ltrcemls(i,j)) * 1000.0 / c2dom
+          ! Remove N emissions from litter N:
+          !nlitrmass(i,j) = max(0.0,nlitrmass(i,j) &
+          !                - emif_nox(n)*tot_emit_dom*14.01/30.01 &
+          !                - emif_n2o(n)*tot_emit_dom*14.01*2/44.01 &
+          !                - emif_nh3(n)*tot_emit_dom*14.01/17.03)
+          
+        end if
  
       end do ! loop 630
     end do ! loop 620

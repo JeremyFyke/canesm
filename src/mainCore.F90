@@ -50,7 +50,7 @@ contains
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
-    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars
+    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
     use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classGatherPrep, classScatter
@@ -120,7 +120,7 @@ contains
     IWMOS   => class_gat%IWMOS,                         & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of inland water body variables [ ] 
     JWMOS   => class_gat%JWMOS,                         & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ] 
     IGDRGAT => class_gat%IGDRGAT,                       & !< integer, dimension(:) : Index of soil layer in which bedrock is encountered 
-    GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    !GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     TZSGAT  => class_gat%TZSGAT,                        & !< real, dimension(:) : Vertical temperature gradient in a snow pack 
     PCSNGAT => class_gat%PCSNGAT,                       & !< real, dimension(:) : Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$ 
     ALBSGAT => class_gat%ALBSGAT,                       & !< real, dimension(:) : Snow albedo [ ] 
@@ -392,7 +392,7 @@ contains
     HCPSGAT => class_gat%HCPSGAT,                       & !< real, dimension(:,:) : Volumetric heat capacity of soil particles \f$[J m^{-3} ]\f$ 
     PSISGAT => class_gat%PSISGAT,                       & !< real, dimension(:,:) : Soil moisture suction at saturation [m] 
     PSIWGAT => class_gat%PSIWGAT,                       & !< real, dimension(:,:) : Soil moisture suction at wilting point [m] 
-    TCSGAT => class_gat%TCSGAT,                         & !< real, dimension(:,:) : Thermal conductivity of soil particles \f$[W m^{-1} K^{-1} ]\f$\ 
+    TCSGAT => class_gat%TCSGAT,                         & !< real, dimension(:,:) : Thermal conductivity of soil particles \f$[W m^{-1} K^{-1} ]\f$ 
     THFCGAT => class_gat%THFCGAT,                       & !< real, dimension(:,:) : Field capacity \f$[m^3 m^{-3} ]\f$ 
     THMGAT => class_gat%THMGAT,                         & !< real, dimension(:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     THPGAT => class_gat%THPGAT,                         & !< real, dimension(:,:) : Pore volume in soil layer \f$[m^3 m^{-3} ]\f$ 
@@ -472,10 +472,10 @@ contains
     DLONROW => class_rot%DLONROW,                       & !< real, dimension(:) : 
     DLATROW => class_rot%DLATROW,                       & !< real, dimension(:) : 
     FCLOROW => class_rot%FCLOROW,                       & !< real, dimension(:) : Fractional cloud cover [ ] 
-    FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : 
-    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
+    FDLROT => class_rot%FDLROT,                         & !< real, dimension(:) : 
+    FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
+    !GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
     PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -502,11 +502,11 @@ contains
     ZRFHROW => class_rot%ZRFHROW,                       & !< real, dimension(:) : 
     ZRFMROW => class_rot%ZRFMROW,                       & !< real, dimension(:) : 
     UVROW => class_rot%UVROW,                           & !< real, dimension(:) : Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
-    XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:) : Fraction of diffused radiation 
+    XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:,:) : Fraction of diffused radiation 
     Z0ORROW => class_rot%Z0ORROW,                       & !< real, dimension(:) : The orographic roughness length 
-    FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
+    !FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
     PRENROW => class_rot%PRENROW,                       & !< real, dimension(:) : 
-    CLDTROW => class_rot%CLDTROW,                       & !< real, dimension(:) : 
+    !CLDTROW => class_rot%CLDTROW,                       & !< real, dimension(:) : 
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
@@ -515,7 +515,7 @@ contains
     ! These are allocated the dimension: 'nlat,nmos'
 
     IGDRROT => class_rot%IGDRROT,                       & !< integer, dimension(:,:) : 
-    MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
+    !MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
     ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : 
     CMAIROT => class_rot%CMAIROT,                       & !< real, dimension(:,:) : 
     GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : 
@@ -676,10 +676,9 @@ contains
     ! These are allocated the dimension: 'nlat,nmos,nbs'
     SALBROT => class_rot%SALBROT,                       & !< real, dimension(:,:,:)  : 
     CSALROT => class_rot%CSALROT,                       & !< real, dimension(:,:,:)  : 
-
-    FSDBROL => class_rot%FSDBROL,                       & !< real(nlat,nbs) : Direct solar radiation in each modelled wavelength band  [W m-2]
-    FSFBROL => class_rot%FSFBROL,                       & !< real(nlat,nbs) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
-    FSSBROL => class_rot%FSSBROL,                       & !< real(nlat,nbs) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSDBROL => class_rot%FSDBROL,                       & !< real(nlat,nmos,nbs) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSFBROL => class_rot%FSFBROL,                       & !< real(nlat,nmos,nbs) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,                       & !< real(nlat,nmos,nbs) : Total solar radiation in each modelled wavelength band  [W m-2]
 
     ! These are allocated the dimension: 'nlat,nmos,6,50'
     ITCTROT => class_rot%ITCTROT,                       & !< integer, dimension(:,:,:,:) : 
@@ -794,7 +793,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
-    colddaysrow       => vrot%colddays,                 & !< integer, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
     tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
@@ -883,6 +883,7 @@ contains
     emit_h2row        => vrot%emit_h2,                  & !< real, dimension(:,:,:) : 
     emit_noxrow       => vrot%emit_nox,                 & !< real, dimension(:,:,:) : 
     emit_n2orow       => vrot%emit_n2o,                 & !< real, dimension(:,:,:) : 
+    emit_nh3row       => vrot%emit_nh3,                 & !< real, dimension(:,:,:) : 
     emit_pm25row      => vrot%emit_pm25,                & !< real, dimension(:,:,:) : 
     emit_tpmrow       => vrot%emit_tpm,                 & !< real, dimension(:,:,:) : 
     emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
@@ -900,6 +901,7 @@ contains
     prbfrhucrow       => vrot%prbfrhuc,                 & !< real, dimension(:,:) : 
     daylrow           => vrot%dayl,                     & !< real, dimension(:) : 
     dayl_maxrow       => vrot%dayl_max,                 & !< real, dimension(:) : 
+    grclarearow       => vrot%grclarearow,              & !< real, dimension(:) : 
 
     bmasvegrow        => vrot%bmasveg,                  & !< real, dimension(:,:,:) : 
     cmasvegcrow       => vrot%cmasvegc,                 & !< real, dimension(:,:,:) : 
@@ -930,6 +932,9 @@ contains
     lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
+    lucemcomnrow       => vrot%lucemcomn,                 & !< real, dimension(:,:) : 
+    lucltrinnrow       => vrot%lucltrinn,                 & !< real, dimension(:,:) : 
+    lucsocinnrow       => vrot%lucsocinn,                 & !< real, dimension(:,:) : 
 
     npprow            => vrot%npp,                      & !< real, dimension(:,:) : 
     neprow            => vrot%nep,                      & !< real, dimension(:,:) : 
@@ -1004,7 +1009,6 @@ contains
     bnfnatrow           => vrot%bnf_nat,               & !< real, dimension(:,:,:) :
     bnfantrow           => vrot%bnf_ant,               & !< real, dimension(:,:,:) :
     bnftotrow           => vrot%bnf_tot,               & !< real, dimension(:,:,:) :
-    bnfsCvegrow         => vrot%bnf_s_Cveg,            & !< real, dimension(:,:,:) :
     nstressrow          => vrot%nstress,            & !< real, dimension(:,:,:) :
     nitrifvegrow        => vrot%nitrifveg,              & !< real, dimension(:,:,:) :
     no_nitvegrow        => vrot%no_nitveg,              & !< real, dimension(:,:,:) :
@@ -1024,6 +1028,7 @@ contains
     nuptakeveg_p_no3row => vrot%nuptakeveg_p_no3,       & !< real, dimension(:,:,:) :
     nuptakeveg_a_actl_nh4row => vrot%nuptakeveg_a_actl_nh4, & !< real, dimension(:,:,:) :
     nuptakeveg_a_actl_no3row => vrot%nuptakeveg_a_actl_no3, & !< real, dimension(:,:,:) :
+    nuptakevegrow      => vrot%nuptakeveg,              & !< real, dimension(:,:,:) :
     nallocveg_lrow     => vrot%nallocveg_l,             & !< real, dimension(:,:,:) :
     nallocveg_srow     => vrot%nallocveg_s,             & !< real, dimension(:,:,:) :
     nallocveg_rrow     => vrot%nallocveg_r,             & !< real, dimension(:,:,:) :
@@ -1037,6 +1042,7 @@ contains
     nlitrveg_lrow      => vrot%nlitrveg_l,              & !< real, dimension(:,:,:) :
     nlitrveg_srow      => vrot%nlitrveg_s,              & !< real, dimension(:,:,:) :
     nlitrveg_rrow      => vrot%nlitrveg_r,              & !< real, dimension(:,:,:) :
+    nlitrvegrow        => vrot%nlitrveg,                & !< real, dimension(:,:,:) :
     gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux,           & !< real, dimension(:,:,:) :
     c2nveg_lrow        => vrot%c2nveg_l,                & !< real, dimension(:,:,:) :
     c2nveg_srow        => vrot%c2nveg_s,                & !< real, dimension(:,:,:) :
@@ -1048,6 +1054,7 @@ contains
     nhumtrsvegrow      => vrot%nhumtrsveg,              & !< real, dimension(:,:,:) :
     nmineralveg_litrrow=> vrot%nmineralveg_litr,        & !< real, dimension(:,:,:) :
     nmineralveg_humusrow=> vrot%nmineralveg_humus,      & !< real, dimension(:,:,:) :
+    netnmineralveg_row=> vrot%netnmineralveg,      & !< real, dimension(:,:,:) :
     nimmobilveg_nh4row => vrot%nimmobilveg_nh4,         & !< real, dimension(:,:,:) :
     nimmobilveg_no3row => vrot%nimmobilveg_no3,         & !< real, dimension(:,:,:) :
     fNnetlandvegrow    => vrot%fNnetlandveg,            & !< real, dimension(:,:,:) :
@@ -1058,11 +1065,11 @@ contains
     ! GAT:
 
     pftexistgat       => vgat%pftexist,                 & !< logical, dimension(:,:) : 
-    colddaysgat       => vgat%colddays,                 & !< integer, dimension(:,:) : 
+    colddays_leaffallgat => vgat%colddays_leaffall,     & !< integer, dimension(:) :
+    colddays_harvestgat  => vgat%colddays_harvest,      & !< integer, dimension(:) : 
     lfstatusgat       => vgat%lfstatus,                 & !< integer, dimension(:,:) : 
     pandaysgat        => vgat%pandays,                  & !< integer, dimension(:,:) : 
     lightng           => vgat%lightng,                  & !< real, dimension(:) : 
-    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
 
     gleafmasgat       => vgat%gleafmas,                 & !< real, dimension(:,:) :! 
     gleafmasgat_ns    => vgat%gleafmas_ns,              & !< real, dimension(:,:) :
@@ -1145,6 +1152,7 @@ contains
     emit_h2gat        => vgat%emit_h2,                  & !< real, dimension(:,:) : 
     emit_noxgat       => vgat%emit_nox,                 & !< real, dimension(:,:) : 
     emit_n2ogat       => vgat%emit_n2o,                 & !< real, dimension(:,:) : 
+    emit_nh3gat       => vgat%emit_nh3,                 & !< real, dimension(:,:) : 
     emit_pm25gat      => vgat%emit_pm25,                & !< real, dimension(:,:) : 
     emit_tpmgat       => vgat%emit_tpm,                 & !< real, dimension(:,:) : 
     emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
@@ -1176,6 +1184,7 @@ contains
     prbfrhucgat       => vgat%prbfrhuc,                 & !< real, dimension(:) : 
     daylgat           => vgat%dayl,                     & !< real, dimension(:) : 
     dayl_maxgat       => vgat%dayl_max,                 & !< real, dimension(:) : 
+    grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
 
     bmasveggat        => vgat%bmasveg,                  & !< real, dimension(:,:) : 
     cmasvegcgat       => vgat%cmasvegc,                 & !< real, dimension(:,:) : 
@@ -1205,6 +1214,9 @@ contains
     lucemcomgat       => vgat%lucemcom,                 & !< real, dimension(:) : 
     lucltringat       => vgat%lucltrin,                 & !< real, dimension(:) : 
     lucsocingat       => vgat%lucsocin,                 & !< real, dimension(:) : 
+    lucemcomngat       => vgat%lucemcomn,                 & !< real, dimension(:) : 
+    lucltrinngat       => vgat%lucltrinn,                 & !< real, dimension(:) : 
+    lucsocinngat       => vgat%lucsocinn,                 & !< real, dimension(:) : 
 
     nppgat            => vgat%npp,                      & !< real, dimension(:) : 
     nepgat            => vgat%nep,                      & !< real, dimension(:) : 
@@ -1271,7 +1283,6 @@ contains
     bnfnatgat           => vgat%bnf_nat,              & !< real, dimension(:,:) :
     bnfantgat           => vgat%bnf_ant,              & !< real, dimension(:,:) : 
     bnftotgat           => vgat%bnf_tot,              & !< real, dimension(:,:) :
-    bnfsCveggat         => vgat%bnf_s_Cveg,           & !< real, dimension(:,:) :
     nstressgat          => vgat%nstress,           & !< real, dimension(:,:) :
     nitrifveggat        => vgat%nitrifveg,              & !< real, dimension(:,:) : 
     no_nitveggat        => vgat%no_nitveg,              & !< real, dimension(:,:) : 
@@ -1291,6 +1302,7 @@ contains
     nuptakeveg_p_no3gat => vgat%nuptakeveg_p_no3,       & !< real, dimension(:,:) : 
     nuptakeveg_a_actl_nh4gat => vgat%nuptakeveg_a_actl_nh4, & !< real, dimension(:,:) : 
     nuptakeveg_a_actl_no3gat => vgat%nuptakeveg_a_actl_no3, & !< real, dimension(:,:) : 
+    nuptakeveggat       => vgat%nuptakeveg,             & !< real, dimension(:,:) : 
     nallocveg_lgat      => vgat%nallocveg_l,            & !< real, dimension(:,:) : 
     nallocveg_sgat      => vgat%nallocveg_s,            & !< real, dimension(:,:) : 
     nallocveg_rgat      => vgat%nallocveg_r,            & !< real, dimension(:,:) : 
@@ -1304,6 +1316,7 @@ contains
     nlitrveg_lgat       => vgat%nlitrveg_l,             & !< real, dimension(:,:) : 
     nlitrveg_sgat       => vgat%nlitrveg_s,             & !< real, dimension(:,:) : 
     nlitrveg_rgat       => vgat%nlitrveg_r,             & !< real, dimension(:,:) : 
+    nlitrveggat         => vgat%nlitrveg,               & !< real, dimension(:,:) : 
     gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux,           & !< real, dimension(:,:) : 
     c2nveg_lgat         => vgat%c2nveg_l,               & !< real, dimension(:,:) : 
     c2nveg_sgat         => vgat%c2nveg_s,               & !< real, dimension(:,:) : 
@@ -1314,6 +1327,7 @@ contains
     nhumtrsveggat       => vgat%nhumtrsveg,             & !< real, dimension(:,:) : 
     nmineralveg_litrgat => vgat%nmineralveg_litr,       & !< real, dimension(:,:) : 
     nmineralveg_humusgat=> vgat%nmineralveg_humus,      & !< real, dimension(:,:) : 
+    netnmineralveg_gat  => vgat%netnmineralveg,      & !< real, dimension(:,:) : 
     nimmobilveg_nh4gat  => vgat%nimmobilveg_nh4,        & !< real, dimension(:,:) : 
     nimmobilveg_no3gat  => vgat%nimmobilveg_no3,        & !< real, dimension(:,:) : 
     fNnetlandveggat     => vgat%fNnetlandveg,           & !< real, dimension(:,:) : 
@@ -1415,10 +1429,12 @@ contains
 
     leapnow = .false.
 
+#ifndef agcm_classic
     !
     !> Update the meteorological forcing data for current time step
     !
-    call updateMet(metTimeIndex, iyear, iday, ihour, imin, metDone)
+    call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
+#endif
 
     !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
@@ -1461,7 +1477,7 @@ contains
                    stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                    rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                    bleafmasgat, fcancmxgat, zbtwgat, & ! Out
-                   dlzwgat, sdepgat, ailcggat, & ! Out
+                   dlzwgat, sdepgat, grclarea, ailcggat, & ! Out
                    ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
                    rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
                    veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
@@ -1481,7 +1497,8 @@ contains
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                    rootmassrow, rootmass_NSrow, rootmasssrow, &! In
-                   bleafmasrow, fcancmxrow, zbtwrot, dlzwrot, sdeprot, &! In
+                   bleafmasrow, fcancmxrow, zbtwrot, &! In 
+                   dlzwrot, sdeprot, grclarearow, &! In
                    ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
                    rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
                    cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
@@ -1518,7 +1535,7 @@ contains
       !end if   ! if (ctem_on)
   
       !     ctem initial preparation done
-  
+
     end if ! if (N == 0)
 
     N = N + 1
@@ -1529,6 +1546,7 @@ contains
       ! Find the daylength of this day
       daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
       
+#ifndef agcm_classic
       ! Update the lightning if fire is on and transientLGHT is true
       if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
 
@@ -1567,6 +1585,7 @@ contains
 
         end if
       end if ! first day
+#endif
     end if   ! first timestep
 
     !> The cosine of the solar zenith angle COSZ is calculated from the day of
@@ -1578,7 +1597,9 @@ contains
     !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
     !> done in findCloudiness
 
+#ifndef agcm_classic
     call findCloudiness(nltest, imin, ihour, iday, lastDOY)
+#endif
 
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 
@@ -1638,7 +1659,7 @@ contains
                      AGIDROT, ISNDROT, RADJROW, ZBLDROW, Z0ORROW, &
                      ZRFMROW, ZRFHROW, ZDMROW, ZDHROW, FSVHROW, &
                      FSIHROW, FSDBROL, FSFBROL, FSSBROL, CSZROW, &
-                     FSGROL, FLGROL, FDLROW, ULROW, VLROW, &
+                     FSGROL, FLGROL, FDLROT, ULROW, VLROW, &
                      TAROW, QAROW, PRESROW, PREROW, PADRROW, &
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
@@ -1700,8 +1721,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, stmhrlosgat, colddaysgat, rothrlosgat, &
-                gavglaigat, nppgat, &
+                gavgltmsgat, stmhrlosgat, colddays_leaffallgat, colddays_harvestgat, &
+                rothrlosgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &
                 socresgat, gppgat, dstcemlsgat, litrfallgat, &
@@ -1710,12 +1731,12 @@ contains
                 tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                lucsocingat, dstcemls3gat, popdingat, &
+                lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                 faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
                 rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                 gppveggat, nepveggat, nppveggat, vcmax0gat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                 btermgat, ltermgat, mtermgat, daylgat, dayl_maxgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -1730,7 +1751,7 @@ contains
                 anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                 litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
                 peatSoilCgat, pddgat, tracerCO2gat, &
-                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                 soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
                 no3_massgat, nitrifveggat, &
                 no_nitveggat, no_denitveggat, &
@@ -1749,6 +1770,7 @@ contains
                 nuptakeveg_p_no3gat, &
                 nuptakeveg_a_actl_nh4gat, &
                 nuptakeveg_a_actl_no3gat, &
+                nuptakeveggat, &
                 nallocveg_lgat, nallocveg_sgat, &
                 nallocveg_rgat, &
                 nresorpedveg_sgat, &
@@ -1758,12 +1780,13 @@ contains
                 nstemns2sveggat, &
                 nrootns2sveggat, nlitrveg_lgat, &
                 nlitrveg_sgat, nlitrveg_rgat, &
+                nlitrveggat, &
                 gl2bl_grass_nfluxgat, &
                 c2nveg_lgat, c2nveg_sgat, c2nveg_rgat, &
                 c2nveg_wpgat, c2nveg_litrgat, c2nveg_humusgat, &
                 nhumtrsveggat, &
                 nmineralveg_litrgat, &
-                nmineralveg_humusgat, nimmobilveg_nh4gat, &
+                nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat, &
                 ilmos, jlmos, iwmos, jwmos, &
@@ -1782,8 +1805,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, stmhrlosrow, colddaysrow, rothrlosrow, &
-                gavglairow, npprow, &
+                gavgltmsrow, stmhrlosrow, colddays_leaffallrow, colddays_harvestrow, &
+                rothrlosrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
                 socresrow, gpprow, dstcemlsrow, litrfallrow, &
@@ -1792,12 +1815,12 @@ contains
                 tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                lucsocinrow, dstcemls3row, popdinrow, &
+                lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                 FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, &
                 rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                 gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                 btermrow, ltermrow, mtermrow, daylrow, dayl_maxrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -1813,7 +1836,7 @@ contains
                 litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
                 peatSoilCrow, pddrow, tracerCO2rot, &
                 bnffreerow, bnfnatrow, &
-                bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                bnfantrow, bnftotrow, nstressrow, &
                 soilpHrow, nfertilrow, ndepositrow, &
                 nh4_massrow, no3_massrow, nitrifvegrow, &
                 no_nitvegrow, no_denitvegrow, &
@@ -1830,7 +1853,8 @@ contains
                 nuptakeveg_p_nh4row, &
                 nuptakeveg_p_no3row, &
                 nuptakeveg_a_actl_nh4row, &
-                nuptakeveg_a_actl_no3row, nallocveg_lrow, &
+                nuptakeveg_a_actl_no3row, &
+                nuptakevegrow, nallocveg_lrow, &
                 nallocveg_srow, nallocveg_rrow, &
                 nresorpedveg_srow, &
                 nresorpedveg_rrow, nre_allocveg_s2lrow, &
@@ -1838,12 +1862,14 @@ contains
                 nleafns2svegrow, nstemns2svegrow, &
                 nrootns2svegrow, nlitrveg_lrow, &
                 nlitrveg_srow, nlitrveg_rrow, &
+                nlitrvegrow, &
                 gl2bl_grass_nfluxrow, &
                 c2nveg_lrow, c2nveg_srow, c2nveg_rrow, &
                 c2nveg_wprow, c2nveg_litrrow, c2nveg_humusrow, &
                 nhumtrsvegrow, &
                 nmineralveg_litrrow, &
                 nmineralveg_humusrow, &
+                netnmineralveg_row, &
                 nimmobilveg_nh4row, &
                 nimmobilveg_no3row, &
                 fNnetlandvegrow, redcoeff_vcmaxrow)
@@ -2038,7 +2064,7 @@ contains
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
                   tymaxlaigat, vgbiomasgat, & ! In/Out
                   gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
-                  bmasveggat, cmasvegcgat, colddaysgat, rothrlosgat, & ! In/Out
+                  bmasveggat, cmasvegcgat, colddays_leaffallgat, colddays_harvestgat, rothrlosgat, & ! In/Out
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
@@ -2060,14 +2086,14 @@ contains
                   rmlgat, rmsgat, rmrgat, tltrleafgat, &! Out (Primary)
                   tltrstemgat, tltrrootgat, leaflitrgat, roottempgat, &! Out (Primary)
                   burnfracgat, lucemcomgat, lucltringat, &! Out (Primary)
-                  lucsocingat, dstcemls3gat, &! Out (Primary)
+                  lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, &! Out (Primary)
                   ch4WetSpecgat, ch4WetDyngat, wetfdyngat, ch4soillsgat, &! Out (Primary)
                   paicgat, slaicgat, &! Out (Primary)
                   emit_co2gat, emit_ch4gat, reprocost, blfltrdt, glfltrdt, &! Out (Primary)
                   glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                   ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
-                  emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &! Out (Secondary)
+                  emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
@@ -2082,7 +2108,7 @@ contains
                   nbleafmasgat, nstemmassgat, nstemmassgat_ns, &! Out
                   nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &! Out
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
-                  bnffreegat, bnftotgat, bnfsCveggat, &! Out
+                  bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
                   nvolveggat, nleachveggat, &! Out
                   nitrifveggat, no_nitveggat, &! Out
@@ -2095,7 +2121,9 @@ contains
                   nuptakeveg_p_nh4gat, &! Out
                   nuptakeveg_p_no3gat, &! Out
                   nuptakeveg_a_actl_nh4gat, &! Out
-                  nuptakeveg_a_actl_no3gat, nallocveg_lgat, &! Out
+                  nuptakeveg_a_actl_no3gat, &
+                  nuptakeveggat, &
+                  nallocveg_lgat, &! Out
                   nallocveg_sgat, nallocveg_rgat, &! Out
                   nresorpedveg_sgat, &! Out
                   nresorpedveg_rgat, nre_allocveg_s2lgat, &! Out
@@ -2103,13 +2131,14 @@ contains
                   nleafns2sveggat, nstemns2sveggat, &! Out
                   nrootns2sveggat, nlitrveg_lgat, &! Out
                   nlitrveg_sgat, nlitrveg_rgat, &! Out
+                  nlitrveggat, &! Out
                   gl2bl_grass_nfluxgat, &! Out
                   c2nveg_lgat, c2nveg_sgat, &! Out
                   c2nveg_rgat, c2nveg_wpgat, &! Out
                   c2nveg_litrgat, c2nveg_humusgat, &! Out
                   nhumtrsveggat, &! Out
                   nmineralveg_litrgat, &! Out
-                  nmineralveg_humusgat, nimmobilveg_nh4gat, &! Out
+                  nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &! Out
                   nimmobilveg_no3gat, &! Out
                   nvgbiomas_veggat, &! Out
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
@@ -2132,7 +2161,7 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, GCGAT, TSNOGAT, & ! in
+      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
                           ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
                           ALBSGAT, RHOSGAT, & ! in/out
                           TZSGAT, REFGAT) ! out
@@ -2265,8 +2294,8 @@ contains
                 lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
                 lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
                 tymaxlairow, vgbiomasrow, &
-                gavgltmsrow, &
-                stmhrlosrow, bmasvegrow, colddaysrow, rothrlosrow, &
+                gavgltmsrow, stmhrlosrow, bmasvegrow, &
+                colddays_leaffallrow, colddays_harvestrow, rothrlosrow, &
                 alvsctmrow, alirctmrow, gavglairow, npprow, &
                 neprow, hetroresrow, autoresrow, soilcresprow, &
                 rmrow, rgrow, nbprow, litresrow, &
@@ -2277,14 +2306,14 @@ contains
                 tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                lucsocinrow, nppvegrow, dstcemls3row, &
+                lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                 FAREROT, gavgscmsrow, &
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
                 gppvegrow, vcmax0row, nepvegrow, &
                 FCANROT, pftexistrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
-                emit_h2row, emit_noxrow, emit_n2orow, emit_pm25row, &
+                emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
                 btermrow, ltermrow, mtermrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
@@ -2301,7 +2330,7 @@ contains
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                 tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                 tracerMossCMassrot, tracerMossLitrMassrot, &
-                bnffreerow, bnfnatrow, bnfantrow, bnftotrow, bnfsCvegrow, nstressrow, &
+                bnffreerow, bnfnatrow, bnfantrow, bnftotrow, nstressrow, &
                 nh4_massrow, no3_massrow, &
                 nitrifvegrow, soilpHrow, &
                 no_nitvegrow, &
@@ -2321,6 +2350,7 @@ contains
                 nuptakeveg_p_no3row, &
                 nuptakeveg_a_actl_nh4row, &
                 nuptakeveg_a_actl_no3row, &
+                nuptakevegrow, &
                 nallocveg_lrow, nallocveg_srow, &
                 nallocveg_rrow, &
                 nresorpedveg_srow, nresorpedveg_rrow, &
@@ -2329,13 +2359,14 @@ contains
                 nleafns2svegrow, nstemns2svegrow, &
                 nrootns2svegrow, &
                 nlitrveg_lrow, nlitrveg_srow, &
-                nlitrveg_rrow, &
+                nlitrveg_rrow, nlitrvegrow, &
                 gl2bl_grass_nfluxrow, &
                 c2nveg_lrow, c2nveg_srow, c2nveg_rrow, &
                 c2nveg_wprow, c2nveg_litrrow, c2nveg_humusrow, &
                 nhumtrsvegrow, &
                 nmineralveg_litrrow, &
                 nmineralveg_humusrow, &
+                netnmineralveg_row, &
                 nimmobilveg_nh4row, &
                 nimmobilveg_no3row, &
                 fNnetlandvegrow, redcoeff_vcmaxrow, &
@@ -2360,8 +2391,8 @@ contains
                 lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
                 lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
                 tymaxlaigat, vgbiomasgat, &
-                gavgltmsgat, &
-                stmhrlosgat, bmasveggat, colddaysgat, rothrlosgat, &
+                gavgltmsgat, stmhrlosgat, bmasveggat, &
+                colddays_leaffallgat, colddays_harvestgat, rothrlosgat, &
                 alvsctmgat, alirctmgat, gavglaigat, nppgat, &
                 nepgat, hetroresgat, autoresgat, soilcrespgat, &
                 rmgat, rggat, nbpgat, litresgat, &
@@ -2372,14 +2403,14 @@ contains
                 tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                lucsocingat, nppveggat, dstcemls3gat, &
+                lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                 faregat, gavgscmsgat, &
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
                 gppveggat, vcmax0gat, nepveggat, &
                 fcangat, pftexistgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
-                emit_h2gat, emit_noxgat, emit_n2ogat, emit_pm25gat, &
+                emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
                 btermgat, ltermgat, mtermgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -2396,7 +2427,7 @@ contains
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                 tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                 tracerMossCMassgat, tracerMossLitrMassgat, &
-                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, bnfsCveggat, nstressgat, &
+                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                 nh4_massgat, no3_massgat, &
                 nitrifveggat, soilpHgat, &
                 no_nitveggat, &
@@ -2416,6 +2447,7 @@ contains
                 nuptakeveg_p_no3gat, &
                 nuptakeveg_a_actl_nh4gat, &
                 nuptakeveg_a_actl_no3gat, &
+                nuptakeveggat, &
                 nallocveg_lgat, nallocveg_sgat, &
                 nallocveg_rgat, &
                 nresorpedveg_sgat,nresorpedveg_rgat, &
@@ -2424,13 +2456,14 @@ contains
                 nstemns2sveggat, &
                 nrootns2sveggat, nlitrveg_lgat, &
                 nlitrveg_sgat, &
-                nlitrveg_rgat, &
+                nlitrveg_rgat, nlitrveggat, &
                 gl2bl_grass_nfluxgat, c2nveg_lgat, &
                 c2nveg_sgat, c2nveg_rgat, c2nveg_wpgat, &
                 c2nveg_litrgat, c2nveg_humusgat, &
                 nhumtrsveggat, &
                 nmineralveg_litrgat, &
                 nmineralveg_humusgat, &
+                netnmineralveg_gat, &
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
