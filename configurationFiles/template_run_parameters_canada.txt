@@ -951,22 +951,25 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     emif_h2(17:20)   = 1.80, 1.80, 0.00, 0.00,
 
     !> pft-specific emission factors for NOx,g species / (kg DOM) from Bray et al. 2021
-    emif_nox(1:3)    = 1.80, 3.00, 0.00,
-    emif_nox(4:6)    = 2.60, 1.30, 1.30,
-    emif_nox(7:9)    = 3.50, 3.50, 0.00,
-    emif_nox(10:12)  = 2.80, 2.80, 0.00,
+    emif_nox(1:4)     = 1.80, 3.00, 1.80, 1.80,
+    emif_nox(5:8)     = 2.60, 1.30, 1.30, 1.30,
+    emif_nox(9:12)    = 3.50, 3.50, 0.00, 0.00,
+    emif_nox(13:16)   = 2.80, 2.80, 2.80, 0.00,
+    emif_nox(17:20)   = 2.60, 1.30, 0.00, 0.00,
 
     !> pft-specific emission factors for N2O,g species / (kg DOM) from Bray et al. 2021
-    emif_n2o(1:3)   = 0.41, 0.41, 0.00,
-    emif_n2o(4:6)   = 0.20, 0.16, 0.16,
-    emif_n2o(7:9)   = 0.10, 0.10, 0.00,
-    emif_n2o(10:12) = 0.21, 0.21, 0.00,
+    emif_n2o(1:4)     = 0.41, 0.41, 0.41, 0.41,
+    emif_n2o(5:8)     = 0.20, 0.16, 0.16, 0.16,
+    emif_n2o(9:12)    = 0.10, 0.10, 0.00, 0.00,
+    emif_n2o(13:16)   = 0.21, 0.21, 0.21, 0.00,
+    emif_n2o(17:20)   = 0.20, 0.16, 0.00, 0.00,
 
     !> pft-specific emission factors for NH3,g species / (kg DOM) from Bray et al. 2021
-    emif_nh3(1:3)     = 3.50, 3.50, 0.00,
-    emif_nh3(4:6)     = 0.76, 1.50, 1.50,
-    emif_nh3(7:9)     = 2.30, 2.30, 0.00,
-    emif_nh3(10:12)   = 0.49, 0.49, 0.00,
+    emif_nh3(1:4)     = 3.50, 3.50, 3.50, 3.50,
+    emif_nh3(5:8)     = 0.76, 1.50, 1.50, 1.50,
+    emif_nh3(9:12)    = 2.30, 2.30, 0.00, 0.00,
+    emif_nh3(13:16)   = 0.49, 0.49, 0.49, 0.00,
+    emif_nh3(17:20)   = 0.76, 1.50, 0.00, 0.00,
 
     !     emission factors for aerosols
 
