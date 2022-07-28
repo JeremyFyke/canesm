@@ -1196,6 +1196,7 @@ contains
     FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) : 
     GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) : 
     CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) : 
+    EVSPSBL_MO        => class_out%EVSPSBL_MO,          & !< real, dimension(:) : 
     ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) : 
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
@@ -4339,6 +4340,9 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_mo',timeStamp,'no_denit',[no_denit_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_denit_mo',timeStamp,'n2o_denit',[n2o_denit_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_mo',timeStamp,'n2',[n2_denit_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo',timeStamp,'nvol',[nvol_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo',timeStamp,'nleach',[nleach_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'appl_fert_mo',timeStamp,'nfer_nh4',[appl_fert_mo(i,m,:)])
             end if ! Ncycle_on
 
             if (dofire .or. lnduseon) then
