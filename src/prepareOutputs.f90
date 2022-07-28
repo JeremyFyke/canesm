@@ -3631,6 +3631,12 @@ contains
       fProductDecomp_mo_t(i,m) = fProductDecomp_mo_t(i,m) &
                                 + (soilcresvegrow(i,m,iccp2,1) + litresvegrow(i,m,iccp2,1)) * oneOverDPM
 
+      ! NOTE: NBP is a special case here. The LUC product pool contributions are not
+      ! per PFT, they exist uniformly across a tile, so they are not inclued in the
+      ! nbp_mo calculation. Instead we need to use the nbp, not nbpveg variable
+      ! for per tile and per gridcell outputting.
+      nbp_mo_t(i,m) = nbp_mo_t(i,m) + nbprow(i,m) * oneOverDPM
+
     end do ! loop 863 ! m
 
     do nt = 1,nmon
@@ -3965,11 +3971,6 @@ contains
             soilcres_mo_t(i,m,k) = soilcres_mo_t(i,m,k) + soilcres_mo(i,m,iccp1,k) * barefrac
           end do
 
-          ! NOTE: NBP is a special case here. The LUC product pool contributions are not
-          ! per PFT, they exist uniformly across a tile, so they are not inclued in the
-          ! nbp_mo calculation. Instead we need to use the nbp, not nbpveg variable
-          ! for per tile and per gridcell outputting.
-          nbp_mo_t(i,m) = nbprow(i,m)
           if (Ncycle_on) then
             bnf_free_mo_t(i,m) = bnf_free_mo_t(i,m) + bnf_free_mo(i,m,iccp1) * barefrac
             bnf_tot_mo_t(i,m) = bnf_tot_mo_t(i,m) + bnf_tot_mo(i,m,iccp1) * barefrac
