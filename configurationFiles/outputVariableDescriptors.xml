@@ -2891,8 +2891,6 @@
                 <units>kg C m$^{-2}$</units>
             </variant>
         </variable>
-    </group>
-    <group type="fire">
         <variable id="114" includeBareGround="false" dormant="false">
             <standardName>Carbon Mass Flux into Atmosphere due to CH4 Emission from Fire</standardName>
             <longName>CH4 emissions (expressed as a CH4 mass flux per unit area) from natural fires and human ignition fires as calculated by the    fire module of the dynamic vegetation model (includes LUC fires)</longName>
