@@ -79,7 +79,7 @@ fi
 
 # Run code checking and update logs
 if (( CODE_CHECKS == 1 )) ; then
-    (( production == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    (( PRODUCTION == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
     [[ $? -ne 0 ]] && exit 1
 fi
