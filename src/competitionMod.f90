@@ -919,6 +919,8 @@ contains
         end do ! loop 210
       end if
     end do ! loop 200
+    print * ,'colrate',colrate(1,3) 
+    print * ,'mortrate',mortrate(1,3) 
 
     !> From here on we assume that we only have icc-numcrops pfts
     !! since crops are not part of the competition.
@@ -1210,16 +1212,16 @@ contains
             end if
 
             if (Ncycle_on) then
-              ngleafmas(i,j)    = ngleafmas(i,j)    * term
               ngleafmas_ns(i,j) = ngleafmas_ns(i,j) * term
               ngleafmas_s(i,j)  = ngleafmas_s(i,j)  * term
+              ngleafmas(i,j)    = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
               nbleafmas(i,j)    = nbleafmas(i,j)    * term
-              nstemmass(i,j)    = nstemmass(i,j)    * term
               nstemmass_ns(i,j) = nstemmass_ns(i,j) * term
               nstemmass_s(i,j)  = nstemmass_s(i,j)  * term
-              nrootmass(i,j)    = nrootmass(i,j)    * term
+              nstemmass(i,j)    = nstemmass_ns(i,j) + nstemmass_s(i,j)
               nrootmass_ns(i,j) = nrootmass_ns(i,j) * term
               nrootmass_s(i,j)  = nrootmass_s(i,j)  * term
+              nrootmass(i,j)    = nrootmass_ns(i,j) + nrootmass_s(i,j)
               nlitrmass(i,j) = nlitrmass(i,j) * term
               soilnmas(i,j) = soilnmas(i,j) * term
               nh4_mass(i,j) = nh4_mass(i,j) * term

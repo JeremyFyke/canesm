@@ -795,6 +795,7 @@ module classStateVars
     real, dimension(nlat) :: ALSNOACC_MO  !< Snow albedo [ ]
     real, dimension(nlat) :: GROUNDEVAP   !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
     real, dimension(nlat) :: CANOPYEVAP   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, dimension(nlat) :: EVSPSBL_MO   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
     integer, dimension(nlat) :: altotcntr_m !< Used to count the number of time steps with the sun above the horizon
 
     ! allocated with nlat,ignd:
@@ -879,6 +880,7 @@ contains
       class_out%FTABLE_MAX_MO(I) = 0.
       class_out%CANOPYEVAP(I) = 0.
       class_out%GROUNDEVAP(I) = 0.
+      class_out%EVSPSBL_MO(I) = 0.
       class_out%ALTOTACC_MO(I) = 0.
       class_out%ALSNOACC_MO(I) = 0.
       class_out%altotcntr_m(i) = 0
@@ -1558,6 +1560,7 @@ contains
     print *, 'MRSOL_MO ', class_out%MRSOL_MO
     print *, 'ALSNOACC_MO ', class_out%ALSNOACC_MO
     print *, 'CANOPYEVAP ', class_out%CANOPYEVAP
+    print *, 'EVSPSBL_MO ', class_out%EVSPSBL_MO
     print *, 'TBARACC_MO ', class_out%TBARACC_MO
     print *, 'THICACC_MO ', class_out%THICACC_MO
     print *, 'ALIRACC_YR ', class_out%ALIRACC_YR
