@@ -274,6 +274,8 @@ contains
     real :: nstemltdt_s(ilg,icc)  !< N structural stem litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nrootltdt_ns(ilg,icc) !< N non-structural root litter generated due to disturbance \f$(g N/m^2)\f$
     real :: nrootltdt_s(ilg,icc)  !< N structural root litter generated due to disturbance \f$(g N/m^2)\f$
+
+    real :: barefrac(ilg)         !< bare fraction of each grid cell
  
     associate( &
     Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
@@ -863,7 +865,15 @@ contains
       end do ! loop 530
     end do ! loop 520
   end if ! dofire check.
-  
+
+    !> Calculate barefrac:
+    do i = il1,il2
+      barefrac(i) = 1.0
+      do j = 1,icc
+        barefrac(i) = barefrac(i) - fcancmx(i,j)
+      end do
+    end do
+
     !> Even if no fire we still enter here and perform the calculations for the emissions
     !> since we might have some from luc.
     !>
@@ -889,7 +899,14 @@ contains
         !! g c m-2\f$ (day-1) before adding to tot_emit. NOTE: This tot_emit is
         !! not what is used to calculate NBP so the LUC emissions are accounted for
         !! in ctem.f90, not here. This here is for model outputting.
-        tot_emit = tot_emit + (lucemcom(i) / 963.62 * 1000.0)
+        if (( 1 - barefrac(i) ) > zero ) then
+          tot_emit = tot_emit + (lucemcom(i) / 963.62 * 1000.0) * (1 + barefrac(i) * fcancmx(i,j) / (1 - barefrac(i)))
+        else if ( lucemcom(i) > abszero ) then
+          write(6,*)'( 1 - barefrac(i) ) < zero and lucemcom(i) > abszero'
+          write(6,*)'barefrac(',i,')=',barefrac(i)
+          write(6,*)'lucemcom(',i,')=',lucemcom(i)
+          call errorHandler('disturb',-1)
+        end if
 
         !> Convert burnt plant matter from carbon to dry organic matter using
         !> a conversion factor, assume all parts of the plant has the same
