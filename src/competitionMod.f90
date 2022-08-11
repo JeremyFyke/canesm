@@ -896,10 +896,11 @@ contains
         do i = il1,il2 ! loop 210
 
           !> Colonization rate (1/day). the factor (deltat/963.62) converts
-          !! NPP from u-mol co2-c/m2.sec -> kg c/m2.day
+          !! nppveg is converted from umol CO2/m2/s to kg C/m2/s in convertUnitsCTEM (at the end of each day). 
+          !! Convert units to kg C/m2/day:
           usebmsvg(i,j) = min(5.0,max(0.25,bmasveg(i,j)))
 
-          colrate(i,j) = lambda(i,j) * max(0.0,nppveg(i,j)) * (deltat / 963.62) &
+          colrate(i,j) = lambda(i,j) * max(0.0,nppveg(i,j)) * 86400 &
                          * colmult * (1.0 / (bio2sap(sort(j)) * usebmsvg(i,j)))
 
           !> Mortality rate is the sum of growth related mortality, intrinsic mortality,
@@ -918,9 +919,7 @@ contains
 
         end do ! loop 210
       end if
-    end do ! loop 200
-    print * ,'colrate',colrate(1,3) 
-    print * ,'mortrate',mortrate(1,3) 
+    end do ! loop 200 
 
     !> From here on we assume that we only have icc-numcrops pfts
     !! since crops are not part of the competition.

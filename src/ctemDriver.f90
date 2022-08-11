@@ -643,6 +643,7 @@ contains
 
     if (PFTCompetition) then
 
+
       !> Calculate bioclimatic parameters for estimating pfts existence
       call  bioclim(iday, ta, precip, netrad, &
                     1, il2, ilg, leapnow, &
