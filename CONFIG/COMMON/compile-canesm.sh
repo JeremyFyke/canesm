@@ -330,12 +330,13 @@ if (( compile_nemo == 1 )) ; then
 
     # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
+    echo '  ' `tail -n1 .compile-canesm-cannemo-$$.log` &
 fi
 
 wait
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in .compile-canesm-* !"
+echo "Check for compilation errors in .compile-canesm-*$$.log !"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
