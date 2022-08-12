@@ -19,9 +19,6 @@ export BUFFERED=yes #  "-assume buffered_io"
 export KMP_AFFINITY=compact 
 
 #### === DESIRABLE
-# -- Recipe to separate output by task_id:
-export PMI_NO_FORK=1
-export ALPS_STDOUTERR_SPEC=$(pwd)
 
 # -- Potential workaround for hang in MPI_Init
 export PMI_MMAP_SYNC_WAIT_TIME=180
