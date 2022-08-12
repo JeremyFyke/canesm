@@ -919,7 +919,7 @@ contains
 
         end do ! loop 210
       end if
-    end do ! loop 200 
+    end do ! loop 200
 
     !> From here on we assume that we only have icc-numcrops pfts
     !! since crops are not part of the competition.
@@ -1228,10 +1228,6 @@ contains
             end if !for Ncycle_on
             ! incrlitr(i,j) = 0.
             ! grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            ! if (Ncycle_on) then
-            !    incrnlitr(i,j) = 0.
-            !    grsumnlit(i) = grsumnlit(i) + incrnlitr(i,j)
-            ! end if !for Ncycle_on
             do k = 1,ignd
                litrmass(i,j,k) = litrmass(i,j,k) * term
                soilcmas(i,j,k) = soilcmas(i,j,k) * term
@@ -1402,7 +1398,6 @@ contains
 
             incrsolc(i,j,k) = incrsolc(i,j,k) + fcancmx(i,j) * soilcmas(i,j,k)
             grsumsoc(i,k) = grsumsoc(i,k) + incrsolc(i,j,k)
-
             if (Ncycle_on) then
                incrnlitr(i,j)= incrnlitr(i,j) + fcancmx(i,j) * (ngleafmas(i,j) + nbleafmas(i,j) &
                                               + nstemmass(i,j) + nrootmass(i,j) &
