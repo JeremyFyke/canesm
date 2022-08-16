@@ -11,6 +11,12 @@
       print_phys_checksums = .false. ! If true, turn on checksumming of fields in physici
 /
 
+&select_nogwd
+      gnogwdh = .false.  !< if true, use Hines non-oro gwd scheme (default F)
+      gnogwdm = .false.  !< if true, use Medvedev-Klassen non-oro gwd scheme (F)
+      gnogwds = .true.  !< if true, use Scinocca non-oro gwd scheme (default F)
+/
+
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
       switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
@@ -18,6 +24,7 @@
       switch_solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
       switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
       switch_gas_chem=.false.              ! logical flag to run with gas phase chemistry
+      switch_mam=.false.                   ! logical flag to run in high-top mode
       switch_new_duinit = .false.          ! Control if using updated version of routine to initialize soil fields for dust emission
 /
 
