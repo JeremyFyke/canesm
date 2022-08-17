@@ -922,7 +922,7 @@ contains
                    any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
                    any(THICROT(i,j,m+2:ignd) > zero)) then
                   write(*,*)' '
-                  write(*,*)'For ground layer ',m+2,' and onwards ...'
+                  write(*,*)'For ground layer ',m+2,' in tile ',j,' and onwards ...'
                   write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
                   write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
                   write(*,*)' '
