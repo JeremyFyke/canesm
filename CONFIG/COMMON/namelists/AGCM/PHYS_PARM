@@ -12,9 +12,8 @@
 /
 
 &select_nogwd
-      gnogwdh = .false.  !< if true, use Hines non-oro gwd scheme (default F)
-      gnogwdm = .false.  !< if true, use Medvedev-Klassen non-oro gwd scheme (F)
-      gnogwds = .true.  !< if true, use Scinocca non-oro gwd scheme (default F)
+      scheme_nogwd = "SCINOCCA"  ! Select non-oro GWD scheme. Other options are:
+HINES and MEDKLA (for Medvedev-Klaassen).
 /
 
 &switches
