@@ -16,7 +16,7 @@
 # serial_intel     - compiles code using the serial Intel compiler on ECCC systems
 # parallel_intel   - compiles code using the parallel Intel compiler on ECCC systems
 #
-# serial_gnu       - compiles code using the serial GNU compiler on ECCC systems (not yet supported)
+# serial_gnu       - compiles code using the serial GNU compiler on ECCC systems 
 
 # where <debug> is:
 # on               - enables compiler switches for debugging, otherwise "off" if not defined (default)
@@ -33,6 +33,8 @@
 # ==================================================================================================================
 
 # Modifications: 
+#   Ed Chan, Jun 2022.
+#     - Added support for serial GNU compiler on ECCC U2 platforms.
 #   Ed Chan, Apr 2022.
 #     - Modified for ECCC U2 systems.
 #   Ed Chan, Feb 2021.
@@ -85,7 +87,7 @@ else
                 R8 = -fdefault-real-8
         else ifeq ($(mode), serial)
                 R8 = -fdefault-real-8
-        else ifeq ($(mode), ppp_serial)
+        else ifeq ($(mode), serial_gnu)
 		R8 = -fdefault-real-8
 	else
 		R8 = -r8
@@ -94,14 +96,15 @@ endif
 
 # Set variables based on the "mode" specified.
 
-# *** NB: These settings are particular to ECCC platforms. Other users will need to find their own recipes, 
-#         particularly for the "serial" and "parallel" options.
+# *** NB: The first 3 options are specifically for ECCC platforms. 
+#         Other users will need to find their own recipes for the last 2 options (i.e."parallel" and "serial").
 
 ifeq ($(mode), parallel_intel)
-        # MPI wrapper to the default parallel Fortran compiler. The following is specific to the Intel compiler for ECCC systems.
+	# Parallel Intel compiler for ECCC systems.
 	# NB: Support for the Intel compiler and parallel netCDF4/HDF5 libraries must first be enabled prior to running make via:
 	#     . ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl
 	#     . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01
+	# MPI wrapper to the default parallel Fortran compiler, which will be Intel after the SSM packages are loaded.
 	COMPILER = mpif90
         # Fortran Flags.
 	FFLAGS = -DPARALLEL $(R8) -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
@@ -110,6 +113,32 @@ ifeq ($(mode), parallel_intel)
 	endif
         # Library Flags.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
+else ifeq ($(mode), serial_intel)
+	# Serial Intel compiler for ECCC systems.
+	# NB: Support for the Intel compiler and serial netCDF4/HDF5 libraries must first be enabled prior to running make via:
+	#     . ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl
+	#     . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
+	COMPILER = ifort
+	# Fortran Flags.
+	FFLAGS = $(R8) -g -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
+	endif
+	# Library Flags.
+	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
+else ifeq ($(mode), serial_gnu)
+	# Serial gfortran compiler for ECCC systems.
+	COMPILER = gfortran
+	ODIR = objectFiles$(label)
+	# Fortran Flags.
+	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	ifeq ($(debug), on)
+		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+	endif
+	# Include Flags.
+	IFLAGS = -I/usr/lib64/gfortran/modules
+	# Library Flags.
+	LFLAGS = -lnetcdff
 else ifeq ($(mode), parallel)
         # MPI wrapper to the default parallel Fortran compiler.
 	COMPILER = mpif90
@@ -122,33 +151,6 @@ else ifeq ($(mode), parallel)
 	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
         # Library Flags.
 	LFLAGS = -L/para_netcdf_hdf-4.6.3/MPI/lib -lnetcdff -lnetcdf -lhdf5_hl -lhdf5
-else ifeq ($(mode), serial_intel)
-	# Serial Intel compiler for ECCC systems.
-	# NB: Support for the Intel compiler and serial netCDF4/HDF5 libraries must first be enabled prior to running make via:
-	#     . ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl
-	#     . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
-	COMPILER = ifort
-	#ODIR = objectFiles_intel$(label)
-	# Fortran Flags.
-	FFLAGS = $(R8) -g -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
-	ifeq ($(debug), on)
-		FFLAGS = $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
-	endif
-	# Library Flags.
-	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
-else ifeq ($(mode), serial_gnu)
-	# Serial gfortran compiler for ECCC systems. Not yet supported.
-	COMPILER = gfortran
-	ODIR = objectFiles$(label)
-	# Fortran Flags.
-	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
-	ifeq ($(debug), on)
-		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
-	endif
-	# Include Flags.
-	IFLAGS = -I$(CPATH)
-	# Library Flags.
-	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -ldl -lz -lcurl
 else
 	# Serial gfortran compiler.
 	COMPILER = gfortran

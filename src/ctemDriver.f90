@@ -97,16 +97,16 @@ contains
                    ndep_nh4, ndep_no3, ndemandveg_wp_npp, & ! Out
                    nuptakeveg_p_nh4, nuptakeveg_p_no3, & ! Out
                    nuptakeveg_a_actl_nh4, & ! Out
-                   nuptakeveg_a_actl_no3, nallocveg_l, nallocveg_s, & ! Out
+                   nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
                    nallocveg_r, nresorpedveg_s, & ! Out
                    nresorpedveg_r, nre_allocveg_s2l, & ! Out
                    nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
                    nrootns2sveg, nlitrveg_l, nlitrveg_s, & ! Out
-                   nlitrveg_r, gl2bl_grass_nflux, & ! Out
+                   nlitrveg_r, nlitrveg, gl2bl_grass_nflux, & ! Out
                    c2nveg_l, c2nveg_s, c2nveg_r, & ! Out
                    c2nveg_wp, c2nveg_litr, c2nveg_humus, & ! Out
                    nhumtrsveg, nmineralveg_litr, & ! Out
-                   nmineralveg_humus, nimmobilveg_nh4, & ! Out
+                   nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
                    fNnetlandveg, redcoeff_vcmax) ! Out
 
@@ -457,6 +457,7 @@ contains
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_p_no3 !< passive no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_nh4 !< actual active nh4+ uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nuptakeveg_a_actl_no3 !< actual active no3- uptake for each PFT, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,icc) :: nuptakeveg       !< total N uptake (active+passive, NH4+NO3) for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nleafns2sveg     !< nitrogen flux from non-structural to structural leaf nitrogen, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nstemns2sveg     !< nitrogen flux from non-structural to structural stem nitrogen, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nrootns2sveg     !< nitrogen flux from non-structural to structural root nitrogen, \f$g N m^{-2} day^{-1}\f$
@@ -470,6 +471,7 @@ contains
     real,intent(out), dimension(ilg,icc) :: nlitrveg_l       !< total leaf nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nlitrveg_s       !< total stem nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: nlitrveg_r       !< total root nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,icc) :: nlitrveg         !< total nitrogen litter fall rate, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: gl2bl_grass_nflux!< nitrogen flux from green to brown leaf nitrogen for each PFT, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: c2nveg_l         !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: c2nveg_s         !< simulated C:N ratio for stem, \f$g C g N^{-1}\f$
@@ -480,6 +482,7 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: nhumtrsveg     !< nitrogen flux from detritus to SOM for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nmineralveg_litr  !< nitrogen mineralization from detritus, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nmineralveg_humus !< nitrogen mineralization from SOM, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg,iccp1) :: netnmineralveg       !< nitrogen mineralization, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_nh4   !< nitrogen immobilization from NH4+ to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
@@ -1122,16 +1125,16 @@ contains
                        ndep_nh4, ndep_no3, ndemandveg_wp_npp, & ! Out
                        nuptakeveg_p_nh4, nuptakeveg_p_no3, & ! Out
                        nuptakeveg_a_actl_nh4, & ! Out
-                       nuptakeveg_a_actl_no3, nallocveg_l, nallocveg_s, & ! Out
+                       nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
                        nallocveg_r, nresorpedveg_s, & ! Out
                        nresorpedveg_r, nre_allocveg_s2l, & ! Out
                        nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
                        nrootns2sveg, nlitrveg_l, nlitrveg_s, & ! Out
-                       nlitrveg_r, gl2bl_grass_nflux, & ! Out
+                       nlitrveg_r, nlitrveg, gl2bl_grass_nflux, & ! Out
                        c2nveg_l, c2nveg_s, c2nveg_r, & ! Out
                        c2nveg_wp, c2nveg_litr, c2nveg_humus, & ! Out
                        nhumtrsveg, nmineralveg_litr, & ! Out
-                       nmineralveg_humus, nimmobilveg_nh4, & ! Out
+                       nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
     end if ! N cycle

@@ -4164,6 +4164,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>no_nitdenit_yr</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>no_nitdenit_yr_t</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
@@ -4172,6 +4178,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>no_nitdenit_mo_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>no_nitdenit_mo</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -4206,6 +4218,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>n2o_nitdenit_yr</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>n2o_nitdenit_yr_t</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
@@ -4214,6 +4232,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>n2o_nitdenit_mo_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>n2o_nitdenit_mo</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5747,7 +5771,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="245" includeBareGround="false" dormant="false">
+        <variable id="245" includeBareGround="false" dormant="true">
             <standardName>leaf N litterfall</standardName>
             <longName>leaf N litterfall</longName>
             <shortName>nlitr_l</shortName>
@@ -5789,7 +5813,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="246" includeBareGround="false" dormant="false">
+        <variable id="246" includeBareGround="false" dormant="true">
             <standardName>stem N litterfall</standardName>
             <longName>stem N litterfall</longName>
             <shortName>nlitr_s</shortName>
@@ -5831,7 +5855,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="247" includeBareGround="false" dormant="false">
+        <variable id="247" includeBareGround="false" dormant="true">
             <standardName>root N litterfall</standardName>
             <longName>root N litterfall</longName>
             <shortName>nlitr_r</shortName>
@@ -6377,7 +6401,37 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="260" includeBareGround="false" dormant="false">
+        <variable id="260" includeBareGround="true" dormant="false">
+            <standardName>Net N mineralization</standardName>
+            <longName>Net N mineralization</longName>
+            <shortName>netnmineral</shortName>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>netnmineral_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>netnmineral_yr_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>netnmineral_mo_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>netnmineral_mo_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="261" includeBareGround="false" dormant="false">
             <standardName>Nitrogen mass in vegetation</standardName>
             <longName>Nitrogen mass in vegetation</longName>
             <shortName>nVeg</shortName>
@@ -6425,7 +6479,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="261" includeBareGround="true" dormant="false">
+        <variable id="262" includeBareGround="true" dormant="false">
             <standardName>Net terrestrial N flux</standardName>
             <longName>Net terrestrial N flux</longName>
             <shortName>fNnetland</shortName>
@@ -6467,7 +6521,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="262" includeBareGround="true" dormant="false">
+        <variable id="263" includeBareGround="true" dormant="false">
             <standardName>Free-living Biological Nitrogen Fixation</standardName>
             <longName>Free-living Biological Nitrogen Fixation</longName>
             <shortName>bnf_free</shortName>
@@ -6549,6 +6603,78 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>nProduct_mo_g</nameInCode>
                 <units>kg N m$^{-2}$</units>
+            </variant>
+        </variable>
+        <variable id="266" includeBareGround="false" dormant="false">
+            <standardName>total N litterfall</standardName>
+            <longName>total N litterfall</longName>
+            <shortName>nlitr</shortName>
+            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>nlitr_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>nlitr_yr_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>nlitr_mo_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>nlitr_mo_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="267" includeBareGround="false" dormant="false">
+            <standardName>Total plant nitrogen uptake</standardName>
+            <longName>Total active+passive NH4+NO3 plant nitrogen uptake</longName>
+            <shortName>nuptake</shortName>
+            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>nuptake_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nuptake_yr</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>nuptake_yr_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>nuptake_mo_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nuptake_mo</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>nuptake_mo_t</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
     </group>

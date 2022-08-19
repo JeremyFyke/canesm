@@ -364,6 +364,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nuptakeveg_p_no3       !< passive no3- uptake for individual PFTs(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nuptakeveg_a_actl_nh4  !< actual active nh4+ uptake for individual PFTs(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nuptakeveg_a_actl_no3  !< actual active no3- uptake for individual PFTs(\f$g N/m^2 day\f$)
+    real, dimension(nlat,nmos,icc) :: nuptakeveg             !< total N uptake (active+passive, NH4+NO3) for individual PFTs (\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nleafns2sveg           !< nitrogen flux from non-structural to structural leaf pool(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nstemns2sveg           !< nitrogen flux from non-structural to structural stem pool(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nrootns2sveg           !< nitrogen flux from non-structural to structural root pool(\f$g N/m^2 day\f$)
@@ -377,6 +378,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nlitrveg_l             !< leaf N litterfall(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nlitrveg_s             !< stem N litterfall(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nlitrveg_r             !< root N litterfall(\f$g N/m^2 day\f$)
+    real, dimension(nlat,nmos,icc) :: nlitrveg               !< total N litterfall (\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: gl2bl_grass_nflux      !< N flux from ngleafmas to nbleafmas(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: c2nveg_l               !< simulated C:N ratio for leaves(\f$g C/g N\f$)
     real, dimension(nlat,nmos,icc) :: c2nveg_s               !< simulated C:N ratio for stem(\f$g C/g N\f$)
@@ -389,6 +391,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,iccp1) :: nmineralveg_humus      !< N mineralization from organic soil pool(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,iccp1) :: nimmobilveg_nh4        !< N immobilization from NH4+ pool to soilnmas(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,iccp1) :: nimmobilveg_no3        !< N immobilization from NO3- pool to soilnmas(\f$g N/m^2 day\f$)
+    real, dimension(nlat,nmos,iccp1) :: netnmineralveg         !< N mineralization (\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: nvgbiomas_veg          !< N vegetation biomass for individual PFTs(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,iccp1) :: fNnetlandveg           !< net terrestrial N flux(\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos,icc) :: redcoeff_vcmax         !< Reduction coeff. passed to the Photosynthesis subroutine
@@ -739,6 +742,7 @@ module ctemStateVars
     real, dimension(ilg,icc) :: nuptakeveg_p_no3      !< passive no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nuptakeveg_a_actl_nh4 !< actual active nh4+ uptake for individual PFTs (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nuptakeveg_a_actl_no3 !< actual active no3- uptake for individual PFTs (\f$g N/m^2 day\f$)
+    real, dimension(ilg,icc) :: nuptakeveg            !< total N uptake (active+passive, NH4+NO3) for individual PFTs (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nleafns2sveg          !< nitrogen flux from non-structural to structural leaf pool (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nstemns2sveg          !< nitrogen flux from non-structural to structural stem pool (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nrootns2sveg          !< nitrogen flux from non-structural to structural root pool (\f$g N/m^2 day\f$)
@@ -752,6 +756,7 @@ module ctemStateVars
     real, dimension(ilg,icc) :: nlitrveg_l            !< leaf N litterfall (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nlitrveg_s            !< stem N litterfall (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: nlitrveg_r            !< root N litterfall (\f$g N/m^2 day\f$)
+    real, dimension(ilg,icc) :: nlitrveg              !< total N litterfall (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: gl2bl_grass_nflux     !< N flux from ngleafmas to nbleafmas (\f$g N/m^2 day\f$)
     real, dimension(ilg,icc) :: c2nveg_l              !< simulated C:N ratio for leaves (\f$g C/g N\f$)
     real, dimension(ilg,icc) :: c2nveg_s              !< simulated C:N ratio for stem (\f$g C/g N\f$)
@@ -762,6 +767,7 @@ module ctemStateVars
     real, dimension(ilg,iccp1) :: nhumtrsveg            !< N humification for individual PFTs + bare (\f$g N/m^2 day\f$)
     real, dimension(ilg,iccp1) :: nmineralveg_litr      !< N mineralization from litter pool (\f$g N/m^2 day\f$)
     real, dimension(ilg,iccp1) :: nmineralveg_humus     !< N mineralization from organic soil pool (\f$g N/m^2 day\f$)
+    real, dimension(ilg,iccp1) :: netnmineralveg        !< N mineralization (\f$g N/m^2 day\f$)
     real, dimension(ilg,iccp1) :: nimmobilveg_nh4       !< N immobilization from NH4+ pool to soilnmas (\f$g N/m^2 day\f$)
     real, dimension(ilg,iccp1) :: nimmobilveg_no3       !< N immobilization from NO3- pool to soilnmas (\f$g N/m^2 day\f$)
     real, dimension(ilg,iccp1) :: fNnetlandveg          !< net terrestrial N flux (\f$g N/m^2 day\f$)
@@ -1055,6 +1061,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nuptake_p_no3_mo !<
     real, dimension(nlat,nmos,icc) :: nuptake_a_actl_nh4_mo !<
     real, dimension(nlat,nmos,icc) :: nuptake_a_actl_no3_mo !<
+    real, dimension(nlat,nmos,icc) :: nuptake_mo !<
     real, dimension(nlat,nmos,icc) :: nleafns2s_mo     !<
     real, dimension(nlat,nmos,icc) :: nstemns2s_mo     !<
     real, dimension(nlat,nmos,icc) :: nrootns2s_mo     !<
@@ -1068,6 +1075,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nlitr_l_mo       !<
     real, dimension(nlat,nmos,icc) :: nlitr_s_mo       !<
     real, dimension(nlat,nmos,icc) :: nlitr_r_mo       !<
+    real, dimension(nlat,nmos,icc) :: nlitr_mo       !<
     real, dimension(nlat,nmos,icc) :: gl2bl_grass_nflux_mo !<
     real, dimension(nlat,nmos,icc) :: c2n_l_mo         !<
     real, dimension(nlat,nmos,icc) :: c2n_s_mo         !<
@@ -1080,6 +1088,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,iccp1) :: nmineral_humus_mo!<
     real, dimension(nlat,nmos,iccp1) :: nimmobil_nh4_mo  !<
     real, dimension(nlat,nmos,iccp1) :: nimmobil_no3_mo  !<
+    real, dimension(nlat,nmos,iccp1) :: netnmineral_mo   !<
     real, dimension(nlat,nmos,iccp1) :: fNnetland_mo     !<
 
   end type ctem_monthly
@@ -1198,6 +1207,7 @@ module ctemStateVars
     real, dimension(nlat) :: nuptake_p_no3_mo_g !<
     real, dimension(nlat) :: nuptake_a_actl_nh4_mo_g !<
     real, dimension(nlat) :: nuptake_a_actl_no3_mo_g !<
+    real, dimension(nlat) :: nuptake_mo_g !<
     real, dimension(nlat) :: nleafns2s_mo_g     !<
     real, dimension(nlat) :: nstemns2s_mo_g     !<
     real, dimension(nlat) :: nrootns2s_mo_g     !<
@@ -1211,6 +1221,7 @@ module ctemStateVars
     real, dimension(nlat) :: nlitr_l_mo_g       !<
     real, dimension(nlat) :: nlitr_s_mo_g       !<
     real, dimension(nlat) :: nlitr_r_mo_g       !<
+    real, dimension(nlat) :: nlitr_mo_g       !<
     real, dimension(nlat) :: gl2bl_grass_nflux_mo_g !<
     real, dimension(nlat) :: c2n_l_mo_g         !<
     real, dimension(nlat) :: c2n_s_mo_g         !<
@@ -1223,6 +1234,7 @@ module ctemStateVars
     real, dimension(nlat) :: nmineral_humus_mo_g!<
     real, dimension(nlat) :: nimmobil_nh4_mo_g  !<
     real, dimension(nlat) :: nimmobil_no3_mo_g  !<
+    real, dimension(nlat) :: netnmineral_mo_g   !<
     real, dimension(nlat) :: fNnetland_mo_g     !<
 
   end type ctem_gridavg_monthly
@@ -1340,6 +1352,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nuptake_p_no3_mo_t !<
     real, dimension(nlat,nmos) :: nuptake_a_actl_nh4_mo_t !<
     real, dimension(nlat,nmos) :: nuptake_a_actl_no3_mo_t !<
+    real, dimension(nlat,nmos) :: nuptake_mo_t !<
     real, dimension(nlat,nmos) :: nleafns2s_mo_t     !<
     real, dimension(nlat,nmos) :: nstemns2s_mo_t     !<
     real, dimension(nlat,nmos) :: nrootns2s_mo_t     !<
@@ -1353,6 +1366,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nlitr_l_mo_t       !<
     real, dimension(nlat,nmos) :: nlitr_s_mo_t       !<
     real, dimension(nlat,nmos) :: nlitr_r_mo_t       !<
+    real, dimension(nlat,nmos) :: nlitr_mo_t       !<
     real, dimension(nlat,nmos) :: gl2bl_grass_nflux_mo_t !<
     real, dimension(nlat,nmos) :: c2n_l_mo_t         !<
     real, dimension(nlat,nmos) :: c2n_s_mo_t         !<
@@ -1365,6 +1379,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nmineral_humus_mo_t!<
     real, dimension(nlat,nmos) :: nimmobil_nh4_mo_t  !<
     real, dimension(nlat,nmos) :: nimmobil_no3_mo_t  !<
+    real, dimension(nlat,nmos) :: netnmineral_mo_t!<
     real, dimension(nlat,nmos) :: fNnetland_mo_t     !<
 
   end type ctem_tileavg_monthly
@@ -1470,6 +1485,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nuptake_p_no3_yr      !<
     real, dimension(nlat,nmos,icc) :: nuptake_a_actl_nh4_yr !<
     real, dimension(nlat,nmos,icc) :: nuptake_a_actl_no3_yr !<
+    real, dimension(nlat,nmos,icc) :: nuptake_yr            !<
     real, dimension(nlat,nmos,icc) :: nleafns2s_yr     !<
     real, dimension(nlat,nmos,icc) :: nstemns2s_yr     !<
     real, dimension(nlat,nmos,icc) :: nrootns2s_yr     !<
@@ -1483,6 +1499,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: nlitr_l_yr       !<
     real, dimension(nlat,nmos,icc) :: nlitr_s_yr       !<
     real, dimension(nlat,nmos,icc) :: nlitr_r_yr       !<
+    real, dimension(nlat,nmos,icc) :: nlitr_yr         !<
     real, dimension(nlat,nmos,icc) :: gl2bl_grass_nflux_yr !<
     real, dimension(nlat,nmos,icc) :: c2n_l_yr         !<
     real, dimension(nlat,nmos,icc) :: c2n_s_yr         !<
@@ -1495,6 +1512,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,iccp1) :: nmineral_humus_yr!<
     real, dimension(nlat,nmos,iccp1) :: nimmobil_nh4_yr  !<
     real, dimension(nlat,nmos,iccp1) :: nimmobil_no3_yr  !<
+    real, dimension(nlat,nmos,iccp1) :: netnmineral_yr   !<
     real, dimension(nlat,nmos,iccp1) :: fNnetland_yr     !<
 
   end type ctem_annual
@@ -1615,6 +1633,7 @@ module ctemStateVars
     real, dimension(nlat) :: nuptake_p_no3_yr_g      !<
     real, dimension(nlat) :: nuptake_a_actl_nh4_yr_g !<
     real, dimension(nlat) :: nuptake_a_actl_no3_yr_g !<
+    real, dimension(nlat) :: nuptake_yr_g !<
     real, dimension(nlat) :: nleafns2s_yr_g     !<
     real, dimension(nlat) :: nstemns2s_yr_g     !<
     real, dimension(nlat) :: nrootns2s_yr_g     !<
@@ -1628,6 +1647,7 @@ module ctemStateVars
     real, dimension(nlat) :: nlitr_l_yr_g       !<
     real, dimension(nlat) :: nlitr_s_yr_g       !<
     real, dimension(nlat) :: nlitr_r_yr_g       !<
+    real, dimension(nlat) :: nlitr_yr_g         !<
     real, dimension(nlat) :: gl2bl_grass_nflux_yr_g !<
     real, dimension(nlat) :: c2n_l_yr_g         !<
     real, dimension(nlat) :: c2n_s_yr_g         !<
@@ -1640,6 +1660,7 @@ module ctemStateVars
     real, dimension(nlat) :: nmineral_humus_yr_g!<
     real, dimension(nlat) :: nimmobil_nh4_yr_g  !<
     real, dimension(nlat) :: nimmobil_no3_yr_g  !<
+    real, dimension(nlat) :: netnmineral_yr_g!<
     real, dimension(nlat) :: fNnetland_yr_g     !<
 
   end type ctem_gridavg_annual
@@ -1757,6 +1778,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nuptake_p_no3_yr_t      !<
     real, dimension(nlat,nmos) :: nuptake_a_actl_nh4_yr_t !<
     real, dimension(nlat,nmos) :: nuptake_a_actl_no3_yr_t !<
+    real, dimension(nlat,nmos) :: nuptake_yr_t            !<
     real, dimension(nlat,nmos) :: nleafns2s_yr_t     !<
     real, dimension(nlat,nmos) :: nstemns2s_yr_t     !<
     real, dimension(nlat,nmos) :: nrootns2s_yr_t     !<
@@ -1770,6 +1792,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nlitr_l_yr_t       !<
     real, dimension(nlat,nmos) :: nlitr_s_yr_t       !<
     real, dimension(nlat,nmos) :: nlitr_r_yr_t       !<
+    real, dimension(nlat,nmos) :: nlitr_yr_t         !<
     real, dimension(nlat,nmos) :: gl2bl_grass_nflux_yr_t !<
     real, dimension(nlat,nmos) :: c2n_l_yr_t         !<
     real, dimension(nlat,nmos) :: c2n_s_yr_t         !<
@@ -1782,6 +1805,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nmineral_humus_yr_t!<
     real, dimension(nlat,nmos) :: nimmobil_nh4_yr_t  !<
     real, dimension(nlat,nmos) :: nimmobil_no3_yr_t  !<
+    real, dimension(nlat,nmos) :: netnmineral_yr_t   !<
     real, dimension(nlat,nmos) :: fNnetland_yr_t     !<
 
   end type ctem_tileavg_annual
@@ -1943,6 +1967,7 @@ contains
     vrot%nuptakeveg_p_no3 = 0.0
     vrot%nuptakeveg_a_actl_nh4 = 0.0
     vrot%nuptakeveg_a_actl_no3 = 0.0
+    vrot%nuptakeveg = 0.0
     vrot%nallocveg_l = 0.0
     vrot%nallocveg_s = 0.0
     vrot%nallocveg_r = 0.0
@@ -1957,6 +1982,7 @@ contains
     vrot%nlitrveg_l = 0.0
     vrot%nlitrveg_s = 0.0
     vrot%nlitrveg_r = 0.0
+    vrot%nlitrveg   = 0.0
     vrot%c2nveg_l = 0.0
     vrot%c2nveg_s = 0.0
     vrot%c2nveg_r = 0.0
@@ -1999,6 +2025,7 @@ contains
     vrot%nmineralveg_humus = 0.0
     vrot%nimmobilveg_nh4 = 0.0
     vrot%nimmobilveg_no3 = 0.0
+    vrot%netnmineralveg  = 0.0
     vrot%fNnetlandveg = 0.0
     vrot%redcoeff_vcmax = 0.0
     vrot%twarmm = 0.0
@@ -2245,6 +2272,7 @@ contains
       ctem_grd_mo%nuptake_p_no3_mo_g(i) = 0.0
       ctem_grd_mo%nuptake_a_actl_nh4_mo_g(i) = 0.0
       ctem_grd_mo%nuptake_a_actl_no3_mo_g(i) = 0.0
+      ctem_grd_mo%nuptake_mo_g(i) = 0.0
       ctem_grd_mo%nalloc_l_mo_g(i) = 0.0
       ctem_grd_mo%nalloc_s_mo_g(i) = 0.0
       ctem_grd_mo%nalloc_r_mo_g(i) = 0.0
@@ -2258,6 +2286,7 @@ contains
       ctem_grd_mo%nlitr_l_mo_g(i) = 0.0
       ctem_grd_mo%nlitr_s_mo_g(i) = 0.0
       ctem_grd_mo%nlitr_r_mo_g(i) = 0.0
+      ctem_grd_mo%nlitr_mo_g(i) = 0.0
       ctem_grd_mo%gl2bl_grass_nflux_mo_g(i) = 0.0
       ! ctem_grd_mo%c2n_l_mo_g(i) = 0.0
       ! ctem_grd_mo%c2n_s_mo_g(i) = 0.0
@@ -2268,6 +2297,7 @@ contains
       ctem_grd_mo%nhumtrs_mo_g(i) = 0.0
       ctem_grd_mo%nmineral_litr_mo_g(i) = 0.0
       ctem_grd_mo%nmineral_humus_mo_g(i) = 0.0
+      ctem_grd_mo%netnmineral_mo_g(i) = 0.0
       ctem_grd_mo%nimmobil_nh4_mo_g(i) = 0.0
       ctem_grd_mo%nimmobil_no3_mo_g(i) = 0.0
       ctem_grd_mo%fNnetland_mo_g(i) = 0.0
@@ -2346,6 +2376,7 @@ contains
         ctem_tile_mo%nuptake_p_no3_mo_t(i,m) = 0.0
         ctem_tile_mo%nuptake_a_actl_nh4_mo_t(i,m) = 0.0
         ctem_tile_mo%nuptake_a_actl_no3_mo_t(i,m) = 0.0
+        ctem_tile_mo%nuptake_mo_t(i,m) = 0.0
         ctem_tile_mo%nalloc_l_mo_t(i,m) = 0.0
         ctem_tile_mo%nalloc_s_mo_t(i,m) = 0.0
         ctem_tile_mo%nalloc_r_mo_t(i,m) = 0.0
@@ -2359,6 +2390,7 @@ contains
         ctem_tile_mo%nlitr_l_mo_t(i,m) = 0.0
         ctem_tile_mo%nlitr_s_mo_t(i,m) = 0.0
         ctem_tile_mo%nlitr_r_mo_t(i,m) = 0.0
+        ctem_tile_mo%nlitr_mo_t(i,m) = 0.0
         ctem_tile_mo%gl2bl_grass_nflux_mo_t(i,m) = 0.0
         ctem_tile_mo%c2n_l_mo_t(i,m) = 0.0
         ctem_tile_mo%c2n_s_mo_t(i,m) = 0.0
@@ -2369,6 +2401,7 @@ contains
         ctem_tile_mo%nhumtrs_mo_t(i,m) = 0.0
         ctem_tile_mo%nmineral_litr_mo_t(i,m) = 0.0
         ctem_tile_mo%nmineral_humus_mo_t(i,m) = 0.0
+        ctem_tile_mo%netnmineral_mo_t(i,m) = 0.0
         ctem_tile_mo%nimmobil_nh4_mo_t(i,m) = 0.0
         ctem_tile_mo%nimmobil_no3_mo_t(i,m) = 0.0
         ctem_tile_mo%fNnetland_mo_t(i,m) = 0.0
@@ -2433,6 +2466,7 @@ contains
           ctem_mo%nuptake_p_no3_mo(i,m,j) = 0.0
           ctem_mo%nuptake_a_actl_nh4_mo(i,m,j) = 0.0
           ctem_mo%nuptake_a_actl_no3_mo(i,m,j) = 0.0
+          ctem_mo%nuptake_mo(i,m,j) = 0.0
           ctem_mo%nalloc_l_mo(i,m,j) = 0.0
           ctem_mo%nalloc_s_mo(i,m,j) = 0.0
           ctem_mo%nalloc_r_mo(i,m,j) = 0.0
@@ -2446,6 +2480,7 @@ contains
           ctem_mo%nlitr_l_mo(i,m,j) = 0.0
           ctem_mo%nlitr_s_mo(i,m,j) = 0.0
           ctem_mo%nlitr_r_mo(i,m,j) = 0.0
+          ctem_mo%nlitr_mo(i,m,j) = 0.0
           ctem_mo%gl2bl_grass_nflux_mo(i,m,j) = 0.0
           ctem_mo%c2n_l_mo(i,m,j) = 0.0
           ctem_mo%c2n_s_mo(i,m,j) = 0.0
@@ -2456,6 +2491,7 @@ contains
           ctem_mo%nhumtrs_mo(i,m,j) = 0.0
           ctem_mo%nmineral_litr_mo(i,m,j) = 0.0
           ctem_mo%nmineral_humus_mo(i,m,j) = 0.0
+          ctem_mo%netnmineral_mo(i,m,j) = 0.0
           ctem_mo%nimmobil_nh4_mo(i,m,j) = 0.0
           ctem_mo%nimmobil_no3_mo(i,m,j) = 0.0
           ctem_mo%fNnetland_mo(i,m,j) = 0.0
@@ -2488,6 +2524,7 @@ contains
         ctem_mo%nhumtrs_mo(i,m,iccp1) = 0.0
         ctem_mo%nmineral_litr_mo(i,m,iccp1) = 0.0
         ctem_mo%nmineral_humus_mo(i,m,iccp1) = 0.0
+        ctem_mo%netnmineral_mo(i,m,iccp1) = 0.0
         ctem_mo%nimmobil_nh4_mo(i,m,iccp1) = 0.0
         ctem_mo%nimmobil_no3_mo(i,m,iccp1) = 0.0
         ctem_mo%fNnetland_mo(i,m,iccp1) = 0.0
@@ -2632,6 +2669,7 @@ contains
       ctem_grd_yr%nuptake_p_no3_yr_g(i) = 0.0
       ctem_grd_yr%nuptake_a_actl_nh4_yr_g(i) = 0.0
       ctem_grd_yr%nuptake_a_actl_no3_yr_g(i) = 0.0
+      ctem_grd_yr%nuptake_yr_g(i) = 0.0
       ctem_grd_yr%nalloc_l_yr_g(i) = 0.0
       ctem_grd_yr%nalloc_s_yr_g(i) = 0.0
       ctem_grd_yr%nalloc_r_yr_g(i) = 0.0
@@ -2645,10 +2683,12 @@ contains
       ctem_grd_yr%nlitr_l_yr_g(i) = 0.0
       ctem_grd_yr%nlitr_s_yr_g(i) = 0.0
       ctem_grd_yr%nlitr_r_yr_g(i) = 0.0
+      ctem_grd_yr%nlitr_yr_g(i) = 0.0
       ctem_grd_yr%gl2bl_grass_nflux_yr_g(i) = 0.0
       ctem_grd_yr%nhumtrs_yr_g(i) = 0.0
       ctem_grd_yr%nmineral_litr_yr_g(i) = 0.0
       ctem_grd_yr%nmineral_humus_yr_g(i) = 0.0
+      ctem_grd_yr%netnmineral_yr_g(i) = 0.0
       ctem_grd_yr%nimmobil_nh4_yr_g(i) = 0.0
       ctem_grd_yr%nimmobil_no3_yr_g(i) = 0.0
       ctem_grd_yr%fNnetland_yr_g(i) = 0.0
@@ -2762,6 +2802,7 @@ contains
         ctem_tile_yr%nuptake_p_no3_yr_t(i,m) = 0.0
         ctem_tile_yr%nuptake_a_actl_nh4_yr_t(i,m) = 0.0
         ctem_tile_yr%nuptake_a_actl_no3_yr_t(i,m) = 0.0
+        ctem_tile_yr%nuptake_yr_t(i,m) = 0.0
         ctem_tile_yr%nalloc_l_yr_t(i,m) = 0.0
         ctem_tile_yr%nalloc_s_yr_t(i,m) = 0.0
         ctem_tile_yr%nalloc_r_yr_t(i,m) = 0.0
@@ -2775,10 +2816,12 @@ contains
         ctem_tile_yr%nlitr_l_yr_t(i,m) = 0.0
         ctem_tile_yr%nlitr_s_yr_t(i,m) = 0.0
         ctem_tile_yr%nlitr_r_yr_t(i,m) = 0.0
+        ctem_tile_yr%nlitr_yr_t(i,m) = 0.0
         ctem_tile_yr%gl2bl_grass_nflux_yr_t(i,m) = 0.0
         ctem_tile_yr%nhumtrs_yr_t(i,m) = 0.0
         ctem_tile_yr%nmineral_litr_yr_t(i,m) = 0.0
         ctem_tile_yr%nmineral_humus_yr_t(i,m) = 0.0
+        ctem_tile_yr%netnmineral_yr_t(i,m) = 0.0
         ctem_tile_yr%nimmobil_nh4_yr_t(i,m) = 0.0
         ctem_tile_yr%nimmobil_no3_yr_t(i,m) = 0.0
         ctem_tile_yr%fNnetland_yr_t(i,m) = 0.0
@@ -2878,6 +2921,7 @@ contains
           ctem_yr%nuptake_p_no3_yr(i,m,j) = 0.0
           ctem_yr%nuptake_a_actl_nh4_yr(i,m,j) = 0.0
           ctem_yr%nuptake_a_actl_no3_yr(i,m,j) = 0.0
+          ctem_yr%nuptake_yr(i,m,j) = 0.0
           ctem_yr%nalloc_l_yr(i,m,j) = 0.0
           ctem_yr%nalloc_s_yr(i,m,j) = 0.0
           ctem_yr%nalloc_r_yr(i,m,j) = 0.0
@@ -2891,10 +2935,12 @@ contains
           ctem_yr%nlitr_l_yr(i,m,j) = 0.0
           ctem_yr%nlitr_s_yr(i,m,j) = 0.0
           ctem_yr%nlitr_r_yr(i,m,j) = 0.0
+          ctem_yr%nlitr_yr(i,m,j) = 0.0
           ctem_yr%gl2bl_grass_nflux_yr(i,m,j) = 0.0
           ctem_yr%nhumtrs_yr(i,m,j) = 0.0
           ctem_yr%nmineral_litr_yr(i,m,j) = 0.0
           ctem_yr%nmineral_humus_yr(i,m,j) = 0.0
+          ctem_yr%netnmineral_yr(i,m,j) = 0.0
           ctem_yr%nimmobil_nh4_yr(i,m,j) = 0.0
           ctem_yr%nimmobil_no3_yr(i,m,j) = 0.0
           ctem_yr%fNnetland_yr(i,m,j) = 0.0
@@ -2940,6 +2986,7 @@ contains
         ctem_yr%nhumtrs_yr(i,m,iccp1) = 0.0
         ctem_yr%nmineral_litr_yr(i,m,iccp1) = 0.0
         ctem_yr%nmineral_humus_yr(i,m,iccp1) = 0.0
+        ctem_yr%netnmineral_yr(i,m,iccp1) = 0.0
         ctem_yr%nimmobil_nh4_yr(i,m,iccp1) = 0.0
         ctem_yr%nimmobil_no3_yr(i,m,iccp1) = 0.0
         ctem_yr%fNnetland_yr(i,m,iccp1) = 0.0
@@ -3205,6 +3252,7 @@ contains
     print *, 'nuptakeveg_p_no3 ', vrot%nuptakeveg_p_no3
     print *, 'nuptakeveg_a_actl_nh4 ', vrot%nuptakeveg_a_actl_nh4
     print *, 'nuptakeveg_a_actl_no3 ', vrot%nuptakeveg_a_actl_no3
+    print *, 'nuptakeveg ', vrot%nuptakeveg
     print *, 'nleafns2sveg ', vrot%nleafns2sveg
     print *, 'nstemns2sveg ', vrot%nstemns2sveg
     print *, 'nrootns2sveg ', vrot%nrootns2sveg
@@ -3218,6 +3266,7 @@ contains
     print *, 'nlitrveg_l ', vrot%nlitrveg_l
     print *, 'nlitrveg_s ', vrot%nlitrveg_s
     print *, 'nlitrveg_r ', vrot%nlitrveg_r
+    print *, 'nlitrveg ', vrot%nlitrveg
     print *, 'gl2bl_grass_nflux ', vrot%gl2bl_grass_nflux
     print *, 'c2nveg_l ', vrot%c2nveg_l
     print *, 'c2nveg_s ', vrot%c2nveg_s
@@ -3228,6 +3277,7 @@ contains
     print *, 'nhumtrsveg ', vrot%nhumtrsveg
     print *, 'nmineralveg_litr ', vrot%nmineralveg_litr
     print *, 'nmineralveg_humus ', vrot%nmineralveg_humus
+    print *, 'netnmineralveg ', vrot%netnmineralveg
     print *, 'nimmobilveg_nh4 ', vrot%nimmobilveg_nh4
     print *, 'nimmobilveg_no3 ', vrot%nimmobilveg_no3
     print *, 'nvgbiomas_veg ', vrot%nvgbiomas_veg
@@ -3508,6 +3558,7 @@ contains
     print *, 'nuptakeveg_p_no3 ', vgat%nuptakeveg_p_no3
     print *, 'nuptakeveg_a_actl_nh4 ', vgat%nuptakeveg_a_actl_nh4
     print *, 'nuptakeveg_a_actl_no3 ', vgat%nuptakeveg_a_actl_no3
+    print *, 'nuptakeveg ', vgat%nuptakeveg
     print *, 'nleafns2sveg ', vgat%nleafns2sveg
     print *, 'nstemns2sveg ', vgat%nstemns2sveg
     print *, 'nrootns2sveg ', vgat%nrootns2sveg
@@ -3521,6 +3572,7 @@ contains
     print *, 'nlitrveg_l ', vgat%nlitrveg_l
     print *, 'nlitrveg_s ', vgat%nlitrveg_s
     print *, 'nlitrveg_r ', vgat%nlitrveg_r
+    print *, 'nlitrveg ', vgat%nlitrveg
     print *, 'gl2bl_grass_nflux ', vgat%gl2bl_grass_nflux
     print *, 'c2nveg_l ', vgat%c2nveg_l
     print *, 'c2nveg_s ', vgat%c2nveg_s
@@ -3531,6 +3583,7 @@ contains
     print *, 'nhumtrsveg ', vgat%nhumtrsveg
     print *, 'nmineralveg_litr ', vgat%nmineralveg_litr
     print *, 'nmineralveg_humus ', vgat%nmineralveg_humus
+    print *, 'netnmineralveg ', vgat%netnmineralveg
     print *, 'nimmobilveg_nh4 ', vgat%nimmobilveg_nh4
     print *, 'nimmobilveg_no3 ', vgat%nimmobilveg_no3
     print *, 'fNnetlandveg ', vgat%fNnetlandveg
@@ -3755,6 +3808,7 @@ contains
     print *, 'nuptake_p_no3_mo ', ctem_mo%nuptake_p_no3_mo
     print *, 'nuptake_a_actl_nh4_mo ', ctem_mo%nuptake_a_actl_nh4_mo
     print *, 'nuptake_a_actl_no3_mo ', ctem_mo%nuptake_a_actl_no3_mo
+    print *, 'nuptake_mo ', ctem_mo%nuptake_mo
     print *, 'nleafns2s_mo ', ctem_mo%nleafns2s_mo
     print *, 'nstemns2s_mo ', ctem_mo%nstemns2s_mo
     print *, 'nrootns2s_mo ', ctem_mo%nrootns2s_mo
@@ -3768,6 +3822,7 @@ contains
     print *, 'nlitr_l_mo ', ctem_mo%nlitr_l_mo
     print *, 'nlitr_s_mo ', ctem_mo%nlitr_s_mo
     print *, 'nlitr_r_mo ', ctem_mo%nlitr_r_mo
+    print *, 'nlitr_mo ', ctem_mo%nlitr_mo
     print *, 'gl2bl_grass_nflux_mo ', ctem_mo%gl2bl_grass_nflux_mo
     print *, 'c2n_l_mo ', ctem_mo%c2n_l_mo
     print *, 'c2n_s_mo ', ctem_mo%c2n_s_mo
@@ -3778,6 +3833,7 @@ contains
     print *, 'nhumtrs_mo ', ctem_mo%nhumtrs_mo
     print *, 'nmineral_litr_mo ', ctem_mo%nmineral_litr_mo
     print *, 'nmineral_humus_mo ', ctem_mo%nmineral_humus_mo
+    print *, 'netnmineral_mo ', ctem_mo%netnmineral_mo
     print *, 'nimmobil_nh4_mo ', ctem_mo%nimmobil_nh4_mo
     print *, 'nimmobil_no3_mo ', ctem_mo%nimmobil_no3_mo
     print *, 'fNnetland_mo ', ctem_mo%fNnetland_mo
@@ -3880,6 +3936,7 @@ contains
     print *, 'nuptake_p_no3_mo_g ', ctem_grd_mo%nuptake_p_no3_mo_g
     print *, 'nuptake_a_actl_nh4_mo_g ', ctem_grd_mo%nuptake_a_actl_nh4_mo_g
     print *, 'nuptake_a_actl_no3_mo_g ', ctem_grd_mo%nuptake_a_actl_no3_mo_g
+    print *, 'nuptake_mo_g ', ctem_grd_mo%nuptake_mo_g
     print *, 'nleafns2s_mo_g ', ctem_grd_mo%nleafns2s_mo_g
     print *, 'nstemns2s_mo_g ', ctem_grd_mo%nstemns2s_mo_g
     print *, 'nrootns2s_mo_g ', ctem_grd_mo%nrootns2s_mo_g
@@ -3893,6 +3950,7 @@ contains
     print *, 'nlitr_l_mo_g ', ctem_grd_mo%nlitr_l_mo_g
     print *, 'nlitr_s_mo_g ', ctem_grd_mo%nlitr_s_mo_g
     print *, 'nlitr_r_mo_g ', ctem_grd_mo%nlitr_r_mo_g
+    print *, 'nlitr_mo_g ', ctem_grd_mo%nlitr_mo_g
     print *, 'gl2bl_grass_nflux_mo_g ', ctem_grd_mo%gl2bl_grass_nflux_mo_g
     print *, 'c2n_l_mo_g ', ctem_grd_mo%c2n_l_mo_g
     print *, 'c2n_s_mo_g ', ctem_grd_mo%c2n_s_mo_g
@@ -3903,6 +3961,7 @@ contains
     print *, 'nhumtrs_mo_g ', ctem_grd_mo%nhumtrs_mo_g
     print *, 'nmineral_litr_mo_g ', ctem_grd_mo%nmineral_litr_mo_g
     print *, 'nmineral_humus_mo_g ', ctem_grd_mo%nmineral_humus_mo_g
+    print *, 'netnmineral_mo_g ', ctem_grd_mo%netnmineral_mo_g
     print *, 'nimmobil_nh4_mo_g ', ctem_grd_mo%nimmobil_nh4_mo_g
     print *, 'nimmobil_no3_mo_g ', ctem_grd_mo%nimmobil_no3_mo_g
     print *, 'fNnetland_mo_g ', ctem_grd_mo%fNnetland_mo_g
@@ -4004,6 +4063,7 @@ contains
     print *, 'nuptake_p_no3_mo_t ', ctem_tile_mo%nuptake_p_no3_mo_t
     print *, 'nuptake_a_actl_nh4_mo_t ', ctem_tile_mo%nuptake_a_actl_nh4_mo_t
     print *, 'nuptake_a_actl_no3_mo_t ', ctem_tile_mo%nuptake_a_actl_no3_mo_t
+    print *, 'nuptake_mo_t ', ctem_tile_mo%nuptake_mo_t
     print *, 'nleafns2s_mo_t ', ctem_tile_mo%nleafns2s_mo_t
     print *, 'nstemns2s_mo_t ', ctem_tile_mo%nstemns2s_mo_t
     print *, 'nrootns2s_mo_t ', ctem_tile_mo%nrootns2s_mo_t
@@ -4017,6 +4077,7 @@ contains
     print *, 'nlitr_l_mo_t ', ctem_tile_mo%nlitr_l_mo_t
     print *, 'nlitr_s_mo_t ', ctem_tile_mo%nlitr_s_mo_t
     print *, 'nlitr_r_mo_t ', ctem_tile_mo%nlitr_r_mo_t
+    print *, 'nlitr_mo_t ', ctem_tile_mo%nlitr_mo_t
     print *, 'gl2bl_grass_nflux_mo_t ', ctem_tile_mo%gl2bl_grass_nflux_mo_t
     print *, 'c2n_l_mo_t ', ctem_tile_mo%c2n_l_mo_t
     print *, 'c2n_s_mo_t ', ctem_tile_mo%c2n_s_mo_t
@@ -4027,6 +4088,7 @@ contains
     print *, 'nhumtrs_mo_t ', ctem_tile_mo%nhumtrs_mo_t
     print *, 'nmineral_litr_mo_t ', ctem_tile_mo%nmineral_litr_mo_t
     print *, 'nmineral_humus_mo_t ', ctem_tile_mo%nmineral_humus_mo_t
+    print *, 'netnmineral_mo_t ', ctem_tile_mo%netnmineral_mo_t
     print *, 'nimmobil_nh4_mo_t ', ctem_tile_mo%nimmobil_nh4_mo_t
     print *, 'nimmobil_no3_mo_t ', ctem_tile_mo%nimmobil_no3_mo_t
     print *, 'fNnetland_mo_t ', ctem_tile_mo%fNnetland_mo_t
@@ -4117,6 +4179,7 @@ contains
     print *, 'nuptake_p_no3_yr ', ctem_yr%nuptake_p_no3_yr
     print *, 'nuptake_a_actl_nh4_yr ', ctem_yr%nuptake_a_actl_nh4_yr
     print *, 'nuptake_a_actl_no3_yr ', ctem_yr%nuptake_a_actl_no3_yr
+    print *, 'nuptake_yr ', ctem_yr%nuptake_yr
     print *, 'nleafns2s_yr ', ctem_yr%nleafns2s_yr
     print *, 'nstemns2s_yr ', ctem_yr%nstemns2s_yr
     print *, 'nrootns2s_yr ', ctem_yr%nrootns2s_yr
@@ -4130,6 +4193,7 @@ contains
     print *, 'nlitr_l_yr ', ctem_yr%nlitr_l_yr
     print *, 'nlitr_s_yr ', ctem_yr%nlitr_s_yr
     print *, 'nlitr_r_yr ', ctem_yr%nlitr_r_yr
+    print *, 'nlitr_yr ', ctem_yr%nlitr_yr
     print *, 'gl2bl_grass_nflux_yr ', ctem_yr%gl2bl_grass_nflux_yr
     print *, 'c2n_l_yr ', ctem_yr%c2n_l_yr
     print *, 'c2n_s_yr ', ctem_yr%c2n_s_yr
@@ -4140,6 +4204,7 @@ contains
     print *, 'nhumtrs_yr ', ctem_yr%nhumtrs_yr
     print *, 'nmineral_litr_yr ', ctem_yr%nmineral_litr_yr
     print *, 'nmineral_humus_yr ', ctem_yr%nmineral_humus_yr
+    print *, 'netnmineral_yr ', ctem_yr%netnmineral_yr
     print *, 'nimmobil_nh4_yr ', ctem_yr%nimmobil_nh4_yr
     print *, 'nimmobil_no3_yr ', ctem_yr%nimmobil_no3_yr
     print *, 'fNnetland_yr ', ctem_yr%fNnetland_yr
@@ -4156,6 +4221,7 @@ contains
     print *, 'nuptake_p_no3_yr_g ', ctem_grd_yr%nuptake_p_no3_yr_g
     print *, 'nuptake_a_actl_nh4_yr_g ', ctem_grd_yr%nuptake_a_actl_nh4_yr_g
     print *, 'nuptake_a_actl_no3_yr_g ', ctem_grd_yr%nuptake_a_actl_no3_yr_g
+    print *, 'nuptake_yr_g ', ctem_grd_yr%nuptake_yr_g
     print *, 'nleafns2s_yr_g ', ctem_grd_yr%nleafns2s_yr_g
     print *, 'nstemns2s_yr_g ', ctem_grd_yr%nstemns2s_yr_g
     print *, 'nrootns2s_yr_g ', ctem_grd_yr%nrootns2s_yr_g
@@ -4169,6 +4235,7 @@ contains
     print *, 'nlitr_l_yr_g ', ctem_grd_yr%nlitr_l_yr_g
     print *, 'nlitr_s_yr_g ', ctem_grd_yr%nlitr_s_yr_g
     print *, 'nlitr_r_yr_g ', ctem_grd_yr%nlitr_r_yr_g
+    print *, 'nlitr_yr_g ', ctem_grd_yr%nlitr_yr_g
     print *, 'gl2bl_grass_nflux_yr_g ', ctem_grd_yr%gl2bl_grass_nflux_yr_g
     print *, 'c2n_l_yr_g ', ctem_grd_yr%c2n_l_yr_g
     print *, 'c2n_s_yr_g ', ctem_grd_yr%c2n_s_yr_g
@@ -4179,6 +4246,7 @@ contains
     print *, 'nhumtrs_yr_g ', ctem_grd_yr%nhumtrs_yr_g
     print *, 'nmineral_litr_yr_g ', ctem_grd_yr%nmineral_litr_yr_g
     print *, 'nmineral_humus_yr_g ', ctem_grd_yr%nmineral_humus_yr_g
+    print *, 'netnmineral_yr_g ', ctem_grd_yr%netnmineral_yr_g
     print *, 'nimmobil_nh4_yr_g ', ctem_grd_yr%nimmobil_nh4_yr_g
     print *, 'nimmobil_no3_yr_g ', ctem_grd_yr%nimmobil_no3_yr_g
     print *, 'fNnetland_yr_g ', ctem_grd_yr%fNnetland_yr_g
@@ -4280,6 +4348,7 @@ contains
     print *, 'nuptake_p_no3_yr_t ', ctem_tile_yr%nuptake_p_no3_yr_t
     print *, 'nuptake_a_actl_nh4_yr_t ', ctem_tile_yr%nuptake_a_actl_nh4_yr_t
     print *, 'nuptake_a_actl_no3_yr_t ', ctem_tile_yr%nuptake_a_actl_no3_yr_t
+    print *, 'nuptake_yr_t ', ctem_tile_yr%nuptake_yr_t
     print *, 'nleafns2s_yr_t ', ctem_tile_yr%nleafns2s_yr_t
     print *, 'nstemns2s_yr_t ', ctem_tile_yr%nstemns2s_yr_t
     print *, 'nrootns2s_yr_t ', ctem_tile_yr%nrootns2s_yr_t
@@ -4293,6 +4362,7 @@ contains
     print *, 'nlitr_l_yr_t ', ctem_tile_yr%nlitr_l_yr_t
     print *, 'nlitr_s_yr_t ', ctem_tile_yr%nlitr_s_yr_t
     print *, 'nlitr_r_yr_t ', ctem_tile_yr%nlitr_r_yr_t
+    print *, 'nlitr_yr_t ', ctem_tile_yr%nlitr_yr_t
     print *, 'gl2bl_grass_nflux_yr_t ', ctem_tile_yr%gl2bl_grass_nflux_yr_t
     print *, 'c2n_l_yr_t ', ctem_tile_yr%c2n_l_yr_t
     print *, 'c2n_s_yr_t ', ctem_tile_yr%c2n_s_yr_t
@@ -4303,6 +4373,7 @@ contains
     print *, 'nhumtrs_yr_t ', ctem_tile_yr%nhumtrs_yr_t
     print *, 'nmineral_litr_yr_t ', ctem_tile_yr%nmineral_litr_yr_t
     print *, 'nmineral_humus_yr_t ', ctem_tile_yr%nmineral_humus_yr_t
+    print *, 'netnmineral_yr_t ', ctem_tile_yr%netnmineral_yr_t
     print *, 'nimmobil_nh4_yr_t ', ctem_tile_yr%nimmobil_nh4_yr_t
     print *, 'nimmobil_no3_yr_t ', ctem_tile_yr%nimmobil_no3_yr_t
     print *, 'fNnetland_yr_t ', ctem_tile_yr%fNnetland_yr_t
