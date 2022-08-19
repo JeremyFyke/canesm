@@ -914,64 +914,63 @@ contains
     ! Check that the THIC and THLQ values are set to zero for soil layers
     ! that are non-permeable (bedrock).
      do i = 1,nlat
-       do j = 1,nmos
-         do m = 1,ignd - 1
-           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) >= SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
-             if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
-               if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
-                   any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
-                   any(THICROT(i,j,m+2:ignd) > zero)) then
-                  write(*,*)' '
-                  write(*,*)'For ground layer ',m+2,' in tile ',j,' and onwards ...'
-                  write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
-                  write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
-                  write(*,*)' '
-                  SANDROT(i,j,m+2:ignd) = -3.0
-                  CLAYROT(i,j,m+2:ignd) = -3.0
-                  ORGMROT(i,j,m+2:ignd) = -3.0
-                  THLQROT(i,j,m+2:ignd) = 0.
-                  THICROT(i,j,m+2:ignd) = 0.
-               end if 
-             endif 
-             exit
-           end if
-         end do
-       end do
+      do j = 1,nmos
+        if (FAREROT(i,j) > zero) then !  only operate on tiles in use.
+          do m = 1,ignd - 1
+            if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) >= SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
+                if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
+                    any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
+                    any(THICROT(i,j,m+2:ignd) > zero)) then
+                    write(*,*)' '
+                    write(*,*)'For ground layer ',m+2,' in tile ',j,' and onwards ...'
+                    write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+                    write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+                    write(*,*)' '
+                    SANDROT(i,j,m+2:ignd) = -3.0
+                    CLAYROT(i,j,m+2:ignd) = -3.0
+                    ORGMROT(i,j,m+2:ignd) = -3.0
+                    THLQROT(i,j,m+2:ignd) = 0.
+                    THICROT(i,j,m+2:ignd) = 0.
+                end if 
+              end if 
+              exit
+            end if
+          end do
+        else ! this tile is not in use, set the values to 0 so that the model won't do an NAN operations in soilProperties.
+             ! the model will otherwise ignore this tile in other operations. 
+          SANDROT(i,j,:) = 0.
+          CLAYROT(i,j,:) = 0.
+          ORGMROT(i,j,:) = 0.
+          THLQROT(i,j,:) = 0.
+          THICROT(i,j,:) = 0.
+        end if 
+      end do
      end do
 
     if (ctem_on) then
 
       grclarearow = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
 
-      ! FLAG: grclarearow is now gathered to grclarea
-      !do i = 1,nmos
-      !  grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
-      !end do
-
       slopefrac = ncGet3DVar(initid, 'slopefrac', start = [lonIndex,latIndex,1,1], count = [1,1,8,nmos], format = [nlat,nmos,8])
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       litrmsmoss = ncGet2DVar(initid, 'litrmsmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-
       peatSoilC = ncGet2DVar(initid, 'peatSoilC', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmas_NSrow = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmassrow  = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lygleafmasmaxrow = ncGet3DVar(initid, 'lygleafmasmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !stemmassrow = ncGet3DVar(initid, 'stemmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmass_NSrow = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmasssrow = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lystemmassmaxrow = ncGet3DVar(initid, 'lystemmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmass_NSrow = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmasssrow = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lyrootmassmaxrow = ncGet3DVar(initid, 'lyrootmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      !flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
