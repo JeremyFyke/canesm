@@ -915,7 +915,7 @@ contains
      do i = 1,nlat
        do j = 1,nmos
          do m = 1,ignd - 1
-           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) >= SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
                if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
                    any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
@@ -1767,7 +1767,11 @@ contains
         ! We read in only the suggested year of daily inputs
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        else 
+          lastDOY = 365
+        end if 
 
         allocate(LGHTFromFile(lastDOY))
         LGHTFromFile = ncGet1DVar(lghtid,trim(lghtVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -1900,7 +1904,11 @@ contains
         ! We read in only the suggested year's worth of daily data
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        else  
+          lastDOY = 365
+        end if 
 
         allocate(OBSWETFFromFile(lastDOY))
         OBSWETFFromFile = ncGet1DVar(obswetid,trim(obswetVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -2507,7 +2515,7 @@ contains
 
     metDone = .false.
     laststepyr = iyear
-
+    
     ! Find the timestep info from the array already read in.
     theTime =  parseTimeStamp(metTime(metTimeIndex))
 
@@ -2529,7 +2537,7 @@ contains
     dom = theTime(3)
     dayfrac = theTime(4)
     iday = int(theTime(5))
-
+    
     !> The dayfrac can then be parsed to give the hour and minute.
     numsteps = nint(dayfrac * 24. / (delt / 3600.))
     stepPerHour = nint(3600./delt)
@@ -2550,6 +2558,7 @@ contains
     PREROW(i)   = metPre(metTimeIndex)
     TAROW(i)    = metTa(metTimeIndex) ! This is converted from the read-in degree C to K in main_driver !
     QAROW(i)    = metQa(metTimeIndex)
+    
     ! To prevent a divide by zero in atmosphericVarsCalc, we set this lower limit on the specific humidity.
     if (QAROW(i) == 0.) then
       QAROW(i) = 1.E-6
@@ -2559,6 +2568,19 @@ contains
 
     UVROW(i)    = metUv(metTimeIndex)
     PRESROW(i)  = metPres(metTimeIndex)
+
+    ! Sanity check the values read in. This is in C so > 100 or < -100 is unreasonable.
+    if (TAROW(i) > 100. .or. TAROW(i) < -100.) then
+      print*,'TAROW as read in by updateMet is unreasonable: ',TAROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
+
+    ! Sanity check the values read in. This is mm/s so > 100 mm/s or a negative value is unreasonable.
+    ! World record is apparently 38mm in 1 min.
+    if (PREROW(i) > 100. .or. PREROW(i) < 0.) then
+      print*,'PREROW as read in by updateMet is unreasonable: ',PREROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
 
     !> If the end of the timeseries is reached, change the metDone switch to true.
     if (metTimeIndex ==  size(metTime)) metDone = .true.

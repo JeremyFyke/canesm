@@ -1210,6 +1210,7 @@ contains
     FTABLE_MAX_MO     => class_out%FTABLE_MAX_MO,       & !< real, dimension(:) : 
     GROUNDEVAP        => class_out%GROUNDEVAP,          & !< real, dimension(:) : 
     CANOPYEVAP        => class_out%CANOPYEVAP,          & !< real, dimension(:) : 
+    EVSPSBL_MO        => class_out%EVSPSBL_MO,          & !< real, dimension(:) : 
     ALTOTACC_MO       => class_out%ALTOTACC_MO,         & !< real, dimension(:) : 
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
@@ -3650,6 +3651,12 @@ contains
       fProductDecomp_mo_t(i,m) = fProductDecomp_mo_t(i,m) &
                                 + (soilcresvegrow(i,m,iccp2,1) + litresvegrow(i,m,iccp2,1)) * oneOverDPM
 
+      ! NOTE: NBP is a special case here. The LUC product pool contributions are not
+      ! per PFT, they exist uniformly across a tile, so they are not inclued in the
+      ! nbp_mo calculation. Instead we need to use the nbp, not nbpveg variable
+      ! for per tile and per gridcell outputting.
+      nbp_mo_t(i,m) = nbp_mo_t(i,m) + nbprow(i,m) * oneOverDPM
+
     end do ! loop 863 ! m
 
     do nt = 1,nmon
@@ -3984,11 +3991,6 @@ contains
             soilcres_mo_t(i,m,k) = soilcres_mo_t(i,m,k) + soilcres_mo(i,m,iccp1,k) * barefrac
           end do
 
-          ! NOTE: NBP is a special case here. The LUC product pool contributions are not
-          ! per PFT, they exist uniformly across a tile, so they are not inclued in the
-          ! nbp_mo calculation. Instead we need to use the nbp, not nbpveg variable
-          ! for per tile and per gridcell outputting.
-          nbp_mo_t(i,m) = nbprow(i,m)
           if (Ncycle_on) then
             bnf_free_mo_t(i,m) = bnf_free_mo_t(i,m) + bnf_free_mo(i,m,iccp1) * barefrac
             bnf_tot_mo_t(i,m) = bnf_tot_mo_t(i,m) + bnf_tot_mo(i,m,iccp1) * barefrac
@@ -4359,6 +4361,9 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_mo',timeStamp,'no_denit',[no_denit_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_denit_mo',timeStamp,'n2o_denit',[n2o_denit_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_mo',timeStamp,'n2',[n2_denit_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo',timeStamp,'nvol',[nvol_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo',timeStamp,'nleach',[nleach_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'appl_fert_mo',timeStamp,'nfer_nh4',[appl_fert_mo(i,m,:)])
             end if ! Ncycle_on
 
             if (dofire .or. lnduseon) then
