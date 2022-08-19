@@ -281,5 +281,148 @@ In development.
 
 # Nitrogen cycle {#Ncycle}
 
-- *bnf_nat* Natural Biological Nitrogen Fixation [kg N m\f$^{-2}\f$ s\f$^{-1}\f$]
-- *bnf_ant* Anthropogenic Biological Nitrogen Fixation [kg N m\f$^{-2}\f$ s\f$^{-1}\f$]
+The DEP file contains an **annual** time series of N deposition rate. An `ncdump -hs` of a properly formatted file is below. Note the file is chunked for a T63 grid (128 x 64), other grids may require different chunk sizes for optimal performance.
+
+        netcdf t63_1700_2020_input4MIPs_hist_plus_ssp585_nitrogen_deposition {
+        dimensions:
+        	time = UNLIMITED ; // (321 currently)
+        	lon = 128 ;
+        	lat = 64 ;
+        variables:
+        double time(time) ;
+                time:standard_name = "time" ;
+                time:units = "day as %Y%m%d.%f" ;
+                time:calendar = "proleptic_gregorian" ;
+                time:axis = "T" ;
+                time:_Storage = "chunked" ;
+                time:_ChunkSizes = 512 ;
+                time:_Endianness = "little" ;
+                time:_NoFill = "true" ;
+        float lon(lon) ;
+                lon:standard_name = "longitude" ;
+                lon:long_name = "longitude" ;
+                lon:units = "degrees_east" ;
+                lon:axis = "X" ;
+                lon:_Storage = "contiguous" ;
+                lon:_Endianness = "little" ;
+                lon:_NoFill = "true" ;
+        float lat(lat) ;
+                lat:standard_name = "latitude" ;
+                lat:long_name = "latitude" ;
+                lat:units = "degrees_north" ;
+                lat:axis = "Y" ;
+                lat:_Storage = "contiguous" ;
+                lat:_Endianness = "little" ;
+                lat:_NoFill = "true" ;
+        float Ndep(time, lat, lon) ;
+                Ndep:standard_name = "WetDryNHxNOy_N_deposition" ;
+                Ndep:long_name = "Wet and dry, NHx and NOy deposition " ;
+                Ndep:units = "$ g N m^{-2}yr^{-1} $" ;
+                Ndep:original_name = "Wet and dry NHx and NOy deposition" ;
+                Ndep:cell_methods = "time:mean" ;
+                Ndep:_Storage = "chunked" ;
+                Ndep:_ChunkSizes = 1, 64, 128 ;
+                Ndep:_Endianness = "little" ;
+                Ndep:_NoFill = "true" ;
+
+The FER file contains an **annual** time series of N fertiliser application rate. An `ncdump -hs` of a properly formatted file is below. Note the file is chunked for a T63 grid (128 x 64), other grids may require different chunk sizes for optimal performance.
+
+        netcdf t63_NMIP_N_fertilizer_1700_2020 {
+		dimensions:
+			time = UNLIMITED ; // (321 currently)
+			lon = 128 ;
+			lat = 64 ;
+		variables:
+			double time(time) ;
+					time:standard_name = "time" ;
+					time:units = "day as %Y%m%d.%f" ;
+					time:calendar = "proleptic_gregorian" ;
+					time:axis = "T" ;
+					time:_Storage = "chunked" ;
+					time:_ChunkSizes = 512 ;
+					time:_Endianness = "little" ;
+					time:_NoFill = "true" ;
+			float lon(lon) ;
+					lon:standard_name = "longitude" ;
+					lon:long_name = "longitude" ;
+					lon:units = "degrees_east" ;
+					lon:axis = "X" ;
+					lon:_Storage = "contiguous" ;
+					lon:_Endianness = "little" ;
+					lon:_NoFill = "true" ;
+			float lat(lat) ;
+					lat:standard_name = "latitude" ;
+					lat:long_name = "latitude" ;
+					lat:units = "degrees_north" ;
+					lat:axis = "Y" ;
+					lat:_Storage = "contiguous" ;
+					lat:_Endianness = "little" ;
+					lat:_NoFill = "true" ;
+			float nfer(time, lat, lon) ;
+					nfer:standard_name = "fertilizer_application_rate" ;
+					nfer:long_name = "fertilizer application rate" ;
+					nfer:_FillValue = -9999.f ;
+					nfer:missing_value = "-9999.0" ;
+					nfer:units = "g N m-2 cropland yr-1" ;
+					nfer:_Storage = "chunked" ;
+					nfer:_ChunkSizes = 1, 64, 128 ;
+					nfer:_Endianness = "little" ;
+					nfer:_NoFill = "true" ;
+
+There are several prognostic variables that are associated with the N cycle. ngleafmas_ns, ngleafmas_s, nbleafmas, 
+nrootmass_ns, nrootmass_s, nstemmass_ns, nstemmass_s, soilnmas, nlitrmass, nh4_mass, and no3_mass may be initialised
+following their C equivalents and corresponding C:N ratios.
+bnf_nat and bnf_ant may be initialized to zero prior to a spinup.
+
+        float ngleafmas_ns(tile, icc, lat, lon) ;
+                ngleafmas_ns:_FillValue = NaNf ;
+                ngleafmas_ns:long_name = "non-structural green leaf nitrogen mass" ;
+                ngleafmas_ns:units = "g N/m2" ;
+        float ngleafmas_s(tile, icc, lat, lon) ;
+                ngleafmas_s:_FillValue = NaNf ;
+                ngleafmas_s:long_name = "structural green leaf nitrogen mass" ;
+                ngleafmas_s:units = "g N/m2" ;
+        float nbleafmas(tile, icc, lat, lon) ;
+                nbleafmas:_FillValue = NaNf ;
+                nbleafmas:long_name = "Brown leaf nitrogen mass" ;
+                nbleafmas:units = "g N/m2" ;
+        float nrootmass_ns(tile, icc, lat, lon) ;
+                nrootmass_ns:_FillValue = NaNf ;
+                nrootmass_ns:long_name = "non-structural root nitrogen mass" ;
+                nrootmass_ns:units = "g N/m2" ;
+        float nrootmass_s(tile, icc, lat, lon) ;
+                nrootmass_s:_FillValue = NaNf ;
+                nrootmass_s:long_name = "structural root nitrogen mass" ;
+                nrootmass_s:units = "g N/m2" ;
+        float nstemmass_ns(tile, icc, lat, lon) ;
+                nstemmass_ns:_FillValue = NaNf ;
+                nstemmass_ns:long_name = "non-structural stem nitrogen mass" ;
+                nstemmass_ns:units = "g N/m2" ;
+        float nstemmass_s(tile, icc, lat, lon) ;
+                nstemmass_s:_FillValue = NaNf ;
+                nstemmass_s:long_name = "structural stem nitrogen mass" ;
+                nstemmass_s:units = "g N/m2" ;
+        float soilnmas(tile, iccp2, lat, lon) ;
+                soilnmas:_FillValue = NaNf ;
+                soilnmas:long_name = "Soil N mass per soil layer" ;
+                soilnmas:units = "g N/m2" ;
+        float nlitrmass(tile, iccp2, lat, lon) ;
+                nlitrmass:_FillValue = NaNf ;
+                nlitrmass:long_name = "Litter nitrogen mass per soil layer" ;
+                nlitrmass:units = "g N/m2" ;
+        float nh4_mass(tile, iccp2, lat, lon) ;
+                nh4_mass:_FillValue = NaNf ;
+                nh4_mass:long_name = "Nitrogen Mass in Model Ammonium Pool" ;
+                nh4_mass:units = "g N/m2" ;
+        float no3_mass(tile, iccp2, lat, lon) ;
+                no3_mass:_FillValue = NaNf ;
+                no3_mass:long_name = "Nitrogen Mass in Model Nitrate Pool" ;
+                no3_mass:units = "g N/m2" ;
+        float bnf_nat(tile, icc, lat, lon) ;
+                bnf_nat:_FillValue = -999.f ;
+                bnf_nat:long_name = "Natural Biological Nitrogen Fixation" ;
+                bnf_nat:units = " kg N m$^{-2}$ s$^{-1}$" ;
+        float bnf_ant(tile, icc, lat, lon) ;
+                bnf_ant:_FillValue = -999.f ;
+                bnf_ant:long_name = "Anthropogenic Biological Nitrogen Fixation" ;
+                bnf_ant:units = " kg N m$^{-2}$ s$^{-1}$" ;

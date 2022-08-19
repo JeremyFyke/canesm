@@ -91,18 +91,26 @@ for f in $inputs/*; do
     ZRFM=$(python3 $yaml_reader $f/siteinfo.yaml ZRFM)
 
     jof=$runfolder/$current/job_options_file.txt
+    echo "Copying template jobopts to $jof"
     yes | cp $rootdir/configurationFiles/template_job_options_file.txt $jof
 
+    echo "Preparing $jof"
     # Now we use sed (stream editor) to tailor the job options file with the info we gained
     # from site_info.yaml
     # Replace start year and end year
     sed -i "/readMetStartYear/s| = [0-9]* | = $start_year | ; /readMetEndYear/s| = [0-9]* | = $end_year | ; /metLoop/s| = [0-9]* | = 1 |" $jof
     
     # Replace leap 
-    sed -i "/leap/s| = \..*\. | = $leap_flag |" $jof
+    sed -i "/leap/s| = \..*\, | = $leap_flag |" $jof
+
+    # Use the proper parameter template file
+    sed -i "/runparams_file/s|'.*'|'$rootdir/configurationFiles/template_run_parameters_shrubs.txt'|" $jof
+
+    # Use the proper output variable descriptor file
+    sed -i "/xmlFile/s|'.*'|'$rootdir/configurationFiles/outputVariableDescriptors.xml'|" $jof
 
     # Location of meteorological files is set based on whether or not the user is on HPC
-    met_loc=$f
+    met_loc=$rootdir/inputFiles/$current
     if [ -n "$on_HPC" ] ; then
       met_loc="/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/benchmark_classic/CBC/sites/meteorology/${current}"
     fi
@@ -130,10 +138,16 @@ for f in $inputs/*; do
     # Replace Ncycle_on, fertilizeron, and depositionon
     sed -i "/Ncycle_on/s| = \..*\. | = $Ncycle | ; /fertilizeron/s| = \..*\. | = $fertilizer | ; /depositionon/s| = \..*\. | = $deposition |" $jof
 
+    # Replace runparams_file and xmlFile
+    sed -i "/runparams_file/s|'.*'|'$rootdir/configurationFiles/template_run_parameters_shrubs.txt'|" $jof
+    sed -i "/xmlFile/s|'.*'|'$rootdir/configurationFiles/outputVariableDescriptors.xml'|" $jof
+    #sed -i "/xmlFile/s|'.*'|'/space/hall5/sitestore/eccc/crd/ccrp/users/rjs001/op_scripts/outputVariableDescriptors.xml'|" $jof
+    
     # Replace output_directory
-    sed -i "/output_director/s|'.*'|'$runfolder/outputFiles/$current'|" $jof
+    sed -i "/output_director/s|'.*'|'$runfolder/outputFiles/$current/netCDF'|" $jof
 
-    mkdir -p outputFiles/${current}
+    echo "Making output directory"
+    mkdir -p $runfolder/outputFiles/${current}/netCDF
   fi
 
 done
