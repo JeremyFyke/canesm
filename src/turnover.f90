@@ -314,9 +314,9 @@ contains
 
           case ('NdlTr' , 'BdlTr', 'Crops', 'BdlSh') ! tree,crops and shrub
 
-            gleafmas(i,m) = gleafmas(i,m) - leaflitr(i,m)
             gleafmas_ns(i,m) = gleafmas_ns(i,m) - leaflitr_ns(i,m)
             gleafmas_s(i,m)  = gleafmas_s(i,m)  - leaflitr_s(i,m)
+            gleafmas(i,m) = gleafmas_ns(i,m) + gleafmas_s(i,m)
             if (useTracer > 0) tracerGLeafMass(i,m) = tracerGLeafMass(i,m) - tracerLeafLitr(i,m)
 
             if (gleafmas(i,m) < 0.0 .or. gleafmas_ns(i,m) < 0.0 .or. gleafmas_s(i,m) < 0.0) then
