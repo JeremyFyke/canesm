@@ -105,6 +105,13 @@ fi
 [[ -z "$nemo_config" ]]         && { echo "nemo_config must be defined! Check you confi/environment files"; exit 1; }
 
 
+# check that $runid=$runid_env
+if [[ $RUNID != $runid_env ]]; then
+  echo "ERROR: runid=$RUNID is not the same as runid_env=$runid_env."
+  echo "Make sure to source env_setup_file."
+  exit 1
+fi
+
 #=========================
 # Set inherited variables
 #=========================
@@ -173,8 +180,8 @@ source $compilation_env_file
 #==========================================================
 # Run code checking and update logs for ECCC platforms
 #==========================================================
-if (( CODE_CHECKS == 1 )) ; then
-    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+if (( CODE_CHECKS == 1 )) ; then 
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
@@ -242,9 +249,7 @@ if (( compile_diags == 1 )) ; then
 
         # compile
         make COMPILER_TEMPLATE=${make_template} \
-            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
-
-        echo "Compiling CanDIAG - DONE!"
+            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
     else
         echo "Using CanDIAG Reference Library..."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
@@ -291,7 +296,6 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                                      \
         $MAKE_CMD CPP_CONFIG_FILE=$cppdef_config_file                           \
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             ESMF_V8=$ESMF_V8                                                   \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
     ) &
@@ -323,8 +327,8 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=( "is_coupled=1" )
 
     # compile nemo executable
-    echo 'build-nemo -p ${EXEC_STORAGE_DIR} -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-          build-nemo -p ${EXEC_STORAGE_DIR} -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait

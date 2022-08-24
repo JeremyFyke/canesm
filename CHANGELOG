@@ -1,3 +1,19 @@
+- 2022-08-12: Model output is no longer streamed to stdout/stderr of the model run job. Instead
+                it goes into rank specific, stdout/stderr files in the run directory. Upon completion
+                of the model, these files are concatenated together by component and if the model fails,
+                linked back to the setup directory, or if the model succeeeds, saved.
+
+- 2022-08-10: User specific databases are no longer supported. If users wish to save and use
+                development files, they should be saved to the non-production, global database.
+                By using the latest reference environment/develop_canesm, this should be automatically
+                handled for users.
+
+- 2022-04-28: Default archiving behaviour updated such that only the restarts are
+                archived, and sent to short term. For production runs, archiving of
+                everything except the history files are archived on the long term archives
+
+- 2022-04-01: CanESM now uses the maestro sequencer system (exact date of this change is not April 1st)
+
 - 2021-09-01: *final.state files can now be found in their respective component restart bundles
 
 - 2021-09-01: Various scripting/configuration updates:

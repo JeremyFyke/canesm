@@ -7,13 +7,12 @@ set -e
 # define usage message
 Usage='Usage:
 
-  tapeload_rs [-a nl_file1] [-c nl_file2] [-n nl_file3] MODEL_JOB
+  tapeload_rs [-a nl_file1] [-c nl_file2] [-n nl_file3]
               [config_file=/path/to/file.cfg]
 
     Retrieve restart archives from tape and save processed version for this run.
 
     Args: 
-        MODEL_JOB   : defines the jobstring used to extract critical model parameters
         config_file : [optional] path to file containing the high level config settings 
                         for this run (i.e. parent runid). Defaults to `canesm.cfg` in the 
                         working directory.
@@ -56,12 +55,12 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) bail "Invalid command line arg --> $arg <--" ;;
+                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
             esac ;;
-          *) MODEL_JOB=$arg ;;
+          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
     esac
 done
-[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
+[[ -z $config_file ]] && { echo "tapeload_rs needs to know the config file"; exit 1;}
 source ${config_file}
 
 # get useful shell functions
@@ -70,12 +69,6 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Perform some sanity checks
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# check that the model job is provided and exists
-if ! is_defined $MODEL_JOB || is_zero_size $MODEL_JOB; then
-  echo "$Usage"
-  exit 1
-fi
-echo MODEL_JOB=$MODEL_JOB
 
 # check that $runid=$runid_env
 if [[ $runid != $runid_env ]]; then
@@ -85,9 +78,11 @@ if [[ $runid != $runid_env ]]; then
 fi
 
 # Run code checking and update logs
-[ $production -eq 1 ] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
-[ $? -ne 0 ] && exit 1
+if (( CODE_CHECKS == 1 )) ; then
+    (( PRODUCTION == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid load-from-tape canesm.cfg tapeload_rs_${runid}
+    [[ $? -ne 0 ]] && exit 1
+fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
@@ -189,9 +184,6 @@ cleanup()
 mkdir -p $tmpdir
 cd $tmpdir
 
-# copy model job string into current directory
-cp -p $call_dir/$MODEL_JOB MODEL_JOB
-
 # pull archive that contains the restarts
 #-----------------------------------------
 # first check for new archive type
@@ -220,19 +212,6 @@ if is_directory ${hpcarcname}; then
 fi
 
 if (( save_agcm_files == 1 )); then
-
-    # extract PARM/PARC from model job
-    xtrct_parmc MODEL_JOB
-
-    # Save PARMC
-    cat PARM PARC > PARMC
-    save PARMC mc_${runid_out}_${date_out}_par
-    release PARMC
-
-    # extract value of delt (this likely isn't needed)
-    eval $(grep delt parc_out)
-    delt=$(trim_whitespace $delt)
-    echo delt=$delt
 
     # check for new bundled agcm restart
     agcm_restart_in=mc_${runid_in}_${date_in}_${agcm_restart_identifier}
@@ -270,8 +249,10 @@ if (( save_agcm_files == 1 )); then
         fi
         cd $tmpdir
     else
-        # we just need to rename the restart
-        mv $agcm_restart_in $agcm_restart_out
+        # we just need to rename the restart if the restart is from a different run/date
+        if ! [[ $agcm_restart_in == $agcm_restart_out ]]; then
+            mv $agcm_restart_in $agcm_restart_out
+        fi
     fi
 
     # prep files 
@@ -325,8 +306,10 @@ if (( save_coupler_files == 1 )); then
         cd $coupler_restart_out
         cp ../cplrs_* . || bail "No coupler restart files available in the retrieved archive!"
     else
-        # just rename 
-        mv $coupler_restart_in $coupler_restart_out
+        # just rename if necesary
+        if ! [[ $coupler_restart_in == $coupler_restart_out ]]; then
+            mv $coupler_restart_in $coupler_restart_out
+        fi
     fi
 
     # if desired, pull namelists from restart and use for this run
@@ -397,6 +380,5 @@ fi
 # save environment and jobstring
 env > MODEL_ENV
 save  MODEL_ENV mc_${runid_out}_${date_out}_env
-save  MODEL_JOB mc_${runid_out}_${date_out}_jobstring
 
 cd $call_dir
