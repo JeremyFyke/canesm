@@ -18,7 +18,7 @@ Usage='Usage:
       -l copy the code compile code locally, as opposed to in the source repository
       -h display this usage message!
 
-  If none of the flags are specified, compile all components for the config specified in the
+  If none of the flags are specified, compile all components for the config specified in the 
   main config file, reusing files that may have already been generated.
 
   Arguments:
@@ -26,8 +26,8 @@ Usage='Usage:
                                Defaults to canesm.cfg in the current working directory.
     opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
-                                "repro" -> reduce optimization to allow for reproducible settings
-                                "opt"   -> use optimization compilation settings
+                                "repro" -> reduce optimization to allow for reproducible settings 
+                                "opt"   -> use optimization compilation settings 
                                If not specified, compilation defaults to using settings equivalent to "opt".
 '
 
@@ -81,7 +81,7 @@ for arg in "$@"; do
 done
 
 #===================================
-# Source high level config settings
+# Source high level config settings 
 #===================================
 if [[ -z "$user_defined_canesm_cfg_file" ]]; then
     canesm_cfg_file=canesm.cfg
@@ -102,8 +102,7 @@ fi
 [[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$RUNID" ]]               && { echo "RUNID must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$nemo_config" ]]         && { echo "nemo_config must be defined! Check you confi/environment files"; exit 1; }
-
+[[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
 
 # check that $runid=$runid_env
 if [[ $RUNID != $runid_env ]]; then
@@ -166,7 +165,7 @@ if (( local_compilation == 1 )); then
     canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
     cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
-else
+else 
     # compile in the source location
     canesm_src=${CANESM_SRC_ROOT}
 fi
@@ -239,7 +238,7 @@ if (( compile_diags == 1 )) ; then
         fi
 
         # clean if user requested it
-        if (( clean_compile == 1 )); then
+        if (( clean_compile == 1 )); then 
             make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
@@ -306,25 +305,19 @@ fi
 #-----------------
 if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
-    nemo_opts=()
-    (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
-    (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
-    nemo_opts+=( srcpath=${CANESM_SRC_ROOT}/CanNEMO )
-    nemo_opts+=( exec=${nemo_exec} )
-    nemo_opts+=( cfg=${nemo_config} )
-    nemo_opts+=( refcfg=${nemo_config} )
-    nemo_opts+=( nemo_arch=${NEMO_PLATFORM}_${COMPILER}_${NETCDF_TYPE}${nemo_opt_suffix} )
-    nemo_opts+=( xios_arch=${NEMO_PLATFORM}_${COMPILER}_xios_${NETCDF_TYPE}${nemo_opt_suffix} )
-    nemo_opts+=( xios_netcdf_lib=netcdf4_${NETCDF_TYPE} )
-    nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
+    NEMO_repo_path=${canesm_src}/CanNEMO
+    nemo_opts=(     srcpath=${NEMO_repo_path} )
+    nemo_opts+=(    exec=${nemo_exec} )
+    nemo_opts+=(    cfg=${nemo_config} )
+    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM}${nemo_opt_suffix} )
+    nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
+    nemo_opts+=(    comp_env=${compilation_env_file} )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
-
-    nemo_opts+=( xios_comp_np=12 )
-    nemo_opts+=(  util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    nemo_opts+=( "is_coupled=1" )
+    (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
+    (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
     # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
@@ -339,13 +332,13 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # Store Executables (ocean done within build-nemo)
 #================================================
 if (( local_compilation == 1 )); then
-    # hard copy executables
+    # hard copy executables 
     (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
     (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
-    rm -rf ${canesm_src}
+    rm -rf ${canesm_src} 
 else
     # use links
     (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
