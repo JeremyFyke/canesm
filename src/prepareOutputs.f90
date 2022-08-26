@@ -54,7 +54,7 @@ contains
     real, dimension(nltest,nmtest,ignd) :: PSI
     real, dimension(nltest,ignd) :: PSI_grid
     real :: temp
-    real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot, groundHeatFluxROW
+    real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot 
     integer :: i, j, m
     
     ! Associate names with variables defined in derived types.
@@ -153,7 +153,6 @@ contains
     TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K] 
     ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m] 
     dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
-    groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$
         
     PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
     UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$
@@ -245,11 +244,6 @@ contains
     BIROT   => class_rot%BIROT                          & !< Clapp and Hornberger empirical “b” parameter [ ]
     )
 
-    allocate(groundHeatFluxROW(nltest))
-
-    groundHeatFluxROW(:) = 0.0 ;
-
-
     ! Calculate grid cell average diagnostic fields.
 
     ! First set all to zero
@@ -316,7 +310,6 @@ contains
         ILMOROW(I) = ILMOROW(I) + ILMOROT(I,M) * FAREROT(I,M)
         UEROW(I) = UEROW(I) + UEROT(I,M) * FAREROT(I,M)
         HBLROW(I) = HBLROW(I) + HBLROT(I,M) * FAREROT(I,M)
-        groundHeatFluxROW(I) = groundHeatFluxROW(I) + groundHeatFluxROT(I,M) * FAREROT(I,M)
         
         do J = 1,IGND
           HMFGROW(I,J) = HMFGROW(I,J) + HMFGROT(I,M,J) * FAREROT(I,M)
