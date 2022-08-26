@@ -12,6 +12,7 @@ module classicParams
 
   ! Change History:
 
+  ! April 2021 - GM - Add in new parameters for dry surface layer (DSL) parameterization (DSLinit, DELTAZ, PSIAIR)
   ! Sep 2018 - EC - Relocate variables defined in "readInParams" to the main module and allocate them
   !                 in "allocateParamsCTEM". Cray compiler doesn't currently support namelists using
   !                 dynamic arrays dimensioned by a parameter specified in the main module.

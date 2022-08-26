@@ -31,8 +31,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               IWF, ILG, IL1, IL2, N, &
                               JL, IC, IG, IGP1, IGP2, &
                               NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                              RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  !added here (GM, July2021)
-                              LAIPAIRatio, LAISPAISRatio) !added here (GM, July2021)
+                              RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, & 
+                              LAIPAIRatio, LAISPAISRatio) 
   !
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
   !     *                         AREAS WITH AND WITHOUT SNOW.
@@ -332,10 +332,10 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: WFCINT(ILG)      !< WATROF parameter used when running MESH code [ ]
   real, intent(in) :: DELZ  (IG)       !< Overall thickness of soil layer [m]
   !
-  ! The following variables were added for the partitioning into canopy evaporation and transpiration (GM, July2021)
-  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ ; added here (GM, July2021)
+  ! The following variables were added for the partitioning into canopy evaporation and transpiration (G. Meyer)
+  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ 
   real, intent(in) :: RCS   (ILG)  !< Stomatal resistance of vegetation over snow \f$[s m^{-1}]\f$
-  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; added here (GM, July2021)
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ 
   real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
   real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
   real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]

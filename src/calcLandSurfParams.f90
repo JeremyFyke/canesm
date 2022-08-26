@@ -24,7 +24,7 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
                                ICTEM, ctem_on, RMATC, AILC, PAIC, AILCG, &
                                NOL2PFTS, AILCGS, FCANCS, FCANC, ZOLNC, CMASVEGC, &
                                SLAIC, ipeatland, &
-                               LAIPAIRatio, LAISPAISRatio)  ! added LAI to PAI ratios (GM,July2021)
+                               LAIPAIRatio, LAISPAISRatio)  
 
   !     * JAN 11/19 - E.Humphreys Allow 5th PFT to be buried by snow as for grasses.
   !     * JAN 2019 - J. Melton    Remove common block parameters, use classicParams instead.
@@ -318,8 +318,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
   real, intent(in)   :: CMASVEGC(ILG,IC)   !<
   real, intent(in)   :: SLAIC(ILG,IC)      !<
   !
-  real, intent(out)   :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground (GM, July2021)
-  real, intent(out)   :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow (GM, July2021)
+  real, intent(out)   :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground (G. Meyer, July2021)
+  real, intent(out)   :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow (G. Meyer, July2021)
   !
   !     * NOL2PFTS - NUMBER OF LEVEL 2 CTEM PFTs
   !     * SEE BIO2STR SUBROUTINE FOR EXPLANATION OF OTHER CTEM VARIABLES
@@ -333,7 +333,7 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
 
   integer :: M, N, K1, K2
 
-  real :: AILCAN(ILG), AILCNS(ILG)  !< Leaf area index of canopy over bare ground and snow (GM, July2021)
+  real :: AILCAN(ILG), AILCNS(ILG)  !< Leaf area index of canopy over bare ground and snow (G. Meyer, July2021)
   !
   !-----------------------------------------------------------------------
   !
@@ -908,8 +908,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
     !
     ! CWLCAP(I) = 0.20 * PAICAN(I)
     ! CWLCPS(I) = 0.20 * PAICNS(I)
-    CWLCAP(I) = ICAPCWL * PAICAN(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (GM, Dec2021)
-    CWLCPS(I) = ICAPCWL * PAICNS(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (GM, Dec2021)
+    CWLCAP(I) = ICAPCWL * PAICAN(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (G. Meyer, Dec2021)
+    CWLCPS(I) = ICAPCWL * PAICNS(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (G. Meyer, Dec2021)
     !
     RRESID(I) = 0.0
     if (RCAN(I) < 1.0E-5 .or. (FC(I) + FCS(I)) < 1.0E-5) then
@@ -1593,10 +1593,10 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
     end do ! loop 860
   end if
 
-  ! Determine the green LAI for the canopy over bare ground and snow as it is done for the PAI. Then calculate the 
-  ! ratio of LAI to PAI for the canopy over bare ground and snow. This will be used to determine the dry fraction
-  ! of the canopy used in the partitioning of canopy evaporation and transpiration (in canopyWaterUpdate.f90) 
-  ! (added loop 900 in July 2021, GM)
+  !> In loop 900, determine the green LAI for the canopy over bare ground and snow as it is done for the PAI. Then calculate the 
+  !! ratio of LAI to PAI for the canopy over bare ground and snow. This will be used to determine the dry fraction
+  !! of the canopy used in the partitioning of canopy evaporation and transpiration (in canopyWaterUpdate.f90) 
+  !!
   do I = IL1,IL2 ! loop 900
     if (FC(I) > 0.) then ! For canopy over bare ground
       AILCAN(I) = 0.

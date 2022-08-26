@@ -7,8 +7,10 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
                          THLIQ, FSNOW, ALVSU, ALIRU, FCMXU, &
                          AGVDAT, AGIDAT, FG, ISAND, &
                          ILG, IG, IL1, IL2, JL, IALG, &
-                         DSL, DSLC)
+                         DSL)
   !
+  !     * APR  4/22 - G.MEYER.    Include effects of dry surface layer (DSL)
+  !     *                         parameterization on surface albedo.
   !     * DEC 15/16 - D.VERSEGHY. ASSIGN ROCK ALBEDO USING SOIL COLOUR
   !     *                         INDEX INSTEAD OF VIA LOOKUP TABLE.
   !     * JAN 16/15 - D.VERSEGHY. CORRECT ACCOUNTING FOR URBAN ALBEDO.
@@ -55,7 +57,7 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   !     *                         WETNESS. (SET TO ICE ALBEDOS OVER
   !     *                         CONTINENTAL ICE SHEETS.)
   !
-  use classicParams, only : ALVSI, ALIRI, ALVSO, ALIRO, DELTAZ   !(added DELTAZ here for DSL, GM Apr2021)
+  use classicParams, only : ALVSI, ALIRI, ALVSO, ALIRO, DELTAZ  
 
   implicit none
   !
@@ -85,8 +87,7 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   real, intent(in) :: AGIDAT(ILG)    !< Assigned value of near-IR albedo of ground – optional [ ]
   real, intent(in) :: FG    (ILG)    !< Fractional coverage of bare soil on modelled area \f$[ ] (X_g)\f$
   real, intent(in) :: FSNOW (ILG)    !< Fractional coverage of snow on modelled area  [  ]
-  real, intent(in) :: DSL (ILG)      !< Thickness of dry surface layer (GM, Feb2021)
-  real, intent(in) :: DSLC (ILG)     !< Thickness of dry surface layer under canopy (GM, Feb2021)
+  real, intent(in) :: DSL (ILG)      !< Thickness of dry surface layer 
   !
   integer, intent(in) :: ISAND (ILG, IG)!< Soil type flag based on sand content, assigned in subroutine soilProperties
   !
@@ -155,9 +156,14 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
   !! vegetation canopy are currently set equal to the open values
   !! (this approach is under review).
   !!
+  !! DSL effect on the ground albedo: \n
+  !! With the DSL formulation, if a DSL exists, a DSL-dependent \f$\alpha_g\f$ is calculated as
+  !! \f$\alpha_g = \alpha_{g, wet} - \frac{DSL}{z_{max}} (\alpha_{g, wet} - \alpha_{g, dry})\f$
+  !! and the \f$\alpha_g\f$ value is set to the higher value of the original CLASSIC calculation 
+  !! and the DSL calculation.
+  !!
   IPTBAD = 0
   do I = IL1,IL2
-    !print *, DSL(I), DSLC(I), DELTAZ
     if (IALG == 0) then
       if (ISAND(I,1) >= 0) then
         FURB = FCMXU(I) * (1.0 - FSNOW(I))
@@ -168,12 +174,8 @@ subroutine groundAlbedo (ALVSG, ALIRG, ALVSGC, ALIRGC, & ! Formerly GRALB
         else if (THLIQ(I,1) <= 0.22) then
           ALVSG(I) = ALGDV(I)
           ALIRG(I) = ALGDN(I)
-        ! added effect of DSL on albedo due to drying of the surface (GM, Feb2021)  
+        ! added effect of DSL on albedo due to drying of the surface (G. Meyer)  
         else if (DSL(I) > 0.0) then
-          !ALVSG(I) = ALGDV(I)
-          !ALIRG(I) = ALGDN(I) 
-          ! ALVSG(I) = - ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I) 
-          ! ALIRG(I) = - ((ALGWN(I) - ALGDN(I)) / DELTAZ) * DSL(I) + ALGWN(I)
           ALVSG(I) = MAX(- ((ALGWV(I) - ALGDV(I)) / DELTAZ) * DSL(I) + ALGWV(I), &
                      THLIQ(I,1) * (ALGWV(I) - ALGDV(I)) / 0.04 + &
                      ALGDV(I) - 5.50 * (ALGWV(I) - ALGDV(I))) 

@@ -8,6 +8,7 @@
 
 module classStateVars
 
+  ! G. Meyer  Aug 2022   - Include variables for the dry surface layer (DSL) parameterization
   ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
   ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
   ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
@@ -289,11 +290,11 @@ module classStateVars
     real, dimension(ilg) :: ZPLMGS  !<
     real, dimension(ilg) :: ZPLIMC  !<
     real, dimension(ilg) :: ZPLIMG  !<
-    real, dimension(ilg) :: DSL     !< Thickness of dry surface layer (GM, Apr2021)
-    real, dimension(ilg) :: DSLC    !< Thickness of dry surface layer under canopy (GM, Apr2021)
-    real, dimension(ilg) :: RB      !< Leaf boundary resistance of vegetation (GM, July2021)
-    real, dimension(ilg) :: LAIPAIRatio   !< LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
-    real, dimension(ilg) :: LAISPAISRatio !< LAI to PAI ratio for canopy over snow [] (GM, July2021)
+    real, dimension(ilg) :: DSL     !< Thickness of dry surface layer 
+    real, dimension(ilg) :: DSLC    !< Thickness of dry surface layer under canopy 
+    real, dimension(ilg) :: RB      !< Leaf boundary resistance of vegetation 
+    real, dimension(ilg) :: LAIPAIRatio   !< LAI to PAI ratio for canopy over bare ground [] 
+    real, dimension(ilg) :: LAISPAISRatio !< LAI to PAI ratio for canopy over snow [] 
     
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER

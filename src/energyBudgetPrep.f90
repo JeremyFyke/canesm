@@ -29,7 +29,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                              FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                              FVAPX, RIB, RIBX, &
                              CFLUX, PSISAT, BI, DSL, DSLC, CEVAPC, TAU, &
-                             RSOIL, RSOILC)  ! added variable DSL (GM, 2020)
+                             RSOIL, RSOILC)  
   !
   !     * Sep 08/20 - G. Meyer.   Use a dry surface layer parameterization
   !                               (Swenson and Lawrence, 2014) instead of CEVAP
@@ -137,7 +137,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !
   use classicParams,       only : TCW, TCICE, TCSAND, HCPW, HCPICE, &
                                   HCPSND, RHOW, RHOICE, TCGLAC, PI, &
-                                  DSLinit, DELTAZ, PSIAIR !(added DSL parameters here)
+                                  DSLinit, DELTAZ, PSIAIR 
   use generalUtils,        only : findWaterTable
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
@@ -327,10 +327,6 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   integer :: IWTABL(ILG)
   ! added variables for dry surface layer (DSL) parameterization (G.Meyer, Sept2020)
   real :: THDSL0(ILG), Dv(ILG),THAIR(ILG), PHIAIR(ILG)
-  !        DSLinit, DELTAZ, PSIAIR (moved these to classicParams.f90, as they're constants and are accessible everywhere then)
-  !DSLinit = 0.8         !<fraction of the porosity that determines at which moisture value the DSL initiates
-  !DELTAZ = 0.015  !<parameter specifying the maximum DSL thickness [m] from Swenson and Lawrence (2014)
-  !PSIAIR = 1E4   !<air dry matric potential [m]
   !
   !----------------------------------------------------------------------
   !
@@ -452,9 +448,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
     Dv(I)     = 0.
     PHIAIR(I) = 0.
     TAU(I)    = 0.
-    ! DSL(I)    = 0.
     RSOIL(I)  = 0.
-    ! DSLC(I)    = 0.
     RSOILC(I)  = 0.
   end do ! loop 100
   !
@@ -462,50 +456,26 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !     * CALCULATIONS - New Section included to determine the dry surface
   !       layer (DSL) following Swenson and Lawrence (2014) (G.Meyer, Sept2020)
   !
-  !>
+  !
   do I = IL1,IL2 ! loop DSL
     THDSL0(I) = DSLinit * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
-  ! molecular diffusivity of water vapour in the air Dv [m^2 s^{-1}]
-  ! (Kimball et al., 1976)
-    !print *, 'in energyBudgetPrep', CFLUX(I)
-    Dv(I) = 2.12 * 1E-5 * (TBAR(I,1) / 273.15) ** 1.75 !used in CLM5.0
-    !Dv(I) = 2.17 * 1E-7 * (TBAR(I,1) / 273.15) ** 1.88 !Kimball et al., 1976
-    ! "air-dry" soil moisture value THAIR [m^3 m^{-3}] (Dingman, 2002)
-    THAIR(I) = THPOR(I,1) * (PSISAT(I,1) / PSIAIR) ** (1 / BI(I,1))
-    !print *, THPOR(I,1), TBAR(I,1), PSISAT(I,1), BI(I,1), THLIQG(I,1)
-    ! air-filled pore space PHIAIR [m^3 m^{-3}]
-    PHIAIR(I) = THPOR(I,1) - THAIR(I)
-    ! tortuosity of the vapour flow paths through the soil TAU (Moldrup et al., 2003)
-    TAU(I) = PHIAIR(I) ** 2 * (PHIAIR(I) / THPOR(I,1)) ** (3 / BI(I,1))
+    Dv(I) = 2.12 * 1E-5 * (TBAR(I,1) / 273.15) ** 1.75   ! molecular diffusivity of water vapour in the air Dv [m^2 s^{-1}]; as in CLM5.0
+    THAIR(I) = THPOR(I,1) * (PSISAT(I,1) / PSIAIR) ** (1 / BI(I,1))    ! "air-dry" soil moisture value THAIR [m^3 m^{-3}] (Dingman, 2002)
+    PHIAIR(I) = THPOR(I,1) - THAIR(I)    ! air-filled pore space PHIAIR [m^3 m^{-3}]
+    TAU(I) = PHIAIR(I) ** 2 * (PHIAIR(I) / THPOR(I,1)) ** (3 / BI(I,1))    ! tortuosity of the vapour flow paths through the soil TAU (Moldrup et al., 2003)
     ! determine DSL thickness / whether it exists (Swenson & Lawrence, 2014)
     if ((THLIQG(I,1) + THICEG(I,1)) < THDSL0(I)) then
-      DSL(I) = DELTAZ * (THDSL0(I) - (THLIQG(I,1) + THICEG(I,1))) / (THDSL0(I) - THAIR(I))
+      DSL(I) = MIN(DELTAZ * (THDSL0(I) - (THLIQG(I,1) + THICEG(I,1))) / (THDSL0(I) - THAIR(I)), DELTAZ)
     else
       DSL(I) = 0
     end if
     if ((THLIQC(I,1) + THICEC(I,1)) < THDSL0(I)) then
-      DSLC(I) = DELTAZ * (THDSL0(I) - (THLIQC(I,1) + THICEC(I,1))) / (THDSL0(I) - THAIR(I))
+      DSLC(I) = MIN(DELTAZ * (THDSL0(I) - (THLIQC(I,1) + THICEC(I,1))) / (THDSL0(I) - THAIR(I)), DELTAZ)
     else
       DSLC(I) = 0
     end if
-    !print *, DSL(I), DSLC(I)
     RSOIL(I) = DSL(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for bare ground [s m^{-1}]
     RSOILC(I) = DSLC(I) / (Dv(I) * TAU(I))  ! soil resistance to evaporation for ground under canopy [s m^{-1}]
-    ! determine CEVAP from RSOIL
-    !if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
-    !  IEVAP(I) = 0
-    !  CEVAP(I) = 0.0
-    !  CEVAPC(I) = 0.0
-    !else
-    !  IEVAP(I) = 1
-    !  CEVAP(I) = RSOIL(I)
-    !  CEVAPC(I) = RSOILC(I)
-    !  !CEVAP(I) = 1 / (3.7024788741208604E-002 * RSOIL(I) + 1)
-    !  !CEVAP(I) = 1 / (CFLUX(I) * RSOIL(I) + 1)
-    !end if
-  ! I've removed the above if-statement, as it's done in loop 200 now (GM, Jan2021)
-    !print *, CEVAP(I)
-    !print *,TBAR(I,1),',', Dv(I),',',THLIQG(I,1),',',RSOIL(I),',',DSL(I)
   end do ! loop DSL
   !!
   !
@@ -519,20 +489,15 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! to the minimum water content THLMIN, IEVAP and CEVAP are set to
   !! zero. If the liquid water content of the first soil layer is
   !! greater than the soil porosity (THPOR), IEVAP and CEVAP are set to
-  !! unity. Otherwise, IEVAP is set to 1 and CEVAP (or \f$\beta\f$ as it is
-  !! typically symbolized in the literature) is calculated using a
-  !! relation presented by Merlin et al. (2011) \cite Merlin2011-xy:
+  !! unity. Otherwise, IEVAP is set to 1 and CEVAP is calculated using a
+  !! relation presented by Merlin et al. (2011) \cite Merlin2011-xy :
   !!
-  !! \f$\beta = 0.25 [1 – cos(\theta_l \pi / \theta_{p})]^2\f$
+  !! \f$\text{CEVAP} = 0.25 [1 – cos(\theta_l \pi / \theta_{p})]^2\f$
   !!
   !! where \f$\theta_l\f$ is the liquid water content of the first soil layer
   !! and \f$\theta_{p}\f$ is its porosity. We follow Merlin et al. in using a
   !! 'P' value (their terminology for exponent term) of 2.
   !!
-  ! remove loop 200, as it is replaced by the dry surface layer (DSL)
-  ! calculation of the resistance to ground evaporation (G.Meyer, Sept2020)
-  ! Modified it that I don't remove loop 200, but take the minimum of Rsoil and
-  ! CEVAP (GM, Jan 2021)
   do I = IL1,IL2 ! loop 200
     if (THLIQG(I,1) < (THLMIN(I,1) + 0.001)) then
       IEVAP(I) = 0
@@ -546,10 +511,86 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
       IEVAP(I) = 1
       CEVAP(I) = 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2
       CEVAPC(I) = 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2
-      !CEVAP(I) = MIN(RSOIL(I), 0.25 * (1.0 - COS(pi * THLIQG(I,1) / THPOR(I,1))) ** 2)
-      !CEVAPC(I) = MIN(RSOILC(I), 0.25 * (1.0 - COS(pi * THLIQC(I,1) / THPOR(I,1))) ** 2)
     end if
   end do ! loop 200
+  !
+  !
+  !     * Determination of the dry surface layer thickness
+  !
+  !> To avoid numerical instabilities due to thin soil layers, CLASSIC uses a 10 cm thick top soil layer. In reality, 
+  !! soil moisture can vary strongly within the top 10 cm of soil, especially during extended dry periods where a thin 
+  !! layer at the top of the soil surface gets very dry while the soil below stays moist. 
+  !! To approximate the effects of this thin dry layer on surface water and energy fluxes, a dry surface layer
+  !! (DSL) parameterization is implemented in CLASSIC (loop DSL) following Swenson and Lawrence (2014) \cite Swenson2014-xj. 
+  !! Their DSL parameterization determines when a DSL is present, its thickness, and the 
+  !! resulting surface resistance to evaporation. The formation of a DSL is initiated when 
+  !! the soil moisture of the top soil layer falls below a defined moisture threshold 
+  !! \f$\theta_{DSL0}\f$ (\f$m^{3} m^{-3}\f$), which is determined as
+  !!
+  !! \f[\theta_{DSL0} = K \theta_{p,1}, \qquad(Eqn 1)\f]
+  !!
+  !! where \f$\theta_{p,1}\f$ is the porosity of the top soil layer (\f$m^{3} 
+  !! m^{-3}\f$) and \f$K\f$ (DSLinit in the code) is a constant (unitless), here with a value of 0.8 
+  !! following Swenson and Lawrence (2014) \cite Swenson2014-xj. The thickness of the DSL (m) 
+  !! is calculated as
+  !!
+  !! \f[
+  !!  DSL = \left\{\begin{array}{l l} z_{max} \frac{\theta_{DSL0}-(\theta_{l,1} + \theta_{ice,1})}{\theta_{DSL0} - \theta_{air}} \qquad \text{for}~\theta_{l,1} + \theta_{ice,1} < \theta_{DSL0} \\
+  !!  0 \qquad \text{for}~\theta_{l,1} + \theta_{ice,1} \ge \theta_{DSL0} \end{array} \right. \qquad(Eqn 2)
+  !! \f] 
+  !!
+  !! where \f$z_{max}\f$ is the maximum DSL thickness (m), here set to 0.015 m. As the liquid
+  !! (\f$\theta_l\f$) and frozen (\f$\theta_{ice}\f$) water contents of the bare ground and 
+  !! ground under canopy subareas can differ in CLASSIC, the DSL thickness and the resistance 
+  !! to evaporation are calculated separately for these two subareas. The ``air-dry" soil moisture 
+  !! value \f$(\theta_{air})\f$ was determined following Dingman (2002) \cite Dingman2002 as
+  !! 
+  !! \f[\theta_{air}=\theta_{p,1} \left(\frac{\Psi_{sat,1}} { \Psi_{air}}\right)^\frac{1}{b} \qquad(Eqn 3)\f]
+  !!
+  !! with the saturated soil matric potential \f$\Psi_{sat}\f$ (m), the air-dry matric potential 
+  !! \f$\Psi_{air} = 10^4\f$ m (Swenson and Lawrence (2014) \cite Swenson2014-xj ) and the Clapp and Hornberger empirical 
+  !! soil water characteristic ``b" parameter (unitless). The soil resistance to evaporation from 
+  !! bare ground or the ground under the canopy \f$R_{soil} (s m^{-1})\f$ is determined as
+  !!
+  !! \f[R_{soil} = \frac{DSL}{\tau D_v}, \qquad(Eqn 4)\f]
+  !!
+  !! where \f$D_v~(m^2 s^{-1}\f$) is the molecular diffusivity of water vapour in the air and 
+  !! calculated as (Lawrence, 2020) \cite Lawrence_2020_CLM5
+  !!
+  !! \f[D_v = 2.12\times10^{-5} \left( \frac{T_1}{273.15}\right)^{1.75}, \qquad(Eqn 5)\f]
+  !!
+  !! where \f$T_1\f$ (TBAR) is the temperature of the top soil layer (K). 
+  !! \f$\tau~(m^3 m^{-3}\f$) in Eq. 4 is the tortuosity of the vapour flow paths 
+  !! through the soil and determined following Moldrup et al. (2003) \cite Moldrup2003-wm as
+  !!
+  !! \f[\tau=\Phi_{air}^2 \left(\frac{\Phi_{air}}{\theta_{p,1}}\right)^{3 / b} \qquad(Eqn 6)\f]
+  !!
+  !! with the air-filled pore space \f$\Phi_{air}\f$ (\f$m^3 m^{-3}\f$) calculated as
+  !!
+  !! \f[\Phi_{air}=\theta_{p,1}-\theta_{air}. \qquad(Eqn 7)\f]
+  !!
+  !! DSL effect on surface evaporation: \n
+  !! An increasing thickness of the DSL acts to decrease surface evaporation and thus the latent heat flux in CLASSIC through a decrease in the surface evaporation efficiency 
+  !! (\f$\beta\f$; unitless). \f$\beta\f$ has a value between 0 and 1, where a value of 1 means that the specific humidity at the surface equals the saturated surface specific 
+  !! humidity and does not limit \f$E\f$, i.e. a DSL thickness of 0, whereas a \f$\beta\f$ value of 0 means no surface evaporation can occur. \f$\beta\f$ is calculated as the 
+  !! minimum, more limiting value, between the soil evaporation efficiency (\f$R_{soil}\f$) derived from the DSL thickness and that calculated by using CLASSIC's original soil 
+  !! evaporation efficiency (CEVAP; loop 200; Meyer et al. (2021) \cite Meyer2021-xi and Merlin et al. (2011) \cite Merlin2011-xy ), which limits \f$\beta\f$ values below 1 except 
+  !! when soils are fully saturated when the value can be 1.
+  !!
+  !! \f$\beta = \text{min}\left(\frac{1}{C_{DH} v_a R_{soil} + 1}, \text{CEVAP}\right). \qquad(Eqn 8) \f$
+  !!
+  !! CEVAP is defined as
+  !! \f[\text{CEVAP}=\left\{\begin{array}{l l} 0 \qquad \text{for $\theta_{l,1}<\theta_{min}$} \\
+  !! 0.25 (1-\cos(\pi \theta_{l,1} / \theta_{p,1}))^2 \qquad \text {for $\theta_{min} < \theta_{l,1} \le \theta_{p,1}$}.\end{array} \right.\f]
+  !! When there is snow or ponded water on the surface, \f$\beta\f$ is set to 1 and \f$q(0)\f$ is set to \f$q(0)_{sat}\f$. Eq. 8 gives a \f$\beta\f$ that is 
+  !! constrained to CEVAP, when the soil is too moist for a DSL to develop. Figure 1 shows an example of the soil evaporation efficiency (\f$\beta\f$)) determined using the original 
+  !! CEVAP parameterization (blue line) as well as the calculation using the resistance due to the DSL (black line) for liquid water content values of the top soil layer ranging
+  !! between 0 and the soil porosity (set to 0.41 \f$m^{3} m^{-3}\f$ for this example) (a) and the thickness of the DSL for the respective liquid water content (b). This example was derived 
+  !! from annual average values of \f$C_{DH}\times v_a\f$, \f$\tau\f$, and \f$D_v\f$ from year 2005 at the US-Sta shrubland FLUXNET site.
+  !! The DSL parameterization only applies in uplands (not peatlands), as the evaporation coefficient (EVBETA in energBalNoVegSolve.f90 and energBalVegSolve.f90) in peatlands is
+  !! controlled by moss.
+  !!  
+  !! \image html "Beta_DSL_CEVAP.png" "Figure 1: Soil evaporation efficiency (a) and the thickness of the DSL for a range of liquid water contents of the top soil layer (b)." width=600px
   !
   !     * VOLUMETRIC HEAT CAPACITIES OF SOIL LAYERS.
   !
@@ -594,7 +635,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !!
   !! The thermal conductivity of snow \f$\lambda_s\f$ is obtained from the
   !! snow density using an empirical relationship derived by Sturm et
-  !! al. (1997):
+  !! al. (1997) \cite Sturm1997-px :
   !!
   !! \f$\lambda_s = 3.233 x 10^{-6} \rho_s^2 – 1.01 x 10^{-3} \rho_s + 0.138      \rho_s \geq 156.0 \f$
   !!
@@ -667,7 +708,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! where \f$\Delta z_w\f$ is the permeable thickness of the soil layer.
   !!
   !! The thermal conductivities of organic and mineral soils are
-  !! calculated following the analysis of Côté and Konrad (2005).
+  !! calculated following the analysis of Côté and Konrad (2005) \cite Cote2005-ew .
   !! They model the soil thermal conductivity \f$\lambda\f$ using the concept of a
   !! relative thermal conductivity \f$\lambda_r\f$ which has a value of 0 for
   !! dry soils and 1 at saturation:
@@ -689,21 +730,21 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! Unfrozen organic soils:          \f$\kappa = 0.6\f$  \n
   !! Frozen organic soils:            \f$\kappa = 0.25\f$
   !!
-  !! The dry thermal conductivity \f$lambda_{dry}\f$ is calculated using an
+  !! The dry thermal conductivity \f$\lambda_{dry}\f$ is calculated using an
   !! empirical relationship based on the pore volume \f$\theta_p\f$, with
   !! different coefficients for mineral and organic soils:
   !!
-  !! \f$\lambda_{dry} = 0.75 exp(-2.76 \theta_p)   (mineral)\f$
-  !! \f$\lambda_{dry} = 0.30 exp(-2.0 \theta_p)    (organic)\f$
+  !! \f$\lambda_{dry} = 0.75 ~exp(-2.76 ~\theta_p)\f$   (mineral) \n
+  !! \f$\lambda_{dry} = 0.30 ~exp(-2.0 ~\theta_p)\f$    (organic)
   !!
   !! The saturated thermal conductivity \f$\lambda_{sat}\f$ is calculated by
-  !! Cote and Konrad (2005) \cite Cote2005-ew as a geometric mean of the conductivities of the
+  !! Côté and Konrad (2005) \cite Cote2005-ew as a geometric mean of the conductivities of the
   !! soil components. However, other researchers (e.g. Zhang et al.,
-  !! 2008) have found the linear averaging used by de Vries (1963) \cite Vries1963-ti to
+  !! 2008 \cite Zhang2008-fl) have found the linear averaging used by de Vries (1963) \cite Vries1963-ti to
   !! be more generally accurate:
   !!
-  !! \f$lambda_{sat} = lambda_w \theta_p + \lambda_s (1 - \theta_p)   (unfrozen)\f$
-  !! \f$lambda_{sat} = lambda_i \theta_p + \lambda_s (1 - \theta_p)   (frozen)\f$
+  !! \f$\lambda_{sat} = \lambda_w \theta_p + \lambda_s (1 - \theta_p)\f$   (unfrozen) \n
+  !! \f$\lambda_{sat} = \lambda_i \theta_p + \lambda_s (1 - \theta_p)\f$   (frozen)
   !!
   !! where \f$\lambda_w\f$ is the thermal conductivity of water, \f$\lambda_i\f$ is
   !! that of ice and \f$\lambda_s\f$ is that of the soil particles.
@@ -746,6 +787,14 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !! varying linearly from the calculated soil thermal conductivity
   !! if the pond depth ZPOND is zero, to the thermal conductivity of
   !! water if ZPOND \f$\geq 10^{-2} m\f$.
+  !!
+  !! DSL effect on the thermal conductivity: \n
+  !! Similar to the latent heat flux, the sensible heat flux should be limited by the DSL because the thermal properties, i.e., the thermal conductivity and heat 
+  !! capacity, which is influenced by changes in soil moisture, of the DSL differ from those of the top soil layer, as the DSL is drier and has more air filled-pore 
+  !! space. In loop 500, when a DSL is present, for mineral soils and organic soils in uplands, the thermal conductivity at the top of the first soil layer 
+  !! (\f$\lambda; W m^{-1} K^{-1}\f$) is linearly interpolated between the ``dry" (\f$\lambda_{dry}\f$) and calculated top soil layer thermal conductivity 
+  !! (\f$\lambda_{soil}\f$) values depending on the DSL thickness
+  !! \f$\lambda = \lambda_{soil} - \frac{DSL}{z_{max}}(\lambda_{soil} - \lambda_{dry}).\f$
   !!
   do J = IG,1, - 1 ! loop 500
     do I = IL1,IL2
@@ -815,11 +864,9 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
           if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
-            !TCTOPG(I,J) = TCDRY
             TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
           end if
           if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
-            !TCTOPC(I,J) = TCDRY
             TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
           end if
         else
@@ -856,11 +903,9 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           end if
           ! include effect of DSL on thermal conductivity of the top soil layer (if not in a peatland)
           if (J == 1 .and. ipeatland(i) == 0 .and. DSL(I) > 0) then
-            !TCTOPG(I,J) = TCDRY
             TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
           end if
           if (J == 1 .and. ipeatland(i) == 0 .and. DSLC(I) > 0) then
-            !TCTOPC(I,J) = TCDRY
             TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
           end if
         end if
@@ -902,16 +947,12 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
           TCTOPC(I,J) = TCTOPC(I,J) + (TCW - TCTOPC(I,J)) * &
                         MIN(ZPOND(I),1.0E-2) * 100.0
           TCTOPG(I,J) = TCTOPC(I,J)
-          !print *, THPOR(I,1), TCTOPG(I,1), TCDRY, TCSOIL, ZPOND, TCSAND, DSL(I)
-          !print *, DSL(I), DSLC(I), TCTOPG(I,1), TCDRY, TCSOIL
         end if
         ! include effect of DSL on thermal conductivity of the top soil layer 
         if (J == 1 .and. DSL(I) > 0) then
-          !TCTOPG(I,J) = TCDRY
           TCTOPG(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSL(I) + TCSOIL
         end if
         if (J == 1 .and. DSLC(I) > 0) then
-          !TCTOPC(I,J) = TCDRY
           TCTOPC(I,J) = - ((TCSOIL - TCDRY) / DELTAZ) * DSLC(I) + TCSOIL
         end if
       end if
