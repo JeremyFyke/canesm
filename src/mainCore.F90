@@ -768,6 +768,7 @@ contains
     faregat           => vgat%faregat,                  & !< real, dimension(:)    :!(ilg) ! the ROT is FAREROT 
 
     ! Model switches:
+    agcm_classic      => c_switch%agcm_classic,         & !< logical: 
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
@@ -1424,12 +1425,12 @@ contains
 
     leapnow = .false.
 
-#ifndef agcm_classic
-    !
-    !> Update the meteorological forcing data for current time step
-    !
-    call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
-#endif
+    if ( .not. agcm_classic ) then
+      !
+      !> Update the meteorological forcing data for current time step
+      !
+      call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
+    end if
 
     !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
 
@@ -1541,47 +1542,47 @@ contains
       ! Find the daylength of this day
       daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
       
-#ifndef agcm_classic
-      ! Update the lightning if fire is on and transientLGHT is true
-      if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
+      if ( .not. agcm_classic ) then
+        ! Update the lightning if fire is on and transientLGHT is true
+        if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
 
-      ! Update the wetland fractions if we are using read-in wetland fractions
-      if (ctem_on .and. doMethane .and. (transientOBSWETF .or. fixedYearOBSWETF /= - 9999)) then
-        call updateInput('OBSWETF',runyr,imonth = imonth,iday = iday,dom = DOM)
-      end if
-
-      ! Check if this is the first day of the year
-      if (iday == 1) then
-
-        ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
-        if (leap) call findLeapYears(iyear,leapnow,lastDOY)
-
-        ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
-        if (ctem_on) then
-
-          if (transientCO2) call updateInput('CO2',runyr)
-          if (useTracer > 0 .and. transientCO2) call updateInput('tracerCO2',runyr)
-          if (doMethane .and. transientCH4) call updateInput('CH4',runyr)
-          if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
-          if (lnduseon) then
-            call updateInput('LUC',runyr)
-          else ! If landuse change is not on, then set the next years landcover to be
-            ! the same as this years.
-            nfcancmxrow = pfcancmxrow
-          end if
-
-          if (Ncycle_on) then
-              if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
-              if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
-          end if
-
-          ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
-          pddrow = 0
-
+        ! Update the wetland fractions if we are using read-in wetland fractions
+        if (ctem_on .and. doMethane .and. (transientOBSWETF .or. fixedYearOBSWETF /= - 9999)) then
+          call updateInput('OBSWETF',runyr,imonth = imonth,iday = iday,dom = DOM)
         end if
-      end if ! first day
-#endif
-    end if   ! first timestep
+
+        ! Check if this is the first day of the year
+        if (iday == 1) then
+
+          ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
+          if (leap) call findLeapYears(iyear,leapnow,lastDOY)
+
+          ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
+          if (ctem_on) then
+
+            if (transientCO2) call updateInput('CO2',runyr)
+            if (useTracer > 0 .and. transientCO2) call updateInput('tracerCO2',runyr)
+            if (doMethane .and. transientCH4) call updateInput('CH4',runyr)
+            if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
+            if (lnduseon) then
+              call updateInput('LUC',runyr)
+            else ! If landuse change is not on, then set the next years landcover to be
+              ! the same as this years.
+              nfcancmxrow = pfcancmxrow
+            end if
+
+            if (Ncycle_on) then
+                if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
+                if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
+            end if
+
+            ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
+            pddrow = 0
+
+          end if
+        end if ! first day
+      end if ! not agcm
+    end if ! first timestep
 
     !> The cosine of the solar zenith angle COSZ is calculated from the day of
     !> the year, the hour, the minute and the latitude using basic radiation geometry,
@@ -1592,9 +1593,7 @@ contains
     !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
     !> done in findCloudiness
 
-#ifndef agcm_classic
-    call findCloudiness(nltest, imin, ihour, iday, lastDOY)
-#endif
+    if ( .not. agcm_classic ) call findCloudiness(nltest, imin, ihour, iday, lastDOY)
 
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 
