@@ -22,5 +22,4 @@ make_classic.sh
 *.simg
 .vscode
 .ipynb_checkpoints
-generalTools/*
 
