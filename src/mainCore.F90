@@ -768,7 +768,7 @@ contains
     faregat           => vgat%faregat,                  & !< real, dimension(:)    :!(ilg) ! the ROT is FAREROT 
 
     ! Model switches:
-    agcm_classic      => c_switch%agcm_classic,         & !< logical: 
+    agcm_classic_on   => c_switch%agcm_classic_on,      & !< logical: 
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
@@ -1425,7 +1425,7 @@ contains
 
     leapnow = .false.
 
-    if ( .not. agcm_classic ) then
+    if ( .not. agcm_classic_on ) then
       !
       !> Update the meteorological forcing data for current time step
       !
@@ -1542,7 +1542,7 @@ contains
       ! Find the daylength of this day
       daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
       
-      if ( .not. agcm_classic ) then
+      if ( .not. agcm_classic_on ) then
         ! Update the lightning if fire is on and transientLGHT is true
         if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
 
@@ -1593,7 +1593,7 @@ contains
     !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
     !> done in findCloudiness
 
-    if ( .not. agcm_classic ) call findCloudiness(nltest, imin, ihour, iday, lastDOY)
+    if ( .not. agcm_classic_on ) call findCloudiness(nltest, imin, ihour, iday, lastDOY)
 
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 

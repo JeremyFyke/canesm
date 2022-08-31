@@ -106,7 +106,7 @@ contains
 
     ! -------------
 
-    logical, pointer :: agcm_classic   !< Switch for running CLASSIC in CanESM
+    logical, pointer :: agcm_classic_on   !< Switch for running CLASSIC in CanESM
     logical, pointer :: projectedGrid  
 
     ! ctem model switches
@@ -305,10 +305,10 @@ contains
         doChecksums, &
         Comment
 
-    namelist /canesm_options/ agcm_classic
+    namelist /canesm_options/ agcm_classic_on
 
     ! Point pointers:
-    agcm_classic    => c_switch%agcm_classic
+    agcm_classic_on  => c_switch%agcm_classic_on
     projectedGrid   => c_switch%projectedGrid
     metLoop         => c_switch%metLoop
     readMetStartYear=> c_switch%readMetStartYear
@@ -401,7 +401,7 @@ contains
     read(input_unit,nml = joboptions)
 
     ! Set the default canesm_options.
-    agcm_classic=.false.
+    agcm_classic_on=.false.
 
     ! Read the canesm_options namelist, if it is supplied.
     rewind(input_unit)

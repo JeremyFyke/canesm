@@ -35,7 +35,7 @@ module ctemStateVars
   !> Switches for running the model, read from the joboptions file
   type ctem_switches
 
-    logical :: agcm_classic     !< True if running CLASSIC within CanESM.
+    logical :: agcm_classic_on  !< True if running CLASSIC within CanESM.
     logical :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
     !! regions referenced by the indexes, not coordinates, when running a sub-region
     logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
@@ -3044,7 +3044,7 @@ contains
     implicit none
 
     print *, 'begin ctem dump'
-    print *, 'agcm_classic ', c_switch%agcm_classic
+    print *, 'agcm_classic_on ', c_switch%agcm_classic_on
     print *, 'projectedGrid ', c_switch%projectedGrid
     print *, 'ctem_on ', c_switch%ctem_on
     print *, 'Ncycle_on ', c_switch%Ncycle_on
