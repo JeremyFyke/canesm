@@ -7,7 +7,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12"; days="JJA"; obsday="JJA";
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12"; days="JJA"; obsday="JJA";
  flabel="${run}_${days}_";
 
  resol="128_64";
@@ -35,10 +36,10 @@ set -a
  ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="${run}_jja_";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="plotmix16";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -73,7 +74,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12"; days="DJF"; obsday="DJF";
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12"; days="DJF"; obsday="DJF";
  flabel="${run}_${days}_";
 
  resol="128_64";
@@ -101,10 +103,10 @@ set -a
  ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="${run}_djf_";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="plotmix16";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -139,7 +141,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12"; days="SON"; obsday="SON";
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12"; days="SON"; obsday="SON";
  flabel="${run}_${days}_";
 
  resol="128_64";
@@ -167,10 +170,10 @@ set -a
  ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="${run}_son_";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="plotmix16";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -205,7 +208,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12"; days="MAM"; obsday="MAM";
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12"; days="MAM"; obsday="MAM";
  flabel="${run}_${days}_";
 
  resol="128_64";
@@ -233,10 +237,10 @@ set -a
  ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="${run}_mam_";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="plotmix16";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -271,8 +275,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12_JJA-OBS"; days="JJA"; obsday=JJA;
- model1=pd_era_int_200309_200808_jja_; model2=pc_${runid}_2004m01_2008m12_jja_;
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12_JJA-OBS"; days="JJA"; obsday=JJA;
+ model1=pd_era_int_200309_200808_jja_; model2=${pool_uxxx}_${runid}_2004m01_2008m12_jja_;
 
  resol="128_64";
  obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_jja;
@@ -289,10 +294,10 @@ set -a
  map="   00"; b="-1+"; ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="anomaly15";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -320,8 +325,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12_DJF-OBS"; days="DJF"; obsday="DJF";
- model1=pd_era_int_200309_200808_djf_; model2=pc_${runid}_2004m01_2008m12_djf_;
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12_DJF-OBS"; days="DJF"; obsday="DJF";
+ model1=pd_era_int_200309_200808_djf_; model2=${pool_uxxx}_${runid}_2004m01_2008m12_djf_;
 
  resol="128_64";
  obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_djf;
@@ -338,10 +344,10 @@ set -a
  map="   00"; b="-1+"; ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="anomaly15";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -369,8 +375,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12_SON-OBS"; days="SON"; obsday=SON;
- model1=pd_era_int_200309_200808_son_; model2=pc_${runid}_2004m01_2008m12_son_;
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12_SON-OBS"; days="SON"; obsday=SON;
+ model1=pd_era_int_200309_200808_son_; model2=${pool_uxxx}_${runid}_2004m01_2008m12_son_;
 
  resol="128_64";
  obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_son;
@@ -387,10 +394,10 @@ set -a
  map="   00"; b="-1+"; ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="anomaly15";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -418,8 +425,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12_MAM-OBS"; days="MAM"; obsday=MAM;
- model1=pd_era_int_200309_200808_mam_; model2=pc_${runid}_2004m01_2008m12_mam_;
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12_MAM-OBS"; days="MAM"; obsday=MAM;
+ model1=pd_era_int_200309_200808_mam_; model2=${pool_uxxx}_${runid}_2004m01_2008m12_mam_;
 
  resol="128_64";
  obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_mam;
@@ -436,10 +444,10 @@ set -a
  map="   00"; b="-1+"; ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="anomaly15";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -467,8 +475,9 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12_ANN-OBS"; days="ANN"; obsday=ANN;
- model1=pd_era_int_2004_2008_ann_; model2=pc_${runid}_2004m01_2008m12_ann_;
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12_ANN-OBS"; days="ANN"; obsday=ANN;
+ model1=pd_era_int_2004_2008_ann_; model2=${pool_uxxx}_${runid}_2004m01_2008m12_ann_;
 
  resol="128_64";
  obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_ann;
@@ -485,10 +494,10 @@ set -a
  map="   00"; b="-1+"; ncx="    2"; ncy="    2";
 
  plunit="vic"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="anomaly15";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................
@@ -516,7 +525,8 @@ set -a
 
 #  * ........................... Parmsub Parameters ............................
 
- runid=runid; run="pc_${runid}_2004m01_2008m12"; model="${run}_";
+ pool_uxxx=pc
+ runid=runid; run="${pool_uxxx}_${runid}_2004m01_2008m12"; model="${run}_";
 
  resol=128_64;
  obs_ceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_;
@@ -531,10 +541,10 @@ set -a
  kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
 
  plunit="VIC"; plpfn="$run";
- username=username; user=USER;
+ username=; user=ccc102;
  lopgm="lopgm"; oldiag="diag4";
 
- memory1="100mb"; stime="600";
+ memory1="100mb"; stime="600"; jobname="heatrans16";
  crawork=${runid}_plotmix;
 
 #  * ............................ Condef Parameters ............................

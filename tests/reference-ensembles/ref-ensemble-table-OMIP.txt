@@ -1,0 +1,2 @@
+runid      restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode
+omip-REF    omip-cmoc08    1699_m12        False       1700                        1700                        1700_m01        1700_m12    OMIP

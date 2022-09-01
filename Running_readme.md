@@ -18,103 +18,160 @@ information on the system and its rationale see [README.md](README.md) and
 
 ## Setting up a run 
 
-These steps are mostly the same for CanESM and CanAM AMIP runs, with differences noted below. Setup is done
-on hare or brooks.
+1. **Call ``setup-canesm``**:
 
-1. **Call `setup-canesm`**
+    **In the directory you want the "run directory" created and setup**, call `setup-canesm``
+    specifying at a minimum the runid and version of the code to use (see `setup-canesm -h` for
+    additional information) and the high level configuration:
 
-    In the directory where you want to setup the run (normally ~/PRODUCTION/runid), call `setup-canesm`, specifying
-    at a minimum the runid and version of the code to use, e.g. (CHANGE at least runid and ver!):
+        setup-canesm  ver=ABC config=ESM runid=XXX
+        
+    where
+     * `ver` is a tag/commit/SHA1 checksum from the `CanESM` "super repo" (see Model versions section below, or you could use the branch name such as ``develop_canesm``)
+     * `config` defines the high level config you'd like (can be `ESM`, `OMIP`, or `AMIP`),
+     * `runid` is the unique runid (**do not re-use runids of existing runs, even if setting up on a different account**).
 
-    AMIP:
+    Users should see `setup-canesm -h` for additional interface options, but the most pertinent
+    optional argument is `repo`, which can be used to specify a user fork.
+    
+    **CAUTION:** you can specify a branch as a `ver`. While this is a perfectly normal and valid way to
+    operate in development, note that the branch will evolve as people make new commits, so be
+    aware of which commit is actually used. If reproducibility is one of your main concerns,
+    use a tagged version of an explicit commit hash.
 
-        setup-canesm  ver=ABC config=AMIP runid=XXX repo=REPO_ADDRESS
+2. **Source the run-time environment**
+    
+    After running `setup-canesm`, you will see output like:
 
-    Coupled:
+        Setup complete! Now:
 
-        setup-canesm  ver=ABC config=ESM runid=XXX repo=REPO_ADDRESS
-   where
-   - **`repo`:** _(optional)_ defines what repository the code should be cloned from, i.e. a user fork or the main
-      repository - for example: `repo=git@gitlab.science.gc.ca:sci123/CanESM5.git` would tell 
-      `setup-canesm` to clone the code from `sci123`'s user fork. **If the `repo` flag is not given**
-      **`setup-canesm` defaults to using the [main repo](https://gitlab.science.gc.ca/CanESM/CanESM5), or**
-      **`git@gitlab.science.gc.ca:CanESM/CanESM5.git`.** 
-   - **`ver`**: defines the tag, commit/SHA1 checksum, or the branch from the CanESM "super repo" pointed to
-     via the `repo` flag. (see Model versions section below);
-   - **`config`**: is set to either `AMIP` for an Atmosphere run or `ESM` for a coupled run 
-   - **`runid`**: is the unique runid. Do not re-use runids of existing runs, even setting up a run on a different user account! 
-  
-    **NB**: You must source the local environment after running setup-canesm: 
+           cd your-runid
+           source env_setup_file
 
-        . env_setup_file
-    See Notes below for further details.<br><br>
+        to set the proper environment for this run
 
-2. **Create the job string**
+    Follow these directions to get the proper run-time environment, which
+    will place the proper scripts on your `$PATH`, noting that the environment
+    file will need to be re-sourced if you log out.
 
-    Edit the file `canesm.cfg`, to set dates and run options, as documented in that file, and then create the job string
+3. **Set your configuration settings**
 
+    Edit the file `canesm.cfg`, to set dates and run options, as documented in
+    that file, and then generate the downstream config files by executing `config-canesm`, i.e.
+    
         vi canesm.cfg
         ...              # Change start and end dates, etc. runid has been set already by setup-canesm
 
-        ./make_job_XXX   # Create the job string by executing the make_job
-
-    This creates a jobstring which is needed for compilation, and which is ultimately submitted to start the run. <br><br>
-
-3. **Compile the executables and submit the job**
-
-    Executables are compiled interactively by the user. `setup-canesm` will have extracted a file called
-    `compile_XXX` (where XXX is the runid). Execute the compile script to do the compilation, specifying the model job as the first command line argument:
-
-        ./compile_XXX XXX_2652m01_2656m12_job
+        config-canesm
     
-    The compilation will take about 10 minutes. The executables are automatically saved with the correct name onto RUNPATH. See Notes below for further tips on fast compiling.
+    This will produce the config files **that get used by the run** and store them in a
+    local `config` directory.
+    
+4. **Compile the executables**
 
-    The AGCM merged diagnostic deck is now created during the compilation step by executing the `make_merged_diag_deck` script. 
-    The output merged diagnostic deck `merged_diag_deck.dk` is now placed in $CCRNSRC/bin/merged_diag_deck.dk, outside of the CanESM5 repository. <br><br>
+    Executables are compiled interactively by the user. Upon sourcing the
+    run's environment file, `compile-canesm.sh` will be placed on your `$PATH`.
+    Simply execute it to compile:
+    
+        compile-canesm.sh
+        
+    The compilation will take a few minutes. See `compile-canesm.sh -h` for
+    additional options, but the default behaviour will be to compile the
+    executables in the source repo, and link them back to `$EXEC_STORAGE_DIR`
+    (defined in `canesm.cfg`), which by default is a local `executables`
+    directory.
+    
+    **Note**: if you don't see all the expected executables, or `compile-canesm.h`
+    throws errors, inspect the hidden `.compile*` logs in the working directory.
 
-4. **Save restarts to RUNPATH**
+4. **Save restarts to the run's file database**
+    
+    Sourcing the run's environment will also add `save_restart_files` and
+    `tapeload_rs` to your `$PATH` - use these scripts to retrieve/setup the input
+    restarts (defined in `canesm.cfg`) and save them to the run's local file database:
 
-    `setup-canesm` will extract the script `save_restart_files_XXX`, which you can execute to save the default restarts (or modify as appropriate to save 
-    restarts from another run on disk for use in the current run).
-
-        save_restart_files_XXX XXX_2652m01_2656m12_job
-
-    The save_restart_file script contains a hacker job to reset the count value in the restart file to correspond to model year.
-    Alternatively, use the `tapeload_rs` script to load restart files for a given runid/year off tape. The jobstring is provided as an argument. <br><br>
-
+        save_restart_files
+        
+    or 
+    
+        tapeload_rs
+        
+    Where `save_restart_files` looks for the specified restarts in the databases
+    defined by `DATAPATH_DB` in the environment, and `tapeload_rs` looks for them
+    on the tape archives.
+    
+    **Note**: these scripts must be ran on the hall you plan to run the model on
+    (defined by `compute_system` in `canesm.cfg`)
 
 5. **Submit the job.**
 
-        rsub MACH $MODEL_JOB
-
-    where `MACH` is currently either `hare` or `brooks`. If you want to submit the job to be submitted automatically after compilation finishes, do the following:
-
-        ./compile_XXX XXX_2652m01_2656m12_job ; ./save_restart_files_XXX ; rsub brooks XXX_2652m01_2656m12_job
-        
-    (you can also enter "rsub jobstring brooks" or "rsub jobstring br" instead of rsub brooks jobstring (br is abbreviation for brooks, ha for hare, ba for banting and dy for daley))
+    To launch the experiment, you have two options:
     
-    Note that you MUST have sourced the correct environment (see step 1) to have access to rsub. <br><br>
+    _Via the command line_
+    
+        expbegin -e ${SEQ_EXP_HOME} -d YYYYMMDDhh # where YYYYMMDDhh should be replaced by todays date (i.e. 2022062218)
+        
+    or
+    
+    _Via `tlclient`_
+    
+    1. log onto `tlclient`
+    2. in a terminal navigate to the run directory and `source env_setup_file`
+    3. run `xflow` and:
+    
+        1. set the experiment date and click the green checkmark beside it
+        2. right click on the `/canesm` node and select "Submit"
+
 
 ## Continuing an existing run
 
 ### Run has crashed before its scheduled end
 
-If a run crashes, the normal recovery procedure is to try and resubmit the model jobstring from the `.crawork` directory, i.e.:
+If a run crashes, the normal recovery procedure is to use `xflow` on `tlclient` to
+figure out what job failed, and attempt a re-submission of the inidividual job node
+(right click on the offending node and select the "Submit and Continue" option). If this
+doesn't work, users should then select the "Listing" menu and then "Latest Abort Listing"
+to see the output from the job, and debug the problem. Once the problem is fixed, simply
+resubmit the job and the run should continue.
 
-    cd ~/.crawork
-    ls -lrt | grep $runid # look for a file containing modljob
-    rsub MACH JOB
+#### Using a Terminal
+
+It should be noted that it is also possible to determine what job has failed by looking
+under `$WRK_DIR/sequencer/sequencing/status` (using `tree` works well for this) and
+looking for `*abort.stop` files.
+
+Once the offending job is identified, users should be able to find a corresponding, compressed,
+`*abort*` "listing file" (output file) under `$WRK_DIR/sequencer/listings/latest/canesm`.
+Given that these files are typically compressed via `gzip`, users can inspect these
+via something like
+
+    gunzip -c sequencer/listings/latest/path/to/desired/listing_file | less
     
-where `MACH` is hare or brooks (as indicated in the job name) and `JOB` is the jobstring identified on the second line.
+or using some other editor that can open `gzip` files. Then, after the problem is fixed, the 
+offending job can be resubmitted via the `maestro` binary, like this:
 
-### Run has reached the end of it's jobstring
+    maestro -n /path/to/job/node/in/maestro/suite -s submit -f continue [-l loop_name=ITERATION_NUM ]
+    
+For example, if a user wishes to resubmit the `model_run` job, for the 2nd iteration of the
+`model_loop`, it would look like:
 
-  To continue a run which has run out of string, modify the dates in the `canesm.cfg` file, create a new jobstring and
-  submit this.
+    maestro -n /canesm/model/model_loop/model_run -s submit -f continue -l model_loop=2
+    
+It should be noted that _while users can monitor/relaunch runs purely in the terminal_, it
+requires an advanced understanding of the `maestro` sequencing system and as such the `tlclient`/`xflow`
+solution is recommended.
 
-  CAUTION:
-  One thing to be aware of is that you must ensure you are in the correct environment for your runid. That
-  is, you should source the `env_setup_file` for your run   (as in step 1 above). A quick check is to do `which rsub`.
+### Run has reached the end
+
+To continue a run which has already finished, users should:
+
+1. adjust the `*stop_time` vars in `canesm.cfg` and then re-run `config-canesm`
+2. open `xflow`, and **for each loop in the suite**
+
+    1. select the `n+1` loop from the drop down menu, where `n` is the last completed loop from the run.
+    2. right click the loop node and select "Member Submit" from the drop down menu
+
+Once each loop is submitted for continuation, under the loop drop down menus, reselect "latest" to see the suite progressing
   
 ## Model versions
 
@@ -133,79 +190,70 @@ When new tagged releases are issued, users should merge these into their working
 
 ## One time setup
 
-You do require access to one script (setup-canesm). To get this modify `~/.profile` to include the line:
+### Adding your ssh keys to gitlab
 
-    export PATH=/home/scrd101/canesm_bin_latest:$PATH
+Prior to accessing the necessary gitlab repositories, you must add you ssh keys to
+gitlab. Do to this, follow
+[these](https://wiki.cmc.ec.gc.ca/wiki/Subscribing_To_Gitlab) instructions to
+add your keys.
 
-(and make sure to log back in or to source ~/.profile). It is suggested that every time you use an account to
-start or continue a run, you first verify that "~/.profile" is clean.
+### General Environment Guidance
 
-You must also make sure that the account that you are using has its SSH keys added to gitlab. If you get prompted
-for a password during cloning/setup then this has not been done. Follow
-[these](https://wiki.cmc.ec.gc.ca/wiki/Subscribing_To_Gitlab) instructions to add your keys.
+To run the CanESM system, users must have a few things setup in the `.profile`
+along with a `.condarc` file to pick up the necessary infrastructure environments.
 
-Conflicts in your environment might cause problems. If things are not working as expected, try again with a "clean"
-environment. By clean we mean that `~/.profile` does not source the CCCma environment (and preferably, should be nearly empty). The line
+Specifically, users must have the following in their `~/.profile`:
 
-    . /home/scrd101/generic/sc_cccma_setup_profile
+    export CCCMA_REF=/home/scrd102/cccma_libs/cccma/latest/                  # defines the lib version to use
+    export PATH=$CCCMA_REF/CanESM_source_link/CCCma_tools/tools:$PATH        # Access to setup/s scripts
+    source $CCCMA_REF/CanESM_source_link/CCCma_tools/generic/u2_site_profile # basic ordenv setup & ssm loads of maestro etc
+    alias load_cccma_env='source $CCCMA_REF/env_setup_file'                  # command to activate a full env with binaries like ggstat
+    umask 022
+    
+and the following in a `~/.condarc` file:
 
-which appears by default in CCCma user accounts should be commented out to make the environment clean (and log back out/in again).
+    envs_dirs:
+      - /home/scrd102/cccma_conda/envs
 
-## Notes
+Once added, log back in for these changes to take affect.
 
-### Note on setup-canesm
+**Warning**: the environment system used on the ECCC system has **notable** issues if
+a `~/.bashrc` file. Make sure this is not used on your science network account.
 
-Your call to `setup-canesm` will:
+### One Time Maestro Setup
 
-  - clone the source code (for ver) to a place called RUNID_ROOT, in /home/ords/crd/ccrn/$USER/$runid.
-  - extract a reference `canesm.cfg` for the user to edit as they need (for both the model and diagnostics).
-  - extract a `make_job_$runid`, used to generate the job string. Also `make_diag_job` and `make_dump_job`, which the user does not need to call (done automatically)
-  - extract a compilation script for the user to compile the source code.
-  - create soft link to the CanESM source code in RUNID_ROOT (`CanESM_source_link`)
-  - append an entry to .setup-canesm.log, detailing what you have done.
+Prior to using the `maestro` sequencing system, users must setup some maestro files/links
+and initialize their `maestro`. Assuming users have setup their `.profile` as laid out
+above, to do this:
 
-For more help and options see:
+1. Set the default machine that all maestro suites will use (many specific suites will have machines explicitly defined which will override this):
 
-    setup-canesm -h
+    ```bash
+    mkdir -p ~/.suites
+    echo "SEQ_DEFAULT_MACHINE=ppp6" >> ~/.suites/default_resources.def
+    ```
+    
+2. Set the default links, which `maestro` uses to find the locations to place temporary directories
 
-REMEMBER: source the env\_setup\_file as instructed by `setup-canesm` to get an interactive environment:
+    ```bash
+    mkdir -p ~/.suites/.default_links
+    ss_scratch_space=/eccc/crd/ccrn/ccrn_tmp/$(whoami)/maestro
+    mkdir -p /space/hall6/sitestore/${ss_scratch_space}
+    mkdir -p /space/hall5/sitestore/${ss_scratch_space}
+    ln -s /space/hall6/sitestore/${ss_scratch_space} ~/.suites/.default_links/ppp6
+    ln -s /space/hall6/sitestore/${ss_scratch_space} ~/.suites/.default_links/robert
+    ln -s /space/hall5/sitestore/${ss_scratch_space} ~/.suites/.default_links/ppp5
+    ln -s /space/hall5/sitestore/${ss_scratch_space} ~/.suites/.default_links/underhill
+    ```
+    
+3. Initialize your `maestro` server, which monitors your "suites" by executing
 
-    . env_setup_file
-
-If you ever log-off or start up a new terminal, you need to be sure to source this file. This may seem onerous, but
-it is being done to try and ensure that each run in self-contained and repeatable.
-
-
-NOTE: `setup-canesm` will optionally compile, save restarts and submit the job for you (see options -a, -c)
-
-CAUTION: you can specify a branch as a `ver`. This is somewhat dangerous to reproducibility, because branches change in time.
-         By using a SHA1 checksum, you are guaranteed to be able to use the exact same code in the future.
-
-
-### Tips for compiling
-
-### AGCM
-When debugging AGCM code, it is useful to go directly to the build directory
-
-    cd /home/ords/crd/ccrn/$USER/$runid/code/build/agcm/build/
-
-There should be a makefile created by the compilation script. After modifying your code, you can do the following:
-
-    release mc_${runid}_${rsyear}_m12_ab    # remove the existing model binary, if it exists
-    make                                    # create a new model binary
-    save mc_${runid}_${rsyear}_m12_ab mc_${runid}_${rsyear}_m12_ab # save the binary in $RUNPATH
-    release mc_${runid}_${rsyear}_m12_ab    # clean up again
-
-If only a few subroutines are modified, the compilation process should take much less time.
-When testing compilation flags, they can be modified in `makefile` (search for FFLAGS variable).
-Please note that after changing the compilation flags, a clean recompile may be required:
-
-    make clean
-
-After that, repeat the above steps.
-
-### NEMO
-
-Note that NEMO does an "in source" compilation. If you make a change to NEMO, only the change and it's dependencies
-will be recompiled.
-
+    ```
+    mserver_initSCI
+    ```
+    
+    and following the on-screen prompts. Then execute
+   
+    ```
+    mserver
+    ```

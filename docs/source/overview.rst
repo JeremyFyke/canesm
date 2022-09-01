@@ -11,7 +11,7 @@ The Canadian Earth System Model is a global model developed to simulate historic
 climate change and variability, to make centennial-scale projections of future climate,
 and to produce initialized seasonal and decadal predictions. CanESM has a pedigree
 extending back over 40 years, having built on many preceeding model versions. CanESM,
-its predecessors and components have been widely applied for various phases of 
+its predecessors and components have been widely applied for various phases of
 the Coupled Model Intercomparison Project (`CMIP <https://www.wcrp-climate.org/wgcm-cmip>`_),
 the Chemistry Climate Modelling Initiative (`CCMI <https://www.sparc-climate.org/activities/ccm-initiative/>`_),
 for operational seasonal prediction at Environment Canada, and many other scientific applications.
@@ -23,7 +23,7 @@ and Assessment Program Reports, amongst others.
 
 Selected CanESM output for official CanESM simulations is publicly available on the
 `ESGF <https://esgf-node.llnl.gov/projects/esgf-llnl/>`_, and on the
-`CCCma website <https://esgf-node.llnl.gov/projects/esgf-llnl/>`_.
+`CCCma website <https://climate-modelling.canada.ca/climatemodeldata/data.shtml>`_.
 
 Model description
 +++++++++++++++++
@@ -49,12 +49,12 @@ for the scientific aspects of CanESM. Some scientific documentation also
 appears inline in the model routines. Key publications and
 scientific user guides are referenced below.
 
-Overview of basic operations 
+Overview of basic operations
 ++++++++++++++++++++++++++++
 
 At a high level, CanESM must be configured, compiled and run, and then outputs must be
 post-processed. Each step is treated briefly below, and more completely in the remainder
-of the guide. 
+of the guide.
 
 Configuration
 -------------
@@ -93,7 +93,7 @@ Long periods of simulation are generally run in chunks. The optimal chunk size
 depends on the wallclock limits and stablity of the machine being used. A set of
 sequencing infrastructure is typically used to orchestrate the running of many chunks to
 form a complete simulation, including various file handling, and potentially the
-launching of diagnostics which post-process the model output. 
+launching of diagnostics which post-process the model output.
 
 Post-processing
 ---------------
@@ -107,6 +107,9 @@ complexity and expense rivals that of the model itself.
 
 CanESM key references
 +++++++++++++++++++++
+The following comprise scientific references that document the formulation
+and characteristics of CanESM5 and its model components. More technical
+references can be found in the :ref:`component-documentation` section.
 
 **Coupled Model and CanESM5 updates**
 
@@ -118,19 +121,15 @@ CanESM key references
 
 * `von Salzen et al. (2013) <https://doi.org/10.1080/07055900.2012.755610>`_
 
-* CanAM scientific user guide (not currently redered - see documentation inline with code). 
 
 **CLASS / CTEM**
 
-* `CLASSIC documentation (may be more recent than used in CanESM) <https://cccma.gitlab.io/classic/index.html>`_
-
 * `Arora and Scinocca (2016) <https://doi.org/10.5194/gmd-9-2357-2016>`_
-  
+
 **CanNEMO, CMOC and CanOE**
+* `Christian et al. (preprint) <https://gmd.copernicus.org/preprints/gmd-2021-327/>`_
 
-* `NEMO user manuals <https://www.nemo-ocean.eu/bibliography/how-to-cite/>`_
+* `Christian et al. (2010) <https://doi.org/10.1029/2008JG000920>`_
 
-* `Christian et al. (2010) <https://doi.org/10.1029/2008JG000920>`_  
-  
 * `Zahariev et al. (2008) <https://doi.org/10.1016/j.pocean.2008.01.007>`_ 
-  
+

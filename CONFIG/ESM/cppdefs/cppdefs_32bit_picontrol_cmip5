@@ -8,12 +8,9 @@
 #undef explvol
 
 !   ---- Set the (possible) use of modeling inland lakes.
-!   ---- These two choices are mutually exclusive and
-!   ---- an abort condition in the model checks for this.
-!   ---- In addition, neither should be set if not running
+!   ---- It should not be set if not running
 !   ---- with a lake tile and an abort condition in the
 !   ---- model also checks for this.
-#undef flake
 #define cslm
 
 !   ---- Set the use of McICA
@@ -58,7 +55,6 @@
 
 #undef rcm
 #undef mam
-#undef mamchem
 
 #undef timers
 #define parallel_io
@@ -79,17 +75,9 @@
 !   ---- Flag for selecting use of the biogeochem option
 #define biogeochem
 
-!   ---- Flag for using the ctem code
-#define agcm_ctem
-
 !   ---- Flag for using river routing scheme in AGCM
 #define agcm_river_routing
 
-!   ---- Check to see if either of the above options are set to run in
-!   ---- carbon cycle mode. If so, set the "carbon" flag
-
-#undef carbon
-#if defined biogeochem || defined coupler_ctem || defined agcm_ctem
 !   ---- Include carbon model specific code in AGCM
 #define carbon
 
@@ -114,7 +102,6 @@
 !   ---- carbon cycle model
 !   ---- NOTE: Only active when "carbon" switch is!!!
 #undef decoupled_rad_co2
-#endif
 
 !   ---- Flag to set instantaneous doubling of CO2
 #undef co2_x2

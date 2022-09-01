@@ -8,12 +8,9 @@
 #define explvol
 
 !   ---- Set the (possible) use of modeling inland lakes.
-!   ---- These two choices are mutually exclusive and
-!   ---- an abort condition in the model checks for this.
-!   ---- In addition, neither should be set if not running
+!   ---- It should not be set if not running
 !   ---- with a lake tile and an abort condition in the
 !   ---- model also checks for this.
-#undef flake
 #define cslm
 
 !   ---- Set the use of McICA
@@ -35,12 +32,23 @@
 #define isnoalb
 
 !   ---- Use PAM aerosol model.
+!   ---- Note:  "pla" switches between the bulk and PLA size distributions in CanAM. The bulk aerosol scheme will always be used if pla=off.
 #undef pla
+
+!   ---- Use prognostic PAM aerosols.
+!   ---- Note:  "pam" turns the prognostic aerosol on ("pla" must be on)
 #undef pam
+
 #if defined pla
 !   ---- Use aerosol and cloud droplet forcing data set.
+!   ---- Note:  "pfrc" turns the specified PLA aerosol size distributions on. The following combinations of "pam" and "pfrc" are possible:
+!   ----            - pam=on and pfrc=off (fully prognostic aerosols and climate interactions)
+!   ----            - pam=off and pfrc=on (all aerosol/climate interactions are specified, using the specified fields)
+!   ----            - pam=on and pfrc=on  (additional switches below determine the aerosol/climate interactions)
 #undef pfrc
+
 !   ---- Switches for individual forcing agents.
+!   ---- Note:  if "pfrc" is on, different combinations of specified and prognostic fields can be used and are controlled by the switches below
 #undef amradfrc
 #undef ssradfrc
 #undef dsradfrc
@@ -58,7 +66,6 @@
 
 #undef rcm
 #undef mam
-#undef mamchem
 
 #undef timers
 #define parallel_io
@@ -79,17 +86,9 @@
 !   ---- Flag for selecting use of the biogeochem option
 !#undef biogeochem
 
-!   ---- Flag for using the ctem code
-#define agcm_ctem
-
 !   ---- Flag for using river routing scheme in AGCM
 #define agcm_river_routing
 
-!   ---- Check to see if either of the above options are set to run in
-!   ---- carbon cycle mode. If so, set the "carbon" flag
-
-#undef carbon
-#if defined biogeochem || defined coupler_ctem || defined agcm_ctem
 !   ---- Include carbon model specific code in AGCM
 #define carbon
 
@@ -114,7 +113,6 @@
 !   ---- carbon cycle model
 !   ---- NOTE: Only active when "carbon" switch is!!!
 #undef decoupled_rad_co2
-#endif
 
 !   ---- Flag to set instantaneous doubling of CO2
 #undef co2_x2
@@ -172,9 +170,9 @@
 !   ----   4 - multi-year boundary conditions (daily averages)
 #define coupler_specified_bc 3
 
-!   ---- If defined, coupler_specified_bc_file must be the name of the file
+!   ---- If defined, "coupler_specified_bc_file" must be the name of the file
 !   ---- containing specified boundary conditions read through the coupler.
-!   ---- If coupler_specified_bc_file is not defined and monthly averaged
+!   ---- If "coupler_specified_bc_file" is not defined and monthly averaged
 !   ---- climatological boundary conditions are used (coupler_specified_bc = 1)
 !   ---- then the "AN" file will be used, otherwise a runtime error will occur.
 !   ---- Choose one of the following if activating:
