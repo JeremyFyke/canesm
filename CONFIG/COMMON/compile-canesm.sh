@@ -129,7 +129,7 @@ case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; is_coupled=1; } ;;
    AMIP) targets="$agcm_target $cpl_target";# this CONFIG is coupled ? 
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=0; } ;;
    OMIP) targets="$nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; is_coupled=0; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
