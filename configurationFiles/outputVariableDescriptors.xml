@@ -3179,7 +3179,7 @@
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
+                <nameInCode>pftexistrow_yr_t</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -3191,7 +3191,7 @@
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
+                <nameInCode>pftexistrow_mo_t</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>

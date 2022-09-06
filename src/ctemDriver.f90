@@ -433,7 +433,7 @@ contains
     real, intent(inout) :: nrootmass_s(ilg,icc)     !< structural root nitrogen mass for individual PFTs (\f$g N/m^2\f)
     real, intent(inout) :: nlitrmass(ilg,iccp2)     !< litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: soilnmas(ilg,iccp2)      !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-    real, intent(inout) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
+    real, intent(out) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_tot          !< total biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_free         !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -607,13 +607,15 @@ contains
        no3_mass_g(i) = 0.0
        do j = 1,icc
            vgbiomas_veg(i,j) = 0.0
+           nvgbiomas_veg(i,j) = 0.0
        end do
     end do
 
     !> Calculate grid averaged nitrogen pool sizes for competition:
     do i = il1,il2
       do j = 1,icc
-        nvgbiomas(i) = nvgbiomas(i) + nvgbiomas_veg(i,j) * fcancmx(i,j)
+        nvgbiomas(i) = nvgbiomas(i) + fcancmx(i,j) * (ngleafmas(i,j) + nbleafmas(i,j) + &
+          nrootmass(i,j) + nstemmass(i,j))
         nlitrmass_g(i) = nlitrmass_g(i) + nlitrmass(i,j) * fcancmx(i,j)
         soilnmas_g(i) = soilnmas_g(i) + soilnmas(i,j) * fcancmx(i,j)
         nh4_mass_g(i) = nh4_mass_g(i) + nh4_mass(i,j) * fcancmx(i,j)
@@ -671,7 +673,9 @@ contains
         call competition(iday, 1, il2, ilg, nppveg, dofire, leapnow, useTracer, & ! In
                          pftexist, geremort, intrmort, pgleafmass, rmatctem, & ! In
                          grclarea, lambda, burnvegf, sort, pstemmass, & ! In
-                         gleafmas, bleafmas, stemmass, rootmass, & ! In/Out
+                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
+                         stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                         rootmass, rootmass_ns, rootmass_s, & ! In/Out
                          litrmass, soilcmas, fcancmx, fcanmx, & ! In/Out
                          tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In/Out
                          tracerLitrMass, tracerSoilCMass, & ! In/Out

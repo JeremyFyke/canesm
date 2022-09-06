@@ -901,8 +901,8 @@ contains
         !! in ctem.f90, not here. This here is for model outputting.
         if (( 1 - barefrac(i) ) > zero ) then
           tot_emit = tot_emit + (lucemcom(i) / 963.62 * 1000.0) * (1 + barefrac(i) * fcancmx(i,j) / (1 - barefrac(i)))
-        else if ( lucemcom(i) > abszero ) then
-          write(6,*)'( 1 - barefrac(i) ) < zero and lucemcom(i) > abszero'
+        else if ( lucemcom(i) > tolrance ) then
+          write(6,*)'( 1 - barefrac(i) ) < zero and lucemcom(i) > tolrance'
           write(6,*)'barefrac(',i,')=',barefrac(i)
           write(6,*)'lucemcom(',i,')=',lucemcom(i)
           call errorHandler('disturb',-1)
@@ -979,7 +979,7 @@ contains
   !> @author Joe Melton
 
   subroutine burntobare (il1, il2, nilg, sort, pvgbioms, pnvgbioms, pgavltms, & ! In
-                         pgavnltms, pgavscms, pgavsnms, & ! In
+                         pgavnltms, pgavscms, pgavsnms, pgavnh4, pgavno3, & ! In
                          burnvegf, pstemmass, pgleafmass, useTracer, & ! In
                          fcancmx, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                          rootmass, rootmass_ns, rootmass_s, gleafmas, gleafmas_ns, & ! In/Out
@@ -987,7 +987,7 @@ contains
                          tracerLitrMass, tracerSoilCMass, & ! In/Out
                          nstemmass, nstemmass_ns, nstemmass_s, nrootmass, & ! In/Out
                          nrootmass_ns, nrootmass_s, ngleafmas, ngleafmas_ns, & ! In/Out
-                         ngleafmas_s, nbleafmas, nlitrmass, soilnmas, & ! In/Out
+                         ngleafmas_s, nbleafmas, nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out
                          tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass) ! In/Out
 
 
@@ -1013,6 +1013,8 @@ contains
     real, dimension(nilg), intent(in) :: pgavnltms          !< initial N litter mass
     real, dimension(nilg), intent(in) :: pgavscms           !< initial soil c mass
     real, dimension(nilg), intent(in) :: pgavsnms           !< initial soil N mass
+    real, dimension(nilg), intent(in) :: pgavnh4           !< initial NH4
+    real, dimension(nilg), intent(in) :: pgavno3           !< initial NO3
     real, dimension(nilg,icc), intent(in) :: burnvegf       !< per PFT fraction burned of that PFTs area
     real, dimension(nilg,icc), intent(in)    :: pstemmass   !< grid averaged stemmass prior to disturbance, \f$kg c/m^2\f$
     real, dimension(nilg,icc), intent(in)    :: pgleafmass  !< grid averaged rootmass prior to disturbance, \f$kg c/m^2\f$
@@ -1046,6 +1048,8 @@ contains
     real, dimension(nilg) :: barefrac             !< bare fraction of grid cell
     real, dimension(nilg) :: nlitr_lost           !< N litter that is transferred to bare
     real, dimension(nilg) :: soiln_lost           !< soil N that is transferred to bare
+    real, dimension(nilg) :: nh4_lost           !< nh4 that is transferred to bare
+    real, dimension(nilg) :: no3_lost           !< no3 that is transferred to bare
     real, dimension(nilg,ignd) :: litr_lost            !< litter that is transferred to bare
     real, dimension(nilg,ignd) :: soilc_lost           !< soilc that is transferred to bare
     real :: tracerLitrLost(nilg,ignd)       !< tracer litter that is transferred to bare
@@ -1056,6 +1060,8 @@ contains
     real, dimension(nilg) :: gavgnltms_temp       !< grid averaged N litter mass for internal checks (\f$g N/m^2\f$)
     real, dimension(nilg) :: gavgscms_temp        !< grid averaged soil c mass for internal checks, \f$kg c/m^2\f$
     real, dimension(nilg) :: gavgsnms_temp        !< grid averaged soil N mass for internal checks (\f$g N/m^2\f$)
+    real, dimension(nilg) :: gavgnh4_temp         !< grid averaged NH4 mass for internal checks (\f$g N/m^2\f$)
+    real, dimension(nilg) :: gavgno3_temp         !< grid averaged NO3 mass for internal checks (\f$g N/m^2\f$)
     real, dimension(nilg,icc) :: pftfracb         !< pft fractions before accounting for creation of bare ground
     real, dimension(nilg,icc) :: pftfraca         !< pft fractions after accounting for creation of bare ground
     real :: frac_chang                            !< pftfracb - pftfraca
@@ -1072,6 +1078,8 @@ contains
     real, dimension(nilg,icc),intent(inout) :: nrootmass_s    !< N structural root mass for individual PFTs (\f$g N/m^2\f)
     real, dimension(nilg,iccp1),intent(inout) :: nlitrmass    !< N litter mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, dimension(nilg,iccp1),intent(inout) :: soilnmas     !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
+    real, dimension(nilg,iccp1),intent(inout) :: nh4_mass     !< nh4 for individual PFTs + bare (\f$g N/m^2\f$)
+    real, dimension(nilg,iccp1),intent(inout) :: no3_mass     !< no3 for individual PFTs + bare (\f$g N/m^2\f$)
  
     ! -----------------------------------------
 
@@ -1084,10 +1092,14 @@ contains
       nvgbiomas_temp(i) = 0.0
       gavgltms_temp(i) = 0.0
       gavgnltms_temp(i) = 0.0
+      gavgnh4_temp(i) = 0.0
+      gavgno3_temp(i) = 0.0
       gavgscms_temp(i) = 0.0
       gavgsnms_temp(i)  = 0.0
       nlitr_lost(i) = 0.0
       soiln_lost(i) = 0.0
+      nh4_lost(i) = 0.0
+      no3_lost(i) = 0.0
       litr_lost(i,:)=0.0
       soilc_lost(i,:)=0.0
       tracerLitrLost(i,:) = 0.0
@@ -1161,16 +1173,13 @@ contains
             end if
 
             term = pftfracb(i,j)/pftfraca(i,j)
-            !gleafmas(i,j) = gleafmas(i,j) * term
             gleafmas_ns(i,j) = gleafmas_ns(i,j) * term
             gleafmas_s(i,j)  = gleafmas_s(i,j)  * term
             gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
             bleafmas(i,j) = bleafmas(i,j) * term
-            !stemmass(i,j) = stemmass(i,j) * term
             stemmass_ns(i,j) = stemmass_ns(i,j) * term
             stemmass_s(i,j)  = stemmass_s(i,j)  * term
             stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
-            !rootmass(i,j) = rootmass(i,j) * term
             rootmass_ns(i,j) = rootmass_ns(i,j) * term
             rootmass_s(i,j)  = rootmass_s(i,j)  * term
             rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
@@ -1202,6 +1211,8 @@ contains
             frac_chang = pftfracb(i,j) - pftfraca(i,j)
             nlitr_lost(i) = nlitr_lost(i) + nlitrmass(i,j)* frac_chang
             soiln_lost(i) = soiln_lost(i) + soilnmas(i,j) * frac_chang
+            nh4_lost(i) = nh4_lost(i) + nh4_mass(i,j) * frac_chang
+            no3_lost(i) = no3_lost(i) + no3_mass(i,j) * frac_chang
             do k = 1,ignd
                litr_lost(i,k)= litr_lost(i,k) + litrmass(i,j,k) * frac_chang
                soilc_lost(i,k)= soilc_lost(i,k) + soilcmas(i,j,k) * frac_chang
@@ -1223,6 +1234,8 @@ contains
         if (barefrac(i) >= zero .and. barefrac(i) > pbarefra(i)) then
           nlitrmass(i,iccp1)= (nlitrmass(i,iccp1)* pbarefra(i) + nlitr_lost(i)) / barefrac(i)
           soilnmas(i,iccp1) = (soilnmas(i,iccp1) * pbarefra(i) + soiln_lost(i)) / barefrac(i)
+          nh4_mass(i,iccp1) = (nh4_mass(i,iccp1) * pbarefra(i) + nh4_lost(i)) / barefrac(i)
+          no3_mass(i,iccp1) = (no3_mass(i,iccp1) * pbarefra(i) + no3_lost(i)) / barefrac(i)
 
           do k = 1,ignd
              litrmass(i,iccp1,k) = (litrmass(i,iccp1,k)*pbarefra(i) + litr_lost(i,k)) / barefrac(i)
@@ -1260,6 +1273,8 @@ contains
                               nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j))
           gavgnltms_temp(i) = gavgnltms_temp(i) + fcancmx(i,j) * nlitrmass(i,j)
           gavgsnms_temp(i) = gavgsnms_temp(i) + fcancmx(i,j) * soilnmas(i,j)
+          gavgnh4_temp(i) = gavgnh4_temp(i) + fcancmx(i,j) * nh4_mass(i,j)
+          gavgno3_temp(i) = gavgno3_temp(i) + fcancmx(i,j) * no3_mass(i,j)
  
         end do ! loop 250
 
@@ -1270,6 +1285,8 @@ contains
         end do
         gavgnltms_temp(i) = gavgnltms_temp(i) + barefrac(i) * nlitrmass(i,iccp1)
         gavgsnms_temp(i) = gavgsnms_temp(i) + barefrac(i) * soilnmas(i,iccp1)
+        gavgnh4_temp(i) = gavgnh4_temp(i) + barefrac(i) * nh4_mass(i,iccp1)
+        gavgno3_temp(i) = gavgno3_temp(i) + barefrac(i) * no3_mass(i,iccp1)
 
         if (abs(vgbiomas_temp(i) - pvgbioms(i)) > tolrance) then
           write(6, * )'grid averaged biomass densities do not balance'
@@ -1317,6 +1334,22 @@ contains
           write(6,*)'into account burn area'
           write(6,*)'gavgsnms_temp(',i,')=',gavgsnms_temp(i)
           write(6,*)'pgavsnms(',i,')=',pgavsnms(i)
+          call errorHandler('disturb',-12)
+        end if
+        if (abs(gavgnh4_temp(i)-pgavnh4(i)).gt.tolrance)then
+          write(6,*)'grid averaged nh4 densities do not balance'
+          write(6,*)'after fractional coverages are changed to take'
+          write(6,*)'into account burn area'
+          write(6,*)'gavgnh4_temp(',i,')=',gavgnh4_temp(i)
+          write(6,*)'pgavnh4(',i,')=',pgavnh4(i)
+          call errorHandler('disturb',-12)
+        end if
+        if (abs(gavgno3_temp(i)-pgavno3(i)).gt.tolrance)then
+          write(6,*)'grid averaged nh4 densities do not balance'
+          write(6,*)'after fractional coverages are changed to take'
+          write(6,*)'into account burn area'
+          write(6,*)'gavgno3_temp(',i,')=',gavgno3_temp(i)
+          write(6,*)'pgavno3(',i,')=',pgavno3(i)
           call errorHandler('disturb',-12)
         end if
       end if
