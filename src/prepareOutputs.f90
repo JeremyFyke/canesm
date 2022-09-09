@@ -4832,6 +4832,16 @@ contains
     fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t,             & !< real, dimension(:,:) :
 
     pftexistrow       => vrot%pftexist,                            & !< logical, dimension(:,:,:) :
+    twarmmrow         => vrot%twarmm,                              & !< real, dimension(:,:) :
+    tcoldmrow         => vrot%tcoldm,                              & !< real, dimension(:,:) :
+    gdd5row         => vrot%gdd5,                              & !< real, dimension(:,:) :
+    aridityrow         => vrot%aridity,                              & !< real, dimension(:,:) :
+    srplsmonrow         => vrot%srplsmon,                              & !< real, dimension(:,:) :
+    defctmonrow         => vrot%defctmon,                              & !< real, dimension(:,:) :
+    anndefctrow         => vrot%anndefct,                              & !< real, dimension(:,:) :
+    annsrplsrow         => vrot%annsrpls,                              & !< real, dimension(:,:) :
+    annpcprow         => vrot%annpcp,                              & !< real, dimension(:,:) :
+    dry_season_lengthrow         => vrot%dry_season_length,                              & !< real, dimension(:,:) :
     gppvegrow         => vrot%gppveg,                              & !< real, dimension(:,:,:) :
     vcmax0row         => vrot%vcmax0,                              & !< real, dimension(:,:,:) :
     leafns2srow       => vrot%leafns2s,                            & !< real, dimension(:,:,:) :
@@ -5834,6 +5844,16 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'pftexistrow_yr_g' ,timeStamp,'landCoverExist',[pftExist])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'fcancmxrow_yr_g' ,timeStamp,'landCoverFrac',[fcancmxNoSeed(1:icc),1 - sumfare])
         end do
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'twarmm_yr_g' ,timeStamp,'twarmm', [twarmmrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'tcoldm_yr_g' ,timeStamp,'tcoldm', [tcoldmrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'gdd5_yr_g' ,timeStamp,'gdd5', [gdd5row(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'aridity_yr_g' ,timeStamp,'aridity', [aridityrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'srplsmon_yr_g' ,timeStamp,'srplsmon', [srplsmonrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'defctmon_yr_g' ,timeStamp,'defctmon', [defctmonrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'anndefct_yr_g' ,timeStamp,'anndefct', [anndefctrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'annsrpls_yr_g' ,timeStamp,'annsrpls', [annsrplsrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'annpcp_yr_g' ,timeStamp,'annpcp', [annpcprow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'dry_season_length_yr_g' ,timeStamp,'dry_season_length', [dry_season_lengthrow(i)])
       else
         do m = 1,nmtest
           sumfare = 0.0

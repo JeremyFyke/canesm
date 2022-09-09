@@ -182,16 +182,16 @@ contains
     real, intent(in) :: tracerrootMassrot(nlat,nmos,icc)       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(in) :: tracerlitrMassrot(nlat,nmos,iccp2,ignd)       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(in) :: tracersoilCMassrot(nlat,nmos,iccp2,ignd)      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, intent(in)  :: twarmmrow(nlat,nmos)
-    real, intent(in)  :: tcoldmrow(nlat,nmos)
-    real, intent(in)  :: gdd5row(nlat,nmos)
-    real, intent(in)  :: aridityrow(nlat,nmos)
-    real, intent(in)  :: srplsmonrow(nlat,nmos)
-    real, intent(in)  :: defctmonrow(nlat,nmos)
-    real, intent(in)  :: anndefctrow(nlat,nmos)
-    real, intent(in)  :: annsrplsrow(nlat,nmos)
-    real, intent(in)  :: annpcprow(nlat,nmos)
-    real, intent(in)  :: dry_season_lengthrow(nlat,nmos)
+    real, intent(in)  :: twarmmrow(nlat)
+    real, intent(in)  :: tcoldmrow(nlat)
+    real, intent(in)  :: gdd5row(nlat)
+    real, intent(in)  :: aridityrow(nlat)
+    real, intent(in)  :: srplsmonrow(nlat)
+    real, intent(in)  :: defctmonrow(nlat)
+    real, intent(in)  :: anndefctrow(nlat)
+    real, intent(in)  :: annsrplsrow(nlat)
+    real, intent(in)  :: annpcprow(nlat)
+    real, intent(in)  :: dry_season_lengthrow(nlat)
     real, intent(in)  :: litrmsmossrow(nlat,nmos)
     real, intent(in)  :: Cmossmasrow(nlat,nmos)
     real, intent(in)  :: dmossrow(nlat,nmos)
@@ -222,16 +222,16 @@ contains
       maxAnnualActLyrGAT(k) = maxAnnualActLyrROT(ilmos(k),jlmos(k))
       tracerMossCMassgat(k) = tracerMossCMassrot(ilmos(k),jlmos(k))
       tracermossLitrMassgat(k) = tracermossLitrMassrot(ilmos(k),jlmos(k))
-      twarmmgat(k)    = twarmmrow(ilmos(k),jlmos(k))
-      tcoldmgat(k)    = tcoldmrow(ilmos(k),jlmos(k))
-      gdd5gat(k)      = gdd5row(ilmos(k),jlmos(k))
-      ariditygat(k)   = aridityrow(ilmos(k),jlmos(k))
-      srplsmongat(k)  = srplsmonrow(ilmos(k),jlmos(k))
-      defctmongat(k)  = defctmonrow(ilmos(k),jlmos(k))
-      anndefctgat(k)  = anndefctrow(ilmos(k),jlmos(k))
-      annsrplsgat(k)  = annsrplsrow(ilmos(k),jlmos(k))
-      annpcpgat(k)    = annpcprow(ilmos(k),jlmos(k))
-      dry_season_lengthgat(k) = dry_season_lengthrow(ilmos(k),jlmos(k))
+      twarmmgat(k)    = twarmmrow(ilmos(k))
+      tcoldmgat(k)    = tcoldmrow(ilmos(k))
+      gdd5gat(k)      = gdd5row(ilmos(k))
+      ariditygat(k)   = aridityrow(ilmos(k))
+      srplsmongat(k)  = srplsmonrow(ilmos(k))
+      defctmongat(k)  = defctmonrow(ilmos(k))
+      anndefctgat(k)  = anndefctrow(ilmos(k))
+      annsrplsgat(k)  = annsrplsrow(ilmos(k))
+      annpcpgat(k)    = annpcprow(ilmos(k))
+      dry_season_lengthgat(k) = dry_season_lengthrow(ilmos(k))
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
       dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
@@ -751,11 +751,11 @@ contains
     real, intent(in)   :: ch4WetSpecgat(ilg), wetfdyngat(ilg), &
                           ch4WetDyngat(ilg), ch4soillsgat(ilg)
 
-    real, intent(out) :: twarmmrow(nlat,nmos), tcoldmrow(nlat,nmos), &
-                         gdd5row(nlat,nmos), aridityrow(nlat,nmos),  &
-                         srplsmonrow(nlat,nmos), defctmonrow(nlat,nmos),  &
-                         anndefctrow(nlat,nmos), annsrplsrow(nlat,nmos),  &
-                         annpcprow(nlat,nmos), dry_season_lengthrow(nlat,nmos)
+    real, intent(out) :: twarmmrow(nlat), tcoldmrow(nlat), &
+                         gdd5row(nlat), aridityrow(nlat),  &
+                         srplsmonrow(nlat), defctmonrow(nlat),  &
+                         anndefctrow(nlat), annsrplsrow(nlat),  &
+                         annpcprow(nlat), dry_season_lengthrow(nlat)
 
     real, intent(in) :: twarmmgat(ilg), tcoldmgat(ilg), gdd5gat(ilg), &
                         ariditygat(ilg), srplsmongat(ilg), defctmongat(ilg), &
@@ -958,16 +958,16 @@ contains
       ch4soillsrow(ilmos(k),jlmos(k))   = ch4soillsgat(k)
       wetfrac_presrow(ilmos(k),jlmos(k)) = wetfrac_presgat(k)
 
-      twarmmrow(ilmos(k),jlmos(k)) = twarmmgat(k)
-      tcoldmrow(ilmos(k),jlmos(k)) = tcoldmgat(k)
-      gdd5row(ilmos(k),jlmos(k)) = gdd5gat(k)
-      aridityrow(ilmos(k),jlmos(k)) = ariditygat(k)
-      srplsmonrow(ilmos(k),jlmos(k)) = srplsmongat(k)
-      defctmonrow(ilmos(k),jlmos(k)) = defctmongat(k)
-      anndefctrow(ilmos(k),jlmos(k)) = anndefctgat(k)
-      annsrplsrow(ilmos(k),jlmos(k)) = annsrplsgat(k)
-      annpcprow(ilmos(k),jlmos(k)) = annpcpgat(k)
-      dry_season_lengthrow(ilmos(k),jlmos(k)) = dry_season_lengthgat(k)
+      twarmmrow(ilmos(k)) = twarmmgat(k)
+      tcoldmrow(ilmos(k)) = tcoldmgat(k)
+      gdd5row(ilmos(k)) = gdd5gat(k)
+      aridityrow(ilmos(k)) = ariditygat(k)
+      srplsmonrow(ilmos(k)) = srplsmongat(k)
+      defctmonrow(ilmos(k)) = defctmongat(k)
+      anndefctrow(ilmos(k)) = anndefctgat(k)
+      annsrplsrow(ilmos(k)) = annsrplsgat(k)
+      annpcprow(ilmos(k)) = annpcpgat(k)
+      dry_season_lengthrow(ilmos(k)) = dry_season_lengthgat(k)
 
       tracerMossCMassrot(ilmos(k),jlmos(k)) = tracerMossCMassgat(k)
       tracermossLitrMassrot(ilmos(k),jlmos(k)) = tracermossLitrMassgat(k)
@@ -1294,9 +1294,6 @@ contains
                      soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
                      ch4WetSpecgat, slopefracgat, &
                      wetfdyngat, ch4WetDyngat, ch4soillsgat, &
-                     twarmmgat, tcoldmgat, gdd5gat, &
-                     ariditygat, srplsmongat, defctmongat, anndefctgat, &
-                     annsrplsgat, annpcpgat, dry_season_lengthgat, &
                      leafns2sgat, stemns2sgat, rootns2sgat, &
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                      anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
@@ -1378,9 +1375,6 @@ contains
                      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
                      ch4WetSpecrow, slopefracrow, &
                      wetfdynrow, ch4WetDynrow, ch4soillsrow, &
-                     twarmmrow, tcoldmrow, gdd5row, &
-                     aridityrow, srplsmonrow, defctmonrow, anndefctrow, &
-                     annsrplsrow, annpcprow, dry_season_lengthrow, &
                      leafns2srow, stemns2srow,  rootns2srow, &
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
@@ -1652,14 +1646,6 @@ contains
                          ch4WetDynrow(nlat,nmos), ch4soillsrow(nlat,nmos)
     real, intent(out) :: slopefracgat(ilg,8), ch4WetSpecgat(ilg), wetfdyngat(ilg), &
                          ch4WetDyngat(ilg), ch4soillsgat(ilg)
-    real, intent(in)  :: twarmmrow(nlat,nmos), tcoldmrow(nlat,nmos), gdd5row(nlat,nmos), &
-                         aridityrow(nlat,nmos), srplsmonrow(nlat,nmos), defctmonrow(nlat,nmos), &
-                         anndefctrow(nlat,nmos), annsrplsrow(nlat,nmos), annpcprow(nlat,nmos), &
-                         dry_season_lengthrow(nlat,nmos)
-    real, intent(out) :: twarmmgat(ilg), tcoldmgat(ilg), gdd5gat(ilg), &
-                         ariditygat(ilg), srplsmongat(ilg), defctmongat(ilg), &
-                         anndefctgat(ilg), annsrplsgat(ilg), annpcpgat(ilg), &
-                         dry_season_lengthgat(ilg)
     !    --peatland variables
     real, intent(in)  :: anmossrow(nlat,nmos), rmlmossrow(nlat,nmos), gppmossrow(nlat,nmos), &
                          armossrow(nlat,nmos), nppmossrow(nlat,nmos), peatdeprow(nlat,nmos), &
@@ -1827,18 +1813,7 @@ contains
       wetfdyngat(k)   = wetfdynrow(ilmos(k),jlmos(k))
       ch4WetDyngat(k)   = ch4WetDynrow(ilmos(k),jlmos(k))
       ch4soillsgat(k) = ch4soillsrow(ilmos(k),jlmos(k))
-      twarmmgat(k)    = twarmmrow(ilmos(k),jlmos(k))
-      tcoldmgat(k)    = tcoldmrow(ilmos(k),jlmos(k))
-      gdd5gat(k)      = gdd5row(ilmos(k),jlmos(k))
-      ariditygat(k)   = aridityrow(ilmos(k),jlmos(k))
-      srplsmongat(k)  = srplsmonrow(ilmos(k),jlmos(k))
-      defctmongat(k)  = defctmonrow(ilmos(k),jlmos(k))
-      anndefctgat(k)  = anndefctrow(ilmos(k),jlmos(k))
-      annsrplsgat(k)  = annsrplsrow(ilmos(k),jlmos(k))
-      annpcpgat(k)    = annpcprow(ilmos(k),jlmos(k))
       popdingat(k)    = popdinrow(ilmos(k),jlmos(k))
-      dry_season_lengthgat(k) = &
-                                dry_season_lengthrow(ilmos(k),jlmos(k))
       colddays_leaffallgat(k) = colddays_leaffallrow(ilmos(k),jlmos(k))
       colddays_harvestgat(k) = colddays_harvestrow(ilmos(k),jlmos(k))
     end do ! loop 100

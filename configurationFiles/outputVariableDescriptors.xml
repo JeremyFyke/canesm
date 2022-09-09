@@ -3407,6 +3407,126 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>twarmm</shortName>
+            <defaultUnits>C</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>twarmm_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>tcoldm</shortName>
+            <defaultUnits>C</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tcoldm_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>gdd5</shortName>
+            <defaultUnits>C</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>gdd5_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>aridity</shortName>
+            <defaultUnits>ratio</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>aridity_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>srplsmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>srplsmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>defctmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>defctmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>anndefct</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>anndefct_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>annsrpls</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annsrpls_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>annpcp</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annpcp_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>dry_season_length</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>dry_season_length_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
     </group>
     <group type="tracer">
         <variable id="125" includeBareGround="false" dormant="true">

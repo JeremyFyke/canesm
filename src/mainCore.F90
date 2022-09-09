@@ -1738,9 +1738,6 @@ contains
                 soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
                 ch4WetSpecgat, slopefracgat, &
                 wetfdyngat, ch4WetDyngat, ch4soillsgat, &
-                twarmmgat, tcoldmgat, gdd5gat, &
-                ariditygat, srplsmongat, defctmongat, anndefctgat, &
-                annsrplsgat, annpcpgat, dry_season_lengthgat, &
                 leafns2sgat, stemns2sgat, rootns2sgat, &
                 re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                 anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
@@ -1822,9 +1819,6 @@ contains
                 soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
                 ch4WetSpecrow, slopefracrow, &
                 wetfdynrow, ch4WetDynrow, ch4soillsrow, &
-                twarmmrow, tcoldmrow, gdd5row, &
-                aridityrow, srplsmonrow, defctmonrow, anndefctrow, &
-                annsrplsrow, annpcprow, dry_season_lengthrow, &
                 leafns2srow, stemns2srow,  rootns2srow, &
                 re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                 anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
