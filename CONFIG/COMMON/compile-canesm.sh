@@ -180,7 +180,7 @@ source $compilation_env_file
 # Run code checking and update logs for ECCC platforms
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
-    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
