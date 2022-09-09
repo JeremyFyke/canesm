@@ -1,3 +1,6 @@
+- 2022-09-08: Static allocation of the physics arrays in CanAM is no longer supported. This is necessary
+                to move towards more runtime configuration of the model both within the spectral and future
+                GEM versions
 - 2022-08-30: To extend a run now, users just need to update 'start_time' and 'stop_time', and re-run
                 config-canesm. Once done, they then can submit a whole new experiment. As opposed to the
                 old maestro system behaviour, which required users to keep 'start_time' the same, and manually
