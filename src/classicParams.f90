@@ -359,9 +359,13 @@ module classicParams
   real, dimension(kk) :: tcoldmin         !< minimum coldest month temperature
   real, dimension(kk) :: tcoldmax         !< maximum coldest month temperature
   real, dimension(kk) :: twarmmax         !< maximum warmest month temperature
+  real, dimension(kk) :: twarmmin         !< minimum warmest month temperature
   real, dimension(kk) :: gdd5lmt          !< minimum gdd above 5 c required to exist
-  real, dimension(kk) :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
-  real, dimension(kk) :: dryseasonlmt     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: aridmin          !< aridity index minimum
+  real, dimension(kk) :: aridmax          !< aridity index maximum
+  real, dimension(kk) :: dryseasonmin     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: dryseasonmax     !< maximum length of dry season for PFT to exist
+  real, dimension(kk) :: annsrplsmin      !< minimum annual water surplus
   real, dimension(kk) :: bio2sap          !< multiplying factor for converting biomass density to sapling density
                                                       !! smaller numbers give faster colonization rates.
   real :: bioclimrt                                   !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
@@ -866,9 +870,13 @@ contains
         tcoldmin, &
         tcoldmax, &
         twarmmax, &
+        twarmmin, &
         gdd5lmt, &
-        aridlmt, &
-        dryseasonlmt, &
+        aridmin, &
+        aridmax, &
+        dryseasonmin, &
+        dryseasonmax, &
+        annsrplsmin, &
         bio2sap, &
         bioclimrt, &
         grescoef, &

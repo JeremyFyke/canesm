@@ -351,8 +351,8 @@ contains
     !                     pfts will decide if they are present in a grid cell or
     !                     not.
 
-    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, &
-                                   gdd5lmt, aridlmt, dryseasonlmt, ctempfts, nol2pfts
+    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, twarmmin, &
+                                   gdd5lmt, aridmin, aridmax, dryseasonmin, dryseasonmax, annsrplsmin, ctempfts, nol2pfts
 
     implicit none
 
@@ -397,26 +397,37 @@ contains
         select case (ctempfts(j))
         case ('NdlEvgTr') !> needleleaf evergreen
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j)) ) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('NdlDcdTr') !> needleleaf deciduous
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
               twarmm(i) <= twarmmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlEvgTr') !> broadleaf evergreen
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              dry_season_length(i) <= dryseasonmax(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDCoTr') !> broadleaf deciduous cold  (see note below 'BdlDDrTr' too)
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
               gdd5(i) >= gdd5lmt(sort(j)) .and. &
-              tcoldm(i) >= tcoldmin (sort(j))) pftexist(i,j) = .true.
+              tcoldm(i) >= tcoldmin (sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDDrTr') !> broadleaf deciduous dry
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              aridity(i) >= aridlmt(sort(j)) .and. &
-              dry_season_length(i) >= dryseasonlmt(sort(j))) pftexist(i,j) = .true.
+              aridity(i) >= aridmin(sort(j)) .and. &
+              dry_season_length(i) >= dryseasonmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('CropC3  ')
           pftexist(i,j) = .true.
@@ -426,11 +437,15 @@ contains
 
         case ('GrassC3 ')
           !> if (tcoldm(i)<=tcoldmax(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( aridity(i) <= aridmax(sort(j) )) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('GrassC4 ')
-          !> if (tcoldm(i)>=tcoldmin(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( twarmm(i) >= twarmmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j))) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('BdlDCoSh')
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &

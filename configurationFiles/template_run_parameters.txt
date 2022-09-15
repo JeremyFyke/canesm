@@ -452,41 +452,65 @@ kn(10:12)  =0.46, 0.44, 0.00,
 
     ! existence subroutine:
 
-    !> minimum coldest month temperature
+    !> minimum coldest month temperature for PFT to exist
     tcoldmin(1:3)     =  -999.9, -999.9,   0.0,
-    tcoldmin(4:6)    =  2.5,  -35.0,   4.0,
-    tcoldmin(7:9)   =  -999.9, -999.9,   0.0,
-    tcoldmin(10:12)   =  -999.9, -999.9, 0.0,
+    tcoldmin(4:6)     =  0.0,    -40.0,    10.0,
+    tcoldmin(7:9)     =  -999.9, -999.9,   0.0,
+    tcoldmin(10:12)   =  -999.9, -999.9,   0.0,
 
-    !> maximum coldest month temperature
-    tcoldmax(1:3)     =  18.0,  -28.0,   0.0,
-    tcoldmax(4:6)    =  999.9,   16.0, 900.0,
-    tcoldmax(7:9)   =  999.9,  999.9,   0.0,
-    tcoldmax(10:12)   =  999.9,  999.9,   0.0,
+    !> maximum coldest month temperature for PFT to exist
+    tcoldmax(1:3)     =  14.0,  -21.0,   0.0,
+    tcoldmax(4:6)     =  999.9,  10.0,   900.0,
+    tcoldmax(7:9)     =  999.9,  999.9,  0.0,
+    tcoldmax(10:12)   =  999.9,  999.9,  0.0,
 
-    !> maximum warmest month temperature
-    twarmmax(1:3)     =  99.9,  25.0,  0.0,
-    twarmmax(4:6)    =  99.9,  99.9, 99.9,
-    twarmmax(7:9)   =  99.9,  99.9,  0.0,
-    twarmmax(10:12)   =  99.9,  99.9, 0.0,
+    !> maximum warmest month temperature for PFT to exist
+    twarmmax(1:3)     =  99.9,  18.0,  0.0,
+    twarmmax(4:6)     =  99.9,  99.9,  99.9,
+    twarmmax(7:9)     =  99.9,  99.9,  0.0,
+    twarmmax(10:12)   =  99.9,  99.9,  0.0,
 
-    !> minimum gdd above 5 c required to exist
-    gdd5lmt(1:3)     =  375.0,  600.0,  0.0,
-    gdd5lmt(4:6)    =  1200.0,  300.0,  9.9,
-    gdd5lmt(7:9)   =  9.9,    9.9,  0.0,
-    gdd5lmt(10:12)   =  9.9,    9.9,  0.0,
+    !> minimum warmest month temperature for PFT to exist
+    twarmmin(1:3)     =  99.9,  99.0,  0.0,
+    twarmmin(4:6)     =  99.9,  99.9,  99.9,
+    twarmmin(7:9)     =  99.9,  99.9,  0.0,
+    twarmmin(10:12)   =  99.9,  21.0,  0.0,
 
-    !> aridity index limit for broadleaf drought/dry deciduous trees
-    aridlmt(1:3)     = 9.9,  9.9,  0.0,
-    aridlmt(4:6)    = 9.9,  9.9,  0.9,
-    aridlmt(7:9)   = 9.9,  9.9,  0.0,
-    aridlmt(10:12)   = 9.9,  9.9,  0.0,
+    !> minimum gdd above 5 c required for PFT to exist
+    gdd5lmt(1:3)     =  330.0,  210.0,  0.0,
+    gdd5lmt(4:6)     =  1120.0, 260.0,  9.9,
+    gdd5lmt(7:9)     =  9.9,    9.9,    0.0,
+    gdd5lmt(10:12)   =  9.9,    9.9,    0.0,
+
+    !> aridity index minimum for PFT to exist
+    aridmin(1:3)     = 9.9,  9.9,  0.0,
+    aridmin(4:6)     = 9.9,  9.9,  0.9,
+    aridmin(7:9)     = 9.9,  9.9,  0.0,
+    aridmin(10:12)   = 9.9,  0.7,  0.0,
+
+    !> aridity index maximum for PFT to exist
+    aridmax(1:3)     = 8.0,  8.0,  0.0,
+    aridmax(4:6)     = 8.0,  8.0,  8.0,
+    aridmax(7:9)     = 8.0,  8.0,  0.0,
+    aridmax(10:12)   = 8.0,  8.0,  0.0,
 
     !> minimum length of dry season for PFT to exist
-    dryseasonlmt(1:3)     = 9.0,  99.9,    0.0,
-    dryseasonlmt(4:6)    = 99.9,  99.9,    5.5,
-    dryseasonlmt(7:9)   = 99.9,  99.9,    0.0,
-    dryseasonlmt(10:12)   = 99.9,  99.9,   0.0,
+    dryseasonmin(1:3)   = 99.9,  99.9,    0.0,
+    dryseasonmin(4:6)   = 99.9,  99.9,    5.5,
+    dryseasonmin(7:9)   = 99.9,  99.9,    0.0,
+    dryseasonmin(10:12) = 99.9,  99.9,    0.0,
+
+    !> maximum length of dry season for PFT to exist
+    dryseasonmax(1:3)   = 99.9,  99.9,    0.0,
+    dryseasonmax(4:6)   = 7.0,   99.9,    99.9,
+    dryseasonmax(7:9)   = 99.9,  99.9,    0.0,
+    dryseasonmax(10:12) = 99.9,  99.9,    0.0,
+
+    !> minimum annual water surplus for PFT to exist
+    annsrplsmin(1:3)   = 200.0, 200.0,   0.0,
+    annsrplsmin(4:6)   = 200.0, 200.0,   200.0,
+    annsrplsmin(7:9)   = -99.9, -99.9,   0.0,
+    annsrplsmin(10:12) = -99.9, -99.9,    0.0,
 
     !> multiplying factor for converting biomass density to sapling density
     ! smaller numbers give faster colonization rates.

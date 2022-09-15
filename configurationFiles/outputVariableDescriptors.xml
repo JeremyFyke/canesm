@@ -3165,60 +3165,6 @@
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="124" includeBareGround="false" dormant="false">
-            <standardName>Boolean for existance of Vegetation/Land Cover Category based on bioclimatic indices (1 is exist, 0 is not)</standardName>
-            <longName>Boolean for existance of Vegetation/Land Cover Category based on bioclimatic indices</longName>
-            <shortName>landCoverExist</shortName>
-            <defaultUnits>T/F</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-        </variable>
         <variable id="125" includeBareGround="false" dormant="true">
             <standardName>Tracer of leaf carbon</standardName>
             <longName>Tracer of leaf carbon (can be simple tracer, 13C or 14C)</longName>
@@ -3365,46 +3311,10 @@
                 <units>T/F</units>
             </variant>
             <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>pftexistrow_mo_g</nameInCode>
                 <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
         <variable id="125" includeBareGround="false" dormant="false">
