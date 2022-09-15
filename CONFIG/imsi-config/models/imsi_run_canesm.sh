@@ -137,3 +137,12 @@ else
 fi
 
 
+next_year=$(( $CURRENT_YEAR + 1 ))
+sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${next_year}/" ${WRK_DIR}/config/.simulation.time.state
+sed -i "s/MODEL_RESUBMIT=.*/MODEL_RESUBMIT=FALSE/" ${WRK_DIR}/config/.simulation.time.state
+
+# and will resubmit themselves until they are as close as possible to model time.                                                                                         
+if [ "$next_year" -le "$END_YEAR" ] ; then
+    echo "Resubmitting model for $NEXT_YEAR"
+    sed -i "s/MODEL_RESUBMIT=.*/MODEL_RESUBMIT=TRUE/" ${WRK_DIR}/config/.simulation.time.state
+fi
