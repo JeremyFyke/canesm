@@ -896,12 +896,17 @@ contains
 
         !> Add in the emissions due to luc fires (deforestation)
         !! the luc emissions are converted from \f$umol co_2 m-2 s-1 to
-        !! g c m-2\f$ (day-1) before adding to tot_emit. NOTE: This tot_emit is
+        !! g c m-2\f$ (day-1) before adding to tot_emit. Because barefrac is not
+        !! included in this perpft loop (because bare ground does not have pft-specific emission factors),
+        !! land use change fire emissions over bare ground are distributed across the PFTs,
+        !! i.e., lucemcom is increased by barefrac * fcancmx / sum(fcancmx) = barefrac * fcancmx / (1 - barefrac).
+        !! NOTE: This tot_emit is
         !! not what is used to calculate NBP so the LUC emissions are accounted for
         !! in ctem.f90, not here. This here is for model outputting.
         if (( 1 - barefrac(i) ) > zero ) then
           tot_emit = tot_emit + (lucemcom(i) / 963.62 * 1000.0) * (1 + barefrac(i) * fcancmx(i,j) / (1 - barefrac(i)))
         else if ( lucemcom(i) > tolrance ) then
+          !! This error message will occur if the entire grid cell is bare ground and if land use change fire emissions are positive.
           write(6,*)'( 1 - barefrac(i) ) < zero and lucemcom(i) > tolrance'
           write(6,*)'barefrac(',i,')=',barefrac(i)
           write(6,*)'lucemcom(',i,')=',lucemcom(i)
