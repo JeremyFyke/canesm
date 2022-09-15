@@ -3,6 +3,7 @@
       pp_solar_const = 1360.747          ! solar constant, W/m2
       pp_rdm_num_pert = 0                ! random number perturbation, unitless
       pp_mam_damp_gw_time = 1209600.0    ! for MAM simulation, use enhanced damping of gravity waves, seconds (from year 1)
+      pp_radforce_scenario = ' '         ! character variable for radiative forcing scenario
       pp_vtau_background = 1.0E-4        ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5     ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
@@ -44,6 +45,7 @@
       ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
       ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ap_radforce_trop_idx = 0  ! Tropopause height index for radiative forcing
 /
 
 &relax_parm
