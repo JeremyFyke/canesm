@@ -158,10 +158,11 @@
             },
             "environment_commands" :{
                 "all": {
-                    "ulimit" : "-all -s unlimited || :"
+                    "ulimit" : "-all -s unlimited || :",
+                    "rtd_dest_dir" : "/project/p/pjk/CP4C/rtdfiles"
                 }
             },
-            "input_file_database" : "/home/n/nswart/nswart/forcing/databases/datapath.db",
+            "input_file_database" : "/project/p/pjk/CP4C/forcing_data/databases/datapath.db",
             "scratch_dir" : "${SCRATCH}",
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {
