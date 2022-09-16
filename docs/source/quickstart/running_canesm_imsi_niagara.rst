@@ -16,7 +16,7 @@ To get a pre-installed, stable version of imsi, and some required modules:
 
     module load git
     module load python/3.9.8
-    source /home/n/nswart/nswart/pyenv-imsi-stable/bin/activate
+    source /project/p/pjk/CP4C/pyenvs/pyenv-imsi-cp4c-0.1/bin/activate
 
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
@@ -31,7 +31,7 @@ Navigate to your scratch space and setup a new piControl run as follows:
 .. code-block:: bash
     
     cd $SCRATCH
-    imsi setup --repo=git@gitlab.com:swartn/canesm.git --ver=jack_0.1 --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
+    imsi setup --repo=git@gitlab.com:cccma/canesm.git --ver=v5.0_cp4c --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
 
 
 Change into the run directory and build the executables:
