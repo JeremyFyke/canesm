@@ -136,7 +136,6 @@ else
     
 fi
 
-
 next_year=$(( $CURRENT_YEAR + 1 ))
 sed -i "s/CURRENT_YEAR=.*/CURRENT_YEAR=${next_year}/" ${WRK_DIR}/config/.simulation.time.state
 sed -i "s/MODEL_RESUBMIT=.*/MODEL_RESUBMIT=FALSE/" ${WRK_DIR}/config/.simulation.time.state
