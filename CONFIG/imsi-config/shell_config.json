@@ -12,6 +12,7 @@
         "DATAPATH_DB" : "{storage_dir}/{runid}/output/database_{runid}.db:{input_file_database}",
         "PATH" : "$CANESM_SRC_ROOT/CCCma_tools/scripts/subproc/:$CANESM_SRC_ROOT/CCCma_tools/scripts/comm:$EXEC_STORAGE_DIR:$WRK_DIR/bin/bin_diag:$PATH" ,
         "MPI_EXEC" : "{mpi_exec}",
-        "start_time" : "{start_year}:01"
+        "start_time" : "{start_year}:01",
+        "rtd_dest_dir" : "{rtd_dest_dir}"
     }
 }
