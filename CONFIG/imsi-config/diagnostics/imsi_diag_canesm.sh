@@ -2,6 +2,7 @@
 # Diagnostic hack job deluxe
 set -x
 set -e
+export SHELLOPTS
 
 # Get common shell functions and run-specific diag parameters
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
@@ -14,7 +15,7 @@ export month_rtdiag_start=1
 export year=$DIAG_YEAR
 export mon=01
 export months_gcm=12
-export rtd_dest_dir=$WRK_DIR/output/
+export rtd_dest_dir=$rtd_dest_dir
 # Months for which to execute NEMO RTD
 export start_mon=01  # These are derived with a complex function in the make diag job. Needs to be revisited with global timers.
 export last_mon=12
