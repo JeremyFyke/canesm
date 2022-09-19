@@ -2,7 +2,6 @@
 # Diagnostic hack job deluxe
 set -x
 set -e
-export SHELLOPTS
 
 # Get common shell functions and run-specific diag parameters
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
