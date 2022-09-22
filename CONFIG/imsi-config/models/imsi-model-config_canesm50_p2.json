@@ -198,7 +198,7 @@
                         "1d_icemod" : "runid_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
                         "1d_diaptr" : "runid_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc",
                         "mesh_mask" : "mesh_mask_[0-9][0-9][0-9][0-9].nc",
-                        "nemors" : "runid_*[0]${nemo_end_step}_restart*.nc ocean.output namelist* timing.output final.state ${CanNEMO_EXEC} time.step"
+                        "nemors" : "runid_*[0]${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc runid_*[0]${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc runid_*[0]${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc ocean.output namelist* timing.output final.state ${CanNEMO_EXEC} time.step"
                     },       
                     "output_files" : {
                         "1m_grid_T" : "${model}1m_grid_t",
