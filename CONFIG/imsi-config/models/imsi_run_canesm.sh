@@ -68,7 +68,7 @@ echo "Update counters: $runid"
 update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
 update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$runid namelist_file=nl_coupler_par
 #if [[ $CONFIG == "ESM" ]]; then
-    update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 namelist_file=namelist
+    update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 ref_date=${START_YEAR}-01-01 namelist_file=namelist
 #fi
 
 # Run the model
