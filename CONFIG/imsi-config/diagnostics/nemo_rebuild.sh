@@ -185,11 +185,11 @@ cd ../
 mv ${inrs} nemo_rs_out
 
 # Access and delete the old tiled version
-access ${inrs} ${inrs}
-delete $inrs
+#access ${inrs} ${inrs}
+#delete $inrs
 
 # save the new version
-save nemo_rs_out ${inrs} || bail "Could not save ${inrs}"
+save nemo_rs_out ${inrs}_rlbd || bail "Could not save ${inrs}_rbld"
 cd $wrkdir
 
 # since everything has gone successfully, cleanup tile directories from RUNPATH
