@@ -8,28 +8,23 @@
             "components": {
                 "CanAM": {
                     "namelists" : {
-                        "AEROSOL_CONFIG":{
-                            "aerosol_config" : {"aerosol_scn_mode" : "-1"}
-                        }, 
-                        "GHG_CONFIG": {
-                            "ghg_config" : {
-                                "co2_scn_mode" : "-1",
-                                "ch4_scn_mode" : "-1",
-                                "n2o_scn_mode" : "-1",
-                                "f11_scn_mode" : "-1",
-                                "f12_scn_mode" : "-1"
-                            }
-                        }, 
                         "modl.dat": {
-                            "INGCM" : {
+                            "CTEM_PARAMS" : {
                                 "lndcvrmod" : "12345"
+                            },
+                            "em_scenario_cfgs" : {
+                                "em_aerosol_scn_mode" : -1,
+                                "conc_ozone_scn_mode" : -1,
+                                "em_co2_scn_mode" : -185001,   
+                                "ghg_co2_scn_mode" : -1,
+                                "ghg_ch4_scn_mode" : -1,
+                                "ghg_n2o_scn_mode" : -1,
+                                "ghg_f11_scn_mode" : -1,
+                                "ghg_f12_scn_mode" : -1,
+                                "ghg_f113_scn_mode" : 0,
+                                "ghg_f114_scn_mode" : 0,
+                                "vtau_scn_mode" : -1
                             }
-                        },
-                        "OZONE_CONFIG": {
-                            "ozone_config" : {"ozone_scn_mode" : "-1"}
-                        }, 
-                        "VTAU_CONFIG":{ 
-                            "vtau_config" : {"vtau_scn_mode" : "-1"}
                         }
                     },
                     "cpp_defs" : {

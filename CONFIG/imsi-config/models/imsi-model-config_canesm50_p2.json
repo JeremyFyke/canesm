@@ -20,15 +20,10 @@
                         "ompthreads" : 2
                     },
                     "namelists" : {
-                        "AEROSOL_CONFIG":{}, 
-                        "EM_CONFIG": {}, 
-                        "GHG_CONFIG": {}, 
                         "INLINE_DIAG_NL": {}, 
                         "modl.dat": {},
-                        "OZONE_CONFIG": {}, 
                         "PHYS_PARM": {},
                         "RF_RTP": {},
-                        "VTAU_CONFIG":{}, 
                         "gcmcpl_script" : {}
                                   },
                     "cpp_defs" : {

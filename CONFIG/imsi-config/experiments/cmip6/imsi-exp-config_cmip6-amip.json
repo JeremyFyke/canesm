@@ -11,32 +11,26 @@
                 "CanAM": {
                     "config_dir" : "atm/CanAM50_T63L48",
                     "namelists" : {
-                        "AEROSOL_CONFIG":{
-                            "aerosol_scn_mode" : "-1"
-                        }, 
-                        "EM_CONFIG": {}, 
-                        "GHG_CONFIG": {
-                            "co2_scn_mode" : "-1",
-                            "ch4_scn_mode" : "-1",
-                            "n2o_scn_mode" : "-1",
-                            "f11_scn_mode" : "-1",
-                            "f12_scn_mode" : "-1"
-                        }, 
                         "INLINE_DIAG_NL": {}, 
                         "modl.dat": {
-                            "ksteps" :"96",
-                            "isbeg" : "96",
-                            "lndcvrmod" : "12345"
-                        },
-                        "OZONE_CONFIG": {
-                            "ozone_scn_mode" : "-1"
-                        }, 
-                        "PHYS_PARM": {},
-                        "RF_RTP": {},
-                        "VTAU_CONFIG":{
-                            "vtau_scn_mode" : "-1"
-                        } 
-                                  },
+                            "CTEM_PARAMS" : {
+                                "lndcvrmod" : "12345"
+                            },
+                            "em_scenario_cfgs" : {
+                                "em_aerosol_scn_mode" : -1,
+                                "conc_ozone_scn_mode" : -1,
+                                "em_co2_scn_mode" : -185001,   
+                                "ghg_co2_scn_mode" : -1,
+                                "ghg_ch4_scn_mode" : -1,
+                                "ghg_n2o_scn_mode" : -1,
+                                "ghg_f11_scn_mode" : -1,
+                                "ghg_f12_scn_mode" : -1,
+                                "ghg_f113_scn_mode" : 0,
+                                "ghg_f114_scn_mode" : 0,
+                                "vtau_scn_mode" : -1
+                            }
+                        }
+                    },
                     "cpp_defs" : {
                         "cppdef_config.h" :{
                             "replace" :{
