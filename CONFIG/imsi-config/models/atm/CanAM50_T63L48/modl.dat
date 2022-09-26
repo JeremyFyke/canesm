@@ -4,7 +4,7 @@
 
 ! Variables read in by ingcm
 &INGCM
-  ksteps=12,        ! number of time-steps between coupling cycles
+  ksteps = 12
   kstart=0,         ! final step counter for the previous run
   kfinal=999,       ! ending step counter for the AGCM
   agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
@@ -13,21 +13,21 @@
   newrun=0,
   levs1=49,
   incd=1,
-  issp=24,
-  isgg=24,
-  israd=96,
+  issp = 24
+  isgg = 24
+  israd = 96
   isen=1,
   iepr=0,
-  icsw=4,
-  iclw=4,
-  isbeg=12,
+  icsw = 4
+  iclw = 4
+  isbeg = 12
   jlatpr=0,
-  istr=24,
-  ishf=4,
-  isst=2,
+  istr = 24
+  ishf = 4
+  isst = 2
   iocean=00001,
   icemod=00001,
-  delt=900.0,       ! AGCM time-step
+  delt = 900
   ifdiff=0,
   icoordc="ET15",
   iyear=1850,
@@ -54,15 +54,15 @@
   ntlk=3,               ! number of lake tiles in CLASS
   ntwt=2,               ! number of water tiles in CLASS
   iflm=1,               ! integer switch to control fractional land mask (1 -> on)
-  ioztyp=6,             ! integer switch to control input ozone distribution
-  ioxtyp=0,             ! integer switch to control input oxidant distribution
-  nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
-  NRFP=1
+  ioztyp =     6
+  ioxtyp = 0
+  nnode_a = 32
+  NRFP = 1
 /
 
 &CTEM_PARAMS
   initpool=-1000,       ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
-  lndcvrmod="01850",    ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
+  lndcvrmod = 01850
   lndcvr_offset="00000",! offset between model year and calendar year
 /
 
@@ -173,15 +173,15 @@
 !                   =  +N read the forcing data for the year ($year + N)
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
-  em_aerosol_scn_mode = 0
-  conc_ozone_scn_mode = 0
-  em_co2_scn_mode = 0
+  em_aerosol_scn_mode = -185001
+  conc_ozone_scn_mode = -185001
+  em_co2_scn_mode = -185001
 
-   ghg_co2_scn_mode = 0
-   ghg_ch4_scn_mode = 0
-   ghg_n2o_scn_mode = 0
-   ghg_f11_scn_mode = 0
-   ghg_f12_scn_mode = 0
+  ghg_co2_scn_mode = 18500702
+  ghg_ch4_scn_mode = 18500702
+  ghg_n2o_scn_mode = 18500702
+  ghg_f11_scn_mode = 18500702
+  ghg_f12_scn_mode = 18500702
   ghg_f113_scn_mode = 0
   ghg_f114_scn_mode = 0
 
@@ -193,8 +193,8 @@
    ghg_f113_scn_offset = 0.d0
    ghg_f114_scn_offset = 0.d0
 
-  vtau_scn_mode=0
-  vtaufile_type=2
+  vtau_scn_mode = -185001
+  vtaufile_type = 2
   vtau_offset_year=0
 
 /
