@@ -57,7 +57,7 @@
 #undef mam
 #undef mamchem
 
-!   ---- Set (define) or not (undef) using gas-phase chemistry.
+!   ---- Set (define) gas-phase chemistry.
 #define gaschem
 
 #undef timers
