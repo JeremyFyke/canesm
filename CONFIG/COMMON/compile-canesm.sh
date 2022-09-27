@@ -180,7 +180,7 @@ source $compilation_env_file
 # Run code checking and update logs for ECCC platforms
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
-    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
@@ -277,7 +277,7 @@ if (( compile_atmos == 1 )) ; then
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
-             && echo '  CanAM:' $(tail -n1 ${WRK_DIR}/.compile-canesm-canam-$$.log)
+             && echo '  CanAM:Compilation Suceed' || echo '  CanAM:Compilation failed'
     ) &
 fi
 
@@ -298,7 +298,7 @@ if (( compile_cpl == 1 )) ; then
              CPP_SIZES_FILE=$cppdef_sizes_file                                  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
-             && echo '  CanCPL:' $(tail -n1 ${WRK_DIR}/.compile-canesm-cancpl-$$.log)
+             && echo '  CanCPL:Compilation Suceed' || echo '  CanCPL:Compilation failed'
     ) &
 fi
 
@@ -333,7 +333,7 @@ if (( compile_nemo == 1 )) ; then
     # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
-    echo '  CanNEMO:' $(tail -n1 .compile-canesm-cannemo-$$.log) &
+    echo '  CanNEMO:Compilation Suceed' || echo '  CanNEMO:Compilation failed' & 
 fi
 
 wait
