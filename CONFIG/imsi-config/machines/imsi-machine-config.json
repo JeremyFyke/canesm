@@ -162,7 +162,8 @@
                 }
             },
             "input_file_database" : "/project/p/pjk/CP4C/forcing_data/databases/datapath.db",
-            "rtd_dest_dir" : "/project/p/pjk/CP4C/rtdfiles",
+            "canam_rtd_dest_dir" : "/project/p/pjk/CP4C/rtdfiles/canam",
+            "cannemo_rtd_dest_dir" : "/project/p/pjk/CP4C/rtdfiles/cannemo",
             "scratch_dir" : "${SCRATCH}",
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {

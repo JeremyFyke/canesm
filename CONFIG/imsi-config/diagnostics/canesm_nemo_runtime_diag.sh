@@ -116,9 +116,9 @@
    release orca_mesh_mask
 
 #   Move RTD files for staging 
-    cp -p nemo_physical_rtd.nc $rtd_dest_dir/$physical_rtdfile
-    cp -p nemo_ice_rtd.nc      $rtd_dest_dir/$ice_rtdfile
-    cp -p nemo_carbon_rtd.nc   $rtd_dest_dir/$carbon_rtdfile
+    cp -p nemo_physical_rtd.nc $cannemo_rtd_dest_dir/$physical_rtdfile
+    cp -p nemo_ice_rtd.nc      $cannemo_rtd_dest_dir/$ice_rtdfile
+    cp -p nemo_carbon_rtd.nc   $cannemo_rtd_dest_dir/$carbon_rtdfile
 
   # Save new RTD files.
     save nemo_physical_rtd.nc $physical_rtdfile

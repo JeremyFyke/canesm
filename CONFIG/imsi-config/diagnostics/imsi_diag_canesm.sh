@@ -15,6 +15,8 @@ export year=$DIAG_YEAR
 export mon=01
 export months_gcm=12
 export rtd_dest_dir=$rtd_dest_dir
+export canam_rtd_dest_dir=$canam_rtd_dest_dir
+export cannemo_rtd_dest_dir=$cannemo_rtd_dest_dir
 # Months for which to execute NEMO RTD
 export start_mon=01  # These are derived with a complex function in the make diag job. Needs to be revisited with global timers.
 export last_mon=12
