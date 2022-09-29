@@ -21,11 +21,12 @@ contains
 
     use mainCore,           only : main_core_driver
 
-    use classicParams,      only : nlat, nmos, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
+    use classicParams,      only : nlat, nmos, ilg, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
     use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
                                    resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
+    use classStateVars,     only : class_gat, class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
+    use classGatherScatter, only : classGatherPrep
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
@@ -54,6 +55,8 @@ contains
     integer :: IDAY    !< Julian day of the year
     integer :: IYEAR   !< Year of run
     integer :: N       !< Timestep counter
+
+    integer :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
 
     integer   :: lopcount, m, i ! xday, month1, month2
 
@@ -131,6 +134,8 @@ contains
     FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
 
     ! GAT:
+    ILMOS             => class_gat%ILMOS,               & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of land surface variables [ ] 
+    JLMOS             => class_gat%JLMOS,               & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of land surface variables [ ] 
     grclarea          => vgat%grclarea,                 & !< real, dimension(:) : 
     wetfrac_presgat   => vgat%wetfrac_pres              & !< real, dimension(:) : 
     )
@@ -281,7 +286,11 @@ contains
 
     mainModelLoop: do while (run_model)
 
-      call main_core_driver(runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
+      !> classGatherPrep assigns values to vectors governing the gather-scatter operations
+      call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
+                            NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
+
+      call main_core_driver(NML, runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
                             IYEAR, IDAY, lastDOY, metDone, N) ! out/inout
 
       if (ncount == nday) then

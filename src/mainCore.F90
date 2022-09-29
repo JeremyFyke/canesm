@@ -44,7 +44,7 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
+  subroutine main_core_driver(NML, runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
                               IYEAR, IDAY, lastDOY, metDone, N) ! out/inout
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
@@ -53,7 +53,7 @@ contains
     use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
     use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
-    use classGatherScatter, only : classGather, classGatherPrep, classScatter
+    use classGatherScatter, only : classGather, classScatter
     use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
     use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM, ctemInit
     use ctemDriver,         only : ctem
@@ -65,6 +65,7 @@ contains
     implicit none
 
     ! Arguments
+    integer, intent(in) :: NML           !< Counter representing number of mosaic tiles on modelled domain that are land
     integer, intent(in) :: runyr         !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
     integer, intent(in) :: IMONTH        !< Month of the year simulation is in.
     integer, intent(in) :: DOM           !< Day of month counter
@@ -82,7 +83,6 @@ contains
     ! Local variables
     integer :: IHOUR   !< Hour of day
     integer :: IMIN    !< Minutes elapsed in current hour
-    integer :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
     integer :: NMW     !< Counter representing number of mosaic tiles on modelled domain that are lakes
     integer :: NLANDCS !< Number of modelled areas that contain subareas of canopy over snow
     integer :: NLANDGS !< Number of modelled areas that contain subareas of snow over bare ground
@@ -117,10 +117,7 @@ contains
 
     ILMOS   => class_gat%ILMOS,                         & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of land surface variables [ ] 
     JLMOS   => class_gat%JLMOS,                         & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of land surface variables [ ] 
-    IWMOS   => class_gat%IWMOS,                         & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of inland water body variables [ ] 
-    JWMOS   => class_gat%JWMOS,                         & !< integer, dimension(:) : Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ] 
     IGDRGAT => class_gat%IGDRGAT,                       & !< integer, dimension(:) : Index of soil layer in which bedrock is encountered 
-    !GCGAT   => class_gat%GCGAT,                         & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     TZSGAT  => class_gat%TZSGAT,                        & !< real, dimension(:) : Vertical temperature gradient in a snow pack 
     PCSNGAT => class_gat%PCSNGAT,                       & !< real, dimension(:) : Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$ 
     ALBSGAT => class_gat%ALBSGAT,                       & !< real, dimension(:) : Snow albedo [ ] 
@@ -259,7 +256,6 @@ contains
     TROOGAT => class_gat%TROOGAT,                       & !< real, dimension(:) : Temperature of overland flow from top of soil column [K] 
     TROSGAT => class_gat%TROSGAT,                       & !< real, dimension(:) : Temperature of interflow from sides of soil column [K] 
     UEGAT => class_gat%UEGAT,                           & !< real, dimension(:) : Friction velocity of air \f$[m s^{-1} ]\f$ 
-    !WTABGAT => class_gat%WTABGAT,                       & !< real, dimension(:) : Depth of water table in soil [m] 
     WTRCGAT => class_gat%WTRCGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$ 
     WTRGGAT => class_gat%WTRGGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$ 
     WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -470,7 +466,6 @@ contains
     FDLROT => class_rot%FDLROT,                         & !< real, dimension(:) : 
     FSIHROW => class_rot%FSIHROW,                       & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     FSVHROW => class_rot%FSVHROW,                       & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
-    !GCROW => class_rot%GCROW,                           & !< real, dimension(:) : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     GGEOROW => class_rot%GGEOROW,                       & !< real, dimension(:) : The geothermal heat flux 
     PADRROW => class_rot%PADRROW,                       & !< real, dimension(:) : 
     PREROW => class_rot%PREROW,                         & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -499,9 +494,7 @@ contains
     UVROW => class_rot%UVROW,                           & !< real, dimension(:) : Wind speed at reference height as read in from file \f$[m s^{-1} ]\f$
     XDIFFUS => class_rot%XDIFFUS,                       & !< real, dimension(:,:) : Fraction of diffused radiation 
     Z0ORROW => class_rot%Z0ORROW,                       & !< real, dimension(:) : The orographic roughness length 
-    !FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$ 
     PRENROW => class_rot%PRENROW,                       & !< real, dimension(:) : 
-    !CLDTROW => class_rot%CLDTROW,                       & !< real, dimension(:) : 
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
@@ -510,7 +503,6 @@ contains
     ! These are allocated the dimension: 'nlat,nmos'
 
     IGDRROT => class_rot%IGDRROT,                       & !< integer, dimension(:,:) : 
-    !MIDROT => class_rot%MIDROT,                         & !< integer, dimension(:,:) : Mosaic tile type identifier (1 for land surface, 0 for inland lake) 
     ALBSROT => class_rot%ALBSROT,                       & !< real, dimension(:,:) : 
     CMAIROT => class_rot%CMAIROT,                       & !< real, dimension(:,:) : 
     GROROT => class_rot%GROROT,                         & !< real, dimension(:,:) : 
@@ -928,9 +920,9 @@ contains
     lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
     lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
     lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
-    lucemcomnrow       => vrot%lucemcomn,                 & !< real, dimension(:,:) : 
-    lucltrinnrow       => vrot%lucltrinn,                 & !< real, dimension(:,:) : 
-    lucsocinnrow       => vrot%lucsocinn,                 & !< real, dimension(:,:) : 
+    lucemcomnrow      => vrot%lucemcomn,                & !< real, dimension(:,:) : 
+    lucltrinnrow      => vrot%lucltrinn,                & !< real, dimension(:,:) : 
+    lucsocinnrow      => vrot%lucsocinn,                & !< real, dimension(:,:) : 
 
     npprow            => vrot%npp,                      & !< real, dimension(:,:) : 
     neprow            => vrot%nep,                      & !< real, dimension(:,:) : 
@@ -1001,11 +993,11 @@ contains
     peatSoilCrow     => vrot%peatSoilC,                 & !< real, dimension(:,:) : 
     pddrow           => vrot%pdd,                       & !< real, dimension(:,:) : 
 
-    bnffreerow          => vrot%bnf_free,              & !< real, dimension(:,:,:) :
-    bnfnatrow           => vrot%bnf_nat,               & !< real, dimension(:,:,:) :
-    bnfantrow           => vrot%bnf_ant,               & !< real, dimension(:,:,:) :
-    bnftotrow           => vrot%bnf_tot,               & !< real, dimension(:,:,:) :
-    nstressrow          => vrot%nstress,            & !< real, dimension(:,:,:) :
+    bnffreerow          => vrot%bnf_free,               & !< real, dimension(:,:,:) :
+    bnfnatrow           => vrot%bnf_nat,                & !< real, dimension(:,:,:) :
+    bnfantrow           => vrot%bnf_ant,                & !< real, dimension(:,:,:) :
+    bnftotrow           => vrot%bnf_tot,                & !< real, dimension(:,:,:) :
+    nstressrow          => vrot%nstress,                & !< real, dimension(:,:,:) :
     nitrifvegrow        => vrot%nitrifveg,              & !< real, dimension(:,:,:) :
     no_nitvegrow        => vrot%no_nitveg,              & !< real, dimension(:,:,:) :
     no_denitvegrow      => vrot%no_denitveg,            & !< real, dimension(:,:,:) :
@@ -1039,7 +1031,7 @@ contains
     nlitrveg_srow      => vrot%nlitrveg_s,              & !< real, dimension(:,:,:) :
     nlitrveg_rrow      => vrot%nlitrveg_r,              & !< real, dimension(:,:,:) :
     nlitrvegrow        => vrot%nlitrveg,                & !< real, dimension(:,:,:) :
-    gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux,           & !< real, dimension(:,:,:) :
+    gl2bl_grass_nfluxrow => vrot%gl2bl_grass_nflux,     & !< real, dimension(:,:,:) :
     c2nveg_lrow        => vrot%c2nveg_l,                & !< real, dimension(:,:,:) :
     c2nveg_srow        => vrot%c2nveg_s,                & !< real, dimension(:,:,:) :
     c2nveg_rrow        => vrot%c2nveg_r,                & !< real, dimension(:,:,:) :
@@ -1050,7 +1042,7 @@ contains
     nhumtrsvegrow      => vrot%nhumtrsveg,              & !< real, dimension(:,:,:) :
     nmineralveg_litrrow=> vrot%nmineralveg_litr,        & !< real, dimension(:,:,:) :
     nmineralveg_humusrow=> vrot%nmineralveg_humus,      & !< real, dimension(:,:,:) :
-    netnmineralveg_row=> vrot%netnmineralveg,      & !< real, dimension(:,:,:) :
+    netnmineralveg_row=> vrot%netnmineralveg,           & !< real, dimension(:,:,:) :
     nimmobilveg_nh4row => vrot%nimmobilveg_nh4,         & !< real, dimension(:,:,:) :
     nimmobilveg_no3row => vrot%nimmobilveg_no3,         & !< real, dimension(:,:,:) :
     fNnetlandvegrow    => vrot%fNnetlandveg,            & !< real, dimension(:,:,:) :
@@ -1210,9 +1202,9 @@ contains
     lucemcomgat       => vgat%lucemcom,                 & !< real, dimension(:) : 
     lucltringat       => vgat%lucltrin,                 & !< real, dimension(:) : 
     lucsocingat       => vgat%lucsocin,                 & !< real, dimension(:) : 
-    lucemcomngat       => vgat%lucemcomn,                 & !< real, dimension(:) : 
-    lucltrinngat       => vgat%lucltrinn,                 & !< real, dimension(:) : 
-    lucsocinngat       => vgat%lucsocinn,                 & !< real, dimension(:) : 
+    lucemcomngat       => vgat%lucemcomn,               & !< real, dimension(:) : 
+    lucltrinngat       => vgat%lucltrinn,               & !< real, dimension(:) : 
+    lucsocinngat       => vgat%lucsocinn,               & !< real, dimension(:) : 
 
     nppgat            => vgat%npp,                      & !< real, dimension(:) : 
     nepgat            => vgat%nep,                      & !< real, dimension(:) : 
@@ -1275,11 +1267,11 @@ contains
     annpcpgat            => vgat%annpcp,                & !< real, dimension(:) : 
     dry_season_lengthgat => vgat%dry_season_length,     & !< real, dimension(:) : 
 
-    bnffreegat          => vgat%bnf_free,             & !< real, dimension(:,:) :
-    bnfnatgat           => vgat%bnf_nat,              & !< real, dimension(:,:) :
-    bnfantgat           => vgat%bnf_ant,              & !< real, dimension(:,:) : 
-    bnftotgat           => vgat%bnf_tot,              & !< real, dimension(:,:) :
-    nstressgat          => vgat%nstress,           & !< real, dimension(:,:) :
+    bnffreegat          => vgat%bnf_free,               & !< real, dimension(:,:) :
+    bnfnatgat           => vgat%bnf_nat,                & !< real, dimension(:,:) :
+    bnfantgat           => vgat%bnf_ant,                & !< real, dimension(:,:) : 
+    bnftotgat           => vgat%bnf_tot,                & !< real, dimension(:,:) :
+    nstressgat          => vgat%nstress,                & !< real, dimension(:,:) :
     nitrifveggat        => vgat%nitrifveg,              & !< real, dimension(:,:) : 
     no_nitveggat        => vgat%no_nitveg,              & !< real, dimension(:,:) : 
     no_denitveggat      => vgat%no_denitveg,            & !< real, dimension(:,:) : 
@@ -1313,7 +1305,7 @@ contains
     nlitrveg_sgat       => vgat%nlitrveg_s,             & !< real, dimension(:,:) : 
     nlitrveg_rgat       => vgat%nlitrveg_r,             & !< real, dimension(:,:) : 
     nlitrveggat         => vgat%nlitrveg,               & !< real, dimension(:,:) : 
-    gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux,           & !< real, dimension(:,:) : 
+    gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux,      & !< real, dimension(:,:) : 
     c2nveg_lgat         => vgat%c2nveg_l,               & !< real, dimension(:,:) : 
     c2nveg_sgat         => vgat%c2nveg_s,               & !< real, dimension(:,:) : 
     c2nveg_rgat         => vgat%c2nveg_r,               & !< real, dimension(:,:) : 
@@ -1323,7 +1315,7 @@ contains
     nhumtrsveggat       => vgat%nhumtrsveg,             & !< real, dimension(:,:) : 
     nmineralveg_litrgat => vgat%nmineralveg_litr,       & !< real, dimension(:,:) : 
     nmineralveg_humusgat=> vgat%nmineralveg_humus,      & !< real, dimension(:,:) : 
-    netnmineralveg_gat  => vgat%netnmineralveg,      & !< real, dimension(:,:) : 
+    netnmineralveg_gat  => vgat%netnmineralveg,         & !< real, dimension(:,:) : 
     nimmobilveg_nh4gat  => vgat%nimmobilveg_nh4,        & !< real, dimension(:,:) : 
     nimmobilveg_no3gat  => vgat%nimmobilveg_no3,        & !< real, dimension(:,:) : 
     fNnetlandveggat     => vgat%fNnetlandveg,           & !< real, dimension(:,:) : 
@@ -1460,9 +1452,6 @@ contains
   
         call ctemInit(nltest, nmtest)
   
-        call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
-                              NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
-
         ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
         ! to the 'gat' format (ilg, ...) which is what the model calculations
         ! are performed on. The ctemg1 subroutine is used to transform the
@@ -1489,7 +1478,7 @@ contains
                    pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                    pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                    lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
-                   ilmos, jlmos, iwmos, jwmos, nml, &! In
+                   ilmos, jlmos, nml, &! In
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                    rootmassrow, rootmass_NSrow, rootmasssrow, &! In
@@ -1601,13 +1590,6 @@ contains
                              RPCPROW, TRPCROW, SPCPROW, TSPCROW, TAROW, QAROW, &
                              PREROW, RPREROW, SPREROW, PRESROW, &
                              IPCP, NLAT, 1, NLTEST)
-
-    !CUMSNO = CUMSNO + SPCPROW(1) * RHSIROW(1) * DELT
-
-    !> classGatherPrep assigns values to vectors governing the gather-scatter operations
-
-    call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
-                          NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
@@ -1783,7 +1765,7 @@ contains
                 nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat, &
-                ilmos, jlmos, iwmos, jwmos, &
+                ilmos, jlmos, &
                 nml, fcancmxrow, ailcgsrow, fcancsrow, fcancrow, &
                 co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                 co2i2csrow, xdiffus, cfluxcgrow, &
@@ -2360,7 +2342,7 @@ contains
                 nimmobilveg_no3row, &
                 fNnetlandvegrow, redcoeff_vcmaxrow, &
                 !    ----
-                ilmos, jlmos, iwmos, jwmos, &
+                ilmos, jlmos, &
                 nml, fcancmxgat, rmatcgat, zolncgat, paicgat, &
                 ailcgat, ailcggat, cmasvegcgat, slaicgat, &
                 ailcgsgat, rmatctemgat, &

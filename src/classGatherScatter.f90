@@ -552,7 +552,7 @@ contains
     !
     !     * INTEGER CONSTANTS.
     !
-    integer, intent(inout)  :: NM    !< Total number of mosaic tiles in each land surface gather vector
+    integer, intent(out) :: NM       !< Total number of mosaic tiles in each land surface gather vector
     integer, intent(in)  :: NTSTART  !< First index of land tiles in land surface scatter vector
     integer, intent(in)  :: NTEND    !< Last index of land tiles in land surface scatter vector
     integer, intent(in)  :: IM       !< Maximum number of mosaic tiles within any given grid cell
@@ -570,7 +570,7 @@ contains
     !
     !     * INPUT FIELDS.
     !
-    real     :: FAREA (NL,IM) !< Fractional coverage of mosaic tile on grid cell [ ]
+    real,    intent(in)   :: FAREA (NL,IM) !< Fractional coverage of mosaic tile on grid cell [ ]
     !
     !---------------------------------------------------------------------
     NM = 0
