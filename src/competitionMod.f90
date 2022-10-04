@@ -647,8 +647,8 @@ contains
     real, dimension(nilg,icc) :: pnblfmass
     real, dimension(nilg,icc) :: pnrotmass
     real, dimension(nilg,icc) :: pnstmmass
-    real, dimension(nilg,icc) :: pnh4_mass
-    real, dimension(nilg,icc) :: pno3_mass
+    real, dimension(nilg,iccp1) :: pnh4_mass
+    real, dimension(nilg,iccp1) :: pno3_mass
     real, dimension(nilg,icc) :: pfcancmx
     real, dimension(nilg) :: mincfrac
     real, dimension(nilg,icc) :: pbiomasvg, biomasvg
