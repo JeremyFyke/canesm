@@ -43,7 +43,6 @@
   Lclhcalipsoliq=.true.  ! Liquid, ice and undefined cloud fractions
   Lcllcalipsoliq=.true.
   Lclmcalipsoliq=.true.
-  Lclhcalipsoliq=.true.
   Lcltcalipsoliq=.true.
   Lclhcalipsoice=.true.
   Lcllcalipsoice=.true.
@@ -115,15 +114,17 @@
 
 
 ! ----------------- Planetary bouyndary layer -------------------------------
-
+&pbl_diag_init
+   !--- List of initialization values to allocate arrays for boundary layer diagnostics
+   iz_pbl_state  = 8       ! Dimension of the array z_pbl_state which prescribes heights to 
+                           ! evaluate boundary layer state variables 
+   iz_pbl_gust   = 7       ! Dimension of the array z_pbl_wust which prescribes heights to 
+                           ! evaluate wind gusts in the boundary layer
+/ 
 &pbl_diag_param
    !--- Parameters for planetary boundary layer diagnostics
-   z_pbl_state  = (/2,10,50,100,150,200,250,300/)  ! Predefined heights (m) to evaluate state variables in the planetary boundary layer.
-                                                   ! Currently only integers can be evaluated up to a maximum of 999 m due to naming
-                                                   ! convention within CanAM
-   z_pbl_gust   = (/10,50,100,150,200,250/)        ! Predefined heights (m) to evaluate wind gusts.
-                                                   ! Currently only integers can be evaluated up to a maximum of 999 m due to naming 
-                                                   ! convention within CanAM
+   z_pbl_state = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate state variables in the planetary boundary layer.
+   z_pbl_gust  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate wind gusts.
 /
 
 &pbl_diag_switches

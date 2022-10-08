@@ -11,6 +11,9 @@
 &phys_debug
       print_phys_checksums = .false. ! If true, turn on checksumming of fields in physici
 /
+! Here the physics options are specified
+&phys_options
+/
 
 &switches
       !--- Switches to control branches in CanAM.  Needs to start with "switch_"
