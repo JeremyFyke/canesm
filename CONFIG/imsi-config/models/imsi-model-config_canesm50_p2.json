@@ -214,7 +214,7 @@
                         "3h_grid_T_ar6" : "${model}3h_grid_t_ar6",
                         "1d_icemod" : "${model}1d_icemod",
                         "1d_diaptr" : "${model}1d_diaptr",
-                        "mesh_mask" : "${model}mesh_mask",
+                        "mesh_mask" : "${model_rs}mesh_mask",
                         "nemors" : "${model_rs}nemors"
                     }
                 }
