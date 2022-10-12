@@ -38,8 +38,7 @@ export job_stop_month=12
 export AWK=awk
 source ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/agcm_diag_basefile_defaults.cfg
 export uxxx=mc
-export canesm_diag_decks='delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradu\
-st_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk'
+export canesm_diag_decks='delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk'
 
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 
@@ -64,14 +63,13 @@ mkdir canam_rtd
 
 echo "Run AGCM monthly diagnostics"
 mkdir canam_diag
-(cd canam_diag; ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk    
+(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk    
 )
 
 echo "Run AGCM file splitting"
 mkdir canam_split
-(cd canam_split; ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk    
+(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk    
 )
-
 
 next_year=$(( $DIAG_YEAR + 1 ))
 completed_year=$(( $CURRENT_YEAR - 1 ))
