@@ -7,4 +7,4 @@ machine: MACH
 run_directory: PATH/TO/ENSEMBLE/LOC
 config_table: ref-ensemble-table-ESM.txt
 share_member_code: false
-share_member_executables: false
+share_executables: false
