@@ -33,8 +33,11 @@ export tail_suffix="_"
 # model/restart names
 export model1=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon )
 export model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $year $mon_rs $tail_suffix )
+export job_start_year=$year
+export job_start_month=01
 export job_stop_year=$year
 export job_stop_month=12
+export months_gs=1
 export AWK=awk
 source ${CANESM_SRC_ROOT}/CONFIG/COMMON/basefile_defaults/agcm_diag_basefile_defaults.cfg
 export uxxx=mc
